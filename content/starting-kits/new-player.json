@@ -7,8 +7,8 @@
     "sidearm": "m9a3",
     "helmet": "steel-helmet",
     "bodyArmor": "tactical-vest",
-    "rig": "mako-12-tactical-rig",
-    "backpack": "highline-molle-pack"
+    "rig": "mako-6-chest-rig",
+    "backpack": "cascade-assault-pack"
   },
   "carried": [
     { "item": "m416-mag", "loaded": "ammo-556x45" },
@@ -34,10 +34,10 @@
     { "item": "tactical-vest" },
     { "item": "steel-helmet" },
     { "item": "steel-helmet" },
-    { "item": "highline-molle-pack" },
-    { "item": "highline-molle-pack" },
-    { "item": "mako-12-tactical-rig" },
-    { "item": "mako-12-tactical-rig" },
+    { "item": "cascade-assault-pack" },
+    { "item": "cascade-assault-pack" },
+    { "item": "mako-6-chest-rig" },
+    { "item": "mako-6-chest-rig" },
     { "item": "m416-mag", "loaded": "ammo-556x45" },
     { "item": "m416-mag", "loaded": "ammo-556x45" },
     { "item": "m416-mag", "loaded": "ammo-556x45" },

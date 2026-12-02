@@ -52,8 +52,8 @@ describe('register', () => {
       'm9a3',
       'tactical-vest',
       'steel-helmet',
-      'mako-12-tactical-rig',
-      'highline-molle-pack',
+      'mako-6-chest-rig',
+      'cascade-assault-pack',
       'field-first-aid-kit',
       'splint',
       'surgery-kit',
@@ -85,8 +85,8 @@ describe('register', () => {
       expect(quickEquip(profile, items), `death ${death}`).toBe('equipped');
       expect(profile.gear.primary1?.item).toBe('m416');
       expect(profile.gear.sidearm?.item).toBe('m9a3');
-      expect(profile.gear.rig?.item).toBe('mako-12-tactical-rig');
-      expect(profile.gear.backpack?.item).toBe('highline-molle-pack');
+      expect(profile.gear.rig?.item).toBe('mako-6-chest-rig');
+      expect(profile.gear.backpack?.item).toBe('cascade-assault-pack');
     }
   });
 
