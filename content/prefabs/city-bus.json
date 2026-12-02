@@ -1,0 +1,289 @@
+{
+  "formatVersion": 3,
+  "id": "city-bus",
+  "name": "city bus",
+  "tags": ["vehicle", "street"],
+  "colors": {
+    "paint": "#d9d5c9",
+    "paint-dark": "#a8a397",
+    "roof": "#e8e5dc",
+    "roof-dark": "#b9b5aa",
+    "glass": "#26343d",
+    "sign": "#e0a526",
+    "trim": "#3a3a3e",
+    "lamp": "#e8e2b0",
+    "lamp-red": "#9a2a22",
+    "tire": "#232323",
+    "hub": "#8a8a8a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [2.55, 2.75, 12.0],
+      "color": "paint"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [2.562, 0.55, 12.012],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.95, 0],
+      "size": [2.45, 0.15, 11.8],
+      "color": "roof",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.1, -1.2],
+      "size": [1.6, 0.32, 2.6],
+      "color": "roof-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.279, 1.15, -0.3],
+      "size": [0.006, 1.2, 9.4],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.283, 1.15, -4.2],
+      "size": [0.006, 1.2, 0.14],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.283, 1.15, -1.9],
+      "size": [0.006, 1.2, 0.14],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.283, 1.15, 0.4],
+      "size": [0.006, 1.2, 0.14],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.283, 1.15, 2.7],
+      "size": [0.006, 1.2, 0.14],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.279, 1.15, -0.3],
+      "size": [0.006, 1.2, 9.4],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.283, 1.15, -4.2],
+      "size": [0.006, 1.2, 0.14],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.283, 1.15, -1.9],
+      "size": [0.006, 1.2, 0.14],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.283, 1.15, 0.4],
+      "size": [0.006, 1.2, 0.14],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.283, 1.15, 2.7],
+      "size": [0.006, 1.2, 0.14],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.285, 0.35, 4.75],
+      "size": [0.006, 2.25, 1.15],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.289, 1.05, 4.75],
+      "size": [0.006, 1.35, 0.9],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.285, 0.35, 0.9],
+      "size": [0.006, 2.25, 1.15],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.289, 1.05, 0.9],
+      "size": [0.006, 1.35, 0.9],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, 6.004],
+      "size": [2.35, 1.55, 0.006],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.58, 6.004],
+      "size": [2.05, 0.3, 0.006],
+      "color": "sign",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.45, -6.004],
+      "size": [2.15, 1.0, 0.006],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 6.06],
+      "size": [2.5, 0.3, 0.12],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, -6.06],
+      "size": [2.5, 0.3, 0.12],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.62, 6.008],
+      "size": [0.35, 0.16, 0.006],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.62, -6.008],
+      "size": [0.3, 0.2, 0.006],
+      "color": "lamp-red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.62, 6.008],
+      "size": [0.35, 0.16, 0.006],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.62, -6.008],
+      "size": [0.3, 0.2, 0.006],
+      "color": "lamp-red",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.105, 0.35, 3.6],
+      "radius": 0.5,
+      "height": 0.3,
+      "color": "tire",
+      "collide": false,
+      "roll": 90,
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.275, 0.485, 3.6],
+      "radius": 0.28,
+      "height": 0.03,
+      "color": "hub",
+      "collide": false,
+      "roll": 90,
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.105, 0.35, 3.6],
+      "radius": 0.5,
+      "height": 0.3,
+      "color": "tire",
+      "collide": false,
+      "roll": 90,
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.275, 0.485, 3.6],
+      "radius": 0.28,
+      "height": 0.03,
+      "color": "hub",
+      "collide": false,
+      "roll": 90,
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.105, 0.35, -2.9],
+      "radius": 0.5,
+      "height": 0.3,
+      "color": "tire",
+      "collide": false,
+      "roll": 90,
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.275, 0.485, -2.9],
+      "radius": 0.28,
+      "height": 0.03,
+      "color": "hub",
+      "collide": false,
+      "roll": 90,
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.105, 0.35, -2.9],
+      "radius": 0.5,
+      "height": 0.3,
+      "color": "tire",
+      "collide": false,
+      "roll": 90,
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.275, 0.485, -2.9],
+      "radius": 0.28,
+      "height": 0.03,
+      "color": "hub",
+      "collide": false,
+      "roll": 90,
+      "sides": 8
+    }
+  ]
+}

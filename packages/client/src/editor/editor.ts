@@ -31,7 +31,7 @@ import {
   loadQuests,
 } from '../content';
 import { NOTES_EVENT, addNote, fetchNotes, noteLabels, removeNote, type MapNote } from '../notes';
-import { readDraft, writeDraft, writePlayTest, type Draft } from '../play-test-handoff';
+import { writeDraft, writePlayTest, type Draft } from '../play-test-handoff';
 import { buildNavOverlay } from '../render/nav-debug';
 import {
   canEnter,
@@ -351,6 +351,8 @@ export class MapEditor {
     prefabs: ReadonlyMap<string, PrefabFile>,
     /** Every map, as loaded, to check that a changed prefab breaks none of them. */
     private readonly maps: ReadonlyMap<string, MapFile>,
+    /** The unsaved changes kept from last time (readDraft), put back where still current. */
+    draft: Draft | null = null,
   ) {
     const doc = structuredClone(map);
     this.prefabs = new Map([...prefabs].map(([id, p]) => [id, structuredClone(p)]));
@@ -400,7 +402,7 @@ export class MapEditor {
     };
     this.files = this.serialize();
     this.saved = new Map(this.files);
-    const restored = this.restoreDraft();
+    const restored = this.restoreDraft(draft);
     this.view = new EditorView(canvas, compileMap(this.state.map, this.prefabs), {
       click: (e, index, outside) => this.clicked(e, index, outside),
       doubleClick: (index) => {
@@ -435,8 +437,7 @@ export class MapEditor {
   }
 
   /** Puts back the unsaved changes kept from last time, where the file on disk hasn't changed since. */
-  private restoreDraft(): string | null {
-    const draft = readDraft(this.state.file);
+  private restoreDraft(draft: Draft | null): string | null {
     if (!draft) return null;
     const files = new Map(this.files);
     const restored: string[] = [];
@@ -451,20 +452,24 @@ export class MapEditor {
     return restored.map((f) => `content/${f}`).join(', ');
   }
 
-  /** Keeps the unsaved changes in localStorage, a moment after the last edit. */
+  /** Keeps the unsaved changes (play-test-handoff), a moment after the last edit. */
   private keepDraft(): void {
     clearTimeout(this.draftTimer);
-    this.draftTimer = window.setTimeout(() => this.writeDraftNow(), 500);
+    this.draftTimer = window.setTimeout(() => void this.writeDraftNow(), 500);
   }
 
-  private writeDraftNow(): void {
+  private writeDraftNow(): Promise<void> {
     clearTimeout(this.draftTimer);
     const draft: Draft = {};
     for (const [file, json] of this.files) {
       const base = this.saved.get(file) ?? '';
       if (json !== base) draft[file] = { base, json };
     }
-    writeDraft(this.state.file, draft);
+    return writeDraft(this.state.file, draft).catch((err: unknown) =>
+      this.set({
+        message: `Couldn't keep unsaved changes for a reload (${errorText(err)}). Save to be safe.`,
+      }),
+    );
   }
 
   readonly subscribe = (listener: () => void): (() => void) => {
@@ -1782,7 +1787,7 @@ export class MapEditor {
    * Opens the map as it is now (unsaved changes and all) in a raid in another tab, with no
    * server (session 17). `start` is a player spawn's id, CAMERA_START, or '' for a random spawn.
    */
-  playTest(start: string): void {
+  async playTest(start: string): Promise<void> {
     if (this.state.problem) {
       this.set({ message: `Can't play-test: ${this.state.problem}` });
       return;
@@ -1795,8 +1800,13 @@ export class MapEditor {
       });
       return;
     }
-    writePlayTest({ map: this.state.map, prefabs: [...this.prefabs.values()] });
-    this.writeDraftNow();
+    try {
+      await writePlayTest({ map: this.state.map, prefabs: [...this.prefabs.values()] });
+    } catch (err) {
+      this.set({ message: `Can't play-test: couldn't hand the map over (${errorText(err)})` });
+      return;
+    }
+    void this.writeDraftNow();
     const q = new URLSearchParams();
     if (start === CAMERA_START) {
       // On the floor under the cutaway, or else the one under the camera's target.
@@ -2429,7 +2439,7 @@ export class MapEditor {
         })),
       );
       for (const [file, json] of changed) this.saved.set(file, json);
-      this.writeDraftNow();
+      void this.writeDraftNow();
       this.set({
         saving: false,
         ...this.unsaved(),
@@ -2721,4 +2731,9 @@ export function check(map: MapFile, prefabs: PrefabLookup, file: string): string
   } catch (err) {
     return err instanceof Error ? err.message : String(err);
   }
+}
+
+/** An error's message, for the editor's message line. */
+function errorText(err: unknown): string {
+  return err instanceof Error ? err.message : String(err);
 }

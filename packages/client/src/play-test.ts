@@ -25,7 +25,7 @@ export async function startPlayTest(
   el: PlayElements,
   options: Omit<PlayOptions, 'raid' | 'test' | 'serverRaid' | 'profile' | 'resume'>,
 ): Promise<void> {
-  const files = readPlayTest();
+  const files = await readPlayTest();
   if (!files) throw new Error('nothing to play-test: press Play in the map editor');
   const prefabs = new Map<string, PrefabFile>();
   for (const p of files.prefabs)

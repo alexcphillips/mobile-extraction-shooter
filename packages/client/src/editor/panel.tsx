@@ -268,7 +268,7 @@ export function EditorPanel({ editor, maps }: { editor: MapEditor; maps: readonl
           <option value={CAMERA_START}>camera target</option>
         </select>
         <button
-          onClick={() => editor.playTest(start)}
+          onClick={() => void editor.playTest(start)}
           title="Play the map as it is now, in another tab: no server, the new-player kit, nothing saved"
         >
           Play ▸

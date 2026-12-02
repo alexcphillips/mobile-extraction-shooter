@@ -373,7 +373,13 @@ function solidsOf(
     return solids;
   }
   // Ladders stand against walls and markers aren't solid.
-  if (n.type !== 'box' && n.type !== 'cylinder' && n.type !== 'ramp' && n.type !== 'stairs')
+  if (
+    n.type !== 'box' &&
+    n.type !== 'cylinder' &&
+    n.type !== 'ramp' &&
+    n.type !== 'stairs' &&
+    n.type !== 'wall'
+  )
     return null;
   return tryCompile({ ...n, pos: [0, 0, 0], yaw: 0 }, prefabs, colors);
 }

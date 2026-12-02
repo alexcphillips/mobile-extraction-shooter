@@ -17,6 +17,11 @@ export const ROAD = {
   smooth: 10,
   /** How far over the ground the strip is drawn. */
   lift: 0.06,
+  /**
+   * How much lower a road is drawn than an earlier one it overlaps, so two strips are
+   * never drawn level where they meet (they'd flicker through each other).
+   */
+  stack: 0.01,
 };
 
 /** The road as the grading needs it (a map file's road has these fields and more). */
@@ -242,18 +247,145 @@ export function gradeRoads(
 }
 
 /**
+ * How far over the graded ground each road is drawn: where two overlap (a junction), they're
+ * drawn at least ROAD.stack apart, so they're never level and never flicker, the earlier one
+ * (as in the grading, list the main roads first) mostly on top. A road overlapping no later
+ * road lies at ROAD.lift. `lines` and `widths` in file order.
+ */
+export function roadLifts(lines: readonly RoadLine[], widths: readonly number[]): number[] {
+  const n = lines.length;
+  const box = lines.map((l, k): [number, number, number, number] => {
+    const w = widths[k]! / 2;
+    return [Math.min(...l.x) - w, Math.min(...l.z) - w, Math.max(...l.x) + w, Math.max(...l.z) + w];
+  });
+  const meets = (a: number, b: number): boolean => {
+    const [ax0, az0, ax1, az1] = box[a]!;
+    const [bx0, bz0, bx1, bz1] = box[b]!;
+    if (ax0 > bx1 || bx0 > ax1 || az0 > bz1 || bz0 > az1) return false;
+    const la = lines[a]!;
+    const lb = lines[b]!;
+    const reach = (widths[a]! + widths[b]!) / 2;
+    for (let i = 0; i < la.x.length; i++)
+      for (let j = 0; j < lb.x.length; j++)
+        if (Math.abs(la.x[i]! - lb.x[j]!) < reach && Math.abs(la.z[i]! - lb.z[j]!) < reach)
+          if (Math.hypot(la.x[i]! - lb.x[j]!, la.z[i]! - lb.z[j]!) < reach) return true;
+    return false;
+  };
+  // Layers, from the last road back: each takes the lowest not used by a later road it
+  // overlaps, so overlapping roads always differ, the earlier (the main roads, listed first)
+  // mostly on top, and the stack stays a few steps deep however many roads there are.
+  const under: number[] = new Array<number>(n).fill(0);
+  for (let k = n - 1; k >= 0; k--) {
+    const taken = new Set<number>();
+    for (let j = k + 1; j < n; j++) if (meets(k, j)) taken.add(under[j]!);
+    let v = 0;
+    while (taken.has(v)) v++;
+    under[k] = v;
+  }
+  return under.map((u) => ROAD.lift + ROAD.stack * u);
+}
+
+/**
+ * How far past each end (start, end) a road's strip runs on. Where two roads meet end to
+ * end at an angle, each square end leaves a wedge of ground at the corner (the user's report,
+ * 2026-11-30): each runs on as far as the angle needs to close it, half the wider road's width
+ * times the tangent of half the angle (nothing for a straight run on, half the width at a
+ * right angle). An end landing on another road's side or middle is covered by it already and
+ * stays put, as do free ends.
+ */
+export function roadEnds(
+  lines: readonly RoadLine[],
+  widths: readonly number[],
+): [number, number][] {
+  /** A road's end: where it is, and its direction leaving the junction. */
+  const endOf = (l: RoadLine, last: boolean): { x: number; z: number; dx: number; dz: number } => {
+    const n = l.x.length;
+    const [a, b] = last ? [n - 1, n - 2] : [0, 1];
+    const dx = l.x[b]! - l.x[a]!;
+    const dz = l.z[b]! - l.z[a]!;
+    const len = Math.hypot(dx, dz) || 1;
+    return { x: l.x[a]!, z: l.z[a]!, dx: dx / len, dz: dz / len };
+  };
+  /** Whether a point lies on road j's middle (inside its width, away from both its ends). */
+  const onMiddle = (j: number, x: number, z: number): boolean => {
+    const o = lines[j]!;
+    const n = o.x.length;
+    if (n < 2) return false;
+    const away = (i: number): boolean => Math.hypot(o.x[i]! - x, o.z[i]! - z) > 0.5;
+    if (!away(0) || !away(n - 1)) return false;
+    for (let i = 0; i + 1 < n; i++) {
+      const ax = o.x[i]!;
+      const az = o.z[i]!;
+      const sx = o.x[i + 1]! - ax;
+      const sz = o.z[i + 1]! - az;
+      const t = Math.max(
+        0,
+        Math.min(1, ((x - ax) * sx + (z - az) * sz) / (sx * sx + sz * sz || 1)),
+      );
+      if (Math.hypot(ax + sx * t - x, az + sz * t - z) < widths[j]! / 2) return true;
+    }
+    return false;
+  };
+  return lines.map((l, k) => {
+    if (l.x.length < 2) return [0, 0];
+    const run = (last: boolean): number => {
+      const e = endOf(l, last);
+      // Ends on a road running through the junction are covered by it: running on would poke
+      // a tab out past its far side.
+      if (lines.some((_, j) => j !== k && onMiddle(j, e.x, e.z))) return 0;
+      let ext = 0;
+      lines.forEach((o, j) => {
+        if (j === k || o.x.length < 2) return;
+        for (const oLast of [false, true]) {
+          const f = endOf(o, oLast);
+          if (Math.hypot(f.x - e.x, f.z - e.z) > 0.5) continue;
+          // Both directions leave the junction: a straight run on has them opposite.
+          const cos = Math.max(-1, Math.min(1, -(e.dx * f.dx + e.dz * f.dz)));
+          const half = Math.acos(cos) / 2;
+          const w = Math.max(widths[k]!, widths[j]!) / 2;
+          ext = Math.max(ext, Math.min(w, w * Math.tan(half)));
+        }
+      });
+      return ext;
+    };
+    return [run(false), run(true)];
+  });
+}
+
+/**
  * The strip a road is drawn as: for each centerline sample, its left and right edge
- * (x, y, z each) on the graded ground, ROAD.lift over it. Six numbers a sample.
+ * (x, y, z each) on the graded ground, `lift` over it (ROAD.lift by default; roadLifts
+ * for a map's). Six numbers a sample.
  */
 export function roadStrip(
   t: HeightGridDef,
   heights: ArrayLike<number>,
   line: RoadLine,
   width: number,
+  lift: number = ROAD.lift,
+  ends: readonly [number, number] = [0, 0],
 ): number[] {
   const out: number[] = [];
   const n = line.x.length;
   const w = width / 2;
+  // A cross-section at (x, z), square to (dx, dz).
+  const across = (x: number, z: number, dx: number, dz: number): void => {
+    for (const s of [-1, 1]) {
+      const px = x - dz * w * s;
+      const pz = z + dx * w * s;
+      out.push(px, heightIn(t, heights, px, pz) + lift, pz);
+    }
+  };
+  const dir = (a: number, b: number): [number, number] => {
+    const dx = line.x[b]! - line.x[a]!;
+    const dz = line.z[b]! - line.z[a]!;
+    const len = Math.hypot(dx, dz) || 1;
+    return [dx / len, dz / len];
+  };
+  if (n > 1 && ends[0] > 0) {
+    const [dx, dz] = dir(0, 1);
+    across(line.x[0]! - dx * ends[0], line.z[0]! - dz * ends[0], dx, dz);
+  }
   for (let k = 0; k < n; k++) {
     // Across: square to the line through the samples either side.
     const a = Math.max(0, k - 1);
@@ -263,11 +395,11 @@ export function roadStrip(
     const len = Math.hypot(dx, dz) || 1;
     dx /= len;
     dz /= len;
-    for (const s of [-1, 1]) {
-      const px = line.x[k]! - dz * w * s;
-      const pz = line.z[k]! + dx * w * s;
-      out.push(px, heightIn(t, heights, px, pz) + ROAD.lift, pz);
-    }
+    across(line.x[k]!, line.z[k]!, dx, dz);
+  }
+  if (n > 1 && ends[1] > 0) {
+    const [dx, dz] = dir(n - 2, n - 1);
+    across(line.x[n - 1]! + dx * ends[1], line.z[n - 1]! + dz * ends[1], dx, dz);
   }
   return out;
 }

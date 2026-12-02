@@ -77,7 +77,7 @@ describe('quests', () => {
         })
       ).message,
     ).toMatch(/no such/);
-    await client.ok('POST', '/raids', { raid: 'northpoint' });
+    await client.ok('POST', '/raids', { raid: 'silver-creek' });
     const inRaid = { version: (await client.ok('GET', '/profile')).version };
     expect((await client.fails('POST', '/quests/test-radio/accept', inRaid)).error).toBe('in-raid');
   });
@@ -97,7 +97,7 @@ describe('quests', () => {
     ).toBe('invalid');
     // A stash edit that leaves quests alone still saves.
     await client.ok('PUT', '/profile', { version: me.version, profile: me.profile });
-    const raid = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    const raid = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     me = await client.ok('POST', `/raids/${raid.raid!.id}/end`, {
       how: 'killed',
       gear: raid.profile.gear,
@@ -113,7 +113,7 @@ describe('quests', () => {
       p.quests['test-radio'] = { status: 'active', progress: {} };
       p.quests['test-notes'] = { status: 'active', progress: {} };
     });
-    let raid = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    let raid = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     // Died with the notes in the backpack: the radio counts, the notes are lost.
     let gear = structuredClone(raid.profile.gear);
     addItem(items, gear.backpack!.grid!, createItem(items, 'test-notes-item'));
@@ -130,7 +130,7 @@ describe('quests', () => {
     });
     expect(me.profile.quests['test-notes']).toEqual({ status: 'active', progress: {} });
     // Kept in the vault after dying, they count, and are taken.
-    raid = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    raid = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     gear = structuredClone(raid.profile.gear);
     addItem(items, gear.vault!, createItem(items, 'test-notes-item'));
     me = await client.ok('POST', `/raids/${raid.raid!.id}/end`, {
@@ -145,7 +145,7 @@ describe('quests', () => {
     });
     expect(countOf(me.profile.gear.vault!, 'test-notes-item')).toBe(0);
     // Quest items with no quest wanting them are taken too, and nothing else changes.
-    raid = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    raid = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     gear = structuredClone(raid.profile.gear);
     addItem(items, gear.pockets, createItem(items, 'test-notes-item'));
     me = await client.ok('POST', `/raids/${raid.raid!.id}/end`, {
@@ -163,7 +163,7 @@ describe('quests', () => {
 
   it('refuse malformed investigated lists', async () => {
     const client = await signedIn();
-    const raid = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    const raid = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     const end = { how: 'extracted', gear: raid.profile.gear, seconds: 60, kills: 0 };
     for (const investigated of ['test-radio', [1], Array(51).fill('x')]) {
       const res = await client.fails('POST', `/raids/${raid.raid!.id}/end`, {

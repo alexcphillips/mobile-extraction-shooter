@@ -470,9 +470,17 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   // How far noises carry for the AI on this map (AI rework session 1).
   sim.hearingScale = map.hearingScale ?? 1;
   const spawns = map.markers.filter((m) => m.type === 'playerSpawn');
+  // A map with no spawns yet (one being laid out) can still be played from ?at (the editor's
+  // camera target): a stand-in spawn there, facing north, with every extraction open.
+  const atSpawn = (): (typeof spawns)[number] => {
+    if (!options.at)
+      throw new Error('the map has no player spawn: place one, or play from the camera target');
+    const [x, z, y] = options.at;
+    return { type: 'playerSpawn', id: 'at', x, z, y: y ?? world.terrain.heightAt(x, z), yaw: 0 };
+  };
   const spawn =
     spawns.find((m) => m.id === (resume?.spawn ?? options.spawn)) ??
-    pick(createRng(Date.now() >>> 0), spawns);
+    (spawns.length ? pick(createRng(Date.now() >>> 0), spawns) : atSpawn());
   let player: Character;
   if (resume) {
     const found = sim.entities.find((e) => e.id === resume.player);

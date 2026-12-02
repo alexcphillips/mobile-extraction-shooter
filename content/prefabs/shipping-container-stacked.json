@@ -1,0 +1,84 @@
+{
+  "formatVersion": 3,
+  "id": "shipping-container-stacked",
+  "name": "Shipping container (stacked)",
+  "tags": ["industrial"],
+  "colors": {
+    "paint": "#7a3b2e",
+    "paint-dark": "#5c2c22",
+    "container-steel": "#8c8f94"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [3, 2.8, 8], "color": "paint" },
+    {
+      "type": "box",
+      "pos": [0, 0.02, 0],
+      "size": [3.04, 0.16, 8.04],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.62, 0],
+      "size": [3.04, 0.16, 8.04],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.18, -4],
+      "size": [2.8, 2.44, 0.04],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, -4.025],
+      "size": [0.05, 2.4, 0.03],
+      "color": "container-steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 0.3, -4.03],
+      "size": [0.04, 2.2, 0.02],
+      "color": "container-steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.3, -4.03],
+      "size": [0.04, 2.2, 0.02],
+      "color": "container-steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.51, 0.2, -1.6],
+      "size": [0.02, 2.4, 0.6],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.51, 0.2, 1.6],
+      "size": [0.02, 2.4, 0.6],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.51, 0.2, -1.6],
+      "size": [0.02, 2.4, 0.6],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.51, 0.2, 1.6],
+      "size": [0.02, 2.4, 0.6],
+      "color": "paint-dark",
+      "collide": false
+    }
+  ]
+}

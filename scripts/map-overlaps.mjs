@@ -17,6 +17,31 @@
 //             roof is over it (an underground room); or a placed prefab sunk below the lowest
 //             ground under it (nature and rail prefabs left out). Holes in the terrain don't
 //             count, nor slabs buried deeper than 1.5 m.
+//   inside    a building's wall or solid standing inside another building: each building (the
+//             innermost group holding 3+ walls) gets a footprint from its walls, filled from
+//             outside on a 0.5 m grid (openings closed, so doorways don't leak), less a cell
+//             all round, and with all it roofs over (slabs from 2 m up), so an open bay on
+//             columns counts (the user's report, 2026-12-02: a shed set into another's open
+//             bay passed). Another building's wall that crosses its outline (part inside, part
+//             wholly outside it) at heights its walls also stand at is flagged. A room or
+//             loft built whole inside a shell, or a floor over another, isn't.
+//             The pairwise test above lets thin parts cut each other as joints (a wall is
+//             thinner than JOINT), so a building set into its neighbor slipped by (the user's
+//             report, 2026-12-02).
+//   clash     two buildings' solids cutting into each other: through a thin part (a wall or a
+//             slab: out of both its faces) or more than SINK into a thick one. A part that
+//             ends inside another's wall is a butt joint (a skybridge, a mezzanine's edge)
+//             and passes. The overlap row above lets thin parts cut each other as joints (a
+//             wall, 0.2 m, is under JOINT), which is right for the corners inside one
+//             building and never between two (the user's reports, 2026-12-02: huts and sheds
+//             set a meter into each other passed both that and `inside`).
+//   bare      a building with no floor under part of it: footprint cells (as `inside` finds
+//             them) with no flat surface (a floor slab, deck, paving, a raised base; drawn or
+//             solid) at the height its walls stand on. Over a square meter is flagged: the
+//             grass showing through (the user's report, 2026-12-02).
+//   flicker   surfaces drawn level, which flicker through each other on screen: overlapping
+//             roads at the same height, flat drawn-only boxes (paving, painted lines) level
+//             with each other, with a road, or with the ground under them
 // Exits 1 if any map has a problem. Detail: docs/tech/editors.md → Overlap check.
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -174,7 +199,128 @@ export function checkMap(raw, id) {
         note: 'sunk in the ground',
       });
   }
+  rows.push(...flicker(map, prefabs, ground));
+  rows.push(...insideBuildings(map, placed));
   return { map, rows };
+}
+
+/**
+ * Surfaces drawn level with each other, which flicker through one another on screen (the
+ * user's report, 2026-11-29): overlapping roads drawn at the same height, flat drawn-only
+ * boxes (paving, painted lines) level with each other, with a road, or under the ground.
+ * Rows { kind: 'flicker', label, at }.
+ */
+function flicker(map, prefabs, ground) {
+  const out = [];
+  const LEVEL = 0.006;
+  // Roads: any two that overlap, compared where they do.
+  const roads = lib.compileMap(map, prefabs).roads ?? [];
+  const mids = roads.map((r) => {
+    const pts = [];
+    for (let k = 0; k + 5 < r.strip.length; k += 6)
+      pts.push([
+        (r.strip[k] + r.strip[k + 3]) / 2,
+        (r.strip[k + 1] + r.strip[k + 4]) / 2,
+        (r.strip[k + 2] + r.strip[k + 5]) / 2,
+      ]);
+    return pts;
+  });
+  // A road's drawn height at (x, z), from the strip's quads, or null off the road.
+  const surface = (r, x, z) => {
+    const st = r.strip;
+    const pt = (k) => [st[k], st[k + 1], st[k + 2]];
+    const tri = (a, b, c) => {
+      const d = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2]);
+      if (Math.abs(d) < 1e-9) return null;
+      const u = ((b[2] - c[2]) * (x - c[0]) + (c[0] - b[0]) * (z - c[2])) / d;
+      const v = ((c[2] - a[2]) * (x - c[0]) + (a[0] - c[0]) * (z - c[2])) / d;
+      if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) return null;
+      return u * a[1] + v * b[1] + (1 - u - v) * c[1];
+    };
+    for (let k = 0; k + 11 < st.length; k += 6) {
+      const [l0, r0, l1, r1] = [pt(k), pt(k + 3), pt(k + 6), pt(k + 9)];
+      const y = tri(l0, r0, l1) ?? tri(r0, r1, l1);
+      if (y !== null) return y;
+    }
+    return null;
+  };
+  for (let i = 0; i < roads.length; i++)
+    for (let j = i + 1; j < roads.length; j++) {
+      let hit = null;
+      for (const [x, , z] of mids[j]) {
+        const a = surface(roads[i], x, z);
+        if (a === null) continue;
+        const b = surface(roads[j], x, z);
+        if (b !== null && Math.abs(a - b) < LEVEL) {
+          hit = [x, a, z];
+          break;
+        }
+      }
+      if (hit)
+        out.push({
+          kind: 'flicker',
+          label: `road ${roads[i].id}  ×  road ${roads[j].id}  drawn level`,
+          at: at({ x: hit[0], z: hit[2], y0: hit[1] }),
+        });
+    }
+  // Flat drawn-only boxes in the map's own nodes (groups turned by their yaw).
+  const flats = [];
+  const walk = (nodes, ox, oz, oy, yaw, names) => {
+    for (const n of nodes) {
+      const c = Math.cos(yaw);
+      const s = Math.sin(yaw);
+      const [px, py, pz] = n.pos ?? [0, 0, 0];
+      const x = ox + px * c + pz * s;
+      const z = oz - px * s + pz * c;
+      const turn = yaw + ((n.yaw ?? 0) * Math.PI) / 180;
+      if (n.type === 'group') {
+        if (n.pitch || n.roll) continue;
+        walk(n.nodes, x, z, oy + py, turn, [...names, n.name ?? 'group']);
+      } else if (n.type === 'box' && n.collide === false && !n.pitch && !n.roll && n.size[1] <= 0.1)
+        flats.push({
+          x,
+          z,
+          yaw: turn,
+          hx: n.size[0] / 2,
+          hz: n.size[2] / 2,
+          top: oy + py + n.size[1],
+          name: [...names.slice(-1), n.id ?? 'box'].join(' › '),
+        });
+    }
+  };
+  walk(map.nodes, 0, 0, 0, 0, []);
+  for (let i = 0; i < flats.length; i++) {
+    const f = flats[i];
+    const pts = samples(f);
+    const under = pts.find(([x, z]) => f.top - ground(x, z) < 0.01);
+    if (under)
+      out.push({
+        kind: 'flicker',
+        label: `${f.name}  level with the ground`,
+        at: at({ x: under[0], z: under[1], y0: f.top }),
+      });
+    for (let j = i + 1; j < flats.length; j++) {
+      const g = flats[j];
+      if (Math.abs(f.top - g.top) >= LEVEL) continue;
+      const p = pts.find(([x, z]) => inside(g, x, z));
+      if (p)
+        out.push({
+          kind: 'flicker',
+          label: `${f.name}  ×  ${g.name}  drawn level`,
+          at: at({ x: p[0], z: p[1], y0: f.top }),
+        });
+    }
+    const road = mids.findIndex((m) =>
+      m.some(([x, y, z]) => inside(f, x, z) && Math.abs(y - f.top) < 0.01),
+    );
+    if (road >= 0)
+      out.push({
+        kind: 'flicker',
+        label: `${f.name}  ×  road ${roads[road].id}  drawn level`,
+        at: at({ x: f.x, z: f.z, y0: f.top }),
+      });
+  }
+  return out;
 }
 
 const nodeAt = (map, path) =>
@@ -190,6 +336,265 @@ function inside(s, x, z) {
   const dx = x - s.x;
   const dz = z - s.z;
   return Math.abs(dx * c - dz * n) <= s.hx + 1e-6 && Math.abs(dx * n + dz * c) <= s.hz + 1e-6;
+}
+
+/** Thinner than this, a solid is a wall or slab, which another may butt into but not cross. */
+const THIN = 0.35;
+
+/**
+ * Whether `s` and `t` clash: each through the other (walls crossing in an X, a wall up through
+ * a roof), where a thick part counts as passed through once cut more than SINK. A T, where one
+ * ends inside the other (a skybridge's wall at a block, a mezzanine's edge in a hall's wall),
+ * passes.
+ */
+function clashes(s, t) {
+  return lib.solidsOverlap(s, t, SINK, 0) && through(s, t) && through(t, s);
+}
+
+/** Whether `s` goes through `t`: out of both faces of its thin side, or into it if it's thick. */
+function through(s, t) {
+  const thinY = t.y1 - t.y0 <= THIN && !t.slope;
+  const thinX = 2 * t.hx <= THIN;
+  const thinZ = 2 * t.hz <= THIN;
+  if (!thinX && !thinZ && !thinY) return true;
+  // s's corners in t's frame, and its height
+  const c = Math.cos(t.yaw);
+  const n = Math.sin(t.yaw);
+  const cs = Math.cos(s.yaw);
+  const ns = Math.sin(s.yaw);
+  const local = [];
+  for (const [u, v] of [
+    [-s.hx, -s.hz],
+    [s.hx, -s.hz],
+    [s.hx, s.hz],
+    [-s.hx, s.hz],
+  ]) {
+    const [x, z] = [s.x + u * cs + v * ns - t.x, s.z - u * ns + v * cs - t.z];
+    local.push([x * c - z * n, x * n + z * c]);
+  }
+  const out = (lo, hi, h) => lo < -h - SINK && hi > h + SINK;
+  if (thinX && out(Math.min(...local.map((p) => p[0])), Math.max(...local.map((p) => p[0])), t.hx))
+    return true;
+  if (thinZ && out(Math.min(...local.map((p) => p[1])), Math.max(...local.map((p) => p[1])), t.hz))
+    return true;
+  if (thinY && s.y0 < t.y0 - SINK && s.y1 > t.y1 + SINK) return true;
+  return false;
+}
+
+/** The grid the building footprints are drawn on, in meters. */
+const CELL = 0.5;
+
+/**
+ * Buildings set into each other (see the header's `inside`). Rows { kind: 'inside', a, b, at }:
+ * a is the intruding node, b the building it stands in.
+ */
+function insideBuildings(map, placed) {
+  // each placed node's building: the innermost group on its path that holds 3+ walls
+  const nodeAt = (path) => {
+    let nodes = map.nodes;
+    let n;
+    for (const i of path) {
+      n = nodes?.[i];
+      nodes = n?.nodes;
+    }
+    return n;
+  };
+  const buildingOf = (path) => {
+    for (let d = path.length - 1; d > 0; d--) {
+      const g = nodeAt(path.slice(0, d));
+      if (g?.type === 'group' && g.nodes.filter((k) => k.type === 'wall').length >= 3)
+        return path.slice(0, d).join('.');
+    }
+    return null;
+  };
+  const byBuilding = new Map();
+  for (const p of placed) {
+    const b = buildingOf(p.path);
+    if (b === null) continue;
+    if (!byBuilding.has(b)) byBuilding.set(b, []);
+    byBuilding.get(b).push(p);
+  }
+  // footprints: walls drawn whole on the grid, filled from outside; what's left, less a cell
+  const owner = new Map(); // cell → building, its inside less a cell all round
+  const covers = new Map(); // cell → buildings whose whole footprint (walls too) covers it
+  const heights = new Map(); // building → [lowest, highest] its walls stand
+  const cellsOf = new Map(); // building → its inside cells [i, k] (not wall cells)
+  const key = (i, k) => `${i},${k}`;
+  for (const [b, parts] of byBuilding) {
+    const walls = parts
+      .filter((p) => nodeAt(p.path)?.type === 'wall')
+      .flatMap((p) =>
+        p.solids.map((s2) => ({ ...s2, hx: s2.hx + CELL / 2, hz: s2.hz + CELL / 2 })),
+      );
+    if (walls.length < 3) continue;
+    // what it roofs over: slabs from 2 m up, 4 m² or more (an open bay's roof on its columns)
+    const roofs = parts
+      .filter((p) => nodeAt(p.path)?.type === 'box')
+      .flatMap((p) => p.solids)
+      .filter((r) => !r.slope && r.y0 >= 2 && r.hx * r.hz * 4 >= 4);
+    const all = [...walls, ...roofs];
+    heights.set(b, [Math.min(...walls.map((w) => w.y0)), Math.max(...all.map((w) => w.y1))]);
+    const xs = all.flatMap((w) => [w.x - w.hx - w.hz, w.x + w.hx + w.hz]);
+    const zs = all.flatMap((w) => [w.z - w.hx - w.hz, w.z + w.hx + w.hz]);
+    const i0 = Math.floor(Math.min(...xs) / CELL) - 2;
+    const i1 = Math.ceil(Math.max(...xs) / CELL) + 2;
+    const k0 = Math.floor(Math.min(...zs) / CELL) - 2;
+    const k1 = Math.ceil(Math.max(...zs) / CELL) + 2;
+    const nx = i1 - i0 + 1;
+    const nz = k1 - k0 + 1;
+    const wall = new Uint8Array(nx * nz);
+    const roofed = new Uint8Array(nx * nz);
+    const out = new Uint8Array(nx * nz);
+    for (let i = 0; i < nx; i++)
+      for (let k = 0; k < nz; k++) {
+        const [x, z] = [(i0 + i + 0.5) * CELL, (k0 + k + 0.5) * CELL];
+        if (walls.some((w) => inside(w, x, z))) wall[i * nz + k] = 1;
+        if (roofs.some((r) => inside(r, x, z))) roofed[i * nz + k] = 1;
+      }
+    const stack = [0];
+    out[0] = 1;
+    while (stack.length) {
+      const c = stack.pop();
+      const [i, k] = [Math.floor(c / nz), c % nz];
+      for (const [di, dk] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ]) {
+        const [a, b2] = [i + di, k + dk];
+        if (a < 0 || b2 < 0 || a >= nx || b2 >= nz) continue;
+        const d = a * nz + b2;
+        if (out[d] || wall[d]) continue;
+        out[d] = 1;
+        stack.push(d);
+      }
+    }
+    // its area: enclosed by its walls (not reached from outside) or roofed over
+    const mine = (c) => !out[c] || roofed[c];
+    for (let i = 1; i < nx - 1; i++)
+      for (let k = 1; k < nz - 1; k++) {
+        const c = i * nz + k;
+        if (mine(c)) {
+          const kk = key(i0 + i, k0 + k);
+          if (!covers.has(kk)) covers.set(kk, new Set());
+          covers.get(kk).add(b);
+        }
+        // the floor check's cells: inside its walls only (an awning needs no floor)
+        if (!out[c] && !wall[c]) {
+          if (!cellsOf.has(b)) cellsOf.set(b, []);
+          cellsOf.get(b).push([i0 + i, k0 + k]);
+        }
+        // its inside: its area less its walls and a cell all round
+        if (!mine(c) || wall[c]) continue;
+        if (!mine(c - nz) || !mine(c + nz) || !mine(c - 1) || !mine(c + 1)) continue;
+        owner.set(key(i0 + i, k0 + k), b);
+      }
+  }
+  const rows = [];
+  const seen = new Set();
+  for (const [b, parts] of byBuilding)
+    for (const p of parts) {
+      if (nodeAt(p.path)?.type !== 'wall') continue;
+      for (const s2 of p.solids) {
+        const pts = samples(s2);
+        const cells = pts.map(([x, z]) => key(Math.floor(x / CELL), Math.floor(z / CELL)));
+        for (const [n, other] of cells.map((c) => owner.get(c)).entries()) {
+          if (!other || other === b || seen.has(`${b}|${other}`)) continue;
+          const [lo, hi] = heights.get(other);
+          if (Math.min(hi, s2.y1) - Math.max(lo, s2.y0) < 0.3) continue;
+          // crossing its outline: another point of the wall wholly outside it
+          if (!cells.some((c) => !covers.get(c)?.has(other))) continue;
+          seen.add(`${b}|${other}`);
+          const [x, z] = pts[n];
+          rows.push({
+            kind: 'inside',
+            a: p.path,
+            b: other.split('.').map(Number),
+            at: at({ x, z, y0: s2.y0 }),
+          });
+        }
+      }
+    }
+  // clashes: two buildings' solids cutting each other, no joint allowance between them
+  const bounds = new Map(
+    [...byBuilding].map(([b, ps]) => [
+      b,
+      [
+        Math.min(...ps.map((q) => q.minX)),
+        Math.max(...ps.map((q) => q.maxX)),
+        Math.min(...ps.map((q) => q.minZ)),
+        Math.max(...ps.map((q) => q.maxZ)),
+      ],
+    ]),
+  );
+  const keys = [...byBuilding.keys()];
+  const apart = (a, b) => a[1] < b[0] || b[1] < a[0] || a[3] < b[2] || b[3] < a[2];
+  for (let i = 0; i < keys.length; i++)
+    for (let j = i + 1; j < keys.length; j++) {
+      const [ka, kb] = [keys[i], keys[j]];
+      // one inside the other's group (a room built into its shell) is one building's joints
+      if (ka.startsWith(`${kb}.`) || kb.startsWith(`${ka}.`)) continue;
+      if (apart(bounds.get(ka), bounds.get(kb))) continue;
+      let hit = null;
+      for (const p of byBuilding.get(ka)) {
+        for (const q of byBuilding.get(kb)) {
+          if (p.maxX < q.minX || q.maxX < p.minX || p.maxZ < q.minZ || q.maxZ < p.minZ) continue;
+          for (const s1 of p.solids) {
+            const t = q.solids.find((s2) => clashes(s1, s2));
+            if (t) {
+              hit = { a: p.path, b: q.path, at: at(mid(s1, t)) };
+              break;
+            }
+          }
+          if (hit) break;
+        }
+        if (hit) break;
+      }
+      if (hit) rows.push({ kind: 'clash', ...hit });
+    }
+  // bare floors: every flat box near the ground (drawn or solid, not tilted), in the world
+  const flats = [];
+  const walk = (nodes, ox, oz, oy, yaw) => {
+    for (const n of nodes) {
+      const c = Math.cos(yaw);
+      const sn = Math.sin(yaw);
+      const [px, py, pz] = n.pos ?? [0, 0, 0];
+      const x = ox + px * c + pz * sn;
+      const z = oz - px * sn + pz * c;
+      const turn = yaw + ((n.yaw ?? 0) * Math.PI) / 180;
+      if (n.type === 'group') {
+        if (!n.pitch && !n.roll) walk(n.nodes, x, z, oy + py, turn);
+      } else if (n.type === 'box' && !n.pitch && !n.roll)
+        flats.push({
+          x,
+          z,
+          yaw: turn,
+          hx: n.size[0] / 2,
+          hz: n.size[2] / 2,
+          top: oy + py + n.size[1],
+        });
+    }
+  };
+  walk(map.nodes, 0, 0, 0, 0);
+  for (const [b, cells] of cellsOf) {
+    const [base] = heights.get(b) ?? [0];
+    // a floor at the walls' foot, or raised on a plinth up to half a meter
+    const under = flats.filter((f) => f.top > base - 0.1 && f.top < base + 0.5);
+    const bare = cells.filter(([i, k]) => {
+      const [x, z] = [(i + 0.5) * CELL, (k + 0.5) * CELL];
+      return !under.some((f) => inside(f, x, z));
+    });
+    if (bare.length * CELL * CELL <= 1) continue;
+    const [i, k] = bare[Math.floor(bare.length / 2)];
+    rows.push({
+      kind: 'bare',
+      a: b.split('.').map(Number),
+      at: at({ x: (i + 0.5) * CELL, z: (k + 0.5) * CELL, y0: base }),
+      note: `${Math.round(bare.length * CELL * CELL)} m² of it with no floor`,
+    });
+  }
+  return rows;
 }
 
 /** Points about a meter apart over a solid's rectangle, its edges pulled in 10 cm. */
@@ -210,7 +615,17 @@ function samples(s) {
   return out;
 }
 
-const ORDER = ['building', 'buried', 'overlap', 'floor', 'ground'];
+const ORDER = [
+  'building',
+  'clash',
+  'inside',
+  'bare',
+  'buried',
+  'overlap',
+  'floor',
+  'ground',
+  'flicker',
+];
 
 /** One short table: counts by kind, then up to `limit` rows of each. */
 export function formatRows(map, rows, limit = 20) {
@@ -222,8 +637,13 @@ export function formatRows(map, rows, limit = 20) {
   for (const k of ORDER) {
     const of = rows.filter((r) => r.kind === k);
     for (const r of of.slice(0, limit)) {
-      const what = r.b ? `${labelOf(map, r.a)}  ×  ${labelOf(map, r.b)}` : labelOf(map, r.a);
-      const depth = r.depth ? `  ${Math.round(r.depth * 100)} cm${r.note ? ` ${r.note}` : ''}` : '';
+      const what =
+        r.label ?? (r.b ? `${labelOf(map, r.a)}  ×  ${labelOf(map, r.b)}` : labelOf(map, r.a));
+      const depth = r.depth
+        ? `  ${Math.round(r.depth * 100)} cm${r.note ? ` ${r.note}` : ''}`
+        : r.note
+          ? `  ${r.note}`
+          : '';
       lines.push(`  ${k.padEnd(8)}  (${r.at})  ${what}${depth}`);
     }
     if (of.length > limit) lines.push(`  ${k.padEnd(8)}  … ${of.length - limit} more`);

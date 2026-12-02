@@ -271,7 +271,8 @@ describe('enemy hearing', () => {
       expect(s.enemy.ai!.awareness, `${d} m`).toBe(awareness);
       if (awareness === 'suspicious') expect(s.enemy.ai!.investigate, `${d} m`).toBe(investigate);
     }
-  });
+    // Four 340 m worlds' nav grids: past the default 5 s when the whole suite runs at once.
+  }, 20_000);
 
   it('hears a shot behind a wall as half as loud', () => {
     // 20 m: alert in the open, but only investigates through a wall.

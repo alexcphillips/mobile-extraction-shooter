@@ -111,7 +111,22 @@ function outer(rooms, s) {
   return false;
 }
 
-export function roomWalls({ rooms, openings = [], inside, outside, thick = 0.2 }) {
+/**
+ * `floor` (a color) also lays a drawn floor over the lowest rooms (those standing at the least
+ * yb), out under their walls, `floorTop` (FLOOR_TOP) above that, higher for a plinth: a building on bare ground otherwise shows
+ * grass inside (the user's report, 2026-12-02; the overlap check's `bare`). Upper storeys
+ * keep their builders' own slabs.
+ */
+export const FLOOR_TOP = 0.04;
+export function roomWalls({
+  rooms,
+  openings = [],
+  inside,
+  outside,
+  thick = 0.2,
+  floor,
+  floorTop = FLOOR_TOP,
+}) {
   const segs = segments(rooms);
   const xs = segs.filter((s) => s.axis === 'x');
   const zs = segs.filter((s) => s.axis === 'z');
@@ -197,6 +212,18 @@ export function roomWalls({ rooms, openings = [], inside, outside, thick = 0.2 }
         color: o.door.color ?? '#6a6e72',
       });
     }
+  if (floor) {
+    const low = Math.min(...rooms.map((r) => r.yb));
+    const rects = rooms
+      .filter((r) => r.yb === low)
+      .map(({ r: [x0, z0, x1, z1] }) => [
+        x0 - thick / 2,
+        z0 - thick / 2,
+        x1 + thick / 2,
+        z1 + thick / 2,
+      ]);
+    nodes.push(...union(rects, [], low, low + floorTop, floor, { collide: false }));
+  }
   return nodes;
 }
 

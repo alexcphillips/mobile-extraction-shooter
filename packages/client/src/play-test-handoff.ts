@@ -1,24 +1,16 @@
 import type { MapFile, PrefabFile } from '@mes/shared';
 
-/**
+/*
  * How the map editor hands the map as edited (and the prefabs, which may be edited too) to
- * the play-test page it opens in another tab: in localStorage, since a map with fine terrain
- * is too big for a URL. Dev only, like both pages.
+ * the play-test page it opens in another tab, and keeps its unsaved changes between visits.
+ * Both live in IndexedDB: a map with fine terrain is too big for a URL, and a big map, its
+ * prefabs and a draft or two (each two copies of a map) overflow localStorage's 5M
+ * characters, which made the Play button throw. Dev only, like both pages.
  */
+
 export interface PlayTestFiles {
   map: MapFile;
   prefabs: PrefabFile[];
-}
-
-const KEY = 'mes.playTest';
-
-export function writePlayTest(files: PlayTestFiles): void {
-  localStorage.setItem(KEY, JSON.stringify(files));
-}
-
-export function readPlayTest(): PlayTestFiles | null {
-  const json = localStorage.getItem(KEY);
-  return json ? (JSON.parse(json) as PlayTestFiles) : null;
 }
 
 /**
@@ -28,21 +20,95 @@ export function readPlayTest(): PlayTestFiles | null {
  */
 export type Draft = Record<string, { base: string; json: string }>;
 
-const draftKey = (mapFile: string): string => `mes.editorDraft.${mapFile}`;
+const DB = 'mes-map-editor';
+const STORE = 'handoff';
+const PLAY_TEST = 'playTest';
+const draftKey = (mapFile: string): string => `editorDraft.${mapFile}`;
 
-export function writeDraft(mapFile: string, draft: Draft): void {
+/** Where these were kept before IndexedDB, moved over on first read. */
+const OLD_PLAY_TEST = 'mes.playTest';
+const oldDraftKey = (mapFile: string): string => `mes.editorDraft.${mapFile}`;
+
+// One connection for the page, so writes land in the order they're made.
+let db: Promise<IDBDatabase> | null = null;
+
+function open(): Promise<IDBDatabase> {
+  db ??= new Promise<IDBDatabase>((resolve, reject) => {
+    const req = indexedDB.open(DB, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error ?? new Error('IndexedDB would not open'));
+  }).catch((err: unknown) => {
+    db = null;
+    throw err;
+  });
+  return db;
+}
+
+async function run<T>(
+  mode: IDBTransactionMode,
+  act: (s: IDBObjectStore) => IDBRequest<T>,
+): Promise<T> {
+  const d = await open();
+  return new Promise<T>((resolve, reject) => {
+    const tx = d.transaction(STORE, mode);
+    const req = act(tx.objectStore(STORE));
+    // A write counts once it's committed, not just queued.
+    tx.oncomplete = () => resolve(req.result);
+    tx.onerror = () => reject(tx.error ?? req.error ?? new Error('IndexedDB'));
+    tx.onabort = () => reject(tx.error ?? new Error('IndexedDB write aborted'));
+  });
+}
+
+const get = <T>(key: string): Promise<T | undefined> =>
+  run('readonly', (s) => s.get(key) as IDBRequest<T | undefined>);
+const put = (key: string, value: unknown): Promise<unknown> =>
+  run('readwrite', (s) => s.put(value, key));
+const remove = (key: string): Promise<unknown> => run('readwrite', (s) => s.delete(key));
+
+/** Moves a value left in localStorage by the old handoff into IndexedDB, freeing the space. */
+async function moveOld<T>(oldKey: string, key: string): Promise<T | undefined> {
+  let json: string | null;
   try {
-    if (Object.keys(draft).length) localStorage.setItem(draftKey(mapFile), JSON.stringify(draft));
-    else localStorage.removeItem(draftKey(mapFile));
+    json = localStorage.getItem(oldKey);
   } catch {
-    // Full, or blocked: the draft is a convenience, the save button is what counts.
+    return undefined;
+  }
+  if (json === null) return undefined;
+  const value = JSON.parse(json) as T;
+  await put(key, value);
+  localStorage.removeItem(oldKey);
+  return value;
+}
+
+/** Throws if it can't be kept, so the editor can say so rather than open an empty play-test. */
+export async function writePlayTest(files: PlayTestFiles): Promise<void> {
+  await put(PLAY_TEST, files);
+  try {
+    localStorage.removeItem(OLD_PLAY_TEST);
+  } catch {
+    // Blocked storage: nothing was there to clear.
   }
 }
 
-export function readDraft(mapFile: string): Draft | null {
+export async function readPlayTest(): Promise<PlayTestFiles | null> {
+  return (await get<PlayTestFiles>(PLAY_TEST)) ?? (await moveOld(OLD_PLAY_TEST, PLAY_TEST)) ?? null;
+}
+
+/** Keeps the draft, or clears it when there's nothing unsaved. Throws if it can't. */
+export async function writeDraft(mapFile: string, draft: Draft): Promise<void> {
+  if (Object.keys(draft).length) await put(draftKey(mapFile), draft);
+  else await remove(draftKey(mapFile));
+}
+
+/** The kept draft, or null when there's none or storage is blocked. */
+export async function readDraft(mapFile: string): Promise<Draft | null> {
   try {
-    const json = localStorage.getItem(draftKey(mapFile));
-    return json ? (JSON.parse(json) as Draft) : null;
+    return (
+      (await get<Draft>(draftKey(mapFile))) ??
+      (await moveOld<Draft>(oldDraftKey(mapFile), draftKey(mapFile))) ??
+      null
+    );
   } catch {
     return null;
   }

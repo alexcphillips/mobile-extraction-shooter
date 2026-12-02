@@ -1,0 +1,105 @@
+// The overlap check (scripts/map-overlaps.mjs) on small made-up maps: walls count as solids,
+// and a building set into its neighbor is flagged as `inside` (the user's report, 2026-12-02:
+// a welding shop built a meter into the tire shop beside it passed, as walls were left out and
+// thin parts may cut each other as joints).
+import { describe, expect, it } from 'vitest';
+import { checkMap } from '../map-overlaps.mjs';
+import { box, group, prefab } from './nodes.mjs';
+import { roomWalls } from './rooms.mjs';
+
+/** A flat map with these nodes. */
+const mapOf = (nodes) => ({
+  formatVersion: 4,
+  id: 'test',
+  name: 'test',
+  environment: { sky: '#9fb3c8', fogNear: 48, fogFar: 120 },
+  terrain: {
+    origin: [-40, -40],
+    cellSize: 4,
+    heights: Array.from({ length: 21 }, () => Array.from({ length: 21 }, () => 0)),
+    color: '#6b7a4a',
+  },
+  nodes,
+  zones: [],
+});
+
+/** A one-room building x0..x1, z0..z1, its door on +z. */
+const shed = (name, x0, z0, x1, z1, h = 3, floor = '#888888') =>
+  group(
+    name,
+    roomWalls({
+      floor,
+      rooms: [{ r: [x0, z0, x1, z1], yb: 0, yt: h }],
+      openings: [{ axis: 'x', c: z1, at: (x0 + x1) / 2, w: 1, y: 0, h: 2.1 }],
+      inside: '#999999',
+      outside: '#999999',
+    }),
+  );
+
+const kinds = (nodes) => checkMap(mapOf(nodes), 'test').rows.map((r) => r.kind);
+
+describe('the overlap check', () => {
+  it('flags a building set into its neighbor', () => {
+    // a meter of each inside the other, the second set back 2 m: their walls cross outlines
+    expect(kinds([shed('A', 0, 0, 10, 8), shed('B', 9, 2, 19, 10)])).toContain('inside');
+  });
+
+  it('flags two buildings run together in line', () => {
+    // the same depth: their long walls lie along each other, which is an overlap
+    expect(kinds([shed('A', 0, 0, 10, 8), shed('B', 9, 0, 19, 8)]).length).toBeGreaterThan(0);
+  });
+
+  it('passes two buildings standing apart', () => {
+    expect(kinds([shed('A', 0, 0, 10, 8), shed('B', 11, 0, 21, 8)])).not.toContain('inside');
+  });
+
+  it('passes a room built whole inside a shell', () => {
+    expect(kinds([shed('Shell', 0, 0, 20, 12, 5), shed('Room', 3, 3, 9, 8)])).not.toContain(
+      'inside',
+    );
+  });
+
+  it('passes a floor built over another', () => {
+    const upper = group(
+      'Upper',
+      roomWalls({
+        rooms: [{ r: [0, 0, 10, 8], yb: 3, yt: 6 }],
+        openings: [],
+        inside: '#999999',
+        outside: '#999999',
+      }),
+    );
+    expect(kinds([shed('Lower', -2, 0, 8, 8), upper])).not.toContain('inside');
+  });
+
+  it('counts walls as solids: a crate pushed into a wall is an overlap', () => {
+    expect(kinds([shed('A', 0, 0, 10, 8), prefab('crate', 5, -0.2, { id: 'crate' })])).toContain(
+      'overlap',
+    );
+  });
+
+  it('flags a building with no floor, the grass showing through', () => {
+    expect(kinds([shed('A', 0, 0, 10, 8, 3, false)])).toContain('bare');
+  });
+
+  it("passes a building with roomWalls' floor", () => {
+    expect(kinds([shed('A', 0, 0, 10, 8)])).not.toContain('bare');
+  });
+
+  it("flags a building set into another's open bay (a roof on columns, no walls)", () => {
+    // a store 0..10 with its bay 10..20 open, roofed; the neighbor's wall stands in the bay
+    const store = group('Store', [
+      ...roomWalls({
+        rooms: [{ r: [0, 0, 10, 8], yb: 0, yt: 4 }],
+        openings: [{ axis: 'x', c: 8, at: 5, w: 3, y: 0, h: 3 }],
+        inside: '#999999',
+        outside: '#999999',
+        floor: '#888888',
+      }),
+      box(10, 0, 20, 8, 4, 4.2, '#777777'),
+      box(19.6, 0, 20, 0.4, 0, 4, '#555555'),
+      box(19.6, 7.6, 20, 8, 0, 4, '#555555'),
+    ]);
+    expect(kinds([store, shed('B', 16, 2, 26, 10)])).toContain('inside');
+  });
+});

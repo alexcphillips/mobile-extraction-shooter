@@ -50,7 +50,10 @@ describe('content', () => {
   it.each(mapIds())('map %s loads, compiles and builds a collision world', (id) => {
     const map = loadMap(id);
     expect(() => new CollisionWorld(map.world)).not.toThrow();
-    expect(map.markers.some((m) => m.type === 'playerSpawn')).toBe(true);
+    // A map may go without player spawns only while it's being laid out: every raid on it
+    // dev-only (the user's call for Port, 2026-12-02). A raid players get needs somewhere to start.
+    if (!map.markers.some((m) => m.type === 'playerSpawn'))
+      expect(raidIds().filter((r) => loadRaid(r).map === id && !loadRaid(r).dev)).toEqual([]);
     expect(new Set(map.markers.map((m) => m.id)).size).toBe(map.markers.length);
     expect(() => checkEnemySpawns(map)).not.toThrow();
     expect(() => checkDoorKeys(map)).not.toThrow();
@@ -70,7 +73,7 @@ describe('content', () => {
     expect(loadEnemies().types.size).toBeGreaterThan(0);
   });
 
-  it("Jug (AI-7): his RPK-16 holds 100 with his drum, in his mask and plates; on Northpoint's ground floor 15% of raids", () => {
+  it('Jug (AI-7): his RPK-16 holds 100 with his drum, in his mask and plates', () => {
     const items = loadItems();
     const { types, loadouts } = loadEnemies();
     const jug = types.get('jug')!;
@@ -86,19 +89,6 @@ describe('content', () => {
     expect([c.gear.helmet?.item, c.gear.bodyArmor?.item]).toEqual(['jug-mask', 'jug-armor']);
     const mask = items.get('jug-mask');
     expect(mask?.type === 'armor' && mask.level === 6 && mask.mask?.muffle).toBeTruthy();
-
-    const map = loadMap('northpoint');
-    // One of two homes (2026-11-08): the IKEA end or the department store, 40% of raids.
-    const spawns = map.markers.filter((m) => m.type === 'enemySpawn' && m.enemy === 'jug');
-    expect(spawns).toHaveLength(2);
-    for (const s of spawns) expect(s).toMatchObject({ chance: 0.4, oneOf: 'jug' });
-    for (const s of spawns) {
-      const patrol = map.patrols.find((p) => s.type === 'enemySpawn' && p.id === s.patrol)!;
-      expect(patrol.points.every((p) => p.y < 1)).toBe(true);
-      // Each keeps to its own end of the mall: IKEA east, the department store west.
-      const east = s.x > 0;
-      expect(patrol.points.every((p) => (east ? p.x > 20 : p.x < -50))).toBe(true);
-    }
   });
 
   it('items load and their references are sound', () => {

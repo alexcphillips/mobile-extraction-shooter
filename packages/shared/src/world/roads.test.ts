@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { centerline, gradeRoads, roadStrip, ROAD } from './roads';
+import { centerline, gradeRoads, roadEnds, roadLifts, roadStrip, ROAD } from './roads';
 import { HeightGrid, type HeightGridDef } from './terrain';
 
 /** A 200 × 200 m grid of 2 m cells, its corners from `height`. */
@@ -156,5 +156,101 @@ describe('roadStrip', () => {
       expect(Math.hypot(s[k]! - s[k + 3]!, s[k + 2]! - s[k + 5]!)).toBeCloseTo(8, 6);
       expect(s[k + 1]! - g.heightAt(s[k]!, s[k + 2]!)).toBeCloseTo(ROAD.lift, 6);
     }
+  });
+});
+
+describe('roadLifts', () => {
+  it('draws overlapping roads a step apart, the earlier on top; the rest lowest', () => {
+    const t = grid(() => 0);
+    const roads = [
+      // a main road, a side road joining it, and one off on its own
+      {
+        points: [
+          [20, 100],
+          [180, 100],
+        ] as [number, number][],
+        width: 8,
+      },
+      {
+        points: [
+          [100, 40],
+          [100, 100],
+        ] as [number, number][],
+        width: 6,
+      },
+      {
+        points: [
+          [20, 20],
+          [60, 20],
+        ] as [number, number][],
+        width: 6,
+      },
+    ];
+    const lines = gradeRoads(t, t.heights, roads);
+    const [main, side, alone] = roadLifts(
+      lines,
+      roads.map((r) => r.width),
+    );
+    expect(main! - side!).toBeCloseTo(ROAD.stack, 6);
+    expect(side).toBeCloseTo(ROAD.lift, 6);
+    expect(alone).toBeCloseTo(ROAD.lift, 6);
+  });
+});
+
+describe('roadEnds', () => {
+  const line = (pts: [number, number][]) => {
+    const { x, z } = centerline(pts, 0);
+    return { x, z, y: x.map(() => 0) };
+  };
+  it('runs two roads on where they meet end to end at an angle, and nothing past a straight run', () => {
+    const [a, b] = roadEnds(
+      [
+        line([
+          [20, 100],
+          [100, 100],
+        ]),
+        line([
+          [100, 100],
+          [100, 20],
+        ]),
+      ],
+      [8, 8],
+    );
+    // At a right angle each runs on half the width.
+    expect(a![1]).toBeCloseTo(4);
+    expect(b![0]).toBeCloseTo(4);
+    expect(a![0]).toBe(0);
+    const [c, d] = roadEnds(
+      [
+        line([
+          [20, 100],
+          [100, 100],
+        ]),
+        line([
+          [100, 100],
+          [180, 100],
+        ]),
+      ],
+      [8, 8],
+    );
+    expect(c![1]).toBeCloseTo(0);
+    expect(d![0]).toBeCloseTo(0);
+  });
+  it('leaves ends that meet on a through road’s middle alone', () => {
+    const through = line([
+      [20, 100],
+      [180, 100],
+    ]);
+    const up = line([
+      [100, 100],
+      [100, 20],
+    ]);
+    const slant = line([
+      [100, 100],
+      [160, 40],
+    ]);
+    const [, u, s] = roadEnds([through, up, slant], [12, 8, 8]);
+    expect(u![0]).toBe(0);
+    expect(s![0]).toBe(0);
   });
 });

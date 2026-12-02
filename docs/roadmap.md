@@ -137,7 +137,7 @@ See design/maps/silver-creek.md for the layout and the user's calls (a Customs-s
 - 2026-11-17 (not a session): Silver Creek's loot pass: new tables `craftwork`, `craftwork-fine`, `fridge-home`, `till`; `household` lost its craftwork (every map); fridges, craftwork, household and the substation placed (silver-creek.md → Loot pass).
 - 2026-11-17 (not a session): the redo of the rest of the map: the west extracts made places (company gate, trailhead), an open-ground pass on the middle and east (runs over 40 m map-wide 2,365 → 827 m²), ridge loot (silver-creek.md → The west extracts, Open-ground pass, Ridge loot).
 - 2026-11-17 (not a session): eight spawn points round the edge with hard cover and no sight between neighbors, far-end extracts, enemy clearance from the spawns used (sim change, tested) (silver-creek.md → Spawns and extracts).
-- 2026-11-17 (not a session): the fake-cover scan made a map tool, `scripts/map-fake-cover.mjs` (tech/editors.md → Fake-cover scan); District (100, the areas' corner posts) and d2 (12) have findings of their own, not looked at.
+- 2026-11-17 (not a session): the fake-cover scan made a map tool, `scripts/map-fake-cover.mjs` (tech/editors.md → Fake-cover scan).
 - 2026-11-17 (not a session): the fake-cover pass over the rest of the map (silver-creek.md → Fake-cover pass): poles, wheels, logs, the crane's outriggers, the excavator's stick and more made solid; the jam's tangle kept drawn on purpose.
 - 2026-11-17 (not a session): the rail yard: an open boxcar at the dock, the caboose, section house and speeder shed made rooms, freight crates, the tower's bracing and chute solid, the portal dressed, loot and three quest spots (design/maps/silver-creek.md → Rail yard, dressed). New prefab `boxcar-open`.
 - 2026-11-17 (not a session): the teepee burner dressed; the jack ladder made solid as a dead-end ramp perch (the user's pick), the waste conveyor solid where the overlap check allows (design/maps/silver-creek.md → The sawmill core). New rule: no fake cover (level-design.md 6a).
@@ -179,49 +179,12 @@ Replace the Quaternius mannequin and clips with our own, **before the real armor
 - [ ] **CH-6. Upper-body actions,** played over any stance: aim and low ready, reload per gun class, knife ready and slash, grenade throw, each med, packing mags. Recoil, hands on the gun (IK) and turning to the aim stay in code. No animations for searching, levers or anything else that tells another player nothing. **The gun hold was retuned in CH-1** (sights at the eye, butt in the shoulder; tech/overview.md → Characters); knife ready, slash and empty hands are code poses there too, with the sim's arm zones per hold; left here: the hands' turns on the gun and knife (`HANDS`, once CH-2 has hands to judge). Re-measure shots to kill after any hold change.
 - [ ] **CH-7. Drop the pack.** Remove `mannequin.glb`, `scripts/build-character.mjs`, the GLB loading, the `@gltf-transform` and `meshoptimizer` dependencies if nothing else uses them, and update the docs.
 
-## District (planned 2026-11-12 with the user; "Northpoint v2" while planning)
-A new map, **replacing Northpoint (the user's call, 2026-11-12)**: **a suburban commercial district built on a hill, with the mall at its center**, built from scratch by generator script (the Silver Creek way) into `content/maps/district.json`. **Northpoint is not touched**; which one stays is decided after v2 plays. Story: **an evacuation point that was overrun**. Areas, size, in-between rules and building depths: design/maps/district.md (every DS session reads its summary first). As before, the user places spawns and loot.
-
-**Bones first (the user's call):** POIs as boxes, roads and terrain heights are built, walked and discussed before any detail. The layout lives in one table in the generator (POI positions, footprints, levels, gaps), so stretching or squeezing the map after a review is a re-run. Nothing after DS-3 starts until the user approves the bones. **Every hand-over to the user (DS-3's walk and each later review) needs `node scripts/map-overlaps.mjs district` to pass first** (level-design.md → Review checklist).
-
-- 3 finished sessions (DS-1, the sketch; DS-2, the bones graybox; RD-1, roads by hand and the ownership split).
-
-- [ ] **DS-3. Bones review with the user.** *(2026-11-12: the first walk rejected the generated ground and roads; since RD-1 the user shapes the terrain and draws the roads by hand, then walks it again.)* Measured in the sim: walking and sprinting times between areas and edge to edge, the routes around and through the mall, open crossings over 40 m, lines of 70 m+, AI reach between levels, a first triangle and draw-call count. **Before the walk, the overlap check passes:** on 2026-11-14 it listed 30, every mall stair (main, department store, cinema) through its floor slab with no stairwell cut, and the garage ramps through the garage floors; fix them in `district-build.mjs`. The user walks it; we discuss the flow and adjust the table (size included). **The user approves the bones here.**
-  - **Read:** DS-2's notes (archive) and design/maps/district.md → The bones graybox. Walk it from the raid list in a dev build (District, tagged test) or `/editor?map=district` → Play; `node scripts/map-report.mjs district` and `node scripts/district-probe.mjs` measure it. Change the table on the board (`/layout?map=district`), then `node scripts/gen-district.mjs`.
-  - **Read:** level-design.md; MK-4's notes (the report does the measuring).
-- [ ] **DS-4. Long-range pathfinding** (AI-4's open question): a coarse graph over the nav grid's regions, so long searches across a district stay cheap on a phone. Before any AI work.
-  - **Read:** tech/shared-sim.md (navigation); design/ai.md.
-- [ ] **DS-5. The mall's shell and service network.** Floors, the slope's two entry levels, storefront grid, employee halls, stockrooms, electrical, trash and security rooms, staff stairs, locked security doors and breakable access points.
-- [ ] **DS-6. The mall court.** The indoor garden, the helicopter crash, the bridges, the checkpoint and field hospital; lines held near 30 m.
-- [ ] **DS-7. The department store** (the user's spec: two floors, central opening, stockroom on the service corridor, receiving with a roll-up door, damaged upper floor) **and the cinema wing.**
-- [ ] **DS-8. The mall's key stores and shuttered stores.** Each its own plan; generated alternatives for the user to pick from. Props are the user's detail pass.
-- [ ] **DS-9. The roof terrace, the parking garage and the glass connector bridge.**
-- [ ] **DS-10. The plaza (restaurant court, jeweler, bank, phone repair) and the hotel** (the command post and the boss's ground).
-- [ ] **DS-11. The service quarter:** docks, the warehouse, substation, container stacks.
-- [ ] **DS-12. The furniture store and the construction site.** The store is built on d2 (2026-11-16: showroom maze, the depot as the high-risk loot area; design/maps/d2.md → The furniture store). Open: the construction site.
-- [ ] **DS-13. The strip row, gas station and surface lot** (the convoy wreck, armored vehicle, abandoned landing zone).
-- [ ] **DS-14. The in-between:** the evacuation jam, terraces and stair cascades, the underpass, the culvert, service alleys, small structures, landscaping, evacuation leftovers; the 40 m rule measured. Split in two if it's too big.
-- [ ] **DS-15. AI.** Scavs where the story puts them, patrols through the in-between and the mall's upper level, PMC points of interest, the boss at the hotel.
-  - **Read:** design/ai-scavs-pmcs-bosses.md.
-- [ ] **DS-16. Palette, finish and performance.** Its own palette (the approved mall finishes reused where they fit); triangles and draw calls against Northpoint and Silver Creek; a naming pass so every business name is made up.
-- [ ] **DS-17. The freight elevator (built on d2 2026-11-16; open: a ranged buzzer, the AI's response, substation power; see design/maps/d2.md) (2026-11-12; replaces the rotating raid events, which the user scrapped for something consistent):** a switch near the warehouse opens a freight elevator after 10–20 s. Starting it sounds a **local warning buzzer**, heard well around the warehouse, which the AI hears as a loud sound; there are **no long global alarms** (annoying in playtests). The user's design: shallow, a door opening on loose loot, reusing Northpoint's freight elevator and switch; the fighting is in the warehouse. Open: how enemies respond (the user: spawns triggered around the warehouse; Claude: a standing scav guard, the buzzer heard by the AI, and a response squad walking in from out of sight), where the switch is, and whether it needs the substation's power. Details in design/maps/district.md.
-
-Then the user: spawns, extractions, loot, quests. **Open:** whether District replaces Northpoint (quests, server tests and the raid id use `northpoint`) or both stay; raid length (about 25 minutes, to confirm in DS-3).
-
 ## Port (planned 2026-11-25 with the user)
-The big six-party map: a harbor with ten places in three tiers, built by `scripts/gen-port.mjs` the Silver Creek way. Purpose, places and rules: [features/maps/port.md](features/maps/port.md). The bones are built (massing boxes, terrain, sea and quays, roads and rail, the boardable ship, the dry dock's basin, spawns and test extracts). Every session re-runs the generator, passes the overlap check and reads `node scripts/map-report.mjs port` before handing over.
+The big six-party map, built as the user's reference image is (its eleven places, buildings, roads, lots, grass and coast) by `scripts/gen-port.mjs`. Purpose and rules: [features/maps/port.md](features/maps/port.md). Built so far: the whole layout as massing, the cargo ship's, the docks buildings', the Main Warehouse's, the Customs Office's, the Harbor Offices' and the Shipyard Workshop's insides, the Container Yard's blocks, the Fuel Depot, the Worker Barracks, the Maintenance Facility, the Storage Sheds and the North Checkpoint, and an in-between that fits each area, the boardable cargo ship, the moored ship, cranes, woods, the image's vehicles and cargo, the generated in-between, spawns with their cover, and the image's four extractions. Every session re-runs the generator, passes the overlap check, reads `node scripts/map-report.mjs port`, and checks its changes on an overlay of the image before handing over.
 
-- [ ] **PT-1. Bones walk with the user.** Dev build, raid list → Port. Settle the size (whether to grow it for 150 m spawns), the name, the places' footprints, and the roads. Change the generator's tables and re-run.
-- [ ] **PT-2. The in-between.** Open ground is the bones' worst number: break runs over 40 m with vehicles, cargo, stacks and walls, except the named long crossings (the ship to the dry dock, the tower's south side). Add hard cover at each spawn, and pieces that block the sightline between neighboring spawns.
+- [ ] **PT-1. Walk with the user.** Dev build, raid list → Port. Settle the name, and anything that reads differently from the image.
   - **Read:** level-design.md (Principles 5, 6 and 11; the open-ground check).
-- [ ] **PT-3. The ship.** Holds dressed, the engine room under the aft deck, the superstructure's rooms and stairs, the bridge as an exposed perch, the forecastle. The boss's ground.
-- [ ] **PT-4. The dry dock.** The workshop hall, the hull's insides, the space under the keel, the pump house and the gate's machinery.
-- [ ] **PT-5. The warehouse.** The rack hall and the cold store (freezer rooms, strip curtains, short lines), the loading dock, a bonded cage.
-- [ ] **PT-6. Customs.** Office floors, the truck inspection hall, the seizure vault (keyed), the compound.
-- [ ] **PT-7. The control tower.** Office floors, the server and camera rooms, the tower's stair and its top as a perch seen from everywhere.
-- [ ] **PT-8. The secondaries:** the container yard (real containers, the crane's cab perch), the coast guard station (boathouse, radar room, the keyed armory away from spawns), the dorms (rooms, the infirmary, the upstairs bridges), the lockups (keyed units), the fuel depot (bunds, pump house). Split this session if it's too big.
-- [ ] **PT-9. The minis.**
-- [ ] **PT-10. AI.** Scavs, PMC squads starting from unused spawn points, points of interest, the boss on the ship. Do DS-4 (long-range pathfinding) first: the map's nav is about 2.5 times Silver Creek's.
+- [ ] **PT-10. AI.** Scavs, PMC squads starting from unused spawn points, points of interest. Do DS-4 (long-range pathfinding) first: the map's nav is about 4.5 times Silver Creek's.
 - [ ] **PT-11. Palette, finish and performance.**
 
 Then the user: loot, final extractions, quests.
@@ -332,7 +295,7 @@ The brief is in features/vendors-and-quests.md → Planned. **Each objective kin
 - [ ] **QO-7. Place, mark, interact and stash.** Quest spots on maps with a kind (place, interact, stash), hold-to-use with an overlay per kind, a time window from the raid's start, placing a quest-inventory item, leaving regular items. Power is a kind that does nothing yet. Editor fields, tests.
   - **Read:** design/controls.md (use button); tech/editors.md; QO-6's notes.
 - [ ] **QO-8. Extraction objectives and conditions.** Extraction zones get requirements: pay x, or no backpack. The extract objective (by a given exit, or with FIR worth ≥ x), "search a place" (enter a loot area or open a container), raid-wide modifiers. Tests.
-  - **Read:** design/raids-and-maps.md (Extraction); design/maps/district.md if the freight elevator is placed.
+  - **Read:** design/raids-and-maps.md (Extraction).
 - [ ] **QO-9. Gun stats and build objectives.** The shown stats from QO-1 (ergonomics, stability, weight, capacity, range) in the gun's details panel, then the build objective (thresholds and named attachments, checked against stash guns). Editor fields, tests.
   - **Read:** design/combat.md (attachments, stats); design/inventory-and-ui.md (Item details).
 - [ ] **QO-10. Vendor objectives and rep trade-offs.** A "reach level n with a vendor" objective, and rewards that take rep from other vendors. Editor fields, tests.

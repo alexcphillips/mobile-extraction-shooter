@@ -56,7 +56,6 @@ describe('layout board (MK-3)', () => {
   it('every layout file loads', () => {
     const layouts = loadById(LAYOUT_FORMAT, files);
     expect(layouts.size).toBe(Object.keys(files).length);
-    expect(layouts.has('district')).toBe(true);
   });
 
   it('draws every kind of piece, tagged for picking, with text escaped', () => {

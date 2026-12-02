@@ -61,6 +61,8 @@ export { HeightGrid, holeFlags, type HeightGridDef, type SurfaceHit } from './wo
 export {
   centerline,
   gradeRoads,
+  roadEnds,
+  roadLifts,
   roadStrip,
   ROAD,
   type RoadLine,

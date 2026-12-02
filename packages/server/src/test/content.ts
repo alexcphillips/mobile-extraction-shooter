@@ -2,10 +2,19 @@
  * Content the server tests add to the bundle (2026-11-09, when the test map and its two
  * quests were deleted): quests with objectives in a raid, since no real quest has one yet,
  * and a quest item for one of them, since no real item is one.
- * They're on Northpoint (the server never loads a map, so its markers are only names
- * here). Added by setup.ts in tests only; never in content/ or the deployed bundle.
+ * They're on Silver Creek (the server never loads a map, so its markers are only names
+ * here). And a raid locked to level 2, since no real raid is (the party tests start it).
+ * Added by setup.ts in tests only; never in content/ or the deployed bundle.
  */
 export const testContent: Record<string, unknown> = {
+  'content/raids/test-locked.json': {
+    formatVersion: 1,
+    id: 'test-locked',
+    name: 'Locked test',
+    map: 'silver-creek',
+    duration: 1200,
+    minLevel: 2,
+  },
   'content/items/test-notes-item.json': {
     formatVersion: 11,
     id: 'test-notes-item',
@@ -29,7 +38,7 @@ export const testContent: Record<string, unknown> = {
         id: 'notes',
         type: 'extract',
         item: 'test-notes-item',
-        map: 'northpoint',
+        map: 'silver-creek',
         spots: ['test-notes-spot'],
         text: 'Get out with the test notes',
       },
@@ -46,7 +55,7 @@ export const testContent: Record<string, unknown> = {
       {
         id: 'find-radio',
         type: 'investigate',
-        map: 'northpoint',
+        map: 'silver-creek',
         marker: 'test-radio',
         text: 'Find the radio',
       },

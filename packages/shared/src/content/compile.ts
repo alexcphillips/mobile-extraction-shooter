@@ -9,7 +9,7 @@ import type {
   SwitchDef,
 } from '../world/collision-world';
 import { HeightGrid, holeFlags } from '../world/terrain';
-import { gradeRoads, roadStrip, ROAD } from '../world/roads';
+import { gradeRoads, roadEnds, roadLifts, roadStrip, ROAD } from '../world/roads';
 import { ContentError } from './format';
 import { loftRing } from './hull';
 import { wallPieces } from './walls';
@@ -458,10 +458,15 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
   };
   // Roads grade the ground under them (RD-1): everything after stands on the graded ground.
   const roadLines = gradeRoads(terrain, terrain.heights, map.roads ?? []);
+  // Overlapping roads drawn a step apart, the earlier on top (roadLifts).
+  const widths = (map.roads ?? []).map((r) => r.width);
+  const lifts = roadLifts(roadLines, widths);
+  // Ends that land on another road run on into it, so no wedge of ground shows (roadEnds).
+  const ends = roadEnds(roadLines, widths);
   const roads: CompiledRoad[] = (map.roads ?? []).map((r, k) => ({
     id: r.id,
     color: hex(r.color ?? ROAD.color),
-    strip: roadStrip(terrain, terrain.heights, roadLines[k]!, r.width),
+    strip: roadStrip(terrain, terrain.heights, roadLines[k]!, r.width, lifts[k], ends[k]),
   }));
   const scope = slotColors(map.colors ?? {});
   // The map's own water covers the whole terrain.

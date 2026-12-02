@@ -28,8 +28,8 @@ function end(gear: Gear, how: EndRaidRequest['how'] = 'extracted'): EndRaidReque
 describe('raids', () => {
   it('opens a raid and locks the profile until it ends', async () => {
     const client = await signedIn();
-    const started = await client.ok('POST', '/raids', { raid: 'northpoint' });
-    expect(started.raid?.raid).toBe('northpoint');
+    const started = await client.ok('POST', '/raids', { raid: 'silver-creek' });
+    expect(started.raid?.raid).toBe('silver-creek');
     expect(started.version).toBe(2);
     const put = await client.fails('PUT', '/profile', {
       version: started.version,
@@ -40,7 +40,7 @@ describe('raids', () => {
 
   it('keeps everything after extracting', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     const after = await client.ok('POST', `/raids/${raid!.id}/end`, end(looted(profile.gear)));
     expect(after.raid).toBeNull();
     expect(after.profile.gear.primary1?.item).toBe('m416');
@@ -53,7 +53,7 @@ describe('raids', () => {
   it('keeps only the knife and the vault after dying or going missing', async () => {
     for (const how of ['killed', 'mia'] as const) {
       const client = await signedIn();
-      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'northpoint' });
+      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'silver-creek' });
       const after = await client.ok(
         'POST',
         `/raids/${raid!.id}/end`,
@@ -71,7 +71,7 @@ describe('raids', () => {
   it('keeps everything after a death with the keep-gear cheat, on the dev server only', async () => {
     for (const admin of [true, false]) {
       const client = await signedIn(admin);
-      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'northpoint' });
+      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'silver-creek' });
       const after = await client.ok('POST', `/raids/${raid!.id}/end`, {
         ...end(looted(profile.gear), 'killed'),
         keepGear: true,
@@ -82,7 +82,7 @@ describe('raids', () => {
 
   it('takes the same result twice, but not a different one', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     const result = end(looted(profile.gear));
     const first = await client.ok('POST', `/raids/${raid!.id}/end`, result);
     const again = await client.ok('POST', `/raids/${raid!.id}/end`, result);
@@ -96,8 +96,8 @@ describe('raids', () => {
 
   it('counts a raid that never reported as missing when the next one starts', async () => {
     const client = await signedIn();
-    const first = await client.ok('POST', '/raids', { raid: 'northpoint' });
-    const second = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    const first = await client.ok('POST', '/raids', { raid: 'silver-creek' });
+    const second = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     expect(second.raid?.id).not.toBe(first.raid?.id);
     expect(second.profile.gear.primary1).toBeNull();
     expect(second.profile.gear.knife?.item).toBe('knife');
@@ -112,7 +112,7 @@ describe('raids', () => {
 
   it('counts a raid that never reported as missing when asked, unlocking the profile', async () => {
     const client = await signedIn();
-    const { raid } = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    const { raid } = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     const after = await client.ok('POST', `/raids/${raid!.id}/abandon`);
     expect(after.raid).toBeNull();
     expect(after.profile.gear.primary1).toBeNull();
@@ -127,7 +127,7 @@ describe('raids', () => {
 
   it('applies sanity limits to results', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     const path = `/raids/${raid!.id}/end`;
 
     const forged = looted(profile.gear);
@@ -155,7 +155,7 @@ describe('raids', () => {
 
   it('gives PMC XP for the kills and searches reported (2026-11-11)', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     expect(profile.xp).toBe(0);
     const after = await client.ok('POST', `/raids/${raid!.id}/end`, {
       ...end(profile.gear),
@@ -168,7 +168,7 @@ describe('raids', () => {
 
   it('refuses XP reports past the limits', async () => {
     const client = await signedIn();
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     const path = `/raids/${raid!.id}/end`;
     const three = [{ enemy: 'scav' }, { enemy: 'scav' }, { enemy: 'scav' }];
     expect(
@@ -191,7 +191,7 @@ describe('raids', () => {
   it("refuses unknown raids and other players' raids", async () => {
     const client = await signedIn();
     expect((await client.fails('POST', '/raids', { raid: 'moon' })).error).toBe('invalid');
-    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'northpoint' });
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'silver-creek' });
     const other = new TestClient(client.env);
     await other.register('bob');
     expect((await other.fails('POST', `/raids/${raid!.id}/end`, end(profile.gear))).error).toBe(

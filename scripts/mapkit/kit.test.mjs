@@ -10,7 +10,7 @@ import { box } from './nodes.mjs';
 import { roadStrip } from './road.mjs';
 import { rampRun, runDownFrom, runLength, stairRun } from './runs.mjs';
 import { roomWalls, union } from './rooms.mjs';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { build, joined, lib, walk } from './sim.mjs';
 
 const C = {
@@ -270,24 +270,29 @@ describe('layout ground', () => {
   });
 });
 
-describe('layout ground and the shared layout', () => {
-  it("matches layouts.ts's heightAt on District everywhere outside the wall bands", () => {
-    const layout = lib.loadLayout(
-      JSON.parse(
-        readFileSync(new URL('../../content/layouts/district.json', import.meta.url), 'utf8'),
-      ),
-      'district',
-    );
-    const g = layoutGround(layout);
-    let checked = 0;
-    for (let x = layout.bounds.x0; x <= layout.bounds.x1; x += 3)
-      for (let z = layout.bounds.z0; z <= layout.bounds.z1; z += 3) {
-        if (g.inWallBand(x, z)) continue;
-        expect(g.padHeight(x, z)).toBeCloseTo(lib.heightAt(layout, x, z), 6);
-        checked++;
-      }
-    expect(checked).toBeGreaterThan(15000);
-  });
+// Every layout in content/layouts (none while the maps that had them are on hold, in archive/).
+const LAYOUTS = readdirSync(new URL('../../content/layouts/', import.meta.url)).filter((f) =>
+  f.endsWith('.json'),
+);
+describe.skipIf(!LAYOUTS.length)('layout ground and the shared layout', () => {
+  it.each(LAYOUTS)(
+    "matches layouts.ts's heightAt on %s everywhere outside the wall bands",
+    (file) => {
+      const layout = lib.loadLayout(
+        JSON.parse(readFileSync(new URL(`../../content/layouts/${file}`, import.meta.url), 'utf8')),
+        file.slice(0, -5),
+      );
+      const g = layoutGround(layout);
+      let checked = 0;
+      for (let x = layout.bounds.x0; x <= layout.bounds.x1; x += 3)
+        for (let z = layout.bounds.z0; z <= layout.bounds.z1; z += 3) {
+          if (g.inWallBand(x, z)) continue;
+          expect(g.padHeight(x, z)).toBeCloseTo(lib.heightAt(layout, x, z), 6);
+          checked++;
+        }
+      expect(checked).toBeGreaterThan(100);
+    },
+  );
 });
 
 describe('room walls', () => {

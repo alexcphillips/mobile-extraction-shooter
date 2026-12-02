@@ -111,7 +111,7 @@ describe('friends', () => {
     await befriend(ana!, bob!, 'bob');
     await json(bob!, 'POST', '/presence', { device: 'pc' });
     expect((await friendsOf(ana!)).friends[0]).toMatchObject({ activity: 'menu', device: 'pc' });
-    await bob!.ok('POST', '/raids', { raid: 'northpoint' });
+    await bob!.ok('POST', '/raids', { raid: 'silver-creek' });
     expect((await friendsOf(ana!)).friends[0]!.activity).toBe('raid');
     expect((await bob!.fails('POST', '/presence', { device: 'fridge' })).error).toBe('bad-request');
   });
@@ -127,7 +127,7 @@ describe('friends', () => {
     expect(seen).toMatchObject({ friendCount: 2, friendsOnline: 0, friendRequests: 1 });
     await json(bob!, 'POST', '/presence', { device: 'phone' });
     // In a raid counts as online too; dee, only asking, isn't counted.
-    await cas!.ok('POST', '/raids', { raid: 'northpoint' });
+    await cas!.ok('POST', '/raids', { raid: 'silver-creek' });
     await json(dee!, 'POST', '/presence', { device: 'pc' });
     seen = await json<PartyResponse>(ana!, 'POST', '/presence', { device: 'pc' });
     expect(seen).toMatchObject({ friendCount: 2, friendsOnline: 2, friendRequests: 1 });
@@ -213,10 +213,12 @@ describe('the party', () => {
     const bobId = joined.members[1]!.id;
     const ready = await json<PartyResponse>(bob!, 'POST', '/party/ready', { ready: true });
     expect(ready.party!.members[1]!.ready).toBe(true);
-    expect((await bob!.fails('POST', '/party/raid', { raid: 'northpoint' })).error).toBe('invalid');
+    expect((await bob!.fails('POST', '/party/raid', { raid: 'silver-creek' })).error).toBe(
+      'invalid',
+    );
     expect((await ana!.fails('POST', '/party/raid', { raid: 'nope' })).error).toBe('not-found');
-    const picked = await json<PartyResponse>(ana!, 'POST', '/party/raid', { raid: 'northpoint' });
-    expect(picked.party!.raid).toBe('northpoint');
+    const picked = await json<PartyResponse>(ana!, 'POST', '/party/raid', { raid: 'silver-creek' });
+    expect(picked.party!.raid).toBe('silver-creek');
     expect(picked.party!.members[1]!.ready).toBe(false);
     expect((await bob!.fails('POST', '/party/kick', { account: bobId })).error).toBe('invalid');
     const kicked = await json<PartyResponse>(ana!, 'POST', '/party/kick', { account: bobId });
@@ -237,7 +239,7 @@ describe('the party', () => {
     // Cat is in a raid that started 10 minutes ago.
     await db
       .prepare(
-        "INSERT INTO raids (id, account_id, raid, started_at) VALUES ('r1', ?, 'northpoint', ?)",
+        "INSERT INTO raids (id, account_id, raid, started_at) VALUES ('r1', ?, 'silver-creek', ?)",
       )
       .bind(catId, Date.now() - 10 * 60_000)
       .run();
@@ -322,7 +324,7 @@ describe('starting a party raid', () => {
     await json(bob!, 'POST', '/party/join', { code });
     await json(ana!, 'POST', '/presence', { device: 'pc' });
     await json(bob!, 'POST', '/presence', { device: 'pc' });
-    await json(ana!, 'POST', '/party/raid', { raid: 'northpoint' });
+    await json(ana!, 'POST', '/party/raid', { raid: 'test-locked' });
     await json(bob!, 'POST', '/party/ready', { ready: true });
     const level2 = xpForLevel(2);
     await ana!.env.DB.prepare(

@@ -5,6 +5,8 @@ import {
   compileNodes,
   concreteBase,
   gradeRoads,
+  roadEnds,
+  roadLifts,
   roadStrip,
   type CompiledBuilding,
   type CompiledMap,
@@ -398,11 +400,23 @@ export class EditorView {
     const sky = this.scene.background;
     this.scene.background = null;
     only([this.root, this.bases]);
+    // Only closed solids count toward the caps (shapes, doors, bases: this.material). An open
+    // surface, a water sheet or a marker, counts one way only and would cap everything it
+    // spans: a sea over the whole map turned the whole cut view gray (2026-11-30).
+    const open: THREE.Object3D[] = [];
+    for (const g of [this.root, this.bases])
+      g.traverse((o) => {
+        if (o instanceof THREE.Mesh && o.visible && o.material !== this.material) {
+          o.visible = false;
+          open.push(o);
+        }
+      });
     for (const m of this.capCount) {
       this.scene.overrideMaterial = m;
       r.render(this.scene, this.camera);
     }
     this.scene.overrideMaterial = null;
+    for (const o of open) o.visible = true;
     this.cap.position.set(this.camera.position.x, this.cutY, this.camera.position.z);
     r.render(this.capScene, this.camera);
     only(over);
@@ -610,11 +624,26 @@ export class EditorView {
       (m as THREE.Mesh).geometry.dispose();
       this.roadMeshes.remove(m);
     }
+    // As the game draws them: overlapping roads a step apart (roadLifts).
+    const lifts =
+      lines.length === this.roads.length
+        ? roadLifts(
+            lines,
+            this.roads.map((r) => r.width),
+          )
+        : [];
+    const ends =
+      lines.length === this.roads.length
+        ? roadEnds(
+            lines,
+            this.roads.map((r) => r.width),
+          )
+        : [];
     this.roads.forEach((r, k) => {
       const line = lines[k];
       if (!line) return;
       const b = new TriangleBuilder(true);
-      const strip = roadStrip(shown, shown.heights, line, r.width);
+      const strip = roadStrip(shown, shown.heights, line, r.width, lifts[k], ends[k]);
       b.strip(strip, 0, strip.length / 6 - 1, hex(r.color ?? ROAD.color));
       const mesh = new THREE.Mesh(b.build(), this.baked);
       mesh.userData.road = k;
