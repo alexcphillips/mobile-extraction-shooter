@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { countItems, defaultSettings } from '@mes/shared';
+import {
+  countItems,
+  createGear,
+  defaultSettings,
+  QUICK_EQUIP_RELOADS,
+  quickEquip,
+} from '@mes/shared';
 import { AUTH, hashPassword, verifyPassword } from './auth';
 import { loadItems } from './content';
 import { testEnv } from './test/d1';
@@ -37,7 +43,7 @@ describe('register', () => {
     expect(me.profile.gear.primary1?.item).toBe('m416');
   });
 
-  it('starts a new player with four full kits, one of them on', async () => {
+  it('starts a new player with three full kits, one of them on', async () => {
     const client = new TestClient(testEnv());
     const { profile } = await client.register();
     const counts = countItems(loadItems(), profile);
@@ -46,21 +52,42 @@ describe('register', () => {
       'm9a3',
       'tactical-vest',
       'steel-helmet',
-      'm12-patrol-rig',
-      'medium-backpack',
+      'mako-12-tactical-rig',
+      'highline-molle-pack',
       'field-first-aid-kit',
       'splint',
       'surgery-kit',
     ]) {
-      expect(counts.get(id), id).toBe(4);
+      expect(counts.get(id), id).toBe(3);
     }
-    expect(counts.get('bandage')).toBe(8);
-    // Three stacks a kit, plus the 30 in each rifle; 45 a kit, plus the 17 in each pistol.
-    expect(counts.get('ammo-556x45')).toBe(4 * (3 * 60 + 30));
-    expect(counts.get('ammo-9mm')).toBe(4 * (45 + 17));
+    expect(counts.get('bandage')).toBe(6);
+    // Each kit has the spare magazines quick equip wants (QUICK_EQUIP_RELOADS), so every
+    // stash kit can be quick-equipped after losing the one worn; one more is in each gun.
+    expect(counts.get('m416-mag')).toBe(3 * (1 + QUICK_EQUIP_RELOADS));
+    expect(counts.get('m9a3-mag')).toBe(3 * (1 + QUICK_EQUIP_RELOADS));
+    // A kit's rounds: in the gun, in its spare magazines, and loose.
+    expect(counts.get('ammo-556x45')).toBe(3 * (30 + 3 * 30 + 90));
+    expect(counts.get('ammo-9mm')).toBe(3 * (17 + 3 * 17 + 34));
     expect(profile.gear.primary1?.mag).toBe(30);
     expect(profile.gear.primary1?.loaded).toBeUndefined(); // its own round, the blue M855
     expect(profile.gear.sidearm?.mag).toBe(17);
+  });
+
+  it('quick equips a full kit after each of the two stash kits is needed', async () => {
+    const client = new TestClient(testEnv());
+    const { profile } = await client.register();
+    const items = loadItems();
+    for (let death = 1; death <= 2; death++) {
+      // Everything worn and carried is lost; the knife stays.
+      const knife = profile.gear.knife;
+      profile.gear = createGear(true);
+      profile.gear.knife = knife;
+      expect(quickEquip(profile, items), `death ${death}`).toBe('equipped');
+      expect(profile.gear.primary1?.item).toBe('m416');
+      expect(profile.gear.sidearm?.item).toBe('m9a3');
+      expect(profile.gear.rig?.item).toBe('mako-12-tactical-rig');
+      expect(profile.gear.backpack?.item).toBe('highline-molle-pack');
+    }
   });
 
   it('sets a Secure cookie over HTTPS', async () => {

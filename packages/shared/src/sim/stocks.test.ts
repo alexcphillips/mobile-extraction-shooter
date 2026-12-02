@@ -167,6 +167,14 @@ describe('folding', () => {
     expect(stockFolds(items, createWeapon(items, 'folder', ['folding-stock']))).toBe(true);
   });
 
+  it('anything but a gun has no stock to fold, and a fold action on it does nothing', () => {
+    // The details panel asks this of every selected item.
+    expect(stockFolds(items, createItem(items, 'surgery'))).toBe(false);
+    const { act, pack, inPack } = setup();
+    placeAt(items, pack, createItem(items, 'surgery'), 0, 0, false);
+    expect(act({ type: 'fold', gun: inPack(0, 'surgery'), folded: true })).toBe(false);
+  });
+
   it('a stock going on a gun with its factory stock folded leaves it unfolded', () => {
     const gun = createWeapon(items, 'folder');
     gun.folded = true;

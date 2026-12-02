@@ -102,4 +102,24 @@ describe('the overlap check', () => {
     ]);
     expect(kinds([store, shed('B', 16, 2, 26, 10)])).toContain('inside');
   });
+
+  it('flags two buildings whose walls cross, however little (no joint allowance between them)', () => {
+    // B's corner 0.8 m into A's: their walls cross in an X
+    expect(kinds([shed('A', 0, 0, 10, 8), shed('B', 9.2, 7.2, 19, 15)])).toContain('clash');
+  });
+
+  it("passes a wall that ends inside another building's wall (a T, as a skybridge meets a block)", () => {
+    const bridge = group('Bridge', [box(10, 3.9, 16, 4.1, 0, 3, '#777777')]);
+    const link = group(
+      'Link',
+      roomWalls({
+        rooms: [{ r: [10, 2, 16, 6], yb: 0, yt: 3 }],
+        openings: [{ axis: 'z', c: 16, at: 4, w: 1, y: 0, h: 2.1 }],
+        inside: '#999999',
+        outside: '#999999',
+        floor: '#888888',
+      }),
+    );
+    expect(kinds([shed('A', 0, 0, 10, 8), bridge, link])).not.toContain('clash');
+  });
 });

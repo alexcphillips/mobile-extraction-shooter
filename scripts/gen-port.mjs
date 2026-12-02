@@ -648,7 +648,7 @@ const PLACES = [
     // square to the map (the user's call), not at the image's few degrees
     nodes: [
       fitted('Garage', [711.5, 676], 0, maintenanceGarage({ C, L: mi(93), D: mi(102) })),
-      fitted('Workshop', [870, 722.5], 0, maintenanceShop({ C, L: m(168), D: m(85) })),
+      fitted('Workshop', [874.5, 722.5], 0, maintenanceShop({ C, L: m(168), D: m(85) })),
       fitted('Oil store', [712.5, 753.5], 0, oilStore({ C, L: m(41), D: m(23) })),
     ],
     extra: [placedAt('gantry-crane', [1007, 733], { id: 'maintenance-rig' })],
@@ -666,7 +666,8 @@ const PLACES = [
       // apart from the image's spots: both at their size, Shed 1's open bay reached into Shed 2
       // its racks need its length; its depth at the image's size leaves the huts room
       fitted('Shed 2', [1747, 812], 8, storageShedTwo({ C, L: m(120), D: mi(95) })),
-      fitted('Huts', [1831, 913], 8, storageHuts({ C, L: m(45), D: m(60) })),
+      // turned along the strip south of Shed 2: their line wouldn't fit between it and the shore
+      fitted('Huts', [1800, 900], 98, storageHuts({ C, L: m(45), D: m(60) })),
     ],
     label: [1690, 700],
   },
@@ -877,15 +878,15 @@ const HOUSES = [
   ),
   fitted(
     'House north 1',
-    [1000, 121], // north of the image's, clear of the Customs Office (kept at its size)
+    [1000, 116.5], // north of the image's, clear of the Customs Office (kept at its size)
     180,
     house({ C, id: 'house-north-1', name: 'House', L: mi(30), D: mi(22) }),
   ),
   fitted(
     'House north 2',
-    [1180, 108], // north of the image's, clear of the Fuel Depot (kept at its size)
+    [1180, 106], // between the Fuel Depot (kept at its size) and the ring road, shallower to fit
     180,
-    house({ C, id: 'house-north-2', name: 'House', L: mi(34), D: mi(22) }),
+    house({ C, id: 'house-north-2', name: 'House', L: mi(34), D: 6.5 }),
   ),
 ];
 

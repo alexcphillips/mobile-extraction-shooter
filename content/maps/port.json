@@ -13785,7 +13785,7 @@
           "type": "group",
           "name": "House north 1",
           "gen": "houses/house-north-1",
-          "pos": [199.5, 0, 38.85],
+          "pos": [199.5, 0, 37.28],
           "yaw": -180,
           "nodes": [
             {
@@ -13918,12 +13918,12 @@
           "type": "group",
           "name": "House north 2",
           "gen": "houses/house-north-2",
-          "pos": [262.5, 0, 34.3],
+          "pos": [262.5, 0, 33.6],
           "yaw": -180,
           "nodes": [
             {
               "type": "wall",
-              "pos": [0, 0, -3.85],
+              "pos": [0, 0, -3.25],
               "size": [12.1, 3, 0.2],
               "color": "#8a7a68",
               "openings": [
@@ -13933,7 +13933,7 @@
             },
             {
               "type": "wall",
-              "pos": [0, 0, 3.85],
+              "pos": [0, 0, 3.25],
               "size": [12.1, 3, 0.2],
               "color": "#8a7a68",
               "openings": [
@@ -13953,7 +13953,7 @@
               "type": "wall",
               "pos": [-5.95, 0, 0],
               "yaw": 90,
-              "size": [7.5, 3, 0.2],
+              "size": [6.3, 3, 0.2],
               "color": "#8a7a68",
               "openings": [{ "along": 0, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }]
             },
@@ -13961,40 +13961,40 @@
               "type": "wall",
               "pos": [0.6, 0, 0],
               "yaw": 90,
-              "size": [7.5, 3, 0.2],
-              "color": "#8a7a68",
+              "size": [6.3, 3, 0.2],
+              "color": "#b7b2a6",
               "openings": [
-                { "along": 1.92, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": -1.92, "width": 1, "bottom": 0, "top": 2.1 }
+                { "along": 1.63, "width": 1, "bottom": 0, "top": 2.1 },
+                { "along": -1.62, "width": 1, "bottom": 0, "top": 2.1 }
               ]
             },
             {
               "type": "wall",
               "pos": [5.95, 0, 0],
               "yaw": 90,
-              "size": [7.5, 3, 0.2],
+              "size": [6.3, 3, 0.2],
               "color": "#8a7a68",
               "openings": [
-                { "along": 1.92, "width": 1.4, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+                { "along": 1.63, "width": 1.4, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
               ]
             },
             {
               "type": "door",
-              "pos": [-3.95, 0, 3.85],
+              "pos": [-3.95, 0, 3.25],
               "size": [1.06, 2.08],
               "name": "House front",
               "color": "#5a5d60"
             },
             {
               "type": "door",
-              "pos": [4.45, 0, -3.85],
+              "pos": [4.45, 0, -3.25],
               "size": [0.96, 2.08],
               "name": "House back",
               "color": "#5a5d60"
             },
             {
               "type": "door",
-              "pos": [0.6, 0, 1.92],
+              "pos": [0.6, 0, 1.63],
               "yaw": 90,
               "size": [0.96, 2.08],
               "name": "House bedroom",
@@ -14003,7 +14003,7 @@
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [12.1, 0.04, 7.9],
+              "size": [12.1, 0.04, 6.7],
               "color": "#7d6a52",
               "collide": false
             },
@@ -14011,37 +14011,37 @@
               "id": "house-north-2-roof",
               "type": "box",
               "pos": [0, 3, 0],
-              "size": [12.5, 0.3, 8.3],
+              "size": [12.5, 0.3, 7.1],
               "color": "#9a4a3a"
             },
             {
               "type": "prefab",
               "prefab": "couch",
-              "pos": [-2.68, 0, -2.95],
+              "pos": [-2.68, 0, -2.35],
               "id": "house-north-2-couch"
             },
             {
               "type": "prefab",
               "prefab": "coffee-table",
-              "pos": [-2.68, 0, -1.45],
+              "pos": [-2.68, 0, -0.85],
               "id": "house-north-2-coffee-table"
             },
             {
               "type": "prefab",
               "prefab": "table-and-chairs",
-              "pos": [-2.68, 0, 1.65],
+              "pos": [-2.68, 0, 1.05],
               "id": "house-north-2-table"
             },
             {
               "type": "prefab",
               "prefab": "kitchen-run",
-              "pos": [3.27, 0, -3.45],
+              "pos": [3.27, 0, -2.85],
               "id": "house-north-2-kitchen"
             },
             {
               "type": "prefab",
               "prefab": "bed-double",
-              "pos": [4.55, 0, 2.13],
+              "pos": [4.55, 0, 1.83],
               "id": "house-north-2-bed",
               "yaw": -90
             }
@@ -24599,240 +24599,212 @@
         },
         {
           "type": "prefab",
-          "prefab": "jersey-barrier",
-          "pos": [454.27, 0, 308.89],
-          "id": "cover-309",
-          "yaw": 193.03
-        },
-        {
-          "type": "prefab",
-          "prefab": "jersey-barrier",
-          "pos": [451.25, 0, 309.59],
-          "id": "cover-310",
-          "yaw": 193.03
-        },
-        {
-          "type": "prefab",
           "prefab": "broadleaf-tree",
           "pos": [580.22, 0, 309.67],
-          "id": "cover-311",
+          "id": "cover-309",
           "yaw": 300.82
         },
         {
           "type": "prefab",
           "prefab": "pine-tree",
           "pos": [584.72, 0, 311.67],
-          "id": "cover-312",
+          "id": "cover-310",
           "yaw": 300.82
         },
         {
           "type": "prefab",
           "prefab": "skip-bin",
           "pos": [265.99, 0, 318.06],
-          "id": "cover-313",
+          "id": "cover-311",
           "yaw": 324.7
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [246.37, 0, 319.84],
-          "id": "cover-314",
+          "id": "cover-312",
           "yaw": 92.79
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [246.34, 0, 322.54],
-          "id": "cover-315",
+          "id": "cover-313",
           "yaw": 86.2
         },
         {
           "type": "prefab",
           "prefab": "crate",
           "pos": [440.18, 0, 320.06],
-          "id": "cover-316",
+          "id": "cover-314",
           "yaw": 194.5
         },
         {
           "type": "prefab",
           "prefab": "crate",
           "pos": [439.38, 0, 320.27],
-          "id": "cover-317",
+          "id": "cover-315",
           "yaw": 194.5
         },
         {
           "type": "prefab",
           "prefab": "crate",
           "pos": [440.97, 0, 319.86],
-          "id": "cover-318",
+          "id": "cover-316",
           "yaw": 194.5
         },
         {
           "type": "prefab",
           "prefab": "crate",
           "pos": [439.78, 0.8, 320.17],
-          "id": "cover-319",
+          "id": "cover-317",
           "yaw": 194.5
         },
         {
           "type": "prefab",
           "prefab": "crate",
           "pos": [440.57, 0.8, 319.96],
-          "id": "cover-320",
+          "id": "cover-318",
           "yaw": 194.5
-        },
-        {
-          "type": "prefab",
-          "prefab": "jersey-barrier",
-          "pos": [453.72, 0, 322.95],
-          "id": "cover-321",
-          "yaw": 320.91
-        },
-        {
-          "type": "prefab",
-          "prefab": "jersey-barrier",
-          "pos": [456.13, 0, 324.91],
-          "id": "cover-322",
-          "yaw": 320.91
         },
         {
           "type": "prefab",
           "prefab": "rock-large",
           "pos": [72.09, -0.3, 327.22],
-          "id": "cover-323",
+          "id": "cover-319",
           "yaw": 329.54
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [255.49, 0, 325.71],
-          "id": "cover-324",
+          "id": "cover-320",
           "yaw": 92.86
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [255.46, 0, 328.41],
-          "id": "cover-325",
+          "id": "cover-321",
           "yaw": 86.25
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [255.43, 0, 331.11],
-          "id": "cover-326",
+          "id": "cover-322",
           "yaw": 92.7
         },
         {
           "type": "prefab",
           "prefab": "broadleaf-tree",
           "pos": [219.88, 0, 332.83],
-          "id": "cover-327",
+          "id": "cover-323",
           "yaw": 27.44
         },
         {
           "type": "prefab",
           "prefab": "pine-tree",
           "pos": [224.38, 0, 334.83],
-          "id": "cover-328",
+          "id": "cover-324",
           "yaw": 27.44
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [242.11, 0, 334.1],
-          "id": "cover-329",
+          "id": "cover-325",
           "yaw": 93.13
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [242.11, 0, 336.8],
-          "id": "cover-330",
+          "id": "cover-326",
           "yaw": 86.69
         },
         {
           "type": "prefab",
           "prefab": "skip-bin",
           "pos": [264.17, 0, 335.77],
-          "id": "cover-331",
+          "id": "cover-327",
           "yaw": 193.16
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [249.17, 0, 344.72],
-          "id": "cover-332",
+          "id": "cover-328",
           "yaw": 87.55
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [249.17, 0, 347.42],
-          "id": "cover-333",
+          "id": "cover-329",
           "yaw": 86.94
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [249.17, 0, 350.12],
-          "id": "cover-334",
+          "id": "cover-330",
           "yaw": 86.47
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [258.34, 0, 344.22],
-          "id": "cover-335",
+          "id": "cover-331",
           "yaw": 87.41
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [258.34, 0, 346.92],
-          "id": "cover-336",
+          "id": "cover-332",
           "yaw": 89.94
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [265.8, 0, 352.97],
-          "id": "cover-337",
+          "id": "cover-333",
           "yaw": 88.23
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [265.86, 0, 355.66],
-          "id": "cover-338",
+          "id": "cover-334",
           "yaw": 94.48
         },
         {
           "type": "prefab",
           "prefab": "skip-bin",
           "pos": [247.27, 0, 360.22],
-          "id": "cover-339",
+          "id": "cover-335",
           "yaw": 202.59
         },
         {
           "type": "prefab",
           "prefab": "skip-bin",
           "pos": [258, 0, 366.22],
-          "id": "cover-340",
+          "id": "cover-336",
           "yaw": 215.03
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [288.14, 0, 365.75],
-          "id": "cover-341",
+          "id": "cover-337",
           "yaw": 90.34
         },
         {
           "type": "prefab",
           "prefab": "car",
           "pos": [288.2, 0, 368.45],
-          "id": "cover-342",
+          "id": "cover-338",
           "yaw": 89.72
         }
       ]
@@ -36410,7 +36382,7 @@
           "type": "group",
           "name": "Workshop",
           "gen": "maintenance-facility/workshop",
-          "pos": [154, 0, 249.37],
+          "pos": [155.57, 0, 249.37],
           "yaw": 0,
           "nodes": [
             {
@@ -39593,8 +39565,8 @@
           "type": "group",
           "name": "Huts",
           "gen": "storage-sheds/huts",
-          "pos": [490.35, 0, 316.05],
-          "yaw": -8,
+          "pos": [479.5, 0, 311.5],
+          "yaw": -98,
           "nodes": [
             {
               "type": "wall",
@@ -40181,8 +40153,8 @@
       "radio-hut/radio-hut": "1d42d77e02d5",
       "radio-hut": "539afcb6d9f5",
       "houses/house-ring": "25505f38380c",
-      "houses/house-north-1": "c8c2b1f2b455",
-      "houses/house-north-2": "a2b7aa71ff82",
+      "houses/house-north-1": "9493c1e5cbe6",
+      "houses/house-north-2": "0c42f4c3c385",
       "houses": "5d1fee35665f",
       "vehicles-and-cargo": "4255eae14d63",
       "spawn-cover": "e0fd3aafb7ea",
@@ -40194,7 +40166,7 @@
       "harbor-pier": "6199d11edba8",
       "paving": "0297fc598d3d",
       "trees": "e35b3bb502fa",
-      "scattered-cover": "d1ad5588e4c0",
+      "scattered-cover": "9453335a0438",
       "shore": "28ed0d003e71",
       "container-yard/containers-yc-main": "27eb414619a2",
       "container-yard/containers-yc-n1": "e8549424db85",
@@ -40225,14 +40197,14 @@
       "shipyard-workshop/dry-dock": "33c520027197",
       "shipyard-workshop": "5bbafb74a1f6",
       "maintenance-facility/garage": "fc517bff1a39",
-      "maintenance-facility/workshop": "a8b2764e1c7f",
+      "maintenance-facility/workshop": "9ae575a68970",
       "maintenance-facility/oil-store": "89cffe078ff6",
       "maintenance-facility": "169ceba02aed",
       "harbor-offices/harbor-building": "0b852531eda7",
       "harbor-offices": "2337f406aee9",
       "storage-sheds/shed-1": "8d03555bf469",
       "storage-sheds/shed-2": "9bbb3acf7f81",
-      "storage-sheds/huts": "591d33e45467",
+      "storage-sheds/huts": "87d3ba7bb77f",
       "storage-sheds": "c8090edbfe35",
       "water": "df5e552320ec",
       "edges": "d00c55485252",

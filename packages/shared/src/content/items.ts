@@ -1890,7 +1890,9 @@ export function stockFolds(
   items: ItemDb,
   gun: { item: string; attachments?: Record<AttachmentSlot, string | null> },
 ): boolean {
-  const def = weaponDef(items, gun.item);
+  // Anything but a gun has no stock to fold (the details panel asks of every item).
+  const def = items.get(gun.item);
+  if (def?.type !== 'weapon') return false;
   const id = gun.attachments?.stock;
   if (id) return !!def.model.stockFold || !!attachmentDef(items, id).model.fold;
   return !!def.stock && (!!def.model.stockFold || !!def.model.factoryFold);

@@ -472,12 +472,12 @@
       "item": null
     },
     {
-      "weight": 3,
+      "weight": 4.5,
       "item": "steel-helmet",
       "condition": [0.6, 1]
     },
     {
-      "weight": 3,
+      "weight": 0.6,
       "item": "combat-helmet",
       "condition": [0.6, 1],
       "fitted": [
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "weight": 0.6,
+      "weight": 0.07,
       "item": "heavy-helmet",
       "condition": [0.6, 1],
       "fitted": [
@@ -511,7 +511,7 @@
       ]
     },
     {
-      "weight": 2,
+      "weight": 0.3,
       "item": "crest-ath-helmet",
       "condition": [0.6, 1],
       "fitted": [
@@ -526,7 +526,7 @@
       ]
     },
     {
-      "weight": 1,
+      "weight": 3.5,
       "item": "sentry-sealed",
       "condition": [0.6, 1],
       "fitted": [
@@ -541,7 +541,7 @@
       ]
     },
     {
-      "weight": 0.4,
+      "weight": 0.03,
       "item": "basalt-mk2-helmet",
       "condition": [0.6, 1],
       "fitted": [
@@ -584,32 +584,32 @@
   ],
   "bodyArmor": [
     {
-      "weight": 3,
+      "weight": 5,
       "item": "tactical-vest",
       "condition": [0.6, 1]
     },
     {
-      "weight": 3,
+      "weight": 0.6,
       "item": "plate-carrier",
       "condition": [0.6, 1]
     },
     {
-      "weight": 0.6,
+      "weight": 0.07,
       "item": "heavy-plate-carrier",
       "condition": [0.6, 1]
     },
     {
-      "weight": 2,
+      "weight": 4,
       "item": "kite-lv-carrier",
       "condition": [0.6, 1]
     },
     {
-      "weight": 1,
+      "weight": 0.3,
       "item": "bastion-soft-armor",
       "condition": [0.6, 1]
     },
     {
-      "weight": 0.4,
+      "weight": 0.03,
       "item": "vanguard-carrier",
       "condition": [0.6, 1]
     }
