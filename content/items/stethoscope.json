@@ -8,8 +8,265 @@
   "weight": 0.2,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.0417,
+        "name": "tube 1",
+        "group": "tubing",
+        "pos": [0.01365, 0.004, -0.01424],
+        "yaw": 40.91,
+        "pitch": 90,
+        "color": "#2c4c8a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.0442,
+        "name": "tube 2",
+        "group": "tubing",
+        "pos": [0.028, 0.004, 0.02],
+        "yaw": 5.71,
+        "pitch": 90,
+        "color": "#24407a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.0501,
+        "name": "tube 3",
+        "group": "tubing",
+        "pos": [0.015, 0.004, 0.0575],
+        "yaw": -40.6,
+        "pitch": 90,
+        "color": "#2c4c8a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.04305,
+        "name": "tube 4",
+        "group": "tubing",
+        "pos": [-0.015, 0.004, 0.0875],
+        "yaw": -50.19,
+        "pitch": 90,
+        "color": "#24407a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.03505,
+        "name": "tube 5",
+        "group": "tubing",
+        "pos": [-0.026, 0.004, 0.115],
+        "yaw": 14.93,
+        "pitch": 90,
+        "color": "#2c4c8a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.02863,
+        "name": "tube 6",
+        "group": "tubing",
+        "pos": [-0.01183, 0.004, 0.13694],
+        "yaw": 55.71,
+        "pitch": 90,
+        "color": "#24407a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.005,
+        "height": 0.014,
+        "name": "yoke",
+        "group": "tubing",
+        "pos": [0, 0.004, -0.034],
+        "pitch": 90,
+        "color": "#3a3d40",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0032,
+        "height": 0.02843,
+        "name": "left rubber 1",
+        "group": "binaurals",
+        "pos": [-0.009, 0.004, -0.049],
+        "yaw": -140.71,
+        "pitch": 90,
+        "color": "#24407a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0017,
+        "height": 0.03933,
+        "name": "left steel 1",
+        "group": "binaurals",
+        "pos": [-0.02618, 0.004, -0.07789],
+        "yaw": -155.43,
+        "pitch": 90,
+        "color": "#c3c8cd",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0017,
+        "height": 0.03229,
+        "name": "left steel 2",
+        "group": "binaurals",
+        "pos": [-0.037, 0.004, -0.11],
+        "yaw": -168.69,
+        "pitch": 90,
+        "color": "#c3c8cd",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0017,
+        "height": 0.02009,
+        "name": "left steel 3",
+        "group": "binaurals",
+        "pos": [-0.0357, 0.004, -0.13312],
+        "yaw": 152.1,
+        "pitch": 90,
+        "color": "#c3c8cd",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.01,
+        "name": "left ear tip",
+        "group": "binaurals",
+        "pos": [-0.029, 0.004, -0.147],
+        "yaw": -30,
+        "pitch": 90,
+        "color": "#1d1f21",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0032,
+        "height": 0.02843,
+        "name": "right rubber 1",
+        "group": "binaurals",
+        "pos": [0.009, 0.004, -0.049],
+        "yaw": 140.71,
+        "pitch": 90,
+        "color": "#24407a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0017,
+        "height": 0.03933,
+        "name": "right steel 1",
+        "group": "binaurals",
+        "pos": [0.02618, 0.004, -0.07789],
+        "yaw": 155.43,
+        "pitch": 90,
+        "color": "#c3c8cd",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0017,
+        "height": 0.03229,
+        "name": "right steel 2",
+        "group": "binaurals",
+        "pos": [0.037, 0.004, -0.11],
+        "yaw": 168.69,
+        "pitch": 90,
+        "color": "#c3c8cd",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0017,
+        "height": 0.02009,
+        "name": "right steel 3",
+        "group": "binaurals",
+        "pos": [0.0357, 0.004, -0.13312],
+        "yaw": -152.1,
+        "pitch": 90,
+        "color": "#c3c8cd",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.01,
+        "name": "right ear tip",
+        "group": "binaurals",
+        "pos": [0.029, 0.004, -0.147],
+        "yaw": 30,
+        "pitch": 90,
+        "color": "#1d1f21",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0016,
+        "height": 0.07,
+        "name": "spring",
+        "group": "binaurals",
+        "pos": [0, 0.004, -0.096],
+        "roll": 90,
+        "color": "#8d8f91",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.003,
+        "height": 0.014,
+        "name": "stem",
+        "group": "chest piece",
+        "pos": [0.004, 0.004, 0.144],
+        "pitch": 90,
+        "color": "#c3c8cd",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.022,
+        "height": 0.011,
+        "name": "drum",
+        "group": "chest piece",
+        "pos": [0.004, 0.0055, 0.17],
+        "color": "#c3c8cd",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0205,
+        "height": 0.002,
+        "name": "diaphragm rim",
+        "group": "chest piece",
+        "pos": [0.004, 0.0115, 0.17],
+        "color": "#1d1f21",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.017,
+        "height": 0.0016,
+        "name": "diaphragm",
+        "group": "chest piece",
+        "pos": [0.004, 0.0125, 0.17],
+        "color": "#2b2d2f",
+        "sides": 10
+      }
+    ]
   },
   "category": "Medical item",
-  "shortName": "Stetho"
+  "shortName": "Stetho",
+  "view": "top"
 }

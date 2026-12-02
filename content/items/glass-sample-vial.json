@@ -8,7 +8,156 @@
   "weight": 0.05,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.072, 0.024, 0.026],
+        "name": "rack",
+        "group": "rack",
+        "pos": [0, 0.012, 0.012],
+        "color": "#e8e6e0"
+      },
+      {
+        "type": "box",
+        "size": [0.078, 0.004, 0.03],
+        "name": "rack foot",
+        "group": "rack",
+        "pos": [0, 0.002, 0.012],
+        "color": "#c9c6bf"
+      },
+      {
+        "type": "box",
+        "size": [0.014, 0.0012, 0.014],
+        "name": "empty hole",
+        "group": "rack",
+        "pos": [0.024, 0.0245, 0.012],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0072,
+        "height": 0.0264,
+        "name": "liquid 1",
+        "group": "vials",
+        "pos": [-0.024, 0.0192, 0.012],
+        "color": "#b8322c",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0072,
+        "height": 0.0216,
+        "name": "glass 1",
+        "group": "vials",
+        "pos": [-0.024, 0.0432, 0.012],
+        "color": "#d4e6ea",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0077,
+        "height": 0.014,
+        "name": "label 1",
+        "group": "vials",
+        "pos": [-0.024, 0.02052, 0.012],
+        "color": "#f4f4f0",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0084,
+        "height": 0.012,
+        "name": "cap 1",
+        "group": "vials",
+        "pos": [-0.024, 0.059, 0.012],
+        "color": "#c8312b",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0072,
+        "height": 0.0336,
+        "name": "liquid 2",
+        "group": "vials",
+        "pos": [0, 0.0228, 0.012],
+        "color": "#e0b33a",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0072,
+        "height": 0.0144,
+        "name": "glass 2",
+        "group": "vials",
+        "pos": [0, 0.0468, 0.012],
+        "color": "#d4e6ea",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0077,
+        "height": 0.014,
+        "name": "label 2",
+        "group": "vials",
+        "pos": [0, 0.02448, 0.012],
+        "color": "#f4f4f0",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0084,
+        "height": 0.012,
+        "name": "cap 2",
+        "group": "vials",
+        "pos": [0, 0.059, 0.012],
+        "color": "#3c6fb8",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0072,
+        "height": 0.0216,
+        "name": "liquid 3",
+        "group": "vials",
+        "pos": [-0.014, 0.0084, -0.012800000000000002],
+        "pitch": -90,
+        "color": "#5c9a4a",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0072,
+        "height": 0.0264,
+        "name": "glass 3",
+        "group": "vials",
+        "pos": [-0.014, 0.0084, -0.0368],
+        "pitch": -90,
+        "color": "#d4e6ea",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0077,
+        "height": 0.014,
+        "name": "label 3",
+        "group": "vials",
+        "pos": [-0.014, 0.0084, -0.01388],
+        "pitch": -90,
+        "color": "#f4f4f0",
+        "sides": 7
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0084,
+        "height": 0.012,
+        "name": "cap 3",
+        "group": "vials",
+        "pos": [-0.014, 0.0084, -0.05499999999999999],
+        "pitch": -90,
+        "color": "#3a3d40",
+        "sides": 7
+      }
+    ]
   },
   "category": "Medical item",
   "shortName": "Vial"

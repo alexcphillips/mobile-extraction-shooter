@@ -8,8 +8,130 @@
   "weight": 0.3,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "radius": 0.045,
+        "height": 0.012,
+        "name": "dish 1",
+        "group": "stack",
+        "pos": [0.024, 0.006, 0.026],
+        "color": "#cfe0e5",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.045,
+        "height": 0.012,
+        "name": "dish 2",
+        "group": "stack",
+        "pos": [0.026, 0.0175, 0.023],
+        "color": "#bcd0d6",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.045,
+        "height": 0.012,
+        "name": "dish 3",
+        "group": "stack",
+        "pos": [0.028, 0.029, 0.02],
+        "color": "#cfe0e5",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.009,
+        "height": 0.0012,
+        "name": "lid label",
+        "group": "stack",
+        "pos": [0.018, 0.0355, 0.02],
+        "color": "#f4f4f0",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.044,
+        "height": 0.009,
+        "name": "base",
+        "group": "open dish",
+        "pos": [-0.03, 0.0045, -0.04],
+        "color": "#d5e5e9",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0405,
+        "height": 0.003,
+        "name": "agar",
+        "group": "open dish",
+        "pos": [-0.03, 0.0085, -0.04],
+        "color": "#a8302a",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.001,
+        "name": "colony 1",
+        "group": "open dish",
+        "pos": [-0.042, 0.0105, -0.05],
+        "color": "#efe2b8",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.003,
+        "height": 0.001,
+        "name": "colony 2",
+        "group": "open dish",
+        "pos": [-0.02, 0.0105, -0.056],
+        "color": "#efe2b8",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.005,
+        "height": 0.001,
+        "name": "colony 3",
+        "group": "open dish",
+        "pos": [-0.015, 0.0105, -0.032],
+        "color": "#e3c24a",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0035,
+        "height": 0.001,
+        "name": "colony 4",
+        "group": "open dish",
+        "pos": [-0.038, 0.0105, -0.024],
+        "color": "#efe2b8",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0025,
+        "height": 0.001,
+        "name": "colony 5",
+        "group": "open dish",
+        "pos": [-0.028, 0.0105, -0.04],
+        "color": "#f4f4f0",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0028,
+        "height": 0.001,
+        "name": "colony 6",
+        "group": "open dish",
+        "pos": [-0.052, 0.0105, -0.035],
+        "color": "#e3c24a",
+        "sides": 6
+      }
+    ]
   },
   "shortName": "Petri",
-  "category": "Medical item"
+  "category": "Medical item",
+  "view": "top"
 }

@@ -8,8 +8,271 @@
   "weight": 0.05,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring a 1",
+        "group": "hemostat",
+        "pos": [0.0313, 0.0016, 0.05955],
+        "color": "#bfc4c9",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring a 2",
+        "group": "hemostat",
+        "pos": [0.03439, 0.0016, 0.05409],
+        "yaw": 83,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring a 3",
+        "group": "hemostat",
+        "pos": [0.03271, 0.0016, 0.04804],
+        "yaw": 128,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring a 4",
+        "group": "hemostat",
+        "pos": [0.02725, 0.0016, 0.04495],
+        "yaw": 173,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring a 5",
+        "group": "hemostat",
+        "pos": [0.0212, 0.0016, 0.04663],
+        "yaw": 218,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring a 6",
+        "group": "hemostat",
+        "pos": [0.01811, 0.0016, 0.05209],
+        "yaw": 263,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring a 7",
+        "group": "hemostat",
+        "pos": [0.01979, 0.0016, 0.05814],
+        "yaw": 308,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring a 8",
+        "group": "hemostat",
+        "pos": [0.02525, 0.0016, 0.06123],
+        "yaw": 353,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring b 1",
+        "group": "hemostat",
+        "pos": [0.05021, 0.002, 0.04478],
+        "color": "#9aa0a6",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring b 2",
+        "group": "hemostat",
+        "pos": [0.05331, 0.002, 0.03932],
+        "yaw": 83,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring b 3",
+        "group": "hemostat",
+        "pos": [0.05163, 0.002, 0.03327],
+        "yaw": 128,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring b 4",
+        "group": "hemostat",
+        "pos": [0.04616, 0.002, 0.03018],
+        "yaw": 173,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring b 5",
+        "group": "hemostat",
+        "pos": [0.04012, 0.002, 0.03185],
+        "yaw": 218,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring b 6",
+        "group": "hemostat",
+        "pos": [0.03702, 0.002, 0.03732],
+        "yaw": 263,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring b 7",
+        "group": "hemostat",
+        "pos": [0.0387, 0.002, 0.04337],
+        "yaw": 308,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.00787, 0.0032, 0.0026],
+        "name": "ring b 8",
+        "group": "hemostat",
+        "pos": [0.04416, 0.002, 0.04646],
+        "yaw": 353,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.0036, 0.05536, 0.0036],
+        "name": "shank a",
+        "group": "hemostat",
+        "pos": [0.00907, 0.0016, 0.01956],
+        "yaw": 205.27,
+        "pitch": 90,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.0036, 0.05536, 0.0036],
+        "name": "shank b",
+        "group": "hemostat",
+        "pos": [0.01679, 0.0019, 0.01353],
+        "yaw": -129.27,
+        "pitch": 90,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.004, 0.011],
+        "name": "box lock",
+        "group": "hemostat",
+        "pos": [-0.00554, 0.002, -0.00709],
+        "color": "#bfc4c9",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0022,
+        "height": 0.0012,
+        "name": "pivot",
+        "group": "hemostat",
+        "pos": [-0.00554, 0.0044, -0.00709],
+        "color": "#9aa0a6",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0034, 0.036, 0.0034],
+        "name": "jaw a",
+        "group": "hemostat",
+        "pos": [-0.02045, 0.0016, -0.02463],
+        "yaw": -141.84,
+        "pitch": 90,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.003, 0.033, 0.003],
+        "name": "jaw b",
+        "group": "hemostat",
+        "pos": [-0.01891, 0.0025, -0.02583],
+        "yaw": -141.65,
+        "pitch": 90,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.003, 0.0117, 0.003],
+        "name": "tip",
+        "group": "hemostat",
+        "pos": [-0.03198, 0.0021, -0.04418],
+        "yaw": 198.02,
+        "pitch": 90,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.0026, 0.003],
+        "name": "ratchet a",
+        "group": "hemostat",
+        "pos": [0.02209, 0.0018, 0.03477],
+        "yaw": 63,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.0026, 0.003],
+        "name": "ratchet b",
+        "group": "hemostat",
+        "pos": [0.02839, 0.0021, 0.02985],
+        "yaw": 13,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.0044, 0.10002, 0.0044],
+        "name": "leg a",
+        "group": "tweezers",
+        "pos": [0.02886, 0.0012, 0.02489],
+        "yaw": 216.8,
+        "pitch": 90,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.0044, 0.10008, 0.0044],
+        "name": "leg b",
+        "group": "tweezers",
+        "pos": [0.03193, 0.0018, 0.02249],
+        "yaw": -139.65,
+        "pitch": 90,
+        "color": "#bfc4c9"
+      },
+      {
+        "type": "box",
+        "size": [0.004, 0.001, 0.02],
+        "name": "grip a",
+        "group": "tweezers",
+        "pos": [0.03521, 0.0026, 0.032619999999999996],
+        "yaw": 39.2,
+        "color": "#7d838a"
+      }
+    ]
   },
   "category": "Medical item",
-  "shortName": "Forceps"
+  "shortName": "Forceps",
+  "view": "top"
 }

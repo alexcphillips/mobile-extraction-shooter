@@ -8,7 +8,276 @@
   "weight": 0.05,
   "rarity": "legendary",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "size": [0.034, 0.015, 0.056],
+        "corners": [0.012, 0.012, 0.012, 0.012],
+        "name": "lower jaw",
+        "group": "body",
+        "pos": [0, 0.0075, 0.001],
+        "color": "#9da3a8",
+        "segments": 3
+      },
+      {
+        "type": "slab",
+        "size": [0.028, 0.0034, 0.052],
+        "corners": [0.01, 0.01, 0.01, 0.01],
+        "name": "finger pad",
+        "group": "body",
+        "pos": [0, 0.0162, -0.001],
+        "color": "#1d1f21",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "size": [0.035, 0.0155, 0.058],
+        "corners": [0.0125, 0.0125, 0.0125, 0.0125],
+        "name": "upper clip",
+        "group": "body",
+        "pos": [0, 0.0245, 0],
+        "color": "#2c4a7a",
+        "segments": 3
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.008, 0.006],
+        "name": "hinge",
+        "group": "body",
+        "pos": [0, 0.017, 0.027],
+        "color": "#7f868c"
+      },
+      {
+        "type": "box",
+        "size": [0.001, 0.003, 0.04],
+        "name": "side seam",
+        "group": "body",
+        "pos": [-0.0177, 0.0245, 0.002],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "size": [0.022, 0.002, 0.03],
+        "name": "screen",
+        "group": "screen",
+        "pos": [0, 0.0331, -0.004],
+        "color": "#0d0f10"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 9a",
+        "pos": [-0.00368, 0.0343, -0.0165],
+        "size": [0.0056, 0.0016],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 9b",
+        "pos": [-0.00008, 0.0343, -0.01375],
+        "size": [0.0016, 0.0039],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 9c",
+        "pos": [-0.00008, 0.0343, -0.00825],
+        "size": [0.0016, 0.0039],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 9d",
+        "pos": [-0.00368, 0.0343, -0.0055],
+        "size": [0.0056, 0.0016],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 9f",
+        "pos": [-0.00728, 0.0343, -0.01375],
+        "size": [0.0016, 0.0039],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 9g",
+        "pos": [-0.00368, 0.0343, -0.011],
+        "size": [0.0056, 0.0016],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 8a",
+        "pos": [0.00568, 0.0343, -0.0165],
+        "size": [0.0056, 0.0016],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 8b",
+        "pos": [0.00928, 0.0343, -0.01375],
+        "size": [0.0016, 0.0039],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 8c",
+        "pos": [0.00928, 0.0343, -0.00825],
+        "size": [0.0016, 0.0039],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 8d",
+        "pos": [0.00568, 0.0343, -0.0055],
+        "size": [0.0056, 0.0016],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 8e",
+        "pos": [0.00208, 0.0343, -0.00825],
+        "size": [0.0016, 0.0039],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 8f",
+        "pos": [0.00208, 0.0343, -0.01375],
+        "size": [0.0016, 0.0039],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "spo2 8g",
+        "pos": [0.00568, 0.0343, -0.011],
+        "size": [0.0056, 0.0016],
+        "color": "#3fd0e0"
+      },
+      {
+        "type": "panel",
+        "name": "pulse 7a",
+        "pos": [0.00007, 0.0343, 0.0015],
+        "size": [0.0033, 0.0012],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "panel",
+        "name": "pulse 7b",
+        "pos": [0.00232, 0.0343, 0.00325],
+        "size": [0.0012, 0.0023],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "panel",
+        "name": "pulse 7c",
+        "pos": [0.00232, 0.0343, 0.00675],
+        "size": [0.0012, 0.0023],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "panel",
+        "name": "pulse 2a",
+        "pos": [0.00593, 0.0343, 0.0015],
+        "size": [0.0033, 0.0012],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "panel",
+        "name": "pulse 2b",
+        "pos": [0.00818, 0.0343, 0.00325],
+        "size": [0.0012, 0.0023],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "panel",
+        "name": "pulse 2g",
+        "pos": [0.00593, 0.0343, 0.005],
+        "size": [0.0033, 0.0012],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "panel",
+        "name": "pulse 2e",
+        "pos": [0.00368, 0.0343, 0.00675],
+        "size": [0.0012, 0.0023],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "panel",
+        "name": "pulse 2d",
+        "pos": [0.00593, 0.0343, 0.0085],
+        "size": [0.0033, 0.0012],
+        "color": "#f0c93a"
+      },
+      {
+        "type": "panel",
+        "name": "heart",
+        "group": "screen",
+        "pos": [-0.0075, 0.034300000000000004, 0.005],
+        "size": [0.003, 0.003],
+        "yaw": 45,
+        "color": "#e0322e"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0035,
+        "height": 0.002,
+        "name": "button",
+        "group": "controls",
+        "pos": [0, 0.0328, 0.019],
+        "color": "#e8e8e4",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0013,
+        "height": 0.01302,
+        "name": "lanyard 1",
+        "group": "controls",
+        "pos": [0.00811, 0.00789, 0.03679],
+        "yaw": 19.98,
+        "pitch": 108.87,
+        "color": "#1d1f21",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0013,
+        "height": 0.01472,
+        "name": "lanyard 2",
+        "group": "controls",
+        "pos": [0.005, 0.004, 0.046],
+        "yaw": -51.34,
+        "pitch": 107.35,
+        "color": "#1d1f21",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0013,
+        "height": 0.01472,
+        "name": "lanyard 3",
+        "group": "controls",
+        "pos": [-0.006, 0.002, 0.047],
+        "yaw": -116.57,
+        "pitch": 90,
+        "color": "#1d1f21",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0013,
+        "height": 0.01552,
+        "name": "lanyard 4",
+        "group": "controls",
+        "pos": [-0.01009, 0.00487, 0.03778],
+        "yaw": 162.9,
+        "pitch": 66.2,
+        "color": "#1d1f21",
+        "sides": 4
+      }
+    ]
   },
   "shortName": "Oximetr",
   "category": "Medical item"

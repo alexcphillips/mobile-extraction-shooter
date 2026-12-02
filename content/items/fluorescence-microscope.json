@@ -8,7 +8,274 @@
   "weight": 8,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.2, 0.04, 0.27],
+        "name": "base",
+        "group": "stand",
+        "pos": [0, 0.02, 0],
+        "color": "#e8e8e4"
+      },
+      {
+        "type": "box",
+        "size": [0.18, 0.012, 0.002],
+        "name": "base trim",
+        "group": "stand",
+        "pos": [0, 0.02, -0.1358],
+        "color": "#2a8f8a"
+      },
+      {
+        "type": "box",
+        "size": [0.075, 0.28, 0.075],
+        "name": "pillar",
+        "group": "stand",
+        "pos": [0, 0.17, 0.09],
+        "color": "#e8e8e4"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.05, 0.25],
+        "name": "arm",
+        "group": "stand",
+        "pos": [0, 0.33, 0],
+        "color": "#e8e8e4"
+      },
+      {
+        "type": "box",
+        "size": [0.064, 0.004, 0.16],
+        "name": "arm cap",
+        "group": "stand",
+        "pos": [0, 0.356, 0.03],
+        "color": "#c9cac6"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.028,
+        "height": 0.02,
+        "name": "coarse left",
+        "group": "focus",
+        "pos": [-0.048, 0.1, 0.09],
+        "roll": 90,
+        "color": "#3a3d40",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.028,
+        "height": 0.02,
+        "name": "coarse right",
+        "group": "focus",
+        "pos": [0.048, 0.1, 0.09],
+        "roll": 90,
+        "color": "#3a3d40",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "size": [0.16, 0.016, 0.14],
+        "name": "stage",
+        "group": "stage",
+        "pos": [0, 0.155, -0.02],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "size": [0.076, 0.002, 0.026],
+        "name": "slide",
+        "group": "stage",
+        "pos": [0, 0.1645, -0.03],
+        "color": "#cfe0e5"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.006,
+        "height": 0.0012,
+        "name": "sample",
+        "group": "stage",
+        "pos": [0, 0.1662, -0.03],
+        "color": "#39ff6a",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "size": [0.02, 0.03, 0.03],
+        "name": "stage drive",
+        "group": "stage",
+        "pos": [-0.09, 0.14, 0],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.036,
+        "height": 0.02,
+        "name": "turret",
+        "group": "nosepiece",
+        "pos": [0, 0.295, -0.03],
+        "pitch": 15,
+        "color": "#3a3d40",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.009,
+        "height": 0.05,
+        "name": "objective 1",
+        "group": "nosepiece",
+        "pos": [-0.022, 0.257, -0.022],
+        "color": "#b3b8bd",
+        "radiusTop": 0.006,
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.009,
+        "height": 0.06,
+        "name": "objective 2",
+        "group": "nosepiece",
+        "pos": [0.022, 0.252, -0.022],
+        "color": "#b3b8bd",
+        "radiusTop": 0.006,
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.009,
+        "height": 0.07,
+        "name": "objective 3",
+        "group": "nosepiece",
+        "pos": [0, 0.247, -0.045],
+        "color": "#d8dbde",
+        "radiusTop": 0.006,
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "size": [0.08, 0.04, 0.1],
+        "name": "head",
+        "group": "head",
+        "pos": [0, 0.375, -0.02],
+        "color": "#e8e8e4"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.011,
+        "height": 0.07,
+        "name": "tube left",
+        "group": "head",
+        "pos": [-0.024, 0.405, -0.075],
+        "pitch": -45,
+        "color": "#c9cac6",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.012,
+        "height": 0.022,
+        "name": "eyepiece left",
+        "group": "head",
+        "pos": [-0.024, 0.433, -0.103],
+        "pitch": -45,
+        "color": "#1d1f21",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.011,
+        "height": 0.07,
+        "name": "tube right",
+        "group": "head",
+        "pos": [0.024, 0.405, -0.075],
+        "pitch": -45,
+        "color": "#c9cac6",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.012,
+        "height": 0.022,
+        "name": "eyepiece right",
+        "group": "head",
+        "pos": [0.024, 0.433, -0.103],
+        "pitch": -45,
+        "color": "#1d1f21",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.036, 0.05],
+        "name": "filter turret",
+        "group": "epi",
+        "pos": [0, 0.33, -0.02],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "panel",
+        "name": "filters 1",
+        "group": "epi",
+        "pos": [-0.0508, 0.33, -0.02],
+        "roll": 90,
+        "points": [
+          [0.006, -0.016],
+          [0.006, -0.008],
+          [-0.006, -0.008],
+          [-0.006, -0.016]
+        ],
+        "color": "#4677b3"
+      },
+      {
+        "type": "panel",
+        "name": "filters 2",
+        "group": "epi",
+        "pos": [-0.0508, 0.33, -0.02],
+        "roll": 90,
+        "points": [
+          [0.006, -0.004],
+          [0.006, 0.004],
+          [-0.006, 0.004],
+          [-0.006, -0.004]
+        ],
+        "color": "#39ff6a"
+      },
+      {
+        "type": "panel",
+        "name": "filters 3",
+        "group": "epi",
+        "pos": [-0.0508, 0.33, -0.02],
+        "roll": 90,
+        "points": [
+          [0.006, 0.008],
+          [0.006, 0.016],
+          [-0.006, 0.016],
+          [-0.006, 0.008]
+        ],
+        "color": "#c8312b"
+      },
+      {
+        "type": "box",
+        "size": [0.09, 0.09, 0.09],
+        "name": "lamp house",
+        "group": "epi",
+        "pos": [0, 0.335, 0.17],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.07, 0.004],
+        "name": "lamp fins",
+        "group": "epi",
+        "pos": [0, 0.335, 0.2165],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.02, 0.05],
+        "name": "lamp label",
+        "group": "epi",
+        "pos": [-0.0455, 0.335, 0.17],
+        "color": "#8a56b3"
+      }
+    ]
   },
   "category": "Medical item",
   "shortName": "Microscope"

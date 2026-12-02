@@ -31,7 +31,6 @@ import {
   maintenanceGarage,
   maintenanceShop,
   oilStore,
-  storageHuts,
   storageShedOne,
   storageShedTwo,
 } from './port-works.mjs';
@@ -42,6 +41,9 @@ import { canteen, lockupCourt, tallyShed, weighbridge } from './port-truckyard.m
 import { chandlery, netStore } from './port-eastquay.mjs';
 import { scrapYard, tireShop, weldingShop } from './port-backlane.mjs';
 import { radarCompound } from './port-radar.mjs';
+import { PLOT_AT, harborPlot, ringVerge } from './port-plot.mjs';
+import { storageYard } from './port-storage-yard.mjs';
+import { inRailYard, railYard } from './port-rail.mjs';
 import { importTs } from './mapkit/import-ts.mjs';
 import { mainWarehouse } from './port-warehouse.mjs';
 import { SHIP, SHIP_DECK_SPOT, SHIP_QUAY_X, shipNodes } from './port-ship.mjs';
@@ -209,6 +211,22 @@ const CLIFF = { x: img(515, 0)[0], z: img(0, 515)[1], rx: r2(20 * K), rz: r2(36 
 /** The radar tower's knoll in the north-west woods (the image shows flat woods there). */
 const KNOLL = { x: img(640, 0)[0], z: img(0, 250)[1], r: 28, flat: 12.5, top: 3 };
 /**
+ * Rocky rises (the user's call: the open ground north of the Trawler needed breaking up): a
+ * spine running inland from the west shore toward the West extraction, north of the rail
+ * yard. Each is a rounded ridge along a to b, full height within `flat` of the line, easing to
+ * the ground at `r`. Rocks are placed on it by hand (WEST_ROCKS).
+ */
+const RISES = [
+  // the spine's north end; south of it the rail yard runs to its tunnel (scripts/port-rail.mjs)
+  { a: [12, 247], b: [15, 267], r: 11, flat: 3, top: 2.8 },
+];
+const segDistance = (x, z, [ax, az], [bx, bz]) => {
+  const dx = bx - ax;
+  const dz = bz - az;
+  const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+  return Math.hypot(x - ax - dx * t, z - az - dz * t);
+};
+/**
  * The dry dock is built at its own size in map meters (scripts/port-dock.mjs), laid out at
  * 0.45: moved whole cells to where its middle falls now. DK and IN are where it is.
  */
@@ -228,7 +246,8 @@ const DK = {
 const IN = { x0: INLET.x0 + DOCK_SHIFT[0], x1: INLET.x1 + DOCK_SHIFT[0] };
 const inDockZ = (z) => z >= DK.z0 && z <= DK.z1;
 
-function height(x, z) {
+/** The ground before the rises (the woods test against it: see the trees). */
+function baseHeight(x, z) {
   // the dry dock: its basin cut down (and holed), the inlet from the sea at the sea bed
   if (inDockZ(z) && x >= DK.x0 && x < DK.x1) return DK.floor;
   if (inDockZ(z) && x >= IN.x0 && x <= IN.x1) return BED;
@@ -245,7 +264,32 @@ function height(x, z) {
   if (e < 1) h = Math.max(h, CLIFF.top * Math.min(1, (1 - e) * 3));
   return h;
 }
+function height(x, z) {
+  let h = baseHeight(x, z);
+  if (h < 0) return h;
+  // the hill the rail tunnel goes into: steep behind the portal's face (hidden by it), then
+  // climbing well above it, its shoulders easing down north and south
+  if (x < 0 && z > 266 && z < 312) {
+    const edge = Math.min(1, (z - 266) / 14, (312 - z) / 12);
+    const rise = 10.5 + 7 * Math.min(1, (-x - 2.5) / 16);
+    h = Math.max(h, rise * Math.min(1, -x / 2.5) * edge);
+  }
+  for (const { a, b, r, flat, top } of RISES) {
+    const d = segDistance(x, z, a, b);
+    if (d >= r) continue;
+    const t = Math.min(1, (r - d) / (r - flat));
+    h = Math.max(h, top * t * t * (3 - 2 * t));
+  }
+  return h;
+}
 const ground = terrainGrid({ origin: ORIGIN, cellSize: CELL, cols: COLS, rows: ROWS, height });
+const baseGround = terrainGrid({
+  origin: ORIGIN,
+  cellSize: CELL,
+  cols: COLS,
+  rows: ROWS,
+  height: baseHeight,
+});
 const { groundAt } = ground;
 /**
  * The boat jetty's land end, on the east headland's shore: the last sea corner west of the
@@ -461,6 +505,20 @@ function stsCraneNodes(id, { cab = false } = {}) {
 /** A crane on the cargo docks' quay, t meters along it. */
 const quayCrane = (id, t) => turned(`Crane ${id}`, stsCraneNodes(id), onQuay(t), [-qd[0], -qd[1]]);
 
+/**
+ * The storage sheds' quay edge (the coast's points there, west to east) in Shed 2's frame
+ * (its middle at the image's (1747, 812), turned 8°), for the yard laid out in that frame.
+ */
+const SHED_QUAY = (() => {
+  const [ox, oz] = img(1747, 812);
+  const a = (-8 * Math.PI) / 180;
+  const [c, s] = [Math.cos(a), Math.sin(a)];
+  return [img(1585, 930), img(1710, 947), img(1850, 950)].map(([x, z]) => [
+    r2((x - ox) * c - (z - oz) * s),
+    r2((x - ox) * s + (z - oz) * c),
+  ]);
+})();
+
 // ---------------------------------------------------------------- the places
 
 /** A container block (scripts/port-yard.mjs) at an image point, turned to the image's angle. */
@@ -666,8 +724,8 @@ const PLACES = [
       // apart from the image's spots: both at their size, Shed 1's open bay reached into Shed 2
       // its racks need its length; its depth at the image's size leaves the huts room
       fitted('Shed 2', [1747, 812], 8, storageShedTwo({ C, L: m(120), D: mi(95) })),
-      // turned along the strip south of Shed 2: their line wouldn't fit between it and the shore
-      fitted('Huts', [1800, 900], 98, storageHuts({ C, L: m(45), D: m(60) })),
+      // the sheds' yard down to the quay, in Shed 2's frame (scripts/port-storage-yard.mjs)
+      fitted('Yard', [1747, 812], 8, storageYard({ quay: SHED_QUAY, color: C.fence })),
     ],
     label: [1690, 700],
   },
@@ -928,7 +986,7 @@ const CLUTTER = [
   parked('container-truck', 'truck-barracks', [1121, 558]),
   parked('container-truck', 'truck-avenue', [1247, 621], 90),
   parked('openable-truck', 'truck-storage', [1706, 700], 90, 0.45),
-  parked('semi-tractor', 'tractor-storage', [1790, 905]),
+  parked('semi-tractor', 'tractor-storage', [1860, 872.86]), // where the user moved it
   parked('container-truck', 'truck-storage-pier', [1875, 844]),
   parked('openable-truck', 'truck-fuel', [1152, 350], 90, 0.45),
   // cars
@@ -963,16 +1021,166 @@ function mooredShip() {
   const rad = (13.9 * Math.PI) / 180;
   return turned('Moored ship', nodes, img(1747.5, 1011), [Math.cos(rad), Math.sin(rad)]);
 }
-// A small pier in the harbor, south of the quay (it starts past the quay's face).
+/*
+ * The harbor dock below the Harbor Offices (the user's call): the image's small pier, the
+ * workboat moored on its east side and the rock beyond, and the quay strip along the
+ * offices' front. It looks across the water at the South extraction's piers, as a contested
+ * overwatch (the user's call): only waist-high things (bollards, crates, the boat's gunwale)
+ * on the water's edge and out on the pier, the eye-height pieces (the pier booth, the boat
+ * fuel pump, the wheelhouse, shore power, a cable drum) set back or a single block to peek
+ * round, so watching the extraction from here means being seen from its piers. The lane
+ * under the canopy stays clear.
+ */
 const harborPier = (() => {
   const [x0, x1] = [img(1316, 0)[0], img(1333, 0)[0]];
   // its land end on the first sea corner (the shore's face fills the cell before it)
   let z = ORIGIN[1] + CELL * Math.round((old(0, 398)[1] - 10 - ORIGIN[1]) / CELL);
   while (inLand(x0, z) || inLand(x1, z)) z += CELL;
-  return group('Harbor pier', [
-    { id: 'harbor-pier', ...box(x0, z, x1, img(0, 947)[1], BED, 0, C.concrete) },
-  ]);
+  const z1 = img(0, 947)[1];
+  const quay = z; // the quay's edge: the shore's face (walkable) fills the cell before the pier
+  const n = [{ id: 'harbor-pier', ...box(x0, z, x1, z1, BED, 0, C.concrete) }];
+  const bollard = (id, x, zz) =>
+    n.push({ id, ...box(x - 0.2, zz - 0.2, x + 0.2, zz + 0.2, 0, 0.5, C.fence) });
+
+  // On the pier: bollards on both edges and waist-high stores, nothing to stand behind.
+  bollard('harbor-pier-bollard-1', x1 - 0.35, z + 3);
+  bollard('harbor-pier-bollard-2', x1 - 0.35, z + 11);
+  bollard('harbor-pier-bollard-3', x0 + 0.35, z + 7);
+  bollard('harbor-pier-bollard-4', x0 + 0.35, z1 - 1.5);
+  n.push(prefab('cable-drum-small', x1 - 1.4, z + 6.5, { id: 'harbor-pier-drum', yaw: 90 }));
+  n.push(prefab('wood-pallet-boxes', x0 + 1.5, z + 12, { id: 'harbor-pier-crates', yaw: 10 }));
+  // a lifebuoy on its post (drawn: small detail)
+  n.push({
+    id: 'harbor-pier-buoy-post',
+    ...drawn(x0 + 0.2, z + 1.3, x0 + 0.3, z + 1.4, 0, 1.3, C.fence),
+  });
+  n.push({
+    id: 'harbor-pier-buoy',
+    ...drawn(x0 + 0.12, z + 1.05, x0 + 0.38, z + 1.65, 0.75, 1.25, '#c8642a'),
+  });
+
+  // The workboat, bow out (+z), along the pier's east side, its deck a step down. Its
+  // gunwale is open amidships on the pier side to board it; the wheelhouse aft is one solid
+  // block (no inside to watch from), eye-height cover over the jump's reach.
+  const BD = -0.4;
+  const top = BD + 0.6;
+  const [bx0, bx1] = [x1 + 0.2, x1 + 3.4];
+  const [bz0, bz1] = [z + 3, z + 13];
+  const hull = '#2f4f63';
+  n.push({ id: 'harbor-boat-hull', ...box(bx0, bz0, bx1, bz1, -1.9, BD, hull) });
+  n.push({ id: 'harbor-boat-bow', ...box(bx0 + 0.6, bz1, bx1 - 0.6, bz1 + 1.4, -1.6, BD, hull) });
+  n.push({ id: 'harbor-boat-rail-e', ...box(bx1 - 0.15, bz0, bx1, bz1, BD, top, hull) });
+  n.push({ id: 'harbor-boat-rail-stern', ...box(bx0, bz0, bx1 - 0.15, bz0 + 0.15, BD, top, hull) });
+  n.push({ id: 'harbor-boat-rail-bow', ...box(bx0, bz1 - 0.15, bx1 - 0.15, bz1, BD, top, hull) });
+  n.push({
+    id: 'harbor-boat-rail-w1',
+    ...box(bx0, bz0 + 0.15, bx0 + 0.15, bz0 + 3, BD, top, hull),
+  });
+  n.push({
+    id: 'harbor-boat-rail-w2',
+    ...box(bx0, bz1 - 3, bx0 + 0.15, bz1 - 0.15, BD, top, hull),
+  });
+  const [wx0, wx1, wz0, wz1] = [bx0 + 0.5, bx1 - 0.45, bz0 + 1, bz0 + 3.6];
+  n.push({ id: 'harbor-boat-wheelhouse', ...box(wx0, wz0, wx1, wz1, BD, 1.9, C.superstructure) });
+  n.push({
+    id: 'harbor-boat-roof',
+    ...drawn(wx0 - 0.1, wz0 - 0.1, wx1 + 0.1, wz1 + 0.1, 1.9, 2, C['shed-dark']),
+  });
+  n.push({
+    id: 'harbor-boat-glass-fore',
+    ...drawn(wx0 + 0.2, wz1, wx1 - 0.2, wz1 + 0.02, 1, 1.6, C['ship-glass']),
+  });
+  for (const [s, x] of [
+    ['w', wx0 - 0.02],
+    ['e', wx1],
+  ])
+    n.push({
+      id: `harbor-boat-glass-${s}`,
+      ...drawn(x, wz0 + 0.4, x + 0.02, wz1 - 0.4, 1, 1.6, C['ship-glass']),
+    });
+  // the winch on the foredeck, and fenders against the pier
+  n.push({
+    id: 'harbor-boat-winch',
+    ...box(bx0 + 1.1, bz1 - 2.6, bx1 - 1.1, bz1 - 1.6, BD, BD + 0.5, C['shed-dark']),
+  });
+  for (const [k, zz] of [
+    [1, bz0 + 2],
+    [2, bz1 - 2],
+  ])
+    n.push({
+      id: `harbor-boat-fender-${k}`,
+      ...drawn(x1 + 0.03, zz - 0.25, x1 + 0.17, zz + 0.25, BD - 0.6, BD, '#c8642a'),
+    });
+
+  // The image's rock off the boat's bow, out of a jump's reach from it.
+  n.push(prefab('rock-large', bx1 + 8, bz1 - 3, { id: 'harbor-rock-1', yaw: 20 }, -1.1));
+  n.push(prefab('rock', bx1 + 10.5, bz1 - 0.5, { id: 'harbor-rock-2', yaw: 70 }, -1.2));
+
+  // The quay strip: bollards on the edge, uneven; waist-high stores near it; eye-height
+  // pieces set back toward the canopy's columns or against the annex wall.
+  const edge = quay - 0.5;
+  [268.5, 281, 296, 301.5, 321.5, 336, 349.5, 367, 378].forEach((x, i) =>
+    bollard(`harbor-quay-bollard-${i + 1}`, x, edge),
+  );
+  // the pier booth west of the pier's root, its door to the pier
+  n.push(prefab('guard-booth', x0 - 2.9, quay - 1.6, { id: 'harbor-pier-booth' }));
+  // the boats' fuel pump east of it, by the canopy
+  n.push(prefab('fuel-pump', x1 + 2, quay - 2.4, { id: 'harbor-fuel-pump' }));
+  n.push(prefab('wood-pallet-boxes', 288.5, quay - 1.3, { id: 'harbor-quay-crates-1', yaw: 15 }));
+  n.push(prefab('stock-crate', 279.8, quay - 1.7, { id: 'harbor-quay-crate-1', yaw: -8 }));
+  // shore power on the annex wall, by the garage's south opening
+  n.push(prefab('switchgear-cabinet', 343.5, 303.9, { id: 'harbor-shore-power' }));
+  // Past the garage the strip behind the annex goes nowhere (the user's call): bar fencing
+  // across it from the annex wall to the water, seen through but not passed or climbed.
+  for (const [k, z] of [
+    [1, 305.05],
+    [2, 308.25],
+  ])
+    n.push(prefab('steel-bar-fence', 345.4, z, { id: `harbor-quay-fence-${k}`, yaw: 90 }));
+  // The lip under the annex wall's east end, over the inlet (the user's: a ledge, never walked
+  // on): a container stood against the annex's east wall, doors to the yard, its closed end
+  // out over the water, closes it from the yard's side; the fence above closes its west end.
+  n.push(prefab('shipping-container-closed-doors', 389.1, 300.6, { id: 'harbor-ledge-container' }));
+  return group('Harbor pier', n);
 })();
+
+/*
+ * The south road's quay, north of the Pilot Station (the user's call: it was a car park's
+ * rows of cars, where the image has trees and a quay). The image's trees fill the strip
+ * between the road and the quay (WOODS, GREEN_PX): cover on the way to the South
+ * extraction. On the quay's apron, a working edge: bollards on the water, stores and plant
+ * staggered down it, a few eye-height pieces to peek round. It's the counter-position to the
+ * harbor dock across the water, so its cover faces it rather than walling it off.
+ */
+const southQuay = (() => {
+  const edge = img(1203, 0)[0] - 0.5; // the quay's water edge (the coast's x there)
+  const n = [];
+  [318, 327, 339.5, 348, 357].forEach((z, i) =>
+    n.push({
+      id: `south-quay-bollard-${i + 1}`,
+      ...box(edge - 0.4, z - 0.2, edge, z + 0.2, 0, 0.5, C.fence),
+    }),
+  );
+  const at = (name, x, z, yaw, id) => n.push(prefab(name, x, z, { id: `south-quay-${id}`, yaw }));
+  at('skip-bin', 260, 318.5, 90, 'skip-1');
+  at('concrete-bag-pallet-1', edge - 3.5, 323.5, 10, 'bags');
+  at('forklift', 263.5, 331, 160, 'forklift');
+  at('cable-drum', edge - 2.5, 337.5, 0, 'drum');
+  at('wood-pallet-boxes', 260.5, 343, 5, 'crates-1');
+  at('wood-pallet-boxes', 261.9, 344.6, -12, 'crates-2');
+  at('freight-crate', edge - 3, 350.5, 80, 'freight');
+  at('skip-bin', 259.8, 356.5, 90, 'skip-2');
+  at('street-lamp', edge - 0.9, 328.5, 0, 'lamp-1');
+  at('street-lamp', edge - 0.9, 352.5, 0, 'lamp-2');
+  return group('South quay', n);
+})();
+
+// The harbor plot (scripts/port-plot.mjs): lock-ups, a garden and a café on the image's walled
+// plot between the harbor street and the ring road, so the run north from the Old Quay isn't
+// open ground.
+const harborPlotGroup = group('Harbor plot', harborPlot({ C }), {
+  pos: [PLOT_AT[0], 0, PLOT_AT[1]],
+});
 
 // ---------------------------------------------------------------- roads
 // Traced from the image's road surfaces (centerlines, in px). Roads meet at named junctions
@@ -1491,359 +1699,82 @@ const WOODS = [
   [1990, 690, 2180, 1150, 1 / 120],
   [840, 100, 1040, 150, 1 / 260],
 ];
+/**
+ * Woods added later, each on its own seed, so planting them doesn't shift the shared
+ * sequence the rest of the map is drawn from (every tree and scattered piece would move).
+ */
+const LATER_WOODS = [
+  // the trees between the south road and its quay: cover on the South extraction's approach
+  [1126, 918, 1164, 1024, 1 / 12, 11],
+  // the image's wooded triangle between the ring road, the south road and the Old Quay: cover
+  // on the run north from the Old Quay
+  [1040, 960, 1095, 1035, 1 / 14, 13],
+  // and inside the ring road's bend west of the Maintenance garage
+  [573, 644, 658, 758, 1 / 35, 19],
+];
+const seeded = (s) => () => {
+  s = (s * 16807) % 2147483647;
+  return (s - 1) / 2147483646;
+};
 const trees = [];
-for (const [x0, y0, x1, y1, density] of WOODS) {
+for (const [x0, y0, x1, y1, density, own] of [...WOODS, ...LATER_WOODS]) {
+  const rand_ = own ? seeded(own) : rand;
   const [mx0, mz0] = img(x0, y0);
   const [mx1, mz1] = img(x1, y1);
   const count = Math.round((mx1 - mx0) * (mz1 - mz0) * density);
   for (let k = 0; k < count; k++) {
-    const x = mx0 + rand() * (mx1 - mx0);
-    const z = mz0 + rand() * (mz1 - mz0);
+    const x = mx0 + rand_() * (mx1 - mx0);
+    const z = mz0 + rand_() * (mz1 - mz0);
     if (x < 3 || z < 3 || x > W - 3 || z > D - 3) continue;
-    const [lo, hi] = ground.groundRange(x - 3, z - 3, x + 3, z + 3);
+    // the first woods test the ground before the rises, so adding a rise doesn't shift the
+    // shared sequence; trees a rise came up under are lifted onto it (below)
+    const [lo, hi] = (own ? ground : baseGround).groundRange(x - 3, z - 3, x + 3, z + 3);
     if (lo < -0.01 || hi > 0.5) continue;
     if (nearRoad(x, z, 2.5)) continue;
     if (solids.some((f) => inFootprint(f, x, z))) continue;
     if (SPAWNS.some(([, sx, sz]) => Math.hypot(sx - x, sz - z) < 6)) continue;
     if (trees.some((t) => Math.hypot(t.pos[0] - x, t.pos[2] - z) < 4)) continue;
     trees.push(
-      prefab(rand() < 0.3 ? 'broadleaf-tree' : 'pine-tree', x, z, {
+      prefab(rand_() < 0.3 ? 'broadleaf-tree' : 'pine-tree', x, z, {
         id: `tree-${trees.length + 1}`,
-        yaw: Math.round(rand() * 360),
+        yaw: Math.round(rand_() * 360),
       }),
     );
   }
 }
 
+// The rail yard's ground is kept clear of the woods' trees (after they're drawn, so the shared
+// sequence doesn't shift).
+for (let i = trees.length - 1; i >= 0; i--) {
+  const [x, , z] = trees[i].pos;
+  if (inRailYard(x, z)) trees.splice(i, 1);
+}
+// Trees the rises came up under stand on the raised ground, a little sunk into the slope.
+for (const t of trees) {
+  const [x, , z] = t.pos;
+  const g = groundAt(x, z);
+  if (g > 0.05 && baseGround.groundAt(x, z) <= 0.05) t.pos = [x, r2(g - 0.15), z];
+}
+
+/** The rocks on the spine north of the rail yard, by hand: [prefab, x, z, yaw]. */
+const WEST_ROCKS = [
+  // the spine's north end, and its slope down toward the rail yard
+  ['rock-large', 12.5, 251.5, 100],
+  ['rock', 15, 258.5, 30],
+  ['rock-large', 10.5, 263, 145],
+  ['rock-large', 14.5, 270, 15],
+  ['rock', 17.5, 276.5, 80],
+  ['rock-large', 34, 268, 160],
+]
+  .filter(([, x, z]) => groundAt(x, z) > -0.01)
+  .map(([name, x, z, yaw], k) =>
+    prefab(name, x, z, { id: `west-rock-${k + 1}`, yaw }, r2(groundAt(x, z) - 0.3)),
+  );
+
 // ---------------------------------------------------------------- the in-between
-// Cover scattered where nothing stands within GAP m, so no open run goes far (the level
-// design's 40 m open-ground cap, measured by the map report). What goes down fits the
-// place (roadmap PT-9b): containers and crates on the docks and yard, crates, drums and
-// skips at the works and the warehouse, parked cars in rows on the lots and along the
-// kerbs, barriers only at the checkpoint and the works, a portacabin only as one works
-// area's site office; trees and rocks on the grass. Cheap props only (phone budget), kept
-// off the buildings, trees, spawns, extractions and the ship's gangways.
-/** The areas' kits, by the image's pixels; the first that holds a spot wins, else a lot. */
-const KIT_AREAS = [
-  ['checkpoint', [990, 0, 1140, 120]],
-  ['yard', [1250, 0, 2100, 400]],
-  ['warehouse', [1095, 370, 1590, 640]],
-  ['works', [1590, 400, 2120, 720], 'shipyard'],
-  ['works', [630, 610, 1110, 800], 'maintenance'],
-  ['works', [1520, 700, 1960, 960], 'storage'],
-].map(([kit, [x0, y0, x1, y1], site]) => ({ kit, r: [...img(x0, y0), ...img(x1, y1)], site }));
-const kitAt = (x, z) =>
-  KIT_AREAS.find(({ r: [x0, z0, x1, z1] }) => x > x0 && x < x1 && z > z0 && z < z1) ?? {
-    kit: 'lot',
-  };
-/** The works areas that have their site office already. */
-const siteOffices = new Set();
-const GAP = 9;
-const STEP = 6;
-const rectDist = (f, x, z) => {
-  const dx = x - f.x;
-  const dz = z - f.z;
-  const lx = Math.abs(dx * f.c - dz * f.s) - f.hx;
-  const lz = Math.abs(dx * f.s + dz * f.c) - f.hz;
-  return Math.hypot(Math.max(lx, 0), Math.max(lz, 0));
-};
-const covers = solids.filter((f) => !f.paving);
-const pavings = solids.filter((f) => f.paving);
-const coverPts = trees.map((t) => [t.pos[0], t.pos[2]]);
-const nearestRoad = (x, z) => {
-  let best = { d: Infinity };
-  for (const r of ROADS)
-    for (let i = 1; i < r.points.length; i++) {
-      const d = segDist(x, z, r.points[i - 1], r.points[i]);
-      if (d < best.d) best = { d, r, a: r.points[i - 1], b: r.points[i] };
-    }
-  return best;
-};
-const zoneNear = (x, z, pad) =>
-  EXTRACTS.some(
-    ({ r: [x0, z0, x1, z1] }) => x > x0 - pad && x < x1 + pad && z > z0 - pad && z < z1 + pad,
-  );
-const scatter = [];
-/**
- * Pieces already down, [x, z, radius], so a new one never lands on one (their radii apart),
- * a building (its radius, 3 m at least) or a tree (3 m). Most pieces are 2.5 m round.
- */
-const pieces = [];
-const RADIUS = {
-  'shipping-container-stacked': 4.4,
-  portacabin: 3.3,
-  car: 2.3,
-  crate: 1.4,
-  'city-bus': 6.2,
-  'armored-van': 4.3,
-  'jersey-barrier': 1.6,
-  'cable-drum': 1,
-  'concrete-bag-pallet-1': 1.2,
-  'steel-barrel': 0.5,
-  'traffic-cone': 0.3,
-  'wheelie-bin': 0.6,
-  'electrical-cabinet': 0.7,
-  'skip-bin': 2,
-  'lumber-stack': 2.5,
-  'concrete-wall-panel': 1.8,
-  'sandbag-wall': 1.6,
-  'barrier-block': 1,
-  'ad-shelter': 2.5,
-  'planter-screen': 1.3,
-  'wood-pallet-boxes': 0.9,
-  'steel-barrel-pallet-1': 1,
-  'flat-pack-stack': 0.8,
-  'stock-crate': 0.9,
-  'cable-drum-small': 0.6,
-  'bush-tall': 1.2,
-  bush: 1,
-  log: 2.6,
-  'log-pile': 2.6,
-  rock: 1.2,
-  'rock-large': 2.2,
-  'container-truck': 8,
-  'openable-truck': 8,
-  'truck-openable': 4.5,
-  'semi-tractor': 4,
-  'shipping-container-sealed': 6.2,
-  'shipping-container-closed-doors': 6.2,
-  'shipping-container-closed-end': 6.2,
-  'shipping-container-open-no-doors': 6.2,
-  'gantry-crane': 8.5,
-};
-const radiusOf = (name) => RADIUS[name] ?? 2.5;
-const treePts = trees.map((t) => [t.pos[0], t.pos[2]]);
-/** `clear` is the room kept from buildings: a dive's 3 m on open ground, less in a road. */
-const fitsAt = (qx, qz, r = 2.5, clear = 3) => {
-  const [lo, hi] = ground.groundRange(qx - 3, qz - 3, qx + 3, qz + 3);
-  return (
-    lo > -0.01 &&
-    hi < 0.3 &&
-    qx > 6 &&
-    qz > 8 &&
-    qx < W - 6 &&
-    qz < D - 6 &&
-    !covers.some((f) => rectDist(f, qx, qz) < Math.max(clear, r)) &&
-    !pieces.some(([cx, cz, cr]) => Math.hypot(cx - qx, cz - qz) < cr + r) &&
-    !treePts.some(([cx, cz]) => Math.hypot(cx - qx, cz - qz) < 3) &&
-    !SPAWNS.some(([, sx, sz]) => Math.hypot(sx - qx, sz - qz) < 12) &&
-    !zoneNear(qx, qz, 6)
-  );
-};
-const place = (plan) => {
-  for (const [name, qx, qz, yaw, y = 0] of plan) {
-    scatter.push(
-      prefab(name, r2(qx), r2(qz), { id: `cover-${scatter.length + 1}`, yaw: r2(yaw) }, y),
-    );
-    pieces.push([qx, qz, radiusOf(name)]);
-    coverPts.push([qx, qz]);
-  }
-};
-// Road scenes staggered along the roads (level-design.md, principle 5; the user's push for
-// Silver Creek's density): a lone car at the kerb never broke a line down a road, so the
-// bigger roads get small scenes that reach part way across it instead, every SCENE_GAP m,
-// sides alternating, always leaving a lane: a pile-up, roadworks, a stalled bus, a van with
-// its load spilt. Lanes under SCENE_WIDTH keep a single car every ROAD_GAP m. Each scene is
-// laid out in the road's frame: [prefab, along, across (toward its side), turn from the road].
-const ROAD_GAP = 38;
-const SCENE_GAP = 24;
-const SCENE_WIDTH = 7;
-const ROAD_SCENES = {
-  pileup: [
-    ['car', 0, 1.2, 38],
-    ['car', 4.6, 0.2, -24],
-    ['steel-barrel', -2.8, 2.4, 0],
-  ],
-  roadworks: [
-    ['jersey-barrier', -1.4, 0.4, 60],
-    ['jersey-barrier', 1.4, 0.4, -60],
-    ['cable-drum', 0, 2.6, 90],
-    ['stock-crate', 3.6, 2.4, 10],
-    ['traffic-cone', -4.2, 0.9, 0],
-  ],
-  bus: [
-    ['city-bus', 0, 1.4, 28],
-    ['steel-barrel', -7, 2.6, 0],
-  ],
-  van: [
-    ['armored-van', 0, 1.2, 34],
-    ['stock-crate', -5.2, 2.2, 20],
-    ['steel-barrel', -4, 0.4, 0],
-  ],
-};
-/** Which scenes suit where the road is (by the area kit there). */
-const scenesFor = (kit) =>
-  kit === 'works' || kit === 'checkpoint'
-    ? ['roadworks', 'roadworks', 'pileup']
-    : kit === 'yard'
-      ? ['van', 'pileup', 'roadworks']
-      : ['pileup', 'pileup', 'bus', 'van', 'roadworks'];
-for (const r of ROADS) {
-  const scenes = r.width >= SCENE_WIDTH;
-  const gap = scenes ? SCENE_GAP : ROAD_GAP;
-  let side = 1;
-  let next = gap / 2;
-  let walked = 0;
-  for (let i = 1; i < r.points.length; i++) {
-    const [ax, az] = r.points[i - 1];
-    const [bx, bz] = r.points[i];
-    const len = Math.hypot(bx - ax, bz - az);
-    const [ux, uz] = [(bx - ax) / len, (bz - az) / len];
-    const roadYaw = (Math.atan2(ux, uz) * 180) / Math.PI;
-    while (next <= walked + len) {
-      const t = next - walked;
-      const [cx, cz] = [ax + ux * t, az + uz * t];
-      // the across axis points toward the scene's side of the road
-      const at = (a, c, sd) => [cx + ux * a - uz * sd * c, cz + uz * a + ux * sd * c];
-      let plan;
-      if (scenes) {
-        const pick = scenesFor(kitAt(cx, cz).kit);
-        const scene = ROAD_SCENES[pick[Math.floor(rand() * pick.length)]];
-        const sided = (sd) =>
-          scene.map(([name, a, c, turn]) => [
-            name,
-            ...at(a, Math.min(c, r.width / 2 - 1), sd),
-            roadYaw + turn * sd,
-          ]);
-        // in a road a scene only has to clear the buildings; it takes the other side if
-        // its own is blocked
-        const fits = (pl) => pl.every(([name, px, pz]) => fitsAt(px, pz, radiusOf(name), 0.5));
-        plan = [sided(side), sided(-side)].find(fits);
-        if (plan) place(plan);
-        side = -side;
-        next += gap;
-        continue;
-      } else {
-        const off = r.width * 0.22;
-        const barriers = ['works', 'checkpoint'].includes(kitAt(cx, cz).kit) && rand() < 0.5;
-        const yaw = roadYaw + 45 * side;
-        const y = (yaw * Math.PI) / 180;
-        const [qx, qz] = at(0, off, side);
-        plan = !barriers
-          ? [['car', qx, qz, yaw]]
-          : [
-              ['jersey-barrier', qx, qz, yaw + 90],
-              ['jersey-barrier', qx + Math.sin(y) * 3.1, qz + Math.cos(y) * 3.1, yaw + 90],
-            ];
-      }
-      if (plan.every(([name, px, pz]) => fitsAt(px, pz, radiusOf(name)))) place(plan);
-      side = -side;
-      next += gap;
-    }
-    walked += len;
-  }
-}
-
-/** What a kit puts down at a paved spot: [prefab, x, z, yaw, y?] each. */
-function kitPlan(area, px, pz, turn, road) {
-  const k = rand();
-  const a = (turn * Math.PI) / 180;
-  const [ax, az] = [Math.cos(a), -Math.sin(a)];
-  const along = (d) => [px + ax * d, pz + az * d];
-  const can = 'shipping-container-stacked';
-  if (area.kit === 'checkpoint')
-    return k < 0.5
-      ? [
-          ['barrier-block', px, pz, turn],
-          ['barrier-block', ...along(1.4), turn],
-          ['barrier-block', ...along(2.8), turn],
-        ]
-      : [
-          ['jersey-barrier', px, pz, turn],
-          ['jersey-barrier', ...along(3.1), turn],
-        ];
-  if (area.kit === 'yard') {
-    // containers set down singly, two high and in pairs
-    if (k < 0.35) return [[can, px, pz, turn]];
-    if (k < 0.6)
-      return [
-        [can, px, pz, turn],
-        [can, px, pz, turn, 2.8],
-      ];
-    return [
-      [can, px, pz, turn],
-      [can, ...along(3.05), turn],
-    ];
-  }
-  if (area.kit === 'works' || area.kit === 'warehouse') {
-    // one portacabin per works area, as its site office
-    if (area.kit === 'works' && !siteOffices.has(area.site)) return [['portacabin', px, pz, turn]];
-    if (k < 0.42)
-      // a stack of plain crates, three and two (not the lootable freight crate: loot is the
-      // user's to place, and a searched look is another mesh in every chunk)
-      return [
-        ['crate', px, pz, turn],
-        ['crate', ...along(0.82), turn],
-        ['crate', ...along(-0.82), turn],
-        ['crate', ...along(0.41), turn, 0.8],
-        ['crate', ...along(-0.41), turn, 0.8],
-      ];
-    if (k < 0.58)
-      return [
-        ['cable-drum', px, pz, turn],
-        ['cable-drum', ...along(2.2), turn],
-      ];
-    if (k < 0.72) return [['skip-bin', px, pz, turn]];
-    if (area.kit === 'warehouse') return [[can, px, pz, turn]];
-    return [
-      ['jersey-barrier', px, pz, turn],
-      ['jersey-barrier', ...along(3.1), turn],
-    ];
-  }
-  // a lot: cars parked side by side, nose to the nearest road; now and then a skip
-  if (k < 0.15) return [['skip-bin', px, pz, turn]];
-  const len = Math.hypot(road.b[0] - road.a[0], road.b[1] - road.a[1]);
-  const [ux, uz] = [(road.b[0] - road.a[0]) / len, (road.b[1] - road.a[1]) / len];
-  const yaw = (Math.atan2(ux, uz) * 180) / Math.PI + 90;
-  const count = k < 0.55 ? 3 : 2;
-  return Array.from({ length: count }, (_, i) => [
-    'car',
-    px + ux * 2.7 * i,
-    pz + uz * 2.7 * i,
-    yaw + (rand() - 0.5) * 8,
-  ]);
-}
-
-for (let z = 10; z < D - 6; z += STEP)
-  for (let x = 8; x < W - 6; x += STEP) {
-    const px = x + (rand() - 0.5) * STEP * 0.8;
-    const pz = z + (rand() - 0.5) * STEP * 0.8;
-    const road = nearestRoad(px, pz);
-    const turn = rand() * 360;
-    // What would go down here: [prefab, x, z, yaw, y].
-    let plan;
-    if (road.d < road.r.width / 2 + 1) {
-      // a wreck or a barrier pair on the road's edge, along it
-      const len = Math.hypot(road.b[0] - road.a[0], road.b[1] - road.a[1]);
-      const [ux, uz] = [(road.b[0] - road.a[0]) / len, (road.b[1] - road.a[1]) / len];
-      const side = rand() < 0.5 ? 1 : -1;
-      const off = road.r.width / 2 - 1.6;
-      const t = (px - road.a[0]) * ux + (pz - road.a[1]) * uz;
-      const [ex, ez] = [road.a[0] + ux * t - uz * off * side, road.a[1] + uz * t + ux * off * side];
-      const yaw = (Math.atan2(ux, uz) * 180) / Math.PI + (rand() - 0.5) * 30;
-      // parked along the kerb, nose with the traffic; barriers only at the works and checkpoint
-      const barriers = ['works', 'checkpoint'].includes(kitAt(ex, ez).kit) && rand() < 0.4;
-      plan = !barriers
-        ? [['car', ex, ez, yaw]]
-        : [
-            ['jersey-barrier', ex, ez, yaw + 90],
-            ['jersey-barrier', ex + ux * 3.2, ez + uz * 3.2, yaw + 80],
-          ];
-    } else if (pavings.some((f) => inFootprint(f, px, pz))) {
-      plan = kitPlan(kitAt(px, pz), px, pz, turn, road);
-    } else if (rand() < 0.65)
-      plan = [
-        ['broadleaf-tree', px, pz, turn],
-        ['pine-tree', px + 4.5, pz + 2, turn],
-      ];
-    else plan = [['rock-large', px, pz, turn, -0.3]];
-    const [, x0, z0] = plan[0];
-    if (!plan.every(([name, qx, qz]) => fitsAt(qx, qz, radiusOf(name)))) continue;
-    if (covers.some((f) => rectDist(f, x0, z0) < GAP)) continue;
-    if (coverPts.some(([cx, cz]) => Math.hypot(cx - x0, cz - z0) < GAP)) continue;
-    place(plan);
-    if (plan[0][0] === 'portacabin') siteOffices.add(kitAt(plan[0][1], plan[0][2]).site);
-  }
+// No random scatter (the user's call): every piece between the places is put down on
+// purpose, area by area, in its own builder (the harbor dock, the south quay), and the
+// open-ground cap is met by design. Only the woods are random.
 
 const spawnNodes = SPAWNS.map(([id, x, z, yaw]) => ({
   type: 'playerSpawn',
@@ -1902,9 +1833,13 @@ const map = {
     northCrane,
     mooredShip(),
     harborPier,
+    southQuay,
+    harborPlotGroup,
+    group('Ring road verge', ringVerge()),
+    group('West rocks', WEST_ROCKS),
+    group('Rail yard', railYard({ C })),
     pavingGroup,
     group('Trees', trees),
-    group('Scattered cover', scatter),
     group('Shore', shoreFaces()),
     // the sea, less the dry dock's basin (four rectangles round it, none overlapping)
     group(
@@ -1957,7 +1892,7 @@ const raid = {
 function spawnReport() {
   if (!SPAWNS.length) {
     console.log('spawns: none yet (placed once the layout settles)');
-    console.log(`trees: ${trees.length}, scattered cover: ${scatter.length}`);
+    console.log(`trees: ${trees.length}`);
     return;
   }
   const pts = SPAWNS.map(([id, x, z]) => ({ id, x, z }));
@@ -1992,7 +1927,7 @@ function spawnReport() {
   console.log(
     `six-party picks with every pair ${SPAWN_GAP} m+ apart: ${sets} (best closest pair ${Math.round(best)} m)`,
   );
-  console.log(`trees: ${trees.length}, scattered cover: ${scatter.length}`);
+  console.log(`trees: ${trees.length}`);
 }
 
 await writeGenerated({ file: MAP_FILE, map, by: fileURLToPath(import.meta.url), root: ROOT, argv });

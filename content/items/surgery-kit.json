@@ -15,6 +15,260 @@
     "use": "med-use"
   },
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.28, 0.07, 0.14], "color": "#b04848" }]
-  }
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.3, 0.004, 0.17],
+        "name": "canvas",
+        "group": "roll",
+        "pos": [0, 0.002, 0],
+        "color": "#5a6340"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.012,
+        "height": 0.296,
+        "name": "rolled flap",
+        "group": "roll",
+        "pos": [0, 0.012, -0.081],
+        "roll": 90,
+        "color": "#4a5236",
+        "sides": 10
+      },
+      {
+        "type": "box",
+        "size": [0.284, 0.005, 0.072],
+        "name": "pocket row",
+        "group": "roll",
+        "pos": [0, 0.0065, 0.045],
+        "color": "#6e7550"
+      },
+      {
+        "type": "panel",
+        "size": [0.0018, 0.068],
+        "name": "stitch 1",
+        "group": "roll",
+        "pos": [-0.10143, 0.0092, 0.045],
+        "color": "#3f4636"
+      },
+      {
+        "type": "panel",
+        "size": [0.0018, 0.068],
+        "name": "stitch 2",
+        "group": "roll",
+        "pos": [-0.06086, 0.0092, 0.045],
+        "color": "#3f4636"
+      },
+      {
+        "type": "panel",
+        "size": [0.0018, 0.068],
+        "name": "stitch 3",
+        "group": "roll",
+        "pos": [-0.02029, 0.0092, 0.045],
+        "color": "#3f4636"
+      },
+      {
+        "type": "panel",
+        "size": [0.0018, 0.068],
+        "name": "stitch 4",
+        "group": "roll",
+        "pos": [0.02029, 0.0092, 0.045],
+        "color": "#3f4636"
+      },
+      {
+        "type": "panel",
+        "size": [0.0018, 0.068],
+        "name": "stitch 5",
+        "group": "roll",
+        "pos": [0.06086, 0.0092, 0.045],
+        "color": "#3f4636"
+      },
+      {
+        "type": "panel",
+        "size": [0.0018, 0.068],
+        "name": "stitch 6",
+        "group": "roll",
+        "pos": [0.10143, 0.0092, 0.045],
+        "color": "#3f4636"
+      },
+      {
+        "type": "panel",
+        "size": [0.28, 0.0018],
+        "name": "hem",
+        "group": "roll",
+        "pos": [0, 0.0092, 0.01],
+        "color": "#3f4636"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.0016, 0.034],
+        "name": "cross v",
+        "group": "roll",
+        "pos": [-0.12, 0.0048, -0.035],
+        "color": "#c0322c"
+      },
+      {
+        "type": "box",
+        "size": [0.034, 0.0024, 0.012],
+        "name": "cross h",
+        "group": "roll",
+        "pos": [-0.12, 0.0052, -0.035],
+        "color": "#c0322c"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.0024, 0.012],
+        "name": "tie a",
+        "group": "roll",
+        "pos": [0.18, 0.0012, 0.025],
+        "yaw": 12,
+        "color": "#a08c64"
+      },
+      {
+        "type": "box",
+        "size": [0.065, 0.0024, 0.012],
+        "name": "tie b",
+        "group": "roll",
+        "pos": [0.178, 0.0016, 0.05],
+        "yaw": -8,
+        "color": "#b49a6c"
+      },
+      {
+        "type": "box",
+        "size": [0.009, 0.003, 0.05],
+        "name": "scalpel 1 handle",
+        "group": "instruments",
+        "pos": [-0.12171, 0.0105, 0],
+        "color": "#c3c8cd"
+      },
+      {
+        "type": "box",
+        "size": [0.007, 0.0012, 0.018],
+        "name": "scalpel 1 blade",
+        "group": "instruments",
+        "pos": [-0.12171, 0.0105, -0.032],
+        "color": "#e2e5e8"
+      },
+      {
+        "type": "box",
+        "size": [0.009, 0.003, 0.05],
+        "name": "scalpel 2 handle",
+        "group": "instruments",
+        "pos": [-0.08114, 0.0105, 0.002],
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.004, 0.0012, 0.016],
+        "name": "scalpel 2 blade",
+        "group": "instruments",
+        "pos": [-0.08114, 0.0105, -0.03],
+        "color": "#e2e5e8"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.002, 0.07],
+        "name": "scissor blade a",
+        "group": "instruments",
+        "pos": [-0.03857, 0.0105, -0.01],
+        "yaw": 5,
+        "color": "#c3c8cd"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.002, 0.07],
+        "name": "scissor blade b",
+        "group": "instruments",
+        "pos": [-0.04257, 0.0127, -0.01],
+        "yaw": -5,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.003,
+        "height": 0.0015,
+        "name": "scissor pivot",
+        "group": "instruments",
+        "pos": [-0.04057, 0.014, 0.003],
+        "color": "#6f7275",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.004, 0.01],
+        "name": "hemostat lock",
+        "group": "instruments",
+        "pos": [0, 0.0105, 0.006],
+        "color": "#c3c8cd"
+      },
+      {
+        "type": "box",
+        "size": [0.0045, 0.003, 0.048],
+        "name": "hemostat jaws",
+        "group": "instruments",
+        "pos": [0, 0.0105, -0.022],
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.004, 0.002, 0.07],
+        "name": "tweezer a",
+        "group": "instruments",
+        "pos": [0.03857, 0.0105, -0.012],
+        "yaw": 2,
+        "color": "#c3c8cd"
+      },
+      {
+        "type": "box",
+        "size": [0.004, 0.002, 0.07],
+        "name": "tweezer b",
+        "group": "instruments",
+        "pos": [0.04257, 0.0109, -0.012],
+        "yaw": -2,
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0016,
+        "height": 0.07,
+        "name": "probe",
+        "group": "instruments",
+        "pos": [0.08114, 0.0105, -0.015],
+        "yaw": 180,
+        "pitch": 90,
+        "color": "#c3c8cd",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0026,
+        "height": 0.004,
+        "name": "probe tip",
+        "group": "instruments",
+        "pos": [0.08114, 0.0105, -0.051],
+        "pitch": 90,
+        "color": "#c3c8cd",
+        "sides": 5
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.003, 0.06],
+        "name": "suture packet",
+        "group": "instruments",
+        "pos": [0.12171, 0.0105, -0.005],
+        "yaw": 4,
+        "color": "#f2f2ee"
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.001, 0.012],
+        "name": "suture band",
+        "group": "instruments",
+        "pos": [0.12171, 0.0125, -0.025],
+        "yaw": 4,
+        "color": "#6b3fa0"
+      }
+    ]
+  },
+  "view": "top"
 }

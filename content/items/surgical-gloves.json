@@ -8,7 +8,169 @@
   "weight": 0.05,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.24, 0.066, 0.125],
+        "name": "carton",
+        "group": "box",
+        "pos": [0, 0.033, 0],
+        "color": "#eceeea"
+      },
+      {
+        "type": "box",
+        "size": [0.2, 0.034, 0.002],
+        "name": "front band",
+        "group": "box",
+        "pos": [0, 0.031, -0.063],
+        "color": "#3a6fc2"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.034, 0.1],
+        "name": "side band",
+        "group": "box",
+        "pos": [-0.1205, 0.031, 0],
+        "color": "#3a6fc2"
+      },
+      {
+        "type": "box",
+        "size": [0.2, 0.002, 0.1],
+        "name": "top panel",
+        "group": "box",
+        "pos": [0, 0.0665, 0],
+        "color": "#c9d8ee"
+      },
+      {
+        "type": "slab",
+        "size": [0.14, 0.002, 0.042],
+        "corners": [0.021, 0.021, 0.021, 0.021],
+        "name": "slot",
+        "group": "box",
+        "pos": [0, 0.0672, 0.004],
+        "color": "#2b2d2f",
+        "segments": 2
+      },
+      {
+        "type": "box",
+        "size": [0.11, 0.009, 0.001],
+        "name": "brand line",
+        "group": "print",
+        "pos": [-0.03, 0.036, -0.0641],
+        "color": "#f4f4f0"
+      },
+      {
+        "type": "box",
+        "size": [0.08, 0.004, 0.001],
+        "name": "sub line",
+        "group": "print",
+        "pos": [-0.045, 0.022, -0.0641],
+        "color": "#c9d8ee"
+      },
+      {
+        "type": "box",
+        "size": [0.022, 0.022, 0.001],
+        "name": "size badge",
+        "group": "print",
+        "pos": [0.075, 0.031, -0.0641],
+        "color": "#f4f4f0"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.014, 0.001],
+        "name": "size mark",
+        "group": "print",
+        "pos": [0.075, 0.031, -0.0647],
+        "color": "#3a6fc2"
+      },
+      {
+        "type": "box",
+        "size": [0.001, 0.008, 0.06],
+        "name": "side mark",
+        "group": "print",
+        "pos": [-0.1216, 0.034, 0],
+        "color": "#f4f4f0"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.024, 0.01],
+        "name": "cuff",
+        "group": "glove",
+        "pos": [0.012, 0.078, 0.012],
+        "yaw": 6,
+        "pitch": -10,
+        "color": "#3471c0"
+      },
+      {
+        "type": "box",
+        "size": [0.082, 0.07, 0.012],
+        "name": "palm",
+        "group": "glove",
+        "pos": [0, 0.093, -0.0175],
+        "pitch": -40,
+        "color": "#4a8ee0"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0085,
+        "height": 0.05056,
+        "name": "finger 1",
+        "group": "glove",
+        "pos": [-0.03375, 0.1055, -0.06065],
+        "yaw": -170.17,
+        "pitch": 119.63,
+        "color": "#4a8ee0",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0085,
+        "height": 0.05806,
+        "name": "finger 2",
+        "group": "glove",
+        "pos": [-0.01181, 0.10002, -0.06175],
+        "yaw": -176.7,
+        "pitch": 128.27,
+        "color": "#3471c0",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0085,
+        "height": 0.05605,
+        "name": "finger 3",
+        "group": "glove",
+        "pos": [0.01012, 0.10176, -0.06181],
+        "yaw": 177.18,
+        "pitch": 125.42,
+        "color": "#4a8ee0",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0085,
+        "height": 0.04653,
+        "name": "finger 4",
+        "group": "glove",
+        "pos": [0.0315, 0.10765, -0.05954],
+        "yaw": 170.33,
+        "pitch": 116.42,
+        "color": "#3471c0",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0095,
+        "height": 0.04682,
+        "name": "thumb",
+        "group": "glove",
+        "pos": [0.056, 0.089, -0.036],
+        "yaw": 135,
+        "pitch": 104.85,
+        "color": "#3471c0",
+        "sides": 5
+      }
+    ]
   },
   "shortName": "SGloves",
   "category": "Medical item"

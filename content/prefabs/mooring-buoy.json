@@ -1,0 +1,88 @@
+{
+  "formatVersion": 3,
+  "id": "mooring-buoy",
+  "name": "Mooring buoy",
+  "tags": ["industrial", "port", "ship"],
+  "colors": {
+    "buoy": "#b8442e",
+    "band": "#e2ded4",
+    "steel": "#5a5d60",
+    "steel-dark": "#3d3f42"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 1.0,
+      "height": 1.55,
+      "sides": 12,
+      "color": "buoy"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.1, 0],
+      "radius": 1.02,
+      "height": 0.16,
+      "sides": 12,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.55, 0],
+      "radius": 0.55,
+      "height": 0.12,
+      "sides": 10,
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.06, 1.67, -0.18],
+      "size": [0.12, 0.18, 0.36],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.7, -0.05],
+      "radius": 0.17,
+      "height": 0.06,
+      "sides": 8,
+      "color": "steel-dark",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.707, 0.2, 0.707],
+      "size": [0.14, 1.0, 0.14],
+      "color": "steel-dark",
+      "yaw": 45,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.707, 0.2, -0.707],
+      "size": [0.14, 1.0, 0.14],
+      "color": "steel-dark",
+      "yaw": 135,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.707, 0.2, -0.707],
+      "size": [0.14, 1.0, 0.14],
+      "color": "steel-dark",
+      "yaw": 225,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.707, 0.2, 0.707],
+      "size": [0.14, 1.0, 0.14],
+      "color": "steel-dark",
+      "yaw": 315,
+      "collide": false
+    }
+  ]
+}

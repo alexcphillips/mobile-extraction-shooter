@@ -8,7 +8,418 @@
   "weight": 0.8,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "size": [0.07, 0.045, 0.16],
+        "corners": [0.014, 0.014, 0.014, 0.014],
+        "name": "body",
+        "group": "unit",
+        "pos": [0.03, 0.08, 0],
+        "pitch": -90,
+        "color": "#f0f0ec",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "size": [0.073, 0.048, 0.044],
+        "corners": [0.015, 0.015, 0.015, 0.015],
+        "name": "base",
+        "group": "unit",
+        "pos": [0.03, 0.022, 0],
+        "pitch": -90,
+        "color": "#2f6fb3",
+        "segments": 2
+      },
+      {
+        "type": "box",
+        "size": [0.054, 0.04, 0.002],
+        "name": "lcd frame",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0233],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.046, 0.032, 0.001],
+        "name": "lcd",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0243],
+        "color": "#a9b8a2"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 1",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [0.0139, 0.0102],
+          [0.0068, 0.0102],
+          [0.0068, 0.0078],
+          [0.0139, 0.0078]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 2",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [0.0068, 0.0078],
+          [0.0044, 0.0078],
+          [0.0044, 0.0012],
+          [0.0068, 0.0012]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 3",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [0.0139, 0.0012],
+          [0.0068, 0.0012],
+          [0.0068, -0.0012],
+          [0.0139, -0.0012]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 4",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [0.0068, -0.0012],
+          [0.0044, -0.0012],
+          [0.0044, -0.0078],
+          [0.0068, -0.0078]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 5",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [0.0139, -0.0078],
+          [0.0068, -0.0078],
+          [0.0068, -0.0102],
+          [0.0139, -0.0102]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 6",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [0.00155, 0.0102],
+          [-0.00555, 0.0102],
+          [-0.00555, 0.0078],
+          [0.00155, 0.0078]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 7",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [-0.00555, 0.0078],
+          [-0.00795, 0.0078],
+          [-0.00795, 0.0012],
+          [-0.00555, 0.0012]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 8",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [-0.00555, -0.0012],
+          [-0.00795, -0.0012],
+          [-0.00795, -0.0078],
+          [-0.00555, -0.0078]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 9",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [-0.0108, 0.0102],
+          [-0.0179, 0.0102],
+          [-0.0179, 0.0078],
+          [-0.0108, 0.0078]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 10",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [-0.0179, 0.0078],
+          [-0.0203, 0.0078],
+          [-0.0203, 0.0012],
+          [-0.0179, 0.0012]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 11",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [-0.0108, 0.0012],
+          [-0.0179, 0.0012],
+          [-0.0179, -0.0012],
+          [-0.0108, -0.0012]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 12",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [-0.0084, -0.0012],
+          [-0.0108, -0.0012],
+          [-0.0108, -0.0078],
+          [-0.0084, -0.0078]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 13",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [-0.0108, -0.0078],
+          [-0.0179, -0.0078],
+          [-0.0179, -0.0102],
+          [-0.0108, -0.0102]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 14",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [-0.0045, -0.0072],
+          [-0.0071, -0.0072],
+          [-0.0071, -0.0098],
+          [-0.0045, -0.0098]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "panel",
+        "name": "lcd 15",
+        "group": "unit",
+        "pos": [0.03, 0.12, -0.0251],
+        "pitch": -90,
+        "points": [
+          [-0.0165, 0.01],
+          [-0.0215, 0.01],
+          [-0.0215, 0.006],
+          [-0.0165, 0.006]
+        ],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "size": [0.016, 0.01, 0.003],
+        "name": "key",
+        "group": "unit",
+        "pos": [0.042, 0.075, -0.0237],
+        "color": "#2f6fb3"
+      },
+      {
+        "type": "box",
+        "size": [0.026, 0.06, 0.028],
+        "name": "well",
+        "group": "probe",
+        "pos": [-0.017, 0.1, 0],
+        "color": "#2f6fb3"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0095,
+        "height": 0.05,
+        "name": "probe handle",
+        "group": "probe",
+        "pos": [-0.017, 0.15, 0],
+        "color": "#3d7fc8"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0095,
+        "height": 0.008,
+        "name": "probe cap",
+        "group": "probe",
+        "pos": [-0.017, 0.178, 0],
+        "color": "#f0f0ec",
+        "radiusTop": 0.007
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0026,
+        "height": 0.06672,
+        "name": "cord 1",
+        "group": "probe",
+        "pos": [-0.01496, 0.04042, -0.0253],
+        "yaw": 172.41,
+        "pitch": 152.44,
+        "color": "#2f6fb3",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0026,
+        "height": 0.02997,
+        "name": "cord 2",
+        "group": "probe",
+        "pos": [-0.025, 0.013, -0.0465],
+        "yaw": -118.44,
+        "pitch": 85.81,
+        "color": "#3d7fc8",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0026,
+        "height": 0.02997,
+        "name": "cord 3",
+        "group": "probe",
+        "pos": [-0.025, 0.015, -0.0595],
+        "yaw": 118.44,
+        "pitch": 85.81,
+        "color": "#2f6fb3",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0026,
+        "height": 0.02997,
+        "name": "cord 4",
+        "group": "probe",
+        "pos": [-0.025, 0.017, -0.0725],
+        "yaw": -118.44,
+        "pitch": 85.81,
+        "color": "#3d7fc8",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0026,
+        "height": 0.02997,
+        "name": "cord 5",
+        "group": "probe",
+        "pos": [-0.025, 0.019, -0.0855],
+        "yaw": 118.44,
+        "pitch": 85.81,
+        "color": "#2f6fb3",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0026,
+        "height": 0.02997,
+        "name": "cord 6",
+        "group": "probe",
+        "pos": [-0.025, 0.021, -0.0985],
+        "yaw": -118.44,
+        "pitch": 85.81,
+        "color": "#3d7fc8",
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0026,
+        "height": 0.06071,
+        "name": "cord 7",
+        "group": "probe",
+        "pos": [-0.00912, 0.01418, -0.10745],
+        "yaw": 95.01,
+        "pitch": 105.62,
+        "color": "#2f6fb3",
+        "sides": 4
+      },
+      {
+        "type": "box",
+        "size": [0.06, 0.06, 0.1],
+        "name": "cover box",
+        "group": "covers",
+        "pos": [0.12, 0.03, 0.03],
+        "color": "#f2f2ee"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.024, 0.09],
+        "name": "box band",
+        "group": "covers",
+        "pos": [0.0892, 0.03, 0.03],
+        "color": "#2f6fb3"
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.024, 0.002],
+        "name": "box band front",
+        "group": "covers",
+        "pos": [0.12, 0.03, -0.0208],
+        "color": "#2f6fb3"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.002, 0.02],
+        "name": "box slot",
+        "group": "covers",
+        "pos": [0.12, 0.0605, 0],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.007,
+        "height": 0.024,
+        "name": "cover",
+        "group": "covers",
+        "pos": [0.12, 0.072, 0],
+        "color": "#fbfbf8",
+        "radiusTop": 0.003,
+        "sides": 6
+      }
+    ]
   },
   "shortName": "ETherm",
   "category": "Medical item"

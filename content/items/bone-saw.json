@@ -8,7 +8,239 @@
   "weight": 0.8,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.28, 0.0016, 0.05],
+        "name": "blade",
+        "group": "blade",
+        "pos": [-0.06, 0.0008, 0],
+        "color": "#c9ced3"
+      },
+      {
+        "type": "box",
+        "size": [0.266, 0.005, 0.008],
+        "name": "spine",
+        "group": "blade",
+        "pos": [-0.055, 0.0025, -0.022],
+        "color": "#b08d3c"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.0008, 0.006],
+        "name": "etch",
+        "group": "blade",
+        "pos": [-0.07, 0.0024, 0.004],
+        "color": "#9aa0a6"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.002, 0.052],
+        "name": "nose",
+        "group": "blade",
+        "pos": [-0.198, 0.001, 0],
+        "color": "#aeb3b8"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 1",
+        "group": "blade",
+        "pos": [-0.19, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#c9ced3"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 2",
+        "group": "blade",
+        "pos": [-0.17143, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#aeb3b8"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 3",
+        "group": "blade",
+        "pos": [-0.15286, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#c9ced3"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 4",
+        "group": "blade",
+        "pos": [-0.13429, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#aeb3b8"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 5",
+        "group": "blade",
+        "pos": [-0.11571, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#c9ced3"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 6",
+        "group": "blade",
+        "pos": [-0.09714, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#aeb3b8"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 7",
+        "group": "blade",
+        "pos": [-0.07857, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#c9ced3"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 8",
+        "group": "blade",
+        "pos": [-0.06, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#aeb3b8"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 9",
+        "group": "blade",
+        "pos": [-0.04143, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#c9ced3"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 10",
+        "group": "blade",
+        "pos": [-0.02286, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#aeb3b8"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 11",
+        "group": "blade",
+        "pos": [-0.00429, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#c9ced3"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 12",
+        "group": "blade",
+        "pos": [0.01429, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#aeb3b8"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 13",
+        "group": "blade",
+        "pos": [0.03286, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#c9ced3"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 14",
+        "group": "blade",
+        "pos": [0.05143, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#aeb3b8"
+      },
+      {
+        "type": "box",
+        "size": [0.0075, 0.0012, 0.0075],
+        "name": "tooth 15",
+        "group": "blade",
+        "pos": [0.07, 0.0006, 0.025],
+        "yaw": 45,
+        "color": "#c9ced3"
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.019, 0.016],
+        "name": "handle top",
+        "group": "handle",
+        "pos": [0.125, 0.0095, -0.016],
+        "color": "#7a4524"
+      },
+      {
+        "type": "box",
+        "size": [0.11, 0.018, 0.022],
+        "name": "handle grip",
+        "group": "handle",
+        "pos": [0.138, 0.009, 0.024],
+        "yaw": -12,
+        "color": "#6b3a2e"
+      },
+      {
+        "type": "box",
+        "size": [0.016, 0.018, 0.058],
+        "name": "handle front",
+        "group": "handle",
+        "pos": [0.086, 0.009, 0.002],
+        "color": "#6b3a2e"
+      },
+      {
+        "type": "box",
+        "size": [0.018, 0.019, 0.06],
+        "name": "handle heel",
+        "group": "handle",
+        "pos": [0.18, 0.0095, 0.006],
+        "yaw": 8,
+        "color": "#7a4524"
+      },
+      {
+        "type": "box",
+        "size": [0.076, 0.0012, 0.026],
+        "name": "recess",
+        "group": "handle",
+        "pos": [0.132, 0.0016, 0.004],
+        "yaw": -6,
+        "color": "#2b1d16"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0035,
+        "height": 0.0016,
+        "name": "rivet 1",
+        "group": "handle",
+        "pos": [0.086, 0.0195, -0.012],
+        "color": "#b08d3c",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0035,
+        "height": 0.0016,
+        "name": "rivet 2",
+        "group": "handle",
+        "pos": [0.086, 0.0195, 0.016],
+        "color": "#b08d3c",
+        "sides": 6
+      }
+    ]
   },
-  "category": "Medical item"
+  "category": "Medical item",
+  "view": "top"
 }

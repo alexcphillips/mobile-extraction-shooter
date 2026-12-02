@@ -1,0 +1,99 @@
+{
+  "formatVersion": 3,
+  "id": "liferaft-rack",
+  "name": "Life-raft rack",
+  "tags": ["industrial", "port", "ship"],
+  "colors": {
+    "frame": "#5a5d60",
+    "canister": "#e2ded4",
+    "strap": "#c8642a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.85, 0, -0.38],
+      "size": [0.08, 1.85, 0.08],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 0, 0.38],
+      "size": [0.08, 1.85, 0.08],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0, -0.38],
+      "size": [0.08, 1.85, 0.08],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0, 0.38],
+      "size": [0.08, 1.85, 0.08],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, -0.38],
+      "size": [1.78, 0.08, 0.08],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.38],
+      "size": [1.78, 0.08, 0.08],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.0, -0.38],
+      "size": [1.78, 0.08, 0.08],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.0, 0.38],
+      "size": [1.78, 0.08, 0.08],
+      "color": "frame"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.16, 0],
+      "radius": 0.36,
+      "height": 1.6,
+      "sides": 10,
+      "color": "canister",
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.64, 0],
+      "radius": 0.36,
+      "height": 1.6,
+      "sides": 10,
+      "color": "canister",
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.85, 0],
+      "size": [1.86, 0.06, 0.9],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0.24, 0],
+      "size": [0.06, 1.55, 0.86],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 0.24, 0],
+      "size": [0.06, 1.55, 0.86],
+      "color": "strap",
+      "collide": false
+    }
+  ]
+}

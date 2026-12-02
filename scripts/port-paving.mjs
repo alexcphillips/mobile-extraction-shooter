@@ -21,7 +21,7 @@ export const PAVED_PX = [
   [1120, 660, 1525, 892], // the harbor offices and their quay
   [1525, 640, 1900, 960], // the storage sheds and their pier
   [1600, 400, 2090, 700], // the shipyard and the east pier
-  [1095, 880, 1290, 1130], // the south road's quay and the extraction's piers
+  [1121, 880, 1290, 1130], // the south road's quay and the extraction's piers, from the road's east verge
 ];
 
 /** Green inside the blocks, in the image's pixels. */
@@ -29,6 +29,7 @@ export const GREEN_PX = [
   [1650, 390, 1770, 445], // the trees between the docks and the shipyard
   [1080, 372, 1112, 398], // the planted island north of the shed's loop
   [1152, 366, 1192, 402], // the planted corner at the warehouse's north-west
+  [1126, 918, 1164, 1024], // the trees between the south road and its quay
 ];
 
 /**

@@ -8,7 +8,190 @@
   "weight": 0.2,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.1, 0.003, 0.19],
+        "name": "paper 1",
+        "group": "packets",
+        "pos": [0.012, 0.0015, 0.012],
+        "color": "#f3f2ec",
+        "yaw": 7
+      },
+      {
+        "type": "box",
+        "size": [0.092, 0.001, 0.03],
+        "name": "band 1",
+        "group": "packets",
+        "pos": [0.02053, 0.0033, 0.08148],
+        "color": "#3f8a4a",
+        "yaw": 7
+      },
+      {
+        "type": "box",
+        "size": [0.06, 0.001, 0.006],
+        "name": "text 1",
+        "group": "packets",
+        "pos": [0.00634, 0.0033, 0.04796],
+        "color": "#5c6066",
+        "yaw": 7
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.001, 0.008],
+        "name": "chevron 1a",
+        "group": "packets",
+        "pos": [-0.01501, 0.0033, -0.06025],
+        "yaw": 42,
+        "color": "#3f8a4a"
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.001, 0.008],
+        "name": "chevron 1b",
+        "group": "packets",
+        "pos": [0.02073, 0.0036, -0.06463],
+        "yaw": -28,
+        "color": "#3f8a4a"
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.003, 0.19],
+        "name": "paper 2",
+        "group": "packets",
+        "pos": [-0.008, 0.005, 0.004],
+        "color": "#f3f2ec",
+        "yaw": -5
+      },
+      {
+        "type": "box",
+        "size": [0.092, 0.001, 0.03],
+        "name": "band 2",
+        "group": "packets",
+        "pos": [-0.0141, 0.0068, 0.07373],
+        "color": "#3f8a4a",
+        "yaw": -5
+      },
+      {
+        "type": "box",
+        "size": [0.06, 0.001, 0.006],
+        "name": "text 2",
+        "group": "packets",
+        "pos": [-0.02101, 0.0068, 0.038],
+        "color": "#5c6066",
+        "yaw": -5
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.001, 0.008],
+        "name": "chevron 2a",
+        "group": "packets",
+        "pos": [-0.01939, 0.0068, -0.07228],
+        "yaw": 30,
+        "color": "#3f8a4a"
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.001, 0.008],
+        "name": "chevron 2b",
+        "group": "packets",
+        "pos": [0.01647, 0.0071, -0.06915],
+        "yaw": -40,
+        "color": "#3f8a4a"
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.003, 0.19],
+        "name": "paper 3",
+        "group": "open packet",
+        "pos": [0, 0.0085, -0.004],
+        "color": "#f3f2ec",
+        "yaw": 2
+      },
+      {
+        "type": "box",
+        "size": [0.092, 0.001, 0.03],
+        "name": "band 3",
+        "group": "open packet",
+        "pos": [0.00244, 0.0103, 0.06596],
+        "color": "#3f8a4a",
+        "yaw": 2
+      },
+      {
+        "type": "box",
+        "size": [0.06, 0.001, 0.006],
+        "name": "text 3",
+        "group": "open packet",
+        "pos": [-0.00877, 0.0103, 0.03133],
+        "color": "#5c6066",
+        "yaw": 2
+      },
+      {
+        "type": "box",
+        "size": [0.072, 0.005, 0.11],
+        "name": "gauze pad",
+        "group": "open packet",
+        "pos": [-0.00042, 0.0125, -0.01599],
+        "color": "#fbfbf8",
+        "yaw": 2
+      },
+      {
+        "type": "panel",
+        "size": [0.0016, 0.104],
+        "name": "quilt 1",
+        "group": "open packet",
+        "pos": [-0.01841, 0.0153, -0.01536],
+        "color": "#d9dde0",
+        "yaw": 2
+      },
+      {
+        "type": "panel",
+        "size": [0.0016, 0.104],
+        "name": "quilt 2",
+        "group": "open packet",
+        "pos": [-0.00042, 0.0153, -0.01599],
+        "color": "#d9dde0",
+        "yaw": 2
+      },
+      {
+        "type": "panel",
+        "size": [0.0016, 0.104],
+        "name": "quilt 3",
+        "group": "open packet",
+        "pos": [0.01757, 0.0153, -0.01662],
+        "color": "#d9dde0",
+        "yaw": 2
+      },
+      {
+        "type": "panel",
+        "size": [0.068, 0.0016],
+        "name": "quilt across",
+        "group": "open packet",
+        "pos": [-0.00042, 0.0156, -0.01599],
+        "color": "#d9dde0",
+        "yaw": 2
+      },
+      {
+        "type": "box",
+        "size": [0.098, 0.002, 0.05],
+        "name": "peeled flap",
+        "group": "open packet",
+        "pos": [-0.00342, 0.0345, -0.10194],
+        "pitch": -55,
+        "color": "#e4e2da",
+        "yaw": 2
+      },
+      {
+        "type": "box",
+        "size": [0.022, 0.001, 0.008],
+        "name": "red mark",
+        "group": "open packet",
+        "pos": [0.03173, 0.0103, 0.04492],
+        "color": "#c0322c",
+        "yaw": 2
+      }
+    ]
   },
-  "category": "Medical item"
+  "category": "Medical item",
+  "view": "top"
 }

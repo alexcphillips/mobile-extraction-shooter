@@ -1,0 +1,108 @@
+// The harbor plot (the user's call: the open run from the Old Quay north to the Back Lane and
+// the Maintenance Facility needed something): the image's walled plot between the harbor street
+// and the ring road, used by gen-port.mjs. The roads moved when the map was scaled, so the ring
+// road now crosses where the image's row of sheds stood; what's left is a wedge, deeper toward
+// the south road. Three unlike pieces in it (the user's rule: asymmetry and unique buildings):
+//
+// - Two lock-ups at the wedge's narrow west end, each its own width, depth and height: the wide
+//   one an open garage with a car in it, the other a store with a door front and back, so the
+//   pair is a way through from the ring road to the harbor street.
+// - The café at the deep east end, where the image's hut stands by the south road: its door to
+//   the road and a back door to the garden, so it's a way through, never a trap.
+// - The garden between them, under the image's trees: a garden wall toward the ring road with a
+//   gap in it, a low wall along the harbor street with a gate, the café's tables.
+//
+// Built in one frame: the map's axes, origin at world (215, 305). No loot yet: the user's.
+import { box, prefab } from './mapkit/nodes.mjs';
+import { roomWalls } from './mapkit/rooms.mjs';
+
+const ided = (id, node) => ({ id, ...node });
+const doorOf = (C, name) => ({ color: C.fence, name });
+const win = (C, axis, c, at, w) => ({ axis, c, at, w, y: 1, h: 1.2, glass: C['ship-glass'] });
+
+/** Where the plot's frame sits in the map. */
+export const PLOT_AT = [215, 305];
+
+export function harborPlot({ C }) {
+  const out = [];
+  const wall = '#9a9488';
+
+  // The lock-ups: A (x −16.5..−9.5) wide and tall, open to the ring road; B (x −9.5..−3)
+  // shallower and lower, a door each side.
+  const hA = 3.2;
+  const hB = 2.7;
+  out.push(
+    ...roomWalls({
+      floor: '#8a8780',
+      rooms: [
+        { r: [-16.5, -4, -9.5, 2.5], yb: 0, yt: hA },
+        { r: [-9.5, -3.2, -3, 1.5], yb: 0, yt: hB },
+      ],
+      openings: [
+        { axis: 'x', c: 2.5, at: -13, w: 3.2, y: 0, h: 2.6 },
+        { axis: 'x', c: 1.5, at: -6, w: 1.2, y: 0, h: 2.1, door: doorOf(C, 'Lock-up front') },
+        { axis: 'x', c: -3.2, at: -7.8, w: 1, y: 0, h: 2.1, door: doorOf(C, 'Lock-up back') },
+        win(C, 'x', -4, -13, 1.6),
+        win(C, 'z', -3, -0.8, 1.2),
+      ],
+      inside: C['ship-inside'],
+      outside: '#b8ad98',
+    }),
+  );
+  out.push(ided('plot-lockup-a-roof', box(-16.8, -4.3, -9.5, 2.8, hA, hA + 0.2, C['shed-dark'])));
+  out.push(ided('plot-lockup-b-roof', box(-9.5, -3.5, -2.7, 1.8, hB, hB + 0.2, '#8a4f2f')));
+  out.push(prefab('car', -13, -0.9, { id: 'plot-lockup-car' }));
+  out.push(prefab('tool-chest', -15.9, -3.4, { id: 'plot-lockup-tools', yaw: 90 }));
+  out.push(prefab('metal-shelving', -3.6, -1, { id: 'plot-lockup-shelf', yaw: -90 }));
+  out.push(prefab('metal-desk', -8.3, -1.2, { id: 'plot-lockup-desk', yaw: 90 }));
+
+  // The café (x 6.5..15.5, z −2.5..5): the door east to the south road, the back door west to
+  // the garden, a wide window to the south.
+  const hC = 3.2;
+  out.push(
+    ...roomWalls({
+      floor: '#9a958a',
+      rooms: [{ r: [6.5, -2.5, 15.5, 5], yb: 0, yt: hC }],
+      openings: [
+        { axis: 'z', c: 15.5, at: 2.6, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Café front') },
+        { axis: 'z', c: 6.5, at: 0.4, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Café back') },
+        win(C, 'x', 5, 11, 3.2),
+        win(C, 'x', -2.5, 13.6, 1.4),
+        win(C, 'z', 15.5, -0.8, 1.2),
+      ],
+      inside: '#d8cdb8',
+      outside: C.offices,
+    }),
+  );
+  out.push(ided('plot-cafe-roof', box(6.2, -2.8, 15.8, 5.3, hC, hC + 0.25, C['red-roof'])));
+  out.push(prefab('kitchen-run', 9.4, -2.05, { id: 'plot-cafe-kitchen' }));
+  out.push(ided('plot-cafe-counter', box(11.3, -0.6, 14.6, 0.2, 0, 1.05, '#7a6650')));
+  out.push(prefab('food-court-table', 9, 2.9, { id: 'plot-cafe-table-1' }));
+  out.push(prefab('food-court-table', 13.2, 3, { id: 'plot-cafe-table-2' }));
+
+  // The garden: its wall toward the ring road with a gap, the wall from the café's corner to
+  // it, the low wall along the harbor street with a gate (low enough to vault), the terrace.
+  out.push(ided('plot-wall-s1', box(-2.5, 9.4, 0.5, 9.65, 0, 1.9, wall)));
+  out.push(ided('plot-wall-s2', box(2.5, 9.4, 6.65, 9.65, 0, 1.9, wall)));
+  out.push(ided('plot-wall-e', box(6.4, 5, 6.65, 9.4, 0, 1.9, wall)));
+  out.push(ided('plot-wall-n1', box(-3, -4.3, 0.5, -4.05, 0, 0.9, wall)));
+  out.push(ided('plot-wall-n2', box(2.5, -4.3, 6.5, -4.05, 0, 0.9, wall)));
+  out.push(prefab('food-court-table', 3.6, -1.2, { id: 'plot-terrace-table-1' }));
+  out.push(prefab('food-court-table', 3.4, 2.4, { id: 'plot-terrace-table-2' }));
+  out.push(prefab('mall-bench', -0.8, 7.6, { id: 'plot-garden-bench' }));
+  return out;
+}
+
+/**
+ * The ring road's south verge across from the plot, where the run north from the Old Quay
+ * meets the road (the user's call): a bus shelter along the road, eye-height cover to stop
+ * at before crossing, and two trees in the open middle of the image's wooded triangle (the
+ * random woods can't reach it: they keep clear of the Old Quay's pieces). In map coordinates.
+ */
+export function ringVerge() {
+  return [
+    prefab('ad-shelter', 214, 328.6, { id: 'verge-bus-shelter', yaw: -22.4 }),
+    prefab('broadleaf-tree', 207.5, 332, { id: 'verge-tree-1', yaw: 40 }),
+    prefab('pine-tree', 219.6, 332.8, { id: 'verge-tree-2', yaw: 200 }),
+  ];
+}

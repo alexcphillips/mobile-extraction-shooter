@@ -8,8 +8,236 @@
   "weight": 0.2,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "size": [0.11, 0.014, 0.17],
+        "corners": [0.012, 0.012, 0.012, 0.012],
+        "name": "bag",
+        "group": "bag",
+        "pos": [0, 0.007, 0.01],
+        "color": "#e4eef2",
+        "segments": 2
+      },
+      {
+        "type": "box",
+        "size": [0.112, 0.004, 0.012],
+        "name": "seal",
+        "group": "bag",
+        "pos": [0, 0.0035, -0.0775],
+        "color": "#cddbe1"
+      },
+      {
+        "type": "box",
+        "size": [0.04, 0.003, 0.012],
+        "name": "hang tab",
+        "group": "bag",
+        "pos": [0, 0.0025, 0.1],
+        "color": "#cddbe1"
+      },
+      {
+        "type": "box",
+        "size": [0.08, 0.002, 0.09],
+        "name": "label",
+        "group": "bag",
+        "pos": [0, 0.0145, 0.018],
+        "color": "#f7f7f4"
+      },
+      {
+        "type": "box",
+        "size": [0.078, 0.0012, 0.016],
+        "name": "label band",
+        "group": "bag",
+        "pos": [0, 0.0155, -0.012],
+        "color": "#2f6fb3"
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.0012, 0.005],
+        "name": "label line 1",
+        "group": "bag",
+        "pos": [-0.01, 0.0155, 0.012],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.02, 0.0012, 0.008],
+        "name": "volume",
+        "group": "bag",
+        "pos": [0.025, 0.0155, 0.048],
+        "color": "#2f6fb3"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0045,
+        "height": 0.018,
+        "name": "port a",
+        "group": "ports",
+        "pos": [0.018, 0.006, -0.09],
+        "pitch": 90,
+        "color": "#f2f2ee",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0045,
+        "height": 0.014,
+        "name": "port b",
+        "group": "ports",
+        "pos": [-0.018, 0.006, -0.088],
+        "pitch": 90,
+        "color": "#3c6fb8",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.006,
+        "height": 0.01,
+        "name": "spike",
+        "group": "giving set",
+        "pos": [0.018, 0.0065, -0.103],
+        "pitch": 90,
+        "color": "#f2f2ee",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0072,
+        "height": 0.032,
+        "name": "drip chamber",
+        "group": "giving set",
+        "pos": [0.018, 0.0072, -0.124],
+        "pitch": 90,
+        "color": "#cfe0e5"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0074,
+        "height": 0.0115,
+        "name": "chamber fluid",
+        "group": "giving set",
+        "pos": [0.018, 0.0072, -0.1337],
+        "pitch": 90,
+        "color": "#a9cde0"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0022,
+        "height": 0.02718,
+        "name": "tube 1",
+        "group": "giving set",
+        "pos": [0.0107, 0.00234, -0.14946],
+        "yaw": -147.53,
+        "pitch": 90.66,
+        "color": "#d8e6ea",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0022,
+        "height": 0.03908,
+        "name": "tube 2",
+        "group": "giving set",
+        "pos": [-0.014, 0.0022, -0.164],
+        "yaw": -102.53,
+        "pitch": 90,
+        "color": "#d8e6ea",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0022,
+        "height": 0.04338,
+        "name": "tube 3",
+        "group": "giving set",
+        "pos": [-0.05, 0.0022, -0.158],
+        "yaw": -60.95,
+        "pitch": 90,
+        "color": "#d8e6ea",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0022,
+        "height": 0.05168,
+        "name": "tube 4",
+        "group": "giving set",
+        "pos": [-0.074, 0.0022, -0.124],
+        "yaw": -14.04,
+        "pitch": 90,
+        "color": "#d8e6ea",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0022,
+        "height": 0.07223,
+        "name": "tube 5",
+        "group": "giving set",
+        "pos": [-0.079, 0.0022, -0.065],
+        "yaw": 1.64,
+        "pitch": 90,
+        "color": "#d8e6ea",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0022,
+        "height": 0.07246,
+        "name": "tube 6",
+        "group": "giving set",
+        "pos": [-0.075, 0.0022, 0.005],
+        "yaw": 4.9,
+        "pitch": 90,
+        "color": "#d8e6ea",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0022,
+        "height": 0.04823,
+        "name": "tube 7",
+        "group": "giving set",
+        "pos": [-0.07884, 0.0022, 0.06197],
+        "yaw": -17.28,
+        "pitch": 90,
+        "color": "#d8e6ea",
+        "sides": 5
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.01, 0.026],
+        "name": "roller clamp",
+        "group": "giving set",
+        "pos": [-0.0785, 0.005, -0.065],
+        "color": "#3c6fb8"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.004,
+        "height": 0.009,
+        "name": "roller",
+        "group": "giving set",
+        "pos": [-0.0785, 0.0105, -0.07],
+        "roll": 90,
+        "color": "#f2f2ee",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0042,
+        "height": 0.016,
+        "name": "luer",
+        "group": "giving set",
+        "pos": [-0.088, 0.0035, 0.092],
+        "yaw": -20,
+        "pitch": 90,
+        "color": "#3c6fb8",
+        "sides": 6
+      }
+    ]
   },
   "shortName": "Infusion",
-  "category": "Medical item"
+  "category": "Medical item",
+  "view": "top"
 }

@@ -1,0 +1,110 @@
+{
+  "formatVersion": 3,
+  "id": "ship-propeller",
+  "name": "Ship's propeller",
+  "tags": ["industrial", "port", "ship"],
+  "colors": {
+    "steel": "#5a5d60",
+    "bronze": "#b08d4a",
+    "bronze-dark": "#8a6d36"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.5],
+      "size": [2.6, 0.2, 0.35],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.2, -0.5],
+      "size": [0.16, 0.95, 0.16],
+      "color": "steel",
+      "roll": 25
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.2, -0.5],
+      "size": [0.16, 0.95, 0.16],
+      "color": "steel",
+      "roll": -25
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.5],
+      "size": [2.6, 0.2, 0.35],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.2, 0.5],
+      "size": [0.16, 0.95, 0.16],
+      "color": "steel",
+      "roll": 25
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.2, 0.5],
+      "size": [0.16, 0.95, 0.16],
+      "color": "steel",
+      "roll": -25
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.98, 0],
+      "size": [0.7, 0.14, 1.2],
+      "color": "steel"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.05, -0.05],
+      "radius": 0.4,
+      "height": 0.8,
+      "sides": 10,
+      "color": "bronze-dark",
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.33, -0.6],
+      "radius": 0.12,
+      "height": 0.25,
+      "sides": 8,
+      "color": "steel",
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.552, 1.502, 0],
+      "size": [0.62, 1.0, 0.09],
+      "color": "bronze",
+      "roll": -45,
+      "yaw": 12
+    },
+    {
+      "type": "box",
+      "pos": [0.552, 0.398, 0],
+      "size": [0.62, 1.0, 0.09],
+      "color": "bronze",
+      "roll": -135,
+      "yaw": 12
+    },
+    {
+      "type": "box",
+      "pos": [-0.552, 0.398, 0],
+      "size": [0.62, 1.0, 0.09],
+      "color": "bronze",
+      "roll": -225,
+      "yaw": 12
+    },
+    {
+      "type": "box",
+      "pos": [-0.552, 1.502, 0],
+      "size": [0.62, 1.0, 0.09],
+      "color": "bronze",
+      "roll": -315,
+      "yaw": 12
+    }
+  ]
+}

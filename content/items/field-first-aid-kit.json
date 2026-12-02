@@ -17,12 +17,158 @@
   "model": {
     "parts": [
       {
+        "type": "slab",
+        "size": [0.16, 0.08, 0.26],
+        "corners": [0.014, 0.014, 0.014, 0.014],
+        "name": "body",
+        "group": "box",
+        "pos": [0, 0.13, 0.004],
+        "pitch": -90,
+        "color": "#2f6a3c",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "size": [0.162, 0.004, 0.262],
+        "corners": [0.015, 0.015, 0.015, 0.015],
+        "name": "door seam",
+        "group": "box",
+        "pos": [0, 0.13, -0.036],
+        "pitch": -90,
+        "color": "#1d1f21",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "size": [0.158, 0.01, 0.258],
+        "corners": [0.013, 0.013, 0.013, 0.013],
+        "name": "door",
+        "group": "box",
+        "pos": [0, 0.13, -0.043],
+        "pitch": -90,
+        "color": "#3d7f4b",
+        "segments": 2
+      },
+      {
         "type": "box",
-        "pos": [0, 0, 0],
-        "size": [0.14, 0.07, 0.28],
-        "color": "#b04848"
+        "size": [0.026, 0.09, 0.002],
+        "name": "cross v",
+        "group": "marks",
+        "pos": [0, 0.15, -0.049],
+        "color": "#f2f2ee"
+      },
+      {
+        "type": "box",
+        "size": [0.09, 0.026, 0.003],
+        "name": "cross h",
+        "group": "marks",
+        "pos": [0, 0.15, -0.0495],
+        "color": "#f2f2ee"
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.012, 0.002],
+        "name": "stencil 1",
+        "group": "marks",
+        "pos": [0, 0.06, -0.049],
+        "color": "#f2f2ee"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.006, 0.002],
+        "name": "stencil 2",
+        "group": "marks",
+        "pos": [0, 0.04, -0.049],
+        "color": "#a9c4ad"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.03, 0.03],
+        "name": "side stencil",
+        "group": "marks",
+        "pos": [-0.0805, 0.15, 0.004],
+        "color": "#f2f2ee"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.02, 0.006],
+        "name": "side cross",
+        "group": "marks",
+        "pos": [-0.0812, 0.15, 0.004],
+        "color": "#c0322c"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.006, 0.02],
+        "name": "side cross b",
+        "group": "marks",
+        "pos": [-0.0816, 0.15, 0.004],
+        "color": "#c0322c"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.03, 0.02],
+        "name": "latch upper",
+        "group": "hardware",
+        "pos": [0.083, 0.2, -0.034],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.03, 0.02],
+        "name": "latch upper left",
+        "group": "hardware",
+        "pos": [-0.083, 0.2, -0.034],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.03, 0.02],
+        "name": "latch lower",
+        "group": "hardware",
+        "pos": [0.083, 0.07, -0.034],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.006, 0.03, 0.02],
+        "name": "latch lower left",
+        "group": "hardware",
+        "pos": [-0.083, 0.07, -0.034],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.012, 0.022],
+        "name": "handle post a",
+        "group": "hardware",
+        "pos": [-0.04, 0.266, 0.004],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.012, 0.022],
+        "name": "handle post b",
+        "group": "hardware",
+        "pos": [0.04, 0.266, 0.004],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.01, 0.02],
+        "name": "handle",
+        "group": "hardware",
+        "pos": [0, 0.275, 0.004],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.14, 0.006, 0.068],
+        "name": "feet",
+        "group": "hardware",
+        "pos": [0, 0.003, 0.004],
+        "color": "#1d1f21"
       }
     ]
-  },
-  "view": "frontRight"
+  }
 }

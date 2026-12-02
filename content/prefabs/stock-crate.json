@@ -47,7 +47,7 @@
     {
       "type": "box",
       "pos": [0, 0.144, 0],
-      "size": [0.1, 1.05, 0.96],
+      "size": [0.1, 1.048, 0.96],
       "color": "batten",
       "collide": false
     },

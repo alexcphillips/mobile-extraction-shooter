@@ -13,7 +13,195 @@
     "use": "bandage-use"
   },
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#b04848" }]
+    "parts": [
+      {
+        "type": "slab",
+        "size": [0.426, 0.016, 0.206],
+        "corners": [0.02, 0.02, 0.02, 0.02],
+        "name": "bumper",
+        "group": "shell",
+        "pos": [0, 0.008, 0],
+        "color": "#1d1f21",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "size": [0.42, 0.08, 0.2],
+        "corners": [0.018, 0.018, 0.018, 0.018],
+        "name": "body",
+        "group": "shell",
+        "pos": [0, 0.05, 0],
+        "color": "#a3302a",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "size": [0.423, 0.006, 0.203],
+        "corners": [0.019, 0.019, 0.019, 0.019],
+        "name": "seam",
+        "group": "shell",
+        "pos": [0, 0.092, 0],
+        "color": "#1d1f21",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "size": [0.42, 0.03, 0.2],
+        "corners": [0.018, 0.018, 0.018, 0.018],
+        "name": "lid",
+        "group": "shell",
+        "pos": [0, 0.11, 0],
+        "color": "#b93a30",
+        "segments": 2
+      },
+      {
+        "type": "box",
+        "size": [0.36, 0.004, 0.018],
+        "name": "rib a",
+        "group": "shell",
+        "pos": [0, 0.126, -0.06],
+        "color": "#a3302a"
+      },
+      {
+        "type": "box",
+        "size": [0.36, 0.004, 0.018],
+        "name": "rib b",
+        "group": "shell",
+        "pos": [0, 0.126, 0.06],
+        "color": "#a3302a"
+      },
+      {
+        "type": "box",
+        "size": [0.04, 0.03, 0.006],
+        "name": "latch 1",
+        "group": "latches",
+        "pos": [-0.15, 0.094, -0.104],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.032, 0.006, 0.004],
+        "name": "latch 1 lip",
+        "group": "latches",
+        "pos": [-0.15, 0.1075, -0.108],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.04, 0.03, 0.006],
+        "name": "latch 2",
+        "group": "latches",
+        "pos": [0.15, 0.094, -0.104],
+        "color": "#141516"
+      },
+      {
+        "type": "box",
+        "size": [0.032, 0.006, 0.004],
+        "name": "latch 2 lip",
+        "group": "latches",
+        "pos": [0.15, 0.1075, -0.108],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.009,
+        "height": 0.005,
+        "name": "valve",
+        "group": "latches",
+        "pos": [-0.06, 0.06, -0.102],
+        "pitch": 90,
+        "color": "#3a3d40",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "size": [0.02, 0.02, 0.004],
+        "name": "hasp",
+        "group": "latches",
+        "pos": [0, 0.092, -0.103],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.016, 0.014, 0.03],
+        "name": "handle post a",
+        "group": "handle",
+        "pos": [-0.06, 0.133, 0],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "size": [0.016, 0.014, 0.03],
+        "name": "handle post b",
+        "group": "handle",
+        "pos": [0.06, 0.133, 0],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "size": [0.13, 0.012, 0.024],
+        "name": "handle grip",
+        "group": "handle",
+        "pos": [0, 0.143, 0],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "size": [0.1, 0.05, 0.002],
+        "name": "label",
+        "group": "marks",
+        "pos": [0.09, 0.05, -0.1008],
+        "color": "#f2f2ee"
+      },
+      {
+        "type": "box",
+        "size": [0.03, 0.01, 0.001],
+        "name": "label cross a",
+        "group": "marks",
+        "pos": [0.065, 0.05, -0.1018],
+        "color": "#c0322c"
+      },
+      {
+        "type": "box",
+        "size": [0.01, 0.03, 0.001],
+        "name": "label cross b",
+        "group": "marks",
+        "pos": [0.065, 0.05, -0.1022],
+        "color": "#c0322c"
+      },
+      {
+        "type": "box",
+        "size": [0.04, 0.006, 0.001],
+        "name": "label text",
+        "group": "marks",
+        "pos": [0.11, 0.056, -0.1018],
+        "color": "#3a3d40"
+      },
+      {
+        "type": "box",
+        "size": [0.032, 0.004, 0.001],
+        "name": "label text 2",
+        "group": "marks",
+        "pos": [0.106, 0.044, -0.1018],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.003, 0.016],
+        "name": "lid cross a",
+        "group": "marks",
+        "pos": [-0.13, 0.1265, 0],
+        "color": "#f2f2ee"
+      },
+      {
+        "type": "box",
+        "size": [0.016, 0.004, 0.05],
+        "name": "lid cross b",
+        "group": "marks",
+        "pos": [-0.13, 0.127, 0],
+        "color": "#f2f2ee"
+      }
+    ]
   },
   "shortName": "Surgery case",
   "uses": 6

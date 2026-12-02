@@ -309,52 +309,6 @@ export function storageShedTwo({ C, L, D, h = 7 }) {
   return n;
 }
 
-/** The huts: three small lock-ups in a row along z, L × D overall. */
-export function storageHuts({ C, L, D }) {
-  const n = [];
-  const [hx, hz] = [L / 2, D / 2];
-  const huts = [
-    [-hz + 0.5, -hz + 8.5],
-    [-4, 4],
-    [hz - 8.5, hz - 0.5],
-  ];
-  huts.forEach(([z0, z1], k) => {
-    const r = [-hx + 3, z0, -hx + 10, z1];
-    n.push(
-      ...roomWalls({
-        rooms: [{ r, yb: 0, yt: 2.8 }],
-        openings: [
-          {
-            axis: 'z',
-            c: r[2],
-            at: (z0 + z1) / 2,
-            w: 1.2,
-            y: 0,
-            h: 2.1,
-            door: doorOf(C, `Hut ${k + 1}`),
-          },
-          { axis: 'x', c: z0, at: r[0] + 3.5, w: 1.6, y: 1, h: 1, glass: C['ship-glass'] },
-        ],
-        inside: C.offices,
-        outside: C.offices,
-      }).map((w, j) => ({ ...w, id: `hut-${k + 1}-wall-${j + 1}` })),
-    );
-    n.push(
-      ided(
-        `hut-${k + 1}-roof`,
-        box(r[0] - 0.2, z0 - 0.2, r[2] + 0.2, z1 + 0.2, 2.8, 3.05, C.offices),
-      ),
-    );
-    n.push(
-      prefab('metal-shelving', r[0] + 0.5, (z0 + z1) / 2, { id: `hut-${k + 1}-shelf`, yaw: 90 }),
-    );
-  });
-  n.push(prefab('freight-crate', hx - 3, -6, { id: 'huts-pallet' }));
-  n.push(prefab('steel-barrel', hx - 3.5, 7, { id: 'huts-drums-1' }));
-  n.push(prefab('steel-barrel', hx - 3.5 + 0.7, 7 + 0.2, { id: 'huts-drums-2' }));
-  return n;
-}
-
 /**
  * The north checkpoint in map coordinates, on the checkpoint road (x `rx`, `w` wide).
  * @param {{ C: Record<string, any>, rx: number, w: number }} o

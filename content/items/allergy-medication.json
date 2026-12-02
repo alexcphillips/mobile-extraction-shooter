@@ -8,7 +8,210 @@
   "weight": 0.05,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.095, 0.06, 0.022],
+        "name": "carton",
+        "group": "carton",
+        "pos": [0, 0.03, 0.022],
+        "color": "#f1f0ec"
+      },
+      {
+        "type": "box",
+        "size": [0.091, 0.02, 0.002],
+        "name": "purple band",
+        "group": "carton",
+        "pos": [0, 0.018, 0.0103],
+        "color": "#6c3fa0"
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.01, 0.002],
+        "name": "brand",
+        "group": "carton",
+        "pos": [-0.012, 0.044, 0.0103],
+        "color": "#3b2a6b"
+      },
+      {
+        "type": "box",
+        "size": [0.018, 0.014, 0.002],
+        "name": "24h badge",
+        "group": "carton",
+        "pos": [0.03, 0.044, 0.0098],
+        "color": "#e07a1f"
+      },
+      {
+        "type": "box",
+        "size": [0.045, 0.004, 0.001],
+        "name": "band text",
+        "group": "carton",
+        "pos": [-0.015, 0.018, 0.0093],
+        "color": "#f1f0ec"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.04, 0.016],
+        "name": "side panel",
+        "group": "carton",
+        "pos": [-0.0482, 0.03, 0.022],
+        "color": "#6c3fa0"
+      },
+      {
+        "type": "box",
+        "size": [0.091, 0.0012, 0.008],
+        "name": "top flap",
+        "group": "carton",
+        "pos": [0, 0.0605, 0.026],
+        "color": "#dcdad4"
+      },
+      {
+        "type": "box",
+        "size": [0.084, 0.002, 0.04],
+        "name": "foil",
+        "group": "blister",
+        "pos": [-0.004, 0.001, -0.03],
+        "color": "#c3c7cc",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "size": [0.08, 0.001, 0.004],
+        "name": "print stripe",
+        "group": "blister",
+        "pos": [-0.00057, 0.0025, -0.01386],
+        "color": "#6c3fa0",
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.003,
+        "name": "pocket 1",
+        "group": "blister",
+        "pos": [-0.03696, 0.0035, -0.03117],
+        "color": "#d6dee3",
+        "radiusTop": 0.0042,
+        "sides": 6,
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.003,
+        "name": "pocket 2",
+        "group": "blister",
+        "pos": [-0.02131, 0.0035, -0.0345],
+        "color": "#d6dee3",
+        "radiusTop": 0.0042,
+        "sides": 6,
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.003,
+        "name": "pocket 3",
+        "group": "blister",
+        "pos": [-0.00566, 0.0035, -0.03783],
+        "color": "#d6dee3",
+        "radiusTop": 0.0042,
+        "sides": 6,
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.003,
+        "name": "pocket 4",
+        "group": "blister",
+        "pos": [0.00999, 0.0035, -0.04115],
+        "color": "#d6dee3",
+        "radiusTop": 0.0042,
+        "sides": 6,
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "size": [0.011, 0.0008, 0.009],
+        "name": "popped pocket",
+        "group": "blister",
+        "pos": [0.02564, 0.0022, -0.04448],
+        "yaw": 32,
+        "color": "#7b8086"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.003,
+        "name": "pocket 6",
+        "group": "blister",
+        "pos": [-0.03364, 0.0035, -0.01552],
+        "color": "#e6ecef",
+        "radiusTop": 0.0042,
+        "sides": 6,
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.003,
+        "name": "pocket 7",
+        "group": "blister",
+        "pos": [-0.01799, 0.0035, -0.01885],
+        "color": "#e6ecef",
+        "radiusTop": 0.0042,
+        "sides": 6,
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.003,
+        "name": "pocket 8",
+        "group": "blister",
+        "pos": [-0.00234, 0.0035, -0.02217],
+        "color": "#e6ecef",
+        "radiusTop": 0.0042,
+        "sides": 6,
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.003,
+        "name": "pocket 9",
+        "group": "blister",
+        "pos": [0.01331, 0.0035, -0.0255],
+        "color": "#e6ecef",
+        "radiusTop": 0.0042,
+        "sides": 6,
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.003,
+        "name": "pocket 10",
+        "group": "blister",
+        "pos": [0.02896, 0.0035, -0.02883],
+        "color": "#e6ecef",
+        "radiusTop": 0.0042,
+        "sides": 6,
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0045,
+        "height": 0.0036,
+        "name": "loose tablet",
+        "group": "blister",
+        "pos": [0.05, 0.0018, -0.055],
+        "color": "#e58aa8",
+        "radiusTop": 0.0038,
+        "sides": 6
+      }
+    ]
   },
   "shortName": "Allergy meds",
   "category": "Medical item"

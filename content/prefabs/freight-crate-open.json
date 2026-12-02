@@ -21,7 +21,7 @@
         {
           "type": "box",
           "pos": [0, 0.08, 0],
-          "size": [1.56, 0.89, 1.06],
+          "size": [1.56, 0.88, 1.06],
           "color": "wood",
           "collide": false
         },
@@ -138,7 +138,7 @@
         },
         {
           "type": "box",
-          "pos": [0.3, 0.97, 0.1],
+          "pos": [0.3, 0.982, 0.1],
           "size": [0.45, 0.2, 0.35],
           "color": "carton",
           "collide": false,

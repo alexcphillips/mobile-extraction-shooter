@@ -13,7 +13,158 @@
     "use": "med-use"
   },
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "size": [0.12, 0.029, 0.085],
+        "corners": [0.008, 0.008, 0.008, 0.008],
+        "name": "tin",
+        "group": "tin",
+        "pos": [0, 0.0145, 0],
+        "color": "#59613f",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "size": [0.122, 0.003, 0.087],
+        "corners": [0.009, 0.009, 0.009, 0.009],
+        "name": "seam",
+        "group": "tin",
+        "pos": [0, 0.03, 0],
+        "color": "#2b2d2f",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "size": [0.123, 0.015, 0.088],
+        "corners": [0.0095, 0.0095, 0.0095, 0.0095],
+        "name": "lid",
+        "group": "tin",
+        "pos": [0, 0.0385, 0],
+        "color": "#6e7550",
+        "segments": 2
+      },
+      {
+        "type": "box",
+        "size": [0.018, 0.012, 0.003],
+        "name": "latch",
+        "group": "tin",
+        "pos": [0, 0.03, -0.045],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.004, 0.003],
+        "name": "latch tab",
+        "group": "tin",
+        "pos": [0, 0.0355, -0.047],
+        "color": "#6f7275"
+      },
+      {
+        "type": "box",
+        "size": [0.07, 0.006, 0.003],
+        "name": "hinge",
+        "group": "tin",
+        "pos": [0, 0.03, 0.044],
+        "color": "#3f4636"
+      },
+      {
+        "type": "box",
+        "size": [0.05, 0.005, 0.002],
+        "name": "stencil",
+        "group": "tin",
+        "pos": [0, 0.016, -0.0432],
+        "color": "#c9c4a6"
+      },
+      {
+        "type": "box",
+        "size": [0.002, 0.005, 0.03],
+        "name": "side stencil",
+        "group": "tin",
+        "pos": [-0.0607, 0.016, 0],
+        "color": "#c9c4a6"
+      },
+      {
+        "type": "box",
+        "size": [0.034, 0.002, 0.034],
+        "name": "label",
+        "group": "label",
+        "pos": [-0.03, 0.0465, -0.006],
+        "color": "#e6e0d3"
+      },
+      {
+        "type": "box",
+        "size": [0.024, 0.0012, 0.008],
+        "name": "cross a",
+        "group": "label",
+        "pos": [-0.03, 0.0475, -0.006],
+        "color": "#c0322c"
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.0016, 0.024],
+        "name": "cross b",
+        "group": "label",
+        "pos": [-0.03, 0.0478, -0.006],
+        "color": "#c0322c"
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.002, 0.089],
+        "name": "strap",
+        "group": "scalpel",
+        "pos": [0.02, 0.0472, 0],
+        "color": "#1d1f21",
+        "yaw": -8
+      },
+      {
+        "type": "box",
+        "size": [0.012, 0.022, 0.002],
+        "name": "strap side",
+        "group": "scalpel",
+        "pos": [0.0263, 0.0335, -0.04486],
+        "color": "#1d1f21",
+        "yaw": -8
+      },
+      {
+        "type": "box",
+        "size": [0.01, 0.003, 0.068],
+        "name": "handle",
+        "group": "scalpel",
+        "pos": [0.01833, 0.0498, 0.01188],
+        "color": "#b9bec3",
+        "yaw": -8
+      },
+      {
+        "type": "box",
+        "size": [0.007, 0.001, 0.03],
+        "name": "grip",
+        "group": "scalpel",
+        "pos": [0.01694, 0.0515, 0.02179],
+        "color": "#8d8f91",
+        "yaw": -8
+      },
+      {
+        "type": "box",
+        "size": [0.008, 0.0012, 0.02],
+        "name": "blade",
+        "group": "scalpel",
+        "pos": [0.02431, 0.0495, -0.0307],
+        "color": "#d6dade",
+        "yaw": -8
+      },
+      {
+        "type": "wedge",
+        "size": [0.008, 0.0012, 0.006],
+        "name": "blade tip",
+        "group": "scalpel",
+        "pos": [0.02612, 0.0495, -0.04357],
+        "pitch": 90,
+        "roll": 90,
+        "color": "#d6dade",
+        "yaw": -8
+      }
+    ]
   },
   "shortName": "Basic surgery",
   "uses": 2

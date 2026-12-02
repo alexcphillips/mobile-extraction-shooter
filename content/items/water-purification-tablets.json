@@ -8,7 +8,108 @@
   "weight": 0.05,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "radius": 0.02,
+        "height": 0.048,
+        "name": "bottle",
+        "group": "bottle",
+        "pos": [0, 0.024, 0],
+        "color": "#6b3a1e",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.02,
+        "height": 0.01,
+        "name": "shoulder",
+        "group": "bottle",
+        "pos": [0, 0.053, 0],
+        "color": "#5a3018",
+        "radiusTop": 0.012,
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0135,
+        "height": 0.016,
+        "name": "cap",
+        "group": "bottle",
+        "pos": [0, 0.065, 0],
+        "color": "#f0efe9",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0145,
+        "height": 0.004,
+        "name": "cap ridge",
+        "group": "bottle",
+        "pos": [0, 0.0595, 0],
+        "color": "#d6d4cc",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0206,
+        "height": 0.03,
+        "name": "label",
+        "group": "bottle",
+        "pos": [0, 0.026, 0],
+        "color": "#3f8a4a",
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0212,
+        "height": 0.008,
+        "name": "label band",
+        "group": "bottle",
+        "pos": [0, 0.03, 0],
+        "color": "#f2f2ee",
+        "sides": 10
+      },
+      {
+        "type": "box",
+        "size": [0.007, 0.007, 0.001],
+        "name": "drop mark",
+        "group": "bottle",
+        "pos": [-0.006, 0.019, -0.0215],
+        "yaw": 15,
+        "roll": 45,
+        "color": "#3c7fc4"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.0032,
+        "name": "tablet 1",
+        "group": "tablets",
+        "pos": [-0.008, 0.0016, -0.034],
+        "color": "#f4f4f0"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.0032,
+        "name": "tablet 2",
+        "group": "tablets",
+        "pos": [0.009, 0.0016, -0.03],
+        "color": "#e6e4dc"
+      },
+      {
+        "type": "cylinder",
+        "radius": 0.0055,
+        "height": 0.0032,
+        "name": "tablet 3",
+        "group": "tablets",
+        "pos": [0.026, 0.0055, -0.012],
+        "yaw": 30,
+        "roll": 72,
+        "color": "#f4f4f0"
+      }
+    ]
   },
   "shortName": "PurTabs",
   "category": "Medical item"
