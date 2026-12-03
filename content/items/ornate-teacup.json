@@ -8,7 +8,186 @@
   "weight": 0.2,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.003, 0],
+        "radius": 0.03,
+        "height": 0.006,
+        "color": "#e2ddd2",
+        "name": "saucer foot",
+        "group": "saucer",
+        "sides": 10,
+        "radiusTop": 0.034,
+        "yaw": -20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0085, 0],
+        "radius": 0.052,
+        "height": 0.005,
+        "color": "#f4f1ea",
+        "name": "saucer",
+        "group": "saucer",
+        "sides": 12,
+        "radiusTop": 0.066,
+        "yaw": -20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0095, 0],
+        "radius": 0.0665,
+        "height": 0.004,
+        "color": "#d9ae45",
+        "name": "saucer rim",
+        "group": "saucer",
+        "sides": 12,
+        "yaw": -20
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0.0105, 0],
+        "rings": [
+          [0, 0.04, 0.04],
+          [0.004, 0.034, 0.034],
+          [0.01, 0.056, 0.056],
+          [0.03, 0.084, 0.084],
+          [0.046, 0.094, 0.094]
+        ],
+        "color": "#f4f1ea",
+        "name": "cup",
+        "group": "cup",
+        "sides": 10,
+        "yaw": -20
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0.0105, 0],
+        "rings": [
+          [0.017, 0.0695, 0.0695],
+          [0.027, 0.0815, 0.0815]
+        ],
+        "color": "#2f5fa8",
+        "name": "blue band",
+        "group": "cup",
+        "sides": 10,
+        "yaw": -20
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0.0105, 0],
+        "rings": [
+          [0.0395, 0.0915, 0.0915],
+          [0.0435, 0.0955, 0.0955]
+        ],
+        "color": "#d9ae45",
+        "name": "gold rim",
+        "group": "cup",
+        "sides": 10,
+        "yaw": -20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0568, 0],
+        "radius": 0.041,
+        "height": 0.0006,
+        "color": "#7a3f1c",
+        "name": "tea",
+        "group": "cup",
+        "sides": 10,
+        "yaw": -20
+      },
+      {
+        "type": "box",
+        "pos": [-0.02475, 0.0325, -0.02949],
+        "size": [0.007, 0.007, 0.002],
+        "color": "#d46a86",
+        "name": "rose",
+        "group": "cup",
+        "yaw": 40,
+        "roll": 45,
+        "pitch": -12
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0325, -0.0385],
+        "size": [0.007, 0.007, 0.002],
+        "color": "#d46a86",
+        "name": "rose",
+        "group": "cup",
+        "roll": 45,
+        "pitch": -12
+      },
+      {
+        "type": "box",
+        "pos": [0.02475, 0.0325, -0.02949],
+        "size": [0.007, 0.007, 0.002],
+        "color": "#d46a86",
+        "name": "rose",
+        "group": "cup",
+        "yaw": -40,
+        "roll": 45,
+        "pitch": -12
+      },
+      {
+        "type": "box",
+        "pos": [0.04621, 0.02419, 0.01682],
+        "size": [0.0045, 0.0105, 0.006],
+        "color": "#f4f1ea",
+        "name": "handle",
+        "group": "cup",
+        "roll": -80,
+        "yaw": -20
+      },
+      {
+        "type": "box",
+        "pos": [0.05316, 0.02847, 0.01935],
+        "size": [0.0045, 0.0105, 0.006],
+        "color": "#e2ddd2",
+        "name": "handle",
+        "group": "cup",
+        "roll": -40,
+        "yaw": -20
+      },
+      {
+        "type": "box",
+        "pos": [0.05591, 0.0365, 0.02035],
+        "size": [0.0045, 0.0105, 0.006],
+        "color": "#f4f1ea",
+        "name": "handle",
+        "group": "cup",
+        "yaw": -20
+      },
+      {
+        "type": "box",
+        "pos": [0.05316, 0.04453, 0.01935],
+        "size": [0.0045, 0.0105, 0.006],
+        "color": "#e2ddd2",
+        "name": "handle",
+        "group": "cup",
+        "roll": 40,
+        "yaw": -20
+      },
+      {
+        "type": "box",
+        "pos": [0.04621, 0.04881, 0.01682],
+        "size": [0.0045, 0.0105, 0.006],
+        "color": "#f4f1ea",
+        "name": "handle",
+        "group": "cup",
+        "roll": 80,
+        "yaw": -20
+      },
+      {
+        "type": "box",
+        "pos": [0.05817, 0.0365, 0.02117],
+        "size": [0.001, 0.006, 0.0035],
+        "color": "#d9ae45",
+        "name": "handle gilt",
+        "group": "cup",
+        "yaw": -20
+      }
+    ]
   },
   "shortName": "Teacup",
   "category": "Craftwork"
