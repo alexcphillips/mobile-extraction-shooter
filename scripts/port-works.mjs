@@ -2,11 +2,13 @@
 // gen-port.mjs. Each building is built in its own frame (x along its length, z across it,
 // origin at its middle on the ground) and turned to the image's angle:
 //
-// - The maintenance garage: a vehicle hall with three big doors east (the image's arches), two
-//   lifts with cars up on them (you walk under), a truck in for work; a lean-to of parts store,
-//   office and lockers down its west side.
+// - The maintenance garage: a vehicle hall entered off the avenue, an inspection pit, lifts with
+//   cars up on them; a range of parts store, office and lockers down its west side under a
+//   parts mezzanine with the foreman's office; the compressor room across the alley to the
+//   workshop.
 // - The maintenance workshop: three bays through from one to the next, each with a big door
-//   north to the yard; a lean-to of stores, office, break room and lockers along the south.
+//   north to the yard; a lean-to of rooms opening into one another along the south, the
+//   control room on its roof (the roof a perch); the dispatch annex in the yard.
 // - The oil store (the red roof): a gabled store and storeman's office, a canopied drum bay
 //   south, the waste-oil tank in its bund.
 // - Storage shed 1: an enclosed store (the image's dark roof) beside an open-sided bay on
@@ -18,47 +20,169 @@
 // No loot yet: loot comes last, from the user.
 import { buildingKit } from './mapkit/building.mjs';
 import { along, box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
-import { roomWalls } from './mapkit/rooms.mjs';
+import { FLOOR_TOP, roomWalls, union } from './mapkit/rooms.mjs';
 
 const ided = (id, node) => ({ id, ...node });
 const doorOf = (C, name) => ({ color: C.fence, name });
 
-/** The maintenance garage, L × D. */
-export function maintenanceGarage({ C, L, D, h = 8 }) {
+/**
+ * The maintenance garage, L × D (north −z to the long avenue, east +x to the workshop, south
+ * to the oil store). One 8 m shell: the vehicle hall, and down its west side a range of
+ * rooms (parts store, office, lockers) under an open parts mezzanine with the foreman's
+ * glazed office at its north end.
+ *
+ * - Vehicles come in off the avenue: two big doors north, one east to the workshop's yard,
+ *   one south to the oil store. The parts store has a second way in, a breach in its north
+ *   wall; the office and the lockers open into each other.
+ * - The mezzanine (`MZ` up) is reached by an open stair across the hall (the AI follows),
+ *   railed along its edge but for a pallet gate, a drop to the hall floor. Windows in the
+ *   west wall up there look over the open ground west: seen from it too.
+ * - The inspection pit (`pit`, local x0, z0, x1, z1 over terrain holes the generator cuts):
+ *   a channel 1 m wide and 1 m deep with steps at its south end, a lane under the hall floor.
+ * - The compressor room (`link`, its x to the workshop's west wall face and z0..z1) bridges
+ *   the alley to the workshop's west door, with doors to both halves of the alley: a room
+ *   between the two buildings instead of one 38 m lane.
+ */
+export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
   const n = [];
   const [hx, hz] = [L / 2, D / 2];
-  const SX = -hx + 8; // the lean-to's inner wall
-  const LH = 3.6;
+  const SX = -hx + 8; // the west range's inner wall
+  const MZ = 3.2; // the mezzanine's floor: a drop under 3.3 m
   const glass = C['ship-glass'];
+  const kit = buildingKit({ C: { glass, 'timber-dark': C.fence } });
+  const inner = C['ship-inside'];
+  const floor = '#8a8780';
   n.push(
     ...roomWalls({
-      floor: '#8a8780',
-      rooms: [
-        { r: [SX, -hz, hx, hz], yb: 0, yt: h }, // the hall
-        { r: [-hx, -hz, SX, -6], yb: 0, yt: LH }, // parts store
-        { r: [-hx, -6, SX, 8], yb: 0, yt: LH }, // office
-        { r: [-hx, 8, SX, hz], yb: 0, yt: LH }, // lockers
-      ],
+      rooms: [{ r: [-hx, -hz, hx, hz], yb: 0, yt: h }],
       openings: [
-        ...[-14, 0, 14].map((z) => ({ axis: 'z', c: hx, at: z, w: 5.5, y: 0, h: 5 })),
-        { axis: 'x', c: -hz, at: 4, w: 1.4, y: 0, h: 2.2, door: doorOf(C, 'Garage north') },
+        // vehicles: two north off the avenue, east to the workshop's yard, south
+        { axis: 'x', c: -hz, at: 0, w: 5.5, y: 0, h: 5 },
+        { axis: 'x', c: -hz, at: 10, w: 5.5, y: 0, h: 5 },
+        { axis: 'z', c: hx, at: -14, w: 5.5, y: 0, h: 5 },
         { axis: 'x', c: hz, at: 10, w: 4.5, y: 0, h: 4.4 },
-        { axis: 'z', c: SX, at: -14, w: 1.6, y: 0, h: 2.2, door: doorOf(C, 'Parts store') },
-        { axis: 'z', c: SX, at: 2, w: 1, y: 0, h: 2.1, door: doorOf(C, 'Garage office') },
-        { axis: 'z', c: SX, at: 4.5, w: 3, y: 1, h: 1.2, glass },
-        { axis: 'z', c: SX, at: 16, w: 1, y: 0, h: 2.1, door: doorOf(C, 'Garage lockers') },
+        // the parts store's breach, ragged and doorless
+        { axis: 'x', c: -hz, at: -12, w: 2.2, y: 0, h: 2.5 },
+        // the compressor room's door
+        {
+          axis: 'z',
+          c: hx,
+          at: link.door,
+          w: 1.2,
+          y: 0,
+          h: 2.2,
+          door: doorOf(C, 'Compressor room west'),
+        },
+        // west: the office's door and window, and the mezzanine's windows up over them
         { axis: 'z', c: -hx, at: 0, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Garage west') },
         { axis: 'z', c: -hx, at: 5, w: 2.5, y: 1, h: 1.2, glass },
+        { axis: 'z', c: -hx, at: -14, w: 2, y: MZ + 1, h: 1.2, glass },
+        { axis: 'z', c: -hx, at: -3, w: 2, y: MZ + 1, h: 1.2, glass },
+        { axis: 'z', c: -hx, at: 10, w: 2, y: MZ + 1, h: 1.2, glass },
       ],
-      inside: C['ship-inside'],
+      inside: inner,
       outside: C.maintenance,
     }),
   );
-  n.push(ided('mg-roof', box(SX, -hz - 0.3, hx + 0.3, hz + 0.3, h, h + 0.3, C.maintenance)));
+  // the floor, less the pit
+  union([[-hx - 0.1, -hz - 0.1, hx + 0.1, hz + 0.1]], [pit], 0, FLOOR_TOP, floor, {
+    collide: false,
+  }).forEach((b, j) => n.push(ided(`mg-floor-${j + 1}`, b)));
+  n.push(ided('mg-roof', box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.3, h, h + 0.3, C.maintenance)));
+
+  // The west range: its inner wall and cross walls under the mezzanine.
+  const RT = MZ - 0.2; // under the mezzanine slab
   n.push(
-    ided('mg-lean-to-roof', box(-hx - 0.3, -hz - 0.3, SX, hz + 0.3, LH, LH + 0.25, C.maintenance)),
+    kit.wZ('mg-range-wall', SX, -hz + 0.1, hz - 0.1, 0, RT, inner, [
+      { at: -14, width: 1.6, bottom: 0, top: 2.2 },
+      { at: 2, width: 1, bottom: 0, top: 2.1 },
+      { at: 4.5, width: 3, bottom: 1, top: 2.2, glass },
+      { at: 15, width: 1, bottom: 0, top: 2.1 },
+    ]),
+    kit.doorZ('mg-door-parts', SX, -14, 0, 1.6, { color: C.fence, name: 'Parts store' }),
+    kit.doorZ('mg-door-office', SX, 2, 0, 1, { color: C.fence, name: 'Garage office' }),
+    kit.doorZ('mg-door-lockers', SX, 15, 0, 1, { color: C.fence, name: 'Garage lockers' }),
+    kit.wX('mg-wall-parts', -hx + 0.1, SX - 0.1, -6, 0, RT, inner),
+    kit.wX('mg-wall-lockers', -hx + 0.1, SX - 0.1, 8, 0, RT, inner, [
+      { at: -12, width: 1, bottom: 0, top: 2.1 },
+    ]),
+    kit.doorX('mg-door-office-lockers', -12, 8, 0, 1, {
+      color: C.fence,
+      name: 'Office to lockers',
+    }),
   );
-  // Two lifts with cars up on them: posts each side, the car's sill at 1.8 m.
+  // The mezzanine: its slab, its rail along the hall (a gap where the stair arrives and the
+  // pallet gate), the foreman's office at its north end, glazed to the hall.
+  n.push(ided('mg-mezz', box(-hx + 0.1, -hz + 0.1, SX + 0.1, hz - 0.1, MZ - 0.2, MZ, C.fence)));
+  const STAIR = [-4.4, -3.2]; // the stair's z
+  const GATE = [10, 12]; // the pallet gate
+  const OFFICE_Z = -9; // the foreman's office's south wall
+  for (const [k, z0, z1] of [
+    [1, OFFICE_Z + 0.1, STAIR[0]],
+    [2, STAIR[1], GATE[0]],
+    [3, GATE[1], hz - 0.1],
+  ])
+    n.push(ided(`mg-mezz-rail-${k}`, box(SX, z0, SX + 0.1, z1, MZ, MZ + 1.1, C.crane)));
+  n.push(
+    kit.wX('mg-foreman-s', -hx + 0.1, SX + 0.1, OFFICE_Z, MZ, MZ + 2.8, inner, [
+      { at: -11, width: 1, bottom: 0, top: 2.1 },
+    ]),
+    kit.doorX('mg-door-foreman', -11, OFFICE_Z, MZ, 1, { color: C.fence, name: 'Foreman office' }),
+    kit.wZ('mg-foreman-e', SX, -hz + 0.1, OFFICE_Z - 0.1, MZ, MZ + 2.8, inner, [
+      { at: (OFFICE_Z - hz) / 2, width: 4, bottom: 0.9, top: 2.2, glass },
+    ]),
+  );
+  // the open stair across the hall, rising west onto the mezzanine
+  n.push({
+    type: 'stairs',
+    id: 'mg-stairs',
+    color: C.fence,
+    pos: [SX + 0.1 + 4, 0, (STAIR[0] + STAIR[1]) / 2],
+    yaw: -90,
+    size: [STAIR[1] - STAIR[0], MZ, 8],
+    thickness: 0.3,
+  });
+
+  // The inspection pit: a floor, linings either side of a 1 m channel, steps at its south end.
+  const [px0, pz0, px1, pz1] = pit;
+  const cx = (px0 + px1) / 2;
+  n.push(ided('mg-pit-floor', box(px0, pz0, px1, pz1, -1.2, -1, '#5d5b57')));
+  n.push(ided('mg-pit-w', box(px0, pz0, cx - 0.5, pz1, -1, FLOOR_TOP, '#7d7a74')));
+  n.push(ided('mg-pit-e', box(cx + 0.5, pz0, px1, pz1, -1, FLOOR_TOP, '#7d7a74')));
+  n.push(ided('mg-pit-n', box(cx - 0.5, pz0, cx + 0.5, pz0 + 0.5, -1, FLOOR_TOP, '#7d7a74')));
+  n.push({
+    type: 'stairs',
+    id: 'mg-pit-steps',
+    color: '#7d7a74',
+    pos: [cx, -1, pz1 - 1],
+    size: [1, 1 + FLOOR_TOP, 2],
+  });
+
+  // The compressor room across the alley.
+  const [lx0, lx1] = [hx + 0.1, link.x1];
+  const lmx = (lx0 + lx1) / 2;
+  n.push(
+    kit.wX('mg-link-n', lx0, lx1, link.z0, 0, 3.2, C.maintenance, [
+      { at: lmx, width: 1.2, bottom: 0, top: 2.2 },
+    ]),
+    kit.doorX('mg-door-link-n', lmx, link.z0, 0, 1.2, {
+      color: C.fence,
+      name: 'Compressor room north',
+    }),
+    kit.wX('mg-link-s', lx0, lx1, link.z1, 0, 3.2, C.maintenance, [
+      { at: lmx, width: 1.2, bottom: 0, top: 2.2 },
+    ]),
+    kit.doorX('mg-door-link-s', lmx, link.z1, 0, 1.2, {
+      color: C.fence,
+      name: 'Compressor room south',
+    }),
+  );
+  n.push(
+    ided('mg-link-roof', box(lx0, link.z0 - 0.1, lx1, link.z1 + 0.1, 3.2, 3.4, C.maintenance)),
+  );
+  n.push(ided('mg-link-floor', drawn(lx0, link.z0 + 0.1, lx1, link.z1 - 0.1, 0, FLOOR_TOP, floor)));
+
+  // What stays of the hall's dressing: the lifts with cars up on them, the truck in.
   for (const [k, z] of [
     [1, -14],
     [2, 0],
@@ -78,32 +202,37 @@ export function maintenanceGarage({ C, L, D, h = 8 }) {
     n.push(prefab('car', x, z, { id: `mg-lift-car-${k}`, yaw: 90 }, 1.7));
   }
   n.push(prefab('container-truck', hx - 10, 14, { id: 'mg-truck', yaw: 90 }));
-  n.push(prefab('tool-chest', SX + 0.6, -4, { id: 'mg-tool-chest-1', yaw: 90 }));
-  n.push(prefab('tool-chest', SX + 0.6, 10, { id: 'mg-tool-chest-2', yaw: 90 }));
-  n.push(prefab('truck-tire-1', SX + 2, -20, { id: 'mg-tire-1' }, 0.4));
-  n.push(prefab('truck-tire-1', SX + 3.8, -20.3, { id: 'mg-tire-2' }, 0.4));
-  n.push(prefab('steel-barrel', SX + 2.5, 20, { id: 'mg-drums-1' }));
-  n.push(prefab('steel-barrel', SX + 2.5 + 0.7, 20 + 0.2, { id: 'mg-drums-2' }));
-  n.push(ided('mg-bench', box(SX + 0.2, -10, SX + 1.2, -6.5, 0, 0.95, C.fence)));
-  for (const [k, z] of [
-    [1, -21],
-    [2, -17],
-  ])
-    n.push(prefab('metal-shelving', -hx + 0.6, z, { id: `mg-parts-shelf-${k}`, yaw: 90 }));
-  n.push(prefab('metal-desk', -hx + 3, 2, { id: 'mg-office-desk', yaw: 90 }));
-  n.push(prefab('filing-cabinet', -hx + 0.5, -5, { id: 'mg-office-files', yaw: 90 }));
-  n.push(prefab('locker-bank', -hx + 0.6, 14, { id: 'mg-lockers', yaw: 90 }));
   return n;
 }
 
-/** The maintenance workshop, L × D: three bays, a lean-to along the south. */
+/**
+ * The maintenance workshop, L × D (north −z to its yard and the avenue): three bays through
+ * from one to the next, each with a big door north; a lean-to of rooms along the south; the
+ * dispatch annex standing out into the yard at the north-west corner.
+ *
+ * - The lean-to's rooms open into one another, the doors staggered so no line runs its
+ *   length, with outside doors at both ends and in the middle: a back route under cover.
+ * - The control room over the lean-to's middle, up a stair against the heavy bay's south
+ *   wall (the AI follows): glazed into the bays, doors out onto the lean-to's roof both ways.
+ *   The roof is a long perch over the back lane and the ring road, seen from both, low
+ *   enough to drop off anywhere, with roof plant to break its length; windows from it look
+ *   into the bays.
+ * - The dispatch annex: two storeys in the yard, a door into the machine bay and one to the
+ *   yard; upstairs, windows over the yard and the avenue, an inside stair and an outside one.
+ * - A breach in the fabrication bay's east wall, by the gantry rig.
+ */
 export function maintenanceShop({ C, L, D, h = 7 }) {
   const n = [];
   const [hx, hz] = [L / 2, D / 2];
   const SZ = hz - 8; // the lean-to's inner wall
-  const LH = 3.6;
+  const LH = 3; // the lean-to's ceiling; its roof's top is the perch
+  const RT = LH + 0.25;
   const BX = [-hx, -12.5, 12.5, hx]; // the bays' walls
   const LX = [-hx, -20, -5, 8, 22, hx]; // the lean-to's rooms' walls
+  const CR = [0, 12]; // the control room's x
+  const AX = [-hx, -28.8]; // the annex's x
+  const AZ = -hz - 8; // the annex's north wall
+  const AF = 3.2; // the annex's upper floor: a drop under 3.3 m
   const glass = C['ship-glass'];
   const rooms = [];
   const openings = [];
@@ -113,6 +242,7 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
   }
   openings.push({ axis: 'z', c: BX[1], at: 2, w: 4, y: 0, h: 4 });
   openings.push({ axis: 'z', c: BX[2], at: -4, w: 4, y: 0, h: 4 });
+  // the lean-to's rooms, each opening into the next (staggered)
   const names = ['Shop stores', 'Shop office', 'Shop break room', 'Shop lockers', 'Shop parts'];
   for (let k = 0; k < 5; k++) {
     rooms.push({ r: [LX[k], SZ, LX[k + 1], hz], yb: 0, yt: LH });
@@ -134,43 +264,193 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
       h: 1.2,
       glass,
     });
+    if (k > 0)
+      openings.push({
+        axis: 'z',
+        c: LX[k],
+        at: k % 2 ? SZ + 2.4 : hz - 2,
+        w: 1,
+        y: 0,
+        h: 2.1,
+        door: doorOf(C, `${names[k - 1]} to ${names[k].replace('Shop ', '')}`),
+      });
   }
   openings.push({ axis: 'x', c: hz, at: -3, w: 1.4, y: 0, h: 2.2, door: doorOf(C, 'Shop south') });
+  openings.push({
+    axis: 'z',
+    c: -hx,
+    at: 15.5,
+    w: 1.2,
+    y: 0,
+    h: 2.2,
+    door: doorOf(C, 'Shop stores west'),
+  });
+  openings.push({
+    axis: 'z',
+    c: hx,
+    at: 15.5,
+    w: 1.2,
+    y: 0,
+    h: 2.2,
+    door: doorOf(C, 'Shop parts east'),
+  });
+  openings.push({ axis: 'x', c: hz, at: 26, w: 2.2, y: 0, h: 2.4 }); // the parts room's breach
   openings.push({ axis: 'z', c: -hx, at: -6, w: 1.4, y: 0, h: 2.2, door: doorOf(C, 'Shop west') });
   openings.push({ axis: 'z', c: hx, at: -8, w: 1.4, y: 0, h: 2.2, door: doorOf(C, 'Shop east') });
-  n.push(...roomWalls({ rooms, openings, inside: C['ship-inside'], outside: C.maintenance }));
-  n.push(ided('ms-roof', box(-hx - 0.3, -hz - 0.3, hx + 0.3, SZ, h, h + 0.3, C.maintenance)));
+  openings.push({ axis: 'z', c: hx, at: 2, w: 2.4, y: 0, h: 2.6 }); // the fabrication bay's breach
+  // windows from the lean-to's roof into the bays
+  for (const x of [-28, -10, 20, 31])
+    openings.push({ axis: 'x', c: SZ, at: x, w: 3, y: RT + 0.8, h: 1.2, glass });
+  // The control room: on the lean-to's roof, glazed into the bays, doors out onto the roof.
+  rooms.push({ r: [CR[0], SZ, CR[1], hz], yb: RT, yt: RT + 3 });
+  openings.push({
+    axis: 'x',
+    c: SZ,
+    at: 8.6,
+    w: 1,
+    y: RT,
+    h: 2.1,
+    door: doorOf(C, 'Control room'),
+  });
+  openings.push({ axis: 'x', c: SZ, at: 3, w: 3, y: RT + 0.9, h: 1.2, glass });
+  openings.push({ axis: 'x', c: SZ, at: 11.4, w: 1, y: RT + 0.9, h: 1.2, glass });
+  openings.push({
+    axis: 'z',
+    c: CR[0],
+    at: 15,
+    w: 1,
+    y: RT,
+    h: 2.1,
+    door: doorOf(C, 'Control room west'),
+  });
+  openings.push({
+    axis: 'z',
+    c: CR[1],
+    at: 15,
+    w: 1,
+    y: RT,
+    h: 2.1,
+    door: doorOf(C, 'Control room east'),
+  });
+  openings.push({ axis: 'x', c: hz, at: 6, w: 3, y: RT + 0.9, h: 1.2, glass });
+  // The dispatch annex: two storeys, the bay's north wall its south side.
+  rooms.push({ r: [AX[0], AZ, AX[1], -hz], yb: 0, yt: AF - 0.2 });
+  rooms.push({ r: [AX[0], AZ, AX[1], -hz], yb: AF, yt: AF + 3 });
+  openings.push({
+    axis: 'x',
+    c: -hz,
+    at: -35,
+    w: 1.2,
+    y: 0,
+    h: 2.2,
+    door: doorOf(C, 'Dispatch to shop'),
+  });
+  openings.push({
+    axis: 'z',
+    c: AX[1],
+    at: -25.8,
+    w: 1.2,
+    y: 0,
+    h: 2.2,
+    door: doorOf(C, 'Dispatch'),
+  });
+  openings.push({ axis: 'z', c: AX[1], at: -22, w: 2, y: AF + 0.9, h: 1.2, glass });
+  openings.push({ axis: 'x', c: AZ, at: -35, w: 2, y: AF + 0.9, h: 1.2, glass });
+  openings.push({
+    axis: 'x',
+    c: AZ,
+    at: -30.2,
+    w: 1,
+    y: AF,
+    h: 2.1,
+    door: doorOf(C, 'Dispatch upstairs'),
+  });
   n.push(
-    ided('ms-lean-to-roof', box(-hx - 0.3, SZ, hx + 0.3, hz + 0.3, LH, LH + 0.25, C.maintenance)),
+    ...roomWalls({
+      floor: '#8a8780',
+      rooms,
+      openings,
+      inside: C['ship-inside'],
+      outside: C.maintenance,
+    }),
   );
-  // The bays: the machine shop, the heavy bay with a truck in, fabrication.
+  n.push(ided('ms-roof', box(-hx - 0.3, -hz - 0.3, hx + 0.3, SZ, h, h + 0.3, C.maintenance)));
+  // the lean-to's roof, walked on, less the control room's floor (its own slab)
+  n.push(ided('ms-lean-to-roof', box(-hx - 0.3, SZ, hx + 0.3, hz + 0.3, LH, RT, C.maintenance)));
+  n.push(
+    ided(
+      'ms-control-roof',
+      box(CR[0] - 0.3, SZ, CR[1] + 0.3, hz + 0.3, RT + 3, RT + 3.25, C.maintenance),
+    ),
+  );
+  // roof plant breaking the roof's length
+  n.push(prefab('ac-condenser', -24, hz - 2.2, { id: 'ms-roof-plant-1', yaw: 90 }, RT));
+  n.push(prefab('ac-condenser', 27, SZ + 2.5, { id: 'ms-roof-plant-2', yaw: -90 }, RT));
+  // the stair up to the control room, against the heavy bay's south wall, and its landing
+  const SW = [SZ - 1.45, SZ - 0.1];
+  n.push({
+    type: 'stairs',
+    id: 'ms-control-stairs',
+    color: C.fence,
+    pos: [1 + 3.25, 0, (SW[0] + SW[1]) / 2],
+    yaw: 90,
+    size: [SW[1] - SW[0], RT, 6.5],
+    thickness: 0.3,
+  });
+  n.push(ided('ms-landing', box(7.5, SW[0], 9.7, SW[1], RT - 0.25, RT, C.fence)));
+  n.push(ided('ms-landing-post', box(9.5, SW[0], 9.7, SW[0] + 0.2, 0, RT - 0.25, C.fence)));
+  n.push(ided('ms-landing-rail', box(7.5, SW[0] - 0.1, 9.7, SW[0], RT, RT + 1.1, C.crane)));
+  // The annex: its upper floor (a hole over the inside stair), the stairs, its roof.
+  const IS = [AX[0] + 0.2, AX[0] + 1.4]; // the inside stair's x
+  union(
+    [[AX[0] + 0.1, AZ + 0.1, AX[1] - 0.1, -hz - 0.1]],
+    [[IS[0], AZ + 0.3, IS[1], AZ + 6.8]],
+    AF - 0.2,
+    AF,
+    C.fence,
+  ).forEach((b, j) => n.push(ided(`ms-annex-floor-${j + 1}`, b)));
+  n.push({
+    type: 'stairs',
+    id: 'ms-annex-stairs',
+    color: C.fence,
+    pos: [(IS[0] + IS[1]) / 2, 0, AZ + 0.3 + 3.25],
+    size: [IS[1] - IS[0], AF, 6.5],
+  });
+  n.push(
+    ided('ms-annex-stair-rail', box(IS[1], AZ + 0.3, IS[1] + 0.1, AZ + 6.8, AF, AF + 1.1, C.crane)),
+  );
+  n.push(
+    ided(
+      'ms-annex-roof',
+      box(AX[0] - 0.3, AZ - 0.3, AX[1] + 0.3, -hz, AF + 3, AF + 3.25, C.maintenance),
+    ),
+  );
+  // the outside stair down the annex's north face, from its upstairs door west to the yard
+  const OS = [AZ - 1.4, AZ - 0.1];
+  n.push(ided('ms-annex-landing', box(-31.1, OS[0], -29.3, OS[1], AF - 0.25, AF, C.fence)));
+  n.push(
+    ided('ms-annex-landing-post', box(-29.5, OS[0], -29.3, OS[0] + 0.2, 0, AF - 0.25, C.fence)),
+  );
+  n.push({
+    type: 'stairs',
+    id: 'ms-annex-outside-stairs',
+    color: C.fence,
+    pos: [-31.1 - 3.4, 0, (OS[0] + OS[1]) / 2],
+    yaw: 90,
+    size: [OS[1] - OS[0], AF, 6.8],
+    thickness: 0.3,
+  });
+
+  // What stays of the bays' dressing.
   const solid = (id, x0, z0, x1, z1, top, color = C.fence) =>
     n.push(ided(id, box(x0, z0, x1, z1, 0, top, color)));
   solid('ms-lathe-1', -33, -6, -27, -4.5, 1.5, C['ship-engine']);
   solid('ms-lathe-2', -33, 2, -27, 3.5, 1.5, C['ship-engine']);
-  solid('ms-bench-1', -33, SZ - 1.2, -25, SZ - 0.2, 0.95); // clear of the office door
   solid('ms-press', -18, -10, -15, -7, 2.4, C.crane);
   n.push(prefab('container-truck', 0, -2, { id: 'ms-truck' }));
-  n.push(prefab('forklift', 8, 6, { id: 'ms-forklift', yaw: -30 }));
   solid('ms-welding-screen-1', 16, -6, 20, -5.9, 2);
   solid('ms-welding-screen-2', 19.9, -6, 20, -2, 2);
   solid('ms-plates', 24, 2, 30, 4.5, 1.2);
-  solid('ms-bench-2', 28, SZ - 1.2, 36, SZ - 0.2, 0.95);
-  n.push(prefab('steel-barrel', 34, -14, { id: 'ms-drums-1' }));
-  n.push(prefab('steel-barrel', 34 + 0.7, -14 + 0.2, { id: 'ms-drums-2' }));
-  n.push(prefab('tool-chest', -11, SZ - 0.6, { id: 'ms-tool-chest', yaw: 180 }));
-  // The lean-to's rooms.
-  for (const [k, x] of [
-    [1, -36],
-    [2, -32],
-    [3, -28],
-  ])
-    n.push(prefab('metal-shelving', x, hz - 0.5, { id: `ms-store-shelf-${k}`, yaw: 180 }));
-  n.push(prefab('metal-desk', -12.5, hz - 1.2, { id: 'ms-office-desk', yaw: 180 }));
-  n.push(prefab('table-and-chairs', 1.5, hz - 4, { id: 'ms-break-table' }));
-  n.push(prefab('vending-machine', 7, SZ + 0.6, { id: 'ms-break-vending', yaw: 180 }));
-  n.push(prefab('locker-bank', 15, hz - 0.5, { id: 'ms-lockers', yaw: 180 }));
-  n.push(prefab('metal-shelving', 30, hz - 0.5, { id: 'ms-parts-shelf', yaw: 180 }));
   return n;
 }
 

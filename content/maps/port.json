@@ -3916,6 +3916,11 @@
       [296, 119],
       [296, 120],
       [296, 121],
+      [65, 126],
+      [65, 127],
+      [65, 128],
+      [65, 129],
+      [65, 130],
       [0, 2],
       [1, 2],
       [2, 2],
@@ -30028,7 +30033,7 @@
           "id": "paving-538",
           "type": "box",
           "pos": [86, 0, 242],
-          "size": [24, 0.028, 32],
+          "size": [24, 0.03, 32],
           "color": "#7d7c77",
           "collide": false
         },
@@ -30100,7 +30105,7 @@
           "id": "paving-547",
           "type": "box",
           "pos": [178, 0, 242],
-          "size": [32, 0.028, 32],
+          "size": [32, 0.03, 32],
           "color": "#7d7c77",
           "collide": false
         },
@@ -43261,57 +43266,34 @@
           "nodes": [
             {
               "type": "wall",
-              "pos": [4, 0, -17.85],
-              "size": [24.75, 8, 0.2],
+              "pos": [0, 0, -17.85],
+              "size": [32.75, 8, 0.2],
               "color": "#6e7276",
-              "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
+              "openings": [
+                { "along": 0, "width": 5.5, "bottom": 0, "top": 5 },
+                { "along": 10, "width": 5.5, "bottom": 0, "top": 5 },
+                { "along": -12, "width": 2.2, "bottom": 0, "top": 2.5 }
+              ]
             },
             {
               "type": "wall",
-              "pos": [4, 0, 17.85],
-              "size": [24.75, 8, 0.2],
+              "pos": [0, 0, 17.85],
+              "size": [32.75, 8, 0.2],
               "color": "#6e7276",
-              "openings": [{ "along": 6, "width": 4.5, "bottom": 0, "top": 4.4 }]
+              "openings": [{ "along": 10, "width": 4.5, "bottom": 0, "top": 4.4 }]
             },
             {
               "type": "wall",
-              "pos": [-12.27, 0, -17.85],
-              "size": [8.2, 3.6, 0.2],
-              "color": "#6e7276",
-              "openings": []
-            },
-            {
-              "type": "wall",
-              "pos": [-12.27, 0, -6],
-              "size": [7.8, 3.6, 0.2],
-              "color": "#b7b2a6",
-              "openings": []
-            },
-            {
-              "type": "wall",
-              "pos": [-12.27, 0, 8],
-              "size": [7.8, 3.6, 0.2],
-              "color": "#b7b2a6",
-              "openings": []
-            },
-            {
-              "type": "wall",
-              "pos": [-12.27, 0, 17.85],
-              "size": [8.2, 3.6, 0.2],
-              "color": "#6e7276",
-              "openings": []
-            },
-            {
-              "type": "wall",
-              "pos": [-8.27, 0, 0],
+              "pos": [-16.27, 0, 0],
               "yaw": 90,
               "size": [35.5, 8, 0.2],
               "color": "#6e7276",
               "openings": [
-                { "along": 14, "width": 1.6, "bottom": 0, "top": 2.2 },
-                { "along": -2, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": -4.5, "width": 3, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
-                { "along": -16, "width": 1, "bottom": 0, "top": 2.1 }
+                { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
+                { "along": -5, "width": 2.5, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
+                { "along": 14, "width": 2, "bottom": 4.2, "top": 5.4, "glass": "#3a5566" },
+                { "along": 3, "width": 2, "bottom": 4.2, "top": 5.4, "glass": "#3a5566" },
+                { "along": -10, "width": 2, "bottom": 4.2, "top": 5.4, "glass": "#3a5566" }
               ]
             },
             {
@@ -43322,50 +43304,15 @@
               "color": "#6e7276",
               "openings": [
                 { "along": 14, "width": 5.5, "bottom": 0, "top": 5 },
-                { "along": 0, "width": 5.5, "bottom": 0, "top": 5 },
-                { "along": -14, "width": 5.5, "bottom": 0, "top": 5 }
-              ]
-            },
-            {
-              "type": "wall",
-              "pos": [-16.27, 0, 0],
-              "yaw": 90,
-              "size": [35.5, 3.6, 0.2],
-              "color": "#6e7276",
-              "openings": [
-                { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
-                { "along": -5, "width": 2.5, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+                { "along": -10.27, "width": 1.2, "bottom": 0, "top": 2.2 }
               ]
             },
             {
               "type": "door",
-              "pos": [4, 0, -17.85],
-              "size": [1.36, 2.18],
-              "name": "Garage north",
-              "color": "#5a5d60"
-            },
-            {
-              "type": "door",
-              "pos": [-8.27, 0, -14],
+              "pos": [16.27, 0, 10.27],
               "yaw": 90,
-              "size": [1.56, 2.18],
-              "name": "Parts store",
-              "color": "#5a5d60"
-            },
-            {
-              "type": "door",
-              "pos": [-8.27, 0, 2],
-              "yaw": 90,
-              "size": [0.96, 2.08],
-              "name": "Garage office",
-              "color": "#5a5d60"
-            },
-            {
-              "type": "door",
-              "pos": [-8.27, 0, 16],
-              "yaw": 90,
-              "size": [0.96, 2.08],
-              "name": "Garage lockers",
+              "size": [1.16, 2.18],
+              "name": "Compressor room west",
               "color": "#5a5d60"
             },
             {
@@ -43377,25 +43324,258 @@
               "color": "#5a5d60"
             },
             {
+              "id": "mg-floor-1",
               "type": "box",
-              "pos": [-0.001, 0, 0.001],
-              "size": [32.748, 0.04, 35.898],
+              "pos": [0, 0, -14.52],
+              "size": [32.746, 0.04, 6.85],
+              "color": "#8a8780",
+              "collide": false
+            },
+            {
+              "id": "mg-floor-2",
+              "type": "box",
+              "pos": [-7.45, 0, -6.1],
+              "size": [17.85, 0.04, 10],
+              "color": "#8a8780",
+              "collide": false
+            },
+            {
+              "id": "mg-floor-3",
+              "type": "box",
+              "pos": [9.92, 0, -6.1],
+              "size": [12.91, 0.04, 10],
+              "color": "#8a8780",
+              "collide": false
+            },
+            {
+              "id": "mg-floor-4",
+              "type": "box",
+              "pos": [0, 0, 8.42],
+              "size": [32.75, 0.04, 19.05],
               "color": "#8a8780",
               "collide": false
             },
             {
               "id": "mg-roof",
               "type": "box",
-              "pos": [4.15, 8, 0],
-              "size": [24.85, 0.3, 36.3],
+              "pos": [0, 8, 0],
+              "size": [33.15, 0.3, 36.3],
               "color": "#6e7276"
             },
             {
-              "id": "mg-lean-to-roof",
+              "type": "wall",
+              "id": "mg-range-wall",
+              "pos": [-8.27, 0, 0],
+              "yaw": 90,
+              "size": [35.5, 3, 0.2],
+              "color": "#b7b2a6",
+              "openings": [
+                { "width": 1.6, "bottom": 0, "top": 2.2, "along": 14 },
+                { "width": 1, "bottom": 0, "top": 2.1, "along": -2 },
+                { "width": 3, "bottom": 1, "top": 2.2, "glass": "#3a5566", "along": -4.5 },
+                { "width": 1, "bottom": 0, "top": 2.1, "along": -15 }
+              ]
+            },
+            {
+              "type": "door",
+              "id": "mg-door-parts",
+              "pos": [-8.27, 0, -14],
+              "yaw": 90,
+              "size": [1.6, 2.1],
+              "color": "#5a5d60",
+              "name": "Parts store"
+            },
+            {
+              "type": "door",
+              "id": "mg-door-office",
+              "pos": [-8.27, 0, 2],
+              "yaw": 90,
+              "size": [1, 2.1],
+              "color": "#5a5d60",
+              "name": "Garage office"
+            },
+            {
+              "type": "door",
+              "id": "mg-door-lockers",
+              "pos": [-8.27, 0, 15],
+              "yaw": 90,
+              "size": [1, 2.1],
+              "color": "#5a5d60",
+              "name": "Garage lockers"
+            },
+            {
+              "type": "wall",
+              "id": "mg-wall-parts",
+              "pos": [-12.27, 0, -6],
+              "size": [7.8, 3, 0.2],
+              "color": "#b7b2a6",
+              "openings": []
+            },
+            {
+              "type": "wall",
+              "id": "mg-wall-lockers",
+              "pos": [-12.27, 0, 8],
+              "size": [7.8, 3, 0.2],
+              "color": "#b7b2a6",
+              "openings": [{ "width": 1, "bottom": 0, "top": 2.1, "along": 0.27 }]
+            },
+            {
+              "type": "door",
+              "id": "mg-door-office-lockers",
+              "pos": [-12, 0, 8],
+              "yaw": 0,
+              "size": [1, 2.1],
+              "color": "#5a5d60",
+              "name": "Office to lockers"
+            },
+            {
+              "id": "mg-mezz",
               "type": "box",
-              "pos": [-12.42, 3.6, 0],
-              "size": [8.3, 0.25, 36.3],
+              "pos": [-12.17, 3, 0],
+              "size": [8, 0.2, 35.5],
+              "color": "#5a5d60"
+            },
+            {
+              "id": "mg-mezz-rail-1",
+              "type": "box",
+              "pos": [-8.22, 3.2, -6.65],
+              "size": [0.1, 1.1, 4.5],
+              "color": "#e0a526"
+            },
+            {
+              "id": "mg-mezz-rail-2",
+              "type": "box",
+              "pos": [-8.22, 3.2, 3.4],
+              "size": [0.1, 1.1, 13.2],
+              "color": "#e0a526"
+            },
+            {
+              "id": "mg-mezz-rail-3",
+              "type": "box",
+              "pos": [-8.22, 3.2, 14.87],
+              "size": [0.1, 1.1, 5.75],
+              "color": "#e0a526"
+            },
+            {
+              "type": "wall",
+              "id": "mg-foreman-s",
+              "pos": [-12.17, 3.2, -9],
+              "size": [8, 2.8, 0.2],
+              "color": "#b7b2a6",
+              "openings": [{ "width": 1, "bottom": 0, "top": 2.1, "along": 1.17 }]
+            },
+            {
+              "type": "door",
+              "id": "mg-door-foreman",
+              "pos": [-11, 3.2, -9],
+              "yaw": 0,
+              "size": [1, 2.1],
+              "color": "#5a5d60",
+              "name": "Foreman office"
+            },
+            {
+              "type": "wall",
+              "id": "mg-foreman-e",
+              "pos": [-8.27, 3.2, -13.42],
+              "yaw": 90,
+              "size": [8.65, 2.8, 0.2],
+              "color": "#b7b2a6",
+              "openings": [
+                { "width": 4, "bottom": 0.9, "top": 2.2, "glass": "#3a5566", "along": 0 }
+              ]
+            },
+            {
+              "type": "stairs",
+              "id": "mg-stairs",
+              "color": "#5a5d60",
+              "pos": [-4.174999999999999, 0, -3.8000000000000003],
+              "yaw": -90,
+              "size": [1.2000000000000002, 3.2, 8],
+              "thickness": 0.3
+            },
+            {
+              "id": "mg-pit-floor",
+              "type": "box",
+              "pos": [2.47, -1.2, -6.1],
+              "size": [2, 0.2, 10],
+              "color": "#5d5b57"
+            },
+            {
+              "id": "mg-pit-w",
+              "type": "box",
+              "pos": [1.72, -1, -6.1],
+              "size": [0.5, 1.038, 10],
+              "color": "#7d7a74"
+            },
+            {
+              "id": "mg-pit-e",
+              "type": "box",
+              "pos": [3.22, -1, -6.1],
+              "size": [0.5, 1.038, 10],
+              "color": "#7d7a74"
+            },
+            {
+              "id": "mg-pit-n",
+              "type": "box",
+              "pos": [2.47, -1, -10.85],
+              "size": [1, 1.038, 0.5],
+              "color": "#7d7a74"
+            },
+            {
+              "type": "stairs",
+              "id": "mg-pit-steps",
+              "color": "#7d7a74",
+              "pos": [2.47, -1, -2.1],
+              "size": [1, 1.04, 2]
+            },
+            {
+              "type": "wall",
+              "id": "mg-link-n",
+              "pos": [17.76, 0, 5.9],
+              "size": [2.77, 3.2, 0.2],
+              "color": "#6e7276",
+              "openings": [{ "width": 1.2, "bottom": 0, "top": 2.2, "along": 0 }]
+            },
+            {
+              "type": "door",
+              "id": "mg-door-link-n",
+              "pos": [17.76, 0, 5.9],
+              "yaw": 0,
+              "size": [1.2, 2.1],
+              "color": "#5a5d60",
+              "name": "Compressor room north"
+            },
+            {
+              "type": "wall",
+              "id": "mg-link-s",
+              "pos": [17.76, 0, 13.9],
+              "size": [2.77, 3.2, 0.2],
+              "color": "#6e7276",
+              "openings": [{ "width": 1.2, "bottom": 0, "top": 2.2, "along": 0 }]
+            },
+            {
+              "type": "door",
+              "id": "mg-door-link-s",
+              "pos": [17.76, 0, 13.9],
+              "yaw": 0,
+              "size": [1.2, 2.1],
+              "color": "#5a5d60",
+              "name": "Compressor room south"
+            },
+            {
+              "id": "mg-link-roof",
+              "type": "box",
+              "pos": [17.76, 3.2, 9.9],
+              "size": [2.77, 0.2, 8.2],
               "color": "#6e7276"
+            },
+            {
+              "id": "mg-link-floor",
+              "type": "box",
+              "pos": [17.76, 0, 9.9],
+              "size": [2.77, 0.04, 7.8],
+              "color": "#8a8780",
+              "collide": false
             },
             {
               "id": "mg-lift-1-n",
@@ -43461,86 +43641,6 @@
               "pos": [6.27, 0, 14],
               "id": "mg-truck",
               "yaw": 90
-            },
-            {
-              "type": "prefab",
-              "prefab": "tool-chest",
-              "pos": [-7.67, 0, -4],
-              "id": "mg-tool-chest-1",
-              "yaw": 90
-            },
-            {
-              "type": "prefab",
-              "prefab": "tool-chest",
-              "pos": [-7.67, 0, 10],
-              "id": "mg-tool-chest-2",
-              "yaw": 90
-            },
-            {
-              "type": "prefab",
-              "prefab": "truck-tire-1",
-              "pos": [-6.27, 0.4, -20],
-              "id": "mg-tire-1"
-            },
-            {
-              "type": "prefab",
-              "prefab": "truck-tire-1",
-              "pos": [-4.47, 0.4, -20.3],
-              "id": "mg-tire-2"
-            },
-            {
-              "type": "prefab",
-              "prefab": "steel-barrel",
-              "pos": [-5.77, 0, 20],
-              "id": "mg-drums-1"
-            },
-            {
-              "type": "prefab",
-              "prefab": "steel-barrel",
-              "pos": [-5.07, 0, 20.2],
-              "id": "mg-drums-2"
-            },
-            {
-              "id": "mg-bench",
-              "type": "box",
-              "pos": [-7.57, 0, -8.25],
-              "size": [1, 0.95, 3.5],
-              "color": "#5a5d60"
-            },
-            {
-              "type": "prefab",
-              "prefab": "metal-shelving",
-              "pos": [-15.67, 0, -21],
-              "id": "mg-parts-shelf-1",
-              "yaw": 90
-            },
-            {
-              "type": "prefab",
-              "prefab": "metal-shelving",
-              "pos": [-15.67, 0, -17],
-              "id": "mg-parts-shelf-2",
-              "yaw": 90
-            },
-            {
-              "type": "prefab",
-              "prefab": "metal-desk",
-              "pos": [-13.27, 0, 2],
-              "id": "mg-office-desk",
-              "yaw": 90
-            },
-            {
-              "type": "prefab",
-              "prefab": "filing-cabinet",
-              "pos": [-15.77, 0, -5],
-              "id": "mg-office-files",
-              "yaw": 90
-            },
-            {
-              "type": "prefab",
-              "prefab": "locker-bank",
-              "pos": [-15.67, 0, 14],
-              "id": "mg-lockers",
-              "yaw": 90
             }
           ]
         },
@@ -43553,32 +43653,40 @@
           "nodes": [
             {
               "type": "wall",
-              "pos": [0, 0, -19.12],
-              "size": [75.8, 7, 0.2],
+              "pos": [0.1, 0, -19.12],
+              "size": [75.6, 7, 0.2],
               "color": "#6e7276",
               "openings": [
-                { "along": -25.15, "width": 6, "bottom": 0, "top": 5.5 },
-                { "along": 0, "width": 6, "bottom": 0, "top": 5.5 },
-                { "along": 25.15, "width": 6, "bottom": 0, "top": 5.5 }
+                { "along": -25.25, "width": 6, "bottom": 0, "top": 5.5 },
+                { "along": -0.1, "width": 6, "bottom": 0, "top": 5.5 },
+                { "along": 25.05, "width": 6, "bottom": 0, "top": 5.5 },
+                { "along": -35.1, "width": 1.2, "bottom": 0, "top": 2.2 }
               ]
             },
             {
               "type": "wall",
               "pos": [0, 0, 11.13],
               "size": [75.4, 7, 0.2],
-              "color": "#b7b2a6",
+              "color": "#6e7276",
               "openings": [
                 { "along": -35.8, "width": 1.2, "bottom": 0, "top": 2.2 },
                 { "along": -18, "width": 1.2, "bottom": 0, "top": 2.2 },
                 { "along": -3, "width": 1.2, "bottom": 0, "top": 2.2 },
                 { "along": 10, "width": 1.2, "bottom": 0, "top": 2.2 },
-                { "along": 24, "width": 1.2, "bottom": 0, "top": 2.2 }
+                { "along": 24, "width": 1.2, "bottom": 0, "top": 2.2 },
+                { "along": -28, "width": 3, "bottom": 4.05, "top": 5.25, "glass": "#3a5566" },
+                { "along": -10, "width": 3, "bottom": 4.05, "top": 5.25, "glass": "#3a5566" },
+                { "along": 20, "width": 3, "bottom": 4.05, "top": 5.25, "glass": "#3a5566" },
+                { "along": 31, "width": 3, "bottom": 4.05, "top": 5.25, "glass": "#3a5566" },
+                { "along": 8.6, "width": 1, "bottom": 3.25, "top": 5.35 },
+                { "along": 3, "width": 3, "bottom": 4.15, "top": 5.35, "glass": "#3a5566" },
+                { "along": 11.4, "width": 1, "bottom": 4.15, "top": 5.35, "glass": "#3a5566" }
               ]
             },
             {
               "type": "wall",
               "pos": [0, 0, 19.13],
-              "size": [75.8, 3.6, 0.2],
+              "size": [75.8, 3, 0.2],
               "color": "#6e7276",
               "openings": [
                 { "along": -27.9, "width": 2.5, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
@@ -43586,16 +43694,43 @@
                 { "along": 2.5, "width": 2.5, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
                 { "along": 16, "width": 2.5, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
                 { "along": 30.9, "width": 2.5, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
-                { "along": -3, "width": 1.4, "bottom": 0, "top": 2.2 }
+                { "along": -3, "width": 1.4, "bottom": 0, "top": 2.2 },
+                { "along": 26, "width": 2.2, "bottom": 0, "top": 2.4 }
               ]
             },
             {
               "type": "wall",
-              "pos": [-37.8, 0, -3.95],
-              "yaw": 90,
-              "size": [30.15, 7, 0.2],
+              "pos": [6, 3.25, 19.13],
+              "size": [12.2, 3, 0.2],
               "color": "#6e7276",
-              "openings": [{ "along": 2.05, "width": 1.4, "bottom": 0, "top": 2.2 }]
+              "openings": [
+                { "along": 0, "width": 3, "bottom": 0.9, "top": 2.1, "glass": "#3a5566" }
+              ]
+            },
+            {
+              "type": "wall",
+              "pos": [-33.3, 0, -27.12],
+              "size": [9.2, 3, 0.2],
+              "color": "#6e7276",
+              "openings": []
+            },
+            {
+              "type": "wall",
+              "pos": [-33.3, 3.2, -27.12],
+              "size": [9.2, 3, 0.2],
+              "color": "#6e7276",
+              "openings": [
+                { "along": -1.7, "width": 2, "bottom": 0.9, "top": 2.1, "glass": "#3a5566" },
+                { "along": 3.1, "width": 1, "bottom": 0, "top": 2.1 }
+              ]
+            },
+            {
+              "type": "wall",
+              "pos": [-37.8, 0, -4],
+              "yaw": 90,
+              "size": [30.25, 7, 0.2],
+              "color": "#6e7276",
+              "openings": [{ "along": 2, "width": 1.4, "bottom": 0, "top": 2.2 }]
             },
             {
               "type": "wall",
@@ -43619,55 +43754,108 @@
               "yaw": 90,
               "size": [30.15, 7, 0.2],
               "color": "#6e7276",
-              "openings": [{ "along": 4.05, "width": 1.4, "bottom": 0, "top": 2.2 }]
+              "openings": [
+                { "along": 4.05, "width": 1.4, "bottom": 0, "top": 2.2 },
+                { "along": -5.95, "width": 2.4, "bottom": 0, "top": 2.6 }
+              ]
+            },
+            {
+              "type": "wall",
+              "pos": [-37.8, 0, -23.07],
+              "yaw": 90,
+              "size": [7.9, 3, 0.2],
+              "color": "#6e7276",
+              "openings": []
             },
             {
               "type": "wall",
               "pos": [-37.8, 0, 15.08],
               "yaw": 90,
-              "size": [7.9, 3.6, 0.2],
+              "size": [7.9, 3, 0.2],
               "color": "#6e7276",
-              "openings": []
+              "openings": [{ "along": -0.43, "width": 1.2, "bottom": 0, "top": 2.2 }]
             },
             {
               "type": "wall",
               "pos": [-20, 0, 15.13],
               "yaw": 90,
-              "size": [7.8, 3.6, 0.2],
+              "size": [7.8, 3, 0.2],
               "color": "#b7b2a6",
-              "openings": []
+              "openings": [{ "along": 1.6, "width": 1, "bottom": 0, "top": 2.1 }]
             },
             {
               "type": "wall",
               "pos": [-5, 0, 15.13],
               "yaw": 90,
-              "size": [7.8, 3.6, 0.2],
+              "size": [7.8, 3, 0.2],
               "color": "#b7b2a6",
-              "openings": []
+              "openings": [{ "along": -2, "width": 1, "bottom": 0, "top": 2.1 }]
             },
             {
               "type": "wall",
               "pos": [8, 0, 15.13],
               "yaw": 90,
-              "size": [7.8, 3.6, 0.2],
+              "size": [7.8, 3, 0.2],
               "color": "#b7b2a6",
-              "openings": []
+              "openings": [{ "along": 1.6, "width": 1, "bottom": 0, "top": 2.1 }]
             },
             {
               "type": "wall",
               "pos": [22, 0, 15.13],
               "yaw": 90,
-              "size": [7.8, 3.6, 0.2],
+              "size": [7.8, 3, 0.2],
               "color": "#b7b2a6",
-              "openings": []
+              "openings": [{ "along": -2, "width": 1, "bottom": 0, "top": 2.1 }]
             },
             {
               "type": "wall",
               "pos": [37.8, 0, 15.08],
               "yaw": 90,
-              "size": [7.9, 3.6, 0.2],
+              "size": [7.9, 3, 0.2],
+              "color": "#6e7276",
+              "openings": [{ "along": -0.43, "width": 1.2, "bottom": 0, "top": 2.2 }]
+            },
+            {
+              "type": "wall",
+              "pos": [0, 3.25, 15.13],
+              "yaw": 90,
+              "size": [7.8, 3, 0.2],
+              "color": "#6e7276",
+              "openings": [{ "along": 0.13, "width": 1, "bottom": 0, "top": 2.1 }]
+            },
+            {
+              "type": "wall",
+              "pos": [12, 3.25, 15.13],
+              "yaw": 90,
+              "size": [7.8, 3, 0.2],
+              "color": "#6e7276",
+              "openings": [{ "along": 0.13, "width": 1, "bottom": 0, "top": 2.1 }]
+            },
+            {
+              "type": "wall",
+              "pos": [-28.8, 0, -23.12],
+              "yaw": 90,
+              "size": [7.8, 3, 0.2],
+              "color": "#6e7276",
+              "openings": [{ "along": 2.68, "width": 1.2, "bottom": 0, "top": 2.2 }]
+            },
+            {
+              "type": "wall",
+              "pos": [-37.8, 3.2, -23.07],
+              "yaw": 90,
+              "size": [7.9, 3, 0.2],
               "color": "#6e7276",
               "openings": []
+            },
+            {
+              "type": "wall",
+              "pos": [-28.8, 3.2, -23.12],
+              "yaw": 90,
+              "size": [7.8, 3, 0.2],
+              "color": "#6e7276",
+              "openings": [
+                { "along": -1.12, "width": 2, "bottom": 0.9, "top": 2.1, "glass": "#3a5566" }
+              ]
             },
             {
               "type": "door",
@@ -43685,9 +43873,25 @@
             },
             {
               "type": "door",
+              "pos": [-20, 0, 13.53],
+              "yaw": 90,
+              "size": [0.96, 2.08],
+              "name": "Shop stores to office",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
               "pos": [-3, 0, 11.13],
               "size": [1.16, 2.18],
               "name": "Shop break room",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [-5, 0, 17.13],
+              "yaw": 90,
+              "size": [0.96, 2.08],
+              "name": "Shop office to break room",
               "color": "#5a5d60"
             },
             {
@@ -43699,6 +43903,14 @@
             },
             {
               "type": "door",
+              "pos": [8, 0, 13.53],
+              "yaw": 90,
+              "size": [0.96, 2.08],
+              "name": "Shop break room to lockers",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
               "pos": [24, 0, 11.13],
               "size": [1.16, 2.18],
               "name": "Shop parts",
@@ -43706,9 +43918,33 @@
             },
             {
               "type": "door",
+              "pos": [22, 0, 17.13],
+              "yaw": 90,
+              "size": [0.96, 2.08],
+              "name": "Shop lockers to parts",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
               "pos": [-3, 0, 19.13],
               "size": [1.36, 2.18],
               "name": "Shop south",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [-37.8, 0, 15.5],
+              "yaw": 90,
+              "size": [1.16, 2.18],
+              "name": "Shop stores west",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [37.8, 0, 15.5],
+              "yaw": 90,
+              "size": [1.16, 2.18],
+              "name": "Shop parts east",
               "color": "#5a5d60"
             },
             {
@@ -43728,6 +43964,65 @@
               "color": "#5a5d60"
             },
             {
+              "type": "door",
+              "pos": [8.6, 3.25, 11.13],
+              "size": [0.96, 2.08],
+              "name": "Control room",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [0, 3.25, 15],
+              "yaw": 90,
+              "size": [0.96, 2.08],
+              "name": "Control room west",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [12, 3.25, 15],
+              "yaw": 90,
+              "size": [0.96, 2.08],
+              "name": "Control room east",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [-35, 0, -19.12],
+              "size": [1.16, 2.18],
+              "name": "Dispatch to shop",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [-28.8, 0, -25.8],
+              "yaw": 90,
+              "size": [1.16, 2.18],
+              "name": "Dispatch",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [-30.2, 3.2, -27.12],
+              "size": [0.96, 2.08],
+              "name": "Dispatch upstairs",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "box",
+              "pos": [-33.3, 0, -23.22],
+              "size": [9.2, 0.04, 8],
+              "color": "#8a8780",
+              "collide": false
+            },
+            {
+              "type": "box",
+              "pos": [0, 0, 0],
+              "size": [75.8, 0.04, 38.45],
+              "color": "#8a8780",
+              "collide": false
+            },
+            {
               "id": "ms-roof",
               "type": "box",
               "pos": [0, 7, -4.15],
@@ -43737,9 +44032,132 @@
             {
               "id": "ms-lean-to-roof",
               "type": "box",
-              "pos": [0, 3.6, 15.28],
+              "pos": [0, 3, 15.28],
               "size": [76.2, 0.25, 8.3],
               "color": "#6e7276"
+            },
+            {
+              "id": "ms-control-roof",
+              "type": "box",
+              "pos": [6, 6.25, 15.28],
+              "size": [12.6, 0.25, 8.3],
+              "color": "#6e7276"
+            },
+            {
+              "type": "prefab",
+              "prefab": "ac-condenser",
+              "pos": [-24, 3.25, 16.93],
+              "id": "ms-roof-plant-1",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "ac-condenser",
+              "pos": [27, 3.25, 13.63],
+              "id": "ms-roof-plant-2",
+              "yaw": -90
+            },
+            {
+              "type": "stairs",
+              "id": "ms-control-stairs",
+              "color": "#5a5d60",
+              "pos": [4.25, 0, 10.350000000000001],
+              "yaw": 90,
+              "size": [1.3499999999999996, 3.25, 6.5],
+              "thickness": 0.3
+            },
+            {
+              "id": "ms-landing",
+              "type": "box",
+              "pos": [8.6, 3, 10.35],
+              "size": [2.2, 0.25, 1.35],
+              "color": "#5a5d60"
+            },
+            {
+              "id": "ms-landing-post",
+              "type": "box",
+              "pos": [9.6, 0, 9.78],
+              "size": [0.2, 3, 0.2],
+              "color": "#5a5d60"
+            },
+            {
+              "id": "ms-landing-rail",
+              "type": "box",
+              "pos": [8.6, 3.25, 9.63],
+              "size": [2.2, 1.1, 0.1],
+              "color": "#e0a526"
+            },
+            {
+              "id": "ms-annex-floor-1",
+              "type": "box",
+              "pos": [-33.3, 3, -26.92],
+              "size": [8.8, 0.2, 0.2],
+              "color": "#5a5d60"
+            },
+            {
+              "id": "ms-annex-floor-2",
+              "type": "box",
+              "pos": [-37.65, 3, -23.57],
+              "size": [0.1, 0.2, 6.5],
+              "color": "#5a5d60"
+            },
+            {
+              "id": "ms-annex-floor-3",
+              "type": "box",
+              "pos": [-32.65, 3, -23.57],
+              "size": [7.5, 0.2, 6.5],
+              "color": "#5a5d60"
+            },
+            {
+              "id": "ms-annex-floor-4",
+              "type": "box",
+              "pos": [-33.3, 3, -19.77],
+              "size": [8.8, 0.2, 1.1],
+              "color": "#5a5d60"
+            },
+            {
+              "type": "stairs",
+              "id": "ms-annex-stairs",
+              "color": "#5a5d60",
+              "pos": [-37, 0, -23.575],
+              "size": [1.1999999999999957, 3.2, 6.5]
+            },
+            {
+              "id": "ms-annex-stair-rail",
+              "type": "box",
+              "pos": [-36.35, 3.2, -23.57],
+              "size": [0.1, 1.1, 6.5],
+              "color": "#e0a526"
+            },
+            {
+              "id": "ms-annex-roof",
+              "type": "box",
+              "pos": [-33.3, 6.2, -23.27],
+              "size": [9.6, 0.25, 8.3],
+              "color": "#6e7276"
+            },
+            {
+              "id": "ms-annex-landing",
+              "type": "box",
+              "pos": [-30.2, 2.95, -27.87],
+              "size": [1.8, 0.25, 1.3],
+              "color": "#5a5d60"
+            },
+            {
+              "id": "ms-annex-landing-post",
+              "type": "box",
+              "pos": [-29.4, 0, -28.42],
+              "size": [0.2, 2.95, 0.2],
+              "color": "#5a5d60"
+            },
+            {
+              "type": "stairs",
+              "id": "ms-annex-outside-stairs",
+              "color": "#5a5d60",
+              "pos": [-34.5, 0, -27.875],
+              "yaw": 90,
+              "size": [1.2999999999999972, 3.2, 6.8],
+              "thickness": 0.3
             },
             {
               "id": "ms-lathe-1",
@@ -43756,13 +44174,6 @@
               "color": "#4c5256"
             },
             {
-              "id": "ms-bench-1",
-              "type": "box",
-              "pos": [-29, 0, 10.43],
-              "size": [8, 0.95, 1],
-              "color": "#5a5d60"
-            },
-            {
               "id": "ms-press",
               "type": "box",
               "pos": [-16.5, 0, -8.5],
@@ -43774,13 +44185,6 @@
               "prefab": "container-truck",
               "pos": [0, 0, -2],
               "id": "ms-truck"
-            },
-            {
-              "type": "prefab",
-              "prefab": "forklift",
-              "pos": [8, 0, 6],
-              "id": "ms-forklift",
-              "yaw": -30
             },
             {
               "id": "ms-welding-screen-1",
@@ -43802,87 +44206,6 @@
               "pos": [27, 0, 3.25],
               "size": [6, 1.2, 2.5],
               "color": "#5a5d60"
-            },
-            {
-              "id": "ms-bench-2",
-              "type": "box",
-              "pos": [32, 0, 10.43],
-              "size": [8, 0.95, 1],
-              "color": "#5a5d60"
-            },
-            {
-              "type": "prefab",
-              "prefab": "steel-barrel",
-              "pos": [34, 0, -14],
-              "id": "ms-drums-1"
-            },
-            {
-              "type": "prefab",
-              "prefab": "steel-barrel",
-              "pos": [34.7, 0, -13.8],
-              "id": "ms-drums-2"
-            },
-            {
-              "type": "prefab",
-              "prefab": "tool-chest",
-              "pos": [-11, 0, 10.53],
-              "id": "ms-tool-chest",
-              "yaw": 180
-            },
-            {
-              "type": "prefab",
-              "prefab": "metal-shelving",
-              "pos": [-36, 0, 18.63],
-              "id": "ms-store-shelf-1",
-              "yaw": 180
-            },
-            {
-              "type": "prefab",
-              "prefab": "metal-shelving",
-              "pos": [-32, 0, 18.63],
-              "id": "ms-store-shelf-2",
-              "yaw": 180
-            },
-            {
-              "type": "prefab",
-              "prefab": "metal-shelving",
-              "pos": [-28, 0, 18.63],
-              "id": "ms-store-shelf-3",
-              "yaw": 180
-            },
-            {
-              "type": "prefab",
-              "prefab": "metal-desk",
-              "pos": [-12.5, 0, 17.93],
-              "id": "ms-office-desk",
-              "yaw": 180
-            },
-            {
-              "type": "prefab",
-              "prefab": "table-and-chairs",
-              "pos": [1.5, 0, 15.13],
-              "id": "ms-break-table"
-            },
-            {
-              "type": "prefab",
-              "prefab": "vending-machine",
-              "pos": [7, 0, 11.73],
-              "id": "ms-break-vending",
-              "yaw": 180
-            },
-            {
-              "type": "prefab",
-              "prefab": "locker-bank",
-              "pos": [15, 0, 18.63],
-              "id": "ms-lockers",
-              "yaw": 180
-            },
-            {
-              "type": "prefab",
-              "prefab": "metal-shelving",
-              "pos": [30, 0, 18.63],
-              "id": "ms-parts-shelf",
-              "yaw": 180
             }
           ]
         },
@@ -47668,7 +47991,7 @@
     "fields": {
       "name": "8026dd4a172f",
       "environment": "8ba38af4bb3e",
-      "terrain": "b5080a0edee4",
+      "terrain": "21ec28b22b4e",
       "hearingScale": "fbccebab4a05",
       "roads": "be656787dd5e",
       "zones": "09648672af2c"
@@ -47767,7 +48090,7 @@
       "ring-road-verge": "a87438da4b30",
       "west-rocks": "648aaad0bc1f",
       "rail-yard": "34122defc9e8",
-      "paving": "5c1e528b9f21",
+      "paving": "d5c426098237",
       "trees": "d95ce22c6e9c",
       "shore": "c989620c6d91",
       "container-yard/containers-yc-main": "9d6c31b49752",
@@ -47798,8 +48121,8 @@
       "shipyard-workshop/steel-shed": "e0fef490adc0",
       "shipyard-workshop/dry-dock": "33c520027197",
       "shipyard-workshop": "5bbafb74a1f6",
-      "maintenance-facility/garage": "277b434df0be",
-      "maintenance-facility/workshop": "9ae575a68970",
+      "maintenance-facility/garage": "88234be29db6",
+      "maintenance-facility/workshop": "a4e9478d2f9a",
       "maintenance-facility/oil-store": "c9ecd5a62780",
       "maintenance-facility": "169ceba02aed",
       "harbor-offices/harbor-building": "c0085659bb07",

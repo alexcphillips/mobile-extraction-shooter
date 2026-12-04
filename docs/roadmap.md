@@ -195,6 +195,16 @@ The big six-party map, built as the user's reference image is (its eleven places
   - **Read:** features/maps/port.md (the in-between rules); level-design.md (Principles 5, 6, 11; the review checklist). Start from `node scripts/map-report.mjs port --zone <area>`.
 - [ ] **PT-10. AI.** Scavs, PMC squads starting from unused spawn points, points of interest. Do DS-4 (long-range pathfinding) first: the map's nav is about 4.5 times Silver Creek's.
 - [ ] **PT-11. Palette, finish and performance.**
+- [ ] **PT-13. Maintenance Facility loot and quest spots** (planned with the user after the facility's review; place them when loot goes in). Risk matched to reward:
+  - **Foreman's office** (garage mezzanine): the richest spot, watched through its glass from the hall. A safe; a quest for the fleet's service logs.
+  - **Parts store** (garage): vehicle parts and batteries; two ways in (the hall door and the breach).
+  - **Inspection pit** (garage): a toolbox stash, hidden but a trap if you're caught in it; a quest to check under the truck.
+  - **Compressor room**: electrical and technical loot on a busy crossing.
+  - **Control room** (workshop roof): documents and intel; a quest marker.
+  - **Dispatch upstairs** (workshop annex): fleet keys and the dispatch ledger, overlooking the yard.
+  - **Workshop back rooms**: tools and lockers spread along the covered back route.
+  - **Oil store's flammables cage**: fuel and oil barter items behind a key; a key quest.
+  - **Open:** whether the foreman's office or the cage is a key room (one way in, through the locked door); whether the workshop's roof gets a player-only ladder at its west end.
 
 Then the user: loot, final extractions, quests.
 

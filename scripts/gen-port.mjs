@@ -366,6 +366,26 @@ function shoreFaces() {
 /** A building built in its own frame (scripts/port-*.mjs), at a traced middle and turn. */
 const fitted = (name, [px, py], angle, nodes) =>
   group(name, nodes, { pos: [img(px, py)[0], 0, img(px, py)[1]], yaw: r2(-angle) });
+/**
+ * The Maintenance Facility's garage and workshop (scripts/port-works.mjs): the garage's
+ * inspection pit in map meters on the terrain's 2 m cells (cut as holes), and the compressor
+ * room bridging the alley to the workshop's west door, both handed to the garage in its frame.
+ */
+const GARAGE_AT = img(711.5, 676);
+const SHOP_AT = img(874.5, 722.5);
+const GARAGE_PIT = [100, 222, 102, 232];
+const GARAGE_PIT_LOCAL = [
+  r2(GARAGE_PIT[0] - GARAGE_AT[0]),
+  r2(GARAGE_PIT[1] - GARAGE_AT[1]),
+  r2(GARAGE_PIT[2] - GARAGE_AT[0]),
+  r2(GARAGE_PIT[3] - GARAGE_AT[1]),
+];
+const GARAGE_LINK = {
+  x1: r2(SHOP_AT[0] - m(168) / 2 - 0.1 - GARAGE_AT[0]),
+  z0: r2(239 - GARAGE_AT[1]),
+  z1: r2(247 - GARAGE_AT[1]),
+  door: r2(SHOP_AT[1] - 6 - GARAGE_AT[1]), // the workshop's west door
+};
 /** A placed prefab at an image point. */
 const placedAt = (name, [px, py], extra, y = 0) => prefab(name, ...img(px, py), extra, y);
 /** A rectangle in the map (middle, half sizes, turn), for keeping trees and spawns off it. */
@@ -706,7 +726,12 @@ const PLACES = [
     name: 'Maintenance Facility',
     // square to the map (the user's call), not at the image's few degrees
     nodes: [
-      fitted('Garage', [711.5, 676], 0, maintenanceGarage({ C, L: mi(93), D: mi(102) })),
+      fitted(
+        'Garage',
+        [711.5, 676],
+        0,
+        maintenanceGarage({ C, L: mi(93), D: mi(102), pit: GARAGE_PIT_LOCAL, link: GARAGE_LINK }),
+      ),
       fitted('Workshop', [874.5, 722.5], 0, maintenanceShop({ C, L: m(168), D: m(85) })),
       fitted('Oil store', [712.5, 753.5], 0, oilStore({ C, L: m(41), D: m(23) })),
     ],
@@ -1794,6 +1819,11 @@ const map = {
         (DK.z0 - ORIGIN[1]) / CELL + b,
       ]),
     ).flat(),
+    // the garage's inspection pit
+    ...Array.from({ length: (GARAGE_PIT[3] - GARAGE_PIT[1]) / CELL }, (_, b) => [
+      (GARAGE_PIT[0] - ORIGIN[0]) / CELL,
+      (GARAGE_PIT[1] - ORIGIN[1]) / CELL + b,
+    ]),
     // the shore's cells: their faces are the ground there
     ...SHORE_FALL.flatMap((row, j) => row.flatMap((f, i) => (f ? [[i, j]] : []))),
   ]),
