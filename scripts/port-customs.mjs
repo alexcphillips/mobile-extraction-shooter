@@ -12,7 +12,7 @@
 //   meeting room opens onto the north wing's roof, a parapeted terrace with rooftop units,
 //   an exposed perch over the lot and the north road.
 // - Two stairwells (west and east), walled along their flights, so neither floor is a trap.
-// - A breach in the bay's west wall (the user's call): a route to and from the Radar Tower,
+// - A breach in the bay's west wall (the user's call): a route to and from the Substation,
 //   ragged brick round it (wall-breach, as d2's substation entrance) and rubble either side.
 //
 // No loot yet: loot comes last, from the user.
@@ -68,7 +68,7 @@ export function customsOffice({ C }) {
     { axis: 'x', c: Z1, at: 179.6, w: 6, y: 0, h: 4.6 },
     { axis: 'x', c: Z0, at: 179.6, w: 6, y: 0, h: 4.6 },
     { axis: 'z', c: BAY, at: 100, w: 1.2, y: 0, h: 2.2, door: door('Inspection bay') },
-    // the breach west, toward the Radar Tower
+    // the breach west, toward the Substation
     { axis: 'z', c: X0, at: BREACH_Z, w: 3.4, y: 0, h: 2.9 },
     // the lobby's entrance doors, windows, and its way through to the corridor
     { axis: 'x', c: Z1, at: 200, w: 1.8, y: 0, h: 2.3, door: door('Customs entrance west') },

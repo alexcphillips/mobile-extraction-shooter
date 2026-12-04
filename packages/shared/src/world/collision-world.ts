@@ -601,9 +601,13 @@ export class CollisionWorld {
           px = ux * f;
           pz = uz * f;
         } else {
-          // Center inside the rectangle: out through the nearest side.
+          // Center inside the rectangle: out through the nearest side, if that's close.
+          // Deeper than the radius, it's something big you were put inside (a ceiling at
+          // head height): pushing out through a side meters away threw you through walls,
+          // so it doesn't block until you've walked out to its edge.
           const penX = this.s[o + 2]! - Math.abs(localX);
           const penZ = this.s[o + 3]! - Math.abs(localZ);
+          if (Math.min(penX, penZ) > radius) continue;
           px = penX < penZ ? (localX < 0 ? -1 : 1) * (penX + radius) : 0;
           pz = penX < penZ ? 0 : (localZ < 0 ? -1 : 1) * (penZ + radius);
         }

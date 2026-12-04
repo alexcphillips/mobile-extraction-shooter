@@ -4,7 +4,6 @@ import {
   ATTACHMENT_SLOTS,
   attachmentDef,
   firesRound,
-  fits,
   fitsIn,
   isMagazine,
   itemDef,
@@ -39,6 +38,7 @@ import {
   type GridItem,
   type Item,
 } from '../inventory/grid';
+import { placeByShifting } from '../inventory/make-room';
 import {
   CARRIED_GRIDS,
   carriedGrid,
@@ -968,20 +968,23 @@ function quickMove(
   const moving = whole ? from.item : stackOf(from.item, n);
   const before = moving.count;
   let left = before;
-  const into = (grid: Grid | null): void => {
-    if (grid && left > 0 && !(from.at === 'grid' && grid === from.grid)) {
-      left = addItem(items, grid, moving);
-    }
+  const targets: Grid[] = [];
+  const target = (grid: Grid | null): void => {
+    if (grid && !(from.at === 'grid' && grid === from.grid)) targets.push(grid);
   };
   if (inside) {
-    into(gridOf(state, c, inside));
+    target(gridOf(state, c, inside));
   } else if (to.kind === 'container') {
-    into(lootContainerById(state, to.id)?.grid ?? null);
+    target(lootContainerById(state, to.id)?.grid ?? null);
   } else {
-    for (let i = 0; ch && i < CARRIED_GRIDS; i++) into(carriedGrid(ch.gear, i));
+    for (let i = 0; ch && i < CARRIED_GRIDS; i++) target(carriedGrid(ch.gear, i));
     // Your vault last, once pockets, rig and backpack are full (the user's call, 2026-10-30).
-    if (to.kind === 'self') into(c.gear.vault);
+    if (to.kind === 'self') target(c.gear.vault);
   }
+  for (const grid of targets) if (left > 0) left = addItem(items, grid, moving);
+  // No free spot anywhere: shift one section's items to make room, in the same order
+  // (placeByShifting; the user's call, 2026-12-04). Never a sort when it already fits.
+  if (left > 0 && targets.some((grid) => placeByShifting(items, grid, moving))) left = 0;
   if (!whole) from.item.count -= before - left;
   else if (left === 0) takeOut(from);
   return left < before;

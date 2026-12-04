@@ -1,4 +1,4 @@
-// The Port's dry dock and radar tower (the user's calls), used by gen-port.mjs.
+// The Port's dry dock and tower crane (the user's calls), used by gen-port.mjs.
 //
 // - The dry dock (map coordinates; part of the Shipyard Workshop, where the image's paint
 //   shop and quay store stood): a basin 7 m deep cut into the quay (terrain holes, a
@@ -11,13 +11,9 @@
 //   lattice crane): a lattice mast on a ballasted footing, the jib out over the yard, the
 //   counter-jib's weights, the cab. Not climbable (the user's call): no ladder, the mast's
 //   lattice drawn only; its posts and the footing's ballast are the solid parts.
-// - The radar tower (its own frame, on the knoll in the north-west woods): four flights up a
-//   7 × 9 m core, switching back, a slab at each level; the glazed cab at 14.4 m, a perch
-//   over the west the AI follows you up to, with one way down; the equipment room at its foot.
 //
 // No loot yet: loot comes last, from the user.
 import { along, box, drawn, prefab } from './mapkit/nodes.mjs';
-import { roomWalls, union } from './mapkit/rooms.mjs';
 
 const ided = (id, node) => ({ id, ...node });
 
@@ -126,117 +122,6 @@ export function dryDock({ C }) {
   rail('dd-hull-rail-e', 260.6, 267.4, 705.95, false, 0.4);
   // the gantry crane over the hull, its leg beams along the basin's walls, its load hung high
   n.push(prefab('gantry-crane', 695, (z0 + z1) / 2, { id: 'dd-gantry', yaw: 90 }));
-  return n;
-}
-
-/** The radar tower in its own frame: the core 7 × 9 m, the door on +z. */
-export function radarTower({ C }) {
-  const n = [];
-  const [hx, hz] = [3.5, 5];
-  const L = 3.6; // a level's rise
-  const LEVELS = 4; // the cab's floor at LEVELS × L
-  const A = [-3.3, -1.1];
-  const B = [1.1, 3.3];
-  const FZ = [-3.5, 3.5];
-  const glass = C['ship-glass'];
-  const rooms = [];
-  const openings = [
-    {
-      axis: 'x',
-      c: hz,
-      at: 0,
-      w: 1.4,
-      y: 0,
-      h: 2.3,
-      door: { color: C.fence, name: 'Radar tower' },
-    },
-    {
-      axis: 'z',
-      c: hx,
-      at: 3.5,
-      w: 1.1,
-      y: 0,
-      h: 2.2,
-      door: { color: C.fence, name: 'Equipment room' },
-    },
-  ];
-  for (let k = 0; k <= LEVELS; k++) {
-    const y = k * L;
-    const top = k === LEVELS ? y + 3 : y + L - 0.2;
-    rooms.push({ r: [-hx, -hz, hx, hz], yb: y, yt: top });
-    if (k > 0 && k < LEVELS) {
-      openings.push({ axis: 'z', c: -hx, at: 0, w: 1, y: y + 1, h: 1, glass });
-      openings.push({ axis: 'z', c: hx, at: -1.5, w: 1, y: y + 1, h: 1, glass });
-    }
-  }
-  // the cab: glazed all round
-  const cy = LEVELS * L;
-  openings.push({ axis: 'x', c: -hz, at: 0, w: 6, y: cy + 0.9, h: 1.7, glass });
-  openings.push({ axis: 'x', c: hz, at: 0, w: 6, y: cy + 0.9, h: 1.7, glass });
-  openings.push({ axis: 'z', c: -hx, at: 0, w: 8, y: cy + 0.9, h: 1.7, glass });
-  openings.push({ axis: 'z', c: hx, at: 0, w: 8, y: cy + 0.9, h: 1.7, glass });
-  // the equipment room at the foot, on the +x side
-  rooms.push({ r: [hx, 0, hx + 6, 7], yb: 0, yt: 3.2 });
-  openings.push({ axis: 'x', c: 7, at: hx + 3, w: 2, y: 1, h: 1, glass });
-  n.push(
-    ...roomWalls({
-      floor: '#9a958a',
-      rooms,
-      openings,
-      inside: C['ship-inside'],
-      outside: C.superstructure,
-    }),
-  );
-  n.push(ided('rt-equipment-roof', box(hx, -0.2, hx + 6.2, 7.2, 3.2, 3.45, C.superstructure)));
-  // the flights: lane A rising +z on even levels, lane B rising −z on odd; slabs between
-  for (let k = 0; k < LEVELS; k++) {
-    const lane = k % 2 ? B : A;
-    n.push({
-      type: 'stairs',
-      id: `rt-stairs-${k + 1}`,
-      color: C.fence,
-      pos: [(lane[0] + lane[1]) / 2, k * L, 0],
-      yaw: k % 2 ? 180 : 0,
-      size: [lane[1] - lane[0], L, FZ[1] - FZ[0]],
-    });
-    // the flight's inner side walled, so its edge isn't a drop
-    const wx = k % 2 ? [B[0] - 0.1, B[0]] : [A[1], A[1] + 0.1];
-    n.push(
-      ided(
-        `rt-stairs-${k + 1}-side`,
-        box(wx[0], FZ[0], wx[1], FZ[1], k * L, (k + 1) * L - 0.2, C.fence),
-      ),
-    );
-    // the slab it arrives at, open over it; railed round that hole
-    const y = (k + 1) * L;
-    n.push(
-      ...union([[-hx, -hz, hx, hz]], [[lane[0], FZ[0], lane[1], FZ[1]]], y - 0.2, y, C.deck).map(
-        (b, j) => ided(`rt-floor-${k + 1}-${j + 1}`, b),
-      ),
-    );
-    n.push(ided(`rt-rail-${k + 1}-side`, box(wx[0], FZ[0], wx[1], FZ[1], y, y + 1.1, C.crane)));
-    const zEnd = k % 2 ? FZ[1] : FZ[0]; // the hole's end away from the flight's top
-    n.push(
-      ided(
-        `rt-rail-${k + 1}-end`,
-        box(lane[0], zEnd - 0.05, lane[1], zEnd + 0.05, y, y + 1.1, C.crane),
-      ),
-    );
-  }
-  n.push(
-    ided(
-      'rt-roof',
-      box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.3, cy + 3, cy + 3.3, C.superstructure),
-    ),
-  );
-  // the radar on its mast, out of reach
-  n.push(ided('rt-mast', drawn(-0.2, -0.2, 0.2, 0.2, cy + 3.3, cy + 6, C.fence)));
-  n.push(ided('rt-radar', drawn(-3, -0.3, 3, 0.3, cy + 6, cy + 6.6, C.superstructure)));
-  // furnishings (no loot)
-  n.push(prefab('monitor-desk', -2.2, -hz + 0.9, { id: 'rt-cab-desk-1' }, cy)); // clear of the stairs' landing
-  n.push(prefab('monitor-desk', -2, hz - 0.9, { id: 'rt-cab-desk-2', yaw: 180 }, cy));
-  n.push(prefab('server-row', hx + 3, 2, { id: 'rt-servers' }));
-  n.push(prefab('electrical-cabinet', hx + 5.4, 5.5, { id: 'rt-cabinet', yaw: -90 }));
   return n;
 }
 

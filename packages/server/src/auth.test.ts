@@ -4,6 +4,7 @@ import {
   createGear,
   defaultSettings,
   QUICK_EQUIP_RELOADS,
+  QUICK_EQUIP_SIDEARM_RELOADS,
   quickEquip,
 } from '@mes/shared';
 import { AUTH, hashPassword, verifyPassword } from './auth';
@@ -52,7 +53,7 @@ describe('register', () => {
       'm9a3',
       'tactical-vest',
       'steel-helmet',
-      'mako-6-chest-rig',
+      'expedition-chest-rig',
       'cascade-assault-pack',
       'field-first-aid-kit',
       'splint',
@@ -61,13 +62,14 @@ describe('register', () => {
       expect(counts.get(id), id).toBe(3);
     }
     expect(counts.get('bandage')).toBe(6);
-    // Each kit has the spare magazines quick equip wants (QUICK_EQUIP_RELOADS), so every
-    // stash kit can be quick-equipped after losing the one worn; one more is in each gun.
+    // Each kit has the spare magazines quick equip wants (QUICK_EQUIP_RELOADS, a sidearm's
+    // QUICK_EQUIP_SIDEARM_RELOADS), so every stash kit can be quick-equipped after losing
+    // the one worn; one more is in each gun.
     expect(counts.get('m416-mag')).toBe(3 * (1 + QUICK_EQUIP_RELOADS));
-    expect(counts.get('m9a3-mag')).toBe(3 * (1 + QUICK_EQUIP_RELOADS));
+    expect(counts.get('m9a3-mag')).toBe(3 * (1 + QUICK_EQUIP_SIDEARM_RELOADS));
     // A kit's rounds: in the gun, in its spare magazines, and loose.
     expect(counts.get('ammo-556x45')).toBe(3 * (30 + 3 * 30 + 90));
-    expect(counts.get('ammo-9mm')).toBe(3 * (17 + 3 * 17 + 34));
+    expect(counts.get('ammo-9mm')).toBe(3 * (17 + 2 * 17 + 34));
     expect(profile.gear.primary1?.mag).toBe(30);
     expect(profile.gear.primary1?.loaded).toBeUndefined(); // its own round, the blue M855
     expect(profile.gear.sidearm?.mag).toBe(17);
@@ -85,7 +87,7 @@ describe('register', () => {
       expect(quickEquip(profile, items), `death ${death}`).toBe('equipped');
       expect(profile.gear.primary1?.item).toBe('m416');
       expect(profile.gear.sidearm?.item).toBe('m9a3');
-      expect(profile.gear.rig?.item).toBe('mako-6-chest-rig');
+      expect(profile.gear.rig?.item).toBe('expedition-chest-rig');
       expect(profile.gear.backpack?.item).toBe('cascade-assault-pack');
     }
   });

@@ -144,6 +144,25 @@ describe('the overlap check', () => {
     expect(kinds([group('Garage', nodes)])).toEqual([]);
   });
 
+  it("flags a box whose top lies level with the ground's flat triangle, unless the cell is a hole", () => {
+    // the shore's case: the cell x 0..4, z 0..4 has its north-west corner down at the sea bed,
+    // so its south-east triangle lies flat at 0, in the face's top
+    const shore = (holes) => {
+      const map = mapOf([box(0, 0, 4, 4, -6, 0, '#5d5b57', { id: 'shore-face' })]);
+      map.terrain.heights[10][10] = -6;
+      if (holes) map.terrain.holes = [[10, 10]];
+      return checkMap(map, 'test').rows.filter((r) => r.kind === 'flicker');
+    };
+    expect(shore(false).map((r) => r.label)).toEqual(['shore-face  top level with the ground']);
+    expect(shore(true)).toEqual([]);
+  });
+
+  it('passes a top level with the ground under something standing on it (a pile under a deck)', () => {
+    const pile = box(1.75, 1.75, 2.25, 2.25, -6, 0, '#5a5d60', { id: 'pile' });
+    const deck = box(0, 0, 4, 4, 0, 0.15, '#5f6a4f', { id: 'deck' });
+    expect(kinds([pile, deck]).filter((k) => k === 'flicker')).toEqual([]);
+  });
+
   it('still flags a post sunk into a floor slab', () => {
     const slab = box(0, 0, 4, 4, 1, 1.2, '#999999', { id: 'slab' });
     const post = box(1.95, 1.95, 2.05, 2.05, 1.1, 2, '#777777', { id: 'post' });

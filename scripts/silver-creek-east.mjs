@@ -356,7 +356,7 @@ export function buildEastEnd(h, s) {
     // Dressed 2026-11-17: freight crates under the canopy (`freight-crate`, `rail-cargo`),
     // the plate across to the open boxcar, and in the car two crates and a loose spot.
     at('freight-crate', 260.6, 40.8, DK.y, { id: 'dock-crate-1', yaw: 90 }),
-    at('freight-crate', 249.0, 39.2, DK.y, { id: 'dock-crate-2', yaw: 4 }),
+    at('freight-crate', 248.7, 39.2, DK.y, { id: 'dock-crate-2', yaw: 4 }), // clear of dock-stack-3
     box(253.7, DK.z1 - 0.05, 255.3, T1 - 1.55, DK.y, DK.y + 0.1, C.steel, { id: 'dock-plate' }),
     drawn(253.7, DK.z1 - 0.05, 255.3, T1 - 1.55, DK.y + 0.1, DK.y + 0.11, C.hazard, {
       id: 'dock-plate-edge',
@@ -1116,7 +1116,9 @@ export function buildEastEnd(h, s) {
     }
   const pr = (id, x0, z0, x1, z1) =>
     box(x0, z0, x1, z1, TW.platform, TW.platform + 1.0, C.metal, { id });
-  const PH = { x0: tx - 7.5, x1: tx - 3, z0: tz - 2.5, z1: tz + 2.5 };
+  // Its north side stops short of road 2's ballast (z ≤ 69.6), which its walls stood in;
+  // the south side can't give, its piers being by the tower's footings (2026-12-04).
+  const PH = { x0: tx - 7.5, x1: tx - 3, z0: tz - 2.2, z1: tz + 2.5 };
   const waterTower = group(
     'Water tower',
     [

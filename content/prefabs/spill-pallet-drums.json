@@ -1,0 +1,23 @@
+{
+  "formatVersion": 3,
+  "id": "spill-pallet-drums",
+  "name": "Spill pallet (drums)",
+  "tags": ["industrial"],
+  "nodes": [
+    { "type": "prefab", "prefab": "spill-pallet", "pos": [0, 0, 0] },
+    { "type": "prefab", "prefab": "steel-barrel", "pos": [-0.33, 0.27, -0.33] },
+    {
+      "type": "prefab",
+      "prefab": "steel-barrel",
+      "pos": [0.33, 0.27, -0.33],
+      "colors": { "steel": "#2e4f86", "steel-dark": "#223a63" }
+    },
+    {
+      "type": "prefab",
+      "prefab": "steel-barrel",
+      "pos": [-0.33, 0.27, 0.33],
+      "colors": { "steel": "#3a3d40", "steel-dark": "#26282b" }
+    },
+    { "type": "prefab", "prefab": "steel-barrel", "pos": [0.33, 0.27, 0.33] }
+  ]
+}

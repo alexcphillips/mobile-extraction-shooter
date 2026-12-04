@@ -228,6 +228,26 @@ describe('quick equip', () => {
       expect(rounds(p, 'ammo-556x45') - 30).toBe(60);
     });
 
+    it('brings at most 2 spare sidearm magazines (2026-12-04)', () => {
+      const pmag = one('m9a3-mag');
+      const p = profile([
+        one('m9a3'),
+        ...[1, 2, 3, 4].map(() => ({ ...pmag })),
+        one('ammo-9mm', 200),
+        one('m12-patrol-rig'),
+      ]);
+      const before = JSON.parse(JSON.stringify(p)) as Profile;
+      expect(quickEquip(p, items)).toBe('equipped');
+      const carried = [
+        ...p.gear.pockets.items,
+        ...(p.gear.rig?.grid?.items ?? []),
+        ...(p.gear.backpack?.grid?.items ?? []),
+      ].filter((g) => g.item.item === 'm9a3-mag');
+      expect(carried.length).toBe(2);
+      expect(p.stash[0]!.items.filter((g) => g.item.item === 'm9a3-mag').length).toBe(2);
+      sound(before, p);
+    });
+
     it('fits a magazine to a gun that has none', () => {
       const bare = one('m416') as Item & { attachments: Record<string, string | null> };
       bare.attachments.magazine = null;

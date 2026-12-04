@@ -46,7 +46,10 @@
 //             grass showing through (the user's report, 2026-12-02).
 //   flicker   surfaces drawn level, which flicker through each other on screen: overlapping
 //             roads at the same height, flat drawn-only boxes (paving, painted lines) level
-//             with each other, with a road, or with the ground under them
+//             with each other, with a road, or with the ground under them; and any other
+//             box (solid or not) whose top is level with the ground inside it, where the
+//             terrain's triangles lie in its face (the user's report, 2026-12-04: the
+//             shore's faces against the flat triangle of each land-corner cell)
 // Exits 1 if any map has a problem. Detail: docs/tech/editors.md → Overlap check.
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -355,8 +358,10 @@ function flicker(map, prefabs, ground) {
           at: at({ x: hit[0], z: hit[2], y0: hit[1] }),
         });
     }
-  // Flat drawn-only boxes in the map's own nodes (groups turned by their yaw).
+  // Flat drawn-only boxes in the map's own nodes (groups turned by their yaw), and every
+  // drawn box that isn't tilted, solid or not, for its top against the ground.
   const flats = [];
+  const tops = [];
   const walk = (nodes, ox, oz, oy, yaw, names) => {
     for (const n of nodes) {
       const c = Math.cos(yaw);
@@ -368,19 +373,45 @@ function flicker(map, prefabs, ground) {
       if (n.type === 'group') {
         if (n.pitch || n.roll) continue;
         walk(n.nodes, x, z, oy + py, turn, [...names, n.name ?? 'group']);
-      } else if (n.type === 'box' && n.collide === false && !n.pitch && !n.roll && n.size[1] <= 0.1)
-        flats.push({
+      } else if (n.type === 'box' && !n.pitch && !n.roll && !n.invisible) {
+        const b = {
           x,
           z,
           yaw: turn,
           hx: n.size[0] / 2,
           hz: n.size[2] / 2,
+          bottom: oy + py,
           top: oy + py + n.size[1],
           name: [...names.slice(-1), n.id ?? 'box'].join(' › '),
-        });
+        };
+        if (n.collide === false && n.size[1] <= 0.1) flats.push(b);
+        else tops.push(b);
+      }
     }
   };
   walk(map.nodes, 0, 0, 0, 0, []);
+  // Any other box's top level with the ground inside it: the terrain's triangles lie in its
+  // face and tear through it (the user's report, 2026-12-04: the shore's faces, tops at the
+  // land's height, against the flat triangle of every cell with three corners on land).
+  // Checked on a half-meter grid, as one flat triangle of a 2 m cell is small.
+  // A point of the top with another box on it (its bottom at or under the top, its own top
+  // over it) is hidden, as a deck over its piles: not counted.
+  const boxes = [...tops, ...flats];
+  const covered = (t, x, z) =>
+    boxes.some(
+      (b) => b !== t && b.bottom <= t.top + 0.01 && b.top > t.top + 0.01 && inside(b, x, z),
+    );
+  for (const t of tops) {
+    const hit = fineSamples(t).find(
+      ([x, z]) => Math.abs(t.top - ground(x, z)) < 0.01 && !covered(t, x, z),
+    );
+    if (hit)
+      out.push({
+        kind: 'flicker',
+        label: `${t.name}  top level with the ground`,
+        at: at({ x: hit[0], z: hit[1], y0: t.top }),
+      });
+  }
   for (let i = 0; i < flats.length; i++) {
     const f = flats[i];
     const pts = samples(f);
@@ -687,6 +718,24 @@ function insideBuildings(map, placed) {
     });
   }
   return rows;
+}
+
+/** Points half a meter apart over a box's top, its edges pulled in 10 cm. */
+function fineSamples(s) {
+  const c = Math.cos(s.yaw);
+  const n = Math.sin(s.yaw);
+  const hx = Math.max(0, s.hx - 0.1);
+  const hz = Math.max(0, s.hz - 0.1);
+  const nx = Math.max(1, Math.ceil(4 * hx));
+  const nz = Math.max(1, Math.ceil(4 * hz));
+  const out = [];
+  for (let i = 0; i <= nx; i++)
+    for (let k = 0; k <= nz; k++) {
+      const lx = -hx + (2 * hx * i) / nx;
+      const lz = -hz + (2 * hz * k) / nz;
+      out.push([s.x + lx * c + lz * n, s.z - lx * n + lz * c]);
+    }
+  return out;
 }
 
 /** Points about a meter apart over a solid's rectangle, its edges pulled in 10 cm. */

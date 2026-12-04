@@ -40,6 +40,12 @@ import {
 
 /** A gun is picked only with rounds of one kind for a full load and this many reloads. */
 export const QUICK_EQUIP_RELOADS = 3;
+/** A sidearm's: at most this many spare magazines (the user's call, 2026-12-04). */
+export const QUICK_EQUIP_SIDEARM_RELOADS = 2;
+
+/** The reloads a gun in this slot is picked and packed for. */
+const reloadsFor = (slot: GearSlot): number =>
+  slot === 'sidearm' ? QUICK_EQUIP_SIDEARM_RELOADS : QUICK_EQUIP_RELOADS;
 /** Armor under this share of its durability ranks two levels lower. */
 const WORN_SHARE = 0.3;
 const WORN_PENALTY = 2;
@@ -157,13 +163,19 @@ interface GunPick {
  * of its caliber in all, of any kinds and in any magazines that fit it; its round is the
  * best that fills its magazine.
  */
-function roundFor(p: Pool, items: ItemDb, gun: WeaponState, def: WeaponDef): GunPick | null {
+function roundFor(
+  p: Pool,
+  items: ItemDb,
+  gun: WeaponState,
+  def: WeaponDef,
+  reloads: number,
+): GunPick | null {
   const round = roundOf(items, def.ammo);
   if (!round || round.type !== 'ammo') return null;
-  if (magazineFed(def)) return magRoundFor(p, items, gun, def);
+  if (magazineFed(def)) return magRoundFor(p, items, gun, def, reloads);
   const caliber = caliberOf(items, def);
   const mag = weaponStats(items, gun, stats).magazine;
-  const need = mag * (1 + QUICK_EQUIP_RELOADS);
+  const need = mag * (1 + reloads);
   const loaded = loadedAmmo(items, gun);
   let top: AmmoDef | null = null;
   const seen = new Set<string>();
@@ -241,19 +253,31 @@ function fillRound(
 }
 
 /** The magazines a magazine-fed gun would take: the one in it (or the best to fit) and spares. */
-function chosenMags(p: Pool, items: ItemDb, gun: WeaponState, def: WeaponDef): Item[] {
-  const n = QUICK_EQUIP_RELOADS + (gun.attachments.magazine === null ? 1 : 0);
+function chosenMags(
+  p: Pool,
+  items: ItemDb,
+  gun: WeaponState,
+  def: WeaponDef,
+  reloads: number,
+): Item[] {
+  const n = reloads + (gun.attachments.magazine === null ? 1 : 0);
   return magsFor(p, items, def).slice(0, n);
 }
 
-function magRoundFor(p: Pool, items: ItemDb, gun: WeaponState, def: WeaponDef): GunPick | null {
-  const mags = chosenMags(p, items, gun, def);
+function magRoundFor(
+  p: Pool,
+  items: ItemDb,
+  gun: WeaponState,
+  def: WeaponDef,
+  reloads: number,
+): GunPick | null {
+  const mags = chosenMags(p, items, gun, def, reloads);
   if (gun.attachments.magazine === null && mags.length === 0) return null;
   const capacity =
     gun.attachments.magazine !== null
       ? weaponStats(items, gun, stats).magazine
       : (itemDef(items, mags[0]!.item) as { capacity: number }).capacity;
-  const need = capacity * (1 + QUICK_EQUIP_RELOADS);
+  const need = capacity * (1 + reloads);
   const have = caliberRounds(p, items, caliberOf(items, def), gun, mags);
   let total = 0;
   for (const n of have.values()) total += n;
@@ -274,13 +298,16 @@ function pickGun(
   const gun = best(p, items, (it, def) => {
     if (def.type !== 'weapon' || def.spawns) return null;
     if (!classes(def.class ?? 'assault') || !fitsSlot(items, slot, it)) return null;
-    const r = roundFor(p, items, it as WeaponState, def);
+    const r = roundFor(p, items, it as WeaponState, def, reloadsFor(slot));
     if (!r) return null;
     // Then the name A–Z (better); guns are all common, so rarity says nothing (2026-11-09).
     return [r.round.level, favorites.has(def.id) ? 1 : 0];
   });
   // Scored again for the one picked, to get its round.
-  if (gun) pick = roundFor(p, items, gun as WeaponState, itemDef(items, gun.item) as WeaponDef);
+  if (gun) {
+    const def = itemDef(items, gun.item) as WeaponDef;
+    pick = roundFor(p, items, gun as WeaponState, def, reloadsFor(slot));
+  }
   return pick;
 }
 
@@ -295,8 +322,9 @@ function equipGun(
 ) {
   const gun = takeOut(p, pick.gun) as WeaponState;
   const def = itemDef(items, gun.item) as WeaponDef;
+  const reloads = reloadsFor(slot);
   if (magazineFed(def)) {
-    equipMagGun(p, items, gun, def, carry);
+    equipMagGun(p, items, gun, def, carry, reloads);
     (gear as unknown as Record<GearSlot, Item | null>)[slot] = gun;
     return;
   }
@@ -314,19 +342,26 @@ function equipGun(
   gun.triggerHeld = false;
   delete gun.reloadWith;
   delete gun.reloadByHand;
-  carry.push(...takeRounds(p, pick.round.id, mag * QUICK_EQUIP_RELOADS));
+  carry.push(...takeRounds(p, pick.round.id, mag * reloads));
   (gear as unknown as Record<GearSlot, Item | null>)[slot] = gun;
 }
 
 /**
  * A magazine-fed gun (MG-4, the user's call): a magazine in it (the best in the pool if it
- * had none) and up to QUICK_EQUIP_RELOADS spares, emptied and packed again, the gun's
+ * had none) and up to `reloads` spares (QUICK_EQUIP_RELOADS, a sidearm's fewer), emptied and packed again, the gun's
  * first: each with the highest level round that fills it, or as many of one kind as are
  * left. Short of spares, loose rounds for the missing reloads come along, to pack in the
  * raid. Spares and rounds go in `carry`.
  */
-function equipMagGun(p: Pool, items: ItemDb, gun: WeaponState, def: WeaponDef, carry: Item[]) {
-  const mags = chosenMags(p, items, gun, def);
+function equipMagGun(
+  p: Pool,
+  items: ItemDb,
+  gun: WeaponState,
+  def: WeaponDef,
+  carry: Item[],
+  reloads: number,
+) {
+  const mags = chosenMags(p, items, gun, def, reloads);
   for (const m of mags) takeOut(p, m);
   if (gun.attachments.magazine === null) partIn(gun, items, mags.shift()!);
   // Every round back in the pool, to pack again.
@@ -366,7 +401,7 @@ function equipMagGun(p: Pool, items: ItemDb, gun: WeaponState, def: WeaponDef, c
   delete gun.reloadWith;
   delete gun.reloadByHand;
   // Fewer spares than reloads: loose rounds for the rest, the best first.
-  let short = (QUICK_EQUIP_RELOADS - mags.length) * weaponStats(items, gun, stats).magazine;
+  let short = (reloads - mags.length) * weaponStats(items, gun, stats).magazine;
   while (short > 0) {
     const have = caliberRounds(p, items, caliber, null, []);
     let top: AmmoDef | null = null;

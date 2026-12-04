@@ -1,0 +1,63 @@
+{
+  "formatVersion": 3,
+  "id": "spill-pallet",
+  "name": "Spill pallet",
+  "tags": ["industrial"],
+  "colors": { "sump": "#3c3d34", "body": "#d9b62a", "grate": "#2f3032" },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [1.4, 0.08, 1.4], "color": "sump" },
+    { "type": "box", "pos": [0, 0.08, -0.665], "size": [1.4, 0.22, 0.07], "color": "body" },
+    { "type": "box", "pos": [0, 0.08, 0.665], "size": [1.4, 0.22, 0.07], "color": "body" },
+    { "type": "box", "pos": [-0.665, 0.08, 0], "size": [0.07, 0.22, 1.26], "color": "body" },
+    { "type": "box", "pos": [0.665, 0.08, 0], "size": [0.07, 0.22, 1.26], "color": "body" },
+    {
+      "type": "box",
+      "pos": [0, 0.21, -0.3],
+      "size": [1.26, 0.03, 0.05],
+      "color": "grate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.21, 0.3],
+      "size": [1.26, 0.03, 0.05],
+      "color": "grate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.52, 0.24, 0],
+      "size": [0.05, 0.03, 1.26],
+      "color": "grate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.24, 0],
+      "size": [0.05, 0.03, 1.26],
+      "color": "grate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 0.24, 0],
+      "size": [0.05, 0.03, 1.26],
+      "color": "grate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.24, 0],
+      "size": [0.05, 0.03, 1.26],
+      "color": "grate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.52, 0.24, 0],
+      "size": [0.05, 0.03, 1.26],
+      "color": "grate",
+      "collide": false
+    }
+  ]
+}

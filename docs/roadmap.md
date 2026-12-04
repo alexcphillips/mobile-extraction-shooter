@@ -188,7 +188,7 @@ The big six-party map, built as the user's reference image is (its eleven places
   - **Read:** level-design.md (Principles 5, 6 and 11; the open-ground check).
 - [ ] **PT-12. The in-between, on purpose.** Each area's ground between the buildings dressed by design in its own builder, as the harbor dock and the south quay are: no random placement (only woods stay random). Meet the open-ground cap except at deliberate long crossings (level-design.md Principle 11), and give each long line a counter-position. One session each, the extractions' approaches first:
   - **a. South:** Pilot Station, Harbor Offices, Old Quay, Coast Guard, Cash Van.
-  - **b. West:** Hamlet, Customs Office, Radar Tower and its compound, Radio Hut.
+  - **b. West:** Customs Office, Substation, Radio Hut.
   - **c. North:** North Checkpoint, Fuel Depot, Container Yard.
   - **d. Middle:** Dorms, Main Warehouse, Truck Yard, Maintenance Facility, Back Lane.
   - **e. East:** Cargo Docks, Shipyard Workshop, Storage Sheds, Tower Crane, East Quay, Boathouse, Boat Jetty, Trawler.

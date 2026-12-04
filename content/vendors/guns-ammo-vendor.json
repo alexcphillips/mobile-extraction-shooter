@@ -42,9 +42,6 @@
       "item": "mp-133"
     },
     {
-      "item": "akm"
-    },
-    {
       "item": "adar"
     },
     {
@@ -146,6 +143,16 @@
         {
           "item": "power-supply-unit",
           "count": 4
+        }
+      ]
+    },
+    {
+      "item": "akm",
+      "level": 2,
+      "barter": [
+        {
+          "item": "power-supply-unit",
+          "count": 5
         }
       ]
     },

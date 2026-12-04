@@ -324,7 +324,9 @@ export {
 } from './content/starting-kits';
 export {
   EFFECT_PRIORITY,
+  MED_VAULT_GRID,
   TREATMENT_ORDER,
+  medGrid,
   medHelps,
   needs,
   startUse,
@@ -749,7 +751,12 @@ export {
   stashPageOf,
   type StashState,
 } from './stash';
-export { QUICK_EQUIP_RELOADS, quickEquip, type QuickEquipResult } from './stash-quick-equip';
+export {
+  QUICK_EQUIP_RELOADS,
+  QUICK_EQUIP_SIDEARM_RELOADS,
+  quickEquip,
+  type QuickEquipResult,
+} from './stash-quick-equip';
 export {
   VENDOR,
   MAX_BUY,

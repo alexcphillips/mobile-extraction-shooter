@@ -5931,8 +5931,8 @@
                 },
                 {
                   "type": "box",
-                  "pos": [3.33, 0.35, 0],
-                  "size": [3.95, 0.01, 8.6],
+                  "pos": [3.33, 0.35, -0.001],
+                  "size": [3.95, 0.008, 8.598],
                   "color": "#9a9890",
                   "collide": false,
                   "id": "house-5-garage-floor"
@@ -6933,7 +6933,7 @@
             {
               "type": "box",
               "pos": [45.3, 0, 131.5],
-              "size": [0.1, 1.8, 2.2],
+              "size": [0.1, 1.798, 2.2],
               "color": "#3e4246",
               "id": "gas-cage-back"
             },
@@ -8889,42 +8889,42 @@
                 {
                   "type": "box",
                   "pos": [131.5, 0, 83.5],
-                  "size": [0.2, 3.62, 0.2],
+                  "size": [0.196, 3.618, 0.2],
                   "color": "#8a6a48",
                   "id": "grading-post-1"
                 },
                 {
                   "type": "box",
                   "pos": [137, 0, 83.5],
-                  "size": [0.2, 3.22, 0.2],
+                  "size": [0.196, 3.218, 0.2],
                   "color": "#8a6a48",
                   "id": "grading-post-2"
                 },
                 {
                   "type": "box",
                   "pos": [131.5, 0, 88],
-                  "size": [0.2, 3.62, 0.2],
+                  "size": [0.196, 3.618, 0.2],
                   "color": "#8a6a48",
                   "id": "grading-post-3"
                 },
                 {
                   "type": "box",
                   "pos": [137, 0, 88],
-                  "size": [0.2, 3.22, 0.2],
+                  "size": [0.196, 3.218, 0.2],
                   "color": "#8a6a48",
                   "id": "grading-post-4"
                 },
                 {
                   "type": "box",
                   "pos": [131.5, 0, 92.5],
-                  "size": [0.2, 3.62, 0.2],
+                  "size": [0.196, 3.618, 0.2],
                   "color": "#8a6a48",
                   "id": "grading-post-5"
                 },
                 {
                   "type": "box",
                   "pos": [137, 0, 92.5],
-                  "size": [0.2, 3.22, 0.2],
+                  "size": [0.196, 3.218, 0.2],
                   "color": "#8a6a48",
                   "id": "grading-post-6"
                 },
@@ -9595,8 +9595,8 @@
             },
             {
               "type": "box",
-              "pos": [161.62, -0.5, 55.75],
-              "size": [7.2, 0.55, 1.2],
+              "pos": [161.62, -0.498, 55.75],
+              "size": [7.2, 0.546, 1.2],
               "color": "#7a5a3a",
               "id": "boom-log-5"
             },
@@ -9618,8 +9618,8 @@
             },
             {
               "type": "box",
-              "pos": [168.38, -0.5, 56.25],
-              "size": [7.2, 0.55, 1.2],
+              "pos": [168.38, -0.498, 56.25],
+              "size": [7.2, 0.546, 1.2],
               "color": "#7a5a3a",
               "id": "boom-log-6"
             },
@@ -10223,8 +10223,8 @@
                 },
                 {
                   "type": "box",
-                  "pos": [0, 0.45, 0],
-                  "size": [7, 0.45, 1],
+                  "pos": [-0.001, 0.45, 0],
+                  "size": [6.998, 0.45, 1],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "truck-1-chassis"
@@ -10272,9 +10272,9 @@
                 {
                   "type": "cylinder",
                   "id": "truck-1-wheel-3n",
-                  "pos": [2.5, 0.3, -1],
+                  "pos": [2.5, 0.301, -0.999],
                   "radius": 0.45,
-                  "height": 0.3,
+                  "height": 0.298,
                   "sides": 10,
                   "pitch": 90,
                   "color": "#1e1e1e"
@@ -10282,9 +10282,9 @@
                 {
                   "type": "cylinder",
                   "id": "truck-1-wheel-3s",
-                  "pos": [2.5, 0.3, 1],
+                  "pos": [2.5, 0.301, 0.999],
                   "radius": 0.45,
-                  "height": 0.3,
+                  "height": 0.298,
                   "sides": 10,
                   "pitch": 90,
                   "color": "#1e1e1e"
@@ -10398,9 +10398,9 @@
                 {
                   "type": "cylinder",
                   "id": "log-truck-wheel-1n",
-                  "pos": [137.2, 0.25, 118.55],
+                  "pos": [137.2, 0.251, 118.551],
                   "radius": 0.5,
-                  "height": 0.5,
+                  "height": 0.498,
                   "sides": 10,
                   "pitch": 90,
                   "color": "#1e1e1e",
@@ -10409,9 +10409,9 @@
                 {
                   "type": "cylinder",
                   "id": "log-truck-wheel-1s",
-                  "pos": [137.2, 0.25, 120.35000000000001],
+                  "pos": [137.2, 0.251, 120.349],
                   "radius": 0.5,
-                  "height": 0.5,
+                  "height": 0.498,
                   "sides": 10,
                   "pitch": 90,
                   "color": "#1e1e1e",
@@ -10420,9 +10420,9 @@
                 {
                   "type": "cylinder",
                   "id": "log-truck-wheel-2n",
-                  "pos": [138.5, 0.25, 118.55],
+                  "pos": [138.5, 0.251, 118.551],
                   "radius": 0.5,
-                  "height": 0.5,
+                  "height": 0.498,
                   "sides": 10,
                   "pitch": 90,
                   "color": "#1e1e1e",
@@ -10431,9 +10431,9 @@
                 {
                   "type": "cylinder",
                   "id": "log-truck-wheel-2s",
-                  "pos": [138.5, 0.25, 120.35000000000001],
+                  "pos": [138.5, 0.251, 120.349],
                   "radius": 0.5,
-                  "height": 0.5,
+                  "height": 0.498,
                   "sides": 10,
                   "pitch": 90,
                   "color": "#1e1e1e",
@@ -13644,8 +13644,8 @@
             },
             {
               "type": "box",
-              "pos": [191.65, 3.6, 72.93],
-              "size": [0.7, 0.6, 0.75],
+              "pos": [191.649, 3.6, 72.93],
+              "size": [0.698, 0.6, 0.75],
               "color": "#3e4246",
               "collide": false,
               "id": "jack-head-motor"
@@ -14036,7 +14036,7 @@
             {
               "type": "box",
               "pos": [206.32, 0.8, 64],
-              "size": [0.75, 0.5, 0.5],
+              "size": [0.75, 0.498, 0.5],
               "color": "#3e4246",
               "collide": false,
               "id": "burner-fan-duct"
@@ -16499,112 +16499,112 @@
                 },
                 {
                   "type": "box",
-                  "pos": [270.98, 1, 42.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [270.98, 1.002, 42.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-n1"
                 },
                 {
                   "type": "box",
-                  "pos": [273.01, 1, 42.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [273.01, 1.002, 42.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-n2"
                 },
                 {
                   "type": "box",
-                  "pos": [275.03, 1, 42.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [275.03, 1.002, 42.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-n3"
                 },
                 {
                   "type": "box",
-                  "pos": [277.06, 1, 42.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [277.06, 1.002, 42.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-n4"
                 },
                 {
                   "type": "box",
-                  "pos": [279.1, 1, 42.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [279.1, 1.002, 42.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-n5"
                 },
                 {
                   "type": "box",
-                  "pos": [281.13, 1, 42.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [281.13, 1.002, 42.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-n6"
                 },
                 {
                   "type": "box",
-                  "pos": [283.15, 1, 42.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [283.15, 1.002, 42.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-n7"
                 },
                 {
                   "type": "box",
-                  "pos": [270.98, 1, 45.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [270.98, 1.002, 45.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-s1"
                 },
                 {
                   "type": "box",
-                  "pos": [273.01, 1, 45.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [273.01, 1.002, 45.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-s2"
                 },
                 {
                   "type": "box",
-                  "pos": [275.03, 1, 45.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [275.03, 1.002, 45.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-s3"
                 },
                 {
                   "type": "box",
-                  "pos": [277.06, 1, 45.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [277.06, 1.002, 45.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-s4"
                 },
                 {
                   "type": "box",
-                  "pos": [279.1, 1, 45.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [279.1, 1.002, 45.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-s5"
                 },
                 {
                   "type": "box",
-                  "pos": [281.13, 1, 45.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [281.13, 1.002, 45.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-s6"
                 },
                 {
                   "type": "box",
-                  "pos": [283.15, 1, 45.5],
-                  "size": [0.15, 2.75, 0.12],
+                  "pos": [283.15, 1.002, 45.5],
+                  "size": [0.15, 2.748, 0.12],
                   "color": "#1e1e1e",
                   "collide": false,
                   "id": "chip-car-rib-s7"
@@ -17136,7 +17136,7 @@
                 {
                   "type": "prefab",
                   "prefab": "freight-crate",
-                  "pos": [249, 1.2, 39.2],
+                  "pos": [248.7, 1.2, 39.2],
                   "id": "dock-crate-2",
                   "yaw": 4
                 },
@@ -17677,8 +17677,8 @@
               "nodes": [
                 {
                   "type": "box",
-                  "pos": [274.15, -0.5, 33.15],
-                  "size": [0.3, 11.5, 0.3],
+                  "pos": [274.151, -0.5, 33.151],
+                  "size": [0.298, 11.5, 0.298],
                   "color": "#8a6a48",
                   "id": "lt-post-1"
                 },
@@ -17691,15 +17691,15 @@
                 },
                 {
                   "type": "box",
-                  "pos": [274.15, -0.5, 35.85],
-                  "size": [0.3, 11.5, 0.3],
+                  "pos": [274.151, -0.5, 35.849],
+                  "size": [0.298, 11.5, 0.298],
                   "color": "#8a6a48",
                   "id": "lt-post-3"
                 },
                 {
                   "type": "box",
-                  "pos": [279.15, -0.5, 35.85],
-                  "size": [0.3, 11.5, 0.3],
+                  "pos": [279.149, -0.5, 35.849],
+                  "size": [0.298, 11.5, 0.298],
                   "color": "#8a6a48",
                   "id": "lt-post-4"
                 },
@@ -19130,8 +19130,8 @@
             },
             {
               "type": "box",
-              "pos": [247.98, 0, 63],
-              "size": [0.04, 5, 0.1],
+              "pos": [247.981, 0, 63],
+              "size": [0.038, 5, 0.1],
               "color": "#1e1e1e",
               "collide": false,
               "id": "es-r1-meet"
@@ -19182,8 +19182,8 @@
             },
             {
               "type": "box",
-              "pos": [261.5, 0, 63.72],
-              "size": [27, 0.08, 0.08],
+              "pos": [261.501, 0, 63.72],
+              "size": [26.998, 0.08, 0.08],
               "color": "#4a4542",
               "collide": false,
               "id": "es-road-1-rail-s"
@@ -20665,7 +20665,7 @@
                   "id": "tower-riser-top",
                   "pos": [302, 6.6, 72],
                   "radius": 0.6,
-                  "height": 13.4,
+                  "height": 13.398,
                   "sides": 8,
                   "color": "#7c8288"
                 },
@@ -21206,8 +21206,8 @@
               "nodes": [
                 {
                   "type": "box",
-                  "pos": [296.75, 0, 72],
-                  "size": [4.1, 0.02, 4.6],
+                  "pos": [296.75, 0, 72.15],
+                  "size": [4.1, 0.02, 4.3],
                   "color": "#6f6d68",
                   "collide": false,
                   "id": "pump-house-floor"
@@ -21215,25 +21215,25 @@
                 {
                   "type": "wall",
                   "id": "pump-house-wall-w",
-                  "pos": [294.6, 0, 72],
+                  "pos": [294.6, 0, 72.15],
                   "yaw": 90,
-                  "size": [5, 3.1, 0.2],
+                  "size": [4.7, 3.1, 0.2],
                   "color": "#9a9890",
-                  "openings": [{ "width": 1.2, "bottom": 0, "top": 2.1, "along": 0 }]
+                  "openings": [{ "width": 1.2, "bottom": 0, "top": 2.1, "along": 0.15 }]
                 },
                 {
                   "type": "wall",
                   "id": "pump-house-wall-e",
-                  "pos": [298.9, 0, 72],
+                  "pos": [298.9, 0, 72.15],
                   "yaw": 90,
-                  "size": [5, 3.1, 0.2],
+                  "size": [4.7, 3.1, 0.2],
                   "color": "#9a9890",
                   "openings": []
                 },
                 {
                   "type": "wall",
                   "id": "pump-house-wall-n",
-                  "pos": [296.75, 0, 69.6],
+                  "pos": [296.75, 0, 69.9],
                   "size": [4.1, 3.1, 0.2],
                   "color": "#9a9890",
                   "openings": [
@@ -21252,8 +21252,8 @@
                 },
                 {
                   "type": "box",
-                  "pos": [296.75, 3.1, 72],
-                  "size": [4.7, 0.2, 5.2],
+                  "pos": [296.75, 3.1, 72.15],
+                  "size": [4.7, 0.2, 4.9],
                   "color": "#9a9890",
                   "id": "pump-house"
                 },
@@ -21267,7 +21267,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [296.75, 1.05, 69.49],
+                  "pos": [296.75, 1.05, 69.79],
                   "size": [4.54, 0.04, 0.02],
                   "color": "#6f6d68",
                   "collide": false,
@@ -21283,8 +21283,8 @@
                 },
                 {
                   "type": "box",
-                  "pos": [294.49, 1.05, 70.45],
-                  "size": [0.02, 0.04, 1.9],
+                  "pos": [294.49, 1.05, 70.6],
+                  "size": [0.02, 0.04, 1.6],
                   "color": "#6f6d68",
                   "collide": false,
                   "id": "pump-house-lift-1-w1"
@@ -21299,7 +21299,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [296.75, 2.1, 69.49],
+                  "pos": [296.75, 2.1, 69.79],
                   "size": [4.54, 0.04, 0.02],
                   "color": "#6f6d68",
                   "collide": false,
@@ -21315,8 +21315,8 @@
                 },
                 {
                   "type": "box",
-                  "pos": [294.49, 2.1, 70.45],
-                  "size": [0.02, 0.04, 1.9],
+                  "pos": [294.49, 2.1, 70.6],
+                  "size": [0.02, 0.04, 1.6],
                   "color": "#6f6d68",
                   "collide": false,
                   "id": "pump-house-lift-2-w1"
@@ -21331,7 +21331,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [294.5, 0, 69.5],
+                  "pos": [294.5, 0, 69.8],
                   "size": [0.34, 3.35, 0.34],
                   "color": "#8c8a84",
                   "collide": false,
@@ -21339,7 +21339,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [299, 0, 69.5],
+                  "pos": [299, 0, 69.8],
                   "size": [0.34, 3.35, 0.34],
                   "color": "#8c8a84",
                   "collide": false,
@@ -21363,7 +21363,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [296.75, 3.3, 69.43],
+                  "pos": [296.75, 3.3, 69.73],
                   "size": [4.74, 0.12, 0.1],
                   "color": "#6f6d68",
                   "collide": false,
@@ -21379,8 +21379,8 @@
                 },
                 {
                   "type": "box",
-                  "pos": [294.43, 3.3, 72],
-                  "size": [0.1, 0.12, 5.04],
+                  "pos": [294.43, 3.3, 72.15],
+                  "size": [0.1, 0.12, 4.74],
                   "color": "#6f6d68",
                   "collide": false,
                   "id": "pump-house-lip-w"
@@ -21506,7 +21506,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [295.35, 1.1, 69.79],
+                  "pos": [295.35, 1.1, 70.09],
                   "size": [0.7, 0.9, 0.18],
                   "color": "#3e4246",
                   "collide": false,
@@ -21514,7 +21514,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [295.59, 1.4, 69.91],
+                  "pos": [295.59, 1.4, 70.21],
                   "size": [0.07, 0.3, 0.06],
                   "color": "#1e1e1e",
                   "collide": false,
@@ -21522,7 +21522,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [295.35, 2, 69.75],
+                  "pos": [295.35, 2, 70.05],
                   "size": [0.1, 1.1, 0.1],
                   "color": "#3e4246",
                   "collide": false,
@@ -21875,15 +21875,15 @@
             },
             {
               "type": "box",
-              "pos": [-10, 0.6, -3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [-10, 0.6, -3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-1-lower"
             },
             {
               "type": "box",
-              "pos": [-10, 1.7, -3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [-10, 1.7, -3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-1-upper"
             },
@@ -21898,14 +21898,14 @@
             {
               "type": "box",
               "pos": [-10, 0.35, -4.27],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-1-end-1"
             },
             {
               "type": "box",
               "pos": [-10, 0.35, -2.33],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-1-end-2"
             },
@@ -21943,15 +21943,15 @@
             },
             {
               "type": "box",
-              "pos": [-7.6, 0.6, -3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [-7.6, 0.6, -3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-2-lower"
             },
             {
               "type": "box",
-              "pos": [-7.6, 1.7, -3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [-7.6, 1.7, -3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-2-upper"
             },
@@ -21966,14 +21966,14 @@
             {
               "type": "box",
               "pos": [-7.6, 0.35, -4.27],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-2-end-1"
             },
             {
               "type": "box",
               "pos": [-7.6, 0.35, -2.33],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-2-end-2"
             },
@@ -22011,15 +22011,15 @@
             },
             {
               "type": "box",
-              "pos": [-5.2, 0.6, -3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [-5.2, 0.6, -3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-3-lower"
             },
             {
               "type": "box",
               "pos": [-5.2, 1.7, -3.3],
-              "size": [0.95, 0.25, 2],
+              "size": [0.95, 0.25, 1.996],
               "color": "#8a8a78",
               "id": "bh-bunk-3-upper"
             },
@@ -22034,14 +22034,14 @@
             {
               "type": "box",
               "pos": [-5.2, 0.35, -4.27],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-3-end-1"
             },
             {
               "type": "box",
               "pos": [-5.2, 0.35, -2.33],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-3-end-2"
             },
@@ -22079,15 +22079,15 @@
             },
             {
               "type": "box",
-              "pos": [-7.6, 0.6, 3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [-7.6, 0.6, 3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-4-lower"
             },
             {
               "type": "box",
-              "pos": [-7.6, 1.7, 3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [-7.6, 1.7, 3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-4-upper"
             },
@@ -22102,14 +22102,14 @@
             {
               "type": "box",
               "pos": [-7.6, 0.35, 2.33],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-4-end-1"
             },
             {
               "type": "box",
               "pos": [-7.6, 0.35, 4.27],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-4-end-2"
             },
@@ -22147,15 +22147,15 @@
             },
             {
               "type": "box",
-              "pos": [-5.2, 0.6, 3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [-5.2, 0.6, 3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-5-lower"
             },
             {
               "type": "box",
               "pos": [-5.2, 1.7, 3.3],
-              "size": [0.95, 0.25, 2],
+              "size": [0.95, 0.25, 1.996],
               "color": "#8a8a78",
               "id": "bh-bunk-5-upper"
             },
@@ -22170,14 +22170,14 @@
             {
               "type": "box",
               "pos": [-5.2, 0.35, 2.33],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-5-end-1"
             },
             {
               "type": "box",
               "pos": [-5.2, 0.35, 4.27],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-5-end-2"
             },
@@ -22283,14 +22283,14 @@
             {
               "type": "box",
               "pos": [5, 0.6, 3.8],
-              "size": [2, 0.25, 0.95],
+              "size": [1.996, 0.25, 0.95],
               "color": "#8a8a78",
               "id": "bh-bunk-6-lower"
             },
             {
               "type": "box",
               "pos": [5, 1.7, 3.8],
-              "size": [2, 0.25, 0.95],
+              "size": [1.996, 0.25, 0.95],
               "color": "#8a8a78",
               "id": "bh-bunk-6-upper"
             },
@@ -22305,14 +22305,14 @@
             {
               "type": "box",
               "pos": [4.03, 0.35, 3.8],
-              "size": [0.06, 1.75, 0.95],
+              "size": [0.06, 1.75, 0.946],
               "color": "#5a4a3a",
               "id": "bh-bunk-6-end-1"
             },
             {
               "type": "box",
               "pos": [5.97, 0.35, 3.8],
-              "size": [0.06, 1.75, 0.95],
+              "size": [0.06, 1.75, 0.946],
               "color": "#5a4a3a",
               "id": "bh-bunk-6-end-2"
             },
@@ -22351,14 +22351,14 @@
             {
               "type": "box",
               "pos": [8.4, 0.6, 3.8],
-              "size": [2, 0.25, 0.95],
+              "size": [1.996, 0.25, 0.95],
               "color": "#8a8a78",
               "id": "bh-bunk-7-lower"
             },
             {
               "type": "box",
               "pos": [8.4, 1.7, 3.8],
-              "size": [2, 0.25, 0.95],
+              "size": [1.996, 0.25, 0.95],
               "color": "#8a8a78",
               "id": "bh-bunk-7-upper"
             },
@@ -22373,14 +22373,14 @@
             {
               "type": "box",
               "pos": [7.43, 0.35, 3.8],
-              "size": [0.06, 1.75, 0.95],
+              "size": [0.06, 1.75, 0.946],
               "color": "#5a4a3a",
               "id": "bh-bunk-7-end-1"
             },
             {
               "type": "box",
               "pos": [9.37, 0.35, 3.8],
-              "size": [0.06, 1.75, 0.95],
+              "size": [0.06, 1.75, 0.946],
               "color": "#5a4a3a",
               "id": "bh-bunk-7-end-2"
             },
@@ -22418,15 +22418,15 @@
             },
             {
               "type": "box",
-              "pos": [4.5, 0.6, -3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [4.5, 0.6, -3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-8-lower"
             },
             {
               "type": "box",
-              "pos": [4.5, 1.7, -3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [4.5, 1.7, -3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-8-upper"
             },
@@ -22441,14 +22441,14 @@
             {
               "type": "box",
               "pos": [4.5, 0.35, -4.27],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-8-end-1"
             },
             {
               "type": "box",
               "pos": [4.5, 0.35, -2.33],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-8-end-2"
             },
@@ -22486,15 +22486,15 @@
             },
             {
               "type": "box",
-              "pos": [6.6, 0.6, -3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [6.6, 0.6, -3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-9-lower"
             },
             {
               "type": "box",
-              "pos": [6.6, 1.7, -3.3],
-              "size": [0.95, 0.25, 2],
+              "pos": [6.6, 1.7, -3.301],
+              "size": [0.95, 0.25, 1.998],
               "color": "#8a8a78",
               "id": "bh-bunk-9-upper"
             },
@@ -22509,14 +22509,14 @@
             {
               "type": "box",
               "pos": [6.6, 0.35, -4.27],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-9-end-1"
             },
             {
               "type": "box",
               "pos": [6.6, 0.35, -2.33],
-              "size": [0.95, 1.75, 0.06],
+              "size": [0.946, 1.75, 0.06],
               "color": "#5a4a3a",
               "id": "bh-bunk-9-end-2"
             },
@@ -23054,7 +23054,7 @@
             {
               "type": "box",
               "pos": [1.6, 0.33, 5.23],
-              "size": [0.1, 0.92, 1.45],
+              "size": [0.1, 0.918, 1.45],
               "color": "#8a6a48",
               "id": "bh-porch-rail-e"
             },
@@ -23936,8 +23936,8 @@
             },
             {
               "type": "box",
-              "pos": [240, 4.6, 124.07],
-              "size": [5.2, 0.5, 0.45],
+              "pos": [240, 4.602, 124.07],
+              "size": [5.2, 0.498, 0.45],
               "color": "#5e6468",
               "collide": false,
               "id": "dp-shutter-a"
@@ -24168,8 +24168,8 @@
             },
             {
               "type": "box",
-              "pos": [245, 2.55, 139.5],
-              "size": [2.2, 0.45, 0.6],
+              "pos": [245, 2.552, 139.5],
+              "size": [2.2, 0.448, 0.6],
               "color": "#1e1e1e",
               "collide": false,
               "id": "dp-crane-truck-s"
@@ -25174,7 +25174,7 @@
             {
               "type": "box",
               "pos": [250.2, 0.9, 119.8],
-              "size": [12, 0.25, 2],
+              "size": [12, 0.248, 2],
               "color": "#3e4246",
               "id": "tanker-frame"
             },
@@ -26368,8 +26368,8 @@
             },
             {
               "type": "box",
-              "pos": [138, 4.3, 126.1],
-              "size": [4, 0.5, 0.5],
+              "pos": [138, 4.302, 126.1],
+              "size": [4, 0.498, 0.5],
               "color": "#3e4246",
               "collide": false,
               "id": "ph-shutter"
@@ -30791,11 +30791,11 @@
       "west-end/company-houses/house-2-manager-s": "1ebaaee094e7",
       "west-end/company-houses/house-3-duplex": "69d6dc2562dd",
       "west-end/company-houses/house-4-chimney-core": "fe94f08fbdf4",
-      "west-end/company-houses/house-5-garage": "a988f15d8a03",
+      "west-end/company-houses/house-5-garage": "1a5f43bb20d4",
       "west-end/company-houses/house-6-sunroom": "d518a9b30672",
       "west-end/company-houses": "19d70771ac6e",
       "west-end/gas-station/store": "5a95a986f3fd",
-      "west-end/gas-station": "5b8ed39cde52",
+      "west-end/gas-station": "5f835677222f",
       "west-end/west-end-cover": "2a10372558ba",
       "west-end": "4cb05379d154",
       "middle/log-deck/loader-crane": "0c574a1bce59",
@@ -30803,16 +30803,16 @@
       "middle/log-deck/scaler-shack": "538c626de598",
       "middle/log-deck": "83491bf0d27a",
       "middle/pond-shore": "372d224ebe87",
-      "middle/timber-yard/grading-shed": "ba0f70ed702a",
+      "middle/timber-yard/grading-shed": "df46bd2ef09e",
       "middle/timber-yard": "020d561b19ab",
       "middle/log-jam": "a57fe19dbc56",
-      "middle/log-boom": "d238a4973ff2",
+      "middle/log-boom": "e49428b745c9",
       "middle/mill-dam": "8be62ba20edb",
       "middle/road-bridge/lamp-w": "8f4aa0fd84e5",
       "middle/road-bridge/lamp-e": "f5e6b685bd2c",
       "middle/road-bridge": "fd40a9075b64",
-      "middle/highway-trucks/box-truck": "b9e7d7d4a722",
-      "middle/highway-trucks/log-truck": "6dd1df16fc8d",
+      "middle/highway-trucks/box-truck": "4a361d8a8c27",
+      "middle/highway-trucks/log-truck": "6908acae4f76",
       "middle/highway-trucks": "56e8a4b4b25b",
       "middle/weir-ford/copse-on-the-ford-west-bank": "6c7e36d19b94",
       "middle/weir-ford/copse-on-the-ford-east-bank": "761fb8fed6b4",
@@ -30847,9 +30847,9 @@
       "sawmill-core/saw-hall-upper/lumber-shed": "336fd26f95f9",
       "sawmill-core/saw-hall-upper": "ee0a2185d7a0",
       "sawmill-core/motor-room": "2f286e2462db",
-      "sawmill-core/jack-ladder": "f3ff2ad81309",
+      "sawmill-core/jack-ladder": "503c9d3692ff",
       "sawmill-core/teepee-burner": "9e033a76f77a",
-      "sawmill-core/teepee-burner-details": "f66e538ecc03",
+      "sawmill-core/teepee-burner-details": "f2dd5c06927f",
       "sawmill-core/drying-kilns/kiln-1": "79b6c86b5ad2",
       "sawmill-core/drying-kilns/kiln-2": "e78b687ee08f",
       "sawmill-core/drying-kilns/kiln-3": "fba99da90428",
@@ -30861,10 +30861,10 @@
       "mill-race-tunnel/tunnel-cover": "6d88386666a2",
       "mill-race-tunnel/tunnel-trim": "3c1d26d0e616",
       "mill-race-tunnel": "ffedb0b10453",
-      "east-end/rail-yard/chip-car": "ad17e14cc91a",
+      "east-end/rail-yard/chip-car": "6c28b70958e2",
       "east-end/rail-yard/caboose": "73e2f0b0622c",
-      "east-end/rail-yard/freight-dock": "07c0fe3b85da",
-      "east-end/rail-yard/loading-tower": "f03df5f07e9f",
+      "east-end/rail-yard/freight-dock": "e7265c2a9fd0",
+      "east-end/rail-yard/loading-tower": "5ab1741eb937",
       "east-end/rail-yard": "ff08d724a55b",
       "east-end/engine-shed-leads": "d8ad2ae27b30",
       "east-end/rail-tunnel": "f33f37f3e35e",
@@ -30872,19 +30872,19 @@
       "east-end/engine-shed/oil-house": "40bafaa5b2aa",
       "east-end/engine-shed/fuel-and-sand-stand": "61110b3327be",
       "east-end/engine-shed/shed-yard": "2c8713d3374e",
-      "east-end/engine-shed": "20a544816d74",
-      "east-end/water-tower-and-pump-house/water-tower": "8ea08e2ac455",
+      "east-end/engine-shed": "9dcb35fd7cb9",
+      "east-end/water-tower-and-pump-house/water-tower": "26b5eb2b4eab",
       "east-end/water-tower-and-pump-house/water-tower-details": "7813390980ed",
-      "east-end/water-tower-and-pump-house/pump-house": "f689bf3607d2",
+      "east-end/water-tower-and-pump-house/pump-house": "1d69c10888a0",
       "east-end/water-tower-and-pump-house": "65ee4cd85c97",
-      "east-end/bunkhouse": "cd2de4887288",
+      "east-end/bunkhouse": "4824013514e8",
       "east-end/cookhouse": "5573d4f25f78",
       "east-end/camp-yard": "c6c3fe41c982",
       "east-end/equipment-depot/tire-shop": "66bca7da51d5",
-      "east-end/equipment-depot": "f21c4d1ff752",
+      "east-end/equipment-depot": "bbd0c0e7d3f5",
       "east-end/fuel-tanks": "c64edc88df4c",
       "east-end/equipment-yard": "4a8ef1481d09",
-      "east-end/tanker": "371c5d78f146",
+      "east-end/tanker": "cd291a2a0b00",
       "east-end/roadworks/works-van": "84133a3a074a",
       "east-end/roadworks": "7d167d2149a9",
       "east-end/east-slope-cover/copse-on-the-east-slope-west": "0577eb6dc36a",
@@ -30897,7 +30897,7 @@
       "substation/substation-fence": "81fd1db5a0e9",
       "substation/switch-house": "28109bc7abd5",
       "substation": "92789b40938d",
-      "powerhouse/powerhouse-shell": "1e5d30d3c7a0",
+      "powerhouse/powerhouse-shell": "9de2881399e3",
       "powerhouse/boiler-house": "4787e04c3167",
       "powerhouse/turbine-hall": "6a34acf0f451",
       "powerhouse/powerhouse-yard": "346b8ad97071",

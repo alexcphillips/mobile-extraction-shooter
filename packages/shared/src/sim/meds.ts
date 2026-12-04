@@ -7,7 +7,7 @@ import {
 } from '../content/items';
 import { removeAt } from '../inventory/grid';
 import { TICK_SECONDS } from '../tick';
-import { CARRIED_GRIDS, QUICK_GRIDS, carriedGrid, heldWeapon } from './gear';
+import { CARRIED_GRIDS, QUICK_GRIDS, carriedGrid, heldWeapon, type Gear } from './gear';
 import {
   CHEST,
   HEAD,
@@ -95,7 +95,18 @@ export function zoneToTreat(h: Health, effect: MedEffect): Zone | -1 {
   return -1;
 }
 
-/** A carried item: which grid (0 to 2, see carriedGrid) and its index there. */
+/**
+ * The vault's grid number for meds: after carriedGrid's three. Meds can be used from the
+ * vault by hand, from the inventory (the user's call, 2026-12-04), not by the heal button.
+ */
+export const MED_VAULT_GRID = CARRIED_GRIDS;
+
+/** carriedGrid, plus the vault as MED_VAULT_GRID: the grids a med can be used from. */
+export function medGrid(gear: Gear, i: number) {
+  return i === MED_VAULT_GRID ? gear.vault : carriedGrid(gear, i);
+}
+
+/** A carried item: which grid (0 to 2, see carriedGrid; 3 the vault, see medGrid) and its index there. */
 export interface CarriedRef {
   grid: number;
   index: number;
@@ -187,7 +198,7 @@ export function treatmentsFor(c: Character, items: ItemDb, zone: Zone): MedRef[]
  * whether it started.
  */
 export function startUse(c: Character, items: ItemDb, ref: MedRef): boolean {
-  const it = carriedGrid(c.gear, ref.grid)?.items[ref.index]?.item;
+  const it = medGrid(c.gear, ref.grid)?.items[ref.index]?.item;
   if (!it || it.item !== ref.item || c.health.dead) return false;
   const def = itemDef(items, it.item);
   if (def.type !== 'med') return false;
@@ -229,8 +240,8 @@ export function updateMedUse(
   u.left -= TICK_SECONDS;
   if (u.left > 1e-9) return;
   c.using = null;
-  const still = carriedGrid(c.gear, u.grid)?.items[u.index]?.item.item === u.item;
-  const found = still ? u : firstCarried(c, u.item);
+  const still = medGrid(c.gear, u.grid)?.items[u.index]?.item.item === u.item;
+  const found = still ? u : firstCarried(c, u.item, !u.plate && !u.armor);
   if (!found) return;
   const ref: CarriedRef & { zone?: Zone } = found;
   if (!still && u.zone !== undefined) ref.zone = u.zone;
@@ -269,10 +280,10 @@ export function timeToUse(items: ItemDb, id: string): number {
   return def.type === 'med' || def.type === 'repair' ? def.useTime : 0;
 }
 
-/** Where the first carried item with this id is, or null. */
-function firstCarried(c: Character, id: string): CarriedRef | null {
-  for (let g = 0; g < CARRIED_GRIDS; g++) {
-    const index = carriedGrid(c.gear, g)?.items.findIndex((gi) => gi.item.item === id) ?? -1;
+/** Where the first carried item with this id is (with vault, the vault last), or null. */
+function firstCarried(c: Character, id: string, vault: boolean): CarriedRef | null {
+  for (let g = 0; g < (vault ? MED_VAULT_GRID + 1 : CARRIED_GRIDS); g++) {
+    const index = medGrid(c.gear, g)?.items.findIndex((gi) => gi.item.item === id) ?? -1;
     if (index >= 0) return { grid: g, index };
   }
   return null;
@@ -289,7 +300,7 @@ function firstCarried(c: Character, id: string): CarriedRef | null {
  * infinite consumables cheat). Returns whether it did anything.
  */
 export function useMed(c: Character, items: ItemDb, ref: CarriedRef & { zone?: Zone }): boolean {
-  const grid = carriedGrid(c.gear, ref.grid);
+  const grid = medGrid(c.gear, ref.grid);
   const it = grid?.items[ref.index]?.item;
   if (!grid || !it) return false;
   const def = itemDef(items, it.item);

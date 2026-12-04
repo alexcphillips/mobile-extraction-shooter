@@ -299,6 +299,7 @@ function walk(
   pos.z = Math.max(t.minZ + M.radius, Math.min(t.maxZ - M.radius, pos.z));
   keepOutOfEarth(c, world);
   keepOutOfDeepWater(c, world);
+  keepHeadroom(c, world);
   // Velocity becomes what actually happened, so walls stop momentum.
   c.vx = (pos.x - c.x) / DT;
   c.vz = (pos.z - c.z) / DT;
@@ -393,6 +394,33 @@ function keepOutOfEarth(c: Character, world: CollisionWorld): void {
   if (!inEarth(world, pos.x, pos.z, c.y) || inEarth(world, c.x, c.z, c.y)) return;
   if (!inEarth(world, pos.x, c.z, c.y)) pos.z = c.z;
   else if (!inEarth(world, c.x, pos.z, c.y)) pos.x = c.x;
+  else {
+    pos.x = c.x;
+    pos.z = c.z;
+  }
+}
+
+/**
+ * Whether the capsule fits standing at (x, z): what it would step or land onto there (up
+ * to stepUp above its feet) leaves room for its height, by pushOut's rules. Not rising,
+ * pushOut has already made room.
+ */
+function fitsAt(c: Character, world: CollisionWorld, x: number, z: number): boolean {
+  const M = MOVEMENT;
+  const y = world.groundAt(x, z, M.radius, c.y + M.stepUp);
+  return y <= c.y || !world.overlaps(x, z, M.radius, y + M.stepUp, y + c.height);
+}
+
+/**
+ * Stepping up (onto a chair's back, a shelf) may not put your head into a ceiling: that got
+ * you stuck, and getting out threw you through walls. Blocked, it keeps whichever axis it
+ * can, like the deep water; crouched, the shorter capsule may fit. Already without room
+ * where you are, it doesn't hold you there. Moves pos only.
+ */
+function keepHeadroom(c: Character, world: CollisionWorld): void {
+  if (fitsAt(c, world, pos.x, pos.z) || !fitsAt(c, world, c.x, c.z)) return;
+  if (fitsAt(c, world, pos.x, c.z)) pos.z = c.z;
+  else if (fitsAt(c, world, c.x, pos.z)) pos.x = c.x;
   else {
     pos.x = c.x;
     pos.z = c.z;
@@ -739,7 +767,8 @@ function shove(c: Character, dx: number, dz: number, world: CollisionWorld): voi
   world.pushOut(pos, MOVEMENT.radius, c.y + MOVEMENT.stepUp, c.y + c.height);
   keepOutOfEarth(c, world);
   keepOutOfDeepWater(c, world);
+  keepHeadroom(c, world);
   const t = world.terrain;
-  c.x = Math.max(t.minX + MOVEMENT.radius, Math.min(t.maxX - MOVEMENT.radius, pos.x));
+  c.x =Math.max(t.minX + MOVEMENT.radius, Math.min(t.maxX - MOVEMENT.radius, pos.x));
   c.z = Math.max(t.minZ + MOVEMENT.radius, Math.min(t.maxZ - MOVEMENT.radius, pos.z));
 }

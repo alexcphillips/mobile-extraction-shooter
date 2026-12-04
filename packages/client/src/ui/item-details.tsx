@@ -430,9 +430,9 @@ function carrierRows(items: ItemDb, item: Item, carrier: CarrierDef): Row[] {
   return out;
 }
 
-/** A hearing share as a signed percentage: "+20%", "−15%" (GZ-2). */
+/** A hearing share as a signed percentage: "+20% hearing range", "−15% hearing range" (GZ-2). */
 const hearingText = (h: number): string =>
-  `${h > 0 ? '+' : '−'}${Math.round(Math.abs(h) * 100)}% range and loudness`;
+  `${h > 0 ? '+' : '−'}${Math.round(Math.abs(h) * 100)}% hearing range`;
 
 function Level({ level }: { level: number }): ReactNode {
   return (

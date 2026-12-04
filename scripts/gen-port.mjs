@@ -13,6 +13,7 @@
 // turned into meters by `img`, 0.45 m to the pixel, from the land's corner at px (430, 10).
 // The play area is x 0..788 (west to east), z 0..512 (north to south). Land is y 0; the
 // sea's bed −6 under water at −1.5.
+import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeGenerated, writeOnce } from './mapkit/generated.mjs';
@@ -21,6 +22,7 @@ import { roomWalls } from './mapkit/rooms.mjs';
 import { terrainGrid } from './mapkit/terrain.mjs';
 import { docksWarehouse, longShed, terminal } from './port-docks.mjs';
 import { customsOffice } from './port-customs.mjs';
+import { buildingSite } from './port-site.mjs';
 import { harborOffices } from './port-harbor.mjs';
 import { containerBlock, fuelDepot } from './port-yard.mjs';
 import { barracksBlock, dormsYard } from './port-barracks.mjs';
@@ -35,13 +37,11 @@ import {
   storageShedTwo,
 } from './port-works.mjs';
 import { shipyardWorkshop, steelShed } from './port-shipyard.mjs';
-import { DOCK, INLET, dryDock, radarTower, towerCrane } from './port-dock.mjs';
+import { DOCK, INLET, dryDock, towerCrane } from './port-dock.mjs';
 import { pavingRects } from './port-paving.mjs';
 import { canteen, lockupCourt, tallyShed, weighbridge } from './port-truckyard.mjs';
 import { chandlery, netStore } from './port-eastquay.mjs';
 import { scrapYard, tireShop, weldingShop } from './port-backlane.mjs';
-import { radarApproach, radarCompound } from './port-radar.mjs';
-import { cottage, garage, ringHouse, toolShed, villageStore } from './port-hamlet.mjs';
 import { PLOT_AT, harborPlot, ringVerge } from './port-plot.mjs';
 import { storageYard } from './port-storage-yard.mjs';
 import { inRailYard, railYard } from './port-rail.mjs';
@@ -54,6 +54,10 @@ const MAP_FILE = resolve(ROOT, 'content/maps/port.json');
 const RAID_FILE = resolve(ROOT, 'content/raids/port.json');
 const argv = process.argv.slice(2);
 const lib = await importTs();
+/** The power substation's nodes in its own frame (see the Substation place). */
+const SUBSTATION = JSON.parse(
+  readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'port-substation.json'), 'utf8'),
+);
 
 /**
  * The image's pixel in map meters (the user's call: down from 0.45, for Silver Creek's
@@ -209,8 +213,6 @@ function inLand(x, z) {
 /** The rock outcrop above the west extraction; the hills rise off the map's west and north. */
 const CLIFF = { x: img(515, 0)[0], z: img(0, 515)[1], rx: r2(20 * K), rz: r2(36 * K), top: 9 };
 
-/** The radar tower's knoll in the north-west woods (the image shows flat woods there). */
-const KNOLL = { x: img(640, 0)[0], z: img(0, 250)[1], r: 28, flat: 12.5, top: 3 };
 /**
  * Rocky rises (the user's call: the open ground north of the Trawler needed breaking up): a
  * spine running inland from the west shore toward the West extraction, north of the rail
@@ -253,11 +255,6 @@ function baseHeight(x, z) {
   if (inDockZ(z) && x >= DK.x0 && x < DK.x1) return DK.floor;
   if (inDockZ(z) && x >= IN.x0 && x <= IN.x1) return BED;
   if (!inLand(x, z)) return BED;
-  const d = Math.hypot(x - KNOLL.x, z - KNOLL.z);
-  if (d < KNOLL.r) {
-    const t = Math.min(1, (KNOLL.r - d) / (KNOLL.r - KNOLL.flat));
-    return KNOLL.top * t * t * (3 - 2 * t);
-  }
   let h = 0;
   if (x < 0) h = Math.max(h, Math.min(8, -x * 0.4));
   if (z < 0) h = Math.max(h, Math.min(6, -z * 0.3));
@@ -310,21 +307,24 @@ const JETTY_AT = (() => {
  * stepping off (movement.ts keepOutOfDeepWater). Cells merge into rectangles, which never
  * overlap. Concrete along the port, rock along the rocky shores.
  */
+/**
+ * The cells where land drops to the sea bed, [j][i]. Their faces fill them, so they're holes
+ * in the terrain too: a cell with three corners on land has one triangle flat at the land's
+ * height, level with the face's top, and the two tear through each other (the user's report).
+ */
+const SHORE_FALL = Array.from({ length: ROWS }, (_, j) =>
+  Array.from({ length: COLS }, (_, i) => {
+    const h = [
+      ground.heights[j][i],
+      ground.heights[j][i + 1],
+      ground.heights[j + 1][i],
+      ground.heights[j + 1][i + 1],
+    ];
+    return Math.max(...h) > -0.01 && Math.min(...h) < BED + 0.01;
+  }),
+);
 function shoreFaces() {
-  const fall = [];
-  for (let j = 0; j < ROWS; j++) {
-    const row = [];
-    for (let i = 0; i < COLS; i++) {
-      const h = [
-        ground.heights[j][i],
-        ground.heights[j][i + 1],
-        ground.heights[j + 1][i],
-        ground.heights[j + 1][i + 1],
-      ];
-      row.push(Math.max(...h) > -0.01 && Math.min(...h) < BED + 0.01);
-    }
-    fall.push(row);
-  }
+  const fall = SHORE_FALL;
   const out = [];
   const open = new Map();
   const close = (key) => {
@@ -748,16 +748,6 @@ const PLACES = [
     ],
     label: [1060, 20],
   },
-  // The radar tower (the user's call): on a knoll in the north-west woods, a landmark over
-  // the west, away from the other places.
-  {
-    name: 'Radar Tower',
-    nodes: [
-      group('Radar tower', radarTower({ C }), { pos: [r2(KNOLL.x), KNOLL.top, r2(KNOLL.z)] }),
-    ],
-    label: [640, 272], // before its door, on the knoll's top
-    labelY: 3,
-  },
   // The coast guard station (a secondary POI, the user's call): on the point at the coast
   // loop's bend, its boat shed toward the sea; well clear of the other places.
   {
@@ -853,47 +843,28 @@ const PLACES = [
     ],
     label: [950, 790],
   },
-  // The west hamlet (the user's call: the image's small buildings at the ring road's west bend,
-  // by the West extraction): the orange-roofed house with its shed, the garage by the bend,
-  // the shed above the ring house. Placed off the road; fronts to it.
+  // The building site (the user's pick, scripts/port-site.mjs): a new dorm block half built
+  // inside the ring road's west bend, between the Substation and the Dorms; the frame
+  // east–west, its walled sides to the Substation (north) and the West extraction (west).
   {
-    name: 'Hamlet',
+    name: 'Building Site',
     nodes: [
-      turned(
-        'Hamlet house',
-        cottage({ C, id: 'hamlet-house' }),
-        old(81.5, 154.9),
-        [1, 0],
-      ),
-      turned(
-        'Hamlet shed',
-        toolShed({ C, id: 'hamlet-shed' }),
-        old(62.4, 155.6),
-        [1, 0],
-      ),
-      turned(
-        'Hamlet garage',
-        garage({ C, id: 'hamlet-garage' }),
-        old(104.1, 150.5), // north of the knoll's slope
-        [0, 1], // its front (+x) to the road
-      ),
-      // facing the road north of it, set and turned by the user in the editor (2026-12-04)
-      group('Hamlet store', villageStore({ C, id: 'hamlet-store' }), {
-        pos: [78, 0, 143.5],
-        yaw: -165,
+      group('Site', buildingSite({ C }), { pos: [88, 0, 162] }),
+      group('Site crane', towerCrane({ C, id: 'site-crane', H: 32, JIB: 38, TAIL: 11 }), {
+        pos: [110, 0, 148],
+        yaw: 180,
       }),
     ],
-    label: [611, 330],
+    label: [681, 439],
   },
-  // The radar compound (the user's call; scripts/port-radar.mjs): on the flat at the knoll's
-  // north foot, open toward the tower.
+  // The power substation (the user's call): in the north-west woods where the radar tower
+  // and its compound stood, brought whole from the user's own build on a shelved map
+  // (scripts/port-substation.json, its own frame, the main gate on −z). Turned so the main
+  // gate faces east toward the ring road; the pedestrian gate faces north, the breach south.
   {
-    name: 'Radar Compound',
-    nodes: [
-      group('Compound', radarCompound({ C }), { pos: [r2(KNOLL.x - 1.5), 0, r2(KNOLL.z - 47)] }),
-      group('Approach', radarApproach()),
-    ],
-    label: [640, 100],
+    name: 'Substation',
+    nodes: [group('Substation', SUBSTATION, { pos: [60, 0, 68], yaw: -90 })],
+    label: [601, 204],
   },
   {
     name: 'Cash Van',
@@ -929,12 +900,6 @@ const PLACES = [
 // Houses and huts the image has between the places.
 const HOUSES = [
   // each house's front (its +z side) to the road
-  fitted(
-    'House ring',
-    [643.5, 467],
-    90,
-    ringHouse({ C, id: 'house-ring' }),
-  ),
   fitted(
     'House north 1',
     [1000, 116.5], // north of the image's, clear of the Customs Office (kept at its size)
@@ -1402,6 +1367,16 @@ const ROADS = [
   ]),
   // The link from the upper avenue down to the warehouse's west road (the user's fix).
   road('shed-link', 6, ['shedLink', 'loopLink']),
+  // The substation's service road: from its main gate east onto the ring road.
+  road(
+    'substation-road',
+    8,
+    [
+      [692, 147],
+      [778, 148],
+    ],
+    'Substation road',
+  ),
   // The yard's inner road: down from dock street and east to the docks road, an L (the user's
   // markers).
   road('yard-road-east', 8, ['yardEast', [1361, 262], 'yardDocks']),
@@ -1811,16 +1786,17 @@ const map = {
   id: 'port',
   name: 'Port',
   environment: { sky: '#9fb0b8', fogNear: 60, fogFar: 160 },
-  terrain: ground.node(
-    C.grass,
+  terrain: ground.node(C.grass, [
     // the dry dock's basin: no ground there, its floor and walls are boxes
-    Array.from({ length: (DK.x1 - DK.x0) / CELL }, (_, a) =>
+    ...Array.from({ length: (DK.x1 - DK.x0) / CELL }, (_, a) =>
       Array.from({ length: (DK.z1 - DK.z0) / CELL }, (_, b) => [
         (DK.x0 - ORIGIN[0]) / CELL + a,
         (DK.z0 - ORIGIN[1]) / CELL + b,
       ]),
     ).flat(),
-  ),
+    // the shore's cells: their faces are the ground there
+    ...SHORE_FALL.flatMap((row, j) => row.flatMap((f, i) => (f ? [[i, j]] : []))),
+  ]),
   hearingScale: 0.6,
   roads: ROADS,
   nodes: [

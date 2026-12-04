@@ -10,5 +10,15 @@
     "jam-tangle-5": "the log jam's tangle: solid, it'd let you climb out of the water onto the crossing",
     "sb-forge-flue": "a flue over the forge, 2.3 m up: above head height",
     "water-column-spout": "the spout on the water column's arm, 2.3 m up: above head height"
+  },
+  "port": {
+    "sub-lowloader-wheel-1": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-2": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-3": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-4": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-5": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-6": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-7": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck",
+    "sub-lowloader-wheel-8": "the substation low-loader's wheels: drawn like every vehicle's, under its solid deck"
   }
 }

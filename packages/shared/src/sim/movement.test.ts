@@ -176,6 +176,27 @@ describe('steps, ledges and falling', () => {
     expect(high.c.y).toBe(0);
   });
 
+  it("won't step up into a ceiling standing, but will crouched", () => {
+    // Off a chair's seat onto its back rail, under a ceiling at 2.5 m.
+    const room = (): CollisionWorld =>
+      makeWorld({
+        boxes: [
+          aabb(-5, 2.5, -5, 5, 2.7, 5),
+          aabb(-1, 0, -1, 1, 0.5, 1),
+          aabb(-1, 0, -2, 1, 0.86, -1),
+        ],
+      });
+    const standing = setup(room(), 0, 0, 0, 1);
+    standing.run(TICK_RATE, FORWARD);
+    expect(standing.c.y).toBe(0.5);
+    expect(standing.c.z).toBeGreaterThan(-1 - R);
+    expect(Math.abs(standing.c.x)).toBeLessThan(1e-9);
+    const crouched = setup(room(), 0, 0, 0, 1);
+    crouched.run(TICK_RATE, input({ moveY: 1, crouch: true }));
+    expect(crouched.c.y).toBe(0.86);
+    expect(crouched.c.height).toBe(MOVEMENT.crouchHeight);
+  });
+
   it('walks off a ledge, falls and lands', () => {
     const world = makeWorld({ boxes: [aabb(-5, 0, -5, 5, 3, 5)] });
     const { c, run } = setup(world);

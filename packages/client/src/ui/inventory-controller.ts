@@ -42,6 +42,7 @@ import {
   type Owner,
   type PartRef,
   type MedRef,
+  MED_VAULT_GRID,
   type Target,
   fitsOn,
   slotFor,
@@ -481,7 +482,7 @@ export class InventoryController implements DragHost {
 
   /**
    * Where a repair kit can be used from (session 13b): in a raid one you carry (not the
-   * vault, as for meds); in the stash one anywhere.
+   * vault, unlike meds); in the stash one anywhere.
    */
   private kitPlaces(): GridRef[] {
     const places: GridRef[] = CARRIED.map((grid) => ({ owner: SELF, grid }));
@@ -527,8 +528,8 @@ export class InventoryController implements DragHost {
   }
 
   /**
-   * Starts using a med you carry (in a raid), if it would do something now: the same as
-   * picking it from the heal button.
+   * Starts using a med you carry or have in the vault (in a raid), if it would do something
+   * now: the same as picking it from the heal button.
    */
   useMed(ref: ItemRef): void {
     const med = this.medRef(ref);
@@ -536,10 +537,10 @@ export class InventoryController implements DragHost {
     this.redraw();
   }
 
-  /** A carried med as the heal button would use it, if it would do something now. */
+  /** A carried or vault med as the heal button would use it, if it would do something now. */
   medRef(ref: ItemRef): MedRef | null {
-    if (!this.ctx.use || ref.owner.kind !== 'self' || !('grid' in ref)) return null;
-    const grid = CARRIED.indexOf(ref.grid);
+    if (!this.ctx.use || ref.owner.kind !== 'self' || !('grid' in ref) || ref.inside) return null;
+    const grid = ref.grid === 'vault' ? MED_VAULT_GRID : CARRIED.indexOf(ref.grid);
     const def = this.find(ref)?.def;
     if (grid < 0 || def?.type !== 'med') return null;
     if (!medHelps(this.ctx.player.health, def)) return null;

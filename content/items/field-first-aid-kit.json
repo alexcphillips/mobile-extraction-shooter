@@ -24,7 +24,7 @@
         "group": "box",
         "pos": [0, 0.13, 0.004],
         "pitch": -90,
-        "color": "#2f6a3c",
+        "color": "#a8261f",
         "segments": 2
       },
       {
@@ -46,7 +46,7 @@
         "group": "box",
         "pos": [0, 0.13, -0.043],
         "pitch": -90,
-        "color": "#3d7f4b",
+        "color": "#c4322a",
         "segments": 2
       },
       {
@@ -79,7 +79,7 @@
         "name": "stencil 2",
         "group": "marks",
         "pos": [0, 0.04, -0.049],
-        "color": "#a9c4ad"
+        "color": "#e9b8b2"
       },
       {
         "type": "box",

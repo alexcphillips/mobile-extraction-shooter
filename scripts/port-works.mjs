@@ -7,7 +7,8 @@
 //   office and lockers down its west side.
 // - The maintenance workshop: three bays through from one to the next, each with a big door
 //   north to the yard; a lean-to of stores, office, break room and lockers along the south.
-// - The oil store (the red roof): one room of drums and shelves.
+// - The oil store (the red roof): a gabled store and storeman's office, a canopied drum bay
+//   south, the waste-oil tank in its bund.
 // - Storage shed 1: an enclosed store (the image's dark roof) beside an open-sided bay on
 //   columns (its light roof). Storage shed 2: an enclosed hall of rack rows with an office.
 //   The huts: three small lock-up huts in a row.
@@ -15,7 +16,8 @@
 //   a guardhouse, palisade wings either side.
 //
 // No loot yet: loot comes last, from the user.
-import { box, drawn, prefab } from './mapkit/nodes.mjs';
+import { buildingKit } from './mapkit/building.mjs';
+import { along, box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
 
 const ided = (id, node) => ({ id, ...node });
@@ -172,29 +174,181 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
   return n;
 }
 
-/** The oil store (the red roof): one room. */
-export function oilStore({ C, L, D, h = 3.2 }) {
+/**
+ * The oil store (the red roof), L × D, north (−z) to the garage, south (+z) to the open strip
+ * before the rail yard. A gabled store with the storeman's office in its east end (an issue
+ * hatch to the garage's alley, a hatch window into the store), the store (the lube tank bank,
+ * a drum rack, spill pallets, a locked flammables cage), a goods door south onto a canopied
+ * drum bay, and the waste-oil tank in its bund beside the office.
+ */
+export function oilStore({ C, L, D, h = 3.6 }) {
   const n = [];
   const [hx, hz] = [L / 2, D / 2];
+  const PX = 4.6; // the office partition
+  const GX = -3.5; // the goods door's middle
+  const counter = '#5a5d60';
   n.push(
     ...roomWalls({
-      rooms: [{ r: [-hx, -hz, hx, hz], yb: 0, yt: h }],
+      floor: '#8a8780',
+      rooms: [
+        { r: [-hx, -hz, PX, hz], yb: 0, yt: h }, // the store
+        { r: [PX, -hz, hx, hz], yb: 0, yt: h }, // the office
+      ],
       openings: [
-        { axis: 'x', c: -hz, at: 3, w: 2.4, y: 0, h: 2.4, door: doorOf(C, 'Oil store') },
+        { axis: 'x', c: -hz, at: 1.5, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Oil store') },
+        { axis: 'x', c: -hz, at: 7, w: 1.6, y: 1, h: 1 }, // the issue hatch
+        { axis: 'x', c: hz, at: GX, w: 3.2, y: 0, h: 3 }, // the goods door, shutter up
         { axis: 'z', c: -hx, at: 0, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Oil store west') },
+        { axis: 'z', c: PX, at: -3.2, w: 1, y: 0, h: 2.1, door: doorOf(C, 'Oil store office') },
+        { axis: 'z', c: PX, at: 1.6, w: 1.8, y: 1, h: 1 }, // the hatch into the store
+        { axis: 'z', c: hx, at: 0, w: 1.4, y: 1, h: 1.1, glass: C['ship-glass'] },
       ],
       inside: C['ship-inside'],
       outside: C.maintenance,
     }),
   );
+  const { roof } = buildingKit({ C: {} });
   n.push(
-    ided('os-roof', box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.3, h, h + 0.25, C['red-roof'])),
+    ...roof('os-roof', -hx, hx, -hz, hz, h, 18, { roof: C['red-roof'], gable: C.maintenance })
+      .nodes,
   );
-  n.push(prefab('steel-barrel', -5, 2.5, { id: 'os-drums-1-1' }));
-  n.push(prefab('steel-barrel', -5 + 0.7, 2.5 + 0.2, { id: 'os-drums-1-2' }));
-  n.push(prefab('steel-barrel', -2, 2.5, { id: 'os-drums-2-1' }));
-  n.push(prefab('steel-barrel', -2 + 0.7, 2.5 + 0.2, { id: 'os-drums-2-2' }));
-  n.push(prefab('metal-shelving', 6, hz - 0.5, { id: 'os-shelf', yaw: 180 }));
+  // the goods door's shutter, rolled up inside over the door
+  n.push(ided('os-shutter', drawn(GX - 1.7, hz - 0.45, GX + 1.7, hz - 0.1, 3.05, 3.4, C.fence)));
+  // flammable diamonds by the doors: red plates turned 45°, a white middle
+  const diamond = (id, x, z, out) => {
+    n.push({
+      type: 'box',
+      id: `${id}-plate`,
+      pos: [x, 1.5, z],
+      size: [0.42, 0.42, 0.02],
+      roll: 45,
+      color: '#b8322a',
+      collide: false,
+    });
+    n.push({
+      type: 'box',
+      id: `${id}-mid`,
+      pos: [x, 1.57, z + out * 0.015],
+      size: [0.28, 0.28, 0.02],
+      roll: 45,
+      color: '#e6e1d6',
+      collide: false,
+    });
+  };
+  diamond('os-sign-n', 0.3, -hz - 0.12, -1);
+  diamond('os-sign-s', GX + 2.4, hz + 0.12, 1);
+
+  // The store. The lube tank bank on the north wall, the shelves beside it.
+  n.push(prefab('lube-tank-bank', -3.4, -hz + 0.57, { id: 'os-lube-bank' }));
+  n.push(prefab('metal-shelving', -7.6, -hz + 0.3, { id: 'os-shelf-1' }));
+  n.push(prefab('metal-shelving', -6.3, -hz + 0.3, { id: 'os-shelf-2' }));
+  // the flammables cage in the south-west corner, locked: seen through, not walked into
+  n.push(prefab('steel-bar-fence', -7.5, 1.9, { id: 'os-cage-n' }));
+  n.push(prefab('steel-bar-fence', -5.8, 3.45, { id: 'os-cage-e', yaw: 90 }));
+  n.push(prefab('hazard-barrel-red', -8.5, 4.4, { id: 'os-cage-drum-1' }));
+  n.push(prefab('hazard-barrel-red', -7.8, 4.55, { id: 'os-cage-drum-2' }));
+  n.push(prefab('metal-shelving', -8.8, 3.1, { id: 'os-cage-shelf', yaw: 90 }));
+  // a drum rack beside the goods door, a spill pallet by the office, the middle's stock
+  n.push(prefab('drum-rack', 0.6, hz - 0.5, { id: 'os-rack-in', yaw: 180 }));
+  n.push(prefab('spill-pallet-drums', 3.3, hz - 0.9, { id: 'os-spill-1' }));
+  n.push(prefab('spill-pallet-drums', 0.2, -0.6, { id: 'os-spill-2' }));
+  n.push(prefab('ibc-tote', 1.9, -0.9, { id: 'os-tote-1', yaw: 90 }));
+  n.push(prefab('ibc-tote', -7.4, -1.9, { id: 'os-tote-2' }));
+
+  // The office: the issue counter under the hatch, the counter under the hatch into the
+  // store, the storeman's desk, files and shelf.
+  n.push(ided('os-counter-n', box(6.1, -hz + 0.1, 7.9, -hz + 0.65, 0, 0.98, counter)));
+  n.push(ided('os-counter-w', box(PX + 0.1, 0.6, PX + 0.65, 2.6, 0, 0.98, counter)));
+  n.push(prefab('metal-desk', hx - 0.55, 3, { id: 'os-desk', yaw: -90 }));
+  n.push(prefab('office-chair', hx - 1.35, 3, { id: 'os-chair', yaw: 90 }));
+  n.push(prefab('filing-cabinet', hx - 0.5, hz - 0.45, { id: 'os-files-1', yaw: 180 }));
+  n.push(prefab('filing-cabinet', hx - 1.05, hz - 0.45, { id: 'os-files-2', yaw: 180 }));
+  n.push(prefab('metal-shelving', hx - 0.35, -2.6, { id: 'os-office-shelf', yaw: -90 }));
+
+  // The drum bay: a canopy on columns over the goods door and the store's west half, its
+  // lane to the door kept clear; racks and totes either side.
+  const [CX0, CX1, CZ] = [-hx - 0.2, 1.3, hz + 5.1];
+  n.push({
+    ...along(
+      [(CX0 + CX1) / 2, 3.25, hz + 0.14],
+      [(CX0 + CX1) / 2, 2.86, CZ],
+      r2(CX1 - CX0),
+      0.12,
+      C.fence,
+    ),
+    id: 'os-canopy',
+    collide: true,
+  });
+  n.push(ided('os-canopy-beam', box(CX0 + 0.1, CZ - 0.3, CX1 - 0.1, CZ - 0.1, 2.6, 2.8, C.fence)));
+  for (const [k, x] of [
+    [1, CX0 + 0.25],
+    [2, GX - 2.1],
+    [3, CX1 - 0.25],
+  ])
+    n.push(ided(`os-canopy-col-${k}`, box(x - 0.1, CZ - 0.3, x + 0.1, CZ - 0.1, 0, 2.6, C.fence)));
+  n.push(prefab('drum-rack', -7.6, hz + 0.62, { id: 'os-rack-out' }));
+  n.push(prefab('ibc-tote', -8.4, hz + 3.4, { id: 'os-tote-3', yaw: 4 }));
+  n.push(prefab('ibc-tote', -7, hz + 3.7, { id: 'os-tote-4', yaw: -6 }));
+  n.push(prefab('spill-pallet-drums', -0.6, hz + 0.95, { id: 'os-spill-3' }));
+  n.push(prefab('ibc-tote', 0.1, hz + 3.3, { id: 'os-tote-5', yaw: 87 }));
+
+  // The waste-oil tank on its saddles in a low bund, against the office's south wall.
+  const [BX0, BX1, BZ0, BZ1] = [3.4, 7.8, hz + 0.15, hz + 2.45];
+  const bund = '#8c8a84';
+  n.push(ided('os-bund-n', box(BX0, BZ0, BX1, BZ0 + 0.15, 0, 0.45, bund)));
+  n.push(ided('os-bund-s', box(BX0, BZ1 - 0.15, BX1, BZ1, 0, 0.45, bund)));
+  n.push(ided('os-bund-w', box(BX0, BZ0 + 0.15, BX0 + 0.15, BZ1 - 0.15, 0, 0.45, bund)));
+  n.push(ided('os-bund-e', box(BX1 - 0.15, BZ0 + 0.15, BX1, BZ1 - 0.15, 0, 0.45, bund)));
+  const [TX, TZ, TR, TL, TY] = [(BX0 + BX1) / 2, (BZ0 + BZ1) / 2, 0.75, 3, 1.3];
+  for (const [k, dx] of [
+    [1, -0.9],
+    [2, 0.9],
+  ])
+    n.push(
+      ided(
+        `os-tank-saddle-${k}`,
+        box(TX + dx - 0.15, TZ - 0.5, TX + dx + 0.15, TZ + 0.5, 0, 0.62, C.fence),
+      ),
+    );
+  // a cylinder lying along x: yaw 90, pitch 90 turns it about its middle
+  n.push({
+    type: 'cylinder',
+    id: 'os-tank',
+    pos: [r2(TX), r2(TY - TL / 2), r2(TZ)],
+    yaw: 90,
+    pitch: 90,
+    radius: TR,
+    height: TL,
+    sides: 12,
+    color: '#3f5a3a',
+  });
+  n.push({
+    type: 'cylinder',
+    id: 'os-tank-band',
+    pos: [r2(TX), r2(TY - 0.2), r2(TZ)],
+    yaw: 90,
+    pitch: 90,
+    radius: TR + 0.01,
+    height: 0.4,
+    sides: 12,
+    color: '#c9a227',
+    collide: false,
+  });
+  n.push({
+    type: 'cylinder',
+    id: 'os-tank-fill',
+    pos: [r2(TX + 0.8), r2(TY + TR - 0.05), r2(TZ)],
+    radius: 0.08,
+    height: 0.3,
+    sides: 6,
+    color: C.fence,
+    collide: false,
+  });
+
+  // Out in the strip toward the rail yard: the forklift that works the bay, the skip of
+  // empty drums.
+  n.push(prefab('forklift', GX + 0.3, hz + 7.1, { id: 'os-forklift', yaw: 200 }));
+  n.push(prefab('skip-bin', 5.2, hz + 4.8, { id: 'os-skip', yaw: -8 }));
   return n;
 }
 

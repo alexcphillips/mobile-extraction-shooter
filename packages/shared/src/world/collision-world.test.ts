@@ -243,10 +243,17 @@ describe('CollisionWorld standing queries', () => {
 
   it('pushes a center that is inside out through the nearest side', () => {
     const w = world({ boxes: [{ x: 0, y: 0, z: 0, hx: 2, hy: 1, hz: 1, yaw: 0 }] });
-    const pos = { x: 1.5, z: 0.5 };
+    const pos = { x: 1.5, z: 0.8 };
     w.pushOut(pos, 0.3, -1, 1);
     expect(pos.x).toBeCloseTo(1.5);
     expect(pos.z).toBeCloseTo(1.3);
+  });
+
+  it("doesn't throw a center deeper inside than the radius out through a far side", () => {
+    const w = world({ boxes: [{ x: 0, y: 0, z: 0, hx: 6, hy: 1, hz: 6, yaw: 0 }] });
+    const pos = { x: 0.5, z: 0.5 };
+    expect(w.pushOut(pos, 0.3, -1, 1)).toBe(false);
+    expect(pos).toEqual({ x: 0.5, z: 0.5 });
   });
 
   it('ignores solids below low or above high', () => {
