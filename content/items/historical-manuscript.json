@@ -8,8 +8,295 @@
   "weight": 0.5,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.0104, 0],
+        "size": [0.18, 0.0008, 0.24],
+        "color": "#e6d2a4",
+        "name": "parchment",
+        "group": "paper",
+        "yaw": 4
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00907, 0.012, -0.12968],
+        "radius": 0.012,
+        "height": 0.184,
+        "color": "#d2ba86",
+        "name": "roll",
+        "group": "rolls",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 4
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.11082, 0.012, -0.12257],
+        "radius": 0.006,
+        "height": 0.012,
+        "color": "#6a4422",
+        "name": "rod end",
+        "group": "rolls",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 4
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.09268, 0.012, -0.1368],
+        "radius": 0.006,
+        "height": 0.012,
+        "color": "#6a4422",
+        "name": "rod end",
+        "group": "rolls",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 4
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00907, 0.012, 0.12968],
+        "radius": 0.012,
+        "height": 0.184,
+        "color": "#d2ba86",
+        "name": "roll",
+        "group": "rolls",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 4
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.09268, 0.012, 0.1368],
+        "radius": 0.006,
+        "height": 0.012,
+        "color": "#6a4422",
+        "name": "rod end",
+        "group": "rolls",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 4
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.11082, 0.012, 0.12257],
+        "radius": 0.006,
+        "height": 0.012,
+        "color": "#6a4422",
+        "name": "rod end",
+        "group": "rolls",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [-0.06543, 0.0112, -0.07562],
+        "size": [0.03, 0.03],
+        "color": "#c8332e",
+        "name": "capital",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [-0.06543, 0.0114, -0.07562],
+        "points": [
+          [-0.008, 0.01],
+          [0, -0.011],
+          [0.008, 0.01]
+        ],
+        "color": "#d4ab4a",
+        "name": "capital gold",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [0.00869, 0.0112, -0.09083],
+        "size": [0.11, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [0.00938, 0.0112, -0.08085],
+        "size": [0.11, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [0.00509, 0.0112, -0.07053],
+        "size": [0.1, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00882, 0.0112, -0.05452],
+        "size": [0.15, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01304, 0.0112, -0.0432],
+        "size": [0.14, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00729, 0.0112, -0.03257],
+        "size": [0.15, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0165, 0.0112, -0.0209],
+        "size": [0.13, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00576, 0.0112, -0.01062],
+        "size": [0.15, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01995, 0.0112, 0.0014],
+        "size": [0.12, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00422, 0.0112, 0.01132],
+        "size": [0.15, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02839, 0.0112, 0.02404],
+        "size": [0.1, 0.0022],
+        "color": "#5a3a1e",
+        "name": "text line",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [0.07841, 0.0112, -0.02553],
+        "size": [0.003, 0.16],
+        "color": "#3a7a3a",
+        "name": "margin vine",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [0.07422, 0.0114, -0.08539],
+        "points": [
+          [-0.006, 0],
+          [0, -0.004],
+          [0.006, 0],
+          [0, 0.004]
+        ],
+        "color": "#3a7a3a",
+        "name": "vine leaf",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [0.07701, 0.0114, -0.04548],
+        "points": [
+          [-0.006, 0],
+          [0, -0.004],
+          [0.006, 0],
+          [0, 0.004]
+        ],
+        "color": "#d4ab4a",
+        "name": "vine leaf",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [0.07981, 0.0114, -0.00558],
+        "points": [
+          [-0.006, 0],
+          [0, -0.004],
+          [0.006, 0],
+          [0, 0.004]
+        ],
+        "color": "#3a7a3a",
+        "name": "vine leaf",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [0.0826, 0.0114, 0.03432],
+        "points": [
+          [-0.006, 0],
+          [0, -0.004],
+          [0.006, 0],
+          [0, 0.004]
+        ],
+        "color": "#d4ab4a",
+        "name": "vine leaf",
+        "group": "text",
+        "yaw": 4
+      },
+      {
+        "type": "panel",
+        "pos": [0.04409, 0.0114, 0.05706],
+        "points": [
+          [0.028, 0],
+          [0.0198, 0.01414],
+          [0, 0.02],
+          [-0.0198, 0.01414],
+          [-0.028, 0],
+          [-0.0198, -0.01414],
+          [0, -0.02],
+          [0.0198, -0.01414]
+        ],
+        "color": "#cdb47e",
+        "name": "age stain",
+        "group": "text",
+        "yaw": 4
+      }
+    ]
   },
+  "view": "top",
   "shortName": "Hist manuscr",
   "category": "Intel"
 }

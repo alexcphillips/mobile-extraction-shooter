@@ -8,7 +8,402 @@
   "weight": 0.3,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.055, 0],
+        "radius": 0.042,
+        "height": 0.034,
+        "color": "#c8332e",
+        "name": "body",
+        "group": "body",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01108, 0.055, -0.01418],
+        "radius": 0.042,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "bezel",
+        "group": "body",
+        "pitch": 90,
+        "sides": 10,
+        "radiusTop": 0.044,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01262, 0.055, -0.01615],
+        "radius": 0.036,
+        "height": 0.001,
+        "color": "#f3ecd9",
+        "name": "dial",
+        "group": "dial",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01305, 0.085, -0.01671],
+        "points": [
+          [-0.001, -0.0035],
+          [0.001, -0.0035],
+          [0.001, 0.0035],
+          [-0.001, 0.0035]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 0",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02487, 0.08098, -0.00747],
+        "points": [
+          [0.00013, -0.00223],
+          [0.00187, -0.00123],
+          [-0.00013, 0.00223],
+          [-0.00187, 0.00123]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 30",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03353, 0.07, -0.00071],
+        "points": [
+          [0.00123, -0.00187],
+          [0.00223, -0.00013],
+          [-0.00123, 0.00187],
+          [-0.00223, 0.00013]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 60",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03669, 0.055, 0.00176],
+        "points": [
+          [0.0035, -0.001],
+          [0.0035, 0.001],
+          [-0.0035, 0.001],
+          [-0.0035, -0.001]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 90",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03353, 0.04, -0.00071],
+        "points": [
+          [0.00223, 0.00013],
+          [0.00123, 0.00187],
+          [-0.00223, -0.00013],
+          [-0.00123, -0.00187]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 120",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02487, 0.02902, -0.00747],
+        "points": [
+          [0.00187, 0.00123],
+          [0.00013, 0.00223],
+          [-0.00187, -0.00123],
+          [-0.00013, -0.00223]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 150",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01305, 0.025, -0.01671],
+        "points": [
+          [0.001, 0.0035],
+          [-0.001, 0.0035],
+          [-0.001, -0.0035],
+          [0.001, -0.0035]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 180",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00123, 0.02902, -0.02594],
+        "points": [
+          [-0.00013, 0.00223],
+          [-0.00187, 0.00123],
+          [0.00013, -0.00223],
+          [0.00187, -0.00123]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 210",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [0.00742, 0.04, -0.0327],
+        "points": [
+          [-0.00123, 0.00187],
+          [-0.00223, 0.00013],
+          [0.00123, -0.00187],
+          [0.00223, -0.00013]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 240",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [0.01059, 0.055, -0.03518],
+        "points": [
+          [-0.0035, 0.001],
+          [-0.0035, -0.001],
+          [0.0035, -0.001],
+          [0.0035, 0.001]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 270",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [0.00742, 0.07, -0.0327],
+        "points": [
+          [-0.00223, -0.00013],
+          [-0.00123, -0.00187],
+          [0.00223, 0.00013],
+          [0.00123, 0.00187]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 300",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00123, 0.08098, -0.02594],
+        "points": [
+          [-0.00187, -0.00123],
+          [-0.00013, -0.00223],
+          [0.00187, 0.00123],
+          [0.00013, 0.00223]
+        ],
+        "color": "#1d1a16",
+        "name": "mark 330",
+        "group": "dial",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01058, 0.04876, -0.0194],
+        "size": [0.003, 0.018, 0.0008],
+        "color": "#1d1a16",
+        "name": "hour hand",
+        "group": "dial",
+        "roll": 210,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01379, 0.0658, -0.01765],
+        "size": [0.002, 0.027, 0.0008],
+        "color": "#1d1a16",
+        "name": "minute hand",
+        "group": "dial",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02081, 0.05209, -0.0128],
+        "size": [0.0012, 0.022, 0.0006],
+        "color": "#c8332e",
+        "name": "alarm hand",
+        "group": "dial",
+        "roll": 109,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01428, 0.055, -0.01828],
+        "radius": 0.0025,
+        "height": 0.001,
+        "color": "#c9ced4",
+        "name": "hub",
+        "group": "dial",
+        "pitch": 90,
+        "sides": 5,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01926, 0.099, 0.01758],
+        "radius": 0.018,
+        "height": 0.016,
+        "color": "#c9ced4",
+        "name": "bell",
+        "group": "bells",
+        "sides": 8,
+        "radiusTop": 0.008,
+        "roll": 28,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01138, 0.091, 0.01143],
+        "radius": 0.002,
+        "height": 0.014,
+        "color": "#c9ced4",
+        "name": "bell post",
+        "group": "bells",
+        "sides": 4,
+        "roll": 28,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02172, 0.099, -0.01443],
+        "radius": 0.018,
+        "height": 0.016,
+        "color": "#c9ced4",
+        "name": "bell",
+        "group": "bells",
+        "sides": 8,
+        "radiusTop": 0.008,
+        "roll": -28,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01384, 0.091, -0.00827],
+        "radius": 0.002,
+        "height": 0.014,
+        "color": "#c9ced4",
+        "name": "bell post",
+        "group": "bells",
+        "sides": 4,
+        "roll": -28,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00123, 0.105, 0.00158],
+        "size": [0.003, 0.016, 0.003],
+        "color": "#c9ced4",
+        "name": "hammer arm",
+        "group": "bells",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00123, 0.113, 0.00158],
+        "size": [0.008, 0.005, 0.005],
+        "color": "#c9ced4",
+        "name": "hammer",
+        "group": "bells",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00739, 0.099, 0.00946],
+        "radius": 0.0025,
+        "height": 0.03,
+        "color": "#c9ced4",
+        "name": "handle",
+        "group": "bells",
+        "roll": 90,
+        "sides": 4,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02049, 0.008, 0.01601],
+        "radius": 0.005,
+        "height": 0.018,
+        "color": "#c9ced4",
+        "name": "leg",
+        "group": "body",
+        "sides": 6,
+        "radiusTop": 0.003,
+        "roll": -15,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02049, 0.008, -0.01601],
+        "radius": 0.005,
+        "height": 0.018,
+        "color": "#c9ced4",
+        "name": "leg",
+        "group": "body",
+        "sides": 6,
+        "radiusTop": 0.003,
+        "roll": 15,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02239, 0.055, 0.00916],
+        "radius": 0.004,
+        "height": 0.008,
+        "color": "#c9ced4",
+        "name": "wind key",
+        "group": "body",
+        "pitch": 90,
+        "sides": 4,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.02546, 0.055, 0.0131],
+        "size": [0.014, 0.004, 0.002],
+        "color": "#c9ced4",
+        "name": "key wings",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.013, 0],
+        "size": [0.012, 0.002, 0.03],
+        "color": "#a32622",
+        "name": "body band",
+        "group": "body",
+        "yaw": 38
+      }
+    ]
   },
   "shortName": "Alarm",
   "category": "Household"

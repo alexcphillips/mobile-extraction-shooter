@@ -8,7 +8,257 @@
   "weight": 0.5,
   "rarity": "mythic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0, 0.009, 0],
+        "size": [0.11, 0.018, 0.09],
+        "corners": [0.008, 0.008, 0.008, 0.008],
+        "color": "#3a3f2e",
+        "name": "case",
+        "group": "case",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "pos": [-0.05, 0.0095, -0.04],
+        "size": [0.018, 0.019, 0.018],
+        "corners": [0.008, 0.008, 0.008, 0.008],
+        "color": "#1b1c1e",
+        "name": "bumper",
+        "group": "case",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "pos": [0.05, 0.0095, -0.04],
+        "size": [0.018, 0.019, 0.018],
+        "corners": [0.008, 0.008, 0.008, 0.008],
+        "color": "#1b1c1e",
+        "name": "bumper",
+        "group": "case",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "pos": [0.05, 0.0095, 0.04],
+        "size": [0.018, 0.019, 0.018],
+        "corners": [0.008, 0.008, 0.008, 0.008],
+        "color": "#1b1c1e",
+        "name": "bumper",
+        "group": "case",
+        "segments": 2
+      },
+      {
+        "type": "slab",
+        "pos": [-0.05, 0.0095, 0.04],
+        "size": [0.018, 0.019, 0.018],
+        "corners": [0.008, 0.008, 0.008, 0.008],
+        "color": "#1b1c1e",
+        "name": "bumper",
+        "group": "case",
+        "segments": 2
+      },
+      {
+        "type": "box",
+        "pos": [-0.008, 0.0184, 0],
+        "size": [0.084, 0.001, 0.07],
+        "color": "#2a2e22",
+        "name": "bezel",
+        "group": "case"
+      },
+      {
+        "type": "box",
+        "pos": [-0.008, 0.019, 0],
+        "size": [0.078, 0.0006, 0.064],
+        "color": "#0d1a12",
+        "name": "screen",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.034, 0.0194, 0],
+        "size": [0.0008, 0.062],
+        "color": "#1e4a2c",
+        "name": "grid",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.016, 0.0194, 0],
+        "size": [0.0008, 0.062],
+        "color": "#1e4a2c",
+        "name": "grid",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [0.002, 0.0194, 0],
+        "size": [0.0008, 0.062],
+        "color": "#1e4a2c",
+        "name": "grid",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.008, 0.0194, -0.016],
+        "size": [0.076, 0.0008],
+        "color": "#1e4a2c",
+        "name": "grid",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.008, 0.0194, 0],
+        "size": [0.076, 0.0008],
+        "color": "#1e4a2c",
+        "name": "grid",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.008, 0.0194, 0.016],
+        "size": [0.076, 0.0008],
+        "color": "#1e4a2c",
+        "name": "grid",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0196, 0],
+        "points": [
+          [-0.038, 0.02],
+          [-0.02, 0.008],
+          [-0.002, 0.014],
+          [0.012, 0.028],
+          [-0.038, 0.03]
+        ],
+        "color": "#2a5a34",
+        "name": "terrain",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0198, 0],
+        "points": [
+          [-0.038, 0.012],
+          [0, -0.018],
+          [0.002, -0.016],
+          [-0.036, 0.014]
+        ],
+        "color": "#3ce07a",
+        "name": "route",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [0.004, 0.02, -0.014],
+        "size": [0.004, 0.004],
+        "color": "#ff4a3a",
+        "name": "marker",
+        "group": "screen",
+        "yaw": 45
+      },
+      {
+        "type": "panel",
+        "pos": [0.016, 0.02, -0.006],
+        "size": [0.004, 0.004],
+        "color": "#ff4a3a",
+        "name": "marker",
+        "group": "screen",
+        "yaw": 45
+      },
+      {
+        "type": "panel",
+        "pos": [-0.024, 0.02, 0.02],
+        "size": [0.004, 0.004],
+        "color": "#4aa0ff",
+        "name": "marker",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.028, 0.02, 0.012],
+        "size": [0.004, 0.004],
+        "color": "#4aa0ff",
+        "name": "marker",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [0.01, 0.0198, -0.01],
+        "points": [
+          [0.009, 0],
+          [0.00636, 0.00636],
+          [0, 0.009],
+          [-0.00636, 0.00636],
+          [-0.009, 0],
+          [-0.00636, -0.00636],
+          [0, -0.009],
+          [0.00636, -0.00636]
+        ],
+        "color": "#5a1a14",
+        "name": "target ring",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.008, 0.0196, -0.029],
+        "size": [0.076, 0.004],
+        "color": "#163a22",
+        "name": "status bar",
+        "group": "screen"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.034, 0.0198, -0.029],
+        "size": [0.018, 0.002],
+        "color": "#f2d24a",
+        "name": "status",
+        "group": "screen"
+      },
+      {
+        "type": "box",
+        "pos": [0.043, 0.0188, -0.024],
+        "size": [0.01, 0.002, 0.009],
+        "color": "#8a2a22",
+        "name": "function key",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0.043, 0.0188, -0.01],
+        "size": [0.01, 0.002, 0.009],
+        "color": "#1b1c1e",
+        "name": "function key",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0.043, 0.0188, 0.004],
+        "size": [0.01, 0.002, 0.009],
+        "color": "#1b1c1e",
+        "name": "function key",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0.043, 0.0188, 0.018],
+        "size": [0.01, 0.002, 0.009],
+        "color": "#1b1c1e",
+        "name": "function key",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [-0.057, 0.009, 0],
+        "size": [0.006, 0.014, 0.05],
+        "color": "#1b1c1e",
+        "name": "hand strap",
+        "group": "case"
+      }
+    ]
   },
+  "view": "top",
   "category": "Electronics"
 }

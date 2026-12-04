@@ -8,7 +8,219 @@
   "weight": 5,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "rings": [
+          [0, 0.2, 0.2],
+          [0.17, 0.23, 0.23],
+          [0.19, 0.236, 0.236]
+        ],
+        "color": "#eeeeea",
+        "name": "pail",
+        "group": "pail",
+        "sides": 12,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.1905, 0],
+        "radius": 0.108,
+        "height": 0.0008,
+        "color": "#2f6cc4",
+        "name": "paint",
+        "group": "paint",
+        "sides": 12,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.04522, 0.09, -0.09697],
+        "size": [0.12, 0.08, 0.002],
+        "color": "#2f6cc4",
+        "name": "label",
+        "group": "pail",
+        "pitch": 5,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.04577, 0.1, -0.09815],
+        "size": [0.12, 0.02, 0.001],
+        "color": "#d8d8d2",
+        "name": "label band",
+        "group": "pail",
+        "pitch": 5,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.09543, 0.165, -0.06682],
+        "size": [0.012, 0.05, 0.002],
+        "color": "#25579e",
+        "name": "drip",
+        "group": "paint",
+        "yaw": 55,
+        "pitch": 5
+      },
+      {
+        "type": "box",
+        "pos": [-0.03015, 0.15, -0.11253],
+        "size": [0.012, 0.08, 0.002],
+        "color": "#25579e",
+        "name": "drip",
+        "group": "paint",
+        "yaw": 15,
+        "pitch": 5
+      },
+      {
+        "type": "box",
+        "pos": [0.03015, 0.1725, -0.11253],
+        "size": [0.012, 0.035, 0.002],
+        "color": "#25579e",
+        "name": "drip",
+        "group": "paint",
+        "yaw": -15,
+        "pitch": 5
+      },
+      {
+        "type": "box",
+        "pos": [0.08238, 0.16, -0.08238],
+        "size": [0.012, 0.06, 0.002],
+        "color": "#25579e",
+        "name": "drip",
+        "group": "paint",
+        "yaw": -45,
+        "pitch": 5
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.10604, 0.17, 0.04945],
+        "radius": 0.008,
+        "height": 0.006,
+        "color": "#d8d8d2",
+        "name": "ear",
+        "group": "handle",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.10604, 0.17, -0.04945],
+        "radius": 0.008,
+        "height": 0.006,
+        "color": "#d8d8d2",
+        "name": "ear",
+        "group": "handle",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.08555, 0.17588, 0.06908],
+        "radius": 0.0022,
+        "height": 0.05869,
+        "color": "#9aa0a7",
+        "name": "handle",
+        "group": "handle",
+        "sides": 4,
+        "pitch": 78.44546,
+        "yaw": 48.07429
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03052, 0.18539, 0.09064],
+        "radius": 0.0022,
+        "height": 0.06784,
+        "color": "#9aa0a7",
+        "name": "handle",
+        "group": "handle",
+        "sides": 4,
+        "pitch": 83.85233,
+        "yaw": 86.0073
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03617, 0.18902, 0.07758],
+        "radius": 0.0022,
+        "height": 0.07293,
+        "color": "#9aa0a7",
+        "name": "handle",
+        "group": "handle",
+        "sides": 4,
+        "pitch": 90,
+        "yaw": 115
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.08905, 0.18539, 0.03488],
+        "radius": 0.0022,
+        "height": 0.06784,
+        "color": "#9aa0a7",
+        "name": "handle",
+        "group": "handle",
+        "sides": 4,
+        "pitch": 96.14767,
+        "yaw": 143.9927
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.10791, 0.17588, -0.02113],
+        "radius": 0.0022,
+        "height": 0.05869,
+        "color": "#9aa0a7",
+        "name": "handle",
+        "group": "handle",
+        "sides": 4,
+        "pitch": 101.55454,
+        "yaw": 181.92571
+      },
+      {
+        "type": "box",
+        "pos": [0.03564, 0.2, 0.00545],
+        "size": [0.02, 0.26, 0.004],
+        "color": "#d9b47a",
+        "name": "stir stick",
+        "group": "paint",
+        "roll": -18,
+        "yaw": 55
+      },
+      {
+        "type": "box",
+        "pos": [0.00797, 0.14, 0.0029],
+        "size": [0.0205, 0.08, 0.0045],
+        "color": "#2f6cc4",
+        "name": "stick paint",
+        "group": "paint",
+        "roll": -18,
+        "yaw": 55
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.17943, 0.004, -0.01747],
+        "radius": 0.118,
+        "height": 0.008,
+        "color": "#d8d8d2",
+        "name": "lid",
+        "group": "lid",
+        "sides": 12,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.17943, 0.0085, -0.01747],
+        "radius": 0.06,
+        "height": 0.0008,
+        "color": "#2f6cc4",
+        "name": "lid paint",
+        "group": "lid",
+        "sides": 8,
+        "yaw": 25
+      }
+    ]
   },
   "shortName": "Paint",
   "category": "Industrial"

@@ -8,8 +8,197 @@
   "weight": 0.05,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.0225, 0.0006, 0.02277],
+        "size": [0.17, 0.0012, 0.11],
+        "color": "#e8dcc0",
+        "name": "envelope",
+        "group": "envelope",
+        "yaw": -6
+      },
+      {
+        "type": "panel",
+        "pos": [0.08401, 0.0014, -0.01386],
+        "size": [0.018, 0.022],
+        "color": "#3a7a5a",
+        "name": "postage",
+        "group": "envelope",
+        "yaw": -6
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0016, 0],
+        "size": [0.14, 0.0008, 0.19],
+        "color": "#f3ead4",
+        "name": "letter",
+        "group": "paper",
+        "yaw": 6
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00794, 0.0024, -0.07558],
+        "points": [
+          [-0.008, -0.009],
+          [0.008, -0.009],
+          [0.008, 0.002],
+          [0, 0.01],
+          [-0.008, 0.002]
+        ],
+        "color": "#d4ab4a",
+        "name": "crest",
+        "group": "letter",
+        "yaw": 6
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00794, 0.0026, -0.07558],
+        "points": [
+          [-0.004, -0.005],
+          [0.004, -0.005],
+          [0.004, 0.001],
+          [0, 0.005],
+          [-0.004, 0.001]
+        ],
+        "color": "#2a3f8a",
+        "name": "crest inner",
+        "group": "letter",
+        "yaw": 6
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00523, 0.0024, -0.04973],
+        "size": [0.11, 0.0016],
+        "color": "#3a3428",
+        "name": "text line",
+        "group": "text",
+        "yaw": 6
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00915, 0.0024, -0.03926],
+        "size": [0.1, 0.0016],
+        "color": "#3a3428",
+        "name": "text line",
+        "group": "text",
+        "yaw": 6
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00314, 0.0024, -0.02984],
+        "size": [0.11, 0.0016],
+        "color": "#3a3428",
+        "name": "text line",
+        "group": "text",
+        "yaw": 6
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01204, 0.0024, -0.01885],
+        "size": [0.09, 0.0016],
+        "color": "#3a3428",
+        "name": "text line",
+        "group": "text",
+        "yaw": 6
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00105, 0.0024, -0.00995],
+        "size": [0.11, 0.0016],
+        "color": "#3a3428",
+        "name": "text line",
+        "group": "text",
+        "yaw": 6
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01989, 0.0024, 0.00209],
+        "size": [0.07, 0.0016],
+        "color": "#3a3428",
+        "name": "text line",
+        "group": "text",
+        "yaw": 6
+      },
+      {
+        "type": "panel",
+        "pos": [0.01476, 0.0024, 0.03515],
+        "size": [0.02309, 0.0018],
+        "color": "#2a3f8a",
+        "name": "signature",
+        "group": "letter",
+        "yaw": 23.65012
+      },
+      {
+        "type": "panel",
+        "pos": [0.03182, 0.0024, 0.03487],
+        "size": [0.01562, 0.0016],
+        "color": "#2a3f8a",
+        "name": "signature",
+        "group": "letter",
+        "yaw": -33.80557
+      },
+      {
+        "type": "panel",
+        "pos": [0.04839, 0.0024, 0.03463],
+        "size": [0.02214, 0.0014],
+        "color": "#2a3f8a",
+        "name": "signature",
+        "group": "letter",
+        "yaw": 24.43495
+      },
+      {
+        "type": "panel",
+        "pos": [0.03265, 0.0024, 0.04282],
+        "size": [0.04405, 0.0009],
+        "color": "#2a3f8a",
+        "name": "signature",
+        "group": "letter",
+        "yaw": 8.60256
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00357, 0.0026, 0.08082],
+        "size": [0.008, 0.03],
+        "color": "#c8332e",
+        "name": "ribbon tail",
+        "group": "seal",
+        "yaw": 31
+      },
+      {
+        "type": "panel",
+        "pos": [0.00637, 0.0026, 0.07977],
+        "size": [0.008, 0.03],
+        "color": "#c8332e",
+        "name": "ribbon tail",
+        "group": "seal",
+        "yaw": -19
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00036, 0.0036, 0.07035],
+        "radius": 0.013,
+        "height": 0.0024,
+        "color": "#9c1e26",
+        "name": "wax seal",
+        "group": "seal",
+        "sides": 8,
+        "yaw": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00036, 0.005, 0.07035],
+        "radius": 0.0075,
+        "height": 0.0006,
+        "color": "#7a1820",
+        "name": "seal emblem",
+        "group": "seal",
+        "sides": 6,
+        "yaw": 6
+      }
+    ]
   },
+  "view": "top",
   "shortName": "Dipl letter",
   "category": "Intel"
 }

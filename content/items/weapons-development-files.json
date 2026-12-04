@@ -8,7 +8,567 @@
   "weight": 0.5,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [-0.08966, 0.0015, 0.00784],
+        "size": [0.18, 0.003, 0.24],
+        "color": "#4d5236",
+        "name": "cover left",
+        "group": "binder",
+        "yaw": 5
+      },
+      {
+        "type": "box",
+        "pos": [0.08966, 0.0015, -0.00784],
+        "size": [0.18, 0.003, 0.24],
+        "color": "#4d5236",
+        "name": "cover right",
+        "group": "binder",
+        "yaw": 5
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.002, 0],
+        "size": [0.03, 0.004, 0.239],
+        "color": "#3d4129",
+        "name": "spine",
+        "group": "binder",
+        "yaw": 5
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0061, 0.008, -0.06973],
+        "radius": 0.012,
+        "height": 0.004,
+        "color": "#b9bec4",
+        "name": "ring",
+        "group": "binder",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 5
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.008, 0],
+        "radius": 0.012,
+        "height": 0.004,
+        "color": "#b9bec4",
+        "name": "ring",
+        "group": "binder",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 5
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0061, 0.008, 0.06973],
+        "radius": 0.012,
+        "height": 0.004,
+        "color": "#b9bec4",
+        "name": "ring",
+        "group": "binder",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 5
+      },
+      {
+        "type": "box",
+        "pos": [-0.08966, 0.0034, 0.00784],
+        "size": [0.16, 0.0008, 0.22],
+        "color": "#f2efe6",
+        "name": "drawing page",
+        "group": "paper",
+        "yaw": 5
+      },
+      {
+        "type": "box",
+        "pos": [0.08966, 0.0034, -0.00784],
+        "size": [0.16, 0.0008, 0.22],
+        "color": "#f2efe6",
+        "name": "data page",
+        "group": "paper",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.09314, 0.0044, -0.032],
+        "size": [0.12, 0.012],
+        "color": "#2a2c30",
+        "name": "rifle",
+        "group": "drawing",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04333, 0.0044, -0.03636],
+        "size": [0.05, 0.004],
+        "color": "#2a2c30",
+        "name": "rifle",
+        "group": "drawing",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.14243, 0.0044, -0.02167],
+        "size": [0.03, 0.02],
+        "color": "#2a2c30",
+        "name": "rifle",
+        "group": "drawing",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10189, 0.0044, -0.01719],
+        "size": [0.008, 0.02],
+        "color": "#2a2c30",
+        "name": "rifle",
+        "group": "drawing",
+        "yaw": 15
+      },
+      {
+        "type": "panel",
+        "pos": [-0.08214, 0.0044, -0.02092],
+        "size": [0.008, 0.024],
+        "color": "#2a2c30",
+        "name": "rifle",
+        "group": "drawing",
+        "yaw": 1
+      },
+      {
+        "type": "panel",
+        "pos": [-0.07409, 0.0044, -0.04371],
+        "size": [0.04, 0.005],
+        "color": "#2a2c30",
+        "name": "rifle",
+        "group": "drawing",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.09053, 0.0044, -0.00212],
+        "size": [0.1408, 0.0008],
+        "color": "#2a4a8a",
+        "name": "line",
+        "group": "dimensions",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.09532, 0.0044, -0.05691],
+        "size": [0.1408, 0.0008],
+        "color": "#2a4a8a",
+        "name": "line",
+        "group": "dimensions",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0929, 0.0044, 0.0282],
+        "size": [0.13, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10181, 0.0044, 0.04103],
+        "size": [0.11, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0908, 0.0044, 0.05211],
+        "size": [0.13, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.11466, 0.0044, 0.06625],
+        "size": [0.08, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.09369, 0.0044, 0.07646],
+        "size": [0.12, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10261, 0.0044, 0.08928],
+        "size": [0.1, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.07161, 0.0046, 0.08263],
+        "size": [0.09, 0.0018],
+        "color": "#c8332e",
+        "name": "stamp frame",
+        "group": "stamp",
+        "yaw": -1
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0721, 0.0046, 0.11063],
+        "size": [0.09, 0.0018],
+        "color": "#c8332e",
+        "name": "stamp frame",
+        "group": "stamp",
+        "yaw": -1
+      },
+      {
+        "type": "panel",
+        "pos": [-0.11684, 0.0046, 0.09584],
+        "size": [0.0018, 0.028],
+        "color": "#c8332e",
+        "name": "stamp frame",
+        "group": "stamp",
+        "yaw": -1
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02686, 0.0046, 0.09742],
+        "size": [0.0018, 0.028],
+        "color": "#c8332e",
+        "name": "stamp frame",
+        "group": "stamp",
+        "yaw": -1
+      },
+      {
+        "type": "panel",
+        "pos": [-0.07185, 0.0046, 0.09663],
+        "size": [0.0675, 0.0098],
+        "color": "#c8332e",
+        "name": "stamp text",
+        "group": "stamp",
+        "yaw": -1
+      },
+      {
+        "type": "panel",
+        "pos": [0.03593, 0.0044, -0.04831],
+        "size": [0.014, 0.05],
+        "color": "#3a7ad0",
+        "name": "bar",
+        "group": "chart",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.05697, 0.0044, -0.06019],
+        "size": [0.014, 0.07],
+        "color": "#3a7ad0",
+        "name": "bar",
+        "group": "chart",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.08019, 0.0044, -0.04717],
+        "size": [0.014, 0.04],
+        "color": "#3a7ad0",
+        "name": "bar",
+        "group": "chart",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.10037, 0.0044, -0.06901],
+        "size": [0.014, 0.08],
+        "color": "#c8332e",
+        "name": "bar",
+        "group": "chart",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.12316, 0.0044, -0.06097],
+        "size": [0.014, 0.06],
+        "color": "#3a7ad0",
+        "name": "bar",
+        "group": "chart",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.08791, 0.0044, -0.02777],
+        "size": [0.1312, 0.0012],
+        "color": "#3a3d42",
+        "name": "line",
+        "group": "chart",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04159, 0.0044, 0.01644],
+        "size": [0.04, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.03661, 0.0044, 0.01687],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04159, 0.0044, 0.01644],
+        "size": [0.04, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.0665, 0.0044, 0.01426],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "cell",
+        "group": "table",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.11132, 0.0044, 0.01034],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "cell",
+        "group": "table",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04281, 0.0044, 0.03038],
+        "size": [0.04, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.03783, 0.0044, 0.03082],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04281, 0.0044, 0.03038],
+        "size": [0.04, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.06772, 0.0044, 0.02821],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "cell",
+        "group": "table",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.11254, 0.0044, 0.02428],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "cell",
+        "group": "table",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04403, 0.0044, 0.04433],
+        "size": [0.04, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.03905, 0.0044, 0.04477],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04403, 0.0044, 0.04433],
+        "size": [0.04, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.06894, 0.0044, 0.04215],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "cell",
+        "group": "table",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.11376, 0.0044, 0.03823],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "cell",
+        "group": "table",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04525, 0.0044, 0.05828],
+        "size": [0.04, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04027, 0.0044, 0.05871],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04525, 0.0044, 0.05828],
+        "size": [0.04, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.07016, 0.0044, 0.0561],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "cell",
+        "group": "table",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.11499, 0.0044, 0.05218],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "cell",
+        "group": "table",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04647, 0.0044, 0.07222],
+        "size": [0.04, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04149, 0.0044, 0.07266],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04647, 0.0044, 0.07222],
+        "size": [0.04, 0.0018],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.07138, 0.0044, 0.07005],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "cell",
+        "group": "table",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.11621, 0.0044, 0.06612],
+        "size": [0.03, 0.0018],
+        "color": "#3a3d42",
+        "name": "cell",
+        "group": "table",
+        "yaw": 5
+      },
+      {
+        "type": "box",
+        "pos": [0.16935, 0.0036, -0.09512],
+        "size": [0.014, 0.0006, 0.022],
+        "color": "#c8332e",
+        "name": "tab",
+        "group": "tabs",
+        "yaw": 5
+      },
+      {
+        "type": "box",
+        "pos": [0.17284, 0.0036, -0.05527],
+        "size": [0.014, 0.0006, 0.022],
+        "color": "#f2c11a",
+        "name": "tab",
+        "group": "tabs",
+        "yaw": 5
+      },
+      {
+        "type": "box",
+        "pos": [0.17633, 0.0036, -0.01543],
+        "size": [0.014, 0.0006, 0.022],
+        "color": "#3a7ad0",
+        "name": "tab",
+        "group": "tabs",
+        "yaw": 5
+      }
+    ]
   },
+  "view": "top",
   "category": "Intel"
 }

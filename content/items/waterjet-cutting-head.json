@@ -8,7 +8,221 @@
   "weight": 3,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.25, 0],
+        "size": [0.06, 0.07, 0.06],
+        "color": "#2f6cc4",
+        "name": "actuator",
+        "group": "head",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.288, 0],
+        "size": [0.05, 0.008, 0.05],
+        "color": "#9aa0a7",
+        "name": "actuator cap",
+        "group": "head",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02944, 0.26, -0.017],
+        "radius": 0.005,
+        "height": 0.012,
+        "color": "#c2c7cc",
+        "name": "air fitting",
+        "group": "head",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.19, 0],
+        "radius": 0.024,
+        "height": 0.05,
+        "color": "#c2c7cc",
+        "name": "valve body",
+        "group": "head",
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.14, 0],
+        "radius": 0.02,
+        "height": 0.05,
+        "color": "#9aa0a7",
+        "name": "body",
+        "group": "head",
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.1, 0],
+        "radius": 0.024,
+        "height": 0.03,
+        "color": "#c2c7cc",
+        "name": "abrasive housing",
+        "group": "head",
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.078, 0],
+        "radius": 0.016,
+        "height": 0.014,
+        "color": "#9aa0a7",
+        "name": "collet nut",
+        "group": "head",
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.035, 0],
+        "radius": 0.005,
+        "height": 0.072,
+        "color": "#5a5f66",
+        "name": "mixing tube",
+        "group": "head",
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.012, 0],
+        "radius": 0.03,
+        "height": 0.006,
+        "color": "#1d1e20",
+        "name": "splash guard",
+        "group": "head",
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03637, 0.195, 0.021],
+        "radius": 0.0045,
+        "height": 0.03736,
+        "color": "#c2c7cc",
+        "name": "hp tube",
+        "group": "hp",
+        "sides": 5,
+        "pitch": 74.47589,
+        "yaw": -60
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05312, 0.22, 0.04799],
+        "radius": 0.0045,
+        "height": 0.05385,
+        "color": "#c2c7cc",
+        "name": "hp tube",
+        "group": "hp",
+        "sides": 5,
+        "pitch": 42.03111,
+        "yaw": -3.69007
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03812, 0.26, 0.07397],
+        "radius": 0.0045,
+        "height": 0.05385,
+        "color": "#c2c7cc",
+        "name": "hp tube",
+        "group": "hp",
+        "sides": 5,
+        "pitch": 42.03111,
+        "yaw": 63.69007
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00464, 0.29, 0.07196],
+        "radius": 0.0045,
+        "height": 0.04472,
+        "color": "#c2c7cc",
+        "name": "hp tube",
+        "group": "hp",
+        "sides": 5,
+        "pitch": 63.43495,
+        "yaw": 120
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02598, 0.19, 0.015],
+        "radius": 0.008,
+        "height": 0.012,
+        "color": "#9aa0a7",
+        "name": "hp gland",
+        "group": "hp",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02771, 0.1, -0.016],
+        "radius": 0.006,
+        "height": 0.016,
+        "color": "#9aa0a7",
+        "name": "feed fitting",
+        "group": "abrasive",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 120
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.04763, 0.115, -0.0275],
+        "radius": 0.0055,
+        "height": 0.04243,
+        "color": "#1d1e20",
+        "name": "abrasive hose",
+        "group": "abrasive",
+        "sides": 5,
+        "pitch": 45,
+        "yaw": 120
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.07428, 0.155, -0.03134],
+        "radius": 0.0055,
+        "height": 0.05745,
+        "color": "#1d1e20",
+        "name": "abrasive hose",
+        "group": "abrasive",
+        "sides": 5,
+        "pitch": 29.49621,
+        "yaw": 75
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.09727, 0.215, -0.02152],
+        "radius": 0.0055,
+        "height": 0.07348,
+        "color": "#1d1e20",
+        "name": "abrasive hose",
+        "group": "abrasive",
+        "sides": 5,
+        "pitch": 17.71547,
+        "yaw": 56.56505
+      },
+      {
+        "type": "box",
+        "pos": [-0.01025, 0.14, -0.01775],
+        "size": [0.02, 0.012, 0.001],
+        "color": "#c8332e",
+        "name": "warning band",
+        "group": "head",
+        "yaw": 30
+      }
+    ]
   },
   "category": "Industrial",
   "shortName": "Waterjet CH"

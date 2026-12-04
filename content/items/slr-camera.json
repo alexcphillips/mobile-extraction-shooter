@@ -8,7 +8,202 @@
   "weight": 1,
   "rarity": "legendary",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0, 0.05, 0],
+        "size": [0.14, 0.09, 0.06],
+        "corners": [0.01, 0.01, 0.008, 0.008],
+        "color": "#1b1c1e",
+        "name": "body",
+        "group": "body",
+        "segments": 2,
+        "pitch": 90,
+        "yaw": 38
+      },
+      {
+        "type": "slab",
+        "pos": [0.028104, 0.047, -0.053363],
+        "size": [0.03, 0.0395, 0.08],
+        "corners": [0.012, 0.012, 0.012, 0.012],
+        "color": "#2c2e31",
+        "name": "grip",
+        "group": "body",
+        "segments": 1,
+        "pitch": 90,
+        "yaw": 38
+      },
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [-0.025, 0.094, -0.02],
+          [0.025, 0.094, -0.02],
+          [-0.025, 0.094, 0.028],
+          [0.025, 0.094, 0.028],
+          [-0.016, 0.116, -0.008],
+          [0.016, 0.116, -0.008],
+          [-0.016, 0.116, 0.02],
+          [0.016, 0.116, 0.02]
+        ],
+        "color": "#1b1c1e",
+        "name": "prism",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00369, 0.1165, 0.00473],
+        "size": [0.02, 0.002, 0.018],
+        "color": "#b9bec4",
+        "name": "hot shoe",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03177, 0.098, 0.03243],
+        "radius": 0.012,
+        "height": 0.008,
+        "color": "#2c2e31",
+        "name": "mode dial",
+        "group": "body",
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03792, 0.1025, 0.02455],
+        "size": [0.002, 0.0008, 0.006],
+        "color": "#e8e8e8",
+        "name": "dial mark",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03103, 0.0925, -0.04962],
+        "radius": 0.0055,
+        "height": 0.004,
+        "color": "#b9bec4",
+        "name": "shutter",
+        "group": "body",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.03487, 0.0955, -0.01709],
+        "size": [0.024, 0.001, 0.016],
+        "color": "#4a5a4a",
+        "name": "top lcd",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01324, 0.1, -0.01694],
+        "size": [0.03, 0.005, 0.0008],
+        "color": "#e8e8e8",
+        "name": "brand",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02101, 0.048, -0.02039],
+        "radius": 0.03,
+        "height": 0.006,
+        "color": "#b9bec4",
+        "name": "mount",
+        "group": "lens",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03147, 0.048, -0.03379],
+        "radius": 0.033,
+        "height": 0.028,
+        "color": "#1b1c1e",
+        "name": "lens barrel",
+        "group": "lens",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04871, 0.048, -0.05585],
+        "radius": 0.035,
+        "height": 0.028,
+        "color": "#3a3d41",
+        "name": "zoom ring",
+        "group": "lens",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05825, 0.048, -0.06806],
+        "radius": 0.0355,
+        "height": 0.003,
+        "color": "#c8332e",
+        "name": "red band",
+        "group": "lens",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06564, 0.048, -0.07752],
+        "radius": 0.034,
+        "height": 0.021,
+        "color": "#1b1c1e",
+        "name": "front",
+        "group": "lens",
+        "pitch": 90,
+        "sides": 8,
+        "radiusTop": 0.036,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07241, 0.048, -0.08619],
+        "radius": 0.029,
+        "height": 0.001,
+        "color": "#3a3f7a",
+        "name": "front glass",
+        "group": "lens",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07303, 0.048, -0.08698],
+        "radius": 0.016,
+        "height": 0.001,
+        "color": "#6a72c8",
+        "name": "glass centre",
+        "group": "lens",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05595, 0.08, 0.04371],
+        "size": [0.004, 0.008, 0.01],
+        "color": "#b9bec4",
+        "name": "strap lug",
+        "group": "body",
+        "yaw": 38
+      }
+    ]
   },
   "shortName": "SLR camera",
   "category": "Electronics"

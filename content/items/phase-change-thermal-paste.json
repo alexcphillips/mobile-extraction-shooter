@@ -8,8 +8,128 @@
   "weight": 0.05,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.008, 0],
+        "radius": 0.007,
+        "height": 0.07,
+        "color": "#d9dde2",
+        "name": "barrel",
+        "group": "syringe",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00771, 0.008, -0.00919],
+        "radius": 0.0072,
+        "height": 0.04,
+        "color": "#8e959c",
+        "name": "paste",
+        "group": "syringe",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.00514, 0.0153, 0.00613],
+        "size": [0.008, 0.0006, 0.034],
+        "color": "#1d2b44",
+        "name": "label",
+        "group": "syringe",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0158, 0],
+        "size": [0.006, 0.0005, 0.008],
+        "color": "#1fc8b4",
+        "name": "label stripe",
+        "group": "syringe",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.02314, 0.008, 0.02758],
+        "size": [0.026, 0.016, 0.003],
+        "color": "#d9dde2",
+        "name": "flange",
+        "group": "syringe",
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02828, 0.008, 0.03371],
+        "radius": 0.0035,
+        "height": 0.014,
+        "color": "#2c2e31",
+        "name": "plunger",
+        "group": "syringe",
+        "pitch": 90,
+        "sides": 5,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03342, 0.008, 0.03983],
+        "radius": 0.008,
+        "height": 0.002,
+        "color": "#2c2e31",
+        "name": "thumb pad",
+        "group": "syringe",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02571, 0.008, -0.03064],
+        "radius": 0.0045,
+        "height": 0.01,
+        "color": "#d9dde2",
+        "name": "tip",
+        "group": "syringe",
+        "pitch": 90,
+        "sides": 6,
+        "radiusTop": 0.0068,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0315, 0.008, -0.03754],
+        "radius": 0.004,
+        "height": 0.01,
+        "color": "#e85a2a",
+        "name": "cap",
+        "group": "syringe",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.01942, 0.0006, -0.01108],
+        "size": [0.018, 0.0012, 0.03],
+        "color": "#cfd3d8",
+        "name": "spreader",
+        "group": "spreader",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01171, 0.0014, -0.02027],
+        "size": [0.014, 0.0004, 0.006],
+        "color": "#8e959c",
+        "name": "spreader smear",
+        "group": "spreader",
+        "yaw": 30
+      }
+    ]
   },
+  "view": "top",
   "shortName": "TPaste",
   "category": "Electronics"
 }

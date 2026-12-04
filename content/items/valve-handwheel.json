@@ -8,8 +8,183 @@
   "weight": 1,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.045, 0.006, 0],
+        "size": [0.009, 0.012, 0.03024],
+        "color": "#b8241e",
+        "name": "rim",
+        "group": "wheel"
+      },
+      {
+        "type": "box",
+        "pos": [0.03641, 0.006, 0.02645],
+        "size": [0.009, 0.012, 0.03024],
+        "color": "#b8241e",
+        "name": "rim",
+        "group": "wheel",
+        "yaw": -36
+      },
+      {
+        "type": "box",
+        "pos": [0.01391, 0.006, 0.0428],
+        "size": [0.009, 0.012, 0.03024],
+        "color": "#b8241e",
+        "name": "rim",
+        "group": "wheel",
+        "yaw": -72
+      },
+      {
+        "type": "box",
+        "pos": [-0.01391, 0.006, 0.0428],
+        "size": [0.009, 0.012, 0.03024],
+        "color": "#b8241e",
+        "name": "rim",
+        "group": "wheel",
+        "yaw": -108
+      },
+      {
+        "type": "box",
+        "pos": [-0.03641, 0.006, 0.02645],
+        "size": [0.009, 0.012, 0.03024],
+        "color": "#b8241e",
+        "name": "rim",
+        "group": "wheel",
+        "yaw": -144
+      },
+      {
+        "type": "box",
+        "pos": [-0.045, 0.006, 0],
+        "size": [0.009, 0.012, 0.03024],
+        "color": "#b8241e",
+        "name": "rim",
+        "group": "wheel",
+        "yaw": -180
+      },
+      {
+        "type": "box",
+        "pos": [-0.03641, 0.006, -0.02645],
+        "size": [0.009, 0.012, 0.03024],
+        "color": "#b8241e",
+        "name": "rim",
+        "group": "wheel",
+        "yaw": -216
+      },
+      {
+        "type": "box",
+        "pos": [-0.01391, 0.006, -0.0428],
+        "size": [0.009, 0.012, 0.03024],
+        "color": "#b8241e",
+        "name": "rim",
+        "group": "wheel",
+        "yaw": -252
+      },
+      {
+        "type": "box",
+        "pos": [0.01391, 0.006, -0.0428],
+        "size": [0.009, 0.012, 0.03024],
+        "color": "#b8241e",
+        "name": "rim",
+        "group": "wheel",
+        "yaw": -288
+      },
+      {
+        "type": "box",
+        "pos": [0.03641, 0.006, -0.02645],
+        "size": [0.009, 0.012, 0.03024],
+        "color": "#b8241e",
+        "name": "rim",
+        "group": "wheel",
+        "yaw": -324
+      },
+      {
+        "type": "box",
+        "pos": [0.0214, 0.006, 0.00695],
+        "size": [0.0405, 0.007, 0.007],
+        "color": "#961c18",
+        "name": "spoke",
+        "group": "wheel",
+        "yaw": -18
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.006, 0.0225],
+        "size": [0.0405, 0.007, 0.007],
+        "color": "#961c18",
+        "name": "spoke",
+        "group": "wheel",
+        "yaw": -90
+      },
+      {
+        "type": "box",
+        "pos": [-0.0214, 0.006, 0.00695],
+        "size": [0.0405, 0.007, 0.007],
+        "color": "#961c18",
+        "name": "spoke",
+        "group": "wheel",
+        "yaw": -162
+      },
+      {
+        "type": "box",
+        "pos": [-0.01323, 0.006, -0.0182],
+        "size": [0.0405, 0.007, 0.007],
+        "color": "#961c18",
+        "name": "spoke",
+        "group": "wheel",
+        "yaw": -234
+      },
+      {
+        "type": "box",
+        "pos": [0.01323, 0.006, -0.0182],
+        "size": [0.0405, 0.007, 0.007],
+        "color": "#961c18",
+        "name": "spoke",
+        "group": "wheel",
+        "yaw": -306
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.008, 0],
+        "radius": 0.012,
+        "height": 0.016,
+        "color": "#b8241e",
+        "name": "hub",
+        "group": "wheel",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.016, 0],
+        "radius": 0.006,
+        "height": 0.006,
+        "color": "#b9bec4",
+        "name": "stem",
+        "group": "wheel",
+        "sides": 4,
+        "yaw": 45
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0205, 0],
+        "radius": 0.008,
+        "height": 0.005,
+        "color": "#b9bec4",
+        "name": "nut",
+        "group": "wheel",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0121, 0.028],
+        "size": [0.004, 0.0006, 0.014],
+        "color": "#f2f2ee",
+        "name": "arrow",
+        "group": "wheel"
+      }
+    ]
   },
+  "view": "top",
   "category": "Industrial",
   "shortName": "VWheel"
 }

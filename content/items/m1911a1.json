@@ -2180,10 +2180,10 @@
       },
       {
         "type": "cylinder",
-        "pos": [0, 0.012, -0.15425],
+        "pos": [0, 0.012, -0.1545],
         "pitch": 90,
         "radius": 0.0078,
-        "height": 0.0065,
+        "height": 0.006,
         "color": "#4a4d52",
         "name": "barrel crown",
         "group": "barrel",

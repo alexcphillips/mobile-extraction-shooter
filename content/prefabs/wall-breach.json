@@ -12,98 +12,98 @@
     {
       "type": "box",
       "pos": [-1.57, 0, 0.0],
-      "size": [0.3, 0.33, 0.2],
+      "size": [0.3, 0.33, 0.204],
       "color": "brick-dark",
       "collide": false
     },
     {
       "type": "box",
       "pos": [1.695, 0, 0.0],
-      "size": [0.05, 0.33, 0.2],
+      "size": [0.05, 0.33, 0.204],
       "color": "brick-dark",
       "collide": false
     },
     {
       "type": "box",
       "pos": [-1.66, 0.35, 0.0],
-      "size": [0.12, 0.33, 0.2],
+      "size": [0.12, 0.33, 0.204],
       "color": "brick",
       "collide": false
     },
     {
       "type": "box",
       "pos": [1.605, 0.35, 0.0],
-      "size": [0.23, 0.33, 0.2],
+      "size": [0.23, 0.33, 0.204],
       "color": "brick",
       "collide": false
     },
     {
       "type": "box",
       "pos": [-1.595, 0.7, 0.0],
-      "size": [0.25, 0.33, 0.2],
+      "size": [0.25, 0.33, 0.204],
       "color": "brick-dark",
       "collide": false
     },
     {
       "type": "box",
       "pos": [1.67, 0.7, 0.0],
-      "size": [0.1, 0.33, 0.2],
+      "size": [0.1, 0.33, 0.204],
       "color": "brick-dark",
       "collide": false
     },
     {
       "type": "box",
       "pos": [-1.68, 1.05, 0.0],
-      "size": [0.08, 0.33, 0.2],
+      "size": [0.08, 0.33, 0.204],
       "color": "brick",
       "collide": false
     },
     {
       "type": "box",
       "pos": [1.585, 1.05, 0.0],
-      "size": [0.27, 0.33, 0.2],
+      "size": [0.27, 0.33, 0.204],
       "color": "brick",
       "collide": false
     },
     {
       "type": "box",
       "pos": [-1.56, 1.4, 0.0],
-      "size": [0.32, 0.33, 0.2],
+      "size": [0.32, 0.33, 0.204],
       "color": "brick-dark",
       "collide": false
     },
     {
       "type": "box",
       "pos": [1.705, 1.4, 0.0],
-      "size": [0.03, 0.33, 0.2],
+      "size": [0.03, 0.33, 0.204],
       "color": "brick-dark",
       "collide": false
     },
     {
       "type": "box",
       "pos": [-1.645, 1.75, 0.0],
-      "size": [0.15, 0.33, 0.2],
+      "size": [0.15, 0.33, 0.204],
       "color": "brick",
       "collide": false
     },
     {
       "type": "box",
       "pos": [1.62, 1.75, 0.0],
-      "size": [0.2, 0.33, 0.2],
+      "size": [0.2, 0.33, 0.204],
       "color": "brick",
       "collide": false
     },
     {
       "type": "box",
       "pos": [-1.61, 2.1, 0.0],
-      "size": [0.22, 0.33, 0.2],
+      "size": [0.22, 0.33, 0.204],
       "color": "brick-dark",
       "collide": false
     },
     {
       "type": "box",
       "pos": [1.655, 2.1, 0.0],
-      "size": [0.13, 0.33, 0.2],
+      "size": [0.13, 0.33, 0.204],
       "color": "brick-dark",
       "collide": false
     },

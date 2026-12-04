@@ -534,7 +534,9 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
       put('metal-shelving', mx, wallZ, `${pid}-shelf`, yaw, y);
     else if (kind === 'lockers') put('locker-bank', mx, wallZ, `${pid}-lockers`, yaw, y);
     else if (kind === 'kitchen') {
-      put('kitchen-run', mx, z0 + 0.4, `${pid}-kitchen`, 0, y);
+      // 0.42: the worktop overhangs the run's back by 1 cm; at 0.4 it sank into a window sill
+      // at the same height and the two tops tore (coplanar-faces.mjs)
+      put('kitchen-run', mx, z0 + 0.42, `${pid}-kitchen`, 0, y);
       put('fridge-v2', x1 - 0.8, z0 + 0.8, `${pid}-fridge`, 0, y);
     } else if (kind === 'rec') {
       put('pool-table', mx, -4.5, `${pid}-pool`, 90, y);

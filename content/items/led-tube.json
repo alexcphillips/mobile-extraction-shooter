@@ -8,8 +8,202 @@
   "weight": 0.3,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.013, 0],
+        "radius": 0.013,
+        "height": 0.58,
+        "color": "#b9bec4",
+        "name": "aluminium back",
+        "group": "tube",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0012, 0.0142, 0],
+        "radius": 0.0127,
+        "height": 0.578,
+        "color": "#f4f6f2",
+        "name": "diffuser",
+        "group": "tube",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, -0.26],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#fbf0c4",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, -0.213],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#f7e7a8",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, -0.166],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#fbf0c4",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, -0.119],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#f7e7a8",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, -0.072],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#fbf0c4",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, -0.025],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#f7e7a8",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, 0.022],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#fbf0c4",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, 0.069],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#f7e7a8",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, 0.116],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#fbf0c4",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, 0.163],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#f7e7a8",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, 0.21],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#fbf0c4",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0124, 0.017, 0.257],
+        "size": [0.001, 0.004, 0.012],
+        "color": "#f7e7a8",
+        "name": "led glow",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0125, 0.009, 0.18],
+        "size": [0.001, 0.006, 0.05],
+        "color": "#cfd3d8",
+        "name": "label",
+        "group": "tube"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.013, -0.298],
+        "radius": 0.0138,
+        "height": 0.018,
+        "color": "#9aa0a7",
+        "name": "end cap",
+        "group": "caps",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.006, 0.013, -0.312],
+        "radius": 0.0012,
+        "height": 0.008,
+        "color": "#d8dde3",
+        "name": "pin",
+        "group": "caps",
+        "pitch": 90,
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.006, 0.013, -0.312],
+        "radius": 0.0012,
+        "height": 0.008,
+        "color": "#d8dde3",
+        "name": "pin",
+        "group": "caps",
+        "pitch": 90,
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.013, 0.298],
+        "radius": 0.0138,
+        "height": 0.018,
+        "color": "#9aa0a7",
+        "name": "end cap",
+        "group": "caps",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.006, 0.013, 0.312],
+        "radius": 0.0012,
+        "height": 0.008,
+        "color": "#d8dde3",
+        "name": "pin",
+        "group": "caps",
+        "pitch": 90,
+        "sides": 4
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.006, 0.013, 0.312],
+        "radius": 0.0012,
+        "height": 0.008,
+        "color": "#d8dde3",
+        "name": "pin",
+        "group": "caps",
+        "pitch": 90,
+        "sides": 4
+      }
+    ]
   },
+  "view": "side",
   "shortName": "LED",
   "category": "Electronics"
 }

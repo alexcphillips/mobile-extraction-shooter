@@ -8,7 +8,185 @@
   "weight": 4,
   "rarity": "legendary",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.02719, 0.03, -0.01268],
+        "size": [0.13, 0.06, 0.1],
+        "color": "#ef6a1e",
+        "name": "chassis",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.003, 0],
+        "size": [0.2, 0.006, 0.11],
+        "color": "#1d1e20",
+        "name": "base plate",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.02678, 0.03, -0.04323],
+        "size": [0.012, 0.05, 0.001],
+        "color": "#e9eef2",
+        "name": "reflective stripe",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.03847, 0.03, -0.07366],
+        "size": [0.012, 0.05, 0.001],
+        "color": "#e9eef2",
+        "name": "reflective stripe",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.00576, 0.045, -0.05863],
+        "size": [0.05, 0.006, 0.0008],
+        "color": "#f2f2ee",
+        "name": "text",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.00576, 0.033, -0.05863],
+        "size": [0.04, 0.005, 0.0008],
+        "color": "#f2f2ee",
+        "name": "text",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.00576, 0.022, -0.05863],
+        "size": [0.046, 0.004, 0.0008],
+        "color": "#1d1e20",
+        "name": "text",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.00544, 0.0605, 0.00254],
+        "size": [0.012, 0.001, 0.09],
+        "color": "#e9eef2",
+        "name": "reflective stripe top",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.05982, 0.0605, -0.02789],
+        "size": [0.012, 0.001, 0.09],
+        "color": "#e9eef2",
+        "name": "reflective stripe top",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05438, 0.04, 0.02536],
+        "radius": 0.034,
+        "height": 0.06,
+        "color": "#d45812",
+        "name": "memory drum",
+        "group": "drum",
+        "sides": 10,
+        "roll": 90,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.08247, 0.04, 0.03846],
+        "radius": 0.03,
+        "height": 0.004,
+        "color": "#ef6a1e",
+        "name": "drum cap",
+        "group": "drum",
+        "sides": 10,
+        "roll": 90,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06797, 0.04, 0.0317],
+        "radius": 0.035,
+        "height": 0.005,
+        "color": "#e9eef2",
+        "name": "drum band",
+        "group": "drum",
+        "sides": 10,
+        "roll": 90,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04078, 0.04, 0.01902],
+        "radius": 0.035,
+        "height": 0.005,
+        "color": "#e9eef2",
+        "name": "drum band",
+        "group": "drum",
+        "sides": 10,
+        "roll": 90,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.09063, 0.04, 0.04226],
+        "radius": 0.011,
+        "height": 0.03,
+        "color": "#9aa0a7",
+        "name": "beacon",
+        "group": "beacon",
+        "sides": 6,
+        "roll": 90,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.02719, 0.074, -0.01268],
+        "size": [0.09, 0.006, 0.012],
+        "color": "#1d1e20",
+        "name": "handle",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.00906, 0.067, 0.00423],
+        "size": [0.008, 0.014, 0.012],
+        "color": "#1d1e20",
+        "name": "handle post",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.06344, 0.067, -0.02958],
+        "size": [0.008, 0.014, 0.012],
+        "color": "#1d1e20",
+        "name": "handle post",
+        "group": "body",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.08701, 0.03, -0.04057],
+        "size": [0.002, 0.03, 0.04],
+        "color": "#9aa0a7",
+        "name": "connector",
+        "group": "body",
+        "yaw": 25
+      }
+    ]
   },
   "category": "Electronics"
 }

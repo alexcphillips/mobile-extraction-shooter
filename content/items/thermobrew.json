@@ -8,7 +8,120 @@
   "weight": 0.5,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.1, 0],
+        "radius": 0.036,
+        "height": 0.2,
+        "color": "#2a3a5a",
+        "name": "flask",
+        "group": "body",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.008, 0],
+        "radius": 0.0365,
+        "height": 0.016,
+        "color": "#a9b0b8",
+        "name": "base ring",
+        "group": "body",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.205, 0],
+        "radius": 0.036,
+        "height": 0.01,
+        "color": "#c9ced4",
+        "name": "shoulder",
+        "group": "body",
+        "sides": 10,
+        "radiusTop": 0.03,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.235, 0],
+        "radius": 0.033,
+        "height": 0.05,
+        "color": "#c9ced4",
+        "name": "cup lid",
+        "group": "lid",
+        "sides": 10,
+        "radiusTop": 0.035,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.261, 0],
+        "radius": 0.035,
+        "height": 0.003,
+        "color": "#a9b0b8",
+        "name": "cup rim",
+        "group": "lid",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0181, 0.12, -0.03135],
+        "size": [0.04, 0.05, 0.001],
+        "color": "#22304a",
+        "name": "brand band",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0184, 0.132, -0.03187],
+        "size": [0.032, 0.008, 0.0008],
+        "color": "#c9ced4",
+        "name": "brand",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0184, 0.118, -0.03187],
+        "size": [0.02, 0.004, 0.0008],
+        "color": "#e8742a",
+        "name": "brand accent",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0184, 0.1, -0.03187],
+        "size": [0.008, 0.008, 0.0008],
+        "color": "#e8742a",
+        "name": "temp mark",
+        "group": "body",
+        "roll": 45,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0181, 0.06, -0.03135],
+        "size": [0.05, 0.04, 0.001],
+        "color": "#1d1e20",
+        "name": "grip",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.03377, 0.15, -0.0195],
+        "size": [0.004, 0.08, 0.012],
+        "color": "#1d1e20",
+        "name": "carry strap",
+        "group": "body",
+        "yaw": 30
+      }
+    ]
   },
   "category": "Household",
   "shortName": "TBrew"

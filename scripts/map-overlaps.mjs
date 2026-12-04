@@ -7,11 +7,16 @@
 //
 // Kinds (one row per problem, up to --limit per kind, default 20):
 //   overlap   two placed things whose solids cut into each other: the editor's findOverlaps
-//             (packages/client/src/editor/overlap.ts), the same rules, joints and tolerances
+//             (packages/client/src/editor/overlap.ts), the same rules, joints and tolerances.
+//             A slim part wholly inside something thick both ways is a post through it, not
+//             a joint; trees and rocks get no joint pass at all (the user's report,
+//             2026-12-03: pine trunks, 0.4 m, stood through a truck and a barrier unflagged)
+//   canopy    a tree's drawn crown cutting into something solid, which no solid test sees
 //   building  two buildings' footprints overlap (the editor refuses these)
 //   buried    the ground comes up through a building's floor
-//   floor     something's bottom sits inside a floor slab (a slab no thicker than 0.6 m) that
-//             it stands over: a prop or wall sunk into the floor. The editor's joint rule lets
+//   floor     something's bottom sits inside a floor slab (no thicker than 0.6 m, and wider
+//             than it's thick both ways, so a wall's strip over a window isn't one) that it
+//             stands over: a prop or wall sunk into the floor. The editor's joint rule lets
 //             small ones pass as overlaps, so it's checked here on its own.
 //   ground    the ground up through a floor slab, where nothing stands at its height and no
 //             roof is over it (an underground room); or a placed prefab sunk below the lowest
@@ -93,9 +98,15 @@ const r1 = (v) => Math.round(v * 10) / 10;
 const at = (s) => `${r1(s.x)}, ${r1(s.y0)}, ${r1(s.z)}`;
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, z: (a.z + b.z) / 2, y0: Math.max(a.y0, b.y0) });
 
-/** Whether `s` has its bottom inside the floor slab `f`, standing up out of it. */
+/**
+ * Whether `s` has its bottom inside the floor slab `f`, standing up out of it. A slab is no
+ * taller than SLAB and wider than it is tall both ways: a wall's strip over a window or door
+ * (a lintel) can be as short, but it's thinner than it's tall, and a roof bearing on it isn't
+ * sunk into a floor (the user's report, 2026-12-04).
+ */
 function sunkInFloor(s, f) {
-  if (f.y1 - f.y0 > SLAB || s === f) return false;
+  const h = f.y1 - f.y0;
+  if (h > SLAB || s === f || 2 * Math.min(f.hx, f.hz) <= h) return false;
   if (s.y0 <= f.y0 + 0.01 || s.y0 >= f.y1 - SINK || s.y1 <= f.y1 + 0.01) return false;
   return lib.solidsOverlap(s, f, SINK, 0);
 }
@@ -201,7 +212,88 @@ export function checkMap(raw, id) {
   }
   rows.push(...flicker(map, prefabs, ground));
   rows.push(...insideBuildings(map, placed));
+  rows.push(...canopies(map, prefabs, placed));
   return { map, rows };
+}
+
+/**
+ * Trees' drawn crowns cutting into something solid (the user's report, 2026-12-03: trees left
+ * standing in a yard dressed round them). Crowns don't collide, so the overlap rows can't see
+ * them. Each drawn cylinder of a `nature` prefab, from 0.5 m up, against every other thing's
+ * solids, as a circle against a rectangle, more than 10 cm in, over 5 cm of height.
+ * Rows { kind: 'canopy', a, b, at, depth }.
+ */
+function canopies(map, prefabs, placed) {
+  const crowns = [];
+  const walk = (nodes, f, path) =>
+    nodes.forEach((n, i) => {
+      const p = [...path, i];
+      if (n.pitch || n.roll) return;
+      const [px, py, pz] = n.pos ?? [0, 0, 0];
+      const c = Math.cos(f.yaw);
+      const s = Math.sin(f.yaw);
+      const g = {
+        x: f.x + px * c + pz * s,
+        y: f.y + py,
+        z: f.z - px * s + pz * c,
+        yaw: f.yaw + ((n.yaw ?? 0) * Math.PI) / 180,
+      };
+      if (n.type === 'group') return walk(n.nodes, g, p);
+      if (n.type !== 'prefab') return;
+      const pf = prefabs.get(n.prefab);
+      if (!pf?.tags?.includes('nature')) return;
+      const gc = Math.cos(g.yaw);
+      const gs = Math.sin(g.yaw);
+      for (const part of pf.nodes) {
+        if (part.type !== 'cylinder' || part.collide !== false || part.pitch || part.roll) continue;
+        const [lx, ly, lz] = part.pos;
+        if (ly < 0.5) continue;
+        crowns.push({
+          path: p,
+          x: g.x + lx * gc + lz * gs,
+          z: g.z - lx * gs + lz * gc,
+          r: part.radius,
+          y0: g.y + ly,
+          y1: g.y + ly + part.height,
+        });
+      }
+    });
+  walk(map.nodes, { x: 0, y: 0, z: 0, yaw: 0 }, []);
+  const rows = [];
+  const seen = new Set();
+  for (const p of placed) {
+    const n = nodeAt(map, p.path);
+    if (n?.type === 'prefab' && prefabs.get(n.prefab)?.tags?.includes('nature')) continue;
+    for (const k of crowns) {
+      if (p.maxX < k.x - k.r || p.minX > k.x + k.r || p.maxZ < k.z - k.r || p.minZ > k.z + k.r)
+        continue;
+      const key = `${k.path.join('.')}|${p.path.join('.')}`;
+      if (seen.has(key)) continue;
+      for (const s of p.solids) {
+        if (Math.min(s.y1, k.y1) - Math.max(s.y0, k.y0) <= SINK) continue;
+        // the circle's reach into the rectangle, in the rectangle's own axes
+        const dx = k.x - s.x;
+        const dz = k.z - s.z;
+        const c = Math.cos(s.yaw);
+        const n2 = Math.sin(s.yaw);
+        const lx = dx * c - dz * n2;
+        const lz = dx * n2 + dz * c;
+        const depth =
+          k.r - Math.hypot(Math.max(Math.abs(lx) - s.hx, 0), Math.max(Math.abs(lz) - s.hz, 0));
+        if (depth <= 0.1) continue;
+        seen.add(key);
+        rows.push({
+          kind: 'canopy',
+          a: k.path,
+          b: p.path,
+          at: at({ x: k.x, y0: Math.max(s.y0, k.y0), z: k.z }),
+          depth,
+        });
+        break;
+      }
+    }
+  }
+  return rows;
 }
 
 /**
@@ -625,6 +717,7 @@ const ORDER = [
   'floor',
   'ground',
   'flicker',
+  'canopy',
 ];
 
 /** One short table: counts by kind, then up to `limit` rows of each. */

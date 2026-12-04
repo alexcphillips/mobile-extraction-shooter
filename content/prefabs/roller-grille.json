@@ -29,7 +29,7 @@
     {
       "type": "box",
       "pos": [0, 2.5, 0],
-      "size": [3.16, 0.32, 0.3],
+      "size": [3.156, 0.32, 0.3],
       "color": "housing",
       "collide": false
     },

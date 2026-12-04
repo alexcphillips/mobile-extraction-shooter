@@ -8,7 +8,217 @@
   "weight": 3,
   "rarity": "legendary",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0.015, 0.016, 0.02598],
+        "size": [0.24, 0.032, 0.17],
+        "corners": [0.012, 0.012, 0.012, 0.012],
+        "color": "#44493a",
+        "name": "base",
+        "group": "base",
+        "segments": 2,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.03, 0.0325, 0.05196],
+        "size": [0.2, 0.001, 0.09],
+        "color": "#1f2124",
+        "name": "keyboard",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.014, 0.0333, 0.02425],
+        "size": [0.19, 0.0008, 0.012],
+        "color": "#34373b",
+        "name": "key row",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.024, 0.0333, 0.04157],
+        "size": [0.19, 0.0008, 0.012],
+        "color": "#3a3d41",
+        "name": "key row",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.034, 0.0333, 0.05889],
+        "size": [0.19, 0.0008, 0.012],
+        "color": "#34373b",
+        "name": "key row",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.044, 0.0333, 0.07621],
+        "size": [0.19, 0.0008, 0.012],
+        "color": "#3a3d41",
+        "name": "key row",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.015, 0.0328, -0.02598],
+        "size": [0.05, 0.0008, 0.024],
+        "color": "#2a2d31",
+        "name": "trackpad",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.06689, 0.1094, 0.11585],
+        "size": [0.24, 0.016, 0.16],
+        "color": "#44493a",
+        "name": "lid",
+        "group": "lid",
+        "pitch": -80,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.06265, 0.11089, 0.10851],
+        "size": [0.2, 0.001, 0.13],
+        "color": "#0d1622",
+        "name": "screen",
+        "group": "lid",
+        "pitch": -80,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02762, 0.11103, 0.12783],
+        "size": [0.05, 0.0006, 0.05],
+        "color": "#1f4a7a",
+        "name": "earth",
+        "group": "screen",
+        "pitch": -80,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02372, 0.11595, 0.13108],
+        "size": [0.022, 0.0006, 0.018],
+        "color": "#2a7a4a",
+        "name": "earth land",
+        "group": "screen",
+        "pitch": -80,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.07439, 0.13072, 0.10484],
+        "size": [0.07, 0.0006, 0.003],
+        "color": "#3ce07a",
+        "name": "link line",
+        "group": "screen",
+        "pitch": -80,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.11769, 0.15042, 0.08385],
+        "size": [0.024, 0.0006, 0.008],
+        "color": "#d8dde3",
+        "name": "satellite",
+        "group": "screen",
+        "pitch": -80,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.05792, 0.06179, 0.10031],
+        "size": [0.18, 0.0006, 0.01],
+        "color": "#163a52",
+        "name": "status bar",
+        "group": "screen",
+        "pitch": -80,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.10122, 0.06179, 0.07531],
+        "size": [0.05, 0.0006, 0.006],
+        "color": "#3ce07a",
+        "name": "encrypted",
+        "group": "screen",
+        "pitch": -80,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02373, 0.16519, 0.1411],
+        "size": [0.08, 0.0006, 0.006],
+        "color": "#4aa0ff",
+        "name": "header",
+        "group": "screen",
+        "pitch": -80,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.12719, 0.016, 0.0157],
+        "size": [0.012, 0.034, 0.02],
+        "color": "#1b1c1e",
+        "name": "bumper",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.07719, 0.016, -0.1023],
+        "size": [0.012, 0.034, 0.02],
+        "color": "#1b1c1e",
+        "name": "bumper",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.12479, 0.016, -0.02586],
+        "size": [0.004, 0.014, 0.022],
+        "color": "#1b1c1e",
+        "name": "key socket",
+        "group": "key",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.13432, 0.016, -0.03136],
+        "size": [0.02, 0.008, 0.016],
+        "color": "#e8c43a",
+        "name": "crypto key",
+        "group": "key",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.13605, 0.0202, -0.03236],
+        "size": [0.012, 0.0006, 0.01],
+        "color": "#c8332e",
+        "name": "key label",
+        "group": "key",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0295, 0.016, -0.0511],
+        "size": [0.12, 0.012, 0.008],
+        "color": "#1b1c1e",
+        "name": "handle",
+        "group": "base",
+        "yaw": 30
+      }
+    ]
   },
   "shortName": "SatTerm",
   "category": "Electronics"

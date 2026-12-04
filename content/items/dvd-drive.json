@@ -8,7 +8,173 @@
   "weight": 0.5,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.00246, 0.0205, 0.00315],
+        "size": [0.146, 0.041, 0.17],
+        "color": "#9ea4ab",
+        "name": "case",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01847, 0.0414, 0.02364],
+        "size": [0.1, 0.0008, 0.07],
+        "color": "#878d94",
+        "name": "top dimple",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.0133, 0.0418, 0.06575],
+        "size": [0.05, 0.0006, 0.04],
+        "color": "#e8e8e8",
+        "name": "label",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00837, 0.0423, 0.05945],
+        "size": [0.04, 0.0005, 0.004],
+        "color": "#4a4e54",
+        "name": "label text",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01059, 0.0423, 0.0704],
+        "size": [0.03, 0.0005, 0.004],
+        "color": "#4a4e54",
+        "name": "label text",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05141, 0.0215, -0.0658],
+        "size": [0.148, 0.043, 0.008],
+        "color": "#1d1e20",
+        "name": "bezel",
+        "group": "bezel",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.0637, 0.025, -0.06204],
+        "size": [0.12, 0.012, 0.0012],
+        "color": "#2c2e31",
+        "name": "tray",
+        "group": "bezel",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.06388, 0.031, -0.06227],
+        "size": [0.12, 0.0012, 0.0012],
+        "color": "#0c0c0d",
+        "name": "tray slot",
+        "group": "bezel",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.08625, 0.025, -0.04543],
+        "size": [0.018, 0.005, 0.0008],
+        "color": "#e8e8e8",
+        "name": "dvd logo",
+        "group": "bezel",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00878, 0.012, -0.10545],
+        "size": [0.016, 0.005, 0.002],
+        "color": "#2c2e31",
+        "name": "eject",
+        "group": "bezel",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02278, 0.012, -0.09413],
+        "size": [0.004, 0.0025, 0.0008],
+        "color": "#3fd06a",
+        "name": "led",
+        "group": "bezel",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03066, 0.012, -0.08797],
+        "size": [0.0015, 0.0015, 0.0008],
+        "color": "#0c0c0d",
+        "name": "pinhole",
+        "group": "bezel",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07607, 0.012, 0.02136],
+        "radius": 0.0018,
+        "height": 0.0008,
+        "color": "#3a3d40",
+        "name": "screw hole",
+        "group": "case",
+        "sides": 5,
+        "roll": 90,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02682, 0.012, 0.08441],
+        "radius": 0.0018,
+        "height": 0.0008,
+        "color": "#3a3d40",
+        "name": "screw hole",
+        "group": "case",
+        "sides": 5,
+        "roll": 90,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03913, 0.012, -0.06865],
+        "radius": 0.0018,
+        "height": 0.0008,
+        "color": "#3a3d40",
+        "name": "screw hole",
+        "group": "case",
+        "sides": 5,
+        "roll": 90,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.08839, 0.012, -0.0056],
+        "radius": 0.0018,
+        "height": 0.0008,
+        "color": "#3a3d40",
+        "name": "screw hole",
+        "group": "case",
+        "sides": 5,
+        "roll": 90,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.07862, 0.012, 0.0519],
+        "size": [0.03, 0.006, 0.0015],
+        "color": "#141516",
+        "name": "sata",
+        "group": "back",
+        "yaw": 38
+      }
+    ]
   },
   "category": "Electronics"
 }

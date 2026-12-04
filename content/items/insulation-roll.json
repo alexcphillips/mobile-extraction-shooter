@@ -8,7 +8,140 @@
   "weight": 2,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.11, 0],
+        "radius": 0.11,
+        "height": 0.26,
+        "color": "#c9a46a",
+        "name": "roll",
+        "group": "roll",
+        "roll": 90,
+        "sides": 12,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.11829, 0.11, 0.05516],
+        "radius": 0.106,
+        "height": 0.001,
+        "color": "#f0a0b0",
+        "name": "spiral",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.11841, 0.11, 0.05521],
+        "radius": 0.0726,
+        "height": 0.001,
+        "color": "#e08898",
+        "name": "spiral",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.11854, 0.11, 0.05528],
+        "radius": 0.0352,
+        "height": 0.001,
+        "color": "#f0a0b0",
+        "name": "spiral",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.11829, 0.11, -0.05516],
+        "radius": 0.106,
+        "height": 0.001,
+        "color": "#f0a0b0",
+        "name": "spiral",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.11841, 0.11, -0.05521],
+        "radius": 0.0726,
+        "height": 0.001,
+        "color": "#e08898",
+        "name": "spiral",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.11854, 0.11, -0.05528],
+        "radius": 0.0352,
+        "height": 0.001,
+        "color": "#f0a0b0",
+        "name": "spiral",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.2195, 0],
+        "size": [0.12, 0.001, 0.04],
+        "color": "#b08a50",
+        "name": "print band",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.2202, 0],
+        "size": [0.09, 0.0008, 0.012],
+        "color": "#2a2c30",
+        "name": "print text",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.0742, 0.2202, 0.03018],
+        "size": [0.02, 0.0008, 0.018],
+        "color": "#c8332e",
+        "name": "r value",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.05494, 0.012, -0.11782],
+        "size": [0.25, 0.024, 0.06],
+        "color": "#f0a0b0",
+        "name": "loose batt",
+        "group": "roll",
+        "pitch": -10,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.05494, 0.0005, -0.11782],
+        "size": [0.249, 0.001, 0.06],
+        "color": "#b08a50",
+        "name": "flap facing",
+        "group": "roll",
+        "pitch": -10,
+        "yaw": 25
+      }
+    ]
   },
+  "view": "side",
   "category": "Industrial"
 }

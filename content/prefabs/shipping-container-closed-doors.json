@@ -134,8 +134,8 @@
     },
     {
       "type": "box",
-      "pos": [1.46, 0, 0],
-      "size": [0.08, 0.14, 8],
+      "pos": [1.46, 0.002, 0],
+      "size": [0.08, 0.138, 8],
       "color": "shipping-container-orange-dark",
       "collide": false
     },
@@ -217,8 +217,8 @@
     },
     {
       "type": "box",
-      "pos": [-1.46, 0, 0],
-      "size": [0.08, 0.14, 8],
+      "pos": [-1.46, 0.002, 0],
+      "size": [0.08, 0.138, 8],
       "color": "shipping-container-orange-dark",
       "collide": false
     },
@@ -231,8 +231,8 @@
     },
     {
       "type": "box",
-      "pos": [0, 0, 3.96],
-      "size": [2.84, 0.14, 0.08],
+      "pos": [0, 0.002, 3.96],
+      "size": [2.84, 0.138, 0.08],
       "color": "shipping-container-orange-dark",
       "collide": false
     },
@@ -252,8 +252,8 @@
     },
     {
       "type": "box",
-      "pos": [1.4, 0, 3.9],
-      "size": [0.204, 0.138, 0.204],
+      "pos": [1.4, 0.004, 3.9],
+      "size": [0.204, 0.134, 0.204],
       "color": "container-steel",
       "collide": false
     },
@@ -273,8 +273,8 @@
     },
     {
       "type": "box",
-      "pos": [-1.4, 0, 3.9],
-      "size": [0.204, 0.138, 0.204],
+      "pos": [-1.4, 0.004, 3.9],
+      "size": [0.204, 0.134, 0.204],
       "color": "container-steel",
       "collide": false
     },
@@ -287,8 +287,8 @@
     },
     {
       "type": "box",
-      "pos": [0, 0, -3.96],
-      "size": [2.84, 0.14, 0.08],
+      "pos": [0, 0.002, -3.96],
+      "size": [2.84, 0.138, 0.08],
       "color": "shipping-container-orange-dark",
       "collide": false
     },
@@ -308,8 +308,8 @@
     },
     {
       "type": "box",
-      "pos": [1.4, 0, -3.9],
-      "size": [0.204, 0.138, 0.204],
+      "pos": [1.4, 0.004, -3.9],
+      "size": [0.204, 0.134, 0.204],
       "color": "container-steel",
       "collide": false
     },
@@ -329,8 +329,8 @@
     },
     {
       "type": "box",
-      "pos": [-1.4, 0, -3.9],
-      "size": [0.204, 0.138, 0.204],
+      "pos": [-1.4, 0.004, -3.9],
+      "size": [0.204, 0.134, 0.204],
       "color": "container-steel",
       "collide": false
     },

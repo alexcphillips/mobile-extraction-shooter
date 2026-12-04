@@ -8,7 +8,267 @@
   "weight": 0.1,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.0005, 0],
+        "size": [0.2, 0.001, 0.3],
+        "color": "#284368",
+        "name": "back cover",
+        "group": "folder",
+        "yaw": -4
+      },
+      {
+        "type": "box",
+        "pos": [-0.03886, 0.0005, -0.1611],
+        "size": [0.07, 0.001, 0.016],
+        "color": "#284368",
+        "name": "tab",
+        "group": "folder",
+        "yaw": -4
+      },
+      {
+        "type": "box",
+        "pos": [0.0077, 0.0016, 0.00455],
+        "size": [0.194, 0.0012, 0.29],
+        "color": "#f2efe6",
+        "name": "papers",
+        "group": "folder",
+        "yaw": -4
+      },
+      {
+        "type": "box",
+        "pos": [-0.00399, 0.0029, -0.00028],
+        "size": [0.188, 0.001, 0.298],
+        "color": "#2f4f7a",
+        "name": "front cover",
+        "group": "folder",
+        "yaw": -4
+      },
+      {
+        "type": "panel",
+        "pos": [0.00438, 0.0036, -0.11999],
+        "size": [0.12, 0.02],
+        "color": "#f2efe6",
+        "name": "label",
+        "group": "folder",
+        "yaw": -4
+      },
+      {
+        "type": "panel",
+        "pos": [0.00438, 0.0038, -0.11999],
+        "size": [0.08, 0.004],
+        "color": "#3a3d42",
+        "name": "label text",
+        "group": "folder",
+        "yaw": -4
+      },
+      {
+        "type": "box",
+        "pos": [-0.0407, 0.0041, -0.06299],
+        "size": [0.075, 0.001, 0.06],
+        "color": "#f2f2ee",
+        "name": "photo",
+        "group": "photos",
+        "yaw": -10
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0407, 0.0048, -0.06299],
+        "size": [0.067, 0.052],
+        "color": "#5a6470",
+        "name": "image",
+        "group": "photos",
+        "yaw": -10
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03073, 0.005, -0.0623],
+        "points": [
+          [0.008, 0],
+          [0.004, 0.00693],
+          [-0.004, 0.00693],
+          [-0.008, 0],
+          [-0.004, -0.00693],
+          [0.004, -0.00693]
+        ],
+        "color": "#1d1e20",
+        "name": "subject",
+        "group": "photos",
+        "yaw": -10
+      },
+      {
+        "type": "panel",
+        "pos": [-0.06006, 0.005, -0.0443],
+        "size": [0.025, 0.004],
+        "color": "#f2c11a",
+        "name": "timestamp",
+        "group": "photos",
+        "yaw": -10
+      },
+      {
+        "type": "box",
+        "pos": [0.04409, 0.0041, -0.05706],
+        "size": [0.075, 0.001, 0.06],
+        "color": "#f2f2ee",
+        "name": "photo",
+        "group": "photos",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04409, 0.0048, -0.05706],
+        "size": [0.067, 0.052],
+        "color": "#4a5a4a",
+        "name": "image",
+        "group": "photos",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [0.05406, 0.005, -0.05637],
+        "points": [
+          [0.008, 0],
+          [0.004, 0.00693],
+          [-0.004, 0.00693],
+          [-0.008, 0],
+          [-0.004, -0.00693],
+          [0.004, -0.00693]
+        ],
+        "color": "#1d1e20",
+        "name": "subject",
+        "group": "photos",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [0.02474, 0.005, -0.03837],
+        "size": [0.025, 0.004],
+        "color": "#f2c11a",
+        "name": "timestamp",
+        "group": "photos",
+        "yaw": -5
+      },
+      {
+        "type": "box",
+        "pos": [-0.04594, 0.0041, 0.01182],
+        "size": [0.075, 0.001, 0.06],
+        "color": "#f2f2ee",
+        "name": "photo",
+        "group": "photos"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04594, 0.0048, 0.01182],
+        "size": [0.067, 0.052],
+        "color": "#6a6a72",
+        "name": "image",
+        "group": "photos"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03596, 0.005, 0.01252],
+        "points": [
+          [0.008, 0],
+          [0.004, 0.00693],
+          [-0.004, 0.00693],
+          [-0.008, 0],
+          [-0.004, -0.00693],
+          [0.004, -0.00693]
+        ],
+        "color": "#1d1e20",
+        "name": "subject",
+        "group": "photos"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.06529, 0.005, 0.03052],
+        "size": [0.025, 0.004],
+        "color": "#f2c11a",
+        "name": "timestamp",
+        "group": "photos"
+      },
+      {
+        "type": "box",
+        "pos": [0.03886, 0.0041, 0.01775],
+        "size": [0.075, 0.001, 0.06],
+        "color": "#f2f2ee",
+        "name": "photo",
+        "group": "photos",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.03886, 0.0048, 0.01775],
+        "size": [0.067, 0.052],
+        "color": "#3a4a5a",
+        "name": "image",
+        "group": "photos",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.04883, 0.005, 0.01845],
+        "points": [
+          [0.008, 0],
+          [0.004, 0.00693],
+          [-0.004, 0.00693],
+          [-0.008, 0],
+          [-0.004, -0.00693],
+          [0.004, -0.00693]
+        ],
+        "color": "#1d1e20",
+        "name": "subject",
+        "group": "photos",
+        "yaw": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0.0195, 0.005, 0.03645],
+        "size": [0.025, 0.004],
+        "color": "#f2c11a",
+        "name": "timestamp",
+        "group": "photos",
+        "yaw": 5
+      },
+      {
+        "type": "box",
+        "pos": [0.0023, 0.0041, 0.11043],
+        "size": [0.13, 0.001, 0.06],
+        "color": "#d8e4c8",
+        "name": "map snippet",
+        "group": "map",
+        "yaw": -8
+      },
+      {
+        "type": "panel",
+        "pos": [0.0023, 0.0048, 0.11043],
+        "size": [0.12, 0.004],
+        "color": "#c9a043",
+        "name": "road",
+        "group": "map",
+        "yaw": 16
+      },
+      {
+        "type": "panel",
+        "pos": [0.0226, 0.005, 0.10684],
+        "points": [
+          [0.008, 0],
+          [0.00566, 0.00566],
+          [0, 0.008],
+          [-0.00566, 0.00566],
+          [-0.008, 0],
+          [-0.00566, -0.00566],
+          [0, -0.008],
+          [0.00566, -0.00566]
+        ],
+        "color": "#c8332e",
+        "name": "target",
+        "group": "map",
+        "yaw": -4
+      }
+    ]
   },
+  "view": "top",
   "category": "Intel"
 }

@@ -8,7 +8,235 @@
   "weight": 0.5,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.01231, 0.12, 0.01576],
+        "size": [0.2, 0.24, 0.16],
+        "color": "#c9ced4",
+        "name": "body",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01231, 0.243, 0.01576],
+        "size": [0.19, 0.006, 0.15],
+        "color": "#a9b0b8",
+        "name": "top rail",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03725, 0.17, -0.04767],
+        "size": [0.18, 0.12, 0.001],
+        "color": "#a9b0b8",
+        "name": "front panel",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07757, 0.2, -0.01807],
+        "radius": 0.018,
+        "height": 0.004,
+        "color": "#1d1e20",
+        "name": "pressure gauge",
+        "group": "controls",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07911, 0.2, -0.02004],
+        "radius": 0.015,
+        "height": 0.001,
+        "color": "#f2f2ee",
+        "name": "gauge face",
+        "group": "controls",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.08191, 0.203, -0.01875],
+        "size": [0.0015, 0.012, 0.0006],
+        "color": "#c8332e",
+        "name": "gauge needle",
+        "group": "controls",
+        "roll": 40,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.07475, 0.205, -0.02421],
+        "size": [0.006, 0.003, 0.0006],
+        "color": "#3fa05a",
+        "name": "gauge green",
+        "group": "controls",
+        "roll": -30,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01515, 0.205, -0.06811],
+        "size": [0.016, 0.01, 0.004],
+        "color": "#1d1e20",
+        "name": "button",
+        "group": "controls",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00455, 0.205, -0.08351],
+        "size": [0.016, 0.01, 0.004],
+        "color": "#1d1e20",
+        "name": "button",
+        "group": "controls",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.02093, 0.205, -0.09503],
+        "size": [0.004, 0.004, 0.002],
+        "color": "#f2a03a",
+        "name": "power light",
+        "group": "controls",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04617, 0.13, -0.0591],
+        "radius": 0.026,
+        "height": 0.02,
+        "color": "#a9b0b8",
+        "name": "group head",
+        "group": "brew",
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.04063, 0.13, -0.05201],
+        "size": [0.03, 0.02, 0.012],
+        "color": "#a9b0b8",
+        "name": "group neck",
+        "group": "brew",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04617, 0.112, -0.0591],
+        "radius": 0.028,
+        "height": 0.016,
+        "color": "#c9ced4",
+        "name": "portafilter",
+        "group": "brew",
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.08465, 0.108, -0.10835],
+        "radius": 0.009,
+        "height": 0.07543,
+        "color": "#1d1e20",
+        "name": "portafilter handle",
+        "group": "brew",
+        "sides": 6,
+        "pitch": 96.08853,
+        "yaw": 218
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04617, 0.098, -0.0591],
+        "radius": 0.006,
+        "height": 0.014,
+        "color": "#a9b0b8",
+        "name": "spout",
+        "group": "brew",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02979, 0.105, -0.11211],
+        "radius": 0.004,
+        "height": 0.09341,
+        "color": "#c9ced4",
+        "name": "steam wand",
+        "group": "brew",
+        "sides": 5,
+        "pitch": 164.47589,
+        "yaw": 181.1301
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02819, 0.215, -0.10198],
+        "radius": 0.01,
+        "height": 0.01,
+        "color": "#1d1e20",
+        "name": "steam knob",
+        "group": "brew",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05233, 0.015, -0.06698],
+        "size": [0.18, 0.03, 0.06],
+        "color": "#a9b0b8",
+        "name": "drip tray",
+        "group": "tray",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05233, 0.0305, -0.06698],
+        "size": [0.17, 0.001, 0.05],
+        "color": "#1d1e20",
+        "name": "tray grate",
+        "group": "tray",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04925, 0.05, -0.06304],
+        "radius": 0.02,
+        "height": 0.038,
+        "color": "#f2f2ee",
+        "name": "cup",
+        "group": "cup",
+        "sides": 8,
+        "radiusTop": 0.024,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04925, 0.0693, -0.06304],
+        "radius": 0.0215,
+        "height": 0.0008,
+        "color": "#c8904a",
+        "name": "crema",
+        "group": "cup",
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02798, 0.052, -0.07966],
+        "size": [0.01, 0.014, 0.004],
+        "color": "#f2f2ee",
+        "name": "cup handle",
+        "group": "cup",
+        "yaw": 38
+      }
+    ]
   },
+  "view": "side",
   "category": "Household"
 }

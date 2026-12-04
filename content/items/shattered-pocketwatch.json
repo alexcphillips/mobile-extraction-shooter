@@ -1,0 +1,404 @@
+{
+  "formatVersion": 13,
+  "id": "shattered-pocketwatch",
+  "name": "Shattered pocketwatch",
+  "type": "loot",
+  "size": [1, 1],
+  "value": 300,
+  "weight": 0.15,
+  "rarity": "common",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.006, 0],
+        "radius": 0.024,
+        "height": 0.012,
+        "color": "#c99a2e",
+        "name": "case",
+        "group": "case",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0125, 0],
+        "radius": 0.024,
+        "height": 0.002,
+        "color": "#f0cc63",
+        "name": "bezel",
+        "group": "case",
+        "sides": 12,
+        "radiusTop": 0.0215
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0134, 0],
+        "radius": 0.0205,
+        "height": 0.0008,
+        "color": "#f3ecd9",
+        "name": "dial",
+        "group": "dial",
+        "sides": 12
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0139, -0.0165],
+        "size": [0.0016, 0.005],
+        "color": "#1d1a16",
+        "name": "marker 0",
+        "group": "dial"
+      },
+      {
+        "type": "panel",
+        "pos": [0.00825, 0.0139, -0.01429],
+        "size": [0.0016, 0.0035],
+        "color": "#1d1a16",
+        "name": "marker 30",
+        "group": "dial",
+        "yaw": -30
+      },
+      {
+        "type": "panel",
+        "pos": [0.01429, 0.0139, -0.00825],
+        "size": [0.0016, 0.0035],
+        "color": "#1d1a16",
+        "name": "marker 60",
+        "group": "dial",
+        "yaw": -60
+      },
+      {
+        "type": "panel",
+        "pos": [0.0165, 0.0139, 0],
+        "size": [0.0016, 0.005],
+        "color": "#1d1a16",
+        "name": "marker 90",
+        "group": "dial",
+        "yaw": -90
+      },
+      {
+        "type": "panel",
+        "pos": [0.01429, 0.0139, 0.00825],
+        "size": [0.0016, 0.0035],
+        "color": "#1d1a16",
+        "name": "marker 120",
+        "group": "dial",
+        "yaw": -120
+      },
+      {
+        "type": "panel",
+        "pos": [0.00825, 0.0139, 0.01429],
+        "size": [0.0016, 0.0035],
+        "color": "#1d1a16",
+        "name": "marker 150",
+        "group": "dial",
+        "yaw": -150
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0139, 0.0165],
+        "size": [0.0016, 0.005],
+        "color": "#1d1a16",
+        "name": "marker 180",
+        "group": "dial",
+        "yaw": -180
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00825, 0.0139, 0.01429],
+        "size": [0.0016, 0.0035],
+        "color": "#1d1a16",
+        "name": "marker 210",
+        "group": "dial",
+        "yaw": -210
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01429, 0.0139, 0.00825],
+        "size": [0.0016, 0.0035],
+        "color": "#1d1a16",
+        "name": "marker 240",
+        "group": "dial",
+        "yaw": -240
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0165, 0.0139, 0],
+        "size": [0.0016, 0.005],
+        "color": "#1d1a16",
+        "name": "marker 270",
+        "group": "dial",
+        "yaw": -270
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01429, 0.0139, -0.00825],
+        "size": [0.0016, 0.0035],
+        "color": "#1d1a16",
+        "name": "marker 300",
+        "group": "dial",
+        "yaw": -300
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00825, 0.0139, -0.01429],
+        "size": [0.0016, 0.0035],
+        "color": "#1d1a16",
+        "name": "marker 330",
+        "group": "dial",
+        "yaw": -330
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0139, 0.0085],
+        "size": [0.006, 0.006],
+        "color": "#d9d0b8",
+        "name": "sub dial",
+        "group": "dial",
+        "yaw": 45
+      },
+      {
+        "type": "panel",
+        "pos": [0.00246, 0.0142, 0.00365],
+        "size": [0.0018, 0.011],
+        "color": "#1d1a16",
+        "name": "hour hand",
+        "group": "dial",
+        "yaw": -146
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00505, 0.0145, -0.00455],
+        "size": [0.0012, 0.017],
+        "color": "#1d1a16",
+        "name": "minute hand",
+        "group": "dial",
+        "yaw": -312
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0148, 0],
+        "radius": 0.0013,
+        "height": 0.0006,
+        "color": "#f0cc63",
+        "name": "hub",
+        "group": "dial",
+        "sides": 5
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0161, 0],
+        "points": [
+          [0.004, 0.003],
+          [0.013, 0.004],
+          [0.016, 0.012],
+          [0.008, 0.014]
+        ],
+        "color": "#3a3630",
+        "name": "missing glass",
+        "group": "glass"
+      },
+      {
+        "type": "panel",
+        "pos": [0.00424, 0.0163, 0.01734],
+        "size": [0.0008, 0.022],
+        "color": "#ffffff",
+        "name": "crack",
+        "group": "glass",
+        "yaw": -200
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00046, 0.0163, 0.01008],
+        "size": [0.0008, 0.018],
+        "color": "#ffffff",
+        "name": "crack",
+        "group": "glass",
+        "yaw": -250
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00066, 0.0163, 0.002],
+        "size": [0.0008, 0.02],
+        "color": "#ffffff",
+        "name": "crack",
+        "group": "glass",
+        "yaw": -300
+      },
+      {
+        "type": "panel",
+        "pos": [0.00561, 0.0163, 0.00042],
+        "size": [0.0008, 0.014],
+        "color": "#ffffff",
+        "name": "crack",
+        "group": "glass",
+        "yaw": -340
+      },
+      {
+        "type": "panel",
+        "pos": [0.012, 0.0163, 0.01393],
+        "size": [0.0008, 0.016],
+        "color": "#ffffff",
+        "name": "crack",
+        "group": "glass",
+        "yaw": -150
+      },
+      {
+        "type": "panel",
+        "pos": [0.01391, 0.0163, 0.00804],
+        "size": [0.0008, 0.012],
+        "color": "#ffffff",
+        "name": "crack",
+        "group": "glass",
+        "yaw": -100
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0166, 0],
+        "points": [
+          [-0.012, -0.004],
+          [-0.004, -0.01],
+          [-0.008, 0.002]
+        ],
+        "color": "#cfe6ee",
+        "name": "shard glint",
+        "group": "glass"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0166, 0],
+        "points": [
+          [0.002, 0.012],
+          [-0.006, 0.016],
+          [-0.003, 0.008]
+        ],
+        "color": "#cfe6ee",
+        "name": "shard glint",
+        "group": "glass"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.006, -0.0255],
+        "radius": 0.003,
+        "height": 0.005,
+        "color": "#c99a2e",
+        "name": "pendant",
+        "group": "crown",
+        "sides": 6,
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.006, -0.03],
+        "radius": 0.0035,
+        "height": 0.004,
+        "color": "#f0cc63",
+        "name": "crown",
+        "group": "crown",
+        "sides": 8,
+        "pitch": 90
+      },
+      {
+        "type": "box",
+        "pos": [-0.00724, 0.006, -0.03544],
+        "size": [0.0045, 0.0018, 0.0016],
+        "color": "#f0cc63",
+        "name": "bow",
+        "group": "crown",
+        "yaw": 75
+      },
+      {
+        "type": "box",
+        "pos": [-0.0053, 0.006, -0.0388],
+        "size": [0.0045, 0.0022, 0.0016],
+        "color": "#f0cc63",
+        "name": "bow",
+        "group": "crown",
+        "yaw": 45
+      },
+      {
+        "type": "box",
+        "pos": [-0.00194, 0.006, -0.04074],
+        "size": [0.0045, 0.0018, 0.0016],
+        "color": "#f0cc63",
+        "name": "bow",
+        "group": "crown",
+        "yaw": 15
+      },
+      {
+        "type": "box",
+        "pos": [0.00194, 0.006, -0.04074],
+        "size": [0.0045, 0.0022, 0.0016],
+        "color": "#f0cc63",
+        "name": "bow",
+        "group": "crown",
+        "yaw": -15
+      },
+      {
+        "type": "box",
+        "pos": [0.0053, 0.006, -0.0388],
+        "size": [0.0045, 0.0018, 0.0016],
+        "color": "#f0cc63",
+        "name": "bow",
+        "group": "crown",
+        "yaw": -45
+      },
+      {
+        "type": "box",
+        "pos": [0.00724, 0.006, -0.03544],
+        "size": [0.0045, 0.0022, 0.0016],
+        "color": "#f0cc63",
+        "name": "bow",
+        "group": "crown",
+        "yaw": -75
+      },
+      {
+        "type": "box",
+        "pos": [-0.004, 0.0015, -0.042],
+        "size": [0.006, 0.0018, 0.0028],
+        "color": "#c99a2e",
+        "name": "chain",
+        "group": "chain",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [-0.0095, 0.002, -0.0432],
+        "size": [0.006, 0.0025, 0.0018],
+        "color": "#c99a2e",
+        "name": "chain",
+        "group": "chain",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [-0.015, 0.0015, -0.0444],
+        "size": [0.006, 0.0018, 0.0028],
+        "color": "#c99a2e",
+        "name": "chain",
+        "group": "chain",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [-0.0205, 0.002, -0.0456],
+        "size": [0.006, 0.0025, 0.0018],
+        "color": "#c99a2e",
+        "name": "chain",
+        "group": "chain",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [-0.026, 0.0015, -0.0468],
+        "size": [0.006, 0.0018, 0.0028],
+        "color": "#c99a2e",
+        "name": "chain",
+        "group": "chain",
+        "yaw": 12
+      }
+    ]
+  },
+  "view": "top",
+  "shortName": "PWatch",
+  "category": "Craftwork"
+}

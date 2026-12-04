@@ -305,7 +305,7 @@ export function oldQuay({ C }) {
     yaw: -32,
     nodes: [
       ided('oq-jib', box(-7, -0.6, 7, 0.6, 0, 1.1, C.crane)),
-      ided('oq-jib-lattice', drawn(-7, -0.62, 7, 0.62, 0.3, 0.8, C['crane-dark'])),
+      ided('oq-jib-lattice', drawn(-6.98, -0.62, 6.98, 0.62, 0.3, 0.8, C['crane-dark'])), // 2 cm short of the beam's ends: one end face, no tearing
     ],
   });
   // fallen wall slabs at angles, a three-walled hut, concrete blocks

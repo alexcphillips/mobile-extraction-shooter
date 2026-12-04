@@ -8,7 +8,521 @@
   "weight": 8,
   "rarity": "mythic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.1, 0],
+        "size": [0.42, 0.2, 0.3],
+        "color": "#1b1d21",
+        "name": "chassis",
+        "group": "chassis",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.07525, 0.1, -0.13034],
+        "size": [0.4, 0.18, 0.001],
+        "color": "#2a2d33",
+        "name": "front panel",
+        "group": "chassis",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.19231, 0.155, -0.0631],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.21849, 0.155, -0.04844],
+        "size": [0.006, 0.03],
+        "color": "#6ff4ff",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.18212, 0.143, -0.06944],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.11437, 0.155, -0.1081],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.14055, 0.155, -0.09344],
+        "size": [0.006, 0.03],
+        "color": "#1fc8b4",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10418, 0.143, -0.11444],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03643, 0.155, -0.1531],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.06261, 0.155, -0.13844],
+        "size": [0.006, 0.03],
+        "color": "#1fc8b4",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02624, 0.143, -0.15944],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.04151, 0.155, -0.1981],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.01533, 0.155, -0.18344],
+        "size": [0.006, 0.03],
+        "color": "#6ff4ff",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.05171, 0.143, -0.20444],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.19231, 0.103, -0.0631],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.21849, 0.103, -0.04844],
+        "size": [0.006, 0.03],
+        "color": "#1fc8b4",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.18212, 0.091, -0.06944],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.11437, 0.103, -0.1081],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.14055, 0.103, -0.09344],
+        "size": [0.006, 0.03],
+        "color": "#1fc8b4",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10418, 0.091, -0.11444],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03643, 0.103, -0.1531],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.06261, 0.103, -0.13844],
+        "size": [0.006, 0.03],
+        "color": "#6ff4ff",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02624, 0.091, -0.15944],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.04151, 0.103, -0.1981],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.01533, 0.103, -0.18344],
+        "size": [0.006, 0.03],
+        "color": "#1fc8b4",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.05171, 0.091, -0.20444],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.19231, 0.051, -0.0631],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.21849, 0.051, -0.04844],
+        "size": [0.006, 0.03],
+        "color": "#1fc8b4",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.18212, 0.039, -0.06944],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.11437, 0.051, -0.1081],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.14055, 0.051, -0.09344],
+        "size": [0.006, 0.03],
+        "color": "#6ff4ff",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10418, 0.039, -0.11444],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03643, 0.051, -0.1531],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.06261, 0.051, -0.13844],
+        "size": [0.006, 0.03],
+        "color": "#1fc8b4",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02624, 0.039, -0.15944],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.04151, 0.051, -0.1981],
+        "size": [0.08, 0.044],
+        "color": "#3a3f47",
+        "name": "drive sled",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.01533, 0.051, -0.18344],
+        "size": [0.006, 0.03],
+        "color": "#1fc8b4",
+        "name": "sled light",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.05171, 0.039, -0.20444],
+        "size": [0.04, 0.005],
+        "color": "#555b64",
+        "name": "sled handle",
+        "group": "bays",
+        "pitch": -90,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0756, 0.009, -0.13094],
+        "size": [0.4, 0.008, 0.0008],
+        "color": "#1fc8b4",
+        "name": "brand bar",
+        "group": "chassis",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.203, 0],
+        "size": [0.32, 0.006, 0.2],
+        "color": "#d9b04a",
+        "name": "top plate",
+        "group": "lattice",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06928, 0.266, 0.04],
+        "radius": 0.022,
+        "height": 0.12,
+        "color": "#9ef8ff",
+        "name": "crystal",
+        "group": "lattice",
+        "sides": 6,
+        "radiusTop": 0.012,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06928, 0.338, 0.04],
+        "radius": 0.012,
+        "height": 0.024,
+        "color": "#9ef8ff",
+        "name": "crystal tip",
+        "group": "lattice",
+        "sides": 6,
+        "radiusTop": 0,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.286, 0],
+        "radius": 0.022,
+        "height": 0.16,
+        "color": "#6ff4ff",
+        "name": "crystal",
+        "group": "lattice",
+        "sides": 6,
+        "radiusTop": 0.012,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.378, 0],
+        "radius": 0.012,
+        "height": 0.024,
+        "color": "#6ff4ff",
+        "name": "crystal tip",
+        "group": "lattice",
+        "sides": 6,
+        "radiusTop": 0,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.06928, 0.261, -0.04],
+        "radius": 0.022,
+        "height": 0.11,
+        "color": "#9ef8ff",
+        "name": "crystal",
+        "group": "lattice",
+        "sides": 6,
+        "radiusTop": 0.012,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.06928, 0.328, -0.04],
+        "radius": 0.012,
+        "height": 0.024,
+        "color": "#9ef8ff",
+        "name": "crystal tip",
+        "group": "lattice",
+        "sides": 6,
+        "radiusTop": 0,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.1299, 0.29, 0.075],
+        "size": [0.012, 0.17, 0.012],
+        "color": "#d9b04a",
+        "name": "frame post",
+        "group": "lattice",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.1299, 0.29, -0.075],
+        "size": [0.012, 0.17, 0.012],
+        "color": "#d9b04a",
+        "name": "frame post",
+        "group": "lattice",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.378, 0],
+        "size": [0.312, 0.01, 0.012],
+        "color": "#d9b04a",
+        "name": "frame bar",
+        "group": "lattice",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.25033, 0.1, -0.00558],
+        "size": [0.008, 0.12, 0.016],
+        "color": "#2a2d33",
+        "name": "handle",
+        "group": "chassis",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.12033, 0.1, -0.21958],
+        "size": [0.008, 0.12, 0.016],
+        "color": "#2a2d33",
+        "name": "handle",
+        "group": "chassis",
+        "yaw": 30
+      }
+    ]
   },
   "shortName": "VTX QStorage",
   "category": "Electronics"

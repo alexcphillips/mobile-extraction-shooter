@@ -8,7 +8,154 @@
   "weight": 5,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.11, 0],
+        "radius": 0.1,
+        "height": 0.24,
+        "color": "#b9c0c6",
+        "name": "housing",
+        "group": "housing",
+        "roll": 90,
+        "sides": 12,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.11276, 0.11, 0.04104],
+        "radius": 0.112,
+        "height": 0.01,
+        "color": "#9aa3ab",
+        "name": "flange",
+        "group": "housing",
+        "roll": 90,
+        "sides": 12,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.11276, 0.11, -0.04104],
+        "radius": 0.112,
+        "height": 0.01,
+        "color": "#9aa3ab",
+        "name": "flange",
+        "group": "housing",
+        "roll": 90,
+        "sides": 12,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.11793, 0.11, 0.04292],
+        "radius": 0.096,
+        "height": 0.001,
+        "color": "#1a1b1d",
+        "name": "throat",
+        "group": "fan",
+        "roll": 90,
+        "sides": 12,
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.11859, 0.11, 0.04316],
+        "size": [0.0008, 0.17, 0.04],
+        "color": "#5a5f66",
+        "name": "blades",
+        "group": "fan",
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.11859, 0.11, 0.04316],
+        "size": [0.0008, 0.17, 0.04],
+        "color": "#5a5f66",
+        "name": "blades",
+        "group": "fan",
+        "pitch": 60,
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.11859, 0.11, 0.04316],
+        "size": [0.0008, 0.17, 0.04],
+        "color": "#5a5f66",
+        "name": "blades",
+        "group": "fan",
+        "pitch": 120,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.11915, 0.11, 0.04337],
+        "radius": 0.026,
+        "height": 0.002,
+        "color": "#8a929b",
+        "name": "hub",
+        "group": "fan",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [0.01879, 0.23, -0.00684],
+        "size": [0.07, 0.04, 0.06],
+        "color": "#3a3d42",
+        "name": "junction box",
+        "group": "motor",
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [0.00836, 0.235, -0.0355],
+        "size": [0.04, 0.02, 0.001],
+        "color": "#f2f2ee",
+        "name": "rating plate",
+        "group": "motor",
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.03437, 0.11, -0.09444],
+        "size": [0.08, 0.012, 0.001],
+        "color": "#f2c11a",
+        "name": "airflow arrow",
+        "group": "housing",
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.06578, 0.005, 0.02394],
+        "size": [0.03, 0.01, 0.22],
+        "color": "#9aa3ab",
+        "name": "foot bracket",
+        "group": "base",
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [0.06578, 0.005, -0.02394],
+        "size": [0.03, 0.01, 0.22],
+        "color": "#9aa3ab",
+        "name": "foot bracket",
+        "group": "base",
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.09248, 0.117, -0.00174],
+        "radius": 0.005,
+        "height": 0.2427,
+        "color": "#1a1b1d",
+        "name": "cable",
+        "group": "motor",
+        "sides": 5,
+        "pitch": 158.62405,
+        "yaw": 67.29061
+      }
+    ]
   },
   "shortName": "Duct fan",
   "category": "Industrial"

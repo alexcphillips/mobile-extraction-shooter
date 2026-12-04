@@ -8,8 +8,165 @@
   "weight": 0.5,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [-0.02, 0.006, 0.012],
+        "radius": 0.03,
+        "height": 0.012,
+        "color": "#a9b0b8",
+        "name": "teeth",
+        "group": "gears",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02, 0.006, 0.012],
+        "radius": 0.03,
+        "height": 0.0118,
+        "color": "#a9b0b8",
+        "name": "teeth",
+        "group": "gears",
+        "sides": 8,
+        "yaw": 22.5
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02, 0.0122, 0.012],
+        "radius": 0.0216,
+        "height": 0.0006,
+        "color": "#8a929b",
+        "name": "web",
+        "group": "gears",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02, 0.0135, 0.012],
+        "radius": 0.009,
+        "height": 0.003,
+        "color": "#a9b0b8",
+        "name": "hub",
+        "group": "gears",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02, 0.0152, 0.012],
+        "radius": 0.0042,
+        "height": 0.0006,
+        "color": "#3a3d41",
+        "name": "bore",
+        "group": "gears",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.031, 0.006, 0.004],
+        "radius": 0.022,
+        "height": 0.012,
+        "color": "#c9a043",
+        "name": "teeth",
+        "group": "gears",
+        "sides": 8,
+        "yaw": 9
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.031, 0.006, 0.004],
+        "radius": 0.022,
+        "height": 0.0118,
+        "color": "#c9a043",
+        "name": "teeth",
+        "group": "gears",
+        "sides": 8,
+        "yaw": 31.5
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.031, 0.0122, 0.004],
+        "radius": 0.01584,
+        "height": 0.0006,
+        "color": "#a8862e",
+        "name": "web",
+        "group": "gears",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.031, 0.0135, 0.004],
+        "radius": 0.0066,
+        "height": 0.003,
+        "color": "#c9a043",
+        "name": "hub",
+        "group": "gears",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.031, 0.0152, 0.004],
+        "radius": 0.00308,
+        "height": 0.0006,
+        "color": "#3a3d41",
+        "name": "bore",
+        "group": "gears",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.018, 0.006, -0.034],
+        "radius": 0.015,
+        "height": 0.012,
+        "color": "#a9b0b8",
+        "name": "teeth",
+        "group": "gears",
+        "sides": 8,
+        "yaw": 4
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.018, 0.006, -0.034],
+        "radius": 0.015,
+        "height": 0.0118,
+        "color": "#a9b0b8",
+        "name": "teeth",
+        "group": "gears",
+        "sides": 8,
+        "yaw": 26.5
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.018, 0.0122, -0.034],
+        "radius": 0.0108,
+        "height": 0.0006,
+        "color": "#8a929b",
+        "name": "web",
+        "group": "gears",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.018, 0.0135, -0.034],
+        "radius": 0.0045,
+        "height": 0.003,
+        "color": "#a9b0b8",
+        "name": "hub",
+        "group": "gears",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.018, 0.0152, -0.034],
+        "radius": 0.0021,
+        "height": 0.0006,
+        "color": "#3a3d41",
+        "name": "bore",
+        "group": "gears",
+        "sides": 6
+      }
+    ]
   },
+  "view": "top",
   "shortName": "Gears",
   "category": "Industrial"
 }

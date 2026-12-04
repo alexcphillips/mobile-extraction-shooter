@@ -8,7 +8,174 @@
   "weight": 6,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "rings": [
+          [0, 0.05, 0.05],
+          [0.015, 0.068, 0.068],
+          [0.04, 0.07, 0.07],
+          [0.48, 0.07, 0.07],
+          [0.52, 0.06, 0.06],
+          [0.545, 0.03, 0.03]
+        ],
+        "color": "#2f5a9a",
+        "name": "tank",
+        "group": "tank",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "rings": [
+          [0.44, 0.0712, 0.0712],
+          [0.47, 0.0712, 0.0712]
+        ],
+        "color": "#f2f2ee",
+        "name": "shoulder band",
+        "group": "tank",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0176, 0.28, -0.03048],
+        "size": [0.05, 0.12, 0.001],
+        "color": "#f2f2ee",
+        "name": "label",
+        "group": "tank",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0179, 0.32, -0.031],
+        "size": [0.04, 0.005, 0.0006],
+        "color": "#24487c",
+        "name": "label text",
+        "group": "tank",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0179, 0.3, -0.031],
+        "size": [0.03, 0.005, 0.0006],
+        "color": "#1d1e20",
+        "name": "label text",
+        "group": "tank",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0179, 0.285, -0.031],
+        "size": [0.034, 0.005, 0.0006],
+        "color": "#1d1e20",
+        "name": "label text",
+        "group": "tank",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0179, 0.25, -0.031],
+        "size": [0.024, 0.016, 0.0006],
+        "color": "#f2c11a",
+        "name": "label text",
+        "group": "tank",
+        "yaw": 30
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "rings": [
+          [0, 0.072, 0.072],
+          [0.03, 0.072, 0.072]
+        ],
+        "color": "#1d1e20",
+        "name": "boot",
+        "group": "tank",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.555, 0],
+        "radius": 0.012,
+        "height": 0.02,
+        "color": "#c2c7cc",
+        "name": "neck",
+        "group": "valve",
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.575, 0],
+        "size": [0.03, 0.024, 0.024],
+        "color": "#c2c7cc",
+        "name": "valve body",
+        "group": "valve",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02078, 0.575, -0.012],
+        "radius": 0.016,
+        "height": 0.006,
+        "color": "#1d1e20",
+        "name": "handwheel",
+        "group": "valve",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01, 0.58, -0.01732],
+        "radius": 0.014,
+        "height": 0.008,
+        "color": "#c2c7cc",
+        "name": "gauge",
+        "group": "valve",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01225, 0.58, -0.02122],
+        "radius": 0.012,
+        "height": 0.001,
+        "color": "#f2f2ee",
+        "name": "gauge face",
+        "group": "valve",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01087, 0.582, -0.02282],
+        "size": [0.0012, 0.01, 0.0006],
+        "color": "#c8332e",
+        "name": "needle",
+        "group": "valve",
+        "roll": -40,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02078, 0.575, 0.012],
+        "radius": 0.006,
+        "height": 0.02,
+        "color": "#c2c7cc",
+        "name": "outlet",
+        "group": "valve",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 30
+      }
+    ]
   },
   "shortName": "Air tank",
   "category": "Industrial"

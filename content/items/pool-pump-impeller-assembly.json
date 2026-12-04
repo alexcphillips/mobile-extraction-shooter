@@ -8,7 +8,194 @@
   "weight": 1.2,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.004, 0],
+        "radius": 0.05,
+        "height": 0.008,
+        "color": "#2f6cc4",
+        "name": "motor plate",
+        "group": "motor",
+        "sides": 10,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.04195, 0.009, 0.00214],
+        "radius": 0.004,
+        "height": 0.003,
+        "color": "#b9bec4",
+        "name": "bolt",
+        "group": "motor",
+        "sides": 6,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00214, 0.009, 0.04195],
+        "radius": 0.004,
+        "height": 0.003,
+        "color": "#b9bec4",
+        "name": "bolt",
+        "group": "motor",
+        "sides": 6,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04195, 0.009, -0.00213],
+        "radius": 0.004,
+        "height": 0.003,
+        "color": "#b9bec4",
+        "name": "bolt",
+        "group": "motor",
+        "sides": 6,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00213, 0.009, -0.04195],
+        "radius": 0.004,
+        "height": 0.003,
+        "color": "#b9bec4",
+        "name": "bolt",
+        "group": "motor",
+        "sides": 6,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.02, 0],
+        "radius": 0.006,
+        "height": 0.026,
+        "color": "#b9bec4",
+        "name": "shaft",
+        "group": "shaft",
+        "sides": 6,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.014, 0],
+        "radius": 0.014,
+        "height": 0.008,
+        "color": "#c9a043",
+        "name": "seal",
+        "group": "shaft",
+        "sides": 8,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.022, 0],
+        "radius": 0.011,
+        "height": 0.006,
+        "color": "#8a929b",
+        "name": "seal spring",
+        "group": "shaft",
+        "sides": 8,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.03, 0],
+        "radius": 0.042,
+        "height": 0.004,
+        "color": "#2a2c30",
+        "name": "back shroud",
+        "group": "impeller",
+        "sides": 12,
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [0.02255, 0.038, -0.00821],
+        "size": [0.034, 0.012, 0.003],
+        "color": "#3a3d42",
+        "name": "vane",
+        "group": "impeller",
+        "yaw": 55
+      },
+      {
+        "type": "box",
+        "pos": [0.01839, 0.038, 0.01543],
+        "size": [0.034, 0.012, 0.003],
+        "color": "#3a3d42",
+        "name": "vane",
+        "group": "impeller",
+        "yaw": -5
+      },
+      {
+        "type": "box",
+        "pos": [-0.00417, 0.038, 0.02364],
+        "size": [0.034, 0.012, 0.003],
+        "color": "#3a3d42",
+        "name": "vane",
+        "group": "impeller",
+        "yaw": -65
+      },
+      {
+        "type": "box",
+        "pos": [-0.02255, 0.038, 0.00821],
+        "size": [0.034, 0.012, 0.003],
+        "color": "#3a3d42",
+        "name": "vane",
+        "group": "impeller",
+        "yaw": -125
+      },
+      {
+        "type": "box",
+        "pos": [-0.01839, 0.038, -0.01543],
+        "size": [0.034, 0.012, 0.003],
+        "color": "#3a3d42",
+        "name": "vane",
+        "group": "impeller",
+        "yaw": -185
+      },
+      {
+        "type": "box",
+        "pos": [0.00417, 0.038, -0.02364],
+        "size": [0.034, 0.012, 0.003],
+        "color": "#3a3d42",
+        "name": "vane",
+        "group": "impeller",
+        "yaw": -245
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.046, 0],
+        "radius": 0.016,
+        "height": 0.006,
+        "color": "#2a2c30",
+        "name": "eye ring",
+        "group": "impeller",
+        "sides": 10,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0492, 0],
+        "radius": 0.011,
+        "height": 0.001,
+        "color": "#121314",
+        "name": "eye",
+        "group": "impeller",
+        "sides": 10,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0475, 0],
+        "radius": 0.005,
+        "height": 0.004,
+        "color": "#b9bec4",
+        "name": "nut",
+        "group": "impeller",
+        "sides": 6,
+        "yaw": 20
+      }
+    ]
   },
   "shortName": "Impeller",
   "category": "Industrial"

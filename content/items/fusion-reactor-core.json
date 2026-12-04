@@ -8,7 +8,293 @@
   "weight": 20,
   "rarity": "mythic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.02, 0],
+        "radius": 0.22,
+        "height": 0.04,
+        "color": "#2a2d33",
+        "name": "base",
+        "group": "base",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.12663, 0.15, 0.04114],
+        "radius": 0.055,
+        "height": 0.08652,
+        "color": "#d86aff",
+        "name": "plasma window",
+        "group": "torus",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -17.99947
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.07827, 0.15, 0.10772],
+        "radius": 0.055,
+        "height": 0.08652,
+        "color": "#9aa3ab",
+        "name": "vessel",
+        "group": "torus",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -53.99841
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00001, 0.15, 0.13315],
+        "radius": 0.055,
+        "height": 0.08652,
+        "color": "#d86aff",
+        "name": "plasma window",
+        "group": "torus",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -89.99735
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07826, 0.15, 0.10772],
+        "radius": 0.055,
+        "height": 0.08652,
+        "color": "#9aa3ab",
+        "name": "vessel",
+        "group": "torus",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -125.99628
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.12663, 0.15, 0.04116],
+        "radius": 0.055,
+        "height": 0.08652,
+        "color": "#d86aff",
+        "name": "plasma window",
+        "group": "torus",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -161.99522
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.12664, 0.15, -0.04113],
+        "radius": 0.055,
+        "height": 0.08652,
+        "color": "#9aa3ab",
+        "name": "vessel",
+        "group": "torus",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 162.00584
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07828, 0.15, -0.10771],
+        "radius": 0.055,
+        "height": 0.08652,
+        "color": "#d86aff",
+        "name": "plasma window",
+        "group": "torus",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 126.0069
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00002, 0.15, -0.13315],
+        "radius": 0.055,
+        "height": 0.08652,
+        "color": "#9aa3ab",
+        "name": "vessel",
+        "group": "torus",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 90.00796
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.07825, 0.15, -0.10773],
+        "radius": 0.055,
+        "height": 0.08652,
+        "color": "#d86aff",
+        "name": "plasma window",
+        "group": "torus",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 54.00902
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.12662, 0.15, -0.04117],
+        "radius": 0.055,
+        "height": 0.08652,
+        "color": "#9aa3ab",
+        "name": "vessel",
+        "group": "torus",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 18.01009
+      },
+      {
+        "type": "panel",
+        "pos": [0.13315, 0.2055, 0.04326],
+        "size": [0.05, 0.03],
+        "color": "#ff8ae0",
+        "name": "plasma glow",
+        "group": "torus",
+        "yaw": -17.99947
+      },
+      {
+        "type": "panel",
+        "pos": [0.00001, 0.2055, 0.14],
+        "size": [0.05, 0.03],
+        "color": "#ff8ae0",
+        "name": "plasma glow",
+        "group": "torus",
+        "yaw": -89.99735
+      },
+      {
+        "type": "panel",
+        "pos": [-0.13314, 0.2055, 0.04327],
+        "size": [0.05, 0.03],
+        "color": "#ff8ae0",
+        "name": "plasma glow",
+        "group": "torus",
+        "yaw": -161.99522
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0823, 0.2055, -0.11325],
+        "size": [0.05, 0.03],
+        "color": "#ff8ae0",
+        "name": "plasma glow",
+        "group": "torus",
+        "yaw": -233.9931
+      },
+      {
+        "type": "panel",
+        "pos": [0.08227, 0.2055, -0.11328],
+        "size": [0.05, 0.03],
+        "color": "#ff8ae0",
+        "name": "plasma glow",
+        "group": "torus",
+        "yaw": -305.99098
+      },
+      {
+        "type": "box",
+        "pos": [0.14, 0.15, 0],
+        "size": [0.15, 0.15, 0.016],
+        "color": "#a8622f",
+        "name": "tf coil",
+        "group": "coils",
+        "yaw": 90
+      },
+      {
+        "type": "box",
+        "pos": [0.11326, 0.15, 0.08229],
+        "size": [0.15, 0.149, 0.016],
+        "color": "#c97b45",
+        "name": "tf coil",
+        "group": "coils",
+        "yaw": 54.00106
+      },
+      {
+        "type": "box",
+        "pos": [0.04327, 0.15, 0.13315],
+        "size": [0.15, 0.148, 0.016],
+        "color": "#a8622f",
+        "name": "tf coil",
+        "group": "coils",
+        "yaw": 18.00212
+      },
+      {
+        "type": "box",
+        "pos": [-0.04325, 0.15, 0.13315],
+        "size": [0.15, 0.15, 0.016],
+        "color": "#c97b45",
+        "name": "tf coil",
+        "group": "coils",
+        "yaw": -17.99681
+      },
+      {
+        "type": "box",
+        "pos": [-0.11326, 0.15, 0.0823],
+        "size": [0.15, 0.149, 0.016],
+        "color": "#a8622f",
+        "name": "tf coil",
+        "group": "coils",
+        "yaw": -53.99575
+      },
+      {
+        "type": "box",
+        "pos": [-0.14, 0.15, 0.00001],
+        "size": [0.15, 0.148, 0.016],
+        "color": "#c97b45",
+        "name": "tf coil",
+        "group": "coils",
+        "yaw": -89.99469
+      },
+      {
+        "type": "box",
+        "pos": [-0.11327, 0.15, -0.08228],
+        "size": [0.15, 0.147, 0.016],
+        "color": "#a8622f",
+        "name": "tf coil",
+        "group": "coils",
+        "yaw": -125.99363
+      },
+      {
+        "type": "box",
+        "pos": [-0.04328, 0.15, -0.13314],
+        "size": [0.15, 0.149, 0.016],
+        "color": "#c97b45",
+        "name": "tf coil",
+        "group": "coils",
+        "yaw": -161.99257
+      },
+      {
+        "type": "box",
+        "pos": [0.04324, 0.15, -0.13315],
+        "size": [0.15, 0.15, 0.016],
+        "color": "#a8622f",
+        "name": "tf coil",
+        "group": "coils",
+        "yaw": -197.99151
+      },
+      {
+        "type": "box",
+        "pos": [0.11325, 0.15, -0.08231],
+        "size": [0.15, 0.149, 0.016],
+        "color": "#c97b45",
+        "name": "tf coil",
+        "group": "coils",
+        "yaw": -233.99044
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.17, 0],
+        "radius": 0.045,
+        "height": 0.26,
+        "color": "#7d868f",
+        "name": "central solenoid",
+        "group": "core",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.305, 0],
+        "radius": 0.05,
+        "height": 0.012,
+        "color": "#c9e8f6",
+        "name": "cryostat cap",
+        "group": "core",
+        "sides": 6
+      }
+    ]
   },
   "category": "Industrial"
 }

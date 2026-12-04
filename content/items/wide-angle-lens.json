@@ -8,7 +8,188 @@
   "weight": 0.7,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0.04894, 0.04, 0.02282],
+        "radius": 0.028,
+        "height": 0.008,
+        "color": "#c9ced4",
+        "name": "mount",
+        "group": "barrel",
+        "roll": 90,
+        "sides": 8,
+        "yaw": -25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03172, 0.04, 0.01479],
+        "radius": 0.033,
+        "height": 0.03,
+        "color": "#1b1c1e",
+        "name": "rear barrel",
+        "group": "barrel",
+        "roll": 90,
+        "sides": 8,
+        "yaw": -25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0068, 0.04, 0.00317],
+        "radius": 0.0345,
+        "height": 0.025,
+        "color": "#3a3d41",
+        "name": "focus ring",
+        "group": "barrel",
+        "roll": 90,
+        "sides": 8,
+        "yaw": -25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02085, 0.04, 0.00972],
+        "radius": 0.0346,
+        "height": 0.003,
+        "color": "#2c2e31",
+        "name": "scale window",
+        "group": "barrel",
+        "roll": 90,
+        "sides": 8,
+        "yaw": -25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02402, 0.04, -0.0112],
+        "radius": 0.037,
+        "height": 0.037,
+        "color": "#3a3d41",
+        "name": "zoom ring",
+        "group": "barrel",
+        "roll": 90,
+        "sides": 8,
+        "yaw": -25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03127, 0.04, -0.01458],
+        "radius": 0.0378,
+        "height": 0.007,
+        "color": "#2c2e31",
+        "name": "zoom grip",
+        "group": "barrel",
+        "roll": 90,
+        "sides": 8,
+        "yaw": -25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01677, 0.04, -0.00782],
+        "radius": 0.0378,
+        "height": 0.007,
+        "color": "#2c2e31",
+        "name": "zoom grip",
+        "group": "barrel",
+        "roll": 90,
+        "sides": 8,
+        "yaw": -25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04305, 0.04, -0.02007],
+        "radius": 0.0385,
+        "height": 0.003,
+        "color": "#d7b24a",
+        "name": "gold band",
+        "group": "barrel",
+        "roll": 90,
+        "sides": 8,
+        "yaw": -25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05619, 0.04, -0.0262],
+        "radius": 0.04,
+        "height": 0.026,
+        "color": "#1b1c1e",
+        "name": "front barrel",
+        "group": "barrel",
+        "roll": 90,
+        "sides": 10,
+        "radiusTop": 0.038,
+        "yaw": -25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.067429, 0.04, -0.031448],
+        "radius": 0.035,
+        "height": 0.0008,
+        "color": "#3a3f7a",
+        "name": "front glass",
+        "group": "glass",
+        "roll": 90,
+        "sides": 10,
+        "yaw": -25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06933, 0.04, -0.03233],
+        "radius": 0.025,
+        "height": 0.004,
+        "color": "#6a72c8",
+        "name": "glass dome",
+        "group": "glass",
+        "roll": 90,
+        "sides": 10,
+        "radiusTop": 0.033,
+        "yaw": -25
+      },
+      {
+        "type": "box",
+        "pos": [-0.0684, 0.052, -0.04072],
+        "size": [0.001, 0.006, 0.01],
+        "color": "#c8d0ff",
+        "name": "glass glint",
+        "group": "glass",
+        "pitch": 30,
+        "yaw": -25
+      },
+      {
+        "type": "box",
+        "pos": [-0.0255, 0.0785, -0.0163],
+        "size": [0.012, 0.0006, 0.002],
+        "color": "#e8e8e8",
+        "name": "markings",
+        "group": "barrel",
+        "yaw": -25
+      },
+      {
+        "type": "box",
+        "pos": [-0.01644, 0.0785, -0.01208],
+        "size": [0.008, 0.0006, 0.002],
+        "color": "#e8e8e8",
+        "name": "markings",
+        "group": "barrel",
+        "yaw": -25
+      },
+      {
+        "type": "box",
+        "pos": [0.00622, 0.0785, -0.00151],
+        "size": [0.01, 0.0006, 0.002],
+        "color": "#e8e8e8",
+        "name": "markings",
+        "group": "barrel",
+        "yaw": -25
+      },
+      {
+        "type": "box",
+        "pos": [0.04588, 0.038, -0.01557],
+        "size": [0.012, 0.008, 0.002],
+        "color": "#2c2e31",
+        "name": "af switch",
+        "group": "barrel",
+        "yaw": -25
+      }
+    ]
   },
   "category": "Electronics"
 }

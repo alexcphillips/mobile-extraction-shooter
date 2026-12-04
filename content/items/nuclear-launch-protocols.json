@@ -8,8 +8,349 @@
   "weight": 0.2,
   "rarity": "mythic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.012, 0],
+        "size": [0.21, 0.024, 0.31],
+        "color": "#8a1a1e",
+        "name": "binder",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "box",
+        "pos": [-0.10585, 0.012, 0.00555],
+        "size": [0.012, 0.026, 0.312],
+        "color": "#6a1418",
+        "name": "spine",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.08144, 0.0242, -0.1209],
+        "points": [
+          [-0.012, -0.012],
+          [0.004, -0.012],
+          [0.012, 0.012],
+          [-0.004, 0.012]
+        ],
+        "color": "#f2c11a",
+        "name": "hazard stripe",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05148, 0.0242, -0.12247],
+        "points": [
+          [-0.012, -0.012],
+          [0.004, -0.012],
+          [0.012, 0.012],
+          [-0.004, 0.012]
+        ],
+        "color": "#1d1e20",
+        "name": "hazard stripe",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02152, 0.0242, -0.12404],
+        "points": [
+          [-0.012, -0.012],
+          [0.004, -0.012],
+          [0.012, 0.012],
+          [-0.004, 0.012]
+        ],
+        "color": "#f2c11a",
+        "name": "hazard stripe",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [0.00844, 0.0242, -0.12561],
+        "points": [
+          [-0.012, -0.012],
+          [0.004, -0.012],
+          [0.012, 0.012],
+          [-0.004, 0.012]
+        ],
+        "color": "#1d1e20",
+        "name": "hazard stripe",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [0.0384, 0.0242, -0.12718],
+        "points": [
+          [-0.012, -0.012],
+          [0.004, -0.012],
+          [0.012, 0.012],
+          [-0.004, 0.012]
+        ],
+        "color": "#f2c11a",
+        "name": "hazard stripe",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [0.06836, 0.0242, -0.12875],
+        "points": [
+          [-0.012, -0.012],
+          [0.004, -0.012],
+          [0.012, 0.012],
+          [-0.004, 0.012]
+        ],
+        "color": "#1d1e20",
+        "name": "hazard stripe",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00366, 0.0242, -0.0699],
+        "size": [0.15, 0.04],
+        "color": "#1d1e20",
+        "name": "title plate",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00393, 0.0244, -0.0749],
+        "size": [0.11, 0.008],
+        "color": "#f2c11a",
+        "name": "title",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00314, 0.0244, -0.05992],
+        "size": [0.08, 0.004],
+        "color": "#d8dde3",
+        "name": "subtitle",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "box",
+        "pos": [0.00209, 0.0248, 0.03995],
+        "size": [0.12, 0.0012, 0.08],
+        "color": "#c9ced4",
+        "name": "foil pouch",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.00131, 0.0256, 0.02497],
+        "size": [0.09, 0.012],
+        "color": "#c8332e",
+        "name": "pouch label",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03223, 0.0256, 0.05376],
+        "size": [0.017, 0.006],
+        "color": "#1d1e20",
+        "name": "code group",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00926, 0.0256, 0.05256],
+        "size": [0.017, 0.006],
+        "color": "#1d1e20",
+        "name": "code group",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.01371, 0.0256, 0.05135],
+        "size": [0.017, 0.006],
+        "color": "#1d1e20",
+        "name": "code group",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.03667, 0.0256, 0.05015],
+        "size": [0.017, 0.006],
+        "color": "#1d1e20",
+        "name": "code group",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04616, 0.0256, 0.07452],
+        "size": [0.006, 0.0012],
+        "color": "#8a929b",
+        "name": "perforation",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03368, 0.0256, 0.07386],
+        "size": [0.006, 0.0012],
+        "color": "#8a929b",
+        "name": "perforation",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0212, 0.0256, 0.07321],
+        "size": [0.006, 0.0012],
+        "color": "#8a929b",
+        "name": "perforation",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00871, 0.0256, 0.07256],
+        "size": [0.006, 0.0012],
+        "color": "#8a929b",
+        "name": "perforation",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.00377, 0.0256, 0.0719],
+        "size": [0.006, 0.0012],
+        "color": "#8a929b",
+        "name": "perforation",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.01625, 0.0256, 0.07125],
+        "size": [0.006, 0.0012],
+        "color": "#8a929b",
+        "name": "perforation",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.02873, 0.0256, 0.07059],
+        "size": [0.006, 0.0012],
+        "color": "#8a929b",
+        "name": "perforation",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.04122, 0.0256, 0.06994],
+        "size": [0.006, 0.0012],
+        "color": "#8a929b",
+        "name": "perforation",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.0537, 0.0256, 0.06928],
+        "size": [0.006, 0.0012],
+        "color": "#8a929b",
+        "name": "perforation",
+        "group": "card",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.00602, 0.0242, 0.11484],
+        "points": [
+          [0.018, 0],
+          [0.01273, 0.01273],
+          [0, 0.018],
+          [-0.01273, 0.01273],
+          [-0.018, 0],
+          [-0.01273, -0.01273],
+          [0, -0.018],
+          [0.01273, -0.01273]
+        ],
+        "color": "#f2c11a",
+        "name": "trefoil",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [0.00555, 0.0244, 0.10585],
+        "points": [
+          [0, -0.007],
+          [0.00606, 0.0035],
+          [-0.00606, 0.0035]
+        ],
+        "color": "#1d1e20",
+        "name": "trefoil blade",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [0.01404, 0.0244, 0.11893],
+        "points": [
+          [0.00606, 0.0035],
+          [-0.00606, 0.0035],
+          [0, -0.007]
+        ],
+        "color": "#1d1e20",
+        "name": "trefoil blade",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00153, 0.0244, 0.11975],
+        "points": [
+          [-0.00606, 0.0035],
+          [0, -0.007],
+          [0.00606, 0.0035]
+        ],
+        "color": "#1d1e20",
+        "name": "trefoil blade",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "box",
+        "pos": [-0.10386, 0.026, 0.00544],
+        "size": [0.03, 0.006, 0.03],
+        "color": "#9aa0a7",
+        "name": "hasp",
+        "group": "binder",
+        "yaw": 3
+      },
+      {
+        "type": "box",
+        "pos": [-0.08588, 0.031, 0.0045],
+        "size": [0.022, 0.006, 0.026],
+        "color": "#d4ab4a",
+        "name": "padlock",
+        "group": "binder",
+        "yaw": 3
+      }
+    ]
   },
+  "view": "top",
   "shortName": "Nuc protoc",
   "category": "Intel"
 }

@@ -8,7 +8,230 @@
   "weight": 2,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.05, 0],
+        "radius": 0.05,
+        "height": 0.24,
+        "color": "#ecebe2",
+        "name": "roll",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.10921, 0.05, 0.05093],
+        "radius": 0.046,
+        "height": 0.001,
+        "color": "#d9d8cc",
+        "name": "end",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.10948, 0.05, 0.05105],
+        "radius": 0.034,
+        "height": 0.001,
+        "color": "#ecebe2",
+        "name": "wrap ring",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.111707, 0.05, 0.052086],
+        "radius": 0.018,
+        "height": 0.0055,
+        "color": "#a8844a",
+        "name": "core",
+        "group": "roll",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.11438, 0.05, 0.05333],
+        "radius": 0.013,
+        "height": 0.001,
+        "color": "#3a2a1a",
+        "name": "core hole",
+        "group": "roll",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.10921, 0.05, -0.05093],
+        "radius": 0.046,
+        "height": 0.001,
+        "color": "#d9d8cc",
+        "name": "end",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.10948, 0.05, -0.05105],
+        "radius": 0.034,
+        "height": 0.001,
+        "color": "#ecebe2",
+        "name": "wrap ring",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.111707, 0.05, -0.052086],
+        "radius": 0.018,
+        "height": 0.0055,
+        "color": "#a8844a",
+        "name": "core",
+        "group": "roll",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.11438, 0.05, -0.05333],
+        "radius": 0.013,
+        "height": 0.001,
+        "color": "#3a2a1a",
+        "name": "core hole",
+        "group": "roll",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03625, 0.05, 0.0169],
+        "radius": 0.0505,
+        "height": 0.003,
+        "color": "#c4c3b6",
+        "name": "weave band",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03625, 0.05, -0.0169],
+        "radius": 0.0505,
+        "height": 0.003,
+        "color": "#c4c3b6",
+        "name": "weave band",
+        "group": "roll",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.0317, 0.0012, -0.06797],
+        "size": [0.236, 0.0012, 0.07],
+        "color": "#ecebe2",
+        "name": "loose sheet",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.12233, 0.0019, -0.02571],
+        "size": [0.0015, 0.068],
+        "color": "#c4c3b6",
+        "name": "weave",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.08607, 0.0019, -0.04262],
+        "size": [0.0015, 0.068],
+        "color": "#c4c3b6",
+        "name": "weave",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04982, 0.0019, -0.05952],
+        "size": [0.0015, 0.068],
+        "color": "#c4c3b6",
+        "name": "weave",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01357, 0.0019, -0.07643],
+        "size": [0.0015, 0.068],
+        "color": "#c4c3b6",
+        "name": "weave",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.02268, 0.0019, -0.09333],
+        "size": [0.0015, 0.068],
+        "color": "#c4c3b6",
+        "name": "weave",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.05893, 0.0019, -0.11023],
+        "size": [0.0015, 0.068],
+        "color": "#c4c3b6",
+        "name": "weave",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04226, 0.0019, -0.09063],
+        "size": [0.232, 0.0015],
+        "color": "#c4c3b6",
+        "name": "weave",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03296, 0.0019, -0.07069],
+        "size": [0.232, 0.0015],
+        "color": "#c4c3b6",
+        "name": "weave",
+        "group": "roll",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02367, 0.0019, -0.05075],
+        "size": [0.232, 0.0015],
+        "color": "#c4c3b6",
+        "name": "weave",
+        "group": "roll",
+        "yaw": 25
+      }
+    ]
   },
   "shortName": "FGlass",
   "category": "Industrial"

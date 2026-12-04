@@ -12,9 +12,14 @@
     "steel": "#3e3d3c"
   },
   "nodes": [
-    { "type": "box", "pos": [0, 0.0, -1.05], "size": [4.0, 2.1, 0.1], "color": "timber" },
-    { "type": "box", "pos": [-1.95, 0.0, 0], "size": [0.1, 2.1, 2.2], "color": "timber-dark" },
-    { "type": "box", "pos": [1.95, 0.0, 0], "size": [0.1, 2.1, 2.2], "color": "timber-dark" },
+    { "type": "box", "pos": [0, 0, -1.05], "size": [3.996, 2.1, 0.1], "color": "timber" },
+    {
+      "type": "box",
+      "pos": [-1.95, 0, 0.001],
+      "size": [0.1, 2.098, 2.198],
+      "color": "timber-dark"
+    },
+    { "type": "box", "pos": [1.95, 0, 0.001], "size": [0.1, 2.098, 2.198], "color": "timber-dark" },
     {
       "type": "box",
       "pos": [-1.95, 0.0, 1.05],

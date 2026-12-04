@@ -8,8 +8,104 @@
   "weight": 0.15,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0.02571, 0.0145, 0.03064],
+        "radius": 0.0145,
+        "height": 0.09,
+        "color": "#c8332e",
+        "name": "handle",
+        "group": "handle",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00771, 0.0145, 0.00919],
+        "radius": 0.0148,
+        "height": 0.012,
+        "color": "#f2c11a",
+        "name": "grip band",
+        "group": "handle",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02443, 0.0145, 0.02911],
+        "radius": 0.0148,
+        "height": 0.012,
+        "color": "#f2c11a",
+        "name": "grip band",
+        "group": "handle",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.04114, 0.0145, 0.04903],
+        "radius": 0.0148,
+        "height": 0.012,
+        "color": "#f2c11a",
+        "name": "grip band",
+        "group": "handle",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.05657, 0.0145, 0.06741],
+        "radius": 0.012,
+        "height": 0.008,
+        "color": "#1d1e20",
+        "name": "handle end",
+        "group": "handle",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00514, 0.0145, -0.00613],
+        "radius": 0.008,
+        "height": 0.008,
+        "color": "#1d1e20",
+        "name": "ferrule",
+        "group": "handle",
+        "pitch": 90,
+        "sides": 6,
+        "radiusTop": 0.012,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04178, 0.0145, -0.04979],
+        "radius": 0.0035,
+        "height": 0.11,
+        "color": "#c2c7cc",
+        "name": "shaft",
+        "group": "shaft",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.08035, 0.0145, -0.09576],
+        "size": [0.007, 0.0016, 0.012],
+        "color": "#9aa0a7",
+        "name": "tip",
+        "group": "shaft",
+        "yaw": 40
+      }
+    ]
   },
+  "view": "top",
   "shortName": "SDriver",
   "category": "Industrial"
 }

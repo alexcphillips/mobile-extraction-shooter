@@ -199,29 +199,29 @@
     },
     {
       "type": "box",
-      "pos": [-4, 8.0, 0],
-      "size": [0.06, 0.7, 0.5],
+      "pos": [-4, 8, 0],
+      "size": [0.06, 0.698, 0.496],
       "color": "steel-dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-1.3, 8.0, 0],
-      "size": [0.06, 0.7, 0.5],
+      "pos": [-1.3, 8, 0],
+      "size": [0.06, 0.698, 0.496],
       "color": "steel-dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [1.3, 8.0, 0],
-      "size": [0.06, 0.7, 0.5],
+      "pos": [1.3, 8, 0],
+      "size": [0.06, 0.698, 0.496],
       "color": "steel-dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [4, 8.0, 0],
-      "size": [0.06, 0.7, 0.5],
+      "pos": [4, 8, 0],
+      "size": [0.06, 0.698, 0.496],
       "color": "steel-dark",
       "collide": false
     },

@@ -8,7 +8,209 @@
   "weight": 15,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.015, 0],
+        "size": [0.32, 0.03, 0.26],
+        "color": "#8a929b",
+        "name": "platen",
+        "group": "platen",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0305, 0],
+        "size": [0.3, 0.001, 0.24],
+        "color": "#a9b0b8",
+        "name": "platen face",
+        "group": "platen",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.06062, 0.0312, 0.035],
+        "size": [0.012, 0.0008, 0.24],
+        "color": "#5a6068",
+        "name": "t slot",
+        "group": "platen",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.06062, 0.0312, -0.035],
+        "size": [0.012, 0.0008, 0.24],
+        "color": "#5a6068",
+        "name": "t slot",
+        "group": "platen",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.08, 0],
+        "radius": 0.05,
+        "height": 0.1,
+        "color": "#dfe3e8",
+        "name": "ram",
+        "group": "ram",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.04, 0],
+        "radius": 0.07,
+        "height": 0.02,
+        "color": "#a9b0b8",
+        "name": "ram collar",
+        "group": "ram",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.135, 0],
+        "radius": 0.11,
+        "height": 0.02,
+        "color": "#f2c11a",
+        "name": "gland",
+        "group": "cylinder",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.235, 0],
+        "radius": 0.115,
+        "height": 0.18,
+        "color": "#b8241e",
+        "name": "cylinder",
+        "group": "cylinder",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.335, 0],
+        "radius": 0.11,
+        "height": 0.02,
+        "color": "#961c18",
+        "name": "cap",
+        "group": "cylinder",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.355, 0],
+        "size": [0.34, 0.025, 0.28],
+        "color": "#8a929b",
+        "name": "mount plate",
+        "group": "cylinder",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.18307, 0.372, -0.02709],
+        "radius": 0.011,
+        "height": 0.01,
+        "color": "#a9b0b8",
+        "name": "bolt",
+        "group": "cylinder",
+        "sides": 4,
+        "yaw": 75
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.06807, 0.372, -0.17209],
+        "radius": 0.011,
+        "height": 0.01,
+        "color": "#a9b0b8",
+        "name": "bolt",
+        "group": "cylinder",
+        "sides": 4,
+        "yaw": 75
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.18307, 0.372, 0.02709],
+        "radius": 0.011,
+        "height": 0.01,
+        "color": "#a9b0b8",
+        "name": "bolt",
+        "group": "cylinder",
+        "sides": 4,
+        "yaw": 75
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06807, 0.372, 0.17209],
+        "radius": 0.011,
+        "height": 0.01,
+        "color": "#a9b0b8",
+        "name": "bolt",
+        "group": "cylinder",
+        "sides": 4,
+        "yaw": 75
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.059, 0.17, -0.10219],
+        "radius": 0.012,
+        "height": 0.012,
+        "color": "#a9b0b8",
+        "name": "port",
+        "group": "hoses",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.059, 0.3, -0.10219],
+        "radius": 0.012,
+        "height": 0.012,
+        "color": "#a9b0b8",
+        "name": "port",
+        "group": "hoses",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0377, 0.09, -0.1653],
+        "radius": 0.01,
+        "height": 0.20341,
+        "color": "#1d1e20",
+        "name": "hose",
+        "group": "hoses",
+        "sides": 5,
+        "pitch": 141.86752,
+        "yaw": 157.23483
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00922, 0.155, -0.17597],
+        "radius": 0.01,
+        "height": 0.33772,
+        "color": "#1d1e20",
+        "name": "hose",
+        "group": "hoses",
+        "sides": 5,
+        "pitch": 149.17037,
+        "yaw": 142.41615
+      },
+      {
+        "type": "box",
+        "pos": [-0.11062, 0.24, -0.0516],
+        "size": [0.06, 0.04, 0.002],
+        "color": "#f2f2ee",
+        "name": "rating plate",
+        "group": "cylinder",
+        "yaw": 65
+      }
+    ]
   },
   "shortName": "HydPress",
   "category": "Industrial"

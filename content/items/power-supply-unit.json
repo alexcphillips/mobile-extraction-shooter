@@ -8,7 +8,250 @@
   "weight": 1.5,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.043, 0],
+        "size": [0.15, 0.086, 0.14],
+        "color": "#1b1c1e",
+        "name": "case",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0865, 0],
+        "radius": 0.06,
+        "height": 0.001,
+        "color": "#3a3d41",
+        "name": "fan ring",
+        "group": "fan",
+        "sides": 10,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0872, 0],
+        "radius": 0.056,
+        "height": 0.0004,
+        "color": "#0e0f10",
+        "name": "fan recess",
+        "group": "fan",
+        "sides": 10,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0878, 0],
+        "size": [0.11, 0.0008, 0.0025],
+        "color": "#3a3d41",
+        "name": "grille wire",
+        "group": "fan",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0878, 0],
+        "size": [0.11, 0.0008, 0.0025],
+        "color": "#3a3d41",
+        "name": "grille wire",
+        "group": "fan",
+        "yaw": 83
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0878, 0],
+        "size": [0.11, 0.0008, 0.0025],
+        "color": "#3a3d41",
+        "name": "grille wire",
+        "group": "fan",
+        "yaw": 128
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0878, 0],
+        "size": [0.11, 0.0008, 0.0025],
+        "color": "#3a3d41",
+        "name": "grille wire",
+        "group": "fan",
+        "yaw": 173
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0882, 0],
+        "radius": 0.016,
+        "height": 0.0012,
+        "color": "#2b2d30",
+        "name": "hub",
+        "group": "fan",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0889, 0],
+        "radius": 0.01,
+        "height": 0.0006,
+        "color": "#e8e8e8",
+        "name": "hub badge",
+        "group": "fan",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05318, 0.043, 0.05424],
+        "size": [0.0008, 0.06, 0.09],
+        "color": "#c9ccd1",
+        "name": "label",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05357, 0.065, 0.05455],
+        "size": [0.0006, 0.012, 0.09],
+        "color": "#2a2d31",
+        "name": "label head",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05973, 0.048, 0.04667],
+        "size": [0.0006, 0.003, 0.06],
+        "color": "#4a4e54",
+        "name": "rating text",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05973, 0.04, 0.04667],
+        "size": [0.0006, 0.003, 0.06],
+        "color": "#4a4e54",
+        "name": "rating text",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05973, 0.032, 0.04667],
+        "size": [0.0006, 0.003, 0.06],
+        "color": "#4a4e54",
+        "name": "rating text",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.0351, 0.025, 0.07819],
+        "size": [0.0006, 0.016, 0.016],
+        "color": "#d7b24a",
+        "name": "gold badge",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.0434, 0.043, -0.05555],
+        "size": [0.13, 0.07, 0.001],
+        "color": "#2b2d30",
+        "name": "modular panel",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.07536, 0.06, -0.03148],
+        "size": [0.04, 0.014, 0.0008],
+        "color": "#0c0c0d",
+        "name": "socket",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02807, 0.06, -0.06842],
+        "size": [0.022, 0.014, 0.0008],
+        "color": "#0c0c0d",
+        "name": "socket",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00443, 0.06, -0.08689],
+        "size": [0.022, 0.014, 0.0008],
+        "color": "#0c0c0d",
+        "name": "socket",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.07536, 0.03, -0.03148],
+        "size": [0.022, 0.014, 0.0008],
+        "color": "#0c0c0d",
+        "name": "socket",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05172, 0.03, -0.04995],
+        "size": [0.022, 0.014, 0.0008],
+        "color": "#0c0c0d",
+        "name": "socket",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02807, 0.03, -0.06842],
+        "size": [0.022, 0.014, 0.0008],
+        "color": "#0c0c0d",
+        "name": "socket",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00443, 0.03, -0.08689],
+        "size": [0.022, 0.014, 0.0008],
+        "color": "#0c0c0d",
+        "name": "socket",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01976, 0.043, 0.07402],
+        "size": [0.07, 0.07, 0.001],
+        "color": "#3a3d41",
+        "name": "honeycomb",
+        "group": "back",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.07511, 0.05, 0.03116],
+        "size": [0.028, 0.02, 0.0012],
+        "color": "#0c0c0d",
+        "name": "inlet",
+        "group": "back",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.07536, 0.025, 0.03148],
+        "size": [0.012, 0.016, 0.003],
+        "color": "#2b2d30",
+        "name": "switch",
+        "group": "back",
+        "yaw": 38
+      }
+    ]
   },
   "shortName": "PSU",
   "category": "Electronics"

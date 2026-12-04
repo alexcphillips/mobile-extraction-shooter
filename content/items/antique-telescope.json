@@ -8,7 +8,171 @@
   "weight": 1.5,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, -0.22],
+        "radius": 0.028,
+        "height": 0.03,
+        "color": "#c8a04a",
+        "name": "sunshade",
+        "group": "barrel",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, -0.204],
+        "radius": 0.03,
+        "height": 0.016,
+        "color": "#e6c66e",
+        "name": "objective ring",
+        "group": "barrel",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, -0.2355],
+        "radius": 0.023,
+        "height": 0.001,
+        "color": "#2c4a63",
+        "name": "lens",
+        "group": "barrel",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, -0.09],
+        "radius": 0.025,
+        "height": 0.22,
+        "color": "#5a2a1c",
+        "name": "barrel",
+        "group": "barrel",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, -0.095],
+        "radius": 0.026,
+        "height": 0.01,
+        "color": "#47200f",
+        "name": "stitch band",
+        "group": "barrel",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, 0.021],
+        "radius": 0.028,
+        "height": 0.018,
+        "color": "#e6c66e",
+        "name": "barrel ring",
+        "group": "barrel",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, 0.06775],
+        "radius": 0.02,
+        "height": 0.0835,
+        "color": "#c8a04a",
+        "name": "draw 1",
+        "group": "draws",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, 0.106],
+        "radius": 0.0218,
+        "height": 0.008,
+        "color": "#e6c66e",
+        "name": "draw lip 1",
+        "group": "draws",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, 0.14275],
+        "radius": 0.0165,
+        "height": 0.0735,
+        "color": "#e6c66e",
+        "name": "draw 2",
+        "group": "draws",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, 0.176],
+        "radius": 0.0183,
+        "height": 0.008,
+        "color": "#c8a04a",
+        "name": "draw lip 2",
+        "group": "draws",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, 0.20775],
+        "radius": 0.013,
+        "height": 0.0635,
+        "color": "#c8a04a",
+        "name": "draw 3",
+        "group": "draws",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, 0.236],
+        "radius": 0.0148,
+        "height": 0.008,
+        "color": "#e6c66e",
+        "name": "draw lip 3",
+        "group": "draws",
+        "pitch": 90,
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, 0.251],
+        "radius": 0.0105,
+        "height": 0.022,
+        "color": "#1b1a18",
+        "name": "eyepiece",
+        "group": "draws",
+        "pitch": 90,
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.027, 0.2625],
+        "radius": 0.006,
+        "height": 0.001,
+        "color": "#2c4a63",
+        "name": "eye lens",
+        "group": "draws",
+        "pitch": 90,
+        "sides": 5
+      },
+      {
+        "type": "box",
+        "pos": [-0.0198, 0.027, 0.07],
+        "size": [0.001, 0.003, 0.05],
+        "color": "#7a5a22",
+        "name": "engraving",
+        "group": "draws"
+      }
+    ]
   },
+  "view": "side",
   "category": "Craftwork"
 }

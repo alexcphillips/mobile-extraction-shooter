@@ -8,7 +8,137 @@
   "weight": 0.5,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.034, 0],
+        "radius": 0.03,
+        "height": 0.068,
+        "color": "#2f5a2e",
+        "name": "tin",
+        "group": "tin",
+        "sides": 10,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.072, 0],
+        "radius": 0.031,
+        "height": 0.012,
+        "color": "#d4ab4a",
+        "name": "lid",
+        "group": "tin",
+        "sides": 10,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0782, 0],
+        "radius": 0.026,
+        "height": 0.0008,
+        "color": "#e8c46a",
+        "name": "lid top",
+        "group": "tin",
+        "sides": 10,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.034, 0],
+        "radius": 0.0305,
+        "height": 0.034,
+        "color": "#efe6cf",
+        "name": "label",
+        "group": "tin",
+        "sides": 10,
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.01043, 0.034, -0.02866],
+        "size": [0.03, 0.026, 0.001],
+        "color": "#3f7a3c",
+        "name": "label band",
+        "group": "tin",
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.01067, 0.034, -0.02932],
+        "size": [0.012, 0.012, 0.001],
+        "color": "#b8322a",
+        "name": "seal",
+        "group": "tin",
+        "roll": 45,
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.01088, 0.034, -0.02988],
+        "size": [0.004, 0.008, 0.0006],
+        "color": "#efe6cf",
+        "name": "seal mark",
+        "group": "tin",
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.007, 0],
+        "radius": 0.0308,
+        "height": 0.003,
+        "color": "#d4ab4a",
+        "name": "gold ring",
+        "group": "tin",
+        "sides": 10,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.061, 0],
+        "radius": 0.0308,
+        "height": 0.003,
+        "color": "#d4ab4a",
+        "name": "gold ring",
+        "group": "tin",
+        "sides": 10,
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.02718, 0.003, -0.03374],
+        "size": [0.006, 0.002, 0.05503],
+        "color": "#c9a86a",
+        "name": "scoop",
+        "group": "scoop",
+        "yaw": -50.90651
+      },
+      {
+        "type": "box",
+        "pos": [-0.0253, 0.0036, -0.03442],
+        "size": [0.007, 0.001, 0.003],
+        "color": "#a8884a",
+        "name": "scoop node",
+        "group": "scoop",
+        "yaw": -50.90651
+      },
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [0.016, -0.0005, -0.052],
+          [0.016, 0.0075, -0.052],
+          [0.025, 0.0035, -0.052],
+          [0.01878, 0.0035, -0.04534],
+          [0.00872, 0.0035, -0.04789],
+          [0.00872, 0.0035, -0.05611],
+          [0.01878, 0.0035, -0.05866]
+        ],
+        "color": "#7fb24a",
+        "name": "powder",
+        "group": "scoop",
+        "yaw": 20
+      }
+    ]
   },
   "category": "Household",
   "shortName": "Matcha"

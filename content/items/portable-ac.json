@@ -8,7 +8,203 @@
   "weight": 8,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0, 0.16, 0],
+        "size": [0.16, 0.32, 0.14],
+        "corners": [0.02, 0.02, 0.02, 0.02],
+        "color": "#eef0f2",
+        "name": "body",
+        "group": "body",
+        "segments": 2,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.0434, 0.27, -0.05555],
+        "size": [0.12, 0.05, 0.001],
+        "color": "#d6dade",
+        "name": "louver panel",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04384, 0.255, -0.05611],
+        "size": [0.11, 0.004],
+        "color": "#5a5f66",
+        "name": "louver",
+        "group": "front",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04384, 0.266, -0.05611],
+        "size": [0.11, 0.004],
+        "color": "#5a5f66",
+        "name": "louver",
+        "group": "front",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04384, 0.277, -0.05611],
+        "size": [0.11, 0.004],
+        "color": "#5a5f66",
+        "name": "louver",
+        "group": "front",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04384, 0.288, -0.05611],
+        "size": [0.11, 0.004],
+        "color": "#5a5f66",
+        "name": "louver",
+        "group": "front",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01847, 0.315, -0.02364],
+        "size": [0.1, 0.012, 0.03],
+        "color": "#d6dade",
+        "name": "control strip",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03423, 0.3215, -0.01133],
+        "size": [0.03, 0.001, 0.014],
+        "color": "#1d2a3a",
+        "name": "display",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03423, 0.3222, -0.01133],
+        "size": [0.018, 0.0006, 0.006],
+        "color": "#3aa0ff",
+        "name": "temp readout",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.0434, 0.13, -0.05555],
+        "size": [0.13, 0.002, 0.001],
+        "color": "#d6dade",
+        "name": "front panel line",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.004, 0],
+        "size": [0.13, 0.008, 0.11],
+        "color": "#5a5f66",
+        "name": "caster",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.04987, 0.185, 0.06383],
+        "radius": 0.034,
+        "height": 0.03231,
+        "color": "#aeb2b8",
+        "name": "exhaust hose",
+        "group": "hose",
+        "sides": 8,
+        "pitch": 158.19859,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.05726, 0.155, 0.07329],
+        "radius": 0.034,
+        "height": 0.03231,
+        "color": "#c9ccd1",
+        "name": "exhaust hose",
+        "group": "hose",
+        "sides": 8,
+        "pitch": 158.19859,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.06464, 0.125, 0.08274],
+        "radius": 0.034,
+        "height": 0.03231,
+        "color": "#aeb2b8",
+        "name": "exhaust hose",
+        "group": "hose",
+        "sides": 8,
+        "pitch": 158.19859,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.07203, 0.095, 0.0922],
+        "radius": 0.034,
+        "height": 0.03231,
+        "color": "#c9ccd1",
+        "name": "exhaust hose",
+        "group": "hose",
+        "sides": 8,
+        "pitch": 158.19859,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.07942, 0.065, 0.10165],
+        "radius": 0.034,
+        "height": 0.03231,
+        "color": "#aeb2b8",
+        "name": "exhaust hose",
+        "group": "hose",
+        "sides": 8,
+        "pitch": 158.19859,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.08681, 0.035, 0.11111],
+        "radius": 0.034,
+        "height": 0.03231,
+        "color": "#c9ccd1",
+        "name": "exhaust hose",
+        "group": "hose",
+        "sides": 8,
+        "pitch": 158.19859,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.11698, 0.016, 0.14972],
+        "size": [0.24, 0.012, 0.06],
+        "color": "#d6dade",
+        "name": "window plate",
+        "group": "hose",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.11698, 0.0225, 0.14972],
+        "size": [0.06, 0.001, 0.04],
+        "color": "#5a5f66",
+        "name": "plate vent",
+        "group": "hose",
+        "yaw": 38
+      }
+    ]
   },
   "shortName": "PortAC",
   "category": "Industrial"

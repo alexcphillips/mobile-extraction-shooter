@@ -23,7 +23,7 @@
       },
       {
         "type": "cylinder",
-        "radius": 0.004,
+        "radius": 0.0043,
         "height": 0.0442,
         "name": "tube 2",
         "group": "tubing",
@@ -47,7 +47,7 @@
       },
       {
         "type": "cylinder",
-        "radius": 0.004,
+        "radius": 0.0043,
         "height": 0.04305,
         "name": "tube 4",
         "group": "tubing",
@@ -71,7 +71,7 @@
       },
       {
         "type": "cylinder",
-        "radius": 0.004,
+        "radius": 0.0043,
         "height": 0.02863,
         "name": "tube 6",
         "group": "tubing",

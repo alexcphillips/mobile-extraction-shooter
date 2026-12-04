@@ -8,7 +8,275 @@
   "weight": 1,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.02, 0],
+        "size": [0.068, 0.04, 0.046],
+        "color": "#41462e",
+        "name": "battery",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01453, 0.02, 0.0186],
+        "size": [0.03, 0.01, 0.002],
+        "color": "#18191b",
+        "name": "battery latch",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.1, 0],
+        "size": [0.07, 0.12, 0.048],
+        "color": "#545a3c",
+        "name": "body",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01508, 0.1, -0.01931],
+        "size": [0.062, 0.11, 0.001],
+        "color": "#41462e",
+        "name": "front panel",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01558, 0.135, -0.01994],
+        "size": [0.046, 0.022, 0.0008],
+        "color": "#9fb08a",
+        "name": "display",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01904, 0.137, -0.01787],
+        "size": [0.03, 0.006],
+        "color": "#2a3320",
+        "name": "readout",
+        "group": "front",
+        "pitch": 90,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02849, 0.106, -0.01048],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#18191b",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01588, 0.106, -0.02033],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#18191b",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00328, 0.106, -0.03018],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#18191b",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02849, 0.094, -0.01048],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#18191b",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01588, 0.094, -0.02033],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#18191b",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00328, 0.094, -0.03018],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#18191b",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02849, 0.082, -0.01048],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#18191b",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01588, 0.082, -0.02033],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#18191b",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00328, 0.082, -0.03018],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#18191b",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02849, 0.07, -0.01048],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#2c2e31",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01588, 0.07, -0.02033],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#18191b",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00328, 0.07, -0.03018],
+        "size": [0.011, 0.008, 0.002],
+        "color": "#2c2e31",
+        "name": "key",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.0157, 0.06, -0.02009],
+        "size": [0.044, 0.012, 0.001],
+        "color": "#18191b",
+        "name": "speaker grille",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.0157, 0.155, -0.02009],
+        "size": [0.03, 0.006, 0.001],
+        "color": "#e8c43a",
+        "name": "crypto label",
+        "group": "front",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01418, 0.168, 0.01108],
+        "radius": 0.009,
+        "height": 0.016,
+        "color": "#18191b",
+        "name": "channel knob",
+        "group": "top",
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01665, 0.1765, 0.00793],
+        "size": [0.0025, 0.002, 0.008],
+        "color": "#e8e8e8",
+        "name": "knob pointer",
+        "group": "top",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00931, 0.166, 0.00542],
+        "radius": 0.007,
+        "height": 0.012,
+        "color": "#18191b",
+        "name": "volume knob",
+        "group": "top",
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01734, 0.168, -0.01354],
+        "radius": 0.0075,
+        "height": 0.016,
+        "color": "#8a9097",
+        "name": "antenna base",
+        "group": "top",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01734, 0.25, -0.01354],
+        "radius": 0.005,
+        "height": 0.15,
+        "color": "#18191b",
+        "name": "antenna",
+        "group": "top",
+        "sides": 5,
+        "radiusTop": 0.0028,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01734, 0.327, -0.01354],
+        "radius": 0.0035,
+        "height": 0.006,
+        "color": "#18191b",
+        "name": "antenna tip",
+        "group": "top",
+        "sides": 5,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02853, 0.11, 0.02229],
+        "size": [0.003, 0.03, 0.02],
+        "color": "#18191b",
+        "name": "ptt",
+        "group": "side",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02876, 0.12, -0.02247],
+        "radius": 0.007,
+        "height": 0.006,
+        "color": "#8a9097",
+        "name": "fill connector",
+        "group": "side",
+        "sides": 6,
+        "roll": 90,
+        "yaw": 38
+      }
+    ]
   },
   "category": "Electronics",
   "shortName": "ERadio"

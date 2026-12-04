@@ -8,7 +8,111 @@
   "weight": 0.3,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0, 0.0075, 0],
+        "size": [0.068, 0.015, 0.13],
+        "corners": [0.008, 0.008, 0.008, 0.008],
+        "color": "#355a8a",
+        "name": "body",
+        "group": "body",
+        "segments": 2,
+        "yaw": 38
+      },
+      {
+        "type": "slab",
+        "pos": [0.00369, 0.0153, 0.00473],
+        "size": [0.06, 0.0008, 0.108],
+        "corners": [0.005, 0.005, 0.005, 0.005],
+        "color": "#284a76",
+        "name": "top panel",
+        "group": "body",
+        "segments": 1,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01231, 0.0161, 0.01576],
+        "size": [0.03, 0.0004, 0.005],
+        "color": "#c4ccd6",
+        "name": "brand",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02982, 0.0161, -0.02112],
+        "size": [0.004, 0.0005, 0.0025],
+        "color": "#3aa0ff",
+        "name": "charge led",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02431, 0.0161, -0.02543],
+        "size": [0.004, 0.0005, 0.0025],
+        "color": "#3aa0ff",
+        "name": "charge led",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01879, 0.0161, -0.02974],
+        "size": [0.004, 0.0005, 0.0025],
+        "color": "#3aa0ff",
+        "name": "charge led",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01327, 0.0161, -0.03404],
+        "size": [0.004, 0.0005, 0.0025],
+        "color": "#2c3e55",
+        "name": "charge led",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00256, 0.0075, -0.05276],
+        "size": [0.002, 0.004, 0.008],
+        "color": "#c4ccd6",
+        "name": "button",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05117, 0.0075, -0.04276],
+        "size": [0.0125, 0.005, 0.001],
+        "color": "#0f1115",
+        "name": "usb a",
+        "group": "ports",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.05142, 0.0082, -0.04307],
+        "size": [0.009, 0.0015, 0.001],
+        "color": "#2f7be0",
+        "name": "usb a tongue",
+        "group": "ports",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03068, 0.0075, -0.05877],
+        "size": [0.009, 0.003, 0.001],
+        "color": "#0f1115",
+        "name": "usb c",
+        "group": "ports",
+        "yaw": 38
+      }
+    ]
   },
   "category": "Electronics"
 }

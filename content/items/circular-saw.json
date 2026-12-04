@@ -8,7 +8,254 @@
   "weight": 4,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.004, 0],
+        "size": [0.2, 0.008, 0.16],
+        "color": "#b9bec4",
+        "name": "base plate",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.04598, 0.0084, -0.01964],
+        "size": [0.16, 0.001, 0.006],
+        "color": "#3a3d41",
+        "name": "kerf slot",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [0.068, 0.08, -0.025],
+          [0.068, 0.08, -0.055],
+          [0.05621, 0.124, -0.025],
+          [0.05621, 0.124, -0.055],
+          [0.024, 0.15621, -0.025],
+          [0.024, 0.15621, -0.055],
+          [-0.02, 0.168, -0.025],
+          [-0.02, 0.168, -0.055],
+          [-0.064, 0.15621, -0.025],
+          [-0.064, 0.15621, -0.055],
+          [-0.09621, 0.124, -0.025],
+          [-0.09621, 0.124, -0.055],
+          [-0.108, 0.08, -0.025],
+          [-0.108, 0.08, -0.055]
+        ],
+        "color": "#f2b81a",
+        "name": "upper guard",
+        "group": "guard",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03982, 0.085, -0.02897],
+        "radius": 0.075,
+        "height": 0.002,
+        "color": "#9aa0a7",
+        "name": "blade",
+        "group": "guard",
+        "pitch": 90,
+        "sides": 12,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.09591, 0.06174, 0.00168],
+        "size": [0.012, 0.003, 0.001],
+        "color": "#5a5f66",
+        "name": "gullet",
+        "group": "guard",
+        "roll": 200,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.06071, 0.0211, -0.01864],
+        "size": [0.012, 0.003, 0.001],
+        "color": "#5a5f66",
+        "name": "gullet",
+        "group": "guard",
+        "roll": 250,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02043, 0.0211, -0.0419],
+        "size": [0.012, 0.003, 0.001],
+        "color": "#5a5f66",
+        "name": "gullet",
+        "group": "guard",
+        "roll": 290,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01477, 0.06174, -0.06222],
+        "size": [0.012, 0.003, 0.001],
+        "color": "#5a5f66",
+        "name": "gullet",
+        "group": "guard",
+        "roll": 340,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04107, 0.085, -0.03114],
+        "radius": 0.012,
+        "height": 0.004,
+        "color": "#b9bec4",
+        "name": "blade nut",
+        "group": "guard",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.04507, 0.13, -0.03806],
+        "size": [0.12, 0.03, 0.001],
+        "color": "#d9a010",
+        "name": "guard face",
+        "group": "guard",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02196, 0.05, -0.08196],
+        "size": [0.03, 0.01, 0.006],
+        "color": "#1d1e20",
+        "name": "depth lever",
+        "group": "guard",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03232, 0.075, 0.01598],
+        "radius": 0.045,
+        "height": 0.08,
+        "color": "#1d1e20",
+        "name": "motor",
+        "group": "motor",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.05332, 0.075, 0.05235],
+        "radius": 0.04,
+        "height": 0.006,
+        "color": "#5a5f66",
+        "name": "motor cap",
+        "group": "motor",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01673, 0.121, 0.02498],
+        "size": [0.006, 0.001, 0.05],
+        "color": "#5a5f66",
+        "name": "vent",
+        "group": "motor",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02712, 0.121, 0.01898],
+        "size": [0.006, 0.001, 0.05],
+        "color": "#5a5f66",
+        "name": "vent",
+        "group": "motor",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.03752, 0.121, 0.01298],
+        "size": [0.006, 0.001, 0.05],
+        "color": "#5a5f66",
+        "name": "vent",
+        "group": "motor",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.04791, 0.121, 0.00698],
+        "size": [0.006, 0.001, 0.05],
+        "color": "#5a5f66",
+        "name": "vent",
+        "group": "motor",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.05196, 0.16, -0.03],
+        "size": [0.1, 0.022, 0.03],
+        "color": "#f2b81a",
+        "name": "handle top",
+        "group": "handle",
+        "roll": -12,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.09526, 0.11, -0.055],
+        "size": [0.022, 0.09, 0.03],
+        "color": "#f2b81a",
+        "name": "handle rear",
+        "group": "handle",
+        "roll": 20,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.05196, 0.16, -0.03],
+        "size": [0.07, 0.024, 0.031],
+        "color": "#1d1e20",
+        "name": "grip",
+        "group": "handle",
+        "roll": -12,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.0433, 0.142, -0.025],
+        "size": [0.02, 0.012, 0.012],
+        "color": "#c8332e",
+        "name": "trigger",
+        "group": "handle",
+        "roll": -12,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06062, 0.13, 0.035],
+        "radius": 0.014,
+        "height": 0.03,
+        "color": "#1d1e20",
+        "name": "front knob",
+        "group": "handle",
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.11691, 0.08, -0.0675],
+        "size": [0.02, 0.01, 0.01],
+        "color": "#1d1e20",
+        "name": "cord",
+        "group": "handle",
+        "roll": 40,
+        "yaw": 30
+      }
+    ]
   },
+  "view": "front",
   "category": "Industrial"
 }

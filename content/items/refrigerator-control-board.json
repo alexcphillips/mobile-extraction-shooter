@@ -8,7 +8,255 @@
   "weight": 0.3,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.0008, 0],
+        "size": [0.1, 0.0016, 0.07],
+        "color": "#d9d3b8",
+        "name": "board",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01232, 0.00165, 0.01866],
+        "size": [0.06, 0.0002, 0.003],
+        "color": "#c2b994",
+        "name": "trace",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01665, 0.00165, -0.02116],
+        "size": [0.03, 0.0002, 0.003],
+        "color": "#c2b994",
+        "name": "trace",
+        "group": "board",
+        "yaw": 120
+      },
+      {
+        "type": "box",
+        "pos": [0.013, 0.00165, 0.02252],
+        "size": [0.05, 0.0002, 0.003],
+        "color": "#c2b994",
+        "name": "trace",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.03398, 0.009, 0.00114],
+        "size": [0.016, 0.015, 0.022],
+        "color": "#2f6cc4",
+        "name": "relay",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.03398, 0.0166, 0.00114],
+        "size": [0.01, 0.0003, 0.014],
+        "color": "#e6edf7",
+        "name": "relay label",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01493, 0.009, -0.00986],
+        "size": [0.016, 0.015, 0.022],
+        "color": "#2f6cc4",
+        "name": "relay",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01493, 0.0166, -0.00986],
+        "size": [0.01, 0.0003, 0.014],
+        "color": "#e6edf7",
+        "name": "relay label",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01848, 0.01, -0.02799],
+        "size": [0.026, 0.018, 0.022],
+        "color": "#c9a46a",
+        "name": "transformer",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01848, 0.01, -0.02799],
+        "size": [0.03, 0.016, 0.012],
+        "color": "#5a5d61",
+        "name": "transformer core",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01225, 0.005, 0.03478],
+        "size": [0.028, 0.008, 0.008],
+        "color": "#f1f1ee",
+        "name": "connector",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02091, 0.0091, 0.03978],
+        "size": [0.002, 0.002],
+        "color": "#9a9a96",
+        "name": "pin hole",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01744, 0.0091, 0.03778],
+        "size": [0.002, 0.002],
+        "color": "#9a9a96",
+        "name": "pin hole",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01398, 0.0091, 0.03578],
+        "size": [0.002, 0.002],
+        "color": "#9a9a96",
+        "name": "pin hole",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01052, 0.0091, 0.03378],
+        "size": [0.002, 0.002],
+        "color": "#9a9a96",
+        "name": "pin hole",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00705, 0.0091, 0.03178],
+        "size": [0.002, 0.002],
+        "color": "#9a9a96",
+        "name": "pin hole",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00359, 0.0091, 0.02978],
+        "size": [0.002, 0.002],
+        "color": "#9a9a96",
+        "name": "pin hole",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02412, 0.005, 0.01378],
+        "size": [0.02, 0.008, 0.008],
+        "color": "#f1f1ee",
+        "name": "connector",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.01893, 0.0091, 0.01678],
+        "size": [0.002, 0.002],
+        "color": "#9a9a96",
+        "name": "pin hole",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.02239, 0.0091, 0.01478],
+        "size": [0.002, 0.002],
+        "color": "#9a9a96",
+        "name": "pin hole",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.02586, 0.0091, 0.01278],
+        "size": [0.002, 0.002],
+        "color": "#9a9a96",
+        "name": "pin hole",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.02932, 0.0091, 0.01078],
+        "size": [0.002, 0.002],
+        "color": "#9a9a96",
+        "name": "pin hole",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.003, 0.0024, 0.0052],
+        "size": [0.014, 0.0016, 0.014],
+        "color": "#1d1e20",
+        "name": "controller chip",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03498, 0.007, 0.00059],
+        "radius": 0.005,
+        "height": 0.012,
+        "color": "#1d1e20",
+        "name": "capacitor",
+        "group": "parts",
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03498, 0.0132, 0.00059],
+        "radius": 0.0042,
+        "height": 0.0005,
+        "color": "#b9bec4",
+        "name": "capacitor top",
+        "group": "parts",
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.03897, 0.002, -0.0225],
+        "size": [0.02, 0.0016, 0.0016],
+        "color": "#1d1e20",
+        "name": "thermistor lead",
+        "group": "parts",
+        "yaw": 60
+      },
+      {
+        "type": "box",
+        "pos": [-0.03387, 0.0024, 0.02533],
+        "size": [0.003, 0.0016, 0.003],
+        "color": "#3fd06a",
+        "name": "led",
+        "group": "parts",
+        "yaw": 30
+      }
+    ]
   },
   "category": "Electronics",
   "shortName": "Fridge ctrl"

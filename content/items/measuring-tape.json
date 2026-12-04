@@ -8,8 +8,208 @@
   "weight": 0.2,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0, 0.02, 0],
+        "size": [0.065, 0.04, 0.065],
+        "corners": [0.016, 0.016, 0.006, 0.016],
+        "color": "#f2c11a",
+        "name": "case",
+        "group": "case",
+        "segments": 2,
+        "pitch": 90,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02901, 0.032, -0.01675],
+        "radius": 0.026,
+        "height": 0.003,
+        "color": "#1d1e20",
+        "name": "rubber side",
+        "group": "case",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02901, 0.032, 0.01675],
+        "radius": 0.026,
+        "height": 0.003,
+        "color": "#1d1e20",
+        "name": "rubber side",
+        "group": "case",
+        "roll": 90,
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.03518, 0.04, -0.01107],
+        "size": [0.003, 0.04, 0.02],
+        "color": "#b9bec4",
+        "name": "belt clip",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.007, 0.0655, -0.01212],
+        "size": [0.012, 0.004, 0.016],
+        "color": "#c8332e",
+        "name": "lock",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0375, 0.0012, -0.06495],
+        "size": [0.019, 0.0012, 0.1],
+        "color": "#f4d84a",
+        "name": "blade",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02046, 0.0019, -0.02744],
+        "size": [0.011, 0.0008],
+        "color": "#1d1e20",
+        "name": "tick",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02373, 0.0019, -0.03711],
+        "size": [0.007, 0.0008],
+        "color": "#1d1e20",
+        "name": "tick",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03046, 0.0019, -0.04477],
+        "size": [0.011, 0.0008],
+        "color": "#1d1e20",
+        "name": "tick",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03373, 0.0019, -0.05443],
+        "size": [0.007, 0.0008],
+        "color": "#1d1e20",
+        "name": "tick",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04046, 0.0019, -0.06209],
+        "size": [0.011, 0.0008],
+        "color": "#1d1e20",
+        "name": "tick",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04373, 0.0019, -0.07175],
+        "size": [0.007, 0.0008],
+        "color": "#1d1e20",
+        "name": "tick",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05046, 0.0019, -0.07941],
+        "size": [0.011, 0.0008],
+        "color": "#1d1e20",
+        "name": "tick",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05373, 0.0019, -0.08907],
+        "size": [0.007, 0.0008],
+        "color": "#1d1e20",
+        "name": "tick",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.06046, 0.0019, -0.09673],
+        "size": [0.011, 0.0008],
+        "color": "#1d1e20",
+        "name": "tick",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01517, 0.0019, -0.03627],
+        "size": [0.004, 0.003],
+        "color": "#1d1e20",
+        "name": "number",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02517, 0.0019, -0.0536],
+        "size": [0.004, 0.003],
+        "color": "#1d1e20",
+        "name": "number",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03517, 0.0019, -0.07092],
+        "size": [0.004, 0.003],
+        "color": "#c8332e",
+        "name": "number",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04517, 0.0019, -0.08824],
+        "size": [0.004, 0.003],
+        "color": "#1d1e20",
+        "name": "number",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.06275, 0.004, -0.10869],
+        "size": [0.021, 0.008, 0.0012],
+        "color": "#b9bec4",
+        "name": "hook",
+        "group": "blade",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0165, 0.006, -0.02858],
+        "size": [0.026, 0.01, 0.002],
+        "color": "#1d1e20",
+        "name": "mouth",
+        "group": "case",
+        "yaw": 30
+      }
+    ]
   },
+  "view": "side",
   "shortName": "MTape",
   "category": "Industrial"
 }

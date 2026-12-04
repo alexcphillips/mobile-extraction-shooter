@@ -8,7 +8,265 @@
   "weight": 0.05,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.00438, 0.0004, 0.00241],
+        "size": [0.14, 0.0008, 0.18],
+        "color": "#e4e0d4",
+        "name": "under sheet",
+        "group": "paper",
+        "yaw": 8
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0014, 0],
+        "size": [0.14, 0.0008, 0.18],
+        "color": "#f2efe6",
+        "name": "form",
+        "group": "paper",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01044, 0.0022, -0.07427],
+        "size": [0.12, 0.014],
+        "color": "#4a4f56",
+        "name": "header bar",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03024, 0.0024, -0.07149],
+        "size": [0.06, 0.004],
+        "color": "#f2efe6",
+        "name": "header text",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05152, 0.0022, -0.04325],
+        "size": [0.04, 0.01],
+        "color": "#d8d4c8",
+        "name": "field box",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [0.00294, 0.0022, -0.05091],
+        "size": [0.06, 0.002],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04902, 0.0022, -0.02543],
+        "size": [0.04, 0.01],
+        "color": "#d8d4c8",
+        "name": "field box",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00445, 0.0022, -0.03169],
+        "size": [0.04, 0.002],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04651, 0.0022, -0.0076],
+        "size": [0.04, 0.01],
+        "color": "#d8d4c8",
+        "name": "field box",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [0.00795, 0.0022, -0.01526],
+        "size": [0.06, 0.002],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04401, 0.0022, 0.01022],
+        "size": [0.04, 0.01],
+        "color": "#d8d4c8",
+        "name": "field box",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [0.00056, 0.0022, 0.00396],
+        "size": [0.04, 0.002],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05029, 0.0022, 0.03736],
+        "size": [0.006, 0.006],
+        "color": "#3a3d42",
+        "name": "checkbox",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05029, 0.0024, 0.03736],
+        "size": [0.004, 0.004],
+        "color": "#f2efe6",
+        "name": "checkbox fill",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0186, 0.0022, 0.03291],
+        "size": [0.05, 0.002],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04862, 0.0022, 0.04925],
+        "size": [0.006, 0.006],
+        "color": "#3a3d42",
+        "name": "checkbox",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04862, 0.0024, 0.04925],
+        "size": [0.004, 0.004],
+        "color": "#c8332e",
+        "name": "checkbox fill",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01693, 0.0022, 0.04479],
+        "size": [0.05, 0.002],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04695, 0.0022, 0.06113],
+        "size": [0.006, 0.006],
+        "color": "#3a3d42",
+        "name": "checkbox",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04695, 0.0024, 0.06113],
+        "size": [0.004, 0.004],
+        "color": "#f2efe6",
+        "name": "checkbox fill",
+        "group": "form",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01526, 0.0022, 0.05668],
+        "size": [0.05, 0.002],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00016, 0.0022, 0.07071],
+        "size": [0.1, 0.0015],
+        "color": "#2a4a8a",
+        "name": "text line",
+        "group": "text",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00895, 0.0022, 0.08002],
+        "size": [0.08, 0.0015],
+        "color": "#2a4a8a",
+        "name": "text line",
+        "group": "text",
+        "yaw": 8
+      },
+      {
+        "type": "box",
+        "pos": [-0.07083, 0.0026, -0.07285],
+        "size": [0.012, 0.0008, 0.0016],
+        "color": "#9aa0a7",
+        "name": "staple",
+        "group": "form",
+        "yaw": 48
+      },
+      {
+        "type": "panel",
+        "pos": [0.04092, 0.0025, 0.03969],
+        "points": [
+          [0.022, 0],
+          [0.0178, 0.01293],
+          [0.0068, 0.02092],
+          [-0.0068, 0.02092],
+          [-0.0178, 0.01293],
+          [-0.022, 0],
+          [-0.0178, -0.01293],
+          [-0.0068, -0.02092],
+          [0.0068, -0.02092],
+          [0.0178, -0.01293]
+        ],
+        "color": "#b08a5a",
+        "name": "coffee ring",
+        "group": "stain",
+        "yaw": 8
+      },
+      {
+        "type": "panel",
+        "pos": [0.04092, 0.0027, 0.03969],
+        "points": [
+          [0.019, 0],
+          [0.01537, 0.01117],
+          [0.00587, 0.01807],
+          [-0.00587, 0.01807],
+          [-0.01537, 0.01117],
+          [-0.019, 0],
+          [-0.01537, -0.01117],
+          [-0.00587, -0.01807],
+          [0.00587, -0.01807],
+          [0.01537, -0.01117]
+        ],
+        "color": "#f2efe6",
+        "name": "coffee ring inner",
+        "group": "stain",
+        "yaw": 8
+      }
+    ]
   },
+  "view": "top",
   "category": "Intel"
 }

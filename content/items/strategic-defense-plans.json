@@ -8,7 +8,349 @@
   "weight": 0.5,
   "rarity": "legendary",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.0005, 0],
+        "size": [0.34, 0.001, 0.26],
+        "color": "#8ab4d6",
+        "name": "map",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0012, 0],
+        "points": [
+          [-0.17, -0.13],
+          [0.06, -0.13],
+          [0.1, -0.04],
+          [0.04, 0.05],
+          [-0.03, 0.13],
+          [-0.17, 0.13]
+        ],
+        "color": "#c9d6a8",
+        "name": "land",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0012, 0],
+        "points": [
+          [0.145, 0.07],
+          [0.13559, 0.08955],
+          [0.11444, 0.09437],
+          [0.09748, 0.08085],
+          [0.09747, 0.05916],
+          [0.11443, 0.04563],
+          [0.13558, 0.05045]
+        ],
+        "color": "#c9d6a8",
+        "name": "island",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0014, 0],
+        "points": [
+          [-0.12, -0.08],
+          [-0.04, -0.1],
+          [0, -0.06],
+          [-0.06, -0.02],
+          [-0.13, -0.03]
+        ],
+        "color": "#a8bc84",
+        "name": "hills",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.06596, 0.0014, 0.01657],
+        "size": [0.19088, 0.003],
+        "color": "#7a8aa0",
+        "name": "line",
+        "group": "map",
+        "yaw": 22.20112
+      },
+      {
+        "type": "panel",
+        "pos": [-0.12402, 0.0016, 0.07361],
+        "size": [0.024, 0.016],
+        "color": "#2a4a9a",
+        "name": "friendly unit",
+        "group": "units",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.12402, 0.0018, 0.07361],
+        "size": [0.022, 0.002],
+        "color": "#f2f2ee",
+        "name": "unit cross",
+        "group": "units",
+        "yaw": 31
+      },
+      {
+        "type": "panel",
+        "pos": [-0.12402, 0.0018, 0.07361],
+        "size": [0.022, 0.002],
+        "color": "#f2f2ee",
+        "name": "unit cross",
+        "group": "units",
+        "yaw": -37
+      },
+      {
+        "type": "panel",
+        "pos": [-0.08512, 0.0016, 0.09568],
+        "size": [0.024, 0.016],
+        "color": "#2a4a9a",
+        "name": "friendly unit",
+        "group": "units",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.08512, 0.0018, 0.09568],
+        "size": [0.022, 0.002],
+        "color": "#f2f2ee",
+        "name": "unit cross",
+        "group": "units",
+        "yaw": 31
+      },
+      {
+        "type": "panel",
+        "pos": [-0.08512, 0.0018, 0.09568],
+        "size": [0.022, 0.002],
+        "color": "#f2f2ee",
+        "name": "unit cross",
+        "group": "units",
+        "yaw": -37
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10091, 0.0016, 0.01474],
+        "size": [0.024, 0.016],
+        "color": "#2a4a9a",
+        "name": "friendly unit",
+        "group": "units",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10091, 0.0018, 0.01474],
+        "size": [0.022, 0.002],
+        "color": "#f2f2ee",
+        "name": "unit cross",
+        "group": "units",
+        "yaw": 31
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10091, 0.0018, 0.01474],
+        "size": [0.022, 0.002],
+        "color": "#f2f2ee",
+        "name": "unit cross",
+        "group": "units",
+        "yaw": -37
+      },
+      {
+        "type": "panel",
+        "pos": [0.0331, 0.0016, -0.05835],
+        "size": [0.016, 0.016],
+        "color": "#c8332e",
+        "name": "enemy unit",
+        "group": "units",
+        "yaw": 42
+      },
+      {
+        "type": "panel",
+        "pos": [0.07095, 0.0016, -0.01631],
+        "size": [0.016, 0.016],
+        "color": "#c8332e",
+        "name": "enemy unit",
+        "group": "units",
+        "yaw": 42
+      },
+      {
+        "type": "panel",
+        "pos": [0.11617, 0.0016, 0.07618],
+        "size": [0.016, 0.016],
+        "color": "#c8332e",
+        "name": "enemy unit",
+        "group": "units",
+        "yaw": 42
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04099, 0.0016, 0.01788],
+        "size": [0.11714, 0.004],
+        "color": "#2a4a9a",
+        "name": "line",
+        "group": "arrows",
+        "yaw": 42
+      },
+      {
+        "type": "panel",
+        "pos": [0.00105, 0.0018, -0.01997],
+        "points": [
+          [0.00849, -0.00849],
+          [0.00283, 0.00849],
+          [-0.00849, -0.00283]
+        ],
+        "color": "#2a4a9a",
+        "name": "arrow head",
+        "group": "arrows",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.0058, 0.0016, 0.08041],
+        "size": [0.1496, 0.004],
+        "color": "#2a4a9a",
+        "name": "line",
+        "group": "arrows",
+        "yaw": 12.9454
+      },
+      {
+        "type": "panel",
+        "pos": [0.07675, 0.0018, 0.0641],
+        "points": [
+          [0.01154, -0.0033],
+          [-0.00165, 0.00879],
+          [-0.00604, -0.00659]
+        ],
+        "color": "#2a4a9a",
+        "name": "arrow head",
+        "group": "arrows",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.14504, 0.0014, -0.09254],
+        "points": [
+          [0, -0.016],
+          [0.004, 0],
+          [0, 0.016],
+          [-0.004, 0]
+        ],
+        "color": "#3a3d42",
+        "name": "compass",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.14504, 0.0014, -0.09254],
+        "points": [
+          [-0.016, 0],
+          [0, -0.004],
+          [0.016, 0],
+          [0, 0.004]
+        ],
+        "color": "#3a3d42",
+        "name": "compass",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.00638, 0.0014, -0.12183],
+        "size": [0.2, 0.012],
+        "color": "#c8332e",
+        "name": "header band",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.00638, 0.0016, -0.12183],
+        "size": [0.12, 0.004],
+        "color": "#f2f2ee",
+        "name": "header text",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.1535, 0.0018, -0.12821],
+        "points": [
+          [0.005, 0],
+          [0.0025, 0.00433],
+          [-0.0025, 0.00433],
+          [-0.005, 0],
+          [-0.0025, -0.00433],
+          [0.0025, -0.00433]
+        ],
+        "color": "#d4ab4a",
+        "name": "pin",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.16606, 0.0018, -0.11146],
+        "points": [
+          [0.005, 0],
+          [0.0025, 0.00433],
+          [-0.0025, 0.00433],
+          [-0.005, 0],
+          [-0.0025, -0.00433],
+          [0.0025, -0.00433]
+        ],
+        "color": "#d4ab4a",
+        "name": "pin",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [-0.16606, 0.0018, 0.11146],
+        "points": [
+          [0.005, 0],
+          [0.0025, 0.00433],
+          [-0.0025, 0.00433],
+          [-0.005, 0],
+          [-0.0025, -0.00433],
+          [0.0025, -0.00433]
+        ],
+        "color": "#d4ab4a",
+        "name": "pin",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "panel",
+        "pos": [0.1535, 0.0018, 0.12821],
+        "points": [
+          [0.005, 0],
+          [0.0025, 0.00433],
+          [-0.0025, 0.00433],
+          [-0.005, 0],
+          [-0.0025, -0.00433],
+          [0.0025, -0.00433]
+        ],
+        "color": "#d4ab4a",
+        "name": "pin",
+        "group": "map",
+        "yaw": -3
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.1, 0.005, 0.08],
+        "radius": 0.005,
+        "height": 0.11662,
+        "color": "#c8332e",
+        "name": "grease pencil",
+        "group": "pencil",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 120.96376
+      }
+    ]
   },
+  "view": "top",
   "category": "Intel"
 }

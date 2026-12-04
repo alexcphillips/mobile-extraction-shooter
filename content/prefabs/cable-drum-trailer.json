@@ -1,0 +1,140 @@
+{
+  "formatVersion": 3,
+  "id": "cable-drum-trailer",
+  "name": "Cable drum trailer",
+  "tags": ["industrial", "construction", "vehicle"],
+  "colors": {
+    "frame": "#c9a227",
+    "steel": "#3e3d3c",
+    "wheel": "#2e2c2b",
+    "lamp": "#a8322b"
+  },
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "cable-drum",
+      "pos": [0, 0.2, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.71, 0.3, 0],
+      "size": [0.1, 0.12, 2.2],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.71, 0.3, 0],
+      "size": [0.1, 0.12, 2.2],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.31, 1.05],
+      "size": [1.32, 0.1, 0.1],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.31, -1.05],
+      "size": [1.32, 0.1, 0.1],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 0.42, 0],
+      "size": [0.08, 0.74, 0.14],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.42, 0],
+      "size": [0.08, 0.74, 0.14],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.06, 0],
+      "size": [1.64, 0.08, 0.08],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.25, 0],
+      "size": [1.84, 0.05, 0.08],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.98, 0.28, 0],
+      "radius": 0.38,
+      "height": 0.2,
+      "sides": 10,
+      "color": "wheel",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.98, 0.82, 0],
+      "size": [0.26, 0.03, 0.96],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.98, 0.28, 0],
+      "radius": 0.38,
+      "height": 0.2,
+      "sides": 10,
+      "color": "wheel",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.98, 0.82, 0],
+      "size": [0.26, 0.03, 0.96],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.33, 1.775],
+      "size": [0.1, 0.08, 1.35],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.33, 2.525],
+      "size": [0.12, 0.06, 0.15],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 2.18],
+      "size": [0.06, 0.33, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.69, 0.32, -1.115],
+      "size": [0.14, 0.08, 0.03],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.69, 0.32, -1.115],
+      "size": [0.14, 0.08, 0.03],
+      "color": "lamp",
+      "collide": false
+    }
+  ]
+}

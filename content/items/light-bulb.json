@@ -8,8 +8,131 @@
   "weight": 0.05,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "loft",
+        "pos": [0, 0.03, 0],
+        "rings": [
+          [0, 0.03, 0.03],
+          [0.012, 0.052, 0.052],
+          [0.03, 0.06, 0.06],
+          [0.048, 0.052, 0.052],
+          [0.06, 0.03, 0.03]
+        ],
+        "color": "#f6f6f0",
+        "name": "globe",
+        "group": "bulb",
+        "sides": 10,
+        "roll": 90,
+        "yaw": -30
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0.03, 0],
+        "rings": [
+          [-0.022, 0.026, 0.026],
+          [0.002, 0.034, 0.034]
+        ],
+        "color": "#d8d8d2",
+        "name": "neck",
+        "group": "bulb",
+        "sides": 10,
+        "roll": 90,
+        "yaw": -30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02165, 0.03, 0.0125],
+        "radius": 0.0135,
+        "height": 0.006,
+        "color": "#a9b0b8",
+        "name": "thread",
+        "group": "base",
+        "roll": 90,
+        "sides": 10,
+        "yaw": -30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02685, 0.03, 0.0155],
+        "radius": 0.0143,
+        "height": 0.006,
+        "color": "#c9ced4",
+        "name": "thread",
+        "group": "base",
+        "roll": 90,
+        "sides": 10,
+        "yaw": -30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03204, 0.03, 0.0185],
+        "radius": 0.0135,
+        "height": 0.006,
+        "color": "#a9b0b8",
+        "name": "thread",
+        "group": "base",
+        "roll": 90,
+        "sides": 10,
+        "yaw": -30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03724, 0.03, 0.0215],
+        "radius": 0.0143,
+        "height": 0.006,
+        "color": "#c9ced4",
+        "name": "thread",
+        "group": "base",
+        "roll": 90,
+        "sides": 10,
+        "yaw": -30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0433, 0.03, 0.025],
+        "radius": 0.009,
+        "height": 0.004,
+        "color": "#1d1e20",
+        "name": "insulator",
+        "group": "base",
+        "roll": 90,
+        "sides": 8,
+        "yaw": -30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.04633, 0.03, 0.02675],
+        "radius": 0.004,
+        "height": 0.003,
+        "color": "#c9ced4",
+        "name": "contact",
+        "group": "base",
+        "roll": 90,
+        "sides": 6,
+        "yaw": -30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02431, 0.055, -0.02789],
+        "size": [0.016, 0.002, 0.006],
+        "color": "#ffffff",
+        "name": "glint",
+        "group": "bulb",
+        "yaw": -10
+      },
+      {
+        "type": "box",
+        "pos": [0.003, 0.0465, -0.0052],
+        "size": [0.012, 0.001, 0.008],
+        "color": "#8a9097",
+        "name": "print",
+        "group": "bulb",
+        "yaw": -30
+      }
+    ]
   },
+  "view": "side",
   "category": "Household",
   "shortName": "Bulb"
 }

@@ -8,7 +8,277 @@
   "weight": 0.4,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.00297, 0.004, 0.00042],
+        "size": [0.14, 0.008, 0.18],
+        "color": "#e4e0d4",
+        "name": "pages",
+        "group": "book",
+        "yaw": -8
+      },
+      {
+        "type": "box",
+        "pos": [0.00297, 0.0086, 0.00042],
+        "size": [0.142, 0.0012, 0.182],
+        "color": "#5a636e",
+        "name": "cover",
+        "group": "book",
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05692, 0.0045, -0.0908],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.059, 0.0045, -0.07595],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06109, 0.0045, -0.0611],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06318, 0.0045, -0.04624],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06527, 0.0045, -0.03139],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06735, 0.0045, -0.01653],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06944, 0.0045, -0.00168],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07153, 0.0045, 0.01317],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07362, 0.0045, 0.02803],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0757, 0.0045, 0.04288],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07779, 0.0045, 0.05774],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07988, 0.0045, 0.07259],
+        "radius": 0.0045,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "coil",
+        "group": "binding",
+        "sides": 4,
+        "roll": 90,
+        "yaw": -8
+      },
+      {
+        "type": "panel",
+        "pos": [0.01429, 0.0094, -0.05858],
+        "size": [0.12, 0.022],
+        "color": "#f2c11a",
+        "name": "title band",
+        "group": "cover",
+        "yaw": -8
+      },
+      {
+        "type": "panel",
+        "pos": [0.00835, 0.0096, -0.05942],
+        "size": [0.08, 0.006],
+        "color": "#1d1e20",
+        "name": "title",
+        "group": "cover",
+        "yaw": -8
+      },
+      {
+        "type": "panel",
+        "pos": [0.00712, 0.0094, 0.0212],
+        "points": [
+          [0.028, 0],
+          [0.0198, 0.0198],
+          [0, 0.028],
+          [-0.0198, 0.0198],
+          [-0.028, 0],
+          [-0.0198, -0.0198],
+          [0, -0.028],
+          [0.0198, -0.0198]
+        ],
+        "color": "#4a525c",
+        "name": "gear",
+        "group": "cover",
+        "yaw": -8
+      },
+      {
+        "type": "panel",
+        "pos": [0.00712, 0.0094, 0.0212],
+        "points": [
+          [0.0259, 0.01065],
+          [0.01079, 0.02584],
+          [-0.01064, 0.0259],
+          [-0.02584, 0.01079],
+          [-0.0259, -0.01064],
+          [-0.01079, -0.02584],
+          [0.01064, -0.0259],
+          [0.02584, -0.01079]
+        ],
+        "color": "#4a525c",
+        "name": "gear",
+        "group": "cover",
+        "yaw": -8
+      },
+      {
+        "type": "panel",
+        "pos": [0.00712, 0.0096, 0.0212],
+        "points": [
+          [0.01, 0],
+          [0.005, 0.00866],
+          [-0.005, 0.00866],
+          [-0.01, 0],
+          [-0.005, -0.00866],
+          [0.005, -0.00866]
+        ],
+        "color": "#5a636e",
+        "name": "gear hole",
+        "group": "cover",
+        "yaw": -8
+      },
+      {
+        "type": "panel",
+        "pos": [0.00016, 0.0094, 0.07071],
+        "size": [0.05, 0.005],
+        "color": "#d8dde3",
+        "name": "model no",
+        "group": "cover",
+        "yaw": -8
+      },
+      {
+        "type": "box",
+        "pos": [0.0842, 0.005, -0.03866],
+        "size": [0.014, 0.0006, 0.018],
+        "color": "#c8332e",
+        "name": "index tab",
+        "group": "tabs",
+        "yaw": -8
+      },
+      {
+        "type": "box",
+        "pos": [0.07863, 0.005, 0.00095],
+        "size": [0.014, 0.0006, 0.018],
+        "color": "#2f7be0",
+        "name": "index tab",
+        "group": "tabs",
+        "yaw": -8
+      },
+      {
+        "type": "box",
+        "pos": [0.07307, 0.005, 0.04056],
+        "size": [0.014, 0.0006, 0.018],
+        "color": "#3fa05a",
+        "name": "index tab",
+        "group": "tabs",
+        "yaw": -8
+      }
+    ]
   },
+  "view": "top",
   "category": "Intel"
 }

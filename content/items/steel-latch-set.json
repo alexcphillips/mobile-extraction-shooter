@@ -8,8 +8,264 @@
   "weight": 0.5,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [-0.01757, 0.0015, 0.01379],
+        "size": [0.03, 0.003, 0.028],
+        "color": "#9aa0a7",
+        "name": "base plate",
+        "group": "latch",
+        "yaw": 10
+      },
+      {
+        "type": "box",
+        "pos": [-0.01861, 0.006, 0.00788],
+        "size": [0.016, 0.006, 0.036],
+        "color": "#b9bec4",
+        "name": "lever",
+        "group": "latch",
+        "pitch": -6,
+        "yaw": 10
+      },
+      {
+        "type": "box",
+        "pos": [-0.01549, 0.0095, 0.02561],
+        "size": [0.018, 0.002, 0.008],
+        "color": "#b9bec4",
+        "name": "lever tab",
+        "group": "latch",
+        "yaw": 10
+      },
+      {
+        "type": "box",
+        "pos": [-0.02883, 0.004, -0.01266],
+        "size": [0.002, 0.002, 0.03],
+        "color": "#5a6068",
+        "name": "wire loop",
+        "group": "latch",
+        "yaw": 10
+      },
+      {
+        "type": "box",
+        "pos": [-0.01603, 0.004, -0.01492],
+        "size": [0.002, 0.002, 0.03],
+        "color": "#5a6068",
+        "name": "wire loop",
+        "group": "latch",
+        "yaw": 10
+      },
+      {
+        "type": "box",
+        "pos": [-0.02504, 0.004, -0.02856],
+        "size": [0.015, 0.002, 0.002],
+        "color": "#5a6068",
+        "name": "wire end",
+        "group": "latch",
+        "yaw": 10
+      },
+      {
+        "type": "box",
+        "pos": [-0.02625, 0.0015, -0.03545],
+        "size": [0.022, 0.003, 0.012],
+        "color": "#9aa0a7",
+        "name": "keeper",
+        "group": "latch",
+        "yaw": 10
+      },
+      {
+        "type": "box",
+        "pos": [-0.02556, 0.0045, -0.03151],
+        "size": [0.016, 0.004, 0.003],
+        "color": "#b9bec4",
+        "name": "keeper hook",
+        "group": "latch",
+        "yaw": 10
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03014, 0.0031, 0.00585],
+        "size": [0.0035, 0.0035],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 55
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00847, 0.0031, 0.00203],
+        "size": [0.0035, 0.0035],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 55
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02667, 0.0031, 0.02555],
+        "size": [0.0035, 0.0035],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 55
+      },
+      {
+        "type": "panel",
+        "pos": [-0.005, 0.0031, 0.02173],
+        "size": [0.0035, 0.0035],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 55
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03416, 0.0031, -0.03711],
+        "size": [0.003, 0.003],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 55
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01939, 0.0031, -0.03971],
+        "size": [0.003, 0.003],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 55
+      },
+      {
+        "type": "box",
+        "pos": [0.02138, 0.0015, 0.01852],
+        "size": [0.03, 0.003, 0.028],
+        "color": "#9aa0a7",
+        "name": "base plate",
+        "group": "latch",
+        "yaw": -15
+      },
+      {
+        "type": "box",
+        "pos": [0.02293, 0.006, 0.01273],
+        "size": [0.016, 0.006, 0.036],
+        "color": "#b9bec4",
+        "name": "lever",
+        "group": "latch",
+        "pitch": -6,
+        "yaw": -15
+      },
+      {
+        "type": "box",
+        "pos": [0.01827, 0.0095, 0.03011],
+        "size": [0.018, 0.002, 0.008],
+        "color": "#b9bec4",
+        "name": "lever tab",
+        "group": "latch",
+        "yaw": -15
+      },
+      {
+        "type": "box",
+        "pos": [0.02234, 0.004, -0.01021],
+        "size": [0.002, 0.002, 0.03],
+        "color": "#5a6068",
+        "name": "wire loop",
+        "group": "latch",
+        "yaw": -15
+      },
+      {
+        "type": "box",
+        "pos": [0.0349, 0.004, -0.00684],
+        "size": [0.002, 0.002, 0.03],
+        "color": "#5a6068",
+        "name": "wire loop",
+        "group": "latch",
+        "yaw": -15
+      },
+      {
+        "type": "box",
+        "pos": [0.03251, 0.004, -0.02301],
+        "size": [0.015, 0.002, 0.002],
+        "color": "#5a6068",
+        "name": "wire end",
+        "group": "latch",
+        "yaw": -15
+      },
+      {
+        "type": "box",
+        "pos": [0.03432, 0.0015, -0.02977],
+        "size": [0.022, 0.003, 0.012],
+        "color": "#9aa0a7",
+        "name": "keeper",
+        "group": "latch",
+        "yaw": -15
+      },
+      {
+        "type": "box",
+        "pos": [0.03328, 0.0045, -0.02591],
+        "size": [0.016, 0.004, 0.003],
+        "color": "#b9bec4",
+        "name": "keeper hook",
+        "group": "latch",
+        "yaw": -15
+      },
+      {
+        "type": "panel",
+        "pos": [0.01334, 0.0031, 0.00602],
+        "size": [0.0035, 0.0035],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.03459, 0.0031, 0.01171],
+        "size": [0.0035, 0.0035],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.00816, 0.0031, 0.02534],
+        "size": [0.0035, 0.0035],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.02941, 0.0031, 0.03103],
+        "size": [0.0035, 0.0035],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.02785, 0.0031, -0.03461],
+        "size": [0.003, 0.003],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.04234, 0.0031, -0.03073],
+        "size": [0.003, 0.003],
+        "color": "#5a6068",
+        "name": "screw",
+        "group": "latch",
+        "yaw": 30
+      }
+    ]
   },
+  "view": "top",
   "shortName": "Latches",
   "category": "Industrial"
 }

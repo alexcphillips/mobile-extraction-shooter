@@ -8,7 +8,161 @@
   "weight": 2,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [-0.001, 0.002, -0.2],
+          [-0.001, 0.014, -0.2],
+          [-0.016, 0.002, -0.17],
+          [-0.016, 0.014, -0.17],
+          [-0.012, 0.002, -0.135],
+          [-0.012, 0.014, -0.135],
+          [-0.001, 0.002, -0.14],
+          [-0.001, 0.014, -0.14]
+        ],
+        "color": "#8a929b",
+        "name": "jaw",
+        "group": "head"
+      },
+      {
+        "type": "box",
+        "pos": [-0.012, 0.008, -0.12],
+        "size": [0.01, 0.008, 0.05],
+        "color": "#b9bec4",
+        "name": "link",
+        "group": "head",
+        "yaw": -6
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.026, 0.008, -0.025],
+        "radius": 0.006,
+        "height": 0.15259,
+        "color": "#8a929b",
+        "name": "arm",
+        "group": "handles",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -10.57352
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05, 0.008, 0.125],
+        "radius": 0.0095,
+        "height": 0.15133,
+        "color": "#c8332e",
+        "name": "grip",
+        "group": "handles",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -7.59464
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06075, 0.008, 0.206],
+        "radius": 0.0105,
+        "height": 0.01209,
+        "color": "#1d1e20",
+        "name": "grip end",
+        "group": "handles",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -7.12502
+      },
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [0.001, 0.002, -0.2],
+          [0.001, 0.014, -0.2],
+          [0.016, 0.002, -0.17],
+          [0.016, 0.014, -0.17],
+          [0.012, 0.002, -0.135],
+          [0.012, 0.014, -0.135],
+          [0.001, 0.002, -0.14],
+          [0.001, 0.014, -0.14]
+        ],
+        "color": "#8a929b",
+        "name": "jaw",
+        "group": "head"
+      },
+      {
+        "type": "box",
+        "pos": [0.012, 0.008, -0.12],
+        "size": [0.01, 0.008, 0.05],
+        "color": "#b9bec4",
+        "name": "link",
+        "group": "head",
+        "yaw": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.026, 0.008, -0.025],
+        "radius": 0.006,
+        "height": 0.15259,
+        "color": "#8a929b",
+        "name": "arm",
+        "group": "handles",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 10.57352
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.05, 0.008, 0.125],
+        "radius": 0.0095,
+        "height": 0.15133,
+        "color": "#c8332e",
+        "name": "grip",
+        "group": "handles",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 7.59464
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.06075, 0.008, 0.206],
+        "radius": 0.0105,
+        "height": 0.01209,
+        "color": "#1d1e20",
+        "name": "grip end",
+        "group": "handles",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 7.12502
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.012, -0.14],
+        "radius": 0.005,
+        "height": 0.004,
+        "color": "#b9bec4",
+        "name": "pivot bolt",
+        "group": "head",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.012, -0.1],
+        "radius": 0.005,
+        "height": 0.004,
+        "color": "#b9bec4",
+        "name": "pivot bolt",
+        "group": "head",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.012, -0.12],
+        "size": [0.004, 0.003, 0.02],
+        "color": "#5a6068",
+        "name": "adjust bolt",
+        "group": "head"
+      }
+    ]
   },
+  "view": "top",
   "category": "Industrial"
 }

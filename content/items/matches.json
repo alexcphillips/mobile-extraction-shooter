@@ -8,7 +8,189 @@
   "weight": 0.02,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.006, 0.008, 0.01039],
+        "size": [0.036, 0.016, 0.054],
+        "color": "#c8332e",
+        "name": "sleeve",
+        "group": "box",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.006, 0.0165, 0.01039],
+        "size": [0.028, 0.001, 0.042],
+        "color": "#e8c43a",
+        "name": "label",
+        "group": "box",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.006, 0.0172, 0.01039],
+        "size": [0.012, 0.001, 0.012],
+        "color": "#c8332e",
+        "name": "label star",
+        "group": "box",
+        "yaw": 75
+      },
+      {
+        "type": "box",
+        "pos": [-0.01002, 0.008, 0.01964],
+        "size": [0.001, 0.012, 0.048],
+        "color": "#5a3a26",
+        "name": "striker",
+        "group": "box",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02202, 0.008, 0.00114],
+        "size": [0.001, 0.012, 0.048],
+        "color": "#5a3a26",
+        "name": "striker",
+        "group": "box",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.015, 0.0015, -0.02598],
+        "size": [0.034, 0.002, 0.034],
+        "color": "#e8dcc0",
+        "name": "tray floor",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02325, 0.0075, -0.04027],
+        "size": [0.034, 0.014, 0.002],
+        "color": "#e8dcc0",
+        "name": "tray end",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02886, 0.0075, -0.01798],
+        "size": [0.002, 0.014, 0.034],
+        "color": "#e8dcc0",
+        "name": "tray side",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.00114, 0.0075, -0.03398],
+        "size": [0.002, 0.014, 0.034],
+        "color": "#e8dcc0",
+        "name": "tray side",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01, 0.009, -0.01732],
+        "size": [0.028, 0.01, 0.046],
+        "color": "#e2c48a",
+        "name": "matches",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.03176, 0.0105, -0.02901],
+        "size": [0.0042, 0.0045, 0.006],
+        "color": "#b02a22",
+        "name": "match head",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02525, 0.0105, -0.02814],
+        "size": [0.0042, 0.0045, 0.006],
+        "color": "#b02a22",
+        "name": "match head",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02275, 0.0105, -0.03421],
+        "size": [0.0042, 0.0045, 0.006],
+        "color": "#b02a22",
+        "name": "match head",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01625, 0.0105, -0.03334],
+        "size": [0.0042, 0.0045, 0.006],
+        "color": "#b02a22",
+        "name": "match head",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01375, 0.0105, -0.03941],
+        "size": [0.0042, 0.0045, 0.006],
+        "color": "#b02a22",
+        "name": "match head",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.00724, 0.0105, -0.03854],
+        "size": [0.0042, 0.0045, 0.006],
+        "color": "#b02a22",
+        "name": "match head",
+        "group": "tray",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02031, 0.0012, -0.03482],
+        "size": [0.0024, 0.0024, 0.046],
+        "color": "#e2c48a",
+        "name": "loose match",
+        "group": "loose",
+        "yaw": 50
+      },
+      {
+        "type": "box",
+        "pos": [0.00193, 0.0018, -0.05025],
+        "size": [0.0042, 0.0036, 0.006],
+        "color": "#b02a22",
+        "name": "loose head",
+        "group": "loose",
+        "yaw": 50
+      },
+      {
+        "type": "box",
+        "pos": [0.03964, 0.0012, -0.01134],
+        "size": [0.0024, 0.0024, 0.046],
+        "color": "#e2c48a",
+        "name": "loose match",
+        "group": "loose",
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [0.03143, 0.0018, -0.03389],
+        "size": [0.0042, 0.0036, 0.006],
+        "color": "#b02a22",
+        "name": "loose head",
+        "group": "loose",
+        "yaw": 20
+      }
+    ]
   },
+  "view": "top",
   "category": "Household"
 }

@@ -8,8 +8,358 @@
   "weight": 1,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.0008, 0],
+        "size": [0.244, 0.0016, 0.305],
+        "color": "#1c2a24",
+        "name": "board",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [0.03, 0.0017, 0.12],
+        "size": [0.12, 0.002],
+        "color": "#24362e",
+        "name": "silkscreen",
+        "group": "board"
+      },
+      {
+        "type": "box",
+        "pos": [-0.01, 0.003, -0.06],
+        "size": [0.05, 0.003, 0.05],
+        "color": "#b9bec4",
+        "name": "socket",
+        "group": "socket"
+      },
+      {
+        "type": "box",
+        "pos": [-0.01, 0.0048, -0.06],
+        "size": [0.04, 0.0006, 0.04],
+        "color": "#d8dde3",
+        "name": "socket cover",
+        "group": "socket"
+      },
+      {
+        "type": "box",
+        "pos": [0.0175, 0.0035, -0.06],
+        "size": [0.002, 0.002, 0.05],
+        "color": "#b9bec4",
+        "name": "retention lever",
+        "group": "socket"
+      },
+      {
+        "type": "box",
+        "pos": [-0.01, 0.009, -0.112],
+        "size": [0.07, 0.016, 0.018],
+        "color": "#3a3f46",
+        "name": "vrm heatsink",
+        "group": "heatsinks"
+      },
+      {
+        "type": "box",
+        "pos": [-0.064, 0.009, -0.06],
+        "size": [0.018, 0.016, 0.07],
+        "color": "#3a3f46",
+        "name": "vrm heatsink",
+        "group": "heatsinks"
+      },
+      {
+        "type": "box",
+        "pos": [-0.095, 0.014, -0.1],
+        "size": [0.04, 0.026, 0.09],
+        "color": "#121314",
+        "name": "io shroud",
+        "group": "heatsinks"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0745, 0.014, -0.1],
+        "size": [0.001, 0.003, 0.08],
+        "color": "#1fc8b4",
+        "name": "shroud light",
+        "group": "heatsinks"
+      },
+      {
+        "type": "box",
+        "pos": [-0.095, 0.0272, -0.1],
+        "size": [0.03, 0.0006, 0.008],
+        "color": "#1fc8b4",
+        "name": "shroud brand",
+        "group": "heatsinks"
+      },
+      {
+        "type": "box",
+        "pos": [0.05, 0.004, -0.05],
+        "size": [0.0055, 0.006, 0.13],
+        "color": "#4a4f57",
+        "name": "dimm slot",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.059, 0.004, -0.05],
+        "size": [0.0055, 0.006, 0.13],
+        "color": "#2a2d31",
+        "name": "dimm slot",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.068, 0.004, -0.05],
+        "size": [0.0055, 0.006, 0.13],
+        "color": "#4a4f57",
+        "name": "dimm slot",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.077, 0.004, -0.05],
+        "size": [0.0055, 0.006, 0.13],
+        "color": "#2a2d31",
+        "name": "dimm slot",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.11, 0.006, -0.03],
+        "size": [0.012, 0.01, 0.05],
+        "color": "#121314",
+        "name": "atx 24 pin",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.06, 0.005, 0.07],
+        "size": [0.05, 0.008, 0.05],
+        "color": "#3a3f46",
+        "name": "chipset heatsink",
+        "group": "heatsinks"
+      },
+      {
+        "type": "panel",
+        "pos": [0.06, 0.0092, 0.07],
+        "points": [
+          [-0.012, -0.01],
+          [0.012, -0.01],
+          [0, 0.012]
+        ],
+        "color": "#1fc8b4",
+        "name": "chipset logo",
+        "group": "heatsinks"
+      },
+      {
+        "type": "box",
+        "pos": [-0.04, 0.0042, 0.02],
+        "size": [0.09, 0.0068, 0.008],
+        "color": "#b9bec4",
+        "name": "pcie x16",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.007, 0.00395, 0.02],
+        "size": [0.006, 0.0063, 0.007],
+        "color": "#121314",
+        "name": "pcie x16 latch",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [-0.04, 0.004, 0.05],
+        "size": [0.08, 0.006, 0.022],
+        "color": "#3a3f46",
+        "name": "m2 heatsink",
+        "group": "heatsinks"
+      },
+      {
+        "type": "box",
+        "pos": [-0.04, 0.0072, 0.05],
+        "size": [0.07, 0.0005, 0.004],
+        "color": "#1fc8b4",
+        "name": "m2 stripe",
+        "group": "heatsinks"
+      },
+      {
+        "type": "box",
+        "pos": [-0.06, 0.0035, 0.085],
+        "size": [0.05, 0.0055, 0.007],
+        "color": "#2a2d31",
+        "name": "pcie x1",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [-0.06, 0.0035, 0.12],
+        "size": [0.05, 0.0055, 0.007],
+        "color": "#2a2d31",
+        "name": "pcie x1",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.112, 0.0045, 0.06],
+        "size": [0.01, 0.007, 0.009],
+        "color": "#121314",
+        "name": "sata",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.112, 0.0045, 0.072],
+        "size": [0.01, 0.007, 0.009],
+        "color": "#121314",
+        "name": "sata",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.112, 0.0045, 0.06],
+        "size": [0.01, 0.007, 0.009],
+        "color": "#121314",
+        "name": "sata",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.112, 0.0045, 0.072],
+        "size": [0.01, 0.007, 0.009],
+        "color": "#121314",
+        "name": "sata",
+        "group": "slots"
+      },
+      {
+        "type": "box",
+        "pos": [0.08, 0.0035, 0.14],
+        "size": [0.02, 0.005, 0.006],
+        "color": "#121314",
+        "name": "front header",
+        "group": "slots"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.025, 0.006, -0.1],
+        "radius": 0.0035,
+        "height": 0.01,
+        "color": "#121314",
+        "name": "capacitor",
+        "group": "parts",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.033, 0.006, -0.1],
+        "radius": 0.0035,
+        "height": 0.01,
+        "color": "#121314",
+        "name": "capacitor",
+        "group": "parts",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.045, 0.006, -0.02],
+        "radius": 0.0035,
+        "height": 0.01,
+        "color": "#121314",
+        "name": "capacitor",
+        "group": "parts",
+        "sides": 5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.114, 0.0017, -0.145],
+        "points": [
+          [0.004, 0],
+          [0.002, 0.00346],
+          [-0.002, 0.00346],
+          [-0.004, 0],
+          [-0.002, -0.00346],
+          [0.002, -0.00346]
+        ],
+        "color": "#d7b24a",
+        "name": "mount ring",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [0.114, 0.0017, -0.145],
+        "points": [
+          [0.004, 0],
+          [0.002, 0.00346],
+          [-0.002, 0.00346],
+          [-0.004, 0],
+          [-0.002, -0.00346],
+          [0.002, -0.00346]
+        ],
+        "color": "#d7b24a",
+        "name": "mount ring",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.114, 0.0017, 0],
+        "points": [
+          [0.004, 0],
+          [0.002, 0.00346],
+          [-0.002, 0.00346],
+          [-0.004, 0],
+          [-0.002, -0.00346],
+          [0.002, -0.00346]
+        ],
+        "color": "#d7b24a",
+        "name": "mount ring",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [0.114, 0.0017, 0],
+        "points": [
+          [0.004, 0],
+          [0.002, 0.00346],
+          [-0.002, 0.00346],
+          [-0.004, 0],
+          [-0.002, -0.00346],
+          [0.002, -0.00346]
+        ],
+        "color": "#d7b24a",
+        "name": "mount ring",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.114, 0.0017, 0.145],
+        "points": [
+          [0.004, 0],
+          [0.002, 0.00346],
+          [-0.002, 0.00346],
+          [-0.004, 0],
+          [-0.002, -0.00346],
+          [0.002, -0.00346]
+        ],
+        "color": "#d7b24a",
+        "name": "mount ring",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [0.114, 0.0017, 0.145],
+        "points": [
+          [0.004, 0],
+          [0.002, 0.00346],
+          [-0.002, 0.00346],
+          [-0.004, 0],
+          [-0.002, -0.00346],
+          [0.002, -0.00346]
+        ],
+        "color": "#d7b24a",
+        "name": "mount ring",
+        "group": "board"
+      }
+    ]
   },
+  "view": "top",
   "shortName": "VTX mboard",
   "category": "Electronics"
 }

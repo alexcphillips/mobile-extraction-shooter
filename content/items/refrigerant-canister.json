@@ -8,7 +8,140 @@
   "weight": 2,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "rings": [
+          [0, 0.06, 0.06],
+          [0.008, 0.07, 0.07],
+          [0.2, 0.07, 0.07],
+          [0.22, 0.05, 0.05]
+        ],
+        "color": "#e07a9a",
+        "name": "cylinder",
+        "group": "body",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "rings": [
+          [0, 0.071, 0.071],
+          [0.012, 0.071, 0.071]
+        ],
+        "color": "#c25f80",
+        "name": "foot ring",
+        "group": "body",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0176, 0.12, -0.03048],
+        "size": [0.052, 0.09, 0.001],
+        "color": "#f2f2ee",
+        "name": "label",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0179, 0.145, -0.031],
+        "size": [0.04, 0.016, 0.0006],
+        "color": "#c25f80",
+        "name": "gas name",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0179, 0.124, -0.031],
+        "size": [0.036, 0.004, 0.0006],
+        "color": "#1d1e20",
+        "name": "label text",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0179, 0.114, -0.031],
+        "size": [0.03, 0.004, 0.0006],
+        "color": "#1d1e20",
+        "name": "label text",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0179, 0.104, -0.031],
+        "size": [0.034, 0.004, 0.0006],
+        "color": "#1d1e20",
+        "name": "label text",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0179, 0.088, -0.031],
+        "size": [0.014, 0.014, 0.0006],
+        "color": "#2fa05a",
+        "name": "hazard",
+        "group": "body",
+        "roll": 45,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.232, 0],
+        "radius": 0.008,
+        "height": 0.02,
+        "color": "#b9bec4",
+        "name": "valve",
+        "group": "valve",
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.247, 0],
+        "radius": 0.011,
+        "height": 0.008,
+        "color": "#1d1e20",
+        "name": "valve knob",
+        "group": "valve",
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02252, 0.24, 0.013],
+        "size": [0.008, 0.04, 0.03],
+        "color": "#c25f80",
+        "name": "collar post",
+        "group": "collar",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02252, 0.24, -0.013],
+        "size": [0.008, 0.04, 0.03],
+        "color": "#c25f80",
+        "name": "collar post",
+        "group": "collar",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.262, 0],
+        "size": [0.06, 0.008, 0.03],
+        "color": "#c25f80",
+        "name": "collar grip",
+        "group": "collar",
+        "yaw": 30
+      }
+    ]
   },
   "category": "Industrial"
 }

@@ -8,8 +8,166 @@
   "weight": 0.1,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [-0.00689, 0.0072, 0.00579],
+        "radius": 0.0072,
+        "height": 0.049,
+        "color": "#2fa05a",
+        "name": "wrap",
+        "group": "cell",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00339, 0.0072, 0.01804],
+        "radius": 0.0074,
+        "height": 0.014,
+        "color": "#1d1e20",
+        "name": "wrap band",
+        "group": "cell",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00918, 0.0072, 0.02494],
+        "radius": 0.0068,
+        "height": 0.002,
+        "color": "#c9ced4",
+        "name": "negative end",
+        "group": "cell",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02309, 0.0072, -0.01352],
+        "radius": 0.0066,
+        "height": 0.0016,
+        "color": "#c9ced4",
+        "name": "positive shoulder",
+        "group": "cell",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02438, 0.0072, -0.01505],
+        "radius": 0.0026,
+        "height": 0.0024,
+        "color": "#c9ced4",
+        "name": "positive nub",
+        "group": "cell",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.01075, 0.0143, 0.00119],
+        "size": [0.004, 0.0008, 0.014],
+        "color": "#f2f2f2",
+        "name": "label",
+        "group": "cell",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.01846, 0.0143, -0.008],
+        "size": [0.004, 0.0008, 0.004],
+        "color": "#1f7a42",
+        "name": "charge mark",
+        "group": "cell",
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01204, 0.0072, 0.00034],
+        "radius": 0.0072,
+        "height": 0.049,
+        "color": "#2fa05a",
+        "name": "wrap",
+        "group": "cell",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02232, 0.0072, 0.0126],
+        "radius": 0.0074,
+        "height": 0.014,
+        "color": "#1d1e20",
+        "name": "wrap band",
+        "group": "cell",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02811, 0.0072, 0.01949],
+        "radius": 0.0068,
+        "height": 0.002,
+        "color": "#c9ced4",
+        "name": "negative end",
+        "group": "cell",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00416, 0.0072, -0.01896],
+        "radius": 0.0066,
+        "height": 0.0016,
+        "color": "#c9ced4",
+        "name": "positive shoulder",
+        "group": "cell",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00545, 0.0072, -0.02049],
+        "radius": 0.0026,
+        "height": 0.0024,
+        "color": "#c9ced4",
+        "name": "positive nub",
+        "group": "cell",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.00818, 0.0143, -0.00425],
+        "size": [0.004, 0.0008, 0.014],
+        "color": "#f2f2f2",
+        "name": "label",
+        "group": "cell",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.00047, 0.0143, -0.01345],
+        "size": [0.004, 0.0008, 0.004],
+        "color": "#1f7a42",
+        "name": "charge mark",
+        "group": "cell",
+        "yaw": 40
+      }
+    ]
   },
+  "view": "top",
   "shortName": "RBattery",
   "category": "Household"
 }

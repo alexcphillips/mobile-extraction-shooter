@@ -8,7 +8,269 @@
   "weight": 0.3,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.017, 0],
+        "size": [0.09, 0.034, 0.06],
+        "color": "#5b6142",
+        "name": "case",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01878, 0.017, -0.02403],
+        "size": [0.084, 0.028, 0.001],
+        "color": "#4a4f35",
+        "name": "front panel",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00049, 0.012, -0.03998],
+        "size": [0.024, 0.0015, 0.0008],
+        "color": "#1a1a1a",
+        "name": "vent",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00049, 0.017, -0.03998],
+        "size": [0.024, 0.0015, 0.0008],
+        "color": "#1a1a1a",
+        "name": "vent",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00049, 0.022, -0.03998],
+        "size": [0.024, 0.0015, 0.0008],
+        "color": "#1a1a1a",
+        "name": "vent",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00049, 0.027, -0.03998],
+        "size": [0.024, 0.0015, 0.0008],
+        "color": "#1a1a1a",
+        "name": "vent",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.04442, 0.026, -0.00488],
+        "size": [0.004, 0.003, 0.0008],
+        "color": "#3fd06a",
+        "name": "band led",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03812, 0.026, -0.00981],
+        "size": [0.004, 0.003, 0.0008],
+        "color": "#3fd06a",
+        "name": "band led",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03182, 0.026, -0.01474],
+        "size": [0.004, 0.003, 0.0008],
+        "color": "#3fd06a",
+        "name": "band led",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02551, 0.026, -0.01966],
+        "size": [0.004, 0.003, 0.0008],
+        "color": "#e23b3b",
+        "name": "band led",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03577, 0.014, -0.0133],
+        "size": [0.006, 0.01, 0.004],
+        "color": "#1a1a1a",
+        "name": "switch",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02866, 0.0055, -0.0172],
+        "size": [0.05, 0.003, 0.0008],
+        "color": "#e8c43a",
+        "name": "warning stripe",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03251, 0.036, 0.01524],
+        "radius": 0.003,
+        "height": 0.004,
+        "color": "#8a9097",
+        "name": "sma base",
+        "group": "antennas",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03559, 0.068, 0.01765],
+        "radius": 0.0028,
+        "height": 0.06,
+        "color": "#1a1a1a",
+        "name": "antenna",
+        "group": "antennas",
+        "sides": 5,
+        "radiusTop": 0.0018,
+        "roll": 7.5,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00916, 0.036, 0.02239],
+        "radius": 0.003,
+        "height": 0.004,
+        "color": "#8a9097",
+        "name": "sma base",
+        "group": "antennas",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01132, 0.073, 0.02408],
+        "radius": 0.0028,
+        "height": 0.07,
+        "color": "#1a1a1a",
+        "name": "antenna",
+        "group": "antennas",
+        "sides": 5,
+        "radiusTop": 0.0018,
+        "roll": 4.5,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01044, 0.036, -0.00199],
+        "radius": 0.003,
+        "height": 0.004,
+        "color": "#8a9097",
+        "name": "sma base",
+        "group": "antennas",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01127, 0.078, -0.00135],
+        "radius": 0.0028,
+        "height": 0.08,
+        "color": "#1a1a1a",
+        "name": "antenna",
+        "group": "antennas",
+        "sides": 5,
+        "radiusTop": 0.0018,
+        "roll": 1.5,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0129, 0.036, 0.00515],
+        "radius": 0.003,
+        "height": 0.004,
+        "color": "#8a9097",
+        "name": "sma base",
+        "group": "antennas",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01352, 0.068, 0.00466],
+        "radius": 0.0028,
+        "height": 0.06,
+        "color": "#1a1a1a",
+        "name": "antenna",
+        "group": "antennas",
+        "sides": 5,
+        "radiusTop": 0.0018,
+        "roll": -1.5,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01162, 0.036, -0.01923],
+        "radius": 0.003,
+        "height": 0.004,
+        "color": "#8a9097",
+        "name": "sma base",
+        "group": "antennas",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01379, 0.073, -0.02092],
+        "radius": 0.0028,
+        "height": 0.07,
+        "color": "#1a1a1a",
+        "name": "antenna",
+        "group": "antennas",
+        "sides": 5,
+        "radiusTop": 0.0018,
+        "roll": -4.5,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03497, 0.036, -0.01209],
+        "radius": 0.003,
+        "height": 0.004,
+        "color": "#8a9097",
+        "name": "sma base",
+        "group": "antennas",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03908, 0.078, -0.01531],
+        "radius": 0.0028,
+        "height": 0.08,
+        "color": "#1a1a1a",
+        "name": "antenna",
+        "group": "antennas",
+        "sides": 5,
+        "radiusTop": 0.0018,
+        "roll": -7.5,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.02032, 0.017, 0.026],
+        "size": [0.05, 0.006, 0.006],
+        "color": "#1a1a1a",
+        "name": "carry handle",
+        "group": "case",
+        "yaw": 38
+      }
+    ]
   },
   "category": "Electronics",
   "shortName": "Jammer"

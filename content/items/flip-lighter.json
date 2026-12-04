@@ -8,7 +8,183 @@
   "weight": 0.05,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.019, 0],
+        "size": [0.038, 0.038, 0.013],
+        "color": "#c9ced4",
+        "name": "case",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0385, 0],
+        "size": [0.0385, 0.001, 0.0135],
+        "color": "#a9b0b8",
+        "name": "case seam",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00412, 0.012, -0.00528],
+        "size": [0.034, 0.012, 0.0006],
+        "color": "#dfe3e8",
+        "name": "brushed band",
+        "group": "case",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00315, 0.049, 0.00246],
+        "size": [0.024, 0.02, 0.0105],
+        "color": "#a9b0b8",
+        "name": "chimney",
+        "group": "insert",
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01307, 0.044, 0.00342],
+        "size": [0.0024, 0.0024],
+        "color": "#2a2c2e",
+        "name": "vent hole",
+        "group": "insert",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00865, 0.044, -0.00003],
+        "size": [0.0024, 0.0024],
+        "color": "#2a2c2e",
+        "name": "vent hole",
+        "group": "insert",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00424, 0.044, -0.00348],
+        "size": [0.0024, 0.0024],
+        "color": "#2a2c2e",
+        "name": "vent hole",
+        "group": "insert",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [0.00017, 0.044, -0.00692],
+        "size": [0.0024, 0.0024],
+        "color": "#2a2c2e",
+        "name": "vent hole",
+        "group": "insert",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.01307, 0.052, 0.00342],
+        "size": [0.0024, 0.0024],
+        "color": "#2a2c2e",
+        "name": "vent hole",
+        "group": "insert",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00865, 0.052, -0.00003],
+        "size": [0.0024, 0.0024],
+        "color": "#2a2c2e",
+        "name": "vent hole",
+        "group": "insert",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00424, 0.052, -0.00348],
+        "size": [0.0024, 0.0024],
+        "color": "#2a2c2e",
+        "name": "vent hole",
+        "group": "insert",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [0.00017, 0.052, -0.00692],
+        "size": [0.0024, 0.0024],
+        "color": "#2a2c2e",
+        "name": "vent hole",
+        "group": "insert",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00946, 0.054, -0.00739],
+        "radius": 0.0045,
+        "height": 0.006,
+        "color": "#a9b0b8",
+        "name": "flint wheel",
+        "group": "insert",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00946, 0.047, -0.00739],
+        "size": [0.006, 0.012, 0.0108],
+        "color": "#c9ced4",
+        "name": "wheel bracket",
+        "group": "insert",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00315, 0.0598, 0.00246],
+        "size": [0.0025, 0.002, 0.0025],
+        "color": "#e8e0cc",
+        "name": "wick",
+        "group": "insert",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.02679, 0.0528, -0.02093],
+        "size": [0.038, 0.018, 0.013],
+        "color": "#c9ced4",
+        "name": "lid",
+        "group": "lid",
+        "roll": -110,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01537, 0.038, -0.01201],
+        "size": [0.003, 0.005, 0.0136],
+        "color": "#a9b0b8",
+        "name": "hinge",
+        "group": "lid",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00419, 0.025, -0.00536],
+        "size": [0.012, 0.012, 0.0006],
+        "color": "#a9b0b8",
+        "name": "engraving",
+        "group": "case",
+        "roll": 45,
+        "yaw": 38
+      }
+    ]
   },
   "shortName": "Lighter",
   "category": "Household"

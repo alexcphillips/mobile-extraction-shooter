@@ -114,9 +114,9 @@
       },
       {
         "type": "cylinder",
-        "pos": [0, 0.045, -0.148],
+        "pos": [0, 0.045, -0.14825],
         "radius": 0.0245,
-        "height": 0.032,
+        "height": 0.0315,
         "color": "#2a2c2f",
         "sides": 16,
         "pitch": 90,

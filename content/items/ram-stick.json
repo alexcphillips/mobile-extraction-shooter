@@ -8,8 +8,109 @@
   "weight": 0.03,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.00257, 0.0006, 0.00306],
+        "size": [0.133, 0.0012, 0.031],
+        "color": "#1f5a34",
+        "name": "pcb",
+        "group": "pcb",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.00077, 0.0013, 0.01959],
+        "size": [0.1, 0.0002, 0.006],
+        "color": "#d7b24a",
+        "name": "contacts",
+        "group": "pcb",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.01738, 0.0014, 0.00826],
+        "size": [0.003, 0.0003, 0.003],
+        "color": "#1f5a34",
+        "name": "notch",
+        "group": "pcb",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.00064, 0.0025, -0.00077],
+        "size": [0.129, 0.0026, 0.03],
+        "color": "#1c1d20",
+        "name": "spreader",
+        "group": "spreader",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.01789, 0.0042, 0.00979],
+        "size": [0.07, 0.001, 0.018],
+        "color": "#33363b",
+        "name": "spreader cut",
+        "group": "spreader",
+        "yaw": 44
+      },
+      {
+        "type": "box",
+        "pos": [0.02525, 0.0042, -0.02902],
+        "size": [0.04, 0.001, 0.012],
+        "color": "#33363b",
+        "name": "spreader cut",
+        "group": "spreader",
+        "yaw": 34
+      },
+      {
+        "type": "box",
+        "pos": [0.00386, 0.0049, 0.0046],
+        "size": [0.03, 0.0004, 0.006],
+        "color": "#c9ccd1",
+        "name": "label",
+        "group": "spreader",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.04869, 0.0032, 0.01801],
+        "size": [0.03125, 0.0042, 0.004],
+        "color": "#2fd7e8",
+        "name": "rgb bar",
+        "group": "rgb",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.02322, 0.0032, -0.00336],
+        "size": [0.03165, 0.0042, 0.004],
+        "color": "#3a6cf0",
+        "name": "rgb bar",
+        "group": "rgb",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.00225, 0.0032, -0.02473],
+        "size": [0.03125, 0.0042, 0.004],
+        "color": "#9a3cf0",
+        "name": "rgb bar",
+        "group": "rgb",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.02772, 0.0032, -0.04611],
+        "size": [0.03165, 0.0042, 0.004],
+        "color": "#f03ca8",
+        "name": "rgb bar",
+        "group": "rgb",
+        "yaw": 40
+      }
+    ]
   },
+  "view": "top",
   "shortName": "RAM",
   "category": "Electronics"
 }

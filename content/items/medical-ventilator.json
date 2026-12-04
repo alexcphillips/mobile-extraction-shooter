@@ -760,7 +760,7 @@
       },
       {
         "type": "cylinder",
-        "radius": 0.011,
+        "radius": 0.0113,
         "height": 0.08533,
         "name": "hose 4",
         "group": "circuit",

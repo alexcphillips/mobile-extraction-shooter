@@ -8,7 +8,275 @@
   "weight": 15,
   "rarity": "mythic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.11, 0],
+        "size": [0.28, 0.22, 0.25],
+        "color": "#4d5236",
+        "name": "case",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.2275, 0],
+        "size": [0.284, 0.015, 0.254],
+        "color": "#3d4129",
+        "name": "lid",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.03, 0.11, -0.05196],
+        "size": [0.2836, 0.2, 0.02],
+        "color": "#3d4129",
+        "name": "rib",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.03, 0.11, 0.05196],
+        "size": [0.2836, 0.2, 0.02],
+        "color": "#3d4129",
+        "name": "rib",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.10928, 0.2358, -0.02928],
+        "size": [0.05, 0.002, 0.05],
+        "color": "#1a1a1a",
+        "name": "terminal well",
+        "group": "terminals",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.10928, 0.243, -0.02928],
+        "radius": 0.011,
+        "height": 0.014,
+        "color": "#8a8f94",
+        "name": "terminal post",
+        "group": "terminals",
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.09023, 0.24, -0.04028],
+        "size": [0.012, 0.008, 0.03],
+        "color": "#c8332e",
+        "name": "terminal cover",
+        "group": "terminals",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02928, 0.2358, -0.10928],
+        "size": [0.05, 0.002, 0.05],
+        "color": "#1a1a1a",
+        "name": "terminal well",
+        "group": "terminals",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02928, 0.243, -0.10928],
+        "radius": 0.011,
+        "height": 0.014,
+        "color": "#8a8f94",
+        "name": "terminal post",
+        "group": "terminals",
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.04833, 0.24, -0.12028],
+        "size": [0.012, 0.008, 0.03],
+        "color": "#1a1a1a",
+        "name": "terminal cover",
+        "group": "terminals",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.06275, 0.17, -0.10869],
+        "size": [0.08, 0.03, 0.001],
+        "color": "#1a1a1a",
+        "name": "gauge",
+        "group": "front",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.08908, 0.17, -0.09429],
+        "size": [0.011, 0.02, 0.0006],
+        "color": "#3fd06a",
+        "name": "charge bar",
+        "group": "front",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.07609, 0.17, -0.10179],
+        "size": [0.011, 0.02, 0.0006],
+        "color": "#3fd06a",
+        "name": "charge bar",
+        "group": "front",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0631, 0.17, -0.10929],
+        "size": [0.011, 0.02, 0.0006],
+        "color": "#3fd06a",
+        "name": "charge bar",
+        "group": "front",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.05011, 0.17, -0.11679],
+        "size": [0.011, 0.02, 0.0006],
+        "color": "#3fd06a",
+        "name": "charge bar",
+        "group": "front",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.03712, 0.17, -0.12429],
+        "size": [0.011, 0.02, 0.0006],
+        "color": "#1f3a26",
+        "name": "charge bar",
+        "group": "front",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.11471, 0.08, -0.07869],
+        "size": [0.05, 0.03, 0.0008],
+        "color": "#e8e8e0",
+        "name": "stencil 6t",
+        "group": "front",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02811, 0.09, -0.12869],
+        "size": [0.12, 0.008, 0.0008],
+        "color": "#e8e8e0",
+        "name": "stencil line",
+        "group": "front",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02811, 0.072, -0.12869],
+        "size": [0.1, 0.006, 0.0008],
+        "color": "#e8e8e0",
+        "name": "stencil line",
+        "group": "front",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01945, 0.035, -0.13369],
+        "size": [0.06, 0.03, 0.0008],
+        "color": "#e8c43a",
+        "name": "warning label",
+        "group": "front",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.14144, 0.035, -0.06499],
+        "radius": 0.016,
+        "height": 0.006,
+        "color": "#1a1a1a",
+        "name": "slave socket",
+        "group": "front",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.14884, 0.2, 0.0282],
+        "size": [0.008, 0.02, 0.012],
+        "color": "#1a1a1a",
+        "name": "handle bracket",
+        "group": "handles",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.09884, 0.2, 0.1148],
+        "size": [0.008, 0.02, 0.012],
+        "color": "#1a1a1a",
+        "name": "handle bracket",
+        "group": "handles",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.13164, 0.19, 0.076],
+        "radius": 0.006,
+        "height": 0.11,
+        "color": "#6e6a52",
+        "name": "rope",
+        "group": "handles",
+        "pitch": 90,
+        "sides": 5,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.09884, 0.2, -0.1148],
+        "size": [0.008, 0.02, 0.012],
+        "color": "#1a1a1a",
+        "name": "handle bracket",
+        "group": "handles",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.14884, 0.2, -0.0282],
+        "size": [0.008, 0.02, 0.012],
+        "color": "#1a1a1a",
+        "name": "handle bracket",
+        "group": "handles",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.13164, 0.19, -0.076],
+        "radius": 0.006,
+        "height": 0.11,
+        "color": "#6e6a52",
+        "name": "rope",
+        "group": "handles",
+        "pitch": 90,
+        "sides": 5,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.035, 0.238, 0.06062],
+        "radius": 0.012,
+        "height": 0.008,
+        "color": "#1a1a1a",
+        "name": "vent cap",
+        "group": "case",
+        "sides": 6,
+        "yaw": 30
+      }
+    ]
   },
   "category": "Electronics",
   "shortName": "AV battery"

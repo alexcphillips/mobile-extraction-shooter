@@ -4377,10 +4377,10 @@
             },
             {
               "type": "wall",
-              "pos": [220.9, 0, 81],
-              "size": [62, 4.2, 0.2],
+              "pos": [221, 0, 81],
+              "size": [61.8, 4.2, 0.2],
               "color": "#b7b2a6",
-              "openings": [{ "along": -10.9, "width": 1, "bottom": 0, "top": 2.1 }]
+              "openings": [{ "along": -11, "width": 1, "bottom": 0, "top": 2.1 }]
             },
             {
               "type": "wall",
@@ -4567,14 +4567,14 @@
             {
               "type": "box",
               "pos": [219.6, 0, 73.03],
-              "size": [65, 0.04, 15.75],
+              "size": [64.996, 0.04, 15.75],
               "color": "#9a958a",
               "collide": false
             },
             {
               "type": "box",
-              "pos": [210.6, 0, 102.83],
-              "size": [83, 0.04, 43.85],
+              "pos": [210.601, 0, 102.83],
+              "size": [82.998, 0.04, 43.85],
               "color": "#9a958a",
               "collide": false
             },
@@ -5809,7 +5809,7 @@
             {
               "type": "box",
               "pos": [323.33, 0, 63.9],
-              "size": [13.25, 0.04, 5.6],
+              "size": [13.246, 0.04, 5.596],
               "color": "#9a958a",
               "collide": false
             },
@@ -5949,7 +5949,7 @@
             {
               "type": "box",
               "pos": [210.6, 0, 14.5],
-              "size": [7.2, 0.3, 5.2],
+              "size": [7.196, 0.3, 5.196],
               "color": "#9a958a",
               "collide": false,
               "id": "cp-guardhouse-wall-6"
@@ -6027,7 +6027,7 @@
         {
           "type": "prefab",
           "prefab": "guard-booth",
-          "pos": [227.05, 0.2, 10.5],
+          "pos": [227.07, 0.2, 10.5],
           "id": "cp-booth",
           "yaw": 90
         },
@@ -6269,22 +6269,22 @@
             },
             {
               "type": "box",
-              "pos": [0, 0, -2.6],
-              "size": [7.2, 0.04, 5],
+              "pos": [0, 0, -2.599],
+              "size": [7.196, 0.04, 4.998],
               "color": "#9a958a",
               "collide": false
             },
             {
               "type": "box",
               "pos": [3, 0, 2.5],
-              "size": [13.2, 0.04, 5.2],
+              "size": [13.196, 0.04, 5.196],
               "color": "#9a958a",
               "collide": false
             },
             {
               "type": "box",
-              "pos": [6.5, 0, 6.1],
-              "size": [6.2, 0.04, 2],
+              "pos": [6.5, 0, 6.099],
+              "size": [6.196, 0.04, 1.998],
               "color": "#9a958a",
               "collide": false
             },
@@ -6754,7 +6754,7 @@
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [22.2, 0.04, 12.2],
+              "size": [22.196, 0.04, 12.196],
               "color": "#9a958a",
               "collide": false
             },
@@ -6977,7 +6977,7 @@
             {
               "type": "box",
               "pos": [-4, 0, 12],
-              "size": [12.2, 0.04, 9.2],
+              "size": [12.196, 0.04, 9.196],
               "color": "#8a8780",
               "collide": false,
               "id": "cg-shed-wall-6"
@@ -7158,7 +7158,7 @@
                   "id": "oq-jib-lattice",
                   "type": "box",
                   "pos": [0, 0.3, 0],
-                  "size": [14, 0.5, 1.24],
+                  "size": [13.96, 0.5, 1.24],
                   "color": "#c98f1c",
                   "collide": false
                 }
@@ -9587,8 +9587,8 @@
             {
               "id": "tower-crane-jib-cross-2",
               "type": "box",
-              "pos": [6.2, 47.4, 0],
-              "size": [0.16, 0.2, 2],
+              "pos": [6.2, 47.402, 0],
+              "size": [0.16, 0.198, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -9635,8 +9635,8 @@
             {
               "id": "tower-crane-jib-cross-3",
               "type": "box",
-              "pos": [10.7, 47.4, 0],
-              "size": [0.16, 0.2, 2],
+              "pos": [10.7, 47.402, 0],
+              "size": [0.16, 0.198, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -9683,8 +9683,8 @@
             {
               "id": "tower-crane-jib-cross-4",
               "type": "box",
-              "pos": [15.2, 47.4, 0],
-              "size": [0.16, 0.2, 2],
+              "pos": [15.2, 47.402, 0],
+              "size": [0.16, 0.198, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -9731,8 +9731,8 @@
             {
               "id": "tower-crane-jib-cross-5",
               "type": "box",
-              "pos": [19.7, 47.4, 0],
-              "size": [0.16, 0.2, 2],
+              "pos": [19.7, 47.402, 0],
+              "size": [0.16, 0.198, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -9779,8 +9779,8 @@
             {
               "id": "tower-crane-jib-cross-6",
               "type": "box",
-              "pos": [24.2, 47.4, 0],
-              "size": [0.16, 0.2, 2],
+              "pos": [24.2, 47.402, 0],
+              "size": [0.16, 0.198, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -9827,8 +9827,8 @@
             {
               "id": "tower-crane-jib-cross-7",
               "type": "box",
-              "pos": [28.7, 47.4, 0],
-              "size": [0.16, 0.2, 2],
+              "pos": [28.7, 47.402, 0],
+              "size": [0.16, 0.198, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -9875,8 +9875,8 @@
             {
               "id": "tower-crane-jib-cross-8",
               "type": "box",
-              "pos": [33.2, 47.4, 0],
-              "size": [0.16, 0.2, 2],
+              "pos": [33.2, 47.402, 0],
+              "size": [0.16, 0.198, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -9923,8 +9923,8 @@
             {
               "id": "tower-crane-jib-cross-9",
               "type": "box",
-              "pos": [37.7, 47.4, 0],
-              "size": [0.16, 0.2, 2],
+              "pos": [37.7, 47.402, 0],
+              "size": [0.16, 0.198, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -9971,8 +9971,8 @@
             {
               "id": "tower-crane-jib-cross-10",
               "type": "box",
-              "pos": [42.2, 47.4, 0],
-              "size": [0.16, 0.2, 2],
+              "pos": [42.2, 47.402, 0],
+              "size": [0.16, 0.198, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -10019,8 +10019,8 @@
             {
               "id": "tower-crane-jib-cross-11",
               "type": "box",
-              "pos": [46.7, 47.4, 0],
-              "size": [0.16, 0.2, 2],
+              "pos": [46.7, 47.402, 0],
+              "size": [0.16, 0.198, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -10144,8 +10144,8 @@
             {
               "id": "tower-crane-cj-chord-a",
               "type": "box",
-              "pos": [-8.85, 47.4, -1.15],
-              "size": [14.3, 0.45, 0.3],
+              "pos": [-8.849, 47.4, -1.15],
+              "size": [14.298, 0.45, 0.3],
               "color": "#e0a526",
               "collide": false,
               "landmark": true
@@ -10153,8 +10153,8 @@
             {
               "id": "tower-crane-cj-chord-b",
               "type": "box",
-              "pos": [-8.85, 47.4, 1.15],
-              "size": [14.3, 0.45, 0.3],
+              "pos": [-8.849, 47.4, 1.15],
+              "size": [14.298, 0.45, 0.3],
               "color": "#e0a526",
               "collide": false,
               "landmark": true
@@ -10162,8 +10162,8 @@
             {
               "id": "tower-crane-cj-deck",
               "type": "box",
-              "pos": [-8.85, 47.7, 0],
-              "size": [14.3, 0.1, 2],
+              "pos": [-8.849, 47.7, 0],
+              "size": [14.298, 0.1, 2],
               "color": "#c98f1c",
               "collide": false
             },
@@ -10905,8 +10905,8 @@
             {
               "id": "court-lockup-1-roof",
               "type": "box",
-              "pos": [-3.9, 2.8, 1.1],
-              "size": [4.4, 0.2, 6.6],
+              "pos": [-3.901, 2.8, 1.1],
+              "size": [4.398, 0.2, 6.6],
               "color": "#4f6d8a"
             },
             {
@@ -10944,8 +10944,8 @@
             {
               "id": "court-lockup-3-roof",
               "type": "box",
-              "pos": [3.5, 2.7, 0.9],
-              "size": [4, 0.2, 6.2],
+              "pos": [3.501, 2.7, 0.9],
+              "size": [3.998, 0.2, 6.2],
               "color": "#8a4a3c"
             },
             {
@@ -11694,22 +11694,22 @@
             },
             {
               "type": "box",
-              "pos": [0, 0, -4.6],
-              "size": [16.2, 0.04, 2],
+              "pos": [0, 0, -4.599],
+              "size": [16.196, 0.04, 1.998],
               "color": "#8a8780",
               "collide": false
             },
             {
               "type": "box",
               "pos": [-2, 0, -0.5],
-              "size": [20.2, 0.04, 6.2],
+              "size": [20.196, 0.04, 6.196],
               "color": "#8a8780",
               "collide": false
             },
             {
               "type": "box",
-              "pos": [0, 0, 4.1],
-              "size": [16.2, 0.04, 3],
+              "pos": [0, 0, 4.099],
+              "size": [16.196, 0.04, 2.998],
               "color": "#8a8780",
               "collide": false
             },
@@ -11897,14 +11897,14 @@
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [12.2, 0.04, 8.2],
+              "size": [12.196, 0.04, 8.196],
               "color": "#8a8780",
               "collide": false
             },
             {
               "type": "box",
-              "pos": [3.5, 0, 6.6],
-              "size": [5.2, 0.04, 5],
+              "pos": [3.5, 0, 6.599],
+              "size": [5.196, 0.04, 4.998],
               "color": "#8a8780",
               "collide": false
             },
@@ -12260,127 +12260,316 @@
           "nodes": [
             {
               "type": "wall",
-              "pos": [0, 0, -4],
-              "size": [12.2, 3, 0.2],
-              "color": "#8a7a68",
+              "pos": [-2.5, 0, -0.5],
+              "size": [6.8, 2.9, 0.2],
+              "color": "#d6cfc2",
               "openings": [
-                { "along": 4.5, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": -2.7, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+                { "along": -1.8, "width": 1, "bottom": 0, "top": 2.1 },
+                { "along": 2.25, "width": 0.9, "bottom": 0, "top": 2.1 }
               ]
             },
             {
               "type": "wall",
               "pos": [0, 0, 4],
-              "size": [12.2, 3, 0.2],
-              "color": "#8a7a68",
+              "size": [12.2, 2.9, 0.2],
+              "color": "#c2b49a",
               "openings": [
-                { "along": -4, "width": 1.1, "bottom": 0, "top": 2.1 },
-                { "along": -1.7, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
-                { "along": 3.3, "width": 1.6, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+                { "along": -3.5, "width": 1.1, "bottom": 0, "top": 2.1 },
+                { "along": -0.9, "width": 1.6, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
+                { "along": 3.8, "width": 1.8, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
               ]
             },
             {
               "type": "wall",
-              "pos": [3.3, 0, 0],
-              "size": [5.2, 3, 0.2],
-              "color": "#b7b2a6",
-              "openings": []
+              "pos": [0, 0, -4],
+              "size": [12.2, 2.9, 0.2],
+              "color": "#c2b49a",
+              "openings": [
+                { "along": 4.6, "width": 1, "bottom": 0, "top": 2.1 },
+                { "along": -5, "width": 1, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
+                { "along": 2.6, "width": 1.2, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
+                { "along": -0.25, "width": 0.6, "bottom": 1.5, "top": 2.1, "glass": "#3a5566" }
+              ]
             },
             {
               "type": "wall",
               "pos": [-6, 0, 0],
               "yaw": 90,
-              "size": [7.8, 3, 0.2],
-              "color": "#8a7a68",
-              "openings": [{ "along": 0, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }]
+              "size": [7.8, 2.9, 0.2],
+              "color": "#c2b49a",
+              "openings": [
+                { "along": -1.8, "width": 1.4, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
+                { "along": 2.2, "width": 1.2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+              ]
             },
             {
               "type": "wall",
-              "pos": [0.6, 0, 0],
+              "pos": [1, 0, 0],
               "yaw": 90,
-              "size": [7.8, 3, 0.2],
-              "color": "#8a7a68",
-              "openings": [
-                { "along": 2, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": -2, "width": 1, "bottom": 0, "top": 2.1 }
-              ]
+              "size": [7.8, 2.9, 0.2],
+              "color": "#d6cfc2",
+              "openings": [{ "along": -2, "width": 1.2, "bottom": 0, "top": 2.1 }]
+            },
+            {
+              "type": "wall",
+              "pos": [-1.5, 0, -2.25],
+              "yaw": 90,
+              "size": [3.3, 2.9, 0.2],
+              "color": "#d6cfc2",
+              "openings": []
             },
             {
               "type": "wall",
               "pos": [6, 0, 0],
               "yaw": 90,
-              "size": [7.8, 3, 0.2],
-              "color": "#8a7a68",
+              "size": [7.8, 2.9, 0.2],
+              "color": "#c2b49a",
               "openings": [
-                { "along": 2, "width": 1.4, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+                { "along": -2.2, "width": 1.2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
               ]
             },
             {
               "type": "door",
-              "pos": [-4, 0, 4],
+              "pos": [-3.5, 0, 4],
               "size": [1.06, 2.08],
-              "name": "House front",
+              "name": "Cottage front",
               "color": "#5a5d60"
             },
             {
               "type": "door",
-              "pos": [4.5, 0, -4],
+              "pos": [4.6, 0, -4],
               "size": [0.96, 2.08],
-              "name": "House back",
+              "name": "Cottage back",
               "color": "#5a5d60"
             },
             {
               "type": "door",
-              "pos": [0.6, 0, 2],
-              "yaw": 90,
+              "pos": [-4.3, 0, -0.5],
               "size": [0.96, 2.08],
-              "name": "House bedroom",
+              "name": "Cottage bedroom",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [-0.25, 0, -0.5],
+              "size": [0.86, 2.08],
+              "name": "Cottage bathroom",
               "color": "#5a5d60"
             },
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [12.2, 0.04, 8.2],
+              "size": [12.196, 0.04, 8.196],
               "color": "#7d6a52",
               "collide": false
             },
             {
-              "id": "hamlet-house-roof",
               "type": "box",
-              "pos": [0, 3, 0],
-              "size": [12.6, 0.3, 8.6],
-              "color": "#9a4a3a"
+              "pos": [0, 3.95, -2.2],
+              "size": [12.6, 0.15, 5.19],
+              "yaw": 0,
+              "pitch": -32,
+              "color": "#8a3f32",
+              "collide": true,
+              "id": "hamlet-house-roof-n1"
+            },
+            {
+              "type": "box",
+              "pos": [0, 3.95, 2.2],
+              "size": [12.6, 0.15, 5.19],
+              "yaw": 0,
+              "pitch": 32,
+              "color": "#8a3f32",
+              "collide": true,
+              "id": "hamlet-house-roof-s"
+            },
+            {
+              "type": "box",
+              "pos": [0, 2.82, 0],
+              "size": [11.98, 2.5, 8],
+              "color": "#c2b49a",
+              "collide": false,
+              "id": "hamlet-house-roof-gable-1",
+              "top": [11.98, 0]
+            },
+            {
+              "id": "hamlet-house-chimney",
+              "type": "box",
+              "pos": [6.45, 0, 0],
+              "size": [0.7, 6, 0.9],
+              "color": "#8a6f5c"
+            },
+            {
+              "id": "hamlet-house-porch-deck",
+              "type": "box",
+              "pos": [-3.5, 0, 4.8],
+              "size": [3, 0.15, 1.6],
+              "color": "#7a5a3c"
+            },
+            {
+              "id": "hamlet-house-porch-roof",
+              "type": "box",
+              "pos": [-3.5, 2.75, 5.13],
+              "size": [3.4, 0.12, 1.35],
+              "color": "#6b3a30"
+            },
+            {
+              "id": "hamlet-house-porch-post-1",
+              "type": "box",
+              "pos": [-4.89, 0.15, 5.49],
+              "size": [0.12, 2.6, 0.12],
+              "color": "#e0d8c8"
+            },
+            {
+              "id": "hamlet-house-porch-post-2",
+              "type": "box",
+              "pos": [-2.11, 0.15, 5.49],
+              "size": [0.12, 2.6, 0.12],
+              "color": "#e0d8c8"
+            },
+            {
+              "id": "hamlet-house-path",
+              "type": "box",
+              "pos": [-3.5, 0, 6.4],
+              "size": [1.2, 0.03, 1.6],
+              "color": "#9a958a",
+              "collide": false
+            },
+            {
+              "type": "prefab",
+              "prefab": "picket-fence",
+              "pos": [-6, 0, 7.2],
+              "id": "hamlet-house-fence-1"
+            },
+            {
+              "type": "prefab",
+              "prefab": "picket-fence-gap",
+              "pos": [-3, 0, 7.2],
+              "id": "hamlet-house-fence-2"
+            },
+            {
+              "type": "prefab",
+              "prefab": "picket-fence",
+              "pos": [0, 0, 7.2],
+              "id": "hamlet-house-fence-3"
+            },
+            {
+              "type": "prefab",
+              "prefab": "picket-fence",
+              "pos": [3, 0, 7.2],
+              "id": "hamlet-house-fence-4"
+            },
+            {
+              "type": "prefab",
+              "prefab": "picket-fence",
+              "pos": [6, 0, 7.2],
+              "id": "hamlet-house-fence-5"
+            },
+            {
+              "type": "prefab",
+              "prefab": "clothes-line",
+              "pos": [-2, 0, -6.6],
+              "id": "hamlet-house-washing"
             },
             {
               "type": "prefab",
               "prefab": "couch",
-              "pos": [-2.7, 0, -3.1],
-              "id": "hamlet-house-couch"
+              "pos": [-1.6, 0, 3.1],
+              "id": "hamlet-house-couch",
+              "yaw": 180
             },
             {
               "type": "prefab",
               "prefab": "coffee-table",
-              "pos": [-2.7, 0, -1.6],
+              "pos": [-1.6, 0, 2.1],
               "id": "hamlet-house-coffee-table"
             },
             {
               "type": "prefab",
-              "prefab": "table-and-chairs",
-              "pos": [-2.7, 0, 1.8],
-              "id": "hamlet-house-table"
+              "prefab": "tv-unit",
+              "pos": [-1.9, 0, -0.15],
+              "id": "hamlet-house-tv"
+            },
+            {
+              "type": "lootSpawn",
+              "id": "hamlet-house-painting",
+              "pos": [-5.88, 1.6, 2],
+              "lootTable": "house-paintings",
+              "chance": 0.3,
+              "yaw": 90
             },
             {
               "type": "prefab",
               "prefab": "kitchen-run",
-              "pos": [3.3, 0, -3.6],
+              "pos": [2.4, 0, -3.43],
               "id": "hamlet-house-kitchen"
             },
             {
               "type": "prefab",
-              "prefab": "bed-double",
-              "pos": [4.6, 0, 2.2],
-              "id": "hamlet-house-bed",
+              "prefab": "fridge-v2",
+              "pos": [5.25, 0, -1.8],
+              "id": "hamlet-house-fridge",
+              "loot": {
+                "container": "fridge",
+                "mix": {
+                  "tables": {
+                    "fridge-home": 0.8,
+                    "fridge-parts": 0.2
+                  },
+                  "empty": 0.4
+                }
+              }
+            },
+            {
+              "type": "prefab",
+              "prefab": "dining-set",
+              "pos": [3.5, 0, 1.4],
+              "id": "hamlet-house-dining"
+            },
+            {
+              "type": "lootSpawn",
+              "id": "hamlet-house-table",
+              "pos": [3.5, 0.77, 1.4],
+              "lootTable": "household",
+              "chance": 0.3
+            },
+            {
+              "type": "prefab",
+              "prefab": "bathtub",
+              "pos": [-1, 0, -2.6],
+              "id": "hamlet-house-bath"
+            },
+            {
+              "type": "prefab",
+              "prefab": "toilet",
+              "pos": [0.55, 0, -3.55],
+              "id": "hamlet-house-toilet"
+            },
+            {
+              "type": "prefab",
+              "prefab": "medicine-cabinet",
+              "pos": [0.92, 0, -2.2],
+              "id": "hamlet-house-meds",
               "yaw": -90
+            },
+            {
+              "type": "prefab",
+              "prefab": "bed-double",
+              "pos": [-4.8, 0, -2.4],
+              "id": "hamlet-house-bed",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "nightstand",
+              "pos": [-5.6, 0, -1.05],
+              "id": "hamlet-house-nightstand"
+            },
+            {
+              "type": "prefab",
+              "prefab": "wardrobe",
+              "pos": [-2.6, 0, -3.6],
+              "id": "hamlet-house-wardrobe"
             }
           ]
         },
@@ -12393,77 +12582,127 @@
           "nodes": [
             {
               "type": "wall",
-              "pos": [0, 0, -3],
-              "size": [8.2, 3, 0.2],
-              "color": "#a9a59b",
-              "openings": [{ "along": 0, "width": 3, "bottom": 1, "top": 2.2, "glass": "#3a5566" }]
-            },
-            {
-              "type": "wall",
-              "pos": [0, 0, 3],
-              "size": [8.2, 3, 0.2],
-              "color": "#a9a59b",
-              "openings": [
-                { "along": -2.2, "width": 1.2, "bottom": 0, "top": 2.2 },
-                { "along": 1.5, "width": 2.5, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
-              ]
-            },
-            {
-              "type": "wall",
-              "pos": [-4, 0, 0],
-              "yaw": 90,
-              "size": [5.8, 3, 0.2],
-              "color": "#a9a59b",
+              "pos": [0, 0, -2.25],
+              "size": [6.2, 2.4, 0.2],
+              "color": "#7a5a3c",
               "openings": []
             },
             {
               "type": "wall",
-              "pos": [4, 0, 0],
+              "pos": [0, 0, 2.25],
+              "size": [6.2, 2.4, 0.2],
+              "color": "#7a5a3c",
+              "openings": [{ "along": -0.8, "width": 1.8, "bottom": 0, "top": 2 }]
+            },
+            {
+              "type": "wall",
+              "pos": [-3, 0, 0],
               "yaw": 90,
-              "size": [5.8, 3, 0.2],
-              "color": "#a9a59b",
-              "openings": [{ "along": 0, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }]
+              "size": [4.3, 2.4, 0.2],
+              "color": "#7a5a3c",
+              "openings": [
+                { "along": -0.2, "width": 0.9, "bottom": 1.1, "top": 1.8, "glass": "#3a5566" }
+              ]
+            },
+            {
+              "type": "wall",
+              "pos": [3, 0, 0],
+              "yaw": 90,
+              "size": [4.3, 2.4, 0.2],
+              "color": "#7a5a3c",
+              "openings": [{ "along": 0.6, "width": 0.9, "bottom": 0, "top": 2 }]
             },
             {
               "type": "door",
-              "pos": [-2.2, 0, 3],
-              "size": [1.16, 2.18],
-              "name": "Shed",
+              "pos": [3, 0, -0.6],
+              "yaw": 90,
+              "size": [0.86, 1.98],
+              "name": "Tool shed side",
               "color": "#5a5d60"
             },
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [8.2, 0.04, 6.2],
-              "color": "#9a958a",
+              "size": [6.196, 0.04, 4.696],
+              "color": "#6e5a44",
               "collide": false
             },
             {
-              "id": "hamlet-shed-roof",
+              "id": "hamlet-shed-wedge",
               "type": "box",
-              "pos": [0, 3, 0],
-              "size": [8.4, 0.25, 6.4],
-              "color": "#a9a59b"
+              "pos": [0, 2.4, 0],
+              "size": [6, 0.45, 4.5],
+              "color": "#7a5a3c",
+              "collide": false,
+              "top": [6, 0],
+              "lean": [0, 2.25]
+            },
+            {
+              "type": "box",
+              "pos": [0, 2.62, 0],
+              "size": [6.5, 0.12, 5.22],
+              "yaw": 180,
+              "pitch": 5.49,
+              "color": "#4f4b46",
+              "collide": true,
+              "id": "hamlet-shed-roof"
+            },
+            {
+              "id": "hamlet-shed-door-l",
+              "type": "box",
+              "pos": [-2.15, 0.05, 2.38],
+              "size": [0.9, 1.95, 0.06],
+              "color": "#6b4e33",
+              "collide": false
+            },
+            {
+              "id": "hamlet-shed-door-r",
+              "type": "box",
+              "pos": [0.55, 0.05, 2.38],
+              "size": [0.9, 1.95, 0.06],
+              "color": "#6b4e33",
+              "collide": false
+            },
+            {
+              "id": "hamlet-shed-firewood",
+              "type": "box",
+              "pos": [-3.45, 0, -0.05],
+              "size": [0.7, 1.2, 4],
+              "color": "#5a4430"
+            },
+            {
+              "id": "hamlet-shed-firewood-ends",
+              "type": "box",
+              "pos": [-3.81, 0.05, -0.05],
+              "size": [0.02, 1.1, 4],
+              "color": "#a08060",
+              "collide": false
             },
             {
               "type": "prefab",
-              "prefab": "metal-desk",
-              "pos": [0, 0, -1.9],
-              "id": "hamlet-shed-desk"
-            },
-            {
-              "type": "prefab",
-              "prefab": "locker-bank",
-              "pos": [-3.4, 0, -1.5],
-              "id": "hamlet-shed-lockers",
-              "yaw": 90
+              "prefab": "tool-chest",
+              "pos": [1.6, 0, -1.8],
+              "id": "hamlet-shed-tools"
             },
             {
               "type": "prefab",
               "prefab": "metal-shelving",
-              "pos": [3.4, 0, 1.5],
-              "id": "hamlet-shed-shelf",
-              "yaw": -90
+              "pos": [-1.5, 0, -1.8],
+              "id": "hamlet-shed-shelf"
+            },
+            {
+              "type": "lootSpawn",
+              "id": "hamlet-shed-shelf-kit",
+              "pos": [-1.5, 0.95, -1.8],
+              "lootTable": "industrial",
+              "chance": 0.3
+            },
+            {
+              "type": "prefab",
+              "prefab": "toolbox",
+              "pos": [2.3, 0, 1.2],
+              "id": "hamlet-shed-toolbox",
+              "yaw": 80
             }
           ]
         },
@@ -12472,81 +12711,141 @@
           "name": "Hamlet garage",
           "gen": "hamlet/hamlet-garage",
           "pos": [80.97, 0, 117.06],
-          "yaw": 0,
+          "yaw": -90,
           "nodes": [
             {
               "type": "wall",
-              "pos": [0, 0, -3],
-              "size": [8.2, 3, 0.2],
-              "color": "#a9a59b",
-              "openings": [{ "along": 0, "width": 3, "bottom": 1, "top": 2.2, "glass": "#3a5566" }]
+              "pos": [0, 0, -3.75],
+              "size": [6.7, 2.9, 0.2],
+              "color": "#9c9890",
+              "openings": [{ "along": -1.6, "width": 1, "bottom": 0, "top": 2.1 }]
             },
             {
               "type": "wall",
-              "pos": [0, 0, 3],
-              "size": [8.2, 3, 0.2],
-              "color": "#a9a59b",
+              "pos": [0, 0, 3.75],
+              "size": [6.7, 2.9, 0.2],
+              "color": "#9c9890",
               "openings": [
-                { "along": -2.2, "width": 1.2, "bottom": 0, "top": 2.2 },
-                { "along": 1.5, "width": 2.5, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+                { "along": 0.5, "width": 1.4, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
               ]
             },
             {
               "type": "wall",
-              "pos": [-4, 0, 0],
+              "pos": [-3.25, 0, 0],
               "yaw": 90,
-              "size": [5.8, 3, 0.2],
-              "color": "#a9a59b",
-              "openings": []
+              "size": [7.3, 2.9, 0.2],
+              "color": "#9c9890",
+              "openings": [
+                { "along": 1.5, "width": 1.2, "bottom": 1.3, "top": 2, "glass": "#3a5566" }
+              ]
             },
             {
               "type": "wall",
-              "pos": [4, 0, 0],
+              "pos": [3.25, 0, 0],
               "yaw": 90,
-              "size": [5.8, 3, 0.2],
-              "color": "#a9a59b",
-              "openings": [{ "along": 0, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }]
+              "size": [7.3, 2.9, 0.2],
+              "color": "#9c9890",
+              "openings": [{ "along": -0.6, "width": 3, "bottom": 0, "top": 2.4 }]
             },
             {
               "type": "door",
-              "pos": [-2.2, 0, 3],
-              "size": [1.16, 2.18],
-              "name": "Garage",
+              "pos": [-1.6, 0, -3.75],
+              "size": [0.96, 2.08],
+              "name": "Garage side",
               "color": "#5a5d60"
             },
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [8.2, 0.04, 6.2],
-              "color": "#9a958a",
+              "size": [6.696, 0.04, 7.696],
+              "color": "#8a8780",
               "collide": false
             },
             {
-              "id": "hamlet-garage-roof",
               "type": "box",
-              "pos": [0, 3, 0],
-              "size": [8.4, 0.25, 6.4],
-              "color": "#a9a59b"
+              "pos": [0, 3.61, -2.08],
+              "size": [7.1, 0.15, 4.58],
+              "yaw": 0,
+              "pitch": -25,
+              "color": "#55626a",
+              "collide": true,
+              "id": "hamlet-garage-roof-n1"
+            },
+            {
+              "type": "box",
+              "pos": [0, 3.61, 2.08],
+              "size": [7.1, 0.15, 4.58],
+              "yaw": 0,
+              "pitch": 25,
+              "color": "#55626a",
+              "collide": true,
+              "id": "hamlet-garage-roof-s"
+            },
+            {
+              "type": "box",
+              "pos": [0, 2.82, 0],
+              "size": [6.48, 1.75, 7.5],
+              "color": "#9c9890",
+              "collide": false,
+              "id": "hamlet-garage-roof-gable-1",
+              "top": [6.48, 0]
+            },
+            {
+              "id": "hamlet-garage-roller",
+              "type": "box",
+              "pos": [2.88, 2.2, 0.6],
+              "size": [0.35, 0.3, 3],
+              "color": "#6f7478",
+              "collide": false
+            },
+            {
+              "id": "hamlet-garage-drive",
+              "type": "box",
+              "pos": [5.75, 0, 0.6],
+              "size": [5, 0.03, 3.2],
+              "color": "#8c8a84",
+              "collide": false
             },
             {
               "type": "prefab",
-              "prefab": "metal-desk",
-              "pos": [0, 0, -1.9],
-              "id": "hamlet-garage-desk"
-            },
-            {
-              "type": "prefab",
-              "prefab": "locker-bank",
-              "pos": [-3.4, 0, -1.5],
-              "id": "hamlet-garage-lockers",
+              "prefab": "car",
+              "pos": [-0.3, 0, 0.6],
+              "id": "hamlet-garage-car",
               "yaw": 90
             },
             {
               "type": "prefab",
               "prefab": "metal-shelving",
-              "pos": [3.4, 0, 1.5],
+              "pos": [-1.6, 0, 3.4],
               "id": "hamlet-garage-shelf",
-              "yaw": -90
+              "yaw": 180
+            },
+            {
+              "type": "lootSpawn",
+              "id": "hamlet-garage-shelf-parts",
+              "pos": [-1.6, 0.95, 3.4],
+              "lootTable": "depot-mechanic",
+              "chance": 0.35
+            },
+            {
+              "type": "prefab",
+              "prefab": "tool-chest",
+              "pos": [-2.9, 0, -2.4],
+              "id": "hamlet-garage-tools",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "toolbox",
+              "pos": [0.6, 0, -2.9],
+              "id": "hamlet-garage-toolbox",
+              "yaw": 110
+            },
+            {
+              "type": "prefab",
+              "prefab": "steel-barrel",
+              "pos": [2.5, 0, -3.15],
+              "id": "hamlet-garage-oil"
             }
           ]
         },
@@ -12554,82 +12853,235 @@
           "type": "group",
           "name": "Hamlet store",
           "gen": "hamlet/hamlet-store",
-          "pos": [79.8, 0, 142.49],
-          "yaw": 0,
+          "pos": [78, 0, 143.5],
+          "yaw": -165,
           "nodes": [
             {
               "type": "wall",
-              "pos": [0, 0, -2.5],
-              "size": [9.2, 3, 0.2],
-              "color": "#a9a59b",
-              "openings": [{ "along": 0, "width": 3, "bottom": 1, "top": 2.2, "glass": "#3a5566" }]
-            },
-            {
-              "type": "wall",
-              "pos": [0, 0, 2.5],
-              "size": [9.2, 3, 0.2],
-              "color": "#a9a59b",
+              "pos": [0, 0, -0.5],
+              "size": [9.8, 3.2, 0.2],
+              "color": "#d6cfc2",
               "openings": [
-                { "along": -2.7, "width": 1.2, "bottom": 0, "top": 2.2 },
-                { "along": 2, "width": 2.5, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+                { "along": -3.6, "width": 1.2, "bottom": 0, "top": 2.1 },
+                { "along": 2.2, "width": 1, "bottom": 0, "top": 2.1 }
               ]
             },
             {
               "type": "wall",
-              "pos": [-4.5, 0, 0],
-              "yaw": 90,
-              "size": [4.8, 3, 0.2],
-              "color": "#a9a59b",
-              "openings": []
+              "pos": [0, 0, 3.5],
+              "size": [10.2, 3.2, 0.2],
+              "color": "#a8664a",
+              "openings": [
+                { "along": 3.2, "width": 1.2, "bottom": 0, "top": 2.1 },
+                { "along": -1.5, "width": 4, "bottom": 0.9, "top": 2.5, "glass": "#3a5566" }
+              ]
             },
             {
               "type": "wall",
-              "pos": [4.5, 0, 0],
+              "pos": [0, 0, -3.5],
+              "size": [10.2, 3.2, 0.2],
+              "color": "#a8664a",
+              "openings": [{ "along": -2, "width": 1.1, "bottom": 0, "top": 2.1 }]
+            },
+            {
+              "type": "wall",
+              "pos": [-5, 0, 0],
               "yaw": 90,
-              "size": [4.8, 3, 0.2],
-              "color": "#a9a59b",
-              "openings": [{ "along": 0, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }]
+              "size": [6.8, 3.2, 0.2],
+              "color": "#a8664a",
+              "openings": [{ "along": 2, "width": 1, "bottom": 1, "top": 2.2, "glass": "#3a5566" }]
+            },
+            {
+              "type": "wall",
+              "pos": [5, 0, 0],
+              "yaw": 90,
+              "size": [6.8, 3.2, 0.2],
+              "color": "#a8664a",
+              "openings": [
+                { "along": 2, "width": 1.2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+              ]
+            },
+            {
+              "type": "wall",
+              "pos": [1, 0, -2],
+              "yaw": 90,
+              "size": [2.8, 3.2, 0.2],
+              "color": "#d6cfc2",
+              "openings": []
             },
             {
               "type": "door",
-              "pos": [-2.7, 0, 2.5],
-              "size": [1.16, 2.18],
-              "name": "Store",
+              "pos": [3.2, 0, 3.5],
+              "size": [1.16, 2.08],
+              "name": "Store front",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [2.2, 0, -0.5],
+              "size": [0.96, 2.08],
+              "name": "Store office",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [-2, 0, -3.5],
+              "size": [1.06, 2.08],
+              "name": "Store back",
               "color": "#5a5d60"
             },
             {
               "type": "box",
-              "pos": [0, 0, 0],
-              "size": [9.2, 0.04, 5.2],
-              "color": "#9a958a",
+              "pos": [0, 0, 0.001],
+              "size": [10.196, 0.04, 7.198],
+              "color": "#8f8578",
               "collide": false
             },
             {
               "id": "hamlet-store-roof",
               "type": "box",
-              "pos": [0, 3, 0],
-              "size": [9.4, 0.25, 5.4],
-              "color": "#a9a59b"
+              "pos": [0, 3.2, -0.15],
+              "size": [10.4, 0.2, 7.1],
+              "color": "#4f4b46"
+            },
+            {
+              "id": "hamlet-store-front",
+              "type": "box",
+              "pos": [0, 3.2, 3.5],
+              "size": [10.4, 1.3, 0.2],
+              "color": "#a8664a"
+            },
+            {
+              "id": "hamlet-store-sign",
+              "type": "box",
+              "pos": [0, 3.45, 3.62],
+              "size": [6, 0.8, 0.03],
+              "color": "#2f4a5a",
+              "collide": false
+            },
+            {
+              "id": "hamlet-store-sign-text-1",
+              "type": "box",
+              "pos": [0, 3.95, 3.64],
+              "size": [5, 0.12, 0.01],
+              "color": "#e6e0d3",
+              "collide": false
+            },
+            {
+              "id": "hamlet-store-sign-text-2",
+              "type": "box",
+              "pos": [0, 3.63, 3.64],
+              "size": [3.6, 0.1, 0.01],
+              "color": "#e6e0d3",
+              "collide": false
+            },
+            {
+              "id": "hamlet-store-awning",
+              "type": "box",
+              "pos": [0, 2.7, 4.3],
+              "size": [10, 0.12, 1.4],
+              "color": "#3f6f5a"
+            },
+            {
+              "id": "hamlet-store-forecourt",
+              "type": "box",
+              "pos": [0, 0, 4.6],
+              "size": [10, 0.03, 2],
+              "color": "#9a958a",
+              "collide": false
             },
             {
               "type": "prefab",
-              "prefab": "metal-desk",
-              "pos": [0, 0, -1.4],
-              "id": "hamlet-store-desk"
+              "prefab": "shop-counter",
+              "pos": [3.3, 0, 1],
+              "id": "hamlet-store-counter"
             },
             {
               "type": "prefab",
-              "prefab": "locker-bank",
-              "pos": [-3.9, 0, -1.25],
-              "id": "hamlet-store-lockers",
+              "prefab": "cash-register",
+              "pos": [4.2, 1.05, 1],
+              "id": "hamlet-store-till"
+            },
+            {
+              "type": "lootSpawn",
+              "id": "hamlet-store-counter-goods",
+              "pos": [2.3, 1.05, 1],
+              "lootTable": "household",
+              "chance": 0.35
+            },
+            {
+              "type": "prefab",
+              "prefab": "retail-wall-shelf",
+              "pos": [-4.65, 0, 1.5],
+              "id": "hamlet-store-wall-shelf",
               "yaw": 90
             },
             {
               "type": "prefab",
+              "prefab": "retail-gondola",
+              "pos": [-1.3, 0, 1.6],
+              "id": "hamlet-store-gondola"
+            },
+            {
+              "type": "prefab",
+              "prefab": "fridge-v2",
+              "pos": [-0.7, 0, 0.23],
+              "id": "hamlet-store-fridge",
+              "yaw": 90,
+              "loot": {
+                "container": "fridge",
+                "mix": {
+                  "tables": {
+                    "fridge-food": 0.6,
+                    "fridge-home": 0.4
+                  },
+                  "empty": 0.3
+                }
+              }
+            },
+            {
+              "type": "prefab",
               "prefab": "metal-shelving",
-              "pos": [3.9, 0, 1.25],
-              "id": "hamlet-store-shelf",
-              "yaw": -90
+              "pos": [-4.1, 0, -3.15],
+              "id": "hamlet-store-store-shelf-1"
+            },
+            {
+              "type": "prefab",
+              "prefab": "metal-shelving",
+              "pos": [0.1, 0, -3.15],
+              "id": "hamlet-store-store-shelf-2"
+            },
+            {
+              "type": "lootSpawn",
+              "id": "hamlet-store-store-stock",
+              "pos": [-4.1, 0.95, -3.15],
+              "lootTable": "household",
+              "chance": 0.3
+            },
+            {
+              "type": "prefab",
+              "prefab": "stock-cartons",
+              "pos": [-0.2, 0, -1.5],
+              "id": "hamlet-store-cartons",
+              "yaw": 12
+            },
+            {
+              "type": "prefab",
+              "prefab": "desk",
+              "pos": [3.2, 0, -3],
+              "id": "hamlet-store-desk"
+            },
+            {
+              "type": "prefab",
+              "prefab": "filing-cabinet",
+              "pos": [4.6, 0, -3.1],
+              "id": "hamlet-store-files"
+            },
+            {
+              "type": "prefab",
+              "prefab": "office-safe",
+              "pos": [1.6, 0, -3],
+              "id": "hamlet-store-safe"
             }
           ]
         }
@@ -12700,7 +13152,7 @@
                 {
                   "type": "box",
                   "pos": [0, 0, 0],
-                  "size": [10.2, 0.04, 6.2],
+                  "size": [10.196, 0.04, 6.196],
                   "color": "#9a958a",
                   "collide": false
                 },
@@ -12732,6 +13184,19 @@
                   "yaw": -90
                 }
               ]
+            },
+            {
+              "type": "prefab",
+              "prefab": "footlocker",
+              "pos": [-9.5, 0, -10.35],
+              "id": "radar-crew-footlocker"
+            },
+            {
+              "type": "lootSpawn",
+              "id": "radar-crew-log",
+              "pos": [-12, 0.78, -9.9],
+              "lootTable": "documents",
+              "chance": 0.4
             },
             {
               "type": "group",
@@ -12772,7 +13237,7 @@
                 {
                   "type": "box",
                   "pos": [0, 0, 0],
-                  "size": [8.2, 0.04, 5.2],
+                  "size": [8.196, 0.04, 5.196],
                   "color": "#8a8780",
                   "collide": false
                 },
@@ -12800,6 +13265,20 @@
                   "prefab": "steel-barrel",
                   "pos": [3.3, 0, -0.9],
                   "id": "radar-gen-shed-drum-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "tool-chest",
+                  "pos": [-3.4, 0, 1.1],
+                  "id": "radar-gen-shed-tools",
+                  "yaw": 90
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "radar-gen-shed-drums-oil",
+                  "pos": [2.4, 0, -1.4],
+                  "lootTable": "hydraulics",
+                  "chance": 0.3
                 },
                 {
                   "type": "prefab",
@@ -12837,6 +13316,102 @@
               "prefab": "flood-light",
               "pos": [23, 0, 14],
               "id": "radar-light-2"
+            },
+            {
+              "type": "prefab",
+              "prefab": "shipping-container-open-no-doors",
+              "pos": [-5, 0, 5],
+              "id": "radar-equipment"
+            },
+            {
+              "type": "prefab",
+              "prefab": "electrical-cabinet",
+              "pos": [-5.85, 0.2, 3.2],
+              "id": "radar-equipment-cabinet",
+              "yaw": 90,
+              "loot": {
+                "container": "electrical-cabinet",
+                "mix": {
+                  "tables": {
+                    "electrical": 0.6,
+                    "substation": 0.4
+                  },
+                  "empty": 0.15
+                }
+              }
+            },
+            {
+              "type": "lootSpawn",
+              "id": "radar-equipment-bench",
+              "pos": [-3.9, 0.2, 7.4],
+              "lootTable": "electrical",
+              "chance": 0.35
+            },
+            {
+              "type": "lootSpawn",
+              "id": "radar-truck-load",
+              "pos": [14, 1.15, 7],
+              "lootTable": "depot-mechanic",
+              "chance": 0.35
+            },
+            {
+              "type": "lootSpawn",
+              "id": "radar-tent-kit",
+              "pos": [-17, 0, 7.5],
+              "lootTable": "industrial",
+              "chance": 0.3
+            },
+            {
+              "type": "prefab",
+              "prefab": "openable-truck",
+              "pos": [14, 0.45, 2.5],
+              "id": "radar-service-truck"
+            },
+            {
+              "type": "prefab",
+              "prefab": "cable-drum",
+              "pos": [3.5, 0, 2.5],
+              "id": "radar-drum-big"
+            },
+            {
+              "type": "prefab",
+              "prefab": "cable-drum-small",
+              "pos": [5.4, 0, 1.4],
+              "id": "radar-drum-small",
+              "yaw": 30
+            },
+            {
+              "type": "prefab",
+              "prefab": "tent-shelter",
+              "pos": [-17, 0, 7.5],
+              "id": "radar-tent"
+            },
+            {
+              "type": "prefab",
+              "prefab": "freight-crate",
+              "pos": [-14.6, 0, 9.6],
+              "id": "radar-spares-crate",
+              "yaw": 12
+            },
+            {
+              "type": "prefab",
+              "prefab": "wood-pallet-boxes",
+              "pos": [-19.8, 0, 4.2],
+              "id": "radar-spares-pallet",
+              "yaw": -6
+            },
+            {
+              "type": "prefab",
+              "prefab": "jersey-barrier",
+              "pos": [-10, 0, 12],
+              "id": "radar-barrier-1"
+            },
+            {
+              "type": "prefab",
+              "prefab": "jersey-barrier",
+              "pos": [4, 0, 12.8],
+              "id": "radar-barrier-2",
+              "yaw": 15
             },
             {
               "type": "prefab",
@@ -12989,6 +13564,113 @@
               "yaw": 90
             }
           ]
+        },
+        {
+          "type": "group",
+          "name": "Approach",
+          "gen": "radar-compound/approach",
+          "pos": [0, 0, 0],
+          "nodes": [
+            {
+              "type": "box",
+              "id": "radar-approach-track",
+              "pos": [111.65, 0, 38.53],
+              "size": [4, 0.03, 31.27],
+              "yaw": 79,
+              "color": "#8f8676",
+              "collide": false
+            },
+            {
+              "type": "prefab",
+              "prefab": "boom-barrier",
+              "pos": [115.12, 0, 36.75],
+              "id": "radar-approach-boom",
+              "yaw": -101
+            },
+            {
+              "type": "prefab",
+              "prefab": "guard-booth",
+              "pos": [116.93, 0, 35.27],
+              "id": "radar-approach-booth",
+              "yaw": -101
+            },
+            {
+              "type": "lootSpawn",
+              "id": "radar-approach-gate-log",
+              "pos": [116.14, 0.85, 35.12],
+              "lootTable": "documents",
+              "chance": 0.3
+            },
+            {
+              "type": "prefab",
+              "prefab": "car",
+              "pos": [112.5, 0, 30.5],
+              "id": "radar-approach-guard-car",
+              "yaw": 10
+            },
+            {
+              "type": "prefab",
+              "prefab": "cable-drum-trailer",
+              "pos": [105.36, 0, 41.38],
+              "id": "radar-approach-drum-trailer",
+              "yaw": 79
+            },
+            {
+              "type": "prefab",
+              "prefab": "cable-drum-small",
+              "pos": [108.19, 0, 42.54],
+              "id": "radar-approach-drum-spare",
+              "yaw": 20
+            },
+            {
+              "type": "prefab",
+              "prefab": "skip-bin",
+              "pos": [111, 0, 50.5],
+              "id": "radar-approach-skip",
+              "yaw": 20
+            },
+            {
+              "type": "prefab",
+              "prefab": "concrete-bag-pallet-1",
+              "pos": [114.5, 0, 46.5],
+              "id": "radar-approach-cement",
+              "yaw": 35
+            },
+            {
+              "type": "prefab",
+              "prefab": "shipping-container-closed-doors",
+              "pos": [101, 0, 50],
+              "id": "radar-approach-site-store",
+              "yaw": -8
+            },
+            {
+              "type": "prefab",
+              "prefab": "tool-chest",
+              "pos": [99.75, 0.2, 52.45],
+              "id": "radar-approach-store-tools",
+              "yaw": 82
+            },
+            {
+              "type": "lootSpawn",
+              "id": "radar-approach-store-kit",
+              "pos": [101.15, 0.2, 53.25],
+              "lootTable": "depot-mechanic",
+              "chance": 0.35
+            },
+            {
+              "type": "prefab",
+              "prefab": "cable-drum",
+              "pos": [100.5, 0, 28.6],
+              "id": "radar-approach-drum-1"
+            },
+            {
+              "type": "prefab",
+              "prefab": "cable-drum",
+              "pos": [102.7, 0, 27.9],
+              "id": "radar-approach-drum-2",
+              "yaw": 15
+            }
+          ]
         }
       ]
     },
@@ -13110,7 +13792,7 @@
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [13.2, 0.04, 9.2],
+              "size": [13.196, 0.04, 9.196],
               "color": "#9a958a",
               "collide": false
             },
@@ -13460,7 +14142,7 @@
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [12.2, 0.04, 9.2],
+              "size": [12.196, 0.04, 9.196],
               "color": "#9a958a",
               "collide": false
             },
@@ -13567,7 +14249,7 @@
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [16.2, 0.04, 9.2],
+              "size": [16.196, 0.04, 9.196],
               "color": "#9a958a",
               "collide": false
             },
@@ -13698,127 +14380,459 @@
           "nodes": [
             {
               "type": "wall",
-              "pos": [0, 0, -6.47],
-              "size": [16.3, 3, 0.2],
-              "color": "#8a7a68",
+              "pos": [-2.17, 0, -0.8],
+              "size": [12.15, 2.9, 0.2],
+              "color": "#d6cfc2",
               "openings": [
-                { "along": 6.55, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": -3.62, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+                { "along": -2.82, "width": 1, "bottom": 0, "top": 2.1 },
+                { "along": 0.37, "width": 0.9, "bottom": 0, "top": 2.1 },
+                { "along": 4.78, "width": 1, "bottom": 0, "top": 2.1 }
               ]
             },
             {
               "type": "wall",
-              "pos": [0, 0, 6.48],
-              "size": [16.3, 3, 0.2],
-              "color": "#8a7a68",
+              "pos": [-2.17, 0, 3.4],
+              "size": [12.55, 2.9, 0.2],
+              "color": "#8f9a8a",
               "openings": [
-                { "along": -6.05, "width": 1.1, "bottom": 0, "top": 2.1 },
-                { "along": -2.62, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
-                { "along": 4.43, "width": 1.6, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+                { "along": -2.33, "width": 1.1, "bottom": 0, "top": 2.1 },
+                { "along": -4.82, "width": 1.6, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
+                { "along": -0.73, "width": 1, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
+                { "along": 3.18, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
               ]
             },
             {
               "type": "wall",
-              "pos": [4.43, 0, 0],
-              "size": [7.04, 3, 0.2],
-              "color": "#b7b2a6",
+              "pos": [-2.17, 0, -6],
+              "size": [12.55, 2.9, 0.2],
+              "color": "#8f9a8a",
+              "openings": [
+                { "along": 3.68, "width": 1.4, "bottom": 0, "top": 2.1 },
+                { "along": -3.82, "width": 1.4, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
+                { "along": -0.12, "width": 0.6, "bottom": 1.5, "top": 2.1, "glass": "#3a5566" },
+                { "along": 5.48, "width": 1, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+              ]
+            },
+            {
+              "type": "wall",
+              "pos": [-2.3, 0, -3.2],
+              "size": [2.4, 2.9, 0.2],
+              "color": "#d6cfc2",
+              "openings": [{ "along": 0, "width": 0.9, "bottom": 0, "top": 2.1 }]
+            },
+            {
+              "type": "wall",
+              "pos": [-8.35, 0, -1.3],
+              "yaw": 90,
+              "size": [9.2, 2.9, 0.2],
+              "color": "#8f9a8a",
+              "openings": [
+                { "along": -2.6, "width": 1.6, "bottom": 1, "top": 2.2, "glass": "#3a5566" },
+                { "along": 2.1, "width": 1.4, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+              ]
+            },
+            {
+              "type": "wall",
+              "pos": [-2.2, 0, 1.3],
+              "yaw": 90,
+              "size": [4, 2.9, 0.2],
+              "color": "#d6cfc2",
+              "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.1 }]
+            },
+            {
+              "type": "wall",
+              "pos": [4, 0, -1.3],
+              "yaw": 90,
+              "size": [9.2, 2.9, 0.2],
+              "color": "#8f9a8a",
+              "openings": [
+                { "along": -2.8, "width": 1, "bottom": 0, "top": 2.1 },
+                { "along": 3.4, "width": 1.2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
+              ]
+            },
+            {
+              "type": "wall",
+              "pos": [-3.6, 0, -3.4],
+              "yaw": 90,
+              "size": [5, 2.9, 0.2],
+              "color": "#d6cfc2",
               "openings": []
             },
             {
               "type": "wall",
-              "pos": [-8.05, 0, 0],
+              "pos": [-1, 0, -3.4],
               "yaw": 90,
-              "size": [12.75, 3, 0.2],
-              "color": "#8a7a68",
-              "openings": [{ "along": 0, "width": 2, "bottom": 1, "top": 2.2, "glass": "#3a5566" }]
-            },
-            {
-              "type": "wall",
-              "pos": [0.81, 0, 0],
-              "yaw": 90,
-              "size": [12.75, 3, 0.2],
-              "color": "#b7b2a6",
-              "openings": [
-                { "along": 3.24, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": -3.24, "width": 1, "bottom": 0, "top": 2.1 }
-              ]
-            },
-            {
-              "type": "wall",
-              "pos": [8.05, 0, 0],
-              "yaw": 90,
-              "size": [12.75, 3, 0.2],
-              "color": "#8a7a68",
-              "openings": [
-                { "along": 3.24, "width": 1.4, "bottom": 1, "top": 2.2, "glass": "#3a5566" }
-              ]
+              "size": [5, 2.9, 0.2],
+              "color": "#d6cfc2",
+              "openings": []
             },
             {
               "type": "door",
-              "pos": [-6.05, 0, 6.48],
+              "pos": [-4.5, 0, 3.4],
               "size": [1.06, 2.08],
               "name": "House front",
               "color": "#5a5d60"
             },
             {
               "type": "door",
-              "pos": [6.55, 0, -6.47],
+              "pos": [4, 0, 1.5],
+              "yaw": 90,
               "size": [0.96, 2.08],
-              "name": "House back",
+              "name": "House side",
               "color": "#5a5d60"
             },
             {
               "type": "door",
-              "pos": [0.81, 0, 3.24],
-              "yaw": 90,
+              "pos": [1.5, 0, -6],
+              "size": [1.36, 2.08],
+              "name": "House patio",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [-5, 0, -0.8],
               "size": [0.96, 2.08],
               "name": "House bedroom",
               "color": "#5a5d60"
             },
             {
+              "type": "door",
+              "pos": [-1.8, 0, -0.8],
+              "size": [0.86, 2.08],
+              "name": "House utility",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [-2.3, 0, -3.2],
+              "size": [0.86, 2.08],
+              "name": "House bathroom",
+              "color": "#5a5d60"
+            },
+            {
+              "type": "door",
+              "pos": [2.6, 0, -0.8],
+              "size": [0.96, 2.08],
+              "name": "House second bedroom",
+              "color": "#5a5d60"
+            },
+            {
               "type": "box",
-              "pos": [0, 0, 0],
-              "size": [16.3, 0.04, 13.15],
+              "pos": [-2.17, 0, -1.3],
+              "size": [12.546, 0.04, 9.596],
               "color": "#7d6a52",
               "collide": false
             },
             {
-              "id": "house-ring-roof",
               "type": "box",
-              "pos": [0, 3, 0],
-              "size": [16.7, 0.3, 13.55],
-              "color": "#9a4a3a"
+              "pos": [-2.18, 3.83, -3.85],
+              "size": [12.95, 0.15, 5.63],
+              "yaw": 0,
+              "pitch": -25,
+              "color": "#4a4440",
+              "collide": true,
+              "id": "house-ring-roof-n1"
+            },
+            {
+              "type": "box",
+              "pos": [-2.18, 3.83, 1.25],
+              "size": [12.95, 0.15, 5.63],
+              "yaw": 0,
+              "pitch": 25,
+              "color": "#4a4440",
+              "collide": true,
+              "id": "house-ring-roof-s"
+            },
+            {
+              "type": "box",
+              "pos": [-2.17, 2.82, -1.3],
+              "size": [12.33, 2.19, 9.4],
+              "color": "#8f9a8a",
+              "collide": false,
+              "id": "house-ring-roof-gable-1",
+              "top": [12.33, 0]
+            },
+            {
+              "id": "house-ring-carport-roof",
+              "type": "box",
+              "pos": [6.45, 2.55, 0.75],
+              "size": [4.2, 0.15, 8.9],
+              "color": "#4a4440"
+            },
+            {
+              "id": "house-ring-carport-post-1",
+              "type": "box",
+              "pos": [8.25, 0, -3.4],
+              "size": [0.16, 2.55, 0.16],
+              "color": "#e0d8c8"
+            },
+            {
+              "id": "house-ring-carport-post-2",
+              "type": "box",
+              "pos": [8.25, 0, 4.9],
+              "size": [0.16, 2.55, 0.16],
+              "color": "#e0d8c8"
+            },
+            {
+              "id": "house-ring-carport-post-3",
+              "type": "box",
+              "pos": [4.5, 0, 4.9],
+              "size": [0.16, 2.55, 0.16],
+              "color": "#e0d8c8"
+            },
+            {
+              "id": "house-ring-carport-floor",
+              "type": "box",
+              "pos": [6.23, 0, 0.75],
+              "size": [4.25, 0.03, 8.5],
+              "color": "#8c8a84",
+              "collide": false
+            },
+            {
+              "id": "house-ring-drive",
+              "type": "box",
+              "pos": [6.28, 0, 6.5],
+              "size": [3.35, 0.03, 3],
+              "color": "#8c8a84",
+              "collide": false
+            },
+            {
+              "type": "prefab",
+              "prefab": "car",
+              "pos": [6.2, 0, 0.8],
+              "id": "house-ring-car"
+            },
+            {
+              "id": "house-ring-porch-deck",
+              "type": "box",
+              "pos": [-4.5, 0, 4.2],
+              "size": [3, 0.15, 1.6],
+              "color": "#6e5a44"
+            },
+            {
+              "id": "house-ring-porch-roof",
+              "type": "box",
+              "pos": [-4.5, 2.75, 4.53],
+              "size": [3.4, 0.12, 1.35],
+              "color": "#4a4440"
+            },
+            {
+              "id": "house-ring-porch-post-1",
+              "type": "box",
+              "pos": [-5.89, 0.15, 4.89],
+              "size": [0.12, 2.6, 0.12],
+              "color": "#e0d8c8"
+            },
+            {
+              "id": "house-ring-porch-post-2",
+              "type": "box",
+              "pos": [-3.11, 0.15, 4.89],
+              "size": [0.12, 2.6, 0.12],
+              "color": "#e0d8c8"
+            },
+            {
+              "id": "house-ring-path",
+              "type": "box",
+              "pos": [-4.5, 0, 6.3],
+              "size": [1.2, 0.03, 2.6],
+              "color": "#9a958a",
+              "collide": false
+            },
+            {
+              "type": "prefab",
+              "prefab": "picket-fence",
+              "pos": [-8, 0, 7.6],
+              "id": "house-ring-fence-1"
+            },
+            {
+              "type": "prefab",
+              "prefab": "picket-fence-gap",
+              "pos": [-5, 0, 7.6],
+              "id": "house-ring-fence-2"
+            },
+            {
+              "type": "prefab",
+              "prefab": "picket-fence",
+              "pos": [-2, 0, 7.6],
+              "id": "house-ring-fence-3"
+            },
+            {
+              "type": "prefab",
+              "prefab": "picket-fence",
+              "pos": [1, 0, 7.6],
+              "id": "house-ring-fence-4"
+            },
+            {
+              "id": "house-ring-terrace",
+              "type": "box",
+              "pos": [1.5, 0, -7.5],
+              "size": [5, 0.03, 3],
+              "color": "#9a958a",
+              "collide": false
+            },
+            {
+              "type": "prefab",
+              "prefab": "wooden-table",
+              "pos": [1.8, 0, -7.9],
+              "id": "house-ring-patio-table"
+            },
+            {
+              "type": "prefab",
+              "prefab": "wooden-chair",
+              "pos": [0.9, 0, -7.9],
+              "id": "house-ring-patio-chair-1",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "wooden-chair",
+              "pos": [2.7, 0, -7.9],
+              "id": "house-ring-patio-chair-2",
+              "yaw": -90
+            },
+            {
+              "type": "prefab",
+              "prefab": "clothes-line",
+              "pos": [-5.5, 0, -8.6],
+              "id": "house-ring-washing"
+            },
+            {
+              "type": "prefab",
+              "prefab": "woodshed",
+              "pos": [-6.3, 0, -11.2],
+              "id": "house-ring-woodshed"
             },
             {
               "type": "prefab",
               "prefab": "couch",
-              "pos": [-3.62, 0, -5.57],
-              "id": "house-ring-couch"
+              "pos": [-7.8, 0, 1.2],
+              "id": "house-ring-couch",
+              "yaw": 90
             },
             {
               "type": "prefab",
               "prefab": "coffee-table",
-              "pos": [-3.62, 0, -4.07],
-              "id": "house-ring-coffee-table"
+              "pos": [-6.6, 0, 1.2],
+              "id": "house-ring-coffee-table",
+              "yaw": 90
             },
             {
               "type": "prefab",
-              "prefab": "table-and-chairs",
-              "pos": [-3.62, 0, 4.27],
-              "id": "house-ring-table"
+              "prefab": "tv-unit",
+              "pos": [-7, 0, -0.47],
+              "id": "house-ring-tv"
+            },
+            {
+              "type": "lootSpawn",
+              "id": "house-ring-painting",
+              "pos": [-8.23, 1.6, 2.7],
+              "lootTable": "house-paintings",
+              "chance": 0.3,
+              "yaw": 90
             },
             {
               "type": "prefab",
               "prefab": "kitchen-run",
-              "pos": [4.43, 0, -6.07],
+              "pos": [0.2, 0, -0.43],
               "id": "house-ring-kitchen"
             },
             {
               "type": "prefab",
+              "prefab": "fridge-v2",
+              "pos": [3.27, 0, 2.55],
+              "id": "house-ring-fridge",
+              "loot": {
+                "container": "fridge",
+                "mix": {
+                  "tables": {
+                    "fridge-home": 0.8,
+                    "fridge-parts": 0.2
+                  },
+                  "empty": 0.4
+                }
+              }
+            },
+            {
+              "type": "prefab",
+              "prefab": "dining-set",
+              "pos": [-0.4, 0, 1.6],
+              "id": "house-ring-dining"
+            },
+            {
+              "type": "lootSpawn",
+              "id": "house-ring-table",
+              "pos": [-0.4, 0.77, 1.6],
+              "lootTable": "household",
+              "chance": 0.3
+            },
+            {
+              "type": "prefab",
               "prefab": "bed-double",
-              "pos": [6.65, 0, 3.44],
+              "pos": [-7.15, 0, -3.4],
               "id": "house-ring-bed",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "nightstand",
+              "pos": [-7.9, 0, -2],
+              "id": "house-ring-nightstand"
+            },
+            {
+              "type": "prefab",
+              "prefab": "wardrobe",
+              "pos": [-4, 0, -2.1],
+              "id": "house-ring-wardrobe",
               "yaw": -90
+            },
+            {
+              "type": "prefab",
+              "prefab": "bathtub",
+              "pos": [-2.6, 0, -5.45],
+              "id": "house-ring-bath",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "toilet",
+              "pos": [-1.4, 0, -4],
+              "id": "house-ring-toilet",
+              "yaw": -90
+            },
+            {
+              "type": "prefab",
+              "prefab": "medicine-cabinet",
+              "pos": [-3.52, 0, -4.3],
+              "id": "house-ring-meds",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "metal-cabinet",
+              "pos": [-3.2, 0, -2],
+              "id": "house-ring-utility-cabinet",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "bed-double",
+              "pos": [2.8, 0, -3.6],
+              "id": "house-ring-bed-2",
+              "yaw": -90
+            },
+            {
+              "type": "prefab",
+              "prefab": "desk",
+              "pos": [-0.5, 0, -4],
+              "id": "house-ring-desk",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "duffle-bag",
+              "pos": [0.5, 0, -1.6],
+              "id": "house-ring-bag",
+              "yaw": 30
             }
           ]
         },
@@ -13911,7 +14925,7 @@
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [10.7, 0.04, 7.9],
+              "size": [10.696, 0.04, 7.896],
               "color": "#7d6a52",
               "collide": false
             },
@@ -14044,7 +15058,7 @@
             {
               "type": "box",
               "pos": [0, 0, 0],
-              "size": [12.1, 0.04, 6.7],
+              "size": [12.096, 0.04, 6.696],
               "color": "#7d6a52",
               "collide": false
             },
@@ -15739,35 +16753,35 @@
           "id": "sts-2-leg-1",
           "type": "box",
           "pos": [-8.5, 0, -3],
-          "size": [1.2, 18, 1.2],
+          "size": [1.2, 17.998, 1.196],
           "color": "#e0a526"
         },
         {
           "id": "sts-2-leg-2",
           "type": "box",
           "pos": [8.5, 0, -3],
-          "size": [1.2, 18, 1.2],
+          "size": [1.2, 17.998, 1.196],
           "color": "#e0a526"
         },
         {
           "id": "sts-2-leg-3",
           "type": "box",
           "pos": [-8.5, 0, -17],
-          "size": [1.2, 18, 1.2],
+          "size": [1.2, 17.998, 1.196],
           "color": "#e0a526"
         },
         {
           "id": "sts-2-leg-4",
           "type": "box",
           "pos": [8.5, 0, -17],
-          "size": [1.2, 18, 1.2],
+          "size": [1.2, 17.998, 1.196],
           "color": "#e0a526"
         },
         {
           "id": "sts-2-portal-1",
           "type": "box",
           "pos": [0, 16, -3],
-          "size": [18.2, 2, 1.2],
+          "size": [18.196, 2, 1.2],
           "color": "#c98f1c",
           "collide": false
         },
@@ -15775,7 +16789,7 @@
           "id": "sts-2-portal-2",
           "type": "box",
           "pos": [0, 16, -17],
-          "size": [18.2, 2, 1.2],
+          "size": [18.196, 2, 1.2],
           "color": "#c98f1c",
           "collide": false
         },
@@ -15817,35 +16831,35 @@
           "id": "sts-3-leg-1",
           "type": "box",
           "pos": [-8.5, 0, -3],
-          "size": [1.2, 18, 1.2],
+          "size": [1.2, 17.998, 1.196],
           "color": "#e0a526"
         },
         {
           "id": "sts-3-leg-2",
           "type": "box",
           "pos": [8.5, 0, -3],
-          "size": [1.2, 18, 1.2],
+          "size": [1.2, 17.998, 1.196],
           "color": "#e0a526"
         },
         {
           "id": "sts-3-leg-3",
           "type": "box",
           "pos": [-8.5, 0, -17],
-          "size": [1.2, 18, 1.2],
+          "size": [1.2, 17.998, 1.196],
           "color": "#e0a526"
         },
         {
           "id": "sts-3-leg-4",
           "type": "box",
           "pos": [8.5, 0, -17],
-          "size": [1.2, 18, 1.2],
+          "size": [1.2, 17.998, 1.196],
           "color": "#e0a526"
         },
         {
           "id": "sts-3-portal-1",
           "type": "box",
           "pos": [0, 16, -3],
-          "size": [18.2, 2, 1.2],
+          "size": [18.196, 2, 1.2],
           "color": "#c98f1c",
           "collide": false
         },
@@ -15853,7 +16867,7 @@
           "id": "sts-3-portal-2",
           "type": "box",
           "pos": [0, 16, -17],
-          "size": [18.2, 2, 1.2],
+          "size": [18.196, 2, 1.2],
           "color": "#c98f1c",
           "collide": false
         },
@@ -15909,14 +16923,14 @@
           "id": "sts-north-leg-3",
           "type": "box",
           "pos": [-8.5, 0, -17],
-          "size": [1.2, 18, 1.2],
+          "size": [1.2, 17.998, 1.196],
           "color": "#e0a526"
         },
         {
           "id": "sts-north-leg-4",
           "type": "box",
           "pos": [8.5, 0, -17],
-          "size": [1.2, 18, 1.2],
+          "size": [1.2, 17.998, 1.196],
           "color": "#e0a526"
         },
         {
@@ -15951,7 +16965,7 @@
           "id": "sts-north-portal-2",
           "type": "box",
           "pos": [0, 16, -17],
-          "size": [18.2, 2, 1.2],
+          "size": [18.196, 2, 1.2],
           "color": "#c98f1c",
           "collide": false
         },
@@ -16609,22 +17623,22 @@
         },
         {
           "type": "box",
-          "pos": [-13, 0, -3.7],
-          "size": [7.2, 0.04, 0.8],
+          "pos": [-13, 0, -3.699],
+          "size": [7.196, 0.04, 0.798],
           "color": "#8a8780",
           "collide": false
         },
         {
           "type": "box",
           "pos": [-9.75, 0, -0.85],
-          "size": [13.7, 0.04, 4.9],
+          "size": [13.696, 0.04, 4.896],
           "color": "#8a8780",
           "collide": false
         },
         {
           "type": "box",
-          "pos": [-13, 0, 2.1],
-          "size": [7.2, 0.04, 1],
+          "pos": [-13, 0, 2.099],
+          "size": [7.196, 0.04, 0.998],
           "color": "#8a8780",
           "collide": false
         },
@@ -16721,7 +17735,7 @@
         {
           "type": "box",
           "pos": [11, 0, 1.25],
-          "size": [9.2, 0.04, 7.7],
+          "size": [9.196, 0.04, 7.696],
           "color": "#9a958a",
           "collide": false
         },
@@ -17258,6 +18272,1258 @@
           "yaw": 0
         },
         {
+          "type": "box",
+          "pos": [58.76, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n1f"
+        },
+        {
+          "type": "box",
+          "pos": [58.63, 2.68, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n1g"
+        },
+        {
+          "type": "box",
+          "pos": [58.51, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n1b"
+        },
+        {
+          "type": "box",
+          "pos": [58.51, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n1c"
+        },
+        {
+          "type": "box",
+          "pos": [58.33, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n2f"
+        },
+        {
+          "type": "box",
+          "pos": [58.21, 2.68, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n2g"
+        },
+        {
+          "type": "box",
+          "pos": [58.08, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n2b"
+        },
+        {
+          "type": "box",
+          "pos": [58.08, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n2c"
+        },
+        {
+          "type": "box",
+          "pos": [57.66, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n3b"
+        },
+        {
+          "type": "box",
+          "pos": [57.66, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n3c"
+        },
+        {
+          "type": "box",
+          "pos": [57.37, 2.95, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n4a"
+        },
+        {
+          "type": "box",
+          "pos": [57.25, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n4b"
+        },
+        {
+          "type": "box",
+          "pos": [57.25, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-n4c"
+        },
+        {
+          "type": "box",
+          "pos": [66.24, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s1f"
+        },
+        {
+          "type": "box",
+          "pos": [66.37, 2.68, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s1g"
+        },
+        {
+          "type": "box",
+          "pos": [66.49, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s1b"
+        },
+        {
+          "type": "box",
+          "pos": [66.49, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s1c"
+        },
+        {
+          "type": "box",
+          "pos": [66.66, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s2f"
+        },
+        {
+          "type": "box",
+          "pos": [66.79, 2.68, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s2g"
+        },
+        {
+          "type": "box",
+          "pos": [66.91, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s2b"
+        },
+        {
+          "type": "box",
+          "pos": [66.91, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s2c"
+        },
+        {
+          "type": "box",
+          "pos": [67.33, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s3b"
+        },
+        {
+          "type": "box",
+          "pos": [67.33, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s3c"
+        },
+        {
+          "type": "box",
+          "pos": [67.63, 2.95, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s4a"
+        },
+        {
+          "type": "box",
+          "pos": [67.76, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s4b"
+        },
+        {
+          "type": "box",
+          "pos": [67.76, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-1-no-s4c"
+        },
+        {
+          "type": "box",
+          "pos": [63.83, 2, 284.83],
+          "size": [0.06, 0.12, 0.02],
+          "color": "#d8b02a",
+          "collide": false,
+          "id": "rail-boxcar-1-seal-n"
+        },
+        {
+          "type": "box",
+          "pos": [63.83, 2, 288.17],
+          "size": [0.06, 0.12, 0.02],
+          "color": "#d8b02a",
+          "collide": false,
+          "id": "rail-boxcar-1-seal-s"
+        },
+        {
+          "type": "questMarker",
+          "id": "port-quest-car-4417",
+          "pos": [62.5, 0, 286.5]
+        },
+        {
+          "type": "box",
+          "pos": [77.13, 2.95, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n1a"
+        },
+        {
+          "type": "box",
+          "pos": [77.01, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n1b"
+        },
+        {
+          "type": "box",
+          "pos": [77.13, 2.68, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n1g"
+        },
+        {
+          "type": "box",
+          "pos": [77.01, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n1c"
+        },
+        {
+          "type": "box",
+          "pos": [77.13, 2.4, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n1d"
+        },
+        {
+          "type": "box",
+          "pos": [76.71, 2.95, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n2a"
+        },
+        {
+          "type": "box",
+          "pos": [76.59, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n2b"
+        },
+        {
+          "type": "box",
+          "pos": [76.59, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n2c"
+        },
+        {
+          "type": "box",
+          "pos": [76.71, 2.4, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n2d"
+        },
+        {
+          "type": "box",
+          "pos": [76.84, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n2e"
+        },
+        {
+          "type": "box",
+          "pos": [76.84, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n2f"
+        },
+        {
+          "type": "box",
+          "pos": [76.29, 2.95, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n3a"
+        },
+        {
+          "type": "box",
+          "pos": [76.17, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n3b"
+        },
+        {
+          "type": "box",
+          "pos": [76.17, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n3c"
+        },
+        {
+          "type": "box",
+          "pos": [76.29, 2.4, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n3d"
+        },
+        {
+          "type": "box",
+          "pos": [76.42, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n3e"
+        },
+        {
+          "type": "box",
+          "pos": [76.42, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n3f"
+        },
+        {
+          "type": "box",
+          "pos": [76.29, 2.68, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n3g"
+        },
+        {
+          "type": "box",
+          "pos": [75.87, 2.95, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n4a"
+        },
+        {
+          "type": "box",
+          "pos": [76, 2.76, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n4f"
+        },
+        {
+          "type": "box",
+          "pos": [75.87, 2.68, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n4g"
+        },
+        {
+          "type": "box",
+          "pos": [76, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n4e"
+        },
+        {
+          "type": "box",
+          "pos": [75.87, 2.4, 284.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n4d"
+        },
+        {
+          "type": "box",
+          "pos": [75.75, 2.48, 284.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-n4c"
+        },
+        {
+          "type": "box",
+          "pos": [84.87, 2.95, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s1a"
+        },
+        {
+          "type": "box",
+          "pos": [84.99, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s1b"
+        },
+        {
+          "type": "box",
+          "pos": [84.87, 2.68, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s1g"
+        },
+        {
+          "type": "box",
+          "pos": [84.99, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s1c"
+        },
+        {
+          "type": "box",
+          "pos": [84.87, 2.4, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s1d"
+        },
+        {
+          "type": "box",
+          "pos": [85.29, 2.95, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s2a"
+        },
+        {
+          "type": "box",
+          "pos": [85.42, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s2b"
+        },
+        {
+          "type": "box",
+          "pos": [85.42, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s2c"
+        },
+        {
+          "type": "box",
+          "pos": [85.29, 2.4, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s2d"
+        },
+        {
+          "type": "box",
+          "pos": [85.17, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s2e"
+        },
+        {
+          "type": "box",
+          "pos": [85.17, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s2f"
+        },
+        {
+          "type": "box",
+          "pos": [85.71, 2.95, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s3a"
+        },
+        {
+          "type": "box",
+          "pos": [85.84, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s3b"
+        },
+        {
+          "type": "box",
+          "pos": [85.84, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s3c"
+        },
+        {
+          "type": "box",
+          "pos": [85.71, 2.4, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s3d"
+        },
+        {
+          "type": "box",
+          "pos": [85.59, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s3e"
+        },
+        {
+          "type": "box",
+          "pos": [85.59, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s3f"
+        },
+        {
+          "type": "box",
+          "pos": [85.71, 2.68, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s3g"
+        },
+        {
+          "type": "box",
+          "pos": [86.13, 2.95, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s4a"
+        },
+        {
+          "type": "box",
+          "pos": [86.01, 2.76, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s4f"
+        },
+        {
+          "type": "box",
+          "pos": [86.13, 2.68, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s4g"
+        },
+        {
+          "type": "box",
+          "pos": [86.01, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s4e"
+        },
+        {
+          "type": "box",
+          "pos": [86.13, 2.4, 288.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s4d"
+        },
+        {
+          "type": "box",
+          "pos": [86.26, 2.48, 288.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-2-no-s4c"
+        },
+        {
+          "type": "questMarker",
+          "id": "port-quest-car-3086",
+          "pos": [81, 0, 286.5]
+        },
+        {
+          "type": "box",
+          "pos": [7.63, 2.95, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n1a"
+        },
+        {
+          "type": "box",
+          "pos": [7.76, 2.76, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n1f"
+        },
+        {
+          "type": "box",
+          "pos": [7.63, 2.68, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n1g"
+        },
+        {
+          "type": "box",
+          "pos": [7.51, 2.48, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n1c"
+        },
+        {
+          "type": "box",
+          "pos": [7.63, 2.4, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n1d"
+        },
+        {
+          "type": "box",
+          "pos": [7.21, 2.95, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n2a"
+        },
+        {
+          "type": "box",
+          "pos": [7.34, 2.76, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n2f"
+        },
+        {
+          "type": "box",
+          "pos": [7.21, 2.68, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n2g"
+        },
+        {
+          "type": "box",
+          "pos": [7.09, 2.48, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n2c"
+        },
+        {
+          "type": "box",
+          "pos": [7.21, 2.4, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n2d"
+        },
+        {
+          "type": "box",
+          "pos": [6.79, 2.95, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n3a"
+        },
+        {
+          "type": "box",
+          "pos": [6.67, 2.76, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n3b"
+        },
+        {
+          "type": "box",
+          "pos": [6.79, 2.68, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n3g"
+        },
+        {
+          "type": "box",
+          "pos": [6.92, 2.48, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n3e"
+        },
+        {
+          "type": "box",
+          "pos": [6.79, 2.4, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n3d"
+        },
+        {
+          "type": "box",
+          "pos": [6.37, 2.95, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n4a"
+        },
+        {
+          "type": "box",
+          "pos": [6.24, 2.76, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n4b"
+        },
+        {
+          "type": "box",
+          "pos": [6.24, 2.48, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n4c"
+        },
+        {
+          "type": "box",
+          "pos": [6.37, 2.4, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n4d"
+        },
+        {
+          "type": "box",
+          "pos": [6.49, 2.48, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n4e"
+        },
+        {
+          "type": "box",
+          "pos": [6.49, 2.76, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-n4f"
+        },
+        {
+          "type": "box",
+          "pos": [15.37, 2.95, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s1a"
+        },
+        {
+          "type": "box",
+          "pos": [15.25, 2.76, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s1f"
+        },
+        {
+          "type": "box",
+          "pos": [15.37, 2.68, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s1g"
+        },
+        {
+          "type": "box",
+          "pos": [15.5, 2.48, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s1c"
+        },
+        {
+          "type": "box",
+          "pos": [15.37, 2.4, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s1d"
+        },
+        {
+          "type": "box",
+          "pos": [15.79, 2.95, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s2a"
+        },
+        {
+          "type": "box",
+          "pos": [15.67, 2.76, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s2f"
+        },
+        {
+          "type": "box",
+          "pos": [15.79, 2.68, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s2g"
+        },
+        {
+          "type": "box",
+          "pos": [15.92, 2.48, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s2c"
+        },
+        {
+          "type": "box",
+          "pos": [15.79, 2.4, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s2d"
+        },
+        {
+          "type": "box",
+          "pos": [16.21, 2.95, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s3a"
+        },
+        {
+          "type": "box",
+          "pos": [16.34, 2.76, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s3b"
+        },
+        {
+          "type": "box",
+          "pos": [16.21, 2.68, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s3g"
+        },
+        {
+          "type": "box",
+          "pos": [16.09, 2.48, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s3e"
+        },
+        {
+          "type": "box",
+          "pos": [16.21, 2.4, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s3d"
+        },
+        {
+          "type": "box",
+          "pos": [16.63, 2.95, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s4a"
+        },
+        {
+          "type": "box",
+          "pos": [16.76, 2.76, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s4b"
+        },
+        {
+          "type": "box",
+          "pos": [16.76, 2.48, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s4c"
+        },
+        {
+          "type": "box",
+          "pos": [16.63, 2.4, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s4d"
+        },
+        {
+          "type": "box",
+          "pos": [16.51, 2.48, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s4e"
+        },
+        {
+          "type": "box",
+          "pos": [16.51, 2.76, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-3-no-s4f"
+        },
+        {
+          "type": "box",
+          "pos": [12.83, 2, 291.83],
+          "size": [0.06, 0.12, 0.02],
+          "color": "#d8b02a",
+          "collide": false,
+          "id": "rail-boxcar-3-seal-n"
+        },
+        {
+          "type": "box",
+          "pos": [12.83, 2, 295.17],
+          "size": [0.06, 0.12, 0.02],
+          "color": "#d8b02a",
+          "collide": false,
+          "id": "rail-boxcar-3-seal-s"
+        },
+        {
+          "type": "questMarker",
+          "id": "port-quest-car-5520",
+          "pos": [11.5, 0, 293.5]
+        },
+        {
+          "type": "box",
+          "pos": [56.13, 2.95, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n1a"
+        },
+        {
+          "type": "box",
+          "pos": [56.01, 2.76, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n1b"
+        },
+        {
+          "type": "box",
+          "pos": [56.01, 2.48, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n1c"
+        },
+        {
+          "type": "box",
+          "pos": [55.58, 2.76, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n2b"
+        },
+        {
+          "type": "box",
+          "pos": [55.58, 2.48, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n2c"
+        },
+        {
+          "type": "box",
+          "pos": [55.29, 2.95, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n3a"
+        },
+        {
+          "type": "box",
+          "pos": [55.16, 2.76, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n3b"
+        },
+        {
+          "type": "box",
+          "pos": [55.16, 2.48, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n3c"
+        },
+        {
+          "type": "box",
+          "pos": [55.29, 2.4, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n3d"
+        },
+        {
+          "type": "box",
+          "pos": [55.41, 2.76, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n3f"
+        },
+        {
+          "type": "box",
+          "pos": [55.29, 2.68, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n3g"
+        },
+        {
+          "type": "box",
+          "pos": [54.87, 2.95, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n4a"
+        },
+        {
+          "type": "box",
+          "pos": [54.75, 2.76, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n4b"
+        },
+        {
+          "type": "box",
+          "pos": [54.87, 2.68, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n4g"
+        },
+        {
+          "type": "box",
+          "pos": [54.75, 2.48, 291.9],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n4c"
+        },
+        {
+          "type": "box",
+          "pos": [54.87, 2.4, 291.9],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-n4d"
+        },
+        {
+          "type": "box",
+          "pos": [63.87, 2.95, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s1a"
+        },
+        {
+          "type": "box",
+          "pos": [64, 2.76, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s1b"
+        },
+        {
+          "type": "box",
+          "pos": [64, 2.48, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s1c"
+        },
+        {
+          "type": "box",
+          "pos": [64.41, 2.76, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s2b"
+        },
+        {
+          "type": "box",
+          "pos": [64.41, 2.48, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s2c"
+        },
+        {
+          "type": "box",
+          "pos": [64.71, 2.95, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s3a"
+        },
+        {
+          "type": "box",
+          "pos": [64.83, 2.76, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s3b"
+        },
+        {
+          "type": "box",
+          "pos": [64.83, 2.48, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s3c"
+        },
+        {
+          "type": "box",
+          "pos": [64.71, 2.4, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s3d"
+        },
+        {
+          "type": "box",
+          "pos": [64.58, 2.76, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s3f"
+        },
+        {
+          "type": "box",
+          "pos": [64.71, 2.68, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s3g"
+        },
+        {
+          "type": "box",
+          "pos": [65.13, 2.95, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s4a"
+        },
+        {
+          "type": "box",
+          "pos": [65.26, 2.76, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s4b"
+        },
+        {
+          "type": "box",
+          "pos": [65.13, 2.68, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s4g"
+        },
+        {
+          "type": "box",
+          "pos": [65.26, 2.48, 295.11],
+          "size": [0.07, 0.19, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s4c"
+        },
+        {
+          "type": "box",
+          "pos": [65.13, 2.4, 295.11],
+          "size": [0.32, 0.07, 0.01],
+          "color": "#d8d0c0",
+          "collide": false,
+          "id": "rail-boxcar-4-no-s4d"
+        },
+        {
+          "type": "box",
+          "pos": [61.33, 2, 291.83],
+          "size": [0.06, 0.12, 0.02],
+          "color": "#d8b02a",
+          "collide": false,
+          "id": "rail-boxcar-4-seal-n"
+        },
+        {
+          "type": "box",
+          "pos": [61.33, 2, 295.17],
+          "size": [0.06, 0.12, 0.02],
+          "color": "#d8b02a",
+          "collide": false,
+          "id": "rail-boxcar-4-seal-s"
+        },
+        {
+          "type": "questMarker",
+          "id": "port-quest-car-7193",
+          "pos": [60, 0, 293.5]
+        },
+        {
           "type": "prefab",
           "prefab": "rail-signal",
           "pos": [37.5, 0, 290],
@@ -17276,6 +19542,56 @@
           "pos": [71.5, 0, 289.9],
           "id": "rail-stores-2",
           "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "tool-chest",
+          "pos": [40, 0, 290.3],
+          "id": "rail-gang-chest"
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-drum-hydraulics",
+          "pos": [73.4, 0, 289.7],
+          "lootTable": "hydraulics",
+          "chance": 0.35
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [76.4, 1.3, 286.5],
+          "id": "rail-boxcar-2-crate",
+          "yaw": 90
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-boxcar-2-cargo",
+          "pos": [85.2, 1.3, 287.1],
+          "lootTable": "rail-cargo",
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-flatcar-cargo",
+          "pos": [36.5, 1.45, 293.5],
+          "lootTable": "rail-cargo",
+          "chance": 0.4
+        },
+        {
+          "type": "prefab",
+          "prefab": "electrical-cabinet",
+          "pos": [4.3, 0, 281.3],
+          "id": "rail-relay-cabinet",
+          "loot": {
+            "container": "electrical-cabinet",
+            "mix": {
+              "tables": {
+                "substation": 0.8,
+                "industrial": 0.2
+              },
+              "empty": 0.15
+            }
+          }
         },
         {
           "id": "rail-shed-plinth",
@@ -17328,8 +19644,8 @@
         },
         {
           "type": "box",
-          "pos": [32, 1, 300.8],
-          "size": [11.2, 0.04, 6.6],
+          "pos": [31.999, 1, 300.799],
+          "size": [11.198, 0.04, 6.598],
           "color": "#8a8780",
           "collide": false
         },
@@ -17411,6 +19727,27 @@
           "prefab": "wood-pallet-boxes",
           "pos": [30.4, 1, 299.2],
           "id": "rail-shed-pallet"
+        },
+        {
+          "type": "prefab",
+          "prefab": "desk",
+          "pos": [37, 1, 302.2],
+          "id": "rail-shed-desk",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [37.05, 1, 303.5],
+          "id": "rail-shed-files",
+          "yaw": 270
+        },
+        {
+          "type": "lootSpawn",
+          "id": "rail-shed-cargo",
+          "pos": [27.1, 1.95, 301],
+          "lootTable": "rail-cargo",
+          "chance": 0.4
         },
         {
           "type": "prefab",
@@ -18487,7 +20824,7 @@
           "id": "paving-133",
           "type": "box",
           "pos": [434, 0, 81],
-          "size": [32, 0.03, 2],
+          "size": [32, 0.028, 2],
           "color": "#7d7c77",
           "collide": false
         },
@@ -18615,7 +20952,7 @@
           "id": "paving-149",
           "type": "box",
           "pos": [434, 0, 85],
-          "size": [32, 0.03, 2],
+          "size": [32, 0.028, 2],
           "color": "#7d7c77",
           "collide": false
         },
@@ -21727,7 +24064,7 @@
           "id": "paving-538",
           "type": "box",
           "pos": [86, 0, 242],
-          "size": [24, 0.03, 32],
+          "size": [24, 0.028, 32],
           "color": "#7d7c77",
           "collide": false
         },
@@ -21735,7 +24072,7 @@
           "id": "paving-539",
           "type": "box",
           "pos": [86, 0, 265],
-          "size": [24, 0.03, 14],
+          "size": [24, 0.028, 14],
           "color": "#7d7c77",
           "collide": false
         },
@@ -21799,7 +24136,7 @@
           "id": "paving-547",
           "type": "box",
           "pos": [178, 0, 242],
-          "size": [32, 0.03, 32],
+          "size": [32, 0.028, 32],
           "color": "#7d7c77",
           "collide": false
         },
@@ -21951,7 +24288,7 @@
           "id": "paving-566",
           "type": "box",
           "pos": [402, 0, 271],
-          "size": [32, 0.03, 26],
+          "size": [32, 0.028, 26],
           "color": "#7d7c77",
           "collide": false
         },
@@ -21967,7 +24304,7 @@
           "id": "paving-568",
           "type": "box",
           "pos": [434, 0, 271],
-          "size": [32, 0.03, 26],
+          "size": [32, 0.028, 26],
           "color": "#7d7c77",
           "collide": false
         },
@@ -22231,7 +24568,7 @@
           "id": "paving-601",
           "type": "box",
           "pos": [402, 0, 301],
-          "size": [32, 0.03, 2],
+          "size": [32, 0.028, 2],
           "color": "#7d7c77",
           "collide": false
         },
@@ -22263,7 +24600,7 @@
           "id": "paving-605",
           "type": "box",
           "pos": [404, 0, 303],
-          "size": [28, 0.03, 2],
+          "size": [28, 0.028, 2],
           "color": "#7d7c77",
           "collide": false
         },
@@ -22503,7 +24840,7 @@
           "id": "paving-635",
           "type": "box",
           "pos": [490, 0, 321],
-          "size": [16, 0.03, 2],
+          "size": [16, 0.028, 2],
           "color": "#7d7c77",
           "collide": false
         },
@@ -22527,7 +24864,7 @@
           "id": "paving-638",
           "type": "box",
           "pos": [490, 0, 323],
-          "size": [16, 0.03, 2],
+          "size": [16, 0.028, 2],
           "color": "#7d7c77",
           "collide": false
         },
@@ -23013,20 +25350,6 @@
           "pos": [4.29, 0, 138.82],
           "id": "tree-45",
           "yaw": 209
-        },
-        {
-          "type": "prefab",
-          "prefab": "pine-tree",
-          "pos": [85.57, 0, 40.73],
-          "id": "tree-46",
-          "yaw": 146
-        },
-        {
-          "type": "prefab",
-          "prefab": "pine-tree",
-          "pos": [76.04, 0, 49.81],
-          "id": "tree-47",
-          "yaw": 180
         },
         {
           "type": "prefab",
@@ -25161,7 +27484,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-35.2, 0, -7.2],
+              "pos": [-35.42, 0, -7.33],
               "id": "yc-main-1-1-1",
               "yaw": -90,
               "colors": {
@@ -25172,7 +27495,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-35.2, 2.8, -7.2],
+              "pos": [-35.42, 2.8, -7.33],
               "id": "yc-main-1-1-2",
               "yaw": 90,
               "colors": {
@@ -25183,7 +27506,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-27.2, 0, -7.2],
+              "pos": [-27.37, 0, -7.33],
               "id": "yc-main-2-1-1",
               "yaw": 90,
               "colors": {
@@ -25194,7 +27517,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 0, -7.2],
+              "pos": [-17.72, 0, -7.33],
               "id": "yc-main-3-1-1",
               "yaw": -90,
               "colors": {
@@ -25205,7 +27528,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 2.8, -7.2],
+              "pos": [-17.72, 2.8, -7.33],
               "id": "yc-main-3-1-2",
               "yaw": -90,
               "colors": {
@@ -25216,7 +27539,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 5.6, -7.2],
+              "pos": [-17.72, 5.6, -7.33],
               "id": "yc-main-3-1-3",
               "yaw": 90,
               "colors": {
@@ -25227,7 +27550,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 0, -7.2],
+              "pos": [-9.67, 0, -7.33],
               "id": "yc-main-4-1-1",
               "yaw": -90,
               "colors": {
@@ -25238,7 +27561,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 2.8, -7.2],
+              "pos": [-9.67, 2.8, -7.33],
               "id": "yc-main-4-1-2",
               "yaw": 90,
               "colors": {
@@ -25249,7 +27572,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 0, -7.2],
+              "pos": [-0.02, 0, -7.33],
               "id": "yc-main-5-1-1",
               "yaw": -90,
               "colors": {
@@ -25260,7 +27583,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 2.8, -7.2],
+              "pos": [-0.02, 2.8, -7.33],
               "id": "yc-main-5-1-2",
               "yaw": 90,
               "colors": {
@@ -25271,7 +27594,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 0, -7.2],
+              "pos": [8.03, 0, -7.33],
               "id": "yc-main-6-1-1",
               "yaw": 90,
               "colors": {
@@ -25282,7 +27605,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 2.8, -7.2],
+              "pos": [8.03, 2.8, -7.33],
               "id": "yc-main-6-1-2",
               "yaw": 90,
               "colors": {
@@ -25293,7 +27616,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 0, -7.2],
+              "pos": [17.68, 0, -7.33],
               "id": "yc-main-7-1-1",
               "yaw": 90,
               "colors": {
@@ -25304,7 +27627,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 2.8, -7.2],
+              "pos": [17.68, 2.8, -7.33],
               "id": "yc-main-7-1-2",
               "yaw": -90,
               "colors": {
@@ -25315,7 +27638,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 5.6, -7.2],
+              "pos": [17.68, 5.6, -7.33],
               "id": "yc-main-7-1-3",
               "yaw": -90,
               "colors": {
@@ -25326,7 +27649,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [35.2, 0, -7.2],
+              "pos": [35.38, 0, -7.33],
               "id": "yc-main-9-1-1",
               "yaw": -90,
               "colors": {
@@ -25337,7 +27660,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [35.2, 2.8, -7.2],
+              "pos": [35.38, 2.8, -7.33],
               "id": "yc-main-9-1-2",
               "yaw": 90,
               "colors": {
@@ -25348,7 +27671,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-35.2, 0, -4.2],
+              "pos": [-35.42, 0, -4.28],
               "id": "yc-main-1-2-1",
               "yaw": 90,
               "colors": {
@@ -25359,7 +27682,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-35.2, 2.8, -4.2],
+              "pos": [-35.42, 2.8, -4.28],
               "id": "yc-main-1-2-2",
               "yaw": 90,
               "colors": {
@@ -25370,7 +27693,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-35.2, 5.6, -4.2],
+              "pos": [-35.42, 5.6, -4.28],
               "id": "yc-main-1-2-3",
               "yaw": 90,
               "colors": {
@@ -25381,7 +27704,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-27.2, 0, -4.2],
+              "pos": [-27.37, 0, -4.28],
               "id": "yc-main-2-2-1",
               "yaw": -90,
               "colors": {
@@ -25392,7 +27715,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-27.2, 2.8, -4.2],
+              "pos": [-27.37, 2.8, -4.28],
               "id": "yc-main-2-2-2",
               "yaw": -90,
               "colors": {
@@ -25403,7 +27726,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-27.2, 5.6, -4.2],
+              "pos": [-27.37, 5.6, -4.28],
               "id": "yc-main-2-2-3",
               "yaw": -90,
               "colors": {
@@ -25414,7 +27737,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 0, -4.2],
+              "pos": [-17.72, 0, -4.28],
               "id": "yc-main-3-2-1",
               "yaw": 90,
               "colors": {
@@ -25425,7 +27748,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 2.8, -4.2],
+              "pos": [-17.72, 2.8, -4.28],
               "id": "yc-main-3-2-2",
               "yaw": -90,
               "colors": {
@@ -25436,7 +27759,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 5.6, -4.2],
+              "pos": [-17.72, 5.6, -4.28],
               "id": "yc-main-3-2-3",
               "yaw": -90,
               "colors": {
@@ -25447,7 +27770,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 0, -4.2],
+              "pos": [-9.67, 0, -4.28],
               "id": "yc-main-4-2-1",
               "yaw": 90,
               "colors": {
@@ -25458,7 +27781,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 0, -4.2],
+              "pos": [-0.02, 0, -4.28],
               "id": "yc-main-5-2-1",
               "yaw": -90,
               "colors": {
@@ -25469,7 +27792,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 2.8, -4.2],
+              "pos": [-0.02, 2.8, -4.28],
               "id": "yc-main-5-2-2",
               "yaw": 90,
               "colors": {
@@ -25480,7 +27803,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 0, -4.2],
+              "pos": [8.03, 0, -4.28],
               "id": "yc-main-6-2-1",
               "yaw": -90,
               "colors": {
@@ -25491,7 +27814,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 2.8, -4.2],
+              "pos": [8.03, 2.8, -4.28],
               "id": "yc-main-6-2-2",
               "yaw": 90,
               "colors": {
@@ -25502,7 +27825,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 0, -4.2],
+              "pos": [17.68, 0, -4.28],
               "id": "yc-main-7-2-1",
               "yaw": 90,
               "colors": {
@@ -25513,7 +27836,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 2.8, -4.2],
+              "pos": [17.68, 2.8, -4.28],
               "id": "yc-main-7-2-2",
               "yaw": -90,
               "colors": {
@@ -25524,7 +27847,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [25.6, 0, -4.2],
+              "pos": [25.73, 0, -4.28],
               "id": "yc-main-8-2-1",
               "yaw": 90,
               "colors": {
@@ -25535,7 +27858,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [25.6, 2.8, -4.2],
+              "pos": [25.73, 2.8, -4.28],
               "id": "yc-main-8-2-2",
               "yaw": -90,
               "colors": {
@@ -25546,7 +27869,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [25.6, 5.6, -4.2],
+              "pos": [25.73, 5.6, -4.28],
               "id": "yc-main-8-2-3",
               "yaw": 90,
               "colors": {
@@ -25557,7 +27880,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [35.2, 0, -4.2],
+              "pos": [35.38, 0, -4.28],
               "id": "yc-main-9-2-1",
               "yaw": -90,
               "colors": {
@@ -25568,7 +27891,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [35.2, 2.8, -4.2],
+              "pos": [35.38, 2.8, -4.28],
               "id": "yc-main-9-2-2",
               "yaw": -90,
               "colors": {
@@ -25579,7 +27902,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [35.2, 5.6, -4.2],
+              "pos": [35.38, 5.6, -4.28],
               "id": "yc-main-9-2-3",
               "yaw": -90,
               "colors": {
@@ -25590,7 +27913,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-35.2, 0, 1.2],
+              "pos": [-35.42, 0, 1.17],
               "id": "yc-main-1-3-1",
               "yaw": 90,
               "colors": {
@@ -25601,7 +27924,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-27.2, 0, 1.2],
+              "pos": [-27.37, 0, 1.17],
               "id": "yc-main-2-3-1",
               "yaw": 90,
               "colors": {
@@ -25612,7 +27935,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-27.2, 2.8, 1.2],
+              "pos": [-27.37, 2.8, 1.17],
               "id": "yc-main-2-3-2",
               "yaw": 90,
               "colors": {
@@ -25623,7 +27946,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 0, 1.2],
+              "pos": [-17.72, 0, 1.17],
               "id": "yc-main-3-3-1",
               "yaw": 90,
               "colors": {
@@ -25634,7 +27957,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 0, 1.2],
+              "pos": [-9.67, 0, 1.17],
               "id": "yc-main-4-3-1",
               "yaw": 90,
               "colors": {
@@ -25645,7 +27968,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 2.8, 1.2],
+              "pos": [-9.67, 2.8, 1.17],
               "id": "yc-main-4-3-2",
               "yaw": 90,
               "colors": {
@@ -25656,7 +27979,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 5.6, 1.2],
+              "pos": [-9.67, 5.6, 1.17],
               "id": "yc-main-4-3-3",
               "yaw": 90,
               "colors": {
@@ -25667,7 +27990,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 0, 1.2],
+              "pos": [-0.02, 0, 1.17],
               "id": "yc-main-5-3-1",
               "yaw": -90,
               "colors": {
@@ -25678,7 +28001,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 2.8, 1.2],
+              "pos": [-0.02, 2.8, 1.17],
               "id": "yc-main-5-3-2",
               "yaw": -90,
               "colors": {
@@ -25689,7 +28012,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 5.6, 1.2],
+              "pos": [-0.02, 5.6, 1.17],
               "id": "yc-main-5-3-3",
               "yaw": 90,
               "colors": {
@@ -25700,7 +28023,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 0, 1.2],
+              "pos": [8.03, 0, 1.17],
               "id": "yc-main-6-3-1",
               "yaw": 90,
               "colors": {
@@ -25711,7 +28034,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 2.8, 1.2],
+              "pos": [8.03, 2.8, 1.17],
               "id": "yc-main-6-3-2",
               "yaw": 90,
               "colors": {
@@ -25722,7 +28045,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 5.6, 1.2],
+              "pos": [8.03, 5.6, 1.17],
               "id": "yc-main-6-3-3",
               "yaw": -90,
               "colors": {
@@ -25733,7 +28056,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 0, 1.2],
+              "pos": [17.68, 0, 1.17],
               "id": "yc-main-7-3-1",
               "yaw": 90,
               "colors": {
@@ -25744,7 +28067,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 2.8, 1.2],
+              "pos": [17.68, 2.8, 1.17],
               "id": "yc-main-7-3-2",
               "yaw": -90,
               "colors": {
@@ -25755,7 +28078,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 5.6, 1.2],
+              "pos": [17.68, 5.6, 1.17],
               "id": "yc-main-7-3-3",
               "yaw": 90,
               "colors": {
@@ -25766,7 +28089,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [25.6, 0, 1.2],
+              "pos": [25.73, 0, 1.17],
               "id": "yc-main-8-3-1",
               "yaw": -90,
               "colors": {
@@ -25777,7 +28100,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [25.6, 2.8, 1.2],
+              "pos": [25.73, 2.8, 1.17],
               "id": "yc-main-8-3-2",
               "yaw": 90,
               "colors": {
@@ -25788,7 +28111,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [25.6, 5.6, 1.2],
+              "pos": [25.73, 5.6, 1.17],
               "id": "yc-main-8-3-3",
               "yaw": 90,
               "colors": {
@@ -25799,7 +28122,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [35.2, 0, 1.2],
+              "pos": [35.38, 0, 1.17],
               "id": "yc-main-9-3-1",
               "yaw": -90,
               "colors": {
@@ -25810,7 +28133,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-35.2, 0, 4.2],
+              "pos": [-35.42, 0, 4.22],
               "id": "yc-main-1-4-1",
               "yaw": 90,
               "colors": {
@@ -25821,7 +28144,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-35.2, 2.8, 4.2],
+              "pos": [-35.42, 2.8, 4.22],
               "id": "yc-main-1-4-2",
               "yaw": 90,
               "colors": {
@@ -25832,7 +28155,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-27.2, 0, 4.2],
+              "pos": [-27.37, 0, 4.22],
               "id": "yc-main-2-4-1",
               "yaw": 90,
               "colors": {
@@ -25843,7 +28166,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 0, 4.2],
+              "pos": [-17.72, 0, 4.22],
               "id": "yc-main-3-4-1",
               "yaw": 90,
               "colors": {
@@ -25854,7 +28177,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 2.8, 4.2],
+              "pos": [-17.72, 2.8, 4.22],
               "id": "yc-main-3-4-2",
               "yaw": 90,
               "colors": {
@@ -25865,7 +28188,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 5.6, 4.2],
+              "pos": [-17.72, 5.6, 4.22],
               "id": "yc-main-3-4-3",
               "yaw": 90,
               "colors": {
@@ -25876,7 +28199,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 0, 4.2],
+              "pos": [-9.67, 0, 4.22],
               "id": "yc-main-4-4-1",
               "yaw": -90,
               "colors": {
@@ -25887,7 +28210,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 0, 4.2],
+              "pos": [-0.02, 0, 4.22],
               "id": "yc-main-5-4-1",
               "yaw": 90,
               "colors": {
@@ -25898,7 +28221,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 2.8, 4.2],
+              "pos": [-0.02, 2.8, 4.22],
               "id": "yc-main-5-4-2",
               "yaw": -90,
               "colors": {
@@ -25909,7 +28232,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 5.6, 4.2],
+              "pos": [-0.02, 5.6, 4.22],
               "id": "yc-main-5-4-3",
               "yaw": -90,
               "colors": {
@@ -25920,7 +28243,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 0, 4.2],
+              "pos": [8.03, 0, 4.22],
               "id": "yc-main-6-4-1",
               "yaw": -90,
               "colors": {
@@ -25931,7 +28254,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 2.8, 4.2],
+              "pos": [8.03, 2.8, 4.22],
               "id": "yc-main-6-4-2",
               "yaw": 90,
               "colors": {
@@ -25942,7 +28265,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 0, 4.2],
+              "pos": [17.68, 0, 4.22],
               "id": "yc-main-7-4-1",
               "yaw": 90,
               "colors": {
@@ -25953,7 +28276,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 2.8, 4.2],
+              "pos": [17.68, 2.8, 4.22],
               "id": "yc-main-7-4-2",
               "yaw": 90,
               "colors": {
@@ -25964,7 +28287,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 5.6, 4.2],
+              "pos": [17.68, 5.6, 4.22],
               "id": "yc-main-7-4-3",
               "yaw": -90,
               "colors": {
@@ -25975,7 +28298,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [25.6, 0, 4.2],
+              "pos": [25.73, 0, 4.22],
               "id": "yc-main-8-4-1",
               "yaw": -90,
               "colors": {
@@ -25986,7 +28309,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-35.2, 0, 7.2],
+              "pos": [-35.42, 0, 7.28],
               "id": "yc-main-1-5-1",
               "yaw": 90,
               "colors": {
@@ -25997,7 +28320,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-27.2, 0, 7.2],
+              "pos": [-27.37, 0, 7.28],
               "id": "yc-main-2-5-1",
               "yaw": 90,
               "colors": {
@@ -26008,7 +28331,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-27.2, 2.8, 7.2],
+              "pos": [-27.37, 2.8, 7.28],
               "id": "yc-main-2-5-2",
               "yaw": 90,
               "colors": {
@@ -26019,7 +28342,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 0, 7.2],
+              "pos": [-17.72, 0, 7.28],
               "id": "yc-main-3-5-1",
               "yaw": -90,
               "colors": {
@@ -26030,7 +28353,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 2.8, 7.2],
+              "pos": [-17.72, 2.8, 7.28],
               "id": "yc-main-3-5-2",
               "yaw": -90,
               "colors": {
@@ -26041,7 +28364,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 5.6, 7.2],
+              "pos": [-17.72, 5.6, 7.28],
               "id": "yc-main-3-5-3",
               "yaw": 90,
               "colors": {
@@ -26052,7 +28375,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 0, 7.2],
+              "pos": [-9.67, 0, 7.28],
               "id": "yc-main-4-5-1",
               "yaw": -90,
               "colors": {
@@ -26063,7 +28386,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 2.8, 7.2],
+              "pos": [-9.67, 2.8, 7.28],
               "id": "yc-main-4-5-2",
               "yaw": 90,
               "colors": {
@@ -26074,7 +28397,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 0, 7.2],
+              "pos": [-0.02, 0, 7.28],
               "id": "yc-main-5-5-1",
               "yaw": 90,
               "colors": {
@@ -26085,7 +28408,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 0, 7.2],
+              "pos": [8.03, 0, 7.28],
               "id": "yc-main-6-5-1",
               "yaw": 90,
               "colors": {
@@ -26096,7 +28419,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 2.8, 7.2],
+              "pos": [8.03, 2.8, 7.28],
               "id": "yc-main-6-5-2",
               "yaw": 90,
               "colors": {
@@ -26107,7 +28430,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 5.6, 7.2],
+              "pos": [8.03, 5.6, 7.28],
               "id": "yc-main-6-5-3",
               "yaw": 90,
               "colors": {
@@ -26118,7 +28441,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 0, 7.2],
+              "pos": [17.68, 0, 7.28],
               "id": "yc-main-7-5-1",
               "yaw": -90,
               "colors": {
@@ -26129,7 +28452,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 2.8, 7.2],
+              "pos": [17.68, 2.8, 7.28],
               "id": "yc-main-7-5-2",
               "yaw": -90,
               "colors": {
@@ -26140,7 +28463,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 5.6, 7.2],
+              "pos": [17.68, 5.6, 7.28],
               "id": "yc-main-7-5-3",
               "yaw": 90,
               "colors": {
@@ -26151,7 +28474,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [25.6, 0, 7.2],
+              "pos": [25.73, 0, 7.28],
               "id": "yc-main-8-5-1",
               "yaw": 90,
               "colors": {
@@ -26162,7 +28485,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [25.6, 2.8, 7.2],
+              "pos": [25.73, 2.8, 7.28],
               "id": "yc-main-8-5-2",
               "yaw": -90,
               "colors": {
@@ -26173,7 +28496,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [25.6, 5.6, 7.2],
+              "pos": [25.73, 5.6, 7.28],
               "id": "yc-main-8-5-3",
               "yaw": -90,
               "colors": {
@@ -26184,7 +28507,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [35.2, 0, 7.2],
+              "pos": [35.38, 0, 7.28],
               "id": "yc-main-9-5-1",
               "yaw": 90,
               "colors": {
@@ -26204,7 +28527,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-8.8, 0, -5.7],
+              "pos": [-8.88, 0, -5.8],
               "id": "yc-n1-1-1-1",
               "yaw": 90,
               "colors": {
@@ -26215,7 +28538,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-8.8, 2.8, -5.7],
+              "pos": [-8.88, 2.8, -5.8],
               "id": "yc-n1-1-1-2",
               "yaw": 90,
               "colors": {
@@ -26226,7 +28549,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-0.8, 0, -5.7],
+              "pos": [-0.83, 0, -5.8],
               "id": "yc-n1-2-1-1",
               "yaw": 90,
               "colors": {
@@ -26237,7 +28560,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-0.8, 2.8, -5.7],
+              "pos": [-0.83, 2.8, -5.8],
               "id": "yc-n1-2-1-2",
               "yaw": -90,
               "colors": {
@@ -26248,7 +28571,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8.8, 0, -5.7],
+              "pos": [8.83, 0, -5.8],
               "id": "yc-n1-3-1-1",
               "yaw": -90,
               "colors": {
@@ -26259,7 +28582,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8.8, 2.8, -5.7],
+              "pos": [8.83, 2.8, -5.8],
               "id": "yc-n1-3-1-2",
               "yaw": 90,
               "colors": {
@@ -26270,7 +28593,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8.8, 5.6, -5.7],
+              "pos": [8.83, 5.6, -5.8],
               "id": "yc-n1-3-1-3",
               "yaw": 90,
               "colors": {
@@ -26281,7 +28604,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-8.8, 0, -2.7],
+              "pos": [-8.88, 0, -2.75],
               "id": "yc-n1-1-2-1",
               "yaw": -90,
               "colors": {
@@ -26292,7 +28615,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-8.8, 2.8, -2.7],
+              "pos": [-8.88, 2.8, -2.75],
               "id": "yc-n1-1-2-2",
               "yaw": 90,
               "colors": {
@@ -26303,7 +28626,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-0.8, 0, -2.7],
+              "pos": [-0.83, 0, -2.75],
               "id": "yc-n1-2-2-1",
               "yaw": -90,
               "colors": {
@@ -26314,7 +28637,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8.8, 0, -2.7],
+              "pos": [8.83, 0, -2.75],
               "id": "yc-n1-3-2-1",
               "yaw": -90,
               "colors": {
@@ -26325,7 +28648,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8.8, 2.8, -2.7],
+              "pos": [8.83, 2.8, -2.75],
               "id": "yc-n1-3-2-2",
               "yaw": -90,
               "colors": {
@@ -26336,7 +28659,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8.8, 5.6, -2.7],
+              "pos": [8.83, 5.6, -2.75],
               "id": "yc-n1-3-2-3",
               "yaw": -90,
               "colors": {
@@ -26347,7 +28670,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-8.8, 0, 2.7],
+              "pos": [-8.88, 0, 2.7],
               "id": "yc-n1-1-3-1",
               "yaw": -90,
               "colors": {
@@ -26358,7 +28681,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-8.8, 2.8, 2.7],
+              "pos": [-8.88, 2.8, 2.7],
               "id": "yc-n1-1-3-2",
               "yaw": -90,
               "colors": {
@@ -26369,7 +28692,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-8.8, 5.6, 2.7],
+              "pos": [-8.88, 5.6, 2.7],
               "id": "yc-n1-1-3-3",
               "yaw": 90,
               "colors": {
@@ -26380,7 +28703,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-0.8, 0, 2.7],
+              "pos": [-0.83, 0, 2.7],
               "id": "yc-n1-2-3-1",
               "yaw": 90,
               "colors": {
@@ -26391,7 +28714,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8.8, 0, 2.7],
+              "pos": [8.83, 0, 2.7],
               "id": "yc-n1-3-3-1",
               "yaw": -90,
               "colors": {
@@ -26402,7 +28725,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-0.8, 0, 5.7],
+              "pos": [-0.83, 0, 5.75],
               "id": "yc-n1-2-4-1",
               "yaw": 90,
               "colors": {
@@ -26413,7 +28736,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-0.8, 2.8, 5.7],
+              "pos": [-0.83, 2.8, 5.75],
               "id": "yc-n1-2-4-2",
               "yaw": -90,
               "colors": {
@@ -26424,7 +28747,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-0.8, 5.6, 5.7],
+              "pos": [-0.83, 5.6, 5.75],
               "id": "yc-n1-2-4-3",
               "yaw": 90,
               "colors": {
@@ -26435,7 +28758,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8.8, 0, 5.7],
+              "pos": [8.83, 0, 5.75],
               "id": "yc-n1-3-4-1",
               "yaw": 90,
               "colors": {
@@ -26446,7 +28769,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8.8, 2.8, 5.7],
+              "pos": [8.83, 2.8, 5.75],
               "id": "yc-n1-3-4-2",
               "yaw": -90,
               "colors": {
@@ -26466,7 +28789,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, -3],
+              "pos": [-4.05, 0, -3.07],
               "id": "yc-n2-1-1-1",
               "yaw": -90,
               "colors": {
@@ -26477,7 +28800,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 2.8, -3],
+              "pos": [-4.05, 2.8, -3.07],
               "id": "yc-n2-1-1-2",
               "yaw": 90,
               "colors": {
@@ -26488,7 +28811,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 0, -3],
+              "pos": [4, 0, -3.07],
               "id": "yc-n2-2-1-1",
               "yaw": 90,
               "colors": {
@@ -26499,7 +28822,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 2.8, -3],
+              "pos": [4, 2.8, -3.07],
               "id": "yc-n2-2-1-2",
               "yaw": 90,
               "colors": {
@@ -26510,7 +28833,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 5.6, -3],
+              "pos": [4, 5.6, -3.07],
               "id": "yc-n2-2-1-3",
               "yaw": 90,
               "colors": {
@@ -26521,7 +28844,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, 0],
+              "pos": [-4.05, 0, -0.02],
               "id": "yc-n2-1-2-1",
               "yaw": 90,
               "colors": {
@@ -26532,7 +28855,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 2.8, 0],
+              "pos": [-4.05, 2.8, -0.02],
               "id": "yc-n2-1-2-2",
               "yaw": 90,
               "colors": {
@@ -26543,7 +28866,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 0, 0],
+              "pos": [4, 0, -0.02],
               "id": "yc-n2-2-2-1",
               "yaw": -90,
               "colors": {
@@ -26554,7 +28877,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 2.8, 0],
+              "pos": [4, 2.8, -0.02],
               "id": "yc-n2-2-2-2",
               "yaw": -90,
               "colors": {
@@ -26565,7 +28888,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 5.6, 0],
+              "pos": [4, 5.6, -0.02],
               "id": "yc-n2-2-2-3",
               "yaw": -90,
               "colors": {
@@ -26576,7 +28899,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, 3],
+              "pos": [-4.05, 0, 3.03],
               "id": "yc-n2-1-3-1",
               "yaw": -90,
               "colors": {
@@ -26587,7 +28910,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 2.8, 3],
+              "pos": [-4.05, 2.8, 3.03],
               "id": "yc-n2-1-3-2",
               "yaw": -90,
               "colors": {
@@ -26607,7 +28930,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, -1.5],
+              "pos": [-4.05, 0, -1.55],
               "id": "yc-n3-1-1-1",
               "yaw": 90,
               "colors": {
@@ -26618,7 +28941,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 2.8, -1.5],
+              "pos": [-4.05, 2.8, -1.55],
               "id": "yc-n3-1-1-2",
               "yaw": 90,
               "colors": {
@@ -26629,7 +28952,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 0, -1.5],
+              "pos": [4, 0, -1.55],
               "id": "yc-n3-2-1-1",
               "yaw": 90,
               "colors": {
@@ -26640,7 +28963,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 2.8, -1.5],
+              "pos": [4, 2.8, -1.55],
               "id": "yc-n3-2-1-2",
               "yaw": -90,
               "colors": {
@@ -26651,7 +28974,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, 1.5],
+              "pos": [-4.05, 0, 1.5],
               "id": "yc-n3-1-2-1",
               "yaw": -90,
               "colors": {
@@ -26662,7 +28985,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 2.8, 1.5],
+              "pos": [-4.05, 2.8, 1.5],
               "id": "yc-n3-1-2-2",
               "yaw": 90,
               "colors": {
@@ -26673,7 +28996,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 5.6, 1.5],
+              "pos": [-4.05, 5.6, 1.5],
               "id": "yc-n3-1-2-3",
               "yaw": 90,
               "colors": {
@@ -26704,7 +29027,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, -1.5],
+              "pos": [-4.05, 0, -1.55],
               "id": "yc-n4-1-1-1",
               "yaw": -90,
               "colors": {
@@ -26715,7 +29038,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 2.8, -1.5],
+              "pos": [-4.05, 2.8, -1.55],
               "id": "yc-n4-1-1-2",
               "yaw": -90,
               "colors": {
@@ -26726,7 +29049,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 0, -1.5],
+              "pos": [4, 0, -1.55],
               "id": "yc-n4-2-1-1",
               "yaw": -90,
               "colors": {
@@ -26737,7 +29060,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 2.8, -1.5],
+              "pos": [4, 2.8, -1.55],
               "id": "yc-n4-2-1-2",
               "yaw": 90,
               "colors": {
@@ -26748,7 +29071,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, 1.5],
+              "pos": [-4.05, 0, 1.5],
               "id": "yc-n4-1-2-1",
               "yaw": -90,
               "colors": {
@@ -26759,7 +29082,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 2.8, 1.5],
+              "pos": [-4.05, 2.8, 1.5],
               "id": "yc-n4-1-2-2",
               "yaw": 90,
               "colors": {
@@ -26770,7 +29093,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 5.6, 1.5],
+              "pos": [-4.05, 5.6, 1.5],
               "id": "yc-n4-1-2-3",
               "yaw": 90,
               "colors": {
@@ -26812,7 +29135,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, 0],
+              "pos": [-4.05, 0, -0.02],
               "id": "yc-n5-1-1-1",
               "yaw": 90,
               "colors": {
@@ -26823,7 +29146,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 0, 0],
+              "pos": [4, 0, -0.02],
               "id": "yc-n5-2-1-1",
               "yaw": 90,
               "colors": {
@@ -26843,7 +29166,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, -1.5],
+              "pos": [-4.05, 0, -1.55],
               "id": "yc-n6-1-1-1",
               "yaw": -90,
               "colors": {
@@ -26854,7 +29177,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 2.8, -1.5],
+              "pos": [-4.05, 2.8, -1.55],
               "id": "yc-n6-1-1-2",
               "yaw": 90,
               "colors": {
@@ -26865,7 +29188,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 5.6, -1.5],
+              "pos": [-4.05, 5.6, -1.55],
               "id": "yc-n6-1-1-3",
               "yaw": -90,
               "colors": {
@@ -26876,7 +29199,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 0, -1.5],
+              "pos": [4, 0, -1.55],
               "id": "yc-n6-2-1-1",
               "yaw": 90,
               "colors": {
@@ -26887,7 +29210,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, 1.5],
+              "pos": [-4.05, 0, 1.5],
               "id": "yc-n6-1-2-1",
               "yaw": -90,
               "colors": {
@@ -26898,7 +29221,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 2.8, 1.5],
+              "pos": [-4.05, 2.8, 1.5],
               "id": "yc-n6-1-2-2",
               "yaw": 90,
               "colors": {
@@ -26940,7 +29263,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 0, -1.5],
+              "pos": [-4.05, 0, -1.55],
               "id": "yc-s1-1-1-1",
               "yaw": 90,
               "colors": {
@@ -26951,7 +29274,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-4, 2.8, -1.5],
+              "pos": [-4.05, 2.8, -1.55],
               "id": "yc-s1-1-1-2",
               "yaw": -90,
               "colors": {
@@ -26962,7 +29285,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 0, -1.5],
+              "pos": [4, 0, -1.55],
               "id": "yc-s1-2-1-1",
               "yaw": 90,
               "colors": {
@@ -26973,7 +29296,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [4, 2.8, -1.5],
+              "pos": [4, 2.8, -1.55],
               "id": "yc-s1-2-1-2",
               "yaw": 90,
               "colors": {
@@ -27015,7 +29338,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 0, -1.5],
+              "pos": [-17.73, 0, -1.55],
               "id": "yc-w1-1-1-1",
               "yaw": 90,
               "colors": {
@@ -27026,7 +29349,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 2.8, -1.5],
+              "pos": [-17.73, 2.8, -1.55],
               "id": "yc-w1-1-1-2",
               "yaw": 90,
               "colors": {
@@ -27037,7 +29360,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 5.6, -1.5],
+              "pos": [-17.73, 5.6, -1.55],
               "id": "yc-w1-1-1-3",
               "yaw": -90,
               "colors": {
@@ -27048,7 +29371,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 0, -1.5],
+              "pos": [-0.02, 0, -1.55],
               "id": "yc-w1-3-1-1",
               "yaw": 90,
               "colors": {
@@ -27059,7 +29382,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 2.8, -1.5],
+              "pos": [-0.02, 2.8, -1.55],
               "id": "yc-w1-3-1-2",
               "yaw": 90,
               "colors": {
@@ -27070,7 +29393,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 5.6, -1.5],
+              "pos": [-0.02, 5.6, -1.55],
               "id": "yc-w1-3-1-3",
               "yaw": -90,
               "colors": {
@@ -27081,7 +29404,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 0, -1.5],
+              "pos": [8.03, 0, -1.55],
               "id": "yc-w1-4-1-1",
               "yaw": -90,
               "colors": {
@@ -27092,7 +29415,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 2.8, -1.5],
+              "pos": [8.03, 2.8, -1.55],
               "id": "yc-w1-4-1-2",
               "yaw": -90,
               "colors": {
@@ -27103,7 +29426,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 5.6, -1.5],
+              "pos": [8.03, 5.6, -1.55],
               "id": "yc-w1-4-1-3",
               "yaw": -90,
               "colors": {
@@ -27114,7 +29437,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 0, 1.5],
+              "pos": [-17.73, 0, 1.5],
               "id": "yc-w1-1-2-1",
               "yaw": -90,
               "colors": {
@@ -27125,7 +29448,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 2.8, 1.5],
+              "pos": [-17.73, 2.8, 1.5],
               "id": "yc-w1-1-2-2",
               "yaw": -90,
               "colors": {
@@ -27136,7 +29459,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-17.6, 5.6, 1.5],
+              "pos": [-17.73, 5.6, 1.5],
               "id": "yc-w1-1-2-3",
               "yaw": 90,
               "colors": {
@@ -27147,7 +29470,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 0, 1.5],
+              "pos": [-9.68, 0, 1.5],
               "id": "yc-w1-2-2-1",
               "yaw": 90,
               "colors": {
@@ -27158,7 +29481,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-9.6, 2.8, 1.5],
+              "pos": [-9.68, 2.8, 1.5],
               "id": "yc-w1-2-2-2",
               "yaw": 90,
               "colors": {
@@ -27169,7 +29492,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 0, 1.5],
+              "pos": [-0.02, 0, 1.5],
               "id": "yc-w1-3-2-1",
               "yaw": -90,
               "colors": {
@@ -27180,7 +29503,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 2.8, 1.5],
+              "pos": [-0.02, 2.8, 1.5],
               "id": "yc-w1-3-2-2",
               "yaw": -90,
               "colors": {
@@ -27191,7 +29514,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 0, 1.5],
+              "pos": [8.03, 0, 1.5],
               "id": "yc-w1-4-2-1",
               "yaw": 90,
               "colors": {
@@ -27202,7 +29525,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [8, 2.8, 1.5],
+              "pos": [8.03, 2.8, 1.5],
               "id": "yc-w1-4-2-2",
               "yaw": 90,
               "colors": {
@@ -27213,7 +29536,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 0, 1.5],
+              "pos": [17.68, 0, 1.5],
               "id": "yc-w1-5-2-1",
               "yaw": 90,
               "colors": {
@@ -27224,7 +29547,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 2.8, 1.5],
+              "pos": [17.68, 2.8, 1.5],
               "id": "yc-w1-5-2-2",
               "yaw": 90,
               "colors": {
@@ -27235,7 +29558,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [17.6, 5.6, 1.5],
+              "pos": [17.68, 5.6, 1.5],
               "id": "yc-w1-5-2-3",
               "yaw": 90,
               "colors": {
@@ -27255,7 +29578,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-24, 0, 0],
+              "pos": [-24.12, 0, -0.02],
               "id": "yc-w2-1-1-1",
               "yaw": -90,
               "colors": {
@@ -27266,7 +29589,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-24, 2.8, 0],
+              "pos": [-24.12, 2.8, -0.02],
               "id": "yc-w2-1-1-2",
               "yaw": 90,
               "colors": {
@@ -27277,7 +29600,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-24, 5.6, 0],
+              "pos": [-24.12, 5.6, -0.02],
               "id": "yc-w2-1-1-3",
               "yaw": 90,
               "colors": {
@@ -27288,7 +29611,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [-12, 0, 0],
+              "pos": [-12.07, 0, -0.02],
               "id": "yc-w2-2-1-1",
               "yaw": 90,
               "colors": {
@@ -27299,7 +29622,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [0, 0, 0],
+              "pos": [-0.02, 0, -0.02],
               "id": "yc-w2-3-1-1",
               "yaw": 90,
               "colors": {
@@ -27310,7 +29633,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [12, 0, 0],
+              "pos": [12.03, 0, -0.02],
               "id": "yc-w2-4-1-1",
               "yaw": -90,
               "colors": {
@@ -27321,7 +29644,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [12, 2.8, 0],
+              "pos": [12.03, 2.8, -0.02],
               "id": "yc-w2-4-1-2",
               "yaw": -90,
               "colors": {
@@ -27332,7 +29655,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [24, 0, 0],
+              "pos": [24.08, 0, -0.02],
               "id": "yc-w2-5-1-1",
               "yaw": -90,
               "colors": {
@@ -27343,7 +29666,7 @@
             {
               "type": "prefab",
               "prefab": "shipping-container-stacked",
-              "pos": [24, 2.8, 0],
+              "pos": [24.08, 2.8, -0.02],
               "id": "yc-w2-5-1-2",
               "yaw": -90,
               "colors": {
@@ -28932,7 +31255,7 @@
             {
               "type": "prefab",
               "prefab": "kitchen-run",
-              "pos": [18.2, 0, -8.37],
+              "pos": [18.2, 0, -8.35],
               "id": "bw-g4-kitchen",
               "yaw": 0
             },
@@ -31876,8 +34199,8 @@
             },
             {
               "type": "box",
-              "pos": [0, 0, 0],
-              "size": [111.8, 0.04, 59.15],
+              "pos": [0.001, 0, 0],
+              "size": [111.798, 0.04, 59.15],
               "color": "#8a8780",
               "collide": false
             },
@@ -33945,8 +36268,8 @@
             },
             {
               "type": "box",
-              "pos": [0, 0, 27.35],
-              "size": [85.7, 0.04, 1.7],
+              "pos": [0.001, 0, 27.349],
+              "size": [85.698, 0.04, 1.698],
               "color": "#8a8780",
               "collide": false
             },
@@ -33954,7 +36277,7 @@
               "id": "ws-floor-1",
               "type": "box",
               "pos": [0, 4.2, 17],
-              "size": [85.5, 0.2, 4],
+              "size": [85.5, 0.198, 4],
               "color": "#5f6a4f"
             },
             {
@@ -35259,8 +37582,8 @@
             },
             {
               "type": "box",
-              "pos": [0, 0, 0],
-              "size": [32.75, 0.04, 35.9],
+              "pos": [-0.001, 0, 0.001],
+              "size": [32.748, 0.04, 35.898],
               "color": "#8a8780",
               "collide": false
             },
@@ -35918,7 +38241,7 @@
               "id": "harbor-floor-6",
               "type": "box",
               "pos": [375.75, 4.2, 350.5],
-              "size": [78.3, 0.2, 4],
+              "size": [78.3, 0.198, 4],
               "color": "#5f6a4f"
             },
             {
@@ -39205,18 +41528,18 @@
     },
     "groups": {
       "spawns": "f6ee5da3f3a2",
-      "customs-office/customs-building": "f92b1130b427",
+      "customs-office/customs-building": "7b59b7d6cd90",
       "customs-office": "587d2ae993d4",
       "fuel-depot/depot/tanker": "2b21032b3a99",
-      "fuel-depot/depot": "3f9c4abed8c6",
+      "fuel-depot/depot": "ce899f398706",
       "fuel-depot": "82b0cf11fe4c",
-      "north-checkpoint/checkpoint": "15483f4a88b5",
-      "north-checkpoint": "586dbbdc363c",
-      "radar-tower/radar-tower": "a35e150cb9f4",
+      "north-checkpoint/checkpoint": "2b46e0f120c3",
+      "north-checkpoint": "d19aac28dd78",
+      "radar-tower/radar-tower": "6dd114e3a36c",
       "radar-tower": "71f2dfe8a4a1",
-      "coast-guard/coast-guard-station": "a77b508b6564",
+      "coast-guard/coast-guard-station": "0e12f95a9e25",
       "coast-guard": "d14730bc81ab",
-      "old-quay/old-quay/fallen-jib": "a6ddf840ddf9",
+      "old-quay/old-quay/fallen-jib": "10e8f0834af2",
       "old-quay/old-quay/wall-slab-1": "fb943506e92f",
       "old-quay/old-quay/wall-slab-2": "66c0a49d1b28",
       "old-quay/old-quay/wall-slab-3": "013fa22e3ad6",
@@ -39229,96 +41552,97 @@
       "boat-jetty/boat-jetty": "b3965f0c549a",
       "boat-jetty/jetty-cabin": "e6015e80fd49",
       "boat-jetty": "782484430da1",
-      "tower-crane/tower-crane": "0fe14e8a7bf1",
+      "tower-crane/tower-crane": "46ba97df4906",
       "tower-crane": "ff5ac4e21c0c",
       "truck-yard/tally-shed-1": "1bbf21319eb1",
       "truck-yard/tally-shed-2": "bde1da855c87",
       "truck-yard/tally-shed-3": "35501fde3a77",
       "truck-yard/weighbridge-hut": "6f877a37a1f1",
       "truck-yard/weighbridge": "49df22ce6dcd",
-      "truck-yard/lockup-court": "d0fb1c196582",
+      "truck-yard/lockup-court": "582c01358eb9",
       "truck-yard/canteen": "74853314e98d",
       "truck-yard": "788963e78af6",
       "east-quay/chandlery": "981995542cb8",
       "east-quay/net-store": "4bf1266f2655",
       "east-quay/harbor-office": "2a4a9942bfbf",
       "east-quay": "799bb8901b2c",
-      "back-lane/welding-shop": "a4af1738e9dc",
-      "back-lane/tire-shop": "d71ea336fe5e",
+      "back-lane/welding-shop": "69720cbdec7b",
+      "back-lane/tire-shop": "42230efcdf1b",
       "back-lane/scrap-yard": "4b95708ff7b5",
       "back-lane": "6377db847da8",
-      "hamlet/hamlet-house": "a98d0f12e0ad",
-      "hamlet/hamlet-shed": "6cf25cacc30e",
-      "hamlet/hamlet-garage": "9c883cc9bf57",
-      "hamlet/hamlet-store": "ee2c6c822910",
+      "hamlet/hamlet-house": "ebd56f90b1b2",
+      "hamlet/hamlet-shed": "3cfccff7e8a4",
+      "hamlet/hamlet-garage": "17128e4c962d",
+      "hamlet/hamlet-store": "a18dd7433480",
       "hamlet": "0d0651a50ddf",
-      "radar-compound/compound/crew-hut": "ea7eb6c1ec09",
-      "radar-compound/compound/generator-shed": "2e37075cb27a",
-      "radar-compound/compound": "d0a1017b67dc",
-      "radar-compound": "b873da0dcd44",
+      "radar-compound/compound/crew-hut": "ffcfc0aa0424",
+      "radar-compound/compound/generator-shed": "c70c6b805f98",
+      "radar-compound/compound": "6ee067b0c39e",
+      "radar-compound/approach": "89dd126f210c",
+      "radar-compound": "56412642037d",
       "cash-van/cash-van-crash": "2bd9dea19b11",
       "cash-van": "8cdb42c18474",
-      "pilot-station/pilot-station": "a73107bfd0ab",
+      "pilot-station/pilot-station": "876d5b991f0c",
       "pilot-station": "8311bf38700d",
       "boathouse/boathouse/boathouse-inside": "82c1f712e994",
       "boathouse/boathouse": "6e65b7544adf",
-      "boathouse/shore-hut": "26514e3c8783",
+      "boathouse/shore-hut": "a1caf71e54d2",
       "boathouse": "91b33d62aaf3",
-      "radio-hut/radio-hut": "1d42d77e02d5",
+      "radio-hut/radio-hut": "a0a91c2cce85",
       "radio-hut": "539afcb6d9f5",
-      "houses/house-ring": "25505f38380c",
-      "houses/house-north-1": "9493c1e5cbe6",
-      "houses/house-north-2": "0c42f4c3c385",
+      "houses/house-ring": "485275ce9177",
+      "houses/house-north-1": "ab32bdf234c3",
+      "houses/house-north-2": "6d96afbf72d5",
       "houses": "5d1fee35665f",
       "vehicles-and-cargo": "a99080b50f95",
       "spawn-cover": "e0fd3aafb7ea",
       "cargo-ship": "84d2d967033e",
-      "crane-sts-2": "f04b0dfa7647",
-      "crane-sts-3": "39ed1118f507",
-      "crane-sts-north": "add8a5af7e31",
+      "crane-sts-2": "5eda49e64bd4",
+      "crane-sts-3": "87d06219a249",
+      "crane-sts-north": "32b66222ebaa",
       "moored-ship": "9509cb7bcac9",
       "harbor-pier": "debdca9810ff",
       "south-quay": "ae3038b63bbd",
-      "harbor-plot": "9b74e0ff2eb8",
+      "harbor-plot": "316596470d6e",
       "ring-road-verge": "a87438da4b30",
       "west-rocks": "648aaad0bc1f",
-      "rail-yard": "5f19e55558d7",
-      "paving": "dadb97ef1d97",
+      "rail-yard": "34122defc9e8",
+      "paving": "11420f44f5e2",
       "trees": "d95ce22c6e9c",
       "shore": "c989620c6d91",
-      "container-yard/containers-yc-main": "27eb414619a2",
-      "container-yard/containers-yc-n1": "e8549424db85",
-      "container-yard/containers-yc-n2": "34eccf03c9e2",
-      "container-yard/containers-yc-n3": "1606c3a14b80",
-      "container-yard/containers-yc-n4": "e8f2821c6ae9",
-      "container-yard/containers-yc-n5": "54664d7ea40c",
-      "container-yard/containers-yc-n6": "981e3d882fc5",
-      "container-yard/containers-yc-s1": "a4ebb81266de",
-      "container-yard/containers-yc-w1": "6bf95a48a147",
-      "container-yard/containers-yc-w2": "0dbc784b5d04",
+      "container-yard/containers-yc-main": "9d6c31b49752",
+      "container-yard/containers-yc-n1": "c17f6e38246b",
+      "container-yard/containers-yc-n2": "b3d4841776ab",
+      "container-yard/containers-yc-n3": "e9f7e1965b62",
+      "container-yard/containers-yc-n4": "04ef22789b7a",
+      "container-yard/containers-yc-n5": "8814c2bd3ee3",
+      "container-yard/containers-yc-n6": "8879a06f7ec2",
+      "container-yard/containers-yc-s1": "5294d48f2124",
+      "container-yard/containers-yc-w1": "b1b18e450912",
+      "container-yard/containers-yc-w2": "76cc7b4e9b63",
       "container-yard": "860e483134ac",
       "cargo-docks/docks-warehouse": "0a96ae51c0e3",
       "cargo-docks/long-shed": "64cd3148b887",
       "cargo-docks/terminal": "7dd2928b7b00",
       "cargo-docks/crane-hut": "900956815855",
       "cargo-docks": "616e3cd41615",
-      "dorms/barracks-west": "7cc8b1ecf5ee",
+      "dorms/barracks-west": "d56ec7310eca",
       "dorms/barracks-north": "810b0345c11b",
       "dorms/barracks-south": "40376be10ece",
       "dorms/skybridge-and-yard": "37055fa13c4d",
       "dorms": "d4ae31bcee11",
-      "main-warehouse/warehouse-building": "53c641b64a99",
+      "main-warehouse/warehouse-building": "7f568343d93b",
       "main-warehouse/rack-shed": "61b4be82eab1",
       "main-warehouse": "1bbb6af09756",
-      "shipyard-workshop/workshop": "32241f65c55d",
+      "shipyard-workshop/workshop": "3601fec07fd8",
       "shipyard-workshop/steel-shed": "e0fef490adc0",
       "shipyard-workshop/dry-dock": "33c520027197",
       "shipyard-workshop": "5bbafb74a1f6",
-      "maintenance-facility/garage": "fc517bff1a39",
+      "maintenance-facility/garage": "277b434df0be",
       "maintenance-facility/workshop": "9ae575a68970",
       "maintenance-facility/oil-store": "89cffe078ff6",
       "maintenance-facility": "169ceba02aed",
-      "harbor-offices/harbor-building": "0b852531eda7",
+      "harbor-offices/harbor-building": "c0085659bb07",
       "harbor-offices": "2337f406aee9",
       "storage-sheds/shed-1": "8d03555bf469",
       "storage-sheds/shed-2": "9bbb3acf7f81",

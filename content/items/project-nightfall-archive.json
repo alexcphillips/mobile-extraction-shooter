@@ -8,7 +8,349 @@
   "weight": 5,
   "rarity": "mythic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.035, 0],
+        "size": [0.42, 0.07, 0.3],
+        "color": "#b9bec4",
+        "name": "case base",
+        "group": "case",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.072, 0],
+        "size": [0.42, 0.004, 0.3],
+        "color": "#9aa0a7",
+        "name": "rim",
+        "group": "case",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0742, 0],
+        "size": [0.4, 0.001, 0.28],
+        "color": "#2a2c30",
+        "name": "foam",
+        "group": "case",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.07185, 0.21, 0.15407],
+        "size": [0.42, 0.3, 0.03],
+        "color": "#b9bec4",
+        "name": "lid",
+        "group": "case",
+        "pitch": 10,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.06487, 0.208, 0.13912],
+        "size": [0.4, 0.28, 0.002],
+        "color": "#2a2c30",
+        "name": "lid foam",
+        "group": "case",
+        "pitch": 10,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.1829, 0.058, -0.08463],
+        "size": [0.04, 0.024, 0.006],
+        "color": "#9aa0a7",
+        "name": "latch",
+        "group": "case",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.05274, 0.058, -0.19451],
+        "size": [0.04, 0.024, 0.006],
+        "color": "#9aa0a7",
+        "name": "latch",
+        "group": "case",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.06846, 0.035, -0.14682],
+        "size": [0.12, 0.014, 0.014],
+        "color": "#1d1e20",
+        "name": "handle",
+        "group": "case",
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.13895, 0.0807, 0.00962],
+        "radius": 0.055,
+        "height": 0.012,
+        "color": "#3a3530",
+        "name": "film reel",
+        "group": "contents",
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.13895, 0.0872, 0.00962],
+        "radius": 0.015,
+        "height": 0.001,
+        "color": "#9aa0a7",
+        "name": "reel hub",
+        "group": "contents",
+        "sides": 6,
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10904, 0.0869, -0.00432],
+        "points": [
+          [0.012, 0],
+          [0.00371, 0.01141],
+          [-0.00971, 0.00705],
+          [-0.00971, -0.00705],
+          [0.00371, -0.01141]
+        ],
+        "color": "#1d1e20",
+        "name": "reel window",
+        "group": "contents",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.14183, 0.0869, 0.0425],
+        "points": [
+          [0.012, 0],
+          [0.00371, 0.01141],
+          [-0.00971, 0.00705],
+          [-0.00971, -0.00705],
+          [0.00371, -0.01141]
+        ],
+        "color": "#1d1e20",
+        "name": "reel window",
+        "group": "contents",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.16599, 0.0869, -0.0093],
+        "points": [
+          [0.012, 0],
+          [0.00371, 0.01141],
+          [-0.00971, 0.00705],
+          [-0.00971, -0.00705],
+          [0.00371, -0.01141]
+        ],
+        "color": "#1d1e20",
+        "name": "reel window",
+        "group": "contents",
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.08824, 0.0807, 0.11838],
+        "radius": 0.055,
+        "height": 0.012,
+        "color": "#3a3530",
+        "name": "film reel",
+        "group": "contents",
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.08824, 0.0872, 0.11838],
+        "radius": 0.015,
+        "height": 0.001,
+        "color": "#9aa0a7",
+        "name": "reel hub",
+        "group": "contents",
+        "sides": 6,
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05833, 0.0869, 0.10444],
+        "points": [
+          [0.012, 0],
+          [0.00371, 0.01141],
+          [-0.00971, 0.00705],
+          [-0.00971, -0.00705],
+          [0.00371, -0.01141]
+        ],
+        "color": "#1d1e20",
+        "name": "reel window",
+        "group": "contents",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.09111, 0.0869, 0.15126],
+        "points": [
+          [0.012, 0],
+          [0.00371, 0.01141],
+          [-0.00971, 0.00705],
+          [-0.00971, -0.00705],
+          [0.00371, -0.01141]
+        ],
+        "color": "#1d1e20",
+        "name": "reel window",
+        "group": "contents",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.11527, 0.0869, 0.09946],
+        "points": [
+          [0.012, 0],
+          [0.00371, 0.01141],
+          [-0.00971, 0.00705],
+          [-0.00971, -0.00705],
+          [0.00371, -0.01141]
+        ],
+        "color": "#1d1e20",
+        "name": "reel window",
+        "group": "contents",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.08157, 0.0787, -0.03804],
+        "size": [0.18, 0.008, 0.24],
+        "color": "#1a2a4a",
+        "name": "dossier",
+        "group": "contents",
+        "yaw": 29
+      },
+      {
+        "type": "panel",
+        "pos": [0.04763, 0.0829, -0.09926],
+        "size": [0.18, 0.03],
+        "color": "#1d1e20",
+        "name": "band",
+        "group": "contents",
+        "yaw": 29
+      },
+      {
+        "type": "panel",
+        "pos": [0.04763, 0.0831, -0.09926],
+        "size": [0.13, 0.01],
+        "color": "#d8dde3",
+        "name": "project name",
+        "group": "contents",
+        "yaw": 29
+      },
+      {
+        "type": "panel",
+        "pos": [0.09126, 0.0829, -0.02054],
+        "points": [
+          [0.035, 0],
+          [0.02832, 0.02057],
+          [0.01082, 0.03329],
+          [-0.01081, 0.03329],
+          [-0.02831, 0.02057],
+          [-0.035, 0],
+          [-0.02832, -0.02057],
+          [-0.01082, -0.03329],
+          [0.01081, -0.03329],
+          [0.02831, -0.02058]
+        ],
+        "color": "#e6e0c8",
+        "name": "moon",
+        "group": "contents",
+        "yaw": 29
+      },
+      {
+        "type": "panel",
+        "pos": [0.09963, 0.0831, -0.03433],
+        "points": [
+          [0.032, 0],
+          [0.02589, 0.01881],
+          [0.00989, 0.03043],
+          [-0.00989, 0.03043],
+          [-0.02589, 0.01881],
+          [-0.032, 0],
+          [-0.02589, -0.01881],
+          [-0.00989, -0.03043],
+          [0.00988, -0.03044],
+          [0.02589, -0.01881]
+        ],
+        "color": "#1a2a4a",
+        "name": "moon shadow",
+        "group": "contents",
+        "yaw": 29
+      },
+      {
+        "type": "panel",
+        "pos": [0.12664, 0.0833, 0.01728],
+        "size": [0.12, 0.0018],
+        "color": "#c8332e",
+        "name": "stamp frame",
+        "group": "stamp",
+        "yaw": 19
+      },
+      {
+        "type": "panel",
+        "pos": [0.13641, 0.0833, 0.04564],
+        "size": [0.12, 0.0018],
+        "color": "#c8332e",
+        "name": "stamp frame",
+        "group": "stamp",
+        "yaw": 19
+      },
+      {
+        "type": "panel",
+        "pos": [0.07479, 0.0833, 0.05099],
+        "size": [0.0018, 0.03],
+        "color": "#c8332e",
+        "name": "stamp frame",
+        "group": "stamp",
+        "yaw": 19
+      },
+      {
+        "type": "panel",
+        "pos": [0.18825, 0.0833, 0.01192],
+        "size": [0.0018, 0.03],
+        "color": "#c8332e",
+        "name": "stamp frame",
+        "group": "stamp",
+        "yaw": 19
+      },
+      {
+        "type": "panel",
+        "pos": [0.13152, 0.0833, 0.03146],
+        "size": [0.09, 0.0105],
+        "color": "#c8332e",
+        "name": "stamp text",
+        "group": "stamp",
+        "yaw": 19
+      },
+      {
+        "type": "box",
+        "pos": [0.01991, 0.0837, 0.09002],
+        "size": [0.1, 0.002, 0.06],
+        "color": "#d8c8a0",
+        "name": "envelope",
+        "group": "contents",
+        "yaw": 10
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01991, 0.0852, 0.09002],
+        "radius": 0.008,
+        "height": 0.002,
+        "color": "#9c1e26",
+        "name": "envelope seal",
+        "group": "contents",
+        "sides": 6,
+        "yaw": 25
+      }
+    ]
   },
+  "view": "angled",
   "category": "Intel"
 }

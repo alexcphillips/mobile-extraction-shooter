@@ -8,7 +8,120 @@
   "weight": 1,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.045, 0],
+        "radius": 0.04,
+        "height": 0.09,
+        "color": "#1d1e20",
+        "name": "tub",
+        "group": "tub",
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.097, 0],
+        "radius": 0.041,
+        "height": 0.014,
+        "color": "#2a2c30",
+        "name": "lid",
+        "group": "tub",
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.091, 0],
+        "radius": 0.0418,
+        "height": 0.003,
+        "color": "#3a3d41",
+        "name": "lid ridge",
+        "group": "tub",
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.042, 0],
+        "radius": 0.0405,
+        "height": 0.05,
+        "color": "#e8742a",
+        "name": "label",
+        "group": "tub",
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.0169, 0.046, -0.03625],
+        "size": [0.042, 0.024, 0.0012],
+        "color": "#f2f2f2",
+        "name": "label panel",
+        "group": "tub",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.01741, 0.05, -0.03734],
+        "size": [0.032, 0.008, 0.0008],
+        "color": "#1d1e20",
+        "name": "brand",
+        "group": "tub",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.01741, 0.039, -0.03734],
+        "size": [0.024, 0.004, 0.0008],
+        "color": "#7a4a2a",
+        "name": "flavor",
+        "group": "tub",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.01712, 0.024, -0.03671],
+        "size": [0.03, 0.006, 0.0012],
+        "color": "#1d1e20",
+        "name": "protein",
+        "group": "tub",
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00606, 0.009, -0.05799],
+        "radius": 0.013,
+        "height": 0.018,
+        "color": "#f2f2f2",
+        "name": "scoop",
+        "group": "scoop",
+        "sides": 8,
+        "radiusTop": 0.015,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00606, 0.0182, -0.05799],
+        "radius": 0.013,
+        "height": 0.002,
+        "color": "#e6d6b8",
+        "name": "scoop powder",
+        "group": "scoop",
+        "sides": 8,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.02165, 0.004, -0.07188],
+        "size": [0.028, 0.004, 0.006],
+        "color": "#f2f2f2",
+        "name": "scoop handle",
+        "group": "scoop",
+        "yaw": 40
+      }
+    ]
   },
   "shortName": "Protein",
   "category": "Household"

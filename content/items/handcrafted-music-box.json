@@ -8,7 +8,208 @@
   "weight": 0.4,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.004, 0],
+        "size": [0.1, 0.008, 0.067],
+        "color": "#5e3219",
+        "name": "floor",
+        "group": "box",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01909, 0.025, -0.02443],
+        "size": [0.099, 0.05, 0.006],
+        "color": "#7a4524",
+        "name": "front wall",
+        "group": "box",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01909, 0.025, 0.02443],
+        "size": [0.099, 0.05, 0.006],
+        "color": "#7a4524",
+        "name": "back wall",
+        "group": "box",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03704, 0.025, 0.02894],
+        "size": [0.006, 0.049, 0.057],
+        "color": "#5e3219",
+        "name": "side wall",
+        "group": "box",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.03704, 0.025, -0.02894],
+        "size": [0.006, 0.049, 0.057],
+        "color": "#5e3219",
+        "name": "side wall",
+        "group": "box",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.032, 0],
+        "size": [0.089, 0.0005, 0.057],
+        "color": "#9c1f32",
+        "name": "velvet",
+        "group": "box",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.02, 0],
+        "size": [0.087, 0.024, 0.055],
+        "color": "#9c1f32",
+        "name": "velvet fill",
+        "group": "box",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02124, 0.012, -0.02719],
+        "size": [0.088, 0.003, 0.001],
+        "color": "#e2c48a",
+        "name": "inlay band",
+        "group": "box",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02124, 0.03, -0.02719],
+        "size": [0.012, 0.012, 0.001],
+        "color": "#e2c48a",
+        "name": "inlay flower",
+        "group": "box",
+        "roll": 45,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02167, 0.03, -0.02774],
+        "size": [0.005, 0.005, 0.001],
+        "color": "#9c1f32",
+        "name": "inlay flower centre",
+        "group": "box",
+        "roll": 45,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.0275, 0.08181, 0.0352],
+        "size": [0.1, 0.008, 0.068],
+        "color": "#7a4524",
+        "name": "lid",
+        "group": "lid",
+        "pitch": -75,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.02482, 0.08297, 0.03177],
+        "size": [0.084, 0.001, 0.052],
+        "color": "#a9b8c2",
+        "name": "mirror",
+        "group": "lid",
+        "pitch": -75,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.03017, 0.08064, 0.03862],
+        "size": [0.05, 0.001, 0.03],
+        "color": "#e2c48a",
+        "name": "lid inlay",
+        "group": "lid",
+        "pitch": -75,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00246, 0.036, -0.00315],
+        "radius": 0.004,
+        "height": 0.008,
+        "color": "#d4ab4a",
+        "name": "spindle",
+        "group": "dancer",
+        "sides": 5,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00246, 0.046, -0.00315],
+        "radius": 0.011,
+        "height": 0.01,
+        "color": "#f0a6c0",
+        "name": "skirt",
+        "group": "dancer",
+        "sides": 6,
+        "radiusTop": 0.002,
+        "yaw": 38
+      },
+      {
+        "type": "loft",
+        "pos": [-0.00246, 0.05, -0.00315],
+        "rings": [
+          [0, 0.006, 0.005],
+          [0.012, 0.007, 0.005],
+          [0.016, 0.003, 0.003]
+        ],
+        "color": "#f0a6c0",
+        "name": "dancer",
+        "group": "dancer",
+        "sides": 5,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00246, 0.07, -0.00315],
+        "radius": 0.0035,
+        "height": 0.007,
+        "color": "#f3d1b5",
+        "name": "head",
+        "group": "dancer",
+        "sides": 5,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00246, 0.073, -0.00315],
+        "size": [0.002, 0.012, 0.002],
+        "color": "#f3d1b5",
+        "name": "arms",
+        "group": "dancer",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.04625, 0.022, -0.02852],
+        "radius": 0.002,
+        "height": 0.008,
+        "color": "#d4ab4a",
+        "name": "key shaft",
+        "group": "key",
+        "sides": 4,
+        "roll": 90,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.05019, 0.022, -0.0316],
+        "size": [0.003, 0.012, 0.018],
+        "color": "#d4ab4a",
+        "name": "key bow",
+        "group": "key",
+        "yaw": 38
+      }
+    ]
   },
   "shortName": "Music",
   "category": "Craftwork"

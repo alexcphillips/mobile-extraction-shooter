@@ -8,8 +8,211 @@
   "weight": 0.3,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.00926, 0.0015, 0.00884],
+        "size": [0.2, 0.003, 0.3],
+        "color": "#8a6a3a",
+        "name": "file under",
+        "group": "files",
+        "yaw": 1
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0035, 0],
+        "size": [0.2, 0.001, 0.3],
+        "color": "#8a6a3a",
+        "name": "back cover",
+        "group": "folder",
+        "yaw": -5
+      },
+      {
+        "type": "box",
+        "pos": [0.06358, 0.0035, -0.15304],
+        "size": [0.07, 0.001, 0.016],
+        "color": "#8a6a3a",
+        "name": "tab",
+        "group": "folder",
+        "yaw": -5
+      },
+      {
+        "type": "box",
+        "pos": [0.00762, 0.0046, 0.00468],
+        "size": [0.194, 0.0012, 0.29],
+        "color": "#f2efe6",
+        "name": "papers",
+        "group": "folder",
+        "yaw": -5
+      },
+      {
+        "type": "box",
+        "pos": [-0.00398, 0.0059, -0.00035],
+        "size": [0.188, 0.001, 0.298],
+        "color": "#a8844a",
+        "name": "front cover",
+        "group": "folder",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [0.06358, 0.0042, -0.15304],
+        "size": [0.05, 0.008],
+        "color": "#f2c11a",
+        "name": "tab label",
+        "group": "folder",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03375, 0.0066, -0.07322],
+        "points": [
+          [0.03, 0],
+          [0.02121, 0.02121],
+          [0, 0.03],
+          [-0.02121, 0.02121],
+          [-0.03, 0],
+          [-0.02122, -0.02121],
+          [0, -0.03],
+          [0.02121, -0.02122]
+        ],
+        "color": "#f2c11a",
+        "name": "trefoil",
+        "group": "folder",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03253, 0.0068, -0.08717],
+        "points": [
+          [0, -0.011],
+          [0.00953, 0.0055],
+          [-0.00952, 0.0055]
+        ],
+        "color": "#1d1e20",
+        "name": "trefoil blade",
+        "group": "folder",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02228, 0.0068, -0.06519],
+        "points": [
+          [0.00953, 0.0055],
+          [-0.00952, 0.0055],
+          [0, -0.011]
+        ],
+        "color": "#1d1e20",
+        "name": "trefoil blade",
+        "group": "folder",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04643, 0.0068, -0.0673],
+        "points": [
+          [-0.00952, 0.0055],
+          [0, -0.011],
+          [0.00953, 0.0055]
+        ],
+        "color": "#1d1e20",
+        "name": "trefoil blade",
+        "group": "folder",
+        "yaw": -5
+      },
+      {
+        "type": "box",
+        "pos": [0.01469, 0.007, 0.06151],
+        "size": [0.15, 0.0008, 0.13],
+        "color": "#f2efe6",
+        "name": "graph printout",
+        "group": "paper",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05006, 0.0078, 0.05585],
+        "size": [0.0015, 0.1],
+        "color": "#3a3d42",
+        "name": "axis",
+        "group": "graph",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [0.01034, 0.0078, 0.11132],
+        "size": [0.13, 0.0015],
+        "color": "#3a3d42",
+        "name": "axis",
+        "group": "graph",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03546, 0.0078, 0.08975],
+        "size": [0.03115, 0.002],
+        "color": "#c8332e",
+        "name": "curve",
+        "group": "graph",
+        "yaw": 25.96376
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0151, 0.0078, 0.08651],
+        "size": [0.01781, 0.002],
+        "color": "#c8332e",
+        "name": "curve",
+        "group": "graph",
+        "yaw": -23.43495
+      },
+      {
+        "type": "panel",
+        "pos": [0.00343, 0.0078, 0.07559],
+        "size": [0.03806, 0.002],
+        "color": "#c8332e",
+        "name": "curve",
+        "group": "graph",
+        "yaw": 51.30993
+      },
+      {
+        "type": "panel",
+        "pos": [0.02575, 0.0078, 0.04993],
+        "size": [0.03402, 0.002],
+        "color": "#c8332e",
+        "name": "curve",
+        "group": "graph",
+        "yaw": 46.34019
+      },
+      {
+        "type": "panel",
+        "pos": [0.0499, 0.0078, 0.03197],
+        "size": [0.03115, 0.002],
+        "color": "#c8332e",
+        "name": "curve",
+        "group": "graph",
+        "yaw": 25.96376
+      },
+      {
+        "type": "panel",
+        "pos": [0.00953, 0.0078, 0.00585],
+        "size": [0.12, 0.002],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": -5
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00113, 0.0078, 0.01295],
+        "size": [0.1, 0.002],
+        "color": "#3a3d42",
+        "name": "text line",
+        "group": "text",
+        "yaw": -5
+      }
+    ]
   },
+  "view": "top",
   "category": "Intel",
   "shortName": "Nuc files"
 }

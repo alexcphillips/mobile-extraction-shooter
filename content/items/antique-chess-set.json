@@ -8,7 +8,408 @@
   "weight": 1.5,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [-0.06, 0.006, 0],
+        "size": [0.192, 0.012, 0.192],
+        "color": "#4a2814",
+        "name": "frame",
+        "group": "board"
+      },
+      {
+        "type": "box",
+        "pos": [-0.06, 0.0125, 0],
+        "size": [0.176, 0.002, 0.176],
+        "color": "#e3c99a",
+        "name": "light squares",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.137, 0.0136, -0.055],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.137, 0.0136, -0.011],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.137, 0.0136, 0.033],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.137, 0.0136, 0.077],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.115, 0.0136, -0.077],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.115, 0.0136, -0.033],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.115, 0.0136, 0.011],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.115, 0.0136, 0.055],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.093, 0.0136, -0.055],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.093, 0.0136, -0.011],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.093, 0.0136, 0.033],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.093, 0.0136, 0.077],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.071, 0.0136, -0.077],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.071, 0.0136, -0.033],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.071, 0.0136, 0.011],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.071, 0.0136, 0.055],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.049, 0.0136, -0.055],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.049, 0.0136, -0.011],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.049, 0.0136, 0.033],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.049, 0.0136, 0.077],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.027, 0.0136, -0.077],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.027, 0.0136, -0.033],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.027, 0.0136, 0.011],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.027, 0.0136, 0.055],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.005, 0.0136, -0.055],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.005, 0.0136, -0.011],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.005, 0.0136, 0.033],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.005, 0.0136, 0.077],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [0.017, 0.0136, -0.077],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [0.017, 0.0136, -0.033],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [0.017, 0.0136, 0.011],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "panel",
+        "pos": [0.017, 0.0136, 0.055],
+        "size": [0.022, 0.022],
+        "color": "#6b3c1c",
+        "name": "dark square",
+        "group": "board"
+      },
+      {
+        "type": "loft",
+        "pos": [0.066, 0, -0.03],
+        "rings": [
+          [0, 0.0186, 0.0186],
+          [0.00372, 0.01612, 0.01612],
+          [0.0062, 0.00868, 0.00868],
+          [0.031, 0.00744, 0.00744],
+          [0.03472, 0.01364, 0.01364],
+          [0.0372, 0.00868, 0.00868]
+        ],
+        "color": "#efe6cf",
+        "name": "white king",
+        "group": "pieces",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "pos": [0.066, 0.0422, -0.03],
+        "size": [0.003, 0.011, 0.003],
+        "color": "#d8ccae",
+        "name": "king cross",
+        "group": "pieces"
+      },
+      {
+        "type": "box",
+        "pos": [0.066, 0.0435, -0.03],
+        "size": [0.008, 0.0025, 0.0025],
+        "color": "#d8ccae",
+        "name": "king cross bar",
+        "group": "pieces"
+      },
+      {
+        "type": "loft",
+        "pos": [0.074, 0, 0.018],
+        "rings": [
+          [0, 0.0186, 0.0186],
+          [0.00372, 0.01612, 0.01612],
+          [0.0062, 0.00806, 0.00806],
+          [0.02728, 0.00682, 0.00682],
+          [0.031, 0.01364, 0.01364]
+        ],
+        "color": "#2a1d16",
+        "name": "black queen",
+        "group": "pieces",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.074, 0.03495, 0.018],
+        "radius": 0.0047,
+        "height": 0.007,
+        "color": "#3e2c22",
+        "name": "queen crown",
+        "group": "pieces",
+        "sides": 5,
+        "radiusTop": 0
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.074, 0.0316, 0.018],
+        "radius": 0.007,
+        "height": 0.0014,
+        "color": "#c9a043",
+        "name": "queen crown band",
+        "group": "pieces",
+        "sides": 6
+      },
+      {
+        "type": "loft",
+        "pos": [-0.093, 0.0136, 0.033],
+        "rings": [
+          [0, 0.018, 0.018],
+          [0.005, 0.015, 0.015],
+          [0.009, 0.011, 0.011]
+        ],
+        "color": "#efe6cf",
+        "name": "white knight",
+        "group": "pieces",
+        "sides": 6
+      },
+      {
+        "type": "hull",
+        "pos": [-0.093, 0.0226, 0.033],
+        "points": [
+          [-0.004, 0, 0.004],
+          [0.004, 0, 0.004],
+          [-0.004, 0, -0.004],
+          [0.004, 0, -0.004],
+          [-0.003, 0.02, 0.002],
+          [0.003, 0.02, 0.002],
+          [-0.003, 0.016, -0.01],
+          [0.003, 0.016, -0.01],
+          [-0.003, 0.009, -0.011],
+          [0.003, 0.009, -0.011]
+        ],
+        "color": "#d8ccae",
+        "name": "knight head",
+        "group": "pieces"
+      },
+      {
+        "type": "loft",
+        "pos": [-0.049, 0.0136, -0.033],
+        "rings": [
+          [0, 0.016, 0.016],
+          [0.004, 0.011, 0.011],
+          [0.015, 0.006, 0.006],
+          [0.021, 0.009, 0.009]
+        ],
+        "color": "#2a1d16",
+        "name": "pawn",
+        "group": "pieces",
+        "sides": 6
+      },
+      {
+        "type": "loft",
+        "pos": [-0.027, 0.0136, 0.011],
+        "rings": [
+          [0, 0.016, 0.016],
+          [0.004, 0.011, 0.011],
+          [0.015, 0.006, 0.006],
+          [0.021, 0.009, 0.009]
+        ],
+        "color": "#efe6cf",
+        "name": "pawn",
+        "group": "pieces",
+        "sides": 6
+      }
+    ]
   },
   "category": "Craftwork",
   "shortName": "AChess"

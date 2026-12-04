@@ -8,8 +8,146 @@
   "weight": 20,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [-0.15, 0, -0.23],
+          [0.15, 0, -0.23],
+          [-0.15, 0, 0.23],
+          [0.15, 0, 0.23],
+          [-0.12, 0.09, -0.19],
+          [0.12, 0.09, -0.19],
+          [-0.12, 0.09, 0.19],
+          [0.12, 0.09, 0.19],
+          [-0.15, 0.03, -0.225],
+          [0.15, 0.03, -0.225],
+          [-0.15, 0.03, 0.225],
+          [0.15, 0.03, 0.225]
+        ],
+        "color": "#d8c8a0",
+        "name": "sack",
+        "group": "sack"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.012, -0.227],
+        "size": [0.3, 0.024, 0.008],
+        "color": "#c4b288",
+        "name": "sewn end",
+        "group": "sack"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.012, 0.227],
+        "size": [0.3, 0.024, 0.008],
+        "color": "#c4b288",
+        "name": "sewn end",
+        "group": "sack"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0905, -0.12],
+        "size": [0.23, 0.08],
+        "color": "#f2c11a",
+        "name": "brand band",
+        "group": "print"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0908, -0.12],
+        "size": [0.16, 0.03],
+        "color": "#c8332e",
+        "name": "brand",
+        "group": "print"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0905, -0.03],
+        "size": [0.18, 0.025],
+        "color": "#2a2c30",
+        "name": "product",
+        "group": "print"
+      },
+      {
+        "type": "panel",
+        "pos": [0.05, 0.0905, 0.06],
+        "size": [0.07, 0.05],
+        "color": "#c8332e",
+        "name": "weight box",
+        "group": "print"
+      },
+      {
+        "type": "panel",
+        "pos": [0.05, 0.0908, 0.06],
+        "size": [0.05, 0.02],
+        "color": "#f2f2ee",
+        "name": "weight",
+        "group": "print"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.045, 0.0905, 0.05],
+        "size": [0.08, 0.006],
+        "color": "#2a2c30",
+        "name": "instructions",
+        "group": "print"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.045, 0.0905, 0.07],
+        "size": [0.06, 0.006],
+        "color": "#2a2c30",
+        "name": "instructions",
+        "group": "print"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0905, 0.11],
+        "size": [0.14, 0.006],
+        "color": "#2a2c30",
+        "name": "instructions",
+        "group": "print"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0905, 0.13],
+        "size": [0.12, 0.006],
+        "color": "#2a2c30",
+        "name": "instructions",
+        "group": "print"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0907, 0],
+        "points": [
+          [0.08, 0.17],
+          [0.115, 0.15],
+          [0.12, 0.19],
+          [0.09, 0.2]
+        ],
+        "color": "#8a8a84",
+        "name": "tear",
+        "group": "tear"
+      },
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [0.12, 0, 0.17],
+          [0.2, 0, 0.2],
+          [0.17, 0, 0.26],
+          [0.11, 0, 0.24],
+          [0.15, 0.012, 0.21]
+        ],
+        "color": "#a8a8a0",
+        "name": "spill",
+        "group": "tear"
+      }
+    ]
   },
+  "view": "top",
   "shortName": "Concrete",
   "category": "Industrial"
 }

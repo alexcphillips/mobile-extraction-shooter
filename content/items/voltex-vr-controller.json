@@ -8,8 +8,226 @@
   "weight": 0.5,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0.00369, 0.004, 0.00473],
+        "radius": 0.019,
+        "height": 0.008,
+        "color": "#c9cdd2",
+        "name": "grip foot",
+        "group": "body",
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "loft",
+        "pos": [0.00369, 0.006, 0.00473],
+        "rings": [
+          [0, 0.03, 0.034],
+          [0.03, 0.032, 0.036, 0, 0.006],
+          [0.06, 0.034, 0.04, 0, 0.016],
+          [0.085, 0.04, 0.046, 0, 0.026]
+        ],
+        "color": "#e8eaec",
+        "name": "grip",
+        "group": "body",
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00739, 0.072, -0.00946],
+        "size": [0.014, 0.02, 0.008],
+        "color": "#1d1e20",
+        "name": "trigger",
+        "group": "controls",
+        "pitch": 25,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0197, 0.094, 0.02522],
+        "radius": 0.028,
+        "height": 0.014,
+        "color": "#c9cdd2",
+        "name": "head",
+        "group": "body",
+        "sides": 8,
+        "pitch": -25,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01785, 0.1005, 0.02285],
+        "radius": 0.024,
+        "height": 0.002,
+        "color": "#e8eaec",
+        "name": "face",
+        "group": "body",
+        "sides": 8,
+        "pitch": -25,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00926, 0.103, 0.02322],
+        "radius": 0.0075,
+        "height": 0.004,
+        "color": "#1d1e20",
+        "name": "thumbstick base",
+        "group": "controls",
+        "sides": 8,
+        "pitch": -25,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00803, 0.107, 0.02165],
+        "radius": 0.0055,
+        "height": 0.004,
+        "color": "#5a5f66",
+        "name": "thumbstick",
+        "group": "controls",
+        "sides": 8,
+        "pitch": -25,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02591, 0.1025, 0.01529],
+        "radius": 0.0035,
+        "height": 0.003,
+        "color": "#1fc8b4",
+        "name": "button",
+        "group": "controls",
+        "sides": 6,
+        "pitch": -25,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03093, 0.1025, 0.0266],
+        "radius": 0.0035,
+        "height": 0.003,
+        "color": "#1d1e20",
+        "name": "button",
+        "group": "controls",
+        "sides": 6,
+        "pitch": -25,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.0528, 0.098, -0.00064],
+        "size": [0.0275, 0.007, 0.006],
+        "color": "#e8eaec",
+        "name": "halo",
+        "group": "halo",
+        "yaw": 128
+      },
+      {
+        "type": "box",
+        "pos": [0.06092, 0.098, 0.02278],
+        "size": [0.0275, 0.008, 0.006],
+        "color": "#1fc8b4",
+        "name": "halo",
+        "group": "halo",
+        "yaw": 92
+      },
+      {
+        "type": "box",
+        "pos": [0.05329, 0.098, 0.04713],
+        "size": [0.0275, 0.009, 0.006],
+        "color": "#e8eaec",
+        "name": "halo",
+        "group": "halo",
+        "yaw": 56
+      },
+      {
+        "type": "box",
+        "pos": [0.03284, 0.098, 0.06311],
+        "size": [0.0275, 0.009, 0.006],
+        "color": "#e8eaec",
+        "name": "halo",
+        "group": "halo",
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [0.00736, 0.098, 0.06462],
+        "size": [0.0275, 0.009, 0.006],
+        "color": "#e8eaec",
+        "name": "halo",
+        "group": "halo",
+        "yaw": -16
+      },
+      {
+        "type": "box",
+        "pos": [-0.0134, 0.098, 0.05107],
+        "size": [0.0275, 0.008, 0.006],
+        "color": "#e8eaec",
+        "name": "halo",
+        "group": "halo",
+        "yaw": -52
+      },
+      {
+        "type": "box",
+        "pos": [-0.02151, 0.098, 0.02765],
+        "size": [0.0275, 0.009, 0.006],
+        "color": "#1fc8b4",
+        "name": "halo",
+        "group": "halo",
+        "yaw": -88
+      },
+      {
+        "type": "box",
+        "pos": [-0.01389, 0.098, 0.0033],
+        "size": [0.0275, 0.008, 0.006],
+        "color": "#e8eaec",
+        "name": "halo",
+        "group": "halo",
+        "yaw": -124
+      },
+      {
+        "type": "box",
+        "pos": [0.00657, 0.098, -0.01268],
+        "size": [0.0275, 0.009, 0.006],
+        "color": "#e8eaec",
+        "name": "halo",
+        "group": "halo",
+        "yaw": -160
+      },
+      {
+        "type": "box",
+        "pos": [0.03204, 0.098, -0.01418],
+        "size": [0.0275, 0.009, 0.006],
+        "color": "#e8eaec",
+        "name": "halo",
+        "group": "halo",
+        "yaw": -196
+      },
+      {
+        "type": "box",
+        "pos": [0.04287, 0.094, 0.00712],
+        "size": [0.018, 0.004, 0.006],
+        "color": "#c9cdd2",
+        "name": "halo strut",
+        "group": "halo",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00347, 0.094, 0.04332],
+        "size": [0.018, 0.004, 0.006],
+        "color": "#c9cdd2",
+        "name": "halo strut",
+        "group": "halo",
+        "yaw": -142
+      }
+    ]
   },
+  "view": "side",
   "shortName": "VR ctrl",
   "category": "Electronics"
 }

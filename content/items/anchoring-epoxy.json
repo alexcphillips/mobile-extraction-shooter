@@ -8,8 +8,167 @@
   "weight": 0.4,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [-0.00774, 0.019, 0.01955],
+        "radius": 0.019,
+        "height": 0.15,
+        "color": "#8a9097",
+        "name": "cartridge",
+        "group": "cartridge",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.04175, 0.019, 0.07854],
+        "radius": 0.016,
+        "height": 0.006,
+        "color": "#1d1e20",
+        "name": "plunger",
+        "group": "cartridge",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0206, 0.019, -0.00423],
+        "radius": 0.019,
+        "height": 0.15,
+        "color": "#e8e8e4",
+        "name": "cartridge",
+        "group": "cartridge",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.07009, 0.019, 0.05475],
+        "radius": 0.016,
+        "height": 0.006,
+        "color": "#1d1e20",
+        "name": "plunger",
+        "group": "cartridge",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.01286, 0.037, 0.01532],
+        "size": [0.05, 0.0012, 0.08],
+        "color": "#c8332e",
+        "name": "label",
+        "group": "cartridge",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.00514, 0.0382, 0.00613],
+        "size": [0.036, 0.0008, 0.012],
+        "color": "#e8e8e4",
+        "name": "label text",
+        "group": "cartridge",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.02185, 0.0382, 0.02605],
+        "size": [0.04, 0.0008, 0.004],
+        "color": "#f2c94a",
+        "name": "label strip",
+        "group": "cartridge",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.045, 0.019, -0.05362],
+        "size": [0.05, 0.026, 0.012],
+        "color": "#1d1e20",
+        "name": "manifold",
+        "group": "nozzle",
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05271, 0.019, -0.06282],
+        "radius": 0.009,
+        "height": 0.014,
+        "color": "#f0f0ea",
+        "name": "nozzle base",
+        "group": "nozzle",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.08035, 0.019, -0.09576],
+        "radius": 0.0075,
+        "height": 0.075,
+        "color": "#f0f0ea",
+        "name": "mixing nozzle",
+        "group": "nozzle",
+        "pitch": 90,
+        "sides": 6,
+        "radiusTop": 0.003,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.06428, 0.019, -0.0766],
+        "radius": 0.0076,
+        "height": 0.003,
+        "color": "#c9c9c0",
+        "name": "mixer element",
+        "group": "nozzle",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07328, 0.019, -0.08733],
+        "radius": 0.0066,
+        "height": 0.003,
+        "color": "#c9c9c0",
+        "name": "mixer element",
+        "group": "nozzle",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.08228, 0.019, -0.09805],
+        "radius": 0.0056,
+        "height": 0.003,
+        "color": "#c9c9c0",
+        "name": "mixer element",
+        "group": "nozzle",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.09128, 0.019, -0.10878],
+        "radius": 0.0046,
+        "height": 0.003,
+        "color": "#c9c9c0",
+        "name": "mixer element",
+        "group": "nozzle",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 40
+      }
+    ]
   },
+  "view": "top",
   "shortName": "Epoxy",
   "category": "Industrial"
 }

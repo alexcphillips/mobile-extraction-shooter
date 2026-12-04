@@ -8,7 +8,227 @@
   "weight": 0.3,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.0008, 0],
+        "size": [0.11, 0.0016, 0.08],
+        "color": "#2f6c46",
+        "name": "board",
+        "group": "board",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.00967, 0.00165, 0.02658],
+        "size": [0.05, 0.0002, 0.0025],
+        "color": "#4f9a66",
+        "name": "trace",
+        "group": "board",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.01559, 0.00165, -0.01389],
+        "size": [0.04, 0.0002, 0.0025],
+        "color": "#4f9a66",
+        "name": "trace",
+        "group": "board",
+        "yaw": 115
+      },
+      {
+        "type": "box",
+        "pos": [0.02174, 0.00165, 0.02296],
+        "size": [0.03, 0.0002, 0.0025],
+        "color": "#4f9a66",
+        "name": "trace",
+        "group": "board",
+        "yaw": 55
+      },
+      {
+        "type": "box",
+        "pos": [-0.0232, 0.0135, -0.00242],
+        "size": [0.034, 0.024, 0.022],
+        "color": "#1d1e20",
+        "name": "ferrite core",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.0232, 0.0135, -0.00242],
+        "size": [0.024, 0.022, 0.0245],
+        "color": "#e8c43a",
+        "name": "winding tape",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.0232, 0.0255, -0.00242],
+        "size": [0.033, 0.002, 0.022],
+        "color": "#2c2d30",
+        "name": "core top",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02043, 0.017, -0.02718],
+        "radius": 0.011,
+        "height": 0.032,
+        "color": "#2f4f8a",
+        "name": "capacitor",
+        "group": "parts",
+        "sides": 8,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02043, 0.0332, -0.02718],
+        "radius": 0.0095,
+        "height": 0.0006,
+        "color": "#c2c7cc",
+        "name": "capacitor top",
+        "group": "parts",
+        "sides": 8,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.01109, 0.017, -0.02283],
+        "size": [0.0012, 0.03, 0.005],
+        "color": "#d8dde3",
+        "name": "capacitor stripe",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.03649, 0.012, 0.00726],
+        "size": [0.036, 0.022, 0.004],
+        "color": "#c2c7cc",
+        "name": "heatsink",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.02643, 0.01, 0.00699],
+        "size": [0.01, 0.014, 0.004],
+        "color": "#1d1e20",
+        "name": "mosfet",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.0241, 0.0022, 0.002],
+        "size": [0.008, 0.0012, 0.008],
+        "color": "#c2c7cc",
+        "name": "mosfet legs",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.04274, 0.01, -0.00062],
+        "size": [0.01, 0.014, 0.004],
+        "color": "#1d1e20",
+        "name": "mosfet",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.04042, 0.0022, -0.00561],
+        "size": [0.008, 0.0012, 0.008],
+        "color": "#c2c7cc",
+        "name": "mosfet legs",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.02442, 0.006, 0.04228],
+        "size": [0.022, 0.009, 0.012],
+        "color": "#3a7ad0",
+        "name": "terminal",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0256, 0.0065, 0.06104],
+        "radius": 0.0022,
+        "height": 0.02241,
+        "color": "#c8332e",
+        "name": "hv lead",
+        "group": "parts",
+        "sides": 4,
+        "pitch": 102.89476,
+        "yaw": 9.0546
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01473, 0.0065, 0.05597],
+        "radius": 0.0022,
+        "height": 0.02241,
+        "color": "#1d1e20",
+        "name": "hv lead",
+        "group": "parts",
+        "sides": 4,
+        "pitch": 102.89476,
+        "yaw": 9.0546
+      },
+      {
+        "type": "box",
+        "pos": [0.01183, 0.0018, 0.02538],
+        "size": [0.022, 0.0004, 0.018],
+        "color": "#e8c43a",
+        "name": "warning label",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.01183, 0.0022, 0.02538],
+        "points": [
+          [0.002, -0.007],
+          [-0.004, 0.001],
+          [0, 0.001]
+        ],
+        "color": "#1d1e20",
+        "name": "bolt",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.01183, 0.0022, 0.02538],
+        "points": [
+          [-0.0005, 0],
+          [0.004, -0.001],
+          [-0.002, 0.007]
+        ],
+        "color": "#1d1e20",
+        "name": "bolt",
+        "group": "parts",
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04924, 0.004, 0.00089],
+        "radius": 0.0025,
+        "height": 0.016,
+        "color": "#e6e6e6",
+        "name": "fuse",
+        "group": "parts",
+        "sides": 5,
+        "pitch": 90,
+        "yaw": 25
+      }
+    ]
   },
   "shortName": "Inverter",
   "category": "Electronics"

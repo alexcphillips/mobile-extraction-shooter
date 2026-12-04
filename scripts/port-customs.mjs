@@ -92,15 +92,26 @@ export function customsOffice({ C }) {
     { axis: 'x', c: WZ0, at: 200, w: 1.4, y: 0, h: 2.2, door: door('Evidence hall north') },
     { axis: 'z', c: 232, at: 73, w: 1.2, y: 0, h: 2.1, door: door('Seizure vault') },
   ];
-  n.push(
-    ...roomWalls({
-      floor: '#9a958a',
-      rooms: ground,
-      openings: groundOpenings,
-      inside: C['ship-inside'],
-      outside: C.customs,
-    }),
-  );
+  const groundWalls = roomWalls({
+    floor: '#9a958a',
+    rooms: ground,
+    openings: groundOpenings,
+    inside: C['ship-inside'],
+    outside: C.customs,
+  });
+  // The inside wall along Z0 started 0.2 m inside the west front's end, the two in one plane
+  // in two colors, and tore (coplanar-faces.mjs): it starts where the front ends, its door kept.
+  for (const w of groundWalls) {
+    if (w.type !== 'wall' || w.pos[2] !== Z0 || w.color !== C['ship-inside']) continue;
+    const x0 = w.pos[0] - w.size[0] / 2;
+    if (x0 > BAY - 0.15 && x0 < BAY + 0.05) {
+      const cut = BAY + 0.1 - x0;
+      w.pos = [Math.round((w.pos[0] + cut / 2) * 1000) / 1000, w.pos[1], w.pos[2]];
+      w.size = [Math.round((w.size[0] - cut) * 1000) / 1000, w.size[1], w.size[2]];
+      for (const o of w.openings ?? []) o.along = Math.round((o.along - cut / 2) * 1000) / 1000;
+    }
+  }
+  n.push(...groundWalls);
 
   // ---------------------------------------------------------------- the upper floor
   const holes = STAIRS.map((s) => [s.lane[0], 89.5, s.lane[1], 96.5]);

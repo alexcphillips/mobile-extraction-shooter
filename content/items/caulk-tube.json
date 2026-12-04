@@ -8,8 +8,102 @@
   "weight": 0.3,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.024, 0.02],
+        "radius": 0.024,
+        "height": 0.2,
+        "color": "#f2f2ee",
+        "name": "cartridge",
+        "group": "tube",
+        "pitch": 90,
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.024, 0.03],
+        "radius": 0.0246,
+        "height": 0.13,
+        "color": "#2f6cc4",
+        "name": "label",
+        "group": "tube",
+        "pitch": 90,
+        "sides": 10
+      },
+      {
+        "type": "box",
+        "pos": [-0.0248, 0.024, 0.03],
+        "size": [0.001, 0.026, 0.08],
+        "color": "#f2f2ee",
+        "name": "label panel",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0254, 0.028, 0.03],
+        "size": [0.0008, 0.008, 0.05],
+        "color": "#1d1e20",
+        "name": "brand",
+        "group": "tube"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0254, 0.017, 0.03],
+        "size": [0.0008, 0.004, 0.04],
+        "color": "#c8332e",
+        "name": "product",
+        "group": "tube"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.024, 0.1205],
+        "radius": 0.022,
+        "height": 0.002,
+        "color": "#c9c9c0",
+        "name": "plunger end",
+        "group": "tube",
+        "pitch": 90,
+        "sides": 10
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.024, -0.084],
+        "radius": 0.024,
+        "height": 0.008,
+        "color": "#f2f2ee",
+        "name": "shoulder",
+        "group": "nozzle",
+        "pitch": 90,
+        "sides": 10,
+        "radiusTop": 0.012
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.024, -0.125],
+        "radius": 0.003,
+        "height": 0.07,
+        "color": "#e8e8e2",
+        "name": "nozzle",
+        "group": "nozzle",
+        "pitch": 90,
+        "sides": 6,
+        "radiusTop": 0.009
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.024, -0.1615],
+        "radius": 0.0028,
+        "height": 0.003,
+        "color": "#f6f6f2",
+        "name": "bead",
+        "group": "nozzle",
+        "pitch": 90,
+        "sides": 5
+      }
+    ]
   },
+  "view": "side",
   "shortName": "Caulk",
   "category": "Industrial"
 }

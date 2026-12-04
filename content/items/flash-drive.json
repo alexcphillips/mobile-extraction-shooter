@@ -8,7 +8,105 @@
   "weight": 0.5,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0, 0.004, 0],
+        "size": [0.018, 0.008, 0.042],
+        "corners": [0.006, 0.006, 0.003, 0.003],
+        "color": "#1e2124",
+        "name": "body",
+        "group": "body",
+        "segments": 2,
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.01671, 0.0035, -0.01992],
+        "size": [0.012, 0.0045, 0.014],
+        "color": "#c6cbd1",
+        "name": "plug",
+        "group": "plug",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.01927, 0.0061, -0.01908],
+        "size": [0.0025, 0.0005, 0.0025],
+        "color": "#2a2c2e",
+        "name": "plug hole",
+        "group": "plug",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [-0.01544, 0.0061, -0.02229],
+        "size": [0.0025, 0.0005, 0.0025],
+        "color": "#2a2c2e",
+        "name": "plug hole",
+        "group": "plug",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.0292, 0.0049, 0.03293],
+        "size": [0.02, 0.0098, 0.044],
+        "color": "#9aa1a8",
+        "name": "cover",
+        "group": "cover",
+        "yaw": 52
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01671, 0.0101, 0.01992],
+        "radius": 0.0035,
+        "height": 0.0012,
+        "color": "#c6cbd1",
+        "name": "pivot",
+        "group": "cover",
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.04201, 0.0101, 0.04307],
+        "radius": 0.004,
+        "height": 0.0011,
+        "color": "#5a5f66",
+        "name": "keyring",
+        "group": "cover",
+        "sides": 6,
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0081, 0],
+        "size": [0.006, 0.0005, 0.014],
+        "color": "#2f7be0",
+        "name": "logo",
+        "group": "body",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.01157, 0.0081, 0.01379],
+        "size": [0.003, 0.0005, 0.003],
+        "color": "#3fd06a",
+        "name": "led",
+        "group": "body",
+        "yaw": 40
+      },
+      {
+        "type": "box",
+        "pos": [0.02981, 0.0101, 0.03242],
+        "size": [0.008, 0.0005, 0.004],
+        "color": "#ffffff",
+        "name": "capacity",
+        "group": "cover",
+        "yaw": 52
+      }
+    ]
   },
+  "view": "top",
   "category": "Electronics"
 }

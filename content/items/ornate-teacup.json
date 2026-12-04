@@ -29,7 +29,7 @@
         "color": "#f4f1ea",
         "name": "saucer",
         "group": "saucer",
-        "sides": 12,
+        "sides": 10,
         "radiusTop": 0.066,
         "yaw": -20
       },
@@ -41,7 +41,7 @@
         "color": "#d9ae45",
         "name": "saucer rim",
         "group": "saucer",
-        "sides": 12,
+        "sides": 10,
         "yaw": -20
       },
       {
@@ -99,17 +99,6 @@
       },
       {
         "type": "box",
-        "pos": [-0.02475, 0.0325, -0.02949],
-        "size": [0.007, 0.007, 0.002],
-        "color": "#d46a86",
-        "name": "rose",
-        "group": "cup",
-        "yaw": 40,
-        "roll": 45,
-        "pitch": -12
-      },
-      {
-        "type": "box",
         "pos": [0, 0.0325, -0.0385],
         "size": [0.007, 0.007, 0.002],
         "color": "#d46a86",
@@ -132,7 +121,7 @@
       {
         "type": "box",
         "pos": [0.04621, 0.02419, 0.01682],
-        "size": [0.0045, 0.0105, 0.006],
+        "size": [0.0045, 0.0105, 0.004],
         "color": "#f4f1ea",
         "name": "handle",
         "group": "cup",
@@ -142,7 +131,7 @@
       {
         "type": "box",
         "pos": [0.05316, 0.02847, 0.01935],
-        "size": [0.0045, 0.0105, 0.006],
+        "size": [0.0045, 0.0105, 0.005],
         "color": "#e2ddd2",
         "name": "handle",
         "group": "cup",
@@ -161,7 +150,7 @@
       {
         "type": "box",
         "pos": [0.05316, 0.04453, 0.01935],
-        "size": [0.0045, 0.0105, 0.006],
+        "size": [0.0045, 0.0105, 0.005],
         "color": "#e2ddd2",
         "name": "handle",
         "group": "cup",
@@ -176,15 +165,6 @@
         "name": "handle",
         "group": "cup",
         "roll": 80,
-        "yaw": -20
-      },
-      {
-        "type": "box",
-        "pos": [0.05817, 0.0365, 0.02117],
-        "size": [0.001, 0.006, 0.0035],
-        "color": "#d9ae45",
-        "name": "handle gilt",
-        "group": "cup",
         "yaw": -20
       }
     ]

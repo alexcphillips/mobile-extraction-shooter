@@ -8,7 +8,335 @@
   "weight": 1,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.01, 0.006, 0.01732],
+        "size": [0.17, 0.012, 0.3],
+        "color": "#1f1f1f",
+        "name": "display base",
+        "group": "base",
+        "yaw": 30
+      },
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [-0.008, 0.035, -0.11],
+          [0.008, 0.035, -0.11],
+          [-0.006, 0.055, -0.12],
+          [0.006, 0.055, -0.12],
+          [-0.018, 0.035, -0.04],
+          [0.018, 0.035, -0.04],
+          [-0.018, 0.07, -0.04],
+          [0.018, 0.07, -0.04],
+          [-0.02, 0.035, 0.03],
+          [0.02, 0.035, 0.03],
+          [-0.016, 0.075, 0.03],
+          [0.016, 0.075, 0.03],
+          [0, 0.047, 0.06],
+          [0, 0.065, 0.06]
+        ],
+        "color": "#4d5236",
+        "name": "fuselage",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [-0.009, 0.055, -0.112],
+          [0.009, 0.055, -0.112],
+          [-0.013, 0.057, -0.07],
+          [0.013, 0.057, -0.07],
+          [-0.008, 0.071, -0.08],
+          [0.008, 0.071, -0.08]
+        ],
+        "color": "#2f4552",
+        "name": "front canopy",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [-0.014, 0.065, -0.075],
+          [0.014, 0.065, -0.075],
+          [-0.016, 0.069, -0.04],
+          [0.016, 0.069, -0.04],
+          [-0.009, 0.085, -0.05],
+          [0.009, 0.085, -0.05]
+        ],
+        "color": "#2f4552",
+        "name": "rear canopy",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0625, 0.061, 0.10825],
+        "radius": 0.011,
+        "height": 0.15021,
+        "color": "#4d5236",
+        "name": "tail boom",
+        "group": "tail",
+        "sides": 5,
+        "radiusTop": 0.006,
+        "pitch": 86.94712,
+        "yaw": 30
+      },
+      {
+        "type": "hull",
+        "pos": [0, 0, 0],
+        "points": [
+          [-0.002, 0.06, 0.18],
+          [0.002, 0.06, 0.18],
+          [-0.002, 0.11, 0.205],
+          [0.002, 0.11, 0.205],
+          [-0.002, 0.107, 0.222],
+          [0.002, 0.107, 0.222],
+          [-0.002, 0.065, 0.21],
+          [0.002, 0.065, 0.21]
+        ],
+        "color": "#3d4129",
+        "name": "fin",
+        "group": "tail",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.106, 0.063, 0.1836],
+        "size": [0.07, 0.003, 0.018],
+        "color": "#3d4129",
+        "name": "stabilizer",
+        "group": "tail",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.10946, 0.103, 0.1816],
+        "size": [0.002, 0.045, 0.005],
+        "color": "#1a1a1a",
+        "name": "tail rotor",
+        "group": "tail",
+        "pitch": 45,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.10946, 0.103, 0.1816],
+        "size": [0.002, 0.045, 0.005],
+        "color": "#1a1a1a",
+        "name": "tail rotor",
+        "group": "tail",
+        "pitch": -45,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01905, 0.075, 0.011],
+        "radius": 0.01,
+        "height": 0.06,
+        "color": "#3d4129",
+        "name": "engine",
+        "group": "body",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.04464, 0.057, 0.00268],
+        "size": [0.044, 0.004, 0.024],
+        "color": "#3d4129",
+        "name": "stub wing",
+        "group": "weapons",
+        "roll": -6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05503, 0.044, 0.00868],
+        "radius": 0.0075,
+        "height": 0.04,
+        "color": "#5c5f55",
+        "name": "rocket pod",
+        "group": "weapons",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.03958, 0.047, -0.00255],
+        "size": [0.012, 0.012, 0.036],
+        "color": "#7a7e70",
+        "name": "missiles",
+        "group": "weapons",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.04655, 0.027, -0.03663],
+        "size": [0.003, 0.02, 0.004],
+        "color": "#1a1a1a",
+        "name": "strut",
+        "group": "gear",
+        "roll": -20,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05088, 0.02, -0.03413],
+        "radius": 0.008,
+        "height": 0.005,
+        "color": "#1a1a1a",
+        "name": "wheel",
+        "group": "gear",
+        "sides": 5,
+        "roll": 90,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01905, 0.075, -0.011],
+        "radius": 0.01,
+        "height": 0.06,
+        "color": "#3d4129",
+        "name": "engine",
+        "group": "body",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02464, 0.057, -0.03732],
+        "size": [0.044, 0.004, 0.024],
+        "color": "#3d4129",
+        "name": "stub wing",
+        "group": "weapons",
+        "roll": 6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03503, 0.044, -0.04332],
+        "radius": 0.0075,
+        "height": 0.04,
+        "color": "#5c5f55",
+        "name": "rocket pod",
+        "group": "weapons",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01758, 0.047, -0.03555],
+        "size": [0.012, 0.012, 0.036],
+        "color": "#7a7e70",
+        "name": "missiles",
+        "group": "weapons",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.00845, 0.027, -0.05863],
+        "size": [0.003, 0.02, 0.004],
+        "color": "#1a1a1a",
+        "name": "strut",
+        "group": "gear",
+        "roll": 20,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00412, 0.02, -0.06113],
+        "radius": 0.008,
+        "height": 0.005,
+        "color": "#1a1a1a",
+        "name": "wheel",
+        "group": "gear",
+        "sides": 5,
+        "roll": 90,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.095, 0.025, 0.16454],
+        "size": [0.003, 0.028, 0.003],
+        "color": "#1a1a1a",
+        "name": "tail strut",
+        "group": "gear",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.055, 0.033, -0.09526],
+        "radius": 0.007,
+        "height": 0.01,
+        "color": "#1a1a1a",
+        "name": "sensor turret",
+        "group": "weapons",
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04875, 0.03, -0.08444],
+        "radius": 0.0018,
+        "height": 0.02508,
+        "color": "#1a1a1a",
+        "name": "chin gun",
+        "group": "weapons",
+        "sides": 4,
+        "pitch": 94.57392,
+        "yaw": 210
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01, 0.095, -0.01732],
+        "radius": 0.005,
+        "height": 0.02,
+        "color": "#5c5f55",
+        "name": "mast",
+        "group": "rotor",
+        "sides": 5,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01, 0.106, -0.01732],
+        "radius": 0.008,
+        "height": 0.005,
+        "color": "#1a1a1a",
+        "name": "rotor hub",
+        "group": "rotor",
+        "sides": 5,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01, 0.107, -0.01732],
+        "size": [0.3, 0.002, 0.012],
+        "color": "#1a1a1a",
+        "name": "blades",
+        "group": "rotor",
+        "yaw": 50
+      },
+      {
+        "type": "box",
+        "pos": [-0.01, 0.107, -0.01732],
+        "size": [0.3, 0.002, 0.012],
+        "color": "#1a1a1a",
+        "name": "blades",
+        "group": "rotor",
+        "yaw": 140
+      }
+    ]
   },
   "category": "Craftwork",
   "shortName": "ApacheModel"

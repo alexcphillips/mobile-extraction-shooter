@@ -41,7 +41,7 @@
     {
       "type": "box",
       "pos": [0, 1.96, 0.23],
-      "size": [3.7, 0.34, 0.08],
+      "size": [3.7, 0.338, 0.08],
       "color": "bottle-c",
       "collide": false
     }

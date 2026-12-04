@@ -8,7 +8,220 @@
   "weight": 6,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0, 0.14, 0],
+        "size": [0.22, 0.24, 0.2],
+        "corners": [0.03, 0.03, 0.03, 0.03],
+        "color": "#2f5a9a",
+        "name": "body",
+        "group": "body",
+        "segments": 2,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.06187, 0.14, -0.0792],
+        "size": [0.16, 0.14, 0.001],
+        "color": "#3a3d41",
+        "name": "front grille",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0623, 0.085, -0.07975],
+        "size": [0.15, 0.006],
+        "color": "#5a5f66",
+        "name": "grille slat",
+        "group": "body",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0623, 0.107, -0.07975],
+        "size": [0.15, 0.006],
+        "color": "#5a5f66",
+        "name": "grille slat",
+        "group": "body",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0623, 0.129, -0.07975],
+        "size": [0.15, 0.006],
+        "color": "#5a5f66",
+        "name": "grille slat",
+        "group": "body",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0623, 0.151, -0.07975],
+        "size": [0.15, 0.006],
+        "color": "#5a5f66",
+        "name": "grille slat",
+        "group": "body",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0623, 0.173, -0.07975],
+        "size": [0.15, 0.006],
+        "color": "#5a5f66",
+        "name": "grille slat",
+        "group": "body",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "panel",
+        "pos": [-0.0623, 0.195, -0.07975],
+        "size": [0.15, 0.006],
+        "color": "#5a5f66",
+        "name": "grille slat",
+        "group": "body",
+        "pitch": -90,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01847, 0.2605, 0.02364],
+        "size": [0.12, 0.001, 0.06],
+        "color": "#24487c",
+        "name": "control panel",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00517, 0.2612, 0.04211],
+        "size": [0.03, 0.001, 0.016],
+        "color": "#1d1e20",
+        "name": "hour meter",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.04211, 0.26225, 0.00517],
+        "size": [0.016, 0.0035, 0.016],
+        "color": "#f2c11a",
+        "name": "switch",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01502, 0.18, -0.11669],
+        "size": [0.02, 0.02, 0.0008],
+        "color": "#f2c11a",
+        "name": "warning",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03964, 0.035, 0.11981],
+        "radius": 0.035,
+        "height": 0.024,
+        "color": "#1d1e20",
+        "name": "wheel",
+        "group": "base",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04989, 0.035, 0.12781],
+        "radius": 0.012,
+        "height": 0.004,
+        "color": "#b9bec4",
+        "name": "hub",
+        "group": "base",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.12584, 0.035, -0.00948],
+        "radius": 0.035,
+        "height": 0.024,
+        "color": "#1d1e20",
+        "name": "wheel",
+        "group": "base",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.13608, 0.035, -0.01749],
+        "radius": 0.012,
+        "height": 0.004,
+        "color": "#b9bec4",
+        "name": "hub",
+        "group": "base",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.0431, 0.012, -0.05516],
+        "size": [0.16, 0.024, 0.03],
+        "color": "#1d1e20",
+        "name": "foot",
+        "group": "base",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00763, 0.3, 0.12017],
+        "size": [0.012, 0.12, 0.012],
+        "color": "#b9bec4",
+        "name": "handle post",
+        "group": "handle",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.11845, 0.3, 0.02167],
+        "size": [0.012, 0.12, 0.012],
+        "color": "#b9bec4",
+        "name": "handle post",
+        "group": "handle",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.05541, 0.36, 0.07092],
+        "size": [0.171, 0.014, 0.014],
+        "color": "#1d1e20",
+        "name": "handle bar",
+        "group": "handle",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00468, 0.04, 0.13593],
+        "radius": 0.008,
+        "height": 0.03,
+        "color": "#1d1e20",
+        "name": "drain hose",
+        "group": "base",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 38
+      }
+    ]
   },
   "category": "Industrial"
 }

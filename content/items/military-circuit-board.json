@@ -8,7 +8,257 @@
   "weight": 0.2,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.0008, 0],
+        "size": [0.09, 0.0016, 0.08],
+        "color": "#3a4a2c",
+        "name": "board",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.002, 0.0017, -0.00346],
+        "size": [0.084, 0.0002, 0.066],
+        "color": "#56663c",
+        "name": "conformal coat",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.018, 0.0017, 0.03118],
+        "size": [0.07, 0.0002, 0.006],
+        "color": "#d7b24a",
+        "name": "edge fingers",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00971, 0.0021, 0.04718],
+        "size": [0.0012, 0.006],
+        "color": "#3a4a2c",
+        "name": "finger gap",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00278, 0.0021, 0.04318],
+        "size": [0.0012, 0.006],
+        "color": "#3a4a2c",
+        "name": "finger gap",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.00414, 0.0021, 0.03918],
+        "size": [0.0012, 0.006],
+        "color": "#3a4a2c",
+        "name": "finger gap",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.01107, 0.0021, 0.03518],
+        "size": [0.0012, 0.006],
+        "color": "#3a4a2c",
+        "name": "finger gap",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.018, 0.0021, 0.03118],
+        "size": [0.0012, 0.006],
+        "color": "#3a4a2c",
+        "name": "finger gap",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.02493, 0.0021, 0.02718],
+        "size": [0.0012, 0.006],
+        "color": "#3a4a2c",
+        "name": "finger gap",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.03186, 0.0021, 0.02318],
+        "size": [0.0012, 0.006],
+        "color": "#3a4a2c",
+        "name": "finger gap",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.03878, 0.0021, 0.01918],
+        "size": [0.0012, 0.006],
+        "color": "#3a4a2c",
+        "name": "finger gap",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "panel",
+        "pos": [0.04571, 0.0021, 0.01518],
+        "size": [0.0012, 0.006],
+        "color": "#3a4a2c",
+        "name": "finger gap",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02805, 0.0035, -0.00459],
+        "size": [0.018, 0.0035, 0.018],
+        "color": "#e9e4d6",
+        "name": "ceramic chip",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02805, 0.0055, -0.00459],
+        "size": [0.012, 0.0006, 0.012],
+        "color": "#d7b24a",
+        "name": "gold lid",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.00554, 0.0035, -0.01759],
+        "size": [0.018, 0.0035, 0.018],
+        "color": "#e9e4d6",
+        "name": "ceramic chip",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.00554, 0.0055, -0.01759],
+        "size": [0.012, 0.0006, 0.012],
+        "color": "#d7b24a",
+        "name": "gold lid",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01725, 0.004, -0.02612],
+        "size": [0.018, 0.0045, 0.03],
+        "color": "#1d1e20",
+        "name": "hybrid module",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01725, 0.0066, -0.02612],
+        "size": [0.012, 0.0002, 0.012],
+        "color": "#c9ccd1",
+        "name": "module label",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01998, 0.0028, 0.02539],
+        "size": [0.01, 0.002, 0.016],
+        "color": "#1d1e20",
+        "name": "dip chip",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.00612, 0.0028, 0.01739],
+        "size": [0.01, 0.002, 0.016],
+        "color": "#1d1e20",
+        "name": "dip chip",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.00773, 0.0028, 0.00939],
+        "size": [0.01, 0.002, 0.016],
+        "color": "#1d1e20",
+        "name": "dip chip",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02159, 0.0028, 0.00139],
+        "size": [0.01, 0.002, 0.016],
+        "color": "#1d1e20",
+        "name": "dip chip",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04065, 0.012, -0.02041],
+        "radius": 0.012,
+        "height": 0.014,
+        "color": "#5b6142",
+        "name": "connector shell",
+        "group": "parts",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0444, 0.012, -0.0269],
+        "radius": 0.0085,
+        "height": 0.001,
+        "color": "#1d1e20",
+        "name": "connector face",
+        "group": "parts",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.03715, 0.012, -0.01435],
+        "size": [0.028, 0.024, 0.002],
+        "color": "#5b6142",
+        "name": "flange",
+        "group": "parts",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02832, 0.0019, 0.00905],
+        "size": [0.03, 0.0003, 0.008],
+        "color": "#e9e6da",
+        "name": "nsn label",
+        "group": "board",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.02832, 0.0023, 0.00905],
+        "size": [0.024, 0.0003, 0.0015],
+        "color": "#1d1e20",
+        "name": "nsn text",
+        "group": "board",
+        "yaw": 30
+      }
+    ]
   },
   "category": "Electronics",
   "shortName": "MCB"

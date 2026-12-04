@@ -8,7 +8,185 @@
   "weight": 15,
   "rarity": "mythic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "loft",
+        "pos": [0.05638, 0.17, -0.02052],
+        "rings": [
+          [0, 0.07, 0.07],
+          [0.06, 0.12, 0.12],
+          [0.14, 0.2, 0.2],
+          [0.24, 0.27, 0.27],
+          [0.34, 0.32, 0.32]
+        ],
+        "color": "#a9b0b8",
+        "name": "bell",
+        "group": "nozzle",
+        "sides": 10,
+        "roll": -90,
+        "yaw": 20
+      },
+      {
+        "type": "loft",
+        "pos": [0.05638, 0.17, -0.02052],
+        "rings": [
+          [0.06, 0.122, 0.122],
+          [0.12, 0.183, 0.183]
+        ],
+        "color": "#8a5aa8",
+        "name": "heat band",
+        "group": "nozzle",
+        "sides": 10,
+        "roll": -90,
+        "yaw": 20
+      },
+      {
+        "type": "loft",
+        "pos": [0.05638, 0.17, -0.02052],
+        "rings": [
+          [0.13, 0.193, 0.193],
+          [0.2, 0.243, 0.243]
+        ],
+        "color": "#3a5aa8",
+        "name": "heat band",
+        "group": "nozzle",
+        "sides": 10,
+        "roll": -90,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.37682, 0.17, -0.13715],
+        "radius": 0.15,
+        "height": 0.001,
+        "color": "#121314",
+        "name": "exit dark",
+        "group": "nozzle",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03759, 0.17, -0.01368],
+        "radius": 0.036,
+        "height": 0.04,
+        "color": "#8a929b",
+        "name": "throat",
+        "group": "chamber",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.03759, 0.17, 0.01368],
+        "radius": 0.06,
+        "height": 0.12,
+        "color": "#c97b45",
+        "name": "chamber",
+        "group": "chamber",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.10806, 0.17, 0.03933],
+        "radius": 0.065,
+        "height": 0.03,
+        "color": "#8a929b",
+        "name": "injector head",
+        "group": "chamber",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.14095, 0.17, 0.0513],
+        "size": [0.02, 0.16, 0.16],
+        "color": "#3a3d42",
+        "name": "gimbal plate",
+        "group": "mount",
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.15975, 0.17, 0.05814],
+        "size": [0.03, 0.06, 0.06],
+        "color": "#8a929b",
+        "name": "gimbal block",
+        "group": "mount",
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04954, 0.27, 0.03932],
+        "radius": 0.035,
+        "height": 0.08,
+        "color": "#a9b0b8",
+        "name": "turbopump",
+        "group": "pump",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00684, 0.27, 0.01879],
+        "radius": 0.02,
+        "height": 0.04,
+        "color": "#3a3d42",
+        "name": "turbine exhaust",
+        "group": "pump",
+        "roll": 90,
+        "sides": 6,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07176, 0.2225, 0.03676],
+        "radius": 0.012,
+        "height": 0.05123,
+        "color": "#8a929b",
+        "name": "feed line",
+        "group": "pump",
+        "sides": 4,
+        "pitch": 119.20593,
+        "yaw": -96.56505
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.08627, 0.24, 0.08461],
+        "radius": 0.012,
+        "height": 0.06325,
+        "color": "#8a929b",
+        "name": "feed line",
+        "group": "pump",
+        "sides": 4,
+        "pitch": 161.56505,
+        "yaw": -70
+      },
+      {
+        "type": "box",
+        "pos": [-0.04698, 0.05, 0.0171],
+        "size": [0.06, 0.1, 0.12],
+        "color": "#1d1e20",
+        "name": "cradle",
+        "group": "mount",
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [-0.04698, 0.105, 0.0171],
+        "size": [0.07, 0.01, 0.13],
+        "color": "#3a3d42",
+        "name": "cradle top",
+        "group": "mount",
+        "yaw": 20
+      }
+    ]
   },
   "category": "Industrial"
 }

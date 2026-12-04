@@ -8,7 +8,302 @@
   "weight": 4,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.02, 0],
+        "size": [0.31, 0.04, 0.22],
+        "color": "#c2c7cc",
+        "name": "fin pack",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.12688, 0.0402, 0.05917],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.11012, 0.0402, 0.05135],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.09335, 0.0402, 0.04353],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.07658, 0.0402, 0.03571],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05982, 0.0402, 0.02789],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.04305, 0.0402, 0.02007],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02628, 0.0402, 0.01226],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.00952, 0.0402, 0.00444],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.00725, 0.0402, -0.00338],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.02402, 0.0402, -0.0112],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.04078, 0.0402, -0.01902],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.05755, 0.0402, -0.02684],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.07432, 0.0402, -0.03465],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.09108, 0.0402, -0.04247],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.10785, 0.0402, -0.05029],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [0.12462, 0.0402, -0.05811],
+        "size": [0.004, 0.216],
+        "color": "#a9b0b8",
+        "name": "fin shadow",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.1432, 0.02, 0.06677],
+        "size": [0.006, 0.044, 0.224],
+        "color": "#8a929b",
+        "name": "end plate",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.1432, 0.02, -0.06677],
+        "size": [0.006, 0.044, 0.224],
+        "color": "#8a929b",
+        "name": "end plate",
+        "group": "coil",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.18764, 0.02, -0.0096],
+        "size": [0.01, 0.009, 0.03],
+        "color": "#a8622f",
+        "name": "hairpin",
+        "group": "tubes",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.16904, 0.02, 0.03028],
+        "size": [0.01, 0.009, 0.03],
+        "color": "#c97b45",
+        "name": "hairpin",
+        "group": "tubes",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.15045, 0.02, 0.07015],
+        "size": [0.01, 0.009, 0.03],
+        "color": "#a8622f",
+        "name": "hairpin",
+        "group": "tubes",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.13185, 0.02, 0.11003],
+        "size": [0.01, 0.009, 0.03],
+        "color": "#c97b45",
+        "name": "hairpin",
+        "group": "tubes",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.11326, 0.02, 0.14991],
+        "size": [0.01, 0.009, 0.03],
+        "color": "#a8622f",
+        "name": "hairpin",
+        "group": "tubes",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.11326, 0.02, -0.14991],
+        "size": [0.01, 0.009, 0.03],
+        "color": "#a8622f",
+        "name": "hairpin",
+        "group": "tubes",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.13185, 0.02, -0.11003],
+        "size": [0.01, 0.009, 0.03],
+        "color": "#c97b45",
+        "name": "hairpin",
+        "group": "tubes",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.15045, 0.02, -0.07015],
+        "size": [0.01, 0.009, 0.03],
+        "color": "#a8622f",
+        "name": "hairpin",
+        "group": "tubes",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.16904, 0.02, -0.03028],
+        "size": [0.01, 0.009, 0.03],
+        "color": "#c97b45",
+        "name": "hairpin",
+        "group": "tubes",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.18764, 0.02, 0.0096],
+        "size": [0.01, 0.009, 0.03],
+        "color": "#a8622f",
+        "name": "hairpin",
+        "group": "tubes",
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.21219, 0.02, -0.01139],
+        "radius": 0.0055,
+        "height": 0.045,
+        "color": "#c97b45",
+        "name": "inlet",
+        "group": "tubes",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -65
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.12767, 0.02, 0.16987],
+        "radius": 0.0045,
+        "height": 0.045,
+        "color": "#c97b45",
+        "name": "outlet",
+        "group": "tubes",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -65
+      },
+      {
+        "type": "panel",
+        "pos": [0.11054, 0.0404, 0.04776],
+        "size": [0.04, 0.018],
+        "color": "#f2f2ee",
+        "name": "rating tag",
+        "group": "coil",
+        "yaw": 25
+      }
+    ]
   },
   "category": "Industrial"
 }

@@ -20,6 +20,9 @@ const ided = (id, node) => ({ id, ...node });
 const LEN = 8; // a container's length
 const WID = 3; // its width
 const TIER = 2.8;
+// Between neighbors: the stacked container's rails stand 2 cm proud all round, so set flush
+// they cut into each other and their faces tear (coplanar-faces.mjs).
+const GAP = 0.05;
 
 /** A seeded random for one block, so changing one doesn't reshuffle the others. */
 function seeded(text) {
@@ -55,14 +58,14 @@ export function containerBlock(o) {
   for (let i = 0; i < cols; i++) {
     if (i && i % bay === 0) x += alley;
     xs.push(x + LEN / 2);
-    x += LEN;
+    x += LEN + GAP;
   }
   const zs = [];
   let z = 0;
   for (let j = 0; j < rows; j++) {
     if (laneAfter !== undefined && j === laneAfter) z += lane;
     zs.push(z + WID / 2);
-    z += WID;
+    z += WID + GAP;
   }
   const [ox, oz] = [x / 2, z / 2];
   const n = [];

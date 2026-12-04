@@ -13,7 +13,7 @@
     {
       "type": "box",
       "pos": [0, 0, 0],
-      "size": [3.72, 2.6, 0.08],
+      "size": [3.716, 2.598, 0.08],
       "color": "slat"
     },
     {
@@ -187,21 +187,21 @@
     {
       "type": "box",
       "pos": [-1.8, 0, 0],
-      "size": [0.12, 2.6, 0.16],
+      "size": [0.12, 2.596, 0.16],
       "color": "rail",
       "collide": false
     },
     {
       "type": "box",
       "pos": [1.8, 0, 0],
-      "size": [0.12, 2.6, 0.16],
+      "size": [0.12, 2.596, 0.16],
       "color": "rail",
       "collide": false
     },
     {
       "type": "box",
       "pos": [0, 2.42, 0],
-      "size": [3.72, 0.18, 0.2],
+      "size": [3.712, 0.18, 0.2],
       "color": "rail",
       "collide": false
     },

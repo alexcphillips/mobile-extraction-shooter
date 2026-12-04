@@ -8,7 +8,199 @@
   "weight": 2,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [-0.03759, 0.0095, 0.01368],
+        "size": [0.09, 0.019, 0.4],
+        "color": "#c99a5e",
+        "name": "plank",
+        "group": "wood",
+        "yaw": 20
+      },
+      {
+        "type": "panel",
+        "pos": [-0.08288, 0.0192, -0.02304],
+        "size": [0.0015, 0.25],
+        "color": "#a07040",
+        "name": "grain",
+        "group": "wood",
+        "yaw": 20
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02834, 0.0192, 0.07417],
+        "size": [0.0015, 0.2],
+        "color": "#a07040",
+        "name": "grain",
+        "group": "wood",
+        "yaw": 20
+      },
+      {
+        "type": "panel",
+        "pos": [-0.03503, 0.0192, -0.00853],
+        "size": [0.0015, 0.3],
+        "color": "#a07040",
+        "name": "grain",
+        "group": "wood",
+        "yaw": 20
+      },
+      {
+        "type": "panel",
+        "pos": [0.01609, 0.0192, 0.07928],
+        "size": [0.0015, 0.18],
+        "color": "#a07040",
+        "name": "grain",
+        "group": "wood",
+        "yaw": 20
+      },
+      {
+        "type": "panel",
+        "pos": [-0.06453, 0.0193, -0.10421],
+        "points": [
+          [0.008, 0],
+          [0.00499, 0.00876],
+          [-0.00178, 0.01092],
+          [-0.00721, 0.00486],
+          [-0.00721, -0.00486],
+          [-0.00178, -0.01092],
+          [0.00499, -0.00876]
+        ],
+        "color": "#6a4422",
+        "name": "knot",
+        "group": "wood",
+        "yaw": 20
+      },
+      {
+        "type": "panel",
+        "pos": [-0.10609, 0.0095, -0.17454],
+        "size": [0.088, 0.017],
+        "color": "#a07040",
+        "name": "end grain",
+        "group": "wood",
+        "pitch": -90,
+        "yaw": 20
+      },
+      {
+        "type": "box",
+        "pos": [0.02819, 0.0285, -0.01026],
+        "size": [0.09, 0.019, 0.4],
+        "color": "#b48548",
+        "name": "plank",
+        "group": "wood",
+        "yaw": 90
+      },
+      {
+        "type": "panel",
+        "pos": [-0.02181, 0.0382, 0.01974],
+        "size": [0.0015, 0.25],
+        "color": "#a07040",
+        "name": "grain",
+        "group": "wood",
+        "yaw": 90
+      },
+      {
+        "type": "panel",
+        "pos": [0.08819, 0.0382, 0.00174],
+        "size": [0.0015, 0.2],
+        "color": "#a07040",
+        "name": "grain",
+        "group": "wood",
+        "yaw": 90
+      },
+      {
+        "type": "panel",
+        "pos": [0.00819, 0.0382, -0.02026],
+        "size": [0.0015, 0.3],
+        "color": "#a07040",
+        "name": "grain",
+        "group": "wood",
+        "yaw": 90
+      },
+      {
+        "type": "panel",
+        "pos": [0.10819, 0.0382, -0.03826],
+        "size": [0.0015, 0.18],
+        "color": "#a07040",
+        "name": "grain",
+        "group": "wood",
+        "yaw": 90
+      },
+      {
+        "type": "panel",
+        "pos": [-0.09181, 0.0383, -0.02526],
+        "points": [
+          [0.008, 0],
+          [0.00499, 0.00876],
+          [-0.00178, 0.01092],
+          [-0.00721, 0.00486],
+          [-0.00721, -0.00486],
+          [-0.00178, -0.01092],
+          [0.00499, -0.00876]
+        ],
+        "color": "#6a4422",
+        "name": "knot",
+        "group": "wood",
+        "yaw": 90
+      },
+      {
+        "type": "panel",
+        "pos": [-0.17211, 0.0285, -0.01026],
+        "size": [0.088, 0.017],
+        "color": "#a07040",
+        "name": "end grain",
+        "group": "wood",
+        "pitch": -90,
+        "yaw": 90
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00853, 0.05, 0.03503],
+        "radius": 0.0016,
+        "height": 0.024,
+        "color": "#9aa0a7",
+        "name": "nail",
+        "group": "nails",
+        "sides": 4,
+        "roll": 12,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00618, 0.062, 0.03418],
+        "radius": 0.004,
+        "height": 0.0015,
+        "color": "#9aa0a7",
+        "name": "nail head",
+        "group": "nails",
+        "sides": 6,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.05552, 0.05, -0.05213],
+        "radius": 0.0016,
+        "height": 0.024,
+        "color": "#9aa0a7",
+        "name": "nail",
+        "group": "nails",
+        "sides": 4,
+        "roll": 12,
+        "yaw": 20
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.05787, 0.062, -0.05299],
+        "radius": 0.004,
+        "height": 0.0015,
+        "color": "#9aa0a7",
+        "name": "nail head",
+        "group": "nails",
+        "sides": 6,
+        "yaw": 20
+      }
+    ]
   },
+  "view": "top",
   "category": "Industrial"
 }

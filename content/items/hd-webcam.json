@@ -8,7 +8,178 @@
   "weight": 0.15,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0, 0.05, 0],
+        "size": [0.094, 0.03, 0.028],
+        "corners": [0.012, 0.012, 0.012, 0.012],
+        "color": "#1b1c1e",
+        "name": "body",
+        "group": "body",
+        "segments": 2,
+        "pitch": 90,
+        "yaw": 38
+      },
+      {
+        "type": "slab",
+        "pos": [-0.00954, 0.05, -0.01221],
+        "size": [0.088, 0.001, 0.025],
+        "corners": [0.01, 0.01, 0.01, 0.01],
+        "color": "#2c2e31",
+        "name": "face",
+        "group": "body",
+        "segments": 2,
+        "pitch": 90,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00954, 0.05, -0.01221],
+        "radius": 0.0115,
+        "height": 0.002,
+        "color": "#8a9097",
+        "name": "lens ring",
+        "group": "lens",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01034, 0.05, -0.01324],
+        "radius": 0.0085,
+        "height": 0.001,
+        "color": "#22364d",
+        "name": "lens",
+        "group": "lens",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01314, 0.053, -0.01194],
+        "size": [0.003, 0.002, 0.0006],
+        "color": "#8fb6d8",
+        "name": "lens glint",
+        "group": "lens",
+        "roll": 30,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03374, 0.05, 0.00555],
+        "size": [0.012, 0.003, 0.0008],
+        "color": "#3d4044",
+        "name": "mic grille",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.03374, 0.0455, 0.00555],
+        "size": [0.012, 0.0015, 0.0008],
+        "color": "#3d4044",
+        "name": "mic grille",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01354, 0.05, -0.03139],
+        "size": [0.012, 0.003, 0.0008],
+        "color": "#3d4044",
+        "name": "mic grille",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01354, 0.0455, -0.03139],
+        "size": [0.012, 0.0015, 0.0008],
+        "color": "#3d4044",
+        "name": "mic grille",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00251, 0.0575, -0.02277],
+        "size": [0.0025, 0.0025, 0.0008],
+        "color": "#3a9cff",
+        "name": "activity led",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02428, 0.0575, -0.00184],
+        "size": [0.008, 0.003, 0.0008],
+        "color": "#d8dde3",
+        "name": "hd badge",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00123, 0.0195, 0.00158],
+        "size": [0.02, 0.031, 0.01],
+        "color": "#2c2e31",
+        "name": "neck",
+        "group": "clip",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00369, 0.0025, -0.00473],
+        "size": [0.03, 0.005, 0.04],
+        "color": "#1b1c1e",
+        "name": "foot front",
+        "group": "clip",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00739, 0.015, 0.00946],
+        "size": [0.03, 0.028, 0.006],
+        "color": "#1b1c1e",
+        "name": "foot riser",
+        "group": "clip",
+        "pitch": 14,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.012156, 0.0055, -0.015563],
+        "size": [0.028, 0.0012, 0.0115],
+        "color": "#47494c",
+        "name": "rubber pad",
+        "group": "clip",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.04445, 0.027, -0.00808],
+        "radius": 0.002,
+        "height": 0.05329,
+        "color": "#1b1c1e",
+        "name": "cable",
+        "group": "clip",
+        "sides": 4,
+        "pitch": 149.67492,
+        "yaw": 86.01279
+      },
+      {
+        "type": "box",
+        "pos": [0.07018, 0.002, 0.00862],
+        "size": [0.004, 0.004, 0.04],
+        "color": "#1b1c1e",
+        "name": "cable run",
+        "group": "clip",
+        "yaw": 38
+      }
+    ]
   },
   "shortName": "Webcam",
   "category": "Electronics"

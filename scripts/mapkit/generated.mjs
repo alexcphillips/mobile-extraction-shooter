@@ -399,6 +399,14 @@ export async function writeJson(path, doc) {
  */
 export async function writeGenerated({ file, map, by, root, argv, seed }) {
   const { dryRun, reclaim, dump, reseed } = options(argv);
+  // Flush faces of two colors tear on screen (scripts/coplanar-faces.mjs; the user's report,
+  // 2026-12-03): the script's own boxes and cylinders have the smaller face of each pair
+  // pulled 2 mm back before anything is written or compared.
+  const { fixMapFaces } = await import('../coplanar-faces.mjs');
+  const faces = fixMapFaces(map);
+  console.log(
+    `coplanar faces: ${faces.fixed} parts pulled back${faces.left ? `, ${faces.left} pairs left (walls, wedges, side facets, prefabs: by hand)` : ''}`,
+  );
   if (dump) {
     await writeFile(dump, JSON.stringify({ ...map, nodes: tagGroups(map.nodes) }, null, 1));
     console.log(`${relative(root, file)}: dumped to ${dump}`);

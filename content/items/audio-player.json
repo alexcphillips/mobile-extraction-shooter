@@ -8,7 +8,221 @@
   "weight": 0.5,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0, 0.005, 0],
+        "size": [0.05, 0.01, 0.09],
+        "corners": [0.007, 0.007, 0.007, 0.007],
+        "color": "#9aa0a7",
+        "name": "body",
+        "group": "body",
+        "segments": 2,
+        "yaw": 38
+      },
+      {
+        "type": "slab",
+        "pos": [0, 0.0102, 0],
+        "size": [0.047, 0.0008, 0.087],
+        "corners": [0.006, 0.006, 0.006, 0.006],
+        "color": "#d5d8dc",
+        "name": "face",
+        "group": "body",
+        "segments": 2,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01231, 0.0109, -0.01576],
+        "size": [0.038, 0.0006, 0.032],
+        "color": "#141516",
+        "name": "screen",
+        "group": "screen",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02064, 0.0114, -0.0118],
+        "size": [0.014, 0.0005, 0.014],
+        "color": "#e0783a",
+        "name": "album art",
+        "group": "screen",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02064, 0.0119, -0.0118],
+        "size": [0.006, 0.0005, 0.006],
+        "color": "#f4d24a",
+        "name": "art detail",
+        "group": "screen",
+        "yaw": 83
+      },
+      {
+        "type": "box",
+        "pos": [-0.00953, 0.0114, -0.02682],
+        "size": [0.014, 0.0005, 0.002],
+        "color": "#d8dde3",
+        "name": "track text",
+        "group": "screen",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00645, 0.0114, -0.02288],
+        "size": [0.01, 0.0005, 0.002],
+        "color": "#d8dde3",
+        "name": "track text",
+        "group": "screen",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00493, 0.0114, -0.0063],
+        "size": [0.03, 0.0005, 0.0015],
+        "color": "#3aa0ff",
+        "name": "progress",
+        "group": "screen",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01354, 0.0109, 0.01734],
+        "radius": 0.015,
+        "height": 0.0006,
+        "color": "#eceef0",
+        "name": "pad",
+        "group": "controls",
+        "sides": 10,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01354, 0.0114, 0.01734],
+        "radius": 0.0055,
+        "height": 0.0006,
+        "color": "#b9bec4",
+        "name": "pad centre",
+        "group": "controls",
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00708, 0.0114, 0.00906],
+        "size": [0.003, 0.0005, 0.0012],
+        "color": "#7a8087",
+        "name": "pad mark",
+        "group": "controls",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.02001, 0.0114, 0.02561],
+        "size": [0.003, 0.0005, 0.0012],
+        "color": "#7a8087",
+        "name": "pad mark",
+        "group": "controls",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.00527, 0.0114, 0.0238],
+        "size": [0.003, 0.0005, 0.0012],
+        "color": "#7a8087",
+        "name": "pad mark",
+        "group": "controls",
+        "yaw": 128
+      },
+      {
+        "type": "box",
+        "pos": [0.02182, 0.0114, 0.01087],
+        "size": [0.003, 0.0005, 0.0012],
+        "color": "#7a8087",
+        "name": "pad mark",
+        "group": "controls",
+        "yaw": 128
+      },
+      {
+        "type": "box",
+        "pos": [-0.01837, 0.005, -0.04301],
+        "size": [0.0045, 0.0045, 0.0006],
+        "color": "#1d1e20",
+        "name": "jack",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01423, 0.0015, -0.05233],
+        "radius": 0.0012,
+        "height": 0.0217,
+        "color": "#f1f1f1",
+        "name": "cable",
+        "group": "earphones",
+        "sides": 3,
+        "pitch": 90,
+        "yaw": 151.96249
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00251, 0.0015, -0.05526],
+        "radius": 0.0012,
+        "height": 0.02883,
+        "color": "#f1f1f1",
+        "name": "cable",
+        "group": "earphones",
+        "sides": 3,
+        "pitch": 90,
+        "yaw": 64.56505
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02229, 0.0015, -0.03645],
+        "radius": 0.0012,
+        "height": 0.03227,
+        "color": "#f1f1f1",
+        "name": "cable",
+        "group": "earphones",
+        "sides": 3,
+        "pitch": 90,
+        "yaw": 30.40536
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.04, 0.0015, -0.01539],
+        "radius": 0.0012,
+        "height": 0.02771,
+        "color": "#f1f1f1",
+        "name": "cable",
+        "group": "earphones",
+        "sides": 3,
+        "pitch": 90,
+        "yaw": 51.49573
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.05122, 0.004, 0.00059],
+        "radius": 0.006,
+        "height": 0.008,
+        "color": "#f1f1f1",
+        "name": "earbud",
+        "group": "earphones",
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.05575, 0.004, -0.0131],
+        "radius": 0.006,
+        "height": 0.008,
+        "color": "#f1f1f1",
+        "name": "earbud",
+        "group": "earphones",
+        "sides": 6,
+        "yaw": 38
+      }
+    ]
   },
   "category": "Electronics"
 }

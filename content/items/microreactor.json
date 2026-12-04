@@ -1,0 +1,273 @@
+{
+  "formatVersion": 13,
+  "id": "microreactor",
+  "name": "Microreactor",
+  "type": "loot",
+  "size": [3, 3],
+  "value": 212500,
+  "weight": 20,
+  "rarity": "mythic",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.02, 0],
+        "size": [0.4, 0.04, 0.34],
+        "color": "#3a3f46",
+        "name": "skid",
+        "group": "skid",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.07227, 0.02, -0.15498],
+        "size": [0.3, 0.02, 0.002],
+        "color": "#1d1e20",
+        "name": "fork pocket",
+        "group": "skid",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.07227, 0.02, 0.15498],
+        "size": [0.3, 0.02, 0.002],
+        "color": "#1d1e20",
+        "name": "fork pocket",
+        "group": "skid",
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.2, 0],
+        "radius": 0.13,
+        "height": 0.32,
+        "color": "#9aa3ab",
+        "name": "vessel",
+        "group": "vessel",
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.38, 0],
+        "radius": 0.13,
+        "height": 0.04,
+        "color": "#7d868f",
+        "name": "dome",
+        "group": "vessel",
+        "sides": 10,
+        "radiusTop": 0.09,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.05, 0],
+        "radius": 0.14,
+        "height": 0.02,
+        "color": "#7d868f",
+        "name": "base ring",
+        "group": "vessel",
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.11, 0],
+        "radius": 0.1305,
+        "height": 0.03,
+        "color": "#f2c11a",
+        "name": "hazard band",
+        "group": "vessel",
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0541, 0.23, -0.11601],
+        "radius": 0.04,
+        "height": 0.012,
+        "color": "#7d868f",
+        "name": "viewport rim",
+        "group": "viewport",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05684, 0.23, -0.1219],
+        "radius": 0.032,
+        "height": 0.002,
+        "color": "#2a9adf",
+        "name": "viewport",
+        "group": "viewport",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.05739, 0.23, -0.12308],
+        "radius": 0.018,
+        "height": 0.001,
+        "color": "#5ad8ff",
+        "name": "core glow",
+        "group": "viewport",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.04894, 0.44, 0.02282],
+        "size": [0.006, 0.07, 0.159],
+        "color": "#c2c7cc",
+        "name": "radiator fin",
+        "group": "radiator",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [-0.01631, 0.44, 0.00761],
+        "size": [0.006, 0.07, 0.159],
+        "color": "#c2c7cc",
+        "name": "radiator fin",
+        "group": "radiator",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.01631, 0.44, -0.00761],
+        "size": [0.006, 0.07, 0.159],
+        "color": "#c2c7cc",
+        "name": "radiator fin",
+        "group": "radiator",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0.04894, 0.44, -0.02282],
+        "size": [0.006, 0.07, 0.159],
+        "color": "#c2c7cc",
+        "name": "radiator fin",
+        "group": "radiator",
+        "yaw": 25
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.405, 0],
+        "size": [0.15, 0.008, 0.16],
+        "color": "#7d868f",
+        "name": "radiator rail",
+        "group": "radiator",
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05545, 0.2, -0.11891],
+        "points": [
+          [0.03, 0],
+          [0.02121, 0.02121],
+          [0, 0.03],
+          [-0.02121, 0.02121],
+          [-0.03, 0],
+          [-0.02122, -0.02121],
+          [0, -0.03],
+          [0.02121, -0.02122]
+        ],
+        "color": "#f2c11a",
+        "name": "trefoil disc",
+        "group": "hazard",
+        "pitch": -90,
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05553, 0.2, -0.11909],
+        "points": [
+          [-0.0036, -0.00658],
+          [-0.01223, -0.02238],
+          [0.01222, -0.02238],
+          [0.00359, -0.00658]
+        ],
+        "color": "#1d1e20",
+        "name": "trefoil blade",
+        "group": "hazard",
+        "pitch": -90,
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05553, 0.2, -0.11909],
+        "points": [
+          [0.0075, 0.00017],
+          [0.02549, 0.00059],
+          [0.01327, 0.02177],
+          [0.0039, 0.0064]
+        ],
+        "color": "#1d1e20",
+        "name": "trefoil blade",
+        "group": "hazard",
+        "pitch": -90,
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05553, 0.2, -0.11909],
+        "points": [
+          [-0.0039, 0.00641],
+          [-0.01326, 0.02178],
+          [-0.02549, 0.00061],
+          [-0.0075, 0.00018]
+        ],
+        "color": "#1d1e20",
+        "name": "trefoil blade",
+        "group": "hazard",
+        "pitch": -90,
+        "yaw": 25
+      },
+      {
+        "type": "panel",
+        "pos": [-0.05553, 0.2, -0.11909],
+        "points": [
+          [0.0045, 0],
+          [0.00225, 0.0039],
+          [-0.00225, 0.0039],
+          [-0.0045, 0],
+          [-0.00225, -0.0039],
+          [0.00225, -0.0039]
+        ],
+        "color": "#1d1e20",
+        "name": "trefoil hub",
+        "group": "hazard",
+        "pitch": -90,
+        "yaw": 25
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.14893, 0.3, -0.04738],
+        "radius": 0.016,
+        "height": 0.05,
+        "color": "#7d868f",
+        "name": "coolant pipe",
+        "group": "pipes",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 115
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.17159, 0.17, -0.05795],
+        "radius": 0.016,
+        "height": 0.26,
+        "color": "#7d868f",
+        "name": "coolant pipe",
+        "group": "pipes",
+        "sides": 6,
+        "pitch": 180,
+        "yaw": 25
+      }
+    ]
+  },
+  "category": "Industrial"
+}

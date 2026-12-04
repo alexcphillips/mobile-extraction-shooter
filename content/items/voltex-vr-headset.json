@@ -8,8 +8,172 @@
   "weight": 0.6,
   "rarity": "legendary",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [-0.01231, 0.05, -0.01576],
+        "size": [0.17, 0.09, 0.08],
+        "corners": [0.03, 0.03, 0.02, 0.02],
+        "color": "#e8eaec",
+        "name": "visor",
+        "group": "visor",
+        "segments": 2,
+        "pitch": 90,
+        "yaw": 38
+      },
+      {
+        "type": "slab",
+        "pos": [-0.04033, 0.05, -0.05161],
+        "size": [0.16, 0.001, 0.08],
+        "corners": [0.026, 0.026, 0.026, 0.026],
+        "color": "#1b1c1e",
+        "name": "faceplate",
+        "group": "visor",
+        "segments": 2,
+        "pitch": 90,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.04082, 0.05, -0.05225],
+        "size": [0.1, 0.006, 0.001],
+        "color": "#1fc8b4",
+        "name": "light bar",
+        "group": "visor",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.09222, 0.075, -0.01246],
+        "radius": 0.005,
+        "height": 0.0012,
+        "color": "#2b2d30",
+        "name": "tracking camera",
+        "group": "visor",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01022, 0.075, -0.0925],
+        "radius": 0.005,
+        "height": 0.0012,
+        "color": "#2b2d30",
+        "name": "tracking camera",
+        "group": "visor",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.09222, 0.025, -0.01246],
+        "radius": 0.005,
+        "height": 0.0012,
+        "color": "#2b2d30",
+        "name": "tracking camera",
+        "group": "visor",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01022, 0.025, -0.0925],
+        "radius": 0.005,
+        "height": 0.0012,
+        "color": "#2b2d30",
+        "name": "tracking camera",
+        "group": "visor",
+        "pitch": 90,
+        "sides": 6,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.02155, 0.087, -0.02758],
+        "size": [0.04, 0.0008, 0.012],
+        "color": "#1fc8b4",
+        "name": "brand",
+        "group": "visor",
+        "yaw": 38
+      },
+      {
+        "type": "slab",
+        "pos": [0.02155, 0.05, 0.02758],
+        "size": [0.15, 0.02, 0.075],
+        "corners": [0.025, 0.025, 0.025, 0.025],
+        "color": "#55595e",
+        "name": "face gasket",
+        "group": "visor",
+        "segments": 2,
+        "pitch": 90,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01847, 0.017, 0.02364],
+        "size": [0.03, 0.01, 0.022],
+        "color": "#1b1c1e",
+        "name": "nose gap",
+        "group": "visor",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00788, 0.0525, 0.10768],
+        "size": [0.006, 0.02, 0.10025],
+        "color": "#3a3d41",
+        "name": "side strap",
+        "group": "strap",
+        "yaw": 40.86241
+      },
+      {
+        "type": "box",
+        "pos": [0.10638, 0.0525, 0.01841],
+        "size": [0.006, 0.02, 0.10025],
+        "color": "#3a3d41",
+        "name": "side strap",
+        "group": "strap",
+        "yaw": 35.13759
+      },
+      {
+        "type": "slab",
+        "pos": [0.08927, 0.05, 0.11426],
+        "size": [0.15, 0.05, 0.03],
+        "corners": [0.012, 0.012, 0.012, 0.012],
+        "color": "#3a3d41",
+        "name": "rear cradle",
+        "group": "strap",
+        "segments": 2,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.09912, 0.05, 0.12687],
+        "radius": 0.014,
+        "height": 0.006,
+        "color": "#2b2d30",
+        "name": "fit dial",
+        "group": "strap",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.04002, 0.091, 0.05122],
+        "size": [0.03, 0.005, 0.13014],
+        "color": "#3a3d41",
+        "name": "top strap",
+        "group": "strap",
+        "pitch": 2.64255,
+        "yaw": 38
+      }
+    ]
   },
+  "view": "side",
   "shortName": "VTX VR",
   "category": "Electronics"
 }

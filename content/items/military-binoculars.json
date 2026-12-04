@@ -8,7 +8,205 @@
   "weight": 1,
   "rarity": "legendary",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [-0.03546, 0.036, 0.0277],
+        "radius": 0.036,
+        "height": 0.13,
+        "color": "#545a3c",
+        "name": "tube",
+        "group": "body",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.07733, 0.036, -0.02588],
+        "radius": 0.034,
+        "height": 0.008,
+        "color": "#2a2c26",
+        "name": "objective rim",
+        "group": "optics",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0801, 0.036, -0.02943],
+        "radius": 0.029,
+        "height": 0.001,
+        "color": "#3a5a7a",
+        "name": "objective",
+        "group": "optics",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.08683, 0.046, -0.02505],
+        "size": [0.01, 0.004, 0.0006],
+        "color": "#7ab0d8",
+        "name": "lens glint",
+        "group": "optics",
+        "roll": 30,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01788, 0.036, 0.08501],
+        "radius": 0.02,
+        "height": 0.026,
+        "color": "#2a2c26",
+        "name": "eyepiece",
+        "group": "optics",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02773, 0.036, 0.09762],
+        "radius": 0.022,
+        "height": 0.008,
+        "color": "#18191b",
+        "name": "eyecup",
+        "group": "optics",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.04615, 0.046, 0.07412],
+        "size": [0.006, 0.01, 0.012],
+        "color": "#18191b",
+        "name": "strap lug",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03546, 0.036, -0.0277],
+        "radius": 0.036,
+        "height": 0.13,
+        "color": "#545a3c",
+        "name": "tube",
+        "group": "body",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0064, 0.036, -0.08129],
+        "radius": 0.034,
+        "height": 0.008,
+        "color": "#2a2c26",
+        "name": "objective rim",
+        "group": "optics",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00917, 0.036, -0.08484],
+        "radius": 0.029,
+        "height": 0.001,
+        "color": "#3a5a7a",
+        "name": "objective",
+        "group": "optics",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01591, 0.046, -0.08046],
+        "size": [0.01, 0.004, 0.0006],
+        "color": "#7ab0d8",
+        "name": "lens glint",
+        "group": "optics",
+        "roll": 30,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.07816, 0.036, 0.03792],
+        "radius": 0.02,
+        "height": 0.026,
+        "color": "#2a2c26",
+        "name": "eyepiece",
+        "group": "optics",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.08801, 0.036, 0.05052],
+        "radius": 0.022,
+        "height": 0.008,
+        "color": "#18191b",
+        "name": "eyecup",
+        "group": "optics",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.08309, 0.046, -0.02684],
+        "size": [0.006, 0.01, 0.012],
+        "color": "#18191b",
+        "name": "strap lug",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [0.01231, 0.05, 0.01576],
+        "size": [0.05, 0.014, 0.07],
+        "color": "#43482f",
+        "name": "bridge",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.03078, 0.06, 0.0394],
+        "radius": 0.011,
+        "height": 0.02,
+        "color": "#2a2c26",
+        "name": "focus knob",
+        "group": "body",
+        "roll": 90,
+        "sides": 8,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.00308, 0.0578, -0.00394],
+        "size": [0.022, 0.0008, 0.012],
+        "color": "#c9b860",
+        "name": "reticle badge",
+        "group": "body",
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "pos": [-0.01699, 0.0725, 0.05135],
+        "size": [0.004, 0.001, 0.03],
+        "color": "#d8d8c8",
+        "name": "stencil",
+        "group": "body",
+        "yaw": 38
+      }
+    ]
   },
   "shortName": "MBinos",
   "category": "Electronics"

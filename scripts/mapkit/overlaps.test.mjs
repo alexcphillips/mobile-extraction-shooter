@@ -4,6 +4,7 @@
 // thin parts may cut each other as joints).
 import { describe, expect, it } from 'vitest';
 import { checkMap } from '../map-overlaps.mjs';
+import { buildingKit } from './building.mjs';
 import { box, group, prefab } from './nodes.mjs';
 import { roomWalls } from './rooms.mjs';
 
@@ -121,5 +122,31 @@ describe('the overlap check', () => {
       }),
     );
     expect(kinds([shed('A', 0, 0, 10, 8), bridge, link])).not.toContain('clash');
+  });
+
+  it('takes a wall strip over a window for a wall, not a floor (a lintel is short but thin)', () => {
+    // 0.6 m tall and 0.2 m thick: a roof bearing on it isn't sunk into a floor (the user's
+    // report, 2026-12-04: a garage's roof failed on the strip over its side window)
+    // walls 2.8 m, a window's top at 2.2: the strip over it is 0.6 m, a slab's height
+    const nodes = [
+      ...roomWalls({
+        floor: '#888888',
+        rooms: [{ r: [-3.25, -3.75, 3.25, 3.75], yb: 0, yt: 2.8 }],
+        openings: [{ axis: 'x', c: 3.75, at: 0.5, w: 1.4, y: 1, h: 1.2, glass: '#335566' }],
+        inside: '#999999',
+        outside: '#999999',
+      }),
+      ...buildingKit({ C: {} }).roof('roof', -3.25, 3.25, -3.75, 3.75, 2.8, 25, {
+        roof: '#555555',
+        gable: '#999999',
+      }).nodes,
+    ];
+    expect(kinds([group('Garage', nodes)])).toEqual([]);
+  });
+
+  it('still flags a post sunk into a floor slab', () => {
+    const slab = box(0, 0, 4, 4, 1, 1.2, '#999999', { id: 'slab' });
+    const post = box(1.95, 1.95, 2.05, 2.05, 1.1, 2, '#777777', { id: 'post' });
+    expect(kinds([slab, post])).toEqual(['floor']);
   });
 });

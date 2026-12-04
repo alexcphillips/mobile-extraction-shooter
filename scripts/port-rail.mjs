@@ -14,7 +14,9 @@
 //   at it, being unloaded), a goods door onto the bank, a back door down steps to the coast
 //   road side, so it's a way through. Steps at the bank's west end.
 //
-// In map coordinates. No loot yet: the user's.
+// - Loot and the numbered boxcars: see their notes below.
+//
+// In map coordinates.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
 
@@ -91,10 +93,34 @@ export function railYard({ C }) {
   car('boxcar', 11.5, TB, 'boxcar-3');
   car('flatcar', 33, TB, 'flatcar');
   car('boxcar', 60, TB, 'boxcar-4');
+  // Each boxcar carries its number on both sides, and the shut ones a seal on each door, so a
+  // quest can send you to find one car among them (the user's call). The marker under each
+  // car's middle is in reach from either door.
+  for (const [id, num, x, z, sealed] of BOXCARS) {
+    n.push(...carNumber(`rail-${id}`, num, x, z));
+    if (sealed) n.push(...carSeals(`rail-${id}`, x, z));
+    n.push({ type: 'questMarker', id: `port-quest-car-${num}`, pos: [x, 0, z] });
+  }
   // the corridor between the tracks: a signal, stores dropped off
   n.push(prefab('rail-signal', 37.5, 290, { id: 'rail-signal' }));
   n.push(prefab('wood-pallet-boxes', 52.5, 290.1, { id: 'rail-stores-1', yaw: 8 }));
   n.push(prefab('cable-drum-small', 71.5, 289.9, { id: 'rail-stores-2', yaw: 90 }));
+
+  // --- loot along the yard, besides the shed's crates: a gang's chest by the signal, oil and
+  // hoses by the cable drum, the open boxcar's load (players climb in, the AI doesn't), the
+  // flatcar being unloaded, and the tunnel's lineside relay cabinet (grid electrical, not
+  // office: looting.md)
+  n.push(prefab('tool-chest', 40, 290.3, { id: 'rail-gang-chest' }));
+  n.push(spot('rail-drum-hydraulics', 73.4, 0, 289.7, 'hydraulics', 0.35));
+  n.push(prefab('freight-crate', 76.4, TA, { id: 'rail-boxcar-2-crate', yaw: 90 }, 1.3));
+  n.push(spot('rail-boxcar-2-cargo', 85.2, 1.3, TA + 0.6, 'rail-cargo', 0.4));
+  n.push(spot('rail-flatcar-cargo', 36.5, 1.45, TB, 'rail-cargo', 0.4));
+  n.push(
+    prefab('electrical-cabinet', 4.3, 281.3, {
+      id: 'rail-relay-cabinet',
+      loot: { container: 'electrical-cabinet', mix: GRID_MIX },
+    }),
+  );
 
   // --- the goods shed (x 26.5..37.5, z 297.6..304) on a plinth, its floor at the bank's top
   const FL = 1;
@@ -160,9 +186,102 @@ export function railYard({ C }) {
   n.push(prefab('freight-crate', 33.5, 302.4, { id: 'rail-shed-crate-1', yaw: 5 }, FL));
   n.push(prefab('freight-crate', 35.6, 299.4, { id: 'rail-shed-crate-2', yaw: 90 }, FL));
   n.push(prefab('wood-pallet-boxes', 30.4, 299.2, { id: 'rail-shed-pallet' }, FL));
+  // the clerk's corner under the east window: the waybills
+  n.push(prefab('desk', 37, 302.2, { id: 'rail-shed-desk', yaw: 270 }, FL));
+  n.push(prefab('filing-cabinet', 37.05, 303.5, { id: 'rail-shed-files', yaw: 270 }, FL));
+  // on the first shelf's middle deck (0.95 m)
+  n.push(spot('rail-shed-cargo', sx0 + 0.6, FL + 0.95, 301, 'rail-cargo', 0.4));
   // on the bank, by the flatcar
   n.push(prefab('freight-crate', 27.5, bank[2] + 1, { id: 'rail-bank-crate', yaw: 0 }, FL));
   return n;
+}
+
+/** Grid electrics roll the substation's table (looting.md), as Silver Creek's do. */
+const GRID_MIX = { tables: { substation: 0.8, industrial: 0.2 }, empty: 0.15 };
+
+/** A loose item's spot. */
+const spot = (id, x, y, z, lootTable, chance) => ({
+  type: 'lootSpawn',
+  id,
+  pos: [x, y, z],
+  lootTable,
+  chance,
+});
+
+/** The boxcars: [car id, number, x, z, sealed]. The numbers are what a quest names. */
+const BOXCARS = [
+  ['boxcar-1', '4417', 62.5, RAIL.north, true],
+  ['boxcar-2', '3086', 81, RAIL.north, false],
+  ['boxcar-3', '5520', 11.5, RAIL.south, true],
+  ['boxcar-4', '7193', 60, RAIL.south, true],
+];
+
+const MARKS = '#d8d0c0';
+/** Seven-segment strokes, stencil style (each stroke stops short of the next). */
+const SEGS = {
+  0: 'abcdef',
+  1: 'bc',
+  2: 'abged',
+  3: 'abgcd',
+  4: 'fgbc',
+  5: 'afgcd',
+  6: 'afgedc',
+  7: 'abc',
+  8: 'abcdefg',
+  9: 'abcdfg',
+};
+
+/**
+ * A boxcar's number on both sides, under the marks plate between the end posts (the boxcar
+ * prefab, yaw 0: the north side's plate at x −4.5, the south side's at +4.5), read left to
+ * right from each side. Drawn strokes 1 cm proud of the body (the map kit rounds to cm).
+ */
+function carNumber(id, num, cx, cz) {
+  // a hairline gap between strokes: wider gaps made a 1 read as a colon
+  const [W, H, T, G, GAP] = [0.32, 0.62, 0.07, 0.01, 0.1];
+  const [y0, F] = [2.4, 1.6];
+  const width = num.length * W + (num.length - 1) * GAP;
+  const parts = [];
+  for (const side of [-1, 1]) {
+    // looking at the north side (−z) you face south, so the number runs toward −x
+    const dir = side < 0 ? -1 : 1;
+    const start = cx + side * 4.5 - (dir * width) / 2;
+    const [z0, z1] = side < 0 ? [cz - F - 0.01, cz - F] : [cz + F, cz + F + 0.01];
+    [...num].forEach((digit, k) => {
+      const u0 = start + dir * k * (W + GAP);
+      const xs = (a, b) => (dir > 0 ? [u0 + a, u0 + b] : [u0 - b, u0 - a]);
+      const mid = H / 2;
+      const strokes = {
+        a: [0, W, H - T, H],
+        d: [0, W, 0, T],
+        g: [0, W, mid - T / 2, mid + T / 2],
+        f: [0, T, mid + T / 2 + G, H - T - G],
+        b: [W - T, W, mid + T / 2 + G, H - T - G],
+        e: [0, T, T + G, mid - T / 2 - G],
+        c: [W - T, W, T + G, mid - T / 2 - G],
+      };
+      for (const s of SEGS[digit]) {
+        const [a, b, v0, v1] = strokes[s];
+        const [x0, x1] = xs(a, b);
+        parts.push(
+          drawn(x0, z0, x1, z1, y0 + v0, y0 + v1, MARKS, {
+            id: `${id}-no-${side < 0 ? 'n' : 's'}${k + 1}${s}`,
+          }),
+        );
+      }
+    });
+  }
+  return parts;
+}
+
+/** A yellow seal tag on each door's latch edge (the doors' face is 1.66 m out). */
+function carSeals(id, cx, cz) {
+  return [-1, 1].map((side) => {
+    const [z0, z1] = side < 0 ? [cz - 1.68, cz - 1.66] : [cz + 1.66, cz + 1.68];
+    return drawn(cx + 1.3, z0, cx + 1.36, z1, 2.0, 2.12, '#d8b02a', {
+      id: `${id}-seal-${side < 0 ? 'n' : 's'}`,
+    });
+  });
 }
 
 /** Whether a tree at (x, z) would stand in the yard: on the tracks, the portal or the shed. */

@@ -89,6 +89,17 @@ export interface Overlaps {
  */
 let prefabSolids = new WeakMap<PrefabFile, CompiledNodes>();
 
+/** Whether the node at `path` is a prefab tagged `nature` (trees, rocks, bushes). */
+function isNature(map: MapFile, path: NodePath, prefabs: PrefabLookup): boolean {
+  let nodes: readonly MapNode[] = map.nodes;
+  let n: MapNode | undefined;
+  for (const i of path) {
+    n = nodes[i];
+    nodes = n?.type === 'group' ? n.nodes : [];
+  }
+  return n?.type === 'prefab' && (prefabs.get(n.prefab)?.tags?.includes('nature') ?? false);
+}
+
 export function forgetPrefabSolids(): void {
   prefabSolids = new WeakMap();
 }
@@ -96,6 +107,9 @@ export function forgetPrefabSolids(): void {
 export function findOverlaps(map: MapFile, prefabs: PrefabLookup): Overlaps {
   const placed = placedNodes(map, prefabs);
   const out: Overlaps = { props: [], buildings: [], buried: [] };
+  // Trees and rocks never join anything, so their thin parts get no joint pass: a trunk
+  // through a truck's floor and roof looks, in solids, like a leg through a shelf.
+  const natural = placed.map((p) => isNature(map, p.path, prefabs));
   for (let i = 0; i < placed.length; i++) {
     const a = placed[i]!;
     for (let j = i + 1; j < placed.length; j++) {
@@ -103,10 +117,11 @@ export function findOverlaps(map: MapFile, prefabs: PrefabLookup): Overlaps {
       if (a.buildings.length && b.buildings.length && buildingsOverlap(a, b))
         out.buildings.push([a.path, b.path]);
       if (a.maxX < b.minX || b.maxX < a.minX || a.maxZ < b.minZ || b.maxZ < a.minZ) continue;
+      const joint = natural[i] || natural[j] ? 0 : JOINT;
       if (
         a.solids.some((s) =>
           b.solids.some(
-            (t) => !sameSlab(s, t) && !sameRun(s, t) && solidsOverlap(s, t, PROP_TOLERANCE, JOINT),
+            (t) => !sameSlab(s, t) && !sameRun(s, t) && solidsOverlap(s, t, PROP_TOLERANCE, joint),
           ),
         )
       )
@@ -196,6 +211,9 @@ export function solidsOverlap(a: Solid, b: Solid, tolerance: number, joint = 0):
     const c = Math.cos(yaw);
     const s = Math.sin(yaw);
     let thin = height <= joint ? 1 : 0;
+    // Which solid makes each thin side thin by lying wholly inside the other across it.
+    const whole: ('a' | 'b' | null)[] = [];
+    const thick = { a: true, b: true };
     for (const [ax, az] of [
       [c, -s],
       [s, c],
@@ -208,9 +226,31 @@ export function solidsOverlap(a: Solid, b: Solid, tolerance: number, joint = 0):
       axis++;
       if (cut <= tolerance) return false;
       // How deep the shared part is: no more than either solid is thick.
-      if (Math.min(cut, 2 * ra, 2 * rb) <= joint) thin++;
+      const depth = Math.min(cut, 2 * ra, 2 * rb);
+      if (depth <= joint) {
+        thin++;
+        whole.push(
+          2 * rb <= joint && cut >= 2 * rb - tolerance
+            ? 'b'
+            : 2 * ra <= joint && cut >= 2 * ra - tolerance
+              ? 'a'
+              : null,
+        );
+      }
+      if (2 * ra <= joint) thick.a = false;
+      if (2 * rb <= joint) thick.b = false;
     }
-    if (thin >= 2) isJoint = true;
+    // A post: one slim part standing wholly inside a solid that's thick both ways, through
+    // more than a slab's height (a tree's trunk through a truck, a pole through a car). Its
+    // two thin sides are both its own, where a corner's come one from each wall, and a leg
+    // through a shelf is thin in height too.
+    const post =
+      height > joint &&
+      whole.length === 2 &&
+      whole[0] !== null &&
+      whole[0] === whole[1] &&
+      thick[whole[0] === 'a' ? 'b' : 'a'];
+    if (thin >= 2 && !post) isJoint = true;
   }
   return !isJoint;
 }

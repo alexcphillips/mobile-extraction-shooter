@@ -391,6 +391,45 @@ describe('railings', () => {
     expect(findOverlaps(twice, new Map()).props).toHaveLength(1);
   });
 
+  it('let a post standing inside something thick warn, but not a corner or a leg', () => {
+    const at = (nodes: Box[]) => findOverlaps({ ...newMap('t', 'T', 40, 4), nodes }, new Map());
+    const truck: Box = { type: 'box', pos: [5, 0, 0], size: [3.6, 3, 10], color: '#fff' };
+    const trunk: Box = { type: 'box', pos: [5.5, 0, 1], size: [0.4, 4, 0.4], color: '#000' };
+    expect(at([truck, trunk]).props).toHaveLength(1);
+    // walls meeting at a corner: each thin side is a different wall's
+    const wallX: Box = { type: 'box', pos: [2.5, 0, 0], size: [5, 3, 0.2], color: '#fff' };
+    const wallZ: Box = { type: 'box', pos: [0.1, 0, 2.5], size: [0.2, 3, 5], color: '#fff' };
+    expect(at([wallX, wallZ]).props).toEqual([]);
+    // a leg through a shelf: the shelf is thin in height
+    const shelf: Box = { type: 'box', pos: [5, 1, 0], size: [2, 0.04, 0.5], color: '#fff' };
+    const leg: Box = { type: 'box', pos: [4.1, 0, 0], size: [0.05, 2, 0.05], color: '#000' };
+    expect(at([shelf, leg]).props).toEqual([]);
+    // a post butted shallowly into a wall's face
+    const post: Box = { type: 'box', pos: [2, 0, 0.15], size: [0.3, 2, 0.3], color: '#000' };
+    expect(at([wallX, post]).props).toEqual([]);
+  });
+
+  it('give trees no joint pass: a trunk through a floor and a roof warns', () => {
+    const tree = {
+      formatVersion: 3,
+      id: 'tree',
+      name: 'Tree',
+      tags: ['nature'],
+      nodes: [{ type: 'box', pos: [0, 0, 0], size: [0.4, 6, 0.4], color: '#000' }],
+    };
+    const prefabs = new Map([['tree', tree]]) as unknown as Parameters<typeof findOverlaps>[1];
+    const deck: Box = { type: 'box', pos: [5, 0.5, 0], size: [3.6, 0.2, 10], color: '#fff' };
+    const roof: Box = { type: 'box', pos: [5, 3.4, 0], size: [3.6, 0.2, 10], color: '#fff' };
+    const map = {
+      ...newMap('t', 'T', 40, 4),
+      nodes: [deck, roof, { type: 'prefab', prefab: 'tree', pos: [5.5, 0, 1] }],
+    } as Parameters<typeof findOverlaps>[0];
+    expect(findOverlaps(map, prefabs).props).toHaveLength(2);
+    // the same post as plain geometry is a leg through two shelves
+    const leg: Box = { type: 'box', pos: [5.5, 0, 1], size: [0.4, 6, 0.4], color: '#000' };
+    expect(findOverlaps({ ...map, nodes: [deck, roof, leg] }, prefabs).props).toEqual([]);
+  });
+
   it('are found to cut gaps in, and a gap cuts them through', () => {
     const [rail] = edgeRailing(floor(), [4.8, 0.2, 0], 1.1, '#000');
     expect(isRailing(rail!)).toBe(true);

@@ -40,7 +40,8 @@ import { pavingRects } from './port-paving.mjs';
 import { canteen, lockupCourt, tallyShed, weighbridge } from './port-truckyard.mjs';
 import { chandlery, netStore } from './port-eastquay.mjs';
 import { scrapYard, tireShop, weldingShop } from './port-backlane.mjs';
-import { radarCompound } from './port-radar.mjs';
+import { radarApproach, radarCompound } from './port-radar.mjs';
+import { cottage, garage, ringHouse, toolShed, villageStore } from './port-hamlet.mjs';
 import { PLOT_AT, harborPlot, ringVerge } from './port-plot.mjs';
 import { storageYard } from './port-storage-yard.mjs';
 import { inRailYard, railYard } from './port-rail.mjs';
@@ -733,10 +734,10 @@ const PLACES = [
     name: 'North Checkpoint',
     nodes: [group('Checkpoint', checkpoint({ C, rx: img(1062, 0)[0], w: 8 }))],
     extra: [
-      // the booth keeps its 5.85 m from the barrier's line (the checkpoint is built in meters)
+      // the booth keeps its 5.87 m from the barrier's line (the checkpoint is built in meters)
       prefab(
         'guard-booth',
-        r2(img(1062, 0)[0] + 5.85),
+        r2(img(1062, 0)[0] + 5.87), // 2 cm clear of the boom's end, which lay in its wall's face
         img(0, 40)[1],
         { id: 'cp-booth', yaw: 90 },
         0.2,
@@ -860,28 +861,27 @@ const PLACES = [
     nodes: [
       turned(
         'Hamlet house',
-        house({ C, id: 'hamlet-house', name: 'House', L: 12, D: 8 }),
+        cottage({ C, id: 'hamlet-house' }),
         old(81.5, 154.9),
         [1, 0],
       ),
       turned(
         'Hamlet shed',
-        hut({ C, id: 'hamlet-shed', name: 'Shed', L: 8, D: 6 }),
+        toolShed({ C, id: 'hamlet-shed' }),
         old(62.4, 155.6),
         [1, 0],
       ),
       turned(
         'Hamlet garage',
-        hut({ C, id: 'hamlet-garage', name: 'Garage', L: 8, D: 6 }),
+        garage({ C, id: 'hamlet-garage' }),
         old(104.1, 150.5), // north of the knoll's slope
-        [1, 0],
+        [0, 1], // its front (+x) to the road
       ),
-      turned(
-        'Hamlet store',
-        hut({ C, id: 'hamlet-store', name: 'Store', L: 9, D: 5 }),
-        old(102.6, 183.2),
-        [1, 0],
-      ),
+      // facing the road north of it, set and turned by the user in the editor (2026-12-04)
+      group('Hamlet store', villageStore({ C, id: 'hamlet-store' }), {
+        pos: [78, 0, 143.5],
+        yaw: -165,
+      }),
     ],
     label: [611, 330],
   },
@@ -891,6 +891,7 @@ const PLACES = [
     name: 'Radar Compound',
     nodes: [
       group('Compound', radarCompound({ C }), { pos: [r2(KNOLL.x - 1.5), 0, r2(KNOLL.z - 47)] }),
+      group('Approach', radarApproach()),
     ],
     label: [640, 100],
   },
@@ -932,7 +933,7 @@ const HOUSES = [
     'House ring',
     [643.5, 467],
     90,
-    house({ C, id: 'house-ring', name: 'House', L: mi(46), D: mi(37) }),
+    ringHouse({ C, id: 'house-ring' }),
   ),
   fitted(
     'House north 1',

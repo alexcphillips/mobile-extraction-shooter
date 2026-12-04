@@ -8,8 +8,226 @@
   "weight": 1.5,
   "rarity": "epic",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.002, 0],
+        "size": [0.3, 0.0039, 0.24],
+        "color": "#c4a032",
+        "name": "ply",
+        "group": "sheet"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.006, 0],
+        "size": [0.298, 0.0039, 0.238],
+        "color": "#9a7a20",
+        "name": "ply",
+        "group": "sheet"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.01, 0],
+        "size": [0.3, 0.0039, 0.24],
+        "color": "#c4a032",
+        "name": "ply",
+        "group": "sheet"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.014, 0],
+        "size": [0.298, 0.0039, 0.238],
+        "color": "#9a7a20",
+        "name": "ply",
+        "group": "sheet"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0165, 0],
+        "size": [0.3, 0.001, 0.24],
+        "color": "#d8b440",
+        "name": "face",
+        "group": "sheet"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.133, 0.0172, 0],
+        "size": [0.012, 0.236],
+        "color": "#e6c45a",
+        "name": "weave warp",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.1, 0.0172, 0],
+        "size": [0.012, 0.236],
+        "color": "#e6c45a",
+        "name": "weave warp",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.067, 0.0172, 0],
+        "size": [0.012, 0.236],
+        "color": "#e6c45a",
+        "name": "weave warp",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.034, 0.0172, 0],
+        "size": [0.012, 0.236],
+        "color": "#e6c45a",
+        "name": "weave warp",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.001, 0.0172, 0],
+        "size": [0.012, 0.236],
+        "color": "#e6c45a",
+        "name": "weave warp",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0.032, 0.0172, 0],
+        "size": [0.012, 0.236],
+        "color": "#e6c45a",
+        "name": "weave warp",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0.065, 0.0172, 0],
+        "size": [0.012, 0.236],
+        "color": "#e6c45a",
+        "name": "weave warp",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0.098, 0.0172, 0],
+        "size": [0.012, 0.236],
+        "color": "#e6c45a",
+        "name": "weave warp",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0.131, 0.0172, 0],
+        "size": [0.012, 0.236],
+        "color": "#e6c45a",
+        "name": "weave warp",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0174, -0.103],
+        "size": [0.296, 0.012],
+        "color": "#c4a032",
+        "name": "weave weft",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0174, -0.069],
+        "size": [0.296, 0.012],
+        "color": "#c4a032",
+        "name": "weave weft",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0174, -0.035],
+        "size": [0.296, 0.012],
+        "color": "#c4a032",
+        "name": "weave weft",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0174, -0.001],
+        "size": [0.296, 0.012],
+        "color": "#c4a032",
+        "name": "weave weft",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0174, 0.033],
+        "size": [0.296, 0.012],
+        "color": "#c4a032",
+        "name": "weave weft",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0174, 0.067],
+        "size": [0.296, 0.012],
+        "color": "#c4a032",
+        "name": "weave weft",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0174, 0.101],
+        "size": [0.296, 0.012],
+        "color": "#c4a032",
+        "name": "weave weft",
+        "group": "weave"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0176, 0],
+        "points": [
+          [-0.01, 0.02],
+          [-0.01879, 0.04121],
+          [-0.04, 0.05],
+          [-0.06121, 0.04121],
+          [-0.07, 0.02],
+          [-0.06122, -0.00121],
+          [-0.04, -0.01],
+          [-0.01879, -0.00122]
+        ],
+        "color": "#8a6a1a",
+        "name": "bulge",
+        "group": "impact"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0178, 0],
+        "points": [
+          [-0.02471, 0.02473],
+          [-0.03417, 0.0349],
+          [-0.04801, 0.03385],
+          [-0.05582, 0.02237],
+          [-0.05172, 0.00911],
+          [-0.03879, 0.00405],
+          [-0.02677, 0.011]
+        ],
+        "color": "#e6c45a",
+        "name": "frayed",
+        "group": "impact"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.018, 0],
+        "points": [
+          [-0.033, 0.02],
+          [-0.0365, 0.02606],
+          [-0.0435, 0.02606],
+          [-0.047, 0.02],
+          [-0.0435, 0.01394],
+          [-0.0365, 0.01394]
+        ],
+        "color": "#c97b45",
+        "name": "round",
+        "group": "impact"
+      }
+    ]
   },
+  "view": "top",
   "shortName": "Kevlar sheet",
   "category": "Industrial"
 }

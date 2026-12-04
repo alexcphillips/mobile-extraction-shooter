@@ -8,7 +8,219 @@
   "weight": 0.5,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "rings": [
+          [0, 0.04, 0.04],
+          [0.006, 0.046, 0.046],
+          [0.19, 0.046, 0.046],
+          [0.205, 0.04, 0.04],
+          [0.215, 0.024, 0.024]
+        ],
+        "color": "#c8241e",
+        "name": "cylinder",
+        "group": "body",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0114, 0.11, -0.01975],
+        "size": [0.05, 0.1, 0.001],
+        "color": "#f2f2ee",
+        "name": "label",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01175, 0.145, -0.02035],
+        "size": [0.04, 0.01, 0.0006],
+        "color": "#c8241e",
+        "name": "label text",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01175, 0.128, -0.02035],
+        "size": [0.034, 0.004, 0.0006],
+        "color": "#1b1c1e",
+        "name": "label text",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01175, 0.112, -0.02035],
+        "size": [0.03, 0.004, 0.0006],
+        "color": "#1b1c1e",
+        "name": "label text",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01175, 0.096, -0.02035],
+        "size": [0.034, 0.004, 0.0006],
+        "color": "#1b1c1e",
+        "name": "label text",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02214, 0.075, -0.01435],
+        "size": [0.009, 0.009, 0.0006],
+        "color": "#3a7ad0",
+        "name": "class icon",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01175, 0.075, -0.02035],
+        "size": [0.009, 0.009, 0.0006],
+        "color": "#e8c43a",
+        "name": "class icon",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.00136, 0.075, -0.02635],
+        "size": [0.009, 0.009, 0.0006],
+        "color": "#3fa05a",
+        "name": "class icon",
+        "group": "body",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.222, 0],
+        "radius": 0.012,
+        "height": 0.014,
+        "color": "#1b1c1e",
+        "name": "neck",
+        "group": "valve",
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.001, 0.235, 0.00173],
+        "size": [0.02, 0.016, 0.03],
+        "color": "#1b1c1e",
+        "name": "valve body",
+        "group": "valve",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.016, 0.232, 0.02771],
+        "size": [0.016, 0.006, 0.05],
+        "color": "#1b1c1e",
+        "name": "handle",
+        "group": "valve",
+        "pitch": -6,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.014, 0.25, 0.02425],
+        "size": [0.016, 0.006, 0.05],
+        "color": "#1b1c1e",
+        "name": "lever",
+        "group": "valve",
+        "pitch": 16,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.008, 0.238, -0.01386],
+        "radius": 0.008,
+        "height": 0.004,
+        "color": "#c9ced4",
+        "name": "gauge",
+        "group": "valve",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.00752, 0.24, -0.01702],
+        "size": [0.006, 0.003, 0.0006],
+        "color": "#3fa05a",
+        "name": "gauge green",
+        "group": "valve",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.003, 0.243, 0.0052],
+        "size": [0.03, 0.002, 0.002],
+        "color": "#c9ced4",
+        "name": "pin",
+        "group": "valve",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01859, 0.232, -0.0038],
+        "size": [0.002, 0.016, 0.012],
+        "color": "#e8c43a",
+        "name": "pin tag",
+        "group": "valve",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01788, 0.216, -0.02303],
+        "radius": 0.005,
+        "height": 0.04391,
+        "color": "#1b1c1e",
+        "name": "hose",
+        "group": "hose",
+        "sides": 5,
+        "pitch": 136.78422,
+        "yaw": 116.18593
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0367, 0.14, -0.03043],
+        "radius": 0.005,
+        "height": 0.12,
+        "color": "#1b1c1e",
+        "name": "hose run",
+        "group": "hose",
+        "sides": 5,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0367, 0.07, -0.03043],
+        "radius": 0.007,
+        "height": 0.024,
+        "color": "#1b1c1e",
+        "name": "nozzle",
+        "group": "hose",
+        "sides": 6,
+        "radiusTop": 0.005,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.03411, 0.15, -0.02893],
+        "size": [0.008, 0.006, 0.014],
+        "color": "#a51c18",
+        "name": "hose clip",
+        "group": "hose",
+        "yaw": 30
+      }
+    ]
   },
   "category": "Household"
 }

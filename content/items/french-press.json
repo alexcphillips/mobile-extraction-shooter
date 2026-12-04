@@ -8,7 +8,189 @@
   "weight": 0.5,
   "rarity": "uncommon",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.008, 0],
+        "radius": 0.046,
+        "height": 0.016,
+        "color": "#c9ced4",
+        "name": "base",
+        "group": "frame",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.07, 0],
+        "radius": 0.04,
+        "height": 0.11,
+        "color": "#3a1f12",
+        "name": "coffee",
+        "group": "carafe",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.1258, 0],
+        "radius": 0.0401,
+        "height": 0.0016,
+        "color": "#8a5a34",
+        "name": "crema",
+        "group": "carafe",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.16, 0],
+        "radius": 0.0405,
+        "height": 0.066,
+        "color": "#dfeaee",
+        "name": "glass top",
+        "group": "carafe",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.03802, 0.15, -0.01385],
+        "size": [0.006, 0.05, 0.001],
+        "color": "#ffffff",
+        "name": "glass glint",
+        "group": "carafe",
+        "yaw": 70
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.13, 0],
+        "radius": 0.0402,
+        "height": 0.003,
+        "color": "#a9b0b8",
+        "name": "filter",
+        "group": "plunger",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.021, 0.1, -0.03637],
+        "size": [0.006, 0.18, 0.002],
+        "color": "#c9ced4",
+        "name": "frame strut",
+        "group": "frame",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.03637, 0.1, -0.021],
+        "size": [0.006, 0.18, 0.002],
+        "color": "#c9ced4",
+        "name": "frame strut",
+        "group": "frame",
+        "yaw": -60
+      },
+      {
+        "type": "box",
+        "pos": [0.021, 0.1, 0.03637],
+        "size": [0.006, 0.18, 0.002],
+        "color": "#c9ced4",
+        "name": "frame strut",
+        "group": "frame",
+        "yaw": -150
+      },
+      {
+        "type": "box",
+        "pos": [-0.03637, 0.1, 0.021],
+        "size": [0.006, 0.18, 0.002],
+        "color": "#c9ced4",
+        "name": "frame strut",
+        "group": "frame",
+        "yaw": -240
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.188, 0],
+        "radius": 0.043,
+        "height": 0.008,
+        "color": "#c9ced4",
+        "name": "top band",
+        "group": "frame",
+        "sides": 10,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.198, 0],
+        "radius": 0.044,
+        "height": 0.01,
+        "color": "#a9b0b8",
+        "name": "lid",
+        "group": "plunger",
+        "sides": 10,
+        "radiusTop": 0.04,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.023, 0.19, -0.03984],
+        "size": [0.014, 0.008, 0.01],
+        "color": "#c9ced4",
+        "name": "spout",
+        "group": "frame",
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.225, 0],
+        "radius": 0.003,
+        "height": 0.05,
+        "color": "#c9ced4",
+        "name": "rod",
+        "group": "plunger",
+        "sides": 5,
+        "yaw": 30
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.254, 0],
+        "radius": 0.01,
+        "height": 0.012,
+        "color": "#1d1e20",
+        "name": "knob",
+        "group": "plunger",
+        "sides": 6,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.05629, 0.12, -0.0325],
+        "size": [0.012, 0.11, 0.02],
+        "color": "#1d1e20",
+        "name": "handle",
+        "group": "frame",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.0459, 0.17, -0.0265],
+        "size": [0.022, 0.012, 0.016],
+        "color": "#c9ced4",
+        "name": "handle arm",
+        "group": "frame",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.0459, 0.07, -0.0265],
+        "size": [0.022, 0.012, 0.016],
+        "color": "#c9ced4",
+        "name": "handle arm",
+        "group": "frame",
+        "yaw": 30
+      }
+    ]
   },
   "category": "Household"
 }

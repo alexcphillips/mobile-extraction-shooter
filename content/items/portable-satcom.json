@@ -8,7 +8,259 @@
   "weight": 3,
   "rarity": "legendary",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0.015, 0.03, 0.02598],
+        "size": [0.22, 0.06, 0.16],
+        "corners": [0.012, 0.012, 0.012, 0.012],
+        "color": "#3a3f2e",
+        "name": "case",
+        "group": "case",
+        "segments": 2,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.015, 0.06, 0.02598],
+        "size": [0.2, 0.0012, 0.14],
+        "color": "#2c3023",
+        "name": "case lid line",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0133, 0.0612, 0.07696],
+        "size": [0.06, 0.001, 0.035],
+        "color": "#9fb08a",
+        "name": "display",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.03982, 0.0616, 0.02897],
+        "size": [0.01, 0.002, 0.008],
+        "color": "#18191b",
+        "name": "key",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.05194, 0.0616, 0.02197],
+        "size": [0.01, 0.002, 0.008],
+        "color": "#18191b",
+        "name": "key",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.06407, 0.0616, 0.01497],
+        "size": [0.01, 0.002, 0.008],
+        "color": "#18191b",
+        "name": "key",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.04582, 0.0616, 0.03936],
+        "size": [0.01, 0.002, 0.008],
+        "color": "#18191b",
+        "name": "key",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.05794, 0.0616, 0.03236],
+        "size": [0.01, 0.002, 0.008],
+        "color": "#18191b",
+        "name": "key",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.07007, 0.0616, 0.02536],
+        "size": [0.01, 0.002, 0.008],
+        "color": "#18191b",
+        "name": "key",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0103, 0.0618, 0.08216],
+        "size": [0.03, 0.0005, 0.004],
+        "color": "#2a3a20",
+        "name": "signal bars",
+        "group": "case",
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.00252, 0.13726, -0.00437],
+        "size": [0.2, 0.012, 0.17],
+        "color": "#d8d8d0",
+        "name": "antenna panel",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.07701, 0.09407, -0.00138],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#7a7f7a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0389, 0.09407, -0.02338],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#8a8f8a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0008, 0.09407, -0.04538],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#7a7f7a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.03731, 0.09407, -0.06738],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#8a8f8a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.06376, 0.13647, 0.02156],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#8a8f8a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.02566, 0.13647, -0.00044],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#7a7f7a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.01245, 0.13647, -0.02244],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#8a8f8a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.05055, 0.13647, -0.04444],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#7a7f7a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.05051, 0.17887, 0.04451],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#7a7f7a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.01241, 0.17887, 0.02251],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#8a8f8a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.0257, 0.17887, 0.00051],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#7a7f7a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.0638, 0.17887, -0.02149],
+        "size": [0.032, 0.001, 0.04],
+        "color": "#8a8f8a",
+        "name": "patch",
+        "group": "antenna",
+        "pitch": -58,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [-0.0225, 0.064, -0.03897],
+        "size": [0.18, 0.008, 0.012],
+        "color": "#2c3023",
+        "name": "hinge",
+        "group": "antenna",
+        "yaw": 30
+      },
+      {
+        "type": "slab",
+        "pos": [0.12758, 0.008, -0.03902],
+        "size": [0.03, 0.016, 0.12],
+        "corners": [0.012, 0.012, 0.012, 0.012],
+        "color": "#18191b",
+        "name": "handset",
+        "group": "handset",
+        "segments": 1,
+        "yaw": 30
+      },
+      {
+        "type": "box",
+        "pos": [0.12758, 0.0165, -0.03902],
+        "size": [0.012, 0.002, 0.02],
+        "color": "#3a3d41",
+        "name": "ptt",
+        "group": "handset",
+        "yaw": 30
+      }
+    ]
   },
   "shortName": "Satcom",
   "category": "Electronics"

@@ -8,7 +8,279 @@
   "weight": 0.3,
   "rarity": "common",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "slab",
+        "pos": [0, 0.008, 0],
+        "size": [0.08, 0.016, 0.13],
+        "corners": [0.006, 0.006, 0.006, 0.006],
+        "color": "#9aa0a7",
+        "name": "housing",
+        "group": "body",
+        "segments": 2
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0164, 0.01],
+        "size": [0.068, 0.001, 0.1],
+        "color": "#7d848c",
+        "name": "face",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0172, -0.03],
+        "size": [0.05, 0.0008, 0.016],
+        "color": "#1d3a2a",
+        "name": "screen",
+        "group": "body"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0178, -0.03],
+        "size": [0.03, 0.004],
+        "color": "#5ae08a",
+        "name": "screen text",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [-0.018, 0.0174, -0.008],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.018, 0.0181, -0.008],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0174, -0.008],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0181, -0.008],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0.018, 0.0174, -0.008],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [0.018, 0.0181, -0.008],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [-0.018, 0.0174, 0.008],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.018, 0.0181, 0.008],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0174, 0.008],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0181, 0.008],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0.018, 0.0174, 0.008],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [0.018, 0.0181, 0.008],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [-0.018, 0.0174, 0.024],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.018, 0.0181, 0.024],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0174, 0.024],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0181, 0.024],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0.018, 0.0174, 0.024],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [0.018, 0.0181, 0.024],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [-0.018, 0.0174, 0.04],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.018, 0.0181, 0.04],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0174, 0.04],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0181, 0.04],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [0.018, 0.0174, 0.04],
+        "size": [0.014, 0.001, 0.012],
+        "color": "#d8dde3",
+        "name": "key",
+        "group": "keys"
+      },
+      {
+        "type": "panel",
+        "pos": [0.018, 0.0181, 0.04],
+        "size": [0.003, 0.004],
+        "color": "#1d1e20",
+        "name": "key mark",
+        "group": "keys"
+      },
+      {
+        "type": "box",
+        "pos": [-0.02, 0.0172, -0.05],
+        "size": [0.004, 0.0008, 0.004],
+        "color": "#e23b3b",
+        "name": "led red",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [-0.01, 0.0172, -0.05],
+        "size": [0.004, 0.0008, 0.004],
+        "color": "#3fd06a",
+        "name": "led green",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [0.014, 0.0172, -0.05],
+        "size": [0.026, 0.0008, 0.008],
+        "color": "#1d1e20",
+        "name": "card reader",
+        "group": "body"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0166, -0.058],
+        "radius": 0.0025,
+        "height": 0.001,
+        "color": "#7d848c",
+        "name": "tamper screw",
+        "group": "body",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0166, 0.058],
+        "radius": 0.0025,
+        "height": 0.001,
+        "color": "#7d848c",
+        "name": "tamper screw",
+        "group": "body",
+        "sides": 6
+      }
+    ]
   },
+  "view": "top",
   "category": "Industrial"
 }

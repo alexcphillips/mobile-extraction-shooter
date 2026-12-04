@@ -8,8 +8,143 @@
   "weight": 0.1,
   "rarity": "rare",
   "model": {
-    "parts": [{ "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.07, 0.14], "color": "#a08a40" }]
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.022, 0],
+        "radius": 0.022,
+        "height": 0.26,
+        "color": "#efe2c0",
+        "name": "scroll",
+        "group": "scroll",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01816, 0.022, -0.12923],
+        "radius": 0.02,
+        "height": 0.001,
+        "color": "#dccb9e",
+        "name": "scroll end",
+        "group": "scroll",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01823, 0.022, -0.12973],
+        "radius": 0.011,
+        "height": 0.001,
+        "color": "#efe2c0",
+        "name": "spiral",
+        "group": "scroll",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01816, 0.022, 0.12923],
+        "radius": 0.02,
+        "height": 0.001,
+        "color": "#dccb9e",
+        "name": "scroll end",
+        "group": "scroll",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.01823, 0.022, 0.12973],
+        "radius": 0.011,
+        "height": 0.001,
+        "color": "#efe2c0",
+        "name": "spiral",
+        "group": "scroll",
+        "pitch": 90,
+        "sides": 8,
+        "yaw": 8
+      },
+      {
+        "type": "box",
+        "pos": [0.01525, 0.0385, -0.00214],
+        "size": [0.012, 0.0012, 0.258],
+        "color": "#dccb9e",
+        "name": "edge lip",
+        "group": "scroll",
+        "roll": -30,
+        "yaw": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00139, 0.022, 0.0099],
+        "radius": 0.0232,
+        "height": 0.014,
+        "color": "#b8222c",
+        "name": "ribbon",
+        "group": "ribbon",
+        "pitch": 90,
+        "sides": 10,
+        "yaw": 8
+      },
+      {
+        "type": "box",
+        "pos": [0.01815, 0.0012, 0.04289],
+        "size": [0.012, 0.0012, 0.05],
+        "color": "#b8222c",
+        "name": "ribbon tail",
+        "group": "ribbon",
+        "yaw": 28
+      },
+      {
+        "type": "box",
+        "pos": [-0.00562, 0.0012, 0.04623],
+        "size": [0.012, 0.0012, 0.05],
+        "color": "#b8222c",
+        "name": "ribbon tail",
+        "group": "ribbon",
+        "yaw": -12
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00139, 0.045, 0.0099],
+        "radius": 0.017,
+        "height": 0.004,
+        "color": "#9c1e26",
+        "name": "wax seal",
+        "group": "seal",
+        "sides": 8,
+        "yaw": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00139, 0.0475, 0.0099],
+        "radius": 0.01,
+        "height": 0.001,
+        "color": "#7a1820",
+        "name": "seal emblem",
+        "group": "seal",
+        "sides": 6,
+        "yaw": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00139, 0.0482, 0.0099],
+        "radius": 0.005,
+        "height": 0.001,
+        "color": "#d4ab4a",
+        "name": "seal crown",
+        "group": "seal",
+        "sides": 5,
+        "yaw": 8
+      }
+    ]
   },
+  "view": "top",
   "shortName": "Decree",
   "category": "Intel"
 }
