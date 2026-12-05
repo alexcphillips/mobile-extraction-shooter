@@ -202,6 +202,64 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
     n.push(prefab('car', x, z, { id: `mg-lift-car-${k}`, yaw: 90 }, 1.7));
   }
   n.push(prefab('container-truck', hx - 10, 14, { id: 'mg-truck', yaw: 90 }));
+
+  // The hall: a bench and tool chests along the range wall (clear of its doors and the stair
+  // foot), cover at the north doors and across the hall's west half, tires by the east door.
+  const at = (name, x, z, id, yaw = 0, y = 0) =>
+    n.push(prefab(name, x, z, { id, ...(yaw ? { yaw } : {}) }, y));
+  at('workbench', SX + 0.5, -9, 'mg-bench', 90);
+  at('tool-chest', SX + 0.35, -6.2, 'mg-tool-chest-1', 90);
+  at('tool-chest', SX + 0.35, 6.8, 'mg-tool-chest-2', 90);
+  at('pallet-variation-1', -4.5, -15, 'mg-hall-pallet-1', 8);
+  at('roll-cage', -4.4, -11.6, 'mg-hall-cage-1', 12);
+  at('roll-cage', -3.4, -11.3, 'mg-hall-cage-2', 4);
+  at('pallet-variation-2', -3.5, 7, 'mg-hall-pallet-2', 15);
+  at('spill-pallet-drums', -6.6, 10.6, 'mg-hall-drums');
+  at('truck-tire-1', 14.6, -8.6, 'mg-tire-1', 0, 0.4);
+  at('truck-tire-1', 14.4, -6.9, 'mg-tire-2', 20, 0.4);
+  at('battery-rack', hx - 0.5, 3, 'mg-battery-rack', -90);
+  at('small-crate', (pit[0] + pit[2]) / 2, pit[1] + 0.9, 'mg-pit-crate', 0, -1);
+  // the parts store: shelves on the west wall, an island to go round, batteries by the wall
+  at('metal-shelving', -hx + 0.4, -16.4, 'mg-parts-shelf-1', 90);
+  at('metal-shelving', -hx + 0.4, -15.1, 'mg-parts-shelf-2', 90);
+  at('metal-shelving', -13.2, -11.15, 'mg-parts-island-1');
+  at('metal-shelving', -12, -11.15, 'mg-parts-island-2');
+  at('metal-shelving', -13.2, -10.6, 'mg-parts-island-3', 180);
+  at('metal-shelving', -12, -10.6, 'mg-parts-island-4', 180);
+  at('battery-rack', -14.6, -6.6, 'mg-parts-batteries', 180);
+  // the office and the lockers
+  at('metal-desk', -11, 4.6, 'mg-office-desk', -90);
+  at('office-chair', -10.1, 4.6, 'mg-office-chair', -90);
+  at('filing-cabinet', -15.6, -5.6, 'mg-office-files-1');
+  at('filing-cabinet', -15, -5.6, 'mg-office-files-2');
+  at('notice-board', -9.8, -5.85, 'mg-office-board', 0, 1.2);
+  for (const [k, z] of [
+    [1, 10],
+    [2, 11.9],
+    [3, 13.8],
+  ])
+    at('locker-bank', -hx + 0.4, z, `mg-lockers-${k}`, 90);
+  at('mall-bench', -12.4, 13, 'mg-lockers-bench', 90);
+  // The mezzanine: the foreman's office, then shelf rows from alternate sides, so no line
+  // runs its length (clear of the stair's arrival and the pallet gate).
+  at('metal-desk', -12.4, -13.4, 'mg-foreman-desk', 90, MZ);
+  at('office-chair', -13.3, -13.4, 'mg-foreman-chair', 90, MZ);
+  at('filing-cabinet', -15.6, -9.6, 'mg-foreman-files', 180, MZ);
+  at('metal-shelving', -15.4, -17.3, 'mg-foreman-shelf', 0, MZ);
+  for (const [k, x, z] of [
+    [1, -15.5, -6],
+    [2, -9.9, 2],
+    [3, -15.5, 7.6],
+    [4, -9.9, 14.6],
+  ]) {
+    at('metal-shelving', x, z - 0.27, `mg-mezz-shelf-${k}a`, 0, MZ);
+    at('metal-shelving', x + (x < -12 ? 1.2 : -1.2), z - 0.27, `mg-mezz-shelf-${k}b`, 0, MZ);
+    at('metal-shelving', x, z + 0.27, `mg-mezz-shelf-${k}c`, 180, MZ);
+    at('metal-shelving', x + (x < -12 ? 1.2 : -1.2), z + 0.27, `mg-mezz-shelf-${k}d`, 180, MZ);
+  }
+  at('stock-cartons', -14.8, 16.6, 'mg-mezz-cartons', 0, MZ);
+  // the compressor room: its panel on the garage's wall
+  at('electrical-panel', hx + 0.22, 7.6, 'mg-link-panel', 90);
   return n;
 }
 
@@ -219,7 +277,7 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
  *   into the bays.
  * - The dispatch annex: two storeys in the yard, a door into the machine bay and one to the
  *   yard; upstairs, windows over the yard and the avenue, an inside stair and an outside one.
- * - A breach in the fabrication bay's east wall, by the gantry rig.
+ * - A breach in the fabrication bay's east wall, onto the alley by the car park.
  */
 export function maintenanceShop({ C, L, D, h = 7 }) {
   const n = [];
@@ -441,16 +499,184 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
     thickness: 0.3,
   });
 
-  // What stays of the bays' dressing.
-  const solid = (id, x0, z0, x1, z1, top, color = C.fence) =>
-    n.push(ided(id, box(x0, z0, x1, z1, 0, top, color)));
-  solid('ms-lathe-1', -33, -6, -27, -4.5, 1.5, C['ship-engine']);
-  solid('ms-lathe-2', -33, 2, -27, 3.5, 1.5, C['ship-engine']);
-  solid('ms-press', -18, -10, -15, -7, 2.4, C.crane);
+  // Dressing. Each bay has its own fight; doorways, the openings between bays, the stair
+  // feet and the lean-to's doors stay clear for the AI.
+  const at = (name, x, z, id, yaw = 0, y = 0) =>
+    n.push(prefab(name, x, z, { id, ...(yaw ? { yaw } : {}) }, y));
+
+  // Bay 1, the machine shop: three rows of machines along z make aisles, each row's gaps
+  // staggered against the next, each aisle broken partway down so none runs the bay's depth.
+  // A rack line in from the north door; the bench run on the south wall; the tool crib in the
+  // south-west corner, steel bars you see through, its gate to the bay and its back door to
+  // the stores.
+  at('lathe', -33, -14, 'ms-row-a-1', 90);
+  at('milling-machine', -33, -8.6, 'ms-row-a-2', 90);
+  at('lathe', -33, -1.8, 'ms-row-a-3', 90);
+  at('milling-machine', -26.5, -13, 'ms-row-b-1', -90);
+  at('lathe', -26.5, -6.2, 'ms-row-b-2', 90);
+  at('milling-machine', -26.5, 1.6, 'ms-row-b-3', -90);
+  at('warehouse-rack-stocked-3', -20, -14.5, 'ms-bay1-rack-1', 90);
+  at('warehouse-rack', -20, -11.6, 'ms-bay1-rack-2', 90);
+  at('lathe', -20, -3.8, 'ms-row-c-1', 90);
+  at('milling-machine', -19.6, 3.6, 'ms-row-c-2', 90);
+  at('engine-stand', -29.8, -4.2, 'ms-aisle-ab', 30);
+  at('roll-cage', -23.2, -1, 'ms-aisle-bc-1', 10);
+  at('roll-cage', -22.4, -0.6, 'ms-aisle-bc-2', -5);
+  at('hydraulic-press', -16, -12.5, 'ms-bay1-press', 90);
+  at('workbench', -29, SZ - 0.5, 'ms-bay1-bench-1', 180);
+  at('workbench', -26.5, SZ - 0.5, 'ms-bay1-bench-2', 180);
+  at('tool-chest', -24.6, SZ - 0.35, 'ms-bay1-tools', 180);
+  at('metal-shelving', -hx + 0.4, -14, 'ms-bay1-shelf-1', 90);
+  at('metal-shelving', -hx + 0.4, -12.7, 'ms-bay1-shelf-2', 90);
+  at('steel-bar-fence', -36.1, 4.5, 'ms-crib-n-1');
+  at('steel-bar-fence', -32.9, 4.5, 'ms-crib-n-2');
+  at('steel-bar-fence', -31.3, 6.2, 'ms-crib-e', 90);
+  at('metal-shelving', -hx + 0.4, 6.4, 'ms-crib-shelf-1', 90);
+  at('metal-shelving', -hx + 0.4, 7.7, 'ms-crib-shelf-2', 90);
+  at('tool-chest', -33.5, 5.1, 'ms-crib-tools-1');
+  at('tool-chest', -32.6, 5.1, 'ms-crib-tools-2');
+  at('workbench', -34, SZ - 0.5, 'ms-crib-bench', 180);
+
+  // Bay 2, the heavy bay: the storage platform over the north entrance, up a stair along the
+  // machine shop's wall (walked under, the AI follows), railed but for a drop gap; a pocket
+  // of stock under it and cover on top, both ways exposed. The truck in the middle, engines
+  // and a bench island round it.
+  const PF = 3.2;
+  const P = [-12.4, -19.025, -4.5, -11.5]; // the platform's x0, z0, x1, z1
+  n.push(ided('ms-platform', box(P[0], P[1], P[2], P[3], PF - 0.2, PF, C.fence)));
+  for (const [k, x, z] of [
+    [1, P[2] - 0.2, P[3] - 0.2],
+    [2, P[2] - 0.2, P[1]],
+    [3, -8, P[3] - 0.2],
+  ])
+    n.push(ided(`ms-platform-col-${k}`, box(x, z, x + 0.2, z + 0.2, 0, PF - 0.2, C.crane)));
+  n.push(ided('ms-platform-rail-e', box(P[2] - 0.1, P[1], P[2], P[3], PF, PF + 1.1, C.crane)));
+  n.push(ided('ms-platform-rail-s1', box(-11.2, P[3] - 0.1, -8.5, P[3], PF, PF + 1.1, C.crane)));
+  n.push(ided('ms-platform-rail-s2', box(-6.5, P[3] - 0.1, P[2], P[3], PF, PF + 1.1, C.crane)));
+  n.push({
+    type: 'stairs',
+    id: 'ms-platform-stairs',
+    color: C.fence,
+    pos: [-11.8, 0, P[3] + 4],
+    yaw: 180,
+    size: [1.2, PF, 8],
+    thickness: 0.3,
+  });
+  at('pallet-variation-1', -10.2, -17, 'ms-under-1');
+  at('stock-crate', -7.4, -17.4, 'ms-under-2', 12);
+  at('truck-tire-1', -6.2, -14.6, 'ms-under-tire-1', 0, 0.4);
+  at('truck-tire-1', -6.2, -12.5, 'ms-under-tire-2', 15, 0.4);
+  at('roll-cage', -10.6, -13.4, 'ms-under-cage');
+  at('wood-pallet-boxes', -10.4, -17.3, 'ms-top-1', 0, PF);
+  at('stock-crate', -7, -17.6, 'ms-top-2', -8, PF);
+  at('cable-drum-small', -9.6, -13.2, 'ms-top-3', 0, PF);
   n.push(prefab('container-truck', 0, -2, { id: 'ms-truck' }));
-  solid('ms-welding-screen-1', 16, -6, 20, -5.9, 2);
-  solid('ms-welding-screen-2', 19.9, -6, 20, -2, 2);
-  solid('ms-plates', 24, 2, 30, 4.5, 1.2);
+  at('engine-stand', 6.5, -12, 'ms-bay2-engine-1', 15);
+  at('engine-stand', 9.5, -14.5, 'ms-bay2-engine-2', -20);
+  at('workbench', 5.8, -6.8, 'ms-bay2-bench-1');
+  at('workbench', 5.8, -7.6, 'ms-bay2-bench-2', 180);
+  // dunnage stacked facing the openings from the other bays, so no line runs the building's length
+  at('lumber-stack-tall', -8.5, 2, 'ms-bay2-dunnage-w', 90);
+  at('lumber-stack-tall', 9, -4, 'ms-bay2-dunnage-e', 90);
+  at('spill-pallet-drums', 10.8, 1.5, 'ms-bay2-drums');
+  at('steel-barrel-pallet-1', -7.5, 5.5, 'ms-bay2-drum-pallet');
+  at('roll-cage', -5, -3, 'ms-bay2-cage', 20);
+  at('forklift', 8, 5.5, 'ms-forklift', -30);
+  at('tool-chest', -11, SZ - 0.45, 'ms-bay2-tools', 180);
+
+  // Bay 3, fabrication: curtained welding booths on the east wall (they hide, they don't
+  // stop rounds), a curtain wall screening the way in from the heavy bay, stock racks you
+  // see between as a lane divider, plate stacks and tables as waist cover, the press.
+  for (const [k, z0, z1] of [
+    [1, -17.2, -13.4],
+    [2, -13.4, -9.6],
+    [3, 4.4, 8.4],
+  ]) {
+    if (k !== 2) at('welding-screen', 36.7, z0, `ms-booth-${k}-n`);
+    at('welding-screen', 36.7, z1, `ms-booth-${k}-s`);
+    at('welding-screen', 35.6, (z0 + z1) / 2 - 0.5, `ms-booth-${k}-front`, 90);
+    at('workbench', hx - 0.5, (z0 + z1) / 2, `ms-booth-${k}-bench`, -90);
+  }
+  at('welding-screen', 17.5, -5.1, 'ms-curtain-1', 90);
+  at('welding-screen', 17.5, -3, 'ms-curtain-2', 90);
+  at('steel-stock-rack', 27, -13, 'ms-stock-rack-1', 90);
+  at('steel-stock-rack', 27, -8, 'ms-stock-rack-2', 90);
+  at('plate-stack', 21, -2, 'ms-plates-1', 90);
+  at('plate-stack', 31, 1, 'ms-plates-2', 8);
+  at('hydraulic-press', 17.5, -14, 'ms-press');
+  at('fab-table', 21.5, -10.5, 'ms-fab-table-1');
+  at('fab-table', 31.5, -4.5, 'ms-fab-table-2', 90);
+  at('workbench', 28.8, SZ - 0.5, 'ms-bay3-bench-1', 180);
+  at('workbench', 31.3, SZ - 0.5, 'ms-bay3-bench-2', 180);
+  at('steel-barrel', 33.6, 3.4, 'ms-drums-1');
+  at('steel-barrel', 34.3, 3.6, 'ms-drums-2');
+  at('cable-drum-small', 16, 6, 'ms-bay3-drum');
+
+  // The lean-to: stores (shelves both walls, an island, cages of stock), office (desks,
+  // files, a bookcase), break room (kitchenette, couch, table), lockers both walls, parts
+  // (shelves, an island, tires).
+  for (const [k, x] of [
+    [1, -34.5],
+    [2, -33.3],
+    [3, -31.5],
+    [4, -30.3],
+  ])
+    at('metal-shelving', x, hz - 0.35, `ms-store-shelf-s${k}`, 180);
+  at('metal-shelving', -30, SZ + 0.35, 'ms-store-shelf-n1');
+  at('metal-shelving', -28.8, SZ + 0.35, 'ms-store-shelf-n2');
+  at('metal-shelving', -25, 14.75, 'ms-store-island-1');
+  at('metal-shelving', -23.8, 14.75, 'ms-store-island-2');
+  at('metal-shelving', -25, 15.3, 'ms-store-island-3', 180);
+  at('metal-shelving', -23.8, 15.3, 'ms-store-island-4', 180);
+  at('roll-cage', -22.4, 17.8, 'ms-store-cage-1');
+  at('roll-cage', -21.4, 17.9, 'ms-store-cage-2', 6);
+  at('stock-cartons', -36.6, 18.1, 'ms-store-cartons');
+  at('stock-wrapped', -36.6, 12.4, 'ms-store-wrapped');
+  at('metal-desk', -12.5, hz - 1.2, 'ms-office-desk', 180);
+  at('office-chair', -12.5, hz - 2.1, 'ms-office-chair', 180);
+  at('metal-desk', -8, 14.6, 'ms-office-desk-2', 90);
+  at('office-chair', -8.9, 14.6, 'ms-office-chair-2', 90);
+  at('filing-cabinet', -9, SZ + 0.4, 'ms-office-files-1');
+  at('filing-cabinet', -8.4, SZ + 0.4, 'ms-office-files-2');
+  at('bookcase-tall', -16.5, hz - 0.3, 'ms-office-bookcase', 180);
+  at('notice-board', -13.5, SZ + 0.15, 'ms-office-board', 0, 1.2);
+  at('table-and-chairs', 1.5, hz - 4, 'ms-break-table');
+  at('vending-machine', 6.9, SZ + 0.55, 'ms-break-vending', 180);
+  at('water-cooler', -1, hz - 0.4, 'ms-break-cooler');
+  at('sink-counter', 5.4, hz - 0.35, 'ms-break-sink', 180);
+  at('couch', -4.2, 14.5, 'ms-break-couch', 90);
+  at('dartboard', 2.5, SZ + 0.12, 'ms-break-darts', 0, 1.3);
+  at('locker-bank', 15, hz - 0.35, 'ms-lockers-1', 180);
+  at('locker-bank', 17, hz - 0.35, 'ms-lockers-2', 180);
+  at('locker-bank', 13.5, SZ + 0.35, 'ms-lockers-3');
+  at('locker-bank', 15.5, SZ + 0.35, 'ms-lockers-4');
+  at('mall-bench', 14.5, 15.2, 'ms-lockers-bench');
+  at('metal-shelving', 30, hz - 0.35, 'ms-parts-shelf-1', 180);
+  at('metal-shelving', 31.2, hz - 0.35, 'ms-parts-shelf-2', 180);
+  at('metal-shelving', 27.5, SZ + 0.35, 'ms-parts-shelf-3');
+  at('metal-shelving', 28.7, SZ + 0.35, 'ms-parts-shelf-4');
+  at('metal-shelving', 33, SZ + 0.35, 'ms-parts-shelf-5');
+  at('metal-shelving', 34.2, SZ + 0.35, 'ms-parts-shelf-6');
+  at('metal-shelving', 31, 14.75, 'ms-parts-island-1');
+  at('metal-shelving', 31, 15.3, 'ms-parts-island-2', 180);
+  at('truck-tire-1', 36.6, 12.3, 'ms-parts-tire-1', 90, 0.4);
+  at('truck-tire-1', 36.6, 13.3, 'ms-parts-tire-2', 90, 0.4);
+  at('cardboard-bale', 34.5, 18.4, 'ms-parts-bale');
+
+  // The control room: the desk under the bay window, a table, the files and a rack.
+  at('monitor-desk', 3, SZ + 0.75, 'ms-control-desk', 180, RT);
+  at('folding-table', 5, 16, 'ms-control-table', 0, RT);
+  at('filing-cabinet', 10.6, SZ + 0.4, 'ms-control-files', 0, RT);
+  at('server-rack', 11.3, hz - 0.6, 'ms-control-rack', -90, RT);
+  // The dispatch annex: the desk and files downstairs, the office upstairs.
+  at('metal-desk', -31.5, -21.4, 'ms-dispatch-desk');
+  at('office-chair', -31.5, -22.3, 'ms-dispatch-chair');
+  at('filing-cabinet', AX[1] - 0.4, -22.4, 'ms-dispatch-files', -90);
+  at('notice-board', -33, AZ + 0.15, 'ms-dispatch-board', 0, 1.2);
+  at('metal-desk', -32.5, -21.2, 'ms-dispatch-up-desk', 180, AF);
+  at('office-chair', -32.5, -20.3, 'ms-dispatch-up-chair', 0, AF);
+  at('metal-shelving', -34, -hz - 0.4, 'ms-dispatch-up-shelf', 180, AF);
+  at('filing-cabinet', AX[1] - 0.4, -20.2, 'ms-dispatch-up-files', -90, AF);
   return n;
 }
 

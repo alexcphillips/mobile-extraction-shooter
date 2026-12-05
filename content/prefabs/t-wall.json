@@ -1,0 +1,107 @@
+{
+  "formatVersion": 3,
+  "id": "t-wall",
+  "name": "T-wall section",
+  "tags": ["military", "structure"],
+  "colors": {
+    "concrete": "#a9a59c",
+    "concrete-dark": "#86827a",
+    "shadow": "#3a3835",
+    "paint": "#c9b458",
+    "steel": "#5b5a57"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.5, 0.32, 1.6],
+      "color": "concrete-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.32, 0],
+      "size": [1.5, 0.2, 1.4],
+      "color": "concrete",
+      "top": [1.5, 0.56]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.52, 0],
+      "size": [1.5, 5.78, 0.36],
+      "color": "concrete",
+      "top": [1.5, 0.24]
+    },
+    {
+      "type": "box",
+      "pos": [-0.75, 0.5, 0],
+      "size": [0.04, 5.75, 0.38],
+      "color": "shadow",
+      "top": [0.04, 0.26],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.5, 0],
+      "size": [0.04, 5.75, 0.38],
+      "color": "shadow",
+      "top": [0.04, 0.26],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.2, 0.168],
+      "size": [1.1, 0.12, 0.01],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 1.75, 0.171],
+      "size": [0.5, 0.32, 0.01],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.2, -0.168],
+      "size": [1.1, 0.12, 0.01],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 1.75, -0.171],
+      "size": [0.5, 0.32, 0.01],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 6.3, 0],
+      "size": [0.05, 0.12, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 6.42, 0],
+      "size": [0.16, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 6.3, 0],
+      "size": [0.05, 0.12, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 6.42, 0],
+      "size": [0.16, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

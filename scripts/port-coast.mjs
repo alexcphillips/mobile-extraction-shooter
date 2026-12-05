@@ -254,13 +254,51 @@ export function boatJetty({ C }) {
   return n;
 }
 
-/** The cash van crash: the van slewed across the lanes, the barriers it knocked aside. */
+/**
+ * The cash van crash (the user's call): the van crashed nose first into the car park's north
+ * wall, through a hole the car park leaves for it, its open rear doors to the junction; the
+ * barriers it knocked aside on the way. In the van's frame (its nose on +z); gen-port places
+ * it at the car park's hole.
+ */
 export function cashVanCrash() {
+  // The van's cargo box: floor top at 0.8, walls' inner faces at x ±1.05, the cab's bulkhead
+  // at z 0.8, the open rear doors at −z (props.md → Armored van). What it was carrying (the
+  // user's call: valuables in transit, not raw cash): a safe bolted to the bulkhead and a
+  // jewelry case on a shelf on the left wall.
+  const FLOOR = 0.8;
+  const SHELF = FLOOR + 1.2;
   return [
     prefab('armored-van', 0, 0, { id: 'cash-van' }),
-    prefab('jersey-barrier', 3.2, 5.4, { id: 'cash-van-barrier-1', yaw: 62 }),
-    prefab('jersey-barrier', -2.6, 6.8, { id: 'cash-van-barrier-2', yaw: -20 }),
-    prefab('jersey-barrier', 5.5, 2.2, { id: 'cash-van-barrier-3', yaw: 95 }),
+    // the safe bolted to the bulkhead, its door to the rear doors: valuables in transit
+    prefab(
+      'office-safe',
+      0,
+      0.42,
+      {
+        id: 'cash-van-safe',
+        yaw: 180,
+        loot: {
+          container: 'office-safe',
+          searched: 'office-safe-open',
+          // jewelry from the container-safe table (mythics are loose only: loot-rules.test)
+          mix: {
+            tables: { 'foreman-jewelry': 1, 'high-value': 0.35, 'craftwork-fine': 0.2 },
+            each: true,
+          },
+        },
+      },
+      FLOOR,
+    ),
+    // the case's shelf at chest height, so you see into the case's open front (ground loot
+    // is taken only in sight), on two drawn brackets
+    { id: 'cash-van-shelf', ...box(-1.04, -1.75, -0.55, -0.85, SHELF - 0.04, SHELF, '#6b6f73') },
+    ...[-1.6, -1.0].map((z, k) => ({
+      id: `cash-van-shelf-bracket-${k + 1}`,
+      ...drawn(-1.04, z - 0.02, -0.7, z + 0.02, SHELF - 0.3, SHELF - 0.04, '#55595d'),
+    })),
+    prefab('jewelry-case', -0.8, -1.3, { id: 'cash-van-jewelry', yaw: 90 }, SHELF),
+    prefab('jersey-barrier', -3.4, -0.6, { id: 'cash-van-barrier-1', yaw: 70 }),
+    prefab('jersey-barrier', 3.4, -2.2, { id: 'cash-van-barrier-2', yaw: 20 }),
   ];
 }
 

@@ -44,6 +44,8 @@ import { chandlery, netStore } from './port-eastquay.mjs';
 import { scrapYard, tireShop, weldingShop } from './port-backlane.mjs';
 import { PLOT_AT, harborPlot, ringVerge } from './port-plot.mjs';
 import { storageYard } from './port-storage-yard.mjs';
+import { CARPARK, carPark } from './port-carpark.mjs';
+import { facade, garageRoof, shopRoofs } from './port-works-exterior.mjs';
 import { inRailYard, railYard } from './port-rail.mjs';
 import { importTs } from './mapkit/import-ts.mjs';
 import { mainWarehouse } from './port-warehouse.mjs';
@@ -105,7 +107,7 @@ const C = {
   workshop: '#6f7f86',
   shed: '#b9b8b0',
   'shed-dark': '#5f6468',
-  maintenance: '#6e7276',
+  maintenance: '#8e979b', // the facility's cladding (its trims: port-works-exterior.mjs)
   offices: '#a9a59b',
   house: '#8a7a68',
   'red-roof': '#9a4a3a',
@@ -569,6 +571,29 @@ const DORMS = {
 };
 
 const TANK_R = r2(m(16));
+// The car park's middle: its west wall's face CARPARK.ALLEY off the Maintenance Facility's
+// east wall (map x 193.47, the fabrication bay's outer face), its east wall short of the
+// south road.
+const CARPARK_AT = [r2(193.47 + CARPARK.ALLEY + 0.1 + CARPARK.HX), 239.25];
+// The cash van: turned CASH_VAN_YAW, its nose 1.5 m through the middle of the car park's hole.
+const CASH_VAN_YAW = 15;
+const CASH_VAN_AT = (() => {
+  const a = (CASH_VAN_YAW * Math.PI) / 180;
+  const back = 4.06 - 1.5; // the van's nose is 4.06 m ahead of its middle
+  const wall = CARPARK_AT[1] - CARPARK.HZ;
+  return [r2(CARPARK_AT[0] + CARPARK.HOLE.at - back * Math.sin(a)), 0, r2(wall - back * Math.cos(a))];
+})();
+// The Maintenance Facility's buildings (scripts/port-works.mjs), built first so their
+// outsides can be dressed from them (scripts/port-works-exterior.mjs).
+const GARAGE_NODES = maintenanceGarage({
+  C,
+  L: mi(93),
+  D: mi(102),
+  pit: GARAGE_PIT_LOCAL,
+  link: GARAGE_LINK,
+});
+const SHOP_NODES = maintenanceShop({ C, L: m(168), D: m(85) });
+const OIL_NODES = oilStore({ C, L: m(41), D: m(23) });
 const PLACES = [
   {
     name: 'Customs Office',
@@ -725,17 +750,40 @@ const PLACES = [
   {
     name: 'Maintenance Facility',
     // square to the map (the user's call), not at the image's few degrees
+    // each with its outside dressed (scripts/port-works-exterior.mjs, the user's call: "should
+    // look like a building"): the workshop's bays under three gables, the garage flat behind
+    // a parapet
     nodes: [
-      fitted(
-        'Garage',
-        [711.5, 676],
-        0,
-        maintenanceGarage({ C, L: mi(93), D: mi(102), pit: GARAGE_PIT_LOCAL, link: GARAGE_LINK }),
-      ),
-      fitted('Workshop', [874.5, 722.5], 0, maintenanceShop({ C, L: m(168), D: m(85) })),
-      fitted('Oil store', [712.5, 753.5], 0, oilStore({ C, L: m(41), D: m(23) })),
+      fitted('Garage', [711.5, 676], 0, [
+        ...GARAGE_NODES,
+        ...facade('mg-ext', GARAGE_NODES, { color: C.maintenance }),
+        ...garageRoof({
+          id: 'mg-ext-roof',
+          hx: mi(93) / 2,
+          hz: mi(102) / 2,
+          top: 8.3,
+          wall: C.maintenance,
+        }),
+      ]),
+      fitted('Workshop', [874.5, 722.5], 0, [
+        ...SHOP_NODES,
+        ...facade('ms-ext', SHOP_NODES, { color: C.maintenance }),
+        ...shopRoofs({
+          id: 'ms-ext-roof',
+          bays: [-m(168) / 2, -12.5, 12.5, m(168) / 2],
+          hz: m(85) / 2,
+          sz: m(85) / 2 - 8,
+          top: 7.3,
+          pitches: [12, 20, 12],
+          stack: [25, m(85) / 2 - 7, 3.25],
+          wall: C.maintenance,
+        }),
+      ]),
+      fitted('Oil store', [712.5, 753.5], 0, [
+        ...OIL_NODES,
+        ...facade('os-ext', OIL_NODES, { color: C.maintenance }),
+      ]),
     ],
-    extra: [placedAt('gantry-crane', [1007, 733], { id: 'maintenance-rig' })],
     label: [900, 660],
   },
   {
@@ -891,10 +939,20 @@ const PLACES = [
     nodes: [group('Substation', SUBSTATION, { pos: [60, 0, 68], yaw: -90 })],
     label: [601, 204],
   },
+  // The car park (the user's call, scripts/port-carpark.mjs): a one-level deck filling the
+  // lot east of the Maintenance Facility, a service alley off the facility's east wall, out
+  // to the south road; shared parking for the facility, the Harbor Offices and the Back Lane.
+  {
+    name: 'Car Park',
+    nodes: [group('Car park deck', carPark({ C, at: CARPARK_AT }), { pos: [CARPARK_AT[0], 0, CARPARK_AT[1]] })],
+    label: [1053, 691.4],
+  },
+  // The cash van crashed nose first into the car park's north wall, at the junction of the
+  // long avenue, the center road and the south road (the user's spot): seen down all three.
   {
     name: 'Cash Van',
-    nodes: [fitted('Cash van crash', [1290, 643], 30, cashVanCrash())],
-    label: [1290, 625],
+    nodes: [group('Cash van crash', cashVanCrash(), { pos: CASH_VAN_AT, yaw: CASH_VAN_YAW })],
+    label: [1060, 615],
   },
   // Small POIs (the user's call): on structures the image shows but doesn't name.
   {
@@ -981,8 +1039,6 @@ const CLUTTER = [
   parked('container-truck', 'truck-storage-pier', [1875, 844]),
   parked('openable-truck', 'truck-fuel', [1152, 350], 90, 0.45),
   // cars
-  // east of the image's row, clear of the maintenance workshop (moved east, at its size)
-  ...[995, 1005, 1015, 1025].map((x, k) => parked('car', `car-maintenance-${k + 1}`, [x, 680])),
   parked('car', 'car-ring', [591, 500]),
   parked('car', 'car-fuel-1', [1112, 322]),
   parked('car', 'car-fuel-2', [1124, 322]),

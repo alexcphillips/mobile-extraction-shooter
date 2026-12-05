@@ -3,18 +3,27 @@
 // its length, z across it with +z to the courtyard, origin at its middle on the ground) and
 // turned to the image's angle.
 //
-// No two blocks or floors alike (the user's call: less symmetry, more tactical):
-// - Each block's corridor runs in segments either side of a full-depth hub, offset from one
-//   another, so no line runs a block's length; rooms of mixed sizes off them.
-// - North block: its stairwell at the west end (where the skybridge lands), the rec room and
-//   lounge in its hub, the infirmary; its second stairwell short of the east end, a room beyond.
-// - South block: a stairwell at its east end and another in its hub; an outside gallery
-//   along its courtyard side upstairs, motel-style, up an outside stair: the fast, exposed way
-//   up against the hidden ones.
-// - West block: the mess hall downstairs; a stairwell at its south end and one in its hub;
-//   the skybridge from its upstairs lobby over the corner to the north block.
-// - The courtyard: drying sheds, a smoking shelter, planter walls and a minibus, so crossing
-//   it is cover to cover.
+// Workers' housing laid out for tactical play (the user's call: no two rooms alike, no
+// corridor of identical cells, no military bunks). Every floor is hand-laid rooms of
+// different sizes and the links between them, so each block plays its own way:
+// - North block, the common block: kitchen and dining split by a serving hatch you vault,
+//   a central hall with an open stair in its middle (seen and shot down from the landing
+//   above), the warden's office as a pass-through to the infirmary, which a vault port from
+//   the rec room also reaches. Three stairs and a collapsed floor at the east end.
+// - South block, the motel block: ground flats each with their own courtyard door, knocked
+//   through to one another, against the corridor; upstairs, motel rooms open onto the
+//   outside gallery (its stair up the west end) and through breaches into each other: an exposed fast route outside, a
+//   slow covered one inside. A collapsed floor drops from the upstairs games room into a
+//   wrecked common room; a locker-room maze below the card room.
+// - West block, the mess block: the mess hall is the big open fight (columns, tables, the
+//   serving line), and a collapse comes down into it from the squat upstairs. Upstairs a
+//   furniture barricade splits the lounge; the north end flat is a dead end on purpose.
+//
+// Link types (TYPES): doors and gaps the AI walks; breaches (holes knocked through, the AI
+// walks them; `big` ones dressed with the wall-breach prefab); ports and hatches are
+// waist-high holes you vault, so the AI can't follow (level-design.md 7) and they also make
+// peeks. Collapses are a slab fallen onto the floor below as a ramp the AI walks; the hole
+// over it is only its upper part, so every edge drops onto the ramp (under 2.7 m).
 //
 // No loot yet: loot comes last, from the user.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
@@ -24,281 +33,661 @@ const ided = (id, node) => ({ id, ...node });
 const G = 3.4; // the ground floor's ceiling
 const U = 3.6; // the upper floor
 const UT = 7; // its ceiling, the roof
-const C2 = 1.2; // half a corridor's width
-const RUN = 6; // a flight's length
+const RAIL = 1.1;
+const GALLERY_RUN = 6; // the south block's outside stair
+// A collapse's hole starts this far up its ramp: the surface there is 0.9 m, so a head going
+// up the slope clears the slab's edge (at 0.4 the capsule caught on it), and every edge of
+// the hole drops under 2.7 m onto the ramp.
+const COLLAPSE_HOLE = 0.25;
+
+/** Openings by type, sizes relative to the floor: w wide, from y up h. */
+const TYPES = {
+  door: { w: 1, h: 2.1, leaf: true },
+  odoor: { w: 1.4, h: 2.3, leaf: true }, // outside doors
+  gallery: { w: 1, h: 2.1, leaf: true }, // upstairs onto the south block's gallery
+  gap: { w: 1.2, h: 2.1 }, // a doorway without its door
+  arch: { w: 2.4, h: 2.4 },
+  breach: { w: 1.3, h: 2 }, // knocked through: the AI walks it
+  big: { w: 3.4, h: 2.9, dress: 'wall-breach' },
+  port: { w: 1, y: 0.85, h: 1 }, // vault through: player only
+  hatch: { w: 2, y: 0.95, h: 1 }, // a serving hatch: vault through, player only
+};
 
 /**
- * Each block's plan: its stairs (a lane, the flight's z, rising +z or −z, which side of the
- * lane is open), and per floor its halls (full-depth rooms) and corridor segments, each side's
- * rooms as [width, kind].
+ * Each block's plan. Rooms: id → [x0, z0, x1, z1, kind, { noWin }] (kind 'stairs' gets no
+ * windows). out: [room, side, at, type] (side n −z, s +z, w −x, e +x). links: [a, b, type,
+ * at, w?] through their shared wall. furn: [prefab, x, z, yaw]. Stairs and collapses:
+ * r [x0, z0, x1, z1] their footprint, dir the way they climb; stairs guard the listed sides
+ * (a wall below, all of it or with `half` its upper half, a rail round the hole above).
  */
-function plans(hx, hz) {
+export function plans(X, Z) {
   return {
     bn: {
       stairs: [
-        { k: 'w', lane: [-hx + 0.2, -hx + 2.4], fz: [-1, 5], dir: -1, open: 1 },
-        { k: 'e', lane: [17.7, 19.9], fz: [-6.5, -0.5], dir: 1, open: 1 },
+        { k: 'w', r: [-29.275, -1, -27.075, 5], dir: '-z', guard: ['e'] },
+        { k: 'hall', r: [-9.5, -1.1, -3.5, 1.1], dir: '+x', guard: ['n', 's'], half: true },
+        { k: 'e', r: [20.6, -0.5, 22.8, 5.5], dir: '-z', guard: ['w'] },
       ],
+      collapses: [{ k: 'e', r: [24.2, -4.5, 26.6, 1.5], dir: '+z' }],
       floors: [
         {
-          halls: [
-            { x0: -hx, x1: -hx + 6, kind: 'stairs', doors: [['z', -hx, -5]] },
-            { x0: -2, x1: 6, kind: 'rec', doors: [['x', hz, 2]] },
-            { x0: 17.5, x1: 23.5, kind: 'stairs', doors: [['x', hz, 21.5]] },
-            { x0: 23.5, x1: hx, kind: 'store', doors: [['z', hx, -1]] },
+          rooms: {
+            sw: [-X, -Z, -23.5, Z, 'stairs'],
+            kit: [-23.5, -Z, -14, -1.5, 'kitchen', { noWin: ['n'] }],
+            din: [-23.5, -1.5, -14, Z, 'dining'],
+            hall: [-14, -Z, 2, Z, 'hall'],
+            off: [2, -Z, 8, -1, 'office'],
+            rec: [2, -1, 12, Z, 'rec'],
+            inf: [8, -Z, 17, -1, 'infirmary'],
+            lau: [12, -1, 17, Z, 'laundry'],
+            se: [17, -Z, 23, Z, 'stairs'],
+            gar: [23, -Z, X, Z, 'store'],
+          },
+          out: [
+            ['sw', 'w', -5, 'odoor'],
+            ['hall', 's', -2, 'odoor'],
+            ['se', 's', 19, 'odoor'],
+            ['gar', 'e', -1, 'odoor'],
           ],
-          segs: [
-            {
-              x0: -hx + 6,
-              x1: -2,
-              cz: -1.6,
-              n: [
-                [5.5, 'dorm'],
-                [5.5, 'dorm'],
-                [4.5, 'wash'],
-                [5.975, 'dorm'],
-              ],
-              s: [
-                [7, 'dorm'],
-                [7, 'dorm'],
-                [7.475, 'dorm'],
-              ],
-            },
-            {
-              x0: 6,
-              x1: 17.5,
-              cz: 1.6,
-              n: [
-                [5.75, 'infirmary'],
-                [5.75, 'infirmary'],
-              ],
-              s: [
-                [3.8, 'laundry'],
-                [3.8, 'store'],
-                [3.9, 'laundry'],
-              ],
-            },
+          links: [
+            ['sw', 'kit', 'door', -5],
+            ['sw', 'din', 'gap', 3.5],
+            ['kit', 'din', 'hatch', -19],
+            ['kit', 'din', 'door', -15.3],
+            ['kit', 'hall', 'door', -5],
+            ['din', 'hall', 'big', 4.5],
+            ['hall', 'off', 'door', -4.5],
+            ['hall', 'rec', 'arch', 4],
+            ['off', 'inf', 'door', -4],
+            ['rec', 'inf', 'port', 10],
+            ['inf', 'lau', 'door', 15],
+            ['rec', 'lau', 'door', 5],
+            ['inf', 'se', 'door', -3],
+            ['lau', 'se', 'gap', 4],
+            ['se', 'gar', 'door', -4],
+          ],
+          furn: [
+            ['mall-bench', -25.3, -7.3, 0],
+            ['kitchen-run', -21.6, -7.455, 0],
+            ['kitchen-run', -19.1, -7.455, 0],
+            ['fridge-v2', -16.6, -7.075, 0],
+            ['bar-counter', -19.5, -4.3, 0],
+            ['dining-set', -20.5, 4.3, 0],
+            ['dining-set', -17, 1.4, 90],
+            ['vending-machine', -22.95, 0, 90],
+            ['couch', -17.5, 7.325, 180],
+            ['vending-machine', -12.2, -7.325, 0],
+            ['vending-machine', -11.1, -7.325, 0],
+            ['service-hutch', -11, 4.2, 90],
+            ['vending-machine', 1.45, 6.9, -90],
+            ['mall-bench', -6, -7.3, 0],
+            ['table-and-chairs', -1, -4.5, 0],
+            ['desk', 5, -7.375, 0],
+            ['office-chair', 5, -6.4, 180],
+            ['filing-cabinet', 3, -1.56, 180],
+            ['filing-cabinet', 3.55, -1.56, 180],
+            ['office-safe', 7.47, -7.3, -90],
+            ['metal-cabinet', 7.47, -1.8, -90],
+            ['pool-table', 7.5, 3.6, 0],
+            ['foosball-table', 4.2, 6.6, 0],
+            ['arcade-cabinet', 11.45, 0.6, -90],
+            ['arcade-cabinet', 11.45, 1.5, -90],
+            ['couch', 3.2, 1.3, 90],
+            ['exam-bed', 10, -6.78, 0],
+            ['exam-bed', 12.3, -6.78, 0],
+            ['exam-bed', 14.6, -6.78, 0],
+            ['medicine-cabinet', 16.75, -5.5, -90],
+            ['medical-crate', 12.5, -3.2, 0],
+            ['crash-cart', 13.4, -1.45, 180],
+            ['clothes-line', 14.8, 3.3, 90],
+            ['metal-shelving', 12.38, 1, 90],
+            ['janitor-cart', 13.2, 7.4, 180],
+            ['locker-bank', 19.5, -7.475, 0],
+            ['metal-shelving', 27, 7.495, 180],
+            ['metal-shelving', 29.095, 4.5, -90],
+            ['ceiling-debris', 25.4, 4.3, 0],
           ],
         },
         {
-          halls: [
-            { x0: -hx, x1: -hx + 6, kind: 'stairs' },
-            { x0: -2, x1: 6, kind: 'lounge' },
-            { x0: 17.5, x1: 23.5, kind: 'stairs' },
-            { x0: 23.5, x1: hx, kind: 'lounge' },
+          rooms: {
+            sw: [-X, -Z, -23.5, Z, 'stairs'],
+            n1: [-23.5, -Z, -18, 0, 'bedroom'],
+            n2: [-18, -Z, -14, 0, 'bath'],
+            ca: [-23.5, 0, -14, 2.5, 'corridor'],
+            s1: [-23.5, 2.5, -17.5, Z, 'twin'],
+            s2: [-17.5, 2.5, -14, Z, 'box room'],
+            land: [-14, -3, 2, 3, 'landing'],
+            tv: [-14, -Z, -5, -3, 'tv'],
+            study: [-5, -Z, 2, -3, 'study'],
+            s3: [-14, 3, -6, Z, 'family'],
+            s4: [-6, 3, 2, Z, 'squat'],
+            cb: [2, -3, 12, -0.5, 'corridor'],
+            e1: [2, -Z, 6, -3, 'bedroom'],
+            e2: [6, -Z, 12, -3, 'bedroom'],
+            e3: [2, -0.5, 7, Z, 'bedroom'],
+            e4: [7, -0.5, 12, Z, 'cards'],
+            gym: [12, -Z, 17, Z, 'gym'],
+            se: [17, -Z, 23, Z, 'stairs'],
+            end: [23, -Z, X, Z, 'squat'],
+          },
+          out: [],
+          links: [
+            ['sw', 'ca', 'gap', 1.8],
+            ['sw', 'n1', 'door', -5],
+            ['n1', 'ca', 'door', -21],
+            ['n1', 'n2', 'door', -6.5],
+            ['n2', 'tv', 'port', -4.5],
+            ['ca', 's1', 'door', -19],
+            ['ca', 's2', 'door', -15.2],
+            ['ca', 'land', 'gap', 0.75],
+            ['s1', 's2', 'breach', 5],
+            ['s2', 's3', 'breach', 5.5],
+            ['land', 'tv', 'arch', -9, 3],
+            ['land', 'study', 'door', -1],
+            ['land', 's3', 'door', -11],
+            ['land', 's4', 'gap', -2.5],
+            ['land', 'cb', 'gap', -2.2],
+            ['cb', 'e1', 'door', 3],
+            ['cb', 'e2', 'door', 9],
+            ['cb', 'e3', 'door', 5.5],
+            ['cb', 'e4', 'door', 11],
+            ['e1', 'e2', 'port', -4.2],
+            ['e3', 'e4', 'breach', 4],
+            ['cb', 'gym', 'gap', -1.2],
+            ['e4', 'gym', 'door', 5],
+            ['gym', 'se', 'door', -5],
+            ['gym', 'se', 'port', 3],
+            ['se', 'end', 'door', -4],
           ],
-          segs: [
-            {
-              x0: -hx + 6,
-              x1: -2,
-              cz: -1.6,
-              n: [
-                [5.5, 'dorm'],
-                [4.5, 'wash'],
-                [5.5, 'dorm'],
-                [5.975, 'dorm'],
-              ],
-              s: [
-                [7.475, 'dorm'],
-                [7, 'dorm'],
-                [7, 'dorm'],
-              ],
-            },
-            {
-              x0: 6,
-              x1: 17.5,
-              cz: 1.6,
-              n: [
-                [5.75, 'dorm'],
-                [5.75, 'dorm'],
-              ],
-              s: [
-                [3.8, 'single'],
-                [3.8, 'store'],
-                [3.9, 'single'],
-              ],
-            },
+          furn: [
+            ['bed-double', -20.5, -6.655, 0],
+            ['nightstand', -22, -7.425, 0],
+            ['wardrobe', -18.45, -3.5, -90],
+            ['floor-rug', -21, -2.6, 0],
+            ['bathtub', -14.53, -6.885, 0],
+            ['toilet', -16.5, -7.42, 0],
+            ['sink-counter', -14.42, -1.8, -90],
+            ['mattress-bed', -22.75, 6.725, 180],
+            ['mattress-bed', -20.5, 6.725, 180],
+            ['footlocker', -20.5, 5.3, 0],
+            ['duffle-bag', -22.7, 3.5, 0],
+            ['metal-shelving', -16.5, 7.495, 180],
+            ['suitcase', -16.6, 3.2, 0],
+            ['tv-unit', -9.5, -7.415, 0],
+            ['couch', -9.5, -5, 180],
+            ['couch', -12.6, -5.8, 90],
+            ['coffee-table', -11, -6.6, 0],
+            ['bookcase-tall', -1.5, -7.515, 0],
+            ['desk', 1.5, -5.5, -90],
+            ['office-chair', 0.6, -5.5, 90],
+            ['floor-lamp', -4.4, -7.3, 0],
+            ['filing-cabinet', -4.44, -4, 90],
+            ['bed-double', -9.5, 6.655, 180],
+            ['mattress-bed', -7, 6.725, 180],
+            ['wardrobe', -7.8, 3.45, 0],
+            ['nightstand', -10.9, 7.525, 180],
+            ['mattress-bed', -4.5, 6.725, 180],
+            ['mattress-bed', -2.8, 6.725, 180],
+            ['couch-fallen', 0.6, 5, 30],
+            ['duffle-bag-open', -0.5, 7.3, 0],
+            ['bed-double', 4.6, -6.655, 0],
+            ['nightstand', 2.6, -7.45, 0],
+            ['desk', 9, -7.375, 0],
+            ['office-chair', 9, -6.5, 180],
+            ['mattress-bed', 11.25, -5.5, 0],
+            ['wardrobe', 6.45, -6.6, 90],
+            ['bed-double', 3.22, 5.5, 90],
+            ['wardrobe', 3.2, -0.05, 0],
+            ['tv-unit', 6.54, 1.8, -90],
+            ['poker-table', 9.5, 3.5, 0],
+            ['metal-cabinet', 9.5, 7.415, 180],
+            ['weight-bench', 14.5, -5.5, 0],
+            ['dumbbell-rack', 16.58, -1, -90],
+            ['treadmill', 13, 3.5, 0],
+            ['treadmill', 14.4, 3.5, 0],
+            ['weight-bench', 14.5, 6.6, 180],
+            ['mattress-bed', 28.3, 6.725, 180],
+            ['mattress-bed', 25, 6.725, 180],
+            ['couch-fallen', 27.5, -6, 0],
+            ['duffle-bag', 28.6, 3.5, 0],
           ],
         },
       ],
     },
     bs: {
       stairs: [
-        { k: 'e', lane: [hx - 2.4, hx - 0.2], fz: [-5, 1], dir: 1, open: 0 },
-        { k: 'hub', lane: [-11.8, -9.6], fz: [0.5, 6.5], dir: -1, open: 1 },
+        { k: 'e', r: [27.075, -5, 29.275, 1], dir: '+z', guard: ['w'] },
+        { k: 'hub', r: [-11.8, 0.5, -9.6, 6.5], dir: '-z', guard: ['w', 'e'], half: true },
       ],
-      gallery: { x0: -27.5, x1: hx - 6 },
+      collapses: [{ k: 'c', r: [6, -5, 12, -2.6], dir: '+x' }],
+      gallery: { x0: -27.5, x1: X - 6 }, // x0: where its columns start (it runs on round the corner)
       floors: [
         {
-          halls: [
-            {
-              x0: -12,
-              x1: -4,
-              kind: 'entry',
-              doors: [
-                ['x', hz, -6],
-                ['x', -hz, -5.2],
-              ],
-            },
-            { x0: hx - 6, x1: hx, kind: 'stairs', doors: [['z', hx, 5]] },
+          rooms: {
+            lw: [-X, -Z, -21, Z, 'laundromat'],
+            bo: [-21, -Z, -14, 0.5, 'boiler'],
+            fa: [-21, 0.5, -14, Z, 'flat'],
+            lob: [-14, -Z, -4, Z, 'lobby'],
+            wr: [-4, -Z, 4, -1.5, 'washroom'],
+            cor: [-4, -1.5, 4, 1, 'corridor'],
+            fb: [-4, 1, 3, Z, 'flat'],
+            gr: [4, -Z, 14, 1, 'wrecked'],
+            fc: [3, 1, 9, Z, 'flat'],
+            fd: [9, 1, 16, Z, 'flat'],
+            fe: [16, 1, 23.475, Z, 'flat'],
+            lk: [14, -Z, 23.475, 1, 'lockers'],
+            east: [23.475, -Z, X, Z, 'stairs'],
+          },
+          out: [
+            ['lw', 'w', -1.4, 'odoor'],
+            ['lw', 's', -27, 'odoor'],
+            ['fa', 's', -17, 'odoor'],
+            ['lob', 's', -6, 'odoor'],
+            ['lob', 'n', -5.2, 'odoor'],
+            ['fc', 's', 6, 'odoor'],
+            ['fe', 's', 20, 'odoor'],
+            ['east', 'e', 5, 'odoor'],
           ],
-          segs: [
-            {
-              x0: -hx,
-              x1: -12,
-              cz: -1.4,
-              endDoor: true,
-              n: [
-                [5.5, 'dorm'],
-                [6, 'wash'],
-                [5.975, 'dorm'],
-              ],
-              s: [
-                [8.7, 'dorm'],
-                [8.775, 'dorm'],
-              ],
-            },
-            {
-              x0: -4,
-              x1: hx - 6,
-              cz: 1.4,
-              n: [
-                [7, 'dorm'],
-                [6.5, 'dorm'],
-                [7, 'dorm'],
-                [6.975, 'dorm'],
-              ],
-              s: [
-                [4.5, 'lockers'],
-                [4.5, 'wash'],
-                [5, 'lockers'],
-                [4.5, 'store'],
-                [4.5, 'single'],
-                [4.475, 'single'],
-              ],
-            },
+          links: [
+            ['lw', 'fa', 'door', 4],
+            ['lw', 'bo', 'big', -4],
+            ['lob', 'bo', 'door', -4],
+            ['bo', 'fa', 'door', -15.5],
+            ['lob', 'cor', 'gap', 0.3],
+            ['lob', 'wr', 'door', -3],
+            ['wr', 'cor', 'door', 2],
+            ['cor', 'fb', 'door', -1],
+            ['cor', 'gr', 'gap', -0.8],
+            ['fb', 'fc', 'breach', 4.5],
+            ['fc', 'gr', 'door', 5],
+            ['fd', 'gr', 'door', 11.5],
+            ['gr', 'lk', 'door', -3],
+            ['fd', 'fe', 'port', 4],
+            ['fe', 'lk', 'door', 21],
+            ['fe', 'east', 'gap', 4],
+            ['lk', 'east', 'door', -5],
+          ],
+          furn: [
+            ['metal-shelving', -27.5, -7.495, 0],
+            ['metal-shelving', -26.2, -7.495, 0],
+            ['metal-shelving', -23.5, -7.495, 0],
+            ['folding-table', -25.5, -3, 0],
+            ['clothes-line', -25.8, 3, 0],
+            ['clothes-rail', -23, 0.3, 90],
+            ['janitor-cart', -28.6, 5.5, 90],
+            ['electrical-cabinet', -19.5, -7.56, 0],
+            ['ibc-tote', -16.5, -7.2, 0],
+            ['steel-barrel', -15, -7.3, 0],
+            ['wood-pallet-boxes', -17, -2, 15],
+            ['bed-double', -15.22, 3, -90],
+            ['tv-unit', -20.54, 2.8, 90],
+            ['table-and-chairs', -18.5, 5.5, 0],
+            ['vending-machine', -13.45, -6.5, 90],
+            ['mall-bench', -8, -7.3, 0],
+            ['vending-machine', -4.55, 3, -90],
+            ['mailbox', -13.6, -1.5, 90],
+            ['toilet', -1.5, -7.42, 0],
+            ['toilet', -0.3, -7.42, 0],
+            ['toilet', 0.9, -7.42, 0],
+            ['toilet', 2.1, -7.42, 0],
+            ['sink-counter', 3.58, -4.2, -90],
+            ['wet-floor-sign', -1, -3.5, 30],
+            ['bed-double', -2, 6.655, 180],
+            ['wardrobe', -3.55, 3.2, 90],
+            ['table-and-chairs', 1, 2.6, 0],
+            ['ceiling-debris', 8.5, -0.6, 0],
+            ['couch-fallen', 12.5, -6.5, 0],
+            ['table-and-chairs', 5.2, -7, 90],
+            ['mattress-bed', 7.85, 3, -90],
+            ['mattress-bed', 7.85, 5.2, -90],
+            ['duffle-bag-open', 4, 7.3, 0],
+            ['dining-set', 12.5, 4.5, 0],
+            ['couch', 9.65, 4.5, 90],
+            ['kitchen-run', 14.5, 1.42, 0],
+            ['bed-double', 18.2, 6.655, 180],
+            ['wardrobe', 17, 1.45, 0],
+            ['footlocker', 18.2, 4.8, 0],
+            ['locker-bank', 17, -5, 180],
+            ['locker-bank', 17, -5.53, 0],
+            ['locker-bank', 20, -2, 90],
+            ['locker-bank', 15.5, -7.475, 0],
+            ['locker-bank', 21.7, -7.475, 0],
+            ['shoe-bench', 17, -2.5, 0],
+            ['vending-machine', 24.1, 7.3, 180],
           ],
         },
         {
-          halls: [
-            { x0: -12, x1: -4, kind: 'stairs', doors: [['x', hz, -6]] },
-            { x0: hx - 6, x1: hx, kind: 'stairs' },
+          rooms: {
+            m1: [-X, 1, -22, Z, 'motel'],
+            m2: [-22, 1, -14, Z, 'motel'],
+            r1: [-X, -Z, -19, 1, 'squat'],
+            r2: [-19, -Z, -14, 1, 'bath'],
+            land: [-14, -Z, -8, Z, 'stairs'],
+            cr: [-8, -3, 2, -0.5, 'corridor'],
+            n3: [-8, -Z, -2, -3, 'office'],
+            n4: [-2, -Z, 2, -3, 'store'],
+            m3: [-8, -0.5, -1, Z, 'motel'],
+            m4: [-1, -0.5, 6, Z, 'motel'],
+            up: [2, -Z, 14, -0.5, 'games'],
+            m5: [6, -0.5, 13, Z, 'motel'],
+            m6: [13, -0.5, 18, Z, 'motel'],
+            m7: [18, -0.5, 23.475, Z, 'motel'],
+            lk2: [14, -Z, 23.475, -0.5, 'cards'],
+            east: [23.475, -Z, X, Z, 'stairs'],
+          },
+          out: [
+            ['m1', 's', -24, 'gallery'],
+            ['m2', 's', -16, 'gallery'],
+            ['land', 's', -9, 'gallery'],
+            ['m3', 's', -3, 'gallery'],
+            ['m4', 's', 4.5, 'gallery'],
+            ['m5', 's', 11, 'gallery'],
+            ['m6', 's', 15.5, 'gallery'],
+            ['m7', 's', 22, 'gallery'],
           ],
-          segs: [
-            {
-              x0: -hx,
-              x1: -12,
-              cz: -1.4,
-              gallery: true,
-              n: [
-                [5.975, 'dorm'],
-                [6, 'dorm'],
-                [5.5, 'wash'],
-              ],
-              s: [
-                [8.775, 'dorm'],
-                [8.7, 'dorm'],
-              ],
-            },
-            {
-              x0: -4,
-              x1: hx - 6,
-              cz: 1.4,
-              gallery: true,
-              n: [
-                [6.975, 'dorm'],
-                [7, 'dorm'],
-                [6.5, 'store'],
-                [7, 'dorm'],
-              ],
-              s: [
-                [4.5, 'single'],
-                [4.5, 'single'],
-                [5, 'single'],
-                [4.5, 'wash'],
-                [4.5, 'single'],
-                [4.475, 'single'],
-              ],
-            },
+          links: [
+            ['m1', 'r1', 'door', -26],
+            ['m1', 'm2', 'breach', 4.5],
+            ['m2', 'r1', 'door', -20.5],
+            ['r1', 'r2', 'door', -4],
+            ['land', 'm2', 'door', 4],
+            ['land', 'r2', 'door', -4],
+            ['land', 'cr', 'gap', -1.75],
+            ['cr', 'n3', 'door', -6.5],
+            ['cr', 'n4', 'door', -1],
+            ['cr', 'm3', 'door', -4],
+            ['n3', 'n4', 'breach', -5.5],
+            ['cr', 'up', 'arch', -1.75, 2],
+            ['n4', 'up', 'port', -5],
+            ['m3', 'm4', 'breach', 5.5],
+            ['m4', 'up', 'door', 4],
+            ['m4', 'm5', 'port', 3],
+            ['m5', 'up', 'door', 9],
+            ['m5', 'm6', 'breach', 2],
+            ['m6', 'm7', 'door', 2],
+            ['up', 'lk2', 'door', -1.5],
+            ['lk2', 'm6', 'door', 15.5],
+            ['lk2', 'east', 'door', -5],
+            ['m7', 'east', 'gap', 4],
+          ],
+          furn: [
+            ['bed-double', -28.255, 4.5, 90],
+            ['nightstand', -29.1, 6.3, 90],
+            ['tv-unit', -22.43, 2.5, -90],
+            ['wardrobe', -23.8, 1.55, 0],
+            ['mattress-bed', -19.9, 6.725, 180],
+            ['mattress-bed', -17.9, 6.725, 180],
+            ['couch', -14.55, 2.2, -90],
+            ['coffee-table', -16, 2.2, 90],
+            ['mattress-bed', -28.4, -6.725, 0],
+            ['mattress-bed', -26.6, -6.725, 0],
+            ['mattress-bed', -22.5, -6.725, 0],
+            ['clothes-line', -24.5, -4, 90],
+            ['couch-fallen', -22, -1.5, 20],
+            ['wardrobe', -19.55, -6.9, -90],
+            ['toilet', -18.5, -7.42, 0],
+            ['toilet', -17.5, -7.42, 0],
+            ['sink-counter', -14.42, -6, -90],
+            ['bathtub', -18.47, -1, 0],
+            ['vending-machine', -13.45, -7, 90],
+            ['metal-desk', -5, -7.375, 0],
+            ['office-chair', -5, -6.4, 180],
+            ['filing-cabinet', -7.54, -5, 90],
+            ['metal-shelving', 0, -7.495, 0],
+            ['bed-double', -6.78, 4.5, 90],
+            ['nightstand', -7.6, 6.3, 90],
+            ['desk', -6.3, 0, 0],
+            ['tv-unit', -1.36, 1.5, -90],
+            ['dining-set', 2, 3.8, 0],
+            ['kitchen-run', -0.58, 1.5, 90],
+            ['fridge-v2', 5.2, 0.4, -90],
+            ['couch-fallen', 12.8, -6.6, 90],
+            ['foosball-table', 6, -3, 0],
+            ['pool-table', 6.5, -6.6, 0],
+            ['bed-double', 8.5, 6.655, 180],
+            ['wardrobe', 12.55, 5.6, -90],
+            ['nightstand', 6.6, 7.45, 0],
+            ['mattress-bed', 14, 6.725, 180],
+            ['mattress-bed', 16.8, 6.725, 180],
+            ['suitcase-open', 17, 0.5, 0],
+            ['bed-double', 21, 0.72, 0],
+            ['couch', 18.65, 5, 90],
+            ['poker-table', 17.5, -4.5, 0],
+            ['bar-counter', 21, -6.6, 0],
+            ['bar-stool', 20, -5.4, 0],
+            ['bar-stool', 21.6, -5.4, 0],
           ],
         },
       ],
     },
     bw: {
       stairs: [
-        { k: 's', lane: [-hx + 0.2, -hx + 2.4], fz: [-5, 1], dir: 1, open: 1 },
-        { k: 'hub', lane: [11.6, 13.8], fz: [1, 7], dir: -1, open: 0 },
+        { k: 's', r: [-30.625, -5, -28.425, 1], dir: '+z', guard: ['e'] },
+        { k: 'hub', r: [11.6, 1, 13.8, 7], dir: '-z', guard: ['w'] },
+      ],
+      collapses: [{ k: 'mess', r: [-20, -6.5, -14, -4.1], dir: '-x' }],
+      columns: [
+        [-19.5, 2.5],
+        [-13, 2.5],
+        [-7, -3.5],
       ],
       floors: [
         {
-          halls: [
-            { x0: -hx, x1: -hx + 6, kind: 'stairs', doors: [['z', -hx, 5]] },
-            { x0: -hx + 6, x1: 6, kind: 'mess', doors: [['x', hz, -10]] },
-            { x0: 6, x1: 14, kind: 'entry', doors: [['x', hz, 8.5]] },
+          rooms: {
+            ss: [-X, -Z, -24.825, Z, 'stairs'],
+            mess: [-24.825, -Z, -2, Z, 'mess'],
+            kit: [-2, -Z, 8, -0.5, 'kitchen', { noWin: ['n'] }],
+            ent: [-2, -0.5, 8, Z, 'entry'],
+            hub: [8, -Z, 14, Z, 'stairs'],
+            cs: [14, -Z, 22, -1, 'cold store'],
+            lk: [14, -1, 22, Z, 'lockers'],
+            ns: [22, -Z, X, Z, 'store'],
+          },
+          out: [
+            ['ss', 'w', 5, 'odoor'],
+            ['mess', 's', -10, 'odoor'],
+            ['ent', 's', 5.5, 'odoor'],
+            ['ns', 'e', -1, 'odoor'],
           ],
-          segs: [
-            {
-              x0: 14,
-              x1: hx,
-              cz: -1,
-              endDoor: true,
-              n: [
-                [8.4, 'kitchen'],
-                [8.425, 'store'],
-              ],
-              s: [
-                [6, 'wash'],
-                [5, 'store'],
-                [5.825, 'lockers'],
-              ],
-            },
+          links: [
+            ['ss', 'mess', 'door', -3],
+            ['ss', 'mess', 'gap', 4.5],
+            ['mess', 'kit', 'hatch', -5],
+            ['mess', 'kit', 'door', -2],
+            ['mess', 'ent', 'arch', 4, 3],
+            ['kit', 'ent', 'door', 3],
+            ['kit', 'hub', 'door', -4],
+            ['ent', 'hub', 'gap', 3],
+            ['hub', 'cs', 'door', -4],
+            ['hub', 'lk', 'door', -0.3],
+            ['cs', 'lk', 'port', 19],
+            ['cs', 'ns', 'door', -4],
+            ['lk', 'ns', 'big', 4],
+          ],
+          furn: [
+            ['food-court-table', -21.5, 5.5, 0],
+            ['food-court-table', -16.5, 5.5, 0],
+            ['food-court-table', -10.5, 4.2, 0],
+            ['food-court-table', -6.5, 7, 0],
+            ['service-hutch', -4.5, 4, 90],
+            ['food-court-table', -21.5, -0.5, 0],
+            ['food-court-table', -10, -0.5, 0],
+            ['food-court-table', -6, 1.5, 0],
+            ['bar-counter', -7.5, -7.2, 0],
+            ['vending-machine', -24.275, 0.5, 90],
+            ['ceiling-debris', -17, -2.2, 0],
+            ['kitchen-run', 0, -8.355, 0],
+            ['kitchen-run', 2.5, -8.355, 0],
+            ['kitchen-run', 5, -8.355, 0],
+            ['fridge-v2', 7.2, -7.4, -90],
+            ['bar-counter', 2.5, -4.2, 0],
+            ['vending-machine', 7.45, 6.5, -90],
+            ['water-cooler', -1.5, 0, 0],
+            ['table-and-chairs', 2.5, 3.5, 0],
+            ['mall-bench', 1, 8.2, 180],
+            ['locker-bank', 9.5, -8.375, 0],
+            ['refrigerator', 15.5, -7.975, 0],
+            ['refrigerator', 16.4, -7.975, 0],
+            ['metal-shelving', 17.5, -5, 90],
+            ['metal-shelving', 17.5, -3.8, 90],
+            ['metal-shelving', 19.8, -7.1, 90],
+            ['metal-shelving', 21.62, -6.5, -90],
+            ['locker-bank', 17, 2, 90],
+            ['locker-bank', 17, 6.4, 90],
+            ['locker-bank', 19.3, 4.2, 90],
+            ['shoe-bench', 15.5, 7.9, 180],
+            ['workbench', 26, -8.275, 0],
+            ['tool-chest', 28.3, -8.4, 0],
+            ['metal-shelving', 30.445, 4, -90],
+            ['metal-shelving', 30.445, 6.5, -90],
+            ['wood-pallet-boxes', 26.5, 2, 10],
+            ['stock-crate', 27, -4.5, 0],
           ],
         },
         {
-          halls: [
-            { x0: -hx, x1: -hx + 6, kind: 'stairs' },
-            { x0: 6, x1: 14, kind: 'stairs' },
+          rooms: {
+            ss: [-X, -Z, -24.825, Z, 'stairs'],
+            sq: [-24.825, -Z, -12, -1, 'squat'],
+            c1: [-24.825, -1, -12, 1.5, 'corridor'],
+            r1: [-24.825, 1.5, -19, Z, 'bedroom'],
+            r2: [-19, 1.5, -12, Z, 'twin'],
+            lounge: [-12, -Z, -2, Z, 'lounge'],
+            c2: [-2, -1, 8, 1.5, 'corridor'],
+            b1: [-2, -Z, 3, -1, 'bath'],
+            b3: [3, -Z, 8, -1, 'bedroom'],
+            b2: [-2, 1.5, 4, Z, 'study'],
+            b4: [4, 1.5, 8, Z, 'bedroom'],
+            hub: [8, -Z, 14, Z, 'stairs'],
+            lobby: [14, 1.5, 21, Z, 'lobby'],
+            c3: [14, -1, 24, 1.5, 'corridor'],
+            n1: [14, -Z, 19, -1, 'bedroom'],
+            n2: [19, -Z, 24, -1, 'bedroom'],
+            s5: [21, 1.5, 24, Z, 'bath'],
+            endA: [24, -Z, X, -1, 'flat'],
+            endB: [24, -1, X, Z, 'flat'],
+          },
+          out: [],
+          links: [
+            ['ss', 'c1', 'gap', 0.25],
+            ['ss', 'r1', 'door', 5],
+            ['ss', 'sq', 'door', -5],
+            ['c1', 'sq', 'door', -22.5],
+            ['c1', 'sq', 'breach', -13.5],
+            ['c1', 'r1', 'door', -20],
+            ['c1', 'r2', 'door', -15],
+            ['c1', 'lounge', 'arch', 0.25, 2],
+            ['sq', 'lounge', 'door', -5],
+            ['r1', 'r2', 'port', 5],
+            ['r2', 'lounge', 'breach', 5],
+            ['lounge', 'c2', 'gap', 0.25],
+            ['lounge', 'b2', 'door', 5],
+            ['c2', 'b1', 'door', 1],
+            ['c2', 'b3', 'door', 6.5],
+            ['c2', 'b2', 'door', 3],
+            ['b1', 'b3', 'port', -5],
+            ['b2', 'b4', 'breach', 5],
+            ['b4', 'hub', 'door', 5],
+            ['c2', 'hub', 'gap', 0.25],
+            ['hub', 'n1', 'door', -5],
+            ['hub', 'c3', 'gap', 0.25],
+            ['c3', 'lobby', 'arch', 18, 2],
+            ['c3', 'n1', 'door', 16.5],
+            ['c3', 'n2', 'door', 20],
+            ['c3', 's5', 'door', 22.5],
+            ['c3', 'endB', 'door', 0.25],
+            ['n1', 'n2', 'breach', -5],
+            ['endA', 'endB', 'door', 28],
+            ['s5', 'endB', 'port', 5],
           ],
-          segs: [
-            {
-              x0: -hx + 6,
-              x1: 6,
-              cz: 1.5,
-              n: [
-                [7.5, 'dorm'],
-                [7.5, 'dorm'],
-                [7.5, 'wash'],
-                [8.325, 'dorm'],
-              ],
-              s: [
-                [5, 'single'],
-                [5, 'single'],
-                [5, 'dorm'],
-                [5, 'single'],
-                [5, 'single'],
-                [5.825, 'dorm'],
-              ],
-            },
-            {
-              x0: 14,
-              x1: hx,
-              cz: -1.5,
-              n: [
-                [5.6, 'dorm'],
-                [5.6, 'dorm'],
-                [5.625, 'store'],
-              ],
-              s: [
-                [4, 'lobby'],
-                [6, 'dorm'],
-                [6.825, 'dorm'],
-              ],
-            },
+          furn: [
+            ['mattress-bed', -23.5, -7.625, 0],
+            ['mattress-bed', -14, -7.625, 0],
+            ['couch-fallen', -18, -2.4, 0],
+            ['duffle-bag', -21.5, -2.2, 0],
+            ['burn-barrel', -22.5, -4.5, 0],
+            ['bed-double', -22, 7.555, 180],
+            ['wardrobe', -24.375, 2.55, 90],
+            ['mattress-bed', -17.5, 7.625, 180],
+            ['mattress-bed', -15, 7.625, 180],
+            ['wooden-table', -16, 3.5, 0],
+            ['furniture-barricade', -7, 1, 0],
+            ['tv-unit', -7, -8.415, 0],
+            ['couch', -7, -5.5, 180],
+            ['couch', -10.9, -6.5, 90],
+            ['pool-table', -7, 5, 90],
+            ['toilet', -1, -8.32, 0],
+            ['bathtub', 2.47, -7.785, 0],
+            ['sink-counter', -1.58, -4.5, 90],
+            ['bed-double', 5, -7.555, 0],
+            ['wardrobe', 7.55, -4, -90],
+            ['desk', 1, 8.275, 180],
+            ['office-chair', 1, 7.5, 0],
+            ['mattress-bed', -0.85, 2.6, 90],
+            ['wardrobe', 6, 1.95, 0],
+            ['mattress-bed', 6, 7.625, 180],
+            ['vending-machine', 20.45, 5, -90],
+            ['mall-bench', 19, 8.2, 180],
+            ['mattress-bed', 16.5, -7.625, 0],
+            ['footlocker', 16.5, -6.2, 0],
+            ['wardrobe', 18.55, -2, -90],
+            ['bed-double', 21.5, -7.555, 0],
+            ['desk', 23.5, -4.5, -90],
+            ['toilet', 22.5, 8.315, 180],
+            ['sink-counter', 21.42, 4.5, 90],
+            ['bed-double', 27.5, -7.555, 0],
+            ['wardrobe', 24.55, -5, 90],
+            ['office-safe', 30.295, -2, -90],
+            ['tv-unit', 27.5, 8.415, 180],
+            ['couch', 27.5, 6, 0],
+            ['dining-set', 29.2, 1.5, 0],
           ],
         },
       ],
     },
   };
+}
+
+const YAW = { '+z': 0, '-z': 180, '+x': 90, '-x': -90 };
+const alongX = (dir) => dir === '+x' || dir === '-x';
+
+/** A run's footprint split along its climb: the part from fraction f to its top. */
+function topPart([x0, z0, x1, z1], dir, f) {
+  if (dir === '+z') return [x0, z0 + f * (z1 - z0), x1, z1];
+  if (dir === '-z') return [x0, z0, x1, z1 - f * (z1 - z0)];
+  if (dir === '+x') return [x0 + f * (x1 - x0), z0, x1, z1];
+  return [x0, z0, x1 - f * (x1 - x0), z1];
+}
+
+/** The part below fraction f. */
+function bottomPart([x0, z0, x1, z1], dir, f) {
+  if (dir === '+z') return [x0, z0, x1, z0 + f * (z1 - z0)];
+  if (dir === '-z') return [x0, z1 - f * (z1 - z0), x1, z1];
+  if (dir === '+x') return [x0, z0, x0 + f * (x1 - x0), z1];
+  return [x1 - f * (x1 - x0), z0, x1, z1];
+}
+
+/** The shared wall of two rooms: { axis, c, a, b } (a..b its span along the wall). */
+function shared(p, q) {
+  const [px0, pz0, px1, pz1] = p;
+  const [qx0, qz0, qx1, qz1] = q;
+  const ov = (a0, a1, b0, b1) => [Math.max(a0, b0), Math.min(a1, b1)];
+  for (const [c, o] of [
+    [px1, qx0],
+    [px0, qx1],
+  ])
+    if (Math.abs(c - o) < 1e-6) {
+      const [a, b] = ov(pz0, pz1, qz0, qz1);
+      if (b - a > 0.5) return { axis: 'z', c, a, b };
+    }
+  for (const [c, o] of [
+    [pz1, qz0],
+    [pz0, qz1],
+  ])
+    if (Math.abs(c - o) < 1e-6) {
+      const [a, b] = ov(px0, px1, qx0, qx1);
+      if (b - a > 0.5) return { axis: 'x', c, a, b };
+    }
+  return null;
 }
 
 /**
@@ -310,197 +699,229 @@ function plans(hx, hz) {
 export function barracksBlock({ C, id, L, D, extra = [] }) {
   const n = [];
   const steel = C.fence;
+  const wood = '#7a6048';
   const glass = C['ship-glass'];
-  const door = (name) => ({ color: steel, name });
-  const [hx, hz] = [L / 2, D / 2];
-  const plan = plans(hx, hz)[id];
+  const [X, Z] = [L / 2, D / 2];
+  const plan = plans(X, Z)[id];
   const rooms = [];
   const openings = [...extra];
-  const furnish = [];
+  let breaches = 0;
 
   plan.floors.forEach((fl, f) => {
     const [yb, yt] = f ? [U, UT] : [0, G];
     const tag = f ? 'upper' : 'ground';
-    // halls: full depth; their own doors and windows; through to an adjoining hall
-    fl.halls.forEach((h, k) => {
-      rooms.push({ r: [h.x0, -hz, h.x1, hz], yb, yt });
-      for (const [axis, c, at] of h.doors ?? [])
-        openings.push({
-          axis,
-          c,
-          at,
-          w: 1.4,
-          y: yb,
-          h: 2.3,
-          door: door(`Dorms ${id} ${h.kind} ${tag}`),
-        });
-      const next = fl.halls[k + 1];
-      if (next && next.x0 === h.x1)
-        openings.push({ axis: 'z', c: h.x1, at: 0, w: 2.2, y: yb, h: 2.3 });
-      if (h.kind !== 'stairs')
-        openings.push({
-          axis: 'x',
-          c: -hz,
-          at: (h.x0 + h.x1) / 2,
-          w: 2.4,
-          y: yb + 0.9,
-          h: 1.3,
-          glass,
-        });
-      furnish.push({ kind: h.kind, r: [h.x0, -hz, h.x1, hz], y: yb, f });
-    });
-    // corridor segments: the corridor, rooms off both sides, through to the halls at its ends
-    for (const s of fl.segs) {
-      const [z0, z1] = [s.cz - C2, s.cz + C2];
-      rooms.push({ r: [s.x0, z0, s.x1, z1], yb, yt });
-      for (const h of fl.halls)
-        if (h.x1 === s.x0 || h.x0 === s.x1)
-          openings.push({
-            axis: 'z',
-            c: h.x1 === s.x0 ? s.x0 : s.x1,
-            at: s.cz,
-            w: 2.2,
-            y: yb,
-            h: 2.2,
-          });
-      if (s.endDoor && !f)
-        openings.push({
-          axis: 'z',
-          c: s.x0 === -hx ? -hx : hx,
-          at: s.cz,
-          w: 1.4,
-          y: 0,
-          h: 2.3,
-          door: door(`Dorms ${id} end`),
-        });
-      // the doors: north ones at alternating ends; each south one at whichever end of its
-      // room keeps it 1.6 m from every north one, as two open leaves face to face would close
-      // the corridor
-      const northDoors = [];
-      for (const [side, list] of [
-        ['n', s.n],
-        ['s', s.s],
-      ]) {
-        let x = s.x0;
-        list.forEach(([w, kind], k) => {
-          const [x0, x1] = [x, x + w];
-          x = x1;
-          const r = side === 'n' ? [x0, -hz, x1, z0] : [x0, z1, x1, hz];
-          rooms.push({ r, yb, yt });
-          let at = k % 2 ? x1 - 1 : x0 + 1;
-          if (side === 'n') northDoors.push(at);
-          else {
-            const clear = (t) => northDoors.every((d) => Math.abs(d - t) >= 1.6);
-            at = [x1 - 1, x0 + 1, (x0 + x1) / 2].find(clear) ?? x1 - 1;
+    const R = fl.rooms;
+    for (const [k, r] of Object.entries(R)) {
+      if (r[0] >= r[2] || r[1] >= r[3]) throw new Error(`${id} ${tag} ${k}: bad rect`);
+      rooms.push({ r: r.slice(0, 4), yb, yt });
+    }
+    const open = (axis, c, at, type, w, name) => {
+      const t = TYPES[type];
+      if (!t) throw new Error(`${id}: no opening type ${type}`);
+      const o = { axis, c, at, w: w ?? t.w, y: yb + (t.y ?? 0), h: t.h };
+      if (t.leaf) o.door = { color: type === 'door' ? wood : steel, name };
+      openings.push(o);
+      if (t.dress) {
+        const [x, z] = axis === 'x' ? [at, c] : [c, at];
+        n.push(
+          prefab(
+            t.dress,
+            x,
+            z,
+            { id: `${id}-${f ? 'u' : 'g'}-breach-${++breaches}`, yaw: axis === 'x' ? 0 : 90 },
+            yb,
+          ),
+        );
+      }
+    };
+    for (const [a, b, type, at, w] of fl.links) {
+      if (!R[a] || !R[b]) throw new Error(`${id} ${tag}: no room ${R[a] ? b : a}`);
+      const s = shared(R[a], R[b]);
+      if (!s) throw new Error(`${id} ${tag}: ${a} and ${b} share no wall`);
+      const half = (w ?? TYPES[type].w) / 2;
+      if (at - half < s.a + 0.1 || at + half > s.b - 0.1)
+        throw new Error(
+          `${id} ${tag}: ${a}–${b} ${type} at ${at} is off their wall ${s.a}..${s.b}`,
+        );
+      open(s.axis, s.c, at, type, w, `Dorms ${id} ${tag} ${a}-${b}`);
+    }
+    for (const [k, side, at, type] of fl.out) {
+      const [x0, z0, x1, z1] = R[k];
+      const [axis, c] = { n: ['x', z0], s: ['x', z1], w: ['z', x0], e: ['z', x1] }[side];
+      open(
+        axis,
+        c,
+        at,
+        type,
+        undefined,
+        `Dorms ${id} ${tag} ${k} ${type === 'gallery' ? 'gallery' : 'outside'}`,
+      );
+    }
+    // Windows: each room's outside walls, in the widest stretches its openings leave
+    for (const [x0, z0, x1, z1, kind, o = {}] of Object.values(R)) {
+      if (kind === 'stairs') continue;
+      const sides = [
+        ['n', 'x', z0, x0, x1, z0 === -Z],
+        ['s', 'x', z1, x0, x1, z1 === Z],
+        ['w', 'z', x0, z0, z1, x0 === -X],
+        ['e', 'z', x1, z0, z1, x1 === X],
+      ];
+      for (const [side, axis, c, a, b, outside] of sides) {
+        if (!outside || o.noWin?.includes(side)) continue;
+        let free = [[a + 0.5, b - 0.5]];
+        for (const p of openings)
+          if (p.axis === axis && Math.abs(p.c - c) < 1e-6 && p.y >= yb && p.y < yt) {
+            const [s0, s1] = [p.at - p.w / 2 - 0.4, p.at + p.w / 2 + 0.4];
+            free = free.flatMap(([u, v]) =>
+              [
+                [u, Math.min(v, s0)],
+                [Math.max(u, s1), v],
+              ].filter(([p0, p1]) => p1 - p0 > 0),
+            );
           }
-          openings.push({
-            axis: 'x',
-            c: side === 'n' ? z0 : z1,
-            at,
-            w: 1,
-            y: yb,
-            h: 2.1,
-            door: door(`Dorms ${id} ${tag} ${side}${k + 1}`),
-          });
-          if (s.gallery && f && side === 's') {
-            // the courtyard-side rooms upstairs open onto the gallery too
-            openings.push({
-              axis: 'x',
-              c: hz,
-              at: x0 + 1,
-              w: 1,
-              y: yb,
-              h: 2.1,
-              door: door(`Dorms ${id} gallery ${k + 1}`),
-            });
-            openings.push({ axis: 'x', c: hz, at: x1 - 1.6, w: 1.6, y: yb + 0.9, h: 1.3, glass });
-          } else if (kind !== 'lobby')
-            // (the lobby's outer wall has the skybridge's opening instead)
-            openings.push({
-              axis: 'x',
-              c: side === 'n' ? -hz : hz,
-              at: (x0 + x1) / 2,
-              w: Math.min(2, w - 1.4),
-              y: yb + 0.9,
-              h: 1.3,
-              glass,
-            });
-          furnish.push({ kind, r, y: yb, side, f });
-        });
+        if (plan.gallery && axis === 'z' && c === -X) {
+          // the outside stair stands against the west end wall
+          const [s0, s1] = [Z + 0.1 - GALLERY_RUN - 0.4, Z];
+          free = free.flatMap(([u, v]) =>
+            [
+              [u, Math.min(v, s0)],
+              [Math.max(u, s1), v],
+            ].filter(([p0, p1]) => p1 - p0 > 0),
+          );
+        }
+        free.sort((p, q) => q[1] - q[0] - (p[1] - p[0]));
+        const count = b - a > 9 ? 2 : 1;
+        const spots = [];
+        for (const [u, v] of free.slice(0, count)) {
+          if (v - u < 1.2) continue;
+          if (count === 2 && free.length === 1)
+            // one long stretch: two windows a third and two thirds along it
+            for (const t of [1 / 3, 2 / 3]) spots.push([u + t * (v - u), Math.min(2, (v - u) / 3)]);
+          else spots.push([(u + v) / 2, Math.min(2, v - u - 0.2)]);
+        }
+        for (const [at, w] of spots) openings.push({ axis, c, at, w, y: yb + 0.9, h: 1.3, glass });
       }
     }
+    // Furnishings (no loot)
+    fl.furn.forEach(([pf, x, z, yaw], k) =>
+      n.push(
+        prefab(
+          pf,
+          x,
+          z,
+          { id: `${id}-${f ? 'u' : 'g'}-${k + 1}-${pf}`, ...(yaw ? { yaw } : {}) },
+          yb,
+        ),
+      ),
+    );
   });
   n.push(...roomWalls({ rooms, openings, inside: C['ship-inside'], outside: C.barracks }));
 
-  // The upper floor (holed over the flights), the roof.
-  const holes = plan.stairs.map((s) => [s.lane[0], s.fz[0], s.lane[1], s.fz[1]]);
+  // The upper floor, holed over the stairs and over the collapses' upper part; the roof.
+  const holes = [
+    ...plan.stairs.map((s) => s.r),
+    ...(plan.collapses ?? []).map((c) => topPart(c.r, c.dir, COLLAPSE_HOLE)),
+  ];
   n.push(
-    ...union([[-hx, -hz, hx, hz]], holes, G, U, C.deck).map((b, k) =>
-      ided(`${id}-floor-${k + 1}`, b),
-    ),
+    ...union([[-X, -Z, X, Z]], holes, G, U, C.deck).map((b, k) => ided(`${id}-floor-${k + 1}`, b)),
   );
-  n.push(
-    ided(`${id}-roof`, box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.3, UT, UT + 0.3, C.barracks)),
-  );
+  n.push(ided(`${id}-roof`, box(-X - 0.3, -Z - 0.3, X + 0.3, Z + 0.3, UT, UT + 0.3, C.barracks)));
 
-  // The stairs: each flight walled on its open side below, railed round its hole above.
+  // The stairs: each guarded side walled below (all of it, or its upper half when the stair
+  // stands open in a room), railed round the hole above, and a rail across the foot.
   for (const s of plan.stairs) {
-    const [l0, l1] = s.lane;
+    const [x0, z0, x1, z1] = s.r;
+    const ax = alongX(s.dir);
     n.push({
       type: 'stairs',
       id: `${id}-stairs-${s.k}`,
       color: steel,
-      pos: [(l0 + l1) / 2, 0, (s.fz[0] + s.fz[1]) / 2],
-      yaw: s.dir > 0 ? 0 : 180,
-      size: [l1 - l0, U, RUN],
+      pos: [(x0 + x1) / 2, 0, (z0 + z1) / 2],
+      ...(YAW[s.dir] ? { yaw: YAW[s.dir] } : {}),
+      size: ax ? [z1 - z0, U, x1 - x0] : [x1 - x0, U, z1 - z0],
     });
-    const wx = s.open ? [l1, l1 + 0.1] : [l0 - 0.1, l0];
-    n.push(ided(`${id}-stairs-${s.k}-wall`, box(wx[0], s.fz[0], wx[1], s.fz[1], 0, G, steel)));
-    n.push(
-      ided(`${id}-stairs-${s.k}-rail`, box(wx[0], s.fz[0], wx[1], s.fz[1], U, U + 1.1, C.crane)),
-    );
-    const zFoot = s.dir > 0 ? s.fz[0] : s.fz[1];
-    n.push(
-      ided(
-        `${id}-stairs-${s.k}-rail-foot`,
-        box(l0, zFoot - 0.05, l1, zFoot + 0.05, U, U + 1.1, C.crane),
-      ),
-    );
+    const [lx0, lz0, lx1, lz1] = s.half ? topPart(s.r, s.dir, 0.5) : s.r;
+    for (const side of s.guard) {
+      const at = (bx0, bz0, bx1, bz1) =>
+        ({
+          w: [x0 - 0.1, bz0, x0, bz1],
+          e: [x1, bz0, x1 + 0.1, bz1],
+          n: [bx0, z0 - 0.1, bx1, z0],
+          s: [bx0, z1, bx1, z1 + 0.1],
+        })[side];
+      n.push(ided(`${id}-stairs-${s.k}-wall-${side}`, box(...at(lx0, lz0, lx1, lz1), 0, G, steel)));
+      n.push(
+        ided(`${id}-stairs-${s.k}-rail-${side}`, box(...at(x0, z0, x1, z1), U, U + RAIL, C.crane)),
+      );
+    }
+    const foot = {
+      '+z': [x0, z0 - 0.05, x1, z0 + 0.05],
+      '-z': [x0, z1 - 0.05, x1, z1 + 0.05],
+      '+x': [x0 - 0.05, z0, x0 + 0.05, z1],
+      '-x': [x1 - 0.05, z0, x1 + 0.05, z1],
+    }[s.dir];
+    n.push(ided(`${id}-stairs-${s.k}-rail-foot`, box(...foot, U, U + RAIL, C.crane)));
   }
 
-  // The south block's gallery: a walkway along the courtyard side upstairs, the outside stair
-  // up its west end (rising west onto a landing), columns under it, railed.
+  // The collapses: a fallen slab from the ground up to the hole's top edge, walked by the AI.
+  // Two ramps at one slope: the low part under the slab, the high part in the hole on a
+  // plinth (one ramp's bounds would cut into the slab over its low end).
+  for (const c of plan.collapses ?? []) {
+    const low = bottomPart(c.r, c.dir, COLLAPSE_HOLE);
+    const high = topPart(c.r, c.dir, COLLAPSE_HOLE);
+    const y = COLLAPSE_HOLE * U;
+    const ramp = ([x0, z0, x1, z1], k, y0, rise) => ({
+      type: 'ramp',
+      id: `${id}-collapse-${c.k}-${k}`,
+      color: C.deck,
+      pos: [(x0 + x1) / 2, y0, (z0 + z1) / 2],
+      ...(YAW[c.dir] ? { yaw: YAW[c.dir] } : {}),
+      size: alongX(c.dir) ? [z1 - z0, rise, x1 - x0] : [x1 - x0, rise, z1 - z0],
+    });
+    n.push(ramp(low, 'low', 0, y));
+    n.push(ramp(high, 'high', y, U - y));
+    n.push(ided(`${id}-collapse-${c.k}-plinth`, box(...high, 0, y, C.deck)));
+  }
+
+  // The mess hall's columns (eye-height cover in the big room).
+  (plan.columns ?? []).forEach(([x, z], k) =>
+    n.push(
+      ided(`${id}-column-${k + 1}`, box(x - 0.3, z - 0.3, x + 0.3, z + 0.3, 0, G, C.barracks)),
+    ),
+  );
+
+  // The south block's gallery: a walkway along the courtyard side upstairs, its outside stair
+  // up the block's west end (the user's rule: a dorm block's stairs go on a short face, never
+  // along a long one), rising toward the courtyard onto a corner landing; columns under it,
+  // railed.
   if (plan.gallery) {
-    const { x0: g0, x1: g1 } = plan.gallery;
-    const [ga, gb] = [hz + 0.1, hz + 2.2];
+    const { x0: c0, x1: g1 } = plan.gallery;
+    const [ga, gb] = [Z + 0.1, Z + 2.2];
+    const [s0, s1] = [-X - 2.4, -X - 0.1]; // the stair's lane, off the end wall
+    const g0 = s0; // the gallery runs on round the corner as the stair's landing
     n.push(ided(`${id}-gallery`, box(g0, ga, g1, gb, U - 0.2, U, C.deck)));
-    n.push(ided(`${id}-gallery-landing`, box(g0, gb, g0 + 2, gb + 2.3, U - 0.2, U, C.deck)));
     n.push({
       type: 'stairs',
       id: `${id}-gallery-stairs`,
       color: steel,
-      pos: [g0 + 5, 0, gb + 1.15],
-      yaw: -90,
-      size: [2.3, U, RUN],
+      pos: [(s0 + s1) / 2, 0, ga - GALLERY_RUN / 2],
+      size: [s1 - s0, U, GALLERY_RUN],
     });
-    // the stair walled both sides (a drop under the gallery one side, the yard the other)
+    // walled on its open side (the end wall is the other)
     n.push(
       ided(
-        `${id}-gallery-stairs-side-o`,
-        box(g0 + 2, gb + 2.3, g0 + 8, gb + 2.4, 0, U + 1.1, steel),
+        `${id}-gallery-stairs-side`,
+        box(s0 - 0.1, ga - GALLERY_RUN, s0, ga, 0, U + RAIL, steel),
       ),
     );
+    n.push(ided(`${id}-gallery-rail`, box(g0, gb - 0.1, g1, gb, U, U + RAIL, C.crane)));
+    n.push(ided(`${id}-gallery-rail-e`, box(g1 - 0.1, ga, g1, gb - 0.1, U, U + RAIL, C.crane)));
+    n.push(ided(`${id}-landing-rail-w`, box(g0, ga, g0 + 0.1, gb - 0.1, U, U + RAIL, C.crane)));
     n.push(
-      ided(`${id}-gallery-stairs-side-i`, box(g0 + 2, gb - 0.1, g0 + 8, gb, 0, U - 0.2, steel)),
-    );
-    n.push(ided(`${id}-gallery-rail`, box(g0 + 2, gb - 0.1, g1, gb, U, U + 1.1, C.crane)));
-    n.push(ided(`${id}-gallery-rail-e`, box(g1 - 0.1, ga, g1, gb - 0.1, U, U + 1.1, C.crane)));
-    n.push(ided(`${id}-landing-rail-w`, box(g0, ga, g0 + 0.1, gb + 2.3, U, U + 1.1, C.crane)));
-    n.push(
-      ided(`${id}-landing-rail-o`, box(g0 + 0.1, gb + 2.2, g0 + 2, gb + 2.3, U, U + 1.1, C.crane)),
+      ided(`${id}-landing-column`, box(g0 + 0.1, gb - 0.4, g0 + 0.4, gb - 0.1, 0, U - 0.2, steel)),
     );
     for (let k = 0; k < 7; k++) {
-      const x = g0 + 9 + (k * (g1 - g0 - 10)) / 6;
+      const x = c0 + 9 + (k * (g1 - c0 - 10)) / 6;
       n.push(
         ided(
           `${id}-gallery-column-${k + 1}`,
@@ -509,57 +930,6 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
       );
     }
   }
-
-  // Furnishings by kind (no loot).
-  const put = (name, x, z, pid, yaw = 0, y = 0) => n.push(prefab(name, x, z, { id: pid, yaw }, y));
-  furnish.forEach(({ kind, r: [x0, z0, x1, z1], y, side, f }, j) => {
-    const pid = `${id}-${f ? 'u' : 'g'}${j + 1}`;
-    const south = side === 's';
-    const back = south ? z1 - 1.2 : z0 + 1.2;
-    const wallZ = south ? z1 - 0.4 : z0 + 0.4;
-    const yaw = south ? 180 : 0;
-    const mx = (x0 + x1) / 2;
-    if (kind === 'dorm') {
-      put('bunk-bed', x0 + 1, back, `${pid}-bunk-1`, yaw, y);
-      if (x1 - x0 > 5) put('bunk-bed', x1 - 1, back, `${pid}-bunk-2`, yaw, y);
-    } else if (kind === 'single') put('bunk-bed', mx, back, `${pid}-bunk`, yaw, y);
-    else if (kind === 'wash') {
-      put('toilet', x0 + 1, south ? z1 - 0.5 : z0 + 0.5, `${pid}-toilet-1`, yaw, y);
-      put('toilet', x0 + 2.3, south ? z1 - 0.5 : z0 + 0.5, `${pid}-toilet-2`, yaw, y);
-    } else if (kind === 'infirmary') {
-      put('exam-bed', x0 + 1.2, back, `${pid}-bed`, 0, y);
-      put('medicine-cabinet', x1 - 1, z0 + 0.15, `${pid}-cabinet`, 0, y);
-      put('medical-crate', (x0 + x1) / 2 + 0.4, z0 + 0.5, `${pid}-crate`, 0, y);
-    } else if (kind === 'laundry' || kind === 'store')
-      put('metal-shelving', mx, wallZ, `${pid}-shelf`, yaw, y);
-    else if (kind === 'lockers') put('locker-bank', mx, wallZ, `${pid}-lockers`, yaw, y);
-    else if (kind === 'kitchen') {
-      // 0.42: the worktop overhangs the run's back by 1 cm; at 0.4 it sank into a window sill
-      // at the same height and the two tops tore (coplanar-faces.mjs)
-      put('kitchen-run', mx, z0 + 0.42, `${pid}-kitchen`, 0, y);
-      put('fridge-v2', x1 - 0.8, z0 + 0.8, `${pid}-fridge`, 0, y);
-    } else if (kind === 'rec') {
-      put('pool-table', mx, -4.5, `${pid}-pool`, 90, y);
-      put('foosball-table', mx, 4.5, `${pid}-foosball`, 0, y);
-      put('arcade-cabinet', x1 - 0.6, z0 + 0.6, `${pid}-arcade`, 0, y);
-    } else if (kind === 'lounge') {
-      put('couch', mx, z0 + 1, `${pid}-couch`, 0, y);
-      put('table-and-chairs', mx, 4.5, `${pid}-table`, 0, y);
-    } else if (kind === 'mess') {
-      for (let c = 0; c < 3; c++)
-        for (const zz of [-4, 4])
-          put(
-            'food-court-table',
-            x0 + 6 + c * 9,
-            zz,
-            `${pid}-table-${c}-${zz > 0 ? 's' : 'n'}`,
-            0,
-            y,
-          );
-      put('bar-counter', x1 - 2.6, z0 + 1, `${pid}-counter`, 0, y);
-    } else if (kind === 'entry') put('mall-bench', mx, z0 + 0.8, `${pid}-bench`, 0, y);
-    else if (kind === 'lobby') put('vending-machine', x0 + 0.6, z0 + 0.6, `${pid}-vending`, 0, y);
-  });
   return n;
 }
 

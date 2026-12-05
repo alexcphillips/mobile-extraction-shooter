@@ -1,0 +1,78 @@
+{
+  "formatVersion": 3,
+  "id": "lathe",
+  "name": "Lathe",
+  "tags": ["industrial"],
+  "colors": {
+    "paint": "#4f6b5a",
+    "paint-dark": "#3d5446",
+    "metal": "#a4a9ae",
+    "metal-dark": "#3a3f44",
+    "panel": "#d8b02a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [-1.1, 0, 0], "size": [0.6, 0.85, 0.7], "color": "paint" },
+    { "type": "box", "pos": [1.1, 0, 0], "size": [0.6, 0.85, 0.7], "color": "paint" },
+    { "type": "box", "pos": [0, 0.85, 0.02], "size": [2.9, 0.07, 0.86], "color": "metal-dark" },
+    { "type": "box", "pos": [0.15, 0.92, -0.05], "size": [2.5, 0.22, 0.4], "color": "paint" },
+    { "type": "box", "pos": [-1.05, 0.92, -0.02], "size": [0.75, 0.78, 0.62], "color": "paint" },
+    {
+      "type": "box",
+      "pos": [-1.05, 1.42, 0.295],
+      "size": [0.3, 0.2, 0.04],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.6, 1.28, -0.05],
+      "radius": 0.17,
+      "height": 0.16,
+      "color": "metal",
+      "sides": 12,
+      "yaw": 90,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.3, 0.56, -0.05],
+      "radius": 0.04,
+      "height": 1.6,
+      "color": "metal",
+      "sides": 6,
+      "yaw": 90,
+      "pitch": 90,
+      "collide": false
+    },
+    { "type": "box", "pos": [1.1, 1.14, -0.05], "size": [0.34, 0.36, 0.34], "color": "paint" },
+    { "type": "box", "pos": [0.15, 1.14, 0.02], "size": [0.5, 0.14, 0.58], "color": "paint-dark" },
+    {
+      "type": "box",
+      "pos": [0.15, 1.28, -0.05],
+      "size": [0.16, 0.12, 0.16],
+      "color": "metal-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.15, -0.37, 0.4],
+      "radius": 0.015,
+      "height": 2.3,
+      "color": "metal",
+      "sides": 6,
+      "yaw": 90,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.15, 1.035, 0.36],
+      "radius": 0.09,
+      "height": 0.03,
+      "color": "metal",
+      "sides": 8,
+      "pitch": 90,
+      "collide": false
+    }
+  ]
+}

@@ -78,6 +78,26 @@ Layouts are built from numbers, so verify movement in the sim instead of reasoni
 - **Open ground (MT-7):** for an outdoor area, sample every meter across it, cast east and west at standing eye height (solids by `raycast`, leaves by `foliageWithin`, both bounded by the map's edges) and count the share of spots with a clear line of 70 m or more (the AI's sight). Silver Creek's west end measured 19–33%; use that as the yardstick. Five sample lines over-fit: the cover ends up placed to block the lines, not the area.
 - **Looks:** the user usually checks visuals in the game themselves. A headless screenshot through `/play-test?peaceful&at=x,z[,y]` (the map handed over in localStorage `mes.playTest`) works if one's really needed.
 
+## Reviewing a POI (the lean way)
+
+A review of one place (a building or cluster) in a few compiles, not a session of reading. `scripts/poi-review.mjs` does the measuring: `--plan` (a 1 m top-down plan), `--reach name=x,y,z` (AI reach per spot), `--lines` (median, share over 25 m, longest lines inside).
+
+1. **Find it, don't read it.** Grep the map's feature doc for the place's bullet and its builder (`scripts/<map>-*.mjs`); read the builder's header comment and the function, never the map JSON. Get the place's groups and world bounds with a `node -e` over the map (a group's `pos` and `yaw`, or its nodes' extents).
+2. **Measure before changing:** `map-report --zone <area>` (one row), then `poi-review --box <bounds> --plan --lines`. The plan is the cheapest way to see doors, alleys, dead ends and what faces what.
+3. **Review against the checklist above**, ranked: entrances and one-way pockets, long lanes and lines, levels and drops, what faces a wall, loops between buildings. Also look for plain boxes standing in for props.
+4. **Change in the builder**, regenerate (the generator runs the overlap and fake-cover checks), then `poi-review --reach` for every room and level (spots inside furniture show `no nav cell`, so move the spot) and `--lines` again. Fix and re-run until both are clean.
+5. **Report** as one short table per check, with what wasn't seen.
+
+**Pitfalls that cost a round each:**
+- Racks are see-through at eye height (`-stocked-3` and `-6` especially), and so is a truck's bare deck. Use solid stacks to end a line.
+- Floors and roofs you can step off stay at or under 3.3 m (3.2 is a good default), or the drop counts against the map.
+- `roomWalls` openings on one wall line may not overlap along it, even at different heights; stagger upper doors and windows against the ground floor's. An upper floor in a taller room's wall line uses that wall.
+- Keep a door's width clear on both sides of every doorway, at stair feet and at drop gaps.
+- Give a new building's ids their own prefix: two-letter prefixes clash (`bs-` was taken).
+- Check a prefab's origin before placing it (`truck-tire-1` sits at its middle, so place it 0.4 m up).
+- For concealment that stops nothing (curtains), use `foliage` parts: they block the AI's sight, not shots.
+- The fewest tokens go on placement: write a room's dressing in one block from the plan's coordinates, then let the checks find the misses.
+
 ## Map report (MK-4, 2026-11-12)
 
 **Overlaps:** `node scripts/map-overlaps.mjs <map>` lists everything the editor would outline in red, plus props sunk into floors and ground showing through floors (tech/editors.md → Overlap check). Run it on every map you make or change. **It must pass before the map goes to the user** (Review checklist, first item).

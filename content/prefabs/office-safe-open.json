@@ -1,68 +1,151 @@
 {
   "formatVersion": 3,
   "id": "office-safe-open",
-  "name": "Office safe, open",
+  "name": "Office safe (open)",
   "tags": ["office"],
   "colors": {
-    "body": "#3a3d42",
-    "door": "#50545a",
-    "steel": "#a9afb3",
-    "inside": "#15161a",
-    "shelf": "#50545a",
-    "cash": "#6fa06a"
+    "plinth": "#1d1f22",
+    "body": "#2c2f34",
+    "door": "#3a3f46",
+    "steel": "#b9bfc4",
+    "accent": "#e8731a",
+    "inside": "#141518",
+    "velvet": "#4a1f2e",
+    "goods": "#c9a43a",
+    "goods-b": "#6fa06a"
   },
   "nodes": [
     {
       "type": "box",
       "pos": [0, 0, 0],
-      "size": [0.9, 1.15, 0.75],
+      "size": [0.9, 0.06, 0.75],
+      "color": "plinth",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, 0],
+      "size": [0.9, 1.09, 0.75],
       "color": "body",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 0.08, 0.376],
-      "size": [0.78, 1, 0.01],
-      "color": "inside",
+      "pos": [0, 1.04, 0.3825],
+      "size": [0.77, 0.035, 0.015],
+      "color": "accent",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 0.6, 0.38],
-      "size": [0.76, 0.03, 0.04],
-      "color": "shelf",
+      "pos": [0, 0.125, 0.3825],
+      "size": [0.77, 0.035, 0.015],
+      "color": "accent",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.42, 0.08, 0.78],
-      "size": [0.03, 1, 0.78],
-      "color": "door",
+      "pos": [-0.3675, 0.16, 0.3825],
+      "size": [0.035, 0.88, 0.015],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3675, 0.16, 0.3825],
+      "size": [0.035, 0.88, 0.015],
+      "color": "accent",
       "collide": false
     },
     {
       "type": "cylinder",
-      "pos": [0.44, 0.6, 0.7],
-      "radius": 0.1,
-      "height": 0.03,
+      "pos": [0.415, 0.3, 0.395],
+      "radius": 0.025,
+      "height": 0.18,
       "color": "steel",
-      "pitch": 0,
-      "roll": 90,
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.415, 0.82, 0.395],
+      "radius": 0.025,
+      "height": 0.18,
+      "color": "steel",
       "sides": 8,
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.16, 0.63, 0.39],
-      "size": [0.2, 0.1, 0.03],
-      "color": "cash",
+      "pos": [-0.28, 1.08, 0.379],
+      "size": [0.16, 0.04, 0.008],
+      "color": "accent",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.14, 0.11, 0.39],
-      "size": [0.24, 0.12, 0.03],
-      "color": "cash",
+      "pos": [0, 0.015, 0.379],
+      "size": [0.8, 0.03, 0.008],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0.371],
+      "size": [0.698, 0.88, 0.006],
+      "color": "inside",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.58, 0.345],
+      "size": [0.68, 0.025, 0.05],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.415, 0.16, 0.765],
+      "size": [0.06, 0.88, 0.7],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.415, 0.21, 1.095],
+      "size": [0.065, 0.78, 0.02],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.46, 0.56, 0.835],
+      "radius": 0.045,
+      "height": 0.03,
+      "color": "steel",
+      "sides": 8,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.15, 0.605, 0.355],
+      "size": [0.24, 0.05, 0.02],
+      "color": "velvet",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.16, 0.605, 0.355],
+      "size": [0.14, 0.09, 0.02],
+      "color": "goods",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0.162, 0.355],
+      "size": [0.3, 0.12, 0.02],
+      "color": "goods-b",
       "collide": false
     }
   ]

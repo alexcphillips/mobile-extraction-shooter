@@ -61,6 +61,7 @@ These come from before this system. They are kept because no code holds what's i
 - [props.md](props.md): the house style for props and item models.
 - [optics.md](optics.md): how to build optics to the bar they need (the reference build, anatomy, budget, aimed checks, reticles).
 - [level-design.md](level-design.md): what we look for in tactical layouts.
+- [exteriors.md](exteriors.md): how to dress a building's outside to the bar, without changing how it plays.
 - [coop.md](coop.md): the co-op plan.
 - [hangar.md](hangar.md): the Hangar plan. Partly stale (crafting was removed for barters).
 

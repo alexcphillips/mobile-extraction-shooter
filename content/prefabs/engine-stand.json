@@ -1,0 +1,77 @@
+{
+  "formatVersion": 3,
+  "id": "engine-stand",
+  "name": "Engine on a stand",
+  "tags": ["industrial", "vehicle"],
+  "colors": {
+    "stand": "#c46a28",
+    "block": "#5d6166",
+    "block-dark": "#3d4044",
+    "accent": "#a83a2e"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.08, 0.05, 1.0],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0, 0],
+      "size": [0.6, 0.05, 0.08],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.05, 0],
+      "size": [0.08, 0.75, 0.08],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.44, 0.65, 0],
+      "size": [0.14, 0.14, 0.08],
+      "color": "stand",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0.42, 0], "size": [0.75, 0.62, 0.55], "color": "block" },
+    { "type": "box", "pos": [0, 0.32, 0], "size": [0.62, 0.1, 0.42], "color": "block-dark" },
+    { "type": "box", "pos": [0, 1.04, 0], "size": [0.7, 0.14, 0.42], "color": "block-dark" },
+    { "type": "box", "pos": [0, 1.18, 0], "size": [0.62, 0.1, 0.3], "color": "accent" },
+    {
+      "type": "cylinder",
+      "pos": [-0.42, 0.69, 0],
+      "radius": 0.26,
+      "height": 0.06,
+      "color": "block-dark",
+      "sides": 12,
+      "yaw": 90,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.15, 0.575, -0.315],
+      "radius": 0.05,
+      "height": 0.05,
+      "color": "block-dark",
+      "sides": 6,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.15, 0.575, 0.315],
+      "radius": 0.05,
+      "height": 0.05,
+      "color": "block-dark",
+      "sides": 6,
+      "pitch": 90,
+      "collide": false
+    }
+  ]
+}

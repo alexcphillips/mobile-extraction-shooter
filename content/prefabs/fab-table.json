@@ -1,0 +1,89 @@
+{
+  "formatVersion": 3,
+  "id": "fab-table",
+  "name": "Fabrication table",
+  "tags": ["industrial"],
+  "colors": {
+    "steel": "#5f6a72",
+    "steel-dark": "#3a3f44",
+    "part": "#8a8f94",
+    "clamp": "#c46a28",
+    "welder": "#2f5f8a",
+    "panel": "#d8b02a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0.8, 0], "size": [2.4, 0.1, 1.2], "color": "steel" },
+    {
+      "type": "box",
+      "pos": [-1.1, 0, -0.5],
+      "size": [0.1, 0.8, 0.1],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0, 0.5],
+      "size": [0.1, 0.8, 0.1],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0, -0.5],
+      "size": [0.1, 0.8, 0.1],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0, 0.5],
+      "size": [0.1, 0.8, 0.1],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [2.1, 0.06, 0.06],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.901, -0.3],
+      "size": [2.2, 0.002, 0.03],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.901, 0.0],
+      "size": [2.2, 0.002, 0.03],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.901, 0.3],
+      "size": [2.2, 0.002, 0.03],
+      "color": "steel-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.4, 0.9, 0.1], "size": [0.9, 0.12, 0.35], "color": "part" },
+    {
+      "type": "box",
+      "pos": [0.0, 0.9, 0.1],
+      "size": [0.06, 0.25, 0.08],
+      "color": "clamp",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.6, 0, 0.1], "size": [0.55, 0.6, 0.45], "color": "welder" },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.45, 0.326],
+      "size": [0.3, 0.1, 0.004],
+      "color": "panel",
+      "collide": false
+    }
+  ]
+}

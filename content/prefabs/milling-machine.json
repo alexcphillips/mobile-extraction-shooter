@@ -1,0 +1,68 @@
+{
+  "formatVersion": 3,
+  "id": "milling-machine",
+  "name": "Milling machine",
+  "tags": ["industrial"],
+  "colors": {
+    "paint": "#5b7088",
+    "paint-dark": "#46586c",
+    "metal": "#a4a9ae",
+    "metal-dark": "#3a3f44",
+    "panel": "#d8b02a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, -0.1], "size": [0.8, 0.2, 1.0], "color": "paint-dark" },
+    { "type": "box", "pos": [0, 0.2, -0.35], "size": [0.62, 1.75, 0.6], "color": "paint" },
+    { "type": "box", "pos": [0, 0.45, 0.22], "size": [0.6, 0.6, 0.55], "color": "paint" },
+    { "type": "box", "pos": [0, 1.05, 0.3], "size": [0.7, 0.1, 0.5], "color": "paint-dark" },
+    { "type": "box", "pos": [0, 1.15, 0.3], "size": [1.4, 0.1, 0.42], "color": "metal" },
+    {
+      "type": "cylinder",
+      "pos": [-0.74, 1.185, 0.3],
+      "radius": 0.08,
+      "height": 0.03,
+      "color": "metal-dark",
+      "sides": 8,
+      "yaw": 90,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.74, 1.185, 0.3],
+      "radius": 0.08,
+      "height": 0.03,
+      "color": "metal-dark",
+      "sides": 8,
+      "yaw": 90,
+      "pitch": 90,
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 1.95, -0.25], "size": [0.42, 0.3, 1.0], "color": "paint" },
+    { "type": "box", "pos": [0, 1.55, 0.38], "size": [0.36, 0.55, 0.36], "color": "paint" },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.33, 0.38],
+      "radius": 0.04,
+      "height": 0.22,
+      "color": "metal",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.25, -0.45],
+      "radius": 0.14,
+      "height": 0.3,
+      "color": "paint-dark",
+      "sides": 10
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 1.2, -0.06],
+      "size": [0.04, 0.3, 0.2],
+      "color": "panel",
+      "collide": false
+    }
+  ]
+}

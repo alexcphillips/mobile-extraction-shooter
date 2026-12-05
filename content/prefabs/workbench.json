@@ -1,0 +1,103 @@
+{
+  "formatVersion": 3,
+  "id": "workbench",
+  "name": "Workbench",
+  "tags": ["industrial"],
+  "colors": {
+    "wood": "#9a7a50",
+    "steel": "#5f6a72",
+    "steel-dark": "#3a3f44",
+    "board": "#b8a888",
+    "vise": "#2f5f8a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0.86, 0], "size": [2.4, 0.06, 0.8], "color": "wood" },
+    {
+      "type": "box",
+      "pos": [-1.14, 0, -0.34],
+      "size": [0.06, 0.86, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.14, 0, 0.34],
+      "size": [0.06, 0.86, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.14, 0, -0.34],
+      "size": [0.06, 0.86, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.14, 0, 0.34],
+      "size": [0.06, 0.86, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [2.26, 0.03, 0.7],
+      "color": "steel-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.8, 0.17, 0.02], "size": [0.56, 0.69, 0.72], "color": "steel" },
+    {
+      "type": "box",
+      "pos": [-0.8, 0.4, 0.381],
+      "size": [0.5, 0.01, 0.004],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 0.62, 0.381],
+      "size": [0.5, 0.01, 0.004],
+      "color": "steel-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0.92, -0.385], "size": [2.4, 0.95, 0.03], "color": "board" },
+    {
+      "type": "box",
+      "pos": [-0.7, 1.25, -0.368],
+      "size": [0.06, 0.4, 0.004],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 1.25, -0.368],
+      "size": [0.05, 0.3, 0.004],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 1.25, -0.368],
+      "size": [0.5, 0.12, 0.004],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 1.25, -0.368],
+      "size": [0.08, 0.35, 0.004],
+      "color": "steel-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.85, 0.92, 0.25], "size": [0.22, 0.14, 0.26], "color": "vise" },
+    {
+      "type": "box",
+      "pos": [0.85, 1.06, 0.36],
+      "size": [0.24, 0.06, 0.05],
+      "color": "vise",
+      "collide": false
+    }
+  ]
+}

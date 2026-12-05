@@ -1,0 +1,76 @@
+{
+  "formatVersion": 3,
+  "id": "welding-screen",
+  "name": "Welding screen",
+  "tags": ["industrial"],
+  "colors": { "frame": "#5f6a72", "curtain": "#c4562a", "curtain-dark": "#a6461f" },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.98, 0, 0],
+      "size": [0.04, 1.9, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.98, 0, 0],
+      "size": [0.06, 0.04, 0.6],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.98, 0, 0],
+      "size": [0.04, 1.9, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.98, 0, 0],
+      "size": [0.06, 0.04, 0.6],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.86, 0],
+      "size": [1.92, 0.04, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 0.16, -0.006],
+      "size": [0.47, 1.68, 0.01],
+      "color": "curtain-dark",
+      "foliage": true,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0.16, 0.006],
+      "size": [0.47, 1.68, 0.01],
+      "color": "curtain",
+      "foliage": true,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 0.16, -0.006],
+      "size": [0.47, 1.68, 0.01],
+      "color": "curtain-dark",
+      "foliage": true,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 0.16, 0.006],
+      "size": [0.47, 1.68, 0.01],
+      "color": "curtain",
+      "foliage": true,
+      "collide": false
+    }
+  ]
+}

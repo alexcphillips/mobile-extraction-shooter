@@ -1,0 +1,19 @@
+{
+  "formatVersion": 3,
+  "id": "plate-stack",
+  "name": "Plate stack",
+  "tags": ["industrial", "construction"],
+  "colors": { "timber": "#8a6a44", "plate": "#6e7378", "plate-dark": "#585c60" },
+  "nodes": [
+    { "type": "box", "pos": [-0.95, 0, 0], "size": [0.1, 0.1, 1.4], "color": "timber" },
+    { "type": "box", "pos": [0, 0, 0], "size": [0.1, 0.1, 1.4], "color": "timber" },
+    { "type": "box", "pos": [0.95, 0, 0], "size": [0.1, 0.1, 1.4], "color": "timber" },
+    { "type": "box", "pos": [0, 0.1, 0], "size": [2.4, 0.1, 1.3], "color": "plate" },
+    { "type": "box", "pos": [0.03, 0.2, -0.02], "size": [2.39, 0.1, 1.29], "color": "plate-dark" },
+    { "type": "box", "pos": [-0.02, 0.3, 0.03], "size": [2.38, 0.1, 1.28], "color": "plate" },
+    { "type": "box", "pos": [0.04, 0.4, 0.01], "size": [2.37, 0.1, 1.27], "color": "plate-dark" },
+    { "type": "box", "pos": [-0.03, 0.5, -0.03], "size": [2.36, 0.1, 1.26], "color": "plate" },
+    { "type": "box", "pos": [0.02, 0.6, 0.02], "size": [2.35, 0.1, 1.25], "color": "plate-dark" },
+    { "type": "box", "pos": [-0.04, 0.7, 0.0], "size": [2.34, 0.1, 1.24], "color": "plate" }
+  ]
+}

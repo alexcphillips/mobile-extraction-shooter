@@ -4,38 +4,131 @@
   "name": "Office safe",
   "tags": ["office"],
   "colors": {
-    "body": "#3a3d42",
-    "door": "#50545a",
-    "steel": "#a9afb3"
+    "plinth": "#1d1f22",
+    "body": "#2c2f34",
+    "door": "#3a3f46",
+    "steel": "#b9bfc4",
+    "accent": "#e8731a"
   },
   "nodes": [
     {
       "type": "box",
       "pos": [0, 0, 0],
-      "size": [0.9, 1.15, 0.75],
+      "size": [0.9, 0.06, 0.75],
+      "color": "plinth"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, 0],
+      "size": [0.9, 1.09, 0.75],
       "color": "body"
     },
     {
       "type": "box",
-      "pos": [0, 0.08, 0.38],
-      "size": [0.78, 1, 0.03],
-      "color": "door",
+      "pos": [0, 1.04, 0.3825],
+      "size": [0.77, 0.035, 0.015],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.125, 0.3825],
+      "size": [0.77, 0.035, 0.015],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3675, 0.16, 0.3825],
+      "size": [0.035, 0.88, 0.015],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3675, 0.16, 0.3825],
+      "size": [0.035, 0.88, 0.015],
+      "color": "accent",
       "collide": false
     },
     {
       "type": "cylinder",
-      "pos": [0.1, 0.6, 0.4],
-      "radius": 0.1,
-      "height": 0.03,
+      "pos": [0.415, 0.3, 0.395],
+      "radius": 0.025,
+      "height": 0.18,
+      "color": "steel",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.415, 0.82, 0.395],
+      "radius": 0.025,
+      "height": 0.18,
       "color": "steel",
       "sides": 8,
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.24, 0.56, 0.41],
-      "size": [0.05, 0.3, 0.03],
+      "pos": [-0.28, 1.08, 0.379],
+      "size": [0.16, 0.04, 0.008],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.015, 0.379],
+      "size": [0.8, 0.03, 0.008],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0.38],
+      "size": [0.7, 0.88, 0.01],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, 0.56, 0.395],
+      "radius": 0.045,
+      "height": 0.03,
       "color": "steel",
+      "sides": 8,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.43, 0.405],
+      "size": [0.025, 0.26, 0.02],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.5475, 0.406],
+      "size": [0.26, 0.025, 0.018],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.18, 0.74, 0.39],
+      "radius": 0.06,
+      "height": 0.02,
+      "color": "steel",
+      "sides": 10,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 0.81, 0.387],
+      "size": [0.012, 0.03, 0.01],
+      "color": "accent",
       "collide": false
     }
   ]

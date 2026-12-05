@@ -4,74 +4,147 @@
   "name": "Jewelry case",
   "tags": ["store", "home"],
   "colors": {
-    "wood": "#4a2c20",
-    "trim": "#c9a44a",
-    "velvet": "#6a1f2e"
+    "lacquer": "#1e1315",
+    "gold": "#d4a83a",
+    "gold-dark": "#a9812a",
+    "keyhole": "#120b0c",
+    "velvet": "#7a1c34",
+    "velvet-dark": "#4e1222"
   },
   "nodes": [
     {
       "type": "box",
       "pos": [0, 0, 0],
       "size": [0.5, 0.03, 0.35],
-      "color": "wood"
+      "color": "lacquer"
     },
     {
       "type": "box",
-      "pos": [0, 0.31999999999999995, 0],
+      "pos": [0, 0.32, 0],
       "size": [0.5, 0.03, 0.35],
-      "color": "wood"
+      "color": "lacquer"
     },
     {
       "type": "box",
       "pos": [-0.235, 0.03, 0],
       "size": [0.03, 0.29, 0.35],
-      "color": "wood"
+      "color": "lacquer"
     },
     {
       "type": "box",
       "pos": [0.235, 0.03, 0],
       "size": [0.03, 0.29, 0.35],
-      "color": "wood"
+      "color": "lacquer"
     },
     {
       "type": "box",
-      "pos": [0, 0.03, -0.15999999999999998],
+      "pos": [0, 0.03, -0.16],
       "size": [0.44, 0.29, 0.03],
-      "color": "wood"
+      "color": "lacquer"
     },
     {
       "type": "box",
-      "pos": [0, 0.345, 0],
-      "size": [0.51, 0.01, 0.36],
-      "color": "trim",
+      "pos": [0, 0.35, 0],
+      "size": [0.44, 0.008, 0.29],
+      "color": "gold",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.21, 0, -0.13],
-      "size": [0.04, 0.012, 0.04],
-      "color": "trim",
+      "pos": [0, 0.35, 0],
+      "size": [0.42, 0.03, 0.27],
+      "color": "lacquer",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.21, 0, 0.13],
-      "size": [0.04, 0.012, 0.04],
-      "color": "trim",
+      "pos": [-0.08, 0.38, 0],
+      "size": [0.015, 0.035, 0.015],
+      "color": "gold",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.21, 0, -0.13],
-      "size": [0.04, 0.012, 0.04],
-      "color": "trim",
+      "pos": [0.08, 0.38, 0],
+      "size": [0.015, 0.035, 0.015],
+      "color": "gold",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.21, 0, 0.13],
-      "size": [0.04, 0.012, 0.04],
-      "color": "trim",
+      "pos": [0, 0.415, 0],
+      "size": [0.18, 0.015, 0.015],
+      "color": "gold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.32, 0.178],
+      "size": [0.5, 0.03, 0.006],
+      "color": "gold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.178],
+      "size": [0.5, 0.03, 0.006],
+      "color": "gold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.237, 0.03, 0.178],
+      "size": [0.026, 0.29, 0.006],
+      "color": "gold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.237, 0.03, 0.178],
+      "size": [0.026, 0.29, 0.006],
+      "color": "gold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.316, 0.183],
+      "size": [0.05, 0.038, 0.004],
+      "color": "gold-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.326, 0.1855],
+      "size": [0.008, 0.018, 0.002],
+      "color": "keyhole",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0, -0.165],
+      "size": [0.03, 0.04, 0.03],
+      "color": "gold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0.31, -0.165],
+      "size": [0.03, 0.04, 0.03],
+      "color": "gold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 0, -0.165],
+      "size": [0.03, 0.04, 0.03],
+      "color": "gold",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 0.31, -0.165],
+      "size": [0.03, 0.04, 0.03],
+      "color": "gold",
       "collide": false
     },
     {
@@ -82,15 +155,32 @@
       "collide": false
     },
     {
+      "type": "box",
+      "pos": [0, 0.042, -0.1425],
+      "size": [0.436, 0.278, 0.005],
+      "color": "velvet",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.148, -0.125],
+      "radius": 0.02,
+      "height": 0.42,
+      "color": "velvet-dark",
+      "sides": 8,
+      "roll": 90,
+      "collide": false
+    },
+    {
       "type": "door",
       "pos": [0, 0.03, 0.16499999999999998],
       "size": [0.44, 0.29],
       "thickness": 0.02,
-      "color": "#5a3626"
+      "color": "#2b1a1e"
     },
     {
       "type": "lootSpawn",
-      "pos": [0, 0.041999999999999996, -0.02],
+      "pos": [0, 0.042, -0.02],
       "yaw": 0,
       "lootTable": "jewelry",
       "chance": 0.85
