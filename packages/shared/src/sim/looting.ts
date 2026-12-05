@@ -525,7 +525,7 @@ export function applyInventory(
       return (
         !!from &&
         validCount(count, from.item.count) &&
-        quickMove(ctx, from, action.to, inside, count)
+        quickMove(ctx, from, action.to, inside, count, ownGrid(action.from))
       );
     }
     case 'split':
@@ -911,7 +911,14 @@ function swapSlot(items: ItemDb, from: Found, ch: Character, slot: GearSlot): bo
 /** Gun slots in the order a double-tapped gun fills them: a pistol has only the sidearm. */
 const PISTOL_SLOTS: readonly GearSlot[] = ['sidearm'];
 const GUN_SLOTS: readonly GearSlot[] = ['primary1', 'primary2'];
-const OTHER_SLOTS: readonly GearSlot[] = ['knife', 'helmet', 'bodyArmor', 'rig', 'backpack'];
+const OTHER_SLOTS: readonly GearSlot[] = [
+  'knife',
+  'helmet',
+  'headset',
+  'bodyArmor',
+  'rig',
+  'backpack',
+];
 
 /** Whether n of a stack of `of` is a whole number from 1 to all of it. */
 function validCount(n: number, of: number): boolean {
@@ -931,13 +938,22 @@ function splitStack(ctx: Ctx, at: InGrid, n: number): boolean {
   return true;
 }
 
-/** A double-tap move of n of the found item (see InventoryAction's quick). */
+/** Whether a ref is to an item in one of your own grids (pockets, rig, backpack, vault). */
+function ownGrid(ref: ItemRef): boolean {
+  return 'index' in ref && ref.owner.kind === 'self';
+}
+
+/**
+ * A double-tap move of n of the found item (see InventoryAction's quick); `own` when it's
+ * in one of your grids already.
+ */
 function quickMove(
   ctx: Ctx,
   from: Found,
   to: Owner,
   inside: GridRef | undefined,
   n: number,
+  own = false,
 ): boolean {
   const { state, c, items } = ctx;
   // Part of a stack moves as a new item; the rest stays.
@@ -965,6 +981,25 @@ function quickMove(
       return true;
     }
   }
+  // None empty: onto yourself it swaps with what you wear there, as a drop on the slot does
+  // (the user's call, 2026-12-04), the gun in hand first; what came off goes where the new
+  // one was. Between raids, and in a raid for what you carry already, that's the
+  // double-tap's job; from a body or crate it's only when there's no room to take it, so
+  // looting a body's armor or a crate's gun doesn't leave yours behind.
+  // Not onto a body: its slots only take what they're missing.
+  const swap = (): boolean => {
+    if (inside || !whole || ch !== c || (from.at === 'slot' && from.ch === ch)) return false;
+    const def = itemDef(items, from.item.item);
+    const slots =
+      def.type !== 'weapon' ? OTHER_SLOTS : def.hold === 'pistol' ? PISTOL_SLOTS : GUN_SLOTS;
+    const hand = slots.find((slot) => slot === c.gear.hand);
+    const order = hand ? [hand, ...slots.filter((slot) => slot !== hand)] : slots;
+    return order.some(
+      (slot) =>
+        !!slotOf(c.gear, slot) && fitsSlot(items, slot, from.item) && toSlot(ctx, from, c, slot),
+    );
+  };
+  if ((ctx.stash || own) && swap()) return true;
   const moving = whole ? from.item : stackOf(from.item, n);
   const before = moving.count;
   let left = before;
@@ -987,6 +1022,7 @@ function quickMove(
   if (left > 0 && targets.some((grid) => placeByShifting(items, grid, moving))) left = 0;
   if (!whole) from.item.count -= before - left;
   else if (left === 0) takeOut(from);
+  if (left === before && !ctx.stash) return swap();
   return left < before;
 }
 

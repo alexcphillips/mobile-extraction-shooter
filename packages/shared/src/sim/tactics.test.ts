@@ -493,17 +493,28 @@ describe('PMC grenades', () => {
   });
 
   it('never throws from close up, while pushing, or without a frag', () => {
-    const throws = (s: SimState, seconds: number, world: CollisionWorld, nav: NavGrid): number => {
+    // Throws, or (within) only those made from closer than that to you, at the origin.
+    const throws = (
+      s: SimState,
+      seconds: number,
+      world: CollisionWorld,
+      nav: NavGrid,
+      within = Infinity,
+    ): number => {
       let n = 0;
       run(s, world, nav, seconds, () => {
-        n += s.events.filter((e) => e.type === 'throw').length;
+        for (const e of s.events) {
+          if (e.type !== 'throw') continue;
+          const by = s.entities.find((c) => c.id === e.by)!;
+          if (Math.hypot(by.x, by.z) < within) n++;
+        }
       });
       return n;
     };
-    // Closer than throwMin.
+    // Closer than throwMin (it may still back off and throw from further).
     for (const seed of [1, 2, 3]) {
       const { state, world, nav } = behindWall(seed, 7);
-      expect(throws(state, 12, world, nav)).toBe(0);
+      expect(throws(state, 12, world, nav, TACTICS.throwMin)).toBe(0);
     }
     // Only a smoke.
     for (const seed of [1, 2, 3]) {

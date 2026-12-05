@@ -6,7 +6,7 @@
   "class": "pistol",
   "platform": "glock",
   "size": [2, 1],
-  "value": 12000,
+  "value": 7200,
   "weight": 0.6,
   "rarity": "common",
   "ammo": "ammo-9mm",

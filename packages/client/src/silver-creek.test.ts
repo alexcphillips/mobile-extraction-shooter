@@ -208,9 +208,16 @@ describe('Silver Creek', () => {
     // The mill's four sectors get the usual kit; the ends' and the ridge's the light one.
     const mill = new Set(['sc-hall', 'sc-yard', 'sc-kilns', 'sc-crossings']);
     const spawns = map.markers.flatMap((m) => (m.type === 'enemySpawn' ? [m] : []));
-    expect(new Set(spawns.map((m) => m.enemy))).toEqual(new Set(['scav', 'foreman']));
+    expect(new Set(spawns.map((m) => m.enemy))).toEqual(new Set(['scav', 'foreman', 'jug']));
     // The foreman (MT-12) once, on his patrol round the saw hall, his guards with him.
     expect(spawns.filter((m) => m.enemy === 'foreman').map((m) => m.id)).toEqual(['boss-foreman']);
+    // One boss slot (the user's call): a boss in 60% of raids, Jug in 3 of 10 of them, on the
+    // foreman's patrol. The pick is even, so each chance is doubled.
+    const boss = spawns.filter((m) => m.oneOf === 'sc-boss');
+    expect(boss.map((m) => [m.enemy, m.chance, m.patrol])).toEqual([
+      ['foreman', 0.84, 'pt-foreman'],
+      ['jug', 0.36, 'pt-foreman'],
+    ]);
     const scavs = spawns.filter((m) => m.enemy === 'scav');
     // The points of interest's scavs are in once at the start (2026-11-11); only the edges'
     // are wave slots, each walking in once and then looping on.

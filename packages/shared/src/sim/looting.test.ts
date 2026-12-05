@@ -102,6 +102,55 @@ describe('searching a container', () => {
   });
 });
 
+describe('double-tapping gear in a raid', () => {
+  const fromCrate = (item: string) =>
+    ({ owner: { kind: 'container', id: 'crate' }, grid: 'loot', index: 0, item }) as const;
+
+  it('takes a helmet into the bag while there is room, and swaps only when there is none', () => {
+    const { c, crate, box, act } = setup();
+    equip(c, items, 'helmet', createItem(items, 'helmet'));
+    addItem(items, crate.grid, createItem(items, 'full-helmet'));
+    expect(act({ type: 'quick', from: fromCrate('full-helmet'), to: self })).toBe(true);
+    expect(c.gear.helmet?.item).toBe('helmet');
+    expect(c.gear.backpack!.grid!.items.some((g) => g.item.item === 'full-helmet')).toBe(true);
+    // Back in the crate, and the bag full: now it swaps, yours going into the crate.
+    act({
+      type: 'quick',
+      from: { owner: self, grid: 'backpack', index: 0, item: 'full-helmet' },
+      to: box,
+    });
+    const bag = c.gear.backpack!.grid!;
+    while (addItem(items, bag, createItem(items, 'watch')) === 0);
+    for (let i = 0; i < 4; i++) addItem(items, c.gear.pockets, createItem(items, 'round', 999));
+    expect(act({ type: 'quick', from: fromCrate('full-helmet'), to: self })).toBe(true);
+    expect(c.gear.helmet?.item).toBe('full-helmet');
+    expect(crate.grid.items.map((g) => g.item.item)).toEqual(['helmet']);
+  });
+
+  it('swaps what you carry already with what you wear, even with room to move it', () => {
+    const { c, act } = setup();
+    equip(c, items, 'helmet', createItem(items, 'helmet'));
+    const bag = c.gear.backpack!.grid!;
+    bag.items.length = 0;
+    addItem(items, bag, createItem(items, 'full-helmet'));
+    const { x, y } = bag.items[0];
+    const ref = { owner: self, grid: 'backpack', index: 0, item: 'full-helmet' } as const;
+    expect(act({ type: 'quick', from: ref, to: self })).toBe(true);
+    expect(c.gear.helmet?.item).toBe('full-helmet');
+    expect(bag.items.map((g) => [g.item.item, g.x, g.y])).toEqual([['helmet', x, y]]);
+    // And a gun from the bag, both gun slots full, swaps with the one in hand.
+    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary2', createItem(items, 'rifle'));
+    c.gear.hand = 'primary1';
+    addItem(items, bag, createItem(items, 'rifle'));
+    const gun = { owner: self, grid: 'backpack', index: 1, item: 'rifle' } as const;
+    const before = c.gear.primary1;
+    expect(act({ type: 'quick', from: gun, to: self })).toBe(true);
+    expect(c.gear.primary1).not.toBe(before);
+    expect(bag.items[1]?.item).toBe(before);
+  });
+});
+
 describe('found in raid', () => {
   const rifle = { owner: { kind: 'self' }, slot: 'primary1', item: 'rifle' } as const;
   const loot = (item: string) =>

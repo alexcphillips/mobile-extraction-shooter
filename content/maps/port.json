@@ -38792,7 +38792,7 @@
               "type": "wall",
               "pos": [0, 0, -8.77],
               "size": [61.85, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": -17.05, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
                 { "along": -9.77, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -38804,7 +38804,7 @@
               "type": "wall",
               "pos": [0, 0, 8.78],
               "size": [61.85, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": -10, "width": 1.4, "bottom": 0, "top": 2.3 },
                 { "along": 5.5, "width": 1.4, "bottom": 0, "top": 2.3 },
@@ -38833,7 +38833,7 @@
               "type": "wall",
               "pos": [0, 3.6, -8.77],
               "size": [61.85, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": -20.38, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
                 { "along": -16.44, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -38850,7 +38850,7 @@
               "type": "wall",
               "pos": [0, 3.6, 8.78],
               "size": [61.85, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": 16.29, "width": 2.6, "bottom": 0, "top": 2.4 },
                 { "along": -21.91, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -38927,7 +38927,7 @@
               "pos": [-30.82, 0, 0],
               "yaw": 90,
               "size": [17.35, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [{ "along": -5, "width": 1.4, "bottom": 0, "top": 2.3 }]
             },
             {
@@ -38991,7 +38991,7 @@
               "pos": [30.83, 0, 0],
               "yaw": 90,
               "size": [17.35, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": 1, "width": 1.4, "bottom": 0, "top": 2.3 },
                 { "along": -4.19, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -39003,7 +39003,7 @@
               "pos": [-30.82, 3.6, 0],
               "yaw": 90,
               "size": [17.35, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": []
             },
             {
@@ -39119,7 +39119,7 @@
               "pos": [30.83, 3.6, 0],
               "yaw": 90,
               "size": [17.35, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": 4.89, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
                 { "along": -2.42, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -39447,7 +39447,7 @@
               "type": "box",
               "pos": [0, 7, 0],
               "size": [62.25, 0.3, 18.15],
-              "color": "#8f8a80"
+              "color": "#a3977f"
             },
             {
               "type": "prefab",
@@ -39505,6 +39505,851 @@
               "pos": [-7, 0, -3.5],
               "size": [0.6, 3.4, 0.6],
               "color": "#8f8a80"
+            },
+            {
+              "id": "bw-ext-1",
+              "type": "box",
+              "pos": [0, 0, -8.88],
+              "size": [61.85, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-2",
+              "type": "box",
+              "pos": [0, 3.15, -8.88],
+              "size": [61.85, 0.248, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-3",
+              "type": "box",
+              "pos": [-17.05, 0.82, -8.92],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-4",
+              "type": "box",
+              "pos": [-17.05, 2.202, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-5",
+              "type": "box",
+              "pos": [-9.77, 0.82, -8.92],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-6",
+              "type": "box",
+              "pos": [-9.77, 2.202, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-7",
+              "type": "box",
+              "pos": [18, 0.82, -8.92],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-8",
+              "type": "box",
+              "pos": [18, 2.202, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-9",
+              "type": "box",
+              "pos": [26.41, 0.82, -8.92],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-10",
+              "type": "box",
+              "pos": [26.41, 2.202, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-11",
+              "type": "box",
+              "pos": [-20.84, 0, 8.9],
+              "size": [20.18, 0.9, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-12",
+              "type": "box",
+              "pos": [-2.25, 0, 8.9],
+              "size": [14, 0.9, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-13",
+              "type": "box",
+              "pos": [18.59, 0, 8.9],
+              "size": [24.68, 0.9, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-14",
+              "type": "box",
+              "pos": [0, 3.15, 8.9],
+              "size": [61.85, 0.25, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-15",
+              "type": "box",
+              "pos": [-10, 2.5, 9.33],
+              "size": [2.1, 0.1, 0.9],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-16",
+              "type": "box",
+              "pos": [5.5, 2.5, 9.33],
+              "size": [2.1, 0.1, 0.9],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-17",
+              "type": "box",
+              "pos": [-17.71, 0.82, 8.93],
+              "size": [2.2, 0.078, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-18",
+              "type": "box",
+              "pos": [-17.71, 2.202, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-19",
+              "type": "box",
+              "pos": [-5.7, 0.82, 8.93],
+              "size": [2.2, 0.078, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-20",
+              "type": "box",
+              "pos": [-5.7, 2.202, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-21",
+              "type": "box",
+              "pos": [1.45, 0.82, 8.93],
+              "size": [2.2, 0.078, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-22",
+              "type": "box",
+              "pos": [1.45, 2.202, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-23",
+              "type": "box",
+              "pos": [18, 0.82, 8.93],
+              "size": [2.2, 0.078, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-24",
+              "type": "box",
+              "pos": [18, 2.202, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-25",
+              "type": "box",
+              "pos": [26.41, 0.82, 8.93],
+              "size": [2.2, 0.078, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-26",
+              "type": "box",
+              "pos": [26.41, 2.202, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-27",
+              "type": "box",
+              "pos": [0, 6.65, -8.88],
+              "size": [61.85, 0.35, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-28",
+              "type": "box",
+              "pos": [-20.38, 4.42, -8.92],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-29",
+              "type": "box",
+              "pos": [-20.38, 5.802, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-30",
+              "type": "box",
+              "pos": [-16.44, 4.42, -8.92],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-31",
+              "type": "box",
+              "pos": [-16.44, 5.802, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-32",
+              "type": "box",
+              "pos": [-8.5, 4.42, -8.92],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-33",
+              "type": "box",
+              "pos": [-8.5, 5.802, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-34",
+              "type": "box",
+              "pos": [-5.5, 4.42, -8.92],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-35",
+              "type": "box",
+              "pos": [-5.5, 5.802, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-36",
+              "type": "box",
+              "pos": [0.5, 4.42, -8.92],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-37",
+              "type": "box",
+              "pos": [0.5, 5.802, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-38",
+              "type": "box",
+              "pos": [5.5, 4.42, -8.92],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-39",
+              "type": "box",
+              "pos": [5.5, 5.802, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-40",
+              "type": "box",
+              "pos": [16.5, 4.42, -8.92],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-41",
+              "type": "box",
+              "pos": [16.5, 5.802, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-42",
+              "type": "box",
+              "pos": [21.5, 4.42, -8.92],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-43",
+              "type": "box",
+              "pos": [21.5, 5.802, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-44",
+              "type": "box",
+              "pos": [27.41, 4.42, -8.92],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-45",
+              "type": "box",
+              "pos": [27.41, 5.802, -8.89],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-46",
+              "type": "box",
+              "pos": [0, 6.65, 8.9],
+              "size": [61.85, 0.35, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-47",
+              "type": "box",
+              "pos": [-21.91, 4.42, 8.93],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-48",
+              "type": "box",
+              "pos": [-21.91, 5.802, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-49",
+              "type": "box",
+              "pos": [-15.5, 4.42, 8.93],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-50",
+              "type": "box",
+              "pos": [-15.5, 5.802, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-51",
+              "type": "box",
+              "pos": [-8.5, 4.42, 8.93],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-52",
+              "type": "box",
+              "pos": [-8.5, 5.802, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-53",
+              "type": "box",
+              "pos": [-5.5, 4.42, 8.93],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-54",
+              "type": "box",
+              "pos": [-5.5, 5.802, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-55",
+              "type": "box",
+              "pos": [1, 4.42, 8.93],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-56",
+              "type": "box",
+              "pos": [1, 5.802, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-57",
+              "type": "box",
+              "pos": [6, 4.42, 8.93],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-58",
+              "type": "box",
+              "pos": [6, 5.802, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-59",
+              "type": "box",
+              "pos": [19.24, 4.42, 8.93],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-60",
+              "type": "box",
+              "pos": [19.24, 5.802, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-61",
+              "type": "box",
+              "pos": [22.5, 4.42, 8.93],
+              "size": [2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-62",
+              "type": "box",
+              "pos": [22.5, 5.802, 8.9],
+              "size": [1.9, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-63",
+              "type": "box",
+              "pos": [27.41, 4.42, 8.93],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-64",
+              "type": "box",
+              "pos": [27.41, 5.802, 8.9],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-65",
+              "type": "box",
+              "pos": [-30.93, 0, -2.21],
+              "size": [0.03, 0.9, 12.93],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-66",
+              "type": "box",
+              "pos": [-30.93, 0, 7.21],
+              "size": [0.03, 0.9, 2.93],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-67",
+              "type": "box",
+              "pos": [-30.93, 3.15, 0],
+              "size": [0.03, 0.248, 17.35],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-68",
+              "type": "box",
+              "pos": [-31.37, 2.5, 5],
+              "size": [0.9, 0.1, 2.1],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-69",
+              "type": "box",
+              "pos": [30.95, 0, -5.21],
+              "size": [0.03, 0.898, 6.93],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-70",
+              "type": "box",
+              "pos": [30.95, 0, 4.21],
+              "size": [0.03, 0.9, 8.93],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-71",
+              "type": "box",
+              "pos": [30.95, 3.15, 0],
+              "size": [0.03, 0.25, 17.35],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-72",
+              "type": "box",
+              "pos": [31.38, 2.5, -1],
+              "size": [0.9, 0.1, 2.1],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-73",
+              "type": "box",
+              "pos": [30.98, 0.82, 4.19],
+              "size": [0.1, 0.078, 2.2],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-74",
+              "type": "box",
+              "pos": [30.96, 2.2, 4.19],
+              "size": [0.05, 0.1, 2.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-75",
+              "type": "box",
+              "pos": [30.98, 0.82, -5.19],
+              "size": [0.1, 0.08, 2.2],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-76",
+              "type": "box",
+              "pos": [30.96, 2.2, -5.19],
+              "size": [0.05, 0.1, 2.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-77",
+              "type": "box",
+              "pos": [-30.93, 6.65, 0],
+              "size": [0.03, 0.35, 17.35],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-78",
+              "type": "box",
+              "pos": [30.95, 6.65, 0],
+              "size": [0.03, 0.35, 17.35],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-79",
+              "type": "box",
+              "pos": [30.98, 4.42, -4.89],
+              "size": [0.1, 0.08, 2.2],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-80",
+              "type": "box",
+              "pos": [30.96, 5.8, -4.89],
+              "size": [0.05, 0.1, 2.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-81",
+              "type": "box",
+              "pos": [30.98, 4.42, 2.42],
+              "size": [0.1, 0.08, 2.2],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-82",
+              "type": "box",
+              "pos": [30.96, 5.8, 2.42],
+              "size": [0.05, 0.1, 2.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-83",
+              "type": "box",
+              "pos": [30.98, 4.42, 5.35],
+              "size": [0.1, 0.08, 2.2],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-84",
+              "type": "box",
+              "pos": [30.96, 5.8, 5.35],
+              "size": [0.05, 0.1, 2.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-85",
+              "type": "box",
+              "pos": [-31.02, 0, -8.97],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-86",
+              "type": "box",
+              "pos": [31.03, 0, -8.97],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-87",
+              "type": "box",
+              "pos": [-31.02, 0, 8.98],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-88",
+              "type": "box",
+              "pos": [31.03, 0, 8.98],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-89",
+              "type": "box",
+              "pos": [-14.91, 0, -8.94],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-90",
+              "type": "box",
+              "pos": [-1, 0, -8.94],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-91",
+              "type": "box",
+              "pos": [15.16, 0, -8.94],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-92",
+              "type": "box",
+              "pos": [-14.16, 0, 8.95],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-93",
+              "type": "box",
+              "pos": [-0.5, 0, 8.95],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-94",
+              "type": "box",
+              "pos": [14.66, 0, 8.95],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "type": "box",
+              "pos": [0, 9.23, -4.74],
+              "size": [62.85, 0.15, 10.22],
+              "yaw": 0,
+              "pitch": -22,
+              "color": "#5a4c46",
+              "collide": true,
+              "id": "bw-roof-pitched-n1"
+            },
+            {
+              "type": "box",
+              "pos": [0, 9.23, 4.74],
+              "size": [62.85, 0.15, 10.22],
+              "yaw": 0,
+              "pitch": 22,
+              "color": "#5a4c46",
+              "collide": true,
+              "id": "bw-roof-pitched-s"
+            },
+            {
+              "type": "box",
+              "pos": [0, 7.47, 0],
+              "size": [62.23, 3.67, 18.15],
+              "color": "#c2b69c",
+              "collide": false,
+              "id": "bw-roof-pitched-gable-1",
+              "top": [62.23, 0]
+            },
+            {
+              "id": "bw-ext-95",
+              "type": "box",
+              "pos": [0, 7.3, 0],
+              "size": [62.23, 0.17, 18.15],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-96",
+              "type": "box",
+              "pos": [0, 11.2, 0],
+              "size": [62.846, 0.14, 0.24],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-97",
+              "type": "box",
+              "pos": [-31.15, 7.79, 0],
+              "size": [0.02, 1.8, 1.4],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-98",
+              "type": "box",
+              "pos": [-31.18, 8.69, 0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-99",
+              "type": "box",
+              "pos": [-31.18, 7.99, 0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-100",
+              "type": "box",
+              "pos": [31.16, 7.79, 0],
+              "size": [0.02, 1.8, 1.4],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-101",
+              "type": "box",
+              "pos": [31.19, 8.69, -0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bw-ext-102",
+              "type": "box",
+              "pos": [31.19, 7.99, -0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
             }
           ]
         },
@@ -40105,7 +40950,7 @@
               "type": "wall",
               "pos": [0, 0, -7.87],
               "size": [59.15, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": -8.5, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
                 { "along": -3.5, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -40118,7 +40963,7 @@
               "type": "wall",
               "pos": [0, 0, 7.88],
               "size": [59.15, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": -2, "width": 1.4, "bottom": 0, "top": 2.3 },
                 { "along": 19, "width": 1.4, "bottom": 0, "top": 2.3 },
@@ -40156,7 +41001,7 @@
               "type": "wall",
               "pos": [0, 3.6, -7.87],
               "size": [59.15, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": -20.75, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
                 { "along": -16, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -40172,7 +41017,7 @@
               "type": "wall",
               "pos": [0, 3.6, 7.88],
               "size": [59.15, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": -20.5, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
                 { "along": -15.75, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -40238,7 +41083,7 @@
               "pos": [-29.47, 0, 0],
               "yaw": 90,
               "size": [15.55, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [{ "along": 5, "width": 1.4, "bottom": 0, "top": 2.3 }]
             },
             {
@@ -40314,7 +41159,7 @@
               "pos": [29.48, 0, 0],
               "yaw": 90,
               "size": [15.55, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": 1, "width": 1.4, "bottom": 0, "top": 2.3 },
                 { "along": -3.74, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -40326,7 +41171,7 @@
               "pos": [-29.47, 3.6, 0],
               "yaw": 90,
               "size": [15.55, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [{ "along": 2.46, "width": 2.6, "bottom": 0, "top": 2.4 }]
             },
             {
@@ -40443,7 +41288,7 @@
               "pos": [29.48, 3.6, 0],
               "yaw": 90,
               "size": [15.55, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": 2.46, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
                 { "along": -2.46, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
@@ -40839,7 +41684,7 @@
               "type": "box",
               "pos": [0, 7, 0],
               "size": [59.55, 0.3, 16.35],
-              "color": "#8f8a80"
+              "color": "#a3977f"
             },
             {
               "type": "prefab",
@@ -40882,6 +41727,915 @@
               "pos": [25.4, 0, -0.75],
               "size": [2.4, 0.9, 4.5],
               "color": "#8a8478"
+            },
+            {
+              "id": "bn-ext-1",
+              "type": "box",
+              "pos": [0, 0, -7.98],
+              "size": [59.15, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-2",
+              "type": "box",
+              "pos": [0, 3.15, -7.98],
+              "size": [59.15, 0.248, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-3",
+              "type": "box",
+              "pos": [-8.5, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-4",
+              "type": "box",
+              "pos": [-8.5, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-5",
+              "type": "box",
+              "pos": [-3.5, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-6",
+              "type": "box",
+              "pos": [-3.5, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-7",
+              "type": "box",
+              "pos": [5, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-8",
+              "type": "box",
+              "pos": [5, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-9",
+              "type": "box",
+              "pos": [12.5, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-10",
+              "type": "box",
+              "pos": [12.5, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-11",
+              "type": "box",
+              "pos": [26.24, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-12",
+              "type": "box",
+              "pos": [26.24, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-13",
+              "type": "box",
+              "pos": [-16.16, 0, 7.99],
+              "size": [26.83, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-14",
+              "type": "box",
+              "pos": [8.5, 0, 7.99],
+              "size": [19.5, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-15",
+              "type": "box",
+              "pos": [24.66, 0, 7.99],
+              "size": [9.82, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-16",
+              "type": "box",
+              "pos": [0, 3.15, 7.99],
+              "size": [59.15, 0.248, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-17",
+              "type": "box",
+              "pos": [-2, 2.5, 8.43],
+              "size": [2.1, 0.1, 0.9],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-18",
+              "type": "box",
+              "pos": [19, 2.5, 8.43],
+              "size": [2.1, 0.1, 0.9],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-19",
+              "type": "box",
+              "pos": [-20.17, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-20",
+              "type": "box",
+              "pos": [-20.17, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-21",
+              "type": "box",
+              "pos": [-17.33, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-22",
+              "type": "box",
+              "pos": [-17.33, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-23",
+              "type": "box",
+              "pos": [-8.3, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-24",
+              "type": "box",
+              "pos": [-8.3, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-25",
+              "type": "box",
+              "pos": [0.3, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-26",
+              "type": "box",
+              "pos": [0.3, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-27",
+              "type": "box",
+              "pos": [5.5, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-28",
+              "type": "box",
+              "pos": [5.5, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-29",
+              "type": "box",
+              "pos": [8.5, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-30",
+              "type": "box",
+              "pos": [8.5, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-31",
+              "type": "box",
+              "pos": [14.5, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-32",
+              "type": "box",
+              "pos": [14.5, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-33",
+              "type": "box",
+              "pos": [26.24, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-34",
+              "type": "box",
+              "pos": [26.24, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-35",
+              "type": "box",
+              "pos": [0, 6.65, -7.98],
+              "size": [59.15, 0.35, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-36",
+              "type": "box",
+              "pos": [-20.75, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-37",
+              "type": "box",
+              "pos": [-20.75, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-38",
+              "type": "box",
+              "pos": [-16, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-39",
+              "type": "box",
+              "pos": [-16, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-40",
+              "type": "box",
+              "pos": [-9.5, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-41",
+              "type": "box",
+              "pos": [-9.5, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-42",
+              "type": "box",
+              "pos": [-1.5, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-43",
+              "type": "box",
+              "pos": [-1.5, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-44",
+              "type": "box",
+              "pos": [4, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-45",
+              "type": "box",
+              "pos": [4, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-46",
+              "type": "box",
+              "pos": [9, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-47",
+              "type": "box",
+              "pos": [9, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-48",
+              "type": "box",
+              "pos": [14.5, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-49",
+              "type": "box",
+              "pos": [14.5, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-50",
+              "type": "box",
+              "pos": [26.24, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-51",
+              "type": "box",
+              "pos": [26.24, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-52",
+              "type": "box",
+              "pos": [0, 6.65, 7.99],
+              "size": [59.15, 0.35, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-53",
+              "type": "box",
+              "pos": [-20.5, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-54",
+              "type": "box",
+              "pos": [-20.5, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-55",
+              "type": "box",
+              "pos": [-15.75, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-56",
+              "type": "box",
+              "pos": [-15.75, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-57",
+              "type": "box",
+              "pos": [-10, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-58",
+              "type": "box",
+              "pos": [-10, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-59",
+              "type": "box",
+              "pos": [-2, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-60",
+              "type": "box",
+              "pos": [-2, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-61",
+              "type": "box",
+              "pos": [4.5, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-62",
+              "type": "box",
+              "pos": [4.5, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-63",
+              "type": "box",
+              "pos": [9.5, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-64",
+              "type": "box",
+              "pos": [9.5, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-65",
+              "type": "box",
+              "pos": [14.5, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-66",
+              "type": "box",
+              "pos": [14.5, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-67",
+              "type": "box",
+              "pos": [26.24, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-68",
+              "type": "box",
+              "pos": [26.24, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-69",
+              "type": "box",
+              "pos": [-29.58, 0, -6.76],
+              "size": [0.03, 0.9, 2.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-70",
+              "type": "box",
+              "pos": [-29.58, 0, 1.76],
+              "size": [0.03, 0.9, 12.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-71",
+              "type": "box",
+              "pos": [-29.58, 3.15, 0],
+              "size": [0.03, 0.248, 15.55],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-72",
+              "type": "box",
+              "pos": [-30.02, 2.5, -5],
+              "size": [0.9, 0.1, 2.1],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-73",
+              "type": "box",
+              "pos": [29.6, 0, -4.76],
+              "size": [0.03, 0.898, 6.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-74",
+              "type": "box",
+              "pos": [29.6, 0, 3.76],
+              "size": [0.03, 0.9, 8.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-75",
+              "type": "box",
+              "pos": [29.6, 3.15, 0],
+              "size": [0.03, 0.25, 15.55],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-76",
+              "type": "box",
+              "pos": [30.03, 2.5, -1],
+              "size": [0.9, 0.1, 2.1],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-77",
+              "type": "box",
+              "pos": [29.63, 0.82, 3.74],
+              "size": [0.1, 0.078, 2.2],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-78",
+              "type": "box",
+              "pos": [29.61, 2.2, 3.74],
+              "size": [0.05, 0.1, 2.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-79",
+              "type": "box",
+              "pos": [29.63, 0.82, -4.74],
+              "size": [0.1, 0.08, 2.2],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-80",
+              "type": "box",
+              "pos": [29.61, 2.2, -4.74],
+              "size": [0.05, 0.1, 2.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-81",
+              "type": "box",
+              "pos": [-29.58, 6.65, 0],
+              "size": [0.03, 0.35, 15.55],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-82",
+              "type": "box",
+              "pos": [29.6, 6.65, 0],
+              "size": [0.03, 0.35, 15.55],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-83",
+              "type": "box",
+              "pos": [29.63, 4.42, -2.46],
+              "size": [0.1, 0.08, 2.2],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-84",
+              "type": "box",
+              "pos": [29.61, 5.8, -2.46],
+              "size": [0.05, 0.1, 2.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-85",
+              "type": "box",
+              "pos": [29.63, 4.42, 2.46],
+              "size": [0.1, 0.08, 2.2],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-86",
+              "type": "box",
+              "pos": [29.61, 5.8, 2.46],
+              "size": [0.05, 0.1, 2.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-87",
+              "type": "box",
+              "pos": [-29.67, 0, -8.07],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-88",
+              "type": "box",
+              "pos": [29.68, 0, -8.07],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-89",
+              "type": "box",
+              "pos": [-29.67, 0, 8.07],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-90",
+              "type": "box",
+              "pos": [29.68, 0, 8.07],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-91",
+              "type": "box",
+              "pos": [-14.49, 0, -8.04],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-92",
+              "type": "box",
+              "pos": [0, 0, -8.04],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-93",
+              "type": "box",
+              "pos": [15.99, 0, -8.04],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-94",
+              "type": "box",
+              "pos": [-14.24, 0, 8.05],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-95",
+              "type": "box",
+              "pos": [1.75, 0, 8.05],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-96",
+              "type": "box",
+              "pos": [15.99, 0, 8.05],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "type": "box",
+              "pos": [0, 9.54, -4.29],
+              "size": [60.15, 0.15, 9.71],
+              "yaw": 0,
+              "pitch": -28,
+              "color": "#8a4b3a",
+              "collide": true,
+              "id": "bn-roof-pitched-n1"
+            },
+            {
+              "type": "box",
+              "pos": [0, 9.54, 4.29],
+              "size": [60.15, 0.15, 9.71],
+              "yaw": 0,
+              "pitch": 28,
+              "color": "#8a4b3a",
+              "collide": true,
+              "id": "bn-roof-pitched-s"
+            },
+            {
+              "type": "box",
+              "pos": [0, 7.47, 0],
+              "size": [59.53, 4.35, 16.35],
+              "color": "#c2b69c",
+              "collide": false,
+              "id": "bn-roof-pitched-gable-1",
+              "top": [59.53, 0]
+            },
+            {
+              "id": "bn-ext-97",
+              "type": "box",
+              "pos": [0, 7.3, 0],
+              "size": [59.53, 0.17, 16.35],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-98",
+              "type": "box",
+              "pos": [0, 11.88, 0],
+              "size": [60.146, 0.14, 0.24],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-99",
+              "type": "box",
+              "pos": [-29.8, 7.87, 0],
+              "size": [0.02, 1.8, 1.4],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-100",
+              "type": "box",
+              "pos": [-29.83, 9.29, 0],
+              "size": [0.02, 0.18, 0.8],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-101",
+              "type": "box",
+              "pos": [-29.83, 8.77, 0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-102",
+              "type": "box",
+              "pos": [-29.83, 8.68, 0],
+              "size": [0.02, 0.18, 0.8],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-103",
+              "type": "box",
+              "pos": [-29.83, 8.07, -0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-104",
+              "type": "box",
+              "pos": [-29.83, 8.07, 0],
+              "size": [0.02, 0.18, 0.8],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-105",
+              "type": "box",
+              "pos": [29.81, 7.87, 0],
+              "size": [0.02, 1.8, 1.4],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-106",
+              "type": "box",
+              "pos": [29.84, 9.29, 0],
+              "size": [0.02, 0.18, 0.8],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-107",
+              "type": "box",
+              "pos": [29.84, 8.77, -0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-108",
+              "type": "box",
+              "pos": [29.84, 8.68, 0],
+              "size": [0.02, 0.18, 0.8],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-109",
+              "type": "box",
+              "pos": [29.84, 8.07, 0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bn-ext-110",
+              "type": "box",
+              "pos": [29.84, 8.07, 0],
+              "size": [0.02, 0.18, 0.8],
+              "color": "#e8e2d2",
+              "collide": false
             }
           ]
         },
@@ -41494,7 +43248,7 @@
               "type": "wall",
               "pos": [0, 0, -7.87],
               "size": [59.15, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": -5.2, "width": 1.4, "bottom": 0, "top": 2.3 },
                 { "along": -25.24, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -41512,7 +43266,7 @@
               "type": "wall",
               "pos": [0, 0, 7.88],
               "size": [59.15, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": -27, "width": 1.4, "bottom": 0, "top": 2.3 },
                 { "along": -17, "width": 1.4, "bottom": 0, "top": 2.3 },
@@ -41574,29 +43328,22 @@
               "type": "wall",
               "pos": [0, 3.6, 7.88],
               "size": [59.15, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
-                { "along": -24, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": -16, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": -9, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": -3, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": 4.5, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": 11, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": 15.5, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": 22, "width": 1, "bottom": 0, "top": 2.1 },
-                { "along": -26.94, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-                { "along": -19.2, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-                { "along": -5.7, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-                { "along": 1.55, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-                { "along": 8.3, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-                { "along": 19.8, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+                { "along": -25.74, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
+                { "along": -18, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
+                { "along": -4.5, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
+                { "along": 2.5, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
+                { "along": 9.5, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
+                { "along": 15.5, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
+                { "along": 20.74, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
               ]
             },
             {
               "type": "wall",
               "pos": [0, 3.6, -7.87],
               "size": [59.15, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": -25.82, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
                 { "along": -22.66, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
@@ -41636,17 +43383,11 @@
               "pos": [-29.47, 0, 0],
               "yaw": 90,
               "size": [15.55, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 { "along": 1.4, "width": 1.4, "bottom": 0, "top": 2.3 },
-                { "along": 4.94, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-                {
-                  "along": -0.64,
-                  "width": 1.6749999999999996,
-                  "bottom": 0.9,
-                  "top": 2.2,
-                  "glass": "#3a5566"
-                }
+                { "along": 5.75, "width": 1.325, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
+                { "along": 4.13, "width": 1.325, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
               ]
             },
             {
@@ -41735,7 +43476,7 @@
               "pos": [29.48, 0, 0],
               "yaw": 90,
               "size": [15.55, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [{ "along": -5, "width": 1.4, "bottom": 0, "top": 2.3 }]
             },
             {
@@ -41743,9 +43484,10 @@
               "pos": [-29.47, 3.6, 0],
               "yaw": 90,
               "size": [15.55, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
-                { "along": 3.44, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+                { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
+                { "along": 4.39, "width": 2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
               ]
             },
             {
@@ -41858,7 +43600,7 @@
               "pos": [29.48, 3.6, 0],
               "yaw": 90,
               "size": [15.55, 3.4, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": []
             },
             {
@@ -42106,62 +43848,6 @@
               "color": "#7a6048"
             },
             {
-              "type": "door",
-              "pos": [-24, 3.6, 7.88],
-              "size": [0.96, 2.08],
-              "name": "Dorms bs upper m1 gallery",
-              "color": "#5a5d60"
-            },
-            {
-              "type": "door",
-              "pos": [-16, 3.6, 7.88],
-              "size": [0.96, 2.08],
-              "name": "Dorms bs upper m2 gallery",
-              "color": "#5a5d60"
-            },
-            {
-              "type": "door",
-              "pos": [-9, 3.6, 7.88],
-              "size": [0.96, 2.08],
-              "name": "Dorms bs upper land gallery",
-              "color": "#5a5d60"
-            },
-            {
-              "type": "door",
-              "pos": [-3, 3.6, 7.88],
-              "size": [0.96, 2.08],
-              "name": "Dorms bs upper m3 gallery",
-              "color": "#5a5d60"
-            },
-            {
-              "type": "door",
-              "pos": [4.5, 3.6, 7.88],
-              "size": [0.96, 2.08],
-              "name": "Dorms bs upper m4 gallery",
-              "color": "#5a5d60"
-            },
-            {
-              "type": "door",
-              "pos": [11, 3.6, 7.88],
-              "size": [0.96, 2.08],
-              "name": "Dorms bs upper m5 gallery",
-              "color": "#5a5d60"
-            },
-            {
-              "type": "door",
-              "pos": [15.5, 3.6, 7.88],
-              "size": [0.96, 2.08],
-              "name": "Dorms bs upper m6 gallery",
-              "color": "#5a5d60"
-            },
-            {
-              "type": "door",
-              "pos": [22, 3.6, 7.88],
-              "size": [0.96, 2.08],
-              "name": "Dorms bs upper m7 gallery",
-              "color": "#5a5d60"
-            },
-            {
               "type": "box",
               "pos": [0, 0, 0],
               "size": [59.15, 0.04, 15.95],
@@ -42271,7 +43957,7 @@
               "type": "box",
               "pos": [0, 7, 0],
               "size": [59.55, 0.3, 16.35],
-              "color": "#8f8a80"
+              "color": "#a3977f"
             },
             {
               "type": "prefab",
@@ -42310,102 +43996,1070 @@
               "color": "#8a8478"
             },
             {
-              "id": "bs-gallery",
-              "type": "box",
-              "pos": [-4.2, 3.4, 9.02],
-              "size": [55.35, 0.2, 2.1],
-              "color": "#5f6a4f"
-            },
-            {
               "type": "stairs",
-              "id": "bs-gallery-stairs",
+              "id": "bs-outside-stairs",
               "color": "#5a5d60",
-              "pos": [-30.725, 0, 4.975],
-              "size": [2.299999999999997, 3.6, 6]
+              "pos": [-30.675, 0, 4.5],
+              "yaw": 180,
+              "size": [2.199999999999997, 3.6, 6],
+              "thickness": 0.25
             },
             {
-              "id": "bs-gallery-stairs-side",
               "type": "box",
-              "pos": [-31.92, 0, 4.97],
-              "size": [0.1, 4.7, 6],
+              "id": "bs-outside-stairs-rail",
+              "pos": [-31.825, 1.7999999999999998, 4.6],
+              "size": [0.1, 1, 6.4],
+              "yaw": 180,
+              "pitch": -30.96,
+              "color": "#3d4148"
+            },
+            {
+              "id": "bs-landing",
+              "type": "box",
+              "pos": [-30.72, 3.4, 0.25],
+              "size": [2.3, 0.2, 2.5],
               "color": "#5a5d60"
             },
             {
-              "id": "bs-gallery-rail",
+              "id": "bs-landing-rail-o",
               "type": "box",
-              "pos": [-4.2, 3.6, 10.02],
-              "size": [55.35, 1.1, 0.1],
-              "color": "#e0a526"
+              "pos": [-31.82, 3.6, 0.25],
+              "size": [0.1, 1.1, 2.5],
+              "color": "#3d4148"
             },
             {
-              "id": "bs-gallery-rail-e",
+              "id": "bs-landing-rail-n",
               "type": "box",
-              "pos": [23.43, 3.6, 8.98],
-              "size": [0.1, 1.1, 2],
-              "color": "#e0a526"
+              "pos": [-30.67, 3.6, -0.95],
+              "size": [2.2, 1.1, 0.1],
+              "color": "#3d4148"
             },
             {
-              "id": "bs-landing-rail-w",
+              "id": "bs-landing-post-1",
               "type": "box",
-              "pos": [-31.82, 3.6, 8.98],
-              "size": [0.1, 1.1, 2],
-              "color": "#e0a526"
-            },
-            {
-              "id": "bs-landing-column",
-              "type": "box",
-              "pos": [-31.62, 0, 9.82],
-              "size": [0.3, 3.4, 0.3],
+              "pos": [-31.77, 0, -0.9],
+              "size": [0.2, 3.4, 0.2],
               "color": "#5a5d60"
             },
             {
-              "id": "bs-gallery-column-1",
+              "id": "bs-landing-post-2",
               "type": "box",
-              "pos": [-18.5, 0, 9.82],
-              "size": [0.3, 3.4, 0.3],
+              "pos": [-31.77, 0, 1.4],
+              "size": [0.2, 3.4, 0.2],
               "color": "#5a5d60"
             },
             {
-              "id": "bs-gallery-column-2",
+              "id": "bs-ext-1",
               "type": "box",
-              "pos": [-11.67, 0, 9.82],
-              "size": [0.3, 3.4, 0.3],
-              "color": "#5a5d60"
+              "pos": [-17.76, 0, -7.98],
+              "size": [23.63, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
             },
             {
-              "id": "bs-gallery-column-3",
+              "id": "bs-ext-2",
               "type": "box",
-              "pos": [-4.84, 0, 9.82],
-              "size": [0.3, 3.4, 0.3],
-              "color": "#5a5d60"
+              "pos": [12.56, 0, -7.98],
+              "size": [34.03, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
             },
             {
-              "id": "bs-gallery-column-4",
+              "id": "bs-ext-3",
               "type": "box",
-              "pos": [1.99, 0, 9.82],
-              "size": [0.3, 3.4, 0.3],
-              "color": "#5a5d60"
+              "pos": [0, 3.15, -7.98],
+              "size": [59.15, 0.248, 0.03],
+              "color": "#a3977f",
+              "collide": false
             },
             {
-              "id": "bs-gallery-column-5",
+              "id": "bs-ext-4",
               "type": "box",
-              "pos": [8.82, 0, 9.82],
-              "size": [0.3, 3.4, 0.3],
-              "color": "#5a5d60"
+              "pos": [-5.2, 2.5, -8.42],
+              "size": [2.1, 0.1, 0.9],
+              "color": "#3f6b6a",
+              "collide": false
             },
             {
-              "id": "bs-gallery-column-6",
+              "id": "bs-ext-5",
               "type": "box",
-              "pos": [15.65, 0, 9.82],
-              "size": [0.3, 3.4, 0.3],
-              "color": "#5a5d60"
+              "pos": [-25.24, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
             },
             {
-              "id": "bs-gallery-column-7",
+              "id": "bs-ext-6",
               "type": "box",
-              "pos": [22.48, 0, 9.82],
-              "size": [0.3, 3.4, 0.3],
-              "color": "#5a5d60"
+              "pos": [-25.24, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-7",
+              "type": "box",
+              "pos": [-17.5, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-8",
+              "type": "box",
+              "pos": [-17.5, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-9",
+              "type": "box",
+              "pos": [-11.1, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-10",
+              "type": "box",
+              "pos": [-11.1, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-11",
+              "type": "box",
+              "pos": [-8.7, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-12",
+              "type": "box",
+              "pos": [-8.7, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-13",
+              "type": "box",
+              "pos": [0, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-14",
+              "type": "box",
+              "pos": [0, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-15",
+              "type": "box",
+              "pos": [7.5, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-16",
+              "type": "box",
+              "pos": [7.5, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-17",
+              "type": "box",
+              "pos": [10.5, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-18",
+              "type": "box",
+              "pos": [10.5, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-19",
+              "type": "box",
+              "pos": [17.33, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-20",
+              "type": "box",
+              "pos": [17.33, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-21",
+              "type": "box",
+              "pos": [20.15, 0.82, -8.02],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-22",
+              "type": "box",
+              "pos": [20.15, 2.202, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-23",
+              "type": "box",
+              "pos": [-28.66, 0, 7.99],
+              "size": [1.82, 0.9, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-24",
+              "type": "box",
+              "pos": [-22, 0, 7.99],
+              "size": [8.5, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-25",
+              "type": "box",
+              "pos": [-11.5, 0, 7.99],
+              "size": [9.5, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-26",
+              "type": "box",
+              "pos": [0, 0, 7.99],
+              "size": [10.5, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-27",
+              "type": "box",
+              "pos": [13, 0, 7.99],
+              "size": [12.5, 0.898, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-28",
+              "type": "box",
+              "pos": [25.16, 0, 7.99],
+              "size": [8.82, 0.9, 0.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-29",
+              "type": "box",
+              "pos": [0, 3.15, 7.99],
+              "size": [59.15, 0.248, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-30",
+              "type": "box",
+              "pos": [-27, 2.5, 8.43],
+              "size": [2.1, 0.1, 0.9],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-31",
+              "type": "box",
+              "pos": [-17, 2.5, 8.43],
+              "size": [2.1, 0.1, 0.9],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-32",
+              "type": "box",
+              "pos": [-6, 2.5, 8.43],
+              "size": [2.1, 0.1, 0.9],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-33",
+              "type": "box",
+              "pos": [6, 2.5, 8.43],
+              "size": [2.1, 0.1, 0.9],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-34",
+              "type": "box",
+              "pos": [20, 2.5, 8.43],
+              "size": [2.1, 0.1, 0.9],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-35",
+              "type": "box",
+              "pos": [-23.7, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-36",
+              "type": "box",
+              "pos": [-23.7, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-37",
+              "type": "box",
+              "pos": [-19.3, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-38",
+              "type": "box",
+              "pos": [-19.3, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-39",
+              "type": "box",
+              "pos": [-10.3, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-40",
+              "type": "box",
+              "pos": [-10.3, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-41",
+              "type": "box",
+              "pos": [-0.5, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-42",
+              "type": "box",
+              "pos": [-0.5, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-43",
+              "type": "box",
+              "pos": [4.2, 0.82, 8.03],
+              "size": [1.4, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-44",
+              "type": "box",
+              "pos": [4.2, 2.202, 8],
+              "size": [1.3, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-45",
+              "type": "box",
+              "pos": [12.5, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-46",
+              "type": "box",
+              "pos": [12.5, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-47",
+              "type": "box",
+              "pos": [17.7, 0.82, 8.03],
+              "size": [2.2, 0.076, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-48",
+              "type": "box",
+              "pos": [17.7, 2.202, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-49",
+              "type": "box",
+              "pos": [0, 6.65, 7.99],
+              "size": [59.15, 0.35, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-50",
+              "type": "box",
+              "pos": [-25.74, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-51",
+              "type": "box",
+              "pos": [-25.74, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-52",
+              "type": "box",
+              "pos": [-18, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-53",
+              "type": "box",
+              "pos": [-18, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-54",
+              "type": "box",
+              "pos": [-4.5, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-55",
+              "type": "box",
+              "pos": [-4.5, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-56",
+              "type": "box",
+              "pos": [2.5, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-57",
+              "type": "box",
+              "pos": [2.5, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-58",
+              "type": "box",
+              "pos": [9.5, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-59",
+              "type": "box",
+              "pos": [9.5, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-60",
+              "type": "box",
+              "pos": [15.5, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-61",
+              "type": "box",
+              "pos": [15.5, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-62",
+              "type": "box",
+              "pos": [20.74, 4.42, 8.03],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-63",
+              "type": "box",
+              "pos": [20.74, 5.802, 8],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-64",
+              "type": "box",
+              "pos": [0, 6.65, -7.98],
+              "size": [59.15, 0.35, 0.03],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-65",
+              "type": "box",
+              "pos": [-25.82, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-66",
+              "type": "box",
+              "pos": [-25.82, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-67",
+              "type": "box",
+              "pos": [-22.66, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-68",
+              "type": "box",
+              "pos": [-22.66, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-69",
+              "type": "box",
+              "pos": [-16.5, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-70",
+              "type": "box",
+              "pos": [-16.5, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-71",
+              "type": "box",
+              "pos": [-5, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-72",
+              "type": "box",
+              "pos": [-5, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-73",
+              "type": "box",
+              "pos": [0, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-74",
+              "type": "box",
+              "pos": [0, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-75",
+              "type": "box",
+              "pos": [6.17, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-76",
+              "type": "box",
+              "pos": [6.17, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-77",
+              "type": "box",
+              "pos": [9.83, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-78",
+              "type": "box",
+              "pos": [9.83, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-79",
+              "type": "box",
+              "pos": [17.33, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-80",
+              "type": "box",
+              "pos": [17.33, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-81",
+              "type": "box",
+              "pos": [20.15, 4.42, -8.02],
+              "size": [2.2, 0.08, 0.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-82",
+              "type": "box",
+              "pos": [20.15, 5.802, -7.99],
+              "size": [2.1, 0.098, 0.05],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-83",
+              "type": "box",
+              "pos": [-29.58, 0, -4.96],
+              "size": [0.03, 0.898, 5.63],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-84",
+              "type": "box",
+              "pos": [-29.58, 0, 3.56],
+              "size": [0.03, 0.898, 8.43],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-85",
+              "type": "box",
+              "pos": [-29.58, 3.15, 0],
+              "size": [0.03, 0.248, 15.55],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-86",
+              "type": "box",
+              "pos": [-30.02, 2.5, -1.4],
+              "size": [0.9, 0.1, 2.1],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-87",
+              "type": "box",
+              "pos": [-29.62, 0.82, -5.75],
+              "size": [0.1, 0.076, 1.52],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-88",
+              "type": "box",
+              "pos": [-29.59, 2.202, -5.75],
+              "size": [0.05, 0.098, 1.42],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-89",
+              "type": "box",
+              "pos": [-29.62, 0.82, -4.13],
+              "size": [0.1, 0.076, 1.52],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-90",
+              "type": "box",
+              "pos": [-29.59, 2.202, -4.13],
+              "size": [0.05, 0.098, 1.42],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-91",
+              "type": "box",
+              "pos": [29.6, 0, -1.76],
+              "size": [0.03, 0.9, 12.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-92",
+              "type": "box",
+              "pos": [29.6, 0, 6.76],
+              "size": [0.03, 0.9, 2.03],
+              "color": "#7a4c3c",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-93",
+              "type": "box",
+              "pos": [29.6, 3.15, 0],
+              "size": [0.03, 0.25, 15.55],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-94",
+              "type": "box",
+              "pos": [30.03, 2.5, 5],
+              "size": [0.9, 0.1, 2.1],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-95",
+              "type": "box",
+              "pos": [-29.58, 6.65, 0],
+              "size": [0.03, 0.35, 15.55],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-96",
+              "type": "box",
+              "pos": [-30.02, 6, 0],
+              "size": [0.9, 0.1, 1.9],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-97",
+              "type": "box",
+              "pos": [-29.62, 4.42, -4.39],
+              "size": [0.1, 0.08, 2.2],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-98",
+              "type": "box",
+              "pos": [-29.59, 5.802, -4.39],
+              "size": [0.05, 0.098, 2.1],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-99",
+              "type": "box",
+              "pos": [29.6, 6.65, 0],
+              "size": [0.03, 0.35, 15.55],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-100",
+              "type": "box",
+              "pos": [-29.67, 0, -8.07],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-101",
+              "type": "box",
+              "pos": [29.68, 0, -8.07],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-102",
+              "type": "box",
+              "pos": [-29.67, 0, 8.07],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-103",
+              "type": "box",
+              "pos": [29.68, 0, 8.07],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-104",
+              "type": "box",
+              "pos": [-14.74, 0, -8.04],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-105",
+              "type": "box",
+              "pos": [1.5, 0, -8.04],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-106",
+              "type": "box",
+              "pos": [14.74, 0, -8.04],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-107",
+              "type": "box",
+              "pos": [-14.74, 0, 8.05],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-108",
+              "type": "box",
+              "pos": [1, 0, 8.05],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-109",
+              "type": "box",
+              "pos": [13.99, 0, 8.05],
+              "size": [0.14, 7.3, 0.14],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "type": "box",
+              "pos": [0, 9.21, -4.29],
+              "size": [60.15, 0.15, 9.39],
+              "yaw": 0,
+              "pitch": -24,
+              "color": "#4f5a5c",
+              "collide": true,
+              "id": "bs-roof-pitched-n1"
+            },
+            {
+              "type": "box",
+              "pos": [0, 9.21, 4.29],
+              "size": [60.15, 0.15, 9.39],
+              "yaw": 0,
+              "pitch": 24,
+              "color": "#4f5a5c",
+              "collide": true,
+              "id": "bs-roof-pitched-s"
+            },
+            {
+              "type": "box",
+              "pos": [0, 7.47, 0],
+              "size": [59.53, 3.64, 16.35],
+              "color": "#c2b69c",
+              "collide": false,
+              "id": "bs-roof-pitched-gable-1",
+              "top": [59.53, 0]
+            },
+            {
+              "id": "bs-ext-110",
+              "type": "box",
+              "pos": [0, 7.3, 0],
+              "size": [59.53, 0.17, 16.35],
+              "color": "#a3977f",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-111",
+              "type": "box",
+              "pos": [0, 11.17, 0],
+              "size": [60.146, 0.14, 0.24],
+              "color": "#4b4741",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-112",
+              "type": "box",
+              "pos": [-29.8, 7.79, 0],
+              "size": [0.02, 1.8, 1.4],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-113",
+              "type": "box",
+              "pos": [-29.83, 9.21, 0],
+              "size": [0.02, 0.18, 0.8],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-114",
+              "type": "box",
+              "pos": [-29.83, 8.69, 0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-115",
+              "type": "box",
+              "pos": [-29.83, 8.6, 0.13],
+              "size": [0.02, 0.18, 0.55],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-116",
+              "type": "box",
+              "pos": [-29.83, 7.99, 0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-117",
+              "type": "box",
+              "pos": [-29.83, 7.99, 0],
+              "size": [0.02, 0.18, 0.8],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-118",
+              "type": "box",
+              "pos": [29.81, 7.79, 0],
+              "size": [0.02, 1.8, 1.4],
+              "color": "#3f6b6a",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-119",
+              "type": "box",
+              "pos": [29.84, 9.21, 0],
+              "size": [0.02, 0.18, 0.8],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-120",
+              "type": "box",
+              "pos": [29.84, 8.69, -0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-121",
+              "type": "box",
+              "pos": [29.84, 8.6, -0.12],
+              "size": [0.02, 0.18, 0.55],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-122",
+              "type": "box",
+              "pos": [29.84, 7.99, -0.31],
+              "size": [0.02, 0.7, 0.18],
+              "color": "#e8e2d2",
+              "collide": false
+            },
+            {
+              "id": "bs-ext-123",
+              "type": "box",
+              "pos": [29.84, 7.99, 0],
+              "size": [0.02, 0.18, 0.8],
+              "color": "#e8e2d2",
+              "collide": false
             }
           ]
         },
@@ -42420,13 +45074,13 @@
               "type": "box",
               "pos": [144.88, 3.4, 152.06],
               "size": [6.36, 0.2, 3],
-              "color": "#5f6a4f"
+              "color": "#8a8478"
             },
             {
               "type": "wall",
               "pos": [144.88, 3.6, 150.56],
               "size": [6.56, 2.6, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 {
                   "along": 0,
@@ -42442,7 +45096,7 @@
               "type": "wall",
               "pos": [144.88, 3.6, 153.56],
               "size": [6.56, 2.6, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [
                 {
                   "along": 0,
@@ -42459,7 +45113,7 @@
               "pos": [141.7, 3.6, 152.06],
               "yaw": 90,
               "size": [2.8, 2.6, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [{ "along": 0, "width": 2.6, "bottom": 0, "top": 2.4 }],
               "id": "sky-wall-3"
             },
@@ -42468,7 +45122,7 @@
               "pos": [148.06, 3.6, 152.06],
               "yaw": 90,
               "size": [2.8, 2.6, 0.2],
-              "color": "#8f8a80",
+              "color": "#c2b69c",
               "openings": [{ "along": 0, "width": 2.6, "bottom": 0, "top": 2.4 }],
               "id": "sky-wall-4"
             },
@@ -42477,7 +45131,7 @@
               "type": "box",
               "pos": [144.88, 6.2, 152.06],
               "size": [6.36, 0.25, 3.4],
-              "color": "#8f8a80"
+              "color": "#4b4741"
             },
             {
               "id": "sky-column-n",
@@ -53892,10 +56546,10 @@
       "cargo-docks/terminal": "7dd2928b7b00",
       "cargo-docks/crane-hut": "900956815855",
       "cargo-docks": "616e3cd41615",
-      "dorms/barracks-west": "7d2fa3126e84",
-      "dorms/barracks-north": "1614d3a98b64",
-      "dorms/barracks-south": "bbc3010d63cc",
-      "dorms/skybridge-and-yard": "37055fa13c4d",
+      "dorms/barracks-west": "5cf0cb383f55",
+      "dorms/barracks-north": "a6fb9e63d35d",
+      "dorms/barracks-south": "10c5215bc17d",
+      "dorms/skybridge-and-yard": "a4fbdbcf24e7",
       "dorms": "d4ae31bcee11",
       "main-warehouse/warehouse-building": "7f568343d93b",
       "main-warehouse/rack-shed": "61b4be82eab1",

@@ -6,7 +6,7 @@
   "class": "assault",
   "platform": "ar15",
   "size": [5, 2],
-  "value": 25800,
+  "value": 15500,
   "weight": 3,
   "rarity": "common",
   "ammo": "ammo-556x45",

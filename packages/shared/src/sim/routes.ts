@@ -27,8 +27,6 @@ import { entityById, type Character, type EntityId, type SimState } from './stat
  */
 
 export const ROUTES = {
-  /** Stick push walking its route: between patrolling and investigating. */
-  pace: 0.7,
   /**
    * Weighted A* for squads' calm walking (route, following, searching, extracting): a path
    * up to this much longer than the shortest, for far fewer nodes searched (nav/path.ts).

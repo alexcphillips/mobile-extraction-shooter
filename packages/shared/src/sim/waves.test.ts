@@ -5,6 +5,7 @@ import { NavGrid } from '../nav/nav-grid';
 import { TICK_RATE } from '../tick';
 import { CollisionWorld, type BoxDef } from '../world/collision-world';
 import { heldWeapon } from './gear';
+import { MOVEMENT } from './movement';
 import { AI, DEFAULT_SKILL, spawnEnemy, updateAi, type PatrolDef } from './ai';
 import { startRaid } from './raid';
 import { createState, spawnCharacter, type Character, type SimEvent, type SimState } from './state';
@@ -387,13 +388,49 @@ describe('scav quirks and sight', () => {
     return { seen, c };
   }
 
-  it('an erratic scav stops, crouch-walks and sprints now and then; a steady one never', () => {
+  it('walks a patrol at full walking pace, sprinting the far part of a long leg', () => {
+    const state = createState(2);
+    const world = makeWorld(60);
+    const nav = new NavGrid(world);
+    const patrol: PatrolDef = {
+      points: [
+        { x: -30, y: 0, z: 0, wait: 0, radius: 0 },
+        { x: 30, y: 0, z: 0, wait: 0, radius: 0 },
+      ],
+      repeatFrom: 0,
+      loop: false,
+    };
+    const c = spawnEnemy(state, world, -30, 0, 0, 0, {
+      patrol,
+      skill: { ...DEFAULT_SKILL, sprints: true },
+    });
+    c.ai!.activity = 'patrol';
+    let sprinting = 0;
+    let walking = 0;
+    let slow = 0;
+    for (let i = 0; i < 20 * TICK_RATE; i++) {
+      step(state, world, items, {}, nav);
+      if (c.ai!.activity !== 'patrol') continue;
+      const speed = Math.hypot(c.vx, c.vz);
+      if (speed < 0.5) continue;
+      expect(c.ai!.input.crouch).toBe(false);
+      if (c.ai!.input.sprint) sprinting++;
+      else if (speed > MOVEMENT.walkSpeed - 0.3) walking++;
+      else slow++;
+    }
+    expect(sprinting).toBeGreaterThan(0);
+    expect(walking).toBeGreaterThan(0);
+    // Never slow-walking: only turning a corner or setting off is below a walk.
+    expect(slow).toBeLessThan((sprinting + walking) * 0.1);
+  });
+
+  it('an erratic scav stops and sprints now and then, never crouch-walks; a steady one never', () => {
     const { seen } = patrolMinute(1);
     expect(seen.stop).toBeGreaterThan(0);
-    expect(seen.crouch).toBeGreaterThan(0);
+    expect(seen.crouch).toBe(0);
     expect(seen.sprint).toBeGreaterThan(0);
     // Quirks, not a new way of walking: mostly it still just walks.
-    expect(seen.stop + seen.crouch + seen.sprint).toBeLessThan(seen.ticks * 0.6);
+    expect(seen.stop + seen.sprint).toBeLessThan(seen.ticks * 0.6);
     const steady = patrolMinute(undefined).seen;
     expect(steady.crouch + steady.sprint).toBe(0);
   });

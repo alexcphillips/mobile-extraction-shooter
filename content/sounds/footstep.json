@@ -2,8 +2,8 @@
   "formatVersion": 1,
   "id": "footstep",
   "name": "Footstep",
-  "gain": 0.8,
-  "range": 35,
+  "gain": 1.1,
+  "range": 50,
   "pitchJitter": 0.12,
   "layers": [
     {

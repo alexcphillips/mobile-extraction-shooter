@@ -481,7 +481,7 @@ function fallOn(state: SimState, c: Character, zone: Zone, damage: number): void
 
 /**
  * A blacked stomach's groans and coughs (GZ-3): every few seconds, heard as far as a
- * sprinting footstep (AI.sprintSteps, 15 m). Enemies hear a player's and come to it, as to
+ * sprinting footstep (AI.sprintSteps). Enemies hear a player's and come to it, as to
  * footsteps; an enemy's are only for players to hear. Painkillers will quiet them.
  */
 export const PAIN = {

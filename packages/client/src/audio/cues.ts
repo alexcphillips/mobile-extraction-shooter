@@ -38,9 +38,9 @@ const STEP = {
   minSpeed: 0.5,
   /** Faster than this is sprinting (walking with the knife out is 3.85 m/s). */
   sprinting: 4.5,
-  crouch: { range: 8, gain: 0.3 },
-  walk: { range: 20, gain: 0.6 },
-  sprint: { range: 35, gain: 1 },
+  crouch: { range: 10, gain: 0.4 },
+  walk: { range: 30, gain: 0.85 },
+  sprint: { range: 50, gain: 1 },
   /** Your own, heard less than others'. */
   own: 0.45,
   /** An enemy type's own steps (Jug's) carry this many times as far, at full loudness. */

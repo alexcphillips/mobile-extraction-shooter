@@ -303,6 +303,25 @@ describe('enemy hearing', () => {
     );
   });
 
+  it('hears you reload or use a med within AI.handSteps, with no listen skill', () => {
+    // Standing still behind it: only your hands make a sound.
+    const reload = (d: number) => {
+      const s = setup(0, d);
+      giveWeapon(s.player, TEST_ITEMS, 'rifle');
+      heldWeapon(s.player)!.reloading = 3;
+      return runFor(s, 1);
+    };
+    expect(reload(AI.handSteps - 2)).not.toBe('unaware');
+    expect(reload(AI.handSteps + 3)).toBe('unaware');
+    const med = (d: number) => {
+      const s = setup(0, d);
+      s.player.using = { grid: 0, index: 0, item: 'bandage', left: 3 };
+      return runFor(s, 1);
+    };
+    expect(med(AI.handSteps - 2)).not.toBe('unaware');
+    expect(med(AI.handSteps + 3)).toBe('unaware');
+  });
+
   it('hears a blacked stomach groaning within a sprint’s footsteps, standing still (GZ-3)', () => {
     // Still and behind it: only the groans carry.
     const near = setup(0, AI.sprintSteps - 2);

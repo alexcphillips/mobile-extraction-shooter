@@ -5,7 +5,7 @@ import { NavGrid } from '../nav/nav-grid';
 import { createRng } from '../rng';
 import { TICK_RATE } from '../tick';
 import { CollisionWorld, type BoxDef } from '../world/collision-world';
-import { DEFAULT_SKILL, joinSquad, spawnEnemy, squadLeader, updateAi } from './ai';
+import { AI, DEFAULT_SKILL, joinSquad, spawnEnemy, squadLeader, updateAi } from './ai';
 import { hostile } from './factions';
 import { heldWeapon } from './gear';
 import { CHEST, shootCharacter } from './health';
@@ -381,11 +381,12 @@ describe('PMC squads', () => {
     team.forEach((c, i) => joinSquad(c, team[0]!.id, i));
     const [leader, follower] = team as [Character, Character];
     run(state, world, 3, nav);
-    // You sprint past the wall: in earshot of the follower only.
-    const you = spawnCharacter(state, world, follower.x - 3, follower.z + 12, 0, 1);
-    expect(Math.hypot(you.x - leader.x, you.z - leader.z)).toBeGreaterThan(15);
+    // You walk past the wall: in earshot of the follower only.
+    const you = spawnCharacter(state, world, follower.x - 3, follower.z + 10.5, 0, 1);
+    expect(Math.hypot(you.x - follower.x, you.z - follower.z)).toBeLessThan(AI.walkSteps);
+    expect(Math.hypot(you.x - leader.x, you.z - leader.z)).toBeGreaterThan(AI.walkSteps);
     for (let t = 0; t < 6; t++) {
-      you.vx = 7;
+      you.vx = 3;
       state.tick++;
       updateAi(state, world, items, nav);
     }

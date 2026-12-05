@@ -62,12 +62,35 @@ describe('stamina (BW-4)', () => {
     expect(c.stamina).toBeLessThan(0.05);
     expect(c.winded).toBe(true);
     expect(speed(c)).toBeCloseTo(MOVEMENT.walkSpeed, 5);
-    // Walking on with sprint held: it refills at the moving rate, still no sprint under 30%.
-    run(STAMINA.refillMoving * 0.25, { moveY: 1, sprint: true });
+    // Walking on with sprint held: nothing back until the winded wait is over, then it
+    // refills at the moving rate, still no sprint under 30%.
+    // (it ran dry about 0.5 s before the sprint above ended, so the wait began then)
+    run(STAMINA.refillDelayWinded - 0.6, { moveY: 1, sprint: true });
+    expect(c.stamina).toBe(0);
+    run(0.6 + STAMINA.refillMoving * 0.25, { moveY: 1, sprint: true });
     expect(speed(c)).toBeCloseTo(MOVEMENT.walkSpeed, 5);
     run(STAMINA.refillMoving * 0.06, { moveY: 1, sprint: true });
     expect(c.winded).toBeUndefined();
     expect(speed(c)).toBeCloseTo(MOVEMENT.sprintSpeed, 5);
+  });
+
+  it('waits after a sprint or a jump before it refills', () => {
+    const { c, run } = setup();
+    run(4, { moveY: 1, sprint: true });
+    const after = c.stamina!;
+    run(STAMINA.refillDelay - 0.1);
+    expect(c.stamina).toBe(after);
+    run(0.5);
+    expect(c.stamina).toBeGreaterThan(after);
+    // A jump starts the wait over.
+    run(1);
+    run(1 / 60, { jump: true });
+    run(1);
+    const landed = c.stamina!;
+    run(STAMINA.refillDelay - 1 - 0.1);
+    expect(c.stamina).toBe(landed);
+    run(0.5);
+    expect(c.stamina).toBeGreaterThan(landed);
   });
 
   it('refills faster standing than walking, and slower over each weight threshold', () => {

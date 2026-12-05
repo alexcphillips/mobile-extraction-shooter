@@ -26,6 +26,7 @@ import { buildingSite } from './port-site.mjs';
 import { harborOffices } from './port-harbor.mjs';
 import { containerBlock, fuelDepot } from './port-yard.mjs';
 import { barracksBlock, dormsYard } from './port-barracks.mjs';
+import { dormExterior } from './port-dorms-exterior.mjs';
 import { boathouse, cabin, house, hut, pilotStation, rackShed, radioHut } from './port-small.mjs';
 import { JETTY, boatJetty, cashVanCrash, coastGuard, oldQuay, trawler } from './port-coast.mjs';
 import {
@@ -563,6 +564,12 @@ const yardBlock = (id, c, angle, o) => {
   ]);
 };
 
+/** A dorm block with its outside dressed (scripts/port-dorms-exterior.mjs). */
+const dormBlock = (o) => {
+  const nodes = barracksBlock(o);
+  return [...nodes, ...dormExterior(o.id, nodes, { X: o.L / 2, Z: o.D / 2, top: 7.3 })];
+};
+
 /** The Dorms' west and north blocks (for the skybridge between them). */
 const DORMS = {
   west: { c: [809.5, 491], pos: img(809.5, 491), hz: m(39) / 2 }, // south of the image's, off the lane
@@ -581,7 +588,11 @@ const CASH_VAN_AT = (() => {
   const a = (CASH_VAN_YAW * Math.PI) / 180;
   const back = 4.06 - 1.5; // the van's nose is 4.06 m ahead of its middle
   const wall = CARPARK_AT[1] - CARPARK.HZ;
-  return [r2(CARPARK_AT[0] + CARPARK.HOLE.at - back * Math.sin(a)), 0, r2(wall - back * Math.cos(a))];
+  return [
+    r2(CARPARK_AT[0] + CARPARK.HOLE.at - back * Math.sin(a)),
+    0,
+    r2(wall - back * Math.cos(a)),
+  ];
 })();
 // The Maintenance Facility's buildings (scripts/port-works.mjs), built first so their
 // outsides can be dressed from them (scripts/port-works-exterior.mjs).
@@ -666,7 +677,7 @@ const PLACES = [
         'Barracks west',
         DORMS.west.c,
         -90,
-        barracksBlock({
+        dormBlock({
           C,
           id: 'bw',
           L: m(137),
@@ -687,7 +698,7 @@ const PLACES = [
         'Barracks north',
         DORMS.north.c,
         0,
-        barracksBlock({
+        dormBlock({
           C,
           id: 'bn',
           L: m(131),
@@ -708,7 +719,7 @@ const PLACES = [
         'Barracks south',
         [935.5, 557.5],
         180,
-        barracksBlock({ C, id: 'bs', L: m(131), D: m(35) }),
+        dormBlock({ C, id: 'bs', L: m(131), D: m(35) }),
       ),
       group(
         'Skybridge and yard',
@@ -944,7 +955,11 @@ const PLACES = [
   // to the south road; shared parking for the facility, the Harbor Offices and the Back Lane.
   {
     name: 'Car Park',
-    nodes: [group('Car park deck', carPark({ C, at: CARPARK_AT }), { pos: [CARPARK_AT[0], 0, CARPARK_AT[1]] })],
+    nodes: [
+      group('Car park deck', carPark({ C, at: CARPARK_AT }), {
+        pos: [CARPARK_AT[0], 0, CARPARK_AT[1]],
+      }),
+    ],
     label: [1053, 691.4],
   },
   // The cash van crashed nose first into the car park's north wall, at the junction of the

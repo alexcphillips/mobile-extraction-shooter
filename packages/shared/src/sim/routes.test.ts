@@ -201,7 +201,7 @@ describe('PMC routes', () => {
     expect(sq.visited).toHaveLength(0);
   });
 
-  it('leaving, it sprints across open ground but walks a corridor', () => {
+  it('leaving, it sprints across open ground, and down a corridor only while far off', () => {
     const sprintShare = (corridor: boolean): number => {
       const state = createState(6);
       // A corridor 3 m wide along the way out, or open ground.
@@ -228,8 +228,12 @@ describe('PMC routes', () => {
       }
       return sprinting / Math.max(1, moving);
     };
-    expect(sprintShare(false)).toBeGreaterThan(0.6);
-    expect(sprintShare(true)).toBe(0);
+    const open = sprintShare(false);
+    const corridor = sprintShare(true);
+    expect(open).toBeGreaterThan(0.6);
+    // A long way to go (AI.travelSprint): sprinted, then walked the last of it.
+    expect(corridor).toBeGreaterThan(0);
+    expect(corridor).toBeLessThan(open);
   });
 
   it('walks to a body it killed and takes what it carried', () => {

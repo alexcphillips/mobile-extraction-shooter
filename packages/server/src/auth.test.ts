@@ -67,9 +67,10 @@ describe('register', () => {
     // the one worn; one more is in each gun.
     expect(counts.get('m416-mag')).toBe(3 * (1 + QUICK_EQUIP_RELOADS));
     expect(counts.get('m9a3-mag')).toBe(3 * (1 + QUICK_EQUIP_SIDEARM_RELOADS));
-    // A kit's rounds: in the gun, in its spare magazines, and loose.
-    expect(counts.get('ammo-556x45')).toBe(3 * (30 + 3 * 30 + 90));
-    expect(counts.get('ammo-9mm')).toBe(3 * (17 + 2 * 17 + 34));
+    // A kit's rounds: in the gun and its spare magazines; the stash's two kits also have
+    // loose rounds. The worn kit carries none (the user's layout: an empty backpack).
+    expect(counts.get('ammo-556x45')).toBe(3 * (30 + 3 * 30) + 2 * 90);
+    expect(counts.get('ammo-9mm')).toBe(3 * (17 + 2 * 17) + 2 * 34);
     expect(profile.gear.primary1?.mag).toBe(30);
     expect(profile.gear.primary1?.loaded).toBeUndefined(); // its own round, the blue M855
     expect(profile.gear.sidearm?.mag).toBe(17);

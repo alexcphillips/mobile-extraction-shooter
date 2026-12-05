@@ -9,10 +9,10 @@
 // - North block, the common block: kitchen and dining split by a serving hatch you vault,
 //   a central hall split by a stair core standing in its middle, the warden's office as a pass-through to the infirmary, which a vault port from
 //   the rec room also reaches. Three stairs and a collapsed floor at the east end.
-// - South block, the motel block: ground flats each with their own courtyard door, knocked
-//   through to one another, against the corridor; upstairs, motel rooms open onto the
-//   outside gallery (its stair up the west end) and through breaches into each other: an exposed fast route outside, a
-//   slow covered one inside. A collapsed floor drops from the upstairs games room into a
+// - South block, the flats block: ground flats each with their own courtyard door, knocked
+//   through to one another, against the corridor; upstairs, rooms knocked through into each
+//   other, a slow covered route against the corridor. An outside stair up the west end to a
+//   doorway is its back way up. A collapsed floor drops from the upstairs games room into a
 //   wrecked common room; a locker-room maze below the card room.
 // - West block, the mess block: the mess hall is the big open fight (columns, tables, the
 //   serving line), and a collapse comes down into it from the squat upstairs. Upstairs a
@@ -27,6 +27,7 @@
 // No loot yet: loot comes last, from the user.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
+import { DORM_LOOK } from './port-dorms-exterior.mjs';
 
 const ided = (id, node) => ({ id, ...node });
 const G = 3.4; // the ground floor's ceiling
@@ -43,7 +44,10 @@ const CORE_BACK = -0.15;
 const CORE_TOP = 6.12;
 // The floors' finish (the user's call: not the green deck).
 const FLOOR = '#8a8478';
-const GALLERY_RUN = 6; // the south block's outside stair
+// The south block's outside stair: its landing's z span (against the west end wall, the
+// doorway in its middle) and the flight's run, which climbs −z onto it.
+const STAIR = { landing: [-1, 1.5], run: 6 };
+const DORM_STEEL = '#3d4148'; // rails
 // A collapse's hole starts this far up its ramp: the surface there is 0.9 m, so a head going
 // up the slope clears the slab's edge (at 0.4 the capsule caught on it), and every edge of
 // the hole drops under 2.7 m onto the ramp.
@@ -53,7 +57,7 @@ const COLLAPSE_HOLE = 0.25;
 const TYPES = {
   door: { w: 1, h: 2.1, leaf: true },
   odoor: { w: 1.4, h: 2.3, leaf: true }, // outside doors
-  gallery: { w: 1, h: 2.1, leaf: true }, // upstairs onto the south block's gallery
+  doorway: { w: 1.2, h: 2.2 }, // an open doorway (no door) in an outside wall
   gap: { w: 1.2, h: 2.1 }, // a doorway without its door
   arch: { w: 2.4, h: 2.4 },
   breach: { w: 1.3, h: 2 }, // knocked through: the AI walks it
@@ -269,7 +273,8 @@ export function plans(X, Z) {
         { k: 'hub', foot: [-10.7, 5], dir: '-z' },
       ],
       collapses: [{ k: 'c', r: [6, -5, 12, -2.6], dir: '+x' }],
-      gallery: { x0: -27.5, x1: X - 6 }, // x0: where its columns start (it runs on round the corner)
+      // the outside stair up the west end (the user's call: on a short face, to a doorway)
+      outsideStair: true,
       floors: [
         {
           rooms: {
@@ -384,16 +389,7 @@ export function plans(X, Z) {
             lk2: [14, -Z, 23.475, -0.5, 'cards'],
             east: [23.475, -Z, X, Z, 'stairs'],
           },
-          out: [
-            ['m1', 's', -24, 'gallery'],
-            ['m2', 's', -16, 'gallery'],
-            ['land', 's', -9, 'gallery'],
-            ['m3', 's', -3, 'gallery'],
-            ['m4', 's', 4.5, 'gallery'],
-            ['m5', 's', 11, 'gallery'],
-            ['m6', 's', 15.5, 'gallery'],
-            ['m7', 's', 22, 'gallery'],
-          ],
+          out: [['r1', 'w', 0, 'doorway']],
           links: [
             ['m1', 'r1', 'door', -26],
             ['m1', 'm2', 'breach', 4.5],
@@ -774,14 +770,7 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
     for (const [k, side, at, type] of fl.out) {
       const [x0, z0, x1, z1] = R[k];
       const [axis, c] = { n: ['x', z0], s: ['x', z1], w: ['z', x0], e: ['z', x1] }[side];
-      open(
-        axis,
-        c,
-        at,
-        type,
-        undefined,
-        `Dorms ${id} ${tag} ${k} ${type === 'gallery' ? 'gallery' : 'outside'}`,
-      );
+      open(axis, c, at, type, undefined, `Dorms ${id} ${tag} ${k} outside`);
     }
     // Windows: each room's outside walls, in the widest stretches its openings leave
     for (const [x0, z0, x1, z1, kind, o = {}] of Object.values(R)) {
@@ -805,9 +794,9 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
               ].filter(([p0, p1]) => p1 - p0 > 0),
             );
           }
-        if (plan.gallery && axis === 'z' && c === -X) {
-          // the outside stair stands against the west end wall
-          const [s0, s1] = [Z + 0.1 - GALLERY_RUN - 0.4, Z];
+        if (plan.outsideStair && axis === 'z' && c === -X) {
+          // the outside stair and its landing stand against the west end wall
+          const [s0, s1] = [STAIR.landing[0] - 0.4, Z];
           free = free.flatMap(([u, v]) =>
             [
               [u, Math.min(v, s0)],
@@ -822,7 +811,8 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
           if (v - u < 1.2) continue;
           if (count === 2 && free.length === 1)
             // one long stretch: two windows a third and two thirds along it
-            for (const t of [1 / 3, 2 / 3]) spots.push([u + t * (v - u), Math.min(2, (v - u) / 3)]);
+            for (const t of [1 / 3, 2 / 3])
+              spots.push([u + t * (v - u), Math.min(2, (v - u) / 3 - 0.3)]);
           else spots.push([(u + v) / 2, Math.min(2, v - u - 0.2)]);
         }
         for (const [at, w] of spots) openings.push({ axis, c, at, w, y: yb + 0.9, h: 1.3, glass });
@@ -842,7 +832,13 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
     );
   });
   n.push(
-    ...roomWalls({ rooms, openings, inside: C['ship-inside'], outside: C.barracks, floor: FLOOR }),
+    ...roomWalls({
+      rooms,
+      openings,
+      inside: C['ship-inside'],
+      outside: DORM_LOOK.wall,
+      floor: FLOOR,
+    }),
   );
 
   // The upper floor, holed over the stairs and over the collapses' upper part; the roof.
@@ -853,7 +849,9 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
   n.push(
     ...union([[-X, -Z, X, Z]], holes, G, U, FLOOR).map((b, k) => ided(`${id}-floor-${k + 1}`, b)),
   );
-  n.push(ided(`${id}-roof`, box(-X - 0.3, -Z - 0.3, X + 0.3, Z + 0.3, UT, UT + 0.3, C.barracks)));
+  n.push(
+    ided(`${id}-roof`, box(-X - 0.3, -Z - 0.3, X + 0.3, Z + 0.3, UT, UT + 0.3, DORM_LOOK.band)),
+  );
 
   // The stairs: each a walled stair core (dorm-stair-core), its well cut to fit, so no floor
   // or rail stands round a hole upstairs (the user's call: they read as natural stairwells).
@@ -892,45 +890,45 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
     ),
   );
 
-  // The south block's gallery: a walkway along the courtyard side upstairs, its outside stair
-  // up the block's west end (the user's rule: a dorm block's stairs go on a short face, never
-  // along a long one), rising toward the courtyard onto a corner landing; columns under it,
-  // railed.
-  if (plan.gallery) {
-    const { x0: c0, x1: g1 } = plan.gallery;
-    const [ga, gb] = [Z + 0.1, Z + 2.2];
-    const [s0, s1] = [-X - 2.4, -X - 0.1]; // the stair's lane, off the end wall
-    const g0 = s0; // the gallery runs on round the corner as the stair's landing
-    n.push(ided(`${id}-gallery`, box(g0, ga, g1, gb, U - 0.2, U, C.deck)));
+  // The south block's outside stair (the user's call: on its west end, a short face, up to
+  // an open doorway upstairs; no gallery along the long face). A steel stair, open under,
+  // rising toward the building's middle along the end wall onto a landing at the doorway;
+  // a solid sloped rail on its open side (waist cover), the landing railed, on two posts.
+  if (plan.outsideStair) {
+    const [l0, l1] = [-X - 2.4, -X - 0.1]; // the lane, off the end wall's face
+    const [la, lb] = STAIR.landing; // the landing along z
+    const [f0, f1] = [lb, lb + STAIR.run]; // the flight, its top at the landing
+    const steel = C.fence;
     n.push({
       type: 'stairs',
-      id: `${id}-gallery-stairs`,
+      id: `${id}-outside-stairs`,
       color: steel,
-      pos: [(s0 + s1) / 2, 0, ga - GALLERY_RUN / 2],
-      size: [s1 - s0, U, GALLERY_RUN],
+      pos: [(l0 + 0.1 + l1) / 2, 0, (f0 + f1) / 2],
+      yaw: 180,
+      size: [l1 - l0 - 0.1, U, STAIR.run],
+      thickness: 0.25,
     });
-    // walled on its open side (the end wall is the other)
-    n.push(
-      ided(
-        `${id}-gallery-stairs-side`,
-        box(s0 - 0.1, ga - GALLERY_RUN, s0, ga, 0, U + RAIL, steel),
-      ),
-    );
-    n.push(ided(`${id}-gallery-rail`, box(g0, gb - 0.1, g1, gb, U, U + RAIL, C.crane)));
-    n.push(ided(`${id}-gallery-rail-e`, box(g1 - 0.1, ga, g1, gb - 0.1, U, U + RAIL, C.crane)));
-    n.push(ided(`${id}-landing-rail-w`, box(g0, ga, g0 + 0.1, gb - 0.1, U, U + RAIL, C.crane)));
-    n.push(
-      ided(`${id}-landing-column`, box(g0 + 0.1, gb - 0.4, g0 + 0.4, gb - 0.1, 0, U - 0.2, steel)),
-    );
-    for (let k = 0; k < 7; k++) {
-      const x = c0 + 9 + (k * (g1 - c0 - 10)) / 6;
+    const slope = Math.atan(U / STAIR.run);
+    const len = 6.4;
+    n.push({
+      type: 'box',
+      id: `${id}-outside-stairs-rail`,
+      pos: [l0 + 0.05, U / 2 + 0.5 - 0.5, (f0 + f1) / 2 + 0.1],
+      size: [0.1, 1, len],
+      yaw: 180,
+      pitch: -Math.round((slope * 180 * 100) / Math.PI) / 100,
+      color: DORM_STEEL,
+    });
+    n.push(ided(`${id}-landing`, box(l0, la, l1, lb, U - 0.2, U, steel)));
+    n.push(ided(`${id}-landing-rail-o`, box(l0, la, l0 + 0.1, lb, U, U + RAIL, DORM_STEEL)));
+    n.push(ided(`${id}-landing-rail-n`, box(l0 + 0.1, la, l1, la + 0.1, U, U + RAIL, DORM_STEEL)));
+    for (const [k, z] of [
+      [1, la + 0.1],
+      [2, lb - 0.1],
+    ])
       n.push(
-        ided(
-          `${id}-gallery-column-${k + 1}`,
-          box(x - 0.15, gb - 0.4, x + 0.15, gb - 0.1, 0, U - 0.2, steel),
-        ),
+        ided(`${id}-landing-post-${k}`, box(l0, z - 0.1, l0 + 0.2, z + 0.1, 0, U - 0.2, steel)),
       );
-    }
   }
   return n;
 }
@@ -947,7 +945,7 @@ export function dormsYard({ C, x0, x1, z, yard }) {
   const glass = C['ship-glass'];
   const [z0, z1] = [z - 1.5, z + 1.5];
   const [b0, b1] = [x0 + 0.1, x1 - 0.1];
-  n.push(ided('sky-floor', box(b0, z0, b1, z1, U - 0.2, U, C.deck)));
+  n.push(ided('sky-floor', box(b0, z0, b1, z1, U - 0.2, U, FLOOR)));
   n.push(
     ...roomWalls({
       rooms: [{ r: [b0, z0, b1, z1], yb: U, yt: U + 2.6 }],
@@ -958,10 +956,10 @@ export function dormsYard({ C, x0, x1, z, yard }) {
         { axis: 'x', c: z1, at: (b0 + b1) / 2, w: b1 - b0 - 3, y: U + 0.9, h: 1.3, glass },
       ],
       inside: C['ship-inside'],
-      outside: C.barracks,
+      outside: DORM_LOOK.wall,
     }).map((w, k) => ({ ...w, id: `sky-wall-${k + 1}` })),
   );
-  n.push(ided('sky-roof', box(b0, z0 - 0.2, b1, z1 + 0.2, U + 2.6, U + 2.85, C.barracks)));
+  n.push(ided('sky-roof', box(b0, z0 - 0.2, b1, z1 + 0.2, U + 2.6, U + 2.85, DORM_LOOK.trim)));
   const mid = (b0 + b1) / 2;
   for (const [k, zz] of [
     ['n', z0 + 0.35],

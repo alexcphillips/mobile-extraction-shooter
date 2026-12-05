@@ -11,6 +11,8 @@ const DT = TICK_SECONDS;
  * over `recover`. It refills when you're not sprinting, faster still than moving, slower
  * over each weight threshold. Low, it shortens your held breath and slows its refill.
  * A blacked stomach (GZ-3) caps it, slows its refill and shortens breath further. Players only: enemies sprint as they always have. First guesses.
+ * It waits before refilling (the user's call, 2026-12-04): `refillDelay` after the last
+ * sprint, jump or vault, `refillDelayWinded` once it has run dry.
  */
 export const STAMINA = {
   /** Seconds of sprinting from full to empty. */
@@ -20,6 +22,9 @@ export const STAMINA = {
   vault: 0.1,
   /** Once empty, no sprinting until it's back over this. */
   recover: 0.3,
+  /** Seconds after the last sprint, jump or vault before it starts to refill; longer once run dry. */
+  refillDelay: 1.5,
+  refillDelayWinded: 3,
   /** Seconds from empty to full standing still (under `stillSpeed`), and moving. */
   refillStill: 10,
   refillMoving: 16,
@@ -50,10 +55,17 @@ export function staminaToSprint(c: Character): boolean {
 export function spendStamina(c: Character, share: number): void {
   if (c.ai) return;
   setStamina(c, (c.stamina ?? 1) - share);
+  rest(c);
+}
+
+/** Starts (or restarts) the wait before stamina refills. */
+function rest(c: Character): void {
+  c.staminaRest = c.winded ? STAMINA.refillDelayWinded : STAMINA.refillDelay;
 }
 
 /**
- * A tick of a player's stamina: drains while `sprinting`, else refills (see STAMINA).
+ * A tick of a player's stamina: drains while `sprinting`, else refills once its wait is
+ * over (see STAMINA).
  * Standing still is judged by last tick's speed.
  */
 export function updateStamina(c: Character, sprinting: boolean): void {
@@ -63,11 +75,18 @@ export function updateStamina(c: Character, sprinting: boolean): void {
   const cap = stomach ? STAMINA.stomachCap : 1;
   if (sprinting) {
     setStamina(c, Math.min(cap, now - DT / STAMINA.sprint));
+    rest(c);
     return;
   }
   if (now >= cap) {
     if (now > cap) setStamina(c, cap);
+    delete c.staminaRest;
     return;
+  }
+  if (c.staminaRest !== undefined) {
+    c.staminaRest -= DT;
+    if (c.staminaRest > 1e-9) return;
+    delete c.staminaRest;
   }
   const still = Math.hypot(c.vx, c.vz) < STAMINA.stillSpeed;
   const load = c.load ?? 0;

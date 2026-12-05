@@ -287,8 +287,12 @@ export class InventoryController implements DragHost {
     return this.target !== null && canReach(this.ctx.sim, this.ctx.player, this.target);
   }
 
-  /** Where a double-tap sends an item: yours to what's open, if anything; theirs to you. */
+  /**
+   * Where a double-tap sends an item: gear of yours a slot takes, onto you; the rest of yours
+   * to what's open, if anything; theirs to you.
+   */
   quickTo(ref: ItemRef): Owner {
+    if (this.wearable(ref)) return SELF;
     return ref.owner.kind === 'self' && this.target && this.reach ? this.target : SELF;
   }
 
@@ -309,7 +313,10 @@ export class InventoryController implements DragHost {
 
   /** A double-tap's move: of the whole item, or with count of only that many of a stack. */
   quick(ref: ItemRef, count?: number): void {
-    const bag = this.quickBag(ref);
+    // Gear you carry goes on you, into an empty slot or swapped with what you wear there,
+    // ahead of an open bag, body or crate (the user's call, 2026-12-04).
+    const wear = count === undefined && this.wearable(ref);
+    const bag = wear ? null : this.quickBag(ref);
     const n = count === undefined ? {} : { count };
     this.select(null);
     this.ctx.send(
@@ -324,6 +331,13 @@ export class InventoryController implements DragHost {
           }
         : { type: 'quick', from: ref, to: this.quickTo(ref), ...n },
     );
+  }
+
+  /** Whether a ref is to gear in one of your grids that a gear slot of yours takes. */
+  private wearable(ref: ItemRef): boolean {
+    if (!('index' in ref) || ref.owner.kind !== 'self') return false;
+    const found = this.find(ref);
+    return !!found && GEAR_SLOTS.some((slot) => fitsSlot(this.ctx.items, slot, found.item));
   }
 
   /** Whether a stack in a grid can be split there: it's more than one, and there's room. */

@@ -12,7 +12,9 @@
     "aimSettle": 1.6,
     "holdChance": 0.4,
     "fov": 100,
-    "erratic": 1
+    "erratic": 1,
+    "sprints": true,
+    "sprintToCover": true
   },
   "outfits": [
     {

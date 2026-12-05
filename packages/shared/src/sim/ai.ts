@@ -147,8 +147,13 @@ export const AI = {
    */
   spawnClearance: 60,
   /** Footsteps are heard this far away. Crouch-walking and standing still are silent. */
-  sprintSteps: 15,
-  walkSteps: 6,
+  sprintSteps: 25,
+  walkSteps: 12,
+  /**
+   * A player reloading or using a med is heard this far by every enemy (by its hearing),
+   * further with skill.listen.
+   */
+  handSteps: 10,
   /** Where a noise came from is off by up to this fraction of its distance, at most noiseErrorMax. */
   noiseError: 0.1,
   noiseErrorMax: 8,
@@ -164,20 +169,27 @@ export const AI = {
   /**
    * Going to check gunfire or a blast, it stops at the first spot within watchRange that
    * can see where it came from (watchHeight above it), watches it aimed for watchTime, then
-   * creeps in at creepPace, still aimed. Footsteps and glimpses are walked straight up to.
+   * creeps in aimed (aiming slows it). Footsteps and glimpses are walked straight up to.
    */
   watchRange: 12,
   watchHeight: 1,
   watchTime: 6,
-  creepPace: 0.45,
   /** After losing sight while alert, it still knows where you went for this long... */
   intuition: 1,
   /** ...and starts searching after this long. */
   loseTrack: 4,
-  /** Stick pushes: patrolling, investigating and alert. */
-  patrolPace: 0.55,
-  investigatePace: 0.8,
-  alertPace: 1,
+  /**
+   * Stick push for all its moving about: a full walk. Like Tarkov's AI it never slow-walks
+   * or crouch-walks to hide its steps: it walks, sprints, and only crouches fighting.
+   */
+  walkPace: 1,
+  /**
+   * Sprints (skill.sprints) to a shot or blast it is going to check while further than this
+   * from it, walking the rest; and on any calm walk (patrol, route, guard, loot, catching up
+   * with its squad) to somewhere further than travelSprint.
+   */
+  noiseSprint: 20,
+  travelSprint: 35,
   /** Turning speed in radians per second, calm and on edge. */
   turnRate: 2.5,
   alertTurnRate: 6,
@@ -188,8 +200,8 @@ export const AI = {
   calmTime: 3,
   /**
    * Erratic movement (AI rework session 2, scavs): with skill.erratic 1, a quirk about
-   * every quirkEvery seconds (×0.5–1.5) while walking about: a stop, a crouch-walk or a
-   * short sprint, each lasting its range in seconds. While fighting only crouches, as often.
+   * every quirkEvery seconds (×0.5–1.5) while walking about: a stop or a short sprint, each
+   * lasting its range in seconds; never a crouch-walk. While fighting only crouches, as often.
    */
   quirkEvery: 6,
   quirkStop: [0.6, 1.8] as const,
@@ -1059,7 +1071,7 @@ export function updateAi(
         // Passive (the tutorial's scav, TU-2): nothing is noticed until it's hit.
         if (!ai.passive) look(state, c, ai, world, nav);
         if (!ai.deaf && !ai.passive) listenForSteps(state, c, ai, items);
-        if (ai.skill.listen && !ai.deaf && !ai.passive) listenForHands(state, c, ai);
+        if (!ai.deaf && !ai.passive) listenForHands(state, c, ai);
         if (ai.squad !== undefined) shareTarget(state, c, ai);
         if (ai.quarry) track(state, c, ai);
         if (ai.awareness === 'alert') considerThrow(state, c, ai, world, items);
@@ -1313,6 +1325,19 @@ function sprintOpen(ai: AiState): void {
 }
 
 /**
+ * Sprinting this tick at full stick (skill.sprints) while further than `from` from where
+ * it is going: long trips, catching up, rushing to gunfire.
+ */
+function sprintFar(ai: AiState, d: number, from: number): void {
+  if (!ai.skill.sprints || d <= from) return;
+  const w = Math.hypot(wishX, wishZ);
+  if (w < 1e-6) return;
+  wishX /= w;
+  wishZ /= w;
+  ai.input.sprint = true;
+}
+
+/**
  * Whether (x, z) is on its ground (skill.territory): within that of a point of its patrol,
  * or of its spawn without one. Always, for an enemy without a territory.
  */
@@ -1504,20 +1529,23 @@ function callout(state: SimState, c: Character, ai: AiState, target: Character):
 }
 
 /**
- * Hearing a player reload or use a med within skill.listen (AI rework session 5; design.md
- * → AI → PMCs → Fighting): by its sound, walls or not, as for footsteps. Fighting that
- * player out of sight, it pushes round the corner at it; otherwise it goes to check.
- * Players' only, like footsteps.
+ * Hearing a player reload or use a med (AI rework session 5; design.md → AI → PMCs →
+ * Fighting): every enemy within AI.handSteps (by its hearing), or skill.listen; by its
+ * sound, walls or not, as for footsteps. With skill.listen, fighting that player out of
+ * sight, it pushes round the corner at it; otherwise it goes to check, or (fighting it)
+ * turns to where it heard it. Players' only, like footsteps.
  */
 function listenForHands(state: SimState, c: Character, ai: AiState): void {
-  const range = ai.skill.listen!;
+  const range = ai.skill.listen ?? AI.handSteps * (ai.skill.hearing ?? 1);
   for (const e of state.entities) {
     if (e.ai || e.health.dead || e.admin?.peaceful) continue;
     if (!e.using && !((heldWeapon(e)?.reloading ?? 0) > 0)) continue;
     const d = Math.hypot(e.x - c.x, e.y - c.y, e.z - c.z);
     if (d > range) continue;
     const fighting = ai.awareness === 'alert' || ai.awareness === 'searching';
-    if (fighting && e.id === ai.target) {
+    if (fighting && e.id === ai.target && !ai.skill.listen) {
+      if (!(ai.awareness === 'alert' && ai.seesTarget)) setFocus(ai, e.x, e.y, e.z);
+    } else if (fighting && e.id === ai.target) {
       if (ai.awareness === 'alert' && ai.seesTarget) continue;
       if (ai.awareness !== 'alert') alarm(ai, e, e.x, e.y, e.z);
       setFocus(ai, e.x, e.y, e.z);
@@ -2084,7 +2112,7 @@ function behave(
     // Calm and stranded up on furniture (2026-11-08): down first, whatever it was doing,
     // since from there nothing looks reachable.
     ai.awareness !== 'alert' &&
-    stepOff(state, c, ai, nav, AI.patrolPace)
+    stepOff(state, c, ai, nav, AI.walkPace)
   ) {
     faceYaw = moveYaw;
     ai.hasGoal = false;
@@ -2094,20 +2122,12 @@ function behave(
         if (!ai.legSet) pickLeg(state, ai, nav);
         const wait = ai.patrolWaits[ai.patrolIndex]!;
         const arrive = wait > 0 ? AI.arrive : AI.passBy;
-        const r = moveTo(
-          state,
-          c,
-          ai,
-          nav,
-          ai.legX,
-          ai.legY,
-          ai.legZ,
-          AI.patrolPace,
-          false,
-          arrive,
-        );
+        const r = moveTo(state, c, ai, nav, ai.legX, ai.legY, ai.legZ, AI.walkPace, false, arrive);
         faceYaw = moveYaw;
-        if (r === 'moving') break;
+        if (r === 'moving') {
+          sprintFar(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
+          break;
+        }
         if (wait > 0) {
           ai.activity = 'wait';
           ai.timer = wait;
@@ -2147,13 +2167,16 @@ function behave(
             ai.homeX,
             ai.homeY,
             ai.homeZ,
-            AI.patrolPace,
+            AI.walkPace,
             false,
             AI.arrive,
             ROUTES.greed,
           );
           faceYaw = moveYaw;
-          if (r === 'moving') break;
+          if (r === 'moving') {
+            sprintFar(ai, Math.hypot(ai.homeX - c.x, ai.homeZ - c.z), AI.travelSprint);
+            break;
+          }
           // As close as it gets (a long way round that runs out of search, or a spot it
           // can't stand on): it guards here, rather than planning the same way every tick
           // (AI rework session 5: one scav on Northpoint cost 5 ms a tick doing that).
@@ -2190,9 +2213,11 @@ function behave(
           ai.input.aim = true;
           break;
         }
-        const pace = ai.skill.bold ? AI.alertPace : AI.investigatePace;
-        const r = moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, pace);
+        const r = moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.walkPace);
         faceYaw = moveYaw;
+        // Rushing toward gunfire or a blast; footsteps and glimpses are walked up to.
+        if (r === 'moving' && ai.cautious)
+          sprintFar(ai, Math.hypot(ai.focusX - c.x, ai.focusZ - c.z), AI.noiseSprint);
         if (r !== 'moving') {
           ai.activity = 'scan';
           ai.timer = AI.scanTime;
@@ -2213,7 +2238,7 @@ function behave(
         break;
       }
       case 'creep': {
-        const r = moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.creepPace);
+        const r = moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.walkPace);
         faceYaw = moveYaw;
         ai.input.aim = true;
         if (r !== 'moving') {
@@ -2264,7 +2289,7 @@ function behave(
           const across = Math.hypot(ai.focusX - c.x, ai.focusZ - c.z);
           facePitch = Math.atan2(ai.focusY + MOVEMENT.standHeight * 0.8 - eyeHeight(c), across);
           if (!ai.seesTarget || across > AI.approachRange)
-            moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.alertPace, true);
+            moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.walkPace, true);
           break;
         }
         fight(state, c, ai, world, items, nav, target);
@@ -2361,7 +2386,7 @@ function behave(
           ai.coverX,
           ai.coverY,
           ai.coverZ,
-          AI.alertPace,
+          AI.walkPace,
           !sprint,
           0.3,
         );
@@ -2410,7 +2435,7 @@ function behave(
         const out =
           ai.coverLow ||
           near(c, ai.peekX, ai.peekY, ai.peekZ) ||
-          moveTo(state, c, ai, nav, ai.peekX, ai.peekY, ai.peekZ, AI.alertPace, true) !== 'moving';
+          moveTo(state, c, ai, nav, ai.peekX, ai.peekY, ai.peekZ, AI.walkPace, true) !== 'moving';
         if (ai.seesTarget || (out && ai.timer <= 0)) backToFight(state, ai);
         break;
       }
@@ -2421,7 +2446,7 @@ function behave(
         else if (ai.vantage) {
           // Moving to where its rounds will reach, aimed at where it lost its target.
           const v = ai.vantage;
-          const r = moveTo(state, c, ai, nav, v.x, v.y, v.z, AI.alertPace, true, 0.4);
+          const r = moveTo(state, c, ai, nav, v.x, v.y, v.z, AI.walkPace, true, 0.4);
           faceYaw = yawTo(c, ai.focusX, ai.focusZ);
           facePitch = Math.atan2(
             ai.focusY + MOVEMENT.standHeight * 0.6 - eyeHeight(c),
@@ -2462,7 +2487,7 @@ function behave(
             ai.coverX,
             ai.coverY,
             ai.coverZ,
-            AI.alertPace,
+            AI.walkPace,
             !far,
             TACTICS.flankArrive * 0.75,
             1,
@@ -2503,7 +2528,7 @@ function behave(
           break;
         }
         if (!near(c, ai.coverX, ai.coverY, ai.coverZ)) {
-          const r = moveTo(state, c, ai, nav, ai.coverX, ai.coverY, ai.coverZ, AI.alertPace);
+          const r = moveTo(state, c, ai, nav, ai.coverX, ai.coverY, ai.coverZ, AI.walkPace);
           ai.timer = AI.holdTime;
           if (r === 'moving') {
             faceYaw = moveYaw;
@@ -2537,7 +2562,7 @@ function behave(
           backToFight(state, ai);
           break;
         }
-        const r = moveTo(state, c, ai, nav, ai.coverX, ai.coverY, ai.coverZ, AI.investigatePace);
+        const r = moveTo(state, c, ai, nav, ai.coverX, ai.coverY, ai.coverZ, AI.walkPace);
         faceYaw = moveYaw;
         if (r !== 'moving') {
           ai.activity = 'hold';
@@ -2553,7 +2578,7 @@ function behave(
           calmDown(c, ai);
           break;
         }
-        const r = moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.alertPace);
+        const r = moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.walkPace);
         faceYaw = moveYaw;
         if (r !== 'moving') {
           ai.activity = 'searchScan';
@@ -2592,8 +2617,7 @@ function behave(
           followSpot(state, c, ai, world, leader);
         const d = Math.hypot(ai.legX - c.x, ai.legZ - c.z);
         if (ai.hasGoal || d > SQUAD.slack) {
-          // Faster the further behind, slowing as it gets there.
-          const pace = Math.min(AI.alertPace, AI.patrolPace + SQUAD.hurry * d);
+          // Walking back to its place, sprinting to catch up when well behind.
           const r = moveTo(
             state,
             c,
@@ -2602,13 +2626,14 @@ function behave(
             ai.legX,
             ai.legY,
             ai.legZ,
-            pace,
+            AI.walkPace,
             false,
             SQUAD.arrive,
             ROUTES.greed,
           );
           if (r === 'moving') {
             faceYaw = moveYaw;
+            sprintFar(ai, d, SQUAD.catchUp);
             break;
           }
           // As close as it gets (or no way there): here will do until the leader moves on,
@@ -2659,7 +2684,7 @@ function behave(
             ai.legX,
             ai.legY,
             ai.legZ,
-            ROUTES.pace,
+            AI.walkPace,
             false,
             0.4,
             ROUTES.greed,
@@ -2667,6 +2692,7 @@ function behave(
           if (r === 'moving') {
             faceYaw = moveYaw;
             sprintOpen(ai);
+            sprintFar(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
             break;
           }
           if (!inExtraction(state, c, sq)) {
@@ -2711,8 +2737,8 @@ function behave(
 
 /**
  * An erratic enemy's quirks (AI rework session 2, scavs; design.md → AI → Scavs): now and
- * then, while walking about, it stops dead, crouch-walks or breaks into a short sprint;
- * while fighting it drops into a crouch. Changes this tick's wish and stance only, so
+ * then, while walking about, it stops dead or breaks into a short sprint (never sneaking
+ * about crouched); while fighting it drops into a crouch. Changes this tick's wish and stance only, so
  * whatever it was doing carries on afterwards.
  */
 function quirks(state: SimState, ai: AiState): void {
@@ -2727,21 +2753,20 @@ function quirks(state: SimState, ai: AiState): void {
   const every = AI.quirkEvery / ai.skill.erratic!;
   if (ai.quirk) {
     ai.quirkTime = (ai.quirkTime ?? 0) - DT;
-    // Fighting crouches only; a walking quirk ends when the walk does.
-    if (ai.quirkTime <= 0 || (fighting && ai.quirk !== 'crouch') || (!fighting && !moving))
+    // Fighting crouches only, and a crouch ends with the fight (no crouch-walking off);
+    // a walking quirk ends when the walk does.
+    if (ai.quirkTime <= 0 || fighting !== (ai.quirk === 'crouch') || (!fighting && !moving))
       ai.quirk = null;
   }
   if (!ai.quirk) {
     ai.quirkNext = (ai.quirkNext ?? every * nextRange(state.rng, 0.5, 1.5)) - DT;
     if (ai.quirkNext > 0 || (!moving && !fighting)) return;
     ai.quirkNext = every * nextRange(state.rng, 0.5, 1.5);
-    const r = fighting ? 0.5 : nextFloat(state.rng);
-    const [quirk, range] =
-      r < 0.35
+    const [quirk, range] = fighting
+      ? (['crouch', AI.quirkCrouch] as const)
+      : nextFloat(state.rng) < 0.5
         ? (['stop', AI.quirkStop] as const)
-        : r < 0.7
-          ? (['crouch', AI.quirkCrouch] as const)
-          : (['sprint', AI.quirkSprint] as const);
+        : (['sprint', AI.quirkSprint] as const);
     ai.quirk = quirk;
     ai.quirkTime = nextRange(state.rng, range[0], range[1]);
   }
@@ -3135,7 +3160,7 @@ function raging(
     }
     if (
       r.time <= JUG.rageFire + JUG.rageCharge &&
-      moveTo(state, c, ai, nav, r.x, r.y, r.z, AI.alertPace) === 'moving'
+      moveTo(state, c, ai, nav, r.x, r.y, r.z, AI.walkPace) === 'moving'
     ) {
       ai.input.sprint = true;
       aimYaw = moveYaw;
@@ -3241,8 +3266,8 @@ export const SQUAD = {
   slack: 2,
   /** ...and stops this close. */
   arrive: 1,
-  /** Its pace is AI.patrolPace plus this for every meter it is off its place (up to AI.alertPace). */
-  hurry: 0.1,
+  /** Further than this from its place, it sprints to catch up (skill.sprints). */
+  catchUp: 8,
   /** Its place is worked out from where the leader will be this many seconds on. */
   lead: 0.6,
   /** The leader's way turning by more than this many degrees swaps the squad's sides. */
@@ -4005,7 +4030,7 @@ function walkRoute(
     ai.legX,
     ai.legY,
     ai.legZ,
-    ROUTES.pace,
+    AI.walkPace,
     false,
     AI.arrive,
     ROUTES.greed,
@@ -4013,6 +4038,7 @@ function walkRoute(
   );
   if (r === 'moving') {
     if (sq.leaving) sprintOpen(ai);
+    sprintFar(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
     return moveYaw;
   }
   // The end of a path that got only part way (a long way round): on from here.
@@ -4115,12 +4141,15 @@ function lootStep(state: SimState, c: Character, ai: AiState, items: ItemDb, nav
         t.x,
         t.y,
         t.z,
-        ROUTES.pace,
+        AI.walkPace,
         false,
         AI.arrive,
         ROUTES.greed,
       );
-      if (r === 'moving') return moveYaw;
+      if (r === 'moving') {
+        sprintFar(ai, Math.hypot(t.x - c.x, t.z - c.z), AI.travelSprint);
+        return moveYaw;
+      }
       if (!lootInReach(state, c, t)) {
         // Can't get to it: give it up.
         doneWith(sq, t);
@@ -4267,7 +4296,9 @@ function fleeGrenade(
     ai.hasGoal = false;
   }
   const f = ai.flee!;
-  const r = moveTo(state, c, ai, nav, f.x, f.y, f.z, AI.alertPace);
+  const r = moveTo(state, c, ai, nav, f.x, f.y, f.z, AI.walkPace);
+  // Running from it.
+  if (r === 'moving') sprintFar(ai, Math.hypot(f.x - c.x, f.z - c.z), 0);
   fleeYaw = r === 'moving' ? moveYaw : yawTo(c, found.x, found.z);
   return true;
 }
@@ -4471,7 +4502,7 @@ function fight(
   } else if (!sees) {
     if (ai.push && mayGo(ai, ai.focusX, ai.focusZ))
       moving =
-        moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.alertPace, true) === 'moving';
+        moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.walkPace, true) === 'moving';
   } else if (
     // Jug walks right at you, firing (AI-7), and on round cover that shows only your head
     // rather than shooting into its edge (2026-11-08).
@@ -4484,7 +4515,7 @@ function fight(
     mayGo(ai, target.x, target.z)
   ) {
     moving =
-      moveTo(state, c, ai, nav, target.x, target.y, target.z, AI.alertPace, true) === 'moving';
+      moveTo(state, c, ai, nav, target.x, target.y, target.z, AI.walkPace, true) === 'moving';
   } else if (!ai.skill.charge) {
     moving = sidestep(state, c, ai, nav);
   } else {

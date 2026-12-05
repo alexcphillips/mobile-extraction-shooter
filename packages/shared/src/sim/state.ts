@@ -147,6 +147,8 @@ export interface Character {
    */
   stamina?: number;
   winded?: boolean;
+  /** Seconds left before a player's stamina starts to refill (STAMINA.refillDelay); missing is none. */
+  staminaRest?: number;
   /** Seconds to its next groan while its stomach is blacked (GZ-3, painNoise); else missing. */
   painIn?: number;
   /** Packing or unloading magazines (MG-2, sim/packing.ts); missing when not. */

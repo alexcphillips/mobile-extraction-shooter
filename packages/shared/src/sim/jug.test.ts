@@ -369,8 +369,10 @@ describe('Jug', () => {
     expect(c.ai!.seesTarget).toBe(true);
     expect(Math.hypot(c.x - me.x, c.z - me.z)).toBeLessThan(10);
 
-    // An ordinary boss goes to where it was hit from, searches about, and loses you.
-    const other = chase(DEFAULT_SKILL);
+    // An ordinary boss goes to where it was hit from, searches about, and loses you. Half
+    // as sharp of hearing, so it's the hunt that differs here: with ordinary ears it hears
+    // you sprint off round the walls and comes back at you.
+    const other = chase({ ...DEFAULT_SKILL, hearing: 0.5 });
     expect(other.activities.has('search')).toBe(true);
     expect(other.c.ai!.awareness).not.toBe('alert');
     expect(Math.hypot(other.c.x - other.me.x, other.c.z - other.me.z)).toBeGreaterThan(15);

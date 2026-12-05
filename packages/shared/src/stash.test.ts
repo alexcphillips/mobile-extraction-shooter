@@ -77,6 +77,43 @@ describe('the stash', () => {
     expect(itemGained(items, before, p)).toBeNull();
   });
 
+  it('equips a double-tapped headset into its empty slot', () => {
+    const p = profile();
+    const s = openStash(p);
+    addItem(items, p.stash[0]!, createItem(items, 'headset'));
+    const at = p.stash[0]!.items.findIndex((g) => g.item.item === 'headset');
+    expect(p.gear.headset).toBeNull();
+    expect(
+      applyStash(s, items, {
+        type: 'quick',
+        from: { ...stash, index: at, item: 'headset' },
+        to: self,
+      }),
+    ).toBe(true);
+    expect(p.gear.headset?.item).toBe('headset');
+  });
+
+  it('swaps a double-tapped helmet with the one worn, the old one where the new one was', () => {
+    const p = profile();
+    addItem(items, p.stash[0]!, createItem(items, 'full-helmet'));
+    const before = JSON.parse(JSON.stringify(p)) as Profile;
+    const s = openStash(p);
+    const at = p.stash[0]!.items.findIndex((g) => g.item.item === 'full-helmet');
+    const { x, y } = p.stash[0]!.items[at]!;
+    expect(
+      applyStash(s, items, {
+        type: 'quick',
+        from: { ...stash, index: at, item: 'full-helmet' },
+        to: self,
+      }),
+    ).toBe(true);
+    expect(p.gear.helmet?.item).toBe('full-helmet');
+    const old = p.stash[0]!.items.find((g) => g.item.item === 'helmet');
+    expect([old?.x, old?.y]).toEqual([x, y]);
+    expect(p.gear.backpack!.grid!.items.some((g) => g.item.item === 'helmet')).toBe(false);
+    expect(itemGained(items, before, p)).toBeNull();
+  });
+
   it('unloads a gun in the stash without making rounds', () => {
     const p = profile();
     const before = JSON.parse(JSON.stringify(p)) as Profile;
