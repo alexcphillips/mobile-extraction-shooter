@@ -31016,7 +31016,7 @@
           "id": "paving-423",
           "type": "box",
           "pos": [178, 0, 198],
-          "size": [32, 0.028, 8],
+          "size": [32, 0.03, 8],
           "color": "#7d7c77",
           "collide": false
         },
@@ -39338,81 +39338,109 @@
               "color": "#7a6048"
             },
             {
+              "type": "box",
+              "pos": [-0.001, 0, 0],
+              "size": [61.848, 0.04, 17.75],
+              "color": "#8a8478",
+              "collide": false
+            },
+            {
               "id": "bw-floor-1",
               "type": "box",
               "pos": [0, 3.4, -7.64],
               "size": [61.65, 0.2, 2.28],
-              "color": "#5f6a4f"
+              "color": "#8a8478"
             },
             {
               "id": "bw-floor-2",
               "type": "box",
-              "pos": [-25.41, 3.4, -5.75],
-              "size": [10.83, 0.2, 1.5],
-              "color": "#5f6a4f"
+              "pos": [-25.41, 3.4, -5.82],
+              "size": [10.83, 0.2, 1.35],
+              "color": "#8a8478"
             },
             {
               "id": "bw-floor-3",
               "type": "box",
-              "pos": [7.66, 3.4, -5.75],
-              "size": [46.33, 0.2, 1.5],
-              "color": "#5f6a4f"
+              "pos": [7.66, 3.4, -5.82],
+              "size": [46.33, 0.2, 1.35],
+              "color": "#8a8478"
             },
             {
               "id": "bw-floor-4",
               "type": "box",
-              "pos": [-30.72, 3.4, -4.55],
-              "size": [0.2, 0.2, 0.9],
-              "color": "#5f6a4f"
+              "pos": [-30.77, 3.4, -4.62],
+              "size": [0.11, 0.2, 1.05],
+              "color": "#8a8478"
             },
             {
               "id": "bw-floor-5",
               "type": "box",
-              "pos": [-24.21, 3.4, -4.55],
-              "size": [8.43, 0.2, 0.9],
-              "color": "#5f6a4f"
+              "pos": [-24.31, 3.4, -4.62],
+              "size": [8.61, 0.2, 1.05],
+              "color": "#8a8478"
             },
             {
               "id": "bw-floor-6",
               "type": "box",
-              "pos": [7.66, 3.4, -4.55],
-              "size": [46.33, 0.2, 0.9],
-              "color": "#5f6a4f"
+              "pos": [7.66, 3.4, -4.62],
+              "size": [46.33, 0.2, 1.05],
+              "color": "#8a8478"
             },
             {
               "id": "bw-floor-7",
               "type": "box",
-              "pos": [-30.72, 3.4, -1.55],
-              "size": [0.2, 0.2, 5.1],
-              "color": "#5f6a4f"
+              "pos": [-30.77, 3.4, -1.61],
+              "size": [0.11, 0.2, 4.98],
+              "color": "#8a8478"
             },
             {
               "id": "bw-floor-8",
               "type": "box",
-              "pos": [1.2, 3.4, -1.55],
-              "size": [59.25, 0.2, 5.1],
-              "color": "#5f6a4f"
+              "pos": [1.11, 3.4, -1.61],
+              "size": [59.44, 0.2, 4.98],
+              "color": "#8a8478"
             },
             {
               "id": "bw-floor-9",
               "type": "box",
-              "pos": [-9.61, 3.4, 4],
-              "size": [42.43, 0.2, 6],
-              "color": "#5f6a4f"
+              "pos": [-30.77, 3.4, 1],
+              "size": [0.11, 0.2, 0.24],
+              "color": "#8a8478"
             },
             {
               "id": "bw-floor-10",
               "type": "box",
-              "pos": [22.31, 3.4, 4],
-              "size": [17.02, 0.2, 6],
-              "color": "#5f6a4f"
+              "pos": [-8.41, 3.4, 1],
+              "size": [40.41, 0.2, 0.24],
+              "color": "#8a8478"
             },
             {
               "id": "bw-floor-11",
               "type": "box",
-              "pos": [0, 3.4, 7.89],
-              "size": [61.65, 0.2, 1.78],
-              "color": "#5f6a4f"
+              "pos": [22.36, 3.4, 1],
+              "size": [16.93, 0.2, 0.24],
+              "color": "#8a8478"
+            },
+            {
+              "id": "bw-floor-12",
+              "type": "box",
+              "pos": [-9.52, 3.4, 4.14],
+              "size": [42.61, 0.2, 6.03],
+              "color": "#8a8478"
+            },
+            {
+              "id": "bw-floor-13",
+              "type": "box",
+              "pos": [22.36, 3.4, 4.14],
+              "size": [16.93, 0.2, 6.03],
+              "color": "#8a8478"
+            },
+            {
+              "id": "bw-floor-14",
+              "type": "box",
+              "pos": [0, 3.4, 7.96],
+              "size": [61.65, 0.2, 1.63],
+              "color": "#8a8478"
             },
             {
               "id": "bw-roof",
@@ -39422,66 +39450,22 @@
               "color": "#8f8a80"
             },
             {
-              "type": "stairs",
-              "id": "bw-stairs-s",
-              "color": "#5a5d60",
-              "pos": [-29.525, 0, -2],
-              "size": [2.1999999999999993, 3.6, 6]
+              "type": "prefab",
+              "prefab": "dorm-stair-core",
+              "pos": [-29.66, 0, -5],
+              "id": "bw-stairs-s"
             },
             {
-              "id": "bw-stairs-s-wall-e",
-              "type": "box",
-              "pos": [-28.37, 0, -2],
-              "size": [0.1, 3.4, 6],
-              "color": "#5a5d60"
-            },
-            {
-              "id": "bw-stairs-s-rail-e",
-              "type": "box",
-              "pos": [-28.37, 3.6, -2],
-              "size": [0.1, 1.1, 6],
-              "color": "#e0a526"
-            },
-            {
-              "id": "bw-stairs-s-rail-foot",
-              "type": "box",
-              "pos": [-29.52, 3.6, -5],
-              "size": [2.2, 1.1, 0.1],
-              "color": "#e0a526"
-            },
-            {
-              "type": "stairs",
+              "type": "prefab",
+              "prefab": "dorm-stair-core",
+              "pos": [12.84, 0, 7],
               "id": "bw-stairs-hub",
-              "color": "#5a5d60",
-              "pos": [12.7, 0, 4],
-              "yaw": 180,
-              "size": [2.200000000000001, 3.6, 6]
-            },
-            {
-              "id": "bw-stairs-hub-wall-w",
-              "type": "box",
-              "pos": [11.55, 0, 4],
-              "size": [0.1, 3.4, 6],
-              "color": "#5a5d60"
-            },
-            {
-              "id": "bw-stairs-hub-rail-w",
-              "type": "box",
-              "pos": [11.55, 3.6, 4],
-              "size": [0.1, 1.1, 6],
-              "color": "#e0a526"
-            },
-            {
-              "id": "bw-stairs-hub-rail-foot",
-              "type": "box",
-              "pos": [12.7, 3.6, 7],
-              "size": [2.2, 1.1, 0.1],
-              "color": "#e0a526"
+              "yaw": 180
             },
             {
               "type": "ramp",
               "id": "bw-collapse-mess-low",
-              "color": "#5f6a4f",
+              "color": "#8a8478",
               "pos": [-14.75, 0, -5.3],
               "yaw": -90,
               "size": [2.4000000000000004, 0.9, 1.5]
@@ -39489,7 +39473,7 @@
             {
               "type": "ramp",
               "id": "bw-collapse-mess-high",
-              "color": "#5f6a4f",
+              "color": "#8a8478",
               "pos": [-17.75, 0.9, -5.3],
               "yaw": -90,
               "size": [2.4000000000000004, 2.7, 4.5]
@@ -39499,7 +39483,7 @@
               "type": "box",
               "pos": [-17.75, 0, -5.3],
               "size": [4.5, 0.9, 2.4],
-              "color": "#5f6a4f"
+              "color": "#8a8478"
             },
             {
               "id": "bw-column-1",
@@ -40669,179 +40653,186 @@
               "color": "#7a6048"
             },
             {
+              "type": "box",
+              "pos": [0, 0, 0],
+              "size": [59.15, 0.04, 15.95],
+              "color": "#8a8478",
+              "collide": false
+            },
+            {
               "id": "bn-floor-1",
               "type": "box",
               "pos": [0, 3.4, -5.44],
               "size": [58.95, 0.2, 4.88],
-              "color": "#5f6a4f"
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-2",
               "type": "box",
-              "pos": [-2.64, 3.4, -2.05],
-              "size": [53.68, 0.2, 1.9],
-              "color": "#5f6a4f"
+              "pos": [-2.64, 3.4, -2.06],
+              "size": [53.68, 0.2, 1.88],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-3",
               "type": "box",
-              "pos": [28.04, 3.4, -2.05],
-              "size": [2.88, 0.2, 1.9],
-              "color": "#5f6a4f"
+              "pos": [28.04, 3.4, -2.06],
+              "size": [2.88, 0.2, 1.88],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-4",
               "type": "box",
-              "pos": [-19.49, 3.4, -1.05],
-              "size": [19.98, 0.2, 0.1],
-              "color": "#5f6a4f"
+              "pos": [-29.42, 3.4, -1.08],
+              "size": [0.11, 0.2, 0.07],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-5",
               "type": "box",
-              "pos": [10.35, 3.4, -1.05],
-              "size": [27.7, 0.2, 0.1],
-              "color": "#5f6a4f"
+              "pos": [-1.53, 3.4, -1.08],
+              "size": [51.47, 0.2, 0.07],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-6",
               "type": "box",
-              "pos": [28.04, 3.4, -1.05],
-              "size": [2.88, 0.2, 0.1],
-              "color": "#5f6a4f"
+              "pos": [28.04, 3.4, -1.08],
+              "size": [2.88, 0.2, 0.07],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-7",
               "type": "box",
-              "pos": [-29.37, 3.4, -0.75],
-              "size": [0.2, 0.2, 0.5],
-              "color": "#5f6a4f"
+              "pos": [-29.42, 3.4, -0.84],
+              "size": [0.11, 0.2, 0.43],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-8",
               "type": "box",
-              "pos": [-18.29, 3.4, -0.75],
-              "size": [17.58, 0.2, 0.5],
-              "color": "#5f6a4f"
+              "pos": [-18.46, 3.4, -0.84],
+              "size": [17.62, 0.2, 0.43],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-9",
               "type": "box",
-              "pos": [10.35, 3.4, -0.75],
-              "size": [27.7, 0.2, 0.5],
-              "color": "#5f6a4f"
+              "pos": [10.41, 3.4, -0.84],
+              "size": [27.58, 0.2, 0.43],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-10",
               "type": "box",
-              "pos": [28.04, 3.4, -0.75],
-              "size": [2.88, 0.2, 0.5],
-              "color": "#5f6a4f"
+              "pos": [28.04, 3.4, -0.84],
+              "size": [2.88, 0.2, 0.43],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-11",
               "type": "box",
-              "pos": [-29.37, 3.4, 0.3],
-              "size": [0.2, 0.2, 1.6],
-              "color": "#5f6a4f"
+              "pos": [-29.42, 3.4, 0.22],
+              "size": [0.11, 0.2, 1.67],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-12",
               "type": "box",
-              "pos": [-18.29, 3.4, 0.3],
-              "size": [17.58, 0.2, 1.6],
-              "color": "#5f6a4f"
+              "pos": [-18.46, 3.4, 0.22],
+              "size": [17.62, 0.2, 1.67],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-13",
               "type": "box",
-              "pos": [8.55, 3.4, 0.3],
-              "size": [24.1, 0.2, 1.6],
-              "color": "#5f6a4f"
+              "pos": [8.71, 3.4, 0.22],
+              "size": [24.17, 0.2, 1.67],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-14",
               "type": "box",
-              "pos": [23.5, 3.4, 0.3],
-              "size": [1.4, 0.2, 1.6],
-              "color": "#5f6a4f"
+              "pos": [23.55, 3.4, 0.22],
+              "size": [1.31, 0.2, 1.67],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-15",
               "type": "box",
-              "pos": [28.04, 3.4, 0.3],
-              "size": [2.88, 0.2, 1.6],
-              "color": "#5f6a4f"
+              "pos": [28.04, 3.4, 0.22],
+              "size": [2.88, 0.2, 1.67],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-16",
               "type": "box",
-              "pos": [-29.37, 3.4, 1.3],
-              "size": [0.2, 0.2, 0.4],
-              "color": "#5f6a4f"
+              "pos": [-29.42, 3.4, 1.28],
+              "size": [0.11, 0.2, 0.45],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-17",
               "type": "box",
-              "pos": [-3.24, 3.4, 1.3],
-              "size": [47.68, 0.2, 0.4],
-              "color": "#5f6a4f"
+              "pos": [-3.24, 3.4, 1.28],
+              "size": [48.06, 0.2, 0.45],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-18",
               "type": "box",
-              "pos": [23.5, 3.4, 1.3],
-              "size": [1.4, 0.2, 0.4],
-              "color": "#5f6a4f"
+              "pos": [23.55, 3.4, 1.28],
+              "size": [1.31, 0.2, 0.45],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-19",
               "type": "box",
-              "pos": [28.04, 3.4, 1.3],
-              "size": [2.88, 0.2, 0.4],
-              "color": "#5f6a4f"
+              "pos": [28.04, 3.4, 1.28],
+              "size": [2.88, 0.2, 0.45],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-20",
               "type": "box",
-              "pos": [-29.37, 3.4, 3.25],
-              "size": [0.2, 0.2, 3.5],
-              "color": "#5f6a4f"
+              "pos": [-29.42, 3.4, 3.33],
+              "size": [0.11, 0.2, 3.65],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-21",
               "type": "box",
-              "pos": [-3.24, 3.4, 3.25],
-              "size": [47.68, 0.2, 3.5],
-              "color": "#5f6a4f"
+              "pos": [-3.24, 3.4, 3.33],
+              "size": [48.06, 0.2, 3.65],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-22",
               "type": "box",
-              "pos": [26.14, 3.4, 3.25],
-              "size": [6.68, 0.2, 3.5],
-              "color": "#5f6a4f"
+              "pos": [26.18, 3.4, 3.33],
+              "size": [6.59, 0.2, 3.65],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-23",
               "type": "box",
-              "pos": [-4.44, 3.4, 5.25],
-              "size": [50.08, 0.2, 0.5],
-              "color": "#5f6a4f"
+              "pos": [-4.34, 3.4, 5.4],
+              "size": [50.27, 0.2, 0.5],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-24",
               "type": "box",
-              "pos": [26.14, 3.4, 5.25],
-              "size": [6.68, 0.2, 0.5],
-              "color": "#5f6a4f"
+              "pos": [26.18, 3.4, 5.4],
+              "size": [6.59, 0.2, 0.5],
+              "color": "#8a8478"
             },
             {
               "id": "bn-floor-25",
               "type": "box",
-              "pos": [0, 3.4, 6.69],
-              "size": [58.95, 0.2, 2.38],
-              "color": "#5f6a4f"
+              "pos": [0, 3.4, 6.76],
+              "size": [58.95, 0.2, 2.22],
+              "color": "#8a8478"
             },
             {
               "id": "bn-roof",
@@ -40851,117 +40842,37 @@
               "color": "#8f8a80"
             },
             {
-              "type": "stairs",
+              "type": "prefab",
+              "prefab": "dorm-stair-core",
+              "pos": [-28.31, 0, 5],
               "id": "bn-stairs-w",
-              "color": "#5a5d60",
-              "pos": [-28.174999999999997, 0, 2],
-              "yaw": 180,
-              "size": [2.1999999999999993, 3.6, 6]
+              "yaw": 180
             },
             {
-              "id": "bn-stairs-w-wall-e",
-              "type": "box",
-              "pos": [-27.02, 0, 2],
-              "size": [0.1, 3.4, 6],
-              "color": "#5a5d60"
-            },
-            {
-              "id": "bn-stairs-w-rail-e",
-              "type": "box",
-              "pos": [-27.02, 3.6, 2],
-              "size": [0.1, 1.1, 6],
-              "color": "#e0a526"
-            },
-            {
-              "id": "bn-stairs-w-rail-foot",
-              "type": "box",
-              "pos": [-28.17, 3.6, 5],
-              "size": [2.2, 1.1, 0.1],
-              "color": "#e0a526"
-            },
-            {
-              "type": "stairs",
+              "type": "prefab",
+              "prefab": "dorm-stair-core",
+              "pos": [-9.5, 0, 0],
               "id": "bn-stairs-hall",
-              "color": "#5a5d60",
-              "pos": [-6.5, 0, 0],
-              "yaw": 90,
-              "size": [2.2, 3.6, 6]
+              "yaw": 90
             },
             {
-              "id": "bn-stairs-hall-wall-n",
-              "type": "box",
-              "pos": [-5, 0, -1.15],
-              "size": [3, 3.4, 0.1],
-              "color": "#5a5d60"
-            },
-            {
-              "id": "bn-stairs-hall-rail-n",
-              "type": "box",
-              "pos": [-6.5, 3.6, -1.15],
-              "size": [6, 1.1, 0.1],
-              "color": "#e0a526"
-            },
-            {
-              "id": "bn-stairs-hall-wall-s",
-              "type": "box",
-              "pos": [-5, 0, 1.15],
-              "size": [3, 3.4, 0.1],
-              "color": "#5a5d60"
-            },
-            {
-              "id": "bn-stairs-hall-rail-s",
-              "type": "box",
-              "pos": [-6.5, 3.6, 1.15],
-              "size": [6, 1.1, 0.1],
-              "color": "#e0a526"
-            },
-            {
-              "id": "bn-stairs-hall-rail-foot",
-              "type": "box",
-              "pos": [-9.5, 3.6, 0],
-              "size": [0.1, 1.1, 2.2],
-              "color": "#e0a526"
-            },
-            {
-              "type": "stairs",
+              "type": "prefab",
+              "prefab": "dorm-stair-core",
+              "pos": [21.84, 0, 5.5],
               "id": "bn-stairs-e",
-              "color": "#5a5d60",
-              "pos": [21.700000000000003, 0, 2.5],
-              "yaw": 180,
-              "size": [2.1999999999999993, 3.6, 6]
-            },
-            {
-              "id": "bn-stairs-e-wall-w",
-              "type": "box",
-              "pos": [20.55, 0, 2.5],
-              "size": [0.1, 3.4, 6],
-              "color": "#5a5d60"
-            },
-            {
-              "id": "bn-stairs-e-rail-w",
-              "type": "box",
-              "pos": [20.55, 3.6, 2.5],
-              "size": [0.1, 1.1, 6],
-              "color": "#e0a526"
-            },
-            {
-              "id": "bn-stairs-e-rail-foot",
-              "type": "box",
-              "pos": [21.7, 3.6, 5.5],
-              "size": [2.2, 1.1, 0.1],
-              "color": "#e0a526"
+              "yaw": 180
             },
             {
               "type": "ramp",
               "id": "bn-collapse-e-low",
-              "color": "#5f6a4f",
+              "color": "#8a8478",
               "pos": [25.4, 0, -3.75],
               "size": [2.400000000000002, 0.9, 1.5]
             },
             {
               "type": "ramp",
               "id": "bn-collapse-e-high",
-              "color": "#5f6a4f",
+              "color": "#8a8478",
               "pos": [25.4, 0.9, -0.75],
               "size": [2.400000000000002, 2.7, 4.5]
             },
@@ -40970,7 +40881,7 @@
               "type": "box",
               "pos": [25.4, 0, -0.75],
               "size": [2.4, 0.9, 4.5],
-              "color": "#5f6a4f"
+              "color": "#8a8478"
             }
           ]
         },
@@ -42251,88 +42162,109 @@
               "color": "#5a5d60"
             },
             {
+              "type": "box",
+              "pos": [0, 0, 0],
+              "size": [59.15, 0.04, 15.95],
+              "color": "#8a8478",
+              "collide": false
+            },
+            {
               "id": "bs-floor-1",
               "type": "box",
-              "pos": [0, 3.4, -6.44],
-              "size": [58.95, 0.2, 2.88],
-              "color": "#5f6a4f"
+              "pos": [0, 3.4, -6.51],
+              "size": [58.95, 0.2, 2.72],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-2",
               "type": "box",
-              "pos": [-10.99, 3.4, -3.8],
-              "size": [36.98, 0.2, 2.4],
-              "color": "#5f6a4f"
+              "pos": [-1.11, 3.4, -5.07],
+              "size": [56.74, 0.2, 0.15],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-3",
               "type": "box",
-              "pos": [19.54, 3.4, -3.8],
-              "size": [15.08, 0.2, 2.4],
-              "color": "#5f6a4f"
+              "pos": [29.42, 3.4, -5.07],
+              "size": [0.11, 0.2, 0.15],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-4",
               "type": "box",
-              "pos": [29.38, 3.4, -3.8],
-              "size": [0.2, 0.2, 2.4],
-              "color": "#5f6a4f"
+              "pos": [-10.99, 3.4, -3.8],
+              "size": [36.98, 0.2, 2.4],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-5",
               "type": "box",
-              "pos": [-1.2, 3.4, -1.05],
-              "size": [56.55, 0.2, 3.1],
-              "color": "#5f6a4f"
+              "pos": [19.63, 3.4, -3.8],
+              "size": [15.27, 0.2, 2.4],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-6",
               "type": "box",
-              "pos": [29.38, 3.4, -1.05],
-              "size": [0.2, 0.2, 3.1],
-              "color": "#5f6a4f"
+              "pos": [29.42, 3.4, -3.8],
+              "size": [0.11, 0.2, 2.4],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-7",
               "type": "box",
-              "pos": [-20.64, 3.4, 0.75],
-              "size": [17.68, 0.2, 0.5],
-              "color": "#5f6a4f"
+              "pos": [-1.11, 3.4, -1.86],
+              "size": [56.74, 0.2, 1.48],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-8",
               "type": "box",
-              "pos": [8.74, 3.4, 0.75],
-              "size": [36.67, 0.2, 0.5],
-              "color": "#5f6a4f"
+              "pos": [29.42, 3.4, -1.86],
+              "size": [0.11, 0.2, 1.48],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-9",
               "type": "box",
-              "pos": [29.38, 3.4, 0.75],
-              "size": [0.2, 0.2, 0.5],
-              "color": "#5f6a4f"
+              "pos": [-20.61, 3.4, 0],
+              "size": [17.73, 0.2, 2.24],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-10",
               "type": "box",
-              "pos": [-20.64, 3.4, 3.75],
-              "size": [17.68, 0.2, 5.5],
-              "color": "#5f6a4f"
+              "pos": [8.81, 3.4, 0],
+              "size": [36.92, 0.2, 2.24],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-11",
               "type": "box",
-              "pos": [9.94, 3.4, 3.75],
-              "size": [39.08, 0.2, 5.5],
-              "color": "#5f6a4f"
+              "pos": [29.42, 3.4, 0],
+              "size": [0.11, 0.2, 2.24],
+              "color": "#8a8478"
             },
             {
               "id": "bs-floor-12",
               "type": "box",
-              "pos": [0, 3.4, 7.19],
-              "size": [58.95, 0.2, 1.38],
-              "color": "#5f6a4f"
+              "pos": [-20.61, 3.4, 3.14],
+              "size": [17.73, 0.2, 4.03],
+              "color": "#8a8478"
+            },
+            {
+              "id": "bs-floor-13",
+              "type": "box",
+              "pos": [9.91, 3.4, 3.14],
+              "size": [39.13, 0.2, 4.03],
+              "color": "#8a8478"
+            },
+            {
+              "id": "bs-floor-14",
+              "type": "box",
+              "pos": [0, 3.4, 6.51],
+              "size": [58.95, 0.2, 2.72],
+              "color": "#8a8478"
             },
             {
               "id": "bs-roof",
@@ -42342,80 +42274,22 @@
               "color": "#8f8a80"
             },
             {
-              "type": "stairs",
-              "id": "bs-stairs-e",
-              "color": "#5a5d60",
-              "pos": [28.174999999999997, 0, -2],
-              "size": [2.1999999999999993, 3.6, 6]
+              "type": "prefab",
+              "prefab": "dorm-stair-core",
+              "pos": [28.32, 0, -5],
+              "id": "bs-stairs-e"
             },
             {
-              "id": "bs-stairs-e-wall-w",
-              "type": "box",
-              "pos": [27.03, 0, -2],
-              "size": [0.1, 3.4, 6],
-              "color": "#5a5d60"
-            },
-            {
-              "id": "bs-stairs-e-rail-w",
-              "type": "box",
-              "pos": [27.03, 3.6, -2],
-              "size": [0.1, 1.1, 6],
-              "color": "#e0a526"
-            },
-            {
-              "id": "bs-stairs-e-rail-foot",
-              "type": "box",
-              "pos": [28.17, 3.6, -5],
-              "size": [2.2, 1.1, 0.1],
-              "color": "#e0a526"
-            },
-            {
-              "type": "stairs",
+              "type": "prefab",
+              "prefab": "dorm-stair-core",
+              "pos": [-10.7, 0, 5],
               "id": "bs-stairs-hub",
-              "color": "#5a5d60",
-              "pos": [-10.7, 0, 3.5],
-              "yaw": 180,
-              "size": [2.200000000000001, 3.6, 6]
-            },
-            {
-              "id": "bs-stairs-hub-wall-w",
-              "type": "box",
-              "pos": [-11.85, 0, 2],
-              "size": [0.1, 3.4, 3],
-              "color": "#5a5d60"
-            },
-            {
-              "id": "bs-stairs-hub-rail-w",
-              "type": "box",
-              "pos": [-11.85, 3.6, 3.5],
-              "size": [0.1, 1.1, 6],
-              "color": "#e0a526"
-            },
-            {
-              "id": "bs-stairs-hub-wall-e",
-              "type": "box",
-              "pos": [-9.55, 0, 2],
-              "size": [0.1, 3.4, 3],
-              "color": "#5a5d60"
-            },
-            {
-              "id": "bs-stairs-hub-rail-e",
-              "type": "box",
-              "pos": [-9.55, 3.6, 3.5],
-              "size": [0.1, 1.1, 6],
-              "color": "#e0a526"
-            },
-            {
-              "id": "bs-stairs-hub-rail-foot",
-              "type": "box",
-              "pos": [-10.7, 3.6, 6.5],
-              "size": [2.2, 1.1, 0.1],
-              "color": "#e0a526"
+              "yaw": 180
             },
             {
               "type": "ramp",
               "id": "bs-collapse-c-low",
-              "color": "#5f6a4f",
+              "color": "#8a8478",
               "pos": [6.75, 0, -3.8],
               "yaw": 90,
               "size": [2.4, 0.9, 1.5]
@@ -42423,7 +42297,7 @@
             {
               "type": "ramp",
               "id": "bs-collapse-c-high",
-              "color": "#5f6a4f",
+              "color": "#8a8478",
               "pos": [9.75, 0.9, -3.8],
               "yaw": 90,
               "size": [2.4, 2.7, 4.5]
@@ -42433,7 +42307,7 @@
               "type": "box",
               "pos": [9.75, 0, -3.8],
               "size": [4.5, 0.9, 2.4],
-              "color": "#5f6a4f"
+              "color": "#8a8478"
             },
             {
               "id": "bs-gallery",
@@ -53999,7 +53873,7 @@
       "ring-road-verge": "a87438da4b30",
       "west-rocks": "648aaad0bc1f",
       "rail-yard": "34122defc9e8",
-      "paving": "a0ad9db16c22",
+      "paving": "d5c426098237",
       "trees": "d95ce22c6e9c",
       "shore": "c989620c6d91",
       "container-yard/containers-yc-main": "9d6c31b49752",
@@ -54018,9 +53892,9 @@
       "cargo-docks/terminal": "7dd2928b7b00",
       "cargo-docks/crane-hut": "900956815855",
       "cargo-docks": "616e3cd41615",
-      "dorms/barracks-west": "59a8449e2105",
-      "dorms/barracks-north": "9d12b420acf9",
-      "dorms/barracks-south": "8f7d5518ee61",
+      "dorms/barracks-west": "7d2fa3126e84",
+      "dorms/barracks-north": "1614d3a98b64",
+      "dorms/barracks-south": "bbc3010d63cc",
       "dorms/skybridge-and-yard": "37055fa13c4d",
       "dorms": "d4ae31bcee11",
       "main-warehouse/warehouse-building": "7f568343d93b",

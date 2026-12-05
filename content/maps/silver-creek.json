@@ -29963,9 +29963,20 @@
           "pos": [184, 0.3, 86],
           "yaw": -90,
           "enemy": "foreman",
-          "chance": 0.4,
+          "oneOf": "sc-boss",
+          "chance": 0.84,
           "patrol": "pt-foreman",
           "guardPatrols": ["pt-foreman-loft"]
+        },
+        {
+          "type": "enemySpawn",
+          "id": "boss-jug",
+          "pos": [184, 0.3, 86],
+          "yaw": -90,
+          "enemy": "jug",
+          "oneOf": "sc-boss",
+          "chance": 0.36,
+          "patrol": "pt-foreman"
         },
         {
           "type": "patrol",
@@ -30921,7 +30932,7 @@
       "roads": "b8d8f12c8c19",
       "edges": "a622b0089a2c",
       "map-labels": "7618fd95a62c",
-      "enemies": "ad4afecc591e",
+      "enemies": "5eb2997967b9",
       "pmc-spawns": "73332f669e22",
       "pmc-points-of-interest": "1936ef0aed7d",
       "quest-markers": "20d05f78050d"

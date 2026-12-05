@@ -95,19 +95,34 @@ export function buildAi(h) {
       [148, 77, 3, 2, MILL],
     ]),
     // The mill's boss (MT-12, the user's design): the foreman and his three guards, who
-    // hold the saw hall (their ground, 25 m from his patrol) and walk it with him. In 40% of
-    // raids, as Jug on Northpoint. Numbers and why: design/ai-scavs-pmcs-bosses.md → Foreman.
+    // hold the saw hall (their ground, 25 m from his patrol) and walk it with him. Numbers
+    // and why: design/ai-scavs-pmcs-bosses.md → Foreman.
+    // One boss slot (the user's call): a boss in 60% of raids, Jug in 3 of 10 of them, the
+    // foreman in the rest, never both. The pick between a oneOf's spawns is even, so each
+    // chance is doubled: foreman 0.84 / 2 = 42% of raids, Jug 0.36 / 2 = 18%. Jug takes the
+    // foreman's spot and patrol (no guards of his own).
     {
       type: 'enemySpawn',
       id: 'boss-foreman',
       pos: pos(184, 86, MILL),
       yaw: -90,
       enemy: 'foreman',
-      chance: 0.4,
+      oneOf: 'sc-boss',
+      chance: 0.84,
       patrol: 'pt-foreman',
       // one guard posted on the filing loft (2026-11-17, the user's call): the hall's high
       // route, so it's a two-level fight; the other two walk the floor with him
       guardPatrols: ['pt-foreman-loft'],
+    },
+    {
+      type: 'enemySpawn',
+      id: 'boss-jug',
+      pos: pos(184, 86, MILL),
+      yaw: -90,
+      enemy: 'jug',
+      oneOf: 'sc-boss',
+      chance: 0.36,
+      patrol: 'pt-foreman',
     },
     patrol('pt-foreman-loft', [
       // the loft's north strip over the floor, then its east end where the catwalk starts

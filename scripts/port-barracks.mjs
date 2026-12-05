@@ -7,8 +7,7 @@
 // corridor of identical cells, no military bunks). Every floor is hand-laid rooms of
 // different sizes and the links between them, so each block plays its own way:
 // - North block, the common block: kitchen and dining split by a serving hatch you vault,
-//   a central hall with an open stair in its middle (seen and shot down from the landing
-//   above), the warden's office as a pass-through to the infirmary, which a vault port from
+//   a central hall split by a stair core standing in its middle, the warden's office as a pass-through to the infirmary, which a vault port from
 //   the rec room also reaches. Three stairs and a collapsed floor at the east end.
 // - South block, the motel block: ground flats each with their own courtyard door, knocked
 //   through to one another, against the corridor; upstairs, motel rooms open onto the
@@ -34,6 +33,16 @@ const G = 3.4; // the ground floor's ceiling
 const U = 3.6; // the upper floor
 const UT = 7; // its ceiling, the roof
 const RAIL = 1.1;
+// The stair core prefab (content/prefabs/dorm-stair-core.json): origin on the floor at the
+// middle of the flight's foot, climbing +z; walls 1.05 out either side, its head 0.15 behind
+// the foot and the panel under the top step to 6.12. A floor to floor of U and a ceiling at
+// UT are built into it.
+const CORE = 'dorm-stair-core';
+const CORE_HALF = 1.05;
+const CORE_BACK = -0.15;
+const CORE_TOP = 6.12;
+// The floors' finish (the user's call: not the green deck).
+const FLOOR = '#8a8478';
 const GALLERY_RUN = 6; // the south block's outside stair
 // A collapse's hole starts this far up its ramp: the surface there is 0.9 m, so a head going
 // up the slope clears the slab's edge (at 0.4 the capsule caught on it), and every edge of
@@ -56,17 +65,17 @@ const TYPES = {
 /**
  * Each block's plan. Rooms: id → [x0, z0, x1, z1, kind, { noWin }] (kind 'stairs' gets no
  * windows). out: [room, side, at, type] (side n −z, s +z, w −x, e +x). links: [a, b, type,
- * at, w?] through their shared wall. furn: [prefab, x, z, yaw]. Stairs and collapses:
- * r [x0, z0, x1, z1] their footprint, dir the way they climb; stairs guard the listed sides
- * (a wall below, all of it or with `half` its upper half, a rail round the hole above).
+ * at, w?] through their shared wall. furn: [prefab, x, z, yaw]. Stairs: a stair core with its
+ * foot [x, z] (the middle of the flight's foot) and dir the way it climbs. Collapses: r
+ * [x0, z0, x1, z1] the ramp's footprint and dir the way it climbs.
  */
 export function plans(X, Z) {
   return {
     bn: {
       stairs: [
-        { k: 'w', r: [-29.275, -1, -27.075, 5], dir: '-z', guard: ['e'] },
-        { k: 'hall', r: [-9.5, -1.1, -3.5, 1.1], dir: '+x', guard: ['n', 's'], half: true },
-        { k: 'e', r: [20.6, -0.5, 22.8, 5.5], dir: '-z', guard: ['w'] },
+        { k: 'w', foot: [-28.315, 5], dir: '-z' },
+        { k: 'hall', foot: [-9.5, 0], dir: '+x' },
+        { k: 'e', foot: [21.84, 5.5], dir: '-z' },
       ],
       collapses: [{ k: 'e', r: [24.2, -4.5, 26.6, 1.5], dir: '+z' }],
       floors: [
@@ -256,8 +265,8 @@ export function plans(X, Z) {
     },
     bs: {
       stairs: [
-        { k: 'e', r: [27.075, -5, 29.275, 1], dir: '+z', guard: ['w'] },
-        { k: 'hub', r: [-11.8, 0.5, -9.6, 6.5], dir: '-z', guard: ['w', 'e'], half: true },
+        { k: 'e', foot: [28.315, -5], dir: '+z' },
+        { k: 'hub', foot: [-10.7, 5], dir: '-z' },
       ],
       collapses: [{ k: 'c', r: [6, -5, 12, -2.6], dir: '+x' }],
       gallery: { x0: -27.5, x1: X - 6 }, // x0: where its columns start (it runs on round the corner)
@@ -462,8 +471,8 @@ export function plans(X, Z) {
     },
     bw: {
       stairs: [
-        { k: 's', r: [-30.625, -5, -28.425, 1], dir: '+z', guard: ['e'] },
-        { k: 'hub', r: [11.6, 1, 13.8, 7], dir: '-z', guard: ['w'] },
+        { k: 's', foot: [-29.665, -5], dir: '+z' },
+        { k: 'hub', foot: [12.84, 7], dir: '-z' },
       ],
       collapses: [{ k: 'mess', r: [-20, -6.5, -14, -4.1], dir: '-x' }],
       columns: [
@@ -658,6 +667,23 @@ function topPart([x0, z0, x1, z1], dir, f) {
   return [x0, z0, x1 - f * (x1 - x0), z1];
 }
 
+/** A stair core's footprint ([x0, z0, x1, z1]) from its foot and the way it climbs. */
+function coreRect({ foot: [fx, fz], dir }) {
+  const t = (YAW[dir] * Math.PI) / 180;
+  const pts = [
+    [-CORE_HALF, CORE_BACK],
+    [CORE_HALF, CORE_BACK],
+    [-CORE_HALF, CORE_TOP],
+    [CORE_HALF, CORE_TOP],
+  ].map(([x, z]) => [
+    fx + x * Math.cos(t) + z * Math.sin(t),
+    fz - x * Math.sin(t) + z * Math.cos(t),
+  ]);
+  const xs = pts.map((q) => q[0]);
+  const zs = pts.map((q) => q[1]);
+  return [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)];
+}
+
 /** The part below fraction f. */
 function bottomPart([x0, z0, x1, z1], dir, f) {
   if (dir === '+z') return [x0, z0, x1, z0 + f * (z1 - z0)];
@@ -815,53 +841,29 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
       ),
     );
   });
-  n.push(...roomWalls({ rooms, openings, inside: C['ship-inside'], outside: C.barracks }));
+  n.push(
+    ...roomWalls({ rooms, openings, inside: C['ship-inside'], outside: C.barracks, floor: FLOOR }),
+  );
 
   // The upper floor, holed over the stairs and over the collapses' upper part; the roof.
   const holes = [
-    ...plan.stairs.map((s) => s.r),
+    ...plan.stairs.map(coreRect),
     ...(plan.collapses ?? []).map((c) => topPart(c.r, c.dir, COLLAPSE_HOLE)),
   ];
   n.push(
-    ...union([[-X, -Z, X, Z]], holes, G, U, C.deck).map((b, k) => ided(`${id}-floor-${k + 1}`, b)),
+    ...union([[-X, -Z, X, Z]], holes, G, U, FLOOR).map((b, k) => ided(`${id}-floor-${k + 1}`, b)),
   );
   n.push(ided(`${id}-roof`, box(-X - 0.3, -Z - 0.3, X + 0.3, Z + 0.3, UT, UT + 0.3, C.barracks)));
 
-  // The stairs: each guarded side walled below (all of it, or its upper half when the stair
-  // stands open in a room), railed round the hole above, and a rail across the foot.
-  for (const s of plan.stairs) {
-    const [x0, z0, x1, z1] = s.r;
-    const ax = alongX(s.dir);
-    n.push({
-      type: 'stairs',
-      id: `${id}-stairs-${s.k}`,
-      color: steel,
-      pos: [(x0 + x1) / 2, 0, (z0 + z1) / 2],
-      ...(YAW[s.dir] ? { yaw: YAW[s.dir] } : {}),
-      size: ax ? [z1 - z0, U, x1 - x0] : [x1 - x0, U, z1 - z0],
-    });
-    const [lx0, lz0, lx1, lz1] = s.half ? topPart(s.r, s.dir, 0.5) : s.r;
-    for (const side of s.guard) {
-      const at = (bx0, bz0, bx1, bz1) =>
-        ({
-          w: [x0 - 0.1, bz0, x0, bz1],
-          e: [x1, bz0, x1 + 0.1, bz1],
-          n: [bx0, z0 - 0.1, bx1, z0],
-          s: [bx0, z1, bx1, z1 + 0.1],
-        })[side];
-      n.push(ided(`${id}-stairs-${s.k}-wall-${side}`, box(...at(lx0, lz0, lx1, lz1), 0, G, steel)));
-      n.push(
-        ided(`${id}-stairs-${s.k}-rail-${side}`, box(...at(x0, z0, x1, z1), U, U + RAIL, C.crane)),
-      );
-    }
-    const foot = {
-      '+z': [x0, z0 - 0.05, x1, z0 + 0.05],
-      '-z': [x0, z1 - 0.05, x1, z1 + 0.05],
-      '+x': [x0 - 0.05, z0, x0 + 0.05, z1],
-      '-x': [x1 - 0.05, z0, x1 + 0.05, z1],
-    }[s.dir];
-    n.push(ided(`${id}-stairs-${s.k}-rail-foot`, box(...foot, U, U + RAIL, C.crane)));
-  }
+  // The stairs: each a walled stair core (dorm-stair-core), its well cut to fit, so no floor
+  // or rail stands round a hole upstairs (the user's call: they read as natural stairwells).
+  for (const st of plan.stairs)
+    n.push(
+      prefab(CORE, st.foot[0], st.foot[1], {
+        id: `${id}-stairs-${st.k}`,
+        ...(YAW[st.dir] ? { yaw: YAW[st.dir] } : {}),
+      }),
+    );
 
   // The collapses: a fallen slab from the ground up to the hole's top edge, walked by the AI.
   // Two ramps at one slope: the low part under the slab, the high part in the hole on a
@@ -873,14 +875,14 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
     const ramp = ([x0, z0, x1, z1], k, y0, rise) => ({
       type: 'ramp',
       id: `${id}-collapse-${c.k}-${k}`,
-      color: C.deck,
+      color: FLOOR,
       pos: [(x0 + x1) / 2, y0, (z0 + z1) / 2],
       ...(YAW[c.dir] ? { yaw: YAW[c.dir] } : {}),
       size: alongX(c.dir) ? [z1 - z0, rise, x1 - x0] : [x1 - x0, rise, z1 - z0],
     });
     n.push(ramp(low, 'low', 0, y));
     n.push(ramp(high, 'high', y, U - y));
-    n.push(ided(`${id}-collapse-${c.k}-plinth`, box(...high, 0, y, C.deck)));
+    n.push(ided(`${id}-collapse-${c.k}-plinth`, box(...high, 0, y, FLOOR)));
   }
 
   // The mess hall's columns (eye-height cover in the big room).
