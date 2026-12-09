@@ -53,7 +53,7 @@ import {
   type GearSlot,
 } from './gear';
 import type { CollisionWorld } from '../world/collision-world';
-import { isRevealed, revealed } from './search';
+import { isRevealed, keepSearches, revealed } from './search';
 import { createItem } from './create-item';
 import { dropItem, groundById, type GroundItem } from './ground';
 import {
@@ -534,6 +534,11 @@ export function applyInventory(
 ): boolean {
   const ctx: Ctx = { state, c, items, world, stash };
   if (c.health.dead) return false;
+  return keepSearches(state, c, action, () => applyAction(ctx, action));
+}
+
+function applyAction(ctx: Ctx, action: InventoryAction): boolean {
+  const { state, c, items, world, stash } = ctx;
   switch (action.type) {
     case 'rotate': {
       const grid = gridOf(state, c, action.at);

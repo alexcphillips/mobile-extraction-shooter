@@ -22,6 +22,10 @@ _Started from a few settled rules; the rest of this feature gets written in its 
 - **Every locked door's key can be found.** It lies loose at one of a few spots on its map (`oneOf`, now and then), or a boss, vendor or quest gives it. The loot rules test checks that a table rolled on the map holds it, or that something outside maps does.
 - **Weapon crates go only in key high-risk places** *(user's call)*: places that are contested or held by the AI, never on a spawn's doorstep. Ammo crates can be spread more widely, at places where someone would keep rounds (a hunter's cabin, a scav post, a sniper's perch).
 
+### Searching
+
+- **Each player searches for themselves, and what you've found stays found** *(user's call)*. What you put into a container or body, including your own bag swapped onto a body with everything in it, never has to be searched by you again. A friend still has to search for it.
+
 ### Items on the ground
 
 - **A drop is the item itself, whole.** Armor keeps its durability, plates, visor and goggles; a gun its attachments and rounds; a bag everything in it. Nothing is copied or rebuilt, and every player in the raid sees it.
