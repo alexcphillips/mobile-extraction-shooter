@@ -14,6 +14,7 @@
     "fov": 100,
     "erratic": 1,
     "sprints": true,
+    "walksAbout": true,
     "sprintToCover": true
   },
   "outfits": [

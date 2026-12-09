@@ -29,6 +29,16 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - **Scavs and PMCs fight each other slower than they fight you** *(the user's call)*. Against another AI, an enemy's settled aim is worse by `AI.vsAiError`, so their fights last long enough to be heard and a PMC squad doesn't empty a place in a few shots. A scav's is worse than a PMC's (`AI.scavVsAiError`), so PMCs win most of their fights with scavs and live on through the raid, rather than being ground down by groups of them. Against a player, aim is unchanged.
 - **Gunfire carries far past where it's loud** *(the user's call: AI fights heard from a distance, but not the whole map's at once)*. Past a shot's own falloff, a muffled report carries on further (`DISTANT_SHOT` in `packages/client/src/audio/spatial.ts`), so a fight well past sight is heard and has a direction. Close in, a shot sounds as it always did. Walls muffle only the near report. Like all sound, this is client only. The AI's own hearing is separate (the map's `hearingScale`).
 
+### Walking and sprinting
+
+- **A sprint means something** *(the user's call)*. Scavs walk whenever they're calm and walk to gunfire (`walksAbout`). They sprint only to hunt someone, get to cover, flank, run from a grenade or catch up with their group. There are no random sprints. PMCs still run to gunfire and on long trips.
+- **Nobody sprints blind into a room** *(the user's call)*. A doorway ahead, or a blind corner near where a hunter thinks its target is, drops it to a walk, and a hunter comes through aimed. So you hear running, then walking, then the door. Running from a grenade or to cover is exempt, and so is Jug. The thresholds are `AI.blind*` in `packages/shared/src/sim/ai.ts`.
+- **An AI sprints slower than you and works up to it** *(the user's call: they looked too fast)*. It has no stamina or load to slow it, so at your speed it had the edge. Jug runs as fast as you.
+
+### Hearing them come
+
+- **The AI's footsteps are heard coming, and running is loud** *(the user's call)*. Running has its own sound (`footstep-run`). A wall muffles a step less than other sounds (`STEP_WALL` in `packages/client/src/audio/spatial.ts`), and both sounds carry enough mid-range for a phone's speaker, which can't play a low thud. Your own steps stay quiet so they don't cover someone else's.
+
 ### Bosses
 
 - **Each boss with behavior of his own has his own doc** under [bosses/](bosses/): [the Captain](bosses/captain.md).

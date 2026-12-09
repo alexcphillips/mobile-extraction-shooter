@@ -97,13 +97,12 @@ describe('the stomach', () => {
     expect(s.c.gear.bodyArmor!.durability).toBeLessThan(30);
   });
 
-  it('blacked, needs surgery: a splint skips it, a heal skips it, surgery comes before legs', () => {
+  it('blacked, needs surgery: a heal skips it, surgery comes before legs', () => {
     const { state, c } = setup();
-    for (const m of ['splint', 'surgery', 'medkit']) stow(c, TEST_ITEMS, createItem(TEST_ITEMS, m));
+    for (const m of ['surgery', 'medkit']) stow(c, TEST_ITEMS, createItem(TEST_ITEMS, m));
     dealDamage(state, c, STOMACH, 70, 0);
     dealDamage(state, c, LEFT_LEG, 65, 0);
     dealDamage(state, c, CHEST, 10, 0);
-    expect(zoneToTreat(c.health, 'splint')).toBe(LEFT_LEG);
     expect(zoneToTreat(c.health, 'surgery')).toBe(STOMACH);
     expect(zoneToTreat(c.health, 'heal')).toBe(CHEST);
     const surgery = treatments(c, TEST_ITEMS).find(

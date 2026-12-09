@@ -311,7 +311,7 @@ describe('items', () => {
     };
     const ok = [
       { ...base, type: 'med', effect: 'bandage', useTime: 2 },
-      { ...base, type: 'med', effect: 'splint', useTime: 2, uses: 3 },
+      { ...base, type: 'med', effect: 'surgery', useTime: 2, uses: 3 },
       { ...base, type: 'med', effect: 'heal', useTime: 3, hp: 200 },
       { ...base, type: 'container', slot: 'backpack', grid: [4, 5] },
       {
@@ -485,8 +485,8 @@ describe('items', () => {
       value: 10,
       weight: 1,
     };
-    const splint = m({ ...base, type: 'med', effect: 'splint', useTime: 2 });
-    expect(v6(splint)).toMatchObject({ sounds: { use: 'bandage-use' } });
+    const bandage = m({ ...base, type: 'med', effect: 'bandage', useTime: 2 });
+    expect(v6(bandage)).toMatchObject({ sounds: { use: 'bandage-use' } });
     const medkit = m({ ...base, type: 'med', effect: 'heal', useTime: 2, hp: 50 });
     expect(v6(medkit)).toMatchObject({ sounds: { use: 'med-use' } });
     expect('sounds' in v6(ammo)).toBe(false);

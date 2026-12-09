@@ -1,203 +1,17 @@
 // Port's loot pass (PT-21): what each place's containers and loose spots hold, to
-// docs/features/maps/port.md → Loot by place. Run by gen-port last, over the built nodes:
-//   - fill: gives a placed container (a prefab holding one container, or a node that is one)
-//     the place's mix instead of its kind's default;
-//   - spotLoot: re-themes the loose spots built into a piece of furniture (a counter's, a
-//     desk's), through the placement's spotLoot;
-//   - spot: puts a loose spot on a piece of furniture, on the surface found under the point
-//     (the prefab's own solids), so it lies on the shelf or bench, not in the air.
-// All name nodes by id and stop the build if an id is gone, so a builder's rename shows here.
+// docs/features/maps/port.md → Loot by place. Run by gen-port last, over the built nodes by id, through
+// the map kit (mapkit/loot-pass.mjs).
 // Places whose builders set their own loot (the Substation, the cargo ship, the rail yard, the
 // Ferry Terminal's keys, the Customs director's key) aren't repeated here.
 
-/** A mix: tables by weight, then `empty` (a weight for nothing) and `each` (per item). */
-export const mix = (tables, { empty, each } = {}) => ({
-  tables,
-  ...(empty !== undefined && { empty }),
-  ...(each && { each: true }),
-});
+import { SAFE, each, lootPass, mix } from './mapkit/loot-pass.mjs';
 
-export class LootPass {
-  constructor(nodes, lib, prefabs) {
-    this.lib = lib;
-    this.prefabs = prefabs;
-    this.index = new Map();
-    this.solidsOf = new Map();
-    this.counts = { fill: 0, spot: 0, spotLoot: 0 };
-    const walk = (list) => {
-      for (const n of list) {
-        if (n.id !== undefined && !this.index.has(n.id)) this.index.set(n.id, { node: n, list });
-        if (n.nodes) walk(n.nodes);
-      }
-    };
-    walk(nodes);
-  }
-
-  find(id) {
-    const hit = this.index.get(id);
-    if (!hit) throw new Error(`port-loot: no node '${id}' (renamed in its builder?)`);
-    return hit;
-  }
-
-  /** The ids that match a pattern, for a place's run of furniture; at least one. */
-  ids(re) {
-    const out = [...this.index.keys()].filter((k) => re.test(k));
-    if (!out.length) throw new Error(`port-loot: nothing matches ${re}`);
-    return out;
-  }
-
-  /** A prefab compiled alone, in its own frame: its solids and its containers. */
-  compiled(prefab) {
-    let c = this.solidsOf.get(prefab);
-    if (!c) {
-      const out = this.lib.compileNodes([{ type: 'prefab', prefab, pos: [0, 0, 0] }], this.prefabs);
-      c = {
-        boxes: out.boxes,
-        held: out.markers.filter((m) => m.type === 'lootContainer'),
-        spots: out.markers.filter((m) => m.type === 'lootSpawn' && m.oneOf === undefined).length,
-      };
-      this.solidsOf.set(prefab, c);
-    }
-    return c;
-  }
-
-  /**
-   * Gives containers (ids, or a pattern) the place's mix in place of their kind's default.
-   * `kind` makes a prop that holds no container one (a safe, a wardrobe, a locker bank), with
-   * its `searched` look if it has one.
-   */
-  fill(which, loot, { kind, searched } = {}) {
-    for (const id of which instanceof RegExp ? this.ids(which) : [which].flat()) {
-      const { node } = this.find(id);
-      if (node.loot && !kind) {
-        // a container by its placement already (a vault with its searched look): its mix only
-        node.loot = { ...node.loot, mix: loot };
-        delete node.loot.lootTable;
-      } else if (node.type === 'prefab' && kind) {
-        if (this.compiled(node.prefab).held.length)
-          throw new Error(`port-loot: '${id}' (${node.prefab}) is a container already`);
-        node.loot = { container: kind, mix: loot, ...(searched && { searched }) };
-      } else if (node.type === 'prefab') {
-        const { held } = this.compiled(node.prefab);
-        if (held.length !== 1)
-          throw new Error(
-            `port-loot: '${id}' (${node.prefab}) holds ${held.length} containers, not 1`,
-          );
-        node.loot = { container: held[0].container, mix: loot };
-      } else throw new Error(`port-loot: '${id}' isn't a container`);
-      this.counts.fill++;
-    }
-  }
-
-  /** What the loose spots built into furniture (a desk's, a counter's) roll: a table or a mix. */
-  spotLoot(which, loot) {
-    for (const id of [which].flat()) {
-      const { node } = this.find(id);
-      if (node.type !== 'prefab' || !this.compiled(node.prefab).spots)
-        throw new Error(`port-loot: '${id}' has no loose spots of its own`);
-      node.spotLoot = loot;
-      this.counts.spotLoot++;
-    }
-  }
-
-  /**
-   * A loose spot on a piece of furniture: `at` is [x, z] in the furniture's own frame, and it
-   * lies on the highest surface there below `under` (m above the furniture's foot).
-   */
-  spot(anchor, id, loot, { at = [0, 0], under = 2.4, chance, oneOf } = {}) {
-    const { node, list } = this.find(anchor);
-    const [ax, az] = at;
-    let top = -Infinity;
-    // a plain box: on its top (box nodes stand on pos, size up)
-    const solids =
-      node.type === 'box'
-        ? [
-            {
-              x: 0,
-              y: node.size[1] / 2,
-              z: 0,
-              hx: node.size[0] / 2,
-              hy: node.size[1] / 2,
-              hz: node.size[2] / 2,
-              yaw: 0,
-            },
-          ]
-        : node.type === 'prefab'
-          ? this.compiled(node.prefab).boxes
-          : null;
-    if (!solids) throw new Error(`port-loot: '${anchor}' isn't a prefab or a box`);
-    const inside = (b) => {
-      const c = Math.cos(b.yaw);
-      const s = Math.sin(b.yaw);
-      const lx = (ax - b.x) * c - (az - b.z) * s;
-      const lz = (ax - b.x) * s + (az - b.z) * c;
-      return Math.abs(lx) <= b.hx && Math.abs(lz) <= b.hz;
-    };
-    // room for the item: nothing of the furniture's in the 0.25 m over the surface
-    const clear = (t) =>
-      !solids.some((b) => inside(b) && b.y + b.hy > t + 0.001 && b.y - b.hy < t + 0.25);
-    for (const b of solids) {
-      const c = Math.cos(b.yaw);
-      const s = Math.sin(b.yaw);
-      const dx = ax - b.x;
-      const dz = az - b.z;
-      const lx = dx * c - dz * s;
-      const lz = dx * s + dz * c;
-      if (Math.abs(lx) > b.hx || Math.abs(lz) > b.hz) continue;
-      const t = b.y + b.hy;
-      if ((t <= under || node.type === 'box') && t > top && clear(t)) top = t;
-    }
-    if (top === -Infinity) throw new Error(`port-loot: nothing to lie on at ${at} on '${anchor}'`);
-    const yaw = ((node.yaw ?? 0) * Math.PI) / 180;
-    const c = Math.cos(yaw);
-    const s = Math.sin(yaw);
-    const [px, py, pz] = node.pos ?? [0, 0, 0];
-    const r = (v) => Math.round(v * 100) / 100;
-    list.push({
-      type: 'lootSpawn',
-      id,
-      pos: [r(px + ax * c + az * s), r(py + top + 0.02), r(pz - ax * s + az * c)],
-      ...(typeof loot === 'string' ? { lootTable: loot } : { mix: loot }),
-      ...(chance !== undefined && { chance }),
-      ...(oneOf !== undefined && { oneOf }),
-    });
-    this.counts.spot++;
-  }
-}
-
-const SAFE = { kind: 'office-safe', searched: 'office-safe-open' };
-const each = (tables, empty) => mix(tables, { each: true, ...(empty !== undefined && { empty }) });
 /** The Dockers' Club's safe: the club is hand-edited, so its map copy is set to match by hand. */
 export const CLUB_SAFE = each({ 'cash-room-safe': 1, luxuries: 0.15, 'safe-jewelry': 0.05 }, 0.3);
 
 /** Port's loot, place by place (the order of the doc's table). */
 export function portLoot(nodes, lib, prefabs) {
-  const pass = new LootPass(nodes, lib, prefabs);
-  // every miss at once, not one a run
-  const errors = [];
-  const L = {
-    fill: (...a) => {
-      try {
-        pass.fill(...a);
-      } catch (e) {
-        errors.push(e.message);
-      }
-    },
-    spot: (...a) => {
-      try {
-        pass.spot(...a);
-      } catch (e) {
-        errors.push(e.message);
-      }
-    },
-    spotLoot: (...a) => {
-      try {
-        pass.spotLoot(...a);
-      } catch (e) {
-        errors.push(e.message);
-      }
-    },
-  };
+  const L = lootPass(nodes, lib, prefabs);
   const spots = (anchors, idOf, loot, opts) =>
     anchors.forEach((a) => L.spot(a, idOf(a), loot, opts));
   const spotId = (a) => `${a}-loot`;
@@ -720,8 +534,5 @@ export function portLoot(nodes, lib, prefabs) {
   L.spot('osv-office-desk-2', 'osv-office-desk-2-loot', 'medical', { chance: 0.7 });
   L.spot('osv-mess-table-1', 'osv-mess-table-1-loot', 'ships-provisions', { chance: 0.6 });
 
-  if (errors.length) throw new Error(errors.join('\n'));
-  console.log(
-    `port loot: ${pass.counts.fill} containers given their place's mix, ${pass.counts.spot} loose spots, ${pass.counts.spotLoot} pieces' own spots re-themed`,
-  );
+  L.done('port');
 }

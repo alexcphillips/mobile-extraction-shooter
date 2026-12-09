@@ -403,7 +403,6 @@ const defs = [
     vision: { vignette: 0.2 },
   },
   { ...common('bandage', [1, 1]), type: 'med', effect: 'bandage', useTime: 2 },
-  { ...common('splint', [1, 1]), type: 'med', effect: 'splint', useTime: 3, uses: 2 },
   { ...common('surgery', [2, 1]), type: 'med', effect: 'surgery', useTime: 10 },
   { ...common('medkit', [1, 2]), type: 'med', effect: 'heal', useTime: 3, hp: 100 },
   {

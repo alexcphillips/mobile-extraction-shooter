@@ -104,7 +104,7 @@ export function snapshotOf(c: Character): Snapshot {
   }
   const h = c.health;
   const status: QuestStatusCondition[] = [];
-  if (h.hp.some((hp, z) => isLimb(z) && hp <= 0 && !h.splinted[z])) status.push('brokenLimb');
+  if (h.hp.some((hp, z) => isLimb(z) && hp <= 0)) status.push('brokenLimb');
   if (h.bleeding.some(Boolean)) status.push('bleeding');
   return { worn, status };
 }

@@ -514,7 +514,7 @@ export function quickEquip(
     if (close) equipGun(p, items, gear, 'primary2', close, carry);
   }
 
-  // Meds: a heal, surgery, something for bleeding, a splint.
+  // Meds: a heal, surgery, something for bleeding.
   const med = (effect: string): Item | null =>
     best(p, items, (it, def) =>
       def.type === 'med' && def.effect === effect && (it.left ?? 1) > 0 ? [it.left ?? 1] : null,
@@ -530,8 +530,6 @@ export function quickEquip(
     uses += m.left ?? 1;
     carry.push(takeOut(p, m));
   }
-  const splint = med('splint');
-  if (splint) carry.push(takeOut(p, splint));
 
   // Carried: pockets, then rig, then backpack. What doesn't fit stays in the stash.
   for (const it of carry) {

@@ -13,6 +13,7 @@ export const GAME_SOUNDS = {
   /** An enemy's bullet passing close by. */
   whizz: 'bullet-whizz',
   footstep: 'footstep',
+  footstepRun: 'footstep-run',
   /** Landing from a jump or a fall. */
   land: 'land',
   ladder: 'ladder-step',

@@ -109,13 +109,11 @@ export function armorWear(roundLevel: number, armorLevel: number): number {
 
 /**
  * A character's limbs. Head or chest at 0 HP is death; any other zone at 0 is broken (the
- * stomach: blacked), unless it's splinted (limbs only): a splint takes away the effects, but the limb stays at 0 HP and
- * damage to it still spills over.
+ * stomach: blacked) until surgery, and damage to it spills over.
  */
 export interface Health {
   hp: number[];
   bleeding: boolean[];
-  splinted: boolean[];
   dead: boolean;
 }
 
@@ -128,7 +126,6 @@ export function createHealth(): Health {
   return {
     hp: [...HEALTH.maxHp],
     bleeding: Array<boolean>(ZONE_COUNT).fill(false),
-    splinted: Array<boolean>(ZONE_COUNT).fill(false),
     dead: false,
   };
 }
@@ -146,14 +143,14 @@ export function isVital(zone: Zone): boolean {
   return zone === HEAD || zone === CHEST;
 }
 
-/** An arm or a leg (not the stomach): splints treat these. */
+/** An arm or a leg (not the stomach). */
 export function isLimb(zone: Zone): boolean {
   return !isVital(zone) && zone !== STOMACH;
 }
 
-/** A limb at 0 HP: it has broken-limb effects unless splinted. A blacked stomach counts. */
+/** A limb at 0 HP: it has broken-limb effects. A blacked stomach counts. */
 export function isBroken(h: Health, zone: Zone): boolean {
-  return !isVital(zone) && h.hp[zone]! <= 0 && !h.splinted[zone];
+  return !isVital(zone) && h.hp[zone]! <= 0;
 }
 
 /**
@@ -237,7 +234,7 @@ export function dealDamage(
   let spill = 0;
   const vital = isVital(zone);
   if (!vital && h.hp[zone]! <= 0) {
-    // Broken (splinted or not) or blacked.
+    // Broken or blacked.
     spill = amount;
   } else {
     const before = h.hp[zone]!;
@@ -527,7 +524,6 @@ export function restoreHealth(c: Character, items: ItemDb): void {
   for (let zone = 0; zone < ZONE_COUNT; zone++) {
     h.hp[zone] = HEALTH.maxHp[zone]!;
     h.bleeding[zone] = false;
-    h.splinted[zone] = false;
   }
   h.dead = false;
   for (const armor of [c.gear.helmet, chestArmor(items, c.gear)]) {

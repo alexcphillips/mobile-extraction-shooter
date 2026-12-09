@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "groceries",
+  "name": "Groceries",
+  "rolls": [1, 2],
+  "items": [
+    { "item": "protein-power", "weight": 5 },
+    { "item": "tinned-rations", "weight": 4 },
+    { "item": "smoked-fish", "weight": 3 },
+    { "item": "bottle-of-water", "weight": 2.5 },
+    { "item": "thermobrew", "weight": 1.2 },
+    { "item": "imperial-matcha", "weight": 0.3 },
+    { "item": "caviar-tin", "weight": 0.06 }
+  ]
+}

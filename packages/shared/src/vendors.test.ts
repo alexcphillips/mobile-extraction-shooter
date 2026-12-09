@@ -359,6 +359,38 @@ describe('repairs in the stash', () => {
     expect(countOf(p.stash[0]!, 'repair-kit')).toBe(0);
     expect(overRepaired(items, before, p)).toBe(false);
   });
+  it('taking a visor or a plate off, or putting it on, mends nothing', () => {
+    const p = profile();
+    const heavy = createItem(items, 'full-helmet');
+    heavy.fitted = createItem(items, 'visor');
+    heavy.fitted.durability = 8;
+    p.gear.helmet = heavy as typeof p.gear.helmet & object;
+    const carrier = createItem(items, 'carrier');
+    carrier.plates = { front: createItem(items, 'plate-4') };
+    p.gear.bodyArmor = carrier as typeof p.gear.bodyArmor & object;
+    const before = clone(p);
+    const s = openStash(p);
+    const helmet = { owner: self, slot: 'helmet', item: 'full-helmet' } as const;
+    expect(applyStash(s, items, { type: 'unmount', helmet, part: 'visor', to: null })).toBe(true);
+    expect(
+      applyStash(s, items, {
+        type: 'unplate',
+        carrier: { owner: self, slot: 'bodyArmor', item: 'carrier' },
+        side: 'front',
+        plate: 'plate-4',
+        to: null,
+      }),
+    ).toBe(true);
+    expect(p.gear.helmet!.fitted).toBeUndefined();
+    expect(p.gear.bodyArmor!.plates).toBeUndefined();
+    expect(overRepaired(items, before, p)).toBe(false);
+    expect(overRepaired(items, p, before)).toBe(false);
+    // Mending the visor for free is still caught, on the helmet or off it.
+    const forged = clone(before);
+    forged.gear.helmet!.fitted!.durability = 20;
+    expect(overRepaired(items, before, forged)).toBe(true);
+    expect(overRepaired(items, p, forged)).toBe(true);
+  });
 });
 
 /** A vendor with levels: level 2 needs 0.2 rep and 1,000 spent, 3 more, 4 more still. */
@@ -433,7 +465,7 @@ describe('vendor levels', () => {
         { item: 'watch' },
         { item: 'medkit' },
         { item: 'round', count: 10 },
-        { item: 'splint' },
+        { item: 'surgery' },
       ],
     });
     expect(buyPrice(items, v.sells[0]!, v)).toBe(150);

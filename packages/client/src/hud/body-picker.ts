@@ -52,7 +52,7 @@ const DWELL_MS = 280;
  * The heal button's body picker (2026-11-15, the user's call, replacing the list of meds):
  * holding heal opens a front-on body. Each zone shows what's wrong with it and the med it
  * would get; letting go (or clicking) on a zone uses that med on that zone only. Resting
- * on a zone shows its other meds in a strip below (surgery instead of a splint, the crate
+ * on a zone shows its other meds in a strip below (the crate
  * instead of a bandage), and letting go on one uses it. "Auto" does what a tap does. A
  * finger can slide straight from the heal button onto a zone. A pad steps through the
  * zones (up/down), the meds for one (left/right), and picks on letting go of L1.
@@ -158,7 +158,7 @@ export class BodyPicker {
       this.options.set(z, opts);
       const hp = h.hp[z]!;
       const max = HEALTH.maxHp[z]!;
-      const status = h.bleeding[z] ? '🩸 ' : h.splinted[z] ? '🦴 ' : hp <= 0 ? '💔 ' : '';
+      const status = h.bleeding[z] ? '🩸 ' : hp <= 0 ? '💔 ' : '';
       const med = opts[0] ? medDef(items, opts[0].item).name : '';
       const key = `${hp | 0} ${status} ${med} ${opts.length}`;
       if (b.dataset.key === key) continue;

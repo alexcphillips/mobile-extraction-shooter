@@ -127,3 +127,27 @@ export function placeShot(
   }
   return true;
 }
+
+/**
+ * A wall between you and a footstep muffles it less than other sounds (the user's call: the
+ * AI's steps are to be heard coming). The usual wall leaves nothing a phone's speaker plays.
+ */
+export const STEP_WALL = { cutoff: 1800, gain: 0.65 } as const;
+
+/** Places a footstep: as any sound, but through walls by STEP_WALL. */
+export function placeStep(
+  out: Placement,
+  l: Listener,
+  x: number,
+  y: number,
+  z: number,
+  range: number,
+  occluded: boolean,
+): boolean {
+  if (!place(out, l, x, y, z, range, false)) return false;
+  if (occluded) {
+    out.cutoff = Math.min(out.cutoff, STEP_WALL.cutoff);
+    out.gain *= STEP_WALL.gain;
+  }
+  return true;
+}

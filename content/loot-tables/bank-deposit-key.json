@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "bank-deposit-key",
+  "name": "Deposit key",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "bank-deposit-key",
+      "weight": 1
+    }
+  ]
+}

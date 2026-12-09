@@ -232,7 +232,7 @@ describe('using meds', () => {
   it('ignores a stale press, and finds the med if it moved while in use', () => {
     const s = bleeding();
     const use = treatments(s.player, items)[0]!;
-    s.run(0.1, input({ use: { ...use, item: 'splint' } }));
+    s.run(0.1, input({ use: { ...use, item: 'medkit' } }));
     expect(s.player.using).toBeNull();
     s.run(1, input({ use }));
     // Something else goes in front of it in the pockets list.

@@ -887,7 +887,7 @@ function TypeFields(props: Bound & { def: ItemDef; items: ReadonlyMap<string, It
             path={['effect']}
             label="Does"
             options={MED_EFFECTS}
-            labels={{ bandage: 'Bandage', splint: 'Splint', surgery: 'Surgery', heal: 'Heal' }}
+            labels={{ bandage: 'Bandage', surgery: 'Surgery', heal: 'Heal' }}
             then={(d, v) => {
               if (v === 'heal') {
                 put(d, ['uses'], undefined);
@@ -1110,7 +1110,6 @@ function SoundFields(props: Bound & { def: ItemDef }) {
 
 const MED_NOTES: Record<(typeof MED_EFFECTS)[number], string> = {
   bandage: 'Stops one zone bleeding per use.',
-  splint: "Takes away a broken limb's effects (it stays at 0 HP).",
   surgery: 'Brings a broken limb back to 1 HP.',
   heal: "Restores HP to limbs that aren't broken, from its pool.",
 };

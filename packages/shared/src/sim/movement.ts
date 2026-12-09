@@ -26,6 +26,13 @@ export const MOVEMENT = {
   stanceRate: 6,
   walkSpeed: 3.5,
   sprintSpeed: 6,
+  /**
+   * An AI's sprint (the user's call: theirs looked too fast): slower than yours, since they
+   * have no stamina or load to slow them, and worked up to by aiSprintUp m/s each second
+   * rather than at once. Jug (skill.charge) runs as you do.
+   */
+  aiSprintSpeed: 5.2,
+  aiSprintUp: 3,
   crouchSpeed: 1.8,
   proneSpeed: 0.8,
   climbSpeed: 2,
@@ -256,6 +263,14 @@ function updateStance(c: Character, target: number, world: CollisionWorld): void
   }
 }
 
+/** How fast it sprints this tick: an AI works up to its own, slower, sprint. */
+function sprintSpeedOf(c: Character): number {
+  const M = MOVEMENT;
+  if (!c.ai || c.ai.skill.charge) return M.sprintSpeed;
+  const now = Math.max(M.walkSpeed, Math.hypot(c.vx, c.vz));
+  return Math.min(M.aiSprintSpeed, now + M.aiSprintUp * DT);
+}
+
 function walk(
   c: Character,
   wishX: number,
@@ -273,7 +288,7 @@ function walk(
     const knife = !crouched && c.gear.hand === 'knife' && c.gear.knife ? M.knifeSpeed : 1;
     const crouchSpeed = isProne(c) ? M.proneSpeed : M.crouchSpeed;
     let speed =
-      (crouched ? crouchSpeed : sprint ? M.sprintSpeed : M.walkSpeed) *
+      (crouched ? crouchSpeed : sprint ? sprintSpeedOf(c) : M.walkSpeed) *
       knife *
       legSpeedScale(c.health) *
       wadeScale(c, world) *

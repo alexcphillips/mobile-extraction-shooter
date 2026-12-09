@@ -23,6 +23,8 @@
 //
 // World coordinates: x east, z south, y up (each spot's floor).
 
+import { roamer, sectorPois, sectorScavs, stop, yawTo } from './mapkit/ai.mjs';
+
 /** The places' scav sectors: spawns (the sector's spots) and the patrol through them. */
 const SECTORS = [
   {
@@ -361,57 +363,13 @@ export const PORT_SCAV_START_SHARE = 0.75;
 
 /** h: the generator's helpers (group, r2) and the map's roads (ROADS). */
 export function buildAi(h) {
-  const { group, r2, roads } = h;
-  const yawTo = ([x, , z], [tx, tz]) => r2((Math.atan2(-(tx - x), -(tz - z)) * 180) / Math.PI);
-  const stop = (pos, wait = 4, radius = 1.5) => ({ pos, wait, radius });
+  const { group, roads } = h;
 
   // A place's points of interest: its first two stops on separate floors or buildings (the
   // sector's spawns), for the PMCs' routes; loot, searched within 10 m.
-  const pois = SECTORS.flatMap((s) =>
-    s.spawns.map((pos, k) => ({
-      type: 'poi',
-      id: `poi-${s.id}-${k + 1}`,
-      pos,
-      kind: 'loot',
-      radius: 10,
-      area: s.area,
-    })),
-  );
+  const pois = sectorPois(SECTORS);
+  const places = sectorScavs('port', SECTORS, { groups: GROUP_PLACES, size: PORT_PLACE_GROUP });
 
-  const places = SECTORS.flatMap((s) => [
-    { type: 'patrol', id: `pt-${s.id}`, points: s.stops.map((p) => stop(p)), loop: true },
-    ...s.spawns.map((pos, k) => ({
-      type: 'enemySpawn',
-      id: `scav-${s.id}-${k + 1}`,
-      pos,
-      yaw: 0,
-      enemy: 'scav',
-      patrol: `pt-${s.id}`,
-      oneOf: `port-${s.id}`,
-      radius: 1.5,
-      ...(s.chance < 1 ? { chance: s.chance } : {}),
-      ...(GROUP_PLACES.has(s.id) ? { group: PORT_PLACE_GROUP } : {}),
-    })),
-  ]);
-
-  // Roamers: out and back along a line of stops, a short pause at each.
-  const roamer = (id, line) => {
-    const there = line.map((p) => stop(p.map(r2), 2, 3));
-    const back = there.slice(1, -1).reverse();
-    return [
-      { type: 'patrol', id: `pt-${id}`, points: [...there, ...back], loop: true },
-      {
-        type: 'enemySpawn',
-        id: `scav-${id}`,
-        pos: line[0].map(r2),
-        yaw: yawTo(line[0], [line[1][0], line[1][2]]),
-        enemy: 'scav',
-        patrol: `pt-${id}`,
-        radius: 2,
-        chance: BETWEEN_CHANCE,
-      },
-    ];
-  };
   const roadLine = (chain) => {
     const pts = chain.flatMap((part) => {
       const [rid, a, b] = typeof part === 'string' ? [part] : part;
@@ -432,8 +390,8 @@ export function buildAi(h) {
     return line;
   };
   const roamers = [
-    ...ROAMER_ROADS.flatMap((chain, k) => roamer(`road-${k + 1}`, roadLine(chain))),
-    ...OUTSKIRTS.flatMap((line, k) => roamer(`outskirts-${k + 1}`, line)),
+    ...ROAMER_ROADS.flatMap((chain, k) => roamer(`road-${k + 1}`, roadLine(chain), BETWEEN_CHANCE)),
+    ...OUTSKIRTS.flatMap((line, k) => roamer(`outskirts-${k + 1}`, line, BETWEEN_CHANCE)),
   ];
 
   // Edge scavs: in from the edge once, then round the five nearest points of interest.

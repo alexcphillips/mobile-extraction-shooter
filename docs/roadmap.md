@@ -126,8 +126,7 @@ The design is [hangar.md](hangar.md). The material items and loot tables are the
 ## Calder, the new starter map (planned 2026-12-09 with the user)
 A five-party beginner map, a tier below Port: an abandoned evacuation point in a business district. Purpose, places and rules: [features/maps/calder.md](features/maps/calder.md). Every session re-runs the generator, passes the overlap check and reads `node scripts/map-report.mjs calder --compare port` before handing over.
 
-- 7 finished sessions (CA-1 to CA-6b).
-- [ ] **CA-7. Loot, enemies and spawns checked in the sim**; the open-ground pass against Port.
+- 8 finished sessions (CA-1 to CA-7).
 - [ ] **CA-8. Starter quests** for the new map, with the user.
 
 ## Map tools (planned 2026-11-12 with the user)
@@ -211,7 +210,7 @@ Consumables that give **timed effects**: painkillers hide pain, injectors boost 
   - **Read:** design/damage-and-health.md (Limbs, Healing, Feeling hurt); design/combat.md (Sights move); design/movement.md (Stamina); hangar.md (Trauma bay); tech/items-and-inventory.md (meds).
   - **Questions, most important first** (Claude's suggested default in brackets):
     1. **What does a painkiller cost you?** With no downside it just switches PS-1 off. [It lasts a while (about 2–4 minutes), and as it wears off you get a short tremor; no other cost.]
-    2. **What does a painkiller hide?** Broken-arm sway and aim time, the low-health tremor and breathing, the pain edge? **Does it quiet the blacked stomach's groans that enemies hear?** That one changes fights. [All of PS-1 and the arms' sway, but not the arms' aim time; groans quieter (half the range), not gone.]
+    2. **What does a painkiller hide?** There are no splints (the user's call): surgery alone fixes a broken limb, and painkillers and injectors are what will get you through one, legs included. Broken-arm sway and aim time, the low-health tremor and breathing, the pain edge? **Does it quiet the blacked stomach's groans that enemies hear?** That one changes fights. [All of PS-1 and the arms' sway, but not the arms' aim time; groans quieter (half the range), not gone.]
     3. **Which injectors, and what each does.** Candidates: stamina (longer sprint, faster refill), steady aim (longer breath, less sway), regen (slow HP back on non-blacked zones), stop bleeding, carry more weight, faster healing. [4–5 to start, each with one benefit and one side effect (tremor, stamina drain, slower aim, a little HP loss; never hunger or thirst, which the game has none of).]
     4. **Stacking:** the same one twice (refresh, extend or nothing), different ones together, an overdose rule? [Same one refreshes the timer; different ones stack; no overdose.]
     5. **Using them:** use time, can you move or aim while injecting, do they go in the heal picker or their own slot or button? The controller has no buttons left (PC controller notes). [Injectors ~1.5 s, pills ~2 s, walking allowed; they join the heal picker (hold heal), never the tap heal.]

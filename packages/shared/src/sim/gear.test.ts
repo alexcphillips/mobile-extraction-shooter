@@ -191,14 +191,14 @@ describe('meds', () => {
     expect(chosen(patient('bandage', 'medkit'))).toEqual([]);
   });
 
-  it('picks bleeding first, then a splint before surgery, then HP; one of each kind', () => {
-    const c = patient('medkit', 'surgery', 'splint', 'bandage', 'bandage');
+  it('picks bleeding first, then surgery, then HP; one of each kind', () => {
+    const c = patient('medkit', 'surgery', 'bandage', 'bandage');
     const { state } = setup();
     c.health.bleeding[CHEST] = true;
     dealDamage(state, c, LEFT_LEG, 100, 0);
-    expect(chosen(c)).toEqual(['bandage', 'splint', 'surgery', 'medkit']);
+    expect(chosen(c)).toEqual(['bandage', 'surgery', 'medkit']);
     c.health.bleeding[CHEST] = false;
-    expect(chosen(c)).toEqual(['splint', 'surgery', 'medkit']);
+    expect(chosen(c)).toEqual(['surgery', 'medkit']);
   });
 
   it('ignores meds in the vault', () => {
@@ -230,20 +230,11 @@ describe('meds', () => {
     expect(c.gear.pockets.items).toHaveLength(0);
   });
 
-  it('splints: the effects go, the limb stays at 0 and still spills over', () => {
-    const c = patient('splint');
-    const { state } = setup();
+  it('a broken leg slows you, stays at 0 and spills over', () => {
+    const { state, c } = setup();
     dealDamage(state, c, LEFT_LEG, 100, 0);
     dealDamage(state, c, RIGHT_LEG, 100, 0);
     expect(legSpeedScale(c.health)).toBeCloseTo(HEALTH.brokenLegSpeed ** 2);
-    useMed(c, items, treatments(c, items)[0]!);
-    expect(c.health.splinted[LEFT_LEG]).toBe(true);
-    expect(legSpeedScale(c.health)).toBeCloseTo(HEALTH.brokenLegSpeed);
-    // Two uses: the second does the right leg, then it's gone.
-    expect(c.gear.pockets.items[0]!.item.left).toBe(1);
-    useMed(c, items, treatments(c, items)[0]!);
-    expect(legSpeedScale(c.health)).toBe(1);
-    expect(c.gear.pockets.items).toHaveLength(0);
     const chest = c.health.hp[CHEST]!;
     dealDamage(state, c, LEFT_LEG, 10, 0);
     expect(c.health.hp[LEFT_LEG]).toBe(0);
@@ -251,14 +242,12 @@ describe('meds', () => {
     expect(c.health.hp[CHEST]).toBeCloseTo(chest - (10 * HEALTH.spillover) / 5);
   });
 
-  it('surgery brings a broken limb (splinted or not) back to 1 HP', () => {
+  it('surgery brings a broken limb back to 1 HP', () => {
     const c = patient('surgery');
     const { state } = setup();
     dealDamage(state, c, LEFT_LEG, 100, 0);
-    c.health.splinted[LEFT_LEG] = true;
     useMed(c, items, treatments(c, items)[0]!);
     expect(c.health.hp[LEFT_LEG]).toBe(HEALTH.surgeryHp);
-    expect(c.health.splinted[LEFT_LEG]).toBe(false);
   });
 
   it('offers a heal that stops bleeding for a bleed, after bandages, even at full HP', () => {

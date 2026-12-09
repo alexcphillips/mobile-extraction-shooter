@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "hotel-command-key",
+  "name": "Command key",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "hotel-command-key",
+      "weight": 1
+    }
+  ]
+}

@@ -938,11 +938,12 @@ export function itemGained(items: ItemDb, before: Profile, after: Profile): stri
 
 /**
  * The durability of all the armor, its max durability (sim/repair.ts), and the points
- * left in all the repair kits.
+ * left in all the repair kits. Visors on helmets and plates in carriers count too, so
+ * taking one off (or putting it on) changes nothing.
  */
 function repairTotals(items: ItemDb, p: Profile) {
   const out = { durability: 0, max: 0, points: 0 };
-  forEachItem(p.gear, p.stash, (item) => {
+  const add = (item: Item) => {
     const def = items.get(item.item);
     // Armor, and armored rigs (2026-11-11).
     const armor = def && armorOf(def);
@@ -950,7 +951,10 @@ function repairTotals(items: ItemDb, p: Profile) {
       out.durability += item.durability ?? 0;
       out.max += item.max ?? armor.durability;
     } else if (def?.type === 'repair') out.points += item.left ?? 0;
-  });
+    if (item.fitted) add(item.fitted);
+    for (const plate of Object.values(item.plates ?? {})) if (plate) add(plate);
+  };
+  forEachItem(p.gear, p.stash, add);
   return out;
 }
 

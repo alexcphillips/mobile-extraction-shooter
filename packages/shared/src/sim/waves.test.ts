@@ -445,13 +445,13 @@ describe('scav quirks and sight', () => {
     expect(slow).toBeLessThan((sprinting + walking) * 0.1);
   });
 
-  it('an erratic scav stops and sprints now and then, never crouch-walks; a steady one never', () => {
+  it('an erratic scav stops now and then, never sprints or crouch-walks; a steady one never', () => {
     const { seen } = patrolMinute(1);
     expect(seen.stop).toBeGreaterThan(0);
     expect(seen.crouch).toBe(0);
-    expect(seen.sprint).toBeGreaterThan(0);
+    expect(seen.sprint).toBe(0);
     // Quirks, not a new way of walking: mostly it still just walks.
-    expect(seen.stop + seen.sprint).toBeLessThan(seen.ticks * 0.6);
+    expect(seen.stop).toBeLessThan(seen.ticks * 0.6);
     const steady = patrolMinute(undefined).seen;
     expect(steady.crouch + steady.sprint).toBe(0);
   });

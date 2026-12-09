@@ -10,7 +10,7 @@ const ROOT = resolve(import.meta.dirname, '../..');
 export const lib = await importTs([SHARED]);
 
 let prefabs;
-function loadPrefabs() {
+export function loadPrefabs() {
   if (!prefabs) {
     const files = {};
     for (const f of readdirSync(resolve(ROOT, 'content/prefabs')))

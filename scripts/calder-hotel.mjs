@@ -7,6 +7,7 @@
 // the command room, the stair hall, the signals suite, and the gallery over the court.
 //
 // Map meters. The ground floor stands on the block slab.
+import { COMMAND_KEY } from './calder-loot.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
@@ -117,7 +118,9 @@ export function hotel(street, holes) {
     op('x', 100, 168, 4, U, 2.4),
     op('z', 176, 98.9, 1.8, U, 2.4),
     op('z', 196, 97.1, 1.8, U, 2.4),
-    door('z', 173, 93.5, U),
+    op('z', 173, 93.5, 1.4, U, 2.2, {
+      door: { color: C.army, name: 'Command room', key: COMMAND_KEY },
+    }),
     op('x', 96, 174.6, 2, U, 2.4),
     op('x', 96, 182, 9, U, 2.8),
     op('x', 96, 194.2, 2, U, 2.4),

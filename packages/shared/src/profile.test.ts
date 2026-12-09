@@ -377,7 +377,7 @@ describe('checkProfile', () => {
     expect(checkProfile(items, p)).toMatch(/durability/);
 
     p = profile();
-    addItem(items, p.gear.pockets, { item: 'splint', count: 1, left: 9 });
+    addItem(items, p.gear.pockets, { item: 'bandage', count: 1, left: 9 });
     expect(checkProfile(items, p)).toMatch(/left/);
   });
 

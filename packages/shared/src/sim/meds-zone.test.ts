@@ -27,13 +27,13 @@ const ids = (c: Character, zone: Parameters<typeof treatmentsFor>[2]): string[] 
 
 describe('meds on a chosen zone (body picker, 2026-11-15)', () => {
   it('offers per zone only what helps that zone, best first', () => {
-    const { state, c } = patient('medkit', 'surgery', 'splint', 'bandage', 'med-crate');
+    const { state, c } = patient('medkit', 'surgery', 'bandage', 'med-crate');
     dealDamage(state, c, LEFT_LEG, 100, 0);
     c.health.hp[CHEST] = 40;
     c.health.bleeding[LEFT_ARM] = true;
     c.health.hp[LEFT_ARM] = HEALTH.maxHp[LEFT_ARM]!;
     c.health.hp[RIGHT_ARM] = HEALTH.maxHp[RIGHT_ARM]!; // the leg's spillover reached it
-    expect(ids(c, LEFT_LEG)).toEqual(['splint', 'surgery']);
+    expect(ids(c, LEFT_LEG)).toEqual(['surgery']);
     expect(ids(c, CHEST)).toEqual(['medkit', 'med-crate']);
     expect(ids(c, LEFT_ARM)).toEqual(['bandage', 'med-crate']);
     expect(ids(c, RIGHT_ARM)).toEqual([]);
@@ -53,13 +53,13 @@ describe('meds on a chosen zone (body picker, 2026-11-15)', () => {
     expect(c.gear.pockets.items[0]?.item.left ?? c.gear.rig!.grid.items[0]!.item.left).toBe(80);
   });
 
-  it('a splint goes on the chosen limb, not the first broken one', () => {
-    const { state, c } = patient('splint');
+  it('surgery goes on the chosen limb, not the first broken one', () => {
+    const { state, c } = patient('surgery');
     dealDamage(state, c, LEFT_LEG, 100, 0);
     dealDamage(state, c, RIGHT_ARM, 100, 0);
     expect(useMed(c, items, { ...treatmentsFor(c, items, RIGHT_ARM)[0]! })).toBe(true);
-    expect(c.health.splinted[RIGHT_ARM]).toBe(true);
-    expect(c.health.splinted[LEFT_LEG]).toBe(false);
+    expect(c.health.hp[RIGHT_ARM]).toBe(HEALTH.surgeryHp);
+    expect(c.health.hp[LEFT_LEG]).toBe(0);
   });
 
   it('a heal with bleedCost on a zone stops only that bleed, then heals it', () => {

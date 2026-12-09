@@ -3397,6 +3397,18 @@
     "color": "#3b3e42"
   },
   "hearingScale": 0.6,
+  "scavStartShare": 0.7,
+  "scavPerSlot": 2,
+  "pmcs": {
+    "count": [4, 6],
+    "squads": 4,
+    "late": {
+      "squads": 3,
+      "from": 300,
+      "every": 180,
+      "floor": 2
+    }
+  },
   "zones": [
     {
       "id": "gas-station",
@@ -3494,6 +3506,584 @@
           "id": "southeast",
           "pos": [300, 0, 329],
           "yaw": 0
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "AI",
+      "gen": "ai",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "type": "group",
+          "name": "Scavs at the places",
+          "gen": "ai/scavs-at-the-places",
+          "pos": [0, 0, 0],
+          "nodes": [
+            {
+              "type": "patrol",
+              "id": "pt-hotel",
+              "points": [
+                { "pos": [187, 0.15, 98], "wait": 4, "radius": 1.5 },
+                { "pos": [168, 0.15, 98], "wait": 4, "radius": 1.5 },
+                { "pos": [168, 0.15, 112], "wait": 4, "radius": 1.5 },
+                { "pos": [202, 0.15, 109], "wait": 4, "radius": 1.5 },
+                { "pos": [186, 3.75, 94.5], "wait": 4, "radius": 1.5 },
+                { "pos": [178, 3.75, 98], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-hotel-1",
+              "pos": [187, 0.15, 98],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-hotel",
+              "oneOf": "calder-hotel",
+              "radius": 1.5,
+              "group": 2
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-hotel-2",
+              "pos": [182, 3.75, 94.5],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-hotel",
+              "oneOf": "calder-hotel",
+              "radius": 1.5,
+              "group": 2
+            },
+            {
+              "type": "patrol",
+              "id": "pt-office",
+              "points": [
+                { "pos": [157, 0.15, 205], "wait": 4, "radius": 1.5 },
+                { "pos": [161, 0.15, 224.5], "wait": 4, "radius": 1.5 },
+                { "pos": [153, 0.15, 218], "wait": 4, "radius": 1.5 },
+                { "pos": [156, 7.35, 203], "wait": 4, "radius": 1.5 },
+                { "pos": [169, 7.35, 215], "wait": 4, "radius": 1.5 },
+                { "pos": [158, 7.35, 224], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-office-1",
+              "pos": [157, 0.15, 205],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-office",
+              "oneOf": "calder-office",
+              "radius": 1.5
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-office-2",
+              "pos": [156, 7.35, 203],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-office",
+              "oneOf": "calder-office",
+              "radius": 1.5
+            },
+            {
+              "type": "patrol",
+              "id": "pt-bank",
+              "points": [
+                { "pos": [109, 0.15, 158], "wait": 4, "radius": 1.5 },
+                { "pos": [122, 0.15, 158], "wait": 4, "radius": 1.5 },
+                { "pos": [110, 0.15, 166], "wait": 4, "radius": 1.5 },
+                { "pos": [112, -3.85, 149.5], "wait": 4, "radius": 1.5 },
+                { "pos": [123, -3.85, 150], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-bank-1",
+              "pos": [109, 0.15, 158],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-bank",
+              "oneOf": "calder-bank",
+              "radius": 1.5,
+              "chance": 0.7
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-bank-2",
+              "pos": [112, -3.85, 149],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-bank",
+              "oneOf": "calder-bank",
+              "radius": 1.5,
+              "chance": 0.7
+            },
+            {
+              "type": "patrol",
+              "id": "pt-market",
+              "points": [
+                { "pos": [250, 0.15, 102], "wait": 4, "radius": 1.5 },
+                { "pos": [254, 0.15, 118], "wait": 4, "radius": 1.5 },
+                { "pos": [243, 0.15, 124], "wait": 4, "radius": 1.5 },
+                { "pos": [237, 0.15, 109], "wait": 4, "radius": 1.5 },
+                { "pos": [238, 0.15, 92], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-market-1",
+              "pos": [250, 0.15, 102],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-market",
+              "oneOf": "calder-market",
+              "radius": 1.5,
+              "chance": 0.7
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-market-2",
+              "pos": [238, 0.15, 110],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-market",
+              "oneOf": "calder-market",
+              "radius": 1.5,
+              "chance": 0.7
+            },
+            {
+              "type": "patrol",
+              "id": "pt-checkpoint",
+              "points": [
+                { "pos": [133, 0.15, 116], "wait": 4, "radius": 1.5 },
+                { "pos": [139, 0.15, 117], "wait": 4, "radius": 1.5 },
+                { "pos": [146, 0.15, 128], "wait": 4, "radius": 1.5 },
+                { "pos": [139, 0.15, 126], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-checkpoint-1",
+              "pos": [133, 0.15, 116],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-checkpoint",
+              "oneOf": "calder-checkpoint",
+              "radius": 1.5,
+              "group": 2
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-checkpoint-2",
+              "pos": [139, 0.15, 117],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-checkpoint",
+              "oneOf": "calder-checkpoint",
+              "radius": 1.5,
+              "group": 2
+            },
+            {
+              "type": "patrol",
+              "id": "pt-subway",
+              "points": [
+                { "pos": [185, -9.7, 152], "wait": 4, "radius": 1.5 },
+                { "pos": [230, -9.7, 152], "wait": 4, "radius": 1.5 },
+                { "pos": [230, -9.7, 178], "wait": 4, "radius": 1.5 },
+                { "pos": [185, -9.7, 178], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-subway-1",
+              "pos": [185, -9.7, 152],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-subway",
+              "oneOf": "calder-subway",
+              "radius": 1.5,
+              "chance": 0.4
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-subway-2",
+              "pos": [185, -9.7, 178],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-subway",
+              "oneOf": "calder-subway",
+              "radius": 1.5,
+              "chance": 0.4
+            },
+            {
+              "type": "patrol",
+              "id": "pt-garage",
+              "points": [
+                { "pos": [114, 0.15, 228], "wait": 4, "radius": 1.5 },
+                { "pos": [122, 0.15, 216], "wait": 4, "radius": 1.5 },
+                { "pos": [122, 3.75, 244], "wait": 4, "radius": 1.5 },
+                { "pos": [114, 3.75, 222], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-garage-1",
+              "pos": [114, 0.15, 228],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-garage",
+              "oneOf": "calder-garage",
+              "radius": 1.5,
+              "chance": 0.3
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-garage-2",
+              "pos": [122, 3.75, 244],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-garage",
+              "oneOf": "calder-garage",
+              "radius": 1.5,
+              "chance": 0.3
+            },
+            {
+              "type": "patrol",
+              "id": "pt-pharmacy",
+              "points": [
+                { "pos": [63.5, 0.15, 111], "wait": 4, "radius": 1.5 },
+                { "pos": [54, 0.15, 106], "wait": 4, "radius": 1.5 },
+                { "pos": [62, 0.15, 127], "wait": 4, "radius": 1.5 },
+                { "pos": [53, 0.15, 126.5], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-pharmacy-1",
+              "pos": [63.5, 0.15, 111],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-pharmacy",
+              "oneOf": "calder-pharmacy",
+              "radius": 1.5,
+              "chance": 0.3
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-pharmacy-2",
+              "pos": [62, 0.15, 127],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-pharmacy",
+              "oneOf": "calder-pharmacy",
+              "radius": 1.5,
+              "chance": 0.3
+            },
+            {
+              "type": "patrol",
+              "id": "pt-gas",
+              "points": [
+                { "pos": [307, 0.15, 57], "wait": 4, "radius": 1.5 },
+                { "pos": [307, 0.15, 40], "wait": 4, "radius": 1.5 },
+                { "pos": [318, 0.15, 60.5], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-gas-1",
+              "pos": [307, 0.15, 57],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-gas",
+              "oneOf": "calder-gas",
+              "radius": 1.5,
+              "chance": 0.3
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-gas-2",
+              "pos": [307, 0.15, 40],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-gas",
+              "oneOf": "calder-gas",
+              "radius": 1.5,
+              "chance": 0.3
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "name": "Roaming scavs",
+          "gen": "ai/roaming-scavs",
+          "pos": [0, 0, 0],
+          "nodes": [
+            {
+              "type": "patrol",
+              "id": "pt-avenue-1",
+              "points": [
+                { "pos": [90, 0, 105], "wait": 2, "radius": 3 },
+                { "pos": [90, 0, 150], "wait": 2, "radius": 3 },
+                { "pos": [90, 0, 190], "wait": 2, "radius": 3 },
+                { "pos": [90, 0, 245], "wait": 2, "radius": 3 },
+                { "pos": [90, 0, 190], "wait": 2, "radius": 3 },
+                { "pos": [90, 0, 150], "wait": 2, "radius": 3 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-avenue-1",
+              "pos": [90, 0, 105],
+              "yaw": -180,
+              "enemy": "scav",
+              "patrol": "pt-avenue-1",
+              "radius": 2,
+              "chance": 0.25
+            },
+            {
+              "type": "patrol",
+              "id": "pt-avenue-2",
+              "points": [
+                { "pos": [270, 0, 60], "wait": 2, "radius": 3 },
+                { "pos": [270, 0, 100], "wait": 2, "radius": 3 },
+                { "pos": [270, 0, 145], "wait": 2, "radius": 3 },
+                { "pos": [270, 0, 185], "wait": 2, "radius": 3 },
+                { "pos": [270, 0, 145], "wait": 2, "radius": 3 },
+                { "pos": [270, 0, 100], "wait": 2, "radius": 3 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-avenue-2",
+              "pos": [270, 0, 60],
+              "yaw": -180,
+              "enemy": "scav",
+              "patrol": "pt-avenue-2",
+              "radius": 2,
+              "chance": 0.25
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "name": "Points of interest",
+          "gen": "ai/points-of-interest",
+          "pos": [0, 0, 0],
+          "nodes": [
+            {
+              "type": "poi",
+              "id": "poi-hotel-1",
+              "pos": [187, 0.15, 98],
+              "kind": "loot",
+              "radius": 10,
+              "area": "center"
+            },
+            {
+              "type": "poi",
+              "id": "poi-hotel-2",
+              "pos": [182, 3.75, 94.5],
+              "kind": "loot",
+              "radius": 10,
+              "area": "center"
+            },
+            {
+              "type": "poi",
+              "id": "poi-office-1",
+              "pos": [157, 0.15, 205],
+              "kind": "loot",
+              "radius": 10,
+              "area": "south"
+            },
+            {
+              "type": "poi",
+              "id": "poi-office-2",
+              "pos": [156, 7.35, 203],
+              "kind": "loot",
+              "radius": 10,
+              "area": "south"
+            },
+            {
+              "type": "poi",
+              "id": "poi-bank-1",
+              "pos": [109, 0.15, 158],
+              "kind": "loot",
+              "radius": 10,
+              "area": "west"
+            },
+            {
+              "type": "poi",
+              "id": "poi-bank-2",
+              "pos": [112, -3.85, 149],
+              "kind": "loot",
+              "radius": 10,
+              "area": "west"
+            },
+            {
+              "type": "poi",
+              "id": "poi-market-1",
+              "pos": [250, 0.15, 102],
+              "kind": "loot",
+              "radius": 10,
+              "area": "east"
+            },
+            {
+              "type": "poi",
+              "id": "poi-market-2",
+              "pos": [238, 0.15, 110],
+              "kind": "loot",
+              "radius": 10,
+              "area": "east"
+            },
+            {
+              "type": "poi",
+              "id": "poi-checkpoint-1",
+              "pos": [133, 0.15, 116],
+              "kind": "loot",
+              "radius": 10,
+              "area": "center"
+            },
+            {
+              "type": "poi",
+              "id": "poi-checkpoint-2",
+              "pos": [139, 0.15, 117],
+              "kind": "loot",
+              "radius": 10,
+              "area": "center"
+            },
+            {
+              "type": "poi",
+              "id": "poi-subway-1",
+              "pos": [185, -9.7, 152],
+              "kind": "loot",
+              "radius": 10,
+              "area": "center"
+            },
+            {
+              "type": "poi",
+              "id": "poi-subway-2",
+              "pos": [185, -9.7, 178],
+              "kind": "loot",
+              "radius": 10,
+              "area": "center"
+            },
+            {
+              "type": "poi",
+              "id": "poi-garage-1",
+              "pos": [114, 0.15, 228],
+              "kind": "loot",
+              "radius": 10,
+              "area": "south"
+            },
+            {
+              "type": "poi",
+              "id": "poi-garage-2",
+              "pos": [122, 3.75, 244],
+              "kind": "loot",
+              "radius": 10,
+              "area": "south"
+            },
+            {
+              "type": "poi",
+              "id": "poi-pharmacy-1",
+              "pos": [63.5, 0.15, 111],
+              "kind": "loot",
+              "radius": 10,
+              "area": "west"
+            },
+            {
+              "type": "poi",
+              "id": "poi-pharmacy-2",
+              "pos": [62, 0.15, 127],
+              "kind": "loot",
+              "radius": 10,
+              "area": "west"
+            },
+            {
+              "type": "poi",
+              "id": "poi-gas-1",
+              "pos": [307, 0.15, 57],
+              "kind": "loot",
+              "radius": 10,
+              "area": "east"
+            },
+            {
+              "type": "poi",
+              "id": "poi-gas-2",
+              "pos": [307, 0.15, 40],
+              "kind": "loot",
+              "radius": 10,
+              "area": "east"
+            },
+            {
+              "type": "poi",
+              "id": "poi-grocery-1",
+              "pos": [179, 0.15, 55],
+              "kind": "loot",
+              "radius": 10,
+              "area": "north"
+            },
+            {
+              "type": "poi",
+              "id": "poi-laundromat-1",
+              "pos": [139, 0.15, 64],
+              "kind": "loot",
+              "radius": 10,
+              "area": "north"
+            },
+            {
+              "type": "poi",
+              "id": "poi-liquor-1",
+              "pos": [213, 0.15, 57],
+              "kind": "loot",
+              "radius": 10,
+              "area": "north"
+            },
+            {
+              "type": "poi",
+              "id": "poi-phone-1",
+              "pos": [284, 0.15, 187],
+              "kind": "loot",
+              "radius": 10,
+              "area": "east"
+            },
+            {
+              "type": "poi",
+              "id": "poi-pawn-1",
+              "pos": [50, 0.15, 190],
+              "kind": "loot",
+              "radius": 10,
+              "area": "west"
+            },
+            {
+              "type": "poi",
+              "id": "poi-restaurant-1",
+              "pos": [222, 0.15, 293],
+              "kind": "loot",
+              "radius": 10,
+              "area": "south"
+            },
+            {
+              "type": "poi",
+              "id": "poi-buses-1",
+              "pos": [176, 0.15, 298],
+              "kind": "loot",
+              "radius": 10,
+              "area": "south"
+            }
+          ]
         }
       ]
     },
@@ -5366,6 +5956,30 @@
               "pos": [251, -9.7, 151],
               "id": "subway-police-booth",
               "yaw": 90
+            },
+            {
+              "type": "lootSpawn",
+              "id": "subway-car-2-loot",
+              "pos": [178.2, -9.68, 165],
+              "mix": {
+                "tables": {
+                  "personal-kit": 1,
+                  "electronics": 0.5
+                }
+              },
+              "chance": 0.6
+            },
+            {
+              "type": "lootSpawn",
+              "id": "subway-car-4-loot",
+              "pos": [214.6, -9.68, 165],
+              "mix": {
+                "tables": {
+                  "personal-kit": 1,
+                  "electronics": 0.5
+                }
+              },
+              "chance": 0.6
             }
           ]
         },
@@ -17719,7 +18333,10 @@
                   "pos": [173, 3.75, 93.5],
                   "yaw": 90,
                   "size": [1.36, 2.18],
-                  "color": "#5a4030"
+                  "key": "hotel-command-key",
+                  "thickness": 0.12,
+                  "name": "Command room",
+                  "color": "#565f48"
                 },
                 {
                   "id": "hotel-luggage-1",
@@ -20126,7 +20743,16 @@
                   "type": "prefab",
                   "prefab": "fridge-v2",
                   "pos": [161, 0.15, 85.2],
-                  "id": "hotel-f41-fridge-v2"
+                  "id": "hotel-f41-fridge-v2",
+                  "loot": {
+                    "container": "fridge",
+                    "mix": {
+                      "tables": {
+                        "groceries": 1
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -20326,7 +20952,17 @@
                   "type": "prefab",
                   "prefab": "server-rack",
                   "pos": [162, 3.75, 84.6],
-                  "id": "hotel-f71-server-rack"
+                  "id": "hotel-f71-server-rack",
+                  "loot": {
+                    "container": "server",
+                    "mix": {
+                      "tables": {
+                        "military-tech": 0.6,
+                        "electronics": 1
+                      },
+                      "empty": 0.1
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -20352,7 +20988,19 @@
                   "prefab": "metal-desk",
                   "pos": [171.8, 3.75, 86],
                   "id": "hotel-f75-metal-desk",
-                  "yaw": -90
+                  "yaw": -90,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "intel": 1,
+                        "military-tech": 0.5,
+                        "attachments": 0.4
+                      },
+                      "empty": 0.1,
+                      "each": true
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -20480,7 +21128,17 @@
                   "prefab": "server-rack",
                   "pos": [193, 3.75, 91],
                   "id": "hotel-f95-server-rack",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "server",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "military-tech": 0.15
+                      },
+                      "empty": 0.2
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -20527,6 +21185,161 @@
                   "prefab": "wood-pallet-boxes",
                   "pos": [162.2, 3.75, 98.2],
                   "id": "hotel-f102-wood-pallet-boxes"
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f2-luggage-cart-loot",
+                  "pos": [182.2, 0.82, 86],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "household": 0.6,
+                      "documents": 0.2
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f46-luggage-cart-loot",
+                  "pos": [206.8, 0.82, 88],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "household": 0.6,
+                      "documents": 0.2
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f54-luggage-cart-loot",
+                  "pos": [208.6, 0.82, 104.4],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "household": 0.6,
+                      "documents": 0.2
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f51-metal-shelving-loot",
+                  "pos": [208, 1.12, 100.6],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "household": 0.6,
+                      "documents": 0.2
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f53-metal-shelving-loot",
+                  "pos": [211.4, 1.12, 103.4],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "household": 0.6,
+                      "documents": 0.2
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f17-folding-table-set-loot",
+                  "pos": [163, 0.91, 108.4],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "documents": 0.4,
+                      "medical": 0.4
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f18-folding-table-set-loot",
+                  "pos": [171, 0.91, 109.4],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "documents": 0.4,
+                      "medical": 0.4
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f23-folding-table-set-loot",
+                  "pos": [170.6, 0.91, 115.2],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "documents": 0.4,
+                      "medical": 0.4
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f58-bar-counter-loot",
+                  "pos": [209.6, 1.27, 119.79],
+                  "lootTable": "bar",
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f65-metal-shelving-loot",
+                  "pos": [211.55, 1.12, 116],
+                  "lootTable": "bar",
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f94-loot",
+                  "pos": [200.6, 4.51, 91.2],
+                  "mix": {
+                    "tables": {
+                      "electronics": 1,
+                      "ammo": 0.4
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f70-loot",
+                  "pos": [166.4, 4.72, 89.4],
+                  "lootTable": "intel"
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f73-loot",
+                  "pos": [162, 4.51, 93.6],
+                  "mix": {
+                    "tables": {
+                      "intel": 1,
+                      "electronics": 1
+                    }
+                  }
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-command-key-spot-1",
+                  "pos": [178.4, 1.32, 92.6],
+                  "lootTable": "hotel-command-key",
+                  "chance": 0.5,
+                  "oneOf": "hotel-command-key"
                 }
               ]
             },
@@ -27230,7 +28043,10 @@
                   "pos": [173, 7.35, 202],
                   "yaw": 90,
                   "size": [1.36, 2.18],
-                  "color": "#59666e"
+                  "key": "voltex-server-key",
+                  "thickness": 0.12,
+                  "name": "Voltex server room",
+                  "color": "#3f7fc4"
                 },
                 {
                   "type": "box",
@@ -29142,7 +29958,16 @@
                   "prefab": "fridge-v2",
                   "pos": [140.95, 0.15, 204.6],
                   "id": "office-f11-fridge-v2",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "fridge",
+                    "mix": {
+                      "tables": {
+                        "groceries": 1
+                      },
+                      "empty": 0.4
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29202,7 +30027,17 @@
                   "type": "prefab",
                   "prefab": "metal-desk",
                   "pos": [141.6, 0.15, 208.6],
-                  "id": "office-f20-metal-desk"
+                  "id": "office-f20-metal-desk",
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "ammo": 0.4
+                      },
+                      "empty": 0.3
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29254,7 +30089,18 @@
                   "type": "prefab",
                   "prefab": "metal-desk",
                   "pos": [174.2, 0.15, 202],
-                  "id": "office-f28-metal-desk"
+                  "id": "office-f28-metal-desk",
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "household": 0.8,
+                        "documents": 0.2
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29275,7 +30121,18 @@
                   "prefab": "metal-desk",
                   "pos": [177.2, 0.15, 206],
                   "id": "office-f31-metal-desk",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "household": 0.8,
+                        "documents": 0.2
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29445,7 +30302,16 @@
                   "type": "prefab",
                   "prefab": "server-row-short",
                   "pos": [170.4, 7.35, 204.2],
-                  "id": "office-f57-server-row-short"
+                  "id": "office-f57-server-row-short",
+                  "loot": {
+                    "container": "server",
+                    "mix": {
+                      "tables": {
+                        "computer-parts-basic": 1
+                      },
+                      "empty": 0.3
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29464,13 +30330,32 @@
                   "type": "prefab",
                   "prefab": "server-row",
                   "pos": [177, 7.35, 199.6],
-                  "id": "office-f60-server-row"
+                  "id": "office-f60-server-row",
+                  "loot": {
+                    "container": "server",
+                    "mix": {
+                      "tables": {
+                        "computer-parts-highend": 1,
+                        "legendary-electronics": 0.12
+                      },
+                      "each": true
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "server-row",
                   "pos": [177, 7.35, 204.4],
-                  "id": "office-f61-server-row"
+                  "id": "office-f61-server-row",
+                  "loot": {
+                    "container": "server",
+                    "mix": {
+                      "tables": {
+                        "computer-parts-highend": 1,
+                        "computer-parts-basic": 1
+                      }
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29501,7 +30386,18 @@
                   "type": "prefab",
                   "prefab": "metal-desk",
                   "pos": [143.4, 7.35, 198],
-                  "id": "office-f66-metal-desk"
+                  "id": "office-f66-metal-desk",
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "household": 0.8,
+                        "documents": 0.2
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29545,7 +30441,18 @@
                   "type": "prefab",
                   "prefab": "metal-desk",
                   "pos": [145.2, 7.35, 209.4],
-                  "id": "office-f73-metal-desk"
+                  "id": "office-f73-metal-desk",
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "household": 0.8,
+                        "documents": 0.2
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29587,7 +30494,19 @@
                   "prefab": "metal-desk",
                   "pos": [146, 7.35, 225],
                   "id": "office-f79-metal-desk",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "documents": 0.3,
+                        "luxuries": 0.15
+                      },
+                      "empty": 0.2,
+                      "each": true
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29661,7 +30580,18 @@
                   "prefab": "metal-desk",
                   "pos": [155.7, 7.35, 225.4],
                   "id": "office-f90-metal-desk",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "household": 0.8,
+                        "documents": 0.2
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29689,7 +30619,18 @@
                   "prefab": "metal-desk",
                   "pos": [162.3, 7.35, 225.4],
                   "id": "office-f94-metal-desk",
-                  "yaw": -90
+                  "yaw": -90,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "household": 0.8,
+                        "documents": 0.2
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29710,7 +30651,18 @@
                   "prefab": "metal-desk",
                   "pos": [167.1, 7.35, 225.4],
                   "id": "office-f97-metal-desk",
-                  "yaw": -90
+                  "yaw": -90,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "household": 0.8,
+                        "documents": 0.2
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29735,6 +30687,91 @@
                   "prefab": "water-cooler",
                   "pos": [167.5, 7.35, 213],
                   "id": "office-f101-water-cooler"
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "office-f21-metal-shelving-loot",
+                  "pos": [144.5, 1.12, 217],
+                  "mix": {
+                    "tables": {
+                      "household": 1,
+                      "electronics": 0.8
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "office-f26-metal-shelving-loot",
+                  "pos": [148.4, 1.12, 227.5],
+                  "mix": {
+                    "tables": {
+                      "household": 1,
+                      "electronics": 0.8
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "office-f10-loot",
+                  "pos": [142.6, 1.27, 201],
+                  "mix": {
+                    "tables": {
+                      "groceries": 1,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "office-f56-loot",
+                  "pos": [170, 8.32, 200.6],
+                  "mix": {
+                    "tables": {
+                      "electronics": 1,
+                      "computer-parts-basic": 0.6
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "office-f83-loot",
+                  "pos": [175.6, 8.32, 212.4],
+                  "mix": {
+                    "tables": {
+                      "electronics": 1,
+                      "documents": 0.5,
+                      "intel": 0.15
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "voltex-server-key-spot-1",
+                  "pos": [147, 0.91, 213.2],
+                  "lootTable": "voltex-server-key",
+                  "chance": 0.5,
+                  "oneOf": "voltex-server-key"
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "voltex-server-key-spot-2",
+                  "pos": [161, 1.32, 203.6],
+                  "lootTable": "voltex-server-key",
+                  "chance": 0.5,
+                  "oneOf": "voltex-server-key"
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "voltex-server-key-spot-3",
+                  "pos": [161, 8.32, 199.8],
+                  "lootTable": "voltex-server-key",
+                  "chance": 0.5,
+                  "oneOf": "voltex-server-key"
                 }
               ]
             },
@@ -32671,7 +33708,18 @@
                   "prefab": "metal-desk",
                   "pos": [104.4, 0.15, 144.4],
                   "id": "bank-f15-metal-desk",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "household": 0.8,
+                        "documents": 0.2
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -32705,7 +33753,18 @@
                   "prefab": "metal-desk",
                   "pos": [110.4, 0.15, 171.8],
                   "id": "bank-f20-metal-desk",
-                  "yaw": 180
+                  "yaw": 180,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "household": 0.8,
+                        "documents": 0.2
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -32813,6 +33872,79 @@
                   "pos": [126.6, 0.15, 173.2],
                   "id": "bank-f36-fridge-v2",
                   "yaw": 180
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-f1-teller-counter-loot",
+                  "pos": [116, 2.37, 152.6],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "electronics": 0.6,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-f3-teller-counter-loot",
+                  "pos": [116, 2.37, 158.6],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "electronics": 0.6,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-f4-teller-counter-loot",
+                  "pos": [116, 2.37, 161.6],
+                  "mix": {
+                    "tables": {
+                      "personal-kit": 1,
+                      "electronics": 0.6,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-f31-cash-counting-table-loot",
+                  "pos": [125.4, 0.93, 156.6],
+                  "mix": {
+                    "tables": {
+                      "electronics": 1,
+                      "craftwork": 0.6,
+                      "till": 0.8
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-f32-cash-shelf-loot",
+                  "pos": [124.5, 1.22, 159.2],
+                  "mix": {
+                    "tables": {
+                      "electronics": 1,
+                      "craftwork": 0.6,
+                      "till": 0.8
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-deposit-key-spot-1",
+                  "pos": [115.6, 1.32, 171.4],
+                  "lootTable": "bank-deposit-key",
+                  "chance": 0.5,
+                  "oneOf": "bank-deposit-key"
                 }
               ]
             },
@@ -32838,7 +33970,7 @@
                   "color": "#8b9094",
                   "openings": [
                     { "along": -3, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 4, "width": 1.6, "bottom": 0, "top": 2.4 }
+                    { "along": 4, "width": 1.4, "bottom": 0, "top": 2.2 }
                   ]
                 },
                 {
@@ -32900,6 +34032,16 @@
                   "size": [15.8, 3.85, 0.2],
                   "color": "#8b9094",
                   "openings": []
+                },
+                {
+                  "id": "bank-vault-wall-10",
+                  "type": "door",
+                  "pos": [117, -3.85, 152],
+                  "size": [1.36, 2.18],
+                  "key": "bank-deposit-key",
+                  "thickness": 0.12,
+                  "name": "Safe deposit room",
+                  "color": "#6b5638"
                 },
                 {
                   "type": "box",
@@ -33122,35 +34264,90 @@
                   "prefab": "deposit-boxes",
                   "pos": [119.6, -3.85, 155.2],
                   "id": "bank-f46-deposit-boxes",
-                  "yaw": -90
+                  "yaw": -90,
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "keepsakes": 1,
+                        "craftwork-fine": 0.06
+                      },
+                      "empty": 0.25,
+                      "each": true
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "deposit-boxes",
                   "pos": [119.6, -3.85, 158.3],
                   "id": "bank-f47-deposit-boxes",
-                  "yaw": -90
+                  "yaw": -90,
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "keepsakes": 1,
+                        "craftwork-fine": 0.06
+                      },
+                      "empty": 0.25,
+                      "each": true
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "deposit-boxes",
                   "pos": [114.4, -3.85, 156.4],
                   "id": "bank-f48-deposit-boxes",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "keepsakes": 1,
+                        "craftwork-fine": 0.06
+                      },
+                      "empty": 0.25,
+                      "each": true
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "deposit-boxes",
                   "pos": [114.4, -3.85, 159.5],
                   "id": "bank-f49-deposit-boxes",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "keepsakes": 1,
+                        "craftwork-fine": 0.06
+                      },
+                      "empty": 0.25,
+                      "each": true
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "deposit-boxes",
                   "pos": [117, -3.85, 161.6],
                   "id": "bank-f50-deposit-boxes",
-                  "yaw": 180
+                  "yaw": 180,
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "keepsakes": 1,
+                        "craftwork-fine": 0.06
+                      },
+                      "empty": 0.25,
+                      "each": true
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -33242,7 +34439,70 @@
                   "type": "prefab",
                   "prefab": "deposit-boxes",
                   "pos": [125.3, -3.85, 154],
-                  "id": "bank-f64-deposit-boxes"
+                  "id": "bank-f64-deposit-boxes",
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "craftwork": 0.5,
+                        "documents": 0.4
+                      },
+                      "empty": 0.3,
+                      "each": true
+                    }
+                  }
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-f58-cash-shelf-loot",
+                  "pos": [120.5, -2.78, 157],
+                  "mix": {
+                    "tables": {
+                      "craftwork": 1,
+                      "till": 0.6
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-f60-cash-shelf-loot",
+                  "pos": [126.4, -2.78, 149],
+                  "mix": {
+                    "tables": {
+                      "craftwork": 1,
+                      "till": 0.6
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-f63-cash-counting-table-loot",
+                  "pos": [126, -3.07, 162.6],
+                  "mix": {
+                    "tables": {
+                      "craftwork": 1,
+                      "till": 0.6
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-deposit-key-spot-2",
+                  "pos": [109.4, -2.68, 148],
+                  "lootTable": "bank-deposit-key",
+                  "chance": 0.5,
+                  "oneOf": "bank-deposit-key"
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "bank-deposit-key-spot-3",
+                  "pos": [112.8, -3.07, 160.6],
+                  "lootTable": "bank-deposit-key",
+                  "chance": 0.5,
+                  "oneOf": "bank-deposit-key"
                 }
               ]
             },
@@ -34657,7 +35917,16 @@
                   "prefab": "chest-freezer",
                   "pos": [235.2, 0.15, 114.9],
                   "id": "market-f27-chest-freezer",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "fridge",
+                    "mix": {
+                      "tables": {
+                        "fridge-food": 1
+                      },
+                      "empty": 0.3
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -35016,6 +36285,146 @@
                   "pos": [233.5, 0.15, 119],
                   "id": "market-f80-metal-shelving",
                   "yaw": 90
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f29-crate-pallet-loot",
+                  "pos": [234.8, 2.02, 106],
+                  "lootTable": "groceries",
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f32-crate-pallet-loot",
+                  "pos": [256.2, 2.02, 109.2],
+                  "lootTable": "groceries",
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f38-crate-pallet-loot",
+                  "pos": [249.8, 2.02, 126.6],
+                  "lootTable": "groceries",
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f51-crate-pallet-loot",
+                  "pos": [250.4, 2.02, 104.6],
+                  "lootTable": "groceries",
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f34-produce-stand-loot",
+                  "pos": [238.6, 1.42, 127.2],
+                  "lootTable": "groceries",
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f36-produce-stand-loot",
+                  "pos": [252.2, 1.42, 127],
+                  "lootTable": "groceries",
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f19-checkout-lane-loot",
+                  "pos": [252.6, 1.02, 107.6],
+                  "mix": {
+                    "tables": {
+                      "groceries": 1,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f22-checkout-lane-loot",
+                  "pos": [252.6, 1.02, 122.6],
+                  "mix": {
+                    "tables": {
+                      "groceries": 1,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f40-folding-table-set-loot",
+                  "pos": [244.8, 0.91, 97.6],
+                  "mix": {
+                    "tables": {
+                      "medical": 1,
+                      "groceries": 1,
+                      "personal-kit": 0.5
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f41-folding-table-set-loot",
+                  "pos": [248, 0.91, 97.6],
+                  "mix": {
+                    "tables": {
+                      "medical": 1,
+                      "groceries": 1,
+                      "personal-kit": 0.5
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f59-metal-shelving-loot",
+                  "pos": [234.4, 1.12, 93.6],
+                  "mix": {
+                    "tables": {
+                      "household": 1,
+                      "groceries": 0.6
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f67-metal-shelving-loot",
+                  "pos": [247, 1.12, 93.5],
+                  "mix": {
+                    "tables": {
+                      "household": 1,
+                      "groceries": 0.6
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f74-metal-shelving-loot",
+                  "pos": [233.5, 1.12, 113],
+                  "mix": {
+                    "tables": {
+                      "household": 1,
+                      "groceries": 0.6
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f80-metal-shelving-loot",
+                  "pos": [233.5, 1.12, 119],
+                  "mix": {
+                    "tables": {
+                      "household": 1,
+                      "groceries": 0.6
+                    }
+                  },
+                  "chance": 0.6
                 }
               ]
             },
@@ -40891,6 +42300,9 @@
                   "yaw": 90,
                   "colors": {
                     "paint": "#6b2f2c"
+                  },
+                  "loot": {
+                    "container": "glove-box"
                   }
                 },
                 {
@@ -40921,6 +42333,9 @@
                   "yaw": 90,
                   "colors": {
                     "paint": "#4c5a4a"
+                  },
+                  "loot": {
+                    "container": "glove-box"
                   }
                 },
                 {
@@ -40951,6 +42366,9 @@
                   "yaw": -90,
                   "colors": {
                     "paint": "#6b2f2c"
+                  },
+                  "loot": {
+                    "container": "glove-box"
                   }
                 },
                 {
@@ -40971,6 +42389,9 @@
                   "yaw": -90,
                   "colors": {
                     "paint": "#b9b6ab"
+                  },
+                  "loot": {
+                    "container": "glove-box"
                   }
                 },
                 {
@@ -41001,6 +42422,9 @@
                   "yaw": 12,
                   "colors": {
                     "paint": "#7f8c8d"
+                  },
+                  "loot": {
+                    "container": "glove-box"
                   }
                 },
                 {
@@ -41039,6 +42463,9 @@
                   "yaw": -90,
                   "colors": {
                     "paint": "#2f3337"
+                  },
+                  "loot": {
+                    "container": "glove-box"
                   }
                 },
                 {
@@ -41069,6 +42496,9 @@
                   "yaw": 90,
                   "colors": {
                     "paint": "#39485a"
+                  },
+                  "loot": {
+                    "container": "glove-box"
                   }
                 },
                 {
@@ -41089,6 +42519,9 @@
                   "yaw": 90,
                   "colors": {
                     "paint": "#4c5a4a"
+                  },
+                  "loot": {
+                    "container": "glove-box"
                   }
                 },
                 {
@@ -41129,6 +42562,9 @@
                   "yaw": 8,
                   "colors": {
                     "paint": "#39485a"
+                  },
+                  "loot": {
+                    "container": "glove-box"
                   }
                 },
                 {
@@ -41157,7 +42593,17 @@
                   "prefab": "metal-desk",
                   "pos": [126, 0.15, 213.2],
                   "id": "garage-v30-metal-desk",
-                  "yaw": 180
+                  "yaw": 180,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "till": 0.4,
+                        "household": 1
+                      },
+                      "empty": 0.3
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -43009,7 +44455,18 @@
                   "prefab": "metal-desk",
                   "pos": [51.4, 0.15, 117.4],
                   "id": "pharmacy-f19-metal-desk",
-                  "yaw": 180
+                  "yaw": 180,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "medical-loot": 1,
+                        "documents": 0.2,
+                        "household": 0.4
+                      },
+                      "empty": 0.3
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -43075,6 +44532,78 @@
                   "pos": [59, 0.15, 129.5],
                   "id": "pharmacy-f29-sink-counter",
                   "yaw": 180
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-f11-metal-shelving-loot",
+                  "pos": [49.4, 1.12, 101.4],
+                  "mix": {
+                    "tables": {
+                      "medicine-cabinet": 1,
+                      "medical": 0.6
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-f13-metal-shelving-loot",
+                  "pos": [51.8, 1.12, 101.4],
+                  "mix": {
+                    "tables": {
+                      "medicine-cabinet": 1,
+                      "medical": 0.6
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-f14-metal-shelving-loot",
+                  "pos": [50.2, 1.12, 104.6],
+                  "mix": {
+                    "tables": {
+                      "medicine-cabinet": 1,
+                      "medical": 0.6
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-f24-metal-shelving-loot",
+                  "pos": [50, 1.12, 124.8],
+                  "mix": {
+                    "tables": {
+                      "medical-loot": 1,
+                      "household": 0.5
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-f25-metal-shelving-loot",
+                  "pos": [51.2, 1.12, 124.8],
+                  "mix": {
+                    "tables": {
+                      "medical-loot": 1,
+                      "household": 0.5
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-f8-loot",
+                  "pos": [58.6, 1.27, 100.8],
+                  "mix": {
+                    "tables": {
+                      "medicine-cabinet": 1,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.5
                 }
               ]
             }
@@ -44184,6 +45713,39 @@
                   "pos": [221, 0.15, 65.5],
                   "id": "liquor-f21-metal-shelving",
                   "yaw": 180
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "liquor-f12-stock-crate-loot",
+                  "pos": [217.6, 1.36, 45.2],
+                  "lootTable": "bar",
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "liquor-f18-metal-shelving-loot",
+                  "pos": [227.5, 1.12, 54.6],
+                  "lootTable": "bar",
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "liquor-f21-metal-shelving-loot",
+                  "pos": [221, 1.12, 65.5],
+                  "lootTable": "bar",
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "liquor-f8-loot",
+                  "pos": [218, 1.27, 57.2],
+                  "mix": {
+                    "tables": {
+                      "bar": 1,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.6
                 }
               ]
             }
@@ -44601,7 +46163,10 @@
                   "prefab": "car",
                   "pos": [303, 0.15, 32],
                   "id": "gas-car-1",
-                  "yaw": 6
+                  "yaw": 6,
+                  "loot": {
+                    "container": "glove-box"
+                  }
                 },
                 {
                   "type": "prefab",
@@ -44677,7 +46242,16 @@
                   "prefab": "fridge-v2",
                   "pos": [302, 0.15, 65.2],
                   "id": "gas-f6-fridge-v2",
-                  "yaw": 180
+                  "yaw": 180,
+                  "loot": {
+                    "container": "fridge",
+                    "mix": {
+                      "tables": {
+                        "groceries": 1
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -44717,7 +46291,10 @@
                   "type": "prefab",
                   "prefab": "car",
                   "pos": [320.4, 0.15, 57.6],
-                  "id": "gas-f12-car"
+                  "id": "gas-f12-car",
+                  "loot": {
+                    "container": "glove-box"
+                  }
                 },
                 {
                   "type": "prefab",
@@ -44750,6 +46327,42 @@
                   "prefab": "tire-stack",
                   "pos": [325.3, 0.15, 52],
                   "id": "gas-f17-tire-stack"
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "gas-f5-loot",
+                  "pos": [313.2, 1.27, 53.4],
+                  "mix": {
+                    "tables": {
+                      "groceries": 1,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "gas-f15-workbench-loot",
+                  "pos": [320, 1.09, 65.3],
+                  "mix": {
+                    "tables": {
+                      "port-fuel": 1,
+                      "depot-mechanic": 0.5
+                    }
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "gas-f16-metal-shelving-loot",
+                  "pos": [315.6, 1.12, 53.6],
+                  "mix": {
+                    "tables": {
+                      "port-fuel": 1,
+                      "depot-mechanic": 0.5
+                    }
+                  },
+                  "chance": 0.7
                 }
               ]
             }
@@ -46088,7 +47701,16 @@
                   "prefab": "fridge-v2",
                   "pos": [235.4, 0.15, 301.2],
                   "id": "restaurant-f22-fridge-v2",
-                  "yaw": 180
+                  "yaw": 180,
+                  "loot": {
+                    "container": "fridge",
+                    "mix": {
+                      "tables": {
+                        "fridge-food": 1
+                      },
+                      "empty": 0.25
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -46127,6 +47749,32 @@
                   "pos": [241, 0.15, 297],
                   "id": "restaurant-f28-crate-pallet",
                   "yaw": 90
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "restaurant-f9-loot",
+                  "pos": [230.4, 1.27, 289],
+                  "mix": {
+                    "tables": {
+                      "groceries": 1,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "restaurant-f18-prep-table-loot",
+                  "pos": [240, 1.09, 283.6],
+                  "lootTable": "groceries",
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "restaurant-f26-metal-shelving-loot",
+                  "pos": [238, 1.12, 294],
+                  "lootTable": "groceries",
+                  "chance": 0.5
                 }
               ]
             }
@@ -46831,7 +48479,17 @@
                   "prefab": "dryer-bank",
                   "pos": [136.2, 0.15, 55],
                   "id": "laundromat-f4-dryer-bank",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "household": 1,
+                        "personal-kit": 0.5
+                      },
+                      "empty": 0.4
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -46866,7 +48524,17 @@
                   "prefab": "dryer-bank",
                   "pos": [147.4, 0.15, 56],
                   "id": "laundromat-f9-dryer-bank",
-                  "yaw": -90
+                  "yaw": -90,
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "household": 1,
+                        "personal-kit": 0.5
+                      },
+                      "empty": 0.4
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -46965,6 +48633,30 @@
                   "pos": [147.5, 0.15, 37.4],
                   "id": "laundromat-f24-metal-shelving",
                   "yaw": 90
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "laundromat-f12-folding-table-loot",
+                  "pos": [138.4, 0.91, 62.4],
+                  "mix": {
+                    "tables": {
+                      "household": 1,
+                      "personal-kit": 0.5
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "laundromat-f21-metal-shelving-loot",
+                  "pos": [138.6, 1.12, 45],
+                  "mix": {
+                    "tables": {
+                      "household": 1,
+                      "personal-kit": 0.5
+                    }
+                  },
+                  "chance": 0.6
                 }
               ]
             }
@@ -48304,7 +49996,17 @@
                   "prefab": "wardrobe",
                   "pos": [45.4, 0.15, 178.6],
                   "id": "pawn-f12-wardrobe",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "craftwork": 1,
+                        "household": 1
+                      },
+                      "empty": 0.4
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -48375,6 +50077,69 @@
                   "prefab": "crate",
                   "pos": [43, 0.15, 198.8],
                   "id": "pawn-f23-crate"
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pawn-f1-pawn-case-loot",
+                  "pos": [52.6, 1.22, 180],
+                  "mix": {
+                    "tables": {
+                      "craftwork": 1,
+                      "jewelry": 0.08
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pawn-f3-pawn-case-loot",
+                  "pos": [50.4, 1.22, 185.4],
+                  "mix": {
+                    "tables": {
+                      "craftwork": 1,
+                      "jewelry": 0.08
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pawn-f14-evidence-shelf-loot",
+                  "pos": [36.6, 1.22, 179],
+                  "mix": {
+                    "tables": {
+                      "craftwork": 1,
+                      "electronics": 0.4,
+                      "power-tools": 0.4
+                    }
+                  },
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pawn-f16-evidence-shelf-loot",
+                  "pos": [40, 1.22, 176.6],
+                  "mix": {
+                    "tables": {
+                      "craftwork": 1,
+                      "electronics": 0.4,
+                      "power-tools": 0.4
+                    }
+                  },
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pawn-f18-evidence-shelf-loot",
+                  "pos": [38.4, 1.22, 184.4],
+                  "mix": {
+                    "tables": {
+                      "craftwork": 1,
+                      "electronics": 0.4,
+                      "power-tools": 0.4
+                    }
+                  },
+                  "chance": 0.5
                 }
               ]
             }
@@ -49149,7 +50914,17 @@
                   "prefab": "metal-desk",
                   "pos": [295.4, 0.15, 180.4],
                   "id": "phone-repair-f10-metal-desk",
-                  "yaw": 180
+                  "yaw": 180,
+                  "loot": {
+                    "container": "desk",
+                    "mix": {
+                      "tables": {
+                        "electronics": 1,
+                        "computer-parts-basic": 1
+                      },
+                      "empty": 0.2
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -49203,6 +50978,39 @@
                   "pos": [293, 0.15, 186.4],
                   "id": "phone-repair-f18-stock-cartons",
                   "yaw": 90
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "phone-repair-f1-pawn-case-loot",
+                  "pos": [286.4, 1.22, 178.6],
+                  "lootTable": "electronics",
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "phone-repair-f8-workbench-loot",
+                  "pos": [297, 1.09, 174.7],
+                  "lootTable": "electronics",
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "phone-repair-f9-workbench-loot",
+                  "pos": [301.3, 1.09, 179],
+                  "lootTable": "electronics",
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "phone-repair-f14-loot",
+                  "pos": [301.5, 1.12, 188.3],
+                  "mix": {
+                    "tables": {
+                      "electronics": 1,
+                      "pc-parts": 0.3
+                    }
+                  },
+                  "chance": 0.5
                 }
               ]
             }
@@ -50796,7 +52604,16 @@
                   "type": "prefab",
                   "prefab": "fridge-v2",
                   "pos": [176, 0.15, 40.8],
-                  "id": "grocery-f8-fridge-v2"
+                  "id": "grocery-f8-fridge-v2",
+                  "loot": {
+                    "container": "fridge",
+                    "mix": {
+                      "tables": {
+                        "groceries": 1
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -50854,7 +52671,17 @@
                   "type": "prefab",
                   "prefab": "wardrobe",
                   "pos": [181.6, 3.75, 40.5],
-                  "id": "grocery-u2-wardrobe"
+                  "id": "grocery-u2-wardrobe",
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "household": 1,
+                        "craftwork": 0.15
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -50901,7 +52728,17 @@
                   "prefab": "wardrobe",
                   "pos": [179.5, 3.75, 60.6],
                   "id": "grocery-u9-wardrobe",
-                  "yaw": -90
+                  "yaw": -90,
+                  "loot": {
+                    "container": "cabinet",
+                    "mix": {
+                      "tables": {
+                        "household": 1,
+                        "craftwork": 0.15
+                      },
+                      "empty": 0.35
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -50921,7 +52758,16 @@
                   "prefab": "fridge-v2",
                   "pos": [187, 3.75, 55],
                   "id": "grocery-u12-fridge-v2",
-                  "yaw": -90
+                  "yaw": -90,
+                  "loot": {
+                    "container": "fridge",
+                    "mix": {
+                      "tables": {
+                        "fridge-home": 1
+                      },
+                      "empty": 0.4
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -50935,6 +52781,30 @@
                   "pos": [180.6, 3.75, 52],
                   "id": "grocery-u14-metal-shelving",
                   "yaw": 90
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "grocery-f12-loot",
+                  "pos": [185.6, 1.27, 50.4],
+                  "mix": {
+                    "tables": {
+                      "groceries": 1,
+                      "till": 0.4
+                    }
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "grocery-f13-loot",
+                  "pos": [187.5, 1.12, 42.4],
+                  "mix": {
+                    "tables": {
+                      "household": 1,
+                      "groceries": 1
+                    }
+                  },
+                  "chance": 0.6
                 }
               ]
             }
@@ -86461,6 +88331,27 @@
           "prefab": "switchgear-cabinet",
           "pos": [220.6, 0, 184.6],
           "id": "alley-29-switchgear-cabinet"
+        },
+        {
+          "type": "lootSpawn",
+          "id": "alley-9-crate-pallet-loot",
+          "pos": [213.6, 2.02, 116.4],
+          "lootTable": "hand-tools",
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "alley-20-crate-pallet-loot",
+          "pos": [215.45, 2.02, 165.4],
+          "lootTable": "hand-tools",
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "alley-27-crate-pallet-loot",
+          "pos": [215.45, 2.02, 184.4],
+          "lootTable": "hand-tools",
+          "chance": 0.5
         }
       ]
     },
@@ -87358,6 +89249,33 @@
           "prefab": "street-lamp",
           "pos": [190.4, 0.17, 187.8],
           "id": "plaza-95-street-lamp"
+        },
+        {
+          "type": "lootSpawn",
+          "id": "plaza-6-loot",
+          "pos": [144.5, 0.93, 135],
+          "mix": {
+            "tables": {
+              "documents": 0.4,
+              "personal-kit": 1
+            }
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "plaza-58-loot",
+          "pos": [198, 0.96, 159.4],
+          "lootTable": "groceries",
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "hotel-command-key-spot-3",
+          "pos": [160.6, 0.93, 138.4],
+          "lootTable": "hotel-command-key",
+          "chance": 0.5,
+          "oneOf": "hotel-command-key"
         }
       ]
     },
@@ -87399,7 +89317,10 @@
           "prefab": "car",
           "pos": [285.4, 0.15, 306],
           "id": "yard-5-car",
-          "yaw": 4
+          "yaw": 4,
+          "loot": {
+            "container": "glove-box"
+          }
         },
         {
           "type": "prefab",
@@ -87425,7 +89346,10 @@
           "prefab": "car",
           "pos": [249, 0.15, 240.6],
           "id": "yard-9-car",
-          "yaw": 90
+          "yaw": 90,
+          "loot": {
+            "container": "glove-box"
+          }
         },
         {
           "type": "prefab",
@@ -87487,7 +89411,10 @@
           "prefab": "car",
           "pos": [36, 0.15, 30],
           "id": "yard-18-car",
-          "yaw": 90
+          "yaw": 90,
+          "loot": {
+            "container": "glove-box"
+          }
         },
         {
           "type": "prefab",
@@ -87507,6 +89434,3108 @@
           "prefab": "transformer-enclosure",
           "pos": [50, 0.15, 60],
           "id": "yard-21-transformer-enclosure"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Street traffic",
+      "gen": "street-traffic",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [32, 0, 7.3],
+          "id": "street-queue-band-n-32",
+          "yaw": 91
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [44, 0, 14.1],
+          "id": "street-queue-band-n-44",
+          "yaw": -89,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [55, 0, 7.6],
+          "id": "street-queue-band-n-55",
+          "yaw": 88,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [66, 0, 14.7],
+          "id": "street-queue-band-n-66",
+          "yaw": -93,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [79, 0, 7.9],
+          "id": "street-queue-band-n-79",
+          "yaw": 88
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [123, 0, 7.6],
+          "id": "street-queue-band-n-123",
+          "yaw": 87,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [135, 0, 14.7],
+          "id": "street-queue-band-n-135",
+          "yaw": -92,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [147, 0, 7.9],
+          "id": "street-queue-band-n-147",
+          "yaw": 91,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [157, 0, 14.4],
+          "id": "street-queue-band-n-157",
+          "yaw": -89
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [170, 0, 7.3],
+          "id": "street-queue-band-n-170",
+          "yaw": 88,
+          "colors": {
+            "paint": "#2f3c50"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [230, 0, 14.4],
+          "id": "street-queue-band-n-230",
+          "yaw": -92,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [242, 0, 7.3],
+          "id": "street-queue-band-n-242",
+          "yaw": 87
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [252, 0, 14.1],
+          "id": "street-queue-band-n-252",
+          "yaw": -92,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [285, 0, 7.9],
+          "id": "street-queue-band-n-285",
+          "yaw": 88
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [296, 0, 14.4],
+          "id": "street-queue-band-n-296",
+          "yaw": -93,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [309, 0, 7.3],
+          "id": "street-queue-band-n-309",
+          "yaw": 88,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [322, 0, 14.1],
+          "id": "street-queue-band-n-322",
+          "yaw": -89,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [333, 0, 7.6],
+          "id": "street-queue-band-n-333",
+          "yaw": 91
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [33.1, 0, 17.9],
+          "id": "street-parked-band-n-33",
+          "yaw": -90,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [38.6, 0, 17.9],
+          "id": "street-parked-band-n-39",
+          "yaw": -90,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [54.1, 0, 17.9],
+          "id": "street-parked-band-n-54",
+          "yaw": -90,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [59.6, 0, 17.9],
+          "id": "street-parked-band-n-60",
+          "yaw": -90,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [125.8, 0, 17.9],
+          "id": "street-parked-band-n-126",
+          "yaw": -90,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [131.35, 0, 17.9],
+          "id": "street-parked-band-n-131",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [146.9, 0, 17.9],
+          "id": "street-parked-band-n-147",
+          "yaw": -90,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [153.95, 0, 17.9],
+          "id": "street-parked-band-n-154",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [161, 0, 17.9],
+          "id": "street-parked-band-n-161",
+          "yaw": -90,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [224, 0, 17.9],
+          "id": "street-parked-band-n-224",
+          "yaw": -90,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [229.5, 0, 17.9],
+          "id": "street-parked-band-n-229",
+          "yaw": -90,
+          "colors": {
+            "paint": "#3f5a4a"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [245.05, 0, 17.9],
+          "id": "street-parked-band-n-245",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [250.6, 0, 17.9],
+          "id": "street-parked-band-n-251",
+          "yaw": -90,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [295.7, 0, 17.9],
+          "id": "street-parked-band-n-296",
+          "yaw": -90,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [301.25, 0, 17.9],
+          "id": "street-parked-band-n-301",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [306.8, 0, 17.9],
+          "id": "street-parked-band-n-307",
+          "yaw": -90,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [322.3, 0, 17.9],
+          "id": "street-parked-band-n-322",
+          "yaw": -90,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [329.35, 0, 17.9],
+          "id": "street-parked-band-n-329",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [70, 0, 325.9],
+          "id": "street-queue-band-s-70",
+          "yaw": 88
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83, 0, 332.4],
+          "id": "street-queue-band-s-83",
+          "yaw": -89,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [104, 0, 332.1],
+          "id": "street-queue-band-s-104",
+          "yaw": -92
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [114, 0, 325.6],
+          "id": "street-queue-band-s-114",
+          "yaw": 87,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [148, 0, 332.4],
+          "id": "street-queue-band-s-148",
+          "yaw": -89
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [161, 0, 325.3],
+          "id": "street-queue-band-s-161",
+          "yaw": 88,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [196, 0, 332.7],
+          "id": "street-queue-band-s-196",
+          "yaw": -89
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [209, 0, 325.9],
+          "id": "street-queue-band-s-209",
+          "yaw": 91,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [233, 0, 325.3],
+          "id": "street-queue-band-s-233",
+          "yaw": 87
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [243, 0, 332.1],
+          "id": "street-queue-band-s-243",
+          "yaw": -92,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [253, 0, 325.6],
+          "id": "street-queue-band-s-253",
+          "yaw": 91,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [265, 0, 332.7],
+          "id": "street-queue-band-s-265",
+          "yaw": -89,
+          "colors": {
+            "paint": "#c0a15a"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [110.35, 0, 322.1],
+          "id": "street-parked-band-s-110",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [140, 0, 322.1],
+          "id": "street-parked-band-s-140",
+          "yaw": 90,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [155.5, 0, 322.1],
+          "id": "street-parked-band-s-155",
+          "yaw": 90,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [161, 0, 322.1],
+          "id": "street-parked-band-s-161",
+          "yaw": 90,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [197.5, 0, 322.1],
+          "id": "street-parked-band-s-197",
+          "yaw": 90,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [203, 0, 322.1],
+          "id": "street-parked-band-s-203",
+          "yaw": 90,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [208.5, 0, 322.1],
+          "id": "street-parked-band-s-208",
+          "yaw": 90,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [229.6, 0, 322.1],
+          "id": "street-parked-band-s-230",
+          "yaw": 90,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [235.1, 0, 322.1],
+          "id": "street-parked-band-s-235",
+          "yaw": 90,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [252.15, 0, 322.1],
+          "id": "street-parked-band-s-252",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [325.4, 0, 322.1],
+          "id": "street-parked-band-s-325",
+          "yaw": 90,
+          "colors": {
+            "paint": "#7f8c8d"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [330.9, 0, 322.1],
+          "id": "street-parked-band-s-331",
+          "yaw": 90,
+          "colors": {
+            "paint": "#4f5b66"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [7.6, 0, 37],
+          "id": "street-queue-band-w-37",
+          "yaw": -2,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [14.7, 0, 48],
+          "id": "street-queue-band-w-48",
+          "yaw": 177,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [7.3, 0, 85],
+          "id": "street-queue-band-w-85",
+          "yaw": 1,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [14.1, 0, 95],
+          "id": "street-queue-band-w-95",
+          "yaw": 178
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [7.6, 0, 105],
+          "id": "street-queue-band-w-105",
+          "yaw": -3,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [14.7, 0, 117],
+          "id": "street-queue-band-w-117",
+          "yaw": 178,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [7.9, 0, 129],
+          "id": "street-queue-band-w-129",
+          "yaw": 1,
+          "colors": {
+            "paint": "#c0a15a"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [14.4, 0, 139],
+          "id": "street-queue-band-w-139",
+          "yaw": 181
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [7.9, 0, 200],
+          "id": "street-queue-band-w-200",
+          "yaw": 1,
+          "colors": {
+            "paint": "#7f8c8d"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [14.4, 0, 212],
+          "id": "street-queue-band-w-212",
+          "yaw": 178,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [7.3, 0, 224],
+          "id": "street-queue-band-w-224",
+          "yaw": -3
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [14.1, 0, 234],
+          "id": "street-queue-band-w-234",
+          "yaw": 178,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [7.9, 0, 267],
+          "id": "street-queue-band-w-267",
+          "yaw": -2
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [7.3, 0, 291],
+          "id": "street-queue-band-w-291",
+          "yaw": -2,
+          "colors": {
+            "paint": "#b9b2a2"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [14.1, 0, 304],
+          "id": "street-queue-band-w-304",
+          "yaw": 181,
+          "colors": {
+            "paint": "#3f5a4a"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [17.9, 0, 33.15],
+          "id": "street-parked-band-w-33",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 38.7],
+          "id": "street-parked-band-w-39",
+          "yaw": 180,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 44.2],
+          "id": "street-parked-band-w-44",
+          "yaw": 180,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [17.9, 0, 89.35],
+          "id": "street-parked-band-w-89",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 104.9],
+          "id": "street-parked-band-w-105",
+          "yaw": 180,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [17.9, 0, 111.95],
+          "id": "street-parked-band-w-112",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 119],
+          "id": "street-parked-band-w-119",
+          "yaw": 180,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 134.5],
+          "id": "street-parked-band-w-134",
+          "yaw": 180,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 140],
+          "id": "street-parked-band-w-140",
+          "yaw": 180,
+          "colors": {
+            "paint": "#8b3f3a"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [17.9, 0, 203.05],
+          "id": "street-parked-band-w-203",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 208.6],
+          "id": "street-parked-band-w-209",
+          "yaw": 180,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 214.1],
+          "id": "street-parked-band-w-214",
+          "yaw": 180,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [17.9, 0, 231.15],
+          "id": "street-parked-band-w-231",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 238.2],
+          "id": "street-parked-band-w-238",
+          "yaw": 180,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 280.3],
+          "id": "street-parked-band-w-280",
+          "yaw": 180,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [17.9, 0, 287.35],
+          "id": "street-parked-band-w-287",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 304.4],
+          "id": "street-parked-band-w-304",
+          "yaw": 180,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [17.9, 0, 309.9],
+          "id": "street-parked-band-w-310",
+          "yaw": 180,
+          "colors": {
+            "paint": "#7f8c8d"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [352.7, 0, 37],
+          "id": "street-queue-band-e-37",
+          "yaw": 177,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [345.9, 0, 50],
+          "id": "street-queue-band-e-50",
+          "yaw": -2
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [352.4, 0, 63],
+          "id": "street-queue-band-e-63",
+          "yaw": 181,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [345.6, 0, 94],
+          "id": "street-queue-band-e-94",
+          "yaw": -3,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [352.7, 0, 106],
+          "id": "street-queue-band-e-106",
+          "yaw": 178,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [345.9, 0, 118],
+          "id": "street-queue-band-e-118",
+          "yaw": 1,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [352.4, 0, 128],
+          "id": "street-queue-band-e-128",
+          "yaw": 181
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [345.3, 0, 141],
+          "id": "street-queue-band-e-141",
+          "yaw": -2,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [352.1, 0, 154],
+          "id": "street-queue-band-e-154",
+          "yaw": 177,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [345.6, 0, 165],
+          "id": "street-queue-band-e-165",
+          "yaw": -2,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [352.7, 0, 176],
+          "id": "street-queue-band-e-176",
+          "yaw": 181
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [345.6, 0, 233],
+          "id": "street-queue-band-e-233",
+          "yaw": 1,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [352.7, 0, 245],
+          "id": "street-queue-band-e-245",
+          "yaw": 181,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [352.4, 0, 267],
+          "id": "street-queue-band-e-267",
+          "yaw": 177,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [352.1, 0, 293],
+          "id": "street-queue-band-e-293",
+          "yaw": 181,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [345.6, 0, 304],
+          "id": "street-queue-band-e-304",
+          "yaw": 1
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [342.1, 0, 40.25],
+          "id": "street-parked-band-e-40",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 47.3],
+          "id": "street-parked-band-e-47",
+          "yaw": 0,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 62.8],
+          "id": "street-parked-band-e-63",
+          "yaw": 0,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [342.1, 0, 90.95],
+          "id": "street-parked-band-e-91",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 98],
+          "id": "street-parked-band-e-98",
+          "yaw": 0,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 113.5],
+          "id": "street-parked-band-e-113",
+          "yaw": 0,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 119],
+          "id": "street-parked-band-e-119",
+          "yaw": 0,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 134.5],
+          "id": "street-parked-band-e-134",
+          "yaw": 0,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 140],
+          "id": "street-parked-band-e-140",
+          "yaw": 0,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 155.5],
+          "id": "street-parked-band-e-155",
+          "yaw": 0,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 161],
+          "id": "street-parked-band-e-161",
+          "yaw": 0,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 166.5],
+          "id": "street-parked-band-e-166",
+          "yaw": 0,
+          "colors": {
+            "paint": "#2f3c50"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 232.7],
+          "id": "street-parked-band-e-233",
+          "yaw": 0,
+          "colors": {
+            "paint": "#c0a15a"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [342.1, 0, 238.25],
+          "id": "street-parked-band-e-238",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 243.8],
+          "id": "street-parked-band-e-244",
+          "yaw": 0,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 288.9],
+          "id": "street-parked-band-e-289",
+          "yaw": 0,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 304.4],
+          "id": "street-parked-band-e-304",
+          "yaw": 0,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [342.1, 0, 309.9],
+          "id": "street-parked-band-e-310",
+          "yaw": 0,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [86.6, 0, 32],
+          "id": "street-queue-west-ave-32",
+          "yaw": -2,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [93.7, 0, 43],
+          "id": "street-queue-west-ave-43",
+          "yaw": 177,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [86.9, 0, 56],
+          "id": "street-queue-west-ave-56",
+          "yaw": -2
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [93.1, 0, 90],
+          "id": "street-queue-west-ave-90",
+          "yaw": 178
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [86.6, 0, 100],
+          "id": "street-queue-west-ave-100",
+          "yaw": -3,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [93.4, 0, 134],
+          "id": "street-queue-west-ave-134",
+          "yaw": 181
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [86.3, 0, 147],
+          "id": "street-queue-west-ave-147",
+          "yaw": -2,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [93.1, 0, 160],
+          "id": "street-queue-west-ave-160",
+          "yaw": 177,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [93.7, 0, 182],
+          "id": "street-queue-west-ave-182",
+          "yaw": 181
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [86.9, 0, 195],
+          "id": "street-queue-west-ave-195",
+          "yaw": 1,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [86.3, 0, 286],
+          "id": "street-queue-west-ave-286",
+          "yaw": -2,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [83.1, 0, 29.65],
+          "id": "street-parked-west-ave-30",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83.1, 0, 36.7],
+          "id": "street-parked-west-ave-37",
+          "yaw": 0,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [96.9, 0, 44.2],
+          "id": "street-parked-west-ave-44",
+          "yaw": 180,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [96.9, 0, 49.75],
+          "id": "street-parked-west-ave-50",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83.1, 0, 57.3],
+          "id": "street-parked-west-ave-57",
+          "yaw": 0,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83.1, 0, 91.9],
+          "id": "street-parked-west-ave-92",
+          "yaw": 0,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83.1, 0, 97.4],
+          "id": "street-parked-west-ave-97",
+          "yaw": 0,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [96.9, 0, 104.9],
+          "id": "street-parked-west-ave-105",
+          "yaw": 180,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83.1, 0, 129],
+          "id": "street-parked-west-ave-129",
+          "yaw": 0,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83.1, 0, 134.5],
+          "id": "street-parked-west-ave-134",
+          "yaw": 0,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [96.9, 0, 143.55],
+          "id": "street-parked-west-ave-144",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [96.9, 0, 150.6],
+          "id": "street-parked-west-ave-151",
+          "yaw": 180,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [96.9, 0, 176.7],
+          "id": "street-parked-west-ave-177",
+          "yaw": 180,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [96.9, 0, 183.75],
+          "id": "street-parked-west-ave-184",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83.1, 0, 192.8],
+          "id": "street-parked-west-ave-193",
+          "yaw": 0,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83.1, 0, 198.3],
+          "id": "street-parked-west-ave-198",
+          "yaw": 0,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [96.9, 0, 205.8],
+          "id": "street-parked-west-ave-206",
+          "yaw": 180,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83.1, 0, 224.3],
+          "id": "street-parked-west-ave-224",
+          "yaw": 0,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [83.1, 0, 279.6],
+          "id": "street-parked-west-ave-280",
+          "yaw": 0,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [83.1, 0, 286.65],
+          "id": "street-parked-west-ave-287",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [273.4, 0, 59],
+          "id": "street-queue-east-ave-59",
+          "yaw": 181,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [266.6, 0, 90],
+          "id": "street-queue-east-ave-90",
+          "yaw": -3,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [273.7, 0, 102],
+          "id": "street-queue-east-ave-102",
+          "yaw": 178,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [266.3, 0, 137],
+          "id": "street-queue-east-ave-137",
+          "yaw": -2,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [273.1, 0, 150],
+          "id": "street-queue-east-ave-150",
+          "yaw": 177,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [266.6, 0, 161],
+          "id": "street-queue-east-ave-161",
+          "yaw": -2,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [273.7, 0, 172],
+          "id": "street-queue-east-ave-172",
+          "yaw": 181
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [266.9, 0, 185],
+          "id": "street-queue-east-ave-185",
+          "yaw": 1,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [266.3, 0, 209],
+          "id": "street-queue-east-ave-209",
+          "yaw": -3
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [273.1, 0, 219],
+          "id": "street-queue-east-ave-219",
+          "yaw": 178,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [273.7, 0, 241],
+          "id": "street-queue-east-ave-241",
+          "yaw": 181,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [266.9, 0, 252],
+          "id": "street-queue-east-ave-252",
+          "yaw": -2
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [273.1, 0, 289],
+          "id": "street-queue-east-ave-289",
+          "yaw": 181,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [266.6, 0, 300],
+          "id": "street-queue-east-ave-300",
+          "yaw": 1
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [273.7, 0, 310],
+          "id": "street-queue-east-ave-310",
+          "yaw": 178,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 28.1],
+          "id": "street-parked-east-ave-28",
+          "yaw": 180,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [263.1, 0, 55.3],
+          "id": "street-parked-east-ave-55",
+          "yaw": 0,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 62.8],
+          "id": "street-parked-east-ave-63",
+          "yaw": 180,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 88.8],
+          "id": "street-parked-east-ave-89",
+          "yaw": 180,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 94.3],
+          "id": "street-parked-east-ave-94",
+          "yaw": 180,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 99.8],
+          "id": "street-parked-east-ave-100",
+          "yaw": 180,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [263.1, 0, 107.35],
+          "id": "street-parked-east-ave-107",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 134.5],
+          "id": "street-parked-east-ave-135",
+          "yaw": 180,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [263.1, 0, 142],
+          "id": "street-parked-east-ave-142",
+          "yaw": 0,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [263.1, 0, 147.55],
+          "id": "street-parked-east-ave-148",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [263.1, 0, 153.1],
+          "id": "street-parked-east-ave-153",
+          "yaw": 0,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 160.6],
+          "id": "street-parked-east-ave-161",
+          "yaw": 180,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [276.9, 0, 167.65],
+          "id": "street-parked-east-ave-168",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [263.1, 0, 176.7],
+          "id": "street-parked-east-ave-177",
+          "yaw": 0,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [263.1, 0, 182.2],
+          "id": "street-parked-east-ave-182",
+          "yaw": 0,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 189.7],
+          "id": "street-parked-east-ave-190",
+          "yaw": 180,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [263.1, 0, 202.7],
+          "id": "street-parked-east-ave-203",
+          "yaw": 0,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [263.1, 0, 208.2],
+          "id": "street-parked-east-ave-208",
+          "yaw": 0,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [276.9, 0, 215.75],
+          "id": "street-parked-east-ave-216",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 221.3],
+          "id": "street-parked-east-ave-221",
+          "yaw": 180,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [263.1, 0, 242.9],
+          "id": "street-parked-east-ave-243",
+          "yaw": 0,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 250.4],
+          "id": "street-parked-east-ave-250",
+          "yaw": 180,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 279.6],
+          "id": "street-parked-east-ave-280",
+          "yaw": 180,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 285.1],
+          "id": "street-parked-east-ave-285",
+          "yaw": 180,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [276.9, 0, 290.65],
+          "id": "street-parked-east-ave-291",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [263.1, 0, 298.2],
+          "id": "street-parked-east-ave-298",
+          "yaw": 0,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [263.1, 0, 303.7],
+          "id": "street-parked-east-ave-304",
+          "yaw": 0,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [276.9, 0, 311.2],
+          "id": "street-parked-east-ave-311",
+          "yaw": 180,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [28.1, 0, 71.1],
+          "id": "street-parked-north-st-28",
+          "yaw": 90,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [35.15, 0, 71.1],
+          "id": "street-parked-north-st-35",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [42.2, 0, 71.1],
+          "id": "street-parked-north-st-42",
+          "yaw": 90,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [49.7, 0, 78.9],
+          "id": "street-parked-north-st-50",
+          "yaw": -90,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [55.2, 0, 78.9],
+          "id": "street-parked-north-st-55",
+          "yaw": -90,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [62.7, 0, 71.1],
+          "id": "street-parked-north-st-63",
+          "yaw": 90,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [68.2, 0, 71.1],
+          "id": "street-parked-north-st-68",
+          "yaw": 90,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [105.3, 0, 71.1],
+          "id": "street-parked-north-st-105",
+          "yaw": 90,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [114.35, 0, 78.9],
+          "id": "street-parked-north-st-114",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [121.4, 0, 78.9],
+          "id": "street-parked-north-st-121",
+          "yaw": -90,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [128.9, 0, 71.1],
+          "id": "street-parked-north-st-129",
+          "yaw": 90,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [154.55, 0, 78.9],
+          "id": "street-parked-north-st-155",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [163.6, 0, 71.1],
+          "id": "street-parked-north-st-164",
+          "yaw": 90,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [169.1, 0, 71.1],
+          "id": "street-parked-north-st-169",
+          "yaw": 90,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [176.6, 0, 78.9],
+          "id": "street-parked-north-st-177",
+          "yaw": -90,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [182.1, 0, 78.9],
+          "id": "street-parked-north-st-182",
+          "yaw": -90,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [202.65, 0, 78.9],
+          "id": "street-parked-north-st-203",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [208.2, 0, 78.9],
+          "id": "street-parked-north-st-208",
+          "yaw": -90,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [217.25, 0, 71.1],
+          "id": "street-parked-north-st-217",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [224.3, 0, 71.1],
+          "id": "street-parked-north-st-224",
+          "yaw": 90,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [229.8, 0, 71.1],
+          "id": "street-parked-north-st-230",
+          "yaw": 90,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [285.1, 0, 71.1],
+          "id": "street-parked-north-st-285",
+          "yaw": 90,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [290.6, 0, 71.1],
+          "id": "street-parked-north-st-291",
+          "yaw": 90,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [298.1, 0, 78.9],
+          "id": "street-parked-north-st-298",
+          "yaw": -90,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [303.6, 0, 78.9],
+          "id": "street-parked-north-st-304",
+          "yaw": -90,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [311.15, 0, 71.1],
+          "id": "street-parked-north-st-311",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [316.7, 0, 71.1],
+          "id": "street-parked-north-st-317",
+          "yaw": 90,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [322.2, 0, 71.1],
+          "id": "street-parked-north-st-322",
+          "yaw": 90,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [331.25, 0, 78.9],
+          "id": "street-parked-north-st-331",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [28.1, 0, 270.9],
+          "id": "street-parked-delmar-st-28",
+          "yaw": -90,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [33.6, 0, 270.9],
+          "id": "street-parked-delmar-st-34",
+          "yaw": -90,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [41.1, 0, 263.1],
+          "id": "street-parked-delmar-st-41",
+          "yaw": 90,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [46.6, 0, 263.1],
+          "id": "street-parked-delmar-st-47",
+          "yaw": 90,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [54.1, 0, 270.9],
+          "id": "street-parked-delmar-st-54",
+          "yaw": -90,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [59.6, 0, 270.9],
+          "id": "street-parked-delmar-st-60",
+          "yaw": -90,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [65.1, 0, 270.9],
+          "id": "street-parked-delmar-st-65",
+          "yaw": -90,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [72.65, 0, 263.1],
+          "id": "street-parked-delmar-st-73",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [107.3, 0, 263.1],
+          "id": "street-parked-delmar-st-107",
+          "yaw": 90,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [112.85, 0, 263.1],
+          "id": "street-parked-delmar-st-113",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [118.4, 0, 263.1],
+          "id": "street-parked-delmar-st-118",
+          "yaw": 90,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [125.9, 0, 270.9],
+          "id": "street-parked-delmar-st-126",
+          "yaw": -90,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [132.95, 0, 270.9],
+          "id": "street-parked-delmar-st-133",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [160.5, 0, 270.9],
+          "id": "street-parked-delmar-st-160",
+          "yaw": -90,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [168, 0, 263.1],
+          "id": "street-parked-delmar-st-168",
+          "yaw": 90,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [173.5, 0, 263.1],
+          "id": "street-parked-delmar-st-173",
+          "yaw": 90,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [181.05, 0, 270.9],
+          "id": "street-parked-delmar-st-181",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [186.6, 0, 270.9],
+          "id": "street-parked-delmar-st-187",
+          "yaw": -90,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [195.65, 0, 263.1],
+          "id": "street-parked-delmar-st-196",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [202.7, 0, 263.1],
+          "id": "street-parked-delmar-st-203",
+          "yaw": 90,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [208.2, 0, 263.1],
+          "id": "street-parked-delmar-st-208",
+          "yaw": 90,
+          "colors": {
+            "paint": "#4f5b66"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [215.7, 0, 270.9],
+          "id": "street-parked-delmar-st-216",
+          "yaw": -90,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [221.25, 0, 270.9],
+          "id": "street-parked-delmar-st-221",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [250.4, 0, 270.9],
+          "id": "street-parked-delmar-st-250",
+          "yaw": -90,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [289.55, 0, 263.1],
+          "id": "street-parked-delmar-st-290",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [295.1, 0, 263.1],
+          "id": "street-parked-delmar-st-295",
+          "yaw": 90,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [300.6, 0, 263.1],
+          "id": "street-parked-delmar-st-301",
+          "yaw": 90,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [309.65, 0, 270.9],
+          "id": "street-parked-delmar-st-310",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [316.7, 0, 270.9],
+          "id": "street-parked-delmar-st-317",
+          "yaw": -90,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [322.2, 0, 270.9],
+          "id": "street-parked-delmar-st-322",
+          "yaw": -90,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [329.7, 0, 263.1],
+          "id": "street-parked-delmar-st-330",
+          "yaw": 90,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [200.9, 0, 41.1],
+          "id": "street-parked-mill-st-41",
+          "yaw": 180,
+          "colors": {
+            "paint": "#4f5b66"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [200.9, 0, 46.6],
+          "id": "street-parked-mill-st-47",
+          "yaw": 180,
+          "colors": {
+            "paint": "#8b3f3a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [200.9, 0, 52.1],
+          "id": "street-parked-mill-st-52",
+          "yaw": 180,
+          "colors": {
+            "paint": "#b9b2a2"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [193.1, 0, 59.65],
+          "id": "street-parked-mill-st-60",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [39.1, 0, 170.9],
+          "id": "street-parked-ashby-st-39",
+          "yaw": -90,
+          "colors": {
+            "paint": "#3f5a4a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [66.75, 0, 170.9],
+          "id": "street-parked-ashby-st-67",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [73.8, 0, 170.9],
+          "id": "street-parked-ashby-st-74",
+          "yaw": -90,
+          "colors": {
+            "paint": "#5a4b3c"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [287.15, 0, 199.1],
+          "id": "street-parked-haldane-st-287",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [292.7, 0, 199.1],
+          "id": "street-parked-haldane-st-293",
+          "yaw": 90,
+          "colors": {
+            "paint": "#2f3c50"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [298.2, 0, 199.1],
+          "id": "street-parked-haldane-st-298",
+          "yaw": 90,
+          "colors": {
+            "paint": "#c0a15a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [307.25, 0, 206.9],
+          "id": "street-parked-haldane-st-307",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [314.3, 0, 206.9],
+          "id": "street-parked-haldane-st-314",
+          "yaw": -90,
+          "colors": {
+            "paint": "#7f8c8d"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [321.8, 0, 199.1],
+          "id": "street-parked-haldane-st-322",
+          "yaw": 90,
+          "colors": {
+            "paint": "#4f5b66"
+          },
+          "loot": {
+            "container": "glove-box"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Motor pool",
+      "gen": "motor-pool",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "type": "box",
+          "pos": [198, 0.15, 216],
+          "size": [32, 0.01, 38],
+          "color": "#4a4c4e",
+          "collide": false,
+          "id": "motorpool-surface"
+        },
+        {
+          "type": "prefab",
+          "prefab": "container-truck",
+          "pos": [189, 0.16, 207],
+          "id": "motorpool-1-container-truck",
+          "yaw": 4,
+          "colors": {
+            "cab": "#59634a",
+            "trailer": "#4d5640",
+            "trailer-dark": "#3d4533"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "container-truck",
+          "pos": [196, 0.16, 218],
+          "id": "motorpool-2-container-truck",
+          "yaw": 176,
+          "colors": {
+            "cab": "#59634a",
+            "trailer": "#4d5640",
+            "trailer-dark": "#3d4533"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [206.5, 0.16, 203.5],
+          "id": "motorpool-3-armored-van",
+          "yaw": 80
+        },
+        {
+          "type": "prefab",
+          "prefab": "container-genset",
+          "pos": [208.4, 0.16, 214.5],
+          "id": "motorpool-4-container-genset",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "spill-pallet-drums",
+          "pos": [204.4, 0.16, 221.5],
+          "id": "motorpool-5-spill-pallet-drums",
+          "yaw": 12
+        },
+        {
+          "type": "prefab",
+          "prefab": "spill-pallet-drums",
+          "pos": [202.6, 0.16, 224],
+          "id": "motorpool-6-spill-pallet-drums",
+          "yaw": 95
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [188.4, 0.16, 225.5],
+          "id": "motorpool-7-box-van",
+          "yaw": 88,
+          "colors": {
+            "paint": "#59634a",
+            "box": "#656e54",
+            "stripe": "#3d4533"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [210.4, 0.16, 228],
+          "id": "motorpool-8-box-van",
+          "yaw": 2,
+          "colors": {
+            "paint": "#59634a",
+            "box": "#656e54",
+            "stripe": "#3d4533"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [198.4, 0.16, 200.4],
+          "id": "motorpool-9-crate-pallet"
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [200.2, 0.16, 200.6],
+          "id": "motorpool-10-crate-pallet",
+          "yaw": 8
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [197.6, 0.16, 231.4],
+          "id": "motorpool-11-crate-pallet",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [199.4, 0.16, 231.2],
+          "id": "motorpool-12-crate-pallet",
+          "yaw": 4
+        },
+        {
+          "type": "prefab",
+          "prefab": "tire-stack",
+          "pos": [193.4, 0.16, 211.4],
+          "id": "motorpool-13-tire-stack"
+        },
+        {
+          "type": "prefab",
+          "prefab": "tire-stack",
+          "pos": [194.3, 0.16, 211.7],
+          "id": "motorpool-14-tire-stack"
+        },
+        {
+          "type": "prefab",
+          "prefab": "army-tent",
+          "pos": [203, 0.16, 210],
+          "id": "motorpool-15-army-tent"
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [186, 0.16, 197.4],
+          "id": "motorpool-16-jersey-barrier",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [192, 0.16, 197.6],
+          "id": "motorpool-17-jersey-barrier"
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [208, 0.16, 197.4],
+          "id": "motorpool-18-jersey-barrier"
+        },
+        {
+          "type": "prefab",
+          "prefab": "flood-light",
+          "pos": [186, 0.16, 202.5],
+          "id": "motorpool-19-flood-light"
+        },
+        {
+          "type": "prefab",
+          "prefab": "sandbag-wall",
+          "pos": [190, 0.16, 232],
+          "id": "motorpool-20-sandbag-wall"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Street gaps",
+      "gen": "street-gaps",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "type": "prefab",
+          "prefab": "container-truck",
+          "pos": [90, 0, 75],
+          "id": "gap-junction-1",
+          "yaw": 40
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [44, 0.15, 89.5],
+          "id": "gap-pharmacy-yard-1",
+          "yaw": 86
+        },
+        {
+          "type": "prefab",
+          "prefab": "dumpster",
+          "pos": [30, 0.15, 92.5],
+          "id": "gap-pharmacy-yard-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [56, 0.15, 92.5],
+          "id": "gap-pharmacy-yard-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "skip-bin",
+          "pos": [66, 0.15, 87.5],
+          "id": "gap-pharmacy-yard-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "ad-shelter",
+          "pos": [108, 0.15, 88],
+          "id": "gap-pocket-square-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "tree-planter",
+          "pos": [112, 0.15, 99],
+          "id": "gap-pocket-square-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "service-hutch",
+          "pos": [104.5, 0.15, 107],
+          "id": "gap-pocket-square-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "picnic-bench",
+          "pos": [113, 0.15, 110],
+          "id": "gap-pocket-square-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "ad-column",
+          "pos": [108, 0.15, 118],
+          "id": "gap-pocket-square-5"
+        },
+        {
+          "type": "prefab",
+          "prefab": "tree-planter",
+          "pos": [105, 0.15, 98],
+          "id": "gap-pocket-square-6"
+        },
+        {
+          "type": "prefab",
+          "prefab": "tree-planter",
+          "pos": [119, 0.15, 92],
+          "id": "gap-pocket-square-7"
+        },
+        {
+          "type": "prefab",
+          "prefab": "mall-bench",
+          "pos": [108.6, 0.15, 99],
+          "id": "gap-pocket-square-8",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "picnic-bench",
+          "pos": [116, 0.15, 104],
+          "id": "gap-pocket-square-9",
+          "yaw": 70
+        },
+        {
+          "type": "prefab",
+          "prefab": "mailbox",
+          "pos": [101.6, 0.15, 112],
+          "id": "gap-pocket-square-10"
+        },
+        {
+          "type": "prefab",
+          "prefab": "ad-shelter",
+          "pos": [75.4, 0.15, 104],
+          "id": "gap-west-pavement-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "service-hutch",
+          "pos": [77, 0.15, 126],
+          "id": "gap-west-pavement-2",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "ad-shelter",
+          "pos": [75.4, 0.15, 150],
+          "id": "gap-west-pavement-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "service-hutch",
+          "pos": [77, 0.15, 181],
+          "id": "gap-west-pavement-4",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "ad-shelter",
+          "pos": [75.4, 0.15, 214],
+          "id": "gap-west-pavement-5",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "dumpster",
+          "pos": [141, 0.15, 238],
+          "id": "gap-garage-lane-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [147, 0.15, 246],
+          "id": "gap-garage-lane-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "dumpster",
+          "pos": [141.5, 0.15, 255],
+          "id": "gap-garage-lane-3",
+          "yaw": 88
+        },
+        {
+          "type": "prefab",
+          "prefab": "dumpster",
+          "pos": [218.2, 0, 206],
+          "id": "gap-alley-lane-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [221.6, 0, 219],
+          "id": "gap-alley-lane-2",
+          "yaw": 3
+        },
+        {
+          "type": "prefab",
+          "prefab": "skip-bin",
+          "pos": [218, 0, 237],
+          "id": "gap-alley-lane-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "dumpster",
+          "pos": [222.6, 0, 252],
+          "id": "gap-alley-lane-4",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "army-tent",
+          "pos": [158, 0.16, 281.5],
+          "id": "gap-bus-queue-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "folding-table-set",
+          "pos": [170, 0.16, 281],
+          "id": "gap-bus-queue-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [182, 0.16, 281],
+          "id": "gap-bus-queue-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [190, 0.16, 281.6],
+          "id": "gap-bus-queue-4",
+          "yaw": 8
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [203, 0.16, 281],
+          "id": "gap-bus-queue-5",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "luggage-cart",
+          "pos": [169, 0.16, 298],
+          "id": "gap-bus-queue-6",
+          "yaw": 30
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [183, 0.16, 298.4],
+          "id": "gap-bus-queue-7"
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [160, 0.16, 314],
+          "id": "gap-bus-queue-8",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [176, 0.16, 313.6],
+          "id": "gap-bus-queue-9",
+          "yaw": 88
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [192, 0.16, 313.4],
+          "id": "gap-bus-queue-10"
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [206, 0.16, 313],
+          "id": "gap-bus-queue-11",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [224, 0.16, 311],
+          "id": "gap-bus-queue-12",
+          "yaw": 92
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [242, 0.16, 310],
+          "id": "gap-bus-queue-13",
+          "yaw": 80
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [318, 0.15, 168],
+          "id": "gap-east-lot-1",
+          "yaw": 3
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [324, 0.15, 168.4],
+          "id": "gap-east-lot-2",
+          "yaw": -2
+        },
+        {
+          "type": "prefab",
+          "prefab": "covered-car",
+          "pos": [333, 0.15, 170],
+          "id": "gap-east-lot-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [318, 0.15, 184],
+          "id": "gap-east-lot-4",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "box-van",
+          "pos": [328, 0.15, 181],
+          "id": "gap-east-lot-5",
+          "yaw": -86
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [322, 0.15, 191.4],
+          "id": "gap-east-lot-6",
+          "yaw": 178
+        },
+        {
+          "type": "prefab",
+          "prefab": "car",
+          "pos": [334, 0.15, 189],
+          "id": "gap-east-lot-7",
+          "yaw": 92
+        },
+        {
+          "type": "prefab",
+          "prefab": "dumpster",
+          "pos": [310.6, 0.15, 176],
+          "id": "gap-east-lot-8",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [90, 0, 229],
+          "id": "gap-ramp-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [93.6, 0, 229.4],
+          "id": "gap-ramp-2",
+          "yaw": 10
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [90, 0, 257],
+          "id": "gap-ramp-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "jersey-barrier",
+          "pos": [93.6, 0, 256.6],
+          "id": "gap-ramp-4",
+          "yaw": -8
         }
       ]
     },
@@ -87878,6 +92907,38 @@
           "pos": [128.05, 0.15, 140.65],
           "id": "checkpoint-wing-s2-7",
           "yaw": -64.98
+        },
+        {
+          "type": "lootSpawn",
+          "id": "checkpoint-29-loot",
+          "pos": [140.68, 0.93, 112.62],
+          "mix": {
+            "tables": {
+              "ammo": 1,
+              "rigs": 0.6,
+              "medical": 0.4
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "checkpoint-32-loot",
+          "pos": [122.85, 2.04, 117.62],
+          "mix": {
+            "tables": {
+              "rigs": 1,
+              "ammo": 1
+            }
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "hotel-command-key-spot-2",
+          "pos": [140.68, 0.93, 112.62],
+          "lootTable": "hotel-command-key",
+          "chance": 0.5,
+          "oneOf": "hotel-command-key"
         }
       ]
     },
@@ -91942,6 +97003,748 @@
           "size": "area"
         }
       ]
+    },
+    {
+      "type": "group",
+      "name": "Loot furniture",
+      "gen": "loot-furniture",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [180.2, 0.15, 85.4],
+          "id": "hotel-loot-lobby-case",
+          "yaw": 20,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.5,
+                "documents": 0.2,
+                "craftwork": 0.15
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [160.8, 0.15, 107],
+          "id": "hotel-loot-hall-bag-1",
+          "yaw": 90,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.6,
+                "medical": 0.3
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [174.8, 0.15, 108.6],
+          "id": "hotel-loot-hall-bag-2",
+          "yaw": -90,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.6,
+                "medical": 0.3
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [207.2, 0.15, 102.4],
+          "id": "hotel-loot-bag-room-case-1",
+          "yaw": 70,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.5,
+                "documents": 0.2,
+                "craftwork": 0.15
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [210.6, 0.15, 106.6],
+          "id": "hotel-loot-bag-room-case-2",
+          "yaw": -30,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.5,
+                "documents": 0.2,
+                "craftwork": 0.15
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [168.4, 3.75, 95.4],
+          "id": "hotel-loot-command-safe",
+          "yaw": 180,
+          "loot": {
+            "container": "office-safe",
+            "mix": {
+              "tables": {
+                "keepsakes": 0.5,
+                "intel": 1,
+                "military-tech": 0.5
+              },
+              "empty": 0.1,
+              "each": true
+            },
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [166.9, 3.75, 95.5],
+          "id": "hotel-loot-command-files",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "ammo-crate",
+          "pos": [169.2, 3.75, 84.8],
+          "id": "hotel-loot-command-ammo"
+        },
+        {
+          "type": "prefab",
+          "prefab": "footlocker",
+          "pos": [195.6, 3.75, 84.6],
+          "id": "hotel-loot-bunk-locker-1",
+          "loot": {
+            "container": "footlocker",
+            "mix": {
+              "tables": {
+                "rigs": 0.5,
+                "personal-kit": 1,
+                "ammo": 0.4
+              },
+              "empty": 0.3,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "footlocker",
+          "pos": [201, 3.75, 84.6],
+          "id": "hotel-loot-bunk-locker-2",
+          "loot": {
+            "container": "footlocker",
+            "mix": {
+              "tables": {
+                "rigs": 0.5,
+                "personal-kit": 1,
+                "ammo": 0.4
+              },
+              "empty": 0.3,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [171.5, 0.15, 200.5],
+          "id": "office-loot-insurance-files",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [140.6, 7.35, 219.6],
+          "id": "office-loot-archive-files-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [140.6, 7.35, 220.5],
+          "id": "office-loot-archive-files-2",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [143.6, 7.35, 227.3],
+          "id": "office-loot-partner-safe",
+          "yaw": 180,
+          "loot": {
+            "container": "office-safe",
+            "mix": {
+              "tables": {
+                "keepsakes": 0.7,
+                "documents": 0.5,
+                "till": 0.4
+              },
+              "empty": 0.2,
+              "each": true
+            },
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "laptop-bag",
+          "pos": [157, 7.35, 207.2],
+          "id": "office-loot-voltex-laptop",
+          "yaw": 180,
+          "loot": {
+            "container": "laptop-bag",
+            "mix": {
+              "tables": {
+                "electronics": 1,
+                "computer-parts-basic": 0.6,
+                "documents": 0.2
+              },
+              "empty": 0.2
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "laptop-bag",
+          "pos": [179.2, 7.35, 219.2],
+          "id": "office-loot-board-laptop",
+          "yaw": 180,
+          "loot": {
+            "container": "laptop-bag",
+            "mix": {
+              "tables": {
+                "electronics": 1,
+                "computer-parts-basic": 0.6,
+                "documents": 0.2
+              },
+              "empty": 0.2
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [117.5, 0.15, 173.3],
+          "id": "bank-loot-manager-safe",
+          "yaw": 180,
+          "loot": {
+            "container": "office-safe",
+            "mix": {
+              "tables": {
+                "keepsakes": 0.5,
+                "documents": 0.4,
+                "till": 0.4
+              },
+              "empty": 0.2,
+              "each": true
+            },
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [108.2, 0.15, 173.4],
+          "id": "bank-loot-loan-files",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [122.4, -3.85, 153.6],
+          "id": "bank-loot-vault-bag",
+          "yaw": 60,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "tables": {
+                "craftwork": 0.6,
+                "personal-kit": 0.5,
+                "till": 0.4
+              },
+              "empty": 0.1,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [229, 0.15, 102.6],
+          "id": "market-loot-cash-safe",
+          "yaw": 90,
+          "loot": {
+            "container": "office-safe",
+            "mix": {
+              "tables": {
+                "keepsakes": 0.4,
+                "household": 0.6,
+                "till": 0.4
+              },
+              "empty": 0.2,
+              "each": true
+            },
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "medical-crate",
+          "pos": [253.2, 0.15, 95],
+          "id": "market-loot-aid-kit-1",
+          "loot": {
+            "container": "medical-crate",
+            "mix": {
+              "tables": {
+                "medical": 1,
+                "personal-kit": 0.4
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "medical-crate",
+          "pos": [241.6, 0.15, 94.9],
+          "id": "market-loot-aid-kit-2",
+          "loot": {
+            "container": "medical-crate",
+            "mix": {
+              "tables": {
+                "medical": 1,
+                "personal-kit": 0.4
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "medical-crate",
+          "pos": [53, 0.15, 128.6],
+          "id": "pharmacy-loot-stock-kit",
+          "loot": {
+            "container": "medical-crate",
+            "mix": {
+              "tables": {
+                "medical": 1,
+                "medical-loot": 0.5
+              },
+              "empty": 0.15,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "medical-crate",
+          "pos": [57.4, 0.15, 121.6],
+          "id": "pharmacy-loot-receiving-kit",
+          "loot": {
+            "container": "medical-crate",
+            "mix": {
+              "tables": {
+                "medical": 1,
+                "medical-loot": 0.5
+              },
+              "empty": 0.15,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "medicine-cabinet",
+          "pos": [50.4, 0.15, 110.12],
+          "id": "pharmacy-loot-wall-cabinet-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "medicine-cabinet",
+          "pos": [51, 0.15, 109.88],
+          "id": "pharmacy-loot-wall-cabinet-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "crash-cart",
+          "pos": [55.3, 0.15, 111.6],
+          "id": "pharmacy-loot-cart",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [227.2, 0.15, 65.3],
+          "id": "liquor-loot-safe",
+          "yaw": 180,
+          "loot": {
+            "container": "office-safe",
+            "mix": {
+              "tables": {
+                "keepsakes": 0.3,
+                "bar": 0.7,
+                "till": 0.4
+              },
+              "empty": 0.2,
+              "each": true
+            },
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "tool-chest",
+          "pos": [322.4, 0.15, 65.5],
+          "id": "gas-loot-tool-chest",
+          "yaw": 180,
+          "loot": {
+            "container": "tool-cabinet",
+            "mix": {
+              "tables": {
+                "depot-mechanic": 1,
+                "port-fuel": 0.6
+              },
+              "empty": 0.1,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [316.4, 0.15, 51.2],
+          "id": "gas-loot-toolbox",
+          "loot": {
+            "container": "toolbox",
+            "mix": {
+              "tables": {
+                "depot-mechanic": 1,
+                "hand-tools": 0.5
+              },
+              "empty": 0.2
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [43.3, 0.15, 177],
+          "id": "pawn-loot-safe",
+          "yaw": 180,
+          "loot": {
+            "container": "office-safe",
+            "mix": {
+              "tables": {
+                "keepsakes": 0.6,
+                "craftwork": 0.6,
+                "till": 0.3
+              },
+              "empty": 0.2,
+              "each": true
+            },
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [183.6, 3.75, 41],
+          "id": "grocery-loot-flat-case",
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.5
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [169.6, -9.7, 149.4],
+          "id": "subway-loot-lost-case-1",
+          "yaw": 15,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "electronics": 0.3,
+                "craftwork": 0.25
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [176.6, -9.7, 149.2],
+          "id": "subway-loot-lost-case-2",
+          "yaw": -20,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "electronics": 0.3,
+                "craftwork": 0.25
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [176.6, -9.7, 152.8],
+          "id": "subway-loot-lost-bag",
+          "yaw": 40,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "electronics": 0.3,
+                "craftwork": 0.25
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "footlocker",
+          "pos": [247.6, -9.7, 148.8],
+          "id": "subway-loot-police-locker",
+          "loot": {
+            "container": "footlocker",
+            "mix": {
+              "tables": {
+                "rigs": 0.6,
+                "medical": 0.5,
+                "personal-kit": 0.6
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "ammo-crate",
+          "pos": [254.4, -9.7, 148.9],
+          "id": "subway-loot-police-ammo"
+        },
+        {
+          "type": "prefab",
+          "prefab": "weapon-crate",
+          "pos": [131.6, 0.17, 125.8],
+          "id": "checkpoint-loot-arms",
+          "yaw": 43,
+          "loot": {
+            "container": "weapon-crate",
+            "mix": {
+              "tables": {
+                "weapons": 0.5,
+                "attachments": 0.4,
+                "ammo": 1
+              },
+              "empty": 0.1,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "ammo-crate",
+          "pos": [132.4, 0.17, 121.4],
+          "id": "checkpoint-loot-ammo",
+          "yaw": -137
+        },
+        {
+          "type": "prefab",
+          "prefab": "medical-crate",
+          "pos": [152.9, 0.17, 129.6],
+          "id": "plaza-loot-tent-kit",
+          "loot": {
+            "container": "medical-crate",
+            "mix": {
+              "tables": {
+                "medical": 1
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [162.6, 0.17, 140.4],
+          "id": "plaza-loot-tent-bag",
+          "yaw": 30,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "rigs": 0.4
+              },
+              "empty": 0.2,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [168.6, 0.16, 290],
+          "id": "bus-lot-loot-case-1",
+          "yaw": 25,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.6
+              },
+              "empty": 0.25,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "suitcase",
+          "pos": [194.6, 0.16, 305.4],
+          "id": "bus-lot-loot-case-2",
+          "yaw": -40,
+          "loot": {
+            "container": "suitcase",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.6
+              },
+              "empty": 0.25,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [186.6, 0.16, 291],
+          "id": "bus-lot-loot-bag-1",
+          "yaw": 80,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.6
+              },
+              "empty": 0.25,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [176, 0.16, 305.2],
+          "id": "bus-lot-loot-bag-2",
+          "yaw": 10,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.6
+              },
+              "empty": 0.25,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [226.4, 0.15, 121.8],
+          "id": "alley-loot-toolbox-1",
+          "yaw": 90,
+          "loot": {
+            "container": "toolbox",
+            "mix": {
+              "tables": {
+                "hand-tools": 1
+              },
+              "empty": 0.25
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [215.4, 0.15, 162.8],
+          "id": "alley-loot-toolbox-2",
+          "yaw": 90,
+          "loot": {
+            "container": "toolbox",
+            "mix": {
+              "tables": {
+                "hand-tools": 1
+              },
+              "empty": 0.25
+            }
+          }
+        }
+      ]
     }
   ],
   "generated": {
@@ -91951,16 +97754,23 @@
       "environment": "bed72e2d2df0",
       "terrain": "b121e3f4d69c",
       "hearingScale": "fbccebab4a05",
+      "scavStartShare": "7177575ab526",
+      "scavPerSlot": "da4b9237bacc",
+      "pmcs": "c0de4c21eed7",
       "zones": "48259f08cf0d"
     },
     "groups": {
       "spawns": "edfd3278903f",
+      "ai/scavs-at-the-places": "54e6b6283ffb",
+      "ai/roaming-scavs": "89514ae1f506",
+      "ai/points-of-interest": "cd752605178b",
+      "ai": "b9ae3b4b3576",
       "blocks": "79012e97ff9b",
       "road-skins": "8339bca40c52",
       "subway/subway-platforms/subway-mezzanine-stair": "af1906d97b36",
       "subway/subway-platforms/subway-bridge-stair-n": "39da056099d6",
       "subway/subway-platforms/subway-bridge-stair-s": "b1a3f4ca3eab",
-      "subway/subway-platforms": "ea882b8666cb",
+      "subway/subway-platforms": "cee7b601e10f",
       "subway/subway-mezzanine/subway-plaza-entrance": "da05f8d5a92e",
       "subway/subway-mezzanine/subway-hotel-entrance": "17f0f1661a99",
       "subway/subway-mezzanine/subway-pocket-entrance": "628a55efc5aa",
@@ -91970,52 +97780,52 @@
       "plaza": "87ed30c09a08",
       "markings": "fae1e10004c6",
       "street-furniture": "dd626f6dc662",
-      "places/hotel/hotel-structure": "e3b307c6ad37",
-      "places/hotel/hotel-furniture": "bb44f57f1bf6",
+      "places/hotel/hotel-structure": "ba5f2b27b007",
+      "places/hotel/hotel-furniture": "51b1554e9f74",
       "places/hotel/hotel-court": "8cc4f954bc40",
       "places/hotel/hotel-outside": "dffb6889f41e",
       "places/hotel": "b1aff7e00db1",
-      "places/office/office-structure": "13571b591db5",
-      "places/office/office-furniture": "126a426e1223",
+      "places/office/office-structure": "41b625b7c2d1",
+      "places/office/office-furniture": "15419d0a1684",
       "places/office/office-outside": "e2659ffec3b2",
       "places/office": "ecef38c9229b",
-      "places/bank/bank-ground": "8ef08fb76fe7",
-      "places/bank/bank-vault": "c9629ed655d4",
+      "places/bank/bank-ground": "ddcd501b9519",
+      "places/bank/bank-vault": "2b470e7d70be",
       "places/bank/bank-outside": "a3b2c7713f09",
       "places/bank": "efb0ead9b093",
       "places/supermarket/market-structure": "5c80e76c2560",
-      "places/supermarket/market-furniture": "ec84a2679403",
+      "places/supermarket/market-furniture": "bae6cc5e1a34",
       "places/supermarket/market-outside": "b5b08fd07b4f",
       "places/supermarket": "029d46bd2e2a",
       "places/garage/garage-structure": "e1458ced30f8",
-      "places/garage/garage-cars": "db9a3fecd3e1",
+      "places/garage/garage-cars": "b6d58fbc3e9c",
       "places/garage/garage-bridge": "e37eb8dad530",
       "places/garage/garage-outside": "7aef259f2359",
       "places/garage": "3899b7128ce6",
       "places/pharmacy/pharmacy-building": "c22c48cb5741",
-      "places/pharmacy/pharmacy-furniture": "d2c48c916742",
+      "places/pharmacy/pharmacy-furniture": "52fa2860a1f8",
       "places/pharmacy": "768a621f2793",
       "places/liquor/liquor-building": "c962dc5b6cce",
-      "places/liquor/liquor-furniture": "e94333102c17",
+      "places/liquor/liquor-furniture": "b06db2850824",
       "places/liquor": "602149caadae",
-      "places/gas/gas-building": "968ba3835edc",
-      "places/gas/gas-furniture": "006bf853da47",
+      "places/gas/gas-building": "dc0edea1328e",
+      "places/gas/gas-furniture": "590fa3369019",
       "places/gas": "7e102fbab868",
       "places/restaurant/restaurant-building": "ec64f7336386",
-      "places/restaurant/restaurant-furniture": "ec5a17588396",
+      "places/restaurant/restaurant-furniture": "640150474450",
       "places/restaurant": "adb18ea79bc6",
       "places/laundromat/laundromat-building": "cd0135e1e6ec",
-      "places/laundromat/laundromat-furniture": "7ebb8b9498a1",
+      "places/laundromat/laundromat-furniture": "ca8d069f4403",
       "places/laundromat": "4e95341d4f18",
       "places/pawn/pawn-building": "2da508124cea",
-      "places/pawn/pawn-furniture": "3cd18c3a6ec0",
+      "places/pawn/pawn-furniture": "400d564b6c6e",
       "places/pawn": "13b2c1224d35",
       "places/phone-repair/phone-repair-building": "714f34730ff4",
-      "places/phone-repair/phone-repair-furniture": "2f91706b42cd",
+      "places/phone-repair/phone-repair-furniture": "dc3e3c0f96c4",
       "places/phone-repair": "81df8f185fae",
       "places/bus-lot": "15c7b5fa7466",
       "places/grocery/grocery-building": "3ad4e9e30934",
-      "places/grocery/grocery-furniture": "b617b11f4fac",
+      "places/grocery/grocery-furniture": "4b50e83ddb2c",
       "places/grocery": "6b431cc7d5e5",
       "places/n1-a": "c258ccc80cf8",
       "places/n2-a": "5196b600f193",
@@ -92043,16 +97853,20 @@
       "places/ce-c": "9ccea7a267bb",
       "places/nw-b": "5f97960eb439",
       "places": "5e8e545596b6",
-      "service-alley": "1173f0dc228c",
-      "plaza-cover": "8f8ad0620bdc",
-      "yards": "8f162df8f806",
-      "checkpoint": "cd05c95ad83c",
+      "service-alley": "4ad1c17e6749",
+      "plaza-cover": "6d306cb37947",
+      "yards": "ff30c2ab7c03",
+      "street-traffic": "e0cd03cd1916",
+      "motor-pool": "f205b2d91c6a",
+      "street-gaps": "b8de7366de4a",
+      "checkpoint": "367dfa3c92d5",
       "cordon": "437decaf3944",
       "spawn-cover": "6aea9db9b262",
       "line-breakers": "4ef245e88acf",
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
-      "map-labels": "9d4c48ffdc03"
+      "map-labels": "9d4c48ffdc03",
+      "loot-furniture": "c0a41794917e"
     }
   }
 }

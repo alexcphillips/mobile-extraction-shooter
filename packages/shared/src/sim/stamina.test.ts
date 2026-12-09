@@ -126,11 +126,11 @@ describe('stamina (BW-4)', () => {
   it('leaves enemies alone', () => {
     const { s, w } = setup();
     const e = spawnCharacter(s, w, 10, 150);
-    e.ai = {} as Character['ai'];
+    e.ai = { skill: {} } as Character['ai'];
     const before = e.stamina;
     for (let i = 0; i < 40 * TICK_RATE; i++)
       step(s, w, TEST_ITEMS, { [e.id]: input({ moveY: 1, sprint: true }) });
     expect(e.stamina).toBe(before);
-    expect(speed(e)).toBeCloseTo(MOVEMENT.sprintSpeed, 5);
+    expect(speed(e)).toBeCloseTo(MOVEMENT.aiSprintSpeed, 5);
   });
 });

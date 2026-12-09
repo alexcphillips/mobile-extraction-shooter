@@ -1,4 +1,5 @@
 import {
+  MOVEMENT,
   CollisionWorld,
   SOUND_FORMAT_VERSION,
   createState,
@@ -16,7 +17,7 @@ import { loadItems, loadSounds } from '../content';
 import { SoundCues } from './cues';
 import { GAME_SOUNDS } from './sound-ids';
 import type { PlaceOptions, SoundPlayer } from './sounds';
-import { DISTANT_SHOT, place, placeShot, type Placement } from './spatial';
+import { DISTANT_SHOT, place, placeShot, placeStep, type Placement } from './spatial';
 import { envelope, renderSound } from './synth';
 
 const RATE = 8000;
@@ -190,6 +191,25 @@ describe('sound cues', () => {
     // 7 m at 3.5 m/s, a step every 1.45 m, the first 0.9 m after setting off.
     expect(steps.length).toBe(5);
     expect(steps.every((s) => !s.at)).toBe(true);
+  });
+
+  it('tells an enemy running from one walking, muffled as a step behind a wall', () => {
+    const { sim, player, enemy, played, cues } = setup();
+    const heard = (speed: number) => {
+      played.length = 0;
+      enemy.vz = speed;
+      for (let i = 0; i < 60; i++) cues.tick(sim, player, 0);
+      return new Set(played.map((p) => p.id));
+    };
+    expect(heard(MOVEMENT.walkSpeed)).toEqual(new Set([GAME_SOUNDS.footstep]));
+    expect(heard(MOVEMENT.sprintSpeed)).toEqual(new Set([GAME_SOUNDS.footstepRun]));
+    const l = { x: 0, y: 0, z: 0, yaw: 0 };
+    const step = { gain: 0, pan: 0, cutoff: 0 };
+    const other = { gain: 0, pan: 0, cutoff: 0 };
+    placeStep(step, l, 0, 0, -10, 50, true);
+    place(other, l, 0, 0, -10, 50, true);
+    expect(step.gain).toBeGreaterThan(other.gain);
+    expect(step.cutoff).toBeGreaterThan(other.cutoff);
   });
 
   it("plays a shot from where it was, suppressed when it's quieter than the gun", () => {

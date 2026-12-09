@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "id": "bandage-use",
-  "name": "Bandage or splint",
+  "name": "Bandage",
   "gain": 0.8,
   "range": 12,
   "pitchJitter": 0.05,

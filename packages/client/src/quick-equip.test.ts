@@ -114,7 +114,7 @@ describe('quick equip', () => {
     expect(p.gear.primary1).toBeNull();
   });
 
-  it('carries meds: a heal, surgery, a tourniquet over bandages, a splint', () => {
+  it('carries meds: a heal, surgery, a tourniquet over bandages', () => {
     const p = profile([
       one('m12-patrol-rig'),
       one('field-first-aid-kit'),
@@ -122,18 +122,12 @@ describe('quick equip', () => {
       one('bandage'),
       one('bandage'),
       one('cat-tourniquet'),
-      one('splint'),
     ]);
     expect(quickEquip(p, items)).toBe('equipped');
     const carried = [...p.gear.pockets.items, ...(p.gear.rig?.grid?.items ?? [])].map(
       (g) => g.item.item,
     );
-    expect(carried.sort()).toEqual([
-      'cat-tourniquet',
-      'field-first-aid-kit',
-      'splint',
-      'surgery-kit',
-    ]);
+    expect(carried.sort()).toEqual(['cat-tourniquet', 'field-first-aid-kit', 'surgery-kit']);
     // Without the tourniquet, two bandages.
     const q = profile([one('m12-patrol-rig'), one('bandage'), one('bandage'), one('bandage')]);
     quickEquip(q, items);

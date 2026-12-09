@@ -418,7 +418,7 @@ describe('PMC fighting', () => {
 
 describe('PMC grenades', () => {
   /** A seed whose squad throws behind the wall within the test's time (re-pick if moves change). */
-  const THROWS = 14;
+  const THROWS = 17;
   /** A squad of n carrying `kit` each, standing `dist` m north of a 3 m wall you hide 2 m behind. */
   function behindWall(
     seed: number,

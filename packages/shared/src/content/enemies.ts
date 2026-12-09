@@ -39,8 +39,8 @@ const skillSchema = z.strictObject({
    */
   fov: finite.refine((n) => n >= 30 && n <= 180, 'must be from 30 to 180').optional(),
   /**
-   * How erratic it moves, 0–1 (AI rework session 2, scavs): sudden stops, crouches and
-   * short sprints at random while walking about, and random crouches while fighting. 1 is
+   * How erratic it moves, 0–1 (AI rework session 2, scavs): sudden stops at random
+   * while walking about, and random crouches while fighting. 1 is
    * about one every AI.quirkEvery seconds. Left out, 0: never.
    */
   erratic: fraction.optional(),
@@ -89,6 +89,11 @@ const skillSchema = z.strictObject({
    * running from grenades and rushing a reload or heal sprint for everyone that does them.)
    */
   sprints: z.boolean().optional(),
+  /**
+   * Walks whenever it's calm and to gunfire it's checking, however far (the user's call,
+   * scavs): with sprints, it still runs hunting someone or catching up with its group.
+   */
+  walksAbout: z.boolean().optional(),
   /**
    * Its target breaking line of sight, the chance it decides to rush its position at a
    * sprint, as if it had heard a reload (2026-11-08, PMCs): one of a squad at a time.
@@ -149,7 +154,7 @@ const skillSchema = z.strictObject({
    */
   pinFlank: z.strictObject({ after: positive, within: positive }).optional(),
   /**
-   * Treats itself (2026-11-08, PMCs): bandages bleeding, splints a broken limb and uses a
+   * Treats itself (2026-11-08, PMCs): bandages bleeding and uses a
    * medkit when badly hurt, from what it carries, never a surgery kit. Calm, whenever it
    * needs to; fighting, only out of its target's sight, in cover nearby if there is any.
    */

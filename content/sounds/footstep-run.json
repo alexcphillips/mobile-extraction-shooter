@@ -1,0 +1,54 @@
+{
+  "formatVersion": 1,
+  "id": "footstep-run",
+  "name": "Running footstep",
+  "gain": 1.0,
+  "range": 50,
+  "pitchJitter": 0.12,
+  "layers": [
+    {
+      "source": "noise",
+      "color": "brown",
+      "at": 0,
+      "attack": 0.001,
+      "hold": 0.005,
+      "decay": 0.1,
+      "curve": 2,
+      "gain": 1.0,
+      "filter": {
+        "type": "lowpass",
+        "freq": [650, 180],
+        "q": 0.8
+      }
+    },
+    {
+      "source": "noise",
+      "color": "pink",
+      "at": 0,
+      "attack": 0.001,
+      "hold": 0.005,
+      "decay": 0.09,
+      "curve": 2,
+      "gain": 1.7,
+      "filter": {
+        "type": "bandpass",
+        "freq": [1000, 700],
+        "q": 0.8
+      }
+    },
+    {
+      "source": "noise",
+      "color": "pink",
+      "at": 0.012,
+      "attack": 0.002,
+      "hold": 0.004,
+      "decay": 0.09,
+      "gain": 0.7,
+      "filter": {
+        "type": "bandpass",
+        "freq": [2200, 1800],
+        "q": 0.9
+      }
+    }
+  ]
+}

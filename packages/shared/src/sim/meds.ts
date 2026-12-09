@@ -18,7 +18,6 @@ import {
   RIGHT_LEG,
   STOMACH,
   isBleeding,
-  isLimb,
   isVital,
   type Health,
   type Zone,
@@ -43,10 +42,9 @@ export const TREATMENT_ORDER: readonly Zone[] = [
 
 /**
  * The order the heal button picks in: bleeding first (it's the only thing that gets
- * worse by itself), then broken limbs (a splint, which is quick, before surgery), then
- * lost HP.
+ * worse by itself), then broken limbs, then lost HP.
  */
-export const EFFECT_PRIORITY: readonly MedEffect[] = ['bandage', 'splint', 'surgery', 'heal'];
+export const EFFECT_PRIORITY: readonly MedEffect[] = ['bandage', 'surgery', 'heal'];
 
 /** Whether an effect would do something for a zone. */
 export function needs(h: Health, zone: Zone, effect: MedEffect): boolean {
@@ -54,8 +52,6 @@ export function needs(h: Health, zone: Zone, effect: MedEffect): boolean {
   switch (effect) {
     case 'bandage':
       return h.bleeding[zone]!;
-    case 'splint':
-      return isLimb(zone) && hp <= 0 && !h.splinted[zone];
     case 'surgery':
       // A broken limb or a blacked stomach (GZ-3).
       return !isVital(zone) && hp <= 0;
@@ -166,7 +162,7 @@ export function treatments(c: Character, items: ItemDb): MedRef[] {
 /**
  * What the body picker offers for one zone: the first med in reach of each kind that would
  * do something for it, best first (as treatments: bandages, then heals that stop a bleed,
- * splint, surgery, heal). Each ref carries the zone.
+ * surgery, heal). Each ref carries the zone.
  */
 export function treatmentsFor(c: Character, items: ItemDb, zone: Zone): MedRef[] {
   const out: MedRef[] = [];
@@ -293,7 +289,7 @@ function firstCarried(c: Character, id: string, vault: boolean): CarriedRef | nu
  * Uses a carried med once: the effect of finishing its use (startUse and updateMedUse add
  * the use time and canceling). With a zone (chosen in the body picker) it treats only that
  * zone: a heal stops its bleed (bleedCost) and restores its HP, keeping the rest of the pool;
- * if the zone no longer needs it, nothing is used. Without one, a bandage, splint or surgery
+ * if the zone no longer needs it, nothing is used. Without one, a bandage or surgery
  * kit treats one zone, the first in TREATMENT_ORDER that needs it; a heal restores HP down that order, skipping broken
  * limbs, until its pool or the damage runs out. A heal with a bleedCost first stops every
  * bleeding zone, down the same order, for that much of its pool each. Used up, it's removed (never, with the
@@ -333,7 +329,6 @@ export function useMed(c: Character, items: ItemDb, ref: CarriedRef & { zone?: Z
   let left = it.left ?? 1;
   switch (def.effect) {
     case 'bandage':
-    case 'splint':
     case 'surgery':
       treatOne(h, def.effect, zone as Zone);
       left--;
@@ -358,14 +353,10 @@ export function useMed(c: Character, items: ItemDb, ref: CarriedRef & { zone?: Z
   return spend(c, grid, ref.index, it, left);
 }
 
-/** A bandage, splint or surgery kit's one use on a zone. */
+/** A bandage or surgery kit's one use on a zone. */
 function treatOne(h: Health, effect: Exclude<MedEffect, 'heal'>, zone: Zone): void {
   if (effect === 'bandage') h.bleeding[zone] = false;
-  else if (effect === 'splint') h.splinted[zone] = true;
-  else {
-    h.hp[zone] = HEALTH.surgeryHp;
-    h.splinted[zone] = false;
-  }
+  else h.hp[zone] = HEALTH.surgeryHp;
 }
 
 /**

@@ -57,7 +57,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 
 ### Conditions and modifiers
 - **Conditions** narrow what counts, all of them at once (AND only). A kill can be narrowed by map, the zone the killer stood in, the weapon, parts fitted to the gun, range, the killing hit's zone, what the killer wore, and the killer's own state. The other raid kinds can use only what was worn and the player's state, at the moment it counted. The editor offers only what a kind can use, and the content check refuses the rest.
-- **"Broken limb" and "bleeding" are the player's own state**, as in Tarkov's "while suffering from" conditions *(user's call)*. A splinted limb doesn't count as broken.
+- **"Broken limb" and "bleeding" are the player's own state**, as in Tarkov's "while suffering from" conditions *(user's call)*.
 - **Modifiers** on raid objectives: *get out alive* (the raid counts only if they extract), *all in one raid* (eliminate: a raid short of the count counts nothing), and *spoiled by killing* targets (a kill of those spoils that raid's count).
 - **Nothing fails for good** *(user's call)*: a spoiled or short raid only resets that raid's try. Permanent fails cause burnout.
 - Without the *get out alive* modifier, a raid's progress counts even if the player dies.

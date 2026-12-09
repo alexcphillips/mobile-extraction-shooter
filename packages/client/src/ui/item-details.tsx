@@ -71,7 +71,6 @@ const MOST_CONTAINERS = 6;
 const MED_EFFECTS: Record<string, string> = {
   heal: "Restores HP to limbs that aren't broken, from its pool.",
   bandage: 'Stops a limb bleeding.',
-  splint: "Takes away a broken limb's effects. The limb stays at 0 HP.",
   surgery: 'Brings a broken limb back to 1 HP.',
 };
 

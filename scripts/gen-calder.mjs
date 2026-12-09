@@ -11,9 +11,11 @@
 //   node scripts/gen-calder.mjs [--dry-run] [--reclaim <key>,… | all] [--dump <file>]
 //
 // Map meters: x east 0..W, z south 0..D, y up; the blocks stand SLAB above the roadway.
+import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeGenerated, writeOnce } from './mapkit/generated.mjs';
+import { importTs, readContent } from './mapkit/import-ts.mjs';
 import { box, drawn, group, label, prefab, r2, yawAlongX } from './mapkit/nodes.mjs';
 import { union } from './mapkit/rooms.mjs';
 import { terrainGrid } from './mapkit/terrain.mjs';
@@ -24,9 +26,17 @@ import { SHUT_TOP, shutFront, tower } from './calder-blocks.mjs';
 import { checkpoint as checkpointNodes } from './calder-checkpoint.mjs';
 import { garage } from './calder-garage.mjs';
 import { hotel } from './calder-hotel.mjs';
+import {
+  CALDER_PMCS,
+  CALDER_SCAV_PER_SLOT,
+  CALDER_SCAV_START_SHARE,
+  calderAi,
+} from './calder-ai.mjs';
+import { calderLoot, lootFurniture } from './calder-loot.mjs';
 import { market } from './calder-market.mjs';
 import { office } from './calder-office.mjs';
 import { plaza as plazaCover } from './calder-plaza.mjs';
+import { motorPool, streetGaps, streetTraffic } from './calder-streets.mjs';
 import { shop } from './calder-shops.mjs';
 import { LEVEL, openings, SPACES, subway, terrainHoles } from './calder-subway.mjs';
 
@@ -34,6 +44,7 @@ const ROOT = resolve(import.meta.dirname, '..');
 const MAP_FILE = resolve(ROOT, 'content/maps/calder.json');
 const RAID_FILE = resolve(ROOT, 'content/raids/calder.json');
 const argv = process.argv.slice(2);
+const lib = await importTs();
 const { W, D, WALK } = P;
 
 /** The curb: blocks (sidewalks and all) stand this far above the roadway. */
@@ -560,9 +571,13 @@ const map = {
   environment: { sky: '#a9b4bb', fogNear: 55, fogFar: 150 },
   terrain: ground.node(C.asphalt, [...terrainHoles(ORIGIN, CELL), ...bankHoles(ORIGIN, CELL)]),
   hearingScale: 0.6,
+  scavStartShare: CALDER_SCAV_START_SHARE,
+  scavPerSlot: CALDER_SCAV_PER_SLOT,
+  pmcs: CALDER_PMCS,
   zones,
   nodes: [
     group('Spawns', spawns),
+    calderAi(),
     group('Blocks', blocks),
     group('Road skins', roadSkins),
     group('Subway', subway(SLAB)),
@@ -574,6 +589,9 @@ const map = {
     alley(SLAB),
     plazaCover(SLAB),
     group('Yards', yards),
+    group('Street traffic', streetTraffic()),
+    group('Motor pool', motorPool(SLAB)),
+    group('Street gaps', streetGaps(SLAB)),
     group('Checkpoint', checkpoint),
     group('Cordon', cordon),
     group('Spawn cover', spawnCover),
@@ -583,6 +601,7 @@ const map = {
     group('Map labels', labels),
   ],
 };
+map.nodes.push(lootFurniture(map.nodes));
 
 const raid = {
   formatVersion: 1,
@@ -594,6 +613,14 @@ const raid = {
   tags: ['test'],
   dev: true,
 };
+
+// The loot pass last, over everything built (scripts/calder-loot.mjs).
+{
+  const files = {};
+  for (const f of readdirSync(resolve(ROOT, 'content/prefabs')))
+    if (f.endsWith('.json')) files[`content/prefabs/${f}`] = readContent(`prefabs/${f}`);
+  calderLoot(map.nodes, lib, lib.loadById(lib.PREFAB_FORMAT, files));
+}
 
 await writeGenerated({ file: MAP_FILE, map, by: fileURLToPath(import.meta.url), root: ROOT, argv });
 await writeOnce({ file: RAID_FILE, doc: raid, root: ROOT, argv });

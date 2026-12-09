@@ -25,7 +25,7 @@ import {
   throwable,
   type Grenade,
 } from './grenades';
-import { HEALTH, LEFT_ARM, RIGHT_LEG, TOTAL_HP, isLimb, totalHp, type Zone } from './health';
+import { HEALTH, LEFT_ARM, RIGHT_LEG, TOTAL_HP, totalHp } from './health';
 import { zoneToTreat, type MedRef } from './meds';
 import { createCharacterHit, raycastCharacters } from './hit-zones';
 import { MOVEMENT } from './movement';
@@ -190,6 +190,15 @@ export const AI = {
    */
   noiseSprint: 20,
   travelSprint: 35,
+  /**
+   * Nobody sprints blind into a room (the user's call): with a doorway this far ahead on its
+   * path, or, hunting someone thought to be within blindNear, a corner it can't see round,
+   * it drops to a walk until blindWalk seconds after, coming through aimed if hunting. Not
+   * running from a grenade or to cover, nor a charger (Jug).
+   */
+  blindAhead: 5,
+  blindNear: 15,
+  blindWalk: 2.5,
   /** Turning speed in radians per second, calm and on edge. */
   turnRate: 2.5,
   alertTurnRate: 6,
@@ -200,13 +209,13 @@ export const AI = {
   calmTime: 3,
   /**
    * Erratic movement (AI rework session 2, scavs): with skill.erratic 1, a quirk about
-   * every quirkEvery seconds (×0.5–1.5) while walking about: a stop or a short sprint, each
-   * lasting its range in seconds; never a crouch-walk. While fighting only crouches, as often.
+   * every quirkEvery seconds (×0.5–1.5) while walking about: a stop lasting its range in
+   * seconds; never a sprint (the user's call: a sprint means something) nor a crouch-walk.
+   * While fighting only crouches, as often.
    */
   quirkEvery: 6,
   quirkStop: [0.6, 1.8] as const,
   quirkCrouch: [1.2, 3] as const,
-  quirkSprint: [0.8, 2] as const,
   /** Spots to check when searching, each within searchRadius of where you were last seen. */
   searchSpots: 3,
   searchRadius: 12,
@@ -767,8 +776,8 @@ export interface AiState {
    */
   flee?: { grenade: number; x: number; y: number; z: number } | null;
   /**
-   * An erratic enemy's current quirk (AI rework session 2, skill.erratic): 'stop', 'crouch'
-   * or 'sprint' for quirkTime more seconds; quirkNext counts down to the next. Missing
+   * An erratic enemy's current quirk (AI rework session 2, skill.erratic): 'stop' or
+   * 'crouch' for quirkTime more seconds; quirkNext counts down to the next. Missing
    * (older saves, and enemies that aren't erratic) is none.
    */
   quirk?: Quirk | null;
@@ -866,6 +875,8 @@ export interface AiState {
    * close the gap). Missing is false.
    */
   aggro?: boolean;
+  /** Seconds left walking, not sprinting, past a blind doorway or corner. Missing is 0. */
+  blindFor?: number;
   /** On open ground, as it last looked (a leaving squad sprints across it). Missing is false. */
   open?: boolean;
   /** Where it last saw its target (AI-8: what it suppresses). Missing until it has. */
@@ -952,7 +963,7 @@ export interface AiState {
   } | null;
 }
 
-export type Quirk = 'stop' | 'crouch' | 'sprint';
+export type Quirk = 'stop' | 'crouch';
 
 export interface PatrolDef {
   points: readonly { x: number; y: number; z: number; wait: number; radius: number }[];
@@ -1459,6 +1470,67 @@ function sprintFar(ai: AiState, d: number, from: number): void {
   wishX /= w;
   wishZ /= w;
   ai.input.sprint = true;
+}
+
+/** As sprintFar, for getting about calm or to gunfire: not an enemy that walks those. */
+function sprintAbout(ai: AiState, d: number, from: number): void {
+  if (!ai.skill.walksAbout) sprintFar(ai, d, from);
+}
+
+/** Drops a sprint to a walk for a doorway or blind corner ahead (AI.blindAhead). */
+function slowForBlind(state: SimState, c: Character, ai: AiState, world: CollisionWorld): void {
+  if (ai.blindFor) ai.blindFor = Math.max(0, ai.blindFor - DT);
+  if (ai.flee || ai.toss || ai.skill.charge || ai.activity === 'takeCover') return;
+  const hunting =
+    (ai.awareness === 'alert' && !ai.seesTarget) ||
+    ai.activity === 'investigate' ||
+    ai.activity === 'search';
+  if (
+    ai.input.sprint &&
+    // At once as it sets off, then on its perception ticks.
+    (!c.sprinting || (state.tick + c.id) % AI.perceiveEvery === 0) &&
+    blindAhead(c, ai, world, hunting)
+  )
+    ai.blindFor = AI.blindWalk;
+  if (!ai.blindFor) return;
+  ai.input.sprint = false;
+  if (hunting && !c.using && (wishX !== 0 || wishZ !== 0)) ai.input.aim = true;
+}
+
+/** Whether its path, in the next AI.blindAhead meters, has a doorway or (hunting) a corner it can't see round. */
+function blindAhead(c: Character, ai: AiState, world: CollisionWorld, hunting: boolean): boolean {
+  if (!ai.hasGoal) return false;
+  const corners = hunting && Math.hypot(ai.focusX - c.x, ai.focusZ - c.z) < AI.blindNear;
+  const eye = eyeHeight(c);
+  const step = 0.5;
+  let x = c.x;
+  let y = c.y;
+  let z = c.z;
+  let gone = 0;
+  for (let i = ai.pathIndex * 3; i + 2 < ai.path.length; i += 3) {
+    const dx = ai.path[i]! - x;
+    const dy = ai.path[i + 1]! - y;
+    const dz = ai.path[i + 2]! - z;
+    const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / step));
+    for (let k = 1; k <= n; k++) {
+      const px = x + (dx * k) / n;
+      const py = y + (dy * k) / n;
+      const pz = z + (dz * k) / n;
+      for (let j = 0; j < world.doors.length; j++) {
+        const d = world.doors[j]!;
+        if (Math.abs(d.x - px) > d.width || Math.abs(d.z - pz) > d.width) continue;
+        if (Math.abs(d.y - py) > 1 || world.isDoorGone(j)) continue;
+        if (world.doorDistance(j, false, px, pz) < step) return true;
+      }
+      if (corners && !clearLine(world, c.x, eye, c.z, px, py + AI.watchHeight, pz)) return true;
+      gone += Math.hypot(dx, dz) / n;
+      if (gone >= AI.blindAhead) return false;
+    }
+    x += dx;
+    y += dy;
+    z += dz;
+  }
+  return false;
 }
 
 /**
@@ -2260,7 +2332,7 @@ function behave(
         const r = moveTo(state, c, ai, nav, ai.legX, ai.legY, ai.legZ, AI.walkPace, false, arrive);
         faceYaw = moveYaw;
         if (r === 'moving') {
-          sprintFar(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
+          sprintAbout(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
           break;
         }
         if (wait > 0) {
@@ -2309,7 +2381,7 @@ function behave(
           );
           faceYaw = moveYaw;
           if (r === 'moving') {
-            sprintFar(ai, Math.hypot(ai.homeX - c.x, ai.homeZ - c.z), AI.travelSprint);
+            sprintAbout(ai, Math.hypot(ai.homeX - c.x, ai.homeZ - c.z), AI.travelSprint);
             break;
           }
           // As close as it gets (a long way round that runs out of search, or a spot it
@@ -2352,7 +2424,7 @@ function behave(
         faceYaw = moveYaw;
         // Rushing toward gunfire or a blast; footsteps and glimpses are walked up to.
         if (r === 'moving' && ai.cautious)
-          sprintFar(ai, Math.hypot(ai.focusX - c.x, ai.focusZ - c.z), AI.noiseSprint);
+          sprintAbout(ai, Math.hypot(ai.focusX - c.x, ai.focusZ - c.z), AI.noiseSprint);
         if (r !== 'moving') {
           ai.activity = 'scan';
           ai.timer = AI.scanTime;
@@ -2968,7 +3040,7 @@ function behave(
           if (r === 'moving') {
             faceYaw = moveYaw;
             sprintOpen(ai);
-            sprintFar(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
+            sprintAbout(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
             break;
           }
           if (!inExtraction(state, c, sq)) {
@@ -2992,6 +3064,7 @@ function behave(
     }
 
   const input = ai.input;
+  slowForBlind(state, c, ai, world);
   if (ai.skill.erratic) quirks(state, ai);
   // Staggered by a heavy round (AI-8): no firing, sprinting or sliding, and slowed.
   if ((ai.stagger ?? 0) > 0) {
@@ -3013,8 +3086,7 @@ function behave(
 
 /**
  * An erratic enemy's quirks (AI rework session 2, scavs; design.md → AI → Scavs): now and
- * then, while walking about, it stops dead or breaks into a short sprint (never sneaking
- * about crouched); while fighting it drops into a crouch. Changes this tick's wish and stance only, so
+ * then, while walking about, it stops dead (never sneaking about crouched); while fighting it drops into a crouch. Changes this tick's wish and stance only, so
  * whatever it was doing carries on afterwards.
  */
 function quirks(state: SimState, ai: AiState): void {
@@ -3040,9 +3112,7 @@ function quirks(state: SimState, ai: AiState): void {
     ai.quirkNext = every * nextRange(state.rng, 0.5, 1.5);
     const [quirk, range] = fighting
       ? (['crouch', AI.quirkCrouch] as const)
-      : nextFloat(state.rng) < 0.5
-        ? (['stop', AI.quirkStop] as const)
-        : (['sprint', AI.quirkSprint] as const);
+      : (['stop', AI.quirkStop] as const);
     ai.quirk = quirk;
     ai.quirkTime = nextRange(state.rng, range[0], range[1]);
   }
@@ -3052,11 +3122,6 @@ function quirks(state: SimState, ai: AiState): void {
     ai.stuck = 0;
   } else if (ai.quirk === 'crouch') {
     ai.input.crouch = true;
-  } else if (moving) {
-    const d = Math.hypot(wishX, wishZ);
-    wishX /= d;
-    wishZ /= d;
-    ai.input.sprint = true;
   }
 }
 
@@ -3142,24 +3207,21 @@ function treating(
 
 /**
  * The med to use now, if it carries one in reach (pockets, then rig): a bandage while
- * bleeding, a splint for a broken limb, a medkit when below HEAL's shares. Never a surgery
- * kit. Null when nothing it carries is called for.
+ * bleeding, a medkit when below HEAL's shares. Never a surgery kit. Null when nothing it carries is called for.
  */
 function pickMed(c: Character, items: ItemDb): MedRef | null {
   const h = c.health;
   let bleeding = false;
-  let broken = false;
   let low = totalHp(h) < TOTAL_HP * HEAL.hpShare;
   for (let z = 0; z < h.hp.length; z++) {
     if (h.bleeding[z]) bleeding = true;
-    if (isLimb(z as Zone) && h.hp[z]! <= 0 && !h.splinted[z]) broken = true;
     if (h.hp[z]! > 0 && h.hp[z]! < HEALTH.maxHp[z]! * HEAL.zoneShare) low = true;
   }
   // A medkit only mends a zone with HP left (a broken limb is down to 0).
   if (low && zoneToTreat(h, 'heal') < 0) low = false;
-  if (!bleeding && !broken && !low) return null;
+  if (!bleeding && !low) return null;
   for (const effect of MED_ORDER) {
-    if (effect === 'bandage' ? !bleeding : effect === 'splint' ? !broken : !low) continue;
+    if (effect === 'bandage' ? !bleeding : !low) continue;
     for (let g = 0; g < QUICK_GRIDS; g++) {
       const list = carriedGrid(c.gear, g)?.items;
       if (!list) continue;
@@ -3174,7 +3236,7 @@ function pickMed(c: Character, items: ItemDb): MedRef | null {
 }
 
 /** What an AI treats, in order: no surgery kits (2026-11-08, the user's call). */
-const MED_ORDER = ['bandage', 'splint', 'heal'] as const;
+const MED_ORDER = ['bandage', 'heal'] as const;
 
 // -------------------------------------------------------------------------------- Jug
 
@@ -4643,7 +4705,7 @@ function walkRoute(
   );
   if (r === 'moving') {
     if (sq.leaving) sprintOpen(ai);
-    sprintFar(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
+    sprintAbout(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
     return moveYaw;
   }
   // The end of a path that got only part way (a long way round): on from here.
@@ -4752,7 +4814,7 @@ function lootStep(state: SimState, c: Character, ai: AiState, items: ItemDb, nav
         ROUTES.greed,
       );
       if (r === 'moving') {
-        sprintFar(ai, Math.hypot(t.x - c.x, t.z - c.z), AI.travelSprint);
+        sprintAbout(ai, Math.hypot(t.x - c.x, t.z - c.z), AI.travelSprint);
         return moveYaw;
       }
       if (!lootInReach(state, c, t)) {

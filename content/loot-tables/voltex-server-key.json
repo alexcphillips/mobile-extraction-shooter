@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "voltex-server-key",
+  "name": "Voltex key",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "voltex-server-key",
+      "weight": 1
+    }
+  ]
+}

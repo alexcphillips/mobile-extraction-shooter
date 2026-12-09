@@ -1,0 +1,25 @@
+{
+  "formatVersion": 1,
+  "id": "keepsakes",
+  "name": "Keepsakes",
+  "rolls": [1, 1],
+  "items": [
+    { "item": "handcrafted-music-box", "weight": 18 },
+    { "item": "antique-telescope", "weight": 14 },
+    { "item": "ornate-teacup", "weight": 12 },
+    { "item": "crystal-swan-ornament", "weight": 11 },
+    { "item": "antique-chess-set", "weight": 9 },
+    { "item": "porcelain-koi-fish", "weight": 8 },
+    { "item": "apache-helicopter-model", "weight": 5 },
+    { "item": "cigar-box", "weight": 4 },
+    { "item": "midnight-onyx-fountain-pen", "weight": 5 },
+    { "item": "historical-manuscript", "weight": 4 },
+    { "item": "malachite-money-frog", "weight": 2 },
+    { "item": "ruby-ring", "weight": 1.6 },
+    { "item": "gold-watch", "weight": 2.2 },
+    { "item": "marble-toad-sculpture", "weight": 1.2 },
+    { "item": "bearer-bonds", "weight": 1.1 },
+    { "item": "mantel-clock", "weight": 0.8 },
+    { "item": "diamond-necklace", "weight": 0.8 }
+  ]
+}

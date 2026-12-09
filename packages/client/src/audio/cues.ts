@@ -41,8 +41,8 @@ const STEP = {
   crouch: { range: 10, gain: 0.4 },
   walk: { range: 30, gain: 0.85 },
   sprint: { range: 50, gain: 1 },
-  /** Your own, heard less than others'. */
-  own: 0.45,
+  /** Your own, heard much less than others': they mustn't drown out someone coming. */
+  own: 0.15,
   /** An enemy type's own steps (Jug's) carry this many times as far, at full loudness. */
   heavy: 1.5,
   /** A ladder step every this much climbed. */
@@ -279,9 +279,12 @@ export class SoundCues {
         const kind = crouched ? STEP.crouch : speed > STEP.sprinting ? STEP.sprint : STEP.walk;
         // An enemy type's own steps (AI-8: Jug's clanking plates) carry further.
         const steps = c.look && this.enemies.get(c.look.type)?.steps;
-        if (own) this.sound.play(S.footstep, kind.gain * STEP.own);
-        else if (steps) this.at(steps, c.x, c.y + 0.5, c.z, kind.range * STEP.heavy, 1);
-        else this.at(S.footstep, c.x, c.y + 0.1, c.z, kind.range, kind.gain);
+        // Placed at the chest: from the feet, a curb or a crate would count as a wall.
+        const id = kind === STEP.sprint ? S.footstepRun : S.footstep;
+        const y = c.y + Math.min(CHEST, c.height * 0.75);
+        if (own) this.sound.play(id, kind.gain * STEP.own);
+        else if (steps) this.at(steps, c.x, y, c.z, kind.range * STEP.heavy, 1, false, true);
+        else this.at(id, c.x, y, c.z, kind.range, kind.gain, false, true);
       }
     } else if (c.mode !== 'ladder') {
       // The first step after standing still comes soon.
@@ -376,11 +379,13 @@ export class SoundCues {
     range?: number,
     gain?: number,
     carry = false,
+    step = false,
   ): void {
     const o = this.options;
     o.range = range;
     o.gain = gain;
     o.carry = carry || undefined;
+    o.step = step || undefined;
     // A shot out past its range is heard over the roofs: no long ray for it.
     const l = this.sound.listener;
     const far = carry && range !== undefined && Math.hypot(x - l.x, y - l.y, z - l.z) >= range;

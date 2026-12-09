@@ -7,6 +7,7 @@
 // The vault level stands in terrain holes, as the subway does: its walls run up to the
 // street, its ceilings fill between them, and the block slab above is open only over the two
 // stairs (`bankOpenings`). Its rooms are on the terrain's 2 m cells. Map meters.
+import { DEPOSIT_KEY } from './calder-loot.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';
@@ -160,7 +161,13 @@ export function bank(street) {
   // ------------------------------------------------------------ the vault level
   const below = roomWalls({
     rooms: Object.values(BELOW).map((r) => ({ r, yb: V, yt: 0 })),
-    openings: [op('x', 152, 110, 1.6, V), op('x', 152, 117, 1.6, V), op('z', 120, 150, 2, V, 2.3)],
+    openings: [
+      op('x', 152, 110, 1.6, V),
+      op('x', 152, 117, 1.4, V, 2.2, {
+        door: { color: C.bronze, name: 'Safe deposit room', key: DEPOSIT_KEY },
+      }),
+      op('z', 120, 150, 2, V, 2.3),
+    ],
     inside: C.vault,
     outside: C.vault,
   }).map((n, k) => ({ id: id(`vault-wall-${k + 1}`), ...n }));

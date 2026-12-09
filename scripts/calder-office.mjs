@@ -7,6 +7,7 @@
 // Both enterable floors are a loop of corridors round the elevator core, tenants off it. Voltex,
 // one tenant, has floor 3's north-east wing: sales office, server room and boardroom.
 // Map meters. The ground floor stands on the block slab.
+import { VOLTEX_KEY } from './calder-loot.mjs';
 import { paint } from './mapkit/lettering.mjs';
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
@@ -132,7 +133,9 @@ export function office(street) {
     op('z', 151, 225, 1.6, U3),
     op('x', 208, 153, 2, U3),
     op('x', 208, 169, 2, U3),
-    door('z', 173, 202, U3),
+    op('z', 173, 202, 1.4, U3, 2.2, {
+      door: { color: '#3f7fc4', name: 'Voltex server room', key: VOLTEX_KEY },
+    }),
     op('x', 208, 172, 1.2, U3), // Voltex's own way to its boardroom
     op('z', 151, 215.4, 1.6, U3),
     op('z', 151, 211.4, 1.6, U3),

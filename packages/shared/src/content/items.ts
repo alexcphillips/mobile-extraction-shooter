@@ -1073,7 +1073,7 @@ function isOpticKind(kind: AttachmentKind): boolean {
 }
 
 /** What a med does. Each use treats one zone, the first in TREATMENT_ORDER that needs it. */
-export const MED_EFFECTS = ['bandage', 'splint', 'surgery', 'heal'] as const;
+export const MED_EFFECTS = ['bandage', 'surgery', 'heal'] as const;
 export type MedEffect = (typeof MED_EFFECTS)[number];
 
 const medSchema = z
@@ -1081,8 +1081,7 @@ const medSchema = z
     ...common,
     type: z.literal('med'),
     /**
-     * bandage stops a zone bleeding; splint takes away a broken limb's effects (it stays at
-     * 0 HP and still spills over); surgery brings a broken limb back to 1 HP; heal restores
+     * bandage stops a zone bleeding; surgery brings a broken limb back to 1 HP; heal restores
      * HP to limbs that aren't broken, from a pool.
      */
     effect: z.enum(MED_EFFECTS),
@@ -1568,7 +1567,7 @@ export function defaultSounds(doc: {
       return { swing: 'knife-swing' };
     case 'med':
       return {
-        use: doc.effect === 'bandage' || doc.effect === 'splint' ? 'bandage-use' : 'med-use',
+        use: doc.effect === 'bandage' ? 'bandage-use' : 'med-use',
       };
     case 'repair':
       return { use: 'repair-use' };

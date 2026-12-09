@@ -56,7 +56,6 @@ describe('register', () => {
       'expedition-chest-rig',
       'cascade-assault-pack',
       'field-first-aid-kit',
-      'splint',
       'surgery-kit',
     ]) {
       expect(counts.get(id), id).toBe(3);
