@@ -26,8 +26,8 @@ Enemies that move and fight through the same simulation as players, on any map, 
 
 ### Fights between AI
 
-- **Scavs and PMCs fight each other slower than they fight you** *(the user's call)*. Against another AI, an enemy's settled aim is worse by `AI.vsAiError`, so their fights last long enough to be heard across the map and a PMC squad doesn't empty a place in a few shots. A scav's is worse than a PMC's (`AI.scavVsAiError`), so PMCs win most of their fights with scavs and live on through the raid, rather than being ground down by groups of them. Against a player, aim is unchanged.
-- **Gunfire carries far past where it's loud** *(the user's call: AI fights heard from a distance)*. Past a shot's own falloff, a muffled report carries on several times further (`DISTANT_SHOT` in `packages/client/src/audio/spatial.ts`), so a fight a few hundred meters off is heard and has a direction. Close in, a shot sounds as it always did. Walls muffle only the near report. Like all sound, this is client only. The AI's own hearing is separate (the map's `hearingScale`).
+- **Scavs and PMCs fight each other slower than they fight you** *(the user's call)*. Against another AI, an enemy's settled aim is worse by `AI.vsAiError`, so their fights last long enough to be heard and a PMC squad doesn't empty a place in a few shots. A scav's is worse than a PMC's (`AI.scavVsAiError`), so PMCs win most of their fights with scavs and live on through the raid, rather than being ground down by groups of them. Against a player, aim is unchanged.
+- **Gunfire carries far past where it's loud** *(the user's call: AI fights heard from a distance, but not the whole map's at once)*. Past a shot's own falloff, a muffled report carries on further (`DISTANT_SHOT` in `packages/client/src/audio/spatial.ts`), so a fight well past sight is heard and has a direction. Close in, a shot sounds as it always did. Walls muffle only the near report. Like all sound, this is client only. The AI's own hearing is separate (the map's `hearingScale`).
 
 ### Bosses
 

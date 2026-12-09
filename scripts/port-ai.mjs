@@ -61,7 +61,7 @@ const SECTORS = [
   {
     id: 'containers', // Container Yard
     area: 'fuel',
-    chance: 0.6,
+    chance: 0.3,
     spawns: [
       [304.75, 0, 74.75],
       [304.75, 2.8, 69.75],
@@ -78,7 +78,7 @@ const SECTORS = [
   {
     id: 'docks', // Cargo Docks
     area: 'docks',
-    chance: 1,
+    chance: 0.4,
     spawns: [[452.75, 0, 97.75]],
     stops: [
       [452.75, 0, 97.75],
@@ -143,7 +143,7 @@ const SECTORS = [
   {
     id: 'maintenance', // Maintenance Facility
     area: 'yard',
-    chance: 1,
+    chance: 0.4,
     spawns: [
       [181.75, 0, 261.75],
       [198.25, 0, 197.25],
@@ -176,7 +176,7 @@ const SECTORS = [
   {
     id: 'sheds', // Storage Sheds
     area: 'terminal',
-    chance: 1,
+    chance: 0.4,
     spawns: [
       [426.25, 0, 281.75],
       [477.75, 0, 282.75],
@@ -196,7 +196,7 @@ const SECTORS = [
   {
     id: 'coastguard', // Coast Guard
     area: 'shore',
-    chance: 0.7,
+    chance: 0.3,
     spawns: [
       [137.25, 0, 322.25],
       [136.75, 3.6, 323.25],
@@ -213,7 +213,7 @@ const SECTORS = [
   {
     id: 'substation', // Substation
     area: 'west',
-    chance: 0.7,
+    chance: 0.3,
     spawns: [
       [61.75, 0.2, 40.25],
       [63.25, 3.6, 36.75],
@@ -230,7 +230,7 @@ const SECTORS = [
   {
     id: 'building-site', // Building Site
     area: 'west',
-    chance: 0.6,
+    chance: 0.3,
     spawns: [
       [98.25, 0.3, 166.25],
       [126.25, 0, 186.25],
@@ -247,7 +247,7 @@ const SECTORS = [
   {
     id: 'tugs', // Tug Base
     area: 'docks',
-    chance: 0.6,
+    chance: 0.3,
     spawns: [
       [517.75, 0, 158.75],
       [548.25, 0, 160.25],
@@ -264,7 +264,7 @@ const SECTORS = [
   {
     id: 'club', // Dockers Club
     area: 'shore',
-    chance: 0.6,
+    chance: 0.3,
     spawns: [
       [181.75, 0, 334.75],
       [183.25, 3.2, 335.75],
@@ -289,8 +289,13 @@ const EDGE_ENTRIES = [
   [247.25, 0, 318.75],
 ];
 
-/** A main place's group: fewest and most scavs that come in together. */
-export const PORT_PLACE_GROUP = [2, 3];
+/** A main place's group: how many scavs come in together. */
+export const PORT_PLACE_GROUP = 2;
+/**
+ * The chance in a raid of each scav between the places (roamers, and from the edge). Low: the
+ * user found Port's scavs far too many, so their number was halved, the groups kept.
+ */
+const BETWEEN_CHANCE = 0.2;
 /**
  * The places that hold a group, the biggest; the rest keep one scav. More groups kept PMCs
  * ground down by scavs and doubled the sim's cost (raid runner).
@@ -403,6 +408,7 @@ export function buildAi(h) {
         enemy: 'scav',
         patrol: `pt-${id}`,
         radius: 2,
+        chance: BETWEEN_CHANCE,
       },
     ];
   };
@@ -459,6 +465,7 @@ export function buildAi(h) {
         enemy: 'scav',
         patrol: `pt-${id}`,
         radius: 2,
+        chance: BETWEEN_CHANCE,
       },
     ];
   });

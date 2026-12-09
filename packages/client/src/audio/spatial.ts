@@ -82,13 +82,14 @@ export function place(
 }
 
 /**
- * Gunfire's long tail (the user's call: fights between the AI heard from across the map).
+ * Gunfire's long tail (the user's call: fights between the AI heard from a distance, but not
+ * from the whole map at once).
  * A shot's own falloff (place) is all but silent past half its loudness; past that, a
- * muffled report carries on to `reach` times its loudness (some 400 m for a rifle), fading
+ * muffled report carries on to `reach` times its loudness (some 200 m for a rifle), fading
  * in over from–to of its loudness so the two meet without a bump.
  */
 export const DISTANT_SHOT = {
-  reach: 5,
+  reach: 2.5,
   from: 0.2,
   to: 0.6,
   gain: 0.15,

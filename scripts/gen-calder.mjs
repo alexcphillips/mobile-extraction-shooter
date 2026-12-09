@@ -15,15 +15,19 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeGenerated, writeOnce } from './mapkit/generated.mjs';
 import { box, drawn, group, label, prefab, r2, yawAlongX } from './mapkit/nodes.mjs';
-import { roomWalls, union } from './mapkit/rooms.mjs';
+import { union } from './mapkit/rooms.mjs';
 import { terrainGrid } from './mapkit/terrain.mjs';
 import * as P from './calder-plan.mjs';
 import { bank, bankHoles, bankOpenings } from './calder-bank.mjs';
+import { alley } from './calder-alley.mjs';
+import { SHUT_TOP, shutFront, tower } from './calder-blocks.mjs';
 import { checkpoint as checkpointNodes } from './calder-checkpoint.mjs';
 import { garage } from './calder-garage.mjs';
 import { hotel } from './calder-hotel.mjs';
 import { market } from './calder-market.mjs';
 import { office } from './calder-office.mjs';
+import { plaza as plazaCover } from './calder-plaza.mjs';
+import { shop } from './calder-shops.mjs';
 import { LEVEL, openings, SPACES, subway, terrainHoles } from './calder-subway.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -34,9 +38,6 @@ const { W, D, WALK } = P;
 
 /** The curb: blocks (sidewalks and all) stand this far above the roadway. */
 const SLAB = 0.15;
-/** The ground storey of every enterable place: its shell's height above the slab. */
-const STOREY = 4;
-const ROOF = 0.3;
 
 const C = {
   asphalt: '#3b3e42',
@@ -48,19 +49,6 @@ const C = {
   lot: '#45484c',
   skyline: ['#6d7075', '#7a7c80', '#62666b', '#83817c'],
 };
-
-/** Each place's own look (exteriors.md: its own palette), walls then upper mass. */
-const LOOK = {
-  pharmacy: ['#b9c7c0', '#b9c7c0'],
-  liquor: ['#5a4a5e', '#5a4a5e'],
-  gas: ['#d9d4c8', '#d9d4c8'],
-  restaurant: ['#a86a3c', '#a86a3c'],
-  laundromat: ['#8fa7b8', '#8fa7b8'],
-  pawn: ['#7a6a4a', '#7a6a4a'],
-  'phone-repair': ['#6a7f6a', '#6a7f6a'],
-};
-const FILLER = ['#9c8f80', '#8d7f73', '#a39a8c', '#7f8a8f', '#958a7a', '#88837a'];
-const SHUT = ['#6b625a', '#5e5852', '#736a60', '#665e57'];
 
 // ---------------------------------------------------------------- terrain
 
@@ -321,44 +309,11 @@ for (const b of P.BLOCKS) {
 
 // ---------------------------------------------------------------- places
 
-/** A doorway (or window) in a place's ground storey, from a plan `way`. */
-function opening(p, [side, along, what]) {
-  if (/deck 2/.test(what)) return null;
-  const [x0, z0, x1, z1] = p.r;
-  const window = /window/.test(what);
-  const wide = /bays|ramp|dock/.test(what) ? 4.2 : 2.2;
-  const base = {
-    w: window ? 1.6 : wide,
-    y: window ? SLAB + 1.0 : SLAB,
-    h: window ? 1.1 : /bays|ramp|dock/.test(what) ? 3.4 : 2.4,
-  };
-  if (side === 'n') return { axis: 'x', c: z0, at: x0 + along, ...base };
-  if (side === 's') return { axis: 'x', c: z1, at: x0 + along, ...base };
-  if (side === 'w') return { axis: 'z', c: x0, at: z0 + along, ...base };
-  return { axis: 'z', c: x1, at: z0 + along, ...base };
-}
-
 function place(p, k) {
   const [x0, z0, x1, z1] = p.r;
   const nodes = [];
-  if (p.kind === 'shut') {
-    const color = SHUT[k % SHUT.length];
-    nodes.push(box(x0, z0, x1, z1, SLAB, p.h, color, { id: `${p.id}-mass` }));
-    // boarded windows and a chained door on its street faces: drawn, on the face
-    const boards = '#8a6f4e';
-    const faces = [
-      ['n', z0 - 0.04, x0, x1],
-      ['s', z1 + 0.04, x0, x1],
-    ];
-    for (const [side, z, a, b] of faces)
-      for (let x = a + 2; x + 1.4 <= b - 1.5; x += 4)
-        nodes.push(
-          drawn(x, z - 0.02, x + 1.4, z + 0.02, SLAB + 1.0, SLAB + 2.2, boards, {
-            id: `${p.id}-board-${side}-${Math.round(x)}`,
-          }),
-        );
-    return group(p.id, nodes);
-  }
+  if (p.kind === 'shut')
+    return group(p.id, [...shutFront(p, k, SLAB), ...(tower(p, SHUT_TOP) ?? [])]);
   if (p.lot) {
     nodes.push(drawn(x0, z0, x1, z1, SLAB, SLAB + 0.01, C.lot, { id: `${p.id}-surface` }));
     // the parked buses, angled into bays in two rows, gaps to walk between
@@ -375,75 +330,7 @@ function place(p, k) {
     );
     return group(p.id, nodes);
   }
-  const [wall, mass] = LOOK[p.id] ?? [FILLER[k % FILLER.length], FILLER[k % FILLER.length]];
-  // a low building is one storey to its roof; a taller one a storey, then solid above
-  const shellTop = p.h < SLAB + STOREY + ROOF + 1 ? p.h - ROOF : SLAB + STOREY;
-  nodes.push(
-    ...roomWalls({
-      rooms: [{ r: p.r, yb: SLAB, yt: shellTop }],
-      openings: p.ways.map((w) => opening(p, w)).filter(Boolean),
-      inside: '#c9c4b8',
-      outside: wall,
-      // the drawn floor, open where a stairwell goes down through it
-      ...(OPENINGS.some((o) => meets(o.r, p.r)) ? {} : { floor: C.floor, floorTop: 0.04 }),
-    }),
-    ...(OPENINGS.some((o) => meets(o.r, p.r))
-      ? union(
-          [p.r],
-          OPENINGS.filter((o) => meets(o.r, p.r)).map((o) => o.r),
-          SLAB,
-          SLAB + 0.04,
-          C.floor,
-          { collide: false },
-        ).map((n, i) => ({ id: `${p.id}-floor-${i + 1}`, ...n }))
-      : []),
-    box(x0, z0, x1, z1, shellTop, shellTop + ROOF, mass, { id: `${p.id}-ceiling` }),
-  );
-  if (p.h > shellTop + ROOF + 0.01)
-    nodes.push(box(x0, z0, x1, z1, shellTop + ROOF, p.h, mass, { id: `${p.id}-mass` }));
-  if (p.tower) nodes.push(box(...p.tower.r, p.h, p.tower.h, mass, { id: `${p.id}-tower` }));
-  if (p.canopy) {
-    const [cx0, cz0, cx1, cz1] = p.canopy;
-    for (const [x, z] of [
-      [cx0 + 2, cz0 + 2],
-      [cx1 - 2, cz0 + 2],
-      [cx0 + 2, cz1 - 2],
-      [cx1 - 2, cz1 - 2],
-    ])
-      nodes.push(
-        box(x - 0.25, z - 0.25, x + 0.25, z + 0.25, SLAB, 5.2, '#c8c4bb', {
-          id: `${p.id}-post-${Math.round(x)}-${Math.round(z)}`,
-        }),
-      );
-    nodes.push(box(cx0, cz0, cx1, cz1, 5.2, 5.6, '#e7e2d6', { id: `${p.id}-canopy` }));
-    // pumps on two islands under it
-    for (const [i, x] of [cx0 + 10, cx1 - 10].entries()) {
-      nodes.push(
-        box(x - 0.8, cz0 + 5, x + 0.8, cz1 - 5, SLAB, SLAB + 0.15, '#9a968c', {
-          id: `${p.id}-island-${i}`,
-        }),
-      );
-      nodes.push(
-        prefab(
-          'fuel-pump',
-          x,
-          (cz0 + cz1) / 2 - 3,
-          { id: `${p.id}-pump-${i}-a`, yaw: 90 },
-          SLAB + 0.15,
-        ),
-      );
-      nodes.push(
-        prefab(
-          'fuel-pump',
-          x,
-          (cz0 + cz1) / 2 + 3,
-          { id: `${p.id}-pump-${i}-b`, yaw: 90 },
-          SLAB + 0.15,
-        ),
-      );
-    }
-  }
-  return group(p.id, nodes);
+  return shop(p, SLAB);
 }
 /** The places with a builder of their own. */
 const BUILT = {
@@ -458,6 +345,38 @@ const BUILT = {
   supermarket: () => market(SLAB),
 };
 const places = P.PLACES.map((p, k) => BUILT[p.id]?.(p) ?? place(p, k));
+
+// ---------------------------------------------------------------- yards
+
+/** What's left standing in the gaps between the blocks' buildings. */
+const yards = [
+  // the south-east block: its alley and the lane behind
+  ['dumpster', 316, 288, 90],
+  ['dumpster', 319.8, 281, 88],
+  ['skip-bin', 300, 299.4, 90],
+  ['crate-pallet', 312, 298, 0],
+  ['car', 285.4, 306, 4],
+  ['covered-car', 285.6, 313, 176],
+  ['dumpster', 328, 299.4, 0],
+  ['transformer-enclosure', 333.6, 299, 0],
+  // the lot south of the east shops
+  ['car', 249, 240.6, 90],
+  ['box-van', 251.6, 247.4, 84],
+  ['car', 249.4, 254, -90],
+  ['dumpster', 247, 231.4, 90],
+  ['crate-pallet', 236, 230.6, 90],
+  ['skip-bin', 241, 228, 0],
+  // the north-west block's yard
+  ['box-van', 60, 52, 80],
+  ['dumpster', 48.2, 48, 90],
+  ['dumpster', 48.4, 33, 88],
+  ['car', 36, 30, 90],
+  ['covered-car', 35.6, 36.4, -90],
+  ['car', 70, 58.6, 0],
+  ['transformer-enclosure', 50, 60, 0],
+].map(([name, x, z, yaw], k) =>
+  prefab(name, x, z, { id: `yard-${k + 1}-${name}`, ...(yaw ? { yaw } : {}) }, SLAB),
+);
 
 // ---------------------------------------------------------------- the checkpoint
 
@@ -582,7 +501,7 @@ P.BREAKERS.forEach(([x, z, along], k) => {
 const skyline = [];
 {
   let n = 0;
-  const h = (i) => 14 + ((i * 37) % 31);
+  const h = (i) => 34 + ((i * 37) % 53);
   // north and south: a row of masses either side of each street that runs out
   const cutsX = [0, 82, 98, 192, 202, 262, 278, W];
   const cutsZ = [0, 70, 80, 162, 172, 198, 208, 262, 272, D];
@@ -652,6 +571,9 @@ const map = {
     group('Markings', marks),
     group('Street furniture', street),
     group('Places', places),
+    alley(SLAB),
+    plazaCover(SLAB),
+    group('Yards', yards),
     group('Checkpoint', checkpoint),
     group('Cordon', cordon),
     group('Spawn cover', spawnCover),

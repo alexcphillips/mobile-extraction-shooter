@@ -1,0 +1,300 @@
+{
+  "formatVersion": 3,
+  "id": "bottle-rack",
+  "name": "Bottle rack",
+  "tags": [
+    "store",
+    "food"
+  ],
+  "colors": {
+    "wood": "#5e4632",
+    "shelf": "#7a5c40",
+    "red": "#6a2f33",
+    "green": "#3f5a45",
+    "amber": "#9a6a34"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.4,
+        1.95,
+        0.16
+      ],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.16,
+        0,
+        0
+      ],
+      "size": [
+        0.08,
+        1.95,
+        0.7
+      ],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.16,
+        0,
+        0
+      ],
+      "size": [
+        0.08,
+        1.95,
+        0.7
+      ],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.15,
+        0.215
+      ],
+      "size": [
+        2.24,
+        0.06,
+        0.27
+      ],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.6,
+        0.215
+      ],
+      "size": [
+        2.24,
+        0.06,
+        0.27
+      ],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.05,
+        0.215
+      ],
+      "size": [
+        2.24,
+        0.06,
+        0.27
+      ],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.5,
+        0.215
+      ],
+      "size": [
+        2.24,
+        0.06,
+        0.27
+      ],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.15,
+        -0.215
+      ],
+      "size": [
+        2.24,
+        0.06,
+        0.27
+      ],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.6,
+        -0.215
+      ],
+      "size": [
+        2.24,
+        0.06,
+        0.27
+      ],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.05,
+        -0.215
+      ],
+      "size": [
+        2.24,
+        0.06,
+        0.27
+      ],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.5,
+        -0.215
+      ],
+      "size": [
+        2.24,
+        0.06,
+        0.27
+      ],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.25,
+        -0.2
+      ],
+      "size": [
+        2.2,
+        0.25,
+        0.16
+      ],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.25,
+        0.2
+      ],
+      "size": [
+        2.2,
+        0.25,
+        0.16
+      ],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.7,
+        -0.2
+      ],
+      "size": [
+        2.2,
+        0.25,
+        0.16
+      ],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.7,
+        0.2
+      ],
+      "size": [
+        2.2,
+        0.25,
+        0.16
+      ],
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.15,
+        -0.2
+      ],
+      "size": [
+        2.2,
+        0.25,
+        0.16
+      ],
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.15,
+        0.2
+      ],
+      "size": [
+        2.2,
+        0.25,
+        0.16
+      ],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.6,
+        -0.2
+      ],
+      "size": [
+        2.2,
+        0.25,
+        0.16
+      ],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.6,
+        0.2
+      ],
+      "size": [
+        2.2,
+        0.25,
+        0.16
+      ],
+      "color": "red",
+      "collide": false
+    }
+  ]
+}

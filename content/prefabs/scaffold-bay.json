@@ -1,0 +1,173 @@
+{
+  "formatVersion": 3,
+  "id": "scaffold-bay",
+  "name": "Scaffold bay",
+  "tags": [
+    "construction"
+  ],
+  "colors": {
+    "tube": "#8d9296",
+    "plank": "#a5824f",
+    "brick": "#8c5f4c",
+    "wood": "#8a6a45",
+    "net": "#3f5f58"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        -1.45,
+        0,
+        -0.7
+      ],
+      "size": [
+        0.08,
+        4.6,
+        0.08
+      ],
+      "color": "tube"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.45,
+        0,
+        0.7
+      ],
+      "size": [
+        0.08,
+        4.6,
+        0.08
+      ],
+      "color": "tube"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.45,
+        0,
+        -0.7
+      ],
+      "size": [
+        0.08,
+        4.6,
+        0.08
+      ],
+      "color": "tube"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.45,
+        0,
+        0.7
+      ],
+      "size": [
+        0.08,
+        4.6,
+        0.08
+      ],
+      "color": "tube"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        2.5,
+        0
+      ],
+      "size": [
+        3,
+        0.08,
+        1.5
+      ],
+      "color": "plank"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        4.5,
+        0
+      ],
+      "size": [
+        3,
+        0.08,
+        1.5
+      ],
+      "color": "plank"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        2.58,
+        -0.71
+      ],
+      "size": [
+        2.82,
+        1.92,
+        0.02
+      ],
+      "color": "net",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.6,
+        0.14,
+        1.1
+      ],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.65,
+        0.14,
+        0
+      ],
+      "size": [
+        1.2,
+        1.76,
+        1
+      ],
+      "color": "brick"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.65,
+        0.14,
+        0
+      ],
+      "size": [
+        1.2,
+        1.61,
+        1
+      ],
+      "color": "brick"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        3.5,
+        0.7
+      ],
+      "size": [
+        2.82,
+        0.05,
+        0.04
+      ],
+      "color": "tube",
+      "collide": false
+    }
+  ]
+}

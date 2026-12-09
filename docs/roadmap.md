@@ -126,10 +126,7 @@ The design is [hangar.md](hangar.md). The material items and loot tables are the
 ## Calder, the new starter map (planned 2026-12-09 with the user)
 A five-party beginner map, a tier below Port: an abandoned evacuation point in a business district. Purpose, places and rules: [features/maps/calder.md](features/maps/calder.md). Every session re-runs the generator, passes the overlap check and reads `node scripts/map-report.mjs calder --compare port` before handing over.
 
-- 5 finished sessions (CA-1 to CA-5).
-- [ ] **CA-6. The minor places:** pharmacy, liquor store, gas station, the Service Alley, the shops with flats, the low-tier stops (restaurant, laundromat, pawn shop, phone repair), and the shut buildings' looks (boarded, chained, barred; no two alike).
-- [ ] **CA-6b. The plaza** *(its own pass, the user's call)*: Corwin Way's paved band and the open ground between the hotel and the offices, round the checkpoint and the subway entrance. Cover that belongs there (kiosks, the army's post, a stalled bus, planters only as dressing), so it's a fight across layers, not an open field: compare its open circle and exposed runs with Port's (`map-report --zone Plaza --compare port`).
-  - **Read:** features/maps/calder.md; level-design.md (principles 5, 6 and 11); exteriors.md (the plaza fronts).
+- 7 finished sessions (CA-1 to CA-6b).
 - [ ] **CA-7. Loot, enemies and spawns checked in the sim**; the open-ground pass against Port.
 - [ ] **CA-8. Starter quests** for the new map, with the user.
 

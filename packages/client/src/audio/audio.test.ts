@@ -121,7 +121,7 @@ describe('spatial', () => {
     // never louder further off than the loudest nearer, beyond a little plateau
     for (let i = 1; i < gains.length; i++)
       expect(gains[i]!).toBeLessThan(Math.max(...gains.slice(0, i)) * 1.1);
-    placeShot(at, facingNorth, 0, 0, -300, range, false);
+    placeShot(at, facingNorth, 0, 0, -150, range, false);
     expect(at.gain).toBeGreaterThan(0.01);
     expect(at.cutoff).toBeLessThan(1000);
     expect(placeShot(at, facingNorth, 0, 0, -range * DISTANT_SHOT.reach, range, false)).toBe(false);

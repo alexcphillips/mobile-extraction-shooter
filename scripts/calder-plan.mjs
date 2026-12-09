@@ -76,8 +76,7 @@ export const PLAZA = { band: [136, 222], r: [138, 126, 214, 192] };
 export const CHECKPOINT = { id: 'checkpoint', name: 'Inner checkpoint', band: [124, 136] };
 
 /**
- * Places. `kind`: major | minor (named stops, low tier included) | filler (shops with flats
- * above, open) | shut (boarded up, chained doors, barred windows: not enterable; space
+ * Places. `kind`: major | minor (named stops, low tier included) | shut (boarded up, chained doors, barred windows: not enterable; space
  * between places). `h` roof height (m), `tower` an upper mass on a podium. `ways`: ways in,
  * [side n|s|e|w, along (m from the rect's west or north edge), what].
  */
@@ -199,12 +198,12 @@ export const PLACES = [
     id: 'restaurant',
     name: 'Restaurant',
     kind: 'minor',
-    r: [216, 278, 258, 314],
+    r: [216, 278, 258, 302],
     h: 6,
     ways: [
-      ['w', 18, 'front'],
-      ['n', 30, 'kitchen door'],
-      ['e', 12, 'side'],
+      ['w', 16, 'front'],
+      ['n', 24, 'kitchen door'],
+      ['s', 9, 'side'],
     ],
   },
   {
@@ -249,15 +248,18 @@ export const PLACES = [
     lot: true,
     ways: [],
   },
-  // open filler: shops with flats above
-  ...[
-    ['n1-c', [152, 23, 188, 62], 17],
-    ['w-c', [23, 230, 74, 258], 10],
-    ['ce-a', [228, 156, 258, 196], 11],
-    ['e-a', [282, 84, 337, 118], 12],
-    ['e-d', [316, 212, 337, 240], 9],
-    ['sw-b', [52, 284, 78, 317], 8],
-  ].map(([id, r, h]) => ({ id, name: 'Shops, flats above', kind: 'filler', r, h, ways: [] })),
+  // one shop with a flat above is open, the corner grocery; the rest are shut (the user's call)
+  {
+    id: 'grocery',
+    name: 'Corner grocery',
+    kind: 'minor',
+    r: [152, 23, 188, 62],
+    h: 17,
+    ways: [
+      ['e', 33, 'front'],
+      ['s', 26, 'side'],
+    ],
+  },
   // shut: boarded up, chained, barred
   ...[
     ['n1-a', [102, 23, 126, 66], 13],
@@ -275,6 +277,17 @@ export const PLACES = [
     ['garage-shops', [102, 184, 134, 205.8], 7],
     ['office-annex', [150, 238, 190, 258], 14],
     ['market-annex', [228, 134, 258, 152], 20],
+    ['w-c', [23, 230, 74, 258], 10],
+    ['ce-a', [228, 156, 258, 196], 11],
+    ['e-a', [282, 84, 337, 118], 12],
+    ['e-d', [316, 212, 337, 240], 9],
+    ['sw-b', [52, 284, 78, 317], 8],
+    // the corners that were bare lots
+    ['se-b', [282, 276, 314, 296], 38],
+    ['se-c', [290, 302, 337, 317], 45],
+    ['ce-b', [228, 204, 258, 226], 34],
+    ['ce-c', [228, 236, 245, 258], 41],
+    ['nw-b', [52, 23, 78, 46], 36],
   ].map(([id, r, h]) => ({ id, name: 'Shut', kind: 'shut', r, h, ways: [] })),
 ];
 
