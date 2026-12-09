@@ -9,6 +9,7 @@ import type {
   Target,
 } from '@mes/shared';
 import { keyBindings, normalizeKeyCode } from '@mes/shared';
+import { isQuickDrop, swallowMenu } from '../input/quick-drop';
 import { settings } from '../settings';
 
 /** A gun's attachment slot, to drop an attachment on. */
@@ -104,6 +105,8 @@ export interface DragHost {
   /** Let go over a zone that won't take it: to say why, if there's a reason worth it. */
   refused?: (src: DragSource, zone: DropZone) => void;
   tap: (src: DragSource) => void;
+  /** Clicked with the quick drop key held: straight to the ground. */
+  quickDrop: (src: DragSource) => void;
 }
 
 function swallowClick(e: Event): void {
@@ -207,6 +210,11 @@ export class DragController {
       // A second finger while dragging turns the item.
       if (this.dragging) this.rotate();
       return;
+    }
+    if (isQuickDrop(e)) {
+      e.preventDefault();
+      swallowMenu();
+      return this.host.quickDrop(src);
     }
     if (e.button > 0) return;
     e.preventDefault();

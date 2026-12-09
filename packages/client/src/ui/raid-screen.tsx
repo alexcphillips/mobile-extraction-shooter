@@ -65,6 +65,7 @@ import {
   keyBindings,
 } from '@mes/shared';
 import { keysText } from '../input/key-labels';
+import { quickDropText } from '../input/quick-drop';
 import { inputMode } from '../input/mode';
 import { nightVisionOn } from '../play/night-vision';
 import {
@@ -121,6 +122,12 @@ interface Props {
   inv: InventoryController;
   /** Bumped whenever the state may have changed, to redraw. */
   version: number;
+}
+
+/** How the inventory help says to quick drop; empty on touch or unbound. */
+function quickDropHint(): string {
+  const how = inputMode.touch ? null : quickDropText();
+  return how ? ` (or ${how})` : '';
 }
 
 /** How the inventory help says to turn a dragged item: a second finger, or its key. */
@@ -558,7 +565,7 @@ export function Inventory({ inv, version }: Props): ReactNode {
             ? `✕ select · △ details · □ quick move · hold ✕ and move to drag${ctx.stash ? '' : ' (onto the ground to drop)'} · △ while dragging rotates · ○ puts it back · L1/R1 change tab`
             : ctx.stash
               ? `Tap for details · double-tap to move between your gear and the stash · drag to place · drag a repair kit onto armor to mend it · while dragging, ${rotateHint()} to rotate`
-              : `Tap for details · double-tap to move · drag to place, or onto the ground to drop · drag a repair kit onto armor to mend it · while dragging, ${rotateHint()} to rotate`}
+              : `Tap for details · double-tap to move · drag to place, or onto the ground to drop${quickDropHint()} · drag a repair kit onto armor to mend it · while dragging, ${rotateHint()} to rotate`}
         </div>
       )}
       {inv.selling && (

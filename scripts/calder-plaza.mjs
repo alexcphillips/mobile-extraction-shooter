@@ -1,221 +1,328 @@
-// Calder's plaza (CA-6b), built for scripts/gen-calder.mjs: the open ground between the
-// hotel and the offices made a fight across layers rather than an open field (docs/features/
-// maps/calder.md → The plaza). A raised monument terrace stands on Corwin Way's line in the
-// middle; round it, clusters that each belong to the side they're on: the army's evacuation
-// lines by the checkpoint, its post by the hotel's court, the bank's back, the food stalls by
-// the alley, the offices' forecourt. Trees are dressing; cover is the solid pieces.
-// Everything shares the streets' grid. Map meters.
-import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
+// Calder's plaza, built for scripts/gen-calder.mjs: the square between the hotel and the
+// offices (docs/features/maps/calder.md → The plaza). Corwin Way crosses it as a promenade
+// and a second walk crosses that, with a fountain where they meet; the four quarters between
+// the walks are lawns, kerbed and hedged, and every tree stands on one. Each corner of the
+// square has one job: food court (by the alley), market stalls and cafe (by the bank and the
+// offices), the clock at the promenade's end, the army's registration tents by the hotel.
+// Nothing stands here that isn't part of one of those. Map meters.
+import { DIAGONAL } from './calder-plan.mjs';
+import { box, drawn, group, prefab, r2 } from './mapkit/nodes.mjs';
 
 const C = {
-  stone: '#a9a295',
-  pale: '#c9c1b0',
-  dark: '#5d5f5f',
-  bronze: '#5f7a6a',
-  paving: '#b9ae99',
+  kerb: '#a59f92',
+  grass: '#61804c',
+  soil: '#54463a',
+  sprig: '#4f6b41',
+  walk: '#bdb29b',
+  terrace: '#a8836a',
+  round: '#aea48f',
+  bloom: ['#b65a6a', '#e0b85a', '#d8cfc0'],
 };
-const ARMY = { paint: '#4f5a42', box: '#59654a', stripe: '#59654a', trim: '#3b4433' };
-const BLOCK = 1.4;
+const CANOPY = ['#b5483a', '#3f5f5a', '#c9912f'];
 
-/** The terrace: its top, over the paving, and how it opens on each side. */
-const T = [171, 156, 185, 170];
-const RISE = 0.9;
-const STEPS = { width: 4, run: 1.8 };
+/** The fountain, on Corwin Way's line; the square's frame turns to run along the way. */
+const CX = 177;
+const CENTER = [CX, DIAGONAL.at[1] + (CX - DIAGONAL.at[0]) * DIAGONAL.slope];
+const YAW = r2((-Math.atan(DIAGONAL.slope) * 180) / Math.PI);
+/** The walks' half width (how far the lawns keep off both lines), and the lawns' side. */
+const WALK = 7;
+const SIDE = 12;
+/** The grass's height over the paving, and its kerb's. */
+const GRASS = 0.22;
+const KERB = 0.32;
+
+/** A kerbed lawn over [x0, z0, x1, z1], its feet at `y`. */
+export function lawn(id, [x0, z0, x1, z1], y) {
+  const w = 0.3;
+  const kerb = (tag, r) => box(...r, y, y + KERB, C.kerb, { id: `${id}-kerb-${tag}` });
+  return [
+    box(x0 + w, z0 + w, x1 - w, z1 - w, y, y + GRASS, C.grass, { id: `${id}-grass` }),
+    kerb('n', [x0, z0, x1, z0 + w]),
+    kerb('s', [x0, z1 - w, x1, z1]),
+    kerb('w', [x0, z0 + w, x0 + w, z1 - w]),
+    kerb('e', [x1 - w, z0 + w, x1, z1 - w]),
+  ];
+}
+
+/** A flower bed on a lawn: low green in a soil edge, its blooms a color to a row; drawn. */
+function bed(id, [x0, z0, x1, z1], y) {
+  const out = [
+    drawn(x0, z0, x1, z1, y, y + 0.06, C.soil, { id: `${id}-soil` }),
+    drawn(x0 + 0.15, z0 + 0.15, x1 - 0.15, z1 - 0.15, y + 0.06, y + 0.2, C.sprig, {
+      id: `${id}-sprig`,
+    }),
+  ];
+  const nx = Math.round((x1 - x0) / 0.5);
+  const nz = Math.max(2, Math.round((z1 - z0) / 0.7));
+  for (let j = 0; j < nz; j++)
+    for (let i = j % 2; i < nx; i += 2) {
+      const x = x0 + ((i + 0.5) * (x1 - x0)) / nx;
+      const z = z0 + ((j + 0.5) * (z1 - z0)) / nz;
+      out.push(
+        drawn(x - 0.1, z - 0.1, x + 0.1, z + 0.1, y + 0.2, y + 0.32, C.bloom[j % 3], {
+          id: `${id}-bloom-${i}-${j}`,
+        }),
+      );
+    }
+  return out;
+}
+
+export const tree = (id, x, z, y) => prefab('park-tree', x, z, { id }, y);
+
+/**
+ * The four lawns, by their inner corner's signs along and across Corwin Way. Pieces are
+ * [name, u, v, yaw?], from the lawn's inner corner out, so each reads the same way round:
+ * hedges just inside the kerb, trees in the outer half. No two are the same.
+ */
+const LAWNS = {
+  // by the hotel: three trees, hedged to the fountain
+  north: {
+    at: [-1, -1],
+    trees: [
+      [4, 8.5],
+      [8.6, 9.2],
+      [9.4, 4],
+    ],
+    pieces: [
+      ['hedge-planter', 3, 1.2],
+      ['hedge-planter', 8.4, 1.2],
+      ['hedge-planter', 1.2, 5, 90],
+    ],
+    bed: [4.4, 4, 6.8, 5.8],
+  },
+  // by the food court: picnic benches in the shade
+  east: {
+    at: [1, -1],
+    trees: [
+      [9, 9],
+      [3.6, 9.6],
+    ],
+    pieces: [
+      ['hedge-planter', 3.2, 1.2],
+      ['hedge-planter', 1.2, 6, 90],
+      ['hedge-planter', 10.7, 4.6, 90],
+      ['picnic-bench', 6, 4.6, 90],
+      ['picnic-bench', 7, 7.6],
+    ],
+  },
+  // before the offices: the sculpture
+  south: {
+    at: [1, 1],
+    trees: [[9.4, 9.4]],
+    pieces: [
+      ['art-slabs', 6, 6, 45],
+      ['hedge-planter', 8, 1.2],
+      ['hedge-planter', 1.2, 8, 90],
+    ],
+    bed: [2, 2, 4, 4],
+  },
+  // by the bank: the flower garden
+  west: {
+    at: [-1, 1],
+    trees: [
+      [9, 8.8],
+      [4.6, 9.6],
+    ],
+    pieces: [
+      ['hedge-planter', 7.6, 1.2],
+      ['hedge-planter', 1.2, 3.4, 90],
+      ['hedge-planter', 10.7, 4.4, 90],
+    ],
+    bed: [3.4, 3.4, 8.2, 5.8],
+  },
+};
 
 /** `street`: the block slab's top. */
 export function plaza(street) {
-  const nodes = [];
   const id = (s) => `plaza-${s}`;
   const y = street + 0.02; // on the paving
-  let n = 0;
-  const put = (name, x, z, yaw = 0, extra = {}) =>
+  const nodes = [];
+  const counts = {};
+  /** A piece; its id counts per prefab unless named. */
+  const put = (name, x, z, yaw = 0, extra = {}) => {
+    const k = (counts[name] = (counts[name] ?? 0) + 1);
     nodes.push(
-      prefab(name, x, z, { id: id(`${++n}-${name}`), ...(yaw ? { yaw } : {}), ...extra }, y),
+      prefab(name, x, z, { id: id(`${name}-${k}`), ...(yaw ? { yaw } : {}), ...extra }, y),
     );
-  /** Barrier blocks butted along x (or z), `k` of them from (x, z). */
-  const blocks = (x, z, k, alongZ = false) => {
-    for (let i = 0; i < k; i++)
-      put('barrier-block', x + (alongZ ? 0 : i * BLOCK), z + (alongZ ? i * BLOCK : 0));
   };
 
-  // ------------------------------------------------------------ the monument terrace
-  const [x0, z0, x1, z1] = T;
-  const cx = (x0 + x1) / 2;
-  const cz = (z0 + z1) / 2;
-  const top = street + RISE;
-  const wall = (name, a0, b0, a1, b1) =>
+  /** A terrace's paving, a tone warmer than the square's, inside a pale edge; drawn. */
+  const terrace = (tag, [x0, z0, x1, z1]) =>
     nodes.push(
-      box(a0, b0, a1, b1, top, top + 0.85, C.stone, { id: id(`parapet-${name}`) }),
-      box(a0, b0, a1, b1, top + 0.85, top + 0.95, C.pale, { id: id(`parapet-${name}-cap`) }),
-    );
-  const half = STEPS.width / 2;
-  const w = 0.4;
-  nodes.push(
-    box(x0, z0, x1, z1, street, top, C.stone, { id: id('terrace') }),
-    drawn(x0 + 0.5, z0 + 0.5, x1 - 0.5, z1 - 0.5, top, top + 0.015, C.paving, {
-      id: id('terrace-paving'),
-    }),
-  );
-  const stairs = (name, x, z, yaw) =>
-    nodes.push({
-      id: id(`steps-${name}`),
-      type: 'stairs',
-      pos: [x, street, z],
-      size: [STEPS.width, RISE, STEPS.run],
-      ...(yaw ? { yaw } : {}),
-      steps: 5,
-      color: C.pale,
-    });
-  stairs('n', cx, z0 - STEPS.run / 2, 0);
-  stairs('s', cx, z1 + STEPS.run / 2, 180);
-  stairs('w', x0 - STEPS.run / 2, cz, 90);
-  stairs('e', x1 + STEPS.run / 2, cz, -90);
-  // its parapets, eye height from the plaza and waist height from the terrace, and a lamp
-  // pier at each corner
-  for (const [tag, a0, b0, a1, b1] of [
-    ['n1', x0 + 1, z0, cx - half, z0 + w],
-    ['n2', cx + half, z0, x1 - 1, z0 + w],
-    ['s1', x0 + 1, z1 - w, cx - half, z1],
-    ['s2', cx + half, z1 - w, x1 - 1, z1],
-    ['w1', x0, z0 + 1, x0 + w, cz - half],
-    ['w2', x0, cz + half, x0 + w, z1 - 1],
-    ['e1', x1 - w, z0 + 1, x1, cz - half],
-    ['e2', x1 - w, cz + half, x1, z1 - 1],
-  ])
-    wall(tag, a0, b0, a1, b1);
-  for (const [k, [x, z]] of [
-    [x0, z0],
-    [x1 - 1, z0],
-    [x0, z1 - 1],
-    [x1 - 1, z1 - 1],
-  ].entries())
-    nodes.push(
-      box(x, z, x + 1, z + 1, top, top + 2.1, C.stone, { id: id(`pier-${k + 1}`) }),
-      drawn(x + 0.2, z + 0.2, x + 0.8, z + 0.8, top + 2.1, top + 2.7, '#efe6c8', {
-        id: id(`pier-${k + 1}-lamp`),
+      drawn(x0, z0, x1, z1, street + 0.02, street + 0.03, C.kerb, { id: id(`${tag}-edge`) }),
+      drawn(x0 + 0.25, z0 + 0.25, x1 - 0.25, z1 - 0.25, street + 0.03, street + 0.04, C.terrace, {
+        id: id(`${tag}-paving`),
       }),
     );
-  // the monument: a stepped plinth and a tall shaft
-  nodes.push(
-    box(cx - 3, cz - 3, cx + 3, cz + 3, top, top + 2.6, C.stone, { id: id('plinth') }),
-    box(cx - 1.7, cz - 1.7, cx + 1.7, cz + 1.7, top + 2.6, top + 4.2, C.pale, {
-      id: id('plinth-2'),
-    }),
-    box(cx - 0.9, cz - 0.9, cx + 0.9, cz + 0.9, top + 4.2, top + 14, C.pale, { id: id('shaft') }),
-    box(cx - 1.2, cz - 1.2, cx + 1.2, cz + 1.2, top + 14, top + 14.5, C.stone, { id: id('cap') }),
-    box(cx - 0.7, cz - 0.7, cx + 0.7, cz + 0.7, top + 14.5, top + 16.2, C.bronze, {
-      id: id('finial'),
-    }),
-    ...[
-      ['n', cx - 1.2, cz - 3.04, cx + 1.2, cz - 3],
-      ['s', cx - 1.2, cz + 3, cx + 1.2, cz + 3.04],
-      ['w', cx - 3.04, cz - 1.2, cx - 3, cz + 1.2],
-      ['e', cx + 3, cz - 1.2, cx + 3.04, cz + 1.2],
-    ].map(([tag, a0, b0, a1, b1]) =>
-      drawn(a0, b0, a1, b1, top + 0.8, top + 2, C.bronze, { id: id(`plaque-${tag}`) }),
-    ),
+
+  // ------------------------------------------------------------ the garden, in its own frame
+  // (u along Corwin Way toward the offices, v across it toward the bank, from the fountain)
+  const L0 = WALK + SIDE;
+  const W0 = WALK - 0.55;
+  const garden = [
+    prefab('plaza-fountain', 0, 0, { id: id('fountain') }),
+    // the walks' paving, each laid up to the fountain's round
+    drawn(-L0, -W0, L0, W0, 0.01, 0.02, C.walk, { id: id('walk-u') }),
+    drawn(-W0, -L0, W0, -W0, 0.01, 0.02, C.walk, { id: id('walk-v-1') }),
+    drawn(-W0, W0, W0, L0, 0.01, 0.02, C.walk, { id: id('walk-v-2') }),
+    {
+      id: id('round'),
+      type: 'cylinder',
+      pos: [0, 0.02, 0],
+      radius: 8.2,
+      height: 0.01,
+      sides: 16,
+      color: C.round,
+      collide: false,
+    },
+  ];
+  for (const [name, L] of Object.entries(LAWNS)) {
+    const [su, sv] = L.at;
+    const P = (u, v) => [su * (WALK + u), sv * (WALK + v)];
+    const rect = ([u0, v0, u1, v1]) => {
+      const [a, b] = [P(u0, v0), P(u1, v1)];
+      return [
+        Math.min(a[0], b[0]),
+        Math.min(a[1], b[1]),
+        Math.max(a[0], b[0]),
+        Math.max(a[1], b[1]),
+      ];
+    };
+    const lid = id(`lawn-${name}`);
+    garden.push(...lawn(lid, rect([0, 0, SIDE, SIDE]), 0));
+    L.trees.forEach(([u, v], k) => garden.push(tree(`${lid}-tree-${k + 1}`, ...P(u, v), GRASS)));
+    L.pieces.forEach(([p, u, v, yaw], k) =>
+      garden.push(
+        prefab(p, ...P(u, v), { id: `${lid}-${k + 1}-${p}`, ...(yaw ? { yaw } : {}) }, GRASS),
+      ),
+    );
+    if (L.bed) garden.push(...bed(`${lid}-bed`, rect(L.bed), GRASS));
+    // benches on both walks with their backs to the lawn, a lamp at its inner corner
+    const bench = (tag, u, v, yaw) =>
+      garden.push(prefab('park-bench', ...P(u, v), { id: `${lid}-bench-${tag}`, yaw }));
+    bench('u', 5.2, -0.5, sv > 0 ? 180 : 0);
+    bench('v', -0.5, 5.2, su > 0 ? -90 : 90);
+    garden.push(prefab('street-lamp', ...P(-0.4, -0.4), { id: `${lid}-lamp` }));
+  }
+  nodes.push({ type: 'group', pos: [r2(CENTER[0]), y, r2(CENTER[1])], yaw: YAW, nodes: garden });
+
+  // ------------------------------------------------------------ the food court (NE)
+  // two trucks backed to the alley's wall between its gaps, hatches to the tables
+  put('food-truck', 211.8, 143.6, 180);
+  put('food-truck', 211.8, 163.4, 180, {
+    colors: { paint: '#3f5f5a', trim: '#33504b', stripe: '#d9cfb8', sign: '#b5483a' },
+  });
+  put('food-cart', 197.6, 137.6, 8);
+  [
+    [204.6, 140.4],
+    [199.4, 143.4],
+    [205.2, 146],
+    [198.8, 148.4],
+    [204, 150],
+  ].forEach(([x, z], k) =>
+    put('umbrella-table', x, z, k * 20, { colors: { canopy: CANOPY[k % 3] } }),
   );
+  // its terrace, hedged on the square's sides, open by the court and at its corner
+  terrace('food-court', [194, 135, 209, 153]);
+  put('hedge-planter', 194.6, 141.4, 90);
+  put('hedge-planter', 194.6, 144.5, 90);
+  put('hedge-planter', 194.6, 150.6, 90);
+  put('hedge-planter', 197.4, 152.6);
+  put('hedge-planter', 203.4, 152.8);
+  put('hedge-planter', 202.4, 135.5);
+  put('hedge-planter', 205.5, 135.5);
+  put('street-lamp', 208.4, 137.2);
+  put('street-lamp', 208.4, 157.6);
 
-  // ------------------------------------------------------------ the evacuation lines (NW)
-  put('army-tent', 144.5, 135.4);
-  put('army-tent', 153.4, 130.4);
-  put('army-tent', 160.6, 139.2);
-  put('registration-screen', 152.4, 136.4, 90);
-  put('registration-screen', 167, 136, 90);
-  put('folding-table-set', 144.5, 135, 0);
-  put('folding-table', 160.6, 138.4);
-  put('crate-pallet', 149.8, 128.2);
-  put('crate-pallet', 155, 138.6, 90);
-  put('city-bus', 152, 149.2, 90);
-  blocks(163.4, 130, 4);
-  put('sandbag-wall', 150, 142.2);
-  put('box-van', 165.4, 146.6, 8, { colors: ARMY });
-
-  put('digital-billboard-wide', 168, 151);
-  put('ad-shelter', 160.4, 160, 90);
-
-  // ------------------------------------------------------------ the post by the court (NE)
-  blocks(194.4, 130.6, 5);
-  blocks(190.4, 136.2, 1);
-  blocks(205.6, 137, 4);
-  put('guard-booth', 206.6, 127.4, 90);
-  put('sandbag-wall', 200, 133.6);
-  put('flood-light', 203, 131.4);
-  put('ad-column', 199, 140.2);
-  put('digital-billboard-wide', 190.6, 130.8);
-  put('crate-pallet', 197.4, 134.2, 90);
-  put('ad-column', 183.4, 138.4);
-  put('ad-column', 172.4, 142.6);
+  // ------------------------------------------------------------ the market (SW)
+  // a row of stalls behind the bank, facing the square
+  put('food-stand', 140.4, 176, 90);
+  put('food-stand', 140.4, 181, 90, { colors: { stripe: '#3f5f5a' } });
+  put('food-stand', 140.4, 186, 90, { colors: { stripe: '#c9912f' } });
+  // the offices' coffee bar's terrace beside it
+  [
+    [147, 178.4],
+    [151.4, 182],
+    [147.2, 185.8],
+    [152, 188],
+  ].forEach(([x, z], k) =>
+    put('umbrella-table', x, z, k * 25, { colors: { canopy: CANOPY[(k + 1) % 3] } }),
+  );
+  terrace('cafe', [143.4, 174.6, 156.4, 191]);
+  put('hedge-planter', 155.8, 177, 90);
+  put('hedge-planter', 155.8, 180.1, 90);
+  put('hedge-planter', 155.8, 186.2, 90);
+  put('hedge-planter', 149.4, 175.2);
+  put('hedge-planter', 152.5, 175.2);
+  put('street-lamp', 143.6, 190.4);
+  // the offices' front: planters either side of the lobby's doors
+  put('flower-planter', 156.6, 193.4);
+  put('flower-planter', 165.4, 193.4);
 
   // ------------------------------------------------------------ the bank's back (W)
-  blocks(136.8, 147, 4, true);
-  blocks(137, 164.6, 3, true);
-  put('armored-van', 144.6, 160, 4);
-  put('digital-billboard', 151.6, 161.6, 90);
-  put('photo-booth', 137.4, 177.4, 90);
-  put('ad-shelter', 143.4, 174, 0);
-  put('crate-pallet', 141.4, 154.4, 12);
-  put('digital-billboard-wide', 157.4, 155.4);
-  put('ad-column', 164.6, 164);
-  put('digital-billboard', 148.4, 177.4, 90);
-  put('ad-column', 154, 166.6);
+  // the cash van at the staff door's kerb, the newsstand, a bench by it
+  put('armored-van', 134.4, 159.6);
+  put('kiosk-booth', 143, 147.6, 90);
+  // a strip of lawn behind the bank, its benches to the square
+  nodes.push(
+    ...lawn(id('strip'), [139, 152, 143.6, 168], y),
+    tree(id('strip-tree-1'), 141.2, 154.6, y + GRASS),
+    tree(id('strip-tree-2'), 141, 165.2, y + GRASS),
+    prefab('hedge-planter', 140.2, 160, { id: id('strip-hedge-1'), yaw: 90 }, y + GRASS),
+    prefab('hedge-planter', 142.6, 158, { id: id('strip-hedge-2'), yaw: 90 }, y + GRASS),
+  );
+  put('park-bench', 144.4, 156, 90);
+  put('park-bench', 144.4, 163, 90);
 
-  // ------------------------------------------------------------ stalls by the alley (E)
-  put('snack-van', 204.4, 154.6, 86);
-  put('kiosk-booth', 195.4, 146.8);
-  put('service-hutch', 209, 166.4, 90);
-  put('service-hutch', 203.4, 170.8);
-  put('service-hutch', 201, 170.8);
-  put('picnic-bench', 198, 159.4);
-  put('picnic-bench', 202, 162.2, 90);
-  put('parasol', 198, 156.4);
-  put('ad-column', 192.4, 162.4);
-  put('digital-billboard', 207.6, 146.8, 90);
-  put('vending-machine', 206.4, 170.8);
-  put('clock-tower', 207.6, 180.2);
+  // ------------------------------------------------------------ the promenade's end (SE)
+  // the clock on its own paved round, hedges and benches about it
+  terrace('clock', [191.4, 179.6, 205.4, 192.4]);
+  put('clock-tower', 198.4, 186);
+  for (const x of [194, 202.8]) {
+    put('hedge-planter', x, 180.2);
+    put('hedge-planter', x, 191.8);
+    for (const z of [183.4, 188.6]) put('flower-planter', x < 198 ? 192.6 : 204.2, z);
+  }
+  put('park-bench', 194.6, 186, -90);
+  put('park-bench', 202.2, 186, 90);
+  put('street-lamp', 198.4, 180.4);
+  // a cart on the way out to the alley
+  put('food-cart', 208.4, 177.4, -90, { colors: { paint: '#b5483a' } });
 
-  // ------------------------------------------------------------ the offices' forecourt (S)
-  put('kiosk-booth', 182.6, 182);
-  put('art-slabs', 170, 178.4);
-  put('digital-billboard-wide', 152.4, 180.4);
-  put('digital-billboard', 146.4, 187.4, 90);
-  put('ad-shelter', 155.2, 189.4, 180);
-  put('digital-billboard', 169.4, 189.6, 90);
-  put('ad-column', 162.4, 183.6);
-  put('city-bus', 196.8, 183.6, 62);
-  put('photo-booth', 179, 190.6, 90);
-  put('mall-bench', 160, 176.4);
-  put('mall-bench', 188, 176.8);
-
-  put('digital-billboard-wide', 163, 187.6);
-  put('ad-column', 188.4, 187);
-  put('ad-shelter', 206, 190.8);
-  // off the terrace's corners, across the diagonals past it
-  put('digital-billboard', 168.6, 155.4, 90);
-  put('ad-column', 190.4, 157.8);
-  put('digital-billboard', 182.4, 175.4);
-  put('service-hutch', 168.4, 173.2, 90);
-
-  // trees and lamps, dressing
-  for (const [x, z] of [
-    [158.4, 168.6],
-    [165.6, 172.6],
-    [190, 169.4],
-    [189.2, 152.6],
-    [163, 151.6],
-    [176, 147.6],
-    [181.6, 148.4],
-    [148.4, 169.4],
-    [174.6, 185.6],
-  ])
-    put('tree-planter', x, z);
-  for (const [x, z] of [
-    [160, 144.8],
-    [190.6, 143.6],
-    [154, 173.6],
-    [190.4, 187.8],
-  ])
-    put('street-lamp', x, z);
+  // ------------------------------------------------------------ registration (N, the hotel)
+  // the army's two tents in a row before the ballroom, stores behind them
+  put('army-tent', 157.6, 130.6, 0, { id: id('tent-1') });
+  put('army-tent', 165.4, 130.6, 0, { id: id('tent-2') });
+  put('folding-table-set', 157.6, 130.4, 0, { id: id('desk-1') });
+  put('folding-table', 165.4, 130.4, 0, { id: id('desk-2') });
+  put('crate-pallet', 152.4, 129);
+  put('crate-pallet', 152.4, 130.8, 4);
+  put('sandbag-wall', 169.8, 130.6, 90);
 
   return group('Plaza cover', nodes);
+}
+
+/**
+ * The pocket square north of the bank: one lawn with trees between the subway stair and
+ * North Street, benches along it.
+ */
+export function pocketSquare(street) {
+  const id = (s) => `pocket-${s}`;
+  const g = street + GRASS;
+  const at = (name, x, z, yaw, tag, y = street) =>
+    prefab(name, x, z, { id: id(tag), ...(yaw ? { yaw } : {}) }, y);
+  return [
+    ...lawn(id('lawn'), [103, 89, 116, 108], street),
+    tree(id('tree-1'), 106, 92.4, g),
+    tree(id('tree-2'), 112.8, 97.4, g),
+    tree(id('tree-3'), 106.4, 104.6, g),
+    ...bed(id('bed'), [111, 102.4, 114.4, 105.4], g),
+    at('hedge-planter', 104.2, 98.6, 90, 'hedge-1', g),
+    at('hedge-planter', 110.6, 90.2, 0, 'hedge-2', g),
+    at('hedge-planter', 114.8, 91.8, 90, 'hedge-3', g),
+    at('hedge-planter', 110.4, 106.8, 0, 'hedge-4', g),
+    at('park-bench', 117, 101, 90, 'bench-1'),
+    at('park-bench', 106.4, 109, 0, 'bench-2'),
+    at('park-bench', 102, 94, -90, 'bench-3'),
+  ];
 }

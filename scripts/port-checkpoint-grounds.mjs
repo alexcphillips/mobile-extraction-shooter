@@ -73,7 +73,7 @@ export function checkpointGrounds() {
 
   // ---------------------------------------------------------------- the snack van
   // by the palisade, hatch (+x) south to the queue, front west
-  put('snack-van', 255, 6.2, 'snack-van', -90);
+  put('food-truck', 255, 6.2, 'food-truck', -90);
   put('a-board', 251.4, 10.6, 'board', 160);
   put('picnic-bench', 254.2, 11.4, 'bench-1', 90);
   put('picnic-bench', 258.4, 12.2, 'bench-2', 80);

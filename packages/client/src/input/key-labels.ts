@@ -43,9 +43,12 @@ export const KEY_ACTION_GROUPS: readonly {
       ['laser', 'Laser on or off'],
       ['nightVision', 'Night vision'],
       ['rotate', 'Rotate item (while dragging)'],
+      ['quickDrop', 'Drop item (hold and click it, or a mouse button)'],
     ],
   },
 ];
+
+export const IS_MAC = navigator.platform.startsWith('Mac');
 
 const NAMED: Record<string, string> = {
   Mouse0: 'Left click',
@@ -56,7 +59,8 @@ const NAMED: Record<string, string> = {
   ShiftLeft: 'Shift',
   ControlLeft: 'Ctrl',
   AltLeft: 'Alt',
-  MetaLeft: navigator.platform.startsWith('Mac') ? 'Cmd' : 'Win',
+  Mod: IS_MAC ? 'Cmd' : 'Ctrl',
+  MetaLeft: IS_MAC ? 'Cmd' : 'Win',
   Space: 'Space',
   Tab: 'Tab',
   CapsLock: 'Caps Lock',

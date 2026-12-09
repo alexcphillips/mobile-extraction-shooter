@@ -35,7 +35,7 @@ import {
 import { calderLoot, lootFurniture } from './calder-loot.mjs';
 import { market } from './calder-market.mjs';
 import { office } from './calder-office.mjs';
-import { plaza as plazaCover } from './calder-plaza.mjs';
+import { plaza as plazaCover, pocketSquare } from './calder-plaza.mjs';
 import { motorPool, streetGaps, streetTraffic } from './calder-streets.mjs';
 import { shop } from './calder-shops.mjs';
 import { LEVEL, openings, SPACES, subway, terrainHoles } from './calder-subway.mjs';
@@ -588,6 +588,7 @@ const map = {
     group('Places', places),
     alley(SLAB),
     plazaCover(SLAB),
+    group('Pocket square', pocketSquare(SLAB)),
     group('Yards', yards),
     group('Street traffic', streetTraffic()),
     group('Motor pool', motorPool(SLAB)),

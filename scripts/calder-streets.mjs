@@ -206,26 +206,12 @@ const GAPS = {
     ['crate-pallet', 56, 92.5, 90],
     ['skip-bin', 66, 87.5],
   ],
-  // the pocket square in front of the bank's north side
-  'pocket-square': [
-    ['ad-shelter', 108, 88, 180],
-    ['tree-planter', 112, 99],
-    ['service-hutch', 104.5, 107, 90],
-    ['picnic-bench', 113, 110],
-    ['ad-column', 108, 118],
-    ['tree-planter', 105, 98],
-    ['tree-planter', 119, 92],
-    ['mall-bench', 108.6, 99, 90],
-    ['picnic-bench', 116, 104, 70],
-    ['mailbox', 101.6, 112],
-  ],
-  // bus shelters and shut stalls on West Avenue's wide pavement
-  'west-pavement': [
-    ['ad-shelter', 75.4, 104, 90],
-    ['service-hutch', 77, 126, 90],
-    ['ad-shelter', 75.4, 150, 90],
-    ['service-hutch', 77, 181, 90],
-    ['ad-shelter', 75.4, 214, 90],
+  // bus shelters at the kerb, along West Avenue
+  'bus-stops': [
+    ['ad-shelter', 78.8, 106, 90],
+    ['ad-shelter', 78.8, 150, 90],
+    ['ad-shelter', 78.8, 214, 90],
+    ['ad-shelter', 101.2, 120, -90],
   ],
   // the lane between the garage and the annex
   'garage-lane': [

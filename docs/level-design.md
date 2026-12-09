@@ -78,6 +78,7 @@ Layouts are built from numbers, so verify movement in the sim instead of reasoni
 - **Top-down shape:** a script that compiles boxes to world footprints and prints a height map (`.` floor, `o` waist, `#` over eye height, `H` two-high) is a quick way to read lane widths and pockets from the JSON.
 - **Open ground (MT-7):** for an outdoor area, sample every meter across it, cast east and west at standing eye height (solids by `raycast`, leaves by `foliageWithin`, both bounded by the map's edges) and count the share of spots with a clear line of 70 m or more (the AI's sight). Compare it with Port's areas (`--compare port`), the yardstick. Five sample lines over-fit: the cover ends up placed to block the lines, not the area.
 - **Looks:** the user usually checks visuals in the game themselves. A headless screenshot through `/play-test?peaceful&at=x,z[,y]` (the map handed over in localStorage `mes.playTest`) works if one's really needed.
+- **The user's notes:** things they noticed while playing are in `content/notes/<map>.json`, left with the note gun (N in any raid on the dev server). `pos` is the spot and `from` the eye that saw it, so `scripts/map-shot.mjs` with `from` then `pos` shows their view. Remove a note once it's fixed.
 
 ## Reviewing a POI (the lean way)
 

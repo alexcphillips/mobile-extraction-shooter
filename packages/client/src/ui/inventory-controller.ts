@@ -818,6 +818,15 @@ export class InventoryController implements DragHost {
     }
   }
 
+  /** Drops an item at once, as its Drop button would: only in a raid, and not off a gun. */
+  quickDrop(src: DragSource): void {
+    const ref = src.ref;
+    if (this.ctx.stash || this.selling || isPart(ref) || 'ground' in ref) return;
+    this.cancelOpen();
+    this.lastTap = { key: '', at: 0 };
+    this.toGround(ref);
+  }
+
   tap(src: DragSource): void {
     const ref = src.ref;
     const key = isPart(ref) ? `part:${ref.slot}` : refKey(ref);

@@ -54928,9 +54928,9 @@
             },
             {
               "type": "prefab",
-              "prefab": "snack-van",
+              "prefab": "food-truck",
               "pos": [255, 0, 6.2],
-              "id": "cq-snack-van",
+              "id": "cq-food-truck",
               "yaw": -90
             },
             {
@@ -201933,7 +201933,7 @@
       "fuel-depot/depot": "1a39c1234702",
       "fuel-depot": "82b0cf11fe4c",
       "north-checkpoint/checkpoint": "c2021a1c8aaa",
-      "north-checkpoint/checkpoint-grounds": "ef175e2d8bb6",
+      "north-checkpoint/checkpoint-grounds": "5f3f3de75679",
       "north-checkpoint": "9906e189e4b4",
       "coast-guard/coast-guard-station": "40d8f8462183",
       "coast-guard": "d14730bc81ab",

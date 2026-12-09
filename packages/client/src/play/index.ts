@@ -172,6 +172,7 @@ import { fetchNavBake, navFromBake } from '../nav-load';
 import { TutorialCard } from '../hud/tutorial-card';
 import { lootableInReach } from './loot';
 import { CRACK_STEPS, showNightVision, showVision } from '../render/vision';
+import type { NOTE_GUN, NoteGun } from '../dev-notes';
 import { nightVisionOn, resetNightVision, toggleNightVision } from './night-vision';
 
 export interface PlayElements {
@@ -197,7 +198,9 @@ export interface PlayElements {
 /** What dev-only extras in a raid get (the map notes, dev-notes.ts, 2026-10-30). */
 export interface DevHooks {
   scene: THREE.Scene;
-  player: Character;
+  camera: THREE.Camera;
+  /** The map as drawn. */
+  view: THREE.Object3D;
   /**
    * Opens or closes a dev screen: while open, you stand still and have the cursor, as with
    * the inventory. Call it from the key or click that opens or closes it.
@@ -546,11 +549,14 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   skipTutorial.set(tutorialMode && tutorialMode.leave);
   /** A dev screen (a note being written) is open. */
   let devScreen = false;
-  // Map notes in every raid on the dev server; a build leaves them out.
+  // Map notes and the note gun in every raid on the dev server; a build leaves them out.
+  let noteGun: NoteGun | null = null;
+  let noteGunModel: typeof NOTE_GUN | null = null;
   if (import.meta.env.DEV) {
     const dev: DevHooks = {
       scene,
-      player,
+      camera,
+      view: mapView.root,
       screen: (open) => {
         devScreen = open;
         controls.reset();
@@ -558,7 +564,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       },
     };
     import('../dev-notes')
-      .then((m) => m.showNotes(raid.map, dev))
+      .then((m) => {
+        noteGunModel = m.NOTE_GUN;
+        noteGun = m.showNotes(raid.map, dev);
+      })
       .catch((err: unknown) => console.error('map notes failed', err));
   }
   /** What each quest marker on this map is for, shown under the crosshair. */
@@ -1307,6 +1316,13 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       const semi = !!held && weaponDef(items, held.item).fireMode === 'semi';
       fire ||= !semi || sim.tick % 2 === 0;
     }
+    noteGun?.tick(
+      controls.fire,
+      !dead && !screenOpen && !devScreen && !pause.paused && !controls.cursor.resuming,
+      !!controls.draw || controls.swapPrimary,
+    );
+    const noting = !!noteGun?.out;
+    if (noting) fire = false;
     input.moveX = controls.moveX;
     input.moveY = controls.moveY;
     input.yaw = controls.yaw;
@@ -1323,8 +1339,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     // or empty hands can't aim at all (controls.canAim gates every aim, aim on lean too).
     if (lastHand !== null && player.gear.hand !== lastHand) controls.dropAim();
     lastHand = player.gear.hand;
-    controls.canAim = !!held;
-    input.aim = controls.aim && !!held;
+    controls.canAim = !!held && !noting;
+    input.aim = controls.aim && !!held && !noting;
     input.thumb = !inputMode.desktop;
     input.reload = controls.reload;
     input.quickReload = controls.quickReload;
@@ -1924,8 +1940,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       placeMarker(aimMarker, ex + dx * d, ey + dy * d, ez + dz * d, 0.01);
     }
     const knife = !w && v.gear.hand === 'knife' && !!v.gear.knife;
-    viewmodel.visible = alive && (!!w || knife);
-    if (w) viewmodel.setGun(w, items);
+    const tool = noteGun?.out && !watching ? noteGunModel : null;
+    viewmodel.visible = alive && (!!w || knife || !!tool);
+    if (tool) viewmodel.setTool('note gun', tool.shapes, tool.grip);
+    else if (w) viewmodel.setGun(w, items);
     else if (knife) viewmodel.setKnife(v.gear.knife!.item, items);
     // Lowered for a med, and while sprinting until the gun is back up (WS-4).
     const down = v.using ? 1 : 1 - (v.raised ?? 1);
@@ -1936,7 +1954,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       dtMs,
       aim,
       1 + brokenArms(v.health) * 2,
-      w?.reloading ?? 0,
+      tool ? 0 : (w?.reloading ?? 0),
       lerp(prev.drawn, cur.drawn),
       lowered,
       // The world view draws an angle bigger or smaller on screen than the gun's view does

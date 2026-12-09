@@ -1,0 +1,126 @@
+{
+  "formatVersion": 3,
+  "id": "food-cart",
+  "name": "Food cart",
+  "tags": ["food", "street"],
+  "colors": {
+    "paint": "#c9912f",
+    "steel": "#b0b3b5",
+    "cream": "#f0e8d4",
+    "dark": "#33363a",
+    "bread": "#c99a5c",
+    "red": "#a8382c",
+    "yellow": "#dcae3a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0.4, 0], "size": [1.7, 0.6, 0.8], "color": "paint" },
+    { "type": "box", "pos": [0, 1, 0], "size": [1.8, 0.06, 0.9], "color": "steel" },
+    {
+      "type": "box",
+      "pos": [0, 0.55, 0.41],
+      "size": [1.2, 0.32, 0.02],
+      "color": "cream",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.45, 1.06, 0], "size": [0.65, 0.22, 0.6], "color": "dark" },
+    {
+      "type": "box",
+      "pos": [-0.45, 1.28, 0],
+      "size": [0.6, 0.05, 0.55],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 1.06, -0.05],
+      "size": [0.5, 0.14, 0.5],
+      "color": "bread",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.68, 1.06, 0.2],
+      "radius": 0.06,
+      "height": 0.22,
+      "color": "red",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.68, 1.06, -0.02],
+      "radius": 0.06,
+      "height": 0.22,
+      "color": "yellow",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.08, 0.86, 0],
+      "size": [0.45, 0.05, 0.6],
+      "color": "dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.7, 0, 0.25], "size": [0.08, 0.4, 0.08], "color": "dark" },
+    { "type": "box", "pos": [0.7, 0, -0.25], "size": [0.08, 0.4, 0.08], "color": "dark" },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.36, 0.45],
+      "radius": 0.42,
+      "height": 0.08,
+      "color": "dark",
+      "sides": 10,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.36, -0.45],
+      "radius": 0.42,
+      "height": 0.08,
+      "color": "dark",
+      "sides": 10,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.36, 0.5],
+      "radius": 0.14,
+      "height": 0.06,
+      "color": "steel",
+      "sides": 8,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, 1.06, -0.3],
+      "radius": 0.035,
+      "height": 1.5,
+      "color": "steel",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, 2.2, -0.3],
+      "radius": 1.25,
+      "height": 0.5,
+      "color": "paint",
+      "sides": 8,
+      "radiusTop": 0.08,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, 2.7, -0.3],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "cream",
+      "sides": 6,
+      "collide": false
+    }
+  ]
+}

@@ -55,6 +55,8 @@ const ACTION_NAMES = new Map(KEY_ACTION_GROUPS.flatMap((g) => g.actions));
 
 /** Puts a key on an action's slot, taking it off whatever action had it. */
 function bind(action: KeyAction, slot: number, code: string | null): string | null {
+  if (action === 'quickDrop' && code === 'Mouse0')
+    return 'Left click alone selects and drags items: hold a key with it instead.';
   let note: string | null = null;
   settings.update((d) => {
     const current = keyBindings(d);
@@ -140,8 +142,10 @@ function KeyBindings({ s }: { s: Settings }): ReactNode {
     };
   }, [listening]);
 
-  const ctrlBound = Object.values(keys).some((codes) =>
-    codes.some((c) => c === 'ControlLeft' || c === 'MetaLeft'),
+  // Not a screen's own keys: they're held only with the inventory open.
+  const ctrlBound = (Object.entries(keys) as [KeyAction, readonly string[]][]).some(
+    ([action, codes]) =>
+      !SCREEN_ACTIONS.has(action) && codes.some((c) => c === 'ControlLeft' || c === 'MetaLeft'),
   );
 
   return (

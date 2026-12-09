@@ -2,7 +2,7 @@
  * Why the game is paused. Solo raids stop the clock; a party raid goes on (`live`), since
  * it would stop for everyone.
  */
-export type PauseReason = 'portrait' | 'menu' | 'hidden' | 'ended';
+export type PauseReason = 'portrait' | 'menu' | 'hidden' | 'ended' | 'note';
 
 type Listener = (paused: boolean) => void;
 

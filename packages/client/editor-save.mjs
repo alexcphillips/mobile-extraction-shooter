@@ -12,7 +12,7 @@
 // change together.
 //
 // Notes (2026-10-30): GET /__editor/notes?map=<id> reads content/notes/<id>.json, and POST
-// /__editor/note with { map, add: { pos, text } } or { map, remove: id } changes it, stamped
+// /__editor/note with { map, add: { pos, from?, text } } or { map, remove: id } changes it, stamped
 // with `git config user.name` and the date, so notes from play-tests and the map editor
 // reach other developers through git. Open pages hear of a change as `mes:notes`.
 import { execFile } from 'node:child_process';
@@ -76,13 +76,20 @@ export function editorSave() {
                 return reply(res, 400, { error: 'no map' });
               const doc = await readNotes(map);
               if (add) {
-                const { pos, text } = add;
-                const point = Array.isArray(pos) && pos.length === 3 && pos.every(Number.isFinite);
-                if (!point || typeof text !== 'string' || !text.trim())
+                const { pos, from, text } = add;
+                const point = (p) => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite);
+                const round = (p) => p.map((v) => Math.round(v * 100) / 100);
+                if (
+                  !point(pos) ||
+                  (from !== undefined && !point(from)) ||
+                  typeof text !== 'string' ||
+                  !text.trim()
+                )
                   return reply(res, 400, { error: 'a note needs a pos and some text' });
                 doc.notes.push({
                   id: `note-${randomBytes(4).toString('hex')}`,
-                  pos: pos.map((v) => Math.round(v * 100) / 100),
+                  pos: round(pos),
+                  ...(from && { from: round(from) }),
                   text: text.trim(),
                   author: await author(),
                   // The local day (en-CA writes YYYY-MM-DD).

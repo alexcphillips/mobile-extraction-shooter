@@ -77,6 +77,7 @@ export const KEY_ACTIONS = [
   'laser',
   'nightVision',
   'rotate',
+  'quickDrop',
 ] as const;
 
 export type KeyAction = (typeof KEY_ACTIONS)[number];
@@ -88,6 +89,7 @@ export const KEYS_PER_ACTION = 2;
  * The default keys. Modifier keys are stored as their left code (ShiftLeft, ControlLeft,
  * AltLeft, MetaLeft) and match either side. Aim is the right button and V (2026-12-08, the
  * user's call; Z before), so the other sight of a two-sight optic moved from V to B.
+ * `Mod` is Cmd on a Mac and Ctrl elsewhere; only quickDrop, held for a click, uses it.
  */
 export const DEFAULT_KEYS: Readonly<Record<KeyAction, readonly string[]>> = {
   forward: ['KeyW'],
@@ -115,13 +117,14 @@ export const DEFAULT_KEYS: Readonly<Record<KeyAction, readonly string[]>> = {
   laser: ['KeyL'],
   nightVision: ['KeyN'],
   rotate: ['KeyR'],
+  quickDrop: ['Mod'],
 };
 
 /**
  * Actions that work only in a screen, never while moving in a raid: they share keys with
  * raid actions without taking them (rotate and reload are both R).
  */
-export const SCREEN_ACTIONS: ReadonlySet<KeyAction> = new Set<KeyAction>(['rotate']);
+export const SCREEN_ACTIONS: ReadonlySet<KeyAction> = new Set<KeyAction>(['rotate', 'quickDrop']);
 
 /** A key code as bindings store it: the right-hand modifiers as the left. */
 export function normalizeKeyCode(code: string): string {

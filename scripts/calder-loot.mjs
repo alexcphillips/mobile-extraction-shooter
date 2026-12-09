@@ -63,8 +63,8 @@ const PIECES = [
   ['checkpoint', 'arms', 'weapon-crate', 'checkpoint-26-tent-shelter', 131.6, 125.8, 43],
   ['checkpoint', 'ammo', 'ammo-crate', 'checkpoint-27-tent-shelter', 132.4, 121.4, -137],
   // The plaza's army tents
-  ['plaza', 'tent-kit', 'medical-crate', 'plaza-2-army-tent', 152.9, 129.6, 0],
-  ['plaza', 'tent-bag', 'duffle-bag', 'plaza-3-army-tent', 162.6, 140.4, 30],
+  ['plaza', 'tent-kit', 'medical-crate', 'plaza-tent-1', 159.5, 128.9, 0],
+  ['plaza', 'tent-bag', 'duffle-bag', 'plaza-tent-2', 167.2, 131.6, 30],
   // Bus lot: what the evacuees left between the buses
   ['bus-lot', 'case-1', 'suitcase', 'bus-lot-bus-1', 168.6, 290, 25],
   ['bus-lot', 'case-2', 'suitcase', 'bus-lot-bus-1', 194.6, 305.4, -40],
@@ -459,10 +459,24 @@ export function calderLoot(nodes, lib, prefabs) {
   // ---- Plaza: the army's post, the stalls.
   L.fill('plaza-loot-tent-kit', each({ medical: 1 }, 0.2));
   L.fill('plaza-loot-tent-bag', each({ 'personal-kit': 1, rigs: 0.4 }, 0.2));
-  L.spot('plaza-6-folding-table-set', 'plaza-6-loot', mix({ documents: 0.4, 'personal-kit': 1 }), {
+  L.spot('plaza-desk-1', 'plaza-desk-1-loot', mix({ documents: 0.4, 'personal-kit': 1 }), {
     chance: 0.6,
   });
-  L.spot('plaza-58-picnic-bench', 'plaza-58-loot', 'groceries', { chance: 0.5 });
+  L.spots(['plaza-food-stand-1', 'plaza-food-stand-3'], mix({ groceries: 1, till: 0.3 }), {
+    chance: 0.6,
+    at: [0.35, 0.55],
+    under: 1.3,
+  });
+  L.spot(
+    'plaza-umbrella-table-2',
+    'plaza-umbrella-table-2-loot',
+    mix({ 'personal-kit': 1, groceries: 1 }),
+    {
+      chance: 0.4,
+      at: [0.35, 0],
+      under: 1.3,
+    },
+  );
 
   // ---- Subway: lost property, the newsstand, the police post, the stalled train.
   L.fill(
@@ -495,11 +509,7 @@ export function calderLoot(nodes, lib, prefabs) {
   );
 
   // ---- The locked rooms' keys.
-  key(COMMAND_KEY, [
-    'hotel-f1-reception-desk',
-    'checkpoint-29-folding-table',
-    'plaza-7-folding-table',
-  ]);
+  key(COMMAND_KEY, ['hotel-f1-reception-desk', 'checkpoint-29-folding-table', 'plaza-desk-2']);
   key(VOLTEX_KEY, ['office-f17-console-bank', 'office-f3-reception-desk', 'office-f55-ops-table']);
   key(DEPOSIT_KEY, ['bank-f22-reception-desk', 'bank-f37-reception-desk', 'bank-f44-metal-desk']);
 

@@ -1,0 +1,140 @@
+{
+  "formatVersion": 3,
+  "id": "park-tree",
+  "name": "Park tree",
+  "tags": ["nature", "street"],
+  "instanced": true,
+  "colors": { "trunk": "#6a5440", "leaves": "#6f8f4e", "leaves-dark": "#587540" },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.26,
+      "height": 3.5,
+      "color": "trunk",
+      "radiusTop": 0.17,
+      "sides": 6
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45, 2.15, 0.1],
+      "radius": 0.09,
+      "height": 1.5,
+      "color": "trunk",
+      "collide": false,
+      "radiusTop": 0.04,
+      "sides": 5,
+      "roll": -40
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.1, 2.35, -0.4],
+      "radius": 0.08,
+      "height": 1.3,
+      "color": "trunk",
+      "collide": false,
+      "radiusTop": 0.04,
+      "sides": 5,
+      "pitch": -38
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 3, 0],
+      "radius": 1.43,
+      "height": 0.99,
+      "color": "leaves-dark",
+      "collide": false,
+      "radiusTop": 2.47,
+      "sides": 7,
+      "foliage": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 3.99, 0],
+      "radius": 2.47,
+      "height": 0.99,
+      "color": "leaves",
+      "collide": false,
+      "radiusTop": 2.6,
+      "sides": 7,
+      "foliage": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 4.98, 0],
+      "radius": 2.6,
+      "height": 1.32,
+      "color": "leaves",
+      "collide": false,
+      "radiusTop": 1.04,
+      "sides": 7,
+      "foliage": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.8, 2.8, 0.7],
+      "radius": 0.825,
+      "height": 0.6,
+      "color": "leaves-dark",
+      "collide": false,
+      "radiusTop": 1.425,
+      "sides": 7,
+      "foliage": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.8, 3.4, 0.7],
+      "radius": 1.425,
+      "height": 0.6,
+      "color": "leaves",
+      "collide": false,
+      "radiusTop": 1.5,
+      "sides": 7,
+      "foliage": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.8, 4, 0.7],
+      "radius": 1.5,
+      "height": 0.8,
+      "color": "leaves",
+      "collide": false,
+      "radiusTop": 0.6,
+      "sides": 7,
+      "foliage": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.5, 3.4, -1],
+      "radius": 0.77,
+      "height": 0.57,
+      "color": "leaves-dark",
+      "collide": false,
+      "radiusTop": 1.33,
+      "sides": 7,
+      "foliage": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.5, 3.97, -1],
+      "radius": 1.33,
+      "height": 0.57,
+      "color": "leaves",
+      "collide": false,
+      "radiusTop": 1.4,
+      "sides": 7,
+      "foliage": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.5, 4.54, -1],
+      "radius": 1.4,
+      "height": 0.76,
+      "color": "leaves",
+      "collide": false,
+      "radiusTop": 0.56,
+      "sides": 7,
+      "foliage": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "formatVersion": 3,
+  "id": "hedge-planter",
+  "name": "Hedge planter",
+  "tags": ["street", "nature"],
+  "colors": { "stone": "#a59f92", "leaf": "#4f6b41", "leaf2": "#5c7a4a" },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [3, 0.42, 0.9], "color": "stone" },
+    { "type": "box", "pos": [0, 0.42, 0], "size": [2.86, 0.7, 0.76], "color": "leaf" },
+    { "type": "box", "pos": [-0.8, 1.12, 0.02], "size": [1.1, 0.1, 0.66], "color": "leaf2" },
+    { "type": "box", "pos": [0.75, 1.12, -0.03], "size": [1.2, 0.14, 0.62], "color": "leaf2" }
+  ]
+}

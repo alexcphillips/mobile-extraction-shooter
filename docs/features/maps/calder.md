@@ -60,20 +60,9 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 
 ### The plaza
 
-- **A fight across layers, not an open field**: a raised monument terrace on Corwin Way's line in the middle, the subway under it, the hotel's gallery and the offices' slots over it.
-- **The terrace's parapet is eye height from the plaza and waist height on it**, so holding it shows you to everyone. Steps on all four sides.
-- **Round it, clusters that belong to the side they stand on**: the army's evacuation lines by the checkpoint, its post by the hotel's court, the bank's back, the stalls by the alley, the offices' forecourt. Tents hide you and stop nothing; trees are dressing.
-
-### Minor places (round the center)
-
-- **Pharmacy** *(user's call: the map's medical place; no clinic, and the hotel isn't a triage)*.
-- **Liquor store**: alcohol and a till, barred windows and neon.
-- **Gas station**: fuel, food and a till under a bright canopy; anchors an extract at the edge.
-- **Parking garage**: glove-box loot and a flank route, its deck 2 bridged to the offices. **The decks above are sealed and there's no roof to reach** *(user's call)*, so it isn't a perch over the plaza. Shear walls and vans cut its aisles.
-- **Service Alley** *(user's call)*: a tight back-alley yard of transformers, pipes and dumpsters linking two main streets. Its draw is the route, not the loot: hand tools and junk only, no keycard and no substation table, so it stays apart from Port's Substation. Plant and dumpsters reach out from alternate sides, and a brick yard wall with gaps keeps it an alley along the plaza.
-- **Corner grocery** by the north gate: household, with a flat upstairs, a small dead end. **The only shop with a flat that's open** *(user's call)*; the others are shut.
-- **Low-tier stops** *(user's call)*: a restaurant, a laundromat, a pawn shop and a phone repair shop, each small with its own loot lean, checked against the map's other places when loot goes in.
-- **Shut buildings space the places out** *(user's call)*: boarded up, chained doors, barred windows, not enterable, in several looks so no two read alike. They're the between, not filler with loot.
+- **A city square round a center fountain** *(user's call)*: walks to the fountain, lawns between them, food trucks, market stalls and tables with umbrellas at its sides.
+- **Nothing is scattered** *(user's call)*: every piece belongs to a place on the square (the fountain, a lawn, the food court, the market, the bank's back, the clock, the army's registration tents). **Trees grow only on lawns.**
+- **Cover comes from what a square has**: the fountain blocks the middle line, and lawn hedges, trucks, stalls and planters give waist cover on every crossing. Low enough that the hotel's windows and the offices' slots still look down into it, and the subway runs under it. Tents and umbrellas hide you and stop nothing.
 
 ### The subway
 
@@ -90,7 +79,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 - **Mostly entry loot, and items rather than cash** *(user's call)*: safes hold `keepsakes`, counters the shop's goods, with cash only now and then.
 - **The bank isn't the map's richest place in total** *(user's call)*: the hotel and the offices come to more. Its deposit room is worth a lot for one room, and sometimes holds a legendary.
 - **Three locked rooms**: the bank's deposit room, the hotel's command room and Voltex's server room.
-- **Each key lies loose at one of three spots its holders would use**, now and then: the command key at the hotel desk, the checkpoint or the plaza post; Voltex's at the offices' desks; the bank's at the bank's own desks.
+- **Each key lies loose at one of three spots its holders would use**, now and then: the command key at the hotel desk, the checkpoint or the plaza's tents; Voltex's at the offices' desks; the bank's at the bank's own desks.
 - **Every spawn has something small to search on its way in**: a few of the stalled cars near each have a glove box.
 
 | Place | Leans toward |
@@ -140,7 +129,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 - Bank, supermarket, checkpoint: `scripts/calder-bank.mjs` (its vault cuts the terrain and the street slab as the subway does), `scripts/calder-market.mjs`, `scripts/calder-checkpoint.mjs`.
 - Every other building's height and style: `scripts/calder-blocks.mjs` (one table, `BLOCKS`), with the shut buildings' street fronts.
 - Minor places: `scripts/calder-shops.mjs` (each shop's rooms, openings and furniture as data) and `scripts/calder-alley.mjs`.
-- Plaza: `scripts/calder-plaza.mjs`. Street traffic, motor pool and gaps: `scripts/calder-streets.mjs`.
+- Plaza, and the pocket square north of the bank: `scripts/calder-plaza.mjs`. Street traffic, motor pool and gaps: `scripts/calder-streets.mjs`.
 - Loot: `scripts/calder-loot.mjs` (the containers it adds, every place's mix, the keys' spots). Enemies: `scripts/calder-ai.mjs`.
 - Generator: `node scripts/gen-calder.mjs` builds the map from the plan (streets and their markings, blocks, Corwin Way and the plaza, places as massing, the checkpoint, the cordon and spawn cover, the line breakers, the skyline past the fence). Re-runs keep hand edits (mapkit `generated.mjs`).
 - Tools: `scripts/map-overlaps.mjs`, `scripts/map-fake-cover.mjs`, `scripts/map-report.mjs`.

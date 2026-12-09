@@ -88362,898 +88362,1210 @@
       "pos": [0, 0, 0],
       "nodes": [
         {
-          "type": "box",
-          "pos": [178, 0.15, 163],
-          "size": [14, 0.9, 14],
-          "color": "#a9a295",
-          "id": "plaza-terrace"
-        },
-        {
-          "type": "box",
-          "pos": [178, 1.05, 163],
-          "size": [13, 0.01, 13],
-          "color": "#b9ae99",
-          "collide": false,
-          "id": "plaza-terrace-paving"
-        },
-        {
-          "id": "plaza-steps-n",
-          "type": "stairs",
-          "pos": [178, 0.15, 155.1],
-          "size": [4, 0.9, 1.8],
-          "steps": 5,
-          "color": "#c9c1b0"
-        },
-        {
-          "id": "plaza-steps-s",
-          "type": "stairs",
-          "pos": [178, 0.15, 170.9],
-          "size": [4, 0.9, 1.8],
-          "yaw": 180,
-          "steps": 5,
-          "color": "#c9c1b0"
-        },
-        {
-          "id": "plaza-steps-w",
-          "type": "stairs",
-          "pos": [170.1, 0.15, 163],
-          "size": [4, 0.9, 1.8],
-          "yaw": 90,
-          "steps": 5,
-          "color": "#c9c1b0"
-        },
-        {
-          "id": "plaza-steps-e",
-          "type": "stairs",
-          "pos": [185.9, 0.15, 163],
-          "size": [4, 0.9, 1.8],
-          "yaw": -90,
-          "steps": 5,
-          "color": "#c9c1b0"
-        },
-        {
-          "type": "box",
-          "pos": [174, 1.05, 156.2],
-          "size": [4, 0.85, 0.4],
-          "color": "#a9a295",
-          "id": "plaza-parapet-n1"
-        },
-        {
-          "type": "box",
-          "pos": [174, 1.9, 156.2],
-          "size": [4, 0.1, 0.4],
-          "color": "#c9c1b0",
-          "id": "plaza-parapet-n1-cap"
-        },
-        {
-          "type": "box",
-          "pos": [182, 1.05, 156.2],
-          "size": [4, 0.85, 0.4],
-          "color": "#a9a295",
-          "id": "plaza-parapet-n2"
-        },
-        {
-          "type": "box",
-          "pos": [182, 1.9, 156.2],
-          "size": [4, 0.1, 0.4],
-          "color": "#c9c1b0",
-          "id": "plaza-parapet-n2-cap"
-        },
-        {
-          "type": "box",
-          "pos": [174, 1.05, 169.8],
-          "size": [4, 0.85, 0.4],
-          "color": "#a9a295",
-          "id": "plaza-parapet-s1"
-        },
-        {
-          "type": "box",
-          "pos": [174, 1.9, 169.8],
-          "size": [4, 0.1, 0.4],
-          "color": "#c9c1b0",
-          "id": "plaza-parapet-s1-cap"
-        },
-        {
-          "type": "box",
-          "pos": [182, 1.05, 169.8],
-          "size": [4, 0.85, 0.4],
-          "color": "#a9a295",
-          "id": "plaza-parapet-s2"
-        },
-        {
-          "type": "box",
-          "pos": [182, 1.9, 169.8],
-          "size": [4, 0.1, 0.4],
-          "color": "#c9c1b0",
-          "id": "plaza-parapet-s2-cap"
-        },
-        {
-          "type": "box",
-          "pos": [171.2, 1.05, 159],
-          "size": [0.4, 0.85, 4],
-          "color": "#a9a295",
-          "id": "plaza-parapet-w1"
-        },
-        {
-          "type": "box",
-          "pos": [171.2, 1.9, 159],
-          "size": [0.4, 0.1, 4],
-          "color": "#c9c1b0",
-          "id": "plaza-parapet-w1-cap"
-        },
-        {
-          "type": "box",
-          "pos": [171.2, 1.05, 167],
-          "size": [0.4, 0.85, 4],
-          "color": "#a9a295",
-          "id": "plaza-parapet-w2"
-        },
-        {
-          "type": "box",
-          "pos": [171.2, 1.9, 167],
-          "size": [0.4, 0.1, 4],
-          "color": "#c9c1b0",
-          "id": "plaza-parapet-w2-cap"
-        },
-        {
-          "type": "box",
-          "pos": [184.8, 1.05, 159],
-          "size": [0.4, 0.85, 4],
-          "color": "#a9a295",
-          "id": "plaza-parapet-e1"
-        },
-        {
-          "type": "box",
-          "pos": [184.8, 1.9, 159],
-          "size": [0.4, 0.1, 4],
-          "color": "#c9c1b0",
-          "id": "plaza-parapet-e1-cap"
-        },
-        {
-          "type": "box",
-          "pos": [184.8, 1.05, 167],
-          "size": [0.4, 0.85, 4],
-          "color": "#a9a295",
-          "id": "plaza-parapet-e2"
-        },
-        {
-          "type": "box",
-          "pos": [184.8, 1.9, 167],
-          "size": [0.4, 0.1, 4],
-          "color": "#c9c1b0",
-          "id": "plaza-parapet-e2-cap"
-        },
-        {
-          "type": "box",
-          "pos": [171.5, 1.05, 156.5],
-          "size": [1, 2.1, 1],
-          "color": "#a9a295",
-          "id": "plaza-pier-1"
-        },
-        {
-          "type": "box",
-          "pos": [171.5, 3.15, 156.5],
-          "size": [0.6, 0.6, 0.6],
-          "color": "#efe6c8",
-          "collide": false,
-          "id": "plaza-pier-1-lamp"
-        },
-        {
-          "type": "box",
-          "pos": [184.5, 1.05, 156.5],
-          "size": [1, 2.1, 1],
-          "color": "#a9a295",
-          "id": "plaza-pier-2"
-        },
-        {
-          "type": "box",
-          "pos": [184.5, 3.15, 156.5],
-          "size": [0.6, 0.6, 0.6],
-          "color": "#efe6c8",
-          "collide": false,
-          "id": "plaza-pier-2-lamp"
-        },
-        {
-          "type": "box",
-          "pos": [171.5, 1.05, 169.5],
-          "size": [1, 2.1, 1],
-          "color": "#a9a295",
-          "id": "plaza-pier-3"
-        },
-        {
-          "type": "box",
-          "pos": [171.5, 3.15, 169.5],
-          "size": [0.6, 0.6, 0.6],
-          "color": "#efe6c8",
-          "collide": false,
-          "id": "plaza-pier-3-lamp"
-        },
-        {
-          "type": "box",
-          "pos": [184.5, 1.05, 169.5],
-          "size": [1, 2.1, 1],
-          "color": "#a9a295",
-          "id": "plaza-pier-4"
-        },
-        {
-          "type": "box",
-          "pos": [184.5, 3.15, 169.5],
-          "size": [0.6, 0.6, 0.6],
-          "color": "#efe6c8",
-          "collide": false,
-          "id": "plaza-pier-4-lamp"
-        },
-        {
-          "type": "box",
-          "pos": [178, 1.05, 163],
-          "size": [6, 2.6, 6],
-          "color": "#a9a295",
-          "id": "plaza-plinth"
-        },
-        {
-          "type": "box",
-          "pos": [178, 3.65, 163],
-          "size": [3.4, 1.6, 3.4],
-          "color": "#c9c1b0",
-          "id": "plaza-plinth-2"
-        },
-        {
-          "type": "box",
-          "pos": [178, 5.25, 163],
-          "size": [1.8, 9.8, 1.8],
-          "color": "#c9c1b0",
-          "id": "plaza-shaft"
-        },
-        {
-          "type": "box",
-          "pos": [178, 15.05, 163],
-          "size": [2.4, 0.5, 2.4],
-          "color": "#a9a295",
-          "id": "plaza-cap"
-        },
-        {
-          "type": "box",
-          "pos": [178, 15.55, 163],
-          "size": [1.4, 1.7, 1.4],
-          "color": "#5f7a6a",
-          "id": "plaza-finial"
-        },
-        {
-          "type": "box",
-          "pos": [178, 1.85, 159.98],
-          "size": [2.4, 1.2, 0.04],
-          "color": "#5f7a6a",
-          "collide": false,
-          "id": "plaza-plaque-n"
-        },
-        {
-          "type": "box",
-          "pos": [178, 1.85, 166.02],
-          "size": [2.4, 1.2, 0.04],
-          "color": "#5f7a6a",
-          "collide": false,
-          "id": "plaza-plaque-s"
-        },
-        {
-          "type": "box",
-          "pos": [174.98, 1.85, 163],
-          "size": [0.04, 1.2, 2.4],
-          "color": "#5f7a6a",
-          "collide": false,
-          "id": "plaza-plaque-w"
-        },
-        {
-          "type": "box",
-          "pos": [181.02, 1.85, 163],
-          "size": [0.04, 1.2, 2.4],
-          "color": "#5f7a6a",
-          "collide": false,
-          "id": "plaza-plaque-e"
-        },
-        {
-          "type": "prefab",
-          "prefab": "army-tent",
-          "pos": [144.5, 0.17, 135.4],
-          "id": "plaza-1-army-tent"
-        },
-        {
-          "type": "prefab",
-          "prefab": "army-tent",
-          "pos": [153.4, 0.17, 130.4],
-          "id": "plaza-2-army-tent"
-        },
-        {
-          "type": "prefab",
-          "prefab": "army-tent",
-          "pos": [160.6, 0.17, 139.2],
-          "id": "plaza-3-army-tent"
-        },
-        {
-          "type": "prefab",
-          "prefab": "registration-screen",
-          "pos": [152.4, 0.17, 136.4],
-          "id": "plaza-4-registration-screen",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "registration-screen",
-          "pos": [167, 0.17, 136],
-          "id": "plaza-5-registration-screen",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "folding-table-set",
-          "pos": [144.5, 0.17, 135],
-          "id": "plaza-6-folding-table-set"
-        },
-        {
-          "type": "prefab",
-          "prefab": "folding-table",
-          "pos": [160.6, 0.17, 138.4],
-          "id": "plaza-7-folding-table"
-        },
-        {
-          "type": "prefab",
-          "prefab": "crate-pallet",
-          "pos": [149.8, 0.17, 128.2],
-          "id": "plaza-8-crate-pallet"
-        },
-        {
-          "type": "prefab",
-          "prefab": "crate-pallet",
-          "pos": [155, 0.17, 138.6],
-          "id": "plaza-9-crate-pallet",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "city-bus",
-          "pos": [152, 0.17, 149.2],
-          "id": "plaza-10-city-bus",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [163.4, 0.17, 130],
-          "id": "plaza-11-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [164.8, 0.17, 130],
-          "id": "plaza-12-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [166.2, 0.17, 130],
-          "id": "plaza-13-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [167.6, 0.17, 130],
-          "id": "plaza-14-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "sandbag-wall",
-          "pos": [150, 0.17, 142.2],
-          "id": "plaza-15-sandbag-wall"
-        },
-        {
-          "type": "prefab",
-          "prefab": "box-van",
-          "pos": [165.4, 0.17, 146.6],
-          "id": "plaza-16-box-van",
-          "yaw": 8,
-          "colors": {
-            "paint": "#4f5a42",
-            "box": "#59654a",
-            "stripe": "#59654a",
-            "trim": "#3b4433"
-          }
-        },
-        {
-          "type": "prefab",
-          "prefab": "digital-billboard-wide",
-          "pos": [168, 0.17, 151],
-          "id": "plaza-17-digital-billboard-wide"
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-shelter",
-          "pos": [160.4, 0.17, 160],
-          "id": "plaza-18-ad-shelter",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [194.4, 0.17, 130.6],
-          "id": "plaza-19-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [195.8, 0.17, 130.6],
-          "id": "plaza-20-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [197.2, 0.17, 130.6],
-          "id": "plaza-21-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [198.6, 0.17, 130.6],
-          "id": "plaza-22-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [200, 0.17, 130.6],
-          "id": "plaza-23-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [190.4, 0.17, 136.2],
-          "id": "plaza-24-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [205.6, 0.17, 137],
-          "id": "plaza-25-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [207, 0.17, 137],
-          "id": "plaza-26-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [208.4, 0.17, 137],
-          "id": "plaza-27-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [209.8, 0.17, 137],
-          "id": "plaza-28-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "guard-booth",
-          "pos": [206.6, 0.17, 127.4],
-          "id": "plaza-29-guard-booth",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "sandbag-wall",
-          "pos": [200, 0.17, 133.6],
-          "id": "plaza-30-sandbag-wall"
-        },
-        {
-          "type": "prefab",
-          "prefab": "flood-light",
-          "pos": [203, 0.17, 131.4],
-          "id": "plaza-31-flood-light"
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-column",
-          "pos": [199, 0.17, 140.2],
-          "id": "plaza-32-ad-column"
-        },
-        {
-          "type": "prefab",
-          "prefab": "digital-billboard-wide",
-          "pos": [190.6, 0.17, 130.8],
-          "id": "plaza-33-digital-billboard-wide"
-        },
-        {
-          "type": "prefab",
-          "prefab": "crate-pallet",
-          "pos": [197.4, 0.17, 134.2],
-          "id": "plaza-34-crate-pallet",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-column",
-          "pos": [183.4, 0.17, 138.4],
-          "id": "plaza-35-ad-column"
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-column",
-          "pos": [172.4, 0.17, 142.6],
-          "id": "plaza-36-ad-column"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [136.8, 0.17, 147],
-          "id": "plaza-37-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [136.8, 0.17, 148.4],
-          "id": "plaza-38-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [136.8, 0.17, 149.8],
-          "id": "plaza-39-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [136.8, 0.17, 151.2],
-          "id": "plaza-40-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [137, 0.17, 164.6],
-          "id": "plaza-41-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [137, 0.17, 166],
-          "id": "plaza-42-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "barrier-block",
-          "pos": [137, 0.17, 167.4],
-          "id": "plaza-43-barrier-block"
-        },
-        {
-          "type": "prefab",
-          "prefab": "armored-van",
-          "pos": [144.6, 0.17, 160],
-          "id": "plaza-44-armored-van",
-          "yaw": 4
-        },
-        {
-          "type": "prefab",
-          "prefab": "digital-billboard",
-          "pos": [151.6, 0.17, 161.6],
-          "id": "plaza-45-digital-billboard",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "photo-booth",
-          "pos": [137.4, 0.17, 177.4],
-          "id": "plaza-46-photo-booth",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-shelter",
-          "pos": [143.4, 0.17, 174],
-          "id": "plaza-47-ad-shelter"
-        },
-        {
-          "type": "prefab",
-          "prefab": "crate-pallet",
-          "pos": [141.4, 0.17, 154.4],
-          "id": "plaza-48-crate-pallet",
-          "yaw": 12
-        },
-        {
-          "type": "prefab",
-          "prefab": "digital-billboard-wide",
-          "pos": [157.4, 0.17, 155.4],
-          "id": "plaza-49-digital-billboard-wide"
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-column",
-          "pos": [164.6, 0.17, 164],
-          "id": "plaza-50-ad-column"
-        },
-        {
-          "type": "prefab",
-          "prefab": "digital-billboard",
-          "pos": [148.4, 0.17, 177.4],
-          "id": "plaza-51-digital-billboard",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-column",
-          "pos": [154, 0.17, 166.6],
-          "id": "plaza-52-ad-column"
-        },
-        {
-          "type": "prefab",
-          "prefab": "snack-van",
-          "pos": [204.4, 0.17, 154.6],
-          "id": "plaza-53-snack-van",
-          "yaw": 86
-        },
-        {
-          "type": "prefab",
-          "prefab": "kiosk-booth",
-          "pos": [195.4, 0.17, 146.8],
-          "id": "plaza-54-kiosk-booth"
-        },
-        {
-          "type": "prefab",
-          "prefab": "service-hutch",
-          "pos": [209, 0.17, 166.4],
-          "id": "plaza-55-service-hutch",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "service-hutch",
-          "pos": [203.4, 0.17, 170.8],
-          "id": "plaza-56-service-hutch"
-        },
-        {
-          "type": "prefab",
-          "prefab": "service-hutch",
-          "pos": [201, 0.17, 170.8],
-          "id": "plaza-57-service-hutch"
-        },
-        {
-          "type": "prefab",
-          "prefab": "picnic-bench",
-          "pos": [198, 0.17, 159.4],
-          "id": "plaza-58-picnic-bench"
-        },
-        {
-          "type": "prefab",
-          "prefab": "picnic-bench",
-          "pos": [202, 0.17, 162.2],
-          "id": "plaza-59-picnic-bench",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "parasol",
-          "pos": [198, 0.17, 156.4],
-          "id": "plaza-60-parasol"
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-column",
-          "pos": [192.4, 0.17, 162.4],
-          "id": "plaza-61-ad-column"
-        },
-        {
-          "type": "prefab",
-          "prefab": "digital-billboard",
-          "pos": [207.6, 0.17, 146.8],
-          "id": "plaza-62-digital-billboard",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "vending-machine",
-          "pos": [206.4, 0.17, 170.8],
-          "id": "plaza-63-vending-machine"
-        },
-        {
-          "type": "prefab",
-          "prefab": "clock-tower",
-          "pos": [207.6, 0.17, 180.2],
-          "id": "plaza-64-clock-tower"
-        },
-        {
-          "type": "prefab",
-          "prefab": "kiosk-booth",
-          "pos": [182.6, 0.17, 182],
-          "id": "plaza-65-kiosk-booth"
-        },
-        {
-          "type": "prefab",
-          "prefab": "art-slabs",
-          "pos": [170, 0.17, 178.4],
-          "id": "plaza-66-art-slabs"
-        },
-        {
-          "type": "prefab",
-          "prefab": "digital-billboard-wide",
-          "pos": [152.4, 0.17, 180.4],
-          "id": "plaza-67-digital-billboard-wide"
-        },
-        {
-          "type": "prefab",
-          "prefab": "digital-billboard",
-          "pos": [146.4, 0.17, 187.4],
-          "id": "plaza-68-digital-billboard",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-shelter",
-          "pos": [155.2, 0.17, 189.4],
-          "id": "plaza-69-ad-shelter",
+          "type": "group",
+          "pos": [177, 0.16999999999999998, 164.82],
+          "yaw": -46.67,
+          "nodes": [
+            {
+              "type": "prefab",
+              "prefab": "plaza-fountain",
+              "pos": [0, 0, 0],
+              "id": "plaza-fountain"
+            },
+            {
+              "type": "box",
+              "pos": [0, 0.01, 0],
+              "size": [38, 0.01, 12.9],
+              "color": "#bdb29b",
+              "collide": false,
+              "id": "plaza-walk-u"
+            },
+            {
+              "type": "box",
+              "pos": [0, 0.01, -12.72],
+              "size": [12.9, 0.01, 12.55],
+              "color": "#bdb29b",
+              "collide": false,
+              "id": "plaza-walk-v-1"
+            },
+            {
+              "type": "box",
+              "pos": [0, 0.01, 12.73],
+              "size": [12.9, 0.01, 12.55],
+              "color": "#bdb29b",
+              "collide": false,
+              "id": "plaza-walk-v-2"
+            },
+            {
+              "id": "plaza-round",
+              "type": "cylinder",
+              "pos": [0, 0.02, 0],
+              "radius": 8.2,
+              "height": 0.01,
+              "sides": 16,
+              "color": "#aea48f",
+              "collide": false
+            },
+            {
+              "type": "box",
+              "pos": [-13, 0, -13],
+              "size": [11.4, 0.22, 11.4],
+              "color": "#61804c",
+              "id": "plaza-lawn-north-grass"
+            },
+            {
+              "type": "box",
+              "pos": [-13, 0, -18.85],
+              "size": [12, 0.32, 0.3],
+              "color": "#a59f92",
+              "id": "plaza-lawn-north-kerb-n"
+            },
+            {
+              "type": "box",
+              "pos": [-13, 0, -7.15],
+              "size": [12, 0.32, 0.3],
+              "color": "#a59f92",
+              "id": "plaza-lawn-north-kerb-s"
+            },
+            {
+              "type": "box",
+              "pos": [-18.85, 0, -13],
+              "size": [0.3, 0.32, 11.4],
+              "color": "#a59f92",
+              "id": "plaza-lawn-north-kerb-w"
+            },
+            {
+              "type": "box",
+              "pos": [-7.15, 0, -13],
+              "size": [0.3, 0.32, 11.4],
+              "color": "#a59f92",
+              "id": "plaza-lawn-north-kerb-e"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-tree",
+              "pos": [-11, 0.22, -15.5],
+              "id": "plaza-lawn-north-tree-1"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-tree",
+              "pos": [-15.6, 0.22, -16.2],
+              "id": "plaza-lawn-north-tree-2"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-tree",
+              "pos": [-16.4, 0.22, -11],
+              "id": "plaza-lawn-north-tree-3"
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [-10, 0.22, -8.2],
+              "id": "plaza-lawn-north-1-hedge-planter"
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [-15.4, 0.22, -8.2],
+              "id": "plaza-lawn-north-2-hedge-planter"
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [-8.2, 0.22, -12],
+              "id": "plaza-lawn-north-3-hedge-planter",
+              "yaw": 90
+            },
+            {
+              "type": "box",
+              "pos": [-12.6, 0.22, -11.9],
+              "size": [2.4, 0.06, 1.8],
+              "color": "#54463a",
+              "collide": false,
+              "id": "plaza-lawn-north-bed-soil"
+            },
+            {
+              "type": "box",
+              "pos": [-12.6, 0.28, -11.9],
+              "size": [2.1, 0.14, 1.5],
+              "color": "#4f6b41",
+              "collide": false,
+              "id": "plaza-lawn-north-bed-sprig"
+            },
+            {
+              "type": "box",
+              "pos": [-13.56, 0.42, -12.5],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#b65a6a",
+              "collide": false,
+              "id": "plaza-lawn-north-bed-bloom-0-0"
+            },
+            {
+              "type": "box",
+              "pos": [-12.6, 0.42, -12.5],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#b65a6a",
+              "collide": false,
+              "id": "plaza-lawn-north-bed-bloom-2-0"
+            },
+            {
+              "type": "box",
+              "pos": [-11.64, 0.42, -12.5],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#b65a6a",
+              "collide": false,
+              "id": "plaza-lawn-north-bed-bloom-4-0"
+            },
+            {
+              "type": "box",
+              "pos": [-13.08, 0.42, -11.9],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#e0b85a",
+              "collide": false,
+              "id": "plaza-lawn-north-bed-bloom-1-1"
+            },
+            {
+              "type": "box",
+              "pos": [-12.12, 0.42, -11.9],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#e0b85a",
+              "collide": false,
+              "id": "plaza-lawn-north-bed-bloom-3-1"
+            },
+            {
+              "type": "box",
+              "pos": [-13.56, 0.42, -11.3],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#d8cfc0",
+              "collide": false,
+              "id": "plaza-lawn-north-bed-bloom-0-2"
+            },
+            {
+              "type": "box",
+              "pos": [-12.6, 0.42, -11.3],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#d8cfc0",
+              "collide": false,
+              "id": "plaza-lawn-north-bed-bloom-2-2"
+            },
+            {
+              "type": "box",
+              "pos": [-11.64, 0.42, -11.3],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#d8cfc0",
+              "collide": false,
+              "id": "plaza-lawn-north-bed-bloom-4-2"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-bench",
+              "pos": [-12.2, 0, -6.5],
+              "id": "plaza-lawn-north-bench-u",
+              "yaw": 0
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-bench",
+              "pos": [-6.5, 0, -12.2],
+              "id": "plaza-lawn-north-bench-v",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "street-lamp",
+              "pos": [-6.6, 0, -6.6],
+              "id": "plaza-lawn-north-lamp"
+            },
+            {
+              "type": "box",
+              "pos": [13, 0, -13],
+              "size": [11.4, 0.22, 11.4],
+              "color": "#61804c",
+              "id": "plaza-lawn-east-grass"
+            },
+            {
+              "type": "box",
+              "pos": [13, 0, -18.85],
+              "size": [12, 0.32, 0.3],
+              "color": "#a59f92",
+              "id": "plaza-lawn-east-kerb-n"
+            },
+            {
+              "type": "box",
+              "pos": [13, 0, -7.15],
+              "size": [12, 0.32, 0.3],
+              "color": "#a59f92",
+              "id": "plaza-lawn-east-kerb-s"
+            },
+            {
+              "type": "box",
+              "pos": [7.15, 0, -13],
+              "size": [0.3, 0.32, 11.4],
+              "color": "#a59f92",
+              "id": "plaza-lawn-east-kerb-w"
+            },
+            {
+              "type": "box",
+              "pos": [18.85, 0, -13],
+              "size": [0.3, 0.32, 11.4],
+              "color": "#a59f92",
+              "id": "plaza-lawn-east-kerb-e"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-tree",
+              "pos": [16, 0.22, -16],
+              "id": "plaza-lawn-east-tree-1"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-tree",
+              "pos": [10.6, 0.22, -16.6],
+              "id": "plaza-lawn-east-tree-2"
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [10.2, 0.22, -8.2],
+              "id": "plaza-lawn-east-1-hedge-planter"
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [8.2, 0.22, -13],
+              "id": "plaza-lawn-east-2-hedge-planter",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [17.7, 0.22, -11.6],
+              "id": "plaza-lawn-east-3-hedge-planter",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "picnic-bench",
+              "pos": [13, 0.22, -11.6],
+              "id": "plaza-lawn-east-4-picnic-bench",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "picnic-bench",
+              "pos": [14, 0.22, -14.6],
+              "id": "plaza-lawn-east-5-picnic-bench"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-bench",
+              "pos": [12.2, 0, -6.5],
+              "id": "plaza-lawn-east-bench-u",
+              "yaw": 0
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-bench",
+              "pos": [6.5, 0, -12.2],
+              "id": "plaza-lawn-east-bench-v",
+              "yaw": -90
+            },
+            {
+              "type": "prefab",
+              "prefab": "street-lamp",
+              "pos": [6.6, 0, -6.6],
+              "id": "plaza-lawn-east-lamp"
+            },
+            {
+              "type": "box",
+              "pos": [13, 0, 13],
+              "size": [11.4, 0.22, 11.4],
+              "color": "#61804c",
+              "id": "plaza-lawn-south-grass"
+            },
+            {
+              "type": "box",
+              "pos": [13, 0, 7.15],
+              "size": [12, 0.32, 0.3],
+              "color": "#a59f92",
+              "id": "plaza-lawn-south-kerb-n"
+            },
+            {
+              "type": "box",
+              "pos": [13, 0, 18.85],
+              "size": [12, 0.32, 0.3],
+              "color": "#a59f92",
+              "id": "plaza-lawn-south-kerb-s"
+            },
+            {
+              "type": "box",
+              "pos": [7.15, 0, 13],
+              "size": [0.3, 0.32, 11.4],
+              "color": "#a59f92",
+              "id": "plaza-lawn-south-kerb-w"
+            },
+            {
+              "type": "box",
+              "pos": [18.85, 0, 13],
+              "size": [0.3, 0.32, 11.4],
+              "color": "#a59f92",
+              "id": "plaza-lawn-south-kerb-e"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-tree",
+              "pos": [16.4, 0.22, 16.4],
+              "id": "plaza-lawn-south-tree-1"
+            },
+            {
+              "type": "prefab",
+              "prefab": "art-slabs",
+              "pos": [13, 0.22, 13],
+              "id": "plaza-lawn-south-1-art-slabs",
+              "yaw": 45
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [15, 0.22, 8.2],
+              "id": "plaza-lawn-south-2-hedge-planter"
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [8.2, 0.22, 15],
+              "id": "plaza-lawn-south-3-hedge-planter",
+              "yaw": 90
+            },
+            {
+              "type": "box",
+              "pos": [10, 0.22, 10],
+              "size": [2, 0.06, 2],
+              "color": "#54463a",
+              "collide": false,
+              "id": "plaza-lawn-south-bed-soil"
+            },
+            {
+              "type": "box",
+              "pos": [10, 0.28, 10],
+              "size": [1.7, 0.14, 1.7],
+              "color": "#4f6b41",
+              "collide": false,
+              "id": "plaza-lawn-south-bed-sprig"
+            },
+            {
+              "type": "box",
+              "pos": [9.25, 0.42, 9.33],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#b65a6a",
+              "collide": false,
+              "id": "plaza-lawn-south-bed-bloom-0-0"
+            },
+            {
+              "type": "box",
+              "pos": [10.25, 0.42, 9.33],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#b65a6a",
+              "collide": false,
+              "id": "plaza-lawn-south-bed-bloom-2-0"
+            },
+            {
+              "type": "box",
+              "pos": [9.75, 0.42, 10],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#e0b85a",
+              "collide": false,
+              "id": "plaza-lawn-south-bed-bloom-1-1"
+            },
+            {
+              "type": "box",
+              "pos": [10.75, 0.42, 10],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#e0b85a",
+              "collide": false,
+              "id": "plaza-lawn-south-bed-bloom-3-1"
+            },
+            {
+              "type": "box",
+              "pos": [9.25, 0.42, 10.67],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#d8cfc0",
+              "collide": false,
+              "id": "plaza-lawn-south-bed-bloom-0-2"
+            },
+            {
+              "type": "box",
+              "pos": [10.25, 0.42, 10.67],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#d8cfc0",
+              "collide": false,
+              "id": "plaza-lawn-south-bed-bloom-2-2"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-bench",
+              "pos": [12.2, 0, 6.5],
+              "id": "plaza-lawn-south-bench-u",
+              "yaw": 180
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-bench",
+              "pos": [6.5, 0, 12.2],
+              "id": "plaza-lawn-south-bench-v",
+              "yaw": -90
+            },
+            {
+              "type": "prefab",
+              "prefab": "street-lamp",
+              "pos": [6.6, 0, 6.6],
+              "id": "plaza-lawn-south-lamp"
+            },
+            {
+              "type": "box",
+              "pos": [-13, 0, 13],
+              "size": [11.4, 0.22, 11.4],
+              "color": "#61804c",
+              "id": "plaza-lawn-west-grass"
+            },
+            {
+              "type": "box",
+              "pos": [-13, 0, 7.15],
+              "size": [12, 0.32, 0.3],
+              "color": "#a59f92",
+              "id": "plaza-lawn-west-kerb-n"
+            },
+            {
+              "type": "box",
+              "pos": [-13, 0, 18.85],
+              "size": [12, 0.32, 0.3],
+              "color": "#a59f92",
+              "id": "plaza-lawn-west-kerb-s"
+            },
+            {
+              "type": "box",
+              "pos": [-18.85, 0, 13],
+              "size": [0.3, 0.32, 11.4],
+              "color": "#a59f92",
+              "id": "plaza-lawn-west-kerb-w"
+            },
+            {
+              "type": "box",
+              "pos": [-7.15, 0, 13],
+              "size": [0.3, 0.32, 11.4],
+              "color": "#a59f92",
+              "id": "plaza-lawn-west-kerb-e"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-tree",
+              "pos": [-16, 0.22, 15.8],
+              "id": "plaza-lawn-west-tree-1"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-tree",
+              "pos": [-11.6, 0.22, 16.6],
+              "id": "plaza-lawn-west-tree-2"
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [-14.6, 0.22, 8.2],
+              "id": "plaza-lawn-west-1-hedge-planter"
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [-8.2, 0.22, 10.4],
+              "id": "plaza-lawn-west-2-hedge-planter",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "hedge-planter",
+              "pos": [-17.7, 0.22, 11.4],
+              "id": "plaza-lawn-west-3-hedge-planter",
+              "yaw": 90
+            },
+            {
+              "type": "box",
+              "pos": [-12.8, 0.22, 11.6],
+              "size": [4.8, 0.06, 2.4],
+              "color": "#54463a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-soil"
+            },
+            {
+              "type": "box",
+              "pos": [-12.8, 0.28, 11.6],
+              "size": [4.5, 0.14, 2.1],
+              "color": "#4f6b41",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-sprig"
+            },
+            {
+              "type": "box",
+              "pos": [-14.96, 0.42, 10.8],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#b65a6a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-0-0"
+            },
+            {
+              "type": "box",
+              "pos": [-14, 0.42, 10.8],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#b65a6a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-2-0"
+            },
+            {
+              "type": "box",
+              "pos": [-13.04, 0.42, 10.8],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#b65a6a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-4-0"
+            },
+            {
+              "type": "box",
+              "pos": [-12.08, 0.42, 10.8],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#b65a6a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-6-0"
+            },
+            {
+              "type": "box",
+              "pos": [-11.12, 0.42, 10.8],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#b65a6a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-8-0"
+            },
+            {
+              "type": "box",
+              "pos": [-14.48, 0.42, 11.6],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#e0b85a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-1-1"
+            },
+            {
+              "type": "box",
+              "pos": [-13.52, 0.42, 11.6],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#e0b85a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-3-1"
+            },
+            {
+              "type": "box",
+              "pos": [-12.56, 0.42, 11.6],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#e0b85a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-5-1"
+            },
+            {
+              "type": "box",
+              "pos": [-11.6, 0.42, 11.6],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#e0b85a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-7-1"
+            },
+            {
+              "type": "box",
+              "pos": [-10.64, 0.42, 11.6],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#e0b85a",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-9-1"
+            },
+            {
+              "type": "box",
+              "pos": [-14.96, 0.42, 12.4],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#d8cfc0",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-0-2"
+            },
+            {
+              "type": "box",
+              "pos": [-14, 0.42, 12.4],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#d8cfc0",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-2-2"
+            },
+            {
+              "type": "box",
+              "pos": [-13.04, 0.42, 12.4],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#d8cfc0",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-4-2"
+            },
+            {
+              "type": "box",
+              "pos": [-12.08, 0.42, 12.4],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#d8cfc0",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-6-2"
+            },
+            {
+              "type": "box",
+              "pos": [-11.12, 0.42, 12.4],
+              "size": [0.2, 0.12, 0.2],
+              "color": "#d8cfc0",
+              "collide": false,
+              "id": "plaza-lawn-west-bed-bloom-8-2"
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-bench",
+              "pos": [-12.2, 0, 6.5],
+              "id": "plaza-lawn-west-bench-u",
+              "yaw": 180
+            },
+            {
+              "type": "prefab",
+              "prefab": "park-bench",
+              "pos": [-6.5, 0, 12.2],
+              "id": "plaza-lawn-west-bench-v",
+              "yaw": 90
+            },
+            {
+              "type": "prefab",
+              "prefab": "street-lamp",
+              "pos": [-6.6, 0, 6.6],
+              "id": "plaza-lawn-west-lamp"
+            }
+          ]
+        },
+        {
+          "type": "prefab",
+          "prefab": "food-truck",
+          "pos": [211.8, 0.17, 143.6],
+          "id": "plaza-food-truck-1",
           "yaw": 180
         },
         {
           "type": "prefab",
-          "prefab": "digital-billboard",
-          "pos": [169.4, 0.17, 189.6],
-          "id": "plaza-70-digital-billboard",
+          "prefab": "food-truck",
+          "pos": [211.8, 0.17, 163.4],
+          "id": "plaza-food-truck-2",
+          "yaw": 180,
+          "colors": {
+            "paint": "#3f5f5a",
+            "trim": "#33504b",
+            "stripe": "#d9cfb8",
+            "sign": "#b5483a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "food-cart",
+          "pos": [197.6, 0.17, 137.6],
+          "id": "plaza-food-cart-1",
+          "yaw": 8
+        },
+        {
+          "type": "prefab",
+          "prefab": "umbrella-table",
+          "pos": [204.6, 0.17, 140.4],
+          "id": "plaza-umbrella-table-1",
+          "colors": {
+            "canopy": "#b5483a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "umbrella-table",
+          "pos": [199.4, 0.17, 143.4],
+          "id": "plaza-umbrella-table-2",
+          "yaw": 20,
+          "colors": {
+            "canopy": "#3f5f5a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "umbrella-table",
+          "pos": [205.2, 0.17, 146],
+          "id": "plaza-umbrella-table-3",
+          "yaw": 40,
+          "colors": {
+            "canopy": "#c9912f"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "umbrella-table",
+          "pos": [198.8, 0.17, 148.4],
+          "id": "plaza-umbrella-table-4",
+          "yaw": 60,
+          "colors": {
+            "canopy": "#b5483a"
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "umbrella-table",
+          "pos": [204, 0.17, 150],
+          "id": "plaza-umbrella-table-5",
+          "yaw": 80,
+          "colors": {
+            "canopy": "#3f5f5a"
+          }
+        },
+        {
+          "type": "box",
+          "pos": [201.5, 0.17, 144],
+          "size": [15, 0.01, 18],
+          "color": "#a59f92",
+          "collide": false,
+          "id": "plaza-food-court-edge"
+        },
+        {
+          "type": "box",
+          "pos": [201.5, 0.18, 144],
+          "size": [14.5, 0.01, 17.5],
+          "color": "#a8836a",
+          "collide": false,
+          "id": "plaza-food-court-paving"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [194.6, 0.17, 141.4],
+          "id": "plaza-hedge-planter-1",
           "yaw": 90
         },
         {
           "type": "prefab",
-          "prefab": "ad-column",
-          "pos": [162.4, 0.17, 183.6],
-          "id": "plaza-71-ad-column"
-        },
-        {
-          "type": "prefab",
-          "prefab": "city-bus",
-          "pos": [196.8, 0.17, 183.6],
-          "id": "plaza-72-city-bus",
-          "yaw": 62
-        },
-        {
-          "type": "prefab",
-          "prefab": "photo-booth",
-          "pos": [179, 0.17, 190.6],
-          "id": "plaza-73-photo-booth",
+          "prefab": "hedge-planter",
+          "pos": [194.6, 0.17, 144.5],
+          "id": "plaza-hedge-planter-2",
           "yaw": 90
         },
         {
           "type": "prefab",
-          "prefab": "mall-bench",
-          "pos": [160, 0.17, 176.4],
-          "id": "plaza-74-mall-bench"
-        },
-        {
-          "type": "prefab",
-          "prefab": "mall-bench",
-          "pos": [188, 0.17, 176.8],
-          "id": "plaza-75-mall-bench"
-        },
-        {
-          "type": "prefab",
-          "prefab": "digital-billboard-wide",
-          "pos": [163, 0.17, 187.6],
-          "id": "plaza-76-digital-billboard-wide"
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-column",
-          "pos": [188.4, 0.17, 187],
-          "id": "plaza-77-ad-column"
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-shelter",
-          "pos": [206, 0.17, 190.8],
-          "id": "plaza-78-ad-shelter"
-        },
-        {
-          "type": "prefab",
-          "prefab": "digital-billboard",
-          "pos": [168.6, 0.17, 155.4],
-          "id": "plaza-79-digital-billboard",
+          "prefab": "hedge-planter",
+          "pos": [194.6, 0.17, 150.6],
+          "id": "plaza-hedge-planter-3",
           "yaw": 90
         },
         {
           "type": "prefab",
-          "prefab": "ad-column",
-          "pos": [190.4, 0.17, 157.8],
-          "id": "plaza-80-ad-column"
+          "prefab": "hedge-planter",
+          "pos": [197.4, 0.17, 152.6],
+          "id": "plaza-hedge-planter-4"
         },
         {
           "type": "prefab",
-          "prefab": "digital-billboard",
-          "pos": [182.4, 0.17, 175.4],
-          "id": "plaza-81-digital-billboard"
+          "prefab": "hedge-planter",
+          "pos": [203.4, 0.17, 152.8],
+          "id": "plaza-hedge-planter-5"
         },
         {
           "type": "prefab",
-          "prefab": "service-hutch",
-          "pos": [168.4, 0.17, 173.2],
-          "id": "plaza-82-service-hutch",
+          "prefab": "hedge-planter",
+          "pos": [202.4, 0.17, 135.5],
+          "id": "plaza-hedge-planter-6"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [205.5, 0.17, 135.5],
+          "id": "plaza-hedge-planter-7"
+        },
+        {
+          "type": "prefab",
+          "prefab": "street-lamp",
+          "pos": [208.4, 0.17, 137.2],
+          "id": "plaza-street-lamp-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "street-lamp",
+          "pos": [208.4, 0.17, 157.6],
+          "id": "plaza-street-lamp-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "food-stand",
+          "pos": [140.4, 0.17, 176],
+          "id": "plaza-food-stand-1",
           "yaw": 90
         },
         {
           "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [158.4, 0.17, 168.6],
-          "id": "plaza-83-tree-planter"
+          "prefab": "food-stand",
+          "pos": [140.4, 0.17, 181],
+          "id": "plaza-food-stand-2",
+          "yaw": 90,
+          "colors": {
+            "stripe": "#3f5f5a"
+          }
         },
         {
           "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [165.6, 0.17, 172.6],
-          "id": "plaza-84-tree-planter"
+          "prefab": "food-stand",
+          "pos": [140.4, 0.17, 186],
+          "id": "plaza-food-stand-3",
+          "yaw": 90,
+          "colors": {
+            "stripe": "#c9912f"
+          }
         },
         {
           "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [190, 0.17, 169.4],
-          "id": "plaza-85-tree-planter"
+          "prefab": "umbrella-table",
+          "pos": [147, 0.17, 178.4],
+          "id": "plaza-umbrella-table-6",
+          "colors": {
+            "canopy": "#3f5f5a"
+          }
         },
         {
           "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [189.2, 0.17, 152.6],
-          "id": "plaza-86-tree-planter"
+          "prefab": "umbrella-table",
+          "pos": [151.4, 0.17, 182],
+          "id": "plaza-umbrella-table-7",
+          "yaw": 25,
+          "colors": {
+            "canopy": "#c9912f"
+          }
         },
         {
           "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [163, 0.17, 151.6],
-          "id": "plaza-87-tree-planter"
+          "prefab": "umbrella-table",
+          "pos": [147.2, 0.17, 185.8],
+          "id": "plaza-umbrella-table-8",
+          "yaw": 50,
+          "colors": {
+            "canopy": "#b5483a"
+          }
         },
         {
           "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [176, 0.17, 147.6],
-          "id": "plaza-88-tree-planter"
+          "prefab": "umbrella-table",
+          "pos": [152, 0.17, 188],
+          "id": "plaza-umbrella-table-9",
+          "yaw": 75,
+          "colors": {
+            "canopy": "#3f5f5a"
+          }
+        },
+        {
+          "type": "box",
+          "pos": [149.9, 0.17, 182.8],
+          "size": [13, 0.01, 16.4],
+          "color": "#a59f92",
+          "collide": false,
+          "id": "plaza-cafe-edge"
+        },
+        {
+          "type": "box",
+          "pos": [149.9, 0.18, 182.8],
+          "size": [12.5, 0.01, 15.9],
+          "color": "#a8836a",
+          "collide": false,
+          "id": "plaza-cafe-paving"
         },
         {
           "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [181.6, 0.17, 148.4],
-          "id": "plaza-89-tree-planter"
+          "prefab": "hedge-planter",
+          "pos": [155.8, 0.17, 177],
+          "id": "plaza-hedge-planter-8",
+          "yaw": 90
         },
         {
           "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [148.4, 0.17, 169.4],
-          "id": "plaza-90-tree-planter"
+          "prefab": "hedge-planter",
+          "pos": [155.8, 0.17, 180.1],
+          "id": "plaza-hedge-planter-9",
+          "yaw": 90
         },
         {
           "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [174.6, 0.17, 185.6],
-          "id": "plaza-91-tree-planter"
+          "prefab": "hedge-planter",
+          "pos": [155.8, 0.17, 186.2],
+          "id": "plaza-hedge-planter-10",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [149.4, 0.17, 175.2],
+          "id": "plaza-hedge-planter-11"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [152.5, 0.17, 175.2],
+          "id": "plaza-hedge-planter-12"
         },
         {
           "type": "prefab",
           "prefab": "street-lamp",
-          "pos": [160, 0.17, 144.8],
-          "id": "plaza-92-street-lamp"
+          "pos": [143.6, 0.17, 190.4],
+          "id": "plaza-street-lamp-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "flower-planter",
+          "pos": [156.6, 0.17, 193.4],
+          "id": "plaza-flower-planter-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "flower-planter",
+          "pos": [165.4, 0.17, 193.4],
+          "id": "plaza-flower-planter-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "armored-van",
+          "pos": [134.4, 0.17, 159.6],
+          "id": "plaza-armored-van-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "kiosk-booth",
+          "pos": [143, 0.17, 147.6],
+          "id": "plaza-kiosk-booth-1",
+          "yaw": 90
+        },
+        {
+          "type": "box",
+          "pos": [141.3, 0.17, 160],
+          "size": [4, 0.22, 15.4],
+          "color": "#61804c",
+          "id": "plaza-strip-grass"
+        },
+        {
+          "type": "box",
+          "pos": [141.3, 0.17, 152.15],
+          "size": [4.6, 0.32, 0.3],
+          "color": "#a59f92",
+          "id": "plaza-strip-kerb-n"
+        },
+        {
+          "type": "box",
+          "pos": [141.3, 0.17, 167.85],
+          "size": [4.6, 0.32, 0.3],
+          "color": "#a59f92",
+          "id": "plaza-strip-kerb-s"
+        },
+        {
+          "type": "box",
+          "pos": [139.15, 0.17, 160],
+          "size": [0.3, 0.32, 15.4],
+          "color": "#a59f92",
+          "id": "plaza-strip-kerb-w"
+        },
+        {
+          "type": "box",
+          "pos": [143.45, 0.17, 160],
+          "size": [0.3, 0.32, 15.4],
+          "color": "#a59f92",
+          "id": "plaza-strip-kerb-e"
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-tree",
+          "pos": [141.2, 0.39, 154.6],
+          "id": "plaza-strip-tree-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-tree",
+          "pos": [141, 0.39, 165.2],
+          "id": "plaza-strip-tree-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [140.2, 0.39, 160],
+          "id": "plaza-strip-hedge-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [142.6, 0.39, 158],
+          "id": "plaza-strip-hedge-2",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-bench",
+          "pos": [144.4, 0.17, 156],
+          "id": "plaza-park-bench-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-bench",
+          "pos": [144.4, 0.17, 163],
+          "id": "plaza-park-bench-2",
+          "yaw": 90
+        },
+        {
+          "type": "box",
+          "pos": [198.4, 0.17, 186],
+          "size": [14, 0.01, 12.8],
+          "color": "#a59f92",
+          "collide": false,
+          "id": "plaza-clock-edge"
+        },
+        {
+          "type": "box",
+          "pos": [198.4, 0.18, 186],
+          "size": [13.5, 0.01, 12.3],
+          "color": "#a8836a",
+          "collide": false,
+          "id": "plaza-clock-paving"
+        },
+        {
+          "type": "prefab",
+          "prefab": "clock-tower",
+          "pos": [198.4, 0.17, 186],
+          "id": "plaza-clock-tower-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [194, 0.17, 180.2],
+          "id": "plaza-hedge-planter-13"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [194, 0.17, 191.8],
+          "id": "plaza-hedge-planter-14"
+        },
+        {
+          "type": "prefab",
+          "prefab": "flower-planter",
+          "pos": [192.6, 0.17, 183.4],
+          "id": "plaza-flower-planter-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "flower-planter",
+          "pos": [192.6, 0.17, 188.6],
+          "id": "plaza-flower-planter-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [202.8, 0.17, 180.2],
+          "id": "plaza-hedge-planter-15"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [202.8, 0.17, 191.8],
+          "id": "plaza-hedge-planter-16"
+        },
+        {
+          "type": "prefab",
+          "prefab": "flower-planter",
+          "pos": [204.2, 0.17, 183.4],
+          "id": "plaza-flower-planter-5"
+        },
+        {
+          "type": "prefab",
+          "prefab": "flower-planter",
+          "pos": [204.2, 0.17, 188.6],
+          "id": "plaza-flower-planter-6"
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-bench",
+          "pos": [194.6, 0.17, 186],
+          "id": "plaza-park-bench-3",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-bench",
+          "pos": [202.2, 0.17, 186],
+          "id": "plaza-park-bench-4",
+          "yaw": 90
         },
         {
           "type": "prefab",
           "prefab": "street-lamp",
-          "pos": [190.6, 0.17, 143.6],
-          "id": "plaza-93-street-lamp"
+          "pos": [198.4, 0.17, 180.4],
+          "id": "plaza-street-lamp-4"
         },
         {
           "type": "prefab",
-          "prefab": "street-lamp",
-          "pos": [154, 0.17, 173.6],
-          "id": "plaza-94-street-lamp"
+          "prefab": "food-cart",
+          "pos": [208.4, 0.17, 177.4],
+          "id": "plaza-food-cart-2",
+          "yaw": -90,
+          "colors": {
+            "paint": "#b5483a"
+          }
         },
         {
           "type": "prefab",
-          "prefab": "street-lamp",
-          "pos": [190.4, 0.17, 187.8],
-          "id": "plaza-95-street-lamp"
+          "prefab": "army-tent",
+          "pos": [157.6, 0.17, 130.6],
+          "id": "plaza-tent-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "army-tent",
+          "pos": [165.4, 0.17, 130.6],
+          "id": "plaza-tent-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "folding-table-set",
+          "pos": [157.6, 0.17, 130.4],
+          "id": "plaza-desk-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "folding-table",
+          "pos": [165.4, 0.17, 130.4],
+          "id": "plaza-desk-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [152.4, 0.17, 129],
+          "id": "plaza-crate-pallet-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [152.4, 0.17, 130.8],
+          "id": "plaza-crate-pallet-2",
+          "yaw": 4
+        },
+        {
+          "type": "prefab",
+          "prefab": "sandbag-wall",
+          "pos": [169.8, 0.17, 130.6],
+          "id": "plaza-sandbag-wall-1",
+          "yaw": 90
         },
         {
           "type": "lootSpawn",
-          "id": "plaza-6-loot",
-          "pos": [144.5, 0.93, 135],
+          "id": "plaza-desk-1-loot",
+          "pos": [157.6, 0.93, 130.4],
           "mix": {
             "tables": {
               "documents": 0.4,
@@ -89264,18 +89576,282 @@
         },
         {
           "type": "lootSpawn",
-          "id": "plaza-58-loot",
-          "pos": [198, 0.96, 159.4],
-          "lootTable": "groceries",
-          "chance": 0.5
+          "id": "plaza-food-stand-1-loot",
+          "pos": [140.95, 1.25, 175.65],
+          "mix": {
+            "tables": {
+              "groceries": 1,
+              "till": 0.3
+            }
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "plaza-food-stand-3-loot",
+          "pos": [140.95, 1.25, 185.65],
+          "mix": {
+            "tables": {
+              "groceries": 1,
+              "till": 0.3
+            }
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "plaza-umbrella-table-2-loot",
+          "pos": [199.73, 0.96, 143.28],
+          "mix": {
+            "tables": {
+              "personal-kit": 1,
+              "groceries": 1
+            }
+          },
+          "chance": 0.4
         },
         {
           "type": "lootSpawn",
           "id": "hotel-command-key-spot-3",
-          "pos": [160.6, 0.93, 138.4],
+          "pos": [165.4, 0.93, 130.4],
           "lootTable": "hotel-command-key",
           "chance": 0.5,
           "oneOf": "hotel-command-key"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Pocket square",
+      "gen": "pocket-square",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "type": "box",
+          "pos": [109.5, 0.15, 98.5],
+          "size": [12.4, 0.22, 18.4],
+          "color": "#61804c",
+          "id": "pocket-lawn-grass"
+        },
+        {
+          "type": "box",
+          "pos": [109.5, 0.15, 89.15],
+          "size": [13, 0.32, 0.3],
+          "color": "#a59f92",
+          "id": "pocket-lawn-kerb-n"
+        },
+        {
+          "type": "box",
+          "pos": [109.5, 0.15, 107.85],
+          "size": [13, 0.32, 0.3],
+          "color": "#a59f92",
+          "id": "pocket-lawn-kerb-s"
+        },
+        {
+          "type": "box",
+          "pos": [103.15, 0.15, 98.5],
+          "size": [0.3, 0.32, 18.4],
+          "color": "#a59f92",
+          "id": "pocket-lawn-kerb-w"
+        },
+        {
+          "type": "box",
+          "pos": [115.85, 0.15, 98.5],
+          "size": [0.3, 0.32, 18.4],
+          "color": "#a59f92",
+          "id": "pocket-lawn-kerb-e"
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-tree",
+          "pos": [106, 0.37, 92.4],
+          "id": "pocket-tree-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-tree",
+          "pos": [112.8, 0.37, 97.4],
+          "id": "pocket-tree-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-tree",
+          "pos": [106.4, 0.37, 104.6],
+          "id": "pocket-tree-3"
+        },
+        {
+          "type": "box",
+          "pos": [112.7, 0.37, 103.9],
+          "size": [3.4, 0.06, 3],
+          "color": "#54463a",
+          "collide": false,
+          "id": "pocket-bed-soil"
+        },
+        {
+          "type": "box",
+          "pos": [112.7, 0.43, 103.9],
+          "size": [3.1, 0.14, 2.7],
+          "color": "#4f6b41",
+          "collide": false,
+          "id": "pocket-bed-sprig"
+        },
+        {
+          "type": "box",
+          "pos": [111.24, 0.57, 102.78],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#b65a6a",
+          "collide": false,
+          "id": "pocket-bed-bloom-0-0"
+        },
+        {
+          "type": "box",
+          "pos": [112.21, 0.57, 102.78],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#b65a6a",
+          "collide": false,
+          "id": "pocket-bed-bloom-2-0"
+        },
+        {
+          "type": "box",
+          "pos": [113.19, 0.57, 102.78],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#b65a6a",
+          "collide": false,
+          "id": "pocket-bed-bloom-4-0"
+        },
+        {
+          "type": "box",
+          "pos": [114.16, 0.57, 102.78],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#b65a6a",
+          "collide": false,
+          "id": "pocket-bed-bloom-6-0"
+        },
+        {
+          "type": "box",
+          "pos": [111.73, 0.57, 103.53],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#e0b85a",
+          "collide": false,
+          "id": "pocket-bed-bloom-1-1"
+        },
+        {
+          "type": "box",
+          "pos": [112.7, 0.57, 103.53],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#e0b85a",
+          "collide": false,
+          "id": "pocket-bed-bloom-3-1"
+        },
+        {
+          "type": "box",
+          "pos": [113.67, 0.57, 103.53],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#e0b85a",
+          "collide": false,
+          "id": "pocket-bed-bloom-5-1"
+        },
+        {
+          "type": "box",
+          "pos": [111.24, 0.57, 104.28],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#d8cfc0",
+          "collide": false,
+          "id": "pocket-bed-bloom-0-2"
+        },
+        {
+          "type": "box",
+          "pos": [112.21, 0.57, 104.28],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#d8cfc0",
+          "collide": false,
+          "id": "pocket-bed-bloom-2-2"
+        },
+        {
+          "type": "box",
+          "pos": [113.19, 0.57, 104.28],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#d8cfc0",
+          "collide": false,
+          "id": "pocket-bed-bloom-4-2"
+        },
+        {
+          "type": "box",
+          "pos": [114.16, 0.57, 104.28],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#d8cfc0",
+          "collide": false,
+          "id": "pocket-bed-bloom-6-2"
+        },
+        {
+          "type": "box",
+          "pos": [111.73, 0.57, 105.03],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#b65a6a",
+          "collide": false,
+          "id": "pocket-bed-bloom-1-3"
+        },
+        {
+          "type": "box",
+          "pos": [112.7, 0.57, 105.03],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#b65a6a",
+          "collide": false,
+          "id": "pocket-bed-bloom-3-3"
+        },
+        {
+          "type": "box",
+          "pos": [113.67, 0.57, 105.03],
+          "size": [0.2, 0.12, 0.2],
+          "color": "#b65a6a",
+          "collide": false,
+          "id": "pocket-bed-bloom-5-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [104.2, 0.37, 98.6],
+          "id": "pocket-hedge-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [110.6, 0.37, 90.2],
+          "id": "pocket-hedge-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [114.8, 0.37, 91.8],
+          "id": "pocket-hedge-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "hedge-planter",
+          "pos": [110.4, 0.37, 106.8],
+          "id": "pocket-hedge-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-bench",
+          "pos": [117, 0.15, 101],
+          "id": "pocket-bench-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-bench",
+          "pos": [106.4, 0.15, 109],
+          "id": "pocket-bench-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "park-bench",
+          "pos": [102, 0.15, 94],
+          "id": "pocket-bench-3",
+          "yaw": -90
         }
       ]
     },
@@ -92224,101 +92800,30 @@
         {
           "type": "prefab",
           "prefab": "ad-shelter",
-          "pos": [108, 0.15, 88],
-          "id": "gap-pocket-square-1",
-          "yaw": 180
-        },
-        {
-          "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [112, 0.15, 99],
-          "id": "gap-pocket-square-2"
-        },
-        {
-          "type": "prefab",
-          "prefab": "service-hutch",
-          "pos": [104.5, 0.15, 107],
-          "id": "gap-pocket-square-3",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "picnic-bench",
-          "pos": [113, 0.15, 110],
-          "id": "gap-pocket-square-4"
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-column",
-          "pos": [108, 0.15, 118],
-          "id": "gap-pocket-square-5"
-        },
-        {
-          "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [105, 0.15, 98],
-          "id": "gap-pocket-square-6"
-        },
-        {
-          "type": "prefab",
-          "prefab": "tree-planter",
-          "pos": [119, 0.15, 92],
-          "id": "gap-pocket-square-7"
-        },
-        {
-          "type": "prefab",
-          "prefab": "mall-bench",
-          "pos": [108.6, 0.15, 99],
-          "id": "gap-pocket-square-8",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "picnic-bench",
-          "pos": [116, 0.15, 104],
-          "id": "gap-pocket-square-9",
-          "yaw": 70
-        },
-        {
-          "type": "prefab",
-          "prefab": "mailbox",
-          "pos": [101.6, 0.15, 112],
-          "id": "gap-pocket-square-10"
-        },
-        {
-          "type": "prefab",
-          "prefab": "ad-shelter",
-          "pos": [75.4, 0.15, 104],
-          "id": "gap-west-pavement-1",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "service-hutch",
-          "pos": [77, 0.15, 126],
-          "id": "gap-west-pavement-2",
+          "pos": [78.8, 0.15, 106],
+          "id": "gap-bus-stops-1",
           "yaw": 90
         },
         {
           "type": "prefab",
           "prefab": "ad-shelter",
-          "pos": [75.4, 0.15, 150],
-          "id": "gap-west-pavement-3",
-          "yaw": 90
-        },
-        {
-          "type": "prefab",
-          "prefab": "service-hutch",
-          "pos": [77, 0.15, 181],
-          "id": "gap-west-pavement-4",
+          "pos": [78.8, 0.15, 150],
+          "id": "gap-bus-stops-2",
           "yaw": 90
         },
         {
           "type": "prefab",
           "prefab": "ad-shelter",
-          "pos": [75.4, 0.15, 214],
-          "id": "gap-west-pavement-5",
+          "pos": [78.8, 0.15, 214],
+          "id": "gap-bus-stops-3",
           "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "ad-shelter",
+          "pos": [101.2, 0.15, 120],
+          "id": "gap-bus-stops-4",
+          "yaw": -90
         },
         {
           "type": "prefab",
@@ -97609,7 +98114,7 @@
         {
           "type": "prefab",
           "prefab": "medical-crate",
-          "pos": [152.9, 0.17, 129.6],
+          "pos": [159.5, 0.17, 128.9],
           "id": "plaza-loot-tent-kit",
           "loot": {
             "container": "medical-crate",
@@ -97625,7 +98130,7 @@
         {
           "type": "prefab",
           "prefab": "duffle-bag",
-          "pos": [162.6, 0.17, 140.4],
+          "pos": [167.2, 0.17, 131.6],
           "id": "plaza-loot-tent-bag",
           "yaw": 30,
           "loot": {
@@ -97854,11 +98359,12 @@
       "places/nw-b": "5f97960eb439",
       "places": "5e8e545596b6",
       "service-alley": "4ad1c17e6749",
-      "plaza-cover": "6d306cb37947",
+      "plaza-cover": "cc74a3818e56",
+      "pocket-square": "ff208183c44b",
       "yards": "ff30c2ab7c03",
       "street-traffic": "e0cd03cd1916",
       "motor-pool": "f205b2d91c6a",
-      "street-gaps": "b8de7366de4a",
+      "street-gaps": "643191d450e9",
       "checkpoint": "367dfa3c92d5",
       "cordon": "437decaf3944",
       "spawn-cover": "6aea9db9b262",
@@ -97866,7 +98372,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "9d4c48ffdc03",
-      "loot-furniture": "c0a41794917e"
+      "loot-furniture": "e2f42622a7d5"
     }
   }
 }

@@ -1,16 +1,18 @@
 import * as THREE from 'three';
 
 /*
- * Notes on a map (the user's call, 2026-10-30): "fix this" pins dropped where you stand in a
- * play-test, or at the camera's target in the map editor, kept in content/notes/<map>.json
+ * Notes on a map (the user's call, 2026-10-30): "fix this" pins shot onto things with the
+ * note gun in a raid, or at the camera's target in the map editor, kept in content/notes/<map>.json
  * so other developers see them through git. Dev only: the dev server reads and writes them
  * (editor-save.mjs), stamping who wrote each and when; the game never loads them.
  */
 
 export interface MapNote {
   id: string;
-  /** Where it was dropped (the player's feet), in the world. */
+  /** What it's about: where the note gun's shot landed, in the world. */
   pos: [number, number, number];
+  /** The eye it was seen from: with pos, the view for scripts/map-shot.mjs. */
+  from?: [number, number, number];
   text: string;
   author: string;
   /** YYYY-MM-DD. */
@@ -32,8 +34,13 @@ export async function fetchNotes(map: string): Promise<MapNote[]> {
   return ((await res.json()) as NotesFile).notes;
 }
 
-export function addNote(map: string, pos: readonly number[], text: string): Promise<MapNote[]> {
-  return change({ map, add: { pos, text } });
+export function addNote(
+  map: string,
+  pos: readonly number[],
+  text: string,
+  from?: readonly number[],
+): Promise<MapNote[]> {
+  return change({ map, add: { pos, from, text } });
 }
 
 export function removeNote(map: string, id: string): Promise<MapNote[]> {
@@ -52,7 +59,7 @@ async function change(body: unknown): Promise<MapNote[]> {
 }
 
 /** How high over its spot a note's label floats. */
-const LIFT = 2;
+const LIFT = 0.35;
 const FONT = 26;
 const MAX_CHARS = 34;
 
@@ -83,6 +90,19 @@ export function noteLabels(notes: readonly MapNote[], picked: string | null = nu
     line.renderOrder = 20;
     line.raycast = () => {};
     group.add(line);
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.03, 8, 6),
+      new THREE.MeshBasicMaterial({
+        color: 0xffd400,
+        depthTest: false,
+        transparent: true,
+        fog: false,
+      }),
+    );
+    dot.position.set(n.pos[0], n.pos[1], n.pos[2]);
+    dot.renderOrder = 20;
+    dot.raycast = () => {};
+    group.add(dot);
   }
   return group;
 }

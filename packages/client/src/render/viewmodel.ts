@@ -211,6 +211,21 @@ export class Viewmodel {
     this.aimed.copy(KNIFE_HIP);
   }
 
+  /** Shows a tool in the right hand that's no item (the dev note gun), held as a pistol. */
+  setTool(name: string, shapes: readonly ModelShape[], grip: Point): void {
+    const key = `tool ${name}`;
+    if (this.built === key) return;
+    this.built = key;
+    this.suppressed = true;
+    for (const l of this.lasers) this.gun.remove(l);
+    this.lasers.length = 0;
+    this.build([...shapes, ...arms(grip, null, this.outfit)]);
+    this.scopeAim = null;
+    this.hip.copy(PISTOL_HIP);
+    this.aimed.copy(PISTOL_HIP);
+    this.aimRoll = 0;
+  }
+
   private build(shapes: readonly ModelShape[], mesh = this.model): void {
     const b = new TriangleBuilder(false);
     for (const s of shapes) b.shape(s);

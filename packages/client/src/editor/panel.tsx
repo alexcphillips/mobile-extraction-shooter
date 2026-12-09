@@ -1476,7 +1476,7 @@ function Notes({ editor, state }: { editor: MapEditor; state: EditorState }) {
       </ul>
       <button
         onClick={() => editor.noteHere()}
-        title="Drop a note at the camera's target. In a play-test, N drops one where you stand."
+        title="Drop a note at the camera's target. In a raid, N takes out the note gun."
       >
         Note here…
       </button>
