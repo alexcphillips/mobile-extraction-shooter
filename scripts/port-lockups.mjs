@@ -240,11 +240,11 @@ export function lockupCourt({ C }) {
   put('tool-chest', 58.5, 27.6, 'works-tools-1', 90);
   put('tool-chest', 58.5, 28.5, 'works-tools-2', 90);
   put('engine-stand', 62.5, 31.5, 'works-engine');
-  put('tyre-stack', 63.6, 32.3, 'works-tyres');
+  put('tire-stack', 63.6, 32.3, 'works-tires');
   put('steel-barrel', 71.8, 24.7, 'works-drum');
-  // the mezzanine: tyres and stock along the wall
-  put('tyre-stack', 58.8, 26.4, 'mezz-tyres-1', 0, G);
-  put('tyre-stack', 58.8, 27.1, 'mezz-tyres-2', 0, G);
+  // the mezzanine: tires and stock along the wall
+  put('tire-stack', 58.8, 26.4, 'mezz-tires-1', 0, G);
+  put('tire-stack', 58.8, 27.1, 'mezz-tires-2', 0, G);
   put('metal-shelving', 58.55, 30.0, 'mezz-shelf', 90, G);
   // the parts store, the hall, the tea room
   put('metal-shelving', 58.55, 34.6, 'parts-shelf-1', 90);
@@ -262,8 +262,8 @@ export function lockupCourt({ C }) {
   // ---------------------------------------------------------------- the court
   put('car', 67.5, 9.5, 'court-car');
   put('skip-bin', 69.8, 16.0, 'court-skip', 90);
-  put('tyre-stack', 69.6, 21.4, 'court-tyres-1');
-  put('tyre-stack', 70.3, 20.8, 'court-tyres-2');
+  put('tire-stack', 69.6, 21.4, 'court-tires-1');
+  put('tire-stack', 70.3, 20.8, 'court-tires-2');
   put('steel-barrel', 64.8, 4.4, 'court-drum');
 
   // ---------------------------------------------------------------- the builders' yard

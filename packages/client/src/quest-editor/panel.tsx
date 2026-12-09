@@ -1,4 +1,11 @@
-import { objectiveText, stackSize, XP, type QuestObjective, type VendorDef } from '@mes/shared';
+import {
+  OBJECTIVE_KINDS,
+  objectiveMap,
+  stackSize,
+  XP,
+  type ObjectiveKind,
+  type VendorDef,
+} from '@mes/shared';
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Num, Text } from '../editor/fields';
 import { SearchPicker, type PickerEntry } from '../editor/search-picker';
@@ -12,6 +19,7 @@ import {
   unlocks,
 } from './chain';
 import type { QuestDoc, QuestEditor, QuestEditorState } from './editor';
+import { ItemList, KIND_LABELS, ObjectiveCard, questItems, safeText } from './objective-card';
 
 /*
  * The quest editor's page (2026-11-11): the chains as a lane per vendor, left to right in
@@ -38,13 +46,6 @@ const deselect = (editor: QuestEditor, e: React.MouseEvent): void => {
 
 const money = (n: number): string => `$${Math.round(n).toLocaleString('en-US')}`;
 const GRAY = '#8a939e';
-
-type Objective = QuestObjective;
-const TYPES: [Objective['type'], string][] = [
-  ['investigate', 'Investigate'],
-  ['handOver', 'Hand over'],
-  ['extract', 'Extract'],
-];
 
 export function QuestEditorPanel({ editor }: { editor: QuestEditor }) {
   const s = useSyncExternalStore(editor.subscribe, editor.getState);
@@ -176,9 +177,9 @@ function ChainView(props: { editor: QuestEditor; state: QuestEditorState; filter
     q.description.toLowerCase().includes(f) ||
     q.objectives.some(
       (o) =>
-        (o.type !== 'investigate' &&
-          (items.get(o.item)?.name.toLowerCase().includes(f) ?? false)) ||
-        (o.type !== 'handOver' && o.map.includes(f)),
+        ('item' in o && !!o.item && (items.get(o.item)?.name.toLowerCase().includes(f) ?? false)) ||
+        (objectiveMap(o)?.includes(f) ?? false) ||
+        safeText(editor, o).toLowerCase().includes(f),
     );
 
   const local = (e: { clientX: number; clientY: number }) => {
@@ -455,15 +456,6 @@ function CardBody(props: { editor: QuestEditor; state: QuestEditorState; quest: 
   );
 }
 
-/** An objective's line, or what's wrong with it (a missing item). */
-function safeText(editor: QuestEditor, o: Objective): string {
-  try {
-    return objectiveText(editor.world.items, o);
-  } catch {
-    return o.type === 'investigate' ? o.text : `(no item "${o.item}")`;
-  }
-}
-
 /** A vendor's lane: its name, how many quests and how much rep they give, and a + button. */
 function Lane(props: {
   editor: QuestEditor;
@@ -537,7 +529,7 @@ function Card(props: {
 
 function QuestForm(props: { editor: QuestEditor; state: QuestEditorState; quest: QuestDoc }) {
   const { editor, state: s, quest: q } = props;
-  const { vendors, items, markers } = editor.world;
+  const { vendors, items } = editor.world;
   const [confirming, setConfirming] = useState(false);
   const [adding, setAdding] = useState(false);
   const problem = s.problems.get(q.id);
@@ -699,27 +691,40 @@ function QuestForm(props: { editor: QuestEditor; state: QuestEditorState; quest:
         </div>
       </Card>
 
+      <Card title="Hands over on accepting">
+        <ItemList
+          label="Quest items given at once, banked in the quest pouch (an objective must use each)"
+          items={questItems(items)}
+          value={q.gives?.map((g) => g.item)}
+          onChange={(ids) =>
+            editor.edit((d) => {
+              if (ids)
+                d.gives = ids.map((item) => d.gives?.find((g) => g.item === item) ?? { item });
+              else delete d.gives;
+            })
+          }
+        />
+      </Card>
+
       <Card
         title="Objectives"
         extra={
-          <span className="qe-add-row">
-            {TYPES.map(([t, label]) => (
-              <button key={t} className="qe-add" onClick={() => editor.addObjective(t)}>
-                + {label}
-              </button>
+          <select
+            className="qe-add"
+            value=""
+            onChange={(e) => e.target.value && editor.addObjective(e.target.value as ObjectiveKind)}
+          >
+            <option value="">+ Add objective</option>
+            {OBJECTIVE_KINDS.map((k) => (
+              <option key={k} value={k}>
+                {KIND_LABELS[k]}
+              </option>
             ))}
-          </span>
+          </select>
         }
       >
         {q.objectives.map((o, i) => (
-          <ObjectiveCard
-            key={o.id}
-            editor={editor}
-            o={o}
-            index={i}
-            count={q.objectives.length}
-            markers={markers}
-          />
+          <ObjectiveCard key={o.id} editor={editor} o={o} index={i} count={q.objectives.length} />
         ))}
       </Card>
 
@@ -749,6 +754,62 @@ function QuestForm(props: { editor: QuestEditor; state: QuestEditorState; quest:
           />
         </div>
         <RepHint editor={editor} state={s} quest={q} />
+        <div className="qe-label">Rep taken from other vendors (a level reached stays)</div>
+        {(rewards.repLoss ?? []).map((l, i) => {
+          const setLoss = (next: NonNullable<typeof rewards.repLoss>) =>
+            editor.edit((d) => {
+              const r = { ...rewards };
+              if (next.length) r.repLoss = next;
+              else delete r.repLoss;
+              d.rewards = r;
+            });
+          const all = rewards.repLoss!;
+          return (
+            <div key={`${l.vendor}-${i}`} className="qe-reward-row">
+              <select
+                value={l.vendor}
+                onChange={(e) =>
+                  setLoss(all.map((x, j) => (j === i ? { ...x, vendor: e.target.value } : x)))
+                }
+              >
+                {[...vendors.values()].map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.name}
+                  </option>
+                ))}
+              </select>
+              <Num
+                label="−rep"
+                value={l.rep}
+                min={0}
+                onChange={(v) =>
+                  setLoss(
+                    all.map((x, j) => (j === i ? { ...x, rep: Math.max(0.01, v ?? 0.01) } : x)),
+                  )
+                }
+              />
+              <button className="qe-x" onClick={() => setLoss(all.filter((_, j) => j !== i))}>
+                ×
+              </button>
+            </div>
+          );
+        })}
+        <button
+          className="qe-add"
+          onClick={() => {
+            const other = [...vendors.keys()].find((v) => v !== q.vendor);
+            if (!other) return;
+            editor.edit(
+              (d) =>
+                (d.rewards = {
+                  ...rewards,
+                  repLoss: [...(rewards.repLoss ?? []), { vendor: other, rep: 0.05 }],
+                }),
+            );
+          }}
+        >
+          + rep loss
+        </button>
         <div className="qe-label">Items</div>
         {rewards.items.map((r, i) => {
           const def = items.get(r.item);
@@ -901,10 +962,6 @@ function cachedFilter(
 }
 const rewardable = (items: QuestEditor['world']['items']) =>
   cachedFilter(items, 'reward', (t) => t !== 'quest');
-const handable = (items: QuestEditor['world']['items']) =>
-  cachedFilter(items, 'hand', (t) => t !== 'quest' && t !== 'melee');
-const questItems = (items: QuestEditor['world']['items']) =>
-  cachedFilter(items, 'quest', (t) => t === 'quest');
 
 function AddItems(props: {
   items: QuestEditor['world']['items'];
@@ -920,219 +977,6 @@ function AddItems(props: {
         <ItemPicker items={props.items} multi onPick={props.onPick} close={() => setOpen(false)} />
       )}
     </span>
-  );
-}
-
-function ObjectiveCard(props: {
-  editor: QuestEditor;
-  o: Objective;
-  index: number;
-  count: number;
-  markers: ReadonlyMap<string, readonly string[]>;
-}) {
-  const { editor, o, index, markers } = props;
-  const { items } = editor.world;
-  const set = (change: (o: Objective) => void) => editor.editObjective(index, change);
-  const move = (by: number) =>
-    editor.edit((d) => {
-      const [x] = d.objectives.splice(index, 1);
-      d.objectives.splice(index + by, 0, x!);
-    });
-  const maps = [...markers.keys()];
-  const mapPick = (o: Objective & { map: string }) => (
-    <label className="ed-field">
-      Map
-      <select
-        value={o.map}
-        onChange={(e) =>
-          set((x) => {
-            if (x.type === 'handOver') return;
-            x.map = e.target.value;
-            const first = markers.get(x.map)?.[0] ?? '';
-            if (x.type === 'investigate') x.marker = first;
-            else x.spots = first ? [first] : [];
-          })
-        }
-      >
-        {!maps.includes(o.map) && <option value={o.map}>{o.map} (missing)</option>}
-        {maps.map((m) => (
-          <option key={m} value={m}>
-            {m} ({markers.get(m)!.length} quest markers)
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-  const onMap = o.type === 'handOver' ? [] : (markers.get(o.map) ?? []);
-  return (
-    <div className="qe-objective">
-      <div className="qe-obj-head">
-        <div className="qe-seg">
-          {TYPES.map(([t, label]) => (
-            <button
-              key={t}
-              className={o.type === t ? 'ed-on' : undefined}
-              onClick={() => editor.retypeObjective(index, t)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <span className="qe-obj-tools">
-          <button onClick={() => move(-1)} disabled={index === 0} title="Up">
-            ↑
-          </button>
-          <button onClick={() => move(1)} disabled={index === props.count - 1} title="Down">
-            ↓
-          </button>
-          <button
-            className="qe-x"
-            onClick={() => editor.edit((d) => d.objectives.splice(index, 1))}
-            disabled={props.count === 1}
-            title={props.count === 1 ? 'A quest needs at least one objective' : 'Remove'}
-          >
-            ×
-          </button>
-        </span>
-      </div>
-
-      {o.type === 'investigate' && (
-        <>
-          {mapPick(o)}
-          <label className="ed-field">
-            Quest marker (placed in the map editor)
-            <select
-              value={o.marker}
-              onChange={(e) => set((x) => x.type === 'investigate' && (x.marker = e.target.value))}
-            >
-              {!onMap.includes(o.marker) && (
-                <option value={o.marker}>{o.marker || '—'} (missing)</option>
-              )}
-              {onMap.map((m) => (
-                <option key={m}>{m}</option>
-              ))}
-            </select>
-          </label>
-          <Text
-            label="Text (what the quests page says)"
-            value={o.text}
-            onChange={(v) => v && set((x) => (x.text = v))}
-          />
-        </>
-      )}
-
-      {o.type === 'handOver' && (
-        <>
-          <div className="ed-row qe-obj-row">
-            <span className="ed-field">
-              Item
-              <ItemChip
-                items={handable(items)}
-                value={o.item}
-                onPick={(id) => set((x) => x.type === 'handOver' && (x.item = id))}
-              />
-            </span>
-            <Num
-              label="Count"
-              value={o.count}
-              min={1}
-              onChange={(v) =>
-                set((x) => x.type === 'handOver' && (x.count = Math.max(1, Math.round(v ?? 1))))
-              }
-            />
-            <label className="qe-check">
-              <input
-                type="checkbox"
-                checked={o.foundInRaid === true}
-                onChange={(e) =>
-                  set((x) => {
-                    if (x.type !== 'handOver') return;
-                    if (e.target.checked) x.foundInRaid = true;
-                    else delete x.foundInRaid;
-                  })
-                }
-              />
-              Found in raid only
-            </label>
-          </div>
-          <OptionalText editor={editor} o={o} set={set} />
-        </>
-      )}
-
-      {o.type === 'extract' && (
-        <>
-          <span className="ed-field">
-            Quest item (spawns only while the quest is active)
-            <ItemChip
-              items={questItems(items)}
-              value={o.item}
-              onPick={(id) => set((x) => x.type === 'extract' && (x.item = id))}
-            />
-          </span>
-          {mapPick(o)}
-          <div className="ed-field">
-            Spots it can spawn at (one picked at random each raid)
-            <div className="qe-chips">
-              {[...new Set([...onMap, ...o.spots])].map((m) => (
-                <button
-                  key={m}
-                  className={o.spots.includes(m) ? 'ed-on' : undefined}
-                  title={onMap.includes(m) ? undefined : 'Not on this map'}
-                  onClick={() =>
-                    set((x) => {
-                      if (x.type !== 'extract') return;
-                      x.spots = x.spots.includes(m)
-                        ? x.spots.filter((y) => y !== m)
-                        : [...x.spots, m];
-                    })
-                  }
-                >
-                  {m}
-                  {!onMap.includes(m) && ' ⚠'}
-                </button>
-              ))}
-              {!onMap.length && <span className="ed-note">No quest markers on this map yet</span>}
-            </div>
-          </div>
-          <Text
-            label="Find step (optional, shown first; ticks while carrying it)"
-            value={o.find ?? ''}
-            placeholder="none"
-            onChange={(v) =>
-              set((x) => {
-                if (x.type !== 'extract') return;
-                if (v) x.find = v;
-                else delete x.find;
-              })
-            }
-          />
-          <OptionalText editor={editor} o={o} set={set} />
-        </>
-      )}
-    </div>
-  );
-}
-
-/** An objective's own text, blank for its default (shown grayed). */
-function OptionalText(props: {
-  editor: QuestEditor;
-  o: Objective;
-  set: (c: (o: Objective) => void) => void;
-}) {
-  const { o } = props;
-  const fallback = safeText(props.editor, { ...o, text: undefined } as Objective);
-  return (
-    <Text
-      label="Text"
-      value={o.text ?? ''}
-      placeholder={fallback}
-      onChange={(v) =>
-        props.set((x) => {
-          if (v) x.text = v;
-          else delete x.text;
-        })
-      }
-    />
   );
 }
 

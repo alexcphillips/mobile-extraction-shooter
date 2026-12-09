@@ -16,6 +16,7 @@ import {
   gearConflict,
   ownerCharacter,
   gridOf,
+  groundById,
   groundInReach,
   isFree,
   itemAt,
@@ -82,8 +83,12 @@ function deeper(inside: BagRef | undefined, bag: BagRef): BagRef {
   return inside ? { ...inside, inside: deeper(inside.inside, bag) } : bag;
 }
 
-/** The grid inside the bag a ref points at, as a ref (2026-11-11: at any depth). */
-export function insideOf(at: InGrid): GridRef & { inside: BagRef } {
+/**
+ * The grid inside the bag a ref points at, as a ref (2026-11-11: at any depth). A bag lying
+ * on the ground is an owner of its own (groundBag), its grid 'loot'.
+ */
+export function insideOf(at: InGrid | OnGround): GridRef {
+  if ('ground' in at) return { owner: { kind: 'groundBag', id: at.ground }, grid: 'loot' };
   return {
     owner: at.owner,
     grid: at.grid,
@@ -156,10 +161,13 @@ interface OpenBagWindow {
   y: number;
 }
 
-/** An open rig or backpack: where it lies, the grid inside (and its ref), its window's spot. */
+/**
+ * An open rig or backpack: where it lies (in a grid, or on the ground), the grid inside (and
+ * its ref), its window's spot.
+ */
 export interface OpenBag {
-  at: InGrid;
-  gref: GridRef & { inside: BagRef };
+  at: InGrid | OnGround;
+  gref: GridRef;
   grid: Grid;
   item: Item;
   x: number;
@@ -222,7 +230,7 @@ export class InventoryController implements DragHost {
     const out: OpenBag[] = [];
     this.bags = this.bags.filter((w) => {
       const at = this.locate(w.item);
-      if (!at || !('index' in at) || !w.item.grid) return false;
+      if (!at || 'slot' in at || !w.item.grid) return false;
       out.push({ at, gref: insideOf(at), grid: w.item.grid, item: w.item, x: w.x, y: w.y });
       return true;
     });
@@ -230,13 +238,14 @@ export class InventoryController implements DragHost {
   }
 
   /**
-   * Opens a rig or backpack lying in a grid in a window of its own, or closes it if open.
+   * Opens a rig or backpack lying in a grid or on the ground in a window of its own, or
+   * closes it if open.
    * A new window goes at the top of the screen, left of center, each further one 16 px
    * right of and below the last; past MAX_BAGS the oldest closes.
    */
   toggleBag(ref: ItemRef): void {
     const found = this.find(ref);
-    if (!found || found.def.type !== 'container' || !('index' in ref)) return;
+    if (!found || found.def.type !== 'container' || 'slot' in ref) return;
     const i = this.bags.findIndex((w) => w.item === found.item);
     if (i >= 0) this.bags.splice(i, 1);
     else {
@@ -326,7 +335,7 @@ export class InventoryController implements DragHost {
             from: ref,
             to: bag.gref.owner,
             grid: bag.gref.grid,
-            inside: bag.gref.inside,
+            ...(bag.gref.inside && { inside: bag.gref.inside }),
             ...n,
           }
         : { type: 'quick', from: ref, to: this.quickTo(ref), ...n },
@@ -364,9 +373,9 @@ export class InventoryController implements DragHost {
   /** The items on the ground within reach, for the ground panel. */
   nearby(): { ref: OnGround; g: GroundItem }[] {
     const out: { ref: OnGround; g: GroundItem }[] = [];
-    this.ctx.sim.ground.forEach((g, i) => {
+    this.ctx.sim.ground.forEach((g) => {
       if (groundInReach(this.ctx.player, g, this.ctx.world)) {
-        out.push({ ref: { owner: { kind: 'ground' }, ground: i, item: g.item.item }, g });
+        out.push({ ref: { owner: { kind: 'ground' }, ground: g.id, item: g.item.item }, g });
       }
     });
     return out;
@@ -836,7 +845,7 @@ export class InventoryController implements DragHost {
         if (this.drag.busy) return;
         const found = this.find(ref);
         if (!found) return;
-        if (found.def.type === 'container' && 'index' in ref) this.toggleBag(ref);
+        if (found.def.type === 'container' && !('slot' in ref)) this.toggleBag(ref);
         else {
           this.select(ref);
           showQuickHint(src.el, this.quickHint(ref));
@@ -897,8 +906,20 @@ export class InventoryController implements DragHost {
         if (at) return at;
       }
     }
-    const ground = this.ctx.sim.ground.findIndex((g) => g.item === item);
-    return ground >= 0 ? { owner: { kind: 'ground' }, ground, item: item.item } : null;
+    // On the ground, or in a rig or backpack lying there (any deep).
+    for (const g of this.ctx.sim.ground) {
+      if (g.item === item) return { owner: { kind: 'ground' }, ground: g.id, item: item.item };
+      if (!g.item.grid || !groundInReach(this.ctx.player, g, this.ctx.world)) continue;
+      const at = this.locateIn(
+        g.item.grid,
+        { kind: 'groundBag', id: g.id },
+        'loot',
+        undefined,
+        item,
+      );
+      if (at) return at;
+    }
+    return null;
   }
 
   /** An item in a grid, or in the bags in it (any deep), as a ref through `inside`. */
@@ -930,7 +951,7 @@ export class InventoryController implements DragHost {
     const { sim, player, items, world } = this.ctx;
     let item: Item | null | undefined;
     if ('ground' in ref) {
-      const g = sim.ground[ref.ground];
+      const g = groundById(sim, ref.ground);
       item = g && groundInReach(player, g, world) ? g.item : null;
     } else if ('slot' in ref) {
       const ch = this.character(ref.owner);

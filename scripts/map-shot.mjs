@@ -6,6 +6,7 @@
 // Each view is a camera at (cx, cy, cz) looking at (tx, ty, tz), in map meters; it's saved
 // as <out-dir>/<name>.png. Use several per look: each side, one at street level (cy about 2),
 // one from above. The map is the file on disk (the editor loads it fresh).
+/* global window, document -- page.evaluate runs these in the browser */
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 

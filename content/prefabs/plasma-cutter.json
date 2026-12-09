@@ -2,9 +2,7 @@
   "formatVersion": 3,
   "id": "plasma-cutter",
   "name": "CNC plasma cutter",
-  "tags": [
-    "industrial"
-  ],
+  "tags": ["industrial"],
   "colors": {
     "frame": "#4d5a63",
     "slat": "#3a3f44",
@@ -22,215 +20,99 @@
   "nodes": [
     {
       "type": "box",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "size": [
-        12,
-        0.75,
-        3.2
-      ],
+      "pos": [0, 0, 0],
+      "size": [12, 0.75, 3.2],
       "color": "frame"
     },
     {
       "type": "box",
-      "pos": [
-        -5,
-        0.75,
-        0
-      ],
-      "size": [
-        0.06,
-        0.05,
-        3
-      ],
+      "pos": [-5, 0.75, 0],
+      "size": [0.06, 0.05, 3],
       "color": "slat",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        -3,
-        0.75,
-        0
-      ],
-      "size": [
-        0.06,
-        0.05,
-        3
-      ],
+      "pos": [-3, 0.75, 0],
+      "size": [0.06, 0.05, 3],
       "color": "slat",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        -1,
-        0.75,
-        0
-      ],
-      "size": [
-        0.06,
-        0.05,
-        3
-      ],
+      "pos": [-1, 0.75, 0],
+      "size": [0.06, 0.05, 3],
       "color": "slat",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        1,
-        0.75,
-        0
-      ],
-      "size": [
-        0.06,
-        0.05,
-        3
-      ],
+      "pos": [1, 0.75, 0],
+      "size": [0.06, 0.05, 3],
       "color": "slat",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        3,
-        0.75,
-        0
-      ],
-      "size": [
-        0.06,
-        0.05,
-        3
-      ],
+      "pos": [3, 0.75, 0],
+      "size": [0.06, 0.05, 3],
       "color": "slat",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        5,
-        0.75,
-        0
-      ],
-      "size": [
-        0.06,
-        0.05,
-        3
-      ],
+      "pos": [5, 0.75, 0],
+      "size": [0.06, 0.05, 3],
       "color": "slat",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        -2,
-        0.8,
-        0
-      ],
-      "size": [
-        5.2,
-        0.03,
-        2.6
-      ],
+      "pos": [-2, 0.8, 0],
+      "size": [5.2, 0.03, 2.6],
       "color": "plate",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        0,
-        -2.05
-      ],
-      "size": [
-        13,
-        0.35,
-        0.2
-      ],
+      "pos": [0, 0, -2.05],
+      "size": [13, 0.35, 0.2],
       "color": "rail"
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        0,
-        2.05
-      ],
-      "size": [
-        13,
-        0.35,
-        0.2
-      ],
+      "pos": [0, 0, 2.05],
+      "size": [13, 0.35, 0.2],
       "color": "rail"
     },
     {
       "type": "box",
-      "pos": [
-        1.5,
-        0.35,
-        -2.05
-      ],
-      "size": [
-        1,
-        2.05,
-        0.4
-      ],
+      "pos": [1.5, 0.35, -2.05],
+      "size": [1, 2.05, 0.4],
       "color": "gantry"
     },
     {
       "type": "box",
-      "pos": [
-        1.5,
-        0.35,
-        2.05
-      ],
-      "size": [
-        1,
-        2.05,
-        0.4
-      ],
+      "pos": [1.5, 0.35, 2.05],
+      "size": [1, 2.05, 0.4],
       "color": "gantry"
     },
     {
       "type": "box",
-      "pos": [
-        1.5,
-        2,
-        0
-      ],
-      "size": [
-        1.2,
-        0.5,
-        4.6
-      ],
+      "pos": [1.5, 2, 0],
+      "size": [1.2, 0.5, 4.6],
       "color": "gantry"
     },
     {
       "type": "box",
-      "pos": [
-        2.4,
-        1.5,
-        0.4
-      ],
-      "size": [
-        0.6,
-        0.8,
-        0.6
-      ],
+      "pos": [2.4, 1.5, 0.4],
+      "size": [0.6, 0.8, 0.6],
       "color": "carriage",
       "collide": false
     },
     {
       "type": "cylinder",
-      "pos": [
-        2.4,
-        0.95,
-        0.4
-      ],
+      "pos": [2.4, 0.95, 0.4],
       "radius": 0.05,
       "height": 0.55,
       "color": "torch",
@@ -238,26 +120,14 @@
     },
     {
       "type": "box",
-      "pos": [
-        1.5,
-        2.5,
-        0
-      ],
-      "size": [
-        0.6,
-        0.12,
-        3.6
-      ],
+      "pos": [1.5, 2.5, 0],
+      "size": [0.6, 0.12, 3.6],
       "color": "chain",
       "collide": false
     },
     {
       "type": "cylinder",
-      "pos": [
-        1.5,
-        2.4,
-        2.05
-      ],
+      "pos": [1.5, 2.4, 2.05],
       "radius": 0.09,
       "height": 0.2,
       "color": "beacon",
@@ -265,41 +135,21 @@
     },
     {
       "type": "box",
-      "pos": [
-        5.4,
-        0,
-        2.65
-      ],
-      "size": [
-        1.2,
-        1.1,
-        0.6
-      ],
+      "pos": [5.4, 0, 2.65],
+      "size": [1.2, 1.1, 0.6],
       "color": "console"
     },
     {
       "type": "box",
-      "pos": [
-        5.4,
-        1.1,
-        2.44
-      ],
-      "size": [
-        0.8,
-        0.45,
-        0.08
-      ],
+      "pos": [5.4, 1.1, 2.44],
+      "size": [0.8, 0.45, 0.08],
       "color": "screen",
       "collide": false,
       "pitch": -15
     },
     {
       "type": "cylinder",
-      "pos": [
-        0,
-        -5.65,
-        -2.55
-      ],
+      "pos": [0, -5.65, -2.55],
       "radius": 0.3,
       "height": 12,
       "color": "duct",

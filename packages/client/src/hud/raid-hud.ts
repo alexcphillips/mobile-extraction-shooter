@@ -1,5 +1,12 @@
 import { PAD_GLYPHS } from '../input/pad-labels';
-import { RAID, extractionAt, timeLeft, type Character, type SimState } from '@mes/shared';
+import {
+  RAID,
+  extractionAt,
+  extractBlocked,
+  timeLeft,
+  type Character,
+  type SimState,
+} from '@mes/shared';
 
 /** Under this many seconds left, the timer turns red. */
 const LOW_TIME = 120;
@@ -18,6 +25,8 @@ const WARN_MS = 1500;
  * countdown to leaving; and under the crosshair, the item on the ground the use button
  * would take (or the quest marker it would investigate), or a warning. Written straight to the DOM, and only when the text changes.
  */
+const money = (n: number): string => `$${n.toLocaleString('en-US')}`;
+
 export class RaidHud {
   private timerText = '';
   private extractText = '';
@@ -129,9 +138,14 @@ export class RaidHud {
     }
 
     const p = over || c.health.dead ? null : extractionAt(sim, c);
-    const extract = p
-      ? `Extracting at ${p.name} · ${Math.max(0, RAID.extractTime - c.extracting).toFixed(1)}`
-      : '';
+    const blocked = p ? extractBlocked(sim, c, p) : null;
+    const extract = !p
+      ? ''
+      : blocked === 'backpack'
+        ? `${p.name} · no backpacks: drop yours to leave`
+        : blocked === 'pay'
+          ? `${p.name} · costs ${money(p.pay!)}: not enough in your balance`
+          : `Extracting at ${p.name}${p.pay ? ` · paying ${money(p.pay)}` : ''} · ${Math.max(0, RAID.extractTime - c.extracting).toFixed(1)}`;
     if (extract !== this.extractText) {
       this.extractText = extract;
       this.extract.textContent = extract;

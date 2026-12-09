@@ -14,7 +14,6 @@ import {
   smokeBlocks,
   smokeRadius,
   ammoDef,
-  attachmentDef,
   currentSight,
   brokenArms,
   createCharacterHit,
@@ -88,6 +87,8 @@ import {
   syncGlass,
   investigateInReach,
   investigatedBy,
+  questingProgress,
+  spotBlocked,
   keptGear,
   objectiveText,
   raidObjectives,
@@ -319,8 +320,14 @@ function outfitOf(type: EnemyDef, outfit: number): Outfit {
  */
 function knownObjectives(map: CompiledMap, items: ItemDb, o: RaidObjectives): RaidObjectives {
   const markers = new Set(map.markers.filter((m) => m.type === 'questMarker').map((m) => m.id));
+  const zones = new Set(map.zones.map((z) => z.id));
   return {
     investigate: o.investigate.filter((id) => markers.has(id)),
+    ...(o.use
+      ? { use: o.use.filter((u) => markers.has(u.marker) && (!u.item || items.has(u.item))) }
+      : {}),
+    ...(o.zones ? { zones: o.zones.filter((z) => zones.has(z.zone)) } : {}),
+    ...(o.balance !== undefined ? { balance: o.balance } : {}),
     extract: o.extract
       .filter((x) => items.has(x.item))
       .map((x) => ({ item: x.item, spots: x.spots.filter((id) => markers.has(id)) }))
@@ -347,11 +354,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   let welcome: Welcome | null = null;
   if (coop?.role === 'guest') {
     // Your quests are set up by the host, on your character: tell it what they want here.
-    const objectives = raidObjectives(
-      options.profile,
-      loadQuests().values(),
-      loadRaid(options.raid).map,
-    );
+    const objectives = {
+      ...raidObjectives(options.profile, loadQuests().values(), loadRaid(options.raid).map),
+      // Your balance, for paid extractions.
+      balance: options.profile.money,
+    };
     ({ guest, welcome } = await CoopGuest.connect(
       coop,
       coop.name,
@@ -515,7 +522,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     // Your extractions: those your spawn allows, rotating ones picked for it.
     openExtractions(sim, player, spawn);
     if (!tutorialMode)
-      startQuests(sim, map, items, player.id, raidObjectives(options.profile, quests, raid.map));
+      startQuests(sim, map, items, player.id, {
+        ...raidObjectives(options.profile, quests, raid.map),
+        balance: options.profile.money,
+      });
     controls.yaw = spawn.yaw;
   }
   // Admin cheats (dev builds only); ?peaceful turns that one on too. Set again when
@@ -554,7 +564,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const markerText = new Map<string, string>();
   for (const q of quests) {
     for (const o of q.objectives) {
-      if (o.type === 'investigate' && o.map === raid.map) markerText.set(o.marker, o.text);
+      if ((o.type === 'investigate' || o.type === 'use') && o.map === raid.map)
+        markerText.set(o.marker, objectiveText(items, o));
     }
   }
   // Locked doors cut the nav grid now, not in the first frame.
@@ -1099,18 +1110,23 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const kept = keptItems(player.gear, keepAll);
     const seconds = sim.tick / TICK_RATE;
     const investigated = investigatedBy(sim, player.id);
-    // What the server will count, worked out the same way on copies: quest items it takes.
+    const record = sim.raid?.records?.[player.id];
+    // What the server will give, worked out the same way (xp.ts).
+    const xp = raidXp(how, seconds, xpKills, searched, types);
+    // What the server will count, worked out the same way on copies of what it's sent
+    // (settled, so found-in-raid value counts): quest items it takes.
+    const settled = keptGear(structuredClone(player.gear), keepAll);
+    settleFound(settled, xp.runThrough, survived);
     const done = raidProgress(
       structuredClone(options.profile),
       quests,
       items,
       raid.map,
-      investigated,
-      keptGear(structuredClone(player.gear), keepAll),
+      { how, investigated, ...(record ? { record } : {}) },
+      settled,
+      types,
     );
     const isQuestItem = (i: Item): boolean => itemDef(items, i.item).type === 'quest';
-    // What the server will give, worked out the same way (xp.ts).
-    const xp = raidXp(how, seconds, xpKills, searched, types);
     ended = {
       how,
       detail,
@@ -1122,17 +1138,26 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       player: { ...player, gear: structuredClone(player.gear) },
       kept: kept.filter((i) => !isQuestItem(i)),
       lost: gearItems(player.gear).filter((i) => !kept.includes(i)),
-      quests: done.map((d) => ({ quest: d.quest.name, text: objectiveText(items, d.objective) })),
+      quests: [
+        ...done.map((d) => ({ quest: d.quest.name, text: objectiveText(items, d.objective) })),
+        // Quest items newly banked (got out with, and a later step needs them).
+        ...(settled.quest ?? [])
+          .filter((x) => !player.gear.quest?.some((y) => y.item === x.item && y.banked))
+          .map((x) => ({
+            quest: 'Quest item banked',
+            text: `${itemDef(items, x.item).name}: kept now, even if you die, until it's used`,
+          })),
+      ],
       taken,
       fight: fightOf(),
       ...(how === 'killed' ? { combat: combatOf(), killedBy: killedBy ?? detail } : {}),
       keptAll: keepAll,
       xp: { ...xp, before: options.profile.xp },
     };
-    // Sent now, as it is: the server keeps what the outcome allows. A run-through brings
-    // nothing new out found in raid.
+    // Sent now, as it is: the server keeps what the outcome allows. A run-through or a
+    // lost raid brings nothing new out found in raid, the vault included.
     const gear = JSON.parse(JSON.stringify(player.gear)) as Gear;
-    settleFound(gear, xp.runThrough);
+    settleFound(gear, xp.runThrough, survived);
     if (!options.test) {
       saveResult(options.serverRaid, {
         how,
@@ -1143,6 +1168,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         searched,
         detail,
         investigated,
+        ...(record ? { record } : {}),
         ...(cheats.keepGear ? { keepGear: true } : {}),
       }).catch((err: unknown) => console.error('saving the raid failed', err));
       clearSnapshot();
@@ -1327,8 +1353,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       dead || screenOpen || lootable?.kind === 'ground' || lootable?.kind === 'door'
         ? null
         : investigateInReach(sim, player);
+    const blocked = spot ? spotBlocked(sim, player, spot) : null;
     const label = spot
-      ? 'investigate'
+      ? (spot.action ?? 'investigate')
       : switchIndex >= 0
         ? 'activate'
         : !lootable
@@ -1364,7 +1391,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         : null;
     if (!dead && controls.interact && screenOpen) {
       closeScreen();
-    } else if (!dead && controls.interact && spot) {
+    } else if (!dead && spot && (controls.interact || (controls.interactHeld && player.questing))) {
       input.investigate = true;
     } else if (!dead && controls.interact && lootable?.kind === 'door') {
       input.door = lootable.index;
@@ -1373,7 +1400,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       const id = lootable.g.item.item;
       pending.push({
         type: 'quick',
-        from: { owner: { kind: 'ground' }, ground: lootable.index, item: id },
+        from: { owner: { kind: 'ground' }, ground: lootable.g.id, item: id },
         to: { kind: 'self' },
       });
       taking = itemDef(items, id).name;
@@ -1649,7 +1676,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     el.vitals.update(watching ?? player, items, sim);
     el.raidHud.update(sim, player, ended !== null);
     const flipping = player.switching;
-    el.raidHud.setUse(flipping ? flipping.held / world.switches[flipping.index]!.useTime : null);
+    el.raidHud.setUse(
+      flipping
+        ? flipping.held / world.switches[flipping.index]!.useTime
+        : questingProgress(sim, player),
+    );
     // Held breath left, while aimed and not full (BW-1).
     const breather = watching ?? player;
     const breath = breather.breath ?? BREATH.hold;
@@ -1678,7 +1709,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
               ? `Unlock with ${doorKey}`
               : `Locked · needs ${doorKey}`
             : spot
-              ? (markerText.get(spot.marker) ?? '')
+              ? blocked === 'missing'
+                ? `Needs ${itemDef(items, spot.item!).name}${(spot.count ?? 1) > 1 ? ` ×${spot.count}` : ''}`
+                : (blocked ?? holdText(spot.seconds ?? 0, markerText.get(spot.marker) ?? ''))
               : '';
     // Desktop has no use button to say what its use key does, so the prompt says it (□ on a pad).
     if (!inputMode.touch && useLabel !== 'use' && useLabel !== 'locked') {
@@ -1711,6 +1744,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       else showResults(ended);
     }
     stats.tick(performance.now() - t0);
+  }
+
+  /** A quest spot's prompt: "Hold to place the radio" for a held one. */
+  function holdText(seconds: number, text: string): string {
+    return seconds > 0 && text ? `Hold to ${text[0]!.toLowerCase()}${text.slice(1)}` : text;
   }
 
   /** An item's name, with its count if it's a stack. */

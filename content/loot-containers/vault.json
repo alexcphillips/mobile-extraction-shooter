@@ -2,10 +2,7 @@
   "formatVersion": 1,
   "id": "vault",
   "name": "Vault",
-  "grid": [
-    5,
-    4
-  ],
+  "grid": [5, 4],
   "loot": {
     "tables": {
       "high-value": 1,

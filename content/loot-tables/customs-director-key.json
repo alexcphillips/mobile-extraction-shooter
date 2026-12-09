@@ -2,10 +2,7 @@
   "formatVersion": 1,
   "id": "customs-director-key",
   "name": "Director key",
-  "rolls": [
-    1,
-    1
-  ],
+  "rolls": [1, 1],
   "items": [
     {
       "item": "customs-director-key",

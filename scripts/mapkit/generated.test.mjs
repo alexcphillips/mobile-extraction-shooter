@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { mapSchema } from '@mes/shared';
 import { describe, expect, it } from 'vitest';
 import { merge, report } from './generated.mjs';
 
@@ -177,17 +175,5 @@ describe('generated maps (MK-2)', () => {
     expect(status(rows)).toMatchObject({ west: 'same', 'west/shed': 'same', east: 'kept' });
     expect(map.nodes.map((n) => n.name)).toEqual(['West', 'East', 'Test (test placement)']);
     expect(map.generated.groups.east).toBe(first().generated.groups.east);
-  });
-
-  it("Silver Creek's map, taken over, still passes the map schema", () => {
-    const file = new URL('../../content/maps/silver-creek.json', import.meta.url);
-    const sc = JSON.parse(readFileSync(file, 'utf8'));
-    const fresh = structuredClone(sc);
-    delete fresh.generated;
-    const strip = (ns) => ns.forEach((n) => n.type === 'group' && (delete n.gen, strip(n.nodes)));
-    strip(fresh.nodes);
-    const { map, rows } = merge(sc, fresh, { by });
-    expect(rows.every((r) => r.status === 'same')).toBe(true);
-    expect(mapSchema.safeParse(map).success).toBe(true);
   });
 });

@@ -63,7 +63,7 @@ for (const sel of opt.clicks) {
   // A phone taps: a click is a mouse pointer, which puts the game in desktop mode.
   if (opt.phone) await page.locator(sel).first().tap();
   else await page.locator(sel).first().click();
-  // Past the inventory's double-tap window (350 ms), so a tap's open isn't cancelled by the next.
+  // Past the inventory's double-tap window (350 ms), so a tap's open isn't canceled by the next.
   await page.waitForTimeout(450);
 }
 await page.waitForTimeout(opt.wait);

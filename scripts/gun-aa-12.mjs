@@ -15,7 +15,6 @@
 import { gunParts, v3, writeModel } from './gun-kit.mjs';
 import { AR, arPieces } from './gun-ar15.mjs';
 import { SG, shotgunBarrel } from './gun-shotgun.mjs';
-import { roundOutline } from './optic-kit.mjs';
 
 const FILE = new URL('../content/items/aa-12.json', import.meta.url).pathname;
 const { REC, SLOT, POLY, POLY_HI, STEEL, RUBBER, PIN, BORE } = AR;

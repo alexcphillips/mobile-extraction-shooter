@@ -62,14 +62,31 @@ export function shipyardServices({ C }) {
     ['gas-e', 71.4, 1.9, 71.45, 10.1],
   ])
     n.push(ided(`ss-base-${k}`, drawn(x0, z0, x1, z1, 0, 0.6, dark)));
-  for (let y = 1.4, k = 1; y < 3.0; y += 0.3, k++) n.push(ided(`ss-louvre-${k}`, drawn(71.45, 2.8, 71.5, 5.6, y, y + 0.12, dark)));
-  n.push({ id: 'ss-gas-sign', type: 'box', pos: [71.47, 2.2, 8.6], size: [0.03, 0.6, 0.6], pitch: 45, color: '#d9b23a', collide: false });
+  for (let y = 1.4, k = 1; y < 3.0; y += 0.3, k++)
+    n.push(ided(`ss-louvre-${k}`, drawn(71.45, 2.8, 71.5, 5.6, y, y + 0.12, dark)));
+  n.push({
+    id: 'ss-gas-sign',
+    type: 'box',
+    pos: [71.47, 2.2, 8.6],
+    size: [0.03, 0.6, 0.6],
+    pitch: 45,
+    color: '#d9b23a',
+    collide: false,
+  });
 
   // ---- inside the compressor house: two compressors, the receiver, the switchgear
   n.push(place('ss-compressor-1', 'refrigeration-compressor', 68.2, -11));
   n.push(place('ss-compressor-2', 'refrigeration-compressor', 68.2, -7));
   n.push(place('ss-switchgear', 'switchgear-cabinet', 68, -13.4));
-  n.push({ type: 'cylinder', id: 'ss-receiver', pos: [71.2, 0.04, -12.6], radius: 0.55, height: 2.4, color: '#2f5f8a', sides: 12 });
+  n.push({
+    type: 'cylinder',
+    id: 'ss-receiver',
+    pos: [71.2, 0.04, -12.6],
+    radius: 0.55,
+    height: 2.4,
+    color: '#2f5f8a',
+    sides: 12,
+  });
   // ---- inside the gas room: cages on the manifold along the back wall, a drum pallet
   n.push(place('ss-gas-cage-1', 'gas-cylinder-cage', 67, 4, 90));
   n.push(place('ss-gas-cage-2', 'gas-cylinder-cage', 67, 7.6, 90));
@@ -84,15 +101,38 @@ export function shipyardServices({ C }) {
       ['n', BZ - 0.7],
       ['s', BZ + 0.7],
     ])
-      n.push(ided(`ss-bridge-post-${j + 1}-${s}`, box(x - 0.12, z - 0.12, x + 0.12, z + 0.12, 0, 4.5, steel)));
-    n.push(ided(`ss-bridge-beam-${j + 1}`, drawn(x - 0.12, BZ - 0.95, x + 0.12, BZ + 0.95, 4.5, 4.7, steel)));
+      n.push(
+        ided(
+          `ss-bridge-post-${j + 1}-${s}`,
+          box(x - 0.12, z - 0.12, x + 0.12, z + 0.12, 0, 4.5, steel),
+        ),
+      );
+    n.push(
+      ided(
+        `ss-bridge-beam-${j + 1}`,
+        drawn(x - 0.12, BZ - 0.95, x + 0.12, BZ + 0.95, 4.5, 4.7, steel),
+      ),
+    );
   }
   for (const [k, z, y, w, color] of [
     ['air', BZ - 0.45, 4.7, 0.2, '#2f5f8a'],
     ['gas', BZ, 4.7, 0.14, '#c99a2e'],
     ['tray', BZ + 0.5, 4.7, 0.12, '#8c8f92'],
   ])
-    n.push(ided(`ss-pipe-${k}`, drawn(B0, z - (k === 'tray' ? 0.3 : w / 2), B1, z + (k === 'tray' ? 0.3 : w / 2), y, y + w, color)));
+    n.push(
+      ided(
+        `ss-pipe-${k}`,
+        drawn(
+          B0,
+          z - (k === 'tray' ? 0.3 : w / 2),
+          B1,
+          z + (k === 'tray' ? 0.3 : w / 2),
+          y,
+          y + w,
+          color,
+        ),
+      ),
+    );
   // the drops at the slip's head: down the last posts to the valve stand
   n.push(ided('ss-drop-air', drawn(91.6, BZ - 0.55, 91.8, BZ - 0.35, 1.2, 4.7, '#2f5f8a')));
   n.push(ided('ss-drop-gas', drawn(91.6, BZ - 0.07, 91.74, BZ + 0.07, 1.2, 4.7, '#c99a2e')));

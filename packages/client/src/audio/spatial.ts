@@ -80,3 +80,49 @@ export function place(
   }
   return true;
 }
+
+/**
+ * Gunfire's long tail (the user's call: fights between the AI heard from across the map).
+ * A shot's own falloff (place) is all but silent past half its loudness; past that, a
+ * muffled report carries on to `reach` times its loudness (some 400 m for a rifle), fading
+ * in over from–to of its loudness so the two meet without a bump.
+ */
+export const DISTANT_SHOT = {
+  reach: 5,
+  from: 0.2,
+  to: 0.6,
+  gain: 0.15,
+  /** Loudness falls as (1 − d / reach) to this power. */
+  falloff: 1.2,
+  /** Its lowpass where it fades in, and at the end of its reach. */
+  cutoffNear: 2500,
+  cutoffFar: 300,
+} as const;
+
+/**
+ * Places a shot heard as far as `range` (its loudness) up close and, muffled, out to
+ * DISTANT_SHOT.reach times that: whichever is louder. Walls muffle only the near report.
+ */
+export function placeShot(
+  out: Placement,
+  l: Listener,
+  x: number,
+  y: number,
+  z: number,
+  range: number,
+  occluded: boolean,
+): boolean {
+  const D = DISTANT_SHOT;
+  const reach = range * D.reach;
+  const d = Math.hypot(x - l.x, y - l.y, z - l.z);
+  if (d >= reach) return false;
+  const near = place(out, l, x, y, z, Math.max(range, d + 1e-3), occluded);
+  const nearGain = d < range && near ? out.gain : 0;
+  const t = Math.min(1, Math.max(0, (d - range * D.from) / (range * (D.to - D.from))));
+  const farGain = D.gain * t * t * (3 - 2 * t) * Math.pow(1 - d / reach, D.falloff);
+  if (farGain > nearGain) {
+    out.gain = farGain;
+    out.cutoff = D.cutoffNear * Math.pow(D.cutoffFar / D.cutoffNear, d / reach);
+  }
+  return true;
+}

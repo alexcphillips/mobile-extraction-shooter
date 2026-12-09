@@ -24,7 +24,7 @@ import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { CUSTOMS_LOOK } from './port-customs-exterior.mjs';
 
 /** @param {{ C: Record<string, any> }} h */
-export function customsGrounds({ C }) {
+export function customsGrounds() {
   const n = [];
   const put = (pf, x, z, id, yaw = 0, y = 0, extra = {}) =>
     n.push(prefab(pf, r2(x), r2(z), { id, ...(yaw ? { yaw } : {}), ...extra }, r2(y)));
@@ -42,20 +42,29 @@ export function customsGrounds({ C }) {
   put('ad-shelter', 230.6, 130.4, 'customs-grounds-shelter-1', 90);
   put('ad-shelter', 241.4, 130.4, 'customs-grounds-shelter-2', -90);
   put('mall-bench', 227, 126.1, 'customs-grounds-bench');
-  for (const [k, x] of [221, 229, 243, 251].entries()) put('street-lamp', x, 133.2, `customs-grounds-lamp-${k + 1}`);
+  for (const [k, x] of [221, 229, 243, 251].entries())
+    put('street-lamp', x, 133.2, `customs-grounds-lamp-${k + 1}`);
   // the Customs sign on its low stone plinth, by the way in (waist cover, solid)
   ided('customs-grounds-sign-plinth', box(224.2, 130.2, 227.8, 130.8, 0, 0.9, L.stone));
   n.push(
-    ...paint('CUSTOMS', { at: [226, 0.17, 130.8], out: [0, 1], cell: 0.11, color: L.burgundy }).map((b, k) => ({ id: `customs-grounds-sign-${k + 1}`, ...b })),
+    ...paint('CUSTOMS', { at: [226, 0.17, 130.8], out: [0, 1], cell: 0.11, color: L.burgundy }).map(
+      (b, k) => ({ id: `customs-grounds-sign-${k + 1}`, ...b }),
+    ),
   );
   // a truck queuing for the shed's south drive-through, its lane coned, the STOP sign
   put('container-truck', 181.5, 132.5, 'customs-grounds-queue-truck', 180);
-  for (const [k, z] of [128.5, 131, 133.5].entries()) put('traffic-cone', 178, z, `customs-grounds-queue-cone-${k + 1}`);
+  for (const [k, z] of [128.5, 131, 133.5].entries())
+    put('traffic-cone', 178, z, `customs-grounds-queue-cone-${k + 1}`);
   for (const [k, x] of [175.6, 177.4].entries())
-    ided(`customs-grounds-stop-post-${k + 1}`, box(x - 0.05, 128.95, x + 0.05, 129.05, 0, 3, L.trim));
+    ided(
+      `customs-grounds-stop-post-${k + 1}`,
+      box(x - 0.05, 128.95, x + 0.05, 129.05, 0, 3, L.trim),
+    );
   ided('customs-grounds-stop-board', drawn(175.4, 129.05, 177.6, 129.1, 2.1, 3, L.burgundy));
   n.push(
-    ...paint('STOP', { at: [176.5, 2.27, 129.1], out: [0, 1], cell: 0.11, color: '#efeadc' }).map((b, k) => ({ id: `customs-grounds-stop-${k + 1}`, ...b })),
+    ...paint('STOP', { at: [176.5, 2.27, 129.1], out: [0, 1], cell: 0.11, color: '#efeadc' }).map(
+      (b, k) => ({ id: `customs-grounds-stop-${k + 1}`, ...b }),
+    ),
   );
 
   // ---------------------------------------------------------------- the search yard
@@ -83,7 +92,7 @@ export function customsGrounds({ C }) {
     [5, 201.8, 86, 0],
   ])
     put('jersey-barrier', x, z, `customs-yard-barrier-${k}`, yaw);
-  put('tyre-stack', 211.8, 112.4, 'customs-yard-tyres');
+  put('tire-stack', 211.8, 112.4, 'customs-yard-tires');
   // a van waiting its turn along the house side, so the yard's east edge isn't one line
   put('box-van', 213.3, 96.5, 'customs-yard-van');
   for (const [k, x, z] of [
@@ -129,7 +138,10 @@ export function customsGrounds({ C }) {
     [2, 232.63, 62.97],
     [3, 231.11, 59.18],
   ]) {
-    ided(`customs-impound-pit-${k}`, drawn(x - 0.9, z - 0.9, x + 0.9, z + 0.9, 0.04, 0.05, '#4a3f33'));
+    ided(
+      `customs-impound-pit-${k}`,
+      drawn(x - 0.9, z - 0.9, x + 0.9, z + 0.9, 0.04, 0.05, '#4a3f33'),
+    );
     ided(`customs-impound-pit-${k}-kerb`, drawn(x - 1, z - 1, x + 1, z + 1, 0.03, 0.035, L.stone));
   }
   // the trailer's seized container, still on it
@@ -141,7 +153,8 @@ export function customsGrounds({ C }) {
   put('jersey-barrier', 209.5, 77.6, 'customs-impound-barrier');
   // anti-ram blocks along the lot's north edge, clear of the trees and of the lane out of
   // the shed's north drive-through (x 176..187)
-  for (const [k, x] of [216.6, 229].entries()) put('barrier-block', x, 61.8, `customs-impound-block-${k + 1}`);
+  for (const [k, x] of [216.6, 229].entries())
+    put('barrier-block', x, 61.8, `customs-impound-block-${k + 1}`);
   for (const [k, x, z] of [
     [1, 207, 64.5],
     [2, 236, 64.5],
@@ -155,7 +168,8 @@ export function customsGrounds({ C }) {
   put('car', 259.2, 121, 'customs-grounds-staff-car-2', 180);
   put('car', 258.9, 93.5, 'customs-grounds-staff-car-3');
   put('smoking-shelter', 259.3, 104, 'customs-grounds-smoking', 90);
-  for (const [k, x] of [257, 257.8].entries()) put('wheelie-bin', x, 83.2, `customs-grounds-bin-${k + 1}`);
+  for (const [k, x] of [257, 257.8].entries())
+    put('wheelie-bin', x, 83.2, `customs-grounds-bin-${k + 1}`);
   put('street-lamp', 260.6, 112.5, 'customs-grounds-lamp-e');
   return n;
 }

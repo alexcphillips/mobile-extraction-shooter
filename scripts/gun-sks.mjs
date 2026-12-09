@@ -65,13 +65,35 @@ extrudeZ(
 );
 // Right side: the ejection port, the bolt carrier in it, its handle at the port's back.
 const PORT = [RZ0 + 0.06, RZ0 + 0.15];
-box(RA, 'ejection port', [RW + 0.0002, B + 0.003, (PORT[0] + PORT[1]) / 2], [0.0006, 0.012, PORT[1] - PORT[0]], SLOT);
-box(RA, 'bolt carrier', [RW + 0.0006, B + 0.004, (PORT[0] + PORT[1]) / 2 - 0.004], [0.0008, 0.0075, PORT[1] - PORT[0] - 0.02], STEEL);
+box(
+  RA,
+  'ejection port',
+  [RW + 0.0002, B + 0.003, (PORT[0] + PORT[1]) / 2],
+  [0.0006, 0.012, PORT[1] - PORT[0]],
+  SLOT,
+);
+box(
+  RA,
+  'bolt carrier',
+  [RW + 0.0006, B + 0.004, (PORT[0] + PORT[1]) / 2 - 0.004],
+  [0.0008, 0.0075, PORT[1] - PORT[0] - 0.02],
+  STEEL,
+);
 box(RA, 'charging handle', [RW + 0.005, B + 0.004, PORT[1] - 0.008], [0.009, 0.006, 0.009], STEEL);
-tubeX(RA, 'charging handle knob', [RW + 0.012, B + 0.004, PORT[1] - 0.008], 0.0048, 0.006, STEEL, { sides: 8 });
+tubeX(RA, 'charging handle knob', [RW + 0.012, B + 0.004, PORT[1] - 0.008], 0.0048, 0.006, STEEL, {
+  sides: 8,
+});
 // The cover latch on the right at the back, and the trunnion pins.
-tubeX(RA, 'cover latch', [RW + 0.0016, RTOP - 0.004, RZ1 - 0.008], 0.0034, 0.003, STEEL, { sides: 8 });
-box(RA, 'cover latch lever', [RW + 0.0025, RTOP - 0.0085, RZ1 - 0.002], [0.0014, 0.009, 0.004], STEEL);
+tubeX(RA, 'cover latch', [RW + 0.0016, RTOP - 0.004, RZ1 - 0.008], 0.0034, 0.003, STEEL, {
+  sides: 8,
+});
+box(
+  RA,
+  'cover latch lever',
+  [RW + 0.0025, RTOP - 0.0085, RZ1 - 0.002],
+  [0.0014, 0.009, 0.004],
+  STEEL,
+);
 for (const z of [RZ0 + 0.012, RZ1 - 0.03])
   tubeX(RA, 'pin', [0, B - 0.006, z], 0.0014, 2 * RW + 0.0012, PIN, { sides: 6 });
 const RAIL = ak.cover({ z0: RSB[1] - 0.003, z1: RZ1 + 0.005 });
@@ -82,9 +104,20 @@ ak.railNotch({ REAR_Z });
 tubeZ('barrel', 'barrel', B, RZ0 + 0.01, MUZZLE_Z - 0.0015, 0.0084, STEEL, { sides: 8 });
 tubeZ('gas block', 'gas tube', TUBE_Y, RSB[0] + 0.002, GZ[1] + 0.002, 0.0078, STEEL, { sides: 8 });
 const ring = (cx, cy, r, n = 8) => roundOutline(n)(r).map(([x, y]) => [x + cx, y + cy]);
-extrudeZ('gas block', 'gas block', hull2d([...ring(0, B, 0.0115), ...ring(0, TUBE_Y, 0.0094)]), GZ[0], GZ[1], STEEL);
-tubeZ('gas block', 'gas cylinder plug', TUBE_Y, GZ[0] - 0.008, GZ[0] + 0.001, 0.0062, STEEL, { sides: 8 });
-tubeX('gas block', 'gas block pin', [0, B + 0.001, GZ[1] - 0.006], 0.0015, 0.024, PIN, { sides: 6 });
+extrudeZ(
+  'gas block',
+  'gas block',
+  hull2d([...ring(0, B, 0.0115), ...ring(0, TUBE_Y, 0.0094)]),
+  GZ[0],
+  GZ[1],
+  STEEL,
+);
+tubeZ('gas block', 'gas cylinder plug', TUBE_Y, GZ[0] - 0.008, GZ[0] + 0.001, 0.0062, STEEL, {
+  sides: 8,
+});
+tubeX('gas block', 'gas block pin', [0, B + 0.001, GZ[1] - 0.006], 0.0015, 0.024, PIN, {
+  sides: 6,
+});
 ak.upperHandguard({ z0: GZ[1] + 0.003, z1: RSB[0] - 0.001, TUBE_Y });
 // The front sight base at the muzzle: the family's tower, ears and post, which stays under an
 // optic. Its lower ring wraps the barrel; its upper ring sits low (no gas tube here).
@@ -117,7 +150,13 @@ prism(
   ].map(([y, z]) => [y, z, 0.0013]),
   '#2a2c2f',
 );
-box(BY, 'bayonet edge', [0, B - 0.0218, (MUZZLE_Z + 0.09 + FZ0 + 0.02) / 2], [0.0018, 0.0006, FZ0 - MUZZLE_Z - 0.075], PIN);
+box(
+  BY,
+  'bayonet edge',
+  [0, B - 0.0218, (MUZZLE_Z + 0.09 + FZ0 + 0.02) / 2],
+  [0.0018, 0.0006, FZ0 - MUZZLE_Z - 0.075],
+  PIN,
+);
 
 // ================= Stock: forend, action bed, the magazine box, wrist and butt
 const ST = 'stock';
@@ -147,7 +186,14 @@ prism(
   ],
   POLY,
 );
-wood.band({ z: GZ[1] + 0.012, len: 0.012, hw: FW, top: TUBE_Y + 0.011, bot: FBOT(FZ0) - 0.0005, swivel: true });
+wood.band({
+  z: GZ[1] + 0.012,
+  len: 0.012,
+  hw: FW,
+  top: TUBE_Y + 0.011,
+  bot: FBOT(FZ0) - 0.0005,
+  swivel: true,
+});
 // The fixed magazine box ahead of the trigger guard, its front swept forward.
 prism(
   'magazine',
@@ -164,12 +210,32 @@ prism(
 );
 box('magazine', 'floor plate seam', [0, B - 0.0722, RZ0 + 0.075], [0.016, 0.0006, 0.044], SLOT);
 for (const s of [1, -1])
-  box('magazine', 'magazine rib', [s * 0.0125, B - 0.056, RZ0 + 0.078], [0.0006, 0.014, 0.05], AK.BAND);
+  box(
+    'magazine',
+    'magazine rib',
+    [s * 0.0125, B - 0.056, RZ0 + 0.078],
+    [0.0006, 0.014, 0.05],
+    AK.BAND,
+  );
 // The trigger guard behind it, the safety at its back.
 const TG = [RZ0 + 0.13, RZ0 + 0.2];
-box('trigger', 'trigger guard', [0, B - 0.0675, (TG[0] + TG[1]) / 2], [0.01, 0.004, TG[1] - TG[0]], STEEL);
-box('trigger', 'trigger guard rear', [0, (BED_BOT + B - 0.068) / 2, TG[1] - 0.002], [0.01, BED_BOT - B + 0.068, 0.005], STEEL);
-box('trigger', 'trigger', [0, BED_BOT - 0.011, TG[0] + 0.03], [0.0045, 0.018, 0.005], STEEL, { pitch: -14 });
+box(
+  'trigger',
+  'trigger guard',
+  [0, B - 0.0675, (TG[0] + TG[1]) / 2],
+  [0.01, 0.004, TG[1] - TG[0]],
+  STEEL,
+);
+box(
+  'trigger',
+  'trigger guard rear',
+  [0, (BED_BOT + B - 0.068) / 2, TG[1] - 0.002],
+  [0.01, BED_BOT - B + 0.068, 0.005],
+  STEEL,
+);
+box('trigger', 'trigger', [0, BED_BOT - 0.011, TG[0] + 0.03], [0.0045, 0.018, 0.005], STEEL, {
+  pitch: -14,
+});
 box('trigger', 'safety', [0, BED_BOT - 0.006, TG[1] - 0.009], [0.004, 0.01, 0.004], PIN);
 const BACK = wood.wristButt({
   WZ0: RZ1,
@@ -182,7 +248,14 @@ const BACK = wood.wristButt({
 
 // ---- Points and mounts
 const fw = (y) => FW_BOT + ((FW - FW_BOT) * (y - FBOT(-0.28))) / (FTOP - FBOT(-0.28));
-const RAIL_X = ak.ar.sideRail({ s: 1, x0: fw(B - 0.016) - 0.0005, y: B - 0.016, z0: -0.31, z1: -0.25, color: POLY });
+const RAIL_X = ak.ar.sideRail({
+  s: 1,
+  x0: fw(B - 0.016) - 0.0005,
+  y: B - 0.016,
+  z0: -0.31,
+  z1: -0.25,
+  color: POLY,
+});
 const model = {
   parts,
   grip: [0, B - 0.044, 0.15],
@@ -197,4 +270,10 @@ const model = {
   },
 };
 await writeModel(FILE, model);
-console.log(parts.length, 'parts; rail', RAIL.map((z) => z.toFixed(3)).join('..'), '; back at', BACK.toFixed(3));
+console.log(
+  parts.length,
+  'parts; rail',
+  RAIL.map((z) => z.toFixed(3)).join('..'),
+  '; back at',
+  BACK.toFixed(3),
+);

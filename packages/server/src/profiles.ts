@@ -126,6 +126,8 @@ profiles.put('/', async (c) => {
     return fail(c, 'invalid', 'stash pages only come with Stash module levels');
   if (!sameQuests(current.profile, next))
     return fail(c, 'invalid', 'quests only change through the quest routes');
+  if (JSON.stringify(next.gear.quest ?? []) !== JSON.stringify(current.profile.gear.quest ?? []))
+    return fail(c, 'invalid', 'quest items only change through raids and quests');
   if (next.xp !== current.profile.xp)
     return fail(c, 'invalid', 'XP only changes through raids and quests');
   if (!sameStanding(current.profile, next))

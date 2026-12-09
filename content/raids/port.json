@@ -1,10 +1,9 @@
 {
   "formatVersion": 1,
   "id": "port",
-  "name": "Port",
+  "name": "Port Sterling",
   "map": "port",
-  "duration": 1800,
-  "order": 4,
-  "tags": ["test"],
-  "dev": true
+  "duration": 1500,
+  "order": 1,
+  "tags": ["starter"]
 }

@@ -8,6 +8,7 @@
       "documents": 0.85,
       "intel": 0.15
     },
+    "empty": 0.6,
     "each": true
   }
 }

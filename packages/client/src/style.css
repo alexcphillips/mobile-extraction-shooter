@@ -1954,6 +1954,30 @@ body:has(#raid:not([hidden])) #vitals {
   margin-bottom: 8px;
 }
 
+/* The quest pouch: shown only, each tile tagged banked or not. */
+.inv-pouch .inv-slot {
+  border-style: solid;
+  border-color: #6b5a2a;
+}
+
+.inv-pouch-tag {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  font-size: 9px;
+  line-height: 1.2;
+  text-align: center;
+  color: #d8b45a;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.inv-pouch-tag.banked {
+  color: #8fd18a;
+}
+
 .inv-holder {
   display: flex;
   align-items: flex-start;

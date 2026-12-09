@@ -1,0 +1,172 @@
+{
+  "formatVersion": 13,
+  "id": "aged-bourbon",
+  "name": "Aged bourbon",
+  "shortName": "Bourbon",
+  "type": "loot",
+  "size": [1, 2],
+  "value": 5800,
+  "weight": 1.1,
+  "rarity": "rare",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.075, 0],
+        "yaw": 38,
+        "size": [0.075, 0.15, 0.075],
+        "color": "#8a4a1c",
+        "name": "body",
+        "group": "glass"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.004, 0],
+        "yaw": 38,
+        "size": [0.077, 0.008, 0.077],
+        "color": "#6e3a16",
+        "name": "heel",
+        "group": "glass"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.165, 0],
+        "yaw": 83,
+        "radius": 0.053033008588991064,
+        "radiusTop": 0.026,
+        "height": 0.03,
+        "sides": 4,
+        "color": "#6e3a16",
+        "name": "shoulder",
+        "group": "glass"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.178, 0.044, 0.044],
+          [0.22, 0.034, 0.034]
+        ],
+        "color": "#8a4a1c",
+        "name": "neck",
+        "group": "glass"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.205, 0.041, 0.041],
+          [0.242, 0.041, 0.041],
+          [0.247, 0.032, 0.032]
+        ],
+        "color": "#1a1a1a",
+        "name": "wax",
+        "group": "wax"
+      },
+      {
+        "type": "box",
+        "pos": [-0.01274, 0.201, -0.01631],
+        "yaw": 38,
+        "size": [0.006, 0.012, 0.003],
+        "color": "#1a1a1a",
+        "name": "wax drip",
+        "group": "wax"
+      },
+      {
+        "type": "box",
+        "pos": [-0.01631, 0.198, 0.01274],
+        "yaw": 128,
+        "size": [0.006, 0.018000000000000002, 0.003],
+        "color": "#1a1a1a",
+        "name": "wax drip",
+        "group": "wax"
+      },
+      {
+        "type": "box",
+        "pos": [0.01755, 0.201, 0.01097],
+        "yaw": 238,
+        "size": [0.006, 0.012, 0.003],
+        "color": "#1a1a1a",
+        "name": "wax drip",
+        "group": "wax"
+      },
+      {
+        "type": "box",
+        "pos": [0.01097, 0.198, -0.01755],
+        "yaw": 328,
+        "size": [0.006, 0.018000000000000002, 0.003],
+        "color": "#1a1a1a",
+        "name": "wax drip",
+        "group": "wax"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0237, 0.085, -0.03034],
+        "yaw": 38,
+        "size": [0.056, 0.075, 0.002],
+        "color": "#e4d6b2",
+        "name": "label",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.02401, 0.085, -0.03073],
+        "yaw": 38,
+        "size": [0.05, 0.068, 0.002],
+        "color": "#7a4524",
+        "name": "label frame",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.02432, 0.085, -0.03113],
+        "yaw": 38,
+        "size": [0.046, 0.064, 0.002],
+        "color": "#efe4c4",
+        "name": "label face",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.02481, 0.096, -0.03176],
+        "yaw": 38,
+        "size": [0.034, 0.008, 0.001],
+        "color": "#3a2414",
+        "name": "name line",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.02481, 0.078, -0.03176],
+        "yaw": 38,
+        "size": [0.02, 0.006, 0.001],
+        "color": "#a8423a",
+        "name": "age line",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.02481, 0.066, -0.03176],
+        "yaw": 38,
+        "size": [0.028, 0.003, 0.001],
+        "color": "#7a4524",
+        "name": "small line",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.01478, 0.165, -0.01891],
+        "yaw": 38,
+        "size": [0.02, 0.01, 0.002],
+        "color": "#c8a24b",
+        "name": "neck tag",
+        "group": "label"
+      }
+    ]
+  }
+}

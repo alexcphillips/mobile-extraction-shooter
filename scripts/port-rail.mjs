@@ -22,6 +22,12 @@ import { roomWalls } from './mapkit/rooms.mjs';
 
 /** The tracks' middles (z), and where the yard's ground lies, for keeping trees off it. */
 export const RAIL = { north: 286.5, south: 293.5, area: [0, 279, 96, 306] };
+/**
+ * The Rail Tunnel extraction (gen-port.mjs EXTRACTS, no backpack): the ground in front of the
+ * one low hole the collapse leaves beside the shut leaf, so you step up to the squeeze.
+ * [x0, z0, x1, z1].
+ */
+export const RAIL_SQUEEZE = [0.25, 293.55, 1.3, 294.55];
 
 const ided = (id, node) => ({ id, ...node });
 const doorOf = (C, name) => ({ color: C.fence, name });
@@ -59,7 +65,12 @@ export function railYard({ C }) {
   n.push(ided('rail-portal-seam-a', drawn(0.2, TA - 0.03, 0.22, TA + 0.03, 0, ARCH, '#3b2a1e')));
   // arch B: the north leaf shut, the south half open onto the dark
   n.push(ided('rail-portal-leaf-b', box(0.05, archB[0], 0.2, TB, 0, ARCH, rust)));
-  n.push(ided('rail-portal-dark-b', drawn(0, TB, 0.04, archB[1], 0, ARCH, '#0d0e10')));
+  // The vault has come down in the open half: the fall fills it from the floor to the arch,
+  // leaving one low hole beside the shut leaf, about 1.1 m wide and 1.7 m high, the track
+  // running into it. Only the hole shows the dark. Too tight for a pack: the Rail Tunnel
+  // extraction (no backpack). The fall's spill stays off the ties.
+  n.push(ided('rail-portal-dark-b', drawn(0, TB, 0.04, 294.6, 0, 1.7, '#0d0e10')));
+  n.push(prefab('tunnel-rubble', 0, (TB + archB[1]) / 2, { id: 'rail-portal-rubble' }));
   // the wing walls, stepping down as they run out from the face
   for (const [s, z0, z1] of [
     ['n', 280.4, 281],
@@ -196,7 +207,7 @@ export function railYard({ C }) {
   return n;
 }
 
-/** Grid electrics roll the substation's table (looting.md), as Silver Creek's do. */
+/** Grid electrics roll the substation's table (looting.md). */
 const GRID_MIX = { tables: { substation: 0.8, industrial: 0.2 }, empty: 0.15 };
 
 /** A loose item's spot. */

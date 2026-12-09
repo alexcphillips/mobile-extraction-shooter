@@ -1,0 +1,223 @@
+{
+  "formatVersion": 3,
+  "id": "registration-screen",
+  "name": "Registration screen",
+  "tags": [
+    "office",
+    "military"
+  ],
+  "colors": {
+    "cloth": "#6d7463",
+    "frame": "#3f443c",
+    "paper": "#e6e1d2",
+    "foot": "#2f332d"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "size": [
+        2.4,
+        1.87,
+        0.1
+      ],
+      "color": "cloth"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.23,
+        0,
+        0
+      ],
+      "size": [
+        0.06,
+        2,
+        0.12
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.23,
+        0,
+        0
+      ],
+      "size": [
+        0.06,
+        2,
+        0.12
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.95,
+        0
+      ],
+      "size": [
+        2.4,
+        0.05,
+        0.12
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.23,
+        0,
+        0.205
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.29
+      ],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.23,
+        0,
+        -0.205
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.29
+      ],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.85,
+        1.15,
+        0.055
+      ],
+      "size": [
+        0.3,
+        0.45,
+        0.01
+      ],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.815,
+        1.2,
+        -0.055
+      ],
+      "size": [
+        0.27,
+        0.42,
+        0.01
+      ],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.425,
+        1.25,
+        0.055
+      ],
+      "size": [
+        0.35,
+        0.45,
+        0.01
+      ],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.39,
+        1.2,
+        -0.055
+      ],
+      "size": [
+        0.32,
+        0.42,
+        0.01
+      ],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.15,
+        1.15,
+        0.055
+      ],
+      "size": [
+        0.3,
+        0.45,
+        0.01
+      ],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.185,
+        1.2,
+        -0.055
+      ],
+      "size": [
+        0.27,
+        0.42,
+        0.01
+      ],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.65,
+        1.25,
+        0.055
+      ],
+      "size": [
+        0.4,
+        0.45,
+        0.01
+      ],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.685,
+        1.2,
+        -0.055
+      ],
+      "size": [
+        0.37,
+        0.42,
+        0.01
+      ],
+      "color": "paper",
+      "collide": false
+    }
+  ]
+}

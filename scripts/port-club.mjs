@@ -267,9 +267,9 @@ export function dockersClub({ C }) {
   put('table-and-chairs', -2.5, 3.6, 'hall-table-2', 90, G);
   put('table-and-chairs', 2.0, 3.6, 'hall-table-3', 90, G);
   put('table-and-chairs', -7.0, -1.2, 'hall-table-4', 0, G);
-  // The landing: the honours board, the trophies, folding tables stacked for functions.
+  // The landing: the honors board, the trophies, folding tables stacked for functions.
   put('display-case', -13.5, -4.5, 'landing-trophies', 90, G);
   put('folding-table', -11.2, -6.0, 'landing-tables', 0, G);
-  put('notice-board', -13.85, -1.5, 'honours', 90, G + 1.2);
+  put('notice-board', -13.85, -1.5, 'honors', 90, G + 1.2);
   return n;
 }

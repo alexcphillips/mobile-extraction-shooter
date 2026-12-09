@@ -2,9 +2,7 @@
   "formatVersion": 3,
   "id": "concrete-panel-fence",
   "name": "Concrete panel fence",
-  "tags": [
-    "structure"
-  ],
+  "tags": ["structure"],
   "instanced": true,
   "colors": {
     "concrete": "#aaa69c",
@@ -17,104 +15,48 @@
   "nodes": [
     {
       "type": "box",
-      "pos": [
-        -1.5,
-        0,
-        0
-      ],
-      "size": [
-        0.24,
-        2.6,
-        0.24
-      ],
+      "pos": [-1.5, 0, 0],
+      "size": [0.24, 2.6, 0.24],
       "color": "post"
     },
     {
       "type": "box",
-      "pos": [
-        -1.5,
-        2.6,
-        0
-      ],
-      "size": [
-        0.3,
-        0.06,
-        0.3
-      ],
+      "pos": [-1.5, 2.6, 0],
+      "size": [0.3, 0.06, 0.3],
       "color": "seam",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0.0,
-        0,
-        0
-      ],
-      "size": [
-        2.8,
-        2.4,
-        0.1
-      ],
+      "pos": [0.0, 0, 0],
+      "size": [2.8, 2.4, 0.1],
       "color": "concrete"
     },
     {
       "type": "box",
-      "pos": [
-        0.0,
-        0.02,
-        0
-      ],
-      "size": [
-        2.78,
-        0.22,
-        0.108
-      ],
+      "pos": [0.0, 0.02, 0],
+      "size": [2.78, 0.22, 0.108],
       "color": "grime",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0.0,
-        0.588,
-        0
-      ],
-      "size": [
-        2.78,
-        0.024,
-        0.11
-      ],
+      "pos": [0.0, 0.588, 0],
+      "size": [2.78, 0.024, 0.11],
       "color": "seam",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0.0,
-        1.188,
-        0
-      ],
-      "size": [
-        2.78,
-        0.024,
-        0.11
-      ],
+      "pos": [0.0, 1.188, 0],
+      "size": [2.78, 0.024, 0.11],
       "color": "seam",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0.0,
-        1.788,
-        0
-      ],
-      "size": [
-        2.78,
-        0.024,
-        0.11
-      ],
+      "pos": [0.0, 1.788, 0],
+      "size": [2.78, 0.024, 0.11],
       "color": "seam",
       "collide": false
     }

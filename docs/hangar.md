@@ -20,7 +20,7 @@ The player's base between raids: modules you upgrade with loot for stash and vau
 So a quest or an upgrade never stalls on one unlucky item (the user's ask, 2026-11-16; Claude's rule, the user to confirm when costs are set):
 - **Every item a quest, a hangar upgrade or a barter needs is in at least 3 loot tables, on at least 2 maps, or is sold somewhere.** Check it when setting costs, and when writing quests (roadmap QO-11).
 - **Rare items (loot weight about 1 or less) aren't required in quantity.** A table like `electrical` (15 items, 1–3 rolls) gives a weight-1 item in roughly 1 container in 25, so asking for two is a grind however many places hold it. Rare items speed things up or are asked for one at a time.
-- **Each kind of loot has places spread by risk** on a map: one rich, contested place and smaller low-risk spots near the spawns (Silver Creek: design/maps/silver-creek.md → Electrical places).
+- **Each kind of loot has places spread by risk** on a map: one rich, contested place and smaller low-risk spots near the spawns.
 - `military-circuit-board` and `ev-battery` are in only two tables each.
 
 ## The modules

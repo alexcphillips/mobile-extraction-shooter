@@ -1,1 +1,97 @@
-{"formatVersion": 3, "id": "rebar-stack", "name": "Rebar stack", "tags": ["construction"], "colors": {"timber": "#8a6a44", "rust": "#8a4b32", "rust-dark": "#6e3a26", "wire": "#4a4f53"}, "nodes": [{"type": "box", "pos": [-2.2, 0, 0], "size": [0.14, 0.12, 1.3], "color": "timber"}, {"type": "box", "pos": [0, 0, 0], "size": [0.14, 0.12, 1.3], "color": "timber"}, {"type": "box", "pos": [2.2, 0, 0], "size": [0.14, 0.12, 1.3], "color": "timber"}, {"type": "box", "pos": [0, 0.135, 0], "size": [5.86, 0.52, 1.14], "color": "rust", "invisible": true, "stopsShots": true}, {"type": "box", "pos": [0.0, 0.12, -0.38], "size": [5.8, 0.17, 0.3], "color": "rust-dark", "collide": false}, {"type": "box", "pos": [0.05, 0.3, -0.38], "size": [5.8, 0.17, 0.3], "color": "rust", "collide": false}, {"type": "box", "pos": [0, 0.47, -0.38], "size": [5.4, 0.17, 0.26], "color": "rust", "collide": false}, {"type": "box", "pos": [0.05, 0.12, 0], "size": [5.8, 0.17, 0.3], "color": "rust", "collide": false}, {"type": "box", "pos": [0.0, 0.3, 0], "size": [5.8, 0.17, 0.3], "color": "rust-dark", "collide": false}, {"type": "box", "pos": [0, 0.47, 0], "size": [5.4, 0.17, 0.26], "color": "rust-dark", "collide": false}, {"type": "box", "pos": [0.0, 0.12, 0.38], "size": [5.8, 0.17, 0.3], "color": "rust-dark", "collide": false}, {"type": "box", "pos": [0.05, 0.3, 0.38], "size": [5.8, 0.17, 0.3], "color": "rust", "collide": false}, {"type": "box", "pos": [0, 0.47, 0.38], "size": [5.4, 0.17, 0.26], "color": "rust", "collide": false}, {"type": "box", "pos": [-1.5, 0.105, 0], "size": [0.04, 0.56, 1.16], "color": "wire", "collide": false}, {"type": "box", "pos": [1.5, 0.105, 0], "size": [0.04, 0.56, 1.16], "color": "wire", "collide": false}]}
+{
+  "formatVersion": 3,
+  "id": "rebar-stack",
+  "name": "Rebar stack",
+  "tags": ["construction"],
+  "colors": { "timber": "#8a6a44", "rust": "#8a4b32", "rust-dark": "#6e3a26", "wire": "#4a4f53" },
+  "nodes": [
+    { "type": "box", "pos": [-2.2, 0, 0], "size": [0.14, 0.12, 1.3], "color": "timber" },
+    { "type": "box", "pos": [0, 0, 0], "size": [0.14, 0.12, 1.3], "color": "timber" },
+    { "type": "box", "pos": [2.2, 0, 0], "size": [0.14, 0.12, 1.3], "color": "timber" },
+    {
+      "type": "box",
+      "pos": [0, 0.135, 0],
+      "size": [5.86, 0.52, 1.14],
+      "color": "rust",
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 0.12, -0.38],
+      "size": [5.8, 0.17, 0.3],
+      "color": "rust-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0.3, -0.38],
+      "size": [5.8, 0.17, 0.3],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.47, -0.38],
+      "size": [5.4, 0.17, 0.26],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0.12, 0],
+      "size": [5.8, 0.17, 0.3],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 0.3, 0],
+      "size": [5.8, 0.17, 0.3],
+      "color": "rust-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.47, 0],
+      "size": [5.4, 0.17, 0.26],
+      "color": "rust-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 0.12, 0.38],
+      "size": [5.8, 0.17, 0.3],
+      "color": "rust-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0.3, 0.38],
+      "size": [5.8, 0.17, 0.3],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.47, 0.38],
+      "size": [5.4, 0.17, 0.26],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.5, 0.105, 0],
+      "size": [0.04, 0.56, 1.16],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.5, 0.105, 0],
+      "size": [0.04, 0.56, 1.16],
+      "color": "wire",
+      "collide": false
+    }
+  ]
+}

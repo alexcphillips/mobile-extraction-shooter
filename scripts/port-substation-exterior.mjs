@@ -64,20 +64,36 @@ function less([a, b], spans, min = 0.05) {
 function houseLines(house) {
   const all = house.nodes.flatMap((g) => g.nodes ?? []);
   // a yaw −90 wall is a yaw 90 one for its line (the kit reads only 90 as along z)
-  const walls = all.filter((n) => n.type === 'wall' && n.color === L.wall).map((w) => (w.yaw === -90 ? { ...w, yaw: 90 } : w));
+  const walls = all
+    .filter((n) => n.type === 'wall' && n.color === L.wall)
+    .map((w) => (w.yaw === -90 ? { ...w, yaw: 90 } : w));
   const inAnnex = (w) => w.pos[0] > -28.3;
-  const annexZ0 = Math.min(...walls.filter(inAnnex).filter((w) => w.yaw !== 90).map((w) => w.pos[2])) - 0.1;
-  const main = walls.filter((w) => !inAnnex(w)).map((w) => {
-    if (w.yaw !== 90 || w.pos[0] < -28.4 || w.pos[1] > 1) return w;
-    // the block's south wall at ground: only up to the switch room's face is outside
-    const [mid, len] = [w.pos[2], w.size[0]];
-    const [a, b] = [mid - len / 2, Math.min(mid + len / 2, annexZ0)];
-    const m = (a + b) / 2;
-    const openings = (w.openings ?? []).filter((o) => mid - o.along + o.width / 2 <= b).map((o) => ({ ...o, along: r2(m - (mid - o.along)) }));
-    return { ...w, pos: [w.pos[0], w.pos[1], m], size: [b - a, w.size[1], w.size[2]], openings };
-  });
-  const side = (lines, [mx, mz]) => lines.map((l) => ({ ...l, s: Math.sign(l.alongZ ? l.c - mx : l.c - mz) || 1 }));
-  return [...side(outerWalls(main, L.wall), [-36, -5]), ...side(outerWalls(walls.filter(inAnnex), L.wall), [-24.4, 8.4])];
+  const annexZ0 =
+    Math.min(
+      ...walls
+        .filter(inAnnex)
+        .filter((w) => w.yaw !== 90)
+        .map((w) => w.pos[2]),
+    ) - 0.1;
+  const main = walls
+    .filter((w) => !inAnnex(w))
+    .map((w) => {
+      if (w.yaw !== 90 || w.pos[0] < -28.4 || w.pos[1] > 1) return w;
+      // the block's south wall at ground: only up to the switch room's face is outside
+      const [mid, len] = [w.pos[2], w.size[0]];
+      const [a, b] = [mid - len / 2, Math.min(mid + len / 2, annexZ0)];
+      const m = (a + b) / 2;
+      const openings = (w.openings ?? [])
+        .filter((o) => mid - o.along + o.width / 2 <= b)
+        .map((o) => ({ ...o, along: r2(m - (mid - o.along)) }));
+      return { ...w, pos: [w.pos[0], w.pos[1], m], size: [b - a, w.size[1], w.size[2]], openings };
+    });
+  const side = (lines, [mx, mz]) =>
+    lines.map((l) => ({ ...l, s: Math.sign(l.alongZ ? l.c - mx : l.c - mz) || 1 }));
+  return [
+    ...side(outerWalls(main, L.wall), [-36, -5]),
+    ...side(outerWalls(walls.filter(inAnnex), L.wall), [-24.4, 8.4]),
+  ];
 }
 
 /** The outer face of a line. */
@@ -91,7 +107,13 @@ const face = (l) => l.c + l.s * (l.t / 2);
 function cornered(l, lines, [a, b], y0, y1, d, [f0, f1] = [y0, y1]) {
   const at = (e, dir) => {
     const across = lines.find(
-      (o) => o.alongZ !== l.alongZ && Math.abs(o.c - e) < 0.15 && l.c > o.a - 0.15 && l.c < o.b + 0.15 && o.yb < f1 && o.yt > f0,
+      (o) =>
+        o.alongZ !== l.alongZ &&
+        Math.abs(o.c - e) < 0.15 &&
+        l.c > o.a - 0.15 &&
+        l.c < o.b + 0.15 &&
+        o.yb < f1 &&
+        o.yt > f0,
     );
     if (!across) return e;
     const f = face(across);
@@ -117,8 +139,19 @@ function dress(house) {
   const done = [];
   const layer = (l, y0, y1, d, color, find) => {
     const cuts = l.ops.filter((o) => o.bottom < y1 && o.top > y0);
-    const edges = [...new Set([l.a, l.b, ...cuts.flatMap((o) => [o.a, o.b])])].filter((e) => e >= l.a && e <= l.b).sort((p, q) => p - q);
-    const taken = done.filter((o) => o.alongZ === l.alongZ && Math.abs(o.c - l.c) < 0.01 && o.s === l.s && o.yb < y1 && o.yt > y0).map((o) => [o.a, o.b]);
+    const edges = [...new Set([l.a, l.b, ...cuts.flatMap((o) => [o.a, o.b])])]
+      .filter((e) => e >= l.a && e <= l.b)
+      .sort((p, q) => p - q);
+    const taken = done
+      .filter(
+        (o) =>
+          o.alongZ === l.alongZ &&
+          Math.abs(o.c - l.c) < 0.01 &&
+          o.s === l.s &&
+          o.yb < y1 &&
+          o.yt > y0,
+      )
+      .map((o) => [o.a, o.b]);
     for (let j = 0; j < edges.length - 1; j++) {
       const span = [edges[j], edges[j + 1]];
       const mid = (span[0] + span[1]) / 2;
@@ -140,13 +173,17 @@ function dress(house) {
       layer(l, l.yb, l.yt - BAND, D.brick, L.brick);
       layer(l, l.yt - BAND, l.yt, D.band, L.band);
       // the parapet: brick to the coping
-      layer({ ...l, ops: [], yb: l.yt, yt: ROOF + 0.6 }, l.yt, ROOF + 0.6, D.brick, L.brick, [l.yb, l.yt]);
+      layer({ ...l, ops: [], yb: l.yt, yt: ROOF + 0.6 }, l.yt, ROOF + 0.6, D.brick, L.brick, [
+        l.yb,
+        l.yt,
+      ]);
     }
     done.push(l);
     // sills and heads on the windows
     for (const o of l.ops.filter((o) => o.glass)) {
       skin(l, o.a - 0.1, o.b + 0.1, o.bottom - 0.08, o.bottom, 0.1, L.band);
-      if (o.top + 0.12 < l.yt - BAND) skin(l, o.a - 0.05, o.b + 0.05, o.top, o.top + 0.12, 0.05, L.band);
+      if (o.top + 0.12 < l.yt - BAND)
+        skin(l, o.a - 0.05, o.b + 0.05, o.top, o.top + 0.12, 0.05, L.band);
     }
   }
   // the coping on the high roof's parapet (its boxes in the house's shell)
@@ -156,7 +193,17 @@ function dress(house) {
     const [w, , dz] = p.size;
     const alongX = w > dz;
     const [ex, ez] = alongX ? [0.05, 0.05] : [0.05, 0];
-    put(drawn(x - w / 2 - ex, z - dz / 2 - ez, x + w / 2 + ex, z + dz / 2 + ez, ROOF + 0.6, ROOF + 0.68, L.band));
+    put(
+      drawn(
+        x - w / 2 - ex,
+        z - dz / 2 - ez,
+        x + w / 2 + ex,
+        z + dz / 2 + ez,
+        ROOF + 0.6,
+        ROOF + 0.68,
+        L.band,
+      ),
+    );
   }
   out.push(...gables());
   out.push(...mast(-31.4, -0.7));
@@ -172,7 +219,13 @@ function dress(house) {
   put(drawn(xm - bw / 2, fz - 0.06, xm + bw / 2, fz, 4.75, 5.75, L.accent));
   put(drawn(xm - bw / 2 + 0.2, fz - 0.08, xm - bw / 2 + 0.75, fz - 0.06, 4.95, 5.55, '#e0b23a'));
   out.push(
-    ...paint(name, { at: [xm + 0.35, 4.88, fz - 0.06], out: [0, -1], cell, color: L.letters, off: 0.02 }).map((n) => ({ ...n, id: `sh-ext-${++k}` })),
+    ...paint(name, {
+      at: [xm + 0.35, 4.88, fz - 0.06],
+      out: [0, -1],
+      cell,
+      color: L.letters,
+      off: 0.02,
+    }).map((n) => ({ ...n, id: `sh-ext-${++k}` })),
   );
   // louvres high on the switch room: its south and west faces (the battery racks behind them)
   const annexS = lines.find((l) => l.alongZ && l.c > -21);
@@ -226,12 +279,31 @@ function gables() {
     const nodes = r.nodes.map((n) => {
       if (!n.id.endsWith('-gable-1')) return n;
       const [x0, x1] = [-z1, -back];
-      return { ...n, pos: [r2((x0 + x1) / 2), n.pos[1], n.pos[2]], size: [r2(x1 - x0), n.size[1], n.size[2]], top: [r2(x1 - x0), 0] };
+      return {
+        ...n,
+        pos: [r2((x0 + x1) / 2), n.pos[1], n.pos[2]],
+        size: [r2(x1 - x0), n.size[1], n.size[2]],
+        top: [r2(x1 - x0), 0],
+      };
     });
     out.push({ type: 'group', pos: [0, 0, 0], yaw: 90, nodes });
-    out.push({ id: `${id}-fill`, ...drawn(a + 0.01, back, b - 0.01, z1, LOW, LOW + LIFT - 0.08, L.brick) });
+    out.push({
+      id: `${id}-fill`,
+      ...drawn(a + 0.01, back, b - 0.01, z1, LOW, LOW + LIFT - 0.08, L.brick),
+    });
     // a ridge cap
-    out.push({ id: `${id}-cap`, ...drawn((a + b) / 2 - 0.12, z0 - 0.3, (a + b) / 2 + 0.12, z1 + 0.3, r.ridge + 0.04, r.ridge + 0.12, L.trim) });
+    out.push({
+      id: `${id}-cap`,
+      ...drawn(
+        (a + b) / 2 - 0.12,
+        z0 - 0.3,
+        (a + b) / 2 + 0.12,
+        z1 + 0.3,
+        r.ridge + 0.04,
+        r.ridge + 0.12,
+        L.trim,
+      ),
+    });
   }
   return out;
 }
@@ -243,18 +315,40 @@ function gables() {
 function mast(mx, mz) {
   const H = 12;
   const R = 0.7;
-  const legs = [90, 210, 330].map((deg) => [mx + R * Math.cos((deg * Math.PI) / 180), mz + R * Math.sin((deg * Math.PI) / 180)]);
+  const legs = [90, 210, 330].map((deg) => [
+    mx + R * Math.cos((deg * Math.PI) / 180),
+    mz + R * Math.sin((deg * Math.PI) / 180),
+  ]);
   const out = [];
   legs.forEach(([x, z], j) => {
-    out.push({ type: 'cylinder', id: `sh-ext-mast-leg-${j + 1}`, pos: [x, ROOF, z], radius: 0.06, height: H, color: L.trim, sides: 6 });
-    out.push({ id: `sh-ext-mast-foot-${j + 1}`, ...drawn(x - 0.2, z - 0.2, x + 0.2, z + 0.2, ROOF, ROOF + 0.15, L.band) });
+    out.push({
+      type: 'cylinder',
+      id: `sh-ext-mast-leg-${j + 1}`,
+      pos: [x, ROOF, z],
+      radius: 0.06,
+      height: H,
+      color: L.trim,
+      sides: 6,
+    });
+    out.push({
+      id: `sh-ext-mast-foot-${j + 1}`,
+      ...drawn(x - 0.2, z - 0.2, x + 0.2, z + 0.2, ROOF, ROOF + 0.15, L.band),
+    });
   });
   for (let s = 0; s <= H / 2; s++) {
     const y = ROOF + s * 2;
     for (let j = 0; j < 3; j++) {
       const [p, q] = [legs[j], legs[(j + 1) % 3]];
-      if (s > 0) out.push({ id: `sh-ext-mast-ring-${s}-${j + 1}`, ...along([p[0], y, p[1]], [q[0], y, q[1]], 0.05, 0.05, L.trim) });
-      if (s < H / 2) out.push({ id: `sh-ext-mast-brace-${s + 1}-${j + 1}`, ...along([p[0], y, p[1]], [q[0], y + 2, q[1]], 0.04, 0.04, L.trim) });
+      if (s > 0)
+        out.push({
+          id: `sh-ext-mast-ring-${s}-${j + 1}`,
+          ...along([p[0], y, p[1]], [q[0], y, q[1]], 0.05, 0.05, L.trim),
+        });
+      if (s < H / 2)
+        out.push({
+          id: `sh-ext-mast-brace-${s + 1}-${j + 1}`,
+          ...along([p[0], y, p[1]], [q[0], y + 2, q[1]], 0.04, 0.04, L.trim),
+        });
     }
   }
   // the dishes: one east to the port (−z in this frame), one south (+x)
@@ -265,14 +359,50 @@ function mast(mx, mz) {
     const [x, z] = legs[leg];
     const rad = (yaw * Math.PI) / 180;
     const [ox, oz] = [Math.sin(rad), Math.cos(rad)];
-    out.push({ type: 'cylinder', id: `sh-ext-mast-dish-${j + 1}`, pos: [x + ox * 0.45, y, z + oz * 0.45], radius: 0.6, radiusTop: 0.45, height: 0.3, yaw, pitch: 90, color: L.dish, sides: 12, collide: false });
-    out.push({ id: `sh-ext-mast-arm-${j + 1}`, ...along([x, y + 0.6, z], [x + ox * 0.3, y + 0.6, z + oz * 0.3], 0.08, 0.08, L.trim) });
+    out.push({
+      type: 'cylinder',
+      id: `sh-ext-mast-dish-${j + 1}`,
+      pos: [x + ox * 0.45, y, z + oz * 0.45],
+      radius: 0.6,
+      radiusTop: 0.45,
+      height: 0.3,
+      yaw,
+      pitch: 90,
+      color: L.dish,
+      sides: 12,
+      collide: false,
+    });
+    out.push({
+      id: `sh-ext-mast-arm-${j + 1}`,
+      ...along([x, y + 0.6, z], [x + ox * 0.3, y + 0.6, z + oz * 0.3], 0.08, 0.08, L.trim),
+    });
   }
   // the whips and the light
   for (const [j, [x, z]] of legs.entries())
-    out.push({ type: 'cylinder', id: `sh-ext-mast-whip-${j + 1}`, pos: [x, ROOF + H, z], radius: 0.025, height: 2.2 - j * 0.5, color: L.trim, sides: 4, collide: false });
-  out.push({ id: `sh-ext-mast-head`, ...drawn(mx - 0.45, mz - 0.45, mx + 0.45, mz + 0.45, ROOF + H - 0.05, ROOF + H + 0.05, L.trim) });
-  out.push({ type: 'cylinder', id: 'sh-ext-mast-light', pos: [mx, ROOF + H + 0.05, mz], radius: 0.12, height: 0.25, color: L.light, sides: 8, collide: false });
+    out.push({
+      type: 'cylinder',
+      id: `sh-ext-mast-whip-${j + 1}`,
+      pos: [x, ROOF + H, z],
+      radius: 0.025,
+      height: 2.2 - j * 0.5,
+      color: L.trim,
+      sides: 4,
+      collide: false,
+    });
+  out.push({
+    id: `sh-ext-mast-head`,
+    ...drawn(mx - 0.45, mz - 0.45, mx + 0.45, mz + 0.45, ROOF + H - 0.05, ROOF + H + 0.05, L.trim),
+  });
+  out.push({
+    type: 'cylinder',
+    id: 'sh-ext-mast-light',
+    pos: [mx, ROOF + H + 0.05, mz],
+    radius: 0.12,
+    height: 0.25,
+    color: L.light,
+    sides: 8,
+    collide: false,
+  });
   return out;
 }
 

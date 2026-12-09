@@ -1,4 +1,11 @@
-import { itemDef, modelShapes, type GroundItem, type Item, type ItemDb } from '@mes/shared';
+import {
+  itemDef,
+  layDown,
+  modelShapes,
+  type GroundItem,
+  type Item,
+  type ItemDb,
+} from '@mes/shared';
 import * as THREE from 'three';
 import { TriangleBuilder } from './geometry';
 import { itemMaterial } from './material';
@@ -69,7 +76,6 @@ export class GroundItems {
     const b = new TriangleBuilder(false);
     for (const s of modelShapes(def.model)) b.shape(s);
     g = b.build();
-    const long = def.type === 'attachment' && def.slot === 'magazine';
     if (lean !== undefined) {
       // Face up and top at -z, turned upright facing +z, then tipped back by the lean.
       g.rotateX(((90 - lean) * Math.PI) / 180);
@@ -79,9 +85,10 @@ export class GroundItems {
       this.laid.set(key, g);
       return g;
     }
-    if (def.type === 'weapon' || def.type === 'melee' || long) g.rotateZ(Math.PI / 2);
-    else if ((def.type === 'armor' && def.slot === 'body') || def.type === 'container')
-      g.rotateX(Math.PI / 2);
+    // As the sim sizes it for a drop (layDown).
+    const lay = layDown(def);
+    if (lay === 'side') g.rotateZ(Math.PI / 2);
+    else if (lay === 'back') g.rotateX(Math.PI / 2);
     g.computeBoundingBox();
     const box = g.boundingBox!;
     g.translate(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);

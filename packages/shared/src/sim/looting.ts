@@ -1,3 +1,4 @@
+import { isQuestItem, pouchAdd } from './quest-pouch';
 import type { CompiledMap } from '../content/compile';
 import type { LootContainerDef } from '../content/loot-containers';
 import {
@@ -54,7 +55,7 @@ import {
 import type { CollisionWorld } from '../world/collision-world';
 import { isRevealed, revealed } from './search';
 import { createItem } from './create-item';
-import { dropItem, type GroundItem } from './ground';
+import { dropItem, groundById, type GroundItem } from './ground';
 import {
   holdsMagazine,
   packAll,
@@ -118,12 +119,17 @@ export interface SearchEvent {
   container: string;
 }
 
-/** Whose items: your own, a dead body's, a loot container's, or the ground's. */
+/**
+ * Whose items: your own, a dead body's, a loot container's, the ground's, or a rig or
+ * backpack's lying on the ground (by its GroundItem.id), whose one grid is 'loot' and which
+ * anyone in reach can open where it lies, with nothing to search.
+ */
 export type Owner =
   | { kind: 'self' }
   | { kind: 'body'; id: EntityId }
   | { kind: 'container'; id: string }
-  | { kind: 'ground' };
+  | { kind: 'ground' }
+  | { kind: 'groundBag'; id: number };
 
 export const GROUND_OWNER: Owner = { kind: 'ground' };
 
@@ -166,7 +172,10 @@ export interface InSlot {
   item: string;
 }
 
-/** An item on the ground, by its index in state.ground. Each must be within reach. */
+/**
+ * An item on the ground, by its id (GroundItem.id), so a ref holds while the list changes
+ * round it. Each must be within reach.
+ */
 export interface OnGround {
   owner: { kind: 'ground' };
   ground: number;
@@ -345,9 +354,16 @@ export function ownerCharacter(state: SimState, c: Character, owner: Owner): Cha
  */
 export function canReach(state: SimState, c: Character, owner: Owner): boolean {
   if (owner.kind === 'ground') return true;
+  if (owner.kind === 'groundBag') return !!groundBagOf(state, c, owner.id);
   if (owner.kind !== 'container') return !!ownerCharacter(state, c, owner);
   const l = lootContainerById(state, owner.id);
   return !!l && containerInReach(c, l);
+}
+
+/** A rig or backpack lying on the ground that c can reach, by its id, or null. */
+export function groundBagOf(state: SimState, c: Character, id: number): GroundItem | null {
+  const g = groundById(state, id);
+  return g?.item.grid && groundInReach(c, g) ? g : null;
 }
 
 /** Whether c's feet are within LOOT_REACH of a container: its footprint, or its point. */
@@ -395,6 +411,8 @@ export function gridOf(state: SimState, c: Character, ref: GridRef): Grid | null
     if (ref.grid === 'loot' && canReach(state, c, ref.owner)) {
       grid = lootContainerById(state, ref.owner.id)?.grid ?? null;
     }
+  } else if (ref.owner.kind === 'groundBag') {
+    if (ref.grid === 'loot') grid = groundBagOf(state, c, ref.owner.id)?.item.grid ?? null;
   } else {
     const ch = ownerCharacter(state, c, ref.owner);
     grid = ch ? gearGrid(ch.gear, ref.grid) : null;
@@ -463,9 +481,10 @@ type Found =
 
 function find(state: SimState, c: Character, ref: ItemRef): Found | null {
   if ('ground' in ref) {
-    const g = state.ground[ref.ground];
+    const index = state.ground.findIndex((g) => g.id === ref.ground);
+    const g = state.ground[index];
     return g?.item.item === ref.item && groundInReach(c, g)
-      ? { at: 'ground', list: state.ground, index: ref.ground, g, item: g.item }
+      ? { at: 'ground', list: state.ground, index, g, item: g.item }
       : null;
   }
   if ('slot' in ref) {
@@ -479,6 +498,17 @@ function find(state: SimState, c: Character, ref: ItemRef): Found | null {
   // Not yet searched out (search.ts): as good as not there. A bag's inside shows with it.
   if (!ref.inside && !isRevealed(state, c, ref.owner, g.item)) return null;
   return { at: 'grid', grid, index: ref.index, g, item: g.item };
+}
+
+/**
+ * A quest item picked up goes into the quest pouch whatever it was dropped on, and only
+ * a player has one. A quest item anywhere else (an old save's grid) can only go there too.
+ */
+function pouchFromGround(c: Character, f: Found): boolean {
+  if (!c.gear.vault) return false;
+  takeOut(f);
+  pouchAdd(c.gear, f.item.item, f.item.count);
+  return true;
 }
 
 /** Takes a found item out of where it is. */
@@ -512,10 +542,12 @@ export function applyInventory(
     }
     case 'move': {
       const from = find(state, c, action.from);
+      if (from && isQuestItem(items, from.item.item)) return pouchFromGround(c, from);
       return !!from && moveTo(ctx, from, action.to);
     }
     case 'quick': {
       const from = find(state, c, action.from);
+      if (from && isQuestItem(items, from.item.item)) return pouchFromGround(c, from);
       const count = action.count ?? from?.item.count ?? 0;
       const inside: GridRef | undefined = action.inside && {
         owner: action.to,
@@ -763,13 +795,13 @@ function hidesUnder(
 function toGround(ctx: Ctx, from: Found): boolean {
   if (from.at === 'ground') return false;
   takeOut(from);
-  dropItem(ctx.state, ctx.c, from.item, ctx.world);
+  dropItem(ctx.state, ctx.c, from.item, ctx.world, ctx.items);
   return true;
 }
 
 /** Puts an item in what c carries; what doesn't fit is dropped at its feet. */
 function stowOrDrop(ctx: Ctx, item: Item): void {
-  if (stow(ctx.c, ctx.items, item) > 0) dropItem(ctx.state, ctx.c, item, ctx.world);
+  if (stow(ctx.c, ctx.items, item) > 0) dropItem(ctx.state, ctx.c, item, ctx.world, ctx.items);
 }
 
 /**
@@ -808,7 +840,7 @@ function toSlot(ctx: Ctx, from: Found, ch: Character, slot: GearSlot): boolean {
   moveContents(items, oldBag, newBag);
   for (const g of oldBag.items.splice(0)) {
     if (ctx.stash) addToStash(ctx, g.item);
-    else dropItem(ctx.state, ctx.c, g.item, ctx.world);
+    else dropItem(ctx.state, ctx.c, g.item, ctx.world, ctx.items);
   }
   return true;
 }
@@ -962,13 +994,13 @@ function quickMove(
     if (whole) return toGround(ctx, from);
     if (from.at === 'ground') return false;
     from.item.count -= n;
-    dropItem(state, c, stackOf(from.item, n), ctx.world);
+    dropItem(state, c, stackOf(from.item, n), ctx.world, ctx.items);
     return true;
   }
   if (!canReach(state, c, to)) return false;
   // You or a body: an empty gear slot it fits first (a body's too, so a gun taken off a
   // scav goes back on it: the user's call, 2026-11-06), then the grids.
-  const ch = to.kind === 'container' ? null : ownerCharacter(state, c, to);
+  const ch = ownerCharacter(state, c, to);
   if (!inside && whole && ch && !(from.at === 'slot' && from.ch === ch)) {
     const def = itemDef(items, from.item.item);
     const slots =
@@ -1009,8 +1041,8 @@ function quickMove(
   };
   if (inside) {
     target(gridOf(state, c, inside));
-  } else if (to.kind === 'container') {
-    target(lootContainerById(state, to.id)?.grid ?? null);
+  } else if (to.kind === 'container' || to.kind === 'groundBag') {
+    target(gridOf(state, c, { owner: to, grid: 'loot' }));
   } else {
     for (let i = 0; ch && i < CARRIED_GRIDS; i++) target(carriedGrid(ch.gear, i));
     // Your vault last, once pockets, rig and backpack are full (the user's call, 2026-10-30).
@@ -1095,7 +1127,7 @@ function startPlate(ctx: Ctx, carrierRef: ItemRef, fromRef: ItemRef, want?: Plat
     insertPlate(state, c, items, carrier.item, side, from.grid, from.index, ctx.world);
     return true;
   }
-  // In a raid, from what you carry, and it takes time (cancelled like a med's).
+  // In a raid, from what you carry, and it takes time (canceled like a med's).
   for (let i = 0; i < CARRIED_GRIDS; i++) {
     if (carriedGrid(c.gear, i) !== from.grid) continue;
     const time = carrierOf(itemDef(items, carrier.item.item))?.swapTime ?? CARRIER.swapTime;
@@ -1132,7 +1164,7 @@ export function insertPlate(
   carrier.plates = { ...carrier.plates, [side]: g.item };
   if (!old) return;
   if (placeAt(items, grid, old, g.x, g.y, g.rotated) || addItem(items, grid, old) === 0) return;
-  if (stow(c, items, old) > 0) dropItem(state, c, old, world);
+  if (stow(c, items, old) > 0) dropItem(state, c, old, world, items);
 }
 
 /** Takes a plate out (see unplate in InventoryAction). */
@@ -1378,7 +1410,7 @@ function bagOrDrop(ctx: Ctx, item: Item): void {
   for (const grid of [ctx.c.gear.backpack?.grid, ctx.c.gear.rig?.grid]) {
     if (grid && left > 0) left = addItem(ctx.items, grid, item);
   }
-  if (left > 0) dropItem(ctx.state, ctx.c, item, ctx.world);
+  if (left > 0) dropItem(ctx.state, ctx.c, item, ctx.world, ctx.items);
 }
 
 /** Rounds a gun handed back, into what c carries or else at its feet. */

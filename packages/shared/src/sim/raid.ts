@@ -1,11 +1,15 @@
 import type { Search } from './search';
 import type { CompiledMap } from '../content/compile';
 import type { ItemDb } from '../content/items';
-import { removeAt, type Grid, type Item } from '../inventory/grid';
+import type { Item } from '../inventory/grid';
 import { createRng, nextFloat, nextInt } from '../rng';
 import { TICK_RATE, TICK_SECONDS } from '../tick';
 import { createItem } from './create-item';
 import { CARRIED_GRIDS, GEAR_SLOTS, carriedGrid, createGear, type Gear } from './gear';
+import type { QuestZoneRef, UseAction } from '../content/quests';
+import { bankedOnly } from './quest-pouch';
+import { zoneKey, type QuestRecord, type UseSetup, type WatchZone } from './quest-record';
+import { addGround } from './ground';
 import type { Character, EntityId, SimState } from './state';
 
 /*
@@ -43,6 +47,10 @@ export interface ExtractionPoint {
   rotating: boolean;
   x: number;
   z: number;
+  /** Money paid from the balance to leave by it (features/extraction.md). */
+  pay?: number;
+  /** Only without a backpack worn. */
+  noBackpack?: true;
 }
 
 /**
@@ -59,6 +67,15 @@ export interface InvestigateSpot {
   z: number;
   /** Investigated in this raid. It counts even if they die afterwards. */
   done: boolean;
+  /**
+   * A quest spot that's held rather than tapped (use objectives): seconds to hold, what
+   * it's for, the item it uses up from what they carry, and the last tick it's open.
+   */
+  seconds?: number;
+  action?: UseAction;
+  item?: string;
+  count?: number;
+  until?: number;
 }
 
 export interface RaidState {
@@ -80,6 +97,15 @@ export interface RaidState {
    * openExtractions). A player not here (a raid saved before) can use every one.
    */
   open?: Record<string, string[]>;
+  /** Each player's facts for their quests, by player id (quest-record.ts). */
+  records?: Record<string, QuestRecord>;
+  /** The zones each player's quests watch, by player id. */
+  watch?: Record<string, WatchZone[]>;
+  /**
+   * Each player's balance, by player id, for paid extractions (startQuests). A player not
+   * here has nothing to pay with.
+   */
+  wallet?: Record<string, number>;
 }
 
 /** What a player's active quests want in a raid on a map (quests.ts raidObjectives). */
@@ -88,6 +114,12 @@ export interface RaidObjectives {
   investigate: string[];
   /** Quest items to put on the ground, each at one of its questMarkers, picked at random. */
   extract: { item: string; spots: string[] }[];
+  /** Quest spots to hold the use button at (use objectives). */
+  use?: UseSetup[];
+  /** Zones to watch for going into (discover, and kills' zone conditions). */
+  zones?: QuestZoneRef[];
+  /** The player's balance as the raid starts, for paid extractions. */
+  balance?: number;
 }
 
 /** How a player left the raid alive: extracted, or still in it when time ran out. */
@@ -140,6 +172,8 @@ export function startRaid(state: SimState, map: CompiledMap, seconds: number): v
       rotating: !!zone.extraction.rotating,
       x: zone.points.reduce((s, p) => s + p[0], 0) / n,
       z: zone.points.reduce((s, p) => s + p[1], 0) / n,
+      ...(zone.extraction.pay ? { pay: zone.extraction.pay } : {}),
+      ...(zone.extraction.noBackpack ? { noBackpack: true as const } : {}),
     });
   }
   const anyRotating = extractions.some((p) => p.rotating);
@@ -253,6 +287,7 @@ export function startQuests(
 ): void {
   const raid = state.raid;
   if (!raid) return;
+  if (objectives.balance !== undefined) (raid.wallet ??= {})[holder] = objectives.balance;
   const at = (id: string): { x: number; y: number; z: number } => {
     const m = map.markers.find((x) => x.type === 'questMarker' && x.id === id);
     if (!m) throw new Error(`no quest marker "${id}" on ${map.id}`);
@@ -262,10 +297,41 @@ export function startQuests(
     const { x, y, z } = at(marker);
     raid.investigate.push({ holder, marker, x, y, z, done: false });
   }
+  for (const u of objectives.use ?? []) {
+    // One objective per marker for a player: two would share the spot.
+    if (raid.investigate.some((s) => s.holder === holder && s.marker === u.marker)) continue;
+    const { x, y, z } = at(u.marker);
+    raid.investigate.push({
+      holder,
+      marker: u.marker,
+      x,
+      y,
+      z,
+      done: false,
+      seconds: u.seconds,
+      action: u.action,
+      ...(u.item ? { item: u.item, count: u.count ?? 1 } : {}),
+      ...(u.within !== undefined ? { until: state.tick + Math.round(u.within * TICK_RATE) } : {}),
+    });
+  }
+  const watch: WatchZone[] = [];
+  for (const ref of objectives.zones ?? []) {
+    const zone = map.zones.find((z) => z.id === ref.zone);
+    if (!zone) throw new Error(`no zone "${ref.zone}" on ${map.id}`);
+    const key = zoneKey(ref);
+    if (watch.some((w) => w.key === key)) continue;
+    watch.push({
+      key,
+      points: zone.points.map(([x, z]) => [x, z] as [number, number]),
+      ...(ref.floor !== undefined ? { floor: ref.floor } : {}),
+      ...(ref.ceiling !== undefined ? { ceiling: ref.ceiling } : {}),
+    });
+  }
+  if (watch.length) (raid.watch ??= {})[holder] = watch;
   for (const { item, spots } of objectives.extract) {
     const { x, y, z } = at(spots[nextInt(state.rng, spots.length)]!);
     const yaw = nextFloat(state.rng) * Math.PI * 2;
-    state.ground.push({ item: createItem(items, item, 1), x, y, z, yaw });
+    addGround(state, { item: createItem(items, item, 1), x, y, z, yaw });
   }
 }
 
@@ -282,15 +348,6 @@ export function investigateInReach(state: SimState, c: Character): InvestigateSp
     }
   }
   return best;
-}
-
-/** Investigates the quest marker in reach, if there is one (the Investigate button). */
-export function investigate(state: SimState, c: Character): void {
-  if (c.health.dead) return;
-  const s = investigateInReach(state, c);
-  if (!s) return;
-  s.done = true;
-  state.events.push({ type: 'investigate', by: c.id, marker: s.marker });
 }
 
 /** The quest markers a player has investigated in this raid. */
@@ -317,6 +374,20 @@ export function extractionAt(state: SimState, c: Character): ExtractionPoint | n
     if (c.y < p.y - RAID.extractBelow || c.y > p.y + p.height) continue;
     if (insidePolygon(p.points, c.x, c.z)) return p;
   }
+  return null;
+}
+
+/**
+ * What stops a character leaving by an extraction point it stands in, or null: a backpack
+ * worn where none is allowed, or not enough balance to pay (paid as they leave).
+ */
+export function extractBlocked(
+  state: SimState,
+  c: Character,
+  p: ExtractionPoint,
+): 'backpack' | 'pay' | null {
+  if (p.noBackpack && c.gear.backpack) return 'backpack';
+  if (p.pay && (state.raid?.wallet?.[c.id] ?? 0) < p.pay) return 'pay';
   return null;
 }
 
@@ -348,9 +419,13 @@ export function updateRaid(state: SimState): void {
   for (const c of state.entities) {
     if (c.ai || c.health.dead) continue;
     const p = extractionAt(state, c);
-    c.extracting = p ? c.extracting + TICK_SECONDS : 0;
-    if (p && c.extracting >= RAID.extractTime - 1e-9) gone = leave(state, c, 'extracted', p.id);
-    else if (timeUp) gone = leave(state, c, 'mia', null);
+    // Standing in one whose needs aren't met doesn't count down (extractBlocked).
+    const counts = p && !extractBlocked(state, c, p);
+    c.extracting = counts ? c.extracting + TICK_SECONDS : 0;
+    if (counts && c.extracting >= RAID.extractTime - 1e-9) {
+      if (p.pay && raid.wallet) raid.wallet[c.id] = (raid.wallet[c.id] ?? 0) - p.pay;
+      gone = leave(state, c, 'extracted', p.id);
+    } else if (timeUp) gone = leave(state, c, 'mia', null);
   }
   if (gone) {
     for (let i = state.entities.length - 1; i >= 0; i--) {
@@ -407,15 +482,33 @@ export function cameOffGun(c: Character, item: Item): Item {
 
 /**
  * Turns a raid's marks into stored ones as the gear leaves it: see markBrought. After a
- * run-through (xp.ts, 2026-11-11) nothing new comes out found; what was found before and
- * taken back in still is.
+ * run-through (xp.ts) or a lost raid (killed or missing in action, `survived` false)
+ * nothing new comes out found, the vault included; what was found before and taken back
+ * in still is.
  */
-export function settleFound(gear: Gear, runThrough = false): void {
+export function settleFound(gear: Gear, runThrough = false, survived = true): void {
   for (const item of gearItems(gear)) {
     const refound = item.refound;
     delete item.refound;
     if (item.brought) delete item.brought;
-    else if (!runThrough || refound) item.found = true;
+    else if ((!runThrough && survived) || refound) item.found = true;
+  }
+}
+
+/**
+ * The server's side of a lost raid's rule (settleFound): only as many found items of each
+ * kind come out found as went in found, in `before` (the gear as it went in). The rest
+ * lose it, in place. Whatever the phone sends, a death brings nothing new out found.
+ */
+export function limitFoundTo(kept: Gear, before: Gear): void {
+  const budget = new Map<string, number>();
+  for (const item of gearItems(before))
+    if (item.found) budget.set(item.item, (budget.get(item.item) ?? 0) + item.count);
+  for (const item of gearItems(kept)) {
+    if (!item.found) continue;
+    const left = budget.get(item.item) ?? 0;
+    if (left >= item.count) budget.set(item.item, left - item.count);
+    else delete item.found;
   }
 }
 
@@ -432,29 +525,6 @@ export function keptItems(gear: Gear, survived: boolean): Item[] {
 }
 
 /**
- * Takes every quest item out of a player's gear, wherever it is, and returns their ids
- * (one per item). They never reach the stash: the server takes them when the raid ends,
- * and counts the ones its quests wanted (session 14b).
- */
-export function takeQuestItems(items: ItemDb, gear: Gear): string[] {
-  const out: string[] = [];
-  const fromGrid = (grid: Grid | null | undefined): void => {
-    if (!grid) return;
-    for (let i = grid.items.length - 1; i >= 0; i--) {
-      const item = grid.items[i]!.item;
-      if (items.get(item.item)?.type === 'quest') {
-        out.push(item.item);
-        removeAt(grid, i);
-      } else fromGrid(item.grid);
-    }
-  };
-  for (const slot of GEAR_SLOTS) fromGrid(gear[slot]?.grid);
-  fromGrid(gear.pockets);
-  fromGrid(gear.vault);
-  return out;
-}
-
-/**
  * The gear a player comes out of the raid with: all of it if they extracted; if they
  * died or went missing, a fresh set with only the knife and the vault. As keptItems, but
  * keeping where things are. knife stands in if the gear has none.
@@ -464,6 +534,9 @@ export function keptGear(gear: Gear, survived: boolean, knife: Item | null = nul
   const out = createGear(true);
   out.knife = gear.knife ?? knife;
   out.vault = gear.vault ?? out.vault;
+  // Banked quest items survive a death; new ones are lost (quest-pouch.ts).
+  const banked = bankedOnly(gear);
+  if (banked.length) out.quest = banked;
   out.hand = 'knife';
   return out;
 }

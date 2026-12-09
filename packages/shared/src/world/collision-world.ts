@@ -471,17 +471,23 @@ export class CollisionWorld {
    * Height of the highest surface under a standing circle whose top is at most maxTop:
    * the terrain under its center, or any solid it overlaps. Writes what was found to out.
    * Over a hole with nothing in it, that's a floor PIT_DEPTH under the lowest terrain.
+   * A radius of 0 (or under SOLID_CONTACT) is a point: the solids it's over, edges included.
    */
   groundAt(x: number, z: number, radius: number, maxTop: number, out?: GroundHit): number {
     // Touching isn't standing on: a floor flush with the wall you're against isn't underfoot.
     radius = Math.max(radius - SOLID_CONTACT, 0);
+    const point = radius === 0;
     const t = this.terrain;
     let best = t.holeAt(x, z) ? t.minHeight - PIT_DEPTH : t.heightAt(x, z);
     let solid = -1;
     const n = this.grid.query(x - radius, z - radius, x + radius, z + radius, this.found);
     for (let k = 0; k < n; k++) {
       const i = this.found[k]!;
-      if (!this.circleOverlaps(i, x, z, radius)) continue;
+      // A point: over it when it's inside (distance 0), which a strict circle test never is.
+      if (point) {
+        distanceTo(this.s, i * STRIDE, x, z);
+        if (closestDist > 0) continue;
+      } else if (!this.circleOverlaps(i, x, z, radius)) continue;
       const top = this.topAtClosest(i);
       if (top <= maxTop && top > best) {
         best = top;

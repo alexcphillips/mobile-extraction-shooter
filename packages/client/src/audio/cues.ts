@@ -134,7 +134,7 @@ export class SoundCues {
               ? def.sounds.suppressed
               : def.sounds.shot;
           if (own) this.sound.play(id);
-          else this.at(id, e.fromX, e.fromY, e.fromZ, e.loudness);
+          else this.at(id, e.fromX, e.fromY, e.fromZ, e.loudness, undefined, true);
         }
         if (!own && e.target !== player.id && e.pellet === 0)
           this.whizz(e.fromX, e.fromY, e.fromZ, e.toX, e.toY, e.toZ);
@@ -368,11 +368,23 @@ export class SoundCues {
   }
 
   /** Plays at a place, muffled if the map is between it and the player. */
-  private at(id: string, x: number, y: number, z: number, range?: number, gain?: number): void {
+  private at(
+    id: string,
+    x: number,
+    y: number,
+    z: number,
+    range?: number,
+    gain?: number,
+    carry = false,
+  ): void {
     const o = this.options;
     o.range = range;
     o.gain = gain;
-    o.occluded = this.occluded(x, y, z);
+    o.carry = carry || undefined;
+    // A shot out past its range is heard over the roofs: no long ray for it.
+    const l = this.sound.listener;
+    const far = carry && range !== undefined && Math.hypot(x - l.x, y - l.y, z - l.z) >= range;
+    o.occluded = !far && this.occluded(x, y, z);
     this.sound.playAt(id, x, y, z, o);
   }
 

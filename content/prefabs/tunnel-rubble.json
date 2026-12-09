@@ -1,0 +1,124 @@
+{
+  "formatVersion": 3,
+  "id": "tunnel-rubble",
+  "name": "Tunnel collapse",
+  "tags": ["debris"],
+  "colors": {
+    "slab": "#8c8a84",
+    "rubble": "#76746d",
+    "dark": "#5f5d58",
+    "rebar": "#5a4a3a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0.12, 0, 0.54],
+      "size": [0.24, 1.8, 1.48],
+      "color": "rubble"
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.5, 0.05],
+      "size": [0.3, 1.3, 0.5],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.53, 0, 0.8],
+      "size": [0.58, 1.8, 0.96],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 1.8, 0.56],
+      "size": [0.4, 1.4, 1.44],
+      "color": "rubble"
+    },
+    {
+      "type": "box",
+      "pos": [0.15, 3.2, 0.52],
+      "size": [0.3, 1.4, 1.52],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 4.6, 0.6],
+      "size": [0.24, 1.55, 1.36],
+      "color": "rubble"
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 1.7, -0.72],
+      "size": [0.5, 0.4, 1.12],
+      "color": "slab"
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 2.1, -0.74],
+      "size": [0.36, 1.4, 1.08],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.15, 3.5, -0.765],
+      "size": [0.3, 1.4, 1.03],
+      "color": "rubble"
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 4.9, -0.74],
+      "size": [0.24, 1.25, 1.08],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 0, 0.78],
+      "size": [0.5, 1, 0.9],
+      "color": "rubble"
+    },
+    {
+      "type": "box",
+      "pos": [1, 1, 0.85],
+      "size": [0.4, 0.4, 0.6],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [1.45, 0, 0.6],
+      "size": [0.3, 0.25, 0.35],
+      "color": "slab",
+      "yaw": 25
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.25, 0.14],
+      "size": [0.6, 0.3, 0.28],
+      "color": "rubble"
+    },
+    {
+      "type": "box",
+      "pos": [1.5, 0, 1.05],
+      "size": [0.22, 0.16, 0.2],
+      "color": "rubble",
+      "collide": false,
+      "yaw": -30
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 1.95, -0.5],
+      "size": [0.6, 0.03, 0.03],
+      "color": "rebar",
+      "collide": false,
+      "yaw": 20
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 3, 0.3],
+      "size": [0.5, 0.03, 0.03],
+      "color": "rebar",
+      "collide": false,
+      "yaw": -30,
+      "roll": 15
+    }
+  ]
+}

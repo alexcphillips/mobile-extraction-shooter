@@ -104,8 +104,8 @@ export function scanMap(raw, id, keep = keptFor(id)) {
       if (n.type !== 'box' && n.type !== 'cylinder') continue;
       const tilted = Boolean(n.pitch || n.roll);
       let kind = null;
-      let mid = 0;
-      let size = '';
+      let mid;
+      let size;
       if (n.type === 'box' && tilted) {
         const [w, h, l] = n.size;
         mid = y + h / 2;

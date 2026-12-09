@@ -53,7 +53,9 @@ function guardRail(id, a, b, c, alongX, y, color) {
   ].map(([y0, y1, t], k) =>
     ided(
       `${id}-${k + 1}`,
-      alongX ? box(a, c - t, b, c + t, y + y0, y + y1, color) : box(c - t, a, c + t, b, y + y0, y + y1, color),
+      alongX
+        ? box(a, c - t, b, c + t, y + y0, y + y1, color)
+        : box(c - t, a, c + t, b, y + y0, y + y1, color),
     ),
   );
 }
@@ -73,7 +75,11 @@ export const SLIP_DX = 22;
 export const slipFloor = (x) => -SLIP.fall * (x - SLIP.x0);
 /** The top of the floor's step under x: 1 m steps on land, 2 m under the sea, each at its lower end. */
 const stepTop = (x) =>
-  r2(slipFloor(x < SLIP.coast ? Math.floor(x) + 1 : SLIP.coast + 2 * Math.floor((x - SLIP.coast) / 2) + 2));
+  r2(
+    slipFloor(
+      x < SLIP.coast ? Math.floor(x) + 1 : SLIP.coast + 2 * Math.floor((x - SLIP.coast) / 2) + 2,
+    ),
+  );
 
 // The ship, in the map: bow (up the slip) at x BOW, stern at STERN, her sides at z S0 and S1.
 const BOW = 520;
@@ -109,7 +115,12 @@ export function slipway({ C }) {
     const w = x < coast ? 1 : 2;
     // past the quay's edge, narrower: the quay's corner faces stand either side of its mouth
     const edge = x < coast ? 0.5 : 2;
-    n.push(ided(`sw-floor-${x}`, box(x, z0 + edge, x + w, z1 - edge, slipFloor(x1) - 1, r2(slipFloor(x + w)), C.concrete)));
+    n.push(
+      ided(
+        `sw-floor-${x}`,
+        box(x, z0 + edge, x + w, z1 - edge, slipFloor(x1) - 1, r2(slipFloor(x + w)), C.concrete),
+      ),
+    );
   }
   const len = Math.hypot(coast - x0, slipFloor(coast));
   n.push({
@@ -132,9 +143,19 @@ export function slipway({ C }) {
     const under = stepTop(x + 0.5);
     for (const [k, z] of [
       ['k', 214],
-      ...(x < 527 ? [] : [['p', 211], ['s', 217]]), // the bilge blocks where she's wide enough
+      ...(x < 527
+        ? []
+        : [
+            ['p', 211],
+            ['s', 217],
+          ]), // the bilge blocks where she's wide enough
     ])
-      n.push(ided(`sw-block-${k}-${x}`, box(x, z - 0.5, x + 1, z + 0.5, under, bottom, k === 'k' ? '#6b573f' : C.concrete)));
+      n.push(
+        ided(
+          `sw-block-${k}-${x}`,
+          box(x, z - 0.5, x + 1, z + 0.5, under, bottom, k === 'k' ? '#6b573f' : C.concrete),
+        ),
+      );
   }
 
   // ---- the bow: solid steps narrowing to the stem, the forefoot rising and the sheer lifting
@@ -159,19 +180,35 @@ export function slipway({ C }) {
       const [ax, az, bx, bz] = [b, 214 + s * half(b), a, 214 + s * half(a)];
       const L = Math.hypot(ax - bx, az - bz);
       const yaw = r2((Math.atan2(-(bz - az), bx - ax) * 180) / Math.PI);
-      n.push({ id: `sw-bow-plate-${side}-${k + 1}`, type: 'box', pos: [r2((ax + bx) / 2), y0, r2((az + bz) / 2)], size: [r2(L + 0.05), r2(y1 - y0), 0.08], yaw, color: paintHull, collide: false });
+      n.push({
+        id: `sw-bow-plate-${side}-${k + 1}`,
+        type: 'box',
+        pos: [r2((ax + bx) / 2), y0, r2((az + bz) / 2)],
+        size: [r2(L + 0.05), r2(y1 - y0), 0.08],
+        yaw,
+        color: paintHull,
+        collide: false,
+      });
     }
   });
   // the stem along her leading edge: a bar up the front face, then the forefoot faired across
   // the steps' undersides, from each step's front-bottom corner to the next, as plating as wide
   // as the bow there, a stem bar under its middle; red below the waterline, as the sides are
-  n.push(ided('sw-stem', drawn(BOW - 0.15, 213.85, BOW, 214.15, steps[0][2], steps[0][3] + 0.05, paintHull)));
+  n.push(
+    ided(
+      'sw-stem',
+      drawn(BOW - 0.15, 213.85, BOW, 214.15, steps[0][2], steps[0][3] + 0.05, paintHull),
+    ),
+  );
   const corners = steps.map(([a, , y0]) => [a, y0]).concat([[MID0, KEEL]]);
   let seg = 0;
   for (let k = 0; k + 1 < corners.length; k++) {
     const [[xa, ya], [xb, yb]] = [corners[k], corners[k + 1]];
     // split where it crosses the waterline, so the paint changes there
-    const cuts = ya > WATERLINE && yb < WATERLINE ? [[xa + ((ya - WATERLINE) / (ya - yb)) * (xb - xa), WATERLINE]] : [];
+    const cuts =
+      ya > WATERLINE && yb < WATERLINE
+        ? [[xa + ((ya - WATERLINE) / (ya - yb)) * (xb - xa), WATERLINE]]
+        : [];
     const pts = [[xa, ya], ...cuts, [xb, yb]];
     for (let j = 0; j + 1 < pts.length; j++) {
       const [[x0, y0], [x1, y1]] = [pts[j], pts[j + 1]];
@@ -180,13 +217,39 @@ export function slipway({ C }) {
       const color = (y0 + y1) / 2 < WATERLINE ? '#8a3329' : paintHull;
       const mid = [r2((x0 + x1) / 2), r2((y0 + y1) / 2)];
       seg++;
-      n.push({ id: `sw-forefoot-${seg}`, type: 'box', pos: [mid[0], r2(mid[1] - 0.06), 214], size: [L, 0.08, r2(2 * half(x0) - 0.12)], roll, color, collide: false });
-      n.push({ id: `sw-forefoot-bar-${seg}`, type: 'box', pos: [mid[0], r2(mid[1] - 0.2), 214], size: [L, 0.14, 0.3], roll, color, collide: false });
+      n.push({
+        id: `sw-forefoot-${seg}`,
+        type: 'box',
+        pos: [mid[0], r2(mid[1] - 0.06), 214],
+        size: [L, 0.08, r2(2 * half(x0) - 0.12)],
+        roll,
+        color,
+        collide: false,
+      });
+      n.push({
+        id: `sw-forefoot-bar-${seg}`,
+        type: 'box',
+        pos: [mid[0], r2(mid[1] - 0.2), 214],
+        size: [L, 0.14, 0.3],
+        roll,
+        color,
+        collide: false,
+      });
     }
   }
   n.push(ided('sw-foc-cap', drawn(BOW, 213.3, MID0 - 0.05, 214.7, 9.6, 9.65, '#e4e1d8')));
-  n.push(ided('sw-bow-closer-n', box(MID0 - 0.15, S0 + T, MID0, 214 - half(527) + 0.05, KEEL, FOC, paintHull)));
-  n.push(ided('sw-bow-closer-s', box(MID0 - 0.15, 214 + half(527) - 0.05, MID0, S1 - T, KEEL, FOC, paintHull)));
+  n.push(
+    ided(
+      'sw-bow-closer-n',
+      box(MID0 - 0.15, S0 + T, MID0, 214 - half(527) + 0.05, KEEL, FOC, paintHull),
+    ),
+  );
+  n.push(
+    ided(
+      'sw-bow-closer-s',
+      box(MID0 - 0.15, 214 + half(527) - 0.05, MID0, S1 - T, KEEL, FOC, paintHull),
+    ),
+  );
   // the bow's paint below her waterline: antifouling red under a white boot-top line, a drawn
   // skin a little thicker than the plating, so it shows outside it
   steps.forEach(([a, b, y0], k) => {
@@ -199,8 +262,24 @@ export function slipway({ C }) {
       const L = r2(Math.hypot(ax - bx, az - bz));
       const yaw = r2((Math.atan2(-(bz - az), bx - ax) * 180) / Math.PI);
       const pos = (y) => [r2((ax + bx) / 2), y, r2((az + bz) / 2)];
-      n.push({ id: `sw-bow-red-${side}-${k + 1}`, type: 'box', pos: pos(y0), size: [L, r2(WATERLINE - y0), 0.12], yaw, color: '#8a3329', collide: false });
-      n.push({ id: `sw-bow-boot-${side}-${k + 1}`, type: 'box', pos: pos(WATERLINE), size: [L, 0.16, 0.12], yaw, color: '#e4e1d8', collide: false });
+      n.push({
+        id: `sw-bow-red-${side}-${k + 1}`,
+        type: 'box',
+        pos: pos(y0),
+        size: [L, r2(WATERLINE - y0), 0.12],
+        yaw,
+        color: '#8a3329',
+        collide: false,
+      });
+      n.push({
+        id: `sw-bow-boot-${side}-${k + 1}`,
+        type: 'box',
+        pos: pos(WATERLINE),
+        size: [L, 0.16, 0.12],
+        yaw,
+        color: '#e4e1d8',
+        collide: false,
+      });
     }
   });
   // the bow's fittings, off her plating: x along the slip, s the side, out the distance off it
@@ -216,10 +295,34 @@ export function slipway({ C }) {
   ]) {
     // the hawse pocket and her anchor stowed in it, high on the flare
     const [px, pz] = onBow(522.6, s, 0.06);
-    n.push({ id: `sw-hawse-${side}`, type: 'box', pos: [px, 6.9, pz], size: [1.5, 1.5, 0.04], yaw: bowYaw(s), color: '#1b2733', collide: false });
+    n.push({
+      id: `sw-hawse-${side}`,
+      type: 'box',
+      pos: [px, 6.9, pz],
+      size: [1.5, 1.5, 0.04],
+      yaw: bowYaw(s),
+      color: '#1b2733',
+      collide: false,
+    });
     const [ax, az] = onBow(522.6, s, 0.14);
-    n.push({ id: `sw-anchor-shank-${side}`, type: 'box', pos: [ax, 6.8, az], size: [0.26, 1.55, 0.12], yaw: bowYaw(s), color: '#3a3c3e', collide: false });
-    n.push({ id: `sw-anchor-crown-${side}`, type: 'box', pos: [ax, 6.65, az], size: [1.1, 0.4, 0.14], yaw: bowYaw(s), color: '#3a3c3e', collide: false });
+    n.push({
+      id: `sw-anchor-shank-${side}`,
+      type: 'box',
+      pos: [ax, 6.8, az],
+      size: [0.26, 1.55, 0.12],
+      yaw: bowYaw(s),
+      color: '#3a3c3e',
+      collide: false,
+    });
+    n.push({
+      id: `sw-anchor-crown-${side}`,
+      type: 'box',
+      pos: [ax, 6.65, az],
+      size: [1.1, 0.4, 0.14],
+      yaw: bowYaw(s),
+      color: '#3a3c3e',
+      collide: false,
+    });
     // the forecastle's rail along each step's edge: a top rail, a mid rail, a post at each end
     steps.forEach(([a, b, , top], k) => {
       const [p, q] = [onBow(a, s, -0.08), onBow(b, s, -0.08)];
@@ -229,8 +332,21 @@ export function slipway({ C }) {
         [1, top + 1.0],
         [2, top + 0.5],
       ])
-        n.push({ id: `sw-foc-rail-${side}-${k + 1}-${j}`, type: 'box', pos: [mid[0], r2(y), mid[1]], size: [L, 0.05, 0.05], yaw: bowYaw(s), color: '#e4e1d8', collide: false });
-      n.push(ided(`sw-foc-post-${side}-${k + 1}`, drawn(p[0] - 0.03, p[1] - 0.03, p[0] + 0.03, p[1] + 0.03, top, top + 1.05, '#e4e1d8')));
+        n.push({
+          id: `sw-foc-rail-${side}-${k + 1}-${j}`,
+          type: 'box',
+          pos: [mid[0], r2(y), mid[1]],
+          size: [L, 0.05, 0.05],
+          yaw: bowYaw(s),
+          color: '#e4e1d8',
+          collide: false,
+        });
+      n.push(
+        ided(
+          `sw-foc-post-${side}-${k + 1}`,
+          drawn(p[0] - 0.03, p[1] - 0.03, p[0] + 0.03, p[1] + 0.03, top, top + 1.05, '#e4e1d8'),
+        ),
+      );
     });
   }
   // on the forecastle (out of reach, drawn): the windlass and its two gypsies, bollards, the foremast
@@ -241,10 +357,37 @@ export function slipway({ C }) {
     ['s', 215.3],
   ]) {
     n.push(ided(`sw-gypsy-${k}`, drawn(523.55, z - 0.4, 524.45, z + 0.4, 9.2, 10.0, green)));
-    n.push({ type: 'cylinder', id: `sw-foc-bollard-${k}-1`, pos: [525.7, 9.0, k === 'n' ? 211.6 : 216.4], radius: 0.16, height: 0.55, color: '#2f3235', sides: 8, collide: false });
-    n.push({ type: 'cylinder', id: `sw-foc-bollard-${k}-2`, pos: [526.5, 9.0, k === 'n' ? 211.6 : 216.4], radius: 0.16, height: 0.55, color: '#2f3235', sides: 8, collide: false });
+    n.push({
+      type: 'cylinder',
+      id: `sw-foc-bollard-${k}-1`,
+      pos: [525.7, 9.0, k === 'n' ? 211.6 : 216.4],
+      radius: 0.16,
+      height: 0.55,
+      color: '#2f3235',
+      sides: 8,
+      collide: false,
+    });
+    n.push({
+      type: 'cylinder',
+      id: `sw-foc-bollard-${k}-2`,
+      pos: [526.5, 9.0, k === 'n' ? 211.6 : 216.4],
+      radius: 0.16,
+      height: 0.55,
+      color: '#2f3235',
+      sides: 8,
+      collide: false,
+    });
   }
-  n.push({ type: 'cylinder', id: 'sw-foremast', pos: [528, FOC, 214], radius: 0.12, height: 5, color: '#e4e1d8', sides: 8, collide: false });
+  n.push({
+    type: 'cylinder',
+    id: 'sw-foremast',
+    pos: [528, FOC, 214],
+    radius: 0.12,
+    height: 5,
+    color: '#e4e1d8',
+    sides: 8,
+    collide: false,
+  });
   n.push(ided('sw-foremast-yard', drawn(527.95, 213, 528.05, 215, 12.6, 12.7, '#e4e1d8')));
   n.push(ided('sw-foremast-light', drawn(527.9, 213.9, 528.1, 214.1, 13.8, 14.05, '#e8d9a0')));
   // her yard number, white on the primer, both sides forward
@@ -252,7 +395,15 @@ export function slipway({ C }) {
     [-1, S0],
     [1, S1],
   ])
-    n.push(...paint('HULL 211', { at: [533, 4.6, z], out: [0, s], cell: 0.16, color: '#e4e1d8', off: 0.02 }).map((b, k) => ided(`sw-name-${s < 0 ? 'n' : 's'}-${k + 1}`, b)));
+    n.push(
+      ...paint('HULL 211', {
+        at: [533, 4.6, z],
+        out: [0, s],
+        cell: 0.16,
+        color: '#e4e1d8',
+        off: 0.02,
+      }).map((b, k) => ided(`sw-name-${s < 0 ? 'n' : 's'}-${k + 1}`, b)),
+    );
 
   // ---- the midbody: her sides (plating, gaps where the staging meets her), bottom and decks
   const side = (id, z, gaps) =>
@@ -262,7 +413,12 @@ export function slipway({ C }) {
       pos: [(MID0 + MID1) / 2, KEEL, z],
       size: [MID1 - MID0, BULWARK - KEEL, T],
       color: primer,
-      openings: gaps.map(([at, w, bottom, top]) => ({ along: r2(at - (MID0 + MID1) / 2), width: w, bottom: r2(bottom - KEEL), top: r2(top - KEEL) })),
+      openings: gaps.map(([at, w, bottom, top]) => ({
+        along: r2(at - (MID0 + MID1) / 2),
+        width: w,
+        bottom: r2(bottom - KEEL),
+        top: r2(top - KEEL),
+      })),
     });
   // the north side: two doors onto the lower staging, a gap in the bulwark onto the upper
   side('sw-side-n', S0 + T / 2, [
@@ -278,9 +434,13 @@ export function slipway({ C }) {
   n.push(ided('sw-bottom', box(inner[0], inner[1], STERN, inner[3], KEEL, HOLD, primer)));
   // the tween deck, to 567 (the hold's floor 2.45 m below its end); its stair hole
   n.push(
-    ...union([[MID0, S0 + T, 567, S1 - T]], [[541, 209.1, 545.6, 210.7]], TWEEN - 0.1, TWEEN, DECK).map((b, k) =>
-      ided(`sw-tween-${k + 1}`, b),
-    ),
+    ...union(
+      [[MID0, S0 + T, 567, S1 - T]],
+      [[541, 209.1, 545.6, 210.7]],
+      TWEEN - 0.1,
+      TWEEN,
+      DECK,
+    ).map((b, k) => ided(`sw-tween-${k + 1}`, b)),
   );
   // the main deck, to 561 (the tween deck's last 6 m below its end); the hatch, the stair hole
   n.push(
@@ -303,11 +463,21 @@ export function slipway({ C }) {
     ['s', S1],
   ]) {
     const [za, zb] = k === 'n' ? [z - 0.03, z] : [z, z + 0.03];
-    n.push(ided(`sw-cap-${k}`, drawn(MID0, z - 0.06, MID1, z + 0.06, BULWARK, BULWARK + 0.06, '#c9c6bd')));
+    n.push(
+      ided(
+        `sw-cap-${k}`,
+        drawn(MID0, z - 0.06, MID1, z + 0.06, BULWARK, BULWARK + 0.06, '#c9c6bd'),
+      ),
+    );
     for (const x of [533, 544])
-      n.push(ided(`sw-seam-${k}-${x}`, drawn(x - 0.04, za, x + 0.04, zb, KEEL, BULWARK, '#6a3a2d')));
+      n.push(
+        ided(`sw-seam-${k}-${x}`, drawn(x - 0.04, za, x + 0.04, zb, KEEL, BULWARK, '#6a3a2d')),
+      );
     n.push(ided(`sw-weld-${k}`, drawn(550.7, za, 551.3, zb, KEEL, BULWARK, '#8f9290')));
-    for (const y of [2.4, 6.1]) n.push(ided(`sw-strake-${k}-${y * 10}`, drawn(MID0, za, MID1, zb, y - 0.03, y + 0.03, '#6a3a2d')));
+    for (const y of [2.4, 6.1])
+      n.push(
+        ided(`sw-strake-${k}-${y * 10}`, drawn(MID0, za, MID1, zb, y - 0.03, y + 0.03, '#6a3a2d')),
+      );
     // the bilge strake's seam
     n.push(ided(`sw-bilge-line-${k}`, drawn(MID0, za, MID1, zb, 1.5, 1.56, '#6a3a2d')));
   }
@@ -315,8 +485,14 @@ export function slipway({ C }) {
   // bulwark and down beside the deckhouse
   n.push(ided('sw-duct-fan', box(553.9, 227.3, 555.1, 228.3, 0, 1.0, '#c99a2e')));
   n.push(ided('sw-duct-fan-face', drawn(553.95, 227.25, 555.05, 227.3, 0.15, 0.9, '#2f3235')));
-  n.push({ id: 'sw-duct-1', ...along([554.5, 1.0, 227.3], [554.5, BULWARK + 0.4, S1 + 0.2], 0.5, 0.5, '#d9b23a') });
-  n.push({ id: 'sw-duct-2', ...along([554.5, BULWARK + 0.4, S1 + 0.2], [554.5, MAIN + 0.4, 218.7], 0.5, 0.5, '#d9b23a') });
+  n.push({
+    id: 'sw-duct-1',
+    ...along([554.5, 1.0, 227.3], [554.5, BULWARK + 0.4, S1 + 0.2], 0.5, 0.5, '#d9b23a'),
+  });
+  n.push({
+    id: 'sw-duct-2',
+    ...along([554.5, BULWARK + 0.4, S1 + 0.2], [554.5, MAIN + 0.4, 218.7], 0.5, 0.5, '#d9b23a'),
+  });
   // the deckhouse, landed aft on the main deck: two tiers and the funnel, solid and out of reach
   const house = C.superstructure;
   n.push(ided('sw-house-1', box(551.5, 210, 556.8, 218, MAIN, 10, house)));
@@ -326,7 +502,12 @@ export function slipway({ C }) {
     [1, 551.48, 551.5, 8.2, 9.2],
     [2, 552.48, 552.5, 11.2, 12.2],
   ])
-    n.push(ided(`sw-house-glass-${k}`, drawn(x0, k === 1 ? 210.6 : 211.5, x1, k === 1 ? 217.4 : 216.5, y0, y1, C['ship-glass'])));
+    n.push(
+      ided(
+        `sw-house-glass-${k}`,
+        drawn(x0, k === 1 ? 210.6 : 211.5, x1, k === 1 ? 217.4 : 216.5, y0, y1, C['ship-glass']),
+      ),
+    );
   // its windows down both sides and aft, the bridge's wings out to her sides (out of reach)
   for (const [k, y0, xa, za, zb] of [
     [1, 8.2, 552.1, 210, 218],
@@ -337,20 +518,60 @@ export function slipway({ C }) {
         ['n', za - 0.02],
         ['s', zb],
       ])
-        n.push(ided(`sw-house-win-${k}-${s}-${j}`, drawn(x, z, x + 0.8, z + 0.02, y0, y0 + 1, C['ship-glass'])));
+        n.push(
+          ided(
+            `sw-house-win-${k}-${s}-${j}`,
+            drawn(x, z, x + 0.8, z + 0.02, y0, y0 + 1, C['ship-glass']),
+          ),
+        );
     for (let z = za + 0.6, j = 1; z + 0.8 <= zb - 0.4; z += 1.4, j++)
-      n.push(ided(`sw-house-win-${k}-aft-${j}`, drawn(k === 1 ? 556.8 : 556.6, z, (k === 1 ? 556.8 : 556.6) + 0.02, z + 0.8, y0, y0 + 1, C['ship-glass'])));
+      n.push(
+        ided(
+          `sw-house-win-${k}-aft-${j}`,
+          drawn(
+            k === 1 ? 556.8 : 556.6,
+            z,
+            (k === 1 ? 556.8 : 556.6) + 0.02,
+            z + 0.8,
+            y0,
+            y0 + 1,
+            C['ship-glass'],
+          ),
+        ),
+      );
   }
   for (const [k, za, zb] of [
     ['n', S0 + 0.1, 211],
     ['s', 217, S1 - 0.1],
   ]) {
     n.push(ided(`sw-wing-${k}`, drawn(552.5, za, 554, zb, 10.0, 10.15, house)));
-    n.push(ided(`sw-wing-rail-${k}`, drawn(552.5, k === 'n' ? za : zb - 0.05, 554, k === 'n' ? za + 0.05 : zb, 10.15, 11.2, house)));
+    n.push(
+      ided(
+        `sw-wing-rail-${k}`,
+        drawn(
+          552.5,
+          k === 'n' ? za : zb - 0.05,
+          554,
+          k === 'n' ? za + 0.05 : zb,
+          10.15,
+          11.2,
+          house,
+        ),
+      ),
+    );
     n.push(ided(`sw-wing-glass-${k}`, drawn(552.48, za, 552.5, zb, 11.2, 12.2, C['ship-glass'])));
   }
   // the radar mast on the wheelhouse roof, forward of the funnel
-  n.push({ type: 'cylinder', id: 'sw-mast', pos: [553.6, 12.7, 214], radius: 0.12, height: 4.6, color: '#e4e1d8', sides: 8, collide: false });
+  n.push({
+    type: 'cylinder',
+    id: 'sw-mast',
+    pos: [553.6, 12.7, 214],
+    radius: 0.12,
+    height: 4.6,
+    color: '#e4e1d8',
+    sides: 8,
+    collide: false,
+  });
   n.push(ided('sw-mast-yard', drawn(553.55, 212.6, 553.65, 215.4, 16.0, 16.1, '#e4e1d8')));
   n.push(ided('sw-mast-platform', drawn(553.2, 213.6, 554.0, 214.4, 14.9, 15.0, '#e4e1d8')));
   n.push(ided('sw-radar', drawn(553.5, 212.8, 553.7, 215.2, 15.25, 15.45, '#2f3235')));
@@ -361,13 +582,47 @@ export function slipway({ C }) {
     [2, 558.4, 210.2],
     [3, 558.4, 217.8],
   ]) {
-    n.push({ type: 'cylinder', id: `sw-vent-${k}`, pos: [x, MAIN, z], radius: 0.28, height: 1.3, color: '#c9c6bd', sides: 8 });
-    n.push({ type: 'cylinder', id: `sw-vent-cap-${k}`, pos: [x, MAIN + 1.3, z], radius: 0.45, height: 0.25, color: '#c9c6bd', sides: 8, collide: false });
+    n.push({
+      type: 'cylinder',
+      id: `sw-vent-${k}`,
+      pos: [x, MAIN, z],
+      radius: 0.28,
+      height: 1.3,
+      color: '#c9c6bd',
+      sides: 8,
+    });
+    n.push({
+      type: 'cylinder',
+      id: `sw-vent-cap-${k}`,
+      pos: [x, MAIN + 1.3, z],
+      radius: 0.45,
+      height: 0.25,
+      color: '#c9c6bd',
+      sides: 8,
+      collide: false,
+    });
   }
   n.push(prefab('quay-bollard', 547, 209.45, { id: 'sw-deck-bollard-n' }, MAIN));
   n.push(prefab('quay-bollard', 547, 218.55, { id: 'sw-deck-bollard-s' }, MAIN));
-  n.push({ type: 'cylinder', id: 'sw-funnel', pos: [555.4, 12.6, 214], radius: 0.9, height: 3.2, color: paintHull, sides: 10 });
-  n.push({ type: 'cylinder', id: 'sw-funnel-band', pos: [555.4, 14.8, 214], radius: 0.93, height: 0.4, color: '#c99a2e', sides: 10, collide: false });
+  n.push({
+    type: 'cylinder',
+    id: 'sw-funnel',
+    pos: [555.4, 12.6, 214],
+    radius: 0.9,
+    height: 3.2,
+    color: paintHull,
+    sides: 10,
+  });
+  n.push({
+    type: 'cylinder',
+    id: 'sw-funnel-band',
+    pos: [555.4, 14.8, 214],
+    radius: 0.93,
+    height: 0.4,
+    color: '#c99a2e',
+    sides: 10,
+    collide: false,
+  });
   // the hatch's coaming, waist high
   for (const [k, b] of [
     [1, [543, 210.8, 551, 211]],
@@ -377,10 +632,31 @@ export function slipway({ C }) {
   ])
     n.push(ided(`sw-coaming-${k}`, box(b[0], b[1], b[2], b[3], MAIN, MAIN + 1, primer)));
   // stairs: the hold up to the tween deck (rising west), the tween deck up to the main (east)
-  n.push({ type: 'stairs', id: 'sw-stair-hold', color: steel, pos: [543.3, HOLD, 209.9], yaw: -90, size: [1.2, r2(TWEEN - HOLD), 4.5] });
-  n.push({ type: 'stairs', id: 'sw-stair-main', color: steel, pos: [533.8, TWEEN, 218.2], yaw: 90, size: [1.2, r2(MAIN - TWEEN), 5.5] });
+  n.push({
+    type: 'stairs',
+    id: 'sw-stair-hold',
+    color: steel,
+    pos: [543.3, HOLD, 209.9],
+    yaw: -90,
+    size: [1.2, r2(TWEEN - HOLD), 4.5],
+  });
+  n.push({
+    type: 'stairs',
+    id: 'sw-stair-main',
+    color: steel,
+    pos: [533.8, TWEEN, 218.2],
+    yaw: 90,
+    size: [1.2, r2(MAIN - TWEEN), 5.5],
+  });
   // pillars in the hold, gear on the decks
-  for (const x of [535, 541, 547, 553]) for (const z of [212, 216]) n.push(ided(`sw-pillar-${x}-${z}`, box(x - 0.15, z - 0.15, x + 0.15, z + 0.15, HOLD, TWEEN - 0.1, steel)));
+  for (const x of [535, 541, 547, 553])
+    for (const z of [212, 216])
+      n.push(
+        ided(
+          `sw-pillar-${x}-${z}`,
+          box(x - 0.15, z - 0.15, x + 0.15, z + 0.15, HOLD, TWEEN - 0.1, steel),
+        ),
+      );
   n.push(prefab('cable-drum-small', 551, 214, { id: 'sw-hold-drum' }, HOLD));
   n.push(prefab('plate-stack', 538, 214, { id: 'sw-hold-plates' }, HOLD));
   n.push(prefab('steel-barrel-pallet-1', 554, 217.6, { id: 'sw-tween-drums' }, TWEEN));
@@ -396,7 +672,12 @@ export function slipway({ C }) {
       ['n', S0 - 0.1, S0 + T],
       ['s', S1 - T, S1 + 0.1],
     ])
-      n.push(ided(`sw-frame-${k}-${x}`, box(x - 0.15, a, x + 0.1, b, KEEL, x <= 561 ? BULWARK : TWEEN + 1.1, primer)));
+      n.push(
+        ided(
+          `sw-frame-${k}-${x}`,
+          box(x - 0.15, a, x + 0.1, b, KEEL, x <= 561 ? BULWARK : TWEEN + 1.1, primer),
+        ),
+      );
   const guard = (id, xa, xb, y) => {
     for (const [k, z] of [
       ['n', S0 + T + 0.03],
@@ -411,15 +692,23 @@ export function slipway({ C }) {
   n.push(ided('sw-transom', box(STERN - 0.1, S0 + T, STERN, S1 - T, HOLD, HOLD + 0.4, primer))); // a lip at the hold's open end
 
   // ---- the staging: lower both sides, upper on the north; posts solid, tubes drawn
-  const stage = (id, xa, xb, za, zb, y, color = board) => n.push(ided(id, box(xa, za, xb, zb, y - 0.08, y, color)));
-  const post = (id, x, z, y0, y1) => n.push(ided(id, box(x - 0.05, z - 0.05, x + 0.05, z + 0.05, y0, y1, tube)));
+  const stage = (id, xa, xb, za, zb, y, color = board) =>
+    n.push(ided(id, box(xa, za, xb, zb, y - 0.08, y, color)));
+  const post = (id, x, z, y0, y1) =>
+    n.push(ided(id, box(x - 0.05, z - 0.05, x + 0.05, z + 0.05, y0, y1, tube)));
   const railX = (id, xa, xb, z, y) => n.push(...guardRail(id, xa, xb, z, true, y, tube));
   const railZ = (id, za, zb, x, y) => n.push(...guardRail(id, za, zb, x, false, y, tube));
   // north lower: z 204 to her side; up from the quay by a scaffold stair at x 532
   stage('sw-stage-na', 530, 554, 204, S0 - 0.1, STAGE_A);
   for (let x = 531; x <= 553; x += 4.4) {
     post(`sw-stage-na-post-q-${Math.round(x)}`, x, 204.1, 0, STAGE_A - 0.08);
-    post(`sw-stage-na-post-a-${Math.round(x)}`, x, S0 - 0.25, Math.max(stepTop(x - 0.05), stepTop(x + 0.05)), STAGE_A - 0.08);
+    post(
+      `sw-stage-na-post-a-${Math.round(x)}`,
+      x,
+      S0 - 0.25,
+      Math.max(stepTop(x - 0.05), stepTop(x + 0.05)),
+      STAGE_A - 0.08,
+    );
   }
   n.push(prefab('scaffold-stair', 532, 201.1, { id: 'sw-stair-na' }));
   // its outer rail: the stair's head, then drop gaps at 537 to 539 and 549 to 551 (onto the quay)
@@ -435,7 +724,15 @@ export function slipway({ C }) {
     post(`sw-stage-nb-post-q-${Math.round(x)}`, x, 205.5, STAGE_A, STAGE_B - 0.08);
     post(`sw-stage-nb-post-a-${Math.round(x)}`, x, S0 - 0.25, STAGE_A, STAGE_B - 0.08);
   }
-  n.push({ type: 'stairs', id: 'sw-stair-nb', color: steel, pos: [551.25, STAGE_A, 206.1], yaw: -90, size: [1, r2(STAGE_B - STAGE_A), 4.5], thickness: 0.12 });
+  n.push({
+    type: 'stairs',
+    id: 'sw-stair-nb',
+    color: steel,
+    pos: [551.25, STAGE_A, 206.1],
+    yaw: -90,
+    size: [1, r2(STAGE_B - STAGE_A), 4.5],
+    thickness: 0.12,
+  });
   railX('sw-stage-nb-rail-o', 533, 549, 205.43, STAGE_B);
   railZ('sw-stage-nb-rail-w', 205.4, S0 - 0.1, 533.03, STAGE_B);
   railZ('sw-stage-nb-rail-e', 206.7, S0 - 0.1, 548.97, STAGE_B); // the stair's head at z 205.6 to 206.6
@@ -443,7 +740,13 @@ export function slipway({ C }) {
   stage('sw-stage-sa', 532, 552, S1 + 0.1, 224, STAGE_A);
   for (let x = 532.3; x <= 552; x += 4.9) {
     post(`sw-stage-sa-post-q-${Math.round(x)}`, x, 223.9, 0, STAGE_A - 0.08);
-    post(`sw-stage-sa-post-a-${Math.round(x)}`, x, S1 + 0.25, Math.max(stepTop(x - 0.05), stepTop(x + 0.05)), STAGE_A - 0.08);
+    post(
+      `sw-stage-sa-post-a-${Math.round(x)}`,
+      x,
+      S1 + 0.25,
+      Math.max(stepTop(x - 0.05), stepTop(x + 0.05)),
+      STAGE_A - 0.08,
+    );
   }
   n.push(prefab('scaffold-stair', 546, 226.9, { id: 'sw-stair-sa', yaw: 180 }));
   railX('sw-stage-sa-rail-1', 532, 536, 223.97, STAGE_A);
@@ -458,7 +761,15 @@ export function slipway({ C }) {
     post(`sw-stage-sb-post-q-${Math.round(x)}`, x, 222.9, STAGE_A, STAGE_B - 0.08);
     post(`sw-stage-sb-post-a-${Math.round(x)}`, x, S1 + 0.25, STAGE_A, STAGE_B - 0.08);
   }
-  n.push({ type: 'stairs', id: 'sw-stair-sb', color: steel, pos: [535.25, STAGE_A, 222.45], yaw: 90, size: [1, r2(STAGE_B - STAGE_A), 4.5], thickness: 0.12 });
+  n.push({
+    type: 'stairs',
+    id: 'sw-stair-sb',
+    color: steel,
+    pos: [535.25, STAGE_A, 222.45],
+    yaw: 90,
+    size: [1, r2(STAGE_B - STAGE_A), 4.5],
+    thickness: 0.12,
+  });
   railX('sw-stage-sb-rail-o', 537.5, 549, 222.97, STAGE_B);
   railZ('sw-stage-sb-rail-w', S1 + 0.1, 221.9, 537.53, STAGE_B); // the stair's head at z 221.95 to 222.95
   railZ('sw-stage-sb-rail-e', S1 + 0.1, 223, 548.97, STAGE_B);
@@ -469,7 +780,15 @@ export function slipway({ C }) {
   ]) {
     n.push(ided(`sw-ledger-${k}`, drawn(xa, z - 0.03, xb, z + 0.03, 1.6, 1.66, tube)));
     for (const [j, x] of [xa + 2.2, (xa + xb) / 2, xb - 2.2].entries())
-      n.push({ id: `sw-brace-${k}-${j + 1}`, type: 'box', pos: [r2(x), 0, z], size: [3.6, 0.05, 0.05], roll: 42, color: tube, collide: false });
+      n.push({
+        id: `sw-brace-${k}-${j + 1}`,
+        type: 'box',
+        pos: [r2(x), 0, z],
+        size: [3.6, 0.05, 0.05],
+        roll: 42,
+        color: tube,
+        collide: false,
+      });
   }
 
   // ---- the goliath crane on rails along both quays, straddling her stern, a block in its slings
@@ -483,10 +802,27 @@ export function slipway({ C }) {
     n.push(ided(`sw-rail-${k}`, drawn(520, z - 0.08, 571, z + 0.08, 0.04, 0.09, '#3b4044')));
     n.push(ided(`sw-gc-sill-${k}`, box(GX - 4, z - 0.6, GX + 4, z + 0.6, 0.1, 1.0, yellow)));
     for (const [j, x] of [GX - 3, GX + 3].entries())
-      n.push(ided(`sw-gc-leg-${k}-${j + 1}`, box(x - 0.4, z - 0.4, x + 0.4, z + 0.4, 1.0, 22, yellow)));
+      n.push(
+        ided(`sw-gc-leg-${k}-${j + 1}`, box(x - 0.4, z - 0.4, x + 0.4, z + 0.4, 1.0, 22, yellow)),
+      );
     for (const [j, x] of [GX - 3.2, GX + 3.2].entries())
-      n.push({ id: `sw-gc-wheels-${k}-${j + 1}`, type: 'box', pos: [x, 0, z], size: [1.4, 0.1, 1.3], color: '#2f3235', collide: false });
-    n.push({ id: `sw-gc-tie-${k}`, type: 'box', pos: [GX, 10, z], size: [8.2, 0.4, 0.3], roll: 0, color: yellow, collide: false });
+      n.push({
+        id: `sw-gc-wheels-${k}-${j + 1}`,
+        type: 'box',
+        pos: [x, 0, z],
+        size: [1.4, 0.1, 1.3],
+        color: '#2f3235',
+        collide: false,
+      });
+    n.push({
+      id: `sw-gc-tie-${k}`,
+      type: 'box',
+      pos: [GX, 10, z],
+      size: [8.2, 0.4, 0.3],
+      roll: 0,
+      color: yellow,
+      collide: false,
+    });
   }
   // the girders between the leg heads, and their ends past them
   for (const [j, x] of [GX - 1.3, GX + 1.3].entries())
@@ -502,8 +838,15 @@ export function slipway({ C }) {
   ])
     n.push(ided(`sw-gc-head-${k}`, box(GX - 3.4, z - 0.5, GX + 3.4, z + 0.5, 22, 23.8, yellow)));
   n.push(ided('sw-gc-trolley', box(GX - 2, 212.5, GX + 2, 215.5, 23.8, 25.2, '#3b4044')));
-  n.push(ided('sw-gc-cab', drawn(GX + 1.9, LEGS[0] + 1, GX + 3.4, LEGS[0] + 3, 20, 21.9, '#e2ded4')));
-  n.push(ided('sw-gc-cab-glass', drawn(GX + 3.4, LEGS[0] + 1.2, GX + 3.42, LEGS[0] + 2.8, 20.6, 21.5, C['ship-glass'])));
+  n.push(
+    ided('sw-gc-cab', drawn(GX + 1.9, LEGS[0] + 1, GX + 3.4, LEGS[0] + 3, 20, 21.9, '#e2ded4')),
+  );
+  n.push(
+    ided(
+      'sw-gc-cab-glass',
+      drawn(GX + 3.4, LEGS[0] + 1.2, GX + 3.42, LEGS[0] + 2.8, 20.6, 21.5, C['ship-glass']),
+    ),
+  );
   // the hoist's ropes, the spreader and the block it's lowering onto her stern
   for (const [j, [x, z]] of [
     [GX - 1, 213],
@@ -511,7 +854,12 @@ export function slipway({ C }) {
     [GX - 1, 215],
     [GX + 1, 215],
   ].entries())
-    n.push(ided(`sw-gc-rope-${j + 1}`, drawn(x - 0.03, z - 0.03, x + 0.03, z + 0.03, 15.2, 23.8, '#2c2f31')));
+    n.push(
+      ided(
+        `sw-gc-rope-${j + 1}`,
+        drawn(x - 0.03, z - 0.03, x + 0.03, z + 0.03, 15.2, 23.8, '#2c2f31'),
+      ),
+    );
   n.push(ided('sw-gc-spreader', box(GX - 3, 213.6, GX + 3, 214.4, 14.6, 15.2, yellow)));
   n.push(ided('sw-gc-load', box(GX - 3.5, 210, GX + 3.5, 218, 11.4, 14.6, primer)));
   n.push(ided('sw-gc-load-deck', drawn(GX - 3.45, 210.05, GX + 3.45, 217.95, 14.6, 14.62, DECK)));
@@ -527,8 +875,15 @@ export function slipway({ C }) {
     [2, 500.6],
     [3, 503.4],
   ]) {
-    n.push(ided(`sw-crib-${k}-a`, box(x - 0.4, 211.4, x + 0.4, 214.6, DECK_T, DECK_T + 0.2, board)));
-    n.push(ided(`sw-crib-${k}-b`, box(x - 0.4, 211.4, x + 0.4, 214.6, DECK_T + 0.2, DECK_T + 0.4, '#7a5c3a')));
+    n.push(
+      ided(`sw-crib-${k}-a`, box(x - 0.4, 211.4, x + 0.4, 214.6, DECK_T, DECK_T + 0.2, board)),
+    );
+    n.push(
+      ided(
+        `sw-crib-${k}-b`,
+        box(x - 0.4, 211.4, x + 0.4, 214.6, DECK_T + 0.2, DECK_T + 0.4, '#7a5c3a'),
+      ),
+    );
   }
   const RY = DECK_T + 0.4;
   n.push(ided('sw-rudder', box(497, 211.6, 503.6, 214.4, RY, RY + 0.55, '#8f9290')));

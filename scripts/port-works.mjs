@@ -184,7 +184,15 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
     [1, link.z0 + 1.4],
     [2, link.z1 - 1.4],
   ])
-    n.push(prefab('electrical-cabinet', lx0 + 0.28, z, { id: `mg-link-cabinet-${k}`, yaw: 90 }, FLOOR_TOP));
+    n.push(
+      prefab(
+        'electrical-cabinet',
+        lx0 + 0.28,
+        z,
+        { id: `mg-link-cabinet-${k}`, yaw: 90 },
+        FLOOR_TOP,
+      ),
+    );
 
   // What stays of the hall's dressing: the lifts with cars up on them, the truck in.
   for (const [k, z] of [
@@ -234,7 +242,6 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
   // the office and the lockers
   at('metal-desk', -11, 4.6, 'mg-office-desk', -90);
   at('office-chair', -10.1, 4.6, 'mg-office-chair', -90);
-  at('filing-cabinet', -15.6, -5.6, 'mg-office-files-1');
   at('notice-board', -9.8, -5.85, 'mg-office-board', 0, 1.2);
   for (const [k, z] of [
     [1, 10],
@@ -661,12 +668,11 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
   at('truck-tire-1', 36.6, 13.3, 'ms-parts-tire-2', 90, 0.4);
   at('cardboard-bale', 34.5, 18.4, 'ms-parts-bale');
 
-  // The control room: the desk under the bay window, a table, the files and a rack.
+  // The control room: the desk under the bay window, a table and a rack.
   at('monitor-desk', 3, SZ + 0.75, 'ms-control-desk', 180, RT);
   at('folding-table', 5, 16, 'ms-control-table', 0, RT);
-  at('filing-cabinet', 10.6, SZ + 0.4, 'ms-control-files', 0, RT);
   at('server-rack', 11.3, hz - 0.6, 'ms-control-rack', -90, RT);
-  // The dispatch annex: the desk and files downstairs, the office upstairs.
+  // The dispatch annex: the desk and files downstairs (one cabinet for the annex), the office upstairs.
   at('metal-desk', -31.5, -21.4, 'ms-dispatch-desk');
   at('office-chair', -31.5, -22.3, 'ms-dispatch-chair');
   at('filing-cabinet', AX[1] - 0.4, -22.4, 'ms-dispatch-files', -90);
@@ -674,7 +680,6 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
   at('metal-desk', -32.5, -21.2, 'ms-dispatch-up-desk', 180, AF);
   at('office-chair', -32.5, -20.3, 'ms-dispatch-up-chair', 0, AF);
   at('metal-shelving', -34, -hz - 0.4, 'ms-dispatch-up-shelf', 180, AF);
-  at('filing-cabinet', AX[1] - 0.4, -20.2, 'ms-dispatch-up-files', -90, AF);
   return n;
 }
 
@@ -760,12 +765,11 @@ export function oilStore({ C, L, D, h = 3.6 }) {
   n.push(prefab('ibc-tote', -7.4, -1.9, { id: 'os-tote-2' }));
 
   // The office: the issue counter under the hatch, the counter under the hatch into the
-  // store, the storeman's desk, files and shelf.
+  // store, the storeman's desk and shelf.
   n.push(ided('os-counter-n', box(6.1, -hz + 0.1, 7.9, -hz + 0.65, 0, 0.98, counter)));
   n.push(ided('os-counter-w', box(PX + 0.1, 0.6, PX + 0.65, 2.6, 0, 0.98, counter)));
   n.push(prefab('metal-desk', hx - 0.55, 3, { id: 'os-desk', yaw: -90 }));
   n.push(prefab('office-chair', hx - 1.35, 3, { id: 'os-chair', yaw: 90 }));
-  n.push(prefab('filing-cabinet', hx - 0.5, hz - 0.45, { id: 'os-files-1', yaw: 180 }));
   n.push(prefab('metal-shelving', hx - 0.35, -2.6, { id: 'os-office-shelf', yaw: -90 }));
 
   // The drum bay: a canopy on columns over the goods door and the store's west half, its
@@ -899,7 +903,9 @@ export function checkpoint({ C, rx, w }) {
   n.push(prefab('metal-desk', gh[0] + 3.5, gh[1] + 1, { id: 'cp-guardhouse-desk' }));
   n.push(prefab('locker-bank', gh[0] + 0.6, gh[3] - 1.5, { id: 'cp-guardhouse-lockers', yaw: 90 }));
   // the guards' armory along the back wall: a gun rack and an ammo crate (loot: port-loot.mjs)
-  n.push(prefab('gun-wall-rack', gh[0] + 3.7, gh[3] - 0.35, { id: 'cp-guardhouse-rack', yaw: 180 }));
+  n.push(
+    prefab('gun-wall-rack', gh[0] + 3.7, gh[3] - 0.35, { id: 'cp-guardhouse-rack', yaw: 180 }),
+  );
   n.push(prefab('ammo-crate', gh[0] + 0.6, gh[1] + 0.8, { id: 'cp-guardhouse-ammo', yaw: 90 }));
   // palisade wings out from the lane either side
   for (let k = 0; k < 4; k++) {

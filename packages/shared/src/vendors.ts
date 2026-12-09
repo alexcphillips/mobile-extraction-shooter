@@ -154,12 +154,13 @@ export function standingOf(profile: Profile, vendor: string): VendorStanding {
 
 /** A vendor's level for a player (1 to VENDOR_LEVELS): each level needs the ones before it. */
 export function vendorLevel(vendor: VendorDef, standing: VendorStanding): number {
+  // A level once reached stays, even if rep falls (a quest's rep loss).
   let level = 1;
   for (const need of vendor.levels) {
     if (standing.rep + 1e-9 < need.rep || standing.spent < need.spent) break;
     level++;
   }
-  return Math.min(level, VENDOR_LEVELS);
+  return Math.min(Math.max(level, standing.level ?? 1), VENDOR_LEVELS);
 }
 
 /** The level an offer is sold from. */
@@ -255,7 +256,10 @@ export function buyOffer(
       return 'there is no room in your stash';
     profile.money -= price;
   }
-  profile.vendors[vendor.id] = { ...standing, spent: standing.spent + price };
+  const next = { ...standing, spent: standing.spent + price };
+  const level = vendorLevel(vendor, next);
+  if (level > 1) next.level = level;
+  profile.vendors[vendor.id] = next;
   return null;
 }
 

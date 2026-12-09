@@ -101,7 +101,15 @@ export function tugStation({ C }) {
   // walls, and the hall's wall closes the hole's east end upstairs.
   const hole = [-2.24, -4.9, 2.88, -3.75];
   // (the slab's hole a little wider than the stair, for the rail up its open side)
-  out.push(...union([[-13, -5, 13, 5]], [[hole[0], hole[1], hole[2], hole[3] + 0.2]], F - 0.2, F, L.slab).map((b, k) => ided(`ts-floor-${k + 1}`, b)));
+  out.push(
+    ...union(
+      [[-13, -5, 13, 5]],
+      [[hole[0], hole[1], hole[2], hole[3] + 0.2]],
+      F - 0.2,
+      F,
+      L.slab,
+    ).map((b, k) => ided(`ts-floor-${k + 1}`, b)),
+  );
   out.push(ided('ts-ceiling', box(-13.1, -5.1, 13.1, 5.1, TOP, TOP + 0.2, L.inside)));
   out.push({
     type: 'stairs',
@@ -112,8 +120,25 @@ export function tugStation({ C }) {
     size: [hole[3] - hole[1], F, hole[2] - hole[0]],
     thickness: 0.2,
   });
-  out.push(...railing('ts-stairs-rail', [hole[2] - 0.05, hole[3] + 0.08], [hole[0], hole[3] + 0.08], 0, L.steel, F));
-  out.push(...railing('ts-hole-rail', [hole[0] + 0.05, hole[3] + 0.25], [hole[2] - 0.05, hole[3] + 0.25], F, L.steel));
+  out.push(
+    ...railing(
+      'ts-stairs-rail',
+      [hole[2] - 0.05, hole[3] + 0.08],
+      [hole[0], hole[3] + 0.08],
+      0,
+      L.steel,
+      F,
+    ),
+  );
+  out.push(
+    ...railing(
+      'ts-hole-rail',
+      [hole[0] + 0.05, hole[3] + 0.25],
+      [hole[2] - 0.05, hole[3] + 0.25],
+      F,
+      L.steel,
+    ),
+  );
 
   // the balcony along the office's front and its stair down the north end
   out.push(ided('ts-balcony', box(3, 5.1, 14.3, 6.9, F - 0.2, F, L.steel)));
@@ -166,10 +191,21 @@ export function withTugStationOutside(nodes) {
   const { roof } = buildingKit({ C: {} });
   const out = [...facade('ts-ext', nodes, { color: L.render, mid: [0, 0], palette: P })];
   const top = TOP + 0.2;
-  const r = roof('ts-ext-roof', -13.2, 13.2, -5.2, 5.2, top + 0.25, 18, { roof: L.roof, gable: L.render });
+  const r = roof('ts-ext-roof', -13.2, 13.2, -5.2, 5.2, top + 0.25, 18, {
+    roof: L.roof,
+    gable: L.render,
+  });
   out.push(...r.nodes);
   out.push(ided('ts-ext-roof-fill', drawn(-13.19, -5.2, 13.19, 5.2, top, top + 0.17, L.render)));
   // TUG BASE along the front, over the bunk rooms' windows
-  out.push(...paint('TUG BASE', { at: [-5.5, 5.62, 5.1], out: [0, 1], cell: 0.13, color: L.red, off: 0.04 }));
+  out.push(
+    ...paint('TUG BASE', {
+      at: [-5.5, 5.62, 5.1],
+      out: [0, 1],
+      cell: 0.13,
+      color: L.red,
+      off: 0.04,
+    }),
+  );
   return [...nodes, ...out];
 }

@@ -270,7 +270,7 @@ describe('layout ground', () => {
   });
 });
 
-// Every layout in content/layouts (none while the maps that had them are on hold, in archive/).
+// Every layout in content/layouts (none yet).
 const LAYOUTS = readdirSync(new URL('../../content/layouts/', import.meta.url)).filter((f) =>
   f.endsWith('.json'),
 );

@@ -7,7 +7,7 @@
 //   bays and a lane down the middle broken by stock. Two roof networks, each reached by
 //   leaning flat racks (ramps) and alley jumps. The Voltex container sits at the block's
 //   heart, its open end on a dead-end slot overlooked from both networks.
-// - The crane block (north): a rubber-tyred gantry crane over a 4 × 4 block, a container
+// - The crane block (north): a rubber-tired gantry crane over a 4 × 4 block, a container
 //   hanging over the empty slot it's loading. The crane has no way up.
 // - The reefer rack (west): reefers three high, screening the fuel depot and the north
 //   road, with a steel rack along their ends (decks at the first and second tiers, stairs:
@@ -489,7 +489,6 @@ function containerOffices(C) {
   n.push(
     prefab('office-computer', -1.4, 1.05, { id: 'yc-offices-computer', yaw: 180 }, TIER + 0.76),
   );
-  n.push(prefab('filing-cabinet', 3.5, -2.6, { id: 'yc-offices-files-2', yaw: -90 }, TIER));
   return n;
 }
 

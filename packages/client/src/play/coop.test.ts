@@ -50,9 +50,10 @@ describe('mergeInputs', () => {
     expect(mergeInputs([], null)).toBeNull();
   });
 
-  it("doesn't throw or investigate twice when nothing new came", () => {
+  it("doesn't throw twice when nothing new came, but keeps holding the use button", () => {
     const last = input({ throw: true, investigate: true });
-    expect(mergeInputs([], last)).toMatchObject({ throw: false, investigate: false });
+    // investigate is held at quest spots: it carries on till an input lets it go.
+    expect(mergeInputs([], last)).toMatchObject({ throw: false, investigate: true });
   });
 
   it('keeps a throw or investigate pressed before the latest input', () => {

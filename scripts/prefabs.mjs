@@ -18,7 +18,7 @@ import { dirname, resolve } from 'node:path';
 import { catalog, HEIGHTS, search } from './mapkit/catalog.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const SHORT = { northpoint: 'np', 'silver-creek': 'sc', district: 'ds', tutorial: 'tut' };
+const SHORT = { tutorial: 'tut' };
 
 function parseArgs(argv) {
   const o = { words: [], sort: 'id', base: 'http://localhost:5180' };

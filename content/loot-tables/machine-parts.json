@@ -31,6 +31,18 @@
     {
       "item": "compressed-air-tank",
       "weight": 0.5
+    },
+    {
+      "item": "waterjet-cutting-head",
+      "weight": 1
+    },
+    {
+      "item": "hydraulic-press-head",
+      "weight": 0.8
+    },
+    {
+      "item": "titanium-turbine-blade",
+      "weight": 0.5
     }
   ]
 }

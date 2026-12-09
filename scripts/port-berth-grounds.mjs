@@ -137,7 +137,9 @@ function chain(id, pts, kinds = {}) {
       const kind = key in kinds ? kinds[key] : 'palisade-fence';
       if (!kind) continue;
       const [x, z] = [p[0] + d[0] * (k + 0.5) * BAY, p[1] + d[1] * (k + 0.5) * BAY];
-      out.push(prefab(kind, r2(x), r2(z), { id: `${id}-${run + 1}-${k + 1}`, ...(yaw ? { yaw } : {}) }));
+      out.push(
+        prefab(kind, r2(x), r2(z), { id: `${id}-${run + 1}-${k + 1}`, ...(yaw ? { yaw } : {}) }),
+      );
     }
     p = [p[0] + d[0] * (n * BAY + 0.12), p[1] + d[1] * (n * BAY + 0.12)];
   });
@@ -159,7 +161,10 @@ export function berthFence() {
   const gd = [(g1[0] - g0[0]) / gl, (g1[1] - g0[1]) / gl];
   const inward = [gd[1], -gd[0]]; // east, into the berth
   for (const [k, [x, z]] of [g0, g1].entries())
-    out.push({ id: `bf-gate-post-${k + 1}`, ...box(x - 0.2, z - 0.2, x + 0.2, z + 0.2, 0, 2.9, '#3f4a44') });
+    out.push({
+      id: `bf-gate-post-${k + 1}`,
+      ...box(x - 0.2, z - 0.2, x + 0.2, z + 0.2, 0, 2.9, '#3f4a44'),
+    });
   const at = (a, b) => [g0[0] + gd[0] * a + inward[0] * b, g0[1] + gd[1] * a + inward[1] * b];
   const armYaw = r2((Math.atan2(gd[1], gd[0]) * -180) / Math.PI);
   put('boom-barrier-post', ...at(0.6, 0.6), 'gate-barrier-post', armYaw);

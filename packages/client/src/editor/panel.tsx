@@ -8,6 +8,8 @@ import {
   type MapFile,
   type MapNode,
   type PrefabFile,
+  objectiveMap,
+  objectiveMarkers,
 } from '@mes/shared';
 
 type WallGap = Extract<MapNode, { type: 'wall' }>['openings'][number];
@@ -1165,6 +1167,8 @@ function Zones({ editor, map, zone, point }: Parameters<typeof MapSettings>[0]) 
               <span className="ed-extract">
                 {' '}
                 · {zz.extraction.rotating ? 'rotating extraction' : 'extraction'}
+                {zz.extraction.pay ? ` · $${zz.extraction.pay.toLocaleString('en-US')}` : ''}
+                {zz.extraction.noBackpack ? ' · no backpack' : ''}
               </span>
             )}
           </li>
@@ -1321,6 +1325,34 @@ function Zones({ editor, map, zone, point }: Parameters<typeof MapSettings>[0]) 
                 />
                 Open in only some raids (rotating)
               </label>
+              {/* What leaving by it needs (features/extraction.md). */}
+              <label className="ed-check">
+                <input
+                  type="checkbox"
+                  checked={!!z.extraction.noBackpack}
+                  onChange={(e) => {
+                    const on = e.target.checked;
+                    edit((zz) => {
+                      const { noBackpack: _, ...rest } = zz.extraction!;
+                      zz.extraction = on ? { ...rest, noBackpack: true } : rest;
+                    });
+                  }}
+                />
+                No backpack (drop it to leave)
+              </label>
+              <Num
+                label="pay to leave ($, from the balance)"
+                value={z.extraction.pay}
+                min={1}
+                placeholder="free"
+                onChange={(v) =>
+                  edit((zz) => {
+                    const { pay: _, ...rest } = zz.extraction!;
+                    zz.extraction =
+                      v === undefined ? rest : { ...rest, pay: Math.max(1, Math.round(v)) };
+                  })
+                }
+              />
               <div className="ed-row">
                 <Num
                   label="floor height"
@@ -2587,10 +2619,7 @@ function MarkerFields(props: { editor: MapEditor; node: MapNode; num: NumField; 
     case 'questMarker': {
       const users = [...loadQuests().values()].filter((q) =>
         q.objectives.some(
-          (o) =>
-            o.type !== 'handOver' &&
-            o.map === props.mapId &&
-            (o.type === 'investigate' ? o.marker === n.id : o.spots.includes(n.id)),
+          (o) => objectiveMap(o) === props.mapId && objectiveMarkers(o).includes(n.id),
         ),
       );
       return (

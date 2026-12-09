@@ -80,7 +80,7 @@
       "pos": [0.3, 0.76, 0.05],
       "mix": {
         "tables": {
-          "documents": 2,
+          "documents": 0.5,
           "electronics": 1.5,
           "household": 1
         }

@@ -16,7 +16,7 @@
 //   node scripts/coplanar-faces.mjs [--map <id>]… [--prefab <id>]… [--item <id>]…
 //                                   [--maps] [--prefabs] [--items] [--all-colors] [--small]
 //                                   [--limit <n>] [--fix] [--lifted]
-// With no target, everything live is checked (content/maps, prefabs, items; archive/ isn't).
+// With no target, everything live is checked (content/maps, prefabs, items).
 //
 // Faces of the same color are skipped unless --all-colors: they fight without showing. Faces
 // facing each other are inside the solid and never compared. Bottoms on the ground (a map's
@@ -565,12 +565,10 @@ const MAP_PULL = 0.002;
  * back 2 mm, in place, a few passes over. Returns what's left.
  */
 export function fixMapFaces(map, passes = 3) {
-  let fixed = 0,
-    left = 0;
+  let fixed = 0;
   for (let i = 0; i < passes; i++) {
     const { pairs, nodesOf } = mapPairs(map);
     const e = pickEdits(pairs, nodesOf);
-    left = e.left;
     if (!e.edits.size) break;
     for (const [n, keys] of e.edits) {
       const r = pulled(n, keys, MAP_PULL);

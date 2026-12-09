@@ -2,7 +2,7 @@ import type { SoundDb } from '@mes/shared';
 import { audio } from '../app/audio';
 import { loadSounds } from '../content';
 import { settings } from '../settings';
-import { place, SPATIAL, type Listener, type Placement } from './spatial';
+import { place, placeShot, SPATIAL, type Listener, type Placement } from './spatial';
 import { renderSound } from './synth';
 
 /** The most sounds playing at once; past it, the quietest gives way to a louder one. */
@@ -27,6 +27,8 @@ export interface PlaceOptions {
   gain?: number | undefined;
   /** Something solid is between it and the player. */
   occluded?: boolean;
+  /** A shot: past its range it carries on, muffled (spatial.ts placeShot). */
+  carry?: boolean | undefined;
 }
 
 /**
@@ -106,7 +108,8 @@ export class SoundPlayer {
     const def = this.defs.get(id);
     if (!def) return;
     const range = (options?.range ?? def.range) * this.hearing;
-    if (!place(this.at, this.listener, x, y, z, range, options?.occluded ?? false)) return;
+    const placeIt = options?.carry ? placeShot : place;
+    if (!placeIt(this.at, this.listener, x, y, z, range, options?.occluded ?? false)) return;
     this.at.gain *= (options?.gain ?? 1) * Math.min(1.5, this.hearing);
     this.start(id);
   }

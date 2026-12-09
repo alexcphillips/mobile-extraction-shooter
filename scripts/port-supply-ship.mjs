@@ -126,23 +126,61 @@ export function supplyShip({ C, BED }) {
   const bt = 0.3;
   for (const s of [-1, 1]) {
     const sd = s < 0 ? 'q' : 's';
-    put(`fo-bul-${sd}-1`, box(FO, s < 0 ? -HS : HS - bt, 33 - bt, s < 0 ? -HS + bt : HS, L1, L1 + BUL, col.hull));
-    put(`fo-bul-${sd}-1e`, box(33 - bt, s < 0 ? -HS : 6.5, 33, s < 0 ? -6.5 : HS, L1, L1 + BUL, col.hull));
-    put(`fo-bul-${sd}-2`, box(33, s < 0 ? -6.5 : 6.5 - bt, 37 - bt, s < 0 ? -6.5 + bt : 6.5, L1, L1 + BUL, col.hull));
-    put(`fo-bul-${sd}-2e`, box(37 - bt, s < 0 ? -6.5 : 3.5, 37, s < 0 ? -3.5 : 6.5, L1, L1 + BUL, col.hull));
-    put(`fo-bul-${sd}-3`, box(37, s < 0 ? -3.5 : 3.5 - bt, 40 - bt, s < 0 ? -3.5 + bt : 3.5, L1, L1 + BUL, col.hull));
+    put(
+      `fo-bul-${sd}-1`,
+      box(FO, s < 0 ? -HS : HS - bt, 33 - bt, s < 0 ? -HS + bt : HS, L1, L1 + BUL, col.hull),
+    );
+    put(
+      `fo-bul-${sd}-1e`,
+      box(33 - bt, s < 0 ? -HS : 6.5, 33, s < 0 ? -6.5 : HS, L1, L1 + BUL, col.hull),
+    );
+    put(
+      `fo-bul-${sd}-2`,
+      box(33, s < 0 ? -6.5 : 6.5 - bt, 37 - bt, s < 0 ? -6.5 + bt : 6.5, L1, L1 + BUL, col.hull),
+    );
+    put(
+      `fo-bul-${sd}-2e`,
+      box(37 - bt, s < 0 ? -6.5 : 3.5, 37, s < 0 ? -3.5 : 6.5, L1, L1 + BUL, col.hull),
+    );
+    put(
+      `fo-bul-${sd}-3`,
+      box(37, s < 0 ? -3.5 : 3.5 - bt, 40 - bt, s < 0 ? -3.5 + bt : 3.5, L1, L1 + BUL, col.hull),
+    );
   }
   put('fo-bul-stem', box(40 - bt, -3.5, 40, 3.5, L1, L1 + BUL, col.hull));
   // the boot-top at the waterline, a band of the antifouling's red
   for (const s of [-1, 1])
-    put(`boot-${s < 0 ? 'q' : 's'}`, drawn(-40, s * HS + (s < 0 ? -0.03 : 0.01), 33, s * HS + (s < 0 ? -0.01 : 0.03), -1.6, -0.9, col.boot));
+    put(
+      `boot-${s < 0 ? 'q' : 's'}`,
+      drawn(
+        -40,
+        s * HS + (s < 0 ? -0.03 : 0.01),
+        33,
+        s * HS + (s < 0 ? -0.01 : 0.03),
+        -1.6,
+        -0.9,
+        col.boot,
+      ),
+    );
 
   // ---------------------------------------------------------------- the decks
   // the cargo deck (wood-sheathed) and the tower's deck, holes for the companionway and the
   // stairwell's first flight
   const COMP = [-37.5, 4.3, -32.5, 5.9]; // the companionway's flight, below deck to the deck
-  n.push(...union([[-39.6, -IN, TX[0], IN]], [COMP], DECK - SLAB, DECK, col.wood).map((b, k) => ided(`osv-deck-${k + 1}`, b)));
-  n.push(...union([[TX[0], -IN, 25, IN]], [[RUN[0], LANE_A[0], RUN[1], LANE_A[1]]], DECK - SLAB, DECK, col.deck).map((b, k) => ided(`osv-tdeck-${k + 1}`, b)));
+  n.push(
+    ...union([[-39.6, -IN, TX[0], IN]], [COMP], DECK - SLAB, DECK, col.wood).map((b, k) =>
+      ided(`osv-deck-${k + 1}`, b),
+    ),
+  );
+  n.push(
+    ...union(
+      [[TX[0], -IN, 25, IN]],
+      [[RUN[0], LANE_A[0], RUN[1], LANE_A[1]]],
+      DECK - SLAB,
+      DECK,
+      col.deck,
+    ).map((b, k) => ided(`osv-tdeck-${k + 1}`, b)),
+  );
 
   // ---------------------------------------------------------------- below deck
   n.push(
@@ -161,11 +199,23 @@ export function supplyShip({ C, BED }) {
     }).map((w, k) => ({ id: `osv-below-${k + 1}`, ...w })),
   );
   // the companionway: a flight from the engine room up into its deckhouse on the cargo deck
-  n.push(flightX('osv-comp-stairs', [COMP[1], COMP[3]], COMP[2], COMP[0], BELOW, DECK - BELOW, col.steel));
+  n.push(
+    flightX(
+      'osv-comp-stairs',
+      [COMP[1], COMP[3]],
+      COMP[2],
+      COMP[0],
+      BELOW,
+      DECK - BELOW,
+      col.steel,
+    ),
+  );
   n.push(
     ...roomWalls({
       rooms: [{ r: [-39.4, 4, -31.5, 7.6], yb: DECK, yt: DECK + 2.3 }],
-      openings: [{ axis: 'x', c: 4, at: -38.4, w: 1.0, y: DECK, h: 2.1, door: door('Engine room hatch') }],
+      openings: [
+        { axis: 'x', c: 4, at: -38.4, w: 1.0, y: DECK, h: 2.1, door: door('Engine room hatch') },
+      ],
       inside: col.inside,
       outside: col.house,
     }).map((w, k) => ({ id: `osv-hatch-${k + 1}`, ...w })),
@@ -178,7 +228,8 @@ export function supplyShip({ C, BED }) {
   at('switchgear-cabinet', -24, -7.95, 0, 'switchboard', BELOW);
   at('lube-tank-bank', -20, 7.9, 180, 'lube-tanks', BELOW);
   // the ship's stores: racks and loads in lanes, a cross lane to the workshop
-  for (const [k, sx] of [-15, -8, -1].entries()) at('steel-stock-rack', sx, -7.6, 0, `stores-rack-${k + 1}`, BELOW);
+  for (const [k, sx] of [-15, -8, -1].entries())
+    at('steel-stock-rack', sx, -7.6, 0, `stores-rack-${k + 1}`, BELOW);
   at('rope-coil-pallet', -14, 3.5, 0, 'stores-rope-1', BELOW);
   at('rope-coil-pallet', -12.6, 3.6, 8, 'stores-rope-2', BELOW);
   at('sack-pallet', -6, 6.8, 0, 'stores-sacks-1', BELOW);
@@ -200,17 +251,40 @@ export function supplyShip({ C, BED }) {
     for (let px = -37; px <= 8; px += 4) {
       if (s < 0 && GANGWAYS.some(([g0, g1]) => px > g0 - 1 && px < g1 + 1)) continue;
       const pz = s * 8.3;
-      put(`crash-${s < 0 ? 'q' : 's'}-${px + 40}`, box(px - 0.15, pz - 0.15, px + 0.15, pz + 0.15, DECK, DECK + 3, col.steel));
+      put(
+        `crash-${s < 0 ? 'q' : 's'}-${px + 40}`,
+        box(px - 0.15, pz - 0.15, px + 0.15, pz + 0.15, DECK, DECK + 3, col.steel),
+      );
     }
   // the deck crane on the quay side, its boom resting aft (out of reach: drawn)
-  n.push({ type: 'cylinder', id: 'osv-crane-pedestal', color: col.crane, pos: [-12, DECK, -6.3], radius: 0.9, height: 4.2, sides: 12 });
+  n.push({
+    type: 'cylinder',
+    id: 'osv-crane-pedestal',
+    color: col.crane,
+    pos: [-12, DECK, -6.3],
+    radius: 0.9,
+    height: 4.2,
+    sides: 12,
+  });
   put('crane-house', box(-13.2, -7.4, -10.8, -5.2, DECK + 4.2, DECK + 6.2, col.crane));
-  put('crane-boom', { ...along([-12, DECK + 6.8, -6.3], [-31, DECK + 6.3, -4.5], 0.7, 0.7, col.crane), collide: false });
+  put('crane-boom', {
+    ...along([-12, DECK + 6.8, -6.3], [-31, DECK + 6.3, -4.5], 0.7, 0.7, col.crane),
+    collide: false,
+  });
   put('crane-rest', box(-31.2, -4.7, -30.8, -4.3, DECK, DECK + 5.9, col.crane));
   // deck cargo in lanes, staggered so no line runs the deck's length
   put('pipes', box(-30, -6.2, -20, -4.2, DECK, DECK + 1.3, '#4f5357'));
-  for (const px of [-29, -21]) put(`pipes-cradle-${px + 40}`, drawn(px - 0.3, -6.4, px + 0.3, -4.0, DECK, DECK + 1.45, col.wood));
-  at('shipping-container-closed-doors', -15, 3.5, 90, 'box-1', DECK, { colors: { 'shipping-container-orange-dark': '#d0662a', 'shipping-container-orange-shade': '#a24e20' } });
+  for (const px of [-29, -21])
+    put(
+      `pipes-cradle-${px + 40}`,
+      drawn(px - 0.3, -6.4, px + 0.3, -4.0, DECK, DECK + 1.45, col.wood),
+    );
+  at('shipping-container-closed-doors', -15, 3.5, 90, 'box-1', DECK, {
+    colors: {
+      'shipping-container-orange-dark': '#d0662a',
+      'shipping-container-orange-shade': '#a24e20',
+    },
+  });
   at('shipping-container-open-no-doors', -1.5, -3, 90, 'box-2');
   at('cable-drum', -30, 3, 0, 'drum');
   at('lube-tank-bank', 2, 4, 90, 'tanks');
@@ -221,7 +295,8 @@ export function supplyShip({ C, BED }) {
   at('pallet-stack-double', -9.5, -6.6, 0, 'stack-1');
   at('rope-coil-pallet', -36, -6.6, 0, 'rope');
   // mooring bitts by the bulwarks
-  for (const [k, bx] of [-37, -11, 3].entries()) put(`bitt-${k + 1}`, box(bx - 0.4, -8.4, bx + 0.4, -8.0, DECK, DECK + 0.6, col.steel));
+  for (const [k, bx] of [-37, -11, 3].entries())
+    put(`bitt-${k + 1}`, box(bx - 0.4, -8.4, bx + 0.4, -8.0, DECK, DECK + 0.6, col.steel));
 
   // ---------------------------------------------------------------- the tower
   const [T0, T1] = TX;
@@ -270,7 +345,15 @@ export function supplyShip({ C, BED }) {
   at('locker-bank', 26.6, 6.95, 180, 'changing-lockers');
 
   // the cabins' floor, over the mess (its roof is the terrace) to the front
-  n.push(...union([[T0, -TS, T1, TS]], [[RUN[0], LANE_B[0], RUN[1], LANE_B[1]]], L1 - SLAB, L1, col.deck).map((b, k) => ided(`osv-l1-floor-${k + 1}`, b)));
+  n.push(
+    ...union(
+      [[T0, -TS, T1, TS]],
+      [[RUN[0], LANE_B[0], RUN[1], LANE_B[1]]],
+      L1 - SLAB,
+      L1,
+      col.deck,
+    ).map((b, k) => ided(`osv-l1-floor-${k + 1}`, b)),
+  );
   n.push(
     ...roomWalls({
       rooms: [
@@ -375,21 +458,42 @@ export function supplyShip({ C, BED }) {
   // the foredeck: windlass, bitts, the anchor chains
   put('windlass', box(34, -2.2, 35.6, 2.2, L1, L1 + 1.1, col.engine));
   for (const s of [-1, 1]) {
-    put(`fo-bitt-${s < 0 ? 'q' : 's'}`, box(30.5, s * 7.9 - 0.3, 31.3, s * 7.9 + 0.3, L1, L1 + 0.6, col.steel));
-    put(`chain-${s < 0 ? 'q' : 's'}`, drawn(35.6, s * 1.6 - 0.15, 38.8, s * 1.6 + 0.15, L1, L1 + 0.08, '#2b2b2d'));
+    put(
+      `fo-bitt-${s < 0 ? 'q' : 's'}`,
+      box(30.5, s * 7.9 - 0.3, 31.3, s * 7.9 + 0.3, L1, L1 + 0.6, col.steel),
+    );
+    put(
+      `chain-${s < 0 ? 'q' : 's'}`,
+      drawn(35.6, s * 1.6 - 0.15, 38.8, s * 1.6 + 0.15, L1, L1 + 0.08, '#2b2b2d'),
+    );
   }
 
   // ---------------------------------------------------------------- the name
   const nameCell = 0.32;
   for (const s of [-1, 1])
     n.push(
-      ...paint(SUPPLY_SHIP.name, { at: [22, 0.3, s * HS], out: [0, s], cell: nameCell, color: col.name }).map((b, k) =>
-        ided(`osv-name-${s < 0 ? 'q' : 's'}-${k + 1}`, b),
-      ),
+      ...paint(SUPPLY_SHIP.name, {
+        at: [22, 0.3, s * HS],
+        out: [0, s],
+        cell: nameCell,
+        color: col.name,
+      }).map((b, k) => ided(`osv-name-${s < 0 ? 'q' : 's'}-${k + 1}`, b)),
     );
-  n.push(...paint(SUPPLY_SHIP.name, { at: [-40, 0.3, 0], out: [-1, 0], cell: 0.3, color: col.name }).map((b, k) => ided(`osv-name-stern-${k + 1}`, b)));
-  n.push(...paint(SUPPLY_SHIP.port, { at: [-40, -0.9, 0], out: [-1, 0], cell: 0.2, color: col.name }).map((b, k) => ided(`osv-port-stern-${k + 1}`, b)));
-  if (textLength(SUPPLY_SHIP.name, nameCell) > 13) throw new Error('supply ship: the name runs past the bow');
+  n.push(
+    ...paint(SUPPLY_SHIP.name, { at: [-40, 0.3, 0], out: [-1, 0], cell: 0.3, color: col.name }).map(
+      (b, k) => ided(`osv-name-stern-${k + 1}`, b),
+    ),
+  );
+  n.push(
+    ...paint(SUPPLY_SHIP.port, {
+      at: [-40, -0.9, 0],
+      out: [-1, 0],
+      cell: 0.2,
+      color: col.name,
+    }).map((b, k) => ided(`osv-port-stern-${k + 1}`, b)),
+  );
+  if (textLength(SUPPLY_SHIP.name, nameCell) > 13)
+    throw new Error('supply ship: the name runs past the bow');
 
   // ---------------------------------------------------------------- alongside
   // the gangways: a stair on the quay along the ship, and a railed landing over the gap
@@ -406,7 +510,16 @@ export function supplyShip({ C, BED }) {
     rail(`${id}-rail-start`, [g0, lane[1] + 0.05], [g0, -HS - 0.05], DECK);
   }
   // fenders in the gap, clear of the gangways and the name
-  for (const fx of [-34, -22, -10, 4]) n.push({ type: 'cylinder', id: `osv-fender-${fx + 40}`, color: '#2b2b2d', pos: [fx, -1.6, -9.5], radius: 0.45, height: 2, sides: 10 });
+  for (const fx of [-34, -22, -10, 4])
+    n.push({
+      type: 'cylinder',
+      id: `osv-fender-${fx + 40}`,
+      color: '#2b2b2d',
+      pos: [fx, -1.6, -9.5],
+      radius: 0.45,
+      height: 2,
+      sides: 10,
+    });
   return n;
 }
 
@@ -424,6 +537,9 @@ export function mooringLines(bollards) {
   ];
   return bitts.map((b, k) => {
     const [bx, bz] = bollards[k];
-    return { id: `osv-line-${k + 1}`, ...along(b, [bx, 0.45, bz], 0.06, 0.06, '#c9c2a8', { collide: false }) };
+    return {
+      id: `osv-line-${k + 1}`,
+      ...along(b, [bx, 0.45, bz], 0.06, 0.06, '#c9c2a8', { collide: false }),
+    };
   });
 }

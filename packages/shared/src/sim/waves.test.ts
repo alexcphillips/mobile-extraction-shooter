@@ -251,22 +251,22 @@ describe('scav waves', () => {
     const { state, world, player } = raid([spawn('a', 70, 0)], 100, 0, 1200, 3);
     const slot = state.waves!.slots[0]!;
     // Started in (the map's check covers start spots); taken out and due in 30 s.
-    state.entities = state.entities.filter((e) => e.id !== slot.entity);
-    slot.entity = 0;
+    state.entities = state.entities.filter((e) => !slot.entities.includes(e.id));
+    slot.entities = [];
     slot.due = state.tick + 30 * TICK_RATE;
     run(state, world, 60);
-    expect(slot.entity).toBe(0);
+    expect(slot.entities).toEqual([]);
     expect(slot.due).toBeGreaterThan(state.tick - TICK_RATE);
     // Moved, but still 20 m away and in view: still waits.
     player.x = 70;
     player.z = 20;
     player.y = 0;
     run(state, world, SCAV_WAVES.retry + 1);
-    expect(slot.entity).toBe(0);
+    expect(slot.entities).toEqual([]);
     player.x = -100;
     player.z = 140;
     run(state, world, SCAV_WAVES.retry + 1);
-    expect(slot.entity).not.toBe(0);
+    expect(slot.entities).toHaveLength(1);
   });
 
   it('starts clear of where the players actually are, not of every spawn point (2026-11-17)', () => {
@@ -289,8 +289,29 @@ describe('scav waves', () => {
     expect(started.filter((c) => c.look?.type === 'boss')).toHaveLength(1);
     // the near scav's slot isn't started; it's queued for a wave
     const nearSlot = state.waves!.slots.find((sl) => sl.spots.some((sp) => sp.x === 80))!;
-    expect(nearSlot.entity).toBe(0);
+    expect(nearSlot.entities).toEqual([]);
     expect(nearSlot.due).toBeGreaterThan(state.tick);
+  });
+
+  it("fills a group slot with a squad, and refills it only once they're all dead", () => {
+    const { state, world } = raid([spawn('a', -120, 0, { group: 3 })], 120, 0, 1200);
+    const slot = state.waves!.slots[0]!;
+    const group = scavs(state);
+    expect(group).toHaveLength(3);
+    expect(slot.entities).toEqual(group.map((c) => c.id));
+    // one squad, led by the first
+    expect(new Set(group.map((c) => c.ai!.squad))).toEqual(new Set([group[0]!.id]));
+    expect(group.map((c) => c.ai!.squadSlot)).toEqual([0, 1, 2]);
+    group[0]!.health.dead = true;
+    group[1]!.health.dead = true;
+    run(state, world, 2);
+    expect(slot.due).toBe(-1);
+    group[2]!.health.dead = true;
+    run(state, world, 2);
+    expect(slot.entities).toEqual([]);
+    expect(slot.due).toBeGreaterThan(state.tick);
+    // a fill counts once against the cap, however many came
+    expect(state.waves!.spawned).toBe(1);
   });
 
   it('keeps its queue in a saved raid', () => {

@@ -1,4 +1,4 @@
-// The terrain grid (MK-6, 2026-11-12, moved out of gen-silver-creek.mjs): corner heights
+// The terrain grid (MK-6, 2026-11-12): corner heights
 // sampled from a height function, and the ground under a point as the game interpolates it.
 
 const lerp = (a, b, t) => a + (b - a) * t;

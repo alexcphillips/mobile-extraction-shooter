@@ -141,7 +141,7 @@ describe('the tutorial (TU-2)', () => {
     expect(s.goTo(marker.x - 0.8, marker.z)).toBe(true);
     const take: InventoryAction = {
       type: 'quick',
-      from: { owner: { kind: 'ground' }, ground: g, item: 'bandage' },
+      from: { owner: { kind: 'ground' }, ground: state.ground[g]!.id, item: 'bandage' },
       to: { kind: 'self' },
     };
     s.tick(idle({ inventory: [take] }));

@@ -1,7 +1,5 @@
-// Building pieces (moved out of silver-creek-west.mjs for MT-7, 2026-11-10; into the map
-// kit for MK-6, 2026-11-12): walls with openings, doors, windows, gabled roofs, house shells,
-// slabs with holes and porches. Built in a local frame (frame.mjs places it); see
-// silver-creek-west.mjs for the house-building rules (wall thicknesses, door and window sizes).
+// Building pieces (the map kit, MK-6): walls with openings, doors, windows, gabled roofs,
+// house shells, slabs with holes and porches. Built in a local frame (frame.mjs places it).
 import * as base from './nodes.mjs';
 
 export const WIN = { bottom: 0.9, top: 2.0 };

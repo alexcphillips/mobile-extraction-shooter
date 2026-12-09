@@ -44,7 +44,18 @@ export function ferryGrounds() {
       [tx - r, tz + r, tx + r, z1],
     ]) {
       put(`${name}-kerb`, box(a0, b0, a1, b1, 0, 0.42, KERB));
-      put(`${name}-soil`, drawn(Math.max(a0, x0 + 0.2), Math.max(b0, z0 + 0.2), Math.min(a1, x1 - 0.2), Math.min(b1, z1 - 0.2), 0.42, 0.44, SOIL));
+      put(
+        `${name}-soil`,
+        drawn(
+          Math.max(a0, x0 + 0.2),
+          Math.max(b0, z0 + 0.2),
+          Math.min(a1, x1 - 0.2),
+          Math.min(b1, z1 - 0.2),
+          0.42,
+          0.44,
+          SOIL,
+        ),
+      );
     }
     put(`${name}-pit`, drawn(tx - r, tz - r, tx + r, tz + r, 0.3, 0.32, SOIL));
     pf('tree', 'broadleaf-tree', tx, tz, { yaw: Math.round(tx * 37) % 360 });
@@ -52,8 +63,7 @@ export function ferryGrounds() {
 
   // ---------------------------------------------------------------- the forecourt
   // The taxi rank at the arrivals exit (its door at x 255): taxis along the kerb, a shelter.
-  for (const x of [243.5, 249])
-    pf('taxi', 'car', x, 225.2, { yaw: 90, colors: { paint: TAXI } });
+  for (const x of [243.5, 249]) pf('taxi', 'car', x, 225.2, { yaw: 90, colors: { paint: TAXI } });
   pf('taxi-shelter', 'ad-shelter', 259.5, 229.6, { colors: { poster: TAXI } });
   // The newsagent's kiosk and a bed between the wing and the entrance.
   pf('kiosk', 'kiosk-booth', 269, 232.8);
@@ -65,7 +75,8 @@ export function ferryGrounds() {
   pf('totem', 'digital-billboard', 296, 233.5, { yaw: 90 });
   pf('trolley', 'luggage-cart', 279.7, 234.5, { yaw: 90 });
   pf('trolley', 'luggage-cart', 279.7, 236.2, { yaw: 90 });
-  for (let x = 279; x <= 290; x += 2.2) put('bollard', box(x - 0.12, 224.9, x + 0.12, 225.14, 0, 0.9, '#3d4148'));
+  for (let x = 279; x <= 290; x += 2.2)
+    put('bollard', box(x - 0.12, 224.9, x + 0.12, 225.14, 0, 0.9, '#3d4148'));
   [291.4, 292.9, 294.4].forEach((x, i) => {
     put('flagpole', drawn(x - 0.05, 236.75, x + 0.05, 236.85, 0, 9, '#c9ccce'));
     put('flag', drawn(x + 0.05, 236.79, x + 1.35, 236.81, 7.9, 8.75, i === 1 ? '#f2f2ee' : TEAL));
@@ -73,7 +84,8 @@ export function ferryGrounds() {
   // Along the front, square to it on its blank stretches (never against a window): info
   // screens and the smokers' shelters, so no line runs down the facade.
   for (const x of [266, 272.8, 300.25]) pf('info', 'digital-billboard', x, 241.9, { yaw: 90 });
-  for (const x of [294.25, 306]) pf('smoking-shelter', 'ad-shelter', x, 240.85, { yaw: 90, colors: { poster: '#8d9296' } });
+  for (const x of [294.25, 306])
+    pf('smoking-shelter', 'ad-shelter', x, 240.85, { yaw: 90, colors: { poster: '#8d9296' } });
   // The bus stop at the kerb, a bed behind it, benches.
   pf('bus-stop', 'ad-shelter', 300, 230, { yaw: 90, colors: { poster: TEAL } });
   pf('coach', 'city-bus', 310.5, 229.2, { yaw: 90 });
@@ -86,7 +98,8 @@ export function ferryGrounds() {
   pf('car', 'car', 313, 236.6, { yaw: 90, colors: { paint: '#5a6b7a' } });
   // the terminal's substation, in front of crew dispatch
   pf('substation', 'transformer-enclosure', 320.5, 234.6);
-  for (let x = 307.75; x <= 318.8; x += 5.5) put('bay', drawn(x - 0.05, 237.8, x + 0.05, 240.4, PAVE + 0.01, PAVE + 0.02, LINE));
+  for (let x = 307.75; x <= 318.8; x += 5.5)
+    put('bay', drawn(x - 0.05, 237.8, x + 0.05, 240.4, PAVE + 0.01, PAVE + 0.02, LINE));
   for (const [x, z] of [
     [262, 226.5],
     [290, 227.4],

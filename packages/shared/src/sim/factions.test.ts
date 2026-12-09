@@ -99,7 +99,10 @@ describe('factions', () => {
     arm(pmc);
     let scavAlert = false;
     let pmcAlert = false;
-    for (let t = 0; t < 40 * TICK_RATE && !scav.health.dead && !pmc.health.dead; t++) {
+    // Slower than against a player (AI.vsAiError, scavVsAiError: the user's call; minutes
+    // with the test rifle), but one of them falls.
+    let t = 0;
+    for (; t < 240 * TICK_RATE && !scav.health.dead && !pmc.health.dead; t++) {
       run(state, world, nav, 1 / TICK_RATE);
       if (scav.ai!.awareness === 'alert' && scav.ai!.target === pmc.id) scavAlert = true;
       if (pmc.ai!.awareness === 'alert' && pmc.ai!.target === scav.id) pmcAlert = true;

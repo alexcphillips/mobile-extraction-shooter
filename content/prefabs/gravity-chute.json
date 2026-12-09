@@ -1,1 +1,112 @@
-{"formatVersion": 3, "id": "gravity-chute", "name": "Gravity chute", "tags": ["industrial"], "instanced": true, "colors": {"frame": "#6d7a86", "roller": "#b5bcc2", "guard": "#c9a227", "leg": "#4a5058"}, "nodes": [{"type": "box", "pos": [0, 0.35, 0], "size": [0.8, 0.2, 1.8], "color": "frame"}, {"type": "box", "pos": [0, 0.71, 0], "size": [0.72, 0.03, 1.8248], "color": "roller", "pitch": 9.4623, "collide": false}, {"type": "box", "pos": [0, 0.815, -0.75], "size": [0.74, 0.03, 0.05], "color": "frame", "collide": false}, {"type": "box", "pos": [0, 0.765, -0.45], "size": [0.74, 0.03, 0.05], "color": "frame", "collide": false}, {"type": "box", "pos": [0, 0.715, -0.15], "size": [0.74, 0.03, 0.05], "color": "frame", "collide": false}, {"type": "box", "pos": [0, 0.665, 0.15], "size": [0.74, 0.03, 0.05], "color": "frame", "collide": false}, {"type": "box", "pos": [0, 0.615, 0.45], "size": [0.74, 0.03, 0.05], "color": "frame", "collide": false}, {"type": "box", "pos": [0, 0.565, 0.75], "size": [0.74, 0.03, 0.05], "color": "frame", "collide": false}, {"type": "box", "pos": [-0.4, 0.71, 0], "size": [0.04, 0.14, 1.8248], "color": "guard", "pitch": 9.4623, "collide": false}, {"type": "box", "pos": [-0.4, 0, -0.75], "size": [0.05, 0.35, 0.05], "color": "leg", "collide": false}, {"type": "box", "pos": [-0.4, 0, 0.75], "size": [0.05, 0.35, 0.05], "color": "leg", "collide": false}, {"type": "box", "pos": [0.4, 0.71, 0], "size": [0.04, 0.14, 1.8248], "color": "guard", "pitch": 9.4623, "collide": false}, {"type": "box", "pos": [0.4, 0, -0.75], "size": [0.05, 0.35, 0.05], "color": "leg", "collide": false}, {"type": "box", "pos": [0.4, 0, 0.75], "size": [0.05, 0.35, 0.05], "color": "leg", "collide": false}, {"type": "box", "pos": [0, 0.55, 0.87], "size": [0.8, 0.22, 0.05], "color": "guard", "collide": false}]}
+{
+  "formatVersion": 3,
+  "id": "gravity-chute",
+  "name": "Gravity chute",
+  "tags": ["industrial"],
+  "instanced": true,
+  "colors": { "frame": "#6d7a86", "roller": "#b5bcc2", "guard": "#c9a227", "leg": "#4a5058" },
+  "nodes": [
+    { "type": "box", "pos": [0, 0.35, 0], "size": [0.8, 0.2, 1.8], "color": "frame" },
+    {
+      "type": "box",
+      "pos": [0, 0.71, 0],
+      "size": [0.72, 0.03, 1.8248],
+      "color": "roller",
+      "pitch": 9.4623,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.815, -0.75],
+      "size": [0.74, 0.03, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.765, -0.45],
+      "size": [0.74, 0.03, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.715, -0.15],
+      "size": [0.74, 0.03, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.665, 0.15],
+      "size": [0.74, 0.03, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.615, 0.45],
+      "size": [0.74, 0.03, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.565, 0.75],
+      "size": [0.74, 0.03, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0.71, 0],
+      "size": [0.04, 0.14, 1.8248],
+      "color": "guard",
+      "pitch": 9.4623,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0, -0.75],
+      "size": [0.05, 0.35, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0, 0.75],
+      "size": [0.05, 0.35, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 0.71, 0],
+      "size": [0.04, 0.14, 1.8248],
+      "color": "guard",
+      "pitch": 9.4623,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 0, -0.75],
+      "size": [0.05, 0.35, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 0, 0.75],
+      "size": [0.05, 0.35, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.55, 0.87],
+      "size": [0.8, 0.22, 0.05],
+      "color": "guard",
+      "collide": false
+    }
+  ]
+}

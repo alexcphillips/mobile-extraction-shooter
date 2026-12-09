@@ -501,7 +501,9 @@ export function customsOffice({ C }) {
       if (!s) throw new Error(`customs ${tag}: ${a} and ${b} share no wall`);
       const half = (w ?? TYPES[type].w) / 2;
       if (at - half < s.a + 0.1 || at + half > s.b - 0.1)
-        throw new Error(`customs ${tag}: ${a}–${b} ${type} at ${at} is off their wall ${s.a}..${s.b}`);
+        throw new Error(
+          `customs ${tag}: ${a}–${b} ${type} at ${at} is off their wall ${s.a}..${s.b}`,
+        );
       open(s.axis, s.c, at, type, w, `Customs ${tag} ${a}-${b}`);
     }
     for (const [k, side, at, type] of fl.out) {
@@ -558,7 +560,8 @@ export function customsOffice({ C }) {
           if (p.axis === axis && Math.abs(p.c - c) < 1e-6 && p.y < yt && p.y + p.h > yb)
             free = cut(free, p.at - p.w / 2 - 0.4, p.at + p.w / 2 + 0.4);
         // the fire escape stands against the east hall's wall
-        if (axis === 'z' && Math.abs(c - HX1) < 1e-6) free = cut(free, FIRE.foot - 1, FIRE.landing[1] + 0.5);
+        if (axis === 'z' && Math.abs(c - HX1) < 1e-6)
+          free = cut(free, FIRE.foot - 1, FIRE.landing[1] + 0.5);
         const [step, wMax, wh] = o.hall ? [4, 3, 1.6] : [5, 2, 1.3];
         for (const [u, v] of free) {
           const len = v - u;
@@ -566,7 +569,15 @@ export function customsOffice({ C }) {
           const k = Math.max(1, Math.floor(len / step));
           const w = r2(Math.min(wMax, len / k - 0.6));
           for (let i = 0; i < k; i++)
-            openings.push({ axis, c, at: r2(u + ((i + 0.5) * len) / k), w, y: yb + 0.9, h: wh, glass });
+            openings.push({
+              axis,
+              c,
+              at: r2(u + ((i + 0.5) * len) / k),
+              w,
+              y: yb + 0.9,
+              h: wh,
+              glass,
+            });
         }
       }
     }
@@ -649,7 +660,12 @@ export function customsOffice({ C }) {
     // The bridge's side walls run on over the house's west wall, their ends flush with its
     // face in another color: they stop inside it instead.
     for (const w of ws)
-      if (!w.yaw && w.pos[1] === U && BRIDGE.includes(w.pos[2]) && Math.abs(w.pos[0] + w.size[0] / 2 - (HX0 + 0.1)) < 1e-6)
+      if (
+        !w.yaw &&
+        w.pos[1] === U &&
+        BRIDGE.includes(w.pos[2]) &&
+        Math.abs(w.pos[0] + w.size[0] / 2 - (HX0 + 0.1)) < 1e-6
+      )
         apply(w, 0, 0.1);
     return walls;
   };
@@ -679,12 +695,19 @@ export function customsOffice({ C }) {
   // roof. The shed's hall roof, high; the lean-to's, a walkable deck from the gallery's door
   // to the bridge, a low parapet on its yard edge (open where the bridge meets it).
   n.push(
-    ...union([[HX0, HZ0, HX1, HZ1]], [LR], G, U, FLOOR).map((b, k) => ided(`customs-floor-${k + 1}`, b)),
+    ...union([[HX0, HZ0, HX1, HZ1]], [LR], G, U, FLOOR).map((b, k) =>
+      ided(`customs-floor-${k + 1}`, b),
+    ),
   );
-  n.push(ided('customs-house-roof', box(HX0 - 0.3, HZ0 - 0.3, HX1 + 0.3, UZ1 + 0.1, UT, UT + 0.3, ROOF)));
-  n.push(ided('customs-shed-roof', box(SX0 - 0.3, SZ0 - 0.3, HX + 0.1, SZ1 + 0.3, UT, UT + 0.3, ROOF)));
+  n.push(
+    ided('customs-house-roof', box(HX0 - 0.3, HZ0 - 0.3, HX1 + 0.3, UZ1 + 0.1, UT, UT + 0.3, ROOF)),
+  );
+  n.push(
+    ided('customs-shed-roof', box(SX0 - 0.3, SZ0 - 0.3, HX + 0.1, SZ1 + 0.3, UT, UT + 0.3, ROOF)),
+  );
   n.push(ided('customs-leanto-roof', box(HX + 0.1, SZ0 - 0.1, SX1 + 0.1, SZ1 + 0.1, G, U, GRATE)));
-  const parapet = (id, a, b, c, d, color = SHED) => n.push(ided(id, box(a, b, c, d, U, U + 1.0, color)));
+  const parapet = (id, a, b, c, d, color = SHED) =>
+    n.push(ided(id, box(a, b, c, d, U, U + 1.0, color)));
   parapet('customs-leanto-parapet-n', HX + 0.1, SZ0 - 0.1, SX1 + 0.1, SZ0 + 0.2);
   parapet('customs-leanto-parapet-s', HX + 0.1, SZ1 - 0.2, SX1 + 0.1, SZ1 + 0.1);
   parapet('customs-leanto-parapet-e1', SX1 - 0.2, SZ0 + 0.2, SX1 + 0.1, 95.85);
@@ -707,14 +730,21 @@ export function customsOffice({ C }) {
   // only by breaking a window: a player's flank over the yard.
   const [bz0, bz1] = BRIDGE;
   n.push(ided('customs-bridge', box(SX1 + 0.1, bz0, HX0 - 0.1, bz1, U - 0.2, U, GRATE)));
-  n.push(ided('customs-bridge-roof', box(HX + 0.1, bz0 - 0.1, HX0 - 0.1, bz1 + 0.1, UT, UT + 0.3, ROOF)));
+  n.push(
+    ided('customs-bridge-roof', box(HX + 0.1, bz0 - 0.1, HX0 - 0.1, bz1 + 0.1, UT, UT + 0.3, ROOF)),
+  );
   n.push(ided('customs-scan-roof', box(HX + 0.1, 95.9, SX1 + 0.1, bz0 - 0.1, UT, UT + 0.3, ROOF)));
   for (const x of [203, 211])
     for (const [k, z] of [
       ['n', bz0 + 0.2],
       ['s', bz1 - 0.2],
     ])
-      n.push(ided(`customs-bridge-column-${x}-${k}`, box(x - 0.15, z - 0.15, x + 0.15, z + 0.15, 0, U - 0.2, DARK)));
+      n.push(
+        ided(
+          `customs-bridge-column-${x}-${k}`,
+          box(x - 0.15, z - 0.15, x + 0.15, z + 0.15, 0, U - 0.2, DARK),
+        ),
+      );
   // Cover inside, staggered so no side is one line: crates dragged across with a plank laid
   // up one side (walk up it going east, vault it going west), steel shelving on the south
   // side with one knocked over in front of it, the staff's barricade at the house end. Each
@@ -735,7 +765,12 @@ export function customsOffice({ C }) {
     [1, 85],
     [2, 92.2],
   ])
-    n.push(ided(`customs-leanto-skylight-${k}`, box(193, z - 1.5, 195.5, z + 1.5, U, U + 0.35, '#9fb7bd')));
+    n.push(
+      ided(
+        `customs-leanto-skylight-${k}`,
+        box(193, z - 1.5, 195.5, z + 1.5, U, U + 0.35, '#9fb7bd'),
+      ),
+    );
 
   // ---------------------------------------------------------------- the Long Room's gallery
   // Over its north end at U: the stair (free-standing, two flights and a landing) climbs
@@ -744,10 +779,17 @@ export function customsOffice({ C }) {
   // head; columns under it. The landing in front of the director's door is kept clear.
   {
     const [ax0, az0, ax1, az1] = LGAL;
-    n.push(ided('customs-lr-gallery', box(ax0 + 0.1, az0 + 0.1, ax1 - 0.1, az1, U - 0.2, U, FLOOR)));
+    n.push(
+      ided('customs-lr-gallery', box(ax0 + 0.1, az0 + 0.1, ax1 - 0.1, az1, U - 0.2, U, FLOOR)),
+    );
     put('feature-stair-straight', LSTAIR_X, az1 + 7.5, 'customs-stairs-long-room', 180);
     [231.5, 235].forEach((x, k) =>
-      n.push(ided(`customs-lr-column-${k + 1}`, box(x - 0.25, az1 - 0.6, x + 0.25, az1 - 0.1, 0, U - 0.2, C.offices))),
+      n.push(
+        ided(
+          `customs-lr-column-${k + 1}`,
+          box(x - 0.25, az1 - 0.6, x + 0.25, az1 - 0.1, 0, U - 0.2, C.offices),
+        ),
+      ),
     );
     let posts = 0;
     for (const [x0, x1] of [
@@ -757,7 +799,12 @@ export function customsOffice({ C }) {
       const k = Math.max(1, Math.round((x1 - x0) / 3));
       const xs = Array.from({ length: k + 1 }, (_, i) => x0 + ((x1 - x0) * i) / k);
       xs.forEach((x) =>
-        n.push(ided(`customs-lr-post-${++posts}`, box(x - 0.125, az1 - 0.3, x + 0.125, az1 - 0.05, U, U + 1.06, DARK))),
+        n.push(
+          ided(
+            `customs-lr-post-${++posts}`,
+            box(x - 0.125, az1 - 0.3, x + 0.125, az1 - 0.05, U, U + 1.06, DARK),
+          ),
+        ),
       );
       for (let i = 0; i < k; i++) {
         const [a, b] = [xs[i] + 0.125, xs[i + 1] - 0.125];
@@ -772,7 +819,9 @@ export function customsOffice({ C }) {
       n.push(
         ided(
           `customs-lr-cap-${posts}`,
-          box(x0 - 0.16, az1 - 0.335, x1 + 0.16, az1 - 0.015, U + 1.06, U + 1.12, BRASS, { collide: false }),
+          box(x0 - 0.16, az1 - 0.335, x1 + 0.16, az1 - 0.015, U + 1.06, U + 1.12, BRASS, {
+            collide: false,
+          }),
         ),
       );
     }
@@ -813,7 +862,9 @@ export function customsOffice({ C }) {
     n.push(
       ided(
         'customs-fire-escape-rail',
-        along([s1 - 0.06, 1, FIRE.foot], [s1 - 0.06, U + 1, FIRE.top], 0.12, h, DARK, { collide: true }),
+        along([s1 - 0.06, 1, FIRE.foot], [s1 - 0.06, U + 1, FIRE.top], 0.12, h, DARK, {
+          collide: true,
+        }),
       ),
     );
     const [l0, l1] = FIRE.landing;
@@ -822,7 +873,12 @@ export function customsOffice({ C }) {
       [1, l0 + 0.2],
       [2, l1 - 0.1],
     ])
-      n.push(ided(`customs-fire-post-${k}`, box(s1 - 0.08, z - 0.08, s1 + 0.08, z + 0.08, 0, U - 0.2, DARK)));
+      n.push(
+        ided(
+          `customs-fire-post-${k}`,
+          box(s1 - 0.08, z - 0.08, s1 + 0.08, z + 0.08, 0, U - 0.2, DARK),
+        ),
+      );
     n.push(...railing('customs-fire-rail-e', [s1 + 0.05, l0], [s1 + 0.05, l1 - 0.05], U, YELLOW));
     n.push(...railing('customs-fire-rail-s', [HX1 + 0.15, l1 - 0.05], [s1, l1 - 0.05], U, YELLOW));
   }
@@ -857,14 +913,39 @@ export function customsOffice({ C }) {
   // ---------------------------------------------------------------- the inspection hall
   // The gallery over the walkway: railed along its open edges; the stair lands at its
   // south-west corner. Columns under its edge.
-  n.push(...railing('customs-gallery-rail-w', [gx0 + 0.05, gz0 + 0.05], [gx0 + 0.05, gz1 - 0.05], U, YELLOW));
-  n.push(...railing('customs-gallery-rail-n', [gx0 + 0.1, gz0 + 0.05], [gx1 - 0.05, gz0 + 0.05], U, YELLOW));
   n.push(
-    ...railing('customs-gallery-rail-s', [GSTAIR.x[1] + 0.05, gz1 - 0.05], [gx1 - 0.05, gz1 - 0.05], U, YELLOW),
+    ...railing(
+      'customs-gallery-rail-w',
+      [gx0 + 0.05, gz0 + 0.05],
+      [gx0 + 0.05, gz1 - 0.05],
+      U,
+      YELLOW,
+    ),
+  );
+  n.push(
+    ...railing(
+      'customs-gallery-rail-n',
+      [gx0 + 0.1, gz0 + 0.05],
+      [gx1 - 0.05, gz0 + 0.05],
+      U,
+      YELLOW,
+    ),
+  );
+  n.push(
+    ...railing(
+      'customs-gallery-rail-s',
+      [GSTAIR.x[1] + 0.05, gz1 - 0.05],
+      [gx1 - 0.05, gz1 - 0.05],
+      U,
+      YELLOW,
+    ),
   );
   [98, 104, 111].forEach((z, k) =>
     n.push(
-      ided(`customs-gallery-column-${k + 1}`, box(gx0 + 0.1, z - 0.15, gx0 + 0.4, z + 0.15, 0, U - 0.2, DARK)),
+      ided(
+        `customs-gallery-column-${k + 1}`,
+        box(gx0 + 0.1, z - 0.15, gx0 + 0.4, z + 0.15, 0, U - 0.2, DARK),
+      ),
     ),
   );
   // Two examination docks along the west wall, the breach's way in between them, steps up
@@ -874,14 +955,17 @@ export function customsOffice({ C }) {
     ['n', [SX0 + 0.15, 83, 177, 98.5]],
     ['s', [SX0 + 0.15, 103.5, 177, 121]],
   ];
-  for (const [k, [a, b, c, d]] of docks) n.push(ided(`customs-dock-${k}`, box(a, b, c, d, 0, D, '#a39e92')));
+  for (const [k, [a, b, c, d]] of docks)
+    n.push(ided(`customs-dock-${k}`, box(a, b, c, d, 0, D, '#a39e92')));
   for (const [k, z] of [
     [1, 86],
     [2, 93],
     [3, 109],
     [4, 116],
   ])
-    n.push(ided(`customs-dock-bumper-${k}`, drawn(177, z - 0.3, 177.15, z + 0.3, 0.6, 0.95, '#1e1f22')));
+    n.push(
+      ided(`customs-dock-bumper-${k}`, drawn(177, z - 0.3, 177.15, z + 0.3, 0.6, 0.95, '#1e1f22')),
+    );
   n.push({
     type: 'stairs',
     id: 'customs-dock-steps-n',
@@ -944,7 +1028,9 @@ export function customsOffice({ C }) {
     [1, 92],
     [2, 108],
   ])
-    n.push(ided(`customs-hall-light-${k}`, drawn(179, z, 184, z + 0.3, 6.6, 6.7, C.superstructure)));
+    n.push(
+      ided(`customs-hall-light-${k}`, drawn(179, z, 184, z + 0.3, 6.6, 6.7, C.superstructure)),
+    );
 
   // ---------------------------------------------------------------- the seized goods store
   // Two mesh cages along its east wall (the weapons cage and the contraband cage), each

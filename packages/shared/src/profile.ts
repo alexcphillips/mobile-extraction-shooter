@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { ContentFormat } from './content/format';
+import { MAX_POUCH, isQuestItem } from './sim/quest-pouch';
 import {
   ATTACHMENT_SLOTS,
   noAttachments,
@@ -122,6 +123,8 @@ export type QuestState =
 export interface VendorStanding {
   rep: number;
   spent: number;
+  /** The highest level reached: it stays when rep falls (quests.ts noteLevels). */
+  level?: number;
 }
 
 export interface Profile {
@@ -198,6 +201,17 @@ export const gearShape = z.strictObject({
   backpack: slotShape,
   pockets: gridShape,
   vault: gridShape.nullable(),
+  /** The quest pouch (sim/quest-pouch.ts); an optional field, so still format 24. */
+  quest: z
+    .array(
+      z.strictObject({
+        item: idSchema,
+        count: z.int().min(1).max(999),
+        banked: z.literal(true).optional(),
+      }),
+    )
+    .max(MAX_POUCH)
+    .optional(),
 });
 
 const questStateShape = z.discriminatedUnion('status', [
@@ -212,7 +226,10 @@ const profileShape = z.strictObject({
   stash: z.array(gridShape).min(1),
   gear: gearShape,
   quests: z.record(idSchema, questStateShape),
-  vendors: z.record(idSchema, z.strictObject({ rep: amount, spent: count })),
+  vendors: z.record(
+    idSchema,
+    z.strictObject({ rep: amount, spent: count, level: z.int().min(1).max(4).optional() }),
+  ),
   hangar: z.record(idSchema, count),
 });
 
@@ -994,6 +1011,9 @@ export function checkGear(
   if (gear.bodyArmor && gear.rig && isArmoredRig(itemDef(items, gear.rig.item)))
     return "body armor can't be worn with an armored rig";
   if (!gear.vault) return 'a player must have a vault';
+  for (const s of gear.quest ?? []) {
+    if (!isQuestItem(items, s.item)) return `quest pouch: "${s.item}" isn't a quest item`;
+  }
   // Only a backpack's grid takes bags (checkItem checks those).
   if (gear.pockets.bags || gear.vault.bags) return "pockets and the vault can't take bags";
   return (
@@ -1025,6 +1045,9 @@ function checkGrid(
     const at = `${where}[${gi.x},${gi.y}]`;
     const bad = checkItem(items, gi.item, at);
     if (bad) return bad;
+    // Quest items live in the quest pouch, never a grid.
+    if (isQuestItem(items, gi.item.item))
+      return `${at}: "${gi.item.item}" belongs in the quest pouch`;
     if (!canHold(items, grid, gi.item)) return `${at}: "${gi.item.item}" can't go in ${where}`;
     const iw = itemWidth(items, gi.item, gi.rotated);
     const ih = itemHeight(items, gi.item, gi.rotated);

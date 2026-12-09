@@ -16,6 +16,7 @@ import {
   type Section,
 } from '../inventory/grid';
 import type { ArmorState } from './health';
+import type { QuestStack } from './quest-pouch';
 import type { Character } from './state';
 import type { WeaponState } from './weapons';
 
@@ -95,6 +96,8 @@ export interface Gear {
   pockets: Grid;
   /** Kept on death; null for enemies. */
   vault: Grid | null;
+  /** The quest pouch (quest-pouch.ts): players' quest items, apart from every grid. */
+  quest?: QuestStack[];
 }
 
 export function createGear(vault: boolean): Gear {

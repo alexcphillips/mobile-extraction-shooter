@@ -27,6 +27,10 @@
     {
       "item": "hydraulic-press-head",
       "weight": 0.4
+    },
+    {
+      "item": "waterjet-cutting-head",
+      "weight": 0.4
     }
   ]
 }

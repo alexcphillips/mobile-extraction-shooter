@@ -47,7 +47,7 @@ const OUTLINE = [
 ];
 
 /** One tug's nodes, ids from `id`, her name painted on. */
-export function tug({ C, id, name }) {
+export function tug({ id, name }) {
   const L = TUG_LOOK;
   const { hx, stern, deck: D, rail: R, gap } = TUG;
   const n = [];
@@ -83,7 +83,10 @@ export function tug({ C, id, name }) {
     const pb = [b[0] - d[0] * inset, b[1] - d[1] * inset];
     const y = (D + top) / 2;
     ided(k, along([pa[0], y, pa[1]], [pb[0], y, pb[1]], 0.2, top - D, L.hull, { collide: true }));
-    ided(`${k}-cap`, along([pa[0], top + 0.03, pa[1]], [pb[0], top + 0.03, pb[1]], 0.26, 0.06, L.boot));
+    ided(
+      `${k}-cap`,
+      along([pa[0], top + 0.03, pa[1]], [pb[0], top + 0.03, pb[1]], 0.26, 0.06, L.boot),
+    );
   };
   for (const { s, k, a, b } of edges) {
     const tag = `bulwark-${s < 0 ? 'p' : 's'}-${k + 1}`;
@@ -93,29 +96,72 @@ export function tug({ C, id, name }) {
       wall(`${tag}a`, [x, stern - 0.1], [x, gap[1]], R, 0);
       wall(`${tag}b`, [x, gap[0]], [x, -2], R, 0);
       wall(`${tag}c`, [x, -2], [x, -6], R + 0.25, 0.05);
-    } else wall(tag, a.map((v, i) => (i ? v : v - s * 0.1)), b.map((v, i) => (i ? v : v - s * 0.1)), R + 0.5);
+    } else
+      wall(
+        tag,
+        a.map((v, i) => (i ? v : v - s * 0.1)),
+        b.map((v, i) => (i ? v : v - s * 0.1)),
+        R + 0.5,
+      );
   }
   ided('bulwark-stern', box(-hx + 0.2, stern - 0.2, hx - 0.2, stern, D, R, L.hull));
-  ided('bulwark-stern-cap', drawn(-hx + 0.25, stern - 0.23, hx - 0.25, stern + 0.03, R, R + 0.06, L.boot));
+  ided(
+    'bulwark-stern-cap',
+    drawn(-hx + 0.25, stern - 0.23, hx - 0.25, stern + 0.03, R, R + 0.06, L.boot),
+  );
   // the sheer strake outside, rising forward, and the fender belt round her at deck level
   for (const s of [-1, 1]) {
-    ided(`sheer-${s < 0 ? 'p' : 's'}`, along([s * (hx + 0.02), R - 0.1, stern], [s * (hx + 0.02), R + 0.15, -6], 0.04, 0.3, L.hull));
+    ided(
+      `sheer-${s < 0 ? 'p' : 's'}`,
+      along([s * (hx + 0.02), R - 0.1, stern], [s * (hx + 0.02), R + 0.15, -6], 0.04, 0.3, L.hull),
+    );
   }
-  const belt = (k, a, b, w, h, y) => ided(k, along([a[0], y, a[1]], [b[0], y, b[1]], w, h, L.fender));
+  const belt = (k, a, b, w, h, y) =>
+    ided(k, along([a[0], y, a[1]], [b[0], y, b[1]], w, h, L.fender));
   for (const { s, k, a, b } of edges) {
-    const out = (p) => [p[0] + s * 0.3 * (Math.abs(p[0]) > 0.1 ? 1 : 0), p[1] - (p[1] < -12.5 ? 0.3 : 0)];
+    const out = (p) => [
+      p[0] + s * 0.3 * (Math.abs(p[0]) > 0.1 ? 1 : 0),
+      p[1] - (p[1] < -12.5 ? 0.3 : 0),
+    ];
     belt(`belt-${s < 0 ? 'p' : 's'}-${k + 1}`, out(a), out(b), 0.5, 0.6, D - 0.6);
   }
   belt('belt-stern', [-hx - 0.3, stern + 0.25], [hx + 0.3, stern + 0.25], 0.5, 0.6, D - 0.6);
   // the push fender: a thick rubber block wrapping the bow, deck to waterline
   for (const s of [-1, 1])
-    belt(`push-fender-${s < 0 ? 'p' : 's'}`, [s * 1.6, -12.55], [s * 0.05, -12.95], 0.7, 1.9, D - 0.5);
+    belt(
+      `push-fender-${s < 0 ? 'p' : 's'}`,
+      [s * 1.6, -12.55],
+      [s * 0.05, -12.95],
+      0.7,
+      1.9,
+      D - 0.5,
+    );
   // tires across the stern and hung along her sides
   for (let k = 0; k < 6; k++)
-    n.push({ type: 'cylinder', id: `${id}-stern-tire-${k + 1}`, pos: [-3.75 + k * 1.5, -1.05 - 0.15, stern + 0.6], radius: 0.5, height: 0.3, sides: 10, pitch: 90, color: L.fender, collide: false });
+    n.push({
+      type: 'cylinder',
+      id: `${id}-stern-tire-${k + 1}`,
+      pos: [-3.75 + k * 1.5, -1.05 - 0.15, stern + 0.6],
+      radius: 0.5,
+      height: 0.3,
+      sides: 10,
+      pitch: 90,
+      color: L.fender,
+      collide: false,
+    });
   for (let z = -4; z <= stern - 2; z += 3)
     for (const s of [-1, 1])
-      n.push({ type: 'cylinder', id: `${id}-tire-${s < 0 ? 'p' : 's'}-${z + 10}`, pos: [s * (hx + 0.42), -1.5, z], radius: 0.4, height: 0.25, sides: 10, roll: 90, color: L.fender, collide: false });
+      n.push({
+        type: 'cylinder',
+        id: `${id}-tire-${s < 0 ? 'p' : 's'}-${z + 10}`,
+        pos: [s * (hx + 0.42), -1.5, z],
+        radius: 0.4,
+        height: 0.25,
+        sides: 10,
+        roll: 90,
+        color: L.fender,
+        collide: false,
+      });
 
   // ---------------------------------------------------------------- the deckhouse and wheelhouse
   const dh = { x0: -3.4, x1: 3.4, z0: -6, z1: 2, top: D + 3.3 };
@@ -128,9 +174,33 @@ export function tug({ C, id, name }) {
     ],
     openings: [
       // the deckhouse: doors aft and both sides, portholes
-      { axis: 'x', c: dh.z1, at: -1.2, w: 1, y: D, h: 2.1, door: { color: L.steel, name: 'Tug mess' } },
-      { axis: 'z', c: dh.x0, at: -0.6, w: 0.9, y: D, h: 2.1, door: { color: L.steel, name: 'Tug mess (port)' } },
-      { axis: 'z', c: dh.x1, at: -5.3, w: 0.9, y: D, h: 2.1, door: { color: L.steel, name: 'Tug mess (starboard)' } },
+      {
+        axis: 'x',
+        c: dh.z1,
+        at: -1.2,
+        w: 1,
+        y: D,
+        h: 2.1,
+        door: { color: L.steel, name: 'Tug mess' },
+      },
+      {
+        axis: 'z',
+        c: dh.x0,
+        at: -0.6,
+        w: 0.9,
+        y: D,
+        h: 2.1,
+        door: { color: L.steel, name: 'Tug mess (port)' },
+      },
+      {
+        axis: 'z',
+        c: dh.x1,
+        at: -5.3,
+        w: 0.9,
+        y: D,
+        h: 2.1,
+        door: { color: L.steel, name: 'Tug mess (starboard)' },
+      },
       { axis: 'z', c: dh.x0, at: -3.8, w: 0.6, y: D + 1.3, h: 0.6, glass },
       { axis: 'z', c: dh.x1, at: -2.2, w: 0.6, y: D + 1.3, h: 0.6, glass },
       { axis: 'x', c: dh.z0, at: -2.2, w: 0.6, y: D + 1.3, h: 0.6, glass },
@@ -151,7 +221,15 @@ export function tug({ C, id, name }) {
   const run = (dh.top - D) * 1.55;
   const sz1 = 0.6;
   const sz0 = sz1 - run;
-  n.push(...union([[dh.x0, dh.z0, dh.x1, dh.z1]], [[sx[0], sz0, sx[1], sz1]], dh.top - 0.2, dh.top, L.house).map((b, k) => ({ id: `${id}-house-top-${k + 1}`, ...b })));
+  n.push(
+    ...union(
+      [[dh.x0, dh.z0, dh.x1, dh.z1]],
+      [[sx[0], sz0, sx[1], sz1]],
+      dh.top - 0.2,
+      dh.top,
+      L.house,
+    ).map((b, k) => ({ id: `${id}-house-top-${k + 1}`, ...b })),
+  );
   n.push({
     type: 'stairs',
     id: `${id}-stairs`,
@@ -161,18 +239,63 @@ export function tug({ C, id, name }) {
     size: [sx[1] - sx[0], dh.top - D, run],
     thickness: 0.15,
   });
-  n.push(...railing(`${id}-stairs-rail`, [sx[0] - 0.05, sz1], [sx[0] - 0.05, sz0], D, L.steel, dh.top));
+  n.push(
+    ...railing(`${id}-stairs-rail`, [sx[0] - 0.05, sz1], [sx[0] - 0.05, sz0], D, L.steel, dh.top),
+  );
   // the deckhouse's red band, the wheelhouse's roof with its sun visor over the front glass
-  ided('house-band', drawn(dh.x0 - 0.13, dh.z0 - 0.13, dh.x1 + 0.13, dh.z1 + 0.13, dh.top - 0.35, dh.top - 0.1, L.boot));
-  ided('wheelhouse-roof', box(wh.x0 - 0.25, wh.z0 - 0.25, wh.x1 + 0.25, wh.z1 + 0.25, wh.top, wh.top + 0.15, L.house));
-  ided('visor', drawn(wh.x0 - 0.1, wh.z0 - 0.9, wh.x1 + 0.1, wh.z0 - 0.25, wh.top - 0.05, wh.top + 0.05, L.house, { pitch: -8 }));
-  ided('wheelhouse-band', drawn(wh.x0 - 0.28, wh.z0 - 0.28, wh.x1 + 0.28, wh.z1 + 0.28, wh.top + 0.15, wh.top + 0.3, L.boot));
+  ided(
+    'house-band',
+    drawn(
+      dh.x0 - 0.13,
+      dh.z0 - 0.13,
+      dh.x1 + 0.13,
+      dh.z1 + 0.13,
+      dh.top - 0.35,
+      dh.top - 0.1,
+      L.boot,
+    ),
+  );
+  ided(
+    'wheelhouse-roof',
+    box(wh.x0 - 0.25, wh.z0 - 0.25, wh.x1 + 0.25, wh.z1 + 0.25, wh.top, wh.top + 0.15, L.house),
+  );
+  ided(
+    'visor',
+    drawn(
+      wh.x0 - 0.1,
+      wh.z0 - 0.9,
+      wh.x1 + 0.1,
+      wh.z0 - 0.25,
+      wh.top - 0.05,
+      wh.top + 0.05,
+      L.house,
+      { pitch: -8 },
+    ),
+  );
+  ided(
+    'wheelhouse-band',
+    drawn(
+      wh.x0 - 0.28,
+      wh.z0 - 0.28,
+      wh.x1 + 0.28,
+      wh.z1 + 0.28,
+      wh.top + 0.15,
+      wh.top + 0.3,
+      L.boot,
+    ),
+  );
   // on its roof: the fire monitor forward, the mast with the radar's scanner and lights
   const rt = wh.top + 0.3;
   ided('monitor-base', drawn(-0.35, wh.z0 + 0.3, 0.35, wh.z0 + 1.0, rt, rt + 0.5, L.boot));
-  ided('monitor-barrel', along([0, rt + 0.75, wh.z0 + 0.7], [0, rt + 1.0, wh.z0 - 0.4], 0.16, 0.16, L.boot));
+  ided(
+    'monitor-barrel',
+    along([0, rt + 0.75, wh.z0 + 0.7], [0, rt + 1.0, wh.z0 - 0.4], 0.16, 0.16, L.boot),
+  );
   for (const s of [-1, 1])
-    ided(`mast-leg-${s < 0 ? 'p' : 's'}`, along([s * 1.1, rt, -1.2], [s * 0.15, rt + 3.4, -1.2], 0.12, 0.12, L.house));
+    ided(
+      `mast-leg-${s < 0 ? 'p' : 's'}`,
+      along([s * 1.1, rt, -1.2], [s * 0.15, rt + 3.4, -1.2], 0.12, 0.12, L.house),
+    );
   ided('mast-yard', drawn(-1.3, -1.28, 1.3, -1.12, rt + 2.4, rt + 2.52, L.house));
   ided('radar', drawn(-1.0, -1.35, 1.0, -1.05, rt + 3.45, rt + 3.6, L.steel));
   ided('radar-post', drawn(-0.08, -1.28, 0.08, -1.12, rt + 3.3, rt + 3.45, L.steel));
@@ -181,16 +304,45 @@ export function tug({ C, id, name }) {
   // twin funnels on the deckhouse's roof aft of the wheelhouse, banded, black topped
   for (const s of [-1, 1]) {
     const k = s < 0 ? 'p' : 's';
-    n.push({ type: 'cylinder', id: `${id}-funnel-${k}`, pos: [s * 2.55, dh.top, 1.55], radius: 0.38, height: 3.3, sides: 10, color: L.house });
-    n.push({ type: 'cylinder', id: `${id}-funnel-${k}-band`, pos: [s * 2.55, dh.top + 2.2, 1.55], radius: 0.4, height: 0.4, sides: 10, color: L.boot, collide: false });
-    n.push({ type: 'cylinder', id: `${id}-funnel-${k}-top`, pos: [s * 2.55, dh.top + 3.3, 1.55], radius: 0.36, height: 0.35, sides: 10, color: L.hull, collide: false });
+    n.push({
+      type: 'cylinder',
+      id: `${id}-funnel-${k}`,
+      pos: [s * 2.55, dh.top, 1.55],
+      radius: 0.38,
+      height: 3.3,
+      sides: 10,
+      color: L.house,
+    });
+    n.push({
+      type: 'cylinder',
+      id: `${id}-funnel-${k}-band`,
+      pos: [s * 2.55, dh.top + 2.2, 1.55],
+      radius: 0.4,
+      height: 0.4,
+      sides: 10,
+      color: L.boot,
+      collide: false,
+    });
+    n.push({
+      type: 'cylinder',
+      id: `${id}-funnel-${k}-top`,
+      pos: [s * 2.55, dh.top + 3.3, 1.55],
+      radius: 0.36,
+      height: 0.35,
+      sides: 10,
+      color: L.hull,
+      collide: false,
+    });
   }
 
   // ---------------------------------------------------------------- deck gear
   // the towing arch over the aft deck: solid legs inside the bulwark, its beam drawn (nobody
   // stands on it)
   for (const s of [-1, 1])
-    ided(`arch-leg-${s < 0 ? 'p' : 's'}`, box(s * 3.9 - 0.15, 8.35, s * 3.9 + 0.15, 8.65, D, D + 3.4, L.boot));
+    ided(
+      `arch-leg-${s < 0 ? 'p' : 's'}`,
+      box(s * 3.9 - 0.15, 8.35, s * 3.9 + 0.15, 8.65, D, D + 3.4, L.boot),
+    );
   ided('arch-beam', drawn(-4.05, 8.32, 4.05, 8.68, D + 3.4, D + 3.75, L.boot));
   put('towing-winch', 0, 4.6, 'winch', 180);
   put('h-bitt', 0, 10.4, 'h-bitt');
@@ -203,7 +355,16 @@ export function tug({ C, id, name }) {
   // on the bulwark's outside forward on both sides, and across the stern (the fender belt
   // has the hull's side below)
   for (const s of [-1, 1])
-    n.push(...paint(name, { at: [s * (hx + 0.02), D + 0.3, -4], out: [s, 0], cell: 0.1, color: L.letters }));
-  n.push(...paint(name, { at: [0, D + 0.3, stern + 0.02], out: [0, 1], cell: 0.1, color: L.letters }));
+    n.push(
+      ...paint(name, {
+        at: [s * (hx + 0.02), D + 0.3, -4],
+        out: [s, 0],
+        cell: 0.1,
+        color: L.letters,
+      }),
+    );
+  n.push(
+    ...paint(name, { at: [0, D + 0.3, stern + 0.02], out: [0, 1], cell: 0.1, color: L.letters }),
+  );
   return n;
 }

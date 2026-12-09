@@ -76,14 +76,25 @@ export function berthShed({ C }) {
     }),
   );
   // the ceiling slab (the roof stands on it)
-  out.push(ided('bb-ceiling', box(S.x0 - 0.1, S.z0 - 0.1, S.x1 + 0.1, S.z1 + 0.1, S.h, S.h + 0.2, L.inside)));
+  out.push(
+    ided(
+      'bb-ceiling',
+      box(S.x0 - 0.1, S.z0 - 0.1, S.x1 + 0.1, S.z1 + 0.1, S.h, S.h + 0.2, L.inside),
+    ),
+  );
 
   // ---------------------------------------------------------------- the mezzanine
   const [mx, dy] = [S.mezz, S.deck];
-  out.push(ided('bb-mezz-deck', box(mx, S.z0 + 0.1, S.x1 - 0.1, S.z1 - 0.1, dy - 0.2, dy, L.steel)));
-  out.push(ided('bb-mezz-beam', box(mx, S.z0 + 0.1, mx + 0.3, S.z1 - 0.1, dy - 0.6, dy - 0.2, L.steel)));
+  out.push(
+    ided('bb-mezz-deck', box(mx, S.z0 + 0.1, S.x1 - 0.1, S.z1 - 0.1, dy - 0.2, dy, L.steel)),
+  );
+  out.push(
+    ided('bb-mezz-beam', box(mx, S.z0 + 0.1, mx + 0.3, S.z1 - 0.1, dy - 0.6, dy - 0.2, L.steel)),
+  );
   for (const [k, z] of [18, 24, 30, 36].entries())
-    out.push(ided(`bb-mezz-col-${k + 1}`, box(mx, z - 0.15, mx + 0.3, z + 0.15, 0, dy - 0.6, L.steel)));
+    out.push(
+      ided(`bb-mezz-col-${k + 1}`, box(mx, z - 0.15, mx + 0.3, z + 0.15, 0, dy - 0.6, L.steel)),
+    );
   // its stair up from the hall along the quay wall, landing on the deck's edge
   out.push({
     type: 'stairs',
@@ -111,7 +122,12 @@ export function berthShed({ C }) {
       outside: L.inside,
     }).map((n, k) => (n.id ? n : { ...n, id: `bb-office-wall-${k + 1}` })),
   );
-  out.push(ided('bb-office-roof', box(of[0] - 0.1, of[1] - 0.1, of[2] + 0.1, of[3] + 0.1, dy + 2.8, dy + 2.95, L.inside)));
+  out.push(
+    ided(
+      'bb-office-roof',
+      box(of[0] - 0.1, of[1] - 0.1, of[2] + 0.1, of[3] + 0.1, dy + 2.8, dy + 2.95, L.inside),
+    ),
+  );
   put('metal-desk', 53.4, 36.6, 'office-desk', 180, dy);
   put('office-chair', 53.4, 35.7, 'office-chair', 0, dy);
   put('desk-with-lamp', 51.4, 30.2, 'office-plan-desk', 90, dy);
@@ -132,9 +148,15 @@ export function berthShed({ C }) {
     size: [1.2, dy, 5.12],
     thickness: 0.2,
   });
-  out.push(...railing('bb-ext-landing-rail-e', [S.x1 + 1.45, 13.65], [S.x1 + 1.45, 16.3], dy, L.green));
-  out.push(...railing('bb-ext-landing-rail-n', [S.x1 + 0.15, 13.65], [S.x1 + 1.4, 13.65], dy, L.green));
-  out.push(...railing('bb-ext-stairs-rail', [S.x1 + 1.45, 21.52], [S.x1 + 1.45, 16.45], 0, L.green, dy));
+  out.push(
+    ...railing('bb-ext-landing-rail-e', [S.x1 + 1.45, 13.65], [S.x1 + 1.45, 16.3], dy, L.green),
+  );
+  out.push(
+    ...railing('bb-ext-landing-rail-n', [S.x1 + 0.15, 13.65], [S.x1 + 1.4, 13.65], dy, L.green),
+  );
+  out.push(
+    ...railing('bb-ext-stairs-rail', [S.x1 + 1.45, 21.52], [S.x1 + 1.45, 16.45], 0, L.green, dy),
+  );
 
   // ---------------------------------------------------------------- the gear store
   // under the mezzanine, open to the hall: lashing cages, the slings' rack, the bench
@@ -178,11 +200,27 @@ export function berthShed({ C }) {
   // Runway beams along both long walls, the bridge across the hall over the crated machine,
   // its crab and the hook block hanging over it. All above any reach, drawn.
   const ry = 7.4;
-  out.push(ided('bb-runway-n', drawn(S.x0 + 0.2, S.z0 + 0.1, S.x1 - 0.2, S.z0 + 0.5, ry, ry + 0.5, L.steel)));
-  out.push(ided('bb-runway-s', drawn(S.x0 + 0.2, S.z1 - 0.5, S.x1 - 0.2, S.z1 - 0.1, ry, ry + 0.5, L.steel)));
-  out.push(ided('bb-crane-bridge', drawn(29.6, S.z0 + 0.6, 31.2, S.z1 - 0.6, ry + 0.5, ry + 1.2, L.crane)));
-  out.push(ided('bb-crane-end-n', drawn(29.2, S.z0 + 0.1, 31.6, S.z0 + 0.6, ry + 0.5, ry + 1.0, L.crane)));
-  out.push(ided('bb-crane-end-s', drawn(29.2, S.z1 - 0.6, 31.6, S.z1 - 0.1, ry + 0.5, ry + 1.0, L.crane)));
+  out.push(
+    ided(
+      'bb-runway-n',
+      drawn(S.x0 + 0.2, S.z0 + 0.1, S.x1 - 0.2, S.z0 + 0.5, ry, ry + 0.5, L.steel),
+    ),
+  );
+  out.push(
+    ided(
+      'bb-runway-s',
+      drawn(S.x0 + 0.2, S.z1 - 0.5, S.x1 - 0.2, S.z1 - 0.1, ry, ry + 0.5, L.steel),
+    ),
+  );
+  out.push(
+    ided('bb-crane-bridge', drawn(29.6, S.z0 + 0.6, 31.2, S.z1 - 0.6, ry + 0.5, ry + 1.2, L.crane)),
+  );
+  out.push(
+    ided('bb-crane-end-n', drawn(29.2, S.z0 + 0.1, 31.6, S.z0 + 0.6, ry + 0.5, ry + 1.0, L.crane)),
+  );
+  out.push(
+    ided('bb-crane-end-s', drawn(29.2, S.z1 - 0.6, 31.6, S.z1 - 0.1, ry + 0.5, ry + 1.0, L.crane)),
+  );
   out.push(ided('bb-crane-crab', drawn(29.4, 26.4, 31.4, 28.6, ry + 1.2, ry + 1.8, L.steel)));
   out.push(ided('bb-crane-ropes', drawn(30.35, 27.45, 30.45, 27.55, 4.6, ry + 0.5, L.steel)));
   out.push(ided('bb-crane-hook', drawn(30.1, 27.2, 30.7, 27.8, 4.1, 4.6, L.crane)));
@@ -250,17 +288,29 @@ export function stevedoreTower({ C }) {
   out.push(flight('st-stairs-3', A, 2 * F, true));
   const outer = [T.x0, T.z0, T.x1, T.z1];
   const hole = (lane) => [[sx[0], lane[0], sx[1], lane[1]]];
-  out.push(...union([outer], hole(A), F - 0.2, F, L.slab).map((b, k) => ided(`st-floor-1-${k + 1}`, b)));
-  out.push(...union([outer], [[sx[0], B[0], sx[1], B[1] + 0.2]], 2 * F - 0.2, 2 * F, L.slab).map((b, k) => ided(`st-floor-2-${k + 1}`, b)));
+  out.push(
+    ...union([outer], hole(A), F - 0.2, F, L.slab).map((b, k) => ided(`st-floor-1-${k + 1}`, b)),
+  );
+  out.push(
+    ...union([outer], [[sx[0], B[0], sx[1], B[1] + 0.2]], 2 * F - 0.2, 2 * F, L.slab).map((b, k) =>
+      ided(`st-floor-2-${k + 1}`, b),
+    ),
+  );
   // the third floor: the lookout and its walkway, one slab
-  out.push(...union([outer], hole(A), 3 * F - 0.2, 3 * F, L.slab).map((b, k) => ided(`st-floor-3-${k + 1}`, b)));
+  out.push(
+    ...union([outer], hole(A), 3 * F - 0.2, 3 * F, L.slab).map((b, k) =>
+      ided(`st-floor-3-${k + 1}`, b),
+    ),
+  );
   // rails round each floor's hole, open where its flight arrives, and up each flight's open side
   const mid = (A[1] + B[0]) / 2;
   out.push(...railing('st-rail-1-mid', [sx[0], mid], [sx[1], mid], F, L.steel));
   out.push(...railing('st-rail-1-w', [sx[0] - 0.05, A[0]], [sx[0] - 0.05, A[1]], F, L.steel));
   out.push(...railing('st-rail-2-mid', [sx[0], mid], [sx[1], mid], 2 * F, L.steel));
   out.push(...railing('st-rail-2-s', [sx[0], B[1] + 0.25], [sx[1], B[1] + 0.25], 2 * F, L.steel));
-  out.push(...railing('st-rail-2-e', [sx[1] + 0.05, B[0]], [sx[1] + 0.05, B[1] + 0.2], 2 * F, L.steel));
+  out.push(
+    ...railing('st-rail-2-e', [sx[1] + 0.05, B[0]], [sx[1] + 0.05, B[1] + 0.2], 2 * F, L.steel),
+  );
   out.push(...railing('st-rail-3-mid', [sx[0], mid], [sx[1], mid], 3 * F, L.steel));
   // (the lookout's west wall closes the third floor's hole at its west end)
   out.push(...railing('st-rail-f1', [sx[1], B[1] + 0.1], [sx[0], B[1] + 0.1], F, L.steel, 2 * F));
@@ -283,7 +333,12 @@ export function stevedoreTower({ C }) {
     }).map((n, k) => (n.id ? n : { ...n, id: `st-cab-wall-${k + 1}` })),
   );
   // its roof overhangs as a sunshade, out of a jump's reach from the walkway's rail
-  out.push(ided('st-cab-roof', box(cab[0] - 0.5, cab[1] - 0.5, cab[2] + 0.5, cab[3] + 0.5, cy + 2.8, cy + 3.0, L.render)));
+  out.push(
+    ided(
+      'st-cab-roof',
+      box(cab[0] - 0.5, cab[1] - 0.5, cab[2] + 0.5, cab[3] + 0.5, cy + 2.8, cy + 3.0, L.render),
+    ),
+  );
   // the walkway's rail round the edge, open on the east to the outside stair's landing
   const e = 0.05;
   out.push(...railing('st-walk-rail-n', [T.x0 + e, T.z0 + e], [T.x1 - e, T.z0 + e], cy, L.green));
@@ -314,18 +369,58 @@ export function stevedoreTower({ C }) {
   out.push(ided('st-ext-landing-2', box(xi[0], zs[1], xe, T.z1, 2 * F - 0.2, 2 * F, L.steel)));
   out.push(ided('st-ext-landing-3', box(xi[0], T.z0, xe, zs[0], 3 * F - 0.2, 3 * F, L.steel)));
   for (const [k, y] of [F, 3 * F].entries()) {
-    out.push(...railing(`st-ext-rail-n-${2 * k + 1}`, [xi[0], T.z0 + e], [xe - e, T.z0 + e], y, L.green));
-    out.push(...railing(`st-ext-rail-e-${2 * k + 1}`, [xe - e, T.z0 + e], [xe - e, zs[0] - 0.1], y, L.green));
+    out.push(
+      ...railing(`st-ext-rail-n-${2 * k + 1}`, [xi[0], T.z0 + e], [xe - e, T.z0 + e], y, L.green),
+    );
+    out.push(
+      ...railing(
+        `st-ext-rail-e-${2 * k + 1}`,
+        [xe - e, T.z0 + e],
+        [xe - e, zs[0] - 0.1],
+        y,
+        L.green,
+      ),
+    );
   }
   out.push(...railing('st-ext-rail-s-2', [xi[0], T.z1 - e], [xe - e, T.z1 - e], 2 * F, L.green));
-  out.push(...railing('st-ext-rail-e-2', [xe - e, zs[1] + 0.1], [xe - e, T.z1 - e], 2 * F, L.green));
+  out.push(
+    ...railing('st-ext-rail-e-2', [xe - e, zs[1] + 0.1], [xe - e, T.z1 - e], 2 * F, L.green),
+  );
   // the top landing's edge over the outer lane (a storey's drop to its flight)
-  out.push(...railing('st-ext-rail-s-3', [xo[0] - 0.05, zs[0] + 0.05], [xe - e, zs[0] + 0.05], 3 * F, L.green));
+  out.push(
+    ...railing(
+      'st-ext-rail-s-3',
+      [xo[0] - 0.05, zs[0] + 0.05],
+      [xe - e, zs[0] + 0.05],
+      3 * F,
+      L.green,
+    ),
+  );
   // up each flight's open sides: the outer flight both sides, the inner ones their outer side
   out.push(...railing('st-ext-run-rail-2', [xe - e, zs[0]], [xe - e, zs[1]], F, L.green, 2 * F));
-  out.push(...railing('st-ext-run-rail-2i', [xo[0] - 0.08, zs[0]], [xo[0] - 0.08, zs[1]], F, L.green, 2 * F));
-  out.push(...railing('st-ext-run-rail-1', [xi[1] + 0.08, zs[1]], [xi[1] + 0.08, zs[0]], 0, L.green, F));
-  out.push(...railing('st-ext-run-rail-3', [xi[1] + 0.08, zs[1]], [xi[1] + 0.08, zs[0]], 2 * F, L.green, 3 * F));
+  out.push(
+    ...railing(
+      'st-ext-run-rail-2i',
+      [xo[0] - 0.08, zs[0]],
+      [xo[0] - 0.08, zs[1]],
+      F,
+      L.green,
+      2 * F,
+    ),
+  );
+  out.push(
+    ...railing('st-ext-run-rail-1', [xi[1] + 0.08, zs[1]], [xi[1] + 0.08, zs[0]], 0, L.green, F),
+  );
+  out.push(
+    ...railing(
+      'st-ext-run-rail-3',
+      [xi[1] + 0.08, zs[1]],
+      [xi[1] + 0.08, zs[0]],
+      2 * F,
+      L.green,
+      3 * F,
+    ),
+  );
 
   // ---------------------------------------------------------------- the rooms
   // Ground: the muster room, lockers along the back, benches, the jobs board by the door.

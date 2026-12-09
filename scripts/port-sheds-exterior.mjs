@@ -52,33 +52,51 @@ export function shedExterior(id, nodes, o) {
   const put = (node, name) => out.push({ id: `${id}-ext-${name}-${++k}`, ...node });
   const byId = (i) => nodes.find((q) => q.id === i);
   /** A box node's [x0, z0, x1, z1, bottom, top]. */
-  const extent = (q) => [q.pos[0] - q.size[0] / 2, q.pos[2] - q.size[2] / 2, q.pos[0] + q.size[0] / 2, q.pos[2] + q.size[2] / 2, q.pos[1], q.pos[1] + q.size[1]];
+  const extent = (q) => [
+    q.pos[0] - q.size[0] / 2,
+    q.pos[2] - q.size[2] / 2,
+    q.pos[0] + q.size[0] / 2,
+    q.pos[2] + q.size[2] / 2,
+    q.pos[1],
+    q.pos[1] + q.size[1],
+  ];
   const outer = nodes.filter((w) => w.type === 'wall' && w.color === o.color);
   const cs = (z) => outer.filter((w) => (w.yaw === 90) === z).map((w) => (z ? w.pos[0] : w.pos[2]));
-  const [rx0, rz0, rx1, rz1] = [Math.min(...cs(true)), Math.min(...cs(false)), Math.max(...cs(true)), Math.max(...cs(false))];
+  const [rx0, rz0, rx1, rz1] = [
+    Math.min(...cs(true)),
+    Math.min(...cs(false)),
+    Math.max(...cs(true)),
+    Math.max(...cs(false)),
+  ];
 
-  const walls = outer
-    .map((w) => {
-      const alongZ = w.yaw === 90;
-      const [px, yb, pz] = w.pos;
-      const [len, h, t] = w.size;
-      const mid = alongZ ? pz : px;
-      const c = alongZ ? px : pz;
-      return {
-        alongZ,
-        c,
-        s: Math.sign(c - (alongZ ? (rx0 + rx1) / 2 : (rz0 + rz1) / 2)),
-        a: mid - len / 2,
-        b: mid + len / 2,
-        yb,
-        yt: yb + h,
-        t,
-        ops: (w.openings ?? []).map((q) => {
-          const at = alongZ ? mid - q.along : mid + q.along;
-          return { a: at - q.width / 2, b: at + q.width / 2, bottom: yb + q.bottom, top: yb + q.top, at, w: q.width };
-        }),
-      };
-    });
+  const walls = outer.map((w) => {
+    const alongZ = w.yaw === 90;
+    const [px, yb, pz] = w.pos;
+    const [len, h, t] = w.size;
+    const mid = alongZ ? pz : px;
+    const c = alongZ ? px : pz;
+    return {
+      alongZ,
+      c,
+      s: Math.sign(c - (alongZ ? (rx0 + rx1) / 2 : (rz0 + rz1) / 2)),
+      a: mid - len / 2,
+      b: mid + len / 2,
+      yb,
+      yt: yb + h,
+      t,
+      ops: (w.openings ?? []).map((q) => {
+        const at = alongZ ? mid - q.along : mid + q.along;
+        return {
+          a: at - q.width / 2,
+          b: at + q.width / 2,
+          bottom: yb + q.bottom,
+          top: yb + q.top,
+          at,
+          w: q.width,
+        };
+      }),
+    };
+  });
   /** A skin on a wall's outside over [a, b] along it, [y0, y1] up, standing off p. */
   const skin = (w, a, b, y0, y1, p, col, name) => {
     const f = w.c + (w.s * w.t) / 2;
@@ -88,7 +106,12 @@ export function shedExterior(id, nodes, o) {
   const less = ([a, b], spans) => {
     let r = [[a, b]];
     for (const [s, e] of spans)
-      r = r.flatMap(([p, q]) => [[p, Math.min(q, s)], [Math.max(p, e), q]].filter(([x, y]) => y - x > 0.1));
+      r = r.flatMap(([p, q]) =>
+        [
+          [p, Math.min(q, s)],
+          [Math.max(p, e), q],
+        ].filter(([x, y]) => y - x > 0.1),
+      );
     return r;
   };
   const faceOf = (w) => `${w.alongZ ? 'z' : 'x'}${w.s > 0 ? '+' : '-'}`;
@@ -121,10 +144,33 @@ export function shedExterior(id, nodes, o) {
         skin(w, q.a - 0.3, q.b + 0.3, q.top + 0.05, q.top + 0.55, 0.35, SHED_LOOK.trim, 'shutter');
         skin(w, q.a - 0.18, q.a - 0.02, 0, q.top + 0.05, 0.1, SHED_LOOK.oxide, 'rail');
         skin(w, q.b + 0.02, q.b + 0.18, 0, q.top + 0.05, 0.1, SHED_LOOK.oxide, 'rail');
-        put(w.alongZ ? drawn(w.c - 0.04, q.a, w.c + 0.04, q.b, q.top - 0.9, q.top, SHED_LOOK.trim) : drawn(q.a, w.c - 0.04, q.b, w.c + 0.04, q.top - 0.9, q.top, SHED_LOOK.trim), 'curtain');
+        put(
+          w.alongZ
+            ? drawn(w.c - 0.04, q.a, w.c + 0.04, q.b, q.top - 0.9, q.top, SHED_LOOK.trim)
+            : drawn(q.a, w.c - 0.04, q.b, w.c + 0.04, q.top - 0.9, q.top, SHED_LOOK.trim),
+          'curtain',
+        );
         if (q.top + 1 < w.yt) {
-          skin(w, q.at - 0.25, q.at + 0.25, q.top + 0.75, q.top + 0.95, 0.35, SHED_LOOK.trim, 'floodlight');
-          skin(w, q.at - 0.2, q.at + 0.2, q.top + 0.73, q.top + 0.75, 0.32, '#f2ecd0', 'floodlight-lens');
+          skin(
+            w,
+            q.at - 0.25,
+            q.at + 0.25,
+            q.top + 0.75,
+            q.top + 0.95,
+            0.35,
+            SHED_LOOK.trim,
+            'floodlight',
+          );
+          skin(
+            w,
+            q.at - 0.2,
+            q.at + 0.2,
+            q.top + 0.73,
+            q.top + 0.75,
+            0.32,
+            '#f2ecd0',
+            'floodlight-lens',
+          );
         }
       } else if (q.top < 2.6) {
         skin(w, q.a - 0.35, q.b + 0.35, q.top + 0.25, q.top + 0.35, 0.8, SHED_LOOK.trim, 'canopy');
@@ -159,9 +205,23 @@ export function shedExterior(id, nodes, o) {
   });
   const P3 = (a, [b, y]) => (ax ? [a, y, b] : [b, y, a]);
   for (let i = 0; i < N; i++)
-    put(along(P3(am, [arch[i][0], arch[i][1] + 0.07]), P3(am, [arch[i + 1][0], arch[i + 1][1] + 0.07]), a1 - a0, 0.12, SHED_LOOK.roof, { collide: true }), 'roof');
+    put(
+      along(
+        P3(am, [arch[i][0], arch[i][1] + 0.07]),
+        P3(am, [arch[i + 1][0], arch[i + 1][1] + 0.07]),
+        a1 - a0,
+        0.12,
+        SHED_LOOK.roof,
+        { collide: true },
+      ),
+      'roof',
+    );
   // the arched ends, layer by layer up to the crown, over the end walls
-  const ends = walls.filter((w) => (ax ? w.alongZ : !w.alongZ) && Math.abs(w.c - (w.s > 0 ? (ax ? rx1 : rz1) : ax ? rx0 : rz0)) < 0.01);
+  const ends = walls.filter(
+    (w) =>
+      (ax ? w.alongZ : !w.alongZ) &&
+      Math.abs(w.c - (w.s > 0 ? (ax ? rx1 : rz1) : ax ? rx0 : rz0)) < 0.01,
+  );
   for (const w of ends)
     for (let i = 0; i < N / 2; i++) {
       const [hw0, hw1] = [bm - arch[i][0], bm - arch[i + 1][0]];
@@ -169,18 +229,32 @@ export function shedExterior(id, nodes, o) {
       const t = 0.12;
       put(
         ax
-          ? drawn(w.c - t / 2, bm - hw0, w.c + t / 2, bm + hw0, y0, y1, o.color, { top: [t, 2 * hw1] })
-          : drawn(bm - hw0, w.c - t / 2, bm + hw0, w.c + t / 2, y0, y1, o.color, { top: [2 * hw1, t] }),
+          ? drawn(w.c - t / 2, bm - hw0, w.c + t / 2, bm + hw0, y0, y1, o.color, {
+              top: [t, 2 * hw1],
+            })
+          : drawn(bm - hw0, w.c - t / 2, bm + hw0, w.c + t / 2, y0, y1, o.color, {
+              top: [2 * hw1, t],
+            }),
         'arch-end',
       );
     }
   // a rib along the crown, gutters under the eaves, downpipes from them near the ends
   const crown = arch[N / 2][1] + 0.13;
-  put(ax ? drawn(a0, bm - 0.12, a1, bm + 0.12, crown, crown + 0.15, SHED_LOOK.trim) : drawn(bm - 0.12, a0, bm + 0.12, a1, crown, crown + 0.15, SHED_LOOK.trim), 'crown');
+  put(
+    ax
+      ? drawn(a0, bm - 0.12, a1, bm + 0.12, crown, crown + 0.15, SHED_LOOK.trim)
+      : drawn(bm - 0.12, a0, bm + 0.12, a1, crown, crown + 0.15, SHED_LOOK.trim),
+    'crown',
+  );
   (o.gutters ?? [true, true]).forEach((on, side) => {
     if (!on) return;
     const [g0, g1] = side ? [b1 + 0.02, b1 + 0.22] : [b0 - 0.22, b0 - 0.02];
-    put(ax ? drawn(a0, g0, a1, g1, top - 0.28, top - 0.03, SHED_LOOK.oxide) : drawn(g0, a0, g1, a1, top - 0.28, top - 0.03, SHED_LOOK.oxide), 'gutter');
+    put(
+      ax
+        ? drawn(a0, g0, a1, g1, top - 0.28, top - 0.03, SHED_LOOK.oxide)
+        : drawn(g0, a0, g1, a1, top - 0.28, top - 0.03, SHED_LOOK.oxide),
+      'gutter',
+    );
     // the eave's wall: its face, and the pipes clear of its openings
     const w = walls.find((q) => (ax ? !q.alongZ : q.alongZ) && q.s === (side ? 1 : -1));
     if (!w) return;
@@ -188,7 +262,12 @@ export function shedExterior(id, nodes, o) {
     for (const at of [a0 + 1.3, a1 - 1.3]) {
       if (w.ops.some((q) => at > q.a - 0.8 && at < q.b + 0.8)) continue;
       const [p0, p1] = [Math.min(f, f + w.s * 0.12), Math.max(f, f + w.s * 0.12)];
-      put(ax ? drawn(at - 0.06, p0, at + 0.06, p1, 0.05, top - 0.32, SHED_LOOK.trim) : drawn(p0, at - 0.06, p1, at + 0.06, 0.05, top - 0.32, SHED_LOOK.trim), 'downpipe');
+      put(
+        ax
+          ? drawn(at - 0.06, p0, at + 0.06, p1, 0.05, top - 0.32, SHED_LOOK.trim)
+          : drawn(p0, at - 0.06, p1, at + 0.06, 0.05, top - 0.32, SHED_LOOK.trim),
+        'downpipe',
+      );
     }
   });
 
@@ -199,7 +278,10 @@ export function shedExterior(id, nodes, o) {
     const posts = postNodes.map((q) => q.pos[2]);
     const postX = postNodes[0].pos[0];
     const postC = postNodes[0].color;
-    put(drawn(x1 + 0.02, z0 - 0.08, x1 + 0.1, z1 + 0.08, y - 0.15, y + 0.4, SHED_LOOK.oxide), 'bay-fascia');
+    put(
+      drawn(x1 + 0.02, z0 - 0.08, x1 + 0.1, z1 + 0.08, y - 0.15, y + 0.4, SHED_LOOK.oxide),
+      'bay-fascia',
+    );
     for (const [p, q] of [
       [z0 - 0.1, z0 - 0.02],
       [z1 + 0.02, z1 + 0.1],
@@ -210,7 +292,10 @@ export function shedExterior(id, nodes, o) {
       for (const dz of [-1, 1]) {
         const zb = z + dz * 1.3;
         if (zb < z0 + 0.4 || zb > z1 - 0.4) continue;
-        put(along([postX, y - 1.6, z + dz * 0.22], [postX, y - 0.08, zb], 0.12, 0.12, postC), 'bay-brace');
+        put(
+          along([postX, y - 1.6, z + dz * 0.22], [postX, y - 0.08, zb], 0.12, 0.12, postC),
+          'bay-brace',
+        );
       }
   }
   return out;

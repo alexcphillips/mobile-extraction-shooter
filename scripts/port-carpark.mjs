@@ -347,7 +347,7 @@ export function carPark({ C, at }) {
  * column guards, ceiling lights and exit signs; bay lines on the roof. Drawn, except the
  * columns (they look structural) and the pylon's post.
  */
-function carParkLook({ HX, HZ, CW, CL, cores, sides, RAMP_TOP, openings }) {
+function carParkLook({ HX, HZ, CW, cores, sides, RAMP_TOP, openings }) {
   const out = [];
   let k = 0;
   const put = (node) => out.push({ id: `carpark-look-${++k}`, ...node });

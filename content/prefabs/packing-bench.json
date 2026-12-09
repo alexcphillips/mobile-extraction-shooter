@@ -1,1 +1,110 @@
-{"formatVersion": 3, "id": "packing-bench", "name": "Packing bench", "tags": ["industrial", "store"], "colors": {"frame": "#6d7a86", "top": "#b8a07a", "carton": "#a88a5f", "paper": "#c9ad80", "tape": "#c9a227", "screen": "#2c3e50", "scale": "#d8dde0"}, "nodes": [{"type": "box", "pos": [0, 0.82, 0], "size": [2.0, 0.08, 0.9], "color": "top"}, {"type": "box", "pos": [0, 0.18, 0], "size": [1.9, 0.04, 0.8], "color": "frame"}, {"type": "box", "pos": [0, 0.22, 0.05], "size": [1.6, 0.22, 0.6], "color": "carton", "collide": false}, {"type": "box", "pos": [-0.95, 0, -0.4], "size": [0.05, 0.82, 0.05], "color": "frame", "collide": false}, {"type": "box", "pos": [-0.95, 0, 0.4], "size": [0.05, 0.82, 0.05], "color": "frame", "collide": false}, {"type": "box", "pos": [-0.95, 0.9, -0.42], "size": [0.05, 1.05, 0.05], "color": "frame"}, {"type": "box", "pos": [0.95, 0, -0.4], "size": [0.05, 0.82, 0.05], "color": "frame", "collide": false}, {"type": "box", "pos": [0.95, 0, 0.4], "size": [0.05, 0.82, 0.05], "color": "frame", "collide": false}, {"type": "box", "pos": [0.95, 0.9, -0.42], "size": [0.05, 1.05, 0.05], "color": "frame"}, {"type": "box", "pos": [0, 1.6, -0.3], "size": [1.95, 0.04, 0.3], "color": "frame"}, {"type": "box", "pos": [-0.3, 1.64, -0.3], "size": [1.1, 0.12, 0.26], "color": "carton", "collide": false}, {"type": "cylinder", "pos": [0, 0.45, -0.33], "radius": 0.1, "height": 1.7, "color": "paper", "sides": 8, "roll": 90, "collide": false}, {"type": "box", "pos": [0.55, 0.9, 0.1], "size": [0.4, 0.04, 0.4], "color": "scale", "collide": false}, {"type": "box", "pos": [0.55, 0.94, 0.1], "size": [0.34, 0.22, 0.28], "color": "carton", "collide": false}, {"type": "box", "pos": [-0.5, 0.9, 0.2], "size": [0.18, 0.12, 0.08], "color": "tape", "collide": false}, {"type": "box", "pos": [-0.75, 1.15, -0.25], "size": [0.4, 0.28, 0.03], "color": "screen", "pitch": -10, "collide": false}, {"type": "box", "pos": [-0.75, 0.9, -0.3], "size": [0.04, 0.3, 0.04], "color": "frame", "collide": false}]}
+{
+  "formatVersion": 3,
+  "id": "packing-bench",
+  "name": "Packing bench",
+  "tags": ["industrial", "store"],
+  "colors": {
+    "frame": "#6d7a86",
+    "top": "#b8a07a",
+    "carton": "#a88a5f",
+    "paper": "#c9ad80",
+    "tape": "#c9a227",
+    "screen": "#2c3e50",
+    "scale": "#d8dde0"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0.82, 0], "size": [2.0, 0.08, 0.9], "color": "top" },
+    { "type": "box", "pos": [0, 0.18, 0], "size": [1.9, 0.04, 0.8], "color": "frame" },
+    {
+      "type": "box",
+      "pos": [0, 0.22, 0.05],
+      "size": [1.6, 0.22, 0.6],
+      "color": "carton",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0, -0.4],
+      "size": [0.05, 0.82, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0, 0.4],
+      "size": [0.05, 0.82, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.95, 0.9, -0.42], "size": [0.05, 1.05, 0.05], "color": "frame" },
+    {
+      "type": "box",
+      "pos": [0.95, 0, -0.4],
+      "size": [0.05, 0.82, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0, 0.4],
+      "size": [0.05, 0.82, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.95, 0.9, -0.42], "size": [0.05, 1.05, 0.05], "color": "frame" },
+    { "type": "box", "pos": [0, 1.6, -0.3], "size": [1.95, 0.04, 0.3], "color": "frame" },
+    {
+      "type": "box",
+      "pos": [-0.3, 1.64, -0.3],
+      "size": [1.1, 0.12, 0.26],
+      "color": "carton",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.45, -0.33],
+      "radius": 0.1,
+      "height": 1.7,
+      "color": "paper",
+      "sides": 8,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.9, 0.1],
+      "size": [0.4, 0.04, 0.4],
+      "color": "scale",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.94, 0.1],
+      "size": [0.34, 0.22, 0.28],
+      "color": "carton",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.9, 0.2],
+      "size": [0.18, 0.12, 0.08],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.75, 1.15, -0.25],
+      "size": [0.4, 0.28, 0.03],
+      "color": "screen",
+      "pitch": -10,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.75, 0.9, -0.3],
+      "size": [0.04, 0.3, 0.04],
+      "color": "frame",
+      "collide": false
+    }
+  ]
+}

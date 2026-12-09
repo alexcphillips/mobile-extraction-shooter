@@ -1,4 +1,4 @@
-// The map kit's basic nodes (MK-6, 2026-11-12), moved out of gen-silver-creek.mjs: boxes by
+// The map kit's basic nodes (MK-6, 2026-11-12), boxes by
 // their extents, drawn-only boxes, groups, placed prefabs, labels and shapes tilted along a
 // line. Plain world (or group-local) coordinates: x east, z south, y up. Every map script
 // builds on these; docs/tech/editors.md → Map kit lists the rest of the kit.

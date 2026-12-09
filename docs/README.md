@@ -42,7 +42,7 @@ Each feature doc gets written in its own session: read the code for that feature
   - ☑ [bosses/captain](features/bosses/captain.md): Port's boss, his crew, ambushes and pushing
 - ☐ **inventory-and-gear**: grids, worn gear and rigs, weight, packing, item details
 - ◐ [looting](features/looting.md): loot tables, containers, rolls, item sources (started: only the rules settled so far)
-- ☐ **raids**: raid flow, spawns, waves, zones, extraction, switches, doors
+- ◐ [raids](features/raids.md): raid flow, spawns, waves, zones, extraction, switches, doors (started: extraction only)
 - ☑ [vendors-and-quests](features/vendors-and-quests.md): vendors, barters, rep and levels, quests, XP
 - ☐ **hangar**: the base between raids
 - ☐ **profile-and-server**: accounts, saves, wipes, social, admin
@@ -55,6 +55,7 @@ Each feature doc gets written in its own session: read the code for that feature
 - ☐ **content-pipeline**: formats, schemas, compile, bundling
 - ☐ **maps/<map>**: one per playable map, covering its layout intent and areas
   - ◐ [maps/port](features/maps/port.md): the six-party harbor map, built from the user's reference image
+  - ◐ [maps/calder](features/maps/calder.md): the five-party beginner map, an abandoned evacuation point in a business district (planned, not built)
 
 ## Other docs (older format, to be trimmed)
 

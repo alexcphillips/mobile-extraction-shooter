@@ -362,7 +362,6 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
   put('office-computer', -53.5, -13.0, 'wh-sb-transport-pc-1', 0, G + 0.76);
   put('office-computer', -49.5, -16.0, 'wh-sb-transport-pc-2', 0, G + 0.76);
   put('notice-board', -51.5, -19.85, 'wh-sb-transport-board', 0, G + 1.2);
-  put('filing-cabinet', -47.2, -18.0, 'wh-sb-transport-files', -90, G);
   // The manager's office.
   put('executive-desk', -51.5, -22.8, 'wh-sb-manager-desk', 90, G);
   put('bookcase-tall', -55.2, -22.5, 'wh-sb-manager-shelves', 90, G);
@@ -370,7 +369,6 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
   put('server-rack', -55.0, -26.0, 'wh-sb-records-server-1', 90, G);
   put('server-rack', -55.0, -27.0, 'wh-sb-records-server-2', 90, G);
   put('filing-cabinet', -52.0, -28.8, 'wh-sb-records-files-1', 0, G);
-  put('filing-cabinet', -51.4, -28.8, 'wh-sb-records-files-2', 0, G);
   return n;
 }
 
@@ -539,7 +537,7 @@ function pickTower({ n, put, rail, stairRail }) {
 // ------------------------------------------------------------------ reserve
 // Rows of 9 m racking north to south, back to back, five bays deep: a back aisle along the
 // north wall (stacks against it in turn break its line) and the putaway lane in front.
-function reserve({ n, put, hz }) {
+function reserve({ put, hz }) {
   const ROWS = [-36, -30, -24, -18, -12, -6, 0, 6, 12];
   const zs = [-25.55, -22.65, -19.75, -16.85, -13.95];
   const pick = (r, b, s) =>

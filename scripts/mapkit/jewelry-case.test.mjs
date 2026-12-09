@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { build, lib } from './sim.mjs';
 
 describe('the jewelry case', () => {
-  it("holds its loose roll behind its door: out of reach shut, in reach open", () => {
+  it('holds its loose roll behind its door: out of reach shut, in reach open', () => {
     // on a bench-height block, its door facing +z
     const { map, world } = build([
       { type: 'box', pos: [0, 0, 0], size: [1.2, 0.9, 0.8], color: '#8a6a48' },

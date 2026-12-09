@@ -1,0 +1,532 @@
+{
+  "formatVersion": 3,
+  "id": "subway-car",
+  "name": "Subway car",
+  "tags": ["vehicle", "rail"],
+  "colors": {
+    "body": "#b8bcc0",
+    "end": "#a9adb1",
+    "roof": "#8e9296",
+    "frame": "#2e3134",
+    "floor": "#6c6a64",
+    "seat": "#d09a3a",
+    "stripe": "#5a6fa8",
+    "pole": "#cfd2d4"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0.0, 0.5, 0.0],
+      "size": [18.0, 0.5, 2.6],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.0, 0.0],
+      "size": [18.0, 0.1, 2.8],
+      "color": "floor"
+    },
+    {
+      "type": "box",
+      "pos": [-6.2, 0.12, 0.0],
+      "size": [2.4, 0.38, 2.3],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [6.2, 0.12, 0.0],
+      "size": [2.4, 0.38, 2.3],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-8.025, 1.1, -1.45],
+      "size": [1.75, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-8.025, 2.9, -1.45],
+      "size": [1.75, 0.5, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-8.84, 2.0, -1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-7.21, 2.0, -1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-8.025, 1.62, -1.511],
+      "size": [1.71, 0.1, 0.01],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-8.025, 1.1, -1.145],
+      "size": [1.25, 0.5, 0.49],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [-4.35, 1.1, -1.45],
+      "size": [3.0, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-4.35, 2.9, -1.45],
+      "size": [3.0, 0.5, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-5.79, 2.0, -1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-2.91, 2.0, -1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-4.35, 1.62, -1.511],
+      "size": [2.96, 0.1, 0.01],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-4.35, 1.1, -1.145],
+      "size": [2.5, 0.5, 0.49],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.1, -1.45],
+      "size": [3.1, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 2.9, -1.45],
+      "size": [3.1, 0.5, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-1.49, 2.0, -1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [1.49, 2.0, -1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.62, -1.511],
+      "size": [3.06, 0.1, 0.01],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.1, -1.145],
+      "size": [2.6, 0.5, 0.49],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [4.35, 1.1, -1.45],
+      "size": [3.0, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [4.35, 2.9, -1.45],
+      "size": [3.0, 0.5, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [2.91, 2.0, -1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [5.79, 2.0, -1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [4.35, 1.62, -1.511],
+      "size": [2.96, 0.1, 0.01],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [4.35, 1.1, -1.145],
+      "size": [2.5, 0.5, 0.49],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [8.025, 1.1, -1.45],
+      "size": [1.75, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [8.025, 2.9, -1.45],
+      "size": [1.75, 0.5, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [7.21, 2.0, -1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [8.84, 2.0, -1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [8.025, 1.62, -1.511],
+      "size": [1.71, 0.1, 0.01],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [8.025, 1.1, -1.145],
+      "size": [1.25, 0.5, 0.49],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [-6.5, 3.15, -1.45],
+      "size": [1.3, 0.25, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-2.2, 3.15, -1.45],
+      "size": [1.3, 0.25, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [2.2, 3.15, -1.45],
+      "size": [1.3, 0.25, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [6.5, 3.15, -1.45],
+      "size": [1.3, 0.25, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-8.025, 1.1, 1.45],
+      "size": [1.75, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-8.025, 2.9, 1.45],
+      "size": [1.75, 0.5, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-8.84, 2.0, 1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-7.21, 2.0, 1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-8.025, 1.62, 1.511],
+      "size": [1.71, 0.1, 0.01],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-8.025, 1.1, 1.145],
+      "size": [1.25, 0.5, 0.49],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [-4.35, 1.1, 1.45],
+      "size": [3.0, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-4.35, 2.9, 1.45],
+      "size": [3.0, 0.5, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-5.79, 2.0, 1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-2.91, 2.0, 1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-4.35, 1.62, 1.511],
+      "size": [2.96, 0.1, 0.01],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-4.35, 1.1, 1.145],
+      "size": [2.5, 0.5, 0.49],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.1, 1.45],
+      "size": [3.1, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 2.9, 1.45],
+      "size": [3.1, 0.5, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-1.49, 2.0, 1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [1.49, 2.0, 1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.62, 1.511],
+      "size": [3.06, 0.1, 0.01],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.1, 1.145],
+      "size": [2.6, 0.5, 0.49],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [4.35, 1.1, 1.45],
+      "size": [3.0, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [4.35, 2.9, 1.45],
+      "size": [3.0, 0.5, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [2.91, 2.0, 1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [5.79, 2.0, 1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [4.35, 1.62, 1.511],
+      "size": [2.96, 0.1, 0.01],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [4.35, 1.1, 1.145],
+      "size": [2.5, 0.5, 0.49],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [8.025, 1.1, 1.45],
+      "size": [1.75, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [8.025, 2.9, 1.45],
+      "size": [1.75, 0.5, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [7.21, 2.0, 1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [8.84, 2.0, 1.45],
+      "size": [0.12, 0.9, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [8.025, 1.62, 1.511],
+      "size": [1.71, 0.1, 0.01],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [8.025, 1.1, 1.145],
+      "size": [1.25, 0.5, 0.49],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [-6.5, 3.15, 1.45],
+      "size": [1.3, 0.25, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-2.2, 3.15, 1.45],
+      "size": [1.3, 0.25, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [2.2, 3.15, 1.45],
+      "size": [1.3, 0.25, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [6.5, 3.15, 1.45],
+      "size": [1.3, 0.25, 0.1],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-8.95, 1.1, -0.975],
+      "size": [0.1, 2.3, 1.05],
+      "color": "end"
+    },
+    {
+      "type": "box",
+      "pos": [-8.95, 1.1, 0.975],
+      "size": [0.1, 2.3, 1.05],
+      "color": "end"
+    },
+    {
+      "type": "box",
+      "pos": [-8.95, 3.15, 0.0],
+      "size": [0.1, 0.25, 0.9],
+      "color": "end"
+    },
+    {
+      "type": "box",
+      "pos": [8.95, 1.1, -0.975],
+      "size": [0.1, 2.3, 1.05],
+      "color": "end"
+    },
+    {
+      "type": "box",
+      "pos": [8.95, 1.1, 0.975],
+      "size": [0.1, 2.3, 1.05],
+      "color": "end"
+    },
+    {
+      "type": "box",
+      "pos": [8.95, 3.15, 0.0],
+      "size": [0.1, 0.25, 0.9],
+      "color": "end"
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 3.4, 0.0],
+      "size": [18.0, 0.2, 3.0],
+      "color": "roof"
+    },
+    {
+      "type": "box",
+      "pos": [-6.5, 1.1, 0.0],
+      "size": [0.04, 2.3, 0.04],
+      "color": "pole",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.2, 1.1, 0.0],
+      "size": [0.04, 2.3, 0.04],
+      "color": "pole",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.2, 1.1, 0.0],
+      "size": [0.04, 2.3, 0.04],
+      "color": "pole",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [6.5, 1.1, 0.0],
+      "size": [0.04, 2.3, 0.04],
+      "color": "pole",
+      "collide": false
+    }
+  ]
+}

@@ -100,7 +100,10 @@ export function mergeInputs(queue: PlayerInput[], last: PlayerInput | null): Pla
   const latest = queue[queue.length - 1] ?? last;
   if (!latest) return null;
   // Nothing new: keep moving and holding as before, but don't press anything twice.
-  if (!queue.length) return { ...latest, ...PRESSES, inventory: [] };
+  // The use button is also held at quest spots (holdQuestSpot): a hold carries on until
+  // the next input says it's let go. A tap on a done spot does nothing, so repeating is safe.
+  if (!queue.length)
+    return { ...latest, ...PRESSES, investigate: !!latest.investigate, inventory: [] };
   const inventory: InventoryAction[] = [];
   const merged: PlayerInput = { ...latest, ...PRESSES, inventory };
   const out = merged as unknown as Record<string, unknown>;

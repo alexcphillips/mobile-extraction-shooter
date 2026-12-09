@@ -155,6 +155,13 @@ describe('CollisionWorld tilted boxes', () => {
     expect(w.ceilingAt(0, -2, 0.3, -10)).toBeCloseTo(0.8);
   });
 
+  it('finds the solid under a point (radius 0), not the terrain beneath it', () => {
+    const w = world({ boxes: [slab] });
+    expect(w.groundAt(0, 2, 0, 100)).toBeCloseTo(3.2);
+    // Off its edge, the terrain.
+    expect(w.groundAt(3, 0, 0, 100)).toBeLessThan(1);
+  });
+
   it('slopes across x as well', () => {
     const slope = { top: 2, topX: 0.25, topZ: 0, under: 1, underX: 0.25, underZ: 0 };
     const w = world({ boxes: [{ ...slab, slope }] });

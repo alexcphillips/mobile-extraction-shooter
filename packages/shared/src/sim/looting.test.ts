@@ -6,6 +6,7 @@ import { ITEM_FORMAT_VERSION, noAttachments, type ItemDef } from '../content/ite
 import { CollisionWorld } from '../world/collision-world';
 import { spawnEnemy } from './ai';
 import { createItem } from './create-item';
+import { addGround } from './ground';
 import { equip, heldWeapon, unequip, type ContainerState } from './gear';
 import type { WeaponState } from './weapons';
 import { dealDamage, HEAD } from './health';
@@ -22,7 +23,7 @@ import {
   LOOT_REACH,
   bodyInReach,
 } from './looting';
-import { gearItems, markBrought, settleFound } from './raid';
+import { gearItems, limitFoundTo, markBrought, settleFound } from './raid';
 import { createState, spawnCharacter, type PlayerInput } from './state';
 import { step } from './step';
 import { TEST_ITEMS as items } from './test-items';
@@ -133,7 +134,7 @@ describe('double-tapping gear in a raid', () => {
     const bag = c.gear.backpack!.grid!;
     bag.items.length = 0;
     addItem(items, bag, createItem(items, 'full-helmet'));
-    const { x, y } = bag.items[0];
+    const { x, y } = bag.items[0]!;
     const ref = { owner: self, grid: 'backpack', index: 0, item: 'full-helmet' } as const;
     expect(act({ type: 'quick', from: ref, to: self })).toBe(true);
     expect(c.gear.helmet?.item).toBe('full-helmet');
@@ -216,6 +217,36 @@ describe('found in raid', () => {
     const kept = gearItems(gear);
     expect(kept.find((i) => i.item === 'bandage')?.found).toBeUndefined();
     expect(kept.find((i) => i.item === 'watch')?.found).toBe(true);
+  });
+
+  it('a lost raid brings nothing new out found, the vault included, but keeps what was', () => {
+    const { c, crate, act } = setup();
+    addItem(items, c.gear.backpack!.grid!, { item: 'watch', count: 1, found: true });
+    markBrought(c);
+    addItem(items, crate.grid, createItem(items, 'bandage'));
+    act({ type: 'quick', from: loot('bandage'), to: self });
+    const gear = JSON.parse(JSON.stringify(c.gear)) as typeof c.gear;
+    settleFound(gear, false, false);
+    const kept = gearItems(gear);
+    expect(kept.find((i) => i.item === 'bandage')?.found).toBeUndefined();
+    expect(kept.find((i) => i.item === 'watch')?.found).toBe(true);
+  });
+
+  it('the server keeps no more found items of a kind than went in, after a lost raid', () => {
+    const { c } = setup();
+    c.gear.backpack!.grid!.items.length = 0;
+    const before = JSON.parse(JSON.stringify(c.gear)) as typeof c.gear;
+    addItem(items, before.backpack!.grid!, { item: 'watch', count: 1, found: true });
+    const kept = JSON.parse(JSON.stringify(before)) as typeof c.gear;
+    const bag = kept.backpack!.grid!;
+    addItem(items, bag, { item: 'watch', count: 1, found: true });
+    addItem(items, bag, { item: 'bandage', count: 1, found: true });
+    limitFoundTo(kept, before);
+    expect(bag.items.map((g) => [g.item.item, !!g.item.found])).toEqual([
+      ['watch', true],
+      ['watch', false],
+      ['bandage', false],
+    ]);
   });
 
   it('rounds and parts off a gun are not found, in a raid', () => {
@@ -1101,7 +1132,8 @@ describe('looting', () => {
     expect(heldWeapon(c)).toBeNull();
     expect(state.ground.map((g) => g.item.item)).toEqual(['bandage', 'rifle']);
     // Not back onto the ground, and not from out of reach.
-    const rifle = { owner: ground, ground: 1, item: 'rifle' } as const;
+    const [bandageId, rifleId] = state.ground.map((g) => g.id);
+    const rifle = { owner: ground, ground: rifleId!, item: 'rifle' } as const;
     expect(act({ type: 'quick', from: rifle, to: ground })).toBe(false);
     c.x = 5;
     expect(act({ type: 'quick', from: rifle, to: self })).toBe(false);
@@ -1112,7 +1144,7 @@ describe('looting', () => {
     expect(
       act({
         type: 'move',
-        from: { owner: ground, ground: 0, item: 'bandage' },
+        from: { owner: ground, ground: bandageId!, item: 'bandage' },
         to: { owner: { kind: 'container', id: 'crate' }, grid: 'loot', x: 1, y: 1, rotated: false },
       }),
     ).toBe(true);
@@ -1137,13 +1169,19 @@ describe('looting', () => {
     const { state, c, act } = setup();
     const ground = { kind: 'ground' } as const;
     equip(c, items, 'primary1', createItem(items, 'rifle'));
-    state.ground.push({ item: createItem(items, 'rifle'), x: 0.5, y: 0, z: 0, yaw: 0 });
+    const lying = addGround(state, {
+      item: createItem(items, 'rifle'),
+      x: 0.5,
+      y: 0,
+      z: 0,
+      yaw: 0,
+    });
     const mine = c.gear.primary1;
     const theirs = state.ground[0]!.item;
     expect(
       act({
         type: 'move',
-        from: { owner: ground, ground: 0, item: 'rifle' },
+        from: { owner: ground, ground: lying.id, item: 'rifle' },
         to: { owner: self, slot: 'primary1' },
       }),
     ).toBe(true);
@@ -1158,9 +1196,15 @@ describe('looting', () => {
     fill(c.gear.pockets);
     fill(c.gear.backpack!.grid);
     c.gear.backpack!.grid.items.pop();
-    state.ground.push({ item: createItem(items, 'round', 150), x: 0, y: 0, z: 0, yaw: 0 });
+    const rounds = addGround(state, {
+      item: createItem(items, 'round', 150),
+      x: 0,
+      y: 0,
+      z: 0,
+      yaw: 0,
+    });
     expect(
-      act({ type: 'quick', from: { owner: ground, ground: 0, item: 'round' }, to: self }),
+      act({ type: 'quick', from: { owner: ground, ground: rounds.id, item: 'round' }, to: self }),
     ).toBe(true);
     expect(countOf(c.gear.backpack!.grid, 'round')).toBe(100);
     expect(state.ground[0]!.item.count).toBe(50);

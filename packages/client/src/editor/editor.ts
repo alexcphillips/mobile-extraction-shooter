@@ -19,6 +19,8 @@ import {
   type PrefabFile,
   type PrefabLookup,
   spawnProblems,
+  objectiveMap,
+  objectiveMarkers,
 } from '@mes/shared';
 import * as THREE from 'three';
 import {
@@ -2720,8 +2722,8 @@ export function check(map: MapFile, prefabs: PrefabLookup, file: string): string
     checkLootContainers(compiled);
     for (const q of loadQuests().values()) {
       for (const o of q.objectives) {
-        if (o.type === 'handOver' || o.map !== map.id) continue;
-        for (const id of o.type === 'investigate' ? [o.marker] : o.spots) {
+        if (objectiveMap(o) !== map.id) continue;
+        for (const id of objectiveMarkers(o)) {
           if (!compiled.markers.some((m) => m.type === 'questMarker' && m.id === id))
             return `quest ${q.id} needs quest marker "${id}"`;
         }

@@ -1,0 +1,142 @@
+{
+  "formatVersion": 13,
+  "id": "bottle-of-vodka",
+  "name": "Bottle of vodka",
+  "shortName": "Vodka",
+  "type": "loot",
+  "size": [1, 2],
+  "value": 1100,
+  "weight": 0.9,
+  "rarity": "common",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0, 0.064, 0.064],
+          [0.006, 0.072, 0.072],
+          [0.2, 0.072, 0.072],
+          [0.222, 0.058, 0.058],
+          [0.245, 0.032, 0.032],
+          [0.262, 0.03, 0.03]
+        ],
+        "color": "#c3d6dc",
+        "name": "bottle",
+        "group": "glass"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.0005, 0.067, 0.067],
+          [0.012, 0.073, 0.073]
+        ],
+        "color": "#9fb6bd",
+        "name": "base",
+        "group": "glass"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.256, 0.0336, 0.0336],
+          [0.29, 0.0336, 0.0336],
+          [0.293, 0.028, 0.028]
+        ],
+        "color": "#9a9da1",
+        "name": "cap",
+        "group": "cap"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.257, 0.0356, 0.0356],
+          [0.262, 0.0356, 0.0356]
+        ],
+        "color": "#c4c7ca",
+        "name": "cap ring",
+        "group": "cap"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.055, 0.0736, 0.0736],
+          [0.15, 0.0736, 0.0736]
+        ],
+        "color": "#ece9e2",
+        "name": "label",
+        "group": "label"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.125, 0.0748, 0.0748],
+          [0.14, 0.0748, 0.0748]
+        ],
+        "color": "#b3262a",
+        "name": "label band",
+        "group": "label"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.226, 0.057, 0.057],
+          [0.236, 0.051, 0.051]
+        ],
+        "color": "#b3262a",
+        "name": "neck label",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0229, 0.1, -0.02931],
+        "yaw": 38,
+        "size": [0.03, 0.007, 0.001],
+        "color": "#1d1f21",
+        "name": "name line",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0229, 0.085, -0.02931],
+        "yaw": 38,
+        "size": [0.022, 0.004, 0.001],
+        "color": "#5a5d60",
+        "name": "name line small",
+        "group": "label"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0229, 0.07, -0.02931],
+        "yaw": 38,
+        "pitch": 90,
+        "radius": 0.006,
+        "height": 0.002,
+        "sides": 6,
+        "color": "#b3262a",
+        "name": "crest",
+        "group": "label"
+      }
+    ]
+  }
+}

@@ -237,6 +237,18 @@ export const AI = {
   /** ...and in one go when it's hit. */
   hitFlinch: 3,
   /**
+   * Degrees added to its settled aim error against another AI, not a player (the user's
+   * call: scavs and PMCs fighting each other last longer, so their fights are heard across
+   * the map, and a PMC doesn't clear a place in a few shots). Measured by the raid runner
+   * (client/src/raid-runner.measure.test.ts: fight lengths, and who kills whom).
+   */
+  vsAiError: 1.5,
+  /**
+   * A scav's instead, against another AI: worse than a PMC's, so PMCs win most of their
+   * fights with scavs rather than being ground down by groups of them (the user's call).
+   */
+  scavVsAiError: 3,
+  /**
    * Where on a body it aims (2026-11-08, the user's call: torso and head, not legs): the
    * upper chest, this share of the body's height (1.35 m of a 1.8 m body: the chest zone is
    * 0.85–1.49 m, the forearms of a rifle hold cross it at 1.08–1.31, the legs end at 0.96).
@@ -1452,11 +1464,15 @@ function sprintFar(ai: AiState, d: number, from: number): void {
 /**
  * Whether (x, z) is on its ground (skill.territory): within that of a point of its patrol,
  * or of its spawn without one. Always, for an enemy without a territory.
+ *
+ * With a ground to sense (PT-16, the ship), that zone is its ground all over, and nothing
+ * else is: no reach round its patrol, no roam past it (the user's call: gunfire from the
+ * quay mustn't lure the Captain or his crew off her). Noise off it gets a look, not a
+ * visit; a chase stops at her rail.
  */
 function onGround(ai: AiState, x: number, z: number, beyond = 0): boolean {
   if (ai.skill.territory === undefined) return true;
-  // A ground to sense (PT-16, the ship) is its ground all over, whatever its patrol.
-  if (ai.ground && insideOutline(ai.ground, x, z)) return true;
+  if (ai.ground) return insideOutline(ai.ground, x, z);
   const r = ai.skill.territory + beyond;
   const p = ai.patrol;
   if (p.length === 0) return Math.hypot(x - ai.homeX, z - ai.homeZ) <= r;
@@ -5131,7 +5147,11 @@ function fight(
     ai.reaction -= DT;
     const speed = Math.min(1, Math.hypot(target.vx, target.vz) / MOVEMENT.sprintSpeed);
     const settled =
-      (ai.skill.aimSettled + AI.targetMoveError * speed + (moving ? AI.selfMoveError : 0)) * DEG;
+      (ai.skill.aimSettled +
+        AI.targetMoveError * speed +
+        (moving ? AI.selfMoveError : 0) +
+        (target.ai ? ((ai.faction ?? 'scav') === 'scav' ? AI.scavVsAiError : AI.vsAiError) : 0)) *
+      DEG;
     ai.aimError = settled + (ai.aimError - settled) * Math.exp(-DT / ai.skill.aimSettle);
   }
   aimAt(state, c, ai, tx, ty, tz);

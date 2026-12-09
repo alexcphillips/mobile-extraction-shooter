@@ -13,6 +13,22 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - **Avoidance prices the coarse route too.** Otherwise the corridor would run straight through ground the detailed search would have gone round, and it could no longer leave the corridor to do so.
 - **Static, like the nav grid:** built from it at load, never part of the sim state or of content, and a search allocates nothing.
 
+### Scav slots and groups
+
+- **Scavs come in slots, and a slot is one scav or a group** *(the user's call: groups, not singles, at a map's main places)*. A slot is a `oneOf` sector of enemy spawns or one spawn alone. A spawn's `group` makes its slot a squad that arrives together and walks the patrol behind its leader; each member walks the same patrol, so the rest carry on if the leader dies. A slot fills again only once all of its group is dead, and a fill counts once against the map's `scavPerSlot`, however many came.
+- **Places hold groups; the ground between them holds singles.** A map's main places get groups. Roamers walk out and back along its roads and the land inside its edge, so a player crossing between places can still meet someone late in a raid.
+
+### PMCs over a raid
+
+- **A raid's PMCs needn't all start at the start** *(the user's call)*. A map's `pmcs.late` brings squads in during the raid whenever too few PMCs are alive, at a player spawn out of every player's sight and well away, apart from the living squads. None come in a raid's last minutes, where they'd only arrive to leave. Each gets its leave time from the time left, like the first squads.
+- **PMC squads keep apart for most of a raid and may meet late** *(the user's call: they're to fight the AI, not each other, for most of it)*. Each keeps to its own area, and a stop near a rival squad hardly draws it, for a share of the raid (`ROUTES.areaShare`, `apartShare`), not just its first minutes. A late squad gets an area no living squad holds. After that they go where they like, and PMC meets PMC.
+- **What they're made from is copied into the state**, as for scav waves, so a saved raid and the co-op host need no content to bring one in.
+
+### Fights between AI
+
+- **Scavs and PMCs fight each other slower than they fight you** *(the user's call)*. Against another AI, an enemy's settled aim is worse by `AI.vsAiError`, so their fights last long enough to be heard across the map and a PMC squad doesn't empty a place in a few shots. A scav's is worse than a PMC's (`AI.scavVsAiError`), so PMCs win most of their fights with scavs and live on through the raid, rather than being ground down by groups of them. Against a player, aim is unchanged.
+- **Gunfire carries far past where it's loud** *(the user's call: AI fights heard from a distance)*. Past a shot's own falloff, a muffled report carries on several times further (`DISTANT_SHOT` in `packages/client/src/audio/spatial.ts`), so a fight a few hundred meters off is heard and has a direction. Close in, a shot sounds as it always did. Walls muffle only the near report. Like all sound, this is client only. The AI's own hearing is separate (the map's `hearingScale`).
+
 ### Bosses
 
 - **Each boss with behavior of his own has his own doc** under [bosses/](bosses/): [the Captain](bosses/captain.md).
@@ -32,8 +48,9 @@ Enemies that move and fight through the same simulation as players, on any map, 
 
 - Code: `packages/shared/src/nav/regions.ts` (the graph and its route), `packages/shared/src/nav/path.ts` (`findPath`, the corridor search and smoothing), `packages/shared/src/nav/nav-grid.ts` (builds it, forwards door locks).
 - Tests: `packages/shared/src/nav/regions.test.ts`.
-- Tools: `packages/client/src/path-bench.test.ts`, off by default. With `PATH_BENCH=1` it times random searches on Silver Creek and Port and runs headless peaceful raids on Silver Creek (search cost, ticks, fights, deaths, distance walked). `PATH_BENCH=off` runs the old search for a before and after on the same code.
+- Tools: `packages/client/src/raid-runner.measure.test.ts`, off by default (`RAID_RUN=1`): a peaceful bot loots its way round a map while the raid plays out headless, and it reports how busy that felt (first contact, contact episodes, the longest stretch without one, gunfire heard now and with the distant report, fights between AI and how long they last), patrol stops off the nav grid, and the sim's step time. `VS_AI=0` runs the old aim between AI for a before and after. Use it before and after changing a map's enemies.
+- Tools: `packages/client/src/path-bench.test.ts`, off by default. With `PATH_BENCH=1` it times random searches on Port and runs headless peaceful raids there (search cost, ticks, fights, deaths, distance walked). `PATH_BENCH=off` runs the old search for a before and after on the same code.
 
 ## Open questions
 
-- In headless Silver Creek raids, scavs died less often to PMCs after the coarse graph, and the boss was killed less often. The spread between raids is wide, so it may be chance. Checked: with the old search, PMC leaders walked into the boss's ground (`ROUTES.bossPathRadius`) early in a raid far more often than with the coarse graph, which keeps them round it, so fewer meet the boss. Too few raids with a boss to call it settled; the bench logs it as `bossGround`.
+- In headless raids on a map since removed, scavs died less often to PMCs after the coarse graph, and the boss was killed less often. The spread between raids is wide, so it may be chance. Checked: with the old search, PMC leaders walked into the boss's ground (`ROUTES.bossPathRadius`) early in a raid far more often than with the coarse graph, which keeps them round it, so fewer meet the boss. Too few raids with a boss to call it settled; the bench logs it as `bossGround`.

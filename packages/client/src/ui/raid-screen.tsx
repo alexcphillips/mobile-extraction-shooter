@@ -43,6 +43,7 @@ import {
   type AttachmentSlot,
   type Item,
   type ItemDb,
+  type QuestStack,
   type ItemDef,
   type ItemRef,
   type Owner,
@@ -1358,7 +1359,7 @@ function Ground({ inv }: { inv: InventoryController }): ReactNode {
           return (
             <div
               key={ref.ground}
-              className={`inv-item${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}${holdsFavorite(g.item, favs) ? ' favorite' : ''}`}
+              className={`inv-item${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}${inv.isOpenBag(ref) ? ' open' : ''}${holdsFavorite(g.item, favs) ? ' favorite' : ''}`}
               data-ref={JSON.stringify(ref)}
               data-gun={def.type === 'weapon' || isMagazine(def) ? JSON.stringify(ref) : undefined}
               data-armor={armorOf(def) ? JSON.stringify(ref) : undefined}
@@ -1450,7 +1451,46 @@ function CharacterGrids({
           </div>
         </div>
       )}
+      {vault && !!g.quest?.length && <QuestPouch items={inv.ctx.items} pouch={g.quest} />}
     </>
+  );
+}
+
+/**
+ * The quest pouch (features/vendors-and-quests.md → Quest items): quest items apart from
+ * every grid, shown only. They can't be moved, dropped, sold or vaulted; a banked one is
+ * kept on a death, a new one only once you get out with it.
+ */
+function QuestPouch({ items, pouch }: { items: ItemDb; pouch: readonly QuestStack[] }): ReactNode {
+  return (
+    <div className="inv-section">
+      <h3>Quest items</h3>
+      <div className="inv-slots inv-pouch">
+        {pouch.map((s) => {
+          const item: Item = { item: s.item, count: s.count };
+          const def = itemDef(items, s.item);
+          return (
+            <div key={`${s.item}/${s.banked ? 'b' : 'n'}`} className="inv-slot">
+              <div
+                className="inv-item"
+                title={
+                  s.banked
+                    ? `${def.name}: banked, kept if you die until it's used`
+                    : `${def.name}: get out with it to bank it; lost if you die`
+                }
+                style={{ background: tintOf(def) }}
+              >
+                <ItemArt items={items} item={item} def={def} />
+                <ItemLabel items={items} item={item} def={def} />
+              </div>
+              <span className={`inv-pouch-tag ${s.banked ? 'banked' : ''}`}>
+                {s.banked ? 'Banked' : 'Get out with it'}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 

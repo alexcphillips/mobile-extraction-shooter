@@ -17,7 +17,7 @@ import { entityById, type Character, type EntityId, type SimState } from './stat
  * watched). A squad goes from stop to stop, each picked by weight among those it hasn't
  * been to, favoring a fair walk over the one next door or the far end of the map: a chain
  * of them, made up as it goes, so it can turn towards gunfire. From a time picked at raid
- * start (somewhere between a third and four fifths of the raid) it heads for its
+ * start (ROUTES.leaveShare of the time left, near the end) it heads for its
  * extraction zone after the stop it's at, and with a few minutes left it heads there at
  * once. Each member stands in the zone RAID.extractTime and leaves the raid with what it
  * carries (squads.ts updateSquads).
@@ -73,6 +73,12 @@ export const ROUTES = {
    * counts apartRate as much. They can still meet; PMC against PMC is fine.
    */
   apartFor: 360,
+  /**
+   * ...and for at least this share of the raid (the user's call: PMCs dying to each other
+   * more than to scavs; they're to fight the AI most of the raid and meet late, if at all).
+   * Measured by the raid runner (who kills whom).
+   */
+  apartShare: 0.7,
   apartRadius: 35,
   apartRate: 0.03,
   /**
@@ -95,6 +101,8 @@ export const ROUTES = {
    * outside a squad's area counts apartRate as much.
    */
   areaFor: 300,
+  /** ...and for at least this share of the raid, as apartShare. */
+  areaShare: 0.6,
   bossPathRadius: 20,
   bossPathCost: 3,
   /**
@@ -344,7 +352,7 @@ export function pickStop(state: SimState, sq: SquadState, c: Character, nav: Nav
   const start = state.waves?.start;
   const early =
     start !== undefined &&
-    state.tick - start < ROUTES.apartFor * TICK_RATE &&
+    state.tick - start < raidShare(state, ROUTES.apartFor, ROUTES.apartShare) &&
     (state.squads?.length ?? 0) > 1;
   const bossEarly = start !== undefined && state.tick - start < ROUTES.bossFor * TICK_RATE;
   const areaEarly = inAreaTime(state, sq);
@@ -441,10 +449,21 @@ function nearRival(state: SimState, sq: SquadState, x: number, z: number): boole
   return false;
 }
 
-/** Whether a squad keeps to its own area yet (ROUTES.areaFor after the squads start). */
+/** Whether a squad keeps to its own area yet (ROUTES.areaFor/areaShare after the squads start). */
 function inAreaTime(state: SimState, sq: SquadState): boolean {
   const start = state.waves?.start;
-  return !!sq.area && start !== undefined && state.tick - start < ROUTES.areaFor * TICK_RATE;
+  return (
+    !!sq.area &&
+    start !== undefined &&
+    state.tick - start < raidShare(state, ROUTES.areaFor, ROUTES.areaShare)
+  );
+}
+
+/** Ticks from the squads' start: `seconds`, or `share` of the raid if that's longer. */
+function raidShare(state: SimState, seconds: number, share: number): number {
+  const start = state.waves?.start ?? 0;
+  const length = state.raid ? state.raid.endTick - start : 0;
+  return Math.max(seconds * TICK_RATE, length * share);
 }
 
 /**

@@ -35,7 +35,7 @@ export const raidSchema = z.strictObject({
    */
   dev: z.literal(true).optional(),
   /**
-   * Where it sits in the map list, lowest first (MT-2, 2026-11-09: Silver Creek, the starter
+   * Where it sits in the map list, lowest first (MT-2: the starter
    * map, first); left out, after those that have one. An optional field, so still format 1.
    */
   order: z.int().optional(),

@@ -20,7 +20,7 @@
 import { buildingKit } from './mapkit/building.mjs';
 import { paint, textLength } from './mapkit/lettering.mjs';
 import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
-import { G, U, UT } from './port-barracks.mjs';
+import { U, UT } from './port-barracks.mjs';
 import { CUSTOMS_FRAME, SHED } from './port-customs.mjs';
 import { facade } from './port-works-exterior.mjs';
 
@@ -40,7 +40,13 @@ export const CUSTOMS_LOOK = {
 };
 const L = CUSTOMS_LOOK;
 const HOUSE = { base: L.plinth, band: L.stone, trim: L.trim, roof: L.roof, glass: L.glass };
-const SHED_PALETTE = { base: L.shedBase, band: L.burgundy, trim: L.trim, roof: L.roof, glass: L.glass };
+const SHED_PALETTE = {
+  base: L.shedBase,
+  band: L.burgundy,
+  trim: L.trim,
+  roof: L.roof,
+  glass: L.glass,
+};
 
 /** @param {{ C: Record<string, any>, nodes: any[] }} h */
 export function customsExterior({ C, nodes }) {
@@ -53,9 +59,27 @@ export function customsExterior({ C, nodes }) {
   const house = walls.filter((w) => w.color === C.customs && !onBridge(w) && w.pos[0] > HX0 - 0.2);
   const bridge = walls.filter((w) => w.color === C.customs && onBridge(w));
   const shed = walls.filter((w) => w.color === SHED);
-  out.push(...facade('customs-house-face', [...house, ...rest], { color: C.customs, mid: [236, 103], palette: HOUSE }));
-  out.push(...facade('customs-bridge-face', [...bridge, ...rest], { color: C.customs, mid: [207, 107.25], palette: HOUSE }));
-  out.push(...facade('customs-shed-face', [...shed, ...rest], { color: SHED, mid: [180, 103], palette: SHED_PALETTE }));
+  out.push(
+    ...facade('customs-house-face', [...house, ...rest], {
+      color: C.customs,
+      mid: [236, 103],
+      palette: HOUSE,
+    }),
+  );
+  out.push(
+    ...facade('customs-bridge-face', [...bridge, ...rest], {
+      color: C.customs,
+      mid: [207, 107.25],
+      palette: HOUSE,
+    }),
+  );
+  out.push(
+    ...facade('customs-shed-face', [...shed, ...rest], {
+      color: SHED,
+      mid: [180, 103],
+      palette: SHED_PALETTE,
+    }),
+  );
 
   // ---------------------------------------------------------------- the Customs House
   // The parapet round its roof, with stone coping (out of reach: nothing climbs to the roof).
@@ -70,7 +94,18 @@ export function customsExterior({ C, nodes }) {
     ided(`customs-house-parapet-${k}`, box(a, b, c, d, RT, RT + 0.7, C.customs));
     // the side runs stop short of the front and back ones, so no two lie level over each other
     const side = k === 'w' || k === 'e';
-    ided(`customs-house-coping-${k}`, drawn(a - 0.05, side ? b + 0.06 : b - 0.05, c + 0.05, side ? d - 0.06 : d + 0.05, RT + 0.7, RT + 0.78, L.stone));
+    ided(
+      `customs-house-coping-${k}`,
+      drawn(
+        a - 0.05,
+        side ? b + 0.06 : b - 0.05,
+        c + 0.05,
+        side ? d - 0.06 : d + 0.05,
+        RT + 0.7,
+        RT + 0.78,
+        L.stone,
+      ),
+    );
   }
   // coping on the terrace's parapet (its runs are the builder's: south, west, east either
   // side of the fire escape's landing)
@@ -79,8 +114,13 @@ export function customsExterior({ C, nodes }) {
     const [sx, sy, sz] = p.size;
     // runs along z stop short of the south run's coping at their ends
     const alongZ = sz > sx;
-    const [ez0, ez1] = alongZ ? [z - sz / 2, z + sz / 2 - 0.06] : [z - sz / 2 - 0.05, z + sz / 2 + 0.05];
-    ided(`${p.id}-coping`, drawn(x - sx / 2 - 0.05, ez0, x + sx / 2 + 0.05, ez1, y + sy, y + sy + 0.08, L.stone));
+    const [ez0, ez1] = alongZ
+      ? [z - sz / 2, z + sz / 2 - 0.06]
+      : [z - sz / 2 - 0.05, z + sz / 2 + 0.05];
+    ided(
+      `${p.id}-coping`,
+      drawn(x - sx / 2 - 0.05, ez0, x + sx / 2 + 0.05, ez1, y + sy, y + sy + 0.08, L.stone),
+    );
   }
   // The clock tower over the Long Room's front: stone, a cornice, a pyramid cap, the clock
   // on its south and north faces, the flag. A landmark, seen past the fog.
@@ -88,8 +128,14 @@ export function customsExterior({ C, nodes }) {
   const TT = RT + 4.5;
   const tc = [(tx0 + tx1) / 2, (tz0 + tz1) / 2];
   ided('customs-tower', box(tx0, tz0, tx1, tz1, RT, TT, C.customs, { landmark: true }));
-  ided('customs-tower-band', drawn(tx0 - 0.04, tz0 - 0.04, tx1 + 0.04, tz1 + 0.04, RT + 0.9, RT + 1.1, L.stone));
-  ided('customs-tower-cornice', drawn(tx0 - 0.2, tz0 - 0.2, tx1 + 0.2, tz1 + 0.2, TT, TT + 0.25, L.stone));
+  ided(
+    'customs-tower-band',
+    drawn(tx0 - 0.04, tz0 - 0.04, tx1 + 0.04, tz1 + 0.04, RT + 0.9, RT + 1.1, L.stone),
+  );
+  ided(
+    'customs-tower-cornice',
+    drawn(tx0 - 0.2, tz0 - 0.2, tx1 + 0.2, tz1 + 0.2, TT, TT + 0.25, L.stone),
+  );
   ided('customs-tower-cap', {
     type: 'cylinder',
     pos: [tc[0], r2(TT + 0.25), tc[1]],
@@ -127,24 +173,73 @@ export function customsExterior({ C, nodes }) {
     });
     // the hands at ten to two, drawn just off the face
     const f = r2(z + s * 0.065);
-    ided(`customs-clock-${k}-hour`, drawn(tc[0] - 0.04, Math.min(f, f + s * 0.01), tc[0] + 0.04, Math.max(f, f + s * 0.01), y + 0.95, y + 1.5, L.trim));
-    ided(`customs-clock-${k}-minute`, drawn(tc[0] - 0.7, Math.min(f, f + s * 0.01), tc[0], Math.max(f, f + s * 0.01), y + 1.02, y + 1.08, L.trim));
+    ided(
+      `customs-clock-${k}-hour`,
+      drawn(
+        tc[0] - 0.04,
+        Math.min(f, f + s * 0.01),
+        tc[0] + 0.04,
+        Math.max(f, f + s * 0.01),
+        y + 0.95,
+        y + 1.5,
+        L.trim,
+      ),
+    );
+    ided(
+      `customs-clock-${k}-minute`,
+      drawn(
+        tc[0] - 0.7,
+        Math.min(f, f + s * 0.01),
+        tc[0],
+        Math.max(f, f + s * 0.01),
+        y + 1.02,
+        y + 1.08,
+        L.trim,
+      ),
+    );
   }
   const FT = TT + 2.05;
-  ided('customs-flagpole', { type: 'cylinder', pos: [tc[0], FT, tc[1]], radius: 0.05, height: 3, sides: 6, color: L.trim, collide: false });
-  ided('customs-flag', drawn(tc[0] + 0.05, tc[1] - 0.02, tc[0] + 1.45, tc[1] + 0.02, FT + 2.0, FT + 2.9, L.burgundy));
+  ided('customs-flagpole', {
+    type: 'cylinder',
+    pos: [tc[0], FT, tc[1]],
+    radius: 0.05,
+    height: 3,
+    sides: 6,
+    color: L.trim,
+    collide: false,
+  });
+  ided(
+    'customs-flag',
+    drawn(tc[0] + 0.05, tc[1] - 0.02, tc[0] + 1.45, tc[1] + 0.02, FT + 2.0, FT + 2.9, L.burgundy),
+  );
   // CUSTOMS on the terrace parapet's street face, where the avenue sees it (one sign: another
   // across the Long Room's front stacked over it and read twice)
   const pc = 0.15;
   const pz = HZ1 + 0.1;
-  ided('customs-front-sign-board', drawn(236 - textLength('CUSTOMS', pc) / 2 - 0.3, pz, 236 + textLength('CUSTOMS', pc) / 2 + 0.3, pz + 0.015, U + 0.05, U + 0.95, L.stone));
+  ided(
+    'customs-front-sign-board',
+    drawn(
+      236 - textLength('CUSTOMS', pc) / 2 - 0.3,
+      pz,
+      236 + textLength('CUSTOMS', pc) / 2 + 0.3,
+      pz + 0.015,
+      U + 0.05,
+      U + 0.95,
+      L.stone,
+    ),
+  );
   out.push(
-    ...paint('CUSTOMS', { at: [236, U + 0.12, pz], out: [0, 1], cell: pc, color: L.burgundy }).map((b, k) => ({ id: `customs-front-sign-${k + 1}`, ...b })),
+    ...paint('CUSTOMS', { at: [236, U + 0.12, pz], out: [0, 1], cell: pc, color: L.burgundy }).map(
+      (b, k) => ({ id: `customs-front-sign-${k + 1}`, ...b }),
+    ),
   );
   // the front doors' canopy: broad, cantilevered, a burgundy fascia
   const fz = HZ1 + 0.1;
   ided('customs-front-canopy', drawn(232.3, fz, 239.7, fz + 2.2, 2.78, 2.98, L.stone));
-  ided('customs-front-canopy-fascia', drawn(232.3, fz + 2.2, 239.7, fz + 2.28, 2.72, 3.0, L.burgundy));
+  ided(
+    'customs-front-canopy-fascia',
+    drawn(232.3, fz + 2.2, 239.7, fz + 2.28, 2.72, 3.0, L.burgundy),
+  );
   // roof plant, out of reach
   for (const [k, x, z] of [
     [1, 222, 88],
@@ -162,18 +257,36 @@ export function customsExterior({ C, nodes }) {
   // its overhang reaches over.
   const { roof } = buildingKit({ C });
   const EAVE = UT + 0.5;
-  const { nodes: sheets, ridge } = roof('customs-shed-gable', -SZ1, -SZ0, SX0, HX, EAVE, 12, { roof: L.roof, gable: L.gable });
+  const { nodes: sheets, ridge } = roof('customs-shed-gable', -SZ1, -SZ0, SX0, HX, EAVE, 12, {
+    roof: L.roof,
+    gable: L.gable,
+  });
   out.push({ type: 'group', pos: [0, 0, 0], yaw: 90, nodes: sheets });
   // ridge vents along the ridge, drawn
   const xr = (SX0 + HX) / 2;
   for (let k = 0; k < 6; k++) {
     const z = SZ0 + 4 + k * ((SZ1 - SZ0 - 8) / 5);
-    ided(`customs-shed-vent-${k + 1}`, drawn(xr - 0.45, z - 1, xr + 0.45, z + 1, ridge + 0.02, ridge + 0.4, L.trim));
+    ided(
+      `customs-shed-vent-${k + 1}`,
+      drawn(xr - 0.45, z - 1, xr + 0.45, z + 1, ridge + 0.02, ridge + 0.4, L.trim),
+    );
   }
   // INSPECTION over the south drive-through, on the gable's face
   out.push(
-    ...paint('INSPECTION', { at: [179.8, EAVE + 0.3, SZ1 - 0.01], out: [0, 1], cell: 0.16, color: L.burgundy, off: 0.03 }).map((b, k) => ({ id: `customs-shed-sign-s-${k + 1}`, ...b })),
-    ...paint('INSPECTION', { at: [179.8, EAVE + 0.3, SZ0 + 0.01], out: [0, -1], cell: 0.16, color: L.burgundy, off: 0.03 }).map((b, k) => ({ id: `customs-shed-sign-n-${k + 1}`, ...b })),
+    ...paint('INSPECTION', {
+      at: [179.8, EAVE + 0.3, SZ1 - 0.01],
+      out: [0, 1],
+      cell: 0.16,
+      color: L.burgundy,
+      off: 0.03,
+    }).map((b, k) => ({ id: `customs-shed-sign-s-${k + 1}`, ...b })),
+    ...paint('INSPECTION', {
+      at: [179.8, EAVE + 0.3, SZ0 + 0.01],
+      out: [0, -1],
+      cell: 0.16,
+      color: L.burgundy,
+      off: 0.03,
+    }).map((b, k) => ({ id: `customs-shed-sign-n-${k + 1}`, ...b })),
   );
   // the cladding's panel joints on the shed's ground walls, every 3 m, round the openings
   const mid = [180, 103];
@@ -199,7 +312,9 @@ export function customsExterior({ C, nodes }) {
       const y1 = h - 0.45;
       out.push({
         id: `customs-shed-joint-${++joints}`,
-        ...(alongZ ? drawn(f0, a - 0.04, f1, a + 0.04, 1.15, y1, L.trim) : drawn(a - 0.04, f0, a + 0.04, f1, 1.15, y1, L.trim)),
+        ...(alongZ
+          ? drawn(f0, a - 0.04, f1, a + 0.04, 1.15, y1, L.trim)
+          : drawn(a - 0.04, f0, a + 0.04, f1, 1.15, y1, L.trim)),
       });
     }
   }
@@ -210,6 +325,9 @@ export function customsExterior({ C, nodes }) {
     ['n', BRIDGE[0] - 0.13],
     ['s', BRIDGE[1] + 0.1],
   ])
-    ided(`customs-bridge-fascia-${k}`, drawn(SX1 + 0.1, z, HX0 - 0.1, z + 0.03, U - 0.4, U, L.stone));
+    ided(
+      `customs-bridge-fascia-${k}`,
+      drawn(SX1 + 0.1, z, HX0 - 0.1, z + 0.03, U - 0.4, U, L.stone),
+    );
   return out;
 }

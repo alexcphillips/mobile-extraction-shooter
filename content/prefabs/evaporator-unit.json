@@ -1,1 +1,110 @@
-{"formatVersion": 3, "id": "evaporator-unit", "name": "Evaporator unit (wall-hung)", "tags": ["industrial"], "colors": {"casing": "#d8dde0", "fan": "#3d4148", "fin": "#9aa3a8", "frost": "#eef3f5", "bracket": "#6d7a86"}, "nodes": [{"type": "box", "pos": [0, 0.1, 0.4], "size": [2.4, 0.6, 0.7], "color": "casing", "collide": false}, {"type": "box", "pos": [0, 0.0, 0.42], "size": [2.3, 0.1, 0.62], "color": "fin", "collide": false}, {"type": "box", "pos": [0, 0.7, 0.4], "size": [2.42, 0.04, 0.72], "color": "frost", "collide": false}, {"type": "cylinder", "pos": [-0.75, 0.38, 0.77], "radius": 0.23, "height": 0.04, "color": "fan", "sides": 10, "pitch": 90, "collide": false}, {"type": "cylinder", "pos": [-0.75, 0.39, 0.8], "radius": 0.05, "height": 0.02, "color": "fin", "sides": 6, "pitch": 90, "collide": false}, {"type": "cylinder", "pos": [0, 0.38, 0.77], "radius": 0.23, "height": 0.04, "color": "fan", "sides": 10, "pitch": 90, "collide": false}, {"type": "cylinder", "pos": [0, 0.39, 0.8], "radius": 0.05, "height": 0.02, "color": "fin", "sides": 6, "pitch": 90, "collide": false}, {"type": "cylinder", "pos": [0.75, 0.38, 0.77], "radius": 0.23, "height": 0.04, "color": "fan", "sides": 10, "pitch": 90, "collide": false}, {"type": "cylinder", "pos": [0.75, 0.39, 0.8], "radius": 0.05, "height": 0.02, "color": "fin", "sides": 6, "pitch": 90, "collide": false}, {"type": "box", "pos": [-1.1, 0.7, 0.2], "size": [0.06, 0.25, 0.4], "color": "bracket", "collide": false}, {"type": "box", "pos": [1.1, 0.7, 0.2], "size": [0.06, 0.25, 0.4], "color": "bracket", "collide": false}]}
+{
+  "formatVersion": 3,
+  "id": "evaporator-unit",
+  "name": "Evaporator unit (wall-hung)",
+  "tags": ["industrial"],
+  "colors": {
+    "casing": "#d8dde0",
+    "fan": "#3d4148",
+    "fin": "#9aa3a8",
+    "frost": "#eef3f5",
+    "bracket": "#6d7a86"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0.4],
+      "size": [2.4, 0.6, 0.7],
+      "color": "casing",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.0, 0.42],
+      "size": [2.3, 0.1, 0.62],
+      "color": "fin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, 0.4],
+      "size": [2.42, 0.04, 0.72],
+      "color": "frost",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.38, 0.77],
+      "radius": 0.23,
+      "height": 0.04,
+      "color": "fan",
+      "sides": 10,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.39, 0.8],
+      "radius": 0.05,
+      "height": 0.02,
+      "color": "fin",
+      "sides": 6,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.38, 0.77],
+      "radius": 0.23,
+      "height": 0.04,
+      "color": "fan",
+      "sides": 10,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.39, 0.8],
+      "radius": 0.05,
+      "height": 0.02,
+      "color": "fin",
+      "sides": 6,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.75, 0.38, 0.77],
+      "radius": 0.23,
+      "height": 0.04,
+      "color": "fan",
+      "sides": 10,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.75, 0.39, 0.8],
+      "radius": 0.05,
+      "height": 0.02,
+      "color": "fin",
+      "sides": 6,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0.7, 0.2],
+      "size": [0.06, 0.25, 0.4],
+      "color": "bracket",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0.7, 0.2],
+      "size": [0.06, 0.25, 0.4],
+      "color": "bracket",
+      "collide": false
+    }
+  ]
+}

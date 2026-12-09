@@ -491,3 +491,41 @@
   width: auto;
   background: #181c22;
 }
+
+/* The objective card's kind picker, step, conditions and build stats. */
+.qe-obj-head {
+  align-items: flex-end;
+}
+
+.qe-kind {
+  flex: 1;
+  height: 28px;
+}
+
+.qe-obj-head .ed-num input {
+  width: 40px;
+}
+
+.qe-conditions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px dashed var(--ed-line);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.qe-conditions[open] > summary {
+  margin-bottom: 6px;
+}
+
+.qe-stats .ed-num input {
+  width: 48px;
+}
+
+.qe-stat-name {
+  flex: 1;
+  font-size: 12px;
+  align-self: center;
+}

@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { checkMap } from '../map-overlaps.mjs';
 import { buildingKit } from './building.mjs';
 import { box, group, prefab } from './nodes.mjs';
-import { roomWalls } from './rooms.mjs';
+import { roomWalls, union } from './rooms.mjs';
 
 /** A flat map with these nodes. */
 const mapOf = (nodes) => ({
@@ -85,6 +85,24 @@ describe('the overlap check', () => {
 
   it("passes a building with roomWalls' floor", () => {
     expect(kinds([shed('A', 0, 0, 10, 8)])).not.toContain('bare');
+  });
+
+  // A stairwell down through the floor (Calder's hotel, 2026-12-09): the flight fills it.
+  const stairwell = (stairs) =>
+    group('A', [
+      ...shed('A', 0, 0, 10, 8, 3, false).nodes,
+      ...union([[0, 0, 10, 8]], [[4, 2, 6, 6]], 0, 0.04, '#888888', { collide: false }),
+      ...(stairs
+        ? [{ type: 'stairs', pos: [5, -3, 4], size: [2, 3.04, 4], color: '#777777' }]
+        : []),
+    ]);
+
+  it('passes a stairwell whose flight comes up to the floor', () => {
+    expect(kinds([stairwell(true)])).not.toContain('bare');
+  });
+
+  it('flags the same hole in the floor with no stairs in it', () => {
+    expect(kinds([stairwell(false)])).toContain('bare');
   });
 
   it("flags a building set into another's open bay (a roof on columns, no walls)", () => {

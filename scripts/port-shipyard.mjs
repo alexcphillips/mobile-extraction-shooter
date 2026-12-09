@@ -179,8 +179,18 @@ export function shipyardWorkshop({ C }) {
   rail('ws-balcony-rail-w2', BLANE[1], SPLIT[0]);
   rail('ws-balcony-rail-e', SPLIT[1], DROP[0]);
   rail('ws-balcony-rail-e2', DROP[1], HX - 0.1);
-  n.push(ided('ws-balcony-end-w', box(SPLIT[0] - 0.1, BZ + 0.1, SPLIT[0], LZ - 0.1, U, U + 1.1, C.crane)));
-  n.push(ided('ws-balcony-end-e', box(SPLIT[1], BZ + 0.1, SPLIT[1] + 0.1, LZ - 0.1, U, U + 1.1, C.crane)));
+  n.push(
+    ided(
+      'ws-balcony-end-w',
+      box(SPLIT[0] - 0.1, BZ + 0.1, SPLIT[0], LZ - 0.1, U, U + 1.1, C.crane),
+    ),
+  );
+  n.push(
+    ided(
+      'ws-balcony-end-e',
+      box(SPLIT[1], BZ + 0.1, SPLIT[1] + 0.1, LZ - 0.1, U, U + 1.1, C.crane),
+    ),
+  );
   for (let k = 0; k < 9; k++) {
     const x = -38 + k * 9.5;
     if (x > BLANE[0] - 0.6 && x < BLANE[1] + 0.6) continue;
@@ -290,7 +300,6 @@ export function shipyardWorkshop({ C }) {
   n.push(prefab('table-and-chairs', -14, 23, { id: 'ws-break-table' }, U));
   n.push(prefab('vending-machine', -3, 27.4, { id: 'ws-break-vending', yaw: 180 }, U));
   n.push(prefab('metal-desk', 18, 25, { id: 'ws-foreman-desk', yaw: 180 }, U));
-  n.push(prefab('filing-cabinet', 25.4, 20, { id: 'ws-foreman-files', yaw: -90 }, U));
   n.push(prefab('ops-table', 34, 23, { id: 'ws-meeting-table', yaw: 90 }, U));
 
   // The bay: the walk-in hull block long down the bay, its open ends to the bay's, its side
@@ -332,16 +341,41 @@ export function steelShed({ C, w, d, h = 7 }) {
   // Cantilever racks of steel stock in three rows along x, the gaps in each row staggered
   // against the next so no lane runs the shed's length; plate and a forklift between.
   for (const [row, z, runs] of [
-    [1, -5, [[-19, 3], [-5, 2], [8, 3]]],
-    [2, 1, [[-11, 2], [2, 3], [16, 2]]],
-    [3, 7, [[-19, 2], [-6, 3], [11, 3]]],
+    [
+      1,
+      -5,
+      [
+        [-19, 3],
+        [-5, 2],
+        [8, 3],
+      ],
+    ],
+    [
+      2,
+      1,
+      [
+        [-11, 2],
+        [2, 3],
+        [16, 2],
+      ],
+    ],
+    [
+      3,
+      7,
+      [
+        [-19, 2],
+        [-6, 3],
+        [11, 3],
+      ],
+    ],
   ])
     for (const [x0, count] of runs)
       for (let k = 0; k < count; k++)
-        n.push(prefab('steel-stock-rack', x0 + k * 3, z, { id: `ss-rack-${row}-${x0 + 20}-${k + 1}` }));
+        n.push(
+          prefab('steel-stock-rack', x0 + k * 3, z, { id: `ss-rack-${row}-${x0 + 20}-${k + 1}` }),
+        );
   n.push(prefab('plate-stack', -1, -1.6, { id: 'ss-plates-1' }));
   n.push(prefab('plate-stack', 14, 4, { id: 'ss-plates-2' }));
   n.push(prefab('forklift', 6, 4.2, { id: 'ss-forklift', yaw: 90 }));
   return n;
 }
-

@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "bar",
+  "name": "Bar",
+  "rolls": [1, 2],
+  "items": [
+    {
+      "item": "bottle-of-vodka",
+      "weight": 5
+    },
+    {
+      "item": "dark-rum",
+      "weight": 3
+    },
+    {
+      "item": "aged-bourbon",
+      "weight": 1.4
+    },
+    {
+      "item": "vintage-champagne",
+      "weight": 0.4
+    }
+  ]
+}

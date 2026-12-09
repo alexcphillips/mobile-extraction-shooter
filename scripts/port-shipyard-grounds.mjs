@@ -25,13 +25,15 @@ const place = (id, name, x, z, yaw = 0, extra = {}) => prefab(name, x, z, { id, 
 /** A palisade run along x at z from x0, n panels (3.1 m each). */
 function palisade(id, x0, z, count) {
   const n = [];
-  for (let k = 0; k < count; k++) n.push(place(`${id}-${k + 1}`, 'palisade-fence', x0 + 1.55 + k * 3.1, z));
+  for (let k = 0; k < count; k++)
+    n.push(place(`${id}-${k + 1}`, 'palisade-fence', x0 + 1.55 + k * 3.1, z));
   return n;
 }
 /** A palisade run along z at x from z0. */
 function palisadeZ(id, x, z0, count) {
   const n = [];
-  for (let k = 0; k < count; k++) n.push(place(`${id}-${k + 1}`, 'palisade-fence', x, z0 + 1.55 + k * 3.1, 90));
+  for (let k = 0; k < count; k++)
+    n.push(place(`${id}-${k + 1}`, 'palisade-fence', x, z0 + 1.55 + k * 3.1, 90));
   return n;
 }
 
@@ -80,7 +82,10 @@ export function shipyardGrounds() {
       [1, -17.85],
       [2, -16.15],
     ])
-      n.push({ id: `sg-trestle-${k}-leg-${j}`, ...box(x - 0.1, z - 0.05, x + 0.1, z + 0.05, 0, 0.8, steel) });
+      n.push({
+        id: `sg-trestle-${k}-leg-${j}`,
+        ...box(x - 0.1, z - 0.05, x + 0.1, z + 0.05, 0, 0.8, steel),
+      });
   }
   n.push({ id: 'sg-mast', ...box(95, -17.25, 104.4, -16.75, 0.95, 1.45, white) });
   n.push({ id: 'sg-topmast', ...box(104.6, -17.15, 106.5, -16.85, 1.05, 1.35, white) });
@@ -111,13 +116,24 @@ export function shipyardGrounds() {
     [1, -13.6],
     [2, -10.4],
   ])
-    n.push({ id: `sg-sign-post-${k}`, ...box(-53.12, z - 0.12, -52.88, z + 0.12, 0, 2.55, '#3b4044') }); // under the board
+    n.push({
+      id: `sg-sign-post-${k}`,
+      ...box(-53.12, z - 0.12, -52.88, z + 0.12, 0, 2.55, '#3b4044'),
+    }); // under the board
   n.push({ id: 'sg-sign-board', ...drawn(-53.06, -14.8, -52.94, -9.2, 2.7, 3.8, '#3b4044') });
   for (const [x, s] of [
     [-53.06, -1],
     [-52.94, 1],
   ])
-    n.push(...paint('SHIPYARD', { at: [x, 3.0, -12], out: [s, 0], cell: 0.1, color: '#e4e1d8', off: 0.01 }));
+    n.push(
+      ...paint('SHIPYARD', {
+        at: [x, 3.0, -12],
+        out: [s, 0],
+        cell: 0.1,
+        color: '#e4e1d8',
+        off: 0.01,
+      }),
+    );
   n.push({ id: 'sg-sign-stripe', ...drawn(-53.08, -14.8, -52.92, -9.2, 2.55, 2.7, '#7d4636') });
 
   // The south front: the fence, the gate at the main door, a gap for people.

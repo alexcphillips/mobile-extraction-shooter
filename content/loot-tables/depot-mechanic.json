@@ -51,6 +51,14 @@
     {
       "item": "ev-battery",
       "weight": 0.15
+    },
+    {
+      "item": "condenser-coil",
+      "weight": 0.24
+    },
+    {
+      "item": "refrigerant-canister",
+      "weight": 2
     }
   ]
 }

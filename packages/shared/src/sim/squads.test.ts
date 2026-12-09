@@ -304,6 +304,45 @@ describe('PMC squads', () => {
     expect(pmcs(quiet)).toHaveLength(0);
   });
 
+  it("brings late squads in when too few PMCs are alive, spaced out, none near the raid's end", () => {
+    const late = { squads: 2, from: 60, every: 30, floor: 2 };
+    const state = createState(4);
+    const world = makeWorld();
+    const map = mapOf(ring, { count: [2, 2], squads: 1, late });
+    spawnCharacter(state, world, 0, 0, 0, 1);
+    startRaid(state, map, 1200);
+    startEnemies(state, world, map, items, content);
+    const killAll = () => {
+      for (const c of pmcs(state)) c.health.dead = true;
+    };
+    killAll();
+    run(state, world, 58);
+    expect(pmcs(state)).toHaveLength(0);
+    run(state, world, 3);
+    const first = pmcs(state);
+    expect(first.length).toBeGreaterThan(0);
+    // at a spawn well away from you, as one squad
+    for (const c of first) expect(Math.hypot(c.x, c.z)).toBeGreaterThan(PMC_SQUADS.preferDistance);
+    expect(new Set(first.map((c) => c.ai!.squad)).size).toBe(1);
+    killAll();
+    run(state, world, 20);
+    expect(pmcs(state)).toHaveLength(0);
+    run(state, world, 12);
+    expect(pmcs(state).length).toBeGreaterThan(0);
+    killAll();
+    run(state, world, 120);
+    expect(pmcs(state)).toHaveLength(0);
+
+    // none in the raid's last minutes
+    const end = createState(4);
+    spawnCharacter(end, world, 0, 0, 0, 1);
+    startRaid(end, map, PMC_SQUADS.lateCutoff + 30);
+    startEnemies(end, world, map, items, content);
+    for (const c of pmcs(end)) c.health.dead = true;
+    run(end, world, 90);
+    expect(pmcs(end)).toHaveLength(0);
+  });
+
   it('follows its leader in formation, spread out, and stands its own side when it stops', () => {
     const state = createState(3);
     const world = makeWorld(60);

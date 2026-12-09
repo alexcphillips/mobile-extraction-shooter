@@ -4,6 +4,7 @@ import { addItem, createGrid, placeAt, type Grid } from '../inventory/grid';
 import { checkGear, settleBags } from '../profile';
 import { CollisionWorld } from '../world/collision-world';
 import { createItem } from './create-item';
+import { addGround } from './ground';
 import {
   ARMORED_RIG_WORN,
   BODY_ARMOR_WORN,
@@ -165,8 +166,14 @@ describe('swapping a bag with things in it for an empty one (2026-11-11)', () =>
     const c = spawnCharacter(state, world, 0, 0);
     equip(c, db, 'backpack', createItem(db, 'backpack'));
     fill(db, c.gear.backpack!.grid, 6);
-    state.ground.push({ item: createItem(db, 'small-pack'), x: 0, y: 0, z: 0, yaw: 0 });
-    const from = { owner: { kind: 'ground' as const }, ground: 0, item: 'small-pack' };
+    const lying = addGround(state, {
+      item: createItem(db, 'small-pack'),
+      x: 0,
+      y: 0,
+      z: 0,
+      yaw: 0,
+    });
+    const from = { owner: { kind: 'ground' as const }, ground: lying.id, item: 'small-pack' };
     expect(
       applyInventory(state, c, db, { type: 'move', from, to: { owner: self, slot: 'backpack' } }),
     ).toBe(true);

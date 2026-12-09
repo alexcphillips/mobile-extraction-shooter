@@ -10,6 +10,7 @@ import { createItem } from './create-item';
 import { createWeapon, type WeaponState } from './weapons';
 import { stow } from './gear';
 import { oneOfPicks, unitOf } from './spawn-roll';
+import { addGround } from './ground';
 import type { Character, SimState } from './state';
 
 /*
@@ -202,7 +203,8 @@ export function rollLootSpawns(
     const item = rollItem(items, table(tables, id), state.rng);
     // Rolled either way, so a spot with its own yaw doesn't shift the rolls after it.
     const turn = nextFloat(state.rng) * Math.PI * 2;
-    state.ground.push(
+    addGround(
+      state,
       m.placed
         ? { item, x: m.x, y: m.y, z: m.z, yaw: m.yaw, placed: true }
         : { item, x: m.x, y: m.y, z: m.z, yaw: turn },

@@ -65,7 +65,8 @@ export function woodPieces(kit) {
     // An inset panel down each side, following the taper.
     const z0 = WZ1 + 0.04;
     const z1 = BZ - 0.03;
-    const mid = (z, f) => at(top[1], top[2], z) + (at(bot[1], bot[2], z) - at(top[1], top[2], z)) * f;
+    const mid = (z, f) =>
+      at(top[1], top[2], z) + (at(bot[1], bot[2], z) - at(top[1], top[2], z)) * f;
     prism(
       group,
       'stock panel',
@@ -96,7 +97,14 @@ export function woodPieces(kit) {
     );
     box(group, 'butt trap', [0, top[2] - 0.028, BZ + 0.0062], [0.02, 0.03, 0.0008], RUBBER, hide);
     // A sling slot through the butt, the left side's showing.
-    box(group, 'sling slot', [-(sw(BZ - 0.07) + 0.0002), mid(BZ - 0.07, 0.62), BZ - 0.07], [0.0006, 0.006, 0.026], SLOT, hide);
+    box(
+      group,
+      'sling slot',
+      [-(sw(BZ - 0.07) + 0.0002), mid(BZ - 0.07, 0.62), BZ - 0.07],
+      [0.0006, 0.006, 0.026],
+      SLOT,
+      hide,
+    );
     return BZ + 0.006;
   }
 

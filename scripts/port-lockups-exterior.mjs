@@ -187,7 +187,7 @@ export function courtExterior({ nodes }) {
   put(drawn(px - 0.17, pz - 1.1, px + 0.17, pz + 1.1, 5.0, 5.04, L.cream), 'pole-sign-rule');
   for (const side of [-1, 1]) {
     letters('MOTORS', [px + side * 0.15, 5.3, pz], [side, 0], 0.085, L.cream);
-    letters('TYRES', [px + side * 0.15, 4.62, pz], [side, 0], 0.06, L.cream);
+    letters('TIRES', [px + side * 0.15, 4.62, pz], [side, 0], 0.06, L.cream);
   }
 
   // ---------------------------------------------------------------- the site cabins

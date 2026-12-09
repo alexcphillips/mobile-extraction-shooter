@@ -33,7 +33,14 @@ for (const s of [1, -1])
     box(HG, 'handguard vent', [s * (HW + 0.0002), B + 0.01, z], [0.0006, 0.005, 0.018], SLOT);
 for (const z of [-0.11, -0.15, -0.19])
   box(HG, 'handguard rib', [0, HBOT - 0.0002, z], [0.016, 0.0006, 0.004], POLY_HI);
-const RAIL_X = body.ak.ar.sideRail({ s: 1, x0: HW - 0.0005, y: B - 0.004, z0: -0.195, z1: -0.145, color: POLY });
+const RAIL_X = body.ak.ar.sideRail({
+  s: 1,
+  x0: HW - 0.0005,
+  y: B - 0.004,
+  z0: -0.195,
+  z1: -0.145,
+  color: POLY,
+});
 
 // ================= Pistol grip: raked, swelled at the palm, finger grooves, a dark cap
 const GR = 'grip';
@@ -56,9 +63,16 @@ prism(
 );
 for (let i = 0; i < 3; i++) {
   const t = 0.22 + i * 0.22;
-  box(GR, 'grip groove', [0, y - 0.012 - t * 0.075, z + 0.004 + t * 0.03], [0.018, 0.0016, 0.0016], SLOT, {
-    pitch: -21,
-  });
+  box(
+    GR,
+    'grip groove',
+    [0, y - 0.012 - t * 0.075, z + 0.004 + t * 0.03],
+    [0.018, 0.0016, 0.0016],
+    SLOT,
+    {
+      pitch: -21,
+    },
+  );
 }
 prism(
   GR,
@@ -151,7 +165,13 @@ for (const [name, pts] of [
     ],
   ],
 ])
-  prism(ST, name, pts.map(([yy, zz]) => [yy, zz, 0.013]), STEEL, hide);
+  prism(
+    ST,
+    name,
+    pts.map(([yy, zz]) => [yy, zz, 0.013]),
+    STEEL,
+    hide,
+  );
 extrudeZ(
   ST,
   'butt pad',

@@ -400,6 +400,9 @@ function keepOutOfEarth(c: Character, world: CollisionWorld): void {
   }
 }
 
+/** How far into a solid the capsule may sit and still fit (pushOut leaves it flush). */
+const HEADROOM_CONTACT = 0.01;
+
 /**
  * Whether the capsule fits standing at (x, z): what it would step or land onto there (up
  * to stepUp above its feet) leaves room for its height, by pushOut's rules. Not rising,
@@ -408,7 +411,9 @@ function keepOutOfEarth(c: Character, world: CollisionWorld): void {
 function fitsAt(c: Character, world: CollisionWorld, x: number, z: number): boolean {
   const M = MOVEMENT;
   const y = world.groundAt(x, z, M.radius, c.y + M.stepUp);
-  return y <= c.y || !world.overlaps(x, z, M.radius, y + M.stepUp, y + c.height);
+  // Touching isn't wanting room: pushOut leaves you flush with a wall (a stair's railing),
+  // and counting that as no headroom stopped you dead against it.
+  return y <= c.y || !world.overlaps(x, z, M.radius - HEADROOM_CONTACT, y + M.stepUp, y + c.height);
 }
 
 /**
@@ -769,6 +774,6 @@ function shove(c: Character, dx: number, dz: number, world: CollisionWorld): voi
   keepOutOfDeepWater(c, world);
   keepHeadroom(c, world);
   const t = world.terrain;
-  c.x =Math.max(t.minX + MOVEMENT.radius, Math.min(t.maxX - MOVEMENT.radius, pos.x));
+  c.x = Math.max(t.minX + MOVEMENT.radius, Math.min(t.maxX - MOVEMENT.radius, pos.x));
   c.z = Math.max(t.minZ + MOVEMENT.radius, Math.min(t.maxZ - MOVEMENT.radius, pos.z));
 }

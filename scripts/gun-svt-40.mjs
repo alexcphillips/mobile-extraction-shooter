@@ -68,11 +68,37 @@ for (const s of [1, -1])
     RZ1,
     REC,
   );
-extrudeZ(RA, 'receiver floor', [[-RW + 0.004, B - 0.006], [RW - 0.004, B - 0.006], [RW - 0.004, RBOT], [-RW + 0.004, RBOT]], RZ0, RZ1, REC);
-box(RA, 'bolt carrier', [0, RTOP - 0.0035, (RZ0 + RZ1) / 2 + 0.01], [0.0185, 0.008, RZ1 - RZ0 - 0.07], STEEL);
-box(RA, 'bolt carrier groove', [0, RTOP + 0.0006, (RZ0 + RZ1) / 2 + 0.01], [0.004, 0.0004, RZ1 - RZ0 - 0.08], SLOT);
+extrudeZ(
+  RA,
+  'receiver floor',
+  [
+    [-RW + 0.004, B - 0.006],
+    [RW - 0.004, B - 0.006],
+    [RW - 0.004, RBOT],
+    [-RW + 0.004, RBOT],
+  ],
+  RZ0,
+  RZ1,
+  REC,
+);
+box(
+  RA,
+  'bolt carrier',
+  [0, RTOP - 0.0035, (RZ0 + RZ1) / 2 + 0.01],
+  [0.0185, 0.008, RZ1 - RZ0 - 0.07],
+  STEEL,
+);
+box(
+  RA,
+  'bolt carrier groove',
+  [0, RTOP + 0.0006, (RZ0 + RZ1) / 2 + 0.01],
+  [0.004, 0.0004, RZ1 - RZ0 - 0.08],
+  SLOT,
+);
 box(RA, 'charging handle', [RW + 0.0045, RTOP - 0.004, RZ0 + 0.135], [0.009, 0.006, 0.01], STEEL);
-tubeX(RA, 'charging handle knob', [RW + 0.0105, RTOP - 0.004, RZ0 + 0.135], 0.0046, 0.005, STEEL, { sides: 8 });
+tubeX(RA, 'charging handle knob', [RW + 0.0105, RTOP - 0.004, RZ0 + 0.135], 0.0046, 0.005, STEEL, {
+  sides: 8,
+});
 box(RA, 'ejection port', [RW + 0.0002, B + 0.002, RZ0 + 0.085], [0.0006, 0.01, 0.05], SLOT);
 for (const z of [RZ0 + 0.01, RZ1 - 0.02])
   tubeX(RA, 'pin', [0, B - 0.008, z], 0.0014, 2 * RW + 0.0012, PIN, { sides: 6 });
@@ -97,7 +123,15 @@ const foot = (z0, z1) => {
     z1,
     REC,
   );
-  tubeX(RL, 'rail foot screw', [-(RW + 0.0012), RTOP - 0.0005, (z0 + z1) / 2], 0.0022, 0.0016, PIN, { sides: 6 });
+  tubeX(
+    RL,
+    'rail foot screw',
+    [-(RW + 0.0012), RTOP - 0.0005, (z0 + z1) / 2],
+    0.0022,
+    0.0016,
+    PIN,
+    { sides: 6 },
+  );
 };
 foot(RAIL_Z[0] + 0.004, RAIL_Z[0] + 0.026);
 foot(RAIL_Z[1] - 0.03, RAIL_Z[1] - 0.006);
@@ -122,8 +156,17 @@ ak.railNotch({ REAR_Z });
 tubeZ('barrel', 'barrel', B, RZ0 + 0.01, MUZZLE_Z - 0.0015, 0.0084, STEEL, { sides: 8 });
 tubeZ('gas block', 'gas piston', TUBE_Y, RSB[0] + 0.002, GZ[1] + 0.002, 0.006, STEEL, { sides: 8 });
 const ring = (cx, cy, r, n = 8) => roundOutline(n)(r).map(([x, y]) => [x + cx, y + cy]);
-extrudeZ('gas block', 'gas block', hull2d([...ring(0, B, 0.0112), ...ring(0, TUBE_Y, 0.009)]), GZ[0], GZ[1], STEEL);
-tubeZ('gas block', 'gas regulator', TUBE_Y, GZ[0] - 0.014, GZ[0] + 0.001, 0.0068, STEEL, { sides: 6 });
+extrudeZ(
+  'gas block',
+  'gas block',
+  hull2d([...ring(0, B, 0.0112), ...ring(0, TUBE_Y, 0.009)]),
+  GZ[0],
+  GZ[1],
+  STEEL,
+);
+tubeZ('gas block', 'gas regulator', TUBE_Y, GZ[0] - 0.014, GZ[0] + 0.001, 0.0068, STEEL, {
+  sides: 6,
+});
 tubeX('gas block', 'regulator flat', [0, TUBE_Y, GZ[0] - 0.007], 0.002, 0.0142, PIN, { sides: 6 });
 // The sheet-steel handguard over the piston, a row of long vents down each side.
 const HG_TOP = TUBE_Y + 0.0095;
@@ -148,7 +191,13 @@ const HZ = [GZ[1] + 0.03, RSB[0] - 0.02];
 for (const s of [1, -1])
   for (let i = 0; i < 6; i++) {
     const z = HZ[0] + ((HZ[1] - HZ[0]) * (i + 0.5)) / 6;
-    box('handguard', 'handguard vent', [s * 0.0130, TUBE_Y - 0.0015, z], [0.0006, 0.0055, 0.034], SLOT);
+    box(
+      'handguard',
+      'handguard vent',
+      [s * 0.013, TUBE_Y - 0.0015, z],
+      [0.0006, 0.0055, 0.034],
+      SLOT,
+    );
   }
 bolt.brake({
   B,
@@ -178,7 +227,10 @@ prism(
 wood.band({ z: FZ0 + 0.012, len: 0.024, hw: FW, top: HG_TOP, bot: FBOT(FZ0) - 0.0005 });
 box(ST, 'bayonet lug', [FW + 0.003, B + 0.002, FZ0 + 0.012], [0.004, 0.006, 0.02], STEEL);
 wood.band({ z: -0.27, len: 0.009, hw: FW, top: HG_TOP, bot: FBOT(-0.27), swivel: true });
-tubeZ(ST, 'cleaning rod', B - 0.011, FZ0 + 0.004, RZ0 - 0.015, 0.0021, STEEL, { x: FW + 0.0012, sides: 6 });
+tubeZ(ST, 'cleaning rod', B - 0.011, FZ0 + 0.004, RZ0 - 0.015, 0.0021, STEEL, {
+  x: FW + 0.0012,
+  sides: 6,
+});
 box(ST, 'cleaning rod head', [FW + 0.0012, B - 0.011, FZ0 + 0.001], [0.005, 0.005, 0.006], STEEL);
 prism(
   ST,
@@ -194,10 +246,30 @@ prism(
 box(ST, 'magazine well', [0, BED_BOT - 0.0002, MAG[2]], [0.03, 0.001, 0.096], SLOT);
 // The trigger guard, its front leg the magazine catch.
 const TG = [RZ0 + 0.13, RZ0 + 0.205];
-box('trigger', 'trigger guard', [0, B - 0.0655, (TG[0] + TG[1]) / 2], [0.01, 0.004, TG[1] - TG[0]], STEEL);
-box('trigger', 'magazine catch', [0, (BED_BOT + B - 0.066) / 2, TG[0] + 0.002], [0.009, BED_BOT - B + 0.066, 0.005], STEEL);
-box('trigger', 'trigger guard rear', [0, (BED_BOT + B - 0.066) / 2, TG[1] - 0.002], [0.01, BED_BOT - B + 0.066, 0.005], STEEL);
-box('trigger', 'trigger', [0, BED_BOT - 0.011, TG[0] + 0.03], [0.0045, 0.018, 0.005], STEEL, { pitch: -14 });
+box(
+  'trigger',
+  'trigger guard',
+  [0, B - 0.0655, (TG[0] + TG[1]) / 2],
+  [0.01, 0.004, TG[1] - TG[0]],
+  STEEL,
+);
+box(
+  'trigger',
+  'magazine catch',
+  [0, (BED_BOT + B - 0.066) / 2, TG[0] + 0.002],
+  [0.009, BED_BOT - B + 0.066, 0.005],
+  STEEL,
+);
+box(
+  'trigger',
+  'trigger guard rear',
+  [0, (BED_BOT + B - 0.066) / 2, TG[1] - 0.002],
+  [0.01, BED_BOT - B + 0.066, 0.005],
+  STEEL,
+);
+box('trigger', 'trigger', [0, BED_BOT - 0.011, TG[0] + 0.03], [0.0045, 0.018, 0.005], STEEL, {
+  pitch: -14,
+});
 const BACK = wood.wristButt({
   WZ0: RZ1,
   WZ1: 0.225,

@@ -559,7 +559,11 @@ export function MapTab({ map, sim, player }: Props): ReactNode {
             {
               x: p.x,
               z: northOf(p) - font,
-              text: p.name + away(p.y),
+              text:
+                p.name +
+                (p.pay ? ` · $${p.pay.toLocaleString('en-US')}` : '') +
+                (p.noBackpack ? ' · no backpack' : '') +
+                away(p.y),
               big: false,
               key: `e-${p.id}`,
             },

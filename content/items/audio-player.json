@@ -102,7 +102,7 @@
         "radius": 0.0055,
         "height": 0.0006,
         "color": "#b9bec4",
-        "name": "pad centre",
+        "name": "pad center",
         "group": "controls",
         "sides": 8,
         "yaw": 38

@@ -257,7 +257,7 @@
         "radius": 0.036,
         "height": 0.001,
         "color": "#f1ead8",
-        "name": "chapter centre",
+        "name": "chapter center",
         "group": "dial",
         "pitch": 90,
         "sides": 8,

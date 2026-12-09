@@ -1,1 +1,65 @@
-{"formatVersion": 3, "id": "conveyor-hung", "name": "Hung conveyor", "tags": ["industrial"], "instanced": true, "colors": {"frame": "#6d7a86", "belt": "#2b2d33", "leg": "#4a5058", "guard": "#c9a227", "tote": "#3f6f8f"}, "nodes": [{"type": "box", "pos": [0, 0, 0], "size": [3.0, 0.3, 0.86], "color": "frame", "collide": false}, {"type": "box", "pos": [0, 0.3, 0], "size": [2.98, 0.03, 0.66], "color": "belt", "collide": false}, {"type": "box", "pos": [0, 0.3, -0.4], "size": [3.0, 0.12, 0.06], "color": "guard", "collide": false}, {"type": "box", "pos": [0, 0.3, 0.4], "size": [3.0, 0.12, 0.06], "color": "guard", "collide": false}, {"type": "box", "pos": [-1.2, 0.3, 0], "size": [0.04, 0.55, 0.04], "color": "leg", "collide": false}, {"type": "box", "pos": [1.2, 0.3, 0], "size": [0.04, 0.55, 0.04], "color": "leg", "collide": false}, {"type": "box", "pos": [0.4, 0.33, 0], "size": [0.6, 0.3, 0.4], "color": "tote", "collide": false}]}
+{
+  "formatVersion": 3,
+  "id": "conveyor-hung",
+  "name": "Hung conveyor",
+  "tags": ["industrial"],
+  "instanced": true,
+  "colors": {
+    "frame": "#6d7a86",
+    "belt": "#2b2d33",
+    "leg": "#4a5058",
+    "guard": "#c9a227",
+    "tote": "#3f6f8f"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [3.0, 0.3, 0.86],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [2.98, 0.03, 0.66],
+      "color": "belt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, -0.4],
+      "size": [3.0, 0.12, 0.06],
+      "color": "guard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0.4],
+      "size": [3.0, 0.12, 0.06],
+      "color": "guard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.3, 0],
+      "size": [0.04, 0.55, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 0.3, 0],
+      "size": [0.04, 0.55, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 0.33, 0],
+      "size": [0.6, 0.3, 0.4],
+      "color": "tote",
+      "collide": false
+    }
+  ]
+}

@@ -56,9 +56,22 @@ prism(
   POLY,
 );
 for (const s of [1, -1])
-  box('stock', 'forend edge', [s * (FW - 0.0012), FTOP + 0.0002, (FZ0 + RZ0) / 2], [0.0026, 0.001, RZ0 - FZ0 - 0.03], POLY_HI);
+  box(
+    'stock',
+    'forend edge',
+    [s * (FW - 0.0012), FTOP + 0.0002, (FZ0 + RZ0) / 2],
+    [0.0026, 0.001, RZ0 - FZ0 - 0.03],
+    POLY_HI,
+  );
 box('stock', 'forend groove', [0, FBOT - 0.0002, -0.17], [0.012, 0.001, 0.12], SLOT);
-const RAIL_X = body.ak.ar.sideRail({ s: 1, x0: FW - 0.0025, y: B - 0.012, z0: -0.215, z1: -0.165, color: POLY });
+const RAIL_X = body.ak.ar.sideRail({
+  s: 1,
+  x0: FW - 0.0025,
+  y: B - 0.012,
+  z0: -0.215,
+  z1: -0.165,
+  color: POLY,
+});
 
 // ================= Stock: the grip (stays), then the skeleton butt round its opening
 const ST = 'stock';
@@ -82,7 +95,14 @@ prism(
   POLY,
 );
 for (const s of [1, -1])
-  box(ST, 'grip stipple', [s * (W + 0.0002), RBOT - 0.045, GRIP_Z + 0.033], [0.0006, 0.05, 0.022], '#323539', { pitch: -18 });
+  box(
+    ST,
+    'grip stipple',
+    [s * (W + 0.0002), RBOT - 0.045, GRIP_Z + 0.033],
+    [0.0006, 0.05, 0.022],
+    '#323539',
+    { pitch: -18 },
+  );
 // The wrist from the receiver's back over the opening, the comb along its top.
 prism(
   ST,
@@ -97,7 +117,14 @@ prism(
   POLY,
   hide,
 );
-box(ST, 'comb strip', [0, TOP + 0.0025, (RZ1 + BZ) / 2 + 0.02], [W * 2 - 0.006, 0.0012, BZ - RZ1 - 0.09], POLY_HI, { pitch: -0.7, ...hide });
+box(
+  ST,
+  'comb strip',
+  [0, TOP + 0.0025, (RZ1 + BZ) / 2 + 0.02],
+  [W * 2 - 0.006, 0.0012, BZ - RZ1 - 0.09],
+  POLY_HI,
+  { pitch: -0.7, ...hide },
+);
 prism(
   ST,
   'stock back',

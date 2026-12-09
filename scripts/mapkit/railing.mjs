@@ -14,9 +14,18 @@ export function railing(id, [x0, z0], [x1, z1], y, color, y1 = y) {
   for (let i = 0; i <= k; i++) {
     const t = i / k;
     const [x, z, f] = [x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, y + (y1 - y) * t];
-    out.push({ id: `${id}-post-${i + 1}`, ...box(x - 0.03, z - 0.03, x + 0.03, z + 0.03, f, f + 1, color) });
+    out.push({
+      id: `${id}-post-${i + 1}`,
+      ...box(x - 0.03, z - 0.03, x + 0.03, z + 0.03, f, f + 1, color),
+    });
   }
-  out.push({ id: `${id}-top`, ...along([x0, y + 1.025, z0], [x1, y1 + 1.025, z1], 0.06, 0.05, color, { collide: true }) });
-  out.push({ id: `${id}-mid`, ...along([x0, y + 0.5, z0], [x1, y1 + 0.5, z1], 0.04, 0.04, color, { collide: false }) });
+  out.push({
+    id: `${id}-top`,
+    ...along([x0, y + 1.025, z0], [x1, y1 + 1.025, z1], 0.06, 0.05, color, { collide: true }),
+  });
+  out.push({
+    id: `${id}-mid`,
+    ...along([x0, y + 0.5, z0], [x1, y1 + 0.5, z1], 0.04, 0.04, color, { collide: false }),
+  });
   return out;
 }

@@ -17,6 +17,7 @@ import { MOVEMENT } from './movement';
 import type { InvestigateEvent, LeaveEvent, LeftRaid, RaidState } from './raid';
 import type { RecoilState } from './recoil';
 import type { WavesState } from './waves';
+import type { PmcLateState } from './squads';
 import type { WireEvent } from './wire';
 import type { Poi, SquadState } from './routes';
 import type { ShotEvent } from './weapons';
@@ -155,6 +156,8 @@ export interface Character {
   packing?: Packing;
   /** The switch it's holding the use button on, and for how many seconds so far. */
   switching?: { index: number; held: number };
+  /** Holding the use button at a quest spot (quest-record.ts): its marker and seconds held. */
+  questing?: { marker: string; held: number };
   /** Touching barbed wire last tick (TU-2, sim/wire.ts). Missing (older saves) is false. */
   inWire?: boolean;
   /** Seconds it has stood in an extraction point; 0 when not in one. */
@@ -262,6 +265,8 @@ export interface SimState {
   loot: LootContainer[];
   /** Items lying loose: rolled at loot spawns, dropped, or with nowhere else to go. */
   ground: GroundItem[];
+  /** The next ground item's id (GroundItem.id). */
+  nextGround: number;
   /** Grenades thrown and not yet gone off. */
   grenades: Grenade[];
   /** Smoke grenades' clouds, until they clear (2026-10-31). */
@@ -300,6 +305,8 @@ export interface SimState {
    */
   pois?: Poi[] | null;
   squads?: SquadState[] | null;
+  /** Late PMC squads still to come (sim/squads.ts); missing on maps without them. */
+  pmcLate?: PmcLateState | null;
   /** What happened during the last tick; cleared at the start of each. */
   events: SimEvent[];
 }
@@ -405,6 +412,7 @@ export function createState(seed: number): SimState {
     entities: [],
     loot: [],
     ground: [],
+    nextGround: 1,
     grenades: [],
     smokes: [],
     doors: [],

@@ -289,23 +289,13 @@ describe.skipIf(!BENCH)('path bench', () => {
   if (import.meta.env.PATH_TILE) REGIONS.tile = +import.meta.env.PATH_TILE;
   if (import.meta.env.PATH_GREED) REGIONS.greed = +import.meta.env.PATH_GREED;
   it.skipIf(import.meta.env.PATH_ONLY === 'raids')(
-    'searches on Silver Creek',
-    () => searches('silver-creek'),
-    600_000,
-  );
-  it.skipIf(import.meta.env.PATH_ONLY === 'raids')(
     'searches on Port',
     () => searches('port'),
     600_000,
   );
   it(
-    'raids on Silver Creek',
-    () =>
-      raids(
-        'silver-creek',
-        (import.meta.env.PATH_SEEDS ?? '1,2,3,4,5,6').split(',').map(Number),
-        20,
-      ),
+    'raids on Port',
+    () => raids('port', (import.meta.env.PATH_SEEDS ?? '1,2,3,4,5,6').split(',').map(Number), 20),
     3_600_000,
   );
 });

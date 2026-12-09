@@ -2,9 +2,7 @@
   "formatVersion": 3,
   "id": "plate-rolls",
   "name": "Plate bending rolls",
-  "tags": [
-    "industrial"
-  ],
+  "tags": ["industrial"],
   "colors": {
     "base": "#55595d",
     "machine": "#4d6372",
@@ -19,68 +17,32 @@
   "nodes": [
     {
       "type": "box",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "size": [
-        6,
-        0.3,
-        2.2
-      ],
+      "pos": [0, 0, 0],
+      "size": [6, 0.3, 2.2],
       "color": "base"
     },
     {
       "type": "box",
-      "pos": [
-        -2.5,
-        0.3,
-        0
-      ],
-      "size": [
-        0.8,
-        2.2,
-        1.8
-      ],
+      "pos": [-2.5, 0.3, 0],
+      "size": [0.8, 2.2, 1.8],
       "color": "machine"
     },
     {
       "type": "box",
-      "pos": [
-        2.5,
-        0.3,
-        0
-      ],
-      "size": [
-        0.8,
-        1.9,
-        1.8
-      ],
+      "pos": [2.5, 0.3, 0],
+      "size": [0.8, 1.9, 1.8],
       "color": "machine"
     },
     {
       "type": "box",
-      "pos": [
-        -2.5,
-        2.5,
-        0
-      ],
-      "size": [
-        0.9,
-        0.25,
-        1.4
-      ],
+      "pos": [-2.5, 2.5, 0],
+      "size": [0.9, 0.25, 1.4],
       "color": "cap",
       "collide": false
     },
     {
       "type": "cylinder",
-      "pos": [
-        0,
-        -0.55,
-        0
-      ],
+      "pos": [0, -0.55, 0],
       "radius": 0.32,
       "height": 4.2,
       "color": "roll",
@@ -88,11 +50,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [
-        0,
-        -1.25,
-        -0.45
-      ],
+      "pos": [0, -1.25, -0.45],
       "radius": 0.25,
       "height": 4.2,
       "color": "roll",
@@ -100,11 +58,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [
-        0,
-        -1.25,
-        0.45
-      ],
+      "pos": [0, -1.25, 0.45],
       "radius": 0.25,
       "height": 4.2,
       "color": "roll",
@@ -112,25 +66,13 @@
     },
     {
       "type": "box",
-      "pos": [
-        -3.6,
-        0,
-        0
-      ],
-      "size": [
-        1.1,
-        1.4,
-        1.4
-      ],
+      "pos": [-3.6, 0, 0],
+      "size": [1.1, 1.4, 1.4],
       "color": "machine"
     },
     {
       "type": "cylinder",
-      "pos": [
-        -3.6,
-        1.3,
-        0
-      ],
+      "pos": [-3.6, 1.3, 0],
       "radius": 0.32,
       "height": 0.9,
       "color": "motor",
@@ -139,90 +81,42 @@
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        0,
-        -2.025
-      ],
-      "size": [
-        4,
-        1.1,
-        1.55
-      ],
+      "pos": [0, 0, -2.025],
+      "size": [4, 1.1, 1.55],
       "color": "table"
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        1.1,
-        -2
-      ],
-      "size": [
-        3.8,
-        0.05,
-        1.4
-      ],
+      "pos": [0, 1.1, -2],
+      "size": [3.8, 0.05, 1.4],
       "color": "plate",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        1.4,
-        1.5
-      ],
-      "size": [
-        3.8,
-        0.05,
-        1.1
-      ],
+      "pos": [0, 1.4, 1.5],
+      "size": [3.8, 0.05, 1.1],
       "color": "plate",
       "pitch": -30
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        1.95,
-        1.75
-      ],
-      "size": [
-        3.8,
-        0.05,
-        0.8
-      ],
+      "pos": [0, 1.95, 1.75],
+      "size": [3.8, 0.05, 0.8],
       "color": "plate",
       "pitch": -70
     },
     {
       "type": "box",
-      "pos": [
-        3.05,
-        0.4,
-        1.1
-      ],
-      "size": [
-        0.2,
-        1.2,
-        0.3
-      ],
+      "pos": [3.05, 0.4, 1.1],
+      "size": [0.2, 1.2, 0.3],
       "color": "pendant",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        2.2,
-        0.95
-      ],
-      "size": [
-        4.2,
-        0.1,
-        0.1
-      ],
+      "pos": [0, 2.2, 0.95],
+      "size": [4.2, 0.1, 0.1],
       "color": "guard",
       "collide": false
     }

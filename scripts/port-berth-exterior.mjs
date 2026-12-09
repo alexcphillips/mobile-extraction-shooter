@@ -43,15 +43,33 @@ export function withBerthShedOutside(nodes) {
     gable: L.clad,
   });
   out.push(...r.nodes);
-  out.push(ided('bb-ext-roof-fill', drawn(S.x0 - 0.09, S.z0 - 0.1, S.x1 + 0.09, S.z1 + 0.1, top, top + LIFT - 0.08, L.clad)));
+  out.push(
+    ided(
+      'bb-ext-roof-fill',
+      drawn(S.x0 - 0.09, S.z0 - 0.1, S.x1 + 0.09, S.z1 + 0.1, top, top + LIFT - 0.08, L.clad),
+    ),
+  );
   const zc = (S.z0 + S.z1) / 2;
   for (const [k, [a, b]] of [
     [S.x0 + 3, 33],
     [37, S.x1 - 3],
   ].entries())
-    out.push(ided(`bb-ext-vent-${k + 1}`, drawn(a, zc - 0.5, b, zc + 0.5, r.ridge - 0.05, r.ridge + 0.35, P.trim)));
+    out.push(
+      ided(
+        `bb-ext-vent-${k + 1}`,
+        drawn(a, zc - 0.5, b, zc + 0.5, r.ridge - 0.05, r.ridge + 0.35, P.trim),
+      ),
+    );
   // BERTH 3 on the quay face, between the east big door and the gable
-  out.push(...paint('BERTH 3', { at: [47, 2.3, S.z0 - 0.1], out: [0, -1], cell: 0.42, color: P.letters, off: 0.05 }));
+  out.push(
+    ...paint('BERTH 3', {
+      at: [47, 2.3, S.z0 - 0.1],
+      out: [0, -1],
+      cell: 0.42,
+      color: P.letters,
+      off: 0.05,
+    }),
+  );
   return [...nodes, ...out];
 }
 
@@ -66,9 +84,24 @@ export function withTowerOutside(nodes) {
   const o = 0.13;
   for (const [k, y] of [F, 2 * F].entries()) {
     const [y0, y1] = [y - 0.35, y - 0.05];
-    out.push(ided(`st-ext-band-n-${k + 1}`, drawn(T.x0 - o, T.z0 - o, T.x1 + o, T.z0 - 0.1, y0, y1, P.band)));
-    out.push(ided(`st-ext-band-s-${k + 1}`, drawn(T.x0 - o, T.z1 + 0.1, T.x1 + o, T.z1 + o, y0, y1, P.band)));
-    out.push(ided(`st-ext-band-w-${k + 1}`, drawn(T.x0 - o, T.z0 - 0.1, T.x0 - 0.1, T.z1 + 0.1, y0, y1, P.band)));
+    out.push(
+      ided(
+        `st-ext-band-n-${k + 1}`,
+        drawn(T.x0 - o, T.z0 - o, T.x1 + o, T.z0 - 0.1, y0, y1, P.band),
+      ),
+    );
+    out.push(
+      ided(
+        `st-ext-band-s-${k + 1}`,
+        drawn(T.x0 - o, T.z1 + 0.1, T.x1 + o, T.z1 + o, y0, y1, P.band),
+      ),
+    );
+    out.push(
+      ided(
+        `st-ext-band-w-${k + 1}`,
+        drawn(T.x0 - o, T.z0 - 0.1, T.x0 - 0.1, T.z1 + 0.1, y0, y1, P.band),
+      ),
+    );
   }
   // the lookout's sunshade: a green fascia under its roof's edge
   const [c0, c1, c2, c3] = T.cab;
@@ -76,8 +109,18 @@ export function withTowerOutside(nodes) {
   const e = 0.5;
   out.push(ided('st-ext-fascia-n', drawn(c0 - e, c1 - e, c2 + e, c1 - e + 0.04, ...fy, P.band)));
   out.push(ided('st-ext-fascia-s', drawn(c0 - e, c3 + e - 0.04, c2 + e, c3 + e, ...fy, P.band)));
-  out.push(ided('st-ext-fascia-w', drawn(c0 - e, c1 - e + 0.04, c0 - e + 0.04, c3 + e - 0.04, ...fy, P.band)));
-  out.push(ided('st-ext-fascia-e', drawn(c2 + e - 0.04, c1 - e + 0.04, c2 + e, c3 + e - 0.04, ...fy, P.band)));
+  out.push(
+    ided(
+      'st-ext-fascia-w',
+      drawn(c0 - e, c1 - e + 0.04, c0 - e + 0.04, c3 + e - 0.04, ...fy, P.band),
+    ),
+  );
+  out.push(
+    ided(
+      'st-ext-fascia-e',
+      drawn(c2 + e - 0.04, c1 - e + 0.04, c2 + e, c3 + e - 0.04, ...fy, P.band),
+    ),
+  );
   // what it is on a board on the roof, read from the quay and from the land
   const roofTop = 3 * F + 3.0;
   const name = 'STEVEDORES';
@@ -85,14 +128,66 @@ export function withTowerOutside(nodes) {
   const w = textLength(name, cell) + 0.8;
   const xm = (c0 + c2) / 2;
   const zb = c1 + 0.6;
-  out.push(ided('st-ext-sign', drawn(xm - w / 2, zb - 0.06, xm + w / 2, zb + 0.06, roofTop + 0.2, roofTop + 1.35, P.band)));
+  out.push(
+    ided(
+      'st-ext-sign',
+      drawn(xm - w / 2, zb - 0.06, xm + w / 2, zb + 0.06, roofTop + 0.2, roofTop + 1.35, P.band),
+    ),
+  );
   for (const k of [-1, 1])
-    out.push(ided(`st-ext-sign-leg-${k > 0 ? 'e' : 'w'}`, drawn(xm + k * (w / 2 - 0.4) - 0.05, zb - 0.05, xm + k * (w / 2 - 0.4) + 0.05, zb + 0.05, roofTop, roofTop + 0.2, P.trim)));
-  out.push(...paint(name, { at: [xm, roofTop + 0.35, zb - 0.06], out: [0, -1], cell, color: P.letters, off: 0.02 }));
-  out.push(...paint(name, { at: [xm, roofTop + 0.35, zb + 0.06], out: [0, 1], cell, color: P.letters, off: 0.02 }));
+    out.push(
+      ided(
+        `st-ext-sign-leg-${k > 0 ? 'e' : 'w'}`,
+        drawn(
+          xm + k * (w / 2 - 0.4) - 0.05,
+          zb - 0.05,
+          xm + k * (w / 2 - 0.4) + 0.05,
+          zb + 0.05,
+          roofTop,
+          roofTop + 0.2,
+          P.trim,
+        ),
+      ),
+    );
+  out.push(
+    ...paint(name, {
+      at: [xm, roofTop + 0.35, zb - 0.06],
+      out: [0, -1],
+      cell,
+      color: P.letters,
+      off: 0.02,
+    }),
+  );
+  out.push(
+    ...paint(name, {
+      at: [xm, roofTop + 0.35, zb + 0.06],
+      out: [0, 1],
+      cell,
+      color: P.letters,
+      off: 0.02,
+    }),
+  );
   // the radio mast at the lookout's south-west corner, its light
   const [mx, mz] = [c0 + 0.6, c3 - 0.6];
-  out.push({ type: 'cylinder', id: 'st-ext-mast', pos: [mx, roofTop, mz], radius: 0.07, height: 5, color: P.trim, sides: 6, collide: false });
-  out.push({ type: 'cylinder', id: 'st-ext-mast-light', pos: [mx, roofTop + 5, mz], radius: 0.14, height: 0.25, color: '#c23a2a', sides: 8, collide: false });
+  out.push({
+    type: 'cylinder',
+    id: 'st-ext-mast',
+    pos: [mx, roofTop, mz],
+    radius: 0.07,
+    height: 5,
+    color: P.trim,
+    sides: 6,
+    collide: false,
+  });
+  out.push({
+    type: 'cylinder',
+    id: 'st-ext-mast-light',
+    pos: [mx, roofTop + 5, mz],
+    radius: 0.14,
+    height: 0.25,
+    color: '#c23a2a',
+    sides: 8,
+    collide: false,
+  });
   return [...nodes, ...out];
 }

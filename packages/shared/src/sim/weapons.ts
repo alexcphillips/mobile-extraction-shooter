@@ -974,7 +974,7 @@ function finishReload(
       const grid = carriedGrid(c.gear, i);
       if (grid) left = addItem(items, grid, old);
     }
-    if (left > 0) dropItem(state, c, old, world);
+    if (left > 0) dropItem(state, c, old, world, items);
     return;
   }
   const infinite = freeAmmo(c, def);
@@ -991,7 +991,7 @@ function finishReload(
   else w.loaded = round;
   if (out > 0 && !infinite) {
     const rounds = cameOffGun(c, { item: old, count: out });
-    if (stow(c, items, rounds) > 0) dropItem(state, c, rounds, world);
+    if (stow(c, items, rounds) > 0) dropItem(state, c, rounds, world, items);
   }
 }
 

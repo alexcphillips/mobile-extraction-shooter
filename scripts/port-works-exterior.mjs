@@ -53,7 +53,15 @@ export function outerWalls(nodes, color) {
       // openings as spans along the line (z for a yaw-90 wall: along is measured on −z)
       ops: (w.openings ?? []).map((o) => {
         const at = alongZ ? mid - o.along : mid + o.along;
-        return { a: at - o.width / 2, b: at + o.width / 2, bottom: yb + o.bottom, top: yb + o.top, glass: !!o.glass, at, w: o.width };
+        return {
+          a: at - o.width / 2,
+          b: at + o.width / 2,
+          bottom: yb + o.bottom,
+          top: yb + o.top,
+          glass: !!o.glass,
+          at,
+          w: o.width,
+        };
       }),
     });
   }
@@ -87,12 +95,20 @@ export function facade(id, nodes, { color, mid = [0, 0], palette = FACADE }) {
   // dressing (base course, pilasters, canopies) stays off it.
   const slabs = nodes
     .filter((n) => n.type === 'box' && n.size[1] <= 0.5 && n.pos[1] > 1.5 && !n.yaw)
-    .map((n) => [n.pos[0] - n.size[0] / 2, n.pos[2] - n.size[2] / 2, n.pos[0] + n.size[0] / 2, n.pos[2] + n.size[2] / 2, n.pos[1]]);
+    .map((n) => [
+      n.pos[0] - n.size[0] / 2,
+      n.pos[2] - n.size[2] / 2,
+      n.pos[0] + n.size[0] / 2,
+      n.pos[2] + n.size[2] / 2,
+      n.pos[1],
+    ]);
   const indoors = (w, at) => {
     const s = Math.sign((w.alongZ ? w.c - mid[0] : w.c - mid[1]) || 1);
     const o = w.c + s * (w.t / 2 + 0.5);
     const [x, z] = w.alongZ ? [o, at] : [at, o];
-    return slabs.some(([x0, z0, x1, z1, y]) => x > x0 && x < x1 && z > z0 && z < z1 && y < w.yt - 0.5);
+    return slabs.some(
+      ([x0, z0, x1, z1, y]) => x > x0 && x < x1 && z > z0 && z < z1 && y < w.yt - 0.5,
+    );
   };
   // [a, b] split where its outside is indoors, in 1 m steps
   const outdoors = (w, [a, b]) => {
@@ -101,7 +117,10 @@ export function facade(id, nodes, { color, mid = [0, 0], palette = FACADE }) {
     for (let t = a; t <= b + 1e-6; t += Math.min(1, b - a) || 1) {
       const out = !indoors(w, Math.min(t, b));
       if (out && start === null) start = t;
-      if (!out && start !== null) (runs.push([start, t - 0.5]), (start = null));
+      if (!out && start !== null) {
+        runs.push([start, t - 0.5]);
+        start = null;
+      }
     }
     if (start !== null) runs.push([start, b]);
     return runs.filter(([p, q]) => q - p > 0.1);
@@ -114,13 +133,12 @@ export function facade(id, nodes, { color, mid = [0, 0], palette = FACADE }) {
     const f = w.c + s * (w.t / 2); // the outer face
     const [n0, n1] = s > 0 ? [f, f + p] : [f - p, f];
     put(
-      w.alongZ
-        ? drawn(n0, a, n1, b, y0, y1, col, extra)
-        : drawn(a, n0, b, n1, y0, y1, col, extra),
+      w.alongZ ? drawn(n0, a, n1, b, y0, y1, col, extra) : drawn(a, n0, b, n1, y0, y1, col, extra),
     );
   };
   for (const w of walls) {
-    const blocked = (y0, y1) => w.ops.filter((o) => o.bottom < y1 && o.top > y0).map((o) => [o.a - 0.05, o.b + 0.05]);
+    const blocked = (y0, y1) =>
+      w.ops.filter((o) => o.bottom < y1 && o.top > y0).map((o) => [o.a - 0.05, o.b + 0.05]);
     // base course on walls that stand on the ground; the band under the wall's top
     if (w.yb < 0.1)
       for (const run of less([w.a, w.b], blocked(0, BASE)))
@@ -131,16 +149,20 @@ export function facade(id, nodes, { color, mid = [0, 0], palette = FACADE }) {
       const big = o.w >= 4 && o.bottom < w.yb + 0.1;
       const door = doors.some((d) => {
         const [dx, , dz] = d.pos;
-        return Math.abs((w.alongZ ? dx : dz) - w.c) < 0.3 && Math.abs((w.alongZ ? dz : dx) - o.at) < 0.3;
+        return (
+          Math.abs((w.alongZ ? dx : dz) - w.c) < 0.3 && Math.abs((w.alongZ ? dz : dx) - o.at) < 0.3
+        );
       });
       if (o.glass) {
         // a sill and a head
         skin(w, o.a - 0.1, o.b + 0.1, o.bottom - 0.08, o.bottom, 0.1, palette.trim);
-        if (o.top + 0.12 < w.yt - BAND) skin(w, o.a - 0.05, o.b + 0.05, o.top, o.top + 0.1, 0.05, palette.trim);
+        if (o.top + 0.12 < w.yt - BAND)
+          skin(w, o.a - 0.05, o.b + 0.05, o.top, o.top + 0.1, 0.05, palette.trim);
       } else if (big) {
         // the roller shutter: housing over the opening, guide rails each side, the curtain
         // half raised (drawn in the opening, well over head height)
-        if (o.top + 0.7 <= w.yt - BAND) skin(w, o.a - 0.35, o.b + 0.35, o.top + 0.05, o.top + 0.7, 0.4, palette.trim);
+        if (o.top + 0.7 <= w.yt - BAND)
+          skin(w, o.a - 0.35, o.b + 0.35, o.top + 0.05, o.top + 0.7, 0.4, palette.trim);
         skin(w, o.a - 0.2, o.a - 0.02, 0, o.top + 0.05, 0.12, palette.band);
         skin(w, o.b + 0.02, o.b + 0.2, 0, o.top + 0.05, 0.12, palette.band);
         const y0 = Math.max(o.top - 1.1, 4);
@@ -184,10 +206,16 @@ export function facade(id, nodes, { color, mid = [0, 0], palette = FACADE }) {
       const cx = x + sx * 0.2;
       const cz = z + sz * 0.2;
       const hasWall = ground.some((w) =>
-        w.alongZ ? Math.abs(w.c - x) < 0.01 && w.a <= z + 0.01 && w.b >= z - 0.01 : Math.abs(w.c - z) < 0.01 && w.a <= x + 0.01 && w.b >= x - 0.01,
+        w.alongZ
+          ? Math.abs(w.c - x) < 0.01 && w.a <= z + 0.01 && w.b >= z - 0.01
+          : Math.abs(w.c - z) < 0.01 && w.a <= x + 0.01 && w.b >= x - 0.01,
       );
-      const h = ground.filter((w) => (w.alongZ ? Math.abs(w.c - x) < 0.01 : Math.abs(w.c - z) < 0.01)).reduce((m, w) => Math.max(m, w.yt), 0) || top;
-      if (hasWall) put(drawn(cx - 0.07, cz - 0.07, cx + 0.07, cz + 0.07, 0, h - 0.05, palette.trim));
+      const h =
+        ground
+          .filter((w) => (w.alongZ ? Math.abs(w.c - x) < 0.01 : Math.abs(w.c - z) < 0.01))
+          .reduce((m, w) => Math.max(m, w.yt), 0) || top;
+      if (hasWall)
+        put(drawn(cx - 0.07, cz - 0.07, cx + 0.07, cz + 0.07, 0, h - 0.05, palette.trim));
     }
   }
   return out;
@@ -217,33 +245,68 @@ export function shopRoofs({ id, bays, hz, sz, top, pitches, stack, wall }) {
       gable: wall,
     });
     out.push({ type: 'group', pos: [0, 0, 0], yaw: 90, nodes: r.nodes });
-    out.push({ id: `${id}-${k + 1}-fill`, ...drawn(a + 0.01, -hz, b - 0.01, sz, top, top + LIFT - 0.08, wall) });
+    out.push({
+      id: `${id}-${k + 1}-fill`,
+      ...drawn(a + 0.01, -hz, b - 0.01, sz, top, top + LIFT - 0.08, wall),
+    });
     // ridge vent along the ridge, in two lengths with a gap
     const rx = (a + b) / 2;
     for (const [j, [z0, z1]] of [
       [-hz + 2, (-hz + sz) / 2 - 1],
       [(-hz + sz) / 2 + 1, sz - 2],
     ].entries())
-      out.push({ id: `${id}-${k + 1}-vent-${j + 1}`, ...drawn(rx - 0.5, z0, rx + 0.5, z1, r.ridge - 0.05, r.ridge + 0.35, FACADE.trim) });
+      out.push({
+        id: `${id}-${k + 1}-vent-${j + 1}`,
+        ...drawn(rx - 0.5, z0, rx + 0.5, z1, r.ridge - 0.05, r.ridge + 0.35, FACADE.trim),
+      });
     if (k === 1) {
       // the sign board on the middle gable's north face, its orange mark and lettering bars
       const sy = top + 0.6;
       const f = -hz - 0.12;
-      out.push({ id: `${id}-sign`, ...drawn(rx - 4.5, f - 0.08, rx + 4.5, f, sy, sy + 1.5, FACADE.trim) });
-      out.push({ id: `${id}-sign-mark`, ...drawn(rx - 4.1, f - 0.1, rx - 2.9, f - 0.08, sy + 0.15, sy + 1.35, FACADE.band) });
+      out.push({
+        id: `${id}-sign`,
+        ...drawn(rx - 4.5, f - 0.08, rx + 4.5, f, sy, sy + 1.5, FACADE.trim),
+      });
+      out.push({
+        id: `${id}-sign-mark`,
+        ...drawn(rx - 4.1, f - 0.1, rx - 2.9, f - 0.08, sy + 0.15, sy + 1.35, FACADE.band),
+      });
       for (const [y, w] of [
         [sy + 0.85, 6],
         [sy + 0.35, 4.2],
       ])
-        out.push({ id: `${id}-sign-text-${y > sy + 0.5 ? 1 : 2}`, ...drawn(rx - 2.5, f - 0.1, rx - 2.5 + w, f - 0.08, y, y + 0.3, '#e4e1d8') });
+        out.push({
+          id: `${id}-sign-text-${y > sy + 0.5 ? 1 : 2}`,
+          ...drawn(rx - 2.5, f - 0.1, rx - 2.5 + w, f - 0.08, y, y + 0.3, '#e4e1d8'),
+        });
     }
   }
   // the extraction stack: solid where it stands on the lean-to's roof, with a drawn cap
   const [sx, szz, sy] = stack;
-  out.push({ type: 'cylinder', id: `${id}-stack`, pos: [sx, sy, szz], radius: 0.45, height: 15 - sy, color: FACADE.trim, sides: 10 });
-  out.push({ type: 'cylinder', id: `${id}-stack-cap`, pos: [sx, 15, szz], radius: 0.55, height: 0.25, color: FACADE.band, sides: 10, collide: false });
+  out.push({
+    type: 'cylinder',
+    id: `${id}-stack`,
+    pos: [sx, sy, szz],
+    radius: 0.45,
+    height: 15 - sy,
+    color: FACADE.trim,
+    sides: 10,
+  });
+  out.push({
+    type: 'cylinder',
+    id: `${id}-stack-cap`,
+    pos: [sx, 15, szz],
+    radius: 0.55,
+    height: 0.25,
+    color: FACADE.band,
+    sides: 10,
+    collide: false,
+  });
   for (const y of [9, 12])
-    out.push({ id: `${id}-stack-tie-${y}`, ...drawn(sx - 0.05, sz + 0.1, sx + 0.05, szz - 0.4, y, y + 0.1, FACADE.trim) });
+    out.push({
+      id: `${id}-stack-tie-${y}`,
+      ...drawn(sx - 0.05, sz + 0.1, sx + 0.05, szz - 0.4, y, y + 0.1, FACADE.trim),
+    });
   return out;
 }
 /** The garage's flat roof: a parapet with orange coping, plant and rooflights. */
@@ -260,17 +323,26 @@ export function garageRoof({ id, hx, hz, top, wall }) {
   ];
   sides.forEach(([a, b, c, d], k) => {
     out.push({ id: `${id}-parapet-${k + 1}`, ...box(a, b, c, d, top, top + H, wall) });
-    out.push({ id: `${id}-coping-${k + 1}`, ...drawn(a - 0.03, b - 0.03, c + 0.03, d + 0.03, top + H, top + H + 0.08, FACADE.band) });
+    out.push({
+      id: `${id}-coping-${k + 1}`,
+      ...drawn(a - 0.03, b - 0.03, c + 0.03, d + 0.03, top + H, top + H + 0.08, FACADE.band),
+    });
   });
   // rooflights over the hall, in a row
   for (let k = 0; k < 4; k++) {
     const x = -hx + 12 + k * 6;
-    out.push({ id: `${id}-rooflight-${k + 1}`, ...drawn(x - 1, -6, x + 1, 6, top, top + 0.35, FACADE.glass) });
+    out.push({
+      id: `${id}-rooflight-${k + 1}`,
+      ...drawn(x - 1, -6, x + 1, 6, top, top + 0.35, FACADE.glass),
+    });
   }
   // rooftop units (the wall AC's pipes would stand free on a roof)
   out.push(prefab('rooftop-condenser', hx - 3, -hz + 3.8, { id: `${id}-plant-1`, yaw: 90 }, top));
   out.push(prefab('rooftop-condenser', hx - 3, -hz + 6.2, { id: `${id}-plant-2`, yaw: 90 }, top));
-  out.push({ id: `${id}-vent`, ...drawn(-hx + 4, hz - 6, -hx + 6, hz - 4, top, top + 1.2, FACADE.trim) });
+  out.push({
+    id: `${id}-vent`,
+    ...drawn(-hx + 4, hz - 6, -hx + 6, hz - 4, top, top + 1.2, FACADE.trim),
+  });
   // the water tank on its legs in the north-west corner, seen from the avenue and the west
   // (the user's call), its ladder to the roof's middle
   out.push(prefab('water-tank-tower', -hx + 5, -hz + 5, { id: `${id}-water-tank`, yaw: 90 }, top));

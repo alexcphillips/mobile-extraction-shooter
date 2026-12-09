@@ -324,3 +324,26 @@ export function takeFromStash(
   }
   return count - need;
 }
+
+/**
+ * Every item in the stash matching `take`, whatever is in or fitted to it (a gun turned in
+ * whole for a build objective), from the pages and the rigs and backpacks on them.
+ */
+export function findInStash(profile: Profile, take: (item: Item) => boolean): Item[] {
+  const out: Item[] = [];
+  for (const grid of stashGrids(profile))
+    for (const g of grid.items) if (take(g.item)) out.push(g.item);
+  return out;
+}
+
+/** Takes the first item matching `take` out of the stash whole, or returns null. */
+export function takeOneFromStash(profile: Profile, take: (item: Item) => boolean): Item | null {
+  for (const grid of stashGrids(profile)) {
+    const i = grid.items.findIndex((g) => take(g.item));
+    if (i < 0) continue;
+    const item = grid.items[i]!.item;
+    removeAt(grid, i);
+    return item;
+  }
+  return null;
+}

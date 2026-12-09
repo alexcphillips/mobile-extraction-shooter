@@ -60,7 +60,7 @@ export function word(text) {
     const g = FONT[ch];
     if (!g) throw new Error(`lettering: no glyph for '${ch}'`);
     g.forEach((row, i) => {
-      for (let j = 0; j < row.length; ) {
+      for (let j = 0; j < row.length;) {
         if (row[j] !== '1') {
           j++;
           continue;

@@ -100,7 +100,13 @@ prism(
 // A groove down each side of the forend, and its bevelled top edge catching the light.
 const sideW = (y) => FW_BOT + ((FW - FW_BOT) * (y - BOT)) / (TOP - BOT);
 for (const s of [1, -1]) {
-  box(ST, 'forend groove', [s * (sideW(-0.024) + 0.0002), -0.024, -0.27], [0.001, 0.0045, 0.29], SLOT);
+  box(
+    ST,
+    'forend groove',
+    [s * (sideW(-0.024) + 0.0002), -0.024, -0.27],
+    [0.001, 0.0045, 0.29],
+    SLOT,
+  );
   box(ST, 'forend edge', [s * (FW - 0.0016), TOP + 0.0002, -0.25], [0.0036, 0.001, 0.4], POLY_HI);
 }
 // The magazine well's mouth, and the release lever ahead of the trigger guard.
@@ -185,8 +191,14 @@ prism(
   hide,
 );
 box(ST, 'cheek piece seam', [0, HEEL - 0.0035, 0.27], [0.0352, 0.0012, 0.2], SLOT, hide);
-tubeX(ST, 'cheek knob', [-(BW + 0.003), -0.004, 0.33], 0.0065, 0.006, STEEL, { sides: 10, ...hide });
-tubeX(ST, 'cheek knob cap', [-(BW + 0.0062), -0.004, 0.33], 0.004, 0.001, PIN, { sides: 8, ...hide });
+tubeX(ST, 'cheek knob', [-(BW + 0.003), -0.004, 0.33], 0.0065, 0.006, STEEL, {
+  sides: 10,
+  ...hide,
+});
+tubeX(ST, 'cheek knob cap', [-(BW + 0.0062), -0.004, 0.33], 0.004, 0.001, PIN, {
+  sides: 8,
+  ...hide,
+});
 bolt.slingStud({ y: TOE + 0.003, z: 0.34, hide });
 const BACK = bolt.buttPad({ z: BUTT_Z, y0: TOE + 0.002, y1: HEEL - 0.002, w: BW - 0.0005, hide });
 

@@ -137,7 +137,7 @@ function Marker({
   );
 }
 
-// Northpoint's town: a grid of blocks around the mall, some left empty for lots and parks.
+// The town: a grid of blocks around the mall, some left empty for lots and parks.
 const CITY: ReactNode[] = [];
 for (let gx = -5; gx <= 5; gx++) {
   for (let gy = -3; gy <= 3; gy++) {
@@ -155,29 +155,6 @@ for (let gx = -5; gx <= 5; gx++) {
     );
   }
 }
-
-// Silver Creek: a few houses and barns along the road and the creek.
-const VILLAGE = [
-  [300, 380],
-  [312, 404],
-  [286, 410],
-  [344, 372],
-  [352, 420],
-  [366, 396],
-  [322, 432],
-  [270, 388],
-  [384, 380],
-  [338, 452],
-].map(([x, y], i) => (
-  <rect
-    key={i}
-    x={x! - 6}
-    y={y! - 5}
-    width={i % 3 ? 12 : 16}
-    height={10}
-    transform={`rotate(${((i * 23) % 40) - 20} ${x} ${y})`}
-  />
-));
 
 const HILL =
   'M-150 -20C-140 -90-40-110 40-95C130-80 170-20 160 40C150 100 60 120-20 110C-110 100-160 50-150-20Z';
@@ -225,7 +202,7 @@ const TERRAIN = (
         />
       ))}
     </g>
-    {/* Fields by the village */}
+    {/* Fields */}
     <g className="region-fields">
       <rect x={180} y={430} width={70} height={46} transform="rotate(-12 215 453)" />
       <rect x={258} y={468} width={56} height={40} transform="rotate(-8 286 488)" />
@@ -258,11 +235,8 @@ const TERRAIN = (
       className="region-road-dash"
       d="M0 470C150 450 230 420 330 400S520 260 640 175S860 110 1000 100"
     />
-    {/* Towns */}
-    <g className="region-blocks">
-      {CITY}
-      {VILLAGE}
-    </g>
+    {/* The town */}
+    <g className="region-blocks">{CITY}</g>
     <rect className="region-mall" x={612} y={155} width={56} height={40} />
     {/* Grid and its labels */}
     <g className="region-grid">

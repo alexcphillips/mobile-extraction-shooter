@@ -1,0 +1,193 @@
+{
+  "formatVersion": 3,
+  "id": "kitchen-range",
+  "name": "Kitchen range",
+  "tags": [
+    "food"
+  ],
+  "colors": {
+    "steel": "#9aa0a3",
+    "dark": "#3a3e42",
+    "hood": "#b0b5b8",
+    "knob": "#c9a227"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.4,
+        0.9,
+        0.8
+      ],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.9,
+        0.02
+      ],
+      "size": [
+        2.3,
+        0.04,
+        0.68
+      ],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.9,
+        -0.37
+      ],
+      "size": [
+        2.4,
+        1,
+        0.06
+      ],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.9,
+        0.025
+      ],
+      "size": [
+        2.5,
+        0.6,
+        0.85
+      ],
+      "color": "hood"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.575,
+        0.12,
+        0.41
+      ],
+      "size": [
+        0.95,
+        0.54,
+        0.02
+      ],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.575,
+        0.12,
+        0.41
+      ],
+      "size": [
+        0.95,
+        0.54,
+        0.02
+      ],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.9,
+        0.75,
+        0.415
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.03
+      ],
+      "color": "knob",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.55,
+        0.75,
+        0.415
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.03
+      ],
+      "color": "knob",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.2,
+        0.75,
+        0.415
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.03
+      ],
+      "color": "knob",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.2,
+        0.75,
+        0.415
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.03
+      ],
+      "color": "knob",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.55,
+        0.75,
+        0.415
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.03
+      ],
+      "color": "knob",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.9,
+        0.75,
+        0.415
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.03
+      ],
+      "color": "knob",
+      "collide": false
+    }
+  ]
+}

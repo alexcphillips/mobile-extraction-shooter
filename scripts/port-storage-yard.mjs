@@ -39,9 +39,10 @@ const RAIL = '#3d4148';
 /** The checkers' platform's deck (a drop under 3.3 m, the sheds' galleries' height). */
 const MZ = 3.2;
 
-
 /** A container's paint: its two orange slots, recolored. */
-const paint = (main, shade) => ({ colors: { 'shipping-container-orange-dark': main, 'shipping-container-orange-shade': shade } });
+const paint = (main, shade) => ({
+  colors: { 'shipping-container-orange-dark': main, 'shipping-container-orange-shade': shade },
+});
 
 /** Shed 2's front (its south wall's outer face) in its frame. */
 const FRONT = 16.9;
@@ -115,7 +116,13 @@ export function storageYard({ quay, color }) {
   at('container-truck', 23.5, 32.6, 90, 'truck');
   // its box on the trailer's bed: the truck alone is a 1.3 m deck a line passes over
   n.push(
-    prefab('shipping-container-closed-doors', 23.45, 32.6, { id: 'yard-truck-box', yaw: 90, ...paint('#2e5a8a', '#22446a') }, 1.3),
+    prefab(
+      'shipping-container-closed-doors',
+      23.45,
+      32.6,
+      { id: 'yard-truck-box', yaw: 90, ...paint('#2e5a8a', '#22446a') },
+      1.3,
+    ),
   );
   at('cable-drum-trailer', -23, 27.5, 0, 'drum-trailer');
   at('gas-cylinder-cage', 12, 27.5, 90, 'gas-cage');
@@ -165,7 +172,10 @@ function checkersPlatform() {
   put('floor', box(PX, V0, PE, DV, MZ - 0.2, MZ, STEEL));
   // posts along its front (the back rests on the wall)
   for (const u of [PX + 0.15, -6, PE - 0.15])
-    put(`post-${Math.round(-u * 10)}`, box(u - 0.125, DV - 0.3, u + 0.125, DV - 0.05, 0, MZ - 0.2, RAIL));
+    put(
+      `post-${Math.round(-u * 10)}`,
+      box(u - 0.125, DV - 0.3, u + 0.125, DV - 0.05, 0, MZ - 0.2, RAIL),
+    );
   // the booth, its door east onto the deck, glazed to the yard
   n.push(prefab('guard-booth', PX + 1.25, (V0 + DV) / 2, { id: 'yard-deck-booth', yaw: 0 }, MZ));
   // railed: the front from the drop gap (in front of the booth's door) to the stair, and the
@@ -186,6 +196,9 @@ function checkersPlatform() {
   for (const [k, u] of [ST[0] - 0.08, ST[1] + 0.08].entries())
     n.push(...railing(`yard-deck-stairs-rail-${k + 1}`, [u, DV + run - 0.1], [u, DV + 0.1], 0, MZ));
   // the loft door's hoist beam, out over the deck (drawn: out of reach)
-  put('hoist', { ...box(-5.1, FRONT + 0.02, -4.9, FRONT + 1.4, MZ + 2.5, MZ + 2.7, RAIL), collide: false });
+  put('hoist', {
+    ...box(-5.1, FRONT + 0.02, -4.9, FRONT + 1.4, MZ + 2.5, MZ + 2.7, RAIL),
+    collide: false,
+  });
   return n;
 }

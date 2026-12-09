@@ -3,6 +3,7 @@ import type { Settings } from './settings';
 import type { Gear } from './sim/gear';
 import type { ItemRef } from './sim/looting';
 import type { LeaveReason } from './sim/raid';
+import type { QuestRecord } from './sim/quest-record';
 import type { RaidKillXp } from './xp';
 
 /** Bumped when the client/server API changes incompatibly. */
@@ -166,6 +167,8 @@ export interface EndRaidRequest {
   detail?: string;
   /** The quest markers they investigated (session 14b), by path id; counted even if they died. */
   investigated?: string[];
+  /** The sim's facts for the player's quests (sim/quest-record.ts): kills, zones, uses, exit. */
+  record?: QuestRecord;
   /** Admin cheat: keep everything whatever the outcome. Ignored except on the dev server. */
   keepGear?: boolean;
 }

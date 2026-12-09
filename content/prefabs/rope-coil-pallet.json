@@ -2,10 +2,7 @@
   "formatVersion": 3,
   "id": "rope-coil-pallet",
   "name": "Rope coils on a pallet",
-  "tags": [
-    "industrial",
-    "store"
-  ],
+  "tags": ["industrial", "store"],
   "colors": {
     "rope": "#c9b27c",
     "rope-2": "#3a5f8a",
@@ -17,19 +14,11 @@
     {
       "type": "prefab",
       "prefab": "wood-pallet",
-      "pos": [
-        0,
-        0,
-        0
-      ]
+      "pos": [0, 0, 0]
     },
     {
       "type": "cylinder",
-      "pos": [
-        0,
-        0.145,
-        0
-      ],
+      "pos": [0, 0.145, 0],
       "radius": 0.5,
       "height": 0.42,
       "color": "rope",
@@ -37,11 +26,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [
-        0,
-        0.146,
-        0
-      ],
+      "pos": [0, 0.146, 0],
       "radius": 0.17,
       "height": 0.425,
       "color": "core",
@@ -50,11 +35,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [
-        0.05,
-        0.566,
-        0.02
-      ],
+      "pos": [0.05, 0.566, 0.02],
       "radius": 0.38,
       "height": 0.3,
       "color": "rope-2",
@@ -62,11 +43,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [
-        0.05,
-        0.567,
-        0.02
-      ],
+      "pos": [0.05, 0.567, 0.02],
       "radius": 0.13,
       "height": 0.305,
       "color": "core",
@@ -75,32 +52,16 @@
     },
     {
       "type": "box",
-      "pos": [
-        -0.42,
-        0.16,
-        0.25
-      ],
-      "size": [
-        0.06,
-        0.05,
-        0.4
-      ],
+      "pos": [-0.42, 0.16, 0.25],
+      "size": [0.06, 0.05, 0.4],
       "color": "rope",
       "collide": false,
       "yaw": 30
     },
     {
       "type": "box",
-      "pos": [
-        0.4,
-        0.16,
-        -0.3
-      ],
-      "size": [
-        0.06,
-        0.05,
-        0.4
-      ],
+      "pos": [0.4, 0.16, -0.3],
+      "size": [0.06, 0.05, 0.4],
       "color": "rope",
       "collide": false,
       "yaw": 90

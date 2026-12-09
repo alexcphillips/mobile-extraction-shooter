@@ -25,7 +25,13 @@ export function boltPieces(kit) {
     tubeZ(group, 'receiver', B, z0, z1, R, REC, { sides: 12 });
     // The front ring a hair larger where the barrel threads in.
     tubeZ(group, 'receiver ring', B, z0 - 0.002, z0 + 0.012, R + 0.0008, REC, { sides: 12 });
-    box(group, 'ejection port', [R - 0.0035, B + R * 0.45, port[0] / 2 + port[1] / 2], [0.008, R * 0.62, port[1] - port[0]], SLOT);
+    box(
+      group,
+      'ejection port',
+      [R - 0.0035, B + R * 0.45, port[0] / 2 + port[1] / 2],
+      [0.008, R * 0.62, port[1] - port[0]],
+      SLOT,
+    );
     tubeZ(group, 'bolt body', B + R * 0.42, port[0] + 0.004, port[1] - 0.004, R * 0.42, STEEL, {
       x: R - 0.0065,
       sides: 8,
@@ -141,7 +147,13 @@ export function boltPieces(kit) {
   /** A trigger guard loop from z0 to z1 under a stock bottom at y0, its bar at depth y1. */
   function triggerGuard({ y0, y1, z0, z1, trigger, color, group = 'trigger' }) {
     box(group, 'trigger guard', [0, y1 + 0.0025, (z0 + z1) / 2], [0.011, 0.005, z1 - z0], color);
-    box(group, 'trigger guard front', [0, (y0 + y1) / 2, z0 + 0.003], [0.011, y0 - y1, 0.006], color);
+    box(
+      group,
+      'trigger guard front',
+      [0, (y0 + y1) / 2, z0 + 0.003],
+      [0.011, y0 - y1, 0.006],
+      color,
+    );
     box(group, 'trigger', [0, y0 - 0.011, trigger], [0.0045, 0.018, 0.005], STEEL, { pitch: -14 });
     box(group, 'trigger slot', [0, y0 - 0.0002, (z0 + z1) / 2 - 0.004], [0.008, 0.001, 0.03], SLOT);
   }
@@ -151,7 +163,14 @@ export function boltPieces(kit) {
    * y1, half width w; `hide` passes hiddenBy.
    */
   function buttPad({ z, y0, y1, w, group = 'stock', hide = {} }) {
-    box(group, 'butt spacer', [0, (y0 + y1) / 2, z + 0.003], [w * 2 - 0.002, y1 - y0 - 0.004, 0.006], POLY_HI, hide);
+    box(
+      group,
+      'butt spacer',
+      [0, (y0 + y1) / 2, z + 0.003],
+      [w * 2 - 0.002, y1 - y0 - 0.004, 0.006],
+      POLY_HI,
+      hide,
+    );
     add({
       type: 'slab',
       pos: [0, r5((y0 + y1) / 2), r5(z + 0.0058 + 0.0075)],

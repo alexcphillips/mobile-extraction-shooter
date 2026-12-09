@@ -42,7 +42,8 @@
 //             set a meter into each other passed both that and `inside`).
 //   bare      a building with no floor under part of it: footprint cells (as `inside` finds
 //             them) with no flat surface (a floor slab, deck, paving, a raised base; drawn or
-//             solid) at the height its walls stand on. Over a square meter is flagged: the
+//             solid) at the height its walls stand on. A flight of stairs coming up to that
+//             height covers its own footprint: a stairwell down through the floor isn't bare. Over a square meter is flagged: the
 //             grass showing through (the user's report, 2026-12-02).
 //   flicker   surfaces drawn level, which flicker through each other on screen: overlapping
 //             roads at the same height, flat drawn-only boxes (paving, painted lines) level
@@ -688,7 +689,8 @@ function insideBuildings(map, placed) {
       const turn = yaw + ((n.yaw ?? 0) * Math.PI) / 180;
       if (n.type === 'group') {
         if (!n.pitch && !n.roll) walk(n.nodes, x, z, oy + py, turn);
-      } else if (n.type === 'box' && !n.pitch && !n.roll)
+      } else if ((n.type === 'box' || n.type === 'stairs') && !n.pitch && !n.roll)
+        // a flight's top is the floor it comes up to, over its whole footprint
         flats.push({
           x,
           z,

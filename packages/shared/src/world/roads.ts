@@ -311,8 +311,7 @@ export function roadLifts(lines: readonly RoadLine[], widths: readonly number[])
   // Roads that must lie under others: each fork's other roads under both its bend's.
   const below: [number, number][] = [];
   for (const f of forks(lines))
-    for (const r of f.rest)
-      for (const b of f.bend) if (r.j !== b.j) below.push([r.j, b.j]);
+    for (const r of f.rest) for (const b of f.bend) if (r.j !== b.j) below.push([r.j, b.j]);
   const box = lines.map((l, k): [number, number, number, number] => {
     const w = widths[k]! / 2;
     return [Math.min(...l.x) - w, Math.min(...l.z) - w, Math.max(...l.x) + w, Math.max(...l.z) + w];
@@ -353,7 +352,8 @@ export function roadLifts(lines: readonly RoadLine[], widths: readonly number[])
     const taken = new Set<number>();
     for (let q = p + 1; q < n; q++) if (meets(k, order[q]!)) taken.add(under[order[q]!]!);
     let v = 0;
-    for (const [lo, hi] of below) if (hi === k && order.indexOf(lo) > p) v = Math.max(v, under[lo]! + 1);
+    for (const [lo, hi] of below)
+      if (hi === k && order.indexOf(lo) > p) v = Math.max(v, under[lo]! + 1);
     while (taken.has(v)) v++;
     under[k] = v;
   }
@@ -446,7 +446,13 @@ export function roadEnds(
           return Math.min(need, most || need, wb);
         }
         const other = mine(a!) ? b! : a!;
-        met.splice(0, met.length, ...met.filter(({ f }) => f === other.f || (f.j === other.j && f.last === other.f.last)).slice(0, 1));
+        met.splice(
+          0,
+          met.length,
+          ...met
+            .filter(({ f }) => f === other.f || (f.j === other.j && f.last === other.f.last))
+            .slice(0, 1),
+        );
       }
       let best: RoadMiter | null = null;
       let bestLen = 0;

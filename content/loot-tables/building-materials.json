@@ -1,0 +1,84 @@
+{
+  "formatVersion": 1,
+  "id": "building-materials",
+  "name": "Building materials",
+  "rolls": [1, 2],
+  "items": [
+    {
+      "item": "box-of-nails",
+      "weight": 3
+    },
+    {
+      "item": "measuring-tape",
+      "weight": 3
+    },
+    {
+      "item": "box-of-screws",
+      "weight": 2.74
+    },
+    {
+      "item": "caulk-tube",
+      "weight": 2.54
+    },
+    {
+      "item": "dehumidifier",
+      "weight": 1.86
+    },
+    {
+      "item": "wood-board",
+      "weight": 1.79
+    },
+    {
+      "item": "angle-grinder",
+      "weight": 1.5
+    },
+    {
+      "item": "cordless-drill",
+      "weight": 1.5
+    },
+    {
+      "item": "fiberglass-roll",
+      "weight": 1.5
+    },
+    {
+      "item": "bolt-cutters",
+      "weight": 1.46
+    },
+    {
+      "item": "steel-angle-bar",
+      "weight": 1.43
+    },
+    {
+      "item": "anchoring-epoxy",
+      "weight": 1.37
+    },
+    {
+      "item": "circular-saw",
+      "weight": 1.34
+    },
+    {
+      "item": "insulation-roll",
+      "weight": 1.34
+    },
+    {
+      "item": "premix-concrete-bag",
+      "weight": 1.27
+    },
+    {
+      "item": "corrugated-tubing",
+      "weight": 1.22
+    },
+    {
+      "item": "steel-framing",
+      "weight": 0.6
+    },
+    {
+      "item": "bucket-of-paint",
+      "weight": 0.49
+    },
+    {
+      "item": "heavy-duty-chain-hoist",
+      "weight": 0.15
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "formatVersion": 3,
+  "id": "tire-stack",
+  "name": "Tire stack",
+  "tags": ["industrial", "street"],
+  "instanced": true,
+  "colors": { "tire": "#2b2d30", "tread": "#3a3d41" },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.33,
+      "height": 1.05,
+      "color": "tire",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.2, 0],
+      "radius": 0.335,
+      "height": 0.01,
+      "color": "tread",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.41, 0],
+      "radius": 0.335,
+      "height": 0.01,
+      "color": "tread",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.62, 0],
+      "radius": 0.335,
+      "height": 0.01,
+      "color": "tread",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.83, 0],
+      "radius": 0.335,
+      "height": 0.01,
+      "color": "tread",
+      "sides": 10,
+      "collide": false
+    }
+  ]
+}

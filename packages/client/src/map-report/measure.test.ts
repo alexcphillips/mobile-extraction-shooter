@@ -22,16 +22,16 @@ function field(nodes: MapNode[]): MapFile {
   };
 }
 
-const grey = '#808080';
+const gray = '#808080';
 const nodes: MapNode[] = [
   { type: 'playerSpawn', pos: [0, 0, 0] },
   { type: 'mapLabel', pos: [0, 0, 0], text: 'Field', size: 'area' },
   // Crate (1.2 m), then a block (2.6 m): a perch a player climbs onto and the AI doesn't.
-  { type: 'box', pos: [-20, 0, 0], size: [1.4, 1.2, 1.4], color: grey },
-  { type: 'box', pos: [-22, 0, 0], size: [3, 2.6, 3], color: grey },
+  { type: 'box', pos: [-20, 0, 0], size: [1.4, 1.2, 1.4], color: gray },
+  { type: 'box', pos: [-22, 0, 0], size: [3, 2.6, 3], color: gray },
   // A tower 6 m high with a ladder on its south face: a perch by ladder, and a drop.
-  { type: 'box', pos: [20, 0, 20], size: [4, 6, 4], color: grey },
-  { type: 'ladder', pos: [20, 0, 22], yaw: 0, height: 6, color: grey },
+  { type: 'box', pos: [20, 0, 20], size: [4, 6, 4], color: gray },
+  { type: 'ladder', pos: [20, 0, 22], yaw: 0, height: 6, color: gray },
 ];
 
 describe('measureMap', () => {

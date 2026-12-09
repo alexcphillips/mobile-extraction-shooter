@@ -823,7 +823,7 @@ describe('compileMap', () => {
         },
       ],
     };
-    const placed = (loot?: MapNode['loot']): MapNode =>
+    const placed = (loot?: Extract<MapNode, { type: 'prefab' }>['loot']): MapNode =>
       ({ type: 'prefab', prefab: 'chest', pos: [5, 0, 0], ...(loot ? { loot } : {}) }) as MapNode;
     const of = (n: MapNode) =>
       compileMap(map([n]), prefabs(chest)).markers.filter((k) => k.type === 'lootContainer');
@@ -882,7 +882,9 @@ describe('compileMap', () => {
     };
     expect(() =>
       compileMap(
-        map([{ type: 'prefab', prefab: 'crate', pos: [0, 0, 0], spotLoot: 'household' } as MapNode]),
+        map([
+          { type: 'prefab', prefab: 'crate', pos: [0, 0, 0], spotLoot: 'household' } as MapNode,
+        ]),
         prefabs(crate),
       ),
     ).toThrow(/no loose spot/);

@@ -129,7 +129,12 @@ for (let i = 0; i < args.length; i++) {
     return ` [${(qx * Math.cos(t) - qz * Math.sin(t)).toFixed(1)}, ${(qx * Math.sin(t) + qz * Math.cos(t)).toFixed(1)}]`;
   };
   const pts = [];
-  for (let t = 0; t <= Math.min(d, 200); t += 4) pts.push(`(${(x + dx * t).toFixed(1)}, ${(z + dz * t).toFixed(1)})${local(x + dx * t, z + dz * t)}`);
-  console.log(`trace ${x},${z} at ${deg}°: ${d === Infinity ? 'clear' : d.toFixed(1) + ' m'}, ends at (${(x + dx * d).toFixed(1)}, ${(z + dz * d).toFixed(1)})${local(x + dx * d, z + dz * d)}`);
+  for (let t = 0; t <= Math.min(d, 200); t += 4)
+    pts.push(
+      `(${(x + dx * t).toFixed(1)}, ${(z + dz * t).toFixed(1)})${local(x + dx * t, z + dz * t)}`,
+    );
+  console.log(
+    `trace ${x},${z} at ${deg}°: ${d === Infinity ? 'clear' : d.toFixed(1) + ' m'}, ends at (${(x + dx * d).toFixed(1)}, ${(z + dz * d).toFixed(1)})${local(x + dx * d, z + dz * d)}`,
+  );
   console.log('  ' + pts.join(' '));
 }

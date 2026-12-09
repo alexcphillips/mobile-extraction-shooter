@@ -113,6 +113,58 @@ function run(
 
 const EYE = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
 
+describe('the Captain and his crew stay aboard', () => {
+  it("can't be lured off the ship by gunfire from the quay, nor chase you onto it", () => {
+    // The ship: x 0–16, z 0–16, her side a wall at x 20 between her and where you stand
+    // ashore, 12 m off her (in their old reach round their spawn, and its roam).
+    const world = makeWorld([wall(20, -10, 20, 26)]);
+    const nav = new NavGrid(world);
+    const state = createState(3);
+    const held = { territory: 15, roam: 10, anchored: true };
+    const cap = spawnEnemy(state, world, 12, 0, 8, Math.PI, {
+      faction: 'boss',
+      skill: { ...CAPTAIN, ...held },
+    });
+    const mate = spawnEnemy(state, world, 12, 0, 4, Math.PI, {
+      faction: 'boss',
+      skill: { ...CREW, ...held, pushChance: 1 },
+    });
+    joinSquad(cap, cap.id, 0);
+    joinSquad(mate, cap.id, 1);
+    for (const c of [cap, mate]) {
+      giveWeapon(c, items, 'rifle');
+      c.ai!.ground = [0, 0, 16, 0, 16, 16, 0, 16];
+    }
+    const me = you(state, world, 28, 8);
+    giveWeapon(me, items, 'rifle');
+    const fire = {
+      moveX: 0,
+      moveY: 0,
+      yaw: -Math.PI / 2,
+      pitch: 0,
+      sprint: false,
+      crouch: false,
+      jump: false,
+      fire: true,
+      aim: false,
+      reload: false,
+    };
+    let furthest = 0;
+    let heard = false;
+    for (let i = 0; i < 40 * TICK_RATE; i++) {
+      // shooting for the first 5 s, then into the open beside the wall, in their sight
+      if (i === 5 * TICK_RATE) me.z = 30;
+      step(state, world, items, i < 5 * TICK_RATE ? { [me.id]: fire } : {}, nav);
+      for (const c of [cap, mate]) {
+        furthest = Math.max(furthest, c.x - 16);
+        if (c.ai!.awareness !== 'unaware') heard = true;
+      }
+    }
+    expect(heard).toBe(true);
+    expect(furthest).toBeLessThan(0.5);
+  });
+});
+
 describe('the Captain (PT-16)', () => {
   it('spawns with two or three crew, all knowing their ground', () => {
     const type = (id: string, extra: Partial<EnemyDef> = {}): EnemyDef => ({

@@ -2,10 +2,7 @@
   "formatVersion": 3,
   "id": "counterweight-stack",
   "name": "Crane counterweight stack",
-  "tags": [
-    "construction",
-    "industrial"
-  ],
+  "tags": ["construction", "industrial"],
   "colors": {
     "concrete": "#9a978f",
     "concrete-2": "#8f8c84",
@@ -15,118 +12,54 @@
   "nodes": [
     {
       "type": "box",
-      "pos": [
-        -1,
-        0,
-        0
-      ],
-      "size": [
-        1.96,
-        1,
-        2
-      ],
+      "pos": [-1, 0, 0],
+      "size": [1.96, 1, 2],
       "color": "concrete"
     },
     {
       "type": "box",
-      "pos": [
-        1,
-        0,
-        0
-      ],
-      "size": [
-        1.96,
-        1,
-        2
-      ],
+      "pos": [1, 0, 0],
+      "size": [1.96, 1, 2],
       "color": "concrete"
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        1,
-        0
-      ],
-      "size": [
-        4,
-        1,
-        2
-      ],
+      "pos": [0, 1, 0],
+      "size": [4, 1, 2],
       "color": "concrete-2"
     },
     {
       "type": "box",
-      "pos": [
-        -1.3,
-        2,
-        0
-      ],
-      "size": [
-        0.2,
-        0.15,
-        0.1
-      ],
+      "pos": [-1.3, 2, 0],
+      "size": [0.2, 0.15, 0.1],
       "color": "eye",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        1.3,
-        2,
-        0
-      ],
-      "size": [
-        0.2,
-        0.15,
-        0.1
-      ],
+      "pos": [1.3, 2, 0],
+      "size": [0.2, 0.15, 0.1],
       "color": "eye",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        -1,
-        0.4,
-        1.005
-      ],
-      "size": [
-        0.6,
-        0.3,
-        0.01
-      ],
+      "pos": [-1, 0.4, 1.005],
+      "size": [0.6, 0.3, 0.01],
       "color": "mark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        1,
-        0.4,
-        1.005
-      ],
-      "size": [
-        0.6,
-        0.3,
-        0.01
-      ],
+      "pos": [1, 0.4, 1.005],
+      "size": [0.6, 0.3, 0.01],
       "color": "mark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        1.35,
-        1.005
-      ],
-      "size": [
-        1,
-        0.3,
-        0.01
-      ],
+      "pos": [0, 1.35, 1.005],
+      "size": [1, 0.3, 0.01],
       "color": "mark",
       "collide": false
     }

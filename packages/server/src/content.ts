@@ -29,6 +29,19 @@ function ofKind(kind: string): Record<string, unknown> {
   return Object.fromEntries(Object.entries(files).filter(([path]) => path.startsWith(prefix)));
 }
 
+/** A map's extraction zones, as far as the server needs them: what leaving by one needs. */
+export interface MapExit {
+  id: string;
+  pay?: number;
+  noBackpack?: true;
+}
+
+/** A map's exits (bundle-content.mjs's map-exits), or none for a map it doesn't know. */
+export function mapExits(map: string): readonly MapExit[] {
+  const file = files[`content/map-exits/${map}.json`] as { exits?: MapExit[] } | undefined;
+  return file?.exits ?? [];
+}
+
 let items: ItemDb | undefined;
 let raids: Map<string, RaidDef> | undefined;
 let kits: Map<string, StartingKitDef> | undefined;
@@ -59,7 +72,7 @@ export function startingKit(id: string): StartingKitDef {
   return kit;
 }
 
-function loadVendors(): Map<string, VendorDef> {
+export function loadVendors(): Map<string, VendorDef> {
   if (!vendors) {
     const all = loadById(VENDOR_FORMAT, ofKind('vendors'));
     checkVendors(all, loadItems());
@@ -77,7 +90,7 @@ export function vendorDef(id: string): VendorDef | undefined {
 export function loadQuests(): ReadonlyMap<string, QuestDef> {
   if (!quests) {
     const all = loadById(QUEST_FORMAT, ofKind('quests'));
-    checkQuests(all, loadVendors(), loadItems());
+    checkQuests(all, loadVendors(), loadItems(), loadEnemies());
     quests = all;
   }
   return quests;

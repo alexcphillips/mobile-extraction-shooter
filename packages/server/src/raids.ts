@@ -1,5 +1,10 @@
 import { Hono } from 'hono';
 import {
+  limitPouch,
+  raidObjectives,
+  limitFoundTo,
+  MAX_RECORDED_KILLS,
+  type QuestRecord,
   checkGear,
   vaultSize,
   depositInto,
@@ -18,7 +23,7 @@ import {
   type RaidKillXp,
 } from '@mes/shared';
 import type { AppEnv } from './auth';
-import { loadEnemies, loadItems, loadQuests, raidDef } from './content';
+import { loadEnemies, loadItems, loadQuests, mapExits, raidDef } from './content';
 import { body, fail, isObject } from './errors';
 import { AT_VERSION, profileResponse, writeProfile } from './profiles';
 
@@ -36,7 +41,42 @@ export const RAIDS = {
   maxDetail: 100,
   /** Quest markers investigated in one raid. */
   maxInvestigated: 50,
+  /** Watched zones and used spots a record may list. */
+  maxRecordList: 100,
 };
+
+const isStrings = (v: unknown, max: number): v is string[] =>
+  Array.isArray(v) && v.length <= max && v.every((x) => typeof x === 'string' && x.length <= 100);
+
+function isSnapshot(v: unknown): boolean {
+  return isObject(v) && isStrings(v.worn, 60) && isStrings(v.status, 10);
+}
+
+/**
+ * A result's quest record (sim/quest-record.ts), checked for shape and size only: like
+ * kills and markers, the phone's sim is trusted for what happened (PvE).
+ */
+function parseRecord(raw: unknown): QuestRecord | string {
+  const bad = 'record is malformed';
+  if (!isObject(raw)) return bad;
+  const { zones, kills, used, exit } = raw;
+  if (!Array.isArray(zones) || zones.length > RAIDS.maxRecordList) return bad;
+  if (!zones.every((z) => isSnapshot(z) && typeof (z as { key: unknown }).key === 'string'))
+    return bad;
+  if (!Array.isArray(used) || used.length > RAIDS.maxRecordList) return bad;
+  if (!used.every((u) => isSnapshot(u) && typeof (u as { marker: unknown }).marker === 'string'))
+    return bad;
+  if (!Array.isArray(kills) || kills.length > MAX_RECORDED_KILLS) return bad;
+  for (const k of kills) {
+    if (!isSnapshot(k) || !isStrings(k.attachments, 20) || !isStrings(k.zones, 50)) return bad;
+    if (typeof k.distance !== 'number' || !(k.distance >= 0)) return bad;
+    for (const f of ['enemy', 'weapon', 'hit'] as const)
+      if (k[f] !== undefined && typeof k[f] !== 'string') return bad;
+  }
+  if (exit !== undefined && !(isSnapshot(exit) && typeof (exit as { at: unknown }).at === 'string'))
+    return bad;
+  return raw as unknown as QuestRecord;
+}
 
 /** A result's `killed`: up to as many as its kills, each an enemy id and maybe a headshot. */
 function parseKilled(raw: unknown, kills: number): RaidKillXp[] | string {
@@ -72,6 +112,8 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     return 'investigated must be a list of marker ids';
   const killed = raw.killed === undefined ? undefined : parseKilled(raw.killed, kills as number);
   if (typeof killed === 'string') return killed;
+  const record = raw.record === undefined ? undefined : parseRecord(raw.record);
+  if (typeof record === 'string') return record;
   if (
     searched !== undefined &&
     (!Number.isInteger(searched) ||
@@ -87,6 +129,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     ...(detail !== undefined ? { detail } : {}),
     ...(investigated !== undefined ? { investigated: investigated as string[] } : {}),
     ...(killed !== undefined ? { killed } : {}),
+    ...(record !== undefined ? { record } : {}),
     ...(searched !== undefined ? { searched: searched as number } : {}),
     ...(raw.keepGear === true ? { keepGear: true } : {}),
   };
@@ -208,9 +251,30 @@ raids.post('/:id/end', async (c) => {
 
   const current = await profileResponse(db, account);
   const { version, profile } = current;
+  // Leaving by an extraction with needs (features/extraction.md): the phone's sim won't
+  // count down without them, so a result that breaks them is refused. A paid one comes out
+  // of the balance, which can't have changed since the raid started.
+  const exitId = end.how === 'extracted' ? end.record?.exit?.at : undefined;
+  const exitMap = raidDef(row.raid)?.map;
+  const exit = exitId && exitMap ? mapExits(exitMap).find((x) => x.id === exitId) : undefined;
+  if (exit?.noBackpack && end.gear.backpack)
+    return fail(c, 'invalid', `${exit.id} can't be left by with a backpack`);
+  if (exit?.pay && profile.money < exit.pay)
+    return fail(c, 'invalid', `${exit.id} costs ${exit.pay}, more than the balance`);
+  if (exit?.pay) profile.money -= exit.pay;
   // Keeping your gear after a death is an admin cheat: only on the dev server (see admin.ts).
   const keepAll = end.how === 'extracted' || (end.keepGear === true && c.env.ADMIN === '1');
   const gear = keptGear(end.gear, keepAll, profile.gear.knife);
+  // A lost raid brings nothing new out found in raid, the vault included: no more found
+  // items of a kind than went in (profile.gear is the gear as it went in).
+  if (end.how !== 'extracted') limitFoundTo(gear, profile.gear);
+  // The quest pouch: no more than went in, plus what the raid put out for them if they
+  // got out (quest-pouch.ts). The raid's map decides what it could have put out.
+  const onMap = raidDef(row.raid)?.map;
+  const spawned = onMap
+    ? raidObjectives(profile, loadQuests().values(), onMap).extract.map((x) => x.item)
+    : [];
+  limitPouch(gear, profile.gear, spawned, end.how === 'extracted');
   restGear(gear);
   const items = loadItems();
   // A raid started before pistols left the primary slots, pockets were five slots or bags
@@ -224,7 +288,20 @@ raids.post('/:id/end', async (c) => {
   const bad = checkGear(items, gear, vaultSize(profile));
   if (bad) return fail(c, 'invalid', bad);
   const map = raidDef(row.raid)?.map;
-  if (map) raidProgress(profile, loadQuests().values(), items, map, end.investigated ?? [], gear);
+  if (map)
+    raidProgress(
+      profile,
+      loadQuests().values(),
+      items,
+      map,
+      {
+        how: end.how,
+        investigated: end.investigated ?? [],
+        ...(end.record ? { record: end.record } : {}),
+      },
+      gear,
+      loadEnemies(),
+    );
   profile.gear = gear;
   depositInto(profile, items);
   // PMC XP (2026-11-11): from the kills and searches reported, by the shared rules.

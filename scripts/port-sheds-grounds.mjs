@@ -20,12 +20,15 @@
 import { prefab } from './mapkit/nodes.mjs';
 
 /** A container's paint: its two orange slots, recolored. */
-const paint = (main, shade) => ({ colors: { 'shipping-container-orange-dark': main, 'shipping-container-orange-shade': shade } });
+const paint = (main, shade) => ({
+  colors: { 'shipping-container-orange-dark': main, 'shipping-container-orange-shade': shade },
+});
 
 export function shedsGrounds() {
   const out = [];
   let k = 0;
-  const pf = (name, id, u, v, extra = {}, y = 0) => out.push({ id: `sheds-gr-${name}-${++k}`, ...prefab(id, u, v, extra, y) });
+  const pf = (name, id, u, v, extra = {}, y = 0) =>
+    out.push({ id: `sheds-gr-${name}-${++k}`, ...prefab(id, u, v, extra, y) });
   /** Two containers stacked, end-on to the fronts (along v). */
   const stack = (u, v, lower, upper) => {
     pf('stack', 'shipping-container-closed-doors', u, v, lower);

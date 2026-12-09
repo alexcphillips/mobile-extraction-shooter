@@ -1292,7 +1292,6 @@ export function ferryTerminal({ C }) {
   put('shop-counter', 137, 44.6, 'annex-spares-counter', 180);
   // the stores office: the clerk's desk at the glass, files, the safe
   put('metal-desk', 135.5, 20.9, 'annex-office-desk-2', 180, MZ);
-  put('filing-cabinet', 140.83, 15, 'annex-office-files-2', -90, MZ);
   put('office-safe', 140.6, 13.2, 'annex-office-safe', -90, MZ);
   put('metal-cabinet', 133, 13.03, 'annex-office-cabinet', 0, MZ);
   // the clerk's office and the tool room

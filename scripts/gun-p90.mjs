@@ -46,7 +46,22 @@ const ar = arPieces(kit, { RAIL_BASE, RAIL_TOP, TEETH_Y0, RAIL_W: 0.0215 });
 // ================= Shell: the rounded upper, its nose, the lower mass of grip and butt
 const SH = 'shell';
 const r = 0.008;
-extrudeZ(SH, 'upper shell', rounded([[-W + r, SBOT + r], [W - r, SBOT + r], [W - r, TOP - r], [-W + r, TOP - r]], r), NOSE + 0.014, BUTT, REC);
+extrudeZ(
+  SH,
+  'upper shell',
+  rounded(
+    [
+      [-W + r, SBOT + r],
+      [W - r, SBOT + r],
+      [W - r, TOP - r],
+      [-W + r, TOP - r],
+    ],
+    r,
+  ),
+  NOSE + 0.014,
+  BUTT,
+  REC,
+);
 prism(
   SH,
   'nose',
@@ -77,7 +92,13 @@ for (const s of [1, -1])
   box(SH, 'grip texture', [s * 0.0212, -0.08, -0.012], [0.0006, 0.064, 0.026], HG, { pitch: -6 });
 box(SH, 'ejection chute', [0, -0.1035, 0.066], [0.014, 0.001, 0.034], SLOT, { pitch: -7.5 });
 for (const s of [1, -1]) {
-  box(SH, 'shell seam', [s * (W + 0.0002), SBOT + 0.002, (NOSE + BUTT) / 2], [0.0006, 0.0012, BUTT - NOSE - 0.02], SLOT);
+  box(
+    SH,
+    'shell seam',
+    [s * (W + 0.0002), SBOT + 0.002, (NOSE + BUTT) / 2],
+    [0.0006, 0.0012, BUTT - NOSE - 0.02],
+    SLOT,
+  );
   // Charging handles both sides at the front, and the sling loops.
   box(SH, 'charging handle', [s * (W + 0.003), B + 0.006, -0.17], [0.006, 0.008, 0.012], STEEL);
   tubeX(SH, 'sling loop', [s * (W + 0.0005), SBOT + 0.008, 0.2], 0.004, 0.003, PIN, { sides: 6 });
@@ -124,17 +145,43 @@ prism(
   PIN,
 );
 // The selector disc, flat against the bar's underside (y −0.125 at z −0.06).
-add({ type: 'cylinder', pos: v3([0, -0.1258, -0.06]), radius: 0.008, height: 0.002, sides: 12, color: STEEL, name: 'selector', group: FR });
+add({
+  type: 'cylinder',
+  pos: v3([0, -0.1258, -0.06]),
+  radius: 0.008,
+  height: 0.002,
+  sides: 12,
+  color: STEEL,
+  name: 'selector',
+  group: FR,
+});
 box(FR, 'selector mark', [0, -0.127, -0.064], [0.002, 0.0006, 0.006], SIGHT_LIP);
 
 // ================= Barrel and flash hider (factory, hidden by a muzzle device)
 tubeZ('barrel', 'barrel', B, NOSE + 0.004, MUZZLE_Z - 0.0015, 0.0075, STEEL, { sides: 8 });
 tubeZ('barrel', 'barrel collar', B, NOSE + 0.002, NOSE - 0.008, 0.0115, STEEL, { sides: 10 });
 const hideMz = { hiddenBy: 'muzzle' };
-tubeZ('flash hider', 'flash hider', B, MUZZLE_Z + 0.001, MUZZLE_Z - 0.026, 0.0102, STEEL, { sides: 10, ...hideMz });
+tubeZ('flash hider', 'flash hider', B, MUZZLE_Z + 0.001, MUZZLE_Z - 0.026, 0.0102, STEEL, {
+  sides: 10,
+  ...hideMz,
+});
 for (const s of [1, -1])
-  box('flash hider', 'flash hider slot', [s * 0.0095, B, MUZZLE_Z - 0.015], [0.002, 0.004, 0.018], SLOT, hideMz);
-box('flash hider', 'flash hider slot', [0, B + 0.0095, MUZZLE_Z - 0.015], [0.004, 0.002, 0.018], SLOT, hideMz);
+  box(
+    'flash hider',
+    'flash hider slot',
+    [s * 0.0095, B, MUZZLE_Z - 0.015],
+    [0.002, 0.004, 0.018],
+    SLOT,
+    hideMz,
+  );
+box(
+  'flash hider',
+  'flash hider slot',
+  [0, B + 0.0095, MUZZLE_Z - 0.015],
+  [0.004, 0.002, 0.018],
+  SLOT,
+  hideMz,
+);
 
 // ================= The bridge over the magazine, its rail, and the sight housing
 const BR = 'sight bridge';
@@ -155,14 +202,45 @@ for (const [z0, z1] of [
       REC,
       { x: s * (W - 0.0022) },
     );
-extrudeZ(BR, 'bridge', rounded([[-W + 0.002, RAIL_BASE - 0.0045], [W - 0.002, RAIL_BASE - 0.0045], [W - 0.002, RAIL_BASE - 0.001], [-W + 0.002, RAIL_BASE - 0.001]], 0.001), BRIDGE[0] + 0.001, BRIDGE[1] - 0.001, REC);
+extrudeZ(
+  BR,
+  'bridge',
+  rounded(
+    [
+      [-W + 0.002, RAIL_BASE - 0.0045],
+      [W - 0.002, RAIL_BASE - 0.0045],
+      [W - 0.002, RAIL_BASE - 0.001],
+      [-W + 0.002, RAIL_BASE - 0.001],
+    ],
+    0.001,
+  ),
+  BRIDGE[0] + 0.001,
+  BRIDGE[1] - 0.001,
+  REC,
+);
 ar.topRail({ name: 'top rail', z0: BRIDGE[0] + 0.004, z1: BRIDGE[1] - 0.004, group: 'rails' });
 // The housing (hidden by an optic): rounded, its windows dark glass front and back, the
 // backup notch and post on its top edges.
 const hide = { hiddenBy: 'optic' };
 const IS = 'iron sights';
 const HW = 0.0175;
-extrudeZ(IS, 'sight housing', rounded([[-HW + 0.004, RAIL_TOP - 0.0005], [HW - 0.004, RAIL_TOP - 0.0005], [HW - 0.004, HTOP - 0.004], [-HW + 0.004, HTOP - 0.004]], 0.004), HOUSING[0], HOUSING[1], POLY, hide);
+extrudeZ(
+  IS,
+  'sight housing',
+  rounded(
+    [
+      [-HW + 0.004, RAIL_TOP - 0.0005],
+      [HW - 0.004, RAIL_TOP - 0.0005],
+      [HW - 0.004, HTOP - 0.004],
+      [-HW + 0.004, HTOP - 0.004],
+    ],
+    0.004,
+  ),
+  HOUSING[0],
+  HOUSING[1],
+  POLY,
+  hide,
+);
 for (const [z, back] of [
   [HOUSING[0] - 0.0004, false],
   [HOUSING[1] + 0.0004, true],
@@ -171,20 +249,59 @@ for (const [z, back] of [
     type: 'panel',
     pos: v3([0, 0, z]),
     pitch: back ? 90 : -90,
-    points: rounded([[-HW + 0.007, RAIL_TOP + 0.0055], [HW - 0.007, RAIL_TOP + 0.0055], [HW - 0.007, HTOP - 0.0075], [-HW + 0.007, HTOP - 0.0075]], 0.002).map(([x, y]) => v3([x, back ? -y : y])),
+    points: rounded(
+      [
+        [-HW + 0.007, RAIL_TOP + 0.0055],
+        [HW - 0.007, RAIL_TOP + 0.0055],
+        [HW - 0.007, HTOP - 0.0075],
+        [-HW + 0.007, HTOP - 0.0075],
+      ],
+      0.002,
+    ).map(([x, y]) => v3([x, back ? -y : y])),
     color: '#232b30',
     name: back ? 'rear lens' : 'front lens',
     group: IS,
     ...hide,
   });
 for (const s of [1, -1]) {
-  box(IS, 'housing rib', [s * (HW + 0.0002), (RAIL_TOP + HTOP) / 2, (HOUSING[0] + HOUSING[1]) / 2], [0.0006, 0.004, HOUSING[1] - HOUSING[0] - 0.016], POLY_HI, hide);
+  box(
+    IS,
+    'housing rib',
+    [s * (HW + 0.0002), (RAIL_TOP + HTOP) / 2, (HOUSING[0] + HOUSING[1]) / 2],
+    [0.0006, 0.004, HOUSING[1] - HOUSING[0] - 0.016],
+    POLY_HI,
+    hide,
+  );
   // The notch: two ears on the back edge, their tops on the sight line.
-  box(IS, 'rear sight ear', [s * 0.0048, (HTOP - 0.001 + SIGHT_Y) / 2, HOUSING[1] - 0.004], [0.004, SIGHT_Y - HTOP + 0.001, 0.006], SIGHT_BODY, hide);
+  box(
+    IS,
+    'rear sight ear',
+    [s * 0.0048, (HTOP - 0.001 + SIGHT_Y) / 2, HOUSING[1] - 0.004],
+    [0.004, SIGHT_Y - HTOP + 0.001, 0.006],
+    SIGHT_BODY,
+    hide,
+  );
 }
-box(IS, 'rear sight index', [0, HTOP - 0.0004, HOUSING[1] - 0.0008], [0.0008, 0.0008, 0.002], SIGHT_LIP, hide);
-box(IS, 'front sight post', [0, (HTOP - 0.001 + SIGHT_Y) / 2, HOUSING[0] + 0.004], [0.0024, SIGHT_Y - HTOP + 0.001, 0.0024], SIGHT_BODY, hide);
-tubeX(IS, 'housing knob', [HW + 0.002, RAIL_TOP + 0.01, HOUSING[0] + 0.02], 0.004, 0.004, STEEL, { sides: 10, ...hide });
+box(
+  IS,
+  'rear sight index',
+  [0, HTOP - 0.0004, HOUSING[1] - 0.0008],
+  [0.0008, 0.0008, 0.002],
+  SIGHT_LIP,
+  hide,
+);
+box(
+  IS,
+  'front sight post',
+  [0, (HTOP - 0.001 + SIGHT_Y) / 2, HOUSING[0] + 0.004],
+  [0.0024, SIGHT_Y - HTOP + 0.001, 0.0024],
+  SIGHT_BODY,
+  hide,
+);
+tubeX(IS, 'housing knob', [HW + 0.002, RAIL_TOP + 0.01, HOUSING[0] + 0.02], 0.004, 0.004, STEEL, {
+  sides: 10,
+  ...hide,
+});
 
 // ================= The butt plate (the factory stock, hidden by a fitted one)
 add({
@@ -200,7 +317,14 @@ add({
 });
 
 // ---- Points and mounts
-const RAIL_X = ar.sideRail({ s: 1, x0: W - 0.0005, y: B - 0.006, z0: -0.198, z1: -0.158, color: REC });
+const RAIL_X = ar.sideRail({
+  s: 1,
+  x0: W - 0.0005,
+  y: B - 0.006,
+  z0: -0.198,
+  z1: -0.158,
+  color: REC,
+});
 const model = {
   parts,
   grip: [0, -0.085, -0.008],

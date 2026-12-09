@@ -188,7 +188,7 @@
         "radius": 0.016,
         "height": 0.001,
         "color": "#6a72c8",
-        "name": "glass centre",
+        "name": "glass center",
         "group": "lens",
         "pitch": 90,
         "sides": 8,

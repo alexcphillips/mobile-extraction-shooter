@@ -4,13 +4,13 @@
 // - The scrap compound south of the motor works, out to the long avenue: palisade round it,
 //   its gate from the works' south door and a vehicle gate onto the avenue. Crushed cars
 //   stacked three high (above the eye) and a stripped car up on axle stands set as a maze,
-//   so the way from gate to gate weaves; scrap tyres, an engine, waste oil. The
+//   so the way from gate to gate weaves; scrap tires, an engine, waste oil. The
 //   alley along the warehouse runs on past its west side to the avenue.
 // - The court: a lockup tenant's van parked beside the skip, breaking its long lines; the
 //   lockups' fronts and the works' court door kept clear.
 // - The cold store's apron: KEEP CLEAR hatching painted on it, so the rule reads on the
 //   ground (port-lockups.mjs keeps it clear).
-// - By the works' road door: worn tyres stacked, the door kept clear.
+// - By the works' road door: worn tires stacked, the door kept clear.
 import { along, drawn, prefab } from './mapkit/nodes.mjs';
 
 const YELLOW = '#c9a227';
@@ -56,16 +56,16 @@ export function lockupGrounds() {
   stack('scrap-b', 64.2, 47.3, 90);
   stack('scrap-c', 71.3, 43.0, 0);
   put('car-on-stands', 66.0, 43.2, 'stands-car', 90);
-  put('tyre-stack', 62.0, 41.0, 'scrap-tyres-1');
-  put('tyre-stack', 62.7, 41.1, 'scrap-tyres-2');
-  put('tyre-stack', 62.3, 41.7, 'scrap-tyres-3');
+  put('tire-stack', 62.0, 41.0, 'scrap-tires-1');
+  put('tire-stack', 62.7, 41.1, 'scrap-tires-2');
+  put('tire-stack', 62.3, 41.7, 'scrap-tires-3');
   put('engine-stand', 69.0, 47.6, 'scrap-engine');
   put('spill-pallet-drums', 72.1, 47.8, 'scrap-oil');
 
   // ---------------------------------------------------------------- the court and the road door
   put('box-van', 66.6, 15.5, 'tenant-van');
-  put('tyre-stack', 73.2, 25.3, 'road-tyres-1');
-  put('tyre-stack', 73.2, 32.2, 'road-tyres-2');
+  put('tire-stack', 73.2, 25.3, 'road-tires-1');
+  put('tire-stack', 73.2, 32.2, 'road-tires-2');
 
   // ---------------------------------------------------------------- the apron's hatching
   const [ax0, az0, ax1, az1] = [57.2, -6.4, 69.5, 2.4];

@@ -14,7 +14,6 @@ import {
   type Outfit,
   type SkeletonBone,
   type AttachmentSlot,
-  type ItemDb,
   type ItemDef,
   type ModelPart,
   type ModelShape,
@@ -807,11 +806,6 @@ const FRAME_NOTES: Record<string, string> = {
   container: 'Meters, on the body as it stands (feet at 0, facing −z).',
   other: 'Meters. On the ground it rests on its lowest point.',
 };
-
-function opticOf(db: ItemDb, id: string | undefined) {
-  const a = id ? db.get(id) : undefined;
-  return a?.type === 'attachment' ? (a.optic ?? null) : null;
-}
 
 /** Shapes, skipping any that a half-typed field has broken. */
 /** A model's parts folded, or as they are if the fold is half typed in. */

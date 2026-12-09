@@ -8,15 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const KINDS = [
-  'enemies',
-  'hangar',
-  'items',
-  'quests',
-  'raids',
-  'starting-kits',
-  'vendors',
-];
+const KINDS = ['enemies', 'hangar', 'items', 'quests', 'raids', 'starting-kits', 'vendors'];
 const out = join(root, 'packages/server/src/generated/content.js');
 
 /** Writes the bundle. The default export, so Vitest can run it as a globalSetup. */
@@ -28,6 +20,20 @@ export default function bundleContent() {
       const path = `content/${kind}/${name}`;
       files[path] = JSON.parse(readFileSync(join(root, path), 'utf8'));
     }
+  }
+  // Maps are too big to bundle: only what the server needs of each, its extraction zones'
+  // requirements (features/extraction.md), as content/map-exits/<map>.json.
+  for (const name of readdirSync(join(root, 'content/maps')).sort()) {
+    if (!name.endsWith('.json')) continue;
+    const map = JSON.parse(readFileSync(join(root, 'content/maps', name), 'utf8'));
+    const exits = (map.zones ?? [])
+      .filter((z) => z.extraction)
+      .map((z) => ({
+        id: z.id,
+        ...(z.extraction.pay ? { pay: z.extraction.pay } : {}),
+        ...(z.extraction.noBackpack ? { noBackpack: true } : {}),
+      }));
+    files[`content/map-exits/${name}`] = { id: map.id, exits };
   }
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, `export default ${JSON.stringify(files)};\n`);

@@ -16,7 +16,7 @@ import { gunParts, octagon, r5, v3, writeModel } from './gun-kit.mjs';
 import { AR, arPieces } from './gun-ar15.mjs';
 
 const FILE = new URL('../content/items/scar-h.json', import.meta.url).pathname;
-const { REC, SLOT, HG, POLY, POLY_HI, STEEL, RUBBER, PIN } = AR;
+const { REC, SLOT, POLY, POLY_HI, STEEL, RUBBER, PIN } = AR;
 
 // ---- Key sizes everything hangs off
 const B = 0.012; // bore height

@@ -1,4 +1,7 @@
 import {
+  pouchCount,
+  buildCount,
+  stepOpen,
   handOverCount,
   newStashItem,
   objectiveGoal,
@@ -76,6 +79,11 @@ function Rewards({ items, q }: { items: ItemDb; q: QuestDef }): ReactNode {
       {money > 0 && <span className="quests-chip money">{money.toLocaleString()} money</span>}
       {rep > 0 && <span className="quests-chip rep">+{rep.toFixed(2)} rep</span>}
       {xp > 0 && <span className="quests-chip xp">+{xp.toLocaleString()} XP</span>}
+      {q.rewards.repLoss?.map((l) => (
+        <span key={l.vendor} className="quests-chip rep">
+          −{l.rep.toFixed(2)} rep with {l.vendor.replace(/-/g, ' ')}
+        </span>
+      ))}
       {q.rewards.items.map((r, i) => (
         <ItemTile
           key={i}
@@ -213,13 +221,40 @@ export function TraderQuests({
               ) : (
                 <>
                   <p className="quests-text">{q.description}</p>
+                  {q.gives && (
+                    <p className="quests-text quests-gives">
+                      {status === 'available' ? 'Hands you' : 'Handed you'}:{' '}
+                      {q.gives
+                        .map(
+                          (g) =>
+                            `${items.get(g.item)?.name ?? g.item}${(g.count ?? 1) > 1 ? ` ×${g.count}` : ''}`,
+                        )
+                        .join(', ')}{' '}
+                      (kept in your quest items till used)
+                    </p>
+                  )}
                   <ul className="quests-objectives">
                     {q.objectives.map((o) => {
                       const goal = objectiveGoal(o);
                       const got = Math.min(goal, objectiveProgress(p, q, o));
                       const key = `${q.id}/${o.id}`;
-                      const have = o.type === 'handOver' ? handOverCount(p, o) : 0;
+                      const have =
+                        o.type === 'handOver'
+                          ? handOverCount(p, o)
+                          : o.type === 'pay'
+                            ? p.money >= o.amount
+                              ? 1
+                              : 0
+                            : o.type === 'build'
+                              ? buildCount(p, items, o)
+                              : 0;
                       const give = Math.min(have, goal - got);
+                      const giving =
+                        (o.type === 'handOver' || o.type === 'pay' || o.type === 'build') &&
+                        status === 'active' &&
+                        got < goal &&
+                        stepOpen(p, q, o);
+                      const later = status === 'active' && got < goal && !stepOpen(p, q, o);
                       return [
                         o.type === 'extract' && o.find && (
                           <li key={`${o.id}/find`} className={got >= goal ? 'done' : ''}>
@@ -243,7 +278,14 @@ export function TraderQuests({
                               </span>
                             )}
                           </span>
-                          {o.type === 'handOver' && status === 'active' && got < goal && (
+                          {later && <span className="quests-progress">Later step</span>}
+                          {(o.type === 'extract' || o.type === 'use') &&
+                            o.item &&
+                            got < goal &&
+                            pouchCount(p.gear, o.item) > 0 && (
+                              <span className="quests-progress">In your quest items</span>
+                            )}
+                          {giving && (
                             <button
                               className={confirming === key ? 'confirm' : ''}
                               disabled={!give || busy !== null}
@@ -255,12 +297,26 @@ export function TraderQuests({
                               }
                             >
                               {busy === key
-                                ? 'Handing over…'
-                                : confirming === key
-                                  ? `Hand over ${give}?`
-                                  : have
-                                    ? `Hand over · ${have} in stash`
-                                    : 'None in stash'}
+                                ? o.type === 'pay'
+                                  ? 'Paying…'
+                                  : 'Handing over…'
+                                : o.type === 'pay'
+                                  ? confirming === key
+                                    ? `Pay $${o.amount.toLocaleString('en-US')}?`
+                                    : have
+                                      ? 'Pay'
+                                      : 'Not enough money'
+                                  : o.type === 'build'
+                                    ? confirming === key
+                                      ? 'Hand over the gun?'
+                                      : have
+                                        ? `Hand over · ${have} built in stash`
+                                        : 'None built like that'
+                                    : confirming === key
+                                      ? `Hand over ${give}?`
+                                      : have
+                                        ? `Hand over · ${have} in stash`
+                                        : 'None in stash'}
                             </button>
                           )}
                         </li>,

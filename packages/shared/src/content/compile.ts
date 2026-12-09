@@ -310,6 +310,7 @@ export interface CompiledMap {
         count: [number, number];
         pmcSpawnsOnly?: boolean | undefined;
         squads?: number | undefined;
+        late?: { squads: number; from: number; every: number; floor: number } | undefined;
       }
     | undefined;
 }
@@ -757,7 +758,8 @@ class Compiler {
             (m): m is Extract<CompiledMarker, { type: 'lootSpawn' }> =>
               m.type === 'lootSpawn' && (m.oneOf === undefined || m.unit !== undefined),
           );
-        if (!spots.length) this.fail(id, `spotLoot, but ${node.prefab} has no loose spot to take it`);
+        if (!spots.length)
+          this.fail(id, `spotLoot, but ${node.prefab} has no loose spot to take it`);
         for (const m of spots) {
           if (typeof node.spotLoot === 'string') {
             m.lootTable = node.spotLoot;

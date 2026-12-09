@@ -58,6 +58,9 @@ import {
   sourceIndex,
   type CompiledMarker,
   type ItemSource,
+  objectiveMap,
+  objectiveMarkers,
+  objectiveZones,
 } from '@mes/shared';
 import { GAME_SOUNDS } from './audio/sound-ids';
 import { CONTROLS } from './hud/layout';
@@ -707,18 +710,42 @@ export function checkQuestMarkers(): void {
 export function questMarkerProblem(
   quests: ReadonlyMap<string, QuestDef>,
   markersOn: (map: string) => readonly string[] | undefined,
+  zonesOn: (map: string) => readonly string[] | undefined = mapZoneIds,
 ): string | null {
   for (const q of quests.values()) {
     for (const o of q.objectives) {
-      if (o.type === 'handOver') continue;
-      const markers = markersOn(o.map);
-      if (!markers) return `quest ${q.id}: no map "${o.map}"`;
-      for (const id of o.type === 'investigate' ? [o.marker] : o.spots) {
-        if (!markers.includes(id)) return `quest ${q.id}: no quest marker "${id}" on ${o.map}`;
+      const map = objectiveMap(o);
+      if (map === undefined) continue;
+      const markers = markersOn(map);
+      if (!markers) return `quest ${q.id}: no map "${map}"`;
+      for (const id of objectiveMarkers(o)) {
+        if (!markers.includes(id)) return `quest ${q.id}: no quest marker "${id}" on ${map}`;
+      }
+      const zones = objectiveZones(o);
+      if (!zones.length) continue;
+      const on = zonesOn(map) ?? [];
+      for (const id of zones) {
+        if (!on.includes(id)) return `quest ${q.id}: no zone "${id}" on ${map}`;
       }
     }
   }
   return null;
+}
+
+/**
+ * A map's zones as drawn in the map editor (from the file, not compiled: zones are the
+ * file's own), or undefined if there's no such map.
+ */
+export function mapZones(
+  map: string,
+): { id: string; name: string; extraction: boolean }[] | undefined {
+  maps ??= loadById(MAP_FORMAT, mapFiles);
+  return maps.get(map)?.zones.map((z) => ({ id: z.id, name: z.name, extraction: !!z.extraction }));
+}
+
+/** A map's zone ids, or undefined if there's no such map. */
+export function mapZoneIds(map: string): string[] | undefined {
+  return mapZones(map)?.map((z) => z.id);
 }
 
 /** A map's quest marker ids, or undefined if there's no such map. */

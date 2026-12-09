@@ -26,11 +26,13 @@ import { entityById, eyeHeight, type Character, type EntityId, type SimState } f
  * Enemies in a raid (AI rework session 2; design.md → AI → Scavs, PMCs and bosses).
  *
  * Every enemy spawn that isn't a scav's puts its enemy in at raid start, as before. Scavs
- * come in **slots**: a `oneOf` group of spawns (a sector), or a spawn on its own. About a
- * third of the slots fill at raid start; the rest arrive in waves every few minutes. A
- * dead scav frees its slot, which fills again in a later wave, more slowly as the raid
- * goes on, up to about twice the slots in all. A scav never arrives in sight of a player
- * or close to one: it waits for a spot in its sector that's clear.
+ * come in **slots**: a `oneOf` group of spawns (a sector), or a spawn on its own. A slot
+ * holds one scav, or a group (its spawn's `group`: a squad that arrives together and walks
+ * the patrol behind its leader). About a third of the slots fill at raid start; the rest
+ * arrive in waves every few minutes. A slot whose scavs are all dead fills again in a later
+ * wave, more slowly as the raid goes on, up to about twice the slots in all. Scavs never
+ * arrive in sight of a player or close to one: they wait for a spot in the sector that's
+ * clear.
  *
  * Everything needed to spawn and arm them later (their types' skill, loadouts and loot
  * tables) is copied into the state at raid start, so
@@ -95,8 +97,10 @@ export interface WaveSpot {
 
 export interface WaveSlot {
   spots: WaveSpot[];
-  /** Its scav, alive or dead; 0 while empty. */
-  entity: EntityId;
+  /** Its scavs, alive or dead (the first leads); empty while it's empty. */
+  entities: EntityId[];
+  /** How many come each time it fills, fewest and most (the spawn's `group`; 1 if none). */
+  group: [number, number];
   /** The tick its next scav is due; −1 when none is (filled, or no more to come). */
   due: number;
 }
@@ -125,7 +129,7 @@ export interface WavesState {
   /** The tick the raid started on; waves come every SCAV_WAVES.interval from it. */
   start: number;
   slots: WaveSlot[];
-  /** Scavs put in so far, and how many may be in all. */
+  /** Times a slot has filled so far, and how many times slots may fill in all. */
   spawned: number;
   cap: number;
   types: Record<string, WaveType>;
@@ -224,7 +228,13 @@ export function startEnemies(
       if (t && t.faction === 'scav') spots.push(g === m ? spot : waveSpot(world, g, t, content));
     }
     rolled.push(spots.indexOf(spot));
-    waves.slots.push({ spots, entity: 0, due: -1 });
+    const g = m.group ?? 1;
+    waves.slots.push({
+      spots,
+      entities: [],
+      group: typeof g === 'number' ? [g, g] : [g[0], g[1]],
+      due: -1,
+    });
   }
   // PMC squads (AI-3), all at the start, at player spawns nobody is using.
   out.push(...startSquads(state, world, map, items, content));
@@ -271,9 +281,7 @@ export function startEnemies(
         slot.due = state.tick + Math.round(SCAV_WAVES.interval * TICK_RATE);
         continue;
       }
-      slot.entity = spawnSlot(state, world, items, waves, spot).id;
-      waves.spawned++;
-      out.push(entityById(state, slot.entity) as Character);
+      out.push(...fillSlot(state, world, items, waves, slot, spot));
       continue;
     }
     const wave = Math.floor(k / first);
@@ -484,11 +492,16 @@ export function updateWaves(state: SimState, world: CollisionWorld, items: ItemD
   if ((state.tick - waves.start) % TICK_RATE !== 0 || state.tick >= raid.endTick) return;
   const players = anyPlayer(state);
   for (const slot of waves.slots) {
-    if (slot.entity !== 0) {
-      const c = entityById(state, slot.entity);
-      if (c && !c.health.dead) continue;
-      // Its scav died: the slot fills again in a later wave, while any are left to come.
-      slot.entity = 0;
+    if (slot.entities.length) {
+      if (
+        slot.entities.some((id) => {
+          const c = entityById(state, id);
+          return c && !c.health.dead;
+        })
+      )
+        continue;
+      // Its scavs all died: the slot fills again in a later wave, while any are left to come.
+      slot.entities = [];
       slot.due = refillTick(state, waves, raid.endTick);
     }
     if (slot.due < 0 || state.tick < slot.due || !players) continue;
@@ -501,10 +514,42 @@ export function updateWaves(state: SimState, world: CollisionWorld, items: ItemD
       slot.due = state.tick + SCAV_WAVES.retry * TICK_RATE;
       continue;
     }
-    slot.entity = spawnSlot(state, world, items, waves, spot).id;
+    fillSlot(state, world, items, waves, slot, spot);
     slot.due = -1;
-    waves.spawned++;
   }
+}
+
+/**
+ * Fills a slot at a spot: one scav, or its group, the first leading and the rest in
+ * formation behind it as its squad, each walking the spot's patrol (so one can lead the
+ * rest on it once the leader is dead). Returns them.
+ */
+function fillSlot(
+  state: SimState,
+  world: CollisionWorld,
+  items: ItemDb,
+  waves: WavesState,
+  slot: WaveSlot,
+  spot: WaveSpot,
+): Character[] {
+  const [min, max] = slot.group;
+  const n = min === max ? min : nextIntIn(state.rng, min, max);
+  const out: Character[] = [];
+  const lead = spawnSlot(state, world, items, waves, spot);
+  out.push(lead);
+  if (n > 1) {
+    joinSquad(lead, lead.id, 0);
+    const ground = { x: lead.x, y: lead.y, z: lead.z, yaw: spot.yaw };
+    for (let k = 1; k < n; k++) {
+      const [x, z, radius] = place(world, ground, k);
+      const c = spawnSlot(state, world, items, waves, { ...spot, x, z, y: lead.y, radius });
+      joinSquad(c, lead.id, k);
+      out.push(c);
+    }
+  }
+  slot.entities = out.map((c) => c.id);
+  waves.spawned++;
+  return out;
 }
 
 /** When a slot freed now fills again: the wave after its wait, or −1 for never. */

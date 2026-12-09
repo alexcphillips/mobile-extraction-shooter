@@ -120,16 +120,12 @@ export function ItemDetails({
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onClose]);
   const attachments = item.attachments;
+  const fitted = attachments && ATTACHMENT_SLOTS.map((s) => attachments[s]).join(' ');
   const picture = useMemo(
     () => itemPortrait(items, item),
     // A gun's picture changes with its attachments; nothing else changes it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      items,
-      item.item,
-      attachments && ATTACHMENT_SLOTS.map((s) => attachments[s]).join(' '),
-      item.folded,
-    ],
+    [items, item.item, fitted, item.folded],
   );
   const uses = useMemo(
     () => itemUsage(quests ?? [], def.id, hangarContent(), loadVendors().values()),

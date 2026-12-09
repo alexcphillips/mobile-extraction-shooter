@@ -1,0 +1,35 @@
+{
+  "formatVersion": 3,
+  "id": "stop-sign",
+  "name": "Stop sign",
+  "tags": ["street"],
+  "instanced": true,
+  "colors": {
+    "post": "#8a8f93",
+    "rim": "#eeeeea",
+    "face": "#c4252a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [0.07, 2.5, 0.07], "color": "post" },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.15, 0.04],
+      "radius": 0.4,
+      "height": 0.02,
+      "sides": 8,
+      "pitch": 90,
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.15, 0.062],
+      "radius": 0.36,
+      "height": 0.012,
+      "sides": 8,
+      "pitch": 90,
+      "color": "face",
+      "collide": false
+    }
+  ]
+}

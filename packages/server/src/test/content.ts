@@ -2,16 +2,29 @@
  * Content the server tests add to the bundle (2026-11-09, when the test map and its two
  * quests were deleted): quests with objectives in a raid, since no real quest has one yet,
  * and a quest item for one of them, since no real item is one.
- * They're on Silver Creek (the server never loads a map, so its markers are only names
+ * They're on Port (the server never loads a map, so its markers are only names
  * here). And a raid locked to level 2, since no real raid is (the party tests start it).
  * Added by setup.ts in tests only; never in content/ or the deployed bundle.
  */
 export const testContent: Record<string, unknown> = {
+  // A raid on a map with a paid exit and a no-backpack one (features/extraction.md). The
+  // map itself is never loaded: only its exits, as the bundle carries them.
+  'content/raids/test-exits.json': {
+    formatVersion: 1,
+    id: 'test-exits',
+    name: 'Exits test',
+    map: 'test-exits-map',
+    duration: 1200,
+  },
+  'content/map-exits/test-exits-map.json': {
+    id: 'test-exits-map',
+    exits: [{ id: 'toll', pay: 500 }, { id: 'hatch', noBackpack: true }, { id: 'road' }],
+  },
   'content/raids/test-locked.json': {
     formatVersion: 1,
     id: 'test-locked',
     name: 'Locked test',
-    map: 'silver-creek',
+    map: 'port',
     duration: 1200,
     minLevel: 2,
   },
@@ -38,7 +51,7 @@ export const testContent: Record<string, unknown> = {
         id: 'notes',
         type: 'extract',
         item: 'test-notes-item',
-        map: 'silver-creek',
+        map: 'port',
         spots: ['test-notes-spot'],
         text: 'Get out with the test notes',
       },
@@ -55,7 +68,7 @@ export const testContent: Record<string, unknown> = {
       {
         id: 'find-radio',
         type: 'investigate',
-        map: 'silver-creek',
+        map: 'port',
         marker: 'test-radio',
         text: 'Find the radio',
       },

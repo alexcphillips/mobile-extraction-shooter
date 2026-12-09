@@ -104,16 +104,19 @@ describe('loot rules', () => {
       if (f.endsWith('.json')) files[`content/prefabs/${f}`] = readContent(`prefabs/${f}`);
     const prefabs = lib.loadById(lib.PREFAB_FORMAT, files);
     const bad = [];
-    // Silver Creek is on its way out and kept as it is (the user's call)
-    for (const raw of json('maps').filter((m) => m.id !== 'silver-creek')) {
+    for (const raw of json('maps')) {
       const file = `content/maps/${raw.id}.json`;
-      const map = lib.compileMap(lib.loadById(lib.MAP_FORMAT, { [file]: raw }).get(raw.id), prefabs);
+      const map = lib.compileMap(
+        lib.loadById(lib.MAP_FORMAT, { [file]: raw }).get(raw.id),
+        prefabs,
+      );
       const world = new lib.CollisionWorld(map.world);
       // a cabinet is its drawers' copy: the drawer's path less its last part
       const byCopy = new Map();
       for (const m of map.markers) {
         if (m.type !== 'lootContainer' || !/^filing-(drawer|cabinet)$/.test(m.container)) continue;
-        const id = m.container === 'filing-drawer' ? String(m.id).split('/').slice(0, -1).join('/') : m.id;
+        const id =
+          m.container === 'filing-drawer' ? String(m.id).split('/').slice(0, -1).join('/') : m.id;
         const c = byCopy.get(id) ?? byCopy.set(id, { id, x: m.x, y: m.y, z: m.z }).get(id);
         c.y = Math.min(c.y, m.y);
       }
@@ -125,12 +128,16 @@ describe('loot rules', () => {
           const [a, b] = [cabs[i], cabs[j]];
           const d = Math.hypot(b.x - a.x, b.z - a.z);
           if (Math.abs(a.y - b.y) > 1.5 || d > 25) continue;
-          const t = d < 0.01 ? 0 : world.raycast(a.x, a.y + 1.6, a.z, (b.x - a.x) / d, 0, (b.z - a.z) / d, d);
+          const t =
+            d < 0.01
+              ? 0
+              : world.raycast(a.x, a.y + 1.6, a.z, (b.x - a.x) / d, 0, (b.z - a.z) / d, d);
           if (d < 0.01 || t >= d - 0.4) root[find(i)] = find(j);
         }
       const rooms = new Map();
       cabs.forEach((c, i) => rooms.set(find(i), [...(rooms.get(find(i)) ?? []), c.id]));
-      for (const ids of rooms.values()) if (ids.length > 2) bad.push(`${raw.id}: ${ids.join(', ')}`);
+      for (const ids of rooms.values())
+        if (ids.length > 2) bad.push(`${raw.id}: ${ids.join(', ')}`);
     }
     expect(bad).toEqual([]);
   });
@@ -142,7 +149,8 @@ describe('loot rules', () => {
     const bad = [];
     const walk = (where, nodes) => {
       for (const n of nodes ?? []) {
-        if (n.type === 'prefab' && SAFES.has(n.prefab) && !n.loot) bad.push(`${where}: ${n.id ?? n.prefab}`);
+        if (n.type === 'prefab' && SAFES.has(n.prefab) && !n.loot)
+          bad.push(`${where}: ${n.id ?? n.prefab}`);
         if (n.nodes) walk(where, n.nodes);
       }
     };

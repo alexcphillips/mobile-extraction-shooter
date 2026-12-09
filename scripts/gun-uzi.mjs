@@ -57,21 +57,54 @@ extrudeZ(
   REC,
 );
 for (const s of [1, -1]) {
-  box(RA, 'cover groove', [s * 0.0068, RTOP + 0.0002, (RZ0 + RZ1) / 2 + 0.01], [0.0018, 0.0006, RZ1 - RZ0 - 0.09], SLOT);
+  box(
+    RA,
+    'cover groove',
+    [s * 0.0068, RTOP + 0.0002, (RZ0 + RZ1) / 2 + 0.01],
+    [0.0018, 0.0006, RZ1 - RZ0 - 0.09],
+    SLOT,
+  );
   for (const y of [B + 0.004, B - 0.011])
-    box(RA, 'side rib', [s * (RW + 0.0003), y, (RZ0 + RZ1) / 2], [0.0006, 0.004, RZ1 - RZ0 - 0.05], BAND);
+    box(
+      RA,
+      'side rib',
+      [s * (RW + 0.0003), y, (RZ0 + RZ1) / 2],
+      [0.0006, 0.004, RZ1 - RZ0 - 0.05],
+      BAND,
+    );
 }
 box(RA, 'knob slot', [0, RTOP + 0.0002, -0.07], [0.0034, 0.0006, 0.13], SLOT);
 uzi.cockingKnob({ z: -0.125, top: RTOP });
 box(RA, 'ejection port', [RW + 0.0002, B + 0.006, -0.002], [0.0006, 0.013, 0.05], SLOT);
 box(RA, 'bolt face', [RW - 0.0005, B + 0.006, 0.0], [0.001, 0.009, 0.03], STEEL);
-box(RA, 'front cap', [0, (RTOP + RBOT) / 2 - 0.001, RZ0 - 0.0005], [2 * RW - 0.004, RTOP - RBOT - 0.008, 0.001], BAND);
+box(
+  RA,
+  'front cap',
+  [0, (RTOP + RBOT) / 2 - 0.001, RZ0 - 0.0005],
+  [2 * RW - 0.004, RTOP - RBOT - 0.008, 0.001],
+  BAND,
+);
 uzi.barrel({ z0: RZ0, MUZZLE_Z });
-tubeZ('barrel', 'muzzle thread', B, MUZZLE_Z + 0.001, MUZZLE_Z - 0.008, 0.0066, STEEL, { sides: 8, hiddenBy: 'muzzle' });
+tubeZ('barrel', 'muzzle thread', B, MUZZLE_Z + 0.001, MUZZLE_Z - 0.008, 0.0066, STEEL, {
+  sides: 8,
+  hiddenBy: 'muzzle',
+});
 
 // ================= Lower: the trigger frame, handguard, trigger guard, grip and selector
 const LO = 'lower';
-extrudeZ(LO, 'trigger frame', [[-0.0135, RBOT + 0.002], [0.0135, RBOT + 0.002], [0.0125, RBOT - 0.011], [-0.0125, RBOT - 0.011]], -0.078, GRIP_Z + 0.05, REC);
+extrudeZ(
+  LO,
+  'trigger frame',
+  [
+    [-0.0135, RBOT + 0.002],
+    [0.0135, RBOT + 0.002],
+    [0.0125, RBOT - 0.011],
+    [-0.0125, RBOT - 0.011],
+  ],
+  -0.078,
+  GRIP_Z + 0.05,
+  REC,
+);
 prism(
   LO,
   'handguard',
@@ -86,7 +119,13 @@ prism(
 );
 for (const z of [-0.135, -0.118, -0.101])
   for (const s of [1, -1])
-    box(LO, 'handguard groove', [s * (RW - 0.0007), RBOT - 0.009, z], [0.0006, 0.012, 0.0028], SLOT);
+    box(
+      LO,
+      'handguard groove',
+      [s * (RW - 0.0007), RBOT - 0.009, z],
+      [0.0006, 0.012, 0.0028],
+      SLOT,
+    );
 const TG_Y = RBOT - 0.047; // the guard's bar
 box(LO, 'trigger guard', [0, TG_Y, (-0.074 + GRIP_Z) / 2], [0.011, 0.0035, GRIP_Z + 0.074], STEEL);
 prism(
@@ -112,10 +151,31 @@ prism(
   PIN,
 );
 uzi.grip({ top: RBOT - 0.009, z: GRIP_Z, depth: 0.103, rake: 0.006 });
-tubeX(LO, 'selector', [-(0.0135 + 0.0012), RBOT - 0.005, GRIP_Z + 0.012], 0.0042, 0.0024, STEEL, { sides: 10 });
-box(LO, 'selector lever', [-(0.0135 + 0.0026), RBOT - 0.005, GRIP_Z + 0.004], [0.0014, 0.0035, 0.014], STEEL);
-box(LO, 'magazine release', [-(0.0145 + 0.0008), RBOT - 0.096, GRIP_Z + 0.044], [0.002, 0.008, 0.008], STEEL);
-const RAIL_X = uzi.ak.ar.sideRail({ s: 1, x0: RW - 0.0015, y: RBOT - 0.0085, z0: -0.135, z1: -0.095, color: POLY });
+tubeX(LO, 'selector', [-(0.0135 + 0.0012), RBOT - 0.005, GRIP_Z + 0.012], 0.0042, 0.0024, STEEL, {
+  sides: 10,
+});
+box(
+  LO,
+  'selector lever',
+  [-(0.0135 + 0.0026), RBOT - 0.005, GRIP_Z + 0.004],
+  [0.0014, 0.0035, 0.014],
+  STEEL,
+);
+box(
+  LO,
+  'magazine release',
+  [-(0.0145 + 0.0008), RBOT - 0.096, GRIP_Z + 0.044],
+  [0.002, 0.008, 0.008],
+  STEEL,
+);
+const RAIL_X = uzi.ak.ar.sideRail({
+  s: 1,
+  x0: RW - 0.0015,
+  y: RBOT - 0.0085,
+  z0: -0.135,
+  z1: -0.095,
+  color: POLY,
+});
 
 // ================= Irons: the peep (no optic slot, so it never hides) and the post
 uzi.peepRear({ REAR_Z, base: RTOP - 0.0008 });
@@ -125,7 +185,19 @@ uzi.frontPost({ FRONT_Z, base: RTOP - 0.0008 });
 const ST = 'stock';
 const hide = { hiddenBy: 'stock' };
 const SZ0 = RZ1 + 0.012;
-extrudeZ(ST, 'hinge block', [[-RW, B + 0.012], [RW, B + 0.012], [RW, RBOT + 0.004], [-RW, RBOT + 0.004]], RZ1 - 0.001, SZ0, BAND);
+extrudeZ(
+  ST,
+  'hinge block',
+  [
+    [-RW, B + 0.012],
+    [RW, B + 0.012],
+    [RW, RBOT + 0.004],
+    [-RW, RBOT + 0.004],
+  ],
+  RZ1 - 0.001,
+  SZ0,
+  BAND,
+);
 tubeX(ST, 'hinge pin', [-(RW + 0.001), B - 0.005, SZ0 - 0.006], 0.0032, 0.0024, PIN, { sides: 8 });
 for (const s of [1, -1]) {
   prism(

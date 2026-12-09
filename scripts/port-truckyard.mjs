@@ -1,4 +1,4 @@
-// The Port's truck yard round the Main Warehouse (the user's push for Silver Creek's density:
+// The Port's truck yard round the Main Warehouse (the user's push for density:
 // the small buildings the image shows there), used by gen-port.mjs. Each is built in its own
 // frame (x along its length, z across it, origin at its middle on the ground; its front +z)
 // and turned onto the map there:
@@ -12,7 +12,7 @@
 //
 // Loot: scripts/port-loot.mjs.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
-import { FLOOR_TOP, roomWalls, union } from './mapkit/rooms.mjs';
+import { roomWalls } from './mapkit/rooms.mjs';
 
 const ided = (id, node) => ({ id, ...node });
 const doorOf = (C, name) => ({ color: C.fence, name });

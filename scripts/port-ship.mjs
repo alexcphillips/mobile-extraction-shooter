@@ -661,7 +661,7 @@ export function shipNodes({ C, BED, rand }) {
       ),
     );
   }
-  for (const [k, h, a, b] of [
+  for (const [k, h, a] of [
     ['h2', HOLDS[1], -10.6, 0],
     ['h3', HOLDS[2], 10.4, 0],
   ]) {
@@ -1327,7 +1327,7 @@ export function shipNodes({ C, BED, rand }) {
         container: 'office-safe',
         searched: 'office-safe-open',
         mix: {
-          tables: { 'cash-room-safe': 1, 'high-value': 0.5, 'safe-jewelry': 0.35 },
+          tables: { 'cash-room-safe': 1, 'high-value': 0.35, 'safe-jewelry': 0.35 },
           each: true,
         },
       },
@@ -1771,7 +1771,13 @@ export function shipNodes({ C, BED, rand }) {
     put('table-and-chairs', 477, 147.4, 'mess-table-3', 90, a);
     put('table-and-chairs', 480.4, 147.4, 'mess-table-4', 90, a);
     put('desk', 489, 142.2, 'office-desk-1', 180, a, {
-      loot: { container: 'desk', mix: { tables: { documents: 1, intel: 0.25 }, empty: 0.3 } },
+      loot: {
+        container: 'desk',
+        mix: {
+          tables: { household: 1, electronics: 0.6, documents: 0.4, intel: 0.25 },
+          empty: 0.3,
+        },
+      },
     });
     put('office-chair', 489, 143.2, 'office-chair-1', 0, a);
     put('desk', 493.6, 142.2, 'office-desk-2', 180, a, {
@@ -1802,7 +1808,7 @@ export function shipNodes({ C, BED, rand }) {
     put('couch', 479.5, 148.9, 'lounge-couch-2', 180, b);
     put('tv-unit', 482.65, 143, 'lounge-tv', -90, b);
     put('table-and-chairs', 479.4, 144.6, 'lounge-table', 0, b);
-    const cabin = (id, [x0, z0, x1, z1], bunkAt, lockerAt, y, extra = []) => {
+    const cabin = (id, _room, bunkAt, lockerAt, y, extra = []) => {
       put('bunk-bed', bunkAt[0], bunkAt[1], `${id}-bunk`, bunkAt[2], y);
       put('locker-bank', lockerAt[0], lockerAt[1], `${id}-locker`, lockerAt[2], y);
       const side = bunkAt[2] === 90 || bunkAt[2] === -90;
@@ -1821,11 +1827,18 @@ export function shipNodes({ C, BED, rand }) {
     put('footlocker', 482.6, 154.2, 'bond-footlocker', 90, b, {
       loot: {
         container: 'footlocker',
-        mix: { tables: { 'luxuries': 1, 'high-value': 0.15 }, each: true },
+        mix: {
+          tables: { luxuries: 1, 'ships-provisions': 0.8, 'high-value': 0.05 },
+          empty: 0.3,
+          each: true,
+        },
       },
     });
-    loose('bond-wine-1', 486.2, b, 159.2, { lootTable: 'fine-wine', chance: 0.5 });
-    loose('bond-wine-2', 487.5, b, 156.2, { lootTable: 'fine-wine', chance: 0.4 });
+    loose('bond-wine-1', 486.2, b, 159.2, { lootTable: 'bar', chance: 0.6 });
+    loose('bond-wine-2', 487.5, b, 156.2, {
+      mix: { tables: { bar: 1, 'fine-wine': 0.25 } },
+      chance: 0.5,
+    });
     loose('bond-luxury', 484.6, b, 159.2, { lootTable: 'luxuries', chance: 0.5 });
     // C deck: the officers. The captain's cabin (locked): his desk and safe, his bed, his bar.
     put('executive-desk', 478.5, 144.2, 'captain-desk', 180, c, {
@@ -1839,8 +1852,8 @@ export function shipNodes({ C, BED, rand }) {
         mix: {
           tables: {
             'cash-room-safe': 1,
-            'high-value': 0.35,
-            'safe-jewelry': 0.25,
+            'high-value': 0.2,
+            'safe-jewelry': 0.1,
             [CITADEL_KEY]: 0.25,
           },
           each: true,
@@ -1850,7 +1863,7 @@ export function shipNodes({ C, BED, rand }) {
     put('bed-double', 480.6, 148.2, 'captain-bed', 90, c);
     put('wardrobe', 474.5, 147.9, 'captain-wardrobe', 90, c);
     put('briefcase', 476.6, 148.9, 'captain-briefcase', 0, c);
-    loose('captain-bottle', 477.6, c + 0.76, 144.2, { lootTable: 'fine-wine', chance: 0.6 });
+    loose('captain-bottle', 477.6, c + 0.76, 144.2, { lootTable: 'fine-wine', chance: 0.3 });
     loose('captain-intel', 479.4, c + 0.76, 144.2, { lootTable: 'mythic-intel', chance: 0.1 });
     cabin('cheng', [486, 141, 496, 149.6], [494.9, 147.0, 90], [487.9, 141.35, 0], c, [
       () =>
@@ -1866,7 +1879,13 @@ export function shipNodes({ C, BED, rand }) {
     cabin('choff', [474, 152.4, 481.5, 161], [475.0, 159.9, 0], [478.5, 160.65, 180], c, [
       () =>
         put('desk', 480.6, 158.2, 'choff-desk', -90, c, {
-          loot: { container: 'desk', mix: { tables: { documents: 1, intel: 0.3 }, empty: 0.25 } },
+          loot: {
+            container: 'desk',
+            mix: {
+              tables: { household: 1, electronics: 0.6, documents: 0.4, intel: 0.3 },
+              empty: 0.25,
+            },
+          },
         }),
       () =>
         loose('key-choff', 480.6, c + 0.76, 158.2, {
@@ -2051,6 +2070,6 @@ function captainNodes() {
 
 /** Hold cargo: building and industrial stock, now and then something worth the trip. */
 const CARGO_MIX = {
-  tables: { industrial: 1, 'rail-cargo': 0.6, 'legendary-industrial': 0.1 },
+  tables: { industrial: 1, 'rail-cargo': 0.6, 'legendary-industrial': 0.04 },
   each: true,
 };

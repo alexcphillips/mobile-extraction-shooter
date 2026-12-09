@@ -1,4 +1,4 @@
-// Generates the Port: content/maps/port.json and its dev-only raid, traced from the user's
+// Generates the Port: content/maps/port.json and its raid, traced from the user's
 // reference image (a generated aerial of a port, the user's call: the map is the image as it
 // is). Every building at the image's outline and angle as a massing block, the image's roads,
 // coast, concrete lots and grass with trees, its two ships (the cargo docks' one boardable:
@@ -18,7 +18,6 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeGenerated, writeOnce } from './mapkit/generated.mjs';
 import { box, drawn, group, label, prefab, r2 } from './mapkit/nodes.mjs';
-import { roomWalls } from './mapkit/rooms.mjs';
 import { terrainGrid } from './mapkit/terrain.mjs';
 import { berthShed, stevedoreTower } from './port-berth.mjs';
 import { withBerthShedOutside, withTowerOutside } from './port-berth-exterior.mjs';
@@ -35,6 +34,12 @@ import { shedExterior } from './port-sheds-exterior.mjs';
 import { storageShedOne, storageShedTwo } from './port-sheds.mjs';
 import { ferryGrounds } from './port-ferry-grounds.mjs';
 import { southGrounds } from './port-south-grounds.mjs';
+import { radioGrounds } from './port-radio-grounds.mjs';
+import { checkpointGrounds } from './port-checkpoint-grounds.mjs';
+import { coveGrounds, jettyGrounds } from './port-cove-grounds.mjs';
+import { worksGrounds } from './port-works-grounds.mjs';
+import { backlaneGrounds } from './port-backlane-grounds.mjs';
+import { truckyardGrounds } from './port-truckyard-grounds.mjs';
 /** A storage shed's nodes with its outside (port-sheds-exterior.mjs), from its own walls. */
 const withShedOutside = (id, nodes, o) => [
   ...nodes,
@@ -103,7 +108,7 @@ import { shedsGrounds } from './port-sheds-grounds.mjs';
 import { shedsFence } from './port-sheds-fence.mjs';
 import { CARPARK, carPark, carParkEdgeWall } from './port-carpark.mjs';
 import { facade, garageRoof, shopRoofs } from './port-works-exterior.mjs';
-import { inRailYard, railYard } from './port-rail.mjs';
+import { inRailYard, RAIL_SQUEEZE, railYard } from './port-rail.mjs';
 import { importTs, readContent } from './mapkit/import-ts.mjs';
 import { portLoot } from './port-loot.mjs';
 import { mainWarehouse } from './port-warehouse.mjs';
@@ -164,8 +169,7 @@ const SUBSTATION = JSON.parse(
 );
 
 /**
- * The image's pixel in map meters (the user's call: down from 0.45, for Silver Creek's
- * density). Tables written in meters were laid out at 0.45 and go through `old`, which keeps
+ * The image's pixel in map meters (the user's call: down from 0.45, for density). Tables written in meters were laid out at 0.45 and go through `old`, which keeps
  * them on the image as it scales.
  */
 const SCALE = 0.35;
@@ -326,6 +330,9 @@ const CLIFF = { x: img(515, 0)[0], z: img(0, 515)[1], rx: r2(20 * K), rz: r2(36 
 const RISES = [
   // the spine's north end; south of it the rail yard runs to its tunnel (scripts/port-rail.mjs)
   { a: [12, 247], b: [15, 267], r: 11, flat: 3, top: 2.8 },
+  // its tip, the knoll on the West extraction's approach (PT-12e; its rocks and trees in
+  // scripts/port-cove-grounds.mjs): a counter-position on the extraction, seen from it
+  { a: [22, 237], b: [25, 245], r: 7.5, flat: 2.5, top: 2.2 },
 ];
 const segDistance = (x, z, [ax, az], [bx, bz]) => {
   const dx = bx - ax;
@@ -849,6 +856,8 @@ const PLACES = [
         ...OIL_NODES,
         ...facade('os-ext', OIL_NODES, { color: C.maintenance }),
       ]),
+      // the forecourt and the avenue's kerb in front of it (scripts/port-works-grounds.mjs)
+      group('Forecourt', worksGrounds()),
     ],
     label: [900, 660],
   },
@@ -908,7 +917,11 @@ const PLACES = [
   },
   {
     name: 'North Checkpoint',
-    nodes: [group('Checkpoint', checkpoint({ C, rx: img(1062, 0)[0], w: 8 }))],
+    nodes: [
+      group('Checkpoint', checkpoint({ C, rx: img(1062, 0)[0], w: 8 })),
+      // the gate queue on the field east of it (scripts/port-checkpoint-grounds.mjs)
+      group('Checkpoint grounds', checkpointGrounds()),
+    ],
     extra: [
       // the booth keeps its 5.87 m from the barrier's line (the checkpoint is built in meters)
       prefab(
@@ -949,7 +962,11 @@ const PLACES = [
   // long avenue between the Main Warehouse and the Ferry Terminal.
   {
     name: 'Trawler',
-    nodes: [fitted('Trawler', [610, 985], 90, trawler({ C }))],
+    nodes: [
+      fitted('Trawler', [610, 985], 90, trawler({ C })),
+      // the cove and the field north of the rail yard (port-cove-grounds.mjs)
+      group('Cove grounds', coveGrounds({ groundAt })),
+    ],
     label: [610, 960],
   },
   // The boat jetty (the user's call, in place of a spawn the east headland didn't suit): off
@@ -966,6 +983,8 @@ const PLACES = [
         old(768, 465),
         [0, 1],
       ),
+      // the landing's gear along the waterline, the cabin's woodpile (port-cove-grounds.mjs)
+      group('Jetty grounds', jettyGrounds({ groundAt })),
     ],
     label: [2075, 1062],
   },
@@ -1014,6 +1033,8 @@ const PLACES = [
         img(993, 821.4),
         [1, 0],
       ),
+      // the service lane behind them (scripts/port-backlane-grounds.mjs)
+      group('Service lane', backlaneGrounds()),
     ],
     label: [950, 790],
   },
@@ -1083,8 +1104,11 @@ const PLACES = [
   },
   {
     name: 'Radio Hut',
-    // in off the north edge's rise
-    nodes: [fitted('Radio hut', [965, 31], 0, radioHut({ C }))],
+    // in off the north edge's rise, with its field (scripts/port-radio-grounds.mjs)
+    nodes: [
+      fitted('Radio hut', [965, 31], 0, radioHut({ C })),
+      group('Radio hut grounds', radioGrounds()),
+    ],
     label: [965, 52],
   },
 ];
@@ -1641,18 +1665,37 @@ const ROADS = [
 // Spawn points round the edge, kept off the places' buildings (the generator prints each
 // one's nearest). A raid with six parties picks six at least SPAWN_GAP apart (PvP's picking, not
 // built); PvE picks one. The extractions are the image's four and the boat jetty's.
-// None for now (the user's call): the layout is still being edited, and spawns, their cover
-// and the sight blocks between them come back once it settles. Entries: [id, x, z, yaw], laid
-// out at 0.45 (they go through `old`).
-const SPAWNS_LAID_OUT = [];
-const SPAWNS = SPAWNS_LAID_OUT.map(([id, x, z, yaw]) => [id, ...old(x, z), yaw]);
+// Eight (the user's call), round the edge and shore: out of each other's sight at eye height
+// (a sight block where the edge leaves a line open), clear of the cargo ship's berth, the
+// extractions and the places' scavs. The PMC squads start at the ones the players don't use.
+// A spawn is never on a place: its nearest loot about 30 m off or more, a place within reach,
+// no scav in sight within 80 m. Each faces the map's middle. Entries: [id, x, z, cover] in the map's own meters; cover
+// false where the place's own pieces already stand across the way in.
+const SPAWN_FACING = [306, 199];
+const SPAWNS = [
+  ['substation-north', 17, 8],
+  ['radio-hut-west', 142, 14],
+  ['container-yard-north', 354.3, 15.9],
+  ['east-road', 594, 241],
+  // the Storage Sheds' parked container truck
+  ['marina-shore', 490, 322, false],
+  ['south-pier', 293, 365],
+  ['trawler-east', 86, 318],
+  ['building-site-west', 45.5, 145.5],
+].map(([id, x, z, cover = true]) => [
+  id,
+  x,
+  z,
+  r2((Math.atan2(-(SPAWN_FACING[0] - x), -(SPAWN_FACING[1] - z)) * 180) / Math.PI),
+  cover,
+]);
 /** How far apart a six-party raid's spawns are, and a spawn from the extractions it can't use. */
 const SPAWN_GAP = r2(150 * K);
 /**
  * Each spawn's hard cover: a container lying across the way in, 7 m in front, so a party
  * starts out of sight of the middle with a way along the edge either side of it.
  */
-const spawnCover = SPAWNS.map(([id, x, z, yaw]) => {
+const spawnCover = SPAWNS.filter((s) => s[4]).map(([id, x, z, yaw]) => {
   const a = (yaw * Math.PI) / 180;
   // yaw 0 faces −z; the facing in the map is (−sin, −cos)
   const [fx, fz] = [-Math.sin(a), -Math.cos(a)];
@@ -1666,15 +1709,22 @@ const spawnCover = SPAWNS.map(([id, x, z, yaw]) => {
  * Containers across the sightlines between neighboring spawns that would see each other at
  * eye height (checked by raycast in the sim): one at each line's middle, laid across it.
  */
-/** Pairs of neighboring spawns [a, b, where along the line (0.5)]; none while there are none. */
-const SIGHT_BLOCKS = [];
+/**
+ * Pairs of neighboring spawns [a, b, where along the line (0.5), shift along the container
+ * (0; m, to keep it off what's beside the line)].
+ */
+const SIGHT_BLOCKS = [
+  ['substation-north', 'radio-hut-west'],
+  ['trawler-east', 'building-site-west'],
+];
 const spawnAt = Object.fromEntries(SPAWNS.map(([id, x, z]) => [id, [x, z]]));
-const sightBlocks = SIGHT_BLOCKS.map(([a, b2, t = 0.5], k) => {
+const sightBlocks = SIGHT_BLOCKS.map(([a, b2, t = 0.5, shift = 0], k) => {
   const [ax, az] = spawnAt[a];
   const [bx, bz] = spawnAt[b2];
   const len = Math.hypot(bx - ax, bz - az);
   const [px, pz] = [-(bz - az) / len, (bx - ax) / len];
-  return prefab('shipping-container-sealed', r2(ax + (bx - ax) * t), r2(az + (bz - az) * t), {
+  const [cx, cz] = [ax + (bx - ax) * t + px * shift, az + (bz - az) * t + pz * shift];
+  return prefab('shipping-container-sealed', r2(cx), r2(cz), {
     id: `sight-block-${k + 1}`,
     yaw: r2((Math.atan2(px, pz) * 180) / Math.PI),
   });
@@ -1695,7 +1745,12 @@ const EXTRACTS = [
       JETTY_AT[1] + 4.4,
     ],
     y: JETTY.boatDeck,
+    // the boatman takes you off for a fee (the user's call): Port's paid extraction
+    pay: 5000,
   },
+  // the rail tunnel's open arch (port-rail.mjs): past the fallen leaf and the rubble the gap
+  // is too tight for a pack, so you leave your backpack behind (the user's call)
+  { id: 'tunnel', name: 'Rail Tunnel', r: RAIL_SQUEEZE, noBackpack: true },
 ];
 const center = ([x0, z0, x1, z1]) => [(x0 + x1) / 2, (z0 + z1) / 2];
 
@@ -1958,6 +2013,8 @@ function truckYard() {
     fitted('Lockup court grounds', [1318.5, 489.5], 10, lockupGrounds()),
     // west of the warehouse's loading bays, facing the long avenue
     turned('Canteen', canteen({ C, id: 'canteen', name: 'Canteen' }), img(1183, 585.7), [1, 0]),
+    // the lorry park and the weighbridge's truck (scripts/port-truckyard-grounds.mjs)
+    group('Truck yard grounds', truckyardGrounds()),
   ];
 }
 const placeGroups = PLACES.map((p) => group(p.name, [...p.nodes, ...(p.extra ?? [])]));
@@ -2082,15 +2139,33 @@ const WEST_ROCKS = [
 // purpose, area by area, in its own builder (the harbor dock, the south quay), and the
 // open-ground cap is met by design. Only the woods are random.
 
+/**
+ * A spawn uses only the extractions on the map's other side (the user's call): those more
+ * than 90 degrees round the map's middle from it. Where that leaves fewer than two, or none
+ * free, the farthest of the rest are added until it doesn't. Returns the ones ruled out.
+ */
+function nearSide(x, z) {
+  const [mx, mz] = [W / 2, D / 2];
+  const far = EXTRACTS.map((e) => {
+    const [ex, ez] = center(e.r);
+    const across = (x - mx) * (ex - mx) + (z - mz) * (ez - mz) < 0;
+    return { e, across, d: Math.hypot(ex - x, ez - z) };
+  }).sort((a, b) => b.d - a.d);
+  const open = far.filter((f) => f.across);
+  const free = (f) => !f.e.pay && !f.e.noBackpack;
+  for (const f of far) {
+    if (open.length >= 2 && open.some(free)) break;
+    if (!open.includes(f) && (open.length < 2 || free(f))) open.push(f);
+  }
+  return far.filter((f) => !open.includes(f)).map((f) => f.e.id);
+}
+
 const spawnNodes = SPAWNS.map(([id, x, z, yaw]) => ({
   type: 'playerSpawn',
   id,
   pos: [x, r2(groundAt(x, z)), z],
   yaw,
-  noExtracts: EXTRACTS.filter((e) => {
-    const [ex, ez] = center(e.r);
-    return Math.hypot(ex - x, ez - z) < SPAWN_GAP;
-  }).map((e) => e.id),
+  noExtracts: nearSide(x, z),
 }));
 
 const edge = (id, x0, z0, x1, z1) => {
@@ -2117,7 +2192,7 @@ const labels = group('Map labels', [
 const map = {
   formatVersion: 4,
   id: 'port',
-  name: 'Port',
+  name: 'Port Sterling',
   environment: { sky: '#9fb0b8', fogNear: 60, fogFar: 160 },
   terrain: ground.node(C.grass, [
     // the slipway's trench: no ground there, its floor and walls are boxes
@@ -2156,7 +2231,7 @@ const map = {
   marks: MARKS,
   nodes: [
     group('Spawns', spawnNodes),
-    buildAi({ group, r2 }),
+    buildAi({ group, r2, roads: ROADS }),
     ...placeGroups,
     group('Houses', HOUSES),
     group('Vehicles and cargo', CLUTTER),
@@ -2202,7 +2277,12 @@ const map = {
           [x1, z1],
           [x0, z1],
         ],
-        extraction: { y: r2(e.y ?? groundAt(...center(e.r))), height: 4 },
+        extraction: {
+          y: r2(e.y ?? groundAt(...center(e.r))),
+          height: 4,
+          ...(e.pay ? { pay: e.pay } : {}),
+          ...(e.noBackpack ? { noBackpack: true } : {}),
+        },
       };
     }),
     // The Captain's ground (PT-16): her hull's outline, stem to stern, side to side.
@@ -2222,12 +2302,11 @@ const map = {
 const raid = {
   formatVersion: 1,
   id: 'port',
-  name: 'Port',
+  name: 'Port Sterling',
   map: 'port',
-  duration: 1800,
-  order: 4,
-  tags: ['test'],
-  dev: true,
+  duration: 1500,
+  order: 1,
+  tags: ['starter'],
 };
 
 // ---------------------------------------------------------------- checks printed each run

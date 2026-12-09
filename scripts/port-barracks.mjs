@@ -25,7 +25,7 @@
 // over it is only its upper part, so every edge drops onto the ramp (under 2.7 m).
 //
 // Loot: scripts/port-loot.mjs.
-import { box, drawn, prefab } from './mapkit/nodes.mjs';
+import { box, prefab } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 import { DORM_LOOK } from './port-dorms-exterior.mjs';
 
@@ -233,7 +233,7 @@ export function plans(X, Z) {
             ['desk', 1.5, -5.5, -90],
             ['office-chair', 0.6, -5.5, 90],
             ['floor-lamp', -4.4, -7.3, 0],
-            ['filing-cabinet', -4.44, -4, 90],
+            ['potted-plant', -4.44, -4, 0],
             ['bed-double', -9.5, 6.655, 180],
             ['mattress-bed', -7, 6.725, 180],
             ['wardrobe', -7.8, 3.45, 0],
@@ -449,7 +449,7 @@ export function plans(X, Z) {
             ['vending-machine', -13.45, -7, 90],
             ['metal-desk', -5, -7.375, 0],
             ['office-chair', -5, -6.4, 180],
-            ['filing-cabinet', -7.54, -5, 90],
+            ['potted-plant', -7.54, -5, 0],
             ['metal-shelving', 0, -7.495, 0],
             ['bed-double', -6.78, 4.5, 90],
             ['nightstand', -7.6, 6.3, 90],

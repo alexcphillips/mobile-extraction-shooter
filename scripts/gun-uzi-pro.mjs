@@ -56,7 +56,13 @@ extrudeZ(
   REC,
 );
 for (const s of [1, -1])
-  box(RA, 'side flat', [s * (RW + 0.0003), B + 0.004, (RZ0 + RZ1) / 2], [0.0006, 0.012, RZ1 - RZ0 - 0.04], BAND);
+  box(
+    RA,
+    'side flat',
+    [s * (RW + 0.0003), B + 0.004, (RZ0 + RZ1) / 2],
+    [0.0006, 0.012, RZ1 - RZ0 - 0.04],
+    BAND,
+  );
 ar.topRail({ name: 'top rail', z0: RZ0 + 0.002, z1: RZ1 - 0.002, group: 'rails' });
 box(RA, 'ejection port', [RW + 0.0002, B + 0.004, -0.006], [0.0006, 0.012, 0.044], SLOT);
 box(RA, 'bolt face', [RW - 0.0005, B + 0.004, -0.004], [0.001, 0.008, 0.026], STEEL);
@@ -65,7 +71,10 @@ box(RA, 'knob slot', [-(RW + 0.0003), B + 0.011, -0.05], [0.0006, 0.0035, 0.09],
 tubeX(RA, 'cocking knob', [-(RW + 0.006), B + 0.011, -0.09], 0.0055, 0.011, STEEL, { sides: 10 });
 tubeX(RA, 'knob cap', [-(RW + 0.0117), B + 0.011, -0.09], 0.0045, 0.001, PIN, { sides: 10 });
 uzi.barrel({ z0: RZ0, MUZZLE_Z, nutR: 0.016 });
-tubeZ('barrel', 'muzzle thread', B, MUZZLE_Z + 0.001, MUZZLE_Z - 0.008, 0.0066, STEEL, { sides: 8, hiddenBy: 'muzzle' });
+tubeZ('barrel', 'muzzle thread', B, MUZZLE_Z + 0.001, MUZZLE_Z - 0.008, 0.0066, STEEL, {
+  sides: 8,
+  hiddenBy: 'muzzle',
+});
 
 // ================= Lower: polymer, its trigger guard running forward into a hand stop
 const LO = 'lower';
@@ -83,7 +92,13 @@ prism(
   POLY,
 );
 for (const s of [1, -1])
-  box(LO, 'lower seam', [s * (LW + 0.0002), RBOT - 0.006, (RZ0 + RZ1) / 2 - 0.01], [0.0006, 0.0014, RZ1 - RZ0 - 0.06], SLOT);
+  box(
+    LO,
+    'lower seam',
+    [s * (LW + 0.0002), RBOT - 0.006, (RZ0 + RZ1) / 2 - 0.01],
+    [0.0006, 0.0014, RZ1 - RZ0 - 0.06],
+    SLOT,
+  );
 // The hand stop: a lug down from the lower's front, the guard's bar from it to the grip.
 prism(
   LO,
@@ -112,9 +127,24 @@ prism(
   PIN,
 );
 uzi.grip({ top: RBOT - 0.012, z: GRIP_Z, depth: 0.098, rake: 0.012 });
-tubeX(LO, 'selector', [-(LW + 0.0012), RBOT - 0.006, GRIP_Z + 0.012], 0.004, 0.0024, STEEL, { sides: 10 });
-box(LO, 'selector lever', [-(LW + 0.0026), RBOT - 0.006, GRIP_Z + 0.004], [0.0014, 0.0035, 0.014], STEEL);
-const RAIL_X = ar.sideRail({ s: 1, x0: LW - 0.0005, y: RBOT - 0.0055, z0: RZ0 + 0.012, z1: RZ0 + 0.052, color: POLY });
+tubeX(LO, 'selector', [-(LW + 0.0012), RBOT - 0.006, GRIP_Z + 0.012], 0.004, 0.0024, STEEL, {
+  sides: 10,
+});
+box(
+  LO,
+  'selector lever',
+  [-(LW + 0.0026), RBOT - 0.006, GRIP_Z + 0.004],
+  [0.0014, 0.0035, 0.014],
+  STEEL,
+);
+const RAIL_X = ar.sideRail({
+  s: 1,
+  x0: LW - 0.0005,
+  y: RBOT - 0.0055,
+  z0: RZ0 + 0.012,
+  z1: RZ0 + 0.052,
+  color: POLY,
+});
 
 // ================= Irons: the peep on a clamp at the rail's back, the post at its front
 ar.clamp('iron sights', 'rear sight clamp', REAR_Z - 0.001, 0.016, { hiddenBy: 'optic' });
@@ -125,7 +155,19 @@ uzi.frontPost({ FRONT_Z, base: RAIL_TOP - 0.0004 });
 const ST = 'stock';
 const hide = { hiddenBy: 'stock' };
 const SZ0 = RZ1 + 0.012;
-extrudeZ(ST, 'hinge block', [[-RW, B + 0.012], [RW, B + 0.012], [RW, RBOT - 0.008], [-RW, RBOT - 0.008]], RZ1 - 0.001, SZ0, BAND);
+extrudeZ(
+  ST,
+  'hinge block',
+  [
+    [-RW, B + 0.012],
+    [RW, B + 0.012],
+    [RW, RBOT - 0.008],
+    [-RW, RBOT - 0.008],
+  ],
+  RZ1 - 0.001,
+  SZ0,
+  BAND,
+);
 tubeX(ST, 'hinge pin', [RW + 0.001, B - 0.004, SZ0 - 0.006], 0.0032, 0.0024, PIN, { sides: 8 });
 prism(
   ST,
@@ -164,8 +206,28 @@ prism(
   POLY,
   hide,
 );
-box(ST, 'cheek strip', [0, B + 0.0124, (SZ0 + BZ) / 2 + 0.03], [0.014, 0.0008, BZ - SZ0 - 0.07], POLY_HI, hide);
-extrudeZ(ST, 'butt pad', [[-0.0135, B + 0.0125], [0.0135, B + 0.0125], [0.0135, B - 0.0905], [-0.0135, B - 0.0905]], BZ, BZ + 0.01, RUBBER, hide);
+box(
+  ST,
+  'cheek strip',
+  [0, B + 0.0124, (SZ0 + BZ) / 2 + 0.03],
+  [0.014, 0.0008, BZ - SZ0 - 0.07],
+  POLY_HI,
+  hide,
+);
+extrudeZ(
+  ST,
+  'butt pad',
+  [
+    [-0.0135, B + 0.0125],
+    [0.0135, B + 0.0125],
+    [0.0135, B - 0.0905],
+    [-0.0135, B - 0.0905],
+  ],
+  BZ,
+  BZ + 0.01,
+  RUBBER,
+  hide,
+);
 
 // ---- Points and mounts
 const model = {

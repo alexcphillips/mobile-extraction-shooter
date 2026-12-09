@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "id": "cash-room-safe",
   "name": "Cash room safe",
-  "rolls": [2, 4],
+  "rolls": [1, 3],
   "items": [
     {
       "item": "cash",
@@ -11,19 +11,19 @@
     },
     {
       "item": "gold-watch",
-      "weight": 0.2
+      "weight": 0.1
     },
     {
       "item": "ruby-ring",
-      "weight": 0.5
+      "weight": 0.25
     },
     {
       "item": "diamond-necklace",
-      "weight": 0.15
+      "weight": 0.08
     },
     {
       "item": "royal-heirloom-tiara",
-      "weight": 0.18
+      "weight": 0.09
     }
   ]
 }

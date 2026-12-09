@@ -18,6 +18,7 @@ import {
   sameQuests,
 } from './quests';
 import { createItem } from './sim/create-item';
+import { pouchAdd } from './sim/quest-pouch';
 import { TEST_ITEMS as items } from './sim/test-items';
 
 const kit = loadContent(
@@ -87,15 +88,21 @@ describe('quests in raids', () => {
     expect(raidObjectives(p, [notes], 'm')).toEqual({ investigate: [], extract: [] });
   });
 
-  it("count markers on the raid's map and quest items kept, and take every quest item", () => {
+  it("count markers on the raid's map and quest items got out with, and settle the pouch", () => {
     const p = profile();
     p.quests.radio = { status: 'active', progress: {} };
     p.quests.notes = { status: 'active', progress: {} };
     const gear = JSON.parse(JSON.stringify(p.gear)) as typeof p.gear;
-    addItem(items, gear.vault!, createItem(items, 'notes'));
-    addItem(items, gear.pockets, createItem(items, 'notes'));
+    pouchAdd(gear, 'notes', 1);
     addItem(items, gear.pockets, createItem(items, 'watch'));
-    const done = raidProgress(p, [radio, notes], items, 'm', ['office', 'old-radio'], gear);
+    const done = raidProgress(
+      p,
+      [radio, notes],
+      items,
+      'm',
+      { how: 'extracted', investigated: ['office', 'old-radio'] },
+      gear,
+    );
     expect(done.map((d) => `${d.quest.id}/${d.objective.id}`)).toEqual([
       'radio/look',
       'notes/grab',
@@ -103,8 +110,8 @@ describe('quests in raids', () => {
     ]);
     expect(p.quests.notes).toEqual({ status: 'active', progress: { grab: 1, look: 1 } });
     expect(questStatus(p, radio)).toBe('ready');
-    // Both copies are gone, and only the watch is left.
-    expect(countOf(gear.vault!, 'notes') + countOf(gear.pockets, 'notes')).toBe(0);
+    // Nothing still needs the notes, so they went to the vendor; the watch stays.
+    expect(gear.quest).toBeUndefined();
     expect(countOf(gear.pockets, 'watch')).toBe(1);
     // A marker of the same name on another map doesn't count; nor does a quest not taken.
     const q = profile();
@@ -114,7 +121,7 @@ describe('quests in raids', () => {
       [radio, notes],
       items,
       'elsewhere',
-      ['office', 'old-radio'],
+      { how: 'extracted', investigated: ['office', 'old-radio'] },
       JSON.parse(JSON.stringify(gear)) as typeof gear,
     );
     expect(q.quests).toEqual({ notes: { status: 'active', progress: { other: 1 } } });

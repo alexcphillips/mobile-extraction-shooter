@@ -198,7 +198,10 @@ extrudeZ(
   POLY_HI,
   hide,
 );
-tubeX(ST, 'cheek clamp', [-(BW + 0.0025), -0.006, 0.29], 0.0055, 0.005, STEEL, { sides: 10, ...hide });
+tubeX(ST, 'cheek clamp', [-(BW + 0.0025), -0.006, 0.29], 0.0055, 0.005, STEEL, {
+  sides: 10,
+  ...hide,
+});
 // The butt plate: two rods out of the upright, a rubber pad, horns at heel and toe.
 for (const y of [-0.02, -0.085])
   tubeZ(ST, 'butt plate rod', y, UZ1 - 0.002, UZ1 + 0.008, 0.003, PIN, { sides: 6, ...hide });
@@ -237,7 +240,13 @@ for (const [name, pts] of [
     ],
   ],
 ])
-  prism(ST, name, pts.map(([y, z]) => [y, z, 0.018]), RUBBER, hide);
+  prism(
+    ST,
+    name,
+    pts.map(([y, z]) => [y, z, 0.018]),
+    RUBBER,
+    hide,
+  );
 bolt.slingStud({ y: -0.124, z: 0.24, hide });
 
 // ================= Iron sights: the diopter (hidden by an optic) and the globe front (stays)
@@ -281,14 +290,30 @@ extrudeZ(
   hideRear,
 );
 for (const s of [1, -1]) {
-  tubeX(IS, 'rear sight knob', [s * 0.0094, SIGHT_Y - 0.013, REAR_Z - 0.001], 0.0042, 0.0046, SIGHT_BODY, {
-    sides: 12,
-    ...hideRear,
-  });
-  tubeX(IS, 'rear sight knob cap', [s * 0.0119, SIGHT_Y - 0.013, REAR_Z - 0.001], 0.0026, 0.0008, SIGHT_LIP, {
-    sides: 8,
-    ...hideRear,
-  });
+  tubeX(
+    IS,
+    'rear sight knob',
+    [s * 0.0094, SIGHT_Y - 0.013, REAR_Z - 0.001],
+    0.0042,
+    0.0046,
+    SIGHT_BODY,
+    {
+      sides: 12,
+      ...hideRear,
+    },
+  );
+  tubeX(
+    IS,
+    'rear sight knob cap',
+    [s * 0.0119, SIGHT_Y - 0.013, REAR_Z - 0.001],
+    0.0026,
+    0.0008,
+    SIGHT_LIP,
+    {
+      sides: 8,
+      ...hideRear,
+    },
+  );
 }
 add({
   type: 'panel',
@@ -300,8 +325,10 @@ add({
   group: IS,
   ...hideRear,
 });
-const ringPart = (name, color, extra = hideRear) => (p) =>
-  add({ ...p, name, group: IS, color, ...extra });
+const ringPart =
+  (name, color, extra = hideRear) =>
+  (p) =>
+    add({ ...p, name, group: IS, color, ...extra });
 const c = [0, SIGHT_Y];
 const ring24 = roundOutline(24);
 ringFaces(ringPart('rear sight ring', SIGHT_BODY), {
@@ -353,7 +380,9 @@ edgeFaces(ringPart('rear sight ring', BORE), {
 // Front: a band round the barrel, a tower, and a globe (a tunnel open both ends) with the
 // post rising to its center. Thick enough to read a meter from the eye.
 const G = { rOut: 0.0086, rIn: 0.0068, half: 0.0065 };
-tubeZ(IS, 'front sight band', B, FRONT_Z - 0.011, FRONT_Z + 0.011, 0.0122, SIGHT_BODY, { sides: 12 });
+tubeZ(IS, 'front sight band', B, FRONT_Z - 0.011, FRONT_Z + 0.011, 0.0122, SIGHT_BODY, {
+  sides: 12,
+});
 extrudeZ(
   IS,
   'front sight tower',
@@ -376,7 +405,15 @@ for (const [zz, back] of [
   [FRONT_Z + G.half, true],
   [FRONT_Z - G.half, false],
 ])
-  ringFaces(globe, { outline: ring20, rOut: G.rOut, rIn: G.rIn, center: c, z: zz, back, color: SIGHT_BODY });
+  ringFaces(globe, {
+    outline: ring20,
+    rOut: G.rOut,
+    rIn: G.rIn,
+    center: c,
+    z: zz,
+    back,
+    color: SIGHT_BODY,
+  });
 edgeFaces(globe, {
   outline: ring20,
   r: G.rOut,

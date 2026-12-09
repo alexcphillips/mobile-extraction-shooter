@@ -2,9 +2,7 @@
   "formatVersion": 3,
   "id": "bulk-gas-tank",
   "name": "Bulk gas tank",
-  "tags": [
-    "industrial"
-  ],
+  "tags": ["industrial"],
   "colors": {
     "concrete": "#8f8d86",
     "skirt": "#a8aaa6",
@@ -19,47 +17,27 @@
   "nodes": [
     {
       "type": "box",
-      "pos": [
-        -0.1,
-        0,
-        0
-      ],
-      "size": [
-        5.8,
-        0.2,
-        3.6
-      ],
+      "pos": [-0.1, 0, 0],
+      "size": [5.8, 0.2, 3.6],
       "color": "concrete"
     },
     {
       "type": "cylinder",
-      "pos": [
-        -1.4,
-        0.2,
-        0
-      ],
+      "pos": [-1.4, 0.2, 0],
       "radius": 1,
       "height": 0.8,
       "color": "skirt"
     },
     {
       "type": "cylinder",
-      "pos": [
-        -1.4,
-        1,
-        0
-      ],
+      "pos": [-1.4, 1, 0],
       "radius": 1.25,
       "height": 6.5,
       "color": "tank"
     },
     {
       "type": "cylinder",
-      "pos": [
-        -1.4,
-        7.5,
-        0
-      ],
+      "pos": [-1.4, 7.5, 0],
       "radius": 1.25,
       "height": 0.5,
       "color": "tank",
@@ -67,11 +45,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [
-        -1.4,
-        5.6,
-        0
-      ],
+      "pos": [-1.4, 5.6, 0],
       "radius": 1.27,
       "height": 0.45,
       "color": "band",
@@ -79,115 +53,55 @@
     },
     {
       "type": "box",
-      "pos": [
-        1.6,
-        0.2,
-        0
-      ],
-      "size": [
-        2,
-        4.2,
-        1.8
-      ],
+      "pos": [1.6, 0.2, 0],
+      "size": [2, 4.2, 1.8],
       "color": "vaporizer"
     },
     {
       "type": "box",
-      "pos": [
-        0.9,
-        0.3,
-        -1
-      ],
-      "size": [
-        0.06,
-        4,
-        0.2
-      ],
+      "pos": [0.9, 0.3, -1],
+      "size": [0.06, 4, 0.2],
       "color": "fin",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        1.6,
-        0.3,
-        -1
-      ],
-      "size": [
-        0.06,
-        4,
-        0.2
-      ],
+      "pos": [1.6, 0.3, -1],
+      "size": [0.06, 4, 0.2],
       "color": "fin",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        2.3,
-        0.3,
-        -1
-      ],
-      "size": [
-        0.06,
-        4,
-        0.2
-      ],
+      "pos": [2.3, 0.3, -1],
+      "size": [0.06, 4, 0.2],
       "color": "fin",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0.9,
-        0.3,
-        1
-      ],
-      "size": [
-        0.06,
-        4,
-        0.2
-      ],
+      "pos": [0.9, 0.3, 1],
+      "size": [0.06, 4, 0.2],
       "color": "fin",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        1.6,
-        0.3,
-        1
-      ],
-      "size": [
-        0.06,
-        4,
-        0.2
-      ],
+      "pos": [1.6, 0.3, 1],
+      "size": [0.06, 4, 0.2],
       "color": "fin",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        2.3,
-        0.3,
-        1
-      ],
-      "size": [
-        0.06,
-        4,
-        0.2
-      ],
+      "pos": [2.3, 0.3, 1],
+      "size": [0.06, 4, 0.2],
       "color": "fin",
       "collide": false
     },
     {
       "type": "cylinder",
-      "pos": [
-        -0.2,
-        3.2,
-        0
-      ],
+      "pos": [-0.2, 3.2, 0],
       "radius": 0.07,
       "height": 1.6,
       "color": "pipe",
@@ -196,11 +110,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [
-        0.6,
-        0.2,
-        1.25
-      ],
+      "pos": [0.6, 0.2, 1.25],
       "radius": 0.07,
       "height": 3.8,
       "color": "pipe",
@@ -208,30 +118,14 @@
     },
     {
       "type": "box",
-      "pos": [
-        -1.4,
-        0.2,
-        1.5
-      ],
-      "size": [
-        1.2,
-        1.5,
-        0.4
-      ],
+      "pos": [-1.4, 0.2, 1.5],
+      "size": [1.2, 1.5, 0.4],
       "color": "panel"
     },
     {
       "type": "box",
-      "pos": [
-        -1.4,
-        1.9,
-        1.25
-      ],
-      "size": [
-        0.6,
-        0.4,
-        0.02
-      ],
+      "pos": [-1.4, 1.9, 1.25],
+      "size": [0.6, 0.4, 0.02],
       "color": "sign",
       "collide": false
     }

@@ -1,5 +1,5 @@
 // Port's AI (roadmap PT-10), used by gen-port.mjs: scav spawns and their patrols, the PMCs'
-// own spawn points round the edge, and their points of interest in eight areas. The boss and
+// starts at the map's unused player spawns, and their points of interest in eight areas. The boss and
 // his crew are the cargo ship's (scripts/port-ship.mjs).
 //
 // - Scavs at the places: a sector per place (its spawns share `oneOf`), each spawn inside one
@@ -8,12 +8,18 @@
 //   and a cleared place fills again later in the raid. Port's eight PMC squads cleared
 //   places that were in only at the start within two minutes. Placed from each place's covered floor areas,
 //   measured on the nav grid, two buildings or floors per place where it has them.
+// - Groups at the main places (the user's call): a sector with chance 1 holds a group of
+//   PORT_PLACE_GROUP scavs, who come in together and walk its floors as a squad behind their
+//   leader (sim/waves.ts); the smaller places keep one.
+// - Roamers (the user's call): single scavs walking out and back along the main roads
+//   (ROAMER_ROADS), and along the land inside the perimeter fence (OUTSKIRTS), so the ground
+//   between places isn't empty. Wave slots too.
 // - Scavs from the edge: wave slots too. Each walks in from
 //   the edge once, then loops round the nearest places' points of interest, so later in a
 //   raid there's still someone crossing the ground between places.
-// - PMCs (the user's calls: eight squads; their own spawn points while the map's player
-//   spawns are out): eight points on the map's edge or shore, out of each other's sight,
-//   apart, clear of the ship and of the places' scavs. Each squad starts in its own area.
+// - PMCs (the user's call: eight squads): each squad at an unused player spawn
+//   (gen-port.mjs SPAWNS), so they start apart and out of each other's sight as players do.
+//   Each squad starts in its own area.
 //
 // World coordinates: x east, z south, y up (each spot's floor).
 
@@ -274,18 +280,6 @@ const SECTORS = [
   },
 ];
 
-/** PMC spawn points: the map's edge and shore, one squad each. */
-const PMC_SPAWNS = [
-  [2.75, 0, 1.25],
-  [611.25, 0, 392.75],
-  [389.25, 0, 38.25],
-  [69.75, 0, 345.25],
-  [294.75, 0, 370.25],
-  [592.75, 0, 203.25],
-  [167.25, 0, 1.75],
-  [16.75, 0, 159.25],
-];
-
 /** Where the edge scavs walk in from. */
 const EDGE_ENTRIES = [
   [3.75, 0.07, 262.75],
@@ -295,19 +289,74 @@ const EDGE_ENTRIES = [
   [247.25, 0, 318.75],
 ];
 
-/** The map's middle, which the PMC spawns face. */
+/** A main place's group: fewest and most scavs that come in together. */
+export const PORT_PLACE_GROUP = [2, 3];
+/**
+ * The places that hold a group, the biggest; the rest keep one scav. More groups kept PMCs
+ * ground down by scavs and doubled the sim's cost (raid runner).
+ */
+const GROUP_PLACES = new Set(['customs', 'fuel', 'shipyard', 'warehouse', 'dorms', 'ferry']);
+
+/**
+ * The roads a roamer walks, one roamer each: a chain of roads (ids) or part of one
+ * ([id, first point, last point]), walked out and back. Checked on the nav grid by the
+ * raid runner (client/src/raid-runner.measure.test.ts reports patrol stops off it).
+ */
+const ROAMER_ROADS = [
+  [['ring-road', 0, 21]],
+  ['long-avenue'],
+  // to the gate, not out through it
+  [['east-road', 0, 8]],
+  ['harbor-street', 'coast-loop'],
+];
+
+/** The land inside the perimeter fence, out of the places: a roamer walks each line. */
+const OUTSKIRTS = [
+  [
+    [225, 0, 0],
+    [250, 0, 0],
+    [275, 0, 0],
+    [300, 0, 0],
+  ],
+  // from the south end: its north end is under 30 m from the east-road player spawn
+  [
+    [587, 0, 398],
+    [612, 0, 398],
+    [612, 0, 350],
+    [612, 0, 300],
+    [612, 0, 250],
+  ],
+  [
+    [0, 0, 223],
+    [25, 0, 214],
+    [50.75, 0, 205.45],
+  ],
+];
+
+/** A roamer's stops along a road this far apart, at most. */
+const ROAM_STEP = 36;
+
+/** The map's middle, which the edge scavs face. */
 const MIDDLE = [306, 199];
 
-/** PMC squads: their count, in eight squads, at their own spawns (sim/squads.ts). */
-export const PORT_PMCS = { count: [11, 16], squads: 8, pmcSpawnsOnly: true };
+/**
+ * PMC squads: their count, in eight squads, at the unused player spawns (sim/squads.ts), and
+ * late squads (the user's call: the raid mustn't go dead once the first PMCs are dead or
+ * gone): one comes in whenever too few are alive, from a few minutes in.
+ */
+export const PORT_PMCS = {
+  count: [11, 16],
+  squads: 8,
+  late: { squads: 6, from: 300, every: 120, floor: 6 },
+};
 /** Each scav slot fills at most this many times a raid. */
 export const PORT_SCAV_PER_SLOT = 3;
 /** The share of scav slots in at raid start: the places mostly full, the rest in waves. */
 export const PORT_SCAV_START_SHARE = 0.75;
 
-/** h: the generator's helpers (group, r2). */
+/** h: the generator's helpers (group, r2) and the map's roads (ROADS). */
 export function buildAi(h) {
-  const { group, r2 } = h;
+  const { group, r2, roads } = h;
   const yawTo = ([x, , z], [tx, tz]) => r2((Math.atan2(-(tx - x), -(tz - z)) * 180) / Math.PI);
   const stop = (pos, wait = 4, radius = 1.5) => ({ pos, wait, radius });
 
@@ -336,8 +385,50 @@ export function buildAi(h) {
       oneOf: `port-${s.id}`,
       radius: 1.5,
       ...(s.chance < 1 ? { chance: s.chance } : {}),
+      ...(GROUP_PLACES.has(s.id) ? { group: PORT_PLACE_GROUP } : {}),
     })),
   ]);
+
+  // Roamers: out and back along a line of stops, a short pause at each.
+  const roamer = (id, line) => {
+    const there = line.map((p) => stop(p.map(r2), 2, 3));
+    const back = there.slice(1, -1).reverse();
+    return [
+      { type: 'patrol', id: `pt-${id}`, points: [...there, ...back], loop: true },
+      {
+        type: 'enemySpawn',
+        id: `scav-${id}`,
+        pos: line[0].map(r2),
+        yaw: yawTo(line[0], [line[1][0], line[1][2]]),
+        enemy: 'scav',
+        patrol: `pt-${id}`,
+        radius: 2,
+      },
+    ];
+  };
+  const roadLine = (chain) => {
+    const pts = chain.flatMap((part) => {
+      const [rid, a, b] = typeof part === 'string' ? [part] : part;
+      const road = roads.find((r) => r.id === rid);
+      if (!road) throw new Error(`port-ai: no road "${rid}"`);
+      return road.points.slice(a ?? 0, b === undefined ? undefined : b + 1);
+    });
+    // every ROAM_STEP meters or so along it, at ground level
+    const line = [[pts[0][0], 0, pts[0][1]]];
+    let run = 0;
+    for (let i = 1; i < pts.length; i++) {
+      run += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      if (run >= ROAM_STEP || i === pts.length - 1) {
+        line.push([pts[i][0], 0, pts[i][1]]);
+        run = 0;
+      }
+    }
+    return line;
+  };
+  const roamers = [
+    ...ROAMER_ROADS.flatMap((chain, k) => roamer(`road-${k + 1}`, roadLine(chain))),
+    ...OUTSKIRTS.flatMap((line, k) => roamer(`outskirts-${k + 1}`, line)),
+  ];
 
   // Edge scavs: in from the edge once, then round the five nearest points of interest.
   const edge = EDGE_ENTRIES.flatMap((entry, k) => {
@@ -372,17 +463,10 @@ export function buildAi(h) {
     ];
   });
 
-  const pmcs = PMC_SPAWNS.map((pos, k) => ({
-    type: 'pmcSpawn',
-    id: `pmc-${k + 1}`,
-    pos,
-    yaw: yawTo(pos, MIDDLE),
-  }));
-
   return group('AI', [
     group('Scavs at the places', places),
     group('Scavs from the edge', edge),
-    group('PMC spawns', pmcs),
+    group('Roaming scavs', roamers),
     group('Points of interest', pois),
   ]);
 }

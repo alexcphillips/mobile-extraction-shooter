@@ -3,7 +3,7 @@ import type { NavGrid } from '../nav/nav-grid';
 import type { CollisionWorld } from '../world/collision-world';
 import { updateAi } from './ai';
 import { updateWaves } from './waves';
-import { updateSquads } from './squads';
+import { updateLateSquads, updateSquads } from './squads';
 import { syncDoors, useDoor } from './doors';
 import { holdSwitch, tickSwitches } from './switches';
 import { syncGlass } from './glass';
@@ -17,7 +17,8 @@ import { updateMedUse } from './meds';
 import { updatePacking } from './packing';
 import { updateMelee } from './melee';
 import { fitLean, moveCharacter, separateCharacters } from './movement';
-import { investigate, updateRaid } from './raid';
+import { holdQuestSpot, recordQuests } from './quest-record';
+import { updateRaid } from './raid';
 import type { SimState, TickInputs } from './state';
 import { updateWeapon } from './weapons';
 import { snagOnWire } from './wire';
@@ -70,7 +71,8 @@ export function step(
       const owner = ownerOfKey(looting);
       if (owner && canReach(state, e, owner)) searchTick(state, e, looting);
     }
-    if (inputs[e.id]?.investigate) investigate(state, e);
+    const holding = !!inputs[e.id]?.investigate;
+    if (holding || e.questing) holdQuestSpot(state, e, holding);
   }
   // Switching hands and using meds before moving, which is slower while using one.
   for (const e of state.entities) {
@@ -105,9 +107,11 @@ export function step(
   if (nav) updateAi(state, world, items, nav);
   // Scavs arriving in waves and refilling freed slots, and the trickle to long fights.
   updateWaves(state, world, items);
-  // PMC squads standing in their extraction leave the raid.
+  // Late PMC squads come in; squads standing in their extraction leave the raid.
+  updateLateSquads(state, world, items);
   updateSquads(state);
   state.tick++;
   // Last, so a player who leaves did everything else this tick.
   updateRaid(state);
+  recordQuests(state);
 }

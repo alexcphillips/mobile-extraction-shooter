@@ -29,10 +29,32 @@ export function tugGrounds({ C }) {
   // the tugs: the inner one's quay side at x 578.6, the outer rafted a hand's width off her
   const inner = [578.6 + TUG.hx, 155.5];
   const outer = [inner[0] + 2 * TUG.hx + 0.4, 156];
-  out.push(group('Tug Stalwart', tug({ C, id: 'tug-a', name: 'STALWART' }), { pos: [inner[0], 0, inner[1]] }));
-  out.push(group('Tug Vigil', tug({ C, id: 'tug-b', name: 'VIGIL' }), { pos: [outer[0], 0, outer[1]] }));
-  const gz = [Math.max(inner[1], outer[1]) + TUG.gap[0] + 0.1, Math.min(inner[1], outer[1]) + TUG.gap[1] - 0.1];
-  out.push(ided('tg-plank', box(inner[0] + TUG.hx - 0.1, gz[0], outer[0] - TUG.hx + 0.1, gz[1], TUG.deck, TUG.deck + 0.05, '#6b5a44')));
+  out.push(
+    group('Tug Stalwart', tug({ C, id: 'tug-a', name: 'STALWART' }), {
+      pos: [inner[0], 0, inner[1]],
+    }),
+  );
+  out.push(
+    group('Tug Vigil', tug({ C, id: 'tug-b', name: 'VIGIL' }), { pos: [outer[0], 0, outer[1]] }),
+  );
+  const gz = [
+    Math.max(inner[1], outer[1]) + TUG.gap[0] + 0.1,
+    Math.min(inner[1], outer[1]) + TUG.gap[1] - 0.1,
+  ];
+  out.push(
+    ided(
+      'tg-plank',
+      box(
+        inner[0] + TUG.hx - 0.1,
+        gz[0],
+        outer[0] - TUG.hx + 0.1,
+        gz[1],
+        TUG.deck,
+        TUG.deck + 0.05,
+        '#6b5a44',
+      ),
+    ),
+  );
   // the landing stage: the quay's solid faces reach x 578 north of z 154, 576 to z 162, 574
   // to z 168 (the shore's boxes, gen-port.mjs)
   const W = 578.55;
@@ -43,7 +65,12 @@ export function tugGrounds({ C }) {
   ].entries())
     out.push(ided(`tg-stage-${k + 1}`, box(x, z0, W, z1, -0.3, 0.03, '#6b5a44')));
   for (const [k, z] of [146, 158, 166].entries())
-    out.push(ided(`tg-stage-pile-${k + 1}`, box(W - 0.35, z - 0.15, W - 0.05, z + 0.15, -2.5, -0.3, '#4e4234')));
+    out.push(
+      ided(
+        `tg-stage-pile-${k + 1}`,
+        box(W - 0.35, z - 0.15, W - 0.05, z + 0.15, -2.5, -0.3, '#4e4234'),
+      ),
+    );
 
   // ---------------------------------------------------------------- the apron
   put('quay-bollard', 577, 147, 'bollard-1');
@@ -68,6 +95,8 @@ export function tugGrounds({ C }) {
   put('pallet-stack-double', 552, 175, 'pallets');
   put('cable-drum-small', 538.5, 162, 'drum');
   // the base's name on the stores container's end, to the apron
-  out.push(...paint('TUGS', { at: [562, 1.2, 171.5 - 0.02], out: [0, -1], cell: 0.16, color: '#b23a2e' }));
+  out.push(
+    ...paint('TUGS', { at: [562, 1.2, 171.5 - 0.02], out: [0, -1], cell: 0.16, color: '#b23a2e' }),
+  );
   return out;
 }

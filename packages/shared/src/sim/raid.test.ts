@@ -9,6 +9,7 @@ import { equip } from './gear';
 import { CHEST, createHealth, dealDamage, HEAD } from './health';
 import {
   RAID,
+  extractBlocked,
   extractionAt,
   extractionsFor,
   extractionsOf,
@@ -21,10 +22,11 @@ import {
   keptItems,
   startQuests,
   startRaid,
-  takeQuestItems,
+  keptGear,
   timeLeft,
 } from './raid';
 import { createState, spawnCharacter, type PlayerInput } from './state';
+import { pouchAdd } from './quest-pouch';
 import { step } from './step';
 import { TEST_ITEMS as items } from './test-items';
 
@@ -248,15 +250,47 @@ describe('raid', () => {
     expect(investigateInReach(state, c)).toBeNull();
   });
 
-  it('takes quest items out of every grid, nested ones too', () => {
+  it('keeps only banked quest items after a death, and every one after getting out', () => {
     const { c } = setup();
+    pouchAdd(c.gear, 'notes', 1, true);
+    pouchAdd(c.gear, 'notes', 2);
+    expect(keptGear(JSON.parse(JSON.stringify(c.gear)) as typeof c.gear, false).quest).toEqual([
+      { item: 'notes', count: 1, banked: true },
+    ]);
+    expect(keptGear(JSON.parse(JSON.stringify(c.gear)) as typeof c.gear, true).quest).toHaveLength(
+      2,
+    );
+  });
+
+  it('counts down only when an extraction’s needs are met, and charges a paid one on leaving', () => {
+    const needs = (extraction: Record<string, unknown>) =>
+      ({
+        ...map,
+        zones: map.zones.map((z) =>
+          z.extraction ? { ...z, extraction: { ...z.extraction, ...extraction } } : z,
+        ),
+      }) as CompiledMap;
+    // No backpack: worn, it doesn't count; dropped, it does.
+    let state = createState(1);
+    startRaid(state, needs({ noBackpack: true }), 600);
+    let c = spawnCharacter(state, world, 20, 0);
     equip(c, items, 'backpack', createItem(items, 'backpack'));
-    addItem(items, c.gear.backpack!.grid, createItem(items, 'notes'));
-    addItem(items, c.gear.backpack!.grid, createItem(items, 'watch'));
-    addItem(items, c.gear.vault!, createItem(items, 'notes'));
-    addItem(items, c.gear.pockets, createItem(items, 'notes'));
-    expect(takeQuestItems(items, c.gear)).toEqual(['notes', 'notes', 'notes']);
-    expect(gearItems(c.gear).map((i) => i.item)).toEqual(['backpack', 'watch']);
+    expect(extractBlocked(state, c, state.raid!.extractions[0]!)).toBe('backpack');
+    run(state, 1);
+    expect(c.extracting).toBe(0);
+    c.gear.backpack = null;
+    run(state, RAID.extractTime + 0.5);
+    expect(state.left.map((l) => l.how)).toEqual(['extracted']);
+    // Paid: not without the balance (none given is none); with it, it's paid as they leave.
+    state = createState(1);
+    startRaid(state, needs({ pay: 100 }), 600);
+    c = spawnCharacter(state, world, 20, 0);
+    run(state, 1);
+    expect(c.extracting).toBe(0);
+    startQuests(state, map, items, c.id, { investigate: [], extract: [], balance: 150 });
+    run(state, RAID.extractTime + 0.5);
+    expect(state.left.map((l) => l.at)).toEqual(['gate']);
+    expect(state.raid!.wallet![c.id]).toBe(50);
   });
 
   it('counts standing inside an extraction zone’s outline, near its floor, as in it', () => {

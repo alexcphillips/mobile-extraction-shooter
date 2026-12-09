@@ -3,6 +3,7 @@ import {
   QUEST_FORMAT_VERSION,
   checkQuests,
   loadContent,
+  type EnemyDef,
   type ItemDb,
   type QuestDef,
   type QuestObjective,
@@ -52,12 +53,25 @@ export interface QuestWorld {
   items: ItemDb;
   /** Each map's quest marker ids, by map. */
   markers: ReadonlyMap<string, readonly string[]>;
+  /** Each map's zones (drawn in the map editor), by map. */
+  zones: ReadonlyMap<string, readonly MapZoneInfo[]>;
+  /** Enemy types, for targets (and their factions for the checks). */
+  enemies: ReadonlyMap<string, Pick<EnemyDef, 'faction' | 'name'>>;
+}
+
+/** A zone on a map, as the pickers list it. */
+export interface MapZoneInfo {
+  id: string;
+  name: string;
+  extraction: boolean;
 }
 
 const UNDO_DEPTH = 200;
 
 /** The fields that say what an objective asks for: a change to one resets its progress. */
-const ASKS = ['type', 'item', 'map', 'marker'] as const;
+const ASKS = ['type', 'item', 'map', 'marker', 'where', 'targets', 'vendor', 'action'] as const;
+const asks = (o: QuestObjective): string =>
+  JSON.stringify(ASKS.map((k) => (o as Record<string, unknown>)[k]));
 
 export class QuestEditor {
   private files: ReadonlyMap<string, string>;
@@ -150,11 +164,9 @@ export class QuestEditor {
     this.edit((q) => {
       const o = q.objectives[index];
       if (!o) return;
-      const before = ASKS.map((k) => (o as Record<string, unknown>)[k]);
+      const before = asks(o);
       change(o);
-      const after = ASKS.map((k) => (o as Record<string, unknown>)[k]);
-      if (before.some((v, i) => v !== after[i]))
-        o.id = newObjectiveId(q.objectives.map((x) => x.id));
+      if (asks(o) !== before) o.id = newObjectiveId(q.objectives.map((x) => x.id));
     });
   }
 
@@ -177,18 +189,42 @@ export class QuestEditor {
   }
 
   blankObjective(type: QuestObjective['type'], id: string): QuestObjective {
-    const { items, markers } = this.world;
+    const { items, markers, zones, vendors } = this.world;
     const map = [...markers].find(([, m]) => m.length)?.[0] ?? [...markers.keys()][0] ?? '';
     const marker = markers.get(map)?.[0] ?? '';
     const sorted = [...items.values()].sort((a, b) => a.id.localeCompare(b.id));
-    if (type === 'investigate') return { id, type, map, marker, text: 'Look around' };
-    if (type === 'extract') {
-      const item = sorted.find((d) => d.type === 'quest')?.id ?? '';
-      return { id, type, item, map, spots: marker ? [marker] : [] };
+    const first = (keep: (t: string, value: number) => boolean) =>
+      sorted.find((d) => keep(d.type, d.value))?.id ?? '';
+    switch (type) {
+      case 'investigate':
+        return { id, type, map, marker, text: 'Look around' };
+      case 'extract':
+        return { id, type, item: first((t) => t === 'quest'), map, spots: marker ? [marker] : [] };
+      case 'handOver':
+        return {
+          id,
+          type,
+          item: first((t, v) => t !== 'quest' && t !== 'melee' && v > 0),
+          count: 1,
+        };
+      case 'pay':
+        return { id, type, amount: 10000 };
+      case 'eliminate':
+        return { id, type, count: 5, targets: ['scav'] };
+      case 'discover': {
+        const onMap = zones.get(map) ?? [];
+        const zone = (onMap.find((z) => !z.extraction) ?? onMap[0])?.id ?? '';
+        return { id, type, map, where: { zone } };
+      }
+      case 'use':
+        return { id, type, action: 'interact', map, marker, seconds: 3 };
+      case 'survive':
+        return { id, type, map };
+      case 'build':
+        return { id, type, item: first((t) => t === 'weapon') };
+      case 'vendorLevel':
+        return { id, type, vendor: [...vendors.keys()][0] ?? '', level: 2 };
     }
-    const item =
-      sorted.find((d) => d.type !== 'quest' && d.type !== 'melee' && d.value > 0)?.id ?? '';
-    return { id, type, item, count: 1 };
   }
 
   /** Makes `quest` require `other`, unless that would loop. */
@@ -396,12 +432,16 @@ export class QuestEditor {
     let problem = [...problems.values()][0] ?? null;
     if (!problem) {
       try {
-        checkQuests(db, this.world.vendors, this.world.items);
+        checkQuests(db, this.world.vendors, this.world.items, this.world.enemies);
       } catch (err) {
         problem = err instanceof Error ? err.message : String(err);
       }
     }
-    problem ??= questMarkerProblem(db, (m) => this.world.markers.get(m));
+    problem ??= questMarkerProblem(
+      db,
+      (m) => this.world.markers.get(m),
+      (m) => this.world.zones.get(m)?.map((z) => z.id),
+    );
     // Pin a whole-content problem on the quest it names, for its card.
     if (problem && !problems.size) {
       const id = /quests\/([a-z0-9-]+)\.json|^quest ([a-z0-9-]+):/.exec(problem);

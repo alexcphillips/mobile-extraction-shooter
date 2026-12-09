@@ -26,7 +26,14 @@ export function uziPieces(kit, g) {
     tubeZ('barrel', 'barrel nut', B, z0 - 0.014, z0 + 0.003, nutR, STEEL, { sides: 12 });
     for (let i = 0; i < 6; i++) {
       const a = (i * 60 + 30) * (Math.PI / 180);
-      box('barrel', 'nut notch', [Math.sin(a) * (nutR - 0.001), B + Math.cos(a) * (nutR - 0.001), z0 - 0.0055], [0.004, 0.0024, 0.017], SLOT, { roll: r5(-(i * 60 + 30)) });
+      box(
+        'barrel',
+        'nut notch',
+        [Math.sin(a) * (nutR - 0.001), B + Math.cos(a) * (nutR - 0.001), z0 - 0.0055],
+        [0.004, 0.0024, 0.017],
+        SLOT,
+        { roll: r5(-(i * 60 + 30)) },
+      );
     }
   }
 
@@ -51,9 +58,16 @@ export function uziPieces(kit, g) {
       color,
     );
     for (const s of [1, -1])
-      box('grip', 'grip panel', [s * (w + 0.0002), top - depth * 0.5, z + len / 2 + rake / 2], [0.0006, depth * 0.62, len * 0.62], '#323539', {
-        pitch: r5((-Math.atan2(rake, depth) * 180) / Math.PI),
-      });
+      box(
+        'grip',
+        'grip panel',
+        [s * (w + 0.0002), top - depth * 0.5, z + len / 2 + rake / 2],
+        [0.0006, depth * 0.62, len * 0.62],
+        '#323539',
+        {
+          pitch: r5((-Math.atan2(rake, depth) * 180) / Math.PI),
+        },
+      );
     // The grip safety, a lever down the back.
     prism(
       'grip',
@@ -66,7 +80,13 @@ export function uziPieces(kit, g) {
       ].map(([y, zz]) => [y, zz, w - 0.004]),
       STEEL,
     );
-    box('grip', 'magazine heel', [0, foot - 0.002, z + rake + len / 2], [2 * w + 0.002, 0.004, len + 0.004], REC);
+    box(
+      'grip',
+      'magazine heel',
+      [0, foot - 0.002, z + rake + len / 2],
+      [2 * w + 0.002, 0.004, len + 0.004],
+      REC,
+    );
     return foot - 0.004;
   }
 
@@ -103,7 +123,15 @@ export function uziPieces(kit, g) {
         [W - 0.0026, SIGHT_Y + 0.003],
         [0.0078, SIGHT_Y + 0.003],
       ].map(([x, y]) => [s * x, y]);
-      extrudeZ(IS, 'rear sight guard', rounded(s > 0 ? core : [...core].reverse(), 0.0009), REAR_Z - 0.006, REAR_Z + 0.004, SIGHT_BODY, h);
+      extrudeZ(
+        IS,
+        'rear sight guard',
+        rounded(s > 0 ? core : [...core].reverse(), 0.0009),
+        REAR_Z - 0.006,
+        REAR_Z + 0.004,
+        SIGHT_BODY,
+        h,
+      );
     }
     // The blade up to the ring, and its hinge across the base.
     extrudeZ(
@@ -123,17 +151,60 @@ export function uziPieces(kit, g) {
       SIGHT_BODY,
       h,
     );
-    tubeX(IS, 'rear sight hinge', [0, base + 0.0045, REAR_Z], 0.0022, 0.012, STEEL, { sides: 8, ...h });
+    tubeX(IS, 'rear sight hinge', [0, base + 0.0045, REAR_Z], 0.0022, 0.012, STEEL, {
+      sides: 8,
+      ...h,
+    });
     const ringPart = (name, color) => (p) => add({ ...p, name, group: IS, color, ...h });
     const c = [0, SIGHT_Y];
     const ring = roundOutline(20);
     const z0 = REAR_Z - 0.0012;
     const z1 = REAR_Z + 0.0012;
-    ringFaces(ringPart('rear sight ring', SIGHT_BODY), { outline: ring, rOut: A.rOut, rIn: A.rLip, center: c, z: z1, back: true, color: SIGHT_BODY });
-    ringFaces(ringPart('rear sight ring', SIGHT_LIP), { outline: ring, rOut: A.rLip, rIn: A.rHole, center: c, z: z1 + 0.0002, back: true, color: SIGHT_LIP });
-    ringFaces(ringPart('rear sight ring', SIGHT_BODY), { outline: ring, rOut: A.rOut, rIn: A.rHole, center: c, z: z0, back: false, color: SIGHT_BODY });
-    edgeFaces(ringPart('rear sight ring', SIGHT_BODY), { outline: ring, r: A.rOut, center: c, z0, z1, outward: true, color: SIGHT_BODY });
-    edgeFaces(ringPart('rear sight ring', BORE), { outline: ring, r: A.rHole, center: c, z0, z1: z1 + 0.0002, outward: false, color: BORE });
+    ringFaces(ringPart('rear sight ring', SIGHT_BODY), {
+      outline: ring,
+      rOut: A.rOut,
+      rIn: A.rLip,
+      center: c,
+      z: z1,
+      back: true,
+      color: SIGHT_BODY,
+    });
+    ringFaces(ringPart('rear sight ring', SIGHT_LIP), {
+      outline: ring,
+      rOut: A.rLip,
+      rIn: A.rHole,
+      center: c,
+      z: z1 + 0.0002,
+      back: true,
+      color: SIGHT_LIP,
+    });
+    ringFaces(ringPart('rear sight ring', SIGHT_BODY), {
+      outline: ring,
+      rOut: A.rOut,
+      rIn: A.rHole,
+      center: c,
+      z: z0,
+      back: false,
+      color: SIGHT_BODY,
+    });
+    edgeFaces(ringPart('rear sight ring', SIGHT_BODY), {
+      outline: ring,
+      r: A.rOut,
+      center: c,
+      z0,
+      z1,
+      outward: true,
+      color: SIGHT_BODY,
+    });
+    edgeFaces(ringPart('rear sight ring', BORE), {
+      outline: ring,
+      r: A.rHole,
+      center: c,
+      z0,
+      z1: z1 + 0.0002,
+      outward: false,
+      color: BORE,
+    });
   }
 
   /**
@@ -141,7 +212,12 @@ export function uziPieces(kit, g) {
    * base sunk into a surface at `base`. It stays under an optic.
    */
   function frontPost({ FRONT_Z, base }) {
-    ak.gasBlock({ z0: FRONT_Z - 0.008, z1: FRONT_Z + 0.008, TUBE_Y: base - 0.0096 + 0.0004, FRONT_Z });
+    ak.gasBlock({
+      z0: FRONT_Z - 0.008,
+      z1: FRONT_Z + 0.008,
+      TUBE_Y: base - 0.0096 + 0.0004,
+      FRONT_Z,
+    });
   }
 
   /** The ribbed cocking knob standing on the top cover at z. */

@@ -10,14 +10,25 @@ _Started from a few settled rules; the rest of this feature gets written in its 
 - A loot item's value sits inside its rarity's value band (`LOOT_VALUE_BANDS`, checked when content loads).
 - Every loot item drops somewhere: it's in at least one loot table, or it's a quest or vendor-only item on purpose.
 - Tables hold what belongs to the place. Cash is not electronics loot.
+- **Fridges hold food and drink, never valuables** *(user's call)*: a top food item (`a5-kuroge-prime-ribeye`) or coffee is a find for a high spot or a shop's stock, not an everyday kitchen.
+- **A bar rolls `bar`, not `fine-wine`** *(user's call)*: `fine-wine` is one mythic bottle (`estate-reserve-cabernet`), so it goes only at a top spot, at a small chance.
 - **Mythic valuables, and legendary and mythic paintings, are loose loot only** *(user's call)*: never in a container or on a body. Epic and lower paintings may roll in containers.
 - Common items are the floor, not the bulk: a category doesn't need many of them.
-- **No more than 2 filing cabinets in one room** *(user's call)*, and one is usually enough. Drawer after drawer of documents makes searching dull and floods a map with one kind of loot. `scripts/mapkit/loot-rules.test.mjs` finds the rooms by line of sight on the compiled map (maps don't record rooms).
+- **No more than 2 filing cabinets in one room** *(user's call)*, and one is usually enough, only in a room where records are kept (an office, a records room), not in every back room or flat. A drawer often holds nothing.
+- **Records are in the filing cabinets, not on the desks** *(user's call)*: a desk or table spot rolls the place's loot (electronics, the trade's kit, the worker's things) with `documents` only now and then. That holds for the desk prefabs' own spots too. Drawer after drawer of documents makes searching dull and floods a map with one kind of loot. `scripts/mapkit/loot-rules.test.mjs` finds the rooms by line of sight on the compiled map (maps don't record rooms).
 - **A place's furniture rolls the place's loot.** A placement re-themes what it holds: `loot` replaces a container's mix, and `spotLoot` replaces what the furniture's own loose spots roll (a desk's, a counter's); a key's spot keeps its own.
 - **Table ids say what they hold, not where they came from**, so any map can use them (`personal-kit`, not a place's name).
 - **Every safe is a loot container** *(user's call)*: no safe stands on a map as a prop. The safe prefabs hold no container of their own, so their opened look can swap in; each placement makes it one, with its searched look. The loot rules test fails on a bare safe.
 - **Every locked door's key can be found.** It lies loose at one of a few spots on its map (`oneOf`, now and then), or a boss, vendor or quest gives it. The loot rules test checks that a table rolled on the map holds it, or that something outside maps does.
 - **Weapon crates go only in key high-risk places** *(user's call)*: places that are contested or held by the AI, never on a spawn's doorstep. Ammo crates can be spread more widely, at places where someone would keep rounds (a hunter's cabin, a scav post, a sniper's perch).
+
+### Items on the ground
+
+- **A drop is the item itself, whole.** Armor keeps its durability, plates, visor and goggles; a gun its attachments and rounds; a bag everything in it. Nothing is copied or rebuilt, and every player in the raid sees it.
+- **Drops scatter round you and never pile into one spot** *(user's call)*. Each goes where it fits whole by its model's size: on the floor you dropped it from, clear of walls, props and what's already lying there, and in your sight, so you can take it back from where you stand. Straight ahead first, then further round and out. Only when nowhere round you is clear does it go on another item, and only when nowhere is open at all does it lie at your feet. It never lands through a wall, inside a prop, a floor down, or off a pier.
+- **Ground items have no collision** *(user's call)*: bullets and players pass through them, so they're never cover and can't be stacked to climb.
+- **A rig or backpack on the ground opens where it lies** *(user's call)*, for anyone in reach, without picking it up: take things out, put things in. There's nothing to search in it; bodies and containers still search.
+- **A ground item is known by its own id**, not its place in the list, so an open bag or a pickup keeps pointing at the right item while others are picked up and dropped round it (in co-op too).
 
 ## Decisions
 
@@ -31,4 +42,6 @@ _Started from a few settled rules; the rest of this feature gets written in its 
 
 - Code: `packages/shared/src/content/loot-tables.ts` (table format), `packages/shared/src/sim/loot-roll.ts` (rolling), `packages/shared/src/content/items.ts` (`LOOT_VALUE_BANDS`), `packages/shared/src/content/item-sources.ts` (where an item can come from).
 - Content: `content/loot-tables/`, `content/loot-containers/`, item rarities and values in `content/items/`.
-- Tests: `packages/shared/src/sim/loot-roll.test.ts`, `packages/client/src/content.test.ts` (weights fall with value inside a rarity), `scripts/mapkit/loot-rules.test.mjs` (what may never roll in a container or on a body, filing cabinets in a room, findable keys, safes as containers).
+- Ground items: `packages/shared/src/sim/ground.ts` (drops, footprints, ids), the `groundBag` owner in `packages/shared/src/sim/looting.ts`, drawn by `packages/client/src/render/ground-items.ts`. `node scripts/ground-drops.mjs <map>` drops real items all over a map and reports how they land (a report, not a gate).
+- Tools: `node scripts/loot-report.mjs <map>` works out what a map's containers and loose spots roll in an average raid (by rarity, table and place; `--place <name>` lists one place's spots), and lists the loot items and tables the map never rolls. A report, not a gate.
+- Tests: `packages/shared/src/sim/ground.test.ts` (scatter, walls, floors, ground bags), `packages/shared/src/sim/loot-roll.test.ts`, `packages/client/src/content.test.ts` (weights fall with value inside a rarity), `scripts/mapkit/loot-rules.test.mjs` (what may never roll in a container or on a body, filing cabinets in a room, findable keys, safes as containers).

@@ -1,6 +1,14 @@
 import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
-import { loadItems, loadVendors, mapIds, questDocs, questMarkerIds } from '../content';
+import {
+  loadEnemies,
+  loadItems,
+  mapZones,
+  loadVendors,
+  mapIds,
+  questDocs,
+  questMarkerIds,
+} from '../content';
 import { QuestEditor } from './editor';
 import { QuestEditorPanel } from './panel';
 import '../editor/editor.css';
@@ -17,9 +25,10 @@ export function startQuestEditor(ui: HTMLElement): void {
   const open = new URLSearchParams(location.search).get('open') ?? '';
   // Every map's quest markers, compiled once: the pickers list them and saving checks them.
   const markers = new Map(mapIds().map((m) => [m, questMarkerIds(m) ?? []]));
+  const zones = new Map(mapIds().map((m) => [m, mapZones(m) ?? []]));
   const editor = new QuestEditor(
     questDocs(),
-    { vendors: loadVendors(), items: loadItems(), markers },
+    { vendors: loadVendors(), items: loadItems(), markers, zones, enemies: loadEnemies().types },
     open,
   );
   ui.hidden = false;

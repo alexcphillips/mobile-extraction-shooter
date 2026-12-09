@@ -26,16 +26,51 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 **Quests**
 - Each quest is given by a vendor and lives on that vendor's page (a Quests tab beside the Shop). There's no separate quests page.
 - A quest opens once the quests it requires are done, which makes a chain per vendor. A quest can need a PMC level. Until both the level and the required quests are met, it shows locked and says what it's waiting for, so you can see what's coming, as with vendor offers.
-- Objectives today:
-  - **Investigate** a marker on a map. It counts even if you die later in that raid.
-  - **Hand over** items from the stash between raids, optionally found-in-raid only.
-  - **Extract** with a quest item. It spawns only while the quest is active, only for its holder, at one of its spots, picked each raid. Every quest item leaves the gear at the end of a raid, wanted or not, so none reaches the stash. The optional "find" step isn't saved: dying means finding it again.
-- Rewards (money, items, reputation, XP) are claimed into the stash all at once, or not at all if there's no room.
+- What a quest asks is its objectives: see **Objectives** below.
+- Rewards (money, items, reputation, XP) are claimed into the stash all at once, or not at all if there's no room. A reward can also take reputation from other vendors.
 - The server does all buying, selling, standing and quest progress; the client only shows it. A stash edit that changes standing is refused.
 
 **PMC level**
 - One XP total per account. Quests give the most XP; raids give some for kills and first searches, more for getting out, much less for a run-through.
 - The PMC level only gates quests. Vendor levels go by reputation and spending alone.
+
+## Objectives
+
+### How a quest is judged
+- **The sim records facts, shared `quests.ts` judges them.** Each player's raid keeps a quest record in the raid state: kills with their details, zones entered, quest spots used, and the exit. The server, the results screen and the raid's Quests tab all use the same judge (`raidProgress`), and a co-op guest gets its record through the state sync. Kill credit goes to the killer only, as XP does *(user's call)*.
+- A raid result sends its record; the server checks only its shape and size, trusting the phone's sim as it does for kills. PvE only: see raids.md → Trusted from the phone.
+- **Steps:** objectives carry a step (1 if left out). A step opens once every objective in the steps before it is done. Steps open **between raids only**: what a raid sets up is fixed when it starts.
+
+### Kinds
+- **Raid kinds**, counted from a raid's result:
+  - **Eliminate** a count of targets: enemy types or factions (any of them), or anyone.
+  - **Discover** a map zone, optionally between a floor and a ceiling height, so "the mill" and "the tunnels under the mill" are the same zone at different heights *(user's call)*. Zones aren't shown on the map tab, so a quest zone is hidden by default.
+  - **Investigate** a quest marker (a tap).
+  - **Use** a quest marker: place, mark, interact or stash. The use button is held for the objective's time, optionally within a time from the raid's start; an item it names is used up from the quest pouch first (a quest item), then from what the player carries (a regular item, for stashing). The overlay is the hold bar and a prompt per kind, not a minigame *(user's call)*.
+  - **Extract** with a quest item: it spawns only while the quest is active, only for its holder, at one of its spots, picked each raid, and not while one is already banked. It counts only when they get out with it. The optional "find" step isn't saved.
+  - **Survive**: get out of a map, optionally by given exits, optionally bringing out a found-in-raid value.
+- **Between raids**, from the vendor's Quests tab:
+  - **Hand over** items from the stash, optionally found-in-raid only.
+  - **Pay** money from the balance.
+  - **Gun build:** a turn-in. A gun in the stash with every named part fitted and its shown stat points within bounds is taken whole, parts and all *(user's call)*. The points are the same 0–100 the details panel shows.
+  - **Vendor level:** reach a level with a vendor. It reads the level reached, so it can be done before the quest is taken.
+
+### Conditions and modifiers
+- **Conditions** narrow what counts, all of them at once (AND only). A kill can be narrowed by map, the zone the killer stood in, the weapon, parts fitted to the gun, range, the killing hit's zone, what the killer wore, and the killer's own state. The other raid kinds can use only what was worn and the player's state, at the moment it counted. The editor offers only what a kind can use, and the content check refuses the rest.
+- **"Broken limb" and "bleeding" are the player's own state**, as in Tarkov's "while suffering from" conditions *(user's call)*. A splinted limb doesn't count as broken.
+- **Modifiers** on raid objectives: *get out alive* (the raid counts only if they extract), *all in one raid* (eliminate: a raid short of the count counts nothing), and *spoiled by killing* targets (a kill of those spoils that raid's count).
+- **Nothing fails for good** *(user's call)*: a spoiled or short raid only resets that raid's try. Permanent fails cause burnout.
+- Without the *get out alive* modifier, a raid's progress counts even if the player dies.
+
+### Reputation and levels
+- A quest reward can take reputation from other vendors. Reputation can fall, to no lower than none, but **a level once reached stays**: the loss slows the next level *(user's call)*. The level reached is stored in the profile's standing and noted whenever standing changes.
+
+### Quest items
+- **Quest items live in the quest pouch**, apart from every grid: picked up, they go straight in, and they can't be moved out, dropped, sold or vaulted. It shows under the vault in the inventory (raid and stash), and on the raid's Quests tab with the quest each is for. A grid never holds one; the server refuses gear that has one in a grid.
+- **Banked once extracted** *(user's call)*: getting out with a quest item a later objective still needs banks it, and it stays through any number of deaths until it's used. Before that it's lost on death. One nothing needs any more goes to the vendor as the raid ends.
+- **Vendor-given items** *(user's call)*: a quest can hand over quest items when it's accepted, banked from the start. An objective must use each.
+- **No refetching across maps** *(user's rule)*: in a chain across maps, getting the item out of the first map banks it, so dying on the second never sends you back.
+- The pouch changes only through raids and the quest routes. A raid's result can't bring out more of a kind than went in, plus, if they got out, what the raid put out for them.
 
 ## Decisions
 
@@ -49,19 +84,12 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - **Hand-overs come from the stash**, not from extracting with the item *(user's call)*, so loot you already own counts.
 - **Locked quests show**, with the level or quests they wait on *(user's call)*: seeing what's ahead is a reason to keep going.
 - **Run-throughs are punished** as in Tarkov: getting out very early with little done halves XP and nothing comes out found-in-raid.
+- **A lost raid brings nothing new out found-in-raid** *(user's call)*: dying or going missing strips it from everything the raid gained, the vault included, so the vault can't launder loot for found-in-raid hand-overs. An item that went in already found-in-raid keeps it. The phone settles it, and the server enforces it: after a lost raid, no more found items of a kind come out than went in.
 
 ## Where it lives
 
-- Code: `packages/shared/src/vendors.ts` (prices, levels, stock, barters, selling), `packages/shared/src/quests.ts` (quest status, hand-overs, rewards, raid progress), `packages/shared/src/xp.ts` (PMC level), `packages/shared/src/content/vendors.ts` and `packages/shared/src/content/quests.ts` (formats and content checks), `packages/server/src/vendors.ts`, `packages/server/src/quests.ts`.
+- Code: `packages/shared/src/vendors.ts` (prices, levels, stock, barters, selling), `packages/shared/src/quests.ts` (quest status, steps, hand-overs, rewards, the raid judge), `packages/shared/src/sim/quest-record.ts` (the sim's quest record and hold-to-use spots), `packages/shared/src/sim/quest-pouch.ts` (the quest pouch), `packages/shared/src/xp.ts` (PMC level), `packages/shared/src/content/vendors.ts` and `packages/shared/src/content/quests.ts` (formats and content checks), `packages/server/src/vendors.ts`, `packages/server/src/quests.ts`.
 - UI: `packages/client/src/ui/vendors-page.tsx`, `packages/client/src/ui/quests-page.tsx`, `packages/client/src/ui/raid-quests.tsx`.
 - Content: `content/vendors/`, `content/quests/`. Item values and rarities are in `content/items/`.
-- Tests: `packages/shared/src/vendors.test.ts`, `packages/shared/src/quests.test.ts`, `packages/client/src/content.test.ts` (barter inputs, kinds, filler and value, level I is cash).
-- Tools: the quest editor (`packages/client/src/quest-editor/`).
-
-## Planned: the quest objectives overhaul
-
-This is the user's brief for the roadmap's QO sessions. QO-1 settles it with the user and then rewrites this section into rules.
-- A quest becomes ordered **steps**, each step one or more objectives, and any objective can carry **conditions** (AND only).
-- Objective kinds: **eliminate** (target, count, and conditions such as map or zone, weapon, attachments, worn gear, range, hit zone, own status); **hand over** (found-in-raid, any source, or money); **quest items** in a quest inventory they can't leave, used up by extracting or placing them; **discover** a zone, optionally surviving the raid; **place, mark or interact** (vendor-given items never lost on death, timed hold-to-use interactions); **weapon build** (stat thresholds and named attachments); **extract** by a given exit or with enough found-in-raid value; **progression** (reach a vendor level; quests can take reputation from another vendor); **search a place** (an alarmed room, a breached vault).
-- Dying strips found-in-raid from everything gained that raid, the vault included. An item brought in already found-in-raid keeps it.
-- **No refetching across maps** *(user's rule)*: in a chain across maps, getting the item out of the first map is a checkpoint, and dying on the second never sends you back. Refetching causes burnout.
+- Tests: `packages/shared/src/vendors.test.ts`, `packages/shared/src/quests.test.ts`, `packages/shared/src/quest-objectives.test.ts`, `packages/client/src/content.test.ts` (barter inputs, kinds, filler and value, level I is cash).
+- Tools: the quest editor (`packages/client/src/quest-editor/`; each objective's form is `objective-card.tsx`).

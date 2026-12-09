@@ -46,7 +46,10 @@ const unit = (v) => [v[0] / len(v), v[1] / len(v)];
 function sideLine() {
   const n = (d) => [-d[1], d[0]]; // the south side of a segment heading d
   return ROAD.map((p, i) => {
-    const ds = [i > 0 && unit(sub(ROAD[i - 1], p)), i < ROAD.length - 1 && unit(sub(p, ROAD[i + 1]))].filter(Boolean);
+    const ds = [
+      i > 0 && unit(sub(ROAD[i - 1], p)),
+      i < ROAD.length - 1 && unit(sub(p, ROAD[i + 1])),
+    ].filter(Boolean);
     const ns = ds.map(n);
     const b = unit([ns.reduce((s, q) => s + q[0], 0), ns.reduce((s, q) => s + q[1], 0)]);
     const k = OFF / (b[0] * ns[0][0] + b[1] * ns[0][1]);
@@ -95,21 +98,33 @@ export function shedsFence({ marks = [] } = {}) {
         const q = [p[0] + d[0] * PANEL, p[1] + d[1] * PANEL];
         if (stop(q)) return p;
         const h = back ? [-d[0], -d[1]] : d;
-        bays.push({ x: p[0] + d[0] * 1.5, z: p[1] + d[1] * 1.5, yaw: Math.round((Math.atan2(-h[1], h[0]) * 18000) / Math.PI) / 100, id: 'concrete-panel-fence' });
+        bays.push({
+          x: p[0] + d[0] * 1.5,
+          z: p[1] + d[1] * 1.5,
+          yaw: Math.round((Math.atan2(-h[1], h[0]) * 18000) / Math.PI) / 100,
+          id: 'concrete-panel-fence',
+        });
         p = q;
       }
     }
     return p;
   };
   // clockwise from the Boathouse, so each bay's +z faces out: north, west, south to the gate
-  const north = chain(B, [E, ...bends, W, [GATE[0], GATE[1]]], { stop: (q) => q[1] > GATE[1] + 0.05 && q[0] < W[0] + 1 });
+  const north = chain(B, [E, ...bends, W, [GATE[0], GATE[1]]], {
+    stop: (q) => q[1] > GATE[1] + 0.05 && q[0] < W[0] + 1,
+  });
   // from Shed 1's corner north to the gate, each bay turned to face out as the rest
   const south = chain(S1, [[GATE[0], GATE[2]]], { back: true, stop: (q) => q[1] < GATE[2] - 0.05 });
   // The run's first bay has its post at the gate end, so a post closes the joint against Shed
   // 1's corner (turned 8°, it stands off the line's end).
   put('end-post', box(S1[0] - 0.15, S1[1] - 0.15, S1[0] + 0.15, S1[1] + 0.15, 0, 2.6, '#9d998f'));
 
-  const nearest = ([x, z]) => bays.reduce((m, q, i) => (Math.hypot(q.x - x, q.z - z) < Math.hypot(bays[m].x - x, bays[m].z - z) ? i : m), 0);
+  const nearest = ([x, z]) =>
+    bays.reduce(
+      (m, q, i) =>
+        Math.hypot(q.x - x, q.z - z) < Math.hypot(bays[m].x - x, bays[m].z - z) ? i : m,
+      0,
+    );
   bays[nearest([512, 266])].id = 'concrete-panel-fence-down';
 
   // The crash on the road side: a container truck came off the road and through the wall,
@@ -127,7 +142,8 @@ export function shedsFence({ marks = [] } = {}) {
   const g0 = [eastBay.x - t[0] * 1.5, eastBay.z - t[1] * 1.5];
   const g1 = [westBay.x + t[0] * 1.5, westBay.z + t[1] * 1.5];
   bays.splice(ci - 1, 2);
-  for (const p of bays) put(p.id.replace('concrete-panel-', ''), prefab(p.id, p.x, p.z, { yaw: p.yaw }));
+  for (const p of bays)
+    put(p.id.replace('concrete-panel-', ''), prefab(p.id, p.x, p.z, { yaw: p.yaw }));
 
   // The climb on the west run, south of the vehicle gate toward Shed 1 (the user's spot):
   // crates stacked against the wall on both sides, mid-bay (clear of the posts). Up a stock crate onto two crates stacked, over
@@ -139,10 +155,20 @@ export function shedsFence({ marks = [] } = {}) {
     const wt = (wb.yaw * Math.PI) / 180;
     const out = [Math.sin(wt), Math.cos(wt)]; // outward, the bay's +z
     const along = [Math.cos(wt), -Math.sin(wt)];
-    const P = (off, s = 0) => [wb.x + out[0] * off + along[0] * s, wb.z + out[1] * off + along[1] * s];
+    const P = (off, s = 0) => [
+      wb.x + out[0] * off + along[0] * s,
+      wb.z + out[1] * off + along[1] * s,
+    ];
     const y = Math.round(wb.yaw * 100) / 100;
     // outside: a stock crate up to two crates stacked; inside the same, a crate up to two
-    const [c0, c1, c2, c3, c4, c5] = [P(0.48, 0.2), P(1.38, 0.1), P(0.48, -1.15), P(-0.48, -0.1), P(-1.32, -0.05), P(-0.55, 1.2)];
+    const [c0, c1, c2, c3, c4, c5] = [
+      P(0.48, 0.2),
+      P(1.38, 0.1),
+      P(0.48, -1.15),
+      P(-0.48, -0.1),
+      P(-1.32, -0.05),
+      P(-0.55, 1.2),
+    ];
     put('climb-crate', prefab('crate', c0[0], c0[1], { yaw: y }));
     put('climb-crate', prefab('crate', c0[0], c0[1], { yaw: y + 4 }, 0.81));
     put('climb-step', prefab('stock-crate', c1[0], c1[1], { yaw: y - 5 }));
@@ -154,10 +180,16 @@ export function shedsFence({ marks = [] } = {}) {
   }
   const mid = [(g0[0] + g1[0]) / 2, (g0[1] + g1[1]) / 2];
   /** A point s along the wall (west +) and v out (road +) from the breach's middle. */
-  const at = (sAlong, v) => [mid[0] + t[0] * sAlong + nOut[0] * v, mid[1] + t[1] * sAlong + nOut[1] * v];
+  const at = (sAlong, v) => [
+    mid[0] + t[0] * sAlong + nOut[0] * v,
+    mid[1] + t[1] * sAlong + nOut[1] * v,
+  ];
   const yawOf = (d) => Math.round((Math.atan2(d[0], d[1]) * 18000) / Math.PI) / 100; // +z along d
   const ang = (20 * Math.PI) / 180;
-  const a = [nOut[0] * Math.cos(ang) + t[0] * Math.sin(ang), nOut[1] * Math.cos(ang) + t[1] * Math.sin(ang)];
+  const a = [
+    nOut[0] * Math.cos(ang) + t[0] * Math.sin(ang),
+    nOut[1] * Math.cos(ang) + t[1] * Math.sin(ang),
+  ];
   const cc = [mid[0] - a[0] * 2.2, mid[1] - a[1] * 2.2]; // crossing the wall line at the middle
   // the wreck: the container still on its collapsed trailer, the tractor jackknifed inside
   put('crash-wreck', prefab('container-truck-wreck', cc[0], cc[1], { yaw: yawOf([-a[0], -a[1]]) }));
@@ -176,9 +208,17 @@ export function shedsFence({ marks = [] } = {}) {
     for (const side of [-1.05, 1.05]) {
       const pts = path.map((p, i) => {
         const d = unit(sub(path[Math.max(0, i - 1)], path[Math.min(path.length - 1, i + 1)]));
-        return [Math.round((p[0] - d[1] * side) * 100) / 100, Math.round((p[1] + d[0] * side) * 100) / 100];
+        return [
+          Math.round((p[0] - d[1] * side) * 100) / 100,
+          Math.round((p[1] + d[0] * side) * 100) / 100,
+        ];
       });
-      marks.push({ id: `sheds-crash-skid-${side < 0 ? 1 : 2}`, points: pts, width: 0.32, color: '#2b2b2d' });
+      marks.push({
+        id: `sheds-crash-skid-${side < 0 ? 1 : 2}`,
+        points: pts,
+        width: 0.32,
+        color: '#2b2b2d',
+      });
     }
   }
   // the wall's broken ends: a post left standing at the east end, stubs either side of the
@@ -190,13 +230,26 @@ export function shedsFence({ marks = [] } = {}) {
     [1.66, 2.86, 1.8],
   ]) {
     const [x, z] = at((s0 + s1) / 2, 0);
-    put('crash-stub', { type: 'box', pos: [x, 0, z].map((v) => Math.round(v * 100) / 100), size: [s1 - s0, h, 0.1], yaw: wallYaw, color: '#aaa69c' });
+    put('crash-stub', {
+      type: 'box',
+      pos: [x, 0, z].map((v) => Math.round(v * 100) / 100),
+      size: [s1 - s0, h, 0.1],
+      yaw: wallYaw,
+      color: '#aaa69c',
+    });
     for (const [ds, dh] of [
       [-0.3, 0.12],
       [0.25, 0.2],
     ]) {
       const [bx, bz] = at((s0 + s1) / 2 + ds, 0);
-      put('crash-stub-edge', { type: 'box', pos: [bx, h, bz].map((v) => Math.round(v * 100) / 100), size: [0.35, dh, 0.09], yaw: wallYaw, color: '#aaa69c', collide: false });
+      put('crash-stub-edge', {
+        type: 'box',
+        pos: [bx, h, bz].map((v) => Math.round(v * 100) / 100),
+        size: [0.35, dh, 0.09],
+        yaw: wallYaw,
+        color: '#aaa69c',
+        collide: false,
+      });
     }
   }
   // the fallen panels and rubble, outside on the verge and inside
@@ -206,7 +259,13 @@ export function shedsFence({ marks = [] } = {}) {
     [-3.8, -1.7, 1.6, 0.8, 35],
   ]) {
     const [x, z] = at(sA, v);
-    put('crash-panel', { type: 'box', pos: [Math.round(x * 100) / 100, 0, Math.round(z * 100) / 100], size: [w, 0.12, d], yaw: wallYaw + yawOff, color: '#aaa69c' });
+    put('crash-panel', {
+      type: 'box',
+      pos: [Math.round(x * 100) / 100, 0, Math.round(z * 100) / 100],
+      size: [w, 0.12, d],
+      yaw: wallYaw + yawOff,
+      color: '#aaa69c',
+    });
   }
   for (const [sA, v, r] of [
     [-1.9, 0.7, 0.3],
@@ -221,19 +280,34 @@ export function shedsFence({ marks = [] } = {}) {
   // the trailer's rear axles, sheared off on the verge
   {
     const [x, z] = at(-4.6, 2.4);
-    put('crash-axle', { type: 'box', pos: [Math.round(x * 100) / 100, 0.1, Math.round(z * 100) / 100], size: [2.9, 0.5, 0.6], yaw: wallYaw + 25, color: '#3a3a3e' });
+    put('crash-axle', {
+      type: 'box',
+      pos: [Math.round(x * 100) / 100, 0.1, Math.round(z * 100) / 100],
+      size: [2.9, 0.5, 0.6],
+      yaw: wallYaw + 25,
+      color: '#3a3a3e',
+    });
     for (const [ds, dv] of [
       [-1.2, 0.5],
       [0.9, -0.6],
     ]) {
       const [tx, tz] = at(-4.6 + ds, 2.4 + dv);
-      put('crash-tire', { type: 'cylinder', pos: [Math.round(tx * 100) / 100, 0, Math.round(tz * 100) / 100], radius: 0.55, height: 0.42, color: '#232323', sides: 12, collide: false });
+      put('crash-tire', {
+        type: 'cylinder',
+        pos: [Math.round(tx * 100) / 100, 0, Math.round(tz * 100) / 100],
+        radius: 0.55,
+        height: 0.42,
+        color: '#232323',
+        sides: 12,
+        collide: false,
+      });
     }
   }
 
   // The vehicle gate: heavy posts at the wall's two open ends, a bar gate parked open behind
   // the north side.
-  for (const [x, z] of [north, south]) put('gate-post', box(x - 0.18, z - 0.18, x + 0.18, z + 0.18, 0, 2.9, '#5d6266'));
+  for (const [x, z] of [north, south])
+    put('gate-post', box(x - 0.18, z - 0.18, x + 0.18, z + 0.18, 0, 2.9, '#5d6266'));
   put('bar-gate', prefab('steel-bar-fence', north[0] + 0.6, north[1] - 1.7, { yaw: 90 }));
   return out;
 }

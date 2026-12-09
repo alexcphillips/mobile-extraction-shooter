@@ -51,15 +51,28 @@ export function valBody(kit) {
   tubeZ(SP, 'suppressor cap', B, SZ[1] + 0.0005, SZ[1] - 0.002, SR - 0.002, STEEL, { sides: 16 });
   tubeZ(SP, 'suppressor bore', B, SZ[1] - 0.002, SZ[1] - 0.0024, 0.0055, SLOT, { sides: 10 });
   // The front sight's clamp round the suppressor, and the family's tower, ears and post on it.
-  tubeZ(SP, 'front sight clamp', B, FRONT_Z - 0.013, FRONT_Z + 0.013, SR + 0.0014, BAND, { sides: 16 });
+  tubeZ(SP, 'front sight clamp', B, FRONT_Z - 0.013, FRONT_Z + 0.013, SR + 0.0014, BAND, {
+    sides: 16,
+  });
   tubeX(SP, 'clamp screw', [-(SR + 0.0018), B - 0.006, FRONT_Z], 0.0022, 0.002, PIN, { sides: 6 });
-  ak.gasBlock({ z0: FRONT_Z - 0.011, z1: FRONT_Z + 0.011, TUBE_Y: B + SR + 0.0013 - 0.0096, FRONT_Z });
+  ak.gasBlock({
+    z0: FRONT_Z - 0.011,
+    z1: FRONT_Z + 0.011,
+    TUBE_Y: B + SR + 0.0013 - 0.0096,
+    FRONT_Z,
+  });
   // The barrel shows in the gap between the receiver and the suppressor's ring.
   tubeZ('barrel', 'barrel', B, RZ0 + 0.01, SZ[0] - 0.005, 0.0085, STEEL, { sides: 8 });
 
   ak.triggerGuard({ z0: RZ0 + 0.088, z1: GRIP_Z - 0.001 });
   // The fire selector: a cross-button behind the trigger.
-  box('trigger', 'fire selector', [RW + 0.0008, RBOT + 0.006, GRIP_Z - 0.006], [0.0016, 0.005, 0.005], PIN);
+  box(
+    'trigger',
+    'fire selector',
+    [RW + 0.0008, RBOT + 0.006, GRIP_Z - 0.006],
+    [0.0016, 0.005, 0.005],
+    PIN,
+  );
 
   return {
     ak,

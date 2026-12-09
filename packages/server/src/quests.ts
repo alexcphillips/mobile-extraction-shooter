@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { acceptQuest, completeQuest, handOver, type Profile, type QuestDef } from '@mes/shared';
 import type { AppEnv } from './auth';
-import { loadItems, questDef } from './content';
+import { loadItems, loadQuests, loadVendors, questDef } from './content';
 import { body, fail, isObject } from './errors';
 import { profileResponse, writeProfile } from './profiles';
 
@@ -22,13 +22,20 @@ const ACTIONS: Record<
   accept: (profile, quest) => acceptQuest(profile, quest),
   'hand-over': (profile, quest, raw) =>
     typeof raw.objective === 'string'
-      ? handOver(profile, quest, raw.objective)
+      ? handOver(profile, quest, raw.objective, loadItems())
       : 'objective is required',
   complete: (profile, quest, raw) => {
     const page = raw.page ?? 0;
     if (!Number.isInteger(page) || (page as number) < 0) return 'page must be a whole number';
     const last = profile.stash.length - 1;
-    return completeQuest(profile, loadItems(), quest, Math.min(page as number, last));
+    return completeQuest(
+      profile,
+      loadItems(),
+      quest,
+      Math.min(page as number, last),
+      loadVendors(),
+      loadQuests().values(),
+    );
   },
 };
 

@@ -438,6 +438,19 @@ const enemySpawnSchema = z.strictObject({
    * Names are map-wide, not scoped by prefab, and apart from loot spawns' names.
    */
   oneOf: idSchema.optional(),
+  /**
+   * A scav slot's group: this many scavs (or fewest and most) come each time its slot fills,
+   * as a squad walking its patrol behind the first (sim/waves.ts). One if left out. An
+   * optional field, so still map format 4.
+   */
+  group: z
+    .union([
+      z.int().min(1).max(4),
+      z
+        .tuple([z.int().min(1).max(4), z.int().min(1).max(4)])
+        .refine(([a, b]) => a <= b, 'fewest first'),
+    ])
+    .optional(),
   /** Multipliers on loot table weights for what this enemy drops. */
   lootWeights: z
     .record(
@@ -712,6 +725,12 @@ const zoneSchema = z.strictObject({
        * out, it's always open.
        */
       rotating: z.literal(true).optional(),
+      /**
+       * What leaving by it needs (features/extraction.md): money paid from the balance as
+       * they leave, and no backpack worn. Optional fields, so still format 4.
+       */
+      pay: z.int().min(1).optional(),
+      noBackpack: z.literal(true).optional(),
     })
     .optional(),
 });
@@ -879,6 +898,20 @@ export const mapSchema = z
          * Left out, squads are rolled one by one by PMC_SQUADS.sizeWeights.
          */
         squads: z.int().min(1).optional(),
+        /**
+         * Late squads (the user's call: the raid shouldn't go dead once the first PMCs are
+         * dead or gone): from `from` seconds, whenever fewer than `floor` PMCs are alive, a
+         * squad comes in at a clear player spawn, at most one every `every` seconds and
+         * `squads` in all, none in a raid's last minutes (sim/squads.ts). None if left out.
+         */
+        late: z
+          .strictObject({
+            squads: z.int().min(0),
+            from: nonNegative,
+            every: nonNegative,
+            floor: z.int().min(1),
+          })
+          .optional(),
       })
       .optional(),
     /**

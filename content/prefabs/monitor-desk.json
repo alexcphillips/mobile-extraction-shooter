@@ -85,7 +85,7 @@
         "tables": {
           "electronics": 2,
           "pc-parts": 1,
-          "documents": 1
+          "documents": 0.4
         }
       },
       "chance": 0.4

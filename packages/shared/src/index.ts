@@ -196,6 +196,7 @@ export {
 export {
   RAID,
   extractionAt,
+  extractBlocked,
   extractionsFor,
   extractionsOf,
   openExtractions,
@@ -203,14 +204,13 @@ export {
   gearItems,
   markBrought,
   settleFound,
-  investigate,
+  limitFoundTo,
   investigateInReach,
   investigatedBy,
   keptGear,
   keptItems,
   startQuests,
   startRaid,
-  takeQuestItems,
   timeLeft,
   updateRaid,
   type ExtractionPoint,
@@ -256,7 +256,16 @@ export {
   type Hand,
 } from './sim/gear';
 export { createItem } from './sim/create-item';
-export { GROUND, dropItem, type GroundItem } from './sim/ground';
+export {
+  GROUND,
+  addGround,
+  dropItem,
+  footprintOf,
+  groundById,
+  layDown,
+  type Footprint,
+  type GroundItem,
+} from './sim/ground';
 export {
   GROUND_OWNER,
   BODY_RADIUS,
@@ -397,13 +406,7 @@ export {
 export { sortGrid, type SortKey } from './inventory/sort';
 export { SEARCH, isRevealed, revealed, searchKey } from './sim/search';
 export { DIR_Q, DIR_R, NAV, NavGrid } from './nav/nav-grid';
-export {
-  NAV_BAKE_VERSION,
-  bakeNav,
-  readNavBake,
-  worldFingerprint,
-  type NavBake,
-} from './nav/bake';
+export { NAV_BAKE_VERSION, bakeNav, readNavBake, worldFingerprint, type NavBake } from './nav/bake';
 export { EXPOSURE, Exposure, SPOT } from './nav/exposure';
 export { MAX_EXPAND, findPath, straight, type Avoid, type PathResult } from './nav/path';
 export {
@@ -827,12 +830,69 @@ export {
   type QuestDef,
   type QuestObjective,
   type HandOverObjective,
+  type BuildObjective,
+  type EliminateObjective,
+  type UseObjective,
+  type DiscoverObjective,
+  type SurviveObjective,
+  type RaidObjective,
+  type ObjectiveKind,
+  type QuestConditions,
+  type QuestZoneRef,
+  type HitPart,
+  type UseAction,
+  HIT_PARTS,
+  STATUSES,
+  USE_ACTIONS,
+  OBJECTIVE_KINDS,
+  RAID_KINDS,
+  CONDITIONS_FOR,
+  isRaidObjective,
+  objectiveMap,
+  objectiveMarkers,
+  objectiveZones,
 } from './content/quests';
 export {
+  MAX_POUCH,
+  bankedOnly,
+  isQuestItem,
+  limitPouch,
+  pouchAdd,
+  pouchCount,
+  pouchTake,
+  type QuestStack,
+} from './sim/quest-pouch';
+export {
+  MAX_RECORDED_KILLS,
+  carriedCount,
+  holdQuestSpot,
+  questingProgress,
+  recordQuests,
+  snapshotOf,
+  spotBlocked,
+  spotHas,
+  zoneKey,
+  type KillFact,
+  type QuestRecord,
+  type Snapshot,
+  type UseSetup,
+  type WatchZone,
+} from './sim/quest-record';
+export {
   acceptQuest,
+  builtAsAsked,
+  buildCount,
   completeQuest,
+  conditionsText,
+  foundValue,
   handOver,
   handOverCount,
+  isTarget,
+  killMeets,
+  noteLevels,
+  settlePouch,
+  stepOpen,
+  type RaidFacts,
   objectiveGoal,
   objectiveProgress,
   objectiveText,
@@ -870,7 +930,7 @@ export {
   type HangarModuleLevel,
 } from './content/hangar';
 export { cantUpgrade, moduleLevel, sameHangar, upgradeCost, upgradeModule } from './hangar';
-export { plainItem, stashCount, takeFromStash } from './stash';
+export { findInStash, plainItem, stashCount, takeFromStash, takeOneFromStash } from './stash';
 export { pickHost } from './coop/host';
 export { apply, diff, strip, type Patch } from './net/sync';
 export { gunRecoil } from './sim/recoil';

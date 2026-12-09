@@ -13,7 +13,7 @@
 import { prefab } from './mapkit/nodes.mjs';
 
 /** The tower crane's yard, in map meters. */
-export function craneYard({ C }) {
+export function craneYard() {
   const n = [];
   // the gear down the wedge, its second stretch at 17.8°: across it is 72.2°, along it −17.8°
   const place = (id, name, x, z, yaw) => n.push(prefab(name, x, z, { id, yaw }));

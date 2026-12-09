@@ -1,0 +1,165 @@
+{
+  "formatVersion": 13,
+  "id": "vintage-champagne",
+  "name": "Vintage champagne",
+  "shortName": "Champagne",
+  "type": "loot",
+  "size": [1, 2],
+  "value": 16500,
+  "weight": 1.6,
+  "rarity": "epic",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0, 0.08, 0.08],
+          [0.008, 0.088, 0.088],
+          [0.17, 0.088, 0.088],
+          [0.2, 0.076, 0.076],
+          [0.235, 0.044, 0.044],
+          [0.29, 0.033, 0.033]
+        ],
+        "color": "#1f3322",
+        "name": "bottle",
+        "group": "glass"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.0005, 0.083, 0.083],
+          [0.01, 0.089, 0.089]
+        ],
+        "color": "#162619",
+        "name": "base",
+        "group": "glass"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.212, 0.0676, 0.0676],
+          [0.235, 0.049, 0.049],
+          [0.296, 0.038, 0.038],
+          [0.304, 0.038, 0.038],
+          [0.309, 0.024, 0.024]
+        ],
+        "color": "#c9a446",
+        "name": "foil",
+        "group": "foil"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.24, 0.0498, 0.0498],
+          [0.25, 0.0476, 0.0476]
+        ],
+        "color": "#a8862f",
+        "name": "foil band",
+        "group": "foil"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.06, 0.0896, 0.0896],
+          [0.13, 0.0896, 0.0896]
+        ],
+        "color": "#16181a",
+        "name": "label",
+        "group": "label"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.058, 0.0906, 0.0906],
+          [0.064, 0.0906, 0.0906]
+        ],
+        "color": "#c9a446",
+        "name": "label trim low",
+        "group": "label"
+      },
+      {
+        "type": "loft",
+        "pos": [0, 0, 0],
+        "yaw": -7,
+        "sides": 8,
+        "rings": [
+          [0.126, 0.0906, 0.0906],
+          [0.132, 0.0906, 0.0906]
+        ],
+        "color": "#c9a446",
+        "name": "label trim high",
+        "group": "label"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02783, 0.108, -0.03562],
+        "yaw": 38,
+        "pitch": 90,
+        "radius": 0.009,
+        "height": 0.002,
+        "sides": 8,
+        "color": "#c9a446",
+        "name": "crest",
+        "group": "label"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02863, 0.108, -0.03664],
+        "yaw": 38,
+        "pitch": 90,
+        "radius": 0.005,
+        "height": 0.002,
+        "sides": 6,
+        "color": "#16181a",
+        "name": "crest center",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.02789, 0.086, -0.0357],
+        "yaw": 38,
+        "size": [0.032, 0.006, 0.001],
+        "color": "#e6e0d3",
+        "name": "name line",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.02789, 0.074, -0.0357],
+        "yaw": 38,
+        "size": [0.016, 0.004, 0.001],
+        "color": "#c9a446",
+        "name": "vintage line",
+        "group": "label"
+      },
+      {
+        "type": "box",
+        "pos": [-0.01773, 0.222, -0.02269],
+        "yaw": 38,
+        "size": [0.016, 0.012, 0.002],
+        "color": "#16181a",
+        "name": "neck medallion",
+        "group": "foil"
+      }
+    ]
+  }
+}

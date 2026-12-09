@@ -1,10 +1,13 @@
 import type { CompiledMap } from '../content/compile';
+import type { EnemyDef, LoadoutDef } from '../content/enemies';
 import type { ItemDb } from '../content/items';
+import type { LootTableDef } from '../content/loot-tables';
+import { TICK_RATE } from '../tick';
 import { nextFloat, nextIntIn } from '../rng';
 import type { CollisionWorld } from '../world/collision-world';
 import { AI, SQUAD, clearLine, joinSquad, playerDistance, spawnEnemy } from './ai';
 import { equipLoadout } from './loadout';
-import { rollEnemyLoot } from './loot-roll';
+import { rollEnemyLoot, type LootTables } from './loot-roll';
 import { MOVEMENT } from './movement';
 import { RAID } from './raid';
 import { inExtraction, nearBoss, newSquad, squadState, startPois, stopAreas } from './routes';
@@ -47,7 +50,39 @@ export const PMC_SQUADS = {
   areaFloor: 8,
   /** A member with no clear place in formation starts within this of the spawn. */
   spread: 2.5,
+  /** Late squads (map.pmcs.late) stop coming with this many seconds of the raid left. */
+  lateCutoff: 300,
 };
+
+/**
+ * Late PMC squads (the user's call: a raid shouldn't go dead after its first 10–15
+ * minutes, with the PMCs dead to scavs or gone home). From `from` seconds, whenever fewer
+ * PMCs than `floor` are alive, a squad comes in at a clear player spawn, at most one every
+ * `every` seconds and `left` in all. What they're made from is copied in, so a saved raid
+ * and the co-op host need no content.
+ */
+export interface PmcLateState {
+  floor: number;
+  every: number;
+  /** The tick the next may come, and how many more may. */
+  next: number;
+  left: number;
+  spawns: Spot[];
+  kit: SquadKit;
+}
+
+/** What a squad's PMCs are made from: their type, loadout and loot tables. */
+interface SquadKit {
+  id: string;
+  skill: EnemyDef['skill'];
+  faction: EnemyDef['faction'];
+  outfits: number;
+  voiced: boolean;
+  limbHealth: EnemyDef['limbHealth'];
+  loot: EnemyDef['loot'] | null;
+  loadout: LoadoutDef;
+  tables: Record<string, LootTableDef>;
+}
 
 /**
  * n PMCs split into squads by PMC_SQUADS.sizeWeights, at random (a size no bigger than what's
@@ -85,7 +120,7 @@ export function squadSizes(rng: SimState['rng'], n: number, squads?: number): nu
   return out;
 }
 
-interface Spot {
+export interface Spot {
   x: number;
   y: number;
   z: number;
@@ -147,6 +182,22 @@ export function startSquads(
     if (best) given.add(best.id);
     return best;
   };
+  const tables: Record<string, LootTableDef> = {};
+  for (const t of Object.keys(type.loot?.tables ?? {})) {
+    const def = content.tables.get(t);
+    if (def) tables[t] = copy(def);
+  }
+  const kit: SquadKit = {
+    id,
+    skill: copy(type.skill),
+    faction: type.faction,
+    outfits: type.outfits?.length ?? 1,
+    voiced: !!(type.voice?.breathe || type.voice?.mutter),
+    limbHealth: type.limbHealth ? copy(type.limbHealth) : type.limbHealth,
+    loot: type.loot ? copy(type.loot) : null,
+    loadout: copy(loadout),
+    tables,
+  };
   const used: Spot[] = [];
   const out: Character[] = [];
   for (const size of sizes) {
@@ -154,28 +205,127 @@ export function startSquads(
     if (!spot) break;
     const area = areaFor(spot);
     used.push(spot);
-    let squad = 0;
-    for (let slot = 0; slot < size; slot++) {
-      const [x, z, radius] = place(world, spot, slot);
-      const c = spawnEnemy(state, world, x, spot.y, z, spot.yaw, {
-        radius,
-        skill: type.skill,
-        faction: type.faction,
-        outfits: type.outfits?.length ?? 1,
-        type: id,
-        voiced: !!(type.voice?.breathe || type.voice?.mutter),
-        limbHealth: type.limbHealth,
-      });
-      equipLoadout(c, items, loadout, rng);
-      rollEnemyLoot(c, items, content.tables, type.loot, undefined, rng);
-      // A squad is known by its first leader's id.
-      if (slot === 0) squad = c.id;
-      joinSquad(c, squad, slot);
-      out.push(c);
-    }
-    if (routes) newSquad(state, world, squad).area = area?.id ?? null;
+    out.push(...spawnSquad(state, world, items, kit, spot, size, routes, area?.id ?? null));
   }
+  const late = pmcs.late;
+  if (late && late.squads > 0)
+    state.pmcLate = {
+      floor: late.floor,
+      every: late.every,
+      next: state.tick + Math.round(late.from * TICK_RATE),
+      left: late.squads,
+      spawns,
+      kit,
+    };
   return out;
+}
+
+/** A deep copy of plain data. */
+function copy<T>(v: T): T {
+  return JSON.parse(JSON.stringify(v)) as T;
+}
+
+/** A squad of `size` at a spot, in formation, its route started if the map has routes. */
+function spawnSquad(
+  state: SimState,
+  world: CollisionWorld,
+  items: ItemDb,
+  kit: SquadKit,
+  spot: Spot,
+  size: number,
+  routes: boolean,
+  area: string | null,
+): Character[] {
+  const out: Character[] = [];
+  const tables: LootTables = new Map(Object.entries(kit.tables));
+  let squad = 0;
+  for (let slot = 0; slot < size; slot++) {
+    const [x, z, radius] = place(world, spot, slot);
+    const c = spawnEnemy(state, world, x, spot.y, z, spot.yaw, {
+      radius,
+      skill: kit.skill,
+      faction: kit.faction,
+      outfits: kit.outfits,
+      type: kit.id,
+      voiced: kit.voiced,
+      limbHealth: kit.limbHealth,
+    });
+    equipLoadout(c, items, kit.loadout, state.rng);
+    rollEnemyLoot(c, items, tables, kit.loot ?? undefined, undefined, state.rng);
+    // A squad is known by its first leader's id.
+    if (slot === 0) squad = c.id;
+    joinSquad(c, squad, slot);
+    out.push(c);
+  }
+  if (routes) newSquad(state, world, squad).area = area;
+  return out;
+}
+
+/**
+ * The area for a late squad: the nearest to its spawn that no living squad holds (a floor
+ * apart counts as far), else the nearest. Null on a map without areas.
+ */
+function freeArea(state: SimState, spot: Spot): string | null {
+  const held = new Set<string>();
+  for (const e of state.entities) {
+    if (!e.ai || e.health.dead || e.ai.squad === undefined) continue;
+    const a = squadState(state, e.ai.squad)?.area;
+    if (a) held.add(a);
+  }
+  let best: string | null = null;
+  let bestD = Infinity;
+  for (const free of [true, false]) {
+    for (const a of stopAreas(state)) {
+      if (free && held.has(a.id)) continue;
+      const d =
+        Math.hypot(a.x - spot.x, a.z - spot.z) + Math.abs(a.y - spot.y) * PMC_SQUADS.areaFloor;
+      if (d < bestD) {
+        bestD = d;
+        best = a.id;
+      }
+    }
+    if (best) break;
+  }
+  return best;
+}
+
+/**
+ * Once a second in a raid with late squads: one comes in when too few PMCs are alive
+ * (PmcLateState), at a player spawn clear of the players and apart from the living squads.
+ */
+export function updateLateSquads(state: SimState, world: CollisionWorld, items: ItemDb): void {
+  const late = state.pmcLate;
+  const raid = state.raid;
+  if (!late || !raid || late.left <= 0 || state.tick < late.next) return;
+  if (state.tick % TICK_RATE !== 0) return;
+  if (raid.endTick - state.tick < PMC_SQUADS.lateCutoff * TICK_RATE) {
+    late.left = 0;
+    return;
+  }
+  let alive = 0;
+  const used: Spot[] = [];
+  for (const e of state.entities) {
+    if (!e.ai || e.health.dead || e.look?.type !== late.kit.id) continue;
+    alive++;
+    if ((e.ai.squadSlot ?? 0) === 0) used.push({ x: e.x, y: e.y, z: e.z, yaw: 0, eye: e.y + 1.6 });
+  }
+  if (alive >= late.floor) return;
+  const spot = pickSpawn(state, world, late.spawns, used, true);
+  if (!spot) return;
+  const [size] = squadSizes(state.rng, PMC_SQUADS.size[1]);
+  const routes = (state.pois?.length ?? 0) > 0;
+  spawnSquad(
+    state,
+    world,
+    items,
+    late.kit,
+    spot,
+    size!,
+    routes,
+    routes ? freeArea(state, spot) : null,
+  );
+  late.left--;
+  late.next = state.tick + Math.round(late.every * TICK_RATE);
 }
 
 /**
@@ -215,13 +365,15 @@ function pickSpawn(
   world: CollisionWorld,
   spawns: Spot[],
   used: Spot[],
+  /** Late in a raid: only spawns out of every player's sight and preferDistance away. */
+  late = false,
 ): Spot | null {
   // Tiers: far and apart, apart, any clear one, and last one by a boss's ground.
   const tiers: Spot[][] = [[], [], [], []];
   for (const s of spawns) {
     if (used.includes(s)) continue;
     const d = playerDistance(state, world, s.x, s.eye, s.z);
-    if (d < PMC_SQUADS.minDistance) continue;
+    if (d < (late ? PMC_SQUADS.preferDistance : PMC_SQUADS.minDistance)) continue;
     const apart = used.every((u) => {
       const gap = Math.hypot(u.x - s.x, u.z - s.z);
       return (

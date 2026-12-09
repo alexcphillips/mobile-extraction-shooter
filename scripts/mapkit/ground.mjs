@@ -72,7 +72,7 @@ function nearestOn(points, x, z) {
 /**
  * @param {object} layout a layout file (content/layouts/<map>.json), as loaded
  * @param {object} [o]
- * @param {number} [o.cellSize] the grid's cell (2 m, as Silver Creek)
+ * @param {number} [o.cellSize] the grid's cell (2 m)
  * @param {number} [o.margin] ground past the bounds on every side
  * @param {string} [o.color] the terrain's color, also the retaining walls' caps
  * @param {string} [o.wallColor] retaining walls' faces

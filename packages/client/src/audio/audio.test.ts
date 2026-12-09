@@ -16,7 +16,7 @@ import { loadItems, loadSounds } from '../content';
 import { SoundCues } from './cues';
 import { GAME_SOUNDS } from './sound-ids';
 import type { PlaceOptions, SoundPlayer } from './sounds';
-import { place, type Placement } from './spatial';
+import { DISTANT_SHOT, place, placeShot, type Placement } from './spatial';
 import { envelope, renderSound } from './synth';
 
 const RATE = 8000;
@@ -109,6 +109,27 @@ describe('spatial', () => {
     expect(at.gain).toBeLessThan(near.gain / 4);
     expect(at.cutoff).toBeLessThan(near.cutoff);
     expect(place(at, facingNorth, 0, 0, -100, 100, false)).toBe(false);
+  });
+
+  it("carries a shot far past its range, muffled, fading without a bump (the user's call)", () => {
+    const range = 80;
+    const gains: number[] = [];
+    for (let d = 5; d < range * DISTANT_SHOT.reach; d += 5) {
+      expect(placeShot(at, facingNorth, 0, 0, -d, range, false)).toBe(true);
+      gains.push(at.gain);
+    }
+    // never louder further off than the loudest nearer, beyond a little plateau
+    for (let i = 1; i < gains.length; i++)
+      expect(gains[i]!).toBeLessThan(Math.max(...gains.slice(0, i)) * 1.1);
+    placeShot(at, facingNorth, 0, 0, -300, range, false);
+    expect(at.gain).toBeGreaterThan(0.01);
+    expect(at.cutoff).toBeLessThan(1000);
+    expect(placeShot(at, facingNorth, 0, 0, -range * DISTANT_SHOT.reach, range, false)).toBe(false);
+    // close in, a shot is as it always was
+    placeShot(at, facingNorth, 0, 0, -10, range, false);
+    const shot = { ...at };
+    place(at, facingNorth, 0, 0, -10, range, false);
+    expect(shot).toEqual(at);
   });
 
   it('pans by direction, turning with the listener, and muffles behind and through walls', () => {

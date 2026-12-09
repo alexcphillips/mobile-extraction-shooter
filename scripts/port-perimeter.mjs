@@ -70,10 +70,13 @@ export function perimeter({ W, D, roads, extracts, groundAt }) {
       if (!c) continue;
       const [t, half] = c;
       const [x, z] = at(l, t);
-      const open = extracts.some(([x0, z0, x1, z1]) => x > x0 - 15 && x < x1 + 15 && z > z0 - 15 && z < z1 + 15);
+      const open = extracts.some(
+        ([x0, z0, x1, z1]) => x > x0 - 15 && x < x1 + 15 && z > z0 - 15 && z < z1 + 15,
+      );
       // a shut gate is its two leaves wide; an open one the road and a margin
       const h = open ? half + 0.9 : LEAF + 0.37;
-      if (!open && half + 0.3 > h) throw new Error(`perimeter: ${road.id} is too wide for a shut gate`);
+      if (!open && half + 0.3 > h)
+        throw new Error(`perimeter: ${road.id} is too wide for a shut gate`);
       cuts.push({ road: road.id, t, h, open });
     }
     cuts.sort((p, q) => p.t - q.t);
@@ -86,7 +89,12 @@ export function perimeter({ W, D, roads, extracts, groundAt }) {
       const s = (b - a) / n;
       for (let k = 0; k < n; k++) {
         const [x, z] = at(l, a + s * (k + 0.5));
-        fence.push(prefab('palisade-fence', r2(x), r2(z), { id: `pf-${l.id}-${r / 2 + 1}-${k + 1}`, yaw: yawOut(l) }));
+        fence.push(
+          prefab('palisade-fence', r2(x), r2(z), {
+            id: `pf-${l.id}-${r / 2 + 1}-${k + 1}`,
+            yaw: yawOut(l),
+          }),
+        );
       }
     }
     for (const c of cuts) {
@@ -97,14 +105,25 @@ export function perimeter({ W, D, roads, extracts, groundAt }) {
       ]) {
         // the post, on the fence line at the opening's edge, and its cap
         const [x, z] = at(l, t - side * 0.15);
-        gates.push({ id: `${g}-post-${side < 0 ? 'a' : 'b'}`, ...box(x - 0.15, z - 0.15, x + 0.15, z + 0.15, 0, 2.9, STEEL) });
-        gates.push({ id: `${g}-cap-${side < 0 ? 'a' : 'b'}`, ...drawn(x - 0.19, z - 0.19, x + 0.19, z + 0.19, 2.9, 2.96, STEEL) });
+        gates.push({
+          id: `${g}-post-${side < 0 ? 'a' : 'b'}`,
+          ...box(x - 0.15, z - 0.15, x + 0.15, z + 0.15, 0, 2.9, STEEL),
+        });
+        gates.push({
+          id: `${g}-cap-${side < 0 ? 'a' : 'b'}`,
+          ...drawn(x - 0.19, z - 0.19, x + 0.19, z + 0.19, 2.9, 2.96, STEEL),
+        });
         // the leaf: shut, from this post into the opening; open, folded back against the fence
         // inside, from this post away from it
         const dir = c.open ? side : -side; // which way along the line the leaf runs
         const [hx, hz] = at(l, t - side * 0.32, c.open ? 0.45 : 0);
         const yaw = l.alongX ? (dir > 0 ? 0 : 180) : dir > 0 ? -90 : 90;
-        gates.push(prefab('depot-gate-leaf', r2(hx), r2(hz), { id: `${g}-leaf-${side < 0 ? 'a' : 'b'}`, yaw }));
+        gates.push(
+          prefab('depot-gate-leaf', r2(hx), r2(hz), {
+            id: `${g}-leaf-${side < 0 ? 'a' : 'b'}`,
+            yaw,
+          }),
+        );
       }
       // a CCTV column inside, beside the gate's first post, watching the road
       const [cx, cz] = at(l, c.t - c.h - 2.2, 1.2);
@@ -126,7 +145,10 @@ function treeline({ W, D, roads, groundAt }) {
     const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
     return Math.hypot(x - ax - t * dx, z - az - t * dz);
   };
-  const onRoad = (x, z) => roads.some((r) => r.points.some((p, i) => i > 0 && segDist(x, z, r.points[i - 1], p) < r.width / 2 + 3));
+  const onRoad = (x, z) =>
+    roads.some((r) =>
+      r.points.some((p, i) => i > 0 && segDist(x, z, r.points[i - 1], p) < r.width / 2 + 3),
+    );
   // bands outside the edges where there's land: [x0, z0, x1, z1]
   const bands = [
     [-20, -20, 330, -3],
@@ -142,10 +164,19 @@ function treeline({ W, D, roads, groundAt }) {
       const z = z0 + rand() * (z1 - z0);
       const broad = rand() < 0.08;
       const yaw = Math.round(rand() * 360);
-      if ([0, 2, -2].some((d) => groundAt(x + d, z) < -0.05 || groundAt(x, z + d) < -0.05)) continue;
+      if ([0, 2, -2].some((d) => groundAt(x + d, z) < -0.05 || groundAt(x, z + d) < -0.05))
+        continue;
       if (onRoad(x, z)) continue;
       if (out.some((t) => Math.hypot(t.pos[0] - x, t.pos[2] - z) < 3)) continue;
-      out.push(prefab(broad ? 'broadleaf-tree' : 'pine-tree', r2(x), r2(z), { id: `outer-tree-${out.length + 1}`, yaw }, r2(groundAt(x, z) - 0.15)));
+      out.push(
+        prefab(
+          broad ? 'broadleaf-tree' : 'pine-tree',
+          r2(x),
+          r2(z),
+          { id: `outer-tree-${out.length + 1}`, yaw },
+          r2(groundAt(x, z) - 0.15),
+        ),
+      );
     }
   }
   return out;

@@ -1,4 +1,4 @@
-// Fence runs (MK-6, 2026-11-12; Silver Creek's yard fences, generalized): a fence prefab
+// Fence runs (MK-6, 2026-11-12): a fence prefab
 // placed panel by panel along a line, with gaps where panels are broken or missing. Gaps
 // are where the fence is crossed, so the test checks that a gap is walked through and a
 // panel isn't.

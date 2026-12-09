@@ -77,7 +77,7 @@ describe('quests', () => {
         })
       ).message,
     ).toMatch(/no such/);
-    await client.ok('POST', '/raids', { raid: 'silver-creek' });
+    await client.ok('POST', '/raids', { raid: 'port' });
     const inRaid = { version: (await client.ok('GET', '/profile')).version };
     expect((await client.fails('POST', '/quests/test-radio/accept', inRaid)).error).toBe('in-raid');
   });
@@ -97,7 +97,7 @@ describe('quests', () => {
     ).toBe('invalid');
     // A stash edit that leaves quests alone still saves.
     await client.ok('PUT', '/profile', { version: me.version, profile: me.profile });
-    const raid = await client.ok('POST', '/raids', { raid: 'silver-creek' });
+    const raid = await client.ok('POST', '/raids', { raid: 'port' });
     me = await client.ok('POST', `/raids/${raid.raid!.id}/end`, {
       how: 'killed',
       gear: raid.profile.gear,
@@ -107,16 +107,16 @@ describe('quests', () => {
     expect(me.profile.quests['test-radio']?.status).toBe('active');
   });
 
-  it('progress with a raid: markers investigated even after dying, quest items kept', async () => {
+  it('progress with a raid: markers investigated even after dying, quest items got out with', async () => {
     const client = await signedIn();
     await client.editProfile((p) => {
       p.quests['test-radio'] = { status: 'active', progress: {} };
       p.quests['test-notes'] = { status: 'active', progress: {} };
     });
-    let raid = await client.ok('POST', '/raids', { raid: 'silver-creek' });
-    // Died with the notes in the backpack: the radio counts, the notes are lost.
+    let raid = await client.ok('POST', '/raids', { raid: 'port' });
+    // Died with the notes in the quest pouch: the radio counts, the notes are lost.
     let gear = structuredClone(raid.profile.gear);
-    addItem(items, gear.backpack!.grid!, createItem(items, 'test-notes-item'));
+    gear.quest = [{ item: 'test-notes-item', count: 1 }];
     let me = await client.ok('POST', `/raids/${raid.raid!.id}/end`, {
       how: 'killed',
       gear,
@@ -129,41 +129,39 @@ describe('quests', () => {
       progress: { 'find-radio': 1 },
     });
     expect(me.profile.quests['test-notes']).toEqual({ status: 'active', progress: {} });
-    // Kept in the vault after dying, they count, and are taken.
-    raid = await client.ok('POST', '/raids', { raid: 'silver-creek' });
+    expect(me.profile.gear.quest).toBeUndefined();
+    // A quest item in a grid (the vault, say) is refused: they live in the pouch.
+    raid = await client.ok('POST', '/raids', { raid: 'port' });
     gear = structuredClone(raid.profile.gear);
+    gear.vault!.items.length = 0;
     addItem(items, gear.vault!, createItem(items, 'test-notes-item'));
-    me = await client.ok('POST', `/raids/${raid.raid!.id}/end`, {
+    const bad = await client.fails('POST', `/raids/${raid.raid!.id}/end`, {
       how: 'mia',
       gear,
       seconds: 60,
       kills: 0,
     });
-    expect(me.profile.quests['test-notes']).toEqual({
-      status: 'active',
-      progress: { notes: 1 },
-    });
-    expect(countOf(me.profile.gear.vault!, 'test-notes-item')).toBe(0);
-    // Quest items with no quest wanting them are taken too, and nothing else changes.
-    raid = await client.ok('POST', '/raids', { raid: 'silver-creek' });
+    expect(bad.error).toBe('invalid');
+    // Got out with them (padded to five by the phone: trimmed to the one the raid put out):
+    // they count, and with nothing more needing them, they go to the vendor.
     gear = structuredClone(raid.profile.gear);
-    addItem(items, gear.pockets, createItem(items, 'test-notes-item'));
+    gear.quest = [{ item: 'test-notes-item', count: 5 }];
     me = await client.ok('POST', `/raids/${raid.raid!.id}/end`, {
       how: 'extracted',
       gear,
       seconds: 60,
       kills: 0,
     });
-    expect(countOf(me.profile.gear.pockets, 'test-notes-item')).toBe(0);
     expect(me.profile.quests['test-notes']).toEqual({
       status: 'active',
       progress: { notes: 1 },
     });
+    expect(me.profile.gear.quest).toBeUndefined();
   });
 
   it('refuse malformed investigated lists', async () => {
     const client = await signedIn();
-    const raid = await client.ok('POST', '/raids', { raid: 'silver-creek' });
+    const raid = await client.ok('POST', '/raids', { raid: 'port' });
     const end = { how: 'extracted', gear: raid.profile.gear, seconds: 60, kills: 0 };
     for (const investigated of ['test-radio', [1], Array(51).fill('x')]) {
       const res = await client.fails('POST', `/raids/${raid.raid!.id}/end`, {
