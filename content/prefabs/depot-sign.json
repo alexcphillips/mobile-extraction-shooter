@@ -1,0 +1,91 @@
+{
+  "formatVersion": 3,
+  "id": "depot-sign",
+  "name": "Hazard sign",
+  "tags": ["industrial", "street"],
+  "colors": {
+    "plate": "#ece9e0",
+    "red": "#b33a2e",
+    "ink": "#25282b"
+  },
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0.01],
+      "size": [0.9, 0.62, 0.02],
+      "color": "plate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.46, 0.021],
+      "size": [0.88, 0.15, 0.003],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0.5, 0.024],
+      "size": [0.3, 0.05, 0.002],
+      "color": "plate",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.24, 0.218, 0.022],
+      "radius": 0.15,
+      "height": 0.003,
+      "sides": 16,
+      "color": "red",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.24, 0.218, 0.025],
+      "radius": 0.12,
+      "height": 0.003,
+      "sides": 16,
+      "color": "plate",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0.205, 0.029],
+      "size": [0.18, 0.035, 0.002],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0.1, 0.031],
+      "size": [0.035, 0.24, 0.002],
+      "color": "red",
+      "collide": false,
+      "roll": 45
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 0.32, 0.024],
+      "size": [0.36, 0.04, 0.002],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.21, 0.23, 0.024],
+      "size": [0.3, 0.04, 0.002],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.225, 0.14, 0.024],
+      "size": [0.33, 0.04, 0.002],
+      "color": "ink",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "formatVersion": 3,
+  "id": "meter-house",
+  "name": "Meter house",
+  "tags": [
+    "industrial"
+  ],
+  "colors": {
+    "plinth": "#8c8a84",
+    "wall": "#b5b6ae",
+    "roof": "#6d7074",
+    "seam": "#8a8c86",
+    "door": "#7d8a84",
+    "sign": "#d9a42a",
+    "pipe": "#5a5d60",
+    "light": "#e8e2c8"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.2,
+        0.15,
+        2.6
+      ],
+      "color": "plinth"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "size": [
+        2.0,
+        2.35,
+        2.4
+      ],
+      "color": "wall"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        2.5,
+        0
+      ],
+      "size": [
+        2.3,
+        0.12,
+        2.8
+      ],
+      "color": "roof"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        2.62,
+        -0.1
+      ],
+      "size": [
+        1.7,
+        0.12,
+        2.0
+      ],
+      "color": "roof",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.67,
+        0.15,
+        1.2
+      ],
+      "size": [
+        0.03,
+        2.35,
+        0.02
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.34,
+        0.15,
+        1.2
+      ],
+      "size": [
+        0.03,
+        2.35,
+        0.02
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.01,
+        0.15,
+        1.2
+      ],
+      "size": [
+        0.03,
+        2.35,
+        0.02
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.32,
+        0.15,
+        1.2
+      ],
+      "size": [
+        0.03,
+        2.35,
+        0.02
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.65,
+        0.15,
+        1.2
+      ],
+      "size": [
+        0.03,
+        2.35,
+        0.02
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.35,
+        0.15,
+        1.21
+      ],
+      "size": [
+        0.9,
+        2.0,
+        0.02
+      ],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.05,
+        1.0,
+        1.23
+      ],
+      "size": [
+        0.06,
+        0.18,
+        0.03
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.55,
+        1.5,
+        1.21
+      ],
+      "size": [
+        0.35,
+        0.3,
+        0.02
+      ],
+      "color": "sign",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.02,
+        1.2,
+        0
+      ],
+      "size": [
+        0.03,
+        0.05,
+        0.8
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.02,
+        1.32,
+        0
+      ],
+      "size": [
+        0.03,
+        0.05,
+        0.8
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.02,
+        1.44,
+        0
+      ],
+      "size": [
+        0.03,
+        0.05,
+        0.8
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.02,
+        1.56,
+        0
+      ],
+      "size": [
+        0.03,
+        0.05,
+        0.8
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.02,
+        1.68,
+        0
+      ],
+      "size": [
+        0.03,
+        0.05,
+        0.8
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        1.35,
+        0.35,
+        -0.5
+      ],
+      "radius": 0.15,
+      "height": 0.7,
+      "sides": 8,
+      "color": "pipe",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        1.6,
+        0,
+        -0.5
+      ],
+      "radius": 0.15,
+      "height": 0.7,
+      "sides": 8,
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.6,
+        0,
+        -0.5
+      ],
+      "size": [
+        0.4,
+        0.12,
+        0.4
+      ],
+      "color": "plinth",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.02,
+        2.0,
+        0.6
+      ],
+      "size": [
+        0.06,
+        0.25,
+        0.2
+      ],
+      "color": "light",
+      "collide": false
+    }
+  ]
+}

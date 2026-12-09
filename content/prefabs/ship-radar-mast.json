@@ -1,0 +1,104 @@
+{
+  "formatVersion": 3,
+  "id": "ship-radar-mast",
+  "name": "Ship's radar mast",
+  "tags": ["industrial", "port", "ship"],
+  "colors": { "mast": "#e2ded4", "dark": "#2b2b2d", "light": "#e0a526" },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.6, 7.2, 0.6],
+      "color": "mast",
+      "top": [0.22, 0.22]
+    },
+    { "type": "box", "pos": [0, 4, 0], "size": [2.8, 0.1, 1.4], "color": "dark", "collide": false },
+    {
+      "type": "box",
+      "pos": [0, 4.1, 0.4],
+      "size": [0.3, 0.4, 0.3],
+      "color": "mast",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 4.5, 0.4],
+      "size": [3.8, 0.25, 0.2],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 5.6, 0],
+      "size": [0.24, 0.3, 0.24],
+      "color": "mast",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 5.9, 0],
+      "size": [2.6, 0.22, 0.2],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 6.6, 0],
+      "size": [3.2, 0.12, 0.12],
+      "color": "mast",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.55, 6.72, 0],
+      "size": [0.14, 0.18, 0.14],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.55, 6.72, 0],
+      "size": [0.14, 0.18, 0.14],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 7.2, 0],
+      "size": [0.16, 0.25, 0.16],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1, 4.1, -0.3],
+      "radius": 0.38,
+      "height": 0.55,
+      "color": "mast",
+      "sides": 12,
+      "collide": false,
+      "radiusTop": 0.12
+    },
+    {
+      "type": "box",
+      "pos": [1.12, 4.1, -0.38],
+      "size": [0.04, 2.3, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.82, 4.1, 0.52],
+      "size": [0.04, 1.8, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3, 0.425],
+      "size": [0.5, 0.35, 0.25],
+      "color": "light",
+      "collide": false
+    }
+  ]
+}

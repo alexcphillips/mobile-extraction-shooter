@@ -1,0 +1,18 @@
+{
+  "formatVersion": 3,
+  "id": "pallet-stack-double",
+  "name": "Block-stacked pallets, two high",
+  "tags": ["industrial"],
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "stock-wrapped",
+      "pos": [0, 0, 0]
+    },
+    {
+      "type": "prefab",
+      "prefab": "stock-crate",
+      "pos": [0, 1.26, 0]
+    }
+  ]
+}

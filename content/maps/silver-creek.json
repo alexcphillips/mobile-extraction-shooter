@@ -3708,7 +3708,7 @@
               "type": "lootSpawn",
               "id": "lh-table-loose",
               "pos": [0.15, 0.9, 1.08],
-              "lootTable": "fire-watch",
+              "lootTable": "personal-kit",
               "chance": 0.5
             },
             {
@@ -7856,7 +7856,7 @@
                   "type": "lootSpawn",
                   "id": "crane-cab-bag",
                   "pos": [129.2, 6.6, 36],
-                  "lootTable": "fire-watch",
+                  "lootTable": "personal-kit",
                   "chance": 0.4
                 }
               ]
@@ -11700,7 +11700,7 @@
                   "type": "lootSpawn",
                   "id": "debarker-loose",
                   "pos": [185.4, 1.8, 82],
-                  "lootTable": "millwright",
+                  "lootTable": "machine-parts",
                   "chance": 0.4
                 },
                 {
@@ -13127,7 +13127,7 @@
                   "type": "lootSpawn",
                   "id": "filing-bench-loose",
                   "pos": [146.3, 4.45, 101.15],
-                  "lootTable": "saw-filer",
+                  "lootTable": "power-tools",
                   "chance": 0.6
                 },
                 {
@@ -14836,8 +14836,8 @@
                     "container": "footlocker",
                     "mix": {
                       "tables": {
-                        "foreman-luxuries": 1,
-                        "foreman-jewelry": 0.4
+                        "luxuries": 1,
+                        "safe-jewelry": 0.4
                       },
                       "each": true
                     }
@@ -14863,7 +14863,7 @@
                   "type": "lootSpawn",
                   "id": "kiln-locked-luxury",
                   "pos": [226.6, 0.1, 82],
-                  "lootTable": "foreman-luxuries",
+                  "lootTable": "luxuries",
                   "chance": 0.5
                 },
                 {
@@ -15798,7 +15798,7 @@
               "type": "lootSpawn",
               "id": "race-keeper-spares",
               "pos": [184, -4.4, 105.3],
-              "lootTable": "millwright",
+              "lootTable": "machine-parts",
               "chance": 0.3
             },
             {
@@ -17294,7 +17294,7 @@
               "type": "lootSpawn",
               "id": "sh-bench-loose",
               "pos": [213.3, 1.1, 36.95],
-              "lootTable": "sawmill-tools",
+              "lootTable": "hand-tools",
               "chance": 0.3
             },
             {
@@ -19313,7 +19313,7 @@
               "type": "lootSpawn",
               "id": "es-pit-tray",
               "pos": [255.5, -1.4, 63],
-              "lootTable": "millwright",
+              "lootTable": "machine-parts",
               "chance": 0.3
             },
             {
@@ -19838,7 +19838,7 @@
                   "type": "lootSpawn",
                   "id": "sb-lathe-spot",
                   "pos": [258.95, 0.95, 74.6],
-                  "lootTable": "millwright",
+                  "lootTable": "machine-parts",
                   "chance": 0.4
                 },
                 {
@@ -26582,7 +26582,7 @@
               "type": "lootSpawn",
               "id": "ph-catwalk-loose",
               "pos": [129.8, 3.6, 129.2],
-              "lootTable": "millwright",
+              "lootTable": "machine-parts",
               "chance": 0.3
             },
             {
@@ -26651,7 +26651,7 @@
               "type": "lootSpawn",
               "id": "ph-plinth-loose",
               "pos": [135.5, 1.1, 129.2],
-              "lootTable": "millwright",
+              "lootTable": "machine-parts",
               "chance": 0.3
             },
             {
@@ -30836,7 +30836,7 @@
       "middle": "c99f38a473d7",
       "sawmill-core/sawmill/headrig": "c46006c44f7d",
       "sawmill-core/sawmill/log-carriage": "5dc2664696d2",
-      "sawmill-core/sawmill/debarker": "4455f01a89a7",
+      "sawmill-core/sawmill/debarker": "36dccb9c309b",
       "sawmill-core/sawmill/log-conveyor/log-conveyor-e": "ce1ad1ce174f",
       "sawmill-core/sawmill/log-conveyor/log-conveyor-w": "9a2ab2344536",
       "sawmill-core/sawmill/log-conveyor": "b10e6f079178",
@@ -30853,7 +30853,7 @@
       "sawmill-core/sawmill/hall-stock": "0b2d2796c5aa",
       "sawmill-core/sawmill/mill-office": "527f3c1b2d84",
       "sawmill-core/sawmill": "738350915bdf",
-      "sawmill-core/saw-hall-upper/filing-loft": "b68dbdb10e66",
+      "sawmill-core/saw-hall-upper/filing-loft": "e47c38a00673",
       "sawmill-core/saw-hall-upper/catwalk": "80dacd8312e6",
       "sawmill-core/saw-hall-upper/lumber-shed": "336fd26f95f9",
       "sawmill-core/saw-hall-upper": "ee0a2185d7a0",
@@ -30869,21 +30869,21 @@
       "sawmill-core/drying-kilns/kiln-6": "39f98c15b3b2",
       "sawmill-core/drying-kilns": "acb1bb17c612",
       "sawmill-core": "b3d98a2a542b",
-      "mill-race-tunnel/tunnel-cover": "6d88386666a2",
+      "mill-race-tunnel/tunnel-cover": "c5ffd149dc30",
       "mill-race-tunnel/tunnel-trim": "3c1d26d0e616",
       "mill-race-tunnel": "ffedb0b10453",
       "east-end/rail-yard/chip-car": "6c28b70958e2",
       "east-end/rail-yard/caboose": "73e2f0b0622c",
       "east-end/rail-yard/freight-dock": "e7265c2a9fd0",
       "east-end/rail-yard/loading-tower": "5ab1741eb937",
-      "east-end/rail-yard": "ff08d724a55b",
+      "east-end/rail-yard": "2121009a4e66",
       "east-end/engine-shed-leads": "d8ad2ae27b30",
       "east-end/rail-tunnel": "f33f37f3e35e",
-      "east-end/engine-shed/loco-shop": "f05807b7aef2",
+      "east-end/engine-shed/loco-shop": "11101711b7ef",
       "east-end/engine-shed/oil-house": "40bafaa5b2aa",
       "east-end/engine-shed/fuel-and-sand-stand": "61110b3327be",
       "east-end/engine-shed/shed-yard": "2c8713d3374e",
-      "east-end/engine-shed": "9dcb35fd7cb9",
+      "east-end/engine-shed": "9ee2837ca781",
       "east-end/water-tower-and-pump-house/water-tower": "26b5eb2b4eab",
       "east-end/water-tower-and-pump-house/water-tower-details": "7813390980ed",
       "east-end/water-tower-and-pump-house/pump-house": "1d69c10888a0",
@@ -30909,8 +30909,8 @@
       "substation/switch-house": "28109bc7abd5",
       "substation": "92789b40938d",
       "powerhouse/powerhouse-shell": "9de2881399e3",
-      "powerhouse/boiler-house": "4787e04c3167",
-      "powerhouse/turbine-hall": "6a34acf0f451",
+      "powerhouse/boiler-house": "2ec45d903c65",
+      "powerhouse/turbine-hall": "3ff4c45c47b3",
       "powerhouse/powerhouse-yard": "346b8ad97071",
       "powerhouse": "e6dc9845fbcd",
       "ridge/hunting-cabin": "e94efea4f05c",

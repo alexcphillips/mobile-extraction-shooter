@@ -1,0 +1,328 @@
+{
+  "formatVersion": 3,
+  "id": "hull-block",
+  "name": "Hull block (walk-in)",
+  "tags": [
+    "industrial",
+    "construction"
+  ],
+  "colors": {
+    "deck": "#6e7378",
+    "shell": "#7d4636",
+    "frame": "#8a5442",
+    "stiffener": "#6a3a2d",
+    "welder": "#4d6372",
+    "bottle": "#3b5d48",
+    "bottle-2": "#8a8f93",
+    "mark": "#d8d4c8"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        3.2,
+        0
+      ],
+      "size": [
+        12.1,
+        0.1,
+        8.1
+      ],
+      "color": "deck"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        -3.925
+      ],
+      "size": [
+        12,
+        3.2,
+        0.15
+      ],
+      "color": "shell"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -2.55,
+        0,
+        3.925
+      ],
+      "size": [
+        6.9,
+        3.2,
+        0.15
+      ],
+      "color": "shell"
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.05,
+        0,
+        3.925
+      ],
+      "size": [
+        3.9,
+        3.2,
+        0.15
+      ],
+      "color": "shell"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.5,
+        2.1,
+        3.925
+      ],
+      "size": [
+        1.2,
+        1.1,
+        0.15
+      ],
+      "color": "shell"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -3,
+        0,
+        -1.175
+      ],
+      "size": [
+        0.15,
+        3.2,
+        5.35
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -3,
+        0,
+        3.175
+      ],
+      "size": [
+        0.15,
+        3.2,
+        1.35
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -3,
+        2,
+        2
+      ],
+      "size": [
+        0.15,
+        1.2,
+        1
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        -3.175
+      ],
+      "size": [
+        0.15,
+        3.2,
+        1.35
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        1.175
+      ],
+      "size": [
+        0.15,
+        3.2,
+        5.35
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        2,
+        -2
+      ],
+      "size": [
+        0.15,
+        1.2,
+        1
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        3,
+        0,
+        -1.175
+      ],
+      "size": [
+        0.15,
+        3.2,
+        5.35
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        3,
+        0,
+        3.175
+      ],
+      "size": [
+        0.15,
+        3.2,
+        1.35
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        3,
+        2,
+        2
+      ],
+      "size": [
+        0.15,
+        1.2,
+        1
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        2.9,
+        0
+      ],
+      "size": [
+        12,
+        0.3,
+        0.16
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -3.7,
+        3.3,
+        -2.9
+      ],
+      "size": [
+        3,
+        0.4,
+        0.6
+      ],
+      "color": "stiffener"
+    },
+    {
+      "type": "box",
+      "pos": [
+        3.9,
+        3.3,
+        2.2
+      ],
+      "size": [
+        0.6,
+        0.65,
+        0.8
+      ],
+      "color": "welder"
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        4.6,
+        3.3,
+        -2.8
+      ],
+      "radius": 0.12,
+      "height": 1.4,
+      "color": "bottle",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        4.9,
+        3.3,
+        -2.7
+      ],
+      "radius": 0.12,
+      "height": 1.4,
+      "color": "bottle-2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -4.5,
+        3.3,
+        0
+      ],
+      "size": [
+        0.3,
+        0.3,
+        0.2
+      ],
+      "color": "deck",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.5,
+        3.3,
+        0
+      ],
+      "size": [
+        0.3,
+        0.3,
+        0.2
+      ],
+      "color": "deck",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -6.055,
+        1,
+        -1.4
+      ],
+      "size": [
+        0.01,
+        0.6,
+        2.2
+      ],
+      "color": "mark",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "formatVersion": 3,
+  "id": "hatch-cover-stack",
+  "name": "Hatch cover stack",
+  "tags": ["port", "industrial"],
+  "nodes": [
+    { "type": "prefab", "prefab": "hatch-cover", "pos": [0, 0, 0] },
+    { "type": "prefab", "prefab": "hatch-cover", "pos": [0.08, 1.02, -0.05], "yaw": 1 }
+  ]
+}

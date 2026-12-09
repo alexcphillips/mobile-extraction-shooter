@@ -248,6 +248,11 @@ const ladderSchema = z.strictObject({
   height: positive,
   /** Defaults to 0.6. */
   width: positive.optional(),
+  /**
+   * AI climbs it (2026-12-08, the substation's tunnel hatches). Left out, it's player-only,
+   * as ladder lookouts are on purpose (level-design.md, Principle 7).
+   */
+  ai: z.literal(true).optional(),
   color: colorRefSchema,
 });
 
@@ -264,6 +269,18 @@ const prefabRefSchema = z.strictObject({
   landmark: landmarkSchema,
   loot: lootSchema,
   switch: switchSchema,
+  /**
+   * What the loose spots built into this copy roll instead of their own (2026-12-08): a
+   * table or a mix (no `each`, as a spot holds one item), so a desk or a counter holds the
+   * place's loot. A spot with a `oneOf` of its own (a key's) keeps its loot. The copy must
+   * have a spot for it to replace.
+   */
+  spotLoot: z
+    .union([
+      idSchema,
+      lootMixSchema.refine((m) => !m.each, { message: "a spot's mix has no each" }),
+    ])
+    .optional(),
   /**
    * Puts every loot spawn in this copy into a group of the map's (2026-11-10, as a spot's
    * `oneOf`), the copy counting as one: of the copies and spots in a group, the map's
@@ -405,6 +422,12 @@ const enemySpawnSchema = z.strictObject({
    * squad. Ids of patrols beside it, as `patrol`. An optional field, so still map format 4.
    */
   guardPatrols: z.array(idSchema).optional(),
+  /**
+   * The zone (by id, in the map's zones) that is its ground to sense (PT-16, the cargo
+   * ship): an enemy with skill.aboard, and its guards, know when a player is inside it. An
+   * optional field, so still map format 4.
+   */
+  ground: idSchema.optional(),
   /** Spawns at a random spot within this many meters. Defaults to 0. */
   radius: nonNegative.optional(),
   /** The chance it spawns at all, 0 to 1 (1 if left out). */
@@ -717,6 +740,23 @@ const roadSchema = z.strictObject({
   color: hexColorSchema.optional(),
 });
 
+/**
+ * A mark on the ground (the user's call, 2026-12-05): skid marks, painted lines. Drawn as one
+ * continuous strip along its points, rounded at the bends like a road (markStrip), over any
+ * road under it, else just over the ground. Not graded in, not shown on the map tab, nothing
+ * to bump into.
+ */
+const markSchema = z.strictObject({
+  id: idSchema.optional(),
+  /** Its middle as points, in x, z. */
+  points: z.array(vec2).min(2),
+  /** Meters across. */
+  width: positive,
+  /** Rounded bends' radius in meters; 3 if left out, 0 keeps them sharp. */
+  radius: finite.refine((n) => n >= 0, 'must be 0 or more').optional(),
+  color: hexColorSchema,
+});
+
 const terrainSchema = z
   .strictObject({
     /** x, z of the first corner. */
@@ -871,6 +911,8 @@ export const mapSchema = z
         });
       })
       .optional(),
+    /** Marks on the ground (markSchema), drawn after the roads. An optional field: still format 4. */
+    marks: z.array(markSchema).optional(),
     zones: z.array(zoneSchema).superRefine((zones, ctx) => {
       const seen = new Set<string>();
       zones.forEach((zone, i) => {
@@ -930,6 +972,7 @@ export const prefabSchema = z.strictObject({
 export type MapNode = z.infer<typeof nodeSchema>;
 export type MapZone = z.infer<typeof zoneSchema>;
 export type MapRoad = z.infer<typeof roadSchema>;
+export type MapMark = z.infer<typeof markSchema>;
 export type MapFile = z.infer<typeof mapSchema>;
 export type PrefabFile = z.infer<typeof prefabSchema>;
 

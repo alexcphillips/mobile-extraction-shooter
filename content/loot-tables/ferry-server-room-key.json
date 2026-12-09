@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "ferry-server-room-key",
+  "name": "Server room key",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "ferry-server-room-key",
+      "weight": 1
+    }
+  ]
+}

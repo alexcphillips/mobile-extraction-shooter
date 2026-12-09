@@ -1,0 +1,254 @@
+{
+  "formatVersion": 3,
+  "id": "floor-collapse-narrow",
+  "name": "Floor collapse (narrow)",
+  "tags": ["debris", "structure"],
+  "colors": {
+    "slab": "#a9a69e",
+    "crack": "#6f6c66",
+    "rubble": "#8a8c82",
+    "rebar": "#5a4a3a",
+    "tile": "#d8d4c8"
+  },
+  "nodes": [
+    {
+      "type": "stairs",
+      "pos": [0, 0, 3.0],
+      "size": [2.38, 3.6, 6.0],
+      "steps": 40,
+      "thickness": 0.3,
+      "color": "crack"
+    },
+    {
+      "type": "box",
+      "pos": [-0.01, 0.2976, 1.075],
+      "size": [2.32, 0.45, 2.3907],
+      "color": "slab",
+      "pitch": -32.1638,
+      "roll": 1.5,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.015, 1.5426, 3.15],
+      "size": [2.33, 0.45, 2.1691],
+      "color": "slab",
+      "pitch": -29.6638,
+      "roll": -2,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.01, 2.6856, 5.055],
+      "size": [2.34, 0.45, 1.9942],
+      "color": "slab",
+      "pitch": -31.7638,
+      "roll": 1,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.5, 0, 0.3429],
+      "size": [0.7, 0.45, 0.8],
+      "color": "rubble",
+      "yaw": 20,
+      "collide": false,
+      "top": [0.315, 0.44],
+      "lean": [0.084, -0.08]
+    },
+    {
+      "type": "box",
+      "pos": [1.45, 0, 0.7714],
+      "size": [0.6, 0.35, 0.7],
+      "color": "rubble",
+      "yaw": -30,
+      "collide": false,
+      "top": [0.27, 0.385],
+      "lean": [0.072, -0.07]
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0, -0.3857],
+      "size": [0.8, 0.25, 0.5],
+      "color": "rubble",
+      "yaw": 10,
+      "collide": false,
+      "top": [0.36, 0.275],
+      "lean": [0.096, -0.05]
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 0, -0.3429],
+      "size": [0.6, 0.3, 0.5],
+      "color": "rubble",
+      "yaw": -40,
+      "collide": false,
+      "top": [0.27, 0.275],
+      "lean": [0.072, -0.05]
+    },
+    {
+      "type": "box",
+      "pos": [-1.55, 0, 1.8857],
+      "size": [0.5, 0.4, 0.6],
+      "color": "rubble",
+      "yaw": 45,
+      "collide": false,
+      "top": [0.225, 0.33],
+      "lean": [0.06, -0.06]
+    },
+    {
+      "type": "box",
+      "pos": [1.5, 0, 2.9143],
+      "size": [0.55, 0.5, 0.5],
+      "color": "rubble",
+      "yaw": 15,
+      "collide": false,
+      "top": [0.2475, 0.275],
+      "lean": [0.066, -0.05]
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0, 3.9429],
+      "size": [0.9, 0.5, 0.8],
+      "color": "rubble",
+      "yaw": 25,
+      "collide": false,
+      "top": [0.405, 0.44],
+      "lean": [0.108, -0.08]
+    },
+    {
+      "type": "box",
+      "pos": [0.54, 0, 4.9714],
+      "size": [0.8, 0.6, 0.7],
+      "color": "rubble",
+      "yaw": -20,
+      "collide": false,
+      "top": [0.36, 0.385],
+      "lean": [0.096, -0.07]
+    },
+    {
+      "type": "box",
+      "pos": [-1.7, 0, 5.28],
+      "size": [1.0, 0.9, 1.8],
+      "color": "rubble",
+      "top": [0.7, 1.56]
+    },
+    {
+      "type": "box",
+      "pos": [1.7, 0, 5.28],
+      "size": [1.0, 0.9, 1.8],
+      "color": "rubble",
+      "top": [0.7, 1.56]
+    },
+    {
+      "type": "box",
+      "pos": [-0.48, 1.2166, 2.1943],
+      "size": [0.04, 0.04, 0.9],
+      "color": "rebar",
+      "pitch": -55,
+      "roll": 10,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.54, 1.2166, 2.1943],
+      "size": [0.04, 0.04, 0.9],
+      "color": "rebar",
+      "pitch": -40,
+      "roll": -20,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 2.4251, 4.2086],
+      "size": [0.04, 0.04, 0.9],
+      "color": "rebar",
+      "pitch": -60,
+      "roll": 5,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 2.4251, 4.2086],
+      "size": [0.04, 0.04, 0.9],
+      "color": "rebar",
+      "pitch": -35,
+      "roll": 15,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 3.4897, 5.9829],
+      "size": [0.04, 0.04, 0.9],
+      "color": "rebar",
+      "pitch": -75,
+      "roll": -10,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 3.4897, 5.9829],
+      "size": [0.04, 0.04, 0.9],
+      "color": "rebar",
+      "pitch": -65,
+      "roll": 20,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.3, 2.95, 2.7429],
+      "size": [0.6, 0.02, 0.6],
+      "color": "tile",
+      "roll": 55,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.3, 2.95, 4.8],
+      "size": [0.6, 0.02, 0.6],
+      "color": "tile",
+      "roll": -50,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.5, 3.6, 2.2286],
+      "size": [0.5, 0.09, 0.7],
+      "color": "slab",
+      "yaw": 15,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.55, 3.6, 3.3429],
+      "size": [0.45, 0.09, 0.6],
+      "color": "slab",
+      "yaw": -25,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.45, 3.6, 4.8],
+      "size": [0.6, 0.09, 0.5],
+      "color": "slab",
+      "yaw": 40,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.5, 3.6, 5.4857],
+      "size": [0.5, 0.09, 0.5],
+      "color": "slab",
+      "yaw": 5,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 3.6, 6.25],
+      "size": [0.7, 0.09, 0.4],
+      "color": "slab",
+      "yaw": -10,
+      "collide": false
+    }
+  ]
+}

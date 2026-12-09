@@ -1,0 +1,115 @@
+{
+  "formatVersion": 3,
+  "id": "container-genset",
+  "name": "Container genset",
+  "tags": ["industrial"],
+  "colors": {
+    "body": "#4d5a4a",
+    "skid": "#2f3337",
+    "louvre": "#3a4538",
+    "rad": "#2f3337",
+    "stack": "#6d7a86",
+    "door": "#45513f",
+    "sign": "#c9a227"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [6.2, 0.45, 2.5], "color": "skid" },
+    { "type": "box", "pos": [0, 0.45, 0], "size": [6.06, 2.45, 2.44], "color": "body" },
+    {
+      "type": "box",
+      "pos": [-1.6, 1.2, -1.225],
+      "size": [1.2, 1.1, 0.02],
+      "color": "louvre",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 1.2, -1.225],
+      "size": [1.2, 1.1, 0.02],
+      "color": "louvre",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.0, 1.2, -1.225],
+      "size": [1.2, 1.1, 0.02],
+      "color": "louvre",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.4, 1.2, -1.225],
+      "size": [0.3, 0.2, 0.02],
+      "color": "sign",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.6, 1.2, 1.225],
+      "size": [1.2, 1.1, 0.02],
+      "color": "louvre",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 1.2, 1.225],
+      "size": [1.2, 1.1, 0.02],
+      "color": "louvre",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.0, 1.2, 1.225],
+      "size": [1.2, 1.1, 0.02],
+      "color": "louvre",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.4, 1.2, 1.225],
+      "size": [0.3, 0.2, 0.02],
+      "color": "sign",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.035, 0.8, 0],
+      "size": [0.02, 1.8, 2.0],
+      "color": "rad",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.035, 0.6, -0.55],
+      "size": [0.02, 2.2, 1.0],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.035, 0.6, 0.55],
+      "size": [0.02, 2.2, 1.0],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.8, 2.3, 0],
+      "radius": 0.3,
+      "height": 1.8,
+      "color": "stack",
+      "sides": 8,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.75, 2.9, 0],
+      "radius": 0.12,
+      "height": 1.5,
+      "color": "stack",
+      "sides": 6,
+      "collide": false
+    }
+  ]
+}

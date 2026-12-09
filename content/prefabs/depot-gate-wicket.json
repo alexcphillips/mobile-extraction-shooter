@@ -1,0 +1,261 @@
+{
+  "formatVersion": 3,
+  "id": "depot-gate-wicket",
+  "name": "Palisade wicket gate",
+  "tags": [
+    "industrial",
+    "structure"
+  ],
+  "colors": {
+    "frame": "#7f878a",
+    "pale": "#a3aaa9",
+    "wheel": "#2e3134",
+    "latch": "#c9a227"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0.05,
+        0.05,
+        0
+      ],
+      "size": [
+        0.1,
+        2.6,
+        0.1
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.05,
+        0.05,
+        0
+      ],
+      "size": [
+        0.1,
+        2.6,
+        0.1
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.55,
+        0.35,
+        -0.065
+      ],
+      "size": [
+        0.9,
+        0.07,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.55,
+        1.3,
+        -0.065
+      ],
+      "size": [
+        0.9,
+        0.07,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.55,
+        2.25,
+        -0.065
+      ],
+      "size": [
+        0.9,
+        0.07,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.283,
+        0.12,
+        0
+      ],
+      "size": [
+        0.07,
+        2.53,
+        0.03
+      ],
+      "color": "pale"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.283,
+        2.65,
+        0
+      ],
+      "size": [
+        0.07,
+        0.2,
+        0.03
+      ],
+      "color": "pale",
+      "collide": false,
+      "top": [
+        0,
+        0.03
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.55,
+        0.12,
+        0
+      ],
+      "size": [
+        0.07,
+        2.53,
+        0.03
+      ],
+      "color": "pale"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.55,
+        2.65,
+        0
+      ],
+      "size": [
+        0.07,
+        0.2,
+        0.03
+      ],
+      "color": "pale",
+      "collide": false,
+      "top": [
+        0,
+        0.03
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.817,
+        0.12,
+        0
+      ],
+      "size": [
+        0.07,
+        2.53,
+        0.03
+      ],
+      "color": "pale"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.817,
+        2.65,
+        0
+      ],
+      "size": [
+        0.07,
+        0.2,
+        0.03
+      ],
+      "color": "pale",
+      "collide": false,
+      "top": [
+        0,
+        0.03
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.55,
+        1.27,
+        -0.11
+      ],
+      "size": [
+        2.062,
+        0.06,
+        0.04
+      ],
+      "color": "frame",
+      "collide": false,
+      "roll": 67.166
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.98,
+        0.0,
+        -0.06
+      ],
+      "radius": 0.09,
+      "height": 0.05,
+      "sides": 8,
+      "color": "wheel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.08,
+        1.15,
+        0.06
+      ],
+      "size": [
+        0.05,
+        0.16,
+        0.05
+      ],
+      "color": "latch",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.0,
+        2.3,
+        0
+      ],
+      "size": [
+        0.05,
+        0.14,
+        0.14
+      ],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.0,
+        0.3,
+        0
+      ],
+      "size": [
+        0.05,
+        0.14,
+        0.14
+      ],
+      "color": "frame",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "formatVersion": 2,
+  "id": "captain",
+  "name": "The Captain",
+  "faction": "boss",
+  "xp": 450,
+  "loadout": "captain-kit",
+  "limbHealth": 1.5,
+  "guards": {
+    "enemy": "ship-crew",
+    "count": [2, 3]
+  },
+  "skill": {
+    "reaction": 0.4,
+    "aimError": 4,
+    "aimSettled": 0.3,
+    "aimSettle": 1,
+    "holdChance": 0.8,
+    "coverTime": [0.5, 1.2],
+    "burst": [3, 5],
+    "burstPause": [0.2, 0.4],
+    "spray": {
+      "range": 8,
+      "burst": [6, 10],
+      "pause": [0.05, 0.12]
+    },
+    "heals": true,
+    "pushChance": 0,
+    "territory": 15,
+    "roam": 10,
+    "anchored": true,
+    "aboard": {
+      "every": 8,
+      "fuzz": 6
+    },
+    "ambush": true
+  },
+  "voice": {
+    "callout": "pmc-callout"
+  },
+  "outfits": [
+    {
+      "skin": "#c99a78",
+      "top": "#262c36",
+      "bottom": "#2a2c30",
+      "hands": "#1c1c1c",
+      "feet": "#1a1918"
+    },
+    {
+      "skin": "#8d5a3b",
+      "top": "#262c36",
+      "bottom": "#2a2c30",
+      "hands": "#1c1c1c",
+      "feet": "#1a1918"
+    },
+    {
+      "skin": "#e0b896",
+      "top": "#262c36",
+      "bottom": "#2a2c30",
+      "hands": "#1c1c1c",
+      "feet": "#1a1918"
+    }
+  ]
+}

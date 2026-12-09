@@ -1,0 +1,156 @@
+{
+  "formatVersion": 3,
+  "id": "waiting-seats",
+  "name": "Waiting seats",
+  "tags": ["structure", "store"],
+  "colors": {
+    "frame": "#3d4148",
+    "seat": "#1f6f78"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.33],
+      "size": [2.6, 0.48, 0.4],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.33],
+      "size": [2.6, 0.48, 0.4],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 0],
+      "size": [2.6, 0.5, 0.1],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-0.975, 0.48, -0.31],
+      "size": [0.58, 0.06, 0.44],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.975, 0.56, -0.08],
+      "size": [0.58, 0.4, 0.04],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.325, 0.48, -0.31],
+      "size": [0.58, 0.06, 0.44],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.325, 0.56, -0.08],
+      "size": [0.58, 0.4, 0.04],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.325, 0.48, -0.31],
+      "size": [0.58, 0.06, 0.44],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.325, 0.56, -0.08],
+      "size": [0.58, 0.4, 0.04],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.975, 0.48, -0.31],
+      "size": [0.58, 0.06, 0.44],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.975, 0.56, -0.08],
+      "size": [0.58, 0.4, 0.04],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.975, 0.48, 0.31],
+      "size": [0.58, 0.06, 0.44],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.975, 0.56, 0.08],
+      "size": [0.58, 0.4, 0.04],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.325, 0.48, 0.31],
+      "size": [0.58, 0.06, 0.44],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.325, 0.56, 0.08],
+      "size": [0.58, 0.4, 0.04],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.325, 0.48, 0.31],
+      "size": [0.58, 0.06, 0.44],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.325, 0.56, 0.08],
+      "size": [0.58, 0.4, 0.04],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.975, 0.48, 0.31],
+      "size": [0.58, 0.06, 0.44],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.975, 0.56, 0.08],
+      "size": [0.58, 0.4, 0.04],
+      "color": "seat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.32, 0, 0],
+      "size": [0.06, 0.68, 1.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.32, 0, 0],
+      "size": [0.06, 0.68, 1.06],
+      "color": "frame",
+      "collide": false
+    }
+  ]
+}

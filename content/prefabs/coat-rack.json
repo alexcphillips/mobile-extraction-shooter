@@ -1,0 +1,117 @@
+{
+  "formatVersion": 3,
+  "id": "coat-rack",
+  "name": "Coat rack",
+  "tags": ["home"],
+  "colors": {
+    "wood": "#6e5038",
+    "dark": "#2f2a26",
+    "coat1": "#3f4a3a",
+    "coat2": "#6b3a2e",
+    "coat3": "#2e3a52",
+    "mat": "#5a4a3a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 1.6, 0.02],
+      "size": [1.4, 0.15, 0.04],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.95, 0.125],
+      "size": [1.4, 0.03, 0.25],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 1.66, 0.07],
+      "size": [0.03, 0.03, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.27, 1.66, 0.07],
+      "size": [0.03, 0.03, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.66, 0.07],
+      "size": [0.03, 0.03, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.27, 1.66, 0.07],
+      "size": [0.03, 0.03, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 1.66, 0.07],
+      "size": [0.03, 0.03, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.73, 0.15],
+      "size": [0.42, 0.95, 0.18],
+      "color": "coat1",
+      "collide": false,
+      "top": [0.3, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 0.81, 0.17],
+      "size": [0.42, 0.85, 0.18],
+      "color": "coat2",
+      "collide": false,
+      "top": [0.3, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [0.27, 0.7, 0.13],
+      "size": [0.42, 1.0, 0.18],
+      "color": "coat3",
+      "collide": false,
+      "top": [0.3, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.3],
+      "size": [1.2, 0.01, 0.45],
+      "color": "mat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.01, 0.3],
+      "size": [0.11, 0.08, 0.27],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.15, 0.01, 0.3],
+      "size": [0.11, 0.08, 0.27],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 0.01, 0.3],
+      "size": [0.11, 0.08, 0.27],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

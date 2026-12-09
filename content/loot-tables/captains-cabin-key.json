@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "captains-cabin-key",
+  "name": "Captain key",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "captains-cabin-key",
+      "weight": 1
+    }
+  ]
+}

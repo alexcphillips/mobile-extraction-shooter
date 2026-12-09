@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import { editorSave } from './editor-save.mjs';
+import { navBake } from './nav-bake.mjs';
 
 export default defineConfig({
-  plugins: [editorSave()],
+  plugins: [editorSave(), navBake()],
   server: {
     // Listen on the LAN so the iPhone can open the dev server.
     host: true,

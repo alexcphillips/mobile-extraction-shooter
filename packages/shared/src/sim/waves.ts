@@ -205,11 +205,15 @@ export function startEnemies(
     if (type.faction !== 'scav' || m.once) {
       if (playerDistance(state, world, spot.x, spot.eye, spot.z) < clearance) continue;
       const c = spawnSpot(state, world, items, content, spot);
-      out.push(c);
+      const crew = [c];
       if (type.guards) {
         const own = (m.guardPatrols ?? []).map((id) => content.patrols.get(id) ?? null);
-        out.push(...spawnGuards(state, world, items, content, spot, c, type.guards, own));
+        crew.push(...spawnGuards(state, world, items, content, spot, c, type.guards, own));
       }
+      // Its ground to sense (PT-16), the zone's outline, for it and its guards.
+      const zone = m.ground === undefined ? null : map.zones.find((z) => z.id === m.ground);
+      if (zone) for (const e of crew) e.ai!.ground = zone.points.flat();
+      out.push(...crew);
       continue;
     }
     // A scav's slot: its sector's spawns that are scavs too.
@@ -360,7 +364,11 @@ function spawnGuards(
   const ground = { x: boss.x, y: boss.y, z: boss.z, yaw: spot.yaw };
   joinSquad(boss, boss.id, 0);
   const out: Character[] = [];
-  for (let slot = 1; slot <= guards.count; slot++) {
+  const count =
+    typeof guards.count === 'number'
+      ? guards.count
+      : nextIntIn(state.rng, guards.count[0], guards.count[1]);
+  for (let slot = 1; slot <= count; slot++) {
     const post = own[slot - 1] ?? null;
     const first = post?.points[0];
     // a guard with a post of his own starts at its first stop; the rest in formation

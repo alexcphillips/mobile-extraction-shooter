@@ -22,6 +22,7 @@ Docs hold what the code and content can't tell you: **what a feature is for, the
 5. **Mark settled calls** with *(user's call)* so they aren't re-argued. Give the reason when it isn't obvious.
 6. **Point to code by file path**, never by line number.
 7. **Update the doc in the same session that changes a feature's purpose or rules.** A change that only moves values (tuning, new items, renames) doesn't touch docs.
+8. **One `###` header per topic** (a place, a system, a screen) under the template's sections, so a session finds its part with `grep -n '^###'` and reads only that range, never the whole doc. A new topic gets its own header.
 
 ## The check
 
@@ -37,7 +38,8 @@ Each feature doc gets written in its own session: read the code for that feature
 - ☑ [weapon-stats](features/weapon-stats.md): the shown gun stats, points, and what attachments may change (split from combat)
 - ☐ **damage-and-health**: hit zones, armor and plates, limbs, meds, timed effects
 - ☐ **movement-and-controls**: movement, stamina, touch/keyboard/pad input
-- ☐ **ai**: enemy types, squads, tactics, bosses, hearing
+- ◐ [ai](features/ai.md): enemy types, squads, tactics, bosses, hearing (started: long-range pathfinding and the nav bake so far)
+  - ☑ [bosses/captain](features/bosses/captain.md): Port's boss, his crew, ambushes and pushing
 - ☐ **inventory-and-gear**: grids, worn gear and rigs, weight, packing, item details
 - ◐ [looting](features/looting.md): loot tables, containers, rolls, item sources (started: only the rules settled so far)
 - ☐ **raids**: raid flow, spawns, waves, zones, extraction, switches, doors

@@ -64,8 +64,13 @@ export {
   roadEnds,
   roadLifts,
   roadStrip,
+  markStrip,
+  MARK_LIFT,
   ROAD,
+  type MarkSpec,
+  type RoadEnd,
   type RoadLine,
+  type RoadMiter,
   type RoadSpec,
 } from './world/roads';
 export { CellWalk, StaticGrid } from './world/grid';
@@ -392,6 +397,13 @@ export {
 export { sortGrid, type SortKey } from './inventory/sort';
 export { SEARCH, isRevealed, revealed, searchKey } from './sim/search';
 export { DIR_Q, DIR_R, NAV, NavGrid } from './nav/nav-grid';
+export {
+  NAV_BAKE_VERSION,
+  bakeNav,
+  readNavBake,
+  worldFingerprint,
+  type NavBake,
+} from './nav/bake';
 export { EXPOSURE, Exposure, SPOT } from './nav/exposure';
 export { MAX_EXPAND, findPath, straight, type Avoid, type PathResult } from './nav/path';
 export {
@@ -502,6 +514,7 @@ export {
   type MapFile,
   type MapNode,
   type MapZone,
+  type MapMark,
   type MapRoad,
   type PrefabFile,
 } from './content/schema';
@@ -703,11 +716,18 @@ export {
   SETTINGS_FORMAT_VERSION,
   FAVORITES_MAX,
   GRAPHICS_QUALITY,
+  DEFAULT_KEYS,
+  KEY_ACTIONS,
+  SCREEN_ACTIONS,
+  KEYS_PER_ACTION,
   LAYOUT_SLOTS,
   defaultSettings,
   equippedLayout,
+  keyBindings,
   loadSettings,
+  normalizeKeyCode,
   type ControlLayout,
+  type KeyAction,
   type ControlPlacement,
   type GraphicsQuality,
   type Settings,

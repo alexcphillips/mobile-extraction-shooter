@@ -1,0 +1,73 @@
+{
+  "formatVersion": 3,
+  "id": "contraband-pallet",
+  "name": "Contraband pallet",
+  "tags": ["industrial", "store"],
+  "colors": {
+    "pallet": "#8a6a45",
+    "mass": "#d8d4c8",
+    "case": "#e8e4da",
+    "band": "#c9a54a",
+    "spirits": "#8f7350",
+    "caps": "#3d5a3a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.2, 0.14, 1.0],
+      "color": "pallet",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0.14, 0], "size": [1.14, 1.31, 0.94], "color": "mass" },
+    {
+      "type": "box",
+      "pos": [0.29, 0.14, 0.475],
+      "size": [0.55, 0.42, 0.01],
+      "color": "case",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.32, -0.475],
+      "size": [1.1, 0.06, 0.01],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.29, 0.58, 0.475],
+      "size": [0.55, 0.42, 0.01],
+      "color": "spirits",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.76, -0.475],
+      "size": [1.1, 0.06, 0.01],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.29, 1.02, 0.475],
+      "size": [0.55, 0.42, 0.01],
+      "color": "case",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.2, -0.475],
+      "size": [1.1, 0.06, 0.01],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 1.45, 0.2],
+      "size": [0.5, 0.05, 0.45],
+      "color": "caps",
+      "collide": false
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "formatVersion": 3,
+  "id": "pump-set",
+  "name": "Pump set",
+  "tags": [
+    "industrial"
+  ],
+  "colors": {
+    "plinth": "#8c8a84",
+    "steel": "#5a5d60",
+    "motor": "#4f6658",
+    "pump": "#3f5e74",
+    "wheel": "#9c3a30"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.4,
+        0.2,
+        0.9
+      ],
+      "color": "plinth"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "size": [
+        2.2,
+        0.08,
+        0.7
+      ],
+      "color": "steel"
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.45,
+        0.145,
+        0
+      ],
+      "radius": 0.3,
+      "height": 0.95,
+      "sides": 10,
+      "color": "motor",
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.45,
+        0.28,
+        0
+      ],
+      "size": [
+        0.5,
+        0.14,
+        0.5
+      ],
+      "color": "motor",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.15,
+        0.9,
+        0
+      ],
+      "size": [
+        0.04,
+        0.08,
+        0.5
+      ],
+      "color": "motor",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.35,
+        0.9,
+        0
+      ],
+      "size": [
+        0.04,
+        0.08,
+        0.5
+      ],
+      "color": "motor",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.55,
+        0.9,
+        0
+      ],
+      "size": [
+        0.04,
+        0.08,
+        0.5
+      ],
+      "color": "motor",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.75,
+        0.9,
+        0
+      ],
+      "size": [
+        0.04,
+        0.08,
+        0.5
+      ],
+      "color": "motor",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.45,
+        0.92,
+        0.33
+      ],
+      "size": [
+        0.26,
+        0.2,
+        0.12
+      ],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.98,
+        0.56,
+        0
+      ],
+      "radius": 0.12,
+      "height": 0.12,
+      "sides": 8,
+      "color": "steel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.15,
+        0.42,
+        0
+      ],
+      "size": [
+        0.26,
+        0.32,
+        0.26
+      ],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.62,
+        0.47,
+        0
+      ],
+      "radius": 0.36,
+      "height": 0.3,
+      "sides": 10,
+      "color": "pump",
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -1.0,
+        0.395,
+        0
+      ],
+      "radius": 0.14,
+      "height": 0.45,
+      "sides": 8,
+      "color": "pump",
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -1.18,
+        0.59,
+        0
+      ],
+      "radius": 0.2,
+      "height": 0.06,
+      "sides": 8,
+      "color": "steel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.62,
+        0.95,
+        0
+      ],
+      "radius": 0.12,
+      "height": 0.45,
+      "sides": 8,
+      "color": "pump"
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.62,
+        1.4,
+        0
+      ],
+      "radius": 0.18,
+      "height": 0.06,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.62,
+        1.46,
+        0
+      ],
+      "radius": 0.12,
+      "height": 0.2,
+      "sides": 8,
+      "color": "pump",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.62,
+        1.66,
+        0
+      ],
+      "size": [
+        0.06,
+        0.18,
+        0.06
+      ],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.62,
+        1.84,
+        0
+      ],
+      "radius": 0.17,
+      "height": 0.03,
+      "sides": 8,
+      "color": "wheel",
+      "collide": false
+    }
+  ]
+}

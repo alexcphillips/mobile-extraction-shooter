@@ -169,6 +169,28 @@ const skillSchema = z.strictObject({
    * weakness, not a strength.
    */
   stagger: z.boolean().optional(),
+  /**
+   * Knows when someone is on its ground (PT-16, the Captain and his crew): with a `ground`
+   * zone on its spawn, while a player is inside its outline it gets a rough fix on them
+   * every `every` seconds, off by up to `fuzz` meters, as if the crew were calling it in.
+   * The first fix alerts it. It still has to see them to shoot. Left out, it never does.
+   */
+  aboard: z.strictObject({ every: positive, fuzz: nonNegative }).optional(),
+  /**
+   * Fights from ambushes (PT-16, the Captain): knowing where its target is without seeing
+   * it, it doesn't walk at it. It finds the corner on the target's way to it (a turn in that
+   * path: a doorway, a corridor's end) and holds a spot off to its side that watches the
+   * corner, hidden from the way up to it, aimed and quicker to react. Lost again after a
+   * fight, it sets the next one; once its squad has lost a member, or it's hurt, it sets it
+   * further back from the target.
+   */
+  ambush: z.boolean().optional(),
+  /**
+   * Drives its target onto its leader's ambush (PT-16, the Captain's crew): knowing where
+   * the target is without seeing it, it pushes there at a sprint, keeping out of the line
+   * its leader is watching, so it comes at the target from the far side.
+   */
+  drive: z.boolean().optional(),
 });
 
 /**
@@ -304,7 +326,18 @@ export const enemySchema = z.strictObject({
    * where it spawns as its squad (it leads), following it on its patrol and sharing it.
    * None if left out; an optional field, so still format 2.
    */
-  guards: z.strictObject({ enemy: idSchema, count: z.int().min(1) }).optional(),
+  guards: z
+    .strictObject({
+      enemy: idSchema,
+      /** How many; as [min, max], a number between rolled each raid (PT-16). */
+      count: z.union([
+        z.int().min(1),
+        z
+          .tuple([z.int().min(1), z.int().min(1)])
+          .refine(([a, b]) => a <= b, 'min must not be over max'),
+      ]),
+    })
+    .optional(),
   /**
    * What it says (AI rework session 5): sound ids in content/sounds. `callout` is shouted
    * when a squad member spots someone, `grenade` as it throws one (AI-6), and `breathe` and

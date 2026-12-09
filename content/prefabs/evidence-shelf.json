@@ -1,0 +1,432 @@
+{
+  "formatVersion": 3,
+  "id": "evidence-shelf",
+  "name": "Evidence shelf",
+  "tags": [
+    "office",
+    "store"
+  ],
+  "colors": {
+    "frame": "#5d6166",
+    "shelf": "#8d9296",
+    "bag": "#b5895a",
+    "box": "#d8cdb3",
+    "clear": "#d9e4e6",
+    "tag": "#e8c547",
+    "seal": "#c0392b"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        -0.58,
+        0,
+        -0.23
+      ],
+      "size": [
+        0.04,
+        1.85,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.58,
+        0,
+        -0.23
+      ],
+      "size": [
+        0.04,
+        1.85,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.58,
+        0,
+        0.23
+      ],
+      "size": [
+        0.04,
+        1.85,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.58,
+        0,
+        0.23
+      ],
+      "size": [
+        0.04,
+        1.85,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "size": [
+        1.18,
+        0.03,
+        0.48
+      ],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "size": [
+        1.18,
+        0.03,
+        0.48
+      ],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.02,
+        0
+      ],
+      "size": [
+        1.18,
+        0.03,
+        0.48
+      ],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.49,
+        0
+      ],
+      "size": [
+        1.18,
+        0.03,
+        0.48
+      ],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.3,
+        0.11,
+        0
+      ],
+      "size": [
+        0.4,
+        0.32,
+        0.34
+      ],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.3,
+        0.254,
+        0.171
+      ],
+      "size": [
+        0.2,
+        0.05,
+        0.006
+      ],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.25,
+        0.11,
+        0
+      ],
+      "size": [
+        0.32,
+        0.26,
+        0.34
+      ],
+      "color": "bag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.25,
+        0.227,
+        0.171
+      ],
+      "size": [
+        0.16,
+        0.05,
+        0.006
+      ],
+      "color": "seal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.35,
+        0.58,
+        0
+      ],
+      "size": [
+        0.3,
+        0.24,
+        0.34
+      ],
+      "color": "bag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.35,
+        0.688,
+        0.171
+      ],
+      "size": [
+        0.15,
+        0.05,
+        0.006
+      ],
+      "color": "seal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.02,
+        0.58,
+        0
+      ],
+      "size": [
+        0.34,
+        0.3,
+        0.34
+      ],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.02,
+        0.715,
+        0.171
+      ],
+      "size": [
+        0.17,
+        0.05,
+        0.006
+      ],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.38,
+        0.58,
+        0
+      ],
+      "size": [
+        0.26,
+        0.2,
+        0.34
+      ],
+      "color": "clear",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.38,
+        0.67,
+        0.171
+      ],
+      "size": [
+        0.13,
+        0.05,
+        0.006
+      ],
+      "color": "seal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.3,
+        1.05,
+        0
+      ],
+      "size": [
+        0.4,
+        0.32,
+        0.34
+      ],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.3,
+        1.194,
+        0.171
+      ],
+      "size": [
+        0.2,
+        0.05,
+        0.006
+      ],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.25,
+        1.05,
+        0
+      ],
+      "size": [
+        0.32,
+        0.26,
+        0.34
+      ],
+      "color": "bag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.25,
+        1.167,
+        0.171
+      ],
+      "size": [
+        0.16,
+        0.05,
+        0.006
+      ],
+      "color": "seal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.35,
+        1.52,
+        0
+      ],
+      "size": [
+        0.3,
+        0.24,
+        0.34
+      ],
+      "color": "bag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.35,
+        1.628,
+        0.171
+      ],
+      "size": [
+        0.15,
+        0.05,
+        0.006
+      ],
+      "color": "seal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.02,
+        1.52,
+        0
+      ],
+      "size": [
+        0.34,
+        0.3,
+        0.34
+      ],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.02,
+        1.655,
+        0.171
+      ],
+      "size": [
+        0.17,
+        0.05,
+        0.006
+      ],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.38,
+        1.52,
+        0
+      ],
+      "size": [
+        0.26,
+        0.2,
+        0.34
+      ],
+      "color": "clear",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.38,
+        1.61,
+        0.171
+      ],
+      "size": [
+        0.13,
+        0.05,
+        0.006
+      ],
+      "color": "seal",
+      "collide": false
+    }
+  ]
+}

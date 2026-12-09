@@ -1,0 +1,266 @@
+{
+  "formatVersion": 3,
+  "id": "block-transporter",
+  "name": "Block transporter",
+  "tags": ["vehicle", "industrial"],
+  "colors": {
+    "body": "#c99a2e",
+    "stripe": "#2f3235",
+    "tire": "#232527",
+    "pack": "#3b4044",
+    "grille": "#2a2d30",
+    "beacon": "#d0782c"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.35, 0],
+      "size": [5.6, 1.45, 14],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.55, 0],
+      "size": [5.7, 0.21, 14.1],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.1, 0.15, -6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.7, 0.15, -6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 0.15, -6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.1, 0.15, -6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.1, 0.15, -3.6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.7, 0.15, -3.6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 0.15, -3.6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.1, 0.15, -3.6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.1, 0.15, -1.2],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.7, 0.15, -1.2],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 0.15, -1.2],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.1, 0.15, -1.2],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.1, 0.15, 1.2],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.7, 0.15, 1.2],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 0.15, 1.2],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.1, 0.15, 1.2],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.1, 0.15, 3.6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.7, 0.15, 3.6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 0.15, 3.6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.1, 0.15, 3.6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.1, 0.15, 6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.7, 0.15, 6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 0.15, 6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.1, 0.15, 6],
+      "radius": 0.35,
+      "height": 0.4,
+      "color": "tire",
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.35, 7.725],
+      "size": [2.6, 2.25, 1.35],
+      "color": "pack"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2, 8.415],
+      "size": [2, 0.4, 0.03],
+      "color": "grille",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1, 2.6, 7.7],
+      "radius": 0.12,
+      "height": 0.2,
+      "color": "beacon",
+      "collide": false
+    }
+  ]
+}

@@ -427,7 +427,7 @@ const debarker = group('Debarker', [
   drawn(183, 77, 184.2, 81, F + 0.4, F + 1.1, C['steel-dark']),
   drawn(187.8, 77, 189, 81, F + 0.4, F + 1.1, C['steel-dark']),
   box(184, 81.2, 186.8, 82.8, F, F + 1.5, C.machine, { id: 'debarker-drive' }),
-  millSpot('debarker-loose', 185.4, F + 1.5, 82, 'millwright', 0.4),
+  millSpot('debarker-loose', 185.4, F + 1.5, 82, 'machine-parts', 0.4),
   drawn(184.6, 81, 185.4, 81.2, F + 0.8, F + 2.2, C.belt), // the drive chain
   // The infeed chute from the jack ladder's opening in the north wall.
   along([190.2, F + 3.3, 74.3], [189.4, F + 2.6, 78], 1.2, 0.2, C.steel),
@@ -1433,7 +1433,7 @@ for (let k = 0; k < 6; k++) {
           yaw: -90,
           loot: {
             container: 'footlocker',
-            mix: { tables: { 'foreman-luxuries': 1, 'foreman-jewelry': 0.4 }, each: true },
+            mix: { tables: { 'luxuries': 1, 'safe-jewelry': 0.4 }, each: true },
           },
         },
         fl,
@@ -1452,7 +1452,7 @@ for (let k = 0; k < 6; k++) {
         },
         fl,
       ),
-      loose('kiln-locked-luxury', 226.6, fl, 82.0, { lootTable: 'foreman-luxuries', chance: 0.5 }),
+      loose('kiln-locked-luxury', 226.6, fl, 82.0, { lootTable: 'luxuries', chance: 0.5 }),
       loose('kiln-locked-part', 228.4, fl, 85.6, { lootTable: 'mill-best-parts', chance: 0.4 }),
       loose('kiln-locked-salvage-2', 226.6, fl, 87.0, { lootTable: 'kiln-salvage', chance: 0.6 }),
     );
@@ -1741,7 +1741,7 @@ const tunnel = group('Mill race tunnel', [
       type: 'lootSpawn',
       id: 'race-keeper-spares',
       pos: [184.0, fl + 1.6, nIn + 0.8],
-      lootTable: 'millwright',
+      lootTable: 'machine-parts',
       chance: 0.3,
     },
     // South side: an old pump, a part off it left on its housing.

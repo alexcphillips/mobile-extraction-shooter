@@ -1,0 +1,207 @@
+{
+  "formatVersion": 13,
+  "id": "cigar-box",
+  "name": "Cuban cigar box",
+  "shortName": "Cigars",
+  "type": "loot",
+  "size": [2, 1],
+  "value": 9000,
+  "weight": 0.6,
+  "rarity": "rare",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "name": "box",
+        "group": "box",
+        "pos": [0, 0.02, 0],
+        "size": [0.17, 0.04, 0.12],
+        "color": "#a0623a"
+      },
+      {
+        "type": "box",
+        "name": "inside",
+        "group": "box",
+        "pos": [0, 0.036, 0],
+        "size": [0.158, 0.002, 0.108],
+        "color": "#6b3a22"
+      },
+      {
+        "type": "box",
+        "name": "edging",
+        "group": "box",
+        "pos": [0, 0.032, -0.061],
+        "size": [0.17, 0.008, 0.002],
+        "color": "#c8a24b"
+      },
+      {
+        "type": "box",
+        "name": "seal",
+        "group": "box",
+        "pos": [-0.073, 0.02, -0.0612],
+        "size": [0.012, 0.044, 0.002],
+        "color": "#5c9a4a"
+      },
+      {
+        "type": "cylinder",
+        "name": "cigar",
+        "group": "cigars",
+        "pos": [0, 0.042, -0.05],
+        "radius": 0.0085,
+        "height": 0.15,
+        "color": "#6b4226",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "cigar",
+        "group": "cigars",
+        "pos": [0, 0.042, -0.03],
+        "radius": 0.0085,
+        "height": 0.15,
+        "color": "#6b4226",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "cigar",
+        "group": "cigars",
+        "pos": [0, 0.042, -0.01],
+        "radius": 0.0085,
+        "height": 0.15,
+        "color": "#6b4226",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "cigar",
+        "group": "cigars",
+        "pos": [0, 0.042, 0.01],
+        "radius": 0.0085,
+        "height": 0.15,
+        "color": "#6b4226",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "cigar",
+        "group": "cigars",
+        "pos": [0, 0.042, 0.03],
+        "radius": 0.0085,
+        "height": 0.15,
+        "color": "#6b4226",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "cigar",
+        "group": "cigars",
+        "pos": [0, 0.042, 0.05],
+        "radius": 0.0085,
+        "height": 0.15,
+        "color": "#6b4226",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "band",
+        "group": "cigars",
+        "pos": [-0.045, 0.042, -0.05],
+        "radius": 0.009,
+        "height": 0.014,
+        "color": "#c43a2a",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "band",
+        "group": "cigars",
+        "pos": [-0.045, 0.042, -0.03],
+        "radius": 0.009,
+        "height": 0.014,
+        "color": "#c43a2a",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "band",
+        "group": "cigars",
+        "pos": [-0.045, 0.042, -0.01],
+        "radius": 0.009,
+        "height": 0.014,
+        "color": "#c43a2a",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "band",
+        "group": "cigars",
+        "pos": [-0.045, 0.042, 0.01],
+        "radius": 0.009,
+        "height": 0.014,
+        "color": "#c43a2a",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "band",
+        "group": "cigars",
+        "pos": [-0.045, 0.042, 0.03],
+        "radius": 0.009,
+        "height": 0.014,
+        "color": "#c43a2a",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "band",
+        "group": "cigars",
+        "pos": [-0.045, 0.042, 0.05],
+        "radius": 0.009,
+        "height": 0.014,
+        "color": "#c43a2a",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "box",
+        "name": "lid",
+        "group": "lid",
+        "pos": [0, 0.098, 0.072],
+        "size": [0.17, 0.12, 0.006],
+        "color": "#a0623a",
+        "pitch": -10
+      },
+      {
+        "type": "box",
+        "name": "lid print",
+        "group": "lid",
+        "pos": [0, 0.102, 0.0685],
+        "size": [0.12, 0.075, 0.002],
+        "color": "#e6d8b0",
+        "pitch": -10
+      },
+      {
+        "type": "box",
+        "name": "lid crest",
+        "group": "lid",
+        "pos": [0, 0.104, 0.0672],
+        "size": [0.03, 0.03, 0.002],
+        "color": "#c8a24b",
+        "pitch": -10
+      }
+    ]
+  }
+}

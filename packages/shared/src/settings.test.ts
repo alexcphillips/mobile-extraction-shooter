@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   FAVORITES_MAX,
   LAYOUT_SLOTS,
+  DEFAULT_KEYS,
   defaultSettings,
   equippedLayout,
+  keyBindings,
   loadSettings,
 } from './settings';
 
@@ -103,5 +105,20 @@ describe('settings', () => {
     const bad = loadSettings({ formatVersion: 1, favorites: 'gpu', volume: 0.3 });
     expect(bad.favorites).toEqual([]);
     expect(bad.volume).toBe(0.3);
+  });
+
+  it('keeps only changed key bindings and fills the rest from the defaults (2026-12-08)', () => {
+    expect(defaultSettings().keys).toEqual({});
+    expect(keyBindings(defaultSettings()).aim).toEqual(['Mouse2', 'KeyV']);
+    const s = loadSettings({
+      formatVersion: 1,
+      keys: { crouch: ['ControlRight', 'ControlLeft', 'KeyC'], use: [], nope: ['KeyP'], bag: 5 },
+    });
+    expect(s.keys).toEqual({ crouch: ['ControlLeft', 'KeyC'], use: [] });
+    const k = keyBindings(s);
+    expect(k.crouch).toEqual(['ControlLeft', 'KeyC']);
+    expect(k.use).toEqual([]);
+    expect(k.bag).toEqual(DEFAULT_KEYS.bag);
+    expect(loadSettings({ formatVersion: 1, keys: 'x', volume: 0.3 }).volume).toBe(0.3);
   });
 });

@@ -1,0 +1,285 @@
+{
+  "formatVersion": 3,
+  "id": "ammo-can-stack",
+  "name": "Ammo can stack",
+  "tags": [
+    "military",
+    "store"
+  ],
+  "colors": {
+    "pallet": "#a07a4e",
+    "can": "#55603a",
+    "seam": "#3a4228",
+    "stencil": "#e8c547"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.2,
+        0.14,
+        1
+      ],
+      "color": "pallet"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "size": [
+        1.08,
+        0.66,
+        0.84
+      ],
+      "color": "can"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.36,
+        0.14,
+        0
+      ],
+      "size": [
+        0.012,
+        0.661,
+        0.845
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "size": [
+        0.012,
+        0.661,
+        0.845
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.36,
+        0.14,
+        0
+      ],
+      "size": [
+        0.012,
+        0.661,
+        0.845
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "size": [
+        1.085,
+        0.012,
+        0.845
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.58,
+        0
+      ],
+      "size": [
+        1.085,
+        0.012,
+        0.845
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.4968000000000001,
+        0.8,
+        -0.21
+      ],
+      "size": [
+        0.14,
+        0.03,
+        0.04
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.4968000000000001,
+        0.8,
+        0.21
+      ],
+      "size": [
+        0.14,
+        0.03,
+        0.04
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.1656,
+        0.8,
+        -0.21
+      ],
+      "size": [
+        0.14,
+        0.03,
+        0.04
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.1656,
+        0.8,
+        0.21
+      ],
+      "size": [
+        0.14,
+        0.03,
+        0.04
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.1656,
+        0.8,
+        -0.21
+      ],
+      "size": [
+        0.14,
+        0.03,
+        0.04
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.1656,
+        0.8,
+        0.21
+      ],
+      "size": [
+        0.14,
+        0.03,
+        0.04
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.4968000000000001,
+        0.8,
+        -0.21
+      ],
+      "size": [
+        0.14,
+        0.03,
+        0.04
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.4968000000000001,
+        0.8,
+        0.21
+      ],
+      "size": [
+        0.14,
+        0.03,
+        0.04
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.36,
+        0.45,
+        0.423
+      ],
+      "size": [
+        0.2,
+        0.05,
+        0.004
+      ],
+      "color": "stencil",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.45,
+        0.423
+      ],
+      "size": [
+        0.2,
+        0.05,
+        0.004
+      ],
+      "color": "stencil",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.36,
+        0.45,
+        0.423
+      ],
+      "size": [
+        0.2,
+        0.05,
+        0.004
+      ],
+      "color": "stencil",
+      "collide": false
+    }
+  ]
+}

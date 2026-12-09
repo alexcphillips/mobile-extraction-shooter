@@ -10,9 +10,16 @@
 // - The cash van crash (a mini) on the long avenue: an armored van slewed across the lanes
 //   into the barriers it knocked aside, its rear doors open; loot in the open.
 //
-// No loot yet: loot comes last, from the user.
+// Loot: scripts/port-loot.mjs.
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
+import { paint } from './mapkit/lettering.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
+
+/** Painted on a hull: `text` at each of `spots` ({ at, out, cell }), ids `id`-n. */
+const named = (id, text, color, spots) =>
+  spots.flatMap((o, j) =>
+    paint(text, { color, ...o }).map((b, k) => ided(`${id}-${j + 1}-${k + 1}`, b)),
+  );
 
 const ided = (id, node) => ({ id, ...node });
 const doorOf = (C, name) => ({ color: C.fence, name });
@@ -135,6 +142,17 @@ export function coastGuard({ C }) {
   n.push(ided('cg-rib-trailer', box(-7.2, 11, -6.8, 15, 0, 0.5, C.fence)));
   n.push(ided('cg-rib-trailer-2', box(-5.2, 11, -4.8, 15, 0, 0.5, C.fence)));
   n.push(ided('cg-rib-hull', box(-7.3, 10.2, -4.7, 15.8, 0.5, 1.3, C.crane)));
+  n.push(
+    ...named(
+      'cg-rib-no',
+      'CG 3',
+      '#2b2d33',
+      [
+        [-7.3, -1],
+        [-4.7, 1],
+      ].map(([x, s]) => ({ at: [x, 0.6, 13], out: [s, 0], cell: 0.12 })),
+    ),
+  );
   n.push(ided('cg-rib-console', box(-6.5, 12.5, -5.5, 13.4, 1.3, 2.2, C['shed-dark'])));
   n.push(prefab('tool-chest', 1.4, 9, { id: 'cg-shed-tools', yaw: -90 }));
   return n;
@@ -148,6 +166,21 @@ export function trawler({ C }) {
   n.push(ided('tr-hull', box(-2.5, -8, 2.5, 6, 0, D, hullC)));
   n.push(ided('tr-bow', box(-1.6, 6, 1.6, 8.2, 0.4, D, hullC)));
   n.push(ided('tr-boot-top', drawn(-2.53, -8.03, 2.53, 6, D - 0.35, D - 0.2, C.superstructure)));
+  // a fishing boat's port letters and number on both bows, its name and port on the stern
+  n.push(
+    ...named(
+      'tr-reg',
+      'HV 112',
+      '#f0ede4',
+      [-1, 1].map((s) => ({ at: [s * 2.5, 0.6, 3], out: [s, 0], cell: 0.2 })),
+    ),
+  );
+  n.push(
+    ...named('tr-name', 'SPARROW', '#f0ede4', [{ at: [0, 1.0, -8], out: [0, -1], cell: 0.13 }]),
+  );
+  n.push(
+    ...named('tr-port', 'HAVENMOUTH', '#f0ede4', [{ at: [0, 0.45, -8], out: [0, -1], cell: 0.08 }]),
+  );
   // the bulwark: high along the +x side and the stern, a gap on −x for the gangplank
   n.push(ided('tr-bulwark-e', box(2.3, -8, 2.5, 6, D, D + 0.7, hullC)));
   n.push(ided('tr-bulwark-s', box(-2.5, -8, 2.3, -7.8, D, D + 0.7, hullC)));
@@ -231,6 +264,15 @@ export function boatJetty({ C }) {
   b.push(ided('bj-boat-hull', box(-4.5, -1.4, 4.5, 1.4, -1.9, BD, hull)));
   b.push(ided('bj-boat-bow', box(4.5, -0.9, 6, 0.9, -1.6, BD, hull)));
   b.push(ided('bj-boat-boot-top', drawn(-4.53, -1.43, 4.53, 1.43, BD - 0.25, BD - 0.1, '#3d5f8a')));
+  // the harbor board's number on both sides, amidships between the fenders
+  b.push(
+    ...named(
+      'bj-boat-no',
+      'HB 02',
+      '#2b2d33',
+      [-1, 1].map((s) => ({ at: [0, -1.3, s * 1.4], out: [0, s], cell: 0.12 })),
+    ),
+  );
   // the gunwale: whole on the sea side, bow and stern; open amidships on the jetty side
   b.push(ided('bj-boat-rail-s', box(-4.5, -1.4, 4.5, -1.25, BD, top, hull)));
   b.push(ided('bj-boat-rail-stern', box(-4.5, -1.25, -4.35, 1.25, BD, top, hull)));
@@ -282,7 +324,7 @@ export function cashVanCrash() {
           searched: 'office-safe-open',
           // jewelry from the container-safe table (mythics are loose only: loot-rules.test)
           mix: {
-            tables: { 'foreman-jewelry': 1, 'high-value': 0.35, 'craftwork-fine': 0.2 },
+            tables: { 'safe-jewelry': 1, 'high-value': 0.35, 'craftwork-fine': 0.2 },
             each: true,
           },
         },
@@ -298,91 +340,7 @@ export function cashVanCrash() {
     })),
     prefab('jewelry-case', -0.8, -1.3, { id: 'cash-van-jewelry', yaw: 90 }, SHELF),
     prefab('jersey-barrier', -3.4, -0.6, { id: 'cash-van-barrier-1', yaw: 70 }),
-    prefab('jersey-barrier', 3.4, -2.2, { id: 'cash-van-barrier-2', yaw: 20 }),
+    // shoved off the road by the van, against the car park's wall clear of the hole's gaps
+    prefab('jersey-barrier', 4.4, 1.1, { id: 'cash-van-barrier-2', yaw: 20 }),
   ];
-}
-
-/**
- * The old quay ruins (the user's call): along the shore from the coast guard's point to the
- * pilot station's pier, on the image's ruined breakwater, a covered way by the water. Its
- * frame: x along the quay (east-south-east), +z toward the sea; it keeps inland of the shore.
- * Cover every 10 m or so, staggered across the strip, so no line runs its length: a roofless
- * shed shell with gaps in its walls, the toppled crane's pedestal and its jib lying across
- * the way, fallen wall slabs, a three-walled hut, clusters of concrete blocks.
- */
-export function oldQuay({ C }) {
-  const n = [];
-  const wall = (id, x0, z0, x1, z1, h, color = C.concrete) =>
-    n.push(ided(id, box(x0, z0, x1, z1, 0, h, color)));
-  // the shed shell: x −30..−8, z −11..−1, walls broken to different heights, gaps to slip in
-  for (const [k, a, b, h] of [
-    [1, -30, -22, 3.2],
-    [2, -19, -12, 2.4],
-    [3, -12, -8, 3.4],
-  ])
-    wall(`oq-shed-n-${k}`, a, -11, b, -10.7, h);
-  for (const [k, a, b, h] of [
-    [1, -30, -26, 2.8],
-    [2, -23, -14, 3.4],
-    [3, -11, -8, 2.2],
-  ])
-    wall(`oq-shed-s-${k}`, a, -1.3, b, -1, h);
-  wall('oq-shed-w-1', -30, -10.7, -29.7, -7, 3.2);
-  wall('oq-shed-w-2', -30, -5, -29.7, -1.3, 2.6);
-  wall('oq-shed-e-1', -8.3, -10.7, -8, -6, 3);
-  wall('oq-shed-e-2', -8.3, -3.5, -8, -1.3, 2);
-  n.push(ided('oq-shed-truss', drawn(-20, -10.7, -19.6, -1.3, 3.3, 3.5, C.fence)));
-  n.push(prefab('rock-large', -24, -6, { id: 'oq-shed-rubble-1', yaw: 30 }, -0.3));
-  n.push(prefab('rock-large', -13, -8, { id: 'oq-shed-rubble-2', yaw: 110 }, -0.3));
-  // the toppled crane: its pedestal, the jib lying across the way
-  wall('oq-crane-base', 0, -6, 4, -2, 2.4, C['crane-dark']);
-  n.push({
-    type: 'group',
-    name: 'Fallen jib',
-    pos: [11, 0, -5],
-    yaw: -32,
-    nodes: [
-      ided('oq-jib', box(-7, -0.6, 7, 0.6, 0, 1.1, C.crane)),
-      ided('oq-jib-lattice', drawn(-6.98, -0.62, 6.98, 0.62, 0.3, 0.8, C['crane-dark'])), // 2 cm short of the beam's ends: one end face, no tearing
-    ],
-  });
-  // fallen wall slabs at angles, a three-walled hut, concrete blocks
-  for (const [k, x, z, yaw] of [
-    [1, 18, -9, 60],
-    [2, 29, -1.5, -20],
-    [3, -36, -9, 75],
-  ])
-    n.push({
-      type: 'group',
-      name: `Wall slab ${k}`,
-      pos: [x, 0, z],
-      yaw,
-      nodes: [ided(`oq-slab-${k}`, box(-2, -0.2, 2, 0.2, 0, 2.6, C.concrete))],
-    });
-  wall('oq-hut-n', 22, -13, 28, -12.7, 2.4);
-  wall('oq-hut-w', 22, -12.7, 22.3, -8, 2.4);
-  wall('oq-hut-e', 27.7, -12.7, 28, -8, 2);
-  // (blocks butt every 1.4 m, square to each other)
-  for (const [k, x, z] of [
-    [1, -36, -3],
-    [2, -34.6, -3],
-    [3, 7, -10],
-    [4, 21, -4],
-    [5, 22.4, -4],
-    [6, 34, -7],
-    [7, 35.4, -7],
-  ])
-    n.push(prefab('barrier-block', x, z, { id: `oq-block-${k}` }));
-  // the old bollards along the water's edge
-  for (let k = 0; k < 9; k++)
-    n.push({
-      type: 'cylinder',
-      id: `oq-bollard-${k + 1}`,
-      pos: [-34 + k * 8.5, 0, 2.5],
-      radius: 0.3,
-      height: 0.6,
-      sides: 8,
-      color: C.fence,
-    });
-  return n;
 }

@@ -15,7 +15,7 @@
 //   that break the open ground north of the frame toward the Substation. Site fencing along the
 //   two roads, with gaps; the sides to the Substation and the Dorms open.
 //
-// No loot yet: loot comes last, from the user.
+// Loot: scripts/port-loot.mjs.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { fenceRun } from './mapkit/fence.mjs';
 import { union } from './mapkit/rooms.mjs';
@@ -188,8 +188,7 @@ export function buildingSite({ C }) {
 
   // The yard: a gravel pad, huts, the skip, materials, the containers north of the frame.
   add('pad', drawn(-20, -28, 18, 30, 0, 0.03, '#7b776e'));
-  n.push(prefab('portacabin', -14, 25, { id: 'site-office', yaw: 180 }));
-  n.push(prefab('portacabin', 22, 22, { id: 'site-welfare', yaw: 90 }));
+  // no portacabins (the user's call: none on the Port)
   n.push(prefab('skip-bin', 9, 25, { id: 'site-skip', yaw: 10 }));
   n.push(prefab('lumber-stack-tall', -9, 14, { id: 'site-lumber-1' }));
   n.push(prefab('lumber-stack', -13, 17.5, { id: 'site-lumber-2', yaw: 15 }));

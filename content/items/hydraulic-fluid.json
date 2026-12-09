@@ -1,0 +1,132 @@
+{
+  "formatVersion": 13,
+  "id": "hydraulic-fluid",
+  "name": "Hydraulic fluid",
+  "shortName": "Hyd. fluid",
+  "type": "loot",
+  "size": [2, 2],
+  "value": 2400,
+  "weight": 5,
+  "rarity": "uncommon",
+  "category": "Industrial",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "name": "pail",
+        "group": "pail",
+        "pos": [0, 0.17, 0],
+        "radius": 0.13,
+        "height": 0.34,
+        "color": "#4677b3",
+        "radiusTop": 0.142,
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "rib",
+        "group": "pail",
+        "pos": [0, 0.11, 0],
+        "radius": 0.137,
+        "height": 0.012,
+        "color": "#3a6499",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "label",
+        "group": "pail",
+        "pos": [0, 0.2, 0],
+        "radius": 0.1395,
+        "height": 0.08,
+        "color": "#e6e0d3",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "name": "label text",
+        "group": "pail",
+        "pos": [0, 0.21, -0.1342],
+        "size": [0.07, 0.022, 0.002],
+        "color": "#a8483a"
+      },
+      {
+        "type": "box",
+        "name": "label text",
+        "group": "pail",
+        "pos": [0, 0.184, -0.1342],
+        "size": [0.05, 0.008, 0.002],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "cylinder",
+        "name": "rim",
+        "group": "lid",
+        "pos": [0, 0.345, 0],
+        "radius": 0.148,
+        "height": 0.016,
+        "color": "#3a6499",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "lid",
+        "group": "lid",
+        "pos": [0, 0.352, 0],
+        "radius": 0.14,
+        "height": 0.012,
+        "color": "#4677b3",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "spout",
+        "group": "lid",
+        "pos": [0.07, 0.366, -0.04],
+        "radius": 0.022,
+        "height": 0.018,
+        "color": "#2b2d2f",
+        "sides": 8
+      },
+      {
+        "type": "box",
+        "name": "bail lug",
+        "group": "bail",
+        "pos": [0.146, 0.3, 0],
+        "size": [0.012, 0.03, 0.02],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "name": "bail lug",
+        "group": "bail",
+        "pos": [-0.146, 0.3, 0],
+        "size": [0.012, 0.03, 0.02],
+        "color": "#8d8f91"
+      },
+      {
+        "type": "box",
+        "name": "bail",
+        "group": "bail",
+        "pos": [0, 0.372, 0.03],
+        "size": [0.28, 0.006, 0.01],
+        "color": "#8d8f91",
+        "yaw": 8
+      },
+      {
+        "type": "box",
+        "name": "bail grip",
+        "group": "bail",
+        "pos": [0, 0.376, 0.03],
+        "size": [0.09, 0.012, 0.018],
+        "color": "#1d1f21",
+        "yaw": 8
+      }
+    ]
+  }
+}

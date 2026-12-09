@@ -4,16 +4,14 @@
 // image's angle there:
 //
 // - Small POIs: the pilot station on the south pier (an ops room and a rest room, a railed
-//   lookout roof up an outside stair, a low perch over the South extraction); the boathouse
-//   on the east shore (a boat in its cradle, the slip door open to the water, a workshop
-//   corner); the radio hut on the north edge (the radio room and the generator room under
+//   lookout roof up an outside stair, a low perch over the South extraction); the radio hut on the north edge (the radio room and the generator room under
 //   an antenna mast).
 // - Enterable buildings: the houses (a living room, a kitchen and a bedroom), the crane
 //   operator's hut, the shed west of the Main Warehouse (a store of racks behind a roller
 //   door), the east shore hut.
 //
-// No loot yet: loot comes last, from the user.
-import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
+// Loot: scripts/port-loot.mjs.
+import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
 import { buildingKit } from './mapkit/building.mjs';
 
@@ -244,33 +242,6 @@ export function cabin({ C, id, name, L = 8, D = 5 }) {
   return n;
 }
 
-/** The shed west of the Main Warehouse, L × D: racks behind a roller door on −z. */
-export function rackShed({ C, id, L, D, h = 5 }) {
-  const n = [];
-  const [hx, hz] = [L / 2, D / 2];
-  n.push(
-    ...roomWalls({
-      floor: '#8a8780',
-      rooms: [{ r: [-hx, -hz, hx, hz], yb: 0, yt: h }],
-      openings: [
-        { axis: 'x', c: -hz, at: -hx + 5, w: 4, y: 0, h: 3.8 },
-        { axis: 'x', c: -hz, at: hx - 3, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Rack shed') },
-        { axis: 'z', c: hx, at: 0, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Rack shed end') },
-      ],
-      inside: C['ship-inside'],
-      outside: C.offices,
-    }),
-  );
-  n.push(ided(`${id}-roof`, box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.3, h, h + 0.3, C.offices)));
-  const racks = ['warehouse-rack-stocked-6', 'warehouse-rack', 'warehouse-rack-stocked-3'];
-  for (let k = 0; k < 6; k++)
-    n.push(
-      prefab(racks[k % 3], -hx + 6 + k * 2.8, hz - 0.8, { id: `${id}-rack-${k + 1}`, yaw: 180 }),
-    );
-  n.push(prefab('forklift', hx - 5, -1, { id: `${id}-forklift`, yaw: 90 }));
-  return n;
-}
-
 /** The pilot station on the south pier: two rooms, a lookout roof up an outside stair. */
 export function pilotStation({ C }) {
   const n = [];
@@ -323,70 +294,6 @@ export function pilotStation({ C }) {
   n.push(prefab('bunk-bed', hx - 0.8, hz - 1.2, { id: 'pilot-bunk' }));
   n.push(prefab('table-and-chairs', 4, -2, { id: 'pilot-table' }));
   return n;
-}
-
-/** The boathouse on the east shore, L × D: the boat in its cradle, the slip door on +z. */
-export function boathouse({ C, L, D, h = 5 }) {
-  const n = [];
-  const out = [];
-  const [hx, hz] = [L / 2, D / 2];
-  const OX = hx - 7; // the workshop corner's west wall
-  n.push(
-    ...roomWalls({
-      rooms: [
-        { r: [-hx, -hz, OX, hz], yb: 0, yt: h },
-        { r: [OX, -hz, hx, hz], yb: 0, yt: h },
-      ],
-      openings: [
-        // every way in is from the land (north): the water side is a quay you can't climb
-        { axis: 'x', c: -hz, at: -12, w: 2.4, y: 0, h: 2.6, door: doorOf(C, 'Boathouse north') },
-        { axis: 'z', c: OX, at: -2, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Boathouse workshop') },
-        {
-          axis: 'x',
-          c: -hz,
-          at: OX + 3.5,
-          w: 1.2,
-          y: 0,
-          h: 2.2,
-          door: doorOf(C, 'Boathouse east'),
-        },
-        win(C, 'x', -hz, 2, 3),
-        win(C, 'x', hz, -6, 6),
-        win(C, 'z', hx, 0, 2.5),
-      ],
-      inside: C['ship-inside'],
-      outside: C.house,
-    }),
-  );
-  n.push(
-    ided('bh-roof', box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.3, h, h + 0.3, C['shed-dark'])),
-  );
-  // the boat on its cradle, along x: hull, bow, wheelhouse
-  const bx = -6;
-  n.push(ided('bh-cradle-1', box(bx - 3, -0.9, bx - 2.6, 0.9, 0, 0.5, C.fence)));
-  n.push(ided('bh-cradle-2', box(bx + 2.2, -0.9, bx + 2.6, 0.9, 0, 0.5, C.fence)));
-  n.push(ided('bh-hull', box(bx - 4, -1.2, bx + 3, 1.2, 0.5, 1.7, C.hull)));
-  n.push(ided('bh-bow', box(bx + 3, -0.8, bx + 4.6, 0.8, 0.7, 1.7, C.hull)));
-  n.push(ided('bh-wheelhouse', box(bx - 2.5, -0.9, bx, 0.9, 1.7, 3, C.superstructure)));
-  n.push(ided('bh-gunwale', drawn(bx - 4.05, -1.25, bx + 3, 1.25, 1.7, 1.8, C.superstructure)));
-  n.push(ided('bh-bench', box(OX + 0.2, hz - 1.1, OX + 4.2, hz - 0.2, 0, 0.95, C.fence)));
-  n.push(prefab('tool-chest', hx - 0.6, -hz + 1.5, { id: 'bh-tool-chest', yaw: -90 }));
-  n.push(prefab('metal-shelving', OX + 1.5, -hz + 0.5, { id: 'bh-shelf' }));
-  n.push(prefab('steel-barrel', -hx + 1, hz - 1, { id: 'bh-drum' }));
-  // It stands out over the water (the image's): a deck on piles, its north edge on the land,
-  // a step up (0.15 m) so it doesn't lie level with the ground and flicker.
-  const DY = 0.15;
-  out.push(ided('bh-deck', box(-hx - 1, -hz - 3, hx + 1, hz + 0.6, 0, DY, C.deck)));
-  for (const [k, x, z] of [
-    [1, -hx, hz + 0.2],
-    [2, 0, hz + 0.2],
-    [3, hx, hz + 0.2],
-    [4, -hx, -hz],
-    [5, hx, -hz],
-  ])
-    out.push(ided(`bh-pile-${k}`, box(x - 0.25, z - 0.25, x + 0.25, z + 0.25, -6.5, 0, C.fence)));
-  out.push(group('Boathouse inside', n, { pos: [0, DY, 0] }));
-  return out;
 }
 
 /** The radio hut on the north edge: the radio and generator rooms, the mast beside them. */

@@ -1,0 +1,189 @@
+{
+  "formatVersion": 3,
+  "id": "shelving-fallen",
+  "name": "Fallen shelving",
+  "tags": [
+    "debris",
+    "industrial"
+  ],
+  "colors": {
+    "frame": "#5d6166",
+    "shelf": "#8d9296",
+    "box": "#b5895a",
+    "box-b": "#c9a372"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        -0.58
+      ],
+      "size": [
+        1.8,
+        0.04,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0.58
+      ],
+      "size": [
+        1.8,
+        0.04,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.46,
+        -0.58
+      ],
+      "size": [
+        1.8,
+        0.04,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.46,
+        0.58
+      ],
+      "size": [
+        1.8,
+        0.04,
+        0.04
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.86,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        0.5,
+        1.14
+      ],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.3,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        0.5,
+        1.14
+      ],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.3,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        0.5,
+        1.14
+      ],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.86,
+        0,
+        0
+      ],
+      "size": [
+        0.03,
+        0.5,
+        1.14
+      ],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.6,
+        0,
+        0.95
+      ],
+      "size": [
+        0.42,
+        0.336,
+        0.42
+      ],
+      "color": "box",
+      "yaw": 20
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.1,
+        0,
+        1.05
+      ],
+      "size": [
+        0.36,
+        0.288,
+        0.36
+      ],
+      "color": "box-b",
+      "yaw": -35
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.7,
+        0,
+        0.9
+      ],
+      "size": [
+        0.4,
+        0.32,
+        0.4
+      ],
+      "color": "box",
+      "yaw": 10
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.05,
+        0,
+        0
+      ],
+      "size": [
+        0.3,
+        0.24,
+        0.3
+      ],
+      "color": "box-b",
+      "yaw": 0
+    }
+  ]
+}

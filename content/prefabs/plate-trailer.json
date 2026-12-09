@@ -1,0 +1,12 @@
+{
+  "formatVersion": 3,
+  "id": "plate-trailer",
+  "name": "Flatbed trailer with plate",
+  "tags": ["vehicle", "industrial"],
+  "nodes": [
+    { "type": "prefab", "prefab": "flatbed-trailer", "pos": [0, 0, 0] },
+    { "type": "prefab", "prefab": "plate-stack", "pos": [0, 1.45, -3.4] },
+    { "type": "prefab", "prefab": "plate-stack", "pos": [0, 1.45, 0.4] },
+    { "type": "prefab", "prefab": "plate-stack", "pos": [0, 1.45, 4.2] }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "formatVersion": 3,
+  "id": "frosted-screen",
+  "name": "Frosted screen",
+  "tags": ["structure", "office"],
+  "colors": {
+    "frost": "#d7e1e2",
+    "frame": "#3d4148",
+    "accent": "#1f6f78"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.05, 0],
+      "size": [2.3, 2.1, 0.06],
+      "color": "frost"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.15, 0],
+      "size": [2.4, 0.06, 0.1],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.4, 0.05, 0.3],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.17, 0.05, 0],
+      "size": [0.06, 2.1, 0.1],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.17, 0.05, 0],
+      "size": [0.06, 2.1, 0.1],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.2, 0.035],
+      "size": [2.3, 0.12, 0.005],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.2, -0.035],
+      "size": [2.3, 0.12, 0.005],
+      "color": "accent",
+      "collide": false
+    }
+  ]
+}

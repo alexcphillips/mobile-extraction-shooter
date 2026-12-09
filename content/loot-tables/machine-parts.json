@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "id": "machine-parts",
+  "name": "Machine parts",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "gear-set",
+      "weight": 3.5
+    },
+    {
+      "item": "steel-latch-set",
+      "weight": 3.5
+    },
+    {
+      "item": "box-of-screws",
+      "weight": 3
+    },
+    {
+      "item": "valve-handwheel",
+      "weight": 2
+    },
+    {
+      "item": "pressure-gauge",
+      "weight": 1
+    },
+    {
+      "item": "solenoid-valve",
+      "weight": 2
+    },
+    {
+      "item": "compressed-air-tank",
+      "weight": 0.5
+    }
+  ]
+}

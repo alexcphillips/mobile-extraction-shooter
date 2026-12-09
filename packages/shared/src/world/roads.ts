@@ -246,14 +246,73 @@ export function gradeRoads(
   return lines;
 }
 
+/** A road's end: which road, which end, where it is, and its direction leaving the junction. */
+interface EndAt {
+  j: number;
+  last: boolean;
+  x: number;
+  z: number;
+  dx: number;
+  dz: number;
+}
+function endOf(lines: readonly RoadLine[], j: number, last: boolean): EndAt {
+  const l = lines[j]!;
+  const n = l.x.length;
+  const [a, b] = last ? [n - 1, n - 2] : [0, 1];
+  const dx = l.x[b]! - l.x[a]!;
+  const dz = l.z[b]! - l.z[a]!;
+  const len = Math.hypot(dx, dz) || 1;
+  return { j, last, x: l.x[a]!, z: l.z[a]!, dx: dx / len, dz: dz / len };
+}
+
+/**
+ * Each place three or more road ends meet (within half a meter): the two that run on
+ * straightest through it make its bend, cut to each other and drawn on top; the rest end
+ * square under that bend. The straightest pair, not the first listed, so a road that carries
+ * on through a fork stays one continuous road whatever order the file lists them in (the
+ * user's call); on a tie, the pair listed first.
+ */
+function forks(lines: readonly RoadLine[]): { bend: [EndAt, EndAt]; rest: EndAt[] }[] {
+  const groups: EndAt[][] = [];
+  lines.forEach((l, j) => {
+    if (l.x.length < 2) return;
+    for (const last of [false, true]) {
+      const e = endOf(lines, j, last);
+      const g = groups.find((q) => Math.hypot(q[0]!.x - e.x, q[0]!.z - e.z) <= 0.5);
+      if (g) g.push(e);
+      else groups.push([e]);
+    }
+  });
+  return groups
+    .filter((g) => g.length > 2)
+    .map((g) => {
+      let bend: [EndAt, EndAt] = [g[0]!, g[1]!];
+      // leaving the fork both ways, a straight run on has them opposite: the least dot product
+      let best = Infinity;
+      for (let a = 0; a < g.length; a++)
+        for (let b = a + 1; b < g.length; b++) {
+          if (g[a]!.j === g[b]!.j) continue;
+          const dot = g[a]!.dx * g[b]!.dx + g[a]!.dz * g[b]!.dz;
+          if (dot < best - 1e-6) [best, bend] = [dot, [g[a]!, g[b]!]];
+        }
+      return { bend, rest: g.filter((e) => e !== bend[0] && e !== bend[1]) };
+    });
+}
+
 /**
  * How far over the graded ground each road is drawn: where two overlap (a junction), they're
  * drawn at least ROAD.stack apart, so they're never level and never flicker, the earlier one
  * (as in the grading, list the main roads first) mostly on top. A road overlapping no later
- * road lies at ROAD.lift. `lines` and `widths` in file order.
+ * road lies at ROAD.lift. Where three or more ends meet, the two making the bend (forks) are
+ * drawn over the rest. `lines` and `widths` in file order.
  */
 export function roadLifts(lines: readonly RoadLine[], widths: readonly number[]): number[] {
   const n = lines.length;
+  // Roads that must lie under others: each fork's other roads under both its bend's.
+  const below: [number, number][] = [];
+  for (const f of forks(lines))
+    for (const r of f.rest)
+      for (const b of f.bend) if (r.j !== b.j) below.push([r.j, b.j]);
   const box = lines.map((l, k): [number, number, number, number] => {
     const w = widths[k]! / 2;
     return [Math.min(...l.x) - w, Math.min(...l.z) - w, Math.max(...l.x) + w, Math.max(...l.z) + w];
@@ -271,14 +330,30 @@ export function roadLifts(lines: readonly RoadLine[], widths: readonly number[])
           if (Math.hypot(la.x[i]! - lb.x[j]!, la.z[i]! - lb.z[j]!) < reach) return true;
     return false;
   };
-  // Layers, from the last road back: each takes the lowest not used by a later road it
-  // overlaps, so overlapping roads always differ, the earlier (the main roads, listed first)
-  // mostly on top, and the stack stays a few steps deep however many roads there are.
+  // File order, top first, with each fork's other roads moved down past its bend's.
+  const order = Array.from({ length: n }, (_, k) => k);
+  for (let pass = 0; pass < n; pass++) {
+    let moved = false;
+    for (const [lo, hi] of below) {
+      const [i, j] = [order.indexOf(lo), order.indexOf(hi)];
+      if (i > j) continue;
+      order.splice(i, 1);
+      order.splice(j, 0, lo); // just after hi, now one place nearer
+      moved = true;
+    }
+    if (!moved) break;
+  }
+  // Layers, from the bottom of that order up: each takes the lowest not used by a road
+  // below it that it overlaps (and over any it must cover), so overlapping roads always
+  // differ, the earlier (the main roads, listed first) mostly on top, and the stack stays a
+  // few steps deep however many roads there are.
   const under: number[] = new Array<number>(n).fill(0);
-  for (let k = n - 1; k >= 0; k--) {
+  for (let p = n - 1; p >= 0; p--) {
+    const k = order[p]!;
     const taken = new Set<number>();
-    for (let j = k + 1; j < n; j++) if (meets(k, j)) taken.add(under[j]!);
+    for (let q = p + 1; q < n; q++) if (meets(k, order[q]!)) taken.add(under[order[q]!]!);
     let v = 0;
+    for (const [lo, hi] of below) if (hi === k && order.indexOf(lo) > p) v = Math.max(v, under[lo]! + 1);
     while (taken.has(v)) v++;
     under[k] = v;
   }
@@ -286,26 +361,35 @@ export function roadLifts(lines: readonly RoadLine[], widths: readonly number[])
 }
 
 /**
- * How far past each end (start, end) a road's strip runs on. Where two roads meet end to
- * end at an angle, each square end leaves a wedge of ground at the corner (the user's report,
- * 2026-11-30): each runs on as far as the angle needs to close it, half the wider road's width
- * times the tangent of half the angle (nothing for a straight run on, half the width at a
- * right angle). An end landing on another road's side or middle is covered by it already and
- * stays put, as do free ends.
+ * Where a road's end is cut along the seam with another road's end (roadEnds): the end's
+ * middle, and the half-width across the cut, toward the road's left (the side
+ * roadStrip's s = +1 offset goes, for the way its samples run).
+ */
+export interface RoadMiter {
+  x: number;
+  z: number;
+  ax: number;
+  az: number;
+  /** The half-width the seam is cut for (the wider road's): a narrower road flares to it. */
+  w: number;
+}
+/** How a road's strip ends: square (a number: how far it runs on), or cut along a seam. */
+export type RoadEnd = number | RoadMiter;
+
+/**
+ * How each end (start, end) of each road's strip is cut. Where two roads meet end to end at
+ * an angle, square ends leave a wedge of ground outside the corner (the user's report,
+ * 2026-11-30), and running them on to close it laps each over the other inside it (the
+ * user's report, 2026-12-05). So both are cut along the corner's bisector, the seam a miter
+ * makes: they share it edge to edge, the wider road's width across (capped, so a hairpin
+ * doesn't spike). A straight run on is a square cut. An end landing on another road's side or
+ * middle is covered by it and stays square, as do free ends.
  */
 export function roadEnds(
   lines: readonly RoadLine[],
   widths: readonly number[],
-): [number, number][] {
-  /** A road's end: where it is, and its direction leaving the junction. */
-  const endOf = (l: RoadLine, last: boolean): { x: number; z: number; dx: number; dz: number } => {
-    const n = l.x.length;
-    const [a, b] = last ? [n - 1, n - 2] : [0, 1];
-    const dx = l.x[b]! - l.x[a]!;
-    const dz = l.z[b]! - l.z[a]!;
-    const len = Math.hypot(dx, dz) || 1;
-    return { x: l.x[a]!, z: l.z[a]!, dx: dx / len, dz: dz / len };
-  };
+): [RoadEnd, RoadEnd][] {
+  const fs = forks(lines);
   /** Whether a point lies on road j's middle (inside its width, away from both its ends). */
   const onMiddle = (j: number, x: number, z: number): boolean => {
     const o = lines[j]!;
@@ -328,27 +412,64 @@ export function roadEnds(
   };
   return lines.map((l, k) => {
     if (l.x.length < 2) return [0, 0];
-    const run = (last: boolean): number => {
-      const e = endOf(l, last);
-      // Ends on a road running through the junction are covered by it: running on would poke
-      // a tab out past its far side.
+    const cut = (last: boolean): RoadEnd => {
+      const e = endOf(lines, k, last);
+      // Ends on a road running through the junction are covered by it.
       if (lines.some((_, j) => j !== k && onMiddle(j, e.x, e.z))) return 0;
-      let ext = 0;
+      // The other ends meeting this one. Where three or more meet (forks), the bend's two
+      // are cut to each other (one continuous road); the rest end square in it, under it.
+      const met: { j: number; f: EndAt }[] = [];
       lines.forEach((o, j) => {
         if (j === k || o.x.length < 2) return;
         for (const oLast of [false, true]) {
-          const f = endOf(o, oLast);
-          if (Math.hypot(f.x - e.x, f.z - e.z) > 0.5) continue;
-          // Both directions leave the junction: a straight run on has them opposite.
-          const cos = Math.max(-1, Math.min(1, -(e.dx * f.dx + e.dz * f.dz)));
-          const half = Math.acos(cos) / 2;
-          const w = Math.max(widths[k]!, widths[j]!) / 2;
-          ext = Math.max(ext, Math.min(w, w * Math.tan(half)));
+          const f = endOf(lines, j, oLast);
+          if (Math.hypot(f.x - e.x, f.z - e.z) <= 0.5) met.push({ j, f });
         }
       });
-      return ext;
+      const fork = fs.find((q) => [...q.bend, ...q.rest].some((x) => x.j === k && x.last === last));
+      if (fork) {
+        const [a, b] = fork.bend.map((f) => ({ j: f.j, f }));
+        const mine = (x: { f: EndAt }) => x.f.j === k && x.f.last === last;
+        if (!mine(a!) && !mine(b!)) {
+          // Any other runs on square under the bend, just far enough that its near corner
+          // reaches in past the bend's near edge, and never so far a corner pokes past its far
+          // edge: a road meeting the bend square on needs none.
+          const tl = Math.hypot(a!.f.dx - b!.f.dx, a!.f.dz - b!.f.dz) || 1;
+          const [tx, tz] = [(a!.f.dx - b!.f.dx) / tl, (a!.f.dz - b!.f.dz) / tl];
+          const sin = Math.abs(e.dx * -tz + e.dz * tx); // across the bend
+          const cos = Math.abs(e.dx * tx + e.dz * tz); // along it
+          const wl = widths[k]! / 2;
+          const wb = Math.max(widths[a!.j]!, widths[b!.j]!) / 2;
+          if (sin < 0.05) return 0;
+          const need = Math.max(0, (wl * cos - wb) / sin);
+          const most = Math.max(0, (wb - wl * cos) / sin);
+          return Math.min(need, most || need, wb);
+        }
+        const other = mine(a!) ? b! : a!;
+        met.splice(0, met.length, ...met.filter(({ f }) => f === other.f || (f.j === other.j && f.last === other.f.last)).slice(0, 1));
+      }
+      let best: RoadMiter | null = null;
+      let bestLen = 0;
+      for (const { j, f } of met) {
+        // Coming in along this road (-e), going out along the other (f): the seam runs along
+        // the sum of their left normals, a half-width over the half-angle's cosine.
+        const [n1x, n1z] = [e.dz, -e.dx];
+        const [n2x, n2z] = [-f.dz, f.dx];
+        const nl = Math.hypot(n1x + n2x, n1z + n2z);
+        if (nl < 1e-6) continue; // turning straight back: leave it square
+        const [nx, nz] = [(n1x + n2x) / nl, (n1z + n2z) / nl];
+        const cosHalf = Math.max(0.35, nx * n1x + nz * n1z);
+        const m = Math.max(widths[k]!, widths[j]!) / 2 / cosHalf;
+        if (m <= bestLen) continue;
+        // Toward this road's left, for the way its samples run.
+        const [tx, tz] = last ? [-e.dx, -e.dz] : [e.dx, e.dz];
+        const flip = nx * -tz + nz * tx < 0 ? -1 : 1;
+        best = { x: e.x, z: e.z, ax: nx * m * flip, az: nz * m * flip, w: m * cosHalf };
+        bestLen = m;
+      }
+      return best ?? 0;
     };
-    return [run(false), run(true)];
+    return [cut(false), cut(true)];
   });
 }
 
@@ -362,31 +483,75 @@ export function roadStrip(
   heights: ArrayLike<number>,
   line: RoadLine,
   width: number,
-  lift: number = ROAD.lift,
-  ends: readonly [number, number] = [0, 0],
+  lift: number | ((x: number, z: number) => number) = ROAD.lift,
+  ends: readonly [RoadEnd, RoadEnd] = [0, 0],
 ): number[] {
+  const liftAt = typeof lift === 'number' ? () => lift : lift;
   const out: number[] = [];
   const n = line.x.length;
   const w = width / 2;
-  // A cross-section at (x, z), square to (dx, dz).
+  let wk = w;
+  // A cross-section at (x, z), square to (dx, dz), wk either side.
   const across = (x: number, z: number, dx: number, dz: number): void => {
     for (const s of [-1, 1]) {
-      const px = x - dz * w * s;
-      const pz = z + dx * w * s;
-      out.push(px, heightIn(t, heights, px, pz) + lift, pz);
+      const px = x - dz * wk * s;
+      const pz = z + dx * wk * s;
+      out.push(px, heightIn(t, heights, px, pz) + liftAt(px, pz), pz);
     }
   };
+  // A cross-section along a seam (roadEnds).
+  const seam = (c: RoadMiter): void => {
+    for (const s of [-1, 1]) {
+      const px = c.x + c.ax * s;
+      const pz = c.z + c.az * s;
+      out.push(px, heightIn(t, heights, px, pz) + liftAt(px, pz), pz);
+    }
+  };
+  const [e0, e1] = ends;
   const dir = (a: number, b: number): [number, number] => {
     const dx = line.x[b]! - line.x[a]!;
     const dz = line.z[b]! - line.z[a]!;
     const len = Math.hypot(dx, dz) || 1;
     return [dx / len, dz / len];
   };
-  if (n > 1 && ends[0] > 0) {
+  // How far along the road from each end a seam reaches: samples nearer it than that are
+  // left out, or the strip would fold back over the seam's inner corner.
+  const reach = (e: RoadEnd, a: number, b: number): number => {
+    if (typeof e !== 'object' || n < 2) return 0;
+    const [dx, dz] = dir(a, b);
+    return Math.abs(e.ax * dx + e.az * dz) + 0.05;
+  };
+  const reach0 = reach(e0, 0, 1);
+  const reach1 = reach(e1, n - 1, n - 2);
+  const along = (k: number, a: number, b: number): number => {
+    const [dx, dz] = dir(a, b);
+    return (line.x[k]! - line.x[a]!) * dx + (line.z[k]! - line.z[a]!) * dz;
+  };
+  if (n > 1 && typeof e0 === 'number' && e0 > 0) {
     const [dx, dz] = dir(0, 1);
-    across(line.x[0]! - dx * ends[0], line.z[0]! - dz * ends[0], dx, dz);
+    across(line.x[0]! - dx * e0, line.z[0]! - dz * e0, dx, dz);
   }
   for (let k = 0; k < n; k++) {
+    if (n > 1 && k === 0 && typeof e0 === 'object') {
+      seam(e0);
+      continue;
+    }
+    if (n > 1 && k === n - 1 && typeof e1 === 'object') {
+      seam(e1);
+      continue;
+    }
+    if (reach0 && along(k, 0, 1) < reach0) continue;
+    if (reach1 && along(k, n - 1, n - 2) < reach1) continue;
+    // Narrower than a seam it's cut to, the road flares out to it over a few meters.
+    wk = w;
+    for (const [e, a, b] of [
+      [e0, 0, 1],
+      [e1, n - 1, n - 2],
+    ] as const)
+      if (typeof e === 'object' && e.w > w) {
+        const taper = 2 + 6 * (e.w - w);
+        wk = Math.max(wk, w + (e.w - w) * Math.max(0, 1 - along(k, a, b) / taper));
+      }
     // Across: square to the line through the samples either side.
     const a = Math.max(0, k - 1);
     const b = Math.min(n - 1, k + 1);
@@ -397,9 +562,75 @@ export function roadStrip(
     dz /= len;
     across(line.x[k]!, line.z[k]!, dx, dz);
   }
-  if (n > 1 && ends[1] > 0) {
+  if (n > 1 && typeof e1 === 'number' && e1 > 0) {
     const [dx, dz] = dir(n - 2, n - 1);
-    across(line.x[n - 1]! + dx * ends[1], line.z[n - 1]! + dz * ends[1], dx, dz);
+    across(line.x[n - 1]! + dx * e1, line.z[n - 1]! + dz * e1, dx, dz);
   }
-  return out;
+  return unfold(out);
 }
+
+/**
+ * A strip with no edge doubling back (the user's report, 2026-12-05): where a bend is tighter
+ * than the strip is wide, its inside edge would run backward and fold over itself, a tab
+ * showing on one side. An edge point that steps back against the way the strip runs is held
+ * where the last one was, so the inside of the bend is a sharp corner and the outside keeps
+ * its curve. In place; returns the strip.
+ */
+function unfold(s: number[]): number[] {
+  for (let k = 6; k < s.length; k += 6) {
+    // the way the strip runs here: between the middles of the last cross-section and this one
+    const dx = (s[k]! + s[k + 3]! - s[k - 6]! - s[k - 3]!) / 2;
+    const dz = (s[k + 2]! + s[k + 5]! - s[k - 4]! - s[k - 1]!) / 2;
+    for (const e of [0, 3])
+      if ((s[k + e]! - s[k - 6 + e]!) * dx + (s[k + e + 2]! - s[k - 4 + e]!) * dz < 0)
+        for (const c of [0, 1, 2]) s[k + e + c] = s[k - 6 + e + c]!;
+  }
+  return s;
+}
+
+/** A mark on the ground (MapFile.marks): a skid, a painted line. */
+export interface MarkSpec {
+  points: readonly (readonly [number, number])[];
+  width: number;
+  radius?: number | undefined;
+}
+
+/**
+ * The strip a mark is drawn as (MapFile.marks; the user's call, 2026-12-05: marks drawn as
+ * boxes end to end lapped inside each bend and parted outside it). One continuous strip like
+ * a road's, its bends rounded the same way, lying over the graded ground: over a road's
+ * surface where one is under it (a step above that road's lift), else just over the ground,
+ * clear of paving. Not graded in. Six numbers a sample, as roadStrip's.
+ */
+export function markStrip(
+  t: HeightGridDef,
+  heights: ArrayLike<number>,
+  mark: MarkSpec,
+  roadLines: readonly RoadLine[],
+  roadWidths: readonly number[],
+  roadLifts: readonly number[],
+): number[] {
+  const { x, z } = centerline(mark.points, mark.radius ?? 3, ROAD.step / 2);
+  const line: RoadLine = { x, z, y: x.map(() => 0) };
+  const onRoad = (px: number, pz: number): number => {
+    let top = -1;
+    roadLines.forEach((r, k) => {
+      const w = roadWidths[k]! / 2;
+      for (let i = 0; i < r.x.length; i++)
+        if (
+          Math.abs(r.x[i]! - px) < w &&
+          Math.abs(r.z[i]! - pz) < w &&
+          Math.hypot(r.x[i]! - px, r.z[i]! - pz) < w
+        )
+          top = Math.max(top, roadLifts[k]!);
+    });
+    return top;
+  };
+  return roadStrip(t, heights, line, mark.width, (px, pz) => {
+    const r = onRoad(px, pz);
+    return r >= 0 ? r + ROAD.stack : MARK_LIFT;
+  });
+}
+
+/** How far over the bare ground a mark is drawn: clear of paving laid on it. */
+export const MARK_LIFT = 0.045;

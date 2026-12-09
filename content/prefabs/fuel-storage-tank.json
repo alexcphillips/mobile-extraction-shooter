@@ -1,0 +1,505 @@
+{
+  "formatVersion": 3,
+  "id": "fuel-storage-tank",
+  "name": "Fuel storage tank",
+  "tags": [
+    "industrial",
+    "structure"
+  ],
+  "colors": {
+    "shell": "#c9c6bd",
+    "roof": "#aba8a0",
+    "foam": "#9c3a30"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.2,
+      "height": 11.0,
+      "sides": 16,
+      "color": "shell",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0,
+        11.0,
+        0
+      ],
+      "radius": 7.35,
+      "height": 0.5,
+      "sides": 16,
+      "color": "roof",
+      "collide": false,
+      "radiusTop": 1
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0,
+        3.6,
+        0
+      ],
+      "radius": 7.24,
+      "height": 0.14,
+      "sides": 16,
+      "color": "roof",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0,
+        7.4,
+        0
+      ],
+      "radius": 7.24,
+      "height": 0.14,
+      "sides": 16,
+      "color": "roof",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        14.123,
+        11.1,
+        2.809
+      ],
+      "color": "shell",
+      "yaw": 0.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        14.123,
+        11.1,
+        2.809
+      ],
+      "color": "shell",
+      "yaw": 22.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        14.123,
+        11.1,
+        2.809
+      ],
+      "color": "shell",
+      "yaw": 45.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        14.123,
+        11.1,
+        2.809
+      ],
+      "color": "shell",
+      "yaw": 67.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        14.123,
+        11.1,
+        2.809
+      ],
+      "color": "shell",
+      "yaw": 90.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        14.123,
+        11.1,
+        2.809
+      ],
+      "color": "shell",
+      "yaw": 112.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        14.123,
+        11.1,
+        2.809
+      ],
+      "color": "shell",
+      "yaw": 135.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        14.123,
+        11.1,
+        2.809
+      ],
+      "color": "shell",
+      "yaw": 157.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.1,
+        0
+      ],
+      "size": [
+        7.454,
+        0.2,
+        1.483
+      ],
+      "color": "roof",
+      "yaw": 0.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.1,
+        0
+      ],
+      "size": [
+        7.454,
+        0.2,
+        1.483
+      ],
+      "color": "roof",
+      "yaw": 22.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.1,
+        0
+      ],
+      "size": [
+        7.454,
+        0.2,
+        1.483
+      ],
+      "color": "roof",
+      "yaw": 45.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.1,
+        0
+      ],
+      "size": [
+        7.454,
+        0.2,
+        1.483
+      ],
+      "color": "roof",
+      "yaw": 67.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.1,
+        0
+      ],
+      "size": [
+        7.454,
+        0.2,
+        1.483
+      ],
+      "color": "roof",
+      "yaw": 90.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.1,
+        0
+      ],
+      "size": [
+        7.454,
+        0.2,
+        1.483
+      ],
+      "color": "roof",
+      "yaw": 112.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.1,
+        0
+      ],
+      "size": [
+        7.454,
+        0.2,
+        1.483
+      ],
+      "color": "roof",
+      "yaw": 135.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.1,
+        0
+      ],
+      "size": [
+        7.454,
+        0.2,
+        1.483
+      ],
+      "color": "roof",
+      "yaw": 157.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.3,
+        0
+      ],
+      "size": [
+        3.139,
+        0.15,
+        0.624
+      ],
+      "color": "roof",
+      "yaw": 0.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.3,
+        0
+      ],
+      "size": [
+        3.139,
+        0.15,
+        0.624
+      ],
+      "color": "roof",
+      "yaw": 22.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.3,
+        0
+      ],
+      "size": [
+        3.139,
+        0.15,
+        0.624
+      ],
+      "color": "roof",
+      "yaw": 45.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.3,
+        0
+      ],
+      "size": [
+        3.139,
+        0.15,
+        0.624
+      ],
+      "color": "roof",
+      "yaw": 67.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.3,
+        0
+      ],
+      "size": [
+        3.139,
+        0.15,
+        0.624
+      ],
+      "color": "roof",
+      "yaw": 90.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.3,
+        0
+      ],
+      "size": [
+        3.139,
+        0.15,
+        0.624
+      ],
+      "color": "roof",
+      "yaw": 112.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.3,
+        0
+      ],
+      "size": [
+        3.139,
+        0.15,
+        0.624
+      ],
+      "color": "roof",
+      "yaw": 135.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        11.3,
+        0
+      ],
+      "size": [
+        3.139,
+        0.15,
+        0.624
+      ],
+      "color": "roof",
+      "yaw": 157.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0,
+        0,
+        7.38
+      ],
+      "radius": 0.09,
+      "height": 10.4,
+      "sides": 6,
+      "color": "foam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        10.4,
+        7.38
+      ],
+      "size": [
+        0.5,
+        0.45,
+        0.5
+      ],
+      "color": "foam",
+      "collide": false
+    }
+  ]
+}

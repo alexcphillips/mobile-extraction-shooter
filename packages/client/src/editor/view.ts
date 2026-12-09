@@ -5,6 +5,7 @@ import {
   compileNodes,
   concreteBase,
   gradeRoads,
+  markStrip,
   roadEnds,
   roadLifts,
   roadStrip,
@@ -13,6 +14,7 @@ import {
   type HeightGridDef,
   type MapFile,
   type MapNode,
+  type MapMark,
   type MapRoad,
   type PrefabFile,
   type PrefabLookup,
@@ -150,6 +152,7 @@ export class EditorView {
   private shown: TerrainGrid | null = null;
   /** The map's roads, and one mesh each (picked by userData.road, its index). */
   private roads: readonly MapRoad[] = [];
+  private marks: readonly MapMark[] = [];
   private readonly roadMeshes = new THREE.Group();
   private terrainColor = 0;
   private cliffColor = 0;
@@ -512,7 +515,14 @@ export class EditorView {
    */
   build(map: MapFile, prefabs: PrefabLookup, scope: NodePath, selected: readonly number[]): void {
     this.prefabs = prefabs;
-    const key = JSON.stringify([map.terrain, map.water, map.environment.sky, map.zones, map.roads]);
+    const key = JSON.stringify([
+      map.terrain,
+      map.water,
+      map.environment.sky,
+      map.zones,
+      map.roads,
+      map.marks,
+    ]);
     if (key !== this.groundKey) {
       this.groundKey = key;
       this.buildGround(map);
@@ -562,6 +572,7 @@ export class EditorView {
     const t = terrainGrid(map);
     this.grid = t;
     this.roads = map.roads ?? [];
+    this.marks = map.marks ?? [];
     this.shown = { ...t, heights: t.heights.slice() };
     this.regrade();
     this.terrainColor = hex(map.terrain.color);
@@ -649,6 +660,18 @@ export class EditorView {
       mesh.userData.road = k;
       this.roadMeshes.add(mesh);
     });
+    // Marks on the ground, as the game draws them (markStrip); not picked like roads.
+    if (lines.length === this.roads.length)
+      for (const m of this.marks) {
+        const b = new TriangleBuilder(true);
+        const widths = this.roads.map((r) => r.width);
+        const strip = markStrip(shown, shown.heights, m, lines, widths, lifts);
+        if (strip.length < 12) continue;
+        b.strip(strip, 0, strip.length / 6 - 1, hex(m.color));
+        const mesh = new THREE.Mesh(b.build(), this.baked);
+        mesh.raycast = () => {};
+        this.roadMeshes.add(mesh);
+      }
     let i0 = Infinity;
     let i1 = -1;
     let j0 = Infinity;

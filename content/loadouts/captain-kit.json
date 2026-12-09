@@ -1,0 +1,114 @@
+{
+  "formatVersion": 1,
+  "id": "captain-kit",
+  "weapons": [
+    {
+      "weight": 3,
+      "item": "as-val",
+      "spare": [80, 120],
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.6
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 3,
+          "item": "ammo-9x39-sp6"
+        },
+        {
+          "weight": 1,
+          "item": "ammo-9x39-spp"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "item": "saiga-12",
+      "spare": [30, 50],
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.5
+        },
+        {
+          "item": "mag-saiga12-10"
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 2,
+          "item": "buckshot"
+        },
+        {
+          "weight": 1,
+          "item": "flechette"
+        }
+      ]
+    }
+  ],
+  "helmets": [
+    {
+      "weight": 1,
+      "item": null
+    },
+    {
+      "weight": 2,
+      "item": "combat-helmet",
+      "condition": [0.8, 1]
+    }
+  ],
+  "bodyArmor": [
+    {
+      "weight": 3,
+      "item": "plate-carrier",
+      "condition": [0.8, 1]
+    },
+    {
+      "weight": 1,
+      "item": "heavy-plate-carrier",
+      "condition": [0.8, 1]
+    }
+  ],
+  "rigs": [
+    {
+      "weight": 1,
+      "item": "m12-patrol-rig"
+    }
+  ],
+  "grenades": [
+    {
+      "weight": 1,
+      "item": null
+    },
+    {
+      "weight": 2,
+      "item": "frag-grenade",
+      "count": [1, 1]
+    }
+  ],
+  "meds": [
+    [
+      {
+        "weight": 1,
+        "item": "field-first-aid-kit",
+        "count": [1, 2]
+      }
+    ],
+    [
+      {
+        "weight": 1,
+        "item": "bandage",
+        "count": [1, 2]
+      }
+    ]
+  ],
+  "carried": [
+    {
+      "item": "citadel-key",
+      "chance": 1,
+      "left": 3
+    }
+  ]
+}

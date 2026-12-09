@@ -1,0 +1,149 @@
+{
+  "formatVersion": 3,
+  "id": "keg-stack",
+  "name": "Keg stack",
+  "tags": ["food", "industrial"],
+  "colors": {
+    "pallet": "#8a6a45",
+    "keg": "#b5bcc2",
+    "band": "#8c96a0",
+    "cap": "#3d4148",
+    "mass": "#9aa3a8"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.2, 0.14, 1.0],
+      "color": "pallet",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0.14, 0], "size": [1.0, 1.1, 0.8], "color": "mass" },
+    {
+      "type": "cylinder",
+      "pos": [-0.4, 0.14, -0.25],
+      "radius": 0.2,
+      "height": 0.58,
+      "color": "keg",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.4, 0.74, -0.25],
+      "radius": 0.2,
+      "height": 0.55,
+      "color": "keg",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.4, 0.14, 0.25],
+      "radius": 0.2,
+      "height": 0.58,
+      "color": "keg",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.4, 0.74, 0.25],
+      "radius": 0.2,
+      "height": 0.55,
+      "color": "keg",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.0, 0.14, -0.25],
+      "radius": 0.2,
+      "height": 0.58,
+      "color": "keg",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.0, 0.14, 0.25],
+      "radius": 0.2,
+      "height": 0.58,
+      "color": "keg",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.4, 0.14, -0.25],
+      "radius": 0.2,
+      "height": 0.58,
+      "color": "keg",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.4, 0.74, -0.25],
+      "radius": 0.2,
+      "height": 0.55,
+      "color": "keg",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.4, 0.14, 0.25],
+      "radius": 0.2,
+      "height": 0.58,
+      "color": "keg",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.4, 0.74, 0.25],
+      "radius": 0.2,
+      "height": 0.55,
+      "color": "keg",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.4, 1.29, -0.25],
+      "radius": 0.06,
+      "height": 0.04,
+      "color": "cap",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.4, 1.29, 0.25],
+      "radius": 0.06,
+      "height": 0.04,
+      "color": "cap",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.4, 1.29, -0.25],
+      "radius": 0.06,
+      "height": 0.04,
+      "color": "cap",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.4, 1.29, 0.25],
+      "radius": 0.06,
+      "height": 0.04,
+      "color": "cap",
+      "sides": 6,
+      "collide": false
+    }
+  ]
+}

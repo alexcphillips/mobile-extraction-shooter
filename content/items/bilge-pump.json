@@ -1,0 +1,163 @@
+{
+  "formatVersion": 13,
+  "id": "bilge-pump",
+  "name": "Bilge pump",
+  "shortName": "Pump",
+  "type": "loot",
+  "size": [2, 2],
+  "value": 3200,
+  "weight": 2.5,
+  "rarity": "uncommon",
+  "category": "Industrial",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "name": "strainer",
+        "group": "base",
+        "pos": [0, 0.02, 0],
+        "radius": 0.075,
+        "height": 0.04,
+        "color": "#1d1f21",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "name": "slot",
+        "group": "base",
+        "pos": [0, 0.022, 0],
+        "size": [0.152, 0.012, 0.008],
+        "color": "#2b2d2f",
+        "yaw": 0
+      },
+      {
+        "type": "box",
+        "name": "slot",
+        "group": "base",
+        "pos": [0, 0.022, 0],
+        "size": [0.152, 0.012, 0.008],
+        "color": "#2b2d2f",
+        "yaw": 36
+      },
+      {
+        "type": "box",
+        "name": "slot",
+        "group": "base",
+        "pos": [0, 0.022, 0],
+        "size": [0.152, 0.012, 0.008],
+        "color": "#2b2d2f",
+        "yaw": 72
+      },
+      {
+        "type": "box",
+        "name": "slot",
+        "group": "base",
+        "pos": [0, 0.022, 0],
+        "size": [0.152, 0.012, 0.008],
+        "color": "#2b2d2f",
+        "yaw": 108
+      },
+      {
+        "type": "box",
+        "name": "slot",
+        "group": "base",
+        "pos": [0, 0.022, 0],
+        "size": [0.152, 0.012, 0.008],
+        "color": "#2b2d2f",
+        "yaw": 144
+      },
+      {
+        "type": "cylinder",
+        "name": "body",
+        "group": "body",
+        "pos": [0, 0.1, 0],
+        "radius": 0.06,
+        "height": 0.12,
+        "color": "#e6e0d3",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "cap",
+        "group": "body",
+        "pos": [0, 0.17, 0],
+        "radius": 0.062,
+        "height": 0.02,
+        "color": "#d8461c",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "name": "label",
+        "group": "body",
+        "pos": [0, 0.1, -0.0581],
+        "size": [0.034, 0.04, 0.002],
+        "color": "#4677b3"
+      },
+      {
+        "type": "box",
+        "name": "label text",
+        "group": "body",
+        "pos": [0, 0.1, -0.0594],
+        "size": [0.024, 0.008, 0.0015],
+        "color": "#e6e0d3"
+      },
+      {
+        "type": "cylinder",
+        "name": "outlet",
+        "group": "outlet",
+        "pos": [-0.085, 0.15, 0],
+        "radius": 0.017,
+        "height": 0.06,
+        "color": "#e6e0d3",
+        "sides": 8,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "barb",
+        "group": "outlet",
+        "pos": [-0.118, 0.15, 0],
+        "radius": 0.02,
+        "height": 0.01,
+        "color": "#2b2d2f",
+        "sides": 8,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "barb",
+        "group": "outlet",
+        "pos": [-0.105, 0.15, 0],
+        "radius": 0.02,
+        "height": 0.008,
+        "color": "#2b2d2f",
+        "sides": 8,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "lead",
+        "group": "wires",
+        "pos": [0.03, 0.192, 0.02],
+        "radius": 0.006,
+        "height": 0.026,
+        "color": "#a8483a",
+        "sides": 5
+      },
+      {
+        "type": "cylinder",
+        "name": "lead",
+        "group": "wires",
+        "pos": [0.016, 0.192, 0.03],
+        "radius": 0.006,
+        "height": 0.026,
+        "color": "#1d1f21",
+        "sides": 5
+      }
+    ]
+  }
+}

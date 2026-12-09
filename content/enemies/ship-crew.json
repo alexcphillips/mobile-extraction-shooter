@@ -1,0 +1,67 @@
+{
+  "formatVersion": 2,
+  "id": "ship-crew",
+  "name": "Ship crew",
+  "faction": "boss",
+  "xp": 150,
+  "loadout": "ship-crew-kit",
+  "skill": {
+    "reaction": 0.45,
+    "aimError": 4,
+    "aimSettled": 0.35,
+    "aimSettle": 1.2,
+    "holdChance": 0.3,
+    "coverTime": [0.6, 1.4],
+    "sprintToCover": true,
+    "burst": [4, 6],
+    "burstPause": [0.25, 0.45],
+    "spray": {
+      "range": 10,
+      "burst": [8, 14],
+      "pause": [0.05, 0.15]
+    },
+    "sprints": true,
+    "pushChance": 0.35,
+    "territory": 15,
+    "roam": 10,
+    "anchored": true,
+    "aboard": {
+      "every": 8,
+      "fuzz": 6
+    },
+    "drive": true
+  },
+  "voice": {
+    "callout": "pmc-callout"
+  },
+  "outfits": [
+    {
+      "skin": "#c99a78",
+      "top": "#3b4654",
+      "bottom": "#3b4654",
+      "hands": "#1e1e1e",
+      "feet": "#2b2620"
+    },
+    {
+      "skin": "#8d5a3b",
+      "top": "#3b4654",
+      "bottom": "#3b4654",
+      "hands": "#1e1e1e",
+      "feet": "#2b2620"
+    },
+    {
+      "skin": "#e0b896",
+      "top": "#3b4654",
+      "bottom": "#3b4654",
+      "hands": "#1e1e1e",
+      "feet": "#2b2620"
+    },
+    {
+      "skin": "#a8714f",
+      "top": "#3b4654",
+      "bottom": "#3b4654",
+      "hands": "#1e1e1e",
+      "feet": "#2b2620"
+    }
+  ]
+}

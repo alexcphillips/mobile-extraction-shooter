@@ -1,0 +1,90 @@
+{
+  "formatVersion": 3,
+  "id": "platform-scale",
+  "name": "Platform scale",
+  "tags": [
+    "industrial"
+  ],
+  "colors": {
+    "plate": "#6c7075",
+    "plate-top": "#7f8489",
+    "post": "#3d4148",
+    "head": "#d8d4c8",
+    "screen": "#2c3e50"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.3,
+        0.08,
+        1.3
+      ],
+      "color": "plate"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "size": [
+        1.2,
+        0.01,
+        1.2
+      ],
+      "color": "plate-top",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.8,
+        0,
+        -0.55
+      ],
+      "size": [
+        0.08,
+        1.2,
+        0.08
+      ],
+      "color": "post"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.8,
+        1.2,
+        -0.55
+      ],
+      "size": [
+        0.36,
+        0.26,
+        0.14
+      ],
+      "color": "head"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.8,
+        1.27,
+        -0.476
+      ],
+      "size": [
+        0.26,
+        0.11,
+        0.005
+      ],
+      "color": "screen",
+      "collide": false
+    }
+  ],
+  "instanced": true
+}

@@ -105,7 +105,15 @@ export function buildMap(map: CompiledMap): MapView {
   const root = new THREE.Group();
   const apart = new Set(map.searchedLooks.flatMap((l) => l.closed));
   const merged = apart.size ? map.shapes.filter((s) => !apart.has(s)) : map.shapes;
-  root.add(buildChunks(map.world.terrain, map.terrainColor, merged, map.roads, map.cliffColor));
+  root.add(
+    buildChunks(
+      map.world.terrain,
+      map.terrainColor,
+      merged,
+      [...map.roads, ...map.marks],
+      map.cliffColor,
+    ),
+  );
 
   const baked = bakedMaterial();
   const looks = new Map<string, LookView>();

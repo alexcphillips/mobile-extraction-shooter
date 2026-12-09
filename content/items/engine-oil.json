@@ -1,0 +1,94 @@
+{
+  "formatVersion": 13,
+  "id": "engine-oil",
+  "name": "Engine oil",
+  "shortName": "Oil",
+  "type": "loot",
+  "size": [1, 2],
+  "value": 900,
+  "weight": 1.1,
+  "rarity": "common",
+  "category": "Industrial",
+  "model": {
+    "parts": [
+      {
+        "type": "slab",
+        "name": "body",
+        "group": "body",
+        "pos": [0, 0.1, 0],
+        "size": [0.11, 0.2, 0.065],
+        "color": "#2b2d2f",
+        "corners": [0.012, 0.012, 0.012, 0.012],
+        "segments": 2
+      },
+      {
+        "type": "box",
+        "name": "shoulder",
+        "group": "body",
+        "pos": [0.006, 0.2115, 0],
+        "size": [0.094, 0.023, 0.056],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "cylinder",
+        "name": "neck",
+        "group": "body",
+        "pos": [0.03, 0.235, 0],
+        "radius": 0.017,
+        "height": 0.03,
+        "color": "#2b2d2f",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "name": "cap",
+        "group": "cap",
+        "pos": [0.03, 0.258, 0],
+        "radius": 0.02,
+        "height": 0.022,
+        "color": "#d8461c",
+        "sides": 8
+      },
+      {
+        "type": "box",
+        "name": "handle",
+        "group": "body",
+        "pos": [-0.04, 0.215, 0],
+        "size": [0.026, 0.03, 0.03],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "name": "label",
+        "group": "label",
+        "pos": [0, 0.095, -0.0335],
+        "size": [0.09, 0.11, 0.002],
+        "color": "#d8461c"
+      },
+      {
+        "type": "box",
+        "name": "label band",
+        "group": "label",
+        "pos": [0, 0.11, -0.0352],
+        "size": [0.09, 0.026, 0.0015],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "name": "label text",
+        "group": "label",
+        "pos": [0, 0.072, -0.0352],
+        "size": [0.06, 0.01, 0.0015],
+        "color": "#e6e0d3"
+      },
+      {
+        "type": "box",
+        "name": "gauge strip",
+        "group": "body",
+        "pos": [0.0555, 0.1, 0],
+        "size": [0.002, 0.16, 0.012],
+        "color": "#6b6b5a"
+      }
+    ]
+  }
+}

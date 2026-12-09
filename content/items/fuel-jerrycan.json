@@ -1,0 +1,145 @@
+{
+  "formatVersion": 13,
+  "id": "fuel-jerrycan",
+  "name": "Fuel jerrycan",
+  "shortName": "Jerrycan",
+  "type": "loot",
+  "size": [2, 3],
+  "value": 2800,
+  "weight": 12,
+  "rarity": "uncommon",
+  "category": "Industrial",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "name": "body",
+        "group": "body",
+        "pos": [0, 0.22, 0],
+        "size": [0.345, 0.44, 0.165],
+        "color": "#5a6340"
+      },
+      {
+        "type": "box",
+        "name": "seam",
+        "group": "body",
+        "pos": [0.1745, 0.22, 0],
+        "size": [0.004, 0.42, 0.03],
+        "color": "#3f4636"
+      },
+      {
+        "type": "box",
+        "name": "seam",
+        "group": "body",
+        "pos": [-0.1745, 0.22, 0],
+        "size": [0.004, 0.42, 0.03],
+        "color": "#3f4636"
+      },
+      {
+        "type": "box",
+        "name": "x",
+        "group": "body",
+        "pos": [0, 0.2, -0.0845],
+        "size": [0.32, 0.03, 0.004],
+        "color": "#3f4636",
+        "roll": 52
+      },
+      {
+        "type": "box",
+        "name": "x",
+        "group": "body",
+        "pos": [0, 0.2, -0.085],
+        "size": [0.32, 0.03, 0.004],
+        "color": "#3f4636",
+        "roll": -52
+      },
+      {
+        "type": "box",
+        "name": "x",
+        "group": "body",
+        "pos": [0, 0.2, 0.0845],
+        "size": [0.32, 0.03, 0.004],
+        "color": "#3f4636",
+        "roll": 52
+      },
+      {
+        "type": "box",
+        "name": "x",
+        "group": "body",
+        "pos": [0, 0.2, 0.085],
+        "size": [0.32, 0.03, 0.004],
+        "color": "#3f4636",
+        "roll": -52
+      },
+      {
+        "type": "box",
+        "name": "stencil",
+        "group": "body",
+        "pos": [0, 0.405, -0.084],
+        "size": [0.12, 0.022, 0.003],
+        "color": "#c9b860"
+      },
+      {
+        "type": "box",
+        "name": "handle post",
+        "group": "handles",
+        "pos": [-0.09, 0.46, 0],
+        "size": [0.024, 0.04, 0.03],
+        "color": "#3f4636"
+      },
+      {
+        "type": "box",
+        "name": "handle post",
+        "group": "handles",
+        "pos": [0, 0.46, 0],
+        "size": [0.024, 0.04, 0.03],
+        "color": "#3f4636"
+      },
+      {
+        "type": "box",
+        "name": "handle post",
+        "group": "handles",
+        "pos": [0.09, 0.46, 0],
+        "size": [0.024, 0.04, 0.03],
+        "color": "#3f4636"
+      },
+      {
+        "type": "box",
+        "name": "handle grip",
+        "group": "handles",
+        "pos": [0, 0.485, 0],
+        "size": [0.22, 0.014, 0.034],
+        "color": "#3f4636"
+      },
+      {
+        "type": "cylinder",
+        "name": "spout",
+        "group": "spout",
+        "pos": [0.135, 0.46, 0],
+        "radius": 0.024,
+        "height": 0.04,
+        "color": "#2b2d2f",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "name": "cap",
+        "group": "spout",
+        "pos": [0.135, 0.485, 0],
+        "radius": 0.027,
+        "height": 0.012,
+        "color": "#1d1f21",
+        "sides": 8
+      },
+      {
+        "type": "box",
+        "name": "lever",
+        "group": "spout",
+        "pos": [0.135, 0.472, -0.035],
+        "size": [0.02, 0.008, 0.05],
+        "color": "#8d8f91",
+        "pitch": -15
+      }
+    ]
+  }
+}

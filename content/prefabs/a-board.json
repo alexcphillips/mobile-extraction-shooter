@@ -1,0 +1,119 @@
+{
+  "formatVersion": 3,
+  "id": "a-board",
+  "name": "A-board sign",
+  "tags": ["shop"],
+  "colors": { "board": "#2f4a3a", "frame": "#6b5a48", "paint": "#ddd6c4", "header": "#c9a227" },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, -0.0107, -0.1019],
+      "size": [0.6, 0.98, 0.03],
+      "color": "board",
+      "pitch": 12
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.0007, -0.0823],
+      "size": [0.64, 0.96, 0.01],
+      "color": "frame",
+      "pitch": 12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7525, -0.055],
+      "size": [0.4, 0.06, 0.006],
+      "color": "header",
+      "pitch": 12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.5915, -0.0925],
+      "size": [0.44, 0.03, 0.006],
+      "color": "paint",
+      "pitch": 12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4741, -0.1174],
+      "size": [0.32, 0.03, 0.006],
+      "color": "paint",
+      "pitch": 12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3567, -0.1424],
+      "size": [0.4, 0.03, 0.006],
+      "color": "paint",
+      "pitch": 12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2393, -0.1673],
+      "size": [0.28, 0.03, 0.006],
+      "color": "paint",
+      "pitch": 12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.0107, 0.1019],
+      "size": [0.6, 0.98, 0.03],
+      "color": "board",
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.0007, 0.0823],
+      "size": [0.64, 0.96, 0.01],
+      "color": "frame",
+      "pitch": -12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7525, 0.055],
+      "size": [0.4, 0.06, 0.006],
+      "color": "header",
+      "pitch": -12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.5915, 0.0925],
+      "size": [0.44, 0.03, 0.006],
+      "color": "paint",
+      "pitch": -12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4741, 0.1174],
+      "size": [0.32, 0.03, 0.006],
+      "color": "paint",
+      "pitch": -12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3567, 0.1424],
+      "size": [0.4, 0.03, 0.006],
+      "color": "paint",
+      "pitch": -12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2393, 0.1673],
+      "size": [0.28, 0.03, 0.006],
+      "color": "paint",
+      "pitch": -12,
+      "collide": false
+    }
+  ]
+}

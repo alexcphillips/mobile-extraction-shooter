@@ -1,0 +1,137 @@
+{
+  "formatVersion": 3,
+  "id": "tank-container",
+  "name": "Tank container",
+  "tags": ["industrial", "port"],
+  "colors": {
+    "frame": "#3d4f6b",
+    "tank": "#c9c6bd",
+    "placard": "#d87a2a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-1.36, 0, -2.93],
+      "size": [0.2, 2.8, 0.2],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-1.36, 0, 2.93],
+      "size": [0.2, 2.8, 0.2],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [1.36, 0, -2.93],
+      "size": [0.2, 2.8, 0.2],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [1.36, 0, 2.93],
+      "size": [0.2, 2.8, 0.2],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-1.36, 0.05, 0],
+      "size": [0.16, 0.26, 5.66],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-1.36, 2.55, 0],
+      "size": [0.14, 0.2, 5.66],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.36, 0.05, 0],
+      "size": [0.16, 0.26, 5.66],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [1.36, 2.55, 0],
+      "size": [0.14, 0.2, 5.66],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, -2.93],
+      "size": [2.52, 0.26, 0.16],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.55, -2.93],
+      "size": [2.52, 0.2, 0.14],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.31, -2.1],
+      "size": [2.2, 0.35, 0.3],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, 2.93],
+      "size": [2.52, 0.26, 0.16],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.55, 2.93],
+      "size": [2.52, 0.2, 0.14],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.31, 2.1],
+      "size": [2.2, 0.35, 0.3],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -1.15, 0],
+      "pitch": 90,
+      "radius": 1.15,
+      "height": 5.2,
+      "sides": 12,
+      "color": "tank"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.6, 0],
+      "size": [0.7, 0.05, 3.2],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.6, 0],
+      "radius": 0.3,
+      "height": 0.12,
+      "sides": 8,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 1.9, 3.02],
+      "size": [0.4, 0.4, 0.02],
+      "color": "placard",
+      "collide": false
+    }
+  ]
+}

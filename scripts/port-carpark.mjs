@@ -1,6 +1,6 @@
 // The Port's car park (the user's call: the empty lot east of the Maintenance Facility, at the
 // junction of the long avenue, the center road and the south road), used by gen-port.mjs.
-// Shared parking for the facility, the Harbor Offices and the Back Lane, built as a one-level
+// Shared parking for the facility, the Ferry Terminal and the Back Lane, built as a one-level
 // deck that fills the lot from the facility's alley to the south road, so the lot stops being
 // an open square and the junction gets a fight beside it:
 //
@@ -13,7 +13,7 @@
 //   through a hole into the east aisle, rear doors to the junction. The hole is wider than the
 //   van, so a gap beside its nose is a way into the hall right at the loot.
 // - Three ways up, so the roof is never a trap: a walled stair core at the north-west corner
-//   (its outside door onto the avenue), another at the south-west corner (its door toward the
+//   (reached from the hall only), another at the south-west corner (its door toward the
 //   Back Lane), and the car ramp along the east wall, open to the hall below.
 // - The roof deck is open, at 3.2 m (a drop you can take), behind a waist-high parapet: an
 //   exposed perch over the junction and the facility's alley, seen from three roads. The core
@@ -30,7 +30,7 @@
 //   are too tall to climb from anything beside them (the deck's parapet included).
 //
 // Built in its own frame: x east, z south (the map's axes), origin at the deck's middle on
-// the ground. No loot yet: loot comes last, from the user.
+// the ground. Loot: scripts/port-loot.mjs.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
@@ -135,7 +135,7 @@ export function carPark({ C, at }) {
 
   // ------------------------------------------------------------ the shell
   // Stair cores: 2.2 m wide along the west wall, at both ends. Each flight is straight, its
-  // foot at the outer end (by the outside door) and its top on a landing at the core's inner
+  // foot at the outer end (by the south core's outside door) and its top on a landing at the core's inner
   // end, where a door opens onto the roof.
   const CW = 2.2;
   const CL = 9;
@@ -160,9 +160,9 @@ export function carPark({ C, at }) {
     // south wall: the south core's outside door, the vehicle exit
     { axis: 'x', c: HZ, at: -HX + CW / 2, w: 1.1, y: 0, h: 2.1, door: { color: steel } },
     { axis: 'x', c: HZ, at: 7, w: 5, y: 0, h: 2.6 },
-    // west wall (the alley): the north core's outside door (west of the barrier line), a
-    // walk-through gap just south of the facility's east door, past the skip, and a slit
-    { axis: 'z', c: -HX, at: -HZ + 0.9, w: 1.1, y: 0, h: 2.1, door: { color: steel } },
+    // west wall (the alley): a walk-through gap just south of the facility's east door, past
+    // the skip, and a slit. The north core has no outside door (the user's call): it's
+    // reached from the hall.
     { axis: 'z', c: -HX, at: 3.4, w: 2.2, y: 0, h: 2.6 },
     { axis: 'z', c: -HX, at: -2.6, w: 2.2, y: 1.1, h: 0.8 },
     // the cores' doors into the hall (at their feet) and onto the roof (at their tops)
@@ -178,7 +178,14 @@ export function carPark({ C, at }) {
   const sides = facadeSides({ HX, HZ, CW, RAMP_FOOT, openings });
   for (const sd of sides)
     for (const [a, b] of sd.vents)
-      openings.push({ axis: sd.axis, c: sd.c, at: (a + b) / 2, w: b - a, y: VENT[0], h: VENT[1] - VENT[0] });
+      openings.push({
+        axis: sd.axis,
+        c: sd.c,
+        at: (a + b) / 2,
+        w: b - a,
+        y: VENT[0],
+        h: VENT[1] - VENT[0],
+      });
   out.push(
     ...roomWalls({
       floor: inside,
@@ -366,7 +373,8 @@ function carParkLook({ HX, HZ, CW, CL, cores, sides, RAMP_TOP, openings }) {
 
   // ---- the facade
   for (const sd of sides) {
-    for (const [a, b] of clear(sd, sd.a, sd.b, 2.75, 3.25)) skin(sd, a, b, 2.75, 3.25, 0.06, PRECAST.slab);
+    for (const [a, b] of clear(sd, sd.a, sd.b, 2.75, 3.25))
+      skin(sd, a, b, 2.75, 3.25, 0.06, PRECAST.slab);
     skin(sd, sd.a, sd.b, PARAPET, PARAPET + 0.08, 0.05, PRECAST.coping);
     for (const m of sd.pilasters)
       skin(sd, m - 0.22, m + 0.22, 0, PARAPET, 0.12, PRECAST.column, { collide: true });
@@ -383,7 +391,9 @@ function carParkLook({ HX, HZ, CW, CL, cores, sides, RAMP_TOP, openings }) {
     const so = c.dir > 0 ? -1 : 1;
     const B = 0.04;
     // the outer end, full height, round the south tower's door
-    const door = openings.find((o) => o.axis === 'x' && Math.abs(o.c - outer) < 1e-6 && o.at > x0 && o.at < x1);
+    const door = openings.find(
+      (o) => o.axis === 'x' && Math.abs(o.c - outer) < 1e-6 && o.at > x0 && o.at < x1,
+    );
     const fo = outer + so * 0.1;
     const [o0, o1] = so < 0 ? [fo - B, fo] : [fo, fo + B];
     if (door) {
@@ -392,9 +402,23 @@ function carParkLook({ HX, HZ, CW, CL, cores, sides, RAMP_TOP, openings }) {
       d(door.at - door.w / 2, o0, door.at + door.w / 2, o1, door.h, CORE, PRECAST.brick);
     } else d(x0 - 0.1, o0, x1 + 0.1, o1, 0, CORE, PRECAST.brick);
     const [g0, g1] = so < 0 ? [fo - B - 0.03, fo - B] : [fo + B, fo + B + 0.03];
-    d((x0 + x1) / 2 - 0.3, g0, (x0 + x1) / 2 + 0.3, g1, door ? 2.6 : 0.9, CORE - 0.4, PRECAST.glass);
+    d(
+      (x0 + x1) / 2 - 0.3,
+      g0,
+      (x0 + x1) / 2 + 0.3,
+      g1,
+      door ? 2.6 : 0.9,
+      CORE - 0.4,
+      PRECAST.glass,
+    );
     // the west face (the alley), round the north tower's door
-    const wdoor = openings.find((o) => o.axis === 'z' && Math.abs(o.c + HX) < 1e-6 && o.at > Math.min(z0, z1) && o.at < Math.max(z0, z1));
+    const wdoor = openings.find(
+      (o) =>
+        o.axis === 'z' &&
+        Math.abs(o.c + HX) < 1e-6 &&
+        o.at > Math.min(z0, z1) &&
+        o.at < Math.max(z0, z1),
+    );
     const wx = [-HX - 0.1 - B, -HX - 0.1];
     if (wdoor) {
       d(wx[0], z0, wx[1], wdoor.at - wdoor.w / 2, 0, CORE, PRECAST.brick);
@@ -428,7 +452,14 @@ function carParkLook({ HX, HZ, CW, CL, cores, sides, RAMP_TOP, openings }) {
   // the pylon at the junction corner: a post and a blue board facing north and south (the
   // junction and the south road), a white P on each face
   const [px, pz] = [HX + 1.3, -HZ - 1.3];
-  put({ type: 'cylinder', pos: [px, 0, pz], radius: 0.09, height: 5.2, color: PRECAST.black, sides: 8 });
+  put({
+    type: 'cylinder',
+    pos: [px, 0, pz],
+    radius: 0.09,
+    height: 5.2,
+    color: PRECAST.black,
+    sides: 8,
+  });
   d(px - 0.75, pz - 0.08, px + 0.75, pz + 0.08, 3.6, 5.1, PRECAST.sign);
   for (const s of [1, -1]) {
     // the viewer's right on the south face (s 1) is +x, on the north face −x
@@ -449,7 +480,8 @@ function carParkLook({ HX, HZ, CW, CL, cores, sides, RAMP_TOP, openings }) {
   const ent = openings.find((o) => o.axis === 'z' && Math.abs(o.c - HX) < 1e-6 && o.y === 0);
   const ef = HX + 0.1;
   d(ef + 0.06, ent.at - 2.6, ef + 0.16, ent.at + 2.6, 3.35, 4.2, PRECAST.sign);
-  const east = (u0, u1, v0, v1) => d(ef + 0.16, ent.at - u1, ef + 0.17, ent.at - u0, v0, v1, PRECAST.white);
+  const east = (u0, u1, v0, v1) =>
+    d(ef + 0.16, ent.at - u1, ef + 0.17, ent.at - u0, v0, v1, PRECAST.white);
   letterP(east, -2.35, 3.5, 0.55);
   east(-1.5, 2.2, 3.85, 3.95);
   east(-1.5, 1.2, 3.6, 3.7);
@@ -458,7 +490,8 @@ function carParkLook({ HX, HZ, CW, CL, cores, sides, RAMP_TOP, openings }) {
     const a = ent.at - 2.5 + j * 0.5;
     d(bar[0], a, bar[1], a + 0.5, 2.25, 2.4, j % 2 ? PRECAST.black : PRECAST.yellow);
   }
-  for (const z of [ent.at - 2.3, ent.at + 2.3]) d(ef, z - 0.03, bar[1], z + 0.03, 2.4, 2.45, PRECAST.black);
+  for (const z of [ent.at - 2.3, ent.at + 2.3])
+    d(ef, z - 0.03, bar[1], z + 0.03, 2.4, 2.45, PRECAST.black);
 
   // ---- inside: column guards, ceiling lights, bay lines
   for (const x of [-5.6, 4.6])
@@ -467,22 +500,76 @@ function carParkLook({ HX, HZ, CW, CL, cores, sides, RAMP_TOP, openings }) {
       d(x - 0.28, z - 0.28, x + 0.28, z + 0.28, 0.42, 0.58, PRECAST.black);
     }
   for (const x of [-8, 7.5])
-    for (let z = -11; z <= 11; z += 5.5) d(x - 0.15, z - 0.7, x + 0.15, z + 0.7, ROOF - SLAB - 0.05, ROOF - SLAB - 0.01, PRECAST.light);
+    for (let z = -11; z <= 11; z += 5.5)
+      d(
+        x - 0.15,
+        z - 0.7,
+        x + 0.15,
+        z + 0.7,
+        ROOF - SLAB - 0.05,
+        ROOF - SLAB - 0.01,
+        PRECAST.light,
+      );
   const lines = (x0, x1, zs, y) => {
     for (const z of zs) d(x0, z - 0.05, x1, z + 0.05, y, y + 0.012, PRECAST.line);
   };
   const FL = 0.05; // over the drawn floor's top
   const zs = [-11.7, -9.1, -6.5, -3.9, -1.3, 1.3, 3.9, 6.5, 9.1];
-  lines(-15.2, -11, zs.filter((z) => z > -4.6 && z < 4.6), FL); // along the west wall, between the towers
+  lines(
+    -15.2,
+    -11,
+    zs.filter((z) => z > -4.6 && z < 4.6),
+    FL,
+  ); // along the west wall, between the towers
   lines(-5.3, -0.6, zs, FL);
   lines(-0.4, 4.3, zs, FL);
   d(-0.55, -12, -0.45, 10.5, FL, FL + 0.012, PRECAST.line); // the double row's spine
-  lines(9.6, 13.3, zs.filter((z) => z > RAMP_TOP + 0.5), FL);
+  lines(
+    9.6,
+    13.3,
+    zs.filter((z) => z > RAMP_TOP + 0.5),
+    FL,
+  );
   // on the roof: the same rows, over the slab's top
   const RY = ROOF + 0.01;
-  lines(-15, -10.6, zs.filter((z) => z > -4.4 && z < 4.4), RY);
+  lines(
+    -15,
+    -10.6,
+    zs.filter((z) => z > -4.4 && z < 4.4),
+    RY,
+  );
   lines(-5.3, -0.6, zs, RY);
   lines(-0.4, 4.3, zs, RY);
   lines(4.6, 9.2, zs, RY);
+  return out;
+}
+
+/**
+ * The low wall along the bus apron's south edge, where the car park's paving meets the open
+ * grass toward the harbor street (the user's call), in map coordinates. Waist-high, so it's
+ * cover you crouch behind and vault, not a climb; gaps for the AI. The parked bus's nose
+ * stands out over the edge in a break in it, the gap beside its flank a hidden crossing. It starts east of the smokehouse's back gap so that route stays clear,
+ * and stops short of the south road's verge. The paving runs out to it and under it.
+ */
+export function carParkEdgeWall({ color, top }) {
+  const out = [];
+  const Z0 = 273.2;
+  const Z1 = 273.5;
+  // the apron's paving carried out to the wall, 1 cm under the map's paving, in its color
+  out.push({
+    id: 'carpark-edge-paving',
+    ...box(208.6, 271.9, 233, Z0 + 0.15, 0, top - 0.01, color, { collide: false }),
+  });
+  for (const [k, [x0, x1]] of [
+    [209, 216.3],
+    [220.6, 226.5],
+    [228.3, 232.6],
+  ].entries()) {
+    out.push({ id: `carpark-edge-wall-${k + 1}`, ...box(x0, Z0, x1, Z1, 0, 0.9, '#a8a398') });
+    out.push({
+      id: `carpark-edge-wall-${k + 1}-coping`,
+      ...drawn(x0 - 0.04, Z0 - 0.04, x1 + 0.04, Z1 + 0.04, 0.9, 0.97, '#8c8780'),
+    });
+  }
   return out;
 }

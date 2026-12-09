@@ -1,0 +1,145 @@
+{
+  "formatVersion": 3,
+  "id": "flatbed-trailer",
+  "name": "Flatbed trailer",
+  "tags": ["vehicle", "industrial"],
+  "colors": {
+    "deck": "#4f5357",
+    "chassis": "#2f3235",
+    "tire": "#232527",
+    "stripe": "#c99a2e",
+    "lamp": "#c23a2a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 1.2, 0], "size": [2.5, 0.25, 13], "color": "deck" },
+    { "type": "box", "pos": [-0.5, 0.95, 0], "size": [0.2, 0.25, 12.8], "color": "chassis" },
+    { "type": "box", "pos": [0.5, 0.95, 0], "size": [0.2, 0.25, 12.8], "color": "chassis" },
+    {
+      "type": "cylinder",
+      "pos": [-0.95, 0.2, -5.6],
+      "radius": 0.5,
+      "height": 0.6,
+      "color": "tire",
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.95, 0.2, -5.6],
+      "radius": 0.5,
+      "height": 0.6,
+      "color": "tire",
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.95, 0.2, -4.4],
+      "radius": 0.5,
+      "height": 0.6,
+      "color": "tire",
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.95, 0.2, -4.4],
+      "radius": 0.5,
+      "height": 0.6,
+      "color": "tire",
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.95, 0.2, -3.2],
+      "radius": 0.5,
+      "height": 0.6,
+      "color": "tire",
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.95, 0.2, -3.2],
+      "radius": 0.5,
+      "height": 0.6,
+      "color": "tire",
+      "roll": 90
+    },
+    { "type": "box", "pos": [-0.95, 0, 4], "size": [0.16, 0.95, 0.2], "color": "chassis" },
+    { "type": "box", "pos": [0.95, 0, 4], "size": [0.16, 0.95, 0.2], "color": "chassis" },
+    {
+      "type": "box",
+      "pos": [-1.27, 1.22, 0],
+      "size": [0.04, 0.16, 12.9],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.27, 1.22, 0],
+      "size": [0.04, 0.16, 12.9],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, -6.525],
+      "size": [2.4, 0.35, 0.05],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 1.45, -5],
+      "size": [0.06, 0.65, 0.06],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 1.45, -5],
+      "size": [0.06, 0.65, 0.06],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 1.45, -1.5],
+      "size": [0.06, 0.65, 0.06],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 1.45, -1.5],
+      "size": [0.06, 0.65, 0.06],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 1.45, 2.3],
+      "size": [0.06, 0.65, 0.06],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 1.45, 2.3],
+      "size": [0.06, 0.65, 0.06],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 1.45, 5.8],
+      "size": [0.06, 0.65, 0.06],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 1.45, 5.8],
+      "size": [0.06, 0.65, 0.06],
+      "color": "chassis",
+      "collide": false
+    }
+  ]
+}

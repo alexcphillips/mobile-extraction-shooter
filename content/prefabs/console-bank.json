@@ -1,0 +1,122 @@
+{
+  "formatVersion": 3,
+  "id": "console-bank",
+  "name": "Console bank",
+  "tags": ["office"],
+  "colors": {
+    "body": "#3d4148",
+    "top": "#5a5f66",
+    "dark": "#1d1e21",
+    "glow": "#58c0a0"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [3.6, 0.74, 0.9],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.74, -0.05],
+      "size": [3.6, 0.04, 0.95],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.78, 0.3],
+      "size": [3.5, 0.18, 0.3],
+      "color": "body",
+      "pitch": -25,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.82, 0.3],
+      "size": [0.9, 0.12, 0.02],
+      "color": "glow",
+      "pitch": -25,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.8, -0.25],
+      "size": [0.62, 0.42, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.84, -0.225],
+      "size": [0.56, 0.34, 0.01],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.78, 0.05],
+      "size": [0.45, 0.02, 0.15],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.82, 0.3],
+      "size": [0.9, 0.12, 0.02],
+      "color": "glow",
+      "pitch": -25,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, -0.25],
+      "size": [0.62, 0.42, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.84, -0.225],
+      "size": [0.56, 0.34, 0.01],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.78, 0.05],
+      "size": [0.45, 0.02, 0.15],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 0.82, 0.3],
+      "size": [0.9, 0.12, 0.02],
+      "color": "glow",
+      "pitch": -25,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 0.8, -0.25],
+      "size": [0.62, 0.42, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 0.84, -0.225],
+      "size": [0.56, 0.34, 0.01],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 0.78, 0.05],
+      "size": [0.45, 0.02, 0.15],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

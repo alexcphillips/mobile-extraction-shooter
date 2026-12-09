@@ -293,6 +293,8 @@ export const AI = {
   giveUp: 45,
   /** Waypoints count as reached this close; the end of a path at `arrive`. */
   waypoint: 0.5,
+  /** ...and only this close in height: not from the floor above or below (2026-12-08). */
+  waypointRise: 1.2,
   arrive: 0.7,
   /** Patrol points walked through (no wait) count as reached this close, so it doesn't slow. */
   passBy: 1.2,
@@ -542,6 +544,50 @@ export const JUG = {
  * An enemy breathing or muttering (AI-8, Jug): a voice line the client plays from its
  * type's voice, if it has one.
  */
+/**
+ * Ambushes (PT-16, the Captain: skill.ambush) and the crew driving targets onto them
+ * (skill.drive). Distances in meters.
+ */
+export const AMBUSH = {
+  /** The corner it watches is at least this far along its target's way to it. */
+  near: 5,
+  /** Its spot is this far from the corner, min and max. */
+  range: [4, 13] as const,
+  /** Spots tried round the corner: three rings of a third each, near to far. */
+  samples: 36,
+  /** At least this many degrees off the way on from the corner: side-on, not down its line. */
+  side: 25,
+  /** Seconds holding an ambush before it pushes (or, falling back, plans again). */
+  hold: 15,
+  /** A fix this far from the one it planned on plans again at once... */
+  drift: 8,
+  /** ...and it keeps its spot if the new corner is within this of the old. */
+  sameCorner: 2.5,
+  /** Once in place, aimed at the corner, it reacts this much quicker (of its reaction). */
+  ready: 0.45,
+  /** Falling back (a crew member down, or badly hurt): its spot this much further from the target. */
+  back: 8,
+  /** Badly hurt: below this fraction of its health. */
+  hurt: 0.5,
+  /**
+   * Pushing (an ambush held its time with its target aboard and unseen): each bound goes to
+   * the next corner on its way to the target at least boundMin along it, or, on a straight
+   * way, at most boundMax; never closer to the target than boundStop.
+   */
+  boundMin: 4,
+  boundMax: 10,
+  boundStop: 6,
+  /** Its spot this far back from the corner, round which it watches the stretch past it. */
+  cornerBack: 1,
+  /** Seconds holding each new angle before the next bound, min and max. */
+  boundHold: [2.5, 5] as const,
+  /** Seconds before trying again when no spot was found. */
+  retry: 2,
+  /** The crew keep this far off the line their leader watches, at this cost per node in it. */
+  shun: 3,
+  shunCost: 8,
+} as const;
+
 export interface VoiceEvent {
   type: 'voice';
   by: EntityId;
@@ -586,6 +632,8 @@ export type AiActivity =
   | 'peek' // alert: out of cover to look for you again
   | 'suppress' // alert, a squad member (AI-5): holding, firing at where it lost you
   | 'flank' // alert, a squad member (AI-5): going to a spot that sees where it lost you from the side
+  | 'ambush' // alert, skill.ambush (PT-16): going to, or holding, a spot watching the corner you'll come round
+  | 'advance' // alert, skill.ambush (PT-16): working toward you corner by corner, holding each new angle
   | 'hold' // alert, can't reach you: holding a way up
   | 'loiter' // alert, can't reach you: moving to another spot near the way up
   | 'search' // walking to a spot to check
@@ -841,6 +889,55 @@ export interface AiState {
   passive?: boolean;
   /** Its hits do no damage (health.ts woundZone), but are hits in every other way. */
   harmless?: boolean;
+  /**
+   * Its ground to sense (PT-16, skill.aboard): its spawn's zone's outline, as flat x, z.
+   * Missing is none.
+   */
+  ground?: number[];
+  /** Seconds to its next fix on someone on its ground (skill.aboard). Missing is now. */
+  fixIn?: number;
+  /** Its target was on its ground at the last fix, so more are coming. Missing is false. */
+  fixed?: boolean;
+  /**
+   * The ambush it's setting or holding (skill.ambush, PT-16): its spot (x, y, z), the
+   * corner it watches (px, py, pz), where its target was known to be when it planned it
+   * (fx, fz), whether it's in place, and its squad's living count then. Null or missing
+   * when none.
+   */
+  ambush?: {
+    x: number;
+    y: number;
+    z: number;
+    px: number;
+    py: number;
+    pz: number;
+    fx: number;
+    fz: number;
+    set: boolean;
+    crew: number;
+  } | null;
+  /** Seconds before it may plan another ambush, having found no spot. Missing is any time. */
+  ambushAgain?: number;
+  /**
+   * An ambusher out of bounds to make, its target still unseen (PT-16): closing in on where
+   * it's known to be, walking and aimed, until it sees it. Missing is false.
+   */
+  closeIn?: boolean;
+  /**
+   * Its current bound toward its target (skill.ambush, PT-16): the spot at the next corner
+   * (x, y, z), the stretch past it it watches from there (lx, ly, lz), whether it's there,
+   * and its squad's living count when it set off. Null or missing when none.
+   */
+  bound?: {
+    x: number;
+    y: number;
+    z: number;
+    lx: number;
+    ly: number;
+    lz: number;
+    set: boolean;
+    crew: number;
+  } | null;
 }
 
 export type Quirk = 'stop' | 'crouch' | 'sprint';
@@ -1073,6 +1170,7 @@ export function updateAi(
         if (!ai.deaf && !ai.passive) listenForSteps(state, c, ai, items);
         if (!ai.deaf && !ai.passive) listenForHands(state, c, ai);
         if (ai.squad !== undefined) shareTarget(state, c, ai);
+        if (ai.ground && ai.skill.aboard && !ai.passive) senseAboard(state, c, ai, nav);
         if (ai.quarry) track(state, c, ai);
         if (ai.awareness === 'alert') considerThrow(state, c, ai, world, items);
         // Out in the open on the way out (skill.sprints): sprinting across it.
@@ -1181,10 +1279,24 @@ function look(
       }
     }
     if (ai.seesTarget && !saw) {
+      ai.closeIn = false;
       // Back in sight. Where it last saw you (focus, still) it's ready for; somewhere
       // else after a while takes a fresh reaction, and aim off by about how far you went.
       const moved = Math.hypot(target.x - ai.focusX, target.z - ai.focusZ);
-      if (ai.unseen > AI.reacquire && moved > AI.relocated) {
+      if (
+        (ai.activity === 'ambush' && ai.ambush?.set) ||
+        (ai.activity === 'advance' && ai.bound?.set)
+      ) {
+        // In place on an ambush (PT-16), aimed at the corner you came round: quicker, and
+        // its aim already near where you appear.
+        ai.reaction = reactionTo(ai, target) * AMBUSH.ready;
+        ai.aimError = Math.min(
+          Math.max(ai.aimError, ai.skill.aimSettled * DEG),
+          (ai.skill.aimError + ai.skill.aimSettled) * 0.5 * DEG,
+        );
+        ai.ambush = null;
+        ai.bound = null;
+      } else if (ai.unseen > AI.reacquire && moved > AI.relocated) {
         const d = Math.max(1, Math.hypot(target.x - c.x, target.z - c.z));
         ai.reaction = reactionTo(ai, target);
         ai.aimError = Math.max(
@@ -1343,6 +1455,8 @@ function sprintFar(ai: AiState, d: number, from: number): void {
  */
 function onGround(ai: AiState, x: number, z: number, beyond = 0): boolean {
   if (ai.skill.territory === undefined) return true;
+  // A ground to sense (PT-16, the ship) is its ground all over, whatever its patrol.
+  if (ai.ground && insideOutline(ai.ground, x, z)) return true;
   const r = ai.skill.territory + beyond;
   const p = ai.patrol;
   if (p.length === 0) return Math.hypot(x - ai.homeX, z - ai.homeZ) <= r;
@@ -1957,6 +2071,9 @@ function suspect(
  * target, seen now, with a fresh reaction and the squad's plan made afresh.
  */
 function turnOn(ai: AiState, e: Character): void {
+  ai.ambush = null;
+  ai.bound = null;
+  ai.closeIn = false;
   ai.target = e.id;
   ai.seesTarget = true;
   ai.unseen = 0;
@@ -2045,6 +2162,7 @@ function startSearch(state: SimState, ai: AiState): void {
  * up at the nearest point; otherwise it carries on from patrolIndex.
  */
 function calmDown(c: Character, ai: AiState, resume = true): void {
+  ai.closeIn = false;
   ai.awareness = 'unaware';
   ai.notice = 0;
   ai.target = 0;
@@ -2089,6 +2207,7 @@ function behave(
 ): void {
   ai.timer -= DT;
   if (ai.stagger) ai.stagger = Math.max(0, ai.stagger - DT);
+  if (ai.ambushAgain) ai.ambushAgain = Math.max(0, ai.ambushAgain - DT);
   let faceYaw = c.yaw;
   let facePitch = 0;
   let turn: number = ai.awareness === 'unaware' ? AI.turnRate : AI.alertTurnRate;
@@ -2271,13 +2390,25 @@ function behave(
           } else if (hunting) {
             followTrail(state, c, ai, world);
           } else if (
+            // Set up on the corner it'll come round rather than walk at it (PT-16); with
+            // no search left this tick, waiting for the next rather than pushing.
+            // No spot for one: working its way to you a corner at a time instead.
+            ai.skill.ambush &&
+            !ai.closeIn &&
+            ai.unseen >= AI.intuition &&
+            !ai.ambushAgain &&
+            (setAmbush(state, c, ai, world, nav) || !ai.ambushAgain || pushOn(state, c, ai, nav))
+          ) {
+            break;
+          } else if (
             ai.squad !== undefined &&
             !ai.planned &&
+            !(ai.skill.drive && ai.fixed) &&
             ai.unseen >= AI.intuition &&
             takePart(state, c, ai, world, nav)
           ) {
             break;
-          } else if (ai.unseen >= (ai.push ? AI.loseTrack : AI.holdAngle)) {
+          } else if (!ai.fixed && ai.unseen >= (ai.push ? AI.loseTrack : AI.holdAngle)) {
             searchOrReturn(state, c, ai);
             break;
           }
@@ -2442,6 +2573,8 @@ function behave(
       case 'suppress':
         if (ai.seesTarget) backToFight(state, ai);
         else if (pinnedFlank(state, c, ai, world, nav)) break;
+        // An ambusher holding (PT-16): onto a corner as soon as it finds one.
+        else if (ai.skill.ambush && !ai.ambushAgain && setAmbush(state, c, ai, world, nav)) break;
         else if (ai.timer <= 0 || !heldWeapon(c)) searchOrReturn(state, c, ai);
         else if (ai.vantage) {
           // Moving to where its rounds will reach, aimed at where it lost its target.
@@ -2520,6 +2653,133 @@ function behave(
         ai.input.aim = true;
         reloadIfLow(state, c, items, 1);
         if (ai.timer <= 0) searchOrReturn(state, c, ai);
+        break;
+      }
+      case 'ambush': {
+        const target = entityById(state, ai.target);
+        const a = ai.ambush;
+        if (!target || target.health.dead) {
+          ai.ambush = null;
+          calmDown(c, ai);
+          break;
+        }
+        if (ai.seesTarget || !a) {
+          backToFight(state, ai);
+          break;
+        }
+        // Time's up, or a fix puts its target well off where it planned from: planned
+        // again, keeping its spot if you'd still come round the same corner. Time's up
+        // with its target gone from its ground: searching (or back to its patrol).
+        const drift = Math.hypot(ai.focusX - a.fx, ai.focusZ - a.fz) > AMBUSH.drift;
+        if (ai.timer <= 0 && !drift && !ai.fixed) {
+          ai.ambush = null;
+          searchOrReturn(state, c, ai);
+          break;
+        }
+        // Held long enough with its target still aboard and unseen: it goes to it, corner
+        // by corner, unless the fight is going against it.
+        if (ai.timer <= 0 && !drift && !fallingBack(state, c, ai, a.crew)) {
+          if (startBound(state, c, ai, nav)) break;
+          if (!ai.ambushAgain) break; // no search left this tick
+        }
+        if (ai.timer <= 0 || drift) {
+          ai.ambushAgain = 0;
+          if (setAmbush(state, c, ai, world, nav)) {
+            const b = ai.ambush!;
+            if (Math.hypot(b.px - a.px, b.pz - a.pz) < AMBUSH.sameCorner)
+              ai.ambush = { ...a, fx: b.fx, fz: b.fz, crew: b.crew };
+          } else if (ai.ambushAgain) {
+            // No better one found: it keeps this one a while longer.
+            ai.ambushAgain = 0;
+            ai.timer = AMBUSH.hold / 2;
+            a.fx = ai.focusX;
+            a.fz = ai.focusZ;
+          }
+          // Else no search left this tick: on as it was, planning again next tick.
+        }
+        const now = ai.ambush!;
+        const across = Math.hypot(now.px - c.x, now.pz - c.z);
+        faceYaw = yawTo(c, now.px, now.pz);
+        facePitch = Math.atan2(now.py + AI.watchHeight - eyeHeight(c), across);
+        if (!now.set) {
+          // Out of its target's sight: sprints there, then comes up on it aimed.
+          // Sprinting only to a spot no nearer its target than it is: never a run at you.
+          const off = Math.hypot(now.x - c.x, now.z - c.z);
+          const toward =
+            Math.hypot(now.x - ai.focusX, now.z - ai.focusZ) <
+            Math.hypot(c.x - ai.focusX, c.z - ai.focusZ);
+          const far = off > TACTICS.sprintFrom && !toward;
+          const r = moveTo(state, c, ai, nav, now.x, now.y, now.z, AI.walkPace, !far, 0.4);
+          if (r === 'moving') {
+            if (far) {
+              faceYaw = moveYaw;
+              facePitch = 0;
+              ai.input.sprint = true;
+            } else ai.input.aim = true;
+            break;
+          }
+          if (r === 'failed') {
+            ai.ambush = null;
+            ai.ambushAgain = AMBUSH.retry;
+            backToFight(state, ai);
+            break;
+          }
+          now.set = true;
+          ai.hasGoal = false;
+        }
+        ai.input.aim = true;
+        reloadIfLow(state, c, items, 1);
+        break;
+      }
+      case 'advance': {
+        const target = entityById(state, ai.target);
+        const b = ai.bound;
+        if (!target || target.health.dead) {
+          ai.bound = null;
+          calmDown(c, ai);
+          break;
+        }
+        if (ai.seesTarget || !b) {
+          ai.bound = null;
+          backToFight(state, ai);
+          break;
+        }
+        // Aimed down the stretch it's working toward, walking: never a run at you.
+        faceYaw = yawTo(c, b.lx, b.lz);
+        facePitch = Math.atan2(
+          b.ly + AI.watchHeight - eyeHeight(c),
+          Math.hypot(b.lx - c.x, b.lz - c.z),
+        );
+        ai.input.aim = true;
+        if (!b.set) {
+          const r = moveTo(state, c, ai, nav, b.x, b.y, b.z, AI.walkPace, true, 0.5);
+          if (r === 'moving') break;
+          if (r === 'failed') {
+            ai.bound = null;
+            backToFight(state, ai);
+            break;
+          }
+          b.set = true;
+          ai.hasGoal = false;
+          ai.timer = nextRange(state.rng, AMBUSH.boundHold[0], AMBUSH.boundHold[1]);
+          break;
+        }
+        reloadIfLow(state, c, items, 1);
+        if (ai.timer > 0) break;
+        // Lost a man or badly hurt on the way: back to an ambush, further back.
+        if (fallingBack(state, c, ai, b.crew)) {
+          ai.bound = null;
+          ai.ambushAgain = 0;
+          if (!setAmbush(state, c, ai, world, nav)) backToFight(state, ai);
+          break;
+        }
+        // Gone from its ground: searching (or back to its patrol). Else the next bound.
+        if (!ai.fixed && ai.unseen > AI.loseTrack) {
+          ai.bound = null;
+          searchOrReturn(state, c, ai);
+          break;
+        }
+        if (!pushOn(state, c, ai, nav)) backToFight(state, ai);
         break;
       }
       case 'hold': {
@@ -3623,6 +3883,335 @@ function findFlank(
   return best < Infinity;
 }
 
+// ------------------------------------------------------------------- ambushes (PT-16)
+
+/** Whether (x, z) is inside an outline given as flat x, z (even-odd rule). */
+function insideOutline(points: readonly number[], x: number, z: number): boolean {
+  let inside = false;
+  for (let i = 0, j = points.length - 2; i < points.length; j = i, i += 2) {
+    const xi = points[i]!;
+    const zi = points[i + 1]!;
+    const xj = points[j]!;
+    const zj = points[j + 1]!;
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+/**
+ * Knowing who is on its ground (skill.aboard): every so often, a rough fix on a player
+ * inside its ground's outline (its target first, else the nearest), off by up to the
+ * skill's fuzz. The first alerts it; while it's fighting them out of sight, each one is
+ * where it thinks they are. With nobody there, no fix, and in time it loses them as usual.
+ */
+function senseAboard(state: SimState, c: Character, ai: AiState, nav: NavGrid): void {
+  ai.fixIn = (ai.fixIn ?? 0) - PERCEIVE_DT;
+  if (ai.fixIn > 0) return;
+  const sense = ai.skill.aboard!;
+  ai.fixIn = sense.every;
+  let best: Character | null = null;
+  let bestD = Infinity;
+  for (const e of state.entities) {
+    if (e.ai || e.health.dead || e.admin?.peaceful) continue;
+    if (!insideOutline(ai.ground!, e.x, e.z)) continue;
+    const d = e.id === ai.target ? -1 : Math.hypot(e.x - c.x, e.z - c.z);
+    if (d < bestD) {
+      bestD = d;
+      best = e;
+    }
+  }
+  ai.fixed = !!best && (ai.awareness !== 'alert' || best.id === ai.target);
+  if (!best) return;
+  // Fighting someone else (an AI it met): that fight first.
+  if (ai.awareness === 'alert' && best.id !== ai.target && ai.target !== 0) {
+    const t = entityById(state, ai.target);
+    if (t && !t.health.dead) return;
+  }
+  // Somewhere they could be: on ground walkable to where they are (not through the wall
+  // of the passage they're in), else nearer them each try.
+  const at = nav.nearest(best.x, best.y, best.z);
+  let x = best.x;
+  let z = best.z;
+  for (let t = 0; t < 4; t++) {
+    const r = sense.fuzz * Math.sqrt(nextFloat(state.rng)) * (1 - t / 4);
+    const turn = nextFloat(state.rng) * Math.PI * 2;
+    const tx = best.x + Math.cos(turn) * r;
+    const tz = best.z + Math.sin(turn) * r;
+    const n = nav.nearest(tx, best.y, tz);
+    if (at >= 0 && n >= 0 && nav.component[n] !== nav.component[at]) continue;
+    x = n >= 0 ? nav.nodeX(n) : tx;
+    z = n >= 0 ? nav.nodeZ(n) : tz;
+    break;
+  }
+  if (ai.awareness !== 'alert' || ai.target !== best.id) {
+    alarm(ai, best, x, best.y, z);
+    ai.fixed = true;
+  } else if (!ai.seesTarget) {
+    setFocus(ai, x, best.y, z);
+    ai.seenX = x;
+    ai.seenY = best.y;
+    ai.seenZ = z;
+    // Still on it: not giving up between fixes, and closing in again (skill.sprints).
+    ai.unseen = Math.min(ai.unseen, AI.intuition);
+    ai.push = true;
+    if (ai.skill.drive) {
+      ai.aggro = true;
+      ai.planned = true;
+    }
+  }
+}
+
+// setAmbush's scratch: its target's way to it, as flat x, y, z.
+const ambushWay: number[] = [];
+
+/**
+ * Plans an ambush (skill.ambush): the way its target (where it's known to be, its focus)
+ * would come to it, the last corner on that way at least AMBUSH.near from it, and a spot
+ * that sees that corner from the side while hidden from the stretch before it, so the
+ * target walks round into its sights. Falling back (its squad has lost someone since the
+ * last one, or it's badly hurt), the spot is further from the target than it is. Off its
+ * ground (skill.anchored) it doesn't go. False (and a wait before trying again) with no
+ * corner or spot, or a tick's wait for a path or cover search.
+ */
+function setAmbush(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  world: CollisionWorld,
+  nav: NavGrid,
+): boolean {
+  if (plansLeft <= 0 || coversLeft <= 0) return false;
+  const from = nav.nearest(ai.focusX, ai.focusY, ai.focusZ);
+  const here = nav.nearest(c.x, c.y, c.z);
+  ai.ambushAgain = AMBUSH.retry;
+  if (from < 0 || here < 0 || nav.component[from] !== nav.component[here]) return false;
+  plansLeft--;
+  coversLeft--;
+  if (findPath(nav, from, here, ambushWay) === 'none') return false;
+  const n = ambushWay.length / 3;
+  if (n < 3) return false;
+  // Falling back: a crew member down since the last ambush or bound, or badly hurt.
+  const crew = crewCount(state, ai);
+  const back = fallingBack(state, c, ai, ai.ambush?.crew ?? ai.bound?.crew);
+  // The corner: from its end, back along the way to the first waypoint far enough off
+  // (falling back, the last one before it: the target comes through where it stands).
+  let k = n - 2;
+  let along = 0;
+  if (!back) {
+    for (; k >= 1; k--) {
+      const i = k * 3;
+      along += Math.hypot(ambushWay[i + 3]! - ambushWay[i]!, ambushWay[i + 5]! - ambushWay[i + 2]!);
+      if (along >= AMBUSH.near) break;
+    }
+    if (k < 1) return false;
+  }
+  const i = k * 3;
+  const px = ambushWay[i]!;
+  const py = ambushWay[i + 1]!;
+  const pz = ambushWay[i + 2]!;
+  // The way up to it (hidden from) and the way on from it (not watched down its line).
+  const wx = ambushWay[i - 3]!;
+  const wy = ambushWay[i - 2]!;
+  const wz = ambushWay[i - 1]!;
+  const nx = ambushWay[i + 3]! - px;
+  const nz = ambushWay[i + 5]! - pz;
+  const nd = Math.hypot(nx, nz) || 1;
+  const sideCos = Math.cos(AMBUSH.side * DEG);
+  const eye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
+  const chest = 1.2;
+  const fromTarget = Math.hypot(c.x - ai.focusX, c.z - ai.focusZ);
+  const pFromTarget = Math.hypot(px - ai.focusX, pz - ai.focusZ);
+  let best = Infinity;
+  let sx = 0;
+  let sy = 0;
+  let sz = 0;
+  // Once round the corner, evenly (a little jitter each), near, middle and far in turn.
+  const spin = nextFloat(state.rng) * Math.PI * 2;
+  for (let t = 0; t < AMBUSH.samples; t++) {
+    const turn = spin + ((t + nextFloat(state.rng) * 0.5) / AMBUSH.samples) * Math.PI * 2;
+    const r =
+      AMBUSH.range[0] +
+      ((AMBUSH.range[1] - AMBUSH.range[0]) * ((t % 3) + nextFloat(state.rng))) / 3;
+    const s = nav.nearest(px + Math.cos(turn) * r, py, pz + Math.sin(turn) * r);
+    if (s < 0 || nav.component[s] !== nav.component[here]) continue;
+    const x = nav.nodeX(s);
+    const y = nav.nodeY(s);
+    const z = nav.nodeZ(s);
+    const cost = Math.hypot(x - c.x, z - c.z);
+    if (cost >= best || taken(state, c, x, z) || !mayGo(ai, x, z)) continue;
+    const ox = x - px;
+    const oz = z - pz;
+    const od = Math.hypot(ox, oz);
+    if (od < AMBUSH.range[0] * 0.75) continue;
+    // Not on the target's side of the corner; falling back, further than it is now.
+    const tFrom = Math.hypot(x - ai.focusX, z - ai.focusZ);
+    if (tFrom < pFromTarget) continue;
+    if (back && tFrom < fromTarget + AMBUSH.back) continue;
+    // Side-on to the way on, not straight down it.
+    if ((ox * nx + oz * nz) / (od * nd) > sideCos) continue;
+    // Sees the corner, and the way up to it doesn't see it.
+    if (!clearLine(world, x, y + eye, z, px, py + chest, pz)) continue;
+    if (clearLine(world, wx, wy + eye, wz, x, y + eye, z)) continue;
+    best = cost;
+    sx = x;
+    sy = y;
+    sz = z;
+  }
+  if (best === Infinity) return false;
+  ai.ambushAgain = 0;
+  ai.ambush = {
+    x: sx,
+    y: sy,
+    z: sz,
+    px,
+    py,
+    pz,
+    fx: ai.focusX,
+    fz: ai.focusZ,
+    set: false,
+    crew,
+  };
+  ai.activity = 'ambush';
+  ai.timer = AMBUSH.hold;
+  ai.hasGoal = false;
+  ai.planned = true;
+  return true;
+}
+
+/** Its squad's living members, itself included (1 without a squad). */
+function crewCount(state: SimState, ai: AiState): number {
+  if (ai.squad === undefined) return 1;
+  let n = 0;
+  for (const e of state.entities) if (e.ai && !e.health.dead && e.ai.squad === ai.squad) n++;
+  return n;
+}
+
+/**
+ * Whether the fight is going against it (skill.ambush): its squad has lost someone since
+ * `then` (its living count when it last planned), or it's badly hurt.
+ */
+function fallingBack(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  then: number | undefined,
+): boolean {
+  return (
+    (then !== undefined && crewCount(state, ai) < then) ||
+    totalHp(c.health) < TOTAL_HP * AMBUSH.hurt
+  );
+}
+
+/**
+ * An ambusher pushing on (PT-16): its next bound, or with none left to make (near where its
+ * target is known to be, or no way round), the last of the way walking in aimed (closeIn).
+ * True while bounding or waiting a tick for a path search; false once closing in.
+ */
+function pushOn(state: SimState, c: Character, ai: AiState, nav: NavGrid): boolean {
+  if (startBound(state, c, ai, nav) || !ai.ambushAgain) return true;
+  ai.bound = null;
+  ai.closeIn = true;
+  ai.push = true;
+  return false;
+}
+
+// startBound's scratch: its way to its target, as flat x, y, z.
+const boundWay: number[] = [];
+
+/**
+ * Its next bound toward its target (skill.ambush, pushing): along its way to where the
+ * target is known to be, to the first turn at least AMBUSH.boundMin on, stopping
+ * AMBUSH.cornerBack short of it, to watch the stretch past it; on a straight way, a stretch
+ * of at most AMBUSH.boundMax, watching the rest. Never closer to the target than
+ * AMBUSH.boundStop, nor off its ground. False (and a wait) with nowhere to go, or a tick's
+ * wait for a path search.
+ */
+function startBound(state: SimState, c: Character, ai: AiState, nav: NavGrid): boolean {
+  if (plansLeft <= 0) return false;
+  const here = nav.nearest(c.x, c.y, c.z);
+  const goal = nav.nearest(ai.focusX, ai.focusY, ai.focusZ);
+  ai.ambushAgain = AMBUSH.retry;
+  if (here < 0 || goal < 0 || nav.component[here] !== nav.component[goal]) return false;
+  plansLeft--;
+  if (findPath(nav, here, goal, boundWay) === 'none') return false;
+  const n = boundWay.length / 3;
+  if (n < 2) return false;
+  // Along the way from it: the first waypoint past boundMin that isn't the goal is a turn.
+  let along = 0;
+  let k = 1;
+  for (; k < n; k++) {
+    const i = k * 3;
+    along += Math.hypot(boundWay[i]! - boundWay[i - 3]!, boundWay[i + 2]! - boundWay[i - 1]!);
+    if (along >= AMBUSH.boundMin) break;
+  }
+  if (k >= n) k = n - 1;
+  const i = k * 3;
+  const ax = boundWay[i - 3]!;
+  const az = boundWay[i - 1]!;
+  const seg = Math.hypot(boundWay[i]! - ax, boundWay[i + 2]! - az) || 1;
+  const corner = k < n - 1;
+  // How far back from waypoint k along its segment: short of the turn, or on a straight
+  // way to the target, a bound's length at most and boundStop short of it.
+  let back = Math.min(AMBUSH.cornerBack, seg / 2);
+  if (!corner) back = Math.max(AMBUSH.boundStop, along - AMBUSH.boundMax);
+  if (back >= seg) return false;
+  const cx = boundWay[i]! - ((boundWay[i]! - ax) / seg) * back;
+  const cy = boundWay[i + 1]!;
+  const cz = boundWay[i + 2]! - ((boundWay[i + 2]! - az) / seg) * back;
+  if (Math.hypot(cx - ai.focusX, cz - ai.focusZ) < AMBUSH.boundStop * 0.8) return false;
+  if (Math.hypot(cx - c.x, cz - c.z) < 1.5 || !mayGo(ai, cx, cz)) return false;
+  // Where it watches from there: the next waypoint past the turn, or the target's spot.
+  ai.ambushAgain = 0;
+  ai.ambush = null;
+  ai.bound = {
+    x: cx,
+    y: cy,
+    z: cz,
+    lx: corner ? boundWay[i + 3]! : ai.focusX,
+    ly: corner ? boundWay[i + 4]! : ai.focusY,
+    lz: corner ? boundWay[i + 5]! : ai.focusZ,
+    set: false,
+    crew: crewCount(state, ai),
+  };
+  ai.activity = 'advance';
+  ai.hasGoal = false;
+  ai.planned = true;
+  return true;
+}
+
+// driveAvoid's spots: along each living ambusher's line, its spot to its corner.
+const driveSpots: { x: number; y: number; z: number }[] = [];
+const avoidDrive: Avoid = { spots: driveSpots, radius: AMBUSH.shun, cost: AMBUSH.shunCost };
+
+/**
+ * A driver's way to its target (skill.drive): round the line its squad's ambusher is
+ * watching, from its spot to its corner, so it comes at the target from the far side and
+ * not into its leader's fire. Undefined with no ambush set in its squad.
+ */
+function driveAvoid(state: SimState, c: Character): Avoid | undefined {
+  driveSpots.length = 0;
+  const squad = c.ai!.squad;
+  if (squad === undefined) return undefined;
+  for (const e of state.entities) {
+    const m = e.ai;
+    if (!m || e === c || e.health.dead || m.squad !== squad) continue;
+    const b = m.bound;
+    const a = m.ambush ?? (b ? { x: b.x, y: b.y, z: b.z, px: b.lx, py: b.ly, pz: b.lz } : null);
+    if (!a) continue;
+    const len = Math.hypot(a.px - a.x, a.pz - a.z);
+    const steps = Math.max(1, Math.ceil(len / AMBUSH.shun));
+    for (let k = 0; k <= steps; k++) {
+      const t = k / steps;
+      driveSpots.push({
+        x: a.x + (a.px - a.x) * t,
+        y: a.y + (a.py - a.y) * t,
+        z: a.z + (a.pz - a.z) * t,
+      });
+    }
+  }
+  return driveSpots.length ? avoidDrive : undefined;
+}
+
 /**
  * One tick of holding and firing at where its target went out of sight (its focus, kept
  * up to date by mates who see it): aimed, in short bursts with pauses, and only while its
@@ -4500,9 +5089,23 @@ function fight(
   if (hold) {
     // Moving already.
   } else if (!sees) {
-    if (ai.push && mayGo(ai, ai.focusX, ai.focusZ))
+    // An ambusher (PT-16) never walks straight at where you went: it bounds or holds.
+    if (ai.push && (!ai.skill.ambush || ai.closeIn) && mayGo(ai, ai.focusX, ai.focusZ))
       moving =
-        moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.walkPace, true) === 'moving';
+        moveTo(
+          state,
+          c,
+          ai,
+          nav,
+          ai.focusX,
+          ai.focusY,
+          ai.focusZ,
+          AI.walkPace,
+          true,
+          AI.arrive,
+          1,
+          ai.skill.drive ? driveAvoid(state, c) : undefined,
+        ) === 'moving';
   } else if (
     // Jug walks right at you, firing (AI-7), and on round cover that shows only your head
     // rather than shooting into its edge (2026-11-08).
@@ -4864,6 +5467,9 @@ function moveTo(
     const i = ai.pathIndex * 3;
     const reach = ai.pathIndex === last ? arrive : AI.waypoint;
     if (Math.hypot(ai.path[i]! - c.x, ai.path[i + 2]! - c.z) > reach) break;
+    // A waypoint on the floor above or below (a ladder's other end, 2026-12-08) isn't
+    // reached by standing over or under it.
+    if (Math.abs(ai.path[i + 1]! - c.y) > AI.waypointRise) break;
     ai.pathIndex++;
   }
   if (ai.pathIndex > last) {
@@ -4875,6 +5481,8 @@ function moveTo(
 
   // Stuck against something (little ground covered in stuckTime, however fast it jitters):
   // plan again from here, and give up after a few tries.
+  // Climbing goes up or down, not across: it isn't stuck.
+  if (c.mode === 'ladder') ai.stuck = 0;
   if (ai.stuck === 0 || ai.stuckX === undefined) {
     ai.stuckX = c.x;
     ai.stuckZ = c.z;
@@ -4899,6 +5507,16 @@ function moveTo(
   }
 
   const i = ai.pathIndex * 3;
+  // On a ladder: towards the wall to go up, away from it to go down, whichever floor the
+  // next waypoint is on (movement.ts climbs by the push into the ladder, 2026-12-08).
+  const rung = c.mode === 'ladder' ? nav.ladders[c.ladder] : undefined;
+  if (rung) {
+    const up = ai.path[i + 1]! > c.y + 0.05;
+    wishX = up ? -rung.nx : rung.nx;
+    wishZ = up ? -rung.nz : rung.nz;
+    moveYaw = Math.atan2(rung.nx, rung.nz);
+    return 'moving';
+  }
   const dx = ai.path[i]! - c.x;
   const dz = ai.path[i + 2]! - c.z;
   const d = Math.hypot(dx, dz);

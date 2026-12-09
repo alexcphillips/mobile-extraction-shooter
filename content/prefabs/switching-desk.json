@@ -1,0 +1,185 @@
+{
+  "formatVersion": 3,
+  "id": "switching-desk",
+  "name": "Switching desk",
+  "tags": ["industrial", "electrical"],
+  "colors": {
+    "plinth": "#2b2d30",
+    "body": "#5f7b8c",
+    "trim": "#4e6878",
+    "face": "#e4e6e1",
+    "knob": "#2b2d30",
+    "line": "#2b2b2b",
+    "lamp-red": "#e04a3a",
+    "lamp-green": "#4fd07a",
+    "label": "#e0b23a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [2.4, 0.08, 0.8], "color": "plinth" },
+    { "type": "box", "pos": [0, 0.08, -0.05], "size": [2.4, 0.74, 0.7], "color": "body" },
+    {
+      "type": "box",
+      "pos": [0, 0.82, -0.05],
+      "size": [2.44, 0.04, 0.74],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.96, 0.0],
+      "size": [2.36, 0.04, 0.62],
+      "color": "face",
+      "pitch": 24
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, -0.2],
+      "size": [2.3, 0.24, 0.3],
+      "color": "body",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 1.02, -0.059],
+      "size": [0.08, 0.05, 0.08],
+      "color": "knob",
+      "collide": false,
+      "pitch": 24
+    },
+    {
+      "type": "box",
+      "pos": [-0.54, 1.02, -0.059],
+      "size": [0.08, 0.05, 0.08],
+      "color": "knob",
+      "collide": false,
+      "pitch": 24
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 1.02, -0.059],
+      "size": [0.08, 0.05, 0.08],
+      "color": "knob",
+      "collide": false,
+      "pitch": 24
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 1.02, -0.059],
+      "size": [0.08, 0.05, 0.08],
+      "color": "knob",
+      "collide": false,
+      "pitch": 24
+    },
+    {
+      "type": "box",
+      "pos": [0.54, 1.02, -0.059],
+      "size": [0.08, 0.05, 0.08],
+      "color": "knob",
+      "collide": false,
+      "pitch": 24
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 1.02, -0.059],
+      "size": [0.08, 0.05, 0.08],
+      "color": "knob",
+      "collide": false,
+      "pitch": 24
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.919, 0.177],
+      "size": [0.07, 0.03, 0.07],
+      "color": "lamp-green",
+      "collide": false,
+      "pitch": 24
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 0.919, 0.177],
+      "size": [0.07, 0.03, 0.07],
+      "color": "lamp-red",
+      "collide": false,
+      "pitch": 24
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.919, 0.177],
+      "size": [0.07, 0.03, 0.07],
+      "color": "lamp-green",
+      "collide": false,
+      "pitch": 24
+    },
+    { "type": "box", "pos": [0, 1.02, -0.36], "size": [2.4, 0.62, 0.08], "color": "body" },
+    {
+      "type": "box",
+      "pos": [0, 1.64, -0.36],
+      "size": [2.44, 0.04, 0.12],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.12, -0.315],
+      "size": [2.28, 0.44, 0.01],
+      "color": "face",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.42, -0.309],
+      "size": [2.0, 0.025, 0.006],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 1.2, -0.309],
+      "size": [0.025, 0.22, 0.006],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 1.26, -0.305],
+      "size": [0.07, 0.07, 0.006],
+      "color": "lamp-green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.2, -0.309],
+      "size": [0.025, 0.22, 0.006],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.26, -0.305],
+      "size": [0.07, 0.07, 0.006],
+      "color": "lamp-red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 1.2, -0.309],
+      "size": [0.025, 0.22, 0.006],
+      "color": "line",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 1.26, -0.305],
+      "size": [0.07, 0.07, 0.006],
+      "color": "lamp-green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.46, -0.309],
+      "size": [0.5, 0.1, 0.006],
+      "color": "label",
+      "collide": false
+    }
+  ]
+}

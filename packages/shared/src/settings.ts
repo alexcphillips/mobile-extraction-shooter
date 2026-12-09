@@ -47,6 +47,97 @@ const controlLayoutSchema = z.object({
 
 export type ControlLayout = z.infer<typeof controlLayoutSchema>;
 
+/**
+ * The keyboard and mouse actions a player can rebind (desktop only; touch has its button
+ * layouts and a controller its fixed map). Each action takes up to KEYS_PER_ACTION keys.
+ */
+export const KEY_ACTIONS = [
+  'forward',
+  'back',
+  'left',
+  'right',
+  'sprint',
+  'jump',
+  'crouch',
+  'prone',
+  'leanLeft',
+  'leanRight',
+  'fire',
+  'aim',
+  'reload',
+  'use',
+  'bag',
+  'heal',
+  'grenade',
+  'primary1',
+  'primary2',
+  'sidearm',
+  'knife',
+  'sight',
+  'laser',
+  'nightVision',
+  'rotate',
+] as const;
+
+export type KeyAction = (typeof KEY_ACTIONS)[number];
+
+/** A key or mouse button per action slot: a KeyboardEvent code, or `Mouse<button>`. */
+export const KEYS_PER_ACTION = 2;
+
+/**
+ * The default keys. Modifier keys are stored as their left code (ShiftLeft, ControlLeft,
+ * AltLeft, MetaLeft) and match either side. Aim is the right button and V (2026-12-08, the
+ * user's call; Z before), so the other sight of a two-sight optic moved from V to B.
+ */
+export const DEFAULT_KEYS: Readonly<Record<KeyAction, readonly string[]>> = {
+  forward: ['KeyW'],
+  back: ['KeyS'],
+  left: ['KeyA'],
+  right: ['KeyD'],
+  sprint: ['ShiftLeft'],
+  jump: ['Space'],
+  crouch: ['KeyC'],
+  prone: ['KeyX'],
+  leanLeft: ['KeyQ'],
+  leanRight: ['KeyE'],
+  fire: ['Mouse0'],
+  aim: ['Mouse2', 'KeyV'],
+  reload: ['KeyR'],
+  use: ['KeyF'],
+  bag: ['KeyI', 'Tab'],
+  heal: ['KeyH'],
+  grenade: ['KeyG'],
+  primary1: ['Digit1'],
+  primary2: ['Digit2'],
+  sidearm: ['Digit3'],
+  knife: ['Digit4'],
+  sight: ['KeyB'],
+  laser: ['KeyL'],
+  nightVision: ['KeyN'],
+  rotate: ['KeyR'],
+};
+
+/**
+ * Actions that work only in a screen, never while moving in a raid: they share keys with
+ * raid actions without taking them (rotate and reload are both R).
+ */
+export const SCREEN_ACTIONS: ReadonlySet<KeyAction> = new Set<KeyAction>(['rotate']);
+
+/** A key code as bindings store it: the right-hand modifiers as the left. */
+export function normalizeKeyCode(code: string): string {
+  return code.replace(/^(Shift|Control|Alt|Meta)Right$/, '$1Left');
+}
+
+/** Every action's keys: the player's changes over the defaults. */
+export function keyBindings(s: Settings): Record<KeyAction, readonly string[]> {
+  const out = { ...DEFAULT_KEYS };
+  for (const a of KEY_ACTIONS) {
+    const own = s.keys[a];
+    if (own) out[a] = own;
+  }
+  return out;
+}
+
 /** The most favorites a player can have. */
 export const FAVORITES_MAX = 200;
 
@@ -122,6 +213,26 @@ const settingsObject = z.object({
         return slot.success ? slot.data : controlLayoutSchema.parse({});
       }),
     ),
+  /**
+   * Keyboard and mouse bindings the player changed (2026-12-08), by action: only the changed
+   * actions, so a new default still reaches everyone else. An empty list is unbound.
+   * Unknown actions and bad keys are dropped. See keyBindings.
+   */
+  keys: z
+    .record(z.string(), z.unknown())
+    .catch({})
+    .transform((raw) => {
+      const out: Partial<Record<KeyAction, string[]>> = {};
+      for (const a of KEY_ACTIONS) {
+        const v = raw[a];
+        if (!Array.isArray(v)) continue;
+        const codes = v
+          .filter((c): c is string => typeof c === 'string' && /^[A-Za-z0-9]{1,24}$/.test(c))
+          .map(normalizeKeyCode);
+        out[a] = [...new Set(codes)].slice(0, KEYS_PER_ACTION);
+      }
+      return out;
+    }),
   equippedLayout: z
     .number()
     .int()

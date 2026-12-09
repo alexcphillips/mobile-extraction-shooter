@@ -1,0 +1,196 @@
+{
+  "formatVersion": 3,
+  "id": "yacht-on-stands",
+  "name": "Yacht on stands",
+  "tags": ["vehicle", "port"],
+  "colors": {
+    "block": "#6e5038",
+    "stand": "#c9a227",
+    "foot": "#3d4148",
+    "topsides": "#e8e6e0",
+    "stripe": "#26405f"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0.3], "size": [0.6, 0.3, 1.4], "color": "block" },
+    {
+      "type": "prefab",
+      "prefab": "yacht-hull",
+      "pos": [0, 0.3, 0],
+      "colors": { "topsides": "topsides", "stripe": "stripe" }
+    },
+    { "type": "box", "pos": [-1.1406, 0, -3.0], "size": [0.08, 1.75, 0.08], "color": "stand" },
+    {
+      "type": "box",
+      "pos": [-1.0806, 1.75, -3.0],
+      "size": [0.2, 0.04, 0.3],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2606, 0, -3.21],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2606, 0, -2.79],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.4906, 0, -3.0],
+      "size": [0.6, 0.04, 0.06],
+      "color": "foot",
+      "collide": false
+    },
+    { "type": "box", "pos": [1.1406, 0, -3.0], "size": [0.08, 1.75, 0.08], "color": "stand" },
+    {
+      "type": "box",
+      "pos": [1.0806, 1.75, -3.0],
+      "size": [0.2, 0.04, 0.3],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2606, 0, -3.21],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2606, 0, -2.79],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.4906, 0, -3.0],
+      "size": [0.6, 0.04, 0.06],
+      "color": "foot",
+      "collide": false
+    },
+    { "type": "box", "pos": [-1.1406, 0, 0.0], "size": [0.08, 1.75, 0.08], "color": "stand" },
+    {
+      "type": "box",
+      "pos": [-1.0806, 1.75, 0.0],
+      "size": [0.2, 0.04, 0.3],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2606, 0, -0.21],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2606, 0, 0.21],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.4906, 0, 0.0],
+      "size": [0.6, 0.04, 0.06],
+      "color": "foot",
+      "collide": false
+    },
+    { "type": "box", "pos": [1.1406, 0, 0.0], "size": [0.08, 1.75, 0.08], "color": "stand" },
+    {
+      "type": "box",
+      "pos": [1.0806, 1.75, 0.0],
+      "size": [0.2, 0.04, 0.3],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2606, 0, -0.21],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2606, 0, 0.21],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.4906, 0, 0.0],
+      "size": [0.6, 0.04, 0.06],
+      "color": "foot",
+      "collide": false
+    },
+    { "type": "box", "pos": [-1.1406, 0, 2.6], "size": [0.08, 1.75, 0.08], "color": "stand" },
+    {
+      "type": "box",
+      "pos": [-1.0806, 1.75, 2.6],
+      "size": [0.2, 0.04, 0.3],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2606, 0, 2.39],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2606, 0, 2.81],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.4906, 0, 2.6],
+      "size": [0.6, 0.04, 0.06],
+      "color": "foot",
+      "collide": false
+    },
+    { "type": "box", "pos": [1.1406, 0, 2.6], "size": [0.08, 1.75, 0.08], "color": "stand" },
+    {
+      "type": "box",
+      "pos": [1.0806, 1.75, 2.6],
+      "size": [0.2, 0.04, 0.3],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2606, 0, 2.39],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2606, 0, 2.81],
+      "size": [0.06, 0.04, 0.7],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.4906, 0, 2.6],
+      "size": [0.6, 0.04, 0.06],
+      "color": "foot",
+      "collide": false
+    }
+  ]
+}

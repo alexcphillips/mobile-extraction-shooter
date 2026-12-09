@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "port-fuel",
+  "name": "Fuel and oil",
+  "rolls": [1, 2],
+  "items": [
+    {
+      "item": "fuel-filter",
+      "weight": 3.2
+    },
+    {
+      "item": "engine-oil",
+      "weight": 3
+    },
+    {
+      "item": "hydraulic-fluid",
+      "weight": 1.8
+    },
+    {
+      "item": "fuel-jerrycan",
+      "weight": 1.5
+    }
+  ]
+}

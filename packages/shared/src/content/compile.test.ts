@@ -831,13 +831,61 @@ describe('compileMap', () => {
     expect(of(placed())).toMatchObject([{ container: 'tool-cabinet' }]);
     expect(of(placed())[0]).not.toHaveProperty('lootTable');
     // given loot, still one container, rolling the placement's
-    const mix = { tables: { 'mill-best-parts': 1 } };
+    const mix = { tables: { 'machine-parts': 1 } };
     expect(of(placed({ container: 'tool-cabinet', mix }))).toMatchObject([
       { container: 'tool-cabinet', mix },
     ]);
     expect(of(placed({ container: 'footlocker', lootTable: 'household' }))).toMatchObject([
       { container: 'footlocker', lootTable: 'household' },
     ]);
+  });
+
+  it("gives a placed prefab's own loose spots the placement's spotLoot, keys aside", () => {
+    const desk: PrefabFile = {
+      formatVersion: 3,
+      id: 'desk',
+      nodes: [
+        { type: 'box', pos: [0, 0, 0], size: [1, 0.75, 1], color: '#ff0000' },
+        { type: 'lootSpawn', id: 'top', pos: [0, 0.75, 0], mix: { tables: { documents: 1 } } },
+        { type: 'lootSpawn', id: 'side', pos: [0.3, 0.75, 0], lootTable: 'household', chance: 0.5 },
+        { type: 'lootSpawn', id: 'key', pos: [-0.3, 0.75, 0], lootTable: 'some-key', oneOf: 'k' },
+      ],
+    };
+    const placed = (extra: object): MapNode =>
+      ({ type: 'prefab', prefab: 'desk', id: 'd', pos: [5, 0, 0], ...extra }) as MapNode;
+    const spots = (n: MapNode) =>
+      compileMap(map([n]), prefabs(desk)).markers.filter((k) => k.type === 'lootSpawn');
+    // left alone, the prefab's own
+    expect(spots(placed({}))).toMatchObject([
+      { id: 'd/top', mix: { tables: { documents: 1 } } },
+      { id: 'd/side', lootTable: 'household', chance: 0.5 },
+      { id: 'd/key', lootTable: 'some-key' },
+    ]);
+    // a table: every spot but the key's rolls it, keeping its chance
+    const byTable = spots(placed({ spotLoot: 'contraband' }));
+    expect(byTable).toMatchObject([
+      { id: 'd/top', lootTable: 'contraband' },
+      { id: 'd/side', lootTable: 'contraband', chance: 0.5 },
+      { id: 'd/key', lootTable: 'some-key' },
+    ]);
+    expect(byTable[0]).not.toHaveProperty('mix');
+    // a mix the same way
+    const mix = { tables: { weapons: 1, ammo: 1 } };
+    const byMix = spots(placed({ spotLoot: mix }));
+    expect(byMix).toMatchObject([{ mix }, { mix }, { lootTable: 'some-key' }]);
+    expect(byMix[1]).not.toHaveProperty('lootTable');
+    // a copy with nothing to take it is a mistake
+    const crate: PrefabFile = {
+      formatVersion: 3,
+      id: 'crate',
+      nodes: [{ type: 'box', pos: [0, 0, 0], size: [1, 1, 1], color: '#ff0000' }],
+    };
+    expect(() =>
+      compileMap(
+        map([{ type: 'prefab', prefab: 'crate', pos: [0, 0, 0], spotLoot: 'household' } as MapNode]),
+        prefabs(crate),
+      ),
+    ).toThrow(/no loose spot/);
   });
 
   it('loads format 2 maps unchanged', () => {

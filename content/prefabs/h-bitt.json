@@ -1,0 +1,45 @@
+{
+  "formatVersion": 3,
+  "id": "h-bitt",
+  "name": "H-bitt",
+  "tags": ["port"],
+  "colors": { "paint": "#2c2f33", "cap": "#b23a2e" },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [1.6, 0.1, 0.6], "color": "paint" },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.1, 0],
+      "radius": 0.18,
+      "height": 0.9,
+      "color": "paint",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 0.1, 0],
+      "radius": 0.18,
+      "height": 0.9,
+      "color": "paint",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 1.0, 0],
+      "radius": 0.22,
+      "height": 0.05,
+      "color": "cap",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 1.0, 0],
+      "radius": 0.22,
+      "height": 0.05,
+      "color": "cap",
+      "sides": 10,
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0.6, 0], "size": [0.82, 0.16, 0.16], "color": "paint" }
+  ]
+}

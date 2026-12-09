@@ -1,0 +1,312 @@
+{
+  "formatVersion": 3,
+  "id": "fire-water-tank",
+  "name": "Fire water tank",
+  "tags": ["industrial", "structure"],
+  "colors": {
+    "footing": "#8c8a84",
+    "shell": "#b9bab2",
+    "roof": "#8f918b",
+    "band": "#9c3a30",
+    "steel": "#5a5d60",
+    "guard": "#d9a42a"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 4.25,
+      "height": 0.3,
+      "sides": 16,
+      "color": "footing"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.3, 0],
+      "radius": 4.0,
+      "height": 8.7,
+      "sides": 16,
+      "color": "shell",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 9.0, 0],
+      "radius": 4.12,
+      "height": 0.45,
+      "sides": 16,
+      "color": "roof",
+      "collide": false,
+      "radiusTop": 0.6
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 5.6, 0],
+      "radius": 4.03,
+      "height": 1.2,
+      "sides": 16,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.6, 0],
+      "radius": 4.03,
+      "height": 0.12,
+      "sides": 16,
+      "color": "roof",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [7.846, 8.85, 1.561],
+      "color": "shell",
+      "yaw": 0.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [7.846, 8.85, 1.561],
+      "color": "shell",
+      "yaw": 22.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [7.846, 8.85, 1.561],
+      "color": "shell",
+      "yaw": 45.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [7.846, 8.85, 1.561],
+      "color": "shell",
+      "yaw": 67.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [7.846, 8.85, 1.561],
+      "color": "shell",
+      "yaw": 90.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [7.846, 8.85, 1.561],
+      "color": "shell",
+      "yaw": 112.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [7.846, 8.85, 1.561],
+      "color": "shell",
+      "yaw": 135.0,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [7.846, 8.85, 1.561],
+      "color": "shell",
+      "yaw": 157.5,
+      "invisible": true,
+      "stopsShots": true
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 2.6, 4.2],
+      "size": [0.05, 7.3, 0.05],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 2.6, 4.2],
+      "size": [0.05, 7.3, 0.05],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.9, 4.2],
+      "size": [0.44, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.5, 4.2],
+      "size": [0.44, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 4.1, 4.2],
+      "size": [0.44, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 4.7, 4.2],
+      "size": [0.44, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 5.3, 4.2],
+      "size": [0.44, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 5.9, 4.2],
+      "size": [0.44, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 6.5, 4.2],
+      "size": [0.44, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 7.1, 4.2],
+      "size": [0.44, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 7.7, 4.2],
+      "size": [0.44, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 8.3, 4.2],
+      "size": [0.44, 0.03, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.6, 4.6],
+      "size": [0.8, 0.05, 0.05],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 3.6, 4.4],
+      "size": [0.05, 0.05, 0.4],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 3.6, 4.4],
+      "size": [0.05, 0.05, 0.4],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 5.6, 4.6],
+      "size": [0.8, 0.05, 0.05],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 5.6, 4.4],
+      "size": [0.05, 0.05, 0.4],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 5.6, 4.4],
+      "size": [0.05, 0.05, 0.4],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 7.6, 4.6],
+      "size": [0.8, 0.05, 0.05],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 7.6, 4.4],
+      "size": [0.05, 0.05, 0.4],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 7.6, 4.4],
+      "size": [0.05, 0.05, 0.4],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.6, 4.32],
+      "size": [0.6, 1.0, 0.04],
+      "color": "guard",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [4.6, -0.05, 0],
+      "radius": 0.16,
+      "height": 1.3,
+      "sides": 8,
+      "color": "steel",
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [4.9, 0.3, 0],
+      "size": [0.35, 0.7, 0.35],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [4.9, 1.0, 0],
+      "radius": 0.2,
+      "height": 0.03,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

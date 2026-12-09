@@ -1,0 +1,53 @@
+{
+  "formatVersion": 3,
+  "id": "wash-basin",
+  "name": "Wash basin",
+  "tags": ["home", "office"],
+  "colors": {
+    "basin": "#e8e6e0",
+    "pipe": "#9aa3a8",
+    "tap": "#8c96a0",
+    "mirror": "#9fb8c4",
+    "frame": "#6d7a86"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0.68, 0.22], "size": [0.55, 0.18, 0.42], "color": "basin" },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0.22],
+      "size": [0.45, 0.01, 0.3],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.2, 0.08],
+      "radius": 0.04,
+      "height": 0.48,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0.06],
+      "size": [0.05, 0.12, 0.05],
+      "color": "tap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.15, 0.015],
+      "size": [0.5, 0.6, 0.02],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.18, 0.028],
+      "size": [0.44, 0.54, 0.005],
+      "color": "mirror",
+      "collide": false
+    }
+  ]
+}

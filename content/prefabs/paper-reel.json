@@ -1,0 +1,58 @@
+{
+  "formatVersion": 3,
+  "id": "paper-reel",
+  "name": "Paper reel",
+  "tags": ["industrial", "port"],
+  "instanced": true,
+  "colors": {
+    "kraft": "#b08a5a",
+    "kraft-dark": "#97744a",
+    "cap": "#d9d3c4",
+    "core": "#5a4a36",
+    "label": "#efece4"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.625,
+      "height": 1.4,
+      "color": "kraft",
+      "sides": 12
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.4, 0],
+      "radius": 0.595,
+      "height": 0.01,
+      "color": "cap",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.41, 0],
+      "radius": 0.09,
+      "height": 0.008,
+      "color": "core",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.64, 0],
+      "radius": 0.631,
+      "height": 0.08,
+      "color": "kraft-dark",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0.629],
+      "size": [0.32, 0.22, 0.01],
+      "color": "label",
+      "collide": false
+    }
+  ]
+}

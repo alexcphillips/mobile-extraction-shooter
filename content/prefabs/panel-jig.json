@@ -1,0 +1,317 @@
+{
+  "formatVersion": 3,
+  "id": "panel-jig",
+  "name": "Deck panel on a jig",
+  "tags": [
+    "industrial",
+    "construction"
+  ],
+  "colors": {
+    "plate": "#6e7378",
+    "stiffener": "#7d4636",
+    "pin": "#c99a2e",
+    "welder": "#4d6372",
+    "cable": "#2c2f31"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "size": [
+        10,
+        0.06,
+        6
+      ],
+      "color": "plate"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.28,
+        -2.25
+      ],
+      "size": [
+        10,
+        0.22,
+        0.1
+      ],
+      "color": "stiffener"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.28,
+        -0.75
+      ],
+      "size": [
+        10,
+        0.22,
+        0.1
+      ],
+      "color": "stiffener"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.28,
+        0.75
+      ],
+      "size": [
+        10,
+        0.22,
+        0.1
+      ],
+      "color": "stiffener"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.28,
+        2.25
+      ],
+      "size": [
+        10,
+        0.22,
+        0.1
+      ],
+      "color": "stiffener"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -4.2,
+        0,
+        -1.5
+      ],
+      "size": [
+        0.2,
+        1.5,
+        0.2
+      ],
+      "color": "pin"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -4.2,
+        0,
+        1.5
+      ],
+      "size": [
+        0.2,
+        1.5,
+        0.2
+      ],
+      "color": "pin"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        -1.5
+      ],
+      "size": [
+        0.2,
+        1.5,
+        0.2
+      ],
+      "color": "pin"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        1.5
+      ],
+      "size": [
+        0.2,
+        1.5,
+        0.2
+      ],
+      "color": "pin"
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.2,
+        0,
+        -1.5
+      ],
+      "size": [
+        0.2,
+        1.5,
+        0.2
+      ],
+      "color": "pin"
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.2,
+        0,
+        1.5
+      ],
+      "size": [
+        0.2,
+        1.5,
+        0.2
+      ],
+      "color": "pin"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -4.2,
+        0,
+        -1.5
+      ],
+      "size": [
+        0.5,
+        0.04,
+        0.5
+      ],
+      "color": "pin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -4.2,
+        0,
+        1.5
+      ],
+      "size": [
+        0.5,
+        0.04,
+        0.5
+      ],
+      "color": "pin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        -1.5
+      ],
+      "size": [
+        0.5,
+        0.04,
+        0.5
+      ],
+      "color": "pin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        1.5
+      ],
+      "size": [
+        0.5,
+        0.04,
+        0.5
+      ],
+      "color": "pin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.2,
+        0,
+        -1.5
+      ],
+      "size": [
+        0.5,
+        0.04,
+        0.5
+      ],
+      "color": "pin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.2,
+        0,
+        1.5
+      ],
+      "size": [
+        0.5,
+        0.04,
+        0.5
+      ],
+      "color": "pin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        3.5,
+        1.56,
+        -2
+      ],
+      "size": [
+        0.6,
+        0.64,
+        0.8
+      ],
+      "color": "welder"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -2.5,
+        1.56,
+        0.9
+      ],
+      "size": [
+        3.4,
+        0.34,
+        0.6
+      ],
+      "color": "stiffener"
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        3.5,
+        1.56,
+        1.2
+      ],
+      "radius": 0.35,
+      "height": 0.08,
+      "color": "cable",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.56,
+        0
+      ],
+      "size": [
+        0.3,
+        0.24,
+        0.4
+      ],
+      "color": "stiffener",
+      "collide": false
+    }
+  ]
+}

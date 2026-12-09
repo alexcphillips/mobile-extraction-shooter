@@ -1,0 +1,117 @@
+{
+  "formatVersion": 3,
+  "id": "car-lift",
+  "name": "Car lift (raised car)",
+  "tags": ["industrial", "vehicle"],
+  "colors": {
+    "post": "#c0503a",
+    "arm": "#4a5058",
+    "body": "#5f7b8c",
+    "glass": "#2c3e50",
+    "wheel": "#222427",
+    "base": "#3d4148"
+  },
+  "nodes": [
+    { "type": "box", "pos": [-1.55, 0, 0], "size": [0.3, 3.4, 0.35], "color": "post" },
+    {
+      "type": "box",
+      "pos": [-1.55, 0, 0],
+      "size": [0.5, 0.05, 0.6],
+      "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 1.65, -0.55],
+      "size": [1.1, 0.08, 0.12],
+      "color": "arm",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 1.65, 0.55],
+      "size": [1.1, 0.08, 0.12],
+      "color": "arm",
+      "collide": false
+    },
+    { "type": "box", "pos": [1.55, 0, 0], "size": [0.3, 3.4, 0.35], "color": "post" },
+    {
+      "type": "box",
+      "pos": [1.55, 0, 0],
+      "size": [0.5, 0.05, 0.6],
+      "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 1.65, -0.55],
+      "size": [1.1, 0.08, 0.12],
+      "color": "arm",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 1.65, 0.55],
+      "size": [1.1, 0.08, 0.12],
+      "color": "arm",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.3, 0],
+      "size": [3.4, 0.15, 0.3],
+      "color": "post",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 1.75, 0], "size": [1.8, 0.65, 4.2], "color": "body" },
+    { "type": "box", "pos": [0, 2.4, -0.3], "size": [1.6, 0.5, 2.2], "color": "body" },
+    {
+      "type": "box",
+      "pos": [0, 2.47, 0.84],
+      "size": [1.5, 0.38, 0.02],
+      "color": "glass",
+      "pitch": -30,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.82, 1.675, -1.35],
+      "radius": 0.33,
+      "height": 0.25,
+      "color": "wheel",
+      "sides": 8,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.82, 1.675, 1.35],
+      "radius": 0.33,
+      "height": 0.25,
+      "color": "wheel",
+      "sides": 8,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.82, 1.675, -1.35],
+      "radius": 0.33,
+      "height": 0.25,
+      "color": "wheel",
+      "sides": 8,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.82, 1.675, 1.35],
+      "radius": 0.33,
+      "height": 0.25,
+      "color": "wheel",
+      "sides": 8,
+      "roll": 90,
+      "collide": false
+    }
+  ]
+}

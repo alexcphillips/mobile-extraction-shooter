@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "citadel-key",
+  "name": "Citadel key",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "citadel-key",
+      "weight": 1
+    }
+  ]
+}

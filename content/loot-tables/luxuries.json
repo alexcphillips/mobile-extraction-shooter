@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "luxuries",
+  "name": "Luxuries",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "black-gold-coffee-beans",
+      "weight": 3
+    },
+    {
+      "item": "midnight-onyx-fountain-pen",
+      "weight": 2
+    },
+    {
+      "item": "thermobrew",
+      "weight": 1.5
+    },
+    {
+      "item": "imperial-matcha",
+      "weight": 1.5
+    }
+  ]
+}

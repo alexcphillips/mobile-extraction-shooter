@@ -1,0 +1,774 @@
+{
+  "formatVersion": 3,
+  "id": "gas-cylinder-cage",
+  "name": "Gas cylinder cage",
+  "tags": [
+    "industrial"
+  ],
+  "colors": {
+    "plinth": "#9a978f",
+    "panel": "#8d9498",
+    "frame": "#4e5558",
+    "bar": "#6f777b",
+    "lock": "#c8a24b",
+    "hazard": "#e0b23a",
+    "oxy": "#2b2d33",
+    "oxy-top": "#e8e8e4",
+    "acet": "#7a2e2a",
+    "acet-top": "#7a2e2a",
+    "argon": "#2f5d55",
+    "argon-top": "#9aa3a6",
+    "valve": "#b5a36a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2.44,
+        0.1,
+        0.94
+      ],
+      "color": "plinth"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.05,
+        -0.43
+      ],
+      "size": [
+        2.4,
+        1.95,
+        0.04
+      ],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.18,
+        0.05,
+        0
+      ],
+      "size": [
+        0.04,
+        1.95,
+        0.82
+      ],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.18,
+        0.05,
+        0
+      ],
+      "size": [
+        0.04,
+        1.95,
+        0.82
+      ],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.98,
+        0
+      ],
+      "size": [
+        2.5,
+        0.06,
+        1.0
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.165,
+        0.05,
+        0.42
+      ],
+      "size": [
+        0.06,
+        1.93,
+        0.06
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.165,
+        0.05,
+        0.42
+      ],
+      "size": [
+        0.06,
+        1.93,
+        0.06
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.12,
+        0.42
+      ],
+      "size": [
+        2.28,
+        0.05,
+        0.05
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.0,
+        0.42
+      ],
+      "size": [
+        2.28,
+        0.05,
+        0.05
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.9,
+        0.42
+      ],
+      "size": [
+        2.28,
+        0.05,
+        0.05
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.0,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.8,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.6,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.4,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.2,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.0,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.2,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.4,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.6,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.8,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.0,
+        0.1,
+        0.42
+      ],
+      "size": [
+        0.025,
+        1.85,
+        0.025
+      ],
+      "color": "bar"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.1,
+        0.95,
+        0.455
+      ],
+      "size": [
+        0.07,
+        0.09,
+        0.04
+      ],
+      "color": "lock",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.5,
+        1.42,
+        0.458
+      ],
+      "size": [
+        0.32,
+        0.32,
+        0.012
+      ],
+      "color": "hazard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.5,
+        1.49,
+        0.466
+      ],
+      "size": [
+        0.18,
+        0.04,
+        0.006
+      ],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.85,
+        0.08,
+        -0.2
+      ],
+      "radius": 0.115,
+      "height": 1.32,
+      "color": "oxy",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.85,
+        1.4,
+        -0.2
+      ],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "oxy-top",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.85,
+        1.52,
+        -0.2
+      ],
+      "radius": 0.035,
+      "height": 0.08,
+      "color": "valve",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.58,
+        0.08,
+        -0.2
+      ],
+      "radius": 0.115,
+      "height": 1.32,
+      "color": "oxy",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.58,
+        1.4,
+        -0.2
+      ],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "oxy-top",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.58,
+        1.52,
+        -0.2
+      ],
+      "radius": 0.035,
+      "height": 0.08,
+      "color": "valve",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.31,
+        0.08,
+        -0.2
+      ],
+      "radius": 0.115,
+      "height": 1.32,
+      "color": "acet",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.31,
+        1.4,
+        -0.2
+      ],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "acet-top",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.31,
+        1.52,
+        -0.2
+      ],
+      "radius": 0.035,
+      "height": 0.08,
+      "color": "valve",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.04,
+        0.08,
+        -0.2
+      ],
+      "radius": 0.115,
+      "height": 1.32,
+      "color": "acet",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.04,
+        1.4,
+        -0.2
+      ],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "acet-top",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.04,
+        1.52,
+        -0.2
+      ],
+      "radius": 0.035,
+      "height": 0.08,
+      "color": "valve",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.23,
+        0.08,
+        -0.2
+      ],
+      "radius": 0.115,
+      "height": 1.32,
+      "color": "argon",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.23,
+        1.4,
+        -0.2
+      ],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "argon-top",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.23,
+        1.52,
+        -0.2
+      ],
+      "radius": 0.035,
+      "height": 0.08,
+      "color": "valve",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.5,
+        0.08,
+        -0.2
+      ],
+      "radius": 0.115,
+      "height": 1.32,
+      "color": "argon",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.5,
+        1.4,
+        -0.2
+      ],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "argon-top",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.5,
+        1.52,
+        -0.2
+      ],
+      "radius": 0.035,
+      "height": 0.08,
+      "color": "valve",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.85,
+        0.08,
+        -0.2
+      ],
+      "radius": 0.115,
+      "height": 1.32,
+      "color": "oxy",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.85,
+        1.4,
+        -0.2
+      ],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "oxy-top",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.85,
+        1.52,
+        -0.2
+      ],
+      "radius": 0.035,
+      "height": 0.08,
+      "color": "valve",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.7,
+        0.08,
+        0.12
+      ],
+      "radius": 0.115,
+      "height": 1.32,
+      "color": "oxy",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.7,
+        1.4,
+        0.12
+      ],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "oxy-top",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.7,
+        1.52,
+        0.12
+      ],
+      "radius": 0.035,
+      "height": 0.08,
+      "color": "valve",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.05,
+        0.08,
+        0.12
+      ],
+      "radius": 0.115,
+      "height": 1.32,
+      "color": "acet",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.05,
+        1.4,
+        0.12
+      ],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "acet-top",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.05,
+        1.52,
+        0.12
+      ],
+      "radius": 0.035,
+      "height": 0.08,
+      "color": "valve",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.7,
+        0.08,
+        0.12
+      ],
+      "radius": 0.115,
+      "height": 1.32,
+      "color": "argon",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.7,
+        1.4,
+        0.12
+      ],
+      "radius": 0.1,
+      "height": 0.12,
+      "color": "argon-top",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.7,
+        1.52,
+        0.12
+      ],
+      "radius": 0.035,
+      "height": 0.08,
+      "color": "valve",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.05,
+        0.27
+      ],
+      "size": [
+        2.2,
+        0.03,
+        0.02
+      ],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        1.05,
+        -0.065
+      ],
+      "size": [
+        2.2,
+        0.03,
+        0.02
+      ],
+      "color": "valve",
+      "collide": false
+    }
+  ]
+}

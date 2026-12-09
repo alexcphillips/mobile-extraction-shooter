@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "contraband",
+  "name": "Contraband",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "cigarette-carton",
+      "weight": 3
+    },
+    {
+      "item": "cigar-box",
+      "weight": 1.2
+    },
+    {
+      "item": "caviar-tin",
+      "weight": 0.4
+    },
+    {
+      "item": "bearer-bonds",
+      "weight": 0.1
+    }
+  ]
+}

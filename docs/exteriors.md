@@ -1,6 +1,6 @@
 # Building exteriors
 
-How to make a building's outside read as a building, not a box, without changing how it plays. The reference builds are the Maintenance Facility on Port (`scripts/port-works-exterior.mjs`: gabled bays, facade trims, a stack and a water tank) and the car park beside it (`carParkLook` in `scripts/port-carpark.mjs`: precast concrete, brick stair towers, parking signs). Read this before dressing or restyling any building's outside.
+How to make a building's outside read as a building, not a box, without changing how it plays. The reference builds are the Maintenance Facility on Port (`scripts/port-works-exterior.mjs`: gabled bays, facade trims, a stack and a water tank) and the car park beside it (`carParkLook` in `scripts/port-carpark.mjs`: precast concrete, brick stair towers, parking signs). Read this before dressing or restyling any building's outside or the grounds round it.
 
 ## Rules
 
@@ -22,8 +22,22 @@ What has worked, roughly in order of how much it does:
 - **Landmarks:** a stack, `water-tank-tower` on a roof, lamp posts on a deck.
 - **Facade:** a base course, a band under the eaves or at the slab edge, expressed columns or pilasters, downpipes at the corners. For brick or glass, use skins on the faces that show.
 - **Openings:** sills and heads on windows, a canopy over each door, roller-shutter housings, rails and a half-raised curtain on vehicle doors, a vent band for an open car park.
-- **Signs:** a board with a mark and lettering bars, or a pylon. Letters are drawn boxes laid out from the viewer's right on each face (`letterP` in `scripts/port-carpark.mjs`), because the same coordinates read mirrored on the opposite face.
+- **Signs:** a board with a mark and lettering bars, or a pylon. Letters are drawn boxes laid out from the viewer's right on each face, because the same coordinates read mirrored on the opposite face. For painted words and numbers (a shed's number, a ship's name) use the map kit's block font, `paint` in `scripts/mapkit/lettering.mjs`, which does that for any face square to x or z.
 - **Inside a public building** (a car park): bay lines, column guards, ceiling lights, exit signs.
+
+## Grounds round a building
+
+The courtyard, aprons and verges round a building, once its outside is done. The reference is the Dorms on Port (`scripts/port-dorms-grounds.mjs`). Unlike the outside, the grounds are meant to change how the place plays.
+
+- **Dress the grounds by what the building is, not as a bare lot.** Housing gets bin stores, washing, raised beds and residents' cars; another kind of building gets what belongs to it. Clear out filler that doesn't fit rather than dressing round it.
+- **Eye-height pieces alternate from each side** of a courtyard or strip (stores, sheds, cars), so no line runs its length. Measure each part with its own `poi-review --box … --lines`, because a box over the whole area hides which strip is the problem.
+- **A car breaks a lane only when it's parked along it.** Nose-on, a line passes over its bonnet.
+- **Soft screens are `foliage`:** washing, curtains, hedges. The AI can't see through them, and they stop no shots.
+- **Nothing stands against a window, and every door keeps its swing clear** on both sides (level-design.md).
+- **A tree in a raised bed stands in a pit** down to the ground, because its trunk sinks below its origin and would cut a solid bed.
+- **A line along a roadside verge is the road's own line.** Leave it rather than cluttering the verge to shorten it.
+- **Marks on the ground are the map's `marks`** (skid marks, painted lines on a road or paving): one continuous strip each, drawn over whatever road is under it. Boxes laid end to end lap inside a bend and part outside it *(the user's report)*.
+- **Grounds go in their own builder,** in map meters off the buildings' faces, wired into the generator beside the buildings.
 
 ## Process
 
@@ -39,6 +53,8 @@ What has worked, roughly in order of how much it does:
 - **`roomWalls` paints a wall in the outside color if any part of it meets open air**, so a full-height wall can be indoors below a lean-to's roof. Test each spot's outside before dressing it.
 - **The kit's `roof` runs its ridge along x.** For a north–south ridge, put its nodes in an unnamed group turned 90°. Where two gables meet, inset each by the eave overhang so the eaves meet over the valley instead of crossing.
 - **The sheets of a sloped roof dip below their eave line.** Lift the roof off a flat slab and fill the strip under the gable, or the sheets cut into the slab.
+- **`facade()` dresses the outer face it finds from one inside point**, so a wall two masses share (a hall's wall that's a taller bay's side) gets its trims, pilasters included, on the wrong mass's inside. Dress each mass with its own call and inside point, leaving the shared wall out (the Shipyard Workshop). Its `palette` gives a building its own colors.
 - **Openings on one wall line may not overlap along it, even at different heights.** Put added openings, like vents, only in the line's free spans.
+- **`along()` centers its box on the line from a to b**, so half its thickness is under the line. Something laid on a sloped sheet made with it sits half the sheet's thickness higher.
 - **Skins stand off the face**, never level with it, and stop at an opening's edge. Markings on a floor or deck go at least a centimeter above its top.
 - **Ids are lower-case letters, digits and dashes, and unique.** Generated pairs (two vents per ridge) need an index, not a direction that can come out the same.

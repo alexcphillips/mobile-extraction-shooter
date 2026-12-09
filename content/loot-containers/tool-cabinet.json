@@ -5,9 +5,9 @@
   "grid": [4, 4],
   "loot": {
     "tables": {
-      "sawmill-tools": 0.5,
-      "saw-filer": 0.2,
-      "millwright": 0.2,
+      "hand-tools": 0.5,
+      "power-tools": 0.2,
+      "machine-parts": 0.2,
       "industrial": 0.1
     },
     "each": true

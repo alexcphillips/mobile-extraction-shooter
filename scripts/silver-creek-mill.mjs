@@ -115,7 +115,7 @@ export function buildMillLoft(h, { F }) {
     // loot: the filer's chest and toolbox, and whatever he left on the bench
     at('tool-chest', 149.3, FR.z0 + 0.38, U, { id: 'filing-chest' }),
     at('toolbox', 145, 101.15, U + 0.95, { id: 'filing-toolbox', yaw: 180 }),
-    spot('filing-bench-loose', 146.3, U + 0.95, 101.15, 'saw-filer', 0.6),
+    spot('filing-bench-loose', 146.3, U + 0.95, 101.15, 'power-tools', 0.6),
     // A tiny chance of a mythic, in the room you commit to (the user's call, 2026-11-17:
     // top-tier loose loot sits in a place within a place, never the open floor).
     spot('filing-bench-mythic', 147.7, U + 0.95, 101.15, 'mythic-industrial', 0.02),

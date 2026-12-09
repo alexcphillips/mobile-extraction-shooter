@@ -3,7 +3,7 @@
 // Replaces the throwaway scripts each review used to write.
 //
 //   node scripts/poi-review.mjs <map> --box x0,z0,x1,z1 [--plan] [--lines] [--eye 1.6]
-//        [--reach name=x,y,z ...] [--from x,z]
+//        [--reach name=x,y,z ...] [--from x,z] [--trace x,z,deg ...] [--frame ox,oz,yaw]
 //
 // --plan    the box at 1 m: '#' solid at standing eye height, 'o' waist only, ',' open
 //           floor under a roof, '.' open sky. Door nodes count as solid (doors are closed).
@@ -13,7 +13,10 @@
 //           (standing in something).
 // --lines   from open spots on a 1.5 m grid at --eye, the clear distance 8 ways: the median,
 //           the share over 25 m, and the three longest lines that end inside the box (lines
-//           out of the box are mostly out of doors).
+//           out of the box are mostly out of doors), each with its exact start and end.
+// --trace   one line from x,z at deg (0° +x, 90° +z): its length, end and points along it, also
+//           in a building's own frame with --frame (its group's pos and yaw), to find the gap it
+//           threads.
 import { readdirSync } from 'node:fs';
 import { importTs, readContent, SHARED } from './mapkit/import-ts.mjs';
 
@@ -96,12 +99,37 @@ if (args.includes('--lines')) {
   const top = inside
     .sort((a, b) => b[0] - a[0])
     .slice(0, 3)
-    .map(
-      ([d, x, z, deg]) => `${Math.round(d)} m from (${Math.round(x)}, ${Math.round(z)}) at ${deg}°`,
-    )
+    .map(([d, x, z, deg]) => {
+      const a = (deg * Math.PI) / 180;
+      const [ex, ez] = [x + Math.cos(a) * d, z + Math.sin(a) * d];
+      return `${Math.round(d)} m from (${x}, ${z}) at ${deg}° to (${ex.toFixed(1)}, ${ez.toFixed(1)})`;
+    })
     .join('; ');
   console.log(
     `lines at ${eye} m: median ${lens[lens.length >> 1]?.toFixed(1)} m, ${Math.round(over * 100)}% over 25 m`,
   );
   console.log(`longest inside: ${top || 'none'}  (0° is +x, 90° is +z)`);
+  console.log('  (trace one with --trace x,z,deg to see which gaps it threads)');
+}
+
+// --trace x,z,deg: one line at eye height, a point every few meters, in the box's frame too
+// when --frame ox,oz,yaw is given (a building turned to its own grid), so the gap it threads
+// can be named from its builder's coordinates.
+for (let i = 0; i < args.length; i++) {
+  if (args[i] !== '--trace') continue;
+  const [x, z, deg] = nums(args[i + 1]);
+  const a = (deg * Math.PI) / 180;
+  const [dx, dz] = [Math.cos(a), Math.sin(a)];
+  const d = world.raycast(x, eye, z, dx, 0, dz, 200);
+  const fr = opt('--frame') ? nums(opt('--frame')) : null;
+  const local = (px, pz) => {
+    if (!fr) return '';
+    const t = (fr[2] * Math.PI) / 180;
+    const [qx, qz] = [px - fr[0], pz - fr[1]];
+    return ` [${(qx * Math.cos(t) - qz * Math.sin(t)).toFixed(1)}, ${(qx * Math.sin(t) + qz * Math.cos(t)).toFixed(1)}]`;
+  };
+  const pts = [];
+  for (let t = 0; t <= Math.min(d, 200); t += 4) pts.push(`(${(x + dx * t).toFixed(1)}, ${(z + dz * t).toFixed(1)})${local(x + dx * t, z + dz * t)}`);
+  console.log(`trace ${x},${z} at ${deg}°: ${d === Infinity ? 'clear' : d.toFixed(1) + ' m'}, ends at (${(x + dx * d).toFixed(1)}, ${(z + dz * d).toFixed(1)})${local(x + dx * d, z + dz * d)}`);
+  console.log('  ' + pts.join(' '));
 }

@@ -1,0 +1,192 @@
+{
+  "formatVersion": 3,
+  "id": "box-trailer",
+  "name": "Box trailer (dropped)",
+  "tags": ["vehicle"],
+  "colors": {
+    "paint": "#c9ccce",
+    "chassis": "#2f3337",
+    "trim": "#4a5058",
+    "wheel": "#222427",
+    "stripe": "#8a3b2a",
+    "light": "#c0503a",
+    "unit": "#d8dde0",
+    "grille": "#3d4148"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 1.25, 0], "size": [2.55, 2.75, 13.6], "color": "paint" },
+    { "type": "box", "pos": [0, 0.95, 0], "size": [1.0, 0.3, 13.2], "color": "chassis" },
+    {
+      "type": "box",
+      "pos": [-1.28, 1.5, 0.3],
+      "size": [0.01, 0.18, 12.4],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.225, 0.55, -4.2],
+      "size": [0.1, 0.4, 3.8],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.95, 0.325, -5.4],
+      "radius": 0.5,
+      "height": 0.35,
+      "color": "wheel",
+      "sides": 10,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.95, 0.325, -4.2],
+      "radius": 0.5,
+      "height": 0.35,
+      "color": "wheel",
+      "sides": 10,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.95, 0.325, -3.0],
+      "radius": 0.5,
+      "height": 0.35,
+      "color": "wheel",
+      "sides": 10,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0, 3.8],
+      "size": [0.12, 0.95, 0.12],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0, 3.8],
+      "size": [0.3, 0.04, 0.3],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.28, 1.5, 0.3],
+      "size": [0.01, 0.18, 12.4],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.225, 0.55, -4.2],
+      "size": [0.1, 0.4, 3.8],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.95, 0.325, -5.4],
+      "radius": 0.5,
+      "height": 0.35,
+      "color": "wheel",
+      "sides": 10,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.95, 0.325, -4.2],
+      "radius": 0.5,
+      "height": 0.35,
+      "color": "wheel",
+      "sides": 10,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.95, 0.325, -3.0],
+      "radius": 0.5,
+      "height": 0.35,
+      "color": "wheel",
+      "sides": 10,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0, 3.8],
+      "size": [0.12, 0.95, 0.12],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0, 3.8],
+      "size": [0.3, 0.04, 0.3],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.25, -6.81],
+      "size": [0.04, 2.75, 0.02],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 1.35, -6.83],
+      "size": [0.04, 2.55, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 1.35, -6.83],
+      "size": [0.04, 2.55, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 1.35, -6.83],
+      "size": [0.04, 2.55, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 1.35, -6.83],
+      "size": [0.04, 2.55, 0.03],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.0, 1.05, -6.82],
+      "size": [0.3, 0.12, 0.03],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.0, 1.05, -6.82],
+      "size": [0.3, 0.12, 0.03],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.55, -6.7],
+      "size": [2.3, 0.12, 0.12],
+      "color": "chassis",
+      "collide": false
+    }
+  ]
+}

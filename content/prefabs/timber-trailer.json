@@ -1,0 +1,11 @@
+{
+  "formatVersion": 3,
+  "id": "timber-trailer",
+  "name": "Flatbed trailer with timber",
+  "tags": ["vehicle", "industrial", "port"],
+  "nodes": [
+    { "type": "prefab", "prefab": "flatbed-trailer", "pos": [0, 0, 0] },
+    { "type": "prefab", "prefab": "timber-package", "pos": [0, 1.45, -3.0], "yaw": 90 },
+    { "type": "prefab", "prefab": "timber-package", "pos": [0, 1.45, 2.2], "yaw": 90 }
+  ]
+}

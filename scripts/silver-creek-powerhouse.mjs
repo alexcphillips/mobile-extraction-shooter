@@ -166,7 +166,7 @@ export function buildPowerhouse(h) {
     box(125.2, 139.2, 128.4, P.z1 - 0.2, P.fl, 1.25, C.timber, { id: 'ph-bench' }),
     at('tool-chest', 129.9, P.z1 - 0.43, P.fl, { id: 'ph-tool-chest', yaw: 180 }),
     at('toolbox', 126.5, P.z1 - 0.4, P.up, { id: 'ph-gallery-toolbox', yaw: 180 }),
-    spot('ph-catwalk-loose', 129.8, P.up, 129.2, 'millwright', 0.3),
+    spot('ph-catwalk-loose', 129.8, P.up, 129.2, 'machine-parts', 0.3),
     at('locker-bank', 130.6, 134, P.fl, { id: 'ph-lockers', yaw: -90 }),
     // the crew's first-aid cabinet on the mid wall beside the lockers
     at('medicine-cabinet', 130.85, 135.6, P.fl, { id: 'ph-first-aid', yaw: -90 }),
@@ -184,7 +184,7 @@ export function buildPowerhouse(h) {
   const hall = group('Turbine hall', [
     // the turbine set: plinth 0.8 m (waist), casing and generator at eye height on it
     box(133, 129, 142, 132, P.fl, 1.1, C.concrete, { id: 'ph-plinth' }),
-    spot('ph-plinth-loose', 135.5, 1.1, 129.2, 'millwright', 0.3),
+    spot('ph-plinth-loose', 135.5, 1.1, 129.2, 'machine-parts', 0.3),
     box(133.4, 129.4, 137.6, 131.6, 1.1, 2.7, C.turbine, { id: 'ph-turbine' }),
     box(138.4, 129.3, 141.6, 131.7, 1.1, 2.9, C.machine, { id: 'ph-generator' }),
     drawn(137.6, 130.2, 138.4, 130.8, 1.6, 2.2, C['steel-dark'], { id: 'ph-coupling' }),

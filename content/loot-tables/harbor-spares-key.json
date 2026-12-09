@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "harbor-spares-key",
+  "name": "Spares key",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "harbor-spares-key",
+      "weight": 1
+    }
+  ]
+}

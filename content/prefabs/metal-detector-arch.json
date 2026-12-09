@@ -1,0 +1,103 @@
+{
+  "formatVersion": 3,
+  "id": "metal-detector-arch",
+  "name": "Metal detector arch",
+  "tags": [
+    "office",
+    "store"
+  ],
+  "colors": {
+    "panel": "#c9ccd0",
+    "lamp": "#3fa34d",
+    "foot": "#3d4148"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        -0.5,
+        0,
+        0
+      ],
+      "size": [
+        0.14,
+        2.1,
+        0.6
+      ],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.5,
+        0,
+        0
+      ],
+      "size": [
+        0.14,
+        2.1,
+        0.6
+      ],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        2.1,
+        0
+      ],
+      "size": [
+        1.14,
+        0.22,
+        0.62
+      ],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        2.16,
+        0.312
+      ],
+      "size": [
+        0.5,
+        0.08,
+        0.006
+      ],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.5,
+        0.02,
+        0
+      ],
+      "size": [
+        0.2,
+        0.04,
+        0.66
+      ],
+      "color": "foot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.5,
+        0.02,
+        0
+      ],
+      "size": [
+        0.2,
+        0.04,
+        0.66
+      ],
+      "color": "foot",
+      "collide": false
+    }
+  ]
+}

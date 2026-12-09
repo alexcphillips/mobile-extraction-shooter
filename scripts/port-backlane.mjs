@@ -1,5 +1,5 @@
 // The Port's back lane (the user's call: the image's small buildings between the Maintenance
-// Facility and the Harbor Offices), used by gen-port.mjs. Three unlike neighbors along the
+// Facility and the Ferry Terminal), used by gen-port.mjs. Three unlike neighbors along the
 // road, each its own shape, height, roof and setback (the user's rule: asymmetry and unique
 // buildings, never a row of equal units):
 //
@@ -7,15 +7,14 @@
 //   lean-to store along its west end; a door at the back, so it's a way through.
 // - The tire shop: an L, its wing out toward the road, a canopy over the forecourt in the
 //   L's corner; the tire bay in the wing, the office and stock in the main block.
-// - The scrap yard: a palisade round a yard of wrecks and skips, its gate to the road and a
-//   gap at the back, the scrap dealer's office in a back corner.
+// - The fish smokehouse (scripts/port-smokehouse.mjs; it was a scrap yard, which the lockup
+//   court's compound already is).
 //
 // Each is built in its own frame (x along the road, z across it, origin at its middle on the
-// ground; the road on +z) and placed in gen-port. No loot yet: loot comes last, from the user.
+// ground; the road on +z) and placed in gen-port. Loot: scripts/port-loot.mjs.
 import { buildingKit } from './mapkit/building.mjs';
 import { box, prefab } from './mapkit/nodes.mjs';
-import { FLOOR_TOP, roomWalls, union } from './mapkit/rooms.mjs';
-import { hut } from './port-small.mjs';
+import { roomWalls } from './mapkit/rooms.mjs';
 
 const ided = (id, node) => ({ id, ...node });
 const doorOf = (C, name) => ({ color: C.fence, name });
@@ -129,57 +128,5 @@ export function tireShop({ C, id, h = 3.4 }) {
     [3, 0.8],
   ])
     out.push(prefab('truck-tire-1', 5.2, z, { id: `${id}-tire-${k}`, yaw: 90 }, 0.4));
-  return out;
-}
-
-/** A node moved by (dx, dz) in its frame. */
-const shift = (n, dx, dz) => {
-  const [x, y, z] = n.pos ?? [0, 0, 0];
-  return { ...n, pos: [x + dx, y, z + dz] };
-};
-
-/** The scrap yard, W × D: a palisade with its gate on +z and a gap at the back. */
-export function scrapYard({ C, id, W = 20, D = 14 }) {
-  const out = [];
-  const [hx, hz] = [W / 2, D / 2];
-  const SEG = 3.1;
-  const run = (side, from, to, at, alongZ, gaps) => {
-    const n = Math.floor((to - from) / SEG);
-    const pad = (to - from - n * SEG) / 2;
-    for (let k = 0; k < n; k++) {
-      if (gaps.includes(k)) continue;
-      const t = from + pad + SEG * (k + 0.5);
-      const [x, z] = alongZ ? [at, t] : [t, at];
-      out.push(
-        prefab('palisade-fence', x, z, {
-          id: `${id}-fence-${side}-${k + 1}`,
-          ...(alongZ ? { yaw: 90 } : {}),
-        }),
-      );
-    }
-  };
-  run('front', -hx, hx, hz, false, [1, 2]); // the gate, off center
-  run('back', -hx, hx, -hz, false, [4]);
-  run('w', -hz + 0.3, hz - 0.3, -hx, true, []);
-  run('e', -hz + 0.3, hz - 0.3, hx, true, []);
-  // the yard's worn concrete, round the office (which has its own floor)
-  const office = [hx - 9.1, -hz + 0.6, hx - 0.9, -hz + 5.8];
-  out.push(
-    ...union([[-hx, -hz, hx, hz]], [office], 0, FLOOR_TOP, '#77736b', { collide: false }).map(
-      (b, k) => ided(`${id}-yard-${k + 1}`, b),
-    ),
-  );
-  // the dealer's office in the back east corner
-  out.push(
-    ...hut({ C, id: `${id}-office`, name: 'Scrap office', L: 8, D: 5 }).map((n) =>
-      shift(n, hx - 5, -hz + 3.2),
-    ),
-  );
-  // wrecks and skips across the yard: cover with a reason to be here
-  out.push(prefab('car-crash-through-barrier', -5, -2, { id: `${id}-wreck-1`, yaw: 75 }));
-  out.push(prefab('car', 1.5, 2.6, { id: `${id}-wreck-2`, yaw: 20 }));
-  out.push(prefab('skip-bin', -6.5, 4.4, { id: `${id}-skip-1` }));
-  out.push(prefab('skip-bin', -1.5, -5.1, { id: `${id}-skip-2` }));
-  out.push(prefab('concrete-wall-panel', 6.5, 3.6, { id: `${id}-panel`, yaw: 30 }));
   return out;
 }

@@ -1,0 +1,97 @@
+{
+  "formatVersion": 3,
+  "id": "timber-package",
+  "name": "Timber package",
+  "tags": ["industrial", "port", "construction"],
+  "instanced": true,
+  "colors": {
+    "wrap": "#dcd8cc",
+    "grain": "#c19a64",
+    "gap": "#7c5f3a",
+    "strap": "#3d4045",
+    "bearer": "#8a6a44"
+  },
+  "nodes": [
+    { "type": "box", "pos": [-1.9, 0, 0], "size": [0.1, 0.1, 1.2], "color": "bearer" },
+    { "type": "box", "pos": [0, 0, 0], "size": [0.1, 0.1, 1.2], "color": "bearer" },
+    { "type": "box", "pos": [1.9, 0, 0], "size": [0.1, 0.1, 1.2], "color": "bearer" },
+    { "type": "box", "pos": [0, 0.1, 0], "size": [4.8, 0.9, 1.1], "color": "grain" },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0],
+      "size": [4.4, 0.9, 1.12],
+      "color": "wrap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.404, 0.4, 0],
+      "size": [0.008, 0.02, 1.06],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.404, 0.7, 0],
+      "size": [0.008, 0.02, 1.06],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.404, 0.13, -0.28],
+      "size": [0.008, 0.84, 0.02],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.404, 0.13, 0.28],
+      "size": [0.008, 0.84, 0.02],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.404, 0.4, 0],
+      "size": [0.008, 0.02, 1.06],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.404, 0.7, 0],
+      "size": [0.008, 0.02, 1.06],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.404, 0.13, -0.28],
+      "size": [0.008, 0.84, 0.02],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.404, 0.13, 0.28],
+      "size": [0.008, 0.84, 0.02],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.25, 0.11, 0],
+      "size": [0.05, 0.93, 1.15],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.25, 0.11, 0],
+      "size": [0.05, 0.93, 1.15],
+      "color": "strap",
+      "collide": false
+    }
+  ]
+}

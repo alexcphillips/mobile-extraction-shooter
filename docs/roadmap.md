@@ -62,7 +62,8 @@ The design is in design.md → AI → Scavs, PMCs and bosses. Scavs and PMCs fir
 - ~~**Scavs against armor** (AI-16)~~ Fine as it is (the user's call, 2026-11-08). AI-11 kept too.
 - ~~**(AI-18) Without Jug, rival PMC squads kill each other early**~~ AI-19's areas: 3 killed by rivals in the first 5 minutes (12 before).
 - **PMCs are all dead by 15–20 minutes** (AI-9's and AI-10's measurements): attrition against scav waves, not the PMC count or squad size. Healing and better cover (AI-10) raised their kills (49 to 60 a 6-raid run) but not their survival: they win about 2.5 to 1, and meet more scavs than that. Sharpening them against scavs doesn't help either: a far harder scav handicap (AI-11) gave the same 15 minutes. Fewer scavs or slower refills, routes that keep PMCs off scav ground, or accept it (you mostly meet them early)?
-- **(AI-4) Path-search spikes.** Roaming squads start fights across the map, and the AI's long path searches (50 m+, especially between floors) cost 3–14 ms each on a Mac when they hit the search budget, several times that on a phone. Worth a session for a cheaper long-range pathfinder (a coarse graph over the nav grid's regions) before more AI?
+- ~~**(AI-4) Path-search spikes**~~ Done as DS-4: long paths plan on a coarse graph of regions first, then search only that corridor; built at load, one detailed search per path *(user's calls)*. Rules and reasons in features/ai.md → Long paths. On the Mac, Port's long searches now all reach their goal at about 1 ms (most gave up at the budget before), and Silver Creek's raids no longer have a search over 5 ms.
+- **(DS-4) Fewer AI-vs-AI kills on Silver Creek?** After the coarse graph, 12 headless raids had fewer scav and boss deaths to PMCs (wide spread, may be chance). Check whether PMCs now really go round the boss's ground early, as `ROUTES.bossPath*` meant, before tuning anything (features/ai.md → Open questions).
 - **(AI-4) Switches:** should PMCs open switch doors (the main shutter's siren, the fire exit's chain) to leave? Today they skip those extractions.
 - **(AI-7) PMCs kill Jug early.** In all 4 peaceful raids a PMC squad killed him within 6 minutes (as early as 46 s): bold and charging, he walks out to their gunfire and straight at a squad of 2–4, and his armor is only head and chest. Intended (PMCs thin him out, as they do in Tarkov), or should he leave PMCs be unless they come onto his ground or shoot him, or be tougher against AI?
 - ~~**(AI-7) Enemies face −z on their first tick**~~ Fixed 2026-11-08 (AI-8 → Follow-up), with a wider arc search so the roof throw still works.
@@ -130,7 +131,7 @@ See design/maps/silver-creek.md for the layout and the user's calls (a Customs-s
 - 2026-11-17 (not a session): the loader crane rebuilt (engine house a room), the rollway, the boom shack and the log jam dressed, loot there and in the kilns (design/maps/silver-creek.md → Log deck, Loot).
 - 2026-11-17 (not a session): the company town: the fake safe a metal cabinet, electrics in the office and the station's stockroom, a cash register (new prefab) and fridge in the store, the box truck's wheels solid, and an open-ground pass (runs over 40 m 3,088 → 1,042 m²).
 - 2026-11-17 (not a session): the kiln quest series deleted (Under the mill; Kiln four was already gone); Proper protection now follows Local Recon; the quest editor's tests moved onto that chain.
-- 2026-11-17 (not a session): kiln 4 made the foreman's lockup: a footlocker (`foreman-luxuries`, `foreman-jewelry`) and the tool chest (`mill-best-parts`) by placement loot overriding a prefab's container (compiler, tested), loose luxury and part; the stash crate, `kiln-stash` and the medical crate gone.
+- 2026-11-17 (not a session): kiln 4 made the foreman's lockup: a footlocker (`luxuries`, `safe-jewelry`) and the tool chest (`mill-best-parts`) by placement loot overriding a prefab's container (compiler, tested), loose luxury and part; the stash crate, `kiln-stash` and the medical crate gone.
 - 2026-11-17 (not a session): kiln 4's key room filled (stash crate, briefcase, medical crate, jewelry case with a loose roll behind its door, salvage and stash spots); tables `kiln-stash` reworked, `kiln-salvage` new; container `kiln-stash`; prefab `jewelry-case` (silver-creek.md → Kiln 4).
 - 2026-11-17 (not a session): the foreman carries the kiln key (15%, three uses) and posts one guard on the filing loft (design/ai-scavs-pmcs-bosses.md → Foreman; loadout `carried` chance and uses, spawn `guardPatrols`, tested).
 - 2026-11-17 (not a session): loot rules game-wide: mythic valuables and epic+ paintings loose only (out of `high-value`, `household`, `industrial`, `intel`, `lab-tech`, `medical-loot`, `military-tech`, `electronics`, `computer-parts-highend`, `cash-room-safe`; new loose tables `craftwork-prize`, `mythic-intel`, `mythic-medical`, `mythic-household`; test `scripts/mapkit/loot-rules.test.mjs`). New items into tables: `rigs` (in footlockers 0.12, lockers 0.15, weapon crates 0.3), the two surgery meds in `medical`, one-item tables for the eight keycards (unplaced). Open: the `military` table's mythic ammo and armor (raids-and-maps.md → Tables).
@@ -182,31 +183,29 @@ Replace the Quaternius mannequin and clips with our own, **before the real armor
 - [ ] **CH-7. Drop the pack.** Remove `mannequin.glb`, `scripts/build-character.mjs`, the GLB loading, the `@gltf-transform` and `meshoptimizer` dependencies if nothing else uses them, and update the docs.
 
 ## Port (planned 2026-11-25 with the user)
-The big six-party map, built as the user's reference image is (its eleven places, buildings, roads, lots, grass and coast) by `scripts/gen-port.mjs`. Purpose and rules: [features/maps/port.md](features/maps/port.md). Built so far: the whole layout as massing, the cargo ship's, the docks buildings', the Main Warehouse's, the Customs Office's, the Harbor Offices' and the Shipyard Workshop's insides, the Container Yard's blocks, the Fuel Depot, the Worker Barracks, the Maintenance Facility, the Storage Sheds and the North Checkpoint, the boardable cargo ship, the moored ship, cranes, woods, the image's vehicles and cargo, the harbor dock, the south road's quay, spawns with their cover, and the image's four extractions. The random in-between was removed (the user's call): until PT-12 is done, most areas have long open runs. Every session re-runs the generator, passes the overlap check, reads `node scripts/map-report.mjs port`, and checks its changes on an overlay of the image before handing over.
+The big six-party map, built as the user's reference image is (its eleven places, buildings, roads, lots, grass and coast) by `scripts/gen-port.mjs`. Purpose and rules: [features/maps/port.md](features/maps/port.md). Built so far: the whole layout as massing, the cargo ship's, the break-bulk berth's (shed, stevedores' tower, grounds), the Main Warehouse's, the Customs Office's, the Harbor Offices' and the Shipyard Workshop's insides, the Container Yard, the Fuel Depot, the Worker Barracks, the Maintenance Facility, the Storage Sheds and the North Checkpoint, the boardable cargo ship, the moored ship, cranes, woods, the image's vehicles and cargo, the harbor dock, the south road's quay, spawns with their cover, and the image's four extractions. The random in-between was removed (the user's call): until PT-12 is done, most areas have long open runs. Every session re-runs the generator, passes the overlap check, reads `node scripts/map-report.mjs port`, and checks its changes on an overlay of the image before handing over.
 
 - [ ] **PT-1. Walk with the user.** Dev build, raid list → Port. Settle the name, and anything that reads differently from the image.
   - **Read:** level-design.md (Principles 5, 6 and 11; the open-ground check).
 - [ ] **PT-12. The in-between, on purpose.** Each area's ground between the buildings dressed by design in its own builder, as the harbor dock and the south quay are: no random placement (only woods stay random). Meet the open-ground cap except at deliberate long crossings (level-design.md Principle 11), and give each long line a counter-position. One session each, the extractions' approaches first:
-  - **a. South:** Pilot Station, Harbor Offices, Old Quay, Coast Guard, Cash Van.
-  - **b. West:** Customs Office, Substation, Radio Hut.
-  - **c. North:** North Checkpoint, Fuel Depot, Container Yard.
-  - **d. Middle:** Dorms, Main Warehouse, Truck Yard, Maintenance Facility, Back Lane.
-  - **e. East:** Cargo Docks, Shipyard Workshop, Storage Sheds, Tower Crane, East Quay, Boathouse, Boat Jetty, Trawler.
+  - **b. West:** Customs Office, Radio Hut (the Substation is done).
+  - **c. North:** North Checkpoint (the Container Yard and the Fuel Depot are done).
+  - **d. Middle:** Dorms, Truck Yard, Maintenance Facility, Back Lane (the Main Warehouse's grounds are done).
+  - **e. East:** Storage Sheds (the yard south of them is done), Boat Jetty, Trawler (the Cargo Docks' grounds, the Shipyard Workshop's grounds, the Tug Base and the tower crane's yard are done).
   - **Read:** features/maps/port.md (the in-between rules); level-design.md (Principles 5, 6, 11; the review checklist). Start from `node scripts/map-report.mjs port --zone <area>`.
-- [ ] **PT-10. AI.** Scavs, PMC squads starting from unused spawn points, points of interest. Do DS-4 (long-range pathfinding) first: the map's nav is about 4.5 times Silver Creek's.
+- [ ] **PT-15. The slipway's last decisions** (features/maps/port.md → the slipway): whether its south arm and aprons get a fence to the east road, and her quest spots, with the user (her loot is in, `scripts/port-loot.mjs`).
+- [ ] **PT-18. The Captain's spawn chance to 30%** *(user's call)*: `cm-boss-captain` spawns every raid for testing (no `chance`, in `scripts/port-ship.mjs`); set `chance: 0.3` once Port leaves testing.
+- [ ] **PT-19. PMCs onto the player spawns** when those come back (features/maps/port.md → Enemies): `pmcs.pmcSpawnsOnly` off and the PMC points in `scripts/port-ai.mjs` removed; re-check that squads start apart and out of sight.
 - [ ] **PT-11. Palette, finish and performance.**
-- [ ] **PT-13. Maintenance Facility loot and quest spots** (planned with the user after the facility's review; place them when loot goes in). Risk matched to reward:
-  - **Foreman's office** (garage mezzanine): the richest spot, watched through its glass from the hall. A safe; a quest for the fleet's service logs.
-  - **Parts store** (garage): vehicle parts and batteries; two ways in (the hall door and the breach).
-  - **Inspection pit** (garage): a toolbox stash, hidden but a trap if you're caught in it; a quest to check under the truck.
-  - **Compressor room**: electrical and technical loot on a busy crossing.
-  - **Control room** (workshop roof): documents and intel; a quest marker.
-  - **Dispatch upstairs** (workshop annex): fleet keys and the dispatch ledger, overlooking the yard.
-  - **Workshop back rooms**: tools and lockers spread along the covered back route.
-  - **Oil store's flammables cage**: fuel and oil barter items behind a key; a key quest.
+- [ ] **PT-13. Maintenance Facility quest spots** (planned with the user after the facility's review; the loot is in, `scripts/port-loot.mjs`):
+  - **Foreman's office** (garage mezzanine): a quest for the fleet's service logs.
+  - **Inspection pit** (garage): a quest to check under the truck.
+  - **Control room** (workshop roof): a quest marker.
+  - **Dispatch upstairs** (workshop annex): the fleet keys and the dispatch ledger, as quest items.
+  - **Oil store's flammables cage**: a key quest.
   - **Open:** whether the foreman's office or the cage is a key room (one way in, through the locked door); whether the workshop's roof gets a player-only ladder at its west end.
 
-Then the user: loot, final extractions, quests.
+Then the user: final extractions, quests.
 
 ## Breath, weight and stamina (planned 2026-11-11 with the user)
 Aim sway makes careful shots frustrating (design/combat.md → Sights move). **Sprint speed stays 6 m/s** (the user's call). **Weight slows players only, never enemies** (the user's call). Every number below is a first guess.

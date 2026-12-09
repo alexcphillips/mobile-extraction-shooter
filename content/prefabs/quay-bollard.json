@@ -1,0 +1,36 @@
+{
+  "formatVersion": 3,
+  "id": "quay-bollard",
+  "name": "Quay bollard",
+  "tags": ["port"],
+  "colors": { "iron": "#2f3337", "plate": "#4f5458", "rope": "#c9b48a" },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [0.7, 0.06, 0.7], "color": "plate" },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.06, 0],
+      "radius": 0.2,
+      "height": 0.42,
+      "color": "iron",
+      "sides": 10,
+      "radiusTop": 0.16
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.48, 0],
+      "radius": 0.26,
+      "height": 0.16,
+      "color": "iron",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.2, 0],
+      "radius": 0.215,
+      "height": 0.06,
+      "color": "rope",
+      "sides": 10,
+      "collide": false
+    }
+  ]
+}

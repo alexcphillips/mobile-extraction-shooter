@@ -11,13 +11,11 @@
 //   control room on its roof (the roof a perch); the dispatch annex in the yard.
 // - The oil store (the red roof): a gabled store and storeman's office, a canopied drum bay
 //   south, the waste-oil tank in its bund.
-// - Storage shed 1: an enclosed store (the image's dark roof) beside an open-sided bay on
-//   columns (its light roof). Storage shed 2: an enclosed hall of rack rows with an office.
-//   The huts: three small lock-up huts in a row.
+// - The Storage Sheds are scripts/port-sheds.mjs.
 // - The checkpoint (map coordinates): a canopy over the lane, a boom barrier, the guard booth,
 //   a guardhouse, palisade wings either side.
 //
-// No loot yet: loot comes last, from the user.
+// Loot: scripts/port-loot.mjs.
 import { buildingKit } from './mapkit/building.mjs';
 import { along, box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { FLOOR_TOP, roomWalls, union } from './mapkit/rooms.mjs';
@@ -181,6 +179,12 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
     ided('mg-link-roof', box(lx0, link.z0 - 0.1, lx1, link.z1 + 0.1, 3.2, 3.4, C.maintenance)),
   );
   n.push(ided('mg-link-floor', drawn(lx0, link.z0 + 0.1, lx1, link.z1 - 0.1, 0, FLOOR_TOP, floor)));
+  // its plant's cabinets on the garage's wall, clear of the crossing (loot: port-loot.mjs)
+  for (const [k, z] of [
+    [1, link.z0 + 1.4],
+    [2, link.z1 - 1.4],
+  ])
+    n.push(prefab('electrical-cabinet', lx0 + 0.28, z, { id: `mg-link-cabinet-${k}`, yaw: 90 }, FLOOR_TOP));
 
   // What stays of the hall's dressing: the lifts with cars up on them, the truck in.
   for (const [k, z] of [
@@ -231,7 +235,6 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
   at('metal-desk', -11, 4.6, 'mg-office-desk', -90);
   at('office-chair', -10.1, 4.6, 'mg-office-chair', -90);
   at('filing-cabinet', -15.6, -5.6, 'mg-office-files-1');
-  at('filing-cabinet', -15, -5.6, 'mg-office-files-2');
   at('notice-board', -9.8, -5.85, 'mg-office-board', 0, 1.2);
   for (const [k, z] of [
     [1, 10],
@@ -246,6 +249,8 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
   at('office-chair', -13.3, -13.4, 'mg-foreman-chair', 90, MZ);
   at('filing-cabinet', -15.6, -9.6, 'mg-foreman-files', 180, MZ);
   at('metal-shelving', -15.4, -17.3, 'mg-foreman-shelf', 0, MZ);
+  // the foreman's safe on the north wall (loot: port-loot.mjs), the richest spot in the facility
+  at('office-safe', SX - 2.5, -hz + 0.55, 'mg-foreman-safe', 0, MZ);
   for (const [k, x, z] of [
     [1, -15.5, -6],
     [2, -9.9, 2],
@@ -584,21 +589,15 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
   at('forklift', 8, 5.5, 'ms-forklift', -30);
   at('tool-chest', -11, SZ - 0.45, 'ms-bay2-tools', 180);
 
-  // Bay 3, fabrication: curtained welding booths on the east wall (they hide, they don't
-  // stop rounds), a curtain wall screening the way in from the heavy bay, stock racks you
-  // see between as a lane divider, plate stacks and tables as waist cover, the press.
+  // Bay 3, fabrication: welding benches on the east wall, stock racks you see between as a
+  // lane divider, plate stacks and tables as waist cover, the press.
   for (const [k, z0, z1] of [
     [1, -17.2, -13.4],
     [2, -13.4, -9.6],
     [3, 4.4, 8.4],
   ]) {
-    if (k !== 2) at('welding-screen', 36.7, z0, `ms-booth-${k}-n`);
-    at('welding-screen', 36.7, z1, `ms-booth-${k}-s`);
-    at('welding-screen', 35.6, (z0 + z1) / 2 - 0.5, `ms-booth-${k}-front`, 90);
     at('workbench', hx - 0.5, (z0 + z1) / 2, `ms-booth-${k}-bench`, -90);
   }
-  at('welding-screen', 17.5, -5.1, 'ms-curtain-1', 90);
-  at('welding-screen', 17.5, -3, 'ms-curtain-2', 90);
   at('steel-stock-rack', 27, -13, 'ms-stock-rack-1', 90);
   at('steel-stock-rack', 27, -8, 'ms-stock-rack-2', 90);
   at('plate-stack', 21, -2, 'ms-plates-1', 90);
@@ -637,7 +636,6 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
   at('metal-desk', -8, 14.6, 'ms-office-desk-2', 90);
   at('office-chair', -8.9, 14.6, 'ms-office-chair-2', 90);
   at('filing-cabinet', -9, SZ + 0.4, 'ms-office-files-1');
-  at('filing-cabinet', -8.4, SZ + 0.4, 'ms-office-files-2');
   at('bookcase-tall', -16.5, hz - 0.3, 'ms-office-bookcase', 180);
   at('notice-board', -13.5, SZ + 0.15, 'ms-office-board', 0, 1.2);
   at('table-and-chairs', 1.5, hz - 4, 'ms-break-table');
@@ -768,7 +766,6 @@ export function oilStore({ C, L, D, h = 3.6 }) {
   n.push(prefab('metal-desk', hx - 0.55, 3, { id: 'os-desk', yaw: -90 }));
   n.push(prefab('office-chair', hx - 1.35, 3, { id: 'os-chair', yaw: 90 }));
   n.push(prefab('filing-cabinet', hx - 0.5, hz - 0.45, { id: 'os-files-1', yaw: 180 }));
-  n.push(prefab('filing-cabinet', hx - 1.05, hz - 0.45, { id: 'os-files-2', yaw: 180 }));
   n.push(prefab('metal-shelving', hx - 0.35, -2.6, { id: 'os-office-shelf', yaw: -90 }));
 
   // The drum bay: a canopy on columns over the goods door and the store's west half, its
@@ -858,117 +855,6 @@ export function oilStore({ C, L, D, h = 3.6 }) {
   return n;
 }
 
-/** Storage shed 1: an enclosed store beside an open-sided bay. */
-export function storageShedOne({ C, L, D, h = 6 }) {
-  const n = [];
-  const [hx, hz] = [L / 2, D / 2];
-  const WX = -2; // the store's east wall, the bay's west
-  n.push(
-    ...roomWalls({
-      rooms: [{ r: [-hx, -hz, WX, hz], yb: 0, yt: h }],
-      openings: [
-        { axis: 'x', c: hz, at: -10, w: 5, y: 0, h: 4.5 },
-        { axis: 'x', c: -hz, at: -12, w: 1.4, y: 0, h: 2.2, door: doorOf(C, 'Shed store north') },
-        { axis: 'z', c: WX, at: 4, w: 3, y: 0, h: 3 },
-      ],
-      inside: C['ship-inside'],
-      outside: C['shed-dark'],
-    }),
-  );
-  n.push(
-    ided('s1-store-roof', box(-hx - 0.3, -hz - 0.3, WX, hz + 0.3, h, h + 0.3, C['shed-dark'])),
-  );
-  n.push(ided('s1-bay-roof', box(WX, -hz - 0.3, hx + 0.3, hz + 0.3, h, h + 0.3, C.shed)));
-  for (const z of [-hz + 0.3, -hz / 3, hz / 3, hz - 0.3])
-    n.push(
-      ided(
-        `s1-column-${Math.round(z + 50)}`,
-        box(hx - 0.5, z - 0.2, hx - 0.1, z + 0.2, 0, h, C.fence),
-      ),
-    );
-  const racks = ['warehouse-rack-stocked-6', 'warehouse-rack', 'warehouse-rack-stocked-3'];
-  [-12, -4].forEach((z, r) =>
-    [-17, -14.1, -11.2, -8.3].forEach((x, k) =>
-      n.push(prefab(racks[(r + k) % 3], x, z, { id: `s1-rack-${r + 1}-${k + 1}` })),
-    ),
-  );
-  // the open bay: pallets of stock and a forklift
-  n.push(prefab('concrete-bag-pallet-1', 4, -10, { id: 's1-bags-1' }));
-  n.push(prefab('concrete-bag-pallet-1', 6.4, -9.6, { id: 's1-bags-2', yaw: 10 }));
-  n.push(prefab('freight-crate', 10, 4, { id: 's1-pallet-1' }));
-  n.push(prefab('freight-crate', 14, -4, { id: 's1-crate-1' }));
-  n.push(prefab('freight-crate', 14, -2.6, { id: 's1-crate-2', yaw: 5 }));
-  n.push(prefab('forklift', 6, 10, { id: 's1-forklift', yaw: 60 }));
-  return n;
-}
-
-/** Storage shed 2: an enclosed hall of rack rows with an office in a corner. */
-export function storageShedTwo({ C, L, D, h = 7 }) {
-  const n = [];
-  const [hx, hz] = [L / 2, D / 2];
-  const glass = C['ship-glass'];
-  const of = [hx - 10, hz - 8, hx - 1, hz - 1];
-  n.push(
-    ...roomWalls({
-      rooms: [{ r: [-hx, -hz, hx, hz], yb: 0, yt: h }],
-      openings: [
-        { axis: 'x', c: hz, at: -14, w: 5, y: 0, h: 4.6 },
-        { axis: 'x', c: hz, at: 4, w: 5, y: 0, h: 4.6 },
-        { axis: 'x', c: -hz, at: -4, w: 5, y: 0, h: 4.6 },
-        { axis: 'z', c: -hx, at: 6, w: 1.4, y: 0, h: 2.2, door: doorOf(C, 'Shed hall west') },
-        { axis: 'z', c: hx, at: -10, w: 1.4, y: 0, h: 2.2, door: doorOf(C, 'Shed hall east') },
-      ],
-      inside: C['ship-inside'],
-      outside: C['shed-dark'],
-    }),
-  );
-  n.push(
-    ...roomWalls({
-      rooms: [{ r: of, yb: 0, yt: 3 }],
-      openings: [
-        {
-          axis: 'z',
-          c: of[0],
-          at: of[1] + 1.5,
-          w: 1,
-          y: 0,
-          h: 2.1,
-          door: doorOf(C, 'Shed office'),
-        },
-        { axis: 'x', c: of[1], at: of[0] + 5, w: 3, y: 1, h: 1.1, glass },
-      ],
-      inside: C.offices,
-      outside: C.offices,
-    }),
-  );
-  n.push(
-    ided(
-      's2-office-roof',
-      box(of[0] - 0.1, of[1] - 0.1, of[2] + 0.1, of[3] + 0.1, 3, 3.15, C.offices),
-    ),
-  );
-  n.push(
-    ided('s2-roof', box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.3, h, h + 0.3, C['shed-dark'])),
-  );
-  // Rack rows along x, back to back in pairs, a cross aisle in the middle; one bay in three empty.
-  const racks = ['warehouse-rack-stocked-6', 'warehouse-rack-stocked-3', 'warehouse-rack'];
-  [-14, -12.7, -3, -1.7].forEach((z, r) =>
-    [-22, -19.2, -16.4, -13.6, -10.8, 2.2, 5, 7.8, 10.6, 13.4].forEach((x, k) =>
-      n.push(
-        prefab(racks[(r + k) % 3], x, z, {
-          id: `s2-rack-${r + 1}-${k + 1}`,
-          ...(r % 2 ? { yaw: 180 } : {}),
-        }),
-      ),
-    ),
-  );
-  n.push(prefab('forklift', -4, 8, { id: 's2-forklift', yaw: 20 }));
-  n.push(prefab('freight-crate', -18, 10, { id: 's2-pallet-1' }));
-  n.push(prefab('freight-crate', -15.8, 10.4, { id: 's2-pallet-2', yaw: 12 }));
-  n.push(prefab('metal-desk', of[0] + 4, of[3] - 1.2, { id: 's2-office-desk', yaw: 180 }));
-  return n;
-}
-
 /**
  * The north checkpoint in map coordinates, on the checkpoint road (x `rx`, `w` wide).
  * @param {{ C: Record<string, any>, rx: number, w: number }} o
@@ -1012,6 +898,9 @@ export function checkpoint({ C, rx, w }) {
   );
   n.push(prefab('metal-desk', gh[0] + 3.5, gh[1] + 1, { id: 'cp-guardhouse-desk' }));
   n.push(prefab('locker-bank', gh[0] + 0.6, gh[3] - 1.5, { id: 'cp-guardhouse-lockers', yaw: 90 }));
+  // the guards' armory along the back wall: a gun rack and an ammo crate (loot: port-loot.mjs)
+  n.push(prefab('gun-wall-rack', gh[0] + 3.7, gh[3] - 0.35, { id: 'cp-guardhouse-rack', yaw: 180 }));
+  n.push(prefab('ammo-crate', gh[0] + 0.6, gh[1] + 0.8, { id: 'cp-guardhouse-ammo', yaw: 90 }));
   // palisade wings out from the lane either side
   for (let k = 0; k < 4; k++) {
     n.push(prefab('palisade-fence', gh[0] - 1.55 - k * 3.1, 8, { id: `cp-fence-w-${k + 1}` }));

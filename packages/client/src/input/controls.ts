@@ -1,4 +1,10 @@
-import type { Hand } from '@mes/shared';
+import {
+  SCREEN_ACTIONS,
+  keyBindings,
+  normalizeKeyCode,
+  type Hand,
+  type KeyAction,
+} from '@mes/shared';
 import type { Hud } from '../hud/hud';
 import type { ControlId } from '../hud/layout';
 import { settings } from '../settings';
@@ -27,8 +33,10 @@ const TAP_SLOP = 12;
 const LONG_PRESS_MS = 400;
 /** Hold-to-crouch's double-tap to prone: each tap this short, the second this soon. */
 const DOUBLE_TAP_MS = 300;
-/** The hand slots, in the order of their buttons and of keys 1–4. */
-const HANDS: readonly Hand[] = ['primary1', 'primary2', 'sidearm', 'knife'];
+/** A key typed into a text field, which the game's bindings leave alone. */
+function isTyping(target: EventTarget | null): boolean {
+  return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+}
 
 interface MoveTouch {
   id: number;
@@ -50,15 +58,12 @@ interface MoveTouch {
  * needs a third thumb), a press leans that way, one on the same side straightens up, and
  * sprinting straightens up too; held, you lean while it's down.
  *
- * Desktop: the mouse is captured (see CursorLock): moving it looks, the left button fires
- * and the right one aims. WASD, Shift sprint, Space jump (or vault), C crouch, X prone
- * (a toggle; C, Space or sprinting gets up), Q and E lean left and right, R reload,
- * F use, I or Tab the bag, 1–4 take out primary 1, primary 2, sidearm or knife,
- * H heal (held, picks), G throw a grenade (held, picks which), V the other sight of a
- * two-sight optic while aimed, L the gun's lasers on or off,
- * Z aims too (for a trackpad), 7 and 8 the debug actions. Mouse pointers never drive the
- * touch stick; CSS hides the touch-only buttons. (Before 2026-11-01, Q aimed, E was use
- * and F fired; leaning took Q and E.)
+ * Desktop: the mouse is captured (see CursorLock): moving it looks. Keys and mouse buttons
+ * are the player's bindings (settings `keys`, DEFAULT_KEYS for the rest; 2026-12-08), all
+ * read alike: a mouse button is the code `Mouse<button>`. Prone is a toggle (crouch, jump
+ * or sprinting gets up); sprint while aimed holds breath; heal and grenade pick when held;
+ * the other sight works only while aimed. 7 and 8 are the debug actions, when unbound.
+ * Mouse pointers never drive the touch stick; CSS hides the touch-only buttons.
  *
  * A controller (CP-1) is read once a frame by `pad` (input/pad-driver.ts), which presses
  * these same controls through `press`, so its toggles and long presses match touch's.
@@ -184,8 +189,12 @@ export class Controls {
   /** The lean from the buttons, or toggled with Q and E: −1, 0 or 1. */
   private leanOn = 0;
   private touchFire = false;
-  private mouseFire = false;
-  private mouseAim = false;
+  /** The keys and mouse buttons of each action (keyBindings), kept in step with settings. */
+  private bindings = keyBindings(settings.current);
+  /** Which action each key or mouse button does (a key does at most one). */
+  private actionOf = new Map<string, KeyAction>();
+  /** Whether Ctrl or Cmd is bound, so closing the tab mid-raid (Ctrl+W) asks first. */
+  private modifierBound = false;
   private pressedReload = false;
   private pressedInteract = false;
   private pressedBag = false;
@@ -215,10 +224,7 @@ export class Controls {
     window.addEventListener('pointerup', this.onUp);
     window.addEventListener('pointercancel', this.onUp);
     window.addEventListener('keydown', this.onKey);
-    window.addEventListener('keyup', (e) => {
-      this.keys.delete(e.code);
-      this.keyHolds.get(e.code)?.();
-    });
+    window.addEventListener('keyup', (e) => this.release(normalizeKeyCode(e.code)));
     window.addEventListener('blur', () => {
       this.keys.clear();
       // Let go without a tap: a key released while away never sends its keyup.
@@ -232,11 +238,18 @@ export class Controls {
     window.addEventListener('mousemove', this.onMouseMove);
     target.addEventListener('contextmenu', (e) => e.preventDefault());
     this.cursor = new CursorLock(target, hud.settingsButton, (locked) => {
-      if (!locked) this.mouseFire = this.mouseAim = false;
+      if (!locked) for (const code of this.keys) if (code.startsWith('Mouse')) this.release(code);
     });
+    // Ctrl+W closes the tab and the page can't stop it: with Ctrl bound (crouch, say) it
+    // would end a raid mid-fight, so leaving the page asks first while playing.
+    window.addEventListener('beforeunload', (e) => {
+      if (this.modifierBound && this.cursor.locked) e.preventDefault();
+    });
+    this.rebind();
     this.pad = new PadDriver(this, hud.settingsButton);
     // Toggled aim would stay on with no way to turn it off once switched to hold.
     settings.subscribe((s) => {
+      this.rebind();
       if (s.aim === 'hold' && this.touchAim) this.setTouchAim(false);
       if (s.lean === 'hold' && this.leanOn) this.setLean(0);
     });
@@ -244,11 +257,10 @@ export class Controls {
 
   /** Combine the stick, buttons and keys; call once per tick. */
   update(): void {
-    const k = this.keys;
-    this.jump = this.touchJump || k.has('Space');
-    const holdZ = settings.current.aim === 'hold' && k.has('KeyZ');
-    this.aim = this.canAim && (this.touchAim || this.mouseAim || holdZ);
-    this.fire = this.touchFire || this.mouseFire;
+    this.jump = this.touchJump || this.held('jump');
+    const holdAim = settings.current.aim === 'hold' && this.held('aim');
+    this.aim = this.canAim && (this.touchAim || holdAim);
+    this.fire = this.touchFire || this.held('fire');
     this.reload = this.pressedReload;
     this.quickReload = false;
     if (this.pressedReload) {
@@ -257,7 +269,7 @@ export class Controls {
       this.lastReload = this.quickReload ? -Infinity : now;
     }
     this.interact = this.pressedInteract;
-    this.interactHeld = this.touchInteract || k.has('KeyF');
+    this.interactHeld = this.touchInteract || this.held('use');
     this.bag = this.pressedBag;
     this.draw = this.pressedDraw;
     this.swapPrimary = this.pressedSwap;
@@ -281,13 +293,13 @@ export class Controls {
     this.pressedSwap = false;
     this.pressedDebug = -1;
 
-    const kx = (k.has('KeyD') ? 1 : 0) - (k.has('KeyA') ? 1 : 0);
-    const ky = (k.has('KeyW') ? 1 : 0) - (k.has('KeyS') ? 1 : 0);
+    const kx = (this.held('right') ? 1 : 0) - (this.held('left') ? 1 : 0);
+    const ky = (this.held('forward') ? 1 : 0) - (this.held('back') ? 1 : 0);
     if (kx !== 0 || ky !== 0) {
       const len = Math.hypot(kx, ky);
       this.moveX = kx / len;
       this.moveY = ky / len;
-      this.sprint = k.has('ShiftLeft') || k.has('ShiftRight');
+      this.sprint = this.held('sprint');
     } else if (this.padMoveX !== 0 || this.padMoveY !== 0) {
       // A partial push walks; L3 sprints (forwards only, as in the sim).
       this.moveX = this.padMoveX;
@@ -304,7 +316,7 @@ export class Controls {
       // Pushing the stick to the rim sprints (forwards only, as in the sim).
       this.sprint = this.stickY > 0 && Math.hypot(this.stickX, this.stickY) > 0.95;
     }
-    const keyLean = (k.has('KeyE') ? 1 : 0) - (k.has('KeyQ') ? 1 : 0);
+    const keyLean = (this.held('leanRight') ? 1 : 0) - (this.held('leanLeft') ? 1 : 0);
     const leanWanted = this.leanOn !== 0 || (settings.current.lean === 'hold' && keyLean !== 0);
     // Aim on lean (a setting): leaning aims for as long as it lasts, and so doesn't sprint.
     // Checked before sprinting, which would straighten up and drop the aim (2026-11-11).
@@ -322,7 +334,7 @@ export class Controls {
       this.crouchOn ||
       this.proneOn ||
       leanWanted ||
-      (settings.current.crouch === 'hold' && k.has('KeyC'));
+      (settings.current.crouch === 'hold' && this.held('crouch'));
     const sprintWanted = this.sprint && this.moveY > 0;
     if (crouchWanted && !this.crouchWanted && sprintWanted) this.sprintHeldOff = true;
     else if (sprintWanted && !this.sprintWanted) this.sprintHeldOff = false;
@@ -336,7 +348,7 @@ export class Controls {
       if (this.proneOn) this.setProne(false);
       if (this.leanOn) this.setLean(0);
     }
-    this.crouch = this.crouchOn || (settings.current.crouch === 'hold' && k.has('KeyC'));
+    this.crouch = this.crouchOn || (settings.current.crouch === 'hold' && this.held('crouch'));
     this.prone = this.proneOn;
     // Held: Q and E while down, else a button held. Toggled: what was last pressed.
     this.lean = settings.current.lean === 'hold' ? keyLean || this.leanOn : this.leanOn;
@@ -374,7 +386,6 @@ export class Controls {
     // Letting go of the heal or grenade button isn't a tap when it's the game letting go.
     this.pressedHeal = this.pressedThrow = false;
     this.keys.clear();
-    this.mouseFire = this.mouseAim = false;
     this.setSprintLock(false);
   }
 
@@ -580,52 +591,129 @@ export class Controls {
     this.hud.sprintLock.hidden = !on || this.move !== null;
   }
 
+  /** Whether any key or mouse button of an action is down. */
+  private held(action: KeyAction): boolean {
+    for (const code of this.bindings[action]) if (this.keys.has(code)) return true;
+    return false;
+  }
+
+  private rebind(): void {
+    this.bindings = keyBindings(settings.current);
+    this.actionOf.clear();
+    this.modifierBound = false;
+    for (const [action, codes] of Object.entries(this.bindings) as [KeyAction, string[]][]) {
+      if (SCREEN_ACTIONS.has(action)) continue;
+      for (const code of codes) {
+        if (!this.actionOf.has(code)) this.actionOf.set(code, action);
+        if (code === 'ControlLeft' || code === 'MetaLeft') this.modifierBound = true;
+      }
+    }
+  }
+
   private readonly onKey = (e: KeyboardEvent): void => {
-    this.keys.add(e.code);
-    if (e.repeat) return;
-    // H as its touch button: a tap heals when it lifts, holding opens the picker.
-    // Not Shift+H (2026-10-30): Shift is sprint, so healing on the run picked.
-    if (e.code === 'KeyR') this.pressedReload = true;
-    // Shift is sprint, which aiming stops, so while aimed it's the breath button (BW-2).
-    else if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && this.aim)
-      this.pressedBreathe = true;
-    else if (e.code === 'KeyH')
-      this.holdKey(
-        e.code,
-        () => (this.pressedHeal = true),
-        () => (this.pressedHealPick = true),
-      );
-    else if (e.code === 'KeyZ') {
-      if (settings.current.aim === 'toggle') this.toggleAim();
-      else this.straightenToAim();
-    } else if (e.code === 'KeyF') this.pressedInteract = true;
-    else if ((e.code === 'KeyQ' || e.code === 'KeyE') && settings.current.lean === 'toggle') {
-      const side = e.code === 'KeyQ' ? -1 : 1;
-      this.setLean(this.leanOn === side ? 0 : side);
-    } else if (e.code === 'KeyX') this.setProne(!this.proneOn);
-    else if (e.code === 'KeyC' && settings.current.crouch === 'toggle') {
-      // As the touch button's tap: from prone it gets up to a crouch.
-      if (this.proneOn) {
-        this.setProne(false);
-        this.setCrouch(true);
-      } else this.setCrouch(!this.crouchOn);
-    } else if ((e.code === 'KeyC' || e.code === 'Space') && this.proneOn) this.setProne(false);
-    // G as its touch button too: a tap throws when it lifts, holding opens the picker.
-    else if (e.code === 'KeyG')
-      this.holdKey(
-        e.code,
-        () => (this.pressedThrow = true),
-        () => (this.pressedThrowPick = true),
-      );
-    else if (e.code === 'KeyN') this.pressedNightVision = true;
-    else if (e.code === 'KeyV' && this.aim) this.pressedSight = true;
-    else if (e.code === 'KeyL') this.pressedLaser = true;
-    else if (e.code === 'KeyI' || e.code === 'Tab') {
-      e.preventDefault();
-      this.pressedBag = true;
-    } else if (/^Digit[1-4]$/.test(e.code)) this.pressedDraw = HANDS[Number(e.code.slice(5)) - 1]!;
-    else if (/^Digit[78]$/.test(e.code)) this.pressedDebug = Number(e.code.slice(5)) - 7;
+    const code = normalizeKeyCode(e.code);
+    const action = this.actionOf.get(code);
+    // Bound keys are the game's while playing (Tab always): not Ctrl+S saving the page.
+    if (action && (this.cursor.locked || code === 'Tab') && !isTyping(e.target)) e.preventDefault();
+    this.down(code, e.repeat);
   };
+
+  /** A key or mouse button went down (`repeat`: the key's auto-repeat). */
+  private down(code: string, repeat = false): void {
+    this.keys.add(code);
+    if (repeat) return;
+    const action = this.actionOf.get(code);
+    if (action) this.pressAction(action, code);
+    else if (/^Digit[78]$/.test(code)) this.pressedDebug = Number(code.slice(5)) - 7;
+  }
+
+  private release(code: string): void {
+    this.keys.delete(code);
+    this.keyHolds.get(code)?.();
+  }
+
+  private pressAction(action: KeyAction, code: string): void {
+    const s = settings.current;
+    switch (action) {
+      case 'reload':
+        this.pressedReload = true;
+        break;
+      // Sprint, which aiming stops, is the breath button while aimed (BW-2).
+      case 'sprint':
+        if (this.aim) this.pressedBreathe = true;
+        break;
+      // Heal and grenade as their touch buttons: a tap uses when it lifts, holding picks.
+      case 'heal':
+        this.holdKey(
+          code,
+          () => (this.pressedHeal = true),
+          () => (this.pressedHealPick = true),
+        );
+        break;
+      case 'grenade':
+        this.holdKey(
+          code,
+          () => (this.pressedThrow = true),
+          () => (this.pressedThrowPick = true),
+        );
+        break;
+      case 'aim':
+        if (s.aim === 'toggle') this.toggleAim();
+        else this.straightenToAim();
+        break;
+      case 'use':
+        this.pressedInteract = true;
+        break;
+      case 'leanLeft':
+      case 'leanRight':
+        if (s.lean === 'toggle') {
+          const side = action === 'leanLeft' ? -1 : 1;
+          this.setLean(this.leanOn === side ? 0 : side);
+        }
+        break;
+      case 'prone':
+        this.setProne(!this.proneOn);
+        break;
+      case 'crouch':
+        // As the touch button's tap: from prone it gets up to a crouch.
+        if (s.crouch === 'toggle') {
+          if (this.proneOn) {
+            this.setProne(false);
+            this.setCrouch(true);
+          } else this.setCrouch(!this.crouchOn);
+        } else if (this.proneOn) this.setProne(false);
+        break;
+      case 'jump':
+        if (this.proneOn) this.setProne(false);
+        break;
+      case 'nightVision':
+        this.pressedNightVision = true;
+        break;
+      case 'sight':
+        if (this.aim) this.pressedSight = true;
+        break;
+      case 'laser':
+        this.pressedLaser = true;
+        break;
+      case 'bag':
+        this.pressedBag = true;
+        break;
+      case 'primary1':
+      case 'primary2':
+      case 'sidearm':
+      case 'knife':
+        this.pressedDraw = action; // The hand slots share the actions' names.
+        break;
+      // Held ones, read in update.
+      case 'forward':
+      case 'back':
+      case 'left':
+      case 'right':
+      case 'fire':
+      case 'rotate':
+        break;
+    }
+  }
 
   private holdKey(code: string, tap: () => void, hold: () => void): void {
     let held = false;
@@ -744,19 +832,15 @@ export class Controls {
     // The click that takes the mouse back after a screen closed fires or aims too.
     if (!this.cursor.locked && !(this.cursor.resuming && e.target === this.target)) return;
     e.preventDefault();
-    if (e.button === 0) this.mouseFire = true;
-    else if (e.button === 2) {
-      if (settings.current.aim === 'toggle') this.toggleAim();
-      else {
-        this.straightenToAim();
-        this.mouseAim = true;
-      }
-    }
+    this.down(`Mouse${e.button}`);
   };
 
   private readonly onMouseUp = (e: MouseEvent): void => {
-    if (e.button === 0) this.mouseFire = false;
-    else if (e.button === 2) this.mouseAim = false;
+    const code = `Mouse${e.button}`;
+    if (!this.keys.has(code)) return;
+    // The side buttons' back and forward happen on release.
+    e.preventDefault();
+    this.release(code);
   };
 
   private readonly onMouseMove = (e: MouseEvent): void => {

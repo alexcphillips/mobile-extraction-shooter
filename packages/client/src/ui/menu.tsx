@@ -13,7 +13,12 @@ let root: Root | null = null;
  * not a raid). During a raid it also offers giving up. This module is loaded on first
  * use, so React isn't in the startup bundle.
  */
-export function openSettings(container: HTMLElement, hud: Hud, onClose?: () => void): void {
+export function openSettings(
+  container: HTMLElement,
+  hud: Hud,
+  onClose?: () => void,
+  inControls = false,
+): void {
   root ??= createRoot(container);
   pause.set('menu', true);
   container.hidden = false;
@@ -26,6 +31,7 @@ export function openSettings(container: HTMLElement, hud: Hud, onClose?: () => v
   root.render(
     <SettingsPanel
       closeLabel={onClose ? 'Done' : 'Resume'}
+      startInControls={inControls}
       onClose={() => {
         close();
         pause.set('menu', false);
@@ -33,7 +39,7 @@ export function openSettings(container: HTMLElement, hud: Hud, onClose?: () => v
       }}
       onEditLayout={() => {
         close();
-        editLayout(hud, () => openSettings(container, hud, onClose));
+        editLayout(hud, () => openSettings(container, hud, onClose, true));
       }}
       onGiveUp={
         onGiveUp &&

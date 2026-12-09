@@ -1,0 +1,243 @@
+{
+  "formatVersion": 13,
+  "id": "mooring-line",
+  "name": "Mooring line coil",
+  "shortName": "Rope",
+  "type": "loot",
+  "size": [2, 2],
+  "value": 1100,
+  "weight": 3,
+  "rarity": "common",
+  "category": "Industrial",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0, 0.018, 0.12],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 0
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0.06488, 0.018, 0.10095],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 32.72727
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0.10916, 0.018, 0.04985],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 65.45455
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0.11878, 0.018, -0.01708],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 98.18182
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0.09069, 0.018, -0.07858],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 130.90909
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0.03381, 0.018, -0.11514],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 163.63636
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [-0.03381, 0.018, -0.11514],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 196.36364
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [-0.09069, 0.018, -0.07858],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 229.09091
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [-0.11878, 0.018, -0.01708],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 261.81818
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [-0.10916, 0.018, 0.04985],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 294.54545
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [-0.06488, 0.018, 0.10095],
+        "size": [0.08045, 0.036, 0.034],
+        "color": "#b49a6c",
+        "yaw": 327.27273
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0.02958, 0.05, 0.10075],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 16.36364
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0.07935, 0.05, 0.06876],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 49.09091
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0.10393, 0.05, 0.01494],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 81.81818
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0.09551, 0.05, -0.04362],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 114.54545
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0.05677, 0.05, -0.08833],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 147.27273
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [0, 0.05, -0.105],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 180
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [-0.05677, 0.05, -0.08833],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 212.72727
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [-0.09551, 0.05, -0.04362],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 245.45455
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [-0.10393, 0.05, 0.01494],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 278.18182
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [-0.07935, 0.05, 0.06876],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 310.90909
+      },
+      {
+        "type": "box",
+        "name": "coil",
+        "group": "coil",
+        "pos": [-0.02958, 0.05, 0.10075],
+        "size": [0.07106, 0.032, 0.032],
+        "color": "#a08c64",
+        "yaw": 343.63636
+      },
+      {
+        "type": "box",
+        "name": "end",
+        "group": "end",
+        "pos": [0.05, 0.068, -0.02],
+        "size": [0.13, 0.026, 0.026],
+        "color": "#b49a6c",
+        "yaw": 30,
+        "roll": 8
+      },
+      {
+        "type": "box",
+        "name": "end",
+        "group": "end",
+        "pos": [-0.03, 0.082, 0.02],
+        "size": [0.08, 0.024, 0.024],
+        "color": "#a08c64",
+        "yaw": 60,
+        "roll": -6
+      },
+      {
+        "type": "box",
+        "name": "whipping",
+        "group": "end",
+        "pos": [-0.064, 0.083, 0.04],
+        "size": [0.018, 0.03, 0.03],
+        "color": "#3a5a7a",
+        "yaw": 60
+      }
+    ]
+  }
+}

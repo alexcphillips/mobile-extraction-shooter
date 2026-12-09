@@ -1,0 +1,46 @@
+{
+  "formatVersion": 3,
+  "id": "high-bay-rack-picked",
+  "name": "High-bay rack, picked",
+  "tags": ["industrial", "structure"],
+  "instanced": true,
+  "colors": {
+    "upright": "#3e5f7d",
+    "beam": "#c27a3a",
+    "wrap": "#b8c3c9",
+    "carton": "#a88a5f",
+    "pallet": "#8a6a45"
+  },
+  "nodes": [
+    { "type": "box", "pos": [-1.4, 0, -0.48], "size": [0.09, 9.0, 0.09], "color": "upright" },
+    { "type": "box", "pos": [-1.4, 0, 0.48], "size": [0.09, 9.0, 0.09], "color": "upright" },
+    { "type": "box", "pos": [1.4, 0, -0.48], "size": [0.09, 9.0, 0.09], "color": "upright" },
+    { "type": "box", "pos": [1.4, 0, 0.48], "size": [0.09, 9.0, 0.09], "color": "upright" },
+    { "type": "box", "pos": [0, 2.0, -0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 2.0, 0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 4.25, -0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 4.25, 0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 6.5, -0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 6.5, 0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 8.75, -0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 8.75, 0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    {
+      "type": "box",
+      "pos": [-0.68, 0, 0],
+      "size": [1.0, 0.13, 1.16],
+      "color": "pallet",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.68, 0.13, 0], "size": [0.96, 1.62, 1.1], "color": "carton" },
+    {
+      "type": "box",
+      "pos": [0.68, 0, 0],
+      "size": [1.0, 0.13, 1.16],
+      "color": "pallet",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.68, 0.13, 0], "size": [0.96, 1.62, 1.1], "color": "wrap" },
+    { "type": "box", "pos": [0.68, 2.12, 0], "size": [0.96, 1.6, 1.1], "color": "carton" },
+    { "type": "box", "pos": [-0.68, 6.62, 0], "size": [0.96, 1.6, 1.1], "color": "wrap" }
+  ]
+}

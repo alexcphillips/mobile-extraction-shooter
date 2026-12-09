@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "ships-provisions",
+  "name": "Ship's provisions",
+  "rolls": [1, 2],
+  "items": [
+    {
+      "item": "tinned-rations",
+      "weight": 4
+    },
+    {
+      "item": "smoked-fish",
+      "weight": 3
+    },
+    {
+      "item": "bottle-of-water",
+      "weight": 2.5
+    },
+    {
+      "item": "dark-rum",
+      "weight": 1.2
+    }
+  ]
+}

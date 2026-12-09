@@ -1,0 +1,44 @@
+{
+  "formatVersion": 3,
+  "id": "ship-ventilator",
+  "name": "Ship's mushroom ventilator",
+  "tags": ["industrial", "port", "ship"],
+  "colors": { "paint": "#e2ded4", "dark": "#3b3e42" },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.38,
+      "height": 0.08,
+      "color": "dark",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.24,
+      "height": 1,
+      "color": "paint",
+      "sides": 12
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1, 0],
+      "radius": 0.5,
+      "height": 0.28,
+      "color": "paint",
+      "sides": 12,
+      "radiusTop": 0.22
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.86, 0],
+      "radius": 0.3,
+      "height": 0.08,
+      "color": "dark",
+      "sides": 12,
+      "collide": false
+    }
+  ]
+}

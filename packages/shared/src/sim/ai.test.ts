@@ -21,7 +21,12 @@ import { TEST_ITEMS, carryLoad } from './test-items';
 import { WEIGHT } from './weight';
 
 /** Flat ground, half meters each way from the origin. */
-function makeWorld(boxes: BoxDef[] = [], half = 60, foliage?: BoxDef[]): CollisionWorld {
+function makeWorld(
+  boxes: BoxDef[] = [],
+  half = 60,
+  foliage?: BoxDef[],
+  ladders: WorldDef['ladders'] = [],
+): CollisionWorld {
   const n = Math.ceil(half / 4) * 2;
   const def: WorldDef = {
     terrain: {
@@ -34,7 +39,7 @@ function makeWorld(boxes: BoxDef[] = [], half = 60, foliage?: BoxDef[]): Collisi
     },
     boxes,
     ramps: [],
-    ladders: [],
+    ladders,
     ...(foliage && { foliage }),
   };
   return new CollisionWorld(def);
@@ -92,12 +97,13 @@ function setup(
     patrol?: PatrolDef;
     yaw?: number;
     half?: number;
+    ladders?: WorldDef['ladders'];
     skill?: Partial<EnemySkill>;
     /** The tutorial's flags (TU-2). */
     flags?: { deaf?: boolean; passive?: boolean; harmless?: boolean };
   } = {},
 ): Setup {
-  const world = makeWorld(options.boxes, options.half, options.foliage);
+  const world = makeWorld(options.boxes, options.half, options.foliage, options.ladders);
   const nav = new NavGrid(world);
   const state = createState(7);
   const enemy = spawnEnemy(state, world, 0, 0, 0, options.yaw ?? 0, {
@@ -529,6 +535,34 @@ describe('enemy behavior', () => {
       spots.add(`${e.x.toFixed(2)},${e.z.toFixed(2)}`);
     }
     expect(spots.size).toBeGreaterThan(10);
+  });
+
+  it('climbs a ladder to a stop up on a platform, and back down it (2026-12-08)', () => {
+    // A 3 m platform at x 8..14 with only a ladder up its west face; the patrol goes from
+    // the ground at the origin to a stop on the platform and back.
+    const patrol: PatrolDef = {
+      points: [{ x: 11, y: 3, z: -6, wait: 1, radius: 0 }, stop(0, 0, 1)],
+      repeatFrom: 0,
+      loop: true,
+    };
+    const s = setup(-58, 58, {
+      patrol,
+      boxes: [aabb(8, 0, -9, 14, 3, -3)],
+      ladders: [{ x: 8, z: -6, yaw: -Math.PI / 2, halfWidth: 0.3, bottom: 0, top: 3, ai: true }],
+    });
+    let climbed = false;
+    let wasUp = false;
+    let backDown = false;
+    for (let t = 0; t < 40 * TICK_RATE; t++) {
+      s.run(1 / TICK_RATE);
+      if (s.enemy.mode === 'ladder') climbed = true;
+      if (s.enemy.y > 2.9 && s.enemy.x > 8.3) wasUp = true;
+      if (wasUp && s.enemy.y < 0.1 && Math.hypot(s.enemy.x, s.enemy.z) < 1.5) backDown = true;
+    }
+    expect(climbed).toBe(true);
+    expect(wasUp).toBe(true);
+    expect(backDown).toBe(true);
+    expect(s.enemy.health.dead).toBe(false);
   });
 
   it('goes round a wall to investigate', () => {

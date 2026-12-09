@@ -1,0 +1,91 @@
+{
+  "formatVersion": 3,
+  "id": "gate-desk",
+  "name": "Gate desk",
+  "tags": ["structure", "office"],
+  "colors": {
+    "frost": "#d7e1e2",
+    "dark": "#2b2d33",
+    "accent": "#1f6f78",
+    "light": "#f2f2ee",
+    "desk": "#e6e0d3",
+    "top": "#3d4148",
+    "glow": "#58c0a0"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.55],
+      "size": [2.6, 2.3, 0.12],
+      "color": "frost"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.3, -0.55],
+      "size": [2.7, 0.36, 0.18],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.225, 2.42, -0.455],
+      "size": [1.95, 0.08, 0.01],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.0, 2.36, -0.455],
+      "size": [0.32, 0.26, 0.01],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.05],
+      "size": [1.8, 1.02, 0.6],
+      "color": "desk"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.02, -0.05],
+      "size": [1.9, 0.04, 0.68],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.45, 0.255],
+      "size": [1.6, 0.28, 0.01],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 1.06, -0.2],
+      "size": [0.5, 0.32, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 1.12, -0.175],
+      "size": [0.44, 0.24, 0.01],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.25, 0, 0.1],
+      "size": [0.16, 1.0, 0.16],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [1.25, 1.0, 0.1],
+      "size": [0.26, 0.06, 0.22],
+      "color": "accent",
+      "collide": false
+    }
+  ]
+}

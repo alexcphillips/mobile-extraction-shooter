@@ -1470,6 +1470,39 @@ body:has(#controls.editing) :is(#hud, #presets, #settings-button, #vitals, #ammo
   column-span: all;
 }
 
+/* Key bindings (2026-12-08): an action per row, then its two key slots. */
+.keybinds {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.keybinds th {
+  padding: 3px 6px 3px 0;
+  color: #c8d1d8;
+  font-weight: 400;
+  text-align: left;
+}
+
+.keybinds td {
+  width: 7.5em;
+  padding: 3px 0 3px 6px;
+}
+
+.panel .keybinds button {
+  width: 100%;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+
+.panel .keybinds button.empty {
+  color: #6f7c86;
+}
+
+.panel .keybinds button.listening {
+  border-color: #f0b850;
+  color: #f0b850;
+}
+
 .pad-layout {
   width: 100%;
   margin: 10px 0 0;

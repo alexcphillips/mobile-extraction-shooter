@@ -64,6 +64,8 @@ export interface LadderDef {
   halfWidth: number;
   bottom: number;
   top: number;
+  /** AI climbs it; left out, it's player-only (2026-12-08). */
+  ai?: boolean;
 }
 
 /**
@@ -232,6 +234,11 @@ const GONE = 1e9;
  * with that wall would otherwise stop every jump there or lift you onto it (2026-11-03).
  */
 const SOLID_CONTACT = 1e-3;
+/**
+ * solidsNear keeps solids this far outside its rectangle too, so rounding in a bounding
+ * rectangle never drops one an exact test would meet.
+ */
+const BOUNDS_MARGIN = 1e-4;
 
 /**
  * The collision world, built once from map data. All queries reuse internal scratch space
@@ -268,6 +275,8 @@ export class CollisionWorld {
   private readonly doorGone: Uint8Array;
   private readonly glassBroken: Uint8Array;
   private readonly grid: StaticGrid;
+  /** Each solid's bounding rectangle (min x, min z, max x, max z), over all a door's poses. */
+  private readonly bounds: Float64Array;
   private readonly found: Uint32Array;
   private readonly walk = new CellWalk();
   private readonly terrainHit: SurfaceHit = { distance: 0, nx: 0, ny: 0, nz: 0 };
@@ -351,6 +360,7 @@ export class CollisionWorld {
     }
     const t = this.terrain;
     this.grid = new StaticGrid(t.minX, t.minZ, t.maxX - t.minX, t.maxZ - t.minZ, GRID_CELL, rects);
+    this.bounds = rects;
     this.found = new Uint32Array(this.solidCount);
     this.ladders = def.ladders.map((l) => ({ ...l, nx: Math.sin(l.yaw), nz: Math.cos(l.yaw) }));
   }
@@ -553,8 +563,81 @@ export class CollisionWorld {
 
   overlaps(x: number, z: number, radius: number, low: number, high: number): boolean {
     const n = this.grid.query(x - radius, z - radius, x + radius, z + radius, this.found);
+    return this.overlapsAmong(this.found, n, x, z, radius, low, high);
+  }
+
+  /**
+   * The solids whose bounding rectangle (every pose of a door, glass broken or not) comes
+   * within BOUNDS_MARGIN of the rectangle, in index order: a superset of those overlaps
+   * and solidsAt can meet in it. One
+   * call then many overlapsAmong is the nav grid's build (PT-17): its overlaps for a column
+   * and the crossings to its neighbors all fall in one small rectangle.
+   */
+  solidsNear(minX: number, minZ: number, maxX: number, maxZ: number, out: Uint32Array): number {
+    const n = this.grid.query(minX, minZ, maxX, maxZ, out);
+    const b = this.bounds;
+    let kept = 0;
     for (let k = 0; k < n; k++) {
-      const i = this.found[k]!;
+      const i = out[k]!;
+      const o = i * 4;
+      if (
+        b[o]! - BOUNDS_MARGIN > maxX ||
+        b[o + 2]! + BOUNDS_MARGIN < minX ||
+        b[o + 1]! - BOUNDS_MARGIN > maxZ ||
+        b[o + 3]! + BOUNDS_MARGIN < minZ
+      )
+        continue;
+      // In index order, as solidsAt finds them in one cell.
+      let j = kept++;
+      while (j > 0 && out[j - 1]! > i) {
+        out[j] = out[j - 1]!;
+        j--;
+      }
+      out[j] = i;
+    }
+    return kept;
+  }
+
+  /** solidsAt over a list of solids from solidsNear, for a point inside its rectangle. */
+  solidsAtAmong(
+    solids: Uint32Array,
+    n: number,
+    x: number,
+    z: number,
+    bottoms: Float64Array,
+    tops: Float64Array,
+  ): number {
+    let count = 0;
+    for (let k = 0; k < n && count < bottoms.length; k++) {
+      const i = solids[k]!;
+      if (!this.circleOverlaps(i, x, z, 1e-6)) continue;
+      bottoms[count] = this.underAtClosest(i);
+      tops[count] = this.topAtClosest(i);
+      count++;
+    }
+    return count;
+  }
+
+  /** A solid's bounding rectangle, as solidsNear tests it, into out (min x, min z, max x, max z). */
+  boundsOf(solid: number, out: Float64Array): void {
+    for (let k = 0; k < 4; k++) out[k] = this.bounds[solid * 4 + k]!;
+  }
+
+  /**
+   * overlaps over a list of solids from solidsNear: the same answer as overlaps wherever
+   * the circle is inside the rectangle that list was gathered for.
+   */
+  overlapsAmong(
+    solids: Uint32Array,
+    n: number,
+    x: number,
+    z: number,
+    radius: number,
+    low: number,
+    high: number,
+  ): boolean {
+    for (let k = 0; k < n; k++) {
+      const i = solids[k]!;
       if (this.s[i * STRIDE + 6]! >= high) continue;
       if (!this.circleOverlaps(i, x, z, radius)) continue;
       if (this.underAtClosest(i) < high && this.topAtClosest(i) > low) return true;

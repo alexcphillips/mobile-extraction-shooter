@@ -1,0 +1,374 @@
+{
+  "formatVersion": 3,
+  "id": "ship-deck-crane",
+  "name": "Ship's deck crane",
+  "tags": ["industrial", "port", "ship"],
+  "colors": {
+    "paint": "#d79b2a",
+    "paint-dark": "#a8741c",
+    "steel": "#3b3e42",
+    "glass": "#3a5566",
+    "wire": "#2b2b2d",
+    "hook": "#c8c4b8"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 1.55,
+      "height": 0.2,
+      "color": "steel",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 1.3,
+      "height": 3.1,
+      "color": "paint",
+      "sides": 12
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 3.1, 0],
+      "radius": 2.7,
+      "height": 0.2,
+      "color": "steel",
+      "sides": 12
+    },
+    {
+      "type": "box",
+      "pos": [2.426, 4.32, 0.65],
+      "size": [0.06, 0.06, 1.346],
+      "yaw": -15,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [2.426, 3.83, 0.65],
+      "size": [0.04, 0.04, 1.346],
+      "yaw": -15,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.776, 4.32, 1.776],
+      "size": [0.06, 0.06, 1.346],
+      "yaw": -45,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [1.776, 3.83, 1.776],
+      "size": [0.04, 0.04, 1.346],
+      "yaw": -45,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.65, 4.32, 2.426],
+      "size": [0.06, 0.06, 1.346],
+      "yaw": -75,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [0.65, 3.83, 2.426],
+      "size": [0.04, 0.04, 1.346],
+      "yaw": -75,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.776, 4.32, 1.776],
+      "size": [0.06, 0.06, 1.346],
+      "yaw": -135,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [-1.776, 3.83, 1.776],
+      "size": [0.04, 0.04, 1.346],
+      "yaw": -135,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.426, 4.32, 0.65],
+      "size": [0.06, 0.06, 1.346],
+      "yaw": -165,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [-2.426, 3.83, 0.65],
+      "size": [0.04, 0.04, 1.346],
+      "yaw": -165,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.776, 4.32, -1.776],
+      "size": [0.06, 0.06, 1.346],
+      "yaw": 135,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [-1.776, 3.83, -1.776],
+      "size": [0.04, 0.04, 1.346],
+      "yaw": 135,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.65, 4.32, -2.426],
+      "size": [0.06, 0.06, 1.346],
+      "yaw": 105,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [-0.65, 3.83, -2.426],
+      "size": [0.04, 0.04, 1.346],
+      "yaw": 105,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.65, 4.32, -2.426],
+      "size": [0.06, 0.06, 1.346],
+      "yaw": 75,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [0.65, 3.83, -2.426],
+      "size": [0.04, 0.04, 1.346],
+      "yaw": 75,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.776, 4.32, -1.776],
+      "size": [0.06, 0.06, 1.346],
+      "yaw": 45,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [1.776, 3.83, -1.776],
+      "size": [0.04, 0.04, 1.346],
+      "yaw": 45,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.426, 4.32, -0.65],
+      "size": [0.06, 0.06, 1.346],
+      "yaw": 15,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": true
+    },
+    {
+      "type": "box",
+      "pos": [2.426, 3.83, -0.65],
+      "size": [0.04, 0.04, 1.346],
+      "yaw": 15,
+      "pitch": 0,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.6, 3.3, 0],
+      "size": [0.06, 1.05, 0.06],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.3, 3.3, 2.252],
+      "size": [0.06, 1.05, 0.06],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.3, 3.3, 2.252],
+      "size": [0.06, 1.05, 0.06],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.252, 3.3, 1.3],
+      "size": [0.06, 1.05, 0.06],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.252, 3.3, -1.3],
+      "size": [0.06, 1.05, 0.06],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.3, -2.6],
+      "size": [0.06, 1.05, 0.06],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.252, 3.3, -1.3],
+      "size": [0.06, 1.05, 0.06],
+      "color": "paint-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 3.3, -0.75], "size": [2.6, 3.2, 2.9], "color": "paint" },
+    { "type": "box", "pos": [0, 3.6, -2.375], "size": [1.8, 1.6, 0.35], "color": "paint-dark" },
+    {
+      "type": "box",
+      "pos": [0, 6.5, -0.75],
+      "size": [2.7, 0.1, 3],
+      "color": "paint-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [1, 3.3, 1.3], "size": [1.3, 2.9, 1.2], "color": "paint" },
+    {
+      "type": "box",
+      "pos": [1.25, 4.5, 1.91],
+      "size": [0.6, 1.4, 0.02],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.66, 4.5, 1.3],
+      "size": [0.02, 1.4, 1],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.635, 3.3, 1.915],
+      "size": [0.43, 1.9, 0.03],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.375, 7.38, -1.65],
+      "size": [0.14, 0.14, 1.761],
+      "yaw": 102.529,
+      "pitch": -74.828,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.375, 7.38, -1.65],
+      "size": [0.14, 0.14, 1.761],
+      "yaw": -102.529,
+      "pitch": -74.828,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 8.451, 9.763],
+      "size": [0.75, 0.75, 20],
+      "yaw": 0,
+      "pitch": -25,
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 9.116, 9.763],
+      "size": [0.3, 0.12, 19.875],
+      "yaw": 0,
+      "pitch": -24.216,
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 4.2, 0.95],
+      "size": [0.7, 0.8, 0.5],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.125, 10.656, 8.563],
+      "size": [0.04, 0.04, 21.071],
+      "yaw": -0.698,
+      "pitch": -13.035,
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 9.152, 18.826],
+      "size": [0.04, 3.9, 0.04],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 8.552, 18.826],
+      "size": [0.5, 0.6, 0.4],
+      "color": "hook",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 8.202, 18.826],
+      "size": [0.1, 0.35, 0.1],
+      "color": "paint",
+      "collide": false
+    }
+  ]
+}

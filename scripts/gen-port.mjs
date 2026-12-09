@@ -2,7 +2,7 @@
 // reference image (a generated aerial of a port, the user's call: the map is the image as it
 // is). Every building at the image's outline and angle as a massing block, the image's roads,
 // coast, concrete lots and grass with trees, its two ships (the cargo docks' one boardable:
-// holds, three gangways), the quay cranes, the spawns, the image's four extractions and the boat jetty's.
+// holds, three gangways), the spawns, the image's four extractions and the boat jetty's.
 // Interiors come place by place after the user walks it (docs/features/maps/port.md).
 //
 // Re-runs keep what the user made or changed by hand (MK-2, scripts/mapkit/generated.mjs).
@@ -13,50 +13,151 @@
 // turned into meters by `img`, 0.45 m to the pixel, from the land's corner at px (430, 10).
 // The play area is x 0..788 (west to east), z 0..512 (north to south). Land is y 0; the
 // sea's bed −6 under water at −1.5.
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeGenerated, writeOnce } from './mapkit/generated.mjs';
 import { box, drawn, group, label, prefab, r2 } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
 import { terrainGrid } from './mapkit/terrain.mjs';
-import { docksWarehouse, longShed, terminal } from './port-docks.mjs';
-import { customsOffice } from './port-customs.mjs';
+import { berthShed, stevedoreTower } from './port-berth.mjs';
+import { withBerthShedOutside, withTowerOutside } from './port-berth-exterior.mjs';
+import { withHouseOutside } from './port-substation-exterior.mjs';
+import { perimeter } from './port-perimeter.mjs';
+import { berthFence, berthGrounds } from './port-berth-grounds.mjs';
+import { CUSTOMS_FRAME, CUSTOMS_MIDDLE, customsOffice } from './port-customs.mjs';
+import { customsExterior } from './port-customs-exterior.mjs';
+import { customsGrounds } from './port-customs-grounds.mjs';
 import { buildingSite } from './port-site.mjs';
-import { harborOffices } from './port-harbor.mjs';
-import { containerBlock, fuelDepot } from './port-yard.mjs';
+import { ferryPos, ferryTerminal } from './port-ferry.mjs';
+import { ferryExterior } from './port-ferry-exterior.mjs';
+import { shedExterior } from './port-sheds-exterior.mjs';
+import { storageShedOne, storageShedTwo } from './port-sheds.mjs';
+import { ferryGrounds } from './port-ferry-grounds.mjs';
+import { southGrounds } from './port-south-grounds.mjs';
+/** A storage shed's nodes with its outside (port-sheds-exterior.mjs), from its own walls. */
+const withShedOutside = (id, nodes, o) => [
+  ...nodes,
+  ...shedExterior(id, nodes, { color: C['shed-dark'], ...o }),
+];
+/** The Ferry Terminal's nodes with its outside (port-ferry-exterior.mjs), from its own walls. */
+const withOutside = (nodes) => [...nodes, ...ferryExterior({ C, nodes })];
+// The Customs Office's outside, from its walls (port-customs-exterior.mjs).
+const withCustomsOutside = (nodes) => [...nodes, ...customsExterior({ C, nodes })];
+// The pallet depot's outside, from its walls (port-pallet-depot-exterior.mjs).
+const withDepotOutside = (nodes) => [...nodes, ...depotExterior({ nodes })];
+// The map's paving's top (the paving is laid below; aprons laid with places sit under it).
+const PAVING_TOP = 0.03;
+// The lockup court's outside, from its walls and roofs (port-lockups-exterior.mjs).
+const withCourtOutside = (nodes) => [...nodes, ...courtExterior({ nodes })];
+// The Dockers' Club's outside, from its walls (port-club-exterior.mjs).
+const withClubOutside = (nodes) => [
+  ...nodes,
+  ...clubExterior({ nodes, rooms: CLUB_ROOMS, frame: CLUB_FRAME }),
+];
+// The Main Warehouse's outside, from its shell's walls (the staff block's span on the west
+// wall and the bays' canopy's on the south: port-warehouse.mjs).
+const withWarehouseOutside = (nodes) => [
+  ...nodes,
+  ...warehouseExterior({
+    nodes,
+    color: C.warehouse,
+    h: 11,
+    cx: 19,
+    office: [-29.2, 6],
+    canopy: [-19, 39],
+  }),
+];
+import { fuelDepot } from './port-yard.mjs';
+import { containerYard } from './port-container-yard.mjs';
 import { barracksBlock, dormsYard } from './port-barracks.mjs';
 import { dormExterior } from './port-dorms-exterior.mjs';
-import { boathouse, cabin, house, hut, pilotStation, rackShed, radioHut } from './port-small.mjs';
-import { JETTY, boatJetty, cashVanCrash, coastGuard, oldQuay, trawler } from './port-coast.mjs';
-import {
-  checkpoint,
-  maintenanceGarage,
-  maintenanceShop,
-  oilStore,
-  storageShedOne,
-  storageShedTwo,
-} from './port-works.mjs';
+import { dormsGrounds } from './port-dorms-grounds.mjs';
+import { cabin, house, hut, pilotStation, radioHut } from './port-small.mjs';
+import { MARINA_AT, marina } from './port-marina.mjs';
+import { marinaGrounds } from './port-marina-grounds.mjs';
+import { JETTY, boatJetty, cashVanCrash, coastGuard, trawler } from './port-coast.mjs';
+import { checkpoint, maintenanceGarage, maintenanceShop, oilStore } from './port-works.mjs';
 import { shipyardWorkshop, steelShed } from './port-shipyard.mjs';
-import { DOCK, INLET, dryDock, towerCrane } from './port-dock.mjs';
+import { shipyardGrounds } from './port-shipyard-grounds.mjs';
+import { shipyardServices } from './port-shipyard-services.mjs';
+import { withShipyardOutside } from './port-shipyard-exterior.mjs';
+import { SLIP, SLIP_DX, slipFloor, slipway, towerCrane } from './port-dock.mjs';
 import { pavingRects } from './port-paving.mjs';
-import { canteen, lockupCourt, tallyShed, weighbridge } from './port-truckyard.mjs';
-import { chandlery, netStore } from './port-eastquay.mjs';
-import { scrapYard, tireShop, weldingShop } from './port-backlane.mjs';
+import { canteen, tallyShed, weighbridge } from './port-truckyard.mjs';
+import { lockupCourt } from './port-lockups.mjs';
+import { courtExterior } from './port-lockups-exterior.mjs';
+import { lockupGrounds } from './port-lockups-grounds.mjs';
+import { tugStation, withTugStationOutside } from './port-tug-station.mjs';
+import { tugGrounds } from './port-tug-grounds.mjs';
+import { craneYard } from './port-crane-yard.mjs';
+import { tireShop, weldingShop } from './port-backlane.mjs';
+import { smokehouse } from './port-smokehouse.mjs';
+import { smokehouseGrounds } from './port-smokehouse-grounds.mjs';
 import { PLOT_AT, harborPlot, ringVerge } from './port-plot.mjs';
-import { storageYard } from './port-storage-yard.mjs';
-import { CARPARK, carPark } from './port-carpark.mjs';
+import { plotExterior } from './port-plot-exterior.mjs';
+import { quayBollards, storageYard } from './port-storage-yard.mjs';
+import { mooringLines, supplyShip } from './port-supply-ship.mjs';
+import { paint } from './mapkit/lettering.mjs';
+import { shedsGrounds } from './port-sheds-grounds.mjs';
+import { shedsFence } from './port-sheds-fence.mjs';
+import { CARPARK, carPark, carParkEdgeWall } from './port-carpark.mjs';
 import { facade, garageRoof, shopRoofs } from './port-works-exterior.mjs';
 import { inRailYard, railYard } from './port-rail.mjs';
-import { importTs } from './mapkit/import-ts.mjs';
+import { importTs, readContent } from './mapkit/import-ts.mjs';
+import { portLoot } from './port-loot.mjs';
 import { mainWarehouse } from './port-warehouse.mjs';
-import { SHIP, SHIP_DECK_SPOT, SHIP_QUAY_X, shipNodes } from './port-ship.mjs';
+import { palletDepot } from './port-pallet-depot.mjs';
+import { depotExterior } from './port-pallet-depot-exterior.mjs';
+import { depotGrounds } from './port-pallet-depot-grounds.mjs';
+import { CLUB_FRAME, ROOMS as CLUB_ROOMS, dockersClub } from './port-club.mjs';
+import { clubExterior } from './port-club-exterior.mjs';
+import { clubGrounds } from './port-club-grounds.mjs';
+import { warehouseExterior } from './port-warehouse-exterior.mjs';
+import { warehouseGrounds } from './port-warehouse-grounds.mjs';
+import { pavedApron } from './mapkit/apron.mjs';
+import { PORT_PMCS, PORT_SCAV_PER_SLOT, PORT_SCAV_START_SHARE, buildAi } from './port-ai.mjs';
+import {
+  SHIP,
+  SHIP_ANCHOR_Z,
+  SHIP_DECK_SPOT,
+  SHIP_GROUND,
+  SHIP_QUAY_X,
+  shipNodes,
+} from './port-ship.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MAP_FILE = resolve(ROOT, 'content/maps/port.json');
 const RAID_FILE = resolve(ROOT, 'content/raids/port.json');
 const argv = process.argv.slice(2);
 const lib = await importTs();
+/**
+ * The substation's dig and cable tunnel (scripts/port-substation.json builds their floors,
+ * walls and roofs): their 2 m terrain cells are holes, in map meters, on even cell edges.
+ * If the substation moves, these move with it.
+ */
+const SUBSTATION_HOLES = [
+  [20, 88, 32, 104], // the foundation pit
+  [24, 80, 28, 88], // its ramp
+  [32, 94, 48, 98], // the tunnel's run east from the pit
+  [44, 48, 48, 94], // its run north under the hub
+  [40, 42, 48, 48], // the cable basement under the control house
+];
+/** The sea's sheets: the whole map, less a dry rectangle round the substation's holes. */
+function seaSheets() {
+  const [X0, Z0, X1, Z1] = [-MARGIN, -MARGIN, W + MARGIN, D + MARGIN];
+  const pad = 2;
+  const dx0 = Math.min(...SUBSTATION_HOLES.map((h) => h[0])) - pad;
+  const dz0 = Math.min(...SUBSTATION_HOLES.map((h) => h[1])) - pad;
+  const dx1 = Math.max(...SUBSTATION_HOLES.map((h) => h[2])) + pad;
+  const dz1 = Math.max(...SUBSTATION_HOLES.map((h) => h[3])) + pad;
+  return [
+    [X0, Z0, dx0, Z1],
+    [dx1, Z0, X1, Z1],
+    [dx0, Z0, dx1, dz0],
+    [dx0, dz1, dx1, Z1],
+  ];
+}
 /** The power substation's nodes in its own frame (see the Substation place). */
 const SUBSTATION = JSON.parse(
   readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'port-substation.json'), 'utf8'),
@@ -232,35 +333,61 @@ const segDistance = (x, z, [ax, az], [bx, bz]) => {
   const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
   return Math.hypot(x - ax - dx * t, z - az - dz * t);
 };
-/**
- * The dry dock is built at its own size in map meters (scripts/port-dock.mjs), laid out at
- * 0.45: moved whole cells to where its middle falls now. DK and IN are where it is.
- */
-/** Whole cells more east, clear of the Shipyard Workshop's east wall (kept at its size). */
-const DOCK_NUDGE = [8, 0];
-const DOCK_SHIFT = [
-  evenOld((DOCK.x0 + INLET.x1) / 2) - (DOCK.x0 + INLET.x1) / 2,
-  evenOld((DOCK.z0 + DOCK.z1) / 2) - (DOCK.z0 + DOCK.z1) / 2,
-].map((v, k) => 2 * Math.round(v / 2) + DOCK_NUDGE[k]);
-const DK = {
-  ...DOCK,
-  x0: DOCK.x0 + DOCK_SHIFT[0],
-  x1: DOCK.x1 + DOCK_SHIFT[0],
-  z0: DOCK.z0 + DOCK_SHIFT[1],
-  z1: DOCK.z1 + DOCK_SHIFT[1],
+/** The slipway's trench in the map (scripts/port-dock.mjs builds it SLIP_DX west of here). */
+const SLIP_MAP = {
+  ...SLIP,
+  x0: SLIP.x0 + SLIP_DX,
+  coast: SLIP.coast + SLIP_DX,
+  x1: SLIP.x1 + SLIP_DX,
 };
-const IN = { x0: INLET.x0 + DOCK_SHIFT[0], x1: INLET.x1 + DOCK_SHIFT[0] };
-const inDockZ = (z) => z >= DK.z0 && z <= DK.z1;
+const slipFloorAt = (x) => slipFloor(x - SLIP_DX);
+/** In the slipway's trench: its cells are terrain holes, x0 to the quay's edge. */
+const inSlip = (x, z) =>
+  x >= SLIP_MAP.x0 && x <= SLIP_MAP.coast && z >= SLIP_MAP.z0 && z <= SLIP_MAP.z1;
+/**
+ * Quay built out into the bay for the slipway (the user's call: room between the ship and the
+ * workshop): from the old coast east to the slip's mouth, its north arm clear of the East
+ * Quay's apron, its south arm joining the marina's shore. Its faces are concrete.
+ */
+const RECLAIM = { x0: 556, x1: 594, z0: 196, z1: 234 };
+const inReclaim = (x, z) =>
+  x >= RECLAIM.x0 && x <= RECLAIM.x1 && z >= RECLAIM.z0 && z <= RECLAIM.z1;
 
+/**
+ * The exit roads' lines out through the bank beyond the edge, in meters: the checkpoint road,
+ * the north-east branch, the west exit (their roads below; move these with them).
+ */
+const EXIT_CUTS = [
+  [
+    [221.2, 0],
+    [221.2, -30],
+  ],
+  [
+    [298.06, 0],
+    [303.9, -30],
+  ],
+  [
+    [0, 206.5],
+    [-30, 206.5],
+  ],
+];
 /** The ground before the rises (the woods test against it: see the trees). */
 function baseHeight(x, z) {
-  // the dry dock: its basin cut down (and holed), the inlet from the sea at the sea bed
-  if (inDockZ(z) && x >= DK.x0 && x < DK.x1) return DK.floor;
-  if (inDockZ(z) && x >= IN.x0 && x <= IN.x1) return BED;
-  if (!inLand(x, z)) return BED;
+  // the slipway: its trench's inside falls with its floor (its edges stay at the quay's, so the
+  // ground round it lies flat); its cells are holes, its floor and walls boxes
+  if (x > SLIP_MAP.x0 && x <= SLIP_MAP.coast && z > SLIP_MAP.z0 && z < SLIP_MAP.z1)
+    return slipFloorAt(x);
+  if (!inLand(x, z) && !inReclaim(x, z)) return BED;
   let h = 0;
   if (x < 0) h = Math.max(h, Math.min(8, -x * 0.4));
   if (z < 0) h = Math.max(h, Math.min(6, -z * 0.3));
+  // the exit roads run out level through cuttings in the bank, so they meet their gates in the
+  // outer fence on flat ground (port-perimeter.mjs)
+  if (h > 0) {
+    const d = Math.min(...EXIT_CUTS.map(([a, b]) => segDistance(x, z, a, b)));
+    const t = Math.min(1, Math.max(0, (d - 5) / 8));
+    h *= t * t * (3 - 2 * t);
+  }
   const e = Math.hypot((x - CLIFF.x) / CLIFF.rx, (z - CLIFF.z) / CLIFF.rz);
   if (e < 1) h = Math.max(h, CLIFF.top * Math.min(1, (1 - e) * 3));
   return h;
@@ -323,6 +450,9 @@ const SHORE_FALL = Array.from({ length: ROWS }, (_, j) =>
       ground.heights[j + 1][i],
       ground.heights[j + 1][i + 1],
     ];
+    // never in the slipway's trench: its own walls close it to the coast
+    const [cx, cz] = [ORIGIN[0] + (i + 0.5) * CELL, ORIGIN[1] + (j + 0.5) * CELL];
+    if (inSlip(cx, cz)) return false;
     return Math.max(...h) > -0.01 && Math.min(...h) < BED + 0.01;
   }),
 );
@@ -335,7 +465,15 @@ function shoreFaces() {
     const [x0, x1] = [ORIGIN[0] + i0 * CELL, ORIGIN[0] + i1 * CELL];
     const [z0, z1] = [ORIGIN[1] + j0 * CELL, ORIGIN[1] + j1 * CELL];
     // rock on the south-west and east shores, concrete along the port
-    const rock = (z0 > img(0, 960)[1] && x1 < img(1063, 0)[0]) || x0 > img(2090, 0)[0];
+    const rock =
+      ((z0 > img(0, 960)[1] && x1 < img(1063, 0)[0]) || x0 > img(2090, 0)[0]) &&
+      // the quay built out for the slipway is concrete
+      !(
+        x0 >= RECLAIM.x0 - CELL &&
+        x1 <= RECLAIM.x1 + 2 * CELL &&
+        z0 >= RECLAIM.z0 - 2 * CELL &&
+        z1 <= RECLAIM.z1 + CELL
+      );
     const top = Math.max(0, ground.groundRange(x0, z0, x1, z1)[1]);
     out.push({
       id: `shore-${out.length + 1}`,
@@ -408,14 +546,17 @@ function inFootprint(f, x, z) {
 const yawFor = (dir) => r2((Math.atan2(-dir[1], dir[0]) * 180) / Math.PI);
 /** A group at `at` ([x, z]) with its local +x along `dir`. */
 /**
- * A building laid out in map meters at 0.45 (the Customs Office, the Harbor Offices): moved
+ * A building laid out in map meters at 0.45 (the Customs Office): moved
  * whole, at its own size, to where its middle falls at this scale.
  */
-function movedWhole(name, nodes) {
+function movedWhole(name, nodes, middle) {
   const xs = nodes.map((n) => n.pos?.[0]).filter((v) => v !== undefined);
   const zs = nodes.map((n) => n.pos?.[2]).filter((v) => v !== undefined);
-  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-  const cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+  // `middle` pins where it's moved from, so adding parts at its edges doesn't slide it
+  const [cx, cz] = middle ?? [
+    (Math.min(...xs) + Math.max(...xs)) / 2,
+    (Math.min(...zs) + Math.max(...zs)) / 2,
+  ];
   return group(name, nodes, { pos: [r2(cx * K - cx), 0, r2(cz * K - cz)] });
 }
 const turned = (name, nodes, at, dir) =>
@@ -444,7 +585,7 @@ const shipToMap = (() => {
   const [c, s] = [Math.cos(a), Math.sin(a)];
   const rot = (lx, lz) => [lx * c + lz * s, -lx * s + lz * c];
   const foot = onQuay(SHIP_T);
-  const [rx, rz] = rot(SHIP_QUAY_X, SHIP.z0 + SHIP.len / 2);
+  const [rx, rz] = rot(SHIP_QUAY_X, SHIP_ANCHOR_Z);
   const pos = [foot[0] - rx, foot[1] - rz];
   return { pos, at: (lx, lz) => [pos[0] + rot(lx, lz)[0], pos[1] + rot(lx, lz)[1]] };
 })();
@@ -452,82 +593,6 @@ const ship = group('Cargo ship', shipNodes({ C, BED, rand }), {
   pos: [r2(shipToMap.pos[0]), 0, r2(shipToMap.pos[1])],
   yaw: SHIP_YAW,
 });
-
-/** A ship-to-shore crane's parts: legs on the land (local −z), the boom out over the water. */
-function stsCraneNodes(id, { cab = false } = {}) {
-  const legs = [
-    [-8.5, -3],
-    [8.5, -3],
-    [-8.5, -17],
-    [8.5, -17],
-  ].map(([x, z], k) => ({
-    id: `${id}-leg-${k + 1}`,
-    ...box(x - 0.6, z - 0.6, x + 0.6, z + 0.6, 0, 18, C.crane),
-  }));
-  const top = [
-    { id: `${id}-portal-2`, ...drawn(-9.1, -17.6, 9.1, -16.4, 16, 18, C['crane-dark']) },
-    { id: `${id}-boom`, ...drawn(-1.5, -40, 1.5, 42, 28, 30, C.crane, { landmark: true }) },
-    { id: `${id}-machinery`, ...drawn(-3, -32, 3, -20, 30, 34, C['crane-dark']) },
-  ];
-  if (!cab)
-    return [
-      ...legs,
-      { id: `${id}-portal-1`, ...drawn(-9.1, -3.6, 9.1, -2.4, 16, 18, C['crane-dark']) },
-      ...top,
-      { id: `${id}-cab`, ...drawn(-1.5, 0, 1.5, 4, 24, 27, C.superstructure) },
-    ];
-  // The crane cab (a mini POI, the user's call): a player-only perch seen from everywhere. A
-  // ladder up the first leg onto the portal beam (solid, railed), a second up onto the cab's
-  // landing; the cab glazed all round. The AI doesn't climb ladders: up here you're alone,
-  // and the only way down is the way you came.
-  const C2 = C['crane-dark'];
-  const n = [
-    ...legs,
-    { id: `${id}-portal-1`, ...box(-7.9, -3.6, 7.9, -2.4, 16, 18, C2) },
-    { id: `${id}-portal-rail-n`, ...box(-7.9, -3.6, 7.9, -3.5, 18, 19.1, C.crane) },
-    { id: `${id}-portal-rail-s`, ...box(-7.9, -2.5, -0.5, -2.4, 18, 19.1, C.crane) },
-    { id: `${id}-portal-rail-s2`, ...box(0.5, -2.5, 7.9, -2.4, 18, 19.1, C.crane) },
-    ...top,
-    {
-      type: 'ladder',
-      id: `${id}-ladder-leg`,
-      pos: [-8.5, 0, -2.35],
-      yaw: 0,
-      height: 18,
-      color: C.fence,
-    },
-    {
-      type: 'ladder',
-      id: `${id}-ladder-cab`,
-      pos: [0, 18, -2.35],
-      yaw: 180,
-      height: 6,
-      color: C.fence,
-    },
-    { id: `${id}-cab-floor`, ...box(-1.5, -2.2, 1.5, 4, 23.8, 24, C2) },
-    { id: `${id}-landing-rail-w`, ...box(-1.5, -2.2, -1.4, 0, 24, 25.1, C.crane) },
-    { id: `${id}-landing-rail-e`, ...box(1.4, -2.2, 1.5, 0, 24, 25.1, C.crane) },
-    // its outer edge railed but for the ladder's gap, the way down
-    { id: `${id}-landing-rail-n1`, ...box(-1.4, -2.2, -0.45, -2.1, 24, 25.1, C.crane) },
-    { id: `${id}-landing-rail-n2`, ...box(0.45, -2.2, 1.4, -2.1, 24, 25.1, C.crane) },
-    ...roomWalls({
-      // the roof out of a jump's reach from the landing's rail (25.1 + 1.7 m)
-      rooms: [{ r: [-1.5, 0, 1.5, 4], yb: 24, yt: 27 }],
-      openings: [
-        { axis: 'x', c: 0, at: 0, w: 0.9, y: 24, h: 2.1 },
-        { axis: 'x', c: 4, at: 0, w: 2.6, y: 24.9, h: 1.3, glass: C['ship-glass'] },
-        { axis: 'z', c: -1.5, at: 2.2, w: 3, y: 24.9, h: 1.3, glass: C['ship-glass'] },
-        { axis: 'z', c: 1.5, at: 2.2, w: 3, y: 24.9, h: 1.3, glass: C['ship-glass'] },
-      ],
-      inside: C['ship-inside'],
-      outside: C.superstructure,
-    }).map((w, k) => ({ ...w, id: `${id}-cab-wall-${k + 1}` })),
-    { id: `${id}-cab-roof`, ...box(-1.6, -0.1, 1.6, 4.1, 27, 27.2, C.superstructure) },
-  ];
-  return n;
-}
-/** A crane on the cargo docks' quay, t meters along it. */
-const quayCrane = (id, t) => turned(`Crane ${id}`, stsCraneNodes(id), onQuay(t), [-qd[0], -qd[1]]);
 
 /**
  * The storage sheds' quay edge (the coast's points there, west to east) in Shed 2's frame
@@ -544,25 +609,6 @@ const SHED_QUAY = (() => {
 })();
 
 // ---------------------------------------------------------------- the places
-
-/** A container block (scripts/port-yard.mjs) at an image point, turned to the image's angle. */
-const yardBlock = (id, c, angle, o) => {
-  const rad = (angle * Math.PI) / 180;
-  // stacks follow the image's (they have no insides): fewer containers as it scales
-  const n = (v) => Math.max(1, Math.round(v * K));
-  const cols = n(o.cols);
-  const rows = n(o.rows);
-  const laneAfter =
-    o.laneAfter === undefined
-      ? undefined
-      : Math.min(rows - 1, Math.max(1, Math.round(o.laneAfter * K)));
-  const sized = { ...o, cols, rows, ...(laneAfter ? { laneAfter } : {}) };
-  if (!laneAfter) delete sized.laneAfter;
-  return turned(`Containers ${id}`, containerBlock({ id, C, ...sized }), img(...c), [
-    Math.cos(rad),
-    Math.sin(rad),
-  ]);
-};
 
 /** A dorm block with its outside dressed (scripts/port-dorms-exterior.mjs). */
 const dormBlock = (o) => {
@@ -605,10 +651,21 @@ const GARAGE_NODES = maintenanceGarage({
 });
 const SHOP_NODES = maintenanceShop({ C, L: m(168), D: m(85) });
 const OIL_NODES = oilStore({ C, L: m(41), D: m(23) });
+/** Marks on the ground (the map's marks: skid marks), filled in by the places' builders. */
+const MARKS = [];
+/**
+ * The Dockers' Club's frame on the old quay: its front (+z) square to the ring road's stretch
+ * from (165, 303) to (186, 311), its forecourt's edge (z 15) on the road's south edge.
+ */
+const CLUB_PLACE = { pos: [174.97, 0, 327.94], yaw: 159.15 };
 const PLACES = [
   {
     name: 'Customs Office',
-    nodes: [movedWhole('Customs building', customsOffice({ C }))],
+    nodes: [
+      movedWhole('Customs building', withCustomsOutside(customsOffice({ C })), CUSTOMS_MIDDLE),
+      // its grounds, in the same frame (port-customs-grounds.mjs)
+      movedWhole('Customs grounds', customsGrounds({ C }), CUSTOMS_MIDDLE),
+    ],
     label: [906, 330],
   },
   {
@@ -629,42 +686,26 @@ const PLACES = [
             [1189, 282],
           ].map(([px, py]) => [r2((px - 430) * LAID_OUT_AT), r2((py - 10) * LAID_OUT_AT)]),
         }),
+        // where it has always stood: the middle of its first build's extents
+        [329.675, 97.275],
       ),
     ],
     label: [1160, 335],
   },
   {
     name: 'Container Yard',
-    // The image's stacks, block by block; walk-in containers by the lanes.
-    nodes: [
-      yardBlock('yc-main', [1442, 306], 12, { cols: 12, rows: 7, laneAfter: 3 }),
-      yardBlock('yc-n1', [1437, 180], 10, { cols: 4, rows: 5, laneAfter: 2 }),
-      yardBlock('yc-n2', [1408, 226], 10, { cols: 2, rows: 4 }),
-      yardBlock('yc-n3', [1528, 198], 8, { cols: 3, rows: 3, bay: 3 }),
-      yardBlock('yc-n4', [1560, 162], 8, { cols: 2, rows: 2 }),
-      yardBlock('yc-n5', [1573, 205], 90, { cols: 2, rows: 1 }),
-      yardBlock('yc-n6', [1540, 243], 4, { cols: 3, rows: 2, bay: 3 }),
-      yardBlock('yc-s1', [1548, 285], 10, { cols: 2, rows: 2 }),
-      yardBlock('yc-w1', [1333, 195], 90, { cols: 6, rows: 2 }),
-      yardBlock('yc-w2', [1285, 235], 90, { cols: 6, rows: 1, bay: 1, alley: 4 }),
-      placedAt('shipping-container-open-no-doors', [1385, 185], { id: 'yc-walk-in-1' }),
-      placedAt('shipping-container-open-no-doors', [1495, 235], { id: 'yc-walk-in-2', yaw: 90 }),
-      placedAt('shipping-container-closed-doors', [1582, 300], { id: 'yc-walk-in-3' }),
-    ],
+    // laid out by hand in map meters (scripts/port-container-yard.mjs)
+    nodes: containerYard({ C }),
     label: [1400, 240],
   },
   {
     name: 'Cargo Docks',
     nodes: [
-      fitted('Docks warehouse', [1662, 220], 10, docksWarehouse({ C, w: m(80), d: m(67) })),
-      fitted('Long shed', [1716, 338], 24, longShed({ C, w: m(125), d: m(40) })),
-      fitted('Terminal', [1960, 340], 23.5, terminal({ C, w: m(130), d: m(50) })),
-      fitted(
-        'Crane hut',
-        [1524, 70],
-        0,
-        hut({ C, id: 'crane-hut', name: 'Crane hut', L: m(30), D: m(24) }),
-      ),
+      // the break-bulk berth (scripts/port-berth.mjs), built in the quay's frame
+      turned('Berth shed', withBerthShedOutside(berthShed({ C })), QUAY.a, qd),
+      turned('Stevedores tower', withTowerOutside(stevedoreTower({ C })), QUAY.a, qd),
+      turned('Berth grounds', berthGrounds(), QUAY.a, qd),
+      group('Berth fence', berthFence(), { pos: [0, 0, 0] }),
     ],
     label: [1720, 280],
   },
@@ -721,6 +762,7 @@ const PLACES = [
         180,
         dormBlock({ C, id: 'bs', L: m(131), D: m(35) }),
       ),
+      group('Grounds', dormsGrounds()),
       group(
         'Skybridge and yard',
         dormsYard({
@@ -728,7 +770,6 @@ const PLACES = [
           x0: r2(DORMS.west.pos[0] + DORMS.west.hz),
           x1: r2(DORMS.north.pos[0] - DORMS.north.hx),
           z: DORMS.bridgeZ,
-          yard: [...old(182, 208), ...old(252, 233)],
         }),
       ),
     ],
@@ -737,24 +778,38 @@ const PLACES = [
   {
     name: 'Main Warehouse',
     nodes: [
-      fitted('Warehouse building', [1318.5, 489.5], 10, mainWarehouse({ C, w: m(248), d: m(131) })),
-      // its roller door east, to the warehouse's west road
       fitted(
-        'Rack shed',
-        [1115.5, 465], // south of the image's, off the west road's loop
-        90,
-        rackShed({ C, id: 'rack-shed', L: m(65), D: m(29) }),
+        'Warehouse building',
+        [1318.5, 489.5],
+        10,
+        withWarehouseOutside(mainWarehouse({ C, w: m(248), d: m(131) })),
       ),
+      // its yard, aprons and verges, in its frame (scripts/port-warehouse-grounds.mjs)
+      fitted('Warehouse grounds', [1318.5, 489.5], 10, warehouseGrounds()),
+      // BAYLINE's pallet depot on the lot west of the warehouse's west road, square to the map
+      // as the roads round it are (port-pallet-depot.mjs)
+      group('Pallet depot', withDepotOutside(palletDepot({ C })), { pos: [236, 0, 164] }),
+      // its paving, yard and signs, in its frame (port-pallet-depot-grounds.mjs)
+      group('Pallet depot grounds', depotGrounds({ C, top: PAVING_TOP }), {
+        pos: [236, 0, 164],
+      }),
     ],
     label: [1312, 600],
   },
   {
     name: 'Shipyard Workshop',
     nodes: [
-      fitted('Workshop', [1712, 525], 15, shipyardWorkshop({ C })),
+      // its outside dressed from its walls (port-shipyard-exterior.mjs): gables, the yard's name
+      fitted('Workshop', [1712, 525], 15, withShipyardOutside(shipyardWorkshop({ C }), { C })),
       fitted('Steel shed', [1859, 432], 15, steelShed({ C, w: m(100), d: m(45) })),
-      // the dry dock where the image's paint shop and quay store stood (the user's call)
-      group('Dry dock', dryDock({ C }), { pos: [DOCK_SHIFT[0], 0, DOCK_SHIFT[1]] }),
+      // its grounds: the gas compound, the block yard, the fenced front (port-shipyard-grounds.mjs)
+      fitted('Shipyard grounds', [1712, 525], 15, shipyardGrounds()),
+      // the services lean-to on the bay's east wall and its pipe bridge to the slip
+      // (port-shipyard-services.mjs)
+      fitted('Shipyard services', [1712, 525], 15, shipyardServices({ C })),
+      // the slipway where the image's paint shop and quay store stood (the user's calls: the
+      // dry dock first, then a ship on the slip in its place)
+      group('Slipway', slipway({ C }), { pos: [SLIP_DX, 0, 0] }),
     ],
     label: [1760, 420],
   },
@@ -798,19 +853,56 @@ const PLACES = [
     label: [900, 660],
   },
   {
-    name: 'Harbor Offices',
-    nodes: [movedWhole('Harbor building', harborOffices({ C }))],
+    name: 'Ferry Terminal',
+    nodes: [
+      group('Ferry building', withOutside(ferryTerminal({ C })), { pos: ferryPos(K) }),
+      group('Grounds', ferryGrounds()),
+    ],
     label: [1265, 685],
   },
   {
     name: 'Storage Sheds',
     nodes: [
-      fitted('Shed 1', [1607.6, 793], 8, storageShedOne({ C, L: m(92), D: m(82) })),
+      fitted(
+        'Shed 1',
+        [1607.6, 793],
+        8,
+        withShedOutside('s1', storageShedOne({ C, L: m(92), D: m(82) }), {
+          slab: 's1-store-roof',
+          axis: 'z',
+          rise: 2.2,
+          gutters: [true, false],
+          bay: { roof: 's1-bay-roof', posts: 's1-column-' },
+          names: [
+            { face: 'x-', text: '01', at: -11.35, y: 2.7, cell: 0.6 },
+            { face: 'z-', text: '01', at: 0, y: 2.4, cell: 0.6 },
+          ],
+        }),
+      ),
       // apart from the image's spots: both at their size, Shed 1's open bay reached into Shed 2
       // its racks need its length; its depth at the image's size leaves the huts room
-      fitted('Shed 2', [1747, 812], 8, storageShedTwo({ C, L: m(120), D: mi(95) })),
+      fitted(
+        'Shed 2',
+        [1747, 812],
+        8,
+        withShedOutside('s2', storageShedTwo({ C, L: m(120), D: mi(95) }), {
+          slab: 's2-roof',
+          axis: 'x',
+          rise: 3.6,
+          names: [
+            // west of the door: the site office stands before the face east of it
+            { face: 'x-', text: '02', at: -12, y: 2.2, cell: 0.8 },
+            { face: 'x+', text: '02', at: 17, y: 2.2, cell: 0.8 },
+            { face: 'z+', text: '02', at: 5, y: 2.2, cell: 0.8 },
+          ],
+        }),
+      ),
       // the sheds' yard down to the quay, in Shed 2's frame (scripts/port-storage-yard.mjs)
       fitted('Yard', [1747, 812], 8, storageYard({ quay: SHED_QUAY, color: C.fence })),
+      // the road side and the crane lane's, in Shed 2's frame (scripts/port-sheds-grounds.mjs)
+      fitted('Road side', [1747, 812], 8, shedsGrounds()),
+      // the perimeter round the sheds and the tower crane, in map meters (port-sheds-fence.mjs)
+      group('Perimeter', shedsFence({ marks: MARKS })),
     ],
     label: [1690, 700],
   },
@@ -839,17 +931,22 @@ const PLACES = [
     nodes: [fitted('Coast guard station', [800, 922], 0, coastGuard({ C }))],
     label: [790, 880],
   },
-  // The old quay ruins (the user's call): a covered way along the shore from the coast guard
-  // to the pilot station, so teams going for the Maintenance Facility have another way round
-  // than the open map edge.
+  // The Dockers' Club on the old quay (the user's call: a dockers' club belongs by the water,
+  // not in the warehouse's grounds), where the quay's ruins were. Square to the ring road, its
+  // front and forecourt to the road, its back to the harbor; the shore path behind it keeps the
+  // ruins' job, a covered way by the water from the coast guard to the pilot station.
   {
-    name: 'Old Quay',
-    nodes: [fitted('Old quay', [975, 1010], 25, oldQuay({ C }))],
+    name: 'Dockers Club',
+    nodes: [
+      group('Dockers club', withClubOutside(dockersClub({ C })), CLUB_PLACE),
+      // its beer garden, forecourt and back strip, in its frame (port-club-grounds.mjs)
+      group('Club grounds', clubGrounds(), CLUB_PLACE),
+    ],
     label: [975, 990],
   },
   // Minis (the user's calls): the beached trawler in the cove west of the coast guard, bow
   // to the water and its gangplank on the land side; the cash van crash in the open on the
-  // long avenue between the Main Warehouse and the Harbor Offices.
+  // long avenue between the Main Warehouse and the Ferry Terminal.
   {
     name: 'Trawler',
     nodes: [fitted('Trawler', [610, 985], 90, trawler({ C }))],
@@ -877,7 +974,11 @@ const PLACES = [
   // image's points, over the yard. Not climbable.
   {
     name: 'Tower Crane',
-    nodes: [turned('Tower crane', towerCrane({ C }), old(535.5, 297.5), [0.949, 0.316])],
+    nodes: [
+      turned('Tower crane', towerCrane({ C }), old(535.5, 297.5), [0.949, 0.316]),
+      // its yard behind the sheds' wall: the crew's cabins, the lifting gear (port-crane-yard.mjs)
+      group('Crane yard', craneYard({ C }), { pos: [0, 0, 0] }),
+    ],
     label: [1610, 700],
   },
   // The truck yard (the user's push for density: the small buildings the image shows round
@@ -888,42 +989,31 @@ const PLACES = [
     nodes: truckYard(),
     label: [1450, 470],
   },
-  // The east quay cluster (the user's call: the image's small buildings between the Shipyard
-  // and the east quay; scripts/port-eastquay.mjs), a row along the quay, fronts to the water.
-  // North of the image's spots: the dry dock, moved whole at this scale, stands on them.
+  // The tug base (the user's pick, where the East Quay's shops were): the tug station facing
+  // the water, its tugs alongside and rafted, the apron and yard (scripts/port-tug-*.mjs).
   {
-    name: 'East Quay',
+    name: 'Tug Base',
     nodes: [
-      turned(
-        'Chandlery',
-        chandlery({ C, id: 'chandlery', name: 'Chandlery' }),
-        img(1964, 427),
-        [0, -1],
-      ),
-      turned(
-        'Net store',
-        netStore({ C, id: 'net-store', name: 'Net store' }),
-        img(1964, 474),
-        [0, -1],
-      ),
-      turned(
-        'Harbor office',
-        hut({ C, id: 'harbor-office', name: 'Harbor office', L: 8, D: 6 }),
-        img(1964, 521),
-        [0, -1],
-      ),
+      turned('Tug station', withTugStationOutside(tugStation({ C })), [551, 152], [0, -1]),
+      group('Tugs and quay', tugGrounds({ C }), { pos: [0, 0, 0] }),
     ],
     label: [2000, 470],
   },
   // The back lane (the user's call: the image's small buildings between the Maintenance
-  // Facility and the Harbor Offices; scripts/port-backlane.mjs): three unlike neighbors along
+  // Facility and the Ferry Terminal; scripts/port-backlane.mjs): three unlike neighbors along
   // the road, each at its own setback.
   {
     name: 'Back Lane',
     nodes: [
       turned('Welding shop', weldingShop({ C, id: 'welding' }), img(898.6, 816), [1, 0]),
       turned('Tire shop', tireShop({ C, id: 'tires' }), img(940, 812), [1, 0]),
-      turned('Scrap yard', scrapYard({ C, id: 'scrap' }), img(993, 821.4), [1, 0]),
+      turned('Smokehouse', smokehouse({ C, id: 'smoke' }), img(993, 821.4), [1, 0]),
+      turned(
+        'Smokehouse grounds',
+        smokehouseGrounds({ C, id: 'smoke-grounds', top: PAVING_TOP }),
+        img(993, 821.4),
+        [1, 0],
+      ),
     ],
     label: [950, 790],
   },
@@ -947,18 +1037,20 @@ const PLACES = [
   // gate faces east toward the ring road; the pedestrian gate faces north, the breach south.
   {
     name: 'Substation',
-    nodes: [group('Substation', SUBSTATION, { pos: [60, 0, 68], yaw: -90 })],
+    nodes: [group('Substation', withHouseOutside(SUBSTATION), { pos: [60, 0, 68], yaw: -90 })],
     label: [601, 204],
   },
   // The car park (the user's call, scripts/port-carpark.mjs): a one-level deck filling the
   // lot east of the Maintenance Facility, a service alley off the facility's east wall, out
-  // to the south road; shared parking for the facility, the Harbor Offices and the Back Lane.
+  // to the south road; shared parking for the facility, the Ferry Terminal and the Back Lane.
   {
     name: 'Car Park',
     nodes: [
       group('Car park deck', carPark({ C, at: CARPARK_AT }), {
         pos: [CARPARK_AT[0], 0, CARPARK_AT[1]],
       }),
+      // the low wall along the bus apron's edge to the open grass
+      group('Car park edge wall', carParkEdgeWall({ color: C.lot, top: PAVING_TOP })),
     ],
     label: [1053, 691.4],
   },
@@ -972,21 +1064,22 @@ const PLACES = [
   // Small POIs (the user's call): on structures the image shows but doesn't name.
   {
     name: 'Pilot Station',
-    nodes: [fitted('Pilot station', [1082, 1097], 0, pilotStation({ C }))],
+    // with the south's in-between round it (scripts/port-south-grounds.mjs)
+    nodes: [
+      fitted('Pilot station', [1082, 1097], 0, pilotStation({ C })),
+      group('South grounds', southGrounds()),
+    ],
     label: [1082, 1062],
   },
   {
-    name: 'Boathouse',
+    name: 'Marina',
+    // the boatyard on the Boathouse's field before the East extraction (the user's pick,
+    // scripts/port-marina.mjs)
     nodes: [
-      fitted('Boathouse', [1935, 832], 12, boathouse({ C, L: 36, D: 10 })),
-      fitted(
-        'Shore hut',
-        [2010, 800],
-        0,
-        hut({ C, id: 'shore-hut', name: 'Shore hut', L: 12, D: 9 }),
-      ),
+      group('Marina', marina({ C }), MARINA_AT),
+      group('Marina grounds', marinaGrounds(), MARINA_AT),
     ],
-    label: [1950, 790],
+    label: [1990, 800],
   },
   {
     name: 'Radio Hut',
@@ -997,13 +1090,8 @@ const PLACES = [
 ];
 // Houses and huts the image has between the places.
 const HOUSES = [
-  // each house's front (its +z side) to the road
-  fitted(
-    'House north 1',
-    [1000, 116.5], // north of the image's, clear of the Customs Office (kept at its size)
-    180,
-    house({ C, id: 'house-north-1', name: 'House', L: mi(30), D: mi(22) }),
-  ),
+  // each house's front (its +z side) to the road (the image's house north of the Customs
+  // Office is left out, the user's call: it made no sense beside the impound lot)
   fitted(
     'House north 2',
     [1180, 106], // between the Fuel Depot (kept at its size) and the ring road, shallower to fit
@@ -1042,8 +1130,7 @@ const CLUTTER = [
   bus('bus-9', [1053, 780], 90),
   bus('bus-11', [1588, 598], 20),
   bus('bus-12', [1361, 658], 0),
-  bus('bus-14', [2014, 470], 80),
-  bus('bus-15', [1127, 850], 90), // west of the image's, clear of the Harbor Offices
+  bus('bus-15', [1127, 850], 90), // west of the image's, clear of the Ferry Terminal
   // trucks and trailers (the prefabs run along their z: a turn of 90 lays them east–west)
   parked('openable-truck', 'truck-yard-gate', [1392, 78], 0, 0.45),
   parked('semi-tractor', 'tractor-crane-pier', [1535, 111]),
@@ -1055,36 +1142,36 @@ const CLUTTER = [
   parked('openable-truck', 'truck-fuel', [1152, 350], 90, 0.45),
   // cars
   parked('car', 'car-ring', [591, 500]),
-  parked('car', 'car-fuel-1', [1112, 322]),
-  parked('car', 'car-fuel-2', [1124, 322]),
+  // the image's two by the Fuel Depot: staff parking by the fuel office, inside its wall
+  parked('car', 'car-fuel-1', [1139.3, 151.1]),
+  parked('car', 'car-fuel-2', [1147.9, 151.1]),
   // loose containers by the yard and the storage sheds' yard cranes
   parked('shipping-container-closed-doors', 'loose-can-2', [1495, 385], 90),
   placedAt('gantry-crane', [1867, 740], { id: 'storage-crane-2', yaw: -15 }),
 ];
 
-// The second ship, moored at the storage sheds' pier: a hull to see, not to board.
-function mooredShip() {
-  // scenery, so it follows the image's size
-  const nodes = [
-    { id: 'moored-hull', ...box(r2(-75 * K), r2(-13 * K), r2(75 * K), r2(13 * K), BED, 6, C.hull) },
+// The supply ship moored alongside the storage sheds' quay, boarded from it (PT-14; the
+// user's calls: an offshore supply vessel, about 80 m), in Shed 2's frame like the sheds'
+// yard: its frame's x along the quay, its quay side clear of the quay's stepped face (the
+// Shore group's boxes reach out to v 50.9 where the face steps) with room for its fenders.
+const SUPPLY_AT = [-14, 61];
+function supplyShipGroup() {
+  const lines = mooringLines(
+    [-47, -25, -12, 14].map((u) => {
+      const [bu, bv] = quayBollards(SHED_QUAY).find(([q]) => q === u);
+      return [bu - SUPPLY_AT[0], bv - SUPPLY_AT[1]];
+    }),
+  );
+  return fitted('Supply ship', [1747, 812], 8, [
     {
-      id: 'moored-house',
-      ...box(r2(-72 * K), r2(-11 * K), r2(-56 * K), r2(11 * K), 6, 16, C.superstructure),
+      type: 'group',
+      pos: [SUPPLY_AT[0], 0, SUPPLY_AT[1]],
+      nodes: [...supplyShip({ C, BED }), ...lines],
     },
-    {
-      id: 'moored-cargo-1',
-      ...box(r2(-48 * K), r2(-10 * K), r2(-8 * K), r2(10 * K), 6, 11.6, C.container[1]),
-    },
-    {
-      id: 'moored-cargo-2',
-      ...box(r2(0 * K), r2(-10 * K), r2(40 * K), r2(10 * K), 6, 8.8, C.container[0]),
-    },
-  ];
-  const rad = (13.9 * Math.PI) / 180;
-  return turned('Moored ship', nodes, img(1747.5, 1011), [Math.cos(rad), Math.sin(rad)]);
+  ]);
 }
 /*
- * The harbor dock below the Harbor Offices (the user's call): the image's small pier, the
+ * The harbor dock below the Ferry Terminal (the user's call): the image's small pier, the
  * workboat moored on its east side and the rock beyond, and the quay strip along the
  * offices' front. It looks across the water at the South extraction's piers, as a contested
  * overwatch (the user's call): only waist-high things (bollards, crates, the boat's gunwale)
@@ -1160,6 +1247,22 @@ const harborPier = (() => {
       id: `harbor-boat-glass-${s}`,
       ...drawn(x, wz0 + 0.4, x + 0.02, wz1 - 0.4, 1, 1.6, C['ship-glass']),
     });
+  // the harbor board's number on both sides, amidships between the fenders
+  for (const [s, bx] of [
+    [-1, bx0],
+    [1, bx1],
+  ])
+    n.push(
+      ...paint('HB 04', {
+        at: [bx, -1.3, (bz0 + bz1) / 2],
+        out: [s, 0],
+        cell: 0.12,
+        color: '#f0ede4',
+      }).map((b, k) => ({
+        id: `harbor-boat-no-${s < 0 ? 'w' : 'e'}-${k + 1}`,
+        ...b,
+      })),
+    );
   // the winch on the foredeck, and fenders against the pier
   n.push({
     id: 'harbor-boat-winch',
@@ -1240,9 +1343,14 @@ const southQuay = (() => {
 // The harbor plot (scripts/port-plot.mjs): lock-ups, a garden and a café on the image's walled
 // plot between the harbor street and the ring road, so the run north from the Old Quay isn't
 // open ground.
-const harborPlotGroup = group('Harbor plot', harborPlot({ C }), {
-  pos: [PLOT_AT[0], 0, PLOT_AT[1]],
-});
+const plotNodes = harborPlot({ C });
+const harborPlotGroup = group(
+  'Harbor plot',
+  [...plotNodes, ...plotExterior({ C, nodes: plotNodes })],
+  {
+    pos: [PLOT_AT[0], 0, PLOT_AT[1]],
+  },
+);
 
 // ---------------------------------------------------------------- roads
 // Traced from the image's road surfaces (centerlines, in px). Roads meet at named junctions
@@ -1256,13 +1364,13 @@ const J = {
   ringUpper: [728, 335], // the ring and the upper avenue
   ringLane: [606, 401], // the ring and the barracks lane
   west: [575, 597], // the ring, the long avenue and the west exit
-  centerUpper: [1062, 359], // the center road and the upper avenue
-  centerLane: [1062, 402], // the center road and the barracks lane
-  centerAvenue: [1062, 628], // the center road and the long avenue
+  centerUpper: [1055, 359], // the center road and the upper avenue
+  centerLane: [1055, 402], // the center road and the barracks lane
+  centerAvenue: [1055, 628], // the center road and the long avenue
   southAvenue: [1108, 630], // the south road and the long avenue
   warehouseNW: [1148, 364], // a point on the upper avenue
   warehouseSW: [1134, 568], // the warehouse's west and south roads
-  centerShed: [1062, 420], // the center road and the warehouse's west road
+  centerShed: [1055, 408.6], // the center road and the warehouse's west road, clear of the depot
   warehouseShed: [1148, 420], // the warehouse's west road's corner by the shed
   shedLink: [1103, 361.4], // the upper avenue and the link down to the shed's loop
   loopLink: [1103, 405.8], // the warehouse's west road and the link up to the upper avenue
@@ -1270,8 +1378,7 @@ const J = {
   yardUpper: [1257, 370], // the yard's west road and the upper avenue
   yardDocks: [1595, 265], // the docks road and the end of the yard's inner road
   warehouseNorth: [1361, 384], // the upper avenue and the drive to the warehouse's north side
-  crossTop: [1529, 452], // the upper avenue and the cross road down the median's west side
-  docksCurve: [1564, 454], // the docks road's end, square on the upper avenue's corner arc
+  crossTop: [1529, 452], // the upper avenue's end, the docks road's end and the cross road's start
   eastStart: [1530, 618], // the cross road and the east road's start
   hookFoot: [1572, 623], // the east road and the foot of the upper avenue
   craneFork: [1543, 684], // the cross road, the long avenue's end and the crane lane
@@ -1283,24 +1390,27 @@ const J = {
   harborStreet: [1108, 860], // the street and the south road
   ringSouth: [1107, 952], // the ring and the south road
 };
-const road = (id, width, px, name) => ({
+const road = (id, width, px, name, { main = false } = {}) => ({
   id,
   ...(name ? { name } : {}),
   // lane widths shrink with the map, never under 5 m
   width: Math.max(5, Math.round(width * K * 2) / 2),
   points: px.map((p) => img(...(typeof p === 'string' ? J[p] : p))),
-  ...(width < 9 ? { color: C.service } : {}),
+  // narrow roads are service roads, lighter, unless one is drawn as part of a main road
+  ...(width < 9 && !main ? { color: C.service } : {}),
 });
-// Where roads meet, one passes through and the others end on it (in its middle, which
-// covers their ends); no two meet end to end, whose square ends would leave a wedge of
-// ground (the user's report). A through road runs on a few meters past a junction where it
-// would otherwise end there.
+// Where roads meet, either one passes through and the others end on it (in its middle, which
+// covers their ends), or they meet end to end at a named junction: then the game cuts the two
+// listed first along one shared seam (a narrower one flaring to the wider's width) and any
+// others end square under that bend (roadEnds). List the road that carries on first. Don't
+// run a road on a few meters past a junction in another direction: its square stub sticks out
+// (the user's report).
 const ROADS = [
   road(
     'ring-road',
     12,
     [
-      [1262, 93],
+      // it ends at the junction: the dock street carries it on, cut to it along one seam
       'yardNorth',
       [1200, 84],
       [1150, 80],
@@ -1346,24 +1456,27 @@ const ROADS = [
     ],
     'Ring road',
   ),
-  road('ne-branch', 8, ['yardNorth', [1268, 50], [1285, 0], [1292, -40]]),
+  // The dock street carries the ring road on, so it's listed (drawn) before the branch: the
+  // two make one bend at their junction, and the branch runs on under it (roadEnds).
   road(
     'dock-street',
     9,
     ['yardNorth', [1300, 97], 'yardEast', [1450, 106], [1530, 107], 'docksNorth', [1620, 109]],
     'Dock street',
   ),
+  road('ne-branch', 8, ['yardNorth', [1268, 50], [1285, 0], [1292, -40]]),
   road('checkpoint-road', 8, [[1062, -40], 'checkpoint'], 'Checkpoint road'),
   road('center-road', 10, [
     [1062, 62],
     'checkpoint',
-    // west of the image's along the Fuel Depot
+    // west of the image's along the Fuel Depot, and on straight past the dorms and the pallet
+    // depot to the long avenue (the user's fix: no jog at the upper avenue)
     [1055, 110],
     [1055, 330],
     'centerUpper',
     'centerLane',
     'centerShed',
-    [1062, 520],
+    [1055, 520],
     'centerAvenue',
   ]),
   road(
@@ -1385,15 +1498,14 @@ const ROADS = [
       [1450, 408],
       'laneTop',
       [1500, 424], // north of the image's, clear of the warehouse's corner
+      // It ends at the cross road's top, where the docks road comes in too: the image's hook
+      // down the median is under the Shipyard Workshop (kept at its size at this scale), and a
+      // stub run on past the junction left a square tab of road.
       'crossTop',
-      // Along the median's north end, then straight down its east side to the east road (the
-      // user's floors). It stops just past the cross road now: the Shipyard Workshop, kept at
-      // its size at this scale, covers the image's hook down the median.
-      [1572, 455],
     ],
     'Upper avenue',
   ),
-  road('west-exit', 9, ['west', [520, 600], [440, 600]], 'West exit'),
+  road('west-exit', 9, ['west', [520, 600], [380, 600]], 'West exit'),
   road(
     'long-avenue',
     12,
@@ -1440,13 +1552,17 @@ const ROADS = [
   road(
     'cross-road',
     9,
-    // it stops at the fork: below it the Harbor Offices and Shed 1, kept at their size at this
-    // scale, leave no room for it
+    // it stops at the fork: below it the Ferry Terminal and Shed 1, kept at their size at this
+    // scale, leave no room for it. At the fork the avenue runs on straight into the crane lane,
+    // so those two make the bend and this ends under it (roads.ts → forks).
     ['crossTop', 'linkEast', 'eastStart', 'craneFork'],
     'Storage road',
   ),
-  // From the cross road by the tank east through the crane yard, the long avenue's way on.
-  road('crane-lane', 8, ['craneFork', [1724, 722]]),
+  // From the cross road by the tank east through the crane yard, the long avenue's way on,
+  // turning into Shed 2's north door so it ends where the trucks load (the user's call: it
+  // ended in the open; scripts/port-sheds-grounds.mjs dresses its sides).
+  // Its last run is square to the door on its axis (Shed 2's u −4) and ends at the wall's face.
+  road('crane-lane', 8, ['craneFork', [1724, 722], [1746.4, 734], [1742.3, 763]]),
   // From the center road over the shed's north end and down the warehouse's west side to
   // the long avenue (the user's fixes: it turns here rather than running on north, and runs
   // straight off the center road).
@@ -1456,11 +1572,23 @@ const ROADS = [
     [1125, 405],
     'warehouseShed',
     [1148, 460],
-    // in round the warehouse's south-west corner
-    [1146, 500],
+    // in round the warehouse's south-west corner, between its wall and the pallet depot
+    [1144, 500],
     'warehouseSW',
     'shedAvenue',
   ]),
+  // A short spur off the center road into the dorms' courtyard mouth, the gap in its low wall,
+  // ending where the courtyard's paving starts (the user's call), in the center road's dark.
+  road(
+    'dorms-link',
+    5,
+    [
+      [1055, 504.6],
+      [1030, 504.6],
+    ],
+    undefined,
+    { main: true },
+  ),
   // The link from the upper avenue down to the warehouse's west road (the user's fix).
   road('shed-link', 6, ['shedLink', 'loopLink']),
   // The substation's service road: from its main gate east onto the ring road.
@@ -1483,9 +1611,11 @@ const ROADS = [
     'yardDocks',
     [1600, 290],
     [1624, 345],
-    [1606, 404],
-    [1591, 436],
-    'docksCurve',
+    // wide of the Shipyard Workshop's north-west corner (it ran under it), to the junction at
+    // the cross road's top
+    [1598.6, 392.9],
+    [1575.7, 430],
+    'crossTop',
   ]),
   road(
     'south-road',
@@ -1631,7 +1761,6 @@ const graded = (() => {
 })();
 // The paving: the reference image's paved blocks traced as clean rectangles, less the green
 // inside them (scripts/port-paving.mjs), one layer (they never overlap), under the roads' lift.
-const PAVING_TOP = 0.03;
 const pavingGroup = group(
   'Paving',
   pavingRects({
@@ -1646,8 +1775,11 @@ const pavingGroup = group(
       // them), so the paving is never level with the ground or under it.
       if (h < -0.01 || h > 0.01) return false;
       if (UNPAVED.some((poly) => inPoly(poly, x, z))) return false;
+      // (the slipway's trench, beside it, doesn't count: the quay's paved to its walls)
       return [-1, 0, 1].every((dx) =>
-        [-1, 0, 1].every((dz) => Math.abs(graded.heightAt(x + dx, z + dz)) < 0.005),
+        [-1, 0, 1].every(
+          (dz) => inSlip(x + dx, z + dz) || Math.abs(graded.heightAt(x + dx, z + dz)) < 0.005,
+        ),
       );
     },
   })
@@ -1673,6 +1805,128 @@ const pavingGroup = group(
       ...box(x0, z0, x1, z1, 0, PAVING_TOP, C.lot, { collide: false }),
     })),
 );
+// Aprons paved square to turned buildings, out to the roads round them (mapkit/apron.mjs): the
+// Main Warehouse's bays' yard and the Dockers' Club's forecourt, each in its group's frame.
+pavingGroup.nodes.push(
+  ...pavedApron({
+    id: 'wh-yard-paving',
+    pos: img(1318.5, 489.5),
+    yaw: -10,
+    span: [-56, 56],
+    from: 29.6,
+    dir: 1,
+    roads: ROADS.filter((r) => r.id === 'long-avenue' || r.id === 'warehouse-west'),
+    color: C.lot,
+    top: PAVING_TOP,
+  }),
+  // the ground south of the motor works (the lockup court's scrap compound), to the avenue
+  ...pavedApron({
+    id: 'court-south-paving',
+    pos: img(1318.5, 489.5),
+    yaw: -10,
+    span: [56, 74], // from where the warehouse yard's paving ends
+    from: 38.1,
+    dir: 1,
+    roads: ROADS.filter((r) => r.id === 'long-avenue'),
+    color: C.lot,
+    top: PAVING_TOP,
+  }),
+  // the smokehouse's pavement, from its front and its parking out to the harbor street, on
+  // to the bus stop
+  ...pavedApron({
+    id: 'smoke-front-paving',
+    pos: img(993, 821.4),
+    yaw: 0,
+    span: [-10, 29],
+    from: 7.1,
+    dir: 1,
+    roads: ROADS.filter((r) => r.id === 'harbor-street'),
+    color: C.lot,
+    top: PAVING_TOP,
+  }),
+  // the Dockers' Club's forecourt, from its front out to the ring road
+  ...pavedApron({
+    id: 'club-forecourt-paving',
+    pos: [CLUB_PLACE.pos[0], CLUB_PLACE.pos[2]],
+    yaw: CLUB_PLACE.yaw,
+    span: [-14.1, 10.2],
+    from: 5.6,
+    dir: 1,
+    roads: ROADS.filter((r) => r.id === 'ring-road'),
+    color: C.lot,
+    top: PAVING_TOP,
+  }),
+  ...customsPaving(),
+);
+/**
+ * The Customs Office's grounds paved square to its buildings out to the roads round them
+ * (the image's stepped blocks left grass wedges and notches between them and the roads): its
+ * north apron and the impound lot to the ring road, the west verge to it, the front to the
+ * upper avenue, the east side to the center road, and the yard between the buildings. In the
+ * building group's frame (port-customs.mjs, moved whole); the spans never overlap.
+ */
+function customsPaving() {
+  const [mx, mz] = CUSTOMS_MIDDLE;
+  const pos = [r2(mx * K - mx), r2(mz * K - mz)];
+  const road = (...ids) => ROADS.filter((r) => ids.includes(r.id));
+  const { SX0, SZ0, SZ1, HX0, HX1 } = CUSTOMS_FRAME;
+  const common = { pos, color: C.lot, top: PAVING_TOP };
+  const w = (x0, z0, x1, z1) => [
+    r2(pos[0] + x0),
+    r2(pos[1] + z0),
+    r2(pos[0] + x1),
+    r2(pos[1] + z1),
+  ];
+  const flat = (id, [x0, z0, x1, z1]) => ({
+    id,
+    ...box(x0, z0, x1, z1, 0, PAVING_TOP - 0.01, C.lot, { collide: false }),
+  });
+  return [
+    // north, from the shed's face to the ring road (the impound lot), the house's 1 m behind
+    ...pavedApron({
+      ...common,
+      id: 'customs-paving-n',
+      yaw: 0,
+      span: [162, 262],
+      from: SZ0,
+      dir: -1,
+      roads: road('ring-road'),
+    }),
+    // south, from the front to the upper avenue
+    ...pavedApron({
+      ...common,
+      id: 'customs-paving-s',
+      yaw: 0,
+      span: [152, 262],
+      from: SZ1,
+      dir: 1,
+      roads: road('upper-avenue', 'ring-road'),
+    }),
+    // west, from the shed's west wall to the ring road (local x is the building's -z)
+    ...pavedApron({
+      ...common,
+      id: 'customs-paving-w',
+      yaw: 90,
+      span: [-SZ1, -SZ0],
+      from: SX0,
+      dir: -1,
+      roads: road('ring-road', 'substation-road'),
+    }),
+    // east, from the house's east wall to the center road (local x is the building's z)
+    ...pavedApron({
+      ...common,
+      id: 'customs-paving-e',
+      yaw: -90,
+      span: [SZ0, SZ1],
+      from: -HX1,
+      dir: -1,
+      roads: road('center-road'),
+    }),
+    // the yard between the buildings, and the strip along the house's north face
+    flat('customs-paving-yard', w(CUSTOMS_FRAME.SX1, SZ0, HX0, SZ1)),
+    flat('customs-paving-house-n', w(HX0, SZ0, HX1, CUSTOMS_FRAME.HZ0)),
+  ];
+}
 /** The truck yard's buildings (see PLACES). */
 function truckYard() {
   // along the upper avenue's north edge, from the yard's corner: sheds, the hut, the plate
@@ -1698,27 +1952,15 @@ function truckYard() {
     ),
     turned('Weighbridge', weighbridge({ C, id: 'weighbridge' }), onAvenue(55), u),
     // facing the cross road, backs to the warehouse's east wall
-    turned('Lockup court', lockupCourt({ C, id: 'court' }), img(1492.9, 547.1), [0, -1]),
+    // between the warehouse's east wall and the cross road, square to the warehouse
+    fitted('Lockup court', [1318.5, 489.5], 10, withCourtOutside(lockupCourt({ C }))),
+    // its scrap compound, the court's van, the apron's hatching (port-lockups-grounds.mjs)
+    fitted('Lockup court grounds', [1318.5, 489.5], 10, lockupGrounds()),
     // west of the warehouse's loading bays, facing the long avenue
     turned('Canteen', canteen({ C, id: 'canteen', name: 'Canteen' }), img(1183, 585.7), [1, 0]),
   ];
 }
 const placeGroups = PLACES.map((p) => group(p.name, [...p.nodes, ...(p.extra ?? [])]));
-const cranes = [
-  // two over the ship, placed against it (it keeps its size); the shorter quay has no room
-  // for a third clear of the docks warehouse and the gangways
-  quayCrane('sts-2', SHIP_T - 67),
-  quayCrane('sts-3', SHIP_T - 45),
-];
-// On the crane pier, its boom out north over the water, its legs straddling the dock street
-// (the street's middle 10 m inland of the crane's quay side, between its leg pairs at 3 and
-// 17 m).
-const DOCK_STREET_Z = img(0, 104)[1];
-const northCrane = group('Crane sts-north', stsCraneNodes('sts-north', { cab: true }), {
-  pos: [img(1427, 0)[0], 0, r2(DOCK_STREET_Z - 10)],
-  yaw: 180,
-});
-
 // Everything on the land, for keeping trees and spawns clear.
 const solids = [];
 function collect(n, ox = 0, oz = 0, yaw = 0) {
@@ -1737,17 +1979,9 @@ function collect(n, ox = 0, oz = 0, yaw = 0) {
     solids.push(footprint({ pos, size: [n.radius * 2, 0, n.radius * 2] }, 2));
   else if (n.type === 'prefab') solids.push(footprint({ pos, size: [18, 0, 18] }));
 }
-[
-  ...placeGroups,
-  ...HOUSES,
-  ...CLUTTER,
-  ...spawnCover,
-  ...sightBlocks,
-  ...cranes,
-  northCrane,
-  ship,
-  pavingGroup,
-].forEach((g) => collect(g));
+[...placeGroups, ...HOUSES, ...CLUTTER, ...spawnCover, ...sightBlocks, ship, pavingGroup].forEach(
+  (g) => collect(g),
+);
 
 const segDist = (x, z, [ax, az], [bx, bz]) => {
   const dx = bx - ax;
@@ -1863,6 +2097,9 @@ const edge = (id, x0, z0, x1, z1) => {
   const [lo, hi] = ground.groundRange(x0, z0, x1, z1);
   return { id, ...box(x0, z0, x1, z1, lo - 1, hi + 10, '#5a8ab8', { invisible: true }) };
 };
+// The outer fence where land meets the edge, its gates and the treeline outside (port-perimeter.mjs).
+const outskirts = perimeter({ W, D, roads: ROADS, extracts: EXTRACTS.map((e) => e.r), groundAt });
+
 const edges = group('Edges', [
   edge('edge-n', -1, -1, W + 1, 0),
   edge('edge-s', -1, D, W + 1, D + 1),
@@ -1883,11 +2120,11 @@ const map = {
   name: 'Port',
   environment: { sky: '#9fb0b8', fogNear: 60, fogFar: 160 },
   terrain: ground.node(C.grass, [
-    // the dry dock's basin: no ground there, its floor and walls are boxes
-    ...Array.from({ length: (DK.x1 - DK.x0) / CELL }, (_, a) =>
-      Array.from({ length: (DK.z1 - DK.z0) / CELL }, (_, b) => [
-        (DK.x0 - ORIGIN[0]) / CELL + a,
-        (DK.z0 - ORIGIN[1]) / CELL + b,
+    // the slipway's trench: no ground there, its floor and walls are boxes
+    ...Array.from({ length: (SLIP_MAP.coast - SLIP_MAP.x0) / CELL }, (_, a) =>
+      Array.from({ length: (SLIP_MAP.z1 - SLIP_MAP.z0) / CELL }, (_, b) => [
+        (SLIP_MAP.x0 - ORIGIN[0]) / CELL + a,
+        (SLIP_MAP.z0 - ORIGIN[1]) / CELL + b,
       ]),
     ).flat(),
     // the garage's inspection pit
@@ -1895,21 +2132,37 @@ const map = {
       (GARAGE_PIT[0] - ORIGIN[0]) / CELL,
       (GARAGE_PIT[1] - ORIGIN[1]) / CELL + b,
     ]),
+    // the substation's dig and cable tunnel
+    ...[
+      ...new Set(
+        SUBSTATION_HOLES.flatMap(([x0, z0, x1, z1]) =>
+          Array.from({ length: ((x1 - x0) / CELL) * ((z1 - z0) / CELL) }, (_, k) =>
+            [
+              (x0 - ORIGIN[0]) / CELL + (k % ((x1 - x0) / CELL)),
+              (z0 - ORIGIN[1]) / CELL + Math.floor(k / ((x1 - x0) / CELL)),
+            ].join(','),
+          ),
+        ),
+      ),
+    ].map((k) => k.split(',').map(Number)),
     // the shore's cells: their faces are the ground there
     ...SHORE_FALL.flatMap((row, j) => row.flatMap((f, i) => (f ? [[i, j]] : []))),
   ]),
   hearingScale: 0.6,
+  scavStartShare: PORT_SCAV_START_SHARE,
+  scavPerSlot: PORT_SCAV_PER_SLOT,
+  pmcs: PORT_PMCS,
   roads: ROADS,
+  marks: MARKS,
   nodes: [
     group('Spawns', spawnNodes),
+    buildAi({ group, r2 }),
     ...placeGroups,
     group('Houses', HOUSES),
     group('Vehicles and cargo', CLUTTER),
     group('Spawn cover', [...spawnCover, ...sightBlocks]),
     ship,
-    ...cranes,
-    northCrane,
-    mooredShip(),
+    supplyShipGroup(),
     harborPier,
     southQuay,
     harborPlotGroup,
@@ -1919,15 +2172,12 @@ const map = {
     pavingGroup,
     group('Trees', trees),
     group('Shore', shoreFaces()),
-    // the sea, less the dry dock's basin (four rectangles round it, none overlapping)
+    // the sea: a sheet under the land; it laps up the slipway's floor where that falls below
+    // it. It leaves out the ground over the substation's dig and tunnel (dug below the sea's
+    // level, and dry), as four sheets round it.
     group(
       'Water',
-      [
-        [-MARGIN, -MARGIN, W + MARGIN, DK.z0],
-        [-MARGIN, DK.z1, W + MARGIN, D + MARGIN],
-        [-MARGIN, DK.z0, DK.x0, DK.z1],
-        [DK.x1, DK.z0, W + MARGIN, DK.z1],
-      ].map(([x0, z0, x1, z1], k) => ({
+      seaSheets().map(([x0, z0, x1, z1], k) => ({
         type: 'water',
         id: `sea-${k + 1}`,
         pos: [r2((x0 + x1) / 2), SEA, r2((z0 + z1) / 2)],
@@ -1935,23 +2185,38 @@ const map = {
         color: C.water,
       })),
     ),
+    group('Outer fence', [...outskirts.fence, ...outskirts.gates]),
+    group('Treeline', outskirts.trees),
     edges,
     labels,
   ],
-  zones: EXTRACTS.map((e) => {
-    const [x0, z0, x1, z1] = e.r;
-    return {
-      id: e.id,
-      name: e.name,
+  zones: [
+    ...EXTRACTS.map((e) => {
+      const [x0, z0, x1, z1] = e.r;
+      return {
+        id: e.id,
+        name: e.name,
+        points: [
+          [x0, z0],
+          [x1, z0],
+          [x1, z1],
+          [x0, z1],
+        ],
+        extraction: { y: r2(e.y ?? groundAt(...center(e.r))), height: 4 },
+      };
+    }),
+    // The Captain's ground (PT-16): her hull's outline, stem to stern, side to side.
+    {
+      id: SHIP_GROUND,
+      name: 'Coral Meridian',
       points: [
-        [x0, z0],
-        [x1, z0],
-        [x1, z1],
-        [x0, z1],
-      ],
-      extraction: { y: r2(e.y ?? groundAt(...center(e.r))), height: 4 },
-    };
-  }),
+        [SHIP.x0, SHIP.z0],
+        [SHIP.x1, SHIP.z0],
+        [SHIP.x1, SHIP.z1],
+        [SHIP.x0, SHIP.z1],
+      ].map(([x, z]) => shipToMap.at(x, z).map(r2)),
+    },
+  ],
 };
 
 const raid = {
@@ -2006,6 +2271,14 @@ function spawnReport() {
     `six-party picks with every pair ${SPAWN_GAP} m+ apart: ${sets} (best closest pair ${Math.round(best)} m)`,
   );
   console.log(`trees: ${trees.length}`);
+}
+
+// The loot pass last, over everything built (scripts/port-loot.mjs).
+{
+  const files = {};
+  for (const f of readdirSync(resolve(ROOT, 'content/prefabs')))
+    if (f.endsWith('.json')) files[`content/prefabs/${f}`] = readContent(`prefabs/${f}`);
+  portLoot(map.nodes, lib, lib.loadById(lib.PREFAB_FORMAT, files));
 }
 
 await writeGenerated({ file: MAP_FILE, map, by: fileURLToPath(import.meta.url), root: ROOT, argv });

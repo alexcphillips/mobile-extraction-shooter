@@ -1,5 +1,7 @@
 import { MOVEMENT, wades } from '../sim/movement';
-import { DEEP_WATER, type CollisionWorld } from '../world/collision-world';
+import { DEEP_WATER, type CollisionWorld, type Ladder } from '../world/collision-world';
+import type { NavBake } from './bake';
+import { NavRegions } from './regions';
 
 /** Navigation tuning, in meters. */
 export const NAV = {
@@ -33,8 +35,28 @@ const DIAGONAL_SIDES = [
   [2, 3],
   [0, 3],
 ] as const;
+/** The way back along each direction. */
+const OPPOSITE = [2, 3, 0, 1, 6, 7, 4, 5] as const;
 
 const EPS = 1e-3;
+/** A ladder's foot node is looked for this far out from it (a climber stands 0.4 m out). */
+const LADDER_FOOT = MOVEMENT.radius + 0.2;
+/** Its top node this far behind it (movement.ts puts you 0.45 m behind as you get off). */
+const LADDER_TOP = MOVEMENT.radius + 0.25;
+/** An end's node is at most this far above or below the ladder's foot or top. */
+const LADDER_RISE = 0.5;
+
+/** A ladder as the nav grid knows it. */
+export interface NavLadder {
+  /** The node at its foot, in front of it, and the one over its top, behind it; −1 if none. */
+  foot: number;
+  top: number;
+  /** Its outward normal, towards a climber. */
+  nx: number;
+  nz: number;
+  bottom: number;
+  topY: number;
+}
 /** Most surfaces stacked in one column, terrain included. */
 const MAX_STACK = 32;
 const NONE = 0xffffffff;
@@ -43,7 +65,10 @@ const NONE = 0xffffffff;
  * Where AI can walk: a grid of columns over the map, each holding a node for every
  * surface in it where a standing body fits (the ground, floors, roofs, stairs), so it has
  * several layers where floors stack. Nodes link to neighbors within a step's height, so
- * stairs and slopes connect floors; ladders don't (AI never climbs them).
+ * stairs and slopes connect floors. A ladder marked for AI links the node at its foot to
+ * the node over its top, both ways (2026-12-08, the substation's tunnel hatches); a path
+ * across one keeps both ends as waypoints, and the AI climbs between them. Other ladders
+ * are player-only, as lookouts are on purpose.
  *
  * Built once from the collision world, like it, and never part of the sim state. It's
  * built with every door open, both ways in turn: an open door's slab is kept clear of on
@@ -73,8 +98,65 @@ export class NavGrid {
   private readonly doorLinks: Int32Array[];
   private readonly doorLocked: Uint8Array;
   private componentsStale = false;
+  /** Each ladder's foot and top nodes (−1 where it has none), and the way it faces. */
+  readonly ladders: readonly NavLadder[];
+  /** The nodes a node reaches by a ladder: the other end of each ladder it's an end of. */
+  private readonly ladderLinks = new Map<number, number[]>();
+  /** findLinks' scratch: the linked node on each side. */
+  private readonly side = new Int32Array(4);
+  /** The coarse graph over the grid that long searches plan on first (DS-4). */
+  readonly regions: NavRegions;
 
-  constructor(world: CollisionWorld) {
+  /**
+   * baked: the grid's columns, links and wading made at build time for this world (PT-17,
+   * nav/bake.ts), used instead of building them when its size fits; the caller checks its
+   * fingerprint.
+   */
+  constructor(world: CollisionWorld, baked?: NavBake | null) {
+    const t = world.terrain;
+    this.minX = t.minX;
+    this.minZ = t.minZ;
+    this.cols = Math.max(1, Math.floor((t.maxX - t.minX) / this.cellSize));
+    this.rows = Math.max(1, Math.floor((t.maxZ - t.minZ) / this.cellSize));
+    const fromBake = !!baked && baked.cols === this.cols && baked.rows === this.rows;
+    if (baked && fromBake) {
+      this.columnStart = baked.columnStart;
+      this.heights = baked.heights;
+      this.links = baked.links;
+      this.wading = baked.wading;
+      this.nodeColumn = new Uint32Array(this.heights.length);
+      for (let c = 0; c < this.cols * this.rows; c++)
+        this.nodeColumn.fill(c, this.columnStart[c]!, this.columnStart[c + 1]!);
+    } else {
+      const built = this.build(world);
+      this.columnStart = built.columnStart;
+      this.heights = built.heights;
+      this.nodeColumn = built.nodeColumn;
+      this.links = built.links;
+      this.wading = built.wading;
+    }
+    this.doorLinks = world.doors.map((_, i) => this.linksThrough(world, i));
+    this.doorLocked = new Uint8Array(world.doors.length);
+    this.ladders = world.ladders.map((l) => this.linkLadder(l));
+    const ladderPairs: number[] = [];
+    for (const [a, ends] of this.ladderLinks) for (const b of ends) ladderPairs.push(a, b);
+    // The bake's coarse graph only with its grid (a ladder's links come from the world).
+    const regions = fromBake && baked?.regions;
+    const fits = !!regions && regions.doorEdges.length === world.doors.length;
+    this.regions = new NavRegions(this, this.doorLinks, ladderPairs, fits ? regions : null);
+
+    this.component = new Uint32Array(this.heights.length);
+    this.componentSizes = this.labelComponents();
+  }
+
+  /** The columns' surfaces, their links and wading, from the collision world: the slow part. */
+  private build(world: CollisionWorld): {
+    columnStart: Uint32Array;
+    heights: Float32Array;
+    nodeColumn: Uint32Array;
+    links: Uint8Array;
+    wading: Uint8Array;
+  } {
     const doorWas = world.doors.map((_, i) => [world.isDoorOpen(i), world.isDoorFlipped(i)]);
     const goneWas = world.doors.map((_, i) => world.isDoorGone(i));
     for (let i = 0; i < world.doors.length; i++) world.setDoorOpen(i, true);
@@ -85,12 +167,8 @@ export class NavGrid {
     });
     const t = world.terrain;
     const cs = this.cellSize;
-    this.minX = t.minX;
-    this.minZ = t.minZ;
-    this.cols = Math.max(1, Math.floor((t.maxX - t.minX) / cs));
-    this.rows = Math.max(1, Math.floor((t.maxZ - t.minZ) / cs));
     const columns = this.cols * this.rows;
-    this.columnStart = new Uint32Array(columns + 1);
+    const columnStart = new Uint32Array(columns + 1);
 
     const heights: number[] = [];
     const bottoms = new Float64Array(MAX_STACK);
@@ -99,20 +177,20 @@ export class NavGrid {
     const grad = { x: 0, z: 0 };
     // Bodies can't stand closer to the map's edge than their radius.
     const edge = MOVEMENT.radius;
+    // The solids near a column, gathered once for its surfaces, and its nodes' crossings to
+    // its neighbors (half a cell out): far fewer than a query per test finds (PT-17).
+    const near = new Uint32Array(world.solidCount);
+    const reach = cs / 2 + NAV.radius;
+    let nearCount = 0;
     for (let r = 0; r < this.rows; r++) {
       for (let q = 0; q < this.cols; q++) {
-        this.columnStart[r * this.cols + q] = heights.length;
+        columnStart[r * this.cols + q] = heights.length;
         const x = this.x(q);
         const z = this.z(r);
         if (x < t.minX + edge || x > t.maxX - edge || z < t.minZ + edge || z > t.maxZ - edge)
           continue;
-        const solids = world.solidsAt(x, z, bottoms, tops);
-        // Something's top is a surface unless it's inside another solid or underground.
-        const inside = (h: number): boolean => {
-          for (let k = 0; k < solids; k++)
-            if (bottoms[k]! < h - EPS && tops[k]! > h + EPS) return true;
-          return false;
-        };
+        nearCount = world.solidsNear(x - reach, z - reach, x + reach, z + reach, near);
+        const solids = world.solidsAtAmong(near, nearCount, x, z, bottoms, tops);
         let n = 0;
         // Over a hole there's no ground, and solids under it aren't underground.
         const hole = t.holeAt(x, z);
@@ -121,57 +199,88 @@ export class NavGrid {
         const steep = grad.x * grad.x + grad.z * grad.z > NAV.maxSlope * NAV.maxSlope;
         // Deep water stops bodies (MT-1): no ground under it, but a bridge over it is fine.
         const deep = world.waterDepth(x, z) > DEEP_WATER;
-        if (!hole && !steep && !deep && !inside(ground)) found[n++] = ground;
+        if (!hole && !steep && !deep && !inside(ground, solids, bottoms, tops)) found[n++] = ground;
         for (let k = 0; k < solids; k++) {
           const h = tops[k]!;
-          if (h > ground - EPS && !inside(h)) found[n++] = h;
+          if (h > ground - EPS && !inside(h, solids, bottoms, tops)) found[n++] = h;
         }
         sortAscending(found, n);
         for (let k = 0; k < n; k++) {
           const h = found[k]!;
           // A surface just under another one is stood on through it: keep the upper.
           if (k + 1 < n && found[k + 1]! - h <= NAV.climb) continue;
-          if (!world.overlaps(x, z, NAV.radius, h + NAV.climb, h + NAV.height)) heights.push(h);
+          if (
+            !world.overlapsAmong(near, nearCount, x, z, NAV.radius, h + NAV.climb, h + NAV.height)
+          )
+            heights.push(h);
         }
       }
     }
-    this.columnStart[columns] = heights.length;
-    // Again with the doors open the other way: only spots clear of both are kept.
+    columnStart[columns] = heights.length;
+    // Again with the doors open the other way: only spots clear of both are kept. Only the
+    // columns a door's swing comes near can change.
     if (world.doors.length) {
       for (let i = 0; i < world.doors.length; i++) world.setDoorOpen(i, true, true);
+      const nearDoor = this.columnsNearDoors(world, reach);
       let kept = 0;
       for (let c = 0; c < columns; c++) {
-        const start = this.columnStart[c]!;
-        const end = this.columnStart[c + 1]!;
-        this.columnStart[c] = kept;
+        const start = columnStart[c]!;
+        const end = columnStart[c + 1]!;
+        columnStart[c] = kept;
+        if (!nearDoor[c]) {
+          for (let k = start; k < end; k++) heights[kept++] = heights[k]!;
+          continue;
+        }
         const x = this.x(c % this.cols);
         const z = this.z(Math.floor(c / this.cols));
+        nearCount = world.solidsNear(x - reach, z - reach, x + reach, z + reach, near);
         for (let k = start; k < end; k++) {
           const h = heights[k]!;
-          if (!world.overlaps(x, z, NAV.radius, h + NAV.climb, h + NAV.height)) heights[kept++] = h;
+          if (
+            !world.overlapsAmong(near, nearCount, x, z, NAV.radius, h + NAV.climb, h + NAV.height)
+          )
+            heights[kept++] = h;
         }
       }
-      this.columnStart[columns] = kept;
+      columnStart[columns] = kept;
       heights.length = kept;
     }
     const count = heights.length;
-    this.heights = Float32Array.from(heights);
-    this.nodeColumn = new Uint32Array(count);
+    const heightsOut = Float32Array.from(heights);
+    const nodeColumn = new Uint32Array(count);
     for (let c = 0; c < columns; c++)
-      for (let k = this.columnStart[c]!; k < this.columnStart[c + 1]!; k++) this.nodeColumn[k] = c;
+      for (let k = columnStart[c]!; k < columnStart[c + 1]!; k++) nodeColumn[k] = c;
+    // findLinks reads the grid's own fields: in place while the links are found.
+    const self = this as unknown as {
+      columnStart: Uint32Array;
+      heights: Float32Array;
+      nodeColumn: Uint32Array;
+    };
+    self.columnStart = columnStart;
+    self.heights = heightsOut;
+    self.nodeColumn = nodeColumn;
 
-    this.links = new Uint8Array(count);
-    for (let k = 0; k < count; k++) this.links[k] = this.findLinks(k, world);
-    this.wading = new Uint8Array(count);
+    const links = new Uint8Array(count);
+    const selfLinks = this as unknown as { links: Uint8Array };
+    selfLinks.links = links;
+    let nearColumn = -1;
+    const crossed = new Int8Array(count * 8).fill(-1);
+    for (let k = 0; k < count; k++) {
+      const c = nodeColumn[k]!;
+      if (c !== nearColumn) {
+        nearColumn = c;
+        const x = this.x(c % this.cols);
+        const z = this.z(Math.floor(c / this.cols));
+        nearCount = world.solidsNear(x - reach, z - reach, x + reach, z + reach, near);
+      }
+      links[k] = this.findLinks(k, world, near, nearCount, crossed);
+    }
+    const wading = new Uint8Array(count);
     for (let k = 0; k < count; k++)
-      this.wading[k] = wades(world, this.nodeX(k), this.heights[k]!, this.nodeZ(k)) ? 1 : 0;
+      wading[k] = wades(world, this.nodeX(k), heightsOut[k]!, this.nodeZ(k)) ? 1 : 0;
     doorWas.forEach(([open, flipped], i) => world.setDoorOpen(i, open!, flipped));
     goneWas.forEach((gone, i) => world.setDoorGone(i, gone));
-    this.doorLinks = world.doors.map((_, i) => this.linksThrough(world, i));
-    this.doorLocked = new Uint8Array(world.doors.length);
-
-    this.component = new Uint32Array(count);
-    this.componentSizes = this.labelComponents();
+    return { columnStart, heights: heightsOut, nodeColumn, links, wading };
   }
 
   /**
@@ -186,6 +295,7 @@ export class NavGrid {
       if (locked) this.links[l >> 3]! &= ~bit;
       else this.links[l >> 3]! |= bit;
     }
+    this.regions.setDoorLocked(door, locked);
     this.componentsStale = true;
   }
 
@@ -199,8 +309,30 @@ export class NavGrid {
     this.componentSizes = this.labelComponents();
   }
 
+  /** Whether any door is locked (a bake is made from a grid with none). */
+  get anyDoorLocked(): boolean {
+    return this.doorLocked.includes(1);
+  }
+
   get nodeCount(): number {
     return this.heights.length;
+  }
+
+  /** 1 for each column within reach of a door's bounds, any pose. */
+  private columnsNearDoors(world: CollisionWorld, reach: number): Uint8Array {
+    const mark = new Uint8Array(this.cols * this.rows);
+    const b = new Float64Array(4);
+    const cs = this.cellSize;
+    for (let i = 0; i < world.doors.length; i++) {
+      world.boundsOf(world.firstDoor + i, b);
+      // A column's middle is within reach (and a margin) of the bounds.
+      const q0 = Math.max(0, Math.floor((b[0]! - reach - this.minX) / cs) - 1);
+      const q1 = Math.min(this.cols - 1, Math.ceil((b[2]! + reach - this.minX) / cs) + 1);
+      const r0 = Math.max(0, Math.floor((b[1]! - reach - this.minZ) / cs) - 1);
+      const r1 = Math.min(this.rows - 1, Math.ceil((b[3]! + reach - this.minZ) / cs) + 1);
+      for (let r = r0; r <= r1; r++) mark.fill(1, r * this.cols + q0, r * this.cols + q1 + 1);
+    }
+    return mark;
   }
 
   /** Middle of column q in x, and of row r in z. */
@@ -233,6 +365,59 @@ export class NavGrid {
       Math.floor(c / this.cols) + DIR_R[d]!,
       this.heights[node]!,
     );
+  }
+
+  /** The nodes reached from this one by a ladder (its other ends), if any. */
+  ladderNeighbors(node: number): readonly number[] | undefined {
+    return this.ladderLinks.get(node);
+  }
+
+  /**
+   * Finds a ladder's ends: a node at its foot, in front of it, and one over its top,
+   * behind it, where movement.ts puts a climber who gets off there. Links them both ways
+   * when both are there.
+   */
+  private linkLadder(l: Ladder): NavLadder {
+    const foot = this.closestTo(l.x + l.nx * LADDER_FOOT, l.bottom, l.z + l.nz * LADDER_FOOT);
+    const top = this.closestTo(l.x - l.nx * LADDER_TOP, l.top, l.z - l.nz * LADDER_TOP);
+    if (l.ai && foot >= 0 && top >= 0) {
+      for (const [a, b] of [
+        [foot, top],
+        [top, foot],
+      ] as const) {
+        const list = this.ladderLinks.get(a);
+        if (list) list.push(b);
+        else this.ladderLinks.set(a, [b]);
+      }
+    }
+    return { foot, top, nx: l.nx, nz: l.nz, bottom: l.bottom, topY: l.top };
+  }
+
+  /** The node within a column of (x, z), and LADDER_RISE of y, closest to it; or -1. */
+  private closestTo(x: number, y: number, z: number): number {
+    const q0 = Math.floor((x - this.minX) / this.cellSize);
+    const r0 = Math.floor((z - this.minZ) / this.cellSize);
+    let best = -1;
+    let bestScore = Infinity;
+    for (let r = r0 - 1; r <= r0 + 1; r++) {
+      if (r < 0 || r >= this.rows) continue;
+      for (let q = q0 - 1; q <= q0 + 1; q++) {
+        if (q < 0 || q >= this.cols) continue;
+        const c = r * this.cols + q;
+        for (let k = this.columnStart[c]!; k < this.columnStart[c + 1]!; k++) {
+          const dy = this.heights[k]! - y;
+          if (Math.abs(dy) > LADDER_RISE) continue;
+          const dx = this.x(q) - x;
+          const dz = this.z(r) - z;
+          const score = dx * dx + dz * dz + dy * dy;
+          if (score < bestScore) {
+            bestScore = score;
+            best = k;
+          }
+        }
+      }
+    }
+    return best;
   }
 
   /**
@@ -298,34 +483,78 @@ export class NavGrid {
    * sit either side of something thinner than a cell's spare room, such as a fence: 0.5 m
    * apart, with a 4 cm bar blocking only 0.44 m of that (2026-11-05).
    */
-  private canCross(world: CollisionWorld, a: number, b: number): boolean {
+  private canCross(
+    world: CollisionWorld,
+    a: number,
+    b: number,
+    near: Uint32Array,
+    nearCount: number,
+  ): boolean {
     const low = Math.min(this.heights[a]!, this.heights[b]!);
     const x = (this.nodeX(a) + this.nodeX(b)) / 2;
     const z = (this.nodeZ(a) + this.nodeZ(b)) / 2;
-    return !world.overlaps(x, z, NAV.radius, low + NAV.climb, low + NAV.height);
+    return !world.overlapsAmong(
+      near,
+      nearCount,
+      x,
+      z,
+      NAV.radius,
+      low + NAV.climb,
+      low + NAV.height,
+    );
   }
 
-  private findLinks(node: number, world: CollisionWorld): number {
+  /** canCross from node to n in direction d, or its answer the other way if known. */
+  private cross(
+    world: CollisionWorld,
+    node: number,
+    d: number,
+    n: number,
+    near: Uint32Array,
+    nearCount: number,
+    crossed: Int8Array,
+  ): boolean {
+    if (n < node) {
+      const was = crossed[n * 8 + OPPOSITE[d]!]!;
+      if (was >= 0 && was >> 1 === node - this.columnStart[this.nodeColumn[node]!]!)
+        return (was & 1) === 1;
+    }
+    const clear = this.canCross(world, node, n, near, nearCount);
+    crossed[node * 8 + d] = ((n - this.columnStart[this.nodeColumn[n]!]!) << 1) | (clear ? 1 : 0);
+    return clear;
+  }
+
+  /**
+   * near holds the solids within half a cell and NAV.radius of the node's column. crossed
+   * keeps each crossing's answer for its way back (canCross is the same both ways), as
+   * node × 8 + direction: the far node's place in its column × 2, plus 1 if clear; −1 untested.
+   */
+  private findLinks(
+    node: number,
+    world: CollisionWorld,
+    near: Uint32Array,
+    nearCount: number,
+    crossed: Int8Array,
+  ): number {
     const c = this.nodeColumn[node]!;
     const q = c % this.cols;
     const r = Math.floor(c / this.cols);
     const h = this.heights[node]!;
     let bits = 0;
-    const side: number[] = [];
+    const side = this.side;
     for (let d = 0; d < 4; d++) {
       const n = this.nodeNear(q + DIR_Q[d]!, r + DIR_R[d]!, h);
-      side[d] = n >= 0 && this.canCross(world, node, n) ? n : -1;
+      side[d] = n >= 0 && this.cross(world, node, d, n, near, nearCount, crossed) ? n : -1;
       if (side[d]! >= 0) bits |= 1 << d;
     }
     for (let d = 4; d < 8; d++) {
-      const [a, b] = DIAGONAL_SIDES[d - 4]!;
-      const sa = side[a]!;
-      const sb = side[b]!;
+      const sa = side[DIAGONAL_SIDES[d - 4]![0]]!;
+      const sb = side[DIAGONAL_SIDES[d - 4]![1]]!;
       if (sa < 0 || sb < 0) continue;
       const m = this.nodeNear(q + DIR_Q[d]!, r + DIR_R[d]!, h);
       // The corner between them too (MK-6, 2026-11-12): two walls meeting there can leave
       // both sides open from outside, and the diagonal would cut through the corner one way.
-      if (m < 0 || !this.canCross(world, node, m)) continue;
+      if (m < 0 || !this.cross(world, node, d, m, near, nearCount, crossed)) continue;
       const hm = this.heights[m]!;
       if (
         Math.abs(this.heights[sa]! - hm) <= NAV.climb &&
@@ -395,11 +624,24 @@ export class NavGrid {
             queue[tail++] = m;
           }
         }
+        const up = this.ladderLinks.get(n);
+        if (up)
+          for (const m of up)
+            if (this.component[m] === NONE) {
+              this.component[m] = id;
+              queue[tail++] = m;
+            }
       }
       sizes.push(tail);
     }
     return sizes;
   }
+}
+
+/** Something's top is a surface unless it's inside another solid (or underground). */
+function inside(h: number, solids: number, bottoms: Float64Array, tops: Float64Array): boolean {
+  for (let k = 0; k < solids; k++) if (bottoms[k]! < h - EPS && tops[k]! > h + EPS) return true;
+  return false;
 }
 
 function sortAscending(a: Float64Array, n: number): void {

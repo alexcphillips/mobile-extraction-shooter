@@ -1,0 +1,117 @@
+{
+  "formatVersion": 3,
+  "id": "quay-davit",
+  "name": "Quay davit",
+  "tags": [
+    "industrial"
+  ],
+  "colors": {
+    "base": "#55595d",
+    "post": "#c99a2e",
+    "winch": "#3d4a52",
+    "cable": "#2c2f31",
+    "hook": "#3b4044"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.2,
+        0.15,
+        1.2
+      ],
+      "color": "base"
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "radius": 0.18,
+      "height": 4,
+      "color": "post",
+      "sides": 8
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.315,
+        0.9,
+        0
+      ],
+      "size": [
+        0.27,
+        0.5,
+        0.4
+      ],
+      "color": "winch"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.6,
+        3.85,
+        0
+      ],
+      "size": [
+        3.2,
+        0.25,
+        0.2
+      ],
+      "color": "post"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.9,
+        3.1,
+        0
+      ],
+      "size": [
+        1.4,
+        0.12,
+        0.12
+      ],
+      "color": "post",
+      "pitch": 0,
+      "roll": -28
+    },
+    {
+      "type": "box",
+      "pos": [
+        3.06,
+        2.2,
+        0
+      ],
+      "size": [
+        0.02,
+        1.65,
+        0.02
+      ],
+      "color": "cable",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        3.06,
+        1.9,
+        0
+      ],
+      "size": [
+        0.28,
+        0.3,
+        0.24
+      ],
+      "color": "hook",
+      "collide": false
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import type { Settings } from '@mes/shared';
+import { keyBindings, type Settings } from '@mes/shared';
 import { useId, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { signOut, username } from '../account';
 import { firstPad } from '../input/gamepad';
@@ -6,7 +6,8 @@ import { diagnose, snapshot } from '../input/pad-diagnostics';
 import { openPadTest } from '../input/pad-test';
 import { inputMode } from '../input/mode';
 import { PAD_GLYPHS, padLayout } from '../input/pad-labels';
-import { LayoutSettings } from './layout-settings';
+import { keysText } from '../input/key-labels';
+import { ControlsPanel } from './controls-panel';
 import { settings } from '../settings';
 
 /** Signing out reloads the page, which then asks to sign in. */
@@ -28,6 +29,8 @@ interface Props {
   onGiveUp?: (() => void) | null;
   /** Leaves the tutorial; only during it (TU-3). */
   onSkipTutorial?: (() => void) | null;
+  /** Opens on the Controls screen (back from the layout editor). */
+  startInControls?: boolean;
   /** Plays the tutorial again; only from the main menu (TU-3). */
   onReplayTutorial?: (() => void) | null;
 }
@@ -40,11 +43,15 @@ export function SettingsPanel({
   onGiveUp,
   onSkipTutorial,
   onReplayTutorial,
+  startInControls = false,
 }: Props): ReactNode {
   const s = useSyncExternalStore(subscribe, current);
   // Giving up asks again first: it loses everything you carry.
   const [confirming, setConfirming] = useState(false);
   const [showLayout, setShowLayout] = useState(false);
+  // The Controls screen (key bindings, or the touch button layouts) in place of this one.
+  const [showControls, setShowControls] = useState(startInControls);
+  const keys = keyBindings(s);
   // With a pad in use, or one plugged in (Chrome lists a pad only after a press on it).
   const pad = inputMode.gamepad || firstPad(navigator.getGamepads?.() ?? []) !== null;
   const padSnap = snapshot();
@@ -53,6 +60,11 @@ export function SettingsPanel({
     settings.update((draft) => {
       draft[key] = value;
     });
+
+  if (showControls)
+    return (
+      <ControlsPanel s={s} onBack={() => setShowControls(false)} onEditLayout={onEditLayout} />
+    );
 
   return (
     <div className="panel" role="dialog" aria-label="Settings">
@@ -95,6 +107,10 @@ export function SettingsPanel({
         )}
         <section>
           <h2>Controls</h2>
+          {/* One button: key bindings with a keyboard, the button layouts on touch. */}
+          <div className="row">
+            <button onClick={() => setShowControls(true)}>Edit controls</button>
+          </div>
           <Choice
             label="Aim"
             value={s.aim}
@@ -104,7 +120,7 @@ export function SettingsPanel({
             ]}
             hint={
               inputMode.desktop
-                ? 'Toggle: right click (or Z) aims, and you stay aimed until you press it again.'
+                ? `Toggle: ${keysText(keys.aim)} aims, and you stay aimed until you press it again.`
                 : inputMode.gamepad
                   ? 'Toggle: L2 aims, and you stay aimed until you press it again.'
                   : 'Toggle: tap aim to aim, and you stay aimed until you tap it again.'
@@ -120,7 +136,7 @@ export function SettingsPanel({
             ]}
             hint={
               inputMode.desktop
-                ? 'Toggle: Q or E leans until you press it again (or the other one, or sprint).'
+                ? `Toggle: ${keysText([...keys.leanLeft, ...keys.leanRight])} leans until you press it again (or the other side, or sprint).`
                 : inputMode.gamepad
                   ? 'Toggle: D-pad ← or → leans until you press it again (or the other one, or sprint), so your thumb can go back to the stick.'
                   : "Toggle: tap a lean button to lean until you tap it again (or sprint). Holding one means you can't fire with that thumb."
@@ -137,7 +153,7 @@ export function SettingsPanel({
             ]}
             hint={
               inputMode.desktop
-                ? 'Toggle: C crouches until you press it again (or sprint). Hold: crouched while C is down.'
+                ? `Toggle: ${keysText(keys.crouch)} crouches until you press it again (or sprint). Hold: crouched while it's down.`
                 : inputMode.gamepad
                   ? s.crouch === 'hold'
                     ? 'Hold: crouched while ○ is down. Double-tap it to go prone; a tap gets up.'
@@ -235,13 +251,6 @@ export function SettingsPanel({
               <button onClick={openPadTest}>Test controller</button>
             </div>
             {showLayout && <PadLayoutTable s={s} />}
-          </section>
-        )}
-        {/* The touch buttons don't show on desktop or with a pad, so neither do their layouts. */}
-        {inputMode.touch && (
-          <section>
-            <h2>Buttons</h2>
-            <LayoutSettings s={s} onEdit={onEditLayout} />
           </section>
         )}
         <section>

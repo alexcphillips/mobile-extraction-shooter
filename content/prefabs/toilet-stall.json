@@ -1,0 +1,42 @@
+{
+  "formatVersion": 3,
+  "id": "toilet-stall",
+  "name": "Toilet stall",
+  "tags": ["home", "office"],
+  "colors": { "panel": "#9aa6a8", "rail": "#6d7a86", "door": "#8a979a", "foot": "#6d7a86" },
+  "nodes": [
+    { "type": "box", "pos": [-0.475, 0.15, 0], "size": [0.03, 1.8, 1.55], "color": "panel" },
+    {
+      "type": "box",
+      "pos": [-0.475, 0, 0.74],
+      "size": [0.05, 0.15, 0.05],
+      "color": "foot",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.4, 0.15, 0.76], "size": [0.17, 1.8, 0.03], "color": "panel" },
+    { "type": "box", "pos": [0.475, 0.15, 0], "size": [0.03, 1.8, 1.55], "color": "panel" },
+    {
+      "type": "box",
+      "pos": [0.475, 0, 0.74],
+      "size": [0.05, 0.15, 0.05],
+      "color": "foot",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.4, 0.15, 0.76], "size": [0.17, 1.8, 0.03], "color": "panel" },
+    {
+      "type": "box",
+      "pos": [0, 1.95, 0.76],
+      "size": [0.98, 0.04, 0.05],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0.2, 0.98],
+      "size": [0.04, 1.7, 0.58],
+      "color": "door",
+      "yaw": -70,
+      "collide": false
+    }
+  ]
+}

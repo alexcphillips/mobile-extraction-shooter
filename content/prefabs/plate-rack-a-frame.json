@@ -1,0 +1,224 @@
+{
+  "formatVersion": 3,
+  "id": "plate-rack-a-frame",
+  "name": "A-frame plate rack",
+  "tags": [
+    "industrial",
+    "construction"
+  ],
+  "colors": {
+    "frame": "#c99a2e",
+    "plate": "#6e7378",
+    "plate-dark": "#585c60"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        6,
+        0.15,
+        1.9
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -2.85,
+        0.15,
+        -0.3
+      ],
+      "size": [
+        0.16,
+        2.6,
+        0.16
+      ],
+      "color": "frame",
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [
+        -2.85,
+        0.15,
+        0.3
+      ],
+      "size": [
+        0.16,
+        2.6,
+        0.16
+      ],
+      "color": "frame",
+      "pitch": -10
+    },
+    {
+      "type": "box",
+      "pos": [
+        2.85,
+        0.15,
+        -0.3
+      ],
+      "size": [
+        0.16,
+        2.6,
+        0.16
+      ],
+      "color": "frame",
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [
+        2.85,
+        0.15,
+        0.3
+      ],
+      "size": [
+        0.16,
+        2.6,
+        0.16
+      ],
+      "color": "frame",
+      "pitch": -10
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        2.68,
+        0
+      ],
+      "size": [
+        6,
+        0.14,
+        0.2
+      ],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.92,
+        0.15,
+        -0.52
+      ],
+      "size": [
+        1.86,
+        2.35,
+        0.04
+      ],
+      "color": "plate-dark",
+      "pitch": 9
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.92,
+        0.15,
+        -0.62
+      ],
+      "size": [
+        1.86,
+        2.35,
+        0.04
+      ],
+      "color": "plate",
+      "pitch": 9
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.15,
+        -0.52
+      ],
+      "size": [
+        1.86,
+        2.35,
+        0.04
+      ],
+      "color": "plate",
+      "pitch": 9
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.15,
+        -0.62
+      ],
+      "size": [
+        1.86,
+        2.35,
+        0.04
+      ],
+      "color": "plate-dark",
+      "pitch": 9
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.92,
+        0.15,
+        -0.52
+      ],
+      "size": [
+        1.86,
+        2.35,
+        0.04
+      ],
+      "color": "plate-dark",
+      "pitch": 9
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.92,
+        0.15,
+        -0.62
+      ],
+      "size": [
+        1.86,
+        2.35,
+        0.04
+      ],
+      "color": "plate",
+      "pitch": 9
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.92,
+        0.15,
+        0.52
+      ],
+      "size": [
+        1.86,
+        2.35,
+        0.04
+      ],
+      "color": "plate",
+      "pitch": -9
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.92,
+        0.15,
+        0.52
+      ],
+      "size": [
+        1.86,
+        2.35,
+        0.04
+      ],
+      "color": "plate-dark",
+      "pitch": -9
+    }
+  ]
+}

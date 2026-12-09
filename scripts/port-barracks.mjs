@@ -24,26 +24,26 @@
 // peeks. Collapses are a slab fallen onto the floor below as a ramp the AI walks; the hole
 // over it is only its upper part, so every edge drops onto the ramp (under 2.7 m).
 //
-// No loot yet: loot comes last, from the user.
+// Loot: scripts/port-loot.mjs.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 import { DORM_LOOK } from './port-dorms-exterior.mjs';
 
 const ided = (id, node) => ({ id, ...node });
-const G = 3.4; // the ground floor's ceiling
-const U = 3.6; // the upper floor
-const UT = 7; // its ceiling, the roof
+export const G = 3.4; // the ground floor's ceiling
+export const U = 3.6; // the upper floor
+export const UT = 7; // its ceiling, the roof
 const RAIL = 1.1;
 // The stair core prefab (content/prefabs/dorm-stair-core.json): origin on the floor at the
 // middle of the flight's foot, climbing +z; walls 1.05 out either side, its head 0.15 behind
 // the foot and the panel under the top step to 6.12. A floor to floor of U and a ceiling at
 // UT are built into it.
-const CORE = 'dorm-stair-core';
+export const CORE = 'dorm-stair-core';
 const CORE_HALF = 1.05;
 const CORE_BACK = -0.15;
 const CORE_TOP = 6.12;
 // The floors' finish (the user's call: not the green deck).
-const FLOOR = '#8a8478';
+export const FLOOR = '#8a8478';
 // The south block's outside stair: its landing's z span (against the west end wall, the
 // doorway in its middle) and the flight's run, which climbs −z onto it.
 const STAIR = { landing: [-1, 1.5], run: 6 };
@@ -51,10 +51,10 @@ const DORM_STEEL = '#3d4148'; // rails
 // A collapse's hole starts this far up its ramp: the surface there is 0.9 m, so a head going
 // up the slope clears the slab's edge (at 0.4 the capsule caught on it), and every edge of
 // the hole drops under 2.7 m onto the ramp.
-const COLLAPSE_HOLE = 0.25;
+export const COLLAPSE_HOLE = 0.25;
 
 /** Openings by type, sizes relative to the floor: w wide, from y up h. */
-const TYPES = {
+export const TYPES = {
   door: { w: 1, h: 2.1, leaf: true },
   odoor: { w: 1.4, h: 2.3, leaf: true }, // outside doors
   doorway: { w: 1.2, h: 2.2 }, // an open doorway (no door) in an outside wall
@@ -138,7 +138,6 @@ export function plans(X, Z) {
             ['desk', 5, -7.375, 0],
             ['office-chair', 5, -6.4, 180],
             ['filing-cabinet', 3, -1.56, 180],
-            ['filing-cabinet', 3.55, -1.56, 180],
             ['office-safe', 7.47, -7.3, -90],
             ['metal-cabinet', 7.47, -1.8, -90],
             ['pool-table', 7.5, 3.6, 0],
@@ -282,7 +281,9 @@ export function plans(X, Z) {
             bo: [-21, -Z, -14, 0.5, 'boiler'],
             fa: [-21, 0.5, -14, Z, 'flat'],
             lob: [-14, -Z, -4, Z, 'lobby'],
-            wr: [-4, -Z, 4, -1.5, 'washroom'],
+            // the washrooms: the men's off the lobby, the women's off the corridor
+            wm: [-4, -Z, 0, -1.5, 'washroom', { noWin: ['n'] }],
+            ww: [0, -Z, 4, -1.5, 'washroom', { noWin: ['n'] }],
             cor: [-4, -1.5, 4, 1, 'corridor'],
             fb: [-4, 1, 3, Z, 'flat'],
             gr: [4, -Z, 14, 1, 'wrecked'],
@@ -308,8 +309,8 @@ export function plans(X, Z) {
             ['lob', 'bo', 'door', -4],
             ['bo', 'fa', 'door', -15.5],
             ['lob', 'cor', 'gap', 0.3],
-            ['lob', 'wr', 'door', -3],
-            ['wr', 'cor', 'door', 2],
+            ['lob', 'wm', 'door', -3],
+            ['ww', 'cor', 'door', 2],
             ['cor', 'fb', 'door', -1],
             ['cor', 'gr', 'gap', -0.8],
             ['fb', 'fc', 'breach', 4.5],
@@ -340,12 +341,23 @@ export function plans(X, Z) {
             ['mall-bench', -8, -7.3, 0],
             ['vending-machine', -4.55, 3, -90],
             ['mailbox', -13.6, -1.5, 90],
-            ['toilet', -1.5, -7.42, 0],
-            ['toilet', -0.3, -7.42, 0],
-            ['toilet', 0.9, -7.42, 0],
-            ['toilet', 2.1, -7.42, 0],
-            ['sink-counter', 3.58, -4.2, -90],
-            ['wet-floor-sign', -1, -3.5, 30],
+            // the men's: two walled stalls and two urinals on the back wall, the basins
+            ['toilet-stall', -3.35, -6.97, 0],
+            ['toilet', -3.35, -7.42, 0],
+            ['toilet-stall', -2.35, -6.97, 0],
+            ['toilet', -2.35, -7.42, 0],
+            ['urinal', -1.35, -7.55, 0],
+            ['urinal', -0.75, -7.55, 0],
+            ['sink-counter', -0.42, -4.4, -90],
+            ['wet-floor-sign', -2.2, -3.2, 30],
+            // the women's: three walled stalls, the basins
+            ['toilet-stall', 0.7, -6.97, 0],
+            ['toilet', 0.7, -7.42, 0],
+            ['toilet-stall', 1.7, -6.97, 0],
+            ['toilet', 1.7, -7.42, 0],
+            ['toilet-stall', 2.7, -6.97, 0],
+            ['toilet', 2.7, -7.42, 0],
+            ['sink-counter', 3.58, -4.4, -90],
             ['bed-double', -2, 6.655, 180],
             ['wardrobe', -3.55, 3.2, 90],
             ['table-and-chairs', 1, 2.6, 0],
@@ -430,8 +442,8 @@ export function plans(X, Z) {
             ['clothes-line', -24.5, -4, 90],
             ['couch-fallen', -22, -1.5, 20],
             ['wardrobe', -19.55, -6.9, -90],
-            ['toilet', -18.5, -7.42, 0],
-            ['toilet', -17.5, -7.42, 0],
+            // a single bathroom, shared by the floor: one toilet, the bath, the basin
+            ['toilet', -18, -7.42, 0],
             ['sink-counter', -14.42, -6, -90],
             ['bathtub', -18.47, -1, 0],
             ['vending-machine', -13.45, -7, 90],
@@ -652,11 +664,97 @@ export function plans(X, Z) {
   };
 }
 
-const YAW = { '+z': 0, '-z': 180, '+x': 90, '-x': -90 };
-const alongX = (dir) => dir === '+x' || dir === '-x';
+export const YAW = { '+z': 0, '-z': 180, '+x': 90, '-x': -90 };
+
+/**
+ * Shop fittings retinted for workers' housing (the user's call: the shoe benches' shop orange
+ * was too bright for the Dorms): worn wood and dull paint, as the stair cores.
+ */
+const DORM_TINTS = {
+  'shoe-bench': { seat: '#6e5038', base: '#4e4a44', mirror: '#7f9aa0' },
+};
+
+/**
+ * The stair halls: the rooms the walled cores stand in, dressed as the block's entrance hall
+ * (ground) or a lived-in landing (upper), never an empty room round a stair (the user's rule).
+ * By block, then floor: [prefab, x, z, yaw] in the block's frame, clear of every door's swing
+ * and of the core's way in and out.
+ */
+const STAIR_HALLS = {
+  bn: [
+    [
+      // the west entrance hall
+      ['mail-pigeonholes', -27.6, -7.595, 0],
+      ['coat-rack', -29.17, -2.9, 90],
+      ['shoe-bench', -23.93, -1.6, -90],
+      ['notice-board', -23.63, 1.2, -90],
+      ['wooden-chair', -28.7, -6.9, 135],
+      ['dead-planter', -25.2, 7.2, 180],
+      // the south-east entrance hall
+      ['mail-pigeonholes', 21.8, -7.595, 0],
+      ['coat-rack', 17.305, 6.4, 90],
+      ['shoe-bench', 17.43, 0.5, 90],
+      ['notice-board', 22.83, -6.3, -90],
+      ['wheelie-bin', 18, -7.3, 0],
+    ],
+    [
+      // the landings: washing drying, things dumped
+      ['clothes-line', -25.6, 4.3, 90],
+      ['couch-fallen', -25.6, -6.6, 20],
+      ['stock-cartons', -28.4, -6.9, 10],
+      ['mattress-bed', -28.2, 6.7, 90],
+      ['clothes-line', 18.9, 4.6, 90],
+      ['mattress-bed', 19.6, -6.9, 90],
+      ['wooden-chair', 21.9, -7.2, 180],
+      ['cardboard-bale', 18, 7.2, 0],
+    ],
+  ],
+  bs: [
+    [
+      // the east entrance hall
+      ['mail-pigeonholes', 26.5, 7.595, 180],
+      ['coat-rack', 29.17, 7, -90],
+      ['shoe-bench', 23.905, 0, 90],
+      ['notice-board', 23.605, 6, 90],
+      ['wooden-chair', 25, -7.2, 0],
+    ],
+    [
+      ['clothes-line', -12.6, 1.2, 90],
+      ['couch-fallen', -9.5, -6.2, -20],
+      ['cardboard-bale', -8.7, 6.8, 0],
+      ['clothes-line', 26.3, 6.7, 0],
+      ['mattress-bed', 25.2, -6.9, 90],
+      ['couch-fallen', 25.3, -2.5, 80],
+    ],
+  ],
+  bw: [
+    [
+      // the south entrance hall
+      ['mail-pigeonholes', -28, 8.495, 180],
+      ['coat-rack', -30.52, 7.3, 90],
+      ['shoe-bench', -25.255, 1, -90],
+      ['notice-board', -24.955, 7, -90],
+      ['wheelie-bin', -26, -8.15, 0],
+      // the hub
+      ['mail-pigeonholes', 12, -8.495, 0],
+      ['notice-board', 8.13, 0.5, 90],
+      ['wooden-chair', 9, 7.9, 180],
+      ['cardboard-bale', 9.2, 5.6, 0],
+    ],
+    [
+      ['clothes-line', -26.9, -4.6, 90],
+      ['couch-fallen', -28.4, 6.6, 160],
+      ['stock-cartons', -25.7, 7.9, 0],
+      ['clothes-line', 10.2, 4.4, 90],
+      ['mattress-bed', 10.5, -6.9, 90],
+      ['wooden-chair', 12.5, -7.8, 200],
+    ],
+  ],
+};
+export const alongX = (dir) => dir === '+x' || dir === '-x';
 
 /** A run's footprint split along its climb: the part from fraction f to its top. */
-function topPart([x0, z0, x1, z1], dir, f) {
+export function topPart([x0, z0, x1, z1], dir, f) {
   if (dir === '+z') return [x0, z0 + f * (z1 - z0), x1, z1];
   if (dir === '-z') return [x0, z0, x1, z1 - f * (z1 - z0)];
   if (dir === '+x') return [x0 + f * (x1 - x0), z0, x1, z1];
@@ -664,7 +762,7 @@ function topPart([x0, z0, x1, z1], dir, f) {
 }
 
 /** A stair core's footprint ([x0, z0, x1, z1]) from its foot and the way it climbs. */
-function coreRect({ foot: [fx, fz], dir }) {
+export function coreRect({ foot: [fx, fz], dir }) {
   const t = (YAW[dir] * Math.PI) / 180;
   const pts = [
     [-CORE_HALF, CORE_BACK],
@@ -681,7 +779,7 @@ function coreRect({ foot: [fx, fz], dir }) {
 }
 
 /** The part below fraction f. */
-function bottomPart([x0, z0, x1, z1], dir, f) {
+export function bottomPart([x0, z0, x1, z1], dir, f) {
   if (dir === '+z') return [x0, z0, x1, z0 + f * (z1 - z0)];
   if (dir === '-z') return [x0, z1 - f * (z1 - z0), x1, z1];
   if (dir === '+x') return [x0, z0, x0 + f * (x1 - x0), z1];
@@ -689,7 +787,7 @@ function bottomPart([x0, z0, x1, z1], dir, f) {
 }
 
 /** The shared wall of two rooms: { axis, c, a, b } (a..b its span along the wall). */
-function shared(p, q) {
+export function shared(p, q) {
   const [px0, pz0, px1, pz1] = p;
   const [qx0, qz0, qx1, qz1] = q;
   const ov = (a0, a1, b0, b1) => [Math.max(a0, b0), Math.min(a1, b1)];
@@ -818,14 +916,18 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
         for (const [at, w] of spots) openings.push({ axis, c, at, w, y: yb + 0.9, h: 1.3, glass });
       }
     }
-    // Furnishings (no loot)
-    fl.furn.forEach(([pf, x, z, yaw], k) =>
+    // Furnishings (no loot), then the stair halls' dressing
+    [...fl.furn, ...(STAIR_HALLS[id]?.[f] ?? [])].forEach(([pf, x, z, yaw], k) =>
       n.push(
         prefab(
           pf,
           x,
           z,
-          { id: `${id}-${f ? 'u' : 'g'}-${k + 1}-${pf}`, ...(yaw ? { yaw } : {}) },
+          {
+            id: `${id}-${f ? 'u' : 'g'}-${k + 1}-${pf}`,
+            ...(yaw ? { yaw } : {}),
+            ...(DORM_TINTS[pf] ? { colors: DORM_TINTS[pf] } : {}),
+          },
           yb,
         ),
       ),
@@ -863,24 +965,26 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
       }),
     );
 
-  // The collapses: a fallen slab from the ground up to the hole's top edge, walked by the AI.
-  // Two ramps at one slope: the low part under the slab, the high part in the hole on a
-  // plinth (one ramp's bounds would cut into the slab over its low end).
+  // The collapses: a slab of the upper floor fallen in, from the floor up to the hole's far
+  // edge (floor-collapse-narrow carries its own walking, a slab open underneath; the user's
+  // call: never a smooth wedge, which reads as a ramp).
   for (const c of plan.collapses ?? []) {
-    const low = bottomPart(c.r, c.dir, COLLAPSE_HOLE);
-    const high = topPart(c.r, c.dir, COLLAPSE_HOLE);
-    const y = COLLAPSE_HOLE * U;
-    const ramp = ([x0, z0, x1, z1], k, y0, rise) => ({
-      type: 'ramp',
-      id: `${id}-collapse-${c.k}-${k}`,
-      color: FLOOR,
-      pos: [(x0 + x1) / 2, y0, (z0 + z1) / 2],
-      ...(YAW[c.dir] ? { yaw: YAW[c.dir] } : {}),
-      size: alongX(c.dir) ? [z1 - z0, rise, x1 - x0] : [x1 - x0, rise, z1 - z0],
-    });
-    n.push(ramp(low, 'low', 0, y));
-    n.push(ramp(high, 'high', y, U - y));
-    n.push(ided(`${id}-collapse-${c.k}-plinth`, box(...high, 0, y, FLOOR)));
+    const [x0, z0, x1, z1] = c.r;
+    const [along, across] = alongX(c.dir) ? [x1 - x0, z1 - z0] : [z1 - z0, x1 - x0];
+    if (Math.abs(along - 6) > 1e-6 || Math.abs(across - 2.4) > 1e-6)
+      throw new Error(`${id}: collapse ${c.k} must be 2.4 × 6 m for floor-collapse-narrow`);
+    const [fx, fz] = {
+      '+z': [(x0 + x1) / 2, z0],
+      '-z': [(x0 + x1) / 2, z1],
+      '+x': [x0, (z0 + z1) / 2],
+      '-x': [x1, (z0 + z1) / 2],
+    }[c.dir];
+    n.push(
+      prefab('floor-collapse-narrow', fx, fz, {
+        id: `${id}-collapse-${c.k}`,
+        ...(YAW[c.dir] ? { yaw: YAW[c.dir] } : {}),
+      }),
+    );
   }
 
   // The mess hall's columns (eye-height cover in the big room).
@@ -935,12 +1039,11 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
 
 /**
  * The skybridge between the west block's upstairs lobby and the north block's stairwell, in
- * the map, enclosed and glazed, on columns; and the courtyard's cover.
- * @param {{ C: Record<string, any>, x0: number, x1: number, z: number,
- *   yard: [number, number, number, number] }} o the bridge's ends (x) and middle (z); the
- *   courtyard's rectangle in the map
+ * the map, enclosed and glazed, on columns (the courtyard is scripts/port-dorms-grounds.mjs).
+ * @param {{ C: Record<string, any>, x0: number, x1: number, z: number }} o the bridge's
+ *   ends (x) and middle (z)
  */
-export function dormsYard({ C, x0, x1, z, yard }) {
+export function dormsYard({ C, x0, x1, z }) {
   const n = [];
   const glass = C['ship-glass'];
   const [z0, z1] = [z - 1.5, z + 1.5];
@@ -972,56 +1075,5 @@ export function dormsYard({ C, x0, x1, z, yard }) {
       ),
     );
 
-  // The courtyard: drying sheds (roofs on posts), the smoking shelter, planter walls, a minibus.
-  const [yx0, yz0, yx1, yz1] = yard;
-  const at = (fx, fz) => [yx0 + fx * (yx1 - yx0), yz0 + fz * (yz1 - yz0)];
-  const shed = (k, [cx, cz]) => {
-    for (const [p, dx, dz] of [
-      [1, -2.8, -1.3],
-      [2, 2.8, -1.3],
-      [3, -2.8, 1.3],
-      [4, 2.8, 1.3],
-    ])
-      n.push(
-        ided(
-          `yard-shed-${k}-post-${p}`,
-          box(cx + dx - 0.1, cz + dz - 0.1, cx + dx + 0.1, cz + dz + 0.1, 0, 2.6, C.fence),
-        ),
-      );
-    n.push(
-      ided(`yard-shed-${k}-roof`, box(cx - 3.1, cz - 1.6, cx + 3.1, cz + 1.6, 2.6, 2.75, C.shed)),
-    );
-    n.push(
-      ided(`yard-shed-${k}-back`, box(cx - 2.7, cz - 1.5, cx + 2.7, cz - 1.3, 0, 2.2, C.shed)),
-    );
-    n.push(
-      ided(
-        `yard-shed-${k}-lines`,
-        drawn(cx - 2.7, cz - 0.6, cx + 2.7, cz + 0.6, 1.7, 1.72, '#d9d4c7'),
-      ),
-    );
-  };
-  shed(1, at(0.25, 0.3));
-  shed(2, at(0.62, 0.7));
-  n.push(prefab('ad-shelter', ...at(0.08, 0.72), { id: 'yard-smoking-shelter', yaw: 90 }));
-  for (const [k, fx, fz, w, d] of [
-    [1, 0.42, 0.6, 6, 1.2],
-    [2, 0.8, 0.3, 1.2, 6],
-    [3, 0.47, 0.22, 1.2, 4],
-  ]) {
-    const [cx, cz] = at(fx, fz);
-    n.push(
-      ided(
-        `yard-planter-${k}`,
-        box(cx - w / 2, cz - d / 2, cx + w / 2, cz + d / 2, 0, 1, C.concrete),
-      ),
-    );
-  }
-  n.push(
-    prefab('city-bus', ...at(0.9, 0.62), {
-      id: 'yard-minibus',
-      colors: { paint: '#d8d4c8', 'paint-dark': '#a9a59b' },
-    }),
-  );
   return n;
 }

@@ -5,7 +5,7 @@
   "grid": [5, 3],
   "loot": {
     "tables": {
-      "fire-watch": 0.6,
+      "personal-kit": 0.6,
       "household": 0.25,
       "medical": 0.15,
       "rigs": 0.12

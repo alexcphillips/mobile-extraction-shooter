@@ -2136,6 +2136,25 @@ function Inspector(props: {
           {num('width', 'width', 0.6)}
         </div>
       )}
+      {n.type === 'ladder' && (
+        <label
+          className="ed-field"
+          title="The AI climbs it, up and down. Left off, it's player-only, as ladder lookouts are on purpose (level-design.md, Principle 7)."
+        >
+          <input
+            type="checkbox"
+            checked={n.ai === true}
+            onChange={(e) =>
+              edit((m) => {
+                const r = m as { ai?: true };
+                if (e.target.checked) r.ai = true;
+                else delete r.ai;
+              })
+            }
+          />
+          AI climbs
+        </label>
+      )}
       <MarkerFields editor={editor} node={n} num={num} mapId={props.mapId} />
       {n.type === 'door' && <div className="ed-row">{vec('size', ['w', 'h'])}</div>}
       {n.type === 'door' && (

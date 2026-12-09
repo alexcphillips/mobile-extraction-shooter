@@ -1,0 +1,149 @@
+{
+  "formatVersion": 3,
+  "id": "crane-jib-fallen",
+  "name": "Fallen crane jib",
+  "tags": ["industrial", "port", "debris"],
+  "colors": {
+    "girder": "#b8902a",
+    "rust": "#7a4a32",
+    "seam": "#8a6a20",
+    "sheave": "#4a5058",
+    "dark": "#2f3337"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [10.0, 1.7, 0.9], "color": "girder" },
+    {
+      "type": "box",
+      "pos": [-3.55, 0.05, -0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-3.55, 0.05, 0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.1, 0.05, -0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-2.1, 0.05, 0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.65, 0.05, -0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.65, 0.05, 0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.8, 0.05, -0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.8, 0.05, 0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.25, 0.05, -0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.25, 0.05, 0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.7, 0.05, -0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.7, 0.05, 0.462],
+      "size": [0.06, 1.6, 0.01],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.2, -0.476],
+      "size": [9.6, 0.35, 0.01],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.2, 0.476],
+      "size": [9.6, 0.35, 0.01],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [5.3, 1.04, -0.3],
+      "radius": 0.45,
+      "height": 0.12,
+      "color": "sheave",
+      "sides": 10,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [5.3, 1.04, 0.3],
+      "radius": 0.45,
+      "height": 0.12,
+      "color": "sheave",
+      "sides": 10,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [5.3, 0.6, 0],
+      "size": [0.5, 1.0, 0.7],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-5.05, 0.2, 0.1],
+      "size": [0.12, 1.2, 0.7],
+      "color": "rust",
+      "pitch": 12,
+      "collide": false
+    }
+  ]
+}

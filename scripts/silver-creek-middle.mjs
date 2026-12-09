@@ -119,7 +119,7 @@ export function buildMiddle(h, s) {
   // added a slewing ring, a roof lip, a lattice jib, outriggers on the west corners, and the
   // engine house made a room (doors north and south, the engine, a bench with a toolbox; its
   // roof is still the 3.3 m step down from the cab), a fuel tank beside it, and the
-  // operator's bag left on the cab roof (`fire-watch`), the prize for climbing up.
+  // operator's bag left on the cab roof (`personal-kit`), the prize for climbing up.
   const tip = [117.5, 5.6, 44];
   const ck = buildingKit(h);
   const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -238,7 +238,7 @@ export function buildMiddle(h, s) {
       type: 'lootSpawn',
       id: 'crane-cab-bag',
       pos: [129.2, 6.6, 36.0],
-      lootTable: 'fire-watch',
+      lootTable: 'personal-kit',
       chance: 0.4,
     },
   ]);

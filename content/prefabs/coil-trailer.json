@@ -1,0 +1,12 @@
+{
+  "formatVersion": 3,
+  "id": "coil-trailer",
+  "name": "Flatbed trailer with steel coils",
+  "tags": ["vehicle", "industrial", "port"],
+  "nodes": [
+    { "type": "prefab", "prefab": "flatbed-trailer", "pos": [0, 0, 0] },
+    { "type": "prefab", "prefab": "steel-coil", "pos": [0, 1.45, -3.6], "yaw": 90 },
+    { "type": "prefab", "prefab": "steel-coil", "pos": [0, 1.45, -0.2], "yaw": 90 },
+    { "type": "prefab", "prefab": "steel-coil", "pos": [0, 1.45, 3.2], "yaw": 90 }
+  ]
+}

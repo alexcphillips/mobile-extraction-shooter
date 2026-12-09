@@ -199,7 +199,7 @@ export function buildWestEnd(h) {
   // east of the tower, its floor level with the uphill (north) ground, so the door is on that
   // side, flush; the slope drops 0.7 m to the south, where a concrete plinth makes it up. A
   // window south over the town and one west at the tower. Loot (2026-11-17): a loose find on
-  // the table under the south window and a footlocker, both from fire-watch.
+  // the table under the south window and a footlocker, both from personal-kit.
   const lookoutHut = (() => {
     const [cx, cz, hw, hd] = [37.8, 8, 1.9, 1.6];
     const [lo, hi] = groundRange(cx - hw, cz - hd, cx + hw, cz + hd);
@@ -221,7 +221,7 @@ export function buildWestEnd(h) {
         ...nodes,
         ...rf.nodes,
         doorX('lh-door', -0.6, -hd + 0.1, fl),
-        // the watchman's table under the south window, a loose find on it (fire-watch:
+        // the watchman's table under the south window, a loose find on it (personal-kit:
         // common and uncommon), and his footlocker against the east wall
         at('wooden-table', 0, 1.08, fl, { id: 'lh-table' }),
         at('wooden-chair', 0, 0.42, fl, { id: 'lh-chair' }),
@@ -229,7 +229,7 @@ export function buildWestEnd(h) {
           type: 'lootSpawn',
           id: 'lh-table-loose',
           pos: [0.15, r2(fl + 0.75), 1.08],
-          lootTable: 'fire-watch',
+          lootTable: 'personal-kit',
           chance: 0.5,
         },
         at('footlocker', 1.43, 0.4, fl, { id: 'lh-footlocker', yaw: -90 }),

@@ -8,6 +8,8 @@ import type {
   PartRef,
   Target,
 } from '@mes/shared';
+import { keyBindings, normalizeKeyCode } from '@mes/shared';
+import { settings } from '../settings';
 
 /** A gun's attachment slot, to drop an attachment on. */
 export interface PartSlot {
@@ -328,7 +330,9 @@ export class DragController {
   };
 
   private readonly onKey = (e: KeyboardEvent): void => {
-    if (e.code === 'KeyR' && this.dragging && !e.repeat) this.rotate();
+    const code = normalizeKeyCode(e.code);
+    if (this.dragging && !e.repeat && keyBindings(settings.current).rotate.includes(code))
+      this.rotate();
     else if (e.code === 'Escape') {
       e.stopPropagation();
       this.end();

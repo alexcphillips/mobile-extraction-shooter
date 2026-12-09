@@ -1,0 +1,178 @@
+{
+  "formatVersion": 3,
+  "id": "spiral-conveyor-low",
+  "name": "Spiral conveyor, low",
+  "tags": ["industrial"],
+  "colors": {
+    "frame": "#6d7a86",
+    "column": "#4a5058",
+    "flight": "#8c96a0",
+    "guard": "#c9a227",
+    "tote": "#3f6f8f"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 1.15,
+      "height": 0.9,
+      "color": "frame",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.9, 0],
+      "radius": 0.28,
+      "height": 2.5,
+      "color": "column",
+      "sides": 8
+    },
+    { "type": "box", "pos": [0.56, 0.9, 0.9699], "size": [0.1, 2.5, 0.1], "color": "frame" },
+    { "type": "box", "pos": [0.56, 0.9, -0.9699], "size": [0.1, 2.5, 0.1], "color": "frame" },
+    { "type": "box", "pos": [-1.12, 0.9, -0.0], "size": [0.1, 2.5, 0.1], "color": "frame" },
+    {
+      "type": "box",
+      "pos": [0.0, 0.95, 0.72],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 0.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6235, 1.1083, 0.36],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 60.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6235, 1.1683, 0.36],
+      "size": [0.45, 0.28, 0.35],
+      "color": "tote",
+      "yaw": 60.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6235, 1.2667, -0.36],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 120.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 1.425, -0.72],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 180.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6235, 1.5833, -0.36],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 240.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6235, 1.7417, 0.36],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 300.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6235, 1.8017, 0.36],
+      "size": [0.45, 0.28, 0.35],
+      "color": "tote",
+      "yaw": 300.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.0, 1.9, 0.72],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 360.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6235, 2.0583, 0.36],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 420.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6235, 2.2167, -0.36],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 480.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 2.375, -0.72],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 540.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 2.435, -0.72],
+      "size": [0.45, 0.28, 0.35],
+      "color": "tote",
+      "yaw": 540.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6235, 2.5333, -0.36],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 600.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6235, 2.6917, 0.36],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 660.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.0, 2.85, 0.72],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 720.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6235, 3.0083, 0.36],
+      "size": [0.78, 0.06, 0.82],
+      "color": "flight",
+      "yaw": 780.0,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6235, 3.0683, 0.36],
+      "size": [0.45, 0.28, 0.35],
+      "color": "tote",
+      "yaw": 780.0,
+      "collide": false
+    }
+  ]
+}

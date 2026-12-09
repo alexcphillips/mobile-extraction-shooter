@@ -3,19 +3,21 @@
 // turned to the image's angle there:
 //
 // - The workshop: the fabrication hall and the assembly bay along its east side, one
-//   building. The hall's floor is open for plate work under an overhead crane: a hull panel,
-//   plate stacks, the rolling machine, welding screens and cutting tables break it up. Along
-//   its south side (the image's lower roof) a two-storey strip: the plate store, lockers,
-//   the tool crib, the stair hall, the gas store and the welding stores below; the drawing
-//   office, the break room, the foreman's office and a meeting room above, each opening onto
-//   a railed balcony over the hall floor. The balcony is an exposed perch with its own stair
-//   down; the stair hall is the other way up. The bay is taller, open at both ends, with a
-//   hull block under construction in it (a walk-in maze of bulkheads) under a gantry crane.
+//   building. The hall follows a shipyard's flow, west to east: the plate shop (the plasma
+//   cutter, the plate rolls, A-frame plate racks), the panel line (deck panels on jigs, web
+//   frames stood on edge) and block fitting (a walk-in hull block with a scaffold stair onto
+//   its deck), out through the bay to the ship on the slipway. The racks and frames stand across the
+//   hall in staggered bands so no line runs its length. Along its south side (the image's
+//   lower roof) a two-storey strip: the plate store, lockers, the tool crib, the stair hall,
+//   the gas store and the welding stores below; the drawing office, the break room, the
+//   foreman's office and a meeting room above. Two railed balconies over the hall floor,
+//   split at the stair hall (the offices join them inside): the west one has its stair down,
+//   the east one a gap in its rail over a container, the quick way down. The bay is taller,
+//   open at both ends: a walk-in hull block under the gantry crane, a scaffold stair onto its
+//   deck, and a block on stools screening the south end.
 // - The steel shed (north): open-sided on solid columns, cantilever racks of steel stock.
-// - The paint shop (the red roof): the spray booth, the mixing room, an office.
-// - The quay store: racks and an office. The site hut: one room.
 //
-// No loot yet: loot comes last, from the user.
+// Loot: scripts/port-loot.mjs.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
@@ -38,6 +40,8 @@ const UT = 8.4;
 const LANE = [7.8, 9.8]; // the stair hall's flight (x), rising north
 const FLIGHT = [19, 26];
 const BLANE = [-36, -33.6]; // the balcony's stair (x), rising south onto it
+const SPLIT = [-2, 10]; // no balcony in front of the stair hall (x)
+const DROP = [20.6, 23.4]; // the east balcony's gap in its rail, over the container (x)
 
 /** The workshop: the hall, its two-storey strip and balcony, the assembly bay. */
 export function shipyardWorkshop({ C }) {
@@ -71,7 +75,8 @@ export function shipyardWorkshop({ C }) {
     { axis: 'x', c: HZ0, at: 15, w: 8, y: 0, h: 7 },
     { axis: 'z', c: -HX, at: -10, w: 1.4, y: 0, h: 2.2, door: door('Workshop west') },
     { axis: 'z', c: HX, at: -10, w: 8, y: 0, h: 7 },
-    win('z', -HX, 5, 6, 3),
+    // the plate shop's delivery door, off the apron to the cross road
+    { axis: 'z', c: -HX, at: 5, w: 6, y: 0, h: 5 },
     // the hall's south wall (one run to its top, so the floors' openings are staggered)
     { axis: 'x', c: LZ, at: -35, w: 5, y: 0, h: 3.8 },
     { axis: 'x', c: LZ, at: -16, w: 1, y: 0, h: 2.1, door: door('Lockers') },
@@ -84,7 +89,6 @@ export function shipyardWorkshop({ C }) {
     win('x', LZ, -25, 6, U + 1),
     { axis: 'x', c: LZ, at: -18, w: 1, y: U, h: 2.1, door: door('Break room') },
     win('x', LZ, -12, 5, U + 1),
-    { axis: 'x', c: LZ, at: 1, w: 1.6, y: U, h: 2.3 },
     { axis: 'x', c: LZ, at: 11.5, w: 1, y: U, h: 2.1, door: door('Foreman') },
     win('x', LZ, 19.5, 7, U + 1),
     { axis: 'x', c: LZ, at: 30.5, w: 1, y: U, h: 2.1, door: door('Meeting room') },
@@ -113,11 +117,19 @@ export function shipyardWorkshop({ C }) {
   ];
   n.push(...roomWalls({ floor: '#8a8780', rooms, openings, inside, outside: C.workshop }));
 
-  // The strip's upper floor and the balcony, one slab; the roofs.
+  // The strip's upper floor and the balconies, one slab (none in front of the stair hall);
+  // the roofs.
   n.push(
-    ...union([[-HX, BZ, HX, HZ1]], [[LANE[0], FLIGHT[0], LANE[1], FLIGHT[1]]], G, U, C.deck).map(
-      (b, k) => ided(`ws-floor-${k + 1}`, b),
-    ),
+    ...union(
+      [[-HX, BZ, HX, HZ1]],
+      [
+        [LANE[0], FLIGHT[0], LANE[1], FLIGHT[1]],
+        [SPLIT[0], BZ, SPLIT[1], LZ],
+      ],
+      G,
+      U,
+      C.deck,
+    ).map((b, k) => ided(`ws-floor-${k + 1}`, b)),
   );
   n.push(ided('ws-hall-roof', box(-HX - 0.3, HZ0 - 0.3, HX, LZ, HH, HH + 0.3, C.workshop)));
   n.push(ided('ws-strip-roof', box(-HX - 0.3, LZ, HX, HZ1 + 0.3, UT, UT + 0.3, C.workshop)));
@@ -160,11 +172,19 @@ export function shipyardWorkshop({ C }) {
   n.push(
     ided('ws-balcony-stairs-side-e', box(BLANE[1], BZ - 4, BLANE[1] + 0.1, BZ, 0, U + 1.1, steel)),
   );
-  n.push(ided('ws-balcony-rail-w', box(-HX + 0.1, BZ, BLANE[0], BZ + 0.1, U, U + 1.1, C.crane)));
-  n.push(ided('ws-balcony-rail-e', box(BLANE[1], BZ, HX - 0.1, BZ + 0.1, U, U + 1.1, C.crane)));
+  // The rails: the west balcony's either side of its stair, the east one's either side of
+  // its drop gap, and each one's end at the split.
+  const rail = (id, x0, x1) => n.push(ided(id, box(x0, BZ, x1, BZ + 0.1, U, U + 1.1, C.crane)));
+  rail('ws-balcony-rail-w', -HX + 0.1, BLANE[0]);
+  rail('ws-balcony-rail-w2', BLANE[1], SPLIT[0]);
+  rail('ws-balcony-rail-e', SPLIT[1], DROP[0]);
+  rail('ws-balcony-rail-e2', DROP[1], HX - 0.1);
+  n.push(ided('ws-balcony-end-w', box(SPLIT[0] - 0.1, BZ + 0.1, SPLIT[0], LZ - 0.1, U, U + 1.1, C.crane)));
+  n.push(ided('ws-balcony-end-e', box(SPLIT[1], BZ + 0.1, SPLIT[1] + 0.1, LZ - 0.1, U, U + 1.1, C.crane)));
   for (let k = 0; k < 9; k++) {
     const x = -38 + k * 9.5;
     if (x > BLANE[0] - 0.6 && x < BLANE[1] + 0.6) continue;
+    if (x > SPLIT[0] - 0.6 && x < SPLIT[1] + 0.6) continue;
     n.push(
       ided(`ws-balcony-column-${k + 1}`, box(x - 0.2, BZ + 0.1, x + 0.2, BZ + 0.5, 0, G, steel)),
     );
@@ -184,38 +204,65 @@ export function shipyardWorkshop({ C }) {
   n.push(ided('ws-crane-bridge', drawn(4, HZ0 + 0.7, 6, LZ - 0.7, 10, 11, C.crane)));
   n.push(ided('ws-crane-hook', drawn(4.6, -8.4, 5.4, -7.6, 7.5, 10, steel)));
 
-  // The hall floor: the hull panel, plate stacks, the rolling machine, cutting tables,
-  // welding screens, a container: each stands across a line down the hall.
-  const solid = (id, x0, z0, x1, z1, h, color = steel) =>
-    n.push(ided(id, box(x0, z0, x1, z1, 0, h, color)));
-  solid('ws-hull-panel', -32, -20, -18, -12, 1.6, C.hull);
-  solid('ws-plates-1', -8, -24, -2, -21.5, 1.2);
-  solid('ws-plates-2', 22, -23, 28, -20.5, 1.2);
-  solid('ws-plates-3', -26, 2, -20, 4.5, 1.2);
-  solid('ws-rolling-machine', 8, -10, 16, -7, 2.2, C.crane);
-  solid('ws-cutting-table-1', -12, -6, -2, -2, 0.9);
-  solid('ws-cutting-table-2', 24, 2, 34, 6, 0.9);
-  for (const [k, x0, z0, x1, z1] of [
-    [1, -40, -4, -37, -3.9],
-    [2, -37.1, -4, -37, -1],
-    [3, -6, 6, -3, 6.1],
-    [4, -3.1, 6, -3, 9],
-    [5, 30, -12, 33, -11.9],
-    [6, 29.9, -12, 30, -9],
-    [7, 12, 6, 15, 6.1],
+  // The hall floor, west to east: the plate shop, the panel line, block fitting. Eye-height
+  // pieces stand across the hall (yaw 90) in staggered bands, so a line down it meets one
+  // every 12–30 m; the cutter, the rolls and the panels between are waist cover.
+  const place = (id, name, x, z, yaw = 0) => n.push(prefab(name, x, z, { id, yaw }));
+  // the plate shop: the cutter along the north wall, the rolls, A-frame racks of plate
+  place('ws-plasma-cutter', 'plasma-cutter', -31, -21.6);
+  place('ws-plate-rolls', 'plate-rolls', -28, -1);
+  for (const [k, x, z] of [
+    [1, -39, -12], // facing the west door
+    [2, -17, -17],
+    [3, -21, -10],
+    [4, -38.5, 2.5], // inside the delivery door
+    [5, -22, 6],
   ])
-    solid(`ws-welding-screen-${k}`, x0, z0, x1, z1, 2);
-  n.push(prefab('shipping-container-closed-doors', 36, -14, { id: 'ws-container', yaw: 90 }));
-  n.push(prefab('forklift', -12, -16, { id: 'ws-forklift', yaw: 30 }));
+    place(`ws-plate-rack-${k}`, 'plate-rack-a-frame', x, z, 90);
+  place('ws-plates-1', 'plate-stack', -35, -6, 90);
+  place('ws-plates-2', 'plate-stack', -12, 13);
+  place('ws-plates-3', 'plate-stack', 37, 10, 90);
+  // the panel line: two panels on jigs (crawl under, vault onto), web frames stood on edge
+  place('ws-panel-1', 'panel-jig', -5, -19);
+  place('ws-panel-2', 'panel-jig', 4, 6);
+  for (const [k, x, z] of [
+    [1, -12, -4],
+    [2, 3, -16],
+    [3, -8, 4.5],
+    [5, 16, -18.5],
+    [6, 38, -8], // screening the way through from the bay, its hole off the bay's axis
+    [8, 12, -2],
+    [9, -5, 11.5],
+    [12, 14, 7],
+  ])
+    place(`ws-web-frame-${k}`, 'web-frame', x, z, 90);
+  // bulkheads among them, solid where a frame's hole would leave a line
+  for (const [k, x, z] of [
+    [1, 8, -24.3], // across the lane along the north wall
+    [2, 6, -10],
+    [3, -2, 0],
+    [4, -12, -23.5], // the north wall's lane, west half
+    [5, 30, -22], // north of the hull block
+  ])
+    place(`ws-bulkhead-${k}`, 'bulkhead-panel', x, z, 90);
+  // block fitting: the walk-in hull block, its scaffold stair onto its deck from the north
+  place('ws-hull-block', 'hull-block', 28, -13);
+  place('ws-hull-block-stair', 'scaffold-stair', 25, -19.95);
+  // containers: one across the north wall's lane, one under the east balcony's drop gap
+  place('ws-container', 'shipping-container-closed-doors', 36, -25.6, 90);
+  place('ws-container-drop', 'shipping-container-closed-doors', 22, 11.2); // its end under the balcony's edge
+  place('ws-container-2', 'shipping-container-sealed', 30, 4);
+  n.push(prefab('forklift', -15, 9, { id: 'ws-forklift' }));
   n.push(prefab('steel-barrel-pallet-1', 18, 11, { id: 'ws-drums' }));
-  n.push(prefab('cable-drum', -30, 10, { id: 'ws-cable-drum' }));
-  n.push(prefab('cable-drum-small', 2, -14, { id: 'ws-cable-drum-small' }));
-  n.push(prefab('tool-chest', -40, 8, { id: 'ws-tool-chest-1', yaw: 90 }));
+  n.push(prefab('cable-drum', -30, 12, { id: 'ws-cable-drum' }));
+  n.push(prefab('cable-drum-small', -3, -12, { id: 'ws-cable-drum-small' }));
+  n.push(prefab('tool-chest', -41.5, 13, { id: 'ws-tool-chest-1', yaw: 90 }));
   n.push(prefab('tool-chest', 40.5, 10, { id: 'ws-tool-chest-2', yaw: -90 }));
 
   // The strip's rooms.
   n.push(prefab('wood-pallet-large', -38, 22, { id: 'ws-plate-pallet-1' }));
-  solid('ws-plate-rack', -41.5, 19, -40, 27, 1.8);
+  n.push(prefab('steel-stock-rack', -41.3, 20.5, { id: 'ws-stock-rack-1', yaw: 90 }));
+  n.push(prefab('steel-stock-rack', -41.3, 25, { id: 'ws-stock-rack-2', yaw: 90 }));
   n.push(prefab('wood-pallet-large', -32, 24, { id: 'ws-plate-pallet-2' }));
   for (const [k, x] of [
     [1, -26],
@@ -231,7 +278,7 @@ export function shipyardWorkshop({ C }) {
     [3, -5.5],
   ])
     n.push(prefab('metal-shelving', x, 27.4, { id: `ws-crib-shelf-${k}`, yaw: 180 }));
-  solid('ws-compressor', 11, 24, 15, 27.5, 1.8, C['ship-engine']);
+  n.push(prefab('gas-cylinder-cage', 13, 27.3, { id: 'ws-gas-cage', yaw: 180 }));
   n.push(prefab('steel-barrel-pallet-1', 20, 25, { id: 'ws-gas-pallet' }));
   n.push(prefab('metal-shelving', 30, 27.4, { id: 'ws-stores-shelf-1', yaw: 180 }));
   n.push(prefab('metal-shelving', 34, 27.4, { id: 'ws-stores-shelf-2', yaw: 180 }));
@@ -246,32 +293,20 @@ export function shipyardWorkshop({ C }) {
   n.push(prefab('filing-cabinet', 25.4, 20, { id: 'ws-foreman-files', yaw: -90 }, U));
   n.push(prefab('ops-table', 34, 23, { id: 'ws-meeting-table', yaw: 90 }, U));
 
-  // The bay: the hull block (its bulkheads a maze, open at both ends) under the gantry.
+  // The bay: the walk-in hull block long down the bay, its open ends to the bay's, its side
+  // to the way in from the hall; a scaffold stair onto its deck at the north end. The gantry
+  // crane stands north of it, its container hung over the floor. A closed block on stools
+  // screens the south door (crouch under it, nothing climbs it).
   const mid = (HX + BX1) / 2;
-  n.push(
-    ...roomWalls({
-      rooms: [
-        // 12 m wide under the gantry, whose ground beams stand 13.1 m apart inside
-        { r: [48.4, -20, 60.4, -12], yb: 0, yt: 6 },
-        { r: [48.4, -12, 60.4, -4], yb: 0, yt: 6 },
-        { r: [48.4, -4, 60.4, 4], yb: 0, yt: 6 },
-      ],
-      openings: [
-        { axis: 'x', c: -20, at: 54.4, w: 7, y: 0, h: 5 },
-        { axis: 'x', c: 4, at: 54.4, w: 7, y: 0, h: 5 },
-        { axis: 'x', c: -12, at: 50.5, w: 1.2, y: 0, h: 2 },
-        { axis: 'x', c: -4, at: 58.5, w: 1.2, y: 0, h: 2 },
-      ],
-      inside: C.hull,
-      outside: C.hull,
-    }).map((w, k) => ({ ...w, id: `ws-hull-${k + 1}` })),
-  );
-  n.push(prefab('gantry-crane', mid, -8, { id: 'ws-bay-gantry' }));
-  solid('ws-bay-plates-1', 45, -30, 51, -27.5, 1.2);
-  solid('ws-bay-plates-2', 57, 12, 63, 14.5, 1.2);
-  n.push(prefab('cable-drum', 62, -26, { id: 'ws-bay-cable-drum' }));
+  n.push(prefab('hull-block', mid, -6, { id: 'ws-bay-block', yaw: 90 }));
+  n.push(prefab('scaffold-stair', mid - 2.4, -14.95, { id: 'ws-bay-block-stair' }));
+  n.push(prefab('gantry-crane', mid, -21, { id: 'ws-bay-gantry' }));
+  n.push(prefab('hull-block-on-stools', mid, 14, { id: 'ws-bay-block-stools' }));
+  n.push(prefab('plate-stack', 48, -28.75, { id: 'ws-bay-plates-1' }));
+  n.push(prefab('plate-stack', 61, 4, { id: 'ws-bay-plates-2', yaw: 90 }));
+  n.push(prefab('cable-drum', 62, -30, { id: 'ws-bay-cable-drum' }));
   n.push(prefab('steel-barrel-pallet-1', 46, 18, { id: 'ws-bay-drums' }));
-  n.push(prefab('forklift', 52, 18, { id: 'ws-bay-forklift', yaw: -20 }));
+  n.push(prefab('forklift', 46.5, 6, { id: 'ws-bay-forklift' }));
   return n;
 }
 
@@ -294,173 +329,19 @@ export function steelShed({ C, w, d, h = 7 }) {
   n.push(
     ided('ss-back-wall', box(-hx + 0.6, -hz + 0.6, hx - 0.6, -hz + 0.8, 0, 3, C['shed-dark'])),
   );
-  // Cantilever racks of steel stock, along x, a lane between each.
-  for (const [k, z] of [
-    [1, -5],
-    [2, 1],
-    [3, 7],
-  ]) {
-    n.push(ided(`ss-rack-${k}-w`, box(-hx + 2, z - 0.8, -2, z + 0.8, 0, 1.8, C.fence)));
-    n.push(ided(`ss-rack-${k}-e`, box(2, z - 0.8, hx - 2, z + 0.8, 0, 1.4, C.crane)));
-  }
+  // Cantilever racks of steel stock in three rows along x, the gaps in each row staggered
+  // against the next so no lane runs the shed's length; plate and a forklift between.
+  for (const [row, z, runs] of [
+    [1, -5, [[-19, 3], [-5, 2], [8, 3]]],
+    [2, 1, [[-11, 2], [2, 3], [16, 2]]],
+    [3, 7, [[-19, 2], [-6, 3], [11, 3]]],
+  ])
+    for (const [x0, count] of runs)
+      for (let k = 0; k < count; k++)
+        n.push(prefab('steel-stock-rack', x0 + k * 3, z, { id: `ss-rack-${row}-${x0 + 20}-${k + 1}` }));
+  n.push(prefab('plate-stack', -1, -1.6, { id: 'ss-plates-1' }));
+  n.push(prefab('plate-stack', 14, 4, { id: 'ss-plates-2' }));
+  n.push(prefab('forklift', 6, 4.2, { id: 'ss-forklift', yaw: 90 }));
   return n;
 }
 
-/** The paint shop: the spray booth, the mixing room, an office. */
-export function paintShop({ C, w, d, h = 6 }) {
-  const [hx, hz] = [w / 2, d / 2];
-  const n = [];
-  const steel = C.fence;
-  const bx = hx - 5.7; // the booth's east wall
-  n.push(
-    ...roomWalls({
-      rooms: [
-        { r: [-hx, -hz, bx, hz], yb: 0, yt: h },
-        { r: [bx, -hz, hx, 0], yb: 0, yt: h },
-        { r: [bx, 0, hx, hz], yb: 0, yt: h },
-      ],
-      openings: [
-        { axis: 'x', c: hz, at: -3, w: 5, y: 0, h: 4.5 },
-        {
-          axis: 'z',
-          c: bx,
-          at: -5,
-          w: 1.2,
-          y: 0,
-          h: 2.2,
-          door: { color: steel, name: 'Mixing room' },
-        },
-        {
-          axis: 'z',
-          c: hx,
-          at: -5,
-          w: 1.2,
-          y: 0,
-          h: 2.2,
-          door: { color: steel, name: 'Paint shop east' },
-        },
-        {
-          axis: 'z',
-          c: bx,
-          at: 5,
-          w: 1,
-          y: 0,
-          h: 2.1,
-          door: { color: steel, name: 'Paint office' },
-        },
-        {
-          axis: 'x',
-          c: hz,
-          at: bx + 3,
-          w: 1.2,
-          y: 0,
-          h: 2.2,
-          door: { color: steel, name: 'Paint office south' },
-        },
-        { axis: 'x', c: -hz, at: bx + 3, w: 2.5, y: 1, h: 1.3, glass: C['ship-glass'] },
-      ],
-      inside: C['ship-inside'],
-      outside: C.shed,
-    }),
-  );
-  n.push(ided('ps-roof', box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.3, h, h + 0.3, C['red-roof'])));
-  n.push(ided('ps-booth-part', box(-6, -4, 2, 2, 0, 1.4, C.hull)));
-  n.push(prefab('steel-barrel', -8, -8, { id: 'ps-drum-1' }));
-  n.push(prefab('steel-barrel', -7.2, -8.3, { id: 'ps-drum-2' }));
-  n.push(prefab('metal-shelving', hx - 0.6, -7, { id: 'ps-mixing-shelf', yaw: -90 }));
-  n.push(prefab('steel-barrel-pallet-1', bx + 2.5, -2.5, { id: 'ps-mixing-drums' }));
-  n.push(prefab('metal-desk', bx + 3, hz - 1.2, { id: 'ps-office-desk', yaw: 180 }));
-  return n;
-}
-
-/** The quay store: racks, an office in one end. */
-export function quayStore({ C, w, d, h = 6 }) {
-  const [hx, hz] = [w / 2, d / 2];
-  const n = [];
-  const steel = C.fence;
-  const ox = hx - 7; // the office's west wall
-  n.push(
-    ...roomWalls({
-      rooms: [
-        { r: [-hx, -hz, ox, hz], yb: 0, yt: h },
-        { r: [ox, -hz, hx, hz], yb: 0, yt: h },
-      ],
-      openings: [
-        { axis: 'x', c: -hz, at: -4, w: 4, y: 0, h: 4 },
-        {
-          axis: 'z',
-          c: -hx,
-          at: 4,
-          w: 1.2,
-          y: 0,
-          h: 2.2,
-          door: { color: steel, name: 'Quay store west' },
-        },
-        {
-          axis: 'z',
-          c: ox,
-          at: 5,
-          w: 1,
-          y: 0,
-          h: 2.1,
-          door: { color: steel, name: 'Quay store office' },
-        },
-        {
-          axis: 'x',
-          c: hz,
-          at: ox + 3.5,
-          w: 1.2,
-          y: 0,
-          h: 2.2,
-          door: { color: steel, name: 'Quay store south' },
-        },
-        { axis: 'z', c: hx, at: 0, w: 3, y: 1, h: 1.3, glass: C['ship-glass'] },
-      ],
-      inside: C['ship-inside'],
-      outside: C.shed,
-    }),
-  );
-  n.push(ided('qs-roof', box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.3, h, h + 0.3, C.shed)));
-  const racks = ['warehouse-rack-stocked-6', 'warehouse-rack', 'warehouse-rack-stocked-3'];
-  [-5, 1.5].forEach((z, r) =>
-    [-11, -8.1, -5.2, 2.3].forEach((x, k) =>
-      n.push(prefab(racks[(r + k) % 3], x, z, { id: `qs-rack-${r + 1}-${k + 1}` })),
-    ),
-  );
-  n.push(prefab('wood-pallet-boxes', -10, 7.5, { id: 'qs-pallet' }));
-  n.push(prefab('metal-desk', ox + 3.5, -hz + 1.2, { id: 'qs-office-desk' }));
-  n.push(prefab('filing-cabinet', hx - 0.6, 6, { id: 'qs-office-files', yaw: -90 }));
-  return n;
-}
-
-/** The site hut: one room. */
-export function siteHut({ C, w, d, h = 3.2 }) {
-  const [hx, hz] = [w / 2, d / 2];
-  const n = [];
-  const steel = C.fence;
-  n.push(
-    ...roomWalls({
-      rooms: [{ r: [-hx, -hz, hx, hz], yb: 0, yt: h }],
-      openings: [
-        {
-          axis: 'x',
-          c: hz,
-          at: -2,
-          w: 1.2,
-          y: 0,
-          h: 2.2,
-          door: { color: steel, name: 'Site hut' },
-        },
-        { axis: 'x', c: -hz, at: 0, w: 3, y: 1, h: 1.2, glass: C['ship-glass'] },
-        { axis: 'z', c: hx, at: 0, w: 2.5, y: 1, h: 1.2, glass: C['ship-glass'] },
-      ],
-      inside: C.offices,
-      outside: C.offices,
-    }),
-  );
-  n.push(ided('sh-roof', box(-hx - 0.2, -hz - 0.2, hx + 0.2, hz + 0.2, h, h + 0.25, C.offices)));
-  n.push(prefab('metal-desk', 2, -hz + 1.2, { id: 'sh-desk' }));
-  n.push(prefab('locker-bank', -hx + 1.4, -hz + 0.6, { id: 'sh-lockers' }));
-  n.push(prefab('table-and-chairs', 2, 2, { id: 'sh-table' }));
-  return n;
-}

@@ -103,12 +103,13 @@ describe('NavGrid', () => {
     expect(nav.component[top]).not.toBe(nav.component[nav.nearest(5, 0, 5)]);
   });
 
-  it('stacks floors in layers and links them by stairs, not ladders', () => {
-    // A 3 m platform with a ramp up its south side, and one with only a ladder.
+  it('stacks floors in layers and links them by stairs and by ladders', () => {
+    // A 3 m platform with a ramp up its south side, and one with only a ladder up its
+    // west face (2026-12-08: AI climbs ladders).
     const world = makeWorld({
       boxes: [aabb(-3, 0, -9, 3, 3, -3), aabb(8, 0, -9, 14, 3, -3)],
       ramps: [{ x: 0, z: 0, hx: 1, hz: 3, yaw: Math.PI, bottom: 0, low: 0, high: 3 }],
-      ladders: [{ x: 8, z: -6, yaw: -Math.PI / 2, halfWidth: 0.3, bottom: 0, top: 3 }],
+      ladders: [{ x: 8, z: -6, yaw: -Math.PI / 2, halfWidth: 0.3, bottom: 0, top: 3, ai: true }],
     });
     const nav = new NavGrid(world);
     const ground = nav.nearest(0, 0, 8);
@@ -116,13 +117,40 @@ describe('NavGrid', () => {
     const ladderTop = nav.nearest(11, 3, -6);
     expect(nav.nodeY(stairsTop)).toBeCloseTo(3);
     expect(nav.component[stairsTop]).toBe(nav.component[ground]);
-    expect(nav.component[ladderTop]).not.toBe(nav.component[ground]);
+    expect(nav.component[ladderTop]).toBe(nav.component[ground]);
+    // The ladder's ends: its foot in front of it on the ground, its top behind it up there.
+    const l = nav.ladders[0]!;
+    expect(nav.nodeY(l.foot)).toBeCloseTo(0);
+    expect(nav.nodeX(l.foot)).toBeLessThan(8);
+    expect(nav.nodeY(l.top)).toBeCloseTo(3);
+    expect(nav.nodeX(l.top)).toBeGreaterThan(8);
 
     const up = route(nav, [5, 0, 8], [0, 3, -6]);
     expect(up.result).toBe('found');
     // It goes round to the foot of the ramp and up it.
     expect(up.pts.some((p) => Math.abs(p[0]!) < 1 && p[2]! > 1)).toBe(true);
     expect(up.pts.at(-1)![1]).toBeCloseTo(3);
+
+    // Onto the ladder's platform: up the ladder, its foot and top both waypoints.
+    const climb = route(nav, [4, 0, -6], [11, 3, -6]);
+    expect(climb.result).toBe('found');
+    const footAt = climb.pts.findIndex((p) => Math.abs(p[1]!) < 0.1 && Math.abs(p[0]! - 7.5) < 0.6);
+    expect(footAt).toBeGreaterThanOrEqual(0);
+    expect(climb.pts[footAt + 1]![1]).toBeCloseTo(3);
+    expect(climb.pts[footAt + 1]![0]).toBeGreaterThan(8);
+    // And back down it.
+    const down = route(nav, [11, 3, -6], [4, 0, -6]);
+    expect(down.result).toBe('found');
+    expect(down.pts.at(-1)![1]).toBeCloseTo(0);
+  });
+
+  it("doesn't link a player-only ladder (a lookout's)", () => {
+    const world = makeWorld({
+      boxes: [aabb(8, 0, -9, 14, 3, -3)],
+      ladders: [{ x: 8, z: -6, yaw: -Math.PI / 2, halfWidth: 0.3, bottom: 0, top: 3 }],
+    });
+    const nav = new NavGrid(world);
+    expect(nav.component[nav.nearest(11, 3, -6)]).not.toBe(nav.component[nav.nearest(0, 0, 8)]);
   });
 
   it('reaches a floor under a terrain hole down a ramp, and not one under the ground', () => {

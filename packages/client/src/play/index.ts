@@ -13,7 +13,6 @@ import {
   grenadeEffect,
   smokeBlocks,
   smokeRadius,
-  NavGrid,
   ammoDef,
   attachmentDef,
   currentSight,
@@ -102,6 +101,7 @@ import {
   totalHp,
   isBleeding,
   BREATH,
+  keyBindings,
 } from '@mes/shared';
 import * as THREE from 'three';
 import { startLoop } from '../app/loop';
@@ -129,6 +129,7 @@ import { SpectateBar } from '../hud/spectate';
 import type { HitDirection } from '../hud/hit-direction';
 import type { Vitals } from '../hud/vitals';
 import { Controls } from '../input/controls';
+import { keyLabel } from '../input/key-labels';
 import { inputMode } from '../input/mode';
 import { PadRumble } from '../input/pad-rumble';
 import { HIP_FOLLOW, PAD_FOLLOW, bearing, followRate } from '../input/aim-follow';
@@ -165,6 +166,7 @@ import { clearSnapshot, saveResult, saveSnapshot, type RaidSnapshot } from '../r
 import type { RaidKill, RaidResult } from '../ui/results';
 import { CoopGuest, CoopHost, type CoopOptions, type Welcome } from './coop';
 import { giveUp, skipTutorial } from './give-up';
+import { fetchNavBake, navFromBake } from '../nav-load';
 import { TutorialCard } from '../hud/tutorial-card';
 import { lootableInReach } from './loot';
 import { CRACK_STEPS, showNightVision, showVision } from '../render/vision';
@@ -361,6 +363,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   }
   const tutorialMode = options.tutorial ?? null;
   const raid = options.test?.raid ?? loadRaid(options.raid);
+  // The map's nav bake (PT-17) downloads while the map compiles; a test map has none.
+  const navBake = options.test?.map ? Promise.resolve(null) : fetchNavBake(raid.map);
   const map = options.test?.map ?? loadMap(raid.map);
   const items = loadItems();
   const lootTables = loadLootTables();
@@ -371,7 +375,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const quests = [...loadQuests().values()];
   const world = new CollisionWorld(map.world);
   const navStart = performance.now();
-  const nav = new NavGrid(world);
+  const { nav, baked: navBaked } = navFromBake(world, map.world, await navBake);
   const navMs = performance.now() - navStart;
 
   // The graphics setting: antialiasing is fixed with the context, so a change to it waits
@@ -719,7 +723,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     el.stats,
     renderer,
     `${raid.name}  ${map.name}  spawn ${spawn.id}${options.debug ? '  debug' : ''}  ` +
-      `nav ${nav.nodeCount} nodes ${navMs.toFixed(0)} ms  ${options.note}`,
+      `nav ${nav.nodeCount} nodes ${navMs.toFixed(0)} ms${navBaked ? ' baked' : ''}  ${options.note}`,
     () =>
       `${awarenessSummary()}  ${player.mode}${player.height < 1.19 ? ' prone' : player.height < 1.79 ? ' crouched' : ''}  ` +
       `x ${player.x.toFixed(1)} y ${player.y.toFixed(2)} z ${player.z.toFixed(1)}  ` +
@@ -1676,7 +1680,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
             : spot
               ? (markerText.get(spot.marker) ?? '')
               : '';
-    // Desktop has no use button to say what F does, so the prompt says it (□ on a pad).
+    // Desktop has no use button to say what its use key does, so the prompt says it (□ on a pad).
     if (!inputMode.touch && useLabel !== 'use' && useLabel !== 'locked') {
       // A door a switch is opening says so rather than offering to open it.
       const verb = useLabel[0]!.toUpperCase() + useLabel.slice(1);
@@ -1693,7 +1697,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
                   : `${verb} ${prompt}`
                 : prompt || `${verb}${door ? ' door' : ''}`,
         now,
-        inputMode.gamepad ? '□' : 'F',
+        inputMode.gamepad ? '□' : keyLabel(keyBindings(settings.current).use[0] ?? ''),
       );
     } else el.raidHud.setPrompt(prompt, now);
     const shown = watching ?? player;

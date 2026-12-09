@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "id": "vault",
+  "name": "Vault",
+  "grid": [
+    5,
+    4
+  ],
+  "loot": {
+    "tables": {
+      "high-value": 1,
+      "cash-room-safe": 1,
+      "legendary-electronics": 0.15,
+      "craftwork-fine": 0.5
+    },
+    "each": true
+  }
+}

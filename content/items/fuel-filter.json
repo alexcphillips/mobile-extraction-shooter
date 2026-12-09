@@ -1,0 +1,137 @@
+{
+  "formatVersion": 13,
+  "id": "fuel-filter",
+  "name": "Fuel filter",
+  "shortName": "Filter",
+  "type": "loot",
+  "size": [1, 1],
+  "value": 600,
+  "weight": 0.4,
+  "rarity": "common",
+  "category": "Industrial",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "name": "can",
+        "group": "can",
+        "pos": [0, 0.06, 0],
+        "radius": 0.045,
+        "height": 0.12,
+        "color": "#e6e0d3",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "dome",
+        "group": "can",
+        "pos": [0, 0.004, 0],
+        "radius": 0.04,
+        "height": 0.008,
+        "color": "#e6e0d3",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "band",
+        "group": "can",
+        "pos": [0, 0.07, 0],
+        "radius": 0.0458,
+        "height": 0.05,
+        "color": "#4677b3",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "name": "band text",
+        "group": "can",
+        "pos": [0, 0.07, -0.0442],
+        "size": [0.02, 0.008, 0.001],
+        "color": "#e6e0d3"
+      },
+      {
+        "type": "cylinder",
+        "name": "base plate",
+        "group": "base",
+        "pos": [0, 0.124, 0],
+        "radius": 0.044,
+        "height": 0.008,
+        "color": "#8d8f91",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "gasket",
+        "group": "base",
+        "pos": [0, 0.13, 0],
+        "radius": 0.036,
+        "height": 0.006,
+        "color": "#1d1f21",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "thread",
+        "group": "base",
+        "pos": [0, 0.1305, 0],
+        "radius": 0.012,
+        "height": 0.008,
+        "color": "#2b2d2f",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "name": "inlet",
+        "group": "base",
+        "pos": [0, 0.128, 0.024],
+        "size": [0.006, 0.002, 0.006],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "name": "inlet",
+        "group": "base",
+        "pos": [0.02078, 0.128, 0.012],
+        "size": [0.006, 0.002, 0.006],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "name": "inlet",
+        "group": "base",
+        "pos": [0.02078, 0.128, -0.012],
+        "size": [0.006, 0.002, 0.006],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "name": "inlet",
+        "group": "base",
+        "pos": [0, 0.128, -0.024],
+        "size": [0.006, 0.002, 0.006],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "name": "inlet",
+        "group": "base",
+        "pos": [-0.02078, 0.128, -0.012],
+        "size": [0.006, 0.002, 0.006],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "name": "inlet",
+        "group": "base",
+        "pos": [-0.02078, 0.128, 0.012],
+        "size": [0.006, 0.002, 0.006],
+        "color": "#1d1f21"
+      }
+    ]
+  }
+}

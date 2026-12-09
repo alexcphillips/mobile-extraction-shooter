@@ -1,0 +1,326 @@
+{
+  "formatVersion": 3,
+  "id": "concrete-panel-fence-down",
+  "name": "Concrete panel fence, collapsed",
+  "tags": [
+    "structure"
+  ],
+  "instanced": true,
+  "colors": {
+    "concrete": "#aaa69c",
+    "post": "#9d998f",
+    "seam": "#8b887f",
+    "grime": "#8f8c84",
+    "steel": "#4f5458",
+    "rebar": "#6b4a36"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        -1.5,
+        0,
+        0
+      ],
+      "size": [
+        0.24,
+        2.6,
+        0.24
+      ],
+      "color": "post"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.5,
+        2.6,
+        0
+      ],
+      "size": [
+        0.3,
+        0.06,
+        0.3
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.0,
+        0,
+        0
+      ],
+      "size": [
+        2.8,
+        0.9,
+        0.1
+      ],
+      "color": "concrete"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.0,
+        0.02,
+        0
+      ],
+      "size": [
+        2.78,
+        0.22,
+        0.108
+      ],
+      "color": "grime",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.0,
+        0.588,
+        0
+      ],
+      "size": [
+        2.78,
+        0.024,
+        0.11
+      ],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.1,
+        0.9,
+        0
+      ],
+      "size": [
+        0.5,
+        0.12,
+        0.09
+      ],
+      "color": "concrete",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.3,
+        0.9,
+        0
+      ],
+      "size": [
+        0.4,
+        0.07,
+        0.09
+      ],
+      "color": "concrete",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.55,
+        0.9,
+        0
+      ],
+      "size": [
+        0.6,
+        0.1,
+        0.09
+      ],
+      "color": "concrete",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.15,
+        0.9,
+        0
+      ],
+      "size": [
+        0.4,
+        0.14,
+        0.09
+      ],
+      "color": "concrete",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.9,
+        0.9,
+        0
+      ],
+      "size": [
+        0.02,
+        0.35,
+        0.02
+      ],
+      "color": "rebar",
+      "collide": false,
+      "roll": -10
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.5,
+        0.9,
+        0
+      ],
+      "size": [
+        0.02,
+        0.35,
+        0.02
+      ],
+      "color": "rebar",
+      "collide": false,
+      "roll": -10
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.1,
+        0.9,
+        0
+      ],
+      "size": [
+        0.02,
+        0.35,
+        0.02
+      ],
+      "color": "rebar",
+      "collide": false,
+      "roll": 12
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.4,
+        0.9,
+        0
+      ],
+      "size": [
+        0.02,
+        0.35,
+        0.02
+      ],
+      "color": "rebar",
+      "collide": false,
+      "roll": 12
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.9,
+        0.9,
+        0
+      ],
+      "size": [
+        0.02,
+        0.35,
+        0.02
+      ],
+      "color": "rebar",
+      "collide": false,
+      "roll": 12
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.4,
+        0,
+        1.15
+      ],
+      "size": [
+        1.5,
+        0.12,
+        1.2
+      ],
+      "color": "concrete",
+      "yaw": 8
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.9,
+        0,
+        1.5
+      ],
+      "size": [
+        1.2,
+        0.1,
+        1.1
+      ],
+      "color": "concrete",
+      "yaw": -15
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.1,
+        0,
+        0.45
+      ],
+      "size": [
+        0.25,
+        0.2,
+        0.25
+      ],
+      "color": "concrete",
+      "collide": false,
+      "yaw": 30
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.0,
+        0,
+        0.6
+      ],
+      "size": [
+        0.18,
+        0.144,
+        0.18
+      ],
+      "color": "concrete",
+      "collide": false,
+      "yaw": 30
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.0,
+        0,
+        0.5
+      ],
+      "size": [
+        0.2,
+        0.16,
+        0.2
+      ],
+      "color": "concrete",
+      "collide": false,
+      "yaw": 30
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.4,
+        0,
+        2.3
+      ],
+      "size": [
+        0.22,
+        0.176,
+        0.22
+      ],
+      "color": "concrete",
+      "collide": false,
+      "yaw": 30
+    }
+  ]
+}

@@ -12,7 +12,11 @@ _Started from a few settled rules; the rest of this feature gets written in its 
 - Tables hold what belongs to the place. Cash is not electronics loot.
 - **Mythic valuables, and legendary and mythic paintings, are loose loot only** *(user's call)*: never in a container or on a body. Epic and lower paintings may roll in containers.
 - Common items are the floor, not the bulk: a category doesn't need many of them.
-- **No more than 3 filing cabinets in one room** *(user's call)*, unless there's a good reason and the user has approved it. Drawer after drawer of documents makes searching dull and floods a map with one kind of loot.
+- **No more than 2 filing cabinets in one room** *(user's call)*, and one is usually enough. Drawer after drawer of documents makes searching dull and floods a map with one kind of loot. `scripts/mapkit/loot-rules.test.mjs` finds the rooms by line of sight on the compiled map (maps don't record rooms).
+- **A place's furniture rolls the place's loot.** A placement re-themes what it holds: `loot` replaces a container's mix, and `spotLoot` replaces what the furniture's own loose spots roll (a desk's, a counter's); a key's spot keeps its own.
+- **Table ids say what they hold, not where they came from**, so any map can use them (`personal-kit`, not a place's name).
+- **Every safe is a loot container** *(user's call)*: no safe stands on a map as a prop. The safe prefabs hold no container of their own, so their opened look can swap in; each placement makes it one, with its searched look. The loot rules test fails on a bare safe.
+- **Every locked door's key can be found.** It lies loose at one of a few spots on its map (`oneOf`, now and then), or a boss, vendor or quest gives it. The loot rules test checks that a table rolled on the map holds it, or that something outside maps does.
 - **Weapon crates go only in key high-risk places** *(user's call)*: places that are contested or held by the AI, never on a spawn's doorstep. Ammo crates can be spread more widely, at places where someone would keep rounds (a hunter's cabin, a scav post, a sniper's perch).
 
 ## Decisions
@@ -27,4 +31,4 @@ _Started from a few settled rules; the rest of this feature gets written in its 
 
 - Code: `packages/shared/src/content/loot-tables.ts` (table format), `packages/shared/src/sim/loot-roll.ts` (rolling), `packages/shared/src/content/items.ts` (`LOOT_VALUE_BANDS`), `packages/shared/src/content/item-sources.ts` (where an item can come from).
 - Content: `content/loot-tables/`, `content/loot-containers/`, item rarities and values in `content/items/`.
-- Tests: `packages/shared/src/sim/loot-roll.test.ts`, `packages/client/src/content.test.ts` (weights fall with value inside a rarity), `scripts/mapkit/loot-rules.test.mjs` (what may never roll in a container or on a body).
+- Tests: `packages/shared/src/sim/loot-roll.test.ts`, `packages/client/src/content.test.ts` (weights fall with value inside a rarity), `scripts/mapkit/loot-rules.test.mjs` (what may never roll in a container or on a body, filing cabinets in a room, findable keys, safes as containers).

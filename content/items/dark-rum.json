@@ -1,0 +1,116 @@
+{
+  "formatVersion": 13,
+  "id": "dark-rum",
+  "name": "Dark rum",
+  "shortName": "Rum",
+  "type": "loot",
+  "size": [1, 2],
+  "value": 2600,
+  "weight": 1,
+  "rarity": "uncommon",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "name": "bottle",
+        "group": "glass",
+        "pos": [0, 0.085, 0],
+        "radius": 0.04,
+        "height": 0.17,
+        "color": "#3a2414",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "shoulder",
+        "group": "glass",
+        "pos": [0, 0.19, 0],
+        "radius": 0.04,
+        "height": 0.04,
+        "color": "#3a2414",
+        "radiusTop": 0.015,
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "neck",
+        "group": "glass",
+        "pos": [0, 0.235, 0],
+        "radius": 0.014,
+        "height": 0.05,
+        "color": "#3a2414",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "name": "seal",
+        "group": "seal",
+        "pos": [0, 0.265, 0],
+        "radius": 0.017,
+        "height": 0.024,
+        "color": "#8a1c1c",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "name": "seal drip",
+        "group": "seal",
+        "pos": [0, 0.25, 0],
+        "radius": 0.0165,
+        "height": 0.008,
+        "color": "#8a1c1c",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "name": "label",
+        "group": "label",
+        "pos": [0, 0.09, 0],
+        "radius": 0.0405,
+        "height": 0.075,
+        "color": "#e6d8b0",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "label band",
+        "group": "label",
+        "pos": [0, 0.1, 0],
+        "radius": 0.041,
+        "height": 0.018,
+        "color": "#8a1c1c",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "name": "label text",
+        "group": "label",
+        "pos": [0, 0.1, -0.0398],
+        "size": [0.02, 0.006, 0.001],
+        "color": "#c8a24b"
+      },
+      {
+        "type": "box",
+        "name": "label text",
+        "group": "label",
+        "pos": [0, 0.072, -0.0393],
+        "size": [0.02, 0.005, 0.001],
+        "color": "#3a2414"
+      },
+      {
+        "type": "box",
+        "name": "neck label",
+        "group": "label",
+        "pos": [0, 0.215, -0.0162],
+        "size": [0.02, 0.016, 0.002],
+        "color": "#c8a24b",
+        "pitch": -8
+      }
+    ]
+  }
+}

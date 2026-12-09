@@ -1,0 +1,1061 @@
+{
+  "formatVersion": 3,
+  "id": "container-truck-wreck",
+  "name": "Container truck, wrecked",
+  "tags": [
+    "vehicle"
+  ],
+  "colors": {
+    "trailer": "#5b6068",
+    "trailer-dark": "#43474e",
+    "chassis": "#3a3a3e",
+    "tire": "#232323",
+    "hub": "#8a8a8a",
+    "metal": "#7d8287",
+    "tail": "#a02a22",
+    "door": "#2e5a8a",
+    "door-rib": "#22446a",
+    "cab": "#2f5d7c",
+    "cab-dark": "#234760",
+    "chassis-dark": "#26262a",
+    "glass": "#25333d",
+    "lamp": "#e8e2b0",
+    "crack": "#d8dde0"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.08,
+        0.5
+      ],
+      "size": [
+        1.4,
+        0.35,
+        8.8
+      ],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.43,
+        0.5
+      ],
+      "size": [
+        3.0,
+        0.12,
+        9.0
+      ],
+      "color": "trailer"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.5,
+        0.45,
+        0.5
+      ],
+      "size": [
+        0.06,
+        0.098,
+        8.6
+      ],
+      "color": "trailer-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.5,
+        0.45,
+        0.5
+      ],
+      "size": [
+        0.06,
+        0.098,
+        8.6
+      ],
+      "color": "trailer-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.3,
+        0.45,
+        -4.015
+      ],
+      "size": [
+        0.35,
+        0.08,
+        0.02
+      ],
+      "color": "tail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.3,
+        0.45,
+        -4.015
+      ],
+      "size": [
+        0.35,
+        0.08,
+        0.02
+      ],
+      "color": "tail",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -1.78,
+        0.3,
+        -2.2
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "sides": 12,
+      "collide": false,
+      "roll": -115
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -1.99,
+        0.39,
+        -2.2
+      ],
+      "radius": 0.3,
+      "height": 0.03,
+      "color": "hub",
+      "sides": 12,
+      "collide": false,
+      "roll": -115
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        1.78,
+        0.3,
+        -2.2
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "sides": 12,
+      "collide": false,
+      "roll": 115
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        1.99,
+        0.39,
+        -2.2
+      ],
+      "radius": 0.3,
+      "height": 0.03,
+      "color": "hub",
+      "sides": 12,
+      "collide": false,
+      "roll": 115
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -1.78,
+        0.3,
+        -3.4
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "sides": 12,
+      "collide": false,
+      "roll": -115
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -1.99,
+        0.39,
+        -3.4
+      ],
+      "radius": 0.3,
+      "height": 0.03,
+      "color": "hub",
+      "sides": 12,
+      "collide": false,
+      "roll": -115
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        1.78,
+        0.3,
+        -3.4
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "sides": 12,
+      "collide": false,
+      "roll": 115
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        1.99,
+        0.39,
+        -3.4
+      ],
+      "radius": 0.3,
+      "height": 0.03,
+      "color": "hub",
+      "sides": 12,
+      "collide": false,
+      "roll": 115
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.2,
+        0.02,
+        1.7
+      ],
+      "size": [
+        0.12,
+        0.5,
+        0.12
+      ],
+      "color": "metal",
+      "collide": false,
+      "pitch": 55
+    },
+    {
+      "type": "prefab",
+      "prefab": "shipping-container-open-no-doors",
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "colors": {
+        "shipping-container-red-dark": "#2e5a8a",
+        "shipping-container-red-shade": "#22446a"
+      }
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.332,
+        -5.1
+      ],
+      "size": [
+        2.5,
+        0.12,
+        2.286
+      ],
+      "color": "door",
+      "pitch": -15.74
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.8,
+        0.362,
+        -5.1
+      ],
+      "size": [
+        0.12,
+        0.12,
+        2.186
+      ],
+      "color": "door-rib",
+      "collide": false,
+      "pitch": -15.74
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.4,
+        0.362,
+        -5.1
+      ],
+      "size": [
+        0.12,
+        0.12,
+        2.186
+      ],
+      "color": "door-rib",
+      "collide": false,
+      "pitch": -15.74
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.0,
+        0.362,
+        -5.1
+      ],
+      "size": [
+        0.12,
+        0.12,
+        2.186
+      ],
+      "color": "door-rib",
+      "collide": false,
+      "pitch": -15.74
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.4,
+        0.362,
+        -5.1
+      ],
+      "size": [
+        0.12,
+        0.12,
+        2.186
+      ],
+      "color": "door-rib",
+      "collide": false,
+      "pitch": -15.74
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.8,
+        0.362,
+        -5.1
+      ],
+      "size": [
+        0.12,
+        0.12,
+        2.186
+      ],
+      "color": "door-rib",
+      "collide": false,
+      "pitch": -15.74
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.3,
+        0.343,
+        5.8
+      ],
+      "size": [
+        2.4,
+        0.12,
+        1.652
+      ],
+      "color": "door",
+      "pitch": -165.63
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.1,
+        0.373,
+        5.8
+      ],
+      "size": [
+        0.12,
+        0.12,
+        1.552
+      ],
+      "color": "door-rib",
+      "collide": false,
+      "pitch": -165.63
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.7,
+        0.373,
+        5.8
+      ],
+      "size": [
+        0.12,
+        0.12,
+        1.552
+      ],
+      "color": "door-rib",
+      "collide": false,
+      "pitch": -165.63
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.3,
+        0.373,
+        5.8
+      ],
+      "size": [
+        0.12,
+        0.12,
+        1.552
+      ],
+      "color": "door-rib",
+      "collide": false,
+      "pitch": -165.63
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.1,
+        0.373,
+        5.8
+      ],
+      "size": [
+        0.12,
+        0.12,
+        1.552
+      ],
+      "color": "door-rib",
+      "collide": false,
+      "pitch": -165.63
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.5,
+        0.373,
+        5.8
+      ],
+      "size": [
+        0.12,
+        0.12,
+        1.552
+      ],
+      "color": "door-rib",
+      "collide": false,
+      "pitch": -165.63
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        2.2,
+        0.0,
+        1.6
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        2.036,
+        0.25,
+        6.095
+      ],
+      "size": [
+        2.896,
+        0.6,
+        0.6
+      ],
+      "color": "chassis",
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        2.46,
+        0.34,
+        4.93
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "roll": 90,
+      "sides": 12,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        2.536,
+        0.535,
+        4.723
+      ],
+      "radius": 0.3,
+      "height": 0.03,
+      "color": "hub",
+      "roll": 90,
+      "sides": 8,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        1.612,
+        0.34,
+        7.26
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "roll": 90,
+      "sides": 12,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        1.537,
+        0.535,
+        7.467
+      ],
+      "radius": 0.3,
+      "height": 0.03,
+      "color": "hub",
+      "roll": 90,
+      "sides": 8,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        3.164,
+        0.25,
+        6.505
+      ],
+      "size": [
+        2.896,
+        0.6,
+        0.6
+      ],
+      "color": "chassis",
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        3.588,
+        0.34,
+        5.34
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "roll": 90,
+      "sides": 12,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        3.663,
+        0.535,
+        5.133
+      ],
+      "radius": 0.3,
+      "height": 0.03,
+      "color": "hub",
+      "roll": 90,
+      "sides": 8,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        2.74,
+        0.34,
+        7.67
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "roll": 90,
+      "sides": 12,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        2.664,
+        0.535,
+        7.877
+      ],
+      "radius": 0.3,
+      "height": 0.03,
+      "color": "hub",
+      "roll": 90,
+      "sides": 8,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        5.701,
+        0.25,
+        7.429
+      ],
+      "size": [
+        2.896,
+        0.6,
+        0.6
+      ],
+      "color": "chassis",
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        6.125,
+        0.34,
+        6.263
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "roll": 90,
+      "sides": 12,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        6.2,
+        0.535,
+        6.057
+      ],
+      "radius": 0.3,
+      "height": 0.03,
+      "color": "hub",
+      "roll": 90,
+      "sides": 8,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        5.25,
+        0.34,
+        8.669
+      ],
+      "radius": 0.55,
+      "height": 0.42,
+      "color": "tire",
+      "roll": 108,
+      "sides": 12,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        5.181,
+        0.5,
+        8.857
+      ],
+      "radius": 0.3,
+      "height": 0.03,
+      "color": "hub",
+      "roll": 108,
+      "sides": 8,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.01,
+        0.75,
+        6.813
+      ],
+      "size": [
+        1.0,
+        0.4,
+        5.4
+      ],
+      "color": "chassis",
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        2.6,
+        1.15,
+        6.3
+      ],
+      "size": [
+        1.1,
+        0.1,
+        1.1
+      ],
+      "color": "chassis-dark",
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.479,
+        1.15,
+        6.984
+      ],
+      "size": [
+        2.8,
+        2.35,
+        1.6
+      ],
+      "color": "cab",
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.432,
+        3.5,
+        6.967
+      ],
+      "size": [
+        2.5,
+        0.12,
+        1.4
+      ],
+      "color": "cab-dark",
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        5.735,
+        1.15,
+        7.335
+      ],
+      "size": [
+        2.4,
+        0.55,
+        1.0
+      ],
+      "color": "cab",
+      "top": [
+        2.1,
+        1.4
+      ],
+      "pitch": 7,
+      "roll": -5,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        6.197,
+        1.2,
+        7.556
+      ],
+      "size": [
+        1.7,
+        0.5,
+        0.02
+      ],
+      "color": "chassis-dark",
+      "collide": false,
+      "yaw": 78.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        6.363,
+        0.6,
+        7.51
+      ],
+      "size": [
+        2.8,
+        0.3,
+        0.25
+      ],
+      "color": "metal",
+      "yaw": 84.0,
+      "roll": 6
+    },
+    {
+      "type": "box",
+      "pos": [
+        7.077,
+        0.9,
+        6.865
+      ],
+      "size": [
+        0.4,
+        0.16,
+        0.02
+      ],
+      "color": "lamp",
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        5.241,
+        2.45,
+        7.261
+      ],
+      "size": [
+        2.5,
+        0.8,
+        0.02
+      ],
+      "color": "glass",
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        5.15,
+        2.45,
+        5.727
+      ],
+      "size": [
+        0.02,
+        0.75,
+        0.9
+      ],
+      "color": "glass",
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.185,
+        2.45,
+        8.377
+      ],
+      "size": [
+        0.02,
+        0.75,
+        0.9
+      ],
+      "color": "glass",
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        5.799,
+        1.75,
+        5.698
+      ],
+      "size": [
+        0.08,
+        0.55,
+        0.2
+      ],
+      "color": "chassis-dark",
+      "collide": false,
+      "roll": 35,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.677,
+        2.3,
+        8.78
+      ],
+      "size": [
+        0.08,
+        0.55,
+        0.2
+      ],
+      "color": "chassis-dark",
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        3.967,
+        1.2,
+        5.467
+      ],
+      "radius": 0.09,
+      "height": 2.9,
+      "color": "metal",
+      "sides": 8,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        6.125,
+        1.12,
+        6.263
+      ],
+      "size": [
+        0.5,
+        0.08,
+        1.25
+      ],
+      "color": "cab-dark",
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        5.277,
+        1.12,
+        8.594
+      ],
+      "size": [
+        0.5,
+        0.08,
+        1.25
+      ],
+      "color": "cab-dark",
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        6.098,
+        1.5,
+        6.775
+      ],
+      "size": [
+        0.9,
+        0.35,
+        0.5
+      ],
+      "color": "cab-dark",
+      "pitch": 25,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.886,
+        1.5,
+        8.249
+      ],
+      "size": [
+        0.5,
+        0.6,
+        0.03
+      ],
+      "color": "cab-dark",
+      "roll": 20,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        4.418,
+        1.6,
+        8.468
+      ],
+      "size": [
+        0.03,
+        0.5,
+        0.6
+      ],
+      "color": "cab-dark",
+      "pitch": 15,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        5.857,
+        0.88,
+        8.55
+      ],
+      "size": [
+        0.36,
+        0.14,
+        0.02
+      ],
+      "color": "chassis-dark",
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        5.085,
+        2.6,
+        7.736
+      ],
+      "size": [
+        0.9,
+        0.02,
+        0.005
+      ],
+      "color": "crack",
+      "roll": 25,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        5.136,
+        2.75,
+        7.595
+      ],
+      "size": [
+        0.6,
+        0.02,
+        0.005
+      ],
+      "color": "crack",
+      "roll": -40,
+      "collide": false,
+      "yaw": 70.0
+    },
+    {
+      "type": "box",
+      "pos": [
+        5.016,
+        2.9,
+        7.924
+      ],
+      "size": [
+        0.5,
+        0.02,
+        0.005
+      ],
+      "color": "crack",
+      "roll": 70,
+      "collide": false,
+      "yaw": 70.0
+    }
+  ]
+}

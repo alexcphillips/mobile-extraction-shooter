@@ -12,7 +12,7 @@
 // - The garden between them, under the image's trees: a garden wall toward the ring road with a
 //   gap in it, a low wall along the harbor street with a gate, the café's tables.
 //
-// Built in one frame: the map's axes, origin at world (215, 305). No loot yet: the user's.
+// Built in one frame: the map's axes, origin at world (215, 305). Loot: scripts/port-loot.mjs.
 import { box, prefab } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
 
@@ -23,21 +23,25 @@ const win = (C, axis, c, at, w) => ({ axis, c, at, w, y: 1, h: 1.2, glass: C['sh
 /** Where the plot's frame sits in the map. */
 export const PLOT_AT = [215, 305];
 
+/** The plot's rooms (its outside's dressing reads them, scripts/port-plot-exterior.mjs). */
+export const PLOT_ROOMS = {
+  lockupA: { r: [-16.5, -4, -9.5, 2.5], yb: 0, yt: 3.2 },
+  lockupB: { r: [-9.5, -3.2, -3, 1.5], yb: 0, yt: 2.7 },
+  cafe: { r: [6.5, -2.5, 15.5, 5], yb: 0, yt: 3.2 },
+};
+export const PLOT_LOCKUP_COLOR = '#b8ad98';
+
 export function harborPlot({ C }) {
   const out = [];
   const wall = '#9a9488';
 
   // The lock-ups: A (x −16.5..−9.5) wide and tall, open to the ring road; B (x −9.5..−3)
   // shallower and lower, a door each side.
-  const hA = 3.2;
   const hB = 2.7;
   out.push(
     ...roomWalls({
       floor: '#8a8780',
-      rooms: [
-        { r: [-16.5, -4, -9.5, 2.5], yb: 0, yt: hA },
-        { r: [-9.5, -3.2, -3, 1.5], yb: 0, yt: hB },
-      ],
+      rooms: [PLOT_ROOMS.lockupA, PLOT_ROOMS.lockupB],
       openings: [
         { axis: 'x', c: 2.5, at: -13, w: 3.2, y: 0, h: 2.6 },
         { axis: 'x', c: 1.5, at: -6, w: 1.2, y: 0, h: 2.1, door: doorOf(C, 'Lock-up front') },
@@ -46,10 +50,10 @@ export function harborPlot({ C }) {
         win(C, 'z', -3, -0.8, 1.2),
       ],
       inside: C['ship-inside'],
-      outside: '#b8ad98',
+      outside: PLOT_LOCKUP_COLOR,
     }),
   );
-  out.push(ided('plot-lockup-a-roof', box(-16.8, -4.3, -9.5, 2.8, hA, hA + 0.2, C['shed-dark'])));
+  // lock-up A's gabled roof is its outside's (port-plot-exterior.mjs)
   out.push(ided('plot-lockup-b-roof', box(-9.5, -3.5, -2.7, 1.8, hB, hB + 0.2, '#8a4f2f')));
   out.push(prefab('car', -13, -0.9, { id: 'plot-lockup-car' }));
   out.push(prefab('tool-chest', -15.9, -3.4, { id: 'plot-lockup-tools', yaw: 90 }));
@@ -58,11 +62,10 @@ export function harborPlot({ C }) {
 
   // The café (x 6.5..15.5, z −2.5..5): the door east to the south road, the back door west to
   // the garden, a wide window to the south.
-  const hC = 3.2;
   out.push(
     ...roomWalls({
       floor: '#9a958a',
-      rooms: [{ r: [6.5, -2.5, 15.5, 5], yb: 0, yt: hC }],
+      rooms: [PLOT_ROOMS.cafe],
       openings: [
         { axis: 'z', c: 15.5, at: 2.6, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Café front') },
         { axis: 'z', c: 6.5, at: 0.4, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Café back') },
@@ -74,7 +77,7 @@ export function harborPlot({ C }) {
       outside: C.offices,
     }),
   );
-  out.push(ided('plot-cafe-roof', box(6.2, -2.8, 15.8, 5.3, hC, hC + 0.25, C['red-roof'])));
+  // the café's gabled roof is its outside's (port-plot-exterior.mjs)
   out.push(prefab('kitchen-run', 9.4, -2.05, { id: 'plot-cafe-kitchen' }));
   out.push(ided('plot-cafe-counter', box(11.3, -0.6, 14.6, 0.2, 0, 1.05, '#7a6650')));
   out.push(prefab('food-court-table', 9, 2.9, { id: 'plot-cafe-table-1' }));

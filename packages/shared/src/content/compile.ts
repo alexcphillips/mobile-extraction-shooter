@@ -9,7 +9,7 @@ import type {
   SwitchDef,
 } from '../world/collision-world';
 import { HeightGrid, holeFlags } from '../world/terrain';
-import { gradeRoads, roadEnds, roadLifts, roadStrip, ROAD } from '../world/roads';
+import { gradeRoads, markStrip, roadEnds, roadLifts, roadStrip, ROAD } from '../world/roads';
 import { ContentError } from './format';
 import { loftRing } from './hull';
 import { wallPieces } from './walls';
@@ -287,6 +287,8 @@ export interface CompiledMap {
   zones: MapZone[];
   /** Drawn on the ground; the terrain in world is already graded under them. */
   roads: CompiledRoad[];
+  /** Marks on the ground (MapFile.marks), strips as a road's. */
+  marks: CompiledRoad[];
   /** How many rotating extraction zones a raid opens (MapFile.rotatingExtractions). */
   rotatingExtractions?: number | undefined;
   /** How far enemy spawns keep from player spawns (MapFile.enemyClearance). */
@@ -461,12 +463,18 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
   // Overlapping roads drawn a step apart, the earlier on top (roadLifts).
   const widths = (map.roads ?? []).map((r) => r.width);
   const lifts = roadLifts(roadLines, widths);
-  // Ends that land on another road run on into it, so no wedge of ground shows (roadEnds).
+  // Ends that meet another road's end are cut along their shared seam (roadEnds).
   const ends = roadEnds(roadLines, widths);
   const roads: CompiledRoad[] = (map.roads ?? []).map((r, k) => ({
     id: r.id,
     color: hex(r.color ?? ROAD.color),
     strip: roadStrip(terrain, terrain.heights, roadLines[k]!, r.width, lifts[k], ends[k]),
+  }));
+  // Marks on the ground, over the roads where they cross them (markStrip).
+  const marks: CompiledRoad[] = (map.marks ?? []).map((m, k) => ({
+    id: m.id ?? `mark-${k + 1}`,
+    color: hex(m.color),
+    strip: markStrip(terrain, terrain.heights, m, roadLines, widths, lifts),
   }));
   const scope = slotColors(map.colors ?? {});
   // The map's own water covers the whole terrain.
@@ -493,6 +501,12 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
     if (m.type === 'enemySpawn')
       for (const g of m.guardPatrols ?? [])
         if (!patrols.has(g)) throw new ContentError(source, `${m.id}: no patrol "${g}" beside it`);
+    if (
+      m.type === 'enemySpawn' &&
+      m.ground !== undefined &&
+      !map.zones.some((z) => z.id === m.ground)
+    )
+      throw new ContentError(source, `${m.id}: no zone "${m.ground}" for its ground`);
   }
   const doorIndex = doorFinder(source, out.doors!);
   const switches = out.switches!.map((s) => ({
@@ -547,6 +561,7 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
     buildings: out.buildings!,
     zones: map.zones,
     roads,
+    marks,
     rotatingExtractions: map.rotatingExtractions,
     lootGroups: map.lootGroups,
     enemyClearance: map.enemyClearance,
@@ -732,6 +747,26 @@ class Compiler {
         const g = inner(f, x, y, z, shape ? { yaw: node.yaw } : node);
         this.container(node.loot, id, g.yaw, boxes, markers, out);
         if (look) this.searchedLook(look, g, scope, id, stack, shapes, out);
+      }
+      // A placed prefab given spotLoot: its own loose spots roll that instead (a key's,
+      // with a oneOf of its own, keep theirs; a grouped copy's spots have its unit).
+      if (node.type === 'prefab' && node.spotLoot !== undefined && out.markers) {
+        const spots = out.markers
+          .slice(markers)
+          .filter(
+            (m): m is Extract<CompiledMarker, { type: 'lootSpawn' }> =>
+              m.type === 'lootSpawn' && (m.oneOf === undefined || m.unit !== undefined),
+          );
+        if (!spots.length) this.fail(id, `spotLoot, but ${node.prefab} has no loose spot to take it`);
+        for (const m of spots) {
+          if (typeof node.spotLoot === 'string') {
+            m.lootTable = node.spotLoot;
+            delete m.mix;
+          } else {
+            m.mix = node.spotLoot;
+            delete m.lootTable;
+          }
+        }
       }
       if ('switch' in node && node.switch) this.switchFrom(node.switch, id, boxes, out);
     });
@@ -1108,6 +1143,7 @@ class Compiler {
           halfWidth: (node.width ?? LADDER_WIDTH) / 2,
           bottom: y,
           top: y + node.height,
+          ...(node.ai && { ai: true }),
         };
         out.ladders?.push(ladder);
         out.shapes?.push(...ladderParts(ladder, this.color(node.color, scope, path)));

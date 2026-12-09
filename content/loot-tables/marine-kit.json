@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "id": "marine-kit",
+  "name": "Marine kit",
+  "rolls": [1, 2],
+  "items": [
+    {
+      "item": "mooring-line",
+      "weight": 3
+    },
+    {
+      "item": "flare-pack",
+      "weight": 1.8
+    },
+    {
+      "item": "bilge-pump",
+      "weight": 1.2
+    },
+    {
+      "item": "vhf-radio",
+      "weight": 0.6
+    },
+    {
+      "item": "marine-compass",
+      "weight": 0.12
+    }
+  ]
+}

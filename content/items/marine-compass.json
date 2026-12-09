@@ -1,0 +1,172 @@
+{
+  "formatVersion": 13,
+  "id": "marine-compass",
+  "name": "Brass marine compass",
+  "shortName": "Compass",
+  "type": "loot",
+  "size": [1, 1],
+  "value": 18000,
+  "weight": 1.2,
+  "rarity": "epic",
+  "view": "top",
+  "category": "Craftwork",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "name": "box",
+        "group": "box",
+        "pos": [0, 0.025, 0],
+        "size": [0.15, 0.05, 0.15],
+        "color": "#7a4524"
+      },
+      {
+        "type": "box",
+        "name": "box lip",
+        "group": "box",
+        "pos": [0, 0.051, 0],
+        "size": [0.152, 0.004, 0.152],
+        "color": "#6b3a2e"
+      },
+      {
+        "type": "box",
+        "name": "corner",
+        "group": "box",
+        "pos": [-0.07, 0.0535, -0.07],
+        "size": [0.016, 0.003, 0.016],
+        "color": "#b08d3c"
+      },
+      {
+        "type": "box",
+        "name": "corner",
+        "group": "box",
+        "pos": [0.07, 0.0535, -0.07],
+        "size": [0.016, 0.003, 0.016],
+        "color": "#b08d3c"
+      },
+      {
+        "type": "box",
+        "name": "corner",
+        "group": "box",
+        "pos": [0.07, 0.0535, 0.07],
+        "size": [0.016, 0.003, 0.016],
+        "color": "#b08d3c"
+      },
+      {
+        "type": "box",
+        "name": "corner",
+        "group": "box",
+        "pos": [-0.07, 0.0535, 0.07],
+        "size": [0.016, 0.003, 0.016],
+        "color": "#b08d3c"
+      },
+      {
+        "type": "cylinder",
+        "name": "bezel",
+        "group": "bowl",
+        "pos": [0, 0.058, 0],
+        "radius": 0.062,
+        "height": 0.012,
+        "color": "#d4b058",
+        "radiusTop": 0.058,
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "name": "card",
+        "group": "card",
+        "pos": [0, 0.0645, 0],
+        "radius": 0.052,
+        "height": 0.002,
+        "color": "#e6e0d3",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "name": "ring",
+        "group": "card",
+        "pos": [0, 0.0662, 0],
+        "radius": 0.046,
+        "height": 0.0015,
+        "color": "#2b2d2f",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "name": "ring inner",
+        "group": "card",
+        "pos": [0, 0.0668, 0],
+        "radius": 0.043,
+        "height": 0.0015,
+        "color": "#e6e0d3",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "name": "north",
+        "group": "rose",
+        "pos": [0, 0.069, -0.02],
+        "radius": 0.008,
+        "radiusTop": 0,
+        "height": 0.04,
+        "color": "#c43a2a",
+        "sides": 4,
+        "pitch": -90
+      },
+      {
+        "type": "cylinder",
+        "name": "south",
+        "group": "rose",
+        "pos": [0, 0.069, 0.02],
+        "radius": 0.008,
+        "radiusTop": 0,
+        "height": 0.04,
+        "color": "#2b2d2f",
+        "sides": 4,
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "east",
+        "group": "rose",
+        "pos": [0.017, 0.0688, 0],
+        "radius": 0.006,
+        "radiusTop": 0,
+        "height": 0.034,
+        "color": "#2b2d2f",
+        "sides": 4,
+        "roll": -90
+      },
+      {
+        "type": "cylinder",
+        "name": "west",
+        "group": "rose",
+        "pos": [-0.017, 0.0688, 0],
+        "radius": 0.006,
+        "radiusTop": 0,
+        "height": 0.034,
+        "color": "#2b2d2f",
+        "sides": 4,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "hub",
+        "group": "rose",
+        "pos": [0, 0.0715, 0],
+        "radius": 0.005,
+        "height": 0.004,
+        "color": "#b08d3c",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "name": "lubber line",
+        "group": "bowl",
+        "pos": [0, 0.0672, -0.049],
+        "size": [0.002, 0.003, 0.01],
+        "color": "#c43a2a"
+      }
+    ]
+  }
+}

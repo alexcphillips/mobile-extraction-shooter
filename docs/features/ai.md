@@ -1,0 +1,39 @@
+# AI
+
+Enemies that move and fight through the same simulation as players, on any map, at a cost a phone can carry. This doc is started: long-range pathfinding, the nav bake and the Captain are written so far.
+
+## Rules
+
+### Long paths (the coarse graph)
+
+- **What a path costs mustn't grow with the map.** A long path is planned on a coarse graph of regions first, and searched in detail only inside the regions on that route (the corridor). Short paths are searched exactly as they always were.
+- **"Long" is judged by the coarse route, not the straight line.** A spot a few meters away but a floor down can be a long walk round; it gets the corridor too. The thresholds are `REGIONS` in `packages/shared/src/nav/regions.ts`.
+- **This is about cost, not behavior.** The AI walks and sprints as before, and paths still handle floors, stairs, AI ladders, doors, wading, and the spots a path avoids (fire, a flank's line, a boss's ground).
+- **A region's nodes always reach each other, and each region on a route links to the next,** so a corridor always holds a way. Door links are always between regions, never inside one, so a locked door only closes coarse edges. If a corridor search fails anyway, the old full search runs.
+- **Avoidance prices the coarse route too.** Otherwise the corridor would run straight through ground the detailed search would have gone round, and it could no longer leave the corridor to do so.
+- **Static, like the nav grid:** built from it at load, never part of the sim state or of content, and a search allocates nothing.
+
+### Bosses
+
+- **Each boss with behavior of his own has his own doc** under [bosses/](bosses/): [the Captain](bosses/captain.md).
+
+## Decisions
+
+- **The nav grid and its coarse graph are baked at build time and shipped with the game** *(Claude's call, when the user left it to Claude)*: the columns, links, wading and the regions, which cost seconds on Port, are made by the build (`packages/client/nav-bake.mjs`) into a gzipped file per map, fetched while the map compiles. Only doors' and ladders' links and the components are built at load. A bigger download was traded for the load time. A bake carries a fingerprint of the collision world it was made for (`worldFingerprint` in `packages/shared/src/nav/bake.ts`); a bake that doesn't match, or none, means a live build, so a stale bake only costs time. Not committed: the build makes them from the code it ships with, and in dev the server bakes on request, again whenever the map, prefabs or shared code change. The editor always builds live.
+
+- **Regions are the connected patches of fixed square tiles,** each floor separately, not rooms or doorways: simple and deterministic, works on any map without markup, and floors split themselves.
+- **Shipped in the nav bake, built live only without one** (see the bake above); never part of content.
+- **One detailed search along the whole corridor, not legs planned as the AI walks** *(user's call)*: `findPath` keeps its contract, so `ai.ts` didn't change.
+- **The corridor is the route's own regions, with no ring round them:** a ring added work and found no shorter paths.
+- **The detailed search is steered along the route** (to the next region's portal, then the route on) **and weighted slightly greedy in a corridor:** expansions stay close to the path's own length. The price is paths a few percent longer than the true shortest, which is accepted.
+- **A long path's smoothing gallops** (skips doubling, then halving back) instead of trying one node further at a time; on long paths the old smoothing cost more than the search.
+
+## Where it lives
+
+- Code: `packages/shared/src/nav/regions.ts` (the graph and its route), `packages/shared/src/nav/path.ts` (`findPath`, the corridor search and smoothing), `packages/shared/src/nav/nav-grid.ts` (builds it, forwards door locks).
+- Tests: `packages/shared/src/nav/regions.test.ts`.
+- Tools: `packages/client/src/path-bench.test.ts`, off by default. With `PATH_BENCH=1` it times random searches on Silver Creek and Port and runs headless peaceful raids on Silver Creek (search cost, ticks, fights, deaths, distance walked). `PATH_BENCH=off` runs the old search for a before and after on the same code.
+
+## Open questions
+
+- In headless Silver Creek raids, scavs died less often to PMCs after the coarse graph, and the boss was killed less often. The spread between raids is wide, so it may be chance. Checked: with the old search, PMC leaders walked into the boss's ground (`ROUTES.bossPathRadius`) early in a raid far more often than with the coarse graph, which keeps them round it, so fewer meet the boss. Too few raids with a boss to call it settled; the bench logs it as `bossGround`.

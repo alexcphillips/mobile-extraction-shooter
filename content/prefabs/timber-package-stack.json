@@ -1,0 +1,10 @@
+{
+  "formatVersion": 3,
+  "id": "timber-package-stack",
+  "name": "Timber package stack",
+  "tags": ["industrial", "port", "construction"],
+  "nodes": [
+    { "type": "prefab", "prefab": "timber-package", "pos": [0, 0, 0] },
+    { "type": "prefab", "prefab": "timber-package", "pos": [0.05, 1.04, 0.02], "yaw": 1 }
+  ]
+}

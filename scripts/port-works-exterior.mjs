@@ -34,7 +34,7 @@ const BASE = 1.1; // the base course's top
 const BAND = 0.4; // the eave band's depth
 
 /** The walls in `color` (a building's outside), as lines with their openings in that line. */
-function outerWalls(nodes, color) {
+export function outerWalls(nodes, color) {
   const out = [];
   for (const w of nodes) {
     if (w.type !== 'wall' || w.color !== color) continue;
@@ -75,9 +75,10 @@ function less([a, b], spans, min = 0.05) {
 
 /**
  * The facade dressing for one building's nodes (its own frame), outside walls in `color`.
- * `mid` is a point inside the building, to tell a wall's outside from its inside.
+ * `mid` is a point inside the building, to tell a wall's outside from its inside. `palette`
+ * (FACADE's keys) gives another building its own look.
  */
-export function facade(id, nodes, { color, mid = [0, 0] }) {
+export function facade(id, nodes, { color, mid = [0, 0], palette = FACADE }) {
   const out = [];
   const walls = outerWalls(nodes, color);
   const doors = nodes.filter((n) => n.type === 'door');
@@ -123,9 +124,9 @@ export function facade(id, nodes, { color, mid = [0, 0] }) {
     // base course on walls that stand on the ground; the band under the wall's top
     if (w.yb < 0.1)
       for (const run of less([w.a, w.b], blocked(0, BASE)))
-        for (const [a, b] of outdoors(w, run)) skin(w, a, b, 0, BASE, P, FACADE.base);
+        for (const [a, b] of outdoors(w, run)) skin(w, a, b, 0, BASE, P, palette.base);
     for (const [a, b] of less([w.a, w.b], blocked(w.yt - BAND, w.yt)))
-      skin(w, a, b, w.yt - BAND, w.yt, P, FACADE.band);
+      skin(w, a, b, w.yt - BAND, w.yt, P, palette.band);
     for (const o of w.ops) {
       const big = o.w >= 4 && o.bottom < w.yb + 0.1;
       const door = doors.some((d) => {
@@ -134,24 +135,24 @@ export function facade(id, nodes, { color, mid = [0, 0] }) {
       });
       if (o.glass) {
         // a sill and a head
-        skin(w, o.a - 0.1, o.b + 0.1, o.bottom - 0.08, o.bottom, 0.1, FACADE.trim);
-        if (o.top + 0.12 < w.yt - BAND) skin(w, o.a - 0.05, o.b + 0.05, o.top, o.top + 0.1, 0.05, FACADE.trim);
+        skin(w, o.a - 0.1, o.b + 0.1, o.bottom - 0.08, o.bottom, 0.1, palette.trim);
+        if (o.top + 0.12 < w.yt - BAND) skin(w, o.a - 0.05, o.b + 0.05, o.top, o.top + 0.1, 0.05, palette.trim);
       } else if (big) {
         // the roller shutter: housing over the opening, guide rails each side, the curtain
         // half raised (drawn in the opening, well over head height)
-        if (o.top + 0.7 <= w.yt - BAND) skin(w, o.a - 0.35, o.b + 0.35, o.top + 0.05, o.top + 0.7, 0.4, FACADE.trim);
-        skin(w, o.a - 0.2, o.a - 0.02, 0, o.top + 0.05, 0.12, FACADE.band);
-        skin(w, o.b + 0.02, o.b + 0.2, 0, o.top + 0.05, 0.12, FACADE.band);
+        if (o.top + 0.7 <= w.yt - BAND) skin(w, o.a - 0.35, o.b + 0.35, o.top + 0.05, o.top + 0.7, 0.4, palette.trim);
+        skin(w, o.a - 0.2, o.a - 0.02, 0, o.top + 0.05, 0.12, palette.band);
+        skin(w, o.b + 0.02, o.b + 0.2, 0, o.top + 0.05, 0.12, palette.band);
         const y0 = Math.max(o.top - 1.1, 4);
         if (y0 < o.top - 0.2)
           put(
             w.alongZ
-              ? drawn(w.c - 0.04, o.a, w.c + 0.04, o.b, y0, o.top, FACADE.trim)
-              : drawn(o.a, w.c - 0.04, o.b, w.c + 0.04, y0, o.top, FACADE.trim),
+              ? drawn(w.c - 0.04, o.a, w.c + 0.04, o.b, y0, o.top, palette.trim)
+              : drawn(o.a, w.c - 0.04, o.b, w.c + 0.04, y0, o.top, palette.trim),
           );
       } else if (door && o.top + 0.35 < w.yt - BAND && !indoors(w, o.at)) {
         // a canopy over the door
-        skin(w, o.a - 0.3, o.b + 0.3, o.top + 0.25, o.top + 0.35, 0.9, FACADE.trim);
+        skin(w, o.a - 0.3, o.b + 0.3, o.top + 0.25, o.top + 0.35, 0.9, palette.trim);
       }
     }
   }
@@ -164,7 +165,7 @@ export function facade(id, nodes, { color, mid = [0, 0] }) {
     for (let j = 1; j < n; j++) {
       const at = w.a + ((w.b - w.a) * j) / n;
       if (w.ops.some((o) => at > o.a - 0.9 && at < o.b + 0.9) || indoors(w, at)) continue;
-      skin(w, at - 0.18, at + 0.18, 0, w.yt - BAND, 0.15, FACADE.trim, { collide: true });
+      skin(w, at - 0.18, at + 0.18, 0, w.yt - BAND, 0.15, palette.trim, { collide: true });
     }
   }
   // downpipes at the outer corners of the ground walls' bounding box
@@ -186,7 +187,7 @@ export function facade(id, nodes, { color, mid = [0, 0] }) {
         w.alongZ ? Math.abs(w.c - x) < 0.01 && w.a <= z + 0.01 && w.b >= z - 0.01 : Math.abs(w.c - z) < 0.01 && w.a <= x + 0.01 && w.b >= x - 0.01,
       );
       const h = ground.filter((w) => (w.alongZ ? Math.abs(w.c - x) < 0.01 : Math.abs(w.c - z) < 0.01)).reduce((m, w) => Math.max(m, w.yt), 0) || top;
-      if (hasWall) put(drawn(cx - 0.07, cz - 0.07, cx + 0.07, cz + 0.07, 0, h - 0.05, FACADE.trim));
+      if (hasWall) put(drawn(cx - 0.07, cz - 0.07, cx + 0.07, cz + 0.07, 0, h - 0.05, palette.trim));
     }
   }
   return out;
@@ -266,8 +267,9 @@ export function garageRoof({ id, hx, hz, top, wall }) {
     const x = -hx + 12 + k * 6;
     out.push({ id: `${id}-rooflight-${k + 1}`, ...drawn(x - 1, -6, x + 1, 6, top, top + 0.35, FACADE.glass) });
   }
-  out.push(prefab('ac-condenser', hx - 3, -hz + 4, { id: `${id}-plant-1`, yaw: 90 }, top));
-  out.push(prefab('ac-condenser', hx - 3, -hz + 6, { id: `${id}-plant-2`, yaw: 90 }, top));
+  // rooftop units (the wall AC's pipes would stand free on a roof)
+  out.push(prefab('rooftop-condenser', hx - 3, -hz + 3.8, { id: `${id}-plant-1`, yaw: 90 }, top));
+  out.push(prefab('rooftop-condenser', hx - 3, -hz + 6.2, { id: `${id}-plant-2`, yaw: 90 }, top));
   out.push({ id: `${id}-vent`, ...drawn(-hx + 4, hz - 6, -hx + 6, hz - 4, top, top + 1.2, FACADE.trim) });
   // the water tank on its legs in the north-west corner, seen from the avenue and the west
   // (the user's call), its ladder to the roof's middle

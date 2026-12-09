@@ -1,0 +1,120 @@
+{
+  "formatVersion": 13,
+  "id": "caviar-tin",
+  "name": "Caviar tin",
+  "shortName": "Caviar",
+  "type": "loot",
+  "size": [1, 1],
+  "value": 16000,
+  "weight": 0.3,
+  "rarity": "epic",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "name": "tin",
+        "group": "tin",
+        "pos": [0, 0.012, 0],
+        "radius": 0.05,
+        "height": 0.024,
+        "color": "#c9cbcd",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "name": "band",
+        "group": "tin",
+        "pos": [0, 0.024, 0],
+        "radius": 0.0515,
+        "height": 0.008,
+        "color": "#b8241c",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "name": "lid",
+        "group": "lid",
+        "pos": [0, 0.033, 0],
+        "radius": 0.0508,
+        "height": 0.01,
+        "color": "#2f5a8a",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "name": "gold ring",
+        "group": "lid",
+        "pos": [0, 0.0385, 0],
+        "radius": 0.044,
+        "height": 0.001,
+        "color": "#c8a24b",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "name": "blue field",
+        "group": "lid",
+        "pos": [0, 0.0395, 0],
+        "radius": 0.04,
+        "height": 0.001,
+        "color": "#2f5a8a",
+        "sides": 12
+      },
+      {
+        "type": "box",
+        "name": "fish",
+        "group": "lid",
+        "pos": [0, 0.0405, 0],
+        "size": [0.05, 0.001, 0.009],
+        "color": "#c8a24b"
+      },
+      {
+        "type": "cylinder",
+        "name": "snout",
+        "group": "lid",
+        "pos": [-0.031, 0.0405, 0],
+        "radius": 0.0045,
+        "radiusTop": 0,
+        "height": 0.014,
+        "color": "#c8a24b",
+        "sides": 3,
+        "roll": 90
+      },
+      {
+        "type": "box",
+        "name": "tail",
+        "group": "lid",
+        "pos": [0.03, 0.0405, -0.005],
+        "size": [0.014, 0.001, 0.004],
+        "color": "#c8a24b",
+        "yaw": 35
+      },
+      {
+        "type": "box",
+        "name": "tail",
+        "group": "lid",
+        "pos": [0.03, 0.0405, 0.005],
+        "size": [0.014, 0.001, 0.004],
+        "color": "#c8a24b",
+        "yaw": -35
+      },
+      {
+        "type": "box",
+        "name": "name",
+        "group": "lid",
+        "pos": [0, 0.0405, 0.022],
+        "size": [0.04, 0.001, 0.005],
+        "color": "#c8a24b"
+      },
+      {
+        "type": "box",
+        "name": "grade",
+        "group": "lid",
+        "pos": [0, 0.0405, -0.022],
+        "size": [0.02, 0.001, 0.004],
+        "color": "#c43a2a"
+      }
+    ]
+  }
+}

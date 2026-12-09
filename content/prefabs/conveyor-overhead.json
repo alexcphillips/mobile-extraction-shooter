@@ -1,0 +1,55 @@
+{
+  "formatVersion": 3,
+  "id": "conveyor-overhead",
+  "name": "Overhead conveyor",
+  "tags": ["industrial"],
+  "instanced": true,
+  "colors": {
+    "frame": "#6d7a86",
+    "belt": "#2b2d33",
+    "leg": "#4a5058",
+    "guard": "#c9a227",
+    "tote": "#3f6f8f",
+    "carton": "#a88a5f"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 2.75, 0], "size": [3.0, 0.3, 0.86], "color": "frame" },
+    {
+      "type": "box",
+      "pos": [0, 3.05, 0],
+      "size": [2.98, 0.03, 0.66],
+      "color": "belt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.05, -0.4],
+      "size": [3.0, 0.12, 0.06],
+      "color": "guard",
+      "collide": false
+    },
+    { "type": "box", "pos": [-1.42, 0, -0.36], "size": [0.1, 2.75, 0.1], "color": "leg" },
+    {
+      "type": "box",
+      "pos": [0, 3.05, 0.4],
+      "size": [3.0, 0.12, 0.06],
+      "color": "guard",
+      "collide": false
+    },
+    { "type": "box", "pos": [-1.42, 0, 0.36], "size": [0.1, 2.75, 0.1], "color": "leg" },
+    {
+      "type": "box",
+      "pos": [-1.42, 2.6, 0],
+      "size": [0.08, 0.1, 0.62],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 3.08, 0],
+      "size": [0.6, 0.3, 0.4],
+      "color": "tote",
+      "collide": false
+    }
+  ]
+}

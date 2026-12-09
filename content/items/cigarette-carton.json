@@ -1,0 +1,108 @@
+{
+  "formatVersion": 13,
+  "id": "cigarette-carton",
+  "name": "Cigarette carton",
+  "shortName": "Cigarettes",
+  "type": "loot",
+  "size": [1, 2],
+  "value": 3000,
+  "weight": 0.3,
+  "rarity": "uncommon",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "name": "carton",
+        "group": "carton",
+        "pos": [0, 0.135, 0],
+        "size": [0.09, 0.27, 0.05],
+        "color": "#e6e0d3"
+      },
+      {
+        "type": "box",
+        "name": "chevron",
+        "group": "print",
+        "pos": [-0.0185, 0.2, -0.0258],
+        "size": [0.046, 0.022, 0.002],
+        "color": "#b8241c",
+        "roll": 30
+      },
+      {
+        "type": "box",
+        "name": "chevron",
+        "group": "print",
+        "pos": [0.0185, 0.2, -0.026],
+        "size": [0.046, 0.022, 0.002],
+        "color": "#b8241c",
+        "roll": -30
+      },
+      {
+        "type": "box",
+        "name": "band",
+        "group": "print",
+        "pos": [0, 0.248, -0.0258],
+        "size": [0.09, 0.03, 0.002],
+        "color": "#b8241c"
+      },
+      {
+        "type": "box",
+        "name": "crest",
+        "group": "print",
+        "pos": [0, 0.155, -0.026],
+        "size": [0.022, 0.022, 0.002],
+        "color": "#c8a24b"
+      },
+      {
+        "type": "box",
+        "name": "name",
+        "group": "print",
+        "pos": [0, 0.115, -0.026],
+        "size": [0.06, 0.01, 0.002],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "name": "warning",
+        "group": "print",
+        "pos": [0, 0.045, -0.026],
+        "size": [0.08, 0.04, 0.002],
+        "color": "#f4f1e8"
+      },
+      {
+        "type": "box",
+        "name": "warning text",
+        "group": "print",
+        "pos": [0, 0.045, -0.0272],
+        "size": [0.066, 0.016, 0.001],
+        "color": "#1d1f21"
+      },
+      {
+        "type": "box",
+        "name": "tax stamp",
+        "group": "print",
+        "pos": [0.0452, 0.2, 0],
+        "size": [0.002, 0.03, 0.024],
+        "color": "#5c9a4a"
+      },
+      {
+        "type": "box",
+        "name": "pack",
+        "group": "pack",
+        "pos": [0.015, 0.285, 0.002],
+        "size": [0.055, 0.04, 0.022],
+        "color": "#e6e0d3",
+        "yaw": 6
+      },
+      {
+        "type": "box",
+        "name": "pack band",
+        "group": "pack",
+        "pos": [0.015, 0.296, 0.002],
+        "size": [0.0555, 0.012, 0.0225],
+        "color": "#b8241c",
+        "yaw": 6
+      }
+    ]
+  }
+}

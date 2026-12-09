@@ -1,0 +1,138 @@
+{
+  "formatVersion": 3,
+  "id": "box-van",
+  "name": "Box van (unloading)",
+  "tags": ["vehicle"],
+  "colors": {
+    "paint": "#d8dde0",
+    "box": "#c9ccce",
+    "dark": "#2f3337",
+    "glass": "#3a5566",
+    "trim": "#4a5058",
+    "light": "#c0503a",
+    "inside": "#8f8c86",
+    "stripe": "#2f5f8a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0.45, 2.55], "size": [2.1, 1.25, 1.5], "color": "paint" },
+    { "type": "box", "pos": [0, 1.7, 2.35], "size": [2.04, 0.8, 1.1], "color": "paint" },
+    {
+      "type": "box",
+      "pos": [0, 1.75, 2.92],
+      "size": [1.9, 0.62, 0.02],
+      "color": "glass",
+      "pitch": -8,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.03, 1.8, 2.35],
+      "size": [0.02, 0.5, 0.8],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.03, 1.8, 2.35],
+      "size": [0.02, 0.5, 0.8],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.47, 3.32],
+      "size": [2.06, 0.28, 0.04],
+      "color": "trim",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0.45, -0.725], "size": [2.1, 0.5, 4.95], "color": "box" },
+    {
+      "type": "box",
+      "pos": [0, 0.95, -0.725],
+      "size": [1.98, 0.02, 4.85],
+      "color": "inside",
+      "collide": false
+    },
+    { "type": "box", "pos": [-1.01, 0.95, -0.725], "size": [0.08, 2.05, 4.95], "color": "box" },
+    {
+      "type": "box",
+      "pos": [-1.055, 1.3, -0.425],
+      "size": [0.01, 0.3, 3.6],
+      "color": "stripe",
+      "collide": false
+    },
+    { "type": "box", "pos": [1.01, 0.95, -0.725], "size": [0.08, 2.05, 4.95], "color": "box" },
+    {
+      "type": "box",
+      "pos": [1.055, 1.3, -0.425],
+      "size": [0.01, 0.3, 3.6],
+      "color": "stripe",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 2.92, -0.725], "size": [2.1, 0.08, 4.95], "color": "box" },
+    { "type": "box", "pos": [0, 0.95, 1.71], "size": [1.94, 1.97, 0.08], "color": "box" },
+    {
+      "type": "box",
+      "pos": [0, 2.5, -2.85],
+      "size": [1.9, 0.4, 0.5],
+      "color": "trim",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0, -3.35], "size": [1.2, 0.64, 0.3], "color": "trim" },
+    { "type": "box", "pos": [0, 0, -3.65], "size": [1.2, 0.32, 0.3], "color": "trim" },
+    {
+      "type": "box",
+      "pos": [-0.85, 0.5, -3.21],
+      "size": [0.2, 0.15, 0.02],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0.5, -3.21],
+      "size": [0.2, 0.15, 0.02],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.92, 0.27, 2.4],
+      "radius": 0.42,
+      "height": 0.3,
+      "color": "dark",
+      "sides": 10,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.92, 0.27, -2.0],
+      "radius": 0.42,
+      "height": 0.3,
+      "color": "dark",
+      "sides": 10,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.92, 0.27, 2.4],
+      "radius": 0.42,
+      "height": 0.3,
+      "color": "dark",
+      "sides": 10,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.92, 0.27, -2.0],
+      "radius": 0.42,
+      "height": 0.3,
+      "color": "dark",
+      "sides": 10,
+      "roll": 90,
+      "collide": false
+    }
+  ]
+}

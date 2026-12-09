@@ -1,0 +1,148 @@
+{
+  "formatVersion": 3,
+  "id": "baggage-carousel",
+  "name": "Baggage carousel",
+  "tags": ["structure", "store"],
+  "colors": {
+    "steel": "#8d9296",
+    "belt": "#2b2d33",
+    "fin": "#b7b0a2",
+    "accent": "#1f6f78",
+    "light": "#f2f2ee",
+    "curtain": "#1d1e21",
+    "slat": "#4a4d52",
+    "rail": "#c9ccce",
+    "bag1": "#2e3a52",
+    "bag2": "#7a2e2e",
+    "bag3": "#3f4a3a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0.6],
+      "size": [2.8, 0.42, 8.8],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, 0.6],
+      "size": [2.7, 0.06, 8.7],
+      "color": "belt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -4.4],
+      "size": [2.8, 1.5, 1.2],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 0.6],
+      "size": [0.3, 1.32, 8.2],
+      "color": "fin"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.8, 2.2],
+      "size": [1.4, 0.45, 0.1],
+      "color": "accent",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 1.86, 2.26],
+      "size": [0.28, 0.3, 0.01],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, -3.79],
+      "size": [2.2, 1.1, 0.01],
+      "color": "curtain",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.481, -2.6],
+      "size": [2.7, 0.005, 0.05],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.481, -0.8],
+      "size": [2.7, 0.005, 0.05],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.481, 1.0],
+      "size": [2.7, 0.005, 0.05],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.481, 2.8],
+      "size": [2.7, 0.005, 0.05],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.481, 4.6],
+      "size": [2.7, 0.005, 0.05],
+      "color": "slat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.41, 0.38, 0.6],
+      "size": [0.04, 0.1, 8.8],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.41, 0.38, 0.6],
+      "size": [0.04, 0.1, 8.8],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0.48, -1.8],
+      "size": [0.45, 0.55, 0.25],
+      "color": "bag1",
+      "yaw": 70,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.48, 0.4],
+      "size": [0.4, 0.3, 0.6],
+      "color": "bag2",
+      "yaw": 10,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.48, 2.9],
+      "size": [0.5, 0.25, 0.7],
+      "color": "bag3",
+      "yaw": -15,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 0.48, 3.9],
+      "size": [0.35, 0.5, 0.22],
+      "color": "bag1",
+      "yaw": 95,
+      "collide": false
+    }
+  ]
+}

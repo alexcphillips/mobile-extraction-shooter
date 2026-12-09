@@ -1,0 +1,161 @@
+{
+  "formatVersion": 3,
+  "id": "evaporative-condenser",
+  "name": "Evaporative condenser",
+  "tags": ["industrial"],
+  "colors": {
+    "base": "#4a5058",
+    "casing": "#b5bcc2",
+    "louvre": "#3d4148",
+    "fan": "#2f3337",
+    "pipe": "#2f3337",
+    "seam": "#8c96a0",
+    "ladder": "#c9a227"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [3.6, 0.3, 2.2], "color": "base" },
+    { "type": "box", "pos": [0, 0.3, 0], "size": [3.5, 2.7, 2.1], "color": "casing" },
+    {
+      "type": "box",
+      "pos": [0, 0.45, -1.055],
+      "size": [3.3, 0.9, 0.02],
+      "color": "louvre",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, -1.055],
+      "size": [3.5, 0.05, 0.02],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.45, 1.055],
+      "size": [3.3, 0.9, 0.02],
+      "color": "louvre",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, 1.055],
+      "size": [3.5, 0.05, 0.02],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.85, 3.0, 0],
+      "radius": 0.75,
+      "height": 0.6,
+      "color": "casing",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.85, 3.6, 0],
+      "radius": 0.62,
+      "height": 0.02,
+      "color": "fan",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.85, 3.0, 0],
+      "radius": 0.75,
+      "height": 0.6,
+      "color": "casing",
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.85, 3.6, 0],
+      "radius": 0.62,
+      "height": 0.02,
+      "color": "fan",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.95, 2.0, -0.45],
+      "radius": 0.1,
+      "height": 0.4,
+      "color": "pipe",
+      "sides": 6,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.15, 0.0, -0.45],
+      "radius": 0.1,
+      "height": 2.3,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.95, 2.0, 0.45],
+      "radius": 0.1,
+      "height": 0.4,
+      "color": "pipe",
+      "sides": 6,
+      "roll": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.15, 0.0, 0.45],
+      "radius": 0.1,
+      "height": 2.3,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.8, 0.3, -0.25],
+      "size": [0.04, 2.8, 0.04],
+      "color": "ladder",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.8, 0.3, 0.25],
+      "size": [0.04, 2.8, 0.04],
+      "color": "ladder",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.8, 0.8, 0],
+      "size": [0.04, 0.03, 0.5],
+      "color": "ladder",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.8, 1.4, 0],
+      "size": [0.04, 0.03, 0.5],
+      "color": "ladder",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.8, 2.0, 0],
+      "size": [0.04, 0.03, 0.5],
+      "color": "ladder",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.8, 2.6, 0],
+      "size": [0.04, 0.03, 0.5],
+      "color": "ladder",
+      "collide": false
+    }
+  ]
+}

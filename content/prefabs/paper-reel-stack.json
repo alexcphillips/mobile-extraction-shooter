@@ -1,0 +1,16 @@
+{
+  "formatVersion": 3,
+  "id": "paper-reel-stack",
+  "name": "Paper reel stack",
+  "tags": ["industrial", "port"],
+  "nodes": [
+    { "type": "prefab", "prefab": "paper-reel", "pos": [-0.64, 0, -0.64] },
+    { "type": "prefab", "prefab": "paper-reel", "pos": [-0.64, 1.42, -0.64], "yaw": 20 },
+    { "type": "prefab", "prefab": "paper-reel", "pos": [0.64, 0, -0.64], "yaw": 37 },
+    { "type": "prefab", "prefab": "paper-reel", "pos": [0.64, 1.42, -0.64], "yaw": 73 },
+    { "type": "prefab", "prefab": "paper-reel", "pos": [-0.64, 0, 0.64], "yaw": 74 },
+    { "type": "prefab", "prefab": "paper-reel", "pos": [-0.64, 1.42, 0.64], "yaw": 36 },
+    { "type": "prefab", "prefab": "paper-reel", "pos": [0.64, 0, 0.64], "yaw": 21 },
+    { "type": "prefab", "prefab": "paper-reel", "pos": [0.64, 1.42, 0.64], "yaw": 89 }
+  ]
+}

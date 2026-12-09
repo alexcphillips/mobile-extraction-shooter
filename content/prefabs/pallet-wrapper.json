@@ -1,0 +1,49 @@
+{
+  "formatVersion": 3,
+  "id": "pallet-wrapper",
+  "name": "Pallet wrapper",
+  "tags": ["industrial"],
+  "colors": {
+    "base": "#4a5058",
+    "table": "#6d7a86",
+    "mast": "#c9a227",
+    "film": "#d8dde0",
+    "panel": "#2f3337"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 1.0,
+      "height": 0.1,
+      "color": "table",
+      "sides": 12
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.0, 0.05, 2.0],
+      "color": "base",
+      "collide": false
+    },
+    { "type": "box", "pos": [1.35, 0, 0], "size": [0.5, 0.14, 0.7], "color": "base" },
+    { "type": "box", "pos": [1.35, 0.14, 0], "size": [0.22, 2.55, 0.22], "color": "mast" },
+    {
+      "type": "box",
+      "pos": [1.15, 1.1, 0],
+      "size": [0.18, 0.4, 0.4],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.0, 1.05, 0],
+      "radius": 0.09,
+      "height": 0.5,
+      "color": "film",
+      "sides": 8,
+      "collide": false
+    },
+    { "type": "box", "pos": [1.35, 1.0, 0.45], "size": [0.4, 0.6, 0.25], "color": "panel" }
+  ]
+}

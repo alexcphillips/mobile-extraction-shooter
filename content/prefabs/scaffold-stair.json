@@ -1,0 +1,240 @@
+{
+  "formatVersion": 3,
+  "id": "scaffold-stair",
+  "name": "Scaffold stair tower",
+  "tags": [
+    "construction",
+    "industrial"
+  ],
+  "colors": {
+    "board": "#8a6a44",
+    "tube": "#9aa0a4",
+    "toe": "#c99a2e",
+    "tag": "#4c8a4a"
+  },
+  "nodes": [
+    {
+      "type": "stairs",
+      "pos": [
+        0,
+        0,
+        -0.6
+      ],
+      "size": [
+        1,
+        3.3,
+        4.6
+      ],
+      "color": "board",
+      "thickness": 0.12
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        3.24,
+        2.3
+      ],
+      "size": [
+        1.4,
+        0.06,
+        1.2
+      ],
+      "color": "board"
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.75,
+        0,
+        -2.9
+      ],
+      "radius": 0.04,
+      "height": 1.2,
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.75,
+        0,
+        1.7
+      ],
+      "radius": 0.04,
+      "height": 4.4,
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.75,
+        0,
+        2.9
+      ],
+      "radius": 0.04,
+      "height": 4.4,
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.75,
+        0,
+        -2.9
+      ],
+      "radius": 0.04,
+      "height": 1.2,
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.75,
+        0,
+        1.7
+      ],
+      "radius": 0.04,
+      "height": 4.4,
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.75,
+        0,
+        2.9
+      ],
+      "radius": 0.04,
+      "height": 4.4,
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.75,
+        2.575,
+        -0.6
+      ],
+      "size": [
+        0.05,
+        0.05,
+        5.661
+      ],
+      "color": "tube",
+      "collide": false,
+      "pitch": -35.655328097900316
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.75,
+        4.3,
+        2.3
+      ],
+      "size": [
+        0.05,
+        0.05,
+        1.2
+      ],
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.75,
+        3.3,
+        2.3
+      ],
+      "size": [
+        0.04,
+        0.15,
+        1.2
+      ],
+      "color": "toe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.75,
+        2.575,
+        -0.6
+      ],
+      "size": [
+        0.05,
+        0.05,
+        5.661
+      ],
+      "color": "tube",
+      "collide": false,
+      "pitch": -35.655328097900316
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.75,
+        4.3,
+        2.3
+      ],
+      "size": [
+        0.05,
+        0.05,
+        1.2
+      ],
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.75,
+        3.3,
+        2.3
+      ],
+      "size": [
+        0.04,
+        0.15,
+        1.2
+      ],
+      "color": "toe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        4.3,
+        1.7
+      ],
+      "size": [
+        1.5,
+        0.05,
+        0.05
+      ],
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.79,
+        1.2,
+        1.7
+      ],
+      "size": [
+        0.02,
+        0.3,
+        0.4
+      ],
+      "color": "tag",
+      "collide": false
+    }
+  ]
+}

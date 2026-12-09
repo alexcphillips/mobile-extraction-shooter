@@ -1,0 +1,58 @@
+{
+  "formatVersion": 13,
+  "id": "ferry-server-room-key",
+  "name": "Ferry Terminal booking server room key",
+  "shortName": "Server room key",
+  "type": "key",
+  "size": [1, 1],
+  "value": 35000,
+  "weight": 0.03,
+  "rarity": "rare",
+  "uses": 3,
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0, 0.05],
+        "size": [0.05, 0.008, 0.012],
+        "color": "#a9acb0"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0, 0.012],
+        "size": [0.05, 0.008, 0.012],
+        "color": "#a9acb0"
+      },
+      {
+        "type": "box",
+        "pos": [-0.019, 0, 0.031],
+        "size": [0.012, 0.008, 0.026],
+        "color": "#a9acb0"
+      },
+      {
+        "type": "box",
+        "pos": [0.019, 0, 0.031],
+        "size": [0.012, 0.008, 0.026],
+        "color": "#a9acb0"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0, -0.03],
+        "size": [0.01, 0.008, 0.07],
+        "color": "#a9acb0"
+      },
+      {
+        "type": "box",
+        "pos": [0.006, 0, -0.055],
+        "size": [0.016, 0.008, 0.02],
+        "color": "#a9acb0"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0, 0.085],
+        "size": [0.04, 0.004, 0.05],
+        "color": "#5c9a4a"
+      }
+    ]
+  }
+}

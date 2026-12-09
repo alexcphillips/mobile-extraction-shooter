@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "id": "ship-crew-kit",
+  "weapons": [
+    {
+      "weight": 2,
+      "item": "mp5",
+      "spare": [120, 180],
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.4
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 1,
+          "item": "ammo-9mm"
+        },
+        {
+          "weight": 1,
+          "item": "ammo-9mm-ap"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "item": "mp-133",
+      "spare": [30, 50],
+      "ammo": [
+        {
+          "weight": 1,
+          "item": "buckshot"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "item": "aks-74u",
+      "spare": [120, 180],
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.3
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 1,
+          "item": "ammo-545x39"
+        },
+        {
+          "weight": 1,
+          "item": "ammo-545x39-pp"
+        }
+      ]
+    }
+  ],
+  "helmets": [
+    {
+      "weight": 2,
+      "item": null
+    },
+    {
+      "weight": 1,
+      "item": "steel-helmet",
+      "condition": [0.7, 1]
+    },
+    {
+      "weight": 1,
+      "item": "combat-helmet",
+      "condition": [0.7, 1]
+    }
+  ],
+  "bodyArmor": [
+    {
+      "weight": 2,
+      "item": "tactical-vest",
+      "condition": [0.7, 1]
+    },
+    {
+      "weight": 2,
+      "item": "warden-soft-armor",
+      "condition": [0.7, 1]
+    },
+    {
+      "weight": 1,
+      "item": "plate-carrier",
+      "condition": [0.7, 1]
+    }
+  ],
+  "rigs": [
+    {
+      "weight": 1,
+      "item": "m12-patrol-rig"
+    }
+  ]
+}

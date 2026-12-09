@@ -1,0 +1,187 @@
+{
+  "formatVersion": 3,
+  "id": "crab-pot-stack",
+  "name": "Crab pot stack",
+  "tags": [
+    "industrial",
+    "food"
+  ],
+  "colors": {
+    "mesh": "#4f5e56",
+    "mesh-2": "#5c6a5e",
+    "rim": "#2f3633",
+    "float": "#d08a2c",
+    "rope": "#b8a77a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        -0.6,
+        0,
+        0
+      ],
+      "size": [
+        1.1,
+        0.54,
+        1
+      ],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.6,
+        0.5,
+        0
+      ],
+      "size": [
+        1.14,
+        0.06,
+        1.04
+      ],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.6,
+        0.56,
+        0
+      ],
+      "size": [
+        1.1,
+        0.54,
+        1
+      ],
+      "color": "mesh-2"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.6,
+        1.06,
+        0
+      ],
+      "size": [
+        1.14,
+        0.06,
+        1.04
+      ],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.6,
+        1.12,
+        0
+      ],
+      "size": [
+        1.1,
+        0.54,
+        1
+      ],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -0.6,
+        1.62,
+        0
+      ],
+      "size": [
+        1.14,
+        0.06,
+        1.04
+      ],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.6,
+        0,
+        0
+      ],
+      "size": [
+        1.1,
+        0.54,
+        1
+      ],
+      "color": "mesh-2"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.6,
+        0.5,
+        0
+      ],
+      "size": [
+        1.14,
+        0.06,
+        1.04
+      ],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.6,
+        0.56,
+        0
+      ],
+      "size": [
+        1.1,
+        0.54,
+        1
+      ],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0.6,
+        1.06,
+        0
+      ],
+      "size": [
+        1.14,
+        0.06,
+        1.04
+      ],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        -0.6,
+        1.68,
+        0.1
+      ],
+      "radius": 0.18,
+      "height": 0.3,
+      "color": "float",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [
+        0.6,
+        1.12,
+        -0.1
+      ],
+      "radius": 0.3,
+      "height": 0.1,
+      "color": "rope",
+      "collide": false
+    }
+  ]
+}

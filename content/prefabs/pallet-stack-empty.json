@@ -1,0 +1,109 @@
+{
+  "formatVersion": 3,
+  "id": "pallet-stack-empty",
+  "name": "Empty pallets, stacked",
+  "tags": ["industrial"],
+  "instanced": true,
+  "colors": { "wood": "#9a7b52", "gap": "#5e4a32" },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [1.2, 2.16, 1.0], "color": "wood" },
+    {
+      "type": "box",
+      "pos": [0, 0.194, -0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.194, 0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.482, -0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.482, 0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.77, -0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.77, 0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.058, -0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.058, 0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.346, -0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.346, 0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.634, -0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.634, 0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.922, -0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.922, 0.505],
+      "size": [1.1, 0.05, 0.01],
+      "color": "gap",
+      "collide": false
+    }
+  ]
+}

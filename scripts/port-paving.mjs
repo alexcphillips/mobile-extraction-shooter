@@ -11,7 +11,7 @@
 /** The paved blocks, in the image's pixels [x0, y0, x1, y1]. */
 export const PAVED_PX = [
   [790, 150, 1045, 350], // the customs lot
-  [1092, 140, 1245, 350], // the fuel depot
+  [1063, 117, 1255, 350], // the fuel depot at its own size: road to the yard, short of the house north of it
   [1255, 100, 1640, 395], // the container yard and the docks' apron
   [1385, 30, 1632, 100], // the crane pier and the north quay
   [1590, 100, 2090, 400], // the cargo docks, out to the quay
@@ -21,6 +21,8 @@ export const PAVED_PX = [
   [1120, 660, 1525, 892], // the harbor offices and their quay
   [1525, 640, 1900, 960], // the storage sheds and their pier
   [1600, 400, 2090, 700], // the shipyard and the east pier
+  [1555, 395, 1610, 640], // the shipyard's west apron, from the cross road to its delivery door
+  [2015, 560, 2135, 680], // the quay built out for the slipway (gen-port.mjs's RECLAIM)
   [1121, 880, 1290, 1130], // the south road's quay and the extraction's piers, from the road's east verge
 ];
 

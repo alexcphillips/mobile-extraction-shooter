@@ -1,0 +1,94 @@
+{
+  "formatVersion": 3,
+  "id": "ice-machine",
+  "name": "Flake ice machine",
+  "tags": ["industrial", "port"],
+  "colors": {
+    "bin": "#c9ccce",
+    "steel": "#a7adb2",
+    "dark": "#3d4148",
+    "louver": "#5a5f63",
+    "shovel": "#2f5f8a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [1.3, 1.2, 1.0], "color": "bin" },
+    {
+      "type": "box",
+      "pos": [0, 0.06, 0.5],
+      "size": [1.22, 0.06, 0.02],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.55, 0.501],
+      "size": [0.8, 0.5, 0.02],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.2, 0],
+      "size": [1.3, 0.04, 1.0],
+      "color": "dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 1.24, -0.05], "size": [1.1, 0.9, 0.86], "color": "steel" },
+    {
+      "type": "box",
+      "pos": [0, 1.45, 0.385],
+      "size": [0.8, 0.04, 0.02],
+      "color": "louver",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, 0.385],
+      "size": [0.8, 0.04, 0.02],
+      "color": "louver",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.75, 0.385],
+      "size": [0.8, 0.04, 0.02],
+      "color": "louver",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.9, 0.385],
+      "size": [0.8, 0.04, 0.02],
+      "color": "louver",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 2.14, -0.3],
+      "size": [0.08, 0.06, 0.4],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 2.14, -0.5],
+      "size": [0.08, 0.06, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.67, 0.3, 0.1],
+      "size": [0.02, 0.9, 0.05],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.67, 0.12, 0.1],
+      "size": [0.02, 0.22, 0.25],
+      "color": "shovel",
+      "collide": false
+    }
+  ]
+}

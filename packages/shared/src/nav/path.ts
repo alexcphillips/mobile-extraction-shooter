@@ -1,6 +1,7 @@
 import { MOVEMENT } from '../sim/movement';
 import { CellWalk } from '../world/grid';
 import { DIR_Q, DIR_R, type NavGrid } from './nav-grid';
+import { REGIONS } from './regions';
 
 /**
  * found: the path reaches the goal. partial: the goal can't be reached (or the search
@@ -15,6 +16,11 @@ export const MAX_EXPAND = 20000;
  * MOVEMENT.wadeSpeed, so the cost is the time. Only raises costs, so the estimate holds.
  */
 const WADE_COST = 1 / MOVEMENT.wadeSpeed;
+/**
+ * A meter climbed on a ladder costs this much (2026-12-08): climbing is at
+ * MOVEMENT.climbSpeed against walking's walkSpeed. Over 1, so the estimate holds.
+ */
+const LADDER_COST = MOVEMENT.walkSpeed / MOVEMENT.climbSpeed;
 /** Smoothing tries to skip at most this many nodes in one straight line. */
 const MAX_SKIP = 64;
 
@@ -38,8 +44,8 @@ function scratchFor(nav: NavGrid): Scratch {
   let s = scratches.get(nav);
   if (!s) {
     const n = nav.nodeCount;
-    // Each expansion pushes at most 8 entries.
-    const heap = MAX_EXPAND * 8 + 8;
+    // Each expansion pushes at most 8 entries, and one more per ladder end (a few).
+    const heap = MAX_EXPAND * 10 + 8;
     s = {
       g: new Float32Array(n),
       parent: new Int32Array(n),
@@ -78,6 +84,13 @@ let goalX = 0;
 let goalY = 0;
 let goalZ = 0;
 
+/** In a corridor, the estimate along its route; else straight to the goal. */
+function guide(nav: NavGrid, n: number, corridor: boolean): number {
+  return corridor
+    ? nav.regions.toGoal(n, nav.nodeX(n), nav.nodeY(n), nav.nodeZ(n))
+    : estimate(nav, n);
+}
+
 /** Octile distance across, plus the climb. Never more than the real cost. */
 function estimate(nav: NavGrid, n: number): number {
   const dx = Math.abs(nav.nodeX(n) - goalX);
@@ -107,10 +120,6 @@ export function findPath(
   out.length = 0;
   if (from < 0 || to < 0) return 'none';
   const s = scratchFor(nav);
-  s.search++;
-  s.size = 0;
-  const cs = nav.cellSize;
-  const diagonal = cs * Math.SQRT2;
   goalX = nav.nodeX(to);
   goalY = nav.nodeY(to);
   goalZ = nav.nodeZ(to);
@@ -119,10 +128,53 @@ export function findPath(
   const weight = reachable ? greed : Math.max(2, greed);
   const shun = avoid && avoid.spots.length > 0 ? avoid : undefined;
 
+  // A long way plans on the coarse graph first and keeps to its corridor (DS-4); a short
+  // one searches as it always has. Should the corridor not do (a door locked since the
+  // components were numbered), it searches as before too.
+  const routed =
+    reachable &&
+    estimate(nav, from) >= REGIONS.nearPath &&
+    nav.regions.route(from, to, goalX, goalY, goalZ, shun) >= REGIONS.longPath;
+  let reached =
+    routed && search(nav, s, from, to, limit, Math.max(weight, REGIONS.greed), shun, true);
+  if (!reached) reached = search(nav, s, from, to, limit, weight, shun, false);
+
+  const end = reached ? to : bestNode;
+  let len = 0;
+  for (let n = end; n >= 0 && len < s.chain.length; n = s.parent[n]!) s.chain[len++] = n;
+  s.chain.subarray(0, len).reverse();
+  smooth(nav, s, len, out, shun, routed);
+  if (reached) return 'found';
+  return end === from ? 'none' : 'partial';
+}
+
+// The closest node to the goal the last search reached, for a partial path.
+let bestNode = 0;
+
+/**
+ * One A* run from `from`, at most limit expansions. With corridor, only through the nodes
+ * in the regions the last route marked. True if it reached `to`; else bestNode is the
+ * closest it got. Either way the chain back is in s.parent.
+ */
+function search(
+  nav: NavGrid,
+  s: Scratch,
+  from: number,
+  to: number,
+  limit: number,
+  weight: number,
+  shun: Avoid | undefined,
+  corridor: boolean,
+): boolean {
+  s.search++;
+  s.size = 0;
+  const cs = nav.cellSize;
+  const diagonal = cs * Math.SQRT2;
+  const regions = nav.regions;
   s.g[from] = 0;
   s.parent[from] = -1;
   s.seen[from] = s.search;
-  push(s, from, estimate(nav, from));
+  push(s, from, 0);
   let best = from;
   let bestH = Infinity;
   let expanded = 0;
@@ -145,25 +197,37 @@ export function findPath(
     for (let d = 0; d < 8; d++) {
       const m = nav.neighbor(n, d);
       if (m < 0 || s.closed[m] === s.search) continue;
+      if (corridor && !regions.inCorridor(m)) continue;
       const across = (d < 4 ? cs : diagonal) * (nav.wading[m] ? WADE_COST : 1);
       let g = s.g[n]! + across + Math.abs(nav.nodeY(m) - hn);
-      if (shun && near(shun, nav.nodeX(m), nav.nodeY(m), nav.nodeZ(m))) g += shun.cost;
+      if (shun && nearAvoid(shun, nav.nodeX(m), nav.nodeY(m), nav.nodeZ(m))) g += shun.cost;
       if (s.seen[m] === s.search && g >= s.g[m]!) continue;
       if (s.size >= s.heap.length) break search;
       s.seen[m] = s.search;
       s.g[m] = g;
       s.parent[m] = n;
-      push(s, m, g + weight * estimate(nav, m));
+      push(s, m, g + weight * guide(nav, m, corridor));
     }
+    // Up or down a ladder: across to its other end, and the climb at climbing speed.
+    const ladder = nav.ladderNeighbors(n);
+    if (ladder)
+      for (const m of ladder) {
+        if (s.closed[m] === s.search) continue;
+        if (corridor && !regions.inCorridor(m)) continue;
+        const g =
+          s.g[n]! +
+          Math.hypot(nav.nodeX(m) - nav.nodeX(n), nav.nodeZ(m) - nav.nodeZ(n)) +
+          Math.abs(nav.nodeY(m) - hn) * LADDER_COST;
+        if (s.seen[m] === s.search && g >= s.g[m]!) continue;
+        if (s.size >= s.heap.length) break search;
+        s.seen[m] = s.search;
+        s.g[m] = g;
+        s.parent[m] = n;
+        push(s, m, g + weight * guide(nav, m, corridor));
+      }
   }
-
-  const end = reached ? to : best;
-  let len = 0;
-  for (let n = end; n >= 0 && len < s.chain.length; n = s.parent[n]!) s.chain[len++] = n;
-  s.chain.subarray(0, len).reverse();
-  smooth(nav, s, len, out, shun);
-  if (reached) return 'found';
-  return end === from ? 'none' : 'partial';
+  bestNode = best;
+  return reached;
 }
 
 function push(s: Scratch, n: number, f: number): void {
@@ -199,7 +263,7 @@ function pop(s: Scratch): number {
 }
 
 /** Whether a spot to avoid is within reach of a body standing at (x, y, z). */
-function near(avoid: Avoid, x: number, y: number, z: number): boolean {
+export function nearAvoid(avoid: Avoid, x: number, y: number, z: number): boolean {
   const r2 = avoid.radius * avoid.radius;
   for (const p of avoid.spots) {
     const up = p.y - y;
@@ -241,19 +305,47 @@ function dryLine(nav: NavGrid, s: Scratch, i: number, k: number): boolean {
   return !nav.wading[s.chain[i]!] && !nav.wading[s.chain[k]!];
 }
 
-function smooth(nav: NavGrid, s: Scratch, len: number, out: number[], avoid?: Avoid): void {
+/**
+ * Walks the chain, skipping as far ahead in a straight line as it can. One node further at
+ * a time; or, with gallop (a long path's, DS-4), twice as far each try and then back by
+ * halves, about a sixth of the line walks. It may then skip past a node a step at a time
+ * would have stopped at, still only along a line that's walkable.
+ */
+function smooth(
+  nav: NavGrid,
+  s: Scratch,
+  len: number,
+  out: number[],
+  avoid: Avoid | undefined,
+  gallop: boolean,
+): void {
+  const can = (i: number, k: number): boolean =>
+    straight(nav, s.walk, s.chain[i]!, s.chain[k]!, dryLine(nav, s, i, k)) &&
+    !(avoid && crosses(nav, avoid, s.chain[i]!, s.chain[k]!));
   let n = s.chain[0]!;
   out.push(nav.nodeX(n), nav.nodeY(n), nav.nodeZ(n));
   let i = 0;
   while (i < len - 1) {
     let j = i + 1;
-    while (
-      j + 1 < len &&
-      j + 1 - i <= MAX_SKIP &&
-      straight(nav, s.walk, s.chain[i]!, s.chain[j + 1]!, dryLine(nav, s, i, j + 1)) &&
-      !(avoid && crosses(nav, avoid, s.chain[i]!, s.chain[j + 1]!))
-    )
-      j++;
+    if (gallop) {
+      const last = Math.min(len - 1, i + MAX_SKIP);
+      let step = 1;
+      let bad = last + 1;
+      while (j < last) {
+        const k = Math.min(last, j + step);
+        if (!can(i, k)) {
+          bad = k;
+          break;
+        }
+        j = k;
+        step *= 2;
+      }
+      while (bad - j > 1) {
+        const k = (j + bad) >> 1;
+        if (can(i, k)) j = k;
+        else bad = k;
+      }
+    } else while (j + 1 < len && j + 1 - i <= MAX_SKIP && can(i, j + 1)) j++;
     n = s.chain[j]!;
     out.push(nav.nodeX(n), nav.nodeY(n), nav.nodeZ(n));
     i = j;

@@ -1,0 +1,167 @@
+{
+  "formatVersion": 13,
+  "id": "tinned-rations",
+  "name": "Tinned rations",
+  "shortName": "Rations",
+  "type": "loot",
+  "size": [1, 1],
+  "value": 500,
+  "weight": 0.5,
+  "rarity": "common",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "name": "can",
+        "group": "can",
+        "pos": [0, 0.05, 0],
+        "radius": 0.042,
+        "height": 0.088,
+        "color": "#5a6340",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "rim",
+        "group": "can",
+        "pos": [0, 0.004, 0],
+        "radius": 0.0435,
+        "height": 0.008,
+        "color": "#8d8f91",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "rim",
+        "group": "can",
+        "pos": [0, 0.096, 0],
+        "radius": 0.0435,
+        "height": 0.008,
+        "color": "#8d8f91",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "label",
+        "group": "can",
+        "pos": [0, 0.05, 0],
+        "radius": 0.0425,
+        "height": 0.044,
+        "color": "#e6e0d3",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "name": "label text",
+        "group": "can",
+        "pos": [0, 0.056, -0.0414],
+        "size": [0.024, 0.012, 0.002],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "name": "label text",
+        "group": "can",
+        "pos": [0, 0.04, -0.0414],
+        "size": [0.018, 0.005, 0.002],
+        "color": "#a8483a"
+      },
+      {
+        "type": "cylinder",
+        "name": "lid",
+        "group": "lid",
+        "pos": [0, 0.1, 0],
+        "radius": 0.037,
+        "height": 0.002,
+        "color": "#a6a8aa",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "name": "pull ring",
+        "group": "lid",
+        "pos": [0.008, 0.1025, 0],
+        "size": [0.01118, 0.002, 0.003],
+        "color": "#c9cbcd",
+        "yaw": 0
+      },
+      {
+        "type": "box",
+        "name": "pull ring",
+        "group": "lid",
+        "pos": [0.01649, 0.1025, -0.00351],
+        "size": [0.01118, 0.002, 0.003],
+        "color": "#c9cbcd",
+        "yaw": 45
+      },
+      {
+        "type": "box",
+        "name": "pull ring",
+        "group": "lid",
+        "pos": [0.02, 0.1025, -0.012],
+        "size": [0.01118, 0.002, 0.003],
+        "color": "#c9cbcd",
+        "yaw": 90
+      },
+      {
+        "type": "box",
+        "name": "pull ring",
+        "group": "lid",
+        "pos": [0.01649, 0.1025, -0.02049],
+        "size": [0.01118, 0.002, 0.003],
+        "color": "#c9cbcd",
+        "yaw": 135
+      },
+      {
+        "type": "box",
+        "name": "pull ring",
+        "group": "lid",
+        "pos": [0.008, 0.1025, -0.024],
+        "size": [0.01118, 0.002, 0.003],
+        "color": "#c9cbcd",
+        "yaw": 180
+      },
+      {
+        "type": "box",
+        "name": "pull ring",
+        "group": "lid",
+        "pos": [-0.00049, 0.1025, -0.02049],
+        "size": [0.01118, 0.002, 0.003],
+        "color": "#c9cbcd",
+        "yaw": 225
+      },
+      {
+        "type": "box",
+        "name": "pull ring",
+        "group": "lid",
+        "pos": [-0.004, 0.1025, -0.012],
+        "size": [0.01118, 0.002, 0.003],
+        "color": "#c9cbcd",
+        "yaw": 270
+      },
+      {
+        "type": "box",
+        "name": "pull ring",
+        "group": "lid",
+        "pos": [-0.00049, 0.1025, -0.00351],
+        "size": [0.01118, 0.002, 0.003],
+        "color": "#c9cbcd",
+        "yaw": 315
+      },
+      {
+        "type": "box",
+        "name": "tab",
+        "group": "lid",
+        "pos": [0, 0.1025, 0],
+        "size": [0.01, 0.002, 0.014],
+        "color": "#c9cbcd"
+      }
+    ]
+  }
+}

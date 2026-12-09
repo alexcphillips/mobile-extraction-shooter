@@ -391,7 +391,7 @@ export function buildEastEnd(h, s) {
     lampX('sh-lamp-s', 213, SHB.z1 + 0.12),
     box(211.2, 36.6, 214.0, 37.3, SHB.fl, SHB.fl + 0.95, C.timber, { id: 'sh-bench' }),
     at('toolbox', 212.0, 36.95, SHB.fl + 0.95, { id: 'sh-toolbox', yaw: 180 }),
-    spot('sh-bench-loose', 213.3, SHB.fl + 0.95, 36.95, 'sawmill-tools', 0.3),
+    spot('sh-bench-loose', 213.3, SHB.fl + 0.95, 36.95, 'hand-tools', 0.3),
     // the tool rack on the west wall: a board, picks and shovels hung on it (drawn)
     drawn(SHB.x0 + 0.2, 39.4, SHB.x0 + 0.24, 40.5, SHB.fl + 0.9, SHB.fl + 2.0, C.timber, {
       id: 'sh-tool-rack',
@@ -488,7 +488,7 @@ export function buildEastEnd(h, s) {
   ];
   yard.push(
     // The section house (a room since 2026-11-17, it was the solid shed): the track crew's
-    // bench with a toolbox and a loose spot (`sawmill-tools`), the tool rack, a keg of
+    // bench with a toolbox and a loose spot (`hand-tools`), the tool rack, a keg of
     // spikes, a stove. Doors south (to the yard) and east, windows north and west.
     ...sectionHouse,
     box(220.5, 39.2, 226.5, 40.4, 0, 0.75, C['timber-dark'], { id: 'rail-rack' }),
@@ -754,7 +754,7 @@ export function buildEastEnd(h, s) {
     box(264.2, PIT.z0 + 0.4, 265.0, PIT.z1 - 0.4, -1.4, -0.5, C.hazard, { id: 'es-pit-jack' }),
     drawn(264.45, 62.7, 264.75, 63.3, -0.5, -0.2, C['steel-dark'], { id: 'es-pit-jack-head' }),
     at('toolbox', 266.6, 62.62, -1.4, { id: 'es-pit-toolbox' }),
-    spot('es-pit-tray', 255.5, -1.4, 63.0, 'millwright', 0.3),
+    spot('es-pit-tray', 255.5, -1.4, 63.0, 'machine-parts', 0.3),
     // the switcher on road 2, its wheels on the floor's rails; the driver's grip in the cab
     at('switcher-loco', 260, R2, -0.25, { id: 'es-switcher' }),
     spot('es-cab-grip', 255.6, 1.05, 67.6, 'rail-cargo', 0.35),
@@ -914,7 +914,7 @@ export function buildEastEnd(h, s) {
       sides: 10,
       color: C.dark,
     })),
-    spot('sb-lathe-spot', 258.95, 0.95, 74.6, 'millwright', 0.4),
+    spot('sb-lathe-spot', 258.95, 0.95, 74.6, 'machine-parts', 0.4),
     box(253.4, 75.3, 254.6, 76.7, 0, 0.85, esDark, { id: 'sb-forge' }),
     drawn(253.6, 75.5, 254.4, 76.5, 0.85, 0.88, C.rust, { id: 'sb-forge-coals' }),
     drawn(253.3, 75.2, 254.7, 76.8, 1.9, 2.3, C.dark, { id: 'sb-forge-hood', top: [0.5, 0.5] }),

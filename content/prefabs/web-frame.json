@@ -1,0 +1,222 @@
+{
+  "formatVersion": 3,
+  "id": "web-frame",
+  "name": "Ship web frame",
+  "tags": [
+    "industrial",
+    "construction"
+  ],
+  "colors": {
+    "primer": "#7d4636",
+    "flange": "#6a3a2d",
+    "stand": "#55595d",
+    "mark": "#d8d4c8"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [
+        -1.9,
+        0.3,
+        0
+      ],
+      "size": [
+        2.2,
+        3.3,
+        0.15
+      ],
+      "color": "primer"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.9,
+        0.3,
+        0
+      ],
+      "size": [
+        2.2,
+        3.3,
+        0.15
+      ],
+      "color": "primer"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "size": [
+        1.6,
+        0.9,
+        0.15
+      ],
+      "color": "primer"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        2.3,
+        0
+      ],
+      "size": [
+        1.6,
+        1.3,
+        0.15
+      ],
+      "color": "primer"
+    },
+    {
+      "type": "box",
+      "pos": [
+        0,
+        3.6,
+        0
+      ],
+      "size": [
+        6.1,
+        0.08,
+        0.5
+      ],
+      "color": "flange"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -1.9,
+        0.3,
+        0.178
+      ],
+      "size": [
+        0.12,
+        3.3,
+        0.205
+      ],
+      "color": "flange"
+    },
+    {
+      "type": "box",
+      "pos": [
+        1.9,
+        0.3,
+        0.178
+      ],
+      "size": [
+        0.12,
+        3.3,
+        0.205
+      ],
+      "color": "flange"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -2.4,
+        0,
+        0
+      ],
+      "size": [
+        0.6,
+        0.3,
+        1.8
+      ],
+      "color": "stand"
+    },
+    {
+      "type": "box",
+      "pos": [
+        -2.4,
+        0.3,
+        -0.7
+      ],
+      "size": [
+        0.1,
+        1.3,
+        0.1
+      ],
+      "color": "stand",
+      "collide": false,
+      "pitch": 30
+    },
+    {
+      "type": "box",
+      "pos": [
+        -2.4,
+        0.3,
+        0.7
+      ],
+      "size": [
+        0.1,
+        1.3,
+        0.1
+      ],
+      "color": "stand",
+      "collide": false,
+      "pitch": -30
+    },
+    {
+      "type": "box",
+      "pos": [
+        2.4,
+        0,
+        0
+      ],
+      "size": [
+        0.6,
+        0.3,
+        1.8
+      ],
+      "color": "stand"
+    },
+    {
+      "type": "box",
+      "pos": [
+        2.4,
+        0.3,
+        -0.7
+      ],
+      "size": [
+        0.1,
+        1.3,
+        0.1
+      ],
+      "color": "stand",
+      "collide": false,
+      "pitch": 30
+    },
+    {
+      "type": "box",
+      "pos": [
+        2.4,
+        0.3,
+        0.7
+      ],
+      "size": [
+        0.1,
+        1.3,
+        0.1
+      ],
+      "color": "stand",
+      "collide": false,
+      "pitch": -30
+    },
+    {
+      "type": "box",
+      "pos": [
+        -2.35,
+        2.6,
+        0.08
+      ],
+      "size": [
+        0.7,
+        0.5,
+        0.01
+      ],
+      "color": "mark",
+      "collide": false
+    }
+  ]
+}
