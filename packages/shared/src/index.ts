@@ -122,6 +122,8 @@ export {
   type GlassEvent,
 } from './sim/glass';
 export { MOVEMENT, fitLean, moveCharacter, separateCharacters } from './sim/movement';
+export { predictOwn, restoreOwn, saveOwn, type OwnState } from './sim/predict';
+export { REWIND_TICKS, Rewind } from './sim/rewind';
 export {
   DOOR,
   createDoors,
@@ -932,6 +934,7 @@ export {
 export { cantUpgrade, moduleLevel, sameHangar, upgradeCost, upgradeModule } from './hangar';
 export { findInStash, plainItem, stashCount, takeFromStash, takeOneFromStash } from './stash';
 export { pickHost } from './coop/host';
+export { Cushion } from './net/cushion';
 export { apply, diff, strip, type Patch } from './net/sync';
 export { gunRecoil } from './sim/recoil';
 export {

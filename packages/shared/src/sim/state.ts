@@ -396,6 +396,14 @@ export interface PlayerInput {
   looting?: string | null;
   /** Investigate the quest marker in reach (session 14b): a press. */
   investigate?: boolean;
+  /**
+   * A co-op guest's count of its inputs (docs/coop.md, C6). Its shots' spread and kick are
+   * rolled from it, and its sway timed by it, so the guest can work them out ahead of the
+   * host and get the same. Left out (solo, the host), they come from the state.
+   */
+  seed?: number;
+  /** The host's tick a co-op guest was looking at, which its shots are judged by (Rewind). */
+  seen?: number;
 }
 
 /**

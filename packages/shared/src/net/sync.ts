@@ -73,9 +73,11 @@ export function diff(
     if (!o && !d) return undefined;
     return d ? (o ? { o, d } : { d }) : { o: o! };
   }
-  // Numbers that are both NaN are the same.
-  if (typeof prev === 'number' && typeof next === 'number' && prev !== prev && next !== next)
-    return undefined;
+  if (typeof prev === 'number' && typeof next === 'number') {
+    const n = rounded(next);
+    // Numbers that are both NaN are the same.
+    return n === prev || (prev !== prev && n !== n) ? undefined : { $: n };
+  }
   return { $: strip(next, omit) };
 }
 
@@ -98,9 +100,18 @@ function diffKeyed(prev: Json[], next: Json[], omit: ReadonlySet<string>): Patch
 
 const NONE: ReadonlySet<string> = new Set();
 
-/** A deep copy without the omitted keys, for a value sent whole. */
+/**
+ * Numbers are sent to four decimals (a tenth of a millimeter): the rest of a float's
+ * digits would be most of the traffic, and a change too small to show isn't sent at all.
+ */
+function rounded(n: number): number {
+  return Number.isInteger(n) ? n : Math.round(n * 1e4) / 1e4;
+}
+
+/** A deep copy without the omitted keys and with numbers rounded, for a value sent whole. */
 export function strip<T>(value: T, omit: ReadonlySet<string> = NONE): T {
   if (Array.isArray(value)) return value.map((v: unknown) => strip(v, omit)) as T;
+  if (typeof value === 'number') return rounded(value) as T;
   if (!isObject(value)) return value;
   const out: Json = {};
   for (const key in value)

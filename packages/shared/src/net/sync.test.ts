@@ -49,6 +49,12 @@ describe('state sync', () => {
     expect(strip({ a: undefined, b: 2 })).toEqual({ b: 2 });
   });
 
+  it('sends numbers to four decimals, and not a change smaller than that', () => {
+    expect(strip({ x: 1.23456789, n: 3 })).toEqual({ x: 1.2346, n: 3 });
+    expect(diff({ x: 1.2346 }, { x: 1.23461 })).toBeUndefined();
+    expect(diff({ x: 1.2346 }, { x: 1.2351789 })).toEqual({ o: { x: { $: 1.2352 } } });
+  });
+
   it('sends nothing when nothing changed', () => {
     const s = { a: [1, { b: 2 }], c: [{ id: 1, x: 1 }] };
     expect(diff(s, JSON.parse(JSON.stringify(s)))).toBeUndefined();

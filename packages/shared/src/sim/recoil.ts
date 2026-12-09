@@ -165,7 +165,7 @@ export function recoilScale(c: Character): number {
  * never) the kick along angle only tops the gun back up to where that round left it.
  */
 export function kickRecoil(
-  state: SimState,
+  state: Pick<SimState, 'rng'>,
   c: Character,
   up: number,
   side: number,

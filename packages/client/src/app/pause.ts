@@ -1,16 +1,24 @@
 /**
- * Why the game is paused. Solo raids stop the clock; co-op (later) won't be able to.
+ * Why the game is paused. Solo raids stop the clock; a party raid goes on (`live`), since
+ * it would stop for everyone.
  */
 export type PauseReason = 'portrait' | 'menu' | 'hidden' | 'ended';
 
 type Listener = (paused: boolean) => void;
 
 class Pause {
+  /** In a party raid: only its end stops the clock. */
+  live = false;
   private readonly reasons = new Set<PauseReason>();
   private readonly listeners = new Set<Listener>();
 
   get paused(): boolean {
     return this.reasons.size > 0;
+  }
+
+  /** Whether the raid's clock is stopped. */
+  get stopped(): boolean {
+    return this.live ? this.reasons.has('ended') : this.paused;
   }
 
   set(reason: PauseReason, on: boolean): void {

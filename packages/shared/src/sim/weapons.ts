@@ -30,7 +30,7 @@ import {
   type WeaponDef,
 } from '../content/items';
 import { addItem, removeAt, type Grid, type Item } from '../inventory/grid';
-import { nextFloat } from '../rng';
+import { createRng, nextFloat, type Rng } from '../rng';
 import { TICK_SECONDS } from '../tick';
 import { createRayHit, type CollisionWorld } from '../world/collision-world';
 import { HEALTH, badlyHurt, brokenArms, shootCharacter, type Wound } from './health';
@@ -296,6 +296,8 @@ export interface ShotEvent {
    * first and for ordinary rounds. Sounds and muzzle flashes go with pellet 0 only.
    */
   pellet: number;
+  /** A co-op guest's shot: the input that fired it (PlayerInput.seed). */
+  seed?: number;
 }
 
 // Scratch for working out stats, so a tick allocates nothing.
@@ -698,7 +700,7 @@ function armScale(c: Character, perArm: number): number {
  * sway (HANDLING); the lag when turning follows its aim time.
  */
 function updateSway(
-  state: SimState,
+  tick: number,
   c: Character,
   aimTime: number,
   handling: number,
@@ -718,7 +720,7 @@ function updateSway(
   const lagPitch = ((c.lagPitch ?? 0) - tilt) * keep;
   c.lagYaw = Math.max(-MAX_LAG_YAW, Math.min(MAX_LAG_YAW, lagYaw));
   c.lagPitch = Math.max(-MAX_LAG_PITCH, Math.min(MAX_LAG_PITCH, lagPitch));
-  const t = state.tick * DT;
+  const t = tick * DT;
   const moving = Math.min(1, Math.hypot(c.vx, c.vz) / SWAY_WALK_SPEED);
   // Feeling hurt (PS-1): broken arms, low stamina and being badly hurt. Painkillers
   // (planned, not built) will hide the arms and the tremor while they last.
@@ -793,13 +795,16 @@ export function updateWeapon(
   input: PlayerInput | undefined,
   world: CollisionWorld,
   items: ItemDb,
+  /** A co-op guest running ahead (sim/predict.ts): shots only look, and reloads don't finish. */
+  predict = false,
 ): void {
   const w = heldWeapon(c);
+  const swayTick = input?.seed ?? state.tick;
   if (!w) {
     c.aim = 0;
     c.aimMove = 1;
     c.raised = c.sprinting ? 0 : 1;
-    updateSway(state, c, UNARMED_AIM_TIME, HANDLING.swayAt, false);
+    updateSway(swayTick, c, UNARMED_AIM_TIME, HANDLING.swayAt, false);
     settleRecoil(c, RECOIL.unarmedSnap, RECOIL.unarmedRecovery, false);
     return;
   }
@@ -828,7 +833,7 @@ export function updateWeapon(
   // Using a med lowers the gun.
   const aiming = !!input?.aim && free && !c.using;
   c.aim = Math.max(0, Math.min(1, c.aim + (aiming ? aimStep : -aimStep)));
-  updateSway(state, c, s.aimTime, s.points.handling, aiming, !!input?.breathe);
+  updateSway(swayTick, c, s.aimTime, s.points.handling, aiming, !!input?.breathe);
   if (input?.sight) switchSight(w, items);
   if (input?.laser) toggleLaser(w, items);
 
@@ -840,7 +845,11 @@ export function updateWeapon(
       w.reloading = Math.max(DT, w.reloading - s.reloadTime * (1 - RELOAD.quick));
     }
     w.reloading -= DT;
-    if (w.reloading <= 0) finishReload(state, c, w, s, world, items);
+    if (w.reloading <= 0) {
+      // Predicting, the rounds wait for the host: nearly done until then.
+      if (predict) w.reloading = 1e-3;
+      else finishReload(state, c, w, s, world, items);
+    }
   } else if ((input?.reload || quick) && free) {
     startReload(state, c, items, w, s, input?.ammo, quick);
   }
@@ -853,9 +862,10 @@ export function updateWeapon(
     if (w.mag === 0) {
       startReload(state, c, items, w, s);
     } else if (def.fireMode === 'auto' || pulled) {
+      const rolls = input?.seed === undefined ? state : { rng: shotRng(input.seed) };
       // The epsilon stops rounding from delaying a shot by a tick.
       while (w.cooldown <= 1e-9 && w.mag > 0) {
-        fire(state, c, def, s, w, world, items);
+        fire(state, c, def, s, w, world, items, rolls, input?.seed, predict);
         w.cooldown += 60 / def.rpm;
         if (def.fireMode === 'semi') break;
       }
@@ -865,6 +875,9 @@ export function updateWeapon(
   w.cooldown = Math.max(w.cooldown - DT, trigger ? -DT : 0);
   settleRecoil(c, s.recoilSnap, s.recoilRecovery, trigger);
 }
+
+/** The rolls for a co-op guest's shots from one input: the same on the guest and the host. */
+const shotRng = (seed: number): Rng => createRng(Math.imul(seed, 0x9e3779b1));
 
 /**
  * Firing and reloading take no rounds: the infinite ammo cheat or an admin spawner gun.
@@ -1010,30 +1023,46 @@ function fire(
   w: WeaponState,
   world: CollisionWorld,
   items: ItemDb,
+  rolls: Pick<SimState, 'rng'>,
+  seed: number | undefined,
+  predict: boolean,
 ): void {
   if (!freeAmmo(c, def)) w.mag--;
   // A random point in a cone around where the gun (view, recoil and sway) points.
   const spread =
     (s.hipSpread + (s.aimSpread - s.hipSpread) * c.aim) * DEG * armScale(c, HEALTH.brokenArmSpread);
-  const off = spread * Math.sqrt(nextFloat(state.rng));
-  const around = nextFloat(state.rng) * Math.PI * 2;
+  const off = spread * Math.sqrt(nextFloat(rolls.rng));
+  const around = nextFloat(rolls.rng) * Math.PI * 2;
   const yaw = c.yaw + c.recoilYaw + (c.swayYaw ?? 0) + off * Math.cos(around);
   const pitch = c.pitch + c.recoilPitch + (c.swayPitch ?? 0) + off * Math.sin(around);
   const ammo = roundOf(items, loadedAmmo(items, w))!;
   if (!ammo.pellets) {
-    castShot(state, c, yaw, pitch, def, s, ammo, world, items, 0);
+    castShot(state, c, yaw, pitch, def, s, ammo, world, items, 0, seed, predict);
   } else {
     const pelletSpread = (ammo.pelletSpread ?? 0) * s.pelletScale * DEG;
     for (let i = 0; i < ammo.pellets; i++) {
       // Each pellet strays from the shot's line in a cone of its own.
-      const stray = pelletSpread * Math.sqrt(nextFloat(state.rng));
-      const dir = nextFloat(state.rng) * Math.PI * 2;
+      const stray = pelletSpread * Math.sqrt(nextFloat(rolls.rng));
+      const dir = nextFloat(rolls.rng) * Math.PI * 2;
       const py = yaw + stray * Math.cos(dir);
-      castShot(state, c, py, pitch + stray * Math.sin(dir), def, s, ammo, world, items, i);
+      castShot(
+        state,
+        c,
+        py,
+        pitch + stray * Math.sin(dir),
+        def,
+        s,
+        ammo,
+        world,
+        items,
+        i,
+        seed,
+        predict,
+      );
     }
   }
 
-  kickRecoil(state, c, s.recoilUp, s.recoilSide, s.recoilAngle, s.recoilStableAfter);
+  kickRecoil(rolls, c, s.recoilUp, s.recoilSide, s.recoilAngle, s.recoilStableAfter);
 }
 
 /** The round as it hits at a distance: itself at full damage, else `fallen` scaled. */
@@ -1059,6 +1088,8 @@ function castShot(
   world: CollisionWorld,
   items: ItemDb,
   pellet: number,
+  seed: number | undefined,
+  predict: boolean,
 ): void {
   const cp = Math.cos(pitch);
   const dx = -Math.sin(yaw) * cp;
@@ -1074,6 +1105,8 @@ function castShot(
     const pane = glassHit(world, worldHit);
     if (pane < 0) break;
     if (raycastCharacters(state, ox, oy, oz, dx, dy, dz, wd, c.id, charHit) < Infinity) break;
+    // Only the host breaks it: until then the shot is drawn stopping there.
+    if (predict) break;
     breakGlass(state, world, pane, c.id);
     wd = world.raycast(ox, oy, oz, dx, dy, dz, s.range, worldHit);
   }
@@ -1084,7 +1117,7 @@ function castShot(
     hit = 'character';
     const target = entityById(state, charHit.id);
     // An admin spawner's shots do no harm.
-    if (target && !def.spawns) {
+    if (target && !def.spawns && !predict) {
       shootCharacter(
         state,
         items,
@@ -1101,7 +1134,7 @@ function castShot(
   } else if (wd < Infinity) {
     hit = 'world';
   }
-  if (def.spawns && hit !== 'none' && pellet === 0) {
+  if (def.spawns && !predict && hit !== 'none' && pellet === 0) {
     // Back from the wall or body it hit, so the new enemy stands clear of it, facing back.
     const back = Math.max(0, d - SPAWN_BACK_OFF);
     state.events.push({
@@ -1127,5 +1160,6 @@ function castShot(
     target: hit === 'character' ? charHit.id : 0,
     loudness: s.loudness,
     pellet,
+    ...(seed === undefined ? {} : { seed }),
   });
 }

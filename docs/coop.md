@@ -107,10 +107,14 @@ Social pieces first, so two accounts can find each other and agree to play toget
   - **Presses in `mergeInputs` (2026-11-07):** every press is listed once, in `PRESSES` (`play/coop.ts`): with no new input it's cleared, so it isn't repeated, and in a batch the last one set wins, so it isn't lost. `buy`, `detonate` and `extinguish` were missing, so a guest's mystery-box roll could be taken on the next tick. A new press in `PlayerInput` must go there too.
   - **Searched containers (2026-11-03):** `LootContainer.searched` lives in `SimState.loot`, so the host's deltas already carry it (containers are matched by id) and it must stay out of `OMIT`. A guest's `PlayerInput.search` is a press, merged in `mergeInputs` like `door`. Tested solo and in `mergeInputs`; not yet seen in a real two-player raid.
 
-- [ ] **C6. Prediction and interpolation.**
-  - The host has no lag. A guest runs its own movement ahead and reconciles with the host's position (replaying inputs since the acknowledged tick); the other players and enemies are interpolated between snapshots.
-  - Shooting: the host decides hits. Decide in the session whether a guest's own tracers and hit markers show at once (predicted) or on the host's word.
-  - *Done when* a guest's movement feels as good as solo, on a phone over 4G and on a PC.
+- [x] **C6. Prediction and interpolation.** Built; still to be felt on real devices over 4G (C9).
+  - **A guest runs its own character ahead** (`sim/predict.ts`, `CoopGuest.tick`): movement, aiming, recoil and how its shots look. Each tick it goes back to the host's word and reruns the inputs the host hasn't used yet; any difference is eased in. Damage, reloads finishing, meds, doors and the inventory wait for the host, which stays authoritative.
+  - **A guest's rolls come from its input count** (`PlayerInput.seed`), so its spread, recoil and sway come out the same on both devices. A guest's shot is drawn once, from its own prediction.
+  - **The host judges a guest's shots by what it saw** (`Rewind`, `PlayerInput.seen`): everyone else is put back to where that guest saw them. Without it, aiming right at someone walking misses over 4G.
+  - **Both ends use what arrives one a tick** (`net/cushion.ts`), keeping a few in hand and more after running out. The host mustn't merge a guest's inputs as they land: the lost movement is what felt like teleporting.
+  - **A party raid never pauses:** settings, portrait and a hidden tab don't stop it (`pause.live`, `tickWhileHidden`). iOS still stops a hidden page, so a host locking their phone is C7's.
+  - **The raid starts once every guest has loaded the map.**
+  - One reliable channel still; an unreliable one only if a device test shows stalls the cushion can't hide. `play/coop-net.test.ts` plays a party raid over a pretend bad connection.
 - [ ] **C7. Ending the raid, and the host going away.**
   - Each player extracts, dies or runs out of time on their own; `state.left` already records each. The host sends each guest its result, and **each device posts its own result** to the server, as a solo raid does (`/end`, with the same checks). The client is trusted (design.md → Server), so the host's word is enough.
   - A dead player watches the others (spectate) or goes back to the menu; decide in the session.

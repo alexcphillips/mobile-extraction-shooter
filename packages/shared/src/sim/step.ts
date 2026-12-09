@@ -19,6 +19,7 @@ import { updateMelee } from './melee';
 import { fitLean, moveCharacter, separateCharacters } from './movement';
 import { holdQuestSpot, recordQuests } from './quest-record';
 import { updateRaid } from './raid';
+import type { Rewind } from './rewind';
 import type { SimState, TickInputs } from './state';
 import { updateWeapon } from './weapons';
 import { snagOnWire } from './wire';
@@ -41,6 +42,8 @@ export function step(
   items: ItemDb,
   inputs: TickInputs,
   nav?: NavGrid,
+  /** Where everyone was, for judging co-op guests' shots; the host records it. */
+  rewind?: Rewind,
 ): void {
   state.events.length = 0;
   syncDoors(state, world, nav);
@@ -94,8 +97,11 @@ export function step(
   for (const e of state.entities) {
     if (e.health.dead) continue;
     const input = inputs[e.id] ?? e.ai?.input;
+    const seen = rewind && inputs[e.id]?.seen;
+    if (seen !== undefined) rewind!.to(state, e.id, seen);
     updateWeapon(state, e, input, world, items);
     updateMelee(state, e, input, world, items);
+    if (seen !== undefined) rewind!.back();
     updateThrow(state, e, input, world, items);
   }
   // Thrown this tick or before: they fly, and those whose fuse is up go off. Smoke clears.

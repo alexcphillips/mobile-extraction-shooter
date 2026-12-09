@@ -781,6 +781,26 @@ export function separateCharacters(characters: readonly Character[], world: Coll
   }
 }
 
+/** separateCharacters for one character alone: its own half of each push. */
+export function pushOffOthers(
+  c: Character,
+  others: readonly Character[],
+  world: CollisionWorld,
+): void {
+  if (c.mode === 'vault') return;
+  const r2 = MOVEMENT.radius * 2;
+  for (const b of others) {
+    if (b === c || b.health.dead || b.mode === 'vault') continue;
+    if (c.y >= b.y + b.height || b.y >= c.y + c.height) continue;
+    const dx = c.x - b.x;
+    const dz = c.z - b.z;
+    const d = Math.hypot(dx, dz);
+    if (d >= r2 || d < 1e-6) continue;
+    const push = (r2 - d) / 2 / d;
+    shove(c, dx * push, dz * push, world);
+  }
+}
+
 function shove(c: Character, dx: number, dz: number, world: CollisionWorld): void {
   pos.x = c.x + dx;
   pos.z = c.z + dz;

@@ -1,11 +1,18 @@
 import {
   apply,
+  Cushion,
   diff,
+  predictOwn,
+  restoreOwn,
+  saveOwn,
   strip,
   type Character,
+  type CollisionWorld,
   type EntityId,
   type Gear,
   type InventoryAction,
+  type ItemDb,
+  type OwnState,
   type Patch,
   type PlayerInput,
   type RaidObjectives,
@@ -20,7 +27,10 @@ import type { PeerLink } from '../net/peer';
  * with a character for each guest driven by the inputs they send. After every tick it
  * sends each guest what changed in the state (net/sync's diff), with the tick's events;
  * a guest applies that to its copy in place and draws it, and sends its input every tick.
- * No prediction yet (C6), so a guest sees its own moves a round trip late.
+ *
+ * Smoothing (C6): a guest runs its own character ahead of the host (sim/predict.ts), and
+ * both ends take what the other sends about one a tick, through a Cushion, so packets
+ * arriving in bunches don't show.
  */
 
 export type CoopOptions =
@@ -53,12 +63,30 @@ interface Join {
   quests?: RaidObjectives;
 }
 
-type ToHost = Join | { t: 'input'; i: PlayerInput } | { t: 'giveUp' };
+type ToHost = Join | { t: 'ready' } | { t: 'input'; i: PlayerInput } | { t: 'giveUp' };
 
-type ToGuest = Welcome | { t: 'tick'; p: Patch | null; e: SimEvent[] };
+/** A tick on the host. `a`: the last of this guest's inputs it had used (PlayerInput.seed). */
+type ToGuest = Welcome | { t: 'tick'; a: number; p: Patch | null; e: SimEvent[] };
 
 /** How long the host waits for a connected guest's join message (ms). */
 const JOIN_MS = 15_000;
+
+/** How long the host holds the raid's start for a guest to load the map (ms). */
+const READY_MS = 60_000;
+
+/** With no input from a guest for this many ticks, it stops rather than carrying on as it was. */
+const SILENT_TICKS = 15;
+
+/** Over this much waiting to go out (bytes), a guest's ticks are saved up into one. */
+const BACKED_UP = 32_000;
+
+/** The most of its inputs a guest runs ahead of the host by. */
+const AHEAD_TICKS = 45;
+
+/** A correction further than this (meters) is a jump, not eased into. */
+const EASE_WITHIN = 2;
+/** How much of a correction is left to ease in after each tick. */
+const EASE = 0.8;
 
 interface Guest {
   account: string;
@@ -69,6 +97,16 @@ interface Guest {
   queue: PlayerInput[];
   last: PlayerInput | null;
   givingUp: boolean;
+  ready: () => void;
+  cushion: Cushion;
+  /** Ticks since it last sent an input. */
+  silent: number;
+  /** The last input used (PlayerInput.seed). */
+  used: number;
+  /** The state as it was last sent it. */
+  mirror: unknown;
+  /** Events of ticks not sent yet. */
+  events: SimEvent[];
 }
 
 /**
@@ -78,6 +116,7 @@ interface Guest {
 const PRESSES = {
   jump: false,
   reload: false,
+  quickReload: false,
   draw: null,
   throw: false,
   breathe: false,
@@ -121,7 +160,6 @@ export function mergeInputs(queue: PlayerInput[], last: PlayerInput | null): Pla
 
 export class CoopHost {
   private readonly guests: Guest[] = [];
-  private mirror: unknown = null;
 
   /** Calls the guests; resolves with the host once those who answered are connected. */
   static async connect(
@@ -141,6 +179,12 @@ export class CoopHost {
           queue: [],
           last: null,
           givingUp: false,
+          ready: () => {},
+          cushion: new Cushion(),
+          silent: 0,
+          used: 0,
+          mirror: null,
+          events: [],
         });
     }
     return host;
@@ -172,6 +216,7 @@ export class CoopHost {
               resolve(m);
             } else if (m.t === 'input') g.queue.push(m.i);
             else if (m.t === 'giveUp') g.givingUp = true;
+            else if (m.t === 'ready') g.ready();
           });
           g.link.onClose = () => resolve(null);
         }),
@@ -184,7 +229,6 @@ export class CoopHost {
       g.character = spawn(g.name, join, i);
       admitted.push({ character: g.character, name: g.name });
     });
-    this.mirror = strip(sim, OMIT);
     const players: Record<EntityId, string> = { [base.host.id]: base.name };
     for (const a of admitted) players[a.character.id] = a.name;
     for (const g of this.guests) {
@@ -192,14 +236,27 @@ export class CoopHost {
         g.link.close();
         continue;
       }
+      g.mirror = strip(sim, OMIT);
       this.send(g, {
         t: 'welcome',
         you: g.character.id,
-        state: this.mirror as SimState,
+        state: g.mirror as SimState,
         spawn: base.spawn,
         players,
       });
     }
+    // The raid starts once they've loaded the map, not while they stand in it blind.
+    await Promise.all(
+      this.guests.map((g) =>
+        g.character && g.link.open
+          ? new Promise<void>((resolve) => {
+              g.ready = resolve;
+              g.link.onClose = () => resolve();
+              setTimeout(resolve, READY_MS);
+            })
+          : null,
+      ),
+    );
     return admitted;
   }
 
@@ -207,8 +264,17 @@ export class CoopHost {
   fillInputs(inputs: Record<EntityId, PlayerInput>, kill: (c: Character) => void): void {
     for (const g of this.guests) {
       if (!g.character) continue;
-      const merged = mergeInputs(g.queue, g.last);
-      g.queue.length = 0;
+      const now = g.queue.splice(0, g.cushion.take(g.queue.length));
+      let merged = mergeInputs(now, g.last);
+      if (now.length) {
+        g.silent = 0;
+        g.used = now[now.length - 1]!.seed ?? g.used;
+      } else if (merged && ++g.silent > SILENT_TICKS) {
+        merged = { ...merged, moveX: 0, moveY: 0, sprint: false, fire: false, aim: false };
+        merged.investigate = false;
+        merged.looting = null;
+        merged.switch = null;
+      }
       if (merged) {
         g.last = merged;
         inputs[g.character.id] = merged;
@@ -222,10 +288,16 @@ export class CoopHost {
 
   /** After a tick: what changed, and the tick's events, to every guest still connected. */
   afterTick(sim: SimState): void {
-    const p = diff(this.mirror, sim, OMIT) ?? null;
-    if (p) this.mirror = apply(this.mirror, p);
-    const msg = JSON.stringify({ t: 'tick', p, e: sim.events } satisfies ToGuest);
-    for (const g of this.guests) if (g.character && g.link.open) g.link.send(msg);
+    for (const g of this.guests) {
+      if (!g.character || !g.link.open) continue;
+      g.events.push(...sim.events);
+      // A connection that can't keep up gets fewer, bigger steps rather than falling behind.
+      if (g.link.buffered > BACKED_UP) continue;
+      const p = diff(g.mirror, sim, OMIT) ?? null;
+      this.send(g, { t: 'tick', a: g.used, p, e: g.events });
+      if (p) g.mirror = apply(g.mirror, p);
+      g.events = [];
+    }
   }
 
   /** Whether a guest is still playing: connected, with a live character in the raid. */
@@ -251,6 +323,18 @@ export class CoopHost {
 export class CoopGuest {
   private readonly ticks: Extract<ToGuest, { t: 'tick' }>[] = [];
   private readonly events: SimEvent[] = [];
+  private readonly cushion = new Cushion();
+  /** Inputs sent so far, and the last of them the host had used as of the state here. */
+  private seq = 0;
+  private used = 0;
+  /** Inputs the host hadn't used yet, run again on top of its word each tick. */
+  private readonly ahead: PlayerInput[] = [];
+  /** Your character as the host last had it. */
+  private own: OwnState | null = null;
+  /** Inputs whose shots have been drawn already, so the host's word of them isn't drawn too. */
+  private readonly shown = new Set<number>();
+  /** How far you're drawn from where you are, easing a correction in. */
+  readonly ease = { x: 0, y: 0, z: 0 };
   /** The host's connection went: nothing more will come. */
   lost: string | null = null;
 
@@ -291,19 +375,72 @@ export class CoopGuest {
   }
 
   /**
-   * Brings the copy up to date with every tick the host sent since the last call, in
-   * order; the state's events are all of theirs. Returns how many ticks came.
+   * One tick: sends your input, brings the copy up to date with the host, and runs your
+   * own character (`me`) ahead of it, while it's alive and in the raid.
+   * The state's events are the host's for the ticks taken, and your own shots.
    */
-  catchUp(sim: SimState): number {
-    this.events.length = 0;
-    const n = this.ticks.length;
-    for (const t of this.ticks) {
-      if (t.p) apply(sim, t.p);
-      this.events.push(...t.e);
+  tick(
+    sim: SimState,
+    me: Character,
+    input: PlayerInput,
+    world: CollisionWorld,
+    items: ItemDb,
+  ): void {
+    input.seed = ++this.seq;
+    input.seen = sim.tick;
+    this.link.send(JSON.stringify({ t: 'input', i: input } satisfies ToHost));
+    this.ahead.push({ ...input });
+
+    const { ease } = this;
+    const x = me.x;
+    const y = me.y;
+    const z = me.z;
+    if (this.own) restoreOwn(me, this.own);
+    this.takeTicks(sim, me.id);
+    while (this.ahead.length && this.ahead[0]!.seed! <= this.used) this.ahead.shift();
+    if (this.ahead.length > AHEAD_TICKS) this.ahead.splice(0, this.ahead.length - AHEAD_TICKS);
+
+    if (me.health.dead || !sim.entities.includes(me)) {
+      this.own = null;
+      this.ahead.length = 0;
+      ease.x = ease.y = ease.z = 0;
+      return;
     }
-    this.ticks.length = 0;
+    const first = !this.own;
+    this.own = saveOwn(me);
+    const last = this.ahead.length - 1;
+    for (let i = 0; i < last; i++) predictOwn(sim, me, this.ahead[i]!, world, items);
+    // Here is where last tick's drawing had you, unless the host saw it differently.
+    ease.x += x - me.x;
+    ease.y += y - me.y;
+    ease.z += z - me.z;
+    if (first || Math.hypot(ease.x, ease.y, ease.z) > EASE_WITHIN) ease.x = ease.y = ease.z = 0;
+    ease.x *= EASE;
+    ease.y *= EASE;
+    ease.z *= EASE;
+    if (last < 0) return;
+    const shots: SimEvent[] = [];
+    predictOwn(sim, me, this.ahead[last]!, world, items, shots);
+    if (shots.length) {
+      this.shown.add(input.seed);
+      sim.events.push(...shots);
+    }
+  }
+
+  /** Applies the host's ticks due now, in order; the state's events are all of theirs. */
+  private takeTicks(sim: SimState, me: EntityId): void {
+    this.events.length = 0;
+    for (const t of this.ticks.splice(0, this.cushion.take(this.ticks.length))) {
+      if (t.p) apply(sim, t.p);
+      this.used = t.a;
+      for (const e of t.e) {
+        const drawn = e.type === 'shot' && e.by === me && e.seed !== undefined;
+        if (!drawn || !this.shown.has(e.seed!)) this.events.push(e);
+      }
+    }
     sim.events = this.events;
-    return n;
+    // Older than anything the host can still send word of.
+    for (const seed of this.shown) if (seed < this.used - 300) this.shown.delete(seed);
   }
 
   /** Starts listening for ticks: call once the copy is set up. */
@@ -313,10 +450,7 @@ export class CoopGuest {
       if (m.t === 'tick') this.ticks.push(m);
     });
     this.link.onClose = (why) => (this.lost = why);
-  }
-
-  sendInput(input: PlayerInput): void {
-    this.link.send(JSON.stringify({ t: 'input', i: input } satisfies ToHost));
+    this.link.send(JSON.stringify({ t: 'ready' } satisfies ToHost));
   }
 
   giveUp(): void {

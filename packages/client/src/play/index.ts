@@ -32,6 +32,7 @@ import {
   resetEnemy,
   killCharacter,
   restoreHealth,
+  Rewind,
   shootCharacter,
   spawnCharacter,
   extractionsOf,
@@ -105,7 +106,7 @@ import {
   keyBindings,
 } from '@mes/shared';
 import * as THREE from 'three';
-import { startLoop } from '../app/loop';
+import { startLoop, tickWhileHidden } from '../app/loop';
 import { pause } from '../app/pause';
 import { SoundCues } from '../audio/cues';
 import { sounds } from '../audio/sounds';
@@ -680,6 +681,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     for (const a of admitted) addOther(a.character, a.name);
     status('');
   }
+  // The host remembers where everyone was, to judge guests' shots by what they saw.
+  const rewind = host?.size ? new Rewind() : undefined;
   if (guest && welcome) {
     for (const [id, name] of Object.entries(welcome.players)) {
       const c = sim.entities.find((e) => e.id === Number(id));
@@ -1238,9 +1241,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   /** Where the view is after a tick: through your eyes, or the teammate's you're watching. */
   function follow(): void {
     const v = watching ?? player;
-    cur.x = eyeX(v);
-    cur.y = eyeHeight(v);
-    cur.z = eyeZ(v);
+    // A co-op guest put right by the host is eased there, not jumped.
+    const ease = !watching && guest ? guest.ease : null;
+    cur.x = eyeX(v) + (ease?.x ?? 0);
+    cur.y = eyeHeight(v) + (ease?.y ?? 0);
+    cur.z = eyeZ(v) + (ease?.z ?? 0);
     cur.lean = v.lean ?? 0;
     cur.aim = v.aim;
     cur.rp = v.recoilPitch;
@@ -1280,6 +1285,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   function tick(): void {
     const t0 = performance.now();
     const now = performance.now();
+    // Settings are open over a party raid, which goes on: hands off the controls.
+    if (pause.paused) controls.reset();
     controls.update();
     // Dead, or out of the raid: no more control.
     const dead = player.health.dead || ended !== null;
@@ -1465,14 +1472,15 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const bleeding = isBleeding(player.health);
     const hpBefore = bleeding ? totalHp(player.health) : -1;
     if (guest) {
-      // A guest's raid runs on the host: send this tick's input, and take what came back.
-      guest.sendInput(input);
-      guest.catchUp(sim);
+      // A guest's raid runs on the host: send this tick's input, take what came back, and
+      // run your own character ahead of it.
+      guest.tick(sim, player, input, world, items);
       syncDoors(sim, world, nav);
       syncGlass(sim, world);
     } else {
       host?.fillInputs(inputs, (c) => killCharacter(sim, c, 0));
-      step(sim, world, items, inputs, nav);
+      step(sim, world, items, inputs, nav, rewind);
+      rewind?.record(sim);
       host?.afterTick(sim);
     }
     pending.length = 0;
@@ -1803,6 +1811,13 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   for (const o of culled) o.frustumCulled = true;
 
   const loop = new FixedTimestep();
+  // A party raid goes on with settings open, and on a PC with this tab behind another.
+  if (coop) {
+    pause.live = true;
+    tickWhileHidden((seconds) => {
+      if (!pause.stopped) loop.advance(seconds, tick);
+    });
+  }
   /** How far the gun is lowered for using a med, eased each frame. */
   let lowered = 0;
   const frustum = new THREE.Frustum();
