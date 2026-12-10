@@ -40,7 +40,8 @@
 //
 // Loot is the user's ask here (high tier, two locked rooms): the captain's key is in one of a
 // few officers' places, and the captain's safe may hold the citadel's key.
-import { along, box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
+import { along, box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
+import { railing } from './mapkit/railing.mjs';
 import { paint, textLength } from './mapkit/lettering.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
@@ -105,13 +106,9 @@ const AFT_STAIR = { z0: 161.2, z1: 162.9 };
 const ER = { z0: 140, pit: [476.6, 488.6], aftFlat: 172 };
 const CITADEL = [478, 178, 492, 185];
 
-/** A rail along a slope (stairs), 1.1 m over the line, short of each end; solid. */
-function slopeRail(id, [ax, ay, az], [bx, by, bz], color) {
-  const t = 0.4 / Math.hypot(bx - ax, by - ay, bz - az);
-  const a = [ax + (bx - ax) * t, ay + (by - ay) * t + 0.75, az + (bz - az) * t];
-  const b = [bx - (bx - ax) * t, by - (by - ay) * t + 0.75, bz - (bz - az) * t];
-  return { id, ...along(a, b, 0.1, 1.1, color, { collide: true }) };
-}
+/** A rail along a slope (stairs): the kit's railing, from a ([x, y, z]) to b. */
+const slopeRail = (id, [ax, ay, az], [bx, by, bz], color) =>
+  railing(id, [ax, az], [bx, bz], ay, color, by);
 /** Straight stairs over [x0, x1] climbing from z `from` (y) toward z `to` (y + rise). */
 function flight(id, [x0, x1], from, to, y, rise, color) {
   const up = to > from;
@@ -164,9 +161,9 @@ function wallZ(id, x, z0, z1, y0, y1, color, ops = [], thick = 0.2) {
     {
       type: 'wall',
       id,
-      pos: [r2(x), r2(y0), r2(mid)],
+      pos: [r3(x), r2(y0), r3(mid)],
       yaw: 90,
-      size: [r2(z1 - z0), r2(y1 - y0), thick],
+      size: [r3(z1 - z0), r2(y1 - y0), thick],
       color,
       openings: ops.map((o) => ({
         along: r2(mid - o.at),
@@ -197,8 +194,8 @@ function wallX(id, z, x0, x1, y0, y1, color, ops = [], thick = 0.2) {
     {
       type: 'wall',
       id,
-      pos: [r2(mid), r2(y0), r2(z)],
-      size: [r2(x1 - x0), r2(y1 - y0), thick],
+      pos: [r3(mid), r2(y0), r3(z)],
+      size: [r3(x1 - x0), r2(y1 - y0), thick],
       color,
       openings: ops.map((o) => ({
         along: r2(o.at - mid),
@@ -525,7 +522,7 @@ export function shipNodes({ C, BED, rand }) {
   fcStair.forEach(([a, b], k) => {
     n.push(flight(`cm-fc-stairs-${k + 1}`, [a, b], ZF + 1.4, FCB, DECK, FC - DECK, col.steel));
     n.push(
-      slopeRail(
+      ...slopeRail(
         `cm-fc-stairs-${k + 1}-rail-w`,
         [a - 0.06, DECK, ZF + 1.4],
         [a - 0.06, FC, FCB],
@@ -533,7 +530,7 @@ export function shipNodes({ C, BED, rand }) {
       ),
     );
     n.push(
-      slopeRail(
+      ...slopeRail(
         `cm-fc-stairs-${k + 1}-rail-e`,
         [b + 0.06, DECK, ZF + 1.4],
         [b + 0.06, FC, FCB],
@@ -626,7 +623,7 @@ export function shipNodes({ C, BED, rand }) {
       ),
     );
     n.push(
-      slopeRail(
+      ...slopeRail(
         `cm-${h.id}-landing-stairs-rail`,
         [476.66, FLOOR, L + 8],
         [476.66, FLAT, L + 2],
@@ -653,7 +650,7 @@ export function shipNodes({ C, BED, rand }) {
       ),
     );
     n.push(
-      slopeRail(
+      ...slopeRail(
         'cm-h2-stairs-rail',
         [hx0 + 2.71, FLOOR, hz1 - 10.6],
         [hx0 + 2.71, DECK, hz1],
@@ -669,7 +666,7 @@ export function shipNodes({ C, BED, rand }) {
     const zEnd = k === 'h2' ? h.hatch[3] : h.hatch[1];
     const zFoot = zEnd + (k === 'h2' ? a : a);
     n.push(
-      slopeRail(
+      ...slopeRail(
         `cm-${k}-stairs-rail-w`,
         [h.hatch[0] + 0.09, FLOOR, zFoot],
         [h.hatch[0] + 0.09, DECK, zEnd],
@@ -691,7 +688,7 @@ export function shipNodes({ C, BED, rand }) {
       ),
     );
     n.push(
-      slopeRail(
+      ...slopeRail(
         'cm-h3-stairs-rail',
         [hx0 + 2.71, FLOOR, hz0 + 10.4],
         [hx0 + 2.71, DECK, hz0],
@@ -794,7 +791,7 @@ export function shipNodes({ C, BED, rand }) {
     ]) {
       n.push(flight(`cm-lash-stairs-${k}`, [a, b], bz1 + 4, bz1, DECK, COVER - DECK, col.steel));
       n.push(
-        slopeRail(
+        ...slopeRail(
           `cm-lash-stairs-${k}-rail`,
           [k === 1 ? b + 0.06 : a - 0.06, DECK, bz1 + 4],
           [k === 1 ? b + 0.06 : a - 0.06, COVER, bz1],
@@ -1078,8 +1075,8 @@ export function shipNodes({ C, BED, rand }) {
   B('er-landing-w', pit0, 144, 478.6, 146, FLOOR, FLAT, col.steel);
   n.push(flight('cm-er-stairs-w', [pit0 + 0.2, 478.6], 152, 146, FLOOR, FLAT - FLOOR, col.steel));
   B('er-landing-e', 486.6, 166, pit1, 168, FLOOR, FLAT, col.steel);
-  n.push(slopeRail('cm-er-stairs-w-rail', [478.66, FLOOR, 152], [478.66, FLAT, 146], col.rail));
-  n.push(slopeRail('cm-er-stairs-e-rail', [486.54, FLOOR, 160], [486.54, FLAT, 166], col.rail));
+  n.push(...slopeRail('cm-er-stairs-w-rail', [478.66, FLOOR, 152], [478.66, FLAT, 146], col.rail));
+  n.push(...slopeRail('cm-er-stairs-e-rail', [486.54, FLOOR, 160], [486.54, FLAT, 166], col.rail));
   push(rail('cm-er-landing-w-rail-n', [pit0 + 0.05, 144.05], [478.55, 144.05], FLAT, col.rail));
   push(rail('cm-er-landing-w-rail-e', [478.55, 144.05], [478.55, 145.95], FLAT, col.rail));
   push(rail('cm-er-landing-e-rail-w', [486.65, 166.05], [486.65, 167.95], FLAT, col.rail));
@@ -1230,7 +1227,7 @@ export function shipNodes({ C, BED, rand }) {
       }),
     ),
   );
-  put('console-bank', 495, 142, 'ecr-console', 180, FLAT);
+  put('console-bank', 495, 142, 'ecr-console', 0, FLAT);
   put('office-chair', 495.2, 143.4, 'ecr-chair', 0, FLAT);
   put('electrical-cabinet', 498.6, 146, 'ecr-cabinet', -90, FLAT, {
     loot: {
@@ -1711,7 +1708,7 @@ export function shipNodes({ C, BED, rand }) {
       ),
     );
     n.push(
-      slopeRail(
+      ...slopeRail(
         `cm-aft-stairs-${lv}-rail`,
         [x0, from, AFT_STAIR.z1 + 0.06],
         [x0 + 5.5, y, AFT_STAIR.z1 + 0.06],
@@ -1771,17 +1768,13 @@ export function shipNodes({ C, BED, rand }) {
     put('table-and-chairs', 477, 147.4, 'mess-table-3', 90, a);
     put('table-and-chairs', 480.4, 147.4, 'mess-table-4', 90, a);
     put('desk', 489, 142.2, 'office-desk-1', 180, a, {
-      loot: {
-        container: 'desk',
-        mix: {
-          tables: { household: 1, electronics: 0.6, documents: 0.4, intel: 0.25 },
-          empty: 0.3,
-        },
+      spotLoot: {
+        tables: { household: 1, electronics: 0.6, documents: 0.4, intel: 0.25 },
       },
     });
     put('office-chair', 489, 143.2, 'office-chair-1', 0, a);
     put('desk', 493.6, 142.2, 'office-desk-2', 180, a, {
-      loot: { container: 'desk', mix: { tables: { documents: 1, electronics: 0.3 }, empty: 0.3 } },
+      spotLoot: { tables: { documents: 1, electronics: 0.3 } },
     });
     put('filing-cabinet', 495.4, 146.2, 'office-files-1', -90, a);
     put('office-safe', 486.7, 148.9, 'office-safe', 90, a, {
@@ -1797,7 +1790,7 @@ export function shipNodes({ C, BED, rand }) {
       chance: 0.55,
     });
     put('kitchen-run', 478, 160.6, 'galley-run', 180, a);
-    put('sink-counter', 481.55, 158.4, 'galley-sink', -90, a);
+    put('steel-sink', 481.52, 158.4, 'galley-sink', -90, a);
     put('refrigerator', 481.2, 154.2, 'galley-fridge', -90, a);
     put('exam-bed', 485.5, 158.6, 'hospital-bed', 0, a);
     put('medicine-cabinet', 488.88, 156, 'hospital-cabinet', -90, a);
@@ -1842,7 +1835,7 @@ export function shipNodes({ C, BED, rand }) {
     loose('bond-luxury', 484.6, b, 159.2, { lootTable: 'luxuries', chance: 0.5 });
     // C deck: the officers. The captain's cabin (locked): his desk and safe, his bed, his bar.
     put('executive-desk', 478.5, 144.2, 'captain-desk', 180, c, {
-      loot: { container: 'desk', mix: { tables: { intel: 1, documents: 0.6 }, empty: 0.15 } },
+      spotLoot: { tables: { intel: 1, documents: 0.6 } },
     });
     put('office-chair', 478.5, 142.9, 'captain-chair', 0, c);
     put('office-safe', 474.6, 142.0, 'captain-safe', 90, c, {
@@ -1868,10 +1861,7 @@ export function shipNodes({ C, BED, rand }) {
     cabin('cheng', [486, 141, 496, 149.6], [494.9, 147.0, 90], [487.9, 141.35, 0], c, [
       () =>
         put('desk', 488.2, 148.9, 'cheng-desk', 180, c, {
-          loot: {
-            container: 'desk',
-            mix: { tables: { electronics: 1, 'computer-parts-highend': 0.3 }, empty: 0.2 },
-          },
+          spotLoot: { tables: { electronics: 1, 'computer-parts-highend': 0.3 } },
         }),
       () => put('laptop-bag', 491.4, 148.9, 'cheng-laptop', 0, c),
       () => loose('key-cheng', 488.2, c + 0.76, 148.9, { lootTable: CITADEL_KEY, chance: 0.08 }),
@@ -1879,12 +1869,8 @@ export function shipNodes({ C, BED, rand }) {
     cabin('choff', [474, 152.4, 481.5, 161], [475.0, 159.9, 0], [478.5, 160.65, 180], c, [
       () =>
         put('desk', 480.6, 158.2, 'choff-desk', -90, c, {
-          loot: {
-            container: 'desk',
-            mix: {
-              tables: { household: 1, electronics: 0.6, documents: 0.4, intel: 0.3 },
-              empty: 0.25,
-            },
+          spotLoot: {
+            tables: { household: 1, electronics: 0.6, documents: 0.4, intel: 0.3 },
           },
         }),
       () =>
@@ -1898,8 +1884,8 @@ export function shipNodes({ C, BED, rand }) {
       () => put('duffle-bag', 483, 155.2, 'off2-bag', 0, c),
     ]);
     // The bridge: the console across the front, the chart table, the radio room aft.
-    put('console-bank', 481, 141.6, 'bridge-console-1', 180, d);
-    put('console-bank', 488.5, 141.6, 'bridge-console-2', 180, d);
+    put('console-bank', 481, 141.6, 'bridge-console-1', 0, d);
+    put('console-bank', 488.5, 141.6, 'bridge-console-2', 0, d);
     put('office-chair', 484.7, 143.4, 'bridge-chair', 180, d);
     B('bridge-chart-table', 477, 145.5, 479.4, 147.1, d, d + 0.95, col.engine);
     loose('key-bridge', 478.2, d + 0.95, 146.3, {
@@ -2001,10 +1987,10 @@ export function shipNodes({ C, BED, rand }) {
       ided(`${g.id}-bridge`, box(IX1, g.z, sx + 1.25, g.z + 2.5, DECK - 0.3, DECK, col.steel)),
     );
     n.push(
-      slopeRail(`${g.id}-rail-w`, [sx - 1.31, 0, g.z - 9.6], [sx - 1.31, DECK, g.z], col.steel),
+      ...slopeRail(`${g.id}-rail-w`, [sx - 1.31, 0, g.z - 9.6], [sx - 1.31, DECK, g.z], col.steel),
     );
     n.push(
-      slopeRail(`${g.id}-rail-e`, [sx + 1.31, 0, g.z - 9.6], [sx + 1.31, DECK, g.z], col.steel),
+      ...slopeRail(`${g.id}-rail-e`, [sx + 1.31, 0, g.z - 9.6], [sx + 1.31, DECK, g.z], col.steel),
     );
     n.push(ided(`${g.id}-rail-n`, box(X1, g.z - 0.1, sx - 1.25, g.z, DECK, DECK + 1.1, col.steel)));
     n.push(

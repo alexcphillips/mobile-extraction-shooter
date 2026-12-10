@@ -1,0 +1,201 @@
+{
+  "formatVersion": 3,
+  "id": "drinks-cabinet",
+  "name": "Drinks cabinet",
+  "tags": ["office", "home", "drink"],
+  "colors": {
+    "wood": "#553725",
+    "dark": "#3a2519",
+    "panel": "#664530",
+    "brass": "#a98c4a",
+    "amber": "#a0622c",
+    "clear": "#b4c6c8",
+    "shade": "#d8c79d"
+  },
+  "front": 0,
+  "nodes": [
+    { "type": "box", "pos": [0, 0.1, 0], "size": [1.8, 0.78, 0.5], "color": "wood" },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.7, 0.1, 0.42],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, 0],
+      "size": [1.88, 0.05, 0.54],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.66, 0.17, 0.258],
+      "size": [0.4, 0.64, 0.016],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.51, 0.46, 0.272],
+      "size": [0.025, 0.12, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 0.17, 0.258],
+      "size": [0.4, 0.64, 0.016],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.37, 0.46, 0.272],
+      "size": [0.025, 0.12, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 0.17, 0.258],
+      "size": [0.4, 0.64, 0.016],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.37, 0.46, 0.272],
+      "size": [0.025, 0.12, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.66, 0.17, 0.258],
+      "size": [0.4, 0.64, 0.016],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.51, 0.46, 0.272],
+      "size": [0.025, 0.12, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.93, 0],
+      "size": [0.6, 0.02, 0.36],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 0.95, -0.05],
+      "size": [0.12, 0.17, 0.12],
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 1.12, -0.05],
+      "size": [0.04, 0.08, 0.04],
+      "color": "clear",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.68, 1.2, -0.05],
+      "size": [0.06, 0.04, 0.06],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.52, 0.95, 0.06],
+      "size": [0.12, 0.17, 0.12],
+      "color": "clear",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.52, 1.12, 0.06],
+      "size": [0.04, 0.08, 0.04],
+      "color": "clear",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.52, 1.2, 0.06],
+      "size": [0.06, 0.04, 0.06],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.95, -0.04],
+      "size": [0.12, 0.17, 0.12],
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 1.12, -0.04],
+      "size": [0.04, 0.08, 0.04],
+      "color": "clear",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 1.2, -0.04],
+      "size": [0.06, 0.04, 0.06],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.93, 0.08],
+      "size": [0.08, 0.1, 0.08],
+      "color": "clear",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 0.93, -0.02],
+      "size": [0.08, 0.1, 0.08],
+      "color": "clear",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 0.93, 0.09],
+      "size": [0.08, 0.1, 0.08],
+      "color": "clear",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.93, -0.04],
+      "size": [0.2, 0.06, 0.2],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.99, -0.04],
+      "size": [0.05, 0.3, 0.05],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 1.29, -0.04],
+      "size": [0.34, 0.22, 0.3],
+      "color": "shade",
+      "collide": false
+    }
+  ]
+}

@@ -5,45 +5,1083 @@
   "tags": ["food"],
   "colors": {
     "body": "#32201a",
-    "bottle-a": "#3f7d4a",
-    "bottle-b": "#a8783a",
-    "bottle-c": "#6fa8d6",
+    "wood": "#4a2f20",
+    "mirror": "#5f6f74",
+    "bottle-a": "#3f6b43",
+    "bottle-b": "#9a6a2e",
+    "bottle-c": "#7a2a2a",
+    "bottle-d": "#c9d3d6",
+    "cap": "#1d1e21",
+    "label": "#e4dcc6",
     "glow": "#c8a24b"
   },
   "nodes": [
     {
       "type": "box",
       "pos": [0, 0, 0],
-      "size": [4, 2.3, 0.4],
+      "size": [4, 0.9, 0.4],
       "color": "body"
     },
     {
       "type": "box",
-      "pos": [0, 1.05, 0.24],
-      "size": [3.8, 0.04, 0.1],
+      "pos": [0, 0.9, 0.02],
+      "size": [4.04, 0.05, 0.46],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, -0.17],
+      "size": [4, 1.35, 0.06],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.3, -0.05],
+      "size": [4.04, 0.08, 0.34],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1, -0.137],
+      "size": [3.84, 1.26, 0.006],
+      "color": "mirror",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.96, 0.95, -0.02],
+      "size": [0.08, 1.35, 0.2],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [1.96, 0.95, -0.02],
+      "size": [0.08, 1.35, 0.2],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-1.5, 0.1, 0.208],
+      "size": [0.92, 0.7, 0.016],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.12, 0.42, 0.222],
+      "size": [0.02, 0.1, 0.02],
       "color": "glow",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 1.14, 0.21],
-      "size": [3.7, 0.34, 0.08],
+      "pos": [-0.5, 0.1, 0.208],
+      "size": [0.92, 0.7, 0.016],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.12, 0.42, 0.222],
+      "size": [0.02, 0.1, 0.02],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0.1, 0.208],
+      "size": [0.92, 0.7, 0.016],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.88, 0.42, 0.222],
+      "size": [0.02, 0.1, 0.02],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.5, 0.1, 0.208],
+      "size": [0.92, 0.7, 0.016],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.88, 0.42, 0.222],
+      "size": [0.02, 0.1, 0.02],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.4, -0.034],
+      "size": [3.84, 0.03, 0.2],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.388, 0.052],
+      "size": [3.84, 0.012, 0.012],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.85, -0.034],
+      "size": [3.84, 0.03, 0.2],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.838, 0.052],
+      "size": [3.84, 0.012, 0.012],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.74, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
       "color": "bottle-a",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 1.56, 0.21],
-      "size": [3.7, 0.34, 0.08],
+      "pos": [-1.74, 1.15, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.74, 1.24, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.45, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.45, 1.19, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.45, 1.28, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.45, 1.01, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.16, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.22,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.16, 1.17, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.16, 1.26, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.87, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.87, 1.15, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.87, 1.24, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.87, 1.01, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.58, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.58, 1.19, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.58, 1.28, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.95, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0.95, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
       "color": "bottle-b",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 1.96, 0.23],
-      "size": [3.7, 0.338, 0.08],
+      "pos": [0, 1.15, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.24, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.29, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.29, 1.19, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.29, 1.28, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.29, 1.01, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.58, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.22,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.58, 1.17, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.58, 1.26, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.87, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.87, 1.15, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.87, 1.24, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.87, 1.01, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.16, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
       "color": "bottle-c",
       "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.16, 1.19, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.16, 1.28, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.4, 0.95, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "box",
+      "pos": [1.5, 0.95, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.74, 0.95, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.74, 1.15, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.74, 1.24, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.7, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.22,
+      "sides": 6,
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.7, 1.65, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.7, 1.74, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.41, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.41, 1.63, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.41, 1.72, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.41, 1.49, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.12, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.12, 1.67, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.12, 1.76, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.88, 1.43, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "box",
+      "pos": [-0.78, 1.43, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.54, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.54, 1.63, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.54, 1.72, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.25, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 1.67, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 1.76, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 1.49, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.04, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.22,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.04, 1.65, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.04, 1.74, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.33, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.33, 1.63, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.33, 1.72, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.33, 1.49, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.62, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 1.67, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 1.76, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.86, 1.43, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "box",
+      "pos": [0.96, 1.43, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.2, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 1.63, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 1.72, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.49, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.49, 1.67, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.49, 1.76, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.49, 1.49, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.78, 1.43, -0.03],
+      "radius": 0.042,
+      "height": 0.22,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.78, 1.65, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.78, 1.74, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.74, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.74, 2.12, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.74, 2.21, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.5, 1.88, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "box",
+      "pos": [-1.4, 1.88, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.16, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.16, 2.08, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.16, 2.17, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.87, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.87, 2.12, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.87, 2.21, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.87, 1.94, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.58, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.22,
+      "sides": 6,
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.58, 2.1, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.58, 2.19, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.29, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.29, 2.08, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.29, 2.17, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.29, 1.94, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.12, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.21, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 1.88, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 1.88, -0.03],
+      "size": [0.07, 0.11, 0.07],
+      "color": "bottle-d",
+      "collide": false,
+      "top": [0.08, 0.08]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.58, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.58, 2.08, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.58, 2.17, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.87, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.87, 2.12, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.87, 2.21, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.87, 1.94, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.16, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.22,
+      "sides": 6,
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.16, 2.1, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-d",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.16, 2.19, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.45, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.2,
+      "sides": 6,
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.45, 2.08, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.45, 2.17, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.45, 1.94, 0],
+      "size": [0.058, 0.08, 0.03],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.74, 1.88, -0.03],
+      "radius": 0.042,
+      "height": 0.24,
+      "sides": 6,
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.74, 2.12, -0.03],
+      "size": [0.03, 0.09, 0.03],
+      "color": "bottle-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.74, 2.21, -0.03],
+      "size": [0.034, 0.025, 0.034],
+      "color": "cap",
+      "collide": false
     }
-  ]
+  ],
+  "front": 0
 }

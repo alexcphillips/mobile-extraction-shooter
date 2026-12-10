@@ -2,7 +2,7 @@
 // place it as one group turned by the frame's yaw. District's grids are turned (−140° on
 // the hill's), so nearly everything there is built this way. Same turn as the map compiler
 // and the layout file's toWorld: local x = (cos, −sin), local z = (sin, cos) in the map.
-import { group, r2 } from './nodes.mjs';
+import { group, r2, r3 } from './nodes.mjs';
 
 const RAD = Math.PI / 180;
 
@@ -39,7 +39,7 @@ export function frame({ x, z, yaw = 0 }, y = 0) {
     /** The frame as a group holding these nodes. */
     group: (name, nodes, extra = {}) =>
       group(name, nodes, {
-        pos: [r2(x), r2(y), r2(z)],
+        pos: [r3(x), r2(y), r3(z)],
         ...(yaw ? { yaw: r2(yaw) } : {}),
         ...extra,
       }),

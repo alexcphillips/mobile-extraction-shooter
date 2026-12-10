@@ -1,0 +1,61 @@
+{
+  "formatVersion": 3,
+  "id": "ceiling-projector",
+  "name": "Ceiling projector",
+  "tags": ["office"],
+  "colors": {
+    "white": "#d9d7cf",
+    "dark": "#2b2d33",
+    "glow": "#cfe6ee"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, -0.04, 0],
+      "size": [0.3, 0.04, 0.3],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.5, 0],
+      "size": [0.06, 0.46, 0.06],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.68, 0],
+      "size": [0.5, 0.18, 0.42],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.64, -0.212],
+      "size": [0.4, 0.1, 0.01],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, -0.64, 0.21],
+      "radius": 0.07,
+      "height": 0.1,
+      "color": "dark",
+      "collide": false,
+      "pitch": 90,
+      "sides": 10
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, -0.6, 0.255],
+      "radius": 0.05,
+      "height": 0.02,
+      "color": "glow",
+      "collide": false,
+      "pitch": 90,
+      "sides": 10
+    }
+  ]
+}

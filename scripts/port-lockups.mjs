@@ -250,14 +250,14 @@ export function lockupCourt({ C }) {
   put('metal-shelving', 58.55, 34.6, 'parts-shelf-1', 90);
   put('metal-shelving', 58.55, 36.4, 'parts-shelf-2', 90);
   put('battery-rack', 60.8, 37.4, 'parts-batteries', 180);
-  put('notice-board', 64.5, 33.15, 'hall-board', 0, 1.2);
+  put('notice-board', 64.5, 33.15, 'hall-board', 0);
   put('folding-table', 71.3, 34.2, 'tea-table', 90);
   put('water-cooler', 70.4, 37.5, 'tea-water');
   // the works office
   put('desk-with-lamp', 66.0, 33.7, 'office-desk', 0, G);
   put('office-chair', 66.0, 34.6, 'office-chair', 180, G);
   put('filing-cabinet', 71.9, 37.4, 'office-files-1', -90, G);
-  put('notice-board', 62.0, 37.85, 'office-board', 180, G + 1.2);
+  put('notice-board', 62.0, 37.85, 'office-board', 180, G);
 
   // ---------------------------------------------------------------- the court
   put('car', 67.5, 9.5, 'court-car');
@@ -317,7 +317,7 @@ function buildersYard({ C, put }) {
           door: { color: C.fence, name: 'Mess cabin' },
         },
         { axis: 'x', c: cz1, at: 62.5, w: 1.2, y: 1, h: 1, glass: C['ship-glass'] },
-        { axis: 'x', c: cz1, at: 58.9, w: 1.2, y: 3.6, h: 1, glass: C['ship-glass'] },
+        { axis: 'x', c: cz1, at: 61.3, w: 1.6, y: 3.6, h: 1, glass: C['ship-glass'] },
         // the office's doorway off the landing: no leaf (it's hooked open), as a swinging door
         // would fill the narrow landing
         { axis: 'z', c: cx1, at: -21.2, w: 0.9, y: 2.7, h: 2.1 },
@@ -346,15 +346,17 @@ function buildersYard({ C, put }) {
   n.push(...railing('court-cabin-landing-rail-e', [65.9, -20.6], [65.9, -21.95], 2.7, RAIL));
   n.push(...railing('court-cabin-landing-rail-n', [65.9, -21.97], [64.5, -21.97], 2.7, RAIL));
   // inside: the mess, the office
-  put('table-and-chairs', 61.5, -20.5, 'mess-table', 90);
-  put('locker-bank', 63.9, -20.5, 'mess-lockers', -90);
+  // the mess: a table against the east end, a chair either end of its free side, coats by the door
+  put('folding-table', 63.85, -20.5, 'mess-table', 90);
+  put('folding-chair', 63.1, -20.95, 'mess-chair-1', 90);
+  put('folding-chair', 63.1, -20.05, 'mess-chair-2', 90);
+  put('coat-rack', 58.3, -20.6, 'mess-coats', 90);
   put('desk-with-lamp', 60.0, -21.4, 'site-desk', 0, 2.7);
-  put('filing-cabinet', 63.0, -21.65, 'site-files', 0, 2.7);
-  put('notice-board', 61.5, -21.85, 'site-plans', 0, 3.9);
+  put('filing-cabinet', 62.25, -21.65, 'site-files', 0, 2.7);
+  put('notice-board', 61.5, -21.85, 'site-plans', 0, 2.7);
   // the yard's stock: lumber, cement, steel, the skip
   put('lumber-stack-tall', 61.5, -13.0, 'yard-lumber');
   put('concrete-bag-pallet-1', 59.4, -10.4, 'yard-cement');
   put('steel-stock-rack', 59.0, -16.0, 'yard-steel', 90);
-  put('skip-bin', 63.0, -16.5, 'yard-skip');
   return n;
 }

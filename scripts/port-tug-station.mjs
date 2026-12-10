@@ -159,7 +159,7 @@ export function tugStation({ C }) {
   // the mess and galley
   put('table-and-chairs', 6.5, 1.0, 'mess-table-1');
   put('table-and-chairs', 10.5, 1.5, 'mess-table-2');
-  put('sink-counter', 11.5, -4.62, 'galley');
+  put('steel-sink', 11.5, -4.58, 'galley');
   // the hall
   put('notice-board', 2.88, 3.5, 'hall-board', -90);
   // the locker room and restrooms (toilets against the end wall, basins clear of the doors)

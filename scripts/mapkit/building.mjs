@@ -16,20 +16,20 @@ export function buildingKit(h) {
   const wX = (id, x0, x1, z, bottom, top, color, ops = [], thick = 0.2) => ({
     type: 'wall',
     id,
-    pos: [r2((x0 + x1) / 2), r2(bottom), r2(z)],
-    size: [r2(x1 - x0), r2(top - bottom), thick],
+    pos: [base.r3((x0 + x1) / 2), r2(bottom), base.r3(z)],
+    size: [base.r3(x1 - x0), r2(top - bottom), thick],
     color,
-    openings: ops.map(({ at, ...o }) => ({ ...o, along: r2(at - (x0 + x1) / 2) })),
+    openings: ops.map(({ at, ...o }) => ({ ...o, along: base.r3(at - (x0 + x1) / 2) })),
   });
   /** A wall along z at x; openings by their z (`at`). A yaw-90 wall measures along −z. */
   const wZ = (id, x, z0, z1, bottom, top, color, ops = [], thick = 0.2) => ({
     type: 'wall',
     id,
-    pos: [r2(x), r2(bottom), r2((z0 + z1) / 2)],
+    pos: [base.r3(x), r2(bottom), base.r3((z0 + z1) / 2)],
     yaw: 90,
-    size: [r2(z1 - z0), r2(top - bottom), thick],
+    size: [base.r3(z1 - z0), r2(top - bottom), thick],
     color,
-    openings: ops.map(({ at, ...o }) => ({ ...o, along: r2((z0 + z1) / 2 - at) })),
+    openings: ops.map(({ at, ...o }) => ({ ...o, along: base.r3((z0 + z1) / 2 - at) })),
   });
   const door = (at, width = 1.2) => ({ at, width, bottom: 0, top: DOOR_H });
   const win = (at, width = 1.4, extra = {}) => ({ at, width, ...WIN, glass: C.glass, ...extra });

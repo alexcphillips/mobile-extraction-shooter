@@ -4,7 +4,7 @@
 // plaza with the armored-truck bay. The vault is downstairs, reached by the public stair and
 // the staff one, so it's never a dead end; the safe deposit room off it is the key room.
 //
-// The vault level stands in terrain holes, as the subway does: its walls run up to the
+// The vault level stands in terrain holes: its walls run up to the
 // street, its ceilings fill between them, and the block slab above is open only over the two
 // stairs (`bankOpenings`). Its rooms are on the terrain's 2 m cells. Map meters.
 import { DEPOSIT_KEY } from './calder-loot.mjs';
@@ -28,6 +28,8 @@ const C = {
   dark: '#2f353a',
   glass: '#9fd0d8',
   stair: '#8f8b82',
+  walnut: '#553a2a',
+  carpet: '#5b3f3c',
 };
 
 const FOOT = [102, 142, 130, 174];
@@ -45,7 +47,7 @@ const BELOW = {
   cash: [120, 148, 130, 164],
 };
 
-/** Where the vault's stairs open in the street slab, as the subway's `openings`. */
+/** Where the vault's stairs open in the street slab. */
 export const bankOpenings = () => [{ r: PUBLIC }, { r: STAFF }];
 
 /** Terrain cells under the bank to leave out. */
@@ -174,7 +176,10 @@ export function bank(street) {
   const rooms = Object.values(BELOW).map((r) => out(r, -0.1));
   const vault = [
     ...below,
-    ...rooms.map((r, k) => box(...r, V - 0.4, V, C.vaultFloor, { id: id(`vault-floor-${k + 1}`) })),
+    // the floors out to the walls' middles, so two meet in the doorway between them
+    ...Object.values(BELOW).map((r, k) =>
+      box(...r, V - 0.4, V, C.vaultFloor, { id: id(`vault-floor-${k + 1}`) }),
+    ),
     ...union(rooms, [PUBLIC, STAFF], V + 2.9, 0, C.vault).map((n, k) => ({
       id: id(`vault-ceiling-${k + 1}`),
       ...n,
@@ -197,6 +202,11 @@ export function bank(street) {
       color: C.stair,
     },
   ];
+  // solid from each stair's top to the wall past it: no pocket under the stair
+  vault.push(
+    box(PUBLIC[2], 142.1, 119.9, PUBLIC[3], V, V + 2.9, C.vault, { id: id('public-stair-end') }),
+    box(STAFF[0], STAFF[3], 129.9, 163.9, V, V + 2.9, C.vault, { id: id('staff-stair-end') }),
+  );
   const rails = [
     ...railing(
       id('rail-public-s'),
@@ -228,6 +238,31 @@ export function bank(street) {
     ),
   ];
 
+  // the viewing room: booths where customers opened their boxes, until looters set up a drill
+  // against the deposit room's wall
+  const booths = [153.4, 156.2, 159, 161.8];
+  vault.push(
+    drawn(106.1, 152.1, 113.9, 161.9, V, V + 0.02, C.carpet, { id: id('viewing-carpet') }),
+    ...booths.map((z, k) =>
+      box(106.1, z - 0.06, 108.6, z + 0.06, V, V + 2.3, C.walnut, {
+        id: id(`booth-side-${k + 1}`),
+      }),
+    ),
+    ...booths.slice(0, 3).flatMap((z, k) => [
+      box(108.48, z + 0.06, 108.6, z + 0.74, V, V + 2.3, C.walnut, { id: id(`booth-${k + 1}-l`) }),
+      box(108.48, z + 2.06, 108.6, z + 2.74, V, V + 2.3, C.walnut, { id: id(`booth-${k + 1}-r`) }),
+      drawn(108.46, z + 0.74, 108.62, z + 2.06, V + 2.2, V + 2.3, C.brass, {
+        id: id(`booth-${k + 1}-rail`),
+      }),
+    ]),
+    ...paint('VIEWING ROOM', {
+      at: [110, V + 2.46, 151.9],
+      out: [0, -1],
+      cell: 0.07,
+      color: C.brass,
+    }).map((n, k) => ({ id: id(`viewing-sign-${k + 1}`), ...n })),
+  );
+
   // ------------------------------------------------------------ furniture (no loot: CA-7)
   const furniture = [];
   const deep = [];
@@ -241,7 +276,6 @@ export function bank(street) {
   put('writing-island', 110.2, 153, 90);
   put('writing-island', 110.2, 163.4, 90);
   for (const z of [156.4, 159.4]) put('velvet-rope', 113.2, z, 90);
-  put('registration-screen', 108.4, 160.6, 25);
   put('couch', 106.7, 166.2, 90);
   put('potted-plant', 107, 149);
   put('potted-plant', 119.2, 149.2);
@@ -257,17 +291,13 @@ export function bank(street) {
         id: id(`pillar-${k + 1}-foot`),
       }),
     );
-  put('metal-desk', 119.4, 158.4, -90);
   put('chandelier', 112.4, 158, 0, HALL_TOP);
   // offices
   put('metal-desk', 104.4, 144.4, 90);
   put('office-chair', 103.4, 144.4, 90);
-  put('office-screen', 106.6, 145.4, 90);
   put('metal-desk', 104.8, 171.6);
-  put('office-screen', 108, 171.6, 90);
   put('metal-desk', 110.4, 171.8, 180);
   put('metal-shelving', 102.5, 173.4, 90);
-  put('reception-desk', 115.6, 171.4, 0);
   put('metal-shelving', 112.5, 172.8, 90);
   put('potted-plant', 119.2, 173.2);
   // the staff's side
@@ -286,13 +316,8 @@ export function bank(street) {
   // below: the lobby's desk and gate, the booths
   put('reception-desk', 109.4, 148, 90, V);
   put('velvet-rope', 113.4, 148.4, 90, V);
-  put('office-screen', 116.4, 148.6, 90, V);
-  put('potted-plant', 119.2, 144.2, 0, V);
-  put('office-screen', 109.6, 155, 0, V);
-  put('office-screen', 107.4, 158.4, 0, V);
-  put('office-screen', 110.6, 158.4, 90, V);
+  put('potted-plant', 106.8, 151.2, 0, V);
   put('metal-desk', 112.8, 160.6, 180, V);
-  put('metal-desk', 107.4, 154, 0, V);
   // the safe deposit room: boxes on its walls, a row down the middle
   put('deposit-boxes', 119.6, 155.2, -90, V);
   put('deposit-boxes', 119.6, 158.3, -90, V);
@@ -317,6 +342,13 @@ export function bank(street) {
   put('cash-bag-cage', 125.4, 157.4, 20, V);
   put('cash-counting-table', 126, 162.6, 0, V);
   put('deposit-boxes', 125.3, 154, 0, V);
+  for (const z of [154.8, 157.6, 160.4]) {
+    put('desk', 106.52, z, 90, V);
+    put('office-chair', 107.4, z, -90, V);
+  }
+  put('vault-drill', 113.9, 156.6, -90, V);
+  put('cable-drum-small', 113, 153.8, 90, V);
+  put('wood-pallet-boxes', 113.2, 158.8, 90, V);
 
   // ------------------------------------------------------------ outside
   const look = [];

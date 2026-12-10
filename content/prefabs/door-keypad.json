@@ -1,0 +1,128 @@
+{
+  "formatVersion": 3,
+  "id": "door-keypad",
+  "name": "Door keypad",
+  "tags": ["office", "electronics"],
+  "colors": {
+    "body": "#33393f",
+    "screen": "#5fb8d0",
+    "key": "#b9bec0",
+    "red": "#c0453a",
+    "green": "#4f9a62"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, -0.14, 0.02],
+      "size": [0.18, 0.28, 0.04],
+      "color": "body",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, 0.045],
+      "size": [0.13, 0.06, 0.01],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.22, 0.015],
+      "size": [0.03, 0.08, 0.03],
+      "color": "body",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.045, -0.12, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.045, -0.08, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "key",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.045, -0.04, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "key",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.045, 0, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "key",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.12, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "key",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.08, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "key",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.04, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "key",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "key",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.045, -0.12, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.045, -0.08, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "key",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.045, -0.04, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "key",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.045, 0, 0.045],
+      "size": [0.032, 0.028, 0.012],
+      "color": "key",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.065, 0.12, 0.045],
+      "size": [0.016, 0.012, 0.01],
+      "color": "red",
+      "collide": false
+    }
+  ]
+}

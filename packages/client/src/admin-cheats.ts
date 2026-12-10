@@ -11,6 +11,8 @@ export interface Cheats extends AdminCheats {
   keepGear: boolean;
   /** A health bar over every living enemy, through walls. */
   enemyHealth: boolean;
+  /** New raids start with no enemies and none arrive, to look over maps and loose loot. */
+  noEnemies: boolean;
 }
 
 const KEY = 'mes.adminCheats';
@@ -22,6 +24,7 @@ const OFF: Cheats = {
   infiniteConsumables: false,
   keepGear: false,
   enemyHealth: false,
+  noEnemies: false,
 };
 
 /** The ones the simulation applies to the player (Character.admin), if any is on. */
@@ -54,6 +57,7 @@ export function readCheats(): Cheats {
       infiniteConsumables: saved.infiniteConsumables === true,
       keepGear: saved.keepGear === true,
       enemyHealth: saved.enemyHealth === true,
+      noEnemies: saved.noEnemies === true,
     };
   } catch {
     return { ...OFF };

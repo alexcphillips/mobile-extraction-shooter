@@ -29,6 +29,9 @@ const C = {
   mullion: '#a9bec9',
   steel: '#8f959a',
   voltex: '#3fa0e0',
+  walnut: '#4f3728',
+  rug: '#5f2f2c',
+  rugMiddle: '#74413a',
   yellow: '#d9b43a',
 };
 
@@ -170,7 +173,15 @@ export function office(street) {
     ...mass('a', wells, CEIL, U2),
     ...mass('b', [...wells, passage], U2, U2 + 2.6),
     ...mass('c', wells, U2 + 2.6, U3),
-    ...union([out(FOOT, -0.1)], wells, U3, U3 + 0.02, C.carpet, { collide: false }).map((n, k) => ({
+    // out under the stairwells' walls: level with their faces its edge tears
+    ...union(
+      [out(FOOT, -0.1)],
+      wells.map((w) => out(w, 0.05)),
+      U3,
+      U3 + 0.02,
+      C.carpet,
+      { collide: false },
+    ).map((n, k) => ({
       id: id(`carpet-${k + 1}`),
       ...n,
     })),
@@ -288,18 +299,17 @@ export function office(street) {
   put('lounge-table', 167.8, 198.6);
   put('potted-plant', 152, 197);
   put('potted-plant', 170, 197);
-  put('registration-screen', 154.4, 202.6, 90);
   // coffee bar
-  put('bar-counter', 142.6, 201, 90);
+  put('cafe-counter', 142.6, 201, 90);
   put('fridge-v2', 140.95, 204.6, 90);
-  put('metal-shelving', 140.5, 200, 90);
+  put('cafe-back-counter', 140.4, 201.2, 90);
   put('cafe-table', 147, 198.4);
   put('cafe-table', 148.6, 203.6, 90);
   put('cafe-table', 145.4, 205.4);
   put('vending-machine', 149.8, 207.4, 180);
   // security
   put('console-bank', 147, 213.2, 180);
-  put('cctv-wall', 147, 213.86, 180, F + 1.4);
+  put('cctv-wall', 147, 213.86, 180, F + 0.2);
   put('metal-shelving', 140.5, 210.4, 90);
   put('metal-desk', 141.6, 208.6);
   // parcels and the mail room
@@ -313,8 +323,7 @@ export function office(street) {
   put('office-screen', 174.6, 201, 0);
   put('metal-desk', 174.2, 202);
   put('metal-desk', 174.2, 199.8, 180);
-  put('office-screen', 178.2, 206, 90);
-  put('metal-desk', 177.2, 206, 90);
+  put('metal-desk', 177.2, 206, -90);
   put('office-chair', 174.2, 198.8);
   put('metal-shelving', 172.4, 211.5);
   put('metal-shelving', 179.4, 209.6, 90);
@@ -323,25 +332,20 @@ export function office(street) {
   put('metal-shelving', 179.4, 214, 90);
   put('metal-shelving', 179.4, 216, 90);
   put('stock-cartons', 173.4, 218.8);
-  put('metal-desk', 176.8, 219.3, 180);
   // corridors: what people left in the rush
   put('water-cooler', 154.6, 213);
-  put('office-screen', 153.6, 218.2);
   put('stock-cartons', 170.2, 212.4, 90);
-  put('office-screen', 161, 219.3);
   // rear lobby
   put('vending-machine', 152, 222.6);
   put('vending-machine', 153.2, 222.6);
   put('couch', 166.2, 227.3, 180);
-  put('registration-screen', 157.4, 225, 90);
-  put('office-screen', 165.2, 225, 90);
   put('potted-plant', 170, 227);
   // third floor. Voltex: the showroom's demo tables and screens down its length
   put('reception-desk', 161, 205.4, 180, U3);
-  put('office-screen', 156, 199, 90, U3);
-  put('office-screen', 156, 203.4, 90, U3);
-  put('office-screen', 166.6, 198.2, 90, U3);
-  put('office-screen', 166.6, 202.4, 90, U3);
+  put('display-partition', 156, 199, 90, U3);
+  put('display-partition', 156, 203.4, 90, U3);
+  put('display-partition', 166.6, 198.2, 90, U3);
+  put('display-partition', 166.6, 202.4, 90, U3);
   put('ops-table', 161, 199.8, 90, U3);
   put('ops-table', 170, 200.6, 0, U3);
   put('server-row-short', 170.4, 204.2, 0, U3);
@@ -357,7 +361,6 @@ export function office(street) {
   put('office-chair', 143.4, 197, 0, U3);
   put('metal-desk', 147.8, 203, 90, U3);
   for (const x of [141, 142.2, 143.4]) put('metal-shelving', x, 206.4, 0, U3);
-  put('office-screen', 147.4, 208.4, 90, U3);
   put('metal-desk', 145.2, 209.4, 0, U3);
   put('couch', 141, 212, 90, U3);
   // archive, the partner's office
@@ -365,9 +368,9 @@ export function office(street) {
   put('metal-shelving', 140.5, 217.9, 90, U3);
   put('metal-shelving', 144.5, 218.6, 90, U3);
   put('metal-shelving', 144.5, 219.9, 90, U3);
-  put('metal-desk', 146, 225, 90, U3);
-  put('office-chair', 147.2, 225, -90, U3);
-  put('couch', 141, 226, 90, U3);
+  put('executive-desk', 143.5, 225.1, 90, U3);
+  put('office-chair', 142.2, 225.1, 90, U3);
+  put('leather-sofa', 147.4, 227.3, 180, U3);
   put('potted-plant', 150, 227, 0, U3);
   // Voltex's boardroom
   put('ops-table', 175.6, 212.4, 90, U3);
@@ -375,18 +378,46 @@ export function office(street) {
   put('office-chair', 177.6, 213, -90, U3);
   put('office-chair', 173.8, 215, 90, U3);
   put('scan-display-wall', 175.6, 208.14, 0, U3 + 1.2);
-  put('office-screen', 173, 218, 0, U3);
   // accountants: desks in pairs between screens
   for (const x of [156.6, 161.4, 166.2]) {
     put('office-screen', x, 225.4, 90, U3);
-    put('metal-desk', x - 0.9, 225.4, 90, U3);
-    put('metal-desk', x + 0.9, 225.4, -90, U3);
+    put('metal-desk', x - 0.9, 225.4, -90, U3);
+    put('metal-desk', x + 0.9, 225.4, 90, U3);
   }
   put('metal-shelving', 161, 222.5, 0, U3);
   // corridors
   put('stock-cartons', 154.2, 216.8, 0, U3);
-  put('office-screen', 161, 219.3, 0, U3);
-  put('water-cooler', 167.5, 213, 0, U3);
+  // more of the partner's office: books, drinks, pictures over a panelled wall
+  put('bookcase-tall', 145.6, 222.42, 0, U3);
+  put('drinks-cabinet', 148.6, 222.42, 0, U3);
+  put('framed-painting', 148.6, 222.1, 0, U3);
+  put('filing-cabinet', 150.4, 222.52, 0, U3);
+  put('framed-painting', 150.9, 226.9, -90, U3);
+  put('coffee-table', 147.4, 226.1, 0, U3);
+  furniture.push(
+    ...[
+      [140.1, 222.1, 141.7, 222.13],
+      [143.3, 222.1, 150.9, 222.13],
+      [140.1, 227.87, 150.9, 227.9],
+      [140.1, 222.13, 140.13, 227.87],
+      [150.87, 222.13, 150.9, 224.1],
+      [150.87, 225.9, 150.9, 227.87],
+    ].map((r, k) => drawn(...r, U3 + 0.02, U3 + 0.85, C.walnut, { id: id(`panel-${k + 1}`) })),
+    drawn(145, 224.4, 149.8, 226.7, U3 + 0.02, U3 + 0.04, C.rug, { id: id('partner-rug') }),
+    drawn(145.2, 224.6, 149.6, 226.5, U3 + 0.04, U3 + 0.05, C.rugMiddle, {
+      id: id('partner-rug-middle'),
+    }),
+  );
+  // the server room's keypad
+  put('door-keypad', 172.9, 203.1, -90, U3 + 1.3);
+  // the copy room's machines, a table to collate on
+  for (const x of [175.6, 177.2, 178.8]) put('photocopier', x, 219.5, 180);
+  put('plotter', 171.5, 213.1, 90);
+  put('packing-bench', 175.4, 216, 90);
+  put('mail-pigeonholes', 173.6, 212.28);
+  put('paper-pile', 177, 217.6, 30, F + 0.04);
+  put('paper-pile', 174, 214.2, -20, F + 0.04);
+  put('paper-stacks', 179.3, 218, 90, F + 0.04);
 
   // ------------------------------------------------------------ outside
   const look = [];

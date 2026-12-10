@@ -1,0 +1,143 @@
+{
+  "formatVersion": 3,
+  "id": "leather-sofa",
+  "name": "Leather sofa",
+  "tags": ["home", "office", "seating"],
+  "colors": {
+    "leather": "#5e3a2a",
+    "leather-dark": "#472a1f",
+    "leather-light": "#6c4532",
+    "wood": "#33241b",
+    "cushion": "#8f7a52"
+  },
+  "front": 0,
+  "nodes": [
+    { "type": "box", "pos": [0, 0.1, 0], "size": [2.2, 0.26, 0.92], "color": "leather-dark" },
+    { "type": "box", "pos": [0, 0.36, -0.37], "size": [1.84, 0.52, 0.2], "color": "leather" },
+    { "type": "box", "pos": [-1, 0.36, 0], "size": [0.22, 0.3, 0.94], "color": "leather" },
+    { "type": "box", "pos": [1, 0.36, 0], "size": [0.22, 0.3, 0.94], "color": "leather" },
+    {
+      "type": "box",
+      "pos": [-1.02, 0.62, 0],
+      "size": [0.3, 0.1, 0.98],
+      "color": "leather-light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.02, 0.62, 0],
+      "size": [0.3, 0.1, 0.98],
+      "color": "leather-light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.84, -0.385],
+      "size": [1.9, 0.1, 0.28],
+      "color": "leather-light",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.6, 0.36, 0.1], "size": [0.58, 0.12, 0.72], "color": "leather" },
+    {
+      "type": "box",
+      "pos": [-0.75, 0.56, -0.266],
+      "size": [0.04, 0.04, 0.012],
+      "color": "leather-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.56, -0.266],
+      "size": [0.04, 0.04, 0.012],
+      "color": "leather-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.7, -0.266],
+      "size": [0.04, 0.04, 0.012],
+      "color": "leather-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0.36, 0.1], "size": [0.58, 0.12, 0.72], "color": "leather" },
+    {
+      "type": "box",
+      "pos": [-0.15, 0.56, -0.266],
+      "size": [0.04, 0.04, 0.012],
+      "color": "leather-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.15, 0.56, -0.266],
+      "size": [0.04, 0.04, 0.012],
+      "color": "leather-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, -0.266],
+      "size": [0.04, 0.04, 0.012],
+      "color": "leather-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.6, 0.36, 0.1], "size": [0.58, 0.12, 0.72], "color": "leather" },
+    {
+      "type": "box",
+      "pos": [0.45, 0.56, -0.266],
+      "size": [0.04, 0.04, 0.012],
+      "color": "leather-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.56, -0.266],
+      "size": [0.04, 0.04, 0.012],
+      "color": "leather-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.7, -0.266],
+      "size": [0.04, 0.04, 0.012],
+      "color": "leather-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.98, 0, -0.36],
+      "size": [0.1, 0.1, 0.1],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.98, 0, 0.36],
+      "size": [0.1, 0.1, 0.1],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.98, 0, -0.36],
+      "size": [0.1, 0.1, 0.1],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.98, 0, 0.36],
+      "size": [0.1, 0.1, 0.1],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.48, -0.16],
+      "size": [0.42, 0.36, 0.14],
+      "color": "cushion",
+      "pitch": -14,
+      "collide": false
+    }
+  ]
+}

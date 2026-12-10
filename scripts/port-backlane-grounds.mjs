@@ -22,8 +22,8 @@ export function backlaneGrounds() {
   const put = (name, x, z, id, yaw = 0) =>
     out.push(prefab(name, r2(x), r2(z), { id: `blg-${id}`, ...(yaw ? { yaw: r2(yaw) } : {}) }));
 
-  // the workshop's side, west of its door: the skip
-  put('skip-bin', 145, 270.4, 'skip');
+  // the workshop's side, west of its door, clear of its windows: the skip
+  put('skip-bin', 148.6, 270.4, 'skip');
   // the welding shop's side: its steel stock and plate against its back wall
   put('steel-stock-rack', 161.5, 274.9, 'steel-rack');
   put('plate-stack', 165.3, 275, 'plates');

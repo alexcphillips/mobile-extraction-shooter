@@ -20,7 +20,7 @@
 // wall even at different heights (the compiler refuses them), so stagger a storey's.
 // docs/tech/editors.md → Map kit.
 
-import { box, r2 } from './nodes.mjs';
+import { box, r2, r3 } from './nodes.mjs';
 
 const EPS = 1e-6;
 const T = 0.1;
@@ -179,12 +179,12 @@ export function roomWalls({
     for (const o of ops) used.add(o);
     return {
       type: 'wall',
-      pos: s.axis === 'x' ? [r2(mid), r2(s.yb), r2(s.c)] : [r2(s.c), r2(s.yb), r2(mid)],
+      pos: s.axis === 'x' ? [r3(mid), r2(s.yb), r3(s.c)] : [r3(s.c), r2(s.yb), r3(mid)],
       ...(s.axis === 'z' ? { yaw: 90 } : {}),
-      size: [r2(b - a), r2(s.yt - s.yb), thick],
+      size: [r3(b - a), r2(s.yt - s.yb), thick],
       color: outer(rooms, s) ? outside : inside,
       openings: ops.map((o) => ({
-        along: r2(s.axis === 'x' ? o.at - mid : mid - o.at),
+        along: r3(s.axis === 'x' ? o.at - mid : mid - o.at),
         width: o.w,
         bottom: r2(o.y - s.yb),
         top: r2(o.y - s.yb + o.h),
@@ -214,18 +214,18 @@ export function roomWalls({
     }
   if (floor) {
     const low = Math.min(...rooms.map((r) => r.yb));
+    // Out under the walls, 4 mm short of their far faces: level with one, the flush-face fix
+    // (coplanar-faces.mjs) pulls the floor back on that side and opens a crack at its neighbor.
+    const under = thick / 2 - 0.004;
     const rects = rooms
       .filter((r) => r.yb === low)
-      .map(({ r: [x0, z0, x1, z1] }) => [
-        x0 - thick / 2,
-        z0 - thick / 2,
-        x1 + thick / 2,
-        z1 + thick / 2,
-      ]);
+      .map(({ r: [x0, z0, x1, z1] }) => [x0 - under, z0 - under, x1 + under, z1 + under]);
     nodes.push(...union(rects, [], low, low + floorTop, floor, { collide: false }));
   }
   return nodes;
 }
+
+const r4 = (n) => Math.round(n * 10000) / 10000;
 
 /** Boxes covering a union of rects [x0, z0, x1, z1] less holes, merged band by band. */
 export function union(rects, holes, bottom, top, color, extra = {}) {
@@ -249,6 +249,15 @@ export function union(rects, holes, bottom, top, color, extra = {}) {
     else bands.push({ z0: zs[j], z1: zs[j + 1], runs });
   }
   return bands.flatMap(({ z0, z1, runs }) =>
-    runs.map(([x0, x1]) => box(x0, z0, x1, z1, bottom, top, color, extra)),
+    runs.map(([x0, x1]) => {
+      // Finer than a millimeter: rounded to the centimeter it opens a crack between
+      // neighbors (the user's notes, 2026-12-09).
+      const b = box(x0, z0, x1, z1, bottom, top, color, extra);
+      return {
+        ...b,
+        pos: [r4((x0 + x1) / 2), b.pos[1], r4((z0 + z1) / 2)],
+        size: [r4(x1 - x0), b.size[1], r4(z1 - z0)],
+      };
+    }),
   );
 }

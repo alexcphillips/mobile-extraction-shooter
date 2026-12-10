@@ -2,127 +2,71 @@
   "formatVersion": 3,
   "id": "chest-freezer",
   "name": "Chest freezer",
-  "tags": ["shop"],
+  "tags": ["food", "store"],
   "colors": {
-    "body": "#e4e6e4",
+    "body": "#c3c6c4",
+    "panel": "#b5b9b7",
     "plinth": "#3d4148",
-    "rim": "#a7adb2",
-    "glass": "#a9c4cc",
-    "goods": "#3a5f7a",
-    "goods-2": "#c9a227",
+    "rim": "#7d8488",
+    "lid": "#8fa6ae",
     "vent": "#5a5f63"
   },
+  "front": 0,
   "nodes": [
-    { "type": "box", "pos": [0, 0, 0], "size": [1.5, 0.08, 0.72], "color": "plinth" },
-    { "type": "box", "pos": [0, 0.08, 0], "size": [1.5, 0.74, 0.75], "color": "body" },
-    { "type": "box", "pos": [0, 0.82, -0.355], "size": [1.5, 0.05, 0.04], "color": "rim" },
-    { "type": "box", "pos": [0, 0.82, 0.355], "size": [1.5, 0.05, 0.04], "color": "rim" },
-    { "type": "box", "pos": [-0.73, 0.82, 0], "size": [0.04, 0.05, 0.67], "color": "rim" },
-    { "type": "box", "pos": [0.73, 0.82, 0], "size": [0.04, 0.05, 0.67], "color": "rim" },
     {
-      "type": "box",
-      "pos": [0, 0.5, 0.376],
-      "size": [0.5, 0.18, 0.01],
-      "color": "vent",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.55, 0.7, 0.376],
-      "size": [0.18, 0.05, 0.01],
-      "color": "plinth",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.55, 0.821, -0.12],
-      "size": [0.2, 0.025, 0.3],
-      "color": "goods-2",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.5, 0.821, 0.2],
-      "size": [0.18, 0.02, 0.22],
-      "color": "goods",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.3, 0.821, -0.06],
-      "size": [0.2, 0.025, 0.3],
-      "color": "goods",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.25, 0.821, 0.2],
-      "size": [0.18, 0.02, 0.22],
-      "color": "goods-2",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.05, 0.821, -0.12],
-      "size": [0.2, 0.025, 0.3],
-      "color": "goods-2",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.0, 0.821, 0.2],
-      "size": [0.18, 0.02, 0.22],
-      "color": "goods",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.2, 0.821, -0.06],
-      "size": [0.2, 0.025, 0.3],
-      "color": "goods",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.25, 0.821, 0.2],
-      "size": [0.18, 0.02, 0.22],
-      "color": "goods-2",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.45, 0.821, -0.12],
-      "size": [0.2, 0.025, 0.3],
-      "color": "goods-2",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.5, 0.821, 0.2],
-      "size": [0.18, 0.02, 0.22],
-      "color": "goods",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.37, 0.87, 0],
-      "size": [0.72, 0.015, 0.66],
-      "color": "glass",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.37, 0.885, 0],
-      "size": [0.72, 0.015, 0.66],
-      "color": "glass",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.0, 0.9, 0.3],
-      "size": [0.08, 0.02, 0.04],
-      "color": "rim",
-      "collide": false
+      "type": "group",
+      "name": "Freezer",
+      "pos": [0, 0, 0],
+      "loot": { "container": "fridge", "searched": "chest-freezer-open" },
+      "nodes": [
+        { "type": "box", "pos": [0, 0, 0], "size": [1.44, 0.08, 0.68], "color": "plinth" },
+        { "type": "box", "pos": [0, 0.08, 0], "size": [1.5, 0.74, 0.75], "color": "body" },
+        {
+          "type": "box",
+          "pos": [0, 0.14, 0.378],
+          "size": [1.4, 0.56, 0.008],
+          "color": "panel",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.5, 0.12, 0.384],
+          "size": [0.34, 0.14, 0.008],
+          "color": "vent",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.56, 0.72, 0.38],
+          "size": [0.18, 0.05, 0.01],
+          "color": "plinth",
+          "collide": false
+        },
+        { "type": "box", "pos": [0, 0.82, 0], "size": [1.52, 0.05, 0.77], "color": "rim" },
+        { "type": "box", "pos": [-0.37, 0.87, 0], "size": [0.77, 0.035, 0.71], "color": "lid" },
+        { "type": "box", "pos": [0.38, 0.87, 0], "size": [0.74, 0.055, 0.71], "color": "lid" },
+        {
+          "type": "box",
+          "pos": [-0.37, 0.905, 0.31],
+          "size": [0.3, 0.025, 0.05],
+          "color": "rim",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.38, 0.925, 0.31],
+          "size": [0.3, 0.025, 0.05],
+          "color": "rim",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0, 0.87, 0],
+          "size": [0.04, 0.065, 0.73],
+          "color": "rim",
+          "collide": false
+        }
+      ]
     }
   ]
 }

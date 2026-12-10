@@ -8,6 +8,7 @@
     "dark": "#3a2b1f",
     "paper": "#e8e4d8"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",

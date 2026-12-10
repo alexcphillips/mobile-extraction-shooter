@@ -66,6 +66,19 @@ export function southGrounds() {
   pf('wall-panel', 'concrete-wall-panel', 214, 333, { yaw: -15 });
   pf('rock', 'rock-large', 230, 338, { yaw: 40 });
   pf('rock', 'rock-large', 159.1, 335.8, { yaw: 110 });
+  // its west half, by the Coast Guard: buoys ashore for painting, a rack of dinghies, crab
+  // pots, along the land side of the edge (the sea's bed is deep past it)
+  pf('buoy', 'mooring-buoy', 145.2, 335.2, { yaw: 15 });
+  pf('buoy', 'mooring-buoy', 147.8, 334.1, { yaw: 60 });
+  pf('dinghies', 'dinghy-rack', 155.2, 337.4, { yaw: 75 });
+  pf('pots', 'crab-pot-stack', 163.4, 338.2, { yaw: 100 });
+  for (const [x, z] of [
+    [138, 338.6],
+    [152, 337.6],
+    [159.5, 339.2],
+    [167.5, 340.4],
+  ])
+    pf('bollard', 'quay-bollard', x, z);
   pf('drum', 'sideways-steel-barrel', 210, 352, { yaw: 30 });
   pf('drum', 'sideways-steel-barrel', 211, 353.2, { yaw: 75 });
   pf('drum', 'steel-barrel', 209.2, 353.6);
@@ -79,6 +92,22 @@ export function southGrounds() {
   // ---------------------------------------------------------------- the Coast Guard station
   // Its crew's vehicles by the land doors (east), the rescue boat on its trailer and the
   // equipment container in the west yard.
+  // Its yards: sandbags and a barrier where the road comes in, the duty generator by the west
+  // wall, the rescue tent and stores pitched out by the rescue boat, its flag at the front.
+  pf('sandbags', 'sandbag-wall', 143.6, 313.2, { yaw: -8 });
+  pf('sandbags', 'sandbag-wall', 102.4, 314.6, { yaw: 6 });
+  pf('sandbags', 'sandbag-wall', 113, 314.4, { yaw: -4 });
+  pf('jersey', 'jersey-barrier', 148.6, 312.6, { yaw: 12 });
+  pf('generator', 'bunker-generator', 116.6, 316.2, { yaw: -90 });
+  pf('tent', 'army-tent', 111.5, 331.2);
+  pf('tent-stores', 'stock-crate', 106.8, 330.2, { yaw: 12 });
+  pf('tent-stores', 'stock-crate', 106.6, 332, { yaw: -8 });
+  pf('rafts', 'liferaft-rack', 114.6, 326.2, { yaw: -90 });
+  for (const x of [104, 114, 134, 142]) pf('bollard', 'quay-bollard', x, 337.4);
+  put('flagpole', drawn(141.96, 312.36, 142.04, 312.44, 0, 9, '#c9ccce'));
+  put('flag', drawn(142.04, 312.38, 144, 312.42, 7.7, 8.9, CG.white));
+  put('flag-stripe', drawn(142.5, 312.36, 142.9, 312.44, 7.7, 8.9, '#d9582b'));
+  put('flag-stripe', drawn(143, 312.36, 143.15, 312.44, 7.7, 8.9, CG.blue));
   for (const z of [318, 325]) pf('vehicle', 'car', 147, z, { colors: { paint: CG.white } });
   {
     // the rescue boat on its trailer, along z
@@ -138,9 +167,61 @@ export function southGrounds() {
           top: [0.1, 0.1],
         }),
       );
-    for (let y = 2; y < 18; y += 3)
+    // Its top: a service platform and rail, a tapering cap, the aerials and two dishes.
+    put('mast-platform', drawn(x - 1, z - 1, x + 1, z + 1, 17.4, 17.5, '#8d9296'));
+    for (const s of [-1, 1]) {
+      put('mast-rail', drawn(x - 1, z + s - 0.03, x + 1, z + s + 0.03, 18.3, 18.36, '#8d9296'));
+      put('mast-rail', drawn(x + s - 0.03, z - 1, x + s + 0.03, z + 1, 18.3, 18.36, '#8d9296'));
+      for (const t of [-1, 1])
+        put(
+          'mast-rail',
+          drawn(x + s - 0.03, z + t - 0.03, x + s + 0.03, z + t + 0.03, 17.5, 18.3, '#8d9296'),
+        );
+      put(
+        'mast-whip',
+        drawn(x + s - 0.02, z - 0.02, x + s + 0.02, z + 0.02, 18.36, 20.6, CG.white),
+      );
+    }
+    for (const [dx, dz] of [
+      [-1, -1],
+      [1, -1],
+      [-1, 1],
+      [1, 1],
+    ])
+      put(
+        'mast-cap',
+        drawn(
+          x + dx * 0.45 - 0.05,
+          z + dz * 0.45 - 0.05,
+          x + dx * 0.45 + 0.05,
+          z + dz * 0.45 + 0.05,
+          18,
+          21,
+          '#c0392b',
+          {
+            lean: [-dx * 0.4, -dz * 0.4],
+          },
+        ),
+      );
+    put('mast-cap-ring', drawn(x - 0.32, z - 0.32, x + 0.32, z + 0.32, 19.4, 19.48, CG.white));
+    put('mast-pole', drawn(x - 0.06, z - 0.06, x + 0.06, z + 0.06, 20.8, 24, CG.white));
+    for (const [y, s] of [
+      [15.6, -1],
+      [13.2, 1],
+    ])
+      put('mast-dish', {
+        type: 'cylinder',
+        pos: [x, y, z + s * 0.75],
+        radius: 0.7,
+        height: 0.3,
+        sides: 10,
+        pitch: 90,
+        color: CG.white,
+        collide: false,
+      });
+    for (let y = 2; y < 17; y += 3)
       put('mast-ring', drawn(x - 0.5, z - 0.5, x + 0.5, z + 0.5, y, y + 0.08, CG.white));
-    put('mast-light', drawn(x - 0.12, z - 0.12, x + 0.12, z + 0.12, 18, 18.25, '#c0392b'));
+    put('mast-light', drawn(x - 0.12, z - 0.12, x + 0.12, z + 0.12, 24, 24.25, '#c0392b'));
   }
   // Trees and rocks on the open grass round it (placed, not scattered).
   for (const [x, z, t, yaw] of [

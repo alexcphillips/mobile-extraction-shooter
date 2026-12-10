@@ -490,6 +490,24 @@ describe('vaulting', () => {
     expect(c.height).toBe(MOVEMENT.standHeight);
   });
 
+  it('goes out of an upstairs window and falls, but not from higher than vaultFall', () => {
+    const floors = (y: number): CollisionWorld =>
+      makeWorld({
+        boxes: [aabb(-5, 0, -3, 5, y, 1), aabb(-5, 0, -3.3, 5, y + 0.9, -3)],
+      });
+    const out = setup(floors(3.6), 0, -2.5);
+    expect(out.c.y).toBeCloseTo(3.6);
+    out.run(1, JUMP);
+    expect(out.c.mode).toBe('vault');
+    out.run(2 * TICK_RATE);
+    expect(out.c.mode).toBe('ground');
+    expect(out.c.y).toBe(0);
+    expect(out.c.z).toBeLessThan(-3.3);
+    const high = setup(floors(MOVEMENT.vaultFall + 0.2), 0, -2.5);
+    high.run(1, JUMP);
+    expect(high.c.mode).not.toBe('vault');
+  });
+
   it('ducks halfway, so the eye stays under the window top', () => {
     const { c, run } = setup(window(), 0, -2.5);
     let eye = 0;

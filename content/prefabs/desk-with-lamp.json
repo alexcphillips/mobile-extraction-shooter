@@ -4,6 +4,7 @@
   "name": "Metal desk with lamp",
   "tags": ["office"],
   "colors": {},
+  "front": 0,
   "nodes": [
     {
       "type": "prefab",

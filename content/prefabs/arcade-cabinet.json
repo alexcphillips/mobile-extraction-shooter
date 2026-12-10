@@ -9,6 +9,7 @@
     "screen": "#58e0d0",
     "panel": "#3d4148"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",

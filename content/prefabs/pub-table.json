@@ -1,0 +1,147 @@
+{
+  "formatVersion": 3,
+  "id": "pub-table",
+  "name": "Pub table",
+  "tags": ["food"],
+  "colors": {
+    "wood": "#6b4a32",
+    "wood-dark": "#4a3222",
+    "iron": "#2c2e31",
+    "brass": "#b08d4a",
+    "mat": "#d8cfb8",
+    "glass": "#c0c9c6",
+    "beer": "#b5822e"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.25,
+      "height": 0.05,
+      "sides": 10,
+      "color": "iron",
+      "radiusTop": 0.2
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.05, 0],
+      "radius": 0.11,
+      "height": 0.09,
+      "sides": 8,
+      "color": "iron",
+      "collide": false,
+      "radiusTop": 0.055
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.05, 0],
+      "radius": 0.05,
+      "height": 0.63,
+      "sides": 8,
+      "color": "iron"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.38, 0],
+      "radius": 0.062,
+      "height": 0.03,
+      "sides": 8,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.63, 0],
+      "radius": 0.055,
+      "height": 0.07,
+      "sides": 8,
+      "color": "iron",
+      "collide": false,
+      "radiusTop": 0.2
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.7, 0],
+      "radius": 0.385,
+      "height": 0.02,
+      "sides": 12,
+      "color": "wood-dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.72, 0],
+      "radius": 0.42,
+      "height": 0.04,
+      "sides": 12,
+      "color": "wood"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.73, 0],
+      "radius": 0.424,
+      "height": 0.018,
+      "sides": 12,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 0.76, -0.12],
+      "size": [0.095, 0.004, 0.095],
+      "color": "mat",
+      "collide": false,
+      "yaw": 20
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.2, 0.764, -0.12],
+      "radius": 0.034,
+      "height": 0.15,
+      "sides": 8,
+      "color": "glass",
+      "collide": false,
+      "radiusTop": 0.044
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.2, 0.766, -0.12],
+      "radius": 0.036,
+      "height": 0.05,
+      "sides": 8,
+      "color": "beer",
+      "collide": false,
+      "radiusTop": 0.04
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.76, -0.18],
+      "size": [0.095, 0.004, 0.095],
+      "color": "mat",
+      "collide": false,
+      "yaw": -35
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.05, 0.76, -0.27],
+      "radius": 0.05,
+      "height": 0.025,
+      "sides": 6,
+      "color": "iron",
+      "collide": false,
+      "radiusTop": 0.06
+    },
+    {
+      "type": "lootSpawn",
+      "id": "loose",
+      "pos": [-0.08, 0.78, 0.12],
+      "mix": {
+        "tables": {
+          "bar": 1,
+          "groceries": 0.6,
+          "personal-kit": 0.4
+        }
+      },
+      "chance": 0.3
+    }
+  ]
+}

@@ -7,12 +7,11 @@
 import { roamer, sectorPois, sectorScavs } from './mapkit/ai.mjs';
 import { group } from './mapkit/nodes.mjs';
 
-/** The floors: street slab, hotel upstairs, offices' third, the vault, the subway. */
+/** The floors: street slab, hotel upstairs, offices' third, the vault. */
 const F = 0.15;
 const U = 3.75;
 const U3 = 7.35;
 const V = -3.85;
-const P = -9.7;
 
 /** The places' scav sectors: spawns (the sector's spots) and the patrol through them. */
 export const SECTORS = [
@@ -39,13 +38,13 @@ export const SECTORS = [
     chance: 1,
     spawns: [
       [157, F, 205],
-      [156, U3, 203],
+      [157.8, U3, 203],
     ],
     stops: [
       [157, F, 205],
       [161, F, 224.5],
       [153, F, 218],
-      [156, U3, 203],
+      [157.8, U3, 203],
       [169, U3, 215],
       [158, U3, 224],
     ],
@@ -95,21 +94,6 @@ export const SECTORS = [
       [139, F, 117],
       [146, F, 128],
       [139, F, 126],
-    ],
-  },
-  {
-    id: 'subway',
-    area: 'center',
-    chance: 0.4,
-    spawns: [
-      [185, P, 152],
-      [185, P, 178],
-    ],
-    stops: [
-      [185, P, 152],
-      [230, P, 152],
-      [230, P, 178],
-      [185, P, 178],
     ],
   },
   {

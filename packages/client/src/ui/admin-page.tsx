@@ -69,6 +69,11 @@ const CHEATS: readonly {
     hint: 'Enemies never notice you, even when you shoot them. Same as ?peaceful.',
   },
   {
+    key: 'noEnemies',
+    label: 'No enemies',
+    hint: 'New raids have no scavs, PMCs or bosses, so nothing takes the loot. Not the tutorial.',
+  },
+  {
     key: 'enemyHealth',
     label: 'Enemy health bars',
     hint: 'A health bar over every living enemy, seen through walls.',

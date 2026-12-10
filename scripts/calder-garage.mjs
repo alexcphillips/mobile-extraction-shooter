@@ -28,7 +28,7 @@ const out = ([x0, z0, x1, z1], d) => [x0 - d, z0 - d, x1 + d, z1 + d];
 /** The ramp: its foot at the south, its top on deck 2; deck 2 is open over all of it. */
 const RAMP = { x0: 115.5, x1: 120.5, top: 212, foot: 236, well: 236 };
 /** The stair along the north wall, climbing east. */
-const STAIR = { x0: 126.4, x1: 132.2, z0: 206.12, z1: 208.12, well: 126.4 };
+const STAIR = { x0: 126.4, x1: 132.2, z0: 206.1, z1: 208.12, well: 126.4 };
 
 /** `street`: the block slab's top. */
 export function garage(street) {

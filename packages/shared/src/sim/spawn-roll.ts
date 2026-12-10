@@ -1,5 +1,5 @@
 import type { CompiledMap, CompiledMarker } from '../content/compile';
-import { chance, nextIntIn, type Rng } from '../rng';
+import { byWeight, chance, nextIntIn, type Rng } from '../rng';
 
 /*
  * Which spawn markers are used this raid, rolled once at raid start with the raid's RNG.
@@ -41,6 +41,26 @@ export function oneOfPicks(
       [units[i], units[j]] = [units[j]!, units[i]!];
       picked.add(units[i]!);
     }
+  }
+  return picked;
+}
+
+/** The containers that are there this raid, of those that are a copy's `oneOf` options. */
+export function rollOneOfContainers(rng: Rng, map: CompiledMap): Set<string> {
+  const copies = new Map<string, { id: string; weight: number }[]>();
+  for (const m of map.markers) {
+    if (!m.rolled) continue;
+    let options = copies.get(m.rolled.of);
+    if (!options) {
+      options = m.rolled.empty ? [{ id: '', weight: m.rolled.empty }] : [];
+      copies.set(m.rolled.of, options);
+    }
+    options.push({ id: m.id, weight: m.rolled.weight });
+  }
+  const picked = new Set<string>();
+  for (const options of copies.values()) {
+    const id = byWeight(rng, options).id;
+    if (id) picked.add(id);
   }
   return picked;
 }

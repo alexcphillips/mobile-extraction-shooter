@@ -48,6 +48,9 @@ interface DoorView {
   roll: { y: number; height: number; shown: number } | null;
   /** Its own mesh, drawn only while it moves; at rest it's in MapView.doorBatch. */
   mesh: THREE.Mesh;
+  /** Its doorknobs, on the pivot, and the first one's instance in MapView.knobs. */
+  knobs: THREE.Matrix4[];
+  firstKnob: number;
 }
 
 /** A prefab moved over a door's timer. (x, y, z) is where it starts. */
@@ -77,6 +80,8 @@ export interface MapView {
   doorBatch: THREE.Mesh;
   /** Which doors are in doorBatch, by door index. */
   batched: boolean[];
+  /** Every doorknob, moved with its door; null with none. */
+  knobs: THREE.InstancedMesh | null;
 }
 
 /** A container's two looks, and whether the searched one is showing in its chunk's mesh. */
@@ -84,6 +89,8 @@ interface LookView {
   closed: THREE.BufferGeometry;
   searched: THREE.BufferGeometry;
   shown: boolean;
+  /** It's in this raid. False only for a `oneOf` container that wasn't rolled. */
+  here: boolean;
   chunk: LookChunk;
 }
 
@@ -133,6 +140,7 @@ export function buildMap(map: CompiledMap): MapView {
       closed: buildLook(l.closed),
       searched: buildLook(l.searched),
       shown: false,
+      here: !l.rolled,
       chunk,
     };
     chunk.looks.push(look);
@@ -143,20 +151,35 @@ export function buildMap(map: CompiledMap): MapView {
   const shaded = shadedMaterial();
   for (const group of map.instanced) root.add(buildInstanced(group, shaded));
 
+  let knobCount = 0;
   const doors = map.doors.map((door) => {
-    const pivot = buildDoor(door, shaded);
+    const pivot = buildDoorPanel(door, shaded);
     root.add(pivot);
     // A couch (a door with a look) never swings.
     const turn = door.look ? 0 : door.hinge === 'left' ? -Math.PI / 2 : Math.PI / 2;
     const lamp = door.lamp ? buildLamp(door, root) : null;
     const roll = door.rollUp ? { y: door.y, height: door.height, shown: 0 } : null;
     const mesh = pivot.children[0] as THREE.Mesh;
-    return { pivot, yaw: door.yaw, turn, shown: door.open ? 1 : 0, lamp, roll, mesh };
+    const knobs = knobPlaces(door);
+    const firstKnob = knobCount;
+    knobCount += knobs.length;
+    const shown = door.open ? 1 : 0;
+    return { pivot, yaw: door.yaw, turn, shown, lamp, roll, mesh, knobs, firstKnob };
   });
   const doorBatch = new THREE.Mesh(new THREE.BufferGeometry(), shaded);
   doorBatch.matrixAutoUpdate = false;
   doorBatch.name = 'doors';
   root.add(doorBatch);
+  const knobs = knobCount ? new THREE.InstancedMesh(buildKnob(), shaded, knobCount) : null;
+  if (knobs) {
+    for (const d of doors) placeKnobs(knobs, d);
+    knobs.computeBoundingSphere();
+    // Room for the doors to swing.
+    knobs.boundingSphere!.radius += 3;
+    knobs.matrixAutoUpdate = false;
+    knobs.name = 'doorknobs';
+    root.add(knobs);
+  }
 
   const movers = map.movers.map((m) => {
     const b = new TriangleBuilder(false);
@@ -184,6 +207,7 @@ export function buildMap(map: CompiledMap): MapView {
     looks,
     doorBatch,
     batched: doors.map(() => false),
+    knobs,
   };
   batchDoors(view);
   return view;
@@ -205,7 +229,8 @@ export function updateSearchedLooks(
   for (const c of containers) {
     const look = view.looks.get(c.id);
     const searched = !!c.searched;
-    if (!look || look.shown === searched) continue;
+    if (!look || (look.here && look.shown === searched)) continue;
+    look.here = true;
     look.shown = searched;
     look.chunk.stale = true;
   }
@@ -215,7 +240,12 @@ export function updateSearchedLooks(
 function mergeLooks(chunk: LookChunk): void {
   chunk.stale = false;
   chunk.mesh.geometry.dispose();
-  chunk.mesh.geometry = mergeGeometry(chunk.looks.map((l) => (l.shown ? l.searched : l.closed)));
+  const here = chunk.looks.filter((l) => l.here);
+  // A hidden mesh: nothing rolled in this chunk, so no draw call for it.
+  chunk.mesh.visible = here.length > 0;
+  chunk.mesh.geometry = here.length
+    ? mergeGeometry(here.map((l) => (l.shown ? l.searched : l.closed)))
+    : new THREE.BufferGeometry();
 }
 
 /**
@@ -406,7 +436,11 @@ export function updateDoors(
       continue;
     }
     // A door that vanished (opened by its switch) is gone from its doorway.
-    d.pivot.visible = !s?.gone;
+    const here = !s?.gone;
+    if (d.pivot.visible !== here) {
+      d.pivot.visible = here;
+      if (view.knobs) placeKnobs(view.knobs, d);
+    }
     const target = s?.open ? (s.flipped ? -1 : 1) : 0;
     if (d.shown === target) continue;
     moving[i] = true;
@@ -417,6 +451,7 @@ export function updateDoors(
     const a = Math.abs(d.shown);
     const t = Math.sign(d.shown) * (1 - (1 - a) * (1 - a));
     d.pivot.rotation.y = d.yaw + d.turn * t;
+    if (view.knobs) placeKnobs(view.knobs, d);
   }
   batchDoors(view, moving);
 }
@@ -509,8 +544,82 @@ export function updateGlass(view: MapView, broken: readonly boolean[]): void {
 
 const ZERO_MATRIX = new THREE.Matrix4().makeScale(0, 0, 0);
 
-/** A pivot at the hinge holding the door panel. Seen from +z, a left hinge is at −x. */
+/** How far a door is drawn into its frame, past the sides and top. */
+const DOOR_LAP = 0.025;
+
+/** A doorknob's color, its height up the door and how far in from the door's free edge. */
+const KNOB_COLOR = 0xa8905c;
+const KNOB_HEIGHT = 1;
+const KNOB_INSET = 0.09;
+/** Its outline from the door out to its tip: how wide, and how far out. */
+const KNOB_RINGS = [
+  [0.016, 0],
+  [0.035, 0.044],
+  [0, 0.064],
+] as const;
+const KNOB_SIDES = 6;
+
+/** One doorknob, sticking out along +z from the door's face at 0. */
+function buildKnob(): THREE.BufferGeometry {
+  const b = new TriangleBuilder(false);
+  const at = ([r, z]: readonly [number, number], k: number): THREE.Vector3 => {
+    const a = (k / KNOB_SIDES) * Math.PI * 2;
+    return new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, z);
+  };
+  for (let i = 0; i + 1 < KNOB_RINGS.length; i++) {
+    const near = KNOB_RINGS[i]!;
+    const far = KNOB_RINGS[i + 1]!;
+    for (let k = 0; k < KNOB_SIDES; k++) {
+      b.tri(at(near, k), at(near, k + 1), at(far, k + 1), KNOB_COLOR);
+      // At the tip these have no size, and tri() leaves them out.
+      b.tri(at(near, k), at(far, k + 1), at(far, k), KNOB_COLOR);
+    }
+  }
+  return b.build();
+}
+
+/** Where a door's knobs go on its pivot, one each side. None on what isn't a plain door. */
+function knobPlaces(door: CompiledDoor): THREE.Matrix4[] {
+  if (door.look || door.rollUp || door.noKnob) return [];
+  const x = (door.hinge === 'left' ? 1 : -1) * (door.width - KNOB_INSET);
+  return [0, Math.PI].map((turn) =>
+    new THREE.Matrix4()
+      .makeRotationY(turn)
+      .setPosition(x, KNOB_HEIGHT, (turn ? -1 : 1) * (door.thickness / 2)),
+  );
+}
+
+/** Moves a door's knobs to where its pivot is, or hides them with it. */
+function placeKnobs(mesh: THREE.InstancedMesh, d: DoorView): void {
+  if (!d.knobs.length) return;
+  d.pivot.updateMatrix();
+  for (let k = 0; k < d.knobs.length; k++) {
+    if (d.pivot.visible) knobMatrix.multiplyMatrices(d.pivot.matrix, d.knobs[k]!);
+    mesh.setMatrixAt(d.firstKnob + k, d.pivot.visible ? knobMatrix : ZERO_MATRIX);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+}
+
+const knobMatrix = new THREE.Matrix4();
+
+/** A door as the editor draws it: buildDoorPanel with its knobs in the same mesh. */
 export function buildDoor(door: CompiledDoor, material: THREE.Material): THREE.Object3D {
+  const pivot = buildDoorPanel(door, material);
+  const places = knobPlaces(door);
+  if (!places.length) return pivot;
+  const panel = pivot.children[0] as THREE.Mesh;
+  const knob = buildKnob();
+  const plain = panel.geometry;
+  panel.geometry = mergeGeometry(
+    [plain, ...places.map(() => knob)],
+    [new THREE.Matrix4(), ...places],
+  );
+  plain.dispose();
+  return pivot;
+}
+
+/** A pivot at the hinge holding the door panel. Seen from +z, a left hinge is at −x. */
+function buildDoorPanel(door: CompiledDoor, material: THREE.Material): THREE.Object3D {
   if (door.look) {
     // Something blocking the way (a door's look): its prefab where the door is. It never
     // swings, so it hangs from its own middle, which updateDoors leaves be.
@@ -524,18 +633,21 @@ export function buildDoor(door: CompiledDoor, material: THREE.Material): THREE.O
     return at;
   }
   const side = door.hinge === 'left' ? -1 : 1;
+  // Maps size a door a hair under its doorway; drawn lapping into the frame, no light shows
+  // round its edge.
+  const lap = door.rollUp ? 0 : DOOR_LAP;
   const b = new TriangleBuilder(false);
   b.shape({
     kind: 'box',
     x: (-side * door.width) / 2,
-    y: door.height / 2,
+    y: (door.height + lap) / 2,
     z: 0,
     yaw: 0,
     pitch: 0,
     roll: 0,
     color: door.color,
-    hx: door.width / 2,
-    hy: door.height / 2,
+    hx: door.width / 2 + lap,
+    hy: (door.height + lap) / 2,
     hz: door.thickness / 2,
   });
   const pivot = new THREE.Group();

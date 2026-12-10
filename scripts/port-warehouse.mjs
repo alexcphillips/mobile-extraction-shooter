@@ -8,11 +8,12 @@
 //   end (goods-in), the cold store's door at the east end, five loading bays on the south
 //   side under the image's canopy (goods-in's is shuttered; dispatch's two are open; the
 //   cold store's two), the drivers' door on the west, two fire doors on the north.
-// - Reserve (the north band): rows of 9 m pallet racking running north to south, so every
-//   aisle is short and open at both ends, a back aisle along the wall and the putaway lane
-//   in front. An order picker is stuck with its cab raised in one aisle.
+// - Reserve (the north band): rows of tall storage running north to south, each with its own
+//   kind of stock on its own kind of rack (RESERVE), so every aisle is short and open at
+//   both ends, a back aisle along the wall and the putaway lane in front. Walk-through bays
+//   cut some rows. An order picker is stuck with its cab raised in one aisle.
 // - The pick tower (the middle): three levels on columns, a stair at each end of each
-//   level, so none is a trap. The floor is pallet picking under a low deck; the first deck
+//   level, so none is a trap. The floor is pick racks and marked pallet bays under a low deck; the first deck
 //   carton-flow aisles round a tote conveyor (a maze of short aisles); the top deck lighter (no belt),
 //   railed all round, the perch over the hall. The first deck has one drop gap, and a bridge
 //   from the staff block's upper floor.
@@ -25,9 +26,9 @@
 //   baler; the cold store's corridor opens off it.
 // - The staff block (the west end), two storeys, laid out round its flows: drivers come in
 //   at the west door to their room and the goods-in office's hatch; staff through the
-//   lobby's stair hall and a corridor to first aid, the lockers, the men's and women's
-//   restrooms (walled stalls), and a fire
-//   door out north. Upstairs: the break area at the stair, the security room, the shift
+//   lobby's stair hall and a corridor to first aid, the changing room, the men's and women's
+//   restrooms (walled stalls), and a fire door out north. The induction room off the lobby
+//   and the cold store's drying room behind it are a second way through to the changing room. Upstairs: the break area at the stair, the security room, the shift
 //   office glazed over goods-in, the transport office, the manager's office and the records
 //   room (a key room), and the bridge to the pick tower.
 // - The cold store in the east third (the user's call): an insulated block inside the
@@ -35,7 +36,8 @@
 //   and the packing room, and the dispatch lane behind the two east loading bays.
 //
 // Loot: scripts/port-loot.mjs.
-import { along, box, drawn, prefab } from './mapkit/nodes.mjs';
+import { paint } from './mapkit/lettering.mjs';
+import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
@@ -44,6 +46,18 @@ const ided = (id, node) => ({ id, ...node });
 const YELLOW = '#c9a227'; // safety yellow: rails, barriers, walkway lines
 const RAIL_DARK = '#3d4148';
 const GRATE = '#6a7075'; // the tower's steel decks
+const NAVY = '#26405f'; // the operator's color, as outside (port-warehouse-exterior.mjs)
+
+/** A bay marked on the floor: a thin outline, drawn. */
+const floorBay = (id, x0, z0, x1, z1, color = YELLOW) => {
+  const t = 0.08;
+  return [
+    ided(`${id}-n`, drawn(x0, z0, x1, z0 + t, 0.04, 0.05, color)),
+    ided(`${id}-s`, drawn(x0, z1 - t, x1, z1, 0.04, 0.05, color)),
+    ided(`${id}-w`, drawn(x0, z0 + t, x0 + t, z1 - t, 0.04, 0.05, color)),
+    ided(`${id}-e`, drawn(x1 - t, z0 + t, x1, z1 - t, 0.04, 0.05, color)),
+  ];
+};
 
 /** @param {{ C: Record<string, any>, w: number, d: number, h?: number }} o */
 export function mainWarehouse({ C, w, d, h = 11 }) {
@@ -55,25 +69,9 @@ export function mainWarehouse({ C, w, d, h = 11 }) {
   const CX = 19; // the cold store's west wall
   const put = (name, x, z, id, yaw = 0, y = 0) =>
     n.push(prefab(name, x, z, { id, ...(yaw ? { yaw } : {}) }, y));
-  // A stair's open side: a solid sloped rail 1 m above its steps (props.md → Mall finishes).
-  const stairRail = (id, x, zFoot, zTop, y0, rise) => {
-    const a = Math.atan2(rise, Math.abs(zFoot - zTop));
-    n.push(
-      ided(
-        id,
-        along(
-          [x, y0 + 1, zFoot],
-          [x, y0 + rise + 1, zTop],
-          0.12,
-          Math.round(Math.cos(a) * 100) / 100,
-          RAIL_DARK,
-          {
-            collide: true,
-          },
-        ),
-      ),
-    );
-  };
+  // A stair's open side: the kit's railing, from its foot to its top.
+  const stairRail = (id, x, zFoot, zTop, y0, rise) =>
+    n.push(...railing(id, [x, zFoot], [x, zTop], y0, RAIL_DARK, y0 + rise));
   const rail = (id, a, b, y) => n.push(...railing(id, a, b, y, YELLOW));
   // A run of steel bars (the cages' short sides and fills): rails and bars collide.
   const bars = (id, [x0, z0], [x1, z1], H = 2.5) => {
@@ -85,6 +83,15 @@ export function mainWarehouse({ C, w, d, h = 11 }) {
       const [x, z] = [x0 + ((x1 - x0) * i) / k, z0 + ((z1 - z0) * i) / k];
       n.push(ided(`${id}-bar-${i}`, box(x - t, z - t, x + t, z + t, 0.1, H - 0.1, steel)));
     }
+    // between the bars: lets shots through but not a hand (looting)
+    const [mx, mz] = [(x0 + x1) / 2, (z0 + z1) / 2];
+    const [hx, hz] = alongX ? [len / 2, 0.015] : [0.015, len / 2];
+    n.push(
+      ided(`${id}-reach`, {
+        ...box(mx - hx, mz - hz, mx + hx, mz + hz, 0.1, H - 0.1, steel),
+        invisible: true,
+      }),
+    );
     for (const [k2, y] of [
       ['low', 0],
       ['top', H - 0.1],
@@ -202,6 +209,8 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
   const [X0, X1, Z0, Z1] = [-hx + 0.3, -44, -hz + 0.3, 6];
   const [G, U] = [3.2, 6.4];
   const XC = -46.6; // the corridor's west wall
+  const XA = -51.1; // first aid's west wall, the induction room's east
+  const XD = -52; // the changing room's west wall, the drying room's east
   const glass = C['ship-glass'];
   const door = (name) => ({ color: steel, name });
   n.push(
@@ -213,8 +222,10 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
         { r: [-50, -1, X1, Z1], yb: 0, yt: G },
         { r: [X0, -10, X1, -1], yb: 0, yt: G },
         { r: [XC, Z0, X1, -10], yb: 0, yt: G },
-        { r: [X0, -17, XC, -10], yb: 0, yt: G },
-        { r: [X0, -24.5, XC, -17], yb: 0, yt: G },
+        { r: [X0, -17, XA, -10], yb: 0, yt: G }, // induction
+        { r: [XA, -17, XC, -10], yb: 0, yt: G }, // first aid
+        { r: [X0, -24.5, XD, -17], yb: 0, yt: G }, // drying room
+        { r: [XD, -24.5, XC, -17], yb: 0, yt: G }, // changing room
         { r: [X0, Z0, -50.5, -24.5], yb: 0, yt: G }, // men's restroom
         { r: [-50.5, Z0, XC, -24.5], yb: 0, yt: G }, // women's restroom
         // upstairs: security, shift office, the break area at the stair, the corridor (it
@@ -259,7 +270,7 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
         // z = -10: the lobby into the corridor; upstairs the break area into transport
         { axis: 'x', c: -10, at: -45.3, w: 2.4, y: 0, h: 2.4 },
         { axis: 'x', c: -10, at: -50, w: 1, y: G, h: 2.1 },
-        // the corridor's west wall: first aid, lockers, washroom; upstairs the break area
+        // the corridor's west wall: first aid, the changing room, the women's; upstairs the break area
         // into the corridor, transport, the manager, records
         { axis: 'z', c: XC, at: -13.5, w: 1, y: 0, h: 2.1, door: door('First aid') },
         { axis: 'z', c: XC, at: -20.5, w: 1, y: 0, h: 2.1 },
@@ -268,8 +279,12 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
         { axis: 'z', c: XC, at: -15, w: 1, y: G, h: 2.1 },
         { axis: 'z', c: XC, at: -22, w: 1, y: G, h: 2.1, door: door('Manager') },
         { axis: 'z', c: XC, at: -28.2, w: 1, y: G, h: 2.1, door: door('Records') },
-        // the lockers into the washroom; upstairs transport into the manager's office
-        { axis: 'x', c: -24.5, at: -52, w: 1, y: 0, h: 2.1, door: door('Men') },
+        // the changing room into the men's; upstairs transport into the manager's office
+        { axis: 'x', c: -24.5, at: -51.25, w: 0.9, y: 0, h: 2.1, door: door('Men') },
+        // the lobby into the induction room, on to the drying room and the changing room
+        { axis: 'x', c: -10, at: -52.2, w: 1, y: 0, h: 2.1 },
+        { axis: 'x', c: -17, at: -53.5, w: 1, y: 0, h: 2.1 },
+        { axis: 'z', c: XD, at: -18.8, w: 1, y: 0, h: 2.1 },
         { axis: 'x', c: -20, at: -51, w: 1, y: G, h: 2.1 },
       ],
       inside: C.offices,
@@ -279,7 +294,8 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
   // The upper floor, the stair's hole cut from it, and the roof.
   const hole = [X0, -7.2, -53.7, -1];
   n.push(
-    ...union([[X0, Z0, X1, Z1]], [hole], G - 0.2, G, '#8f8c86').map((b, k) =>
+    // a centimeter over the walls below, whose tops would show through it
+    ...union([[X0, Z0, X1, Z1]], [hole], G - 0.2, G + 0.01, '#8f8c86').map((b, k) =>
       ided(`wh-sb-floor-${k + 1}`, b),
     ),
   );
@@ -300,9 +316,10 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
   const put = (name, x, z, id, yaw = 0, y = 0) =>
     n.push(prefab(name, x, z, { id, ...(yaw ? { yaw } : {}) }, y));
   // Drivers' room: seats along the wall, a vending machine, the notice of the rules.
-  put('waiting-seats', -54.9, 2.5, 'wh-sb-drivers-seats', 90);
+  // Clear of the door (z 2): the seats along the south wall.
+  put('waiting-seats', -54.0, 5.3, 'wh-sb-drivers-seats', 180);
   put('vending-machine', -51.0, 5.4, 'wh-sb-drivers-vending', 180);
-  put('notice-board', -52.5, 5.85, 'wh-sb-drivers-notice', 180, 1.2);
+  put('notice-board', -54.0, 5.85, 'wh-sb-drivers-notice', 180);
   // Goods-in office: the clerk's desk under the hatch, files, the window desk.
   put('metal-desk', -49.0, 2.5, 'wh-sb-office-desk-1', 90);
   put('office-computer', -49.1, 2.5, 'wh-sb-office-pc', 90, 0.76);
@@ -311,30 +328,73 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
   put('office-chair', -48.2, 2.5, 'wh-sb-office-chair', -90);
   // Lobby: the reception counter, PPE pegs, the notice boards; a water cooler.
   put('reception-desk', -48.0, -7.4, 'wh-sb-reception');
-  put('coat-rack', -45.0, -9.6, 'wh-sb-ppe', 0, 0);
-  put('notice-board', -50.5, -9.85, 'wh-sb-lobby-notice', 0, 1.2);
-  put('water-cooler', -52.9, -9.6, 'wh-sb-lobby-water');
-  // Corridor: the cleaner's cart and a wet-floor sign, the first-aid trolley outside its room.
+  put('coat-rack', -48.2, -9.9, 'wh-sb-ppe');
+  put('notice-board', -50.5, -9.85, 'wh-sb-lobby-notice', 0);
+  put('water-cooler', -54.4, -9.6, 'wh-sb-lobby-water');
+  // Corridor: the cleaner's cart and a wet-floor sign.
   put('janitor-cart', -45.6, -19.0, 'wh-sb-janitor', 90);
   put('wet-floor-sign', -45.0, -16.0, 'wh-sb-wet-floor');
-  put('crash-cart', -44.6, -12.2, 'wh-sb-crash-cart', -90);
-  // First aid: the bed, the trolley, the cabinet.
-  put('exam-bed', -53.5, -13.5, 'wh-sb-aid-bed', 90);
-  put('medical-cart', -48.0, -16.4, 'wh-sb-aid-cart', 180);
-  put('medicine-cabinet', -50.0, -10.2, 'wh-sb-aid-cabinet', 180, 1.2);
-  // Lockers: banks back to back down the middle, a bench.
-  put('locker-bank', -54.9, -19.5, 'wh-sb-lockers-1', 90);
-  put('locker-bank', -54.9, -22.0, 'wh-sb-lockers-2', 90);
-  put('locker-bank', -50.5, -19.6, 'wh-sb-lockers-3');
-  put('locker-bank', -50.5, -20.2, 'wh-sb-lockers-4', 180);
-  put('shoe-bench', -50.5, -23.6, 'wh-sb-lockers-bench');
-  // The restrooms: the men's off the lockers, the women's off the corridor, each with two
+  // First aid: two beds with a screen between them, the crash cart by them, a nurse's desk,
+  // the basin and the wall cabinet, two chairs to wait on.
+  put('exam-bed', -50.3, -15.9, 'wh-sb-aid-bed');
+  put('frosted-screen', -49.4, -15.6, 'wh-sb-aid-screen', 90);
+  put('exam-bed', -48.5, -15.9, 'wh-sb-aid-bed-2');
+  put('crash-cart', -47.3, -16.4, 'wh-sb-crash-cart');
+  put('metal-desk', -50.5, -12.4, 'wh-sb-aid-desk', 90);
+  put('office-computer', -50.6, -12.4, 'wh-sb-aid-pc', 90, 0.76);
+  put('medicine-cabinet', -49.6, -10.1, 'wh-sb-aid-cabinet', 180);
+  put('wash-basin', -48.6, -10.12, 'wh-sb-aid-basin', 180);
+  put('folding-chair', -47.8, -10.5, 'wh-sb-aid-chair-1', 180);
+  put('folding-chair', -47.2, -10.5, 'wh-sb-aid-chair-2', 180);
+  const WF = X0 + 0.1; // the west wall's face
+  // The induction room: new drivers and agency staff are shown the site rules. Two rows of
+  // chairs at the board on the west wall, the helmets and vests they're handed, a way down
+  // the east side to the drying room.
+  n.push(ided('wh-sb-ind-board', drawn(WF, -14.7, WF + 0.04, -12.3, 0.95, 2.35, '#dfe2de')));
+  n.push(ided('wh-sb-ind-board-band', drawn(WF + 0.04, -14.7, WF + 0.06, -12.3, 2.05, 2.35, NAVY)));
+  n.push(
+    ...paint('SITE SAFETY', {
+      at: [WF + 0.04, 2.12, -13.5],
+      out: [1, 0],
+      cell: 0.03,
+      color: '#dfe2de',
+    }).map((b, k) => ided(`wh-sb-ind-word-${k + 1}`, b)),
+  );
+  // the rules under it, as lines of text
+  for (const [k, w] of [1.5, 1.9, 1.2, 1.7].entries())
+    n.push(
+      ided(
+        `wh-sb-ind-line-${k + 1}`,
+        drawn(WF + 0.04, -12.5 - w, WF + 0.05, -12.5, 1.8 - k * 0.22, 1.87 - k * 0.22, '#6b747b'),
+      ),
+    );
+  put('lectern', -54.8, -15.6, 'wh-sb-ind-lectern', 90);
+  for (const [r, x] of [-53.6, -52.6].entries())
+    for (const [k, z] of [-14.7, -13.9, -13.1, -12.3].entries())
+      put('folding-chair', x, z, `wh-sb-ind-chair-${r + 1}-${k + 1}`, -90);
+  put('ppe-shelf', -54.4, -10.1, 'wh-sb-ind-ppe', 180);
+  put('notice-board', -51.2, -15.4, 'wh-sb-ind-notice', -90);
+  // The drying room: the cold store's freezer suits hung along its walls, a bench to change on.
+  for (const [k, z] of [-18.6, -20.8, -23.0].entries())
+    put('freezer-suit-rail', WF, z, `wh-sb-dry-rail-${k + 1}`, 90);
+  put('freezer-suit-rail', -53.4, -24.4, 'wh-sb-dry-rail-4');
+  put('locker-bench', -52.35, -22.4, 'wh-sb-dry-bench', 90);
+  // The changing room: the lockers along its south wall, two benches under pegs down its
+  // middle, the coats and the helmets by the doors.
+  put('locker-bank', -49.5, -17.36, 'wh-sb-lockers-1', 180);
+  put('locker-bank', -47.7, -17.36, 'wh-sb-lockers-2', 180);
+  put('changing-bench', -49.3, -20.3, 'wh-sb-change-bench-1', 90);
+  put('changing-bench', -49.3, -22.3, 'wh-sb-change-bench-2', 90);
+  put('coat-rack', -48.6, -24.4, 'wh-sb-change-pegs');
+  put('ppe-shelf', -51.9, -22.2, 'wh-sb-change-ppe', 90);
+  put('notice-board', -46.7, -23.2, 'wh-sb-change-notice', -90);
+  // The restrooms: the men's off the changing room, the women's off the corridor, each with two
   // walled stalls along its back wall and its own basins.
   for (const [k, x] of [-54.9, -53.9].entries()) {
     put('toilet-stall', x, -28.3, `wh-sb-men-stall-${k + 1}`);
     put('toilet', x, -28.75, `wh-sb-men-toilet-${k + 1}`);
   }
-  put('sink-counter', -50.88, -26.8, 'wh-sb-men-sinks', -90);
+  put('bathroom-sink-counter', -50.88, -26.8, 'wh-sb-men-sinks', -90);
   for (const [k, x] of [-49.88, -48.88].entries()) {
     put('toilet-stall', x, -28.3, `wh-sb-women-stall-${k + 1}`);
     put('toilet', x, -28.75, `wh-sb-women-toilet-${k + 1}`);
@@ -346,13 +406,12 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
   put('table-and-chairs', -50.0, -4.5, 'wh-sb-break-table', 90, G);
   put('couch', -47.4, -8.5, 'wh-sb-break-couch', -90, G);
   // Security: the CCTV wall and its desk.
-  put('cctv-wall', -52.75, -0.85, 'wh-sb-cctv', 0, G + 0.9);
-  put('monitor-desk', -52.75, 0.0, 'wh-sb-security-desk', 180, G);
-  put('office-chair', -52.75, 1.2, 'wh-sb-security-chair', 180, G);
+  put('cctv-wall', -53.7, -0.85, 'wh-sb-cctv', 0, G);
+  put('monitor-desk', -53.9, 0.0, 'wh-sb-security-desk', 180, G);
+  put('office-chair', -53.9, 1.2, 'wh-sb-security-chair', 180, G);
   put('metal-cabinet', -55.0, 4.0, 'wh-sb-security-cabinet', 90, G);
   // The shift office, glazed over goods-in: the window desk, the route board.
   put('desk-with-lamp', -46.2, 5.2, 'wh-sb-shift-desk', 180, G);
-  put('ops-table', -47.0, 1.5, 'wh-sb-shift-ops', 90, G);
   put('office-chair', -46.2, 4.2, 'wh-sb-shift-chair', 0, G);
   // Transport: desks in pairs, the planning board.
   put('metal-desk', -53.5, -13.0, 'wh-sb-transport-desk-1', 0, G);
@@ -361,14 +420,21 @@ function staffBlock({ C, hx, hz, steel, stairRail }) {
   put('metal-desk', -49.5, -16.0, 'wh-sb-transport-desk-4', 0, G);
   put('office-computer', -53.5, -13.0, 'wh-sb-transport-pc-1', 0, G + 0.76);
   put('office-computer', -49.5, -16.0, 'wh-sb-transport-pc-2', 0, G + 0.76);
-  put('notice-board', -51.5, -19.85, 'wh-sb-transport-board', 0, G + 1.2);
+  for (const [k, [x, z]] of [
+    [-53.5, -12.1],
+    [-53.5, -15.1],
+    [-49.5, -12.1],
+    [-49.5, -15.1],
+  ].entries())
+    put('office-chair', x, z, `wh-sb-transport-chair-${k + 1}`, 180, G);
+  put('notice-board', -51.5, -19.85, 'wh-sb-transport-board', 0, G);
   // The manager's office.
-  put('executive-desk', -51.5, -22.8, 'wh-sb-manager-desk', 90, G);
+  put('executive-desk', -52.8, -22.8, 'wh-sb-manager-desk', 90, G);
+  put('office-chair', -54.0, -22.8, 'wh-sb-manager-chair', 90, G);
   put('bookcase-tall', -55.2, -22.5, 'wh-sb-manager-shelves', 90, G);
   // Records: the server racks and files (a key room, one way in).
   put('server-rack', -55.0, -26.0, 'wh-sb-records-server-1', 90, G);
   put('server-rack', -55.0, -27.0, 'wh-sb-records-server-2', 90, G);
-  put('filing-cabinet', -52.0, -28.8, 'wh-sb-records-files-1', 0, G);
   return n;
 }
 
@@ -504,27 +570,28 @@ function pickTower({ n, put, rail, stairRail }) {
   // rail, above head height.
   put('conveyor-hung', -14.4, -2, 'wh-pt-hung-1', 0, l1 + 2.1);
 
-  // The floor under the decks: pallet picking. Under each pair above, a pallet stacked
-  // two high (above the eye) and one at waist height in each half, the stack at the
-  // north end of one pair and the south end of the next, so lines under the deck end.
+  // The floor under the decks: pallet picking, under each pair above. In each half a pick
+  // rack (above the eye) and a marked bay with a waist-high pallet, the rack at the north end
+  // of one pair and the south end of the next. Two pairs have a second rack out into the
+  // middle aisle, from its north side then its south, so no line runs its length.
   const WAIST = ['wood-pallet-boxes', 'stock-cartons', 'sack-pallet', 'stock-wrapped'];
   PAIRS.forEach((px, k) => {
     const [hiN, loN, hiS, loS] = k % 2 ? [-4.6, -7.4, 1.0, 3.8] : [-7.4, -4.6, 3.8, 1.0];
-    put('pallet-stack-double', px, hiN, `wh-pt-floor-${k + 1}-n-hi`);
-    put(WAIST[k % 4], px, loN, `wh-pt-floor-${k + 1}-n-lo`, 90);
-    put('pallet-stack-double', px, hiS, `wh-pt-floor-${k + 1}-s-hi`);
-    put(WAIST[(k + 2) % 4], px, loS, `wh-pt-floor-${k + 1}-s-lo`, 90);
+    put('pick-rack', px, hiN, `wh-pt-floor-${k + 1}-n-hi`, 90);
+    put('pick-rack', px, hiS, `wh-pt-floor-${k + 1}-s-hi`, 90);
+    for (const [half, z, kind] of [
+      ['n', loN, WAIST[k % 4]],
+      ['s', loS, WAIST[(k + 2) % 4]],
+    ]) {
+      put(kind, px, z, `wh-pt-floor-${k + 1}-${half}-lo`, 90);
+      n.push(...floorBay(`wh-pt-bay-${k + 1}-${half}`, px - 0.75, z - 0.85, px + 0.75, z + 0.85));
+    }
   });
-  // the middle aisle under the deck: stacks from its sides in turn
-  [
-    [-34.2, -3.0],
-    [-30.6, -0.6],
-    [-27.0, -3.0],
-    [-23.4, -0.6],
-    [-19.8, -3.0],
-  ].forEach(([x, z], k) => put('pallet-stack-double', x, z, `wh-pt-floor-aisle-${k + 1}`));
-  put('roll-cage', -37.2, -2.0, 'wh-pt-floor-cage-1', 90);
-  put('roll-cage', -17.0, -2.6, 'wh-pt-floor-cage-2');
+  put('pick-rack', PAIRS[1], -2.15, 'wh-pt-floor-aisle-1', 90);
+  put('pick-rack', PAIRS[4], -0.65, 'wh-pt-floor-aisle-2', 90);
+  // the pickers' cages, parked in a row where the west stair comes down
+  put('roll-cage', -37.6, -7.6, 'wh-pt-floor-cage-1');
+  put('roll-cage', -37.6, -6.7, 'wh-pt-floor-cage-2');
 
   // Totes leave by the spiral east of the tower, down to an overhead line south to the
   // low spiral that feeds the sorter.
@@ -535,23 +602,67 @@ function pickTower({ n, put, rail, stairRail }) {
 }
 
 // ------------------------------------------------------------------ reserve
-// Rows of 9 m racking north to south, back to back, five bays deep: a back aisle along the
-// north wall (stacks against it in turn break its line) and the putaway lane in front.
-function reserve({ put, hz }) {
-  const ROWS = [-36, -30, -24, -18, -12, -6, 0, 6, 12];
+// Rows of tall storage north to south, a bay to a letter from the north: a back aisle along
+// the north wall (stacks against it in turn break its line) and the putaway lane in front.
+// Each row holds its own kind of stock, on its own kind of rack (the user's call: racks
+// mustn't repeat). Walk-through bays (T) are staggered, so no line runs across the rows.
+const BAY = {
+  R: 'high-bay-rack',
+  P: 'high-bay-rack-picked',
+  S: 'high-bay-rack-sacks',
+  B: 'high-bay-rack-bulk',
+  D: 'high-bay-rack-drums',
+  I: 'high-bay-rack-ibc',
+  C: 'high-bay-rack-crates',
+  T: 'high-bay-rack-tunnel',
+  H: 'bin-shelving',
+};
+const RESERVE = [
+  { x: -36, w: 'RPTRR', e: 'PRTRP' }, // mixed cartons
+  { x: -30, w: 'SBSSB', e: 'BSBSS' }, // feed and bulk bags
+  { x: -24, kind: 'cantilever' }, // timber and pipe
+  { x: -18, w: 'DIDTI', e: 'IDITD' }, // chemicals
+  { x: -12, w: 'RRPRC', e: 'PRRCR' }, // mixed
+  { x: -6, w: 'CTCCR', e: 'CTCPC' }, // machinery crates
+  { x: 0, w: 'HHHHH', e: 'HHHHH' }, // spares, low bin shelving
+  { x: 6, kind: 'reels' }, // paper, stacked on the floor
+  { x: 12, w: 'RCTRP', e: 'PRTCR' }, // mixed
+  { x: 18.86, w: 'RPBRS' }, // a single row against the cold store's wall
+];
+function reserve({ n, put, hz }) {
   const zs = [-25.55, -22.65, -19.75, -16.85, -13.95];
-  const pick = (r, b, s) =>
-    (r * 7 + b * 3 + s) % 4 === 0 ? 'high-bay-rack-picked' : 'high-bay-rack';
-  ROWS.forEach((x, r) =>
-    zs.forEach((z, b) => {
-      put(pick(r, b, 0), x - 0.56, z, `wh-hb-${r + 1}-${b + 1}-w`, -90);
-      put(pick(r, b, 1), x + 0.56, z, `wh-hb-${r + 1}-${b + 1}-e`, 90);
-    }),
-  );
-  // a single row against the cold store's wall, facing west
-  zs.forEach((z, b) =>
-    put(b === 2 ? 'high-bay-rack-picked' : 'high-bay-rack', 18.3, z, `wh-hb-10-${b + 1}`, -90),
-  );
+  RESERVE.forEach(({ x, w, e, kind }, r) => {
+    const id = `wh-hb-${r + 1}`;
+    if (kind === 'cantilever')
+      for (const [k, z] of [-24.6, -19.75, -14.9].entries())
+        put('cantilever-rack', x, z, `${id}-${k + 1}`, k === 1 ? -90 : 90);
+    else if (kind === 'reels')
+      // stacks of reels two high, set from side to side with gaps to cross through
+      for (const [k, [dx, z]] of [
+        [-0.3, -25.5],
+        [0.4, -21.3],
+        [-0.4, -17.6],
+        [0.2, -13.9],
+      ].entries())
+        put('paper-reel-stack', x + dx, z, `${id}-${k + 1}`);
+    else
+      zs.forEach((z, b) => {
+        const off = w[b] === 'H' ? 0.36 : 0.56;
+        put(BAY[w[b]], x - off, z, `${id}-${b + 1}-w`, -90);
+        if (e) put(BAY[e[b]], x + off, z, `${id}-${b + 1}-e`, 90);
+      });
+    // the row's number on a plate at its putaway end
+    n.push(
+      ided(`${id}-plate`, drawn(x - 0.3, -12.42, x + 0.3, -12.38, 2.3, 2.75, NAVY)),
+      ...paint(String(r + 1).padStart(2, '0'), {
+        at: [x, 2.38, -12.38],
+        out: [0, 1],
+        cell: 0.055,
+        color: '#dfe2de',
+        off: 0,
+      }).map((b, k) => ided(`${id}-plate-${k + 1}`, b)),
+    );
+  });
   // the order picker stuck with its cab up, in the aisle between the -6 and 0 rows
   put('order-picker', -3, -20.5, 'wh-order-picker', 0);
   // the back aisle: stacks against the wall in turn
@@ -619,28 +730,33 @@ function goodsIn({ n, put, bars, hx, hz, steel }) {
         drawn(x - 0.05, 9, x + 0.05, 24.5, 0.04, 0.05, YELLOW),
       ),
     );
+  // A truckload to a lane, its pallets in a run: from the north end, the south, the middle and
+  // the north again, the tall ones in each run ending the line across.
   const lanes = [
-    ['pallet-stack-double', -36, 10.6],
-    ['stock-wrapped', -36, 14.0],
-    ['sack-pallet', -36, 22.6],
-    ['wood-pallet-boxes', -31, 12.0],
-    ['pallet-stack-double', -31, 19.4],
-    ['stock-cartons', -31, 23.0],
-    ['rope-coil-pallet', -26, 10.2],
-    ['pallet-stack-double', -26, 15.8],
-    ['flat-pack-stack', -26, 23.4],
-    ['pallet-stack-double', -21, 11.0],
-    ['cardboard-bale', -21, 18.2],
-    ['pallet-stack-double', -21, 22.2],
+    ['pallet-stack-double', -36, 10.4],
+    ['stock-wrapped', -36, 11.6],
+    ['sack-pallet', -36, 12.8],
+    ['wood-pallet-boxes', -31, 23.2],
+    ['pallet-stack-double', -31, 22.0],
+    ['stock-cartons', -31, 20.8],
+    ['rope-coil-pallet', -26, 14.0],
+    ['pallet-stack-double', -26, 15.2],
+    ['stock-wrapped', -26, 16.4],
+    ['pallet-stack-double', -21, 10.6],
+    ['cardboard-bale', -21, 11.8],
+    ['pallet-stack-double', -21, 13.0],
+    ['pallet-stack-double', -31, 19.6],
+    ['pallet-stack-double', -31, 18.4],
+    ['crate-pallet', -26, 17.6],
+    ['pallet-stack-double', -21, 21.4],
+    ['stock-wrapped', -21, 22.6],
   ];
-  lanes.forEach(([p, x, z], k) => put(p, x, z, `wh-gi-pallet-${k + 1}`, k % 3 === 1 ? 90 : 0));
+  lanes.forEach(([p, x, z], k) => put(p, x, z, `wh-gi-pallet-${k + 1}`));
   put('forklift', -40.5, 17.0, 'wh-gi-forklift-3', 180);
-  put('crate-pallet', -26, 12.6, 'wh-gi-crates');
-  put('pallet-jack', -34.6, 11.6, 'wh-gi-jack', 180);
-  put('pallet-stack-double', -33.5, 8.6, 'wh-gi-stack-1');
+  put('pallet-jack', -36, 14.6, 'wh-gi-jack', 180);
+  // against the tower's face, waiting to go in under the deck
+  put('pallet-stack-double', -34.5, 7.2, 'wh-gi-stack-1');
   put('pallet-stack-double', -41.6, 12.2, 'wh-gi-stack-2', 90);
-  put('pallet-stack-double', -18.5, 16.0, 'wh-gi-stack-3');
-  put('pallet-stack-double', -28.5, 21.0, 'wh-gi-stack-4', 90);
   // Quarantine by the damaged-goods cage: stock held, stacked, until it's checked.
   put('pallet-stack-double', -39.5, 19.6, 'wh-gi-quarantine-1', 90);
   put('pallet-stack-double', -39.5, 22.6, 'wh-gi-quarantine-2', 90);
@@ -660,6 +776,89 @@ function goodsIn({ n, put, bars, hx, hz, steel }) {
   // The goods-in podium.
   put('metal-desk', -30, 7.6, 'wh-gi-podium', 180);
   put('office-computer', -30, 7.6, 'wh-gi-podium-pc', 180, 0.76);
+}
+
+/**
+ * A supervisor's cabin on a warehouse's floor: panels on a plinth with a post at each corner
+ * and joint, a name band and a flat roof with its air unit; glazed on its south side and
+ * beside its door on the east. `r` its rooms' walls.
+ */
+function inplantOffice({ id, r: [x0, z0, x1, z1], steel, door, h = 2.8 }) {
+  const PANEL = '#b9bdba';
+  const DARK = '#565d63';
+  const GLASS = '#3a5566';
+  const n = [];
+  const cx = (x0 + x1) / 2;
+  const doorAt = z1 - 0.85;
+  n.push(
+    ...roomWalls({
+      rooms: [{ r: [x0, z0, x1, z1], yb: 0, yt: h }],
+      openings: [
+        { axis: 'z', c: x1, at: doorAt, w: 1, y: 0, h: 2.1, door: { color: steel, name: door } },
+        { axis: 'z', c: x1, at: z0 + 1.35, w: 1.6, y: 1, h: 1.1, glass: GLASS },
+        { axis: 'x', c: z1, at: cx, w: 2.6, y: 1, h: 1.1, glass: GLASS },
+      ],
+      inside: '#c9c8c0',
+      outside: PANEL,
+    }),
+  );
+  const add = (k, b) => n.push(ided(`${id}-${k}`, b));
+  const F = 0.1; // the walls' faces
+  // A strip on each face, w.r.t. the walls: plinth, sill line, name band.
+  const strip = (k, y0, y1, t, color) => {
+    const gap = y0 < 2.1; // broken at the door
+    add(`${k}-n`, drawn(x0 - F - t, z0 - F - t, x1 + F + t, z0 - F, y0, y1, color));
+    add(`${k}-s`, drawn(x0 - F - t, z1 + F, x1 + F + t, z1 + F + t, y0, y1, color));
+    add(`${k}-w`, drawn(x0 - F - t, z0 - F, x0 - F, z1 + F, y0, y1, color));
+    if (!gap) add(`${k}-e`, drawn(x1 + F, z0 - F, x1 + F + t, z1 + F, y0, y1, color));
+    else {
+      add(`${k}-e1`, drawn(x1 + F, z0 - F, x1 + F + t, doorAt - 0.58, y0, y1, color));
+      add(`${k}-e2`, drawn(x1 + F, doorAt + 0.58, x1 + F + t, z1 + F, y0, y1, color));
+    }
+  };
+  strip('plinth', 0, 0.2, 0.04, DARK);
+  strip('sill', 0.88, 0.96, 0.05, DARK);
+  strip('band', 2.3, 2.8, 0.05, NAVY);
+  // Posts: the corners, and the joints of the two solid sides.
+  const post = (k, x, z, w = 0.07) =>
+    add(`post-${k}`, drawn(x - w, z - w, x + w, z + w, 0.2, 2.3, DARK));
+  for (const [k, [x, z]] of [
+    [x0 - F, z0 - F],
+    [x1 + F, z0 - F],
+    [x0 - F, z1 + F],
+    [x1 + F, z1 + F],
+  ].entries())
+    post(k + 1, x, z);
+  for (const [k, t] of [1 / 3, 2 / 3].entries()) {
+    post(`n${k}`, x0 + (x1 - x0) * t, z0 - F, 0.03);
+    post(`w${k}`, x0 - F, z0 + (z1 - z0) * t, 0.03);
+  }
+  // The south window's two mullions.
+  for (const [k, u] of [-0.43, 0.43].entries())
+    add(
+      `mullion-${k + 1}`,
+      drawn(cx + u - 0.03, z1 + F, cx + u + 0.03, z1 + F + 0.04, 1, 2.1, DARK),
+    );
+  // The name on the band, on the dispatch side and over the sorter.
+  for (const [k, at, out] of [
+    ['e', [x1 + F, 2.44, (z0 + z1) / 2], [1, 0]],
+    ['s', [cx, 2.44, z1 + F], [0, 1]],
+  ])
+    n.push(
+      ...paint('DISPATCH', { at, out, cell: 0.05, color: '#dfe2de', off: 0.05 }).map((b, j) =>
+        ided(`${id}-name-${k}-${j + 1}`, b),
+      ),
+    );
+  // The roof, its edge over the band, and the air unit with its duct up the back.
+  add('roof', box(x0 - 0.25, z0 - 0.25, x1 + 0.25, z1 + 0.25, h, h + 0.15, DARK));
+  add('air', box(x0 + 0.5, z0 + 0.5, x0 + 1.7, z0 + 1.4, h + 0.15, h + 0.8, '#a9aeab'));
+  add('air-grille', drawn(x0 + 0.6, z0 + 1.4, x0 + 1.6, z0 + 1.42, h + 0.25, h + 0.7, DARK));
+  // A lamp over the door.
+  add(
+    'lamp',
+    drawn(x1 + F + 0.05, doorAt - 0.25, x1 + F + 0.2, doorAt + 0.25, 2.18, 2.28, '#e4dfc8'),
+  );
+  return n;
 }
 
 // ------------------------------------------------------------------ marshalling and dispatch
@@ -692,7 +891,7 @@ function dispatch({ n, put, rail, stairRail, bars, steel, CX }) {
   put('metal-shelving', 13.6, -8.9, 'wh-hv-shelf-3');
   put('flat-pack-stack', 15.6, -7.3, 'wh-hv-pallet');
   // Outbound lanes: pallets waiting for the trucks, each lane's set in turn from its ends.
-  for (const x of [-9.5, -5.5, -1.5, 2.5])
+  for (const x of [-5.5, -1.5, 2.5])
     n.push(
       ided(
         `wh-ms-lane-${Math.round(x * 2 + 30)}`,
@@ -723,31 +922,21 @@ function dispatch({ n, put, rail, stairRail, bars, steel, CX }) {
   put('cardboard-bale', 14.6, 8.4, 'wh-ms-bale-2');
   put('cardboard-bale', 14.0, 8.4, 'wh-ms-bale-3', 0, 0.9);
 
-  // The floor supervisor's cabin between goods-in and dispatch: block walls, a door on
-  // the dispatch side and a window over the sorter, a desk inside.
+  // The floor supervisor's cabin between goods-in and dispatch: glazed on the two sides it
+  // watches (the sorter and dispatch), solid on the others, so it ends the lines across.
   n.push(
-    ...roomWalls({
-      rooms: [{ r: [-10.5, 6.5, -6.5, 10.5], yb: 0, yt: 2.8 }],
-      openings: [
-        {
-          axis: 'z',
-          c: -6.5,
-          at: 9.3,
-          w: 1,
-          y: 0,
-          h: 2.1,
-          door: { color: steel, name: 'Floor office' },
-        },
-        { axis: 'x', c: 10.5, at: -8.8, w: 1.6, y: 1, h: 1, glass: '#3a5566' },
-      ],
-      inside: '#a9a59b',
-      outside: '#a9a59b',
+    ...inplantOffice({
+      id: 'wh-floor-office',
+      r: [-10.5, 6.5, -6.5, 10.5],
+      steel,
+      door: 'Floor office',
     }),
   );
-  n.push(ided('wh-floor-office-roof', box(-10.6, 6.4, -6.4, 10.6, 2.8, 2.95, '#8f8c86')));
-  put('metal-desk', -9.0, 9.8, 'wh-floor-office-desk', 180);
-  put('office-computer', -9.0, 9.8, 'wh-floor-office-pc', 180, 0.76);
+  put('metal-desk', -9.2, 9.8, 'wh-floor-office-desk', 180);
+  put('office-computer', -9.2, 9.8, 'wh-floor-office-pc', 180, 0.76);
   put('filing-cabinet', -10.0, 7.0, 'wh-floor-office-files', 90);
+  put('notice-board', -8.3, 6.6, 'wh-floor-office-board');
+  put('water-cooler', -7.0, 6.95, 'wh-floor-office-water');
 
   // The sorter: a loop of belts, two straights and two ends; the low spiral's feed joins its
   // west end. Chutes off its south side to the roll cages.
@@ -764,7 +953,6 @@ function dispatch({ n, put, rail, stairRail, bars, steel, CX }) {
   put('conveyor-belt', 15.45, 14.5, 'wh-sort-end-e', 90);
   put('conveyor-belt-totes', -8.37, 15.4, 'wh-sort-feed');
   // the induct station inside the loop (reached by vaulting the belts)
-  put('monitor-desk', 0.5, 14.5, 'wh-sort-induct', 0);
   put('roll-cage', 9.5, 14.5, 'wh-sort-induct-cage', 90);
   // roller chutes off the south straight, down to the roll cages
   for (const x of [-3, 2, 8, 13]) put('gravity-chute', x, 17.83, `wh-sort-chute-${x + 10}`);
@@ -868,8 +1056,33 @@ function coldStore({ C, hx, hz, CX }) {
     }),
   );
   n.push(ided('cs-roof', box(CX, Z0, X1, Z1, H, H + 0.3, '#c8d0d4')));
-  // the strip curtain in from marshalling, drawn
-  n.push(ided('cs-curtain', drawn(CX - 0.12, -3.5, CX - 0.08, -0.5, 0.2, 3.5, '#9fb8c4')));
+  // The way in from marshalling: the insulated door slid open along its rail against the
+  // wall (solid), the opening framed and clear to see through and walk into.
+  const [FRAME, SLAB] = ['#56636e', '#e6eaeb'];
+  const f = CX - 0.1; // the wall's face
+  n.push(ided('cs-door-slab', box(f - 0.22, -0.35, f - 0.06, 2.75, 0.06, 3.55, SLAB)));
+  n.push(ided('cs-door-rail', drawn(f - 0.2, -3.8, f, 2.9, 3.62, 3.76, FRAME)));
+  for (const [k, z] of [0.2, 2.2].entries())
+    n.push(
+      ided(
+        `cs-door-hanger-${k + 1}`,
+        drawn(f - 0.26, z - 0.08, f - 0.22, z + 0.08, 3.3, 3.74, FRAME),
+      ),
+    );
+  n.push(ided('cs-door-kick', drawn(f - 0.24, -0.3, f - 0.22, 2.7, 0.06, 0.6, '#a9aeb0')));
+  n.push(ided('cs-door-handle', drawn(f - 0.3, -0.12, f - 0.22, -0.06, 1.0, 1.5, FRAME)));
+  n.push(
+    ...paint('COLD STORE', {
+      at: [f - 0.22, 2.3, 1.2],
+      out: [-1, 0],
+      cell: 0.05,
+      color: NAVY,
+      off: 0,
+    }).map((b, k) => ided(`cs-door-word-${k + 1}`, b)),
+  );
+  n.push(ided('cs-door-jamb-n', drawn(f - 0.06, -3.7, f, -3.5, 0, 3.6, FRAME)));
+  n.push(ided('cs-door-jamb-s', drawn(f - 0.06, -0.5, f, -0.36, 0, 3.6, FRAME)));
+  n.push(ided('cs-door-head', drawn(f - 0.06, -3.5, f, -0.5, 3.5, 3.6, FRAME)));
   const put = (name, x, z, id, yaw = 0, y = 0) =>
     n.push(prefab(name, x, z, { id, ...(yaw ? { yaw } : {}) }, y));
   const RACKS = ['warehouse-rack-stocked-6', 'warehouse-rack', 'warehouse-rack-stocked-3'];
@@ -911,27 +1124,33 @@ function coldStore({ C, hx, hz, CX }) {
   cooler('cs-chill-cooler-1', 23, -6.12, 180);
   cooler('cs-chill-cooler-2', 33, -6.12, 180);
 
-  // Freezer 1: frozen fish and stock. The same plan, its own clusters.
-  rackRow('cs-frz1-rack', 38.6, 5, -21.5);
-  pallets('cs-frz1-pallets', [
-    ['frozen-pallet', 39.0, -27.6],
-    ['frozen-pallet', 43.5, -25.4],
-    ['frozen-pallet', 48.0, -27.6],
-    ['frozen-pallet', 49.2, -27.6],
-    ['frozen-pallet', 53.2, -25.0],
-    ['frozen-pallet', 39.5, -17.0],
-    ['frozen-pallet', 40.7, -17.0],
-    ['frozen-pallet', 45.0, -14.6],
-    ['frozen-pallet', 45.0, -13.6],
-    ['frozen-pallet', 50.5, -17.5],
-    ['frozen-pallet', 51.7, -17.5],
-    ['frozen-pallet', 53.8, -12.0],
-    ['frozen-pallet', 53.8, -11.0],
-    ['frozen-pallet', 41.5, -10.0],
-    ['frozen-pallet', 42.7, -10.0],
-    ['frozen-pallet', 49.6, -9.0],
-  ]);
-  put('pallet-jack', 47.8, -12.4, 'cs-frz1-jack', -90);
+  // Freezer 1: frozen stock, stored the other way to the chill room: two rows running north
+  // to south, set from the north wall and the south in turn, and pallets block-stacked on
+  // the floor between them.
+  for (let k = 0; k < 4; k++) {
+    for (const [id, x, z0] of [
+      ['w', 41.6, -26.6],
+      ['e', 51.2, -21.2],
+    ]) {
+      const z = z0 + k * 2.9;
+      put(RACKS[(k + 1) % 3], x - 0.56, z, `cs-frz1-rack-${id}-${k + 1}-w`, -90);
+      put(RACKS[k % 3], x + 0.56, z, `cs-frz1-rack-${id}-${k + 1}-e`, 90);
+    }
+  }
+  // the blocks: three by two in the middle, a short one at the north-east and the south-west
+  const block = (id, x0, z0, nx, nz) =>
+    pallets(
+      id,
+      Array.from({ length: nx * nz }, (_, k) => [
+        'frozen-pallet',
+        x0 + (k % nx) * 1.25,
+        z0 + Math.floor(k / nx) * 1.05,
+      ]),
+    );
+  block('cs-frz1-block-a', 45.3, -20.6, 2, 4);
+  block('cs-frz1-block-b', 52.6, -28.4, 2, 2);
+  block('cs-frz1-block-c', 38.2, -9.2, 2, 2);
+  put('pallet-jack', 47.4, -12.4, 'cs-frz1-jack', -90);
   cooler('cs-frz1-cooler-1', 41, -6.12, 180);
   cooler('cs-frz1-cooler-2', 51, -6.12, 180);
 
@@ -1006,15 +1225,46 @@ function coldStore({ C, hx, hz, CX }) {
       rooms: [{ r: [50, 21, 54.6, 26], yb: 0, yt: 2.8 }],
       openings: [
         { axis: 'z', c: 50, at: 24.2, w: 1, y: 0, h: 2.1, door: door('Reefer office') },
-        { axis: 'x', c: 21, at: 52.3, w: 2, y: 1, h: 1, glass: '#3a5566' },
+        { axis: 'x', c: 21, at: 52.3, w: 2.2, y: 1, h: 1.1, glass: '#3a5566' },
       ],
       inside: '#dfe5e8',
       outside: '#c8d0d4',
     }),
   );
-  n.push(ided('cs-office-roof', box(49.9, 20.9, 54.7, 26.1, 2.8, 2.95, '#c8d0d4')));
+  // its trims: the plinth, posts, the name band, a capped roof and its air unit
+  const [RD, RB] = ['#56636e', NAVY];
+  n.push(ided('cs-office-roof', box(49.75, 20.75, 54.85, 26.25, 2.8, 2.95, RD)));
+  n.push(ided('cs-office-plinth-n', drawn(49.86, 20.86, 54.74, 20.9, 0, 0.2, RD)));
+  n.push(ided('cs-office-plinth-w', drawn(49.86, 20.9, 49.9, 23.62, 0, 0.2, RD)));
+  n.push(ided('cs-office-plinth-w2', drawn(49.86, 24.78, 49.9, 26.1, 0, 0.2, RD)));
+  n.push(ided('cs-office-band-n', drawn(49.85, 20.85, 54.75, 20.9, 2.3, 2.8, RB)));
+  n.push(ided('cs-office-band-w', drawn(49.85, 20.9, 49.9, 26.15, 2.3, 2.8, RB)));
+  for (const [k, [x, z]] of [
+    [49.88, 20.88],
+    [54.72, 20.88],
+    [49.88, 26.12],
+  ].entries())
+    n.push(
+      ided(`cs-office-post-${k + 1}`, drawn(x - 0.07, z - 0.07, x + 0.07, z + 0.07, 0.2, 2.3, RD)),
+    );
+  for (const [k, [at, out]] of [
+    [
+      [52.3, 2.44, 20.9],
+      [0, -1],
+    ],
+    [
+      [49.9, 2.44, 22.6],
+      [-1, 0],
+    ],
+  ].entries())
+    n.push(
+      ...paint('REEFERS', { at, out, cell: 0.05, color: '#dfe2de', off: 0.05 }).map((b, j) =>
+        ided(`cs-office-name-${k + 1}-${j + 1}`, b),
+      ),
+    );
+  n.push(ided('cs-office-air', box(52.6, 24.2, 53.8, 25.2, 2.95, 3.6, '#a9aeab')));
   put('metal-desk', 52.3, 21.9, 'cs-office-desk');
   put('filing-cabinet', 54.0, 25.3, 'cs-office-files', 180);
-  put('notice-board', 52.3, 25.85, 'cs-office-board', 180, 1.2);
+  put('notice-board', 52.3, 25.85, 'cs-office-board', 180);
   return n;
 }

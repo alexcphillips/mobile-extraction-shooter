@@ -78,6 +78,48 @@
       "collide": false
     },
     {
+      "type": "box",
+      "pos": [-0.75, 0.77, -0.25],
+      "size": [0.26, 0.015, 0.18],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.75, 0.785, -0.265],
+      "size": [0.05, 0.28, 0.035],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.77, -0.25],
+      "size": [0.26, 0.015, 0.18],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.785, -0.265],
+      "size": [0.05, 0.28, 0.035],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.77, -0.25],
+      "size": [0.26, 0.015, 0.18],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.785, -0.265],
+      "size": [0.05, 0.28, 0.035],
+      "color": "screen",
+      "collide": false
+    },
+    {
       "type": "lootSpawn",
       "id": "loose",
       "pos": [0.75, 0.77, 0.15],
@@ -90,5 +132,6 @@
       },
       "chance": 0.4
     }
-  ]
+  ],
+  "front": 0
 }

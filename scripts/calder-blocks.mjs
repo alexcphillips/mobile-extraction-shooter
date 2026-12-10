@@ -225,7 +225,8 @@ export function shutFront(p, k, street) {
           : drawn(p0, t0, p1, t1, y0, y1, color, extra),
       );
     };
-    put('base', a, b, 0, 0.1, street, street + 0.5, '#3a3c3e');
+    // behind the doors' and rollers' faces: level with them it tears
+    put('base', a, b, 0, 0.05, street, street + 0.5, '#3a3c3e');
     put('lintel', a, b, 0, 0.16, STREET - 1.1, STREET - 0.5, style.wall);
     const n = Math.max(1, Math.floor((b - a - 2) / 5.2));
     const bay = (b - a) / n;

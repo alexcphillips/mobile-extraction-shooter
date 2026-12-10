@@ -18,7 +18,7 @@
 //   - Ground: the entrance hall at the front (the front desks, the screening lane, the
 //     seized-goods displays), the Long Room through its arch (the duty office's counter
 //     hatches, the public restrooms), custody off the west hall (the sally port from the
-//     yard door, two cells, the interview room under the observation room's one-way glass),
+//     yard door, barred cells with the prisoners' property store behind, the interview room under the observation room's one-way glass),
 //     the staff lockers, the firearms supply room (its cage and issue counter), the duty
 //     office, the security room glazed onto the entrance hall, the mess.
 //   - Upstairs: halls round three sides again, the briefing room, the seized cash room
@@ -38,7 +38,7 @@
 //
 // Loot is the user's but for the director's vault safe and his key's three loose spots.
 import { readFileSync } from 'node:fs';
-import { along, box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
+import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 import { FLOOR, G, TYPES as DORM_TYPES, U, UT, shared } from './port-barracks.mjs';
@@ -77,8 +77,8 @@ export const SHED = '#8e9590'; // the shed's cladding, apart from the house's st
 const BRASS = '#c8a24b';
 
 /** The shed's gallery (x0, z0, x1, z1) at U, and its stair (climbs −z onto its south end). */
-const GALLERY = [185.5, 96, HX - 0.1, 118];
-const GSTAIR = { x: [185.6, 187.1], foot: 123.2, top: 118 };
+const GALLERY = [185.5, 96, HX - 0.1, 114];
+const GSTAIR = { x: [185.6, 187.1], foot: 119.2, top: 114 };
 /**
  * The bridge (z), at U: enclosed, glazed down both sides, from the shed hall's gallery door
  * over the lean-to's roof and across the yard to the house's west hall.
@@ -99,6 +99,7 @@ const TYPES = {
   roller: { w: 3.5, h: 3 }, // a loading door, its shutter up
   bay: { w: 2.6, h: 2.8 },
   iglass: { w: 2, y: 0.9, h: 1.3, glass: true }, // inside glazing
+  bars: { w: 0.9, y: 0.15, h: 1.95, bars: true }, // a cell's barred front
   hatch: { w: 1.4, y: 0.95, h: 1 }, // counter hatches: vault through, player only
   arch6: { w: 6, h: 3 }, // the Long Room's arch from the entrance hall
 };
@@ -129,8 +130,12 @@ const PLAN = {
         sec: [219, UZ1, 227, HZ1, 'security room'],
         mess: [245, UZ1, 253, HZ1, 'mess'],
         // custody (west)
-        cella: [219, 85, 226.5, 89.5, 'cell'],
-        cellb: [219, 89.5, 226.5, 94, 'cell'],
+        // four barred cells on the passage, the prisoners' property store behind them
+        cella: [222.9, 85, 226.5, 87.25, 'cell'],
+        cellb: [222.9, 87.25, 226.5, 89.5, 'cell'],
+        cellc: [222.9, 89.5, 226.5, 91.75, 'cell'],
+        celld: [222.9, 91.75, 226.5, 94, 'cell'],
+        prop: [219, 85, 222.9, 94, 'property store'],
         int: [219, 94, 226.5, 99.5, 'interview room'],
         obs: [219, 99.5, 226.5, 104, 'observation room'],
         cpass: [226.5, 85, 229, 104, 'custody passage'],
@@ -157,8 +162,16 @@ const PLAN = {
         ['wh', 'cdesk', 'steel', 108.5],
         ['cdesk', 'cpass', 'steel', 227.75],
         ['nh', 'cpass', 'steel', 227.75],
-        ['cpass', 'cella', 'cell', 87.25],
-        ['cpass', 'cellb', 'cell', 91.75],
+        ['cpass', 'cella', 'cell', 85.65],
+        ['cpass', 'cella', 'bars', 86.6],
+        ['cpass', 'cellb', 'cell', 87.9],
+        ['cpass', 'cellb', 'bars', 88.85],
+        ['cpass', 'cellc', 'cell', 90.15],
+        ['cpass', 'cellc', 'bars', 91.1],
+        ['cpass', 'celld', 'cell', 92.4],
+        ['cpass', 'celld', 'bars', 93.35],
+        ['wh', 'prop', 'steel', 90],
+        ['prop', 'int', 'door', 221],
         ['cpass', 'int', 'door', 96.75],
         ['cpass', 'obs', 'door', 101.75],
         ['obs', 'int', 'iglass', 222.75],
@@ -221,22 +234,22 @@ const PLAN = {
         ['water-cooler', 191, 123.9, 0],
         ['notice-board', '@n', 'drv', 196],
         // the entrance hall: the screening lane inside the doors, the two front desks either
-        // side of the arch, waiting seats, the seized-goods displays
+        // side of the arch, waiting seats, the tables bags are opened on
         ['metal-detector-arch', 236, 120.6, 0],
         ['conveyor-belt', 238.4, 120.6, 90],
         ['reception-desk', 231.3, 116.4, 0],
         ['reception-desk', 240.7, 116.4, 0],
         ['office-chair', 231.3, 115.3, 0],
         ['office-chair', 240.7, 115.3, 0],
-        ['waiting-seats', 228.6, 121, 90],
-        ['display-case', 243.9, 118.5, -90],
-        ['display-case', 243.9, 121.5, -90],
+        ['waiting-seats', 228.6, 119, 90],
+        ['folding-table', 243.9, 118.5, 90],
+        ['folding-table', 243.9, 121.5, 90],
         ['potted-plant', 227.6, 124, 0],
         ['potted-plant', 244.4, 124, 0],
         // the Long Room: the counters' queue seats, standing desks to fill in forms, the
         // tariff board on its axis, the crest in the floor
-        ['shop-counter', 232, 104.5, 90],
-        ['shop-counter', 232, 109.5, 90],
+        ['clearance-counter', 232, 104.5, 90],
+        ['clearance-counter', 232, 109.5, 90],
         ['waiting-seats', 236, 111, 0],
         ['digital-billboard', 234.39, 103, 0],
         ['digital-billboard', 236.81, 103, 0],
@@ -245,13 +258,13 @@ const PLAN = {
         ['office-chair', 224.1, 108.5, -90],
         ['locker-bank', '@s', 'cdesk', 221],
         ['locker-bank', '@s', 'cdesk', 225.5],
-        ['shoe-bench', '@w', 'cdesk', 111.6],
+        ['locker-bench', '@w', 'cdesk', 111.6],
         ['notice-board', '@n', 'cdesk', 221],
-        ['cell-bench', 222.75, 85.6, 0],
-        ['cell-bench', 222.75, 90.1, 0],
-        ['toilet', 219.6, 88.6, 90],
-        ['toilet', 219.6, 93.1, 90],
-        ['table-and-chairs', 222.75, 96.8, 90],
+        ['cell-bench', 224.1, 85.55, 0],
+        ['cell-bench', 224.1, 87.8, 0],
+        ['cell-toilet', 223.4, 86.75, 90],
+        ['cell-toilet', 223.4, 89, 90],
+        ['interview-table', 222.75, 96.8, 90],
         ['metal-desk', 222.75, 100.05, 0],
         ['office-chair', 222.75, 101, 180],
         // the locker room: banks back to back, benches
@@ -259,8 +272,8 @@ const PLAN = {
         ['locker-bank', 233, 88.75, 180],
         ['locker-bank', 239, 88.2, 0],
         ['locker-bank', 239, 88.75, 180],
-        ['shoe-bench', 236, 86.6, 0],
-        ['shoe-bench', 236, 90.4, 0],
+        ['locker-bench', 236, 86.6, 0],
+        ['locker-bench', 236, 90.4, 0],
         // the firearms supply room: the cleaning bench, the clearing barrel and kit on the
         // issue side (the cage is below)
         ['workbench', '@e', 'arms', 87],
@@ -278,8 +291,8 @@ const PLAN = {
         ['water-cooler', 243.5, 103.5, 0],
         // the security room: the CCTV wall and its desk, the briefing table, lockers
         ['cctv-wall', '@w', 'sec', 114.8, { y: 0.9 }],
-        ['monitor-desk', 220, 114.8, -90],
-        ['office-chair', 221.2, 114.8, -90],
+        ['monitor-desk', 219.55, 114.8, 90],
+        ['office-chair', 220.6, 114.8, -90],
         ['ops-table', 223.5, 120, 90],
         ['locker-bank', '@s', 'sec', 221],
         // the mess: the kitchen on the east wall, tables, the sofa and TV
@@ -291,6 +304,43 @@ const PLAN = {
         ['tv-unit', '@w', 'mess', 121],
         ['couch', 248.6, 124.1, 180],
         ['vending-machine', '@n', 'mess', 246.4],
+        // (ids go by a piece's place in this list, and the loot pass names some: add at the end)
+        ['cell-bench', 224.1, 90.05, 0],
+        ['cell-bench', 224.1, 92.3, 0],
+        ['cell-toilet', 223.4, 91.25, 90],
+        ['cell-toilet', 223.4, 93.5, 90],
+        // the property store: what was on the prisoners, tagged and shelved
+        ['evidence-shelf', '@e', 'prop', 86],
+        ['evidence-shelf', '@e', 'prop', 87.3],
+        ['evidence-shelf', '@w', 'prop', 86],
+        ['evidence-shelf', '@w', 'prop', 87.3],
+        ['deposit-boxes', '@e', 'prop', 91, { id: 'customs-prop-boxes' }],
+        ['duffle-bag', 219.6, 88.6, 80, { id: 'customs-prop-bag' }],
+        ['suitcase', 219.55, 92.6, 90, { id: 'customs-prop-case' }],
+        // the interview room: the witness's chair, the files, the kit
+        ['folding-chair', 219.6, 95.6, 90],
+        ['filing-cabinet', '@e', 'int', 98.9],
+        ['water-cooler', '@e', 'int', 94.4],
+        // the observation room: the recorders, the cells' cameras and their desk, the files
+        ['server-rack', '@w', 'obs', 100.3],
+        ['server-rack', '@w', 'obs', 101.1],
+        ['cctv-wall', '@s', 'obs', 221.6, { y: 1.15 }],
+        ['monitor-desk', 221.6, 103.15, 180],
+        ['office-chair', 221.6, 102, 0],
+        ['couch', '@s', 'obs', 224.6],
+        ['filing-cabinet', '@n', 'obs', 225.9],
+        ['coat-rack', '@n', 'obs', 220.4],
+        // the duty office: the cashier's safe and files behind the hatches, goods held for duty
+        ['office-safe', '@n', 'duty', 244.6, { id: 'customs-duty-safe' }],
+        ['filing-cabinet', '@n', 'duty', 245.9],
+        ['filing-cabinet', '@n', 'duty', 246.5],
+        ['metal-desk', 252.2, 111.3, -90, { id: 'customs-duty-cash-desk' }],
+        ['metal-shelving', '@e', 'duty', 106.3],
+        ['stock-cartons', 251.8, 104.9, 0],
+        ['suitcase', 246.9, 112.3, 170, { id: 'customs-duty-case' }],
+        ['notice-board', '@e', 'duty', 109.9],
+        ['floor-rug', 247.5, 108.5, 90, { y: 0.04, colors: { rug: '#5a3f42', border: '#b7b0a2' } }],
+        ['mail-pigeonholes', '@s', 'duty', 247.2, { y: 1.1 }],
       ],
     },
     {
@@ -346,11 +396,11 @@ const PLAN = {
         ['ups-cabinet', '@n', 'scan', 191.2],
         ['metal-shelving', '@n', 'scan', 197.1],
         ['notice-board', '@s', 'scan', 191.6],
-        // briefing: rows of chairs facing the screen, the boards
-        ['tv-unit', '@e', 'brief', 88.5],
+        // briefing: the projector's screen on the east wall, the lectern by it, the boards
+        ['projector-screen', '@e', 'brief', 88.5, { y: 0.75 }],
         ['notice-board', '@n', 'brief', 222],
         ['notice-board', '@n', 'brief', 230],
-        ['ops-table', 222.5, 90.2, 0],
+        ['lectern', 233.4, 86.1, -90],
         // the seized cash room: counting tables in two rows, the count desks, shelves of
         // strapped bricks, the cage of pallets, bag cages waiting by the wall
         ['cash-counting-table', 221.6, 99.2, 0],
@@ -369,8 +419,8 @@ const PLAN = {
         ['cash-pallet', 226.4, 111.4, 0],
         ['cash-pallet', 228.1, 110.3, 90],
         ['cash-pallet', 221.8, 108.4, 0],
-        ['cash-bag-cage', 221, 112.2, 0],
-        ['cash-bag-cage', 222.1, 112.2, 0],
+        ['cash-bag-cage', 221, 112.2, 180],
+        ['cash-bag-cage', 222.1, 112.2, 180],
         ['notice-board', '@n', 'cash', 227],
         // the conference room: the table, its chairs, the screen
         ['ops-table', 248, 90, 90],
@@ -378,14 +428,14 @@ const PLAN = {
         ['office-chair', 246.6, 91, 90],
         ['office-chair', 249.4, 89, -90],
         ['office-chair', 249.4, 91, -90],
-        ['tv-unit', '@w', 'conf', 90],
+        [], // gone; the ids count places
         ['bookcase-tall', '@n', 'conf', 251.2],
         // intelligence: desks in pairs, the screens, the map table, the case wall
-        ['metal-desk', 246, 102.6, 0],
-        ['metal-desk', 246, 103.4, 180],
-        ['metal-desk', 250.3, 102.6, 0],
-        ['metal-desk', 250.3, 103.4, 180],
-        ['office-screen', 248.15, 103, 90],
+        ['metal-desk', 246, 102.6, 180],
+        ['metal-desk', 246, 103.4, 0],
+        ['metal-desk', 250.3, 102.6, 180],
+        ['metal-desk', 250.3, 103.4, 0],
+        [],
         ['ops-table', 248, 109.2, 0],
         ['notice-board', '@w', 'intel', 110],
         ['metal-shelving', '@s', 'intel', 245.2],
@@ -462,6 +512,7 @@ export function customsOffice({ C }) {
   const wallRooms = [];
   const openings = [];
   let breaches = 0;
+  let cellBars = 0;
   const put = (pf, x, z, id, yaw = 0, y = 0, extra = {}) =>
     n.push(prefab(pf, r2(x), r2(z), { id, ...(yaw ? { yaw } : {}), ...extra }, r2(y)));
 
@@ -490,6 +541,14 @@ export function customsOffice({ C }) {
       if (t.glass) o.glass = glass;
       if (t.leaf) o.door = { color: t.steel ? steel : wood, name };
       openings.push(o);
+      if (t.bars)
+        for (let k = 0; k < 6; k++) {
+          const b = at - o.w / 2 + (k + 0.5) * (o.w / 6);
+          const id = `customs-cell-bar-${++cellBars}`;
+          const e = 0.025;
+          const [x, z] = axis === 'x' ? [b, c] : [c, b];
+          n.push(ided(id, box(x - e, z - e, x + e, z + e, o.y, o.y + o.h, DARK)));
+        }
       if (t.dress) {
         const [x, z] = axis === 'x' ? [at, c] : [c, at];
         put(t.dress, x, z, `customs-breach-${++breaches}`, axis === 'x' ? 0 : 90, yb);
@@ -716,7 +775,6 @@ export function customsOffice({ C }) {
   const S = C.customs;
   parapet('customs-terrace-parapet-s', HX0 - 0.1, HZ1 - 0.2, HX1 + 0.1, HZ1 + 0.1, S);
   parapet('customs-terrace-parapet-w', HX0 - 0.1, UZ1 + 0.1, HX0 + 0.2, HZ1 - 0.2, S);
-  parapet('customs-terrace-parapet-e1', HX1 - 0.2, UZ1 + 0.1, HX1 + 0.1, FIRE.landing[0] + 1.5, S);
   parapet('customs-terrace-parapet-e2', HX1 - 0.2, FIRE.landing[1], HX1 + 0.1, HZ1 - 0.2, S);
   // the shed gallery's deck in the hall
   const [gx0, gz0, gx1, gz1] = GALLERY;
@@ -793,8 +851,8 @@ export function customsOffice({ C }) {
     );
     let posts = 0;
     for (const [x0, x1] of [
-      [ax0 + 0.15, LSTAIR_X - 1.6],
-      [LSTAIR_X + 1.6, ax1 - 0.15],
+      [ax0 + 0.15, LSTAIR_X - 1.36],
+      [LSTAIR_X + 1.36, ax1 - 0.15],
     ]) {
       const k = Math.max(1, Math.round((x1 - x0) / 3));
       const xs = Array.from({ length: k + 1 }, (_, i) => x0 + ((x1 - x0) * i) / k);
@@ -831,6 +889,50 @@ export function customsOffice({ C }) {
     put('waiting-seats', 234.6, 92.75, 'customs-gallery-seats', 0, U);
     put('notice-board', 234.6, 92.15, 'customs-gallery-board', 0, U);
   }
+  // the cells: days scratched on the wall over the bench, a blanket, a meal tray
+  for (const [k, z0] of [85, 87.25, 89.5, 91.75].entries()) {
+    const days = [7, 3, 11, 5][k];
+    for (let d = 0; d < days; d++) {
+      const x = 224.4 + d * 0.07 + Math.floor(d / 5) * 0.08;
+      n.push(
+        ided(
+          `customs-cell-${k + 1}-day-${d + 1}`,
+          drawn(x, z0 + 0.1, x + 0.02, z0 + 0.106, 1.2, 1.36, '#6d685e'),
+        ),
+      );
+    }
+    n.push(
+      ided(
+        `customs-cell-${k + 1}-blanket`,
+        drawn(224.6, z0 + 0.2, 225.05, z0 + 0.9, 0.53, 0.58, '#6f6a5f'),
+      ),
+    );
+    if (k % 2 === 0) {
+      n.push(
+        ided(
+          `customs-cell-${k + 1}-tray`,
+          drawn(225.5, z0 + 1.5, 225.9, z0 + 1.78, 0.04, 0.07, '#9a5a3a'),
+        ),
+      );
+      n.push(
+        ided(
+          `customs-cell-${k + 1}-cup`,
+          drawn(225.76, z0 + 1.55, 225.84, z0 + 1.63, 0.07, 0.17, '#e9e5da'),
+        ),
+      );
+    }
+  }
+  // the interview room's sound panels, the observation room's carpet
+  for (const [k, z] of [95.2, 96.8, 98.4].entries())
+    n.push(
+      ided(
+        `customs-interview-panel-${k + 1}`,
+        drawn(219.11, z - 0.65, 219.16, z + 0.65, 0.9, 2.6, '#5a6068'),
+      ),
+    );
+  n.push(
+    ided('customs-observe-carpet', drawn(219.15, 99.65, 226.35, 103.85, 0.04, 0.05, '#4a4f58')),
+  );
   // the customs crest set in the Long Room's floor, drawn
   n.push({
     type: 'cylinder',
@@ -858,13 +960,14 @@ export function customsOffice({ C }) {
       steps: 20,
       thickness: 0.25,
     });
-    const h = Math.round(Math.cos(Math.atan2(U, len)) * 100) / 100;
     n.push(
-      ided(
+      ...railing(
         'customs-fire-escape-rail',
-        along([s1 - 0.06, 1, FIRE.foot], [s1 - 0.06, U + 1, FIRE.top], 0.12, h, DARK, {
-          collide: true,
-        }),
+        [s1 - 0.06, FIRE.foot],
+        [s1 - 0.06, FIRE.top],
+        0,
+        YELLOW,
+        U,
       ),
     );
     const [l0, l1] = FIRE.landing;
@@ -897,15 +1000,18 @@ export function customsOffice({ C }) {
       steps: 20,
       thickness: 0.25,
     });
-    const h = Math.round(Math.cos(Math.atan2(U, len)) * 100) / 100;
     for (const [k, x] of [
       ['w', s0 + 0.06],
       ['e', s1 - 0.06],
     ])
       n.push(
-        ided(
+        ...railing(
           `customs-stairs-gallery-rail-${k}`,
-          along([x, 1, GSTAIR.foot], [x, U + 1, GSTAIR.top], 0.12, h, DARK, { collide: true }),
+          [x, GSTAIR.foot],
+          [x, GSTAIR.top],
+          0,
+          YELLOW,
+          U,
         ),
       );
   }
@@ -1038,7 +1144,7 @@ export function customsOffice({ C }) {
   const fence = (id, x, z, yaw, y = 0) => put('site-fence', x, z, id, yaw, y);
   fence('customs-cage-front-a', 194.4, 90.25, 90);
   fence('customs-cage-front-b', 194.4, 97.25, 90);
-  fence('customs-cage-end-a', 196.2, 88.5, 0);
+  fence('customs-cage-end-a', 196.2, 89.4, 0); // past the roller door, or it opens in behind
   fence('customs-cage-mid', 196.2, 95.5, 0);
   put('rifle-rack', 196.5, 91.8, 'customs-cage-a-rack', 90);
   put('rifle-case-stack', 197.4, 94.6, 'customs-cage-a-cases', 0);
@@ -1051,10 +1157,10 @@ export function customsOffice({ C }) {
   // end: the racks, cases and ammunition behind it, seen and shot through, reached by the
   // gate or over the counter.
   fence('customs-armory-mesh-n', 247, 86.95, 90);
-  put('shop-counter', 247, 90.3, 'customs-armory-counter', 90);
+  put('issue-counter', 247, 90.3, 'customs-armory-counter', 90);
   fence('customs-armory-mesh-s', 247, 93.65, 90);
-  put('rifle-rack', 244.6, 87.6, 'customs-armory-rack-1', 90);
-  put('rifle-rack', 244.6, 91.6, 'customs-armory-rack-2', 90);
+  put('rifle-rack', 243.45, 87.6, 'customs-armory-rack-1', 90);
+  put('rifle-rack', 243.45, 91.6, 'customs-armory-rack-2', 90);
   put('rifle-case-stack', 243.55, 95.2, 'customs-armory-cases', 90);
   put('ammo-can-stack', 245.9, 85.75, 'customs-armory-ammo');
 
@@ -1084,7 +1190,7 @@ export function customsOffice({ C }) {
   // upstairs
   cages('customs-uwh-cages-1', 216.95, 90, 'x', U);
   put('corridor-barricade', 218.2, 96.5, 'customs-uwh-barricade', 90, U);
-  cages('customs-uwh-cages-2', 216.95, 111.5, 'x', U);
+  put('roll-cage', 216.54, 111.5, 'customs-uwh-cages-2-1', 0, U);
   put('corridor-barricade', 231, 82.95, 'customs-unh-barricade', 0, U);
   cages('customs-unh-cages', 240, 84.12, 'z', U);
   cages('customs-ueh-cages-1', 255.05, 92, 'x', U);
@@ -1099,12 +1205,12 @@ export function customsOffice({ C }) {
     put('toilet', HX1 - 3.5, z, `customs-men-toilet-${k + 1}`, -90);
   }
   for (const [k, x] of [248.6, 249.8].entries()) put('urinal', x, 97.35, `customs-urinal-${k + 1}`);
-  put('sink-counter', 248.4, 100.09, 'customs-men-basins', 180);
+  put('bathroom-sink-counter', 248.4, 100.09, 'customs-men-basins', 180);
   for (const [k, z] of [101.12, 102.25, 103.38].entries()) {
     put('toilet-stall', HX1 - 3.95, z, `customs-women-stall-${k + 1}`, -90);
     put('toilet', HX1 - 3.5, z, `customs-women-toilet-${k + 1}`, -90);
   }
-  put('sink-counter', 248.4, 100.91, 'customs-women-basins');
+  put('bathroom-sink-counter', 248.4, 100.91, 'customs-women-basins');
 
   // (the search yard and the impound lot are the grounds': port-customs-grounds.mjs)
 
@@ -1116,13 +1222,12 @@ export function customsOffice({ C }) {
   ])
     put('ac-condenser', x, z, `customs-terrace-unit-${k}`, 0, U);
   put('mall-bench', 236, 123.6, 'customs-terrace-bench', 180, U);
-  put('dead-planter', 232, 120.5, 'customs-terrace-planter-1', 0, U);
-  put('dead-planter', 240, 120.5, 'customs-terrace-planter-2', 0, U);
 
   // ---------------------------------------------------------------- furnishings
   PLAN.floors.forEach((fl, f) => {
     const [yb] = floorY(f);
     fl.furn.forEach(([pf, x, z, yaw, extra = {}], k) => {
+      if (!pf) return;
       let [px, pz, py] = [x, z, yaw];
       let ex = extra;
       if (typeof x === 'string') {
@@ -1134,8 +1239,20 @@ export function customsOffice({ C }) {
     });
   });
   // the briefing room's rows of chairs, facing the screen on its east wall
-  for (const [r, x] of [226, 228.2, 230.4].entries())
-    for (const [c, z] of [86.6, 87.7, 89.3, 90.4].entries())
+  put('ceiling-projector', 227.4, 88.5, 'customs-brief-projector', 90, UT);
+  put('folding-table', 220.6, 90.9, 'customs-brief-table', 0, U);
+  put('coat-rack', 224, 85.35, 'customs-brief-coats', 0, U);
+  n.push(ided('customs-brief-carpet', drawn(219.15, 85.15, 234.85, 91.85, U, U + 0.01, '#4a4f58')));
+  // dark panels either side of the screen, so its light reads
+  for (const [k, z0, z1] of [
+    [1, 85.15, 86.1],
+    [2, 90.9, 91.85],
+  ])
+    n.push(
+      ided(`customs-brief-panel-${k}`, drawn(234.84, z0, 234.88, z1, U + 0.1, U + 3.2, '#33373d')),
+    );
+  for (const [r, x] of [222.6, 224.6, 226.6, 228.6].entries())
+    for (const [c, z] of [86.5, 87.4, 89.6, 90.5].entries())
       put('folding-chair', x, z, `customs-brief-chair-${r + 1}-${c + 1}`, 90, U);
 
   // ---------------------------------------------------------------- the director's vault

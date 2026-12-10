@@ -4,88 +4,217 @@
   "name": "Gate desk",
   "tags": ["structure", "office"],
   "colors": {
-    "frost": "#d7e1e2",
-    "dark": "#2b2d33",
-    "accent": "#1f6f78",
-    "light": "#f2f2ee",
-    "desk": "#e6e0d3",
-    "top": "#3d4148",
-    "glow": "#58c0a0"
+    "frost": "#a9b8ba",
+    "dark": "#33383c",
+    "accent": "#2f6468",
+    "light": "#dfe0da",
+    "desk": "#b9b5aa",
+    "panel": "#a9a59a",
+    "top": "#4b5055",
+    "glow": "#58807c"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0, -0.55],
-      "size": [2.6, 2.3, 0.12],
+      "pos": [0, 0.14, -0.55],
+      "size": [2.46, 1.9, 0.06],
       "color": "frost"
     },
     {
       "type": "box",
-      "pos": [0, 2.3, -0.55],
-      "size": [2.7, 0.36, 0.18],
+      "pos": [0, 0.04, -0.55],
+      "size": [2.6, 0.1, 0.14],
       "color": "dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.225, 2.42, -0.455],
-      "size": [1.95, 0.08, 0.01],
+      "pos": [0, 2.16, -0.55],
+      "size": [2.7, 0.5, 0.16],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.04, -0.55],
+      "size": [2.6, 0.06, 0.1],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.27, 0, -0.55],
+      "size": [0.08, 2.16, 0.1],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.55],
+      "size": [0.05, 2.16, 0.08],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [1.27, 0, -0.55],
+      "size": [0.08, 2.16, 0.1],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 2.24, -0.464],
+      "size": [0.36, 0.34, 0.012],
       "color": "accent",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-1.0, 2.36, -0.455],
-      "size": [0.32, 0.26, 0.01],
+      "pos": [0.2, 2.42, -0.464],
+      "size": [1.6, 0.08, 0.012],
       "color": "light",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 0, -0.05],
-      "size": [1.8, 1.02, 0.6],
+      "pos": [-0.1, 2.28, -0.464],
+      "size": [1, 0.06, 0.012],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.02, 2.3, -0.455],
+      "size": [0.07, 0.22, 0.006],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.02],
+      "size": [1.7, 0.1, 0.5],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.02],
+      "size": [1.8, 0.86, 0.56],
       "color": "desk"
     },
     {
       "type": "box",
-      "pos": [0, 1.02, -0.05],
-      "size": [1.9, 0.04, 0.68],
+      "pos": [0, 0.96, -0.04],
+      "size": [1.9, 0.05, 0.7],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.01, 0.2],
+      "size": [1.9, 0.12, 0.2],
+      "color": "desk"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.13, 0.2],
+      "size": [1.94, 0.03, 0.24],
       "color": "top",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 0.45, 0.255],
-      "size": [1.6, 0.28, 0.01],
+      "pos": [-0.45, 0.18, 0.264],
+      "size": [0.8, 0.66, 0.012],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 0.18, 0.264],
+      "size": [0.8, 0.66, 0.012],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, 0.268],
+      "size": [1.8, 0.05, 0.016],
       "color": "accent",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.35, 1.06, -0.2],
-      "size": [0.5, 0.32, 0.04],
+      "pos": [0.45, 1.01, -0.14],
+      "size": [0.2, 0.02, 0.14],
       "color": "dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.35, 1.12, -0.175],
-      "size": [0.44, 0.24, 0.01],
+      "pos": [0.45, 1.03, -0.12],
+      "size": [0.05, 0.14, 0.04],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 1.12, -0.14],
+      "size": [0.48, 0.3, 0.03],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 1.145, -0.158],
+      "size": [0.43, 0.24, 0.008],
       "color": "glow",
       "collide": false
     },
     {
       "type": "box",
+      "pos": [0.45, 1.01, -0.28],
+      "size": [0.36, 0.02, 0.1],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 1.01, -0.2],
+      "size": [0.3, 0.12, 0.2],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 1.13, -0.2],
+      "size": [0.2, 0.03, 0.1],
+      "color": "light",
+      "collide": false
+    },
+    {
+      "type": "box",
       "pos": [1.25, 0, 0.1],
-      "size": [0.16, 1.0, 0.16],
+      "size": [0.2, 0.06, 0.3],
       "color": "dark"
     },
     {
       "type": "box",
-      "pos": [1.25, 1.0, 0.1],
-      "size": [0.26, 0.06, 0.22],
-      "color": "accent",
-      "collide": false
+      "pos": [1.25, 0.06, 0.1],
+      "size": [0.12, 0.88, 0.14],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [1.25, 0.94, 0.12],
+      "size": [0.24, 0.1, 0.26],
+      "color": "dark",
+      "collide": false,
+      "pitch": 14
+    },
+    {
+      "type": "box",
+      "pos": [1.25, 1.03, 0.14],
+      "size": [0.14, 0.02, 0.14],
+      "color": "glow",
+      "collide": false,
+      "pitch": 14
     }
   ]
 }

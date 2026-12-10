@@ -5,62 +5,97 @@
   "tags": ["home"],
   "colors": {
     "fabric": "#6b3a3a",
+    "cushion": "#7a4645",
     "leg": "#3a2a1e"
   },
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0.08, 0],
-      "size": [1.5, 0.32, 0.8],
+      "pos": [0, 0.1, 0],
+      "size": [1.5, 0.24, 0.8],
       "color": "fabric"
     },
     {
       "type": "box",
-      "pos": [0, 0.4, -0.04],
-      "size": [1.3, 0.14, 0.68],
-      "color": "fabric"
+      "pos": [0, 0.34, -0.31],
+      "size": [1.5, 0.5, 0.18],
+      "color": "fabric",
+      "top": [1.5, 0.13]
     },
     {
       "type": "box",
-      "pos": [0, 0.4, 0.33],
-      "size": [1.5, 0.55, 0.18],
-      "color": "fabric"
+      "pos": [-0.66, 0.34, 0.06],
+      "size": [0.18, 0.26, 0.56],
+      "color": "fabric",
+      "bulge": [0, 0, 0, 0.02, 0, 0.015]
     },
     {
       "type": "box",
-      "pos": [-0.68, 0.4, -0.02],
-      "size": [0.16, 0.28, 0.76],
-      "color": "fabric"
+      "pos": [-0.285, 0.34, 0.095],
+      "size": [0.56, 0.14, 0.6],
+      "color": "cushion",
+      "bulge": [0, 0, 0, 0.025, 0, 0.02]
     },
     {
       "type": "box",
-      "pos": [0.68, 0.4, -0.02],
-      "size": [0.16, 0.28, 0.76],
-      "color": "fabric"
+      "pos": [-0.285, 0.48, -0.17],
+      "size": [0.54, 0.32, 0.15],
+      "color": "cushion",
+      "collide": false,
+      "pitch": -9,
+      "bulge": [0, 0, 0, 0.02, 0, 0.03]
     },
     {
       "type": "box",
-      "pos": [-0.65, 0, -0.32],
-      "size": [0.08, 0.08, 0.08],
-      "color": "leg"
+      "pos": [-0.66, 0, -0.32],
+      "size": [0.07, 0.1, 0.07],
+      "color": "leg",
+      "collide": false
     },
     {
       "type": "box",
-      "pos": [0.65, 0, -0.32],
-      "size": [0.08, 0.08, 0.08],
-      "color": "leg"
+      "pos": [-0.66, 0, 0.32],
+      "size": [0.07, 0.1, 0.07],
+      "color": "leg",
+      "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.65, 0, 0.32],
-      "size": [0.08, 0.08, 0.08],
-      "color": "leg"
+      "pos": [0.66, 0.34, 0.06],
+      "size": [0.18, 0.26, 0.56],
+      "color": "fabric",
+      "bulge": [0, 0, 0, 0.02, 0, 0.015]
     },
     {
       "type": "box",
-      "pos": [0.65, 0, 0.32],
-      "size": [0.08, 0.08, 0.08],
-      "color": "leg"
+      "pos": [0.285, 0.34, 0.095],
+      "size": [0.56, 0.14, 0.6],
+      "color": "cushion",
+      "bulge": [0, 0, 0, 0.025, 0, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.285, 0.48, -0.17],
+      "size": [0.54, 0.32, 0.15],
+      "color": "cushion",
+      "collide": false,
+      "pitch": -9,
+      "bulge": [0, 0, 0, 0.02, 0, 0.03]
+    },
+    {
+      "type": "box",
+      "pos": [0.66, 0, -0.32],
+      "size": [0.07, 0.1, 0.07],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.66, 0, 0.32],
+      "size": [0.07, 0.1, 0.07],
+      "color": "leg",
+      "collide": false
     }
-  ]
+  ],
+  "front": 0
 }

@@ -4,88 +4,313 @@
   "name": "Retail wall shelf",
   "tags": ["store"],
   "colors": {
-    "body": "#d7d9d8",
-    "goods-a": "#e07b2e",
-    "goods-b": "#3f6f9a",
-    "goods-c": "#e6e0d3",
-    "edge": "#8d9296",
-    "label": "#2b2d33"
+    "body": "#b9bcb9",
+    "goods-a": "#8f5638",
+    "goods-b": "#4b6880",
+    "goods-c": "#cfc6ae",
+    "edge": "#70767a",
+    "label": "#3a4046"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",
       "pos": [0, 0, 0],
-      "size": [3, 2.2, 0.5],
+      "size": [3, 0.16, 0.5],
+      "color": "edge"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, -0.22],
+      "size": [3, 1.84, 0.06],
       "color": "body"
     },
     {
       "type": "box",
-      "pos": [-0.85, 0.3, 0.05],
-      "size": [1.07, 0.5, 0.42],
-      "color": "goods-a",
-      "collide": false
+      "pos": [0, 1.98, 0],
+      "size": [3, 0.22, 0.5],
+      "color": "body"
     },
     {
       "type": "box",
-      "pos": [0.05, 0.3, 0.05],
-      "size": [0.67, 0.5, 0.42],
-      "color": "goods-c",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.9, 0.3, 0.05],
-      "size": [0.97, 0.5, 0.42],
-      "color": "goods-b",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-1.0, 0.95, 0.05],
-      "size": [0.77, 0.48, 0.42],
-      "color": "goods-b",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 0.95, 0.05],
-      "size": [1.27, 0.48, 0.42],
-      "color": "goods-a",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [1.05, 0.95, 0.05],
-      "size": [0.67, 0.48, 0.42],
-      "color": "goods-c",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.7, 1.6, 0.05],
-      "size": [1.37, 0.4, 0.42],
-      "color": "goods-c",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.3, 1.6, 0.05],
-      "size": [0.57, 0.4, 0.42],
-      "color": "goods-b",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [1.0, 1.6, 0.05],
-      "size": [0.77, 0.4, 0.42],
-      "color": "goods-a",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0, 2.04, 0.255],
-      "size": [2.9, 0.14, 0.012],
+      "pos": [0, 2.03, 0.253],
+      "size": [2.8, 0.12, 0.006],
       "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.475, 0.16, 0.01],
+      "size": [0.05, 1.82, 0.46],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [1.475, 0.16, 0.01],
+      "size": [0.05, 1.82, 0.46],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, -0.1],
+      "size": [0.03, 1.82, 0.18],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.62, 0.01],
+      "size": [2.9, 0.035, 0.42],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0.228],
+      "size": [2.9, 0.055, 0.008],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.08, 0.01],
+      "size": [2.9, 0.035, 0.42],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.06, 0.228],
+      "size": [2.9, 0.055, 0.008],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.54, 0.01],
+      "size": [2.9, 0.035, 0.42],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.52, 0.228],
+      "size": [2.9, 0.055, 0.008],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.16, 0.02],
+      "size": [0.34, 0.34, 0.28],
+      "color": "goods-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.78, 0.16, 0.05],
+      "size": [0.3, 0.26, 0.28],
+      "color": "goods-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.16, 0.02],
+      "size": [0.4, 0.3, 0.28],
+      "color": "goods-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 0.16, 0.05],
+      "size": [0.36, 0.36, 0.28],
+      "color": "goods-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 0.16, 0.02],
+      "size": [0.3, 0.24, 0.28],
+      "color": "goods-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.18, 0.16, 0.05],
+      "size": [0.36, 0.32, 0.28],
+      "color": "goods-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.22, 0.655, 0.02],
+      "size": [0.26, 0.3, 0.28],
+      "color": "goods-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.92, 0.655, 0.05],
+      "size": [0.22, 0.26, 0.28],
+      "color": "goods-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.58, 0.655, 0.02],
+      "size": [0.3, 0.22, 0.28],
+      "color": "goods-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.655, 0.05],
+      "size": [0.42, 0.28, 0.28],
+      "color": "goods-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.82, 0.655, 0.02],
+      "size": [0.28, 0.32, 0.28],
+      "color": "goods-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.22, 0.655, 0.05],
+      "size": [0.24, 0.2, 0.28],
+      "color": "goods-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.15, 1.115, 0.02],
+      "size": [0.4, 0.24, 0.28],
+      "color": "goods-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 1.115, 0.05],
+      "size": [0.36, 0.3, 0.28],
+      "color": "goods-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.28, 1.115, 0.02],
+      "size": [0.18, 0.26, 0.28],
+      "color": "goods-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 1.115, 0.05],
+      "size": [0.3, 0.3, 0.28],
+      "color": "goods-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 1.115, 0.02],
+      "size": [0.26, 0.22, 0.28],
+      "color": "goods-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.24, 1.575, 0.02],
+      "size": [0.22, 0.26, 0.28],
+      "color": "goods-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 1.575, 0.05],
+      "size": [0.5, 0.2, 0.28],
+      "color": "goods-c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 1.575, 0.02],
+      "size": [0.36, 0.28, 0.28],
+      "color": "goods-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 1.575, 0.05],
+      "size": [0.2, 0.22, 0.28],
+      "color": "goods-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.15, 1.575, 0.02],
+      "size": [0.38, 0.26, 0.28],
+      "color": "goods-c",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.3, 0.655, 0.06],
+      "radius": 0.045,
+      "height": 0.24,
+      "color": "goods-a",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.18, 0.655, 0.06],
+      "radius": 0.045,
+      "height": 0.24,
+      "color": "goods-a",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 0.655, 0.06],
+      "radius": 0.045,
+      "height": 0.24,
+      "color": "goods-a",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 0.655, 0.06],
+      "radius": 0.045,
+      "height": 0.24,
+      "color": "goods-a",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1, 1.115, 0.06],
+      "radius": 0.045,
+      "height": 0.28,
+      "color": "goods-b",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.12, 1.115, 0.06],
+      "radius": 0.045,
+      "height": 0.28,
+      "color": "goods-b",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.24, 1.115, 0.06],
+      "radius": 0.045,
+      "height": 0.28,
+      "color": "goods-b",
+      "sides": 6,
       "collide": false
     }
   ]

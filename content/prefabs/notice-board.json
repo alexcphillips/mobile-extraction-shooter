@@ -9,6 +9,7 @@
     "paper": "#e9e6df",
     "paper-b": "#e0c030"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",

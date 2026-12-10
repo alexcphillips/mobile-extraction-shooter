@@ -33,7 +33,8 @@
 //   office and a tool room, each with a second way out.
 //
 // Loot: scripts/port-loot.mjs.
-import { along, box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
+import { box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
+import { railing } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 import {
   COLLAPSE_HOLE,
@@ -79,6 +80,8 @@ const TYPES = {
   ...DORM_TYPES,
   entrance: { w: 2.4, h: 2.6, leaf: true }, // the main doors
   glass: { w: 4, y: 0.9, h: 1.4, glass: true }, // inside glazing
+  frame: { ...DORM_TYPES.door, leaf: false }, // a doorway with no door in it
+  beltway: { w: 1.6, h: 2.2 }, // the baggage belt's way through (over the belt: player only)
 };
 
 // Prefab footprints (w along x, d along z at yaw 0), for placing against walls.
@@ -91,7 +94,6 @@ const DIMS = {
   'cctv-wall': [2.9, 0.1],
   couch: [1.5, 0.8],
   'deposit-boxes': [3, 0.7],
-  'display-case': [1.8, 0.7],
   'digital-billboard': [2.5, 0.5],
   'electrical-cabinet': [1, 0.5],
   'espresso-bar': [3.5, 0.9],
@@ -108,7 +110,7 @@ const DIMS = {
   'office-safe': [0.9, 0.8],
   'office-screen': [2.4, 0.1],
   'server-rack': [0.7, 0.8],
-  'sink-counter': [2.5, 0.6],
+  'bathroom-sink-counter': [2.5, 0.6],
   'switchgear-cabinet': [2.5, 0.9],
   toilet: [0.4, 0.6],
   'tv-unit': [1.9, 0.5],
@@ -116,6 +118,16 @@ const DIMS = {
   'vending-machine': [1, 0.8],
   'water-cooler': [0.3, 0.3],
   wardrobe: [1.8, 0.6],
+  'kitchen-range': [2.5, 0.9],
+  'prep-table': [2.2, 0.8],
+  'steel-sink': [1.9, 0.6],
+  'chest-freezer': [1.5, 0.9],
+  'washer-row': [2.2, 0.74],
+  'pump-set': [2.4, 0.9],
+  'lube-tank-bank': [2.7, 0.9],
+  'tool-chest': [0.8, 0.5],
+  'coat-rack': [1.5, 0.5],
+  'waiting-seats': [2.7, 1.06],
 };
 const WALL_GAP = 0.13; // a wall's half thickness and a little air
 
@@ -137,10 +149,15 @@ const KEY_SPOTS = (U, MZ) => [
   [SERVERS_KEY, 'secretary', 31.7, U + 0.77, 32.9],
   [SERVERS_KEY, 'radar-room', 70, U + 0.99, 34],
   // the annex's spares store's: the annex office, the stores office, the garage bench
-  [SPARES_KEY, 'annex-office', 117.4, 0.77, 65.1],
+  [SPARES_KEY, 'annex-office', 113, 0.77, 65.1],
   [SPARES_KEY, 'stores-office', 135.5, MZ + 0.77, 20.9],
   [SPARES_KEY, 'garage-bench', 107.87, 0.93, 36],
 ];
+
+/** The pilots' bunks: a ship's cabin, not a barracks. */
+const PILOT_BUNK = {
+  colors: { frame: '#6b4f38', mattress: '#d8d3c6', blanket: '#2e3a52', pillow: '#e9e5da' },
+};
 
 /**
  * The plan, floor by floor. Rooms: id → [x0, z0, x1, z1, kind, { noWin, tall, virtual }]
@@ -213,7 +230,7 @@ export const PLAN = {
         ['ac', 'rc', 'arch', 7.5],
         ['ll', 'rc', 'gap', 3],
         ['rc', 'bh', 'door', 4],
-        ['rc', 'bh', 'hatch', 12],
+        ['rc', 'bh', 'beltway', 13],
         ['rc', 'at', 'door', 56],
         // landside
         ['tk', 'ls', 'hatch', 12],
@@ -230,12 +247,12 @@ export const PLAN = {
         ['lo', 'at', 'glass', 21.75, 3.5],
         ['df', 'at', 'door', 45],
         // back of house
-        ['fo', 'sc', 'door', 52],
+        ['fo', 'sc', 'frame', 52],
         ['fo', 'dp', 'door', 15],
-        ['dp', 'sc', 'door', 69],
-        ['sc', 'lk', 'door', 54.5],
-        ['sc', 'kt', 'door', 64.5],
-        ['sc', 'pl', 'door', 71],
+        ['dp', 'sc', 'frame', 69],
+        ['sc', 'lk', 'frame', 54.5],
+        ['sc', 'kt', 'frame', 64.5],
+        ['sc', 'pl', 'frame', 71],
         ['lk', 'at', 'door', 50],
         ['kt', 'at', 'hatch', 59],
         ['kt', 'cafe', 'door', 65],
@@ -261,14 +278,14 @@ export const PLAN = {
         ['toilet', 1.8, 12.5, 0],
         ['urinal', 3.0, 12.35, 0],
         ['urinal', 3.6, 12.35, 0],
-        ['sink-counter', '@s', 'wm', 2.6],
+        ['bathroom-sink-counter', '@s', 'wm', 2.6],
         ['toilet-stall', 0.8, 19.05, 180],
         ['toilet', 0.8, 19.5, 180],
         ['toilet-stall', 1.8, 19.05, 180],
         ['toilet', 1.8, 19.5, 180],
         ['toilet-stall', 2.8, 19.05, 180],
         ['toilet', 2.8, 19.5, 180],
-        ['sink-counter', '@n', 'ww', 3.2],
+        ['bathroom-sink-counter', '@n', 'ww', 3.2],
         ['locker-bank', '@w', 'll', 21.5],
         ['locker-bank', '@w', 'll', 23.3],
         ['locker-bank', '@w', 'll', 25.1],
@@ -330,14 +347,14 @@ export const PLAN = {
         // the landside hall: ticket queue, check-in, a screen across the entrance
         ['velvet-rope', 30.2, 13.75, 90],
         ['display-partition', 38, 12.5, 0],
-        ['reception-desk', 39.5, 19.5, 0],
+        ['check-in-counter', 39.5, 19.8, 180],
         ['ad-column', 33, 20.5, 0],
         ['digital-billboard', 45.5, 17, 90],
         ['ticket-machine', '@n', 'ls', 34.8],
         ['ticket-machine', '@n', 'ls', 41],
-        ['mall-bench', '@s', 'ls', 37],
+        ['mall-bench', '@n', 'ls', 31.5],
         // the gate passage: the boarding pass check
-        ['gate-desk', 32.6, 33.5, -90],
+        ['gate-desk', 33.2, 34.6, -90],
         // duty-free: wall shelves, tall gondolas, the till
         [
           'retail-wall-shelf',
@@ -381,8 +398,8 @@ export const PLAN = {
           90,
           { colors: { 'goods-a': '#6b3a2e', 'goods-b': '#2f5a3a', 'goods-c': '#c8a24b' } },
         ],
-        ['display-case', 44.5, 28, 0],
-        ['shop-counter', 36, 36.5, 90],
+        ['carton-display', 44.5, 28, 0],
+        ['till-counter', 36, 36.5, 90],
         ['promo-tower', 46.8, 28, 0],
         // the staff corridor: a ceiling come down, the canteen's old machines moved out
         ['ceiling-cave-in', '@s', 'sc', 57.5],
@@ -391,9 +408,9 @@ export const PLAN = {
         // crew dispatch: the crews' lockers, the key cabinet, the roster screen, a table
         ['locker-bank', '@e', 'dp', 12],
         ['locker-bank', '@e', 'dp', 13.8],
-        ['metal-cabinet', '@n', 'dp', 70],
+        ['metal-cabinet', '@n', 'dp', 72.9],
         ['digital-billboard', '@w', 'dp', 21],
-        ['shop-counter', 72, 17.5, 0],
+        ['issue-counter', 72, 17.5, 0],
         ['table-and-chairs', 71, 22, 0],
         // the ferry line office: cubicles (below), shelving
         ['metal-shelving', '@s', 'fo', 60],
@@ -407,22 +424,24 @@ export const PLAN = {
         ['locker-bank', 52.24, 33.3, 90],
         ['locker-bank', 52.76, 33.3, -90],
         ['mall-bench', 54.8, 36, 90],
-        // the kitchen, its hatch onto the departures hall
-        ['kitchen-run', '@n', 'kt', 57.6],
-        ['kitchen-run', '@n', 'kt', 60],
-        ['fridge-v2', '@n', 'kt', 62.5],
-        ['sink-counter', '@w', 'kt', 31],
-        ['bar-counter', 61, 33.5, 0],
-        // the plant room
-        ['switchgear-cabinet', 69, 31.5, 0],
-        ['switchgear-cabinet', 71.6, 31.5, 0],
-        ['switchgear-cabinet', 73, 35.8, 0],
-        ['switchgear-cabinet', 75.6, 35.8, 0],
+        // the galley kitchen, its hatch onto the departures hall: the range and cold store along the
+        // back, two prep tables down the middle (more at the end of the list)
+        ['kitchen-range', '@n', 'kt', 58.4],
+        ['prep-table', '@n', 'kt', 61],
+        ['fridge-v2', '@n', 'kt', 62.95],
+        ['steel-sink', '@w', 'kt', 31.5],
+        ['prep-table', 60.6, 33.6, 0],
+        // the plant room: the standby generator mid-floor, switchgear behind it, the pumps and
+        // their tanks along the south wall
+        ['switchgear-cabinet', '@n', 'pl', 68.1],
+        ['switchgear-cabinet', '@n', 'pl', 74.2],
+        ['pump-set', '@s', 'pl', 67.8],
+        ['pump-set', '@s', 'pl', 71],
         ['ups-cabinet', '@e', 'pl', 30.5],
         ['electrical-cabinet', '@n', 'pl', 77],
         // the café
         ['espresso-bar', '@n', 'cafe', 69],
-        ['bar-counter', 70, 43.5, 0],
+        ['bar-counter', 70, 41.5, 0],
         ['service-hutch', 72.5, 53.5, 90],
         ['food-court-table', 67, 47.5, 0],
         ['food-court-table', 75.5, 47, 0],
@@ -476,6 +495,21 @@ export const PLAN = {
         ['display-partition', 47.5, 40.4, 90],
         ['display-partition', 55, 43, 90],
         ['display-partition', 61, 40.4, 90],
+        // (ids go by a piece's place in this list, and the loot pass names some: add at the end)
+        // the gate passage: the queue to the boarding pass check, seats across from it
+        ['velvet-rope', 31.5, 34.6, 90],
+        ['waiting-seats', '@w', 'gp', 36.4],
+        // the kitchen
+        ['prep-table', 62.8, 33.6, 0],
+        ['chest-freezer', '@e', 'kt', 34.2],
+        ['metal-shelving', '@w', 'kt', 34.4],
+        ['metal-shelving', '@w', 'kt', 35.6],
+        ['roll-cage', 63, 37.9, 0],
+        // the plant room
+        ['bunker-generator', 71.4, 33.6, 0],
+        ['lube-tank-bank', '@s', 'pl', 76.8],
+        ['substation-control-panel', 66.45, 31, 90],
+        ['tool-chest', '@e', 'pl', 32.1],
       ],
     },
     {
@@ -490,7 +524,12 @@ export const PLAN = {
         sec: [28, 29, 36, 38.6, 'secretary'],
         hm: [36, 29, 48, 38.6, 'harbor master'],
         sv: [48, 9, 56, 26, 'booking servers', { noWin: ['n'] }],
-        pq: [56, 9, 78.3, 26, "pilots' quarters"],
+        // the pilots on call: their ready room on the corridor, three cabins and a washroom off it
+        pq: [56, 16, 78.3, 26, "pilots' ready room"],
+        c1: [56, 9, 61.5, 16, "pilot's cabin"],
+        c2: [61.5, 9, 67, 16, "pilot's cabin"],
+        c3: [67, 9, 72.5, 16, "pilot's cabin"],
+        pw: [72.5, 9, 78.3, 16, "pilots' washroom", { noWin: ['n', 'e'] }],
         bd: [48, 29, 62, 38.6, 'board room'],
         rd: [62, 29, 78.3, 38.6, 'radar room'],
         // the gallery, inside the departures hall; port control over the café
@@ -508,6 +547,11 @@ export const PLAN = {
         ['sq', 'sec', 'door', 35],
         ['sv', 'uc', 'door', 52],
         ['pq', 'uc', 'door', 63],
+        ['c1', 'pq', 'door', 60],
+        ['c2', 'pq', 'door', 65.5],
+        ['c3', 'pq', 'door', 71],
+        ['pw', 'pq', 'door', 74.2],
+        ['c2', 'c3', 'breach', 13.5],
         ['uc', 'bd', 'door', 55.5],
         ['uc', 'rd', 'door', 66],
         ['rd', 'pc', 'door', 70],
@@ -558,7 +602,7 @@ export const PLAN = {
         ['wooden-table', 46, 36.5, 0],
         ['wooden-chair', 45.3, 36.5, 90],
         ['wooden-chair', 46.7, 36.5, -90],
-        ['display-case', '@w', 'hm', 34.6, { colors: { goods: '#24324a', 'goods-b': '#f2f2ee' } }],
+        ['bookcase-tall', '@w', 'hm', 34.6],
         ['floor-lamp', 36.7, 29.7, 0],
         ['potted-plant', 47.3, 29.8, 0],
         ['notice-board', '@e', 'hm', 37.4],
@@ -567,18 +611,19 @@ export const PLAN = {
         ['server-row', 50.5, 20, 90],
         ['server-row', 53.5, 14, 90],
         ['server-row', 53.5, 20, 90],
-        // the pilots' quarters: on call between ships
-        ['bed-double', '@n', 'pq', 59],
-        ['bed-double', '@n', 'pq', 62.5],
-        ['wardrobe', '@e', 'pq', 14],
-        ['couch', 62, 18, 0],
-        ['tv-unit', '@w', 'pq', 18],
-        ['table-and-chairs', 66, 21, 0],
-        ['ops-table', 60, 22.5, 0],
-        ['display-partition', 69, 15, 90],
-        ['bed-double', '@n', 'pq', 73],
-        ['wardrobe', '@n', 'pq', 76],
-        ['couch', 74, 21, 0],
+        // the pilots on call between ships: a bunk and wardrobe a cabin; the ready room's lounge
+        // round the television, the chart table, the mess table (more at the end of the list)
+        ['bunk-bed', 56.75, 10.3, 0, PILOT_BUNK],
+        ['bunk-bed', 62.25, 10.3, 0, PILOT_BUNK],
+        ['wardrobe', '@w', 'c1', 13.2],
+        ['couch', 60.4, 21, -90],
+        ['tv-unit', '@w', 'pq', 21],
+        ['table-and-chairs', 70, 20.5, 0],
+        ['ops-table', 65, 21.5, 0],
+        ['display-partition', 73, 21.5, 90],
+        ['bunk-bed', 67.75, 10.3, 0, PILOT_BUNK],
+        ['wardrobe', '@e', 'c3', 13.2],
+        ['wardrobe', '@w', 'c2', 13.2],
         // the board room (its table is a box, below)
         ['bookcase-tall', '@w', 'bd', 33],
         ['tv-unit', '@n', 'bd', 50],
@@ -613,6 +658,44 @@ export const PLAN = {
         ['food-court-table', 22.5, 43.2, 0],
         ['food-court-table', 39.5, 43.3, 0],
         ['food-court-table', 55.5, 43.2, 0],
+        // the pilots' cabins and washroom, and their ready room's kit
+        ['desk-with-lamp', 60, 9.6, 0],
+        ['nightstand', 57.7, 9.45, 0],
+        ['duffle-bag', 60.9, 13.4, 80],
+        ['desk-with-lamp', 65.4, 9.6, 0],
+        ['nightstand', 63.2, 9.45, 0],
+        ['suitcase', 62.2, 15.2, 90],
+        ['desk-with-lamp', 70.7, 9.6, 0],
+        ['nightstand', 68.7, 9.45, 0],
+        ['footlocker', 67.6, 15.4, 0],
+        ['toilet-stall', 77.7, 9.95, 0],
+        ['toilet', 77.7, 9.5, 0],
+        ['toilet-stall', 76.7, 9.95, 0],
+        ['toilet', 76.7, 9.5, 0],
+        ['bathroom-sink-counter', '@w', 'pw', 11.5],
+        ['washer-row', '@e', 'pw', 14],
+        ['locker-bench', 75.4, 13.4, 90],
+        ['couch', 58.2, 18.2, 0],
+        ['floor-rug', 58.6, 21, 90, { colors: { rug: '#4a5a60', border: '#b7b0a2' } }],
+        ['coffee-table', 58.8, 21, 90],
+        ['bookcase-tall', '@s', 'pq', 58.6],
+        ['notice-board', '@n', 'pq', 63],
+        ['kitchen-run', '@s', 'pq', 69.4],
+        ['fridge-v2', '@s', 'pq', 71.5],
+        ['locker-bank', '@e', 'pq', 20.5, { id: 'ferry-pilots-lockers' }],
+        ['locker-bench', 76.4, 20.5, 90],
+        ['clothes-rail', 75.6, 25.4, 0],
+        ['potted-plant', 77.7, 16.7, 0],
+        // the secretary's: files down the wall, the visitors' corner, the appointments
+        ['floor-rug', 32, 33.4, 0, { colors: { rug: '#4a5a60', border: '#b7b0a2' } }],
+        ['filing-cabinet', '@w', 'sec', 31.6],
+        ['bookcase-tall', '@n', 'sec', 34.2],
+        ['coffee-table', 30.5, 36.6, 0],
+        ['potted-plant', 28.6, 38, 0],
+        ['wooden-chair', 35.4, 35.6, -90],
+        ['wooden-chair', 35.4, 36.4, -90],
+        ['coat-rack', '@w', 'sec', 36.8],
+        ['water-cooler', '@n', 'sec', 29],
       ],
     },
   ],
@@ -811,10 +894,10 @@ export function ferryTerminal({ C }) {
           throw new Error(`ferry: an opening straddles a wall's color change at ${cx}, ${cz}`);
       return {
         ...w,
-        pos: zAxis ? [cx, y0, r2(cz - c)] : [r2(cx + c), y0, cz],
-        size: [r2(b - a), ...w.size.slice(1)],
+        pos: zAxis ? [cx, y0, r3(cz - c)] : [r3(cx + c), y0, cz],
+        size: [r3(b - a), ...w.size.slice(1)],
         color: color(r.o),
-        openings: ops.map((o) => ({ ...o, along: r2(o.along - c) })),
+        openings: ops.map((o) => ({ ...o, along: r3(o.along - c) })),
       };
     });
   };
@@ -901,8 +984,8 @@ export function ferryTerminal({ C }) {
   const BRASS = '#c8a24b';
   let posts = 0;
   for (const [x0, x1] of [
-    [ax0 + 0.15, s0 - 0.3],
-    [s1 + 0.3, ax1 - 0.15],
+    [ax0 + 0.15, s0 - 0.16],
+    [s1 + 0.16, ax1 - 0.15],
   ]) {
     const k = Math.max(1, Math.round((x1 - x0) / 3.75));
     const xs = Array.from({ length: k + 1 }, (_, i) => x0 + ((x1 - x0) * i) / k);
@@ -977,16 +1060,32 @@ export function ferryTerminal({ C }) {
       ['se', 1, 1],
       ['sw', -1, 1],
     ])
-      n.push(prefab('desk', cx + sx * 1.3, cz + sz * 0.6, { id: id(`desk-${k}`) }));
+      // the sitter's side away from the screen
+      n.push(
+        prefab('desk', cx + sx * 1.3, cz + sz * 0.6, {
+          id: id(`desk-${k}`),
+          yaw: sz < 0 ? 180 : 0,
+        }),
+      );
   });
   // The board room's table, the ferry model.
   n.push(ided('ferry-board-table', box(51, 32, 59, 35, U, U + 0.75, C.offices)));
   // Reclaim's carousels: a belt you jump onto round a fin at eye height, staggered down the
-  // hall; the feed belt from baggage handling runs under the hatch you vault through.
+  // hall; the feed belt from baggage handling comes through the wall you vault over it through.
   n.push(prefab('baggage-carousel', 5, 40, { id: 'ferry-carousel-a' }));
-  n.push(prefab('baggage-carousel', 13, 52, { id: 'ferry-carousel-b', yaw: 180 }));
-  n.push(ided('ferry-feed-belt-in', box(11.6, 57, 12.4, 61.9, 0, 0.9, steel)));
-  n.push(ided('ferry-feed-belt-out', box(11.6, 62.1, 12.4, 65, 0, 0.9, steel)));
+  n.push(prefab('baggage-carousel', 13, 51.5, { id: 'ferry-carousel-b', yaw: 180 }));
+  [57.92, 60.92, 63.92].forEach((z, k) =>
+    n.push(prefab('conveyor-belt', 13, z, { id: `ferry-feed-belt-${k + 1}`, yaw: 90 })),
+  );
+  // the rubber curtain over the belt's way through, and a case that never reached it
+  for (let k = 0; k < 6; k++)
+    n.push(
+      ided(
+        `ferry-belt-curtain-${k + 1}`,
+        drawn(12.22 + k * 0.265, 61.98, 12.45 + k * 0.265, 62.02, 1.55, 2.2, '#26282b'),
+      ),
+    );
+  n.push(prefab('suitcase', 13, 58.6, { id: 'ferry-belt-suitcase', yaw: 80 }, 0.95));
   [
     [9, 41],
     [9, 52],
@@ -1068,7 +1167,6 @@ export function ferryTerminal({ C }) {
   sign('cafe', 61.6, 3.2, 50, 90, '#8a5a3a');
   sign('departures', 31, 3.3, 27, 0, '#1f6f78');
   sign('tickets', 28.6, 3.0, 13.75, 90, '#1f6f78');
-  sign('reclaim', 9, 3.4, 31, 0, '#3f8a7a');
   sign('way-out', 10.5, 3.3, 11.4, 0, '#3f8a7a');
   sign('landside', 38, 3.6, 10.2, 0, '#1f6f78');
 
@@ -1085,13 +1183,15 @@ export function ferryTerminal({ C }) {
   const BAYX = 108.4; // the garage's east wall
   const NZS = 54.6; // the stores' south wall
   const NH = 5.5;
+  const MESSX = 117.4; // between the depot office and its mess
   const MZ = 3.2; // the mezzanines' floors
   const door = (name) => ({ color: steel, name });
   const win = (axis, c, at, w, y = 1, h = 1.4) => ({ axis, c, at, w, y, h, glass });
   const annex = [
     { r: [NX0, NZ0, BAYX, NZ1], yb: 0, yt: NH }, // the garage
     { r: [BAYX, NZ0, NX1, NZS], yb: 0, yt: NH }, // the stores
-    { r: [BAYX, NZS, 126.4, NZ1], yb: 0, yt: NH }, // the clerk's office
+    { r: [BAYX, NZS, MESSX, NZ1], yb: 0, yt: NH }, // the depot office
+    { r: [MESSX, NZS, 126.4, NZ1], yb: 0, yt: NH }, // the depot's mess
     { r: [126.4, NZS, NX1, NZ1], yb: 0, yt: NH }, // the tool room
     { r: [133, 44, NX1, NZS], yb: 0, yt: 3 }, // the spares store, inside the stores
     { r: [129, NZ0, NX1, 22], yb: MZ, yt: NH }, // the stores office, on its mezzanine
@@ -1106,14 +1206,19 @@ export function ferryTerminal({ C }) {
     { axis: 'z', c: BAYX, at: 45, w: 3.4, y: 0, h: 2.9 },
     { axis: 'z', c: NX1, at: 28.6, w: 1.4, y: 0, h: 2.2, door: door('Harbor stores east') },
     { axis: 'x', c: NZ0, at: 118, w: 4, y: 0, h: 4 },
-    // the clerk's office: off the stores and the garage; the tool room: off the stores, out east
+    // the depot office: off the stores and the garage; the mess: off the stores and the office;
+    // the tool room: off the stores, out east
+    { axis: 'x', c: NZS, at: 122, w: 1, y: 0, h: 2.1, door: door('Depot mess') },
+    { axis: 'z', c: MESSX, at: 62, w: 1, y: 0, h: 2.1, door: door('Depot office mess') },
     { axis: 'x', c: NZS, at: 113.4, w: 1, y: 0, h: 2.1, door: door('Annex office') },
     { axis: 'z', c: BAYX, at: 62, w: 1, y: 0, h: 2.1, door: door('Annex office garage') },
-    win('x', NZ1, 117.4, 4),
+    // over every eye, as they face the South extraction
+    win('x', NZ1, 113, 3, 3.4, 1),
+    win('x', NZ1, 122, 3, 3.4, 1),
     { axis: 'x', c: NZS, at: 130.5, w: 1, y: 0, h: 2.1, door: door('Tool room') },
     { axis: 'z', c: NX1, at: 66.5, w: 1.2, y: 0, h: 2.2, door: door('Tool room east') },
     win('z', NX1, 61.6, 3),
-    // the spares store: one door (a key room) and its issue counter's window onto the aisles
+    // the spares store: one door (a key room) and its issue window onto the aisles, barred (below)
     {
       axis: 'z',
       c: 133,
@@ -1123,7 +1228,7 @@ export function ferryTerminal({ C }) {
       h: 2.1,
       door: { ...door('Spares store'), key: SPARES_KEY },
     },
-    win('x', 44, 137, 3, 1.0, 1.2),
+    { axis: 'x', c: 44, at: 137, w: 3, y: 1, h: 1.2 },
     // the stores office: its door off the landing, glass over the aisles
     { axis: 'z', c: 129, at: 19.5, w: 1, y: MZ, h: 2.1, door: door('Stores office') },
     win('z', 129, 15, 3, MZ + 0.9, 1.3),
@@ -1154,6 +1259,20 @@ export function ferryTerminal({ C }) {
     ided('annex-spares-ceiling', box(133.1, 44.1, NX1 - 0.1, NZS - 0.1, 3, 3.15, C['ship-inside'])),
   );
   const RAIL_C = '#3d4148';
+  // The bars in its issue window (the user's call: nobody gets in without the key).
+  for (let k = 0; k < 20; k++) {
+    const x = 135.575 + k * 0.15;
+    n.push(
+      ided(`annex-spares-bar-${k + 1}`, box(x - 0.02, 43.98, x + 0.02, 44.02, 1, 2.2, RAIL_C)),
+    );
+  }
+  for (const [k, y] of [
+    [1, 1.35],
+    [2, 1.8],
+  ])
+    n.push(
+      ided(`annex-spares-crossbar-${k}`, box(135.5, 43.965, 138.5, 44.035, y, y + 0.05, RAIL_C)),
+    );
   // The garage's mezzanine along its west wall, on columns, up a stair at its south end,
   // railed but for a gap over the floor (the quick way down: a 3.2 m drop).
   n.push(ided('annex-mezz', box(NX0 + 0.1, 18, 86.4, 50, MZ - 0.2, MZ, steel)));
@@ -1174,16 +1293,9 @@ export function ferryTerminal({ C }) {
     yaw: 180,
     size: [1.5, MZ, 5.2],
   });
-  // A stair's open side gets a solid sloped rail 1 m above its steps (props.md → Mall finishes).
-  const stairRail = (id, x, zFoot, zTop) => {
-    const a = Math.atan2(MZ, Math.abs(zFoot - zTop));
-    n.push(
-      ided(
-        id,
-        along([x, 1, zFoot], [x, MZ + 1, zTop], 0.25, r2(Math.cos(a)), RAIL_C, { collide: true }),
-      ),
-    );
-  };
+  // A stair's open side: the kit's railing, meeting the mezzanine's rail at its top.
+  const stairRail = (id, x, zFoot, zTop) =>
+    n.push(...railing(id, [x, zFoot], [x, zTop], 0, RAIL_C, MZ));
   stairRail('annex-mezz-stairs-rail', 82.42, 55.2, 50.05);
   // The stores office's mezzanine in the north-east corner, its landing and stair west of it.
   n.push(ided('annex-office-deck', box(126.5, NZ0 + 0.1, NX1 - 0.1, 22, MZ - 0.2, MZ, steel)));
@@ -1227,6 +1339,20 @@ export function ferryTerminal({ C }) {
   put('milling-machine', 107.55, 56.5, 'annex-mill', -90);
   put('wood-pallet-large', 84.4, 58.6, 'annex-pallet-1');
   put('wood-pallet-boxes', 87.4, 62.6, 'annex-pallet-2', 10);
+  // the south end, east of the lane to the big door: the navigation buoys in for paint, an
+  // anchor, and the survey boat on her trailer; west of it, the inflatables and the pots
+  put('boat-on-trailer', 102, 52.6, 'annex-survey-boat', 90);
+  put('mooring-buoy', 99.6, 66, 'annex-buoy-1', 20);
+  put('mooring-buoy', 102.2, 66.6, 'annex-buoy-2', 65);
+  put('mooring-buoy', 100.6, 63, 'annex-buoy-3', 110);
+  put('ship-anchor', 105.6, 66.2, 'annex-anchor', 35);
+  put('spill-pallet-drums', 98.8, 59.6, 'annex-paint-drums', 8);
+  put('toolbox', 102.6, 62.6, 'annex-paint-toolbox', 25);
+  put('ship-propeller', 106.9, 48.4, 'annex-propeller', -80);
+  put('rope-coil-pallet', 103.6, 58.2, 'annex-rope', -6);
+  put('dinghy-rack', 81.6, 65.4, 'annex-dinghies', 90);
+  put('crab-pot-stack', 85.2, 67.6, 'annex-pots');
+  put('cable-drum', 102.4, 32.6, 'annex-drum-2');
   // under the mezzanine: shelving, tires, cable drums
   for (const [i, z] of [
     [1, 30],
@@ -1258,18 +1384,36 @@ export function ferryTerminal({ C }) {
   put('stock-wrapped', 111, 16.3, 'annex-bay-3', 8);
   for (const [i, x, z] of [
     [1, 131, 14.5],
-    [2, 136, 15],
+    [2, 139.2, 14.8],
     [3, 139.5, 19.5],
   ])
     put('wood-pallet-boxes', x, z, `annex-under-office-${i}`, i * 11);
-  const racks = ['warehouse-rack-stocked-6', 'warehouse-rack-stocked-3', 'warehouse-rack'];
+  // Each row its own stock (the user's call: they mustn't repeat): safety gear and cartons,
+  // steel and engine parts, deck gear, drums.
+  const S = (k) => `warehouse-rack-stocked-${k}`;
+  const RACKS = [
+    [S(1), 'liferaft-rack', S(4), 'carton-flow-rack', S(5), 'liferaft-rack', S(2), S(6)],
+    [
+      'steel-stock-rack',
+      S(7),
+      'steel-stock-rack',
+      S(3),
+      S(6),
+      'drum-rack',
+      S(1),
+      S(5),
+      'battery-rack',
+    ],
+    [S(2), 'drum-rack', S(7), 'warehouse-rack-low-beam', S(4), 'steel-stock-rack'],
+    [S(5), 'carton-flow-rack', S(3), 'liferaft-rack', S(1)],
+  ];
   [
     [31, [111.5, 114.4, 117.3, 123.1, 126.0, 128.9, 134.7, 137.6]],
     [37, [110.0, 112.9, 118.7, 121.6, 124.5, 130.3, 133.2, 136.1, 139.0]],
     [43, [113.5, 116.4, 119.3, 122.2, 128.0, 130.9]],
     [49, [111.5, 114.4, 120.2, 123.1, 126.0]],
   ].forEach(([z, xs], r) =>
-    xs.forEach((x, k) => put(racks[(r + k) % 3], x, z, `annex-rack-${r + 1}-${k + 1}`)),
+    xs.forEach((x, k) => put(RACKS[r][k], x, z, `annex-rack-${r + 1}-${k + 1}`)),
   );
   // pallets stacked two high inside the breach, so no line runs from the garage's far corner
   // across the aisles (the racks' stock is under eye height: cover crouched, a view standing)
@@ -1289,14 +1433,67 @@ export function ferryTerminal({ C }) {
   put('metal-shelving', 140.8, 47.7, 'annex-spares-shelf-2', -90);
   put('metal-shelving', 140.8, 51.5, 'annex-spares-shelf-3', -90);
   put('metal-cabinet', 137, 54.07, 'annex-spares-cabinet', 180);
-  put('shop-counter', 137, 44.6, 'annex-spares-counter', 180);
-  // the stores office: the clerk's desk at the glass, files, the safe
+  // duty-free's register on its counter, facing the clerk
+  put('cash-register', 36, 37.4, 'ferry-df-till', -90, 1.02);
+  // out of reach of the window
+  put('issue-counter', 136, 47.6, 'annex-spares-counter', 180);
+  put('office-safe', 139.6, 53.5, 'annex-office-safe', 180);
+  // goods in, under the office: what's landed is weighed, checked off and put on the racks
+  put('packing-bench', 134.6, 13.3, 'annex-goods-bench');
+  put('platform-scale', 131.2, 18.3, 'annex-goods-scale', 90);
+  put('drum-rack', 134.2, 17, 'annex-goods-drums', 90);
+  put('rope-coil-pallet', 136.4, 17.6, 'annex-goods-rope', 12);
+  put('pallet-jack', 131, 16.2, 'annex-goods-jack', 35);
+  for (const [k, x, yaw] of [
+    [1, 135.2, 0],
+    [2, 136.3, 6],
+    [3, 137.4, -3],
+  ])
+    put('roll-cage', x, 20.9, `annex-goods-cage-${k}`, yaw);
+  // the stores office: the clerk's desk at the glass, files
   put('metal-desk', 135.5, 20.9, 'annex-office-desk-2', 180, MZ);
-  put('office-safe', 140.6, 13.2, 'annex-office-safe', -90, MZ);
   put('metal-cabinet', 133, 13.03, 'annex-office-cabinet', 0, MZ);
-  // the clerk's office and the tool room
-  put('metal-desk', 117.4, 65.1, 'annex-office-desk', 180);
-  put('filing-cabinet', 109.4, 57.6, 'annex-office-files', 90);
+  // the buyer's desk across from the clerk's, the stock plans, the petty cash, a sitting corner
+  put('desk-with-lamp', 138.9, 20.9, 'annex-office-desk-3', 180, MZ);
+  put('floor-rug', 134.8, 17, 'annex-office-rug', 0, MZ, {
+    colors: { rug: '#5a5348', border: '#8f8a80' },
+  });
+  put('ops-table', 134.82, 17, 'annex-office-plans', 0, MZ);
+  put('monitor-desk', 136.2, 13.5, 'annex-office-radio', 0, MZ);
+  put('office-safe', 140.6, 13.2, 'annex-stores-safe', -90, MZ);
+  for (const [k, z] of [
+    [1, 14.4],
+    [2, 15],
+  ])
+    put('filing-cabinet', 140.85, z, `annex-office-files-${k + 1}`, -90, MZ);
+  put('couch', 140.7, 17.6, 'annex-office-couch', -90, MZ);
+  put('metal-shelving', 130.4, 12.98, 'annex-office-shelf', 0, MZ);
+  put('water-cooler', 129.4, 17.6, 'annex-office-water', 90, MZ);
+  put('open-laptop', 135.2, 20.85, 'annex-office-laptop', 180, MZ + 0.78);
+  put('paper-stacks', 136.1, 20.9, 'annex-office-papers', 10, MZ + 0.78);
+  // the depot office: two desks, the job board, the drawings laid out
+  put('metal-desk', 113, 65.1, 'annex-office-desk', 180);
+  put('desk-with-lamp', 116.5, 57.4, 'annex-office-desk-4', -90);
+  put('ops-table', 112.6, 60.6, 'annex-office-drawings', 90);
+  put('notice-board', 117.25, 65.5, 'annex-office-jobs', -90);
+  put('metal-shelving', 116.99, 67.4, 'annex-office-shelf-2', -90);
+  put('filing-cabinet', 109, 58.2, 'annex-office-files-5', 90);
+  put('metal-cabinet', 108.95, 66.4, 'annex-office-cabinet-2', 90);
+  put('couch', 110.6, 55.3, 'annex-office-couch-2');
+  put('potted-plant', 108.95, 55.2, 'annex-office-plant');
+  // the mess: the crew's lockers by the door, the kitchen, two tables, the oilskins
+  put('locker-bank', 117.8, 56.2, 'annex-mess-lockers', 90);
+  put('locker-bench', 119, 56.2, 'annex-mess-bench', 90);
+  put('clothes-rail', 124.8, 55.1, 'annex-mess-oilskins');
+  put('kitchen-run', 125.95, 60, 'annex-mess-kitchen', -90);
+  put('fridge-v2', 125.6, 62.2, 'annex-mess-fridge', -90);
+  put('vending-machine', 125.85, 57.6, 'annex-mess-vending', -90);
+  put('table-and-chairs', 120.4, 60, 'annex-mess-table-1', 4);
+  put('table-and-chairs', 122.6, 64.4, 'annex-mess-table-2', -8);
+  put('couch', 119.6, 68.2, 'annex-mess-couch', 180);
+  put('tv-unit', 117.8, 65.4, 'annex-mess-tv', 90);
+  // the tool room
+  put('filing-cabinet', 109, 57.6, 'annex-office-files', 90);
   put('tool-chest', 140.2, 56.6, 'annex-tool-chest', -90);
   put('metal-desk', 133.4, 65.6, 'annex-workbench', 180);
   // the key rooms' keys

@@ -2,9 +2,7 @@
   "formatVersion": 3,
   "id": "tree-planter",
   "name": "Tree in a planter",
-  "tags": [
-    "street"
-  ],
+  "tags": ["street"],
   "colors": {
     "stone": "#a59f92",
     "soil": "#54463a",
@@ -15,132 +13,60 @@
   "nodes": [
     {
       "type": "box",
-      "pos": [
-        0,
-        0,
-        -0.8
-      ],
-      "size": [
-        1.8,
-        0.5,
-        0.2
-      ],
+      "pos": [0, 0, -0.8],
+      "size": [1.8, 0.5, 0.2],
       "color": "stone"
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        0,
-        0.8
-      ],
-      "size": [
-        1.8,
-        0.5,
-        0.2
-      ],
+      "pos": [0, 0, 0.8],
+      "size": [1.8, 0.5, 0.2],
       "color": "stone"
     },
     {
       "type": "box",
-      "pos": [
-        -0.8,
-        0,
-        0
-      ],
-      "size": [
-        0.2,
-        0.5,
-        1.4
-      ],
+      "pos": [-0.8, 0, 0],
+      "size": [0.2, 0.5, 1.4],
       "color": "stone"
     },
     {
       "type": "box",
-      "pos": [
-        0.8,
-        0,
-        0
-      ],
-      "size": [
-        0.2,
-        0.5,
-        1.4
-      ],
+      "pos": [0.8, 0, 0],
+      "size": [0.2, 0.5, 1.4],
       "color": "stone"
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "size": [
-        1.4,
-        0.42,
-        1.4
-      ],
+      "pos": [0, 0, 0],
+      "size": [1.4, 0.42, 1.4],
       "color": "soil"
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        0.42,
-        0
-      ],
-      "size": [
-        0.28,
-        2.98,
-        0.28
-      ],
+      "pos": [0, 0.42, 0],
+      "size": [0.28, 2.98, 0.28],
       "color": "bark"
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        3.4,
-        0
-      ],
-      "size": [
-        3,
-        1.5,
-        2.8
-      ],
+      "pos": [0, 3.4, 0],
+      "size": [3, 1.5, 2.8],
       "color": "leaf",
       "foliage": true,
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0,
-        4.9,
-        0
-      ],
-      "size": [
-        2,
-        0.9,
-        1.8
-      ],
+      "pos": [0, 4.9, 0],
+      "size": [2, 0.9, 1.8],
       "color": "leaf2",
       "foliage": true,
       "collide": false
     },
     {
       "type": "box",
-      "pos": [
-        0.8,
-        2.9,
-        -0.1
-      ],
-      "size": [
-        2.2,
-        0.5,
-        1.6
-      ],
+      "pos": [0.8, 2.9, -0.1],
+      "size": [2.2, 0.5, 1.6],
       "color": "leaf",
       "foliage": true,
       "collide": false

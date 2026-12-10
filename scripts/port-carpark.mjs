@@ -460,10 +460,11 @@ function carParkLook({ HX, HZ, CW, cores, sides, RAMP_TOP, openings }) {
     color: PRECAST.black,
     sides: 8,
   });
-  d(px - 0.75, pz - 0.08, px + 0.75, pz + 0.08, 3.6, 5.1, PRECAST.sign);
+  // thicker than the post, which else shows through its faces
+  d(px - 0.75, pz - 0.12, px + 0.75, pz + 0.12, 3.6, 5.1, PRECAST.sign);
   for (const s of [1, -1]) {
     // the viewer's right on the south face (s 1) is +x, on the north face −x
-    const f = pz + s * 0.08;
+    const f = pz + s * 0.12;
     const [z0, z1] = s > 0 ? [f, f + 0.01] : [f - 0.01, f];
     letterP(
       (u0, u1, v0, v1) => {
@@ -555,11 +556,17 @@ export function carParkEdgeWall({ color, top }) {
   const out = [];
   const Z0 = 273.2;
   const Z1 = 273.5;
-  // the apron's paving carried out to the wall, 1 cm under the map's paving, in its color
-  out.push({
-    id: 'carpark-edge-paving',
-    ...box(208.6, 271.9, 233, Z0 + 0.15, 0, top - 0.01, color, { collide: false }),
-  });
+  // the apron's paving carried out past the wall, from the smokehouse's yard to the south
+  // road, level with the map's own (it ends at z 272) so no seam shows; deep enough that the
+  // bus in the break stands on it
+  for (const [k, [x0, x1]] of [
+    [207.1, 226],
+    [226, 234],
+  ].entries())
+    out.push({
+      id: `carpark-edge-paving-${k + 1}`,
+      ...box(x0, 272, x1, 276.6, 0, top, color, { collide: false }),
+    });
   for (const [k, [x0, x1]] of [
     [209, 216.3],
     [220.6, 226.5],

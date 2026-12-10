@@ -1,0 +1,150 @@
+{
+  "formatVersion": 3,
+  "id": "basketball-hoop",
+  "name": "Basketball hoop",
+  "tags": ["street"],
+  "colors": {
+    "steel": "#4e5558",
+    "board": "#e6e4dc",
+    "mark": "#a8483a",
+    "rim": "#c8612e",
+    "net": "#d8d6ce"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -1.1],
+      "size": [0.5, 0.06, 0.5],
+      "color": "steel",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0, -1.1], "size": [0.18, 3.5, 0.18], "color": "steel" },
+    {
+      "type": "box",
+      "pos": [0, 3.3, -0.6],
+      "size": [0.12, 0.12, 0.82],
+      "color": "steel",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 2.9, -0.16], "size": [1.8, 1.05, 0.06], "color": "board" },
+    {
+      "type": "box",
+      "pos": [-0.29, 3.07, -0.126],
+      "size": [0.04, 0.42, 0.012],
+      "color": "mark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.29, 3.07, -0.126],
+      "size": [0.04, 0.42, 0.012],
+      "color": "mark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.45, -0.126],
+      "size": [0.54, 0.04, 0.012],
+      "color": "mark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.07, -0.126],
+      "size": [0.54, 0.04, 0.012],
+      "color": "mark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.03, -0.1],
+      "size": [0.14, 0.06, 0.06],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 3.05, 0.16],
+      "size": [0.03, 0.03, 0.46],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 3.05, 0.16],
+      "size": [0.03, 0.03, 0.46],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.05, -0.055],
+      "size": [0.41, 0.03, 0.03],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.05, 0.375],
+      "size": [0.41, 0.03, 0.03],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 2.62, -0.02],
+      "size": [0.015, 0.42, 0.015],
+      "color": "net",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 2.62, -0.02],
+      "size": [0.015, 0.42, 0.015],
+      "color": "net",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 2.62, 0.34],
+      "size": [0.015, 0.42, 0.015],
+      "color": "net",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 2.62, 0.34],
+      "size": [0.015, 0.42, 0.015],
+      "color": "net",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.78, -0.02],
+      "size": [0.36, 0.012, 0.012],
+      "color": "net",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.78, 0.34],
+      "size": [0.36, 0.012, 0.012],
+      "color": "net",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 2.78, 0.16],
+      "size": [0.012, 0.012, 0.33],
+      "color": "net",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 2.78, 0.16],
+      "size": [0.012, 0.012, 0.33],
+      "color": "net",
+      "collide": false
+    }
+  ]
+}

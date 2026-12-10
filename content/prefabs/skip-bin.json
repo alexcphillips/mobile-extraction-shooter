@@ -4,11 +4,12 @@
   "name": "Skip bin",
   "tags": ["street"],
   "colors": {
-    "steel": "#b8862e",
-    "steel-dark": "#8a6420",
-    "rubbish": "#5e5a52",
-    "rubbish-b": "#8a7f6a",
-    "card": "#c7a877"
+    "steel": "#8f6c2c",
+    "steel-dark": "#6a5022",
+    "rubbish": "#57534b",
+    "rubbish-b": "#777063",
+    "card": "#a08a66",
+    "wood": "#80694a"
   },
   "nodes": [
     {
@@ -43,10 +44,9 @@
     },
     {
       "type": "box",
-      "pos": [0, 0.6, 0.905],
-      "size": [3.4, 0.08, 0.012],
-      "color": "steel-dark",
-      "collide": false
+      "pos": [0, 0.15, 0],
+      "size": [3.4, 1.13, 1.6],
+      "color": "rubbish"
     },
     {
       "type": "box",
@@ -57,45 +57,128 @@
     },
     {
       "type": "box",
-      "pos": [-1.1, 1.5, 0.92],
-      "size": [0.3, 0.12, 0.06],
+      "pos": [-1.2, 0.15, -0.915],
+      "size": [0.1, 1.3, 0.03],
       "color": "steel-dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [1.1, 1.5, 0.92],
-      "size": [0.3, 0.12, 0.06],
+      "pos": [0, 0.15, -0.915],
+      "size": [0.1, 1.3, 0.03],
       "color": "steel-dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.6, 0.15, 0],
-      "size": [2, 0.75, 1.5],
-      "color": "rubbish",
+      "pos": [1.2, 0.15, -0.915],
+      "size": [0.1, 1.3, 0.03],
+      "color": "steel-dark",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.9, 0.152, 0.1],
-      "size": [1.3, 0.948, 1.2],
+      "pos": [-1.1, 1.5, -0.86],
+      "size": [0.3, 0.1, 0.06],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 1.5, -0.86],
+      "size": [0.3, 0.1, 0.06],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0.905],
+      "size": [3.4, 0.08, 0.012],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.15, 0.915],
+      "size": [0.1, 1.3, 0.03],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.15, 0.915],
+      "size": [0.1, 1.3, 0.03],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 0.15, 0.915],
+      "size": [0.1, 1.3, 0.03],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 1.5, 0.86],
+      "size": [0.3, 0.1, 0.06],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 1.5, 0.86],
+      "size": [0.3, 0.1, 0.06],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 1.28, -0.1],
+      "size": [1.1, 0.24, 1],
       "color": "rubbish-b",
-      "collide": false
+      "top": [0.5, 0.5]
     },
     {
       "type": "box",
-      "pos": [-0.2, 0.85, -0.2],
-      "size": [0.9, 0.32, 0.7],
+      "pos": [0.75, 1.28, 0.2],
+      "size": [0.9, 0.3, 0.75],
       "color": "card",
-      "collide": false
+      "yaw": 14
     },
     {
       "type": "box",
-      "pos": [0.7, 1.05, 0.25],
-      "size": [0.6, 0.22, 0.5],
+      "pos": [0.95, 1.28, -0.5],
+      "size": [0.6, 0.2, 0.4],
+      "color": "rubbish-b",
+      "yaw": -20
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 1.3, 0.45],
+      "size": [0.9, 0.1, 0.3],
       "color": "card",
-      "collide": false
+      "collide": false,
+      "yaw": -24,
+      "roll": 7
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 1.34, -0.35],
+      "size": [1.6, 0.05, 0.14],
+      "color": "wood",
+      "collide": false,
+      "yaw": 28,
+      "roll": 5
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 1.34, -0.2],
+      "size": [1.5, 0.05, 0.12],
+      "color": "wood",
+      "collide": false,
+      "yaw": -12,
+      "roll": -6
     }
   ]
 }

@@ -717,6 +717,8 @@ export class CollisionWorld {
    * maxDist. 0 if the origin is inside something. Writes details to hit if given.
    * seeThrough passes through glass: for lines of sight, not for what's solid. Blockers
    * are always passed through.
+   * `hands` (2026-12-09): stopped by blockers too, for what a hand can reach. A barred fence
+   * stops a hand but not a shot between its bars.
    */
   raycast(
     ox: number,
@@ -728,8 +730,9 @@ export class CollisionWorld {
     maxDist: number,
     hit?: RayHit,
     seeThrough = false,
+    hands = false,
   ): number {
-    const solids = seeThrough ? this.firstGlass : this.firstBlocker;
+    const solids = hands ? this.solidCount : seeThrough ? this.firstGlass : this.firstBlocker;
     const best = this.nearestSolid(ox, oy, oz, dx, dy, dz, maxDist, solids);
     const bestSolid = this.hitSolid;
     const bestFace = this.hitFace;

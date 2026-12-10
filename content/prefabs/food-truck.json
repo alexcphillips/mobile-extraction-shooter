@@ -251,7 +251,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [-0.95, 0.28, 1.95],
+      "pos": [-0.99, 0.28, 1.95],
       "radius": 0.43,
       "height": 0.3,
       "color": "dark",
@@ -261,7 +261,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [-0.95, 0.28, -2.1],
+      "pos": [-0.99, 0.28, -2.1],
       "radius": 0.43,
       "height": 0.3,
       "color": "dark",
@@ -271,7 +271,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [0.95, 0.28, 1.95],
+      "pos": [0.99, 0.28, 1.95],
       "radius": 0.43,
       "height": 0.3,
       "color": "dark",
@@ -281,7 +281,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [0.95, 0.28, -2.1],
+      "pos": [0.99, 0.28, -2.1],
       "radius": 0.43,
       "height": 0.3,
       "color": "dark",

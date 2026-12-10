@@ -104,14 +104,8 @@ export function market(street) {
     [123.6, [239.6, 244.4, 247.4]],
   ];
   ROWS.forEach(([z, xs], k) =>
-    xs.forEach((x, j) => put('retail-gondola-tall', x, z, (j + k) % 2 ? 180 : 0)),
+    xs.forEach((x, j) => put('supermarket-shelf', x, z, (j + k) % 2 ? 180 : 0)),
   );
-  for (const [z, x] of [
-    [103.6, 235.5],
-    [112, 235.3],
-    [119.6, 235.9],
-  ])
-    put('aisle-sign', x, z);
   for (const z of [107.6, 111, 114.4, 122.6]) put('checkout-lane', 252.6, z, 90);
   put('shopping-trolley', 256.8, 115.6, 20);
   put('shopping-trolley', 255.6, 104.4, 100);
@@ -175,7 +169,7 @@ export function market(street) {
   put('kitchen-range', 228.8, 120.4, 90);
   put('kitchen-range', 228.8, 123.2, 90);
   put('prep-table', 231.6, 121, 90);
-  put('sink-counter', 230, 129.4, 180);
+  put('steel-sink', 230, 129.5, 180);
   put('metal-shelving', 233.5, 119, 90);
 
   // ------------------------------------------------------------ outside

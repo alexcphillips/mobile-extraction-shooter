@@ -348,7 +348,7 @@ export function tug({ id, name }) {
   put('h-bitt', 0, 10.4, 'h-bitt');
   put('h-bitt', 0, -9.6, 'bitt-fwd', 180);
   put('table-and-chairs', -1.4, -3.4, 'mess-table', 0);
-  put('sink-counter', -0.4, -5.6, 'galley', 0);
+  put('steel-sink', -0.4, -5.57, 'galley', 0);
   ided('hatch-aft', box(-3.6, 9.6, -2.4, 11, D, D + 0.5, L.steel));
 
   // ---------------------------------------------------------------- her name

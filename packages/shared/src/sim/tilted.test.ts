@@ -128,3 +128,39 @@ describe('a tilted container', () => {
     expect(d).toBeLessThan(4.5);
   });
 });
+
+describe('a steep plate, leaned as on an A-frame rack', () => {
+  // The user's notes, 2026-12-10: walked into a shop's plate rack, you went through it from
+  // one side and your camera went into it from the other.
+  const plate = (pitch: number): MapNode => ({
+    type: 'box',
+    pos: [0, 0.15, 0],
+    size: [4, 2.35, 0.04],
+    color: WHITE,
+    pitch,
+  });
+
+  for (const pitch of [9, -9, 17])
+    it(`stops you on both sides, smoothly (pitch ${pitch})`, () => {
+      for (const from of [-2, 2]) {
+        // walk() goes towards +z: turn the plate round to come at its other side
+        const world = worldWith([plate(from < 0 ? pitch : -pitch)]);
+        const { c, walk } = walker(world, 0, -2);
+        expect(walk(2)).toBeLessThan(0.3);
+        // its body never reaches the plate's middle, where the eyes would be in it
+        expect(c.z).toBeLessThan(-0.2);
+        expect(c.y).toBeLessThan(0.5);
+      }
+    });
+
+  it('stops shots near its faces, not a hand off them', () => {
+    const world = worldWith([plate(9)]);
+    const hit = createRayHit();
+    // through the middle, at its height: the plate is at z 0 there
+    expect(world.raycast(0, 1.325, -2, 0, 0, 1, 4, hit)).toBeGreaterThan(1.8);
+    expect(hit.kind).toBe('solid');
+    // past the top, over it
+    world.raycast(0, 2.7, -2, 0, 0, 1, 4, hit);
+    expect(hit.kind).toBe('none');
+  });
+});

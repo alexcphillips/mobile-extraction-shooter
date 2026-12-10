@@ -13,13 +13,14 @@
 // Loot: scripts/port-loot.mjs.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
+import { TALLY_LOOK, tallyOutside } from './port-truckyard-exterior.mjs';
 
 const ided = (id, node) => ({ id, ...node });
 const doorOf = (C, name) => ({ color: C.fence, name });
 const win = (C, axis, c, at, w) => ({ axis, c, at, w, y: 1, h: 1.2, glass: C['ship-glass'] });
 
-/** An open-fronted shed L × D: three walls and a roof, pallets in its back half. */
-export function tallyShed({ C, id, L = 9, D = 5, h = 3.2 }) {
+/** Shed `k` (0–2; its look, port-truckyard-exterior.mjs), open-fronted, L × D: three walls and a roof, pallets in its back half. */
+export function tallyShed({ C, id, k = 0, L = 9, D = 5, h = 3.2 }) {
   const out = [];
   const [hx, hz] = [L / 2, D / 2];
   out.push(
@@ -28,12 +29,10 @@ export function tallyShed({ C, id, L = 9, D = 5, h = 3.2 }) {
       rooms: [{ r: [-hx, -hz, hx, hz], yb: 0, yt: h }],
       openings: [{ axis: 'x', c: hz, at: 0, w: L - 0.9, y: 0, h: h - 0.4 }],
       inside: C.offices,
-      outside: C.offices,
+      outside: TALLY_LOOK[k].wall,
     }),
   );
-  out.push(
-    ided(`${id}-roof`, box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.8, h, h + 0.2, '#a08a4a')),
-  );
+  out.push(...tallyOutside({ id, nodes: out, k, half: [hx, hz], h }));
   out.push(prefab('wood-pallet-boxes', -hx + 1.4, -hz + 1, { id: `${id}-boxes-1` }));
   out.push(prefab('wood-pallet-boxes', -hx + 2.9, -hz + 1, { id: `${id}-boxes-2`, yaw: 90 }));
   out.push(prefab('wood-pallet', hx - 1.6, -hz + 1, { id: `${id}-pallet` }));
@@ -100,8 +99,8 @@ export function canteen({ C, id, name, L = 15, D = 9, h = 3 }) {
     ),
   );
   // dining: the counter along the back wall, tables down the front
-  out.push(prefab('shop-counter', 1.6, BZ + 0.9, { id: `${id}-counter` }));
-  out.push(prefab('cash-register', 2.4, BZ + 0.9, { id: `${id}-till` }, 1));
+  out.push(prefab('till-counter', 1.6, BZ + 0.9, { id: `${id}-counter` }));
+  out.push(prefab('cash-register', 2.4, BZ + 0.9, { id: `${id}-till`, yaw: 180 }, 1.02));
   out.push(prefab('vending-machine', -hx + 0.6, BZ + 1.2, { id: `${id}-vending`, yaw: 90 }));
   for (const [k, x] of [
     [1, -3.2],
@@ -111,7 +110,7 @@ export function canteen({ C, id, name, L = 15, D = 9, h = 3 }) {
     out.push(prefab('cafe-table', x, hz - 1.3, { id: `${id}-table-${k}`, yaw: 90 }));
   // kitchen: the run along the back wall, the fridge, the sink
   out.push(prefab('kitchen-run', 0.5, -hz + 0.4, { id: `${id}-kitchen` }));
-  out.push(prefab('sink-counter', 3.2, -hz + 0.4, { id: `${id}-sink` }));
+  out.push(prefab('steel-sink', 3.2, -hz + 0.42, { id: `${id}-sink` }));
   out.push(prefab('fridge-v2', WX + 0.9, BZ - 1, { id: `${id}-fridge`, yaw: 90 }));
   // washroom
   out.push(prefab('toilet', -hx + 1.5, -hz + 0.4, { id: `${id}-toilet` }));

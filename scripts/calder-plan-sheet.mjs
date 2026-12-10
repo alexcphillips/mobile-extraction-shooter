@@ -1,7 +1,7 @@
 // Draws Calder's plan (scripts/calder-plan.mjs) as a top-down sheet for review: streets in
 // a New York-inspired style (asphalt, concrete sidewalks, crosswalks, signals and stop signs),
 // Corwin Way and the plaza, every place's footprint, height and ways in, the checkpoint,
-// the subway below, gates, spawns, extracts and where long lines get broken.
+// gates, spawns, extracts and where long lines get broken.
 //
 //   node scripts/calder-plan-sheet.mjs [out.png]   (default node_modules/.cache/calder-plan.png)
 //
@@ -24,7 +24,6 @@ import {
   PLACES,
   PLAZA,
   ROADS,
-  SUBWAY,
   W,
   WALK,
 } from './calder-plan.mjs';
@@ -53,7 +52,6 @@ const C = {
   extract: '#41c46b',
   breaker: '#ff8a1f',
   checkpoint: '#6d7a3a',
-  subway: '#2aa7c9',
   dark: '#1b1c1f',
 };
 
@@ -97,10 +95,8 @@ for (const b of BLOCKS) {
   parts.push(rect([x0 + WALK, z0 + WALK, x1 - WALK, z1 - WALK], C.lot));
 }
 
-// the plaza: Corwin Way's band paved over, and the open ground between the fronts
+// the plaza: the open ground between the fronts
 parts.push(rect(PLAZA.r, C.paving));
-// Corwin Way: paving through the plaza only, from the checkpoint at its mouth
-parts.push(poly(band(CHECKPOINT.band[0] - 2, PLAZA.band[1], HALF + WALK_Z), C.paving));
 
 // crosswalks on every leg of every junction
 for (const i of intersections()) {
@@ -259,51 +255,14 @@ for (const [x, z, along] of BREAKERS) {
   parts.push(rect(r, C.breaker, `stroke="${C.dark}" stroke-width="1"`));
 }
 
-// the subway below: platforms and tracks, the stalled train, the mezzanine over them,
-// stairs between, entrances and the tunnels past each end
-{
-  const dark = `fill="#0d5f75" font-weight="700"`;
-  const ink = (r, extra) => rect(r, 'none', `stroke="${C.subway}" ${extra}`);
-  parts.push(
-    ink(SUBWAY.platforms.r, 'stroke-width="2.5" stroke-dasharray="6 4"'),
-    ...SUBWAY.sides.map((r) => rect(r, C.subway, 'opacity="0.3"')),
-    ...SUBWAY.tracks.map((r) => ink(r, 'stroke-width="0.8" opacity="0.7"')),
-    ink(SUBWAY.train, 'stroke-width="2"'),
-    ...Array.from({ length: 4 }, (_, k) => {
-      const [x0, z0, x1, z1] = SUBWAY.train;
-      const x = x0 + ((x1 - x0) / 5) * (k + 1);
-      return `<line x1="${px(x)}" y1="${px(z0)}" x2="${px(x)}" y2="${px(z1)}" stroke="${C.subway}" stroke-width="1.5"/>`;
-    }),
-    ink(SUBWAY.mezzanine.r, 'stroke-width="2" stroke-dasharray="2 3"'),
-    ...SUBWAY.tunnels.map((t) => ink(t.r, 'stroke-width="2" stroke-dasharray="3 3"')),
-    ...SUBWAY.stairs.map(
-      ([x, z]) =>
-        `<rect x="${px(x) - 6}" y="${px(z) - 4}" width="12" height="8" fill="${C.subway}" stroke="#fff"/>`,
-    ),
-    text(176, 151, 'mezzanine (−5 m): fare control', 9, `text-anchor="middle" ${dark}`),
-    text(210, 179.5, 'platforms (−10 m), 3 tracks', 9, `text-anchor="middle" ${dark}`),
-    text(200, 166.2, 'stalled train', 9, `text-anchor="middle" ${dark}`),
-    ...SUBWAY.entrances.map(
-      (e) =>
-        `<line x1="${px(e.at[0])}" y1="${px(e.at[1])}" x2="${px(e.to[0])}" y2="${px(e.to[1])}" stroke="${C.subway}" stroke-width="3"/><g><circle cx="${px(e.at[0])}" cy="${px(e.at[1])}" r="8" fill="${C.subway}" stroke="#fff" stroke-width="1.5"/><text x="${px(e.at[0])}" y="${px(e.at[1]) + 4}" font-size="11" text-anchor="middle" font-weight="700" fill="#fff">M</text></g>`,
-    ),
-  );
-}
-
 // extracts
 for (const e of EXTRACTS) {
-  parts.push(
-    rect(
-      e.r,
-      C.extract,
-      `opacity="0.35" stroke="${C.extract}" stroke-width="2" ${e.under ? 'stroke-dasharray="4 3"' : ''}`,
-    ),
-  );
-  const label = e.under ? `⇱ ${e.name} (below)` : `⇱ ${e.name}`;
+  parts.push(rect(e.r, C.extract, `opacity="0.35" stroke="${C.extract}" stroke-width="2"`));
+  const label = `⇱ ${e.name}`;
   parts.push(
     text(
       (e.r[0] + e.r[2]) / 2,
-      e.under ? e.r[3] + 4 : e.r[1] - 1.5,
+      e.r[1] - 1.5,
       label,
       11,
       `text-anchor="middle" fill="${C.extract}" font-weight="700" class="halo"`,
@@ -334,7 +293,6 @@ parts.push(
   streetName(50, 168.3, 'ASHBY STREET'),
   streetName(318, 204.3, 'HALDANE STREET'),
   streetName(220, 140, 'SERVICE ALLEY', -90),
-  streetName(196, diagonalZ(196) + 1.3, 'CORWIN WAY', (Math.atan(DIAGONAL.slope) * 180) / Math.PI),
 );
 
 // scale bar and north
@@ -357,9 +315,8 @@ const legend = [
   ['Plaza / pedestrian paving', C.paving],
   ['Roadway (asphalt)', C.asphalt],
   ['Line breaker (wreck, bus, barricade, shed)', C.breaker],
-  ['Extract (dashed: below ground)', C.extract],
+  ['Extract', C.extract],
   ['Spawn (behind barriers at a gate)', C.spawn],
-  ['Subway below (dashed)', C.subway],
 ];
 const lg = [
   `<text x="${lx}" y="${M + 4}" font-size="20" font-weight="700" fill="#fff">Calder: plan for review (v2.1)</text>`,

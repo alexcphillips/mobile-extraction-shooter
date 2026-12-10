@@ -45,12 +45,41 @@ function bar(id, a, b, y, h, w, color, extra = {}) {
     ...extra,
   };
 }
-/** A rail's top, middle and toe board from a to b on a floor at y; they collide. */
+/** A rail's posts from a to b, at most 1.5 m apart, stopping short of its ends; drawn only. */
+function railPosts(id, a, b, y, color) {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const gaps = Math.max(1, Math.ceil((len - 0.06) / 1.5));
+  return Array.from({ length: gaps + 1 }, (_, k) => {
+    const t = (0.03 + (k / gaps) * (len - 0.06)) / len;
+    const [x, z] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    return {
+      ...drawn(x - 0.03, z - 0.03, x + 0.03, z + 0.03, y, y + 0.95, color),
+      id: `${id}-upright-${k + 1}`,
+      yaw: yawTo(b[0] - a[0], b[1] - a[1]),
+    };
+  });
+}
+/** A rail's top, middle and toe board from a to b on a floor at y (they collide), on posts. */
 const rail = (id, a, b, y, color) => [
   bar(`${id}-top`, a, b, y + 0.95, 0.06, 0.06, color),
   bar(`${id}-mid`, a, b, y + 0.48, 0.05, 0.05, color),
   bar(`${id}-toe`, a, b, y, 0.12, 0.04, color),
+  ...railPosts(id, a, b, y, color),
 ];
+/** Where rails meet at a corner, one post: a rail's post within 0.25 m of another is dropped. */
+function onePostACorner(nodes) {
+  const posts = nodes.filter((n) => /^pump-roof-post-/.test(n.id ?? ''));
+  return nodes.filter((n) => {
+    if (!/-upright-\d+$/.test(n.id ?? '')) return true;
+    const near = posts.some(
+      (p) =>
+        Math.abs(p.pos[1] - n.pos[1]) < 0.5 &&
+        Math.hypot(p.pos[0] - n.pos[0], p.pos[2] - n.pos[2]) < 0.25,
+    );
+    if (!near) posts.push(n);
+    return !near;
+  });
+}
 
 /**
  * The fuel depot in map coordinates.
@@ -637,12 +666,12 @@ export function fuelDepot({ C, tanks, R }) {
     yaw: 180,
     size: [PX[1] - PX[0], DECK, 6.5],
   });
-  // loading arms over the lane, drawn (out of reach)
-  for (const [k, z] of [
-    [1, 104],
-    [2, 116],
+  // loading arms on the platform's edge: one down on the tanker's hatch, one swung clear
+  for (const [k, z, yaw] of [
+    [1, 106, 90],
+    [2, 116, 20],
   ])
-    n.push(ided(`loading-arm-${k}`, drawn(PX[1], z - 0.15, 358.5, z + 0.15, 4.4, 4.6, C.crane)));
+    n.push(prefab('loading-arm', 354.75, z, { id: `loading-arm-${k}`, yaw }, DECK));
   // a tanker: a container truck's chassis with a tank on its deck
   const tanker = (name, id, pos, yaw) => ({
     type: 'group',
@@ -661,6 +690,17 @@ export function fuelDepot({ C, tanks, R }) {
         sides: 12,
         color: C.tank,
       },
+      // the filling hatches along its top
+      ...[-2, 0, 2].map((z, k) => ({
+        type: 'cylinder',
+        id: `${id}-hatch-${k + 1}`,
+        pos: [0, 3.7, z],
+        radius: 0.3,
+        height: 0.22,
+        sides: 8,
+        color: steel,
+        collide: false,
+      })),
     ],
   });
   n.push(tanker('Tanker', 'tanker', [358, 0, 108]));
@@ -733,5 +773,5 @@ export function fuelDepot({ C, tanks, R }) {
   // ---------------------------------------------------------------- the perimeter
   // A closed site: the yard wall, palisade, gates and gatehouse (scripts/port-depot-perimeter.mjs).
   n.push(...depotPerimeter({ C, F: { N: 59.3, S: 133.35, W: 297.15, E: 363.15 }, B }));
-  return n;
+  return onePostACorner(n);
 }

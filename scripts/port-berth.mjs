@@ -433,7 +433,7 @@ export function stevedoreTower({ C }) {
   // First: the mess.
   put('table-and-chairs', 124.2, 29.15, 'mess-table-1', 90, F);
   put('table-and-chairs', 120.6, 29.15, 'mess-table-2', 90, F);
-  put('sink-counter', 122.2, 22.45, 'mess-sink', 0, F);
+  put('steel-sink', 122.2, 22.48, 'mess-sink', 0, F);
   // Second: the tally office.
   put('metal-desk', 124.6, 23.1, 'tally-desk-1', 0, 2 * F);
   put('metal-desk', 122.2, 28.9, 'tally-desk-2', 180, 2 * F);

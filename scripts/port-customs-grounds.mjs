@@ -36,8 +36,6 @@ export function customsGrounds() {
   // the shed for drivers: each car spans the forecourt's depth, so it breaks its run
   for (const [k, x] of [195.2, 197.8, 219.5, 222.1, 249.9, 252.5].entries())
     put('car', x, 132.6, `customs-grounds-visitor-car-${k + 1}`, k % 2 ? 180 : 0);
-  put('dead-planter', 232.2, 127.3, 'customs-grounds-planter-1');
-  put('dead-planter', 239.8, 127.3, 'customs-grounds-planter-2');
   // the visitors' shelters either side of the way to the doors
   put('ad-shelter', 230.6, 130.4, 'customs-grounds-shelter-1', 90);
   put('ad-shelter', 241.4, 130.4, 'customs-grounds-shelter-2', -90);

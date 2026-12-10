@@ -14,12 +14,9 @@
 //   road's own and stays.
 // - The west verge: the drivers' way in, with bollards at the road's edge, a bench
 //   and a bin by their door; the van door's apron clear.
-// - The yard's sign on the verge at its east end, by the avenue.
 // - The east strip: the cold store's door kept clear; a floodlight at the yard's corner (the
 //   lockup court, port-lockups.mjs, dresses the rest).
 import { box, prefab } from './mapkit/nodes.mjs';
-import { paint } from './mapkit/lettering.mjs';
-import { WH_LOOK } from './port-warehouse-exterior.mjs';
 
 const BAYS = [-14, -2, 10, 22, 34]; // the bays' middles (port-warehouse.mjs); 01 is shut
 const WALL_S = 29.6; // the south wall's face
@@ -76,28 +73,6 @@ export function warehouseGrounds() {
   put('pallet-stack-empty', -31.0, 34.2, 'pallets-11', 90);
   put('smoking-shelter', -44.5, 32.4, 'shelter-2');
   put('wheelie-bin', -55.0, 31.0, 'bin-2');
-
-  // The yard's sign on the verge by the avenue at the east end: BAYLINE's name on a navy
-  // board on two posts, lettered on both faces (it collides: a solid board).
-  const [sx0, sx1, sz0, sz1] = [45.4, 50.6, 44.8, 45.2];
-  n.push({ id: 'wh-gr-sign-board', ...box(sx0, sz0, sx1, sz1, 1.0, 3.2, WH_LOOK.navy) });
-  for (const [k, x] of [sx0 + 0.3, sx1 - 0.3].entries())
-    n.push({
-      id: `wh-gr-sign-post-${k + 1}`,
-      ...box(x - 0.12, sz0 + 0.08, x + 0.12, sz1 - 0.08, 0, 1.0, WH_LOOK.trim),
-    });
-  for (const [side, z] of [
-    [1, sz1],
-    [-1, sz0],
-  ])
-    paint('BAYLINE', {
-      at: [(sx0 + sx1) / 2, 1.55, z],
-      out: [0, side],
-      cell: 0.18,
-      color: WH_LOOK.white,
-    }).forEach((b, k) =>
-      n.push({ id: `wh-gr-sign-letter-${side > 0 ? 's' : 'n'}-${k + 1}`, ...b }),
-    );
 
   // ---------------------------------------------------------------- the north apron
   put('gas-cylinder-cage', -38.0, WALL_N - 0.6, 'gas-cage', 180);

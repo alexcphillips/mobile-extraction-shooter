@@ -1,5 +1,5 @@
 // Calder's plan (CA-2): the street grid, Corwin Way, the blocks, every place's footprint and
-// ways in, the plaza, the inner checkpoint, the subway, the gates and spawns, and the
+// ways in, the plaza, the inner checkpoint, the gates and spawns, and the
 // extracts, as data. The review sheet (scripts/calder-plan-sheet.mjs) draws it; the
 // generator builds from it once the user has approved the plan
 // (docs/features/maps/calder.md).
@@ -15,9 +15,9 @@ export const D = 340;
 export const WALK = 4;
 
 /**
- * Corwin Way: a diagonal promenade across the plaza only (the user's call: the diagonal street
- * through the blocks was removed). Its line still sets the plaza band and the checkpoint. z = at[1] + (x - at[0]) * slope. Its roadway is `road`
- * wide; the blocks either side keep a WALK sidewalk along it.
+ * Corwin Way: the diagonal line the inner checkpoint stands across. It is no longer drawn (the
+ * user's call: no diagonal street, and no paved strip on the plaza). z = at[1] + (x - at[0]) *
+ * slope; `road` is the width kept clear along it.
  */
 export const DIAGONAL = { at: [180, 168], slope: 1.06, road: 12 };
 const NORM = Math.hypot(1, DIAGONAL.slope);
@@ -67,8 +67,8 @@ export const BLOCKS = [
 ];
 
 /**
- * The plaza: Corwin Way closed to cars between the hotel and the offices (`band`, as an x
- * range along it), and the open ground between their fronts (`r`). Paved for people.
+ * The plaza: the open ground between the hotel's and the offices' fronts (`r`), paved for
+ * people (`band`: its x range along Corwin Way's line).
  */
 export const PLAZA = { band: [136, 222], r: [138, 126, 214, 192] };
 
@@ -94,7 +94,7 @@ export const PLACES = [
     tower: { r: [160, 84, 212, 100], h: 75 },
     ways: [
       ['n', 41, 'service dock'],
-      ['e', 26.6, 'alley door (subway stairs)'],
+      ['e', 26.6, 'alley door'],
       ['s', 8, 'ballroom (plaza)'],
       ['s', 26, 'court: lobby, ballroom, bar'],
     ],
@@ -292,56 +292,21 @@ export const PLACES = [
 ];
 
 /**
- * The subway as planned (built by scripts/calder-subway.mjs, which holds the exact layout): a New York-style
- * station on two levels under the plaza, spacious rather than long. The mezzanine (fare
- * control, token booth, transit police, lost property) takes all three entrances' short
- * stairs; below it, two side platforms either side of three tracks, a stalled train on the
- * middle (express) track to cross through or round, stairs down from the mezzanine at the
- * platforms' west end and a stair up to it at their east end. A short track tunnel past
- * each end: the west one a stub with an alcove, the east one the far exit, with a
- * crossover and a maintenance alcove. `y`: the levels' floors below the street.
+ * Gates in the cordon, at the streets' ends, each with its spawn along the cordon from it, out of
+ * the street's line: no wall in a new player's face (the user's call).
  */
-export const SUBWAY = {
-  mezzanine: { r: [146, 140, 206, 158], y: -5 },
-  platforms: { r: [146, 148, 266, 182], y: -10 },
-  sides: [
-    [146, 148, 266, 156],
-    [146, 174, 266, 182],
-  ],
-  tracks: [
-    [146, 156, 266, 162],
-    [146, 162, 266, 168],
-    [146, 168, 266, 174],
-  ],
-  train: [151, 163.5, 242, 166.5],
-  stairs: [
-    [150, 154, 'down to the platforms'],
-    [240, 152, 'up from the platforms, east end'],
-  ],
-  entrances: [
-    { id: 'hotel', at: [200, 104], to: [200, 140], name: 'hotel basement' },
-    { id: 'plaza', at: [180, 131], to: [186, 140], name: 'plaza' },
-    { id: 'pocket-square', at: [114, 128], to: [148, 140], name: 'pocket square by the bank' },
-  ],
-  tunnels: [
-    { id: 'west-stub', r: [136, 154, 146, 176] },
-    { id: 'east-exit', r: [266, 154, 294, 176] },
-  ],
-};
-
-/** Gates in the cordon, each with its spawn just inside behind barriers. */
 export const GATES = [
-  { id: 'north-gate', at: [197, 0], spawn: [197, 11] },
-  { id: 'west-gate', at: [0, 167], spawn: [11, 167] },
-  { id: 'east-gate', at: [W, 203], spawn: [W - 11, 203] },
-  { id: 'southwest-gate', at: [44, D], spawn: [44, D - 11] },
-  { id: 'southeast-gate', at: [300, D], spawn: [300, D - 11] },
+  { id: 'north-gate', at: [197, 0], spawn: [178, 11] },
+  { id: 'west-gate', at: [0, 167], spawn: [11, 148] },
+  { id: 'east-gate', at: [W, 203], spawn: [W - 11, 184] },
+  { id: 'southwest-gate', at: [44, D], spawn: [62, D - 11] },
+  { id: 'southeast-gate', at: [300, D], spawn: [296, D - 11] },
 ];
 
-/** Extracts, each at a place a new player can name. `under`: below ground. */
+/** Extracts, each at a place a new player can name. */
 export const EXTRACTS = [
   { id: 'gas-station', name: 'Gas station', r: [326, 24, 337, 44] },
-  { id: 'subway-tunnel', name: 'Subway tunnel', r: [280, 156, 294, 174], under: true },
+  { id: 'ball-court', name: 'Ball court', r: [24, 24.5, 42, 39.5] },
   { id: 'bus-lot', name: 'Bus lot', r: [160, 286, 204, 308] },
   { id: 'garage-ramp', name: 'Garage ramp', r: [86, 234, 98, 252] },
 ];

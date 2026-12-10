@@ -9,6 +9,7 @@
     "steel-light": "#868c92",
     "steel-dark": "#4a4f54"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",
@@ -19,7 +20,7 @@
     {
       "type": "box",
       "pos": [0, 0.715, 0.376],
-      "size": [1.5, 0.045, 0.006],
+      "size": [1.5, 0.043, 0.006],
       "color": "steel-dark",
       "collide": false
     },

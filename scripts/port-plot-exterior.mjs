@@ -3,10 +3,11 @@
 // any change to them. Each piece has its own look, not its neighbors' across the street (the
 // smokehouse's tar and green, the tire shop's blue):
 //
-// - The café: a gabled terracotta roof with its chimney, its gables to the south road and the
-//   garden; a red-brown dado, cream trims; a red-and-cream striped awning over its big window
-//   to the garden; HARBOR CAFE on a board over its door to the road; warm render; flagstones
-//   under the terrace's tables.
+// - The café: a tiled terracotta roof with its chimney, its gables to the south road and the
+//   garden; warm render over a red-brown dado, cream quoins and trims, flower boxes. The road
+//   gable is its shopfront: HARBOR CAFE across weatherboards, an attic window, and a
+//   red-and-cream striped awning over the door and window; another over the garden window;
+//   flagstones under the terrace's tables.
 // - Lock-up A: a weathered timber shed, boarded with battens, under a gabled steel roof whose
 //   gable stands over the open garage door to the ring road; the shutter half down in it.
 // - Lock-up B: the low block store, flat-roofed: a dark plinth, a felt edge round its roof, a
@@ -15,10 +16,10 @@
 //
 // The roofs collide and are out of reach (their eaves stay where the flat roofs were); the
 // rest is drawn.
-import { along, box, drawn, group } from './mapkit/nodes.mjs';
+import { along, box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { buildingKit } from './mapkit/building.mjs';
 import { faceSkin, less, opsIn, outsideFaces } from './mapkit/faces.mjs';
-import { paint, textLength } from './mapkit/lettering.mjs';
+import { paint } from './mapkit/lettering.mjs';
 import { PLOT_LOCKUP_COLOR, PLOT_ROOMS } from './port-plot.mjs';
 
 export const PLOT_LOOK = {
@@ -31,6 +32,9 @@ export const PLOT_LOOK = {
   batten: '#5f5242',
   steel: '#6d7378',
   dark: '#3f4245',
+  leaf: '#4f6238',
+  course: '#8f4931',
+  lap: '#c6b690',
   coping: '#b3ada2',
   pier: '#8f897d',
 };
@@ -42,11 +46,6 @@ export function plotExterior({ C, nodes }) {
   const skin = faceSkin(put);
   const L = PLOT_LOOK;
   const kit = buildingKit({ C: {} });
-  const faceAt = (f, u, y, off) => {
-    const c = f.c + f.s * (f.t / 2 + off);
-    return f.alongZ ? [c, y, u] : [u, y, c];
-  };
-  const outN = (f) => (f.alongZ ? [f.s, 0] : [0, f.s]);
   // a face's skin cut round every opening, band by band between their sills and heads
   const cover = (f, y0, y1, p, color, name) => {
     const cuts = [...new Set([y0, y1, ...f.ops.flatMap((o) => [o.bottom, o.top])])]
@@ -81,32 +80,38 @@ export function plotExterior({ C, nodes }) {
       if (o.bottom > 0.5)
         skin(f, o.a - 0.15, o.b + 0.15, o.bottom - 0.1, o.bottom, 0.08, L.cream, 'sill');
     }
-    // the name over the door to the south road
-    if (f.alongZ && f.s > 0) {
-      const door = f.ops.find((o) => o.bottom < 0.1);
-      if (door) {
-        const cell = 0.06;
-        const text = 'HARBOR CAFE';
-        const len = textLength(text, cell);
-        const u = Math.min(f.b - len / 2 - 0.35, Math.max(f.a + len / 2 + 0.35, door.at));
+    // glazing bars on its windows, a flower box under each
+    for (const o of f.ops.filter((q) => q.bottom > 0.5)) {
+      const n = Math.ceil(o.w / 0.8);
+      for (let q = 1; q < n; q++) {
+        const u = o.a + (q * o.w) / n;
+        skin(f, u - 0.03, u + 0.03, o.bottom, o.top, 0.03, L.cream, 'bar');
+      }
+      skin(f, o.a, o.b, o.top - 0.38, o.top - 0.32, 0.02, L.cream, 'bar');
+      skin(f, o.a, o.b, o.bottom - 0.36, o.bottom - 0.12, 0.3, L.dado, 'flower-box', 0.03);
+      skin(
+        f,
+        o.a + 0.04,
+        o.b - 0.04,
+        o.bottom - 0.12,
+        o.bottom - 0.02,
+        0.27,
+        L.leaf,
+        'leaves',
+        0.1,
+      );
+      for (let u = o.a + 0.15; u < o.b - 0.1; u += 0.28)
         skin(
           f,
-          u - len / 2 - 0.25,
-          u + len / 2 + 0.25,
-          2.5,
-          2.5 + 5 * cell + 0.24,
-          0.05,
-          L.cream,
-          'board',
+          u - 0.04,
+          u + 0.04,
+          o.bottom - 0.02,
+          o.bottom + 0.05,
+          0.22,
+          L.awning,
+          'flower',
+          0.14,
         );
-        paint(text, {
-          at: faceAt(f, u, 2.62, 0.05),
-          out: outN(f),
-          cell,
-          color: L.dado,
-          off: 0,
-        }).forEach((b) => put(b, 'letter'));
-      }
     }
   }
   const [cx0, cz0, cx1, cz1] = cafe.r;
@@ -125,34 +130,133 @@ export function plotExterior({ C, nodes }) {
   );
   out.push(...cafeRoof.nodes);
   // its corners: cream quoins over the walls' ends, the dado's red below
-  for (const x of [cx0, cx1])
-    for (const z of [cz0, cz1]) {
-      put(drawn(x - 0.13, z - 0.13, x + 0.13, z + 0.13, 0.7, cafe.yt, L.cream), 'quoin');
-      put(drawn(x - 0.13, z - 0.13, x + 0.13, z + 0.13, 0, 0.7, L.dado), 'quoin');
+  // (short of their inside faces, 0.1 in, or they show in the room)
+  for (const [x0, x1] of [
+    [cx0 - 0.13, cx0 + 0.09],
+    [cx1 - 0.09, cx1 + 0.13],
+  ])
+    for (const [z0, z1] of [
+      [cz0 - 0.13, cz0 + 0.09],
+      [cz1 - 0.09, cz1 + 0.13],
+    ]) {
+      put(drawn(x0, z0, x1, z1, 0.7, cafe.yt, L.cream), 'quoin');
+      put(drawn(x0, z0, x1, z1, 0, 0.7, L.dado), 'quoin');
     }
+  // every other quoin longer, along each face
+  for (const x of [cx0, cx1])
+    for (const z of [cz0, cz1])
+      for (let y = 0.7; y < cafe.yt - 0.3; y += 0.6) {
+        const [sx, sz] = [x === cx0 ? -1 : 1, z === cz0 ? -1 : 1];
+        const ends = (c, dir, a, b) => [c + dir * a, c + dir * b].sort((p, q) => p - q);
+        const [xa, xb] = ends(x, -sx, 0.09, 0.4);
+        const [za, zb] = ends(z, sz, 0.1, 0.13);
+        put(drawn(xa, za, xb, zb, y, y + 0.3, L.cream), 'quoin');
+        const [zc, zd] = ends(z, -sz, 0.09, 0.4);
+        const [xc, xd] = ends(x, sx, 0.1, 0.13);
+        put(drawn(xc, zc, xd, zd, y, y + 0.3, L.cream), 'quoin');
+      }
   // the chimney on the north slope, drawn (out of reach)
   put(drawn(8.0, -0.3, 8.6, 0.3, 4.2, cafeRoof.ridge + 0.9, L.dado), 'chimney');
   put(
     drawn(7.95, -0.35, 8.65, 0.35, cafeRoof.ridge + 0.9, cafeRoof.ridge + 1.0, L.coping),
     'chimney-cap',
   );
-  // the striped awning over the big window to the garden (south), sloping out from the wall
-  const win = outsideFaces(nodes, [cafe], [C.offices])
-    .find((f) => !f.alongZ && f.s > 0)
-    ?.ops.find((o) => o.w >= 3);
-  if (win) {
-    const z0 = cz1 + 0.12;
-    const [y0, y1, reach] = [win.top + 0.45, win.top - 0.05, 1.3];
+  for (const z of [-0.15, 0.15])
+    put(
+      drawn(8.2, z - 0.09, 8.4, z + 0.09, cafeRoof.ridge + 1, cafeRoof.ridge + 1.4, L.terracotta),
+      'pot',
+    );
+  // the roof's tile courses down each slope, and its ridge
+  const slope = Math.tan((30 * Math.PI) / 180);
+  const czm = (cz0 + cz1) / 2;
+  const cxm = (cx0 + cx1) / 2;
+  const roofLen = cx1 - cx0 + 0.8;
+  for (const sz of [-1, 1])
+    for (let q = 0.75; q < 4.2; q += 0.7) {
+      const p = (dz) => [cxm, cafeRoof.ridge - dz * slope + 0.1, czm + sz * dz];
+      put(along(p(q), p(q + 0.07), roofLen, 0.05, L.course), 'course');
+    }
+  put(
+    drawn(
+      cxm - roofLen / 2,
+      czm - 0.14,
+      cxm + roofLen / 2,
+      czm + 0.14,
+      cafeRoof.ridge - 0.08,
+      cafeRoof.ridge + 0.16,
+      L.course,
+    ),
+    'ridge',
+  );
+  // the gable to the south road: weatherboards, bargeboards, a little window, the name
+  const gx = cx1 + 0.09;
+  const halfAt = (y) => (cafeRoof.ridge - 0.14 - y) / slope;
+  put(
+    drawn(gx, cz0 - 0.1, gx + 0.06, cz1 + 0.1, cafe.yt - 0.05, cafe.yt + 0.08, L.cream),
+    'string',
+  );
+  for (let y = cafe.yt + 0.32; y < cafeRoof.ridge - 0.5; y += 0.24)
+    put(drawn(gx, czm - halfAt(y), gx + 0.04, czm + halfAt(y), y - 0.03, y, L.lap), 'lap');
+  for (const sz of [-1, 1])
+    put(
+      along(
+        [gx + 0.28, cafeRoof.ridge - 0.12, czm],
+        [gx + 0.28, cafe.yt - 0.32, czm + sz * ((cz1 - cz0) / 2 + 0.45)],
+        0.06,
+        0.2,
+        L.cream,
+      ),
+      'barge',
+    );
+  put(drawn(gx, czm - 0.42, gx + 0.06, czm + 0.42, 4.22, 4.92, L.cream), 'attic-frame');
+  put(drawn(gx, czm - 0.34, gx + 0.08, czm + 0.34, 4.3, 4.84, '#3a4a52'), 'attic-glass');
+  put(drawn(gx, czm - 0.03, gx + 0.1, czm + 0.03, 4.3, 4.84, L.cream), 'attic-bar');
+  put(drawn(gx, czm - 2.15, gx + 0.1, czm + 2.15, 3.36, 4.06, L.dado), 'board');
+  paint('HARBOR CAFE', {
+    at: [gx + 0.1, 3.46, czm],
+    out: [1, 0],
+    cell: 0.1,
+    color: L.cream,
+    off: 0,
+  }).forEach((b) => put(b, 'letter'));
+  // striped awnings, sloping out from the wall: over the big window to the garden, and along
+  // the road front over its door and window, above their heads
+  const stripes = (a0, a1, wallAt, y0, y1, reach, alongX) => {
     let i = 0;
-    for (let x = win.a - 0.3; x < win.b + 0.3 - 0.01; x += 0.3, i++) {
+    const n = Math.round((a1 - a0) / 0.3);
+    const step = (a1 - a0) / n;
+    for (; i < n; i++) {
+      const a = a0 + i * step;
       const color = i % 2 ? L.cream : L.awning;
-      put(along([x + 0.15, y0, z0], [x + 0.15, y1, z0 + reach], 0.3, 0.04, color), 'awning');
+      const [m, o0, o1] = [a + step / 2, wallAt, wallAt + reach];
+      const pt = (o, y) => (alongX ? [m, y, o] : [o, y, m]);
+      // every other stripe thinner: side by side they lap by up to 1 cm, and tore at one height
+      put(along(pt(o0, y0), pt(o1, y1), step, i % 2 ? 0.02 : 0.04, color), 'awning');
       put(
-        drawn(x, z0 + reach - 0.01, x + 0.3, z0 + reach + 0.02, y1 - 0.22, y1 - 0.02, color),
+        alongX
+          ? drawn(a, o1 - 0.01, a + step, o1 + 0.02, y1 - 0.22, y1 - 0.02, color)
+          : drawn(o1 - 0.01, a, o1 + 0.02, a + step, y1 - 0.22, y1 - 0.02, color),
         'valance',
       );
     }
-  }
+  };
+  const win = outsideFaces(nodes, [cafe], [C.offices])
+    .find((f) => !f.alongZ && f.s > 0)
+    ?.ops.find((o) => o.w >= 3);
+  if (win) stripes(win.a - 0.3, win.b + 0.3, cz1 + 0.12, win.top + 0.45, win.top - 0.05, 1.3, true);
+  const road = outsideFaces(nodes, [cafe], [C.offices]).find((f) => f.alongZ && f.s > 0);
+  if (road)
+    stripes(
+      Math.min(...road.ops.map((o) => o.a)) - 0.5,
+      Math.max(...road.ops.map((o) => o.b)) + 0.5,
+      cx1 + 0.12,
+      3.05,
+      2.56,
+      1.2,
+      false,
+    );
+  // the A-board out by the door
+  put(prefab('a-board', cx1 + 1.6, cz1 - 0.3, { yaw: 90 }), 'a-board');
 
   // ---------------------------------------------------------------- lock-up A: the timber shed
   const A = PLOT_ROOMS.lockupA;

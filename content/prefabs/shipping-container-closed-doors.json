@@ -385,6 +385,7 @@
       "type": "door",
       "pos": [-0.625, 0, -3.9],
       "size": [1.35, 2.1],
+      "knob": false,
       "color": "shipping-container-orange-dark",
       "yaw": 180,
       "hinge": "right"
@@ -393,8 +394,27 @@
       "type": "door",
       "pos": [0.625, 0, -3.9],
       "size": [1.35, 2.1],
+      "knob": false,
       "color": "shipping-container-orange-dark",
       "yaw": 180
+    },
+    {
+      "type": "prefab",
+      "id": "find",
+      "prefab": "toolbox",
+      "pos": [0.3, 0.2, 2.2],
+      "yaw": 8,
+      "oneOf": {
+        "prefabs": {
+          "toolbox": 2,
+          "duffle-bag": 1.5,
+          "ems-bag": 1,
+          "footlocker": 1,
+          "ammo-crate": 0.6,
+          "weapon-crate": 0.2
+        },
+        "empty": 7
+      }
     }
   ]
 }

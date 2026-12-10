@@ -10,6 +10,7 @@
     "steel": "#b9bfc4",
     "accent": "#e8731a"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",

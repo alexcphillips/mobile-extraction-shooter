@@ -1,7 +1,7 @@
 {
   "formatVersion": 3,
-  "id": "sink-counter",
-  "name": "Sink counter",
+  "id": "bathroom-sink-counter",
+  "name": "Bathroom sink counter",
   "tags": ["food", "home"],
   "colors": {
     "top": "#e6e0d3",
@@ -10,6 +10,7 @@
     "mirror": "#9fd0d8",
     "tap": "#c8a24b"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",

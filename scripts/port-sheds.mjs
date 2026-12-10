@@ -26,7 +26,8 @@
 //
 // No loot: loot is the user's to place. Loot-bearing pieces (crates with loot, cabinets) stay
 // out of the cargo and the stock; the cage, the office and the shop are the places for it.
-import { along, box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
+import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
+import { railing } from './mapkit/railing.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
 
 const ided = (id, node) => ({ id, ...node });
@@ -37,14 +38,8 @@ const LINE = '#d8b13a'; // the bays' floor markings
 const FLOOR = '#8f8c84';
 const LIFT = 0.045; // over the floor's top (0.04)
 
-/** A stair's open side: a solid sloped rail 1 m over its steps (props.md → Mall finishes). */
-function stairRail(id, [x0, z0], [x1, z1], top) {
-  const a = Math.atan2(top, Math.hypot(x1 - x0, z1 - z0));
-  return ided(
-    id,
-    along([x0, 1, z0], [x1, top + 1, z1], 0.2, r2(Math.cos(a)), RAIL, { collide: true }),
-  );
-}
+/** A stair's open side: the kit's railing, from its foot to its top. */
+const stairRail = (id, a, b, top) => railing(id, a, b, 0, RAIL, top);
 
 /** A rectangle painted on the floor: long sides a step under the short, so they never meet level. */
 function bayLines(id, [x0, z0, x1, z1]) {
@@ -140,9 +135,9 @@ export function storageShedOne({ C, L, D, h = 6 }) {
   const put = (name, x, z, id, yaw = 0, y = 0) => n.push(prefab(name, x, z, { id, yaw }, y));
   // ---------------------------------------------------------------- the shop
   // the trade counter across the store, a flap through it by the office
-  put('shop-counter', -18.85, -10, 's1-counter-1', 180);
-  put('shop-counter', -15.75, -10, 's1-counter-2', 180);
-  put('shop-counter', -10.3, -10, 's1-counter-3', 180);
+  put('tally-counter', -18.85, -10, 's1-counter-1', 180);
+  put('tally-counter', -15.75, -10, 's1-counter-2', 180);
+  put('tally-counter', -10.3, -10, 's1-counter-3', 180);
   // a shelf unit closing the counter's end at the office wall: the flap is the way through
   put('store-shelf', -7.95, -9.6, 's1-counter-end', 90);
   for (const [k, z] of [-16.6, -13.5].entries())
@@ -202,8 +197,8 @@ export function storageShedOne({ C, L, D, h = 6 }) {
     size: [1.4, MZ, 5],
     thickness: 0.22,
   });
-  n.push(stairRail('s1-loft-stairs-rail-n', [-11, 9.88], [-16, 9.88], MZ));
-  n.push(stairRail('s1-loft-stairs-rail-s', [-11, 11.52], [-16, 11.52], MZ));
+  n.push(...stairRail('s1-loft-stairs-rail-n', [-11, 9.88], [-16, 9.88], MZ));
+  n.push(...stairRail('s1-loft-stairs-rail-s', [-11, 11.52], [-16, 11.52], MZ));
   // on the loft: rope, sails, lifejackets
   for (const [k, z] of [-6.5, -5.2, 5.0].entries())
     put('rope-coil-pallet', -19.7, z, `s1-loft-rope-${k + 1}`, k * 25, MZ);
@@ -314,7 +309,9 @@ export function storageShedTwo({ C, L, D, h = 7 }) {
     thickness: 0.22,
   });
   for (const [k, x] of [STX[0] - 0.1, STX[1] + 0.1].entries())
-    n.push(stairRail(`s2-gallery-stairs-rail-${k + 1}`, [x, OF[3] + 5.2], [x, OF[3] + 0.06], MZ));
+    n.push(
+      ...stairRail(`s2-gallery-stairs-rail-${k + 1}`, [x, OF[3] + 5.2], [x, OF[3] + 0.06], MZ),
+    );
 
   const put = (name, x, z, id, yaw = 0, y = 0) => n.push(prefab(name, x, z, { id, yaw }, y));
   // the tally office

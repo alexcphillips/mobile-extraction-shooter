@@ -6,12 +6,19 @@
 /** Rounded to the centimeter, as the map files keep numbers. */
 export const r2 = (n) => Math.round(n * 100) / 100;
 
+/**
+ * Rounded to the millimeter, for the middle and length of something that meets others: to the
+ * centimeter, half of them moved 5 mm and opened a crack at what they met (the user's notes,
+ * 2026-12-10).
+ */
+export const r3 = (n) => Math.round(n * 1000) / 1000;
+
 /** A box from its x and z extents, bottom and top. */
 export function box(x0, z0, x1, z1, bottom, top, color, extra = {}) {
   return {
     type: 'box',
-    pos: [r2((x0 + x1) / 2), r2(bottom), r2((z0 + z1) / 2)],
-    size: [r2(x1 - x0), r2(top - bottom), r2(z1 - z0)],
+    pos: [r3((x0 + x1) / 2), r2(bottom), r3((z0 + z1) / 2)],
+    size: [r3(x1 - x0), r2(top - bottom), r3(z1 - z0)],
     color,
     ...extra,
   };

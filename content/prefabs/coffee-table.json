@@ -5,26 +5,123 @@
   "tags": ["home"],
   "colors": {
     "top": "#8a6a4a",
-    "leg": "#3d4148"
+    "top-dark": "#6f5338",
+    "leg": "#4a3828",
+    "paper": "#d9d4c6",
+    "paper-b": "#8c3f36"
   },
   "nodes": [
     {
       "type": "box",
-      "pos": [0, 0.36, 0],
-      "size": [1.1, 0.05, 0.6],
+      "pos": [0, 0.37, -0.2],
+      "size": [1.1, 0.04, 0.194],
       "color": "top"
     },
     {
       "type": "box",
-      "pos": [-0.45, 0, 0],
-      "size": [0.06, 0.36, 0.5],
-      "color": "leg"
+      "pos": [0, 0.37, 0],
+      "size": [1.1, 0.04, 0.194],
+      "color": "top"
     },
     {
       "type": "box",
-      "pos": [0.45, 0, 0],
-      "size": [0.06, 0.36, 0.5],
-      "color": "leg"
+      "pos": [0, 0.37, 0.2],
+      "size": [1.1, 0.04, 0.194],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.31, 0.24],
+      "size": [0.92, 0.06, 0.03],
+      "color": "top-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.31, -0.24],
+      "size": [0.92, 0.06, 0.03],
+      "color": "top-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.46, 0.31, 0],
+      "size": [0.03, 0.06, 0.45],
+      "color": "top-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.47, 0, -0.23],
+      "size": [0.06, 0.37, 0.06],
+      "color": "leg",
+      "lean": [0.02, 0.02],
+      "top": [0.07, 0.07]
+    },
+    {
+      "type": "box",
+      "pos": [-0.47, 0, 0.23],
+      "size": [0.06, 0.37, 0.06],
+      "color": "leg",
+      "lean": [0.02, -0.02],
+      "top": [0.07, 0.07]
+    },
+    {
+      "type": "box",
+      "pos": [0.46, 0.31, 0],
+      "size": [0.03, 0.06, 0.45],
+      "color": "top-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.47, 0, -0.23],
+      "size": [0.06, 0.37, 0.06],
+      "color": "leg",
+      "lean": [-0.02, 0.02],
+      "top": [0.07, 0.07]
+    },
+    {
+      "type": "box",
+      "pos": [0.47, 0, 0.23],
+      "size": [0.06, 0.37, 0.06],
+      "color": "leg",
+      "lean": [-0.02, -0.02],
+      "top": [0.07, 0.07]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.13, -0.14],
+      "size": [0.9, 0.025, 0.11],
+      "color": "top-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.13, 0],
+      "size": [0.9, 0.025, 0.11],
+      "color": "top-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.13, 0.14],
+      "size": [0.9, 0.025, 0.11],
+      "color": "top-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.155, 0.02],
+      "size": [0.24, 0.02, 0.3],
+      "color": "paper",
+      "collide": false,
+      "yaw": 12
+    },
+    {
+      "type": "box",
+      "pos": [-0.19, 0.175, 0.02],
+      "size": [0.22, 0.015, 0.29],
+      "color": "paper-b",
+      "collide": false,
+      "yaw": -6
     },
     {
       "type": "lootSpawn",

@@ -97,7 +97,11 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
       { at: 4.5, width: 3, bottom: 1, top: 2.2, glass },
       { at: 15, width: 1, bottom: 0, top: 2.1 },
     ]),
-    kit.doorZ('mg-door-parts', SX, -14, 0, 1.6, { color: C.fence, name: 'Parts store' }),
+    kit.doorZ('mg-door-parts', SX, -14, 0, 1.6, {
+      color: C.fence,
+      name: 'Parts store',
+      size: [1.56, 2.18],
+    }),
     kit.doorZ('mg-door-office', SX, 2, 0, 1, { color: C.fence, name: 'Garage office' }),
     kit.doorZ('mg-door-lockers', SX, 15, 0, 1, { color: C.fence, name: 'Garage lockers' }),
     kit.wX('mg-wall-parts', -hx + 0.1, SX - 0.1, -6, 0, RT, inner),
@@ -166,6 +170,7 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
     kit.doorX('mg-door-link-n', lmx, link.z0, 0, 1.2, {
       color: C.fence,
       name: 'Compressor room north',
+      size: [1.16, 2.18],
     }),
     kit.wX('mg-link-s', lx0, lx1, link.z1, 0, 3.2, C.maintenance, [
       { at: lmx, width: 1.2, bottom: 0, top: 2.2 },
@@ -173,26 +178,23 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
     kit.doorX('mg-door-link-s', lmx, link.z1, 0, 1.2, {
       color: C.fence,
       name: 'Compressor room south',
+      size: [1.16, 2.18],
     }),
   );
   n.push(
     ided('mg-link-roof', box(lx0, link.z0 - 0.1, lx1, link.z1 + 0.1, 3.2, 3.4, C.maintenance)),
   );
   n.push(ided('mg-link-floor', drawn(lx0, link.z0 + 0.1, lx1, link.z1 - 0.1, 0, FLOOR_TOP, floor)));
-  // its plant's cabinets on the garage's wall, clear of the crossing (loot: port-loot.mjs)
-  for (const [k, z] of [
-    [1, link.z0 + 1.4],
-    [2, link.z1 - 1.4],
-  ])
-    n.push(
-      prefab(
-        'electrical-cabinet',
-        lx0 + 0.28,
-        z,
-        { id: `mg-link-cabinet-${k}`, yaw: 90 },
-        FLOOR_TOP,
-      ),
-    );
+  // its plant's cabinet on the garage's wall, clear of the crossing (loot: port-loot.mjs)
+  n.push(
+    prefab(
+      'electrical-cabinet',
+      lx0 + 0.28,
+      link.z1 - 1.4,
+      { id: 'mg-link-cabinet', yaw: 90 },
+      FLOOR_TOP,
+    ),
+  );
 
   // What stays of the hall's dressing: the lifts with cars up on them, the truck in.
   for (const [k, z] of [
@@ -231,6 +233,7 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
   at('truck-tire-1', 14.4, -6.9, 'mg-tire-2', 20, 0.4);
   at('battery-rack', hx - 0.5, 3, 'mg-battery-rack', -90);
   at('small-crate', (pit[0] + pit[2]) / 2, pit[1] + 0.9, 'mg-pit-crate', 0, -1);
+  at('duffle-bag', 7.2, -11.6, 'mg-lift-bag', 25); // a mechanic's, by the lift
   // the parts store: shelves on the west wall, an island to go round, batteries by the wall
   at('metal-shelving', -hx + 0.4, -16.4, 'mg-parts-shelf-1', 90);
   at('metal-shelving', -hx + 0.4, -15.1, 'mg-parts-shelf-2', 90);
@@ -239,10 +242,22 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
   at('metal-shelving', -13.2, -10.6, 'mg-parts-island-3', 180);
   at('metal-shelving', -12, -10.6, 'mg-parts-island-4', 180);
   at('battery-rack', -14.6, -6.6, 'mg-parts-batteries', 180);
-  // the office and the lockers
-  at('metal-desk', -11, 4.6, 'mg-office-desk', -90);
+  at('locker-bank', SX - 0.42, -9.7, 'mg-parts-lockers', -90);
+  at('toolbox', -15.8, -13.3, 'mg-parts-toolbox', 80);
+  // the office: the service counter, the job files behind it, where customers wait inside the
+  // west door; the desk and the job table south. West door to hall door stays a clear run.
+  at('issue-counter', -12.5, -3.4, 'mg-office-counter');
+  at('bookcase-tall', -12.7, -5.6, 'mg-office-manuals');
+  at('photocopier', -15.3, -5.4, 'mg-office-copier');
+  at('filing-cabinet', -10.7, -5.5, 'mg-office-files');
+  at('mall-bench', -hx + 0.42, -2.3, 'mg-office-bench', 90);
+  at('water-cooler', -hx + 0.4, 1.4, 'mg-office-cooler', 90);
+  at('table-and-chairs', -14.1, 4.4, 'mg-office-table');
+  at('office-computer', -11.1, 4.75, 'mg-office-pc', 90, 0.76);
+  // and the lockers
+  at('metal-desk', -11, 4.6, 'mg-office-desk', 90);
   at('office-chair', -10.1, 4.6, 'mg-office-chair', -90);
-  at('notice-board', -9.8, -5.85, 'mg-office-board', 0, 1.2);
+  at('notice-board', -9.8, -5.85, 'mg-office-board', 0);
   for (const [k, z] of [
     [1, 10],
     [2, 11.9],
@@ -252,7 +267,7 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
   at('mall-bench', -12.4, 13, 'mg-lockers-bench', 90);
   // The mezzanine: the foreman's office, then shelf rows from alternate sides, so no line
   // runs its length (clear of the stair's arrival and the pallet gate).
-  at('metal-desk', -12.4, -13.4, 'mg-foreman-desk', 90, MZ);
+  at('metal-desk', -12.4, -13.4, 'mg-foreman-desk', -90, MZ);
   at('office-chair', -13.3, -13.4, 'mg-foreman-chair', 90, MZ);
   at('filing-cabinet', -15.6, -9.6, 'mg-foreman-files', 180, MZ);
   at('metal-shelving', -15.4, -17.3, 'mg-foreman-shelf', 0, MZ);
@@ -270,6 +285,10 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
     at('metal-shelving', x + (x < -12 ? 1.2 : -1.2), z + 0.27, `mg-mezz-shelf-${k}d`, 180, MZ);
   }
   at('stock-cartons', -14.8, 16.6, 'mg-mezz-cartons', 0, MZ);
+  // lockers and the board's cabinet on the west wall, a toolbox left at the rail
+  at('locker-bank', -hx + 0.42, 0.6, 'mg-mezz-lockers', 90, MZ);
+  at('electrical-cabinet', -hx + 0.38, 13.7, 'mg-mezz-cabinet', 90, MZ);
+  at('toolbox', SX - 0.35, 6.2, 'mg-mezz-toolbox', -75, MZ);
   // the compressor room: its panel on the garage's wall
   at('electrical-panel', hx + 0.22, 7.6, 'mg-link-panel', 90);
   return n;
@@ -486,6 +505,13 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
     pos: [(IS[0] + IS[1]) / 2, 0, AZ + 0.3 + 3.25],
     size: [IS[1] - IS[0], AF, 6.5],
   });
+  // the dead pocket behind the stair's high end, walled off
+  n.push(
+    ided(
+      'ms-annex-stair-back',
+      box(AX[0] + 0.1, AZ + 6.8, IS[1], -hz - 0.1, 0, AF - 0.2, C['ship-inside']),
+    ),
+  );
   n.push(
     ided('ms-annex-stair-rail', box(IS[1], AZ + 0.3, IS[1] + 0.1, AZ + 6.8, AF, AF + 1.1, C.crane)),
   );
@@ -547,7 +573,7 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
   at('metal-shelving', -hx + 0.4, 7.7, 'ms-crib-shelf-2', 90);
   at('tool-chest', -33.5, 5.1, 'ms-crib-tools-1');
   at('tool-chest', -32.6, 5.1, 'ms-crib-tools-2');
-  at('workbench', -34, SZ - 0.5, 'ms-crib-bench', 180);
+  at('workbench', -33.98, SZ - 0.5, 'ms-crib-bench', 180);
 
   // Bay 2, the heavy bay: the storage platform over the north entrance, up a stair along the
   // machine shop's wall (walked under, the AI follows), railed but for a drop gap; a pocket
@@ -637,20 +663,21 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
   at('roll-cage', -22.4, 17.8, 'ms-store-cage-1');
   at('roll-cage', -21.4, 17.9, 'ms-store-cage-2', 6);
   at('stock-cartons', -36.6, 18.1, 'ms-store-cartons');
-  at('stock-wrapped', -36.6, 12.4, 'ms-store-wrapped');
+  at('stock-wrapped', -27.2, 18.2, 'ms-store-wrapped');
   at('metal-desk', -12.5, hz - 1.2, 'ms-office-desk', 180);
-  at('office-chair', -12.5, hz - 2.1, 'ms-office-chair', 180);
-  at('metal-desk', -8, 14.6, 'ms-office-desk-2', 90);
+  at('office-chair', -12.5, hz - 2.1, 'ms-office-chair', 22);
+  at('metal-desk', -8, 14.6, 'ms-office-desk-2', -90);
   at('office-chair', -8.9, 14.6, 'ms-office-chair-2', 90);
   at('filing-cabinet', -9, SZ + 0.4, 'ms-office-files-1');
   at('bookcase-tall', -16.5, hz - 0.3, 'ms-office-bookcase', 180);
-  at('notice-board', -13.5, SZ + 0.15, 'ms-office-board', 0, 1.2);
+  at('notice-board', -13.5, SZ + 0.15, 'ms-office-board', 0);
   at('table-and-chairs', 1.5, hz - 4, 'ms-break-table');
-  at('vending-machine', 6.9, SZ + 0.55, 'ms-break-vending', 180);
+  at('vending-machine', 6.9, SZ + 0.55, 'ms-break-vending');
   at('water-cooler', -1, hz - 0.4, 'ms-break-cooler');
-  at('sink-counter', 5.4, hz - 0.35, 'ms-break-sink', 180);
+  at('steel-sink', 5.4, hz - 0.42, 'ms-break-sink', 180);
   at('couch', -4.2, 14.5, 'ms-break-couch', 90);
-  at('dartboard', 2.5, SZ + 0.12, 'ms-break-darts', 0, 1.3);
+  at('dartboard', 2.5, SZ + 0.12, 'ms-break-darts'); // its own height is off the floor
+  at('locker-bank', 0.5, SZ + 0.42, 'ms-break-lockers');
   at('locker-bank', 15, hz - 0.35, 'ms-lockers-1', 180);
   at('locker-bank', 17, hz - 0.35, 'ms-lockers-2', 180);
   at('locker-bank', 13.5, SZ + 0.35, 'ms-lockers-3');
@@ -673,12 +700,12 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
   at('folding-table', 5, 16, 'ms-control-table', 0, RT);
   at('server-rack', 11.3, hz - 0.6, 'ms-control-rack', -90, RT);
   // The dispatch annex: the desk and files downstairs (one cabinet for the annex), the office upstairs.
-  at('metal-desk', -31.5, -21.4, 'ms-dispatch-desk');
+  at('metal-desk', -31.5, -21.4, 'ms-dispatch-desk', 180);
   at('office-chair', -31.5, -22.3, 'ms-dispatch-chair');
   at('filing-cabinet', AX[1] - 0.4, -22.4, 'ms-dispatch-files', -90);
-  at('notice-board', -33, AZ + 0.15, 'ms-dispatch-board', 0, 1.2);
-  at('metal-desk', -32.5, -21.2, 'ms-dispatch-up-desk', 180, AF);
-  at('office-chair', -32.5, -20.3, 'ms-dispatch-up-chair', 0, AF);
+  at('notice-board', -33, AZ + 0.15, 'ms-dispatch-board', 0);
+  at('metal-desk', -32.5, -21.2, 'ms-dispatch-up-desk', 0, AF);
+  at('office-chair', -32.5, -20.3, 'ms-dispatch-up-chair', 180, AF);
   at('metal-shelving', -34, -hz - 0.4, 'ms-dispatch-up-shelf', 180, AF);
   return n;
 }
@@ -695,7 +722,6 @@ export function oilStore({ C, L, D, h = 3.6 }) {
   const [hx, hz] = [L / 2, D / 2];
   const PX = 4.6; // the office partition
   const GX = -3.5; // the goods door's middle
-  const counter = '#5a5d60';
   n.push(
     ...roomWalls({
       floor: '#8a8780',
@@ -763,11 +789,17 @@ export function oilStore({ C, L, D, h = 3.6 }) {
   n.push(prefab('spill-pallet-drums', 0.2, -0.6, { id: 'os-spill-2' }));
   n.push(prefab('ibc-tote', 1.9, -0.9, { id: 'os-tote-1', yaw: 90 }));
   n.push(prefab('ibc-tote', -7.4, -1.9, { id: 'os-tote-2' }));
+  // the storeman's tools, and a bag left by the goods door (loot: port-loot.mjs)
+  n.push(prefab('tool-chest', PX - 0.45, -1, { id: 'os-tool-chest', yaw: -90 }));
+  n.push(prefab('toolbox', -1.4, -1.1, { id: 'os-toolbox', yaw: 30 }));
+  n.push(prefab('duffle-bag', -0.9, hz - 0.5, { id: 'os-bag', yaw: 8 }));
 
   // The office: the issue counter under the hatch, the counter under the hatch into the
   // store, the storeman's desk and shelf.
-  n.push(ided('os-counter-n', box(6.1, -hz + 0.1, 7.9, -hz + 0.65, 0, 0.98, counter)));
-  n.push(ided('os-counter-w', box(PX + 0.1, 0.6, PX + 0.65, 2.6, 0, 0.98, counter)));
+  n.push(prefab('hatch-counter', 7, -hz + 0.4, { id: 'os-counter-n' }));
+  n.push(prefab('hatch-counter', PX + 0.4, 1.6, { id: 'os-counter-w', yaw: 90 }));
+  n.push(prefab('office-computer', hx - 0.5, 2.85, { id: 'os-pc', yaw: -90 }, 0.76));
+  n.push(prefab('filing-cabinet', hx - 0.45, 0.2, { id: 'os-files', yaw: -90 }));
   n.push(prefab('metal-desk', hx - 0.55, 3, { id: 'os-desk', yaw: -90 }));
   n.push(prefab('office-chair', hx - 1.35, 3, { id: 'os-chair', yaw: 90 }));
   n.push(prefab('metal-shelving', hx - 0.35, -2.6, { id: 'os-office-shelf', yaw: -90 }));
@@ -883,7 +915,6 @@ export function checkpoint({ C, rx, w }) {
   n.push(
     ...roomWalls({
       floor: '#9a958a',
-      floorTop: 0.3, // over the road's grading here (about 0.2 m), which it stands in
       rooms: [{ r: gh, yb: 0, yt: 3 }],
       openings: [
         { axis: 'z', c: gh[2], at: 15.5, w: 1.1, y: 0, h: 2.1, door: doorOf(C, 'Guardhouse') },
@@ -909,7 +940,12 @@ export function checkpoint({ C, rx, w }) {
   n.push(prefab('ammo-crate', gh[0] + 0.6, gh[1] + 0.8, { id: 'cp-guardhouse-ammo', yaw: 90 }));
   // palisade wings out from the lane either side
   for (let k = 0; k < 4; k++) {
-    n.push(prefab('palisade-fence', gh[0] - 1.55 - k * 3.1, 8, { id: `cp-fence-w-${k + 1}` }));
+    // lapped a little, so the last panel ends on the Radio Hut's wall, not through it
+    n.push(
+      prefab('palisade-fence', gh[0] - 1.55 - k * 2.88, 8 + (k % 2) * 0.14, {
+        id: `cp-fence-w-${k + 1}`,
+      }),
+    );
     // the first panel stands on the road's graded edge
     n.push(
       prefab('palisade-fence', x1 + 4.55 + k * 3.1, 8, { id: `cp-fence-e-${k + 1}` }, k ? 0 : 0.12),

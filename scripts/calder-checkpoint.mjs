@@ -23,7 +23,7 @@ const ARMY = { paint: '#4f5a42', box: '#59654a', stripe: '#59654a', trim: '#3b44
 export function checkpoint(street) {
   const nodes = [];
   let n = 0;
-  const y = street + 0.02; // on the way's paving
+  const y = street;
   const put = (name, a, b, yaw, extra = {}) => {
     const [x, z] = at(a, b);
     nodes.push(prefab(name, x, z, { id: `checkpoint-${++n}-${name}`, yaw, ...extra }, y));

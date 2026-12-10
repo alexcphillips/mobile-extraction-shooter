@@ -64,7 +64,7 @@ export function harborPlot({ C }) {
   // the garden, a wide window to the south.
   out.push(
     ...roomWalls({
-      floor: '#9a958a',
+      floor: '#8f7a5e',
       rooms: [PLOT_ROOMS.cafe],
       openings: [
         { axis: 'z', c: 15.5, at: 2.6, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Café front') },
@@ -78,10 +78,18 @@ export function harborPlot({ C }) {
     }),
   );
   // the café's gabled roof is its outside's (port-plot-exterior.mjs)
-  out.push(prefab('kitchen-run', 9.4, -2.05, { id: 'plot-cafe-kitchen' }));
-  out.push(ided('plot-cafe-counter', box(11.3, -0.6, 14.6, 0.2, 0, 1.05, '#7a6650')));
-  out.push(prefab('food-court-table', 9, 2.9, { id: 'plot-cafe-table-1' }));
-  out.push(prefab('food-court-table', 13.2, 3, { id: 'plot-cafe-table-2' }));
+  // the counter with the servery behind it on the back wall, the booths under the window, a
+  // table in each corner by the road
+  out.push(prefab('cafe-counter', 10.6, -0.6, { id: 'plot-cafe-counter' }));
+  out.push(prefab('cafe-back-counter', 10.7, -2.1, { id: 'plot-cafe-back' }));
+  out.push(
+    prefab('menu-board', 10.7, -2.39, { id: 'plot-cafe-menu', colors: { board: '#3a3430' } }, 1.75),
+  );
+  out.push(prefab('fridge-v2', 7.0, -1.7, { id: 'plot-cafe-fridge' }));
+  out.push(prefab('booth-seat', 8.6, 3.75, { id: 'plot-cafe-booth-1' }));
+  out.push(prefab('booth-seat', 10.9, 3.75, { id: 'plot-cafe-booth-2' }));
+  out.push(prefab('cafe-table', 13.9, 4.1, { id: 'plot-cafe-table-1', yaw: 90 }));
+  out.push(prefab('cafe-table', 14.3, -0.9, { id: 'plot-cafe-table-2' }));
 
   // The garden: its wall toward the ring road with a gap, the wall from the café's corner to
   // it, the low wall along the harbor street with a gate (low enough to vault), the terrace.

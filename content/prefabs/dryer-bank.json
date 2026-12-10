@@ -2,134 +2,69 @@
   "formatVersion": 3,
   "id": "dryer-bank",
   "name": "Tumble dryers",
-  "tags": [
-    "store",
-    "home"
-  ],
-  "colors": {
-    "body": "#c3c7c6",
-    "dark": "#3a4650",
-    "trim": "#7f9aa8"
-  },
+  "tags": ["store", "home"],
+  "colors": { "body": "#c3c7c6", "dark": "#3a4650", "trim": "#7f9aa8" },
   "nodes": [
     {
-      "type": "box",
-      "pos": [
-        0,
-        0,
-        0
-      ],
-      "size": [
-        2.16,
-        2.1,
-        0.8
-      ],
-      "color": "body"
-    },
-    {
-      "type": "box",
-      "pos": [
-        0,
-        1,
-        0.405
-      ],
-      "size": [
-        2.16,
-        0.1,
-        0.01
-      ],
-      "color": "trim",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [
-        -0.72,
-        0.35,
-        0.41
-      ],
-      "size": [
-        0.5,
-        0.5,
-        0.02
-      ],
-      "color": "dark",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [
-        -0.72,
-        1.3,
-        0.41
-      ],
-      "size": [
-        0.5,
-        0.5,
-        0.02
-      ],
-      "color": "dark",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [
-        0,
-        0.35,
-        0.41
-      ],
-      "size": [
-        0.5,
-        0.5,
-        0.02
-      ],
-      "color": "dark",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [
-        0,
-        1.3,
-        0.41
-      ],
-      "size": [
-        0.5,
-        0.5,
-        0.02
-      ],
-      "color": "dark",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [
-        0.72,
-        0.35,
-        0.41
-      ],
-      "size": [
-        0.5,
-        0.5,
-        0.02
-      ],
-      "color": "dark",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [
-        0.72,
-        1.3,
-        0.41
-      ],
-      "size": [
-        0.5,
-        0.5,
-        0.02
-      ],
-      "color": "dark",
-      "collide": false
+      "type": "group",
+      "name": "Dryers",
+      "pos": [0, 0, 0],
+      "loot": {
+        "container": "cabinet",
+        "mix": { "tables": { "household": 1, "personal-kit": 0.5 }, "empty": 0.5 }
+      },
+      "nodes": [
+        { "type": "box", "pos": [0, 0, 0], "size": [2.16, 2.1, 0.8], "color": "body" },
+        {
+          "type": "box",
+          "pos": [0, 1, 0.405],
+          "size": [2.16, 0.1, 0.01],
+          "color": "trim",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.72, 0.35, 0.41],
+          "size": [0.5, 0.5, 0.02],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.72, 1.3, 0.41],
+          "size": [0.5, 0.5, 0.02],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0, 0.35, 0.41],
+          "size": [0.5, 0.5, 0.02],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0, 1.3, 0.41],
+          "size": [0.5, 0.5, 0.02],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.72, 0.35, 0.41],
+          "size": [0.5, 0.5, 0.02],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.72, 1.3, 0.41],
+          "size": [0.5, 0.5, 0.02],
+          "color": "dark",
+          "collide": false
+        }
+      ]
     }
   ]
 }

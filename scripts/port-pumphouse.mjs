@@ -123,7 +123,8 @@ export function pumpHouse({ C, PH, DECK, WZ, LZ, rail }) {
   n.push(prefab('electrical-panel', 330.38, 106, { id: 'pump-board', yaw: -90 }, FL));
 
   // The hall: two pumps on the lines from the tanks, the suction header along the north wall
-  // to them, the crane beam and its hoist over them, a bench and the drums by the east end.
+  // to them, the crane beam and its hoist over them, a bench against the
+  // switch room's wall (clear of the window) and the drums by the east end.
   n.push(prefab('pump-set', 327.6, 100.3, { id: 'pump-1' }, FL));
   n.push(prefab('pump-set', 327.6, 102.7, { id: 'pump-2' }, FL));
   n.push({
@@ -142,7 +143,7 @@ export function pumpHouse({ C, PH, DECK, WZ, LZ, rail }) {
   n.push(ided('pump-hoist-block', drawn(327.45, 101.35, 327.75, 101.65, 2.2, 2.6, C.crane)));
   n.push(ided('pump-hoist-chain', drawn(327.58, 101.48, 327.62, 101.52, 1.75, 2.2, DARK)));
   n.push(ided('pump-hoist-hook', drawn(327.52, 101.46, 327.68, 101.54, 1.62, 1.75, DARK)));
-  n.push(prefab('workbench', 331.75, 108.45, { id: 'pump-bench', yaw: 180 }, FL));
+  n.push(prefab('workbench', 331.05, 106.6, { id: 'pump-bench', yaw: 90 }, FL));
   n.push(prefab('spill-pallet-drums', 335.6, 103.6, { id: 'pump-drums', yaw: 90 }, FL));
   n.push(prefab('notice-board', 330.2, 98.12, { id: 'pump-notices' }, FL));
   for (const [k, x, z] of [
@@ -187,14 +188,29 @@ export function pumpHouse({ C, PH, DECK, WZ, LZ, rail }) {
   for (const [id, a, b] of [
     ['n-1', [x0, z0], [333.8, z0]],
     ['n-2', [335.4, z0], [x1, z0]],
-    ['w-1', [x0, z0], [x0, WZ[0] - 0.1]],
-    ['w-2', [x0, WZ[1] + 0.1], [x0, z1]],
-    ['e-1', [x1, z0], [x1, WZ[0] - 0.1]],
-    ['e-2', [x1, WZ[1] + 0.1], [x1, z1]],
+    ['w-1', [x0, z0], [x0, WZ[0] - 0.01]],
+    ['w-2', [x0, WZ[1] + 0.01], [x0, z1]],
+    ['e-1', [x1, z0], [x1, WZ[0] - 0.01]],
+    ['e-2', [x1, WZ[1] + 0.01], [x1, z1]],
     ['s-1', [CR[2] + 0.15, z1], [333.2, z1]],
     ['s-2', [334.8, z1], [x1, z1]],
   ])
     n.push(...rail(`pump-roof-rail-${id}`, a, b, DECK, C.crane));
+  // corner posts where they meet the walkway's rails
+  for (const [s, x] of [
+    ['w', x0 + 0.01],
+    ['e', x1 - 0.01],
+  ])
+    for (const [t, z] of [
+      ['n', WZ[0] + 0.03],
+      ['s', WZ[1] - 0.03],
+    ])
+      n.push(
+        ided(
+          `pump-roof-post-${s}${t}`,
+          box(x - 0.04, z - 0.04, x + 0.04, z + 0.04, DECK, DECK + 1.03, C.crane),
+        ),
+      );
 
   return [...n, ...pumpHouseOutside({ C, PH, CR, DECK, LZ, openings, crOpenings })];
 }

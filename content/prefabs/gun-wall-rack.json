@@ -10,6 +10,7 @@
     "stock": "#6b5a44",
     "label": "#d7c9a0"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",

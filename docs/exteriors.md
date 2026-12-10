@@ -17,6 +17,8 @@ How to make a building's outside read as a building, not a box, without changing
 
 ## The kit
 
+`dresser` in `scripts/mapkit/cladding.mjs` does the common parts (skins cut round openings, ribs, weatherboard laps, trims, glazing bars, corners, sign boards, roller shutters) from a building's own walls; start a new exterior from it. The quality bar is the smokehouse *(the user's call)*: a small building should say what it is from the road, by name.
+
 What has worked, roughly in order of how much it does:
 - **Roofs:** the map kit's gabled `roof` (in `scripts/mapkit/building.mjs`), one per bay, gable ends toward the street; a flat roof behind a parapet with coping; ridge vents, rooflights and roof plant (`ac-condenser`).
 - **Landmarks:** a stack, `water-tank-tower` on a roof, lamp posts on a deck.
@@ -56,5 +58,6 @@ The courtyard, aprons and verges round a building, once its outside is done. The
 - **`facade()` dresses the outer face it finds from one inside point**, so a wall two masses share (a hall's wall that's a taller bay's side) gets its trims, pilasters included, on the wrong mass's inside. Dress each mass with its own call and inside point, leaving the shared wall out (the Shipyard Workshop). Its `palette` gives a building its own colors.
 - **Openings on one wall line may not overlap along it, even at different heights.** Put added openings, like vents, only in the line's free spans.
 - **`along()` centers its box on the line from a to b**, so half its thickness is under the line. Something laid on a sloped sheet made with it sits half the sheet's thickness higher.
+- **A wall with a lower room against its foot isn't found as outside above that room's roof** (`outsideFaces` tests at head height): skin that stretch by hand, as the welding shop does over its lean-to.
 - **Skins stand off the face**, never level with it, and stop at an opening's edge. Markings on a floor or deck go at least a centimeter above its top.
 - **Ids are lower-case letters, digits and dashes, and unique.** Generated pairs (two vents per ridge) need an index, not a direction that can come out the same.

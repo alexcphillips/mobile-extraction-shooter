@@ -1,0 +1,390 @@
+{
+  "formatVersion": 3,
+  "id": "fish-counter",
+  "name": "Fish counter",
+  "tags": ["store", "food"],
+  "colors": {
+    "tile": "#d8dcd6",
+    "grout": "#aab1ac",
+    "band": "#2f4f46",
+    "steel": "#a4abaf",
+    "steel-dark": "#565d62",
+    "ice": "#dfe9ec",
+    "fish": "#8b99a3",
+    "fish-dark": "#5d6b70",
+    "fillet": "#c98468",
+    "smoked": "#8a5a30",
+    "crate": "#a5804f",
+    "card": "#efece2"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [3, 0.1, 0.66],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0],
+      "size": [3, 0.74, 0.72],
+      "color": "tile"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.28, 0.361],
+      "size": [3, 0.012, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.46, 0.361],
+      "size": [3, 0.012, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.64, 0.361],
+      "size": [3, 0.012, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.32, 0.1, 0.36],
+      "size": [0.012, 0.74, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.99, 0.1, 0.36],
+      "size": [0.012, 0.74, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.66, 0.1, 0.36],
+      "size": [0.012, 0.74, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.33, 0.1, 0.36],
+      "size": [0.012, 0.74, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0.36],
+      "size": [0.012, 0.74, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.33, 0.1, 0.36],
+      "size": [0.012, 0.74, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.66, 0.1, 0.36],
+      "size": [0.012, 0.74, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.99, 0.1, 0.36],
+      "size": [0.012, 0.74, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.32, 0.1, 0.36],
+      "size": [0.012, 0.74, 0.006],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.76, 0.366],
+      "size": [3.02, 0.06, 0.014],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.08, 0.84, 0],
+      "size": [0.88, 0.18, 0.76],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.43, 0.84, -0.28],
+      "size": [2.14, 0.18, 0.2],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.43, 0.8, 0.06],
+      "size": [2.1, 0.13, 0.5],
+      "color": "ice",
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.43, 0.84, 0.365],
+      "size": [2.14, 0.12, 0.03],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-1.49, 0.84, 0.02],
+      "size": [0.03, 0.34, 0.7],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.63, 1.02, 0.02],
+      "size": [0.03, 0.16, 0.7],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-1.32, 0.928, 0.1],
+      "size": [0.1, 0.05, 0.34],
+      "color": "fish",
+      "collide": false,
+      "yaw": -7,
+      "pitch": 10,
+      "bulge": [0.02, 0.02, 0, 0.012, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-1.296, 0.967, -0.099],
+      "size": [0.12, 0.02, 0.08],
+      "color": "fish",
+      "collide": false,
+      "yaw": -7,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-1.14, 0.928, 0.1],
+      "size": [0.1, 0.05, 0.34],
+      "color": "fish",
+      "collide": false,
+      "yaw": 0,
+      "pitch": 10,
+      "bulge": [0.02, 0.02, 0, 0.012, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-1.14, 0.967, -0.1],
+      "size": [0.12, 0.02, 0.08],
+      "color": "fish",
+      "collide": false,
+      "yaw": 0,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.97, 0.928, 0.1],
+      "size": [0.1, 0.05, 0.34],
+      "color": "fish",
+      "collide": false,
+      "yaw": 7,
+      "pitch": 10,
+      "bulge": [0.02, 0.02, 0, 0.012, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.994, 0.967, -0.099],
+      "size": [0.12, 0.02, 0.08],
+      "color": "fish",
+      "collide": false,
+      "yaw": 7,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.74, 0.928, 0.1],
+      "size": [0.105, 0.05, 0.357],
+      "color": "fish-dark",
+      "collide": false,
+      "yaw": 4,
+      "pitch": 10,
+      "bulge": [0.02, 0.02, 0, 0.012, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.755, 0.967, -0.109],
+      "size": [0.126, 0.02, 0.084],
+      "color": "fish-dark",
+      "collide": false,
+      "yaw": 4,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.58, 0.928, 0.1],
+      "size": [0.105, 0.05, 0.357],
+      "color": "fish-dark",
+      "collide": false,
+      "yaw": -5,
+      "pitch": 10,
+      "bulge": [0.02, 0.02, 0, 0.012, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.562, 0.967, -0.109],
+      "size": [0.126, 0.02, 0.084],
+      "color": "fish-dark",
+      "collide": false,
+      "yaw": -5,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.935, 0],
+      "size": [0.13, 0.035, 0.17],
+      "color": "fillet",
+      "collide": false,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.901, 0.2],
+      "size": [0.13, 0.035, 0.17],
+      "color": "fillet",
+      "collide": false,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.17, 0.935, 0],
+      "size": [0.13, 0.035, 0.17],
+      "color": "fillet",
+      "collide": false,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.17, 0.901, 0.2],
+      "size": [0.13, 0.035, 0.17],
+      "color": "fillet",
+      "collide": false,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [0.16, 0.91, 0.08],
+      "size": [0.42, 0.1, 0.34],
+      "color": "crate",
+      "collide": false,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [0.06, 1, 0.08],
+      "size": [0.07, 0.04, 0.3],
+      "color": "smoked",
+      "collide": false,
+      "pitch": 10,
+      "bulge": [0.015, 0.015, 0, 0.01, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 1, 0.08],
+      "size": [0.07, 0.04, 0.3],
+      "color": "smoked",
+      "collide": false,
+      "pitch": 10,
+      "bulge": [0.015, 0.015, 0, 0.01, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 1, 0.08],
+      "size": [0.07, 0.04, 0.3],
+      "color": "smoked",
+      "collide": false,
+      "pitch": 10,
+      "bulge": [0.015, 0.015, 0, 0.01, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-1.14, 0.95, 0.325],
+      "size": [0.12, 0.09, 0.008],
+      "color": "card",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [-0.66, 0.95, 0.325],
+      "size": [0.12, 0.09, 0.008],
+      "color": "card",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.95, 0.325],
+      "size": [0.12, 0.09, 0.008],
+      "color": "card",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [0.16, 0.95, 0.325],
+      "size": [0.12, 0.09, 0.008],
+      "color": "card",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 1.02, -0.28],
+      "size": [0.3, 0.07, 0.16],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 1.09, -0.28],
+      "size": [0.28, 0.015, 0.18],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 1.02, -0.24],
+      "size": [0.2, 0.03, 0.28],
+      "color": "card",
+      "collide": false
+    },
+    {
+      "type": "lootSpawn",
+      "id": "loose",
+      "pos": [0.92, 1.02, 0.2],
+      "mix": {
+        "tables": {
+          "register": 1,
+          "household": 1
+        }
+      },
+      "chance": 0.3
+    }
+  ]
+}

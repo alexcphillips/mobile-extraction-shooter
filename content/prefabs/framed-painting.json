@@ -1,0 +1,66 @@
+{
+  "formatVersion": 3,
+  "id": "framed-painting",
+  "name": "Framed painting",
+  "tags": ["office", "home", "wall"],
+  "colors": {
+    "frame": "#8f7440",
+    "sky": "#b9b79f",
+    "sea": "#51707a",
+    "hill": "#5f6650",
+    "hull": "#4a3428",
+    "sail": "#d9d2bd"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 1.25, 0.025],
+      "size": [1.7, 1.1, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.32, 0.055],
+      "size": [1.54, 0.96, 0.012],
+      "color": "sky",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.32, 0.066],
+      "size": [1.54, 0.36, 0.01],
+      "color": "sea",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.44, 1.6, 0.076],
+      "size": [0.66, 0.2, 0.01],
+      "color": "hill",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 1.8, 0.076],
+      "size": [0.36, 0.14, 0.01],
+      "color": "hill",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 1.6, 0.076],
+      "size": [0.3, 0.05, 0.01],
+      "color": "hull",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 1.65, 0.076],
+      "size": [0.12, 0.3, 0.01],
+      "color": "sail",
+      "collide": false
+    }
+  ]
+}

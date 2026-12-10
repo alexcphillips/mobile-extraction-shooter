@@ -2,7 +2,8 @@
 // the hotel and the supermarket, then along the plaza's east edge (docs/features/maps/
 // calder.md → Minor places). Its draw is the route: plant, dumpsters and dead vehicles reach
 // out from alternate sides so nothing sees down its length, and a brick yard wall keeps it an
-// alley where the plaza would otherwise open it up. Map meters.
+// alley where the plaza would otherwise open it up. Nothing electrical stands in the roadway
+// (the user's call): it's plant, and belongs against a wall. Map meters.
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
 
 const BRICK = '#7d5646';
@@ -20,13 +21,13 @@ export function alley(street) {
   };
   // between the hotel and the market, north to south: west, east, west, east
   put('transformer-enclosure', 214.2, 90.4);
-  put('transformer-enclosure', 218, 90.4);
+  put('scaffold-bay', 217.75, 90.4);
   put('switchgear-cabinet', 214, 95, 90);
   put('dumpster', 226.6, 100.4);
   put('dumpster', 222.4, 100.6, 4);
   put('crate-pallet', 225, 100.2);
   put('tire-stack', 227.2, 102);
-  put('box-van', 218.2, 117.4, 78, { colors: { paint: '#b7b2a6', box: '#a9a59a' } });
+  put('box-van', 220, 117.4, 78, { colors: { paint: '#b7b2a6', box: '#a9a59a' } });
   put('crate-pallet', 213.6, 116.4, 90);
   put('dumpster', 226.6, 124.6);
   put('dumpster', 222.4, 124.4, -5);
@@ -54,8 +55,8 @@ export function alley(street) {
   put('crate-pallet', 224.6, 124.6, 90);
   put('crate-pallet', 224.5, 163.4, 90);
   put('crate-pallet', 215.45, 140.4, 90);
-  put('switchgear-cabinet', 217.4, 140.4);
-  put('transformer-enclosure', 220.3, 140.6);
+  put('dumpster', 217.4, 140.4);
+  put('dumpster', 220.6, 140.6, 4);
   put('scaffold-bay', 222.2, 148);
   put('scaffold-bay', 225.4, 148);
   put('crate-pallet', 215.45, 165.4, 90);
@@ -66,7 +67,7 @@ export function alley(street) {
   put('crate-pallet', 225, 173.6, 90);
   put('steel-stock-rack', 226.8, 168, 90);
   put('crate-pallet', 215.45, 184.4, 90);
-  put('transformer-enclosure', 217.7, 184.4);
-  put('switchgear-cabinet', 220.6, 184.6);
+  put('scaffold-bay', 217.75, 184.4);
+  put('scaffold-bay', 220.8, 184.4);
   return group('Service Alley', nodes);
 }

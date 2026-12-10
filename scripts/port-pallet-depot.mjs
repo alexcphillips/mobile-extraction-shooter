@@ -139,7 +139,7 @@ export function palletDepot({ C }) {
   put('desk-with-lamp', -6.5, 4.9, 'manager-desk', 180, G);
   put('office-chair', -6.5, 4.0, 'manager-chair', 0, G);
   put('filing-cabinet', -10.1, -1.4, 'manager-files-1', 90, G);
-  put('notice-board', -7.5, -1.85, 'manager-board', 0, G + 1.2);
+  put('notice-board', -7.5, -1.85, 'manager-board', 0, G);
 
   // ---------------------------------------------------------------- the yard
   // pallet stacks in staggered blocks, the gate's way and the doors kept clear

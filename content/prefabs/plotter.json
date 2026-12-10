@@ -1,0 +1,91 @@
+{
+  "formatVersion": 3,
+  "id": "plotter",
+  "name": "Plotter",
+  "tags": ["office", "electronics"],
+  "colors": {
+    "body": "#b9bec0",
+    "shade": "#8d9498",
+    "dark": "#343a40",
+    "screen": "#6fb0c4",
+    "paper": "#ece9df",
+    "ink": "#4a6d86",
+    "ink2": "#8a6a4a"
+  },
+  "front": 0,
+  "nodes": [
+    { "type": "box", "pos": [0, 0.75, 0], "size": [1.7, 0.36, 0.5], "color": "body" },
+    {
+      "type": "box",
+      "pos": [0, 1.11, -0.05],
+      "size": [1.6, 0.05, 0.38],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 1.11, 0.17],
+      "size": [0.28, 0.03, 0.12],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.68, 0.2],
+      "size": [1.3, 0.07, 0.12],
+      "color": "paper",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.72, 0.06, 0], "size": [0.08, 0.69, 0.1], "color": "dark" },
+    {
+      "type": "box",
+      "pos": [-0.72, 0, 0],
+      "size": [0.1, 0.06, 0.66],
+      "color": "dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.72, 0.06, 0], "size": [0.08, 0.69, 0.1], "color": "dark" },
+    {
+      "type": "box",
+      "pos": [0.72, 0, 0],
+      "size": [0.1, 0.06, 0.66],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.28, 0.262],
+      "size": [1.1, 0.55, 0.012],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.36, 0.27],
+      "size": [0.9, 0.02, 0.008],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.46, 0.27],
+      "size": [0.5, 0.22, 0.008],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 0.48, 0.27],
+      "size": [0.28, 0.14, 0.008],
+      "color": "ink2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.05],
+      "size": [1.4, 0.05, 0.4],
+      "color": "shade",
+      "collide": false
+    }
+  ]
+}

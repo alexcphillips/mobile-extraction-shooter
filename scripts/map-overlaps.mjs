@@ -17,7 +17,12 @@
 //   floor     something's bottom sits inside a floor slab (no thicker than 0.6 m, and wider
 //             than it's thick both ways, so a wall's strip over a window isn't one) that it
 //             stands over: a prop or wall sunk into the floor. The editor's joint rule lets
-//             small ones pass as overlaps, so it's checked here on its own.
+//             small ones pass as overlaps, so it's checked here on its own. A placed prefab
+//             counts with its bottom level with the slab's too, or under it, as furniture
+//             set at the ground in a raised floor is (walls, posts and steps go down through
+//             a floor, so they don't); and so does one standing in a floor that's drawn and
+//             doesn't collide (the user's report, 2026-12-09: a guardhouse's drawn floor
+//             stood 0.3 m over the ground everything in it, players too, stood on)
 //   ground    the ground up through a floor slab, where nothing stands at its height and no
 //             roof is over it (an underground room); or a placed prefab sunk below the lowest
 //             ground under it (nature and rail prefabs left out). Holes in the terrain don't
@@ -38,7 +43,8 @@
 //             ends inside another's wall is a butt joint (a skybridge, a mezzanine's edge)
 //             and passes. The overlap row above lets thin parts cut each other as joints (a
 //             wall, 0.2 m, is under JOINT), which is right for the corners inside one
-//             building and never between two (the user's reports, 2026-12-02: huts and sheds
+//             building and never between two, nor a fence panel through a building's wall
+//             (the user's report: a fence in the Radio Hut; huts and sheds
 //             set a meter into each other passed both that and `inside`).
 //   bare      a building with no floor under part of it: footprint cells (as `inside` finds
 //             them) with no flat surface (a floor slab, deck, paving, a raised base; drawn or
@@ -51,11 +57,15 @@
 //             box (solid or not) whose top is level with the ground inside it, where the
 //             terrain's triangles lie in its face (the user's report, 2026-12-04: the
 //             shore's faces against the flat triangle of each land-corner cell)
+//   crack, decor, inwall   walls or floor pieces that nearly meet, wall decor cut by a floor
+//             or ceiling, and furniture reaching into a wall (mapkit/joins.mjs; the user's
+//             notes, 2026-12-10)
 // Exits 1 if any map has a problem. Detail: docs/tech/editors.md → Overlap check.
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { importTs, readContent, SHARED } from './mapkit/import-ts.mjs';
+import { joinRows } from './mapkit/joins.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 /** Deeper than this into a floor or the ground counts (as the editor's 5 cm). */
@@ -115,6 +125,47 @@ function sunkInFloor(s, f) {
   return lib.solidsOverlap(s, f, SINK, 0);
 }
 
+/** Prefabs that go down through a floor, or lie in one, by what they are. */
+const THROUGH = ['nature', 'rail', 'structure', 'stairs', 'fence'];
+
+/** A placed prefab's lowest solid, if `f` (a floor: x, z, yaw, hx, hz, y0, y1) is round its foot and it stands up out of it. */
+function footIn(solids, f) {
+  const h = f.y1 - f.y0;
+  if (h > SLAB || 2 * Math.min(f.hx, f.hz) <= h) return null;
+  const low = Math.min(...solids.map((s) => s.y0));
+  if (low < f.y0 - SLAB || low >= f.y1 - SINK) return null;
+  return (
+    solids.find(
+      (s) => s.y0 < low + 0.01 && s.y1 > f.y1 + 0.01 && lib.solidsOverlap(s, f, SINK, 0),
+    ) ?? null
+  );
+}
+
+/** The map's own boxes drawn as floors that don't collide (a meter or more both ways, upright). */
+function drawnFloors(map) {
+  const out = [];
+  const walk = (nodes, o, path) =>
+    nodes.forEach((n, i) => {
+      if (n.pitch || n.roll) return;
+      const c = Math.cos(o.yaw);
+      const s = Math.sin(o.yaw);
+      const [px, py, pz] = n.pos ?? [0, 0, 0];
+      const g = {
+        x: o.x + px * c + pz * s,
+        y: o.y + py,
+        z: o.z - px * s + pz * c,
+        yaw: o.yaw + ((n.yaw ?? 0) * Math.PI) / 180,
+      };
+      if (n.type === 'group') return walk(n.nodes, g, [...path, i]);
+      if (n.type !== 'box' || n.collide !== false || n.invisible) return;
+      const [w, h, d] = n.size;
+      if (Math.min(w, d) < 1) return;
+      out.push({ ...g, hx: w / 2, hz: d / 2, y0: g.y, y1: g.y + h, path: [...path, i] });
+    });
+  walk(map.nodes, { x: 0, y: 0, z: 0, yaw: 0 }, []);
+  return out;
+}
+
 /**
  * Every problem in a map file's JSON (as on disk), as rows { kind, a, b?, at }.
  * @param {object} raw
@@ -163,6 +214,30 @@ export function checkMap(raw, id) {
         flagged.add(key);
         break;
       }
+    }
+  }
+
+  // A placed prefab with its foot in a floor, level with it or under it: the map's solid
+  // slabs (not the parts of another prefab), and its drawn ones.
+  const floors = drawnFloors(map);
+  for (const p of placed) {
+    if (nodeAt(map, p.path)?.type !== 'box') continue;
+    for (const s of p.solids) floors.push({ ...s, path: p.path });
+  }
+  for (const p of placed) {
+    const n = nodeAt(map, p.path);
+    if (n?.type !== 'prefab' || !p.solids.length) continue;
+    const pf = prefabs.get(n.prefab);
+    if (pf?.tags?.some((t) => THROUGH.includes(t))) continue;
+    for (const f of floors) {
+      const r = Math.hypot(f.hx, f.hz);
+      if (p.maxX < f.x - r || p.minX > f.x + r || p.maxZ < f.z - r || p.minZ > f.z + r) continue;
+      const key = [p.path.join('.'), f.path.join('.')];
+      if (flagged.has(key.join('|')) || flagged.has(key.reverse().join('|'))) continue;
+      const s = footIn(p.solids, f);
+      if (!s) continue;
+      rows.push({ kind: 'floor', a: p.path, b: f.path, at: at(mid(s, f)), depth: f.y1 - s.y0 });
+      flagged.add(key.join('|'));
     }
   }
 
@@ -217,6 +292,7 @@ export function checkMap(raw, id) {
   rows.push(...flicker(map, prefabs, ground));
   rows.push(...insideBuildings(map, placed));
   rows.push(...canopies(map, prefabs, placed));
+  rows.push(...joinRows(lib, map, prefabs));
   return { map, rows };
 }
 
@@ -505,6 +581,34 @@ function through(s, t) {
   return false;
 }
 
+/** Several slim solids that stand in one thin upright run (a fence panel), as one solid. */
+function panelOf(solids) {
+  if (solids.length < 4) return null;
+  const { x: ox, z: oz, yaw } = solids[0];
+  const [c, n] = [Math.cos(yaw), Math.sin(yaw)];
+  let [x0, x1, z0, z1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity, Infinity, -Infinity];
+  for (const s of solids) {
+    if (Math.abs(Math.sin(s.yaw - yaw)) > 0.01) return null;
+    const [x, z] = [(s.x - ox) * c - (s.z - oz) * n, (s.x - ox) * n + (s.z - oz) * c];
+    const flip = Math.abs(Math.cos(s.yaw - yaw)) < 0.5;
+    const [hx, hz] = flip ? [s.hz, s.hx] : [s.hx, s.hz];
+    [x0, x1] = [Math.min(x0, x - hx), Math.max(x1, x + hx)];
+    [z0, z1] = [Math.min(z0, z - hz), Math.max(z1, z + hz)];
+    [y0, y1] = [Math.min(y0, s.y0), Math.max(y1, s.y1)];
+  }
+  if (Math.min(x1 - x0, z1 - z0) > THIN || y1 - y0 < 1) return null;
+  const [mx, mz] = [(x0 + x1) / 2, (z0 + z1) / 2];
+  return {
+    ...solids[0],
+    x: ox + mx * c + mz * n,
+    z: oz - mx * n + mz * c,
+    hx: (x1 - x0) / 2,
+    hz: (z1 - z0) / 2,
+    y0,
+    y1,
+  };
+}
+
 /** The grid the building footprints are drawn on, in meters. */
 const CELL = 0.5;
 
@@ -677,6 +781,21 @@ function insideBuildings(map, placed) {
       }
       if (hit) rows.push({ kind: 'clash', ...hit });
     }
+  // a fence (a prefab of many slim parts in one thin run) through another building's wall: no
+  // one of its pales goes through, so it's tested as the one panel it is
+  const walls = placed.filter((p) => nodeAt(p.path)?.type === 'wall');
+  for (const p of placed) {
+    if (nodeAt(p.path)?.type !== 'prefab') continue;
+    const panel = panelOf(p.solids);
+    if (!panel) continue;
+    const own = buildingOf(p.path);
+    for (const w of walls) {
+      if (p.maxX < w.minX || w.maxX < p.minX || p.maxZ < w.minZ || w.maxZ < p.minZ) continue;
+      if (buildingOf(w.path) === own) continue;
+      const hit = w.solids.find((t) => clashes(panel, t));
+      if (hit) rows.push({ kind: 'clash', a: p.path, b: w.path, at: at(mid(panel, hit)) });
+    }
+  }
   // bare floors: every flat box near the ground (drawn or solid, not tilted), in the world
   const flats = [];
   const walk = (nodes, ox, oz, oy, yaw) => {
@@ -769,6 +888,9 @@ const ORDER = [
   'ground',
   'flicker',
   'canopy',
+  'crack',
+  'decor',
+  'inwall',
 ];
 
 /** One short table: counts by kind, then up to `limit` rows of each. */

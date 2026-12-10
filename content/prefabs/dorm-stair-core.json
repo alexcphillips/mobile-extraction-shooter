@@ -6,13 +6,10 @@
   "colors": {
     "wall": "#b0a898",
     "tread": "#6e5038",
-    "worn": "#9b7a58",
-    "gap": "#2b211a",
     "rail": "#5a3f28",
     "iron": "#2f3134",
     "skirt": "#4e3a28",
     "dado": "#857c6d",
-    "patch": "#cfc7b6",
     "bulb": "#f3e6b0"
   },
   "nodes": [
@@ -46,153 +43,6 @@
       "pos": [0, 0, 6.06],
       "size": [1.8, 3.6, 0.12],
       "color": "wall"
-    },
-    {
-      "type": "box",
-      "pos": [-0.05, 0.18, 0.05],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 0.36, 0.35],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 0.54, 0.65],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.05, 0.72, 0.95],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 0.9, 1.25],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 1.08, 1.55],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.05, 1.26, 1.85],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 1.44, 2.15],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 1.62, 2.45],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.05, 1.8, 2.75],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 1.98, 3.05],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 2.16, 3.35],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.05, 2.34, 3.65],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 2.52, 3.95],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 2.7, 4.25],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.05, 2.88, 4.55],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 3.06, 4.85],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 3.24, 5.15],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.05, 3.42, 5.45],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.05, 3.6, 5.75],
-      "size": [0.7, 0.008, 0.09],
-      "color": "worn",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.62, 1.26, 1.95],
-      "size": [0.28, 0.008, 0.2],
-      "color": "gap",
-      "collide": false
     },
     {
       "type": "box",
@@ -282,27 +132,6 @@
       "size": [0.01, 0.8575, 6.3],
       "color": "dado",
       "pitch": -30.964,
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.893, 4.4, 4.8],
-      "size": [0.01, 0.5, 0.7],
-      "color": "patch",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.893, 3.3, 1.6],
-      "size": [0.01, 0.35, 0.5],
-      "color": "patch",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.893, 5.6, 5.4],
-      "size": [0.01, 0.4, 0.8],
-      "color": "patch",
       "collide": false
     },
     {

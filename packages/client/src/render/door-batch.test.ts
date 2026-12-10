@@ -40,6 +40,38 @@ function ownPoints(mesh: THREE.Mesh): number[] {
   return out;
 }
 
+describe('doorknobs', () => {
+  const at = (view: ReturnType<typeof buildMap>, i: number): THREE.Vector3 => {
+    const m = new THREE.Matrix4();
+    view.knobs!.getMatrixAt(i, m);
+    return new THREE.Vector3().setFromMatrixPosition(m);
+  };
+
+  it('puts one on each side of a door, by its free edge, and swings with it', () => {
+    const view = buildMap(map);
+    expect(view.knobs!.count).toBe(4);
+    // Door a: 1 m wide at the origin, hinged at −x.
+    expect(at(view, 0).toArray()).toEqual([expect.closeTo(0.41), 1, expect.closeTo(0.025)]);
+    expect(at(view, 1).toArray()).toEqual([expect.closeTo(0.41), 1, expect.closeTo(-0.025)]);
+    const still = at(view, 2);
+    updateDoors(view, [{ open: true }, { open: false }], 1);
+    // Open into +z: the free edge swings out there, and its +z face turns to −x.
+    expect(at(view, 0).x).toBeCloseTo(-0.525);
+    expect(at(view, 0).z).toBeCloseTo(0.91);
+    expect(at(view, 2)).toEqual(still);
+  });
+
+  it('hides them with a door that is gone', () => {
+    const view = buildMap(map);
+    updateDoors(view, [{ open: false, gone: true }, { open: false }], 1 / 60);
+    const m = new THREE.Matrix4();
+    view.knobs!.getMatrixAt(0, m);
+    expect(m.determinant()).toBe(0);
+    view.knobs!.getMatrixAt(2, m);
+    expect(m.determinant()).toBeCloseTo(1);
+  });
+});
+
 describe('doors at rest, merged (2026-11-07)', () => {
   it('draws the doors at rest as one mesh, where each would be, and a moving one by itself', () => {
     const view = buildMap(map);

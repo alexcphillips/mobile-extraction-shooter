@@ -1,0 +1,273 @@
+{
+  "formatVersion": 3,
+  "id": "freezer-suit-rail",
+  "name": "Freezer suit rail",
+  "tags": ["industrial"],
+  "front": 0,
+  "colors": {
+    "frame": "#6d757b",
+    "suit": "#3a4f66",
+    "suit-dark": "#2f4154",
+    "tape": "#c8ccc6",
+    "boot": "#2b2d30"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.98, 0, 0.3],
+      "size": [0.05, 2, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.98, 0, 0.3],
+      "size": [0.06, 0.04, 0.5],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.98, 0, 0.3],
+      "size": [0.05, 2, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.98, 0, 0.3],
+      "size": [0.06, 0.04, 0.5],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.94, 0.3],
+      "size": [1.96, 0.05, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.28, 0.3],
+      "size": [1.92, 0.04, 0.42],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 1.18, 0.3],
+      "size": [0.36, 0.66, 0.24],
+      "color": "suit",
+      "collide": false,
+      "top": [0.42, 0.16]
+    },
+    {
+      "type": "box",
+      "pos": [-0.82, 0.5, 0.3],
+      "size": [0.16, 0.7, 0.18],
+      "color": "suit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.5, 0.3],
+      "size": [0.16, 0.7, 0.18],
+      "color": "suit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 1.3, 0.425],
+      "size": [0.37, 0.06, 0.01],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 1.84, 0.3],
+      "size": [0.03, 0.12, 0.03],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 1.18, 0.3],
+      "size": [0.36, 0.66, 0.24],
+      "color": "suit-dark",
+      "collide": false,
+      "top": [0.42, 0.16]
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.5, 0.3],
+      "size": [0.16, 0.7, 0.18],
+      "color": "suit-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0.5, 0.3],
+      "size": [0.16, 0.7, 0.18],
+      "color": "suit-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 1.3, 0.425],
+      "size": [0.37, 0.06, 0.01],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 1.84, 0.3],
+      "size": [0.03, 0.12, 0.03],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 1.18, 0.3],
+      "size": [0.36, 0.66, 0.24],
+      "color": "suit",
+      "collide": false,
+      "top": [0.42, 0.16]
+    },
+    {
+      "type": "box",
+      "pos": [0.14, 0.5, 0.3],
+      "size": [0.16, 0.7, 0.18],
+      "color": "suit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0.5, 0.3],
+      "size": [0.16, 0.7, 0.18],
+      "color": "suit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 1.3, 0.425],
+      "size": [0.37, 0.06, 0.01],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 1.84, 0.3],
+      "size": [0.03, 0.12, 0.03],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 1.18, 0.3],
+      "size": [0.36, 0.66, 0.24],
+      "color": "suit-dark",
+      "collide": false,
+      "top": [0.42, 0.16]
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.5, 0.3],
+      "size": [0.16, 0.7, 0.18],
+      "color": "suit-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.82, 0.5, 0.3],
+      "size": [0.16, 0.7, 0.18],
+      "color": "suit-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 1.3, 0.425],
+      "size": [0.37, 0.06, 0.01],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 1.84, 0.3],
+      "size": [0.03, 0.12, 0.03],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.82, 0.04, 0.32],
+      "size": [0.11, 0.24, 0.28],
+      "color": "boot",
+      "collide": false,
+      "lean": [0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.62, 0.04, 0.32],
+      "size": [0.11, 0.24, 0.28],
+      "color": "boot",
+      "collide": false,
+      "lean": [0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.34, 0.04, 0.32],
+      "size": [0.11, 0.24, 0.28],
+      "color": "boot",
+      "collide": false,
+      "lean": [0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0.04, 0.32],
+      "size": [0.11, 0.24, 0.28],
+      "color": "boot",
+      "collide": false,
+      "lean": [0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0.14, 0.04, 0.32],
+      "size": [0.11, 0.24, 0.28],
+      "color": "boot",
+      "collide": false,
+      "lean": [0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0.34, 0.04, 0.32],
+      "size": [0.11, 0.24, 0.28],
+      "color": "boot",
+      "collide": false,
+      "lean": [0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.04, 0.32],
+      "size": [0.11, 0.24, 0.28],
+      "color": "boot",
+      "collide": false,
+      "lean": [0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0.82, 0.04, 0.32],
+      "size": [0.11, 0.24, 0.28],
+      "color": "boot",
+      "collide": false,
+      "lean": [0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.28],
+      "size": [2, 1.98, 0.5],
+      "color": "suit",
+      "invisible": true
+    }
+  ]
+}

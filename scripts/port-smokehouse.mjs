@@ -3,7 +3,7 @@
 // the only place on the map that deals in fish. In its own frame (x along the road, z across
 // it, the road on +z, origin the lot's middle), on the scrap yard's 20 × 14 m lot:
 //
-// - The shop (front west): the counter, the display case, the chest freezer, the price board; the door to the road, the shop
+// - The shop (front west): the counter, the chest freezer, the price board; the door to the road, the shop
 //   window; a door through to the packing room.
 // - The packing room (behind it): the filleting tables, fish boxes, the scale; a stair up the
 //   west wall to the loft, a wide door to the yard, a door into the first kiln.
@@ -49,8 +49,7 @@ export const SMOKE_ROOMS = [
   { r: [-10, 2, -3.5, 7], yb: 0, yt: G }, // shop
   { r: [-10, -7, -1, 2], yb: 0, yt: G }, // packing room
   { r: [-10, -7, -1, 2], yb: G, yt: LOFT }, // loft
-  { r: [-1, -7, 3, -2.5], yb: 0, yt: KILN }, // kiln 1
-  { r: [3, -7, 7, -2.5], yb: 0, yt: KILN }, // kiln 2
+  { r: [-1, -7, 7, -2.5], yb: 0, yt: KILN }, // the kilns, one room
 ];
 
 export function smokehouse({ C, id }) {
@@ -79,9 +78,8 @@ export function smokehouse({ C, id }) {
         { axis: 'z', c: -1, at: 0.6, w: 1.2, y: G, h: 2 },
         { axis: 'x', c: 2, at: -7.5, w: 1.2, y: G + 0.9, h: 1, glass },
         { axis: 'x', c: -7, at: -3.5, w: 1.6, y: G + 0.8, h: 1, glass },
-        // the kilns: each a door to the yard
-        { axis: 'x', c: -2.5, at: 1, w: 1.3, y: 0, h: 2.2, door: door('Kiln 1') },
-        { axis: 'x', c: -2.5, at: 5, w: 1.3, y: 0, h: 2.2, door: door('Kiln 2') },
+        // the kilns: their door to the yard
+        { axis: 'x', c: -2.5, at: 5, w: 1.3, y: 0, h: 2.2, door: door('Kilns') },
       ],
       inside: '#8a8478',
       outside: L.wash,
@@ -112,12 +110,12 @@ export function smokehouse({ C, id }) {
   out.push(...r.nodes);
 
   // ---------------------------------------------------------------- the shop
-  put('shop-counter', -6.2, 4.0, 'counter');
-  put('display-case', -8.75, 4.0, 'display');
-  put('fridge-v2', -4.35, 2.8, 'shop-fridge');
-  put('retail-wall-shelf', -3.88, 5.1, 'shop-shelf', -90);
+  // the iced fish counter, the register on its serving end, facing the clerk
+  // counter against the east wall, the customers' floor clear (the user: it felt cramped)
+  put('fish-counter', -5.13, 3.6, 'counter');
+  put('cash-register', -3.88, 3.55, 'till', 180, 1.02);
   // the chest freezer by the door for the frozen packs, the price board over the counter
-  put('chest-freezer', -9.5, 6.0, 'shop-freezer', 90);
+  put('chest-freezer', -9.5, 4.2, 'shop-freezer', 90);
   put('menu-board', -8.0, 2.11, 'menu', 0, 1.75);
 
   // ---------------------------------------------------------------- the packing room
@@ -125,7 +123,7 @@ export function smokehouse({ C, id }) {
   put('filleting-table', -5.0, -3.0, 'fillet-2', 90);
   put('fish-box-stack', -2.0, -6.2, 'boxes-1');
   put('fish-box-stack', -3.3, -6.2, 'boxes-2');
-  put('platform-scale', -2.0, -2.0, 'scale', -90);
+  put('filleting-table', -1.55, -2.4, 'fillet-3', 90);
   put('ibc-tote', -7.4, -6.3, 'brine');
   put('metal-shelving', -7.6, 1.6, 'packing-shelf', 180);
 
@@ -143,14 +141,11 @@ export function smokehouse({ C, id }) {
     [3, 4.1, 5.9],
   ].entries()) {
     // the hearth at the back, the trolleys on smoke
-    out.push(ided(`${id}-hearth-${k + 1}`, box(x0 + 0.6, -6.85, x0 + 3.4, -6.2, 0, 0.4, L.brick)));
-    out.push(
-      ided(`${id}-embers-${k + 1}`, drawn(x0 + 0.8, -6.8, x0 + 3.2, -6.3, 0.4, 0.43, '#5a2a1e')),
-    );
+    put('smoke-hearth', x0 + 2, -6.53, `hearth-${k + 1}`);
     put('smoking-trolley', t1, -5.4, `kiln-${k + 1}-trolley-1`);
     put('smoking-trolley', t2, -5.4, `kiln-${k + 1}-trolley-2`);
   }
-  put('smoking-trolley', 6.3, -3.6, 'kiln-2-trolley-3', 90);
+  put('smoking-trolley', 6.3, -3.6, 'kiln-2-trolley-3', -90);
 
   // ---------------------------------------------------------------- the yard
   // its surface round the buildings; its brick wall, the gate to the road, the back gap
@@ -183,13 +178,10 @@ export function smokehouse({ C, id }) {
   wall('back', 7.1, -7.0, 7.9, -6.75);
   for (const [k, x] of [2.0, 5.0].entries())
     out.push(ided(`${id}-gatepost-${k + 1}`, box(x - 0.2, 6.75, x + 0.2, 7.1, 0, 2.2, L.brick)));
-  // the van in from the gate, the woodshed for the oak, the ice machine, boxes
-  put('box-van', 7.7, 2.2, 'van', 0, 0, { colors: { paint: L.white, stripe: L.green } });
+  // the woodshed for the oak; the ice machine on the east wall, clear of the passage to the
+  // back gap (the yard's middle clear: the user's call)
   put('woodshed', -1.0, 5.2, 'woodshed', 180);
-  put('ice-machine', 9.05, -4.3, 'ice', -90);
-  put('fish-box-stack', 1.6, 0.6, 'yard-boxes-1');
-  put('fish-box-stack', 2.9, 0.6, 'yard-boxes-2');
-  put('fish-box-stack', 4.6, 3.6, 'yard-boxes-3', 90);
+  put('ice-machine', 9.05, 1.2, 'ice', -90);
 
   out.push(...smokehouseOutside({ id, nodes: out }));
   return out;
@@ -266,8 +258,12 @@ function smokehouseOutside({ id, nodes }) {
   }
   const faces = outsideFaces(nodes, SMOKE_ROOMS, [L.wash]);
   // the kilns' outer corners, brick round the walls' ends
-  for (const z of [-7, -2.5])
-    put(drawn(6.87, z - 0.13, 7.13, z + 0.13, 0, KILN, L.brick), 'corner');
+  // (short of their inside faces, 0.1 in, or they show in the room)
+  for (const [z0, z1] of [
+    [-7.13, -6.91],
+    [-2.59, -2.37],
+  ])
+    put(drawn(6.91, z0, 7.13, z1, 0, KILN, L.brick), 'corner');
   // the shopfront: the green fascia over the door and window, FRESH FISH on it
   const front = faces.find((f) => !f.alongZ && f.s > 0 && f.c > 6);
   if (front) {

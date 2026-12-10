@@ -41,7 +41,7 @@ Co-op, weekly challenges, the flea market and trading are post-v1.
   - Claude drafts a one-page brief (points of interest, extractions, routes, key rooms) and a rough first version as data; the user reshapes it in the map editor, and Claude fixes the editor where it gets in the way (the user's call, 2026-10-30).
   - What the map needs that isn't built: enemy spawns kept away from the player's spawn, doors fitted into a wall's gap, **vaulting through standard-height windows** (design.md → Movement; the user's request, 2026-10-30: a simple scripted move, no complicated animation).
 - [ ] **19c. The first content set.**
-  - Items, prefabs, loot tables, enemies and a boss, quests and vendors, fitted to the map.
+  - Items, prefabs, loot tables, enemies and a boss, and vendors, fitted to the map. Quests have their own section (Quests).
 - [ ] **20. Polish and v1 release.**
   - Performance pass on the phone, balance pass, bug fixes.
   - Deploy, install from the home screen, play-test with a friend.
@@ -123,11 +123,48 @@ The design is [hangar.md](hangar.md). The material items and loot tables are the
 
 - [ ] **Wipe prod before H4 ships** (no users yet): stored pages and vaults are reshaped on load, but a full old stash could fail its check.
 
+## More Hangar modules (planned 2026-12-09 with the user)
+What each is for and gives is in [hangar.md](hangar.md) → More modules. They don't depend on each other, but HM-2 waits for scav runs.
+
+- [ ] **HM-1. Firing range.** A small flat map with targets at several distances, entered from the Hangar; a picker for the gun and its attachments by module level; nothing kept from it (no result sent to the server).
+- [ ] **HM-2. Scav quarters.** Built **only after the game's own scav runs are** (SR-1, Scav runs). **Verify the requirements with the user first:** what each level costs and gives. Their idea: shorter waits, and possibly better gear for the player's scav.
+- [ ] **HM-3. Trophy wall.** A page of slots and counters, items given up through the server, and what cosmetics it unlocks (ask the user; the game has none yet).
+- [ ] **HM-4. Training room.** **Confirm with the user first:** it breaks the rule that the Hangar never changes your character. Then settle the perks and build them in the sim. Starting points:
+
+  | Perk | Gain | Cost |
+  |---|---|---|
+  | Pack mule | Weight slows you from 32 kg | Shorter sprint |
+  | Marksman | Longer held breath | Slower stamina refill |
+  | Light foot | Quieter steps | Weight slows you from 20 kg |
+  | Runner | Longer sprint | Louder steps |
+
+## The Operations board (planned 2026-12-09 with the user)
+Loot buys something that happens in your next raid. The rules, and Manhunt's design, are in [hangar.md](hangar.md) → The Operations board. **Manhunt is agreed; the other events aren't yet.**
+
+- [ ] **OP-1. Verify the other events with the user, first.** No code. Go through the table below one at a time: keep, change or cut, and what each costs. Also confirm: at most two operations a raid with unused ones refunded, how that works when several players in a lobby pay, and which Power grid level unlocks what. Write the answers into hangar.md, then split OP-5 to fit.
+
+  | Event | Map | What you start | Why it's fair |
+  |---|---|---|---|
+  | Supply drop | Any | Fire a flare at one of several fixed drop points; a crate lands after a delay | Seen and heard by all, never near a spawn or extraction |
+  | Bank job | Calder | Cut into the deposit room: slow, the alarm ringing | You're stuck there while anyone can come; the key stays the quick, quiet way in |
+  | Crack the container | Port | Cut open a sealed container in the Container Yard | As the Bank job, but in the open with many angles |
+  | Call out Jug | Port | Sound a horn at a fixed spot; Jug comes to guard a cache there | He stays at that spot, so others can avoid him |
+  | Ship's safe | Port | Start a timed safe on the cargo ship, which alerts the Captain's crew | The crew never leaves the ship, so only people aboard are affected |
+
+- [ ] **OP-2. Manhunt: the squad and the hunt.** In the sim: who they fight (a faction of their own in `factions.ts`, with other players left alone until they shoot), coming in at an edge, the rough fix on where you are, leaving when you're dead or out. Start from the late squads (`squads.ts`) and the Captain's fix (`skill.aboard`). Tests for each rule.
+- [ ] **OP-3. Manhunt: roles and clearing rooms.** The pusher, flanker and watcher, and the assault on a room. Today's grenade AI (`considerThrow` in `ai.ts`) can't do it: it won't throw within 10 m, while pushing, or without having just lost sight of you, and aims only straight at you. The pusher needs his own:
+  - stop beside the doorway while the others get in place, opening the door if it's shut;
+  - try random spots in the room, direct and off walls, and throw only if the simulated grenade (`predictThrow`) ends up in the room and he has cover from it;
+  - take cover, then enter right after it goes off. Three frags each raid, about 20 s apart.
+  - **Done when** a sim test has a player wait in a one-door room on each map and the squad clears it.
+- [ ] **OP-4. The board.** The module's card and page, operations as content, choosing one before a raid, the server taking the loot at deployment, Power grid unlocks, and Manhunt's squad kit and cost. Starting numbers: guns worth 60,000–80,000 with mostly epic gear, about 185,000 a member; the cost, 2 `portable-satcom` and 2 `radar-system-designs` (about 141,000).
+- [ ] **OP-5. The other events**, as OP-1 settles them. **Waits for** OP-1.
+
 ## Calder, the new starter map (planned 2026-12-09 with the user)
 A five-party beginner map, a tier below Port: an abandoned evacuation point in a business district. Purpose, places and rules: [features/maps/calder.md](features/maps/calder.md). Every session re-runs the generator, passes the overlap check and reads `node scripts/map-report.mjs calder --compare port` before handing over.
 
 - 8 finished sessions (CA-1 to CA-7).
-- [ ] **CA-8. Starter quests** for the new map, with the user.
+Its starter quests are QC-3, under Quests.
 
 ## Map tools (planned 2026-11-12 with the user)
 Tools for building many maps together: faster loops, better-measured layouts, less repetition, fewer tokens. MK-1 to MK-6 are done. The rest land when a map session needs them. **Kit rule: a generator piece written once lives in its map script; written a second time, it moves to `scripts/mapkit/` with a sim test** (tech/editors.md → Map kit). Tool decisions go in tech/editors.md (editor and board) and level-design.md (the report's measures and yardsticks).
@@ -174,7 +211,28 @@ The big six-party map, built as the user's reference image is (its eleven places
   - **Oil store's flammables cage**: a key quest.
   - **Open:** whether the foreman's office or the cage is a key room (one way in, through the locked door); whether the workshop's roof gets a player-only ladder at its west end.
 
-Then the user: final extractions, quests.
+Then the user: final extractions. Port's quests are QC-4 and QC-5, under Quests.
+
+## Port notes (planned 2026-12-10 with the user)
+The user's play-test notes in `content/notes/port.json`, by session; each session lists its note ids (without `note-`). Query them with `node -e`, and delete each note from the file when it's done.
+
+- [ ] **PN-20. Ferry Terminal** (9 notes). Conveyor cubes become searchable suitcases, fewer of them; billboards out; two rooms get a purpose (one leads to a key room).
+  - **Notes:** `9b2ab07a`, `4ca5cb1d`, `f16a6ab0`, `7518abfa`, `e895b409`, `77505794`, `2da90550`, `60a50913`, `9673c8b0`
+- [ ] **PN-21. Back Lane and Harbor Plot** (12 notes). Two are compliments: put the Smokehouse stairs (rampy, no pocket left) in the docs as a good example, and clear both.
+  - **Notes:** `a27e1d0e`, `d9a70f53`, `1fec4349`, `7e6c31d8`, `c6c6c389`, `1be493a6`, `a8ed4847`, `44866e83`, `78d89d27`, `7bb518c9`, `fb67c07e`, `042fbbcf`
+- [ ] **PN-22. Coast Guard and odds and ends** (12 notes). Boxcars: the quest ones fully open, the rest partly. Cash Van: if its safe and jewelry case share loot tables, give the van its own so the others keep their odds.
+  - **Notes:** `1db7fc36`, `a8d20685`, `e959ffb8`, `33b760d4`, `060b17cc`, `9cafe2d0`, `6cdf4903`, `9627f956`, `253bffd7`, `ecd476c0`, `e6e9458b`, `1be8d6be`
+- [ ] **PN-23. Two building upgrades** (2 notes). The house by the rail yard and the Pilot Station, to the fish store's standard (exteriors.md). Floorplans to the user first.
+  - **Notes:** `1af3e6ac`, `3d4947e7`
+
+## Dorms interior (planned 2026-12-10 with the user)
+
+- [ ] **DR-1. Redo the Dorms' insides as dorms, like Tarkov's** *(user's call)*. Separate from the Port notes. **Floorplans to the user first;** no building until they're approved.
+  - **Rooms:** numbered (door plates; a quest or key can name one), real dorm and apartment rooms.
+  - **Hallways:** rooms off a corridor are now wanted, but a corridor never runs the building's full length: short runs, turns, blocked sections, other routes. This replaces the "not cells off a corridor" rule in features/maps/port.md → Dorms; update it when building.
+  - **From the user's removed notes (all south block):** no clothes rails indoors, no empty or scatter-filled rooms, no bathroom at the upstairs spot by the vending machine. Also the gap at the courtyard's south raised bed (`dg-bed-s`).
+  - **Claude's suggestion, not settled:** redo the south and north blocks, and keep the west block as the mess hall and lounge.
+  - **Read:** features/maps/port.md (Dorms); level-design.md; `scripts/port-barracks.mjs`.
 
 ## Breath, weight and stamina (planned 2026-11-11 with the user)
 Aim sway makes careful shots frustrating (design/combat.md → Sights move). **Sprint speed stays 6 m/s** (the user's call). **Weight slows players only, never enemies** (the user's call). Every number below is a first guess.
@@ -236,7 +294,7 @@ The sim runs at 30 ticks a second from inputs with seeded random numbers, but **
   - **Read:** tech/server.md; tech/client.md; RP-1's notes.
 
 ## Scav runs (proposed 2026-11-12, design to confirm)
-- [ ] **SR-1. Play a raid as a scav.** A random scav kit (from the scav loadouts), on a cooldown, so losing your gear never locks you out and you can learn a map for free. **To decide:** cooldown length; whether scavs treat you as one of them (and what breaks that: shooting a scav); which maps, spawn points and how late in the raid you join; whether PMCs are hostile (yes, as now); what you can take home (all of it to the stash, as in Tarkov); quests and XP on a scav run or not; whether the Hangar can shorten the cooldown. Reuses scav loadouts, spawns and the AI's sides.
+- [ ] **SR-1. Play a raid as a scav.** **Verify the requirements with the user first** (the list below). Scav runs are open to everyone, without a Hangar module. A random scav kit (from the scav loadouts), on a cooldown, so losing your gear never locks you out and you can learn a map for free. **To decide:** cooldown length; whether scavs treat you as one of them (and what breaks that: shooting a scav); which maps, spawn points and how late in the raid you join; whether PMCs are hostile (yes, as now); what you can take home (all of it to the stash, as in Tarkov); quests and XP on a scav run or not; and how far the Scav quarters (hangar.md, HM-2) shorten the cooldown. Reuses scav loadouts, spawns and the AI's sides.
   - **Read:** design/ai-scavs-pmcs-bosses.md; design/raids-and-maps.md; hangar.md.
 
 ## App Store and monetization (planned 2026-11-12 with the user; just before an App Store release)
@@ -254,11 +312,20 @@ The user's brief: **a few dollars** for extra vault squares, an extra stash page
 - [ ] **MZ-4. The store in the game.** A Store screen in the lobby, the products MZ-1 picks granted from purchases, admin tools to grant or revoke by hand, and a playthrough on TestFlight with sandbox purchases.
 - **Later, not scheduled:** opt-in rewarded ads for a convenience (say a shorter scav cooldown), only once there are a lot of players, never forced, never needed to progress. It would add an ad SDK, Apple's tracking prompt and privacy labels.
 
-## Quest objectives overhaul (planned 2026-11-13 with the user)
-The rules are in features/vendors-and-quests.md → Objectives. **Each objective kind and condition goes into the quest editor in the session that adds it**, as with the item editor. **The sim records facts** (kills with their details, zones entered, interactions, the exit used); **shared `quests.ts` judges them** against objectives, so the server's `/end`, the results screen and the in-raid Quests tab use the same rule, and co-op hosts need nothing extra. Quest content is rewritten in place, not migrated (prod gets wiped; no-migrations rule).
+## Quests (planned 2026-11-13 with the user; re-planned 2026-12-09)
+The system is finished: every objective kind works and is in the quest editor. What's missing is the quests. **Reputation comes only from quests**, so a vendor with none stays at level I and most of the shop can't be opened. Openers for every vendor come first, then each map's quests, then long chains. Rules: features/vendors-and-quests.md (Quests, Objectives). Required items follow hangar.md → Where required items come from. Quests are rewritten in place, never migrated. Find spots with the map tools, never by reading map files.
 
-- [ ] **QO-11. A quest content pass.** Write a showcase set that uses every kind, including one chain across two maps with a checkpoint. Check the spots on the maps with the tools, never by reading map files. Required items follow hangar.md → Where required items come from.
-  - **Read:** features/vendors-and-quests.md; design/maps/ for the maps used.
+- [ ] **QC-1. The quest plan, with the user.** No quests written. One table: each vendor's chain from level I to IV, what each quest asks, where, and its PMC level.
+  - **Decide first:** how many quests open a vendor fully. At today's rewards three reach the top level's reputation, so a longer chain needs smaller rewards or higher level needs. [Suggested: six a vendor, two per level; rewards at half today's, level needs unchanged.]
+  - **Also:** what each vendor's chain is about, so they don't all read as fetch quests; whether `race-logbook`, left from a deleted map, is reused or deleted.
+- [ ] **QC-2. Openers: every vendor to level II.** Quests that work on any map (eliminate, hand over, pay, build), so they need no map spots and don't wait for Calder. Keep or rewrite `field-dressing` and `shiny-stock`.
+  - Add a content test: each vendor's quests give enough reputation for the levels they're meant to reach by now.
+- [ ] **QC-3. Calder's starter quests** (was CA-8), with the user. Teach the map and the extracts: discover, investigate, survive. The map has no quest markers, and no zones but its extracts, so this session adds both through the generator. **Waits for** Calder to be listed in raids.
+  - **Read:** features/maps/calder.md (Places, Extracts).
+- [ ] **QC-4. Port's quests: the spots that exist.** The Substation's transformers and control panels (sabotage, one spot each), the rail yard's marked boxcars, and the Lockup court's smugglers' stash (the lever, then the room).
+  - **Read:** features/maps/port.md (Substation, Rail yard, Lockup court).
+- [ ] **QC-5. Port's quests: the spots still to place.** The Maintenance Facility (PT-13), the Main Warehouse, the Ferry Terminal's annex, the Customs yard's stripped car, and the slipway (PT-15). Place a spot only for a quest that uses it. **Waits for** PT-13 and PT-15's decisions, and the Port notes on each place.
+- [ ] **QC-6. The long chains.** Levels III and IV for every vendor: one chain across both maps with a banked quest item, the Captain, the locked rooms. Between all the quests, every objective kind is used at least once. **Waits for** QC-3 to QC-5.
 
 ## Attachments from the user's list (planned with the user)
 The parts, and how to turn their marks into points: [reference/attachment-list.md](reference/attachment-list.md). Rules: [features/weapon-stats.md](features/weapon-stats.md). Each part gets a model in the house style ([props.md](props.md) → item models), a value and a rarity; loot tables and vendors come in a later content pass. Delete a slot's section from the list once it's built.

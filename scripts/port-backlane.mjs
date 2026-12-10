@@ -11,10 +11,11 @@
 //   court's compound already is).
 //
 // Each is built in its own frame (x along the road, z across it, origin at its middle on the
-// ground; the road on +z) and placed in gen-port. Loot: scripts/port-loot.mjs.
+// ground; the road on +z) and placed in gen-port. Outsides: port-backlane-exterior.mjs. Loot: scripts/port-loot.mjs.
 import { buildingKit } from './mapkit/building.mjs';
 import { box, prefab } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
+import { TIRE_LOOK, WELD_LOOK, tireOutside, weldingOutside } from './port-backlane-exterior.mjs';
 
 const ided = (id, node) => ({ id, ...node });
 const doorOf = (C, name) => ({ color: C.fence, name });
@@ -25,13 +26,14 @@ export function weldingShop({ C, id, L = 16, D = 11, H = 5.5 }) {
   const out = [];
   const [hx, hz] = [L / 2, D / 2];
   const LEAN = 4; // the lean-to's depth out from the hall's west wall
+  const rooms = [
+    { r: [-hx, -hz, hx, hz], yb: 0, yt: H },
+    { r: [-hx - LEAN, -hz + 2, -hx, hz - 3], yb: 0, yt: 2.8 },
+  ];
   out.push(
     ...roomWalls({
       floor: '#8a8780',
-      rooms: [
-        { r: [-hx, -hz, hx, hz], yb: 0, yt: H },
-        { r: [-hx - LEAN, -hz + 2, -hx, hz - 3], yb: 0, yt: 2.8 },
-      ],
+      rooms,
       openings: [
         { axis: 'x', c: hz, at: 2.5, w: 4.2, y: 0, h: 4 },
         {
@@ -58,27 +60,44 @@ export function weldingShop({ C, id, L = 16, D = 11, H = 5.5 }) {
         win(C, 'x', -hz, -3, 3, 2.6),
       ],
       inside: C['ship-inside'],
-      outside: '#8f8a80',
+      outside: WELD_LOOK.wall,
     }),
   );
   const { roof } = buildingKit({ C: {} });
-  out.push(
-    ...roof(`${id}-roof`, -hx, hx, -hz, hz, H, 22, { roof: '#6a4a3a', gable: '#8f8a80' }).nodes,
-  );
-  out.push(
-    ided(`${id}-lean-roof`, box(-hx - LEAN - 0.3, -hz + 1.7, -hx, hz - 2.7, 2.8, 3, '#5d5b57')),
-  );
-  // the hall: a car in for work by the door, the plate stack and the tools down the back
-  out.push(prefab('car', 3.5, 0.6, { id: `${id}-car`, yaw: 90 }));
+  const top = roof(`${id}-roof`, -hx, hx, -hz, hz, H, 22, {
+    roof: WELD_LOOK.roof,
+    gable: WELD_LOOK.sheet,
+  });
+  out.push(...top.nodes);
+  out.push(...weldingOutside({ id, nodes: out, rooms, half: [hx, hz], H, LEAN, ridge: top.ridge }));
+  // the hall: a car in for work, driven in at the door; the tools and the plate rack down
+  // the back; the welding bay in the front corner by the gas, screened off from the car
+  out.push(prefab('car', 2.5, 0.8, { id: `${id}-car` }));
   out.push(prefab('tool-chest', -hx + 0.6, -hz + 0.6, { id: `${id}-tools-1` }));
   out.push(prefab('tool-chest-open', -hx + 1.6, -hz + 0.6, { id: `${id}-tools-2` }));
   out.push(prefab('metal-shelving', -2, -hz + 0.4, { id: `${id}-shelf` }));
-  out.push(ided(`${id}-plates`, box(1, -hz + 0.3, 4.6, -hz + 1.5, 0, 1.1, '#5f6468')));
+  out.push(prefab('plate-rack-a-frame', 1.8, -hz + 1.2, { id: `${id}-plates` }));
+  out.push(prefab('gas-cylinder-cage', -hx + 0.7, 2.6, { id: `${id}-gas`, yaw: 90 }));
+  out.push(prefab('fab-table', -4.4, 2.2, { id: `${id}-table`, yaw: 90 }));
+  for (const [k, z] of [
+    [1, 0.6],
+    [2, 3.1],
+  ])
+    out.push(
+      prefab('frosted-screen', -2.1, z, {
+        id: `${id}-screen-${k}`,
+        yaw: 90,
+        colors: { frost: '#7a3b2c', accent: '#5f2c22' },
+      }),
+    );
+  out.push(prefab('workbench', -1.5, hz - 0.65, { id: `${id}-bench`, yaw: 180 }));
+  out.push(prefab('engine-stand', -5.4, hz - 0.8, { id: `${id}-engine` }));
+  out.push(prefab('hydraulic-press', hx - 0.7, -1.2, { id: `${id}-press`, yaw: -90 }));
   out.push(prefab('steel-barrel', hx - 0.7, hz - 0.8, { id: `${id}-drum-1` }));
   out.push(prefab('steel-barrel', hx - 0.7, hz - 1.7, { id: `${id}-drum-2` }));
   // the lean-to: the gas bottles' store
-  out.push(prefab('metal-shelving', -hx - LEAN + 0.4, 0, { id: `${id}-store-shelf`, yaw: 90 }));
-  out.push(prefab('steel-barrel', -hx - 1, -hz + 2.8, { id: `${id}-store-drum` }));
+  out.push(prefab('metal-shelving', -hx - LEAN + 0.4, 1.75, { id: `${id}-store-shelf`, yaw: 90 }));
+  out.push(prefab('steel-barrel', -hx - 0.5, -hz + 2.55, { id: `${id}-store-drum` }));
   return out;
 }
 
@@ -89,13 +108,14 @@ export function weldingShop({ C, id, L = 16, D = 11, H = 5.5 }) {
 export function tireShop({ C, id, h = 3.4 }) {
   const out = [];
   // the main block x −6..1, z −4..4; the bay x 1..6, z −4..9, taller, out toward the road
+  const rooms = [
+    { r: [-6, -4, 1, 4], yb: 0, yt: h },
+    { r: [1, -4, 6, 9], yb: 0, yt: h + 0.8 },
+  ];
   out.push(
     ...roomWalls({
       floor: '#8a8780',
-      rooms: [
-        { r: [-6, -4, 1, 4], yb: 0, yt: h },
-        { r: [1, -4, 6, 9], yb: 0, yt: h + 0.8 },
-      ],
+      rooms,
       openings: [
         { axis: 'x', c: 9, at: 3.5, w: 3.4, y: 0, h: 3.2 },
         { axis: 'x', c: 4, at: -3, w: 1.2, y: 0, h: 2.1, door: doorOf(C, 'Tire shop front') },
@@ -105,18 +125,19 @@ export function tireShop({ C, id, h = 3.4 }) {
         win(C, 'z', -6, 0, 2),
       ],
       inside: C['ship-inside'],
-      outside: '#c9b48a',
+      outside: TIRE_LOOK.wall,
     }),
   );
-  out.push(ided(`${id}-roof`, box(-6.3, -4.3, 1, 4.3, h, h + 0.25, '#4f6d8a')));
-  out.push(ided(`${id}-bay-roof`, box(1, -4.3, 6.3, 9.3, h + 0.8, h + 1.05, '#4f6d8a')));
+  out.push(ided(`${id}-roof`, box(-6.3, -4.3, 1, 4.3, h, h + 0.25, TIRE_LOOK.roof)));
+  out.push(ided(`${id}-bay-roof`, box(1, -4.3, 6.3, 9.3, h + 0.8, h + 1.05, TIRE_LOOK.roof)));
   // the canopy over the forecourt on two posts, out of reach
-  out.push(ided(`${id}-canopy`, box(-6.3, 4, 1, 7.4, 2.9, 3.05, '#c94a3a')));
+  out.push(ided(`${id}-canopy`, box(-6.3, 4, 1, 7.4, 2.9, 3.05, TIRE_LOOK.white)));
   for (const [k, x] of [
     [1, -5.9],
     [2, -1.5],
   ])
     out.push(ided(`${id}-canopy-post-${k}`, box(x - 0.1, 7, x + 0.1, 7.2, 0, 2.9, C.fence)));
+  out.push(...tireOutside({ id, nodes: out, rooms, h }));
   // the office and stock
   out.push(prefab('metal-desk', -4.2, 2.8, { id: `${id}-desk` }));
   out.push(prefab('metal-shelving', -5.4, -2.5, { id: `${id}-shelf-1`, yaw: 90 }));

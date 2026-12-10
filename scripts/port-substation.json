@@ -543,7 +543,7 @@
       {
         "type": "prefab",
         "prefab": "flood-light",
-        "pos": [43.4, 0.05, -28.4],
+        "pos": [34.8, 0.05, -28.4],
         "yaw": 135
       },
       {
@@ -1548,19 +1548,19 @@
             "type": "prefab",
             "prefab": "couch",
             "pos": [-37.7, 0.21, -11.65],
-            "yaw": 90
+            "yaw": -90
           },
           {
             "type": "prefab",
             "prefab": "couch",
             "pos": [-37.7, 0.2, -5.85],
-            "yaw": 90
+            "yaw": -90
           },
           {
             "type": "prefab",
             "prefab": "couch",
             "pos": [-37.7, 0.2, -4.3],
-            "yaw": 90
+            "yaw": -90
           },
           {
             "type": "prefab",
@@ -1570,9 +1570,27 @@
           },
           {
             "type": "prefab",
+            "prefab": "wall-hook",
+            "pos": [-44.05, 1.75, -7],
+            "yaw": 90
+          },
+          {
+            "type": "prefab",
+            "prefab": "wall-hook",
+            "pos": [-44.05, 1.75, -7.4],
+            "yaw": 90
+          },
+          {
+            "type": "prefab",
+            "prefab": "wall-hook",
+            "pos": [-44.05, 1.75, -7.8],
+            "yaw": 90
+          },
+          {
+            "type": "prefab",
             "prefab": "lab-coat",
-            "pos": [-43.4, 1.5, -7.4],
-            "yaw": -90,
+            "pos": [-44.04, 1.75, -7.4],
+            "yaw": 90,
             "loot": {
               "container": "lab-coat",
               "mix": {
@@ -1843,12 +1861,6 @@
             "type": "prefab",
             "prefab": "office-screen",
             "pos": [-36.47, 3.61, -17.23]
-          },
-          {
-            "type": "prefab",
-            "prefab": "filing-cabinet",
-            "pos": [-43.8, 3.6, -16.9],
-            "yaw": 90
           },
           {
             "type": "prefab",

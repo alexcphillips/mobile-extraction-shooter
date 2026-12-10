@@ -47,6 +47,8 @@ const ACTIVE = 0xff8c00;
 const SCOPE = 0x36d1dc;
 /** The outline of a prefab being edited inside: what changes there changes every copy. */
 const PREFAB_SCOPE = 0xc77dff;
+/** The arrow out of a selected prefab's front. */
+const FRONT = 0x35d0ff;
 const BROKEN = 0xff00ff;
 /** Invisible boxes, drawn faint. */
 const GHOST = 0x4fc3f7;
@@ -545,6 +547,7 @@ export class EditorView {
         const open = !!prefab && p.length <= scope.length && p.every((v, k) => scope[k] === v);
         const o = this.nodeObject(n, colors, problems, open);
         o.userData.path = p;
+        if (prefab?.front !== undefined) o.userData.front = prefab.front;
         parent.add(o);
         this.objects.set(p.join('.'), o);
         if (n.type === 'group') add(n.nodes, o, p, colors);
@@ -1327,6 +1330,8 @@ export class EditorView {
       const box = new THREE.BoxHelper(o, color);
       box.userData.selection = color;
       this.helpers.add(box);
+      const front = o.userData.front as number | undefined;
+      if (front !== undefined) this.helpers.add(frontArrow(o, front));
     });
     this.attachGizmo();
   }
@@ -1760,4 +1765,20 @@ function gridLines(): THREE.LineSegments {
   lines.frustumCulled = false;
   lines.visible = false;
   return lines;
+}
+
+/** An arrow on the floor out of a placed prefab's front (PrefabFile.front, degrees). */
+function frontArrow(o: THREE.Object3D, front: number): THREE.ArrowHelper {
+  const a = THREE.MathUtils.degToRad(front);
+  const dir = new THREE.Vector3();
+  const arrow = new THREE.ArrowHelper(dir.set(0, 0, 1), undefined, 1.6, FRONT, 0.35, 0.22);
+  // Called each frame, as the boxes' is, so it follows a drag.
+  const update = (): void => {
+    o.updateWorldMatrix(true, false);
+    arrow.position.setFromMatrixPosition(o.matrixWorld);
+    arrow.position.y += 0.1;
+    arrow.setDirection(dir.set(Math.sin(a), 0, Math.cos(a)).transformDirection(o.matrixWorld));
+  };
+  update();
+  return Object.assign(arrow, { update });
 }

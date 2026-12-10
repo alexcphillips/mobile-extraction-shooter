@@ -1,4 +1,5 @@
 import { isQuestItem, pouchAdd } from './quest-pouch';
+import { rollOneOfContainers } from './spawn-roll';
 import type { CompiledMap } from '../content/compile';
 import type { LootContainerDef } from '../content/loot-containers';
 import {
@@ -288,14 +289,19 @@ export interface InventoryEvent {
   ok: boolean;
 }
 
-/** Puts an empty loot container at every lootContainer marker. */
+/**
+ * Puts an empty loot container at every lootContainer marker; of those that are options of
+ * one copy's `oneOf`, at the one it rolls by weight, or at none.
+ */
 export function placeLootContainers(
   state: SimState,
   map: CompiledMap,
   defs: ReadonlyMap<string, LootContainerDef>,
 ): void {
+  const picked = rollOneOfContainers(state.rng, map);
   for (const m of map.markers) {
     if (m.type !== 'lootContainer') continue;
+    if (m.rolled && !picked.has(m.id)) continue;
     const def = defs.get(m.container);
     if (!def) throw new Error(`loot container ${m.id}: no kind "${m.container}"`);
     const l: LootContainer = {
@@ -455,7 +461,8 @@ export function lootInSight(
   const dz = z - ez;
   const d = Math.hypot(dx, dy, dz);
   if (d <= LOOT_SIGHT_SLACK) return true;
-  return world.raycast(ex, ey, ez, dx / d, dy / d, dz / d, d) >= d - LOOT_SIGHT_SLACK;
+  const free = world.raycast(ex, ey, ez, dx / d, dy / d, dz / d, d, undefined, false, true);
+  return free >= d - LOOT_SIGHT_SLACK;
 }
 
 /** How far short of a point lootInSight's ray may hit something, in meters. */

@@ -10,6 +10,7 @@
     "mirror": "#9fb8c4",
     "frame": "#6d7a86"
   },
+  "front": 0,
   "nodes": [
     { "type": "box", "pos": [0, 0.68, 0.22], "size": [0.55, 0.18, 0.42], "color": "basin" },
     {

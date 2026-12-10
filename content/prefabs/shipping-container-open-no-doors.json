@@ -339,6 +339,24 @@
       "size": [0.204, 0.144, 0.204],
       "color": "container-steel",
       "collide": false
+    },
+    {
+      "type": "prefab",
+      "id": "find",
+      "prefab": "toolbox",
+      "pos": [0.3, 0.2, 2.2],
+      "yaw": 8,
+      "oneOf": {
+        "prefabs": {
+          "toolbox": 2,
+          "duffle-bag": 1.5,
+          "ems-bag": 1,
+          "footlocker": 1,
+          "ammo-crate": 0.6,
+          "weapon-crate": 0.2
+        },
+        "empty": 7
+      }
     }
   ]
 }

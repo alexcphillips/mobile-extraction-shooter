@@ -6,57 +6,18 @@
 // - Small POIs: the pilot station on the south pier (an ops room and a rest room, a railed
 //   lookout roof up an outside stair, a low perch over the South extraction); the radio hut on the north edge (the radio room and the generator room under
 //   an antenna mast).
-// - Enterable buildings: the houses (a living room, a kitchen and a bedroom), the crane
-//   operator's hut, the shed west of the Main Warehouse (a store of racks behind a roller
+// - Enterable buildings: the crane operator's hut, the shed west of the Main Warehouse (a store of racks behind a roller
 //   door), the east shore hut.
 //
 // Loot: scripts/port-loot.mjs.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
+import { RADIO_LOOK, radioOutside } from './port-radio-exterior.mjs';
 import { buildingKit } from './mapkit/building.mjs';
 
 const ided = (id, node) => ({ id, ...node });
 const doorOf = (C, name) => ({ color: C.fence, name });
 const win = (C, axis, c, at, w) => ({ axis, c, at, w, y: 1, h: 1.2, glass: C['ship-glass'] });
-
-/** A house, L × D (L ≥ D): the living room west, the kitchen and bedroom east. */
-export function house({ C, id, name, L, D, h = 3 }) {
-  const n = [];
-  const [hx, hz] = [L / 2, D / 2];
-  const MX = -hx + L * 0.55; // the living room's east wall
-  n.push(
-    ...roomWalls({
-      floor: '#7d6a52',
-      rooms: [
-        { r: [-hx, -hz, MX, hz], yb: 0, yt: h },
-        { r: [MX, -hz, hx, 0], yb: 0, yt: h },
-        { r: [MX, 0, hx, hz], yb: 0, yt: h },
-      ],
-      openings: [
-        { axis: 'x', c: hz, at: -hx + 2, w: 1.1, y: 0, h: 2.1, door: doorOf(C, `${name} front`) },
-        { axis: 'x', c: -hz, at: hx - 1.5, w: 1, y: 0, h: 2.1, door: doorOf(C, `${name} back`) },
-        { axis: 'z', c: MX, at: -hz / 2, w: 1, y: 0, h: 2.1 },
-        { axis: 'z', c: MX, at: hz / 2, w: 1, y: 0, h: 2.1, door: doorOf(C, `${name} bedroom`) },
-        win(C, 'x', hz, (MX - hx) / 2 + 1, 2),
-        win(C, 'x', -hz, (-hx + MX) / 2, 2),
-        win(C, 'z', -hx, 0, 2),
-        win(C, 'x', hz, (MX + hx) / 2, 1.6),
-        win(C, 'z', hx, -hz / 2, 1.4),
-      ],
-      inside: C['ship-inside'],
-      outside: C.house,
-    }),
-  );
-  n.push(
-    ided(`${id}-roof`, box(-hx - 0.3, -hz - 0.3, hx + 0.3, hz + 0.3, h, h + 0.3, C['red-roof'])),
-  );
-  n.push(prefab('couch', (-hx + MX) / 2, -hz + 0.9, { id: `${id}-couch` }));
-  n.push(prefab('coffee-table', (-hx + MX) / 2, -hz + 2.4, { id: `${id}-coffee-table` }));
-  n.push(prefab('table-and-chairs', (-hx + MX) / 2, hz - 2.2, { id: `${id}-table` }));
-  n.push(prefab('kitchen-run', (MX + hx) / 2, -hz + 0.4, { id: `${id}-kitchen` }));
-  n.push(prefab('bed-double', hx - 1.4, hz / 2 + 0.2, { id: `${id}-bed`, yaw: -90 }));
-  return n;
-}
 
 /** A hut of one room, L × D: a desk, lockers, a door on +z. */
 export function hut({ C, id, name, L, D, h = 3 }) {
@@ -301,13 +262,14 @@ export function radioHut({ C }) {
   const n = [];
   const [hx, hz] = [8, 4.5];
   const h = 3.1;
+  const rooms = [
+    { r: [-hx, -hz, 2, hz], yb: 0, yt: h },
+    { r: [2, -hz, hx, hz], yb: 0, yt: h },
+  ];
   n.push(
     ...roomWalls({
       floor: '#9a958a',
-      rooms: [
-        { r: [-hx, -hz, 2, hz], yb: 0, yt: h },
-        { r: [2, -hz, hx, hz], yb: 0, yt: h },
-      ],
+      rooms,
       openings: [
         { axis: 'x', c: hz, at: -5, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Radio hut') },
         { axis: 'x', c: hz, at: 5, w: 1.4, y: 0, h: 2.2, door: doorOf(C, 'Generator room') },
@@ -316,7 +278,7 @@ export function radioHut({ C }) {
         win(C, 'z', -hx, 0, 2),
       ],
       inside: C.offices,
-      outside: C.offices,
+      outside: RADIO_LOOK.wall,
     }),
   );
   n.push(ided('radio-roof', box(-hx - 0.2, -hz - 0.2, hx + 0.2, hz + 0.2, h, h + 0.25, C.offices)));
@@ -324,22 +286,7 @@ export function radioHut({ C }) {
   n.push(prefab('server-rack', -hx + 0.6, 1.5, { id: 'radio-rack', yaw: 90 }));
   n.push(prefab('electrical-cabinet', 2.4 + 0.3, -hz + 0.5, { id: 'radio-cabinet' }));
   n.push(prefab('bunker-generator', 5, -1, { id: 'radio-generator' }));
-  // the mast east of the hut: its legs and lowest band solid, the rest drawn (out of reach)
-  const mx = hx + 4;
-  for (const [k, dx, dz] of [
-    [1, -0.9, -0.9],
-    [2, 0.9, -0.9],
-    [3, -0.9, 0.9],
-    [4, 0.9, 0.9],
-  ])
-    n.push(
-      ided(
-        `radio-mast-leg-${k}`,
-        box(mx + dx - 0.12, dz - 0.12, mx + dx + 0.12, dz + 0.12, 0, 16, C.fence),
-      ),
-    );
-  for (let k = 1; k <= 5; k++)
-    n.push(ided(`radio-mast-band-${k}`, drawn(mx - 1, -1, mx + 1, 1, k * 3, k * 3 + 0.1, C.crane)));
-  n.push(ided('radio-mast-dish', drawn(mx - 0.6, 1.02, mx + 0.6, 1.1, 13, 14.2, C.superstructure)));
+  // its outside and the mast east of it, clear of the checkpoint's fence
+  n.push(...radioOutside({ nodes: n, rooms, half: [hx, hz], h }));
   return n;
 }

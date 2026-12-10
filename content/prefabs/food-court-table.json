@@ -97,6 +97,19 @@
       "height": 0.05,
       "color": "seat",
       "sides": 8
+    },
+    {
+      "type": "lootSpawn",
+      "id": "loose",
+      "pos": [0.15, 0.78, 0.1],
+      "mix": {
+        "tables": {
+          "groceries": 1,
+          "fridge-food": 0.6,
+          "personal-kit": 0.4
+        }
+      },
+      "chance": 0.25
     }
   ]
 }

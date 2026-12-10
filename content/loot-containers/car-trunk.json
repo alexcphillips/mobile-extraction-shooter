@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "car-trunk",
+  "name": "Trunk",
+  "grid": [4, 3],
+  "loot": {
+    "tables": {
+      "personal-kit": 0.6,
+      "household": 0.4,
+      "hand-tools": 0.15
+    },
+    "empty": 0.4
+  }
+}

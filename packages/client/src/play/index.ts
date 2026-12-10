@@ -415,7 +415,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   renderer.setClearColor(sky);
   scene.fog = new THREE.Fog(sky, fogNear, fogFar);
   // The far plane follows the fog distance.
-  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.05, fogFar);
+  // The near plane is as far out as a wall allows: each halving of it halves the depth there is
+  // to tell two faces close together apart, far off (bus windows tore, 2026-12-09).
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, fogFar);
   // The gun view's own camera (2026-11-18): the camera's place and turn, but looking
   // through a scope it keeps the aimed field of view while the world zooms, so the gun and
   // scope stay their size. Near enough for an eyepiece brought up to the eye.
@@ -614,8 +616,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   }
   // A new raid puts its enemies in (sim/waves.ts): the bosses and a third of the scavs now,
   // the rest of the scavs in waves. Resumed, or a co-op guest, they're in the state already.
+  // With the no enemies cheat none come in, now or later; the tutorial needs its own.
   if (!resume) {
-    startEnemies(sim, world, map, items, { types, loadouts, tables: lootTables, patrols });
+    if (!cheats.noEnemies || tutorialMode)
+      startEnemies(sim, world, map, items, { types, loadouts, tables: lootTables, patrols });
   } else {
     // Saved before enemies kept their look (AI rework session 2): their type from the
     // spawn marker, or the spawner gun's key, they were saved under; the first outfit.

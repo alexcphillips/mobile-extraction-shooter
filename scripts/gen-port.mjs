@@ -17,7 +17,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeGenerated, writeOnce } from './mapkit/generated.mjs';
-import { box, drawn, group, label, prefab, r2 } from './mapkit/nodes.mjs';
+import { along, box, drawn, group, label, prefab, r2 } from './mapkit/nodes.mjs';
 import { terrainGrid } from './mapkit/terrain.mjs';
 import { berthShed, stevedoreTower } from './port-berth.mjs';
 import { withBerthShedOutside, withTowerOutside } from './port-berth-exterior.mjs';
@@ -33,6 +33,7 @@ import { ferryExterior } from './port-ferry-exterior.mjs';
 import { shedExterior } from './port-sheds-exterior.mjs';
 import { storageShedOne, storageShedTwo } from './port-sheds.mjs';
 import { ferryGrounds } from './port-ferry-grounds.mjs';
+import { spawnCover } from './port-spawn-cover.mjs';
 import { southGrounds } from './port-south-grounds.mjs';
 import { radioGrounds } from './port-radio-grounds.mjs';
 import { checkpointGrounds } from './port-checkpoint-grounds.mjs';
@@ -78,7 +79,8 @@ import { containerYard } from './port-container-yard.mjs';
 import { barracksBlock, dormsYard } from './port-barracks.mjs';
 import { dormExterior } from './port-dorms-exterior.mjs';
 import { dormsGrounds } from './port-dorms-grounds.mjs';
-import { cabin, house, hut, pilotStation, radioHut } from './port-small.mjs';
+import { keeperGarden, keeperHouse } from './port-house.mjs';
+import { cabin, hut, pilotStation, radioHut } from './port-small.mjs';
 import { MARINA_AT, marina } from './port-marina.mjs';
 import { marinaGrounds } from './port-marina-grounds.mjs';
 import { JETTY, boatJetty, cashVanCrash, coastGuard, trawler } from './port-coast.mjs';
@@ -90,6 +92,7 @@ import { withShipyardOutside } from './port-shipyard-exterior.mjs';
 import { SLIP, SLIP_DX, slipFloor, slipway, towerCrane } from './port-dock.mjs';
 import { pavingRects } from './port-paving.mjs';
 import { canteen, tallyShed, weighbridge } from './port-truckyard.mjs';
+import { weighHutOutside } from './port-truckyard-exterior.mjs';
 import { lockupCourt } from './port-lockups.mjs';
 import { courtExterior } from './port-lockups-exterior.mjs';
 import { lockupGrounds } from './port-lockups-grounds.mjs';
@@ -110,6 +113,7 @@ import { CARPARK, carPark, carParkEdgeWall } from './port-carpark.mjs';
 import { facade, garageRoof, shopRoofs } from './port-works-exterior.mjs';
 import { inRailYard, RAIL_SQUEEZE, railYard } from './port-rail.mjs';
 import { importTs, readContent } from './mapkit/import-ts.mjs';
+import { portFurnish } from './port-furnish.mjs';
 import { portLoot } from './port-loot.mjs';
 import { mainWarehouse } from './port-warehouse.mjs';
 import { palletDepot } from './port-pallet-depot.mjs';
@@ -215,7 +219,6 @@ const C = {
   'shed-dark': '#5f6468',
   maintenance: '#8e979b', // the facility's cladding (its trims: port-works-exterior.mjs)
   offices: '#a9a59b',
-  house: '#8a7a68',
   'red-roof': '#9a4a3a',
   hull: '#7a2e2a',
   deck: '#5f6a4f',
@@ -1116,12 +1119,9 @@ const PLACES = [
 const HOUSES = [
   // each house's front (its +z side) to the road (the image's house north of the Customs
   // Office is left out, the user's call: it made no sense beside the impound lot)
-  fitted(
-    'House north 2',
-    [1180, 106], // between the Fuel Depot (kept at its size) and the ring road, shallower to fit
-    180,
-    house({ C, id: 'house-north-2', name: 'House', L: mi(34), D: 6.5 }),
-  ),
+  // the depot keeper's cottage, between the Fuel Depot (kept at its size) and the ring road
+  fitted('House north 2', [1180, 106], 180, keeperHouse({ C })),
+  fitted('House north 2 garden', [1180, 106], 180, keeperGarden()),
 ];
 
 // ---------------------------------------------------------------- vehicles and cargo
@@ -1361,6 +1361,34 @@ const southQuay = (() => {
   at('skip-bin', 259.8, 356.5, 90, 'skip-2');
   at('street-lamp', edge - 0.9, 328.5, 0, 'lamp-1');
   at('street-lamp', edge - 0.9, 352.5, 0, 'lamp-2');
+  // A sailboat lying alongside, her cockpit to the quay's plank (the user's note): a step
+  // aboard and back, her cabin top waist cover out over the water. Made fast to the bollards.
+  {
+    const [x, z] = [edge + 2 + 1.87, 322.2]; // the quay's face is 2 m out from its bollards
+    at('sailboat', x, z, 0, 'sailboat');
+    n.push({
+      id: 'south-quay-plank',
+      ...along([x - 1.95, 0.05, z - 2.75], [x - 1, -0.33, z - 2.75], 0.8, 0.06, '#8d7353', {
+        collide: true,
+      }),
+    });
+    // from each cleat over the quay's lip to its bollard
+    for (const [k, dz, bollard] of [
+      [1, -5.1, 318],
+      [2, 3.1, 327],
+    ]) {
+      const pts = [
+        [x - 1.2, -0.26, z + dz],
+        [x - 1.9, 0.04, (z + dz) * 0.7 + bollard * 0.3],
+        [edge - 0.2, 0.42, bollard],
+      ];
+      for (const [i, end] of ['boat', 'quay'].entries())
+        n.push({
+          id: `south-quay-line-${k}-${end}`,
+          ...along(pts[i], pts[i + 1], 0.05, 0.05, '#c9bd9c'),
+        });
+    }
+  }
   return group('South quay', n);
 })();
 
@@ -1677,58 +1705,18 @@ const SPAWNS = [
   ['radio-hut-west', 142, 14],
   ['container-yard-north', 354.3, 15.9],
   ['east-road', 594, 241],
-  // the Storage Sheds' parked container truck
-  ['marina-shore', 490, 322, false],
+  ['marina-shore', 490, 322],
   ['south-pier', 293, 365],
   ['trawler-east', 86, 318],
   ['building-site-west', 45.5, 145.5],
-].map(([id, x, z, cover = true]) => [
+].map(([id, x, z]) => [
   id,
   x,
   z,
   r2((Math.atan2(-(SPAWN_FACING[0] - x), -(SPAWN_FACING[1] - z)) * 180) / Math.PI),
-  cover,
 ]);
 /** How far apart a six-party raid's spawns are, and a spawn from the extractions it can't use. */
 const SPAWN_GAP = r2(150 * K);
-/**
- * Each spawn's hard cover: a container lying across the way in, 7 m in front, so a party
- * starts out of sight of the middle with a way along the edge either side of it.
- */
-const spawnCover = SPAWNS.filter((s) => s[4]).map(([id, x, z, yaw]) => {
-  const a = (yaw * Math.PI) / 180;
-  // yaw 0 faces −z; the facing in the map is (−sin, −cos)
-  const [fx, fz] = [-Math.sin(a), -Math.cos(a)];
-  return prefab('shipping-container-sealed', r2(x + fx * 7), r2(z + fz * 7), {
-    id: `cover-${id}`,
-    // the container runs along its z: turn it across the facing
-    yaw: r2(yaw + 90),
-  });
-});
-/**
- * Containers across the sightlines between neighboring spawns that would see each other at
- * eye height (checked by raycast in the sim): one at each line's middle, laid across it.
- */
-/**
- * Pairs of neighboring spawns [a, b, where along the line (0.5), shift along the container
- * (0; m, to keep it off what's beside the line)].
- */
-const SIGHT_BLOCKS = [
-  ['substation-north', 'radio-hut-west'],
-  ['trawler-east', 'building-site-west'],
-];
-const spawnAt = Object.fromEntries(SPAWNS.map(([id, x, z]) => [id, [x, z]]));
-const sightBlocks = SIGHT_BLOCKS.map(([a, b2, t = 0.5, shift = 0], k) => {
-  const [ax, az] = spawnAt[a];
-  const [bx, bz] = spawnAt[b2];
-  const len = Math.hypot(bx - ax, bz - az);
-  const [px, pz] = [-(bz - az) / len, (bx - ax) / len];
-  const [cx, cz] = [ax + (bx - ax) * t + px * shift, az + (bz - az) * t + pz * shift];
-  return prefab('shipping-container-sealed', r2(cx), r2(cz), {
-    id: `sight-block-${k + 1}`,
-    yaw: r2((Math.atan2(px, pz) * 180) / Math.PI),
-  });
-});
 const EXTRACTS = [
   { id: 'north', name: 'North Checkpoint', r: [...old(278, 6), ...old(290, 14)] },
   { id: 'west', name: 'West Extraction', r: [...old(8, 256), ...old(16, 268)] },
@@ -1899,6 +1887,46 @@ pavingGroup.nodes.push(
     color: C.lot,
     top: PAVING_TOP,
   }),
+  // the welding shop's door and the tire shop's forecourt and bay, out to the harbor street
+  ...[
+    ['weld', img(898.6, 816), [-0.4, 5.4], 5.6],
+    ['tire-forecourt', img(940, 812), [-6.3, 1], 4.1],
+    ['tire-bay', img(940, 812), [1, 6.1], 9.1],
+  ].flatMap(([id, pos, span, from]) =>
+    pavedApron({
+      id: `${id}-paving`,
+      pos,
+      yaw: 0,
+      span,
+      from,
+      dir: 1,
+      roads: ROADS.filter((r) => r.id === 'harbor-street'),
+      color: C.lot,
+      top: PAVING_TOP,
+    }),
+  ),
+  // the café's front, out to the south road (local x is the plot's z)
+  ...pavedApron({
+    id: 'cafe-paving',
+    pos: PLOT_AT,
+    yaw: -90,
+    span: [-2.6, 5.1],
+    from: -15.6,
+    dir: -1,
+    roads: ROADS.filter((r) => r.id === 'south-road'),
+    color: C.lot,
+    top: PAVING_TOP,
+  }),
+  // the Ferry Terminal's side of the south road, out to the road's edge (the image's paving
+  // stops short and left a strip of grass); cut at the renderer's chunk lines
+  ...[
+    [228, 258],
+    [258, 290],
+    [290, 318],
+  ].map(([z0, z1], k) => ({
+    id: `ferry-road-paving-${k + 1}`,
+    ...box(240.7, z0, 242, z1, 0, PAVING_TOP, C.lot, { collide: false }),
+  })),
   // the Dockers' Club's forecourt, from its front out to the ring road
   ...pavedApron({
     id: 'club-forecourt-paving',
@@ -1994,17 +2022,17 @@ function truckYard() {
     A[0] + u[0] * t + north[0] * off,
     A[1] + u[1] * t + north[1] * off,
   ];
+  const hutNodes = hut({ C, id: 'weighbridge-hut', name: 'Weighbridge hut', L: 7, D: 5 });
+  const weighHut = [
+    ...hutNodes,
+    ...weighHutOutside({ C, id: 'weighbridge-hut', nodes: hutNodes, half: [3.5, 2.5] }),
+  ];
   const sheds = [9, 20, 31].map((t, k) =>
-    turned(`Tally shed ${k + 1}`, tallyShed({ C, id: `tally-${k + 1}` }), onAvenue(t), u),
+    turned(`Tally shed ${k + 1}`, tallyShed({ C, id: `tally-${k + 1}`, k }), onAvenue(t), u),
   );
   return [
     ...sheds,
-    turned(
-      'Weighbridge hut',
-      hut({ C, id: 'weighbridge-hut', name: 'Weighbridge hut', L: 7, D: 5 }),
-      onAvenue(42),
-      u,
-    ),
+    turned('Weighbridge hut', weighHut, onAvenue(42), u),
     turned('Weighbridge', weighbridge({ C, id: 'weighbridge' }), onAvenue(55), u),
     // facing the cross road, backs to the warehouse's east wall
     // between the warehouse's east wall and the cross road, square to the warehouse
@@ -2036,8 +2064,8 @@ function collect(n, ox = 0, oz = 0, yaw = 0) {
     solids.push(footprint({ pos, size: [n.radius * 2, 0, n.radius * 2] }, 2));
   else if (n.type === 'prefab') solids.push(footprint({ pos, size: [18, 0, 18] }));
 }
-[...placeGroups, ...HOUSES, ...CLUTTER, ...spawnCover, ...sightBlocks, ship, pavingGroup].forEach(
-  (g) => collect(g),
+[...placeGroups, ...HOUSES, ...CLUTTER, ...spawnCover(), ship, pavingGroup].forEach((g) =>
+  collect(g),
 );
 
 const segDist = (x, z, [ax, az], [bx, bz]) => {
@@ -2235,7 +2263,7 @@ const map = {
     ...placeGroups,
     group('Houses', HOUSES),
     group('Vehicles and cargo', CLUTTER),
-    group('Spawn cover', [...spawnCover, ...sightBlocks]),
+    group('Spawn cover', spawnCover()),
     ship,
     supplyShipGroup(),
     harborPier,
@@ -2357,6 +2385,7 @@ function spawnReport() {
   const files = {};
   for (const f of readdirSync(resolve(ROOT, 'content/prefabs')))
     if (f.endsWith('.json')) files[`content/prefabs/${f}`] = readContent(`prefabs/${f}`);
+  portFurnish(map.nodes);
   portLoot(map.nodes, lib, lib.loadById(lib.PREFAB_FORMAT, files));
 }
 

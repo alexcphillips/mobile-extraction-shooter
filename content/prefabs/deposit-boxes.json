@@ -8,6 +8,7 @@
     "steel-dark": "#5e6468",
     "brass": "#c8a24b"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",

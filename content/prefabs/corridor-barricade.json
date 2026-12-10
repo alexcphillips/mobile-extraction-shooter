@@ -7,8 +7,7 @@
     "metal": "#6d7377",
     "dark": "#3d4148",
     "wood": "#7a6048",
-    "fabric": "#4a5560",
-    "paper": "#e8e4d8"
+    "fabric": "#4a5560"
   },
   "nodes": [
     {
@@ -27,7 +26,7 @@
     {
       "type": "box",
       "pos": [-0.75, 0, -0.55],
-      "size": [1.0, 1.35, 0.6],
+      "size": [1, 1.35, 0.6],
       "color": "metal"
     },
     {
@@ -59,13 +58,6 @@
     },
     {
       "type": "box",
-      "pos": [0.55, 0, 0.62],
-      "size": [1.4, 1.7, 0.06],
-      "color": "wood",
-      "pitch": -12
-    },
-    {
-      "type": "box",
       "pos": [-0.75, 1.35, -0.55],
       "size": [0.5, 0.08, 0.5],
       "color": "fabric",
@@ -93,22 +85,6 @@
       "size": [0.32, 0.45, 0.4],
       "color": "fabric",
       "yaw": 30,
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-1.15, 0, 0.6],
-      "size": [0.35, 0.05, 0.28],
-      "color": "paper",
-      "yaw": 15,
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.1, 0, 0.95],
-      "size": [0.3, 0.04, 0.22],
-      "color": "paper",
-      "yaw": -25,
       "collide": false
     }
   ]

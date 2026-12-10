@@ -14,7 +14,7 @@
     {
       "type": "stairs",
       "pos": [0, 0, 1.5],
-      "size": [2.4, 1.7999999999999998, 3.0],
+      "size": [2.4, 1.7999999999999998, 3],
       "steps": 10,
       "thickness": 0.22,
       "color": "tread"
@@ -27,21 +27,21 @@
     },
     {
       "type": "stairs",
-      "pos": [0, 1.7999999999999998, 6.0],
-      "size": [2.4, 1.7999999999999998, 3.0],
+      "pos": [0, 1.7999999999999998, 6],
+      "size": [2.4, 1.7999999999999998, 3],
       "steps": 10,
       "thickness": 0.22,
       "color": "tread"
     },
     {
       "type": "box",
-      "pos": [-1.0, 0, 3.75],
+      "pos": [-1, 0, 3.75],
       "size": [0.2, 1.58, 0.2],
       "color": "dark"
     },
     {
       "type": "box",
-      "pos": [1.0, 0, 3.75],
+      "pos": [1, 0, 3.75],
       "size": [0.2, 1.58, 0.2],
       "color": "dark"
     },
@@ -202,7 +202,7 @@
     },
     {
       "type": "box",
-      "pos": [-1.075, 2.8613, 6.0],
+      "pos": [-1.075, 2.8613, 6],
       "size": [0.25, 0.8575, 3.5986],
       "color": "dark",
       "pitch": -30.964
@@ -231,13 +231,13 @@
       "type": "glass",
       "pos": [-1.075, 1.8, 3.75],
       "yaw": 90,
-      "size": [1.0, 1.0],
+      "size": [1, 1],
       "color": "glass"
     },
     {
       "type": "box",
       "pos": [-1.075, 2.8, 3.75],
-      "size": [0.32, 0.06, 1.0],
+      "size": [0.32, 0.06, 1],
       "color": "brass",
       "collide": false
     },
@@ -258,7 +258,7 @@
     },
     {
       "type": "box",
-      "pos": [1.075, 2.8613, 6.0],
+      "pos": [1.075, 2.8613, 6],
       "size": [0.25, 0.8575, 3.5986],
       "color": "dark",
       "pitch": -30.964
@@ -287,13 +287,109 @@
       "type": "glass",
       "pos": [1.075, 1.8, 3.75],
       "yaw": 90,
-      "size": [1.0, 1.0],
+      "size": [1, 1],
       "color": "glass"
     },
     {
       "type": "box",
       "pos": [1.075, 2.8, 3.75],
-      "size": [0.32, 0.06, 1.0],
+      "size": [0.32, 0.06, 1],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "id": "stringer-1",
+      "type": "box",
+      "pos": [-1.085, 0.68, 1.5],
+      "size": [0.21, 0.34, 3.46],
+      "color": "dark",
+      "collide": false,
+      "pitch": -30.964
+    },
+    {
+      "id": "stringer-2",
+      "type": "box",
+      "pos": [-1.085, 2.48, 6],
+      "size": [0.21, 0.34, 3.46],
+      "color": "dark",
+      "collide": false,
+      "pitch": -30.964
+    },
+    {
+      "id": "newel-foot-w",
+      "type": "box",
+      "pos": [-1.075, 0, 0.09],
+      "size": [0.3, 1.16, 0.3],
+      "color": "dark"
+    },
+    {
+      "id": "newel-foot-cap-w",
+      "type": "box",
+      "pos": [-1.075, 1.16, 0.09],
+      "size": [0.36, 0.06, 0.36],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "id": "newel-head-w",
+      "type": "box",
+      "pos": [-1.075, 3.38, 7.55],
+      "size": [0.3, 1.38, 0.34],
+      "color": "dark"
+    },
+    {
+      "id": "newel-head-cap-w",
+      "type": "box",
+      "pos": [-1.075, 4.76, 7.55],
+      "size": [0.36, 0.06, 0.4],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "id": "stringer-3",
+      "type": "box",
+      "pos": [1.085, 0.68, 1.5],
+      "size": [0.21, 0.34, 3.46],
+      "color": "dark",
+      "collide": false,
+      "pitch": -30.964
+    },
+    {
+      "id": "stringer-4",
+      "type": "box",
+      "pos": [1.085, 2.48, 6],
+      "size": [0.21, 0.34, 3.46],
+      "color": "dark",
+      "collide": false,
+      "pitch": -30.964
+    },
+    {
+      "id": "newel-foot-e",
+      "type": "box",
+      "pos": [1.075, 0, 0.09],
+      "size": [0.3, 1.16, 0.3],
+      "color": "dark"
+    },
+    {
+      "id": "newel-foot-cap-e",
+      "type": "box",
+      "pos": [1.075, 1.16, 0.09],
+      "size": [0.36, 0.06, 0.36],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "id": "newel-head-e",
+      "type": "box",
+      "pos": [1.075, 3.38, 7.55],
+      "size": [0.3, 1.38, 0.34],
+      "color": "dark"
+    },
+    {
+      "id": "newel-head-cap-e",
+      "type": "box",
+      "pos": [1.075, 4.76, 7.55],
+      "size": [0.36, 0.06, 0.4],
       "color": "brass",
       "collide": false
     }

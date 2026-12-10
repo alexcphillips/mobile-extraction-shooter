@@ -171,8 +171,10 @@ export function marina({ C }) {
   // inside: the chandlery's shelves, counter and ropes; the restrooms; the store; upstairs
   put('retail-wall-shelf', -28.55, -8.2, 'shop-shelf-1', 90);
   put('retail-wall-shelf', -21.4, -5.9, 'shop-shelf-2', -90);
-  put('shop-counter', -23.0, -9.8, 'shop-counter', 0);
-  put('display-case', -26.3, -7.5, 'shop-display', 90);
+  put('till-counter', -23.0, -9.8, 'shop-counter', 0);
+  // its register faces the clerk, behind the counter
+  put('cash-register', -23.9, -9.8, 'shop-till', 180, 1.02);
+  put('carton-display', -26.3, -7.5, 'shop-display', 90);
   put('rope-coil-pallet', -24.2, -6.4, 'shop-ropes');
   for (const [k, x] of [-27.75, -25.25].entries()) {
     put('toilet', x, -0.45, `wc-${k + 1}-toilet`, 180);
@@ -185,7 +187,7 @@ export function marina({ C }) {
   put('desk-with-lamp', -26.0, -1.0, 'office-desk', 180, G);
   put('office-chair', -26.0, -1.9, 'office-chair', 0, G);
   put('filing-cabinet', -28.55, -7.0, 'office-files-1', 90, G);
-  put('notice-board', -24.0, -11.85, 'office-board', 0, G + 1.2);
+  put('notice-board', -24.0, -11.85, 'office-board', 0, G);
   put('monitor-desk', -16.4, -2.6, 'lookout-radio', -90, G);
   put('office-chair', -17.6, -2.6, 'lookout-chair', 90, G);
 

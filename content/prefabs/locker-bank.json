@@ -8,6 +8,7 @@
     "door": "#93a39e",
     "vent": "#3d4148"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",

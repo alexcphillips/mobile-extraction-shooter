@@ -513,6 +513,30 @@ describe('compileMap', () => {
     expect(slope!.underZ).toBeCloseTo(Math.tan((10 * Math.PI) / 180));
   });
 
+  it("makes a stairs' side walls solid, open underneath or not", () => {
+    const sides = { low: 1, high: 3, bottom: 0, hx: 0.05, hz: 2 };
+    for (const thickness of [undefined, 0.3]) {
+      const m = compileMap(
+        map([
+          {
+            type: 'stairs',
+            pos: [0, 0, 0],
+            size: [2, 2, 4],
+            sides: 1,
+            ...(thickness && { thickness }),
+            color: '#ffffff',
+          },
+        ]),
+        prefabs(),
+      );
+      const walls = m.world.ramps.filter((r) => r.hx < 0.1);
+      expect(walls).toMatchObject([
+        { ...sides, x: -0.95 },
+        { ...sides, x: 0.95 },
+      ]);
+    }
+  });
+
   it('turns stairs and ladders into ramps and ladders, and skips decoration', () => {
     const m = compileMap(
       map([

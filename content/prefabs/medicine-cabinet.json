@@ -16,6 +16,7 @@
     "pack-b": "#7fb36a",
     "jar": "#8c4a8a"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "group",

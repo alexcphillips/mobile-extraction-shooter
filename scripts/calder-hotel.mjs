@@ -3,7 +3,7 @@
 // wings reaching toward the plaza round an entry court. Two floors are enterable; everything
 // above is a sealed mass. Ground: the lobby and its open stair, a gallery along the tower's
 // plaza side joining the ballroom (west wing, two storeys, the registration hall) and the
-// subway hall and bar (east wing), the banquet kitchen and the service dock behind. Upstairs:
+// waiting hall and bar (east wing), the banquet kitchen and the service dock behind. Upstairs:
 // the command room, the stair hall, the signals suite, and the gallery over the court.
 //
 // Map meters. The ground floor stands on the block slab.
@@ -50,8 +50,8 @@ const UPPER = 3.4;
 const STAFF = { at: [210.82, 85.6], well: [209.77, 85.45, 211.87, 91.72] };
 const LOBBY = { at: [186, 96.8], well: [184.7, 89.3, 187.3, 95] };
 
-/** `street`: the block slab's top. `holes`: stairwells down through the ground floor. */
-export function hotel(street, holes) {
+/** `street`: the block slab's top. */
+export function hotel(street) {
   const F = street;
   const U = F + STOREY;
   const CEIL = U - SLAB_T;
@@ -68,7 +68,7 @@ export function hotel(street, holes) {
     dock: [196, 84, 212, 96],
     galleryW: [160, 96, 176, 100],
     galleryE: [196, 96, 212, 100],
-    subway: [196, 100, 212, 113],
+    waiting: [196, 100, 212, 113],
     bar: [196, 113, 212, 122],
   };
   const UP = {
@@ -138,7 +138,7 @@ export function hotel(street, holes) {
     inside: C.inside,
     outside: C.stone,
   }).map((n, k) => ({ id: id(`wall-${k + 1}`), ...n }));
-  // the luggage room, off the subway hall
+  // the luggage room, off the waiting hall
   const luggage = roomWalls({
     rooms: [{ r: [206.1, 100.2, 211.8, 107.5], yb: F, yt: CEIL }],
     openings: [door('z', 206.1, 106)],
@@ -152,7 +152,7 @@ export function hotel(street, holes) {
   const floors = [
     ...union(
       [BAR, WEST, EAST].map((r) => out(r, 0.1)),
-      holes,
+      [],
       F,
       F + 0.04,
       C.floor,
@@ -165,7 +165,17 @@ export function hotel(street, holes) {
         [176.1, 99.9, 212.1, 100.1],
         [195.9, 100.1, 212.1, 122.1],
       ],
-      [STAFF.well, LOBBY.well],
+      // the lobby stair's head newels stand down through the slab's edge
+      [
+        STAFF.well,
+        LOBBY.well,
+        ...[-1.075, 1.075].map((dx) => [
+          LOBBY.at[0] + dx - 0.15,
+          LOBBY.at[1] - 7.72,
+          LOBBY.at[0] + dx + 0.15,
+          LOBBY.well[1],
+        ]),
+      ],
       CEIL,
       U,
       C.trim,
@@ -247,8 +257,6 @@ export function hotel(street, holes) {
   put('lounge-table', 192.4, 88);
   put('potted-plant', 195, 85);
   put('potted-plant', 177.2, 85.2);
-  put('registration-screen', 168.6, 97.45, 90);
-  put('registration-screen', 193.2, 93.2);
   put('folding-table-set', 193, 90.6, 180);
   put('velvet-rope', 180.2, 93.6, 90);
   put('velvet-rope', 180.2, 91, 90);
@@ -278,7 +286,7 @@ export function hotel(street, holes) {
   // kitchen: ranges along North Street, sinks, prep tables down the middle
   put('kitchen-range', 166.6, 84.6);
   put('kitchen-range', 169.2, 84.6);
-  put('sink-counter', 160.5, 90, 90);
+  put('steel-sink', 160.45, 90, 90);
   put('prep-table', 165, 89.6);
   put('prep-table', 170.5, 89.6);
   put('prep-table', 165.5, 92.4);
@@ -293,8 +301,8 @@ export function hotel(street, holes) {
   put('metal-shelving', 196.5, 87, 90);
   put('luggage-cart', 206.8, 88, 80);
   put('crate-pallet', 206.6, 92.2, 0);
-  // subway hall and the luggage room
-  put('notice-board', 204.2, 112.88, 180, F + 1.1);
+  // waiting hall and the luggage room
+  put('notice-board', 204.2, 112.88, 180, F + 1);
   put('potted-plant', 197, 112.2);
   put('couch', 211.4, 108.9, -90);
   put('metal-shelving', 208, 100.6);
@@ -303,7 +311,6 @@ export function hotel(street, holes) {
   put('luggage-cart', 208.6, 104.4, 60);
   put('luggage-cart', 203.6, 103, 10);
   put('velvet-rope', 203.4, 106.4, 90);
-  put('registration-screen', 205, 111.2, 90);
   // bar
   put('bar-counter', 209.6, 119.79, -90);
   put('cafe-table', 200, 115.2);
@@ -313,7 +320,6 @@ export function hotel(street, holes) {
   put('potted-plant', 197, 121.2);
   for (const z of [114.4, 116, 119.9, 121.2]) put('metal-shelving', 211.55, z, 90);
   put('pool-table', 204, 117, 90);
-  put('registration-screen', 200.4, 117.6, 0);
   // upstairs: the command room
   put('ops-table', 166.4, 89.4, 90, U);
   put('server-rack', 162, 84.6, 0, U);
@@ -349,6 +355,12 @@ export function hotel(street, holes) {
   put('potted-plant', 181, 99.1, 0, U);
   put('luggage-cart', 208, 99.2, 0, U);
   put('wood-pallet-boxes', 162.2, 98.2, 0, U);
+  // the waiting hall's seats: where guests sat for the buses, in two rings
+  for (const z of [105, 109.8]) {
+    put('couch', 198, z, 90);
+    put('couch', 201.4, z, -90);
+    put('coffee-table', 199.7, z, 90);
+  }
 
   // ------------------------------------------------------------ the entry court
   const court = [

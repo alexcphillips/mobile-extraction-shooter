@@ -2,6 +2,8 @@
 // (scripts/port-loot.mjs, scripts/calder-loot.mjs) are written with it.
 //   - fill: gives a placed container (a prefab holding one container, or a node that is one)
 //     the place's mix instead of its kind's default, or makes a prop one (`kind`);
+//   - swap: puts another prefab in a placed one's stead, the searchable look of a plain one (a
+//     server rack's, a car's): a prefab is searchable everywhere or nowhere (looting.md);
 //   - spotLoot: re-themes the loose spots built into a piece of furniture;
 //   - spot: puts a loose spot on a piece of furniture, on the surface found under the point
 //     (the prefab's own solids), so it lies on the shelf or bench, not in the air.
@@ -82,6 +84,22 @@ export class LootPass {
       } else throw new Error(`loot: '${id}' isn't a container`);
       this.counts.fill++;
     }
+  }
+
+  /** Puts another prefab in a placed one's stead, its id, place and colors kept. */
+  swap(which, prefab) {
+    for (const id of [which].flat()) {
+      const { node } = this.find(id);
+      if (node.type !== 'prefab' || !this.prefabs.has(prefab))
+        throw new Error(`loot: can't swap '${id}' for '${prefab}'`);
+      node.prefab = prefab;
+    }
+  }
+
+  /** Turns a placed prefab by `by` degrees, so its searchable side faces out. */
+  turn(id, by) {
+    const { node } = this.find(id);
+    node.yaw = (((node.yaw ?? 0) + by + 180) % 360) - 180;
   }
 
   /** What the loose spots built into furniture (a desk's, a counter's) roll: a table or a mix. */
@@ -185,6 +203,8 @@ export function lootPass(nodes, lib, prefabs) {
   const spot = tried('spot');
   return {
     fill: tried('fill'),
+    swap: tried('swap'),
+    turn: tried('turn'),
     spotLoot: tried('spotLoot'),
     spot,
     spots: (anchors, loot, opts) => anchors.forEach((a) => spot(a, `${a}-loot`, loot, opts)),

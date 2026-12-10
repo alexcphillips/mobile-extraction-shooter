@@ -1,0 +1,84 @@
+{
+  "formatVersion": 3,
+  "id": "scaffold-open",
+  "name": "Scaffold bay (open)",
+  "tags": ["street", "industrial"],
+  "colors": {
+    "tube": "#8d9296",
+    "plank": "#a5824f",
+    "brick": "#8c5f4c",
+    "wood": "#8a6a45",
+    "net": "#3f5f58"
+  },
+  "nodes": [
+    { "type": "box", "pos": [-1.45, 0, -0.7], "size": [0.08, 4.6, 0.08], "color": "tube" },
+    { "type": "box", "pos": [-1.45, 0, 0.7], "size": [0.08, 4.6, 0.08], "color": "tube" },
+    { "type": "box", "pos": [1.45, 0, -0.7], "size": [0.08, 4.6, 0.08], "color": "tube" },
+    { "type": "box", "pos": [1.45, 0, 0.7], "size": [0.08, 4.6, 0.08], "color": "tube" },
+    { "type": "box", "pos": [0, 2.5, 0], "size": [3, 0.08, 1.5], "color": "plank" },
+    { "type": "box", "pos": [0, 4.5, 0], "size": [3, 0.08, 1.5], "color": "plank" },
+    {
+      "type": "box",
+      "pos": [0, 2.58, -0.71],
+      "size": [2.82, 1.92, 0.02],
+      "color": "net",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.5, 0.7],
+      "size": [2.82, 0.05, 0.04],
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.3, -0.7],
+      "size": [2.82, 0.2, 0.05],
+      "color": "plank",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.45, 1.1, 0],
+      "size": [0.04, 0.04, 1.32],
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.45, 1.1, 0],
+      "size": [0.04, 0.04, 1.32],
+      "color": "tube",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.45, 0, -0.7],
+      "size": [0.24, 0.04, 0.24],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.45, 0, 0.7],
+      "size": [0.24, 0.04, 0.24],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.45, 0, -0.7],
+      "size": [0.24, 0.04, 0.24],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.45, 0, 0.7],
+      "size": [0.24, 0.04, 0.24],
+      "color": "wood",
+      "collide": false
+    }
+  ]
+}

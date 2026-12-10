@@ -59,16 +59,14 @@ export function clubGrounds() {
 
   // ---------------------------------------------------------------- the beer garden
   wall([10.02, 5.75], [10.02, 12.1], [[8.3, 9.7]]); // off the front corner, the forecourt gate
-  wall([10.15, 11.98], [24.1, 11.98], [[16.2, 17.8]]); // the road side, its gate
-  wall([23.98, -2.1], [23.98, 11.85], [[4.2, 5.8]]); // the south side, its gate
-  wall([20.12, -1.98], [23.85, -1.98]); // closing it to the games wing past the fire escape
+  wall([10.145, 11.98], [24.1, 11.98], [[16.2, 17.8]]); // the road side, its gate
+  wall([23.98, -2.1], [23.98, 11.855], [[4.2, 5.8]]); // the south side, its gate
+  wall([20.1, -1.98], [23.855, -1.98]); // closing it to the games wing past the fire escape
   put('picnic-bench', 13.0, 4.6, 'bench-1');
   put('picnic-bench', 13.0, 8.6, 'bench-2');
   put('picnic-bench', 17.0, 6.6, 'bench-3', 90);
   put('picnic-bench', 17.5, 3.2, 'bench-4'); // clear of the shelter, so it's no step onto its roof
   put('parasol', 17.0, 9.9, 'parasol', 0, 0, { colors: { canopy: CLUB_LOOK.maroon } });
-  put('dead-planter', 12.2, 11.2, 'planter-1');
-  put('dead-planter', 21.0, 11.2, 'planter-2');
   put('smoking-shelter', 23.0, 7.5, 'shelter', -90, 0, { colors: { roof: CLUB_LOOK.maroon } });
 
   // ---------------------------------------------------------------- the forecourt
@@ -106,17 +104,12 @@ export function clubGrounds() {
   );
   // the jib, a box girder lying where it fell, clear of the pedestal
   put('crane-jib-fallen', -15.3, -16.45, 'quay-crane-jib', -20.6);
-  put('liferaft-rack', 4.5, -19.5, 'quay-liferafts-1');
-  put('liferaft-rack', 6.6, -19.5, 'quay-liferafts-2');
   put('pallet-stack-double', 17.0, -10.5, 'quay-pallets');
   put('rope-coil-pallet', 18.4, -10.6, 'quay-rope');
-  put('concrete-wall-panel-holed', 24.0, -18.0, 'quay-slab-2', 20);
   put('cable-drum', 31.0, -12.0, 'quay-drum', 90);
   // through the middle of the path and along the water's edge
   put('liferaft-rack', -8.0, -14.5, 'quay-liferafts-3', 30);
   put('pallet-stack-double', 0.5, -15.5, 'quay-pallets-2');
-  put('concrete-wall-panel', 11.0, -22.0, 'quay-slab-3', 100);
-  put('rock-large', 21.0, -24.0, 'quay-rock-2', 70);
   put('pallet-stack-double', 35.0, -19.0, 'quay-pallets-3');
 
   // ---------------------------------------------------------------- the back strip

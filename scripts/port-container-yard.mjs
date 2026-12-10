@@ -22,6 +22,7 @@
 // Ramps are placed by intent; the user fits each one by hand afterwards.
 import { box, drawn, group, prefab, r2 } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
+import { OFFICES_LOOK, officesOutside } from './port-container-offices-exterior.mjs';
 import { railing } from './mapkit/railing.mjs';
 
 const ided = (id, node) => ({ id, ...node });
@@ -189,7 +190,7 @@ function mainBlock(C) {
 /**
  * The Voltex container in the main block's 5,4, open east onto the slot 6,4: the yard's
  * high-risk, high-reward spot. Two servers along its north wall at the back (the name on
- * the end wall left clear), a bench of stock along its south wall, cartons by the opening;
+ * the end wall left clear), a gaming computer by its south wall, cartons by the opening;
  * loose electronics. The slot is overlooked from 6,3 (first tier, north) and the 7,3–7,5
  * terrace (second tier, east, across the alley).
  */
@@ -238,7 +239,8 @@ function voltex(cell) {
       },
       F,
     ),
-    prefab('workbench', r2(vx - 0.6), r2(vz + 0.82), { id: 'yc-voltex-bench', yaw: 180 }, F),
+    // a gaming computer on the floor (its model's built-in turn is 30)
+    prefab('gaming-pc', r2(vx - 0.6), r2(vz + 0.85), { id: 'yc-voltex-pc', yaw: 150 }, F),
     prefab('stock-cartons', r2(vx + 2.6), r2(vz - 0.7), { id: 'yc-voltex-cartons', yaw: 90 }, F),
   );
   const spot = (id, x, y, z, lootTable, chance) => ({
@@ -249,8 +251,8 @@ function voltex(cell) {
     chance,
   });
   n.push(
-    spot('yc-voltex-bench-1', vx - 1.3, F + 0.95, vz + 0.85, 'mythic-electronics', 0.3),
-    spot('yc-voltex-bench-2', vx + 0.1, F + 0.95, vz + 0.85, 'legendary-electronics', 0.5),
+    spot('yc-voltex-bench-1', vx - 1.3, F + 0.02, vz + 0.85, 'mythic-electronics', 0.3),
+    spot('yc-voltex-bench-2', vx + 0.1, F + 0.02, vz + 0.85, 'legendary-electronics', 0.5),
     spot('yc-voltex-floor', vx - 3.2, F + 0.02, vz + 0.3, 'pc-parts', 0.8),
     spot('yc-voltex-cartons-top', vx + 2.6, F + 1.32, vz - 0.7, 'electronics', 0.7),
   );
@@ -416,20 +418,21 @@ function reeferRack(C) {
 /** Two containers wide and two high, in their own frame (x ±4, z ±3.05), walkway on +z. */
 function containerOffices(C) {
   const n = [];
-  const paint = '#c9c1a3';
+  const paint = OFFICES_LOOK.wall;
   const P = [-4, -3.05, 4, 3.05];
   const glass = C['ship-glass'];
   const steel = C.fence;
   const door = (name) => ({ color: steel, name });
+  const rooms = [
+    { r: [P[0], P[1], P[2], 0], yb: 0, yt: TIER - 0.2 },
+    { r: [P[0], 0, P[2], P[3]], yb: 0, yt: TIER - 0.2 },
+    { r: [P[0], P[1], P[2], 0], yb: TIER, yt: 2 * TIER - 0.2 },
+    { r: [P[0], 0, P[2], P[3]], yb: TIER, yt: 2 * TIER - 0.2 },
+  ];
   n.push(
     ...roomWalls({
       floor: '#8f8a7e',
-      rooms: [
-        { r: [P[0], P[1], P[2], 0], yb: 0, yt: TIER - 0.2 },
-        { r: [P[0], 0, P[2], P[3]], yb: 0, yt: TIER - 0.2 },
-        { r: [P[0], P[1], P[2], 0], yb: TIER, yt: 2 * TIER - 0.2 },
-        { r: [P[0], 0, P[2], P[3]], yb: TIER, yt: 2 * TIER - 0.2 },
-      ],
+      rooms,
       openings: [
         { axis: 'x', c: P[3], at: 2, w: 1, y: 0, h: 2.1, door: door('Site office') },
         { axis: 'x', c: P[1], at: -2, w: 1, y: 0, h: 2.1, door: door('Site office') },
@@ -480,7 +483,20 @@ function containerOffices(C) {
     pos: [r2(P[2] + 2.5), 0, r2((WZ[0] + WZ[1]) / 2)],
     yaw: -90,
     size: [WZ[1] - WZ[0], TIER, 5],
+    thickness: 0.2,
   });
+  for (const [k, z] of [WZ[0] + 0.05, WZ[1] - 0.05].entries())
+    n.push(
+      ...railing(
+        `yc-offices-stairs-rail-${k + 1}`,
+        [P[2] + 4.9, z],
+        [P[2] + 0.1, z],
+        0,
+        C.crane,
+        TIER,
+      ),
+    );
+  n.push(...officesOutside({ nodes: n, rooms, P, tier: TIER }));
   // furniture: the foreman's desk and files below, the planners' desks above
   n.push(prefab('metal-desk', 1.8, 1.2, { id: 'yc-offices-desk-1', yaw: 180 }));
   n.push(prefab('filing-cabinet', 3.5, 2.6, { id: 'yc-offices-files-1', yaw: -90 }));

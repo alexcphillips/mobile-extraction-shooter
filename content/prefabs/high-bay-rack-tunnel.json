@@ -1,0 +1,27 @@
+{
+  "formatVersion": 3,
+  "id": "high-bay-rack-tunnel",
+  "name": "High-bay rack, walk-through bay",
+  "tags": ["industrial", "structure"],
+  "instanced": true,
+  "colors": { "upright": "#3e5f7d", "beam": "#c27a3a", "wrap": "#b8c3c9", "carton": "#a88a5f" },
+  "nodes": [
+    { "type": "box", "pos": [-1.4, 0, -0.48], "size": [0.09, 9, 0.09], "color": "upright" },
+    { "type": "box", "pos": [-1.4, 0, 0.48], "size": [0.09, 9, 0.09], "color": "upright" },
+    { "type": "box", "pos": [1.4, 0, -0.48], "size": [0.09, 9, 0.09], "color": "upright" },
+    { "type": "box", "pos": [1.4, 0, 0.48], "size": [0.09, 9, 0.09], "color": "upright" },
+    { "type": "box", "pos": [0, 2.5, -0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 2.5, 0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 4.25, -0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 4.25, 0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 6.5, -0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 6.5, 0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 8.75, -0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [0, 8.75, 0.48], "size": [2.71, 0.12, 0.06], "color": "beam" },
+    { "type": "box", "pos": [-0.68, 2.62, 0], "size": [0.96, 1.45, 1.1], "color": "wrap" },
+    { "type": "box", "pos": [0.68, 2.62, 0], "size": [0.96, 1.45, 1.1], "color": "carton" },
+    { "type": "box", "pos": [-0.68, 4.37, 0], "size": [0.96, 1.6, 1.1], "color": "carton" },
+    { "type": "box", "pos": [0.68, 4.37, 0], "size": [0.96, 1.6, 1.1], "color": "wrap" },
+    { "type": "box", "pos": [-0.68, 6.62, 0], "size": [0.96, 1.6, 1.1], "color": "wrap" }
+  ]
+}

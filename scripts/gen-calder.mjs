@@ -1,10 +1,10 @@
 // Generates Calder's block-out (CA-2): content/maps/calder.json and its dev-only raid, from
 // the approved plan in scripts/calder-plan.mjs (docs/features/maps/calder.md). Bones only:
 // the street grid in its New York-inspired kit (asphalt, curbed concrete sidewalks,
-// crosswalks, lane lines, signals and stop signs), Corwin Way and the plaza, every place
+// crosswalks, lane lines, signals and stop signs), the plaza, every place
 // as massing with its ways in (a ground-floor shell, solid above), the checkpoint, the
 // cordon with its gates and spawn cover, the line breakers, the extracts and the skyline
-// past the fence. Interiors, the subway and loot come in later sessions.
+// past the fence. Interiors and loot come in later sessions.
 //
 // Re-runs keep what the user made or changed by hand (MK-2, scripts/mapkit/generated.mjs).
 //
@@ -14,12 +14,14 @@
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mixCars } from './mapkit/cars.mjs';
 import { writeGenerated, writeOnce } from './mapkit/generated.mjs';
 import { importTs, readContent } from './mapkit/import-ts.mjs';
 import { box, drawn, group, label, prefab, r2, yawAlongX } from './mapkit/nodes.mjs';
 import { union } from './mapkit/rooms.mjs';
 import { terrainGrid } from './mapkit/terrain.mjs';
 import * as P from './calder-plan.mjs';
+import { ballCourt } from './calder-court.mjs';
 import { bank, bankHoles, bankOpenings } from './calder-bank.mjs';
 import { alley } from './calder-alley.mjs';
 import { SHUT_TOP, shutFront, tower } from './calder-blocks.mjs';
@@ -36,9 +38,9 @@ import { calderLoot, lootFurniture } from './calder-loot.mjs';
 import { market } from './calder-market.mjs';
 import { office } from './calder-office.mjs';
 import { plaza as plazaCover, pocketSquare } from './calder-plaza.mjs';
+import { scaffolding } from './calder-scaffolds.mjs';
 import { motorPool, streetGaps, streetTraffic } from './calder-streets.mjs';
 import { shop } from './calder-shops.mjs';
-import { LEVEL, openings, SPACES, subway, terrainHoles } from './calder-subway.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const MAP_FILE = resolve(ROOT, 'content/maps/calder.json');
@@ -75,39 +77,19 @@ const ground = terrainGrid({
 
 // ---------------------------------------------------------------- blocks and plaza
 
-/** Where the subway's and the bank's stairwells open in the street or a floor. */
-const OPENINGS = [...openings(SLAB), ...bankOpenings()];
+/** Where the bank's stairwells open in the street slab. */
+const OPENINGS = bankOpenings();
 /** Rects overlapping (more than touching). */
 const meets = (a, b) =>
   Math.min(a[2], b[2]) > Math.max(a[0], b[0]) && Math.min(a[3], b[3]) > Math.max(a[1], b[1]);
-// Each block a curbed slab, open where a subway stairwell comes up through it.
+// Each block a curbed slab, open where a stairwell comes up through it.
 const blocks = P.BLOCKS.flatMap((b) => {
   const holes = OPENINGS.filter((o) => meets(o.r, b.r)).map((o) => o.r);
   return holes.length
     ? union([b.r], holes, 0, SLAB, C.walk).map((n, k) => ({ id: `block-${b.id}-${k + 1}`, ...n }))
     : [box(b.r[0], b.r[1], b.r[2], b.r[3], 0, SLAB, C.walk, { id: `block-${b.id}` })];
 });
-// Where the station runs under a road, its walls' tops reach the street: a skin of asphalt
-// over them (and its ceiling), between the ceiling and the road's markings.
-const roadSkins = P.ROADS.flatMap((road) => {
-  const under = Object.values(SPACES)
-    .filter((r) => meets(r, road.r))
-    .map((r) => [
-      Math.max(r[0] - 0.1, road.r[0]),
-      Math.max(r[1] - 0.1, road.r[1]),
-      Math.min(r[2] + 0.1, road.r[2]),
-      Math.min(r[3] + 0.1, road.r[3]),
-    ]);
-  // one skin per road, its pieces never overlapping (they'd flicker drawn level)
-  return under.length
-    ? union(under, [], 0, 0.01, C.asphalt, { collide: false }).map((n, k) => ({
-        id: `skin-${road.id}-${k + 1}`,
-        ...n,
-      }))
-    : [];
-});
-
-// Corwin Way's line: the plaza's diagonal band and the checkpoint across it.
+// Corwin Way's line, which the checkpoint stands across and the buildings round it face.
 const NORM = Math.hypot(1, P.DIAGONAL.slope);
 const nX = -P.DIAGONAL.slope / NORM; // across Corwin Way, toward its north-east side
 const nZ = 1 / NORM;
@@ -115,54 +97,10 @@ const onWay = (x, o = 0) => [x + nX * o, P.diagonalZ(x) + nZ * o];
 const HALF = P.DIAGONAL.road / 2;
 const inRect = ([x, z], [x0, z0, x1, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
 
-/** The x range over which the way's full width (±w) lies inside a rect. */
-function wayInside(r, w) {
-  let lo = null;
-  let hi = null;
-  for (let x = r[0]; x <= r[2]; x += 0.25)
-    if (inRect(onWay(x, -w), r) && inRect(onWay(x, w), r)) {
-      lo ??= x;
-      hi = x;
-    }
-  return lo === null ? null : [lo, hi];
-}
-/** A drawn strip along Corwin Way between x0 and x1, w either side of its line. */
-function wayStrip(id, x0, x1, w, bottom, top, color) {
-  const a = onWay(x0);
-  const b = onWay(x1);
-  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  return {
-    id,
-    type: 'box',
-    pos: [r2((a[0] + b[0]) / 2), r2(bottom), r2((a[1] + b[1]) / 2)],
-    size: [r2(len), r2(top - bottom), r2(w * 2)],
-    yaw: yawAlongX(a, b),
-    color,
-    collide: false,
-  };
-}
-// Corwin Way is paving through the plaza only (the user's call): the band between the
-// hotel and the offices, from the checkpoint at its mouth to the alley.
-/** Where the paved band starts: under the checkpoint, the plaza's mouth. */
-const CHECKPOINT_X = P.CHECKPOINT.band[0] - 2;
-const way = [];
-for (const b of P.BLOCKS) {
-  const span = wayInside(b.r, HALF);
-  if (!span) continue;
-  const lo = Math.max(span[0], CHECKPOINT_X);
-  const hi = Math.min(span[1], P.PLAZA.band[1]);
-  if (hi - lo < 1) continue;
-  way.push(wayStrip(`way-${b.id}`, lo, hi, HALF + WALK, SLAB, SLAB + 0.02, C.plaza));
-}
-// the plaza's paving, open over the subway stairwell in it
-const plaza = union(
-  [P.PLAZA.r],
-  OPENINGS.filter((o) => meets(o.r, P.PLAZA.r)).map((o) => o.r),
-  SLAB,
-  SLAB + 0.01,
-  C.plaza,
-  { collide: false },
-).map((n, k) => ({ id: `plaza-paving-${k + 1}`, ...n }));
+// the plaza's paving
+const plaza = union([P.PLAZA.r], [], SLAB, SLAB + 0.01, C.plaza, { collide: false }).map(
+  (n, k) => ({ id: `plaza-paving-${k + 1}`, ...n }),
+);
 
 // ---------------------------------------------------------------- street markings
 
@@ -273,8 +211,9 @@ for (const j of P.intersections()) {
 // signals and stop signs on the corners (on a sidewalk, never on the road)
 const inBlock = (x, z) =>
   P.BLOCKS.some((b) => inRect([x, z], [b.r[0] + 0.3, b.r[1] + 0.3, b.r[2] - 0.3, b.r[3] - 0.3]));
+/** Clear of the checkpoint and the plaza's mouths, along Corwin Way's line. */
 const offWay = (x, z) =>
-  x < CHECKPOINT_X - 2 ||
+  x < P.CHECKPOINT.band[0] - 4 ||
   x > P.PLAZA.band[1] + 2 ||
   Math.abs(P.fromDiagonal(x, z)) > HALF + WALK + 0.5;
 const street = [];
@@ -345,11 +284,7 @@ function place(p, k) {
 }
 /** The places with a builder of their own. */
 const BUILT = {
-  hotel: (p) =>
-    hotel(
-      SLAB,
-      OPENINGS.filter((o) => meets(o.r, p.r)).map((o) => o.r),
-    ),
+  hotel: () => hotel(SLAB),
   office: () => office(SLAB),
   garage: () => garage(SLAB),
   bank: () => bank(SLAB),
@@ -369,7 +304,7 @@ const yards = [
   ['car', 285.4, 306, 4],
   ['covered-car', 285.6, 313, 176],
   ['dumpster', 328, 299.4, 0],
-  ['transformer-enclosure', 333.6, 299, 0],
+  ['transformer-enclosure', 333.6, 297.7, 0],
   // the lot south of the east shops
   ['car', 249, 240.6, 90],
   ['box-van', 251.6, 247.4, 84],
@@ -381,8 +316,8 @@ const yards = [
   ['box-van', 60, 52, 80],
   ['dumpster', 48.2, 48, 90],
   ['dumpster', 48.4, 33, 88],
-  ['car', 36, 30, 90],
-  ['covered-car', 35.6, 36.4, -90],
+  ['car', 47.4, 26.2, 90],
+  ['covered-car', 47.4, 29.8, -90],
   ['car', 70, 58.6, 0],
   ['transformer-enclosure', 50, 60, 0],
 ].map(([name, x, z, yaw], k) =>
@@ -443,7 +378,13 @@ const edges = [
 /** Inward from a gate: the unit step into the map. */
 const inward = (g) =>
   g.at[1] === 0 ? [0, 1] : g.at[1] === D ? [0, -1] : g.at[0] === 0 ? [1, 0] : [-1, 0];
-const spawnYaw = ([dx, dz]) => (dz > 0 ? 180 : dz < 0 ? 0 : dx > 0 ? -90 : 90);
+/** Along the cordon from a gate to its spawn: -1 or 1. */
+const aside = (g, dz) => Math.sign(dz ? g.spawn[0] - g.at[0] : g.spawn[1] - g.at[1]);
+/** A spawn looks into the map, turned from the trailer on its gate's side. */
+const spawnYaw = (g, [dx, dz]) => {
+  const t = aside(g, dz) * 0.8;
+  return Math.round((Math.atan2(-(dx + (dz ? t : 0)), -(dz + (dx ? t : 0))) * 180) / Math.PI);
+};
 const mid = (r) => [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2];
 const NO_EXTRACT = 115; // extracts this near a spawn aren't offered from it
 const spawns = [];
@@ -458,19 +399,26 @@ for (const g of P.GATES) {
     type: 'playerSpawn',
     id: g.id.replace(/-gate$/, ''),
     pos: [r2(sx), 0, r2(sz)],
-    yaw: spawnYaw([dx, dz]),
+    yaw: spawnYaw(g, [dx, dz]),
     ...(no.length ? { noExtracts: no } : {}),
   });
-  // a row of barrier blocks across the way in, 5 m ahead: out round either end
-  const yaw = dz ? 0 : 90;
-  for (let k = -4; k <= 4; k++) {
-    const o = k * 1.4;
-    const [x, z] = [sx + dx * 5 + (dz ? o : 0), sz + dz * 5 + (dx ? o : 0)];
-    spawnCover.push(prefab('barrier-block', x, z, { id: `${g.id}-cover-${k + 5}`, yaw }));
-  }
-  // and a truck along the cordon beside it, closing the band's line one way
-  const [tx, tz] = [sx + (dz ? 12 : 0) + dx * -1, sz + (dx ? 12 : 0) + dz * -1];
-  spawnCover.push(prefab('container-truck', tx, tz, { id: `${g.id}-truck`, yaw: dz ? 90 : 0 }));
+  // a trailer dropped across the band on the gate's side, closing its line and the street's
+  const back = -aside(g, dz) * 11;
+  const [tx, tz] = [sx + (dz ? back : 0), sz + (dx ? back : 0)];
+  spawnCover.push(
+    prefab(P.GATES.indexOf(g) % 2 ? 'reefer-trailer' : 'box-trailer', tx, tz, {
+      id: `${g.id}-trailer`,
+      yaw: (dz ? 0 : 90) + 14,
+    }),
+  );
+  // and a bus across the other way, farther off
+  const on = aside(g, dz) * 18;
+  spawnCover.push(
+    prefab('city-bus', sx + (dz ? on : 0), sz + (dx ? on : 0), {
+      id: `${g.id}-bus`,
+      yaw: (dz ? 0 : 90) - 12,
+    }),
+  );
 }
 
 // ---------------------------------------------------------------- line breakers
@@ -478,7 +426,8 @@ for (const g of P.GATES) {
 /** Vehicles long enough to close a wide road but its walk-round gap, and for narrow ones. */
 const BREAK_WIDE = [
   ['city-bus', 12],
-  ['container-truck', 12],
+  // a box trailer, not a flatbed: too low to break a line
+  ['box-trailer', 13.6],
 ];
 const BREAK_NARROW = [
   ['box-van', 7.1],
@@ -547,7 +496,7 @@ const zones = P.EXTRACTS.map((e) => ({
     [e.r[2], e.r[3]],
     [e.r[0], e.r[3]],
   ],
-  extraction: { y: e.under ? LEVEL.bed : 0, height: 4 },
+  extraction: { y: 0, height: 4 },
 }));
 
 const labels = [
@@ -557,9 +506,8 @@ const labels = [
   label('Plaza', ...mid(P.PLAZA.r), 'area'),
   label('Checkpoint', ...onWay((P.CHECKPOINT.band[0] + P.CHECKPOINT.band[1]) / 2)),
   label('Service Alley', 220, 140),
+  label('Ball court', 33, 32, 'area'),
   ...P.ROADS.filter((r) => r.name && r.kind !== 'alley').map((r) => label(r.name, ...mid(r.r))),
-  label('Corwin Way', ...onWay(180)),
-  label('Subway station', 206, 165, 'area', LEVEL.platform),
 ];
 
 // ---------------------------------------------------------------- the map
@@ -569,7 +517,7 @@ const map = {
   id: 'calder',
   name: 'Calder',
   environment: { sky: '#a9b4bb', fogNear: 55, fogFar: 150 },
-  terrain: ground.node(C.asphalt, [...terrainHoles(ORIGIN, CELL), ...bankHoles(ORIGIN, CELL)]),
+  terrain: ground.node(C.asphalt, bankHoles(ORIGIN, CELL)),
   hearingScale: 0.6,
   scavStartShare: CALDER_SCAV_START_SHARE,
   scavPerSlot: CALDER_SCAV_PER_SLOT,
@@ -579,17 +527,16 @@ const map = {
     group('Spawns', spawns),
     calderAi(),
     group('Blocks', blocks),
-    group('Road skins', roadSkins),
-    group('Subway', subway(SLAB)),
-    group('Corwin Way', way),
     group('Plaza', plaza),
     group('Markings', marks),
     group('Street furniture', street),
     group('Places', places),
     alley(SLAB),
+    scaffolding(SLAB),
     plazaCover(SLAB),
     group('Pocket square', pocketSquare(SLAB)),
     group('Yards', yards),
+    group('Ball court', ballCourt(SLAB)),
     group('Street traffic', streetTraffic()),
     group('Motor pool', motorPool(SLAB)),
     group('Street gaps', streetGaps(SLAB)),
@@ -614,6 +561,21 @@ const raid = {
   tags: ['test'],
   dev: true,
 };
+
+mixCars(map.nodes);
+
+// Names on the city's vans, in turn, one in four plain; the painted ones (the army's) stay so.
+{
+  const names = ['box-van-swift', 'box-van-orchard', 'box-van-hale-bros', 'box-van'];
+  let k = 0;
+  const walk = (list) => {
+    for (const n of list) {
+      if (n.nodes) walk(n.nodes);
+      if (n.prefab === 'box-van' && !n.colors) n.prefab = names[k++ % names.length];
+    }
+  };
+  walk(map.nodes);
+}
 
 // The loot pass last, over everything built (scripts/calder-loot.mjs).
 {

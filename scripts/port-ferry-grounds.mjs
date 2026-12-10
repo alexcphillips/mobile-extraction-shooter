@@ -110,7 +110,7 @@ export function ferryGrounds() {
   // ---------------------------------------------------------------- the annex's front
   // The harbor stores' yard; the garage's lane (x 337–344) stays clear.
   pf('skip', 'skip-bin', 331, 244);
-  pf('shed', 'shed-small', 350, 244.3);
+  pf('shed', 'shed-small', 350, 244.3, { yaw: 180 }); // its doorway to the yard
   pf('pallets', 'wood-pallet-boxes', 355.4, 245, { yaw: 8 });
   pf('pallets', 'wood-pallet-boxes', 356.8, 245.2, { yaw: -6 });
   pf('totes', 'ibc-tote', 359.4, 245.6);

@@ -13,7 +13,7 @@
     {
       "type": "box",
       "pos": [0, 0, 0],
-      "size": [0.68, 2, 0.8],
+      "size": [0.68, 2.14, 0.8],
       "color": "body"
     },
     {
@@ -72,5 +72,6 @@
       "color": "led",
       "collide": false
     }
-  ]
+  ],
+  "front": 0
 }

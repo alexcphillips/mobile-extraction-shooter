@@ -1,0 +1,116 @@
+{
+  "formatVersion": 3,
+  "id": "photocopier",
+  "name": "Photocopier",
+  "tags": ["office", "electronics"],
+  "colors": {
+    "body": "#c9ccca",
+    "shade": "#a9aeae",
+    "dark": "#3a4046",
+    "screen": "#6fb0c4",
+    "paper": "#ece9df"
+  },
+  "front": 0,
+  "nodes": [
+    { "type": "box", "pos": [0, 0.06, 0], "size": [1, 0.9, 0.7], "color": "body" },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.9, 0.06, 0.6],
+      "color": "dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.08, 0.96, -0.04], "size": [0.78, 0.2, 0.58], "color": "shade" },
+    {
+      "type": "box",
+      "pos": [0.08, 1.16, -0.04],
+      "size": [0.82, 0.05, 0.62],
+      "color": "body",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.42, 0.96, 0],
+      "size": [0.14, 0.16, 0.5],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.08, 0.1, 0.357],
+      "size": [0.76, 0.2, 0.015],
+      "color": "shade",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.08, 0.24, 0.37],
+      "size": [0.24, 0.03, 0.016],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.08, 0.33, 0.357],
+      "size": [0.76, 0.2, 0.015],
+      "color": "shade",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.08, 0.47, 0.37],
+      "size": [0.24, 0.03, 0.016],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.08, 0.56, 0.357],
+      "size": [0.76, 0.16, 0.015],
+      "color": "shade",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.08, 0.66, 0.37],
+      "size": [0.24, 0.03, 0.016],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.99, 0.3],
+      "size": [0.36, 0.09, 0.12],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 1.08, 0.31],
+      "size": [0.18, 0.012, 0.09],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.72, 0],
+      "size": [0.24, 0.03, 0.42],
+      "color": "shade",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.75, 0],
+      "size": [0.2, 0.04, 0.3],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.36, 0.6, 0.357],
+      "size": [0.1, 0.22, 0.014],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

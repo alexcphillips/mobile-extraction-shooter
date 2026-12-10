@@ -15,6 +15,7 @@
     "can": "#c0392b",
     "paper": "#efece4"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "group",

@@ -175,6 +175,7 @@
       "type": "door",
       "pos": [0, 0.03, 0.16499999999999998],
       "size": [0.44, 0.29],
+      "knob": false,
       "thickness": 0.02,
       "color": "#2b1a1e"
     },

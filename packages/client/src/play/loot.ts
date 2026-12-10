@@ -17,7 +17,6 @@ import {
   type GroundItem,
   type LootContainer,
   type SearchedLook,
-  type Shape,
   type SimState,
 } from '@mes/shared';
 
@@ -50,7 +49,7 @@ const hit = createRayHit();
  * marker or dead body in reach that the crosshair is nearest, or null. Each has to be
  * looked at, so one at your feet doesn't take the use button from a door. Nothing behind a
  * wall counts. A searched container is also aimed at by its searched look, which has no
- * solids. The result is reused: copy what you keep.
+ * solids; a `oneOf` container, which has none at all, by its looks. The result is reused: copy what you keep.
  */
 export function lootableInReach(
   sim: SimState,
@@ -93,7 +92,7 @@ export function lootableInReach(
   // counts too, so it can be closed again with its slab off to the side, but below anything
   // else in reach.
   if (!found) {
-    const d = world.raycast(ex, ey, ez, lx, ly, lz, AIM_REACH, hit);
+    const d = world.raycast(ex, ey, ez, lx, ly, lz, AIM_REACH, hit, false, true);
     const solid = hit.kind === 'solid' ? hit.index : -1;
     const shaped =
       searchedAimedAt(sim, looks, ex, ey, ez, lx, ly, lz, d) ??
@@ -182,6 +181,8 @@ function containerOf(sim: SimState, solid: number): LootContainer | null {
 /** The bounds of a searched look, in its container's frame about (x, z). */
 interface AimBox {
   c: LootContainer;
+  /** Aimed at before it's searched too. */
+  always: boolean;
   x: number;
   z: number;
   cos: number;
@@ -199,12 +200,14 @@ let aimBoxesOf: readonly LootContainer[] | null = null;
 let aimBoxesLooks: readonly SearchedLook[] | null = null;
 let aimBoxesCount = -1;
 
-function aimBox(c: LootContainer, shapes: readonly Shape[]): AimBox {
+function aimBox(c: LootContainer, look: SearchedLook): AimBox {
+  const shapes = look.rolled ? [...look.closed, ...look.searched] : look.searched;
   const yaw = c.shape?.yaw ?? 0;
   const cos = Math.cos(yaw);
   const sin = Math.sin(yaw);
   const out: AimBox = {
     c,
+    always: !!look.rolled,
     x: c.x,
     z: c.z,
     cos,
@@ -290,7 +293,7 @@ function searchedAimedAt(
     aimBoxes = [];
     for (const look of looks) {
       const c = byId.get(look.id);
-      if (c) aimBoxes.push(aimBox(c, look.searched));
+      if (c) aimBoxes.push(aimBox(c, look));
     }
     aimBoxesOf = sim.loot;
     aimBoxesLooks = looks;
@@ -299,7 +302,7 @@ function searchedAimedAt(
   let nearest: LootContainer | null = null;
   let best = maxDist;
   for (const b of aimBoxes) {
-    if (!b.c.searched) continue;
+    if (!b.always && !b.c.searched) continue;
     const t = rayIntoBox(b, ox, oy, oz, dx, dy, dz);
     if (t < best) {
       best = t;

@@ -78,8 +78,13 @@ export const MOVEMENT = {
   /** How long the move takes, and how short the capsule gets halfway (the camera dips). */
   vaultTime: 0.5,
   vaultDuck: 0.8,
-  /** The far side's floor may be this far below the feet. */
+  /** The far side's floor may be this far below the feet, and the vault ends on it. */
   vaultDrop: 1,
+  /**
+   * Deeper than that, down to this far below the feet, it's a way out (an upstairs window, a
+   * balcony's rail): the vault ends in the air past the far side, and you fall.
+   */
+  vaultFall: 5,
   /**
    * Leaning (2026-11-01): the body above the hips tips sideways about a point this far up
    * the capsule, by up to leanAngle (about 29°), which moves a standing eye about 0.34 m
@@ -577,13 +582,14 @@ function startVault(c: Character, world: CollisionWorld): boolean {
   if (toX < t.minX + M.radius || toX > t.maxX - M.radius) return false;
   if (toZ < t.minZ + M.radius || toZ > t.maxZ - M.radius) return false;
   const floor = onto ? top : world.groundAt(toX, toZ, M.radius, low);
-  if (floor < c.y - M.vaultDrop) return false;
+  if (floor < c.y - M.vaultFall) return false;
+  const toY = floor < c.y - M.vaultDrop ? top : floor;
   // Landing in the earth beside a hole (the terrain over low) would lift you onto it.
   if (!onto && floor > low) return false;
   if (!onto && waterUnder(toX, toZ, floor, world) > DEEP_WATER) return false;
   let toHeight = c.height;
-  if (world.overlaps(toX, toZ, M.radius, floor + M.stepUp, floor + M.standHeight)) {
-    if (world.overlaps(toX, toZ, M.radius, floor + M.stepUp, floor + M.crouchHeight)) return false;
+  if (world.overlaps(toX, toZ, M.radius, toY + M.stepUp, toY + M.standHeight)) {
+    if (world.overlaps(toX, toZ, M.radius, toY + M.stepUp, toY + M.crouchHeight)) return false;
     toHeight = Math.min(toHeight, M.crouchHeight);
   }
 
@@ -594,7 +600,7 @@ function startVault(c: Character, world: CollisionWorld): boolean {
     fromY: c.y,
     fromZ: c.z,
     toX,
-    toY: floor,
+    toY,
     toZ,
     top,
     fromHeight: c.height,

@@ -11,6 +11,7 @@
     "coat3": "#2e3a52",
     "mat": "#5a4a3a"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",

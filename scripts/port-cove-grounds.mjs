@@ -102,8 +102,8 @@ export function coveGrounds({ groundAt }) {
   // the winch that hauled her up, off her bow, its cable down to her
   put('towing-winch', 58.5, 328, 'winch');
   // crab pots stacked at the hard, a gap between the stacks
-  put('crab-pot-stack', 55, 316.5, 'pots-1', 60);
-  put('crab-pot-stack', 60.5, 314.5, 'pots-2', 85);
+  put('crab-pot-stack', 61.5, 320.5, 'pots-1', 60);
+  put('crab-pot-stack', 63.5, 324, 'pots-2', 85);
   // fish boxes by her stern, clear of the gangplank's foot
   put('fish-box-stack', 69, 335, 'fish-boxes', 10);
 

@@ -11,9 +11,11 @@
 //   into the barriers it knocked aside, its rear doors open; loot in the open.
 //
 // Loot: scripts/port-loot.mjs.
-import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
+import { along, box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { paint } from './mapkit/lettering.mjs';
+import { railing } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
+import { coastExterior } from './port-coast-exterior.mjs';
 
 /** Painted on a hull: `text` at each of `spots` ({ at, out, cell }), ids `id`-n. */
 const named = (id, text, color, spots) =>
@@ -85,41 +87,77 @@ export function coastGuard({ C }) {
     pos: [(lane[0] + lane[1]) / 2, 0, (flight[0] + flight[1]) / 2],
     yaw: 180,
     size: [lane[1] - lane[0], U, flight[1] - flight[0]],
+    thickness: 0.25, // open under (the user's report: walled in, it left odd gaps round it)
   });
-  n.push(ided('cg-stairs-wall', box(lane[0] - 0.1, flight[0], lane[0], flight[1], 0, G, C.fence)));
+  const railX = lane[0] - 0.06;
   n.push(
-    ided(
-      'cg-stairs-rail',
-      box(lane[0] - 0.1, flight[0], lane[0], flight[1] + 0.1, U, U + 1.1, C.crane),
-    ),
-  );
-  n.push(
-    ided(
+    ...railing('cg-stairs-rail', [railX, flight[1]], [railX, flight[0] + 0.1], 0.2, C.crane, U),
+    ...railing('cg-stairs-rail-u', [railX, flight[0] + 0.1], [railX, flight[1] + 0.06], U, C.crane),
+    ...railing(
       'cg-stairs-rail-s',
-      box(lane[0], flight[1], lane[1], flight[1] + 0.1, U, U + 1.1, C.crane),
+      [lane[0], flight[1] + 0.06],
+      [10.85, flight[1] + 0.06],
+      U,
+      C.crane,
     ),
   );
   // the radar mast and the flagpole on the roof (out of reach)
   n.push(ided('cg-mast', drawn(1.8, -0.2, 2.2, 0.2, UT + 0.3, UT + 4, C.fence)));
   n.push(ided('cg-radar', drawn(0.4, -0.15, 3.6, 0.15, UT + 4, UT + 4.15, C.superstructure)));
-  // furnishings (no loot)
+  // furnishings (no loot): a working military station, each room by its job
   const put = (name, x, z, id, yaw = 0, y = 0) => n.push(prefab(name, x, z, { id, yaw }, y));
+  // the ops room: a guard post facing the front door, the chart table, the plot desk under
+  // the sea window, the console and its screens on the armory's wall, the radio racks
+  put('sandbag-wall', -6, -2.9, 'cg-ops-post');
+  put('ops-table', -6, 0.6, 'cg-ops-table');
   put('monitor-desk', -6, hz - 0.9, 'cg-ops-desk', 180);
-  put('ops-table', -6, -1, 'cg-ops-table');
+  put('office-chair', -6, hz - 2.0, 'cg-ops-chair');
+  put('console-bank', -1.75, 0.1, 'cg-ops-console', -90);
+  put('office-chair', -2.9, 0.1, 'cg-ops-console-chair', 90);
+  put('cctv-wall', -1.18, 0.1, 'cg-ops-screens', -90, 0.2);
+  put('server-rack', -hx + 0.55, 4.0, 'cg-ops-radio-1', 90);
+  put('server-rack', -hx + 0.55, 4.9, 'cg-ops-radio-2', 90);
+  put('notice-board', -hx + 0.14, -1.2, 'cg-ops-board', 90, 0.3);
   put('filing-cabinet', -hx + 0.5, -4, 'cg-ops-files', 90);
+  // the armory
   put('gun-wall-rack', 2, -hz + 0.35, 'cg-armory-rack');
-  put('metal-cabinet', 4.3, -2.5, 'cg-armory-cabinet', -90);
-  put('locker-bank', 2, hz - 0.4, 'cg-ready-lockers', 180);
-  put('mall-bench', 2, 2.2, 'cg-ready-bench');
-  for (const [k, x] of [
-    [1, -9.8],
-    [2, -7],
-    [3, -4.2],
+  put('metal-cabinet', 4.5, -2.5, 'cg-armory-cabinet', -90);
+  put('rifle-rack', 1.2, -0.45, 'cg-armory-rifles', 180);
+  put('ammo-can-stack', 3.6, -0.75, 'cg-armory-cans');
+  put('rifle-case-stack', -0.45, -5.1, 'cg-armory-cases', 90);
+  // the ready room: lockers both sides of the slip's door, rafts ready to go
+  put('locker-bank', 4.6, 1.5, 'cg-ready-lockers', -90);
+  put('locker-bank', 1.0, 0.4, 'cg-ready-lockers-2');
+  put('liferaft-rack', -0.4, 4.9, 'cg-ready-rafts', 90);
+  put('mall-bench', 2, 2.4, 'cg-ready-bench');
+  // the stair hall: the duty desk inside the east door, the watch's board, gear stowed
+  // under the landing
+  put('reception-desk', 6.6, -2.4, 'cg-duty-desk', 90);
+  put('office-chair', 5.65, -2.4, 'cg-duty-chair', 90);
+  put('mall-bench', 5.5, 1.4, 'cg-hall-bench', 90);
+  put('notice-board', 5.14, 1.4, 'cg-hall-board', 90, 0.3);
+  put('liferaft-rack', 9.8, -5.35, 'cg-hall-rafts');
+  // upstairs: the crew's bunks along the west wall, clear of both windows
+  for (const [k, z] of [
+    [1, -5.2],
+    [2, -2.5],
+    [3, 0.2],
   ])
-    put('bunk-bed', x, -hz + 1.2, `cg-bunk-${k}`, 0, U);
-  put('table-and-chairs', -6, 3, 'cg-crew-table', 0, U);
+    put('bunk-bed', -9.8, z, `cg-bunk-${k}`, 90, U);
+  put('wardrobe', -1.45, 0.5, 'cg-crew-wardrobe', -90, U);
+  put('wardrobe', -1.45, 2.5, 'cg-crew-wardrobe-2', -90, U);
+  put('table-and-chairs', -6, 1.6, 'cg-crew-table', 0, U);
+  // the watch room
   put('monitor-desk', 2, hz - 0.9, 'cg-watch-desk', 180, U);
-  put('server-rack', 4.3, -2, 'cg-watch-radio', -90, U);
+  put('office-chair', 2, hz - 2.0, 'cg-watch-chair', 0, U);
+  put('ops-table', 1.8, -1.2, 'cg-watch-chart', 90, U);
+  put('server-rack', 4.5, -2, 'cg-watch-radio', -90, U);
+  put('notice-board', -0.86, 1, 'cg-watch-board', 90, U + 0.3);
+  // the landing: stores by the stair, the crew's gym at the sea end
+  put('metal-shelving', 5.4, -2.2, 'cg-landing-stores-1', 90, U);
+  put('metal-shelving', 5.4, -0.9, 'cg-landing-stores-2', 90, U);
+  put('treadmill', 6.0, 4.8, 'cg-gym-treadmill', 180, U);
+  put('weight-bench', 8.6, 4.4, 'cg-gym-bench', 0, U);
 
   // The boat shed south-west of the station: the RIB on its trailer, the door to the land.
   const S = [-10, 7.5, 2, 16.5];
@@ -155,6 +193,18 @@ export function coastGuard({ C }) {
   );
   n.push(ided('cg-rib-console', box(-6.5, 12.5, -5.5, 13.4, 1.3, 2.2, C['shed-dark'])));
   n.push(prefab('tool-chest', 1.4, 9, { id: 'cg-shed-tools', yaw: -90 }));
+  put('liferaft-rack', 1.35, 11.6, 'cg-shed-rafts', -90);
+  put('rope-coil-pallet', -9.2, 15.6, 'cg-shed-rope');
+  n.push(
+    ...coastExterior({
+      nodes: n,
+      rooms: [...rooms, { r: S, yb: 0, yt: 4.5 }],
+      wall: C.superstructure,
+      half: [hx, hz],
+      top: UT + 0.3,
+      shed: S,
+    }),
+  );
   return n;
 }
 
@@ -163,9 +213,63 @@ export function trawler({ C }) {
   const n = [];
   const hullC = '#2f5f6b';
   const D = 2.2; // the deck
+  const red = '#7a3a30';
+  const deck = '#8a6f52';
   n.push(ided('tr-hull', box(-2.5, -8, 2.5, 6, 0, D, hullC)));
-  n.push(ided('tr-bow', box(-1.6, 6, 1.6, 8.2, 0.4, D, hullC)));
+  // the bow: the hull's end turned on its corner to a point, the deck's height carried on
+  n.push(
+    ided('tr-bow', {
+      type: 'box',
+      pos: [0, 0, 6],
+      yaw: 45,
+      size: [3.5, D - 0.01, 3.5],
+      color: hullC,
+      collide: false,
+    }),
+  );
+  n.push(ided('tr-bow-solid', box(-1.3, 6, 1.3, 7.1, 0, D - 0.02, hullC)));
+  // the boot top, the red bottom below the waterline, and a rubbing strake along each side
   n.push(ided('tr-boot-top', drawn(-2.53, -8.03, 2.53, 6, D - 0.35, D - 0.2, C.superstructure)));
+  n.push(ided('tr-bottom', drawn(-2.52, -8.02, 2.52, 6, 0, 0.45, red)));
+  n.push(
+    ided('tr-bow-bottom', {
+      type: 'box',
+      pos: [0, 0, 6],
+      yaw: 45,
+      size: [3.54, 0.45, 3.54],
+      color: red,
+      collide: false,
+    }),
+  );
+  for (const x of [-1, 1])
+    n.push(
+      ided(
+        `tr-strake-${x < 0 ? 'w' : 'e'}`,
+        drawn(Math.min(x * 2.5, x * 2.6), -8, Math.max(x * 2.5, x * 2.6), 6, 1.5, 1.62, '#1f3f48'),
+      ),
+    );
+  // the deck's planks, forward of the wheelhouse
+  for (let x = -2.1, k = 0; x < 2.2; x += 0.6, k++)
+    n.push(
+      ided(
+        `tr-plank-${k + 1}`,
+        drawn(x - 0.28, -2.3, x + 0.28, 5.9, D, D + 0.03, k % 2 ? deck : '#7d6449'),
+      ),
+    );
+  // old tires for fenders, along the landing side
+  for (const [k, z] of [-6.5, -4.2, 5.4].entries())
+    n.push(
+      ided(`tr-fender-${k + 1}`, {
+        type: 'cylinder',
+        pos: [-2.62, 0.95, z],
+        radius: 0.38,
+        height: 0.22,
+        sides: 10,
+        roll: 90,
+        color: '#23252a',
+        collide: false,
+      }),
+    );
   // a fishing boat's port letters and number on both bows, its name and port on the stern
   n.push(
     ...named(
@@ -212,15 +316,77 @@ export function trawler({ C }) {
   ])
     n.push(ided(`tr-gantry-leg-${k}`, box(x - 0.12, -7.7, x + 0.12, -7.45, D, D + 4, C.crane)));
   n.push(ided('tr-gantry-beam', drawn(-2.1, -7.7, 2.1, -7.45, D + 4, D + 4.25, C.crane)));
-  n.push(ided('tr-nets', drawn(-1.6, -7.4, 1.6, -6.7, D, D + 0.4, '#4a6b3a')));
-  // the gangplank: a ramp up from the shore onto the −x side, square to it
+  // the wheelhouse's dressing: a brow over its windows, a radar, a life ring by the door
+  n.push(ided('tr-brow', drawn(-2.1, -2.45, 2.1, -2.1, D + 2.05, D + 2.3, hullC)));
+  n.push(ided('tr-radar-post', drawn(-0.08, -5.1, 0.08, -4.9, D + 2.45, D + 3.6, C.fence)));
+  n.push(ided('tr-radar', drawn(-0.8, -5.1, 0.8, -4.9, D + 3.6, D + 3.75, C.superstructure)));
   n.push(
-    group(
-      'Gangplank',
-      [{ type: 'ramp', id: 'tr-gangplank', color: C.fence, pos: [0, 0, 0], size: [1.2, D, 5] }],
-      { pos: [-5, 0, -1.75], yaw: 90 },
-    ),
+    ided('tr-life-ring', {
+      type: 'cylinder',
+      pos: [-0.7, D + 0.35, -2.36],
+      radius: 0.3,
+      height: 0.08,
+      sides: 10,
+      pitch: 90,
+      color: C.crane,
+      collide: false,
+    }),
   );
+  // the net drum across the stern, under the gantry
+  n.push(
+    ided('tr-drum', {
+      type: 'cylinder',
+      pos: [0, D - 0.05, -7.15],
+      radius: 0.4,
+      height: 2.2,
+      sides: 10,
+      roll: 90,
+      color: '#4a6b3a',
+      collide: false,
+    }),
+  );
+  // fish boxes on the foredeck, off the way aft
+  n.push(prefab('fish-box-stack', 1.6, 4.9, { id: 'tr-fish-boxes', yaw: 90 }, D));
+  // The gangplank: planks on two bearers up from the shore onto the −x side, cleats across
+  // it and a handrail either side, its foot on a timber pad.
+  {
+    const [x0, x1, z] = [-7.6, -2.45, -1.75];
+    const wood = '#8d7353';
+    const at = (t) => [x0 + (x1 - x0) * t, D * t];
+    n.push(
+      ided('tr-gangplank', along([x0, 0.02, z], [x1, D, z], 1.3, 0.12, wood, { collide: true })),
+    );
+    for (let t = 0.06, k = 1; t < 0.97; t += 0.075, k++) {
+      const [x, y] = at(t);
+      n.push(
+        ided(`tr-cleat-${k}`, drawn(x - 0.03, z - 0.6, x + 0.03, z + 0.6, y, y + 0.06, '#5e4a34')),
+      );
+    }
+    for (const [s, side] of [
+      [-1, 'n'],
+      [1, 's'],
+    ])
+      n.push(
+        ...railing(
+          `tr-gangplank-rail-${side}`,
+          [x0 + 0.2, z + s * 0.68],
+          [x1 - 0.1, z + s * 0.68],
+          0.05,
+          C.fence,
+          D,
+        ),
+      );
+    n.push(ided('tr-gangplank-pad', box(x0 - 0.5, z - 0.8, x0 + 0.3, z + 0.8, 0, 0.08, '#5e4a34')));
+    // a trestle under the middle
+    const [mx, my] = at(0.55);
+    for (const dz of [-0.5, 0.5])
+      n.push(
+        ided(
+          `tr-trestle-${dz < 0 ? 1 : 2}`,
+          box(mx - 0.08, z + dz - 0.08, mx + 0.08, z + dz + 0.08, 0, my - 0.1, '#5e4a34'),
+        ),
+      );
+  }
   return n;
 }
 

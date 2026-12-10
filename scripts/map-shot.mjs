@@ -38,6 +38,7 @@ for (const v of views) {
   const p = rest.split(',').map(Number);
   await page.evaluate(([cx, cy, cz, tx, ty, tz]) => {
     const view = window.editor.view;
+    view.setLabels(null); // the map's notes, drawn over everything
     view.orbit.target.set(tx, ty, tz);
     view.camera.position.set(cx, cy, cz);
     view.orbit.update();

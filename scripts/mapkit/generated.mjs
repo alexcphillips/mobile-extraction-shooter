@@ -402,6 +402,11 @@ export async function writeGenerated({ file, map, by, root, argv, seed }) {
   // Flush faces of two colors tear on screen (scripts/coplanar-faces.mjs; the user's report,
   // 2026-12-03): the script's own boxes and cylinders have the smaller face of each pair
   // pulled 2 mm back before anything is written or compared.
+  // Furniture set a few centimeters into a wall is stood out of it (mapkit/joins.mjs).
+  const { standOut } = await import('./joins.mjs');
+  const { lib, loadPrefabs } = await import('./sim.mjs');
+  const stood = standOut(lib, map, loadPrefabs());
+  if (stood) console.log(`stood out of walls: ${stood} prefabs`);
   const { fixMapFaces } = await import('../coplanar-faces.mjs');
   const faces = fixMapFaces(map);
   console.log(

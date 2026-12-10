@@ -227,7 +227,8 @@ const stairsSchema = z.strictObject({
   /**
    * Solid side walls (2026-11-03, for outside stairs): one each side, 0.1 m thick inside
    * the width, whose top runs straight from the bottom step to the top one this many
-   * meters above the steps. Drawn only. Left out, there are none.
+   * meters above the steps. Solid, except in a tilted prefab or group. Left out, there are
+   * none.
    */
   sides: positive.optional(),
   /**
@@ -256,39 +257,57 @@ const ladderSchema = z.strictObject({
   color: colorRefSchema,
 });
 
-const prefabRefSchema = z.strictObject({
-  type: z.literal('prefab'),
-  id: idSchema.optional(),
-  prefab: idSchema,
-  pos: vec3,
-  yaw: angle,
-  pitch: angle,
-  roll: angle,
-  /** Overrides the prefab's color slots. Values can name slots of the enclosing scope. */
-  colors: z.record(idSchema, colorRefSchema).optional(),
-  landmark: landmarkSchema,
-  loot: lootSchema,
-  switch: switchSchema,
-  /**
-   * What the loose spots built into this copy roll instead of their own (2026-12-08): a
-   * table or a mix (no `each`, as a spot holds one item), so a desk or a counter holds the
-   * place's loot. A spot with a `oneOf` of its own (a key's) keeps its loot. The copy must
-   * have a spot for it to replace.
-   */
-  spotLoot: z
-    .union([
-      idSchema,
-      lootMixSchema.refine((m) => !m.each, { message: "a spot's mix has no each" }),
-    ])
-    .optional(),
-  /**
-   * Puts every loot spawn in this copy into a group of the map's (2026-11-10, as a spot's
-   * `oneOf`), the copy counting as one: of the copies and spots in a group, the map's
-   * `lootGroups` pick (one if not given) are used each raid, and each of a used copy's
-   * spots rolls its chance. So "2 of these 6 shelves have loot".
-   */
-  lootGroup: idSchema.optional(),
-});
+const prefabRefSchema = z
+  .strictObject({
+    type: z.literal('prefab'),
+    id: idSchema.optional(),
+    prefab: idSchema,
+    pos: vec3,
+    yaw: angle,
+    pitch: angle,
+    roll: angle,
+    /** Overrides the prefab's color slots. Values can name slots of the enclosing scope. */
+    colors: z.record(idSchema, colorRefSchema).optional(),
+    landmark: landmarkSchema,
+    loot: lootSchema,
+    switch: switchSchema,
+    /**
+     * What the loose spots built into this copy roll instead of their own (2026-12-08): a
+     * table or a mix (no `each`, as a spot holds one item), so a desk or a counter holds the
+     * place's loot. A spot with a `oneOf` of its own (a key's) keeps its loot. The copy must
+     * have a spot for it to replace.
+     */
+    spotLoot: z
+      .union([
+        idSchema,
+        lootMixSchema.refine((m) => !m.each, { message: "a spot's mix has no each" }),
+      ])
+      .optional(),
+    /**
+     * Puts every loot spawn in this copy into a group of the map's (2026-11-10, as a spot's
+     * `oneOf`), the copy counting as one: of the copies and spots in a group, the map's
+     * `lootGroups` pick (one if not given) are used each raid, and each of a used copy's
+     * spots rolls its chance. So "2 of these 6 shelves have loot".
+     */
+    lootGroup: idSchema.optional(),
+    /**
+     * Makes this copy one of several containers, or nothing, rolled each raid: the prefabs it
+     * may be, by weight, and `empty` (a weight for nothing there). Each option is a prefab
+     * that holds one container. `prefab` is one of them, and is what the editor draws. What's
+     * rolled has no collision, so the map (walking, the AI's paths) is the same either way.
+     */
+    oneOf: z
+      .strictObject({ prefabs: z.record(idSchema, positive), empty: positive.optional() })
+      .optional(),
+  })
+  .refine((n) => !n.oneOf || n.prefab in n.oneOf.prefabs, {
+    message: "a oneOf's prefabs must include the node's own",
+    path: ['oneOf'],
+  })
+  .refine((n) => !n.oneOf || !(n.colors || n.loot || n.switch || n.spotLoot || n.lootGroup), {
+    message: "a oneOf's options can't take colors, loot, a switch, spotLoot or a lootGroup",
+    path: ['oneOf'],
+  });
 
 /**
  * A door in a doorway. pos is the bottom middle of the doorway, in the middle of the wall;
@@ -326,6 +345,8 @@ const doorSchema = z.strictObject({
    * until it's used, flashing yellow while the timer runs, green once open.
    */
   lamp: z.strictObject({ pos: vec3, size: size3 }).optional(),
+  /** False draws it without doorknobs: a truck's or container's doors, a display case's. */
+  knob: z.literal(false).optional(),
   open: z.boolean().optional(),
   color: colorRefSchema,
 });
@@ -980,6 +1001,12 @@ export const prefabSchema = z.strictObject({
    * chunks. For small props placed many times (trees, crates).
    */
   instanced: z.boolean().optional(),
+  /**
+   * Which way it faces, as a yaw from its own +z (so 0 for one built to the house rule):
+   * the side it's used from, as a couch's seat or a fridge's door. Optional; the editor
+   * points an arrow that way, and `scripts/map-facings.mjs` finds copies facing a wall.
+   */
+  front: z.number().finite().optional(),
   /** Every placement is a landmark (see landmarkSchema). */
   landmark: landmarkSchema,
   /** Default colors for the slots its nodes use; each placement can override them. */

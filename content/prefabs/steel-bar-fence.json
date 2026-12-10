@@ -10,6 +10,13 @@
   "nodes": [
     {
       "type": "box",
+      "pos": [0, 0.05, 0],
+      "size": [3.2, 2.3, 0.03],
+      "color": "steel-dark",
+      "invisible": true
+    },
+    {
+      "type": "box",
       "pos": [-1.5, 0, 0],
       "size": [0.1, 2.46, 0.1],
       "color": "steel-dark"

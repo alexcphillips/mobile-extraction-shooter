@@ -215,18 +215,18 @@
     },
     {
       "type": "box",
-      "pos": [1.25, 0, -0.8],
+      "pos": [1.07, 0, -0.8],
       "size": [0.06, 0.95, 1.05],
       "color": "paint",
-      "roll": -14,
+      "roll": 14,
       "collide": false
     },
     {
       "type": "box",
-      "pos": [1.25, 0, 0.4],
+      "pos": [1.07, 0, 0.4],
       "size": [0.06, 0.95, 1.05],
       "color": "paint",
-      "roll": -14,
+      "roll": 14,
       "collide": false
     },
     {
@@ -241,7 +241,7 @@
       "pos": [-1.86, 0.3, 0.3],
       "size": [0.1, 0.55, 0.55],
       "color": "seat",
-      "roll": -12,
+      "roll": 12,
       "collide": false
     },
     {
@@ -256,7 +256,7 @@
       "pos": [-1.86, 0.3, 1.1],
       "size": [0.1, 0.55, 0.55],
       "color": "seat",
-      "roll": -12,
+      "roll": 12,
       "collide": false
     },
     {

@@ -4,64 +4,104 @@
   "name": "Pallet crate",
   "tags": ["industrial"],
   "colors": {
-    "wood": "#b08a52",
-    "wood-dark": "#6f5230",
-    "ply": "#c9ad7c",
-    "batten": "#9c7c4e",
-    "stencil": "#3a3835"
+    "wood": "#8f7650",
+    "wood-dark": "#5d4a33",
+    "ply": "#a38d66",
+    "batten": "#86704c",
+    "strap": "#3b3d3e",
+    "stencil": "#d6cfbb"
   },
   "nodes": [
     {
       "type": "box",
+      "pos": [-0.53, 0, 0],
+      "size": [0.12, 0.1, 1],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
       "pos": [0, 0, 0],
-      "size": [1.16, 0.1, 0.96],
+      "size": [0.12, 0.1, 1],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.53, 0, 0],
+      "size": [0.12, 0.1, 1],
       "color": "wood-dark"
     },
     {
       "type": "box",
       "pos": [0, 0.1, 0],
       "size": [1.2, 0.044, 1],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.144, 0],
+      "size": [1.12, 1.02, 0.92],
+      "color": "ply"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.14, 0],
+      "size": [1.2, 0.054, 1],
       "color": "wood",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 0.144, 0],
-      "size": [1.12, 1.05, 0.92],
-      "color": "ply"
-    },
-    {
-      "type": "box",
-      "pos": [0, 0.144, 0],
-      "size": [1.16, 0.09, 0.96],
+      "pos": [-0.54, 0.146, 0],
+      "size": [0.11, 0.99, 0.98],
       "color": "batten",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 1.105, 0],
-      "size": [1.16, 0.09, 0.96],
+      "pos": [0.54, 0.146, 0],
+      "size": [0.11, 0.99, 0.98],
       "color": "batten",
       "collide": false
     },
     {
       "type": "box",
       "pos": [0, 0.144, 0],
-      "size": [0.1, 1.048, 0.96],
+      "size": [1.16, 0.1, 0.96],
       "color": "batten",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.31, 0.72, 0.462],
-      "size": [0.32, 0.055, 0.003],
+      "pos": [0, 0.62, 0],
+      "size": [1.15, 0.09, 0.95],
+      "color": "batten",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.28, 0.095, 0],
+      "size": [0.035, 1.102, 1.006],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 0.095, 0],
+      "size": [0.035, 1.102, 1.006],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0.462],
+      "size": [0.3, 0.2, 0.004],
       "color": "stencil",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.27, 0.62, 0.462],
-      "size": [0.24, 0.055, 0.003],
+      "pos": [0, 0.81, -0.462],
+      "size": [0.3, 0.18, 0.004],
       "color": "stencil",
       "collide": false
     }

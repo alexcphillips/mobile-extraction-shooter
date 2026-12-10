@@ -419,9 +419,9 @@ export function depotPerimeter({ C, F, B }) {
         drawn(G[2] + 0.1, G[3] + 0.1, G[2] + 0.24, G[3] + 0.24, 0, top + 0.1, STEEL),
       ),
     );
-    n.push(prefab('monitor-desk', 357.2, 62.8, { id: 'gatehouse-desk', yaw: 90 }));
-    n.push(prefab('office-chair', 358.2, 62.6, { id: 'gatehouse-chair', yaw: -100 }));
-    n.push(prefab('notice-board', 360.2, 59.86, { id: 'gatehouse-notices' }));
+    n.push(prefab('monitor-desk', 360, 60.32, { id: 'gatehouse-desk' }));
+    n.push(prefab('office-chair', 359.8, 61.3, { id: 'gatehouse-chair', yaw: 170 }));
+    n.push(prefab('notice-board', 358.4, 63.89, { id: 'gatehouse-notices', yaw: 180 }));
     n.push(prefab('water-cooler', 362.15, 60.4, { id: 'gatehouse-cooler', yaw: -90 }));
   }
 

@@ -1,0 +1,99 @@
+{
+  "formatVersion": 3,
+  "id": "diner-table",
+  "name": "Diner table",
+  "tags": ["food", "seating"],
+  "colors": {
+    "top": "#e6ded0",
+    "steel": "#8c9194",
+    "pad": "#9c3b34",
+    "napkin": "#b5b9bb",
+    "ketchup": "#a8382c",
+    "mustard": "#dcae3a"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0, 0, 0], "size": [0.56, 0.04, 0.56], "color": "steel" },
+    { "type": "box", "pos": [0, 0.04, 0], "size": [0.12, 0.68, 0.12], "color": "steel" },
+    { "type": "box", "pos": [0, 0.72, 0], "size": [1.1, 0.05, 0.9], "color": "top" },
+    {
+      "type": "box",
+      "pos": [0, 0.715, 0],
+      "size": [1.13, 0.04, 0.93],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.77, 0],
+      "size": [0.12, 0.12, 0.09],
+      "color": "napkin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0.77, 0.02],
+      "size": [0.06, 0.16, 0.06],
+      "color": "ketchup",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0.77, -0.09],
+      "size": [0.06, 0.14, 0.06],
+      "color": "mustard",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.28, 0.4, 0.74], "size": [0.46, 0.1, 0.46], "color": "pad" },
+    { "type": "box", "pos": [-0.28, 0.5, 0.95], "size": [0.46, 0.5, 0.08], "color": "pad" },
+    {
+      "type": "box",
+      "pos": [-0.28, 0.5, 0.996],
+      "size": [0.4, 0.44, 0.012],
+      "color": "steel",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.48, 0, 0.54], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [-0.08, 0, 0.54], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [-0.48, 0, 0.94], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [-0.08, 0, 0.94], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [0.28, 0.4, 0.8], "size": [0.46, 0.1, 0.46], "color": "pad" },
+    { "type": "box", "pos": [0.28, 0.5, 1.01], "size": [0.46, 0.5, 0.08], "color": "pad" },
+    {
+      "type": "box",
+      "pos": [0.28, 0.5, 1.056],
+      "size": [0.4, 0.44, 0.012],
+      "color": "steel",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.08, 0, 0.6], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [0.48, 0, 0.6], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [0.08, 0, 1], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [0.48, 0, 1], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [-0.28, 0.4, -0.78], "size": [0.46, 0.1, 0.46], "color": "pad" },
+    { "type": "box", "pos": [-0.28, 0.5, -0.99], "size": [0.46, 0.5, 0.08], "color": "pad" },
+    {
+      "type": "box",
+      "pos": [-0.28, 0.5, -1.036],
+      "size": [0.4, 0.44, 0.012],
+      "color": "steel",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.48, 0, -0.98], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [-0.08, 0, -0.98], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [-0.48, 0, -0.58], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [-0.08, 0, -0.58], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [0.28, 0.4, -0.72], "size": [0.46, 0.1, 0.46], "color": "pad" },
+    { "type": "box", "pos": [0.28, 0.5, -0.93], "size": [0.46, 0.5, 0.08], "color": "pad" },
+    {
+      "type": "box",
+      "pos": [0.28, 0.5, -0.976],
+      "size": [0.4, 0.44, 0.012],
+      "color": "steel",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.08, 0, -0.92], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [0.48, 0, -0.92], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [0.08, 0, -0.52], "size": [0.04, 0.4, 0.04], "color": "steel" },
+    { "type": "box", "pos": [0.48, 0, -0.52], "size": [0.04, 0.4, 0.04], "color": "steel" }
+  ]
+}

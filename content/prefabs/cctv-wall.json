@@ -8,6 +8,7 @@
     "glow": "#58c0a0",
     "glow-b": "#3f8a7a"
   },
+  "front": 0,
   "nodes": [
     {
       "type": "box",

@@ -18,7 +18,7 @@
 // which look structural. Nothing new is in reach: the strip's roof had no way up before.
 import { buildingKit } from './mapkit/building.mjs';
 import { paint } from './mapkit/lettering.mjs';
-import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
+import { box, drawn, prefab, r3 } from './mapkit/nodes.mjs';
 import { facade } from './port-works-exterior.mjs';
 
 export const YARD = {
@@ -209,5 +209,5 @@ export function withShipyardOutside(nodes, { C }) {
     collide: false,
   });
 
-  return [...nodes, ...out.map((n) => (n.pos ? { ...n, pos: n.pos.map(r2) } : n))];
+  return [...nodes, ...out.map((n) => (n.pos ? { ...n, pos: n.pos.map(r3) } : n))];
 }

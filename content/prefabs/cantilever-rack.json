@@ -1,0 +1,567 @@
+{
+  "formatVersion": 3,
+  "id": "cantilever-rack",
+  "name": "Cantilever rack",
+  "tags": ["industrial", "structure"],
+  "instanced": true,
+  "colors": {
+    "frame": "#6d757b",
+    "frame-dark": "#50585e",
+    "timber": "#b0905f",
+    "timber-dark": "#98794c",
+    "pipe": "#8b969c",
+    "pipe-dark": "#757f85",
+    "shadow": "#3a3f43"
+  },
+  "nodes": [
+    { "type": "box", "pos": [-1.6, 0, 0], "size": [0.2, 9, 0.3], "color": "frame" },
+    { "type": "box", "pos": [-1.6, 0, 0], "size": [0.24, 0.14, 2.3], "color": "frame-dark" },
+    {
+      "type": "box",
+      "pos": [-1.6, 2, 0],
+      "size": [0.1, 0.12, 2.24],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.6, 4.25, 0],
+      "size": [0.1, 0.12, 2.24],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.6, 6.5, 0],
+      "size": [0.1, 0.12, 2.24],
+      "color": "frame-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0, 0], "size": [0.2, 9, 0.3], "color": "frame" },
+    { "type": "box", "pos": [0, 0, 0], "size": [0.24, 0.14, 2.3], "color": "frame-dark" },
+    {
+      "type": "box",
+      "pos": [0, 2, 0],
+      "size": [0.1, 0.12, 2.24],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 4.25, 0],
+      "size": [0.1, 0.12, 2.24],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 6.5, 0],
+      "size": [0.1, 0.12, 2.24],
+      "color": "frame-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [1.6, 0, 0], "size": [0.2, 9, 0.3], "color": "frame" },
+    { "type": "box", "pos": [1.6, 0, 0], "size": [0.24, 0.14, 2.3], "color": "frame-dark" },
+    {
+      "type": "box",
+      "pos": [1.6, 2, 0],
+      "size": [0.1, 0.12, 2.24],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 4.25, 0],
+      "size": [0.1, 0.12, 2.24],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.6, 6.5, 0],
+      "size": [0.1, 0.12, 2.24],
+      "color": "frame-dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [0, 0.14, -0.66], "size": [4.7, 0.51, 0.94], "color": "timber" },
+    { "type": "box", "pos": [0, 0.68, -0.66], "size": [4.56, 0.51, 0.94], "color": "timber-dark" },
+    { "type": "box", "pos": [0, 1.22, -0.66], "size": [4.7, 0.51, 0.94], "color": "timber" },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, -1.96, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, -1.96, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, -1.96, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, -1.56, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, -1.56, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, -1.56, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, -1.16, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, -1.16, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, -1.16, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, -0.76, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, -0.76, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, -0.76, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    { "type": "box", "pos": [0, 0.16, 0.66], "size": [4.5, 1.54, 0.82], "color": "shadow" },
+    { "type": "box", "pos": [0, 2.12, -0.66], "size": [4.7, 0.503, 0.94], "color": "timber" },
+    {
+      "type": "box",
+      "pos": [0, 2.653, -0.66],
+      "size": [4.56, 0.503, 0.94],
+      "color": "timber-dark"
+    },
+    { "type": "box", "pos": [0, 3.187, -0.66], "size": [4.7, 0.503, 0.94], "color": "timber" },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 0.02, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 0.02, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 0.02, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 0.42, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 0.42, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 0.42, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 0.82, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 0.82, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 0.82, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 1.22, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 1.22, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 1.22, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    { "type": "box", "pos": [0, 2.14, 0.66], "size": [4.5, 1.52, 0.82], "color": "shadow" },
+    { "type": "box", "pos": [0, 4.37, -0.66], "size": [4.7, 0.503, 0.94], "color": "timber" },
+    {
+      "type": "box",
+      "pos": [0, 4.903, -0.66],
+      "size": [4.56, 0.503, 0.94],
+      "color": "timber-dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 2.27, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 2.27, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 2.27, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 2.67, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 2.67, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 2.67, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 3.07, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 3.07, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 3.07, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 3.47, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 3.47, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 3.47, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    { "type": "box", "pos": [0, 4.39, 0.66], "size": [4.5, 1.52, 0.82], "color": "shadow" },
+    { "type": "box", "pos": [0, 6.62, -0.66], "size": [4.7, 0.503, 0.94], "color": "timber" },
+    {
+      "type": "box",
+      "pos": [0, 7.153, -0.66],
+      "size": [4.56, 0.503, 0.94],
+      "color": "timber-dark"
+    },
+    { "type": "box", "pos": [0, 7.687, -0.66], "size": [4.7, 0.503, 0.94], "color": "timber" },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 4.52, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 4.52, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 4.52, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 4.92, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 4.92, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.06, 4.92, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe-dark",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 5.32, 0.36],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 5.32, 0.66],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 5.32, 0.96],
+      "radius": 0.17,
+      "height": 4.6,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false,
+      "roll": 90
+    },
+    { "type": "box", "pos": [0, 6.64, 0.66], "size": [4.5, 0.976, 0.82], "color": "shadow" }
+  ]
+}

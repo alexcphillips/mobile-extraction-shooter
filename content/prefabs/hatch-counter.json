@@ -1,0 +1,229 @@
+{
+  "formatVersion": 3,
+  "id": "hatch-counter",
+  "name": "Issue hatch counter",
+  "tags": ["industrial"],
+  "colors": {
+    "steel": "#59636a",
+    "steel-dark": "#33383c",
+    "shelf": "#8a9094",
+    "wood": "#7d6547",
+    "can-a": "#8a3a2e",
+    "can-b": "#3f5a3a",
+    "bin": "#6b4a3a",
+    "bin-b": "#41566a",
+    "paper": "#ddd5c2",
+    "brass": "#b08d4a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.72, 0.08, 0.46],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.08, -0.22],
+      "size": [1.76, 0.84, 0.04],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.86, 0.08, 0.02],
+      "size": [0.04, 0.84, 0.44],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.86, 0.08, 0.02],
+      "size": [0.04, 0.84, 0.44],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.1, 0.015],
+      "size": [0.03, 0.82, 0.43],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.08, 0.02],
+      "size": [1.68, 0.025, 0.43],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 0.02],
+      "size": [1.68, 0.03, 0.42],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, 0],
+      "size": [1.8, 0.06, 0.54],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.925, 0.273],
+      "size": [1.79, 0.05, 0.008],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.72, 0.51, 0.1],
+      "radius": 0.085,
+      "height": 0.26,
+      "sides": 8,
+      "color": "can-a",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.51, 0.1],
+      "radius": 0.085,
+      "height": 0.26,
+      "sides": 8,
+      "color": "can-b",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.28, 0.51, 0.1],
+      "radius": 0.085,
+      "height": 0.26,
+      "sides": 8,
+      "color": "can-a",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.06, 0.51, 0.1],
+      "radius": 0.085,
+      "height": 0.26,
+      "sides": 8,
+      "color": "can-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.105, 0.06],
+      "size": [0.4, 0.22, 0.3],
+      "color": "bin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.16, 0.105, 0.06],
+      "size": [0.34, 0.22, 0.3],
+      "color": "bin-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 0.51, 0.1],
+      "size": [0.05, 0.28, 0.24],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.51, 0.1],
+      "size": [0.06, 0.3, 0.24],
+      "color": "can-a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.46, 0.51, 0.1],
+      "size": [0.06, 0.26, 0.24],
+      "color": "can-b",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.62, 0.105, 0.05],
+      "radius": 0.16,
+      "height": 0.26,
+      "sides": 8,
+      "color": "bin-b",
+      "collide": false,
+      "radiusTop": 0.19
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.98, 0.02],
+      "size": [0.23, 0.008, 0.31],
+      "color": "bin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.988, 0.03],
+      "size": [0.2, 0.004, 0.26],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.988, -0.12],
+      "size": [0.09, 0.018, 0.04],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.28, 0.98, -0.1],
+      "radius": 0.055,
+      "height": 0.012,
+      "sides": 8,
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.28, 0.992, -0.1],
+      "radius": 0.045,
+      "height": 0.04,
+      "sides": 8,
+      "color": "brass",
+      "collide": false,
+      "radiusTop": 0.015
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.68, 0.98, -0.06],
+      "radius": 0.075,
+      "height": 0.17,
+      "sides": 8,
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.68, 1.15, -0.06],
+      "radius": 0.025,
+      "height": 0.1,
+      "sides": 8,
+      "color": "can-a",
+      "collide": false,
+      "radiusTop": 0.085
+    },
+    {
+      "type": "lootSpawn",
+      "id": "loose",
+      "pos": [0.25, 1, 0.05],
+      "mix": {
+        "tables": {
+          "port-fuel": 1,
+          "hand-tools": 0.6
+        }
+      },
+      "chance": 0.5
+    }
+  ]
+}

@@ -141,6 +141,38 @@ describe('loot rules', () => {
     }
     expect(bad).toEqual([]);
   });
+  // A prefab can be searched everywhere or nowhere (the user's rule): either it holds its own
+  // container, or every copy placed on every map is made one, or none is.
+  it('a prefab is lootable everywhere or nowhere', () => {
+    const prefabs = new Map(json('prefabs').map((p) => [p.id, p]));
+    const holds = (nodes) =>
+      (nodes ?? []).some(
+        (n) =>
+          n.loot?.container ||
+          holds(n.nodes) ||
+          (n.type === 'prefab' && holds(prefabs.get(n.prefab)?.nodes)),
+      );
+    const copies = new Map();
+    const walk = (where, nodes) => {
+      for (const n of nodes ?? []) {
+        if (n.type === 'prefab' && !n.oneOf && !holds(prefabs.get(n.prefab)?.nodes)) {
+          const c = copies.get(n.prefab) ?? copies.set(n.prefab, { yes: [], no: [] }).get(n.prefab);
+          c[n.loot?.container ? 'yes' : 'no'].push(`${where}: ${n.id ?? n.pos}`);
+        }
+        if (n.nodes) walk(where, n.nodes);
+      }
+    };
+    for (const m of json('maps')) walk(m.id, m.nodes);
+    for (const p of prefabs.values()) walk(`prefab ${p.id}`, p.nodes);
+    const bad = [...copies]
+      .filter(([, { yes, no }]) => yes.length && no.length)
+      .map(
+        ([id, { yes, no }]) =>
+          `${id}: ${yes.length} lootable (${yes[0]}), ${no.length} not (${no[0]})`,
+      );
+    expect(bad).toEqual([]);
+  });
+
   // A safe is always a loot container (the user's rule): no safe placed as a prop. The safe
   // prefabs hold no container themselves, so their searched look can swap in, so each
   // placement must make it one.

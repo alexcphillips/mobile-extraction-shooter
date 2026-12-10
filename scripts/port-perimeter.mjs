@@ -174,7 +174,8 @@ function treeline({ W, D, roads, groundAt }) {
           r2(x),
           r2(z),
           { id: `outer-tree-${out.length + 1}`, yaw },
-          r2(groundAt(x, z) - 0.15),
+          // sunk unlike amounts: crowns at one height tear where they meet
+          r2(groundAt(x, z) - 0.15 - (broad ? 0.02 * (out.length % 7) : 0)),
         ),
       );
     }

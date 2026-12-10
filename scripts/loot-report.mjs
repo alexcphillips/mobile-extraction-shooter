@@ -67,6 +67,13 @@ for (const [id, t] of tables) {
   );
 }
 
+/** The odds that a container is there at all: an option of a `oneOf` copy by its weight. */
+function oneOfShare(m) {
+  if (!m.rolled) return 1;
+  const all = map.markers.filter((o) => o.rolled?.of === m.rolled.of);
+  return m.rolled.weight / all.reduce((s, o) => s + o.rolled.weight, m.rolled.empty);
+}
+
 /** A marker's tables as [table, items it rolls from it on average]. */
 function rollsOf(m, groups) {
   if (m.type === 'lootContainer') {
@@ -74,11 +81,12 @@ function rollsOf(m, groups) {
     if (!mix) return [];
     const opts = Object.entries(mix.tables);
     const sum = opts.reduce((s, [, w]) => s + w, 0);
+    const there = oneOfShare(m); // a oneOf's option: its odds of being there
     const all = sum + (mix.empty ?? 0);
-    if (!mix.each) return opts.map(([t, w]) => [t, (w / all) * mean(table(t).rolls)]);
+    if (!mix.each) return opts.map(([t, w]) => [t, ((there * w) / all) * mean(table(t).rolls)]);
     // with `each`: the rolls of a table picked without the empty weight, then a pick per item
     const n = opts.reduce((s, [t, w]) => s + (w / sum) * mean(table(t).rolls), 0);
-    return opts.map(([t, w]) => [t, (n * w) / all]);
+    return opts.map(([t, w]) => [t, (there * n * w) / all]);
   }
   let p = m.chance ?? 1;
   if (m.oneOf !== undefined) {

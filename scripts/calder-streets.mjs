@@ -6,7 +6,7 @@
 // - Cars parked at the curbs, in rows with gaps, the sides taking turns.
 // - The army's motor pool in the paved court between the offices and the Service Alley.
 // Everything keeps clear of junctions, spawns, gates, extracts and the line breakers.
-// A few cars near each spawn have a glove box to search.
+// A few cars near each spawn have their trunk open to search.
 import { drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { W, D, ROADS, BREAKERS, EXTRACTS, GATES } from './calder-plan.mjs';
 
@@ -136,7 +136,7 @@ export function streetTraffic() {
       t += inner ? 10 : 2;
     }
   });
-  // a few near each spawn have a glove box to search
+  // a few near each spawn have their trunk open to search
   for (const g of GATES)
     nodes
       .filter((n) => n.prefab === 'car')
@@ -146,7 +146,7 @@ export function streetTraffic() {
       .filter((_, k) => k % 2 === 0)
       .slice(0, 3)
       .forEach(({ n }) => {
-        n.loot = { container: 'glove-box' };
+        n.prefab = 'car-trunk-open';
       });
   return nodes.map(({ len: _l, half: _h, ...n }) => n);
 }

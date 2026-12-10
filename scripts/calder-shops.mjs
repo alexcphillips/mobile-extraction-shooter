@@ -2,7 +2,7 @@
 // store, gas station, restaurant, laundromat, pawn shop, phone repair and corner grocery
 // (docs/features/maps/calder.md → Minor places). Each is the street floor of a tall
 // building (scripts/calder-blocks.mjs, the gas station aside): a few small rooms laid out
-// here as data, the rest of its footprint sealed. The grocery has a flat upstairs.
+// here as data, the rest of its footprint sealed. The grocery has a storeroom and a flat upstairs.
 //
 // Map meters. The floors stand on the block slab.
 import { paint } from './mapkit/lettering.mjs';
@@ -62,7 +62,7 @@ const SHOPS = {
       ['retail-gondola', 66, 115.6, 0],
       ['retail-gondola-tall', 61.2, 117.6, 90],
       ['retail-wall-shelf', 67, 120.6, 180],
-      ['bar-counter', 58.6, 100.8, 90],
+      ['till-counter', 58.6, 100.8, 90],
       ['couch', 57, 112, 90],
       ['potted-plant', 69, 99],
       // the dispensary's shelves, floor to ceiling
@@ -86,7 +86,7 @@ const SHOPS = {
       ['crate-pallet', 67.4, 125.6, 90],
       ['stock-cartons', 60, 124.6, 90],
       ['stock-cartons', 60, 123.4, 90],
-      ['sink-counter', 59, 129.5, 180],
+      ['steel-sink', 59, 129.55, 180],
     ],
   },
   liquor: {
@@ -118,20 +118,17 @@ const SHOPS = {
     ],
     sign: ['LIQUOR', 'w', 55, 0.28],
     furn: [
-      ['bottle-rack', 211.4, 53.8, 90],
-      ['bottle-rack', 211.4, 60.2, 90],
-      ['bottle-rack', 211.4, 62.7, 90],
-      ['bottle-rack', 215, 55.6, 90],
-      ['bottle-rack', 215, 58.1, 90],
-      ['bottle-rack', 217.6, 62.4],
-      ['pawn-case', 218.2, 53, 90],
-      ['bar-counter', 218, 57.2, -90],
+      ['liquor-shelf', 211.4, 53.8, 90],
+      ['liquor-shelf', 211.4, 60.2, 90],
+      ['liquor-shelf', 211.4, 62.7, 90],
+      ['liquor-shelf', 217.6, 62.4],
+      ['bar-counter', 217.7, 57.2, -90],
       ['fridge-v2', 208, 44.8],
       ['fridge-v2', 209, 44.8],
       ['fridge-v2', 210, 44.8],
       ['stock-crate', 217.6, 45.2],
       ['stock-crate', 216.2, 45.2],
-      ['crate-pallet', 211.2, 48.4, 90],
+      ['crate-pallet', 207, 48.9, 90],
       ['crate-pallet', 226.6, 46.2, 90],
       ['stock-cartons', 222, 53, 90],
       ['stock-cartons', 222, 54.3, 90],
@@ -139,6 +136,13 @@ const SHOPS = {
       ['metal-desk', 225.6, 64.6, 180],
       ['couch', 227.2, 60.4, -90],
       ['metal-shelving', 221, 65.5, 180],
+      ['back-bar', 219.64, 57.1, -90],
+      ['office-chair', 225.4, 63.6],
+      ['office-computer', 225.5, 64.6, 180, 0.76],
+      // the stock room: kegs and what's still in its crates
+      ['liquor-shelf', 224.4, 50.4],
+      ['keg-stack', 220.8, 50.6, 90],
+      ['keg-stack', 227.3, 52.2, 90],
     ],
   },
   gas: {
@@ -165,11 +169,11 @@ const SHOPS = {
     ],
     sign: ['FUEL', 'n', 308, 0.26],
     furn: [
-      ['retail-gondola-tall', 304.6, 54.6, 90],
+      ['supermarket-shelf', 304.6, 54.6, 90],
       ['retail-gondola', 308, 56.4, 90],
-      ['retail-gondola-tall', 311.4, 55.4, 90],
-      ['retail-gondola-tall', 307.4, 61.2],
-      ['bar-counter', 313.2, 53.4, -90],
+      ['supermarket-shelf', 311.4, 55.4, 90],
+      ['supermarket-shelf', 307.4, 61.2],
+      ['till-counter', 313.2, 53.4, -90],
       ['fridge-v2', 302, 65.2, 180],
       ['fridge-v2', 303, 65.2, 180],
       ['fridge-v2', 304, 65.2, 180],
@@ -217,26 +221,24 @@ const SHOPS = {
       ['booth-seat', 222, 279.8, 90],
       ['booth-seat', 226.4, 279.8, 90],
       ['booth-seat', 219, 299.8, 90],
-      ['table-and-chairs', 224.2, 285.4],
-      ['table-and-chairs', 224, 296.4, 90],
-      ['registration-screen', 221.4, 292.6, 90],
+      ['diner-table', 224.2, 285.4],
+      ['diner-table', 224, 296.4, 90],
       ['bar-counter', 230.4, 289, -90],
       ['bar-counter', 230.4, 293.1, -90],
       ['metal-shelving', 233.5, 289.6, 90],
       ['metal-shelving', 233.5, 292, 90],
       ['potted-plant', 217, 279],
-      ['office-screen', 227.6, 298.6, 90],
       ['kitchen-range', 245.4, 281.4, -90],
       ['kitchen-range', 245.4, 284.1, -90],
       ['kitchen-range', 245.4, 286.8, -90],
       ['prep-table', 240, 283.6, 90],
       ['prep-table', 240, 286.4, 90],
-      ['sink-counter', 237, 290.5, 180],
+      ['steel-sink', 237, 290.55, 180],
       ['metal-shelving', 236, 278.6],
       ['fridge-v2', 235.4, 301.2, 180],
       ['frozen-pallet', 244.6, 301.2],
       ['frozen-pallet', 244.6, 299.8],
-      ['sink-counter', 239.4, 301.5, 180],
+      ['steel-sink', 239.4, 301.55, 180],
       ['metal-shelving', 238, 294],
       ['metal-shelving', 239.2, 294],
       ['crate-pallet', 241, 297, 90],
@@ -289,7 +291,6 @@ const SHOPS = {
       ['metal-shelving', 130.5, 46.6, 90],
       ['metal-shelving', 138.6, 45, 90],
       ['stock-cartons', 147.2, 46.6, 90],
-      ['office-screen', 144.8, 39.8],
       ['metal-shelving', 147.5, 37.4, 90],
     ],
   },
@@ -369,15 +370,14 @@ const SHOPS = {
     sign: ['FIX-IT', 'w', 185, 0.3],
     furn: [
       ['pawn-case', 286.4, 178.6, 90],
-      ['pawn-case', 286.4, 184.6, 90],
+      ['hardware-shelf', 286.2, 184.8, 90],
       ['tech-display-table', 287, 189.6, 90],
       ['retail-wall-shelf', 286, 174.4],
-      ['office-screen', 289.6, 186.4],
-      ['bar-counter', 290.2, 181.2, -90],
+      ['till-counter', 290.2, 181.2, -90],
       ['potted-plant', 283, 193],
       ['workbench', 297, 174.7],
       ['workbench', 301.3, 179, -90],
-      ['metal-desk', 295.4, 180.4, 180],
+      ['metal-desk', 295.4, 180.4],
       ['office-chair', 295.4, 181.4, 180],
       ['metal-shelving', 293, 183.5, 180],
       ['metal-shelving', 301.5, 187, 90],
@@ -386,6 +386,13 @@ const SHOPS = {
       ['metal-shelving', 298.6, 188.4],
       ['stock-cartons', 293.2, 193],
       ['stock-cartons', 293, 186.4, 90],
+      // the shop floor: parts on pegboard, a repair bench, spares behind the till
+      ['hardware-shelf', 288.8, 185.6, 90],
+      ['repair-bench', 289.6, 174.55],
+      ['bin-shelving', 291.58, 184.2, -90],
+      ['bin-shelving', 291.58, 187.08, -90],
+      ['stock-cartons', 301.2, 191.8, 90],
+      ['office-computer', 295.3, 180.4, 0, 0.76],
     ],
   },
   grocery: {
@@ -409,54 +416,114 @@ const SHOPS = {
     sign: ['GROCERY', 's', 179, 0.28],
     awning: ['s', 171, 187],
     furn: [
-      ['retail-gondola-tall', 177.4, 47, 90],
-      ['retail-gondola-tall', 177.4, 51.6, 90],
-      ['retail-gondola-tall', 181.4, 44.4, 90],
-      ['retail-gondola-tall', 181.4, 49.4, 90],
-      ['retail-gondola-tall', 181.4, 53.6, 90],
+      ['supermarket-shelf', 177.4, 47, 90],
+      ['supermarket-shelf', 177.4, 51.6, 90],
+      ['supermarket-shelf', 181.4, 44.4, 90],
+      ['supermarket-shelf', 181.4, 49.4, 90],
+      ['supermarket-shelf', 181.4, 53.6, 90],
       ['produce-stand', 173.6, 58.8],
-      ['produce-stand', 184.4, 59.4],
+      ['produce-stand', 185.9, 59.6],
       ['fridge-v2', 176, 40.8],
       ['fridge-v2', 177, 40.8],
       ['fridge-v2', 178, 40.8],
       ['chest-freezer', 182, 40.6],
-      ['bar-counter', 185.6, 50.4, -90],
+      ['till-counter', 181.2, 58.4, 180],
       ['metal-shelving', 187.5, 42.4, 90],
       ['crate-pallet', 174.6, 53.4, 90],
       ['stock-cartons', 171, 50.2, 90],
+      ['metal-shelving', 172.8, 43, 90],
+      ['metal-shelving', 172.8, 44.3, 90],
+      ['market-bin', 186.4, 48.6],
+      ['market-bin', 186.4, 50.2],
     ],
+    // Upstairs, off the stair's hall: the shop's storeroom, and the owner's flat over the
+    // street (hall, kitchen, living room, then bathroom, bedrooms and office off a corridor)
     flat: {
       rooms: [
-        [170, 40, 180, 50],
-        [180, 40, 188, 50],
-        [170, 50, 180, 62],
-        [180, 50, 188, 62],
+        [170, 40, 175, 51],
+        [175, 40, 188, 51],
+        [170, 51, 174.6, 55.2],
+        [174.6, 51, 179, 55.2],
+        [170, 55.2, 179, 62],
+        [179, 51, 182.6, 55.2],
+        [182.6, 51, 188, 55.2],
+        [179, 55.2, 188, 57],
+        [179, 57, 182, 62],
+        [182, 57, 188, 62],
       ],
+      tiles: [179, 51, 182.6, 55.2],
       open: [
-        ['z', 180, 48.6, 1.4, 'door'],
-        ['x', 50, 175, 1.8, 'way'],
-        ['z', 180, 56, 1.8, 'way'],
-        ['x', 50, 184, 1.4, 'door'],
+        ['z', 175, 48.6, 1.8, 'way'],
+        ['x', 51, 173, 1.4, 'door'],
+        ['x', 55.2, 172.2, 2.2, 'way'],
+        ['x', 55.2, 176.8, 1.8, 'way'],
+        ['z', 179, 56.1, 1.3, 'way'],
+        ['x', 55.2, 180.8, 1.4, 'door'],
+        ['x', 55.2, 185.2, 1.4, 'door'],
+        ['x', 57, 180.5, 1.4, 'door'],
+        ['x', 57, 185, 1.4, 'door'],
         ['z', 188, 43.6, 2, 'win'],
-        ['z', 188, 58.8, 2, 'win'],
-        ['x', 62, 175.6, 2.4, 'win'],
-        ['x', 62, 187, 1.6, 'win'],
+        ['z', 188, 53.2, 1.8, 'win'],
+        ['z', 188, 59, 2, 'win'],
+        ['x', 62, 174.5, 2.4, 'win'],
+        ['x', 62, 180.5, 1.4, 'win'],
+        ['x', 62, 184.5, 2, 'win'],
       ],
       furn: [
-        ['bed-double', 185.6, 41.4, 0],
-        ['wardrobe', 181.6, 40.5],
-        ['mattress-bed', 182, 46.2, 10],
-        ['coat-rack', 178.6, 40.5],
-        ['registration-screen', 175.6, 46, 90],
-        ['couch', 171, 57, 90],
-        ['couch', 173.6, 61.2, 180],
-        ['lounge-table', 173.2, 57.6],
-        ['wardrobe', 179.5, 60.6, -90],
-        ['floor-lamp', 170.6, 51],
-        ['sink-counter', 187.5, 52.6, -90],
-        ['fridge-v2', 187, 55, -90],
-        ['table-and-chairs', 183.4, 59.2],
-        ['metal-shelving', 180.6, 52, 90],
+        // the main bedroom
+        ['bed-double', 183.28, 59.6, 90],
+        ['wardrobe', 187.52, 60.9, -90],
+        ['nightstand', 182.35, 58.3, 90],
+        ['nightstand', 182.35, 60.9, 90],
+        ['mirror-stand', 186.2, 61.65, 180],
+        // the children's
+        ['bunk-bed', 183.22, 52.15],
+        ['desk', 186.8, 51.52],
+        ['wardrobe', 184.9, 51.42],
+        ['wooden-chair', 186.7, 52.2, 180],
+        // the kitchen
+        ['kitchen-run', 176.2, 51.43],
+        ['fridge-v2', 178, 51.76],
+        // the bathroom
+        ['bathtub', 179.55, 52.05],
+        ['toilet', 181.1, 51.5],
+        ['wash-basin', 182.48, 53.2, -90],
+        // the hall and the living room
+        ['coat-rack', 170.14, 53.2, 90],
+        ['tv-unit', 170.36, 59, 90],
+        ['couch', 174.3, 59, -90],
+        ['couch', 172.2, 61.4, 180],
+        ['coffee-table', 172.2, 59, 90],
+        ['floor-lamp', 170.6, 61.5],
+        ['table-and-chairs', 176.8, 57.9],
+        ['bookcase-tall', 178.65, 59.9, -90],
+        ['potted-plant', 176.6, 61.3],
+        // the shopkeeper's office
+        ['desk', 180.5, 61.45, 180],
+        ['office-computer', 180.6, 61.5, 180, 0.76],
+        ['office-chair', 180.5, 60.5],
+        ['metal-shelving', 179.38, 59, 90],
+        // the storeroom: two aisles of shelves, what came in and hasn't been unpacked
+        ...[43.4, 44.6, 45.8, 47].flatMap((z) => [
+          ['metal-shelving', 178.4, z, 90],
+          ['metal-shelving', 181.6, z, 90],
+        ]),
+        ['metal-shelving', 184.8, 46.6, 90],
+        ['metal-shelving', 184.8, 47.8, 90],
+        ['crate-pallet', 180.2, 50.2],
+        ['sack-pallet', 181.8, 50.2],
+        ['crate-pallet', 187.3, 41.2, 90],
+        ['stock-cartons', 176, 41, 90],
+        ['stock-cartons', 187.3, 49.8, 90],
+        ['roll-cage', 178.6, 50.3],
+        ['roll-cage', 175.65, 45, 90],
+        ['stock-cartons', 170.8, 50.2, 90],
+      ],
+      rugs: [
+        [170.9, 58, 173.4, 60.6, '#7a4038'],
+        [171.4, 52, 173.2, 54.4, '#5f6b58'],
+        [184.6, 58.4, 186.6, 61, '#5a6a7a'],
+        [184, 53, 186.6, 54.6, '#b08a3f'],
       ],
       /** The stair's foot and top (z), climbing north along the grocery's west wall. */
       stair: { x0: 170.1, x1: 172.3, foot: 47.8, top: 42 },
@@ -553,7 +620,7 @@ export function shop(p, street) {
   // furniture (no loot: CA-7)
   const furniture = [];
   const put = (list, y, tag) =>
-    list.forEach(([name, x, z, yaw], k) =>
+    list.forEach(([name, x, z, yaw, up = 0], k) =>
       furniture.push(
         prefab(
           name,
@@ -562,7 +629,7 @@ export function shop(p, street) {
           {
             id: id(`${tag}${k + 1}-${name}`),
             ...(yaw ? { yaw } : {}),
-            ...(look.goods && /^retail-/.test(name)
+            ...(look.goods && /^(retail|supermarket)-/.test(name)
               ? {
                   colors: {
                     'goods-a': look.goods[0],
@@ -572,7 +639,7 @@ export function shop(p, street) {
                 }
               : {}),
           },
-          y,
+          y + up,
         ),
       ),
     );
@@ -599,9 +666,18 @@ export function shop(p, street) {
       ...railing(id('rail-s'), [x0 + 0.1, foot + 0.05], [x1, foot + 0.05], U, look.trim),
     );
     nodes.push(
-      ...union([out(bbox, -0.1)], [out(well, 0.1)], U, U + 0.02, '#8a6f52', { collide: false }).map(
-        (n, k) => ({ id: id(`boards-${k + 1}`), ...n }),
+      ...union([out(bbox, -0.1)], [out(well, 0.1), s.flat.tiles], U, U + 0.02, '#8a6f52', {
+        collide: false,
+      }).map((n, k) => ({ id: id(`boards-${k + 1}`), ...n })),
+    );
+    nodes.push(
+      drawn(...s.flat.tiles, U, U + 0.02, '#c3cbcb', { id: id('tiles') }),
+      ...s.flat.rugs.map(([a0, b0, a1, b1, color], k) =>
+        drawn(a0, b0, a1, b1, U + 0.02, U + 0.04, color, { id: id(`rug-${k + 1}`) }),
       ),
+      // the stair boxed in from the shop, and solid behind its top: no pocket under it
+      box(x1, bbox[1] + 0.1, x1 + 0.2, foot, F, ceil, look.inside, { id: id('stair-wall') }),
+      box(bbox[0] + 0.1, bbox[1] + 0.1, x1, head, F, ceil, look.inside, { id: id('stair-fill') }),
     );
     put(s.flat.furn, U, 'u');
   }

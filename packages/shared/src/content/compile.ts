@@ -121,6 +121,8 @@ export interface CompiledDoor extends DoorDef {
   look?: Shape[];
   /** A look that's drawn rolling up as a switch opens it. */
   rollUp?: boolean;
+  /** Drawn without doorknobs. */
+  noKnob?: boolean;
   /** A light showing a switch's progress, in the door's frame: pos is the middle of its base. */
   lamp?: { pos: readonly [number, number, number]; size: readonly [number, number, number] };
 }
@@ -238,6 +240,11 @@ export type CompiledMarker = Placed<MarkerNode> & {
   unit?: string;
   /** A loot spawn with its own yaw: its item faces that way (GroundItem.placed). */
   placed?: true;
+  /**
+   * A container that's one option of a placed prefab's `oneOf`: the copy's path id, this
+   * option's weight, and the weight of nothing there. It has no solids.
+   */
+  rolled?: { of: string; weight: number; empty: number };
 };
 
 /**
@@ -249,6 +256,11 @@ export interface SearchedLook {
   id: string;
   closed: Shape[];
   searched: Shape[];
+  /**
+   * An option of a placed prefab's `oneOf`: drawn only in a raid that rolled it. Neither of
+   * its looks is in CompiledMap.shapes.
+   */
+  rolled?: true;
 }
 
 /** A road's strip: each centerline sample's left and right edge, x y z each (world/roads.ts). */
@@ -338,6 +350,11 @@ const BASE_BURY = 0.3;
 const FLAT = 1e-6;
 /** How much of a tilted wedge's up, or its slope's normal, must still point up. */
 const MIN_UP = 0.3;
+/** Rise per meter (about 70 degrees) from which a tilted box collides as upright slices. */
+const STEEP = 2.75;
+/** About how far each slice leans, and the least height of one (more than a step), in meters. */
+const SLICE = 0.12;
+const SLICE_HEIGHT = 0.6;
 
 /** Where nodes are being placed: a position and a yaw about y. */
 interface Frame {
@@ -711,6 +728,11 @@ class Compiler {
       // A group has no id, so as a container it's "#" and its index.
       const id =
         (path ? `${path}/` : '') + (node.type !== 'group' && node.id ? node.id : `#${unnamed}${i}`);
+      // The editor (no looks) draws the copy's own prefab, as any.
+      if (node.type === 'prefab' && node.oneOf && out.looks) {
+        this.rolled(node, node.oneOf, f, scope, id, stack, out);
+        return;
+      }
       // A landmark's shapes, again, for its silhouette past the fog; a landmark inside it
       // is already in.
       const landmark = 'landmark' in node && node.landmark && out.landmarks;
@@ -901,6 +923,48 @@ class Compiler {
     out.looks.push({ id, closed: out.shapes.slice(first), searched });
   }
 
+  /** A placed prefab's `oneOf`: a container for each option, with its looks and no solids. */
+  private rolled(
+    node: PrefabNode,
+    oneOf: NonNullable<PrefabNode['oneOf']>,
+    f: Frame,
+    scope: Scope,
+    id: string,
+    stack: readonly string[],
+    out: Sink,
+  ): void {
+    for (const [prefab, weight] of Object.entries(oneOf.prefabs)) {
+      const own = {
+        shapes: [] as Shape[],
+        boxes: [] as BoxDef[],
+        markers: [] as CompiledMarker[],
+        looks: [] as SearchedLook[],
+      };
+      const path = `${id}/${prefab}`;
+      this.node({ ...node, prefab, oneOf: undefined }, f, scope, path, stack, {
+        ...DRAW_ONLY,
+        ...own,
+      });
+      const m = own.markers[0];
+      if (own.markers.length !== 1 || m?.type !== 'lootContainer')
+        this.fail(path, "a oneOf's option must hold one container and nothing else");
+      out.markers?.push({
+        ...m,
+        solids: [],
+        rolled: { of: id, weight, empty: oneOf.empty ?? 0 },
+      });
+      const inner = own.looks[0];
+      out.looks?.push({
+        id: m.id,
+        closed: own.shapes,
+        searched: inner
+          ? [...own.shapes.filter((s) => !inner.closed.includes(s)), ...inner.searched]
+          : own.shapes,
+        rolled: true,
+      });
+    }
+  }
+
   private fail(path: string, message: string): never {
     throw new ContentError(this.source, `${path}: ${message}`);
   }
@@ -1034,9 +1098,8 @@ class Compiler {
         }
         if (node.collide !== false && out.boxes) {
           const at: Vec3 = [shape.x, shape.y, shape.z];
-          out.boxes.push(
-            turn ? tiltedBox(at, turn, shape.yaw, hx, hy, hz) : plainBox(at, hx, hy, hz, yaw),
-          );
+          if (turn) out.boxes.push(...tiltedSolid(at, turn, shape.yaw, hx, hy, hz));
+          else out.boxes.push(plainBox(at, hx, hy, hz, yaw));
         }
         return;
       }
@@ -1125,6 +1188,8 @@ class Compiler {
         if (node.collide !== false) {
           if (open) out.boxes?.push(stairSlab(ramp, open));
           else out.ramps?.push(ramp);
+          if (node.type === 'stairs' && node.sides)
+            out.ramps?.push(...stairSideSolids(ramp, node.sides));
         }
         if (!out.shapes) return;
         if (node.type === 'ramp') out.shapes.push(wedgeOf(ramp, color));
@@ -1176,6 +1241,7 @@ class Compiler {
             vanishes: true,
           }),
           ...(node.rollUp && { rollUp: true }),
+          ...(node.knob === false && { noKnob: true }),
           ...(node.lamp && { lamp: node.lamp }),
         });
         return;
@@ -1279,9 +1345,8 @@ class Compiler {
     const [yaw, pitch, roll] = g.tilt ? eulerOf(g.tilt) : [g.yaw, 0, 0];
     out.shapes?.push({ kind: 'box', x, y, z, yaw, pitch, roll, color, hx, hy, hz });
     if (!collide) return;
-    out.boxes?.push(
-      g.tilt ? tiltedBox(at, g.tilt, yaw, hx, hy, hz) : plainBox(at, hx, hy, hz, yaw),
-    );
+    if (g.tilt) out.boxes?.push(...tiltedSolid(at, g.tilt, yaw, hx, hy, hz));
+    else out.boxes?.push(plainBox(at, hx, hy, hz, yaw));
   }
 
   /** A door in something tilted: a door swings about y, so it's a panel fixed shut. */
@@ -1301,7 +1366,7 @@ class Compiler {
       this.box(at, g, width / 2, height / 2, thick, color, true, out);
       return;
     }
-    out.boxes?.push(tiltedBox(at, g.tilt!, g.yaw, width / 2, height / 2, thick));
+    out.boxes?.push(...tiltedSolid(at, g.tilt!, g.yaw, width / 2, height / 2, thick));
     const look = this.look(node.look, scope, path, stack);
     out.shapes?.push(...look.map((s) => moved(g, s)));
   }
@@ -1435,7 +1500,7 @@ function doorFinder(
   };
 }
 
-/** Whether any of these nodes, or the prefabs they place, is a container with a searched look. */
+/** Whether any of these nodes, or the prefabs they place, is a container with looks of its own. */
 function holdsSearchedLook(
   nodes: readonly MapNode[],
   prefabs: PrefabLookup,
@@ -1444,6 +1509,7 @@ function holdsSearchedLook(
   return nodes.some((n) => {
     if ('loot' in n && n.loot?.searched) return true;
     if (n.type === 'group') return holdsSearchedLook(n.nodes, prefabs, seen);
+    if (n.type === 'prefab' && n.oneOf) return true;
     if (n.type !== 'prefab' || seen.has(n.prefab)) return false;
     seen.add(n.prefab);
     return holdsSearchedLook(prefabs.get(n.prefab)?.nodes ?? [], prefabs, seen);
@@ -1602,6 +1668,45 @@ function tiltedBox(at: Vec3, r: Mat3, yaw: number, hx: number, hy: number, hz: n
 }
 
 /**
+ * The solids of a box turned by r: one slab, or where that stands steeper than a slab can
+ * collide, upright boxes stacked along it. A slab is met at the one point of its footprint
+ * nearest you, which on a steep one is its foot (a step) or its top (over your head), so you
+ * walked through a plate leaned on a rack (the user's notes, 2026-12-10).
+ */
+function tiltedSolid(at: Vec3, r: Mat3, yaw: number, hx: number, hy: number, hz: number): BoxDef[] {
+  const box = tiltedBox(at, r, yaw, hx, hy, hz);
+  const slope = box.slope;
+  if (!slope || Math.hypot(slope.topX, slope.topZ) < STEEP) return [box];
+  const alongX = Math.abs(slope.topX) > Math.abs(slope.topZ);
+  const rise = alongX ? slope.topX : slope.topZ;
+  const across = alongX ? Math.abs(slope.topZ) * box.hz : Math.abs(slope.topX) * box.hx;
+  const thick = slope.top - box.y + across;
+  const reach = alongX ? box.hx : box.hz;
+  // Each slice leans no more than SLICE; none is low enough to step up.
+  const count = Math.max(
+    1,
+    Math.min(Math.ceil((2 * reach) / SLICE), Math.floor((2 * box.hy) / SLICE_HEIGHT)),
+  );
+  const h = box.hy / count;
+  const [c, s] = [Math.cos(yaw), Math.sin(yaw)];
+  const out: BoxDef[] = [];
+  for (let k = 0; k < count; k++) {
+    const mid = -box.hy + (2 * k + 1) * h;
+    const ends = [(mid - h - thick) / rise, (mid + h + thick) / rise];
+    const lo = Math.max(Math.min(...ends), -reach);
+    const hi = Math.min(Math.max(...ends), reach);
+    if (hi <= lo) continue;
+    const off = (lo + hi) / 2;
+    const center: Vec3 = alongX
+      ? [box.x + off * c, box.y + mid, box.z - off * s]
+      : [box.x + off * s, box.y + mid, box.z + off * c];
+    const half = (hi - lo) / 2;
+    out.push(plainBox(center, alongX ? half : box.hx, h, alongX ? box.hz : half, yaw));
+  }
+  return out;
+}
+
+/**
  * The solid of a wedge turned by r, centered at `at`, sloped on top as a ramp is. Stood too
  * steeply for its faces to be a top and underside, it's the solid of its box.
  */
@@ -1736,6 +1841,23 @@ function stairSides(ramp: RampDef, height: number, color: number): Shape[] {
       { kind: 'box', ...at, ...size, y: ramp.low + height / 2, hy: height / 2 },
       { kind: 'wedge', ...at, ...size, y: ramp.low + height + rise, hy: rise },
     ];
+  });
+}
+
+/** The same walls as solids: each a thin ramp from the stairs' foot up to the wall's slope. */
+function stairSideSolids(ramp: RampDef, height: number): RampDef[] {
+  const c = Math.cos(ramp.yaw);
+  const s = Math.sin(ramp.yaw);
+  return [-1, 1].map((side) => {
+    const lx = side * (ramp.hx - STAIR_SIDE / 2);
+    return {
+      ...ramp,
+      x: ramp.x + lx * c,
+      z: ramp.z - lx * s,
+      hx: STAIR_SIDE / 2,
+      low: ramp.low + height,
+      high: ramp.high + height,
+    };
   });
 }
 

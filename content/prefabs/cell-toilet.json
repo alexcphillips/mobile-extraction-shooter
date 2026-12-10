@@ -1,0 +1,73 @@
+{
+  "formatVersion": 3,
+  "id": "cell-toilet",
+  "name": "Cell toilet",
+  "tags": ["structure"],
+  "colors": {
+    "steel": "#9aa0a4",
+    "dark": "#5d6368"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.2],
+      "size": [0.5, 0.92, 0.26],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, -0.2],
+      "size": [0.5, 0.1, 0.28],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1, -0.18],
+      "size": [0.36, 0.025, 0.18],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.02, -0.29],
+      "size": [0.05, 0.12, 0.05],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.14],
+      "size": [0.36, 0.36, 0.42],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.36, 0.14],
+      "size": [0.4, 0.05, 0.46],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.405, 0.16],
+      "size": [0.24, 0.012, 0.28],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.62, -0.065],
+      "size": [0.08, 0.08, 0.02],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.15, -0.31],
+      "size": [0.4, 0.44, 0.02],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

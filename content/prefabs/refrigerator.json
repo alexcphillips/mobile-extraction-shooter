@@ -3,6 +3,7 @@
   "id": "refrigerator",
   "name": "Refrigerator",
   "tags": ["food", "home"],
+  "front": 0,
   "nodes": [
     {
       "type": "prefab",

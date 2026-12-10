@@ -11,6 +11,7 @@
     "screen": "#1d1e21",
     "glow": "#58e0d0"
   },
+  "front": 180,
   "nodes": [
     {
       "type": "box",

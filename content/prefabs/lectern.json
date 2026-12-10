@@ -1,0 +1,71 @@
+{
+  "formatVersion": 3,
+  "id": "lectern",
+  "name": "Lectern",
+  "tags": ["office"],
+  "colors": {
+    "wood": "#6b4f38",
+    "dark": "#4a3626",
+    "gold": "#c8a24b",
+    "paper": "#e9e5da",
+    "black": "#2b2d33"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.7, 0.08, 0.5],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.08, 0.04],
+      "size": [0.56, 0.94, 0.36],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.02, 0],
+      "size": [0.74, 0.06, 0.54],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.1, -0.03],
+      "size": [0.68, 0.03, 0.46],
+      "color": "wood",
+      "collide": false,
+      "pitch": 14
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.14, -0.04],
+      "size": [0.3, 0.012, 0.36],
+      "color": "paper",
+      "collide": false,
+      "pitch": 14
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.5, 0.222],
+      "size": [0.26, 0.26, 0.01],
+      "color": "gold",
+      "collide": false,
+      "roll": 45
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 1.1, 0.2],
+      "size": [0.02, 0.34, 0.02],
+      "color": "black",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 1.42, 0.17],
+      "size": [0.05, 0.05, 0.1],
+      "color": "black",
+      "collide": false
+    }
+  ]
+}

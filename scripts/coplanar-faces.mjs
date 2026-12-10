@@ -23,11 +23,14 @@
 // terrain under them, or y 0 for a prefab; within 0.5 m of it for maps and prefabs, as no eye
 // gets under a bus floor) are never seen and are skipped. An overlap
 // smaller than 0.005 m² in a map or prefab (about 7 × 7 cm), or 2 mm² on an item, is left out
-// unless --small (0.0004 m² and 0.2 mm²). Planes count as one when closer than 0.5 mm (maps,
+// unless --small (0.0004 m² and 0.2 mm²); in a map or prefab a thin strip 20 cm long or more
+// counts too (the user's report, 2026-12-09: a cabinet's side panels level with its drawer
+// fronts, a strip 1 × 31 cm, flashed). Planes count as one when closer than 0.5 mm (maps,
 // prefabs) or 0.05 mm (items, whose detail layers are 0.2 mm apart).
 //
-// A face lying against a box (a point just out from the overlap inside it) is hidden and
-// skipped, as the renderer culls it. A map is checked node by node, so each row names both
+// Where a face lies against a box (a point just out from it inside the box) it's hidden, as
+// the renderer culls it: only what's left of the overlap in sight counts, sampled all over it
+// (its middle alone isn't enough: a stripe over the middle of a wheel's cap hid the rest). A map is checked node by node, so each row names both
 // nodes (group names and ids down the path); a pair inside one placed prefab is listed once
 // under the prefab's id, to check with --prefab.
 // --fix: on an item, the smaller face is pulled 0.5 mm back (at most a fifth of the part), and
@@ -60,6 +63,9 @@ const limitAt = args.indexOf('--limit');
 const LIMIT = limitAt >= 0 ? Number(args[limitAt + 1]) : 30;
 // Bottoms lower than this over the ground aren't seen from a standing or crouching eye.
 const LOW = 0.5;
+// A strip of overlap this long shows however thin, down to STRIP_AREA (maps and prefabs).
+const STRIP = 0.2;
+const STRIP_AREA = 0.0008;
 
 const ids = (dir) =>
   readdirSync(resolve(ROOT, 'content', dir))
@@ -284,8 +290,8 @@ function worldFaces(shapes, owner, ground, lowBottom = 0.02) {
   return out;
 }
 
-/** Area of the overlap of two convex polygons in one plane (normal n). */
-function overlapArea(a, b, n) {
+/** The overlap of two convex polygons in one plane (normal n): its area, and it cut into small triangles. */
+function overlapOf(a, b, n) {
   const u = norm(Math.abs(n[1]) < 0.9 ? cross(n, [0, 1, 0]) : cross(n, [1, 0, 0]));
   const v = cross(n, u);
   const to2 = (pts) => pts.map((p) => [dot(p, u), dot(p, v)]);
@@ -312,26 +318,48 @@ function overlapArea(a, b, n) {
     });
     poly = next;
   }
-  let area = 0,
-    cx = 0,
-    cy = 0;
-  for (let i = 0; i < poly.length; i++) {
-    const [p, q] = [poly[i], poly[(i + 1) % poly.length]],
-      w = p[0] * q[1] - q[0] * p[1];
-    area += w;
-    cx += (p[0] + q[0]) * w;
-    cy += (p[1] + q[1]) * w;
+  // Fans of triangles from the first corner, each cut into SPLIT² equal ones.
+  const d = dot(n, a[0]);
+  const to3 = ([x, y]) => [0, 1, 2].map((i) => u[i] * x + v[i] * y + n[i] * d);
+  const bits = [];
+  let area = 0;
+  for (let i = 1; i + 1 < poly.length; i++) {
+    const [o, p, q] = [poly[0], poly[i], poly[i + 1]];
+    const e = [p[0] - o[0], p[1] - o[1]],
+      f = [q[0] - o[0], q[1] - o[1]];
+    const whole = Math.abs(e[0] * f[1] - e[1] * f[0]) / 2;
+    if (whole < 1e-12) continue;
+    area += whole;
+    const at = (j, k) => [
+      o[0] + (e[0] * j + f[0] * k) / SPLIT,
+      o[1] + (e[1] * j + f[1] * k) / SPLIT,
+    ];
+    for (let j = 0; j < SPLIT; j++)
+      for (let k = 0; j + k < SPLIT; k++) {
+        const tris = [[at(j, k), at(j + 1, k), at(j, k + 1)]];
+        if (j + k + 1 < SPLIT) tris.push([at(j + 1, k), at(j + 1, k + 1), at(j, k + 1)]);
+        for (const t of tris) bits.push({ area: whole / SPLIT ** 2, pts: t.map(to3) });
+      }
   }
-  if (Math.abs(area) < 1e-12) return { area: 0, at: null };
-  const d = dot(n, a[0]),
-    [x, y] = [cx / (3 * area), cy / (3 * area)];
+  return { area, bits };
+}
+const SPLIT = 6;
+
+/** What's in sight of an overlap (`covered` hides the rest): its area, its longest reach, and a spot in it. */
+function inSight(bits, covered) {
+  const seen = bits.filter(
+    (b) => !covered([0, 1, 2].map((i) => (b.pts[0][i] + b.pts[1][i] + b.pts[2][i]) / 3)),
+  );
+  const area = seen.reduce((t, b) => t + b.area, 0);
+  const pts = seen.flatMap((b) => b.pts);
+  // the longest reach, near enough: to the point furthest from the first, and on from that
+  const far = (from) =>
+    pts.reduce((m, p) => (Math.hypot(...sub(p, from)) > Math.hypot(...sub(m, from)) ? p : m), from);
+  const end = pts.length ? far(pts[0]) : null;
   return {
-    area: Math.abs(area) / 2,
-    at: [
-      u[0] * x + v[0] * y + n[0] * d,
-      u[1] * x + v[1] * y + n[1] * d,
-      u[2] * x + v[2] * y + n[2] * d,
-    ],
+    area,
+    long: end ? Math.hypot(...sub(far(end), end)) : 0,
+    at: seen.length ? seen[seen.length >> 1].pts[0] : null,
   };
 }
 
@@ -377,7 +405,7 @@ const cut = (a, b, sa, sb) => {
 };
 
 /** Pairs of faces from different shapes in one plane, facing one way, overlapping. */
-function findPairs(faces, eps, minArea, covered = () => false, nudge = 0.01) {
+function findPairs(faces, eps, minArea, covered = () => false, nudge = 0.01, strips = true) {
   const buckets = new Map();
   const key = (n, d) =>
     `${n.map((v) => Math.round(v * 500)).join(',')}|${Math.round(d / (eps * 4))}`;
@@ -404,15 +432,16 @@ function findPairs(faces, eps, minArea, covered = () => false, nudge = 0.01) {
             : `${g.shape}:${f.shape}:${g.pts[0]}`;
         if (seen.has(id)) continue;
         seen.add(id);
-        const { area, at } = overlapArea(f.pts, g.pts, f.n);
-        if (area < minArea) continue;
-        if (
+        const whole = overlapOf(f.pts, g.pts, f.n);
+        const floor = strips ? Math.min(minArea, STRIP_AREA) : minArea;
+        if (whole.area < floor) continue;
+        const { area, long, at } = inSight(whole.bits, (p) =>
           covered(
-            [at[0] + f.n[0] * nudge, at[1] + f.n[1] * nudge, at[2] + f.n[2] * nudge],
+            [p[0] + f.n[0] * nudge, p[1] + f.n[1] * nudge, p[2] + f.n[2] * nudge],
             [f.shape, g.shape],
-          )
-        )
-          continue;
+          ),
+        );
+        if (area < floor || (area < minArea && long < STRIP)) continue;
         pairs.push({ a: f, b: g, area, at });
       }
     }
@@ -540,36 +569,97 @@ function pulled(n, keys, pull) {
   };
 }
 /** A map's coplanar pairs, node by node; pairs inside one placed prefab are split off. */
-function mapPairs(map) {
+function mapFaces(map) {
   const compiled = lib.compileMap(map, prefabs);
   const terrain = new lib.HeightGrid(compiled.world.terrain);
   const ground = (x, z) => (terrain.holeAt(x, z) ? -Infinity : terrain.heightAt(x, z));
   const { shapes, owners, nodesOf } = collect(map.nodes, map.colors ?? {});
-  const all = findPairs(
-    worldFaces(shapes, (k) => owners[k], ground, LOW),
-    0.0005,
-    small ? 0.0004 : 0.005,
-    coverer(shapes),
-  );
+  const faces = worldFaces(shapes, (k) => owners[k], ground, LOW);
+  return { shapes, owners, nodesOf, faces };
+}
+function mapPairs(map) {
+  const { shapes, nodesOf, faces } = mapFaces(map);
+  const all = findPairs(faces, 0.0005, small ? 0.0004 : 0.005, coverer(shapes));
   const inPrefab = new Map();
   const pairs = all.filter((q) => {
     const m = q.a.owner === q.b.owner && /\[prefab ([^\]]+)\]$/.exec(q.a.owner);
     if (m) inPrefab.set(m[1], (inPrefab.get(m[1]) ?? new Set()).add(q.a.owner));
     return !m;
   });
-  return { pairs, inPrefab, nodesOf };
+  return { pairs, inPrefab, nodesOf, faces };
+}
+/** A solid floor slab, not a trim: trims pulled together meet each other again. */
+const isFloor = (n) =>
+  n.type === 'box' &&
+  n.collide !== false &&
+  !(n.bulge || n.top || n.lean || n.pitch || n.roll) &&
+  n.size[1] <= 0.6 &&
+  Math.min(n.size[0], n.size[2]) >= 1;
+/**
+ * Adds to a fix's edits the faces that run on level from each in the same color (a floor laid
+ * in several pieces): one piece pulled back alone left a 2 mm step at its neighbor, which
+ * drew as a crack (the user's notes, 2026-12-10).
+ */
+function runOn(edits, faces, nodesOf) {
+  const key = (f) => `${f.n.map((v) => Math.round(v * 500)).join(',')}|${f.color}`;
+  const plane = (f, dd = 0) => Math.round(f.d / 0.002) + dd;
+  const buckets = new Map();
+  for (const f of faces) {
+    const n = nodesOf[f.shape];
+    if (!isFloor(n)) continue;
+    const k = `${key(f)}|${plane(f)}`;
+    if (!buckets.has(k)) buckets.set(k, []);
+    buckets.get(k).push(f);
+  }
+  const todo = faces.filter(
+    (f) => isFloor(nodesOf[f.shape]) && edits.get(nodesOf[f.shape])?.has(`${f.axis}${f.sign}`),
+  );
+  while (todo.length) {
+    const f = todo.pop();
+    if (f.n[1] < 0.999) continue; // tops only
+    for (const dd of [-1, 0, 1])
+      for (const g of buckets.get(`${key(f)}|${plane(f, dd)}`) ?? []) {
+        if (g.shape === f.shape || Math.abs(f.d - g.d) > 0.0005) continue;
+        if (f.lo.some((v, i) => v > g.hi[i] + 0.002) || g.lo.some((v, i) => v > f.hi[i] + 0.002))
+          continue;
+        const n = nodesOf[g.shape];
+        const k = `${g.axis}${g.sign}`;
+        if (edits.get(n)?.has(k)) continue;
+        if (!edits.has(n)) edits.set(n, new Set());
+        edits.get(n).add(k);
+        todo.push(g);
+      }
+  }
+  return edits;
+}
+/** A prefab's coplanar pairs (its file's JSON), node by node. */
+export function prefabPairs(data) {
+  const { shapes, owners, nodesOf } = collect(data.nodes, data.colors ?? {});
+  const pairs = findPairs(
+    worldFaces(
+      shapes,
+      (k) => owners[k],
+      () => (lifted ? -Infinity : 0),
+      LOW,
+    ),
+    0.0005,
+    small ? 0.0004 : 0.005,
+    coverer(shapes),
+  );
+  return { pairs, nodesOf };
 }
 const MAP_PULL = 0.002;
 /**
  * For map generators (mapkit/generated.mjs): pulls the coplanar faces of a freshly built map
  * back 2 mm, in place, a few passes over. Returns what's left.
  */
-export function fixMapFaces(map, passes = 3) {
+export function fixMapFaces(map, passes = 5) {
   let fixed = 0;
   for (let i = 0; i < passes; i++) {
-    const { pairs, nodesOf } = mapPairs(map);
+    const { pairs, nodesOf, faces } = mapPairs(map);
     const e = pickEdits(pairs, nodesOf);
     if (!e.edits.size) break;
+    runOn(e.edits, faces, nodesOf);
     for (const [n, keys] of e.edits) {
       const r = pulled(n, keys, MAP_PULL);
       n.pos = r.pos;
@@ -685,35 +775,7 @@ if (isMain) {
     const file = resolve(ROOT, 'content/prefabs', `${id}.json`);
     const text = readFileSync(file, 'utf8');
     const { data, spans } = parseWithSpans(text);
-    const shapes = [],
-      owners = [],
-      nodesOf = [];
-    const walk = (nodes, chain, label) =>
-      nodes.forEach((n) => {
-        const here = label
-          ? `${label} › ${n.name ?? n.id ?? n.prefab ?? n.type}`
-          : (n.name ?? n.id ?? n.prefab ?? n.type);
-        if (n.type === 'group') return walk(n.nodes, [...chain, n], here);
-        let tree = [n];
-        for (let i = chain.length - 1; i >= 0; i--) tree = [{ ...chain[i], nodes: tree }];
-        for (const s of shapesOf(tree, data.colors ?? {})) {
-          shapes.push(s);
-          owners.push(n.type === 'prefab' ? `${here} [prefab ${n.prefab}]` : here);
-          nodesOf.push(n);
-        }
-      });
-    walk(data.nodes, [], '');
-    const pairs = findPairs(
-      worldFaces(
-        shapes,
-        (k) => owners[k],
-        () => (lifted ? -Infinity : 0),
-        LOW,
-      ),
-      0.0005,
-      small ? 0.0004 : 0.005,
-      coverer(shapes),
-    );
+    const { pairs, nodesOf } = prefabPairs(data);
     report(`prefab ${id}`, pairs, m2);
     if (!fix || !pairs.length) continue;
     // pull the smaller of each pair's faces 2 mm back into its own part
@@ -811,6 +873,7 @@ if (isMain) {
       small ? 2e-7 : 2e-6,
       coverer(shapes),
       0.0003,
+      false,
     );
     report(`item ${id}`, pairs, mm2);
     if (!fix || !pairs.length) continue;
