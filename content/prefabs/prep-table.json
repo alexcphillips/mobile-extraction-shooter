@@ -6,7 +6,13 @@
   "colors": {
     "steel": "#a4a9ac",
     "dark": "#7b8185",
-    "pan": "#5c6165"
+    "pan": "#5c6165",
+    "rim": "#c3c7c9",
+    "board": "#b98f5c",
+    "blade": "#d5d8da",
+    "handle": "#26282b",
+    "food": "#8f5a3a",
+    "green": "#5f8048"
   },
   "nodes": [
     {
@@ -71,21 +77,209 @@
     },
     {
       "type": "box",
-      "pos": [-0.55, 0.29, 0],
-      "size": [0.5, 0.26, 0.5],
-      "color": "pan"
+      "pos": [0, 0.8, 0.395],
+      "size": [2.2, 0.06, 0.012],
+      "color": "dark",
+      "collide": false
     },
     {
       "type": "box",
-      "pos": [0.3, 0.29, 0],
-      "size": [0.4, 0.31, 0.4],
-      "color": "pan"
+      "pos": [0, 0.92, -0.385],
+      "size": [2.2, 0.12, 0.03],
+      "color": "rim",
+      "collide": false
     },
     {
       "type": "box",
-      "pos": [0.475, 0.92, 0],
-      "size": [0.55, 0.06, 0.4],
+      "pos": [-0.8, 0.29, 0],
+      "size": [0.4, 0.2, 0.5],
       "color": "pan",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 0.49, 0],
+      "size": [0.44, 0.02, 0.54],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.29, 0],
+      "size": [0.4, 0.2, 0.5],
+      "color": "pan"
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.49, 0],
+      "size": [0.44, 0.02, 0.54],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.35, 0.29, 0],
+      "radius": 0.2,
+      "height": 0.24,
+      "sides": 10,
+      "color": "pan",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.35, 0.53, 0],
+      "radius": 0.21,
+      "height": 0.02,
+      "sides": 10,
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.8, 0.29, 0],
+      "radius": 0.17,
+      "height": 0.05,
+      "sides": 10,
+      "color": "rim",
+      "collide": false,
+      "radiusTop": 0.2
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.8, 0.34, 0],
+      "radius": 0.17,
+      "height": 0.05,
+      "sides": 10,
+      "color": "rim",
+      "collide": false,
+      "radiusTop": 0.2
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.8, 0.39, 0],
+      "radius": 0.17,
+      "height": 0.05,
+      "sides": 10,
+      "color": "rim",
+      "collide": false,
+      "radiusTop": 0.2
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 0.92, 0.08],
+      "size": [0.5, 0.03, 0.34],
+      "color": "board",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.52, 0.95, 0.12],
+      "size": [0.2, 0.006, 0.04],
+      "color": "blade",
+      "collide": false,
+      "yaw": 18
+    },
+    {
+      "type": "box",
+      "pos": [0.66, 0.95, 0.165],
+      "size": [0.11, 0.02, 0.03],
+      "color": "handle",
+      "collide": false,
+      "yaw": 18
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.32, 0.95, 0.04],
+      "radius": 0.045,
+      "height": 0.035,
+      "sides": 8,
+      "color": "food",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.36, 0.95, 0.15],
+      "radius": 0.045,
+      "height": 0.035,
+      "sides": 8,
+      "color": "food",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.95, -0.06],
+      "size": [0.1, 0.05, 0.06],
+      "color": "green",
+      "collide": false,
+      "yaw": 30
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 0.92, -0.24],
+      "size": [0.25, 0.09, 0.2],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 1.005, -0.24],
+      "size": [0.21, 0.008, 0.16],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 0.92, -0.24],
+      "size": [0.25, 0.09, 0.2],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 1.005, -0.24],
+      "size": [0.21, 0.008, 0.16],
+      "color": "food",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.92, -0.24],
+      "size": [0.25, 0.09, 0.2],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 1.005, -0.24],
+      "size": [0.21, 0.008, 0.16],
+      "color": "pan",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.95, 0.92, 0.1],
+      "radius": 0.1,
+      "height": 0.16,
+      "sides": 10,
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.97, 1.0, 0.1],
+      "radius": 0.012,
+      "height": 0.22,
+      "sides": 6,
+      "color": "handle",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.92, 1.0, 0.13],
+      "radius": 0.012,
+      "height": 0.2,
+      "sides": 6,
+      "color": "rim",
       "collide": false
     },
     {

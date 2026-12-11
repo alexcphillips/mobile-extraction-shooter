@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "id": "guard-jacket",
+  "name": "Guard jacket",
+  "rolls": [1, 2],
+  "items": [
+    { "item": "protein-power", "weight": 4 },
+    { "item": "matches", "weight": 4 },
+    { "item": "rechargeable-battery", "weight": 4 },
+    { "item": "incident-report", "weight": 4 },
+    { "item": "bandage", "weight": 3 },
+    { "item": "flip-lighter", "weight": 3 },
+    { "item": "m9a3-mag", "weight": 1.5 },
+    { "item": "ammo-9mm", "weight": 3, "count": [8, 24] },
+    { "item": "thermobrew", "weight": 2 },
+    { "item": "cigarette-carton", "weight": 1.5 },
+    { "item": "smartphone", "weight": 0.7 },
+    { "item": "vhf-radio", "weight": 0.5 }
+  ]
+}

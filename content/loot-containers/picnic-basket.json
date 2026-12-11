@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "picnic-basket",
+  "name": "Picnic basket",
+  "grid": [3, 2],
+  "loot": {
+    "tables": {
+      "groceries": 1,
+      "household": 0.4
+    },
+    "empty": 0.15
+  }
+}

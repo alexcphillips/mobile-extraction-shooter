@@ -3,9 +3,8 @@
 // (x along its length, z across it, origin at its middle on the ground) and turned to the
 // image's angle there:
 //
-// - Small POIs: the pilot station on the south pier (an ops room and a rest room, a railed
-//   lookout roof up an outside stair, a low perch over the South extraction); the radio hut on the north edge (the radio room and the generator room under
-//   an antenna mast).
+// - Small POIs: the radio hut on the north edge (the radio room and the generator room under
+//   an antenna mast). The Pilot Station is in port-pilot.mjs.
 // - Enterable buildings: the crane operator's hut, the shed west of the Main Warehouse (a store of racks behind a roller
 //   door), the east shore hut.
 //
@@ -200,60 +199,6 @@ export function cabin({ C, id, name, L = 8, D = 5 }) {
   n.push(
     ided(`${id}-flue`, drawn(hx - 0.52, -0.08, hx - 0.38, 0.08, FL + 0.8, EAVE - 0.1, '#2f2f30')),
   );
-  return n;
-}
-
-/** The pilot station on the south pier: two rooms, a lookout roof up an outside stair. */
-export function pilotStation({ C }) {
-  const n = [];
-  const [hx, hz] = [6.5, 4.5];
-  const h = 3; // the lookout's floor under 3.3 m, so its rail-less stair side is a free drop
-  n.push(
-    ...roomWalls({
-      floor: '#9a958a',
-      rooms: [
-        { r: [-hx, -hz, 1.5, hz], yb: 0, yt: h }, // ops room
-        { r: [1.5, -hz, hx, hz], yb: 0, yt: h }, // rest room
-      ],
-      openings: [
-        { axis: 'x', c: -hz, at: -4, w: 1.2, y: 0, h: 2.2, door: doorOf(C, 'Pilot station') },
-        { axis: 'z', c: 1.5, at: 2, w: 1, y: 0, h: 2.1, door: doorOf(C, 'Pilot rest room') },
-        { axis: 'x', c: hz, at: -2.5, w: 4, y: 0.9, h: 1.4, glass: C['ship-glass'] },
-        { axis: 'z', c: -hx, at: 0, w: 3, y: 0.9, h: 1.4, glass: C['ship-glass'] },
-        win(C, 'x', hz, 4, 2),
-        win(C, 'z', hx, -1, 2),
-      ],
-      inside: C.offices,
-      outside: C.superstructure,
-    }),
-  );
-  // the lookout: the roof railed round, the stair up the east end (rising north)
-  n.push(ided('pilot-roof', box(-hx - 0.2, -hz - 0.2, hx + 0.2, hz + 0.2, h, h + 0.25, C.deck)));
-  const top = h + 0.25;
-  const rail = (k, x0, z0, x1, z1) =>
-    n.push(ided(`pilot-lookout-rail-${k}`, box(x0, z0, x1, z1, top, top + 1.1, C.crane)));
-  rail('s', -hx - 0.2, hz + 0.1, hx + 0.2, hz + 0.2);
-  rail('w', -hx - 0.2, -hz - 0.2, -hx - 0.1, hz + 0.1);
-  rail('n', -hx - 0.1, -hz - 0.2, hx - 2.4, -hz - 0.1);
-  rail('e', hx + 0.1, -hz - 0.1, hx + 0.2, hz + 0.1);
-  n.push({
-    type: 'stairs',
-    id: 'pilot-stairs',
-    color: C.fence,
-    pos: [hx - 1.2, 0, -hz - 3.1],
-    size: [2, top, 5.8],
-  });
-  n.push(ided('pilot-mast', box(-hx + 0.3, hz - 0.6, -hx + 0.5, hz - 0.4, top, top + 4, C.fence)));
-  n.push(
-    ided(
-      'pilot-radar',
-      drawn(-hx - 0.6, hz - 0.65, -hx + 1.4, hz - 0.35, top + 4, top + 4.15, C.crane),
-    ),
-  );
-  n.push(prefab('monitor-desk', -2.5, hz - 0.9, { id: 'pilot-desk', yaw: 180 }));
-  n.push(prefab('filing-cabinet', -hx + 0.5, -hz + 1.2, { id: 'pilot-files', yaw: 90 }));
-  n.push(prefab('bunk-bed', hx - 0.8, hz - 1.2, { id: 'pilot-bunk' }));
-  n.push(prefab('table-and-chairs', 4, -2, { id: 'pilot-table' }));
   return n;
 }
 

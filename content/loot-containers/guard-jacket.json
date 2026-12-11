@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "id": "guard-jacket",
+  "name": "Guard jacket",
+  "grid": [2, 2],
+  "loot": { "tables": { "guard-jacket": 1 }, "empty": 0.4 }
+}

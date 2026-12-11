@@ -97,7 +97,7 @@ export function dormsGrounds() {
         ),
       );
     }
-    put(`${name}-pit`, drawn(tx - r, tz - r, tx + r, tz + r, 0.3, 0.32, SOIL));
+    put(`${name}-pit`, drawn(tx - r, tz - r, tx + r, tz + r, 0.42, 0.44, SOIL));
     put('tree', prefab('broadleaf-tree', tx, tz, { yaw: (tx * 37) % 360 }));
   };
 

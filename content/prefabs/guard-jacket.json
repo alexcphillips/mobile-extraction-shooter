@@ -1,0 +1,112 @@
+{
+  "formatVersion": 3,
+  "id": "guard-jacket",
+  "name": "Guard jacket",
+  "tags": ["office", "military"],
+  "colors": {
+    "navy": "#2f3d54",
+    "navy-dark": "#263246",
+    "band": "#c3c8c2"
+  },
+  "nodes": [
+    {
+      "type": "group",
+      "pos": [0, 0, 0],
+      "loot": {
+        "container": "guard-jacket"
+      },
+      "nodes": [
+        {
+          "type": "box",
+          "pos": [0, -0.06, 0.07],
+          "size": [0.14, 0.08, 0.1],
+          "color": "navy-dark",
+          "collide": false,
+          "top": [0.1, 0.05]
+        },
+        {
+          "type": "box",
+          "pos": [0, -0.16, 0.07],
+          "size": [0.36, 0.11, 0.12],
+          "color": "navy",
+          "collide": false,
+          "top": [0.14, 0.08]
+        },
+        {
+          "type": "box",
+          "pos": [0, -0.72, 0.07],
+          "size": [0.34, 0.56, 0.12],
+          "color": "navy",
+          "top": [0.35, 0.11]
+        },
+        {
+          "type": "box",
+          "pos": [0, -0.71, 0.129],
+          "size": [0.016, 0.61, 0.018],
+          "color": "navy-dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0, -0.4, 0.072],
+          "size": [0.354, 0.055, 0.135],
+          "color": "band",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.21, -0.66, 0.08],
+          "size": [0.09, 0.56, 0.1],
+          "color": "navy-dark",
+          "collide": false,
+          "lean": [0.04, 0],
+          "top": [0.07, 0.07]
+        },
+        {
+          "type": "box",
+          "pos": [-0.21, -0.58, 0.081],
+          "size": [0.098, 0.04, 0.111],
+          "color": "band",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.09, -0.62, 0.129],
+          "size": [0.1, 0.1, 0.017],
+          "color": "navy-dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.21, -0.66, 0.08],
+          "size": [0.09, 0.56, 0.1],
+          "color": "navy-dark",
+          "collide": false,
+          "lean": [-0.04, 0],
+          "top": [0.07, 0.07]
+        },
+        {
+          "type": "box",
+          "pos": [0.21, -0.58, 0.081],
+          "size": [0.098, 0.04, 0.111],
+          "color": "band",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.09, -0.62, 0.129],
+          "size": [0.1, 0.1, 0.017],
+          "color": "navy-dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.08, -0.28, 0.129],
+          "size": [0.08, 0.06, 0.018],
+          "color": "band",
+          "collide": false
+        }
+      ]
+    }
+  ]
+}

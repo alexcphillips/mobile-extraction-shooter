@@ -17,6 +17,7 @@
 //   floor's door and the walkway, so every floor has two ways down and the AI follows both.
 //
 // What looks structural collides; roofs are out of reach. No loot: the user's.
+import { deckOffice } from './port-berth-office.mjs';
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
@@ -26,6 +27,7 @@ const ided = (id, node) => ({ id, ...node });
 export const BERTH_LOOK = {
   clad: '#a3aaa5', // the shed's cladding
   inside: '#c4c1b6',
+  office: '#dad6ca', // the mezzanine's office, boarded
   render: '#d9d6cd', // the tower
   renderIn: '#d3cec2',
   floor: '#8f8b82',
@@ -108,31 +110,41 @@ export function berthShed({ C }) {
   out.push(...railing('bb-mezz-stairs-rail', [mx - 5.12, 13.65], [mx, 13.65], 0, L.green, dy));
   // the deck's edge railed but for the stair's top
   out.push(...railing('bb-mezz-rail', [mx + 0.05, 13.75], [mx + 0.05, S.z1 - 0.15], dy, L.green));
-  // the checker's office on the deck, glazed over the hall
+  // the office on the deck, two rooms: the checkers', glazed over the hall, and the drivers'
+  // rest room behind it with its own door to the deck, so there's a way through
   const of = [50.5, 27.2, S.x1 - 0.3, S.z1 - 0.3];
-  out.push(
-    ...roomWalls({
-      rooms: [{ r: of, yb: dy, yt: dy + 2.8 }],
-      openings: [
-        { axis: 'z', c: of[0], at: 32.6, w: 6.5, y: dy + 0.95, h: 1.3, glass },
-        { axis: 'x', c: of[1], at: 52.2, w: 1, y: dy, h: 2.1, door: door("Checker's office") },
-        { axis: 'x', c: of[1], at: 54.2, w: 1.6, y: dy + 0.95, h: 1.3, glass },
-      ],
-      inside: L.inside,
-      outside: L.inside,
-    }).map((n, k) => (n.id ? n : { ...n, id: `bb-office-wall-${k + 1}` })),
-  );
-  out.push(
-    ided(
-      'bb-office-roof',
-      box(of[0] - 0.1, of[1] - 0.1, of[2] + 0.1, of[3] + 0.1, dy + 2.8, dy + 2.95, L.inside),
-    ),
-  );
-  put('metal-desk', 53.4, 36.6, 'office-desk', 180, dy);
-  put('office-chair', 53.4, 35.7, 'office-chair', 0, dy);
-  put('desk-with-lamp', 51.4, 30.2, 'office-plan-desk', 90, dy);
-  put('metal-shelving', 55.1, 29.4, 'office-shelf', -90, dy);
-  put('notice-board', of[2] - 0.12, 33.0, 'office-board', -90, dy);
+  const zm = 33.2;
+  const officeRooms = [
+    { r: [of[0], of[1], of[2], zm], yb: dy, yt: dy + 2.8 },
+    { r: [of[0], zm, of[2], of[3]], yb: dy, yt: dy + 2.8 },
+  ];
+  const office = roomWalls({
+    rooms: officeRooms,
+    openings: [
+      { axis: 'z', c: of[0], at: 30.2, w: 3.8, y: dy + 0.95, h: 1.3, glass },
+      { axis: 'z', c: of[0], at: 34.2, w: 1, y: dy, h: 2.1, door: door("Drivers' rest room") },
+      { axis: 'z', c: of[0], at: 36.2, w: 1.6, y: dy + 0.95, h: 1.3, glass },
+      { axis: 'x', c: of[1], at: 52.2, w: 1, y: dy, h: 2.1, door: door("Checker's office") },
+      { axis: 'x', c: of[1], at: 54.2, w: 1.6, y: dy + 0.95, h: 1.3, glass },
+      { axis: 'x', c: zm, at: 54.4, w: 0.9, y: dy, h: 2.1 },
+    ],
+    inside: L.inside,
+    outside: L.office,
+  }).map((n, k) => (n.id ? n : { ...n, id: `bb-office-wall-${k + 1}` }));
+  out.push(...office, ...deckOffice({ nodes: office, rooms: officeRooms, rect: of, dy }));
+  // the checkers: the desks at the glass, the shelf of tallies, the mail for the ships
+  put('metal-desk', 51.05, 29.4, 'office-desk', 90, dy);
+  put('desk-with-lamp', 54.3, 27.75, 'office-plan-desk', 0, dy);
+  put('metal-shelving', 55.3, 29.2, 'office-shelf', -90, dy);
+  put('mail-pigeonholes', of[2] - 0.28, 31.6, 'office-mail', -90, dy);
+  put('notice-board', 52.2, zm - 0.12, 'office-board', 180, dy);
+  // the crane drivers' rest room
+  put('kitchen-run', 52.2, of[3] - 0.45, 'rest-kitchen', 180, dy);
+  put('table-and-chairs', 53.2, 35.3, 'rest-table', 0, dy);
+  put('locker-bank', of[2] - 0.4, 36.5, 'rest-lockers', -90, dy);
+  put('coat-rack', 52.6, zm + 0.11, 'rest-coats', 0, dy);
+  // a bench along its front, over the hall
+  put('mall-bench', of[0] - 0.55, 30.2, 'deck-bench', -90, dy);
   // on the open deck: light cargo set aside, the lashing gear waiting to go aboard
   put('lashing-cage', 52.0, 16.2, 'deck-cage-1', 0, dy);
   put('stock-wrapped', 48.2, 22.5, 'deck-stock-1', 0, dy);

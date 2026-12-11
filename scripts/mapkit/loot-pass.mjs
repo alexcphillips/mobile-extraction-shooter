@@ -247,7 +247,7 @@ export const each = (tables, empty) =>
 
 /**
  * A loot pass that reports every miss at once, not one a run: `fill`, `spot` and `spotLoot`
- * as LootPass's, `spots` for a run of furniture (`<id>-loot` each), and `done` to finish.
+ * as LootPass's, `ids` for a pattern's, `spots` for a run of furniture (`<id>-loot` each), and `done` to finish.
  */
 export function lootPass(nodes, lib, prefabs) {
   const pass = new LootPass(nodes, lib, prefabs);
@@ -267,6 +267,8 @@ export function lootPass(nodes, lib, prefabs) {
     swap: tried('swap'),
     turn: tried('turn'),
     spotLoot: tried('spotLoot'),
+    /** The ids that match a pattern (at least one). */
+    ids: (re) => pass.ids(re),
     spot,
     spots: (anchors, loot, opts) => anchors.forEach((a) => spot(a, `${a}-loot`, loot, opts)),
     done(name) {

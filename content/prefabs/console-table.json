@@ -1,0 +1,190 @@
+{
+  "formatVersion": 3,
+  "id": "console-table",
+  "name": "Console table",
+  "tags": ["office", "home"],
+  "colors": {
+    "wood": "#5a4030",
+    "wood-dark": "#43301f",
+    "brass": "#a98f5c",
+    "ceramic": "#6d7f84",
+    "leaf": "#5f7a52",
+    "shade": "#d9cfb6",
+    "book-a": "#6e3a34",
+    "book-b": "#3d4a5c",
+    "paper": "#e2dccb"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0],
+      "size": [1.6, 0.05, 0.42],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.7, 0],
+      "size": [1.5, 0.1, 0.34],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.18, 0],
+      "size": [1.46, 0.03, 0.34],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.74, 0, -0.15],
+      "size": [0.06, 0.8, 0.06],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.74, 0, 0.15],
+      "size": [0.06, 0.8, 0.06],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.74, 0, -0.15],
+      "size": [0.06, 0.8, 0.06],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.74, 0, 0.15],
+      "size": [0.06, 0.8, 0.06],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.74, 0.175],
+      "size": [0.05, 0.02, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.74, 0.175],
+      "size": [0.05, 0.02, 0.02],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.58, 0.85, 0],
+      "radius": 0.07,
+      "height": 0.2,
+      "sides": 8,
+      "color": "ceramic",
+      "collide": false,
+      "radiusTop": 0.045
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.58, 1.05, 0],
+      "radius": 0.02,
+      "height": 0.1,
+      "sides": 6,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.58, 1.13, 0],
+      "radius": 0.15,
+      "height": 0.2,
+      "sides": 10,
+      "color": "shade",
+      "collide": false,
+      "radiusTop": 0.1
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.55, 0.85, 0],
+      "radius": 0.05,
+      "height": 0.24,
+      "sides": 8,
+      "color": "ceramic",
+      "collide": false,
+      "radiusTop": 0.08
+    },
+    {
+      "type": "box",
+      "pos": [0.52, 1.09, 0.01],
+      "size": [0.02, 0.22, 0.02],
+      "color": "leaf",
+      "collide": false,
+      "lean": [-0.08, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.57, 1.09, 0],
+      "size": [0.02, 0.28, 0.02],
+      "color": "leaf",
+      "collide": false,
+      "lean": [0.06, -0.02]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.48, 1.28, 0.03],
+      "radius": 0.07,
+      "height": 0.1,
+      "sides": 6,
+      "color": "leaf",
+      "collide": false,
+      "radiusTop": 0.02
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.6, 1.34, -0.02],
+      "radius": 0.08,
+      "height": 0.12,
+      "sides": 6,
+      "color": "leaf",
+      "collide": false,
+      "radiusTop": 0.02
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0.85, 0],
+      "size": [0.28, 0.035, 0.2],
+      "color": "book-a",
+      "collide": false,
+      "yaw": 6
+    },
+    {
+      "type": "box",
+      "pos": [-0.04, 0.885, 0],
+      "size": [0.25, 0.035, 0.18],
+      "color": "book-b",
+      "collide": false,
+      "yaw": -8
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 0.85, 0.05],
+      "size": [0.2, 0.006, 0.14],
+      "color": "paper",
+      "collide": false,
+      "yaw": 12
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.21, 0],
+      "size": [0.3, 0.2, 0.24],
+      "color": "book-b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 0.21, 0],
+      "size": [0.36, 0.16, 0.26],
+      "color": "wood-dark",
+      "collide": false
+    }
+  ]
+}

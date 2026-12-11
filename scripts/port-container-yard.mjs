@@ -20,9 +20,10 @@
 // gensets, a chassis, lashing cages.
 //
 // Ramps are placed by intent; the user fits each one by hand afterwards.
-import { box, drawn, group, prefab, r2 } from './mapkit/nodes.mjs';
+import { box, group, prefab, r2 } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
 import { OFFICES_LOOK, officesOutside } from './port-container-offices-exterior.mjs';
+import { inspectionPost, scannerPortal } from './port-inspection-post.mjs';
 import { railing } from './mapkit/railing.mjs';
 
 const ided = (id, node) => ({ id, ...node });
@@ -497,14 +498,31 @@ function containerOffices(C) {
       ),
     );
   n.push(...officesOutside({ nodes: n, rooms, P, tier: TIER }));
-  // furniture: the foreman's desk and files below, the planners' desks above
-  n.push(prefab('metal-desk', 1.8, 1.2, { id: 'yc-offices-desk-1', yaw: 180 }));
-  n.push(prefab('filing-cabinet', 3.5, 2.6, { id: 'yc-offices-files-1', yaw: -90 }));
-  n.push(prefab('metal-desk', 1.4, -1.9, { id: 'yc-offices-desk-2' }));
-  n.push(prefab('metal-desk', -1.4, 1.2, { id: 'yc-offices-desk-3', yaw: 180 }, TIER));
-  n.push(
-    prefab('office-computer', -1.4, 1.05, { id: 'yc-offices-computer', yaw: 180 }, TIER + 0.76),
-  );
+  const put = (name, x, z, id, yaw = 0, y = 0) =>
+    n.push(prefab(name, x, z, { id: `yc-offices-${id}`, ...(yaw ? { yaw } : {}) }, y));
+  // below, the front: the foreman's office, his desk under the window
+  put('metal-desk', -1.8, 2.5, 'desk-1', 180);
+  put('filing-cabinet', 3.5, 2.6, 'files-1', -90);
+  put('photocopier', 3.4, 0.55, 'copier');
+  put('notice-board', -0.6, 0.12, 'board-1');
+  put('water-cooler', 1.6, 0.4, 'cooler');
+  // below, the back: the gang's changing room, the checker's desk at its window
+  put('locker-bank', 0.2, -2.65, 'lockers-1');
+  put('locker-bank', 2.05, -2.65, 'lockers-2');
+  put('changing-bench', 0.6, -0.55, 'bench', 180);
+  put('metal-desk', 3.45, -1.5, 'desk-2', -90);
+  // above, the front: the yard planners, the stow plans in their rack
+  put('metal-desk', -3.45, 0.9, 'desk-3', 90, TIER);
+  put('office-computer', -3.5, 0.5, 'computer', 90, TIER + 0.76);
+  put('plan-rack', -0.5, 0.45, 'plans', 0, TIER);
+  put('desk-with-lamp', -1.4, 2.5, 'desk-4', 180, TIER);
+  put('notice-board', 3.88, 1.7, 'board-2', -90, TIER);
+  // above, the back: the crane drivers' break room
+  put('kitchen-run', -3.55, -1.55, 'kitchen', 90, TIER);
+  put('table-and-chairs', -1.2, -1.7, 'table', 0, TIER);
+  put('couch', 1.2, -2.5, 'couch', 0, TIER);
+  put('vending-machine', 3.45, -2.5, 'vending', -90, TIER);
+  put('dartboard', 0.8, -0.27, 'darts', 180, TIER);
   return n;
 }
 
@@ -513,48 +531,10 @@ function containerOffices(C) {
 /** The customs inspection bay, map axes: portal over the truck lane (x 387–394). */
 function customsBay(C) {
   const n = [];
-  const steel = C.fence;
-  // the scanner portal: two towers and a beam out of reach, a truck stopped in it
-  for (const [k, x0, x1] of [
-    [1, 385.8, 387.2],
-    [2, 393.8, 395.2],
-  ])
-    n.push(ided(`yc-scanner-tower-${k}`, box(x0, 44, x1, 48, 0, 5.2, C.offices)));
-  n.push(ided('yc-scanner-beam', drawn(385.8, 44.4, 395.2, 47.6, 5.2, 6, C.offices)));
-  n.push(ided('yc-scanner-stripe', drawn(385.79, 44, 387.21, 48, 2.2, 2.4, C.crane)));
-  n.push(ided('yc-scanner-stripe-2', drawn(393.79, 44, 395.21, 48, 2.2, 2.4, C.crane)));
+  // the scanner portal, a truck stopped in it; the inspectors' post beside the lane
+  n.push(...scannerPortal());
   n.push(prefab('container-truck', 390.5, 50.5, { id: 'yc-scanner-truck', yaw: 180 }));
-  // the inspectors' shed: one room, its door on the lane, a window on the portal
-  const S = [375, 39.6, 381.4, 45];
-  n.push(
-    ...roomWalls({
-      floor: '#8f8a7e',
-      rooms: [{ r: S, yb: 0, yt: 3 }],
-      openings: [
-        {
-          axis: 'z',
-          c: S[2],
-          at: 43.4,
-          w: 1,
-          y: 0,
-          h: 2.1,
-          door: { color: steel, name: 'Customs shed' },
-        },
-        { axis: 'z', c: S[2], at: 41, w: 1.4, y: 1, h: 1.1, glass: C['ship-glass'] },
-        { axis: 'x', c: S[3], at: 377.5, w: 2, y: 1, h: 1.1, glass: C['ship-glass'] },
-      ],
-      inside: '#d8d3c4',
-      outside: C.offices,
-    }),
-  );
-  n.push(
-    ided(
-      'yc-customs-shed-roof',
-      box(S[0] - 0.2, S[1] - 0.2, S[2] + 0.2, S[3] + 0.2, 3, 3.25, C.offices),
-    ),
-  );
-  n.push(prefab('metal-desk', 378, 41, { id: 'yc-customs-desk' }));
-  n.push(prefab('filing-cabinet', 375.6, 44.2, { id: 'yc-customs-files', yaw: 90 }));
+  n.push(...inspectionPost({ C }));
   // a container opened for search, its cargo pulled out beside it
   n.push(prefab('shipping-container-open-no-doors', 378, 54, { id: 'yc-customs-container' }));
   for (const [k, p, x, z, yaw] of [

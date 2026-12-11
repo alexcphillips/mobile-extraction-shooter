@@ -13,7 +13,7 @@ export function portLoot(nodes, lib, prefabs) {
   // A prefab is searchable everywhere or nowhere (looting.md), so these take the searchable look
   L.swap(
     [
-      ...['radio-rack', 'ms-control-rack', 'cg-watch-radio'],
+      ...['radio-rack', 'ms-control-rack', 'cg-watch-radio', 'pilot-radio'],
       ...['ferry-u-67-server-rack', 'ferry-u-68-server-rack'],
       ...['wh-sb-records-server-1', 'wh-sb-records-server-2'],
     ],
@@ -163,21 +163,49 @@ export function portLoot(nodes, lib, prefabs) {
     chance: 0.6,
   });
 
-  // Dorms: workers' belongings; the west block's north-end flat bedroom one high stash.
-  const belongings = each({ household: 1, medical: 0.3, craftwork: 0.2, rigs: 0.1 }, 0.3);
-  L.fill(['bn-u-10-footlocker', 'bs-g-48-footlocker', 'bw-u-29-footlocker'], belongings);
+  // Dorms: workers' belongings, thin for the many rooms (the user's call: the open rooms'
+  // halved, so each piece is empty twice as often); the west block's north-end flat bedroom
+  // one high stash.
+  /** A mix half as rich: its empty weight raised so it rolls half as often. */
+  const halved = (tables, empty = 0, eachRoll = true) => {
+    const t = Object.values(tables).reduce((p, q) => p + q, 0);
+    return mix(tables, { empty: 2 * empty + t, ...(eachRoll && { each: true }) });
+  };
+  const open = (kind) => new RegExp(`^b[ns]-[gu]-\\d+-${kind}$`);
+  L.fill(open('footlocker'), halved({ household: 1, medical: 0.3, craftwork: 0.2, rigs: 0.1 }, 1));
+  L.fill(open('duffle-bag'), halved({ household: 1, craftwork: 0.2 }, 1));
+  L.fill(open('suitcase'), halved({ household: 1, documents: 0.3 }, 1));
+  L.fill(open('wardrobe'), halved({ household: 1, craftwork: 0.15 }, 1.8));
+  L.fill(open('metal-cabinet'), halved({ household: 1, medical: 0.3, industrial: 0.3 }, 0.2));
+  L.fill(open('fridge-v2'), halved({ 'fridge-home': 1 }, 1.5, false));
+  L.fill(open('medicine-cabinet'), halved({ medical: 0.4, 'medicine-cabinet': 0.6 }, 0.3));
+  L.fill(open('crash-cart'), halved({ medical: 0.6, 'crash-cart': 0.5 }, 0.2));
+  // the loose spots built into their furniture, the same tables, there half as often
+  for (const [kind, tables] of Object.entries({
+    nightstand: { household: 2, medical: 1, documents: 0.5 },
+    desk: { documents: 0.5, electronics: 1.5, household: 1 },
+    'tv-unit': { household: 1, electronics: 1 },
+    'kitchen-run': { 'fridge-food': 2, household: 1 },
+    'coffee-table': { household: 2, electronics: 0.5, documents: 0.5 },
+    'prep-table': { groceries: 1, 'fridge-food': 0.7 },
+    'kitchen-range': { groceries: 1, 'fridge-food': 0.6 },
+    workbench: { 'hand-tools': 1, industrial: 0.4 },
+  }))
+    L.spotLoot(L.ids(open(kind)), halved(tables, 0, false));
+  // the west block as it was
   L.fill(
-    ['bn-u-11-duffle-bag', 'bn-u-50-duffle-bag', 'bw-u-4-duffle-bag'],
-    each({ household: 1, craftwork: 0.2 }, 0.2),
+    'bw-u-29-footlocker',
+    each({ household: 1, medical: 0.3, craftwork: 0.2, rigs: 0.1 }, 0.3),
   );
-  L.fill('bn-u-13-suitcase', each({ household: 1, documents: 0.3 }));
+  L.fill('bw-u-4-duffle-bag', each({ household: 1, craftwork: 0.2 }, 0.2));
+  L.fill(['bw-u-7-wardrobe', 'bw-u-30-wardrobe'], each({ household: 1, craftwork: 0.15 }, 0.4));
+  // the sick bay's dispensary and the two locked flats (2-210, 3-203): the Dorms' best
+  L.fill('bn-g-dispensary-crate', each({ medical: 1, 'medical-loot': 0.5 }));
+  L.fill(['bn-u-flat-wardrobe', 'bs-u-flat-wardrobe'], each({ keepsakes: 1, household: 0.6 }));
+  L.fill(['bn-u-flat-cabinet', 'bs-u-flat-cabinet'], each({ valuables: 1, electronics: 0.5 }));
   L.fill(
-    ['bn-u-3-wardrobe', 'bs-u-4-wardrobe', 'bw-u-7-wardrobe', 'bw-u-30-wardrobe'],
-    each({ household: 1, craftwork: 0.15 }, 0.4),
-  );
-  L.fill(
-    ['bn-g-20-metal-cabinet', 'bn-u-41-metal-cabinet'],
-    each({ household: 1, medical: 0.3, industrial: 0.3 }, 0.2),
+    ['bn-u-flat-locker', 'bs-u-flat-locker'],
+    each({ ammo: 1, attachments: 0.6, contraband: 0.4, medical: 0.4 }),
   );
   L.fill(
     ['bw-g-22-refrigerator', 'bw-g-23-refrigerator'],
@@ -329,6 +357,24 @@ export function portLoot(nodes, lib, prefabs) {
     ['annex-tool-chest', 'annex-tool-chest-1'],
     each({ 'hand-tools': 1, 'machine-parts': 0.5, 'marine-kit': 0.3 }),
   );
+  // the lamp shop and the dive store
+  L.spotLoot('annex-lamp-bench', mix({ electrical: 1, 'hand-tools': 0.7 }));
+  L.spot('annex-dive-desk', 'annex-dive-desk-loot', mix({ 'marine-kit': 1, documents: 0.5 }), {
+    chance: 0.5,
+  });
+  L.fill('annex-dive-cabinet', each({ medical: 1, 'marine-kit': 0.5 }, 0.3));
+  L.fill('annex-dive-locker', each({ 'marine-kit': 1, 'personal-kit': 0.5 }, 0.2));
+  // the terminal's dispatch and drill room
+  L.spot(
+    'ferry-dispatch-desk',
+    'ferry-dispatch-desk-loot',
+    mix({ documents: 1, electronics: 0.5 }),
+    {
+      chance: 0.6,
+    },
+  );
+  L.fill('ferry-drill-bag', each({ medical: 1 }, 0.3));
+  L.fill('ferry-drill-locker', each({ 'marine-kit': 1, medical: 0.3 }, 0.2));
   L.spot('annex-office-desk-3', 'annex-office-desk-3-loot', 'documents', { chance: 0.6 });
   L.spot('annex-bench-1', 'annex-bench-1-loot', 'machine-parts', { chance: 0.6 });
 
@@ -376,6 +422,13 @@ export function portLoot(nodes, lib, prefabs) {
     mix({ electronics: 1, 'marine-kit': 0.6, documents: 0.4 }),
     { chance: 0.6 },
   );
+
+  L.spotLoot('pilot-desk', mix({ documents: 1, electronics: 0.6 }));
+  L.fill('pilot-radio', mix({ electronics: 1, 'marine-kit': 0.3 }, { empty: 0.1 }));
+  L.fill('pilot-gear-locker', each({ 'marine-kit': 1, medical: 0.3 }, 0.2));
+
+  // Rail yard: the goods shed's mess (its freight is placed by its builder).
+  L.fill('rail-mess-locker', each({ household: 1, 'hand-tools': 0.4 }, 0.2));
 
   // Marina: marine kit, household.
   L.spotLoot('marina-shop-counter', mix({ 'marine-kit': 1, register: 0.5 }));
@@ -815,7 +868,7 @@ export function portLoot(nodes, lib, prefabs) {
   const LOCKERS = new Set([
     ...['customs-g-47-locker-bank', 'customs-g-49-locker-bank', 'cp-guardhouse-lockers'],
     ...['cg-ready-lockers', 'ts-lockers-1', 'osv-lockers', 'st-lockers-1', 'ws-lockers-2'],
-    ...['bw-g-28-locker-bank', 'bs-g-51-locker-bank', 'wh-sb-lockers-1', 'wh-sb-lockers-2'],
+    ...['bw-g-28-locker-bank', 'wh-sb-lockers-1', 'wh-sb-lockers-2'],
     ...['depot-mess-lockers', 'mg-parts-lockers', 'mg-lockers-1', 'mg-mezz-lockers'],
     ...['ms-break-lockers', 'ms-lockers-2', 'ms-lockers-4', 'ferry-pilots-lockers'],
     ...['ferry-g-103-locker-bank', 'ferry-g-106-locker-bank', 'annex-mess-lockers'],

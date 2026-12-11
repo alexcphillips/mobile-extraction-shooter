@@ -140,7 +140,7 @@ export function office(street) {
     door('z', 145.5, 200, U3),
     // the accountants' wall, down along the corridor
     op('x', 222, 161, 11.8, U3, TOP - U3),
-    op('z', 151, 225, 1.6, U3),
+    door('z', 151, 225, U3),
     op('x', 208, 153, 2, U3),
     op('x', 208, 169, 2, U3),
     op('z', 173, 202, 1.4, U3, 2.2, {
@@ -224,6 +224,11 @@ export function office(street) {
       stairs.push(
         box(x0, zb, x1, z1, k ? mid - 0.22 : F, mid, C.concrete, { id: sid(`mid-${k + 1}`) }),
       );
+      if (k)
+        // the flight's foot runs on under its first step: no slit between it and the landing
+        stairs.push(
+          box(x1 - WELL.lane, za, x1, za + 0.34, y - SLAB_T, y, C.steel, { id: sid('foot-3') }),
+        );
       flight(k * 2 + 2, x0 + WELL.lane / 2, mid, 180, true);
       stairs.push(
         box(x0, z0, x1, za, y + DECK - SLAB_T, y + DECK, C.concrete, { id: sid(`top-${k + 1}`) }),
@@ -294,16 +299,17 @@ export function office(street) {
           id: id(`lift-${f}-${k}-tape`),
         }),
       );
-  // Voltex's name inside its own wing only, behind its reception (the building is general
+  // Voltex's name inside its own wing only, on the wall behind its reception (the building is general
   // offices: calder.md → Decisions)
   stairs.push(
     ...paint('VOLTEX', {
-      at: [161, U3 + 2.55, 207.9],
-      out: [0, -1],
+      at: [161, U3 + 2.3, 199.2],
+      out: [0, 1],
       cell: 0.12,
       color: C.voltex,
     }).map((n, k) => ({ id: id(`sign-${k + 1}`), ...n })),
   );
+  stairs.push(box(158, 199, 164, 199.2, U3, U3 + 3, C.base, { id: id('voltex-wall') }));
   // the lobby's columns
   for (const [k, [x, z]] of [
     [156, 200.4],
@@ -372,12 +378,12 @@ export function office(street) {
   put('vending-machine', 153.2, 222.6);
   put('couch', 166.2, 227.3, 180);
   put('potted-plant', 170, 227);
-  // third floor. Voltex: the showroom's demo tables and screens down its length
-  put('reception-desk', 161, 205.4, 180, U3);
+  // third floor. Voltex: its desk faces the elevators, its name behind it, the showroom past
+  put('reception-desk', 161, 201.3, 0, U3);
   gone(2);
   put('display-partition', 166.6, 198.2, 90, U3);
   put('display-partition', 166.6, 202.4, 90, U3);
-  put('ops-table', 161, 199.8, 90, U3);
+  put('ops-table', 155.8, 199, 90, U3);
   put('ops-table', 170, 200.6, 0, U3);
   gone();
   put('couch', 153.2, 199.4, 90, U3);
@@ -463,6 +469,41 @@ export function office(street) {
   put('filing-cabinet', 146.1, 206.5, 90, U3);
   put('potted-plant', 144.8, 196.7, 0, U3);
   put('office-screen', 148.8, 200.9, 0, U3);
+
+  // Voltex's reception: seats facing the elevators, the demo table behind its wall
+  put('office-chair', 160.4, 200.1, 0, U3);
+  put('tech-display-table', 161, 198.2, 0, U3);
+  put('couch', 155.4, 204.6, 90, U3);
+  put('coffee-table', 156.8, 204.6, 90, U3);
+  put('potted-plant', 165.2, 203.2, 0, U3);
+  // pictures on the third floor's long blank walls
+  put('wall-art-triptych', 161, 218.1, 0, U3);
+  put('console-table', 161, 218.34, 0, U3);
+  put('wall-art-triptych', 167.1, 212.8, 90, U3);
+  put('wall-art-triptych', 174.8, 219.9, 180, U3);
+  // the rear lobby: a sitting area by its windows, a table by the way in
+  furniture.push(
+    drawn(165.4, 223.8, 168.8, 226.6, F + 0.04, F + 0.06, '#4b5560', { id: id('rear-rug') }),
+    drawn(165.6, 224, 168.6, 226.4, F + 0.06, F + 0.07, '#5f6a72', { id: id('rear-rug-middle') }),
+  );
+  // a painting, some raids, leaning on the partner's wall
+  furniture.push({
+    type: 'lootSpawn',
+    id: id('partner-painting'),
+    pos: [140.195, U3 + 0.02, 223.4],
+    yaw: 90,
+    lootTable: 'house-paintings',
+    chance: 0.2,
+  });
+  put('leather-sofa', 169.9, 225, -90);
+  put('coffee-table', 167.2, 225.2);
+  put('console-table', 165.4, 222.36);
+  put('wall-art-triptych', 165.4, 222.1);
+  put('couch', 155.2, 227.3, 180);
+  put('couch', 152.6, 227.3, 180);
+  put('potted-plant', 157.2, 227.3);
+  put('notice-board', 157.2, 222.1, 0, F);
+  put('floor-lamp', 163.6, 227.2);
 
   // ------------------------------------------------------------ outside
   const look = [];

@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "id": "command-safe",
+  "name": "Command safe",
+  "rolls": [2, 3],
+  "items": [
+    {
+      "item": "ecm-jammer",
+      "weight": 2
+    },
+    {
+      "item": "encrypted-military-radio",
+      "weight": 2
+    },
+    {
+      "item": "military-circuit-board",
+      "weight": 2
+    },
+    {
+      "item": "signed-diplomatic-letter",
+      "weight": 2
+    },
+    {
+      "item": "sealed-government-decree",
+      "weight": 2
+    },
+    {
+      "item": "nuclear-research-files",
+      "weight": 2
+    },
+    {
+      "item": "radar-system-designs",
+      "weight": 2.2
+    },
+    {
+      "item": "weapons-development-files",
+      "weight": 2.2
+    },
+    {
+      "item": "encrypted-router",
+      "weight": 2.2
+    },
+    {
+      "item": "intelligence-report",
+      "weight": 0.8
+    },
+    {
+      "item": "cryptographic-processor",
+      "weight": 0.2
+    },
+    {
+      "item": "military-binoculars",
+      "weight": 0.2
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "formatVersion": 3,
+  "id": "wall-art-triptych",
+  "name": "Framed prints, three",
+  "tags": ["office", "home", "wall"],
+  "colors": {
+    "frame": "#33302c",
+    "mat": "#d8d3c6",
+    "a": "#5f7480",
+    "b": "#a38b5f",
+    "c": "#4a5a4e"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.84, 1.25, 0.02],
+      "size": [0.72, 1.05, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.84, 1.29, 0.045],
+      "size": [0.64, 0.97, 0.01],
+      "color": "mat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 1.42, 0.054],
+      "size": [0.42, 0.5, 0.008],
+      "color": "a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.88, 1.75, 0.06],
+      "size": [0.3, 0.24, 0.008],
+      "color": "b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.25, 0.02],
+      "size": [0.72, 1.05, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.29, 0.045],
+      "size": [0.64, 0.97, 0.01],
+      "color": "mat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.04, 1.42, 0.054],
+      "size": [0.42, 0.62, 0.008],
+      "color": "c",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.04, 1.6, 0.06],
+      "size": [0.3, 0.24, 0.008],
+      "color": "a",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.84, 1.25, 0.02],
+      "size": [0.72, 1.05, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.84, 1.29, 0.045],
+      "size": [0.64, 0.97, 0.01],
+      "color": "mat",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.89, 1.42, 0.054],
+      "size": [0.42, 0.4, 0.008],
+      "color": "b",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.79, 1.8, 0.06],
+      "size": [0.3, 0.24, 0.008],
+      "color": "c",
+      "collide": false
+    }
+  ]
+}

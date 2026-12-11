@@ -459,6 +459,18 @@
       "size": [0.025, 0.018, 0.22],
       "color": "iron",
       "collide": false
+    },
+    {
+      "type": "lootSpawn",
+      "id": "loose",
+      "pos": [0.62, 0.98, 0.1],
+      "mix": {
+        "tables": {
+          "groceries": 1,
+          "fridge-food": 0.6
+        }
+      },
+      "chance": 0.3
     }
   ]
 }

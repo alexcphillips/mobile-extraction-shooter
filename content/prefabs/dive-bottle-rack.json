@@ -1,0 +1,381 @@
+{
+  "formatVersion": 3,
+  "id": "dive-bottle-rack",
+  "name": "Air bottle rack",
+  "tags": ["port", "ship"],
+  "front": 0,
+  "colors": {
+    "frame": "#5a5d60",
+    "bottle": "#c9b23c",
+    "bottle-b": "#8d9296",
+    "valve": "#2c2e30",
+    "board": "#6f5640",
+    "mask": "#23252a",
+    "glass": "#8fb3bf",
+    "hose": "#1f2022"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.04],
+      "size": [2.6, 0.1, 0.52],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-1.26, 0.1, -0.25],
+      "size": [0.08, 1.4, 0.1],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [1.26, 0.1, -0.25],
+      "size": [0.08, 1.4, 0.1],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, -0.25],
+      "size": [2.44, 0.08, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, 0.17],
+      "size": [2.44, 0.06, 0.06],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.04, 0.1, -0.04],
+      "radius": 0.1,
+      "height": 0.62,
+      "sides": 8,
+      "color": "bottle",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.04, 0.72, -0.04],
+      "radius": 0.1,
+      "height": 0.08,
+      "sides": 8,
+      "color": "bottle",
+      "radiusTop": 0.04,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.04, 0.8, -0.04],
+      "size": [0.06, 0.1, 0.06],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.04, 0.84, -0.04],
+      "size": [0.16, 0.04, 0.04],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.78, 0.1, -0.04],
+      "radius": 0.1,
+      "height": 0.62,
+      "sides": 8,
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.78, 0.72, -0.04],
+      "radius": 0.1,
+      "height": 0.08,
+      "sides": 8,
+      "color": "bottle-b",
+      "radiusTop": 0.04,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.78, 0.8, -0.04],
+      "size": [0.06, 0.1, 0.06],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.78, 0.84, -0.04],
+      "size": [0.16, 0.04, 0.04],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.52, 0.1, -0.04],
+      "radius": 0.1,
+      "height": 0.62,
+      "sides": 8,
+      "color": "bottle",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.52, 0.72, -0.04],
+      "radius": 0.1,
+      "height": 0.08,
+      "sides": 8,
+      "color": "bottle",
+      "radiusTop": 0.04,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.52, 0.8, -0.04],
+      "size": [0.06, 0.1, 0.06],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.52, 0.84, -0.04],
+      "size": [0.16, 0.04, 0.04],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.26, 0.1, -0.04],
+      "radius": 0.1,
+      "height": 0.62,
+      "sides": 8,
+      "color": "bottle",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.26, 0.72, -0.04],
+      "radius": 0.1,
+      "height": 0.08,
+      "sides": 8,
+      "color": "bottle",
+      "radiusTop": 0.04,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.8, -0.04],
+      "size": [0.06, 0.1, 0.06],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.84, -0.04],
+      "size": [0.16, 0.04, 0.04],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.1, -0.04],
+      "radius": 0.1,
+      "height": 0.62,
+      "sides": 8,
+      "color": "bottle",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.72, -0.04],
+      "radius": 0.1,
+      "height": 0.08,
+      "sides": 8,
+      "color": "bottle",
+      "radiusTop": 0.04,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, -0.04],
+      "size": [0.06, 0.1, 0.06],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.84, -0.04],
+      "size": [0.16, 0.04, 0.04],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.26, 0.1, -0.04],
+      "radius": 0.1,
+      "height": 0.62,
+      "sides": 8,
+      "color": "bottle-b",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.26, 0.72, -0.04],
+      "radius": 0.1,
+      "height": 0.08,
+      "sides": 8,
+      "color": "bottle-b",
+      "radiusTop": 0.04,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.8, -0.04],
+      "size": [0.06, 0.1, 0.06],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.84, -0.04],
+      "size": [0.16, 0.04, 0.04],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.78, 0.1, -0.04],
+      "radius": 0.1,
+      "height": 0.62,
+      "sides": 8,
+      "color": "bottle",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.78, 0.72, -0.04],
+      "radius": 0.1,
+      "height": 0.08,
+      "sides": 8,
+      "color": "bottle",
+      "radiusTop": 0.04,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.78, 0.8, -0.04],
+      "size": [0.06, 0.1, 0.06],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.78, 0.84, -0.04],
+      "size": [0.16, 0.04, 0.04],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.04, 0.1, -0.04],
+      "radius": 0.1,
+      "height": 0.62,
+      "sides": 8,
+      "color": "bottle",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.04, 0.72, -0.04],
+      "radius": 0.1,
+      "height": 0.08,
+      "sides": 8,
+      "color": "bottle",
+      "radiusTop": 0.04,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.04, 0.8, -0.04],
+      "size": [0.06, 0.1, 0.06],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.04, 0.84, -0.04],
+      "size": [0.16, 0.04, 0.04],
+      "color": "valve",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.03],
+      "size": [2.4, 0.6, 0.34],
+      "color": "frame",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.1, -0.275],
+      "size": [2.36, 0.35, 0.03],
+      "color": "board",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 1.14, -0.22],
+      "size": [0.24, 0.22, 0.08],
+      "color": "mask",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 1.2, -0.17],
+      "size": [0.16, 0.1, 0.02],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 1.14, -0.22],
+      "size": [0.24, 0.22, 0.08],
+      "color": "mask",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 1.2, -0.17],
+      "size": [0.16, 0.1, 0.02],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 1.14, -0.22],
+      "size": [0.24, 0.22, 0.08],
+      "color": "mask",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 1.2, -0.17],
+      "size": [0.16, 0.1, 0.02],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.95, 1.12, -0.2],
+      "radius": 0.14,
+      "height": 0.06,
+      "sides": 10,
+      "color": "hose",
+      "pitch": 90,
+      "collide": false
+    }
+  ]
+}

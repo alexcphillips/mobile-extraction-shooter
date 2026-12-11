@@ -17,9 +17,17 @@
       "type": "group",
       "name": "Fridge",
       "pos": [0, 0, 0],
-      "loot": { "container": "fridge" },
+      "loot": {
+        "container": "fridge",
+        "searched": "fridge-v2-open"
+      },
       "nodes": [
-        { "type": "box", "pos": [0.283, 0.07, -0.28], "size": [0.86, 1.9, 0.72], "color": "body" },
+        {
+          "type": "box",
+          "pos": [0.283, 0.07, -0.28],
+          "size": [0.86, 1.9, 0.72],
+          "color": "body"
+        },
         {
           "type": "box",
           "pos": [0.283, 0, -0.28],

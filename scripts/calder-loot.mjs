@@ -31,7 +31,7 @@ const PIECES = [
   ['hotel', 'bunk-locker-2', 'footlocker', 'hotel-f66-ops-table', 201, 84.6, 0],
   ['hotel', 'waiting-case-1', 'suitcase', 'hotel-f1-reception-desk', 198.4, 107.3, 70],
   ['hotel', 'waiting-case-2', 'suitcase', 'hotel-f1-reception-desk', 201.6, 102.9, -15],
-  ['hotel', 'upstairs-bag', 'duffle-bag', 'hotel-f66-ops-table', 178.4, 88.6, 25],
+  ['hotel', 'upstairs-bag', 'duffle-bag', 'hotel-f66-ops-table', 177.6, 94.6, 25],
   // Offices
   ['office', 'pc-1', 'office-computer', 'office-f27-metal-desk', 174.2, 202, 0, DESK],
   ['office', 'pc-2', 'office-computer', 'office-f59-metal-desk', 148.8, 199, 180, DESK],
@@ -41,12 +41,13 @@ const PIECES = [
   ['office', 'server-2', 'loot-server', 'office-f48-ops-table', 178.6, 196.4, 0],
   ['office', 'server-3', 'loot-server', 'office-f48-ops-table', 179.4, 217, -90],
   ['office', 'partner-safe', 'office-safe', 'office-f48-ops-table', 140.8, 227.3, 180],
-  ['office', 'voltex-laptop', 'laptop-bag', 'office-f48-ops-table', 157, 207.2, 180],
+  ['office', 'voltex-laptop', 'laptop-bag', 'office-f48-ops-table', 163.1, 200.2, 0],
   ['office', 'board-laptop', 'laptop-bag', 'office-f48-ops-table', 179.2, 219.2, 180],
+  ['office', 'archive-toolbox', 'toolbox', 'office-f67-metal-shelving', 144, 221.4, 180],
   ['office', 'archive-files', 'filing-cabinet', 'office-f67-metal-shelving', 144.5, 217.3, -90],
   // Bank
-  // the bank's safe, downstairs with the vault (the user's call)
-  ['bank', 'manager-safe', 'office-safe', 'bank-f48-cash-shelf', 121, 163.3, 180],
+  // the bank's safe, in the locked deposit room (the user's call)
+  ['bank', 'manager-safe', 'office-safe', 'bank-f36-deposit-boxes', 119.4, 161.5, 180],
   ['bank', 'pc', 'office-computer', 'bank-f13-metal-desk', 104.4, 144.4, 90, DESK],
   ['bank', 'bay-toolbox', 'toolbox', 'bank-f24-armored-van', 123.55, 144.4, -90],
   ['bank', 'staff-pack', 'loot-backpack', 'bank-f28-folding-table-set', 126.4, 166.5, 20],
@@ -58,11 +59,12 @@ const PIECES = [
   ['market', 'dock-cabinet', 'metal-cabinet', 'market-f65-metal-desk', 249.4, 93.6, 180],
   ['market', 'staff-cabinet', 'metal-cabinet', 'market-f65-metal-desk', 228.5, 102.4, 90],
   ['market', 'pc', 'office-computer', 'market-f65-metal-desk', 229.2, 98, 90, DESK],
+  ['market', 'dock-bag', 'duffle-bag', 'market-f65-metal-desk', 253, 84.5, 15],
   ['market', 'queue-case', 'suitcase', 'market-f65-metal-desk', 254.5, 101, 25],
   ['market', 'queue-bag', 'duffle-bag', 'market-f65-metal-desk', 247, 101, 70],
   // Pharmacy
   ['pharmacy', 'stock-kit', 'medical-crate', 'pharmacy-f17-metal-desk', 53, 128.6, 0],
-  ['pharmacy', 'receiving-kit', 'medical-crate', 'pharmacy-f17-metal-desk', 57.4, 121.6, 0],
+  ['pharmacy', 'receiving-kit', 'medical-crate', 'pharmacy-f17-metal-desk', 58.2, 122.4, 180],
   ['pharmacy', 'wall-cabinet-1', 'medicine-cabinet', 'pharmacy-f17-metal-desk', 50.4, 110.12, 0],
   ['pharmacy', 'wall-cabinet-2', 'medicine-cabinet', 'pharmacy-f17-metal-desk', 51, 109.88, 180],
   ['pharmacy', 'cart', 'crash-cart', 'pharmacy-f17-metal-desk', 55.3, 111.6, -90],
@@ -96,6 +98,16 @@ const PIECES = [
   ['plaza', 'tent-kit', 'medical-crate', 'plaza-tent-1', 160.2, 129.56, 180],
   ['plaza', 'south-bag', 'duffle-bag', 'plaza-tent-1', 201.3, 184.3, 35],
   ['plaza', 'tent-bag', 'duffle-bag', 'plaza-tent-2', 167.2, 131.6, 30],
+  // left round the plaza in the rush
+  ['plaza', 'cafe-bag', 'duffle-bag', 'plaza-tent-1', 149.6, 180.9, -20],
+  ['plaza', 'bench-pack', 'loot-backpack', 'plaza-tent-1', 144, 157.3, 100],
+  ['plaza', 'picnic', 'picnic-basket', 'plaza-tent-1', 187.55, 149.8, 75, 0.99],
+  ['plaza', 'truck-toolbox', 'toolbox', 'plaza-tent-1', 212.4, 147.3, 160],
+  // in the buses: what was too much to carry on
+  ['bus-lot', 'bus-bag', 'duffle-bag', 'bus-lot-bus-1', 155.15, 290.32, 82, 0.36],
+  ['bus-lot', 'bus-pack', 'loot-backpack', 'bus-lot-bus-1', 185.91, 305.37, 60, 0.36],
+  ['street', 'bus-bag', 'duffle-bag', 'breaker-7', 263.71, 39.66, 86, 0.36],
+  ['street', 'bus-pack', 'loot-backpack', 'breaker-7', 268.44, 39.39, 20, 0.36],
   // Ball court: left by someone who got on a truck
   ['court', 'bag', 'duffle-bag', 'court-bench-1', 33.2, 38.6, 15],
   // Bus lot: what the evacuees left between the buses
@@ -192,25 +204,23 @@ export function calderLoot(nodes, lib, prefabs) {
     each({ rigs: 0.5, 'personal-kit': 1, ammo: 0.4 }, 0.3),
   );
   L.swap(['hotel-f91-server-rack', 'hotel-f67-server-rack'], 'loot-server');
-  L.fill('hotel-f91-server-rack', mix({ electronics: 1, 'military-tech': 0.15 }, { empty: 0.2 }));
+  L.fill('hotel-f91-server-rack', mix({ electronics: 1, 'military-tech': 0.15 }));
   tables(['hotel-f90-folding-table-set'], mix({ electronics: 1, ammo: 0.4 }));
-  L.fill(
-    'hotel-loot-command-safe',
-    each({ keepsakes: 0.5, intel: 1, 'military-tech': 0.5 }, 0.1),
-    SAFE,
-  );
+  L.fill('hotel-loot-command-safe', mix({ 'command-safe': 1 }), SAFE);
   // the filing cabinets keep their drawers' own mix
   L.spot('hotel-f66-ops-table', 'hotel-f70-loot', 'intel');
   tables(['hotel-f69-folding-table-set'], mix({ intel: 1, electronics: 1 }));
   onDesk('hotel-f71-metal-desk', mix({ intel: 1, 'military-tech': 0.5, attachments: 0.4 }), 0.9);
-  L.fill('hotel-f67-server-rack', mix({ 'military-tech': 0.6, electronics: 1 }, { empty: 0.1 }));
+  L.fill('hotel-f67-server-rack', mix({ 'military-tech': 0.6, electronics: 1 }));
 
   // the registration hall upstairs: what the queue and the shelves were left with
-  L.spots(['hotel-f80-metal-shelving', 'hotel-f93-metal-shelving'], belongings, {
+  L.spots(['hotel-f93-metal-shelving'], belongings, {
     chance: 0.5,
     under: 1.3,
   });
   L.fill('hotel-loot-upstairs-bag', each({ 'personal-kit': 1, household: 0.6 }, 0.2));
+
+  L.spot('hotel-f106-bar-counter', 'hotel-upstairs-bar-loot', 'bar', { chance: 0.5, under: 1.3 });
 
   // ---- Offices: electronics and desk things; Voltex's server room (key) one good item.
   const clerk = mix({ electronics: 1, household: 0.8, documents: 0.2 });
@@ -269,7 +279,7 @@ export function calderLoot(nodes, lib, prefabs) {
   // the boardroom's, outside the locked room
   L.fill(
     'office-loot-server-3',
-    mix({ 'computer-parts-basic': 1, 'computer-parts-highend': 0.25 }, { empty: 0.1 }),
+    mix({ 'computer-parts-basic': 1, 'computer-parts-highend': 0.25 }),
   );
   L.fill('office-loot-server-2', mix({ 'computer-parts-highend': 1, 'computer-parts-basic': 1 }));
 
@@ -281,10 +291,14 @@ export function calderLoot(nodes, lib, prefabs) {
     { at: [0.2, -0.2], chance: 0.5, under: 1.3 }, // the staff's side, clear of the grille
   );
   L.spots(
-    ['bank-f26-cash-counting-table', 'bank-f27-cash-shelf'],
+    ['bank-f26-cash-counting-table'],
     mix({ electronics: 1, craftwork: 0.6, till: 0.8 }),
-    { chance: 0.6, under: 1.3 },
+    { at: [-0.06, 0.32], chance: 0.6, under: 0.9 }, // its front edge, clear of the machines
   );
+  L.spots(['bank-f27-cash-shelf'], mix({ electronics: 1, craftwork: 0.6, till: 0.8 }), {
+    chance: 0.6,
+    under: 1.3,
+  });
   L.fill('bank-loot-pc', pc);
   L.fill('bank-loot-staff-pack', each({ 'personal-kit': 1, household: 0.6 }, 0.2));
   L.fill('bank-loot-bay-toolbox', mix({ 'hand-tools': 1 }, { empty: 0.25 }));
@@ -295,16 +309,17 @@ export function calderLoot(nodes, lib, prefabs) {
     chance: 0.5,
   });
   onDesk('bank-f16-metal-desk', clerk);
-  L.fill('bank-loot-manager-safe', each({ keepsakes: 0.5, documents: 0.4, till: 0.4 }, 0.2), SAFE);
-  L.spots(
-    ['bank-f48-cash-shelf', 'bank-f50-cash-shelf', 'bank-f53-cash-counting-table'],
-    mix({ craftwork: 1, till: 0.6 }),
-    { chance: 0.6, under: 1.3 },
-  );
-  L.fill('bank-loot-vault-bag', each({ craftwork: 0.6, 'personal-kit': 0.5, till: 0.4 }, 0.1));
-  L.fill('bank-f54-deposit-boxes', each({ craftwork: 0.5, documents: 0.4 }, 0.3), {
-    kind: 'cabinet',
+  L.fill('bank-loot-manager-safe', each({ keepsakes: 1, valuables: 0.35 }), SAFE);
+  L.spots(['bank-f48-cash-shelf', 'bank-f50-cash-shelf'], mix({ craftwork: 1, till: 0.6 }), {
+    chance: 0.6,
+    under: 1.3,
   });
+  L.spot('bank-f53-cash-counting-table', 'bank-f53-cash-loot', mix({ craftwork: 1, till: 0.6 }), {
+    at: [-0.06, 0.32],
+    chance: 0.6,
+    under: 0.9,
+  });
+  L.fill('bank-loot-vault-bag', each({ craftwork: 0.6, 'personal-kit': 0.5, till: 0.4 }, 0.1));
   L.fill(
     [
       'bank-f36-deposit-boxes',
@@ -314,7 +329,7 @@ export function calderLoot(nodes, lib, prefabs) {
       'bank-f40-deposit-boxes',
     ],
     each({ keepsakes: 1, 'craftwork-fine': 0.06 }, 1.3),
-    { kind: 'cabinet' },
+    { kind: 'deposit-boxes', searched: 'deposit-boxes-open' },
   );
 
   // ---- Supermarket: groceries and household; the aid depot's medical.

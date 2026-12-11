@@ -3,18 +3,19 @@
 // no random scatter; only the woods are random), to break its long lanes:
 //
 // - The ferry berth (the South extraction's apron and pier, by the Pilot Station): the berth
-//   office and the waiting shelter on the zone's side toward the harbor dock across the water,
+//   office on the zone's side toward the harbor dock across the water,
 //   so its cover faces the dock rather than walling it off (the dock is its contested
 //   overwatch); containers, a cable drum and pallets on the working apron; light masts;
 //   bollards along the water.
 // - The old quay: harbor junk along the shore path behind the Dockers' Club (a ship's propeller, an
-//   anchor, holed wall panels, rocks, rusted drums) and trees by the road, so the strip is
+//   anchor, mooring buoys, rocks, rusted drums) and trees by the road, so the strip is
 //   crossed cover to cover.
 // - The Coast Guard station: its crew's vehicles by the land doors, the rescue boat on its
 //   trailer, the equipment container, the helipad and its windsock out on the west field,
 //   the radio mast; trees and rocks on the open grass.
 // - The Cash Van's junction stays open on purpose (a dangerous crossing, level-design.md
-//   Principle 11); only the verges north of it get trees.
+//   Principle 11); only the verges north of it get trees. West of it the
+//   avenue dead-ends at the car park's T-walls, with a small camp in their lee.
 //
 // No loot: loot is the user's to place.
 import { paint as letter } from './mapkit/lettering.mjs';
@@ -48,7 +49,6 @@ export function southGrounds() {
   });
   pf('container', 'shipping-container-closed-doors', 291, 372.5, paint('#8a3a2e', '#6a2c22'));
   pf('berth-office', 'guard-booth', 268.5, 370.5, { yaw: 180 });
-  pf('waiting-shelter', 'ad-shelter', 250, 371.2, { colors: { poster: '#1f6f78' } });
   pf('drum', 'cable-drum', 279, 372.5);
   pf('pallets', 'wood-pallet-boxes', 284.5, 361.5);
   pf('pallets', 'wood-pallet-boxes', 286, 361.9, { yaw: 15 });
@@ -62,8 +62,8 @@ export function southGrounds() {
   // the shore path behind the Dockers' Club: harbor junk along it, cover by the water
   pf('propeller', 'ship-propeller', 173.7, 342.4, { yaw: 30 });
   pf('anchor', 'ship-anchor', 204, 327, { yaw: -20 });
-  pf('wall-panel', 'concrete-wall-panel-holed', 192, 330, { yaw: 65 });
-  pf('wall-panel', 'concrete-wall-panel', 214, 333, { yaw: -15 });
+  pf('buoy', 'mooring-buoy', 192, 330, { yaw: 20 });
+  pf('buoy', 'mooring-buoy', 190.8, 332.8, { yaw: 70 });
   pf('rock', 'rock-large', 230, 338, { yaw: 40 });
   pf('rock', 'rock-large', 159.1, 335.8, { yaw: 110 });
   // its west half, by the Coast Guard: buoys ashore for painting, a rack of dinghies, crab
@@ -250,5 +250,20 @@ export function southGrounds() {
     [230, 190.5, 'broadleaf-tree'], // south of the pallet depot's yard
   ])
     pf('tree', t, x, z, { yaw: Math.round(z * 29) % 360 });
+  // the camp at the avenue's dead end (the user's call): three tents round a fire, their
+  // doors to it
+  pf('campfire', 'campfire', 203, 215.2);
+  pf('camp-tent', 'ridge-tent', 200.2, 213.2, { yaw: 55 });
+  pf('camp-tent', 'ridge-tent', 200.4, 217.8, {
+    yaw: 135,
+    colors: { cloth: '#7a5f4c', 'cloth-dark': '#63503f' },
+  });
+  pf('camp-tent', 'ridge-tent', 203.8, 219.2, {
+    yaw: 191,
+    colors: { cloth: '#55626b', 'cloth-dark': '#455058' },
+  });
+  pf('camp-chair', 'folding-chair', 204.6, 214.2, { yaw: -60 });
+  pf('camp-chair', 'folding-chair', 204.5, 216.3, { yaw: -126 });
+  pf('camp-crate', 'crate', 200.4, 215.4, { yaw: 12 });
   return out;
 }

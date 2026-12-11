@@ -1,0 +1,106 @@
+{
+  "formatVersion": 3,
+  "id": "laundry-cart",
+  "name": "Laundry cart",
+  "tags": ["store", "home"],
+  "colors": {
+    "canvas": "#6f8794",
+    "canvas-dark": "#566c78",
+    "frame": "#8d9296",
+    "wheel": "#2b2d30",
+    "cloth-a": "#d8d4c8",
+    "cloth-b": "#a7a392",
+    "cloth-c": "#7f6a6a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [0.95, 0.6, 0.62],
+      "color": "canvas-dark",
+      "top": [0.9, 0.58]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.78, 0],
+      "size": [0.96, 0.04, 0.66],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [0.9, 0.06, 0.56],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 0, -0.22],
+      "size": [0.06, 0.14, 0.1],
+      "color": "wheel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 0, 0.22],
+      "size": [0.06, 0.14, 0.1],
+      "color": "wheel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 0, -0.22],
+      "size": [0.06, 0.14, 0.1],
+      "color": "wheel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 0, 0.22],
+      "size": [0.06, 0.14, 0.1],
+      "color": "wheel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.25, 0.31],
+      "size": [0.7, 0.4, 0.012],
+      "color": "canvas",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.8, 0.02],
+      "size": [0.4, 0.16, 0.4],
+      "color": "cloth-a",
+      "collide": false,
+      "bulge": [0.03, 0.03, 0, 0.05, 0.03, 0.03],
+      "yaw": 12
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 0.8, -0.06],
+      "size": [0.36, 0.12, 0.36],
+      "color": "cloth-b",
+      "collide": false,
+      "bulge": [0.03, 0.03, 0, 0.05, 0.03, 0.03],
+      "yaw": -15
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.8, 0.2],
+      "size": [0.26, 0.09, 0.2],
+      "color": "cloth-c",
+      "collide": false,
+      "bulge": [0.02, 0.02, 0, 0.04, 0.02, 0.02],
+      "yaw": 30
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 0.55, 0.318],
+      "size": [0.16, 0.28, 0.03],
+      "color": "cloth-a",
+      "collide": false
+    }
+  ]
+}

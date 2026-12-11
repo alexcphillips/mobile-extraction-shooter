@@ -5,9 +5,11 @@
   "tags": ["store", "home"],
   "colors": {
     "body": "#d6d8d6",
-    "dark": "#3a4650",
-    "knob": "#7d868c",
-    "top": "#b9bdbd"
+    "dark": "#26303a",
+    "knob": "#6b7379",
+    "top": "#b9bdbd",
+    "seam": "#a3a7a6",
+    "ring": "#8b9094"
   },
   "nodes": [
     {
@@ -24,58 +26,197 @@
     },
     {
       "type": "box",
-      "pos": [-0.36, 0.05, 0.355],
-      "size": [0.02, 0.89, 0.01],
+      "pos": [0, 0, 0.353],
+      "size": [2.14, 0.07, 0.008],
       "color": "knob",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.36, 0.05, 0.355],
-      "size": [0.02, 0.89, 0.01],
+      "pos": [-0.36, 0.07, 0.352],
+      "size": [0.016, 0.88, 0.006],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.07, 0.352],
+      "size": [0.016, 0.88, 0.006],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.72, 0.405, 0.364],
+      "radius": 0.23,
+      "height": 0.03,
+      "sides": 12,
+      "color": "ring",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.72, 0.41, 0.378],
+      "radius": 0.17,
+      "height": 0.02,
+      "sides": 12,
+      "color": "dark",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.53, 0.37, 0.386],
+      "size": [0.025, 0.1, 0.03],
       "color": "knob",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.72, 0.3, 0.36],
-      "size": [0.4, 0.4, 0.02],
+      "pos": [-0.72, 0.8, 0.354],
+      "size": [0.64, 0.13, 0.01],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.67, 0.8525, 0.368],
+      "radius": 0.04,
+      "height": 0.025,
+      "sides": 8,
+      "color": "knob",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.92, 0.82, 0.361],
+      "size": [0.19, 0.09, 0.008],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.49, 0.83, 0.361],
+      "size": [0.13, 0.06, 0.008],
       "color": "dark",
       "collide": false
     },
     {
+      "type": "cylinder",
+      "pos": [0, 0.405, 0.364],
+      "radius": 0.23,
+      "height": 0.03,
+      "sides": 12,
+      "color": "ring",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.41, 0.378],
+      "radius": 0.17,
+      "height": 0.02,
+      "sides": 12,
+      "color": "dark",
+      "collide": false,
+      "pitch": 90
+    },
+    {
       "type": "box",
-      "pos": [-0.72, 0.84, 0.357],
-      "size": [0.5, 0.08, 0.015],
+      "pos": [0.19, 0.37, 0.386],
+      "size": [0.025, 0.1, 0.03],
       "color": "knob",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 0.3, 0.36],
-      "size": [0.4, 0.4, 0.02],
+      "pos": [0, 0.8, 0.354],
+      "size": [0.64, 0.13, 0.01],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.05, 0.8525, 0.368],
+      "radius": 0.04,
+      "height": 0.025,
+      "sides": 8,
+      "color": "knob",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.82, 0.361],
+      "size": [0.19, 0.09, 0.008],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.23, 0.83, 0.361],
+      "size": [0.13, 0.06, 0.008],
       "color": "dark",
       "collide": false
     },
     {
-      "type": "box",
-      "pos": [0, 0.84, 0.357],
-      "size": [0.5, 0.08, 0.015],
-      "color": "knob",
-      "collide": false
+      "type": "cylinder",
+      "pos": [0.72, 0.405, 0.364],
+      "radius": 0.23,
+      "height": 0.03,
+      "sides": 12,
+      "color": "ring",
+      "collide": false,
+      "pitch": 90
     },
     {
-      "type": "box",
-      "pos": [0.72, 0.3, 0.36],
-      "size": [0.4, 0.4, 0.02],
+      "type": "cylinder",
+      "pos": [0.72, 0.41, 0.378],
+      "radius": 0.17,
+      "height": 0.02,
+      "sides": 12,
       "color": "dark",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.91, 0.37, 0.386],
+      "size": [0.025, 0.1, 0.03],
+      "color": "knob",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0.72, 0.84, 0.357],
-      "size": [0.5, 0.08, 0.015],
+      "pos": [0.72, 0.8, 0.354],
+      "size": [0.64, 0.13, 0.01],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.77, 0.8525, 0.368],
+      "radius": 0.04,
+      "height": 0.025,
+      "sides": 8,
       "color": "knob",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.52, 0.82, 0.361],
+      "size": [0.19, 0.09, 0.008],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.83, 0.361],
+      "size": [0.13, 0.06, 0.008],
+      "color": "dark",
       "collide": false
     }
   ]

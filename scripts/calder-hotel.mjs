@@ -117,14 +117,14 @@ export function hotel(street) {
     ...[164, 172].map((x) => win('x', 122, x, 2, F + 1.2, 3.8)),
     win('z', 176, 105.5, 2, F + 1.2, 3.8),
     win('z', 176, 118, 2, F + 1.2, 3.8),
-    // upstairs: the balcony over the ballroom, the gallery's staggered ends, the rooms
+    // upstairs: the balcony over the ballroom, the gallery's ends (centered: the user's call),
+    // the rooms
     op('x', 100, 168, 4, U, 2.4),
-    op('z', 176, 98.9, 1.8, U, 2.4),
-    op('z', 196, 97.1, 1.8, U, 2.4),
+    op('z', 176, 98, 1.8, U, 2.4),
+    op('z', 196, 98, 1.8, U, 2.4),
     op('z', 173, 93.5, 1.4, U, 2.2, {
       door: { color: C.army, name: 'Command room', key: COMMAND_KEY },
     }),
-    op('x', 96, 174.6, 2, U, 2.4),
     op('x', 96, 182, 9, U, 2.8),
     op('x', 96, 194.2, 2, U, 2.4),
     op('x', 96, 207.5, 1.6, U, 2.4),
@@ -143,7 +143,7 @@ export function hotel(street) {
   }).map((n, k) => ({ id: id(`wall-${k + 1}`), ...n }));
   // the luggage room, off the waiting hall
   const luggage = roomWalls({
-    rooms: [{ r: [206.1, 100.2, 211.8, 107.5], yb: F, yt: CEIL }],
+    rooms: [{ r: [206.1, 100, 212, 107.5], yb: F, yt: CEIL }],
     openings: [door('z', 206.1, 106)],
     inside: C.inside,
     outside: C.inside,
@@ -267,13 +267,11 @@ export function hotel(street) {
   put('velvet-rope', 180.2, 91, 90);
   // ballroom: the registration hall. Queue, desks, screens and shelves of files in two
   // staggered rows, with the stage end kept for the aid pallets.
-  gone();
-  put('registration-screen', 169.6, 107.4, 0);
+  gone(2);
   put('registration-screen', 172.2, 107.4, 0);
   put('folding-table-set', 163, 108.4, 180);
   put('folding-table-set', 171, 109.4, 180);
-  put('registration-screen', 166.4, 112, 90);
-  gone();
+  gone(2);
   put('metal-shelving', 162.2, 113, 90);
   put('metal-shelving', 162.2, 114.3, 90);
   put('folding-table-set', 170.6, 115.2, 0);
@@ -330,26 +328,20 @@ export function hotel(street) {
   put('server-rack', 162, 84.6, 0, U);
   put('server-rack', 165.6, 84.6, 0, U);
   put('folding-table-set', 162, 93.6, 0, U);
-  put('registration-screen', 169.8, 91.6, 90, U);
+  gone();
   put('metal-desk', 171.8, 86, -90, U);
   put('notice-board', 172.88, 89, -90, U);
-  // stair hall
-  put('couch', 175.4, 86.2, 90, U);
-  put('couch', 178.6, 86.2, -90, U);
-  put('lounge-table', 177, 86.2, 0, U);
-  put('floor-lamp', 174, 84.8, 0, U);
-  put('potted-plant', 177, 84.8, 0, U);
-  put('registration-screen', 180.6, 91.6, 90, U);
+  // stair hall: the hotel's bar upstairs (its furniture is at the end), turned army outpost
+  gone(6);
   put('folding-table-set', 176.2, 91.4, 90, U);
-  for (const x of [189, 190.2]) put('metal-shelving', x, 86.6, 0, U);
-  for (const x of [189, 190.2]) put('metal-shelving', x, 88.4, 0, U);
+  gone(4);
   put('folding-table-set', 190.4, 91.2, 90, U);
   gone();
   put('potted-plant', 191.2, 84.8, 0, U);
   // signals suite: cots and radios
   put('bunk-bed', 193.2, 86, 0, U);
   put('bunk-bed', 198, 86, 0, U);
-  put('bunk-bed', 204.2, 86.2, 0, U);
+  gone();
   put('folding-table-set', 200.6, 91.2, 180, U);
   put('server-rack', 193, 91, 90, U);
   put('registration-screen', 196.6, 91.6, 90, U);
@@ -366,6 +358,24 @@ export function hotel(street) {
     put('couch', 201.4, z, -90);
     put('coffee-table', 199.7, z, 90);
   }
+
+  // the upstairs bar: the counter and its bottles on the window wall, laid tables left where
+  // they were, then the army's post: sandbags over the stairhead, rounds, a map board
+  put('back-bar', 181, 84.45, 0, U);
+  put('bar-counter', 181, 86.9, 0, U);
+  for (const x of [179.6, 180.9, 182.3]) put('bar-stool', x, 88, 0, U);
+  put('fine-dining-table', 175.2, 86.2, 90, U);
+  put('fine-dining-table', 179.4, 91.2, 0, U);
+  put('sandbag-wall', 186, 86.4, 0, U);
+  put('sandbag-wall', 183.4, 92.4, 90, U);
+  put('ammo-can-stack', 189.2, 85, 0, U);
+  put('wood-pallet-boxes', 190.6, 87.6, 0, U);
+  put('notice-board', 191.88, 89.4, -90, U);
+  put('floor-lamp', 174, 84.8, 0, U);
+  // the balcony over the ballroom: laid for dinner
+  for (const x of [163.2, 168, 172.8]) put('fine-dining-table', x, 102.2, 0, U);
+  // the gallery's dead end: a sideboard dressed under its window
+  put('banquet-sideboard', 160.65, 98, 90);
 
   // ------------------------------------------------------------ the entry court
   const court = [
@@ -537,8 +547,31 @@ export function hotel(street) {
     );
   });
 
+  // the kitchen's door off the gallery: staff only
+  const staff = [
+    drawn(166.95, 96.1, 167.95, 96.13, F + 1.45, F + 1.85, C.granite, { id: id('staff-sign') }),
+    ...['EMPLOYEES', 'ONLY'].flatMap((line, k) =>
+      paint(line, {
+        at: [167.45, F + 1.67 - k * 0.15, 96.13],
+        out: [0, 1],
+        cell: 0.022,
+        color: C.brass,
+        depth: 0.01,
+        off: 0.005,
+      }).map((n, j) => ({ id: id(`staff-sign-${k + 1}-${j + 1}`), ...n })),
+    ),
+  ];
+
   return group('hotel', [
-    group('hotel-structure', [...walls, ...luggage, ...floors, ...stairs, ...columns, ...trims]),
+    group('hotel-structure', [
+      ...walls,
+      ...luggage,
+      ...floors,
+      ...stairs,
+      ...columns,
+      ...trims,
+      ...staff,
+    ]),
     group('hotel-furniture', furniture),
     group('hotel-court', court),
     group('hotel-outside', look),

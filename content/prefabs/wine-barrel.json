@@ -1,0 +1,220 @@
+{
+  "formatVersion": 3,
+  "id": "wine-barrel",
+  "name": "Display barrel",
+  "tags": ["food", "store"],
+  "colors": {
+    "wood": "#7a5535",
+    "wood-dark": "#5c3e26",
+    "iron": "#3a3c3e",
+    "green": "#3c5239",
+    "amber": "#84501f",
+    "glass": "#b3c0bf",
+    "label": "#dcd2b8"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.3,
+      "height": 0.45,
+      "sides": 12,
+      "color": "wood",
+      "radiusTop": 0.37
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.45, 0],
+      "radius": 0.37,
+      "height": 0.45,
+      "sides": 12,
+      "color": "wood",
+      "radiusTop": 0.3
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.9, 0],
+      "radius": 0.4,
+      "height": 0.035,
+      "sides": 12,
+      "color": "wood-dark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.06, 0],
+      "radius": 0.325,
+      "height": 0.05,
+      "sides": 12,
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.26, 0],
+      "radius": 0.36,
+      "height": 0.05,
+      "sides": 12,
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.6, 0],
+      "radius": 0.36,
+      "height": 0.05,
+      "sides": 12,
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.8, 0],
+      "radius": 0.33,
+      "height": 0.05,
+      "sides": 12,
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.16, 0.935, -0.08],
+      "radius": 0.045,
+      "height": 0.22,
+      "sides": 8,
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.16, 1.155, -0.08],
+      "radius": 0.045,
+      "height": 0.06,
+      "sides": 8,
+      "color": "green",
+      "collide": false,
+      "radiusTop": 0.018
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.16, 1.215, -0.08],
+      "radius": 0.018,
+      "height": 0.09,
+      "sides": 6,
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.16, 0.97, -0.08],
+      "radius": 0.047,
+      "height": 0.1,
+      "sides": 8,
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.03, 0.935, -0.17],
+      "radius": 0.045,
+      "height": 0.22,
+      "sides": 8,
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.03, 1.155, -0.17],
+      "radius": 0.045,
+      "height": 0.06,
+      "sides": 8,
+      "color": "amber",
+      "collide": false,
+      "radiusTop": 0.018
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.03, 1.215, -0.17],
+      "radius": 0.018,
+      "height": 0.09,
+      "sides": 6,
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.03, 0.97, -0.17],
+      "radius": 0.047,
+      "height": 0.1,
+      "sides": 8,
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.12, 0.935, -0.1],
+      "radius": 0.045,
+      "height": 0.22,
+      "sides": 8,
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.12, 1.155, -0.1],
+      "radius": 0.045,
+      "height": 0.06,
+      "sides": 8,
+      "color": "green",
+      "collide": false,
+      "radiusTop": 0.018
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.12, 1.215, -0.1],
+      "radius": 0.018,
+      "height": 0.09,
+      "sides": 6,
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.12, 0.97, -0.1],
+      "radius": 0.047,
+      "height": 0.1,
+      "sides": 8,
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, 0.935, 0.14],
+      "radius": 0.03,
+      "height": 0.11,
+      "sides": 6,
+      "color": "glass",
+      "collide": false,
+      "radiusTop": 0.04
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.08, 0.935, 0.17],
+      "radius": 0.03,
+      "height": 0.11,
+      "sides": 6,
+      "color": "glass",
+      "collide": false,
+      "radiusTop": 0.04
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.22, 0.935, 0.05],
+      "radius": 0.03,
+      "height": 0.11,
+      "sides": 6,
+      "color": "glass",
+      "collide": false,
+      "radiusTop": 0.04
+    }
+  ]
+}

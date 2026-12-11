@@ -30,7 +30,7 @@
 //   clerestories above every eye, so it's watched only from doorways and the quay (the
 //   harbor dock is its contested overwatch, the user's call).
 // - The annex, one storey: a garage open at both ends, the harbor stores' rack rows, an
-//   office and a tool room, each with a second way out.
+//   office, a mess, the lamp shop and the divers' two rooms, each with a second way out.
 //
 // Loot: scripts/port-loot.mjs.
 import { box, drawn, prefab, r2, r3 } from './mapkit/nodes.mjs';
@@ -195,7 +195,8 @@ export const PLAN = {
         df: [34, 26, 48, 38.6, 'duty-free'],
         // back of house (the east half), round the staff corridor
         fo: [48, 9, 66, 26, 'ferry line office'],
-        dp: [66, 9, 78.3, 26, 'crew dispatch'],
+        dp: [66, 9, 78.3, 17.2, 'crew dispatch'],
+        dr: [66, 17.2, 78.3, 26, 'safety drill room'],
         sc: [48, 26, 78.3, 29, 'staff corridor'],
         lk: [48, 29, 56, 38.6, 'staff lockers'],
         kt: [56, 29, 66, 38.6, 'kitchen'],
@@ -251,7 +252,9 @@ export const PLAN = {
         // back of house
         ['fo', 'sc', 'frame', 52],
         ['fo', 'dp', 'door', 15],
-        ['dp', 'sc', 'frame', 69],
+        ['dp', 'dr', 'door', 70],
+        ['dr', 'sc', 'frame', 69],
+        ['df', 'sc', 'door', 27.5], // or the corridor's west end goes nowhere
         ['sc', 'lk', 'frame', 54.5],
         ['sc', 'kt', 'frame', 64.5],
         ['sc', 'pl', 'frame', 71],
@@ -402,20 +405,20 @@ export const PLAN = {
           90,
           { colors: { 'goods-a': '#6b3a2e', 'goods-b': '#2f5a3a', 'goods-c': '#c8a24b' } },
         ],
-        ['carton-display', 44.5, 28, 0],
+        ['carton-display', 45.4, 28.5, 0],
         ['till-counter', 36, 36.5, 90],
-        ['promo-tower', 46.8, 28, 0],
+        ['promo-tower', 46.8, 30.4, 0],
         // the staff corridor: a ceiling come down, the canteen's old machines moved out
         ['ceiling-cave-in', '@s', 'sc', 57.5],
         ['vending-machine', 63.9, 26.53, 0],
         ['vending-machine', 64.95, 27.05, 0],
-        // crew dispatch: the crews' lockers, the key cabinet, the roster screen, a table
-        ['locker-bank', '@e', 'dp', 12],
-        ['locker-bank', '@e', 'dp', 13.8],
-        ['metal-cabinet', '@n', 'dp', 72.9],
-        ['digital-billboard', '@w', 'dp', 21],
-        ['issue-counter', 72, 17.5, 0],
-        ['table-and-chairs', 71, 22, 0],
+        // crew dispatch: the counter between the street door and the desks (more at the end)
+        null,
+        null,
+        ['metal-cabinet', '@w', 'dp', 12.6],
+        null, // a billboard for a roster, taken out (the user's note)
+        ['issue-counter', 72.2, 11.2, 90],
+        null,
         // the ferry line office: cubicles (below), shelving
         ['metal-shelving', '@s', 'fo', 60],
         ['metal-shelving', '@s', 'fo', 61.2],
@@ -518,6 +521,23 @@ export const PLAN = {
         ['ems-bag', 4.5, 22.9, 20, { id: 'ferry-first-aid-bag' }],
         ['filing-cabinet', 13.5, 12.45, 0, { id: 'ferry-baggage-files' }],
         ['velvet-rope', 15, 18.6, 90, { id: 'ferry-claims-queue' }],
+        // crew dispatch: the dispatchers' desks, the supervisor's by the drill room, the
+        // crew's side of the counter
+        ['monitor-desk', '@n', 'dp', 67.7, { id: 'ferry-dispatch-radio' }],
+        ['monitor-desk', '@n', 'dp', 70.3, { id: 'ferry-dispatch-radio-2' }],
+        ['desk-with-lamp', 67.6, 16.4, 180, { id: 'ferry-dispatch-desk' }],
+        ['filing-cabinet', '@w', 'dp', 11.2, { id: 'ferry-dispatch-files' }],
+        ['mall-bench', '@e', 'dp', 13.4, { id: 'ferry-dispatch-bench' }],
+        ['water-cooler', '@e', 'dp', 15.6, { id: 'ferry-dispatch-water' }],
+        // the safety drill room: an inflated raft mid-floor, rows of seats to it with the way
+        // through between them, the survival suits, the spare rafts
+        ['drill-raft', 74.4, 21.5, -90, { id: 'ferry-drill-raft' }],
+        ['waiting-seats', 67.4, 21.8, 90, { id: 'ferry-drill-seats' }],
+        ['waiting-seats', 70.6, 21.8, 90, { id: 'ferry-drill-seats-2' }],
+        ['liferaft-rack', 77.65, 18.8, -90, { id: 'ferry-drill-rafts' }],
+        ['freezer-suit-rail', 75.6, 25.62, 180, { id: 'ferry-drill-suits' }],
+        ['ems-bag', 72.6, 25.3, 10, { id: 'ferry-drill-bag' }],
+        ['footlocker', 77.5, 24.7, -90, { id: 'ferry-drill-locker' }],
       ],
     },
     {
@@ -1054,6 +1074,11 @@ export function ferryTerminal({ C }) {
       );
     });
   });
+  // On the walls: the crews' roster in dispatch, the muster notices in the drill room.
+  n.push(prefab('crew-roster-board', 75.4, 17.09, { id: 'ferry-roster', yaw: 180 }));
+  n.push(prefab('notice-board', 66.12, 24.4, { id: 'ferry-drill-notices', yaw: 90 }, 0.3));
+  // the raft's mat
+  n.push(ided('ferry-drill-mat', drawn(72.3, 19.4, 76.5, 23.6, 0.04, 0.05, '#3f5f6a')));
   // The ferry line office's cubicles: pinwheels of screens, a desk in each quarter.
   [
     [52.5, 14],
@@ -1236,6 +1261,8 @@ export function ferryTerminal({ C }) {
   const NZS = 54.6; // the stores' south wall
   const NH = 5.5;
   const MESSX = 117.4; // between the depot office and its mess
+  const LAMPZ = 61.2; // the lamp shop's south wall
+  const DIVEX = 135.4; // between the dive store and the wet room
   const MZ = 3.2; // the mezzanines' floors
   const door = (name) => ({ color: steel, name });
   const win = (axis, c, at, w, y = 1, h = 1.4) => ({ axis, c, at, w, y, h, glass });
@@ -1244,7 +1271,9 @@ export function ferryTerminal({ C }) {
     { r: [BAYX, NZ0, NX1, NZS], yb: 0, yt: NH }, // the stores
     { r: [BAYX, NZS, MESSX, NZ1], yb: 0, yt: NH }, // the depot office
     { r: [MESSX, NZS, 126.4, NZ1], yb: 0, yt: NH }, // the depot's mess
-    { r: [126.4, NZS, NX1, NZ1], yb: 0, yt: NH }, // the tool room
+    { r: [126.4, NZS, NX1, LAMPZ], yb: 0, yt: NH }, // the lamp shop
+    { r: [126.4, LAMPZ, DIVEX, NZ1], yb: 0, yt: NH }, // the dive store
+    { r: [DIVEX, LAMPZ, NX1, NZ1], yb: 0, yt: NH }, // the wet room
     { r: [133, 44, NX1, NZS], yb: 0, yt: 3 }, // the spares store, inside the stores
     { r: [129, NZ0, NX1, 22], yb: MZ, yt: NH }, // the stores office, on its mezzanine
   ];
@@ -1259,7 +1288,6 @@ export function ferryTerminal({ C }) {
     { axis: 'z', c: NX1, at: 28.6, w: 1.4, y: 0, h: 2.2, door: door('Harbor stores east') },
     { axis: 'x', c: NZ0, at: 118, w: 4, y: 0, h: 4 },
     // the depot office: off the stores and the garage; the mess: off the stores and the office;
-    // the tool room: off the stores, out east
     { axis: 'x', c: NZS, at: 122, w: 1, y: 0, h: 2.1, door: door('Depot mess') },
     { axis: 'z', c: MESSX, at: 62, w: 1, y: 0, h: 2.1, door: door('Depot office mess') },
     { axis: 'x', c: NZS, at: 113.4, w: 1, y: 0, h: 2.1, door: door('Annex office') },
@@ -1267,9 +1295,15 @@ export function ferryTerminal({ C }) {
     // over every eye, as they face the South extraction
     win('x', NZ1, 113, 3, 3.4, 1),
     win('x', NZ1, 122, 3, 3.4, 1),
-    { axis: 'x', c: NZS, at: 130.5, w: 1, y: 0, h: 2.1, door: door('Tool room') },
-    { axis: 'z', c: NX1, at: 66.5, w: 1.2, y: 0, h: 2.2, door: door('Tool room east') },
-    win('z', NX1, 61.6, 3),
+    { axis: 'x', c: NZS, at: 130.5, w: 1, y: 0, h: 2.1, door: door('Lamp shop') },
+    // the lamp shop out east to the lane, and through the divers' rooms round to the mess
+    { axis: 'z', c: NX1, at: 58.7, w: 1.2, y: 0, h: 2.2, door: door('Lamp shop east') },
+    { axis: 'x', c: LAMPZ, at: 130, w: 1, y: 0, h: 2.1, door: door('Dive store') },
+    { axis: 'x', c: LAMPZ, at: 139.4, w: 1, y: 0, h: 2.1, door: door('Wet room') },
+    { axis: 'z', c: DIVEX, at: 66.9, w: 1, y: 0, h: 2.1, door: door('Dive store wet room') },
+    { axis: 'z', c: 126.4, at: 64.2, w: 1, y: 0, h: 2.1, door: door('Dive store mess') },
+    win('z', NX1, 56, 1.6),
+    win('z', NX1, 63.6, 1.6),
     // the spares store: one door (a key room) and its issue window onto the aisles, barred (below)
     {
       axis: 'z',
@@ -1292,6 +1326,7 @@ export function ferryTerminal({ C }) {
       openings: annexOpenings,
       inside: C['ship-inside'],
       outside: ANNEX_WALL,
+      floor: '#85827b',
     }),
   );
   // its ceiling; the outside puts two shed gables on it (port-ferry-exterior.mjs)
@@ -1541,10 +1576,27 @@ export function ferryTerminal({ C }) {
   put('table-and-chairs', 122.6, 64.4, 'annex-mess-table-2', -8);
   put('couch', 119.6, 68.2, 'annex-mess-couch', 180);
   put('tv-unit', 117.8, 65.4, 'annex-mess-tv', 90);
-  // the tool room
   put('filing-cabinet', 109, 57.6, 'annex-office-files', 90);
-  put('tool-chest', 140.2, 56.6, 'annex-tool-chest', -90);
-  put('metal-desk', 133.4, 65.6, 'annex-workbench', 180);
+  // the lamp shop: the harbor's lights in for repair, a lighthouse's lens on its stand mid-floor
+  put('harbor-lens', 134, 57.6, 'annex-lens');
+  put('workbench', 127.02, 57.6, 'annex-lamp-bench', 90);
+  put('tool-chest', 128.4, 55, 'annex-tool-chest');
+  put('metal-desk', 136, 60.68, 'annex-workbench', 180);
+  put('battery-rack', 133, 60.66, 'annex-lamp-batteries', 180);
+  put('metal-shelving', 138.5, 54.99, 'annex-lamp-shelf-1');
+  put('metal-shelving', 139.7, 54.99, 'annex-lamp-shelf-2');
+  put('mooring-buoy', 137.9, 57.3, 'annex-lamp-buoy', 40);
+  // the dive store: the decompression chamber across the view from the mess to the wet room
+  put('dive-chamber', 131.1, 65.2, 'annex-chamber', 180);
+  put('dive-bottle-rack', 129, 68.4, 'annex-dive-bottles', 180);
+  put('metal-desk', 133.6, 68.34, 'annex-dive-desk', 180);
+  put('metal-cabinet', 133.4, 61.63, 'annex-dive-cabinet');
+  put('footlocker', 126.9, 62.1, 'annex-dive-locker', 90);
+  // the wet room: the suits, where divers change, the compressor, a sink
+  put('freezer-suit-rail', 138, 68.46, 'annex-dive-suits', 180);
+  put('changing-bench', 138.3, 65.2, 'annex-dive-changing', 90);
+  put('dive-compressor', 136.5, 61.72, 'annex-dive-compressor');
+  put('steel-sink', 140.87, 66, 'annex-dive-sink', -90);
   // the key rooms' keys
   for (const [key, spot, x, y, z] of KEY_SPOTS(U, MZ))
     n.push({

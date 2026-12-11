@@ -1,0 +1,242 @@
+{
+  "formatVersion": 3,
+  "id": "fine-dining-table",
+  "name": "Dining table, laid",
+  "tags": ["food"],
+  "colors": {
+    "cloth": "#dfd9ca",
+    "cloth-dark": "#c4bca9",
+    "wood": "#4a3424",
+    "seat": "#5c2a30",
+    "plate": "#eeebe3",
+    "silver": "#a9aeb1",
+    "glass": "#b9c6c6",
+    "napkin": "#6e2630",
+    "candle": "#e6dfc8"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.28,
+      "height": 0.03,
+      "sides": 10,
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.03, 0],
+      "radius": 0.06,
+      "height": 0.4,
+      "sides": 8,
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.32, 0],
+      "radius": 0.53,
+      "height": 0.42,
+      "sides": 12,
+      "color": "cloth-dark",
+      "collide": false,
+      "radiusTop": 0.5
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.74, 0],
+      "radius": 0.52,
+      "height": 0.025,
+      "sides": 12,
+      "color": "cloth"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.5, 0.74, 0.5],
+      "color": "#000000",
+      "invisible": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.765, 0],
+      "radius": 0.05,
+      "height": 0.02,
+      "sides": 8,
+      "color": "silver",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.785, 0],
+      "radius": 0.022,
+      "height": 0.16,
+      "sides": 6,
+      "color": "candle",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.3, 0.765, 0],
+      "radius": 0.13,
+      "height": 0.012,
+      "sides": 10,
+      "color": "plate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.777, 0],
+      "size": [0.07, 0.05, 0.07],
+      "color": "napkin",
+      "collide": false,
+      "top": [0.02, 0.02]
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.18, 0.765, 0.2],
+      "radius": 0.03,
+      "height": 0.14,
+      "sides": 6,
+      "color": "glass",
+      "collide": false,
+      "radiusTop": 0.042
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.766, -0.17],
+      "size": [0.16, 0.006, 0.015],
+      "color": "silver",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.82, 0.42, 0],
+      "size": [0.46, 0.08, 0.48],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [-1.03, 0.5, 0],
+      "size": [0.07, 0.52, 0.46],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [-0.82, 0.36, 0],
+      "size": [0.46, 0.06, 0.48],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.0, 0, -0.19],
+      "size": [0.05, 0.36, 0.05],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.0, 0, 0.19],
+      "size": [0.05, 0.36, 0.05],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.64, 0, -0.19],
+      "size": [0.05, 0.36, 0.05],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.64, 0, 0.19],
+      "size": [0.05, 0.36, 0.05],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.3, 0.765, 0],
+      "radius": 0.13,
+      "height": 0.012,
+      "sides": 10,
+      "color": "plate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.777, 0],
+      "size": [0.07, 0.05, 0.07],
+      "color": "napkin",
+      "collide": false,
+      "top": [0.02, 0.02]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.18, 0.765, 0.2],
+      "radius": 0.03,
+      "height": 0.14,
+      "sides": 6,
+      "color": "glass",
+      "collide": false,
+      "radiusTop": 0.042
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.766, 0.17],
+      "size": [0.16, 0.006, 0.015],
+      "color": "silver",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.82, 0.42, 0],
+      "size": [0.46, 0.08, 0.48],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [1.03, 0.5, 0],
+      "size": [0.07, 0.52, 0.46],
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [0.82, 0.36, 0],
+      "size": [0.46, 0.06, 0.48],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.64, 0, -0.19],
+      "size": [0.05, 0.36, 0.05],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.64, 0, 0.19],
+      "size": [0.05, 0.36, 0.05],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.0, 0, -0.19],
+      "size": [0.05, 0.36, 0.05],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.0, 0, 0.19],
+      "size": [0.05, 0.36, 0.05],
+      "color": "wood",
+      "collide": false
+    }
+  ]
+}

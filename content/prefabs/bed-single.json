@@ -1,0 +1,52 @@
+{
+  "formatVersion": 3,
+  "id": "bed-single",
+  "name": "Single bed",
+  "tags": ["home"],
+  "colors": {
+    "frame": "#6e5038",
+    "sheet": "#d9d4c7",
+    "blanket": "#5d6b62",
+    "pillow": "#e6e1d4"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.22, 0.02],
+      "size": [0.9, 0.12, 1.96],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.34, 0.02],
+      "size": [0.84, 0.18, 1.9],
+      "color": "sheet"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.47, 0.38],
+      "size": [0.88, 0.07, 1.16],
+      "color": "blanket",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.52, -0.68],
+      "size": [0.56, 0.1, 0.34],
+      "color": "pillow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -1],
+      "size": [0.96, 0.92, 0.06],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 1.02],
+      "size": [0.96, 0.56, 0.06],
+      "color": "frame"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "formatVersion": 3,
+  "id": "campfire",
+  "name": "Campfire",
+  "tags": ["military", "nature"],
+  "colors": {
+    "stone": "#8a8780",
+    "stone-dark": "#716e68",
+    "ash": "#2b2a28",
+    "wood": "#5e4a34",
+    "fire": "#e07b2e",
+    "flame": "#f2c230",
+    "steel": "#3d4148",
+    "pot": "#4f5458"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0.55],
+      "size": [0.28, 0.17, 0.2],
+      "color": "stone-dark",
+      "yaw": 0
+    },
+    {
+      "type": "box",
+      "pos": [0.458, 0, 0.304],
+      "size": [0.28, 0.22, 0.2],
+      "color": "stone",
+      "yaw": 56
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0, 0],
+      "size": [0.28, 0.15, 0.2],
+      "color": "stone-dark",
+      "yaw": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.304, 0, -0.458],
+      "size": [0.28, 0.17, 0.2],
+      "color": "stone",
+      "yaw": 146
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.55],
+      "size": [0.28, 0.22, 0.2],
+      "color": "stone-dark",
+      "yaw": 180
+    },
+    {
+      "type": "box",
+      "pos": [-0.458, 0, -0.304],
+      "size": [0.28, 0.15, 0.2],
+      "color": "stone",
+      "yaw": 236
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0, 0],
+      "size": [0.28, 0.17, 0.2],
+      "color": "stone-dark",
+      "yaw": 270
+    },
+    {
+      "type": "box",
+      "pos": [-0.304, 0, 0.458],
+      "size": [0.28, 0.22, 0.2],
+      "color": "stone",
+      "yaw": 326
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.44,
+      "height": 0.04,
+      "sides": 8,
+      "color": "ash",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.060000000000000005, 0],
+      "size": [0.8, 0.08, 0.09],
+      "color": "wood",
+      "collide": false,
+      "yaw": 20
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.09, 0],
+      "size": [0.8, 0.08, 0.09],
+      "color": "wood",
+      "collide": false,
+      "yaw": 80
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12000000000000001, 0],
+      "size": [0.8, 0.08, 0.09],
+      "color": "wood",
+      "collide": false,
+      "yaw": 140
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.075, 0],
+      "radius": 0.22,
+      "radiusTop": 0.03,
+      "height": 0.36,
+      "sides": 6,
+      "color": "fire",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.07, 0.15, 0.1],
+      "radius": 0.11,
+      "radiusTop": 0,
+      "height": 0.24,
+      "sides": 6,
+      "color": "flame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.62, 0],
+      "radius": 0.15,
+      "height": 0.2,
+      "sides": 8,
+      "color": "pot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.75, 0, 0],
+      "size": [0.05, 0.95, 0.05],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0, 0],
+      "size": [0.05, 0.95, 0.05],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, 0],
+      "size": [1.64, 0.04, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0],
+      "size": [0.02, 0.16, 0.02],
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

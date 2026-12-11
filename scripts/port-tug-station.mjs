@@ -174,11 +174,24 @@ export function tugStation({ C }) {
 
   // ---------------------------------------------------------------- the rooms
   // the mess and galley
-  put('table-and-chairs', 6.5, 1.0, 'mess-table-1');
+  put('table-and-chairs', 7.2, 0.6, 'mess-table-1');
   put('table-and-chairs', 10.5, 1.5, 'mess-table-2');
-  put('steel-sink', 11.5, -4.58, 'galley');
-  // the hall
-  put('notice-board', 2.88, 3.5, 'hall-board', -90);
+  put('steel-sink', 11.9, -4.58, 'galley');
+  put('kitchen-run', 9.7, -4.55, 'galley-run');
+  put('vending-machine', 3.5, -3.4, 'mess-vending', 90);
+  put('tv-unit', 3.4, 3.4, 'mess-tv', 90);
+  put('couch', 5.5, 3.4, 'mess-couch', -90);
+  put('dartboard', 12.7, 2.4, 'mess-darts', -90);
+  // the hall, where the crews muster: the owners' tug in her case by the door, seats to wait
+  // on, the oilskins and helmets by the locker room, the spare lines under the stair
+  put('hull-model-case', 2.35, 3.1, 'hall-model', -90);
+  put('waiting-seats', -2.8, 3.4, 'hall-seats', 90);
+  put('floor-rug', 0.25, 3.7, 'hall-mat', 90);
+  put('coat-rack', -3.39, -2.6, 'hall-oilskins', 90);
+  put('ppe-shelf', -3.38, -0.8, 'hall-ppe', 90);
+  put('mall-bench', -1.0, -2.6, 'hall-bench');
+  put('rope-coil-pallet', -2.3, -4.2, 'hall-lines');
+  put('notice-board', 2.88, -1.7, 'hall-board', -90);
   // the locker room and restrooms (toilets against the end wall, basins clear of the doors)
   put('locker-bank', -8, -4.65, 'lockers-1');
   put('locker-bank', -4.5, -4.65, 'lockers-2');

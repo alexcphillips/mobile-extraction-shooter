@@ -284,7 +284,7 @@ export function shutFront(p, k, street) {
             );
       }
       // an awning on some, left up
-      if ((i + k) % 3 === 0)
+      if ((i + k) % 3 === 0 && !(p.id === 'garage-shops' && f === 's'))
         put(
           `awning-${i}`,
           t - w - 0.2,

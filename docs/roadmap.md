@@ -216,23 +216,6 @@ Then the user: final extractions. Port's quests are QC-4 and QC-5, under Quests.
 ## Port notes (planned 2026-12-10 with the user)
 The user's play-test notes in `content/notes/port.json`, by session; each session lists its note ids (without `note-`). Query them with `node -e`, and delete each note from the file when it's done.
 
-- [ ] **PN-22. Coast Guard and odds and ends** (10 notes). Boxcars: the quest ones fully open, the rest partly.
-  - **Notes:** `1db7fc36`, `a8d20685`, `e959ffb8`, `33b760d4`, `060b17cc`, `9cafe2d0`, `6cdf4903`, `9627f956`, `253bffd7`, `1be8d6be`
-- [ ] **PN-23. Two building upgrades** (2 notes). The house by the rail yard and the Pilot Station, to the fish store's standard (exteriors.md). Floorplans to the user first.
-  - **Notes:** `1af3e6ac`, `3d4947e7`
-- [ ] **PN-30. Ferry Terminal and its annex** (10 notes). The annex: its outside, floor color, big empty room, and one door swapped for another (the blocked one goes). The terminal: the empty room, the hall's odd end, the unreadable billboard prefab, and a review of its outside against the fish store. Floorplan of the rooms to the user first.
-  - **Notes:** `8686386e`, `0e7771d5`, `7fbbb9cb`, `ef1b78fd`, `b63bfa7a`, `2968540c`, `63b33e9f`, `ee2385a9`, `bffe16b7`, `7f756b58`
-- [ ] **PN-31. East-side offices and guard booths** (6 notes). The berth shed's office, the Tug Base's empty room, the Container Yard's customs inspection (inside and out) and its offices. The guard booth prefab, inside and out, every copy: coat hooks clear of the windows holding none to two guard jackets, on a new loot table.
-  - **Notes:** `a4460e37`, `c032b7e8`, `ca5bc690`, `931f4ffc`, `e05e58e3`, `85d56676`
-
-## Dorms interior (planned 2026-12-10 with the user)
-
-- [ ] **DR-1. Redo the Dorms' insides as dorms, like Tarkov's** *(user's call)*. Separate from the Port notes. **Floorplans to the user first;** no building until they're approved.
-  - **Rooms:** numbered (door plates; a quest or key can name one), real dorm and apartment rooms.
-  - **Hallways:** rooms off a corridor are now wanted, but a corridor never runs the building's full length: short runs, turns, blocked sections, other routes. This replaces the "not cells off a corridor" rule in features/maps/port.md → Dorms; update it when building.
-  - **From the user's removed notes (all south block):** no clothes rails indoors, no empty or scatter-filled rooms, no bathroom at the upstairs spot by the vending machine. Also the gap at the courtyard's south raised bed (`dg-bed-s`).
-  - **Claude's suggestion, not settled:** redo the south and north blocks, and keep the west block as the mess hall and lounge.
-  - **Read:** features/maps/port.md (Dorms); level-design.md; `scripts/port-barracks.mjs`.
 
 ## Breath, weight and stamina (planned 2026-11-11 with the user)
 Aim sway makes careful shots frustrating (design/combat.md → Sights move). **Sprint speed stays 6 m/s** (the user's call). **Weight slows players only, never enemies** (the user's call). Every number below is a first guess.

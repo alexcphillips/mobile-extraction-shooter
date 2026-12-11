@@ -3,25 +3,27 @@
 // in the terminal's own frame, from the walls it built, so it follows any change to them.
 //
 // Its own look (the user's rule: each building its own): pale stone cladding, a stone band
-// with the ferry line's teal stripe at the floor line, dark sills and heads, stone fins down
-// the avenue front, teal coping on the parapets; the annex is gray metal sheds.
+// with the ferry line's teal stripe at the floor line over a teal-tiled base, stone pilasters
+// and window surrounds, teal coping on the parapets, a painted ferry on the west wall; the annex is gray metal sheds.
 // - Silhouette: the departures hall's glazed gable (the image's glass roof, given a ridge) over
 //   the flat-roofed blocks behind their parapets, and the port's vessel-traffic tower over port
 //   control as the landmark: a stone shaft, a glazed cab, the radar on top. The annex is two
 //   shed gables, their ends over its big doors.
-// - The avenue front: the landside entrance under a deep canopy on columns, the terminal's sign
-//   on the parapet over it; the arrivals exit's canopy and sign on the wing.
+// - The avenue front: the landside entrance under a deep canopy on columns, the entrance
+//   portal round it, with the terminal's name and clock; the arrivals exit's canopy and sign on the wing.
 // - The quay front: the gate canopy in the line's dark with a teal fascia, the gate signs under
 //   it, the frosted band outside as in (it sees nothing: the South extraction's rule).
 // Everything is out of reach: the roofs, the tower and the signs stand over every jump and
 // vault, the canopies over the door heads. What looks structural collides (parapets, the
 // canopy's columns, the gable's glazing and ring beam, the tower); the rest is drawn.
 import { along, box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
+import { paint } from './mapkit/lettering.mjs';
 import { G, U, UT } from './port-barracks.mjs';
 import { ANNEX_WALL, ATRIUM, EAST, GZ, PLAN } from './port-ferry.mjs';
 
 export const LOOK = {
-  base: '#55595d', // the base course
+  base: '#55595d', // the annex's base course
+  tile: '#1c5c63', // the terminal's: the line's teal, tiled
   band: '#d9d4c8', // stone: the floor-line band, fins
   teal: '#1f6f78', // the ferry line's stripe and coping
   trim: '#3d4148', // sills, heads, canopies, ribs
@@ -198,18 +200,49 @@ export function ferryExterior({ C, nodes }) {
   const blocked = (w, y0, y1) =>
     w.ops.filter((o) => o.bottom < y1 && o.top > y0).map((o) => [o.a - 0.05, o.b + 0.05]);
 
+  // Stone pilasters, ground to parapet, down the avenue front and the sides: [the wall's
+  // line runs along z, where it is, the middle along it, its top]. Solid, as they look it.
+  const PIL = 0.35; // half a pilaster's width
+  const pilasters = [];
+  const pilaster = (alongZ, c, at, top) => {
+    const here = walls.filter(
+      (w) => !w.annex && w.alongZ === alongZ && Math.abs(w.c - c) < 0.01 && at > w.a && at < w.b,
+    );
+    const hit = (w) => w.ops.some((o) => at + PIL + 0.45 > o.a && at - PIL - 0.45 < o.b);
+    if (here.length && !here.some(hit)) pilasters.push({ alongZ, c, at, top });
+  };
+  for (const x of [18.45, 24, 54.9, 60.4, 66, 71.5, 77.9]) pilaster(false, 9, x, UT);
+  for (const x of [0.4, 4.6, 13.4, 17.5]) pilaster(false, 0, x, G);
+  for (const z of [12, 20]) pilaster(true, 0, z, G);
+  for (const z of [30.6, 61.4]) pilaster(true, 0, z, UT);
+  for (const z of [69.6]) pilaster(true, 0, z, G);
+  for (const z of [9.6, 25, 38.6, 48.5, 63.8]) pilaster(true, 78.3, z, UT);
+  /** The stretches of a wall its pilasters stand on. */
+  const piers = (w) =>
+    pilasters
+      .filter((p) => p.alongZ === w.alongZ && Math.abs(p.c - w.c) < 0.01)
+      .map((p) => [p.at - PIL, p.at + PIL]);
+
   for (const w of walls) {
     if (w.yb < 0.1) {
       // the base course
       for (const r of runs(w, w.a, w.b, 0.5))
-        for (const [a, b] of less([r.a, r.b], blocked(w, 0, 0.9)))
-          skin(w, r.s, a, b, 0, 0.9, P, LOOK.base, 'base');
+        for (const [a, b] of less([r.a, r.b], [...blocked(w, 0, 0.9), ...piers(w)]))
+          skin(w, r.s, a, b, 0, 0.9, P, w.annex ? LOOK.base : LOOK.tile, 'base');
+      // the tiles' stone cap
+      if (!w.annex)
+        for (const r of runs(w, w.a, w.b, 0.5))
+          for (const [a, b] of less(
+            [r.a === w.a ? r.a + 0.12 : r.a, r.b], // two walls in line share their end's width
+            [...blocked(w, 0.9, 0.98).map(([p, q]) => [p - 0.2, q + 0.2]), ...piers(w)],
+          ))
+            skin(w, r.s, a, b, 0.9, w.alongZ ? 0.97 : 0.98, 0.05, LOOK.band, 'cap');
       // the floor-line band and its stripe, where there's a floor above on the inside
       if (!w.annex && w.yt >= G - 0.01)
         for (const r of runs(w, w.a, w.b, 2, (t) =>
           inside(...pt(w, t, -(outSide(w, t, 2) || 1) * (w.t / 2 + 0.3)), 3.5),
         ))
-          for (const [a, b] of less([r.a, r.b], blocked(w, 3.15, 3.85))) {
+          for (const [a, b] of less([r.a, r.b], [...blocked(w, 3.15, 3.85), ...piers(w)])) {
             skin(w, r.s, a, b, 3.15, 3.85, 0.04, LOOK.band, 'band');
             skin(w, r.s, a, b, 3.45, 3.55, 0.05, LOOK.teal, 'stripe');
           }
@@ -224,6 +257,13 @@ export function ferryExterior({ C, nodes }) {
         const inBand = o.top + 0.1 > 3.15 && o.top < 3.85;
         if (!inBand && o.top + 0.1 < w.yt)
           skin(w, s, o.a - 0.05, o.b + 0.05, o.top, o.top + 0.1, 0.05, LOOK.trim, 'head');
+        // a stone surround up the terminal's window sides
+        if (!w.annex && o.bottom - w.yb < 1 + U)
+          for (const [p, q] of [
+            [o.a - 0.17, o.a - 0.02],
+            [o.b + 0.02, o.b + 0.17],
+          ])
+            skin(w, s, p, q, o.bottom, o.top, 0.06, LOOK.band, 'jamb');
       } else if (w.annex && o.w >= 4) {
         // the annex's vehicle openings: a roller shutter's housing, rails, the curtain half up
         skin(w, s, o.a - 0.3, o.b + 0.3, o.top + 0.05, o.top + 0.55, 0.35, LOOK.trim, 'shutter');
@@ -270,19 +310,14 @@ export function ferryExterior({ C, nodes }) {
       }
     }
   }
-  // Stone fins down the avenue front (z 9), between its windows, round the entrance canopy.
-  const front = walls.filter((w) => !w.alongZ && Math.abs(w.c - 9) < 1e-6);
-  for (let x = 19.5; x < 78; x += 3) {
-    if (x > 31.5 && x < 44.5) continue;
-    if (
-      front.some((w) => x > w.a && x < w.b && w.ops.some((o) => x > o.a - 0.35 && x < o.b + 0.35))
-    )
-      continue;
-    for (const [y0, y1] of [
-      [0.9, 3.1],
-      [3.9, UT - 0.05],
-    ])
-      put(drawn(x - 0.06, 8.6, x + 0.06, 8.89, y0, y1, LOOK.band), 'fin');
+  for (const p of pilasters) {
+    const s = p.c > 40 ? 1 : -1; // the east face looks out +x, the rest −x or −z
+    const [f0, f1] = s > 0 ? [p.c + 0.1, p.c + 0.32] : [p.c - 0.32, p.c - 0.1];
+    const [a, b] = [p.at - PIL, p.at + PIL];
+    put(
+      p.alongZ ? box(f0, a, f1, b, 0, p.top, LOOK.band) : box(a, f0, b, f1, 0, p.top, LOOK.band),
+      'pilaster',
+    );
   }
 
   // ---------------------------------------------------------------- roofs and parapets
@@ -304,7 +339,8 @@ export function ferryExterior({ C, nodes }) {
   };
   parapet(
     [
-      ['x', 9, 18, 78.3, 1],
+      ['x', 9, 18, 28, 1],
+      ['x', 9, 47.5, 78.3, 1],
       ['z', 78.3, 9, 64.35, -1],
       ['x', 64.35, 63.4, 78.3, -1],
       ['z', 63.4, GZ, 64.35, 1],
@@ -437,6 +473,10 @@ export function ferryExterior({ C, nodes }) {
     [52, 14.5],
     [55, 14.5],
     [24, 15],
+    [62, 20],
+    [70, 13],
+    [73, 13],
+    [40, 33],
   ])
     put(prefab('ac-condenser', x, z, {}, ROOF), 'plant');
 
@@ -502,7 +542,160 @@ export function ferryExterior({ C, nodes }) {
         `${name}-letter`,
       );
   };
-  board('terminal-sign', 'FERRY TERMINAL', 38, 9.38, ROOF + 0.7, 0.22);
+  // Their names on the north gables, a depot's yellow boards (the viewer looks south: their
+  // right is −x, so the letters run from +x).
+  const depotSign = (name, text, xc, zFace, y0, cell) => {
+    const { rects, width } = word(text);
+    const [bx0, bx1] = [xc - (width / 2 + 1) * cell, xc + (width / 2 + 1) * cell];
+    put(drawn(bx0, zFace, bx1, zFace + 0.12, y0, y0 + 7 * cell, LOOK.depot), `${name}-board`);
+    const u0 = xc + (width / 2) * cell;
+    for (const [a, b, v0, v1] of rects)
+      put(
+        drawn(
+          u0 - b * cell,
+          zFace - 0.02,
+          u0 - a * cell,
+          zFace,
+          y0 + cell + v0 * cell,
+          y0 + cell + v1 * cell,
+          LOOK.sign,
+        ),
+        `${name}-letter`,
+      );
+  };
+  // The entrance portal: tiled piers and a head standing off the front, an attic with the
+  // terminal's name, a stepped gablet with the clock. Its top is the front's highest point.
+  {
+    const [x0, x1, xc] = [28, 47.5, 37.75];
+    const [z0, z1] = [8.35, 8.9];
+    for (const [a, b] of [
+      [x0, x0 + 1.1],
+      [x1 - 1.1, x1],
+    ])
+      put(box(a, z0, b, z1, 0, UT, LOOK.tile), 'portal-pier');
+    put(box(x0 + 1.1, z0, x1 - 1.1, z1, 6.3, UT, LOOK.tile), 'portal-head');
+    put(box(x0, z0, x1, 9.3, UT, ROOF + 2.5, LOOK.band), 'portal-attic');
+    put(drawn(x0 - 0.1, z0 - 0.1, x1 + 0.1, 9.4, ROOF + 2.5, ROOF + 2.62, LOOK.teal), 'portal-cap');
+    put(box(xc - 2, z0, xc + 2, 9.3, ROOF + 2.62, ROOF + 4.9, LOOK.band), 'portal-gablet');
+    put(
+      drawn(xc - 2.1, z0 - 0.1, xc + 2.1, 9.4, ROOF + 4.9, ROOF + 5.02, LOOK.teal),
+      'portal-gablet-cap',
+    );
+    const cy = ROOF + 3.78;
+    const disc = (r, z, depth, color) =>
+      put(
+        {
+          type: 'cylinder',
+          pos: [xc, r2(cy - depth / 2), z],
+          radius: r,
+          height: depth,
+          sides: 20,
+          pitch: 90,
+          color,
+          collide: false,
+        },
+        'clock',
+      );
+    disc(0.95, z0, 0.12, LOOK.trim);
+    disc(0.82, z0 - 0.06, 0.08, LOOK.letter);
+    for (let h = 0; h < 12; h++) {
+      const a = (h * Math.PI) / 6;
+      const [u, v] = [Math.sin(a) * 0.68, Math.cos(a) * 0.68];
+      put(
+        drawn(
+          xc + u - 0.04,
+          z0 - 0.13,
+          xc + u + 0.04,
+          z0 - 0.1,
+          cy + v - 0.04,
+          cy + v + 0.04,
+          LOOK.sign,
+        ),
+        'clock-mark',
+      );
+    }
+    put(drawn(xc - 0.04, z0 - 0.14, xc + 0.04, z0 - 0.1, cy, cy + 0.58, LOOK.sign), 'clock-hand');
+    put(
+      drawn(xc - 0.4, z0 - 0.14, xc - 0.05, z0 - 0.1, cy - 0.04, cy + 0.04, LOOK.sign),
+      'clock-hand',
+    );
+    board('terminal-sign', 'FERRY TERMINAL', xc, z0 - 0.15, ROOF + 0.45, 0.22);
+  }
+  // The crew's door, named on its canopy's edge.
+  for (const b of paint('CREW', {
+    at: [75, 2.62, 8],
+    out: [0, -1],
+    cell: 0.07,
+    color: LOOK.teal,
+    off: 0,
+  }))
+    put(b, 'crew-letter');
+  // The west wall: the line's ferry painted under reclaim's high windows, its name, louvers.
+  {
+    const xw = -0.1;
+    const daub = (za, zb, y0, y1, color, d = 0.03) =>
+      put(drawn(xw - d, za, xw, zb, y0, y1, color), 'mural');
+    // facing east at it, the viewer's right is south: she sails north, her bow on the left
+    daub(33.2, 44.2, 1.25, 2.19, LOOK.tile);
+    for (let i = 0; i < 5; i++)
+      daub(32.2 + (4 - i) * 0.2, i < 4 ? 33.2 : 44.2, 1.55 + i * 0.16, 1.71 + i * 0.16, LOOK.tile);
+    daub(33.2, 44.2, 1.62, 1.72, LOOK.letter, 0.04);
+    daub(34.6, 43.6, 2.35, 2.95, LOOK.letter);
+    daub(35.2, 42.4, 2.95, 3.12, LOOK.letter);
+    for (let i = 0; i < 11; i++) daub(34.8 + i * 0.78, 35.2 + i * 0.78, 2.39, 2.8, LOOK.trim, 0.04);
+    daub(39, 40.1, 3.12, 3.15, LOOK.teal);
+    for (let i = 0; i < 6; i++) daub(32.3 + i * 2.1, 33.6 + i * 2.1, 1.08, 1.14, LOOK.glass);
+    for (const b of paint('HAVENMOUTH FERRIES', {
+      at: [xw, 6.3, 38.4],
+      out: [-1, 0],
+      cell: 0.12,
+      color: LOOK.teal,
+      off: 0,
+    }))
+      put(b, 'mural-letter');
+    for (const z of [51, 58]) {
+      daub(z - 0.9, z + 0.9, 1.9, 2.8, LOOK.trim);
+      for (let i = 0; i < 4; i++)
+        daub(z - 0.8, z + 0.8, 2 + i * 0.2, 2.1 + i * 0.2, LOOK.rib, 0.06);
+    }
+  }
+  // The spares store's front inside the harbor stores: the depot's own sheeting over block,
+  // yellow posts, the issue window's shutter and counter, its name over them.
+  {
+    const [x0, z0, x1, z1, top] = [132.9, 43.9, 141.2, 54.5, 3.1];
+    const [wa, wb, da, db] = [135.5, 138.5, 49.5, 50.5]; // its window (along x), its door (z)
+    const n = (a, b, y0, y1, p, col, name) =>
+      put(drawn(a, z0 - p, b, z0, y0, y1, col), `spares-${name}`);
+    const w = (a, b, y0, y1, p, col, name) =>
+      put(drawn(x0 - p, a, x0, b, y0, y1, col), `spares-${name}`);
+    n(x0 + 0.12, x1, 0, 0.88, P, LOOK.dado, 'dado');
+    for (const [a, b] of [
+      [x0 + 0.12, wa - 0.05],
+      [wb + 0.05, x1],
+    ])
+      n(a, b, 0.98, top, P, ANNEX_WALL, 'sheet');
+    n(wa - 0.05, wb + 0.05, 2.7, top, P, ANNEX_WALL, 'sheet');
+    n(wa - 0.2, wb + 0.2, 2.25, 2.7, 0.32, LOOK.trim, 'shutter');
+    for (const a of [wa - 0.17, wb + 0.05]) n(a, a + 0.12, 1, 2.25, 0.1, LOOK.depot, 'guide');
+    put(box(wa - 0.3, z0 - 0.4, wb + 0.3, z0, 0.9, 0.97, LOOK.trim), 'spares-counter');
+    for (const a of [wa - 0.1, wb + 0.04]) n(a, a + 0.06, 0.5, 0.9, 0.3, LOOK.trim, 'bracket');
+    for (let a = x0 + 0.7; a < x1 - 0.2; a += 0.7)
+      if (a < wa - 0.4 || a > wb + 0.4) n(a - 0.03, a + 0.03, 0.98, top, 0.06, LOOK.rib, 'rib');
+    for (const [a, b] of [
+      [z0 + 0.12, da - 0.14],
+      [db + 0.14, z1],
+    ]) {
+      w(a, b, 0, 0.88, P, LOOK.dado, 'dado');
+      w(a, b, 0.98, top, P, ANNEX_WALL, 'sheet');
+      for (let t = a + 0.6; t < b - 0.2; t += 0.7)
+        w(t - 0.03, t + 0.03, 0.98, top, 0.06, LOOK.rib, 'rib');
+    }
+    w(da - 0.14, db + 0.14, 2.3, top, P, ANNEX_WALL, 'sheet');
+    for (const a of [da - 0.14, db + 0.02]) w(a, a + 0.12, 0, 2.18, 0.08, LOOK.depot, 'frame');
+    w(da - 0.14, db + 0.14, 2.18, 2.3, 0.08, LOOK.depot, 'frame');
+    put(drawn(x0 - 0.1, z0 - 0.1, x0 + 0.12, z0 + 0.12, 0, top, LOOK.depot), 'spares-post');
+    depotSign('spares-sign', 'SPARES', (wa + wb) / 2, z0 - 0.45, 2.75, 0.07);
+  }
   board('arrivals-sign', 'ARRIVALS', 9, 0.38, U + 0.5, 0.13);
 
   // The quay front: the gate canopy's teal fascia, the gate signs under it, and the frosted
@@ -623,27 +816,6 @@ export function ferryExterior({ C, nodes }) {
     for (const z of zs)
       put(drawn(p0, z - 0.06, p1, z + 0.06, 0.05, NH - 0.2, LOOK.trim), 'downpipe');
   }
-  // Their names on the north gables, a depot's yellow boards (the viewer looks south: their
-  // right is −x, so the letters run from +x).
-  const depotSign = (name, text, xc, zFace, y0, cell) => {
-    const { rects, width } = word(text);
-    const [bx0, bx1] = [xc - (width / 2 + 1) * cell, xc + (width / 2 + 1) * cell];
-    put(drawn(bx0, zFace, bx1, zFace + 0.12, y0, y0 + 7 * cell, LOOK.depot), `${name}-board`);
-    const u0 = xc + (width / 2) * cell;
-    for (const [a, b, v0, v1] of rects)
-      put(
-        drawn(
-          u0 - b * cell,
-          zFace - 0.02,
-          u0 - a * cell,
-          zFace,
-          y0 + cell + v0 * cell,
-          y0 + cell + v1 * cell,
-          LOOK.sign,
-        ),
-        `${name}-letter`,
-      );
-  };
   // Inside: lost property's name over its window and door, in the baggage office.
   {
     const { rects, width } = word('LOST PROPERTY');

@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "dorms-room-203-key",
+  "name": "Dorms 3-203 key",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "dorms-room-203-key",
+      "weight": 1
+    }
+  ]
+}

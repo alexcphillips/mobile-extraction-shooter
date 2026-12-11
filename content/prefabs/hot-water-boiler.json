@@ -1,0 +1,90 @@
+{
+  "formatVersion": 3,
+  "id": "hot-water-boiler",
+  "name": "Hot water boiler",
+  "tags": ["industrial"],
+  "colors": {
+    "shell": "#7f8580",
+    "band": "#676d69",
+    "base": "#4b4e4d",
+    "pipe": "#8a6a4a",
+    "dial": "#d8d4c8",
+    "panel": "#3f4443"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.06, 0.14, 1.06],
+      "color": "base"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.14, 0],
+      "radius": 0.5,
+      "height": 1.86,
+      "color": "shell",
+      "sides": 12
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.6, 0],
+      "radius": 0.515,
+      "height": 0.06,
+      "color": "band",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.5, 0],
+      "radius": 0.515,
+      "height": 0.06,
+      "color": "band",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2, 0],
+      "radius": 0.36,
+      "height": 0.12,
+      "color": "band",
+      "sides": 12,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.12, 0],
+      "radius": 0.09,
+      "height": 1.2,
+      "color": "pipe",
+      "sides": 8,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.4, 0.14, -0.42],
+      "radius": 0.06,
+      "height": 3.1,
+      "color": "pipe",
+      "sides": 6,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.75, 0.48],
+      "size": [0.4, 0.5, 0.08],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.02, 0.522],
+      "size": [0.12, 0.12, 0.02],
+      "color": "dial",
+      "collide": false
+    }
+  ]
+}

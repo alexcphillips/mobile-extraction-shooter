@@ -23,6 +23,8 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 - **The paved court between the offices and the Service Alley is the army's motor pool** (Claude's call), so it isn't an empty square.
 - **The gaps round the blocks are dressed as what they are** (a delivery yard, a car park, the bus queue), by hand, not scattered.
 - **Scaffolding on fronts round the map** *(user's call)*: runs standing off a building so there's a way behind too, as eye cover on the sidewalks.
+- **The buses can be walked into** *(user's call)*: doors open, seats and an aisle inside, a bag or pack left in a few. Their windows stay dark from both sides, so a bus still breaks a street's line.
+- **No walls across the garage's drive aisles** *(user's call)*: walls stand only between bays; vans and pillars are the cover.
 - **No electrical plant in a roadway** *(user's call)*: it stands against a wall.
 - **No diagonals** *(user's call)*: no diagonal street and no paved strip across the plaza. Corwin Way is only the line the inner checkpoint stands across; the grid's long lines are broken by the line breakers alone.
 - **Sizes may follow Port's** where it has one (road widths, spawn spacing) *(user's call)*; the look doesn't.
@@ -108,7 +110,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 ### Extracts
 
 - **Four, anchored at places a new player can name** *(user's call)*: the gas station, the bus marshalling lot (evacuation buses as cover), the garage ramp, and the ball court (a fenced corner lot with three gates, the army's pickup van for cover).
-- **Every spawn has at least two extracts not on its own side.**
+- **A spawn uses only two extracts, the farthest from it** *(the user's call)*, so leaving means crossing the map (`WAYS_OUT` in the generator). A moved spawn or extract changes the pairs; read them in the map file's `noExtracts`.
 
 ## Decisions
 
@@ -117,6 +119,8 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 - **The bus lot is small** *(user's call)*: it shares its block with other buildings, so it isn't a big open field.
 - **Major places in the center, minor ones round them, the edge kept clear**: five parties need more than a handful of places to spread over, and spawns stay clear of the big places.
 
+- **The hotel's gallery doorways upstairs are centered in their walls** *(user's call)*, though it gives the gallery one long line: they were staggered to break it.
+- **The locked rooms' safes hold what the room is for** *(user's call)*: the hotel command room's, mostly rare and epic intel and military gear; the bank's stands in the locked deposit room.
 - **No subway** *(user's call)*: the map is simpler without it. The bank's vault is the only place below the street.
 
 ## Where it lives

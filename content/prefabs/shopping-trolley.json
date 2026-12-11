@@ -12,27 +12,430 @@
     {
       "type": "box",
       "pos": [0, 0.08, 0],
-      "size": [0.54, 0.06, 0.92],
-      "color": "base"
+      "size": [0.54, 0.84, 0.92],
+      "color": "#000000",
+      "invisible": true
     },
     {
       "type": "box",
-      "pos": [0, 0.42, 0.04],
-      "size": [0.54, 0.5, 0.8],
-      "color": "wire"
+      "pos": [0, 0.12, 0.02],
+      "size": [0.42, 0.03, 0.84],
+      "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.08],
+      "size": [0.46, 0.02, 0.7],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.23, 0.14, 0],
+      "size": [0.03, 0.03, 0.86],
+      "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 0.14, -0.4],
+      "size": [0.03, 0.86, 0.03],
+      "color": "base",
+      "collide": false,
+      "lean": [0, -0.05]
+    },
+    {
+      "type": "box",
+      "pos": [-0.21, 0, -0.36],
+      "size": [0.04, 0.13, 0.12],
+      "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.21, 0, 0.38],
+      "size": [0.04, 0.13, 0.12],
+      "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.46, 0.04],
+      "size": [0.014, 0.014, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.6, 0.04],
+      "size": [0.014, 0.014, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.74, 0.04],
+      "size": [0.014, 0.014, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.9, 0.04],
+      "size": [0.014, 0.025, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.46, -0.36],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.46, -0.225],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.46, -0.09],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.46, 0.045],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.46, 0.18],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.46, 0.315],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.46, 0.45],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.23, 0.14, 0],
+      "size": [0.03, 0.03, 0.86],
+      "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 0.14, -0.4],
+      "size": [0.03, 0.86, 0.03],
+      "color": "base",
+      "collide": false,
+      "lean": [0, -0.05]
+    },
+    {
+      "type": "box",
+      "pos": [0.21, 0, -0.36],
+      "size": [0.04, 0.13, 0.12],
+      "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.21, 0, 0.38],
+      "size": [0.04, 0.13, 0.12],
+      "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.46, 0.04],
+      "size": [0.014, 0.014, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.6, 0.04],
+      "size": [0.014, 0.014, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.74, 0.04],
+      "size": [0.014, 0.014, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.9, 0.04],
+      "size": [0.014, 0.025, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.46, -0.36],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.46, -0.225],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.46, -0.09],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.46, 0.045],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.46, 0.18],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.46, 0.315],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.46, 0.45],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.46, -0.38],
+      "size": [0.53, 0.014, 0.014],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, -0.38],
+      "size": [0.53, 0.014, 0.014],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.74, -0.38],
+      "size": [0.53, 0.014, 0.014],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.38],
+      "size": [0.53, 0.025, 0.014],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.46, -0.38],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.46, -0.38],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 0.46, -0.38],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.46, -0.38],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 0.46, -0.38],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.46, 0.45],
+      "size": [0.53, 0.014, 0.014],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0.45],
+      "size": [0.53, 0.014, 0.014],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.74, 0.45],
+      "size": [0.53, 0.014, 0.014],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.45],
+      "size": [0.53, 0.025, 0.014],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.46, 0.45],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.46, 0.45],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.0, 0.46, 0.45],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.46, 0.45],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 0.46, 0.45],
+      "size": [0.012, 0.45, 0.012],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 0.45, 0.04],
+      "size": [0.012, 0.012, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.132, 0.45, 0.04],
+      "size": [0.012, 0.012, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.044, 0.45, 0.04],
+      "size": [0.012, 0.012, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.044, 0.45, 0.04],
+      "size": [0.012, 0.012, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.132, 0.45, 0.04],
+      "size": [0.012, 0.012, 0.84],
+      "color": "wire",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 0.45, 0.04],
+      "size": [0.012, 0.012, 0.84],
+      "color": "wire",
+      "collide": false
     },
     {
       "type": "box",
       "pos": [0, 0.98, -0.46],
-      "size": [0.56, 0.04, 0.04],
+      "size": [0.56, 0.045, 0.045],
       "color": "handle",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 0.06, -0.4],
-      "size": [0.04, 0.9, 0.04],
+      "pos": [-0.25, 0.94, -0.44],
+      "size": [0.03, 0.06, 0.06],
       "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 0.94, -0.44],
+      "size": [0.03, 0.06, 0.06],
+      "color": "base",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.62, -0.3],
+      "size": [0.48, 0.02, 0.14],
+      "color": "handle",
       "collide": false
     }
   ]

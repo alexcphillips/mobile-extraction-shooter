@@ -276,7 +276,7 @@ function place(p, k) {
       [203, 304, 94],
     ];
     bays.forEach(([x, z, yaw], i) =>
-      nodes.push(prefab('city-bus', x, z, { id: `${p.id}-bus-${i + 1}`, yaw }, SLAB + 0.01)),
+      nodes.push(prefab('city-bus-open', x, z, { id: `${p.id}-bus-${i + 1}`, yaw }, SLAB + 0.01)),
     );
     return group(p.id, nodes);
   }
@@ -391,21 +391,25 @@ const spawnYaw = (g, [dx, dz]) => {
   return Math.round((Math.atan2(-(dx + (dz ? t : 0)), -(dz + (dx ? t : 0))) * 180) / Math.PI);
 };
 const mid = (r) => [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2];
-const NO_EXTRACT = 115; // extracts this near a spawn aren't offered from it
+const WAYS_OUT = 2; // each spawn gets its farthest extracts, this many (the user's call)
 const spawns = [];
 const spawnCover = [];
 for (const g of P.GATES) {
   const [dx, dz] = inward(g);
   const [sx, sz] = g.spawn;
-  const no = P.EXTRACTS.filter(
-    (e) => Math.hypot(...mid(e.r).map((v, i) => v - g.spawn[i])) < NO_EXTRACT,
-  ).map((e) => e.id);
+  const no = P.EXTRACTS.map((e) => ({
+    id: e.id,
+    d: Math.hypot(...mid(e.r).map((v, i) => v - g.spawn[i])),
+  }))
+    .sort((a, b) => b.d - a.d)
+    .slice(WAYS_OUT)
+    .map((e) => e.id);
   spawns.push({
     type: 'playerSpawn',
     id: g.id.replace(/-gate$/, ''),
     pos: [r2(sx), 0, r2(sz)],
     yaw: spawnYaw(g, [dx, dz]),
-    ...(no.length ? { noExtracts: no } : {}),
+    noExtracts: no,
   });
   // a trailer dropped across the band on the gate's side, closing its line and the street's
   const back = -aside(g, dz) * 11;
@@ -419,7 +423,7 @@ for (const g of P.GATES) {
   // and a bus across the other way, farther off
   const on = aside(g, dz) * 18;
   spawnCover.push(
-    prefab('city-bus', sx + (dz ? on : 0), sz + (dx ? on : 0), {
+    prefab('city-bus-open', sx + (dz ? on : 0), sz + (dx ? on : 0), {
       id: `${g.id}-bus`,
       yaw: (dz ? 0 : 90) - 12,
     }),
@@ -430,7 +434,7 @@ for (const g of P.GATES) {
 
 /** Vehicles long enough to close a wide road but its walk-round gap, and for narrow ones. */
 const BREAK_WIDE = [
-  ['city-bus', 12],
+  ['city-bus-open', 12],
   // a box trailer, not a flatbed: too low to break a line
   ['box-trailer', 13.6],
 ];

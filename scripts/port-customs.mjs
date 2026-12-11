@@ -285,7 +285,7 @@ const PLAN = {
         ['metal-desk', 247.5, 110.4, 180],
         ['office-chair', 247.5, 107.6, 180],
         ['office-chair', 247.5, 109.4, 0],
-        ['bookcase-tall', '@n', 'duty', 250],
+        ['bookcase-tall', '@n', 'duty', 249.6],
         ['metal-shelving', '@s', 'duty', 245.6],
         // the restroom lobby
         ['water-cooler', 243.5, 103.5, 0],

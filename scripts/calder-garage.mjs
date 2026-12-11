@@ -2,7 +2,8 @@
 // deck 2 are enterable, the decks above a sealed mass, so there's no roof to perch on
 // (docs/features/maps/calder.md → Parking garage). A ramp climbs the middle, a stair the
 // north-east corner, and the bridge leaves deck 2 for the offices' west emergency stair.
-// Shear walls and vans cut the aisles. Map meters.
+// Walls stand only between bays, never across a drive aisle (the user's call): vans cut the
+// aisles. Map meters.
 import { box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
@@ -96,6 +97,8 @@ export function garage(street) {
       color: C.steel,
     },
   );
+  // solid past the stair's head, under deck 2: no pocket to get shut in
+  nodes.push(box(STAIR.x1, STAIR.z0, 133.9, STAIR.z1, F, CEIL, C.inside, { id: id('stair-end') }));
   const rail = (name, x0, z0, x1, z1) =>
     nodes.push(box(x0, z0, x1, z1, U, U + 1, C.concrete, { id: id(`rail-${name}`) }));
   rail('ramp-w', RAMP.x0 - 0.2, RAMP.top, RAMP.x0, RAMP.well);
@@ -104,29 +107,19 @@ export function garage(street) {
   rail('stair-s', STAIR.well, STAIR.z1, STAIR.x1, STAIR.z1 + 0.12);
   rail('stair-w', STAIR.well - 0.12, STAIR.z0, STAIR.well, STAIR.z1 + 0.12);
 
-  // columns, and the shear walls that cut the aisles: a different set on each floor
+  // columns, and the shear walls between bays: a different set on each floor
   const floorsAt = [
     [1, F, CEIL],
     [2, U, TOP],
   ];
   const shear = {
     1: [
-      [102.1, 219.4, 108.8, 219.7],
-      [109.6, 231, 115.3, 231.3],
-      [120.7, 227, 126, 227.3],
-      [127.4, 237, 133.9, 237.3],
-      [112, 245, 119, 245.3],
-      [123.5, 251, 123.8, 257.9],
+      [102.1, 219.4, 106.6, 219.7],
+      [129.4, 237, 133.9, 237.3],
     ],
     2: [
-      [109.4, 218, 115.3, 218.3],
       [102.1, 231, 107.6, 231.3],
-      [120.7, 221.4, 126.2, 221.7],
-      [128.4, 232, 133.9, 232.3],
-      [110.4, 244, 116, 244.3],
-      [121, 240, 127, 240.3],
-      [117.4, 250, 117.7, 257.9],
-      [110.6, 250.6, 110.9, 257.9],
+      [129.4, 232, 133.9, 232.3],
       [102.1, 246.4, 106.6, 246.7],
     ],
   };
@@ -142,6 +135,14 @@ export function garage(street) {
           }),
         );
       }
+    // deck 2's south end: one pillar where a wall was
+    if (f === 2)
+      nodes.push(
+        box(117.25, 250.7, 117.85, 251.3, y0, y1, C.inside, { id: id('column-2-south') }),
+        drawn(117.22, 250.67, 117.88, 251.33, y0 + 0.1, y0 + 0.9, C.column, {
+          id: id('guard-2-south'),
+        }),
+      );
     for (const [k, r] of shear[f].entries())
       nodes.push(box(...r, y0, y1, C.inside, { id: id(`shear-${f}-${k + 1}`) }));
     // bay lines along both long walls

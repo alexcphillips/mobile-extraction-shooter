@@ -117,7 +117,8 @@ export function harborPlot({ C }) {
  */
 export function ringVerge() {
   return [
-    prefab('ad-shelter', 214, 328.6, { id: 'verge-bus-shelter', yaw: -22.4 }),
+    // its open side to the road, its roof clear of the lane
+    prefab('ad-shelter', 213.7, 329.4, { id: 'verge-bus-shelter', yaw: 157.6 }),
     prefab('broadleaf-tree', 207.5, 332, { id: 'verge-tree-1', yaw: 40 }),
     prefab('pine-tree', 219.6, 332.8, { id: 'verge-tree-2', yaw: 200 }),
   ];

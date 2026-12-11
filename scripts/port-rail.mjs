@@ -10,15 +10,13 @@
 //   ring road. A stalled switcher with a log flatcar and boxcars stands on the north track,
 //   more cars on the south one; the gaps between cars are staggered, so the yard is crossed
 //   through them, and the corridor between the tracks is broken by a signal and stores.
-// - The goods shed: on a raised floor behind a loading bank along the south track (a flatcar
-//   at it, being unloaded), a goods door onto the bank, a back door down steps to the coast
-//   road side, so it's a way through. Steps at the bank's west end.
+// - The goods shed and its loading bank along the south track: scripts/port-goods-shed.mjs.
 //
 // - Loot and the numbered boxcars: see their notes below.
 //
 // In map coordinates.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
-import { roomWalls } from './mapkit/rooms.mjs';
+import { goodsShed } from './port-goods-shed.mjs';
 
 /** The tracks' middles (z), and where the yard's ground lies, for keeping trees off it. */
 export const RAIL = { north: 286.5, south: 293.5, area: [0, 279, 96, 306] };
@@ -30,8 +28,6 @@ export const RAIL = { north: 286.5, south: 293.5, area: [0, 279, 96, 306] };
 export const RAIL_SQUEEZE = [0.25, 293.55, 1.3, 294.55];
 
 const ided = (id, node) => ({ id, ...node });
-const doorOf = (C, name) => ({ color: C.fence, name });
-const win = (C, axis, c, at, w, y) => ({ axis, c, at, w, y, h: 1.2, glass: C['ship-glass'] });
 
 export function railYard({ C }) {
   const n = [];
@@ -99,18 +95,18 @@ export function railYard({ C }) {
   const car = (name, x, z, id, yaw = 0) => n.push(prefab(name, x, z, { id: `rail-${id}`, yaw }));
   car('switcher-loco', 24, TA, 'loco', 180);
   car('flatcar-logs', 48, TA, 'logs');
-  car('boxcar', 62.5, TA, 'boxcar-1');
+  car('boxcar-open', 62.5, TA, 'boxcar-1');
   car('boxcar-open', 81, TA, 'boxcar-2');
-  car('boxcar', 11.5, TB, 'boxcar-3');
+  car('boxcar-ajar', 11.5, TB, 'boxcar-3');
   car('flatcar', 33, TB, 'flatcar');
-  car('boxcar', 60, TB, 'boxcar-4');
-  // Each boxcar carries its number on both sides, and the shut ones a seal on each door, so a
-  // quest can send you to find one car among them (the user's call). The marker under each
-  // car's middle is in reach from either door.
-  for (const [id, num, x, z, sealed] of BOXCARS) {
+  car('boxcar-ajar', 60, TB, 'boxcar-4');
+  // Each boxcar carries its number on both sides, so a quest can send you to find one car
+  // among them, and each can be climbed into: two wide open, two with their doors ajar, the
+  // gaps staggered so no line runs through (the user's calls). The marker is on the middle
+  // of its floor, in reach from either door.
+  for (const [id, num, x, z] of BOXCARS) {
     n.push(...carNumber(`rail-${id}`, num, x, z));
-    if (sealed) n.push(...carSeals(`rail-${id}`, x, z));
-    n.push({ type: 'questMarker', id: `port-quest-car-${num}`, pos: [x, 0, z] });
+    n.push({ type: 'questMarker', id: `port-quest-car-${num}`, pos: [x, CAR_FLOOR, z] });
   }
   // the corridor between the tracks: a signal, stores dropped off
   n.push(prefab('rail-signal', 37.5, 290, { id: 'rail-signal' }));
@@ -123,7 +119,16 @@ export function railYard({ C }) {
   // office: looting.md)
   n.push(prefab('tool-chest', 40, 290.3, { id: 'rail-gang-chest' }));
   n.push(spot('rail-drum-hydraulics', 73.4, 0, 289.7, 'hydraulics', 0.35));
-  n.push(prefab('freight-crate', 76.4, TA, { id: 'rail-boxcar-2-crate', yaw: 90 }, 1.3));
+  n.push(prefab('freight-crate', 76.4, TA, { id: 'rail-boxcar-2-crate', yaw: 90 }, CAR_FLOOR));
+  // the other cars' freight, stood at the ends so the doorways stay clear
+  const load = (name, x, z, id, yaw = 0) =>
+    n.push(prefab(name, x, z, { id: `rail-${id}`, yaw }, CAR_FLOOR));
+  load('freight-crate', 57.2, TA, 'boxcar-1-crate', 90);
+  load('wood-pallet-boxes', 67.8, TA + 0.6, 'boxcar-1-pallet', 6);
+  load('wood-pallet-boxes', 7, TB - 0.7, 'boxcar-3-pallet-1', 90);
+  load('wood-pallet-boxes', 16.2, TB + 0.6, 'boxcar-3-pallet-2', -7);
+  load('freight-crate', 65.2, TB, 'boxcar-4-crate', -90);
+  load('wood-pallet-boxes', 55.3, TB - 0.6, 'boxcar-4-pallet', 8);
   n.push(spot('rail-boxcar-2-cargo', 85.2, 1.3, TA + 0.6, 'rail-cargo', 0.4));
   n.push(spot('rail-flatcar-cargo', 36.5, 1.45, TB, 'rail-cargo', 0.4));
   n.push(
@@ -133,77 +138,8 @@ export function railYard({ C }) {
     }),
   );
 
-  // --- the goods shed (x 26.5..37.5, z 297.6..304) on a plinth, its floor at the bank's top
-  const FL = 1;
-  const H = 3.6;
-  const [sx0, sx1, sz0, sz1] = [26.5, 37.5, 297.6, 304];
-  n.push(ided('rail-shed-plinth', box(sx0, sz0, sx1, sz1, 0, FL, concrete)));
-  n.push(
-    ...roomWalls({
-      floor: '#8a8780',
-      rooms: [{ r: [sx0, sz0, sx1, sz1], yb: FL, yt: FL + H }],
-      openings: [
-        { axis: 'x', c: sz0, at: 32, w: 3, y: FL, h: 2.8 },
-        { axis: 'x', c: sz1, at: 29, w: 1.2, y: FL, h: 2.1, door: doorOf(C, 'Goods shed back') },
-        win(C, 'z', sx0, 300.8, 1.6, FL + 1.1),
-        win(C, 'z', sx1, 301.5, 2.2, FL + 1.1),
-        win(C, 'x', sz1, 34.5, 2, FL + 1.1),
-      ],
-      inside: C['ship-inside'],
-      outside: '#9a6a4e',
-    }),
-  );
-  n.push(
-    ided(
-      'rail-shed-roof',
-      box(sx0 - 0.3, sz0 - 0.3, sx1 + 0.3, sz1 + 0.3, FL + H, FL + H + 0.25, C['shed-dark']),
-    ),
-  );
-  // the loading bank along the south track, its canopy off the shed wall, out of reach
-  const bank = [24, 40, TB + 1.9, sz0];
-  n.push(ided('rail-bank', box(bank[0], bank[2], bank[1], bank[3], 0, FL, concrete)));
-  n.push(
-    ided(
-      'rail-bank-edge',
-      drawn(bank[0], bank[2] - 0.02, bank[1], bank[2], FL - 0.15, FL, '#c9b23a'),
-    ),
-  );
-  n.push(
-    ided(
-      'rail-bank-canopy',
-      box(bank[0], bank[2] + 0.1, bank[1], sz0, FL + H - 0.2, FL + H - 0.05, C['shed-dark']),
-    ),
-  );
-  // steps: down from the bank's west end, and from the back door to the ground
-  n.push({
-    type: 'stairs',
-    id: 'rail-bank-steps',
-    color: dark,
-    pos: [22.8, 0, (bank[2] + bank[3]) / 2],
-    size: [bank[3] - bank[2], FL, 2.4],
-    yaw: 90,
-  });
-  n.push({
-    type: 'stairs',
-    id: 'rail-shed-steps',
-    color: dark,
-    pos: [29, 0, sz1 + 1.2],
-    size: [1.6, FL, 2.4],
-    yaw: 180,
-  });
-  // inside: stock waiting to go out
-  n.push(prefab('metal-shelving', sx0 + 0.6, 301, { id: 'rail-shed-shelf-1', yaw: 90 }, FL));
-  n.push(prefab('metal-shelving', sx0 + 0.6, 302.4, { id: 'rail-shed-shelf-2', yaw: 90 }, FL));
-  n.push(prefab('freight-crate', 33.5, 302.4, { id: 'rail-shed-crate-1', yaw: 5 }, FL));
-  n.push(prefab('freight-crate', 35.6, 299.4, { id: 'rail-shed-crate-2', yaw: 90 }, FL));
-  n.push(prefab('wood-pallet-boxes', 30.4, 299.2, { id: 'rail-shed-pallet' }, FL));
-  // the clerk's corner under the east window: the waybills
-  n.push(prefab('desk', 37, 302.2, { id: 'rail-shed-desk', yaw: 270 }, FL));
-  n.push(prefab('filing-cabinet', 37.05, 303.5, { id: 'rail-shed-files', yaw: 270 }, FL));
-  // on the first shelf's middle deck (0.95 m)
-  n.push(spot('rail-shed-cargo', sx0 + 0.6, FL + 0.95, 301, 'rail-cargo', 0.4));
-  // on the bank, by the flatcar
-  n.push(prefab('freight-crate', 27.5, bank[2] + 1, { id: 'rail-bank-crate', yaw: 0 }, FL));
+  // --- the goods shed and its loading bank (port-goods-shed.mjs)
+  n.push(...goodsShed({ C, spot }));
   return n;
 }
 
@@ -219,12 +155,15 @@ const spot = (id, x, y, z, lootTable, chance) => ({
   chance,
 });
 
-/** The boxcars: [car id, number, x, z, sealed]. The numbers are what a quest names. */
+/** The boxcars' floor. */
+const CAR_FLOOR = 1.3;
+
+/** The boxcars: [car id, number, x, z]. The numbers are what a quest names. */
 const BOXCARS = [
-  ['boxcar-1', '4417', 62.5, RAIL.north, true],
-  ['boxcar-2', '3086', 81, RAIL.north, false],
-  ['boxcar-3', '5520', 11.5, RAIL.south, true],
-  ['boxcar-4', '7193', 60, RAIL.south, true],
+  ['boxcar-1', '4417', 62.5, RAIL.north],
+  ['boxcar-2', '3086', 81, RAIL.north],
+  ['boxcar-3', '5520', 11.5, RAIL.south],
+  ['boxcar-4', '7193', 60, RAIL.south],
 ];
 
 const MARKS = '#d8d0c0';
@@ -285,18 +224,8 @@ function carNumber(id, num, cx, cz) {
   return parts;
 }
 
-/** A yellow seal tag on each door's latch edge (the doors' face is 1.66 m out). */
-function carSeals(id, cx, cz) {
-  return [-1, 1].map((side) => {
-    const [z0, z1] = side < 0 ? [cz - 1.68, cz - 1.66] : [cz + 1.66, cz + 1.68];
-    return drawn(cx + 1.3, z0, cx + 1.36, z1, 2.0, 2.12, '#d8b02a', {
-      id: `${id}-seal-${side < 0 ? 'n' : 's'}`,
-    });
-  });
-}
-
 /** Whether a tree at (x, z) would stand in the yard: on the tracks, the portal or the shed. */
 export function inRailYard(x, z) {
   if (x < 96 && z > 280.5 && z < 299.5) return true;
-  return x > 19 && x < 42 && z >= 299.5 && z < 308;
+  return x > 19 && x < 47 && z >= 299.5 && z < 308;
 }

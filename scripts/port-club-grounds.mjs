@@ -96,8 +96,8 @@ export function clubGrounds() {
   // The shore path between the club's back and the water keeps the old quay's job, a covered
   // way by the water (the user's call): cover every 8 m or so, from the club's side and the
   // water's in turn, so no line runs its length. The quay's toppled crane is kept, its
-  // pedestal and its jib lying across the way; fallen wall slabs, liferaft racks, pallets.
-  put('concrete-wall-panel', -30, -12, 'quay-slab-1', 75);
+  // pedestal and its jib lying across the way; a dinghy rack, liferaft racks, pallets.
+  put('dinghy-rack', -30, -12, 'quay-dinghies', 75);
   add(
     { type: 'cylinder', pos: [-22, 0, -19], radius: 1.4, height: 2.4, sides: 10, color: '#8c8a84' },
     'quay-crane-pedestal',

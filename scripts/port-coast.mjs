@@ -118,10 +118,10 @@ export function coastGuard({ C }) {
   put('server-rack', -hx + 0.55, 4.0, 'cg-ops-radio-1', 90);
   put('server-rack', -hx + 0.55, 4.9, 'cg-ops-radio-2', 90);
   put('notice-board', -hx + 0.14, -1.2, 'cg-ops-board', 90, 0.3);
-  put('filing-cabinet', -hx + 0.5, -4, 'cg-ops-files', 90);
   // the armory
   put('gun-wall-rack', 2, -hz + 0.35, 'cg-armory-rack');
   put('metal-cabinet', 4.5, -2.5, 'cg-armory-cabinet', -90);
+  put('weapon-crate', 4.35, -4.5, 'cg-armory-case');
   put('rifle-rack', 1.2, -0.45, 'cg-armory-rifles', 180);
   put('ammo-can-stack', 3.6, -0.75, 'cg-armory-cans');
   put('rifle-case-stack', -0.45, -5.1, 'cg-armory-cases', 90);
@@ -137,6 +137,7 @@ export function coastGuard({ C }) {
   put('mall-bench', 5.5, 1.4, 'cg-hall-bench', 90);
   put('notice-board', 5.14, 1.4, 'cg-hall-board', 90, 0.3);
   put('liferaft-rack', 9.8, -5.35, 'cg-hall-rafts');
+  put('couch', 10.42, -3.7, 'cg-hall-couch', -90);
   // upstairs: the crew's bunks along the west wall, clear of both windows
   for (const [k, z] of [
     [1, -5.2],
@@ -150,6 +151,7 @@ export function coastGuard({ C }) {
   // the watch room
   put('monitor-desk', 2, hz - 0.9, 'cg-watch-desk', 180, U);
   put('office-chair', 2, hz - 2.0, 'cg-watch-chair', 0, U);
+  put('filing-cabinet', 3.74, hz - 0.48, 'cg-watch-files', 180, U);
   put('ops-table', 1.8, -1.2, 'cg-watch-chart', 90, U);
   put('server-rack', 4.5, -2, 'cg-watch-radio', -90, U);
   put('notice-board', -0.86, 1, 'cg-watch-board', 90, U + 0.3);

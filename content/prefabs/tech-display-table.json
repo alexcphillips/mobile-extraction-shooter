@@ -75,6 +75,30 @@
       "size": [0.4, 0.005, 0.28],
       "color": "screen",
       "collide": false
+    },
+    {
+      "type": "lootSpawn",
+      "id": "loose",
+      "pos": [0.2, 0.88, 0.28],
+      "mix": {
+        "tables": {
+          "electronics": 1,
+          "computer-parts-basic": 0.5
+        }
+      },
+      "chance": 0.45
+    },
+    {
+      "type": "lootSpawn",
+      "id": "loose-2",
+      "pos": [-0.5, 0.88, -0.28],
+      "mix": {
+        "tables": {
+          "electronics": 1,
+          "household": 0.4
+        }
+      },
+      "chance": 0.35
     }
   ]
 }

@@ -9,7 +9,8 @@
     "cardboard": "#c49a63",
     "cardboard-dark": "#a97f4e",
     "tape": "#8a6840",
-    "label": "#ece9e0"
+    "label": "#ece9e0",
+    "print": "#7d5c36"
   },
   "nodes": [
     {
@@ -21,40 +22,420 @@
     {
       "type": "box",
       "pos": [0, 0.1, 0],
-      "size": [1.2, 0.044, 1.0],
+      "size": [1.2, 0.044, 1],
       "color": "wood",
       "collide": false
     },
     {
       "type": "box",
       "pos": [0, 0.144, 0],
-      "size": [1.16, 0.4, 0.96],
-      "color": "cardboard"
-    },
-    {
-      "type": "box",
-      "pos": [0, 0.544, 0],
-      "size": [1.16, 0.4, 0.96],
+      "size": [1.12, 1.192, 0.895],
       "color": "cardboard-dark"
     },
     {
       "type": "box",
-      "pos": [0, 0.944, 0],
-      "size": [1.16, 0.4, 0.96],
-      "color": "cardboard"
+      "pos": [-0.2913, 0.144, -0.2429],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard",
+      "collide": false
     },
     {
       "type": "box",
-      "pos": [0, 0.144, 0],
-      "size": [0.008, 1.198, 0.968],
+      "pos": [-0.2913, 0.164, -0.4714],
+      "size": [0.07, 0.375, 0.004],
       "color": "tape",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.3, 0.84, 0.481],
-      "size": [0.2, 0.13, 0.003],
+      "pos": [-0.1413, 0.344, -0.4724],
+      "size": [0.15, 0.1, 0.004],
       "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5703, 0.244, -0.2429],
+      "size": [0.004, 0.14, 0.2],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2954, 0.144, 0.233],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2954, 0.164, 0.4615],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4554, 0.224, 0.4625],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4054, 0.224, 0.4625],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5744, 0.364, 0.313],
+      "size": [0.004, 0.09, 0.13],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2914, 0.144, -0.2406],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2914, 0.164, -0.4691],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4414, 0.344, -0.4701],
+      "size": [0.15, 0.1, 0.004],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5704, 0.244, -0.2406],
+      "size": [0.004, 0.14, 0.2],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2771, 0.144, 0.2271],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2771, 0.164, 0.4556],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4271, 0.344, 0.4566],
+      "size": [0.15, 0.1, 0.004],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5561, 0.364, 0.3071],
+      "size": [0.004, 0.09, 0.13],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2771, 0.544, -0.2289],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2771, 0.564, -0.4574],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4371, 0.624, -0.4584],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3871, 0.624, -0.4584],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5561, 0.644, -0.2289],
+      "size": [0.004, 0.14, 0.2],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2896, 0.544, 0.2375],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2896, 0.564, 0.466],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4496, 0.624, 0.467],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3996, 0.624, 0.467],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5686, 0.764, 0.3175],
+      "size": [0.004, 0.09, 0.13],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2941, 0.544, -0.2433],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2941, 0.564, -0.4718],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1341, 0.624, -0.4728],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1841, 0.624, -0.4728],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5731, 0.764, -0.1633],
+      "size": [0.004, 0.09, 0.13],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2851, 0.544, 0.2286],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2851, 0.564, 0.4571],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4351, 0.744, 0.4581],
+      "size": [0.15, 0.1, 0.004],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5641, 0.644, 0.2286],
+      "size": [0.004, 0.14, 0.2],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2746, 0.944, -0.2277],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2746, 0.964, -0.4562],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2746, 1.338, -0.2277],
+      "size": [0.07, 0.003, 0.455],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1246, 1.144, -0.4572],
+      "size": [0.15, 0.1, 0.004],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5536, 1.044, -0.2277],
+      "size": [0.004, 0.14, 0.2],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2752, 0.946, 0.2364],
+      "size": [0.555, 0.39, 0.455],
+      "color": "cardboard-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2752, 0.964, 0.4649],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2752, 1.338, 0.2364],
+      "size": [0.07, 0.003, 0.455],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4352, 1.024, 0.4659],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3852, 1.024, 0.4659],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5542, 1.164, 0.3164],
+      "size": [0.004, 0.09, 0.13],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2852, 0.944, -0.2367],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2852, 0.964, -0.4652],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2852, 1.338, -0.2367],
+      "size": [0.07, 0.003, 0.455],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4352, 1.144, -0.4662],
+      "size": [0.15, 0.1, 0.004],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5642, 1.164, -0.1567],
+      "size": [0.004, 0.09, 0.13],
+      "color": "label",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2769, 0.944, 0.2311],
+      "size": [0.555, 0.394, 0.455],
+      "color": "cardboard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2769, 0.964, 0.4596],
+      "size": [0.07, 0.375, 0.004],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2769, 1.338, 0.2311],
+      "size": [0.07, 0.003, 0.455],
+      "color": "tape",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1169, 1.024, 0.4606],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1669, 1.024, 0.4606],
+      "size": [0.03, 0.1, 0.004],
+      "color": "print",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5559, 1.044, 0.2311],
+      "size": [0.004, 0.14, 0.2],
+      "color": "print",
       "collide": false
     }
   ]

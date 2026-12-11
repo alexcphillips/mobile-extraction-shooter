@@ -1,0 +1,171 @@
+{
+  "formatVersion": 3,
+  "id": "drill-raft",
+  "name": "Drill life raft",
+  "tags": ["port", "ship"],
+  "front": 0,
+  "colors": {
+    "tube": "#24282e",
+    "seam": "#c9c4b6",
+    "canopy": "#d8702a",
+    "dark": "#1a1c20",
+    "strap": "#e2ded4",
+    "lamp": "#f2ecd0"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 1.7,
+      "height": 0.42,
+      "sides": 12,
+      "color": "tube"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.42, 0],
+      "radius": 1.62,
+      "height": 0.04,
+      "sides": 12,
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.46, 0],
+      "radius": 1.68,
+      "height": 0.4,
+      "sides": 12,
+      "color": "tube"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.86, 0],
+      "radius": 1.55,
+      "height": 0.85,
+      "sides": 12,
+      "color": "canopy",
+      "radiusTop": 0.75
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.71, 0],
+      "radius": 0.75,
+      "height": 0.16,
+      "sides": 12,
+      "color": "canopy",
+      "radiusTop": 0.15,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.87, 0],
+      "radius": 0.05,
+      "height": 0.12,
+      "sides": 6,
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 1.1],
+      "size": [1.1, 0.74, 0.8],
+      "color": "canopy",
+      "collide": false,
+      "top": [0.8, 0.8]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, 1.51],
+      "size": [0.8, 0.6, 0.02],
+      "color": "dark",
+      "collide": false,
+      "top": [0.55, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 1.67],
+      "size": [0.6, 0.26, 0.14],
+      "color": "seam",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 1.75],
+      "size": [0.56, 0.06, 0.02],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.26, 1.75],
+      "size": [0.56, 0.06, 0.02],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.086, 0.5, 1.295],
+      "size": [0.1, 0.3, 0.1],
+      "color": "strap",
+      "collide": false,
+      "yaw": 40
+    },
+    {
+      "type": "box",
+      "pos": [1.664, 0.5, 0.293],
+      "size": [0.1, 0.3, 0.1],
+      "color": "strap",
+      "collide": false,
+      "yaw": 80
+    },
+    {
+      "type": "box",
+      "pos": [1.464, 0.5, -0.845],
+      "size": [0.1, 0.3, 0.1],
+      "color": "strap",
+      "collide": false,
+      "yaw": 120
+    },
+    {
+      "type": "box",
+      "pos": [0.578, 0.5, -1.588],
+      "size": [0.1, 0.3, 0.1],
+      "color": "strap",
+      "collide": false,
+      "yaw": 160
+    },
+    {
+      "type": "box",
+      "pos": [-0.578, 0.5, -1.588],
+      "size": [0.1, 0.3, 0.1],
+      "color": "strap",
+      "collide": false,
+      "yaw": 200
+    },
+    {
+      "type": "box",
+      "pos": [-1.464, 0.5, -0.845],
+      "size": [0.1, 0.3, 0.1],
+      "color": "strap",
+      "collide": false,
+      "yaw": 240
+    },
+    {
+      "type": "box",
+      "pos": [-1.664, 0.5, 0.293],
+      "size": [0.1, 0.3, 0.1],
+      "color": "strap",
+      "collide": false,
+      "yaw": 280
+    },
+    {
+      "type": "box",
+      "pos": [-1.086, 0.5, 1.295],
+      "size": [0.1, 0.3, 0.1],
+      "color": "strap",
+      "collide": false,
+      "yaw": 320
+    }
+  ]
+}

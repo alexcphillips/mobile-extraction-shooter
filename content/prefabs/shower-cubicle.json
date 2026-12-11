@@ -1,0 +1,77 @@
+{
+  "formatVersion": 3,
+  "id": "shower-cubicle",
+  "name": "Shower cubicle",
+  "tags": ["home"],
+  "colors": {
+    "panel": "#b9bdb6",
+    "tray": "#d8d8d0",
+    "pipe": "#9a9ea2",
+    "curtain": "#8fa3a6"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.43, 0.1, 0],
+      "size": [0.04, 1.9, 0.9],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [0.43, 0.1, 0],
+      "size": [0.04, 1.9, 0.9],
+      "color": "panel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.9, 0.1, 0.9],
+      "color": "tray"
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 0.1, -0.42],
+      "size": [0.04, 1.95, 0.04],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 2.05, -0.34],
+      "size": [0.04, 0.04, 0.2],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.2, 1.98, -0.22],
+      "radius": 0.07,
+      "height": 0.06,
+      "color": "pipe",
+      "sides": 10,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 1.1, -0.39],
+      "size": [0.16, 0.08, 0.06],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.96, 0.42],
+      "size": [0.82, 0.03, 0.03],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0.2, 0.42],
+      "size": [0.34, 1.75, 0.04],
+      "color": "curtain",
+      "collide": false
+    }
+  ]
+}

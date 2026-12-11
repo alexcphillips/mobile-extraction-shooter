@@ -40,7 +40,12 @@ const FIND = {
 const LIKELY = { ...FIND, empty: 2 };
 
 /** Desks short of room behind: the chair pushed in. */
-const SNUG = new Set(['cm-office-desk-2', 'yc-offices-desk-1', 'yc-offices-desk-3']);
+const SNUG = new Set([
+  'cm-office-desk-2',
+  'yc-offices-desk-1',
+  'yc-offices-desk-2',
+  'yc-offices-desk-3',
+]);
 
 const RAD = Math.PI / 180;
 const r2 = (v) => Math.round(v * 100) / 100;

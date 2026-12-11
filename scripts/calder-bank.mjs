@@ -326,7 +326,7 @@ export function bank(street) {
   put('deposit-boxes', 117, 161.6, 180, V);
   // the cash vault: its door hangs open, its stacks half carried off
   put('vault-door-frame', 120, 150, 90, V);
-  put('vault-door-open', 121, 152, 75, V);
+  put('vault-door-open', 120.75, 151.93, 105, V);
   for (const [x, z, yaw] of [
     [124, 151, 0],
     [125.4, 151.2, 6],
@@ -341,7 +341,7 @@ export function bank(street) {
   put('cash-shelf', 127.8, 149, 0, V);
   put('cash-bag-cage', 125.4, 157.4, 20, V);
   put('cash-counting-table', 126, 162.6, 0, V);
-  put('deposit-boxes', 125.3, 154, 0, V);
+  fn++; // a box bank taken out: its number stays its own
   for (const z of [154.8, 157.6, 160.4]) {
     put('desk', 106.52, z, 90, V);
     put('office-chair', 107.4, z, -90, V);
