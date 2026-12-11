@@ -132,7 +132,7 @@ export function berthShed({ C }) {
   put('office-chair', 53.4, 35.7, 'office-chair', 0, dy);
   put('desk-with-lamp', 51.4, 30.2, 'office-plan-desk', 90, dy);
   put('metal-shelving', 55.1, 29.4, 'office-shelf', -90, dy);
-  put('notice-board', 54.0, 27.33, 'office-board', 0, dy);
+  put('notice-board', of[2] - 0.12, 33.0, 'office-board', -90, dy);
   // on the open deck: light cargo set aside, the lashing gear waiting to go aboard
   put('lashing-cage', 52.0, 16.2, 'deck-cage-1', 0, dy);
   put('stock-wrapped', 48.2, 22.5, 'deck-stock-1', 0, dy);
@@ -183,7 +183,6 @@ export function berthShed({ C }) {
     ['paper-reel-stack', 21.6, 31.6, 0],
     ['paper-reel-pair', 20.2, 19.6, 0],
     ['steel-coil-row', 26.4, 16.6, 90],
-    ['steel-coil-row', 29.4, 21.0, 90],
     ['steel-coil-row', 25.6, 24.8, 90],
     ['steel-coil-row', 32.0, 33.4, 90],
     ['project-crate', 30.4, 27.6, 90],
@@ -443,7 +442,7 @@ export function stevedoreTower({ C }) {
   // Third: the lookout over the ship.
   // the foreman's desk along the east glass, looking down the quay at the gangways and the
   // cranes; the stair arrives beside it
-  put('monitor-desk', 123.88, 27.0, 'lookout-desk', 90, cy);
-  put('office-chair', 123.0, 27.0, 'lookout-chair', 90, cy);
+  put('monitor-desk', 123.88, 25.4, 'lookout-desk', 90, cy);
+  put('office-chair', 123.0, 25.4, 'lookout-chair', 90, cy);
   return out;
 }

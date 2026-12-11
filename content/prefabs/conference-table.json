@@ -1,0 +1,106 @@
+{
+  "formatVersion": 3,
+  "id": "conference-table",
+  "name": "Conference table",
+  "tags": ["office"],
+  "colors": {
+    "wood": "#553d2a",
+    "wood-dark": "#3d2b1e",
+    "leather": "#2a2f33",
+    "paper": "#e6e1d4",
+    "phone": "#26292d",
+    "glow": "#4f8a82"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.7, 0],
+      "size": [3.2, 0.07, 1.25],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.66, 0],
+      "size": [3.06, 0.04, 1.1],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0, 0],
+      "size": [0.14, 0.66, 0.8],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 0, 0],
+      "size": [0.14, 0.66, 0.8],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.25, 0],
+      "size": [1.96, 0.3, 0.06],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 0.77, -0.36],
+      "size": [0.55, 0.006, 0.36],
+      "color": "leather",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 0.77, 0.36],
+      "size": [0.55, 0.006, 0.36],
+      "color": "leather",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.8, 0.77, -0.36],
+      "size": [0.55, 0.006, 0.36],
+      "color": "leather",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.8, 0.77, 0.36],
+      "size": [0.55, 0.006, 0.36],
+      "color": "leather",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 0.776, -0.36],
+      "size": [0.21, 0.006, 0.3],
+      "color": "paper",
+      "yaw": 8,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0.776, 0.36],
+      "size": [0.21, 0.006, 0.3],
+      "color": "paper",
+      "yaw": -6,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.77, 0],
+      "size": [0.26, 0.05, 0.24],
+      "color": "phone",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.82, 0],
+      "size": [0.1, 0.006, 0.06],
+      "color": "glow",
+      "collide": false
+    }
+  ]
+}

@@ -500,7 +500,7 @@ function containerOffices(C) {
   // furniture: the foreman's desk and files below, the planners' desks above
   n.push(prefab('metal-desk', 1.8, 1.2, { id: 'yc-offices-desk-1', yaw: 180 }));
   n.push(prefab('filing-cabinet', 3.5, 2.6, { id: 'yc-offices-files-1', yaw: -90 }));
-  n.push(prefab('metal-desk', -1.2, -1.9, { id: 'yc-offices-desk-2' }));
+  n.push(prefab('metal-desk', 1.4, -1.9, { id: 'yc-offices-desk-2' }));
   n.push(prefab('metal-desk', -1.4, 1.2, { id: 'yc-offices-desk-3', yaw: 180 }, TIER));
   n.push(
     prefab('office-computer', -1.4, 1.05, { id: 'yc-offices-computer', yaw: 180 }, TIER + 0.76),

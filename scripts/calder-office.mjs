@@ -64,7 +64,9 @@ const GROUND = {
   rear: [151, 222, 171, 228],
 };
 const THIRD = {
-  law: [140, 196, 151, 214],
+  law: [140, 207, 151, 214],
+  meeting: [140, 196, 145.5, 207],
+  associates: [145.5, 196, 151, 207],
   voltex: [151, 196, 173, 208],
   servers: [173, 196, 180, 208],
   archive: [140, 214, 145, 222],
@@ -132,7 +134,12 @@ export function office(street) {
     // third floor
     door('z', 151, 205, U3),
     door('x', 214, 142.5, U3),
-    door('x', 222, 142.5, U3),
+    // the law firm's reception to its meeting room and its desks, and between them
+    op('x', 207, 142.6, 1.6, U3),
+    op('x', 207, 148.6, 1.6, U3),
+    door('z', 145.5, 200, U3),
+    // the accountants' wall, down along the corridor
+    op('x', 222, 161, 11.8, U3, TOP - U3),
     op('z', 151, 225, 1.6, U3),
     op('x', 208, 153, 2, U3),
     op('x', 208, 169, 2, U3),
@@ -148,7 +155,9 @@ export function office(street) {
     op('x', 222, 169, 2, U3),
     op('z', 155, 220, 3, U3, 2.6),
     op('z', 167, 220, 3, U3, 2.6),
-    ...[142, 145.5, 149, 153.5, 157, 160.5, 164, 167.5, 171, 176.5].map((x) => slot('x', 196, x)),
+    ...[141.6, 143.9, 147.4, 149.6, 153.5, 157, 160.5, 164, 167.5, 171, 176.5].map((x) =>
+      slot('x', 196, x),
+    ),
     ...[143, 148, 155, 159, 163, 167].map((x) => slot('x', 228, x)),
     ...[199, 204, 209, 218, 225].map((z) => slot('z', 140, z)),
     ...[202, 211, 215].map((z) => slot('z', 180, z)),
@@ -221,9 +230,30 @@ export function office(street) {
       );
     }
     stairs.push(
-      box(x0 + WELL.lane, za, x1 - WELL.lane, zb, F, U3 + 1.1, C.concrete, { id: sid('spine') }),
-      // the third floor's edge over the stair's last turn
-      box(x1 - WELL.lane, za, x1, za + 0.12, U3, U3 + 1.1, C.steel, { id: sid('rail') }),
+      box(x0 + WELL.lane, za, x1 - WELL.lane, zb, F, U3, C.concrete, { id: sid('spine') }),
+    );
+    // on up past the third floor, the way barricaded with the floor's furniture: the flight's
+    // whole space is shut to movement, and the spine runs to the ceiling beside it
+    const mid = U3 + DECK / 2;
+    flight(5, x1 - WELL.lane / 2, U3, 0, true);
+    stairs.push(
+      box(x0, zb, x1, z1, mid - 0.22, mid, C.concrete, { id: sid('mid-3') }),
+      box(x0 + WELL.lane, za, x1 - WELL.lane, zb, U3, TOP, C.concrete, { id: sid('spine-3') }),
+      {
+        id: sid('flight-6'),
+        type: 'stairs',
+        pos: [x0 + WELL.lane / 2, mid, zb - 1.3],
+        size: [WELL.lane, TOP - mid, 2.6],
+        yaw: 180,
+        thickness: 0.22,
+        steps: 9,
+        color: C.steel,
+      },
+      prefab('stair-barricade', x1 - WELL.lane / 2, za - 0.55, { id: sid('barricade') }, U3),
+      box(x1 - WELL.lane, za - 0.25, x1, za + 0.2, U3, TOP, C.steel, {
+        id: sid('barricade-stop'),
+        invisible: true,
+      }),
     );
   };
   well('west-stair', WEST);
@@ -290,6 +320,8 @@ export function office(street) {
   let fn = 0;
   const put = (name, x, z, yaw = 0, y = F) =>
     furniture.push(prefab(name, x, z, { id: id(`f${++fn}-${name}`), ...(yaw ? { yaw } : {}) }, y));
+  /** A piece taken out: its number stays its own, so the loot pass's ids hold. */
+  const gone = (k = 1) => (fn += k);
   // lobby: the scanners inside the doors, the desk before the elevators
   put('metal-detector-arch', 159.4, 199.4);
   put('metal-detector-arch', 162.6, 199.4);
@@ -342,27 +374,30 @@ export function office(street) {
   put('potted-plant', 170, 227);
   // third floor. Voltex: the showroom's demo tables and screens down its length
   put('reception-desk', 161, 205.4, 180, U3);
-  put('display-partition', 156, 199, 90, U3);
-  put('display-partition', 156, 203.4, 90, U3);
+  gone(2);
   put('display-partition', 166.6, 198.2, 90, U3);
   put('display-partition', 166.6, 202.4, 90, U3);
   put('ops-table', 161, 199.8, 90, U3);
   put('ops-table', 170, 200.6, 0, U3);
-  put('server-row-short', 170.4, 204.2, 0, U3);
+  gone();
   put('couch', 153.2, 199.4, 90, U3);
   put('potted-plant', 152, 197, 0, U3);
   // servers
   put('server-row', 177, 199.6, 0, U3);
   put('server-row', 177, 204.4, 0, U3);
   put('ups-cabinet', 179.2, 207.4, 180, U3);
-  // law firm: shelves of files across it, desks between
-  for (const x of [143.6, 144.8, 146]) put('metal-shelving', x, 200.4, 0, U3);
-  put('metal-desk', 143.4, 198, 0, U3);
-  put('office-chair', 143.4, 197, 0, U3);
-  put('metal-desk', 147.8, 203, 90, U3);
-  for (const x of [141, 142.2, 143.4]) put('metal-shelving', x, 206.4, 0, U3);
-  put('metal-desk', 145.2, 209.4, 0, U3);
-  put('couch', 141, 212, 90, U3);
+  // law firm: its reception off the corridor, a meeting room and two associates' desks behind
+  put('reception-desk', 146.2, 210.7, 90, U3);
+  put('leather-sofa', 148.6, 213.35, 180, U3);
+  put('potted-plant', 150.4, 207.7, 0, U3);
+  put('metal-desk', 148.8, 199, 180, U3);
+  put('office-chair', 148.8, 198.1, 0, U3);
+  put('conference-table', 142.6, 200.6, 90, U3);
+  put('metal-shelving', 146, 203.4, 90, U3);
+  put('bookcase-tall', 145.15, 204.4, -90, U3);
+  put('framed-painting', 146.5, 207.1, 0, U3);
+  put('metal-desk', 148.8, 202.8, 180, U3);
+  put('office-chair', 148.8, 201.9, 0, U3);
   // archive, the partner's office
   put('metal-shelving', 140.5, 216.6, 90, U3);
   put('metal-shelving', 140.5, 217.9, 90, U3);
@@ -384,7 +419,7 @@ export function office(street) {
     put('metal-desk', x - 0.9, 225.4, -90, U3);
     put('metal-desk', x + 0.9, 225.4, 90, U3);
   }
-  put('metal-shelving', 161, 222.5, 0, U3);
+  put('metal-shelving', 161, 227.6, 180, U3);
   // corridors
   put('stock-cartons', 154.2, 216.8, 0, U3);
   // more of the partner's office: books, drinks, pictures over a panelled wall
@@ -396,8 +431,7 @@ export function office(street) {
   put('coffee-table', 147.4, 226.1, 0, U3);
   furniture.push(
     ...[
-      [140.1, 222.1, 141.7, 222.13],
-      [143.3, 222.1, 150.9, 222.13],
+      [140.1, 222.1, 150.9, 222.13],
       [140.1, 227.87, 150.9, 227.9],
       [140.1, 222.13, 140.13, 227.87],
       [150.87, 222.13, 150.9, 224.1],
@@ -418,6 +452,17 @@ export function office(street) {
   put('paper-pile', 177, 217.6, 30, F + 0.04);
   put('paper-pile', 174, 214.2, -20, F + 0.04);
   put('paper-stacks', 179.3, 218, 90, F + 0.04);
+
+  // more of the law firm: chairs round its table, files, more books
+  for (const z of [199.8, 201.4]) {
+    put('office-chair', 141.1, z, 90, U3);
+    put('office-chair', 144.1, z, -90, U3);
+  }
+  put('bookcase-tall', 140.35, 201.5, 90, U3);
+  put('bookcase-tall', 140.35, 211.3, 90, U3);
+  put('filing-cabinet', 146.1, 206.5, 90, U3);
+  put('potted-plant', 144.8, 196.7, 0, U3);
+  put('office-screen', 148.8, 200.9, 0, U3);
 
   // ------------------------------------------------------------ outside
   const look = [];

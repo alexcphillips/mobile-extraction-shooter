@@ -130,7 +130,7 @@ export function storageShedOne({ C, L, D, h = 6 }) {
         box(hx - 0.5, z - 0.2, hx - 0.1, z + 0.2, 0, h, C.fence),
       ),
     );
-  bayFloor(n, 's1-bay-floor', [WX + 0.12, -hz, hx, hz]);
+  bayFloor(n, 's1-bay-floor', [WX + 0.096, -hz, hx, hz]);
 
   const put = (name, x, z, id, yaw = 0, y = 0) => n.push(prefab(name, x, z, { id, yaw }, y));
   // ---------------------------------------------------------------- the shop
@@ -149,7 +149,6 @@ export function storageShedOne({ C, L, D, h = 6 }) {
   // the office
   put('metal-desk', -4.5, -13.6, 's1-office-desk', 180);
   put('filing-cabinet', -2.45, -16.5, 's1-office-files', -90);
-  put('office-safe', -2.6, -17.9, 's1-office-safe', -90);
 
   // ---------------------------------------------------------------- the stock floor
   // provisions block-stacked in the middle, water, rope, cartons along the bay wall
@@ -275,11 +274,12 @@ export function storageShedTwo({ C, L, D, h = 7 }) {
   // ---------------------------------------------------------------- the tally gallery
   const GX = -8.5; // its east edge
   n.push(ided('s2-gallery', box(-hx + 0.1, -hz + 0.1, GX, OF[3], MZ - 0.2, MZ, STEEL)));
-  for (const x of [-22, -14.6, GX + 0.25])
+  // its posts, under its edge
+  for (const x of [-22, -14.6, GX - 0.2])
     n.push(
       ided(
         `s2-gallery-col-${Math.round(-x)}`,
-        box(x - 0.125, OF[3] + 0.05, x + 0.125, OF[3] + 0.3, 0, MZ - 0.2, RAIL),
+        box(x - 0.125, OF[3] - 0.3, x + 0.125, OF[3] - 0.05, 0, MZ - 0.2, RAIL),
       ),
     );
   // railed but for the stair's top and a drop gap over the benches
@@ -318,7 +318,6 @@ export function storageShedTwo({ C, L, D, h = 7 }) {
   put('metal-desk', -24.3, -11.65, 's2-office-desk-1', 180, MZ);
   put('metal-desk', -20.4, -11.65, 's2-office-desk-2', 180, MZ);
   put('filing-cabinet', -26.5, -15.6, 's2-office-files-1', 90, MZ);
-  put('office-safe', -19, -16.05, 's2-office-safe', 0, MZ);
   // under the gallery: the examination benches and the scale, by the road door
   put('fab-table', -24, -13.6, 's2-bench-1', 0);
   put('fab-table', -19.8, -14.2, 's2-bench-2', 8);
@@ -356,9 +355,9 @@ export function storageShedTwo({ C, L, D, h = 7 }) {
   );
   // on its shelves and floor, the goods held in bond
   for (const [k, z] of [-14.9, -11.9].entries())
-    put('store-shelf', hx - 0.5, z, `s2-cage-shelf-e${k + 1}`, -90);
+    put('bond-shelf', hx - 0.5, z, `s2-cage-shelf-e${k + 1}`, -90);
   for (const [k, x] of [17.4, 20.5, 23.6].entries())
-    put('store-shelf', x, -hz + 0.5, `s2-cage-shelf-n${k + 1}`, 180);
+    put('bond-shelf', x, -hz + 0.6, `s2-cage-shelf-n${k + 1}`);
   put('stock-cartons', 19.8, -11.4, 's2-cage-cartons-1', 5);
   put('stock-cartons', 21.3, -11.6, 's2-cage-cartons-2', -4);
   put('carton-display', 23.6, -10.2, 's2-cage-display', 0);

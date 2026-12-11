@@ -518,17 +518,14 @@ export function DeployScreen({
 export function Fact({
   icon,
   label,
-  block = false,
   children,
 }: {
   icon: IconName;
   label: string;
-  /** A long value (a list of guns): on its own line under the label. */
-  block?: boolean;
   children: ReactNode;
 }): ReactNode {
   return (
-    <div className={`lobby-fact${block ? ' block' : ''}`}>
+    <div className="lobby-fact">
       <Icon name={icon} size={15} />
       <span className="lobby-fact-label">{label}</span>
       <span className="lobby-fact-value">{children}</span>

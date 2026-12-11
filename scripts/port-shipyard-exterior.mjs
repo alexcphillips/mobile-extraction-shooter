@@ -14,11 +14,19 @@
 // - facade() from port-works-exterior.mjs does the trims, once per mass (the hall with its
 //   strip, then the bay), so the wall they share is never dressed on the bay's inside.
 //
+// - The strip is the yard's old brick shops, which the sheet hall was built against: brick
+//   at ground level on both its faces (the hall's side is port-shipyard-front.mjs), and a
+//   raised parapet over the road's door that says what the yard does.
+// - Sheeting ribs, framed glazing, a painted anchor over the delivery door and draft marks up
+//   the bay's doors, as on a ship's bow, so no wall is a plain sheet.
+//
 // Everything is drawn except the roofs' slabs (out of reach), the parapet and the pilasters,
 // which look structural. Nothing new is in reach: the strip's roof had no way up before.
 import { buildingKit } from './mapkit/building.mjs';
 import { paint } from './mapkit/lettering.mjs';
+import { dresser } from './mapkit/cladding.mjs';
 import { box, drawn, prefab, r3 } from './mapkit/nodes.mjs';
+import { WORKSHOP_ROOMS } from './port-shipyard.mjs';
 import { facade } from './port-works-exterior.mjs';
 
 export const YARD = {
@@ -28,6 +36,10 @@ export const YARD = {
   roof: '#4f5a62',
   glass: '#5d7b8c',
   letters: '#e4e1d8',
+  rib: '#66757c',
+  brick: '#7d675b',
+  course: '#715d52',
+  stone: '#9a958a',
 };
 // The masses, as port-shipyard.mjs builds them (its frame).
 const HALL = { x0: -42.75, x1: 42.75, z0: -28.1, z1: 17, top: 12.3 };
@@ -192,8 +204,8 @@ export function withShipyardOutside(nodes, { C }) {
     });
   });
   for (const [k, x] of [
-    [1, -30],
-    [2, -27.6],
+    [1, -19],
+    [2, -16.6],
     [3, 20],
   ])
     out.push(prefab('ac-condenser', x, 24, { id: `sy-ext-plant-${k}` }, y0));
@@ -209,5 +221,193 @@ export function withShipyardOutside(nodes, { C }) {
     collide: false,
   });
 
+  out.push(...detail(nodes, { wall, roof }));
+
   return [...nodes, ...out.map((n) => (n.pos ? { ...n, pos: n.pos.map(r3) } : n))];
+}
+
+/** The walls' finer dressing, off each outer face: ribs, brick, frames, signs and marks. */
+function detail(nodes, { wall, roof }) {
+  const d = dresser({ id: 'sy', nodes, rooms: WORKSHOP_ROOMS, colors: [wall] });
+  const { skin } = d;
+  const near = (a, b) => Math.abs(a - b) < 0.2;
+  const ribbed = (f, y0, y1) =>
+    d.ribs(f, y0, y1, { step: 1.2, w: 0.08, p: 0.04, color: YARD.rib, clear: 0.45 });
+  // a pane's frame: rails top and bottom, stiles, and mullions at its thirds
+  const frame = (f, a, b, y0, y1, glass) => {
+    if (glass) skin(f, a, b, y0, y1, 0.05, YARD.glass, 'pane');
+    skin(f, a - 0.1, b + 0.1, y0 - 0.12, y0, 0.12, YARD.trim, 'pane-rail');
+    skin(f, a - 0.1, b + 0.1, y1, y1 + 0.12, 0.12, YARD.trim, 'pane-rail');
+    for (const k of [0, 1, 2, 3]) {
+      const u = a + ((b - a) * k) / 3;
+      skin(f, u - 0.05, u + 0.05, y0, y1, 0.1, YARD.trim, 'mullion');
+    }
+  };
+  const ribbon = (f, a, b, n, y0, y1) => {
+    const w = (b - a) / n;
+    for (let k = 0; k < n; k++) frame(f, a + k * w + 0.3, a + (k + 1) * w - 0.3, y0, y1);
+  };
+
+  for (const f of d.faces) {
+    const strip = f.yt < 9; // the two-storey shops
+    if (strip) {
+      if (f.yb < 0.1) {
+        const top = Math.min(f.yt, 4.2) - 0.4;
+        d.cover(f, 1.1, top, 0.02, YARD.brick, 'brick');
+        // (short of its ends, where it meets the next stretch's)
+        d.laps({ ...f, a: f.a + 0.2, b: f.b - 0.2 }, 1.1, top, {
+          step: 0.55,
+          p: 0.035,
+          color: YARD.course,
+          clear: 0.25,
+        });
+        // the floor's edge, showing between the storeys' walls
+        skin(f, f.a, f.b, top, 4.42, 0.05, YARD.band, 'string');
+        if (f.yt > 8) ribbed(f, 4.5, 8);
+      } else ribbed(f, 4.5, 8);
+      for (const o of f.ops) {
+        const glazed = o.bottom > f.yb + 0.3;
+        if (glazed) {
+          frame(f, o.a, o.b, o.bottom, o.top);
+        } else if (o.w < 3) {
+          // a stone surround on the brick
+          for (const [p, q] of [
+            [o.a - 0.22, o.a],
+            [o.b, o.b + 0.22],
+          ])
+            skin(f, p, q, 0, o.top, 0.06, YARD.stone, 'jamb');
+          skin(f, o.a - 0.22, o.b + 0.22, o.top, o.top + 0.22, 0.06, YARD.stone, 'lintel');
+        }
+      }
+    } else if (f.alongZ && near(f.c, HALL.x0)) ribbed(f, 1.15, 8.4);
+    else if (!f.alongZ && near(f.c, HALL.z0)) ribbed(f, 1.15, 8.4);
+    else if (f.alongZ && near(f.c, BAY.x1))
+      ribbed(f, 5, 11.2); // over the services' roofs
+    else ribbed(f, 1.15, 9.9);
+  }
+
+  const north = d.faces.find((f) => !f.alongZ && near(f.c, HALL.z0));
+  const west = d.faces.find((f) => f.alongZ && near(f.c, HALL.x0) && f.yt > 9);
+  const east = d.faces.find((f) => f.alongZ && near(f.c, BAY.x1));
+  const south = d.faces.find((f) => !f.alongZ && near(f.c, STRIP.z1) && f.yb < 0.1 && f.a < -20);
+  const entry = d.faces.find(
+    (f) => !f.alongZ && near(f.c, STRIP.z1) && f.yb < 0.1 && f.a < 0 && f.b > 0,
+  );
+  ribbon(north, HALL.x0 + 1, HALL.x1 - 1, 11, 8.6, 10.6);
+  ribbon(east, BAY.z0 + 1, BAY.z1 - 1, 8, 11.4, 13.6);
+  for (const [a, b] of [
+    [-27.4, -21.3],
+    [-19.9, -13.8],
+    [-12.4, -6.3],
+    [10.3, 16.2],
+  ])
+    frame(west, a, b, 8.6, 10.6, true);
+  // the hall's south wall over the strip's roof, glazed where its inside is
+  const over = { alongZ: false, c: HALL.z1 + 0.03, s: 1, t: 0.2, a: HALL.x0, b: HALL.x1, ops: [] };
+  const posts = [HALL.x0, ...Array.from({ length: 9 }, (_, k) => -38 + k * 9.5), HALL.x1];
+  for (let k = 0; k + 1 < posts.length; k++)
+    frame(over, posts[k] + 0.6, posts[k + 1] - 0.6, 10.1, 11.2, true);
+  // louvers high in the gables
+  const [hz, gx] = [(HALL.z0 + HALL.z1) / 2, (BAY.x0 + BAY.x1) / 2];
+  for (let k = 0; k < 5; k++) {
+    const y = k * 0.3;
+    d.put(
+      drawn(HALL.x0 - 0.06, hz - 1.6, HALL.x0 + 0.04, hz + 1.6, 13 + y, 13.18 + y, YARD.trim),
+      'louver',
+    );
+    d.put(
+      drawn(gx - 1.2, BAY.z1 - 0.04, gx + 1.2, BAY.z1 + 0.06, 17 + y, 17.18 + y, YARD.trim),
+      'louver',
+    );
+    d.put(
+      drawn(gx - 1.2, BAY.z0 - 0.06, gx + 1.2, BAY.z0 + 0.04, 17 + y, 17.18 + y, YARD.trim),
+      'louver',
+    );
+  }
+  // the two north doors' numbers, over their shutters
+  for (const [k, x] of [-20, 15].entries()) {
+    const at = x - 5.6;
+    skin(north, at - 0.6, at + 0.6, 4.9, 6.6, 0.07, YARD.trim, 'door-board');
+    d.letters(north, String(k + 1), at, 5.15, 0.24, YARD.letters, 0.07);
+  }
+
+  // an anchor painted over the delivery door, in blocks like the lettering
+  const anchor = (z0, z1, y0, y1) =>
+    skin(west, 5 + z0, 5 + z1, y0, y1, 0.07, YARD.letters, 'anchor');
+  anchor(-0.25, 0.25, 7.2, 10.4); // shank
+  anchor(-1.3, -0.25, 9.5, 9.95); // stock
+  anchor(0.25, 1.3, 9.5, 9.95);
+  anchor(-0.6, 0.6, 11.0, 11.35); // ring
+  anchor(-0.6, -0.25, 10.4, 11.0);
+  anchor(0.25, 0.6, 10.4, 11.0);
+  anchor(-1.1, 1.1, 6.75, 7.2); // crown, arms and flukes
+  for (const s of [-1, 1])
+    for (const [p, q, y0, y1] of [
+      [1.1, 1.65, 6.95, 7.6],
+      [1.65, 2.1, 7.35, 8.4],
+      [1.3, 1.65, 8.0, 8.4],
+      [2.1, 2.4, 8.0, 8.4],
+    ])
+      anchor(...(s > 0 ? [p, q] : [-q, -p]), y0, y1);
+
+  // draft marks up the bay's two doors, as up a ship's stem
+  const bx = (BAY.x0 + BAY.x1) / 2;
+  for (const f of d.faces.filter(
+    (q) => !q.alongZ && (near(q.c, BAY.z0) || near(q.c, BAY.z1)) && q.yt > 12,
+  ))
+    for (const s of [-1, 1])
+      for (let k = 1; k <= 4; k++)
+        d.letters(f, String(k * 2), bx + s * 6.1, k * 2 - 0.4, 0.14, YARD.letters, 0.05);
+
+  // the road's side: the pipe shop's name; the works' entrance under its raised parapet
+  d.sign(south, 'PIPE SHOP', -38.4, 4.6, 0.1, { board: YARD.trim, color: YARD.letters });
+  d.sign(entry, 'WORKS ENTRANCE', 0.9, 2.85, 0.07, { board: YARD.trim, color: YARD.letters, w: 4 });
+  const [z0, z1] = [STRIP.z1 + 0.06, STRIP.z1 + 0.29];
+  const top = STRIP.top + 0.8 + 0.08;
+  for (const [k, a, b, y] of [
+    [1, -8, 8, top + 1.5],
+    [2, -10.5, -8, top + 0.6],
+    [3, 8, 10.5, top + 0.6],
+  ]) {
+    d.put(box(a, z0, b, z1, top, y, wall), `pediment-${k}`);
+    d.put(
+      drawn(a - 0.04, z0 - 0.03, b + 0.04, z1 + 0.03, y, y + 0.1, YARD.band),
+      'pediment-coping',
+    );
+  }
+  for (const b of paint('SHIPBUILDERS', {
+    at: [0, top + 0.18, z1],
+    out: [0, 1],
+    cell: 0.22,
+    color: YARD.letters,
+    off: 0.02,
+  }))
+    d.put(b, 'letter');
+
+  // a glazed lantern along the strip's roof: the mold loft's daylight
+  const lantern = [-40, 20.4, -24, 25.4];
+  const ly = STRIP.top;
+  d.put(drawn(...lantern, ly, ly + 0.35, YARD.trim), 'lantern-kerb');
+  d.put(
+    drawn(
+      lantern[0] + 0.1,
+      lantern[1] + 0.1,
+      lantern[2] - 0.1,
+      lantern[3] - 0.1,
+      ly + 0.35,
+      ly + 1.3,
+      YARD.glass,
+    ),
+    'lantern-glass',
+  );
+  for (let x = lantern[0]; x <= lantern[2] + 0.01; x += 2)
+    for (const z of [lantern[1], lantern[3] - 0.12])
+      d.put(drawn(x - 0.06, z, x + 0.06, z + 0.12, ly + 0.35, ly + 1.4, YARD.trim), 'lantern-post');
+  d.out.push(
+    ...roof('sy-ext-lantern', lantern[0], lantern[2], lantern[1], lantern[3], ly + 1.5, 18, {
+      roof: YARD.roof,
+      gable: YARD.trim,
+    }).nodes,
+  );
+  return d.out;
 }

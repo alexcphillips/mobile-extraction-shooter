@@ -184,7 +184,12 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
   n.push(
     ided('mg-link-roof', box(lx0, link.z0 - 0.1, lx1, link.z1 + 0.1, 3.2, 3.4, C.maintenance)),
   );
-  n.push(ided('mg-link-floor', drawn(lx0, link.z0 + 0.1, lx1, link.z1 - 0.1, 0, FLOOR_TOP, floor)));
+  n.push(
+    ided(
+      'mg-link-floor',
+      drawn(lx0, link.z0 + 0.1, lx1 + 0.004, link.z1 - 0.1, 0, FLOOR_TOP, floor),
+    ),
+  );
   // its plant's cabinet on the garage's wall, clear of the crossing (loot: port-loot.mjs)
   n.push(
     prefab(
@@ -271,8 +276,6 @@ export function maintenanceGarage({ C, L, D, h = 8, pit, link }) {
   at('office-chair', -13.3, -13.4, 'mg-foreman-chair', 90, MZ);
   at('filing-cabinet', -15.6, -9.6, 'mg-foreman-files', 180, MZ);
   at('metal-shelving', -15.4, -17.3, 'mg-foreman-shelf', 0, MZ);
-  // the foreman's safe on the north wall (loot: port-loot.mjs), the richest spot in the facility
-  at('office-safe', SX - 2.5, -hz + 0.55, 'mg-foreman-safe', 0, MZ);
   for (const [k, x, z] of [
     [1, -15.5, -6],
     [2, -9.9, 2],
@@ -502,8 +505,9 @@ export function maintenanceShop({ C, L, D, h = 7 }) {
     type: 'stairs',
     id: 'ms-annex-stairs',
     color: C.fence,
-    pos: [(IS[0] + IS[1]) / 2, 0, AZ + 0.3 + 3.25],
-    size: [IS[1] - IS[0], AF, 6.5],
+    // (its foot a meter off the end wall)
+    pos: [(IS[0] + IS[1]) / 2, 0, AZ + 1.1 + 2.85],
+    size: [IS[1] - IS[0], AF, 5.7],
   });
   // the dead pocket behind the stair's high end, walled off
   n.push(

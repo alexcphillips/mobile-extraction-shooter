@@ -407,6 +407,9 @@ export async function writeGenerated({ file, map, by, root, argv, seed }) {
   const { lib, loadPrefabs } = await import('./sim.mjs');
   const stood = standOut(lib, map, loadPrefabs());
   if (stood) console.log(`stood out of walls: ${stood} prefabs`);
+  const { closeSlits } = await import('./placement.mjs');
+  const closed = closeSlits(lib, map, loadPrefabs());
+  if (closed) console.log(`slits beside stairs: ${closed} closed`);
   const { fixMapFaces } = await import('../coplanar-faces.mjs');
   const faces = fixMapFaces(map);
   console.log(

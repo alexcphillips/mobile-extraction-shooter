@@ -18,12 +18,14 @@ const INTO = 0.04;
 /** A part no wider than this both ways is a rod, hung through a ceiling on purpose. */
 const ROD = 0.08;
 const SLAB = 0.6;
+/** A drawn floor is no thicker. */
+const THIN = 0.06;
 const WALL = 0.5;
 /** Prefabs built into walls and floors by what they are. */
 const BUILT_IN = ['nature', 'rail', 'structure', 'stairs', 'fence', 'vehicle', 'debris'];
 
 /** An upright box's frame: center, unit axes u (its x) and w (its z), half sizes. */
-const frameOf = (s) => {
+export const frameOf = (s) => {
   const [c, n] = [Math.cos(s.yaw), Math.sin(s.yaw)];
   return {
     x: s.x,
@@ -40,7 +42,7 @@ const frameOf = (s) => {
 };
 
 /** A shape's eight corners (a cylinder's bounding box). */
-function corners(s) {
+export function corners(s) {
   const r = s.kind === 'cylinder' ? Math.max(s.radius, s.radiusTop) : 0;
   const [hx, hy, hz] = s.kind === 'cylinder' ? [r, s.hy, r] : [s.hx, s.hy, s.hz];
   const [cy, sy, cx, sx, cz, sz] = [s.yaw, s.pitch ?? 0, s.roll ?? 0].flatMap((a) => [
@@ -63,7 +65,7 @@ function corners(s) {
 }
 
 /** A shape's bounds in a box's frame: [x0, x1], [z0, z1] from its middle, [y0, y1]. */
-function boundsIn(pts, f) {
+export function boundsIn(pts, f) {
   const xs = pts.map(([x, , z]) => (x - f.x) * f.ux + (z - f.z) * f.uz);
   const zs = pts.map(([x, , z]) => (x - f.x) * f.wx + (z - f.z) * f.wz);
   const ys = pts.map((p) => p[1]);
@@ -71,7 +73,7 @@ function boundsIn(pts, f) {
 }
 
 /** Items in a grid of 8 m cells by their bounds. */
-function index(items) {
+export function index(items) {
   const cells = new Map();
   const each = (b, fn) => {
     for (let i = Math.floor(b[0] / 8); i <= Math.floor(b[2] / 8); i++)
@@ -94,13 +96,9 @@ const flat = (pts, pad = 0) => [
   Math.max(...pts.map((p) => p[2])) + pad,
 ];
 
-/**
- * @param {any} lib the shared package
- * @param {any} map the loaded map
- * @param {Map<string, any>} prefabs
- */
-export function joinRows(lib, map, prefabs) {
-  const parts = []; // every drawn upright-or-tilted box and cylinder, with its node
+/** Every drawn upright-or-tilted box and cylinder of a map, with its node. */
+export function partsOf(lib, map, prefabs) {
+  const parts = [];
   const walk = (nodes, chain, path) =>
     nodes.forEach((n, i) => {
       const p = [...path, i];
@@ -123,6 +121,15 @@ export function joinRows(lib, map, prefabs) {
       }
     });
   walk(map.nodes, [], []);
+  return parts;
+}
+
+/**
+ * @param {any} lib the shared package
+ * @param {any} map the loaded map
+ * @param {Map<string, any>} prefabs
+ */
+export function joinRows(lib, map, prefabs, parts = partsOf(lib, map, prefabs)) {
   const near = index(parts);
   const upright = (q) =>
     q.s.kind === 'box' && Math.abs(q.s.pitch ?? 0) < 1e-6 && Math.abs(q.s.roll ?? 0) < 1e-6;
@@ -134,6 +141,18 @@ export function joinRows(lib, map, prefabs) {
       h >= 0.8 && Math.min(q.f.hx, q.f.hz) * 2 <= WALL && Math.max(q.f.hx, q.f.hz) * 2 >= 0.6;
   }
   const built = new Set(own.filter((q) => q.slab || q.wall));
+  // Floors drawn and not solid (paving): laid beside each other, they crack the same way.
+  const drawn = new Set(
+    parts.filter(
+      (q) =>
+        !q.isPrefab &&
+        !q.solid &&
+        upright(q) &&
+        !q.n.invisible &&
+        q.f.y1 - q.f.y0 <= THIN &&
+        Math.min(q.f.hx, q.f.hz) * 2 >= 1,
+    ),
+  );
   const r2 = (v) => Math.round(v * 100) / 100;
   const at = (x, y, z) => `${r2(x)}, ${r2(y)}, ${r2(z)}`;
   const rows = [];
@@ -161,6 +180,19 @@ export function joinRows(lib, map, prefabs) {
     }
     return false;
   };
+
+  /** Whether a floor's crack here is hidden: in something, or under a layer over it. */
+  const roads = (map.roads ?? []).map((r) => [r.width / 2, r.points]);
+  const covered = (x, y, z) =>
+    [0, 0.012, 0.03].some((d) => inside([x, y + d, z])) ||
+    roads.some(([half, pts]) =>
+      pts.slice(1).some(([bx, bz], i) => {
+        const [ax, az] = pts[i];
+        const [dx, dz] = [bx - ax, bz - az];
+        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+        return Math.hypot(x - ax - t * dx, z - az - t * dz) < half;
+      }),
+    );
 
   for (const a of built) {
     for (const b of near([a.b[0] - 0.05, a.b[1] - 0.05, a.b[2] + 0.05, a.b[3] + 0.05])) {
@@ -194,6 +226,33 @@ export function joinRows(lib, map, prefabs) {
           const top = spot(he, Math.max(a.f.y1, by[1]) + 0.005);
           if (step > LEVEL[0] && step < LEVEL[1] && !inside(top))
             push('crack', a, b, at(...top), step);
+        }
+      }
+    }
+  }
+
+  // Drawn floors: a hairline between two with nothing drawn over it. Looked for along the
+  // whole edge, as another layer (or a road, which isn't a shape) may hide part of it.
+  for (const a of drawn) {
+    for (const b of near([a.b[0] - 0.05, a.b[1] - 0.05, a.b[2] + 0.05, a.b[3] + 0.05])) {
+      if (a === b || !drawn.has(b) || Math.abs(a.f.y1 - b.f.y1) > LEVEL[1]) continue;
+      if (Math.abs(Math.sin(2 * (a.s.yaw - b.s.yaw))) > 0.002) continue;
+      const [bx, bz] = boundsIn(b.pts, a.f);
+      for (const [end, side, he, hs] of [
+        [bx, bz, a.f.hx, a.f.hz],
+        [bz, bx, a.f.hz, a.f.hx],
+      ]) {
+        const gap = end[0] - he;
+        const [from, to] = [Math.max(-hs, side[0]), Math.min(hs, side[1])];
+        if (to - from < FACING[0] || gap <= GAP[0] || gap >= GAP[1]) continue;
+        const y = Math.min(a.f.y1, b.f.y1) - 0.001;
+        for (let k = 0; k < 16; k++) {
+          const t = from + ((k + 0.5) / 16) * (to - from);
+          const [lx, lz] = end === bx ? [he + gap / 2, t] : [t, he + gap / 2];
+          const [x, z] = [a.f.x + lx * a.f.ux + lz * a.f.wx, a.f.z + lx * a.f.uz + lz * a.f.wz];
+          if (covered(x, y, z)) continue;
+          push('crack', a, b, at(x, y, z), gap);
+          break;
         }
       }
     }

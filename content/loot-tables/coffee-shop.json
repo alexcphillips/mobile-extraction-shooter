@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "coffee-shop",
+  "name": "Coffee shop",
+  "rolls": [1, 1],
+  "items": [
+    { "item": "bottle-of-water", "weight": 4 },
+    { "item": "french-press", "weight": 3 },
+    { "item": "thermobrew", "weight": 3 },
+    { "item": "coffee-grinder", "weight": 2.5 },
+    { "item": "imperial-matcha", "weight": 1 },
+    { "item": "ornate-teacup", "weight": 1 },
+    { "item": "coffee-maker", "weight": 0.5 },
+    { "item": "black-gold-coffee-beans", "weight": 0.15 }
+  ]
+}

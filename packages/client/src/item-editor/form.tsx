@@ -9,7 +9,7 @@ import {
 } from '@mes/shared';
 import type { CSSProperties, ReactNode } from 'react';
 import { get, put, type Bound, type Doc, type Path } from '../editor/bound-fields';
-import { RARITY_COLORS } from '../ui/raid-screen';
+import { RARITY_COLORS } from '../ui/levels';
 
 /*
  * The stats form's building blocks (2026-11-11 rework): a titled card per group of fields,

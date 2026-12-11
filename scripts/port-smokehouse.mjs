@@ -123,7 +123,7 @@ export function smokehouse({ C, id }) {
   put('filleting-table', -5.0, -3.0, 'fillet-2', 90);
   put('fish-box-stack', -2.0, -6.2, 'boxes-1');
   put('fish-box-stack', -3.3, -6.2, 'boxes-2');
-  put('filleting-table', -1.55, -2.4, 'fillet-3', 90);
+  put('filleting-table', -1.55, -2.4, 'fillet-3', -90);
   put('ibc-tote', -7.4, -6.3, 'brine');
   put('metal-shelving', -7.6, 1.6, 'packing-shelf', 180);
 
@@ -146,6 +146,8 @@ export function smokehouse({ C, id }) {
     put('smoking-trolley', t2, -5.4, `kiln-${k + 1}-trolley-2`);
   }
   put('smoking-trolley', 6.3, -3.6, 'kiln-2-trolley-3', -90);
+  // smoked fish crated for the road, against the front wall
+  put('freight-crate', 2.45, -3.25, 'kiln-crate', 180);
 
   // ---------------------------------------------------------------- the yard
   // its surface round the buildings; its brick wall, the gate to the road, the back gap

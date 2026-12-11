@@ -72,6 +72,18 @@
       "color": "cable",
       "collide": false,
       "yaw": 4
+    },
+    {
+      "type": "lootSpawn",
+      "id": "loose",
+      "pos": [-0.5, 0.74, -0.2],
+      "mix": {
+        "tables": {
+          "electronics": 1,
+          "personal-kit": 0.5
+        }
+      },
+      "chance": 0.5
     }
   ]
 }

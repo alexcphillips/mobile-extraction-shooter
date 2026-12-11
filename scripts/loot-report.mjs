@@ -3,15 +3,17 @@
 // compiled map (each spot's chance, its one-of group, each container's mix and its tables'
 // rolls), not by rolling. Bodies aren't counted. A report, not a gate.
 //
-//   node scripts/loot-report.mjs <map> [--places] [--place <name>] [--tables] [--items <rarity>] [--json <file>]
+//   node scripts/loot-report.mjs <map> [--places] [--place <name>] [--tables] [--items <rarity>] [--gaps] [--json <file>]
 //
 // Always prints: per raid by rarity (containers, loose, value), the totals, the share the
 // top tables take, and the loot items and tables the map can never roll. --places lists
 // places (marker ids' first word) by value; --tables every table rolled; --items lists one
-// rarity's items by how often they roll; --place one place's containers and spots, richest first.
+// rarity's items by how often they roll; --place one place's containers and spots, richest first;
+// --gaps the ground too far to walk from anything to find, under a roof and in the open.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { importTs, SHARED, readContent } from './mapkit/import-ts.mjs';
+import { FAR, lootGaps } from './mapkit/loot-gaps.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
@@ -235,6 +237,20 @@ if (which) {
     .filter(([id]) => tier(items.get(id)) === which)
     .sort((a, b) => b[1].cont + b[1].loose - a[1].cont - a[1].loose))
     console.log(`  ${pad(id, 32)}${(v.cont + v.loose).toFixed(3)}`);
+}
+if (flag('--gaps')) {
+  // named by the nearest thing on the map with an id
+  const named = map.markers.filter((m) => !m.id.startsWith('#'));
+  console.log(`\nno loot within ${FAR.in} m's walk under a roof, or ${FAR.out} m outside:`);
+  console.log(`${pad('where', 24)}${pad('middle', 18)}${pad('m²', 7)}${pad('farthest', 10)}at`);
+  const xyz = (p) => p.map((v) => Math.round(v)).join(',');
+  for (const g of lootGaps(map, lib)) {
+    const away = (m) => Math.hypot(m.x - g.near[0], m.z - g.near[2]);
+    const by = named.reduce((a, m) => (away(m) < away(a) ? m : a)).id;
+    console.log(
+      `${pad(`${g.kind} ${by}`.slice(0, 23), 24)}${pad(xyz(g.near), 18)}${pad(Math.round(g.area), 7)}${pad(`${Math.round(g.far)} m`, 10)}${xyz(g.pos)}`,
+    );
+  }
 }
 const json = opt('--json');
 if (json)

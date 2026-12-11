@@ -116,6 +116,41 @@
       "size": [6, 0.06, 0.08],
       "color": "pole",
       "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -1.95],
+      "size": [5.8, 2.1, 0.12],
+      "color": "cloth",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 1.95],
+      "size": [5.8, 2.1, 0.12],
+      "color": "cloth",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [-2.95, 0, -1.4],
+      "size": [0.12, 2.1, 1],
+      "color": "cloth",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [2.95, 0, 1.4],
+      "size": [0.12, 2.1, 1],
+      "color": "cloth",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.12, 0],
+      "size": [6, 0.4, 4],
+      "color": "cloth",
+      "invisible": true
     }
   ]
 }

@@ -132,7 +132,7 @@ export function palletDepot({ C }) {
   put('tool-chest', -10.0, -13.0, 'shed-tools', 90);
 
   // ---------------------------------------------------------------- the office's contents
-  put('metal-desk', -6.5, -1.4, 'counter');
+  put('metal-desk', -5.5, -1.4, 'counter');
   put('table-and-chairs', -8.6, 3.6, 'mess-table', 90);
   put('locker-bank', -10.15, 0.8, 'mess-lockers', 90);
   put('water-cooler', -4.0, 5.5, 'mess-water');

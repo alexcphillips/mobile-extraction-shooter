@@ -46,8 +46,11 @@ const SLAB_T = 0.3;
 /** The upper storey's walls: the staff stair core's reach. */
 const UPPER = 3.4;
 
-/** The staff stair (`dorm-stair-core`) and the lobby's open stair: feet, and their wells. */
-const STAFF = { at: [210.82, 85.6], well: [209.77, 85.45, 211.87, 91.72] };
+/**
+ * The fallen floor over the dock (the ramp's foot, and the hole it left, out to the walls so
+ * no strip of floor is left behind it), and the lobby's open stair: its foot and its well.
+ */
+const FALLEN = { at: [210.15, 85.9], hole: [208.45, 84.1, 211.9, 91.56] };
 const LOBBY = { at: [186, 96.8], well: [184.7, 89.3, 187.3, 95] };
 
 /** `street`: the block slab's top. */
@@ -110,7 +113,7 @@ export function hotel(street) {
     ...[200.5, 207.5].map((x) => gw('x', 122, x, 2.6)),
     gw('z', 212, 118),
     gw('z', 160, 98),
-    ...[104, 110, 116].map((z) => win('z', 160, z, 2.2, F + 1.2, 3.8)),
+    ...[106.2, 111.2, 116.2].map((z) => win('z', 160, z, 2.2, F + 1.2, 3.8)),
     ...[164, 172].map((x) => win('x', 122, x, 2, F + 1.2, 3.8)),
     win('z', 176, 105.5, 2, F + 1.2, 3.8),
     win('z', 176, 118, 2, F + 1.2, 3.8),
@@ -167,7 +170,7 @@ export function hotel(street) {
       ],
       // the lobby stair's head newels stand down through the slab's edge
       [
-        STAFF.well,
+        FALLEN.hole,
         LOBBY.well,
         ...[-1.075, 1.075].map((dx) => [
           LOBBY.at[0] + dx - 0.15,
@@ -180,7 +183,7 @@ export function hotel(street) {
       U,
       C.trim,
     ).map((n, k) => ({ id: id(`slab-${k + 1}`), ...n })),
-    ...union([out(BAR, -0.1)], [STAFF.well, out(LOBBY.well, 0.2)], U, U + 0.02, C.upper, {
+    ...union([out(BAR, -0.1)], [FALLEN.hole, out(LOBBY.well, 0.2)], U, U + 0.02, C.upper, {
       collide: false,
     }).map((n, k) => ({ id: id(`carpet-${k + 1}`), ...n })),
   ];
@@ -207,7 +210,7 @@ export function hotel(street) {
     ...parapet('well-w', wx0 - 0.2, wz0, wx0, wz1),
     ...parapet('well-e', wx1, wz0, wx1 + 0.2, wz1),
     ...parapet('well-s', wx0 - 0.2, wz1, wx1 + 0.2, wz1 + 0.2),
-    prefab('dorm-stair-core', ...STAFF.at, { id: id('staff-stair') }, F),
+    prefab('collapsed-floor', ...FALLEN.at, { id: id('fallen-floor') }, F),
     box(160.1, 100.1, 175.9, 103.8, CEIL, U, C.trim, { id: id('balcony') }),
     ...parapet('balcony', 160.1, 103.6, 175.9, 103.8),
     ...[164, 172].map((x, k) =>
@@ -248,6 +251,8 @@ export function hotel(street) {
   let fn = 0;
   const put = (name, x, z, yaw = 0, y = F) =>
     furniture.push(prefab(name, x, z, { id: id(`f${++fn}-${name}`), ...(yaw ? { yaw } : {}) }, y));
+  /** A piece taken out: its number stays its own, so the loot pass's ids hold. */
+  const gone = (k = 1) => (fn += k);
   // lobby: reception on the west wall, seating east, the bellhop's carts
   put('reception-desk', 178.4, 92.6, 90);
   put('luggage-cart', 182.2, 86, 20);
@@ -262,20 +267,20 @@ export function hotel(street) {
   put('velvet-rope', 180.2, 91, 90);
   // ballroom: the registration hall. Queue, desks, screens and shelves of files in two
   // staggered rows, with the stage end kept for the aid pallets.
-  put('registration-screen', 163, 106.5, 0);
+  gone();
   put('registration-screen', 169.6, 107.4, 0);
   put('registration-screen', 172.2, 107.4, 0);
   put('folding-table-set', 163, 108.4, 180);
   put('folding-table-set', 171, 109.4, 180);
   put('registration-screen', 166.4, 112, 90);
-  put('registration-screen', 166.4, 114.6, 90);
+  gone();
   put('metal-shelving', 162.2, 113, 90);
   put('metal-shelving', 162.2, 114.3, 90);
   put('folding-table-set', 170.6, 115.2, 0);
   put('crate-pallet', 163.4, 118.8, 8);
   put('crate-pallet', 165.2, 119.2, -5);
   put('wood-pallet-boxes', 171.8, 118.6, 4);
-  put('registration-screen', 171.4, 117.2, 0);
+  gone();
   put('velvet-rope', 168, 105, 90);
   put('grand-piano', 174.2, 120, 0);
   for (const [x, z] of [
@@ -302,7 +307,7 @@ export function hotel(street) {
   put('luggage-cart', 206.8, 88, 80);
   put('crate-pallet', 206.6, 92.2, 0);
   // waiting hall and the luggage room
-  put('notice-board', 204.2, 112.88, 180, F + 1);
+  put('notice-board', 204.2, 112.88, 180, F);
   put('potted-plant', 197, 112.2);
   put('couch', 211.4, 108.9, -90);
   put('metal-shelving', 208, 100.6);
@@ -327,7 +332,7 @@ export function hotel(street) {
   put('folding-table-set', 162, 93.6, 0, U);
   put('registration-screen', 169.8, 91.6, 90, U);
   put('metal-desk', 171.8, 86, -90, U);
-  put('notice-board', 172.88, 89, -90, U + 1.1);
+  put('notice-board', 172.88, 89, -90, U);
   // stair hall
   put('couch', 175.4, 86.2, 90, U);
   put('couch', 178.6, 86.2, -90, U);
@@ -339,7 +344,7 @@ export function hotel(street) {
   for (const x of [189, 190.2]) put('metal-shelving', x, 86.6, 0, U);
   for (const x of [189, 190.2]) put('metal-shelving', x, 88.4, 0, U);
   put('folding-table-set', 190.4, 91.2, 90, U);
-  put('registration-screen', 189.6, 93.6, 0, U);
+  gone();
   put('potted-plant', 191.2, 84.8, 0, U);
   // signals suite: cots and radios
   put('bunk-bed', 193.2, 86, 0, U);
@@ -401,13 +406,11 @@ export function hotel(street) {
     );
   // the army's post in it: an armored van nosed across, blocks and sandbags at its mouth
   cover('armored-van', 183.6, 110.6, 72);
-  for (const x of [185.2, 186.6, 188]) cover('barrier-block', x, 115.6);
   cover('barrier-block', 179.2, 119);
   cover('barrier-block', 180.6, 119);
   cover('sandbag-wall', 190.6, 118.4);
   cover('sandbag-wall', 192.6, 107.6, 90);
   cover('luggage-cart', 178.2, 103.4, 30);
-  cover('crate-pallet', 178.4, 106.8, 90);
 
   // ------------------------------------------------------------ the masses above
   const look = [];

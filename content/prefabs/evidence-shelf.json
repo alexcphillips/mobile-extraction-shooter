@@ -133,30 +133,16 @@
     },
     {
       "type": "box",
-      "pos": [-0.3, 1.05, 0],
+      "pos": [-0.36, 1.05, 0],
       "size": [0.4, 0.32, 0.34],
       "color": "box",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [-0.3, 1.194, 0.171],
+      "pos": [-0.36, 1.194, 0.171],
       "size": [0.2, 0.05, 0.006],
       "color": "tag",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.25, 1.05, 0],
-      "size": [0.32, 0.26, 0.34],
-      "color": "bag",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.25, 1.167, 0.171],
-      "size": [0.16, 0.05, 0.006],
-      "color": "seal",
       "collide": false
     },
     {

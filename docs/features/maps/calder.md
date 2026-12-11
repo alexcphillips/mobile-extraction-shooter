@@ -46,10 +46,10 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 - **Hotel, the command post.** A co-main landmark. Its ballroom is the evacuees' registration hall (documents, personal kit); the command room upstairs holds intel and keys. Army banners and floodlights on the roof. Ways in: lobby, ballroom, bar, service dock, alley door.
   - **A courtyard hotel** *(user's call)*: a tall stepped tower along North Street, two wings reaching toward the plaza round an entry court. The court breaks up the plaza's edge and hides no one: windows look into it and shots go back up through them.
   - **A luxury hotel, not brick** *(user's call)*: pale limestone with bronze window bays and gold trim, a black and gold marquee.
-  - **Two floors are enterable, the rest is sealed.** The gallery upstairs over the court is strong ground, so it has two stairs (the lobby's open one, the staff one) and the balcony's drop into the ballroom. The galleries' doors are staggered on both floors, so no line runs their length.
+  - **Two floors are enterable, the rest is sealed.** The gallery upstairs over the court is strong ground, so it has two ways up (the lobby's open stair, and the dock's fallen ceiling, whose slab is a ramp *(user's call, over a service stair)*) and the balcony's drop into the ballroom. The galleries' doors are staggered on both floors, so no line runs their length.
   - **The command room is a key room** (`hotel-command-key`).
 - **Office building.** The other co-main landmark, across the plaza from the hotel: a slim glass tower of two offset slabs, general tenants (documents, electronics). One tenant, Voltex, has a wing of floor 3: a sales office, a boardroom, and a locked server room (`voltex-server-key`) with one good item. Ways in: lobby, rear lobby, loading dock, fire exit, the garage bridge.
-  - **Floors 1 and 3 are enterable, 2 is sealed** *(user's call)*. The elevators are out of order, so the only way up is two emergency stairs past floor 2's blocked doors. The bridge arrives at floor 2, so it leads only into the west stair.
+  - **Floors 1 and 3 are enterable, 2 is sealed** *(user's call)*. The elevators are out of order, so the only way up is two emergency stairs past floor 2's blocked doors. They carry on up past floor 3, barricaded *(user's call)*, so the tower reads as going on. The bridge arrives at floor 2, so it leads only into the west stair.
   - **Floor 3's windows are slots too narrow to climb through**: a slice of the plaza each, shot both ways, and no jump out. Two stairs in different corners and a corridor loop keep one squad from holding it easily.
 - **Bank.** Safe deposit boxes behind a key: one rich room, not the map's richest place in total *(user's call)*. Ways in: the portico, the truck bay, the staff door toward the plaza, the accounts office's window.
   - **Low classical granite under a copper dome**, so it stands out among towers.
@@ -69,7 +69,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 
 - **A city square round a center fountain** *(user's call)*, laid out square to the buildings: walks to the fountain (dry: the city's shut off), lawns between them, food trucks, market stalls and tables with umbrellas at its sides.
 - **Nothing is scattered** *(user's call)*: every piece belongs to a place on the square (the fountain, a lawn, the food court, the market, the bank's back, the clock, the army's registration tents). **Trees grow only on lawns.**
-- **Cover comes from what a square has**: the fountain blocks the middle line, and lawn hedges, trucks, stalls and planters give waist cover on every crossing. Low enough that the hotel's windows and the offices' slots still look down into it. Tents and umbrellas hide you and stop nothing.
+- **Cover comes from what a square has**: the fountain blocks the middle line, and lawn hedges, trucks, stalls and planters give waist cover on every crossing. Low enough that the hotel's windows and the offices' slots still look down into it. Tents and umbrellas hide you and stop no shots, but you can't walk through a tent's canvas *(user's call)*.
 
 ### Loot by place
 

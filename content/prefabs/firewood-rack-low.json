@@ -1,0 +1,238 @@
+{
+  "formatVersion": 3,
+  "id": "firewood-rack-low",
+  "name": "Firewood rack (low)",
+  "tags": ["home", "logging"],
+  "colors": {
+    "steel": "#3e4145",
+    "bark": "#5a432f",
+    "cut": "#b8976a",
+    "cut-2": "#a98659",
+    "cut-3": "#c4a57a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.67, 0, -0.2],
+      "size": [0.06, 1.15, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.67, 0, 0.2],
+      "size": [0.06, 1.15, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.67, 1.15, 0],
+      "size": [0.06, 0.05, 0.46],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.67, 0, -0.2],
+      "size": [0.06, 1.15, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.67, 0, 0.2],
+      "size": [0.06, 1.15, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.67, 1.15, 0],
+      "size": [0.06, 0.05, 0.46],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.18],
+      "size": [1.28, 0.05, 0.05],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0.18],
+      "size": [1.28, 0.05, 0.05],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.15, -0.01],
+      "size": [1.27, 0.69, 0.44],
+      "color": "bark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.375, 0.225, 0.231],
+      "radius": 0.106,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.125, 0.23, 0.215],
+      "radius": 0.112,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut-3",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.125, 0.235, 0.231],
+      "radius": 0.118,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut-2",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.375, 0.228, 0.223],
+      "radius": 0.109,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.375, 0.455, 0.231],
+      "radius": 0.106,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.125, 0.46, 0.215],
+      "radius": 0.112,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut-3",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.125, 0.465, 0.231],
+      "radius": 0.118,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut-2",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.375, 0.458, 0.223],
+      "radius": 0.109,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.375, 0.685, 0.231],
+      "radius": 0.106,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.125, 0.69, 0.215],
+      "radius": 0.112,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut-3",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.125, 0.695, 0.231],
+      "radius": 0.118,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut-2",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.375, 0.688, 0.223],
+      "radius": 0.109,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.42, 0.71, 0],
+      "radius": 0.1,
+      "height": 0.44,
+      "pitch": 90,
+      "sides": 6,
+      "color": "bark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.42, 0.9, 0.2],
+      "radius": 0.085,
+      "height": 0.06,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.168, 0.71, 0],
+      "radius": 0.1,
+      "height": 0.44,
+      "pitch": 90,
+      "sides": 6,
+      "color": "bark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.168, 0.9, 0.2],
+      "radius": 0.085,
+      "height": 0.06,
+      "pitch": 90,
+      "sides": 6,
+      "color": "cut-2",
+      "collide": false
+    }
+  ]
+}

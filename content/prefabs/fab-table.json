@@ -84,6 +84,13 @@
       "size": [0.3, 0.1, 0.004],
       "color": "panel",
       "collide": false
+    },
+    {
+      "type": "lootSpawn",
+      "id": "loose",
+      "pos": [0.5, 0.92, 0.15],
+      "mix": { "tables": { "industrial": 1, "hand-tools": 1 } },
+      "chance": 0.35
     }
   ]
 }

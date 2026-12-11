@@ -26,6 +26,7 @@ import type { AppEnv } from './auth';
 import { loadEnemies, loadItems, loadQuests, mapExits, raidDef } from './content';
 import { body, fail, isObject } from './errors';
 import { AT_VERSION, profileResponse, writeProfile } from './profiles';
+import { closedRaids } from './raid-switches';
 
 /*
  * Starting and ending raids (session 12). Solo raids run on the phone; the server only
@@ -140,7 +141,12 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
  * vault as they went in, and money in the vault goes into the balance (changed in place,
  * for the caller to write in the same batch).
  */
-function endAsMissing(db: D1Database, account: string, current: ProfileResponse, now: number) {
+export function endAsMissing(
+  db: D1Database,
+  account: string,
+  current: ProfileResponse,
+  now: number,
+) {
   current.profile.gear = keptGear(current.profile.gear, false);
   depositInto(current.profile, loadItems());
   return db
@@ -164,6 +170,8 @@ raids.post('/', async (c) => {
   // An offline raid (the tutorial's, TU-2) is never played on the server.
   if (!raidDef(raw.raid) || raidDef(raw.raid)!.offline)
     return fail(c, 'invalid', `no raid "${raw.raid}"`);
+  if ((await closedRaids(c.env)).includes(raw.raid))
+    return fail(c, 'raid-closed', 'that map is closed for now');
   const db = c.env.DB;
   const account = c.var.account;
   const current = await profileResponse(db, account);

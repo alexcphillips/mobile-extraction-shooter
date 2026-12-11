@@ -644,6 +644,31 @@ export function ferryExterior({ C, nodes }) {
         `${name}-letter`,
       );
   };
+  // Inside: lost property's name over its window and door, in the baggage office.
+  {
+    const { rects, width } = word('LOST PROPERTY');
+    const cell = 0.065;
+    const [xc, zFace, y0] = [14.6, 20.86, 2.4];
+    const half = (width / 2 + 1) * cell;
+    put(
+      drawn(xc - half, zFace, xc + half, zFace + 0.04, y0, y0 + 7 * cell, LOOK.teal),
+      'lost-property-board',
+    );
+    const u0 = xc + (width / 2) * cell;
+    for (const [a, b, v0, v1] of rects)
+      put(
+        drawn(
+          u0 - b * cell,
+          zFace - 0.02,
+          u0 - a * cell,
+          zFace,
+          y0 + (1 + v0) * cell,
+          y0 + (1 + v1) * cell,
+          LOOK.letter,
+        ),
+        'lost-property-letter',
+      );
+  }
   depotSign('workshop-sign', 'WORKSHOP', (ANNEX[0] + BAYX) / 2, ANNEX[1] - 0.2, NH + 0.3, 0.2);
   depotSign('stores-sign', 'HARBOR STORES', (BAYX + ANNEX[2]) / 2, ANNEX[1] - 0.2, NH + 0.3, 0.18);
   return out;

@@ -59,10 +59,19 @@ export function loadItems(): ItemDb {
   return items;
 }
 
+function loadRaids(): Map<string, RaidDef> {
+  raids ??= loadById(RAID_FORMAT, ofKind('raids'));
+  return raids;
+}
+
 /** A raid config by id, or undefined. */
 export function raidDef(id: string): RaidDef | undefined {
-  raids ??= loadById(RAID_FORMAT, ofKind('raids'));
-  return raids.get(id);
+  return loadRaids().get(id);
+}
+
+/** Every raid config. */
+export function raidDefs(): RaidDef[] {
+  return [...loadRaids().values()];
 }
 
 export function startingKit(id: string): StartingKitDef {

@@ -1,0 +1,134 @@
+{
+  "formatVersion": 3,
+  "id": "tire-price-board",
+  "name": "Tire price board",
+  "tags": ["store", "vehicle"],
+  "colors": {
+    "board": "#dcd8cc",
+    "frame": "#4a4e52",
+    "stripe": "#3b5a78",
+    "ink": "#4b4d50",
+    "tire": "#2b2d30"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0.02],
+      "size": [1.5, 0.95, 0.03],
+      "color": "board",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, -0.04, 0.02],
+      "size": [1.58, 0.04, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, 0.02],
+      "size": [1.58, 0.04, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.77, 0, 0.02],
+      "size": [0.04, 0.95, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.77, 0, 0.02],
+      "size": [0.04, 0.95, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.16, 0.78, 0.037],
+      "size": [0.9, 0.09, 0.006],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.71, 0.044],
+      "radius": 0.15,
+      "height": 0.02,
+      "pitch": 90,
+      "sides": 12,
+      "color": "tire",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.71, 0.052],
+      "radius": 0.08,
+      "height": 0.02,
+      "pitch": 90,
+      "sides": 8,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0.58, 0.037],
+      "size": [0.5, 0.045, 0.006],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 0.58, 0.037],
+      "size": [0.2, 0.045, 0.006],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.44, 0.037],
+      "size": [0.92, 0.045, 0.006],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 0.44, 0.037],
+      "size": [0.2, 0.045, 0.006],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.3, 0.037],
+      "size": [0.8, 0.045, 0.006],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 0.3, 0.037],
+      "size": [0.2, 0.045, 0.006],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.16, 0.037],
+      "size": [0.92, 0.045, 0.006],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 0.16, 0.037],
+      "size": [0.2, 0.045, 0.006],
+      "color": "stripe",
+      "collide": false
+    }
+  ]
+}

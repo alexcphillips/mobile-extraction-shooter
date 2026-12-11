@@ -1,0 +1,108 @@
+{
+  "formatVersion": 3,
+  "id": "conveyor-corner",
+  "name": "Conveyor corner",
+  "tags": ["industrial"],
+  "instanced": true,
+  "colors": {
+    "frame": "#6d7a86",
+    "belt": "#2b2d33",
+    "leg": "#4a5058",
+    "guard": "#c9a227",
+    "roller": "#8d969c"
+  },
+  "nodes": [
+    { "type": "box", "pos": [0.035, 0.6, 0.035], "size": [0.93, 0.32, 0.93], "color": "frame" },
+    {
+      "type": "box",
+      "pos": [0.065, 0.92, 0.065],
+      "size": [0.87, 0.015, 0.87],
+      "color": "belt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.035, 0.92, -0.4],
+      "size": [0.93, 0.1, 0.06],
+      "color": "guard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0.92, 0.065],
+      "size": [0.06, 0.1, 0.87],
+      "color": "guard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 0.92, -0.25],
+      "size": [0.42, 0.09, 0.04],
+      "color": "guard",
+      "yaw": 45,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.435, 0.92, 0.435],
+      "size": [0.13, 0.1, 0.13],
+      "color": "guard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.398, 0.935, -0.075],
+      "size": [0.06, 0.015, 0.5],
+      "color": "roller",
+      "yaw": -172.5,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.935, -0.038],
+      "size": [0.06, 0.015, 0.5],
+      "color": "roller",
+      "yaw": -157.5,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.135, 0.935, 0.034],
+      "size": [0.06, 0.015, 0.5],
+      "color": "roller",
+      "yaw": -142.5,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.034, 0.935, 0.135],
+      "size": [0.06, 0.015, 0.5],
+      "color": "roller",
+      "yaw": -127.5,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.038, 0.935, 0.26],
+      "size": [0.06, 0.015, 0.5],
+      "color": "roller",
+      "yaw": -112.5,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.075, 0.935, 0.398],
+      "size": [0.06, 0.015, 0.5],
+      "color": "roller",
+      "yaw": -97.5,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.33, 0, -0.33],
+      "size": [0.07, 0.6, 0.07],
+      "color": "leg",
+      "collide": false
+    }
+  ]
+}

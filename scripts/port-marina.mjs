@@ -105,8 +105,24 @@ export function marina({ C }) {
         { axis: 'z', c: -29, at: -8, w: 1.6, y: 1, h: 1.2, glass },
         { axis: 'z', c: -21, at: -8.5, w: 1, y: 0, h: 2.1, door: door('Chandlery to hall') },
         // the restrooms' doors to one side, so their swing sits in the corner
-        { axis: 'x', c: -4, at: -28.35, w: 0.9, y: 0, h: 2.1, door: door('Restroom') },
-        { axis: 'x', c: -4, at: -25.85, w: 0.9, y: 0, h: 2.1, door: door('Restroom') },
+        {
+          axis: 'x',
+          c: -4,
+          at: -28.35,
+          w: 0.9,
+          y: 0,
+          h: 2.1,
+          door: { ...door('Restroom'), vacancy: true },
+        },
+        {
+          axis: 'x',
+          c: -4,
+          at: -25.85,
+          w: 0.9,
+          y: 0,
+          h: 2.1,
+          door: { ...door('Restroom'), vacancy: true },
+        },
         { axis: 'x', c: 0, at: -27.75, w: 0.6, y: 1.6, h: 0.5, glass },
         { axis: 'x', c: 0, at: -25.25, w: 0.6, y: 1.6, h: 0.5, glass },
         // the hall: its door to the road, the door into the store; the store's yard door
@@ -187,7 +203,7 @@ export function marina({ C }) {
   put('desk-with-lamp', -26.0, -1.0, 'office-desk', 180, G);
   put('office-chair', -26.0, -1.9, 'office-chair', 0, G);
   put('filing-cabinet', -28.55, -7.0, 'office-files-1', 90, G);
-  put('notice-board', -24.0, -11.85, 'office-board', 0, G);
+  put('notice-board', -24.75, -11.85, 'office-board', 0, G);
   put('monitor-desk', -16.4, -2.6, 'lookout-radio', -90, G);
   put('office-chair', -17.6, -2.6, 'lookout-chair', 90, G);
 

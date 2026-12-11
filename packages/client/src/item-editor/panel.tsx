@@ -52,7 +52,7 @@ import { C, get, N, P, put, type Bound, type Path } from '../editor/bound-fields
 import { HexColor, Num, Text, Toggle } from '../editor/fields';
 import { previewPortrait, viewOf, withDefaults } from '../render/item-portrait';
 import { crackBackground, visionBackground } from '../render/vision';
-import { colorOf, RARITY_COLORS, tileName } from '../ui/raid-screen';
+import { colorOf, RARITY_COLORS, tileName } from '../ui/levels';
 import { StatChange, StatScore } from '../ui/stat-bars';
 import { sectionBoxes } from '../ui/inventory-layout';
 import { BODY_ID, type Doc, type ItemEditor, type ItemEditorState } from './editor';

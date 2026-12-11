@@ -21,6 +21,7 @@ import {
 import type { AppEnv } from './auth';
 import { raidDef } from './content';
 import { body, fail, isObject } from './errors';
+import { closedRaids } from './raid-switches';
 
 /*
  * Friends, presence and the party (docs/coop.md, C1–C3). Plain routes over D1: the menu
@@ -266,7 +267,10 @@ async function memberCount(db: Db, party: string): Promise<number> {
   return row?.n ?? 0;
 }
 
-export async function partyResponse(db: Db, me: string): Promise<PartyResponse> {
+export async function partyResponse(
+  db: Db,
+  me: string,
+): Promise<Omit<PartyResponse, 'closedRaids'>> {
   const now = Date.now();
   const row = await partyOf(db, me);
   let party: Party | null = null;
@@ -442,7 +446,13 @@ async function joinParty(db: Db, me: string, party: string): Promise<string | nu
   return null;
 }
 
-const reply = async (c: Context<AppEnv>) => c.json(await partyResponse(c.env.DB, c.var.account));
+const reply = async (c: Context<AppEnv>) => {
+  const [party, closed] = await Promise.all([
+    partyResponse(c.env.DB, c.var.account),
+    closedRaids(c.env),
+  ]);
+  return c.json<PartyResponse>({ ...party, closedRaids: closed });
+};
 
 export const party = new Hono<AppEnv>();
 
@@ -697,6 +707,8 @@ party.post('/start', async (c) => {
   if (!p || p.leader !== me) return fail(c, 'invalid', 'only the leader starts the raid');
   if (p.members.length < 2) return fail(c, 'invalid', 'a party raid needs two or more');
   if (!p.raid) return fail(c, 'invalid', 'pick a raid first');
+  if ((await closedRaids(c.env)).includes(p.raid))
+    return fail(c, 'raid-closed', 'that map is closed for now');
   const waiting = p.members.filter((m) => m.id !== me && (!m.online || !m.ready));
   if (waiting.length)
     return fail(c, 'invalid', `waiting for ${waiting.map((m) => m.username).join(', ')}`);

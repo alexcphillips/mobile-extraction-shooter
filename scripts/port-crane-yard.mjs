@@ -9,8 +9,14 @@
 //   wire rope on its drums, with a spreader beam on trestles (waist) between. The lane stays
 //   clear: its line is the road's.
 //
+// - The corner inside the gate, between the wall and the lane (the user's note: empty): the
+//   crane's power and spares. Its generator set by the wall, its cable run out to the foot;
+//   two spare lengths of mast lying by, as they'd be lifted on; its slings and hoists on a
+//   rack, and counterweights by the gate, the cover there. All of it stands well off the
+//   wall, so nothing is a step over it.
+//
 // Loot: scripts/port-loot.mjs.
-import { prefab } from './mapkit/nodes.mjs';
+import { along, prefab } from './mapkit/nodes.mjs';
 
 /** The tower crane's yard, in map meters. */
 export function craneYard() {
@@ -22,5 +28,21 @@ export function craneYard() {
   place('cy-mats', 'crane-mat-stack', 433, 231, 72.2); // from the wall's side
   place('cy-drum-1', 'cable-drum', 440, 238.5, 72); // the lane's side again
   place('cy-drum-2', 'cable-drum', 441.6, 236.6, 72);
+  // the corner inside the gate
+  place('cy-genset', 'container-genset', 401.4, 226.2, -6);
+  place('cy-mast-1', 'crane-mast-section', 407.2, 229.4, -18.4);
+  place('cy-mast-2', 'crane-mast-section', 408.6, 225.9, -18.4);
+  place('cy-weights-2', 'counterweight-stack', 398.4, 230.6, 80);
+  place('cy-slings', 'hoist-rack', 412.2, 225.3, 160);
+  place('cy-drum-3', 'cable-drum-small', 404.2, 232, 20);
+  // the generator's cable, over the ground to the crane's foot
+  for (const [k, a, b] of [
+    [1, [403.6, 227.9], [405, 232.7]],
+    [2, [405, 232.7], [411.4, 235.2]],
+  ])
+    n.push({
+      id: `cy-cable-${k}`,
+      ...along([a[0], 0.06, a[1]], [b[0], 0.06, b[1]], 0.1, 0.05, '#2c2d2e'),
+    });
   return n;
 }

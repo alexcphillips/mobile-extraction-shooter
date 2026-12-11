@@ -123,6 +123,8 @@ export interface CompiledDoor extends DoorDef {
   rollUp?: boolean;
   /** Drawn without doorknobs. */
   noKnob?: boolean;
+  /** A restroom's vacant sign on its faces. */
+  vacancy?: boolean;
   /** A light showing a switch's progress, in the door's frame: pos is the middle of its base. */
   lamp?: { pos: readonly [number, number, number]; size: readonly [number, number, number] };
 }
@@ -1242,6 +1244,7 @@ class Compiler {
           }),
           ...(node.rollUp && { rollUp: true }),
           ...(node.knob === false && { noKnob: true }),
+          ...(node.vacancy && { vacancy: true }),
           ...(node.lamp && { lamp: node.lamp }),
         });
         return;

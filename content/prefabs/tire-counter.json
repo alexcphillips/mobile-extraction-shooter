@@ -1,0 +1,224 @@
+{
+  "formatVersion": 3,
+  "id": "tire-counter",
+  "name": "Tire shop counter",
+  "tags": ["store", "vehicle"],
+  "colors": {
+    "body": "#4a4e52",
+    "kick": "#26282b",
+    "top": "#8a8680",
+    "stripe": "#3b5a78",
+    "tire": "#2b2d30",
+    "rim": "#9aa0a4",
+    "rail": "#62676b",
+    "can": "#b9b4a6",
+    "amber": "#a4763a",
+    "paper": "#e4e0d4",
+    "screen": "#4a7a8a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.03],
+      "size": [2.5, 0.1, 0.56],
+      "color": "kick"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0],
+      "size": [2.6, 0.84, 0.62],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.94, 0],
+      "size": [2.72, 0.05, 0.74],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0.316],
+      "size": [2.6, 0.1, 0.012],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.35, 0.35],
+      "radius": 0.27,
+      "height": 0.1,
+      "pitch": 90,
+      "sides": 14,
+      "color": "tire",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.36, 0.375],
+      "radius": 0.16,
+      "height": 0.08,
+      "pitch": 90,
+      "sides": 10,
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.365, 0.39],
+      "radius": 0.05,
+      "height": 0.07,
+      "pitch": 90,
+      "sides": 6,
+      "color": "kick",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.16, 0.4],
+      "size": [0.9, 0.03, 0.16],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.42, 0.4],
+      "size": [0.9, 0.03, 0.16],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 0.19, 0.4],
+      "size": [0.09, 0.15, 0.07],
+      "color": "can",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 0.45, 0.4],
+      "size": [0.09, 0.14, 0.07],
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.47, 0.19, 0.4],
+      "size": [0.09, 0.15, 0.07],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.47, 0.45, 0.4],
+      "size": [0.09, 0.14, 0.07],
+      "color": "can",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.19, 0.4],
+      "size": [0.09, 0.15, 0.07],
+      "color": "can",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.62, 0.45, 0.4],
+      "size": [0.09, 0.14, 0.07],
+      "color": "can",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.77, 0.19, 0.4],
+      "size": [0.09, 0.15, 0.07],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.77, 0.45, 0.4],
+      "size": [0.09, 0.14, 0.07],
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.92, 0.19, 0.4],
+      "size": [0.09, 0.15, 0.07],
+      "color": "can",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.92, 0.45, 0.4],
+      "size": [0.09, 0.14, 0.07],
+      "color": "can",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.07, 0.19, 0.4],
+      "size": [0.09, 0.15, 0.07],
+      "color": "stripe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.07, 0.45, 0.4],
+      "size": [0.09, 0.14, 0.07],
+      "color": "can",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0.99, 0.1],
+      "size": [0.22, 0.012, 0.3],
+      "color": "rail",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 1.003, 0.1],
+      "size": [0.19, 0.008, 0.26],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 0.99, -0.07],
+      "size": [0.2, 0.02, 0.16],
+      "color": "kick",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 1.01, -0.05],
+      "size": [0.04, 0.14, 0.04],
+      "color": "kick",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 1.12, -0.05],
+      "size": [0.46, 0.28, 0.04],
+      "color": "kick",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 1.14, -0.072],
+      "size": [0.42, 0.24, 0.006],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 0.99, -0.27],
+      "size": [0.36, 0.02, 0.13],
+      "color": "rail",
+      "collide": false
+    }
+  ]
+}

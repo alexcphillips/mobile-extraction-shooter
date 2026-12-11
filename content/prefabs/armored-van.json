@@ -21,25 +21,25 @@
     {
       "type": "box",
       "pos": [0, 0.7, -1.2],
-      "size": [2.3, 0.1, 4.0],
+      "size": [2.3, 0.1, 4],
       "color": "paint-dark"
     },
     {
       "type": "box",
       "pos": [-1.1, 0.8, -1.2],
-      "size": [0.1, 1.9, 4.0],
+      "size": [0.1, 1.9, 4],
       "color": "paint"
     },
     {
       "type": "box",
       "pos": [1.1, 0.8, -1.2],
-      "size": [0.1, 1.9, 4.0],
+      "size": [0.1, 1.9, 4],
       "color": "paint"
     },
     {
       "type": "box",
       "pos": [0, 2.7, -1.2],
-      "size": [2.3, 0.12, 4.0],
+      "size": [2.3, 0.12, 4],
       "color": "paint"
     },
     {
@@ -56,7 +56,7 @@
     },
     {
       "type": "box",
-      "pos": [0, 2.0, 1.7],
+      "pos": [0, 2, 1.7],
       "size": [2.3, 0.6, 1.6],
       "color": "paint"
     },
@@ -96,7 +96,7 @@
     {
       "type": "box",
       "pos": [0, 0.35, -3.45],
-      "size": [2.0, 0.15, 0.4],
+      "size": [2, 0.15, 0.4],
       "color": "steel"
     },
     {
@@ -128,7 +128,7 @@
     {
       "type": "box",
       "pos": [0, 2.82, -0.3],
-      "size": [1.0, 0.12, 0.3],
+      "size": [1, 0.12, 0.3],
       "color": "steel",
       "collide": false
     },
@@ -171,6 +171,23 @@
       "sides": 10,
       "color": "tire",
       "collide": false
+    },
+    {
+      "type": "prefab",
+      "id": "find",
+      "prefab": "duffle-bag",
+      "pos": [0.6, 0.8, -0.75],
+      "yaw": 78,
+      "oneOf": {
+        "prefabs": {
+          "duffle-bag": 2,
+          "toolbox": 2,
+          "ems-bag": 0.7,
+          "footlocker": 1,
+          "ammo-crate": 0.6
+        },
+        "empty": 5.7
+      }
     }
   ]
 }

@@ -188,6 +188,8 @@ export type ApiErrorCode =
   | 'in-raid'
   /** That raid has already ended differently (for example counted as missing). */
   | 'raid-over'
+  /** That map is switched off for now. */
+  | 'raid-closed'
   /** The profile changed since it was read; read it again. */
   | 'stale'
   | 'not-found';
@@ -337,6 +339,8 @@ export interface PartyResponse {
   friendsOnline: number;
   /** Friend requests to you, not yet answered. */
   friendRequests: number;
+  /** The raids that can't be started now, by id: switched off, or still being built. */
+  closedRaids: string[];
 }
 
 /**

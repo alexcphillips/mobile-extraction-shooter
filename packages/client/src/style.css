@@ -3684,6 +3684,24 @@ body:has(#layout-bar) #menu {
   }
 }
 
+.stash-auto-sort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 6px 10px 4px;
+  border-top: 1px solid var(--ui-line);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.stash-auto-sort input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #e3a33a;
+}
+
 /* Above the page, and stays in view while the stash scrolls under it. */
 .stash-search {
   position: sticky;
@@ -7337,17 +7355,6 @@ input[type='range'].pad-grabbed {
 }
 
 /* A long fact (what you're taking in): under its label. */
-.lobby-fact.block {
-  grid-template-columns: 16px 1fr;
-  row-gap: 2px;
-}
-
-.lobby-fact.block .lobby-fact-value {
-  grid-column: 2;
-  font-weight: 600;
-  text-align: left;
-}
-
 /* The deploy screen covers the lobby fully: nothing shows through. */
 .lobby-deploy {
   background: radial-gradient(ellipse at 50% 0%, rgb(60 80 95 / 0.22), transparent 60%), #0a0d10;
@@ -7669,7 +7676,7 @@ input[type='range'].pad-grabbed {
   color: var(--accent);
 }
 
-/* A loaded magazine's stripe, in its round's tip (level) color (MG-2). */
+/* A loaded gun's or magazine's stripe, in its round's tip (level) color (MG-2). */
 .inv-item-stripe {
   position: absolute;
   top: 0;

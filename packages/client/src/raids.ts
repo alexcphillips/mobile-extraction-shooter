@@ -18,6 +18,8 @@ import type { DamageLog, FightLog } from './play/damage-log';
  */
 
 const PENDING_KEY = 'mes.pendingRaid';
+/** Why the server refused a result sent as its raid ended, to tell the player on the menu. */
+const REFUSED_KEY = 'mes.refusedRaid';
 
 interface Pending {
   /** The server's raid id. */
@@ -79,10 +81,30 @@ async function send(p: Pending): Promise<SaveStatus> {
 }
 
 /** Keeps a raid's result on the phone, then sends it. */
-export function saveResult(raid: string, end: EndRaidRequest): Promise<SaveStatus> {
+export async function saveResult(raid: string, end: EndRaidRequest): Promise<SaveStatus> {
   const p = { raid, end };
   writePending(p);
-  return send(p);
+  const status = await send(p);
+  if (status.kind === 'refused') {
+    console.error('the raid was not saved:', status.message);
+    try {
+      localStorage.setItem(REFUSED_KEY, status.message);
+    } catch {
+      // Not told on the menu, then.
+    }
+  }
+  return status;
+}
+
+/** The refusal saveResult kept, once. */
+function takeRefusal(): string | null {
+  try {
+    const message = localStorage.getItem(REFUSED_KEY);
+    if (message) localStorage.removeItem(REFUSED_KEY);
+    return message;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -91,7 +113,7 @@ export function saveResult(raid: string, end: EndRaidRequest): Promise<SaveStatu
  */
 export async function sendPending(): Promise<{ sent: boolean; notice: string | null }> {
   const p = readPending();
-  if (!p) return { sent: false, notice: null };
+  if (!p) return { sent: false, notice: takeRefusal() };
   const status = await send(p);
   if (status.kind === 'queued')
     throw new AccountError('offline', "Can't reach the server. Check your connection.");

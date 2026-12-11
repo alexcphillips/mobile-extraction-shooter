@@ -1,5 +1,598 @@
 {
   "formatVersion": 1,
   "map": "calder",
-  "notes": []
+  "notes": [
+    {
+      "id": "note-9c463c35",
+      "pos": [57.85, 0.63, 122.41],
+      "from": [57.46, 1.75, 124.32],
+      "text": "backwards",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-f8c43cdd",
+      "pos": [136.6, 1.09, 57.43],
+      "from": [139.85, 1.75, 59.39],
+      "text": "what is this prefab? why is it a lootable cabinet? is this the only place they appear? give them some love, and they're also all backwards",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-4c9f2cf1",
+      "pos": [141.95, 0.94, 54.44],
+      "from": [142.4, 1.75, 55.55],
+      "text": "these are both backwards",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-51966f2d",
+      "pos": [133.87, 1.32, 44.62],
+      "from": [135.03, 1.75, 46.66],
+      "text": "do not use drying hanging clothes indoors",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-62e0c8c0",
+      "pos": [287.1, 1.01, 189.42],
+      "from": [288.13, 1.75, 188.71],
+      "text": "this prefab needs 1-2 loose loot spawns",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-b49dda2b",
+      "pos": [286.68, 1.2, 179.45],
+      "from": [287.51, 1.75, 180.68],
+      "text": "i can't tell what this prefab is, meaning we should update it",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-cf5e02b5",
+      "pos": [203.72, 0.59, 209.26],
+      "from": [203.88, 1.75, 210.84],
+      "text": "update the look of this prefab",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-e9dc178c",
+      "pos": [201.72, 0.79, 209.5],
+      "from": [201.24, 1.75, 208.46],
+      "text": "update the look of this prefab",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-d41c5e2c",
+      "pos": [131.18, 3.95, 206.76],
+      "from": [132.86, 5.35, 207.97],
+      "text": "something sticking through the wall",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-24abb6b5",
+      "pos": [148.37, 3.82, 216.89],
+      "from": [150.22, 2.65, 218.05],
+      "text": "i can see through this gap",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-38bdf95a",
+      "pos": [175.17, 1.45, 216.66],
+      "from": [176.27, 1.75, 216.55],
+      "text": "this prefab has a wood cylinder poking through this black part",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-4449b3b5",
+      "pos": [165.32, 0.19, 224.55],
+      "from": [161.49, 1.75, 224.89],
+      "text": "too empty",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-da2c2705",
+      "pos": [167.1, 9.19, 212.12],
+      "from": [170, 8.95, 210.64],
+      "text": "need some sort of wall decor",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-e1b6b7e7",
+      "pos": [161.72, 8.97, 218.1],
+      "from": [162.4, 8.95, 222.73],
+      "text": "giant blank wall",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-786fa50a",
+      "pos": [140.13, 7.5, 223.36],
+      "from": [142.88, 8.95, 223.15],
+      "text": "add a painting spawn chance leaning against this wall",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-df70bfbd",
+      "pos": [144.08, 7.37, 221.29],
+      "from": [142.19, 8.95, 217.98],
+      "text": "add a toolbox",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-b8039a19",
+      "pos": [160.3, 7.37, 204.09],
+      "from": [157.72, 8.95, 202.94],
+      "text": "rethink the placements of items in this room. I'd think people would enter the floor by the elevators (pre-evacuation) so the front desk should be placed more appropriately.",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-ad86c1e0",
+      "pos": [174.84, 9.07, 219.9],
+      "from": [173.33, 8.95, 212.96],
+      "text": "wall too blank",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-8a5e76b7",
+      "pos": [160.98, 7.89, 218.1],
+      "from": [161.47, 8.95, 222.32],
+      "text": "need some kind of wall table with decor",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-a09faaeb",
+      "pos": [151.05, 8.65, 224.2],
+      "from": [152.46, 8.95, 225.27],
+      "text": "doorway should have a door to this manager room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-c1ccb900",
+      "pos": [150.03, 0.19, 181.14],
+      "from": [150.55, 1.75, 179.33],
+      "text": "add a duffle bag",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-5cd9e3e4",
+      "pos": [144.25, 0.16, 157.14],
+      "from": [145.57, 1.75, 159.73],
+      "text": "add a backpack",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-d3cf0fb3",
+      "pos": [187.61, 1.15, 149.75],
+      "from": [186.24, 1.98, 150.04],
+      "text": "need a picnic basket or something",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-7513695a",
+      "pos": [212.38, 0.16, 147.5],
+      "from": [212.16, 1.75, 149.64],
+      "text": "need a small toolbox",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-465e1e67",
+      "pos": [180.65, 4.9, 91.17],
+      "from": [183.1, 5.35, 88.49],
+      "text": "remove",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-7976601c",
+      "pos": [189.02, 4.7, 88.25],
+      "from": [186.44, 5.35, 87.41],
+      "text": "remove",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-df860ba6",
+      "pos": [173.6, 4.95, 96.07],
+      "from": [175.94, 5.35, 95.04],
+      "text": "close off doorway",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-d1fd5570",
+      "pos": [176.05, 4.93, 98],
+      "from": [178.55, 5.35, 99.14],
+      "text": "center doorway in wall",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-f01fe929",
+      "pos": [163.37, 3.75, 102.07],
+      "from": [167.41, 5.35, 102.53],
+      "text": "add fancy nice tables and chairs overlooking the ballroom",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-d60294d8",
+      "pos": [178.64, 3.77, 89.81],
+      "from": [181.29, 5.35, 89.31],
+      "text": "this room could be a bar/restaurant turned military outpost, (rework)",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-74615c2e",
+      "pos": [207.45, 0.19, 100.2],
+      "from": [199.75, 1.75, 100.24],
+      "text": "gap",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-bdf3e23d",
+      "pos": [166.45, 1.18, 112.81],
+      "from": [166.98, 1.75, 116.17],
+      "text": "remove",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-0a895fa0",
+      "pos": [169.35, 1.15, 107.45],
+      "from": [168.97, 1.75, 113.78],
+      "text": "remove",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-a1acc270",
+      "pos": [160.5, 0.19, 98.2],
+      "from": [163.47, 1.75, 98.43],
+      "text": "add some kind of long table with decor to break up this dead end part",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-e740a138",
+      "pos": [166.07, 1.42, 96.03],
+      "from": [166.46, 1.75, 97.47],
+      "text": "add some kind of employees only sign to this door",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-1a7768e5",
+      "pos": [161.89, 4.89, 85.06],
+      "from": [162.82, 5.35, 87.24],
+      "text": "update server coontainer to never be empty, always some item",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-d01bd9fd",
+      "pos": [169.85, 4.84, 91.27],
+      "from": [171.79, 5.35, 90.04],
+      "text": "remove",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-d50a9f46",
+      "pos": [217.66, 1.25, 57.26],
+      "from": [218.45, 1.75, 56.4],
+      "text": "update vodka model, it looks like a water bottle. Use tito's as reference",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-eb73c994",
+      "pos": [208.88, 0.19, 49.09],
+      "from": [212.19, 1.75, 47.52],
+      "text": "add alchohol crate prefab",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-928eeada",
+      "pos": [206.97, 0.19, 51.95],
+      "from": [209.67, 1.75, 52.58],
+      "text": "need some kind of decor",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-55c1f7e1",
+      "pos": [173, 1.16, 44.69],
+      "from": [174.47, 1.75, 44.01],
+      "text": "can you upgrade this prefab to have actual things on the shelves? these are just cubes. If you want boxes you can make a box prefab",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-8a026c57",
+      "pos": [208.31, 1.45, 44.95],
+      "from": [208.85, 1.75, 46.48],
+      "text": "give fridge prefab and opened state (cracked open, not intrusive to camera views)",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-52a4641a",
+      "pos": [229.03, 1.03, 106.48],
+      "from": [230.72, 1.75, 108.33],
+      "text": "can you upgrade this prefab to look better",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-8d63d5c8",
+      "pos": [233.43, 1.13, 105.52],
+      "from": [231.87, 1.75, 106.94],
+      "text": "can you upgrade this prefab to look better",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-a4dc388b",
+      "pos": [245.85, 1.19, 112.19],
+      "from": [246.57, 1.75, 113.83],
+      "text": "clear a couple slots on the prefab and add possible loose loot spawns",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-2c380374",
+      "pos": [241.04, 2.01, 87.16],
+      "from": [241.42, 2.7, 87.89],
+      "text": "the silver part on the front of the lid flashes and tears",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-ea730efb",
+      "pos": [252.99, 0.19, 84.24],
+      "from": [252.7, 1.75, 86.72],
+      "text": "duffle bag needed",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-b4eba13e",
+      "pos": [255.14, 1.17, 104.35],
+      "from": [255.64, 1.75, 103.31],
+      "text": "floating blue handle",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-e8379425",
+      "pos": [308.5, 1.24, 57.06],
+      "from": [310.11, 1.75, 59.38],
+      "text": "upgrade this prefab so i can tell what it is instead of color blocks",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-8dab87b5",
+      "pos": [311.13, 1.47, 53.9],
+      "from": [310.13, 1.75, 52],
+      "text": "remove this instance of prefab",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-6af2849f",
+      "pos": [304.63, 1.4, 54.48],
+      "from": [306.8, 1.75, 54.45],
+      "text": "if i walk forward into the prefab i walk up it like a ramp",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-1b8689c1",
+      "pos": [325.14, 0.19, 55.67],
+      "from": [321.93, 1.75, 55.63],
+      "text": "need some kind of garage or mechanic type decor",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-93671fcd",
+      "pos": [332.77, 0.15, 35.84],
+      "from": [338.66, 1.75, 38.68],
+      "text": "add a truck here",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-e0472cdf",
+      "pos": [267.35, 1.46, 41.22],
+      "from": [267.24, 1.6, 45.64],
+      "text": "lets make the bus enterable with seats and a hall inside, containing items like backpacks and duffle bags",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-61e458af",
+      "pos": [218.04, 0.19, 51.15],
+      "from": [215.81, 1.75, 53.68],
+      "text": "need some bar decor maybe a new prefab",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-cf5b16ae",
+      "pos": [195.9, 5.13, 98.23],
+      "from": [192.36, 5.35, 98.17],
+      "text": "center the doorway in this wall",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-f5e285f8",
+      "pos": [203.77, 4.43, 86.41],
+      "from": [202.12, 5.35, 88.61],
+      "text": "remove this one",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-aacddca8",
+      "pos": [165.54, 5.33, 85.01],
+      "from": [164.63, 5.35, 87.92],
+      "text": "this prefab needs some attention. Hard to tell what it is, looks like it could be a duplicate of the Server container",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-ba4a2924",
+      "pos": [168.33, 4.9, 95.27],
+      "from": [166.85, 5.35, 93.42],
+      "text": "is the weight on this safe accurate for being in a locked room? lets make it mostly blue and purple weighting and it should contain intel and military type items",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-287b3b00",
+      "pos": [125.59, 1.14, 156.04],
+      "from": [126.43, 1.75, 155.82],
+      "text": "i see an item spawn here, but it seems to be inside the prefab. make room for the spawn to be visible to the eye",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-34987a87",
+      "pos": [119.35, -2.54, 157.42],
+      "from": [116.92, -2.25, 155.92],
+      "text": "upgrade this prefab. also the interaction name is \"cabinet. for some reason, seems wrong.",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-09c402c3",
+      "pos": [119.35, -2.81, 158.04],
+      "from": [116.83, -2.25, 156.03],
+      "text": "after updating model, give it an opened state where a few scattered drawers are opened a bit",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-5f4c3639",
+      "pos": [121.04, -2.46, 151.17],
+      "from": [120.57, -2.25, 149.98],
+      "text": "door is floating",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-7990ceb4",
+      "pos": [126.58, -2.22, 154.25],
+      "from": [128.97, -1.61, 155.52],
+      "text": "remove this",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-ac669579",
+      "pos": [121.45, -3.12, 163.16],
+      "from": [122.88, -2.25, 160.9],
+      "text": "double check the weighting and move into the locked room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-2e9cbb0e",
+      "pos": [231.35, 1.07, 121.07],
+      "from": [230.21, 1.75, 121.11],
+      "text": "upgrade prefab model",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-07524ccc",
+      "pos": [242.53, 1.63, 112.28],
+      "from": [242.62, 1.75, 113.65],
+      "text": "if i walk into this i can walk up it like a ramp",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-49d4dc90",
+      "pos": [234.1, 0.72, 287.81],
+      "from": [238.57, 1.75, 287.99],
+      "text": "i want fridges",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-001a7178",
+      "pos": [245.33, 1.12, 281.96],
+      "from": [244.36, 1.75, 282.02],
+      "text": "prefab should have possible loot spawn here",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-d2546094",
+      "pos": [117.4, 4.94, 251.39],
+      "from": [114.66, 5.35, 248.76],
+      "text": "remove wall use a pillar",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-cf903d9c",
+      "pos": [110.9, 4.94, 251.46],
+      "from": [114.66, 5.35, 248.76],
+      "text": "remove wall",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-7fbad945",
+      "pos": [110.39, 4.94, 218],
+      "from": [106.96, 5.35, 215.89],
+      "text": "remove wall",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-8872604a",
+      "pos": [121.83, 4.9, 240],
+      "from": [117.52, 5.35, 237.44],
+      "text": "remove wlal",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-ce7e514f",
+      "pos": [122.86, 5.03, 221.7],
+      "from": [121.67, 5.35, 229.15],
+      "text": "no more random walls blocking the parking garage roads.",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    }
+  ]
 }

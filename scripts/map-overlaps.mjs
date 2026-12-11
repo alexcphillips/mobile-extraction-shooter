@@ -59,13 +59,18 @@
 //             shore's faces against the flat triangle of each land-corner cell)
 //   crack, decor, inwall   walls or floor pieces that nearly meet, wall decor cut by a floor
 //             or ceiling, and furniture reaching into a wall (mapkit/joins.mjs; the user's
-//             notes, 2026-12-10)
+//             notes, 2026-12-10); a crack counts between drawn floors (paving) too
+//   stair, window, float, column, doorway   things put where they don't work: a stair with no
+//             room at its end or a slit or pocket beside it, wall decor over a window, a
+//             prefab's part joined to nothing, a post beside the deck it should hold up,
+//             furniture in a doorway (mapkit/placement.mjs; the user's notes, 2026-12-10)
 // Exits 1 if any map has a problem. Detail: docs/tech/editors.md → Overlap check.
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { importTs, readContent, SHARED } from './mapkit/import-ts.mjs';
-import { joinRows } from './mapkit/joins.mjs';
+import { joinRows, partsOf } from './mapkit/joins.mjs';
+import { placementRows } from './mapkit/placement.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 /** Deeper than this into a floor or the ground counts (as the editor's 5 cm). */
@@ -292,7 +297,9 @@ export function checkMap(raw, id) {
   rows.push(...flicker(map, prefabs, ground));
   rows.push(...insideBuildings(map, placed));
   rows.push(...canopies(map, prefabs, placed));
-  rows.push(...joinRows(lib, map, prefabs));
+  const parts = partsOf(lib, map, prefabs);
+  rows.push(...joinRows(lib, map, prefabs, parts));
+  rows.push(...placementRows(lib, map, prefabs, parts));
   return { map, rows };
 }
 
@@ -891,6 +898,11 @@ const ORDER = [
   'crack',
   'decor',
   'inwall',
+  'stair',
+  'window',
+  'float',
+  'column',
+  'doorway',
 ];
 
 /** One short table: counts by kind, then up to `limit` rows of each. */

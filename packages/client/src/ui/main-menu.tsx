@@ -45,6 +45,7 @@ import { ConnTest, type TestReport } from '../net/conn-test';
 import { applySimCheats, readCheats } from '../admin-cheats';
 import type { CoopOptions } from '../play/coop';
 import { PartyWatch, joinParty, pickPartyRaid, setReady, startPartyRaid } from '../social';
+import { settings } from '../settings';
 import { StashSaver } from '../stash';
 import { AdminPage } from './admin-page';
 import { ConnTestPanel } from './conn-test-panel';
@@ -64,7 +65,7 @@ import {
   type ModeCard,
   type NavItem,
 } from './lobby';
-import { mapFacts, overviewMap } from './map-overview';
+import { overviewMap } from './map-overview';
 import { InventoryController } from './inventory-controller';
 import { favorites } from './favorites';
 import { sounds } from '../audio/sounds';
@@ -99,6 +100,8 @@ export interface RaidChoice {
   minLevel?: number | undefined;
   /** Its marker's spot on the deploy screen's region map. */
   region?: { x: number; y: number } | undefined;
+  /** Still being built: not listed unless the server has it open. */
+  dev?: boolean | undefined;
 }
 
 export interface MenuOptions {
@@ -141,7 +144,7 @@ const joined = new Set<string>();
 
 type Page = 'menu' | 'stash' | 'vendors' | 'hangar' | 'admin' | 'friends';
 
-/** What you're taking in, for the menu: guns and armor by name. */
+/** What you're wearing, for the stash button's tooltip: guns and armor by name. */
 const SHOWN: readonly GearSlot[] = ['primary1', 'primary2', 'sidearm', 'helmet', 'bodyArmor'];
 
 function loadoutLine(items: ItemDb, me: ProfileResponse): string {
@@ -210,7 +213,11 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   const partyRaid = party && !leading ? party.raid : null;
   // A raid above the player's PMC level can't be picked (2026-11-11); the leader's pick can.
   const pmcLevel = levelOf(me.profile.xp);
-  const open = (r: RaidChoice): boolean => (r.minLevel ?? 1) <= pmcLevel;
+  // Maps the server has closed (the admin board); until its first reply, those being built.
+  const closedRaids = partyRes?.closedRaids;
+  const isClosed = (r: RaidChoice): boolean =>
+    closedRaids ? closedRaids.includes(r.id) : !!r.dev && !import.meta.env.DEV;
+  const open = (r: RaidChoice): boolean => (r.minLevel ?? 1) <= pmcLevel && !isClosed(r);
   const raid = partyRaid
     ? (opts.raids.find((r) => r.id === partyRaid) ?? opts.raids[0])
     : (opts.raids.find((r) => r.id === raidId && open(r)) ?? opts.raids.find(open));
@@ -693,18 +700,20 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   let deploy: ReactNode = null;
   if (sheet === 'deploy' && raid) {
     const map = overviewMap(raid.map);
-    const facts = map ? mapFacts(map) : null;
+    const squads = map?.pmcs?.squads ?? null;
     deploy = (
       <DeployScreen
         title="Select map"
-        entries={opts.raids.map((r) => ({
-          id: r.id,
-          name: r.name,
-          line: `${Math.round(r.duration / 60)} min`,
-          tags: r.tags,
-          at: r.region,
-          needs: open(r) ? null : `Level ${r.minLevel}`,
-        }))}
+        entries={opts.raids
+          .filter((r) => !(r.dev && isClosed(r)))
+          .map((r) => ({
+            id: r.id,
+            name: r.name,
+            line: isClosed(r) ? 'Closed for now' : `${Math.round(r.duration / 60)} min`,
+            tags: r.tags,
+            at: r.region,
+            needs: isClosed(r) ? 'Closed' : open(r) ? null : `Level ${r.minLevel}`,
+          }))}
         selected={raid.id}
         onSelect={(id) => {
           setRaidId(id);
@@ -718,29 +727,13 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
             <Fact icon="clock" label="Raid time">
               {Math.round(raid.duration / 60)} min
             </Fact>
-            {facts && (
-              <>
-                <Fact icon="exit" label="Extracts">
-                  {facts.fixed}
-                  {facts.rotating > 0 && ` + ${facts.rotatingOpen} of ${facts.rotating}`}
-                </Fact>
-                <Fact icon="skull" label="PMC squads">
-                  {facts.pmcs
-                    ? facts.pmcs[0] === facts.pmcs[1]
-                      ? facts.pmcs[0]
-                      : `${facts.pmcs[0]}–${facts.pmcs[1]}`
-                    : 'None'}
-                </Fact>
-                <Fact icon="stash" label="Area">
-                  {facts.size[0]} × {facts.size[1]} m
-                </Fact>
-              </>
+            {squads !== null && (
+              <Fact icon="skull" label="PMC squads">
+                {squads}
+              </Fact>
             )}
             <Fact icon="squad" label="At risk">
               ${atRisk.toLocaleString()}
-            </Fact>
-            <Fact icon="squad" label="Taking in" block>
-              {loadoutLine(opts.items, me)}
             </Fact>
             <p className="lobby-legend">
               <i className="fixed" /> Always open <i className="maybe" /> Some raids
@@ -894,7 +887,15 @@ function StashPage({
   const plain = plainPages(stash.profile);
   /** Leaving the stash: auto sort puts loose items onto their category pages first (H4). */
   const close = (): void => {
-    if (sortToCategoryPages(items, stash.profile)) saver.changed();
+    let changed = sortToCategoryPages(items, stash.profile);
+    if (settings.current.autoSort) {
+      // A page that wouldn't all fit sorted stays as it is.
+      const pages = stash.profile.stash;
+      const before = JSON.stringify(pages);
+      for (const page of pages) sortGrid(items, page, 'type');
+      if (JSON.stringify(pages) !== before) changed = true;
+    }
+    if (changed) saver.changed();
     onBack();
   };
   // The controller's open "container" is the page shown: a double-tap into the stash
@@ -1047,6 +1048,20 @@ function StashPage({
                 {label}
               </button>
             ))}
+            <label className="stash-auto-sort" title="Sort every page by type on leaving the stash">
+              <input
+                type="checkbox"
+                checked={settings.current.autoSort}
+                onChange={(e) => {
+                  const on = e.target.checked;
+                  settings.update((s) => {
+                    s.autoSort = on;
+                  });
+                  bump();
+                }}
+              />
+              Auto sort on close
+            </label>
           </span>
         )}
       </span>

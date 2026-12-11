@@ -28,32 +28,6 @@ export function overviewMap(id: string): CompiledMap | null {
   return map;
 }
 
-/** What the overview's side says about a map. */
-export interface MapFacts {
-  /** Meters across, x by z. */
-  size: [number, number];
-  /** Extractions open in every raid. */
-  fixed: number;
-  /** Extractions some raids open, and how many each raid does. */
-  rotating: number;
-  rotatingOpen: number;
-  /** PMC squads at the start, as a range, or null for none. */
-  pmcs: [number, number] | null;
-}
-
-export function mapFacts(map: CompiledMap): MapFacts {
-  const t = map.world.terrain;
-  const ex = map.zones.filter((z) => z.extraction);
-  const rotating = ex.filter((z) => z.extraction?.rotating).length;
-  return {
-    size: [Math.round(t.cols * t.cellSize), Math.round(t.rows * t.cellSize)],
-    fixed: ex.length - rotating,
-    rotating,
-    rotatingOpen: Math.min(rotating, map.rotatingExtractions ?? 0),
-    pmcs: map.pmcs ? map.pmcs.count : null,
-  };
-}
-
 export function MapOverview({ map }: { map: CompiledMap }): ReactNode {
   // The floor shown, for the map it was picked on; another map starts on its ground floor.
   const [pick, setPick] = useState<{ map: CompiledMap; floor: number } | null>(null);

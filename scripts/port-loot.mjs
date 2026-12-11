@@ -5,6 +5,7 @@
 // Ferry Terminal's keys, the Customs director's key) aren't repeated here.
 
 import { SAFE, each, lootPass, mix } from './mapkit/loot-pass.mjs';
+import { CARGO_MIX } from './port-ship.mjs';
 
 /** Port's loot, place by place (the order of the doc's table). */
 export function portLoot(nodes, lib, prefabs) {
@@ -96,9 +97,6 @@ export function portLoot(nodes, lib, prefabs) {
   // ---- North
   // North Checkpoint: the guards' armory (the gun rack and ammo crate are the builder's).
   L.spotLoot('cp-guardhouse-rack', mix({ military: 1, weapons: 0.4, ammo: 0.6 }));
-  L.fill('cp-guardhouse-lockers', each({ military: 1, rigs: 0.6, medical: 0.5 }, 0.3), {
-    kind: 'locker',
-  });
   L.spot(
     'cp-guardhouse-desk',
     'cp-guardhouse-desk-loot',
@@ -161,6 +159,7 @@ export function portLoot(nodes, lib, prefabs) {
     { chance: 0.7 },
   );
   L.spot('depot-bench-1', 'depot-bench-1-loot', mix({ industrial: 1, 'building-materials': 1 }), {
+    at: [0.7, 0], // on the parts bin: the pallet under repair covers the rest
     chance: 0.6,
   });
 
@@ -184,14 +183,6 @@ export function portLoot(nodes, lib, prefabs) {
     ['bw-g-22-refrigerator', 'bw-g-23-refrigerator'],
     mix({ 'fridge-home': 1 }, { empty: 0.3 }),
   );
-  L.fill(
-    'bw-u-37-office-safe',
-    each(
-      { 'cash-room-safe': 1, 'high-value': 0.4, 'safe-jewelry': 0.3, 'craftwork-fine': 0.4 },
-      0.3,
-    ),
-    SAFE,
-  ); // the stash
 
   // Truck Yard: tally sheds and weighbridge documents; the canteen till and food.
   L.spot(
@@ -246,11 +237,6 @@ export function portLoot(nodes, lib, prefabs) {
     { chance: 0.6, under: 1.3 },
   ); // parts store
   L.fill('mg-pit-crate', each({ 'hand-tools': 1, 'power-tools': 0.5, 'depot-mechanic': 0.5 })); // inspection pit
-  L.fill(
-    'mg-foreman-safe',
-    each({ 'cash-room-safe': 1, 'high-value': 0.3, 'safe-jewelry': 0.15 }, 0.3),
-    SAFE,
-  );
   L.spot(
     'mg-foreman-desk',
     'mg-foreman-desk-loot',
@@ -262,14 +248,6 @@ export function portLoot(nodes, lib, prefabs) {
     mix({ 'depot-mechanic': 1, documents: 0.3, jewelry: 0.2 }),
     { chance: 0.7, under: 1.3 },
   );
-  L.fill(
-    [
-      ...['mg-lockers-1', 'ms-lockers-2', 'ms-lockers-4'],
-      ...['mg-parts-lockers', 'mg-mezz-lockers', 'ms-break-lockers'],
-    ],
-    each({ household: 1, 'hand-tools': 0.4, rigs: 0.1 }, 0.3),
-    { kind: 'locker' },
-  ); // back rooms
   L.fill(
     ['mg-link-cabinet', 'mg-mezz-cabinet'],
     each({ electrical: 1, 'machine-parts': 0.5, 'power-tools': 0.2 }, 0.15),
@@ -301,6 +279,7 @@ export function portLoot(nodes, lib, prefabs) {
   L.spot('welding-shelf', 'welding-shelf-loot', 'industrial', { chance: 0.6, under: 1.3 });
   L.spot('tires-shelf-1', 'tires-shelf-1-loot', 'depot-mechanic', { chance: 0.6, under: 1.3 });
   L.spotLoot('smoke-counter', mix({ 'ships-provisions': 1, register: 0.5 }));
+  L.fill('smoke-kiln-crate', mix({ 'ships-provisions': 1 }, { empty: 0.2 }));
   L.fill('smoke-shop-freezer', mix({ 'ships-provisions': 1, 'fridge-food': 0.5 }, { empty: 0.3 }));
   L.spot('smoke-packing-shelf', 'smoke-packing-shelf-loot', 'ships-provisions', {
     chance: 0.6,
@@ -309,11 +288,6 @@ export function portLoot(nodes, lib, prefabs) {
 
   // ---- South
   // Ferry Terminal: passengers' things, the cash room and ticket office safes, servers.
-  L.fill(
-    ['ferry-g-64-office-safe', 'ferry-g-65-office-safe'],
-    each({ 'cash-room-safe': 1, 'high-value': 0.06 }, 0.3),
-    SAFE,
-  );
   L.fill(
     'ferry-u-24-office-safe',
     each({ 'cash-room-safe': 1, intel: 0.3, 'safe-jewelry': 0.1 }, 0.3),
@@ -355,11 +329,6 @@ export function portLoot(nodes, lib, prefabs) {
     ['annex-tool-chest', 'annex-tool-chest-1'],
     each({ 'hand-tools': 1, 'machine-parts': 0.5, 'marine-kit': 0.3 }),
   );
-  L.fill(
-    ['annex-office-safe', 'annex-stores-safe'],
-    each({ 'cash-room-safe': 1, documents: 0.5 }, 0.3),
-    SAFE,
-  );
   L.spot('annex-office-desk-3', 'annex-office-desk-3-loot', 'documents', { chance: 0.6 });
   L.spot('annex-bench-1', 'annex-bench-1-loot', 'machine-parts', { chance: 0.6 });
 
@@ -394,9 +363,6 @@ export function portLoot(nodes, lib, prefabs) {
     mix({ documents: 1, electronics: 0.6, 'military-tech': 0.3 }),
   );
   L.fill('cg-armory-cabinet', each({ 'military-tech': 1, ammo: 0.6, medical: 0.4 }, 0.2));
-  L.fill('cg-ready-lockers', each({ 'marine-kit': 1, medical: 0.6, rigs: 0.2 }, 0.2), {
-    kind: 'locker',
-  });
   L.fill('cg-shed-tools', each({ 'marine-kit': 1, hydraulics: 0.5, 'hand-tools': 0.5 }));
   L.fill('cg-watch-radio', mix({ electronics: 1, 'military-tech': 0.3 }, { empty: 0.1 }));
   L.spot('cg-crew-table', 'cg-crew-table-loot', mix({ medical: 1, documents: 0.5 }), {
@@ -422,7 +388,7 @@ export function portLoot(nodes, lib, prefabs) {
     'marina-shop-display',
     'marina-shop-display-loot',
     mix({ 'marine-kit': 1, household: 0.5 }),
-    { chance: 0.6 },
+    { at: [0.46, 0], chance: 0.6 }, // the rim beside its cartons
   );
 
   // South quay: the sailboat's cockpit seat.
@@ -431,7 +397,8 @@ export function portLoot(nodes, lib, prefabs) {
     chance: 0.6,
   });
 
-  // Harbor plot: the lock-ups' tools.
+  // Harbor plot: the lock-ups' tools, the café's coffee things.
+  L.spot('plot-cafe-back', 'plot-cafe-coffee', 'coffee-shop', { at: [0.38, 0.05], chance: 0.5 });
   L.fill('plot-lockup-tools', each({ industrial: 1, 'hand-tools': 0.6 }));
   L.spot('plot-lockup-shelf', 'plot-lockup-shelf-loot', 'industrial', { chance: 0.6, under: 1.3 });
 
@@ -446,7 +413,6 @@ export function portLoot(nodes, lib, prefabs) {
     mix({ household: 1, 'hand-tools': 0.5, electronics: 0.4, documents: 0.4 }),
     { chance: 0.5 },
   );
-  L.fill('st-lockers-1', each({ household: 1, rigs: 0.1 }, 0.3), { kind: 'locker' });
 
   // Shipyard Workshop: welding and fabrication, marine and hydraulic; services electrical.
   L.fill(
@@ -463,7 +429,6 @@ export function portLoot(nodes, lib, prefabs) {
     mix({ hydraulics: 1, 'machine-parts': 1 }),
     { chance: 0.7, under: 1.3 },
   );
-  L.fill('ws-lockers-2', each({ household: 1, 'hand-tools': 0.3 }, 0.3), { kind: 'locker' });
   L.spot(
     'ws-foreman-desk',
     'ws-foreman-desk-loot',
@@ -475,9 +440,7 @@ export function portLoot(nodes, lib, prefabs) {
 
   // Slipway: the ship on the slip, her fitters' gear; mid, light.
   L.fill('sw-tween-chest', each({ hydraulics: 1, 'marine-kit': 0.6, 'hand-tools': 0.5 }));
-  L.spot('sw-tween-table', 'sw-tween-table-loot', mix({ hydraulics: 1, 'machine-parts': 0.6 }), {
-    chance: 0.7,
-  });
+  L.spotLoot('sw-tween-table', mix({ hydraulics: 1, 'machine-parts': 0.6 }));
   L.spot('sw-tween-drums', 'sw-tween-drums-loot', 'hydraulics', { chance: 0.5 });
   L.spot('sw-hold-plates', 'sw-hold-plates-loot', mix({ 'marine-kit': 1, hydraulics: 0.5 }), {
     chance: 0.5,
@@ -485,7 +448,6 @@ export function portLoot(nodes, lib, prefabs) {
   L.spot('sw-main-drum', 'sw-main-drum-loot', 'marine-kit', { chance: 0.6 });
 
   // Tug Base: marine kit, hydraulics, the crew's household.
-  L.fill('ts-lockers-1', each({ household: 1, 'marine-kit': 0.5 }, 0.3), { kind: 'locker' });
   L.spot('ts-office-shelf', 'ts-office-shelf-loot', mix({ 'marine-kit': 1, documents: 0.3 }), {
     chance: 0.7,
     under: 1.3,
@@ -496,9 +458,6 @@ export function portLoot(nodes, lib, prefabs) {
     mix({ 'marine-kit': 0.6, electronics: 0.6, household: 0.6, documents: 0.4 }),
     { chance: 0.6 },
   );
-  L.spot('tg-workshop-bench', 'tg-workshop-bench-loot', mix({ hydraulics: 1, 'marine-kit': 0.6 }), {
-    chance: 0.7,
-  });
   spots(
     ['tug-a-mess-table', 'tug-b-mess-table'],
     spotId,
@@ -511,14 +470,12 @@ export function portLoot(nodes, lib, prefabs) {
     ['s1-counter-1', 's1-counter-2', 's1-counter-3'],
     mix({ 'ships-provisions': 1, 'marine-kit': 1, register: 0.4 }),
   );
-  L.fill('s1-office-safe', each({ 'cash-room-safe': 1, 'high-value': 0.06 }, 0.3), SAFE);
-  L.fill('s2-office-safe', each({ 'cash-room-safe': 1, 'high-value': 0.3 }, 0.3), SAFE);
   // in bond: the odd case of the estate reserve among the bar stock
   spots(
     ['s2-cage-display'],
     spotId,
     mix({ bar: 1, contraband: 0.6, 'fine-wine': 0.08, 'high-value': 0.1 }),
-    { chance: 0.7, under: 1.3 },
+    { at: [0.46, 0], chance: 0.7, under: 1.3 },
   );
   spots(['s2-cage-cartons-1', 's2-cage-cartons-2'], spotId, 'contraband', { chance: 0.6 });
   L.fill(
@@ -526,6 +483,7 @@ export function portLoot(nodes, lib, prefabs) {
     each({ 'ships-provisions': 1, luxuries: 0.3, contraband: 0.2 }, 0.3),
   );
   spots(['s1-display-1'], spotId, mix({ 'ships-provisions': 1, 'marine-kit': 0.6 }), {
+    at: [0.46, 0],
     chance: 0.6,
     under: 1.3,
   });
@@ -546,7 +504,6 @@ export function portLoot(nodes, lib, prefabs) {
   // ---- Ships: the supply ship's stores (the cargo ship is port-ship.mjs's).
   L.fill('osv-tools', each({ industrial: 1, hydraulics: 0.5 }));
   L.fill('osv-mess-fridge', mix({ 'ships-provisions': 1, 'fridge-food': 0.6 }, { empty: 0.3 }));
-  L.fill('osv-lockers', each({ household: 1, medical: 0.4 }, 0.3), { kind: 'locker' });
   L.spot(
     'osv-office-desk-1',
     'osv-office-desk-1-loot',
@@ -562,14 +519,12 @@ export function portLoot(nodes, lib, prefabs) {
     kind: 'cabinet',
   });
   L.fill(['customs-prop-bag', 'customs-prop-case'], each({ household: 1, contraband: 0.4 }, 0.2));
-  L.fill('customs-duty-safe', each({ 'cash-room-safe': 1, documents: 0.5 }, 0.3), SAFE);
   L.fill('customs-duty-case', each({ household: 1, contraband: 0.3 }, 0.2));
   L.spot('customs-duty-cash-desk', 'customs-duty-desk-loot', 'cash-room-safe', { chance: 0.5 });
   L.fill('customs-shed-tools', each({ 'hand-tools': 1, 'depot-mechanic': 0.5 }, 0.2));
   L.fill('customs-dock-s-crate', each({ contraband: 0.4, 'marine-kit': 1, household: 0.6 }, 0.3));
   L.fill('customs-dock-n-cabinet', each({ 'hand-tools': 1, contraband: 0.3, documents: 0.2 }, 0.3));
   L.fill('customs-scan-suitcase', each({ household: 1, contraband: 0.5 }, 0.2));
-  L.fill('customs-cash-safe', each({ 'cash-room-safe': 1, 'safe-jewelry': 0.2 }), SAFE);
   L.spot('customs-u-20-metal-desk', 'customs-cash-desk-loot', 'cash-room-safe', {
     at: [0.1, 0.2],
     chance: 0.5,
@@ -631,38 +586,257 @@ export function portLoot(nodes, lib, prefabs) {
     },
   );
   L.fill(
-    ['ferry-food-suitcase', 'ferry-belt-suitcase'],
+    [
+      'ferry-food-suitcase',
+      'ferry-belt-suitcase',
+      'ferry-carousel-bag-1',
+      'ferry-carousel-bag-2',
+      'ferry-carousel-bag-3',
+    ],
     each({ household: 1, keepsakes: 0.4 }, 0.2),
   );
+  // the first-aid room's medicine cabinet (its trolley and bag hold their own kinds)
+  L.fill('ferry-g-26-metal-cabinet', each({ medical: 1 }, 0.3));
   L.spot('ferry-g-127-food-court-table', 'ferry-food-loot', 'fridge-food', { chance: 0.6 });
 
-  // Lockers: one or two openable ones in each locker room. Every other bank goes (the user's
-  // call, 2026-12-09): one that can't be opened looks just like one that can.
+  // The big floors (loot-report.mjs --gaps): the containers are port-furnish.mjs's, with loose
+  // spots on the loads and benches already there.
+  // Main Warehouse: general freight
+  const freight = each({ industrial: 1, household: 0.7, electronics: 0.7 }, 0.2);
+  L.fill(['wh-hb-crate', 'wh-dock-crate', 'wh-pick-crate'], freight);
+  L.fill('wh-ms-tools', each({ 'hand-tools': 1, industrial: 0.6 }, 0.2));
+  L.fill('wh-pick-toolbox', each({ 'hand-tools': 1, 'power-tools': 0.4 }, 0.2));
+  L.fill(
+    ['wh-dock-locker', 'wh-pick-locker', 'wh-bins-locker'],
+    each({ household: 1, 'personal-kit': 0.5 }, 0.3),
+  );
+  spots(
+    [
+      ...['wh-pt-floor-2-n-lo', 'wh-pt-floor-6-n-lo', 'wh-ms-pallet-4'],
+      ...['wh-pt-belt1-3', 'wh-pt-belt1-5', 'wh-sort-n-4', 'wh-sort-s-5'],
+    ],
+    spotId,
+    mix({ industrial: 0.6, household: 1, electronics: 1 }),
+    { chance: 0.5 },
+  );
+  // its cold store: frozen stock, the plant's tools, the dispatch clerk's things
   L.fill(
     [
-      'customs-g-47-locker-bank',
-      'customs-g-49-locker-bank',
-      'ferry-g-22-locker-bank',
-      'ferry-g-103-locker-bank',
-      'ferry-g-106-locker-bank',
-      'bs-g-51-locker-bank',
-      'bw-g-28-locker-bank',
-      'wh-sb-lockers-1',
-      'wh-sb-lockers-2',
-      'depot-mess-lockers',
-      'ferry-pilots-lockers',
-      'annex-mess-lockers',
+      'cs-frz1-crate',
+      'cs-frz1-crate-2',
+      'cs-frz2-crate',
+      'cs-dispatch-crate',
+      'cs-dispatch-crate-2',
     ],
-    each({ household: 1, rigs: 0.1 }, 0.4),
-    { kind: 'locker' },
+    each({ 'fridge-food': 1, groceries: 0.6, 'ships-provisions': 0.6 }, 0.2),
   );
-  const dropDecoys = (list) => {
+  L.fill('cs-plant-tools', each({ 'hand-tools': 1, electrical: 0.6, 'machine-parts': 0.5 }, 0.2));
+  L.fill('cs-office-locker', each({ household: 1, 'personal-kit': 0.5 }, 0.3));
+  spots(
+    ['cs-packing-bench-2', 'cs-packing-bench-4', 'cs-chill-crates-5', 'cs-ds-pallets-14'],
+    spotId,
+    mix({ 'fridge-food': 1, groceries: 0.7, 'ships-provisions': 0.5 }),
+    { chance: 0.6 },
+  );
+  L.spot('cs-corr-pallets-3', 'cs-corr-pallets-3-loot', 'groceries', { chance: 0.5 });
+  L.spot('cs-office-desk', 'cs-office-desk-loot', mix({ electronics: 1, household: 0.6 }), {
+    at: [0.5, 0],
+    chance: 0.6,
+  });
+
+  // Shipyard Workshop's halls and steel shed
+  L.fill(
+    [
+      ...['ws-frame-tools', 'ws-rolls-tools', 'ws-hall-tools', 'ws-bay-tools', 'ws-stores-tools'],
+      ...['ss-steel-tools-1', 'ss-steel-tools-2'],
+    ],
+    each({ industrial: 1, hydraulics: 0.4, 'machine-parts': 0.4 }, 0.2),
+  );
+  L.fill(
+    ['ws-panel-locker', 'ws-frame-locker', 'ws-container-locker', 'ss-steel-locker'],
+    each({ 'hand-tools': 1, 'personal-kit': 0.5, industrial: 0.5 }, 0.3),
+  );
+  L.fill(
+    ['ws-parts-crate', 'ws-hall-crate', 'ws-north-crate'],
+    each({ 'marine-kit': 1, hydraulics: 0.6, 'machine-parts': 0.6 }, 0.2),
+  );
+  spots(
+    ['ws-panel-1', 'ws-panel-2', 'ws-plates-2', 'ss-plates-1', 'ss-plates-2'],
+    spotId,
+    mix({ industrial: 1, 'hand-tools': 0.4 }),
+    { chance: 0.5 },
+  );
+  // its strip's rooms: the trades' tools and stores, the yard office's records
+  L.fill(
+    ['ws-pipe-tools', 'ws-crib-tools', 'ws-prop-tools', 'ws-rig-tools', 'ws-loft-tools'],
+    each({ industrial: 1, hydraulics: 0.5, 'hand-tools': 0.5 }, 0.2),
+  );
+  L.fill('ws-paint-cabinet', each({ industrial: 1, 'machine-parts': 0.5 }, 0.1));
+  L.fill(['ws-xray-cabinet', 'ws-xray-toolbox'], each({ electronics: 1, industrial: 0.6 }, 0.15));
+  L.fill(
+    ['ws-change-locker', 'ws-pattern-locker'],
+    each({ 'personal-kit': 1, household: 0.5 }, 0.3),
+  );
+  L.fill(
+    ['ws-prop-crate', 'ws-rig-crate'],
+    each({ 'marine-kit': 1, hydraulics: 0.6, 'machine-parts': 0.6 }, 0.2),
+  );
+  spots(
+    ['ws-paint-shelf-1', 'ws-paint-shelf-2'],
+    spotId,
+    mix({ industrial: 1, 'building-materials': 0.5 }),
+    { chance: 0.7, under: 1.3 },
+  );
+  L.spot('ws-meeting-table', 'ws-meeting-table-loot', mix({ electronics: 1, household: 0.5 }), {
+    chance: 0.6,
+  });
+  L.spot('ws-stores-desk', 'ws-stores-desk-loot', mix({ hydraulics: 1, 'machine-parts': 1 }), {
+    chance: 0.6,
+  });
+
+  // Storage Sheds and their yard: trade goods, the porters' things
+  L.fill(
+    ['s2-hall-crate-1', 's2-hall-crate-2', 'yard-crate'],
+    each({ 'ships-provisions': 1, 'marine-kit': 0.6, luxuries: 0.3, contraband: 0.15 }, 0.2),
+  );
+  L.fill(
+    ['s1-hall-tools', 's2-hall-tools', 'sheds-road-tools'],
+    each({ 'hand-tools': 1, 'marine-kit': 0.6 }, 0.2),
+  );
+  L.fill(
+    ['s1-bay-locker-1', 's1-bay-locker-2', 's1-loft-locker', 's2-hall-locker'],
+    each({ 'marine-kit': 1, household: 0.7, 'personal-kit': 0.4 }, 0.3),
+  );
+  spots(
+    ['s1-loft-lifejackets', 's2-bay-a3-2', 's2-bay-b3-4', 's2-bay-d1-1'],
+    spotId,
+    mix({ 'ships-provisions': 1, 'marine-kit': 0.6, bar: 0.4 }),
+    { chance: 0.6 },
+  );
+  L.spotLoot(
+    ['s2-bench-1', 's2-bench-2'],
+    mix({ 'ships-provisions': 1, 'marine-kit': 0.6, 'hand-tools': 0.4 }),
+  );
+  // beside their computers
+  spots(['s1-office-desk', 's2-office-desk-2'], spotId, mix({ electronics: 1, household: 1 }), {
+    at: [0.5, 0],
+    chance: 0.6,
+  });
+  spots(['yard-crates-1', 'yard-crates-2'], spotId, 'marine-kit', { chance: 0.5 });
+
+  // Ferry Terminal: the annex's racks and mezzanine, and bags left in the hall
+  L.fill('annex-hall-crate', each({ 'marine-kit': 1, 'machine-parts': 0.6 }, 0.2));
+  L.fill('annex-hall-locker', each({ 'hand-tools': 1, 'personal-kit': 0.5 }, 0.3));
+  L.fill('annex-mezz-toolbox', each({ 'hand-tools': 1, 'machine-parts': 0.5 }, 0.2));
+  spots(
+    [
+      'annex-mezz-cartons',
+      'annex-survey-boat',
+      'annex-pallet-2',
+      'annex-bay-1',
+      'annex-goods-bench',
+    ],
+    spotId,
+    mix({ 'marine-kit': 1, 'machine-parts': 0.6 }),
+    { chance: 0.5 },
+  );
+  L.fill(['ferry-hall-bag', 'ferry-hall-suitcase'], each({ household: 1, keepsakes: 0.4 }, 0.2));
+
+  // Cargo Docks' berth shed
+  L.fill('bb-hall-crate', freight);
+  L.fill('bb-hall-tools', each({ 'hand-tools': 1, 'marine-kit': 0.5 }, 0.2));
+  L.fill('bb-deck-locker', each({ household: 1, 'personal-kit': 0.5 }, 0.3));
+  spots(['bb-office-shelf', 'bb-gear-shelf'], spotId, mix({ industrial: 1, 'marine-kit': 0.6 }), {
+    chance: 0.5,
+    under: 1.5,
+  });
+
+  // Customs' halls upstairs, and the machine shop's rows
+  L.fill('customs-unh-locker', each({ household: 1, contraband: 0.4 }, 0.3));
+  L.fill('customs-uwh-suitcase', each({ household: 1, contraband: 0.5 }, 0.2));
+  L.fill('ms-row-tools', shopTools);
+
+  // The ships' empty decks and holds. The cargo ship's crew: their kit.
+  const crew = each({ household: 1, 'personal-kit': 0.5, rigs: 0.15 }, 0.25);
+  L.fill(
+    [
+      'cm-h1-locker',
+      'cm-deck-locker',
+      'cm-h1-top-locker',
+      'cm-bow-locker',
+      'cm-mess-locker',
+      'cm-wing-locker',
+    ],
+    crew,
+  );
+  L.fill('cm-h1-top-bag', crew);
+  L.fill(['cm-h3-freight-2', 'cm-deck-crate', 'cm-h1-top-crate'], CARGO_MIX);
+  L.fill(
+    ['cm-er-chest-2', 'cm-er-flat-toolbox', 'cm-deck-toolbox', 'cm-wing-toolbox'],
+    each({ industrial: 1, hydraulics: 0.6, 'machine-parts': 0.6 }, 0.15),
+  );
+  L.fill('cm-er-flat-locker', each({ 'machine-parts': 1, 'personal-kit': 0.5 }, 0.25));
+  // her officers', toward the top
+  L.fill(
+    'cm-bridge-locker',
+    each({ electronics: 1, household: 0.5, documents: 0.2, intel: 0.1 }, 0.2),
+  );
+  spots(
+    ['cm-bridge-console-2', 'cm-wing-w-console', 'cm-wing-e-console', 'cm-ecr-console'],
+    spotId,
+    mix({ electronics: 1, intel: 0.15 }),
+    { chance: 0.5 },
+  );
+  spots(['cm-mess-table-1', 'cm-lounge-table'], spotId, mix({ household: 1, bar: 0.5 }), {
+    chance: 0.6,
+  });
+  // the supply ship: her stores and her crew's things
+  L.fill(
+    ['osv-stores-crate', 'osv-deck-crate'],
+    each({ 'ships-provisions': 1, industrial: 0.6, medical: 0.3 }, 0.2),
+  );
+  L.fill('osv-engine-tools', each({ 'hand-tools': 1, hydraulics: 0.6, 'machine-parts': 0.5 }, 0.2));
+  L.fill(
+    ['osv-engine-locker', 'osv-fore-locker', 'osv-deck-locker', 'osv-cabin-locker'],
+    each({ household: 1, 'marine-kit': 0.5, 'personal-kit': 0.4 }, 0.3),
+  );
+  L.fill('osv-bridge-bag', each({ electronics: 1, 'marine-kit': 0.6, documents: 0.2 }, 0.2));
+  L.spot(
+    'osv-mess-table-2',
+    'osv-mess-table-2-loot',
+    mix({ 'ships-provisions': 1, household: 1 }),
+    {
+      chance: 0.6,
+    },
+  );
+
+  // Lockers can't be searched, any of them (the user's call). The builders' rows of banks are
+  // thinned to these, one or two a room.
+  const LOCKERS = new Set([
+    ...['customs-g-47-locker-bank', 'customs-g-49-locker-bank', 'cp-guardhouse-lockers'],
+    ...['cg-ready-lockers', 'ts-lockers-1', 'osv-lockers', 'st-lockers-1', 'ws-lockers-2'],
+    ...['bw-g-28-locker-bank', 'bs-g-51-locker-bank', 'wh-sb-lockers-1', 'wh-sb-lockers-2'],
+    ...['depot-mess-lockers', 'mg-parts-lockers', 'mg-lockers-1', 'mg-mezz-lockers'],
+    ...['ms-break-lockers', 'ms-lockers-2', 'ms-lockers-4', 'ferry-pilots-lockers'],
+    ...['ferry-g-103-locker-bank', 'ferry-g-106-locker-bank', 'annex-mess-lockers'],
+  ]);
+  const thinLockers = (list) => {
     for (let i = list.length - 1; i >= 0; i--) {
-      if (list[i].prefab === 'locker-bank' && !list[i].loot) list.splice(i, 1);
-      else if (list[i].nodes) dropDecoys(list[i].nodes);
+      if (list[i].prefab === 'locker-bank' && !LOCKERS.has(list[i].id)) list.splice(i, 1);
+      else if (list[i].nodes) thinLockers(list[i].nodes);
     }
   };
-  dropDecoys(nodes);
+  thinLockers(nodes);
+
+  // The pieces furnish adds from the user's walk
+  L.fill(
+    ['yc-top-chest', 'bb-deck-chest', 's1-paint-chest'],
+    each({ 'hand-tools': 1, industrial: 0.6, 'marine-kit': 0.4 }, 0.2),
+  );
+  L.fill('cs-chill-chest', each({ 'hand-tools': 1, 'machine-parts': 0.6 }, 0.2));
+  L.spot('annex-mezz-cases', 'annex-mezz-cases-loot', mix({ weapons: 1, attachments: 1 }), {
+    chance: 0.4,
+  });
 
   L.done('port');
 }

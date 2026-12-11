@@ -11,7 +11,7 @@
 //   departures hall under the glass roof, and out its boarding doors onto the quay.
 // - Arrivals (the wing, one storey): off the quay into baggage handling, through the belt
 //   hatch or the door into baggage reclaim (a tall hall of carousels), up the arrivals
-//   corridor past the baggage office, lost property and left luggage, and out of the
+//   corridor past the baggage office, lost property and the first-aid room, and out of the
 //   arrivals hall to the avenue and the car park.
 // - Back of house: the staff corridor joins the ferry line office, crew dispatch, the staff
 //   lockers, the kitchen (its hatch serves the departures hall), the plant room (a breach out
@@ -80,6 +80,7 @@ const TYPES = {
   ...DORM_TYPES,
   entrance: { w: 2.4, h: 2.6, leaf: true }, // the main doors
   glass: { w: 4, y: 0.9, h: 1.4, glass: true }, // inside glazing
+  entryway: { w: 2.4, h: 2.6 }, // the main doors' width, left open
   frame: { ...DORM_TYPES.door, leaf: false }, // a doorway with no door in it
   beltway: { w: 1.6, h: 2.2 }, // the baggage belt's way through (over the belt: player only)
 };
@@ -179,7 +180,7 @@ export const PLAN = {
         arr: [0, 0, 18, 12, 'arrivals hall'],
         wm: [0, 12, 6, 16, "men's toilets", { noWin: ['w'] }],
         ww: [0, 16, 6, 20, "women's toilets", { noWin: ['w'] }],
-        ll: [0, 20, 6, 30, 'left luggage'],
+        fa: [0, 20, 6, 30, 'first-aid room'],
         ac: [6, 12, 12, 30, 'arrivals corridor'],
         bo: [12, 12, 18, 21, 'baggage office'],
         lp: [12, 21, 18, 30, 'lost property'],
@@ -204,7 +205,7 @@ export const PLAN = {
         cafe: [...EAST, 'café', { noWin: ['s'] }],
       },
       out: [
-        ['arr', 'n', 9, 'entrance'],
+        ['arr', 'n', 9, 'entryway'],
         ['arr', 'w', 6, 'odoor'],
         ['rc', 'w', 46, 'odoor'],
         ['bh', 'e', 67, 'odoor'],
@@ -223,12 +224,13 @@ export const PLAN = {
         ['arr', 'tk', 'door', 10.5],
         ['ac', 'wm', 'door', 14],
         ['ac', 'ww', 'door', 18],
-        ['ac', 'll', 'arch', 25],
+        ['ac', 'fa', 'arch', 25],
         ['ac', 'bo', 'hatch', 14.5],
         ['ac', 'bo', 'door', 19],
         ['bo', 'lp', 'door', 16],
+        ['lp', 'bo', 'hatch', 13.6], // lost property's claims window (barred, below)
         ['ac', 'rc', 'arch', 7.5],
-        ['ll', 'rc', 'gap', 3],
+        ['fa', 'rc', 'gap', 3],
         ['rc', 'bh', 'door', 4],
         ['rc', 'bh', 'beltway', 13],
         ['rc', 'at', 'door', 56],
@@ -268,9 +270,9 @@ export const PLAN = {
         ['mall-bench', '@n', 'arr', 3],
         ['mall-bench', '@n', 'arr', 15],
         ['vending-machine', '@e', 'arr', 3],
-        ['vending-machine', '@e', 'arr', 4.1],
+        ['vending-machine', '@e', 'arr', 1.9], // clear of the window
         ['ad-column', 4, 8.5, 0],
-        // toilets, left luggage's locker banks, the corridor
+        // toilets, the corridor
         // the toilets: men's (two walled stalls, two urinals) and women's (three stalls)
         ['toilet-stall', 0.8, 12.95, 0],
         ['toilet', 0.8, 12.5, 0],
@@ -286,13 +288,15 @@ export const PLAN = {
         ['toilet-stall', 2.8, 19.05, 180],
         ['toilet', 2.8, 19.5, 180],
         ['bathroom-sink-counter', '@n', 'ww', 3.2],
-        ['locker-bank', '@w', 'll', 21.5],
-        ['locker-bank', '@w', 'll', 23.3],
-        ['locker-bank', '@w', 'll', 25.1],
-        ['locker-bank', 3.24, 22, 90],
-        ['locker-bank', 3.76, 22, -90],
-        ['locker-bank', 3.24, 23.8, 90],
-        ['locker-bank', 3.76, 23.8, -90],
+        // the first-aid room (the user's note: it needed a purpose): two beds with a screen
+        // between, the drugs trolley, the medicine cabinet, a basin, seats to wait on
+        ['exam-bed', 1.1, 21.15, 0],
+        ['exam-bed', 3.5, 21.15, 0],
+        ['frosted-screen', 2.3, 21.4, 90],
+        ['medical-cart', 4.6, 20.45, 0],
+        ['metal-cabinet', '@w', 'fa', 28.4],
+        ['waiting-seats', '@w', 'fa', 25],
+        ['bathroom-sink-counter', '@e', 'fa', 28],
         ['water-cooler', '@w', 'ac', 20],
         ['vending-machine', '@e', 'ac', 23],
         ['vending-machine', '@e', 'ac', 24.1],
@@ -301,21 +305,21 @@ export const PLAN = {
         ['metal-desk', 16, 13.5, 0],
         ['metal-shelving', '@e', 'bo', 17],
         ['metal-shelving', '@e', 'bo', 18.2],
-        ['luggage-cart', 14, 19.5, 0],
+        ['luggage-cart', 13.2, 16.6, 0],
         ['metal-shelving', '@e', 'lp', 23],
         ['metal-shelving', '@e', 'lp', 24.2],
         ['metal-shelving', '@e', 'lp', 25.4],
         ['metal-shelving', '@e', 'lp', 26.6],
         ['deposit-boxes', '@w', 'lp', 26],
         ['cardboard-bale', 15, 28.8, 0],
-        ['luggage-cart', 14.2, 23, 90],
-        // baggage reclaim: arrivals boards, two carousels (below), columns, trolleys,
+        ['luggage-cart', 15, 25.4, 90], // out of reach through the claims window
+        // baggage reclaim: two carousels (below), columns, trolleys,
         // vending and the lockers along the aisles
-        ['digital-billboard', 7.5, 33.5, 0],
-        ['digital-billboard', 15.5, 38, 90],
+        null, // three billboards, taken out (the user's notes)
+        null,
         ['waiting-seats', 9.5, 45, 90],
         ['display-partition', 1.7, 52, 0],
-        ['digital-billboard', 9.5, 48.5, 0],
+        null,
         ['vending-machine', 7, 56, 0],
         ['locker-bank', 16, 50.5, 90],
         ['luggage-cart', 2.5, 58.5, 0],
@@ -333,8 +337,8 @@ export const PLAN = {
         ['metal-desk', 24.5, 12, 90],
         ['metal-desk', 24.5, 15.5, 90],
         ['filing-cabinet', '@w', 'tk', 13],
-        ['office-safe', '@n', 'tk', 20],
-        ['office-safe', '@e', 'ca', 20],
+        null, // two safes, taken out (the user: one a place, the harbor master's)
+        null,
         ['deposit-boxes', '@e', 'ca', 24],
         ['metal-desk', 24.5, 22, 0],
         ['metal-cabinet', '@s', 'ca', 22.9],
@@ -510,6 +514,10 @@ export const PLAN = {
         ['lube-tank-bank', '@s', 'pl', 76.8],
         ['substation-control-panel', 66.45, 31, 90],
         ['tool-chest', '@e', 'pl', 32.1],
+        // the first-aid room's grab bag; the baggage office's claim forms and its queue
+        ['ems-bag', 4.5, 22.9, 20, { id: 'ferry-first-aid-bag' }],
+        ['filing-cabinet', 13.5, 12.45, 0, { id: 'ferry-baggage-files' }],
+        ['velvet-rope', 15, 18.6, 90, { id: 'ferry-claims-queue' }],
       ],
     },
     {
@@ -602,7 +610,7 @@ export const PLAN = {
         ['wooden-table', 46, 36.5, 0],
         ['wooden-chair', 45.3, 36.5, 90],
         ['wooden-chair', 46.7, 36.5, -90],
-        ['bookcase-tall', '@w', 'hm', 34.6],
+        ['bookcase-tall', '@w', 'hm', 35.3],
         ['floor-lamp', 36.7, 29.7, 0],
         ['potted-plant', 47.3, 29.8, 0],
         ['notice-board', '@e', 'hm', 37.4],
@@ -684,7 +692,7 @@ export const PLAN = {
         ['fridge-v2', '@s', 'pq', 71.5],
         ['locker-bank', '@e', 'pq', 20.5, { id: 'ferry-pilots-lockers' }],
         ['locker-bench', 76.4, 20.5, 90],
-        ['clothes-rail', 75.6, 25.4, 0],
+        null, // a clothes rail
         ['potted-plant', 77.7, 16.7, 0],
         // the secretary's: files down the wall, the visitors' corner, the appointments
         ['floor-rug', 32, 33.4, 0, { colors: { rug: '#4a5a60', border: '#b7b0a2' } }],
@@ -755,7 +763,8 @@ export function ferryTerminal({ C }) {
       if (!t) throw new Error(`ferry: no opening type ${type}`);
       const o = { axis, c, at, w: w ?? t.w, y: yb + (t.y ?? 0), h: t.h };
       if (t.glass) o.glass = glass;
-      if (t.leaf) o.door = { color: type === 'door' ? wood : steel, name, ...(key && { key }) };
+      if (t.leaf)
+        o.door = { color: type === 'door' && !key ? wood : steel, name, ...(key && { key }) };
       if (key && !t.leaf) throw new Error(`ferry: ${name} is locked but has no door`);
       openings.push(o);
       if (t.dress) {
@@ -1029,7 +1038,9 @@ export function ferryTerminal({ C }) {
   // ---------------------------------------------------------------- furnishings (no loot)
   PLAN.floors.forEach((fl, f) => {
     const [yb] = floorY(f);
-    fl.furn.forEach(([pf, x, z, yaw, extra = {}], k) => {
+    fl.furn.forEach((piece, k) => {
+      if (!piece) return; // a piece taken out: it keeps the ids after it, which loot goes by
+      const [pf, x, z, yaw, extra = {}] = piece;
       let [px, pz, py] = [x, z, yaw];
       if (typeof x === 'string') [px, pz, py] = againstWall(pf, fl.rooms[z], x.slice(1), yaw);
       n.push(
@@ -1086,6 +1097,46 @@ export function ferryTerminal({ C }) {
       ),
     );
   n.push(prefab('suitcase', 13, 58.6, { id: 'ferry-belt-suitcase', yaw: 80 }, 0.95));
+  // the bags still going round (the user's notes: real ones to search, and few of them)
+  const RED_CASE = { shell: '#6e3434', 'shell-dark': '#572929' };
+  n.push(prefab('suitcase', 3.78, 41.9, { id: 'ferry-carousel-bag-1', yaw: 78 }, 0.46));
+  n.push(prefab('duffle-bag', 6.22, 38.9, { id: 'ferry-carousel-bag-2', yaw: 70 }, 0.46));
+  n.push(
+    prefab(
+      'suitcase',
+      11.78,
+      50.1,
+      { id: 'ferry-carousel-bag-3', yaw: 105, colors: RED_CASE },
+      0.46,
+    ),
+  );
+  // Lost property's claims window: barred (a key room: in by its door only), a ledge under it.
+  for (let k = 0; k < 13; k++) {
+    const x = 12.675 + k * 0.154;
+    n.push(
+      ided(`ferry-claims-bar-${k + 1}`, box(x - 0.02, 20.98, x + 0.02, 21.02, 0.95, 1.95, DARK)),
+    );
+  }
+  n.push(ided('ferry-claims-crossbar', box(12.6, 20.965, 14.6, 21.035, 1.45, 1.5, DARK)));
+  n.push(ided('ferry-claims-ledge', box(12.6, 20.62, 14.6, 20.9, 0.88, 0.94, wood)));
+  // The first-aid room's signs, over its ways in: a white cross on green.
+  for (const [k, axis, c, at] of [
+    ['corridor', 'z', 6.1, 25],
+    ['reclaim', 'x', 30.1, 3],
+  ]) {
+    const plate = (id, u, v, d0, d1, color) =>
+      n.push(
+        ided(
+          `ferry-first-aid-${k}-${id}`,
+          axis === 'z'
+            ? drawn(c + d0, at - u, c + d1, at + u, 2.8 - v, 2.8 + v, color)
+            : drawn(at - u, c + d0, at + u, c + d1, 2.8 - v, 2.8 + v, color),
+        ),
+      );
+    plate('board', 0.3, 0.3, 0, 0.04, '#2f7a4f');
+    plate('cross-v', 0.07, 0.21, 0.04, 0.05, '#f2f2ee');
+    plate('cross-h', 0.21, 0.07, 0.04, 0.052, '#f2f2ee');
+  }
   [
     [9, 41],
     [9, 52],
@@ -1124,6 +1175,7 @@ export function ferryTerminal({ C }) {
   );
   finish('landside', [28.1, 9.1, 47.9, 25.9], STONE, true);
   finish('reclaim', [0.1, 30.1, 17.9, 61.9], '#8f8a80', false);
+  finish('first-aid', [0.1, 20.1, 5.9, 29.9], '#b9c4bf', false);
   // The upper corridor's carpet runner.
   n.push(ided('ferry-runner', drawn(18.3, 26.95, 78, 28.05, U, U + 0.01, '#5a3a40')));
   // The departures hall's south wall: a frosted band at eye height inside (drawn; the wall
@@ -1437,7 +1489,6 @@ export function ferryTerminal({ C }) {
   put('cash-register', 36, 37.4, 'ferry-df-till', -90, 1.02);
   // out of reach of the window
   put('issue-counter', 136, 47.6, 'annex-spares-counter', 180);
-  put('office-safe', 139.6, 53.5, 'annex-office-safe', 180);
   // goods in, under the office: what's landed is weighed, checked off and put on the racks
   put('packing-bench', 134.6, 13.3, 'annex-goods-bench');
   put('platform-scale', 131.2, 18.3, 'annex-goods-scale', 90);
@@ -1453,14 +1504,13 @@ export function ferryTerminal({ C }) {
   // the stores office: the clerk's desk at the glass, files
   put('metal-desk', 135.5, 20.9, 'annex-office-desk-2', 180, MZ);
   put('metal-cabinet', 133, 13.03, 'annex-office-cabinet', 0, MZ);
-  // the buyer's desk across from the clerk's, the stock plans, the petty cash, a sitting corner
+  // the buyer's desk across from the clerk's, the stock plans, a sitting corner
   put('desk-with-lamp', 138.9, 20.9, 'annex-office-desk-3', 180, MZ);
   put('floor-rug', 134.8, 17, 'annex-office-rug', 0, MZ, {
     colors: { rug: '#5a5348', border: '#8f8a80' },
   });
   put('ops-table', 134.82, 17, 'annex-office-plans', 0, MZ);
   put('monitor-desk', 136.2, 13.5, 'annex-office-radio', 0, MZ);
-  put('office-safe', 140.6, 13.2, 'annex-stores-safe', -90, MZ);
   for (const [k, z] of [
     [1, 14.4],
     [2, 15],
@@ -1481,10 +1531,9 @@ export function ferryTerminal({ C }) {
   put('metal-cabinet', 108.95, 66.4, 'annex-office-cabinet-2', 90);
   put('couch', 110.6, 55.3, 'annex-office-couch-2');
   put('potted-plant', 108.95, 55.2, 'annex-office-plant');
-  // the mess: the crew's lockers by the door, the kitchen, two tables, the oilskins
+  // the mess: the crew's lockers by the door, the kitchen, two tables
   put('locker-bank', 117.8, 56.2, 'annex-mess-lockers', 90);
   put('locker-bench', 119, 56.2, 'annex-mess-bench', 90);
-  put('clothes-rail', 124.8, 55.1, 'annex-mess-oilskins');
   put('kitchen-run', 125.95, 60, 'annex-mess-kitchen', -90);
   put('fridge-v2', 125.6, 62.2, 'annex-mess-fridge', -90);
   put('vending-machine', 125.85, 57.6, 'annex-mess-vending', -90);

@@ -349,6 +349,11 @@ for (const [side, at, onSide, along, len, yaw] of sides) {
     cordon.push(prefab('concrete-panel-fence', x, z, { id: `fence-${side}-${++fenceN}`, yaw }));
   }
 }
+// the corners, where a side's run of panels (whole ones only) stops short: filled in plain
+for (const [k, z] of [1, D - 1].entries())
+  cordon.push(
+    box(W - 3.1, z - 0.05, W - 1.05, z + 0.05, 0, 2.4, '#aaa69c', { id: `fence-corner-${k + 1}` }),
+  );
 // each gate shut by a boom barrier between barrier blocks
 for (const g of P.GATES) {
   const alongX = g.at[1] === 0 || g.at[1] === D;

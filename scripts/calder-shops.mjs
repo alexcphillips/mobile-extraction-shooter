@@ -328,10 +328,10 @@ const SHOPS = {
       ['metal-shelving', 46, 199.5, 180],
       ['metal-shelving', 47.2, 199.5, 180],
       ['round-rack', 53.4, 198.2],
-      ['clothes-rail', 47, 177.4],
+      [],
       ['couch', 55.2, 177.6, -90],
       ['wardrobe', 45.4, 178.6, 90],
-      ['steel-bar-fence', 46.4, 182, 90],
+      [],
       ['evidence-shelf', 36.6, 179, 90],
       ['evidence-shelf', 36.6, 180.4, 90],
       ['evidence-shelf', 40, 176.6],
@@ -342,6 +342,10 @@ const SHOPS = {
       ['workbench', 41, 190.4, 0],
       ['metal-shelving', 37, 188.6],
       ['crate', 43, 198.8],
+      // the sales counter, and the jewelry behind it
+      ['till-counter', 46.3, 188.4, 90],
+      ['pawn-case', 44.45, 188.4, 90],
+      ['jewelry-case', 44.45, 188.9, 90, 1.05],
     ],
   },
   'phone-repair': {
@@ -620,7 +624,8 @@ export function shop(p, street) {
   // furniture (no loot: CA-7)
   const furniture = [];
   const put = (list, y, tag) =>
-    list.forEach(([name, x, z, yaw, up = 0], k) =>
+    list.forEach(([name, x, z, yaw, up = 0], k) => {
+      if (!name) return; // taken out: its number stays its own, so the loot pass's ids hold
       furniture.push(
         prefab(
           name,
@@ -641,8 +646,8 @@ export function shop(p, street) {
           },
           y + up,
         ),
-      ),
-    );
+      );
+    });
   put(s.furn, F, 'f');
 
   if (s.flat) {

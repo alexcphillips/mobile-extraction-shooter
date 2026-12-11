@@ -16,7 +16,7 @@
 // Openings: { axis: 'x' | 'z', c, at, w, y, h, glass?, door?, extra? }: a doorway w wide
 // centered `at` along the wall on line c (axis 'x': a wall along x at z = c; 'z': along z
 // at x = c), from the floor at y (absolute) up h. It goes in whichever wall on that line
-// spans y. `door` adds a door node ({ key?, color?, name? }). Openings may not overlap along one
+// spans y. `door` adds a door node ({ key?, color?, name?, vacancy? }). Openings may not overlap along one
 // wall even at different heights (the compiler refuses them), so stagger a storey's.
 // docs/tech/editors.md → Map kit.
 
@@ -209,6 +209,7 @@ export function roomWalls({
         size: [r2(o.w - 0.04), r2(o.h - 0.02)],
         ...(o.door.key ? { key: o.door.key, thickness: 0.12 } : {}),
         ...(o.door.name ? { name: o.door.name } : {}),
+        ...(o.door.vacancy ? { vacancy: true } : {}),
         color: o.door.color ?? '#6a6e72',
       });
     }

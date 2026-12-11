@@ -1,0 +1,23 @@
+{
+  "port": {
+    "stair pump-stair": "a short landing: scavs and players get round it (checked in the sim)",
+    "stair sw-stair-nb": "a short landing: scavs and players get round it (checked in the sim)",
+    "stair court-works-stairs": "a nook under a landing, under a meter deep",
+    "window control-console": "the tank console's screens, below the control room's glass",
+    "window jetty-cabin-kitchen": "the log cabin's one kitchen wall; its cupboard takes the window's edge",
+    "doorway bn-collapse-e": "the floor fallen in across the door, on purpose",
+    "doorway harbor-ledge-container": "the door goes (PN-30)",
+    "stair club-stairs": "its rail and string stand in the gap",
+    "stair cm-h1-tier-stairs": "between two container stacks, not walls"
+  },
+  "calder": {
+    "stair office-west-stair-flight-5": "barricaded: the way up stops there, on purpose",
+    "stair office-west-stair-flight-6": "barricaded: the way up stops there, on purpose",
+    "stair office-east-stair-flight-5": "barricaded: the way up stops there, on purpose",
+    "stair office-east-stair-flight-6": "barricaded: the way up stops there, on purpose"
+  },
+  "prefabs": {
+    "floor-collapse": "hang off the floor above, round its hole",
+    "floor-collapse-narrow": "hang off the floor above, round its hole"
+  }
+}

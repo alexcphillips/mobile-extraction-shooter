@@ -1,0 +1,225 @@
+{
+  "formatVersion": 3,
+  "id": "small-vault",
+  "name": "Small vault",
+  "tags": ["store", "office"],
+  "colors": {
+    "body": "#565b60",
+    "edge": "#3c4044",
+    "door": "#7c8288",
+    "steel": "#b4babe",
+    "brass": "#9a8250",
+    "dark": "#1b1d20"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "group",
+      "name": "Small vault",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "type": "box",
+          "pos": [0, 0.05, 0],
+          "size": [0.66, 0.64, 0.52],
+          "color": "body",
+          "collide": true
+        },
+        {
+          "type": "box",
+          "pos": [-0.26, 0, -0.2],
+          "size": [0.1, 0.05, 0.1],
+          "color": "edge",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.26, 0, -0.2],
+          "size": [0.1, 0.05, 0.1],
+          "color": "edge",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.26, 0, 0.2],
+          "size": [0.1, 0.05, 0.1],
+          "color": "edge",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.26, 0, 0.2],
+          "size": [0.1, 0.05, 0.1],
+          "color": "edge",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.34, 0.05, 0.245],
+          "size": [0.04, 0.64, 0.06],
+          "color": "edge",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.34, 0.05, 0.245],
+          "size": [0.04, 0.64, 0.06],
+          "color": "edge",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0, 0.67, 0.245],
+          "size": [0.64, 0.04, 0.06],
+          "color": "edge",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0, 0.03, 0.245],
+          "size": [0.64, 0.04, 0.06],
+          "color": "edge",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [0, 0.34, 0.285],
+          "radius": 0.27,
+          "height": 0.06,
+          "pitch": 90,
+          "sides": 16,
+          "color": "edge",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [0, 0.335, 0.305],
+          "radius": 0.235,
+          "height": 0.07,
+          "pitch": 90,
+          "sides": 16,
+          "color": "door",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [0.195, 0.36, 0.342],
+          "radius": 0.018,
+          "height": 0.02,
+          "pitch": 90,
+          "sides": 6,
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [0.138, 0.498, 0.342],
+          "radius": 0.018,
+          "height": 0.02,
+          "pitch": 90,
+          "sides": 6,
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [0, 0.555, 0.342],
+          "radius": 0.018,
+          "height": 0.02,
+          "pitch": 90,
+          "sides": 6,
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [-0.138, 0.498, 0.342],
+          "radius": 0.018,
+          "height": 0.02,
+          "pitch": 90,
+          "sides": 6,
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [-0.195, 0.36, 0.342],
+          "radius": 0.018,
+          "height": 0.02,
+          "pitch": 90,
+          "sides": 6,
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [-0.138, 0.222, 0.342],
+          "radius": 0.018,
+          "height": 0.02,
+          "pitch": 90,
+          "sides": 6,
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [0, 0.165, 0.342],
+          "radius": 0.018,
+          "height": 0.02,
+          "pitch": 90,
+          "sides": 6,
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [0.138, 0.222, 0.342],
+          "radius": 0.018,
+          "height": 0.02,
+          "pitch": 90,
+          "sides": 6,
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [0, 0.335, 0.36],
+          "radius": 0.045,
+          "height": 0.07,
+          "pitch": 90,
+          "sides": 8,
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0, 0.361, 0.38],
+          "size": [0.26, 0.018, 0.02],
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0, 0.24, 0.382],
+          "size": [0.018, 0.26, 0.02],
+          "color": "steel",
+          "collide": false
+        },
+        {
+          "type": "cylinder",
+          "pos": [0, 0.36, 0.398],
+          "radius": 0.02,
+          "height": 0.02,
+          "pitch": 90,
+          "sides": 6,
+          "color": "brass",
+          "collide": false
+        }
+      ],
+      "loot": {
+        "container": "small-vault",
+        "searched": "small-vault-open"
+      }
+    }
+  ]
+}

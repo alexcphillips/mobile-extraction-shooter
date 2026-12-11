@@ -11,7 +11,7 @@ import { wallTrims } from './mapkit/trims.mjs';
 const C = {
   tile: '#4f6f5f',
   base: '#39443f',
-  inside: '#d9d9d2',
+  inside: '#a8aaa2',
   floor: '#c3c2ba',
   ceiling: '#d0d0ca',
   brick: '#8a6655',
@@ -160,7 +160,7 @@ export function market(street) {
   // cash office, the staff's corridor, the bakery
   put('metal-desk', 229.2, 98, 90);
   put('office-chair', 230.4, 98, -90);
-  put('cash-counting-table', 232.8, 97.4, 90);
+  put('cash-counting-table', 233.4, 97.4, -90);
   put('metal-shelving', 233.5, 100.8, 90);
   put('stock-cartons', 229, 106);
   put('water-cooler', 233.6, 105.4);

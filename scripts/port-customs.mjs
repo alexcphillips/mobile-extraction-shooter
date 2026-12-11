@@ -330,8 +330,8 @@ const PLAN = {
         ['couch', '@s', 'obs', 224.6],
         ['filing-cabinet', '@n', 'obs', 225.9],
         ['coat-rack', '@n', 'obs', 220.4],
-        // the duty office: the cashier's safe and files behind the hatches, goods held for duty
-        ['office-safe', '@n', 'duty', 244.6, { id: 'customs-duty-safe' }],
+        // the duty office: the cashier's files behind the hatches, goods held for duty
+        null, // the safe, taken out (the user: one safe a place)
         ['filing-cabinet', '@n', 'duty', 245.9],
         ['filing-cabinet', '@n', 'duty', 246.5],
         ['metal-desk', 252.2, 111.3, -90, { id: 'customs-duty-cash-desk' }],
@@ -1226,7 +1226,9 @@ export function customsOffice({ C }) {
   // ---------------------------------------------------------------- furnishings
   PLAN.floors.forEach((fl, f) => {
     const [yb] = floorY(f);
-    fl.furn.forEach(([pf, x, z, yaw, extra = {}], k) => {
+    fl.furn.forEach((piece, k) => {
+      if (!piece) return; // a piece taken out, its place kept so the ids after it don't move
+      const [pf, x, z, yaw, extra = {}] = piece;
       if (!pf) return;
       let [px, pz, py] = [x, z, yaw];
       let ex = extra;

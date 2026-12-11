@@ -34,7 +34,7 @@ So a quest or an upgrade never stalls on one unlucky item (the user's ask, 2026-
 All in `PROFILE` (shared `profile.ts`). The starting stash and vault are small on purpose, and the modules grow them.
 - Every plain stash page is **10×20**. Stash module level n gives page n + 1, so level 3 gives the 4th and last page. A profile always has exactly the pages its level gives: the server adds missing ones when it loads or upgrades a profile, and refuses a save with more or fewer.
 - Stash module level 3 also gives three **category pages, Guns, Ammo and Meds, 10×10 each**, free. They hold only their kinds (Guns: guns, melee and attachments; Ammo: rounds and grenades; Meds: meds and repair kits) and no bags.
-- **Auto sort on close:** leaving the stash moves loose items from the plain pages onto their category page where there's room.
+- **Auto sort on close:** leaving the stash moves loose items from the plain pages onto their category page where there's room. With the Sort menu's **Auto sort on close** ticked (off by default, saved in the settings), it then sorts every page by type; a page that wouldn't all fit sorted stays as it was.
 - Vault by Secure locker level: **2 wide × 1 tall**, then 2×2, 3 wide × 2 tall, 3×3.
 
 ## More modules (planned; sessions in roadmap.md → More Hangar modules)

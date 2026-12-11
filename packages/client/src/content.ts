@@ -599,13 +599,14 @@ function countLootTable(value: unknown, id: string): number {
 }
 
 /**
- * The raids to pick from, in their `order`: not the offline ones (the tutorial's), and the
- * `dev` ones (maps still being built) in dev builds only.
+ * The raids the menu may list, in their `order`: not the offline ones (the tutorial's). It
+ * leaves out those the server says are closed, the `dev` ones (maps still being built)
+ * until it says otherwise.
  */
 export function raidIds(): string[] {
   raids ??= loadById(RAID_FORMAT, raidFiles);
   return [...raids.values()]
-    .filter((r) => !r.offline && (!r.dev || import.meta.env.DEV))
+    .filter((r) => !r.offline)
     .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.id.localeCompare(b.id))
     .map((r) => r.id);
 }

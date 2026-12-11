@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+import { NavGrid } from '../nav/nav-grid';
+import { TICK_RATE } from '../tick';
+import { CollisionWorld } from '../world/collision-world';
+import { DEFAULT_SKILL, spawnEnemy, type AiState } from './ai';
+import { createState, spawnCharacter, type Character } from './state';
+import { step } from './step';
+import { TEST_ITEMS } from './test-items';
+import { giveWeapon } from './weapons';
+
+/** A deck 3 m up, a stair to it, and a player on it whom enemies below can see but not kill. */
+function fight(enemies: number, faction: AiState['faction'] = 'scav') {
+  const n = 20;
+  const world = new CollisionWorld({
+    terrain: {
+      minX: -40,
+      minZ: -40,
+      cellSize: 4,
+      cols: n,
+      rows: n,
+      heights: Array<number>((n + 1) ** 2).fill(0),
+    },
+    boxes: [{ x: 0, y: 1.5, z: -6, hx: 3, hy: 1.5, hz: 3, yaw: 0 }],
+    ramps: [{ x: 0, z: 0, hx: 1, hz: 3, yaw: Math.PI, bottom: 0, low: 0, high: 3 }],
+    ladders: [],
+  });
+  const nav = new NavGrid(world);
+  const state = createState(7);
+  const player = spawnCharacter(state, world, 0, -4, Math.PI, 3.5);
+  player.admin = {
+    infiniteHealth: true,
+    infiniteAmmo: true,
+    peaceful: false,
+    infiniteConsumables: true,
+  };
+  const scavs: Character[] = [];
+  for (let i = 0; i < enemies; i++) {
+    const c = spawnEnemy(state, world, i * 3 - 1.5, 0, 14, 0, { skill: DEFAULT_SKILL });
+    c.ai!.faction = faction;
+    giveWeapon(c, TEST_ITEMS, 'rifle');
+    scavs.push(c);
+  }
+  /** Runs until done (or the time's up): whether it was. */
+  const until = (seconds: number, done: () => boolean): boolean => {
+    for (let i = 0; i < seconds * TICK_RATE; i++) {
+      step(state, world, TEST_ITEMS, {}, nav);
+      if (done()) return true;
+    }
+    return false;
+  };
+  return { state, player, scavs, until };
+}
+
+const up = (c: Character): boolean => c.y > 2.5;
+
+describe('a scav fought from above', () => {
+  it('holds below at first, then pushes up the stairs', () => {
+    const { scavs, until } = fight(1);
+    expect(until(9, () => up(scavs[0]!))).toBe(false);
+    expect(until(25, () => up(scavs[0]!))).toBe(true);
+  });
+
+  it('pushes up one at a time', () => {
+    const { scavs, until } = fight(3);
+    let most = 0;
+    until(40, () => {
+      most = Math.max(most, scavs.filter((c) => (c.ai!.climb ?? 0) > 0).length);
+      return false;
+    });
+    expect(most).toBe(1);
+  });
+
+  it('leaves the next one to go when the first dies', () => {
+    const { scavs, until } = fight(2);
+    expect(until(30, () => scavs.some((c) => (c.ai!.climb ?? 0) > 0))).toBe(true);
+    const first = scavs.find((c) => (c.ai!.climb ?? 0) > 0)!;
+    const other = scavs.find((c) => c !== first)!;
+    first.health.dead = true;
+    expect(until(30, () => (other.ai!.climb ?? 0) > 0)).toBe(true);
+  });
+
+  it('is a scav, not a PMC', () => {
+    const { scavs, until } = fight(1, 'pmc');
+    expect(until(40, () => (scavs[0]!.ai!.climb ?? 0) > 0)).toBe(false);
+  });
+});

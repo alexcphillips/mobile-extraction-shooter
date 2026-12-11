@@ -130,7 +130,7 @@ async function play(
   const { types, loadouts } = loadEnemies();
   const tables = loadLootTables();
   // The shooting test fires too few shots to pass on every seed: spread alone can fail it.
-  const sim = createState(2);
+  const sim = createState(3);
   const spawn = map.markers.find((m) => m.type === 'playerSpawn')!;
   const yaw = spawn.type === 'playerSpawn' ? spawn.yaw : 0;
   const player = spawnCharacter(

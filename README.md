@@ -22,6 +22,7 @@ npm 11 only runs install scripts you've approved. They're listed under `allowScr
 | `npm run format` | Prettier, write mode. Markdown is excluded. |
 | `npm run build` | Builds the client into `packages/client/dist`. |
 | `npm run deploy` | Builds the client, then deploys the Worker (which serves the client as static assets). |
+| `npm run admin` | Opens the admin board (port 5190, this machine only): players, stashes, money, raids, map switches, health and the deployed version, on the live or local database. |
 | `npm run wipe -- --user <name>` / `--all` | Shows who a production wipe would hit; add `--apply` to do it, `--local` for the dev database. See Deploying. |
 
 ## Testing on the iPhone

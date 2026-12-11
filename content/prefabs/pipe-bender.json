@@ -1,0 +1,60 @@
+{
+  "formatVersion": 3,
+  "id": "pipe-bender",
+  "name": "Pipe bender",
+  "tags": ["industrial", "port"],
+  "colors": { "body": "#5f7068", "dark": "#3d4246", "steel": "#7f858a", "rust": "#75523f" },
+  "front": 0,
+  "nodes": [
+    { "type": "box", "pos": [-0.2, 0, 0], "size": [2.2, 0.75, 0.9], "color": "body" },
+    { "type": "box", "pos": [-0.2, 0.75, 0], "size": [2.1, 0.06, 0.8], "color": "dark" },
+    { "type": "box", "pos": [-1, 0.81, -0.15], "size": [0.5, 0.5, 0.45], "color": "body" },
+    {
+      "type": "cylinder",
+      "pos": [0.45, 0.81, 0],
+      "radius": 0.38,
+      "height": 0.16,
+      "sides": 8,
+      "color": "steel"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.45, 0.97, 0],
+      "radius": 0.1,
+      "height": 0.12,
+      "sides": 8,
+      "color": "dark",
+      "collide": false
+    },
+    { "type": "box", "pos": [1.05, 0, 0], "size": [0.3, 0.7, 0.6], "color": "dark" },
+    {
+      "type": "box",
+      "pos": [0.05, 0.86, 0.42],
+      "size": [2.6, 0.1, 0.1],
+      "color": "rust",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.12, 0.865, 0.11],
+      "size": [0.1, 0.09, 0.6],
+      "color": "rust",
+      "collide": false,
+      "yaw": -25
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 0.2, 0.455],
+      "size": [0.5, 0.35, 0.01],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1, 1.31, -0.15],
+      "size": [0.12, 0.05, 0.12],
+      "color": "rust",
+      "collide": false
+    }
+  ]
+}

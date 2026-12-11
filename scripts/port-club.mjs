@@ -107,8 +107,24 @@ export function dockersClub({ C }) {
         { axis: 'x', c: -2.5, at: -2, w: 1.2, y: 0, h: 2.2, door: door('Kitchen') },
         { axis: 'x', c: -2.5, at: 4, w: 1.2, y: 0, h: 2.2, door: door('Cellar') },
         // the restrooms off their passage; the office and kitchen off the back corridor
-        { axis: 'z', c: -11.7, at: -5.5, w: 0.9, y: 0, h: 2.1, door: door('Restroom') },
-        { axis: 'z', c: -11.7, at: -3.5, w: 0.9, y: 0, h: 2.1, door: door('Restroom') },
+        {
+          axis: 'z',
+          c: -11.7,
+          at: -5.5,
+          w: 0.9,
+          y: 0,
+          h: 2.1,
+          door: { ...door('Restroom'), vacancy: true },
+        },
+        {
+          axis: 'z',
+          c: -11.7,
+          at: -3.5,
+          w: 0.9,
+          y: 0,
+          h: 2.1,
+          door: { ...door('Restroom'), vacancy: true },
+        },
         { axis: 'z', c: -7, at: -4.5, w: 1, y: 0, h: 2.1, door: door('Steward') },
         { axis: 'z', c: -5, at: -4.5, w: 1.4, y: 0, h: 2.2 },
         // the lobby into the bar room

@@ -157,3 +157,6 @@ packages/server/src/generated/content.js
 
 # Screenshots from scripts/look.mjs
 look-*.png
+
+# The admin board's log of changes (scripts/admin.mjs)
+.admin/

@@ -190,4 +190,44 @@ describe('loot rules', () => {
     for (const p of json('prefabs')) walk(`prefab ${p.id}`, p.nodes);
     expect(bad).toEqual([]);
   });
+
+  // "Prefabs shouldn't cover their spawns" (the user, 2026-12-10). Port has older ones.
+  it("no loose spot on Calder is inside a shelf's goods or anything else drawn", () => {
+    const prefabs = new Map(json('prefabs').map((p) => [p.id, p]));
+    const turned = ([x, y, z], deg) => {
+      const a = (deg * Math.PI) / 180;
+      const [c, s] = [Math.cos(a), Math.sin(a)];
+      return [x * c + z * s, y, z * c - x * s];
+    };
+    const spots = [];
+    const shapes = [];
+    const walk = (list, at, yaw, where) => {
+      for (const n of list) {
+        // a tilted shape isn't followed
+        if (n.invisible || n.pitch || n.roll) continue;
+        const p = turned(n.pos ?? [0, 0, 0], yaw).map((v, k) => v + at[k]);
+        const y = yaw + (n.yaw ?? 0);
+        const id = n.id ?? where;
+        if (n.nodes) walk(n.nodes, p, y, id);
+        else if (n.type === 'prefab' && !n.oneOf)
+          walk(prefabs.get(n.prefab).nodes, p, y, n.id ?? n.prefab);
+        else if (n.type === 'lootSpawn') spots.push({ p, id: `${where} ${n.id ?? ''}` });
+        else if (n.type === 'box') shapes.push({ p, y, size: n.size, id });
+        else if (n.type === 'cylinder')
+          shapes.push({ p, y, size: [n.radius * 1.6, n.height, n.radius * 1.6], id });
+      }
+    };
+    walk(readContent('maps/calder.json').nodes, [0, 0, 0], 0, 'map');
+    const covered = spots
+      .filter(({ p }) =>
+        shapes.some((b) => {
+          if (b.p[1] >= p[1] + 0.12 || b.p[1] + b.size[1] <= p[1] + 0.03) return false;
+          const [x, , z] = turned([p[0] - b.p[0], 0, p[2] - b.p[2]], -b.y);
+          return Math.abs(x) < b.size[0] / 2 + 0.06 && Math.abs(z) < b.size[2] / 2 + 0.06;
+        }),
+      )
+      .map((s) => `${s.id} at ${s.p.map((v) => v.toFixed(1))}`);
+    expect(spots.length).toBeGreaterThan(100);
+    expect(covered).toEqual([]);
+  });
 });

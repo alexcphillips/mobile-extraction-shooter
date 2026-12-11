@@ -13,6 +13,10 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
 - Each co-op player pays from their own balance.
 - **The server enforces both:** a result that left by a paid exit is charged, and one that breaks an exit's needs (no money, a backpack worn) is refused. The server never loads maps; the content bundle carries each map's exits and their needs.
 
+### Closing a map
+- A map can be switched off or on for everyone without a deploy, from the admin board (`scripts/admin.mjs`). The server refuses new raids there and the menu shows it closed; raids under way carry on.
+- A map still being built (`dev` in its raid file) is closed in the live game until it's switched on.
+
 ## Decisions
 
 - **Paid exits take money from the balance, not cash carried** *(Claude's call, open to change)*: cash found in a raid goes into the balance as the raid ends, so nobody carries cash in, and paying with found cash only would make a paid exit a gamble on loot.

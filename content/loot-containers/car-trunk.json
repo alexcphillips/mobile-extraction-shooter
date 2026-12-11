@@ -5,10 +5,8 @@
   "grid": [4, 3],
   "loot": {
     "tables": {
-      "personal-kit": 0.6,
-      "household": 0.4,
-      "hand-tools": 0.15
+      "car-trunk": 1
     },
-    "empty": 0.4
+    "empty": 0.8
   }
 }

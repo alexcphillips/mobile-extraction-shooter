@@ -148,8 +148,10 @@ const amount = z.number().refine((n) => Number.isFinite(n) && n >= 0, 'must be 0
 
 // The shape of items and grids. What an item's fields must be for its type, and whether
 // it fits where it is, needs the item database: that's checkProfile's job.
+// A field an item has that isn't here (a mark or state of the sim's) is dropped, not
+// refused: refusing would lose everything in a raid's result, the vault included.
 const itemShape: z.ZodType = z.lazy(() =>
-  z.strictObject({
+  z.object({
     item: idSchema,
     count: z.int().min(1),
     durability: amount.optional(),

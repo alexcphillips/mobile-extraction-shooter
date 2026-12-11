@@ -4,45 +4,14 @@
   "name": "Computer parts basic",
   "rolls": [1, 2],
   "items": [
-    {
-      "item": "power-supply-unit",
-      "weight": 1
-    },
-    {
-      "item": "hd-webcam",
-      "weight": 2
-    },
-    {
-      "item": "phase-change-thermal-paste",
-      "weight": 2
-    },
-    {
-      "item": "ram-stick",
-      "weight": 1
-    },
-    {
-      "item": "portable-power-bank",
-      "weight": 4
-    },
-    {
-      "item": "extension-cord",
-      "weight": 3
-    },
-    {
-      "item": "flash-drive",
-      "weight": 2
-    },
-    {
-      "item": "dvd-drive",
-      "weight": 2
-    },
-    {
-      "item": "cpu-fan",
-      "weight": 2
-    },
-    {
-      "item": "mouse",
-      "weight": 2.3
-    }
+    { "item": "power-supply-unit", "weight": 1.2 },
+    { "item": "hd-webcam", "weight": 2 },
+    { "item": "phase-change-thermal-paste", "weight": 2 },
+    { "item": "ram-stick", "weight": 1.2 },
+    { "item": "ssd", "weight": 2 },
+    { "item": "flash-drive", "weight": 2 },
+    { "item": "dvd-drive", "weight": 2 },
+    { "item": "cpu-fan", "weight": 2 },
+    { "item": "mouse", "weight": 1.5 }
   ]
 }

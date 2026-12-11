@@ -31,18 +31,22 @@ export function pavedApron({ id, pos, yaw, span, from, dir, roads, color, top, s
       }),
     );
   const r2 = (v) => Math.round(v * 100) / 100;
+  // Placed to the millimeter and lapped over the next one: a centimeter's rounding left
+  // cracks of grass between turned strips (the user's note, 2026-12-10).
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  const LAP = 0.02;
   const out = [];
   const [X0, X1] = span;
   for (let xa = X0, k = 0; xa < X1 - 0.01; xa += step, k++) {
     const xb = Math.min(X1, xa + step);
     let d = 0;
     while (d < 40 && !(under(W(xa, from + dir * d)) && under(W(xb, from + dir * d)))) d += 0.5;
-    const [mx, mz] = W((xa + xb) / 2, from + (dir * d) / 2);
+    const [mx, mz] = W((xa + xb + (xb < X1 ? LAP : 0)) / 2, from + (dir * d) / 2);
     out.push({
       id: `${id}-${k + 1}`,
       type: 'box',
-      pos: [r2(mx), 0, r2(mz)],
-      size: [r2(xb - xa), r2(top - 0.01), r2(d)],
+      pos: [r3(mx), 0, r3(mz)],
+      size: [r2(xb - xa + (xb < X1 ? LAP : 0)), r2(top - 0.01), r2(d)],
       yaw: r2(yaw),
       color,
       collide: false,

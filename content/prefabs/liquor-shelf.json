@@ -15,10 +15,30 @@
     "label": "#e2d8bf"
   },
   "nodes": [
-    { "type": "box", "pos": [0, 0, 0], "size": [2.4, 0.16, 0.62], "color": "wood-dark" },
-    { "type": "box", "pos": [-1.17, 0.16, 0], "size": [0.06, 1.74, 0.6], "color": "wood" },
-    { "type": "box", "pos": [1.17, 0.16, 0], "size": [0.06, 1.74, 0.6], "color": "wood" },
-    { "type": "box", "pos": [0, 0.16, 0], "size": [2.28, 1.74, 0.04], "color": "wood-dark" },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.4, 0.16, 0.62],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-1.17, 0.16, 0],
+      "size": [0.06, 1.74, 0.6],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [1.17, 0.16, 0],
+      "size": [0.06, 1.74, 0.6],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0],
+      "size": [2.28, 1.74, 0.04],
+      "color": "wood-dark"
+    },
     {
       "type": "box",
       "pos": [0, 1.9, 0],
@@ -26,9 +46,24 @@
       "color": "wood",
       "collide": false
     },
-    { "type": "box", "pos": [0, 0.57, 0], "size": [2.28, 0.03, 0.58], "color": "wood" },
-    { "type": "box", "pos": [0, 1.01, 0], "size": [2.28, 0.03, 0.58], "color": "wood" },
-    { "type": "box", "pos": [0, 1.43, 0], "size": [2.28, 0.03, 0.58], "color": "wood" },
+    {
+      "type": "box",
+      "pos": [0, 0.57, 0],
+      "size": [2.28, 0.03, 0.58],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.01, 0],
+      "size": [2.28, 0.03, 0.58],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.43, 0],
+      "size": [2.28, 0.03, 0.58],
+      "color": "wood"
+    },
     {
       "type": "box",
       "pos": [-0.714, 0.16, 0.2],
@@ -340,48 +375,6 @@
     {
       "type": "box",
       "pos": [-0.429, 1.1, 0.259],
-      "size": [0.088, 0.08, 0.008],
-      "color": "label",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.143, 1.04, 0.2],
-      "size": [0.11, 0.2, 0.11],
-      "color": "green",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.143, 1.24, 0.2],
-      "size": [0.045, 0.07, 0.045],
-      "color": "green",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-0.143, 1.1, 0.259],
-      "size": [0.088, 0.08, 0.008],
-      "color": "label",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.143, 1.04, 0.2],
-      "size": [0.11, 0.2, 0.11],
-      "color": "amber",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.143, 1.24, 0.2],
-      "size": [0.045, 0.07, 0.045],
-      "color": "amber",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.143, 1.1, 0.259],
       "size": [0.088, 0.08, 0.008],
       "color": "label",
       "collide": false

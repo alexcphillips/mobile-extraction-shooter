@@ -216,14 +216,14 @@ Then the user: final extractions. Port's quests are QC-4 and QC-5, under Quests.
 ## Port notes (planned 2026-12-10 with the user)
 The user's play-test notes in `content/notes/port.json`, by session; each session lists its note ids (without `note-`). Query them with `node -e`, and delete each note from the file when it's done.
 
-- [ ] **PN-20. Ferry Terminal** (9 notes). Conveyor cubes become searchable suitcases, fewer of them; billboards out; two rooms get a purpose (one leads to a key room).
-  - **Notes:** `9b2ab07a`, `4ca5cb1d`, `f16a6ab0`, `7518abfa`, `e895b409`, `77505794`, `2da90550`, `60a50913`, `9673c8b0`
-- [ ] **PN-21. Back Lane and Harbor Plot** (12 notes). Two are compliments: put the Smokehouse stairs (rampy, no pocket left) in the docs as a good example, and clear both.
-  - **Notes:** `a27e1d0e`, `d9a70f53`, `1fec4349`, `7e6c31d8`, `c6c6c389`, `1be493a6`, `a8ed4847`, `44866e83`, `78d89d27`, `7bb518c9`, `fb67c07e`, `042fbbcf`
-- [ ] **PN-22. Coast Guard and odds and ends** (12 notes). Boxcars: the quest ones fully open, the rest partly. Cash Van: if its safe and jewelry case share loot tables, give the van its own so the others keep their odds.
-  - **Notes:** `1db7fc36`, `a8d20685`, `e959ffb8`, `33b760d4`, `060b17cc`, `9cafe2d0`, `6cdf4903`, `9627f956`, `253bffd7`, `ecd476c0`, `e6e9458b`, `1be8d6be`
+- [ ] **PN-22. Coast Guard and odds and ends** (10 notes). Boxcars: the quest ones fully open, the rest partly.
+  - **Notes:** `1db7fc36`, `a8d20685`, `e959ffb8`, `33b760d4`, `060b17cc`, `9cafe2d0`, `6cdf4903`, `9627f956`, `253bffd7`, `1be8d6be`
 - [ ] **PN-23. Two building upgrades** (2 notes). The house by the rail yard and the Pilot Station, to the fish store's standard (exteriors.md). Floorplans to the user first.
   - **Notes:** `1af3e6ac`, `3d4947e7`
+- [ ] **PN-30. Ferry Terminal and its annex** (10 notes). The annex: its outside, floor color, big empty room, and one door swapped for another (the blocked one goes). The terminal: the empty room, the hall's odd end, the unreadable billboard prefab, and a review of its outside against the fish store. Floorplan of the rooms to the user first.
+  - **Notes:** `8686386e`, `0e7771d5`, `7fbbb9cb`, `ef1b78fd`, `b63bfa7a`, `2968540c`, `63b33e9f`, `ee2385a9`, `bffe16b7`, `7f756b58`
+- [ ] **PN-31. East-side offices and guard booths** (6 notes). The berth shed's office, the Tug Base's empty room, the Container Yard's customs inspection (inside and out) and its offices. The guard booth prefab, inside and out, every copy: coat hooks clear of the windows holding none to two guard jackets, on a new loot table.
+  - **Notes:** `a4460e37`, `c032b7e8`, `ca5bc690`, `931f4ffc`, `e05e58e3`, `85d56676`
 
 ## Dorms interior (planned 2026-12-10 with the user)
 

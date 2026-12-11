@@ -76,7 +76,7 @@
     {
       "type": "box",
       "pos": [0, 0.31, -2.1],
-      "size": [2.2, 0.35, 0.3],
+      "size": [2.8, 0.35, 0.3],
       "color": "frame",
       "collide": false
     },
@@ -97,7 +97,7 @@
     {
       "type": "box",
       "pos": [0, 0.31, 2.1],
-      "size": [2.2, 0.35, 0.3],
+      "size": [2.8, 0.35, 0.3],
       "color": "frame",
       "collide": false
     },
@@ -128,7 +128,7 @@
     },
     {
       "type": "box",
-      "pos": [0.6, 1.9, 3.02],
+      "pos": [0.6, 1.4, 2.615],
       "size": [0.4, 0.4, 0.02],
       "color": "placard",
       "collide": false

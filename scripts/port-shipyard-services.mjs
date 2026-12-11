@@ -74,6 +74,29 @@ export function shipyardServices({ C }) {
     collide: false,
   });
 
+  // the workshop's red-oxide band under their eaves, and ribbed sheet, clear of the doors
+  for (const [k, x1, z0, z1, top, door, louvre] of [
+    ['air', 72.4, -14.1, -1.9, 4.2, -5, null],
+    ['gas', 71.4, 1.9, 10.1, 3.6, 7, [2.6, 5.8]],
+  ]) {
+    n.push(ided(`ss-band-${k}-e`, drawn(x1, z0, x1 + 0.05, z1, top - 0.3, top, '#7d4636')));
+    for (let z = z0 + 0.6, j = 1; z < z1 - 0.3; z += 1, j++) {
+      if (Math.abs(z - door) < 0.9 || (louvre && z > louvre[0] && z < louvre[1])) continue;
+      n.push(
+        ided(
+          `ss-rib-${k}-${j}`,
+          drawn(x1, z - 0.04, x1 + 0.04, z + 0.04, 0.6, top - 0.3, '#66757c'),
+        ),
+      );
+    }
+  }
+  n.push(ided('ss-band-air-n', drawn(66.3, -14.15, 72.4, -14.1, 3.9, 4.2, '#7d4636')));
+  n.push(ided('ss-base-air-n', drawn(66.3, -14.15, 72.4, -14.1, 0, 0.6, dark)));
+  for (let x = 67, j = 1; x < 72; x += 1, j++)
+    n.push(
+      ided(`ss-rib-air-n-${j}`, drawn(x - 0.04, -14.14, x + 0.04, -14.1, 0.6, 3.9, '#66757c')),
+    );
+
   // ---- inside the compressor house: two compressors, the receiver, the switchgear
   n.push(place('ss-compressor-1', 'refrigeration-compressor', 68.2, -11));
   n.push(place('ss-compressor-2', 'refrigeration-compressor', 68.2, -7));

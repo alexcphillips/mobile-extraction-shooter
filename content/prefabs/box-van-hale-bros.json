@@ -604,6 +604,22 @@
       "color": "stripe",
       "pitch": 45,
       "collide": false
+    },
+    {
+      "type": "prefab",
+      "id": "find",
+      "prefab": "duffle-bag",
+      "pos": [0.45, 0.97, 0.9],
+      "yaw": 78,
+      "oneOf": {
+        "prefabs": {
+          "duffle-bag": 2,
+          "toolbox": 2,
+          "ems-bag": 0.7,
+          "footlocker": 1
+        },
+        "empty": 5.7
+      }
     }
   ]
 }

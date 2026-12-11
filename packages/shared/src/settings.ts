@@ -173,6 +173,8 @@ const settingsObject = z.object({
   /** Look speed while aiming, as a fraction of the normal speed. */
   aimSensitivity: range(0.2, 1.5, 0.6),
   invertY: z.boolean().catch(false),
+  /** Leaving the stash sorts every page by type (the Sort menu's checkbox). */
+  autoSort: z.boolean().catch(false),
   /**
    * A controller rumbles on firing, being hit and explosions (CP-3, 2026-11-08). On by
    * default; falls back on its own, so no format bump.

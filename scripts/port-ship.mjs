@@ -1777,13 +1777,6 @@ export function shipNodes({ C, BED, rand }) {
       spotLoot: { tables: { documents: 1, electronics: 0.3 } },
     });
     put('filing-cabinet', 495.4, 146.2, 'office-files-1', -90, a);
-    put('office-safe', 486.7, 148.9, 'office-safe', 90, a, {
-      loot: {
-        container: 'office-safe',
-        searched: 'office-safe-open',
-        mix: { tables: { 'cash-room-safe': 1, documents: 0.4 }, each: true },
-      },
-    });
     loose('key-office', 493.6, a + 0.76, 142.4, {
       lootTable: CAPTAIN_KEY,
       oneOf: 'cm-captain-key',
@@ -1814,8 +1807,8 @@ export function shipNodes({ C, BED, rand }) {
       () => put('hanging-jacket', 487, 149.49, 'cabin-2-jacket', 180, b),
     ]);
     cabin('cabin-3', [474, 152.4, 481.5, 161], [475.0, 159.9, 0], [478.5, 160.65, 180], b);
-    put('store-shelf', 486.2, 160.4, 'bond-shelf-1', 180, b);
-    put('store-shelf', 488.4, 156.2, 'bond-shelf-2', -90, b);
+    put('bond-shelf', 486.2, 160.4, 'bond-shelf-1', 180, b);
+    put('bond-shelf', 488.4, 156.2, 'bond-shelf-2', -90, b);
     put('crate-pallet', 482.6, 159.6, 'bond-cases', 0, b);
     put('footlocker', 482.6, 154.2, 'bond-footlocker', 90, b, {
       loot: {
@@ -1833,26 +1826,13 @@ export function shipNodes({ C, BED, rand }) {
       chance: 0.5,
     });
     loose('bond-luxury', 484.6, b, 159.2, { lootTable: 'luxuries', chance: 0.5 });
-    // C deck: the officers. The captain's cabin (locked): his desk and safe, his bed, his bar.
+    // C deck: the officers. The captain's cabin (locked): his desk, his bed, his bar.
     put('executive-desk', 478.5, 144.2, 'captain-desk', 180, c, {
       spotLoot: { tables: { intel: 1, documents: 0.6 } },
     });
     put('office-chair', 478.5, 142.9, 'captain-chair', 0, c);
-    put('office-safe', 474.6, 142.0, 'captain-safe', 90, c, {
-      loot: {
-        container: 'office-safe',
-        searched: 'office-safe-open',
-        mix: {
-          tables: {
-            'cash-room-safe': 1,
-            'high-value': 0.2,
-            'safe-jewelry': 0.1,
-            [CITADEL_KEY]: 0.25,
-          },
-          each: true,
-        },
-      },
-    });
+    // the citadel's other key, on his desk
+    loose('captain-key', 478.5, c + 0.76, 144.2, { lootTable: CITADEL_KEY, chance: 0.25 });
     put('bed-double', 480.6, 148.2, 'captain-bed', 90, c);
     put('wardrobe', 474.5, 147.9, 'captain-wardrobe', 90, c);
     put('briefcase', 476.6, 148.9, 'captain-briefcase', 0, c);
@@ -2055,7 +2035,7 @@ function captainNodes() {
 }
 
 /** Hold cargo: building and industrial stock, now and then something worth the trip. */
-const CARGO_MIX = {
+export const CARGO_MIX = {
   tables: { industrial: 1, 'rail-cargo': 0.6, 'legendary-industrial': 0.04 },
   each: true,
 };

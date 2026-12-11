@@ -58,7 +58,12 @@ export function harborPlot({ C }) {
   out.push(prefab('car', -13, -0.9, { id: 'plot-lockup-car' }));
   out.push(prefab('tool-chest', -15.9, -3.4, { id: 'plot-lockup-tools', yaw: 90 }));
   out.push(prefab('metal-shelving', -3.6, -1, { id: 'plot-lockup-shelf', yaw: -90 }));
-  out.push(prefab('metal-desk', -8.3, -1.2, { id: 'plot-lockup-desk', yaw: 90 }));
+  out.push(prefab('duffle-bag', -15.95, 1.35, { id: 'plot-lockup-duffle', yaw: 75 }));
+  // the store: firewood racked along the far wall, split here
+  out.push(prefab('firewood-rack', -9.1, -1.75, { id: 'plot-lockup-wood-1', yaw: 90 }));
+  out.push(prefab('firewood-rack-low', -9.1, 0.25, { id: 'plot-lockup-wood-2', yaw: 90 }));
+  out.push(prefab('firewood-rack-low', -5.4, -2.82, { id: 'plot-lockup-wood-3' }));
+  out.push(prefab('chopping-block', -4.2, 0.7, { id: 'plot-lockup-block', yaw: -35 }));
 
   // The café (x 6.5..15.5, z −2.5..5): the door east to the south road, the back door west to
   // the garden, a wide window to the south.

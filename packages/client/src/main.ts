@@ -328,6 +328,7 @@ async function runGame(
       tags: r.tags,
       minLevel: r.minLevel,
       region: r.region,
+      dev: r.dev,
     }));
   const play = (
     raid: string,
@@ -396,6 +397,16 @@ async function runGame(
     try {
       started = await startServerRaid(choice.raid);
     } catch (err) {
+      if (err instanceof AccountError && err.code === 'raid-closed') {
+        await (
+          await accountUi()
+        ).showMessage(byId('account'), {
+          title: 'Map closed',
+          text: [`${loadRaid(choice.raid).name} is closed for now. Pick another map.`],
+          button: 'Back to the menu',
+        });
+        continue;
+      }
       if (!(err instanceof AccountError && err.code === 'offline')) throw err;
       await noConnection('Try again');
       continue;

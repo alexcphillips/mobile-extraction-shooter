@@ -10,6 +10,7 @@ const STATUS = {
   locked: 429,
   'in-raid': 409,
   'raid-over': 409,
+  'raid-closed': 409,
   stale: 409,
   'not-found': 404,
 } as const satisfies Record<ApiErrorCode, number>;

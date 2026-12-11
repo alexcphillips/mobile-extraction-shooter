@@ -1,0 +1,104 @@
+{
+  "formatVersion": 3,
+  "id": "loot-backpack-open",
+  "name": "Backpack (searched)",
+  "tags": ["home"],
+  "colors": {
+    "fabric": "#4a5560",
+    "fabric-dark": "#38414a",
+    "strap": "#23262a",
+    "zip": "#9aa0a4",
+    "bottle": "#7d8f86",
+    "inside": "#1b1d20"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.4, 0.5, 0.24],
+      "color": "fabric",
+      "top": [0.34, 0.18],
+      "bulge": [0.02, 0.02, 0, 0.02, 0.01, 0.03],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, 0.15],
+      "size": [0.28, 0.24, 0.1],
+      "color": "fabric-dark",
+      "top": [0.24, 0.07],
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.21, 0.2],
+      "size": [0.2, 0.012, 0.006],
+      "color": "zip",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 0.04, 0],
+      "size": [0.07, 0.2, 0.16],
+      "color": "fabric-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 0.04, 0],
+      "size": [0.07, 0.2, 0.16],
+      "color": "fabric-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.06, -0.125],
+      "size": [0.06, 0.4, 0.03],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.06, -0.125],
+      "size": [0.06, 0.4, 0.03],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.09, 0.12, 0.135],
+      "size": [0.03, 0.36, 0.02],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.09, 0.12, 0.135],
+      "size": [0.03, 0.36, 0.02],
+      "color": "strap",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.04, 0],
+      "size": [0.05, 0.22, 0.07],
+      "color": "bottle",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.505, 0],
+      "size": [0.28, 0.012, 0.13],
+      "color": "inside",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, 0.17],
+      "size": [0.34, 0.03, 0.2],
+      "color": "fabric-dark",
+      "pitch": 50,
+      "collide": false
+    }
+  ]
+}

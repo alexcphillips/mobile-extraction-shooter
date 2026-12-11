@@ -12945,9 +12945,9 @@
                   "size": [21.9, 7, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": 6.95, "width": 2.2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" },
-                    { "along": 0.95, "width": 2.2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" },
-                    { "along": -5.05, "width": 2.2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" }
+                    { "along": 4.75, "width": 2.2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" },
+                    { "along": -0.25, "width": 2.2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" },
+                    { "along": -5.25, "width": 2.2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" }
                   ]
                 },
                 {
@@ -13048,22 +13048,22 @@
                 {
                   "id": "hotel-slab-1",
                   "type": "box",
-                  "pos": [186, 3.45, 84.675],
-                  "size": [52.2, 0.3, 1.55],
+                  "pos": [186, 3.45, 84],
+                  "size": [52.2, 0.3, 0.2],
                   "color": "#a98f5c"
                 },
                 {
                   "id": "hotel-slab-2",
                   "type": "box",
-                  "pos": [184.835, 3.45, 87.265],
-                  "size": [49.87, 0.3, 3.63],
+                  "pos": [184.175, 3.45, 86.59],
+                  "size": [48.55, 0.3, 4.98],
                   "color": "#a98f5c"
                 },
                 {
                   "id": "hotel-slab-3",
                   "type": "box",
-                  "pos": [211.985, 3.45, 87.265],
-                  "size": [0.23, 0.3, 3.63],
+                  "pos": [212, 3.45, 86.59],
+                  "size": [0.2, 0.3, 4.98],
                   "color": "#a98f5c"
                 },
                 {
@@ -13083,50 +13083,50 @@
                 {
                   "id": "hotel-slab-6",
                   "type": "box",
-                  "pos": [198.4975, 3.45, 89.19],
-                  "size": [22.545, 0.3, 0.22],
+                  "pos": [197.8375, 3.45, 89.19],
+                  "size": [21.225, 0.3, 0.22],
                   "color": "#a98f5c"
                 },
                 {
                   "id": "hotel-slab-7",
                   "type": "box",
-                  "pos": [211.985, 3.45, 89.19],
-                  "size": [0.23, 0.3, 0.22],
+                  "pos": [212, 3.45, 89.19],
+                  "size": [0.2, 0.3, 0.22],
                   "color": "#a98f5c"
                 },
                 {
                   "id": "hotel-slab-8",
                   "type": "box",
-                  "pos": [172.3, 3.45, 90.51],
-                  "size": [24.8, 0.3, 2.42],
+                  "pos": [172.3, 3.45, 90.43],
+                  "size": [24.8, 0.3, 2.26],
                   "color": "#a98f5c"
                 },
                 {
                   "id": "hotel-slab-9",
                   "type": "box",
-                  "pos": [198.535, 3.45, 90.51],
-                  "size": [22.47, 0.3, 2.42],
+                  "pos": [197.875, 3.45, 90.43],
+                  "size": [21.15, 0.3, 2.26],
                   "color": "#a98f5c"
                 },
                 {
                   "id": "hotel-slab-10",
                   "type": "box",
-                  "pos": [211.985, 3.45, 90.51],
-                  "size": [0.23, 0.3, 2.42],
+                  "pos": [212, 3.45, 90.43],
+                  "size": [0.2, 0.3, 2.26],
                   "color": "#a98f5c"
                 },
                 {
                   "id": "hotel-slab-11",
                   "type": "box",
-                  "pos": [172.3, 3.45, 93.36],
-                  "size": [24.8, 0.3, 3.28],
+                  "pos": [172.3, 3.45, 93.28],
+                  "size": [24.8, 0.3, 3.44],
                   "color": "#a98f5c"
                 },
                 {
                   "id": "hotel-slab-12",
                   "type": "box",
-                  "pos": [199.7, 3.45, 93.36],
-                  "size": [24.8, 0.3, 3.28],
+                  "pos": [199.7, 3.45, 93.28],
+                  "size": [24.8, 0.3, 3.44],
                   "color": "#a98f5c"
                 },
                 {
@@ -13153,69 +13153,45 @@
                 {
                   "id": "hotel-carpet-1",
                   "type": "box",
-                  "pos": [186, 3.75, 84.775],
-                  "size": [51.8, 0.02, 1.35],
+                  "pos": [184.275, 3.75, 86.6],
+                  "size": [48.35, 0.02, 5],
                   "color": "#34425a",
                   "collide": false
                 },
                 {
                   "id": "hotel-carpet-2",
                   "type": "box",
-                  "pos": [184.935, 3.75, 87.275],
-                  "size": [49.67, 0.02, 3.65],
+                  "pos": [172.3, 3.75, 90.33],
+                  "size": [24.4, 0.02, 2.46],
                   "color": "#34425a",
                   "collide": false
                 },
                 {
                   "id": "hotel-carpet-3",
                   "type": "box",
-                  "pos": [211.885, 3.75, 87.275],
-                  "size": [0.03, 0.02, 3.65],
+                  "pos": [197.975, 3.75, 90.33],
+                  "size": [20.95, 0.02, 2.46],
                   "color": "#34425a",
                   "collide": false
                 },
                 {
                   "id": "hotel-carpet-4",
                   "type": "box",
-                  "pos": [172.3, 3.75, 90.41],
-                  "size": [24.4, 0.02, 2.62],
+                  "pos": [172.3, 3.75, 93.38],
+                  "size": [24.4, 0.02, 3.64],
                   "color": "#34425a",
                   "collide": false
                 },
                 {
                   "id": "hotel-carpet-5",
                   "type": "box",
-                  "pos": [198.635, 3.75, 90.41],
-                  "size": [22.27, 0.02, 2.62],
+                  "pos": [199.7, 3.75, 93.38],
+                  "size": [24.4, 0.02, 3.64],
                   "color": "#34425a",
                   "collide": false
                 },
                 {
                   "id": "hotel-carpet-6",
-                  "type": "box",
-                  "pos": [211.885, 3.75, 90.41],
-                  "size": [0.03, 0.02, 2.62],
-                  "color": "#34425a",
-                  "collide": false
-                },
-                {
-                  "id": "hotel-carpet-7",
-                  "type": "box",
-                  "pos": [172.3, 3.75, 93.46],
-                  "size": [24.4, 0.02, 3.48],
-                  "color": "#34425a",
-                  "collide": false
-                },
-                {
-                  "id": "hotel-carpet-8",
-                  "type": "box",
-                  "pos": [199.7, 3.75, 93.46],
-                  "size": [24.4, 0.02, 3.48],
-                  "color": "#34425a",
-                  "collide": false
-                },
-                {
-                  "id": "hotel-carpet-9",
                   "type": "box",
                   "pos": [186, 3.75, 97.55],
                   "size": [51.8, 0.02, 4.7],
@@ -13276,9 +13252,9 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "dorm-stair-core",
-                  "pos": [210.82, 0.15, 85.6],
-                  "id": "hotel-staff-stair"
+                  "prefab": "collapsed-floor",
+                  "pos": [210.15, 0.15, 85.9],
+                  "id": "hotel-fallen-floor"
                 },
                 {
                   "type": "box",
@@ -14991,7 +14967,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [159.85, 1.17, 104],
+                  "pos": [159.85, 1.17, 106.2],
                   "size": [0.1, 0.18, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
@@ -14999,7 +14975,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [159.85, 5.15, 104],
+                  "pos": [159.85, 5.15, 106.2],
                   "size": [0.1, 0.22, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
@@ -15007,7 +14983,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [159.85, 1.17, 110],
+                  "pos": [159.85, 1.17, 111.2],
                   "size": [0.1, 0.18, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
@@ -15015,7 +14991,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [159.85, 5.15, 110],
+                  "pos": [159.85, 5.15, 111.2],
                   "size": [0.1, 0.22, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
@@ -15023,7 +14999,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [159.85, 1.17, 116],
+                  "pos": [159.85, 1.17, 116.2],
                   "size": [0.1, 0.18, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
@@ -15031,7 +15007,7 @@
                 },
                 {
                   "type": "box",
-                  "pos": [159.85, 5.15, 116],
+                  "pos": [159.85, 5.15, 116.2],
                   "size": [0.1, 0.22, 2.6],
                   "color": "#2b2d31",
                   "collide": false,
@@ -15182,7 +15158,15 @@
                   "prefab": "folding-table-set",
                   "pos": [193, 0.15, 90.6],
                   "id": "hotel-f9-folding-table-set",
-                  "yaw": 180
+                  "yaw": 180,
+                  "spotLoot": {
+                    "tables": {
+                      "electronics": 1,
+                      "personal-kit": 0.8,
+                      "documents": 0.2,
+                      "medical": 0.2
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -15201,12 +15185,6 @@
                 {
                   "type": "prefab",
                   "prefab": "registration-screen",
-                  "pos": [163, 0.15, 106.5],
-                  "id": "hotel-f12-registration-screen"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "registration-screen",
                   "pos": [169.6, 0.15, 107.4],
                   "id": "hotel-f13-registration-screen"
                 },
@@ -15221,27 +15199,36 @@
                   "prefab": "folding-table-set",
                   "pos": [163, 0.15, 108.4],
                   "id": "hotel-f15-folding-table-set",
-                  "yaw": 180
+                  "yaw": 180,
+                  "spotLoot": {
+                    "tables": {
+                      "electronics": 1,
+                      "personal-kit": 0.8,
+                      "documents": 0.2,
+                      "medical": 0.2
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table-set",
                   "pos": [171, 0.15, 109.4],
                   "id": "hotel-f16-folding-table-set",
-                  "yaw": 180
+                  "yaw": 180,
+                  "spotLoot": {
+                    "tables": {
+                      "electronics": 1,
+                      "personal-kit": 0.8,
+                      "documents": 0.2,
+                      "medical": 0.2
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "registration-screen",
                   "pos": [166.4, 0.15, 112],
                   "id": "hotel-f17-registration-screen",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "registration-screen",
-                  "pos": [166.4, 0.15, 114.6],
-                  "id": "hotel-f18-registration-screen",
                   "yaw": 90
                 },
                 {
@@ -15262,7 +15249,15 @@
                   "type": "prefab",
                   "prefab": "folding-table-set",
                   "pos": [170.6, 0.15, 115.2],
-                  "id": "hotel-f21-folding-table-set"
+                  "id": "hotel-f21-folding-table-set",
+                  "spotLoot": {
+                    "tables": {
+                      "electronics": 1,
+                      "personal-kit": 0.8,
+                      "documents": 0.2,
+                      "medical": 0.2
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -15284,12 +15279,6 @@
                   "pos": [171.8, 0.15, 118.6],
                   "id": "hotel-f24-wood-pallet-boxes",
                   "yaw": 4
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "registration-screen",
-                  "pos": [171.4, 0.15, 117.2],
-                  "id": "hotel-f25-registration-screen"
                 },
                 {
                   "type": "prefab",
@@ -15431,7 +15420,7 @@
                 {
                   "type": "prefab",
                   "prefab": "notice-board",
-                  "pos": [204.2, 1.15, 112.88],
+                  "pos": [204.2, 0.15, 112.88],
                   "id": "hotel-f46-notice-board",
                   "yaw": 180
                 },
@@ -15594,7 +15583,13 @@
                   "type": "prefab",
                   "prefab": "folding-table-set",
                   "pos": [162, 3.75, 93.6],
-                  "id": "hotel-f69-folding-table-set"
+                  "id": "hotel-f69-folding-table-set",
+                  "spotLoot": {
+                    "tables": {
+                      "intel": 1,
+                      "electronics": 1
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -15613,7 +15608,7 @@
                 {
                   "type": "prefab",
                   "prefab": "notice-board",
-                  "pos": [172.88, 4.85, 89],
+                  "pos": [172.88, 3.75, 89],
                   "id": "hotel-f72-notice-board",
                   "yaw": -90
                 },
@@ -15661,7 +15656,15 @@
                   "prefab": "folding-table-set",
                   "pos": [176.2, 3.75, 91.4],
                   "id": "hotel-f79-folding-table-set",
-                  "yaw": 90
+                  "yaw": 90,
+                  "spotLoot": {
+                    "tables": {
+                      "electronics": 1,
+                      "personal-kit": 0.8,
+                      "documents": 0.2,
+                      "medical": 0.2
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -15692,13 +15695,15 @@
                   "prefab": "folding-table-set",
                   "pos": [190.4, 3.75, 91.2],
                   "id": "hotel-f84-folding-table-set",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "registration-screen",
-                  "pos": [189.6, 3.75, 93.6],
-                  "id": "hotel-f85-registration-screen"
+                  "yaw": 90,
+                  "spotLoot": {
+                    "tables": {
+                      "electronics": 1,
+                      "personal-kit": 0.8,
+                      "documents": 0.2,
+                      "medical": 0.2
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -15729,7 +15734,13 @@
                   "prefab": "folding-table-set",
                   "pos": [200.6, 3.75, 91.2],
                   "id": "hotel-f90-folding-table-set",
-                  "yaw": 180
+                  "yaw": 180,
+                  "spotLoot": {
+                    "tables": {
+                      "electronics": 1,
+                      "ammo": 0.4
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -15839,7 +15850,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "hotel-f2-luggage-cart-loot",
-                  "pos": [182.2, 0.82, 86],
+                  "pos": [182.39, 1.02, 85.93],
                   "mix": {
                     "tables": {
                       "personal-kit": 1,
@@ -15852,7 +15863,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "hotel-f44-luggage-cart-loot",
-                  "pos": [206.8, 0.82, 88],
+                  "pos": [206.83, 1.02, 87.8],
                   "mix": {
                     "tables": {
                       "personal-kit": 1,
@@ -15865,7 +15876,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "hotel-f52-luggage-cart-loot",
-                  "pos": [208.6, 0.82, 104.4],
+                  "pos": [208.7, 1.02, 104.23],
                   "mix": {
                     "tables": {
                       "personal-kit": 1,
@@ -15903,45 +15914,6 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f15-folding-table-set-loot",
-                  "pos": [163, 0.91, 108.4],
-                  "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "documents": 0.4,
-                      "medical": 0.4
-                    }
-                  },
-                  "chance": 0.7
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "hotel-f16-folding-table-set-loot",
-                  "pos": [171, 0.91, 109.4],
-                  "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "documents": 0.4,
-                      "medical": 0.4
-                    }
-                  },
-                  "chance": 0.7
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "hotel-f21-folding-table-set-loot",
-                  "pos": [170.6, 0.91, 115.2],
-                  "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "documents": 0.4,
-                      "medical": 0.4
-                    }
-                  },
-                  "chance": 0.7
-                },
-                {
-                  "type": "lootSpawn",
                   "id": "hotel-f55-bar-counter-loot",
                   "pos": [209.6, 1.27, 119.79],
                   "lootTable": "bar",
@@ -15956,32 +15928,9 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-f94-loot",
-                  "pos": [200.6, 4.51, 91.2],
-                  "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "ammo": 0.4
-                    }
-                  },
-                  "chance": 0.6
-                },
-                {
-                  "type": "lootSpawn",
                   "id": "hotel-f70-loot",
                   "pos": [166.4, 4.72, 89.4],
                   "lootTable": "intel"
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "hotel-f73-loot",
-                  "pos": [162, 4.51, 93.6],
-                  "mix": {
-                    "tables": {
-                      "intel": 1,
-                      "electronics": 1
-                    }
-                  }
                 },
                 {
                   "type": "lootSpawn",
@@ -15995,32 +15944,6 @@
                     }
                   },
                   "chance": 0.9
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "hotel-f79-folding-table-set-loot",
-                  "pos": [176.2, 4.51, 91.4],
-                  "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "documents": 0.4,
-                      "medical": 0.4
-                    }
-                  },
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "hotel-f84-folding-table-set-loot",
-                  "pos": [190.4, 4.51, 91.2],
-                  "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "documents": 0.4,
-                      "medical": 0.4
-                    }
-                  },
-                  "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
@@ -16325,59 +16248,34 @@
                 {
                   "type": "prefab",
                   "prefab": "barrier-block",
-                  "pos": [185.2, 0.15, 115.6],
+                  "pos": [179.2, 0.15, 119],
                   "id": "hotel-court-33-barrier-block"
                 },
                 {
                   "type": "prefab",
                   "prefab": "barrier-block",
-                  "pos": [186.6, 0.15, 115.6],
-                  "id": "hotel-court-34-barrier-block"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "barrier-block",
-                  "pos": [188, 0.15, 115.6],
-                  "id": "hotel-court-35-barrier-block"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "barrier-block",
-                  "pos": [179.2, 0.15, 119],
-                  "id": "hotel-court-36-barrier-block"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "barrier-block",
                   "pos": [180.6, 0.15, 119],
-                  "id": "hotel-court-37-barrier-block"
+                  "id": "hotel-court-34-barrier-block"
                 },
                 {
                   "type": "prefab",
                   "prefab": "sandbag-wall",
                   "pos": [190.6, 0.15, 118.4],
-                  "id": "hotel-court-38-sandbag-wall"
+                  "id": "hotel-court-35-sandbag-wall"
                 },
                 {
                   "type": "prefab",
                   "prefab": "sandbag-wall",
                   "pos": [192.6, 0.15, 107.6],
-                  "id": "hotel-court-39-sandbag-wall",
+                  "id": "hotel-court-36-sandbag-wall",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "luggage-cart",
                   "pos": [178.2, 0.15, 103.4],
-                  "id": "hotel-court-40-luggage-cart",
+                  "id": "hotel-court-37-luggage-cart",
                   "yaw": 30
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "crate-pallet",
-                  "pos": [178.4, 0.15, 106.8],
-                  "id": "hotel-court-41-crate-pallet",
-                  "yaw": 90
                 }
               ]
             },
@@ -22436,20 +22334,12 @@
                 {
                   "id": "office-wall-10",
                   "type": "wall",
-                  "pos": [160, 7.35, 196],
-                  "size": [40.2, 3.4, 0.2],
+                  "pos": [145.5, 7.35, 207],
+                  "size": [10.8, 3.4, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": -18, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -14.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -11, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -6.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -3, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 0.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 4, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 7.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 11, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 16.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" }
+                    { "along": -2.9, "width": 1.6, "bottom": 0, "top": 2.4 },
+                    { "along": 3.1, "width": 1.6, "bottom": 0, "top": 2.4 }
                   ]
                 },
                 {
@@ -22463,6 +22353,26 @@
                 {
                   "id": "office-wall-12",
                   "type": "wall",
+                  "pos": [160, 7.35, 196],
+                  "size": [40.2, 3.4, 0.2],
+                  "color": "#5a6066",
+                  "openings": [
+                    { "along": -18.4, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
+                    { "along": -16.1, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
+                    { "along": -12.6, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
+                    { "along": -10.4, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
+                    { "along": -6.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
+                    { "along": -3, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
+                    { "along": 0.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
+                    { "along": 4, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
+                    { "along": 7.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
+                    { "along": 11, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
+                    { "along": 16.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" }
+                  ]
+                },
+                {
+                  "id": "office-wall-13",
+                  "type": "wall",
                   "pos": [165.5, 7.35, 208],
                   "size": [28.8, 3.4, 0.2],
                   "color": "#cfd2d0",
@@ -22473,19 +22383,19 @@
                   ]
                 },
                 {
-                  "id": "office-wall-13",
+                  "id": "office-wall-14",
                   "type": "wall",
                   "pos": [155.5, 7.35, 222],
                   "size": [30.8, 3.4, 0.2],
                   "color": "#cfd2d0",
                   "openings": [
-                    { "along": -13, "width": 1.4, "bottom": 0, "top": 2.2 },
+                    { "along": 5.5, "width": 11.8, "bottom": 0, "top": 3.4 },
                     { "along": -2.5, "width": 2, "bottom": 0, "top": 2.4 },
                     { "along": 13.5, "width": 2, "bottom": 0, "top": 2.4 }
                   ]
                 },
                 {
-                  "id": "office-wall-14",
+                  "id": "office-wall-15",
                   "type": "wall",
                   "pos": [160, 7.35, 228],
                   "size": [40.2, 3.4, 0.2],
@@ -22500,7 +22410,7 @@
                   ]
                 },
                 {
-                  "id": "office-wall-15",
+                  "id": "office-wall-16",
                   "type": "wall",
                   "pos": [161, 7.35, 218],
                   "size": [11.8, 3.4, 0.2],
@@ -22508,7 +22418,7 @@
                   "openings": []
                 },
                 {
-                  "id": "office-wall-16",
+                  "id": "office-wall-17",
                   "type": "wall",
                   "pos": [175.5, 7.35, 220],
                   "size": [8.8, 3.4, 0.2],
@@ -22516,7 +22426,7 @@
                   "openings": []
                 },
                 {
-                  "id": "office-wall-17",
+                  "id": "office-wall-18",
                   "type": "wall",
                   "pos": [140, 0.15, 212],
                   "yaw": 90,
@@ -22527,7 +22437,7 @@
                   ]
                 },
                 {
-                  "id": "office-wall-18",
+                  "id": "office-wall-19",
                   "type": "wall",
                   "pos": [151, 0.15, 212],
                   "yaw": 90,
@@ -22541,7 +22451,7 @@
                   ]
                 },
                 {
-                  "id": "office-wall-19",
+                  "id": "office-wall-20",
                   "type": "wall",
                   "pos": [171, 0.15, 212],
                   "yaw": 90,
@@ -22554,7 +22464,7 @@
                   ]
                 },
                 {
-                  "id": "office-wall-20",
+                  "id": "office-wall-21",
                   "type": "wall",
                   "pos": [180, 0.15, 212],
                   "yaw": 90,
@@ -22567,7 +22477,7 @@
                   ]
                 },
                 {
-                  "id": "office-wall-21",
+                  "id": "office-wall-22",
                   "type": "wall",
                   "pos": [145, 0.15, 218],
                   "yaw": 90,
@@ -22576,7 +22486,7 @@
                   "openings": []
                 },
                 {
-                  "id": "office-wall-22",
+                  "id": "office-wall-23",
                   "type": "wall",
                   "pos": [155, 0.15, 215],
                   "yaw": 90,
@@ -22585,7 +22495,7 @@
                   "openings": [{ "along": -5, "width": 3, "bottom": 0, "top": 2.6 }]
                 },
                 {
-                  "id": "office-wall-23",
+                  "id": "office-wall-24",
                   "type": "wall",
                   "pos": [167, 0.15, 215],
                   "yaw": 90,
@@ -22594,7 +22504,7 @@
                   "openings": [{ "along": -5, "width": 3, "bottom": 0, "top": 2.6 }]
                 },
                 {
-                  "id": "office-wall-24",
+                  "id": "office-wall-25",
                   "type": "wall",
                   "pos": [177, 0.15, 224],
                   "yaw": 90,
@@ -22603,7 +22513,7 @@
                   "openings": [{ "along": 2.5, "width": 1.6, "bottom": 0, "top": 2.4 }]
                 },
                 {
-                  "id": "office-wall-25",
+                  "id": "office-wall-26",
                   "type": "wall",
                   "pos": [140, 7.35, 212],
                   "yaw": 90,
@@ -22618,7 +22528,7 @@
                   ]
                 },
                 {
-                  "id": "office-wall-26",
+                  "id": "office-wall-27",
                   "type": "wall",
                   "pos": [151, 7.35, 212],
                   "yaw": 90,
@@ -22632,7 +22542,16 @@
                   ]
                 },
                 {
-                  "id": "office-wall-27",
+                  "id": "office-wall-28",
+                  "type": "wall",
+                  "pos": [145.5, 7.35, 201.5],
+                  "yaw": 90,
+                  "size": [10.8, 3.4, 0.2],
+                  "color": "#cfd2d0",
+                  "openings": [{ "along": 1.5, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                },
+                {
+                  "id": "office-wall-29",
                   "type": "wall",
                   "pos": [173, 7.35, 202],
                   "yaw": 90,
@@ -22641,7 +22560,7 @@
                   "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
-                  "id": "office-wall-28",
+                  "id": "office-wall-30",
                   "type": "wall",
                   "pos": [180, 7.35, 212],
                   "yaw": 90,
@@ -22654,7 +22573,7 @@
                   ]
                 },
                 {
-                  "id": "office-wall-29",
+                  "id": "office-wall-31",
                   "type": "wall",
                   "pos": [145, 7.35, 218],
                   "yaw": 90,
@@ -22663,7 +22582,7 @@
                   "openings": []
                 },
                 {
-                  "id": "office-wall-30",
+                  "id": "office-wall-32",
                   "type": "wall",
                   "pos": [155, 7.35, 215],
                   "yaw": 90,
@@ -22672,7 +22591,7 @@
                   "openings": [{ "along": -5, "width": 3, "bottom": 0, "top": 2.6 }]
                 },
                 {
-                  "id": "office-wall-31",
+                  "id": "office-wall-33",
                   "type": "wall",
                   "pos": [167, 7.35, 215],
                   "yaw": 90,
@@ -22681,7 +22600,7 @@
                   "openings": [{ "along": -5, "width": 3, "bottom": 0, "top": 2.6 }]
                 },
                 {
-                  "id": "office-wall-32",
+                  "id": "office-wall-34",
                   "type": "wall",
                   "pos": [171, 7.35, 218],
                   "yaw": 90,
@@ -22693,7 +22612,7 @@
                   ]
                 },
                 {
-                  "id": "office-wall-33",
+                  "id": "office-wall-35",
                   "type": "wall",
                   "pos": [177, 7.35, 224],
                   "yaw": 90,
@@ -22702,7 +22621,7 @@
                   "openings": []
                 },
                 {
-                  "id": "office-wall-34",
+                  "id": "office-wall-36",
                   "type": "door",
                   "pos": [151, 0.15, 211],
                   "yaw": 90,
@@ -22710,28 +22629,28 @@
                   "color": "#59666e"
                 },
                 {
-                  "id": "office-wall-35",
+                  "id": "office-wall-37",
                   "type": "door",
                   "pos": [145, 0.15, 208],
                   "size": [1.36, 2.18],
                   "color": "#59666e"
                 },
                 {
-                  "id": "office-wall-36",
+                  "id": "office-wall-38",
                   "type": "door",
                   "pos": [142.5, 0.15, 214],
                   "size": [1.36, 2.18],
                   "color": "#59666e"
                 },
                 {
-                  "id": "office-wall-37",
+                  "id": "office-wall-39",
                   "type": "door",
                   "pos": [176, 0.15, 212],
                   "size": [1.36, 2.18],
                   "color": "#59666e"
                 },
                 {
-                  "id": "office-wall-38",
+                  "id": "office-wall-40",
                   "type": "door",
                   "pos": [151, 7.35, 205],
                   "yaw": 90,
@@ -22739,21 +22658,22 @@
                   "color": "#59666e"
                 },
                 {
-                  "id": "office-wall-39",
+                  "id": "office-wall-41",
                   "type": "door",
                   "pos": [142.5, 7.35, 214],
                   "size": [1.36, 2.18],
                   "color": "#59666e"
                 },
                 {
-                  "id": "office-wall-40",
+                  "id": "office-wall-42",
                   "type": "door",
-                  "pos": [142.5, 7.35, 222],
+                  "pos": [145.5, 7.35, 200],
+                  "yaw": 90,
                   "size": [1.36, 2.18],
                   "color": "#59666e"
                 },
                 {
-                  "id": "office-wall-41",
+                  "id": "office-wall-43",
                   "type": "door",
                   "pos": [173, 7.35, 202],
                   "yaw": 90,
@@ -22773,11 +22693,19 @@
                 },
                 {
                   "type": "box",
-                  "pos": [148, 0.15, 195.86],
-                  "size": [6, 0.7, 0.08],
+                  "pos": [145.25, 0.15, 195.86],
+                  "size": [0.5, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
                   "id": "office-trim-2"
+                },
+                {
+                  "type": "box",
+                  "pos": [148.25, 0.15, 195.86],
+                  "size": [5.5, 0.7, 0.08],
+                  "color": "#43484d",
+                  "collide": false,
+                  "id": "office-trim-3"
                 },
                 {
                   "type": "box",
@@ -22785,7 +22713,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-3"
+                  "id": "office-trim-4"
                 },
                 {
                   "type": "box",
@@ -22793,7 +22721,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-4"
+                  "id": "office-trim-5"
                 },
                 {
                   "type": "box",
@@ -22801,7 +22729,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-5"
+                  "id": "office-trim-6"
                 },
                 {
                   "type": "box",
@@ -22809,7 +22737,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-6"
+                  "id": "office-trim-7"
                 },
                 {
                   "type": "box",
@@ -22817,7 +22745,7 @@
                   "size": [2, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-7"
+                  "id": "office-trim-8"
                 },
                 {
                   "type": "box",
@@ -22825,7 +22753,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-8"
+                  "id": "office-trim-9"
                 },
                 {
                   "type": "box",
@@ -22833,7 +22761,7 @@
                   "size": [3, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-9"
+                  "id": "office-trim-10"
                 },
                 {
                   "type": "box",
@@ -22841,7 +22769,7 @@
                   "size": [3.4, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-10"
+                  "id": "office-trim-11"
                 },
                 {
                   "type": "box",
@@ -22849,7 +22777,7 @@
                   "size": [3.4, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-11"
+                  "id": "office-trim-12"
                 },
                 {
                   "type": "box",
@@ -22857,7 +22785,7 @@
                   "size": [3.4, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-12"
+                  "id": "office-trim-13"
                 },
                 {
                   "type": "box",
@@ -22865,7 +22793,7 @@
                   "size": [3.4, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-13"
+                  "id": "office-trim-14"
                 },
                 {
                   "type": "box",
@@ -22873,7 +22801,7 @@
                   "size": [4.4, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-14"
+                  "id": "office-trim-15"
                 },
                 {
                   "type": "box",
@@ -22881,7 +22809,7 @@
                   "size": [4.4, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-15"
+                  "id": "office-trim-16"
                 },
                 {
                   "type": "box",
@@ -22889,7 +22817,7 @@
                   "size": [4.4, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-16"
+                  "id": "office-trim-17"
                 },
                 {
                   "type": "box",
@@ -22897,7 +22825,7 @@
                   "size": [4.4, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-17"
+                  "id": "office-trim-18"
                 },
                 {
                   "type": "box",
@@ -22905,7 +22833,7 @@
                   "size": [4.4, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-18"
+                  "id": "office-trim-19"
                 },
                 {
                   "type": "box",
@@ -22913,7 +22841,7 @@
                   "size": [4.4, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-19"
+                  "id": "office-trim-20"
                 },
                 {
                   "type": "box",
@@ -22921,7 +22849,7 @@
                   "size": [2, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-20"
+                  "id": "office-trim-21"
                 },
                 {
                   "type": "box",
@@ -22929,7 +22857,7 @@
                   "size": [5, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-21"
+                  "id": "office-trim-22"
                 },
                 {
                   "type": "box",
@@ -22937,7 +22865,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-22"
+                  "id": "office-trim-23"
                 },
                 {
                   "type": "box",
@@ -22945,7 +22873,7 @@
                   "size": [4.5, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-23"
+                  "id": "office-trim-24"
                 },
                 {
                   "type": "box",
@@ -22953,7 +22881,7 @@
                   "size": [4.5, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-24"
+                  "id": "office-trim-25"
                 },
                 {
                   "type": "box",
@@ -22961,7 +22889,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-25"
+                  "id": "office-trim-26"
                 },
                 {
                   "type": "box",
@@ -22969,7 +22897,7 @@
                   "size": [2, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-26"
+                  "id": "office-trim-27"
                 },
                 {
                   "type": "box",
@@ -22977,7 +22905,7 @@
                   "size": [4, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-27"
+                  "id": "office-trim-28"
                 },
                 {
                   "type": "box",
@@ -22985,7 +22913,7 @@
                   "size": [3, 0.7, 0.08],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-28"
+                  "id": "office-trim-29"
                 },
                 {
                   "type": "box",
@@ -22993,7 +22921,7 @@
                   "size": [2.8, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-29"
+                  "id": "office-trim-30"
                 },
                 {
                   "type": "box",
@@ -23001,7 +22929,7 @@
                   "size": [2.8, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-30"
+                  "id": "office-trim-31"
                 },
                 {
                   "type": "box",
@@ -23009,7 +22937,7 @@
                   "size": [2.8, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-31"
+                  "id": "office-trim-32"
                 },
                 {
                   "type": "box",
@@ -23017,55 +22945,71 @@
                   "size": [2.8, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-32"
-                },
-                {
-                  "type": "box",
-                  "pos": [142, 8.07, 195.85],
-                  "size": [1, 0.18, 0.1],
-                  "color": "#43484d",
-                  "collide": false,
                   "id": "office-trim-33"
                 },
                 {
                   "type": "box",
-                  "pos": [142, 9.95, 195.85],
-                  "size": [1, 0.22, 0.1],
+                  "pos": [141.6, 8.07, 195.85],
+                  "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
                   "id": "office-trim-34"
                 },
                 {
                   "type": "box",
-                  "pos": [145.5, 8.07, 195.85],
-                  "size": [1, 0.18, 0.1],
+                  "pos": [141.6, 9.95, 195.85],
+                  "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
                   "id": "office-trim-35"
                 },
                 {
                   "type": "box",
-                  "pos": [145.5, 9.95, 195.85],
-                  "size": [1, 0.22, 0.1],
+                  "pos": [143.9, 8.07, 195.85],
+                  "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
                   "id": "office-trim-36"
                 },
                 {
                   "type": "box",
-                  "pos": [149, 8.07, 195.85],
-                  "size": [1, 0.18, 0.1],
+                  "pos": [143.9, 9.95, 195.85],
+                  "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
                   "id": "office-trim-37"
                 },
                 {
                   "type": "box",
-                  "pos": [149, 9.95, 195.85],
-                  "size": [1, 0.22, 0.1],
+                  "pos": [147.4, 8.07, 195.85],
+                  "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
                   "id": "office-trim-38"
+                },
+                {
+                  "type": "box",
+                  "pos": [147.4, 9.95, 195.85],
+                  "size": [1, 0.22, 0.1],
+                  "color": "#43484d",
+                  "collide": false,
+                  "id": "office-trim-39"
+                },
+                {
+                  "type": "box",
+                  "pos": [149.6, 8.07, 195.85],
+                  "size": [1, 0.18, 0.1],
+                  "color": "#43484d",
+                  "collide": false,
+                  "id": "office-trim-40"
+                },
+                {
+                  "type": "box",
+                  "pos": [149.6, 9.95, 195.85],
+                  "size": [1, 0.22, 0.1],
+                  "color": "#43484d",
+                  "collide": false,
+                  "id": "office-trim-41"
                 },
                 {
                   "type": "box",
@@ -23073,7 +23017,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-39"
+                  "id": "office-trim-42"
                 },
                 {
                   "type": "box",
@@ -23081,7 +23025,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-40"
+                  "id": "office-trim-43"
                 },
                 {
                   "type": "box",
@@ -23089,7 +23033,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-41"
+                  "id": "office-trim-44"
                 },
                 {
                   "type": "box",
@@ -23097,7 +23041,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-42"
+                  "id": "office-trim-45"
                 },
                 {
                   "type": "box",
@@ -23105,7 +23049,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-43"
+                  "id": "office-trim-46"
                 },
                 {
                   "type": "box",
@@ -23113,7 +23057,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-44"
+                  "id": "office-trim-47"
                 },
                 {
                   "type": "box",
@@ -23121,7 +23065,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-45"
+                  "id": "office-trim-48"
                 },
                 {
                   "type": "box",
@@ -23129,7 +23073,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-46"
+                  "id": "office-trim-49"
                 },
                 {
                   "type": "box",
@@ -23137,7 +23081,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-47"
+                  "id": "office-trim-50"
                 },
                 {
                   "type": "box",
@@ -23145,7 +23089,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-48"
+                  "id": "office-trim-51"
                 },
                 {
                   "type": "box",
@@ -23153,7 +23097,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-49"
+                  "id": "office-trim-52"
                 },
                 {
                   "type": "box",
@@ -23161,7 +23105,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-50"
+                  "id": "office-trim-53"
                 },
                 {
                   "type": "box",
@@ -23169,7 +23113,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-51"
+                  "id": "office-trim-54"
                 },
                 {
                   "type": "box",
@@ -23177,7 +23121,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-52"
+                  "id": "office-trim-55"
                 },
                 {
                   "type": "box",
@@ -23185,7 +23129,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-53"
+                  "id": "office-trim-56"
                 },
                 {
                   "type": "box",
@@ -23193,7 +23137,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-54"
+                  "id": "office-trim-57"
                 },
                 {
                   "type": "box",
@@ -23201,7 +23145,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-55"
+                  "id": "office-trim-58"
                 },
                 {
                   "type": "box",
@@ -23209,7 +23153,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-56"
+                  "id": "office-trim-59"
                 },
                 {
                   "type": "box",
@@ -23217,7 +23161,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-57"
+                  "id": "office-trim-60"
                 },
                 {
                   "type": "box",
@@ -23225,7 +23169,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-58"
+                  "id": "office-trim-61"
                 },
                 {
                   "type": "box",
@@ -23233,7 +23177,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-59"
+                  "id": "office-trim-62"
                 },
                 {
                   "type": "box",
@@ -23241,7 +23185,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-60"
+                  "id": "office-trim-63"
                 },
                 {
                   "type": "box",
@@ -23249,7 +23193,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-61"
+                  "id": "office-trim-64"
                 },
                 {
                   "type": "box",
@@ -23257,7 +23201,7 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-62"
+                  "id": "office-trim-65"
                 },
                 {
                   "type": "box",
@@ -23265,7 +23209,7 @@
                   "size": [1, 0.18, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-63"
+                  "id": "office-trim-66"
                 },
                 {
                   "type": "box",
@@ -23273,15 +23217,23 @@
                   "size": [1, 0.22, 0.1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-64"
+                  "id": "office-trim-67"
                 },
                 {
                   "type": "box",
-                  "pos": [139.86, 0.15, 202.05],
-                  "size": [0.08, 0.7, 11.9],
+                  "pos": [139.86, 0.15, 201.55],
+                  "size": [0.08, 0.7, 10.9],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-65"
+                  "id": "office-trim-68"
+                },
+                {
+                  "type": "box",
+                  "pos": [139.86, 0.15, 207.5],
+                  "size": [0.08, 0.7, 1],
+                  "color": "#43484d",
+                  "collide": false,
+                  "id": "office-trim-69"
                 },
                 {
                   "type": "box",
@@ -23289,7 +23241,7 @@
                   "size": [0.08, 0.7, 4],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-66"
+                  "id": "office-trim-70"
                 },
                 {
                   "type": "box",
@@ -23297,7 +23249,7 @@
                   "size": [0.08, 0.7, 2],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-67"
+                  "id": "office-trim-71"
                 },
                 {
                   "type": "box",
@@ -23305,7 +23257,7 @@
                   "size": [0.08, 0.7, 4],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-68"
+                  "id": "office-trim-72"
                 },
                 {
                   "type": "box",
@@ -23313,7 +23265,7 @@
                   "size": [0.08, 0.7, 2],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-69"
+                  "id": "office-trim-73"
                 },
                 {
                   "type": "box",
@@ -23321,7 +23273,7 @@
                   "size": [0.08, 0.7, 2],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-70"
+                  "id": "office-trim-74"
                 },
                 {
                   "type": "box",
@@ -23329,7 +23281,7 @@
                   "size": [0.08, 0.7, 1.2],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-71"
+                  "id": "office-trim-75"
                 },
                 {
                   "type": "box",
@@ -23337,7 +23289,7 @@
                   "size": [0.08, 0.7, 4.7],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-72"
+                  "id": "office-trim-76"
                 },
                 {
                   "type": "box",
@@ -23345,7 +23297,7 @@
                   "size": [0.1, 0.18, 3.4],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-73"
+                  "id": "office-trim-77"
                 },
                 {
                   "type": "box",
@@ -23353,15 +23305,23 @@
                   "size": [0.1, 0.22, 3.4],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-74"
+                  "id": "office-trim-78"
                 },
                 {
                   "type": "box",
-                  "pos": [180.14, 0.15, 202.05],
-                  "size": [0.08, 0.7, 11.9],
+                  "pos": [180.14, 0.15, 201.55],
+                  "size": [0.08, 0.7, 10.9],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-75"
+                  "id": "office-trim-79"
+                },
+                {
+                  "type": "box",
+                  "pos": [180.14, 0.15, 207.5],
+                  "size": [0.08, 0.7, 1],
+                  "color": "#43484d",
+                  "collide": false,
+                  "id": "office-trim-80"
                 },
                 {
                   "type": "box",
@@ -23369,7 +23329,7 @@
                   "size": [0.08, 0.7, 4],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-76"
+                  "id": "office-trim-81"
                 },
                 {
                   "type": "box",
@@ -23377,7 +23337,7 @@
                   "size": [0.08, 0.7, 2],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-77"
+                  "id": "office-trim-82"
                 },
                 {
                   "type": "box",
@@ -23385,7 +23345,7 @@
                   "size": [0.08, 0.7, 4],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-78"
+                  "id": "office-trim-83"
                 },
                 {
                   "type": "box",
@@ -23393,7 +23353,7 @@
                   "size": [0.08, 0.7, 2],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-79"
+                  "id": "office-trim-84"
                 },
                 {
                   "type": "box",
@@ -23401,7 +23361,7 @@
                   "size": [0.08, 0.7, 0.7],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-80"
+                  "id": "office-trim-85"
                 },
                 {
                   "type": "box",
@@ -23409,7 +23369,7 @@
                   "size": [0.08, 0.7, 0.9],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-81"
+                  "id": "office-trim-86"
                 },
                 {
                   "type": "box",
@@ -23417,7 +23377,7 @@
                   "size": [0.08, 0.7, 4.7],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-82"
+                  "id": "office-trim-87"
                 },
                 {
                   "type": "box",
@@ -23425,7 +23385,7 @@
                   "size": [0.1, 0.18, 3.4],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-83"
+                  "id": "office-trim-88"
                 },
                 {
                   "type": "box",
@@ -23433,7 +23393,7 @@
                   "size": [0.1, 0.22, 3.4],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-84"
+                  "id": "office-trim-89"
                 },
                 {
                   "type": "box",
@@ -23441,7 +23401,7 @@
                   "size": [0.1, 0.18, 3.4],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-85"
+                  "id": "office-trim-90"
                 },
                 {
                   "type": "box",
@@ -23449,7 +23409,7 @@
                   "size": [0.1, 0.22, 3.4],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-86"
+                  "id": "office-trim-91"
                 },
                 {
                   "type": "box",
@@ -23457,7 +23417,7 @@
                   "size": [0.1, 0.18, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-87"
+                  "id": "office-trim-92"
                 },
                 {
                   "type": "box",
@@ -23465,7 +23425,7 @@
                   "size": [0.1, 0.22, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-88"
+                  "id": "office-trim-93"
                 },
                 {
                   "type": "box",
@@ -23473,7 +23433,7 @@
                   "size": [0.1, 0.18, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-89"
+                  "id": "office-trim-94"
                 },
                 {
                   "type": "box",
@@ -23481,7 +23441,7 @@
                   "size": [0.1, 0.22, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-90"
+                  "id": "office-trim-95"
                 },
                 {
                   "type": "box",
@@ -23489,7 +23449,7 @@
                   "size": [0.1, 0.18, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-91"
+                  "id": "office-trim-96"
                 },
                 {
                   "type": "box",
@@ -23497,7 +23457,7 @@
                   "size": [0.1, 0.22, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-92"
+                  "id": "office-trim-97"
                 },
                 {
                   "type": "box",
@@ -23505,7 +23465,7 @@
                   "size": [0.1, 0.18, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-93"
+                  "id": "office-trim-98"
                 },
                 {
                   "type": "box",
@@ -23513,7 +23473,7 @@
                   "size": [0.1, 0.22, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-94"
+                  "id": "office-trim-99"
                 },
                 {
                   "type": "box",
@@ -23521,7 +23481,7 @@
                   "size": [0.1, 0.18, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-95"
+                  "id": "office-trim-100"
                 },
                 {
                   "type": "box",
@@ -23529,7 +23489,7 @@
                   "size": [0.1, 0.22, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-96"
+                  "id": "office-trim-101"
                 },
                 {
                   "type": "box",
@@ -23537,7 +23497,7 @@
                   "size": [0.1, 0.18, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-97"
+                  "id": "office-trim-102"
                 },
                 {
                   "type": "box",
@@ -23545,7 +23505,7 @@
                   "size": [0.1, 0.22, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-98"
+                  "id": "office-trim-103"
                 },
                 {
                   "type": "box",
@@ -23553,7 +23513,7 @@
                   "size": [0.1, 0.18, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-99"
+                  "id": "office-trim-104"
                 },
                 {
                   "type": "box",
@@ -23561,7 +23521,7 @@
                   "size": [0.1, 0.22, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-100"
+                  "id": "office-trim-105"
                 },
                 {
                   "type": "box",
@@ -23569,7 +23529,7 @@
                   "size": [0.1, 0.18, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-101"
+                  "id": "office-trim-106"
                 },
                 {
                   "type": "box",
@@ -23577,7 +23537,7 @@
                   "size": [0.1, 0.22, 1],
                   "color": "#43484d",
                   "collide": false,
-                  "id": "office-trim-102"
+                  "id": "office-trim-107"
                 },
                 {
                   "type": "box",
@@ -23936,16 +23896,56 @@
                 {
                   "type": "box",
                   "pos": [148, 0.15, 218.05],
-                  "size": [0.4, 8.3, 2.9],
+                  "size": [0.4, 7.2, 2.9],
                   "color": "#8d8f8c",
                   "id": "office-west-stair-spine"
                 },
                 {
+                  "id": "office-west-stair-flight-5",
+                  "type": "stairs",
+                  "pos": [149.55, 7.3500000000000005, 218.05],
+                  "size": [2.7, 1.8, 2.9],
+                  "thickness": 0.22,
+                  "steps": 10,
+                  "color": "#8f959a"
+                },
+                {
                   "type": "box",
-                  "pos": [149.55, 7.35, 216.66],
-                  "size": [2.7, 1.1, 0.12],
+                  "pos": [148, 8.93, 220.7],
+                  "size": [5.8, 0.22, 2.4],
+                  "color": "#8d8f8c",
+                  "id": "office-west-stair-mid-3"
+                },
+                {
+                  "type": "box",
+                  "pos": [148, 7.35, 218.05],
+                  "size": [0.4, 3.4, 2.9],
+                  "color": "#8d8f8c",
+                  "id": "office-west-stair-spine-3"
+                },
+                {
+                  "id": "office-west-stair-flight-6",
+                  "type": "stairs",
+                  "pos": [146.45, 9.15, 218.2],
+                  "size": [2.7, 1.5999999999999996, 2.6],
+                  "yaw": 180,
+                  "thickness": 0.22,
+                  "steps": 9,
+                  "color": "#8f959a"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stair-barricade",
+                  "pos": [149.55, 7.35, 216.05],
+                  "id": "office-west-stair-barricade"
+                },
+                {
+                  "type": "box",
+                  "pos": [149.55, 7.35, 216.575],
+                  "size": [2.7, 3.4, 0.45],
                   "color": "#8f959a",
-                  "id": "office-west-stair-rail"
+                  "id": "office-west-stair-barricade-stop",
+                  "invisible": true
                 },
                 {
                   "id": "office-east-stair-flight-1",
@@ -24015,16 +24015,56 @@
                 {
                   "type": "box",
                   "pos": [174, 0.15, 224.05],
-                  "size": [0.4, 8.3, 2.9],
+                  "size": [0.4, 7.2, 2.9],
                   "color": "#8d8f8c",
                   "id": "office-east-stair-spine"
                 },
                 {
+                  "id": "office-east-stair-flight-5",
+                  "type": "stairs",
+                  "pos": [175.55, 7.3500000000000005, 224.05],
+                  "size": [2.7, 1.8, 2.9],
+                  "thickness": 0.22,
+                  "steps": 10,
+                  "color": "#8f959a"
+                },
+                {
                   "type": "box",
-                  "pos": [175.55, 7.35, 222.66],
-                  "size": [2.7, 1.1, 0.12],
+                  "pos": [174, 8.93, 226.7],
+                  "size": [5.8, 0.22, 2.4],
+                  "color": "#8d8f8c",
+                  "id": "office-east-stair-mid-3"
+                },
+                {
+                  "type": "box",
+                  "pos": [174, 7.35, 224.05],
+                  "size": [0.4, 3.4, 2.9],
+                  "color": "#8d8f8c",
+                  "id": "office-east-stair-spine-3"
+                },
+                {
+                  "id": "office-east-stair-flight-6",
+                  "type": "stairs",
+                  "pos": [172.45, 9.15, 224.2],
+                  "size": [2.7, 1.5999999999999996, 2.6],
+                  "yaw": 180,
+                  "thickness": 0.22,
+                  "steps": 9,
+                  "color": "#8f959a"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stair-barricade",
+                  "pos": [175.55, 7.35, 222.05],
+                  "id": "office-east-stair-barricade"
+                },
+                {
+                  "type": "box",
+                  "pos": [175.55, 7.35, 222.575],
+                  "size": [2.7, 3.4, 0.45],
                   "color": "#8f959a",
-                  "id": "office-east-stair-rail"
+                  "id": "office-east-stair-barricade-stop",
+                  "invisible": true
                 },
                 {
                   "type": "prefab",
@@ -24896,20 +24936,6 @@
                 {
                   "type": "prefab",
                   "prefab": "display-partition",
-                  "pos": [156, 7.35, 199],
-                  "id": "office-f44-display-partition",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "display-partition",
-                  "pos": [156, 7.35, 203.4],
-                  "id": "office-f45-display-partition",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "display-partition",
                   "pos": [166.6, 7.35, 198.2],
                   "id": "office-f46-display-partition",
                   "yaw": 90
@@ -24933,12 +24959,6 @@
                   "prefab": "ops-table",
                   "pos": [170, 7.35, 200.6],
                   "id": "office-f49-ops-table"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "server-row-short",
-                  "pos": [170.4, 7.35, 204.2],
-                  "id": "office-f50-server-row-short"
                 },
                 {
                   "type": "prefab",
@@ -24974,71 +24994,76 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [143.6, 7.35, 200.4],
-                  "id": "office-f56-metal-shelving"
+                  "prefab": "reception-desk",
+                  "pos": [146.2, 7.35, 210.7],
+                  "id": "office-f56-reception-desk",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [144.8, 7.35, 200.4],
-                  "id": "office-f57-metal-shelving"
+                  "prefab": "leather-sofa",
+                  "pos": [148.6, 7.35, 213.35],
+                  "id": "office-f57-leather-sofa",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [146, 7.35, 200.4],
-                  "id": "office-f58-metal-shelving"
+                  "prefab": "potted-plant",
+                  "pos": [150.4, 7.35, 207.7],
+                  "id": "office-f58-potted-plant"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-desk",
-                  "pos": [143.4, 7.35, 198],
-                  "id": "office-f59-metal-desk"
+                  "pos": [148.8, 7.35, 199],
+                  "id": "office-f59-metal-desk",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "office-chair",
-                  "pos": [143.4, 7.35, 197],
+                  "pos": [148.8, 7.35, 198.1],
                   "id": "office-f60-office-chair"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-desk",
-                  "pos": [147.8, 7.35, 203],
-                  "id": "office-f61-metal-desk",
+                  "prefab": "conference-table",
+                  "pos": [142.6, 7.35, 200.6],
+                  "id": "office-f61-conference-table",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [141, 7.35, 206.4],
-                  "id": "office-f62-metal-shelving"
+                  "pos": [146, 7.35, 203.4],
+                  "id": "office-f62-metal-shelving",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [142.2, 7.35, 206.4],
-                  "id": "office-f63-metal-shelving"
+                  "prefab": "bookcase-tall",
+                  "pos": [145.15, 7.35, 204.4],
+                  "id": "office-f63-bookcase-tall",
+                  "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [143.4, 7.35, 206.4],
-                  "id": "office-f64-metal-shelving"
+                  "prefab": "framed-painting",
+                  "pos": [146.5, 7.35, 207.1],
+                  "id": "office-f64-framed-painting"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-desk",
-                  "pos": [145.2, 7.35, 209.4],
-                  "id": "office-f65-metal-desk"
+                  "pos": [148.8, 7.35, 202.8],
+                  "id": "office-f65-metal-desk",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [141, 7.35, 212],
-                  "id": "office-f66-couch",
-                  "yaw": 90
+                  "prefab": "office-chair",
+                  "pos": [148.8, 7.35, 201.9],
+                  "id": "office-f66-office-chair"
                 },
                 {
                   "type": "prefab",
@@ -25202,8 +25227,9 @@
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [161, 7.35, 222.5],
-                  "id": "office-f89-metal-shelving"
+                  "pos": [161, 7.35, 227.6],
+                  "id": "office-f89-metal-shelving",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
@@ -25250,19 +25276,11 @@
                 },
                 {
                   "type": "box",
-                  "pos": [140.9, 7.37, 222.115],
-                  "size": [1.6, 0.83, 0.03],
+                  "pos": [145.5, 7.37, 222.115],
+                  "size": [10.8, 0.83, 0.03],
                   "color": "#4f3728",
                   "collide": false,
                   "id": "office-panel-1"
-                },
-                {
-                  "type": "box",
-                  "pos": [147.1, 7.37, 222.115],
-                  "size": [7.6, 0.83, 0.03],
-                  "color": "#4f3728",
-                  "collide": false,
-                  "id": "office-panel-2"
                 },
                 {
                   "type": "box",
@@ -25270,7 +25288,7 @@
                   "size": [10.8, 0.83, 0.03],
                   "color": "#4f3728",
                   "collide": false,
-                  "id": "office-panel-3"
+                  "id": "office-panel-2"
                 },
                 {
                   "type": "box",
@@ -25278,7 +25296,7 @@
                   "size": [0.03, 0.83, 5.74],
                   "color": "#4f3728",
                   "collide": false,
-                  "id": "office-panel-4"
+                  "id": "office-panel-3"
                 },
                 {
                   "type": "box",
@@ -25286,7 +25304,7 @@
                   "size": [0.03, 0.83, 1.97],
                   "color": "#4f3728",
                   "collide": false,
-                  "id": "office-panel-5"
+                  "id": "office-panel-4"
                 },
                 {
                   "type": "box",
@@ -25294,7 +25312,7 @@
                   "size": [0.03, 0.83, 1.97],
                   "color": "#4f3728",
                   "collide": false,
-                  "id": "office-panel-6"
+                  "id": "office-panel-5"
                 },
                 {
                   "type": "box",
@@ -25382,6 +25400,67 @@
                   "yaw": 90
                 },
                 {
+                  "type": "prefab",
+                  "prefab": "office-chair",
+                  "pos": [141.1, 7.35, 199.8],
+                  "id": "office-f107-office-chair",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "office-chair",
+                  "pos": [144.1, 7.35, 199.8],
+                  "id": "office-f108-office-chair",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "office-chair",
+                  "pos": [141.1, 7.35, 201.4],
+                  "id": "office-f109-office-chair",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "office-chair",
+                  "pos": [144.1, 7.35, 201.4],
+                  "id": "office-f110-office-chair",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bookcase-tall",
+                  "pos": [140.35, 7.35, 201.5],
+                  "id": "office-f111-bookcase-tall",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "bookcase-tall",
+                  "pos": [140.35, 7.35, 211.3],
+                  "id": "office-f112-bookcase-tall",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "filing-cabinet",
+                  "pos": [146.1, 7.35, 206.5],
+                  "id": "office-f113-filing-cabinet",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "potted-plant",
+                  "pos": [144.8, 7.35, 196.7],
+                  "id": "office-f114-potted-plant"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "office-screen",
+                  "pos": [148.8, 7.35, 200.9],
+                  "id": "office-f115-office-screen"
+                },
+                {
                   "type": "lootSpawn",
                   "id": "office-f29-metal-desk-loot",
                   "pos": [177.1, 0.93, 205.45],
@@ -25397,7 +25476,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "office-f65-metal-desk-loot",
-                  "pos": [144.65, 8.13, 209.5],
+                  "pos": [149.35, 8.13, 202.7],
                   "mix": {
                     "tables": {
                       "electronics": 1,
@@ -25473,7 +25552,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "office-copy-loot",
-                  "pos": [175.55, 1.07, 216.5],
+                  "pos": [175.45, 1.07, 216.5],
                   "mix": {
                     "tables": {
                       "electronics": 1,
@@ -28603,7 +28682,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "bank-f2-teller-counter-loot",
-                  "pos": [116, 2.37, 155.6],
+                  "pos": [116.2, 1.32, 155.8],
                   "mix": {
                     "tables": {
                       "personal-kit": 1,
@@ -28616,7 +28695,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "bank-f3-teller-counter-loot",
-                  "pos": [116, 2.37, 158.6],
+                  "pos": [116.2, 1.32, 158.8],
                   "mix": {
                     "tables": {
                       "personal-kit": 1,
@@ -28629,7 +28708,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "bank-f4-teller-counter-loot",
-                  "pos": [116, 2.37, 161.6],
+                  "pos": [116.2, 1.32, 161.8],
                   "mix": {
                     "tables": {
                       "personal-kit": 1,
@@ -28642,7 +28721,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "bank-f26-cash-counting-table-loot",
-                  "pos": [125.4, 0.93, 156.6],
+                  "pos": [125.3, 1.32, 156.2],
                   "mix": {
                     "tables": {
                       "electronics": 1,
@@ -29807,7 +29886,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "bank-f53-cash-counting-table-loot",
-                  "pos": [126, -3.07, 162.6],
+                  "pos": [126.4, -2.68, 162.5],
                   "mix": {
                     "tables": {
                       "craftwork": 1,
@@ -30710,7 +30789,7 @@
                   "type": "wall",
                   "pos": [243, 0.15, 94],
                   "size": [29.8, 4.6, 0.2],
-                  "color": "#d9d9d2",
+                  "color": "#a8aaa2",
                   "openings": [
                     { "along": -4, "width": 3, "bottom": 0, "top": 3 },
                     { "along": 9.4, "width": 2, "bottom": 0, "top": 2.6 },
@@ -30722,7 +30801,7 @@
                   "type": "wall",
                   "pos": [231, 0.15, 104],
                   "size": [5.8, 4.6, 0.2],
-                  "color": "#d9d9d2",
+                  "color": "#a8aaa2",
                   "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
@@ -30730,7 +30809,7 @@
                   "type": "wall",
                   "pos": [231, 0.15, 117],
                   "size": [5.8, 4.6, 0.2],
-                  "color": "#d9d9d2",
+                  "color": "#a8aaa2",
                   "openings": [{ "along": 0, "width": 1.6, "bottom": 0, "top": 2.4 }]
                 },
                 {
@@ -30759,7 +30838,7 @@
                   "pos": [246, 0.15, 89],
                   "yaw": 90,
                   "size": [9.8, 4.6, 0.2],
-                  "color": "#d9d9d2",
+                  "color": "#a8aaa2",
                   "openings": [{ "along": -1, "width": 2, "bottom": 0, "top": 2.6 }]
                 },
                 {
@@ -30783,7 +30862,7 @@
                   "pos": [234, 0.15, 112],
                   "yaw": 90,
                   "size": [35.8, 4.6, 0.2],
-                  "color": "#d9d9d2",
+                  "color": "#a8aaa2",
                   "openings": [
                     { "along": 3, "width": 2, "bottom": 0, "top": 2.6 },
                     { "along": -12.6, "width": 3, "bottom": 0, "top": 2.6 }
@@ -31038,28 +31117,28 @@
                   "type": "box",
                   "pos": [241, 0.15, 100.6],
                   "size": [0.8, 4.6, 0.8],
-                  "color": "#d9d9d2",
+                  "color": "#a8aaa2",
                   "id": "market-column-1"
                 },
                 {
                   "type": "box",
                   "pos": [249.6, 0.15, 100.6],
                   "size": [0.8, 4.6, 0.8],
-                  "color": "#d9d9d2",
+                  "color": "#a8aaa2",
                   "id": "market-column-2"
                 },
                 {
                   "type": "box",
                   "pos": [241, 0.15, 116],
                   "size": [0.8, 4.6, 0.8],
-                  "color": "#d9d9d2",
+                  "color": "#a8aaa2",
                   "id": "market-column-3"
                 },
                 {
                   "type": "box",
                   "pos": [249.6, 0.15, 116],
                   "size": [0.8, 4.6, 0.8],
-                  "color": "#d9d9d2",
+                  "color": "#a8aaa2",
                   "id": "market-column-4"
                 }
               ]
@@ -31322,14 +31401,28 @@
                   "prefab": "folding-table-set",
                   "pos": [244.8, 0.15, 97.6],
                   "id": "market-f37-folding-table-set",
-                  "yaw": 180
+                  "yaw": 180,
+                  "spotLoot": {
+                    "tables": {
+                      "medical": 1,
+                      "electronics": 0.7,
+                      "personal-kit": 0.5
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table-set",
                   "pos": [248, 0.15, 97.6],
                   "id": "market-f38-folding-table-set",
-                  "yaw": 180
+                  "yaw": 180,
+                  "spotLoot": {
+                    "tables": {
+                      "medical": 1,
+                      "electronics": 0.7,
+                      "personal-kit": 0.5
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -31524,9 +31617,9 @@
                 {
                   "type": "prefab",
                   "prefab": "cash-counting-table",
-                  "pos": [232.8, 0.15, 97.4],
+                  "pos": [233.4, 0.15, 97.4],
                   "id": "market-f67-cash-counting-table",
-                  "yaw": 90
+                  "yaw": -90
                 },
                 {
                   "type": "prefab",
@@ -31627,14 +31720,14 @@
                 {
                   "type": "lootSpawn",
                   "id": "market-f31-produce-stand-loot",
-                  "pos": [238.3, 0.97, 127.6],
+                  "pos": [238, 1.42, 127.2],
                   "lootTable": "groceries",
                   "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
                   "id": "market-f33-produce-stand-loot",
-                  "pos": [251.9, 0.97, 127.4],
+                  "pos": [251.6, 1.42, 127],
                   "lootTable": "groceries",
                   "chance": 0.5
                 },
@@ -31661,32 +31754,6 @@
                     }
                   },
                   "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "market-f37-folding-table-set-loot",
-                  "pos": [244.8, 0.91, 97.6],
-                  "mix": {
-                    "tables": {
-                      "medical": 1,
-                      "groceries": 1,
-                      "personal-kit": 0.5
-                    }
-                  },
-                  "chance": 0.7
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "market-f38-folding-table-set-loot",
-                  "pos": [248, 0.91, 97.6],
-                  "mix": {
-                    "tables": {
-                      "medical": 1,
-                      "groceries": 1,
-                      "personal-kit": 0.5
-                    }
-                  },
-                  "chance": 0.7
                 },
                 {
                   "type": "lootSpawn",
@@ -41071,10 +41138,10 @@
                     "container": "office-computer",
                     "mix": {
                       "tables": {
-                        "computer-parts-basic": 0.6,
-                        "electronics": 0.6
+                        "computer-parts-basic": 1,
+                        "electronics": 0.2
                       },
-                      "empty": 0.4
+                      "empty": 0.05
                     }
                   }
                 },
@@ -41134,7 +41201,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "liquor-f22-liquor-shelf-loot",
-                  "pos": [224.57, 1.21, 50.6],
+                  "pos": [224.4, 1.21, 50.6],
                   "lootTable": "bar",
                   "chance": 0.6
                 },
@@ -44300,7 +44367,7 @@
                 {
                   "type": "box",
                   "pos": [45.999, 0.15, 188],
-                  "size": [20.198, 0.04, 24.2],
+                  "size": [20.198, 0.038, 24.2],
                   "color": "#6f604c",
                   "collide": false,
                   "id": "pawn-floor"
@@ -45397,12 +45464,6 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "clothes-rail",
-                  "pos": [47, 0.15, 177.4],
-                  "id": "pawn-f10-clothes-rail"
-                },
-                {
-                  "type": "prefab",
                   "prefab": "couch",
                   "pos": [55.2, 0.15, 177.6],
                   "id": "pawn-f11-couch",
@@ -45424,13 +45485,6 @@
                       "empty": 0.4
                     }
                   }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "steel-bar-fence",
-                  "pos": [46.4, 0.15, 182],
-                  "id": "pawn-f13-steel-bar-fence",
-                  "yaw": 90
                 },
                 {
                   "type": "prefab",
@@ -45494,6 +45548,40 @@
                   "prefab": "crate",
                   "pos": [43, 0.15, 198.8],
                   "id": "pawn-f23-crate"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "till-counter",
+                  "pos": [46.3, 0.15, 188.4],
+                  "id": "pawn-f24-till-counter",
+                  "yaw": 90,
+                  "spotLoot": {
+                    "tables": {
+                      "craftwork": 1,
+                      "electronics": 0.5,
+                      "till": 0.4
+                    }
+                  }
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "pawn-case",
+                  "pos": [44.45, 0.15, 188.4],
+                  "id": "pawn-f25-pawn-case",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "jewelry-case",
+                  "pos": [44.45, 1.2, 188.9],
+                  "id": "pawn-f26-jewelry-case",
+                  "yaw": 90,
+                  "spotLoot": {
+                    "tables": {
+                      "jewelry": 0.4,
+                      "craftwork": 1
+                    }
+                  }
                 },
                 {
                   "type": "lootSpawn",
@@ -46461,10 +46549,10 @@
                     "container": "office-computer",
                     "mix": {
                       "tables": {
-                        "computer-parts-basic": 0.6,
-                        "electronics": 0.6
+                        "computer-parts-basic": 1,
+                        "electronics": 0.2
                       },
-                      "empty": 0.4
+                      "empty": 0.05
                     }
                   }
                 },
@@ -48462,7 +48550,13 @@
                   "type": "prefab",
                   "prefab": "kitchen-run",
                   "pos": [176.2, 3.75, 51.43],
-                  "id": "grocery-u10-kitchen-run"
+                  "id": "grocery-u10-kitchen-run",
+                  "spotLoot": {
+                    "tables": {
+                      "household": 1,
+                      "fridge-food": 0.3
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -85960,7 +86054,14 @@
           "type": "prefab",
           "prefab": "folding-table-set",
           "pos": [157.6, 0.16, 130.4],
-          "id": "plaza-desk-1"
+          "id": "plaza-desk-1",
+          "spotLoot": {
+            "tables": {
+              "electronics": 1,
+              "personal-kit": 1,
+              "documents": 0.2
+            }
+          }
         },
         {
           "type": "prefab",
@@ -85987,18 +86088,6 @@
           "pos": [169.8, 0.16, 130.6],
           "id": "plaza-sandbag-wall-1",
           "yaw": 90
-        },
-        {
-          "type": "lootSpawn",
-          "id": "plaza-desk-1-loot",
-          "pos": [157.6, 0.92, 130.4],
-          "mix": {
-            "tables": {
-              "documents": 0.4,
-              "personal-kit": 1
-            }
-          },
-          "chance": 0.6
         },
         {
           "type": "lootSpawn",
@@ -93478,6 +93567,20 @@
           "yaw": 90
         },
         {
+          "type": "box",
+          "pos": [357.925, 0, 1],
+          "size": [2.05, 2.4, 0.1],
+          "color": "#aaa69c",
+          "id": "fence-corner-1"
+        },
+        {
+          "type": "box",
+          "pos": [357.925, 0, 339],
+          "size": [2.05, 2.4, 0.1],
+          "color": "#aaa69c",
+          "id": "fence-corner-2"
+        },
+        {
           "type": "prefab",
           "prefab": "barrier-block",
           "pos": [191.7, 0, 1],
@@ -94408,26 +94511,27 @@
             "container": "office-computer",
             "mix": {
               "tables": {
-                "computer-parts-basic": 0.6,
-                "electronics": 0.6
+                "computer-parts-basic": 1,
+                "electronics": 0.2
               },
-              "empty": 0.4
+              "empty": 0.05
             }
           }
         },
         {
           "type": "prefab",
           "prefab": "office-computer",
-          "pos": [143.4, 8.11, 198],
+          "pos": [148.8, 8.11, 199],
           "id": "office-loot-pc-2",
+          "yaw": 180,
           "loot": {
             "container": "office-computer",
             "mix": {
               "tables": {
-                "computer-parts-basic": 0.6,
-                "electronics": 0.6
+                "computer-parts-basic": 1,
+                "electronics": 0.2
               },
-              "empty": 0.4
+              "empty": 0.05
             }
           }
         },
@@ -94441,10 +94545,10 @@
             "container": "office-computer",
             "mix": {
               "tables": {
-                "computer-parts-basic": 0.6,
-                "electronics": 0.6
+                "computer-parts-basic": 1,
+                "electronics": 0.2
               },
-              "empty": 0.4
+              "empty": 0.05
             }
           }
         },
@@ -94458,10 +94562,10 @@
             "container": "office-computer",
             "mix": {
               "tables": {
-                "computer-parts-basic": 0.6,
-                "electronics": 0.6
+                "computer-parts-basic": 1,
+                "electronics": 0.2
               },
-              "empty": 0.4
+              "empty": 0.05
             }
           }
         },
@@ -94493,6 +94597,23 @@
                 "computer-parts-highend": 1,
                 "computer-parts-basic": 1
               }
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "loot-server",
+          "pos": [179.4, 7.35, 217],
+          "id": "office-loot-server-3",
+          "yaw": -90,
+          "loot": {
+            "container": "server",
+            "mix": {
+              "tables": {
+                "computer-parts-basic": 1,
+                "computer-parts-highend": 0.25
+              },
+              "empty": 0.1
             }
           }
         },
@@ -94589,10 +94710,44 @@
             "container": "office-computer",
             "mix": {
               "tables": {
-                "computer-parts-basic": 0.6,
-                "electronics": 0.6
+                "computer-parts-basic": 1,
+                "electronics": 0.2
               },
-              "empty": 0.4
+              "empty": 0.05
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [123.55, 0.15, 144.4],
+          "id": "bank-loot-bay-toolbox",
+          "yaw": -90,
+          "loot": {
+            "container": "toolbox",
+            "mix": {
+              "tables": {
+                "hand-tools": 1
+              },
+              "empty": 0.25
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "loot-backpack",
+          "pos": [126.4, 0.15, 166.5],
+          "id": "bank-loot-staff-pack",
+          "yaw": 20,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "tables": {
+                "personal-kit": 1,
+                "household": 0.6
+              },
+              "empty": 0.2,
+              "each": true
             }
           }
         },
@@ -94639,8 +94794,9 @@
         {
           "type": "prefab",
           "prefab": "medical-crate",
-          "pos": [241.6, 0.15, 94.9],
+          "pos": [242.4, 0.15, 94.96],
           "id": "market-loot-aid-kit-2",
+          "yaw": 180,
           "loot": {
             "container": "medical-crate",
             "mix": {
@@ -94652,6 +94808,13 @@
               "each": true
             }
           }
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-cabinet",
+          "pos": [249.4, 0.15, 93.6],
+          "id": "market-loot-dock-cabinet",
+          "yaw": 180
         },
         {
           "type": "prefab",
@@ -94682,10 +94845,10 @@
             "container": "office-computer",
             "mix": {
               "tables": {
-                "computer-parts-basic": 0.6,
-                "electronics": 0.6
+                "computer-parts-basic": 1,
+                "electronics": 0.2
               },
-              "empty": 0.4
+              "empty": 0.05
             }
           }
         },
@@ -94862,6 +95025,23 @@
               },
               "empty": 0.2,
               "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-cabinet",
+          "pos": [43.6, 0.15, 184.1],
+          "id": "pawn-loot-cabinet",
+          "yaw": -90,
+          "loot": {
+            "container": "metal-cabinet",
+            "mix": {
+              "tables": {
+                "craftwork": 1,
+                "hand-tools": 0.6
+              },
+              "empty": 0.2
             }
           }
         },
@@ -95078,8 +95258,9 @@
         {
           "type": "prefab",
           "prefab": "medical-crate",
-          "pos": [159.5, 0.16, 128.9],
+          "pos": [160.2, 0.16, 129.56],
           "id": "plaza-loot-tent-kit",
+          "yaw": 180,
           "loot": {
             "container": "medical-crate",
             "mix": {
@@ -95263,21 +95444,21 @@
       "plaza": "2ef2a5b3c5e7",
       "markings": "fae1e10004c6",
       "street-furniture": "dd626f6dc662",
-      "places/hotel/hotel-structure": "f5597b0b6850",
-      "places/hotel/hotel-furniture": "5599e0bdb908",
-      "places/hotel/hotel-court": "a9b66d22082c",
+      "places/hotel/hotel-structure": "024c3d814b05",
+      "places/hotel/hotel-furniture": "b785c7e8ab68",
+      "places/hotel/hotel-court": "611510fc0329",
       "places/hotel/hotel-outside": "b6a0d1a552f2",
       "places/hotel": "b1aff7e00db1",
-      "places/office/office-structure": "165f22775bf9",
-      "places/office/office-furniture": "3a16cd13fa40",
+      "places/office/office-structure": "05e6665974b6",
+      "places/office/office-furniture": "60462809caaa",
       "places/office/office-outside": "e2659ffec3b2",
       "places/office": "ecef38c9229b",
-      "places/bank/bank-ground": "677187fd53c3",
-      "places/bank/bank-vault": "ac9031c9075a",
+      "places/bank/bank-ground": "6d5e72f5e29f",
+      "places/bank/bank-vault": "38111617d3e3",
       "places/bank/bank-outside": "a3b2c7713f09",
       "places/bank": "efb0ead9b093",
-      "places/supermarket/market-structure": "5c80e76c2560",
-      "places/supermarket/market-furniture": "60a70529810d",
+      "places/supermarket/market-structure": "aacb9e719127",
+      "places/supermarket/market-furniture": "46c125f36672",
       "places/supermarket/market-outside": "83bfd8548fa1",
       "places/supermarket": "029d46bd2e2a",
       "places/garage/garage-structure": "0228324310e6",
@@ -95289,7 +95470,7 @@
       "places/pharmacy/pharmacy-furniture": "640c71a95ead",
       "places/pharmacy": "768a621f2793",
       "places/liquor/liquor-building": "1974bfc52475",
-      "places/liquor/liquor-furniture": "602008d4b955",
+      "places/liquor/liquor-furniture": "8e82fd37f9cd",
       "places/liquor": "602149caadae",
       "places/gas/gas-building": "9042162eaec5",
       "places/gas/gas-furniture": "0c6e380eecf8",
@@ -95300,15 +95481,15 @@
       "places/laundromat/laundromat-building": "18a9d37044bf",
       "places/laundromat/laundromat-furniture": "230cf0c97615",
       "places/laundromat": "4e95341d4f18",
-      "places/pawn/pawn-building": "85e346db0b88",
-      "places/pawn/pawn-furniture": "fab8378bd2fe",
+      "places/pawn/pawn-building": "8131a5f503f0",
+      "places/pawn/pawn-furniture": "b69dc14319b5",
       "places/pawn": "13b2c1224d35",
       "places/phone-repair/phone-repair-building": "a17048aaa798",
-      "places/phone-repair/phone-repair-furniture": "dbc2d4bf043f",
+      "places/phone-repair/phone-repair-furniture": "1b13ab4d0ddf",
       "places/phone-repair": "81df8f185fae",
       "places/bus-lot": "15c7b5fa7466",
       "places/grocery/grocery-building": "3d63d2a70085",
-      "places/grocery/grocery-furniture": "9b1d28a9eeec",
+      "places/grocery/grocery-furniture": "568b7d05f538",
       "places/grocery": "6b431cc7d5e5",
       "places/n1-a": "3bffff787147",
       "places/n2-a": "d574ce6b7dc6",
@@ -95338,7 +95519,7 @@
       "places": "5e8e545596b6",
       "service-alley": "0064b9f2dfbf",
       "scaffolding": "f516660b9b5a",
-      "plaza-cover": "195794dd959e",
+      "plaza-cover": "48b31e7984d1",
       "pocket-square": "f9a276fffe0d",
       "yards": "55be717fa508",
       "ball-court": "8c0e66b9e9e0",
@@ -95346,13 +95527,13 @@
       "motor-pool": "566aca841c1f",
       "street-gaps": "08d201e34183",
       "checkpoint": "5a87c06f09e7",
-      "cordon": "437decaf3944",
+      "cordon": "f7d603ee6877",
       "spawn-cover": "3312c92cc170",
       "line-breakers": "8dbd87b20bcb",
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "c49f703c60ca",
-      "loot-furniture": "49f104b3d914"
+      "loot-furniture": "77b133918baa"
     }
   }
 }

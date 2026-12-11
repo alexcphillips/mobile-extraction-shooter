@@ -22,6 +22,7 @@ export class LootPass {
     this.prefabs = prefabs;
     this.index = new Map();
     this.solidsOf = new Map();
+    this.drawnBy = new Map();
     this.counts = { fill: 0, spot: 0, spotLoot: 0 };
     const walk = (list) => {
       for (const n of list) {
@@ -58,6 +59,42 @@ export class LootPass {
       this.solidsOf.set(prefab, c);
     }
     return c;
+  }
+
+  /** A prefab's shapes drawn but not solid, in its own frame (tilted ones left out). */
+  drawnOf(prefab) {
+    let out = this.drawnBy.get(prefab);
+    if (!out) {
+      out = [];
+      this.drawnBy.set(prefab, out);
+      const walk = (list, [ox, oy, oz], turn) => {
+        for (const n of list) {
+          if (n.pitch || n.roll) continue;
+          const c = Math.cos(turn);
+          const s = Math.sin(turn);
+          const [x, y, z] = n.pos ?? [0, 0, 0];
+          const at = [ox + x * c + z * s, oy + y, oz - x * s + z * c];
+          const yaw = turn + ((n.yaw ?? 0) * Math.PI) / 180;
+          if (n.nodes) walk(n.nodes, at, yaw);
+          else if (n.type === 'prefab' && !n.oneOf)
+            walk(this.prefabs.get(n.prefab)?.nodes ?? [], at, yaw);
+          else if (n.collide === false && (n.type === 'box' || n.type === 'cylinder')) {
+            const [w, h, d] = n.size ?? [n.radius * 1.6, n.height, n.radius * 1.6];
+            out.push({
+              x: at[0],
+              z: at[2],
+              y0: at[1],
+              y1: at[1] + h,
+              hx: w / 2,
+              hz: d / 2,
+              yaw,
+            });
+          }
+        }
+      };
+      walk(this.prefabs.get(prefab).nodes, [0, 0, 0], 0);
+    }
+    return out;
   }
 
   /**
@@ -119,8 +156,6 @@ export class LootPass {
    */
   spot(anchor, id, loot, { at = [0, 0], under = 2.4, chance, oneOf } = {}) {
     const { node, list } = this.find(anchor);
-    const [ax, az] = at;
-    let top = -Infinity;
     // a plain box: on its top (box nodes stand on pos, size up)
     const solids =
       node.type === 'box'
@@ -139,28 +174,54 @@ export class LootPass {
           ? this.compiled(node.prefab).boxes
           : null;
     if (!solids) throw new Error(`loot: '${anchor}' isn't a prefab or a box`);
-    const inside = (b) => {
+    const drawn = node.type === 'prefab' ? this.drawnOf(node.prefab) : [];
+    /** Whether (x, z) is over a shape, grown by `by`. */
+    const over = (b, x, z, by = 0) => {
       const c = Math.cos(b.yaw);
       const s = Math.sin(b.yaw);
-      const lx = (ax - b.x) * c - (az - b.z) * s;
-      const lz = (ax - b.x) * s + (az - b.z) * c;
-      return Math.abs(lx) <= b.hx && Math.abs(lz) <= b.hz;
+      return (
+        Math.abs((x - b.x) * c - (z - b.z) * s) <= b.hx + by &&
+        Math.abs((x - b.x) * s + (z - b.z) * c) <= b.hz + by
+      );
     };
-    // room for the item: nothing of the furniture's in the 0.25 m over the surface
-    const clear = (t) =>
-      !solids.some((b) => inside(b) && b.y + b.hy > t + 0.001 && b.y - b.hy < t + 0.25);
-    for (const b of solids) {
-      const c = Math.cos(b.yaw);
-      const s = Math.sin(b.yaw);
-      const dx = ax - b.x;
-      const dz = az - b.z;
-      const lx = dx * c - dz * s;
-      const lz = dx * s + dz * c;
-      if (Math.abs(lx) > b.hx || Math.abs(lz) > b.hz) continue;
-      const t = b.y + b.hy;
-      if ((t <= under || node.type === 'box') && t > top && clear(t)) top = t;
+    // room for the item: nothing of the furniture's in the 0.25 m over the surface, nor
+    // anything only drawn standing on it (a shelf's goods, a counter's machines)
+    const clear = (x, z, t) =>
+      !solids.some((b) => over(b, x, z) && b.y + b.hy > t + 0.001 && b.y - b.hy < t + 0.25) &&
+      !drawn.some((b) => b.y0 < t + 0.12 && b.y1 > t + 0.03 && over(b, x, z, 0.1));
+    /** The highest clear surface under (x, z); where an item would hang over an edge, none. */
+    const topAt = (x, z, rim) => {
+      let best = -Infinity;
+      for (const b of solids) {
+        const t = b.y + b.hy;
+        if (
+          over(b, x, z, -rim) &&
+          (t <= under || node.type === 'box') &&
+          t > best &&
+          clear(x, z, t)
+        )
+          best = t;
+      }
+      return best;
+    };
+    let [px0, pz0] = at;
+    let top = topAt(px0, pz0, 0);
+    // covered there: the nearest clear place on it, the highest surface first
+    if (top === -Infinity) {
+      let found = null;
+      for (let dx = -15; dx <= 15; dx++)
+        for (let dz = -6; dz <= 6; dz++) {
+          const x = at[0] + dx * 0.1;
+          const z = at[1] + dz * 0.1;
+          const t = topAt(x, z, 0.08);
+          if (t === -Infinity) continue;
+          const far = Math.hypot(dx, dz);
+          if (!found || t > found.t + 0.01 || (Math.abs(t - found.t) <= 0.01 && far < found.far))
+            found = { x, z, t, far };
+        }
+      if (!found) throw new Error(`loot: nothing to lie on at ${at} on '${anchor}'`);
+      [px0, pz0, top] = [found.x, found.z, found.t];
     }
-    if (top === -Infinity) throw new Error(`loot: nothing to lie on at ${at} on '${anchor}'`);
     const yaw = ((node.yaw ?? 0) * Math.PI) / 180;
     const c = Math.cos(yaw);
     const s = Math.sin(yaw);
@@ -169,7 +230,7 @@ export class LootPass {
     list.push({
       type: 'lootSpawn',
       id,
-      pos: [r(px + ax * c + az * s), r(py + top + 0.02), r(pz - ax * s + az * c)],
+      pos: [r(px + px0 * c + pz0 * s), r(py + top + 0.02), r(pz - px0 * s + pz0 * c)],
       ...(typeof loot === 'string' ? { lootTable: loot } : { mix: loot }),
       ...(chance !== undefined && { chance }),
       ...(oneOf !== undefined && { oneOf }),

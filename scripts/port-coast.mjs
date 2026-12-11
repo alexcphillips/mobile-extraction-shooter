@@ -471,32 +471,14 @@ export function boatJetty({ C }) {
 export function cashVanCrash() {
   // The van's cargo box: floor top at 0.8, walls' inner faces at x ±1.05, the cab's bulkhead
   // at z 0.8, the open rear doors at −z (props.md → Armored van). What it was carrying (the
-  // user's call: valuables in transit, not raw cash): a safe bolted to the bulkhead and a
+  // user's call: valuables in transit, not raw cash): a small vault bolted to the bulkhead and a
   // jewelry case on a shelf on the left wall.
   const FLOOR = 0.8;
   const SHELF = FLOOR + 1.2;
   return [
     prefab('armored-van', 0, 0, { id: 'cash-van' }),
-    // the safe bolted to the bulkhead, its door to the rear doors: valuables in transit
-    prefab(
-      'office-safe',
-      0,
-      0.42,
-      {
-        id: 'cash-van-safe',
-        yaw: 180,
-        loot: {
-          container: 'office-safe',
-          searched: 'office-safe-open',
-          // jewelry from the container-safe table (mythics are loose only: loot-rules.test)
-          mix: {
-            tables: { 'safe-jewelry': 1, 'high-value': 0.35, 'craftwork-fine': 0.2 },
-            each: true,
-          },
-        },
-      },
-      FLOOR,
-    ),
+    // a small vault bolted down at the bulkhead, its door to the rear doors
+    prefab('small-vault', 0, 0.5, { id: 'cash-van-safe', yaw: 180 }, FLOOR),
     // the case's shelf at chest height, so you see into the case's open front (ground loot
     // is taken only in sight), on two drawn brackets
     { id: 'cash-van-shelf', ...box(-1.04, -1.75, -0.55, -0.85, SHELF - 0.04, SHELF, '#6b6f73') },
@@ -504,7 +486,14 @@ export function cashVanCrash() {
       id: `cash-van-shelf-bracket-${k + 1}`,
       ...drawn(-1.04, z - 0.02, -0.7, z + 0.02, SHELF - 0.3, SHELF - 0.04, '#55595d'),
     })),
-    prefab('jewelry-case', -0.8, -1.3, { id: 'cash-van-jewelry', yaw: 90 }, SHELF),
+    // its own table: the jewelry cases elsewhere keep theirs
+    prefab(
+      'jewelry-case',
+      -0.8,
+      -1.3,
+      { id: 'cash-van-jewelry', yaw: 90, spotLoot: 'jewelry-mixed' },
+      SHELF,
+    ),
     prefab('jersey-barrier', -3.4, -0.6, { id: 'cash-van-barrier-1', yaw: 70 }),
     // shoved off the road by the van, against the car park's wall clear of the hole's gaps
     prefab('jersey-barrier', 4.4, 1.1, { id: 'cash-van-barrier-2', yaw: 20 }),

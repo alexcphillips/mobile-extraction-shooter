@@ -88,7 +88,6 @@ export function tugGrounds({ C }) {
 
   // ---------------------------------------------------------------- the yard behind the station
   put('shipping-container-open-no-doors', 536, 150, 'workshop', 90);
-  put('workbench', 541.6, 150, 'workshop-bench', -90);
   put('lube-tank-bank', 540, 133.5, 'lube-tanks'); // across the run north of the station
   put('ship-anchor', 535, 171, 'spare-anchor', 30);
   put('skip-bin', 529, 140, 'skip');

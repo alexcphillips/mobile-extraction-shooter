@@ -19,102 +19,6 @@
       "date": "2026-12-10"
     },
     {
-      "id": "note-a27e1d0e",
-      "pos": [199.5, 0.04, 280.98],
-      "from": [198.16, 1.6, 279.54],
-      "text": "some kind of loot needed",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-d9a70f53",
-      "pos": [195.1, 0.99, 281.78],
-      "from": [193.89, 1.6, 282.42],
-      "text": "facing wrong way",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-1fec4349",
-      "pos": [187.15, 1.54, 279.31],
-      "from": [192.75, 1.6, 279.68],
-      "text": "this is a good example of stairs not causing a weird pocket/alcove. I like that this stair kind is more rampy and wedge-y here, and it fits this building.",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-7e6c31d8",
-      "pos": [226.08, 0.95, 302.85],
-      "from": [225.97, 1.6, 303.63],
-      "text": "lets make a little room for a possible loose loot coffee shop spawn. This should be a new table with coffee related items and coffee shop items. can be empty.",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-c6c6c389",
-      "pos": [231.85, 2.47, 306.9],
-      "from": [237.04, 1.6, 308.05],
-      "text": "this is a beautiful shop, great work!",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-1be493a6",
-      "pos": [205.6, 1.22, 303.67],
-      "from": [209.85, 1.6, 304.73],
-      "text": "weird room, shouldnt have the desk, it shoul dbe firewood storage (new prefab) or more little racks",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-a8ed4847",
-      "pos": [199.12, 0.04, 306.28],
-      "from": [201.74, 1.6, 307.71],
-      "text": "need duffle bag",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-44866e83",
-      "pos": [182.21, 0.04, 284.67],
-      "from": [182.09, 1.6, 291.64],
-      "text": "lets have one of those raised cars in here",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-78d89d27",
-      "pos": [183.23, 1.22, 281.73],
-      "from": [181.58, 1.6, 288.08],
-      "text": "remove these 3 tires",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-7bb518c9",
-      "pos": [174.69, 0.76, 283.61],
-      "from": [176.03, 1.6, 283.79],
-      "text": "remove",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-fb67c07e",
-      "pos": [176.1, 0.04, 280.59],
-      "from": [176.72, 1.6, 283.67],
-      "text": "new prefabs for tire store counter, register, things like that in here.",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-042fbbcf",
-      "pos": [153.19, 0.04, 279.02],
-      "from": [153.75, 1.6, 281.25],
-      "text": "need electrical cabinet",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
       "id": "note-a8d20685",
       "pos": [133.98, 0.04, 314.55],
       "from": [131.68, 1.6, 315.8],
@@ -187,98 +91,138 @@
       "date": "2026-12-10"
     },
     {
-      "id": "note-9b2ab07a",
-      "pos": [257.68, 0.46, 283.55],
-      "from": [258.32, 2, 281.14],
-      "text": "can we actually use suitcase type items on the conveyors here instead of crude cubes? i do mean the loot container type items.",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-4ca5cb1d",
-      "pos": [252.35, 1.02, 276.49],
-      "from": [252.26, 2, 278.32],
-      "text": "same note here. we will need less of them so there's not a huge amount of loot.",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-f16a6ab0",
-      "pos": [256, 1.33, 282.69],
-      "from": [257.21, 1.6, 279.61],
-      "text": "remove",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-7518abfa",
-      "pos": [261.39, 1.32, 273.35],
-      "from": [260.27, 1.6, 274.93],
-      "text": "remove",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-e895b409",
-      "pos": [253.3, 1.39, 268.11],
-      "from": [255.82, 1.6, 269.42],
-      "text": "remove",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-77505794",
-      "pos": [249.89, 0.04, 261.13],
-      "from": [249.13, 1.6, 259.91],
-      "text": "room needs a purpose and attention",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-2da90550",
-      "pos": [260.42, 0.04, 249.66],
-      "from": [258.98, 1.6, 252.07],
-      "text": "make it clearer what the point of this room is. looks like a random room, but houses the door to a keyroom",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-60a50913",
-      "pos": [254.95, 1.38, 234.38],
-      "from": [255.06, 1.6, 232.25],
-      "text": "door is huge. remove it, leaving just the doorway",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-9673c8b0",
-      "pos": [263.14, 1.16, 238.32],
-      "from": [260.53, 1.6, 238.36],
-      "text": "this one is blocking the window",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-ecd476c0",
-      "pos": [219.88, 1.95, 223.14],
-      "from": [219.93, 2.4, 220.7],
-      "text": "should lower the legendary odds/weight a little.",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
-      "id": "note-e6e9458b",
-      "pos": [218.96, 2.15, 221.71],
-      "from": [219.77, 2.4, 221],
-      "text": "lower rarity weight",
-      "author": "Alexander Phillips",
-      "date": "2026-12-10"
-    },
-    {
       "id": "note-1be8d6be",
       "pos": [202.88, 0.09, 215.48],
       "from": [206.02, 1.6, 212.94],
       "text": "add a small camp that's a few tents around a campfire",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-ca5bc690",
+      "pos": [381.5, 2.21, 42.35],
+      "from": [384.59, 1.6, 42.91],
+      "text": "show this building some love. fish store new bar",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-931f4ffc",
+      "pos": [378.33, 0.04, 43.04],
+      "from": [380.37, 1.6, 42.39],
+      "text": "boring inside",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-e05e58e3",
+      "pos": [341.25, 2.8, 74.54],
+      "from": [344.16, 4.4, 73.29],
+      "text": "empty boring inside",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-a4460e37",
+      "pos": [456.74, 4.59, 91.96],
+      "from": [457.82, 4.8, 85.55],
+      "text": "lame building, needs attention",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-85d56676",
+      "pos": [517.22, 1.31, 106.16],
+      "from": [513.3, 1.6, 105.71],
+      "text": "lets show some love to these guard booth prefabs. their interior and exterior should be upgraded and i want jacket hooks with 0-2 guard jackets (new loot tables). verify they dont get hung on windows",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-c032b7e8",
+      "pos": [551.79, 0.04, 151.2],
+      "from": [551.01, 1.6, 149.8],
+      "text": "boring empty room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-8686386e",
+      "pos": [380.21, 1.54, 278.3],
+      "from": [375.22, 1.6, 272.62],
+      "text": "update exterior",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-0e7771d5",
+      "pos": [382.23, 0, 301.76],
+      "from": [380.5, 1.6, 296.74],
+      "text": "weird floor color",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-7fbbb9cb",
+      "pos": [379.31, 0.03, 294.59],
+      "from": [379.12, 1.6, 292.05],
+      "text": "boring empy\\ty big room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-ef1b78fd",
+      "pos": [387.6, 1.09, 300.7],
+      "from": [384.4, 1.6, 300.19],
+      "text": "container blocking this door",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-b63bfa7a",
+      "pos": [387.38, 1.19, 301.46],
+      "from": [385.39, 1.6, 299.69],
+      "text": "remove tjhjis door",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-2968540c",
+      "pos": [387.3, 0.8, 293.11],
+      "from": [383.93, 1.6, 294.3],
+      "text": "add door here",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-63b33e9f",
+      "pos": [314.05, 3.9, 243.3],
+      "from": [317.42, 1.6, 232.92],
+      "text": "review the exterior and decide if it needs more attention. Quality bar is fish shop.",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-ee2385a9",
+      "pos": [319.58, 0.04, 249.34],
+      "from": [321.52, 1.6, 245.56],
+      "text": "empty room boring",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-bffe16b7",
+      "pos": [312.69, 1.23, 255.07],
+      "from": [315.43, 1.6, 250.93],
+      "text": "redo whatever this prefab is, idk what it is",
+      "author": "Alexander Phillips",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "note-7f756b58",
+      "pos": [295.23, 0.04, 262.33],
+      "from": [299.01, 1.6, 261.94],
+      "text": "weird hall end",
       "author": "Alexander Phillips",
       "date": "2026-12-10"
     }

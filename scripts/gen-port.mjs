@@ -32,6 +32,7 @@ import { ferryPos, ferryTerminal } from './port-ferry.mjs';
 import { ferryExterior } from './port-ferry-exterior.mjs';
 import { shedExterior } from './port-sheds-exterior.mjs';
 import { storageShedOne, storageShedTwo } from './port-sheds.mjs';
+import { withChandlersOffice, withTallyOffice } from './port-sheds-offices.mjs';
 import { ferryGrounds } from './port-ferry-grounds.mjs';
 import { spawnCover } from './port-spawn-cover.mjs';
 import { southGrounds } from './port-south-grounds.mjs';
@@ -89,6 +90,7 @@ import { shipyardWorkshop, steelShed } from './port-shipyard.mjs';
 import { shipyardGrounds } from './port-shipyard-grounds.mjs';
 import { shipyardServices } from './port-shipyard-services.mjs';
 import { withShipyardOutside } from './port-shipyard-exterior.mjs';
+import { withShipyardFront } from './port-shipyard-front.mjs';
 import { SLIP, SLIP_DX, slipFloor, slipway, towerCrane } from './port-dock.mjs';
 import { pavingRects } from './port-paving.mjs';
 import { canteen, tallyShed, weighbridge } from './port-truckyard.mjs';
@@ -810,7 +812,13 @@ const PLACES = [
     name: 'Shipyard Workshop',
     nodes: [
       // its outside dressed from its walls (port-shipyard-exterior.mjs): gables, the yard's name
-      fitted('Workshop', [1712, 525], 15, withShipyardOutside(shipyardWorkshop({ C }), { C })),
+      // then its workrooms' front on the hall (port-shipyard-front.mjs)
+      fitted(
+        'Workshop',
+        [1712, 525],
+        15,
+        withShipyardFront(withShipyardOutside(shipyardWorkshop({ C }), { C }), { C }),
+      ),
       fitted('Steel shed', [1859, 432], 15, steelShed({ C, w: m(100), d: m(45) })),
       // its grounds: the gas compound, the block yard, the fenced front (port-shipyard-grounds.mjs)
       fitted('Shipyard grounds', [1712, 525], 15, shipyardGrounds()),
@@ -879,17 +887,22 @@ const PLACES = [
         'Shed 1',
         [1607.6, 793],
         8,
-        withShedOutside('s1', storageShedOne({ C, L: m(92), D: m(82) }), {
-          slab: 's1-store-roof',
-          axis: 'z',
-          rise: 2.2,
-          gutters: [true, false],
-          bay: { roof: 's1-bay-roof', posts: 's1-column-' },
-          names: [
-            { face: 'x-', text: '01', at: -11.35, y: 2.7, cell: 0.6 },
-            { face: 'z-', text: '01', at: 0, y: 2.4, cell: 0.6 },
-          ],
-        }),
+        withShedOutside(
+          's1',
+          withChandlersOffice(storageShedOne({ C, L: m(92), D: m(82) }), { D: m(82) }),
+          {
+            slab: 's1-store-roof',
+            axis: 'z',
+            rise: 2.2,
+            gutters: [true, false],
+            bay: { roof: 's1-bay-roof', posts: 's1-column-' },
+            names: [
+              { face: 'x-', text: '01', at: -11.35, y: 2.7, cell: 0.6 },
+              { face: 'z-', text: '01', at: 0, y: 2.4, cell: 0.6 },
+            ],
+            signs: [{ face: 'x-', text: 'CHANDLERY', at: -16.9, y: 2.75, cell: 0.1 }],
+          },
+        ),
       ),
       // apart from the image's spots: both at their size, Shed 1's open bay reached into Shed 2
       // its racks need its length; its depth at the image's size leaves the huts room
@@ -897,17 +910,24 @@ const PLACES = [
         'Shed 2',
         [1747, 812],
         8,
-        withShedOutside('s2', storageShedTwo({ C, L: m(120), D: mi(95) }), {
-          slab: 's2-roof',
-          axis: 'x',
-          rise: 3.6,
-          names: [
-            // west of the door: the site office stands before the face east of it
-            { face: 'x-', text: '02', at: -12, y: 2.2, cell: 0.8 },
-            { face: 'x+', text: '02', at: 17, y: 2.2, cell: 0.8 },
-            { face: 'z+', text: '02', at: 5, y: 2.2, cell: 0.8 },
-          ],
-        }),
+        withShedOutside(
+          's2',
+          withTallyOffice(storageShedTwo({ C, L: m(120), D: mi(95) }), { L: m(120), D: mi(95) }),
+          {
+            slab: 's2-roof',
+            axis: 'x',
+            rise: 3.6,
+            names: [
+              // west of the door: the site office stands before the face east of it
+              { face: 'x-', text: '02', at: -12, y: 2.2, cell: 0.8 },
+              { face: 'x+', text: '02', at: 17, y: 2.2, cell: 0.8 },
+              { face: 'z+', text: '02', at: 5, y: 2.2, cell: 0.8 },
+            ],
+            signs: [{ face: 'x-', text: 'BONDED STORE', at: 5.6, y: 3.2, cell: 0.14 }],
+            // the checkers' platform stands hard by the yard's west door
+            clear: [{ face: 'x+', at: -14, side: 1 }],
+          },
+        ),
       ),
       // the sheds' yard down to the quay, in Shed 2's frame (scripts/port-storage-yard.mjs)
       fitted('Yard', [1747, 812], 8, storageYard({ quay: SHED_QUAY, color: C.fence })),
@@ -1927,6 +1947,12 @@ pavingGroup.nodes.push(
     id: `ferry-road-paving-${k + 1}`,
     ...box(240.7, z0, 242, z1, 0, PAVING_TOP, C.lot, { collide: false }),
   })),
+  // the verge at the sheds' wall's corner, where the two roads meet (the mask leaves the cells
+  // the roads grade)
+  {
+    id: 'sheds-corner-paving',
+    ...box(386, 216, 394, 220, 0, PAVING_TOP, C.lot, { collide: false }),
+  },
   // the Dockers' Club's forecourt, from its front out to the ring road
   ...pavedApron({
     id: 'club-forecourt-paving',

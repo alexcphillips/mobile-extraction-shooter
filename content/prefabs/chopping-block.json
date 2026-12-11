@@ -1,0 +1,87 @@
+{
+  "formatVersion": 3,
+  "id": "chopping-block",
+  "name": "Chopping block",
+  "tags": ["home", "logging"],
+  "colors": {
+    "bark": "#5a432f",
+    "cut": "#b8976a",
+    "cut-2": "#a98659",
+    "handle": "#8a6a48",
+    "steel": "#5b6064"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.3,
+      "height": 0.5,
+      "color": "bark",
+      "sides": 9
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.5, 0],
+      "radius": 0.27,
+      "height": 0.015,
+      "color": "cut",
+      "sides": 9,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.49, 0.02],
+      "size": [0.05, 0.1, 0.2],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.65, -0.28],
+      "size": [0.04, 0.045, 0.66],
+      "color": "handle",
+      "collide": false,
+      "pitch": 22
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0, 0.15],
+      "size": [0.12, 0.11, 0.42],
+      "color": "bark",
+      "collide": false,
+      "yaw": 25
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0.111, 0.15],
+      "size": [0.1, 0.01, 0.4],
+      "color": "cut",
+      "collide": false,
+      "yaw": 25
+    },
+    {
+      "type": "box",
+      "pos": [-0.42, 0, 0.3],
+      "size": [0.11, 0.1, 0.4],
+      "color": "cut-2",
+      "collide": false,
+      "yaw": -50
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0, -0.42],
+      "size": [0.12, 0.1, 0.38],
+      "color": "bark",
+      "collide": false,
+      "yaw": 80
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.101, -0.42],
+      "size": [0.1, 0.01, 0.36],
+      "color": "cut-2",
+      "collide": false,
+      "yaw": 80
+    }
+  ]
+}

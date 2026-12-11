@@ -314,6 +314,8 @@ export const AI = {
   giveUp: 45,
   /** Waypoints count as reached this close; the end of a path at `arrive`. */
   waypoint: 0.5,
+  /** The same, having just been stuck. */
+  waypointTight: 0.2,
   /** ...and only this close in height: not from the floor above or below (2026-12-08). */
   waypointRise: 1.2,
   arrive: 0.7,
@@ -414,6 +416,17 @@ export const TACTICS = {
    */
   rushTime: 5,
   rushSprint: 4,
+  /**
+   * A scav fighting a player climbRise or more above it, within climbRange across, for
+   * climbAfter seconds goes up after them, one scav at a time, for up to climbTime (the
+   * user's call, 2026-12-10: they stood at the foot of the stairs trading shots for good).
+   * Within climbLevel of their height it's up.
+   */
+  climbRise: 1.5,
+  climbRange: 40,
+  climbAfter: 10,
+  climbTime: 20,
+  climbLevel: 0.2,
   /**
    * Grenades (AI-6; design.md → AI → PMCs → Fighting): an enemy carrying a frag that has
    * lost its target for throwAfter, but no longer than throwFresh, may throw it at where it
@@ -827,6 +840,12 @@ export interface AiState {
    * Missing is none.
    */
   rush?: number;
+  /**
+   * A scav's: how long it has fought a player on a floor above it, and the seconds left
+   * going up after them (TACTICS.climbAfter). Missing is 0.
+   */
+  below?: number;
+  climb?: number;
   /**
    * A squad member: whether it has taken its part (holding or flanking) since it last saw
    * its target, so it splits from the squad once per time it loses it. Missing is false.
@@ -1560,6 +1579,61 @@ function mateRushing(state: SimState, c: Character, ai: AiState): boolean {
     if (e !== c && m && m.squad === ai.squad && !e.health.dead && (m.rush ?? 0) > 0) return true;
   }
   return false;
+}
+
+/** What a scav breaks off to go up after its target. */
+const CLIMB_FROM: readonly AiState['activity'][] = [
+  'engage',
+  'takeCover',
+  'cover',
+  'peek',
+  'suppress',
+  'flank',
+];
+
+/**
+ * Whether a scav is going up after a player on a floor above it, starting it once it has
+ * fought them from below for TACTICS.climbAfter and no other scav is going up at them.
+ */
+function pushUp(state: SimState, c: Character, ai: AiState): boolean {
+  if ((ai.faction ?? 'scav') !== 'scav' || ai.skill.charge || ai.skill.ambush || ai.harmless)
+    return false;
+  const target = ai.target ? entityById(state, ai.target) : undefined;
+  if (ai.awareness === 'unaware' || !target || target.ai || target.health.dead) {
+    ai.climb = ai.below = 0;
+    return false;
+  }
+  if (ai.awareness !== 'alert') return false;
+  // Where it knows them to be: their height as it last saw it, not where they've gone since.
+  const rise = (ai.seesTarget ? target.y : ai.focusY) - c.y;
+  if ((ai.climb ?? 0) > 0) {
+    ai.climb! -= DT;
+    if (ai.climb! <= 0 || rise < TACTICS.climbLevel || !ai.reachable) ai.climb = ai.below = 0;
+    return ai.climb! > 0;
+  }
+  if (rise < TACTICS.climbRise) {
+    ai.below = 0;
+    return false;
+  }
+  ai.below = (ai.below ?? 0) + DT;
+  if (
+    ai.below < TACTICS.climbAfter ||
+    !ai.reachable ||
+    !CLIMB_FROM.includes(ai.activity) ||
+    Math.hypot(ai.focusX - c.x, ai.focusZ - c.z) > TACTICS.climbRange ||
+    !mayGo(ai, ai.focusX, ai.focusZ)
+  )
+    return false;
+  for (const e of state.entities) {
+    const m = e.ai;
+    if (e !== c && m && m.target === ai.target && !e.health.dead && (m.climb ?? 0) > 0)
+      return false;
+  }
+  ai.climb = TACTICS.climbTime;
+  ai.activity = 'engage';
+  ai.hasGoal = false;
+  ai.hurt = false;
+  return true;
 }
 
 /**
@@ -2299,6 +2373,7 @@ function behave(
   let faceYaw = c.yaw;
   let facePitch = 0;
   let turn: number = ai.awareness === 'unaware' ? AI.turnRate : AI.alertTurnRate;
+  const climbing = pushUp(state, c, ai);
 
   if (fleeGrenade(state, c, ai, world, items, nav)) {
     faceYaw = fleeYaw;
@@ -2466,8 +2541,10 @@ function behave(
           break;
         }
         // Heard you reload or heal: pushing at you meanwhile (listenForHands).
-        const rushing = (ai.rush ?? 0) > 0;
-        if (rushing) ai.rush! -= DT;
+        const rushed = (ai.rush ?? 0) > 0;
+        if (rushed) ai.rush! -= DT;
+        // Or going up the stairs at you (pushUp): the same, but firing on the way up.
+        const rushing = rushed || climbing;
         // Jug hunting whoever hit him (AI-7): along the way they went, never searching.
         const hunting = !!ai.quarry && ai.quarry === ai.target && !!ai.trail?.length;
         if (!ai.seesTarget) {
@@ -2511,7 +2588,19 @@ function behave(
             moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.walkPace, true);
           break;
         }
-        fight(state, c, ai, world, items, nav, target);
+        if (climbing && ai.seesTarget) {
+          // On up, firing as it goes, rather than standing off at its gun's range.
+          const r = moveTo(state, c, ai, nav, target.x, target.y, target.z, AI.walkPace, true);
+          if (r !== 'moving') ai.climb = ai.below = 0;
+          const wx = wishX;
+          const wz = wishZ;
+          fight(state, c, ai, world, items, nav, target, true);
+          wishX = wx;
+          wishZ = wz;
+        } else {
+          if (climbing) ai.push = true;
+          fight(state, c, ai, world, items, nav, target);
+        }
         faceYaw = aimYaw;
         facePitch = aimPitch;
         // Charging (AI-7, Jug) sprints after you out of sight, like a rush, unless it knows
@@ -5547,7 +5636,10 @@ function moveTo(
   const last = ai.path.length / 3 - 1;
   while (ai.pathIndex <= last) {
     const i = ai.pathIndex * 3;
-    const reach = ai.pathIndex === last ? arrive : AI.waypoint;
+    // Having been stuck, it cuts no corner: round an open door's leaf, a cut corner puts it
+    // down the wrong side of the leaf, and again on every new plan.
+    const cut = ai.replans > 0 ? AI.waypointTight : AI.waypoint;
+    const reach = ai.pathIndex === last ? arrive : cut;
     if (Math.hypot(ai.path[i]! - c.x, ai.path[i + 2]! - c.z) > reach) break;
     // A waypoint on the floor above or below (a ladder's other end, 2026-12-08) isn't
     // reached by standing over or under it.

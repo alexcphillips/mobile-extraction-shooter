@@ -35,6 +35,10 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - **Nobody sprints blind into a room** *(the user's call)*. A doorway ahead, or a blind corner near where a hunter thinks its target is, drops it to a walk, and a hunter comes through aimed. So you hear running, then walking, then the door. Running from a grenade or to cover is exempt, and so is Jug. The thresholds are `AI.blind*` in `packages/shared/src/sim/ai.ts`.
 - **An AI sprints slower than you and works up to it** *(the user's call: they looked too fast)*. It has no stamina or load to slow it, so at your speed it had the edge. Jug runs as fast as you.
 
+### Fighting someone upstairs
+
+- **Scavs push up the stairs at you** *(the user's call)*. A scav kept fighting from below for a while goes up after you, firing as it goes, so holding the top of a stair isn't safe for good. One goes at a time while the others keep shooting. It goes by where it last saw you. PMCs and bosses don't do this. The thresholds are `TACTICS.climb*` in `packages/shared/src/sim/ai.ts`.
+
 ### Hearing them come
 
 - **The AI's footsteps are heard coming, and running is loud** *(the user's call)*. Running has its own sound (`footstep-run`). A wall muffles a step less than other sounds (`STEP_WALL` in `packages/client/src/audio/spatial.ts`), and both sounds carry enough mid-range for a phone's speaker, which can't play a low thud. Your own steps stay quiet so they don't cover someone else's.

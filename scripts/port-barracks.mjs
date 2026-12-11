@@ -336,7 +336,7 @@ export function plans(X, Z) {
             ['metal-shelving', -23.5, -7.495, 0],
             ['folding-table', -25.5, -3, 0],
             [],
-            ['clothes-rail', -23, 0.3, 90],
+            [],
             ['janitor-cart', -28.6, 5.5, 90],
             ['electrical-cabinet', -19.5, -7.56, 0],
             ['ibc-tote', -16.5, -7.2, 0],
@@ -561,7 +561,7 @@ export function plans(X, Z) {
             ['locker-bank', 17, 6.4, 90],
             ['locker-bank', 19.3, 4.2, 90],
             [],
-            ['workbench', 26, -8.275, 0],
+            ['workbench', 24.2, -8.275, 0],
             ['tool-chest', 28.3, -8.4, 0],
             ['metal-shelving', 30.445, 1.8, -90],
             ['metal-shelving', 30.445, 6.5, -90],
@@ -664,7 +664,7 @@ export function plans(X, Z) {
             ['bathroom-sink-counter', 21.42, 4.5, 90],
             ['bed-double', 27.5, -7.555, 0],
             ['wardrobe', 24.55, -5, 90],
-            ['office-safe', 30.295, -2, -90],
+            null, // the safe, taken out (the user: one safe a place)
             ['tv-unit', 27.5, 8.415, 180],
             ['couch', 27.5, 6, 0],
             ['table-and-chairs', 29.2, 1.5, 0],
@@ -950,7 +950,9 @@ export function barracksBlock({ C, id, L, D, extra = [] }) {
     }
     // Furnishings (no loot), then the stair halls' dressing
     // An empty entry is a piece taken out: the ids count places, and the loot pass names them.
-    [...fl.furn, ...(STAIR_HALLS[id]?.[f] ?? [])].forEach(([pf, x, z, yaw], k) => {
+    [...fl.furn, ...(STAIR_HALLS[id]?.[f] ?? [])].forEach((piece, k) => {
+      if (!piece) return; // a piece taken out, its place kept so the ids after it don't move
+      const [pf, x, z, yaw] = piece;
       if (!pf) return;
       n.push(
         prefab(

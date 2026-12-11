@@ -98,6 +98,7 @@ export function weldingShop({ C, id, L = 16, D = 11, H = 5.5 }) {
   // the lean-to: the gas bottles' store
   out.push(prefab('metal-shelving', -hx - LEAN + 0.4, 1.75, { id: `${id}-store-shelf`, yaw: 90 }));
   out.push(prefab('steel-barrel', -hx - 0.5, -hz + 2.55, { id: `${id}-store-drum` }));
+  out.push(prefab('electrical-cabinet', -hx - 2.8, -hz + 2.35, { id: `${id}-store-electrics` }));
   return out;
 }
 
@@ -138,16 +139,18 @@ export function tireShop({ C, id, h = 3.4 }) {
   ])
     out.push(ided(`${id}-canopy-post-${k}`, box(x - 0.1, 7, x + 0.1, 7.2, 0, 2.9, C.fence)));
   out.push(...tireOutside({ id, nodes: out, rooms, h }));
-  // the office and stock
-  out.push(prefab('metal-desk', -4.2, 2.8, { id: `${id}-desk` }));
+  // the shop: the counter facing the door, its register and price board on the clerk's side,
+  // the tires on show along the bay's wall, two chairs to wait on; a lane from the front door
+  // past the counter to the back one
+  out.push(prefab('tire-counter', -1.5, -0.6, { id: `${id}-counter` }));
+  out.push(prefab('cash-register', -1.9, -0.65, { id: `${id}-till`, yaw: 180 }, 0.99));
+  out.push(prefab('tire-display-rack', 0.5, 1.9, { id: `${id}-display`, yaw: -90 }));
+  out.push(prefab('tire-price-board', -2.6, -3.88, { id: `${id}-prices` }, 1.4));
+  for (const [k, z] of [1.5, 2.3].entries())
+    out.push(prefab('folding-chair', -5.45, z, { id: `${id}-wait-${k + 1}`, yaw: 90 }));
   out.push(prefab('metal-shelving', -5.4, -2.5, { id: `${id}-shelf-1`, yaw: 90 }));
   out.push(prefab('metal-shelving', -1, -3.6, { id: `${id}-shelf-2` }));
-  // the bay: tires along its wall (a tire stands on its edge; its origin is 0.4 m below)
-  for (const [k, z] of [
-    [1, -2.8],
-    [2, -1],
-    [3, 0.8],
-  ])
-    out.push(prefab('truck-tire-1', 5.2, z, { id: `${id}-tire-${k}`, yaw: 90 }, 0.4));
+  // the bay: a car up on the lift, set toward the far wall so a lane runs in past it
+  out.push(prefab('car-lift', 4, 3.6, { id: `${id}-lift` }));
   return out;
 }

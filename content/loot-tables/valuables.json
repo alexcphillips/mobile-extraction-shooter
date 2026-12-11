@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "id": "valuables",
+  "name": "Valuables",
+  "rolls": [1, 2],
+  "items": [
+    { "item": "cash", "weight": 1.5, "count": [1000, 4000] },
+    { "item": "crystal-swan-ornament", "weight": 1 },
+    { "item": "midnight-onyx-fountain-pen", "weight": 2.4 },
+    { "item": "marine-compass", "weight": 2.2 },
+    { "item": "malachite-money-frog", "weight": 2 },
+    { "item": "ruby-ring", "weight": 1.8 },
+    { "item": "gold-watch", "weight": 0.8 },
+    { "item": "royal-heirloom-tiara", "weight": 0.5 },
+    { "item": "bearer-bonds", "weight": 0.2 },
+    { "item": "diamond-necklace", "weight": 0.18 }
+  ]
+}

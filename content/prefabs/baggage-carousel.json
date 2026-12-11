@@ -12,10 +12,7 @@
     "accent": "#1f6f78",
     "light": "#f2f2ee",
     "sky": "#a9c9d2",
-    "sea": "#2f5a70",
-    "bag1": "#2e3a52",
-    "bag2": "#7a2e2e",
-    "bag3": "#3f4a3a"
+    "sea": "#2f5a70"
   },
   "nodes": [
     {
@@ -930,86 +927,6 @@
       "size": [0.26, 0.05, 0.01],
       "color": "light",
       "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [-1.2, 0.468, -1.5],
-      "size": [0.45, 0.26, 0.68],
-      "color": "bag1",
-      "collide": false,
-      "yaw": 12
-    },
-    {
-      "type": "box",
-      "pos": [-1.2, 0.728, -1.5],
-      "size": [0.05, 0.05, 0.2],
-      "color": "dark",
-      "collide": false,
-      "yaw": 12
-    },
-    {
-      "type": "box",
-      "pos": [1.22, 0.468, -0.4],
-      "size": [0.4, 0.3, 0.6],
-      "color": "bag2",
-      "collide": false,
-      "yaw": -10
-    },
-    {
-      "type": "box",
-      "pos": [1.22, 0.768, -0.4],
-      "size": [0.05, 0.05, 0.2],
-      "color": "dark",
-      "collide": false,
-      "yaw": -10
-    },
-    {
-      "type": "box",
-      "pos": [1.2, 0.468, 2],
-      "size": [0.26, 0.52, 0.42],
-      "color": "bag3",
-      "collide": false,
-      "yaw": 20
-    },
-    {
-      "type": "box",
-      "pos": [1.2, 0.988, 2],
-      "size": [0.05, 0.05, 0.2],
-      "color": "dark",
-      "collide": false,
-      "yaw": 20
-    },
-    {
-      "type": "box",
-      "pos": [-1.25, 0.468, 2.6],
-      "size": [0.42, 0.24, 0.62],
-      "color": "bag2",
-      "collide": false,
-      "yaw": -15
-    },
-    {
-      "type": "box",
-      "pos": [-1.25, 0.708, 2.6],
-      "size": [0.05, 0.05, 0.2],
-      "color": "dark",
-      "collide": false,
-      "yaw": -15
-    },
-    {
-      "type": "box",
-      "pos": [0.3, 0.468, 4.35],
-      "size": [0.6, 0.28, 0.4],
-      "color": "bag1",
-      "collide": false,
-      "yaw": 8
-    },
-    {
-      "type": "box",
-      "pos": [0.3, 0.748, 4.35],
-      "size": [0.05, 0.05, 0.2],
-      "color": "dark",
-      "collide": false,
-      "yaw": 8
     }
   ]
 }

@@ -949,9 +949,15 @@ function dispatch({ n, put, rail, stairRail, bars, steel, CX }) {
         z,
         `wh-sort-${s ? 's' : 'n'}-${k + 1}`,
       );
-  put('conveyor-belt', -6.45, 14.5, 'wh-sort-end-w', 90);
-  put('conveyor-belt', 15.45, 14.5, 'wh-sort-end-e', 90);
-  put('conveyor-belt-totes', -8.37, 15.4, 'wh-sort-feed');
+  const EX = [-6.5, 15.5];
+  put('conveyor-belt', EX[0], 14.5, 'wh-sort-end-w', 90);
+  put('conveyor-belt', EX[1], 14.5, 'wh-sort-end-e', 90);
+  // the turns, where the straights meet the ends
+  put('conveyor-corner', EX[0], SZ[0], 'wh-sort-turn-nw', 0);
+  put('conveyor-corner', EX[1], SZ[0], 'wh-sort-turn-ne', -90);
+  put('conveyor-corner', EX[1], SZ[1], 'wh-sort-turn-se', 180);
+  put('conveyor-corner', EX[0], SZ[1], 'wh-sort-turn-sw', 90);
+  put('conveyor-belt-totes', -8.43, 15.4, 'wh-sort-feed');
   // the induct station inside the loop (reached by vaulting the belts)
   put('roll-cage', 9.5, 14.5, 'wh-sort-induct-cage', 90);
   // roller chutes off the south straight, down to the roll cages

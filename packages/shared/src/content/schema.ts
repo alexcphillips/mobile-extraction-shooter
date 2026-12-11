@@ -347,6 +347,8 @@ const doorSchema = z.strictObject({
   lamp: z.strictObject({ pos: vec3, size: size3 }).optional(),
   /** False draws it without doorknobs: a truck's or container's doors, a display case's. */
   knob: z.literal(false).optional(),
+  /** A restroom's lock: a vacant sign by the knob, on both sides. */
+  vacancy: z.literal(true).optional(),
   open: z.boolean().optional(),
   color: colorRefSchema,
 });

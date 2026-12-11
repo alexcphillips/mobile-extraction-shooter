@@ -559,6 +559,17 @@ const KNOB_RINGS = [
 ] as const;
 const KNOB_SIDES = 6;
 
+/**
+ * A restroom door's vacant sign, over the knob: a steel plate, its green window (vacant) and
+ * the thumb turn under it. Half width, half height, how far out, how far up, color.
+ */
+const VACANCY_HEIGHT = 1.16;
+const VACANCY = [
+  [0.05, 0.075, 0.008, 0, 0xc3c7c8],
+  [0.036, 0.02, 0.012, 0.036, 0x3f9a52],
+  [0.01, 0.03, 0.024, -0.03, 0x8f9496],
+] as const;
+
 /** One doorknob, sticking out along +z from the door's face at 0. */
 function buildKnob(): THREE.BufferGeometry {
   const b = new TriangleBuilder(false);
@@ -650,6 +661,24 @@ function buildDoorPanel(door: CompiledDoor, material: THREE.Material): THREE.Obj
     hy: (door.height + lap) / 2,
     hz: door.thickness / 2,
   });
+  if (door.vacancy) {
+    const x = -side * (door.width - KNOB_INSET);
+    for (const face of [1, -1])
+      for (const [hx, hy, out, dy, color] of VACANCY)
+        b.shape({
+          kind: 'box',
+          x,
+          y: VACANCY_HEIGHT + dy,
+          z: face * (door.thickness / 2 + out / 2),
+          yaw: 0,
+          pitch: 0,
+          roll: 0,
+          color,
+          hx,
+          hy,
+          hz: out / 2,
+        });
+  }
   const pivot = new THREE.Group();
   const c = Math.cos(door.yaw);
   const s = Math.sin(door.yaw);

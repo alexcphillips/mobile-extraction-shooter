@@ -487,12 +487,30 @@ export function cameOffGun(c: Character, item: Item): Item {
  * in still is.
  */
 export function settleFound(gear: Gear, runThrough = false, survived = true): void {
-  for (const item of gearItems(gear)) {
+  const all = gearItems(gear);
+  for (const item of all) {
     const refound = item.refound;
     delete item.refound;
     if (item.brought) delete item.brought;
     else if ((!runThrough && survived) || refound) item.found = true;
   }
+  // After them all: a worn rig's items are in the list too, and need their own marks first.
+  for (const item of all) settleInside(item);
+}
+
+/** The marks on what's fitted to an item or inside it, which a move in the raid can put there. */
+function settleInside(item: Item): void {
+  const settle = (x: Item | undefined): void => {
+    if (!x) return;
+    if (x.refound) x.found = true;
+    delete x.refound;
+    delete x.brought;
+    settleInside(x);
+  };
+  settle(item.fitted);
+  settle(item.plates?.front);
+  settle(item.plates?.back);
+  for (const g of item.grid?.items ?? []) settle(g.item);
 }
 
 /**

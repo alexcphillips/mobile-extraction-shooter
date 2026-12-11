@@ -68,6 +68,20 @@ describe('raids', () => {
     }
   });
 
+  it('keeps the vault when an item in the gear has a field of the sim’s left on it', async () => {
+    const client = await signedIn();
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const gear = looted(profile.gear);
+    // An enemy's gun taken mid-reload, and a spare visor fitted to a helmet in the raid.
+    Object.assign(gear.primary1!, { reloadLoose: true });
+    const visor = { ...createItem(items, 'clearguard-riot-visor'), brought: true as const };
+    Object.assign(gear, { helmet: { ...createItem(items, 'gold-watch'), fitted: visor } });
+    const after = await client.ok('POST', `/raids/${raid!.id}/end`, end(gear, 'killed'));
+    expect(after.profile.gear.vault?.items.map((g) => g.item.item)).toEqual(['gold-watch']);
+    const row = JSON.stringify(after.profile);
+    expect(row).not.toMatch(/reloadLoose|brought/);
+  });
+
   it('brings nothing new out found in raid after a death, the vault included', async () => {
     for (const how of ['extracted', 'killed', 'mia'] as const) {
       const client = await signedIn();

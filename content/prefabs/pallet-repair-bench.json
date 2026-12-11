@@ -12,13 +12,17 @@
     "hose": "#2f3337"
   },
   "nodes": [
-    { "type": "box", "pos": [0, 0, 0], "size": [2.2, 0.7, 1.3], "color": "frame" },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.2, 0.7, 1.3],
+      "color": "frame"
+    },
     {
       "type": "box",
       "pos": [0, 0.7, 0],
       "size": [2.2, 0.04, 1.3],
-      "color": "top",
-      "collide": false
+      "color": "top"
     },
     {
       "type": "box",
@@ -80,8 +84,7 @@
       "type": "box",
       "pos": [0.75, 0.74, 0],
       "size": [0.6, 0.24, 1.1],
-      "color": "wood",
-      "collide": false
+      "color": "wood"
     },
     {
       "type": "box",

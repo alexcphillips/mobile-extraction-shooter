@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { CompiledMap } from '../content/compile';
 import { LOOT_CONTAINER_FORMAT_VERSION, type LootContainerDef } from '../content/loot-containers';
-import { addItem, countOf, createGrid, placeAt } from '../inventory/grid';
+import { addItem, countOf, createGrid, placeAt, type Item } from '../inventory/grid';
 import { ITEM_FORMAT_VERSION, noAttachments, type ItemDef } from '../content/items';
 import { CollisionWorld } from '../world/collision-world';
 import { spawnEnemy } from './ai';
 import { createItem } from './create-item';
 import { addGround } from './ground';
-import { equip, heldWeapon, unequip, type ContainerState } from './gear';
+import { createGear, equip, heldWeapon, unequip, type ContainerState } from './gear';
 import type { WeaponState } from './weapons';
 import { dealDamage, HEAD } from './health';
 import {
@@ -170,6 +170,24 @@ describe('found in raid', () => {
     expect(kept.find((i) => i.item === 'bandage')?.found).toBe(true);
     expect(kept.find((i) => i.item === 'watch')?.found).toBeUndefined();
     expect(kept.every((i) => !i.brought)).toBe(true);
+  });
+
+  it('clears marks inside and on items, without making what you brought found', () => {
+    const gear = createGear(true);
+    const inBag = { ...createItem(items, 'watch'), brought: true as const };
+    const bag: Item = { item: 'bag', count: 1, grid: createGrid(4, 4) };
+    bag.grid!.items.push({ x: 0, y: 0, rotated: false, item: inBag });
+    const plate: Item = { item: 'plate', count: 1, refound: true };
+    Object.assign(gear, {
+      bodyArmor: { item: 'carrier', count: 1, brought: true, plates: { front: plate } },
+    });
+    gear.backpack = { ...bag, brought: true } as ContainerState;
+    const nested = JSON.parse(JSON.stringify(bag)) as Item;
+    gear.backpack.grid.items.push({ x: 1, y: 0, rotated: false, item: nested });
+    settleFound(gear);
+    expect(JSON.stringify(gear)).not.toMatch(/brought|refound/);
+    expect(inBag.found).toBeUndefined();
+    expect(plate.found).toBe(true);
   });
 
   it('stays brought through a drop and pick up', () => {

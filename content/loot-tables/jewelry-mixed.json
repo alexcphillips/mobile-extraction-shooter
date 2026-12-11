@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "id": "jewelry-mixed",
+  "name": "Mixed jewelry",
+  "rolls": [2, 3],
+  "items": [
+    { "item": "crystal-swan-ornament", "weight": 1.3 },
+    { "item": "marine-compass", "weight": 2.5 },
+    { "item": "malachite-money-frog", "weight": 2.3 },
+    { "item": "ruby-ring", "weight": 2.2 },
+    { "item": "gold-watch", "weight": 0.6 },
+    { "item": "royal-heirloom-tiara", "weight": 0.4 },
+    { "item": "diamond-necklace", "weight": 0.2 },
+    { "item": "gold-bar", "weight": 0.04 },
+    { "item": "jade-dragon", "weight": 0.03 }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "formatVersion": 3,
+  "id": "pipe-spool",
+  "name": "Pipe spools on trestles",
+  "tags": ["industrial", "port"],
+  "colors": { "stand": "#55595d", "pipe": "#7d4636", "pipe-dark": "#6a3a2d", "flange": "#8a8f94" },
+  "front": 0,
+  "nodes": [
+    { "type": "box", "pos": [-0.95, 0, 0], "size": [0.14, 0.5, 0.14], "color": "stand" },
+    {
+      "type": "box",
+      "pos": [-0.95, 0, 0],
+      "size": [0.14, 0.06, 1.1],
+      "color": "stand",
+      "collide": false
+    },
+    { "type": "box", "pos": [-0.95, 0.5, 0], "size": [0.2, 0.08, 0.8], "color": "stand" },
+    { "type": "box", "pos": [0.95, 0, 0], "size": [0.14, 0.5, 0.14], "color": "stand" },
+    {
+      "type": "box",
+      "pos": [0.95, 0, 0],
+      "size": [0.14, 0.06, 1.1],
+      "color": "stand",
+      "collide": false
+    },
+    { "type": "box", "pos": [0.95, 0.5, 0], "size": [0.2, 0.08, 0.8], "color": "stand" },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.6, -0.2],
+      "radius": 0.17,
+      "height": 2.7,
+      "sides": 8,
+      "color": "pipe",
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.38, 0.72, -0.2],
+      "radius": 0.2,
+      "height": 0.06,
+      "sides": 8,
+      "color": "flange",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.38, 0.72, -0.2],
+      "radius": 0.2,
+      "height": 0.06,
+      "sides": 8,
+      "color": "flange",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.6, 0.22],
+      "radius": 0.17,
+      "height": 2.7,
+      "sides": 8,
+      "color": "pipe-dark",
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.38, 0.72, 0.22],
+      "radius": 0.2,
+      "height": 0.06,
+      "sides": 8,
+      "color": "flange",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.38, 0.72, 0.22],
+      "radius": 0.2,
+      "height": 0.06,
+      "sides": 8,
+      "color": "flange",
+      "collide": false,
+      "roll": 90
+    },
+    { "type": "box", "pos": [0.6, 0.92, -0.2], "size": [0.3, 0.45, 0.3], "color": "pipe" },
+    { "type": "box", "pos": [0.6, 1.37, -0.2], "size": [0.42, 0.06, 0.42], "color": "flange" }
+  ]
+}
