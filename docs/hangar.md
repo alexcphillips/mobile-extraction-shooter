@@ -10,11 +10,11 @@ The player's base between raids: modules you upgrade with loot for stash and vau
 - **The Hangar never changes your character, only what you can own** (the planned Training room would be the one exception, if the user confirms it: More modules, below). No stats (stamina, strength and so on), and nothing from outside a raid boosts one. Only items such as future booster injectors change how you play, and those are lost like any other item. Storage and vault size are the only lasting advantages.
 - **The Hangar doesn't print money.** There's no passive income module (no "Bitcoin farm").
 - **Inputs can be anything, vendor stock included.**
-- **Upgrades cost items; money may be added later.**
-- **Placeholder costs:** every upgrade costs one bandage until the user hand-crafts the costs.
+- **Upgrades cost items, and money where a level says so.** The Secure locker's levels each cost money that rises every level, plus a barter-style mix of items (the user's call, 2026-12-11).
+- **Placeholder costs:** every other module's upgrades cost one bandage until the user hand-crafts the costs.
 - **A page of module cards, not a 3D space**, like the vendors page. A static low-poly diorama you tap into (modular and industrial, in the props style) can come later.
 - **Upgrades are instant** (no build timer).
-- **Few modules, 3 levels each** to start. More only when something needs them (the pillar "short and readable").
+- **Few modules** (the pillar "short and readable"), more only when something needs them. **No limit on levels** *(user's call)*: a module has as many as it needs, the Power grid included. A level needs the grid at its own level unless it says the power it needs (never less than the level before); the Secure locker uses that for a level per vault cell.
 
 ## Where required items come from
 So a quest or an upgrade never stalls on one unlucky item (the user's ask, 2026-11-16; Claude's rule, the user to confirm when costs are set):
@@ -28,14 +28,14 @@ So a quest or an upgrade never stalls on one unlucky item (the user's ask, 2026-
 |---|---|
 | **Power grid** | The spine: its level caps every other module's level. No fuel to top up. |
 | **Stash** (`stash`) | Stash space. Each level **gives** the next stash page with the upgrade (no separate purchase; the user's call). The stash's + next to its page tabs opens the Hangar on this module. Later levels unlock **category pages** in place of Tarkov-style cases. |
-| **Secure locker** | The vault, **1×2 at the start (1 tall, 2 wide), up to 3×3**. Its upgrades are the most expensive of every module; the user will balance them. |
+| **Secure locker** | The vault, **2 wide × 1 tall at the start, one more cell a level up to 3×3** (the user's call, 2026-12-11). Its upgrades are the most expensive of every module, Hangar's only money cost. |
 
 ## Sizes (Claude's placeholders until the user balances them)
 All in `PROFILE` (shared `profile.ts`). The starting stash and vault are small on purpose, and the modules grow them.
 - Every plain stash page is **10×20**. Stash module level n gives page n + 1, so level 3 gives the 4th and last page. A profile always has exactly the pages its level gives: the server adds missing ones when it loads or upgrades a profile, and refuses a save with more or fewer.
 - Stash module level 3 also gives three **category pages, Guns, Ammo and Meds, 10×10 each**, free. They hold only their kinds (Guns: guns, melee and attachments; Ammo: rounds and grenades; Meds: meds and repair kits) and no bags.
 - **Auto sort on close:** leaving the stash moves loose items from the plain pages onto their category page where there's room. With the Sort menu's **Auto sort on close** ticked (off by default, saved in the settings), it then sorts every page by type; a page that wouldn't all fit sorted stays as it was.
-- Vault by Secure locker level: **2 wide × 1 tall**, then 2×2, 3 wide × 2 tall, 3×3.
+- **The vault grows a cell a level** (`PROFILE.vaults`). The cells not yet bought show as locked in its grid and take nothing, so the player sees what's next. The order passes through every rectangle on the way, **2×2 at 4 cells** (the user's call: never a row of 3 over 1) and 3×2 at 6, and never closes a cell it opened, so an upgrade moves nothing.
 
 ## More modules (planned; sessions in roadmap.md → More Hangar modules)
 Vendors are the repeatable economy (loot becomes gear); the Hangar is for permanent unlocks (loot becomes features and space). So each module's upgrade gives something to use, and it's fine for a module to be finished.

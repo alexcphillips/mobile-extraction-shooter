@@ -1,34 +1,69 @@
 import { describe, expect, it } from 'vitest';
-import { addItem, countItems, createItem, MODULE_LEVELS, POWER_GRID } from '@mes/shared';
+import {
+  addItem,
+  countItems,
+  createItem,
+  POWER_GRID,
+  SECURE_LOCKER,
+  type Profile,
+} from '@mes/shared';
 import { loadHangar, loadItems } from './content';
 import { testEnv } from './test/d1';
 import { TestClient } from './test/client';
 
 const items = loadItems();
+const GRID_LEVELS = loadHangar().get(POWER_GRID)!.levels.length;
 
-async function withBandages(n: number) {
+/** Puts in the stash, and the profile's money, what a module's levels `from` to `to` (1 up) cost. */
+function fund(p: Profile, module: string, from: number, to: number): void {
+  const def = loadHangar().get(module)!;
+  for (const l of def.levels.slice(from - 1, to)) {
+    p.money += l.money ?? 0;
+    for (const c of l.cost)
+      for (let i = 0; i < c.count; i++) {
+        const page = p.stash.find((g) => addItem(items, g, createItem(items, c.item)) === 0);
+        if (!page) throw new Error(`no room for ${c.item}`);
+      }
+  }
+}
+
+async function withBandages(n: number, locker = 0, grid = 0) {
   const client = new TestClient(testEnv());
   await client.register();
   await client.editProfile((p) => {
     for (let i = 0; i < n; i++) addItem(items, p.stash[0]!, createItem(items, 'bandage'));
+    if (locker) fund(p, SECURE_LOCKER, 1, locker);
+    if (grid) fund(p, POWER_GRID, 1, grid);
   });
   return client;
 }
 
-const bandages = (p: Parameters<typeof countItems>[1]) => countItems(items, p).get('bandage') ?? 0;
+/** How many of the Power grid's cost items (every level) the stash holds. */
+function gridItems(p: Parameters<typeof countItems>[1]): number {
+  const have = countItems(items, p);
+  const ids = new Set(
+    loadHangar()
+      .get(POWER_GRID)!
+      .levels.flatMap((l) => l.cost.map((c) => c.item)),
+  );
+  return [...ids].reduce((n, id) => n + (have.get(id) ?? 0), 0);
+}
+const gridLevelItems = (l: number) =>
+  loadHangar()
+    .get(POWER_GRID)!
+    .levels[l - 1]!.cost.reduce((n, c) => n + c.count, 0);
 
 describe('the Hangar', () => {
   it('has every module, each with the Power grid able to power its levels', () => {
     const modules = loadHangar();
-    expect(modules.get(POWER_GRID)?.levels.length).toBe(MODULE_LEVELS);
     expect(modules.size).toBe(3);
   });
 
   it('upgrades a module a level for its cost, once per version, within the Power grid', async () => {
-    const client = await withBandages(10);
+    const client = await withBandages(0, 1, 1);
     let me = await client.ok('GET', '/profile');
     expect(me.profile.hangar).toEqual({});
-    const before = bandages(me.profile);
+    const before = gridItems(me.profile);
     const noPower = await client.fails('POST', '/hangar/secure-locker/upgrade', {
       version: me.version,
     });
@@ -36,7 +71,7 @@ describe('the Hangar', () => {
 
     me = await client.ok('POST', `/hangar/${POWER_GRID}/upgrade`, { version: me.version });
     expect(me.profile.hangar).toEqual({ [POWER_GRID]: 1 });
-    expect(bandages(me.profile)).toBe(before - 1);
+    expect(gridItems(me.profile)).toBe(before - gridLevelItems(1));
     const retry = await client.fails('POST', `/hangar/${POWER_GRID}/upgrade`, {
       version: me.version - 1,
     });
@@ -49,25 +84,37 @@ describe('the Hangar', () => {
     });
     expect(capped.message).toMatch(/level 2/);
 
-    for (let l = 2; l <= MODULE_LEVELS; l++)
+    // Each level's items, funded as it comes: together they outgrow a new stash.
+    for (let l = 2; l <= GRID_LEVELS; l++) {
+      await client.editProfile((p) => fund(p, POWER_GRID, l, l));
+      me = await client.ok('GET', '/profile');
       me = await client.ok('POST', `/hangar/${POWER_GRID}/upgrade`, { version: me.version });
+    }
     const top = await client.fails('POST', `/hangar/${POWER_GRID}/upgrade`, {
       version: me.version,
     });
     expect(top.message).toMatch(/top level/);
-    expect(bandages(me.profile)).toBe(before - 1 - MODULE_LEVELS);
+    expect(gridItems(me.profile)).toBe(0);
   });
 
   it('grows the vault with the Secure locker and adds pages with Stash (H4)', async () => {
+    const locker = loadHangar().get(SECURE_LOCKER)!.levels.length;
     const client = await withBandages(10);
-    await client.editProfile((p) => (p.hangar[POWER_GRID] = MODULE_LEVELS));
+    await client.editProfile((p) => (p.hangar[POWER_GRID] = GRID_LEVELS));
     let me = await client.ok('GET', '/profile');
     expect(me.profile.gear.vault).toMatchObject({ w: 2, h: 1 });
-    for (let l = 1; l <= MODULE_LEVELS; l++) {
-      me = await client.ok('POST', '/hangar/secure-locker/upgrade', { version: me.version });
+    for (let l = 1; l <= loadHangar().get('stash')!.levels.length; l++)
       me = await client.ok('POST', '/hangar/stash/upgrade', { version: me.version });
+    // Each level's items, funded as it comes: together they outgrow a new stash.
+    for (let l = 1; l <= locker; l++) {
+      await client.editProfile((p) => fund(p, SECURE_LOCKER, l, l));
+      me = await client.ok('GET', '/profile');
+      me = await client.ok('POST', '/hangar/secure-locker/upgrade', { version: me.version });
+      if (l === 1)
+        expect(me.profile.gear.vault).toMatchObject({ w: 2, h: 2, locked: [{ x: 1, y: 1 }] });
     }
     expect(me.profile.gear.vault).toMatchObject({ w: 3, h: 3 });
+    expect(me.profile.gear.vault!.locked).toBeUndefined();
     // A plain page for each level, then the category pages.
     expect(me.profile.stash.map((g) => g.only ?? null)).toEqual([
       null,
@@ -106,12 +153,12 @@ describe('the Hangar', () => {
     const bad = await client.fails('POST', `/hangar/${POWER_GRID}/upgrade`, {
       version: me.version,
     });
-    expect(bad.message).toMatch(/aren't enough "bandage"/);
+    expect(bad.message).toMatch(/not enough .+ in your stash/);
     expect((await client.ok('GET', '/profile')).version).toBe(me.version);
   });
 
   it('refuses unknown modules, upgrades in a raid, and PUT changing it', async () => {
-    const client = await withBandages(5);
+    const client = await withBandages(5, 0, 1);
     let me = await client.ok('GET', '/profile');
     expect(
       (await client.fails('POST', '/hangar/nothing/upgrade', { version: me.version })).error,

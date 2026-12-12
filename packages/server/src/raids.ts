@@ -6,7 +6,7 @@ import {
   MAX_RECORDED_KILLS,
   type QuestRecord,
   checkGear,
-  vaultSize,
+  vaultShape,
   depositInto,
   keptGear,
   parseGear,
@@ -19,13 +19,14 @@ import {
   settleGuns,
   settlePockets,
   type EndRaidRequest,
+  type RaidPerf,
   type ProfileResponse,
   type RaidKillXp,
 } from '@mes/shared';
 import type { AppEnv } from './auth';
 import { loadEnemies, loadItems, loadQuests, mapExits, raidDef } from './content';
 import { body, fail, isObject } from './errors';
-import { AT_VERSION, profileResponse, writeProfile } from './profiles';
+import { AT_VERSION, playedToday, profileResponse, writeProfile } from './profiles';
 import { closedRaids } from './raid-switches';
 
 /*
@@ -93,6 +94,33 @@ function parseKilled(raw: unknown, kills: number): RaidKillXp[] | string {
 
 const OUTCOMES = new Set<string>(['extracted', 'killed', 'mia']);
 
+/** A result's `perf`, kept only if it's all there and in bounds: it's only for the board. */
+function parsePerf(raw: unknown): RaidPerf | undefined {
+  if (!isObject(raw)) return undefined;
+  const { fps, low, frames, loadMs, device, graphics } = raw;
+  const within = (n: unknown, max: number): n is number =>
+    typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= max;
+  if (
+    !within(fps, 1000) ||
+    !within(low, 1000) ||
+    !within(frames, 1e8) ||
+    !within(loadMs, 600_000) ||
+    (device !== 'phone' && device !== 'pc') ||
+    typeof graphics !== 'string' ||
+    graphics.length > 20
+  )
+    return undefined;
+  const round = (n: number): number => Math.round(n * 10) / 10;
+  return {
+    fps: round(fps),
+    low: round(low),
+    frames: Math.round(frames),
+    loadMs: Math.round(loadMs),
+    device,
+    graphics,
+  };
+}
+
 function parseEnd(raw: unknown): EndRaidRequest | string {
   if (!isObject(raw)) return 'a result is required';
   const { how, seconds, kills, detail, investigated, searched } = raw;
@@ -122,6 +150,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
       (searched as number) > XP.maxSearched)
   )
     return `searched must be a whole number up to ${XP.maxSearched}`;
+  const perf = parsePerf(raw.perf);
   return {
     how: how as EndRaidRequest['how'],
     gear,
@@ -133,6 +162,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     ...(record !== undefined ? { record } : {}),
     ...(searched !== undefined ? { searched: searched as number } : {}),
     ...(raw.keepGear === true ? { keepGear: true } : {}),
+    ...(perf ? { perf } : {}),
   };
 }
 
@@ -181,12 +211,13 @@ raids.post('/', async (c) => {
   const stmts: D1PreparedStatement[] = [];
   if (current.raid) stmts.push(endAsMissing(db, account, current, now));
   stmts.push(
+    playedToday(db, account, now),
     db
       .prepare(
         `INSERT INTO raids (id, account_id, raid, started_at) SELECT ?, ?, ?, ? WHERE ${AT_VERSION}`,
       )
       .bind(crypto.randomUUID(), account, raw.raid, now, account, version),
-    writeProfile(db, account, version, profile),
+    writeProfile(db, account, version, profile, 'raid-start'),
   );
   const results = await db.batch(stmts);
   if (!results.at(-1)?.meta.changes) return fail(c, 'stale');
@@ -211,7 +242,7 @@ raids.post('/:id/abandon', async (c) => {
   }
   const results = await db.batch([
     endAsMissing(db, account, current, Date.now()),
-    writeProfile(db, account, current.version, current.profile),
+    writeProfile(db, account, current.version, current.profile, 'raid-abandon'),
   ]);
   if (!results.at(-1)?.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));
@@ -293,7 +324,7 @@ raids.post('/:id/end', async (c) => {
   settleBags(items, gear, profile.stash);
   // Items that grew since; only when everything's kept anyway (see settleFits).
   if (keepAll) settleFits(items, gear, profile.stash);
-  const bad = checkGear(items, gear, vaultSize(profile));
+  const bad = checkGear(items, gear, vaultShape(profile));
   if (bad) return fail(c, 'invalid', bad);
   const map = raidDef(row.raid)?.map;
   if (map)
@@ -327,7 +358,7 @@ raids.post('/:id/end', async (c) => {
         `UPDATE raids SET ended_at = ?, outcome = ?, result = ? WHERE id = ? AND ended_at IS NULL AND ${AT_VERSION}`,
       )
       .bind(Date.now(), end.how, result, id, account, version),
-    writeProfile(db, account, version, profile),
+    writeProfile(db, account, version, profile, 'raid-end'),
   ]);
   if (!results.at(-1)?.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));

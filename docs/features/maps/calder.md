@@ -97,7 +97,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 | Motor pool | the crews' kit, vehicle parts |
 | Pawn shop | `craftwork`, now and then jewelry or tools |
 | Phone repair | `electronics` |
-| Restaurant, grocery, laundromat | food; food and the flat's things; clothes and pockets |
+| Restaurant, grocery, laundromat | the `diner` table (its own kitchen food, not the shops' `groceries`); food and the flat's things; clothes and pockets |
 | Bus lot | dropped bags |
 | Service Alley | `hand-tools` only |
 
@@ -130,7 +130,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 
 ## Where it lives
 
-- Content: `content/maps/calder.json` and its raid `content/raids/calder.json` (dev only until the user lists it).
+- Content: `content/maps/calder.json` and its raid `content/raids/calder.json` (the starter map, listed before Port).
 - Plan: `scripts/calder-plan.mjs` holds the layout as data (streets, blocks, places and their ways in, gates, extracts, line breakers); `scripts/calder-plan-sheet.mjs` draws it for review. The generator builds from the same module, so a change to the plan is made there first.
 - Hotel: `scripts/calder-hotel.mjs` (its own module, called by the generator): its rooms, stairs, furniture, court and tower.
 - Offices and garage: `scripts/calder-office.mjs` and `scripts/calder-garage.mjs` (the bridge is the garage's; both read its `DECK` and `BRIDGE`).
@@ -144,7 +144,3 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 - Loot: `scripts/calder-loot.mjs` (the containers it adds, every place's mix, the keys' spots). Enemies: `scripts/calder-ai.mjs`.
 - Generator: `node scripts/gen-calder.mjs` builds the map from the plan (streets and their markings, blocks, the plaza, places as massing, the checkpoint, the cordon and spawn cover, the line breakers, the skyline past the fence). Re-runs keep hand edits (mapkit `generated.mjs`).
 - Tools: `scripts/map-overlaps.mjs`, `scripts/map-fake-cover.mjs`, `scripts/map-voids.mjs`, `scripts/map-report.mjs`.
-
-## Open questions
-
-- The map's name.

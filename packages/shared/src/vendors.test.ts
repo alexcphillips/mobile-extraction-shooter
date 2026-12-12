@@ -154,9 +154,9 @@ describe('vendors', () => {
     const watches = (q: Profile) => q.stash.reduce((n, g) => n + countOf(g, 'watch'), 0);
     // The kit's stash has one watch: one short.
     expect(watches(p)).toBe(1);
-    expect(buyOffer(p, items, v, 0)).toMatch(/enough "watch"/);
+    expect(buyOffer(p, items, v, 0)).toMatch(/not enough watch in your stash/);
     addItem(items, p.stash[0]!, createItem(items, 'watch'));
-    expect(buyOffer(p, items, v, 0, 0, 2)).toMatch(/enough "watch"/);
+    expect(buyOffer(p, items, v, 0, 0, 2)).toMatch(/not enough watch in your stash/);
     expect(buyOffer(p, items, v, 0)).toBeNull();
     expect(watches(p)).toBe(0);
     expect(countOf(p.stash[0]!, 'backpack')).toBe(1);

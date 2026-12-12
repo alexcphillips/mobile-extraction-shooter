@@ -4,7 +4,7 @@
   "name": "Medical ventilator",
   "type": "loot",
   "size": [2, 2],
-  "value": 48500,
+  "value": 63000,
   "weight": 6,
   "rarity": "legendary",
   "model": {

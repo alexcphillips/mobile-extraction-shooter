@@ -78,12 +78,47 @@ export async function profileResponse(db: D1Database, account: string): Promise<
  * The statement that writes a profile if it's still at version, bumping it. Run it last
  * in a batch, and check meta.changes: 0 means someone else wrote first (stale).
  */
-export function writeProfile(db: D1Database, account: string, version: number, p: Profile) {
+/**
+ * Why a profile is written, stored with it so the database's triggers can say what a change
+ * in money or XP came from (migrations/0008_insights.sql). Every UPDATE of profiles sets it.
+ */
+export type Why =
+  | 'stash'
+  | 'vendor-sell'
+  | 'vendor-buy'
+  | 'quest-accept'
+  | 'quest-hand-over'
+  | 'quest-complete'
+  | 'hangar'
+  | 'market-list'
+  | 'market-buy'
+  | 'market-collect'
+  | 'raid-start'
+  | 'raid-abandon'
+  | 'raid-end'
+  | 'board'
+  | 'cheat'
+  | 'wipe';
+
+export function writeProfile(
+  db: D1Database,
+  account: string,
+  version: number,
+  p: Profile,
+  why: Why,
+) {
   return db
     .prepare(
-      'UPDATE profiles SET version = version + 1, data = ?, updated_at = ? WHERE account_id = ? AND version = ?',
+      'UPDATE profiles SET version = version + 1, data = ?, updated_at = ?, why = ? WHERE account_id = ? AND version = ?',
     )
-    .bind(JSON.stringify(p), Date.now(), account, version);
+    .bind(JSON.stringify(p), Date.now(), why, account, version);
+}
+
+/** Notes that a player played today (UTC), for the board's return rates. */
+export function playedToday(db: D1Database, account: string, now = Date.now()) {
+  return db
+    .prepare('INSERT OR IGNORE INTO active_days (account_id, day) VALUES (?, ?)')
+    .bind(account, Math.floor(now / 86_400_000));
 }
 
 /** A SQL condition, true while the account's profile is still at a version (2 binds). */
@@ -142,7 +177,7 @@ profiles.put('/', async (c) => {
     return fail(c, 'invalid', 'armor mended by more than repair kits spent');
 
   restGear(next.gear);
-  const res = await writeProfile(db, account, raw.version, next).run();
+  const res = await writeProfile(db, account, raw.version, next, 'stash').run();
   if (!res.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));
 });

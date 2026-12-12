@@ -19,6 +19,14 @@
     {
       "item": "imperial-matcha",
       "weight": 1.5
+    },
+    {
+      "item": "black-truffles",
+      "weight": 1.2
+    },
+    {
+      "item": "case-of-saffron",
+      "weight": 1
     }
   ]
 }

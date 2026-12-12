@@ -10,6 +10,7 @@ import {
   type Profile,
 } from '@mes/shared';
 import { useEffect, useState, type ReactNode } from 'react';
+import { shortMoney } from './lobby';
 import { ROMAN } from './vendors-page';
 
 /*
@@ -153,8 +154,9 @@ function ModuleHead({
   const [busy, setBusy] = useState(false);
   const level = moduleLevel(profile, module.id);
   const cost = upgradeCost(profile, module);
-  const bad = cantUpgrade(profile, module);
+  const bad = cantUpgrade(profile, items, module);
   const power = level < module.levels.length ? powerNeeded(module, level + 1) : 0;
+  const money = module.levels[level]?.money ?? 0;
   const grid = moduleLevel(profile, POWER_GRID);
   const upgrade = (): void => {
     if (busy) return;
@@ -180,6 +182,14 @@ function ModuleHead({
       {cost ? (
         <div className="hangar-upgrade">
           <span>{level ? `To level ${ROMAN[level + 1]}:` : 'To build it:'}</span>
+          {!!money && (
+            <span
+              className={`hangar-need${profile.money >= money ? ' met' : ''}`}
+              aria-label={`Money: ${profile.money} of ${money}`}
+            >
+              <b>{shortMoney(money)}</b> money
+            </span>
+          )}
           {cost.map((c) => (
             <Need key={c.item} items={items} item={c.item} have={c.have} need={c.need} />
           ))}

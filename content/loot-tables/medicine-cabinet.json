@@ -4,7 +4,7 @@
   "name": "Medicine cabinet",
   "rolls": [1, 2],
   "items": [
-    { "item": "allergy-medication", "weight": 4 },
+    { "item": "allergy-medication", "weight": 3 },
     { "item": "basic-suture-kit", "weight": 3 },
     { "item": "surgical-gloves", "weight": 3 },
     { "item": "toothpaste", "weight": 3 },

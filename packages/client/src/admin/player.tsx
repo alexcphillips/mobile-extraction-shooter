@@ -40,8 +40,14 @@ import {
   type Picked,
 } from './inventory';
 import { Doing, Outcome, Stat } from './bits';
+import { MarketTab } from './market';
+import { HangarTab, QuestsTab } from './progress';
 
-const TABS = ['Inventory', 'Raids', 'Progress', 'Account'] as const;
+/** Quests accepted and not yet handed in. */
+const underWay = (p: Profile): number =>
+  Object.values(p.quests).filter((q) => q.status === 'active').length;
+
+const TABS = ['Inventory', 'Quests', 'Hangar', 'Market', 'Raids', 'Progress', 'Account'] as const;
 type Tab = (typeof TABS)[number];
 
 export function PlayerPage({ id }: { id: string }): ReactNode {
@@ -68,17 +74,26 @@ export function PlayerPage({ id }: { id: string }): ReactNode {
           <button key={t} className={t === tab ? 'on' : ''} onClick={() => setTab(t)}>
             {t}
             {t === 'Raids' && <small>{p.row.stats.raids}</small>}
+            {t === 'Quests' && p.profile && underWay(p.profile) > 0 && (
+              <small>{underWay(p.profile)}</small>
+            )}
           </button>
         ))}
       </nav>
       {tab === 'Raids' ? (
         <Raids raids={p.raids} />
+      ) : tab === 'Market' ? (
+        <MarketTab id={id} />
       ) : tab === 'Account' ? (
         <Account p={p} onEdit={edit} />
       ) : !p.profile ? (
         <p className="empty">Their save can’t be read: {p.row.broken}</p>
       ) : tab === 'Inventory' ? (
         <InventoryTab profile={p.profile} onEdit={edit} />
+      ) : tab === 'Quests' ? (
+        <QuestsTab profile={p.profile} />
+      ) : tab === 'Hangar' ? (
+        <HangarTab profile={p.profile} />
       ) : (
         <Progress profile={p.profile} onEdit={edit} />
       )}
@@ -422,55 +437,6 @@ function Progress({ profile, onEdit }: { profile: Profile; onEdit: (e: Edit) => 
             Raise to level {level + 1}
           </button>
         )}
-        <h2>Hangar</h2>
-        <ul className="lines">
-          {content.hangar.map((m) => {
-            const at = profile.hangar[m.id] ?? 0;
-            return (
-              <li key={m.id}>
-                <span>{m.name}</span>
-                <span className="num">
-                  {at} of {m.levels.length}
-                </span>
-                {canEdit && at < m.levels.length && (
-                  <button onClick={() => onEdit({ type: 'hangar', module: m.id, level: at + 1 })}>
-                    Upgrade
-                  </button>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-      <section className="panel">
-        <h2>Quests</h2>
-        <ul className="lines">
-          {content.quests.map((q) => {
-            const state = profile.quests[q.id]?.status ?? 'none';
-            return (
-              <li key={q.id}>
-                <span>{q.name}</span>
-                <select
-                  aria-label={q.name}
-                  disabled={!canEdit}
-                  value={state}
-                  onChange={(e) =>
-                    onEdit({
-                      type: 'quest',
-                      quest: q.id,
-                      state: e.target.value as 'active' | 'done' | 'none',
-                    })
-                  }
-                >
-                  <option value="none">Not started</option>
-                  <option value="active">Active</option>
-                  <option value="done">Done</option>
-                </select>
-              </li>
-            );
-          })}
-        </ul>
-        {canEdit && <p className="muted">Marking a quest done doesn’t pay its rewards.</p>}
       </section>
       <section className="panel">
         <h2>Vendors</h2>

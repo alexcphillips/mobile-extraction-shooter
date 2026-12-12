@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "id": "launch-protocols",
+  "name": "Launch protocols (loose only)",
+  "rolls": [1, 1],
+  "items": [{ "item": "nuclear-launch-protocols", "weight": 1 }]
+}

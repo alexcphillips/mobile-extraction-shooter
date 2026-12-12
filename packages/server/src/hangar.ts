@@ -35,7 +35,7 @@ async function change(
   if (current.version !== raw.version) return fail(c, 'stale');
   const bad = edit(current.profile, raw, Date.now());
   if (bad) return fail(c, 'invalid', bad);
-  const res = await writeProfile(db, account, current.version, current.profile).run();
+  const res = await writeProfile(db, account, current.version, current.profile, 'hangar').run();
   if (!res.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));
 }

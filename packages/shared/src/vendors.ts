@@ -247,7 +247,7 @@ export function buyOffer(
   const price = buyPrice(items, offer, vendor) * times;
   if (offer.barter) {
     const short = barterCost(profile, offer, times).find((c) => c.have < c.need);
-    if (short) return `there aren't enough "${short.item}" in your stash`;
+    if (short) return `not enough ${items.get(short.item)?.name ?? short.item} in your stash`;
     // Taking the items first can make the room; put them back if there still isn't any.
     const before = JSON.parse(JSON.stringify(profile.stash)) as Profile['stash'];
     for (const b of offer.barter) takeFromStash(profile, (i) => i.item === b.item, b.count * times);
@@ -273,12 +273,12 @@ export function buyOffer(
 export const MAX_SELL = 200;
 
 /** An item to sell, found where a ref says: the item, and how to take it out. */
-interface ToSell {
+export interface ToSell {
   item: Item;
   take: () => void;
 }
 
-function findToSell(profile: Profile, ref: ItemRef): ToSell | string {
+export function findToSell(profile: Profile, ref: ItemRef): ToSell | string {
   const gear = profile.gear as unknown as Record<GearSlot, Item | null>;
   if ('ground' in ref) return 'that is on the ground';
   if ('slot' in ref) {

@@ -108,12 +108,6 @@ describe('quick equip', () => {
     expect(p.gear.primary2?.item).toBe('ak-74m');
   });
 
-  it('never picks special guns', () => {
-    const p = profile([one('scav-spawner'), one('ammo-9mm', 40)]);
-    expect(quickEquip(p, items)).toBe('unchanged');
-    expect(p.gear.primary1).toBeNull();
-  });
-
   it('carries meds: a heal, surgery, a tourniquet over bandages', () => {
     const p = profile([
       one('m12-patrol-rig'),

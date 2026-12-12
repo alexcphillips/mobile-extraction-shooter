@@ -4,7 +4,7 @@
   "name": "Sterile dressing pack",
   "type": "loot",
   "size": [1, 2],
-  "value": 5500,
+  "value": 8250,
   "weight": 0.2,
   "rarity": "rare",
   "model": {

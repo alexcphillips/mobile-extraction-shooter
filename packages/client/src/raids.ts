@@ -1,3 +1,4 @@
+import { reportError } from './errors';
 import type {
   EndRaidRequest,
   EntityId,
@@ -87,6 +88,7 @@ export async function saveResult(raid: string, end: EndRaidRequest): Promise<Sav
   const status = await send(p);
   if (status.kind === 'refused') {
     console.error('the raid was not saved:', status.message);
+    reportError(new Error(`raid not saved: ${status.message}`));
     try {
       localStorage.setItem(REFUSED_KEY, status.message);
     } catch {

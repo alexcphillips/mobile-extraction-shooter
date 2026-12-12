@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { GEAR_SLOTS } from '@mes/shared';
 import { makeBoard, type LogRecord } from './board';
-import type { Edit, LogEntry, Maps, PlayerDetail, PlayerRow } from './board-types';
+import type {
+  Edit,
+  LogEntry,
+  Maps,
+  MarketOverview,
+  PlayerDetail,
+  PlayerMarket,
+  PlayerRow,
+} from './board-types';
 import { TestClient } from './test/client';
 import { testEnv } from './test/d1';
 
@@ -108,7 +116,6 @@ describe('the admin board', () => {
     const take: Edit = { type: 'take', at: { in: slot, path: [] }, item: gear[slot]!.item };
     expect((await edit(take)).message).toMatch(/in a raid/);
     expect((await edit({ type: 'money', add: -1 })).message).toMatch(/in a raid/);
-    expect((await edit({ type: 'hangar', module: 'power-grid', level: 1 })).ok).toBe(false);
     expect((await post(`/undo/${given.entry!.id}`)).ok).toBe(false);
     expect((await edit({ type: 'money', add: 7 })).ok).toBe(true);
     const after = await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
@@ -123,16 +130,17 @@ describe('the admin board', () => {
     expect((await player()).row.raid).toBeNull();
   });
 
-  it('sets progress, resets a player and signs them out', async () => {
+  it('sets level and rep, resets a player and signs them out', async () => {
     const { ana, edit, player } = await setUp();
     expect((await edit({ type: 'xp', set: 5000 })).ok).toBe(true);
-    expect((await edit({ type: 'hangar', module: 'stash', level: 1 })).ok).toBe(true);
-    expect((await edit({ type: 'hangar', module: 'stash', level: 0 })).ok).toBe(false);
     expect((await edit({ type: 'rep', vendor: 'medic', rep: 2 })).ok).toBe(true);
-    expect((await edit({ type: 'quest', quest: 'field-dressing', state: 'done' })).ok).toBe(true);
     const p = await ana.ok('GET', '/profile');
     expect(p.profile).toMatchObject({ xp: 5000, vendors: { medic: { rep: 2 } } });
-    expect(p.profile.stash).toHaveLength(2);
+    // Quests and the Hangar are only shown, never changed, from the board.
+    expect((await edit({ type: 'hangar', module: 'stash', level: 1 } as never)).ok).toBe(false);
+    expect(
+      (await edit({ type: 'quest', quest: 'field-dressing', state: 'done' } as never)).ok,
+    ).toBe(false);
     expect((await edit({ type: 'wipe' })).ok).toBe(true);
     expect((await player()).row.xp).toBe(0);
     expect((await edit({ type: 'signOut' })).ok).toBe(true);
@@ -166,5 +174,96 @@ describe('the admin board', () => {
     // The version stays, so a fresh board reads it: this one has it from before.
     expect((await player()).profile).toBeNull();
     expect((await get<PlayerRow[]>('/players')).length).toBe(1);
+  });
+
+  it("adds up a player's market: listings, sales, purchases and fees", async () => {
+    const { env, get, id } = await setUp();
+    const bo = new TestClient(env);
+    await bo.register('bob');
+    const boId = (await get<PlayerRow[]>('/players')).find((r) => r.username === 'bob')!.id;
+    const now = Date.now();
+    const list = (lid: string, seller: string, count: number, remaining: number, more = {}) => {
+      const l = { expires: now + 3_600_000, cancelled: null as number | null, ...more };
+      return env.DB.prepare(
+        `INSERT INTO market_listings (id, seller_id, item, type, data, count, remaining, price, fee,
+           created_at, expires_at, cancelled_at)
+         VALUES (?, ?, 'bandage', 'meds', ?, ?, ?, 100, 10, ?, ?, ?)`,
+      )
+        .bind(
+          lid,
+          seller,
+          JSON.stringify({ item: 'bandage', count }),
+          count,
+          remaining,
+          now,
+          l.expires,
+          l.cancelled,
+        )
+        .run();
+    };
+    const sale = (
+      sid: string,
+      lid: string,
+      seller: string,
+      buyer: string,
+      count: number,
+      collected: number | null,
+    ) =>
+      env.DB.prepare(
+        `INSERT INTO market_sales (id, listing_id, seller_id, buyer_id, count, total, sold_at, collected_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+        .bind(sid, lid, seller, buyer, count, count * 100, now, collected)
+        .run();
+    await list('up', id, 3, 1);
+    await list('gone', id, 2, 2, { cancelled: now });
+    await list('old', id, 1, 1, { expires: now - 1 });
+    await list('bos', boId, 4, 3);
+    await sale('s1', 'up', id, boId, 2, now);
+    await sale('s2', 'bos', boId, id, 1, null);
+
+    const m = await get<PlayerMarket>(`/players/${id}/market`);
+    expect(m.ready).toBe(true);
+    expect(m.stats).toMatchObject({
+      listings: 3,
+      up: 1,
+      cancelled: 1,
+      expired: 1,
+      soldOut: 0,
+      itemsListed: 6,
+      itemsSold: 2,
+      fees: 30,
+      earned: 200,
+      waiting: 0,
+      toReturn: 3,
+      buyers: 1,
+      purchases: 1,
+      itemsBought: 1,
+      spent: 100,
+      sellers: 1,
+    });
+    expect(m.listings[0]).toMatchObject({ id: 'up', status: 'open', sold: 2, earned: 200 });
+    expect(m.sold).toEqual([
+      expect.objectContaining({ count: 2, other: { id: boId, username: 'bob' }, collected: true }),
+    ]);
+    expect(m.bought).toEqual([
+      expect.objectContaining({ item: 'bandage', total: 100, collected: false }),
+    ]);
+    expect((await get<PlayerMarket>(`/players/${boId}/market`)).stats).toMatchObject({
+      waiting: 100,
+    });
+
+    const o = await get<MarketOverview>('/market');
+    expect(o).toMatchObject({
+      ready: true,
+      up: { listings: 2, items: 4, worth: 400, sellers: 2 },
+      recent: { sales: 2, items: 3, traded: 300, fees: 40, listings: 4, sellers: 2, buyers: 2 },
+      ever: { sales: 2, traded: 300, fees: 40, listings: 4 },
+      waiting: 100,
+      items: [{ item: 'bandage', sales: 2, count: 3, traded: 300 }],
+    });
+    expect(o.days.at(-1)).toMatchObject({ traded: 300, sales: 2, fees: 40 });
+    expect(o.sellers[0]).toMatchObject({ id, traded: 200 });
+    expect(o.feed).toHaveLength(2);
   });
 });

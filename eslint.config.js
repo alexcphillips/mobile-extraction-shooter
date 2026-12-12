@@ -11,6 +11,8 @@ export default tseslint.config(
       '**/.wrangler/**',
       '**/coverage/**',
       'packages/server/src/generated/content.js',
+      // Throwaway spike code (docs/coop.md → Durable Object spike), kept for reference.
+      'scripts/raid-spike/**',
     ],
   },
   js.configs.recommended,

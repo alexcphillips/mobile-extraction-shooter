@@ -7,7 +7,7 @@
     { "item": "matches", "weight": 4 },
     { "item": "flip-lighter", "weight": 4 },
     { "item": "bottle-of-water", "weight": 3 },
-    { "item": "protein-power", "weight": 4 },
+    { "item": "protein-power", "weight": 2.5 },
     { "item": "rechargeable-battery", "weight": 4 },
     { "item": "incident-report", "weight": 4 },
     { "item": "shattered-pocketwatch", "weight": 4 },

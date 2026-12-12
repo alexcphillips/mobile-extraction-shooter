@@ -38,6 +38,7 @@ import {
   type Item,
   type PageCategory,
   type Section,
+  type Cell,
 } from './inventory/grid';
 import { createItem } from './sim/create-item';
 import {
@@ -83,15 +84,20 @@ export const PROFILE = {
    */
   maxPages: 4,
   /**
-   * The vault's size, [width, height], by the Secure locker's level (H4): 2 wide and 1
-   * tall unbuilt (the user's call, hangar.md), up to 3×3. The steps between are
-   * placeholders until the user balances them.
+   * The vault's shape by the Secure locker's level (H4), a row of cells a string: # open,
+   * . locked (shown, takes nothing). 2 wide and 1 tall unbuilt, one more cell a level up to
+   * 3×3 (the user's call, 2026-12-11), passing through every rectangle on the way (2×2 at
+   * 4 cells, 3×2 at 6) and never closing a cell it opened.
    */
   vaults: [
-    [2, 1],
-    [2, 2],
-    [3, 2],
-    [3, 3],
+    ['##'],
+    ['##', '#.'],
+    ['##', '##'],
+    ['###', '##.'],
+    ['###', '###'],
+    ['###', '###', '#..'],
+    ['###', '###', '##.'],
+    ['###', '###', '###'],
   ],
   /**
    * The category pages (H4, hangar.md → Stash), unlocked together at this Stash
@@ -184,6 +190,7 @@ const gridShape = z.strictObject({
   containers: z.boolean(),
   bags: z.literal(true).optional(),
   sections: z.array(z.strictObject({ x: count, y: count, w: count, h: count })).optional(),
+  locked: z.array(z.strictObject({ x: count, y: count })).optional(),
   only: z.enum(['guns', 'ammo', 'meds']).optional(),
   items: z.array(z.strictObject({ x: count, y: count, rotated: z.boolean(), item: itemShape })),
 });
@@ -659,10 +666,34 @@ export function stashPagesAt(p: Profile): number {
   return Math.min(PROFILE.maxPages, levelOf(p, STASH_MODULE) + 1);
 }
 
-/** The vault's size, [width, height], at a profile's Secure locker level. */
-export function vaultSize(p: Profile): readonly [number, number] {
-  const sizes = PROFILE.vaults;
-  return sizes[Math.min(levelOf(p, SECURE_LOCKER), sizes.length - 1)]!;
+/** A vault's shape: its size and the cells it hasn't opened yet. */
+export interface VaultShape {
+  w: number;
+  h: number;
+  locked: readonly Cell[];
+}
+
+/** A vault shape from its rows (PROFILE.vaults). */
+export function vaultShapeOf(rows: readonly string[]): VaultShape {
+  const locked: Cell[] = [];
+  rows.forEach((r, y) => [...r].forEach((c, x) => c === '.' && locked.push({ x, y })));
+  return { w: rows[0]!.length, h: rows.length, locked };
+}
+
+/** The vault's shape at a Secure locker level. */
+export function vaultShapeAt(level: number): VaultShape {
+  const shapes = PROFILE.vaults;
+  return vaultShapeOf(shapes[Math.max(0, Math.min(level, shapes.length - 1))]!);
+}
+
+/** The vault's shape at a profile's Secure locker level. */
+export function vaultShape(p: Profile): VaultShape {
+  return vaultShapeAt(levelOf(p, SECURE_LOCKER));
+}
+
+/** How many cells a vault shape holds. */
+export function vaultCells(v: VaultShape): number {
+  return v.w * v.h - v.locked.length;
 }
 
 /** The category pages a profile's Stash level has unlocked, in order. */
@@ -681,9 +712,10 @@ export function categoryPages(
  * must come back the size it went in, checkGear's job).
  */
 export function settleHangarSpace(items: ItemDb, p: Profile): void {
-  const [w, h] = vaultSize(p);
+  const v = vaultShape(p);
   const vault = p.gear.vault;
-  if (vault && (vault.w !== w || vault.h !== h)) reshape(items, vault, w, h, undefined, p.stash);
+  if (vault && !sameShape(vault, v.w, v.h, undefined, v.locked))
+    reshape(items, vault, v.w, v.h, undefined, p.stash, v.locked);
   for (let n = plainPages(p); n < stashPagesAt(p); n++)
     p.stash.splice(n, 0, createGrid(PROFILE.stash[0], PROFILE.stash[1], true));
   for (const c of categoryPages(p)) {
@@ -848,11 +880,14 @@ function reshape(
   h: number,
   sections: Section[] | undefined,
   stash: readonly Grid[],
+  locked?: readonly Cell[],
 ): void {
   grid.w = w;
   grid.h = h;
   if (sections) grid.sections = sections;
   else delete grid.sections;
+  if (locked?.length) grid.locked = locked.map((c) => ({ ...c }));
+  else delete grid.locked;
   refit(items, grid, stash);
 }
 
@@ -993,19 +1028,19 @@ export function checkProfile(items: ItemDb, p: Profile): string | null {
     const bad = checkGrid(items, page, w, h, !cat, `stash page ${i + 1}`);
     if (bad) return bad;
   }
-  return checkGear(items, p.gear, vaultSize(p));
+  return checkGear(items, p.gear, vaultShape(p));
 }
 
 /**
  * Checks gear against the items: every item exists, has the fields its type needs within
  * its limits (stack size, durability, rounds, uses), and fits where it is (its gear slot,
  * or inside its grid without overlapping, with no containers in containers). Pockets and
- * the vault must be their usual size (the vault's, from the Secure locker: vaultSize). Returns the first problem, or null.
+ * the vault must be their usual shape (the vault's, from the Secure locker: vaultShape). Returns the first problem, or null.
  */
 export function checkGear(
   items: ItemDb,
   gear: Gear,
-  vault: readonly [number, number] = GEAR.vault,
+  vault: VaultShape = vaultShapeAt(0),
 ): string | null {
   for (const slot of GEAR_SLOTS) {
     const item = gear[slot];
@@ -1031,7 +1066,7 @@ export function checkGear(
       false,
       'pockets',
       POCKET_SECTIONS,
-    ) ?? checkGrid(items, gear.vault, vault[0], vault[1], false, 'vault')
+    ) ?? checkGrid(items, gear.vault, vault.w, vault.h, false, 'vault', undefined, vault.locked)
   );
 }
 
@@ -1043,9 +1078,10 @@ function checkGrid(
   containers: boolean,
   where: string,
   sections?: readonly Section[],
+  locked?: readonly Cell[],
 ): string | null {
-  if (!sameShape(grid, w, h, sections) || grid.containers !== containers)
-    return `${where}: must be ${w}×${h}${sections ? ` in ${sections.length} sections` : ''}${containers ? ' and hold containers' : ''}`;
+  if (!sameShape(grid, w, h, sections, locked) || grid.containers !== containers)
+    return `${where}: must be ${w}×${h}${sections ? ` in ${sections.length} sections` : ''}${locked?.length ? ` with ${locked.length} locked` : ''}${containers ? ' and hold containers' : ''}`;
   for (let i = 0; i < grid.items.length; i++) {
     const gi = grid.items[i]!;
     const at = `${where}[${gi.x},${gi.y}]`;

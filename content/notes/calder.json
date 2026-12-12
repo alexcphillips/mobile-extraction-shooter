@@ -1,5 +1,30 @@
 {
   "formatVersion": 1,
   "map": "calder",
-  "notes": []
+  "notes": [
+    {
+      "id": "note-095e8db2",
+      "pos": [277.64, 0.36, 330.81],
+      "from": [278.9, 1.96, 330.06],
+      "text": "bus interior needs a lot more love. make it slightly wider if needed so i can walk through the middle. i also shouldnt be alble to climb the seats",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-230c9190",
+      "pos": [278.75, 1.82, 331.73],
+      "from": [280.9, 1.6, 333.27],
+      "text": "should have actual windows",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    },
+    {
+      "id": "note-75bbf154",
+      "pos": [277.77, 1.55, 324.49],
+      "from": [279.62, 2.4, 325.32],
+      "text": "should have a door i think",
+      "author": "Alexander Phillips",
+      "date": "2026-12-11"
+    }
+  ]
 }

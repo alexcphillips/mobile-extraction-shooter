@@ -16093,14 +16093,14 @@
                 {
                   "type": "prefab",
                   "prefab": "ops-table",
-                  "pos": [166.4, 3.75, 89.4],
+                  "pos": [167.5, 3.75, 92.5],
                   "id": "hotel-f66-ops-table",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "loot-server",
-                  "pos": [162, 3.75, 84.6],
+                  "pos": [165, 3.75, 84.6],
                   "id": "hotel-f67-server-rack",
                   "loot": {
                     "container": "server",
@@ -16115,13 +16115,13 @@
                 {
                   "type": "prefab",
                   "prefab": "server-rack",
-                  "pos": [165.6, 3.75, 84.6],
+                  "pos": [167, 3.75, 84.6],
                   "id": "hotel-f68-server-rack"
                 },
                 {
                   "type": "prefab",
                   "prefab": "folding-table-set",
-                  "pos": [162, 3.75, 93.6],
+                  "pos": [163, 3.75, 93.6],
                   "id": "hotel-f69-folding-table-set",
                   "spotLoot": {
                     "tables": {
@@ -16133,7 +16133,7 @@
                 {
                   "type": "prefab",
                   "prefab": "metal-desk",
-                  "pos": [171.8, 3.75, 86],
+                  "pos": [172, 3.75, 86],
                   "id": "hotel-f71-metal-desk",
                   "yaw": -90
                 },
@@ -16416,6 +16416,20 @@
                   "yaw": 90
                 },
                 {
+                  "type": "prefab",
+                  "prefab": "folding-table",
+                  "pos": [160.51, 3.75, 89.68],
+                  "id": "hotel-command-folding-table",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "office-screen",
+                  "pos": [164, 3.75, 89],
+                  "id": "hotel-command-screen",
+                  "yaw": -90
+                },
+                {
                   "type": "lootSpawn",
                   "id": "hotel-f2-luggage-cart-loot",
                   "pos": [182.39, 1.02, 85.93],
@@ -16497,13 +16511,13 @@
                 {
                   "type": "lootSpawn",
                   "id": "hotel-f70-loot",
-                  "pos": [166.4, 4.72, 89.4],
+                  "pos": [167.5, 4.72, 92.5],
                   "lootTable": "intel"
                 },
                 {
                   "type": "lootSpawn",
                   "id": "hotel-f71-metal-desk-loot",
-                  "pos": [171.7, 4.53, 85.45],
+                  "pos": [171.9, 4.53, 85.45],
                   "mix": {
                     "tables": {
                       "intel": 1,
@@ -16512,6 +16526,20 @@
                     }
                   },
                   "chance": 0.9
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-command-gold-bar",
+                  "pos": [160.51, 4.51, 89.18],
+                  "lootTable": "gold-bar",
+                  "chance": 0.08
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-command-launch-protocols",
+                  "pos": [160.51, 4.51, 90.18],
+                  "lootTable": "launch-protocols",
+                  "chance": 0.05
                 },
                 {
                   "type": "lootSpawn",
@@ -43949,7 +43977,7 @@
                   "pos": [230.4, 1.27, 289],
                   "mix": {
                     "tables": {
-                      "groceries": 1,
+                      "diner": 1,
                       "till": 0.4
                     }
                   },
@@ -43997,8 +44025,8 @@
                   "pos": [236, 1.12, 278.6],
                   "mix": {
                     "tables": {
-                      "groceries": 1,
-                      "household": 0.6
+                      "diner": 1,
+                      "household": 0.3
                     }
                   },
                   "chance": 0.6
@@ -44007,14 +44035,14 @@
                   "type": "lootSpawn",
                   "id": "restaurant-f16-prep-table-loot",
                   "pos": [240, 1.09, 283.6],
-                  "lootTable": "groceries",
+                  "lootTable": "diner",
                   "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
                   "id": "restaurant-f24-metal-shelving-loot",
                   "pos": [238, 1.12, 294],
-                  "lootTable": "groceries",
+                  "lootTable": "diner",
                   "chance": 0.5
                 }
               ]
@@ -95128,9 +95156,9 @@
         {
           "type": "prefab",
           "prefab": "office-safe",
-          "pos": [168.4, 3.75, 95.4],
+          "pos": [160.58, 3.75, 86.52],
           "id": "hotel-loot-command-safe",
-          "yaw": 180,
+          "yaw": 90,
           "loot": {
             "container": "office-safe",
             "mix": {
@@ -95144,9 +95172,9 @@
         {
           "type": "prefab",
           "prefab": "filing-cabinet",
-          "pos": [166.9, 3.75, 95.5],
+          "pos": [172.5, 3.75, 88],
           "id": "hotel-loot-command-files",
-          "yaw": 180
+          "yaw": -90
         },
         {
           "type": "prefab",
@@ -96249,6 +96277,7 @@
     },
     "groups": {
       "spawns": "5db36093093f",
+      "quests": "bc15771b9400",
       "ai/scavs-at-the-places": "8ec5c0523b19",
       "ai/roaming-scavs": "89514ae1f506",
       "ai/points-of-interest": "ab3826ae4b3f",
@@ -96258,7 +96287,7 @@
       "markings": "fae1e10004c6",
       "street-furniture": "dd626f6dc662",
       "places/hotel/hotel-structure": "5f11809a9b20",
-      "places/hotel/hotel-furniture": "136ec9128780",
+      "places/hotel/hotel-furniture": "d5be46cec2a7",
       "places/hotel/hotel-court": "611510fc0329",
       "places/hotel/hotel-outside": "b6a0d1a552f2",
       "places/hotel": "b1aff7e00db1",
@@ -96289,7 +96318,7 @@
       "places/gas/gas-furniture": "761f2619f852",
       "places/gas": "7e102fbab868",
       "places/restaurant/restaurant-building": "df6ace3674bc",
-      "places/restaurant/restaurant-furniture": "a53ddefb90bb",
+      "places/restaurant/restaurant-furniture": "c743c16da210",
       "places/restaurant": "adb18ea79bc6",
       "places/laundromat/laundromat-building": "18a9d37044bf",
       "places/laundromat/laundromat-furniture": "d718e61b0ff3",
@@ -96346,8 +96375,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "c49f703c60ca",
-      "loot-furniture": "2e434ca4c849",
-      "quests": "bc15771b9400"
+      "loot-furniture": "f62780c5b711"
     }
   }
 }

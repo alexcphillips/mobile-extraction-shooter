@@ -34,6 +34,7 @@ const ICONS = {
   vendors: 'M4 5h16l-1.5 9H6zM4 5L3 2H1M8 19a1.5 1.5 0 1 0 0.01 0M17 19a1.5 1.5 0 1 0 0.01 0',
   quests: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5',
   hangar: 'M2 20V11a10 7 0 0 1 20 0v9M2 20h20M7 20v-6h10v6M12 14v6',
+  market: 'M3 12V3h9l9 9-9 9zM7.5 6a1.5 1.5 0 1 0 0.01 0',
   friends:
     'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5',
   admin: 'M14.5 5.5a4 4 0 0 0-5 5L3 17l4 4 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-3-1-1-3z',
@@ -271,10 +272,12 @@ export function LoadoutCard({
   );
 }
 
-/** 1,234 → "1,234"; 12,345 → "12.3K"; 1,234,567 → "1.23M". */
+/** 1,234 → "1,234"; 12,345 → "12.3K"; 200,000 → "200K"; 1,234,567 → "1.23M"; 2,000,000 → "2M". */
 export function shortMoney(n: number): string {
-  if (n >= 1e6) return `${(n / 1e6).toFixed(n >= 1e7 ? 1 : 2)}M`;
-  if (n >= 1e4) return `${(n / 1e3).toFixed(1)}K`;
+  // No trailing zeros: "200K", not "200.0K".
+  const trim = (x: string): string => x.replace(/\.?0+$/, '');
+  if (n >= 1e6) return `${trim((n / 1e6).toFixed(n >= 1e7 ? 1 : 2))}M`;
+  if (n >= 1e4) return `${trim((n / 1e3).toFixed(1))}K`;
   return n.toLocaleString();
 }
 

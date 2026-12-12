@@ -4,7 +4,6 @@
   "name": "Calder",
   "map": "calder",
   "duration": 1200,
-  "order": 2,
-  "tags": ["test"],
-  "dev": true
+  "order": 1,
+  "tags": ["starter"]
 }

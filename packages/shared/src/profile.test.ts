@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadContent } from './content/format';
 import { STARTING_KIT_FORMAT } from './content/starting-kits';
 import { noAttachments } from './content/items';
-import { addItem, placeAt } from './inventory/grid';
+import { addItem, isFree, placeAt } from './inventory/grid';
 import {
   PROFILE_FORMAT,
   PROFILE_FORMAT_VERSION,
@@ -19,7 +19,8 @@ import {
   settleStash,
   settleHangarSpace,
   sortToCategoryPages,
-  vaultSize,
+  vaultShape,
+  vaultCells,
   STASH_MODULE,
   SECURE_LOCKER,
   type Profile,
@@ -484,22 +485,45 @@ describe('settleHangarSpace (H4)', () => {
     expect(checkProfile(items, p)).toBeNull();
   });
 
-  it('grows the vault with the locker, moving nothing', () => {
+  it('grows the vault a cell a level with the locker, moving nothing', () => {
     const p = profile();
     placeAt(items, p.gear.vault!, createItem(items, 'watch'), 1, 0, false);
+    expect(vaultCells(vaultShape(p))).toBe(2);
     for (const [level, size] of [
       [1, [2, 2]],
-      [2, [3, 2]],
-      [3, [3, 3]],
+      [2, [2, 2]],
+      [3, [3, 2]],
+      [4, [3, 2]],
+      [5, [3, 3]],
+      [6, [3, 3]],
+      [7, [3, 3]],
     ] as const) {
       p.hangar[SECURE_LOCKER] = level;
       expect(checkProfile(items, p)).toMatch(/vault: must be/);
       settleHangarSpace(items, p);
-      expect(vaultSize(p)).toEqual(size);
+      const v = vaultShape(p);
+      expect(vaultCells(v)).toBe(level + 2);
       expect([p.gear.vault!.w, p.gear.vault!.h]).toEqual(size);
+      expect(p.gear.vault!.locked ?? []).toEqual(v.locked);
       expect(p.gear.vault!.items[0]).toMatchObject({ x: 1, y: 0 });
       expect(checkProfile(items, p)).toBeNull();
     }
+  });
+
+  it("keeps items off the vault's locked cells", () => {
+    const p = profile();
+    p.hangar[SECURE_LOCKER] = 1; // ## / #.
+    settleHangarSpace(items, p);
+    const vault = p.gear.vault!;
+    expect(isFree(items, vault, 1, 1, 1, 1)).toBe(false);
+    expect(isFree(items, vault, 0, 1, 1, 1)).toBe(true);
+    // A cell's worth placed on a locked cell (a forged save) is refused.
+    vault.items.push({ x: 1, y: 1, rotated: false, item: createItem(items, 'watch') });
+    expect(checkProfile(items, p)).toMatch(/outside the grid/);
+    // Fewer locked cells than the level has is refused too.
+    vault.items.pop();
+    vault.locked = [];
+    expect(checkProfile(items, p)).toMatch(/vault: must be 2×2 with 1 locked/);
   });
 
   it('adds the category pages at Stash level 3, once, and checks them', () => {

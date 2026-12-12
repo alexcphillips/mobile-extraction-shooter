@@ -163,6 +163,9 @@ import { AiDebug, buildNavOverlay } from '../render/nav-debug';
 import { Lasers } from '../render/lasers';
 import { Viewmodel } from '../render/viewmodel';
 import { settings } from '../settings';
+import { errorScreen, reportError } from '../errors';
+import { deviceKind } from '../social';
+import { FrameRecord } from './frame-record';
 import type { RaidScreenHandle } from '../ui/raid';
 import { clearSnapshot, saveResult, saveSnapshot, type RaidSnapshot } from '../raids';
 import type { RaidKill, RaidResult } from '../ui/results';
@@ -351,6 +354,9 @@ function knownObjectives(map: CompiledMap, items: ItemDb, o: RaidObjectives): Ra
  * their spots (session 14b).
  */
 export async function startPlay(el: PlayElements, options: PlayOptions): Promise<void> {
+  // How the raid runs on this device, from now: sent with its result (RaidPerf).
+  const frames = new FrameRecord(performance.now());
+  errorScreen.current = `raid:${options.raid}`;
   const coop = options.coop ?? null;
   const status = options.status ?? (() => {});
   // A guest connects first: the host's raid is where it starts from, like a saved raid.
@@ -1026,6 +1032,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         opening = false;
         screenOpen = false;
         console.error('raid screen failed', err);
+        reportError(err);
       });
   }
   function closeScreen(): void {
@@ -1175,6 +1182,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const gear = JSON.parse(JSON.stringify(player.gear)) as Gear;
     settleFound(gear, xp.runThrough, survived);
     if (!options.test) {
+      const perf = frames.result();
       saveResult(options.serverRaid, {
         how,
         gear,
@@ -1186,7 +1194,19 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         investigated,
         ...(record ? { record } : {}),
         ...(cheats.keepGear ? { keepGear: true } : {}),
-      }).catch((err: unknown) => console.error('saving the raid failed', err));
+        ...(perf
+          ? {
+              perf: {
+                ...perf,
+                device: deviceKind(),
+                graphics: settings.current.graphics,
+              },
+            }
+          : {}),
+      }).catch((err: unknown) => {
+        console.error('saving the raid failed', err);
+        reportError(err);
+      });
       clearSnapshot();
     }
     resultsAt = now + (how === 'killed' ? RESULTS_AFTER_DEATH_MS : 0);
@@ -1196,6 +1216,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   function showResults(result: RaidResult): void {
     if (resultsShown) return;
     resultsShown = true;
+    errorScreen.current = 'results';
     // A guest is done with the host's raid: let it stop sending.
     guest?.close();
     import('../ui/results')
@@ -1207,7 +1228,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         // Nothing more to play: stop drawing. A host keeps the raid going for its guests.
         if (!host?.playing(sim)) pause.set('ended', true);
       })
-      .catch((err: unknown) => console.error('results screen failed', err));
+      .catch((err: unknown) => {
+        console.error('results screen failed', err);
+        reportError(err);
+      });
   }
 
   // Spectating (docs/coop.md, C8): killed in a party raid, you watch through the eyes of a
@@ -1845,6 +1869,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const viewProjection = new THREE.Matrix4();
   startLoop(renderer, controls, (time, dtMs) => {
     const t0 = performance.now();
+    if (!ended) frames.frame(time, dtMs);
     controls.frame(dtMs);
     const alpha = loop.advance(dtMs / 1000, tick);
     const lerp = (a: number, b: number): number => a + (b - a) * alpha;

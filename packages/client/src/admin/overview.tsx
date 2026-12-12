@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import type { Day, Overview } from '../../../server/src/board-types';
 import { ago, clock, percent, plural, shortCash, useBoard, usePoll } from './api';
 import { Doing, Outcome, Stat } from './bits';
+import { MarketOverviewSection } from './market';
 
 const HOW = [
   { key: 'extracted', name: 'Extracted' },
@@ -106,6 +107,7 @@ export function OverviewPage(): ReactNode {
           </section>
         </div>
       </div>
+      <MarketOverviewSection />
     </div>
   );
 }

@@ -2,35 +2,153 @@
   "formatVersion": 1,
   "id": "secure-locker",
   "name": "Secure locker",
-  "blurb": "Your vault, kept when you die. Grows with each level.",
+  "blurb": "Your vault, kept when you die. Each level opens one more cell, up to 3 × 3.",
   "order": 6,
   "levels": [
     {
       "cost": [
         {
-          "item": "bandage",
+          "item": "steel-framing",
+          "count": 2
+        },
+        {
+          "item": "steel-latch-set",
+          "count": 2
+        },
+        {
+          "item": "cigar-box",
           "count": 1
         }
       ],
-      "unlocks": "Vault 2 \u00d7 2"
+      "unlocks": "Vault: 3 cells"
     },
     {
       "cost": [
         {
-          "item": "bandage",
+          "item": "gold-watch",
           "count": 1
+        },
+        {
+          "item": "voltex-vr-controller",
+          "count": 2
+        },
+        {
+          "item": "ecm-jammer",
+          "count": 3
         }
       ],
-      "unlocks": "Vault 3 \u00d7 2"
+      "power": 2,
+      "unlocks": "Vault 2 × 2"
     },
     {
       "cost": [
         {
-          "item": "bandage",
+          "item": "ruby-ring",
+          "count": 1
+        },
+        {
+          "item": "ledx",
+          "count": 1
+        },
+        {
+          "item": "caviar-tin",
+          "count": 1
+        },
+        {
+          "item": "kevlar-composite-sheet",
+          "count": 2
+        }
+      ],
+      "power": 2,
+      "unlocks": "Vault: 5 cells"
+    },
+    {
+      "cost": [
+        {
+          "item": "diamond-necklace",
+          "count": 1
+        },
+        {
+          "item": "bearer-bonds",
+          "count": 1
+        },
+        {
+          "item": "black-gold-coffee-beans",
+          "count": 1
+        },
+        {
+          "item": "cryptographic-processor",
           "count": 1
         }
       ],
-      "unlocks": "Vault 3 \u00d7 3"
+      "power": 3,
+      "unlocks": "Vault 3 × 2"
+    },
+    {
+      "cost": [
+        {
+          "item": "jade-dragon",
+          "count": 1
+        },
+        {
+          "item": "nuclear-facility-schematics",
+          "count": 1
+        },
+        {
+          "item": "slr-camera",
+          "count": 2
+        },
+        {
+          "item": "carbon-fiber-laminate",
+          "count": 2
+        }
+      ],
+      "power": 3,
+      "unlocks": "Vault: 7 cells"
+    },
+    {
+      "cost": [
+        {
+          "item": "portrait-of-the-regent",
+          "count": 1
+        },
+        {
+          "item": "estate-reserve-cabernet",
+          "count": 1
+        },
+        {
+          "item": "portable-satcom",
+          "count": 1
+        },
+        {
+          "item": "ballistic-glass-panel",
+          "count": 2
+        }
+      ],
+      "power": 3,
+      "unlocks": "Vault: 8 cells"
+    },
+    {
+      "cost": [
+        {
+          "item": "a-world-beyond",
+          "count": 1
+        },
+        {
+          "item": "nuclear-launch-protocols",
+          "count": 1
+        },
+        {
+          "item": "royal-heirloom-tiara",
+          "count": 1
+        },
+        {
+          "item": "mantel-clock",
+          "count": 1
+        }
+      ],
+      "power": 4,
+      "unlocks": "Vault 3 × 3"
     }
   ]
 }

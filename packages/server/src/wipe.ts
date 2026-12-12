@@ -55,6 +55,9 @@ export function wipeSql(target: WipeTarget, now: number): string[] {
     `UPDATE parties SET started_at = NULL, session = NULL, host = NULL
       WHERE started_at IS NOT NULL
         AND id IN (SELECT party_id FROM party_members WHERE account_id IN (${ids}))`,
-    `UPDATE profiles SET version = version + 1, data = ${data}, updated_at = ${now} WHERE account_id IN (${ids})`,
+    `UPDATE profiles SET version = version + 1, data = ${data}, updated_at = ${now}, why = 'wipe' WHERE account_id IN (${ids})`,
+    // Their listings go with the stash they came from, and so does money not yet collected.
+    `DELETE FROM market_sales WHERE seller_id IN (${ids})`,
+    `DELETE FROM market_listings WHERE seller_id IN (${ids})`,
   ];
 }

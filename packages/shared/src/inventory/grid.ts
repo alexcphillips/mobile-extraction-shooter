@@ -110,7 +110,18 @@ export interface Grid {
    * (PAGE_CATEGORIES). Left out, anything.
    */
   only?: PageCategory;
+  /**
+   * Cells that take nothing: the vault's not yet bought (the Secure locker grows it a
+   * cell a level, hangar.md). Left out, none.
+   */
+  locked?: Cell[];
   items: GridItem[];
+}
+
+/** A cell of a grid. */
+export interface Cell {
+  x: number;
+  y: number;
 }
 
 /** A part of a grid that no item reaches out of: a rig's pouch, a backpack's pocket. */
@@ -132,9 +143,13 @@ export function createGrid(
   return grid;
 }
 
-/** Whether a w × h area at (x, y) is inside the grid and, if it has sections, one of them. */
+/**
+ * Whether a w × h area at (x, y) is inside the grid, clear of its locked cells and, if it
+ * has sections, in one of them.
+ */
 export function inGrid(grid: Grid, x: number, y: number, w: number, h: number): boolean {
   if (x < 0 || y < 0 || x + w > grid.w || y + h > grid.h) return false;
+  if (grid.locked?.some((c) => c.x >= x && c.y >= y && c.x < x + w && c.y < y + h)) return false;
   const sections = grid.sections;
   if (!sections) return true;
   for (const s of sections) {
@@ -143,15 +158,24 @@ export function inGrid(grid: Grid, x: number, y: number, w: number, h: number): 
   return false;
 }
 
-/** Whether two grids are the same shape: size and sections. */
+/** Whether a grid's locked cells are these, in any order. */
+export function sameLocked(grid: Grid, locked: readonly Cell[] | undefined): boolean {
+  const a = grid.locked ?? [];
+  const b = locked ?? [];
+  return a.length === b.length && b.every((c) => a.some((o) => o.x === c.x && o.y === c.y));
+}
+
+/** Whether two grids are the same shape: size, sections and locked cells. */
 export function sameShape(
   grid: Grid,
   w: number,
   h: number,
   sections: readonly Section[] | undefined,
+  locked?: readonly Cell[],
 ): boolean {
   const a = grid.sections;
   if (grid.w !== w || grid.h !== h || (a?.length ?? 0) !== (sections?.length ?? 0)) return false;
+  if (!sameLocked(grid, locked)) return false;
   return (sections ?? []).every((s, i) => {
     const o = a![i]!;
     return o.x === s.x && o.y === s.y && o.w === s.w && o.h === s.h;

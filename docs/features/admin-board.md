@@ -1,0 +1,34 @@
+# Admin board
+
+The owner's view of the game, live or on this machine (`npm run admin`): who plays and how they get on, how content plays across every player, where money and items go, and the few changes an admin may make to a player. It isn't part of the game's build, and players never see it.
+
+## Rules
+
+### Changes to players
+- The board may change a player's money, XP, vendor rep and items, close a stuck raid, reset a player and sign them out. Every change is logged and can be undone while the profile hasn't moved on.
+- Quests and the Hangar are shown, never changed: the server refuses any change to them from the board.
+- The live database is read only until unlocked on the page; the local one is always open.
+
+### What the game records for it
+- Every UPDATE of `profiles` sets `why`, the reason for the write (server `profiles.ts` `Why`). Triggers in the database turn changes in money, XP and quest status into `events` in the same statement, so no code path can change money unrecorded. A new writer must set `why`.
+- The days each player played are noted when the menu says it's there and when a raid starts. They're days in UTC, and so are the Engagement, Content and Economy pages.
+- Errors nothing caught on a player's device, and failures the game catches but can't recover from (a raid not saved, a screen that won't open), are reported once a session each, up to a few. Only signed-in players report, so a flood is one player's and is capped by the hour. Reporting never shows anything to the player or breaks anything when it fails.
+- A raid sends how it ran (frame rate on average and at its slowest frames, load time, device, graphics setting) with its result. The first seconds and time away aren't counted. The server keeps it only if it's whole and in bounds, and never refuses a raid over it.
+- Nothing recorded is sent anywhere but the game's own server.
+
+### What the pages show
+- Deleted maps' raids stay in the database; the pages show only maps still in the game.
+- A page whose tables a deploy hasn't brought yet says so, rather than failing.
+- Money's figures count only from when recording began; time to each level counts only players who joined since.
+
+## Decisions
+- **Triggers, not logging in each route**: complete by construction and atomic with the write, at the cost of each writer naming its `why`.
+- **Read only for progress** *(user's call)*: quests and the Hangar are for looking at; changing them hid what really happened to a player.
+- **Performance rides the raid's result**: no extra requests from a phone, and every figure belongs to a raid on a map.
+- **Error reports need a session**: errors before signing in (the tutorial, the login screen) go unreported, in exchange for no open endpoint to flood.
+- **No cheat hunting** *(user's call, PvE for now)*: the board shows outliers for bugs and balance, not to catch players.
+
+## Where it lives
+- Code: `scripts/admin.mjs` (the board's server), `packages/server/src/board.ts`, `board-insights.ts`, `board-types.ts`, `client-errors.ts`; `packages/client/src/admin/`; the device side in `packages/client/src/errors.ts` and `play/frame-record.ts`
+- Database: `packages/server/migrations/0008_insights.sql`
+- Tests: `packages/server/src/board.test.ts`, `insights.test.ts`; `packages/client/src/play/frame-record.test.ts`

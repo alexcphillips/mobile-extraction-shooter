@@ -200,9 +200,10 @@ describe('PMC squads', () => {
     expect(pmcs(state).length).toBeGreaterThan(0);
   });
 
-  it('gives each squad its own area and starts it near there', () => {
+  it('gives each squad its own area, the nearest most often but not always', () => {
     // Four areas, one at each point of the compass, each with a stop 90 m out; the ring of
-    // spawns 100 m out. Four squads (two each of two): each its own area, at the spawn by it.
+    // spawns 100 m out. Four squads (two each of two): each its own area, at random, the
+    // nearer the likelier (PMC_SQUADS.areaSpread), so who holds where varies by raid.
     const areaPoi = (id: string, x: number, z: number) => ({
       type: 'poi',
       id,
@@ -219,7 +220,9 @@ describe('PMC squads', () => {
       areaPoi('e', 90, 0),
       areaPoi('w', -90, 0),
     ];
-    for (let seed = 1; seed <= 5; seed++) {
+    let nearest = 0;
+    let all = 0;
+    for (let seed = 1; seed <= 40; seed++) {
       const state = createState(seed);
       const world = makeWorld();
       spawnCharacter(state, world, 300, 300, 0, 1);
@@ -232,10 +235,13 @@ describe('PMC squads', () => {
       for (const q of squads.slice(0, 4)) {
         const leader = state.entities.find((e) => e.id === q.id)!;
         const p = pois.find((x) => x.id === q.area)!;
-        // Its spawn is the one nearest its area that keeps clear of the others.
-        expect(Math.hypot(leader.x - p.x, leader.z - p.z)).toBeLessThan(60);
+        const own = Math.hypot(leader.x - p.x, leader.z - p.z);
+        all++;
+        if (pois.every((o) => Math.hypot(leader.x - o.x, leader.z - o.z) >= own)) nearest++;
       }
     }
+    expect(nearest / all).toBeGreaterThan(0.4);
+    expect(nearest / all).toBeLessThan(0.95);
   });
 
   it("starts squads at the map's PMC spawns as well as the player spawns", () => {

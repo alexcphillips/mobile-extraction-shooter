@@ -1,0 +1,114 @@
+{
+  "formatVersion": 13,
+  "id": "canned-beef-stew",
+  "name": "Canned beef stew",
+  "shortName": "Stew",
+  "size": [1, 1],
+  "value": 600,
+  "weight": 0.5,
+  "rarity": "common",
+  "type": "loot",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "name": "can",
+        "group": "can",
+        "pos": [0, 0.054, 0],
+        "radius": 0.042,
+        "height": 0.104,
+        "color": "#8d8f91",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "rim",
+        "group": "can",
+        "pos": [0, 0.004, 0],
+        "radius": 0.0435,
+        "height": 0.008,
+        "color": "#a6a8aa",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "rim",
+        "group": "can",
+        "pos": [0, 0.104, 0],
+        "radius": 0.0435,
+        "height": 0.008,
+        "color": "#a6a8aa",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "label",
+        "group": "label",
+        "pos": [0, 0.054, 0],
+        "radius": 0.0428,
+        "height": 0.08,
+        "color": "#a8342a",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "label stripe",
+        "group": "label",
+        "pos": [0, 0.054, 0],
+        "radius": 0.0432,
+        "height": 0.012,
+        "color": "#7a2420",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "name": "panel",
+        "group": "label",
+        "pos": [0, 0.072, -0.0412],
+        "size": [0.023, 0.014, 0.0012],
+        "color": "#e6e0d3"
+      },
+      {
+        "type": "box",
+        "name": "brand",
+        "group": "label",
+        "pos": [0, 0.074, -0.0422],
+        "size": [0.018, 0.004, 0.0012],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "name": "bowl",
+        "group": "label",
+        "pos": [0, 0.034, -0.0416],
+        "size": [0.018, 0.008, 0.0012],
+        "color": "#6b3a2e"
+      },
+      {
+        "type": "box",
+        "name": "stew",
+        "group": "label",
+        "pos": [0, 0.0395, -0.0426],
+        "size": [0.014, 0.004, 0.0012],
+        "color": "#a0602a"
+      },
+      {
+        "type": "cylinder",
+        "name": "lid",
+        "group": "lid",
+        "pos": [0, 0.108, 0],
+        "radius": 0.037,
+        "height": 0.002,
+        "color": "#b9bbbd",
+        "sides": 10,
+        "yaw": 18
+      }
+    ]
+  }
+}

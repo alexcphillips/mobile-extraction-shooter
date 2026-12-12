@@ -1,43 +1,40 @@
-# Co-op to-do
+# Multiplayer to-do
 
-Co-op against AI with a friend: two (later up to four) players in one raid. No PvP, matchmaking with strangers or anti-cheat for now (CLAUDE.md).
+Competitive PvP raids with strangers, with AI filling every raid. Friends find each other and queue together as a party (Phase 1).
+
+**What the game is online (the user's calls, 2026-12-11):**
+- **PvP raids with AI fill, one profile, no PvE mode at launch.** Every raid that can bring loot out is a PvP raid: whoever is queued, plus the map's AI. A raid starts on a timer and never waits for a full lobby, so a quiet hour means fewer players and more AI, not a longer queue. A PvE mode with its own profile may come later.
+- **Every raid runs on Cloudflare**, in a Durable Object: the free plan while building, Workers Paid for release. The browser runs only the tutorial and a practice range, which bring nothing out. Device hosting (a player's browser running a party raid over WebRTC) is to be removed (C17).
+- **The client is untrusted.** The server runs the raid, writes its results and judges hits; a client is sent only what its player could see or hear. The shortcuts in [features/raids.md](features/raids.md) → Trusted from the phone are the list to empty.
 
 **Phones and PCs alike** (the user's requirement, 2026-10-31): the game is the same web page on both, so a party can be any mix of iPhones and PC browsers (Chrome, Edge, Firefox, Safari). Everything below must work on both; where they differ, it says so.
 
-**How a co-op raid runs (the user's call, 2026-10-31): one player's device hosts.** The host's browser runs the shared simulation for everyone, as it already does for a solo raid, and the others connect to it **directly over WebRTC data channels**. Cloudflare only introduces the devices to each other (signaling through the Worker) and relays the traffic when a direct connection can't be made (Cloudflare Realtime TURN). This replaces the earlier plan of one Durable Object per raid, because the free plan's 100,000 requests a day counts every message a phone sends to a Durable Object: a few raids a day at most (see the Cloudflare check below). Hosted on a device, co-op is free with no daily cap that matters.
-
 ## How to use this file
-Like roadmap.md: each item is sized for one Claude Code session ("Do co-op session C3 from docs/coop.md"). Tick it off, add short notes, and record decisions in design.md or tech-stack.md.
+Like roadmap.md: each item is sized for one Claude Code session ("Do multiplayer session C11 from docs/coop.md"). Tick it off, add short notes, and record changed rules or decisions in the feature docs.
 
-The roadmap puts co-op after v1 (sessions 19b–20 are still open). Starting this list before v1 is the user's call to make; nothing here blocks the solo game.
+## Durable Object spike (2026-12-11)
+Can a Durable Object run a raid, on the free plan? A throwaway Worker (`mes-do-spike`, its code in `scripts/raid-spike/`) ran Port with all its enemies and two scripted players over WebSockets, on the user's free account (confirmed: Cloudflare refuses a custom CPU limit on it).
 
-## Cloudflare check (2026-10-30)
-Checked before building anything, at the user's request: can Cloudflare run a co-op raid, and on the free plan? From Cloudflare's docs (limits and pricing pages, read 2026-10-30) and a local benchmark of the shared sim run as a server would (2 players, real enemy AI, M1 Mac, Node 22).
+**What it settled:**
+- **The 10 ms free Workers CPU limit does not apply to a Durable Object.** One invocation used 127 s of CPU over a full 15-minute raid and ended `ok`; incoming WebSocket messages keep resetting the 30 s budget. A 15-minute raid fits the free plan's daily requests and duration many times over.
+- **The nav and the content must be made ahead of time.** A live nav build of Port is seconds; the build bakes it, and the Durable Object fetches the bake, the content and the map's sim-only parts (no shapes or looks) from static assets, already validated. Whole compiled maps are too big for a 128 MB object.
+- **Cloudflare's CPU ran the raid about 3× slower than an M1 Mac.** Diffing the state for each player cost more than the sim itself: one shared diff, sent every other tick, halved the CPU. Diffing only what changed is the next step (C11).
+- **A Durable Object's clock stands still while code runs and moves on I/O**, not on timers: pace the raid with a plain 30 Hz interval, and don't time ticks from inside.
+- **A raid no one is connected to must stop itself**; an abandoned one kept ticking until Cloudflare evicted it.
 
-**Measured on the Mac:**
+**The freezes are the network, not Cloudflare or the sim.** Freezes of up to 12 s, a few times in 15 minutes, came with and without the sim. Traced on one timeline: they hit one connection at a time (the other player's socket, from the same machine to the same object, kept flowing), a plain Worker's socket with no Durable Object froze as often, and they lined up with lost pings to Cloudflare's edge. That is TCP backing off after losses on the player's own connection; any WebSocket server would show it. A Durable Object speaks only WebSocket (TCP), so the fix has to live in the protocol: the two connections' stalls rarely overlapped, so **each player holds two sockets**, sends every input on both, and takes each tick from whichever brings it first. Tested for 10 minutes on a connection losing a seventh of its pings: a single socket's worst gap was 1.7 s, the pair's 0.55 s, with no gap over a second. It doubles the incoming messages, which makes requests, not duration, the free plan's tighter limit.
 
-| Raid | Nav grid build | Tick, roaming (mean / p99 / max) | Tick, everyone fighting (mean / p99 / max) | CPU per raid second, fighting | Full state as JSON |
-|---|---|---|---|---|---|
-| mall, 11 enemies | 160–175 ms | 0.06 / 0.3 / 5 ms | 0.47 / 5.8 / 6.4 ms | 14 ms | 52 kB |
-| mall, 30 enemies | 157 ms | 0.12 / 0.6 / 3.2 ms | 1.0 / 6.4 / 7.8 ms | 31 ms | 101 kB |
-| test map, 3 enemies | 48 ms | 0.01 ms | 0.01 ms | 0.3 ms | 14 kB |
+**Not explained:** in 2 of 6 long runs both players' sockets dropped (1006) at about 5 minutes while a plain Worker socket stayed up. Whether the object was reset or only its connections dropped wasn't caught. A raid server must reconnect players and checkpoint the state to the object's storage either way (C15).
 
-The whole benchmark's heap stayed under 50 MB, including all the content.
-
-**What a Durable Object raid server would have cost on the free plan:**
-- Memory (128 MB) and duration (115 GB-s per 15-minute raid against 13,000 a day, so about 110 raids) were fine.
-- **Requests weren't:** 100,000 a day, counting every incoming WebSocket message. The 20:1 discount on those may not apply to the free cap (the docs don't say). At 10 input messages a second from 2 players, about 5 raids a day.
-- **CPU was unclear:** 30 s per invocation on the Durable Objects limits page, but 10 ms (the Workers free limit) according to its FAQ. At 10 ms, the nav grid build and a fight's worst ticks wouldn't fit.
-- Workers Paid ($5 a month) would have fixed both. The user chose free, hosted on a device, instead (2026-10-31).
-
-**What still applies with a device hosting:**
-- The sim is cheap: an average fighting tick is a few percent of the 33 ms tick on the Mac, so a phone can host 2 players (it already runs every enemy in a solo raid; hosting adds networking, not rendering).
-- Never send the full state per tick (52–101 kB). Snapshots are deltas of what changed, aiming at a few kB at 10–20 Hz: about 40 MB per 15-minute raid, which matters for phone data and relay usage.
-
-**The free services this uses:**
-- **Signaling:** a handful of Worker requests per raid (offer, answer, polling the party) against the 100,000 a day.
-- **STUN:** `stun.cloudflare.com`, free and unlimited. Finds each device's public address; enough for a direct connection on most home Wi-Fi.
-- **TURN:** Cloudflare Realtime TURN relays when a direct connection fails (common on 4G/5G, behind carrier NAT): 1,000 GB a month free, then $0.05 per GB. At about 40 MB a raid, about 25,000 relayed raids a month. Credentials are short-lived, made by the Worker with an API token kept as a secret. **Check in C4 whether it needs a card on the account.**
+## What Cloudflare decides for us
+The limits our own code can't change, and how the plan meets each. Recheck them in the launch test (C20).
+- **WebSocket only (TCP).** No UDP or WebTransport reaches a Durable Object, so a lost packet holds up everything behind it on that connection. Met by two sockets per player (above), snapshots that make older ones worthless, and a cap on lag compensation, so one player's bad connection costs only them.
+- **One thread per raid, on a CPU about 3× slower than an M1 Mac, in 128 MB.** How many players and AI a raid holds is set by its cost per tick: the benchmark (C10) carries a budget, and every sim change is held to it. Workers Paid lifts the CPU limit per invocation, not the speed.
+- **A deploy resets every Durable Object running the code**, ending every live raid. Met by raids in their own Worker, deployed rarely and apart from the API, and checkpoints a reset object resumes from (C15).
+- **A raid lives where its object was created.** Placed by its queue's region with a location hint (C18), never by whoever connected first.
+- **The free plan's daily quotas fail calls once spent.** For building and testing only; release is on Workers Paid.
+- **A Durable Object is billed for the time it's awake (at a fixed 128 MB) and the messages it receives, not for CPU**, and data sent to players is free. So performance work buys room for players, not savings; the savings are objects that shut down when empty, queues that sleep, and fewer messages in (C14, C18).
+- **The way out:** the raid server is a thin Durable Object adapter over a portable raid loop (sim, protocol, sockets), so the same raid could run under Node on another host if one of these limits ever bites.
 
 ## Phase 1: friends and the party
 Social pieces first, so two accounts can find each other and agree to play together. All plain Worker + D1 routes.
@@ -72,77 +69,57 @@ Social pieces first, so two accounts can find each other and agree to play toget
   - In a party of more than one, **Start raid is disabled** ("co-op raids are coming soon") until C5.
   - Not done: no push for invites (by design); the friends page doesn't refresh the party strip's view of who's in your party until the next heartbeat.
 
-## Phase 2: the hosted raid
-- [ ] **C4. Spike: connecting two devices.** Settles what can't be known from docs.
-  - Signaling through the party: the host posts a WebRTC offer, the guest picks it up from `GET /api/party` and posts an answer. Gather all ICE candidates before sending (no trickle), so it's one offer and one answer per guest, a few requests in all.
-  - STUN `stun.cloudflare.com`; TURN from Cloudflare Realtime, credentials from a Worker route (`POST /api/party/turn`), the API token a Worker secret.
-  - One data channel to start, reliable and ordered (simplest; inventory actions can't be lost). Try an unreliable one for movement only if measured lag needs it.
-  - Test every pair that matters: iPhone ↔ iPhone (one on 4G), iPhone ↔ PC, PC ↔ PC. Measure: connects or not, direct or relayed, round-trip time, throughput for 10–20 Hz snapshots.
-  - **Find out what happens when the host goes away:** an iPhone locked or switched to another app stops the page's JavaScript; a PC tab in the background has its timers slowed to about once a second. Try running the host's sim in a Web Worker (on a PC, its timers may not be throttled; on iOS it stops too).
-  - *Done when* the numbers and the background behavior are in this file and tech-stack.md, and the host rule (below, C5) is confirmed.
-- **Notes on C4 (2026-10-31): built; the device results are still to come.**
-  - Server: migration `0004_signals.sql` (`party_signals`, one offer and one answer per pair, replaced by a newer one); `POST /api/party/signal`, `GET /api/party/signals` (hands them over and deletes them), `POST /api/party/ice` (STUN, plus TURN credentials made with the Worker secrets `TURN_KEY_ID` and `TURN_KEY_TOKEN` when they're set, 4-hour TTL, port 53 URLs left out). `PartyResponse.signals` counts the signals waiting, so the menu's heartbeat notices a call.
-  - Client: `net/peer.ts` (`PeerLink`: one reliable, ordered data channel; no trickle, waiting up to 5 s for ICE gathering; `path()` reads direct or relayed from the stats, with a fallback for Safari's missing transport stats), `net/conn-test.ts` and `ui/conn-test-panel.tsx`. **Test connection** on the party strip calls every other online member; their menu picks the call up on its next heartbeat (up to 10 s) and answers by itself. The panel shows connect time, ping, snapshots sent and received (3 kB at 20 Hz for 10 s, about 60 kB/s, skipping when the channel's buffer backs up), direct or relayed, and a timed log that includes the page being hidden and shown. **Copy** puts it all on the clipboard for these notes.
-  - Shared `pickHost(party)` (`coop/host.ts`): a PC first, then the leader, then whoever's online. The panel shows who would host.
-  - **Checked on the Mac (two headless Chrome sessions, localhost, STUN only):** the invite link joined the party; the test connected **direct** in about 2 s from pressing the button (0.5 s from the offer arriving), ping 1–4 ms, 199 of 199 snapshots received at 25.6 kB/s.
-  - **TURN key added (2026-11-01):** in `packages/server/.dev.vars` for the dev server (git-ignored); the live Worker needs `wrangler secret put TURN_KEY_ID` and `TURN_KEY_TOKEN`. **Checked through the relay** (the two Chrome sessions with direct routes turned off in the test): connected **relayed** in 2.2 s, ping 22–98 ms, 199 of 199 snapshots. Gathering every TURN address took the whole 5 s, so a description is now sent 1 s after the first relay candidate (`AFTER_RELAY_MS`): the offer went out at 1.5 s instead of 5.5 s.
-  - **Still to do on devices:** iPhone ↔ PC on Wi-Fi, iPhone on 4G ↔ PC (likely to need the relay), iPhone ↔ iPhone, and locking the phone mid-test. Paste each panel's Copy output here.
+## What carries over from device hosting
+Built for the device-hosted party raid (C5, C6), and still the rules on the server:
+- **Sync** (shared `net/sync.ts`): `diff`, `apply` and `strip` work in place and match lists of things with ids by id, so the objects a client holds stay the same objects. A key set to `undefined` is sent as a deletion. `rng`, `events` (sent alongside), `ai` and `waves` are never sent; `LootContainer.searched` must never join them.
+- **Presses** are listed once, in `PRESSES` (`play/coop.ts`): with no new input a press is cleared, and in a batch the last one set wins. A new press in `PlayerInput` goes there too.
+- **Prediction** (`sim/predict.ts`): a player runs their own character ahead and reruns the inputs the server hasn't used yet, easing in any difference. Damage, reloads finishing, meds, doors and the inventory wait for the server. Rolls come from the input count (`PlayerInput.seed`), so both ends agree.
+- **The cushion** (`net/cushion.ts`): both ends use what arrives one a tick, keeping a few in hand; inputs are never merged as they land.
+- **A raid never pauses** for a player: settings, portrait and a hidden tab don't stop it.
+- **Spectating after death** is first-person only, through a living teammate, with their HUD; never a free camera.
+- **Other players are drawn as enemies are**, and auto-fire and aim assist never target a player (C19 may change aim assist).
+- **Judging shots by what a player saw** (`Rewind`) moves to the server, using its own measure of the player's delay instead of `PlayerInput.seen`, which a client could fake (C16).
 
-- [ ] **C5. Joining a raid together.**
-  - **Who hosts:** a PC if there is one in the party (mains power, a faster CPU, and a background tab only slows down rather than stopping), else the leader. Shown in the party strip before Start.
-  - Starting: the leader's `POST /api/raids` names the party; the server opens a raid row for **each** member (each still has at most one open raid) and replies with each member's gear. Each guest sends its gear to the host over the channel, and the host spawns everyone together at one player spawn (design.md → Map). Quest items only for their holder (already in `startQuests`).
-  - Both devices must run the **same build**: the handshake compares the build and content versions and refuses with "update the game" if they differ.
-  - Protocol (in shared, versioned): guest → host, its `PlayerInput`s batched every 2–3 ticks; host → guest, deltas of the parts of `SimState` that changed, plus `events`. JSON first; binary only if measured to need it.
-  - Each client draws the other players as it draws enemies (the character rig), with the controls of its own device (touch or mouse and keyboard; aim assist is per device, as now).
-  - *Done when* a phone and a PC see each other move around the same map with enemies, without prediction (laggy is fine).
-- **Notes on C5 (2026-10-31): built and working in two browsers on the Mac; not yet seen on a phone.**
-  - **Starting:** `POST /api/party/start` (leader only; everyone else online and ready; a raid picked) sets `parties.started_at`, `session` and `host` (`pickHost`, migration `0005_party_start.sql`) and clears ready. `Party.start` shows it for 60 s. Each member's menu sees it (in its heartbeat, or the leader's reply), flushes the stash and goes in with `MenuChoice.coop`; `main.ts` starts the member's own server raid as for a solo one, so each player's gear and result are their own. A tab remembers the sessions it joined, so the menu doesn't rejoin one.
-  - **The raid button** (2026-11-01): on the menu and in the stash it's one button. Alone or leading, it starts the raid (the leader's waits until everyone's ready); in someone else's party it's **Ready? / Ready ✓** instead, and the party strip no longer has its own ready button.
-  - **Connecting** (`net/coop-link.ts`): the host calls each guest with the session as the signal's session; both poll signals every second for up to 60 s (the host can be a heartbeat behind). The menu doesn't pick up signals once a start is showing, so it can't take the raid's calls for the connection test. `PeerLink.listen` holds messages that come before anyone listens.
-  - **The raid** (`play/coop.ts`): the host builds the raid as for solo, connects, waits up to 15 s for each guest's `join` (name, the gear from its server raid, and its `raidObjectives` for the map), spawns each beside the host (0.9 m either side, in turn) and runs `startQuests` for it (markers or items the host's content lacks are dropped; fixed 2026-11-13, guests had no quest markers or items before), and sends a `welcome`: the whole state, the guest's entity, the spawn, the enemy spawns' entities and every player's name. The guest starts from it as from a saved raid (the resume path). Each tick the host merges each guest's inputs (`mergeInputs`: the latest stick and look, any press, every inventory action), steps, and sends `{ p, e }`: the patch from shared `net/sync.ts` and the tick's events. A guest sends its input and applies whatever ticks came (`catchUp`), instead of stepping.
-  - **Sync** (shared `net/sync.ts`): `diff`/`apply`/`strip`, in place, matching lists of things with ids by id, so every object the client holds stays the same object. Left out: `rng`, `events` (sent alongside) and `ai`. **A key set to `undefined` counts as gone** (2026-11-07), as JSON has it: it's sent as a deletion, since `{ $: undefined }` would arrive as `{}` and leave the guest's old value while the host's mirror moved on. **Measured on the mall** (11 enemies, 2 players, everyone fighting): a patch is 0.9 kB a tick on average (2 kB at p99), about 26 kB/s at 30 Hz; the first full state is 37 kB; diff and apply take 0.15 ms a tick.
-  - Other players are drawn with the default outfit (`others` in `play/index.ts`), hidden once out of the raid. **Auto-fire and aim assist never target another player.** A guest's debug hurt/heal, admin spawner requests and `?respawn` do nothing; its giving up is sent to the host. No raid snapshot is saved in a party raid. A guest that loses the host ends as missing in action ("Lost the connection to the host"); C7 will do better. A host that's out (extracted or dead) keeps the raid running under its results screen until every guest is out.
-  - **Checked (two headless Chrome sessions, localhost):** Start party raid took both into the mall at the same spawn, side by side; the guest walked and its position came back from the host; the host saw the guest's body walking.
-  - **Not done yet:** shots and kills by a guest aren't credited on the guest's results (kills come from events, which should work, but not checked with a gun); quests for guests (only the host's markers and quest items); enemies from an admin spawner gun aren't drawn on guests; a guest joining late or reconnecting (C7); bandwidth on 4G and the relay (C4's device tests).
-  - **Presses in `mergeInputs` (2026-11-07):** every press is listed once, in `PRESSES` (`play/coop.ts`): with no new input it's cleared, so it isn't repeated, and in a batch the last one set wins, so it isn't lost. `buy`, `detonate` and `extinguish` were missing, so a guest's mystery-box roll could be taken on the next tick. A new press in `PlayerInput` must go there too.
-  - **Searched containers (2026-11-03):** `LootContainer.searched` lives in `SimState.loot`, so the host's deltas already carry it (containers are matched by id) and it must stay out of `OMIT`. A guest's `PlayerInput.search` is a press, merged in `mergeInputs` like `door`. Tested solo and in `mergeInputs`; not yet seen in a real two-player raid.
+## Phase 2: fast enough for Cloudflare
+The gate before the raid server: a raid has to fit a Durable Object's thread with room to spare.
 
-- [x] **C6. Prediction and interpolation.** Built; still to be felt on real devices over 4G (C9).
-  - **A guest runs its own character ahead** (`sim/predict.ts`, `CoopGuest.tick`): movement, aiming, recoil and how its shots look. Each tick it goes back to the host's word and reruns the inputs the host hasn't used yet; any difference is eased in. Damage, reloads finishing, meds, doors and the inventory wait for the host, which stays authoritative.
-  - **A guest's rolls come from its input count** (`PlayerInput.seed`), so its spread, recoil and sway come out the same on both devices. A guest's shot is drawn once, from its own prediction.
-  - **The host judges a guest's shots by what it saw** (`Rewind`, `PlayerInput.seen`): everyone else is put back to where that guest saw them. Without it, aiming right at someone walking misses over 4G.
-  - **Both ends use what arrives one a tick** (`net/cushion.ts`), keeping a few in hand and more after running out. The host mustn't merge a guest's inputs as they land: the lost movement is what felt like teleporting.
-  - **A party raid never pauses:** settings, portrait and a hidden tab don't stop it (`pause.live`, `tickWhileHidden`). iOS still stops a hidden page, so a host locking their phone is C7's.
-  - **The raid starts once every guest has loaded the map.**
-  - One reliable channel still; an unreliable one only if a device test shows stalls the cushion can't hide. `play/coop-net.test.ts` plays a party raid over a pretend bad connection.
-- [ ] **C7. Ending the raid, and the host going away.**
-  - Each player extracts, dies or runs out of time on their own; `state.left` already records each. The host sends each guest its result, and **each device posts its own result** to the server, as a solo raid does (`/end`, with the same checks). The client is trusted (design.md → Server), so the host's word is enough.
-  - A dead player watches the others (spectate) or goes back to the menu; decide in the session.
-  - **A guest drops:** its character stays in the raid, standing still, for 60 s to reconnect, then counts as missing in action.
-  - **The host goes away** (a phone locked or switched away, a tab closed, a connection lost): the raid can't run without the host's device. Proposed: the raid **pauses for everyone** for up to 60 s with a notice, resumes when the host is back, and otherwise ends; or the host's state (plain JSON, as the raid snapshot already saves it) is **handed to a guest**, who becomes the host. Hand-over is more work but keeps the raid; decide in the session, informed by C4.
-  - The solo pause rules (tech-stack.md → Pausing) don't apply to a guest: its menu and a hidden page don't stop the raid. The solo raid snapshot is replaced by the hand-over above.
-  - *Done when* a full raid ends correctly for everyone, including a guest dropping and coming back, and the host's phone being locked.
+- [ ] **C10. Raid benchmark.** From `scripts/raid-spike/bench.mjs`: Port and Calder run headless with their AI and 2, 6 and 10 scripted players, reporting the sim step, the diff and the per-player send cost per tick (mean, p99, worst), and the heap. A budget per map and player count, scaled for Cloudflare's slower CPU, that it fails over.
+  - *Done when* it runs in a minute or two and its first numbers are noted here.
+- [ ] **C11. Diff only what changed.** In the spike the diff walked the whole state every tick and cost more than the sim. The sim marks what it touches (entities, containers, ground items, doors, glass) and the diff visits only those.
+  - *Done when* the benchmark's diff cost no longer grows with the size of the map, and the sync tests pass.
+- [ ] **C12. The AI's worst ticks.** Late in a raid, as waves fill the map, single ticks spike far past the budget. Find the cause (path searches, wave spawns, sight checks) and spread it over ticks under a per-tick budget for AI work.
+  - *Done when* the benchmark's worst tick in a full late raid fits the budget.
+- [ ] **C13. What each player is sent.** Per player: only the entities, items and effects they could see or hear; sounds as coarse positions; other players' inventories never; their own state whole. A test checks that a player's stream holds nothing they couldn't perceive.
+  - *Done when* the test passes and the benchmark's per-player cost fits with 10 players.
 
-## Phase 3: playing it properly
-- [ ] **C8. Co-op details.**
-  - The sim's loot checks also require line of sight (pass the world into `canReach` and `gridOf`; the client-side check was added 2026-10-30, the sim's is still distance only). With a guest's actions applied by the host's sim, this now matters.
-  - Two players looting one container or body at once: actions already name the item the sender saw, so a stale one fails; show it in the UI.
-  - Item instance ids if co-op looting needs them (tech-stack.md → Inventory).
-  - Admin cheats and spawner guns: honored only for the host in dev builds, or off in co-op.
-  - **No party HUD** (the user's call, 2026-11-01): no name tags over teammates, no teammate health on the HUD, no markers for them on the map tab. (Spectating after death shows the watched teammate's own HUD: see below.) Like Tarkov, you tell friend from enemy by looking, and talking.
-  - [x] **Spectating after death** (2026-11-01, the user's ask). Killed in a party raid, after the usual 1.5 s you watch through a teammate's eyes who's still in it, with their gun, recoil, flashes and fire, and their hearing. ◀ ▶ switch between teammates; Results stops. When the last one dies or leaves, the results come up by themselves. It works the same for the host and a guest: a dead host's device keeps running the raid. Your result is saved at death, as before, so spectating changes nothing on the server. In `play/index.ts` (`watch`, `follow`) and `hud/spectate.ts`.
-    - Only first-person, never a free camera, so a dead player sees no more than the living one already can (less "ghosting" over a voice call). The spectate bar names who you're watching; that's for the dead player, not a tag in the world.
-    - Fixed alongside: `CoopHost.playing` counted a dead guest as still playing (bodies stay in `sim.entities`), so a host could keep running the raid for nobody. A guest now closes its link when its results come up.
-    - Checked in two headless Chrome players, host dying first and guest dying first. Not yet on devices.
-    - **Their HUD while you watch (the user's call, 2026-11-06):** the limb figure and armor (`#vitals`), rounds and ammo type (`#ammo`), the red flash when they're hit, and their hand slots are the teammate's, not yours. `play/index.ts` hands `watching ?? player` to `Vitals.update` and `HandsHud.update`. The hand slots are shown but can't be pressed. Every other control stays hidden, and the spectate bar moves to the bottom right, out of the hand slots' way. This is only for a dead player watching; there's still no party HUD while you're alive (below). Layout checked in headless Chrome with the spectating class switched on in a solo raid; not yet with two players.
-- [ ] **C9. Play-test and costs.**
-  - A full raid with a friend, phone and PC, then two phones with one on 4G. Afterwards check the Worker's requests and the TURN usage in the Cloudflare dashboard.
+## Phase 3: the raid server
+- [ ] **C14. Raid server on a Durable Object.** Its own Worker, apart from the API's. From the spike: the map's sim parts, its nav bake and the validated content built as assets; a portable raid loop under a thin Durable Object adapter; a 30 Hz interval (an object's clock moves only on I/O, so don't time ticks inside it); two sockets per player, each tick sent on both and taken from whichever brings it first; inputs sent on the two sockets in turn, each message carrying the last few inputs, so a stall on either costs nothing and the messages billed are one socket's; a location hint per raid.
+  - **A raid's object shuts down the moment its last player is out** (a dead player still spectating counts as in): no raid runs on for the AI alone. Raids often end early, so this is most of the saving on the time objects are awake.
+  - **The raid loop can host more than one raid**, though it runs one for now: packing small raids of one map into an object (sharing the map's world and nav) is the later saving, worth it only once the bill is large, since one reset ends every raid in it.
+  - Scripted bot raids run under `wrangler dev`, which costs nothing; the free plan's quota is for tests over real networks.
+  - *Done when* two browsers play a Port raid with its AI against the deployed object.
+- [ ] **C15. Checkpoints and reconnects.** The state goes to the object's storage every few seconds and is resumed after a reset (a deploy, an eviction). A player who drops stands in the raid for a grace period to reconnect, then counts as missing in action. Reproduce and explain the spike's drops at about 5 minutes.
+  - *Done when* a deploy mid-raid and a player's lost connection both resume the raid.
+- [ ] **C16. Results and hits from the server.** The object writes each player's result to D1 as they leave (extracted, killed, missing in action), and the client's `/end` goes. Hits are judged by the server's own measure of each player's delay, capped; inputs are checked for sane rates and turning speeds.
+  - *Done when* features/raids.md → Trusted from the phone is empty.
+- [ ] **C17. Every raid on the server.** The client plays every raid through the raid server, a lone player's included (one player plus the AI), reusing prediction and the cushion. The tutorial and the practice range stay in the browser and bring nothing out. Device hosting goes: WebRTC (`net/peer.ts`, `net/coop-link.ts`, the connection test), the TURN and signal routes and their tables, `pickHost`, and the host role in `play/coop.ts`.
+  - *Done when* no raid that brings loot out runs in the browser.
+
+## Phase 4: strangers
+- [ ] **C18. Matchmaking with AI fill.** A queue per region and map, each a Durable Object. A raid starts on a timer with whoever is queued, parties kept together, each party at its own spawn, and its object placed in the queue's region. A Phase 1 party is how friends queue together. Queues use the WebSocket hibernation API, so a queue with players waiting costs nothing between messages; no raid starts without a player in it.
+  - *Done when* two parties from different accounts land in one raid, and a lone player gets a raid on the timer.
+- [ ] **C19. Fairness between phones and PCs.** Decide with the user: aim assist that works against players on touch, or queues split by input (which splits the players). Also the lag-compensation cap, and spawn fairness checked on every live map.
+  - *Done when* the decisions are in this file and built.
+- [ ] **C20. Launch test on Workers Paid.** Many raids at once from scripted players in several regions: CPU per raid, stalls, resets, and the cost per raid from the dashboard. Recheck "What Cloudflare decides for us". Set a billing alert in the Cloudflare dashboard before the first paid deploy, so a raid that never ends can't run up a bill.
+  - *Done when* the numbers are noted here and the go or no-go for release is the user's.
+- [ ] **C21. Raid details.** Loot checks in the sim require line of sight (pass the world into `canReach` and `gridOf`). Two players looting one container: a stale action fails; show it in the UI. Item instance ids if looting needs them. Admin cheats and spawner guns off in server raids outside dev.
 
 ## Decided
 - **Friendly fire is on** (the user's call, 2026-11-01): players' shots, knives and grenades hurt each other, as in Tarkov. Auto-fire and aim assist still never target a teammate. **Enemies never hurt each other** (the user's call, 2026-11-06): see design.md.
-- **No name tags or teammate markers** (the user's call, 2026-11-01): nothing on screen says who's a friend. See C8.
+- **No name tags or teammate markers** (the user's call, 2026-11-01): nothing on screen says who's a friend: no teammate health on the HUD, no markers on the map tab. Like Tarkov, you tell friend from enemy by looking, and talking.
 
 ## Open questions
-- **Voice or text chat?** Not planned. A friend on a call is probably enough; a few quick pings ("here", "loot", "enemy") might be worth more than chat. Text chat is easy on a PC and awkward on a phone.
-- **Party size:** 2 to start, 4 as the cap? More players means more AI to keep a raid hard, and more work for the host's device.
+- **Raid size:** how many players per map, beside its AI? Set by the benchmark's budget (C10) and the map's spawns.
+- **Voice or text chat?** Not planned. Strangers can't share a call, so a few quick pings ("here", "loot", "enemy") may matter more than chat. Text chat is easy on a PC and awkward on a phone.
+- **Moderation before release:** reports, bans, and limits on new accounts (alts feeding the market).
 - **Push notifications** for invites (web push needs the home-screen install and permission on iOS). Left out; the invite link covers someone who isn't on the menu.

@@ -1,0 +1,107 @@
+{
+  "formatVersion": 13,
+  "id": "bag-of-rice",
+  "name": "Bag of long-grain rice",
+  "shortName": "Rice",
+  "size": [1, 1],
+  "value": 750,
+  "weight": 1,
+  "rarity": "common",
+  "type": "loot",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "slab",
+        "name": "sack",
+        "group": "sack",
+        "pos": [0, 0.085, 0],
+        "size": [0.13, 0.17, 0.06],
+        "corners": [0.02, 0.02, 0.02, 0.02],
+        "segments": 3,
+        "color": "#e6e0d3"
+      },
+      {
+        "type": "hull",
+        "name": "top",
+        "group": "sack",
+        "pos": [0, 0, 0],
+        "color": "#e6e0d3",
+        "points": [
+          [-0.058, 0.165, -0.024],
+          [0.058, 0.165, -0.024],
+          [-0.058, 0.165, 0.024],
+          [0.058, 0.165, 0.024],
+          [-0.056, 0.196, -0.005],
+          [0.056, 0.196, -0.005],
+          [-0.056, 0.196, 0.005],
+          [0.056, 0.196, 0.005]
+        ]
+      },
+      {
+        "type": "box",
+        "name": "crimp",
+        "group": "sack",
+        "pos": [0, 0.2, 0],
+        "size": [0.12, 0.012, 0.014],
+        "color": "#cfc8b9"
+      },
+      {
+        "type": "box",
+        "name": "base",
+        "group": "sack",
+        "pos": [0, 0.0105, -0.0306],
+        "size": [0.088, 0.018, 0.0012],
+        "color": "#cfc8b9"
+      },
+      {
+        "type": "box",
+        "name": "band",
+        "group": "label",
+        "pos": [0, 0.1, -0.031],
+        "size": [0.086, 0.044, 0.002],
+        "color": "#a8342a"
+      },
+      {
+        "type": "box",
+        "name": "name",
+        "group": "label",
+        "pos": [0, 0.108, -0.0325],
+        "size": [0.056, 0.01, 0.0012],
+        "color": "#e6e0d3"
+      },
+      {
+        "type": "box",
+        "name": "kind",
+        "group": "label",
+        "pos": [0, 0.092, -0.0325],
+        "size": [0.036, 0.004, 0.0012],
+        "color": "#e3b83a"
+      },
+      {
+        "type": "box",
+        "name": "grain",
+        "group": "label",
+        "pos": [-0.012, 0.055, -0.0308],
+        "size": [0.022, 0.016, 0.0012],
+        "color": "#5c9a4a"
+      },
+      {
+        "type": "box",
+        "name": "grain",
+        "group": "label",
+        "pos": [0.014, 0.055, -0.0308],
+        "size": [0.024, 0.004, 0.0012],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "name": "weight",
+        "group": "label",
+        "pos": [0.014, 0.047, -0.0308],
+        "size": [0.016, 0.003, 0.0012],
+        "color": "#2b2d2f"
+      }
+    ]
+  }
+}

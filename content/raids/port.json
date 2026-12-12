@@ -4,6 +4,5 @@
   "name": "Port Sterling",
   "map": "port",
   "duration": 1500,
-  "order": 1,
-  "tags": ["starter"]
+  "order": 2
 }

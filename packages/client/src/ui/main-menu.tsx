@@ -19,6 +19,8 @@ import {
   type ItemRef,
   type PartyResponse,
   type ProfileResponse,
+  MARKET,
+  type MyMarketResponse,
   type SignalsResponse,
   type HangarModuleDef,
   type QuestDef,
@@ -83,6 +85,7 @@ import { CATEGORIES, countHits, searcher, type Category } from './stash-search';
 import { CategoryIcon } from './category-icons';
 import { questCounts, questsLine } from './quests-page';
 import { VendorsPage } from './vendors-page';
+import { MarketPage } from './market-page';
 import { HangarPage } from './hangar-page';
 import { hangarLine } from './hangar-text';
 
@@ -142,7 +145,7 @@ interface RaidButton {
 /** Party raids already joined from this tab, so coming back to the menu doesn't rejoin one. */
 const joined = new Set<string>();
 
-type Page = 'menu' | 'stash' | 'vendors' | 'hangar' | 'admin' | 'friends';
+type Page = 'menu' | 'stash' | 'vendors' | 'market' | 'hangar' | 'admin' | 'friends';
 
 /** What you're wearing, for the stash button's tooltip: guns and armor by name. */
 const SHOWN: readonly GearSlot[] = ['primary1', 'primary2', 'sidearm', 'helmet', 'bodyArmor'];
@@ -179,6 +182,22 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   const [mode, setMode] = useState<GameMode>(lastMode);
   // The party and invites, kept fresh by the heartbeat while the menu shows (co-op C3).
   const [partyRes, setPartyRes] = useState<PartyResponse | null>(null);
+  // Market sales and returns waiting to be collected, for the menu's badge.
+  const [marketWaiting, setMarketWaiting] = useState(0);
+  useEffect(() => {
+    if (page !== 'menu') return;
+    let live = true;
+    call('GET', '/market/mine').then(
+      async (res) => {
+        const m = (await res.json()) as MyMarketResponse;
+        if (live) setMarketWaiting(m.sales + m.returns);
+      },
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
+  }, [page]);
   // Set further down, once what it needs is defined.
   const onStart = useRef<(p: PartyResponse) => void>(() => {});
   /** The party as the server has it now; going in if its raid has started. */
@@ -456,6 +475,63 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       />
     );
   }
+  if (page === 'market') {
+    return (
+      <MarketPage
+        items={opts.items}
+        me={me}
+        notice={notice}
+        onBack={() => {
+          setNotice(null);
+          setPage('menu');
+        }}
+        onStash={() => {
+          setNotice(null);
+          setPage('stash');
+        }}
+        onList={(from, price) => {
+          const name = itemDef(opts.items, from.item).name;
+          return saver
+            .listOnMarket(from, price)
+            .then(
+              (r) => reopen(r, startPage, `Listed ${name} for ${price.toLocaleString()} each.`),
+              refused(`${name} wasn't listed`),
+            );
+        }}
+        onBuy={(listing, count) => {
+          const name = itemDef(opts.items, listing.item.item).name;
+          return saver
+            .buyListing(listing.id, count, listing.price, startPage)
+            .then(
+              (r) =>
+                reopen(
+                  r,
+                  startPage,
+                  `Bought ${name}${count > 1 ? ` ×${count}` : ''}: it's in your stash.`,
+                ),
+              refused(`${name} wasn't bought`),
+            );
+        }}
+        onCollect={() =>
+          saver.collectMarket(startPage).then((r) => {
+            const c = r.collected;
+            const said: string[] = [];
+            if (c.sales)
+              said.push(
+                `${c.money.toLocaleString()} money from ${c.sales} sale${c.sales === 1 ? '' : 's'}`,
+              );
+            if (c.returned)
+              said.push(`the items of ${c.returned} listing${c.returned === 1 ? '' : 's'}`);
+            const waiting = c.noRoom
+              ? ` ${c.noRoom} listing${c.noRoom === 1 ? "'s" : "s'"} items wait for room in your stash.`
+              : '';
+            if (said.length) reopen(r, startPage, `Collected ${said.join(' and ')}.${waiting}`);
+            else if (waiting) setNotice(waiting.trim());
+          }, refused('Nothing was collected'))
+        }
+      />
+    );
+  }
   if (page === 'hangar') {
     return (
       <HangarPage
@@ -603,6 +679,18 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         ? questsLine(opts.quests, me)
         : opts.vendors.map((v) => v.name).join(' · ') || 'None yet',
       onClick: () => setPage('vendors'),
+    },
+    {
+      id: 'market',
+      label: 'Market',
+      icon: 'market',
+      badge: marketWaiting,
+      title: marketWaiting
+        ? 'Sales and returns waiting to collect'
+        : levelOf(me.profile.xp) < MARKET.level
+          ? `Opens at level ${MARKET.level}`
+          : 'Buy from and sell to other players',
+      onClick: () => setPage('market'),
     },
     {
       id: 'hangar',

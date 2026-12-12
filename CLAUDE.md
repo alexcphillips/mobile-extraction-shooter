@@ -12,11 +12,11 @@ Read only what the task needs. **Code and `content/` are the source of truth;** 
 - [docs/exteriors.md](docs/exteriors.md): how to make a building's outside read as a building (roofline first, trims from its own walls, its own look), without changing how it plays; the screenshot script `scripts/map-shot.mjs` and the checks. Read it before dressing or restyling a building's outside or the grounds round it (reference: `scripts/port-dorms-grounds.mjs`).
 - [docs/level-design.md](docs/level-design.md): what we look for in tactical layouts (exposure, lanes, sightlines, what the AI can reach), a review checklist, and how to check movement in the sim. Read it before laying out or reviewing an area; for one place, follow its **Reviewing a POI** steps (`scripts/poi-review.mjs`). It applies to extraction maps only, not zombies or other modes.
 - [docs/hangar.md](docs/hangar.md): the Hangar, the base between raids (modules and upgrades; crafting was removed for vendor barters).
-- [docs/coop.md](docs/coop.md): the co-op to-do (friends, party, raid server), in the same session format.
+- [docs/coop.md](docs/coop.md): the multiplayer to-do (friends, party, the raid server on Cloudflare, matchmaking), in the same session format; also what Cloudflare's limits decide for us.
 
 ## Standing rules
-- **Maps are designed PvP-first** (the user's call, 2026-12-08): fair spawns, no unanswerable power positions, several routes, extracts spread out. The rule below still holds for PvP *systems*.
-- **PvE for now; a separate PvP mode may come later.** The user plans PvE and PvP modes one day, not soon (2026-11-05). Until then, co-op against AI with a friend is the most multiplayer there is: don't build PvP, anti-cheat, matchmaking or competitive netcode.
+- **Maps are designed PvP-first** (the user's call, 2026-12-08): fair spawns, no unanswerable power positions, several routes, extracts spread out.
+- **Competitive PvP with strangers is the goal** (the user's call, 2026-12-11): PvP raids with AI fill, one profile, no PvE mode at launch. Every raid that brings loot out runs on a Cloudflare Durable Object (free plan while building, Workers Paid for release), and the client is untrusted for anything the raid or the economy depends on. See [docs/coop.md](docs/coop.md).
 - **The game simulation in `packages/shared` must not depend on rendering or UI.** No three.js, React or DOM in it. It takes inputs and returns state at a fixed tick, so it can run on the co-op host (or a server) without changes.
 - **Game content is data.** Maps, items, prefabs, loot tables, quests and vendors are JSON in `content/`, validated by schemas, with a format version number and migrations.
 - **Phone performance is a requirement.** Keep draw calls low (merge static geometry by chunk), don't allocate per frame in hot loops, and test on a real iPhone.

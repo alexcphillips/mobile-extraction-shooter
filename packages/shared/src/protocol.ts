@@ -171,6 +171,33 @@ export interface EndRaidRequest {
   record?: QuestRecord;
   /** Admin cheat: keep everything whatever the outcome. Ignored except on the dev server. */
   keepGear?: boolean;
+  /** How the raid ran on the device, for the admin board (RaidPerf). */
+  perf?: RaidPerf;
+}
+
+/** How a raid ran on the player's device: kept with its result, for the admin board. */
+export interface RaidPerf {
+  /** Frames a second on average, and at the slowest 5% of frames. */
+  fps: number;
+  low: number;
+  /** Frames counted (the first seconds, and time away, aren't). */
+  frames: number;
+  /** From choosing the raid to its first frame, in milliseconds. */
+  loadMs: number;
+  device: 'phone' | 'pc';
+  /** The graphics setting it ran at. */
+  graphics: string;
+}
+
+/** POST /api/errors: an error caught on the player's device. */
+export interface ClientErrorReport {
+  message: string;
+  stack?: string;
+  device: 'phone' | 'pc';
+  /** The build it came from. */
+  version: string;
+  /** Where in the game: menu, raid, a page. */
+  screen: string;
 }
 
 export type ApiErrorCode =

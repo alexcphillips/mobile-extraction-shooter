@@ -4,7 +4,7 @@
   "name": "Basic suture kit",
   "type": "loot",
   "size": [1, 1],
-  "value": 200,
+  "value": 300,
   "weight": 0.1,
   "rarity": "common",
   "model": {

@@ -19,6 +19,18 @@
     {
       "item": "dark-rum",
       "weight": 1.2
+    },
+    {
+      "item": "canned-beef-stew",
+      "weight": 3
+    },
+    {
+      "item": "bag-of-rice",
+      "weight": 2.5
+    },
+    {
+      "item": "military-mre",
+      "weight": 1.2
     }
   ]
 }

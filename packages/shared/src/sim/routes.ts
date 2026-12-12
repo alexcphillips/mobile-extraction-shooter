@@ -101,8 +101,12 @@ export const ROUTES = {
    * outside a squad's area counts apartRate as much.
    */
   areaFor: 300,
-  /** ...and for at least this share of the raid, as apartShare. */
-  areaShare: 0.6,
+  /**
+   * ...and for at least this share of the raid, as apartShare: each squad its own, picked
+   * between these (2026-12-11, the user's call: at one share for all, every squad left its
+   * area at the same moment and the whole map filled at once, minute 13 of Calder's 20).
+   */
+  areaShare: [0.35, 0.7] as const,
   bossPathRadius: 20,
   bossPathCost: 3,
   /**
@@ -170,6 +174,8 @@ export interface SquadState {
    * areas count apartRate as much meanwhile. Missing or null with none.
    */
   area?: string | null;
+  /** Its share of the raid in its own area (ROUTES.areaShare); missing, the middle. */
+  areaShare?: number;
 }
 
 /** Copies the map's points of interest into the state, for routes. */
@@ -213,6 +219,7 @@ export function newSquad(state: SimState, world: CollisionWorld, id: number): Sq
     leaving: false,
     looted: [],
     kills: [],
+    areaShare: nextRange(state.rng, ROUTES.areaShare[0], ROUTES.areaShare[1]),
   };
   if (ex) {
     const spot = spotInside(world, ex.points, ex.x, ex.y, ex.z);
@@ -449,13 +456,18 @@ function nearRival(state: SimState, sq: SquadState, x: number, z: number): boole
   return false;
 }
 
-/** Whether a squad keeps to its own area yet (ROUTES.areaFor/areaShare after the squads start). */
+/** Whether a squad keeps to its own area yet (ROUTES.areaFor, or its areaShare, after the squads start). */
 function inAreaTime(state: SimState, sq: SquadState): boolean {
   const start = state.waves?.start;
   return (
     !!sq.area &&
     start !== undefined &&
-    state.tick - start < raidShare(state, ROUTES.areaFor, ROUTES.areaShare)
+    state.tick - start <
+      raidShare(
+        state,
+        ROUTES.areaFor,
+        sq.areaShare ?? (ROUTES.areaShare[0] + ROUTES.areaShare[1]) / 2,
+      )
   );
 }
 

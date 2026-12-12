@@ -6,7 +6,7 @@ _Started from a few settled rules; the rest of this feature gets written in its 
 
 ## Rules
 
-- **Rarity is a value tier, not a drop chance.** A table picks by weight alone. Rarity says roughly what an item is worth; its value says where it sits inside that tier. Within one rarity in a table, a pricier item is never likelier than a cheaper one. Across rarities nothing is implied: a top epic can drop less often than a legendary beside it (`graphics-card`).
+- **Rarity is a value tier, not a drop chance.** A table picks by weight alone. Rarity says roughly what an item is worth; its value says where it sits inside that tier. Within one rarity in a table, a pricier item is never likelier than a cheaper one, so the cheapest item of a tier is its most common roll: price an item for how often it should turn up, not only for what it sells for (`protein-power` was the cheapest common and flooded every food table). Across rarities nothing is implied: a top epic can drop less often than a legendary beside it (`graphics-card`).
 - A loot item's value sits inside its rarity's value band (`LOOT_VALUE_BANDS`, checked when content loads).
 - Every loot item drops somewhere: it's in at least one loot table, or it's a quest or vendor-only item on purpose.
 - Tables hold what belongs to the place. Cash is not electronics loot.
@@ -48,6 +48,7 @@ _Started from a few settled rules; the rest of this feature gets written in its 
 - **Weights scale with value inside a rarity** *(user's call)*. A rare, wanted item should be a real find even inside its tier, and two items of one rarity aren't equally likely just because they share it. Gear (guns, ammo, armor, attachments) is left out: its rarity sets vendor levels, and its weights are set by hand.
 - **The top tiers serve separate pools** *(user's call)*: some legendary electronics are PC and computing parts and some are military, so moving legendaries down a tier would thin out either the PC containers or the military ones.
 - **Medical containers mix consumables with medical loot items** *(user's call)*: a medical crate, cabinet or cart holds medkits and the like as well as the medical valuables, through a mix with `each`, so one search can turn up both. Each kind has its own table for what belongs to the place (a wall cabinet holds pills and small kit, an EMS bag field kit, a crash cart ward equipment).
+- **Medical loot items are priced high in their rarity's band** *(user's call)*: medical places are few, so a medical item of a rarity turns up several times less often than one of another category. Its price makes up for that. `ledx` is the rarest and priciest legendary medical item.
 - **Grid electrical is not office electrical** *(user's call)*: a substation or switch room rolls the `substation` table (relays, breakers, conduit, cords, insulation, inverter boards, rarely a traction battery), not `electrical`, whose PC and appliance boards belong in offices, shops and homes. Computer parts at a grid site need a reason.
 - **Backpacks and rigs have separate rarity scales** *(user's call)*: the item editor fills in a bag's rarity from the cells it holds, and a backpack holds far more than a rig, so one scale made a mid-size pack mythic. `BACKPACK_RARITY_CELLS` and `BAG_RARITY_CELLS` in `items.ts`. The smallest backpack holds 6 cells *(user's call)*.
 

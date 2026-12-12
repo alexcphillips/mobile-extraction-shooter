@@ -5,7 +5,7 @@ import { stashCount, takeFromStash } from './stash';
 
 /*
  * The Hangar between raids (session H1; design in docs/hangar.md): upgrading a module a
- * level, paid for with plain items from the stash. Only the server changes a module's
+ * level, paid for with plain items from the stash, and money where the level asks it. Only the server changes a module's
  * level (PUT /api/profile refuses it), as for quests and vendor standing.
  */
 
@@ -29,13 +29,18 @@ export function upgradeCost(
 }
 
 /** Why a module can't go up a level now, or null if it can. */
-export function cantUpgrade(profile: Profile, module: HangarModuleDef): string | null {
+export function cantUpgrade(
+  profile: Profile,
+  items: ItemDb,
+  module: HangarModuleDef,
+): string | null {
   const level = moduleLevel(profile, module.id);
   if (level >= module.levels.length) return `the ${module.name} is at its top level`;
   const power = powerNeeded(module, level + 1);
   if (moduleLevel(profile, POWER_GRID) < power) return `it needs the Power grid at level ${power}`;
   const short = upgradeCost(profile, module)!.find((c) => c.have < c.need);
-  if (short) return `there aren't enough "${short.item}" in your stash`;
+  if (short) return `not enough ${items.get(short.item)?.name ?? short.item} in your stash`;
+  if (profile.money < (module.levels[level]!.money ?? 0)) return "you haven't enough money";
   return null;
 }
 
@@ -49,11 +54,12 @@ export function upgradeModule(
   items: ItemDb,
   module: HangarModuleDef,
 ): string | null {
-  const bad = cantUpgrade(profile, module);
+  const bad = cantUpgrade(profile, items, module);
   if (bad) return bad;
   const level = moduleLevel(profile, module.id);
-  for (const c of module.levels[level]!.cost)
-    takeFromStash(profile, (i) => i.item === c.item, c.count);
+  const next = module.levels[level]!;
+  for (const c of next.cost) takeFromStash(profile, (i) => i.item === c.item, c.count);
+  profile.money -= next.money ?? 0;
   profile.hangar[module.id] = level + 1;
   settleHangarSpace(items, profile);
   return null;

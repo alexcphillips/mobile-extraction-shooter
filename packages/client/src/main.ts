@@ -6,6 +6,7 @@ import {
   type ProfileResponse,
 } from '@mes/shared';
 import { unlockAudioOnTap } from './app/audio';
+import { reportError, watchErrors } from './errors';
 import { reloadOnStaleBuild } from './app/stale-build';
 import { holdReloads } from './dev/hold-reload';
 import { GAME_SOUNDS } from './audio/sound-ids';
@@ -90,6 +91,7 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).has('defeat'))
 unlockAudioOnTap();
 reloadOnStaleBuild();
 preventZoom();
+watchErrors();
 // Menu buttons tick (session 19); the raid's controls and inventory have their own sounds.
 byId('ui').addEventListener('click', (e) => {
   if (e.target instanceof Element && e.target.closest('button')) sounds().play(GAME_SOUNDS.tap);
@@ -356,6 +358,7 @@ async function runGame(
     } catch (err) {
       // A saved raid that won't load (say, the map changed since): it counts as missing.
       console.error('resuming failed', err);
+      reportError(err);
       clearSnapshot();
       await abandonRaid(me.raid.id);
       await (

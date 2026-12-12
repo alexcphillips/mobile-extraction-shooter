@@ -4,12 +4,18 @@
   "name": "Groceries",
   "rolls": [1, 2],
   "items": [
-    { "item": "protein-power", "weight": 5 },
+    { "item": "protein-power", "weight": 1.5 },
     { "item": "tinned-rations", "weight": 4 },
     { "item": "smoked-fish", "weight": 3 },
     { "item": "bottle-of-water", "weight": 2.5 },
     { "item": "thermobrew", "weight": 1.2 },
     { "item": "imperial-matcha", "weight": 0.3 },
-    { "item": "caviar-tin", "weight": 0.06 }
+    { "item": "caviar-tin", "weight": 0.06 },
+    { "item": "canned-beef-stew", "weight": 3 },
+    { "item": "bag-of-rice", "weight": 2.5 },
+    { "item": "jug-of-cooking-oil", "weight": 2 },
+    { "item": "jar-of-raw-honey", "weight": 0.6 },
+    { "item": "black-truffles", "weight": 0.08 },
+    { "item": "case-of-saffron", "weight": 0.04 }
   ]
 }

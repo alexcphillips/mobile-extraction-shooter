@@ -4,7 +4,7 @@
   "name": "ECG monitor",
   "type": "loot",
   "size": [2, 2],
-  "value": 7200,
+  "value": 11000,
   "weight": 4,
   "rarity": "rare",
   "model": {

@@ -24,8 +24,8 @@ const PIECES = [
   ['hotel', 'hall-bag-2', 'duffle-bag', 'hotel-f1-reception-desk', 174.8, 108.6, -90],
   ['hotel', 'bag-room-case-1', 'suitcase', 'hotel-f1-reception-desk', 207.2, 102.4, 70],
   ['hotel', 'bag-room-case-2', 'suitcase', 'hotel-f1-reception-desk', 210.6, 106.6, -30],
-  ['hotel', 'command-safe', 'office-safe', 'hotel-f66-ops-table', 168.4, 95.4, 180],
-  ['hotel', 'command-files', 'filing-cabinet', 'hotel-f66-ops-table', 166.9, 95.5, 180],
+  ['hotel', 'command-safe', 'office-safe', 'hotel-f66-ops-table', 160.58, 86.52, 90],
+  ['hotel', 'command-files', 'filing-cabinet', 'hotel-f66-ops-table', 172.5, 88, -90],
   ['hotel', 'command-ammo', 'ammo-crate', 'hotel-f66-ops-table', 169.2, 84.8, 0],
   ['hotel', 'bunk-locker-1', 'footlocker', 'hotel-f66-ops-table', 195.6, 84.6, 0],
   ['hotel', 'bunk-locker-2', 'footlocker', 'hotel-f66-ops-table', 201, 84.6, 0],
@@ -212,6 +212,15 @@ export function calderLoot(nodes, lib, prefabs) {
   tables(['hotel-f69-folding-table-set'], mix({ intel: 1, electronics: 1 }));
   onDesk('hotel-f71-metal-desk', mix({ intel: 1, 'military-tech': 0.5, attachments: 0.4 }), 0.9);
   L.fill('hotel-f67-server-rack', mix({ 'military-tech': 0.6, electronics: 1 }));
+  // rare finds on the command room's side table, behind its key
+  L.spot('hotel-command-folding-table', 'hotel-command-gold-bar', 'gold-bar', {
+    at: [-0.5, 0],
+    chance: 0.08,
+  });
+  L.spot('hotel-command-folding-table', 'hotel-command-launch-protocols', 'launch-protocols', {
+    at: [0.5, 0],
+    chance: 0.05,
+  });
 
   // the registration hall upstairs: what the queue and the shelves were left with
   L.spots(['hotel-f93-metal-shelving'], belongings, {
@@ -443,7 +452,7 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('gas-loot-tool-chest', each({ 'depot-mechanic': 1, 'port-fuel': 0.6 }, 0.1));
   L.fill('gas-loot-toolbox', mix({ 'depot-mechanic': 1, 'hand-tools': 0.5 }, { empty: 0.2 }));
 
-  L.spot('restaurant-f8-bar-counter', 'restaurant-f9-loot', mix({ groceries: 1, till: 0.4 }), {
+  L.spot('restaurant-f8-bar-counter', 'restaurant-f9-loot', mix({ diner: 1, till: 0.4 }), {
     chance: 0.6,
   });
   L.fill('restaurant-f20-fridge-v2', mix({ 'fridge-food': 1 }, { empty: 0.25 }));
@@ -456,11 +465,11 @@ export function calderLoot(nodes, lib, prefabs) {
     chance: 0.5,
     under: 1.3,
   });
-  L.spots(['restaurant-f19-metal-shelving'], mix({ groceries: 1, household: 0.6 }), {
+  L.spots(['restaurant-f19-metal-shelving'], mix({ diner: 1, household: 0.3 }), {
     chance: 0.6,
     under: 1.3,
   });
-  L.spots(['restaurant-f16-prep-table', 'restaurant-f24-metal-shelving'], 'groceries', {
+  L.spots(['restaurant-f16-prep-table', 'restaurant-f24-metal-shelving'], 'diner', {
     chance: 0.5,
     under: 1.3,
   });

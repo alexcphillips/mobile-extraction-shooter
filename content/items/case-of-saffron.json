@@ -1,0 +1,200 @@
+{
+  "formatVersion": 13,
+  "id": "case-of-saffron",
+  "name": "Case of saffron",
+  "shortName": "Saffron",
+  "size": [2, 1],
+  "value": 7800,
+  "weight": 0.4,
+  "rarity": "rare",
+  "type": "loot",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "name": "bottom",
+        "group": "case",
+        "pos": [0, 0.003, 0],
+        "size": [0.16, 0.006, 0.08],
+        "color": "#7a4524"
+      },
+      {
+        "type": "box",
+        "name": "wall",
+        "group": "case",
+        "pos": [0, 0.0205, -0.037],
+        "size": [0.16, 0.029, 0.006],
+        "color": "#7a4524"
+      },
+      {
+        "type": "box",
+        "name": "wall",
+        "group": "case",
+        "pos": [0, 0.0205, 0.037],
+        "size": [0.16, 0.029, 0.006],
+        "color": "#7a4524"
+      },
+      {
+        "type": "box",
+        "name": "wall",
+        "group": "case",
+        "pos": [-0.077, 0.0205, 0],
+        "size": [0.006, 0.029, 0.068],
+        "color": "#7a4524"
+      },
+      {
+        "type": "box",
+        "name": "wall",
+        "group": "case",
+        "pos": [0.077, 0.0205, 0],
+        "size": [0.006, 0.029, 0.068],
+        "color": "#7a4524"
+      },
+      {
+        "type": "box",
+        "name": "plaque",
+        "group": "case",
+        "pos": [0, 0.021, -0.0405],
+        "size": [0.04, 0.012, 0.001],
+        "color": "#c8a24b"
+      },
+      {
+        "type": "box",
+        "name": "velvet",
+        "group": "case",
+        "pos": [0, 0.012, 0],
+        "size": [0.146, 0.012, 0.066],
+        "color": "#8a1f24"
+      },
+      {
+        "type": "box",
+        "name": "lid",
+        "group": "lid",
+        "pos": [0, 0.07364, 0.05035],
+        "size": [0.16, 0.008, 0.08],
+        "color": "#6b3a2e",
+        "pitch": -75
+      },
+      {
+        "type": "box",
+        "name": "lid velvet",
+        "group": "lid",
+        "pos": [0, 0.0748, 0.04601],
+        "size": [0.146, 0.002, 0.066],
+        "color": "#8a1f24",
+        "pitch": -75
+      },
+      {
+        "type": "cylinder",
+        "name": "vial",
+        "group": "vials",
+        "pos": [-0.056, 0.034, 0],
+        "radius": 0.008,
+        "height": 0.04,
+        "color": "#d2471c",
+        "sides": 6,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "name": "vial cap",
+        "group": "vials",
+        "pos": [-0.056, 0.058, 0],
+        "radius": 0.0085,
+        "height": 0.008,
+        "color": "#c8a24b",
+        "sides": 6,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "name": "vial",
+        "group": "vials",
+        "pos": [-0.028, 0.034, 0],
+        "radius": 0.008,
+        "height": 0.04,
+        "color": "#d2471c",
+        "sides": 6,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "name": "vial cap",
+        "group": "vials",
+        "pos": [-0.028, 0.058, 0],
+        "radius": 0.0085,
+        "height": 0.008,
+        "color": "#c8a24b",
+        "sides": 6,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "name": "vial",
+        "group": "vials",
+        "pos": [0, 0.034, 0],
+        "radius": 0.008,
+        "height": 0.04,
+        "color": "#d2471c",
+        "sides": 6,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "name": "vial cap",
+        "group": "vials",
+        "pos": [0, 0.058, 0],
+        "radius": 0.0085,
+        "height": 0.008,
+        "color": "#c8a24b",
+        "sides": 6,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "name": "vial",
+        "group": "vials",
+        "pos": [0.028000000000000004, 0.034, 0],
+        "radius": 0.008,
+        "height": 0.04,
+        "color": "#d2471c",
+        "sides": 6,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "name": "vial cap",
+        "group": "vials",
+        "pos": [0.028000000000000004, 0.058, 0],
+        "radius": 0.0085,
+        "height": 0.008,
+        "color": "#c8a24b",
+        "sides": 6,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "name": "vial",
+        "group": "vials",
+        "pos": [0.056, 0.034, 0],
+        "radius": 0.008,
+        "height": 0.04,
+        "color": "#d2471c",
+        "sides": 6,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "name": "vial cap",
+        "group": "vials",
+        "pos": [0.056, 0.058, 0],
+        "radius": 0.0085,
+        "height": 0.008,
+        "color": "#c8a24b",
+        "sides": 6,
+        "yaw": 0
+      }
+    ]
+  }
+}

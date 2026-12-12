@@ -1,5 +1,13 @@
 import { itemDef, itemSize, stackSize, type ItemDb } from '../content/items';
-import { canHold, itemHeight, itemWidth, type Grid, type Item, type Section } from './grid';
+import {
+  canHold,
+  itemHeight,
+  itemWidth,
+  type Cell,
+  type Grid,
+  type Item,
+  type Section,
+} from './grid';
 
 /*
  * Making room for a double-tapped item (the user's call, 2026-12-04): when an item has no
@@ -23,11 +31,17 @@ interface Piece {
   rotated: boolean;
 }
 
-/** A section's cells, which are taken. Coordinates are the grid's. */
+/** A section's cells, which are taken (locked ones always). Coordinates are the grid's. */
 class Cells {
   private readonly taken: Uint8Array;
-  constructor(readonly s: Section) {
+  constructor(
+    readonly s: Section,
+    locked: readonly Cell[] = [],
+  ) {
     this.taken = new Uint8Array(s.w * s.h);
+    for (const c of locked)
+      if (c.x >= s.x && c.y >= s.y && c.x < s.x + s.w && c.y < s.y + s.h)
+        this.set(c.x, c.y, 1, 1, 1);
   }
   free(x: number, y: number, w: number, h: number): boolean {
     const s = this.s;
@@ -111,8 +125,11 @@ export function placeByShifting(items: ItemDb, grid: Grid, item: Item): boolean 
   for (const s of sections) {
     const members = pieces.filter((p) => within(s, p));
     const used = members.reduce((a, p) => a + p.w * p.h, 0);
-    if (s.w * s.h - used < iw * ih) continue;
-    const moves = makeRoom(s, members, iw, ih);
+    const locked = (grid.locked ?? []).filter(
+      (c) => c.x >= s.x && c.y >= s.y && c.x < s.x + s.w && c.y < s.y + s.h,
+    );
+    if (s.w * s.h - locked.length - used < iw * ih) continue;
+    const moves = makeRoom(s, members, iw, ih, locked);
     if (!moves) continue;
     const spot = moves.get(-1)!;
     moves.delete(-1);
@@ -127,7 +144,13 @@ export function placeByShifting(items: ItemDb, grid: Grid, item: Item): boolean 
  * Where a new iw × ih item (index -1 in the result) and the section's items go so all fit,
  * moving as few as it can; null if they can't.
  */
-function makeRoom(s: Section, members: Piece[], iw: number, ih: number): Moves | null {
+function makeRoom(
+  s: Section,
+  members: Piece[],
+  iw: number,
+  ih: number,
+  locked: readonly Cell[],
+): Moves | null {
   const spots: { x: number; y: number; rotated: boolean; w: number; h: number; hit: Piece[] }[] =
     [];
   for (const rotated of iw === ih ? [false] : [false, true]) {
@@ -135,13 +158,14 @@ function makeRoom(s: Section, members: Piece[], iw: number, ih: number): Moves |
     const h = rotated ? iw : ih;
     for (let y = s.y; y + h <= s.y + s.h; y++)
       for (let x = s.x; x + w <= s.x + s.w; x++)
-        spots.push({ x, y, rotated, w, h, hit: members.filter((p) => overlaps(p, x, y, w, h)) });
+        if (!locked.some((c) => c.x >= x && c.y >= y && c.x < x + w && c.y < y + h))
+          spots.push({ x, y, rotated, w, h, hit: members.filter((p) => overlaps(p, x, y, w, h)) });
   }
   // Fewest items in the way first; those alone move, the rest stay put.
   spots.sort((a, b) => a.hit.length - b.hit.length);
   const budget = { n: BUDGET };
   for (const spot of spots) {
-    const cells = new Cells(s);
+    const cells = new Cells(s, locked);
     cells.set(spot.x, spot.y, spot.w, spot.h, 1);
     for (const p of members) if (!spot.hit.includes(p)) cells.set(p.x, p.y, p.w, p.h, 1);
     const moving = [...spot.hit].sort((a, b) => b.w * b.h - a.w * a.h);
@@ -155,7 +179,7 @@ function makeRoom(s: Section, members: Piece[], iw: number, ih: number): Moves |
   const all = [...members].sort((a, b) => b.w * b.h - a.w * a.h);
   for (const spot of spots) {
     if (budget.n < 0) break;
-    const cells = new Cells(s);
+    const cells = new Cells(s, locked);
     cells.set(spot.x, spot.y, spot.w, spot.h, 1);
     const moves: Moves = new Map();
     if (pack(cells, all, 0, moves, budget)) {

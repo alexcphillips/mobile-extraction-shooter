@@ -2,7 +2,9 @@ import type {
   EnemyDef,
   Gear,
   HangarModuleDef,
+  Item,
   ItemDef,
+  MyListingStatus,
   Profile,
   QuestDef,
   RaidDef,
@@ -80,6 +82,120 @@ export interface PlayerDetail {
   friends: { id: string; username: string }[];
   sessions: number;
   lockedUntil: number;
+}
+
+/** One of a player's market listings. */
+export interface MarketListingRow {
+  id: string;
+  /** The item as it went into escrow, its count how many were listed. */
+  item: Item;
+  count: number;
+  sold: number;
+  /** Each. */
+  price: number;
+  fee: number;
+  /** What its sales came to. */
+  earned: number;
+  status: MyListingStatus;
+  /** Items still to go back to the seller (cancelled or expired, not collected). */
+  toReturn: number;
+  createdAt: number;
+  expiresAt: number;
+}
+
+/** A sale on the market, seen from the player's side: what they sold or bought, and with whom. */
+export interface MarketTradeRow {
+  id: string;
+  item: string;
+  count: number;
+  total: number;
+  at: number;
+  /** The other player; null if their account is gone. */
+  other: { id: string; username: string } | null;
+  /** For a sale: whether the seller has collected the money. */
+  collected: boolean;
+}
+
+export interface MarketStats {
+  listings: number;
+  up: number;
+  soldOut: number;
+  cancelled: number;
+  expired: number;
+  itemsListed: number;
+  itemsSold: number;
+  /** Money from sales, collected or waiting. */
+  earned: number;
+  waiting: number;
+  /** Listing fees paid. */
+  fees: number;
+  /** Items in cancelled or expired listings not yet back in the stash. */
+  toReturn: number;
+  purchases: number;
+  itemsBought: number;
+  spent: number;
+  /** Different players they've bought from, and sold to. */
+  sellers: number;
+  buyers: number;
+}
+
+/** A player's market: totals over everything, and their latest listings and trades. */
+export interface PlayerMarket {
+  /** False when this database hasn't the market yet (a deploy brings it). */
+  ready: boolean;
+  stats: MarketStats;
+  listings: MarketListingRow[];
+  sold: MarketTradeRow[];
+  bought: MarketTradeRow[];
+  now: number;
+}
+
+/** A day on the market: money traded, sales and listing fees taken. */
+export interface MarketDay {
+  at: number;
+  traded: number;
+  sales: number;
+  fees: number;
+}
+
+/** One sale between two players, for the overview's feed. */
+export interface MarketSaleRow {
+  id: string;
+  item: string;
+  count: number;
+  total: number;
+  at: number;
+  /** Null when the account is gone. */
+  seller: { id: string; username: string } | null;
+  buyer: { id: string; username: string } | null;
+}
+
+/** The whole market at a glance. "Recent" is the overview's days (DAYS). */
+export interface MarketOverview {
+  /** False when this database hasn't the market yet (a deploy brings it). */
+  ready: boolean;
+  /** Up for sale now. */
+  up: { listings: number; items: number; worth: number; sellers: number };
+  recent: {
+    sales: number;
+    items: number;
+    traded: number;
+    fees: number;
+    listings: number;
+    sellers: number;
+    buyers: number;
+  };
+  ever: { sales: number; traded: number; fees: number; listings: number };
+  /** Sale money not yet collected by sellers. */
+  waiting: number;
+  days: MarketDay[];
+  /** Recent, most money first. */
+  items: { item: string; sales: number; count: number; traded: number }[];
+  sellers: { id: string; username: string; traded: number; sales: number }[];
+  buyers: { id: string; username: string; traded: number; sales: number }[];
+  /** Up now, most items first, with the lowest price each. */
+  listed: { item: string; listings: number; count: number; cheapest: number }[];
+  feed: MarketSaleRow[];
 }
 
 export interface Day {
@@ -163,9 +279,7 @@ export type Edit =
   | { type: 'give'; item: string; count: number; page?: number; found?: boolean }
   /** `item` is the id expected there; `count` left out takes the whole stack. */
   | { type: 'take'; at: ItemPath; item: string; count?: number }
-  | { type: 'quest'; quest: string; state: 'active' | 'done' | 'none' }
   | { type: 'rep'; vendor: string; rep: number }
-  | { type: 'hangar'; module: string; level: number }
   | { type: 'closeRaid' }
   | { type: 'wipe' }
   | { type: 'signOut' };
@@ -185,4 +299,123 @@ export interface LogEntry {
   says: string;
   /** Whether it can still be tried to undo. */
   undoable: boolean;
+}
+
+// The Engagement, Content and Economy pages (board-insights.ts). Their days are UTC.
+
+/** Halfway values of a set of raids' performance. */
+export interface PerfRow {
+  /** A map's raid id, or a graphics setting. */
+  key: string;
+  device: 'phone' | 'pc';
+  raids: number;
+  fps: number;
+  low: number;
+  loadMs: number;
+  /** Share of these raids whose slowest 5% of frames were under 30 a second. */
+  choppy: number;
+}
+
+export interface ErrorGroup {
+  key: string;
+  message: string;
+  stack: string | null;
+  count: number;
+  players: number;
+  first: number;
+  last: number;
+  phone: number;
+  pc: number;
+  versions: string[];
+  screens: string[];
+}
+
+export interface Engagement {
+  /** Playing today, in the last 7 days and in the last 30. */
+  active: { day: number; week: number; month: number };
+  days: { at: number; players: number; joined: number; raids: number; minutes: number }[];
+  /** Of the players old enough to tell, how many came back. */
+  retention: {
+    nextDay: { back: number; of: number };
+    week: { back: number; of: number };
+    month: { back: number; of: number };
+  };
+  /** Players by the week they joined: how many, and how many came back. */
+  cohorts: { at: number; joined: number; nextDay: number; week: number; month: number }[];
+  /** How far new players get, in order. */
+  funnel: { step: string; players: number }[];
+  /** Hours from joining to each level, halfway, for players joined since this was recorded. */
+  levels: { level: number; players: number; hours: number }[];
+  errors: { groups: ErrorGroup[]; reports: number; players: number };
+  perf: { maps: PerfRow[]; graphics: PerfRow[]; raids: number };
+}
+
+export interface QuestStat {
+  id: string;
+  locked: number;
+  available: number;
+  active: number;
+  ready: number;
+  done: number;
+  /** For active quests: the objective they're on, and how many are on it. */
+  stuck: { objective: string; players: number }[];
+  /** Hours from accepting to done, halfway; null before any were done while recorded. */
+  hours: number | null;
+}
+
+export interface MapStat {
+  raid: string;
+  raids: number;
+  players: number;
+  extracted: number;
+  killed: number;
+  mia: number;
+  /** Averages. */
+  seconds: number;
+  kills: number;
+  exits: { id: string; n: number }[];
+  deaths: { detail: string; n: number }[];
+}
+
+export interface HangarStat {
+  module: string;
+  /** Players at each level, from 0. */
+  levels: number[];
+  /** Players whose next level waits on: power, money, or items (each item short, how many). */
+  power: number;
+  money: number;
+  ready: number;
+  short: { item: string; players: number }[];
+}
+
+export interface ContentStats {
+  players: number;
+  quests: QuestStat[];
+  maps: MapStat[];
+  hangar: HangarStat[];
+  /** The days the map figures cover. */
+  days: number;
+}
+
+export interface ItemStat {
+  item: string;
+  /** In every profile: stacks counted whole. */
+  held: number;
+  players: number;
+  found: number;
+  /** What a vendor pays for one. */
+  vendor: number;
+  /** On the market, recently: average each, and how many sold. Null if none. */
+  market: { each: number; sold: number } | null;
+}
+
+export interface Economy {
+  /** Money held by every player now. */
+  held: number;
+  days: { at: number; in: number; out: number }[];
+  /** Where money came from and went, over the days: by why (profiles.ts Why, or start). */
+  reasons: { why: string; in: number; out: number; changes: number }[];
+  items: ItemStat[];
+  /** False when this database hasn't the events yet (a deploy brings them). */
+  ready: boolean;
 }

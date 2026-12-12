@@ -1,0 +1,140 @@
+import { describe, expect, it } from 'vitest';
+import { makeBoard } from './board';
+import type { ContentStats, Economy, Engagement, PlayerRow } from './board-types';
+import { CLIENT_ERRORS, errorKey } from './client-errors';
+import { TestClient } from './test/client';
+import { testEnv } from './test/d1';
+
+async function setUp() {
+  const env = testEnv();
+  const ana = new TestClient(env);
+  await ana.register();
+  const app = makeBoard({ db: env.DB, place: 'local', log: { add: () => {}, all: () => [] } });
+  const get = async <T>(path: string) => (await app.request(path)).json() as Promise<T>;
+  const [row] = await get<PlayerRow[]>('/players');
+  return { env, ana, app, get, id: row!.id };
+}
+
+const events = (env: ReturnType<typeof testEnv>, kind: string) =>
+  env.DB.prepare('SELECT ref, n FROM events WHERE kind = ? ORDER BY id')
+    .bind(kind)
+    .all<{ ref: string; n: number }>()
+    .then((r) => r.results);
+
+describe('what the board records', () => {
+  it('records money, XP and quests as the profile changes, with why', async () => {
+    const { env, ana, app, id } = await setUp();
+    const start = await events(env, 'money');
+    expect(start).toEqual([{ ref: 'start', n: expect.any(Number) }]);
+    await ana.editProfile((p) => (p.xp = 20_000));
+    let me = await ana.ok('GET', '/profile');
+    me = await ana.ok('POST', '/quests/field-dressing/accept', { version: me.version });
+    expect(await events(env, 'quest')).toEqual([{ ref: 'field-dressing', n: 1 }]);
+    await app.request(`/players/${id}/edit`, {
+      method: 'POST',
+      body: JSON.stringify({ version: me.version, edit: { type: 'money', add: 250 } }),
+    });
+    await app.request(`/players/${id}/edit`, {
+      method: 'POST',
+      body: JSON.stringify({ version: me.version + 1, edit: { type: 'xp', set: 4000 } }),
+    });
+    expect((await events(env, 'money')).at(-1)).toEqual({ ref: 'board', n: 250 });
+    expect((await events(env, 'xp')).at(-1)).toEqual({ ref: 'board', n: 4000 });
+  });
+
+  it('notes the days played and how a raid ran', async () => {
+    const { env, ana, get } = await setUp();
+    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
+      how: 'extracted',
+      gear: started.profile.gear,
+      seconds: 300,
+      kills: 1,
+      perf: { fps: 58.37, low: 24, frames: 9000, loadMs: 4200, device: 'phone', graphics: 'low' },
+    });
+    const days = await env.DB.prepare('SELECT count(*) AS n FROM active_days').first<{
+      n: number;
+    }>();
+    expect(days!.n).toBe(1);
+    const e = await get<Engagement>('/engagement');
+    expect(e.active).toEqual({ day: 1, week: 1, month: 1 });
+    expect(e.days.at(-1)).toMatchObject({ players: 1, joined: 1, raids: 1, minutes: 5 });
+    expect(e.funnel.slice(0, 3).map((f) => f.players)).toEqual([1, 1, 1]);
+    expect(e.perf.maps).toEqual([
+      { key: 'port', device: 'phone', raids: 1, fps: 58.4, low: 24, loadMs: 4200, choppy: 1 },
+    ]);
+  });
+
+  it('drops a raid’s perf that is out of bounds, and keeps the raid', async () => {
+    const { ana, get } = await setUp();
+    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
+      how: 'killed',
+      gear: started.profile.gear,
+      seconds: 60,
+      kills: 0,
+      perf: { fps: -1, device: 'toaster' },
+    });
+    expect((await get<Engagement>('/engagement')).perf.raids).toBe(0);
+  });
+
+  it('keeps errors from devices, grouped, and a flood only up to the limit', async () => {
+    const { ana, get } = await setUp();
+    const report = (n: number) =>
+      ana.request('POST', '/errors', {
+        message: `TypeError: x is undefined (${n})`,
+        stack: `TypeError\n    at fire (https://game.test/assets/index-AB12CD34.js:1:${n})`,
+        device: 'phone',
+        version: 'index-AB12CD34',
+        screen: 'raid:port',
+      });
+    for (let i = 0; i < CLIENT_ERRORS.perHour + 5; i++) expect((await report(i)).status).toBe(204);
+    const e = await get<Engagement>('/engagement');
+    expect(e.errors.reports).toBe(CLIENT_ERRORS.perHour);
+    expect(e.errors.groups).toHaveLength(1);
+    expect(e.errors.groups[0]).toMatchObject({ players: 1, phone: CLIENT_ERRORS.perHour });
+    expect((await new TestClient(ana.env).request('POST', '/errors', {})).status).toBe(401);
+  });
+
+  it('groups an error the same across builds and lines', () => {
+    expect(errorKey('a 1', 'x\n at f (https://g/assets/index-AAAAAA11.js:1:20)')).toBe(
+      errorKey('a 2', 'x\n at f (https://g/assets/index-BBBBBB22.js:3:90)'),
+    );
+  });
+});
+
+describe('the Content and Economy pages', () => {
+  it('counts quests, maps and the Hangar across players', async () => {
+    const { ana, get } = await setUp();
+    await ana.editProfile((p) => (p.xp = 20_000));
+    const me = await ana.ok('GET', '/profile');
+    await ana.ok('POST', '/quests/field-dressing/accept', { version: me.version });
+    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
+      how: 'killed',
+      gear: started.profile.gear,
+      seconds: 120,
+      kills: 2,
+      detail: 'scav',
+    });
+    const s = await get<ContentStats>('/content-stats');
+    expect(s.players).toBe(1);
+    expect(s.quests.find((q) => q.id === 'field-dressing')).toMatchObject({ active: 1 });
+    expect(s.maps).toEqual([
+      expect.objectContaining({ raid: 'port', raids: 1, killed: 1, kills: 2, seconds: 120 }),
+    ]);
+    expect(s.maps[0]!.deaths).toEqual([{ detail: 'scav', n: 1 }]);
+    const grid = s.hangar.find((h) => h.module === 'power-grid')!;
+    expect(grid.levels[0]).toBe(1);
+  });
+
+  it('says where money came from and what items are held', async () => {
+    const { get } = await setUp();
+    const e = await get<Economy>('/economy');
+    expect(e.ready).toBe(true);
+    expect(e.reasons.map((r) => r.why)).toContain('start');
+    expect(e.items.length).toBeGreaterThan(0);
+    expect(e.items[0]).toMatchObject({ players: 1 });
+    expect(e.held).toBeGreaterThanOrEqual(0);
+  });
+});

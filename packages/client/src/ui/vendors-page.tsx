@@ -50,7 +50,7 @@ const SORTS: readonly [Sort, string][] = [
 type Tab = 'shop' | 'quests';
 
 /** Level numbers as Tarkov writes loyalty levels. */
-export const ROMAN = ['', 'I', 'II', 'III', 'IV'];
+export const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 
 const COMPACT = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 

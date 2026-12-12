@@ -13,7 +13,6 @@ import {
   itemDef,
   removeAt,
   sellPrice,
-  settleHangarSpace,
   stackSize,
   standingOf,
   vendorLevel,
@@ -33,19 +32,22 @@ import type {
   Overview,
   Place,
   PlayerDetail,
+  MarketDay,
+  MarketOverview,
+  MarketStats,
+  MarketTradeRow,
+  PlayerMarket,
   PlayerRow,
   PlayerStats,
   RaidDetail,
   RaidRow,
 } from './board-types';
 import {
-  hangarModule,
   loadEnemies,
   loadHangar,
   loadItems,
   loadQuests,
   loadVendors,
-  questDef,
   raidDef,
   raidDefs,
   vendorDef,
@@ -53,6 +55,8 @@ import {
 import { body, isObject } from './errors';
 import { AT_VERSION, parseProfile, profileResponse, writeProfile } from './profiles';
 import { closedRaids, raidSwitches } from './raid-switches';
+import { insightRoutes } from './board-insights';
+import { statusOf } from './market';
 import { endAsMissing } from './raids';
 import { wipeSql } from './wipe';
 
@@ -347,15 +351,6 @@ export function applyEdit(p: Profile, edit: Edit, raidOpen: boolean): string {
       else found.item.count -= n;
       return `Took ${n} × ${name}`;
     }
-    case 'quest': {
-      const def = questDef(edit.quest);
-      if (!def) throw new Refused(`no quest "${edit.quest}"`);
-      if (edit.state === 'none') delete p.quests[def.id];
-      else if (edit.state === 'done') p.quests[def.id] = { status: 'done' };
-      else p.quests[def.id] = { status: 'active', progress: {} };
-      const did = { none: 'Cleared', done: 'Marked done', active: 'Started afresh' };
-      return `${did[edit.state]}: quest ${def.name}`;
-    }
     case 'rep': {
       const def = vendorDef(edit.vendor);
       if (!def) throw new Refused(`no vendor "${edit.vendor}"`);
@@ -365,23 +360,20 @@ export function applyEdit(p: Profile, edit: Edit, raidOpen: boolean): string {
       p.vendors[def.id] = level > 1 ? { ...next, level } : next;
       return `Set rep with ${def.name} to ${edit.rep}`;
     }
-    case 'hangar': {
-      // The vault must come out of a raid the size it went in.
-      notInRaid();
-      const def = hangarModule(edit.module);
-      if (!def) throw new Refused(`no Hangar module "${edit.module}"`);
-      const now = p.hangar[def.id] ?? 0;
-      if (!whole(edit.level) || edit.level > def.levels.length)
-        throw new Refused(`${def.name} goes up to level ${def.levels.length}`);
-      // Down would take stash pages away with what's on them.
-      if (edit.level <= now) throw new Refused('a module only goes up');
-      p.hangar[def.id] = edit.level;
-      settleHangarSpace(items, p);
-      return `Set ${def.name} to level ${edit.level}`;
-    }
     default:
       throw new Refused('no such change');
   }
+}
+
+/** The overview's days: each one's midnight, this machine's time, oldest first. */
+function dayStarts(): number[] {
+  const midnight = new Date();
+  midnight.setHours(0, 0, 0, 0);
+  return Array.from({ length: DAYS }, (_, i) => {
+    const d = new Date(midnight);
+    d.setDate(d.getDate() - (DAYS - 1 - i));
+    return d.getTime();
+  });
 }
 
 /** The board on one database. */
@@ -475,6 +467,8 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
     };
   }
 
+  insightRoutes(app, all);
+
   app.onError((err, c) => {
     const gone = /^no item "(.+)"$/.exec(message(err));
     if (gone)
@@ -514,6 +508,154 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
 
   app.get('/players/:id', async (c) => c.json(await detail(c.req.param('id'))));
 
+  app.get('/players/:id/market', async (c) => c.json(await marketOf(c.req.param('id'))));
+
+  /** Whether this database has the market's tables yet: a deploy brings them. */
+  async function marketReady(): Promise<boolean> {
+    const [table] = await all<{ n: number }>(
+      "SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'market_listings'",
+    );
+    return !!table?.n;
+  }
+
+  /** A player's market: totals over everything, and their latest listings and trades. */
+  async function marketOf(id: string): Promise<PlayerMarket> {
+    const now = Date.now();
+    const empty: MarketStats = {
+      listings: 0,
+      up: 0,
+      soldOut: 0,
+      cancelled: 0,
+      expired: 0,
+      itemsListed: 0,
+      itemsSold: 0,
+      earned: 0,
+      waiting: 0,
+      fees: 0,
+      toReturn: 0,
+      purchases: 0,
+      itemsBought: 0,
+      spent: 0,
+      sellers: 0,
+      buyers: 0,
+    };
+    if (!(await marketReady()))
+      return { ready: false, stats: empty, listings: [], sold: [], bought: [], now };
+
+    const ENDED = '(l.cancelled_at IS NOT NULL OR l.expires_at <= ?1)';
+    type Trade = {
+      id: string;
+      item: string;
+      count: number;
+      total: number;
+      sold_at: number;
+      collected_at: number | null;
+      other_id: string | null;
+      other_name: string | null;
+    };
+    const trades = (
+      mine: 'seller_id' | 'buyer_id',
+      other: 'seller_id' | 'buyer_id',
+    ): Promise<Trade[]> =>
+      all<Trade>(
+        `SELECT s.id, l.item, s.count, s.total, s.sold_at, s.collected_at,
+           a.id AS other_id, a.username AS other_name
+         FROM market_sales s JOIN market_listings l ON l.id = s.listing_id
+         LEFT JOIN accounts a ON a.id = s.${other}
+         WHERE s.${mine} = ? ORDER BY s.sold_at DESC LIMIT ?`,
+        id,
+        HISTORY,
+      );
+    const [[ls], [sales], [buys], listings, sold, bought] = await Promise.all([
+      all<Record<string, number | null>>(
+        `SELECT count(*) AS listings, sum(l.count) AS itemsListed,
+           sum(l.count - l.remaining) AS itemsSold, sum(l.fee) AS fees,
+           sum(l.remaining = 0) AS soldOut,
+           sum(l.remaining > 0 AND l.cancelled_at IS NOT NULL) AS cancelled,
+           sum(l.remaining > 0 AND l.cancelled_at IS NULL AND l.expires_at <= ?1) AS expired,
+           sum(l.remaining > 0 AND l.cancelled_at IS NULL AND l.expires_at > ?1) AS up,
+           sum(CASE WHEN l.remaining > 0 AND l.returned_at IS NULL AND ${ENDED}
+             THEN l.remaining ELSE 0 END) AS toReturn
+         FROM market_listings l WHERE l.seller_id = ?2`,
+        now,
+        id,
+      ),
+      all<Record<string, number | null>>(
+        `SELECT sum(total) AS earned,
+           sum(CASE WHEN collected_at IS NULL THEN total ELSE 0 END) AS waiting,
+           count(DISTINCT buyer_id) AS buyers
+         FROM market_sales WHERE seller_id = ?`,
+        id,
+      ),
+      all<Record<string, number | null>>(
+        `SELECT count(*) AS purchases, sum(count) AS itemsBought, sum(total) AS spent,
+           count(DISTINCT seller_id) AS sellers
+         FROM market_sales WHERE buyer_id = ?`,
+        id,
+      ),
+      all<{
+        id: string;
+        data: string;
+        count: number;
+        remaining: number;
+        price: number;
+        fee: number;
+        created_at: number;
+        expires_at: number;
+        cancelled_at: number | null;
+        returned_at: number | null;
+        earned: number;
+      }>(
+        `SELECT l.id, l.data, l.count, l.remaining, l.price, l.fee, l.created_at, l.expires_at,
+           l.cancelled_at, l.returned_at,
+           coalesce((SELECT sum(s.total) FROM market_sales s WHERE s.listing_id = l.id), 0) AS earned
+         FROM market_listings l WHERE l.seller_id = ? ORDER BY l.created_at DESC LIMIT ?`,
+        id,
+        HISTORY,
+      ),
+      trades('seller_id', 'buyer_id'),
+      trades('buyer_id', 'seller_id'),
+    ]);
+    const stats = { ...empty };
+    for (const row of [ls, sales, buys])
+      for (const [k, v] of Object.entries(row ?? {})) stats[k as keyof MarketStats] = v ?? 0;
+    const trade = (t: Trade): MarketTradeRow => ({
+      id: t.id,
+      item: t.item,
+      count: t.count,
+      total: t.total,
+      at: t.sold_at,
+      other: t.other_id ? { id: t.other_id, username: t.other_name ?? '' } : null,
+      collected: t.collected_at !== null,
+    });
+    return {
+      ready: true,
+      stats,
+      listings: listings
+        .map((l) => {
+          const status = statusOf(l, now);
+          return {
+            id: l.id,
+            item: { ...(JSON.parse(l.data) as Item), count: l.count },
+            count: l.count,
+            sold: l.count - l.remaining,
+            price: l.price,
+            fee: l.fee,
+            earned: l.earned,
+            status,
+            toReturn: status !== 'open' && l.returned_at === null ? l.remaining : 0,
+            createdAt: l.created_at,
+            expiresAt: l.expires_at,
+          };
+        })
+        // What's up now first, then the rest newest first.
+        .sort((a, b) => Number(b.status === 'open') - Number(a.status === 'open')),
+      sold: sold.map(trade),
+      bought: bought.map(trade),
+      now,
+    };
+  }
+
   app.get('/raids/:id', async (c) => {
     const id = c.req.param('id');
     const [[row], [full]] = await Promise.all([
@@ -534,13 +676,7 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
   });
 
   app.get('/overview', async (c) => {
-    const midnight = new Date();
-    midnight.setHours(0, 0, 0, 0);
-    const days: Day[] = Array.from({ length: DAYS }, (_, i) => {
-      const d = new Date(midnight);
-      d.setDate(d.getDate() - (DAYS - 1 - i));
-      return { at: d.getTime(), extracted: 0, killed: 0, mia: 0 };
-    });
+    const days: Day[] = dayStarts().map((at) => ({ at, extracted: 0, killed: 0, mia: 0 }));
     const since = days[0]!.at;
     const [ended, feed, deaths] = await Promise.all([
       all<{ ended_at: number; outcome: 'extracted' | 'killed' | 'mia' }>(
@@ -559,6 +695,158 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
     ]);
     for (const r of ended) days.filter((d) => d.at <= r.ended_at).at(-1)![r.outcome]++;
     return c.json<Overview>({ days, feed: feed.map(raidRow), deaths });
+  });
+
+  app.get('/market', async (c) => {
+    const now = Date.now();
+    const days: MarketDay[] = dayStarts().map((at) => ({ at, traded: 0, sales: 0, fees: 0 }));
+    const since = days[0]!.at;
+    const out: MarketOverview = {
+      ready: false,
+      up: { listings: 0, items: 0, worth: 0, sellers: 0 },
+      recent: { sales: 0, items: 0, traded: 0, fees: 0, listings: 0, sellers: 0, buyers: 0 },
+      ever: { sales: 0, traded: 0, fees: 0, listings: 0 },
+      waiting: 0,
+      days,
+      items: [],
+      sellers: [],
+      buyers: [],
+      listed: [],
+      feed: [],
+    };
+    if (!(await marketReady())) return c.json(out);
+    out.ready = true;
+
+    const UP = 'l.cancelled_at IS NULL AND l.remaining > 0 AND l.expires_at > ?';
+    type Party = { id: string; username: string; traded: number; sales: number };
+    const top = (who: 'seller_id' | 'buyer_id'): Promise<Party[]> =>
+      all<Party>(
+        `SELECT a.id, a.username, sum(s.total) AS traded, count(*) AS sales
+         FROM market_sales s JOIN accounts a ON a.id = s.${who}
+         WHERE s.sold_at >= ? GROUP BY a.id ORDER BY traded DESC LIMIT 6`,
+        since,
+      );
+    type Num = Record<string, number | null>;
+    const [
+      [up],
+      [recentSales],
+      [recentListings],
+      [everSales],
+      [everListings],
+      sales,
+      fees,
+      items,
+      sellers,
+      buyers,
+      listed,
+      feed,
+    ] = await Promise.all([
+      all<Num>(
+        `SELECT count(*) AS listings, sum(l.remaining) AS items,
+             sum(l.remaining * l.price) AS worth, count(DISTINCT l.seller_id) AS sellers
+           FROM market_listings l WHERE ${UP}`,
+        now,
+      ),
+      all<Num>(
+        `SELECT count(*) AS sales, sum(count) AS items, sum(total) AS traded,
+             count(DISTINCT seller_id) AS sellers, count(DISTINCT buyer_id) AS buyers
+           FROM market_sales WHERE sold_at >= ?`,
+        since,
+      ),
+      all<Num>(
+        'SELECT count(*) AS listings, sum(fee) AS fees FROM market_listings WHERE created_at >= ?',
+        since,
+      ),
+      all<Num>(
+        `SELECT count(*) AS sales, sum(total) AS traded,
+             sum(CASE WHEN collected_at IS NULL THEN total ELSE 0 END) AS waiting
+           FROM market_sales`,
+      ),
+      all<Num>('SELECT count(*) AS listings, sum(fee) AS fees FROM market_listings'),
+      all<{ sold_at: number; total: number }>(
+        'SELECT sold_at, total FROM market_sales WHERE sold_at >= ?',
+        since,
+      ),
+      all<{ created_at: number; fee: number }>(
+        'SELECT created_at, fee FROM market_listings WHERE created_at >= ?',
+        since,
+      ),
+      all<MarketOverview['items'][number]>(
+        `SELECT l.item, count(*) AS sales, sum(s.count) AS count, sum(s.total) AS traded
+           FROM market_sales s JOIN market_listings l ON l.id = s.listing_id
+           WHERE s.sold_at >= ? GROUP BY l.item ORDER BY traded DESC LIMIT 8`,
+        since,
+      ),
+      top('seller_id'),
+      top('buyer_id'),
+      all<MarketOverview['listed'][number]>(
+        `SELECT l.item, count(*) AS listings, sum(l.remaining) AS count, min(l.price) AS cheapest
+           FROM market_listings l WHERE ${UP} GROUP BY l.item ORDER BY count DESC LIMIT 8`,
+        now,
+      ),
+      all<{
+        id: string;
+        item: string;
+        count: number;
+        total: number;
+        sold_at: number;
+        seller_id: string | null;
+        seller_name: string | null;
+        buyer_id: string | null;
+        buyer_name: string | null;
+      }>(
+        `SELECT s.id, l.item, s.count, s.total, s.sold_at,
+             sa.id AS seller_id, sa.username AS seller_name, ba.id AS buyer_id, ba.username AS buyer_name
+           FROM market_sales s JOIN market_listings l ON l.id = s.listing_id
+           LEFT JOIN accounts sa ON sa.id = s.seller_id LEFT JOIN accounts ba ON ba.id = s.buyer_id
+           ORDER BY s.sold_at DESC LIMIT 20`,
+      ),
+    ]);
+    const n = (v: number | null | undefined): number => v ?? 0;
+    out.up = {
+      listings: n(up?.listings),
+      items: n(up?.items),
+      worth: n(up?.worth),
+      sellers: n(up?.sellers),
+    };
+    out.recent = {
+      sales: n(recentSales?.sales),
+      items: n(recentSales?.items),
+      traded: n(recentSales?.traded),
+      sellers: n(recentSales?.sellers),
+      buyers: n(recentSales?.buyers),
+      listings: n(recentListings?.listings),
+      fees: n(recentListings?.fees),
+    };
+    out.ever = {
+      sales: n(everSales?.sales),
+      traded: n(everSales?.traded),
+      listings: n(everListings?.listings),
+      fees: n(everListings?.fees),
+    };
+    out.waiting = n(everSales?.waiting);
+    const dayOf = (at: number): MarketDay => days.filter((d) => d.at <= at).at(-1)!;
+    for (const x of sales) {
+      dayOf(x.sold_at).traded += x.total;
+      dayOf(x.sold_at).sales++;
+    }
+    for (const x of fees) dayOf(x.created_at).fees += x.fee;
+    out.items = items;
+    out.sellers = sellers;
+    out.buyers = buyers;
+    out.listed = listed;
+    const party = (id: string | null, username: string | null) =>
+      id ? { id, username: username ?? '' } : null;
+    out.feed = feed.map((x) => ({
+      id: x.id,
+      item: x.item,
+      count: x.count,
+      total: x.total,
+      at: x.sold_at,
+      seller: party(x.seller_id, x.seller_name),
+      buyer: party(x.buyer_id, x.buyer_name),
+    }));
+    return c.json(out);
   });
 
   app.get('/maps', async (c) => c.json(await maps()));
@@ -670,7 +958,7 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
       if (!current.raid) throw new Refused("they aren't in a raid");
       const results = await db.batch([
         endAsMissing(db, id, current, Date.now()),
-        writeProfile(db, id, version, profile),
+        writeProfile(db, id, version, profile, 'board'),
       ]);
       if (!results.at(-1)?.meta.changes) throw new Refused(STALE);
       says = `Closed their raid on ${raidDef(current.raid.raid)?.name ?? current.raid.raid} as missing in action`;
@@ -687,7 +975,7 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
       const raid = current.raid?.id ?? null;
       const res = await db
         .prepare(
-          `UPDATE profiles SET version = version + 1, data = ?, updated_at = ?
+          `UPDATE profiles SET version = version + 1, data = ?, updated_at = ?, why = 'board'
            WHERE account_id = ? AND ${AT_VERSION}
              AND (SELECT id FROM raids WHERE account_id = ? AND ended_at IS NULL) IS ?`,
         )
@@ -707,7 +995,7 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
     const data = await stored(e.account);
     const res = await db
       .prepare(
-        `UPDATE profiles SET version = version + 1, data = ?, updated_at = ?
+        `UPDATE profiles SET version = version + 1, data = ?, updated_at = ?, why = 'board'
          WHERE account_id = ? AND ${AT_VERSION}`,
       )
       .bind(e.undo.data, Date.now(), e.account, e.account, e.undo.version)

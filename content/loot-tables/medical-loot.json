@@ -6,7 +6,7 @@
   "items": [
     {
       "item": "allergy-medication",
-      "weight": 4
+      "weight": 3.6
     },
     {
       "item": "glass-sample-vial",
@@ -26,7 +26,7 @@
     },
     {
       "item": "glass-petri-dish-set",
-      "weight": 2
+      "weight": 1.9
     },
     {
       "item": "infusion-set",
@@ -74,19 +74,19 @@
     },
     {
       "item": "ledx",
-      "weight": 0.2
+      "weight": 0.13
     },
     {
       "item": "medical-ventilator",
-      "weight": 0.16
+      "weight": 0.14
     },
     {
       "item": "military-defibrillator",
-      "weight": 0.15
+      "weight": 0.14
     },
     {
       "item": "oximeter",
-      "weight": 0.19
+      "weight": 0.17
     },
     {
       "item": "experimental-drug-formula",

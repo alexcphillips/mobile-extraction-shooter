@@ -9,16 +9,14 @@ import { idSchema } from './schema';
  * costs (items from the stash, taken as quest hand-overs take them), the Power grid level
  * it needs, and a line on what it unlocks. Upgrades are instant. The Power grid's level
  * caps every other module's: a level needs the grid at that level unless it says otherwise.
- * Costs are placeholders (one bandage each) until the user sets them (2026-11-10).
+ * A level may also cost money, taken from the profile's. A module has as many levels as it
+ * needs; a level past the grid's top, or more than one per grid level, says what power it needs.
  */
 
 export const HANGAR_FORMAT_VERSION = 1;
 
 /** The module whose level the others need. */
 export const POWER_GRID = 'power-grid';
-
-/** The most levels a module has. */
-export const MODULE_LEVELS = 3;
 
 const costSchema = z.strictObject({
   item: idSchema,
@@ -28,8 +26,10 @@ const costSchema = z.strictObject({
 const moduleLevelSchema = z.strictObject({
   /** The items it takes, each a different item. */
   cost: z.array(costSchema).min(1),
+  /** The money it takes as well, if any. */
+  money: z.int().min(1).optional(),
   /** The Power grid level it needs; the level being reached if left out. Not on the grid's own levels. */
-  power: z.int().min(0).max(MODULE_LEVELS).optional(),
+  power: z.int().min(0).optional(),
   /** What reaching it unlocks, in a line for the module's card. */
   unlocks: z.string().min(1),
 });
@@ -43,7 +43,7 @@ export const hangarModuleSchema = z.strictObject({
   /** Where it comes on the Hangar page, lowest first; 0 if left out. */
   order: z.int().optional(),
   /** Levels 1 up, in order. */
-  levels: z.array(moduleLevelSchema).min(1).max(MODULE_LEVELS),
+  levels: z.array(moduleLevelSchema).min(1),
 });
 
 export type HangarModuleDef = z.infer<typeof hangarModuleSchema>;
@@ -75,6 +75,8 @@ export function checkHangar(modules: ReadonlyMap<string, HangarModuleDef>, items
     m.levels.forEach((l, i) => {
       if (m.id === POWER_GRID && l.power !== undefined)
         throw new ContentError(source, "the Power grid's levels can't need power");
+      if (i > 0 && powerNeeded(m, i + 1) < powerNeeded(m, i))
+        throw new ContentError(source, `level ${i + 1} needs less power than level ${i}`);
       if (powerNeeded(m, i + 1) > grid.levels.length)
         throw new ContentError(source, `level ${i + 1} needs more power than the grid has`);
       const seen = new Set<string>();

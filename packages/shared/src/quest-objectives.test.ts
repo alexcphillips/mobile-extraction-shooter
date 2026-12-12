@@ -187,7 +187,7 @@ describe('eliminate', () => {
       record: record({ kills: [kill({ attachments: ['scope'], worn: ['vest'] })] }),
     });
     expect(questStatus(p, q)).toBe('ready');
-    expect(conditionsText(items, q.objectives[0]!.conditions as never)).toBe(
+    expect(conditionsText(items, { zoom: 3, armorLevel: 4 })).toBe(
       ', through a 3× scope or stronger, in level 4+ body armor',
     );
   });

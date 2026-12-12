@@ -4,7 +4,7 @@
   "name": "Guard jacket",
   "rolls": [1, 2],
   "items": [
-    { "item": "protein-power", "weight": 4 },
+    { "item": "protein-power", "weight": 2 },
     { "item": "matches", "weight": 4 },
     { "item": "rechargeable-battery", "weight": 4 },
     { "item": "incident-report", "weight": 4 },
@@ -15,6 +15,7 @@
     { "item": "thermobrew", "weight": 2 },
     { "item": "cigarette-carton", "weight": 1.5 },
     { "item": "smartphone", "weight": 0.7 },
-    { "item": "vhf-radio", "weight": 0.5 }
+    { "item": "vhf-radio", "weight": 0.5 },
+    { "item": "military-mre", "weight": 1.5 }
   ]
 }

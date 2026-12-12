@@ -4,7 +4,7 @@
   "name": "Blood analyzer",
   "type": "loot",
   "size": [2, 2],
-  "value": 20000,
+  "value": 26000,
   "weight": 3,
   "rarity": "epic",
   "model": {

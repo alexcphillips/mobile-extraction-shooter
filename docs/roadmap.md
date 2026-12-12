@@ -6,7 +6,7 @@
 - persistence on the server;
 - the map and item editors working well enough to make more content.
 
-Co-op, weekly challenges, the flea market and trading are post-v1.
+Co-op, weekly challenges and trading are post-v1.
 
 ## How to use this file
 - Each session below is sized for one Claude Code session. Start a session with "Do session N from docs/roadmap.md", in a fresh conversation (`/clear` between sessions).
@@ -68,7 +68,6 @@ The design is in design.md → AI → Scavs, PMCs and bosses. Scavs and PMCs fir
 - **(AI-7) PMCs kill Jug early.** In all 4 peaceful raids a PMC squad killed him within 6 minutes (as early as 46 s): bold and charging, he walks out to their gunfire and straight at a squad of 2–4, and his armor is only head and chest. Intended (PMCs thin him out, as they do in Tarkov), or should he leave PMCs be unless they come onto his ground or shoot him, or be tougher against AI?
 - ~~**(AI-7) Enemies face −z on their first tick**~~ Fixed 2026-11-08 (AI-8 → Follow-up), with a wider arc search so the roof throw still works.
 - ~~**Enemies never treat their wounds**~~ (found 2026-11-08: Jug won against every PMC squad in 3 of 6 raids, then bled to death 8–11 minutes in). **The user's call (2026-11-08): no healing.** Jug is meant to be aggressive, not to stop and heal; bleeding out after a big fight is fine.
-- [ ] **Boss spawner spawns the map's boss** (the user's request, 2026-11-08). The admin Boss spawner spawns Jug everywhere for now (`content/items/boss-spawner.json`, `spawns: "jug"`). Later it should spawn the boss of the map you're on (Jug on Northpoint, `boss-scav` on the test map and the Mall), e.g. by reading the map's boss wave. `spawns` is one fixed id today, so it needs a way to say "this map's boss".
 
 ## Inventory and controls UX (planned 2026-11-08 with the user, from their mobile UI notes)
 Cut at the user's call: valuables going to the vault by themselves, item and ammo cases, and extra vaults from quests (design.md → Inventory and UI → Not doing).
@@ -298,14 +297,14 @@ The user's brief: **a few dollars** for extra vault squares, an extra stash page
 Every vendor's six-quest chain is written (QC-1 to QC-6). Rules: features/vendors-and-quests.md (Quests, Quest chains, Objectives). Quests are rewritten in place, never migrated.
 
 ## Attachments from the user's list (planned with the user)
-The parts, and how to turn their marks into points: [reference/attachment-list.md](reference/attachment-list.md). Rules: [features/weapon-stats.md](features/weapon-stats.md). Each part gets a model in the house style ([props.md](props.md) → item models), a value and a rarity; loot tables and vendors come in a later content pass. Delete a slot's section from the list once it's built.
+The parts, and how to turn their marks into points: [reference/attachment-list.md](reference/attachment-list.md). Rules: [features/weapon-stats.md](features/weapon-stats.md). Each part gets a model in the house style ([props.md](props.md) → item models), a value and a rarity, a place in the `attachments` loot table and an offer at `attachments-vendor`. Delete a slot's section from the list once it's built.
 
 - **Which guns get which slots** *(agreed with the user; adjust in each GM session)*. Foregrip and rear grip: m416, akm, adar, mcx-spear, mpx, ak-74m, aks-74u, rpk-16, saiga-12, scar-h, g3, mp7, m250. Foregrip only (the grip is part of the body): mp5, ump45, k10. Barrel, only where the list has barrels: m416, akm, ak-74m, mp5, mp7, mp-133, saiga-12, aa-12. None of the three: pistols, awm, sv-98, r93, sks, svt-40, pkm, as-val, vss, uzi, uzi-pro, aug-a3, p90.
 
 ## After v1 (not scheduled)
-- Co-op vs. AI, phones and PCs together (a player's device hosts, others connect over WebRTC; client movement prediction, shared loot rolls, quest items only for the holder). The plan, session by session, is [coop.md](coop.md).
+- Competitive PvP raids with strangers and AI fill, phones and PCs together, every raid on a Cloudflare Durable Object. The plan, session by session, is [coop.md](coop.md).
 - Weekly admin challenges (raid configs, publishing from the server without a redeploy).
-- NPC flea market (explain it and decide first). Trading with friends.
+- NPC listings on the player market (features/market.md; decide first). Trading with friends.
 - Gyro aiming, water slowing movement, more attachment slots.
 - Inventory icons drawn from item models (left out of session 18b).
 

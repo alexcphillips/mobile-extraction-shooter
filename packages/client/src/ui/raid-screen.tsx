@@ -1710,6 +1710,15 @@ function GridView({
         data-cell={cell}
         style={{ width: grid.w * cell, height: grid.h * cell }}
       >
+        {grid.locked?.map((c) => (
+          // A vault cell the Secure locker hasn't opened yet: shown, takes nothing.
+          <div
+            key={`${c.x},${c.y}`}
+            className="inv-locked"
+            title="Locked: the Secure locker opens it"
+            style={{ left: c.x * cell, top: c.y * cell, width: cell, height: cell }}
+          />
+        ))}
         {grid.items.map((g, index) => tile(g, index, 0, 0))}
       </div>
     );

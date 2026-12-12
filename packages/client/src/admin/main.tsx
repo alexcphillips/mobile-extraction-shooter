@@ -12,6 +12,9 @@ import type {
 } from '../../../server/src/board-types';
 import { BoardContext, ago, ask, plural, useBoard, usePoll, when, type Board } from './api';
 import { Doing } from './bits';
+import { ContentPage } from './content-stats';
+import { EconomyPage } from './economy';
+import { EngagementPage } from './engagement';
 import { GamePage } from './game';
 import { OverviewPage } from './overview';
 import { PlayerPage } from './player';
@@ -26,6 +29,9 @@ import './admin.css';
 const PAGES = [
   { id: 'overview', name: 'Overview' },
   { id: 'players', name: 'Players' },
+  { id: 'engagement', name: 'Engagement' },
+  { id: 'content', name: 'Content' },
+  { id: 'economy', name: 'Economy' },
   { id: 'game', name: 'Game' },
   { id: 'log', name: 'Changes' },
 ] as const;
@@ -163,6 +169,12 @@ function App(): ReactNode {
               <PlayerPage key={`${place}/${id}/${undone}`} id={id} />
             ) : page === 'players' ? (
               <PlayersPage />
+            ) : page === 'engagement' ? (
+              <EngagementPage />
+            ) : page === 'content' ? (
+              <ContentPage />
+            ) : page === 'economy' ? (
+              <EconomyPage />
             ) : page === 'game' ? (
               <GamePage health={health} deploy={deploy} />
             ) : page === 'log' ? (

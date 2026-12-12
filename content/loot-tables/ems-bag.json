@@ -4,7 +4,7 @@
   "name": "EMS bag",
   "rolls": [1, 2],
   "items": [
-    { "item": "allergy-medication", "weight": 4 },
+    { "item": "allergy-medication", "weight": 3.6 },
     { "item": "basic-suture-kit", "weight": 4 },
     { "item": "surgical-gloves", "weight": 3.6 },
     { "item": "water-purification-tablets", "weight": 2.3 },

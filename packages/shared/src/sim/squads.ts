@@ -48,6 +48,12 @@ export const PMC_SQUADS = {
   bossClear: 35,
   /** Choosing a squad's area, each meter between floors counts as this many across. */
   areaFloor: 8,
+  /**
+   * A squad's area is picked at random among the free ones, a farther one less likely by
+   * e^(−meters past the nearest / this) (2026-12-11, the user's call: always the nearest
+   * meant the same places were held every raid on Calder, and its middle never was).
+   */
+  areaSpread: 60,
   /** A member with no clear place in formation starts within this of the spawn. */
   spread: 2.5,
   /** Late squads (map.pmcs.late) stop coming with this many seconds of the raid left. */
@@ -165,20 +171,7 @@ export function startSquads(
   const areas = routes ? stopAreas(state) : [];
   const given = new Set<string>();
   const areaFor = (spot: Spot) => {
-    let best = null as (typeof areas)[number] | null;
-    let bestD = Infinity;
-    for (const free of [true, false]) {
-      for (const a of areas) {
-        if (free && given.has(a.id)) continue;
-        const d =
-          Math.hypot(a.x - spot.x, a.z - spot.z) + Math.abs(a.y - spot.y) * PMC_SQUADS.areaFloor;
-        if (d < bestD) {
-          bestD = d;
-          best = a;
-        }
-      }
-      if (best) break;
-    }
+    const best = pickArea(state, areas, spot, given);
     if (best) given.add(best.id);
     return best;
   };
@@ -272,21 +265,33 @@ function freeArea(state: SimState, spot: Spot): string | null {
     const a = squadState(state, e.ai.squad)?.area;
     if (a) held.add(a);
   }
-  let best: string | null = null;
-  let bestD = Infinity;
-  for (const free of [true, false]) {
-    for (const a of stopAreas(state)) {
-      if (free && held.has(a.id)) continue;
-      const d =
-        Math.hypot(a.x - spot.x, a.z - spot.z) + Math.abs(a.y - spot.y) * PMC_SQUADS.areaFloor;
-      if (d < bestD) {
-        bestD = d;
-        best = a.id;
-      }
-    }
-    if (best) break;
+  return pickArea(state, stopAreas(state), spot, held)?.id ?? null;
+}
+
+/**
+ * A squad's area: one not in `taken` (all of them if every one is), at random, the
+ * nearer to its spawn the likelier (PMC_SQUADS.areaSpread; a floor apart counts as far).
+ */
+function pickArea<A extends { id: string; x: number; y: number; z: number }>(
+  state: SimState,
+  areas: readonly A[],
+  spot: Spot,
+  taken: ReadonlySet<string>,
+): A | null {
+  const free = areas.filter((a) => !taken.has(a.id));
+  const from = free.length ? free : areas;
+  if (!from.length) return null;
+  const d = from.map(
+    (a) => Math.hypot(a.x - spot.x, a.z - spot.z) + Math.abs(a.y - spot.y) * PMC_SQUADS.areaFloor,
+  );
+  const near = Math.min(...d);
+  const w = d.map((x) => Math.exp(-(x - near) / PMC_SQUADS.areaSpread));
+  let r = nextFloat(state.rng) * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < from.length; i++) {
+    r -= w[i]!;
+    if (r < 0) return from[i]!;
   }
-  return best;
+  return from[from.length - 1]!;
 }
 
 /**

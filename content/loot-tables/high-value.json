@@ -38,7 +38,7 @@
     },
     {
       "item": "ledx",
-      "weight": 0.2
+      "weight": 0.13
     },
     {
       "item": "marble-toad-sculpture",
@@ -46,7 +46,7 @@
     },
     {
       "item": "medical-ventilator",
-      "weight": 0.16
+      "weight": 0.14
     },
     {
       "item": "military-binoculars",
@@ -54,7 +54,7 @@
     },
     {
       "item": "military-defibrillator",
-      "weight": 0.15
+      "weight": 0.14
     },
     {
       "item": "nuclear-facility-schematics",
@@ -66,7 +66,7 @@
     },
     {
       "item": "oximeter",
-      "weight": 0.19
+      "weight": 0.17
     },
     {
       "item": "portable-satcom",

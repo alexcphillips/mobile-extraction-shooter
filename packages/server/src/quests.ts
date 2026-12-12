@@ -55,7 +55,13 @@ quests.post('/:id/:action', async (c) => {
   if (current.version !== raw.version) return fail(c, 'stale');
   const bad = change(current.profile, quest, raw);
   if (bad) return fail(c, 'invalid', bad);
-  const res = await writeProfile(db, account, current.version, current.profile).run();
+  const res = await writeProfile(
+    db,
+    account,
+    current.version,
+    current.profile,
+    `quest-${c.req.param('action') as 'accept' | 'hand-over' | 'complete'}`,
+  ).run();
   if (!res.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));
 });

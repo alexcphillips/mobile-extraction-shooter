@@ -1202,3 +1202,386 @@ progress::-webkit-progress-value {
     transition: none !important;
   }
 }
+
+/* Player: quests and Hangar (progress.tsx) */
+
+.good {
+  color: var(--good);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+.quest-stats {
+  margin-bottom: 16px;
+}
+
+.quest-list > li {
+  border-top: 1px solid var(--line);
+}
+
+.quest-line {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto 60px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+
+.quest-line .num {
+  text-align: right;
+}
+
+.quest.open > .quest-line,
+.quest-line:hover {
+  background: var(--raised);
+}
+
+.quest-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.quest-status::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.quest-ready::before {
+  background: var(--good);
+}
+
+.quest-active::before {
+  background: var(--accent);
+}
+
+.quest-available::before {
+  background: var(--text);
+}
+
+.quest-done {
+  color: var(--good);
+}
+
+.quest-done::before {
+  background: none;
+  border: 1px solid var(--good);
+}
+
+.quest-more {
+  display: grid;
+  gap: 6px;
+  padding: 8px 6px 20px;
+}
+
+.quest-more h4 {
+  margin-top: 8px;
+}
+
+.objectives li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 48px;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.objectives li .num {
+  text-align: right;
+}
+
+.objectives li.shut {
+  color: var(--muted);
+}
+
+.objectives li.met > span:first-child {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.meter {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.met .meter i {
+  background: var(--good);
+}
+
+.module > p {
+  margin: 0 0 10px;
+}
+
+.module-levels {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.module-levels li {
+  padding: 6px 0 6px 10px;
+  border-left: 2px solid var(--line);
+}
+
+.module-levels li.met {
+  border-left-color: var(--good);
+  color: var(--muted);
+}
+
+.module-levels li.next {
+  border-left-color: var(--accent);
+}
+
+.module-level-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.module-level-head span {
+  flex: 1;
+}
+
+.module-cost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Player: market (market.tsx) */
+
+.market {
+  display: grid;
+  gap: 16px;
+}
+
+.market-line {
+  margin: 12px 0 0;
+}
+
+.market-table tbody tr {
+  cursor: default;
+}
+
+.market-table td:first-child {
+  font-weight: 400;
+}
+
+.market-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.market-item img {
+  width: 36px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.listing {
+  color: var(--muted);
+}
+
+.listing-open {
+  color: var(--accent);
+}
+
+.listing-sold {
+  color: var(--good);
+}
+
+/* Overview: market (market.tsx) */
+
+.market-overview {
+  margin-top: 40px;
+}
+
+.section-title {
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+.key-market::before,
+.bar-market {
+  background: var(--accent);
+}
+
+.plot-money,
+.days-money {
+  margin-left: 52px;
+}
+
+.plot-money .rule {
+  text-indent: -50px;
+}
+
+/* Engagement, Content and Economy (engagement.tsx, content-stats.tsx, economy.tsx) */
+
+.insights {
+  display: grid;
+  gap: 16px;
+}
+
+.insights > .section-title {
+  margin: 24px 0 0;
+}
+
+.insights > .stats-big {
+  margin-bottom: 8px;
+}
+
+.plot-wide,
+.days-wide {
+  margin-left: 52px;
+}
+
+.plot-wide .rule {
+  text-indent: -50px;
+}
+
+.day-side {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.day-side .bar {
+  width: min(12px, 30%);
+  border-radius: 3px 3px 0 0;
+}
+
+.key-a::before,
+.bar-a {
+  background: var(--extracted);
+}
+
+.key-b::before,
+.bar-b {
+  background: var(--accent);
+}
+
+.key-c::before,
+.bar-c {
+  background: var(--killed);
+}
+
+.share-bars li {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.3fr) minmax(70px, 1fr) 80px;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.share-bars li > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-bars .num {
+  text-align: right;
+}
+
+.share {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.share i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.card-sub {
+  margin: 16px 0 6px;
+  color: var(--muted);
+}
+
+.quest-bar {
+  display: flex;
+  width: 160px;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--raised);
+}
+
+.qb-locked {
+  background: var(--line);
+}
+
+.qb-available {
+  background: var(--muted);
+}
+
+.qb-active {
+  background: var(--accent);
+}
+
+.qb-ready {
+  background: var(--mia);
+}
+
+.qb-done {
+  background: var(--good);
+}
+
+.quest-on {
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+
+.error-line {
+  grid-template-columns: minmax(0, 1fr) auto 50px 90px;
+}
+
+.error-message {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error-sum {
+  margin: 0 0 10px;
+}
+
+.stack-trace {
+  max-height: 260px;
+  margin: 8px 0 0;
+  padding: 10px;
+  overflow: auto;
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  background: var(--bg);
+  border-radius: 4px;
+}

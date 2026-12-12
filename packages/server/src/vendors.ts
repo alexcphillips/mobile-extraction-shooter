@@ -24,7 +24,7 @@ function parseOwner(raw: unknown): Owner | null {
 }
 
 /** An item's place in the gear or stash, or null if it's malformed. */
-function parseRef(raw: unknown): ItemRef | null {
+export function parseRef(raw: unknown): ItemRef | null {
   if (!isObject(raw) || typeof raw.item !== 'string') return null;
   const owner = parseOwner(raw.owner);
   if (!owner) return null;
@@ -61,7 +61,13 @@ vendors.post('/sell', async (c) => {
   if (current.version !== raw.version) return fail(c, 'stale');
   const bad = sellItems(current.profile, loadItems(), from);
   if (bad) return fail(c, 'invalid', bad);
-  const res = await writeProfile(db, account, current.version, current.profile).run();
+  const res = await writeProfile(
+    db,
+    account,
+    current.version,
+    current.profile,
+    'vendor-sell',
+  ).run();
   if (!res.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));
 });
@@ -92,7 +98,7 @@ vendors.post('/:id/buy', async (c) => {
     times as number,
   );
   if (bad) return fail(c, 'invalid', bad);
-  const res = await writeProfile(db, account, current.version, profile).run();
+  const res = await writeProfile(db, account, current.version, profile, 'vendor-buy').run();
   if (!res.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));
 });

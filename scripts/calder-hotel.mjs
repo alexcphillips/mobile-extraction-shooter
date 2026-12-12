@@ -324,12 +324,12 @@ export function hotel(street) {
   for (const z of [114.4, 116, 119.9, 121.2]) put('metal-shelving', 211.55, z, 90);
   put('pool-table', 204, 117, 90);
   // upstairs: the command room
-  put('ops-table', 166.4, 89.4, 90, U);
-  put('server-rack', 162, 84.6, 0, U);
-  put('server-rack', 165.6, 84.6, 0, U);
-  put('folding-table-set', 162, 93.6, 0, U);
+  put('ops-table', 167.5, 92.5, 90, U);
+  put('server-rack', 165, 84.6, 0, U);
+  put('server-rack', 167, 84.6, 0, U);
+  put('folding-table-set', 163, 93.6, 0, U);
   gone();
-  put('metal-desk', 171.8, 86, -90, U);
+  put('metal-desk', 172, 86, -90, U);
   put('notice-board', 172.88, 89, -90, U);
   // stair hall: the hotel's bar upstairs (its furniture is at the end), turned army outpost
   gone(6);
@@ -376,6 +376,11 @@ export function hotel(street) {
   for (const x of [163.2, 168, 172.8]) put('fine-dining-table', x, 102.2, 0, U);
   // the gallery's dead end: a sideboard dressed under its window
   put('banquet-sideboard', 160.65, 98, 90);
+  // the command room's side table (its rare finds: calder-loot) and its screen
+  furniture.push(
+    prefab('folding-table', 160.51, 89.68, { id: id('command-folding-table'), yaw: -90 }, U),
+    prefab('office-screen', 164, 89, { id: id('command-screen'), yaw: -90 }, U),
+  );
 
   // ------------------------------------------------------------ the entry court
   const court = [

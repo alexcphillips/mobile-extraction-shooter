@@ -21,6 +21,7 @@ import {
 import type { AppEnv } from './auth';
 import { raidDef } from './content';
 import { body, fail, isObject } from './errors';
+import { playedToday } from './profiles';
 import { closedRaids } from './raid-switches';
 
 /*
@@ -589,9 +590,15 @@ presence.post('/', async (c) => {
   const d = isObject(raw) ? device(raw.device) : null;
   if (!d) return fail(c, 'bad-request', 'device is phone or pc');
   await dropAway(c.env.DB, c.var.account);
-  await c.env.DB.prepare('UPDATE accounts SET seen_at = ?, device = ? WHERE id = ?')
-    .bind(Date.now(), d, c.var.account)
-    .run();
+  const now = Date.now();
+  await c.env.DB.batch([
+    c.env.DB.prepare('UPDATE accounts SET seen_at = ?, device = ? WHERE id = ?').bind(
+      now,
+      d,
+      c.var.account,
+    ),
+    playedToday(c.env.DB, c.var.account, now),
+  ]);
   return reply(c);
 });
 

@@ -3,6 +3,10 @@ import type {
   BuyRequest,
   HangarRequest,
   ItemRef,
+  MarketBuyRequest,
+  MarketCollectRequest,
+  MarketCollectResponse,
+  MarketListRequest,
   ProfileResponse,
   QuestCompleteRequest,
   QuestHandOverRequest,
@@ -83,6 +87,33 @@ export class StashSaver {
   /** Sells items from the gear or the stash, all or none (session 13b), like upgradeModule. */
   sell(from: ItemRef[]): Promise<ProfileResponse> {
     return this.post('/vendors/sell', { version: this.me.version, from } satisfies SellRequest);
+  }
+
+  /** Lists an item on the player market at `price` each, paying the fee, like upgradeModule. */
+  listOnMarket(from: ItemRef, price: number): Promise<ProfileResponse> {
+    return this.post('/market/list', {
+      version: this.me.version,
+      from,
+      price,
+    } satisfies MarketListRequest);
+  }
+
+  /** Buys `count` of a market listing at the price seen into the stash, like upgradeModule. */
+  buyListing(id: string, count: number, price: number, page: number): Promise<ProfileResponse> {
+    return this.post(`/market/${encodeURIComponent(id)}/buy`, {
+      version: this.me.version,
+      count,
+      price,
+      page,
+    } satisfies MarketBuyRequest);
+  }
+
+  /** Collects market sale money and returned items into the profile, like upgradeModule. */
+  collectMarket(page: number): Promise<MarketCollectResponse> {
+    return this.post('/market/collect', {
+      version: this.me.version,
+      page,
+    } satisfies MarketCollectRequest) as Promise<MarketCollectResponse>;
   }
 
   /** Gives new items into the stash, free (dev server only), like upgradeModule. */

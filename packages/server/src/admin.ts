@@ -57,7 +57,7 @@ admin.post('/give', async (c) => {
   const { profile } = current;
   if (!addToStash(profile, items, stacks, Math.min(page as number, profile.stash.length - 1)))
     return fail(c, 'invalid', 'there is no room in your stash');
-  const res = await writeProfile(db, account, current.version, profile).run();
+  const res = await writeProfile(db, account, current.version, profile, 'cheat').run();
   if (!res.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));
 });

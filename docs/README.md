@@ -44,6 +44,8 @@ Each feature doc gets written in its own session: read the code for that feature
 - ◐ [looting](features/looting.md): loot tables, containers, rolls, item sources (started: only the rules settled so far)
 - ◐ [raids](features/raids.md): raid flow, spawns, waves, zones, extraction, switches, doors (started: extraction only)
 - ☑ [vendors-and-quests](features/vendors-and-quests.md): vendors, barters, rep and levels, quests, XP
+- ☑ [market](features/market.md): the player market: listing, buying, escrow and collecting, and its transactions
+- ◐ [admin-board](features/admin-board.md): the owner's board: player changes, what the game records for it, and its pages
 - ☐ **hangar**: the base between raids
 - ☐ **profile-and-server**: accounts, saves, wipes, social, admin
 - ☐ **coop**: host, sync, party
@@ -65,7 +67,7 @@ These come from before this system. They are kept because no code holds what's i
 - [optics.md](optics.md): how to build optics to the bar they need (the reference build, anatomy, budget, aimed checks, reticles).
 - [level-design.md](level-design.md): what we look for in tactical layouts.
 - [exteriors.md](exteriors.md): how to dress a building's outside to the bar, without changing how it plays.
-- [coop.md](coop.md): the co-op plan.
+- [coop.md](coop.md): the multiplayer plan (PvP raids on Cloudflare).
 - [hangar.md](hangar.md): the Hangar plan. Partly stale (crafting was removed for barters).
 
 ## The archive

@@ -8,8 +8,20 @@
     {
       "cost": [
         {
-          "item": "bandage",
+          "item": "led-tube",
           "count": 1
+        },
+        {
+          "item": "high-amp-circuit-breaker",
+          "count": 2
+        },
+        {
+          "item": "power-supply-unit",
+          "count": 2
+        },
+        {
+          "item": "premix-concrete-bag",
+          "count": 3
         }
       ],
       "unlocks": "Powers level 1 modules"
@@ -17,8 +29,20 @@
     {
       "cost": [
         {
-          "item": "bandage",
-          "count": 1
+          "item": "ev-battery",
+          "count": 2
+        },
+        {
+          "item": "portable-ac",
+          "count": 3
+        },
+        {
+          "item": "condenser-coil",
+          "count": 3
+        },
+        {
+          "item": "power-relay",
+          "count": 3
         }
       ],
       "unlocks": "Powers level 2 modules"
@@ -26,11 +50,32 @@
     {
       "cost": [
         {
-          "item": "bandage",
+          "item": "high-yield-solar-module",
+          "count": 2
+        },
+        {
+          "item": "cryogenic-micro-cooler-engine",
           "count": 1
+        },
+        {
+          "item": "titanium-turbine-blade",
+          "count": 4
         }
       ],
       "unlocks": "Powers level 3 modules"
+    },
+    {
+      "cost": [
+        {
+          "item": "microreactor",
+          "count": 1
+        },
+        {
+          "item": "gold-bar",
+          "count": 2
+        }
+      ],
+      "unlocks": "Powers level 4 modules"
     }
   ]
 }

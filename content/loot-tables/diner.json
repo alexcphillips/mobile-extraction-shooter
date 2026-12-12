@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "id": "diner",
+  "name": "Diner",
+  "rolls": [1, 2],
+  "items": [
+    { "item": "canned-beef-stew", "weight": 3 },
+    { "item": "bag-of-rice", "weight": 2.5 },
+    { "item": "jug-of-cooking-oil", "weight": 2 },
+    { "item": "bottle-of-water", "weight": 2.2 },
+    { "item": "thermobrew", "weight": 1.2 },
+    { "item": "protein-power", "weight": 0.5 },
+    { "item": "jar-of-raw-honey", "weight": 0.8 },
+    { "item": "black-truffles", "weight": 0.15 },
+    { "item": "case-of-saffron", "weight": 0.08 }
+  ]
+}

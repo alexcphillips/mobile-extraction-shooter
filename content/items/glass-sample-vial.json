@@ -4,7 +4,7 @@
   "name": "Glass sample vial",
   "type": "loot",
   "size": [1, 1],
-  "value": 600,
+  "value": 900,
   "weight": 0.05,
   "rarity": "common",
   "model": {

@@ -1,0 +1,138 @@
+{
+  "formatVersion": 13,
+  "id": "jar-of-raw-honey",
+  "name": "Jar of raw honey",
+  "shortName": "Honey",
+  "size": [1, 1],
+  "value": 2100,
+  "weight": 0.5,
+  "rarity": "uncommon",
+  "type": "loot",
+  "category": "Household",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "name": "jar",
+        "group": "jar",
+        "pos": [0, 0.037, 0],
+        "radius": 0.035,
+        "height": 0.072,
+        "color": "#c47a14",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "honey top",
+        "group": "jar",
+        "pos": [0, 0.07, 0],
+        "radius": 0.0345,
+        "height": 0.006,
+        "color": "#e3a83a",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "lid",
+        "group": "lid",
+        "pos": [0, 0.081, 0],
+        "radius": 0.038,
+        "height": 0.018,
+        "color": "#b08d3c",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "lid band",
+        "group": "lid",
+        "pos": [0, 0.081, 0],
+        "radius": 0.0385,
+        "height": 0.006,
+        "color": "#8f7130",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "cylinder",
+        "name": "label",
+        "group": "label",
+        "pos": [0, 0.036, 0],
+        "radius": 0.0355,
+        "height": 0.034,
+        "color": "#e6e0d3",
+        "sides": 10,
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "name": "name",
+        "group": "label",
+        "pos": [0, 0.042, -0.0343],
+        "size": [0.018, 0.005, 0.002],
+        "color": "#6b3a2e"
+      },
+      {
+        "type": "cylinder",
+        "name": "comb",
+        "group": "label",
+        "pos": [0, 0.029, -0.0345],
+        "radius": 0.006,
+        "height": 0.0024,
+        "sides": 6,
+        "pitch": 90,
+        "color": "#c47a14"
+      },
+      {
+        "type": "cylinder",
+        "name": "stick",
+        "group": "dipper",
+        "pos": [-0.01157, 0.094, -0.01379],
+        "radius": 0.0032,
+        "height": 0.09,
+        "sides": 6,
+        "pitch": 90,
+        "yaw": 40,
+        "color": "#b49a6c"
+      },
+      {
+        "type": "cylinder",
+        "name": "dipper head",
+        "group": "dipper",
+        "pos": [0.01928, 0.1015, 0.02298],
+        "radius": 0.0095,
+        "height": 0.007,
+        "sides": 8,
+        "pitch": 90,
+        "yaw": 40,
+        "color": "#b49a6c"
+      },
+      {
+        "type": "cylinder",
+        "name": "dipper head",
+        "group": "dipper",
+        "pos": [0.02378, 0.1015, 0.02834],
+        "radius": 0.0085,
+        "height": 0.007,
+        "sides": 8,
+        "pitch": 90,
+        "yaw": 40,
+        "color": "#a0602a"
+      },
+      {
+        "type": "cylinder",
+        "name": "dipper head",
+        "group": "dipper",
+        "pos": [0.02828, 0.1015, 0.03371],
+        "radius": 0.0095,
+        "height": 0.007,
+        "sides": 8,
+        "pitch": 90,
+        "yaw": 40,
+        "color": "#b49a6c"
+      }
+    ]
+  }
+}
