@@ -1,0 +1,71 @@
+{
+  "formatVersion": 1,
+  "id": "lights-out",
+  "name": "Lights out",
+  "vendor": "guns-ammo-vendor",
+  "requires": ["hold-the-line"],
+  "minLevel": 8,
+  "description": "Somebody is bringing Port's substation back up, and whoever has the power has the port. Here are four charges. One on every transformer in the compound.",
+  "gives": [
+    {
+      "item": "demolition-charge",
+      "count": 4
+    }
+  ],
+  "objectives": [
+    {
+      "id": "west",
+      "type": "use",
+      "action": "place",
+      "map": "port",
+      "marker": "substation-transformer-west",
+      "item": "demolition-charge",
+      "count": 1,
+      "seconds": 5,
+      "text": "Place a charge on the live transformer in the switchyard"
+    },
+    {
+      "id": "hv",
+      "type": "use",
+      "action": "place",
+      "map": "port",
+      "marker": "substation-hv-transformer",
+      "item": "demolition-charge",
+      "count": 1,
+      "seconds": 5,
+      "text": "Place a charge on the old cage's transformer in the relay yard"
+    },
+    {
+      "id": "south",
+      "type": "use",
+      "action": "place",
+      "map": "port",
+      "marker": "substation-transformer-south",
+      "item": "demolition-charge",
+      "count": 1,
+      "seconds": 5,
+      "text": "Place a charge on the transformer moved into the relay yard"
+    },
+    {
+      "id": "delivery",
+      "type": "use",
+      "action": "place",
+      "map": "port",
+      "marker": "substation-transformer-delivery",
+      "item": "demolition-charge",
+      "count": 1,
+      "seconds": 5,
+      "text": "Place a charge on the new transformer on the low-loader"
+    }
+  ],
+  "rewards": {
+    "money": 18000,
+    "items": [
+      {
+        "item": "frag-grenade"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 4000
+  }
+}

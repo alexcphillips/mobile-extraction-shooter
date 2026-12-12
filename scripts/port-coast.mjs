@@ -194,6 +194,9 @@ export function coastGuard({ C }) {
     ),
   );
   n.push(ided('cg-rib-console', box(-6.5, 12.5, -5.5, 13.4, 1.3, 2.2, C['shed-dark'])));
+  // Doc's quest spot (QC-5): the RIB's trauma kit, stocked from beside her console, where the
+  // last evacuees came ashore.
+  n.push({ type: 'questMarker', id: 'port-quest-rib-kit', pos: [-4.2, 0, 13] });
   n.push(prefab('tool-chest', 1.4, 9, { id: 'cg-shed-tools', yaw: -90 }));
   put('liferaft-rack', 1.35, 11.6, 'cg-shed-rafts', -90);
   put('rope-coil-pallet', -9.2, 15.6, 'cg-shed-rope');

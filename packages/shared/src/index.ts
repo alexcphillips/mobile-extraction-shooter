@@ -791,6 +791,7 @@ export {
   nextRestock,
   offerLevel,
   standingOf,
+  vendorKnown,
   vendorLevel,
   vendorStock,
   cantSell,

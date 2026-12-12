@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "spare-relays",
+  "name": "Spare relays",
+  "vendor": "attachments-vendor",
+  "requires": ["contractors"],
+  "minLevel": 2,
+  "description": "Kovacs says you're worth talking to. My bench runs on scavenged parts. Bring me power relays, out of a raid, not off a shelf.",
+  "objectives": [
+    {
+      "id": "relays",
+      "type": "handOver",
+      "item": "power-relay",
+      "count": 3,
+      "foundInRaid": true
+    }
+  ],
+  "rewards": {
+    "money": 6000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 1500
+  }
+}

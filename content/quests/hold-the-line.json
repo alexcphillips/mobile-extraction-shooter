@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "id": "hold-the-line",
+  "name": "Hold the line",
+  "vendor": "guns-ammo-vendor",
+  "requires": ["contractors"],
+  "minLevel": 5,
+  "description": "The army's checkpoint at the plaza is still standing, and scavs have moved in behind its sandbags. Go see it, then fight from it: three scavs, from inside the line.",
+  "objectives": [
+    {
+      "id": "see",
+      "type": "discover",
+      "map": "calder",
+      "where": {
+        "zone": "checkpoint"
+      },
+      "text": "Find the inner checkpoint on Calder"
+    },
+    {
+      "id": "scavs",
+      "type": "eliminate",
+      "count": 3,
+      "targets": ["scav"],
+      "conditions": {
+        "map": "calder",
+        "zone": {
+          "zone": "checkpoint"
+        }
+      },
+      "text": "Kill scavs from inside the checkpoint"
+    }
+  ],
+  "rewards": {
+    "money": 10000,
+    "items": [
+      {
+        "item": "ammo-545x39-hp",
+        "count": 30
+      }
+    ],
+    "rep": 0.1,
+    "xp": 2500
+  }
+}

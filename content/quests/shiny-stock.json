@@ -4,6 +4,7 @@
   "name": "Shiny stock",
   "vendor": "fence",
   "description": "Phones sell. Bring me a couple and we can be friends.",
+  "minLevel": 1,
   "objectives": [
     {
       "id": "hand-over",
@@ -15,7 +16,7 @@
   "rewards": {
     "money": 10000,
     "items": [],
-    "rep": 0.2,
-    "xp": 1500
+    "rep": 0.1,
+    "xp": 800
   }
 }

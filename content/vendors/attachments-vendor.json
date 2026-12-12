@@ -10,6 +10,7 @@
     { "rep": 0.4, "spent": 250000 },
     { "rep": 0.6, "spent": 750000 }
   ],
+  "requires": ["street-sweep", "contractors"],
   "sells": [
     { "item": "red-dot" },
     { "item": "holographic-sight" },

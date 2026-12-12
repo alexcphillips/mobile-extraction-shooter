@@ -13,6 +13,7 @@ import {
   acceptQuest,
   builtAsAsked,
   completeQuest,
+  conditionsText,
   handOver,
   objectiveText,
   questStatus,
@@ -164,6 +165,31 @@ describe('eliminate', () => {
     expect(questStatus(p, q)).toBe('active');
     judge(p, [q], { record: record({ kills: [kill({ zones: [zoneKey(where)] })] }) });
     expect(questStatus(p, q)).toBe('ready');
+  });
+
+  it('checks the scope zoom fitted and the body armor level worn, not a helmet', () => {
+    const q = quest({
+      id: 'marksman',
+      objectives: [
+        { id: 'k', type: 'eliminate', count: 1, conditions: { zoom: 3, armorLevel: 4 } },
+      ],
+    });
+    const p = profile();
+    active(p, q);
+    const misses = [
+      kill({ worn: ['vest'] }), // no scope
+      kill({ attachments: ['scope'], worn: ['helmet'] }), // a level 3 helmet isn't body armor
+      kill({ attachments: ['scope'] }), // no armor
+    ];
+    judge(p, [q], { record: record({ kills: misses }) });
+    expect(questStatus(p, q)).toBe('active');
+    judge(p, [q], {
+      record: record({ kills: [kill({ attachments: ['scope'], worn: ['vest'] })] }),
+    });
+    expect(questStatus(p, q)).toBe('ready');
+    expect(conditionsText(items, q.objectives[0]!.conditions as never)).toBe(
+      ', through a 3× scope or stronger, in level 4+ body armor',
+    );
   });
 });
 

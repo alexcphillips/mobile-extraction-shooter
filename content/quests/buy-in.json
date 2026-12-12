@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "id": "buy-in",
+  "name": "Buy-in",
+  "vendor": "fence",
+  "requires": ["shiny-stock"],
+  "minLevel": 3,
+  "description": "Phones were a start. The people I work with want to see money before they see you.",
+  "objectives": [
+    {
+      "id": "pay",
+      "type": "pay",
+      "amount": 15000
+    }
+  ],
+  "rewards": {
+    "money": 0,
+    "items": [],
+    "rep": 0.1,
+    "xp": 1500
+  }
+}

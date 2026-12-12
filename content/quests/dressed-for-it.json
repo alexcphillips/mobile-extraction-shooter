@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "id": "dressed-for-it",
+  "name": "Dressed for it",
+  "vendor": "armorer",
+  "requires": ["way-out"],
+  "minLevel": 2,
+  "description": "Now do some work in my kit. A bump helmet and a soft vest, and three scavs who'll wish you'd worn less.",
+  "objectives": [
+    {
+      "id": "scavs",
+      "type": "eliminate",
+      "count": 3,
+      "targets": ["scav"],
+      "conditions": {
+        "wearing": ["bump-helmet", "soft-vest"]
+      }
+    }
+  ],
+  "rewards": {
+    "money": 6000,
+    "items": [
+      {
+        "item": "basic-headset"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 1500
+  }
+}

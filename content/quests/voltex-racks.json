@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "voltex-racks",
+  "name": "Voltex racks",
+  "vendor": "attachments-vendor",
+  "requires": ["bench-test"],
+  "minLevel": 6,
+  "description": "Voltex kept a server room on the third floor of the office tower. Their sights ran on the firmware in there. Get in and look at the racks.",
+  "objectives": [
+    {
+      "id": "racks",
+      "type": "investigate",
+      "map": "calder",
+      "marker": "calder-quest-servers",
+      "text": "Check the Voltex server room on Calder"
+    }
+  ],
+  "rewards": {
+    "money": 12000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 3000
+  }
+}

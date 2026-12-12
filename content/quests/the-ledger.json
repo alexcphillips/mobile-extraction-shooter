@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "the-ledger",
+  "name": "The ledger",
+  "vendor": "fence",
+  "requires": ["deposit-boxes"],
+  "minLevel": 9,
+  "description": "There's a smugglers' room in the lockup court at Port, behind a wall that isn't one. They keep a ledger on the crate. Find the room and copy the ledger. Leave the rest where it is if you're smart.",
+  "objectives": [
+    {
+      "id": "room",
+      "type": "investigate",
+      "map": "port",
+      "marker": "court-quest-stash",
+      "text": "Find the smugglers' room in the lockup court"
+    },
+    {
+      "id": "ledger",
+      "type": "use",
+      "action": "interact",
+      "map": "port",
+      "marker": "court-quest-ledger",
+      "seconds": 6,
+      "text": "Copy the smugglers' ledger"
+    }
+  ],
+  "rewards": {
+    "money": 20000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 4000
+  }
+}

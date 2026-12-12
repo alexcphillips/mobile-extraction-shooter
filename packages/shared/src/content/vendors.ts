@@ -69,6 +69,12 @@ export const vendorSchema = z.strictObject({
    * different few every `hours`, the same for everyone (vendorStock, vendors.ts).
    */
   rotation: z.strictObject({ shown: z.int().min(1), hours: z.number().positive() }).optional(),
+  /**
+   * Quests (any vendor's) a player must finish before this vendor is known: till then it
+   * shows as an unknown "?" vendor, sells nothing, and its quests stay shut (each of them
+   * must require these, checked in checkQuests). Selling isn't affected.
+   */
+  requires: z.array(idSchema).min(1).optional(),
   /** What it sells, in the order shown, always new. */
   sells: z.array(offerSchema).min(1),
 });

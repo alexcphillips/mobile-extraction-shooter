@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "id": "glass-work",
+  "name": "Glass work",
+  "vendor": "attachments-vendor",
+  "requires": ["quiet-work"],
+  "minLevel": 14,
+  "description": "Good glass is wasted on a body shot. Put a real scope on something and take three of the other crews through the head with it.",
+  "objectives": [
+    {
+      "id": "heads",
+      "type": "eliminate",
+      "count": 3,
+      "targets": ["pmc"],
+      "conditions": {
+        "zoom": 3,
+        "hit": ["head"]
+      }
+    }
+  ],
+  "rewards": {
+    "money": 40000,
+    "items": [
+      {
+        "item": "longwatch-10x-scope"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 9000
+  }
+}

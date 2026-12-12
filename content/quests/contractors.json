@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "id": "contractors",
+  "name": "Contractors",
+  "vendor": "guns-ammo-vendor",
+  "requires": ["street-sweep"],
+  "minLevel": 2,
+  "description": "Scavs are one thing. There are armed teams working Calder too, and they don't share. Take two of them down.",
+  "objectives": [
+    {
+      "id": "pmcs",
+      "type": "eliminate",
+      "count": 2,
+      "targets": ["pmc"],
+      "conditions": {
+        "map": "calder"
+      }
+    }
+  ],
+  "rewards": {
+    "money": 8000,
+    "items": [
+      {
+        "item": "smoke-grenade"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 1500
+  }
+}

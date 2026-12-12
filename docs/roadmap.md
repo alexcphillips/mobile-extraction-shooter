@@ -164,7 +164,6 @@ Loot buys something that happens in your next raid. The rules, and Manhunt's des
 A five-party beginner map, a tier below Port: an abandoned evacuation point in a business district. Purpose, places and rules: [features/maps/calder.md](features/maps/calder.md). Every session re-runs the generator, passes the overlap check and reads `node scripts/map-report.mjs calder --compare port` before handing over.
 
 - 8 finished sessions (CA-1 to CA-7).
-Its starter quests are QC-3, under Quests.
 
 ## Map tools (planned 2026-11-12 with the user)
 Tools for building many maps together: faster loops, better-measured layouts, less repetition, fewer tokens. MK-1 to MK-6 are done. The rest land when a map session needs them. **Kit rule: a generator piece written once lives in its map script; written a second time, it moves to `scripts/mapkit/` with a sim test** (tech/editors.md → Map kit). Tool decisions go in tech/editors.md (editor and board) and level-design.md (the report's measures and yardsticks).
@@ -200,10 +199,10 @@ The big six-party map, built as the user's reference image is (its eleven places
 
 - [ ] **PT-1. Walk with the user.** Dev build, raid list → Port Sterling. Settle anything that reads differently from the image.
   - **Read:** level-design.md (Principles 5, 6 and 11; the open-ground check).
-- [ ] **PT-15. The slipway's last decisions** (features/maps/port.md → the slipway): whether its south arm and aprons get a fence to the east road, and her quest spots, with the user (her loot is in, `scripts/port-loot.mjs`).
+- [ ] **PT-15. The slipway's last decisions** (features/maps/port.md → the slipway): whether its south arm and aprons get a fence to the east road, and her quest spots (only once a quest uses them; none planned does), with the user (her loot is in, `scripts/port-loot.mjs`).
 - [ ] **PT-18. The Captain's spawn chance to 30%** *(user's call)*: `cm-boss-captain` spawns every raid for testing (no `chance`, in `scripts/port-ship.mjs`); set `chance: 0.3` once Port leaves testing.
 - [ ] **PT-11. Palette, finish and performance.**
-- [ ] **PT-13. Maintenance Facility quest spots** (planned with the user after the facility's review; the loot is in, `scripts/port-loot.mjs`):
+- [ ] **PT-13. Maintenance Facility quest spots** (planned with the user after the facility's review; the loot is in, `scripts/port-loot.mjs`). Place each spot only once a quest uses it; none does yet:
   - **Foreman's office** (garage mezzanine): a quest for the fleet's service logs.
   - **Inspection pit** (garage): a quest to check under the truck.
   - **Control room** (workshop roof): a quest marker.
@@ -211,7 +210,7 @@ The big six-party map, built as the user's reference image is (its eleven places
   - **Oil store's flammables cage**: a key quest.
   - **Open:** whether the foreman's office or the cage is a key room (one way in, through the locked door); whether the workshop's roof gets a player-only ladder at its west end.
 
-Then the user: final extractions. Port's quests are QC-4 and QC-5, under Quests.
+Then the user: final extractions.
 
 ## Port notes (planned 2026-12-10 with the user)
 The user's play-test notes in `content/notes/port.json`, by session; each session lists its note ids (without `note-`). Query them with `node -e`, and delete each note from the file when it's done.
@@ -296,19 +295,7 @@ The user's brief: **a few dollars** for extra vault squares, an extra stash page
 - **Later, not scheduled:** opt-in rewarded ads for a convenience (say a shorter scav cooldown), only once there are a lot of players, never forced, never needed to progress. It would add an ad SDK, Apple's tracking prompt and privacy labels.
 
 ## Quests (planned 2026-11-13 with the user; re-planned 2026-12-09)
-The system is finished: every objective kind works and is in the quest editor. What's missing is the quests. **Reputation comes only from quests**, so a vendor with none stays at level I and most of the shop can't be opened. Openers for every vendor come first, then each map's quests, then long chains. Rules: features/vendors-and-quests.md (Quests, Objectives). Required items follow hangar.md → Where required items come from. Quests are rewritten in place, never migrated. Find spots with the map tools, never by reading map files.
-
-- [ ] **QC-1. The quest plan, with the user.** No quests written. One table: each vendor's chain from level I to IV, what each quest asks, where, and its PMC level.
-  - **Decide first:** how many quests open a vendor fully. At today's rewards three reach the top level's reputation, so a longer chain needs smaller rewards or higher level needs. [Suggested: six a vendor, two per level; rewards at half today's, level needs unchanged.]
-  - **Also:** what each vendor's chain is about, so they don't all read as fetch quests; whether `race-logbook`, left from a deleted map, is reused or deleted.
-- [ ] **QC-2. Openers: every vendor to level II.** Quests that work on any map (eliminate, hand over, pay, build), so they need no map spots and don't wait for Calder. Keep or rewrite `field-dressing` and `shiny-stock`.
-  - Add a content test: each vendor's quests give enough reputation for the levels they're meant to reach by now.
-- [ ] **QC-3. Calder's starter quests** (was CA-8), with the user. Teach the map and the extracts: discover, investigate, survive. The map has no quest markers, and no zones but its extracts, so this session adds both through the generator. **Waits for** Calder to be listed in raids.
-  - **Read:** features/maps/calder.md (Places, Extracts).
-- [ ] **QC-4. Port's quests: the spots that exist.** The Substation's transformers and control panels (sabotage, one spot each), the rail yard's marked boxcars, and the Lockup court's smugglers' stash (the lever, then the room).
-  - **Read:** features/maps/port.md (Substation, Rail yard, Lockup court).
-- [ ] **QC-5. Port's quests: the spots still to place.** The Maintenance Facility (PT-13), the Main Warehouse, the Ferry Terminal's annex, the Customs yard's stripped car, and the slipway (PT-15). Place a spot only for a quest that uses it. **Waits for** PT-13 and PT-15's decisions, and the Port notes on each place.
-- [ ] **QC-6. The long chains.** Levels III and IV for every vendor: one chain across both maps with a banked quest item, the Captain, the locked rooms. Between all the quests, every objective kind is used at least once. **Waits for** QC-3 to QC-5.
+Every vendor's six-quest chain is written (QC-1 to QC-6). Rules: features/vendors-and-quests.md (Quests, Quest chains, Objectives). Quests are rewritten in place, never migrated.
 
 ## Attachments from the user's list (planned with the user)
 The parts, and how to turn their marks into points: [reference/attachment-list.md](reference/attachment-list.md). Rules: [features/weapon-stats.md](features/weapon-stats.md). Each part gets a model in the house style ([props.md](props.md) → item models), a value and a rarity; loot tables and vendors come in a later content pass. Delete a slot's section from the list once it's built.

@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "id": "the-captain",
+  "name": "The Captain",
+  "vendor": "guns-ammo-vendor",
+  "requires": ["long-shot"],
+  "minLevel": 15,
+  "description": "The Captain runs the Coral Meridian like his own country, and his crew shoots anyone who walks up the gangway. He's the last thing between us and that ship. End him.",
+  "objectives": [
+    {
+      "id": "captain",
+      "type": "eliminate",
+      "count": 1,
+      "targets": ["captain"],
+      "conditions": {
+        "map": "port"
+      }
+    }
+  ],
+  "rewards": {
+    "money": 40000,
+    "items": [
+      {
+        "item": "scar-h"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 9000
+  }
+}

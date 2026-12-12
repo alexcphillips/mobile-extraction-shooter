@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addItem, countOf, createItem } from '@mes/shared';
+import { addItem, countOf, createItem, xpForLevel } from '@mes/shared';
 import { loadItems, questDef } from './content';
 import { testEnv } from './test/d1';
 import { TestClient } from './test/client';
@@ -9,6 +9,8 @@ const items = loadItems();
 async function signedIn() {
   const client = new TestClient(testEnv());
   await client.register();
+  // field-dressing needs PMC level 3.
+  await client.editProfile((p) => (p.xp = xpForLevel(3)));
   return client;
 }
 

@@ -163,6 +163,11 @@ export function vendorLevel(vendor: VendorDef, standing: VendorStanding): number
   return Math.min(Math.max(level, standing.level ?? 1), VENDOR_LEVELS);
 }
 
+/** Whether a player knows a vendor: every quest it requires is done (content vendors.ts). */
+export function vendorKnown(profile: Profile, vendor: VendorDef): boolean {
+  return (vendor.requires ?? []).every((q) => profile.quests[q]?.status === 'done');
+}
+
 /** The level an offer is sold from. */
 export const offerLevel = (offer: VendorOffer): number => offer.level ?? 1;
 
@@ -229,6 +234,7 @@ export function buyOffer(
   times = 1,
   now = Date.now(),
 ): string | null {
+  if (!vendorKnown(profile, vendor)) return "you don't know that vendor yet";
   const offer = vendor.sells[index];
   if (!offer || !items.has(offer.item)) return `${vendor.name} has no offer ${index}`;
   if (!Number.isInteger(times) || times < 1 || times > MAX_BUY)

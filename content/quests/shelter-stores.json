@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "id": "shelter-stores",
+  "name": "Shelter stores",
+  "vendor": "medic",
+  "requires": ["field-dressing"],
+  "minLevel": 4,
+  "description": "The shelter is running dry. Water and bandages, found out there: I can't pay what the shops ask.",
+  "objectives": [
+    {
+      "id": "water",
+      "type": "handOver",
+      "item": "bottle-of-water",
+      "count": 2,
+      "foundInRaid": true
+    },
+    {
+      "id": "bandages",
+      "type": "handOver",
+      "item": "bandage",
+      "count": 3,
+      "foundInRaid": true
+    }
+  ],
+  "rewards": {
+    "money": 4000,
+    "items": [
+      {
+        "item": "medical-pouch"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 2000
+  }
+}

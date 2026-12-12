@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "id": "dead-drop",
+  "name": "Dead drop",
+  "vendor": "fence",
+  "requires": ["the-ledger"],
+  "minLevel": 13,
+  "description": "The scavs at the lockups carry for me now. Leave three cartons of cigarettes in the stash behind the false wall, and don't shoot my carriers on the way: kill one and the drop's off for that run.",
+  "objectives": [
+    {
+      "id": "drop",
+      "type": "use",
+      "action": "stash",
+      "map": "port",
+      "marker": "court-quest-stash",
+      "item": "cigarette-carton",
+      "count": 3,
+      "seconds": 5,
+      "noKills": ["scav"],
+      "text": "Stash three cigarette cartons behind the lockup's false wall, without killing a scav"
+    }
+  ],
+  "rewards": {
+    "money": 25000,
+    "items": [
+      {
+        "item": "cigar-box"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 6000
+  }
+}

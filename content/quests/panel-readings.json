@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "panel-readings",
+  "name": "Panel readings",
+  "vendor": "attachments-vendor",
+  "requires": ["voltex-racks"],
+  "minLevel": 9,
+  "description": "The control panels on the substation's platform log every load on the grid. I want to know what's drawing power at Port. Go and read them.",
+  "objectives": [
+    {
+      "id": "panels",
+      "type": "investigate",
+      "map": "port",
+      "marker": "substation-control-panels",
+      "text": "Read the control panels on the substation's platform"
+    }
+  ],
+  "rewards": {
+    "money": 15000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 4000
+  }
+}

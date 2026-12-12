@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "id": "walk-it-off",
+  "name": "Walk it off",
+  "vendor": "medic",
+  "requires": ["the-register"],
+  "minLevel": 8,
+  "description": "Splints run out before broken bones do. Get out of Port on a broken leg or arm, and you'll know what you can push through.",
+  "objectives": [
+    {
+      "id": "out",
+      "type": "survive",
+      "map": "port",
+      "conditions": {
+        "status": ["brokenLimb"]
+      },
+      "text": "Get out of Port with a broken limb"
+    }
+  ],
+  "rewards": {
+    "money": 12000,
+    "items": [
+      {
+        "item": "surgery-kit"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 4000
+  }
+}

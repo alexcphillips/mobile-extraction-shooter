@@ -142,7 +142,10 @@ describe('quest editor', () => {
 
   it('makes a quest unlocked by another, for another vendor, that passes the checks', () => {
     const e = chained();
-    const vendor = [...loadVendors().keys()].find((v) => v !== 'guns-ammo-vendor')!;
+    // One not locked behind other quests (vendor `requires`), which would need those too.
+    const vendor = [...loadVendors().values()].find(
+      (v) => v.id !== 'guns-ammo-vendor' && !v.requires,
+    )!.id;
     const id = e.create({ vendor, after: SECOND });
     const q = e.getState().quests.get(id)!;
     expect(q.vendor).toBe(vendor);

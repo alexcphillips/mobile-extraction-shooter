@@ -18,6 +18,7 @@ import {
   buyPrice,
   nextRestock,
   standingOf,
+  vendorKnown,
   vendorLevel,
   vendorStock,
   cantSell,
@@ -422,6 +423,16 @@ describe('vendor levels', () => {
     expect(vendorLevel(v, { rep: 0.2, spent: 1000 })).toBe(2);
     expect(vendorLevel(v, { rep: 0.45, spent: 6000 })).toBe(3);
     expect(vendorLevel(v, { rep: 5, spent: 1e9 })).toBe(4);
+  });
+
+  it("won't sell from a vendor the player doesn't know yet", () => {
+    const v = { ...vendor, requires: ['intro'] };
+    const p = profile();
+    expect(vendorKnown(p, v)).toBe(false);
+    expect(buyOffer(p, items, v, 0)).toMatch(/don't know/);
+    p.quests.intro = { status: 'done' };
+    expect(vendorKnown(p, v)).toBe(true);
+    expect(buyOffer(p, items, v, 0)).toBeNull();
   });
 
   it('gate offers, and buying counts toward the next level', () => {

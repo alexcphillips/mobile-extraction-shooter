@@ -1,0 +1,38 @@
+{
+  "formatVersion": 1,
+  "id": "the-operating-list",
+  "name": "The operating list",
+  "vendor": "medic",
+  "requires": ["next-run"],
+  "minLevel": 15,
+  "description": "I have a list of people who need surgery and nothing to do it with. Real kits, found out there: what the traders sell is fake or picked over.",
+  "objectives": [
+    {
+      "id": "case",
+      "type": "handOver",
+      "item": "emergency-surgery-case",
+      "count": 1,
+      "foundInRaid": true
+    },
+    {
+      "id": "crate",
+      "type": "handOver",
+      "item": "medical-supply-crate",
+      "count": 1,
+      "foundInRaid": true
+    }
+  ],
+  "rewards": {
+    "money": 40000,
+    "items": [
+      {
+        "item": "basic-surgery-kit"
+      },
+      {
+        "item": "cat-tourniquet"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 9000
+  }
+}

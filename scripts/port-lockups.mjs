@@ -210,6 +210,10 @@ export function lockupCourt({ C }) {
   put('contraband-pallet', 59.1, s0 + 0.65, 'stash-cases', 90);
   put('weapon-crate', 59.1, s1 - 1.35, 'stash-guns');
   put('clipboard', 59.1, s1 - 1.0, 'stash-ledger', 0, 0.34);
+  // the quest's spots (QC-4): the room itself, between the pallet and the crate, and the
+  // ledger on the crate, to copy (a hold, "interact")
+  n.push({ type: 'questMarker', id: 'court-quest-stash', pos: [59.6, 0, mid - 0.4] });
+  n.push({ type: 'questMarker', id: 'court-quest-ledger', pos: [59.1, 0, s1 - 0.6] });
   // the tell: a vent grille high on the alley side
   n.push(
     ided('court-stash-vent', drawn(RX0 - 0.13, mid - 0.4, RX0 - 0.1, mid + 0.4, 2.0, 2.4, STEEL)),

@@ -36,6 +36,7 @@ import {
 } from './calder-ai.mjs';
 import { calderLoot, lootFurniture } from './calder-loot.mjs';
 import { market } from './calder-market.mjs';
+import { questMarkers, questZones } from './calder-quests.mjs';
 import { office } from './calder-office.mjs';
 import { plaza as plazaCover, pocketSquare } from './calder-plaza.mjs';
 import { scaffolding } from './calder-scaffolds.mjs';
@@ -507,6 +508,8 @@ const zones = P.EXTRACTS.map((e) => ({
   ],
   extraction: { y: 0, height: 4 },
 }));
+// The quests' own zones (QC-3): hidden, used only by discover objectives and kill conditions.
+zones.push(...questZones(checkpoint));
 
 const labels = [
   ...P.PLACES.filter((p) => p.kind === 'major' || p.kind === 'minor').map((p) =>
@@ -534,6 +537,7 @@ const map = {
   zones,
   nodes: [
     group('Spawns', spawns),
+    group('Quests', questMarkers(SLAB)),
     calderAi(),
     group('Blocks', blocks),
     group('Plaza', plaza),
@@ -597,5 +601,5 @@ mixCars(map.nodes);
 await writeGenerated({ file: MAP_FILE, map, by: fileURLToPath(import.meta.url), root: ROOT, argv });
 await writeOnce({ file: RAID_FILE, doc: raid, root: ROOT, argv });
 console.log(
-  `calder: ${blocks.length} blocks, ${places.length} places, ${marks.length} markings, ${street.length} street pieces, ${breakers.length} breaker parts, ${spawns.length} spawns, ${zones.length} extracts`,
+  `calder: ${blocks.length} blocks, ${places.length} places, ${marks.length} markings, ${street.length} street pieces, ${breakers.length} breaker parts, ${spawns.length} spawns, ${zones.filter((z) => z.extraction).length} extracts, ${zones.filter((z) => !z.extraction).length} quest zones`,
 );

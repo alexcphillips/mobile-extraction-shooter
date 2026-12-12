@@ -376,6 +376,17 @@ function Conditions(props: {
           onChange={(v) => change('attachments', v)}
         />
       )}
+      {has('zoom') && (
+        <div className="ed-row qe-obj-row">
+          <Num
+            label="Scope zoom at least (×)"
+            value={c.zoom}
+            min={1}
+            placeholder="any"
+            onChange={(n) => change('zoom', n)}
+          />
+        </div>
+      )}
       {has('distance') && (
         <div className="ed-row qe-obj-row">
           <Num
@@ -420,6 +431,19 @@ function Conditions(props: {
           value={c.wearing}
           onChange={(v) => change('wearing', v)}
         />
+      )}
+      {has('armorLevel') && (
+        <div className="ed-row qe-obj-row">
+          <Num
+            label="Body armor level at least"
+            value={c.armorLevel}
+            min={1}
+            placeholder="any"
+            onChange={(n) =>
+              change('armorLevel', n === undefined ? n : Math.min(6, Math.max(1, Math.round(n))))
+            }
+          />
+        </div>
       )}
       {has('status') && (
         <ChipSet

@@ -30,6 +30,20 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - Rewards (money, items, reputation, XP) are claimed into the stash all at once, or not at all if there's no room. A reward can also take reputation from other vendors.
 - The server does all buying, selling, standing and quest progress; the client only shows it. A stash edit that changes standing is refused.
 
+**Quest chains** *(planned with the user)*
+- **Six quests a vendor, one chain, each giving the same reputation**, so the six together reach level IV's need exactly. Every quest in a chain is needed for the top level; that's intended, and nothing fails for good, so a hard one only takes longer.
+- **A content test holds the chains to this**: one chain a vendor, at most six, each a sixth of level IV's reputation, PMC levels never falling along it.
+- **No quest takes reputation from another vendor** for now: with no spare reputation in a chain, a loss would leave that vendor short with nothing left to make it up. If losses come, add a quest to win it back.
+- **Each vendor's chain has its own theme**, so they don't all read as fetch quests: `guns-ammo-vendor` kills with conditions, `attachments-vendor` gun builds and tech, `armorer` getting out alive and scouting, `medic` the evacuation, `fence` contraband and the locked rooms.
+- **PMC levels are dense**: every level up to the chains' end opens at least one quest, so no stretch of levels brings nothing new.
+- **Map quests need only the chain before them**, not a vendor level: reputation adds up in any order, and spending, not quests, paces levels III and IV.
+- **The chains' order:** openers that bring each vendor to II, then each map's quests, then the long ones. One chain runs across both maps with a banked quest item (`fence`'s last).
+
+**Locked vendors** *(user's call)*
+- A vendor can need quests done before it's known (`requires` in its file; `attachments-vendor` needs `guns-ammo-vendor`'s first two, both on Calder). Until then it shows as an unknown "?" vendor that says which quests it waits on, as locked quests do; it can't be opened, and the server refuses buying from it. Selling isn't affected: it's one price from the stash.
+- **Its quests stay shut by content, not code**: the content check makes every quest of a locked vendor require its locks, so quest status needs no vendor.
+- So a new player's first spare magazines and sights wait on those two quests. That's accepted: the lock is short.
+
 **PMC level**
 - One XP total per account. Quests give the most XP; raids give some for kills and first searches, more for getting out, much less for a run-through.
 - The PMC level only gates quests. Vendor levels go by reputation and spending alone.
@@ -56,7 +70,8 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
   - **Vendor level:** reach a level with a vendor. It reads the level reached, so it can be done before the quest is taken.
 
 ### Conditions and modifiers
-- **Conditions** narrow what counts, all of them at once (AND only). A kill can be narrowed by map, the zone the killer stood in, the weapon, parts fitted to the gun, range, the killing hit's zone, what the killer wore, and the killer's own state. The other raid kinds can use only what was worn and the player's state, at the moment it counted. The editor offers only what a kind can use, and the content check refuses the rest.
+- **Conditions** narrow what counts, all of them at once (AND only). A kill can be narrowed by map, the zone the killer stood in, the weapon, parts fitted to the gun, a scope's zoom, range, the killing hit's zone, what the killer wore, body armor level, and the killer's own state. The other raid kinds can use only what was worn, armor level and the player's state, at the moment it counted.
+- **"A scope" and "heavy armor" are levels read from the items, not lists** *(user's call)*: a zoom of at least so much from any fitted optic, and a body armor level of at least so much from the armor, an armored rig or a plate in it (helmets don't count). New scopes and armor count without editing quests. Plates are part of what's worn. The editor offers only what a kind can use, and the content check refuses the rest.
 - **"Broken limb" and "bleeding" are the player's own state**, as in Tarkov's "while suffering from" conditions *(user's call)*.
 - **Modifiers** on raid objectives: *get out alive* (the raid counts only if they extract), *all in one raid* (eliminate: a raid short of the count counts nothing), and *spoiled by killing* targets (a kill of those spoils that raid's count).
 - **Nothing fails for good** *(user's call)*: a spoiled or short raid only resets that raid's try. Permanent fails cause burnout.

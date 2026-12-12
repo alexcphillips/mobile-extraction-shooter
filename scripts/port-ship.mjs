@@ -1335,6 +1335,10 @@ export function shipNodes({ C, BED, rand }) {
       chance: 0.15,
     });
     loose('citadel-tech', 485, f, cz0 + 3.5, { lootTable: 'mythic-electronics', chance: 0.12 });
+    // The ship's log's spots (QC-6, Fence's `the-log`): on the desk beside the comms, or
+    // dropped on the deck by the bunk. One is picked each raid.
+    n.push({ type: 'questMarker', id: 'cm-quest-log-desk', pos: [cx0 + 1.4, f + 0.8, cz1 - 1.6] });
+    n.push({ type: 'questMarker', id: 'cm-quest-log-deck', pos: [485.2, f, cz1 - 1.4] });
   }
 
   // ---------------------------------------------------------------- the superstructure

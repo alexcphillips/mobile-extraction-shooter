@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "id": "bench-test",
+  "name": "Bench test",
+  "vendor": "attachments-vendor",
+  "requires": ["spare-relays"],
+  "minLevel": 3,
+  "description": "Show me you can set up a rifle. An ADAR with a red dot and a compensator on it. I keep the gun; you keep the lesson.",
+  "objectives": [
+    {
+      "id": "adar",
+      "type": "build",
+      "item": "adar",
+      "attachments": ["red-dot", "crosswind-compensator"]
+    }
+  ],
+  "rewards": {
+    "money": 20000,
+    "items": [
+      {
+        "item": "holographic-sight"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 2000
+  }
+}

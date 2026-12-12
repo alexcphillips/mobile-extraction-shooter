@@ -275,6 +275,35 @@ describe('content', () => {
   it('quests load, and their vendors, items and markers exist', () => {
     expect(loadQuests().size).toBeGreaterThan(0);
     expect(() => checkQuestMarkers()).not.toThrow();
+    // It builds every map a quest names (Port too), slow under the full suite's load.
+  }, 30_000);
+
+  it("each vendor's quests are one chain of at most six, each a sixth of level IV's rep", () => {
+    // features/vendors-and-quests.md → Quest chains.
+    const quests = [...loadQuests().values()];
+    for (const v of loadVendors().values()) {
+      const mine = quests.filter((q) => q.vendor === v.id);
+      const ids = new Set(mine.map((q) => q.id));
+      expect(mine.length, v.id).toBeLessThanOrEqual(6);
+      const share = v.levels[v.levels.length - 1]!.rep / 6;
+      for (const q of mine) {
+        expect(q.rewards.rep, q.id).toBeCloseTo(share, 9);
+        expect(q.rewards.repLoss ?? [], q.id).toEqual([]);
+      }
+      // One start, and each other quest follows exactly one of its own, none followed twice.
+      const before = mine.map((q) => q.requires.filter((r) => ids.has(r)));
+      expect(before.filter((b) => b.length === 0).length, v.id).toBe(mine.length ? 1 : 0);
+      expect(
+        before.every((b) => b.length <= 1),
+        v.id,
+      ).toBe(true);
+      const followed = before.flat();
+      expect(new Set(followed).size, v.id).toBe(followed.length);
+      // PMC levels never go down along the chain.
+      for (const q of mine)
+        for (const r of q.requires.filter((x) => ids.has(x)))
+          expect(q.minLevel ?? 1, q.id).toBeGreaterThanOrEqual(loadQuests().get(r)!.minLevel ?? 1);
+    }
   });
 
   it('item sources (UX-2): bandages turn up in containers, loose, on enemies and at the medic', () => {

@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "id": "next-run",
+  "name": "Next run",
+  "vendor": "medic",
+  "requires": ["walk-it-off"],
+  "minLevel": 12,
+  "description": "The Coast Guard still takes their boat out for whoever is left on the water. CG 3 came back with her trauma kit empty, and she goes out again early. Stock it before she does.",
+  "objectives": [
+    {
+      "id": "kit",
+      "type": "use",
+      "action": "stash",
+      "map": "port",
+      "marker": "port-quest-rib-kit",
+      "item": "field-first-aid-kit",
+      "count": 1,
+      "seconds": 5,
+      "within": 900,
+      "text": "Stock the trauma kit aboard CG 3, in the Coast Guard's boat shed, within 15 minutes of the raid's start"
+    }
+  ],
+  "rewards": {
+    "money": 16000,
+    "items": [{ "item": "field-first-aid-kit" }],
+    "rep": 0.1,
+    "xp": 5000
+  }
+}

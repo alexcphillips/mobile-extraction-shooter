@@ -70,8 +70,12 @@ const conditionsSchema = z.strictObject({
     .optional(),
   /** The killing hit was to one of these. */
   hit: z.array(z.enum(HIT_PARTS)).min(1).optional(),
+  /** A fitted optic magnifies at least this much (any scope of that zoom or more). */
+  zoom: z.number().min(1).optional(),
   /** Every one of these worn (in a gear slot). */
   wearing: z.array(idSchema).min(1).optional(),
+  /** Body armor of at least this level worn: the armor's own or a plate in it. */
+  armorLevel: z.int().min(1).max(6).optional(),
   /** Every one of these true of you. */
   status: z.array(z.enum(STATUSES)).min(1).optional(),
 });
@@ -254,11 +258,22 @@ export const RAID_KINDS: ReadonlySet<string> = new Set([
 
 /** Which conditions each raid kind can use. */
 export const CONDITIONS_FOR: Record<string, readonly (keyof QuestConditions)[]> = {
-  eliminate: ['map', 'zone', 'weapons', 'attachments', 'distance', 'hit', 'wearing', 'status'],
-  discover: ['wearing', 'status'],
-  use: ['wearing', 'status'],
-  survive: ['wearing', 'status'],
-  investigate: ['wearing', 'status'],
+  eliminate: [
+    'map',
+    'zone',
+    'weapons',
+    'attachments',
+    'zoom',
+    'distance',
+    'hit',
+    'wearing',
+    'armorLevel',
+    'status',
+  ],
+  discover: ['wearing', 'armorLevel', 'status'],
+  use: ['wearing', 'armorLevel', 'status'],
+  survive: ['wearing', 'armorLevel', 'status'],
+  investigate: ['wearing', 'armorLevel', 'status'],
   extract: [],
 };
 
@@ -464,6 +479,28 @@ export function checkQuests(
       if (l.vendor === q.vendor) bad(`takes rep from its own vendor`);
     }
   }
+  // A locked vendor (vendor.requires): its locks are other vendors' quests, and every quest
+  // of its own requires them, so its quests stay shut while it's unknown.
+  const below = new Map<string, Set<string>>();
+  const allRequired = (id: string): Set<string> => {
+    let out = below.get(id);
+    if (out) return out;
+    out = new Set();
+    below.set(id, out);
+    for (const r of quests.get(id)?.requires ?? []) {
+      out.add(r);
+      for (const x of allRequired(r)) out.add(x);
+    }
+    return out;
+  };
+  for (const v of vendors.values()) {
+    for (const r of v.requires ?? []) {
+      const q = quests.get(r);
+      if (!q) throw new ContentError(`content/vendors/${v.id}.json`, `requires no quest "${r}"`);
+      if (q.vendor === v.id)
+        throw new ContentError(`content/vendors/${v.id}.json`, `requires its own quest "${r}"`);
+    }
+  }
   // No quest may require itself, however far down.
   const state = new Map<string, 'visiting' | 'done'>();
   const visit = (id: string): void => {
@@ -475,4 +512,14 @@ export function checkQuests(
     state.set(id, 'done');
   };
   for (const id of quests.keys()) visit(id);
+  for (const q of quests.values()) {
+    const missing = (vendors.get(q.vendor)?.requires ?? []).filter(
+      (r) => !allRequired(q.id).has(r),
+    );
+    if (missing.length)
+      throw new ContentError(
+        `content/quests/${q.id}.json`,
+        `its vendor is locked till "${missing.join('", "')}", so it must require that too`,
+      );
+  }
 }

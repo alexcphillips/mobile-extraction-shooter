@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "id": "the-log",
+  "name": "The log",
+  "vendor": "fence",
+  "requires": ["dead-drop"],
+  "minLevel": 16,
+  "description": "The Coral Meridian's log says what she really carried and who paid for it. It's in the Captain's citadel. You'll want Kovacs's best guns for that, so get in with him first. Bring the log out, then put it in a deposit box at the Calder bank. I'll collect.",
+  "objectives": [
+    {
+      "id": "kovacs",
+      "type": "vendorLevel",
+      "vendor": "guns-ammo-vendor",
+      "level": 3
+    },
+    {
+      "id": "log",
+      "type": "extract",
+      "item": "ships-log",
+      "map": "port",
+      "spots": ["cm-quest-log-desk", "cm-quest-log-deck"],
+      "find": "Find the ship's log in the Captain's citadel",
+      "text": "Get out of Port with the ship's log"
+    },
+    {
+      "id": "deposit",
+      "type": "use",
+      "action": "stash",
+      "map": "calder",
+      "marker": "calder-quest-deposit",
+      "item": "ships-log",
+      "count": 1,
+      "seconds": 5,
+      "step": 2,
+      "text": "Stash the ship's log in the Calder bank's deposit room"
+    }
+  ],
+  "rewards": {
+    "money": 40000,
+    "items": [
+      {
+        "item": "gold-bar"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 9000
+  }
+}

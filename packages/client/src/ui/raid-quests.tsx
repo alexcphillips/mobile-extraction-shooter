@@ -75,7 +75,7 @@ function standing(
     }
     case 'eliminate': {
       const n = (rec?.kills ?? []).filter(
-        (k) => isTarget(k, o.targets, loadEnemies().types) && killMeets(k, o.conditions, map),
+        (k) => isTarget(k, o.targets, loadEnemies().types) && killMeets(items, k, o.conditions, map),
       ).length;
       const total = o.oneRaid ? n : Math.min(goal, got + n);
       return {

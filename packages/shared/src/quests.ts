@@ -104,12 +104,14 @@ export function conditionsText(items: ItemDb, c: QuestConditions | undefined): s
   if (c.zone) out.push(`from ${words(c.zone.zone)}`);
   if (c.weapons) out.push(`with ${c.weapons.map(name).join(' or ')}`);
   if (c.attachments) out.push(`fitted with ${c.attachments.map(name).join(' and ')}`);
+  if (c.zoom !== undefined) out.push(`through a ${c.zoom}× scope or stronger`);
   const d = c.distance;
   if (d?.min !== undefined && d.max !== undefined) out.push(`from ${d.min}–${d.max} m`);
   else if (d?.min !== undefined) out.push(`from over ${d.min} m`);
   else if (d?.max !== undefined) out.push(`from under ${d.max} m`);
   if (c.hit) out.push(`to the ${c.hit.join(' or ')}`);
   if (c.wearing) out.push(`wearing ${c.wearing.map(name).join(' and ')}`);
+  if (c.armorLevel !== undefined) out.push(`in level ${c.armorLevel}+ body armor`);
   if (c.status)
     out.push(
       `while ${c.status.map((s) => (s === 'brokenLimb' ? 'with a broken limb' : s)).join(' and ')}`,
@@ -445,27 +447,60 @@ export function isTarget(
   return targets.includes(kill.enemy) || (!!faction && targets.includes(faction));
 }
 
-/** Whether a snapshot meets the wearing and status conditions. */
-function snapshotMeets(s: Snapshot | undefined, c: QuestConditions | undefined): boolean {
-  if (!c?.wearing && !c?.status) return true;
+/** The strongest magnification among these parts' optics (1 with none). */
+export function bestZoom(items: ItemDb, parts: readonly string[]): number {
+  let z = 1;
+  for (const id of parts) {
+    const d = items.get(id);
+    if (d?.type === 'attachment' && d.optic) z = Math.max(z, d.optic.zoom, d.optic.alt?.zoom ?? 1);
+  }
+  return z;
+}
+
+/** The best body armor level among worn items: armor, an armored rig or a plate (0 with none). */
+export function bodyArmorLevel(items: ItemDb, worn: readonly string[]): number {
+  let n = 0;
+  for (const id of worn) {
+    const d = items.get(id);
+    if (d?.type === 'armor' && d.slot !== 'helmet') n = Math.max(n, d.level);
+    else if (d?.type === 'container' && d.armor) n = Math.max(n, d.armor.level);
+    else if (d?.type === 'plate') n = Math.max(n, d.level);
+  }
+  return n;
+}
+
+/** Whether a snapshot meets the wearing, armor level and status conditions. */
+function snapshotMeets(
+  items: ItemDb,
+  s: Snapshot | undefined,
+  c: QuestConditions | undefined,
+): boolean {
+  if (!c?.wearing && !c?.status && c?.armorLevel === undefined) return true;
   if (!s) return false;
   return (
     (c.wearing ?? []).every((w) => s.worn.includes(w)) &&
+    (c.armorLevel === undefined || bodyArmorLevel(items, s.worn) >= c.armorLevel) &&
     (c.status ?? []).every((x) => s.status.includes(x))
   );
 }
 
 /** Whether a kill meets every condition, on a raid on `map`. */
-export function killMeets(kill: KillFact, c: QuestConditions | undefined, map: string): boolean {
+export function killMeets(
+  items: ItemDb,
+  kill: KillFact,
+  c: QuestConditions | undefined,
+  map: string,
+): boolean {
   if (!c) return true;
   if (c.map && c.map !== map) return false;
   if (c.zone && !kill.zones.includes(zoneKey(c.zone))) return false;
   if (c.weapons && (!kill.weapon || !c.weapons.includes(kill.weapon))) return false;
   if (c.attachments && !c.attachments.every((a) => kill.attachments.includes(a))) return false;
+  if (c.zoom !== undefined && bestZoom(items, kill.attachments) < c.zoom) return false;
   if (c.distance?.min !== undefined && kill.distance < c.distance.min) return false;
   if (c.distance?.max !== undefined && kill.distance > c.distance.max) return false;
   if (c.hit && (!kill.hit || !c.hit.includes(kill.hit))) return false;
-  return snapshotMeets(kill, c);
+  return snapshotMeets(items, kill, c);
 }
 
 /** The found-in-raid value of what a player brings out (settled gear: `found` set). */
@@ -497,7 +532,7 @@ function raidCount(
     case 'use': {
       if (!facts.investigated.includes(o.marker)) return 0;
       const used = rec?.used.find((u) => u.marker === o.marker);
-      return snapshotMeets(used, o.conditions) ? 1 : 0;
+      return snapshotMeets(items, used, o.conditions) ? 1 : 0;
     }
     case 'extract':
       // Got out with it: a banked one is kept on a death too, but that's not getting out.
@@ -505,17 +540,17 @@ function raidCount(
     case 'discover': {
       const key = zoneKey(o.where);
       const entered = rec?.zones.find((z) => z.key === key);
-      return entered && snapshotMeets(entered, o.conditions) ? 1 : 0;
+      return entered && snapshotMeets(items, entered, o.conditions) ? 1 : 0;
     }
     case 'eliminate':
       return (rec?.kills ?? []).filter(
-        (k) => isTarget(k, o.targets, enemies) && killMeets(k, o.conditions, map),
+        (k) => isTarget(k, o.targets, enemies) && killMeets(items, k, o.conditions, map),
       ).length;
     case 'survive': {
       if (facts.how !== 'extracted' || !rec?.exit) return 0;
       if (o.exits && !o.exits.includes(rec.exit.at)) return 0;
       if (o.foundValue && foundValue(items, kept) < o.foundValue) return 0;
-      return snapshotMeets(rec.exit, o.conditions) ? 1 : 0;
+      return snapshotMeets(items, rec.exit, o.conditions) ? 1 : 0;
     }
   }
 }

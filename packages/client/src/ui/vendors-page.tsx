@@ -10,6 +10,7 @@ import {
   nextRestock,
   offerLevel,
   standingOf,
+  vendorKnown,
   vendorLevel,
   vendorStock,
   type Item,
@@ -105,7 +106,8 @@ export function VendorsPage({
     setTab(counts(v).ready ? 'quests' : 'shop');
     setOpen(v.id);
   };
-  const vendor = vendors.find((v) => v.id === open);
+  const known = (v: VendorDef): boolean => vendorKnown(profile, v);
+  const vendor = vendors.find((v) => v.id === open && known(v));
   const money = (
     <span className="vendors-money">
       <b>{profile.money.toLocaleString()}</b> money
@@ -124,16 +126,20 @@ export function VendorsPage({
         </header>
         {notice && <p className="menu-notice">{notice}</p>}
         <ul className="trader-hub" aria-label="Vendors">
-          {vendors.map((v, i) => (
-            <TraderTile
-              key={v.id}
-              vendor={v}
-              index={i}
-              standing={standingOf(profile, v.id)}
-              counts={counts(v)}
-              onClick={() => show(v)}
-            />
-          ))}
+          {vendors.map((v, i) =>
+            known(v) ? (
+              <TraderTile
+                key={v.id}
+                vendor={v}
+                index={i}
+                standing={standingOf(profile, v.id)}
+                counts={counts(v)}
+                onClick={() => show(v)}
+              />
+            ) : (
+              <UnknownTile key={v.id} index={i} hint={unknownHint(v, vendors, quests, profile)} />
+            ),
+          )}
         </ul>
       </div>
     );
@@ -204,6 +210,20 @@ export function VendorsPage({
           </div>
           <nav className="trader-switch" aria-label="Other vendors">
             {vendors.map((v) => {
+              if (!known(v))
+                return (
+                  <button
+                    key={v.id}
+                    disabled
+                    style={{ ['--vendor' as string]: '#5d666d' }}
+                    aria-label="Unknown vendor"
+                    title="Unknown vendor"
+                  >
+                    <span className="trader-emblem small unknown" aria-hidden>
+                      <span>?</span>
+                    </span>
+                  </button>
+                );
               const c = counts(v);
               return (
                 <button
@@ -296,6 +316,51 @@ function nextShare(vendor: VendorDef, standing: VendorStanding, level: number): 
   if (!next) return 1;
   const share = (v: number, need: number): number => (need <= 0 ? 1 : Math.min(1, v / need));
   return Math.min(share(standing.rep, next.rep), share(standing.spent, next.spent));
+}
+
+/** What an unknown vendor waits on: its required quests not done yet, and whose they are. */
+function unknownHint(
+  vendor: VendorDef,
+  vendors: readonly VendorDef[],
+  quests: readonly QuestDef[],
+  profile: ProfileResponse['profile'],
+): string {
+  const left = (vendor.requires ?? [])
+    .filter((id) => profile.quests[id]?.status !== 'done')
+    .map((id) => quests.find((q) => q.id === id))
+    .filter((q): q is QuestDef => !!q);
+  const names = left.map((q) => `"${q.name}"`).join(' and ');
+  const givers = [...new Set(left.map((q) => vendors.find((v) => v.id === q.vendor)?.name))]
+    .filter(Boolean)
+    .join(' and ');
+  return `Finish ${names}${givers ? ` for ${givers}` : ''} to meet them.`;
+}
+
+/** A vendor the player doesn't know yet: a "?" card saying what it waits on. */
+function UnknownTile({ index, hint }: { index: number; hint: string }): ReactNode {
+  return (
+    <li style={{ ['--i' as string]: index }}>
+      <button
+        className="trader-tile unknown"
+        style={{ ['--vendor' as string]: '#5d666d' }}
+        disabled
+        aria-label={`Unknown vendor. ${hint}`}
+      >
+        <span className="trader-tile-art">
+          <span className="trader-tile-mark" aria-hidden>
+            ?
+          </span>
+          <span className="trader-emblem unknown" aria-hidden>
+            <span>?</span>
+          </span>
+        </span>
+        <span className="trader-tile-body">
+          <b className="trader-tile-name">Unknown</b>
+          <span className="trader-tile-wait">{hint}</span>
+        </span>
+      </button>
+    </li>
+  );
 }
 
 /** A vendor on the hub: a tall card in its color with its mark, level and quests. */

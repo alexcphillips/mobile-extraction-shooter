@@ -294,6 +294,25 @@ describe('checkQuests', () => {
     expect(check(radio, watches)).not.toThrow();
   });
 
+  it('checks a locked vendor: real quests of another vendor, required by all its own', () => {
+    const locked = (requires: string[]) =>
+      new Map([
+        ['v', { id: 'v' } as VendorDef],
+        ['w', { id: 'w', requires } as VendorDef],
+      ]);
+    const run =
+      (requires: string[], ...qs: QuestDef[]) =>
+      () =>
+        checkQuests(new Map(qs.map((q) => [q.id, q])), locked(requires), items);
+    const first = { ...watches, id: 'first', vendor: 'w', requires: [] as string[] };
+    expect(run(['radio'], radio, first)).toThrow(/must require that too/);
+    // Required through the chain is enough.
+    const second = { ...watches, id: 'second', vendor: 'w', requires: ['first'] };
+    expect(run(['radio'], radio, { ...first, requires: ['radio'] }, second)).not.toThrow();
+    expect(run(['gone'], radio)).toThrow(/requires no quest "gone"/);
+    expect(run(['first'], radio, first)).toThrow(/its own quest/);
+  });
+
   it('refuses unknown vendors, items and requirements, and loops', () => {
     expect(check({ ...radio, vendor: 'nobody' })).toThrow(/no vendor/);
     expect(check({ ...watches, requires: ['gone'] })).toThrow(/doesn't exist/);

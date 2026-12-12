@@ -1,0 +1,64 @@
+{
+  "formatVersion": 1,
+  "id": "know-the-ground",
+  "name": "Know the ground",
+  "vendor": "armorer",
+  "requires": ["dressed-for-it"],
+  "minLevel": 4,
+  "description": "Learn Calder before it learns you. Walk the hotel, the bank, the supermarket and the office tower, and get out by the garage ramp.",
+  "objectives": [
+    {
+      "id": "hotel",
+      "type": "discover",
+      "map": "calder",
+      "where": {
+        "zone": "hotel"
+      },
+      "text": "Go into the hotel"
+    },
+    {
+      "id": "bank",
+      "type": "discover",
+      "map": "calder",
+      "where": {
+        "zone": "bank"
+      },
+      "text": "Go into the bank"
+    },
+    {
+      "id": "supermarket",
+      "type": "discover",
+      "map": "calder",
+      "where": {
+        "zone": "supermarket"
+      },
+      "text": "Go into the supermarket"
+    },
+    {
+      "id": "office",
+      "type": "discover",
+      "map": "calder",
+      "where": {
+        "zone": "office"
+      },
+      "text": "Go into the office building"
+    },
+    {
+      "id": "out",
+      "type": "survive",
+      "map": "calder",
+      "exits": ["garage-ramp"],
+      "text": "Get out of Calder by the garage ramp"
+    }
+  ],
+  "rewards": {
+    "money": 8000,
+    "items": [
+      {
+        "item": "trail-4-chest-rig"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 2500
+  }
+}

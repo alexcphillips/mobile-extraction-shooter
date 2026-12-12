@@ -1,0 +1,34 @@
+{
+  "formatVersion": 1,
+  "id": "boarding-party",
+  "name": "Boarding party",
+  "vendor": "armorer",
+  "requires": ["down-the-line"],
+  "minLevel": 14,
+  "description": "The other crews have started going for the ship. On those decks you'll be shot at from above and from behind, so wear the heavy plate, go aboard, and put three of them down.",
+  "objectives": [
+    {
+      "id": "pmcs",
+      "type": "eliminate",
+      "count": 3,
+      "targets": ["pmc"],
+      "conditions": {
+        "map": "port",
+        "zone": {
+          "zone": "cargo-ship"
+        },
+        "armorLevel": 5
+      }
+    }
+  ],
+  "rewards": {
+    "money": 40000,
+    "items": [
+      {
+        "item": "vanguard-carrier"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 9000
+  }
+}

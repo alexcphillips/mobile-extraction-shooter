@@ -36,7 +36,7 @@ const FOOT = [102, 142, 130, 174];
 const HALL = [106, 148, 120, 168];
 const out = ([x0, z0, x1, z1], d) => [x0 - d, z0 - d, x1 + d, z1 + d];
 /** The vault floor, below the block slab's top. */
-const RISE = 4;
+export const RISE = 4;
 /** The stairs' wells: the public one climbs east, the staff one south. */
 const PUBLIC = [112, 142.1, 118.4, 144.7];
 const STAFF = [127.3, 154.5, 129.9, 160.9];

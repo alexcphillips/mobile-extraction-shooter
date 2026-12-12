@@ -2004,6 +2004,56 @@
         "y": 0,
         "height": 4
       }
+    },
+    {
+      "id": "hotel",
+      "name": "Hotel",
+      "points": [
+        [160, 84],
+        [212, 84],
+        [212, 122],
+        [160, 122]
+      ]
+    },
+    {
+      "id": "office",
+      "name": "Office building",
+      "points": [
+        [140, 196],
+        [180, 196],
+        [180, 228],
+        [140, 228]
+      ]
+    },
+    {
+      "id": "bank",
+      "name": "Bank",
+      "points": [
+        [102, 142],
+        [130, 142],
+        [130, 174],
+        [102, 174]
+      ]
+    },
+    {
+      "id": "supermarket",
+      "name": "Supermarket",
+      "points": [
+        [228, 84],
+        [258, 84],
+        [258, 130],
+        [228, 130]
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "name": "Inner checkpoint",
+      "points": [
+        [119.9, 100.7],
+        [145.7, 100.7],
+        [145.7, 127.4],
+        [119.9, 127.4]
+      ]
     }
   ],
   "nodes": [
@@ -2047,6 +2097,34 @@
           "pos": [296, 0, 329],
           "yaw": 39,
           "noExtracts": ["garage-ramp", "bus-lot"]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Quests",
+      "gen": "quests",
+      "pos": [0, 0, 0],
+      "nodes": [
+        {
+          "type": "questMarker",
+          "id": "calder-quest-servers",
+          "pos": [175.2, 7.3500000000000005, 202]
+        },
+        {
+          "type": "questMarker",
+          "id": "calder-quest-registration",
+          "pos": [166.5, 0.15, 110.6]
+        },
+        {
+          "type": "questMarker",
+          "id": "calder-quest-aid-depot",
+          "pos": [239.6, 0.15, 98.6]
+        },
+        {
+          "type": "questMarker",
+          "id": "calder-quest-deposit",
+          "pos": [117, -3.85, 153.6]
         }
       ]
     },
@@ -96167,7 +96245,7 @@
       "scavStartShare": "7177575ab526",
       "scavPerSlot": "da4b9237bacc",
       "pmcs": "c0de4c21eed7",
-      "zones": "fc548dc60295"
+      "zones": "085d8c4732a9"
     },
     "groups": {
       "spawns": "5db36093093f",
@@ -96268,7 +96346,8 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "c49f703c60ca",
-      "loot-furniture": "2e434ca4c849"
+      "loot-furniture": "2e434ca4c849",
+      "quests": "bc15771b9400"
     }
   }
 }

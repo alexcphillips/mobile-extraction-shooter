@@ -58858,6 +58858,11 @@
               "color": "#5f6468"
             },
             {
+              "type": "questMarker",
+              "id": "port-quest-rib-kit",
+              "pos": [-4.2, 0, 13]
+            },
+            {
               "type": "prefab",
               "prefab": "tool-chest",
               "pos": [1.4, 0, 9],
@@ -75743,6 +75748,16 @@
               "prefab": "clipboard",
               "pos": [59.1, 0.34, 18.9],
               "id": "court-stash-ledger"
+            },
+            {
+              "type": "questMarker",
+              "id": "court-quest-stash",
+              "pos": [59.6, 0, 17.5]
+            },
+            {
+              "type": "questMarker",
+              "id": "court-quest-ledger",
+              "pos": [59.1, 0, 19.3]
             },
             {
               "id": "court-stash-vent",
@@ -128552,6 +128567,16 @@
           "pos": [485, -1, 181.5],
           "lootTable": "mythic-electronics",
           "chance": 0.12
+        },
+        {
+          "type": "questMarker",
+          "id": "cm-quest-log-desk",
+          "pos": [479.4, -0.19999999999999996, 183.4]
+        },
+        {
+          "type": "questMarker",
+          "id": "cm-quest-log-deck",
+          "pos": [485.2, -1, 183.6]
         },
         {
           "id": "cm-ss-1-1",
@@ -285313,7 +285338,7 @@
       "north-checkpoint/checkpoint": "1e655b152571",
       "north-checkpoint/checkpoint-grounds": "9033bd3f88e9",
       "north-checkpoint": "9906e189e4b4",
-      "coast-guard/coast-guard-station": "30eaae027b74",
+      "coast-guard/coast-guard-station": "34cc71397e11",
       "coast-guard": "d14730bc81ab",
       "dockers-club/dockers-club": "b1dc8851cfb0",
       "dockers-club/club-grounds": "c14314d115eb",
@@ -285410,7 +285435,7 @@
       "houses": "8cdd14311222",
       "vehicles-and-cargo": "2f765115eb8d",
       "spawn-cover": "cbb0d47a2a28",
-      "cargo-ship": "6e7e2d91dffc",
+      "cargo-ship": "7226fd928daf",
       "supply-ship": "bfb592322fde",
       "harbor-pier": "1b5213df32df",
       "south-quay": "0a9eb75bfe7d",

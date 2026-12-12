@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "id": "car-7193",
+  "name": "Car 7193",
+  "vendor": "armorer",
+  "requires": ["know-the-ground"],
+  "minLevel": 7,
+  "description": "A shipment of my plates went missing in Port's rail yard. The manifest says car 7193. Find it among the boxcars and mark it for my people.",
+  "objectives": [
+    {
+      "id": "mark",
+      "type": "use",
+      "action": "mark",
+      "map": "port",
+      "marker": "port-quest-car-7193",
+      "seconds": 3,
+      "text": "Mark boxcar 7193 in the rail yard"
+    }
+  ],
+  "rewards": {
+    "money": 12000,
+    "items": [
+      {
+        "item": "m12-patrol-rig"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 3500
+  }
+}

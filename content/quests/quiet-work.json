@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "id": "quiet-work",
+  "name": "Quiet work",
+  "vendor": "attachments-vendor",
+  "requires": ["panel-readings"],
+  "minLevel": 12,
+  "description": "A can on a rifle is easy. A can on a rifle that still shoots flat and comes up fast is work. Bring me an M416 like that: field suppressor, the recoil tamed, the handling kept.",
+  "objectives": [
+    {
+      "id": "m416",
+      "type": "build",
+      "item": "m416",
+      "attachments": ["field-suppressor"],
+      "stats": {
+        "recoilUp": {
+          "max": 35
+        },
+        "handling": {
+          "min": 65
+        }
+      }
+    }
+  ],
+  "rewards": {
+    "money": 25000,
+    "items": [
+      {
+        "item": "specter-suppressor"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 6000
+  }
+}

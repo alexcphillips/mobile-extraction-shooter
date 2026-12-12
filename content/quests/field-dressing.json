@@ -4,6 +4,7 @@
   "name": "Field dressing",
   "vendor": "medic",
   "description": "Medical supplies are becoming harder to come by. Bring me a dressing pack if you find one.",
+  "minLevel": 3,
   "objectives": [
     {
       "id": "sterile-dressing-pack",
@@ -19,7 +20,7 @@
         "item": "field-first-aid-kit"
       }
     ],
-    "rep": 0.2,
-    "xp": 1000
+    "rep": 0.1,
+    "xp": 1500
   }
 }

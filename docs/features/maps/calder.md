@@ -112,6 +112,11 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 - **Four, anchored at places a new player can name** *(user's call)*: the gas station, the bus marshalling lot (evacuation buses as cover), the garage ramp, and the ball court (a fenced corner lot with three gates, the army's pickup van for cover).
 - **A spawn uses only two extracts, the farthest from it** *(the user's call)*, so leaving means crossing the map (`WAYS_OUT` in the generator). A moved spawn or extract changes the pairs; read them in the map file's `noExtracts`.
 
+### Quest spots
+
+- **A zone or marker is placed only for a quest that uses it** (`scripts/calder-quests.mjs`). Quest zones aren't extracts, so they're hidden: the four major places' outlines (every floor counts) and the inner checkpoint over its line and search lane, without its wings.
+- **Markers stand where the room's story is**: the Voltex server racks and the deposit room each just inside their locked doors, so the key is the whole puzzle; the ballroom's registration desks; the aid depot's pallets. A moved room moves its marker, and every marker must stay on ground the nav joins to the spawns.
+
 ## Decisions
 
 - **Mixed offices, Voltex as a tenant, not its headquarters** *(user's call)*. Voltex is the top-end electronics brand; a Voltex building on the beginner map would put top-tier loot in front of new players. A Voltex campus can be its own higher-tier map later, so its name is only inside its wing, never on the building.
@@ -135,6 +140,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 - Plaza, and the pocket square north of the bank: `scripts/calder-plaza.mjs`. Street traffic, motor pool and gaps: `scripts/calder-streets.mjs`.
 - Ball court: `scripts/calder-court.mjs`.
 - Scaffolding: `scripts/calder-scaffolds.mjs` (one table of jobs).
+- Quest zones and markers: `scripts/calder-quests.mjs`.
 - Loot: `scripts/calder-loot.mjs` (the containers it adds, every place's mix, the keys' spots). Enemies: `scripts/calder-ai.mjs`.
 - Generator: `node scripts/gen-calder.mjs` builds the map from the plan (streets and their markings, blocks, the plaza, places as massing, the checkpoint, the cordon and spawn cover, the line breakers, the skyline past the fence). Re-runs keep hand edits (mapkit `generated.mjs`).
 - Tools: `scripts/map-overlaps.mjs`, `scripts/map-fake-cover.mjs`, `scripts/map-voids.mjs`, `scripts/map-report.mjs`.

@@ -93,7 +93,7 @@ export function hitPart(zone: Zone): HitPart {
   return zone <= 3 ? 'arm' : 'leg';
 }
 
-/** What a player wears (gear slots and what's fitted to them) and their state, now. */
+/** What a player wears (gear slots, what's fitted to them, plates) and their state, now. */
 export function snapshotOf(c: Character): Snapshot {
   const worn: string[] = [];
   for (const slot of GEAR_SLOTS) {
@@ -101,6 +101,7 @@ export function snapshotOf(c: Character): Snapshot {
     if (!item) continue;
     worn.push(item.item);
     for (const a of Object.values(item.attachments ?? {})) if (a) worn.push(a);
+    for (const p of Object.values(item.plates ?? {})) if (p) worn.push(p.item);
   }
   const h = c.health;
   const status: QuestStatusCondition[] = [];

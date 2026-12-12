@@ -1,0 +1,39 @@
+{
+  "formatVersion": 1,
+  "id": "the-register",
+  "name": "The register",
+  "vendor": "medic",
+  "requires": ["shelter-stores"],
+  "minLevel": 5,
+  "description": "The army registered the evacuees in the hotel ballroom. Find their desks for me, then leave bandages at the aid depot in the supermarket for whoever is still out there.",
+  "objectives": [
+    {
+      "id": "desks",
+      "type": "investigate",
+      "map": "calder",
+      "marker": "calder-quest-registration",
+      "text": "Find the registration desks in the hotel's ballroom"
+    },
+    {
+      "id": "stash",
+      "type": "use",
+      "action": "stash",
+      "map": "calder",
+      "marker": "calder-quest-aid-depot",
+      "item": "bandage",
+      "count": 3,
+      "step": 2,
+      "text": "Leave bandages at the supermarket's aid depot"
+    }
+  ],
+  "rewards": {
+    "money": 9000,
+    "items": [
+      {
+        "item": "cat-tourniquet"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 2500
+  }
+}

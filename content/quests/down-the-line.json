@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "id": "down-the-line",
+  "name": "Down the line",
+  "vendor": "armorer",
+  "requires": ["car-7193"],
+  "minLevel": 10,
+  "description": "The rail tunnel is the quiet way out of Port, but you go through it without a pack. Prove you can still carry something worth having: come out that way with a good haul you found in there.",
+  "objectives": [
+    {
+      "id": "out",
+      "type": "survive",
+      "map": "port",
+      "exits": ["tunnel"],
+      "foundValue": 40000,
+      "text": "Get out of Port by the Rail Tunnel with loot found in the raid worth 40,000"
+    }
+  ],
+  "rewards": {
+    "money": 25000,
+    "items": [
+      {
+        "item": "ceramic-plate-5"
+      }
+    ],
+    "rep": 0.1,
+    "xp": 6000
+  }
+}

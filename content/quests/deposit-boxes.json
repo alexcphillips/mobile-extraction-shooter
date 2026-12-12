@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "deposit-boxes",
+  "name": "Deposit boxes",
+  "vendor": "fence",
+  "requires": ["buy-in"],
+  "minLevel": 6,
+  "description": "Somebody drilled at Calder bank's deposit room and gave up. The wall held. Find the key, get inside, and tell me what's left.",
+  "objectives": [
+    {
+      "id": "room",
+      "type": "investigate",
+      "map": "calder",
+      "marker": "calder-quest-deposit",
+      "text": "Get into the bank's safe deposit room"
+    }
+  ],
+  "rewards": {
+    "money": 15000,
+    "items": [],
+    "rep": 0.1,
+    "xp": 3000
+  }
+}
