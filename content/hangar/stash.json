@@ -16,41 +16,33 @@
           "count": 4
         },
         {
-          "item": "box-of-nails",
-          "count": 4
+          "item": "steel-angle-bar",
+          "count": 1
         },
         {
-          "item": "steel-angle-bar",
-          "count": 2
+          "item": "box-of-nails",
+          "count": 4
         }
       ],
-      "power": 1,
+      "power": 0,
       "unlocks": "2 more stash rows (16 of 40)"
     },
     {
       "cost": [
         {
-          "item": "steel-angle-bar",
-          "count": 3
+          "item": "cordless-drill",
+          "count": 2
+        },
+        {
+          "item": "bolt-cutters",
+          "count": 1
         },
         {
           "item": "anchoring-epoxy",
           "count": 3
         },
         {
-          "item": "cordless-drill",
-          "count": 2
-        },
-        {
           "item": "corrugated-tubing",
-          "count": 2
-        },
-        {
-          "item": "wood-board",
-          "count": 2
-        },
-        {
-          "item": "measuring-tape",
           "count": 2
         }
       ],
@@ -60,28 +52,20 @@
     {
       "cost": [
         {
-          "item": "insulation-roll",
-          "count": 3
-        },
-        {
-          "item": "steel-angle-bar",
-          "count": 4
-        },
-        {
           "item": "circular-saw",
+          "count": 1
+        },
+        {
+          "item": "insulation-roll",
           "count": 2
-        },
-        {
-          "item": "anchoring-epoxy",
-          "count": 4
-        },
-        {
-          "item": "box-of-screws",
-          "count": 6
         },
         {
           "item": "duct-tape",
           "count": 3
+        },
+        {
+          "item": "ram-stick",
+          "count": 1
         }
       ],
       "power": 2,
@@ -94,24 +78,16 @@
           "count": 2
         },
         {
-          "item": "steel-angle-bar",
-          "count": 4
-        },
-        {
-          "item": "insulation-roll",
-          "count": 3
-        },
-        {
           "item": "angle-grinder",
+          "count": 1
+        },
+        {
+          "item": "premix-concrete-bag",
           "count": 2
         },
         {
-          "item": "fiberglass-roll",
-          "count": 2
-        },
-        {
-          "item": "caulk-tube",
-          "count": 4
+          "item": "wide-angle-lens",
+          "count": 1
         }
       ],
       "power": 2,
@@ -120,32 +96,20 @@
     {
       "cost": [
         {
+          "item": "waterjet-cutting-head",
+          "count": 1
+        },
+        {
+          "item": "compressed-air-tank",
+          "count": 2
+        },
+        {
+          "item": "fiberglass-roll",
+          "count": 2
+        },
+        {
           "item": "heavy-duty-chain-hoist",
           "count": 1
-        },
-        {
-          "item": "steel-angle-bar",
-          "count": 4
-        },
-        {
-          "item": "bucket-of-paint",
-          "count": 1
-        },
-        {
-          "item": "cordless-drill",
-          "count": 2
-        },
-        {
-          "item": "insulation-roll",
-          "count": 2
-        },
-        {
-          "item": "anchoring-epoxy",
-          "count": 2
-        },
-        {
-          "item": "box-of-screws",
-          "count": 2
         }
       ],
       "power": 3,
@@ -154,27 +118,19 @@
     {
       "cost": [
         {
-          "item": "waterjet-cutting-head",
+          "item": "nuclear-fuel",
           "count": 1
         },
         {
-          "item": "heavy-duty-chain-hoist",
-          "count": 1
+          "item": "industrial-air-duct-fan",
+          "count": 3
         },
         {
-          "item": "steel-angle-bar",
+          "item": "pressure-gauge",
           "count": 4
         },
         {
-          "item": "fiberglass-roll",
-          "count": 2
-        },
-        {
-          "item": "circular-saw",
-          "count": 2
-        },
-        {
-          "item": "caulk-tube",
+          "item": "valve-handwheel",
           "count": 4
         }
       ],
@@ -184,27 +140,19 @@
     {
       "cost": [
         {
-          "item": "heavy-duty-chain-hoist",
-          "count": 1
-        },
-        {
-          "item": "waterjet-cutting-head",
-          "count": 1
-        },
-        {
-          "item": "bucket-of-paint",
-          "count": 2
-        },
-        {
-          "item": "steel-angle-bar",
+          "item": "steel-framing",
           "count": 4
         },
         {
-          "item": "insulation-roll",
-          "count": 2
+          "item": "laser-resonator",
+          "count": 1
         },
         {
-          "item": "duct-tape",
+          "item": "hydraulic-press-head",
+          "count": 1
+        },
+        {
+          "item": "flight-data-recorder",
           "count": 1
         }
       ],
@@ -214,24 +162,20 @@
     {
       "cost": [
         {
-          "item": "hydraulic-press-head",
+          "item": "storage-shuttle-robot",
           "count": 1
         },
         {
-          "item": "heavy-duty-chain-hoist",
+          "item": "the-tempest",
           "count": 1
         },
         {
-          "item": "waterjet-cutting-head",
-          "count": 1
+          "item": "solenoid-valve",
+          "count": 5
         },
         {
-          "item": "bucket-of-paint",
-          "count": 1
-        },
-        {
-          "item": "steel-angle-bar",
-          "count": 4
+          "item": "pool-pump-impeller-assembly",
+          "count": 2
         }
       ],
       "power": 4,

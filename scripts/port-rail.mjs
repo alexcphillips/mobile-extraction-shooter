@@ -16,7 +16,7 @@
 //
 // In map coordinates.
 import { box, drawn, prefab } from './mapkit/nodes.mjs';
-import { goodsShed } from './port-goods-shed.mjs';
+import { RAIL_FREIGHT, goodsShed } from './port-goods-shed.mjs';
 
 /** The tracks' middles (z), and where the yard's ground lies, for keeping trees off it. */
 export const RAIL = { north: 286.5, south: 293.5, area: [0, 279, 96, 306] };
@@ -129,8 +129,8 @@ export function railYard({ C }) {
   load('wood-pallet-boxes', 16.2, TB + 0.6, 'boxcar-3-pallet-2', -7);
   load('freight-crate', 65.2, TB, 'boxcar-4-crate', -90);
   load('wood-pallet-boxes', 55.3, TB - 0.6, 'boxcar-4-pallet', 8);
-  n.push(spot('rail-boxcar-2-cargo', 85.2, 1.3, TA + 0.6, 'rail-cargo', 0.4));
-  n.push(spot('rail-flatcar-cargo', 36.5, 1.45, TB, 'rail-cargo', 0.4));
+  n.push(spot('rail-boxcar-2-cargo', 85.2, 1.3, TA + 0.6, RAIL_FREIGHT, 0.4));
+  n.push(spot('rail-flatcar-cargo', 36.5, 1.45, TB, RAIL_FREIGHT, 0.4));
   n.push(
     prefab('electrical-cabinet', 4.3, 281.3, {
       id: 'rail-relay-cabinet',
@@ -146,12 +146,12 @@ export function railYard({ C }) {
 /** Grid electrics roll the substation's table (looting.md). */
 const GRID_MIX = { tables: { substation: 0.8, industrial: 0.2 }, empty: 0.15 };
 
-/** A loose item's spot. */
-const spot = (id, x, y, z, lootTable, chance) => ({
+/** A loose item's spot: a table's id, or a mix of tables. */
+const spot = (id, x, y, z, loot, chance) => ({
   type: 'lootSpawn',
   id,
   pos: [x, y, z],
-  lootTable,
+  ...(typeof loot === 'string' ? { lootTable: loot } : { mix: loot }),
   chance,
 });
 

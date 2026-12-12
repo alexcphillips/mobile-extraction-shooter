@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "id": "warehouse-robotics",
+  "name": "Warehouse robotics (loose only)",
+  "rolls": [1, 1],
+  "items": [{ "item": "storage-shuttle-robot", "weight": 1 }]
+}

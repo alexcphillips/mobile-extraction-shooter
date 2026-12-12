@@ -120,6 +120,8 @@ The design is [hangar.md](hangar.md). The material items and loot tables are the
 
 - 9 finished sessions.
 
+- [ ] **Re-evaluate where high-tier Hangar inputs come from** (the user's ask): check every upgrade input against hangar.md → Where required items come from (3+ tables, 2 maps, or sold), then place or swap. Known gaps: `microreactor` (no table placed: Power grid IV can't be built), `the-tempest` (one painting spot a map, rare), `pool-pump-impeller-assembly`, `wide-angle-lens` (1 table each), `industrial-air-duct-fan` (2 tables). `scripts/loot-report.mjs <map> --items <rarity>` shows what rolls where. **Read:** hangar.md → Where required items come from.
+
 - [ ] **Wipe prod before H4 ships** (no users yet): stored pages and vaults are reshaped on load, but a full old stash could fail its check.
 
 ## More Hangar modules (planned 2026-12-09 with the user)

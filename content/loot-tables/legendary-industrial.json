@@ -15,6 +15,10 @@
     {
       "item": "nuclear-fuel",
       "weight": 1
+    },
+    {
+      "item": "laser-resonator",
+      "weight": 1
     }
   ]
 }

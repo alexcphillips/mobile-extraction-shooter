@@ -144386,14 +144386,24 @@
           "type": "lootSpawn",
           "id": "rail-boxcar-2-cargo",
           "pos": [85.2, 1.3, 287.1],
-          "lootTable": "rail-cargo",
+          "mix": {
+            "tables": {
+              "rail-cargo": 1,
+              "warehouse-robotics": 0.05
+            }
+          },
           "chance": 0.4
         },
         {
           "type": "lootSpawn",
           "id": "rail-flatcar-cargo",
           "pos": [36.5, 1.45, 293.5],
-          "lootTable": "rail-cargo",
+          "mix": {
+            "tables": {
+              "rail-cargo": 1,
+              "warehouse-robotics": 0.05
+            }
+          },
           "chance": 0.4
         },
         {
@@ -144776,7 +144786,12 @@
           "type": "lootSpawn",
           "id": "rail-shed-cargo",
           "pos": [27.1, 1.95, 301],
-          "lootTable": "rail-cargo",
+          "mix": {
+            "tables": {
+              "rail-cargo": 1,
+              "warehouse-robotics": 0.05
+            }
+          },
           "chance": 0.4
         },
         {
@@ -145082,7 +145097,12 @@
           "type": "lootSpawn",
           "id": "rail-cage-cargo",
           "pos": [31.96, 1.95, 301.1],
-          "lootTable": "rail-cargo",
+          "mix": {
+            "tables": {
+              "rail-cargo": 1,
+              "warehouse-robotics": 0.05
+            }
+          },
           "chance": 0.5
         },
         {
@@ -165882,7 +165902,8 @@
               "mix": {
                 "tables": {
                   "electronics": 1,
-                  "computer-parts-basic": 0.4
+                  "computer-parts-basic": 0.4,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -166133,7 +166154,8 @@
               "mix": {
                 "tables": {
                   "electronics": 1,
-                  "computer-parts-basic": 0.4
+                  "computer-parts-basic": 0.4,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -168961,7 +168983,8 @@
               "mix": {
                 "tables": {
                   "industrial": 1,
-                  "marine-kit": 0.6
+                  "marine-kit": 0.6,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -168973,7 +168996,8 @@
               "mix": {
                 "tables": {
                   "industrial": 1,
-                  "marine-kit": 0.6
+                  "marine-kit": 0.6,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -209786,7 +209810,8 @@
                 "tables": {
                   "industrial": 1,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.6
@@ -209799,7 +209824,8 @@
                 "tables": {
                   "industrial": 1,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.6
@@ -209812,7 +209838,8 @@
                 "tables": {
                   "industrial": 1,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.6
@@ -209825,7 +209852,8 @@
                 "tables": {
                   "industrial": 1,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.6
@@ -209838,7 +209866,8 @@
                 "tables": {
                   "industrial": 1,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.6
@@ -209926,7 +209955,8 @@
                 "tables": {
                   "industrial": 0.6,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -209939,7 +209969,8 @@
                 "tables": {
                   "industrial": 0.6,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -209952,7 +209983,8 @@
                 "tables": {
                   "industrial": 0.6,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -209965,7 +209997,8 @@
                 "tables": {
                   "industrial": 0.6,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -209978,7 +210011,8 @@
                 "tables": {
                   "industrial": 0.6,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -209991,7 +210025,8 @@
                 "tables": {
                   "industrial": 0.6,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -210004,7 +210039,8 @@
                 "tables": {
                   "industrial": 0.6,
                   "household": 1,
-                  "electronics": 1
+                  "electronics": 1,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.5
@@ -277272,7 +277308,8 @@
                 "tables": {
                   "ships-provisions": 1,
                   "marine-kit": 0.6,
-                  "bar": 0.4
+                  "bar": 0.4,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.6
@@ -277285,7 +277322,8 @@
                 "tables": {
                   "ships-provisions": 1,
                   "marine-kit": 0.6,
-                  "bar": 0.4
+                  "bar": 0.4,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.6
@@ -277298,7 +277336,8 @@
                 "tables": {
                   "ships-provisions": 1,
                   "marine-kit": 0.6,
-                  "bar": 0.4
+                  "bar": 0.4,
+                  "warehouse-robotics": 0.05
                 }
               },
               "chance": 0.6
@@ -285207,6 +285246,14 @@
       "prefab": "shipping-container-closed-doors",
       "pos": [18.5, 0, 279],
       "yaw": -90
+    },
+    {
+      "type": "lootSpawn",
+      "pos": [484.5, 15.6, 54],
+      "yaw": -30,
+      "id": "tester",
+      "lootTable": "house-paintings",
+      "chance": 0.2
     }
   ],
   "zones": [

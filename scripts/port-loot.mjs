@@ -25,6 +25,8 @@ export function portLoot(nodes, lib, prefabs) {
   const spots = (anchors, idOf, loot, opts) =>
     anchors.forEach((a) => L.spot(a, idOf(a), loot, opts));
   const spotId = (a) => `${a}-loot`;
+  // The warehouse shuttle robot lies loose in warehouse and cargo places only (looting.md).
+  const ROBOT = { 'warehouse-robotics': 0.05 };
 
   // ---- West
   // Customs Office: seized goods, the firearms locker; high, heavy; the vault top.
@@ -113,7 +115,7 @@ export function portLoot(nodes, lib, prefabs) {
   spots(
     ['yc-customs-cargo-3', 'yc-flat-north-crate-1'],
     spotId,
-    mix({ electronics: 1, 'computer-parts-basic': 0.4 }),
+    mix({ electronics: 1, 'computer-parts-basic': 0.4, ...ROBOT }),
     { chance: 0.5 },
   );
 
@@ -138,7 +140,7 @@ export function portLoot(nodes, lib, prefabs) {
       'wh-ms-pallet-3',
     ],
     spotId,
-    mix({ industrial: 1, household: 1, electronics: 1 }),
+    mix({ industrial: 1, household: 1, electronics: 1, ...ROBOT }),
     { chance: 0.6 },
   );
   spots(
@@ -669,7 +671,7 @@ export function portLoot(nodes, lib, prefabs) {
       ...['wh-pt-belt1-3', 'wh-pt-belt1-5', 'wh-sort-n-4', 'wh-sort-s-5'],
     ],
     spotId,
-    mix({ industrial: 0.6, household: 1, electronics: 1 }),
+    mix({ industrial: 0.6, household: 1, electronics: 1, ...ROBOT }),
     { chance: 0.5 },
   );
   // its cold store: frozen stock, the plant's tools, the dispatch clerk's things
@@ -761,9 +763,17 @@ export function portLoot(nodes, lib, prefabs) {
     each({ 'marine-kit': 1, household: 0.7, 'personal-kit': 0.4 }, 0.3),
   );
   spots(
-    ['s1-loft-lifejackets', 's2-bay-a3-2', 's2-bay-b3-4', 's2-bay-d1-1'],
+    ['s1-loft-lifejackets'],
     spotId,
     mix({ 'ships-provisions': 1, 'marine-kit': 0.6, bar: 0.4 }),
+    {
+      chance: 0.6,
+    },
+  );
+  spots(
+    ['s2-bay-a3-2', 's2-bay-b3-4', 's2-bay-d1-1'],
+    spotId,
+    mix({ 'ships-provisions': 1, 'marine-kit': 0.6, bar: 0.4, ...ROBOT }),
     { chance: 0.6 },
   );
   L.spotLoot(
@@ -799,10 +809,15 @@ export function portLoot(nodes, lib, prefabs) {
   L.fill('bb-hall-crate', freight);
   L.fill('bb-hall-tools', each({ 'hand-tools': 1, 'marine-kit': 0.5 }, 0.2));
   L.fill('bb-deck-locker', each({ household: 1, 'personal-kit': 0.5 }, 0.3));
-  spots(['bb-office-shelf', 'bb-gear-shelf'], spotId, mix({ industrial: 1, 'marine-kit': 0.6 }), {
-    chance: 0.5,
-    under: 1.5,
-  });
+  spots(
+    ['bb-office-shelf', 'bb-gear-shelf'],
+    spotId,
+    mix({ industrial: 1, 'marine-kit': 0.6, ...ROBOT }),
+    {
+      chance: 0.5,
+      under: 1.5,
+    },
+  );
 
   // Customs' halls upstairs, and the machine shop's rows
   L.fill('customs-unh-locker', each({ household: 1, contraband: 0.4 }, 0.3));

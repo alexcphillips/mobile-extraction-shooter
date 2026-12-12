@@ -16,6 +16,9 @@ import { cornersOf, dresser } from './mapkit/cladding.mjs';
 import { along, box, drawn, prefab } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
 
+/** The cars' and the goods shed's freight, with the odd warehouse robot (looting.md). */
+export const RAIL_FREIGHT = { tables: { 'rail-cargo': 1, 'warehouse-robotics': 0.05 } };
+
 const FL = 1;
 const [X0, XM, X1] = [26.5, 37.5, 42.5];
 const [Z0, ZM, Z1] = [297.6, 301, 304];
@@ -120,7 +123,7 @@ export function goodsShed({ C, spot }) {
   // ---------------------------------------------------------------- the goods hall
   put('metal-shelving', X0 + 0.6, 301, 'shed-shelf-1', 90);
   put('metal-shelving', X0 + 0.6, 302.4, 'shed-shelf-2', 90);
-  n.push(spot('rail-shed-cargo', X0 + 0.6, FL + 0.95, 301, 'rail-cargo', 0.4));
+  n.push(spot('rail-shed-cargo', X0 + 0.6, FL + 0.95, 301, RAIL_FREIGHT, 0.4));
   put('freight-crate', 29.5, 303.2, 'shed-crate-1');
   put('wood-pallet-boxes', 27.6, 298.4, 'shed-pallet');
   put('platform-scale', 33.6, 298.5, 'shed-scale', 180);
@@ -147,7 +150,7 @@ export function goodsShed({ C, spot }) {
   pane('w', cx0, cz0 + 0.08, cx0 + 0.08, cz1 - 0.08);
   pane('e', cx1 - 0.08, cz0 + 1.25, cx1, cz1 - 0.08);
   put('metal-shelving', cx0 + 0.36, 301.1, 'cage-shelf', 90);
-  n.push(spot('rail-cage-cargo', cx0 + 0.36, FL + 0.95, 301.1, 'rail-cargo', 0.5));
+  n.push(spot('rail-cage-cargo', cx0 + 0.36, FL + 0.95, 301.1, RAIL_FREIGHT, 0.5));
   put('freight-crate', 33.5, 301.6, 'shed-crate-2');
 
   // ---------------------------------------------------------------- the goods office

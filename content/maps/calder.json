@@ -95996,6 +95996,13 @@
           }
         },
         {
+          "type": "lootSpawn",
+          "id": "motorpool-tent-robot",
+          "pos": [204.6, 0.18, 211.1],
+          "lootTable": "warehouse-robotics",
+          "chance": 0.2
+        },
+        {
           "type": "prefab",
           "prefab": "suitcase",
           "pos": [184.7, 3.75, 61.4],

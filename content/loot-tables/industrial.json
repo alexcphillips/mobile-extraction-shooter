@@ -193,6 +193,10 @@
       "weight": 0.2
     },
     {
+      "item": "laser-resonator",
+      "weight": 0.2
+    },
+    {
       "item": "fire-extinguisher",
       "weight": 1
     }

@@ -94,7 +94,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 | Liquor store | `bar`, a till |
 | Gas station | fuel and vehicle parts |
 | Garage | open car trunks |
-| Motor pool | the crews' kit, vehicle parts |
+| Motor pool | the crews' kit, vehicle parts; now and then a warehouse robot on the tent's floor *(user's call)* |
 | Pawn shop | `craftwork`, now and then jewelry or tools |
 | Phone repair | `electronics` |
 | Restaurant, grocery, laundromat | the `diner` table (its own kitchen food, not the shops' `groceries`); food and the flat's things; clothes and pockets |

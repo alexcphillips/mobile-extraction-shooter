@@ -1,0 +1,227 @@
+{
+  "formatVersion": 13,
+  "id": "laser-resonator",
+  "name": "Laser resonator",
+  "type": "loot",
+  "size": [3, 1],
+  "value": 52000,
+  "weight": 5,
+  "rarity": "legendary",
+  "shortName": "Resonator",
+  "category": "Industrial",
+  "view": "front",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "name": "tube",
+        "group": "body",
+        "pos": [0, 0.062, 0],
+        "radius": 0.042,
+        "height": 0.4,
+        "color": "#a9b0b8",
+        "sides": 10,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "end cap",
+        "group": "body",
+        "pos": [-0.215, 0.062, 0],
+        "radius": 0.048,
+        "height": 0.03,
+        "color": "#6f757c",
+        "sides": 8,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "end cap",
+        "group": "body",
+        "pos": [0.215, 0.062, 0],
+        "radius": 0.048,
+        "height": 0.03,
+        "color": "#6f757c",
+        "sides": 8,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "class 4 band",
+        "group": "warning",
+        "pos": [0.03, 0.062, 0],
+        "radius": 0.0435,
+        "height": 0.07,
+        "color": "#f2c11a",
+        "sides": 10,
+        "roll": 90
+      },
+      {
+        "type": "box",
+        "name": "class 4 text",
+        "group": "warning",
+        "pos": [0.03, 0.066, -0.0435],
+        "size": [0.05, 0.01, 0.002],
+        "color": "#1d1e20"
+      },
+      {
+        "type": "box",
+        "name": "hazard stripe",
+        "group": "warning",
+        "pos": [0.03, 0.05, -0.0435],
+        "size": [0.05, 0.005, 0.002],
+        "color": "#c8332e"
+      },
+      {
+        "type": "box",
+        "name": "output mirror mount",
+        "group": "mirrors",
+        "pos": [-0.236, 0.062, 0],
+        "size": [0.012, 0.11, 0.11],
+        "color": "#c9a043"
+      },
+      {
+        "type": "box",
+        "name": "rear mirror mount",
+        "group": "mirrors",
+        "pos": [0.236, 0.062, 0],
+        "size": [0.012, 0.11, 0.11],
+        "color": "#c9a043"
+      },
+      {
+        "type": "cylinder",
+        "name": "output lens",
+        "group": "mirrors",
+        "pos": [-0.2445, 0.062, 0],
+        "radius": 0.024,
+        "height": 0.007,
+        "color": "#f0d060",
+        "sides": 8,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "adjuster screw",
+        "group": "mirrors",
+        "pos": [-0.248, 0.1, -0.038],
+        "radius": 0.006,
+        "height": 0.02,
+        "color": "#8d8f91",
+        "sides": 4,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "adjuster screw",
+        "group": "mirrors",
+        "pos": [-0.248, 0.1, 0.038],
+        "radius": 0.006,
+        "height": 0.02,
+        "color": "#8d8f91",
+        "sides": 4,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "adjuster screw",
+        "group": "mirrors",
+        "pos": [-0.248, 0.024, -0.038],
+        "radius": 0.006,
+        "height": 0.02,
+        "color": "#8d8f91",
+        "sides": 4,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "coolant fitting",
+        "group": "coolant",
+        "pos": [-0.15, 0.112, 0],
+        "radius": 0.008,
+        "height": 0.02,
+        "color": "#b08d3c",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "name": "coolant hose",
+        "group": "coolant",
+        "pos": [-0.15, 0.067, 0.045],
+        "radius": 0.0065,
+        "height": 0.13905,
+        "color": "#1d1e20",
+        "sides": 5,
+        "pitch": 139.66686,
+        "yaw": 0
+      },
+      {
+        "type": "cylinder",
+        "name": "coolant fitting",
+        "group": "coolant",
+        "pos": [0.15, 0.112, 0],
+        "radius": 0.008,
+        "height": 0.02,
+        "color": "#b08d3c",
+        "sides": 6
+      },
+      {
+        "type": "cylinder",
+        "name": "coolant hose",
+        "group": "coolant",
+        "pos": [0.15, 0.067, 0.045],
+        "radius": 0.0065,
+        "height": 0.13905,
+        "color": "#1d1e20",
+        "sides": 5,
+        "pitch": 139.66686,
+        "yaw": 0
+      },
+      {
+        "type": "box",
+        "name": "saddle",
+        "group": "saddles",
+        "pos": [-0.12, 0.015, 0],
+        "size": [0.05, 0.03, 0.1],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "name": "saddle",
+        "group": "saddles",
+        "pos": [0.12, 0.015, 0],
+        "size": [0.05, 0.03, 0.1],
+        "color": "#2b2d2f"
+      },
+      {
+        "type": "box",
+        "name": "serial plate",
+        "group": "saddles",
+        "pos": [-0.12, 0.016, -0.0505],
+        "size": [0.03, 0.014, 0.001],
+        "color": "#e6e0d3"
+      },
+      {
+        "type": "cylinder",
+        "name": "hv boot",
+        "group": "hv",
+        "pos": [0.257, 0.062, 0],
+        "radius": 0.016,
+        "height": 0.03,
+        "color": "#b8241e",
+        "sides": 6,
+        "roll": 90
+      },
+      {
+        "type": "cylinder",
+        "name": "hv cable",
+        "group": "hv",
+        "pos": [0.29, 0.062, 0],
+        "radius": 0.007,
+        "height": 0.04,
+        "color": "#1d1e20",
+        "sides": 5,
+        "roll": 90
+      }
+    ]
+  }
+}

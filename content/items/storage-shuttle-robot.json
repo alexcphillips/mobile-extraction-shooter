@@ -1,0 +1,308 @@
+{
+  "formatVersion": 13,
+  "id": "storage-shuttle-robot",
+  "name": "Warehouse shuttle robot",
+  "type": "loot",
+  "size": [3, 2],
+  "value": 55000,
+  "weight": 14,
+  "rarity": "legendary",
+  "category": "Industrial",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.055, 0],
+        "size": [0.56, 0.05, 0.36],
+        "color": "#3a3d40",
+        "name": "chassis",
+        "group": "chassis"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.055, -0.186],
+        "size": [0.3, 0.03, 0.014],
+        "color": "#141516",
+        "name": "bumper",
+        "group": "chassis"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.055, 0.186],
+        "size": [0.3, 0.03, 0.014],
+        "color": "#141516",
+        "name": "bumper",
+        "group": "chassis"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.2, 0.035, -0.185],
+        "radius": 0.035,
+        "height": 0.022,
+        "sides": 6,
+        "color": "#141516",
+        "name": "rail wheel",
+        "group": "wheels",
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.2, 0.035, 0.185],
+        "radius": 0.035,
+        "height": 0.022,
+        "sides": 6,
+        "color": "#141516",
+        "name": "rail wheel",
+        "group": "wheels",
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.2, 0.035, -0.185],
+        "radius": 0.035,
+        "height": 0.022,
+        "sides": 6,
+        "color": "#141516",
+        "name": "rail wheel",
+        "group": "wheels",
+        "pitch": 90
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.2, 0.035, 0.185],
+        "radius": 0.035,
+        "height": 0.022,
+        "sides": 6,
+        "color": "#141516",
+        "name": "rail wheel",
+        "group": "wheels",
+        "pitch": 90
+      },
+      {
+        "type": "box",
+        "pos": [-0.245, 0.122, 0],
+        "size": [0.066, 0.085, 0.354],
+        "color": "#c99a2e",
+        "name": "end tower",
+        "group": "towers"
+      },
+      {
+        "type": "box",
+        "pos": [0.245, 0.122, 0],
+        "size": [0.066, 0.085, 0.354],
+        "color": "#c99a2e",
+        "name": "end tower",
+        "group": "towers"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.084, 0],
+        "size": [0.43, 0.012, 0.34],
+        "color": "#2b2d2f",
+        "name": "load deck",
+        "group": "deck"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.15, 0.0905, 0],
+        "size": [0.012, 0.32],
+        "color": "#8d8f91",
+        "name": "roller",
+        "group": "deck"
+      },
+      {
+        "type": "panel",
+        "pos": [-0.075, 0.0905, 0],
+        "size": [0.012, 0.32],
+        "color": "#8d8f91",
+        "name": "roller",
+        "group": "deck"
+      },
+      {
+        "type": "panel",
+        "pos": [0, 0.0905, 0],
+        "size": [0.012, 0.32],
+        "color": "#8d8f91",
+        "name": "roller",
+        "group": "deck"
+      },
+      {
+        "type": "panel",
+        "pos": [0.075, 0.0905, 0],
+        "size": [0.012, 0.32],
+        "color": "#8d8f91",
+        "name": "roller",
+        "group": "deck"
+      },
+      {
+        "type": "panel",
+        "pos": [0.15, 0.0905, 0],
+        "size": [0.012, 0.32],
+        "color": "#8d8f91",
+        "name": "roller",
+        "group": "deck"
+      },
+      {
+        "type": "box",
+        "pos": [-0.195, 0.1095, 0],
+        "size": [0.024, 0.04, 0.34],
+        "color": "#8d8f91",
+        "name": "arm",
+        "group": "arms"
+      },
+      {
+        "type": "box",
+        "pos": [-0.195, 0.112, -0.08],
+        "size": [0.016, 0.026, 0.3],
+        "color": "#b4b8bc",
+        "name": "arm stage",
+        "group": "arms"
+      },
+      {
+        "type": "box",
+        "pos": [-0.1645, 0.112, -0.22],
+        "size": [0.045, 0.02, 0.014],
+        "color": "#d8461c",
+        "name": "arm finger",
+        "group": "arms"
+      },
+      {
+        "type": "box",
+        "pos": [-0.1645, 0.112, 0.06],
+        "size": [0.045, 0.02, 0.014],
+        "color": "#d8461c",
+        "name": "arm finger",
+        "group": "arms"
+      },
+      {
+        "type": "box",
+        "pos": [0.195, 0.1095, 0],
+        "size": [0.024, 0.04, 0.34],
+        "color": "#8d8f91",
+        "name": "arm",
+        "group": "arms"
+      },
+      {
+        "type": "box",
+        "pos": [0.195, 0.112, -0.08],
+        "size": [0.016, 0.026, 0.3],
+        "color": "#b4b8bc",
+        "name": "arm stage",
+        "group": "arms"
+      },
+      {
+        "type": "box",
+        "pos": [0.1645, 0.112, -0.22],
+        "size": [0.045, 0.02, 0.014],
+        "color": "#d8461c",
+        "name": "arm finger",
+        "group": "arms"
+      },
+      {
+        "type": "box",
+        "pos": [0.1645, 0.112, 0.06],
+        "size": [0.045, 0.02, 0.014],
+        "color": "#d8461c",
+        "name": "arm finger",
+        "group": "arms"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.245, 0.1785, 0.07],
+        "radius": 0.022,
+        "height": 0.03,
+        "sides": 8,
+        "color": "#141516",
+        "name": "lidar",
+        "group": "sensors"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.245, 0.1955, 0.07],
+        "radius": 0.016,
+        "height": 0.006,
+        "sides": 6,
+        "color": "#3a3d40",
+        "name": "lidar cap",
+        "group": "sensors"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.245, 0.1735, 0.09],
+        "radius": 0.012,
+        "height": 0.02,
+        "sides": 6,
+        "color": "#e0a020",
+        "name": "status beacon",
+        "group": "sensors"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.245, 0.145, -0.18],
+        "radius": 0.011,
+        "height": 0.008,
+        "sides": 6,
+        "color": "#c8302a",
+        "name": "e-stop",
+        "group": "controls",
+        "pitch": 90
+      },
+      {
+        "type": "panel",
+        "pos": [-0.245, 0.105, -0.178],
+        "size": [0.05, 0.028],
+        "color": "#e6e0d3",
+        "name": "label",
+        "group": "controls",
+        "pitch": -90
+      },
+      {
+        "type": "panel",
+        "pos": [-0.245, 0.114, -0.1785],
+        "size": [0.05, 0.006],
+        "color": "#d8461c",
+        "name": "label stripe",
+        "group": "controls",
+        "pitch": -90
+      },
+      {
+        "type": "panel",
+        "pos": [-0.245, 0.1, -0.1785],
+        "size": [0.032, 0.003],
+        "color": "#2b2d2f",
+        "name": "label text",
+        "group": "controls",
+        "pitch": -90
+      },
+      {
+        "type": "panel",
+        "pos": [0.245, 0.12, -0.178],
+        "size": [0.044, 0.03],
+        "color": "#2b2d2f",
+        "name": "vent",
+        "group": "controls",
+        "pitch": -90
+      },
+      {
+        "type": "panel",
+        "pos": [0.2805, 0.055, -0.06],
+        "size": [0.03, 0.02],
+        "color": "#b87333",
+        "name": "charging shoe",
+        "group": "chassis",
+        "pitch": -90,
+        "yaw": -90
+      },
+      {
+        "type": "panel",
+        "pos": [0.2805, 0.055, 0.06],
+        "size": [0.03, 0.02],
+        "color": "#b87333",
+        "name": "charging shoe",
+        "group": "chassis",
+        "pitch": -90,
+        "yaw": -90
+      }
+    ]
+  }
+}

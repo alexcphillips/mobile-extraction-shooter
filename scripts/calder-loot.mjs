@@ -124,6 +124,16 @@ const PIECES = [
 ];
 
 /** The pieces, as a group, over the built nodes (whose floors they stand on). */
+/**
+ * Loose spots on the ground, on the floor of the piece named (a tent has no floor of its own
+ * for a spot to lie on): [id, table, floor's piece, x, z, chance].
+ */
+const GROUND_SPOTS = [
+  // the motor pool's tent: a warehouse robot off a convoy, at the back clear of the crews' kit
+  // (the user's call; looting.md)
+  ['motorpool-tent-robot', 'warehouse-robotics', 'motorpool-15-army-tent', 204.6, 211.1, 0.2],
+];
+
 export function lootFurniture(nodes) {
   const floors = new Map();
   const walk = (list) => {
@@ -133,19 +143,28 @@ export function lootFurniture(nodes) {
     }
   };
   walk(nodes);
-  return group(
-    'Loot furniture',
-    PIECES.map(([place, name, kind, floor, x, z, yaw, up = 0]) => {
-      if (!floors.has(floor)) throw new Error(`calder-loot: no node '${floor}'`);
-      return prefab(
+  const floorOf = (floor) => {
+    if (!floors.has(floor)) throw new Error(`calder-loot: no node '${floor}'`);
+    return floors.get(floor);
+  };
+  return group('Loot furniture', [
+    ...PIECES.map(([place, name, kind, floor, x, z, yaw, up = 0]) =>
+      prefab(
         kind,
         x,
         z,
         { id: `${place}-loot-${name}`, ...(yaw ? { yaw } : {}) },
-        r2(floors.get(floor) + up),
-      );
-    }),
-  );
+        r2(floorOf(floor) + up),
+      ),
+    ),
+    ...GROUND_SPOTS.map(([id, lootTable, floor, x, z, chance]) => ({
+      type: 'lootSpawn',
+      id,
+      pos: [x, r2(floorOf(floor) + 0.02), z],
+      lootTable,
+      chance,
+    })),
+  ]);
 }
 
 /** Calder's loot, place by place (the order of the doc's table). */
