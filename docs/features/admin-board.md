@@ -14,6 +14,8 @@ The owner's view of the game, live or on this machine (`npm run admin`): who pla
 - The days each player played are noted when the menu says it's there and when a raid starts. They're days in UTC, and so are the Engagement, Content and Economy pages.
 - Errors nothing caught on a player's device, and failures the game catches but can't recover from (a raid not saved, a screen that won't open), are reported once a session each, up to a few. Only signed-in players report, so a flood is one player's and is capped by the hour. Reporting never shows anything to the player or breaks anything when it fails.
 - A raid sends how it ran (frame rate on average and at its slowest frames, load time, device, graphics setting) with its result. The first seconds and time away aren't counted. The server keeps it only if it's whole and in bounds, and never refuses a raid over it.
+- A raid also sends the spawn it started from and where the player was when it ended, kept on the same terms. The server records what the gear taken in was worth and what came out of it after the outcome (less a paid exit), and of that what was found in raid, all at what a vendor pays.
+- A vendor purchase records which offer, by vendor, place in the list and item, since offers have no ids; a sale records the items that went. Both are written in the same batch as the profile, so a refused or stale request records nothing. The board matches each record to one offer: its own place first, else an offer of the same item no other record has.
 - Nothing recorded is sent anywhere but the game's own server.
 
 ### What the pages show
@@ -29,6 +31,6 @@ The owner's view of the game, live or on this machine (`npm run admin`): who pla
 - **No cheat hunting** *(user's call, PvE for now)*: the board shows outliers for bugs and balance, not to catch players.
 
 ## Where it lives
-- Code: `scripts/admin.mjs` (the board's server), `packages/server/src/board.ts`, `board-insights.ts`, `board-types.ts`, `client-errors.ts`; `packages/client/src/admin/`; the device side in `packages/client/src/errors.ts` and `play/frame-record.ts`
-- Database: `packages/server/migrations/0008_insights.sql`
+- Code: `scripts/admin.mjs` (the board's server), `packages/server/src/board.ts`, `board-insights.ts`, `board-types.ts`, `client-errors.ts`; `packages/client/src/admin/` (`map-heat.tsx` draws a map's raids); the device side in `packages/client/src/errors.ts` and `play/frame-record.ts`
+- Database: `packages/server/migrations/0008_insights.sql`, `0009_raid_values.sql`; values from `packages/server/src/worth.ts`
 - Tests: `packages/server/src/board.test.ts`, `insights.test.ts`; `packages/client/src/play/frame-record.test.ts`

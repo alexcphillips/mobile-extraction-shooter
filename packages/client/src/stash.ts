@@ -2,6 +2,7 @@ import type {
   AdminGiveRequest,
   BuyRequest,
   HangarRequest,
+  TurnInRequest,
   ItemRef,
   MarketBuyRequest,
   MarketCollectRequest,
@@ -158,6 +159,17 @@ export class StashSaver {
     return this.post(`/hangar/${encodeURIComponent(module)}/upgrade`, {
       version: this.me.version,
     } satisfies HangarRequest);
+  }
+
+  /**
+   * Turns in one item towards a Hangar module's next level (2026-12-12), as many as the
+   * stash has up to what it needs, on the server once everything is saved.
+   */
+  turnIn(module: string, item: string): Promise<ProfileResponse> {
+    return this.post(`/hangar/${encodeURIComponent(module)}/turn-in`, {
+      version: this.me.version,
+      item,
+    } satisfies TurnInRequest);
   }
 
   /**

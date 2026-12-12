@@ -16,8 +16,9 @@ import { ROMAN } from './vendors-page';
 /*
  * The Hangar page between raids (session H3; design in docs/hangar.md): the modules down
  * the side with their levels, as the vendors page lists vendors, and the one picked beside
- * them: its levels and what they unlock, what the next one costs (have / need) and Upgrade.
- * Upgrading takes items from the stash and asks for a second tap.
+ * them: its levels and what they unlock, what the next one costs (turned in / need, with
+ * Turn in) and Upgrade. Only the next level's costs show (the user's call, 2026-12-12).
+ * Upgrading takes what isn't turned in from the stash and asks for a second tap.
  */
 
 /** The modules' colors down the side, in their order (the vendors page's amber first). */
@@ -32,6 +33,7 @@ export function HangarPage({
   onBack,
   onStash,
   onUpgrade,
+  onTurnIn,
 }: {
   modules: readonly HangarModuleDef[];
   /** The module to show first (its id), or null for the first one. */
@@ -43,6 +45,8 @@ export function HangarPage({
   onStash: () => void;
   /** Resolves when done or refused. */
   onUpgrade: (module: HangarModuleDef) => Promise<void>;
+  /** Turns in one item towards the module's next level. Resolves when done or refused. */
+  onTurnIn: (module: HangarModuleDef, item: string) => Promise<void>;
 }): ReactNode {
   const [shown, setShown] = useState(() =>
     Math.max(
@@ -89,10 +93,12 @@ export function HangarPage({
             items={items}
             profile={profile}
             onUpgrade={() => onUpgrade(module)}
+            onTurnIn={(item) => onTurnIn(module, item)}
           />
           <p className="raid-note">
             Upgrades take plain items from your stash pages and the rigs and backpacks on them,
-            never your worn gear.
+            never your worn gear. Turn items in as you find them; what's turned in stays towards
+            this level.
           </p>
         </section>
       </div>
@@ -144,11 +150,13 @@ function ModuleHead({
   items,
   profile,
   onUpgrade,
+  onTurnIn,
 }: {
   module: HangarModuleDef;
   items: ItemDb;
   profile: Profile;
   onUpgrade: () => Promise<void>;
+  onTurnIn: (item: string) => Promise<void>;
 }): ReactNode {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -191,7 +199,16 @@ function ModuleHead({
             </span>
           )}
           {cost.map((c) => (
-            <Need key={c.item} items={items} item={c.item} have={c.have} need={c.need} />
+            <Need
+              key={c.item}
+              items={items}
+              cost={c}
+              busy={busy}
+              onTurnIn={() => {
+                setBusy(true);
+                void onTurnIn(c.item).finally(() => setBusy(false));
+              }}
+            />
           ))}
           {power > 0 && (
             <span className={`hangar-need${grid >= power ? ' met' : ''}`}>
@@ -227,25 +244,37 @@ function sentence(why: string): string {
   return `${why[0]!.toUpperCase()}${why.slice(1)}.`;
 }
 
-/** An item a cost takes: its name and have / need, green once there are enough. */
+/**
+ * An item a cost takes: its name, turned in / need and how many more the stash has, green
+ * once there are enough, and Turn in while the stash has some it still needs.
+ */
 function Need({
   items,
-  item,
-  have,
-  need,
+  cost,
+  busy,
+  onTurnIn,
 }: {
   items: ItemDb;
-  item: string;
-  have: number;
-  need: number;
+  cost: { item: string; have: number; turned: number; need: number };
+  busy: boolean;
+  onTurnIn: () => void;
 }): ReactNode {
-  const name = itemDef(items, item).name;
+  const { have, turned, need } = cost;
+  const name = itemDef(items, cost.item).name;
+  const left = need - turned;
+  const give = Math.min(left, have);
   return (
     <span
-      className={`hangar-need${have >= need ? ' met' : ''}`}
-      aria-label={`${name}: ${have} of ${need}`}
+      className={`hangar-need${turned + have >= need ? ' met' : ''}${turned >= need ? ' in' : ''}`}
+      aria-label={`${name}: ${turned} of ${need} turned in, ${have} in your stash`}
     >
-      {name} <b>{Math.min(have, 9999)}</b>/{need}
+      {name} <b>{turned}</b>/{need}
+      {left > 0 && <span className="hangar-have"> ({Math.min(have, 9999)} in stash)</span>}
+      {give > 0 && (
+        <button className="hangar-turn-in" disabled={busy} onClick={onTurnIn}>
+          Turn in {give}
+        </button>
+      )}
     </span>
   );
 }

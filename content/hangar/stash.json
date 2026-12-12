@@ -2,35 +2,240 @@
   "formatVersion": 1,
   "id": "stash",
   "name": "Stash",
-  "blurb": "Stash space: each level adds a stash page, and the last adds category pages too.",
+  "blurb": "Stash space: each level opens a few more rows of the stash, up to 40.",
   "order": 5,
   "levels": [
     {
       "cost": [
         {
-          "item": "bandage",
-          "count": 1
+          "item": "wood-board",
+          "count": 2
+        },
+        {
+          "item": "box-of-screws",
+          "count": 4
+        },
+        {
+          "item": "box-of-nails",
+          "count": 4
+        },
+        {
+          "item": "steel-angle-bar",
+          "count": 2
         }
       ],
-      "unlocks": "Stash page 2"
+      "power": 1,
+      "unlocks": "2 more stash rows (16 of 40)"
     },
     {
       "cost": [
         {
-          "item": "bandage",
-          "count": 1
+          "item": "steel-angle-bar",
+          "count": 3
+        },
+        {
+          "item": "anchoring-epoxy",
+          "count": 3
+        },
+        {
+          "item": "cordless-drill",
+          "count": 2
+        },
+        {
+          "item": "corrugated-tubing",
+          "count": 2
+        },
+        {
+          "item": "wood-board",
+          "count": 2
+        },
+        {
+          "item": "measuring-tape",
+          "count": 2
         }
       ],
-      "unlocks": "Stash page 3"
+      "power": 1,
+      "unlocks": "2 more stash rows (18 of 40)"
     },
     {
       "cost": [
         {
-          "item": "bandage",
+          "item": "insulation-roll",
+          "count": 3
+        },
+        {
+          "item": "steel-angle-bar",
+          "count": 4
+        },
+        {
+          "item": "circular-saw",
+          "count": 2
+        },
+        {
+          "item": "anchoring-epoxy",
+          "count": 4
+        },
+        {
+          "item": "box-of-screws",
+          "count": 6
+        },
+        {
+          "item": "duct-tape",
+          "count": 3
+        }
+      ],
+      "power": 2,
+      "unlocks": "2 more stash rows (20 of 40)"
+    },
+    {
+      "cost": [
+        {
+          "item": "bucket-of-paint",
+          "count": 2
+        },
+        {
+          "item": "steel-angle-bar",
+          "count": 4
+        },
+        {
+          "item": "insulation-roll",
+          "count": 3
+        },
+        {
+          "item": "angle-grinder",
+          "count": 2
+        },
+        {
+          "item": "fiberglass-roll",
+          "count": 2
+        },
+        {
+          "item": "caulk-tube",
+          "count": 4
+        }
+      ],
+      "power": 2,
+      "unlocks": "3 more stash rows (23 of 40)"
+    },
+    {
+      "cost": [
+        {
+          "item": "heavy-duty-chain-hoist",
+          "count": 1
+        },
+        {
+          "item": "steel-angle-bar",
+          "count": 4
+        },
+        {
+          "item": "bucket-of-paint",
+          "count": 1
+        },
+        {
+          "item": "cordless-drill",
+          "count": 2
+        },
+        {
+          "item": "insulation-roll",
+          "count": 2
+        },
+        {
+          "item": "anchoring-epoxy",
+          "count": 2
+        },
+        {
+          "item": "box-of-screws",
+          "count": 2
+        }
+      ],
+      "power": 3,
+      "unlocks": "3 more stash rows (26 of 40)"
+    },
+    {
+      "cost": [
+        {
+          "item": "waterjet-cutting-head",
+          "count": 1
+        },
+        {
+          "item": "heavy-duty-chain-hoist",
+          "count": 1
+        },
+        {
+          "item": "steel-angle-bar",
+          "count": 4
+        },
+        {
+          "item": "fiberglass-roll",
+          "count": 2
+        },
+        {
+          "item": "circular-saw",
+          "count": 2
+        },
+        {
+          "item": "caulk-tube",
+          "count": 4
+        }
+      ],
+      "power": 3,
+      "unlocks": "4 more stash rows (30 of 40)"
+    },
+    {
+      "cost": [
+        {
+          "item": "heavy-duty-chain-hoist",
+          "count": 1
+        },
+        {
+          "item": "waterjet-cutting-head",
+          "count": 1
+        },
+        {
+          "item": "bucket-of-paint",
+          "count": 2
+        },
+        {
+          "item": "steel-angle-bar",
+          "count": 4
+        },
+        {
+          "item": "insulation-roll",
+          "count": 2
+        },
+        {
+          "item": "duct-tape",
           "count": 1
         }
       ],
-      "unlocks": "Stash page 4; Guns, Ammo and Meds pages"
+      "power": 4,
+      "unlocks": "5 more stash rows (35 of 40)"
+    },
+    {
+      "cost": [
+        {
+          "item": "hydraulic-press-head",
+          "count": 1
+        },
+        {
+          "item": "heavy-duty-chain-hoist",
+          "count": 1
+        },
+        {
+          "item": "waterjet-cutting-head",
+          "count": 1
+        },
+        {
+          "item": "bucket-of-paint",
+          "count": 1
+        },
+        {
+          "item": "steel-angle-bar",
+          "count": 4
+        }
+      ],
+      "power": 4,
+      "unlocks": "5 more stash rows (40 of 40)"
     }
   ]
 }

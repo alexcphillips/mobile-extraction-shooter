@@ -3,7 +3,8 @@ import { GEAR_SLOTS, MAX_SELL, buyOffer, sellItems, type ItemRef, type Owner } f
 import type { AppEnv } from './auth';
 import { loadItems, vendorDef } from './content';
 import { body, fail, isObject } from './errors';
-import { profileResponse, writeProfile } from './profiles';
+import { AT_VERSION, profileResponse, writeProfile } from './profiles';
+import { itemCounts } from './worth';
 
 /*
  * Buying from and selling to vendors (session 13b): the only edits between raids that
@@ -40,6 +41,25 @@ export function parseRef(raw: unknown): ItemRef | null {
   return null;
 }
 
+/**
+ * An event for the admin board (migration 0008), written only if the profile write before it
+ * in the batch went through: the profile is then one version on.
+ */
+function vendorEvent(
+  db: D1Database,
+  account: string,
+  version: number,
+  kind: 'offer' | 'sold',
+  ref: string,
+  n: number,
+) {
+  return db
+    .prepare(
+      `INSERT INTO events (account_id, at, kind, ref, n) SELECT ?, ?, ?, ?, ? WHERE ${AT_VERSION}`,
+    )
+    .bind(account, Date.now(), kind, ref, n, account, version + 1);
+}
+
 export const vendors = new Hono<AppEnv>();
 
 /** Sells a list of items, all or none (session 13b). */
@@ -59,16 +79,19 @@ vendors.post('/sell', async (c) => {
   const current = await profileResponse(db, account);
   if (current.raid) return fail(c, 'in-raid');
   if (current.version !== raw.version) return fail(c, 'stale');
+  const before = itemCounts(current.profile);
   const bad = sellItems(current.profile, loadItems(), from);
   if (bad) return fail(c, 'invalid', bad);
-  const res = await writeProfile(
-    db,
-    account,
-    current.version,
-    current.profile,
-    'vendor-sell',
-  ).run();
-  if (!res.meta.changes) return fail(c, 'stale');
+  // What went, by item, for the board: what's fewer than before.
+  const after = itemCounts(current.profile);
+  const sold = [...before]
+    .map(([item, n]) => [item, n - (after.get(item) ?? 0)] as const)
+    .filter(([, n]) => n > 0);
+  const [res] = await db.batch([
+    writeProfile(db, account, current.version, current.profile, 'vendor-sell'),
+    ...sold.map(([item, n]) => vendorEvent(db, account, current.version, 'sold', item, n)),
+  ]);
+  if (!res?.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));
 });
 
@@ -98,7 +121,20 @@ vendors.post('/:id/buy', async (c) => {
     times as number,
   );
   if (bad) return fail(c, 'invalid', bad);
-  const res = await writeProfile(db, account, current.version, profile, 'vendor-buy').run();
-  if (!res.meta.changes) return fail(c, 'stale');
+  // Which offer, for the board: by vendor, its place in the list and its item, since
+  // offers have no ids and a list can be reordered.
+  const offer = raw.offer as number;
+  const [res] = await db.batch([
+    writeProfile(db, account, current.version, profile, 'vendor-buy'),
+    vendorEvent(
+      db,
+      account,
+      current.version,
+      'offer',
+      `${vendor.id}/${offer}/${vendor.sells[offer]!.item}`,
+      times as number,
+    ),
+  ]);
+  if (!res?.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));
 });

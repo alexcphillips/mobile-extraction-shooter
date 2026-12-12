@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadContent } from './content/format';
 import { STARTING_KIT_FORMAT } from './content/starting-kits';
-import { addItem, countOf, createGrid } from './inventory/grid';
+import { addItem, countOf, createGrid, placeAt } from './inventory/grid';
 import {
   PROFILE,
   PROFILE_FORMAT,
@@ -9,6 +9,8 @@ import {
   itemGained,
   newProfile,
   settleHangarSpace,
+  stashPageHeights,
+  STASH_TOP,
   STASH_MODULE,
   type Profile,
 } from './profile';
@@ -30,6 +32,13 @@ const kit = loadContent(
   },
   'test.json',
 );
+
+/** An ammo case (category page), as a quest reward will give one. */
+function ammoCase() {
+  const g = createGrid(10, 10);
+  g.only = 'ammo' as const;
+  return g;
+}
 
 function profile(): Profile {
   return loadContent(PROFILE_FORMAT, JSON.parse(JSON.stringify(newProfile(items, kit))), 'p');
@@ -265,11 +274,11 @@ describe('the stash', () => {
 
   it('sends a double-tap to the page shown, then the others', () => {
     const p = profile();
-    p.hangar[STASH_MODULE] = 1;
-    settleHangarSpace(items, p);
+    // The stash's one page, and an ammo case as the second tab.
+    p.stash.push(ammoCase());
     const s = openStash(p);
-    // Page 2 shown and full: the helmet goes to page 1.
-    while (addItem(items, p.stash[1]!, createItem(items, 'watch')) === 0);
+    // The case shown and full: the helmet goes to page 1.
+    while (addItem(items, p.stash[1]!, createItem(items, 'round', 100)) === 0);
     expect(
       applyStash(s, items, {
         type: 'quick',
@@ -278,16 +287,17 @@ describe('the stash', () => {
       }),
     ).toBe(true);
     expect(countOf(p.stash[0]!, 'helmet')).toBe(1);
-    // A stack split across pages: 60 rounds with room for 20 on page 2 and the rest on 1.
+    // A stack split across pages: room for some on the case and the rest on the page.
     p.stash[1]!.items.splice(-1, 1);
     const rounds = p.gear.pockets.items.findIndex((g) => g.item.item === 'round');
     const n = p.gear.pockets.items[rounds]!.item.count;
     p.stash[1]!.items.push({
       x: PROFILE.stash[0] - 1,
-      y: PROFILE.stash[1] - 1,
+      y: p.stash[1]!.h - 1,
       rotated: false,
       item: createItem(items, 'round', 40),
     });
+    const before = countOf(p.stash[1]!, 'round') + countOf(p.stash[0]!, 'round');
     applyStash(
       s,
       items,
@@ -298,7 +308,7 @@ describe('the stash', () => {
       },
       1,
     );
-    expect(countOf(p.stash[1]!, 'round') + countOf(p.stash[0]!, 'round')).toBe(40 + n);
+    expect(countOf(p.stash[1]!, 'round') + countOf(p.stash[0]!, 'round')).toBe(before + n);
     expect(countOf(p.gear.pockets, 'round')).toBe(0);
     // And dragged from page 2 to page 1, as on any loot container.
     const at = p.stash[1]!.items.findIndex((g) => g.item.item === 'round');
@@ -309,35 +319,38 @@ describe('the stash', () => {
         to: { ...stash, x: PROFILE.stash[0] - 1, y: 0, rotated: false },
       }),
     ).toBe(true);
-    expect(checkProfile(items, p)).toBeNull();
+    // Nothing unlocks cases yet (quest rewards will): only that is wrong.
+    expect(checkProfile(items, p)).toMatch(/category pages/);
   });
 
   it('moves part of a stack by double-tap, on to the next page when one is full', () => {
     const p = profile();
-    p.hangar[STASH_MODULE] = 1;
-    settleHangarSpace(items, p);
+    // The stash's one page, and an ammo case as the second tab.
+    p.stash.push(ammoCase());
     const s = openStash(p);
-    // Page 2 full, with room for 10 more rounds on its last stack.
-    while (addItem(items, p.stash[1]!, createItem(items, 'watch')) === 0);
+    // The case full, with room for 10 more rounds on its last stack.
+    while (addItem(items, p.stash[1]!, createItem(items, 'round', 100)) === 0);
     p.stash[1]!.items.splice(-1, 1);
     p.stash[1]!.items.push({
       x: PROFILE.stash[0] - 1,
-      y: PROFILE.stash[1] - 1,
+      y: p.stash[1]!.h - 1,
       rotated: false,
       item: createItem(items, 'round', 90),
     });
+    const inCase = countOf(p.stash[1]!, 'round');
     const rounds = p.gear.pockets.items.findIndex((g) => g.item.item === 'round');
     const from = { owner: self, grid: 'pockets', index: rounds, item: 'round' } as const;
     expect(applyStash(s, items, { type: 'quick', from, to: stashOwner(1), count: 30 }, 1)).toBe(
       true,
     );
     expect(countOf(p.gear.pockets, 'round')).toBe(30);
-    expect(countOf(p.stash[1]!, 'round')).toBe(100);
+    expect(countOf(p.stash[1]!, 'round')).toBe(inCase + 10);
     expect(countOf(p.stash[0]!, 'round')).toBe(20);
     expect(applyStash(s, items, { type: 'split', at: from, count: 10 })).toBe(true);
     expect(countOf(p.gear.pockets, 'round')).toBe(30);
     expect(p.gear.pockets.items.filter((g) => g.item.item === 'round')).toHaveLength(2);
-    expect(checkProfile(items, p)).toBeNull();
+    // Nothing unlocks cases yet (quest rewards will): only that is wrong.
+    expect(checkProfile(items, p)).toMatch(/category pages/);
   });
 
   it('moves items in and out of a backpack stored in the stash', () => {
@@ -408,36 +421,37 @@ describe('the stash', () => {
 });
 
 describe('stash pages', () => {
-  it('come one a Stash level, up to the last, before the category pages', () => {
+  it('grows by rows a Stash level, up to the one full page', () => {
     const p = profile();
-    expect(p.stash).toHaveLength(1);
-    for (let level = 1; level <= PROFILE.maxPages - 1; level++) {
+    const heights = () => p.stash.map((g) => g.h);
+    expect(heights()).toEqual([PROFILE.stashRows[0]]);
+    const marker = createItem(items, 'watch');
+    placeAt(items, p.stash[0]!, marker, 9, 13, false);
+    for (let level = 1; level <= STASH_TOP; level++) {
       p.hangar[STASH_MODULE] = level;
-      // A level's page is missing until it's settled (the upgrade does that).
-      expect(checkProfile(items, p)).toMatch(/stash pages/);
+      // A level's rows are missing until it's settled (the upgrade does that).
+      expect(checkProfile(items, p)).toMatch(/stash page/);
       settleHangarSpace(items, p);
       expect(checkProfile(items, p)).toBeNull();
+      expect(heights()).toEqual(stashPageHeights(level));
+      expect(heights().reduce((a, b) => a + b, 0)).toBe(PROFILE.stashRows[level]);
     }
-    // Stash 3 has the category pages too, after the plain ones.
-    expect(p.stash.map((g) => g.only ?? null)).toEqual([
-      null,
-      null,
-      null,
-      null,
-      'guns',
-      'ammo',
-      'meds',
-    ]);
-    // A level past the last page gives no more.
-    p.hangar[STASH_MODULE] = PROFILE.maxPages + 2;
+    // Growing moves nothing.
+    expect(p.stash[0]!.items.find((g) => g.item === marker)).toMatchObject({ x: 9, y: 13 });
+    expect(heights()).toEqual([40]);
+    // A level past the top gives no more.
+    p.hangar[STASH_MODULE] = STASH_TOP + 2;
     settleHangarSpace(items, p);
-    expect(p.stash.filter((g) => !g.only)).toHaveLength(PROFILE.maxPages);
-    // One more than the level gives is refused, as is one fewer.
-    p.hangar[STASH_MODULE] = PROFILE.maxPages - 1;
+    expect(heights()).toEqual([40]);
+    // One more page than the level gives is refused, as is one fewer, or a taller one.
     p.stash.unshift(createGrid(PROFILE.stash[0], PROFILE.stash[1], true));
     expect(checkProfile(items, p)).toMatch(/stash pages/);
     p.stash.splice(0, 2);
     expect(checkProfile(items, p)).toMatch(/stash pages/);
+    // A page taller than the level gives.
+    p.stash.push(createGrid(PROFILE.stash[0], PROFILE.stash[1], true));
+    p.hangar[STASH_MODULE] = 1;
+    expect(checkProfile(items, p)).toMatch(/stash page 1: must be 10×16/);
   });
 
   it('turns an old one-grid stash into the first page', () => {

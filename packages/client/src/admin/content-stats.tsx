@@ -1,7 +1,9 @@
 import { objectiveText } from '@mes/shared';
 import { useState, type ReactNode } from 'react';
 import type { ContentStats, HangarStat, MapStat, QuestStat } from '../../../server/src/board-types';
-import { clock, percent, plural, useBoard, usePoll } from './api';
+import { clock, percent, plural, shortCash, useBoard, usePoll } from './api';
+import { Stat } from './bits';
+import { MapHeat } from './map-heat';
 import { ShareBars } from './charts';
 
 /*
@@ -23,7 +25,7 @@ export function ContentPage(): ReactNode {
       {s.maps.length === 0 ? (
         <p className="empty">No raids in that time.</p>
       ) : (
-        <div className="columns">
+        <div className="stack">
           {s.maps.map((m) => (
             <MapCard key={m.raid} m={m} />
           ))}
@@ -163,51 +165,89 @@ function hoursText(h: number): string {
 function MapCard({ m }: { m: MapStat }): ReactNode {
   const { content } = useBoard();
   const raid = content.raids.find((r) => r.id === m.raid);
+  const v = m.value;
+  const signed = (n: number | null): string =>
+    n === null ? '–' : `${n < 0 ? '−' : '+'}${shortCash(Math.abs(n))}`;
   return (
-    <section className="panel">
-      <div className="panel-head">
-        <h2>{raid?.name ?? m.raid}</h2>
-        <span className="muted">
-          {plural(m.raids, 'raid')}, {plural(m.players, 'player')}
-        </span>
+    <section className="panel map-card">
+      <div className="map-card-facts">
+        <div className="panel-head">
+          <h2>{raid?.name ?? m.raid}</h2>
+          <span className="muted">
+            {plural(m.raids, 'raid')}, {plural(m.players, 'player')}
+          </span>
+        </div>
+        <div className="stats">
+          <Stat name="Survived" value={percent(m.extracted, m.raids)} />
+          <Stat name="Killed" value={percent(m.killed, m.raids)} />
+          <Stat name="Missing" value={percent(m.mia, m.raids)} />
+          <Stat name="Average raid" value={clock(m.seconds)} />
+          <Stat name="Kills a raid" value={m.kills} />
+        </div>
+        <h4 className="card-sub">
+          What a raid is worth{' '}
+          <small className="muted">
+            {v.raids ? `average of ${plural(v.raids, 'raid')}, at vendor prices` : ''}
+          </small>
+        </h4>
+        {v.raids === 0 ? (
+          <p className="muted">Recorded for raids from this build on.</p>
+        ) : (
+          <div className="stats">
+            <Stat name="Taken in" value={shortCash(v.in)} />
+            <Stat name="Brought out" value={shortCash(v.out)} />
+            <Stat name="Of it found in raid" value={shortCash(v.found)} />
+            <Stat
+              name="Got out: gain"
+              value={signed(v.extracted)}
+              title="Brought out less taken in, for raids they got out of"
+            />
+            <Stat
+              name="Died: loss"
+              value={signed(v.died)}
+              title="Brought out less taken in, for raids they died in or went missing"
+            />
+          </div>
+        )}
+        <h4 className="card-sub">Ways out used</h4>
+        {m.exits.length ? (
+          <ShareBars
+            rows={m.exits.map((x) => ({ name: x.id.replace(/-/g, ' '), n: x.n }))}
+            of={m.extracted}
+          />
+        ) : (
+          <p className="muted">None yet.</p>
+        )}
+        <h4 className="card-sub">What ended raids</h4>
+        {m.deaths.length ? (
+          <ShareBars
+            rows={m.deaths.map((x) => ({ name: x.detail, n: x.n }))}
+            of={m.killed + m.mia}
+          />
+        ) : (
+          <p className="muted">Nothing yet.</p>
+        )}
+        {m.spawns.some((x) => x.early > 0) && (
+          <>
+            <h4 className="card-sub">Spawns with early deaths</h4>
+            <ul className="lines">
+              {m.spawns
+                .filter((x) => x.early > 0)
+                .slice(0, 6)
+                .map((x) => (
+                  <li key={x.spawn}>
+                    <span>{x.spawn}</span>
+                    <span className="num">
+                      {x.early} of {plural(x.raids, 'raid')}{' '}
+                      <small className="muted">{percent(x.early, x.raids)}</small>
+                    </span>
+                  </li>
+                ))}
+            </ul>
+          </>
+        )}
       </div>
-      <div className="stats">
-        <div className="stat">
-          <span>Survived</span>
-          <b>{percent(m.extracted, m.raids)}</b>
-        </div>
-        <div className="stat">
-          <span>Killed</span>
-          <b>{percent(m.killed, m.raids)}</b>
-        </div>
-        <div className="stat">
-          <span>Missing</span>
-          <b>{percent(m.mia, m.raids)}</b>
-        </div>
-        <div className="stat">
-          <span>Average raid</span>
-          <b>{clock(m.seconds)}</b>
-        </div>
-        <div className="stat">
-          <span>Kills a raid</span>
-          <b>{m.kills}</b>
-        </div>
-      </div>
-      <h4 className="card-sub">Ways out used</h4>
-      {m.exits.length ? (
-        <ShareBars
-          rows={m.exits.map((x) => ({ name: x.id.replace(/-/g, ' '), n: x.n }))}
-          of={m.extracted}
-        />
-      ) : (
-        <p className="muted">None yet.</p>
-      )}
-      <h4 className="card-sub">What ended raids</h4>
-      {m.deaths.length ? (
-        <ShareBars rows={m.deaths.map((x) => ({ name: x.detail, n: x.n }))} of={m.killed + m.mia} />
-      ) : (
-        <p className="muted">Nothing yet.</p>
-      )}
+      <MapHeat m={m} />
     </section>
   );
 }

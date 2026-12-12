@@ -363,8 +363,36 @@ export interface QuestStat {
   hours: number | null;
 }
 
+/** Where a raid ended on its map. */
+export interface MapPoint {
+  x: number;
+  y: number;
+  z: number;
+  outcome: 'extracted' | 'killed' | 'mia';
+  /** Seconds into the raid. */
+  seconds: number;
+}
+
 export interface MapStat {
   raid: string;
+  /** The map it's played on, to draw. */
+  map: string;
+  /** Where raids ended, for those that said (raids from this build on). */
+  points: MapPoint[];
+  /** For each spawn: raids from it, and deaths in their first two minutes. */
+  spawns: { spawn: string; raids: number; early: number }[];
+  /**
+   * Averages over raids whose worth was recorded: gear taken in, what came out (after the
+   * outcome, less a paid exit) and of that what was found in raid. By outcome too.
+   */
+  value: {
+    raids: number;
+    in: number;
+    out: number;
+    found: number;
+    extracted: number | null;
+    died: number | null;
+  };
   raids: number;
   players: number;
   extracted: number;
@@ -409,7 +437,20 @@ export interface ItemStat {
   market: { each: number; sold: number } | null;
 }
 
+/** A vendor offer's use over the recent days; index is its place in the vendor's list then. */
+export interface OfferStat {
+  vendor: string;
+  index: number;
+  item: string;
+  bought: number;
+  purchases: number;
+  players: number;
+}
+
 export interface Economy {
+  /** Vendor offers bought, and items sold to vendors (count and players), over the days. */
+  offers: OfferStat[];
+  sold: { item: string; count: number; players: number }[];
   /** Money held by every player now. */
   held: number;
   days: { at: number; in: number; out: number }[];

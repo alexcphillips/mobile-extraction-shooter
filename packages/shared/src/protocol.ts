@@ -128,6 +128,14 @@ export interface HangarRequest {
 }
 
 /**
+ * Turning in one item towards a Hangar module's next level (2026-12-12), as many as the
+ * stash has up to what it needs: POST /api/hangar/:id/turn-in.
+ */
+export interface TurnInRequest extends HangarRequest {
+  item: string;
+}
+
+/**
  * POST /api/admin/give: puts `count` new items into the stash, page `page` first, free.
  * Only on the dev server (`wrangler dev` sets ADMIN); elsewhere the route isn't there.
  */
@@ -173,6 +181,9 @@ export interface EndRaidRequest {
   keepGear?: boolean;
   /** How the raid ran on the device, for the admin board (RaidPerf). */
   perf?: RaidPerf;
+  /** The spawn it started from, by id, and where the player was when it ended (x, y, z): for the admin board's maps. */
+  spawn?: string;
+  at?: [number, number, number];
 }
 
 /** How a raid ran on the player's device: kept with its result, for the admin board. */

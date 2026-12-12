@@ -46,6 +46,8 @@ Each feature doc gets written in its own session: read the code for that feature
 - ☑ [vendors-and-quests](features/vendors-and-quests.md): vendors, barters, rep and levels, quests, XP
 - ☑ [market](features/market.md): the player market: listing, buying, escrow and collecting, and its transactions
 - ◐ [admin-board](features/admin-board.md): the owner's board: player changes, what the game records for it, and its pages
+- ◐ [monitoring](features/monitoring.md): errors and crashes on devices, the raid server's health, costs and quotas, integrity, alerts (started: the rules; the work is roadmap MO-1–MO-6)
+  - ◐ [morning-report](features/morning-report.md): the owner's daily report by email and phone (started: the rules; built in MO-4)
 - ☐ **hangar**: the base between raids
 - ☐ **profile-and-server**: accounts, saves, wipes, social, admin
 - ☐ **coop**: host, sync, party

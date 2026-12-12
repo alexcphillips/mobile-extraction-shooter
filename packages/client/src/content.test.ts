@@ -13,6 +13,9 @@ import {
   createRng,
   createWeaponStats,
   itemDef,
+  newProfile,
+  PROFILE,
+  STASH_MODULE,
   equipLoadout,
   exposedSpawns,
   SCAV_WAVES,
@@ -30,11 +33,13 @@ import {
   checkLootContainers,
   itemOrigins,
   loadEnemies,
+  loadHangar,
   loadItems,
   loadLootTables,
   loadMap,
   loadQuests,
   loadRaid,
+  loadStartingKit,
   loadVendors,
   mapIds,
   raidIds,
@@ -270,6 +275,15 @@ describe('content', () => {
         ).toBeLessThanOrEqual(kit.value / kit.points);
       }
     }
+  });
+
+  it('every starting kit fits the first stash page (newProfile throws if not)', () => {
+    for (const id of ['new-player', 'tutorial'])
+      expect(newProfile(loadItems(), loadStartingKit(id)).stash[0]!.h).toBe(PROFILE.stashRows[0]);
+  });
+
+  it('the Stash module has a level for each step of PROFILE.stashRows', () => {
+    expect(loadHangar().get(STASH_MODULE)!.levels).toHaveLength(PROFILE.stashRows.length - 1);
   });
 
   it('quests load, and their vendors, items and markers exist', () => {

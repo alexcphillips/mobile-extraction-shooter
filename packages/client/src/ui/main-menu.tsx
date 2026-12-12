@@ -4,10 +4,9 @@ import {
   itemSize,
   pickHost,
   sortGrid,
-  plainPages,
   sortToCategoryPages,
-  PROFILE,
   STASH_MODULE,
+  STASH_TOP,
   openStash,
   quickEquip,
   stashOwner,
@@ -561,6 +560,15 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
             refused(`The ${m.name} wasn't upgraded`),
           )
         }
+        onTurnIn={(m, item) => {
+          const name = opts.items.get(item)?.name ?? item;
+          return saver
+            .turnIn(m.id, item)
+            .then(
+              (r) => reopen(r, startPage, `Turned in ${name} for the ${m.name}.`),
+              refused(`${name} wasn't turned in`),
+            );
+        }}
       />
     );
   }
@@ -971,8 +979,6 @@ function StashPage({
   }, [toast]);
   const hit = searcher(items, query, category);
   const hits = stash.profile.stash.map((page) => (hit ? countHits(page, hit) : 0));
-  // Each Stash module level gives the next page (H4); the + shows that upgrade.
-  const plain = plainPages(stash.profile);
   /** Leaving the stash: auto sort puts loose items onto their category pages first (H4). */
   const close = (): void => {
     let changed = sortToCategoryPages(items, stash.profile);
@@ -1091,14 +1097,14 @@ function StashPage({
         );
       })}
       {/*
-        The next page: a + that opens the Hangar on the Stash module, whose next level
-        gives it (the user's call). After the plain pages, before the category ones.
+        More rows: a + that opens the Hangar on the Stash module, whose levels give them
+        (the user's call). After the plain pages, before the category ones.
       */}
-      {onUpgradePage && plain < PROFILE.maxPages && (
+      {onUpgradePage && (stash.profile.hangar[STASH_MODULE] ?? 0) < STASH_TOP && (
         <button
           className="stash-buy"
-          title={`Page ${plain + 1} comes with Stash module level ${plain} (Hangar)`}
-          aria-label={`Page ${plain + 1}: see the Stash module in the Hangar`}
+          title="More stash rows come with Stash module levels (Hangar)"
+          aria-label="More stash rows: see the Stash module in the Hangar"
           onClick={() => {
             close();
             onUpgradePage();

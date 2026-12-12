@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { loadContent } from './content/format';
 import { STARTING_KIT_FORMAT } from './content/starting-kits';
 import { noAttachments } from './content/items';
-import { addItem, isFree, placeAt } from './inventory/grid';
+import { addItem, createGrid, isFree, placeAt } from './inventory/grid';
 import {
   PROFILE_FORMAT,
+  PROFILE,
   PROFILE_FORMAT_VERSION,
   checkProfile,
   countItems,
@@ -16,12 +17,10 @@ import {
   settleFits,
   settleGuns,
   settlePockets,
-  settleStash,
   settleHangarSpace,
   sortToCategoryPages,
   vaultShape,
   vaultCells,
-  STASH_MODULE,
   SECURE_LOCKER,
   type Profile,
 } from './profile';
@@ -526,68 +525,55 @@ describe('settleHangarSpace (H4)', () => {
     expect(checkProfile(items, p)).toMatch(/vault: must be 2×2 with 1 locked/);
   });
 
-  it('adds the category pages at Stash level 3, once, and checks them', () => {
+  it('takes away a category page nothing unlocks, moving its items onto the plain pages', () => {
     const p = profile();
-    p.hangar[STASH_MODULE] = 3;
-    expect(checkProfile(items, p)).toMatch(/stash pages/);
-    settleHangarSpace(items, p);
-    settleHangarSpace(items, p);
-    // After the plain pages Stash 3 gives.
-    expect(p.stash.map((g) => g.only ?? null)).toEqual([
-      null,
-      null,
-      null,
-      null,
-      'guns',
-      'ammo',
-      'meds',
-    ]);
-    expect(checkProfile(items, p)).toBeNull();
-    // Only their kinds go in.
-    expect(addItem(items, p.stash[5]!, createItem(items, 'round', 30))).toBe(0);
-    expect(addItem(items, p.stash[5]!, createItem(items, 'watch'))).toBe(1);
-    p.stash[6]!.items.push({ x: 0, y: 0, rotated: false, item: createItem(items, 'watch') });
-    expect(checkProfile(items, p)).toMatch(/can't go in stash page 7/);
-    p.stash[6]!.items = [];
-    // Not dropped, nor swapped about.
-    p.stash.splice(4, 1);
+    const ammo = createGrid(10, 10);
+    ammo.only = 'ammo';
+    addItem(items, ammo, createItem(items, 'round', 30));
+    p.stash.push(ammo);
     expect(checkProfile(items, p)).toMatch(/category pages/);
+    settleHangarSpace(items, p);
+    expect(p.stash.map((g) => g.only ?? null)).toEqual([null]);
+    expect(p.stash[0]!.items.some((g) => g.item.item === 'round' && g.item.count === 30)).toBe(
+      true,
+    );
+    expect(checkProfile(items, p)).toBeNull();
+  });
+
+  it('shrinks pages saved taller than the Stash level gives, moving only what hangs off', () => {
+    const p = profile();
+    // As saved while page 1 was 10×20.
+    const page = p.stash[0]!;
+    page.h = 20;
+    placeAt(items, page, createItem(items, 'watch'), 8, 5, false);
+    placeAt(items, page, createItem(items, 'watch'), 0, 18, false);
+    expect(checkProfile(items, p)).toMatch(/stash page 1/);
+    settleHangarSpace(items, p);
+    expect([page.w, page.h]).toEqual([10, PROFILE.stashRows[0]]);
+    expect(page.items.filter((g) => g.item.item === 'watch')).toHaveLength(2);
+    expect(page.items.find((g) => g.item.item === 'watch')).toMatchObject({ x: 8, y: 5 });
+    expect(checkProfile(items, p)).toBeNull();
   });
 
   it('auto sort moves loose items onto their category page, topping up stacks', () => {
     const p = profile();
-    p.hangar[STASH_MODULE] = 3;
-    settleHangarSpace(items, p);
+    // Nothing unlocks category pages yet (quest rewards will): added by hand here.
+    for (const c of PROFILE.categoryPages) {
+      const g = createGrid(c.size[0], c.size[1]);
+      g.only = c.only;
+      p.stash.push(g);
+    }
     const page = p.stash[0]!;
     page.items = [];
     addItem(items, page, createItem(items, 'round', 40));
     addItem(items, page, createItem(items, 'bandage'));
     addItem(items, page, createItem(items, 'watch'));
-    addItem(items, p.stash[5]!, createItem(items, 'round', 30));
+    addItem(items, p.stash[2]!, createItem(items, 'round', 30));
     expect(sortToCategoryPages(items, p)).toBe(true);
     expect(page.items.map((g) => g.item.item)).toEqual(['watch']);
-    expect(p.stash[5]!.items.reduce((n, g) => n + g.item.count, 0)).toBe(70);
-    expect(p.stash[6]!.items.map((g) => [g.item.item, g.item.count])).toEqual([['bandage', 1]]);
+    expect(p.stash[2]!.items.reduce((n, g) => n + g.item.count, 0)).toBe(70);
+    expect(p.stash[3]!.items.map((g) => [g.item.item, g.item.count])).toEqual([['bandage', 1]]);
     expect(sortToCategoryPages(items, p)).toBe(false);
-    expect(checkProfile(items, p)).toBeNull();
-  });
-});
-
-describe('settleStash', () => {
-  it('reshapes a page saved at an old size, moving only what hangs off', () => {
-    const p = profile();
-    // As saved while pages were 9×30.
-    const page = p.stash[0]!;
-    page.w = 9;
-    page.h = 30;
-    placeAt(items, page, createItem(items, 'watch'), 8, 5, false);
-    placeAt(items, page, createItem(items, 'watch'), 0, 25, false);
-    expect(checkProfile(items, p)).toMatch(/stash page 1/);
-    settleStash(items, p.stash);
-    expect([page.w, page.h]).toEqual([10, 20]);
-    expect(page.items.filter((g) => g.item.item === 'watch')).toHaveLength(2);
-    expect(page.items.find((g) => g.item.item === 'watch')).toMatchObject({ x: 8, y: 5 });
-    expect(checkProfile(items, p)).toBeNull();
   });
 });
 

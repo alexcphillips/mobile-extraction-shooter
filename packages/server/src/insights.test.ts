@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { makeBoard } from './board';
 import type { ContentStats, Economy, Engagement, PlayerRow } from './board-types';
 import { CLIENT_ERRORS, errorKey } from './client-errors';
+import { vendorDef } from './content';
 import { TestClient } from './test/client';
 import { testEnv } from './test/d1';
 
@@ -136,5 +137,59 @@ describe('the Content and Economy pages', () => {
     expect(e.items.length).toBeGreaterThan(0);
     expect(e.items[0]).toMatchObject({ players: 1 });
     expect(e.held).toBeGreaterThanOrEqual(0);
+  });
+
+  it('puts raids on their map, with their spawn and what they were worth', async () => {
+    const { env, ana, get } = await setUp();
+    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
+      how: 'killed',
+      gear: started.profile.gear,
+      seconds: 40,
+      kills: 0,
+      detail: 'scav',
+      spawn: 'north-gate',
+      at: [12.34, 1, -56.78],
+    });
+    const row = await env.DB.prepare('SELECT worth_in, worth_out, found_out FROM raids').first<{
+      worth_in: number;
+      worth_out: number;
+      found_out: number;
+    }>();
+    expect(row!.worth_in).toBeGreaterThan(0);
+    // Killed: the knife and the vault come out, nothing found.
+    expect(row!.worth_out).toBeLessThan(row!.worth_in);
+    expect(row!.found_out).toBe(0);
+    const m = (await get<ContentStats>('/content-stats')).maps[0]!;
+    expect(m.map).toBe('port');
+    expect(m.points).toEqual([{ x: 12.3, y: 1, z: -56.8, outcome: 'killed', seconds: 40 }]);
+    expect(m.spawns).toEqual([{ spawn: 'north-gate', raids: 1, early: 1 }]);
+    expect(m.value).toMatchObject({ raids: 1, extracted: null });
+    expect(m.value.died).toBe(row!.worth_out - row!.worth_in);
+  });
+
+  it('counts vendor offers bought and items sold, only when they go through', async () => {
+    const { ana, get } = await setUp();
+    const medic = vendorDef('medic')!;
+    const bandage = medic.sells.findIndex((o) => o.item === 'bandage');
+    await ana.setMoney(100_000);
+    let me = await ana.ok('GET', '/profile');
+    me = await ana.ok('POST', '/vendors/medic/buy', {
+      version: me.version,
+      offer: bandage,
+      times: 3,
+    });
+    // A stale retry buys nothing, and counts nothing.
+    await ana.fails('POST', '/vendors/medic/buy', { version: me.version - 1, offer: bandage });
+    const helmet = me.profile.gear.helmet!;
+    await ana.ok('POST', '/vendors/sell', {
+      version: me.version,
+      from: [{ owner: { kind: 'self' }, slot: 'helmet', item: helmet.item }],
+    });
+    const e = await get<Economy>('/economy');
+    expect(e.offers).toEqual([
+      { vendor: 'medic', index: bandage, item: 'bandage', bought: 3, purchases: 1, players: 1 },
+    ]);
+    expect(e.sold).toContainEqual({ item: helmet.item, count: 1, players: 1 });
   });
 });

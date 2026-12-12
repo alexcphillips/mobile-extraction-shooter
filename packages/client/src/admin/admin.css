@@ -1585,3 +1585,38 @@ progress::-webkit-progress-value {
   background: var(--bg);
   border-radius: 4px;
 }
+
+/* Content: a map's card with its picture (map-heat.tsx) */
+
+.map-card {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(0, 1.3fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.map-heat {
+  display: grid;
+  gap: 8px;
+}
+
+.map-heat-svg {
+  width: 100%;
+  max-height: 640px;
+  aspect-ratio: 1;
+  background: var(--bg);
+  border-radius: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@media (max-width: 1000px) {
+  .map-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

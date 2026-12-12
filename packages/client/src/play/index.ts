@@ -1194,6 +1194,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         investigated,
         ...(record ? { record } : {}),
         ...(cheats.keepGear ? { keepGear: true } : {}),
+        spawn: spawn.id,
+        at: [player.x, player.y, player.z],
         ...(perf
           ? {
               perf: {

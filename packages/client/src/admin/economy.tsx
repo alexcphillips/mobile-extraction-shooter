@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import type { Economy, ItemStat } from '../../../server/src/board-types';
+import type { VendorOffer } from '@mes/shared';
+import type { Economy, ItemStat, OfferStat } from '../../../server/src/board-types';
 import { cash, shortCash, useBoard, usePoll } from './api';
 import { Stat } from './bits';
 import { DayBars } from './charts';
@@ -87,6 +88,8 @@ export function EconomyPage(): ReactNode {
           {e.reasons.length === 0 && <p className="muted">Nothing recorded yet.</p>}
         </section>
       </div>
+      <h2 className="section-title">Vendors, last {e.days.length} days</h2>
+      <Vendors e={e} />
       <h2 className="section-title">Items</h2>
       <Items items={e.items} />
     </div>
@@ -180,6 +183,115 @@ function Items({ items: list }: { items: readonly ItemStat[] }): ReactNode {
           </tbody>
         </table>
       </div>
+    </section>
+  );
+}
+
+/**
+ * Each vendor's offers by how often they were bought, the never-bought flagged, and what
+ * players sell to vendors most. An offer is matched by its place in the list and its item,
+ * else by its item, since a list can be reordered.
+ */
+function Vendors({ e }: { e: Economy }): ReactNode {
+  const { content, items } = useBoard();
+  const name = (id: string): string => items.get(id)?.name ?? id;
+  return (
+    <div className="columns">
+      {content.vendors.map((v) => {
+        const used = e.offers.filter((o) => o.vendor === v.id);
+        // Each record counts once: its own place first, then an offer of its item left over.
+        const claimed = new Set<OfferStat>();
+        const exact = v.sells.map((offer, index) => {
+          const stat = used.find((o) => o.index === index && o.item === offer.item);
+          if (stat) claimed.add(stat);
+          return stat;
+        });
+        const rows = v.sells.map((offer, index) => {
+          let stat = exact[index];
+          if (!stat) {
+            stat = used.find((o) => !claimed.has(o) && o.item === offer.item);
+            if (stat) claimed.add(stat);
+          }
+          return { offer, index, stat };
+        });
+        rows.sort((a, b) => (b.stat?.bought ?? 0) - (a.stat?.bought ?? 0));
+        const never = rows.filter((r) => !r.stat).length;
+        return <VendorCard key={v.id} name={v.name} rows={rows} never={never} />;
+      })}
+      <section className="panel">
+        <h2>Sold to vendors most</h2>
+        {e.sold.length === 0 ? (
+          <p className="muted">Nothing yet.</p>
+        ) : (
+          <ul className="lines">
+            {e.sold.slice(0, 20).map((x) => (
+              <li key={x.item}>
+                <span>{name(x.item)}</span>
+                <span className="num">
+                  {x.count.toLocaleString('en')} <small className="muted">by {x.players}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}
+
+/** How many of a vendor's offers show before "show all". */
+const OFFERS_SHOWN = 8;
+
+function VendorCard({
+  name,
+  rows,
+  never,
+}: {
+  name: string;
+  rows: { offer: VendorOffer; index: number; stat: OfferStat | undefined }[];
+  never: number;
+}): ReactNode {
+  const { items } = useBoard();
+  const [all, setAll] = useState(false);
+  const shown = all ? rows : rows.filter((r) => r.stat).slice(0, OFFERS_SHOWN);
+  return (
+    <section className="panel">
+      <div className="panel-head">
+        <h2>{name}</h2>
+        <span className="muted">
+          {never ? `${never} of ${rows.length} never bought` : 'every offer bought'}
+        </span>
+      </div>
+      {shown.length === 0 && <p className="muted">Nothing bought yet.</p>}
+      <ul className="lines">
+        {shown.map(({ offer, index, stat }) => (
+          <li key={index} className={stat ? '' : 'muted'}>
+            <span>
+              {items.get(offer.item)?.name ?? offer.item}
+              {offer.count && offer.count > 1 ? ` × ${offer.count}` : ''}
+              {offer.barter && <small className="muted"> barter</small>}
+              {offer.level && offer.level > 1 && (
+                <small className="muted"> level {offer.level}</small>
+              )}
+            </span>
+            <span className="num">
+              {stat ? (
+                <>
+                  {stat.bought.toLocaleString('en')}{' '}
+                  <small className="muted">by {stat.players}</small>
+                </>
+              ) : (
+                'never'
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {rows.length > shown.length || all ? (
+        <button className="quiet" onClick={() => setAll(!all)}>
+          {all ? 'Show the most bought' : `Show all ${rows.length} offers`}
+        </button>
+      ) : null}
     </section>
   );
 }

@@ -296,10 +296,22 @@ The user's brief: **a few dollars** for extra vault squares, an extra stash page
 ## Quests (planned 2026-11-13 with the user; re-planned 2026-12-09)
 Every vendor's six-quest chain is written (QC-1 to QC-6). Rules: features/vendors-and-quests.md (Quests, Quest chains, Objectives). Quests are rewritten in place, never migrated.
 
+- [ ] **Category pages (cases) as quest rewards** (the user's call): a reward that unlocks one case, one per kind. Guns, Ammo and Meds exist; add Materials, Documents and Treasures (which item categories each takes is to settle with the user), then the rewards. The pages, their checks and auto sort exist (hangar.md → Stash); `categoryPages` in shared profile.ts returns none until a reward sets them. **Read:** hangar.md → The modules, Sizes.
+- [ ] **The stash's + explains cases** (the user's ask): tapping the + by the stash tabs opens a modal on what cases are (one per kind, from quest rewards) and which you have, with the way to more stash rows (the Stash module in the Hangar). **Read:** hangar.md → The modules.
+
 ## Attachments from the user's list (planned with the user)
 The parts, and how to turn their marks into points: [reference/attachment-list.md](reference/attachment-list.md). Rules: [features/weapon-stats.md](features/weapon-stats.md). Each part gets a model in the house style ([props.md](props.md) → item models), a value and a rarity, a place in the `attachments` loot table and an offer at `attachments-vendor`. Delete a slot's section from the list once it's built.
 
 - **Which guns get which slots** *(agreed with the user; adjust in each GM session)*. Foregrip and rear grip: m416, akm, adar, mcx-spear, mpx, ak-74m, aks-74u, rpk-16, saiga-12, scar-h, g3, mp7, m250. Foregrip only (the grip is part of the body): mp5, ump45, k10. Barrel, only where the list has barrels: m416, akm, ak-74m, mp5, mp7, mp-133, saiga-12, aa-12. None of the three: pistols, awm, sv-98, r93, sks, svt-40, pkm, as-val, vss, uzi, uzi-pro, aug-a3, p90.
+
+## Monitoring (planned 2026-12-12 with the user)
+The rules: [features/monitoring.md](features/monitoring.md). Each builds on the admin board's records; the raid server's parts land with their multiplayer sessions in [coop.md](coop.md).
+- [ ] **MO-1. Device gaps.** A raid in progress marked in storage and cleared on a clean exit, reported as a crash at the next launch; WebGL context loss and failed asset or script loads reported; the build and device on every report. *Done when* a tab killed mid-raid shows on the board as a crash on its next launch.
+- [ ] **MO-2. The raid's record.** With C14–C15: one record per raid when its object shuts down (players and AI, duration, how each left, resets, resumes, reconnects, late ticks), and each player's network figures on their result; a board page for them. *Done when* a raid of bots on the deployed server shows there.
+- [ ] **MO-3. Costs and quotas.** A scheduled Worker reads Cloudflare's usage figures: a warning before a free-plan quota runs out, an alert for an object awake longer than a raid can last, and the cost per raid on the board. *Done when* a raid left running past its end raises the alert.
+- [ ] **MO-4. The morning report and right-away emails.** A scheduled Worker (Cron Triggers, free) builds the report in features/morning-report.md from the board's records and emails it each morning in the user's timezone (America/Chicago) by Cloudflare's `send_email` binding to the user's verified address; the right-away emails (trouble, and good news gathered once it comes often) go the same way as they happen. Needs a domain with Email Routing on the account (the user's call, waiting). *Done when* a morning's report reaches the user's inbox with a deliberate new error at its top and the all-clear lines below, and a test sign-up and a second raid each send an email.
+- [ ] **MO-5. Integrity.** With C16 and C21: economy checks (gains no raid or trade could give, one item in two places, market outliers and closed trading rings) and per-player cheat signals, on a board page. *Done when* a scripted duplication and a scripted perfect aimer both show there.
+- [ ] **MO-6. Matchmaking health.** With C18: time waited, humans per raid and lone-human raids per queue, on the board. *Done when* a day of bot queues reads back correctly.
 
 ## After v1 (not scheduled)
 - Competitive PvP raids with strangers and AI fill, phones and PCs together, every raid on a Cloudflare Durable Object. The plan, session by session, is [coop.md](coop.md).

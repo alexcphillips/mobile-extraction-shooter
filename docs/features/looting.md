@@ -11,7 +11,8 @@ _Started from a few settled rules; the rest of this feature gets written in its 
 - Every loot item drops somewhere: it's in at least one loot table, or it's a quest or vendor-only item on purpose.
 - Tables hold what belongs to the place. Cash is not electronics loot.
 - **Fridges hold food and drink, never valuables** *(user's call)*: a top food item (`a5-kuroge-prime-ribeye`) or coffee is a find for a high spot or a shop's stock, not an everyday kitchen.
-- **A bar rolls `bar`, not `fine-wine`** *(user's call)*: `fine-wine` is one mythic bottle (`estate-reserve-cabernet`), so it goes only at a top spot, at a small chance.
+- **A bar rolls `bar`, not `fine-wine`** *(user's call)*: `fine-wine` is the top shelf, for a top spot only. It rolls fine drinks, and its mythic bottle (`estate-reserve-cabernet`) is a rare roll among them, never guaranteed (the user's call), so it stays rarer than Port's other mythics.
+- **`gold-bar` is the most common mythic** *(user's call)*: a Power grid input wanted more than once, so it rolls more often than any other mythic, from the loose jewelry tables (never containers, as below). Check it with `node scripts/loot-report.mjs <map> --items mythic`.
 - **Mythic valuables, and legendary and mythic paintings, are loose loot only** *(user's call)*: never in a container or on a body. Epic and lower paintings may roll in containers.
 - Common items are the floor, not the bulk: a category doesn't need many of them.
 - **No more than 2 filing cabinets in one room** *(user's call)*, and one is usually enough, only in a room where records are kept (an office, a records room), not in every back room or flat. A drawer often holds nothing.

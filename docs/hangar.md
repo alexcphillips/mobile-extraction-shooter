@@ -14,6 +14,8 @@ The player's base between raids: modules you upgrade with loot for stash and vau
 - **Placeholder costs:** every other module's upgrades cost one bandage until the user hand-crafts the costs.
 - **A page of module cards, not a 3D space**, like the vendors page. A static low-poly diorama you tap into (modular and industrial, in the props style) can come later.
 - **Upgrades are instant** (no build timer).
+- **Items go in as you find them** *(user's call)*: each item of the next level's cost has a Turn in button that takes as many as the stash has, up to what's still needed. What's turned in stays towards that level, and Upgrade takes the rest from the stash. So big or rare inputs needn't sit in the stash, and every find is progress through bad runs.
+- **Only the level you're working on** *(user's call)*: its costs are the only ones shown or taken. Later levels list what they unlock, never what they cost, and their items can't be turned in early.
 - **Few modules** (the pillar "short and readable"), more only when something needs them. **No limit on levels** *(user's call)*: a module has as many as it needs, the Power grid included. A level needs the grid at its own level unless it says the power it needs (never less than the level before); the Secure locker uses that for a level per vault cell.
 
 ## Where required items come from
@@ -27,13 +29,16 @@ So a quest or an upgrade never stalls on one unlucky item (the user's ask, 2026-
 | Module | What it does |
 |---|---|
 | **Power grid** | The spine: its level caps every other module's level. No fuel to top up. |
-| **Stash** (`stash`) | Stash space. Each level **gives** the next stash page with the upgrade (no separate purchase; the user's call). The stash's + next to its page tabs opens the Hangar on this module. Later levels unlock **category pages** in place of Tarkov-style cases. |
+| **Stash** (`stash`) | Stash space, a few **rows** a level rather than whole pages (the user's call), so every level is a reachable step. The stash's + next to its page tabs opens the Hangar on this module. **Category pages aren't Stash rewards** (the user's call): they'll be quest rewards. |
 | **Secure locker** | The vault, **2 wide × 1 tall at the start, one more cell a level up to 3×3** (the user's call, 2026-12-11). Its upgrades are the most expensive of every module, Hangar's only money cost. |
 
 ## Sizes (Claude's placeholders until the user balances them)
 All in `PROFILE` (shared `profile.ts`). The starting stash and vault are small on purpose, and the modules grow them.
-- Every plain stash page is **10×20**. Stash module level n gives page n + 1, so level 3 gives the 4th and last page. A profile always has exactly the pages its level gives: the server adds missing ones when it loads or upgrades a profile, and refuses a save with more or fewer.
-- Stash module level 3 also gives three **category pages, Guns, Ammo and Meds, 10×10 each**, free. They hold only their kinds (Guns: guns, melee and attachments; Ammo: rounds and grenades; Meds: meds and repair kits) and no bags.
+- **One tall page** *(user's call)*: the stash is a single page, ten columns wide (two 5-wide guns side by side, and it fits beside the gear on a landscape phone), that scrolls. Cases (category pages) are tabs beside it.
+- **Rows by level** (`PROFILE.stashRows`, the open rows at each level): **a few rows a level, never one, in fewer than ten levels** *(user's call)*, growing towards the top. The page is as tall as its open rows. The Stash module has a level for each step (a content test checks it).
+- **The starting stash is small on purpose**, roomy enough for a new player's kit and a few raids without upgrading, so the first cheap levels matter without the start being cramped. Every starting kit must fit it (a content test checks it).
+- A profile always has exactly the pages and heights its level gives: the server grows or adds them when it loads or upgrades a profile, and refuses a save that differs.
+- **Category pages (cases)** hold only their kinds and no bags, in place of Tarkov-style cases: **one case per kind** *(user's call)*, for weapons, ammo, meds, materials, documents, treasures and the like. The built ones are Guns (guns, melee and attachments), Ammo (rounds and grenades) and Meds (meds and repair kits). Nothing unlocks them until quest rewards do.
 - **Auto sort on close:** leaving the stash moves loose items from the plain pages onto their category page where there's room. With the Sort menu's **Auto sort on close** ticked (off by default, saved in the settings), it then sorts every page by type; a page that wouldn't all fit sorted stays as it was.
 - **The vault grows a cell a level** (`PROFILE.vaults`). The cells not yet bought show as locked in its grid and take nothing, so the player sees what's next. The order passes through every rectangle on the way, **2×2 at 4 cells** (the user's call: never a row of 3 over 1) and 3×2 at 6, and never closes a cell it opened, so an upgrade moves nothing.
 

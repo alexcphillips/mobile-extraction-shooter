@@ -1,5 +1,5 @@
 import { Hono, type Context } from 'hono';
-import { upgradeModule, type Profile } from '@mes/shared';
+import { turnIn, upgradeModule, type Profile } from '@mes/shared';
 import type { AppEnv } from './auth';
 import { hangarModule, loadItems } from './content';
 import { body, fail, isObject } from './errors';
@@ -7,7 +7,7 @@ import { profileResponse, writeProfile } from './profiles';
 
 /*
  * The Hangar between raids (session H1): upgrading a module a level, paid for with plain
- * items from the stash. Names the profile version the client read, like buying, so a
+ * items from the stash, some of them perhaps turned in already. Names the profile version the client read, like buying, so a
  * retry can't upgrade twice. Refused while the gear is in a raid. PUT /api/profile
  * refuses any change to the Hangar. See shared hangar.ts for the rules.
  */
@@ -42,4 +42,13 @@ async function change(
 
 hangar.post('/:id/upgrade', (c) =>
   change(c, (profile) => upgradeModule(profile, loadItems(), hangarModule(c.req.param('id'))!)),
+);
+
+/** Turns in one item towards the next level, as many as the stash has up to what it needs. */
+hangar.post('/:id/turn-in', (c) =>
+  change(c, (profile, raw) =>
+    typeof raw.item === 'string'
+      ? turnIn(profile, loadItems(), hangarModule(c.req.param('id'))!, raw.item)
+      : 'item is required',
+  ),
 );

@@ -1,7 +1,24 @@
 {
   "formatVersion": 1,
   "id": "fine-wine",
-  "name": "Fine wine (loose only)",
+  "name": "Fine drinks (loose only)",
   "rolls": [1, 1],
-  "items": [{ "item": "estate-reserve-cabernet", "weight": 1 }]
+  "items": [
+    {
+      "item": "dark-rum",
+      "weight": 3
+    },
+    {
+      "item": "aged-bourbon",
+      "weight": 4
+    },
+    {
+      "item": "vintage-champagne",
+      "weight": 1.5
+    },
+    {
+      "item": "estate-reserve-cabernet",
+      "weight": 0.85
+    }
+  ]
 }

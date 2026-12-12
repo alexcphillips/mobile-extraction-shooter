@@ -16,7 +16,6 @@ import {
   settleGuns,
   settleHangarSpace,
   settlePockets,
-  settleStash,
   type Profile,
   type ProfileResponse,
 } from '@mes/shared';
@@ -26,13 +25,12 @@ import { body, fail, isObject } from './errors';
 
 /**
  * A stored profile, loaded through its format's migrations, with any pistol moved out of
- * a primary slot, stash pages of an old size reshaped, the vault and category pages given their Hangar levels' (H4), old 4×1 pockets split into slots, bags given their defs' shapes and items that
+ * a primary slot, the vault and stash pages given their Hangar levels' sizes (H4), old 4×1 pockets split into slots, bags given their defs' shapes and items that
  * grew re-fitted (all need the items, so they aren't format migrations).
  */
 export function parseProfile(data: string): Profile {
   const p = loadContent(PROFILE_FORMAT, JSON.parse(data), 'profile');
   const items = loadItems();
-  settleStash(items, p.stash);
   settleGuns(items, p.gear, p.stash);
   settleHangarSpace(items, p);
   settlePockets(items, p.gear, p.stash);
@@ -168,7 +166,7 @@ profiles.put('/', async (c) => {
   if (!sameStanding(current.profile, next))
     return fail(c, 'invalid', 'standing with vendors only changes through buying and quests');
   if (!sameHangar(current.profile, next))
-    return fail(c, 'invalid', 'the Hangar only changes through its upgrade route');
+    return fail(c, 'invalid', 'the Hangar only changes through its upgrade and turn-in routes');
   const gained = itemGained(items, current.profile, next);
   if (gained) return fail(c, 'invalid', `more "${gained}" than before`);
   // Free repairs are an admin cheat: only on the dev server (see admin.ts).

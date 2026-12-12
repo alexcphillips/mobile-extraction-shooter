@@ -5,6 +5,8 @@ import {
   createItem,
   POWER_GRID,
   SECURE_LOCKER,
+  STASH_MODULE,
+  stashPageHeights,
   type Profile,
 } from '@mes/shared';
 import { loadHangar, loadItems } from './content';
@@ -31,6 +33,8 @@ async function withBandages(n: number, locker = 0, grid = 0) {
   const client = new TestClient(testEnv());
   await client.register();
   await client.editProfile((p) => {
+    // The starting kit fills most of a new stash: cleared, so the costs fit.
+    p.stash[0]!.items = [];
     for (let i = 0; i < n; i++) addItem(items, p.stash[0]!, createItem(items, 'bandage'));
     if (locker) fund(p, SECURE_LOCKER, 1, locker);
     if (grid) fund(p, POWER_GRID, 1, grid);
@@ -97,14 +101,19 @@ describe('the Hangar', () => {
     expect(gridItems(me.profile)).toBe(0);
   });
 
-  it('grows the vault with the Secure locker and adds pages with Stash (H4)', async () => {
+  it('grows the vault with the Secure locker and adds rows and pages with Stash (H4)', async () => {
     const locker = loadHangar().get(SECURE_LOCKER)!.levels.length;
-    const client = await withBandages(10);
+    const stashLevels = loadHangar().get(STASH_MODULE)!.levels.length;
+    const client = await withBandages(0);
     await client.editProfile((p) => (p.hangar[POWER_GRID] = GRID_LEVELS));
     let me = await client.ok('GET', '/profile');
     expect(me.profile.gear.vault).toMatchObject({ w: 2, h: 1 });
-    for (let l = 1; l <= loadHangar().get('stash')!.levels.length; l++)
+    for (let l = 1; l <= stashLevels; l++) {
+      await client.editProfile((p) => fund(p, STASH_MODULE, l, l));
+      me = await client.ok('GET', '/profile');
       me = await client.ok('POST', '/hangar/stash/upgrade', { version: me.version });
+      expect(me.profile.stash.map((g) => g.h)).toEqual(stashPageHeights(l));
+    }
     // Each level's items, funded as it comes: together they outgrow a new stash.
     for (let l = 1; l <= locker; l++) {
       await client.editProfile((p) => fund(p, SECURE_LOCKER, l, l));
@@ -115,18 +124,13 @@ describe('the Hangar', () => {
     }
     expect(me.profile.gear.vault).toMatchObject({ w: 3, h: 3 });
     expect(me.profile.gear.vault!.locked).toBeUndefined();
-    // A plain page for each level, then the category pages.
-    expect(me.profile.stash.map((g) => g.only ?? null)).toEqual([
-      null,
-      null,
-      null,
-      null,
-      'guns',
-      'ammo',
-      'meds',
-    ]);
-    // PUT can't drop a page of either kind, nor shrink the vault back.
-    for (const stash of [me.profile.stash.slice(0, 6), me.profile.stash.slice(1)]) {
+    // The one page, full, and no cases (quest rewards, later).
+    expect(me.profile.stash.map((g) => [g.h, g.only ?? null])).toEqual([[40, null]]);
+    // PUT can't shrink or add a page, nor shrink the vault back.
+    for (const stash of [
+      [{ ...me.profile.stash[0]!, h: 30 }],
+      [...me.profile.stash, ...me.profile.stash],
+    ]) {
       const dropped = await client.fails('PUT', '/profile', {
         version: me.version,
         profile: { ...me.profile, stash },
@@ -138,6 +142,55 @@ describe('the Hangar', () => {
     expect(
       (await client.fails('PUT', '/profile', { version: me.version, profile: small })).message,
     ).toMatch(/vault: must be 3×3/);
+  });
+
+  it('turns items in a few at a time, only for the next level, and counts them on upgrade', async () => {
+    const client = await withBandages(0);
+    const l1 = loadHangar().get(POWER_GRID)!.levels[0]!;
+    const [first, ...rest] = l1.cost;
+    const l2item = loadHangar().get(POWER_GRID)!.levels[1]!.cost[0]!.item;
+    await client.editProfile((p) => {
+      // One short of the first item, and one of a level 2 item.
+      for (let i = 0; i < first!.count - 1; i++)
+        addItem(items, p.stash[0]!, createItem(items, first!.item));
+      addItem(items, p.stash[0]!, createItem(items, l2item));
+    });
+    let me = await client.ok('GET', '/profile');
+    const later = await client.fails('POST', `/hangar/${POWER_GRID}/turn-in`, {
+      version: me.version,
+      item: l2item,
+    });
+    expect(later.message).toMatch(/next level doesn't take/);
+    if (first!.count > 1) {
+      me = await client.ok('POST', `/hangar/${POWER_GRID}/turn-in`, {
+        version: me.version,
+        item: first!.item,
+      });
+      expect(me.profile.turnedIn).toEqual({ [POWER_GRID]: { [first!.item]: first!.count - 1 } });
+      expect(countItems(items, me.profile).get(first!.item) ?? 0).toBe(0);
+    }
+    const none = await client.fails('POST', `/hangar/${POWER_GRID}/turn-in`, {
+      version: me.version,
+      item: first!.item,
+    });
+    expect(none.message).toMatch(/no .+ in your stash/);
+    // PUT can't forge what's turned in.
+    const forged = await client.fails('PUT', '/profile', {
+      version: me.version,
+      profile: { ...me.profile, turnedIn: { [POWER_GRID]: { [first!.item]: first!.count } } },
+    });
+    expect(forged.message).toMatch(/Hangar/);
+    // The rest from the stash: the upgrade takes only what isn't in yet.
+    await client.editProfile((p) => {
+      addItem(items, p.stash[0]!, createItem(items, first!.item));
+      for (const c of rest)
+        for (let i = 0; i < c.count; i++) addItem(items, p.stash[0]!, createItem(items, c.item));
+    });
+    me = await client.ok('GET', '/profile');
+    me = await client.ok('POST', `/hangar/${POWER_GRID}/upgrade`, { version: me.version });
+    expect(me.profile.hangar[POWER_GRID]).toBe(1);
+    expect(me.profile.turnedIn).toBeUndefined();
+    expect(gridItems(me.profile)).toBe(1); // the level 2 item stays
   });
 
   it('refuses an upgrade without the items, and leaves the stash alone', async () => {

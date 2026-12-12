@@ -28,6 +28,7 @@ import { loadEnemies, loadItems, loadQuests, mapExits, raidDef } from './content
 import { body, fail, isObject } from './errors';
 import { AT_VERSION, playedToday, profileResponse, writeProfile } from './profiles';
 import { closedRaids } from './raid-switches';
+import { gearWorth } from './worth';
 
 /*
  * Starting and ending raids (session 12). Solo raids run on the phone; the server only
@@ -151,6 +152,14 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
   )
     return `searched must be a whole number up to ${XP.maxSearched}`;
   const perf = parsePerf(raw.perf);
+  // Where it began and ended, for the board: kept only if well-formed, never refused.
+  const spawn = typeof raw.spawn === 'string' && raw.spawn.length <= 64 ? raw.spawn : undefined;
+  const at =
+    Array.isArray(raw.at) &&
+    raw.at.length === 3 &&
+    raw.at.every((n) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 100_000)
+      ? (raw.at.map((n: number) => Math.round(n * 10) / 10) as [number, number, number])
+      : undefined;
   return {
     how: how as EndRaidRequest['how'],
     gear,
@@ -163,6 +172,8 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     ...(searched !== undefined ? { searched: searched as number } : {}),
     ...(raw.keepGear === true ? { keepGear: true } : {}),
     ...(perf ? { perf } : {}),
+    ...(spawn ? { spawn } : {}),
+    ...(at ? { at } : {}),
   };
 }
 
@@ -178,12 +189,16 @@ export function endAsMissing(
   now: number,
 ) {
   current.profile.gear = keptGear(current.profile.gear, false);
-  depositInto(current.profile, loadItems());
+  const items = loadItems();
+  const out = gearWorth(items, current.profile.gear);
+  const found = gearWorth(items, current.profile.gear, true);
+  depositInto(current.profile, items);
   return db
     .prepare(
-      `UPDATE raids SET ended_at = ?, outcome = 'mia' WHERE id = ? AND ended_at IS NULL AND ${AT_VERSION}`,
+      `UPDATE raids SET ended_at = ?, outcome = 'mia', worth_out = ?, found_out = ?
+       WHERE id = ? AND ended_at IS NULL AND ${AT_VERSION}`,
     )
-    .bind(now, current.raid!.id, account, current.version);
+    .bind(now, out, found, current.raid!.id, account, current.version);
 }
 
 export const raids = new Hono<AppEnv>();
@@ -214,9 +229,17 @@ raids.post('/', async (c) => {
     playedToday(db, account, now),
     db
       .prepare(
-        `INSERT INTO raids (id, account_id, raid, started_at) SELECT ?, ?, ?, ? WHERE ${AT_VERSION}`,
+        `INSERT INTO raids (id, account_id, raid, started_at, worth_in) SELECT ?, ?, ?, ?, ? WHERE ${AT_VERSION}`,
       )
-      .bind(crypto.randomUUID(), account, raw.raid, now, account, version),
+      .bind(
+        crypto.randomUUID(),
+        account,
+        raw.raid,
+        now,
+        gearWorth(loadItems(), profile.gear),
+        account,
+        version,
+      ),
     writeProfile(db, account, version, profile, 'raid-start'),
   );
   const results = await db.batch(stmts);
@@ -342,6 +365,9 @@ raids.post('/:id/end', async (c) => {
       loadEnemies(),
     );
   profile.gear = gear;
+  // What came out, before cash in it goes into the balance; a paid exit's fee comes off.
+  const worthOut = gearWorth(items, gear) - (exit?.pay ?? 0);
+  const foundOut = gearWorth(items, gear, true);
   depositInto(profile, items);
   // PMC XP (2026-11-11): from the kills and searches reported, by the shared rules.
   profile.xp += raidXp(
@@ -355,9 +381,10 @@ raids.post('/:id/end', async (c) => {
   const results = await db.batch([
     db
       .prepare(
-        `UPDATE raids SET ended_at = ?, outcome = ?, result = ? WHERE id = ? AND ended_at IS NULL AND ${AT_VERSION}`,
+        `UPDATE raids SET ended_at = ?, outcome = ?, result = ?, worth_out = ?, found_out = ?
+         WHERE id = ? AND ended_at IS NULL AND ${AT_VERSION}`,
       )
-      .bind(Date.now(), end.how, result, id, account, version),
+      .bind(Date.now(), end.how, result, worthOut, foundOut, id, account, version),
     writeProfile(db, account, version, profile, 'raid-end'),
   ]);
   if (!results.at(-1)?.meta.changes) return fail(c, 'stale');

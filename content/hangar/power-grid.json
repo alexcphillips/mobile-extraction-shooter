@@ -12,16 +12,12 @@
           "count": 1
         },
         {
-          "item": "high-amp-circuit-breaker",
-          "count": 2
-        },
-        {
           "item": "power-supply-unit",
-          "count": 2
+          "count": 1
         },
         {
           "item": "premix-concrete-bag",
-          "count": 3
+          "count": 2
         }
       ],
       "unlocks": "Powers level 1 modules"
@@ -30,15 +26,15 @@
       "cost": [
         {
           "item": "ev-battery",
-          "count": 2
+          "count": 1
         },
         {
           "item": "portable-ac",
-          "count": 3
+          "count": 2
         },
         {
           "item": "condenser-coil",
-          "count": 3
+          "count": 2
         },
         {
           "item": "power-relay",
@@ -51,7 +47,7 @@
       "cost": [
         {
           "item": "high-yield-solar-module",
-          "count": 2
+          "count": 1
         },
         {
           "item": "cryogenic-micro-cooler-engine",

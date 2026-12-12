@@ -4973,7 +4973,10 @@ body:has(#layout-bar) #menu {
   }
 }
 
-/* An item a cost takes, have / need: red until there are enough. */
+/*
+ * An item a cost takes, turned in / need: the border green once the stash and what's in
+ * cover it, the count green once it's all turned in.
+ */
 .hangar-need {
   padding: 2px 7px;
   border: 1px solid #c96a5a;
@@ -4992,8 +4995,19 @@ body:has(#layout-bar) #menu {
   border-color: color-mix(in srgb, #6cff8a 55%, transparent);
 }
 
-.hangar-need.met b {
+.hangar-need.in b {
   color: #6cff8a;
+}
+
+.hangar-have {
+  color: #9aa3ab;
+}
+
+.hangar .hangar-turn-in {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-size: 12px;
 }
 
 .raid button.confirm {

@@ -12,7 +12,6 @@ import {
   isQuestItem,
   itemDef,
   removeAt,
-  sellPrice,
   stackSize,
   standingOf,
   vendorLevel,
@@ -56,6 +55,7 @@ import { body, isObject } from './errors';
 import { AT_VERSION, parseProfile, profileResponse, writeProfile } from './profiles';
 import { closedRaids, raidSwitches } from './raid-switches';
 import { insightRoutes } from './board-insights';
+import { gearWorth as gearWorthOf, inGrid, itemsWorth } from './worth';
 import { statusOf } from './market';
 import { endAsMissing } from './raids';
 import { wipeSql } from './wipe';
@@ -95,27 +95,8 @@ const LATE_MS = 2 * 60_000;
 
 class Refused extends Error {}
 
-/** What a vendor would pay for items and everything in them, as the stash screen counts it. */
-function worth(list: readonly (Item | null | undefined)[]): number {
-  const items = loadItems();
-  let n = 0;
-  for (const item of list) {
-    if (!item) continue;
-    if (items.has(item.item)) n += sellPrice(items, item);
-    n += worth(item.grid?.items.map((g) => g.item) ?? []);
-  }
-  return n;
-}
-
-const inGrid = (g: Grid | null | undefined): Item[] => g?.items.map((i) => i.item) ?? [];
-
-function gearWorth(g: Gear): number {
-  return worth([
-    ...GEAR_SLOTS.filter((s) => s !== 'knife').map((s) => g[s]),
-    ...inGrid(g.pockets),
-    ...inGrid(g.vault),
-  ]);
-}
+const worth = (list: readonly (Item | null | undefined)[]): number => itemsWorth(loadItems(), list);
+const gearWorth = (g: Gear): number => gearWorthOf(loadItems(), g);
 
 interface BaseRow {
   id: string;

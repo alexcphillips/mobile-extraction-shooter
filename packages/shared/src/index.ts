@@ -42,6 +42,7 @@ export {
   type SaveSettingsRequest,
   type QuestCompleteRequest,
   type HangarRequest,
+  type TurnInRequest,
   type QuestHandOverRequest,
   type QuestRequest,
   type SellRequest,
@@ -749,7 +750,9 @@ export {
   countItems,
   itemGained,
   newProfile,
-  stashPagesAt,
+  stashPageHeights,
+  stashHeightsOf,
+  STASH_TOP,
   overRepaired,
   parseGear,
   restGear,
@@ -768,7 +771,6 @@ export {
   categoryPages,
   STASH_MODULE,
   SECURE_LOCKER,
-  settleStash,
   type Profile,
   type VendorStanding,
   type QuestState,
@@ -938,7 +940,15 @@ export {
   type HangarModuleDef,
   type HangarModuleLevel,
 } from './content/hangar';
-export { cantUpgrade, moduleLevel, sameHangar, upgradeCost, upgradeModule } from './hangar';
+export {
+  cantUpgrade,
+  moduleLevel,
+  sameHangar,
+  turnIn,
+  turnedIn,
+  upgradeCost,
+  upgradeModule,
+} from './hangar';
 export { findInStash, plainItem, stashCount, takeFromStash, takeOneFromStash } from './stash';
 export { pickHost } from './coop/host';
 export { Cushion } from './net/cushion';

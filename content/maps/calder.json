@@ -95278,6 +95278,44 @@
         },
         {
           "type": "prefab",
+          "prefab": "weapon-crate",
+          "pos": [170.3, 3.75, 95.285],
+          "id": "hotel-loot-command-arms",
+          "yaw": 90,
+          "loot": {
+            "container": "weapon-crate",
+            "mix": {
+              "tables": {
+                "attachments": 1,
+                "weapons": 0.3,
+                "ammo": 0.6
+              },
+              "empty": 0.1,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "weapon-crate",
+          "pos": [189.8, 3.75, 95.285],
+          "id": "hotel-loot-post-arms",
+          "yaw": 90,
+          "loot": {
+            "container": "weapon-crate",
+            "mix": {
+              "tables": {
+                "attachments": 0.8,
+                "ammo": 1,
+                "weapons": 0.25
+              },
+              "empty": 0.1,
+              "each": true
+            }
+          }
+        },
+        {
+          "type": "prefab",
           "prefab": "office-computer",
           "pos": [174.2, 0.91, 202],
           "id": "office-loot-pc-1",
@@ -96375,7 +96413,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "c49f703c60ca",
-      "loot-furniture": "f62780c5b711"
+      "loot-furniture": "43f01db1a535"
     }
   }
 }

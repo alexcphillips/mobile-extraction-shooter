@@ -1,6 +1,5 @@
 import type { Hono } from 'hono';
 import {
-  GEAR_SLOTS,
   cantUpgrade,
   levelOf,
   marketFloor,
@@ -12,7 +11,6 @@ import {
   upgradeCost,
   POWER_GRID,
   powerNeeded,
-  type Grid,
   type Item,
   type Profile,
 } from '@mes/shared';
@@ -24,11 +22,13 @@ import type {
   HangarStat,
   ItemStat,
   MapStat,
+  OfferStat,
   PerfRow,
   QuestStat,
 } from './board-types';
 import { loadHangar, loadItems, loadQuests, raidDef } from './content';
 import { parseProfile } from './profiles';
+import { everyItem } from './worth';
 
 /*
  * The admin board's Engagement, Content and Economy pages: how players get on, where they
@@ -53,26 +53,13 @@ function median(list: number[]): number {
 
 const round1 = (n: number): number => Math.round(n * 10) / 10;
 
-/** Every item in a profile: those in bags, and guns' fitted parts, too. */
-function* itemsOf(p: Profile): Generator<Item> {
-  function* walk(item: Item | null | undefined): Generator<Item> {
-    if (!item) return;
-    yield item;
-    for (const g of item.grid?.items ?? []) yield* walk(g.item);
-    // A gun's fitted parts are ids: each one of them.
-    for (const a of Object.values(item.attachments ?? {})) if (a) yield { item: a, count: 1 };
-  }
-  const grids: (Grid | null | undefined)[] = [...p.stash, p.gear.pockets, p.gear.vault];
-  for (const s of GEAR_SLOTS) yield* walk(p.gear[s]);
-  for (const q of p.gear.quest ?? []) yield* walk(q);
-  for (const g of grids) for (const x of g?.items ?? []) yield* walk(x.item);
-}
-
-/** Whether a table exists here yet: a deploy brings new ones. */
-async function has(all: All, table: string): Promise<boolean> {
+/** Whether a table (or a table's column) exists here yet: a deploy brings new ones. */
+async function has(all: All, table: string, column?: string): Promise<boolean> {
+  // A column added later is in the table's CREATE statement as SQLite keeps it.
   const [row] = await all<{ n: number }>(
-    "SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = ?",
+    "SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = ? AND sql LIKE ?",
     table,
+    column ? `%${column}%` : '%',
   );
   return !!row?.n;
 }
@@ -407,10 +394,16 @@ export function insightRoutes(app: Hono, all: All): void {
       kills: number | null;
       exit: string | null;
       detail: string | null;
+      spawn: string | null;
+      at: string | null;
+      worth_in: number | null;
+      worth_out: number | null;
+      found_out: number | null;
     }>(
       `SELECT raid, account_id, outcome, json_extract(result, '$.seconds') AS seconds,
          json_extract(result, '$.kills') AS kills, json_extract(result, '$.record.exit.at') AS exit,
-         json_extract(result, '$.detail') AS detail
+         json_extract(result, '$.detail') AS detail, json_extract(result, '$.spawn') AS spawn,
+         json_extract(result, '$.at') AS at, ${(await has(all, 'raids', 'worth_in')) ? 'worth_in, worth_out, found_out' : 'NULL AS worth_in, NULL AS worth_out, NULL AS found_out'}
        FROM raids WHERE started_at >= ? AND outcome IN ('extracted', 'killed', 'mia')`,
       now - INSIGHT_DAYS.chart * DAY,
     );
@@ -422,22 +415,62 @@ export function insightRoutes(app: Hono, all: All): void {
       for (const x of list) if (x) m.set(x, (m.get(x) ?? 0) + 1);
       return [...m].sort((a, b) => b[1] - a[1]);
     };
-    const maps: MapStat[] = [...byMap].map(([raid, rs]) => ({
-      raid,
-      raids: rs.length,
-      players: new Set(rs.map((r) => r.account_id)).size,
-      extracted: rs.filter((r) => r.outcome === 'extracted').length,
-      killed: rs.filter((r) => r.outcome === 'killed').length,
-      mia: rs.filter((r) => r.outcome === 'mia').length,
-      seconds: Math.round(rs.reduce((n, r) => n + (r.seconds ?? 0), 0) / rs.length),
-      kills: round1(rs.reduce((n, r) => n + (r.kills ?? 0), 0) / rs.length),
-      exits: tally(rs.filter((r) => r.outcome === 'extracted').map((r) => r.exit)).map(
-        ([id, n]) => ({ id, n }),
-      ),
-      deaths: tally(rs.filter((r) => r.outcome !== 'extracted').map((r) => r.detail))
-        .slice(0, 8)
-        .map(([detail, n]) => ({ detail, n })),
-    }));
+    const avg = (list: number[]): number | null =>
+      list.length ? Math.round(list.reduce((a, b) => a + b, 0) / list.length) : null;
+    const maps: MapStat[] = [...byMap].map(([raid, rs]) => {
+      const valued = rs.filter((r) => r.worth_in !== null && r.worth_out !== null);
+      const profit = (f: (r: (typeof rs)[number]) => boolean) =>
+        avg(valued.filter(f).map((r) => r.worth_out! - r.worth_in!));
+      const spawns = new Map<string, { raids: number; early: number }>();
+      for (const r of rs) {
+        if (!r.spawn) continue;
+        const sp = spawns.get(r.spawn) ?? { raids: 0, early: 0 };
+        sp.raids++;
+        if (r.outcome === 'killed' && (r.seconds ?? Infinity) < 120) sp.early++;
+        spawns.set(r.spawn, sp);
+      }
+      const points: MapStat['points'] = [];
+      for (const r of rs.slice(0, 3000)) {
+        const at = r.at ? (JSON.parse(r.at) as [number, number, number]) : null;
+        if (at)
+          points.push({
+            x: at[0],
+            y: at[1],
+            z: at[2],
+            outcome: r.outcome,
+            seconds: r.seconds ?? 0,
+          });
+      }
+      return {
+        raid,
+        map: raidDef(raid)!.map,
+        points,
+        spawns: [...spawns]
+          .map(([spawn, x]) => ({ spawn, ...x }))
+          .sort((a, b) => b.early - a.early || b.raids - a.raids),
+        value: {
+          raids: valued.length,
+          in: avg(valued.map((r) => r.worth_in!)) ?? 0,
+          out: avg(valued.map((r) => r.worth_out!)) ?? 0,
+          found: avg(valued.map((r) => r.found_out ?? 0)) ?? 0,
+          extracted: profit((r) => r.outcome === 'extracted'),
+          died: profit((r) => r.outcome !== 'extracted'),
+        },
+        raids: rs.length,
+        players: new Set(rs.map((r) => r.account_id)).size,
+        extracted: rs.filter((r) => r.outcome === 'extracted').length,
+        killed: rs.filter((r) => r.outcome === 'killed').length,
+        mia: rs.filter((r) => r.outcome === 'mia').length,
+        seconds: Math.round(rs.reduce((n, r) => n + (r.seconds ?? 0), 0) / rs.length),
+        kills: round1(rs.reduce((n, r) => n + (r.kills ?? 0), 0) / rs.length),
+        exits: tally(rs.filter((r) => r.outcome === 'extracted').map((r) => r.exit)).map(
+          ([id, n]) => ({ id, n }),
+        ),
+        deaths: tally(rs.filter((r) => r.outcome !== 'extracted').map((r) => r.detail))
+          .slice(0, 8)
+          .map(([detail, n]) => ({ detail, n })),
+      };
+    });
 
     const hangar: HangarStat[] = [...loadHangar().values()]
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
@@ -459,7 +492,7 @@ export function insightRoutes(app: Hono, all: All): void {
             s.power++;
             continue;
           }
-          const lacking = upgradeCost(p, m)!.filter((x) => x.have < x.need);
+          const lacking = upgradeCost(p, m)!.filter((x) => x.have + x.turned < x.need);
           for (const x of lacking) short.set(x.item, (short.get(x.item) ?? 0) + 1);
           if (lacking.length) continue;
           if (cantUpgrade(p, items, m)) s.money++;
@@ -515,7 +548,7 @@ export function insightRoutes(app: Hono, all: All): void {
 
     const stats = new Map<string, ItemStat & { who: Set<string>; sample: Item }>();
     for (const [id, p] of ps) {
-      for (const item of itemsOf(p)) {
+      for (const item of everyItem(p)) {
         const def = items.get(item.item);
         // Cash is money, counted in what's held.
         if (!def || ('money' in def && def.money)) continue;
@@ -575,7 +608,44 @@ export function insightRoutes(app: Hono, all: All): void {
           market: { each: Math.round(m.total / m.sold), sold: m.sold },
         });
 
+    const vendorEvents = ready
+      ? await all<{ kind: 'offer' | 'sold'; ref: string; n: number; account_id: string }>(
+          "SELECT kind, ref, n, account_id FROM events WHERE kind IN ('offer', 'sold') AND at >= ?",
+          since,
+        )
+      : [];
+    const offers = new Map<string, OfferStat & { who: Set<string> }>();
+    const soldBy = new Map<string, { item: string; count: number; who: Set<string> }>();
+    for (const v of vendorEvents) {
+      if (v.kind === 'offer') {
+        const [vendor = '', index = '0', item = ''] = v.ref.split('/');
+        const o = offers.get(v.ref) ?? {
+          vendor,
+          index: Number(index),
+          item,
+          bought: 0,
+          purchases: 0,
+          players: 0,
+          who: new Set<string>(),
+        };
+        o.bought += v.n;
+        o.purchases++;
+        o.who.add(v.account_id);
+        offers.set(v.ref, o);
+      } else {
+        const x = soldBy.get(v.ref) ?? { item: v.ref, count: 0, who: new Set<string>() };
+        x.count += v.n;
+        x.who.add(v.account_id);
+        soldBy.set(v.ref, x);
+      }
+    }
+
     return c.json<Economy>({
+      offers: [...offers.values()].map(({ who, ...o }) => ({ ...o, players: who.size })),
+      sold: [...soldBy.values()]
+        .map(({ who, ...x }) => ({ ...x, players: who.size }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 40),
       ready,
       held: [...ps.values()].reduce((n, p) => n + p.money, 0),
       days,

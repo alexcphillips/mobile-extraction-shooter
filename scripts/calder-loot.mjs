@@ -32,6 +32,9 @@ const PIECES = [
   ['hotel', 'waiting-case-1', 'suitcase', 'hotel-f1-reception-desk', 198.4, 107.3, 70],
   ['hotel', 'waiting-case-2', 'suitcase', 'hotel-f1-reception-desk', 201.6, 102.9, -15],
   ['hotel', 'upstairs-bag', 'duffle-bag', 'hotel-f66-ops-table', 177.6, 94.6, 25],
+  // the army's arms upstairs: one in the command room, one at the post over the stairs
+  ['hotel', 'command-arms', 'weapon-crate', 'hotel-f66-ops-table', 170.3, 95.35, 90],
+  ['hotel', 'post-arms', 'weapon-crate', 'hotel-f66-ops-table', 189.8, 95.35, 90],
   // Offices
   ['office', 'pc-1', 'office-computer', 'office-f27-metal-desk', 174.2, 202, 0, DESK],
   ['office', 'pc-2', 'office-computer', 'office-f59-metal-desk', 148.8, 199, 180, DESK],
@@ -212,6 +215,8 @@ export function calderLoot(nodes, lib, prefabs) {
   tables(['hotel-f69-folding-table-set'], mix({ intel: 1, electronics: 1 }));
   onDesk('hotel-f71-metal-desk', mix({ intel: 1, 'military-tech': 0.5, attachments: 0.4 }), 0.9);
   L.fill('hotel-f67-server-rack', mix({ 'military-tech': 0.6, electronics: 1 }));
+  L.fill('hotel-loot-command-arms', each({ attachments: 1, weapons: 0.3, ammo: 0.6 }, 0.1));
+  L.fill('hotel-loot-post-arms', each({ attachments: 0.8, ammo: 1, weapons: 0.25 }, 0.1));
   // rare finds on the command room's side table, behind its key
   L.spot('hotel-command-folding-table', 'hotel-command-gold-bar', 'gold-bar', {
     at: [-0.5, 0],

@@ -284,7 +284,9 @@ function ModuleCard({ m, profile }: { m: HangarModuleDef; profile: Profile }): R
               {n > at && (
                 <div className="module-cost">
                   {l.cost.map((c) => {
-                    const got = isNext ? have?.find((h) => h.item === c.item)?.have : undefined;
+                    // In the stash or turned in already.
+                    const h = isNext ? have?.find((x) => x.item === c.item) : undefined;
+                    const got = h && h.have + h.turned;
                     return (
                       <span
                         key={c.item}

@@ -71,18 +71,18 @@ import {
 
 export const PROFILE = {
   /**
-   * A stash page's size, [width, height]. Session 13 kept 10×30: ten columns fit beside
-   * the gear and carried grids on a landscape phone, and the rows scroll. It was 9×30 for part of 2026-11-09, then
-   * back to 10×30 (the user's call). H4 (2026-11-10) shrank it to 10×20, a placeholder
-   * until the user balances it, so the Stash module's pages matter (hangar.md); settleStash
-   * reshapes pages saved at another size.
+   * The stash page's full size, [width, height]: one tall page (the user's call, 2026-12-12)
+   * that scrolls, as Delta Force's does, with ten columns so two 5-wide guns fit side by side
+   * and the page fits beside the gear and carried grids on a landscape phone. It's as tall as
+   * the rows it has open (stashRows); cases (category pages) are tabs beside it.
    */
-  stash: [10, 20],
+  stash: [10, 40],
   /**
-   * The most stash pages (not category pages). Everyone starts with one, and each Stash
-   * module level gives the next, free with the upgrade (the user's call): page 2 at level 1.
+   * The stash rows open, by Stash module level (the user's call, 2026-12-12): a few rows a
+   * level, never one, in fewer than ten levels, growing towards the top. Placeholders until
+   * the user balances them; content/hangar/stash.json has a level for each step.
    */
-  maxPages: 4,
+  stashRows: [14, 16, 18, 20, 23, 26, 30, 35, 40],
   /**
    * The vault's shape by the Secure locker's level (H4), a row of cells a string: # open,
    * . locked (shown, takes nothing). 2 wide and 1 tall unbuilt, one more cell a level up to
@@ -100,10 +100,9 @@ export const PROFILE = {
     ['###', '###', '###'],
   ],
   /**
-   * The category pages (H4, hangar.md → Stash), unlocked together at this Stash
-   * level, each its size. Placeholders until the user balances them.
+   * The category pages (H4, hangar.md → Stash), each its size. Nothing unlocks them yet:
+   * they'll be quest rewards (the user's call, 2026-12-12), not Stash levels.
    */
-  categoryLevel: 3,
   categoryPages: [
     { only: 'guns', size: [10, 10] },
     { only: 'ammo', size: [10, 10] },
@@ -138,7 +137,7 @@ export interface Profile {
   money: number;
   /** PMC XP in all (2026-11-11); the level is worked out from it (xp.ts). Only the server changes it. */
   xp: number;
-  /** The stash's pages (at least one): one, and one more for each Stash module level. */
+  /** The stash's pages (at least one), as many and as tall as the Stash module's level gives (stashPageHeights). */
   stash: Grid[];
   gear: Gear;
   /** Only the server changes these (PUT /api/profile refuses it). */
@@ -147,6 +146,12 @@ export interface Profile {
   vendors: Record<string, VendorStanding>;
   /** Each Hangar module's level by its id (H1); a module not here is unbuilt. Only the server changes these. */
   hangar: Record<string, number>;
+  /**
+   * Items turned in towards each Hangar module's next level, by module id then item id
+   * (2026-12-12): a level's items can go in a few at a time. Cleared when the level is
+   * reached. Only the server changes it.
+   */
+  turnedIn?: Record<string, Record<string, number>>;
 }
 
 const count = z.int().min(0);
@@ -240,6 +245,7 @@ const profileShape = z.strictObject({
     z.strictObject({ rep: amount, spent: count, level: z.int().min(1).max(4).optional() }),
   ),
   hangar: z.record(idSchema, count),
+  turnedIn: z.record(idSchema, z.record(idSchema, count)).optional(),
 });
 
 export const PROFILE_FORMAT_VERSION = 24;
@@ -632,7 +638,7 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
     }
     if (left > 0) throw new Error(`kit ${kit.id}: no room to carry "${s.item}"`);
   }
-  const stash = createGrid(PROFILE.stash[0], PROFILE.stash[1], true);
+  const stash = createGrid(PROFILE.stash[0], PROFILE.stashRows[0], true);
   for (const s of kit.stash) {
     if (addItem(items, stash, kitItem(items, kit, s.item, s.count ?? 1, s.loaded)) > 0)
       throw new Error(`kit ${kit.id}: no room in the stash for "${s.item}"`);
@@ -661,9 +667,21 @@ export function plainPages(p: Profile): number {
   return n < 0 ? p.stash.length : n;
 }
 
-/** How many plain pages a profile's Stash level gives: one more than the level, up to the most. */
-export function stashPagesAt(p: Profile): number {
-  return Math.min(PROFILE.maxPages, levelOf(p, STASH_MODULE) + 1);
+/** The Stash module's top level: the last step of PROFILE.stashRows. */
+export const STASH_TOP = PROFILE.stashRows.length - 1;
+
+/** The plain pages' heights at a Stash level: its rows in full pages, then what's left. */
+export function stashPageHeights(level: number): number[] {
+  const rows = PROFILE.stashRows[Math.max(0, Math.min(level, STASH_TOP))]!;
+  const full = PROFILE.stash[1];
+  const heights: number[] = [];
+  for (let left = rows; left > 0; left -= full) heights.push(Math.min(full, left));
+  return heights;
+}
+
+/** The plain pages' heights a profile's Stash level gives. */
+export function stashHeightsOf(p: Profile): number[] {
+  return stashPageHeights(levelOf(p, STASH_MODULE));
 }
 
 /** A vault's shape: its size and the cells it hasn't opened yet. */
@@ -696,29 +714,54 @@ export function vaultCells(v: VaultShape): number {
   return v.w * v.h - v.locked.length;
 }
 
-/** The category pages a profile's Stash level has unlocked, in order. */
+/**
+ * The category pages a profile has unlocked, in order. None yet: they'll come from quest
+ * rewards (the user's call, 2026-12-12), and auto sort and the checks already handle them.
+ */
 export function categoryPages(
-  p: Profile,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- quest rewards will read it
+  _p: Profile,
 ): readonly { only: PageCategory; size: readonly [number, number] }[] {
-  return levelOf(p, STASH_MODULE) >= PROFILE.categoryLevel ? PROFILE.categoryPages : [];
+  return [];
 }
 
 /**
  * Gives a profile the stash space its Hangar levels give (H4): the vault at the Secure
- * locker's size (see reshape: what no longer fits goes to the stash), a plain page for each
- * Stash level, empty, after the plain ones, and any category page Stash has unlocked,
- * empty, at the end. Run after an upgrade, and on stored
- * profiles where settleVault ran (only ever on what the server stored: a raid's vault
- * must come back the size it went in, checkGear's job).
+ * locker's size (see reshape: what no longer fits goes to the stash), the plain pages at the
+ * Stash level's heights (a page grows, and new ones come empty, after the plain ones), and
+ * the category pages it has unlocked, empty, at the end. A category page it no longer has
+ * goes, its items moved onto the plain pages where they fit (what doesn't fit stays, and
+ * checkProfile refuses it). Run after an upgrade, and on stored profiles where settleVault
+ * ran (only ever on what the server stored: a raid's vault must come back the size it went
+ * in, checkGear's job).
  */
 export function settleHangarSpace(items: ItemDb, p: Profile): void {
   const v = vaultShape(p);
   const vault = p.gear.vault;
   if (vault && !sameShape(vault, v.w, v.h, undefined, v.locked))
     reshape(items, vault, v.w, v.h, undefined, p.stash, v.locked);
-  for (let n = plainPages(p); n < stashPagesAt(p); n++)
-    p.stash.splice(n, 0, createGrid(PROFILE.stash[0], PROFILE.stash[1], true));
-  for (const c of categoryPages(p)) {
+  const heights = stashHeightsOf(p);
+  const w = PROFILE.stash[0];
+  for (let n = plainPages(p); n < heights.length; n++)
+    p.stash.splice(n, 0, createGrid(w, heights[n]!, true));
+  // Not a page with an item that doesn't exist (checkProfile refuses it).
+  const known = (g: Grid) => g.items.every((i) => items.has(i.item.item));
+  const kept = p.stash.slice(0, heights.length);
+  for (let n = 0; n < heights.length; n++) {
+    const page = kept[n]!;
+    if ((page.w !== w || page.h !== heights[n]) && known(page))
+      reshape(items, page, w, heights[n]!, undefined, kept);
+  }
+  // Pages the level no longer gives: plain ones past its last, category ones not unlocked.
+  const cats = categoryPages(p);
+  const gone = p.stash.filter(
+    (g, n) => (g.only ? !cats.some((c) => c.only === g.only) : n >= heights.length) && known(g),
+  );
+  for (const page of gone) {
+    page.items = page.items.filter((g) => !kept.some((to) => addItem(items, to, g.item) === 0));
+    if (!page.items.length) p.stash.splice(p.stash.indexOf(page), 1);
+  }
+  for (const c of cats) {
     if (p.stash.some((g) => g.only === c.only)) continue;
     const page = createGrid(c.size[0], c.size[1]);
     page.only = c.only;
@@ -761,22 +804,6 @@ export function settleGuns(items: ItemDb, gear: Gear, stash: readonly Grid[]): v
     else if (!stash.some((page) => addItem(items, page, item) === 0)) continue;
     gear[slot] = null;
     if (gear.hand === slot) gear.hand = gear.sidearm === item ? 'sidearm' : 'knife';
-  }
-}
-
-/**
- * Gives bought stash pages saved at another size (9×30 briefly on 2026-11-09, 10×30 until
- * H4) PROFILE.stash's (see reshape: what no longer fits moves to another page, or stays and
- * checkProfile refuses it; prod was wiped for H4). Only for stored profiles. Run where
- * settleGuns is, before settleFits.
- */
-export function settleStash(items: ItemDb, stash: readonly Grid[]): void {
-  const [w, h] = PROFILE.stash;
-  for (const page of stash) {
-    if (page.only || (page.w === w && page.h === h)) continue;
-    // Not one with an item that doesn't exist: checkProfile refuses it.
-    if (page.items.every((g) => items.has(g.item.item)))
-      reshape(items, page, w, h, undefined, stash);
   }
 }
 
@@ -1013,15 +1040,16 @@ export function overRepaired(items: ItemDb, before: Profile, after: Profile): bo
 export function checkProfile(items: ItemDb, p: Profile): string | null {
   if (p.money > PROFILE.maxMoney) return `money ${p.money} is over the limit`;
   const bought = plainPages(p);
-  if (bought !== stashPagesAt(p))
-    return `${bought} stash pages, not the ${stashPagesAt(p)} the Stash level gives`;
+  const heights = stashHeightsOf(p);
+  if (bought !== heights.length)
+    return `${bought} stash pages, not the ${heights.length} the Stash level gives`;
   // The category pages Stash has unlocked, each once, after the bought ones (H4).
   const cats = categoryPages(p);
   if (p.stash.length - bought !== cats.length)
     return `${p.stash.length - bought} category pages, not ${cats.length}`;
   for (let i = 0; i < p.stash.length; i++) {
     const cat = cats[i - bought];
-    const [w, h] = cat ? cat.size : PROFILE.stash;
+    const [w, h] = cat ? cat.size : [PROFILE.stash[0], heights[i]!];
     const page = p.stash[i]!;
     if (page.only !== cat?.only)
       return `stash page ${i + 1} must be ${cat?.only ?? 'a bought page'}`;
