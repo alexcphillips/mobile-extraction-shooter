@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { PlayerInput } from '@mes/shared';
-import { mergeInputs } from './coop';
+import type { PlayerInput } from '../sim/state';
+import { mergeInputs } from './inputs';
 
 const input = (over: Partial<PlayerInput> = {}): PlayerInput => ({
   moveX: 0,

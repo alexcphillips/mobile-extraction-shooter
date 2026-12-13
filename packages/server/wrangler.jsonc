@@ -19,5 +19,10 @@
       "migrations_dir": "migrations",
     },
   ],
+  // The raid server's rooms, in their own Worker (packages/raid): run beside this one with
+  // `npm run dev`, deployed on their own so deploying the API never resets a raid.
+  "durable_objects": {
+    "bindings": [{ "name": "RAIDS", "class_name": "RaidRoom", "script_name": "mes-raids" }],
+  },
   "observability": { "enabled": true },
 }

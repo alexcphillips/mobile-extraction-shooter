@@ -558,3 +558,28 @@ export function keptGear(gear: Gear, survived: boolean, knife: Item | null = nul
   out.hand = 'knife';
   return out;
 }
+
+/**
+ * A player's quest objectives, less any marker this map lacks or item the raid doesn't know
+ * (a player on other content), so they can't fail the raid.
+ */
+export function knownObjectives(
+  map: CompiledMap,
+  items: ItemDb,
+  o: RaidObjectives,
+): RaidObjectives {
+  const markers = new Set(map.markers.filter((m) => m.type === 'questMarker').map((m) => m.id));
+  const zones = new Set(map.zones.map((z) => z.id));
+  return {
+    investigate: o.investigate.filter((id) => markers.has(id)),
+    ...(o.use
+      ? { use: o.use.filter((u) => markers.has(u.marker) && (!u.item || items.has(u.item))) }
+      : {}),
+    ...(o.zones ? { zones: o.zones.filter((z) => zones.has(z.zone)) } : {}),
+    ...(o.balance !== undefined ? { balance: o.balance } : {}),
+    extract: o.extract
+      .filter((x) => items.has(x.item))
+      .map((x) => ({ item: x.item, spots: x.spots.filter((id) => markers.has(id)) }))
+      .filter((x) => x.spots.length > 0),
+  };
+}

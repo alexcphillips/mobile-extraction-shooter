@@ -24,6 +24,7 @@ import { readParams } from './perf/params';
 import { mountPresets } from './perf/presets';
 import { AccountError, fetchProfile, syncSettings } from './account';
 import type { CoopOptions } from './play/coop';
+import { onRaidServer } from './play/raid-server';
 import { joinCodeIn } from './social';
 import { startPlay, type PlayElements, type PlayOptions } from './play';
 import {
@@ -414,7 +415,13 @@ async function runGame(
       await noConnection('Try again');
       continue;
     }
-    await play(choice.raid, started.raid!.id, started.profile, null, choice.coop ?? null);
+    // A raid of your own on the raid server, while it's being tried (?raidserver, C14).
+    const coop: CoopOptions | null =
+      choice.coop ??
+      (onRaidServer() && !loadRaid(choice.raid).offline
+        ? { role: 'server', room: `solo:${started.raid!.id}`, name: started.username }
+        : null);
+    await play(choice.raid, started.raid!.id, started.profile, null, coop);
     return;
   }
 }

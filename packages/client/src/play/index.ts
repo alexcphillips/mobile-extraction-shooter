@@ -48,7 +48,6 @@ import {
   type Outfit,
   type SpawnRequestEvent,
   type CompiledMap,
-  type ItemDb,
   type RaidDef,
   type PlayerInput,
   type Zone,
@@ -93,11 +92,11 @@ import {
   keptGear,
   objectiveText,
   raidObjectives,
-  type RaidObjectives,
   raidProgress,
   raidXp,
   type RaidKillXp,
   startQuests,
+  knownObjectives,
   type Profile,
   type SimState,
   totalHp,
@@ -322,27 +321,6 @@ function outfitOf(type: EnemyDef, outfit: number): Outfit {
 }
 
 /**
- * A co-op guest's quest objectives, less any marker this map lacks or item the host doesn't
- * know (a guest on other content), so they can't fail the host's raid.
- */
-function knownObjectives(map: CompiledMap, items: ItemDb, o: RaidObjectives): RaidObjectives {
-  const markers = new Set(map.markers.filter((m) => m.type === 'questMarker').map((m) => m.id));
-  const zones = new Set(map.zones.map((z) => z.id));
-  return {
-    investigate: o.investigate.filter((id) => markers.has(id)),
-    ...(o.use
-      ? { use: o.use.filter((u) => markers.has(u.marker) && (!u.item || items.has(u.item))) }
-      : {}),
-    ...(o.zones ? { zones: o.zones.filter((z) => zones.has(z.zone)) } : {}),
-    ...(o.balance !== undefined ? { balance: o.balance } : {}),
-    extract: o.extract
-      .filter((x) => items.has(x.item))
-      .map((x) => ({ item: x.item, spots: x.spots.filter((id) => markers.has(id)) }))
-      .filter((x) => x.spots.length > 0),
-  };
-}
-
-/**
  * A solo raid from a config in content/raids, on the shared simulation. You start at a
  * random player spawn wearing your profile's gear, from the server. Containers and
  * enemies' pockets are rolled from loot tables, and every enemy spawn has an enemy of its
@@ -362,7 +340,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   // A guest connects first: the host's raid is where it starts from, like a saved raid.
   let guest: CoopGuest | null = null;
   let welcome: Welcome | null = null;
-  if (coop?.role === 'guest') {
+  if (coop?.role === 'server') {
+    // On the raid server (C14): your gear and quests went from the database, not from here.
+    ({ guest, welcome } = await CoopGuest.server(coop.room, status));
+    status('');
+  } else if (coop?.role === 'guest') {
     // Your quests are set up by the host, on your character: tell it what they want here.
     const objectives = {
       ...raidObjectives(options.profile, loadQuests().values(), loadRaid(options.raid).map),
@@ -1701,7 +1683,12 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     // Gone from the raid (extracted, or out of time): no longer drawn.
     for (const o of others) o.body.tick(o.c);
     showOthers();
-    if (guest?.lost && !ended) endRaid('mia', 'Lost the connection to the host', now);
+    if (guest?.lost && !ended)
+      endRaid(
+        'mia',
+        `Lost the connection to the ${coop?.role === 'server' ? 'raid' : 'host'}`,
+        now,
+      );
     // A host that's out keeps the raid going until its guests are too.
     if (host && resultsShown && !host.playing(sim)) pause.set('ended', true);
     // Redraw the raid screen when the inventory changed, and now and then for what's in

@@ -1,6 +1,8 @@
 /** The Worker's bindings (wrangler.jsonc) and secrets. */
 export interface Env {
   DB: D1Database;
+  /** The raid server's rooms (packages/raid, docs/coop.md C14): its own Worker. */
+  RAIDS: DurableObjectNamespace;
   /** "1" on the dev server only (`wrangler dev --var`): turns on the admin routes. */
   ADMIN?: string;
   /**

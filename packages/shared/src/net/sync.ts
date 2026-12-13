@@ -1,6 +1,6 @@
 /*
- * Keeping a copy of the raid's state in step over the network (docs/coop.md, C5). The
- * host diffs the state against what it last sent and sends the patch; a guest applies it
+ * Keeping a copy of the raid's state in step over the network (docs/coop.md). The
+ * sender diffs the state against what it last sent and sends the patch; a guest applies it
  * to its copy **in place**, so the objects the client holds on to (its player, each
  * enemy, the state itself) stay the same objects. Lists of things with an `id` (entities,
  * containers, grenades) are matched by id, so one leaving doesn't shift the others along.
@@ -15,8 +15,11 @@ export type Patch =
   | { o?: Record<string, Patch>; d?: string[] }
   /** A list by index: changed places, and its new length. */
   | { a: Record<number, Patch>; n: number }
-  /** A list of things with ids: changes by id, and the ids in their new order. */
-  | { k: [id: string | number, change: Patch][]; ids: (string | number)[] };
+  /**
+   * A list of things with ids: changes by id, and the ids in their new order when that
+   * changed (one came, went or moved). Without ids, the list keeps its order.
+   */
+  | { k: [id: string | number, change: Patch][]; ids?: (string | number)[] };
 
 type Json = Record<string, unknown>;
 
@@ -95,7 +98,7 @@ function diffKeyed(prev: Json[], next: Json[], omit: ReadonlySet<string>): Patch
     if (p) k.push([id, p]);
   }
   if (!k.length && !moved) return undefined;
-  return { k, ids: next.map((x) => x.id as string | number) };
+  return moved ? { k, ids: next.map((x) => x.id as string | number) } : { k };
 }
 
 const NONE: ReadonlySet<string> = new Set();
@@ -131,8 +134,10 @@ export function apply<T>(target: T, patch: Patch): T {
     const byId = new Map<unknown, Json>();
     for (const x of list) byId.set(x.id, x);
     for (const [id, change] of patch.k) byId.set(id, apply(byId.get(id) as Json, change));
-    list.length = 0;
-    for (const id of patch.ids) list.push(byId.get(id)!);
+    if (patch.ids) {
+      list.length = 0;
+      for (const id of patch.ids) list.push(byId.get(id)!);
+    } else for (let i = 0; i < list.length; i++) list[i] = byId.get(list[i]!.id)!;
     return target;
   }
   if ('a' in patch) {

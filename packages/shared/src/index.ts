@@ -215,6 +215,7 @@ export {
   keptGear,
   keptItems,
   startQuests,
+  knownObjectives,
   startRaid,
   timeLeft,
   updateRaid,
@@ -952,7 +953,24 @@ export {
 export { findInStash, plainItem, stashCount, takeFromStash, takeOneFromStash } from './stash';
 export { pickHost } from './coop/host';
 export { Cushion } from './net/cushion';
+export { PRESSES, mergeInputs } from './net/inputs';
 export { apply, diff, strip, type Patch } from './net/sync';
+export { NEVER_SENT, RECHECK_TICKS, StateSync } from './net/state-sync';
+export { RaidSync, type PlayerTick } from './net/raid-sync';
+export { SIM_KEYS, prepMap } from './content/sim-map';
+export {
+  RaidLoop,
+  INPUTS_PER_MESSAGE,
+  type RaidContent,
+  type RaidJoiner,
+  type RaidWelcome,
+  type RaidTick,
+  type RaidOver,
+  type ToPlayer,
+  type ToRaid,
+} from './net/raid-loop';
+export { Perception, STEP_RANGE, VIEW, noiseCell, type Seen } from './net/view';
+export { touchDoor, touchGround, touchLoot, trackTouched, type Touched } from './sim/touched';
 export { gunRecoil } from './sim/recoil';
 export {
   TUTORIAL_FORMAT,

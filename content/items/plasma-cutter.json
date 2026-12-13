@@ -1,0 +1,261 @@
+{
+  "formatVersion": 13,
+  "id": "plasma-cutter",
+  "name": "Plasma cutter",
+  "shortName": "Plasma",
+  "type": "loot",
+  "size": [3, 2],
+  "value": 40000,
+  "weight": 14,
+  "rarity": "legendary",
+  "category": "Industrial",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.025, 0],
+        "size": [0.4, 0.05, 0.17],
+        "color": "#2b2d2f",
+        "name": "chassis",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.169, 0],
+        "size": [0.396, 0.24, 0.166],
+        "color": "#b8322a",
+        "name": "cover",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [0.202, 0.135, 0],
+        "size": [0.004, 0.27, 0.172],
+        "color": "#141516",
+        "name": "front bezel",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [-0.202, 0.135, 0],
+        "size": [0.004, 0.27, 0.172],
+        "color": "#141516",
+        "name": "rear bezel",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [-0.03, 0.11, -0.0835],
+        "size": [0.22, 0.008, 0.002],
+        "color": "#141516",
+        "name": "vent",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [-0.03, 0.13, -0.0835],
+        "size": [0.22, 0.008, 0.002],
+        "color": "#141516",
+        "name": "vent",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [-0.03, 0.15, -0.0835],
+        "size": [0.22, 0.008, 0.002],
+        "color": "#141516",
+        "name": "vent",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [-0.06, 0.225, -0.0835],
+        "size": [0.16, 0.04, 0.002],
+        "color": "#e6e0d3",
+        "name": "label",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [-0.06, 0.236, -0.085],
+        "size": [0.16, 0.008, 0.001],
+        "color": "#d8461c",
+        "name": "label stripe",
+        "group": "body"
+      },
+      {
+        "type": "box",
+        "pos": [0.12, 0.3, 0],
+        "size": [0.02, 0.04, 0.03],
+        "color": "#141516",
+        "name": "handle post",
+        "group": "handle"
+      },
+      {
+        "type": "box",
+        "pos": [-0.12, 0.3, 0],
+        "size": [0.02, 0.04, 0.03],
+        "color": "#141516",
+        "name": "handle post",
+        "group": "handle"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.327, 0],
+        "size": [0.28, 0.016, 0.034],
+        "color": "#2b2d2f",
+        "name": "handle grip",
+        "group": "handle"
+      },
+      {
+        "type": "box",
+        "pos": [0.2045, 0.22, 0.01],
+        "size": [0.001, 0.06, 0.1],
+        "color": "#2b2d2f",
+        "name": "screen",
+        "group": "panel"
+      },
+      {
+        "type": "box",
+        "pos": [0.2055, 0.225, 0.01],
+        "size": [0.001, 0.022, 0.05],
+        "color": "#e8a33a",
+        "name": "readout",
+        "group": "panel"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.213, 0.15, 0.04],
+        "radius": 0.02,
+        "height": 0.018,
+        "color": "#6a6e73",
+        "name": "amp knob",
+        "group": "panel",
+        "sides": 8,
+        "pitch": 90,
+        "yaw": 90
+      },
+      {
+        "type": "box",
+        "pos": [0.2225, 0.159, 0.04],
+        "size": [0.001, 0.014, 0.003],
+        "color": "#e6e0d3",
+        "name": "knob pointer",
+        "group": "panel"
+      },
+      {
+        "type": "box",
+        "pos": [0.208, 0.15, -0.045],
+        "size": [0.008, 0.026, 0.016],
+        "color": "#d8461c",
+        "name": "power switch",
+        "group": "panel"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.211, 0.07, -0.035],
+        "radius": 0.016,
+        "height": 0.014,
+        "color": "#8d8f91",
+        "name": "torch socket",
+        "group": "panel",
+        "sides": 8,
+        "pitch": 90,
+        "yaw": 90
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.2355, 0.0575, -0.0475],
+        "radius": 0.009,
+        "height": 0.0526,
+        "color": "#141516",
+        "name": "torch lead",
+        "group": "torch",
+        "sides": 5,
+        "pitch": 118.3542,
+        "yaw": 122.6609
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.2625, 0.027, -0.0925],
+        "radius": 0.009,
+        "height": 0.0758,
+        "color": "#141516",
+        "name": "torch lead",
+        "group": "torch",
+        "sides": 5,
+        "pitch": 118.3541,
+        "yaw": 167.0054
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.23, 0.009, -0.1475],
+        "radius": 0.009,
+        "height": 0.0918,
+        "color": "#141516",
+        "name": "torch lead",
+        "group": "torch",
+        "sides": 5,
+        "pitch": 90,
+        "yaw": -119.3578
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.105, 0.009, -0.17],
+        "radius": 0.009,
+        "height": 0.17,
+        "color": "#141516",
+        "name": "torch lead",
+        "group": "torch",
+        "sides": 5,
+        "pitch": 90,
+        "yaw": -90
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.04, 0.016, -0.17],
+        "radius": 0.016,
+        "height": 0.14,
+        "color": "#2b2d2f",
+        "name": "torch handle",
+        "group": "torch",
+        "sides": 8,
+        "pitch": 90,
+        "yaw": -90
+      },
+      {
+        "type": "box",
+        "pos": [-0.04, 0.016, -0.1525],
+        "size": [0.04, 0.01, 0.006],
+        "color": "#d8461c",
+        "name": "torch trigger",
+        "group": "torch"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.1125, 0.016, -0.1925],
+        "radius": 0.013,
+        "height": 0.0515,
+        "color": "#141516",
+        "name": "torch head",
+        "group": "torch",
+        "sides": 8,
+        "pitch": 90,
+        "yaw": -150.9454
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.128, 0.016, -0.2235],
+        "radius": 0.011,
+        "height": 0.0269,
+        "color": "#b87333",
+        "name": "nozzle",
+        "group": "torch",
+        "sides": 6,
+        "pitch": 90,
+        "yaw": -158.1986,
+        "radiusTop": 0.004
+      }
+    ]
+  }
+}

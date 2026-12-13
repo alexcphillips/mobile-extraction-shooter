@@ -199,6 +199,10 @@
     {
       "item": "fire-extinguisher",
       "weight": 1
+    },
+    {
+      "item": "plasma-cutter",
+      "weight": 0.2
     }
   ]
 }

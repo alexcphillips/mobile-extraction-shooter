@@ -1,6 +1,7 @@
 import { TICK_SECONDS } from '../tick';
 import type { CollisionWorld } from '../world/collision-world';
 import type { Character, EntityId, SimState } from './state';
+import { touchDoor } from './touched';
 
 /*
  * Switches (design.md → Switches, 2026-11-05). A switch is anything solid tagged in the map.
@@ -53,6 +54,7 @@ export function tickSwitches(state: SimState, world: CollisionWorld): void {
     const d = state.doors[i]!;
     if (d.opening === undefined) continue;
     d.opening -= TICK_SECONDS;
+    touchDoor(state, i);
     if (d.opening <= 1e-9) openDoor(state, world, i, d.openSound);
   }
   for (let i = state.noises.length - 1; i >= 0; i--) {
@@ -113,6 +115,7 @@ export function useSwitch(state: SimState, world: CollisionWorld, c: Character, 
     if (!d || d.open || d.opening !== undefined) return;
     if (row.timer <= 0) openDoor(state, world, row.door, row.openNoise);
     else {
+      touchDoor(state, row.door);
       d.opening = row.timer;
       d.openingFor = row.timer;
       d.openSound = row.openNoise;
@@ -138,6 +141,7 @@ function openDoor(
   sound: string | undefined,
 ): void {
   const d = state.doors[i]!;
+  touchDoor(state, i);
   delete d.opening;
   delete d.openingFor;
   delete d.openSound;

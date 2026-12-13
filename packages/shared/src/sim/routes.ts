@@ -9,6 +9,7 @@ import { containerInReach, lootContainerById, type LootContainer } from './looti
 import { MOVEMENT } from './movement';
 import { insidePolygon } from './raid';
 import { entityById, type Character, type EntityId, type SimState } from './state';
+import { touchLoot } from './touched';
 
 /*
  * PMC routes, looting and extracting (AI rework session 4; design.md → AI → PMCs).
@@ -660,6 +661,7 @@ export function takeLoot(state: SimState, items: ItemDb, c: Character, key: stri
     }
   }
   let n = 0;
+  if (taken.size && key.startsWith('c:')) touchLoot(state, key.slice(2));
   for (const [grid, list] of taken) {
     // From the back, so the indices still point at the right items.
     for (const i of list.sort((a, b) => b - a)) {

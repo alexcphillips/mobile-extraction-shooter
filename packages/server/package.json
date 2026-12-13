@@ -4,8 +4,8 @@
   "type": "module",
   "scripts": {
     "content": "node ../../scripts/bundle-content.mjs",
-    "predev": "npm run content && node -e \"require('fs').mkdirSync('../client/dist', { recursive: true })\"",
-    "dev": "node ../../scripts/dev-server.mjs wrangler dev --ip 0.0.0.0 --var ADMIN:1",
+    "predev": "npm run content && node ../../scripts/raid-assets.mjs && node -e \"require('fs').mkdirSync('../client/dist', { recursive: true })\"",
+    "dev": "node ../../scripts/dev-server.mjs wrangler dev -c wrangler.jsonc -c ../raid/wrangler.jsonc --ip 0.0.0.0 --var ADMIN:1",
     "predeploy": "npm run content && wrangler d1 migrations apply mes --remote",
     "deploy": "node ../../scripts/deploy.mjs",
     "pretypecheck": "npm run content",

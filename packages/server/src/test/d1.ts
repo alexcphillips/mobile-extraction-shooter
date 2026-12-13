@@ -70,6 +70,13 @@ export function createTestDb(): D1Database {
   return d1 as unknown as D1Database;
 }
 
-export function testEnv(): Env {
-  return { DB: createTestDb() };
+/** A raid namespace for tests that never reach the raid server: any use of it fails. */
+const noRaids = new Proxy({} as DurableObjectNamespace, {
+  get: () => {
+    throw new Error('this test reached the raid server');
+  },
+});
+
+export function testEnv(raids: DurableObjectNamespace = noRaids): Env {
+  return { DB: createTestDb(), RAIDS: raids };
 }

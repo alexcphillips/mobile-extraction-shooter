@@ -12,12 +12,14 @@ import { parseArgs } from 'node:util';
 import { build } from 'esbuild';
 import bundleContent from './bundle-content.mjs';
 
-const USAGE = `Usage: npm run wipe -- (--user <name> [--user <name> ...] | --all) [--apply] [--local]
+const USAGE = `Usage: npm run wipe -- (--user <name> [--user <name> ...] | --all) [--apply] [--local] [--allow-dirty]
 
   --user <name>  Wipe this account (repeatable; ignores case)
   --all          Wipe every account
   --apply        Do it, after a typed confirmation. Without this, only shows who'd be wiped
-  --local        Use the local dev database instead of production`;
+  --local        Use the local dev database instead of production
+  --allow-dirty  Wipe production even with uncommitted game changes, when you know they
+                 don't touch the starting kit or the profile format`;
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const server = join(root, 'packages/server');
@@ -46,6 +48,7 @@ try {
       all: { type: 'boolean', default: false },
       apply: { type: 'boolean', default: false },
       local: { type: 'boolean', default: false },
+      'allow-dirty': { type: 'boolean', default: false },
     },
   }).values;
 } catch (err) {
@@ -99,7 +102,12 @@ try {
   if (!flags.local) {
     const paths = ['content', 'packages/shared', 'packages/server/src'];
     const dirty = run('git', ['status', '--porcelain', '--', ...paths], root);
-    if (dirty) stop(`Refusing: uncommitted game changes, which prod doesn't have:\n${dirty}`);
+    if (dirty && !flags['allow-dirty'])
+      stop(
+        `Refusing: uncommitted game changes, which prod doesn't have:\n${dirty}\n` +
+          'If none of them touch the starting kit or the profile format, add --allow-dirty.',
+      );
+    if (dirty) console.log(`Going ahead with uncommitted game changes (--allow-dirty):\n${dirty}`);
     const commit = run('git', ['rev-parse', '--short', 'HEAD'], root).trim();
     console.log(`Writing the starting kit from commit ${commit}: this must be what's deployed.`);
   }

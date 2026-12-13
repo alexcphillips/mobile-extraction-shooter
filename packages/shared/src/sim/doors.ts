@@ -5,6 +5,7 @@ import type { CollisionWorld, DoorDef } from '../world/collision-world';
 import { CARRIED_GRIDS, carriedGrid, type Gear } from './gear';
 import { MOVEMENT } from './movement';
 import type { Character, EntityId, SimState } from './state';
+import { touchDoor } from './touched';
 
 /*
  * Doors (design.md → AI → Doors). A door is open or closed with nothing in between, and
@@ -157,6 +158,7 @@ export function useDoor(
     d.open = true;
     d.flipped = onPlusSide(world.doors[i]!, c);
   } else if (result === 'closed') d.open = false;
+  touchDoor(state, i);
   world.setDoorOpen(i, d.open, !!d.flipped);
   if (d.gone) world.setDoorGone(i, true);
   state.events.push({ type: 'door', by: c.id, door: i, result });

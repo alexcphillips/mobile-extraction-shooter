@@ -69,6 +69,7 @@ import {
 import { cameOffGun } from './raid';
 import { repairable } from './repair';
 import { eyeHeight, eyeX, eyeZ, type Character, type EntityId, type SimState } from './state';
+import { touchGround, touchLoot } from './touched';
 import {
   attach,
   slotFor,
@@ -392,6 +393,7 @@ export function searchContainer(state: SimState, c: Character, id: string): void
   const l = lootContainerById(state, id);
   if (!l || l.searched || c.health.dead || !containerInReach(c, l)) return;
   l.searched = true;
+  touchLoot(state, id);
   state.events.push({ type: 'search', by: c.id, container: id });
 }
 
@@ -416,9 +418,12 @@ export function gridOf(state: SimState, c: Character, ref: GridRef): Grid | null
   if (ref.owner.kind === 'container') {
     if (ref.grid === 'loot' && canReach(state, c, ref.owner)) {
       grid = lootContainerById(state, ref.owner.id)?.grid ?? null;
+      // Found to be changed, most likely: the sync rechecks it (touched.ts).
+      if (grid) touchLoot(state, ref.owner.id);
     }
   } else if (ref.owner.kind === 'groundBag') {
     if (ref.grid === 'loot') grid = groundBagOf(state, c, ref.owner.id)?.item.grid ?? null;
+    if (grid) touchGround(state, ref.owner.id);
   } else {
     const ch = ownerCharacter(state, c, ref.owner);
     grid = ch ? gearGrid(ch.gear, ref.grid) : null;
@@ -490,9 +495,9 @@ function find(state: SimState, c: Character, ref: ItemRef): Found | null {
   if ('ground' in ref) {
     const index = state.ground.findIndex((g) => g.id === ref.ground);
     const g = state.ground[index];
-    return g?.item.item === ref.item && groundInReach(c, g)
-      ? { at: 'ground', list: state.ground, index, g, item: g.item }
-      : null;
+    if (!g || g.item.item !== ref.item || !groundInReach(c, g)) return null;
+    touchGround(state, g.id);
+    return { at: 'ground', list: state.ground, index, g, item: g.item };
   }
   if ('slot' in ref) {
     const ch = ownerCharacter(state, c, ref.owner);

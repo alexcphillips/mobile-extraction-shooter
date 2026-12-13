@@ -1,0 +1,17 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // The raid server (docs/coop.md C14): its own Worker, so deploying the API never resets
+  // a raid. It has no public route: players reach it through the API's /api/raid-room,
+  // which signs them in and forwards their sockets over the RAIDS binding.
+  "name": "mes-raids",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Built by scripts/raid-assets.mjs: maps cut to their sim parts, nav bakes, content.
+  "assets": { "directory": "assets", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": { "bindings": [{ "name": "RAID", "class_name": "RaidRoom" }] },
+  // SQLite-backed: the only kind the free plan has.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RaidRoom"] }],
+  "observability": { "enabled": true },
+}

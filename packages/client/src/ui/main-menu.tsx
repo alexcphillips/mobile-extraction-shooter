@@ -45,6 +45,7 @@ import { AccountError, call } from '../account';
 import { ConnTest, type TestReport } from '../net/conn-test';
 import { applySimCheats, readCheats } from '../admin-cheats';
 import type { CoopOptions } from '../play/coop';
+import { onRaidServer } from '../play/raid-server';
 import { PartyWatch, joinParty, pickPartyRaid, setReady, startPartyRaid } from '../social';
 import { settings } from '../settings';
 import { StashSaver } from '../stash';
@@ -338,8 +339,9 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       joined.add(s.session);
       test.current?.stop();
       const hostName = p.party.members.find((m) => m.id === s.host)?.username ?? 'the host';
-      const coop: CoopOptions =
-        s.host === self.id
+      const coop: CoopOptions = onRaidServer()
+        ? { role: 'server', room: `party:${s.session}`, name: self.username }
+        : s.host === self.id
           ? {
               role: 'host',
               session: s.session,
@@ -355,7 +357,11 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
               host: { id: s.host, name: hostName },
             };
       setNotice(
-        s.host === self.id ? 'Starting the party raid: you host.' : `Joining ${hostName}'s raid…`,
+        coop.role === 'server'
+          ? 'Starting the party raid.'
+          : s.host === self.id
+            ? 'Starting the party raid: you host.'
+            : `Joining ${hostName}'s raid…`,
       );
       go(s.raid, coop);
     };

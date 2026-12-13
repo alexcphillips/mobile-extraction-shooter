@@ -50,7 +50,7 @@ Each feature doc gets written in its own session: read the code for that feature
   - ◐ [morning-report](features/morning-report.md): the owner's daily report by email and phone (started: the rules; built in MO-4)
 - ☐ **hangar**: the base between raids
 - ☐ **profile-and-server**: accounts, saves, wipes, social, admin
-- ☐ **coop**: host, sync, party
+- ☐ **coop**: raid server, sync, party
 - ☐ **hud-and-ui**: HUD, menus, stash screens
 - ☐ **rendering-and-performance**: rendering, chunk merging, the phone budget
 - ☐ **audio**

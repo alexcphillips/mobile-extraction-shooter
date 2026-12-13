@@ -1,0 +1,192 @@
+import { describe, expect, it } from 'vitest';
+import { addItem, createGrid } from '../inventory/grid';
+import { createItem } from '../sim/create-item';
+import { equip } from '../sim/gear';
+import type { LootContainer } from '../sim/looting';
+import { createState, spawnCharacter, type PlayerInput, type SimState } from '../sim/state';
+import { step } from '../sim/step';
+import { TEST_ITEMS as items } from '../sim/test-items';
+import { CollisionWorld, type BoxDef } from '../world/collision-world';
+import { RaidSync } from './raid-sync';
+import { apply } from './sync';
+import { VIEW, noiseCell } from './view';
+
+/** A wall along x at z = 5, 3 m high, from x = −20 to 20. */
+const wall: BoxDef = { x: 0, y: 1.5, z: 5, hx: 20, hy: 1.5, hz: 0.2, yaw: 0 };
+const world = new CollisionWorld({
+  terrain: {
+    minX: -40,
+    minZ: -40,
+    cellSize: 4,
+    cols: 20,
+    rows: 20,
+    heights: Array(21 * 21).fill(0),
+  },
+  boxes: [wall],
+  ramps: [],
+  ladders: [],
+});
+
+const still: PlayerInput = {
+  moveX: 0,
+  moveY: 0,
+  yaw: 0,
+  pitch: 0,
+  sprint: false,
+  crouch: false,
+  jump: false,
+  fire: false,
+  aim: false,
+  reload: false,
+};
+
+/**
+ * Me at the origin. Behind the wall: `hidden` standing still 10 m off, `walker` walking 20 m
+ * off. In the open: `open`, with a full backpack. A crate in reach, one far away.
+ */
+function setup() {
+  const state = createState(1);
+  const me = spawnCharacter(state, world, 0, 0);
+  const hidden = spawnCharacter(state, world, 0, 10);
+  const walker = spawnCharacter(state, world, 15, 15);
+  const open = spawnCharacter(state, world, 10, 0);
+  for (const c of [hidden, open]) {
+    equip(c, items, 'backpack', createItem(items, 'backpack'));
+    addItem(items, c.gear.backpack!.grid, createItem(items, 'watch'));
+  }
+  const crate = (id: string, z: number): LootContainer => {
+    const l: LootContainer = { id, def: 'crate', x: 0, y: 0, z, grid: createGrid(4, 3, true) };
+    addItem(items, l.grid, createItem(items, 'helmet'));
+    state.loot.push(l);
+    return l;
+  };
+  crate('near', 1);
+  crate('far', -30);
+  state.raid = {
+    endTick: 100_000,
+    extractions: [],
+    investigate: [
+      { holder: me.id, marker: 'mine', x: 0, y: 0, z: 0 },
+      { holder: hidden.id, marker: 'theirs', x: 0, y: 0, z: 0 },
+    ] as never,
+    open: { [me.id]: ['a'], [hidden.id]: ['b'] },
+    wallet: { [me.id]: 5, [hidden.id]: 99_999 },
+  } as never;
+  const sync = new RaidSync(state, world, 150);
+  let copy: unknown = JSON.parse(JSON.stringify(sync.join(state, me.id)));
+  const events: unknown[] = [];
+  /** A step with these inputs (the walker walks), then my message applied to my copy. */
+  const tick = (inputs: Record<number, PlayerInput> = {}) => {
+    step(state, world, items, { [walker.id]: { ...still, moveY: 1, yaw: Math.PI / 2 }, ...inputs });
+    const m = sync.next(state).get(me.id)!;
+    if (m.p) copy = apply(copy, JSON.parse(JSON.stringify(m.p)));
+    events.push(...(JSON.parse(JSON.stringify(m.e)) as unknown[]));
+    return m;
+  };
+  const mine = () => copy as SimState;
+  const exact = () => expect(copy).toEqual(sync.expected(state, me.id));
+  return { state, me, hidden, walker, open, sync, tick, mine, exact, events };
+}
+
+describe("a player's view of the raid", () => {
+  it('holds nothing they could not perceive, and stays exact', () => {
+    const { me, hidden, walker, open, sync, tick, mine, exact } = setup();
+    for (let i = 0; i < 20; i++) tick();
+    exact();
+    const view = mine();
+    const byId = new Map(view.entities.map((e) => [e.id, e]));
+    // Mine whole; the hidden one not at all.
+    expect(byId.get(me.id)).toBeDefined();
+    expect(byId.has(hidden.id)).toBe(false);
+    // The one in the open: seen, but not what's in their bag, nor their health.
+    const seen = byId.get(open.id)!;
+    expect(seen.gear.backpack?.item).toBe('backpack');
+    expect(seen.gear.backpack?.grid?.items).toEqual([]);
+    expect(seen.health.hp).toEqual([]);
+    // The walker behind the wall: heard, at a coarse place, carrying nothing that shows.
+    const heard = byId.get(walker.id)!;
+    expect(heard).toBeDefined();
+    expect(heard.gear.primary1).toBeNull();
+    const g = noiseCell(Math.hypot(walker.x - me.x, walker.z - me.z));
+    expect(heard.x % g).toBe(0);
+    expect(heard.z % g).toBe(0);
+    // The crate in reach shows its contents; the far one doesn't.
+    expect(view.loot.find((l) => l.id === 'near')!.grid.items).toHaveLength(1);
+    expect(view.loot.find((l) => l.id === 'far')!.grid.items).toEqual([]);
+    // My raid records only.
+    expect(view.raid!.investigate.map((s) => s.marker)).toEqual(['mine']);
+    expect(view.raid!.wallet).toEqual({ [me.id]: 5 });
+    expect(JSON.stringify(view)).not.toContain('99999');
+    expect(sync.missed).toEqual([]);
+  });
+
+  it('shows someone stepping out from behind the wall, and drops them when they go back', () => {
+    const { hidden, tick, mine, exact } = setup();
+    tick();
+    expect(mine().entities.some((e) => e.id === hidden.id)).toBe(false);
+    hidden.z = -2;
+    for (let i = 0; i < VIEW.recheck; i++) tick();
+    exact();
+    expect(mine().entities.some((e) => e.id === hidden.id)).toBe(true);
+    hidden.z = 10;
+    for (let i = 0; i < VIEW.grace + VIEW.recheck + 1; i++) tick();
+    exact();
+    expect(mine().entities.some((e) => e.id === hidden.id)).toBe(false);
+  });
+
+  it('hears a shot from behind the wall without who or exactly where', () => {
+    const { state, hidden, open, tick, events } = setup();
+    tick();
+    state.events.length = 0;
+    events.length = 0;
+    // Shots from the hidden one and the one in the open, as the sim reports them.
+    const shot = (by: number, x: number, z: number) => ({
+      type: 'shot' as const,
+      by,
+      fromX: x + 0.37,
+      fromY: 1.5,
+      fromZ: z + 0.21,
+      toX: 0,
+      toY: 1,
+      toZ: 0,
+      hit: 'world' as const,
+      target: -1,
+      loudness: 100,
+      pellet: 0,
+      seed: 0,
+    });
+    const s = new RaidSync(state, world, 150);
+    s.join(state, 1);
+    state.events.push(
+      shot(hidden.id, hidden.x, hidden.z) as never,
+      shot(open.id, open.x, open.z) as never,
+    );
+    const got = s.next(state).get(1)!.e as unknown as ReturnType<typeof shot>[];
+    expect(got).toHaveLength(2);
+    const fromHidden = got.find((e) => e.by === -1)!;
+    expect(fromHidden.hit).toBe('none');
+    expect(fromHidden.fromX).not.toBe(hidden.x + 0.37);
+    expect(got.find((e) => e.by === open.id)!.fromX).toBe(open.x + 0.37);
+  });
+
+  it('sends a new part of the state to nobody until the view lists it', () => {
+    const { state, me } = setup();
+    (state as unknown as Record<string, unknown>).secret = { where: 42 };
+    const s = new RaidSync(state, world, 150);
+    expect(JSON.stringify(s.join(state, me.id))).not.toContain('secret');
+    (state as unknown as Record<string, { where: number }>).secret!.where = 43;
+    expect(JSON.stringify(s.next(state).get(me.id))).not.toContain('secret');
+  });
+
+  it('never sends a sound out of its range, nor another player’s own events', () => {
+    const { state, hidden } = setup();
+    const s = new RaidSync(state, world, 150);
+    s.join(state, 1);
+    state.events.push(
+      { type: 'glass', by: hidden.id, glass: 0, x: 0, y: 0, z: 200, loudness: 20 } as never,
+      { type: 'inventory', by: hidden.id, ok: true } as never,
+      { type: 'search', by: hidden.id, container: 'far' } as never,
+    );
+    expect(s.next(state).get(1)!.e).toEqual([]);
+  });
+});

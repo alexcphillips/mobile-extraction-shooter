@@ -272,6 +272,14 @@ export const AI = {
    */
   aimHeight: 0.75,
   aimVertical: 0.45,
+  /**
+   * Degrees of aim error added, at once, while all it can see of its target is the head
+   * (over cover or round a corner). A head is a small mark: it takes a few bursts to find
+   * it rather than the first, so a head over cover has time to drop or move (the user's
+   * call: head and face were hit too often). Any head or face hit still kills unless a
+   * helmet or visor stops it; this changes how soon, not how hard.
+   */
+  headOnlyError: 2,
   /** How much of its own recoil it pulls against, up and sideways. */
   recoilControl: 1,
   /** Only fires while facing within this many degrees of where it's aiming. */
@@ -5305,7 +5313,7 @@ function fight(
       DEG;
     ai.aimError = settled + (ai.aimError - settled) * Math.exp(-DT / ai.skill.aimSettle);
   }
-  aimAt(state, c, ai, tx, ty, tz);
+  aimAt(state, c, ai, tx, ty, tz, headOnly ? AI.headOnlyError * DEG : 0);
   input.aim = sees && across > AI.aimDownRange;
   // Jug empties his drum before reloading (AI-8): volume of fire.
   reloadIfLow(state, c, items, sees || ai.skill.charge ? 0 : 0.5);
@@ -5348,9 +5356,18 @@ function fight(
 }
 
 /** Looks at a point, off by its aim error, wandering smoothly, and pulls against recoil. */
-function aimAt(state: SimState, c: Character, ai: AiState, x: number, y: number, z: number): void {
+function aimAt(
+  state: SimState,
+  c: Character,
+  ai: AiState,
+  x: number,
+  y: number,
+  z: number,
+  /** Radians of error on top of its own (AI.headOnlyError). */
+  extra = 0,
+): void {
   const t = state.tick * DT;
-  const e = ai.aimError;
+  const e = ai.aimError + extra;
   aimYaw = yawTo(c, x, z) + e * Math.sin(t * 2.3 + ai.aimPhase) - c.recoilYaw * AI.recoilControl;
   aimPitch =
     Math.atan2(y - eyeHeight(c), Math.hypot(x - c.x, z - c.z)) +

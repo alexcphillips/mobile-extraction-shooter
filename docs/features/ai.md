@@ -23,12 +23,15 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - **A raid's PMCs needn't all start at the start** *(the user's call)*. A map's `pmcs.late` brings squads in during the raid whenever too few PMCs are alive, at a player spawn out of every player's sight and well away, apart from the living squads. None come in a raid's last minutes, where they'd only arrive to leave. Each gets its leave time from the time left, like the first squads.
 - **PMC squads keep apart for most of a raid and may meet late** *(the user's call: they're to fight the AI, not each other, for most of it)*. Each keeps to its own area, and a stop near a rival squad hardly draws it, for a share of the raid (`ROUTES.areaShare`, `apartShare`), not just its first minutes. A late squad gets an area no living squad holds.
 - **Who holds where, and for how long, varies by raid** *(the user's call)*. A squad's area is a free one picked at random, the nearer to its spawn the likelier (`PMC_SQUADS.areaSpread`), not always the nearest; and each squad keeps to it for its own share of the raid, so they don't all leave at one moment and fill the map at once. Always the nearest made the same places held every raid, and some never. After that they go where they like, and PMC meets PMC.
-- **What they're made from is copied into the state**, as for scav waves, so a saved raid and the co-op host need no content to bring one in.
+- **What they're made from is copied into the state**, as for scav waves, so a saved raid and the raid server need no content to bring one in.
 
 ### Fights between AI
 
 - **Scavs and PMCs fight each other slower than they fight you** *(the user's call)*. Against another AI, an enemy's settled aim is worse by `AI.vsAiError`, so their fights last long enough to be heard and a PMC squad doesn't empty a place in a few shots. A scav's is worse than a PMC's (`AI.scavVsAiError`), so PMCs win most of their fights with scavs and live on through the raid, rather than being ground down by groups of them. Against a player, aim is unchanged.
 - **Gunfire carries far past where it's loud** *(the user's call: AI fights heard from a distance, but not the whole map's at once)*. Past a shot's own falloff, a muffled report carries on further (`DISTANT_SHOT` in `packages/client/src/audio/spatial.ts`), so a fight well past sight is heard and has a direction. Close in, a shot sounds as it always did. Walls muffle only the near report. Like all sound, this is client only. The AI's own hearing is separate (the map's `hearingScale`).
+
+### Aiming at a head over cover
+- **A head alone is a hard mark** *(the user's call: head and face were hit too often)*. When all an enemy can see of its target is the head (over cover, round a corner), it still aims there, but with `AI.headOnlyError` more error, added at once rather than settling in. A head over cover gets a few bursts' grace to drop or move, instead of being taken by the first round. A hit that lands is as deadly as before: against a head, only a helmet or visor counts, and the face only a visor or faceplate stops. Checked in `packages/shared/src/sim/tactics.test.ts` (only your head over a wall).
 
 ### Walking and sprinting
 

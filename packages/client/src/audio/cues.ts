@@ -1,5 +1,6 @@
 import {
   MOVEMENT,
+  STEP_RANGE,
   TICK_SECONDS,
   badlyHurt,
   entityById,
@@ -35,16 +36,17 @@ const STEP = {
   base: 1.1,
   perSpeed: 0.1,
   /** Slower than this is shuffling, which makes no sound. */
-  minSpeed: 0.5,
+  minSpeed: STEP_RANGE.minSpeed,
   /** Faster than this is sprinting (walking with the knife out is 3.85 m/s). */
-  sprinting: 4.5,
-  crouch: { range: 10, gain: 0.4 },
-  walk: { range: 30, gain: 0.85 },
-  sprint: { range: 50, gain: 1 },
+  sprinting: STEP_RANGE.sprinting,
+  // The ranges are shared: the raid server sends whom you can hear by them (net/view.ts).
+  crouch: { range: STEP_RANGE.crouch, gain: 0.4 },
+  walk: { range: STEP_RANGE.walk, gain: 0.85 },
+  sprint: { range: STEP_RANGE.sprint, gain: 1 },
   /** Your own, heard much less than others': they mustn't drown out someone coming. */
   own: 0.15,
   /** An enemy type's own steps (Jug's) carry this many times as far, at full loudness. */
-  heavy: 1.5,
+  heavy: STEP_RANGE.heavy,
   /** A ladder step every this much climbed. */
   rung: 0.5,
   /** Landing faster than this (m/s) thuds, louder up to `hard`. */

@@ -43,6 +43,10 @@
     {
       "item": "titanium-turbine-blade",
       "weight": 0.5
+    },
+    {
+      "item": "plasma-cutter",
+      "weight": 0.04
     }
   ]
 }

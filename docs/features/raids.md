@@ -10,7 +10,7 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
   - **Pay to leave:** money from your balance, paid as you leave. Your balance is fixed for the raid (it can't change while the gear is in one), so the countdown doesn't start unless you can afford it.
   - **No backpack:** the countdown doesn't start while you wear one. Drop it to leave, and it stays in the raid.
 - Unmet needs show on the HUD while you stand in the zone, and the map tab labels each exit with its needs, so you can plan before walking there.
-- Each co-op player pays from their own balance.
+- Each player pays from their own balance.
 - **The server enforces both:** a result that left by a paid exit is charged, and one that breaks an exit's needs (no money, a backpack worn) is refused. The server never loads maps; the content bundle carries each map's exits and their needs.
 
 ### Closing a map
@@ -22,8 +22,8 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
 - **Paid exits take money from the balance, not cash carried** *(Claude's call, open to change)*: cash found in a raid goes into the balance as the raid ends, so nobody carries cash in, and paying with found cash only would make a paid exit a gamble on loot.
 - **Extraction needs are a map feature, not a quest kind**: a quest that wants a particular exit uses the survive objective's exits (features/vendors-and-quests.md → Kinds).
 
-### Trusted from the phone (PvE only)
-Solo raids run on the phone (a co-op raid on the host's), and the server sees only the start and the result. For PvE the server checks a result's shape, sanity limits and what the rules can check without the map, and **trusts the phone's sim for what happened**. **Online PvP must not**: these move to a server-run raid or get real checks first.
+### Trusted from the phone
+Until the raid server ([coop.md](../coop.md) C16, C17), raids run in the browser (a party's on one member's device), and the server sees only the start and the result. It checks a result's shape, sanity limits and what the rules can check without the map, and **trusts the browser's sim for what happened**. This is the list C16 empties; nothing is added to it.
 - **Which exit they left by** comes from the quest record (`record.exit.at`). A result without one pays nothing and skips the no-backpack check.
 - **Kills, investigated markers and the quest record** (kills with their details, zones entered, spots used): shape and size only.
 - **Found-in-raid on an extract**, and the gear brought out: the server checks it's well-formed and fits, not that it was found in this raid.

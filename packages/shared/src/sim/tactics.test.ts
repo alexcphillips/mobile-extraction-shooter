@@ -925,8 +925,11 @@ describe('aim and sprinting (2026-11-08)', () => {
 
   it('with only your head over a wall, it aims for your head', () => {
     const r = hitsOn(10, [{ x: 0, y: 0.7, z: -1, hx: 3, hy: 0.7, hz: 0.15, yaw: 0 }]);
-    expect(r.all).toBeGreaterThan(20);
-    expect(r.head).toBeGreaterThan(0.9);
+    // Fewer than in the open: a head alone is a small mark (AI.headOnlyError).
+    expect(r.all).toBeGreaterThan(10);
+    // Most on the head; its wider wander puts the rest in the shoulders over the wall top.
+    expect(r.head).toBeGreaterThan(0.6);
+    expect(r.legs).toBe(0);
   });
 
   it('losing you, it walks in, unless it decides to rush your position at a sprint', () => {

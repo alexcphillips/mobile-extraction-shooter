@@ -1,7 +1,9 @@
 import {
   apply,
+  mergeInputs,
   Cushion,
   diff,
+  NEVER_SENT,
   predictOwn,
   restoreOwn,
   saveOwn,
@@ -10,7 +12,6 @@ import {
   type CollisionWorld,
   type EntityId,
   type Gear,
-  type InventoryAction,
   type ItemDb,
   type OwnState,
   type Patch,
@@ -21,6 +22,7 @@ import {
 } from '@mes/shared';
 import { answerHost, callGuests } from '../net/coop-link';
 import type { PeerLink } from '../net/peer';
+import { RaidLink } from '../net/raid-link';
 
 /*
  * A party raid (docs/coop.md, C5). The host's device runs the raid as a solo raid runs,
@@ -35,11 +37,21 @@ import type { PeerLink } from '../net/peer';
 
 export type CoopOptions =
   | { role: 'host'; session: string; name: string; guests: { id: string; name: string }[] }
-  | { role: 'guest'; session: string; name: string; host: { id: string; name: string } };
+  | { role: 'guest'; session: string; name: string; host: { id: string; name: string } }
+  // A raid on the raid server (C14): a party's (party:<session>) or your own (solo:<raid id>).
+  | { role: 'server'; room: string; name: string };
+
+/** What a guest needs of its link: a peer (device hosting) or the raid server's sockets. */
+interface GuestLink {
+  listen(fn: (data: string) => void): void;
+  send(data: string): void;
+  close(): void;
+  onClose: (why: string) => void;
+}
 
 /** Left out of what's sent: the RNG and the AI's workings stay on the host. */
 // The waves' queue and the content copied into it (sim/waves.ts) too: only the host spawns.
-const OMIT: ReadonlySet<string> = new Set(['rng', 'events', 'ai', 'waves']);
+const OMIT = NEVER_SENT;
 
 /** What the host sends a guest once, when it joins. */
 export interface Welcome {
@@ -65,11 +77,20 @@ interface Join {
 
 type ToHost = Join | { t: 'ready' } | { t: 'input'; i: PlayerInput } | { t: 'giveUp' };
 
-/** A tick on the host. `a`: the last of this guest's inputs it had used (PlayerInput.seed). */
-type ToGuest = Welcome | { t: 'tick'; a: number; p: Patch | null; e: SimEvent[] };
+/**
+ * A tick on the host. `a`: the last of this guest's inputs it had used (PlayerInput.seed).
+ * From the raid server also `n`, its tick, and `over` when it closes your sockets.
+ */
+type ToGuest =
+  | Welcome
+  | { t: 'tick'; n?: number; a: number; p: Patch | null; e: SimEvent[] }
+  | { t: 'over'; why: string };
 
 /** How long the host waits for a connected guest's join message (ms). */
 const JOIN_MS = 15_000;
+
+/** How long a guest waits for its welcome: the raid server's join window and loading (ms). */
+const WELCOME_MS = 90_000;
 
 /** How long the host holds the raid's start for a guest to load the map (ms). */
 const READY_MS = 60_000;
@@ -107,55 +128,6 @@ interface Guest {
   mirror: unknown;
   /** Events of ticks not sent yet. */
   events: SimEvent[];
-}
-
-/**
- * Every press in a PlayerInput (true or set for one tick), as it is when not pressed. A
- * press left out of here would be repeated each tick no input came, or lost when two did.
- */
-const PRESSES = {
-  jump: false,
-  reload: false,
-  quickReload: false,
-  draw: null,
-  throw: false,
-  breathe: false,
-  sight: false,
-  laser: false,
-  use: null,
-  door: null,
-  search: null,
-  investigate: false,
-} as const satisfies Partial<PlayerInput>;
-
-const PRESS_KEYS = Object.keys(PRESSES) as (keyof typeof PRESSES)[];
-
-/**
- * The inputs a guest sent since the last tick, as one: the latest stick, look and held
- * buttons, a press if any of them pressed (the last one, for a press with a value), and
- * every inventory action, in order.
- */
-export function mergeInputs(queue: PlayerInput[], last: PlayerInput | null): PlayerInput | null {
-  const latest = queue[queue.length - 1] ?? last;
-  if (!latest) return null;
-  // Nothing new: keep moving and holding as before, but don't press anything twice.
-  // The use button is also held at quest spots (holdQuestSpot): a hold carries on until
-  // the next input says it's let go. A tap on a done spot does nothing, so repeating is safe.
-  if (!queue.length)
-    return { ...latest, ...PRESSES, investigate: !!latest.investigate, inventory: [] };
-  const inventory: InventoryAction[] = [];
-  const merged: PlayerInput = { ...latest, ...PRESSES, inventory };
-  const out = merged as unknown as Record<string, unknown>;
-  for (const i of queue) {
-    for (const key of PRESS_KEYS) {
-      const v = i[key];
-      if (v !== null && v !== undefined && v !== false) out[key] = v;
-    }
-    if (i.switch !== null && i.switch !== undefined) merged.switch = i.switch;
-    if (i.ammo) merged.ammo = i.ammo;
-    if (i.inventory) inventory.push(...i.inventory);
-  }
-  return merged;
 }
 
 export class CoopHost {
@@ -335,10 +307,60 @@ export class CoopGuest {
   private readonly shown = new Set<number>();
   /** How far you're drawn from where you are, easing a correction in. */
   readonly ease = { x: 0, y: 0, z: 0 };
-  /** The host's connection went: nothing more will come. */
-  lost: string | null = null;
+  /** Why the connection went, once it has. */
+  private gone: string | null = null;
 
-  private constructor(private readonly link: PeerLink) {}
+  private constructor(private readonly link: GuestLink) {}
+
+  /**
+   * The host's connection went: nothing more will come. Not until the ticks that came before
+   * it are taken, though: the last of them may be your extraction.
+   */
+  get lost(): string | null {
+    return this.ticks.length ? null : this.gone;
+  }
+
+  /**
+   * Joins a raid on the raid server (C14). It has your gear and quests from the database
+   * already, so nothing is sent but your inputs; resolves with the state to start from.
+   */
+  static async server(
+    room: string,
+    status: (text: string) => void,
+  ): Promise<{ guest: CoopGuest; welcome: Welcome }> {
+    status('Connecting to the raid…');
+    const link = await RaidLink.connect(room);
+    const guest = new CoopGuest(link);
+    status('Waiting for the raid to start…');
+    const welcome = await guest.welcomed(link, null);
+    return { guest, welcome };
+  }
+
+  /** Waits for the welcome, keeping any tick that comes with it; `join` is sent first. */
+  private welcomed(link: GuestLink, join: ToHost | null): Promise<Welcome> {
+    return new Promise<Welcome>((resolve, reject) => {
+      // The raid server waits for a party to join (15 s), then for it to load: longer here.
+      const timer = setTimeout(() => reject(new Error('the raid never let us in')), WELCOME_MS);
+      link.listen((data) => {
+        const m = JSON.parse(data) as ToGuest;
+        if (m.t === 'welcome') {
+          clearTimeout(timer);
+          // The state's own events and RNG aren't sent, nor from the raid server what only
+          // it uses (net/view.ts SERVER_ONLY): the switches' noises are for its AI to hear.
+          m.state.events = [];
+          m.state.noises ??= [];
+          resolve(m);
+        } else if (m.t === 'tick') this.ticks.push(m);
+        else if (m.t === 'over') this.gone = m.why;
+      });
+      link.onClose = (why) => {
+        this.gone ??= why;
+        clearTimeout(timer);
+        reject(new Error(`the connection closed (${why})`));
+      };
+      if (join) link.send(JSON.stringify(join));
+    });
+  }
 
   /**
    * Connects to the host and joins, wearing `gear`, with `quests` (what its own quests want
@@ -354,23 +376,7 @@ export class CoopGuest {
     const link = await answerHost(opts.session, opts.host, status);
     const guest = new CoopGuest(link);
     status(`Joining ${opts.host.name}'s raid…`);
-    const welcome = await new Promise<Welcome>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('the host never let us in')), JOIN_MS);
-      link.listen((data) => {
-        const m = JSON.parse(data) as ToGuest;
-        if (m.t === 'welcome') {
-          clearTimeout(timer);
-          resolve(m);
-        } else guest.ticks.push(m);
-      });
-      link.onClose = (why) => {
-        guest.lost = why;
-        reject(new Error(`the connection closed (${why})`));
-      };
-      link.send(JSON.stringify({ t: 'join', name, gear, quests } satisfies ToHost));
-    });
-    // The state's own events and RNG aren't sent.
-    welcome.state.events = [];
+    const welcome = await guest.welcomed(link, { t: 'join', name, gear, quests });
     return { guest, welcome };
   }
 
@@ -448,8 +454,9 @@ export class CoopGuest {
     this.link.listen((data) => {
       const m = JSON.parse(data) as ToGuest;
       if (m.t === 'tick') this.ticks.push(m);
+      else if (m.t === 'over') this.gone ??= m.why;
     });
-    this.link.onClose = (why) => (this.lost = why);
+    this.link.onClose = (why) => (this.gone ??= why);
     this.link.send(JSON.stringify({ t: 'ready' } satisfies ToHost));
   }
 

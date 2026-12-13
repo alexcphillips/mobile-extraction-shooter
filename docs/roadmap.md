@@ -1,12 +1,12 @@
 # Roadmap to v1
 
-**v1 =** a solo PvE game that's fun to play on an iPhone:
+**v1 =** PvP raids with AI fill that are fun to play on an iPhone (the plan for going online is [coop.md](coop.md)):
 - one handmade map, built in the map editor;
 - the full loop: stash → vendors and quests → raid → extract or die;
 - persistence on the server;
 - the map and item editors working well enough to make more content.
 
-Co-op, weekly challenges and trading are post-v1.
+Weekly challenges and trading are post-v1.
 
 ## How to use this file
 - Each session below is sized for one Claude Code session. Start a session with "Do session N from docs/roadmap.md", in a fresh conversation (`/clear` between sessions).
@@ -245,7 +245,7 @@ Painkillers hiding it come with Painkillers and injectors (below).
 **No suppression effects** (near misses blurring or muffling): dropped by the user, 2026-11-12. **Enemies get no headset hearing**: the cough's range does the job (the user's OK).
 
 ## Painkillers and injectors (planned 2026-11-12 with the user)
-Consumables that give **timed effects**: painkillers hide pain, injectors boost (or cost) something for a while. They go in the sim (`packages/shared`), so co-op hosts agree. The Hangar's rule holds: only items change your character, and only in a raid (hangar.md). Each session puts its new stats in the item editor. Sessions after PK-1 are a first cut; PK-1 may reshape them.
+Consumables that give **timed effects**: painkillers hide pain, injectors boost (or cost) something for a while. They go in the sim (`packages/shared`), so the raid server runs them. The Hangar's rule holds: only items change your character, and only in a raid (hangar.md). Each session puts its new stats in the item editor. Sessions after PK-1 are a first cut; PK-1 may reshape them.
 
 - [ ] **PK-1. Finish the design with the user.** No code. Settle the questions below, write the answers into design/damage-and-health.md (a new Timed effects part) and tech/items-and-inventory.md, then rewrite PK-2 onward to fit.
   - **Read:** design/damage-and-health.md (Limbs, Healing, Feeling hurt); design/combat.md (Sights move); design/movement.md (Stamina); hangar.md (Trauma bay); tech/items-and-inventory.md (meds).
@@ -267,7 +267,7 @@ Consumables that give **timed effects**: painkillers hide pain, injectors boost 
   - **Read:** design/damage-and-health.md (Timed effects); features/vendors-and-quests.md (Barters).
 
 ## Replays: death replay and recorded sessions (planned 2026-11-12 with the user)
-The sim runs at 30 ticks a second from inputs with seeded random numbers, but **bit-exact determinism was never required** (tech/shared-sim.md: the co-op host is authoritative), so replaying from inputs has to be made exact first, then kept exact by tests.
+The sim runs at 30 ticks a second from inputs with seeded random numbers, but **bit-exact determinism was never required** (the raid server is authoritative), so replaying from inputs has to be made exact first, then kept exact by tests.
 
 - [ ] **RP-1. Exact replays.** Find and remove what can make two runs of the same inputs differ (time read from the clock, `Math.random`, iteration over unordered collections, anything the client feeds back into the sim). A test runs raids twice from the same seed and inputs and compares a **state hash every second**. Then **a recording**: the raid's seed, content version and build, a full state snapshot at the start, the inputs per tick (compact: a few bytes a tick, changes only), and a state hash every second so a replay that drifts is caught where it drifts. **Known limit:** JavaScript engines may disagree on `Math.sin`, `Math.exp` and the like in the last bit, so an iPhone (Safari) recording may drift on a PC (Chrome or Node). Replays of iPhone recordings run in WebKit (Playwright), or the recording carries a full snapshot every 30–60 s to re-sync from.
   - **Read:** tech/shared-sim.md; tech/overview.md.
