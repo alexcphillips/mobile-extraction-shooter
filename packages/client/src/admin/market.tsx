@@ -18,7 +18,7 @@ import { ItemPicture } from './inventory';
 const STATUS: Record<MyListingStatus, string> = {
   open: 'Up',
   sold: 'Sold out',
-  cancelled: 'Cancelled',
+  canceled: 'Canceled',
   expired: 'Expired',
 };
 
@@ -62,7 +62,7 @@ export function MarketTab({ id }: { id: string }): ReactNode {
             <Stat name="Fees paid" value={cash(s.fees)} />
           </div>
           <p className="muted market-line">
-            {plural(s.soldOut, 'listing')} sold out, {s.cancelled} cancelled, {s.expired} expired.
+            {plural(s.soldOut, 'listing')} sold out, {s.canceled} canceled, {s.expired} expired.
             Sold to {plural(s.buyers, 'player')}.
             {s.toReturn > 0 && ` ${plural(s.toReturn, 'item')} still to go back to their stash.`}
           </p>

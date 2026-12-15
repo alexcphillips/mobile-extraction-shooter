@@ -241,7 +241,7 @@ describe('market', () => {
     expect(countOf(ok.profile.stash[0]!, AMMO)).toBe(4);
   });
 
-  it('gives back cancelled and expired listings, still found in raid', async () => {
+  it('gives back canceled and expired listings, still found in raid', async () => {
     const env = testEnv();
     const ana = await player(env, 'ana', [found(AMMO, 5), found('ammo-338', 3)]);
     await list(ana, 100);

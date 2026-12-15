@@ -676,7 +676,7 @@ function ListForm({
 const STATUS: Record<MyListing['status'], string> = {
   open: 'Up',
   sold: 'Sold out',
-  cancelled: 'Canceled',
+  canceled: 'Canceled',
   expired: 'Expired',
 };
 

@@ -75,8 +75,16 @@ export function americanise(text) {
 // This file lists the British forms, so it's left as it is.
 const SELF = 'scripts/american-spelling.mjs';
 // Files that must keep British forms: the profile migration renames the old saved keys and ids
-// (bodyArmour, armourer, …) and its test builds old profiles with them (2026-11-12).
-const KEEP = [SELF, 'packages/shared/src/profile.ts', 'packages/shared/src/profile.test.ts'];
+// (bodyArmour, armourer, …) and its test builds old profiles with them (2026-11-12). A
+// migration that has run can't change, so 0007 keeps the market's old column name (0013
+// renames it). ui-check lists color words to catch in UI text, British forms among them.
+const KEEP = [
+  SELF,
+  'packages/shared/src/profile.ts',
+  'packages/shared/src/profile.test.ts',
+  'packages/server/migrations/0007_market.sql',
+  'scripts/uikit/ui-check.mjs',
+];
 
 // Anything but --dry (a typo, --help) prints the usage instead of running.
 const unknown = process.argv.slice(2).filter((a) => a !== '--dry');

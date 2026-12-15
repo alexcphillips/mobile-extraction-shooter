@@ -506,7 +506,7 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
       listings: 0,
       up: 0,
       soldOut: 0,
-      cancelled: 0,
+      canceled: 0,
       expired: 0,
       itemsListed: 0,
       itemsSold: 0,
@@ -523,7 +523,7 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
     if (!(await marketReady()))
       return { ready: false, stats: empty, listings: [], sold: [], bought: [], now };
 
-    const ENDED = '(l.cancelled_at IS NOT NULL OR l.expires_at <= ?1)';
+    const ENDED = '(l.canceled_at IS NOT NULL OR l.expires_at <= ?1)';
     type Trade = {
       id: string;
       item: string;
@@ -552,9 +552,9 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
         `SELECT count(*) AS listings, sum(l.count) AS itemsListed,
            sum(l.count - l.remaining) AS itemsSold, sum(l.fee) AS fees,
            sum(l.remaining = 0) AS soldOut,
-           sum(l.remaining > 0 AND l.cancelled_at IS NOT NULL) AS cancelled,
-           sum(l.remaining > 0 AND l.cancelled_at IS NULL AND l.expires_at <= ?1) AS expired,
-           sum(l.remaining > 0 AND l.cancelled_at IS NULL AND l.expires_at > ?1) AS up,
+           sum(l.remaining > 0 AND l.canceled_at IS NOT NULL) AS canceled,
+           sum(l.remaining > 0 AND l.canceled_at IS NULL AND l.expires_at <= ?1) AS expired,
+           sum(l.remaining > 0 AND l.canceled_at IS NULL AND l.expires_at > ?1) AS up,
            sum(CASE WHEN l.remaining > 0 AND l.returned_at IS NULL AND ${ENDED}
              THEN l.remaining ELSE 0 END) AS toReturn
          FROM market_listings l WHERE l.seller_id = ?2`,
@@ -583,12 +583,12 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
         fee: number;
         created_at: number;
         expires_at: number;
-        cancelled_at: number | null;
+        canceled_at: number | null;
         returned_at: number | null;
         earned: number;
       }>(
         `SELECT l.id, l.data, l.count, l.remaining, l.price, l.fee, l.created_at, l.expires_at,
-           l.cancelled_at, l.returned_at,
+           l.canceled_at, l.returned_at,
            coalesce((SELECT sum(s.total) FROM market_sales s WHERE s.listing_id = l.id), 0) AS earned
          FROM market_listings l WHERE l.seller_id = ? ORDER BY l.created_at DESC LIMIT ?`,
         id,
@@ -698,7 +698,7 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
     if (!(await marketReady())) return c.json(out);
     out.ready = true;
 
-    const UP = 'l.cancelled_at IS NULL AND l.remaining > 0 AND l.expires_at > ?';
+    const UP = 'l.canceled_at IS NULL AND l.remaining > 0 AND l.expires_at > ?';
     type Party = { id: string; username: string; traded: number; sales: number };
     const top = (who: 'seller_id' | 'buyer_id'): Promise<Party[]> =>
       all<Party>(

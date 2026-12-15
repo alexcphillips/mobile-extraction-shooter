@@ -40,6 +40,10 @@ describe('matchQueue', () => {
     expect(next).toBe(3 + QUEUE.waitMs);
   });
 
+  it('lets a forming party go before the raid it queued for starts', () => {
+    expect(QUEUE.groupMs).toBeLessThan(QUEUE.waitMs);
+  });
+
   it('holds a party for its members, then lets it go as it is', () => {
     const q = [party('p', ['a'], 2, 0), solo('b', 0)];
     // b goes on its own timer; the party waits for its second member.

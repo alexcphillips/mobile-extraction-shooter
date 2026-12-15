@@ -79,7 +79,7 @@ function writeProfileIf(
 }
 
 /** A listing open to buyers, as SQL over market_listings l (1 bind: now). */
-const OPEN = 'l.cancelled_at IS NULL AND l.remaining > 0 AND l.expires_at > ?';
+const OPEN = 'l.canceled_at IS NULL AND l.remaining > 0 AND l.expires_at > ?';
 
 const ORDER: Record<MarketSort, string> = {
   cheap: 'l.price ASC, l.created_at ASC',
@@ -100,7 +100,7 @@ interface ListingRow {
   fee: number;
   created_at: number;
   expires_at: number;
-  cancelled_at: number | null;
+  canceled_at: number | null;
   returned_at: number | null;
 }
 
@@ -119,11 +119,11 @@ function toListing(row: ListingRow, account: string): MarketListing {
 
 /** Where a listing stands at `now` (also the admin board's). */
 export function statusOf(
-  row: Pick<ListingRow, 'remaining' | 'cancelled_at' | 'expires_at'>,
+  row: Pick<ListingRow, 'remaining' | 'canceled_at' | 'expires_at'>,
   now: number,
 ): MyListingStatus {
   if (row.remaining === 0) return 'sold';
-  if (row.cancelled_at !== null) return 'cancelled';
+  if (row.canceled_at !== null) return 'canceled';
   return row.expires_at <= now ? 'expired' : 'open';
 }
 
@@ -203,7 +203,7 @@ market.get('/mine', async (c) => {
       .prepare(
         `SELECT count(*) AS n FROM market_listings
          WHERE seller_id = ? AND returned_at IS NULL AND remaining > 0
-           AND (cancelled_at IS NOT NULL OR expires_at <= ?)`,
+           AND (canceled_at IS NOT NULL OR expires_at <= ?)`,
       )
       .bind(account, now)
       .first<{ n: number }>(),
@@ -327,7 +327,7 @@ market.post('/:id/buy', async (c) => {
   if (!row) return fail(c, 'not-found');
   const now = Date.now();
   if (row.seller_id === account) return fail(c, 'invalid', "that's your own listing");
-  if (row.cancelled_at !== null || row.expires_at <= now || row.remaining === 0)
+  if (row.canceled_at !== null || row.expires_at <= now || row.remaining === 0)
     return fail(c, 'invalid', 'that listing is gone');
   if (row.remaining < count) return fail(c, 'invalid', `only ${row.remaining} left`);
   if (row.price !== price) return fail(c, 'invalid', 'the price has changed');
@@ -401,8 +401,8 @@ market.post('/:id/cancel', async (c) => {
   const now = Date.now();
   const res = await db
     .prepare(
-      `UPDATE market_listings SET cancelled_at = ?
-       WHERE id = ? AND seller_id = ? AND cancelled_at IS NULL AND remaining > 0 AND expires_at > ?`,
+      `UPDATE market_listings SET canceled_at = ?
+       WHERE id = ? AND seller_id = ? AND canceled_at IS NULL AND remaining > 0 AND expires_at > ?`,
     )
     .bind(now, c.req.param('id'), account, now)
     .run();
@@ -417,7 +417,7 @@ market.post('/:id/cancel', async (c) => {
 });
 
 /**
- * Collects sale money and the items of cancelled or expired listings into the profile,
+ * Collects sale money and the items of canceled or expired listings into the profile,
  * page `page` first. Money past the profile's limit, and items with no room, stay to
  * collect later.
  */
@@ -446,7 +446,7 @@ market.post('/collect', async (c) => {
       .prepare(
         `SELECT id, data, remaining FROM market_listings
          WHERE seller_id = ? AND returned_at IS NULL AND remaining > 0
-           AND (cancelled_at IS NOT NULL OR expires_at <= ?)
+           AND (canceled_at IS NOT NULL OR expires_at <= ?)
          ORDER BY created_at`,
       )
       .bind(account, now)

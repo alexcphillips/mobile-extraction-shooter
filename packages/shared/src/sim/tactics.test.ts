@@ -312,28 +312,34 @@ describe('PMC fighting', () => {
   });
 
   it('a holder that cannot put rounds on your cover moves to where it can', () => {
-    // A second wall in front of the leader blocks its line to where you hide (it saw you
-    // out east, past that wall's end).
-    const world = makeWorld([wall(-4, -2, 4, -2), wall(-3.5, -14, 0, -14)]);
-    const nav = new NavGrid(world);
-    const state = createState(4);
-    const team = [-1.5, 1.5].map((x) => pmc(state, world, x, -20, Math.PI));
-    squad(team);
-    const leader = team[0]!;
-    const me = you(state, world, 7, 0);
-    run(state, world, nav, 5);
-    expect(leader.ai!.awareness).toBe('alert');
-    me.x = 0;
-    me.z = 0;
-    let moved = false;
-    let onCover = 0;
-    run(state, world, nav, 10, () => {
-      if (leader.ai!.activity === 'suppress' && leader.ai!.vantage) moved = true;
-      for (const e of state.events)
-        if (e.type === 'shot' && e.by === leader.id && Math.abs(e.toZ + 2.2) < 0.3) onCover++;
-    });
-    expect(moved).toBe(true);
-    expect(onCover).toBeGreaterThan(3);
+    // A second wall in front of the leader blocks its line to where you hide. It sees you
+    // out east first, then stands behind that wall, so every seed starts it blocked (where
+    // the first seconds leave it varies, and from some spots its rounds already land).
+    for (let seed = 1; seed <= 8; seed++) {
+      const world = makeWorld([wall(-4, -2, 4, -2), wall(-3.5, -14, 0, -14)]);
+      const nav = new NavGrid(world);
+      const state = createState(seed);
+      const team = [-1.5, 1.5].map((x) => pmc(state, world, x, -20, Math.PI));
+      squad(team);
+      const leader = team[0]!;
+      const me = you(state, world, 7, 0);
+      run(state, world, nav, 5);
+      expect(leader.ai!.awareness, `seed ${seed}`).toBe('alert');
+      leader.x = -1.5;
+      leader.z = -17;
+      leader.ai!.hasGoal = false;
+      me.x = 0;
+      me.z = 0;
+      let moved = false;
+      let onCover = 0;
+      run(state, world, nav, 10, () => {
+        if (leader.ai!.activity === 'suppress' && leader.ai!.vantage) moved = true;
+        for (const e of state.events)
+          if (e.type === 'shot' && e.by === leader.id && Math.abs(e.toZ + 2.2) < 0.3) onCover++;
+      });
+      expect(moved, `seed ${seed}`).toBe(true);
+      expect(onCover, `seed ${seed}`).toBeGreaterThan(3);
+    }
   });
 
   it('fires its own longer bursts', () => {

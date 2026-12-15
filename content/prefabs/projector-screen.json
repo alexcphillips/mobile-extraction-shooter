@@ -11,7 +11,7 @@
     "land": "#c3bfa2",
     "quay": "#7d8288",
     "red": "#b3372c",
-    "grey": "#aab2b6",
+    "gray": "#aab2b6",
     "skin": "#c9a68a"
   },
   "nodes": [
@@ -143,7 +143,7 @@
       "type": "box",
       "pos": [0.98, 1.22, 0.046],
       "size": [0.6, 0.78, 0.012],
-      "color": "grey",
+      "color": "gray",
       "collide": false
     },
     {
@@ -192,7 +192,7 @@
       "type": "box",
       "pos": [0.98, 0.3, 0.046],
       "size": [0.6, 0.78, 0.012],
-      "color": "grey",
+      "color": "gray",
       "collide": false
     },
     {

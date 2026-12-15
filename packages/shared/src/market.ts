@@ -194,7 +194,7 @@ export interface MarketSearchResponse {
   now: number;
 }
 
-export type MyListingStatus = 'open' | 'sold' | 'cancelled' | 'expired';
+export type MyListingStatus = 'open' | 'sold' | 'canceled' | 'expired';
 
 /** One of your listings, as the My listings tab shows it. */
 export interface MyListing extends MarketListing {
@@ -203,7 +203,7 @@ export interface MyListing extends MarketListing {
   sold: number;
   fee: number;
   status: MyListingStatus;
-  /** Items still to come back to your stash (cancelled or expired, not yet collected). */
+  /** Items still to come back to your stash (canceled or expired, not yet collected). */
   toReturn: number;
 }
 

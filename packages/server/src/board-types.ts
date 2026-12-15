@@ -97,7 +97,7 @@ export interface MarketListingRow {
   /** What its sales came to. */
   earned: number;
   status: MyListingStatus;
-  /** Items still to go back to the seller (cancelled or expired, not collected). */
+  /** Items still to go back to the seller (canceled or expired, not collected). */
   toReturn: number;
   createdAt: number;
   expiresAt: number;
@@ -120,7 +120,7 @@ export interface MarketStats {
   listings: number;
   up: number;
   soldOut: number;
-  cancelled: number;
+  canceled: number;
   expired: number;
   itemsListed: number;
   itemsSold: number;
@@ -129,7 +129,7 @@ export interface MarketStats {
   waiting: number;
   /** Listing fees paid. */
   fees: number;
-  /** Items in cancelled or expired listings not yet back in the stash. */
+  /** Items in canceled or expired listings not yet back in the stash. */
   toReturn: number;
   purchases: number;
   itemsBought: number;

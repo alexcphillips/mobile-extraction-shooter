@@ -16,7 +16,7 @@ A player market after Tarkov's flea market: players list items for money and buy
 - Listing puts the item in escrow: the listing row goes in, and the item leaves the seller's profile, in the same batch.
 - A purchase writes only the buyer's profile and the listing, never the seller's. The seller's money waits on the sale until they collect it. A sale must not touch a profile that's in a raid or open on another device; writing it would make that player's extract or stash save stale.
 - Buying is guarded by the buyer's profile version and the listing's count left, both as read. Another buyer getting there first, or the buyer's stash changing, makes the whole batch match nothing.
-- Collecting brings sale money and the items of cancelled or expired listings into the seller's profile. A final check rolls the batch back unless every row it meant to mark was marked (the `batch_checks` table). Money over the profile's limit, and items with no room, wait for a later collect.
+- Collecting brings sale money and the items of canceled or expired listings into the seller's profile. A final check rolls the batch back unless every row it meant to mark was marked (the `batch_checks` table). Money over the profile's limit, and items with no room, wait for a later collect.
 - A buyer pays the price they saw. The server refuses a buy whose price doesn't match the listing's.
 - A wipe deletes the player's listings and uncollected sales along with the stash they came from.
 
@@ -24,7 +24,7 @@ A player market after Tarkov's flea market: players list items for money and buy
 - **Tarkov's limits** *(user's call)*: found in raid only, a level gate, a listing fee and a vendor-price floor, so the market supports raiding instead of replacing it.
 - **Players only, no NPC sellers** *(user's call)*: NPC listings to keep a small market stocked are a separate decision for later.
 - **Sellers collect their money**, as Tarkov's money arrives in messages. Paying the seller at the moment of sale would bump their profile version under a raid or another device. The client collects whenever the market page opens, and the menu badge shows what's waiting.
-- **Cancelling only closes the listing**; the items come back through the same collect as an expiry does. That's one return path, and it handles a full stash.
+- **Canceling only closes the listing**; the items come back through the same collect as an expiry does. That's one return path, and it handles a full stash.
 - **Partial buys** of a stack are allowed. Listing is whole stacks only.
 - **Search runs on the server** over item names from content, so it covers every listing, not just one page. The categories are Tarkov's broad groups, and Barter splits by the loot items' own categories.
 - **No barter listings** (asking items instead of money) yet.

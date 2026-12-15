@@ -13,8 +13,12 @@
 export const QUEUE = {
   /** How long the first player in the queue waits before a raid starts with whoever's there (ms). */
   waitMs: 14_000,
-  /** How long a party is held for its other members to queue (ms); then it goes as it is. */
-  groupMs: 15_000,
+  /**
+   * How long a party is held for its other members to queue (ms); then it goes as it is.
+   * Shorter than waitMs, so a party still forming is let go before the raid it queued
+   * for starts without it.
+   */
+  groupMs: 12_000,
   /** The most players in one raid: the raid server's budget (C10–C13 benchmarks). */
   mostPlayers: 10,
 } as const;

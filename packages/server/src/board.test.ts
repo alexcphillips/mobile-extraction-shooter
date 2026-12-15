@@ -183,10 +183,10 @@ describe('the admin board', () => {
     const boId = (await get<PlayerRow[]>('/players')).find((r) => r.username === 'bob')!.id;
     const now = Date.now();
     const list = (lid: string, seller: string, count: number, remaining: number, more = {}) => {
-      const l = { expires: now + 3_600_000, cancelled: null as number | null, ...more };
+      const l = { expires: now + 3_600_000, canceled: null as number | null, ...more };
       return env.DB.prepare(
         `INSERT INTO market_listings (id, seller_id, item, type, data, count, remaining, price, fee,
-           created_at, expires_at, cancelled_at)
+           created_at, expires_at, canceled_at)
          VALUES (?, ?, 'bandage', 'meds', ?, ?, ?, 100, 10, ?, ?, ?)`,
       )
         .bind(
@@ -197,7 +197,7 @@ describe('the admin board', () => {
           remaining,
           now,
           l.expires,
-          l.cancelled,
+          l.canceled,
         )
         .run();
     };
@@ -216,7 +216,7 @@ describe('the admin board', () => {
         .bind(sid, lid, seller, buyer, count, count * 100, now, collected)
         .run();
     await list('up', id, 3, 1);
-    await list('gone', id, 2, 2, { cancelled: now });
+    await list('gone', id, 2, 2, { canceled: now });
     await list('old', id, 1, 1, { expires: now - 1 });
     await list('bos', boId, 4, 3);
     await sale('s1', 'up', id, boId, 2, now);
@@ -227,7 +227,7 @@ describe('the admin board', () => {
     expect(m.stats).toMatchObject({
       listings: 3,
       up: 1,
-      cancelled: 1,
+      canceled: 1,
       expired: 1,
       soldOut: 0,
       itemsListed: 6,
