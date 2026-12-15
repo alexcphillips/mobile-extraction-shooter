@@ -16,7 +16,6 @@ describe('settings', () => {
     expect(s.lean).toBe('toggle');
     expect(s.leanAim).toBe(false);
     expect(s.crouch).toBe('toggle');
-    expect(s.fire).toBe('auto');
     expect(s.aimAssist).toBe('low');
     expect(s.graphics).toBe('high');
     expect(s.layouts).toHaveLength(LAYOUT_SLOTS);

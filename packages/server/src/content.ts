@@ -42,6 +42,12 @@ export function mapExits(map: string): readonly MapExit[] {
   return file?.exits ?? [];
 }
 
+/** How many player spawns a map has: the most groups in one of its raids (C18). */
+export function mapSpawns(map: string): number {
+  const file = files[`content/map-exits/${map}.json`] as { spawns?: number } | undefined;
+  return file?.spawns ?? 1;
+}
+
 let items: ItemDb | undefined;
 let raids: Map<string, RaidDef> | undefined;
 let kits: Map<string, StartingKitDef> | undefined;

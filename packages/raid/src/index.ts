@@ -1,8 +1,10 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
   RaidLoop,
+  type RaidCheckpoint,
   type RaidContent,
   type RaidJoiner,
+  type RaidResultOut,
   type ToPlayer,
   type ToRaid,
 } from '@mes/shared';
@@ -15,21 +17,44 @@ import {
  * goes out on both, and their inputs come in on either.
  */
 
+/** The API's way in for results (packages/server worker.ts RaidResults). */
+interface ResultsApi {
+  end(
+    account: string,
+    raid: string,
+    end: unknown,
+  ): Promise<{ error: string; message?: string } | null>;
+}
+
 export interface Env {
   ASSETS: Fetcher;
   RAID: DurableObjectNamespace<RaidRoom>;
+  QUEUE: DurableObjectNamespace<RaidQueue>;
+  API: ResultsApi;
 }
 
-/** What the API tells a raid's object when it admits the first player. */
+/**
+ * Each player's result, stored the moment it's made and kept until the API has it (C16);
+ * then `true`, so a raid carried on from an older checkpoint doesn't play them again.
+ */
+type Results = Record<string, RaidResultOut | true>;
+
+/** What the queue tells a raid's object when it makes a match (prepare). */
 export interface RaidSetup {
   /** The raid (content/raids) and its map. */
   raid: string;
   map: string;
   /** How long it lasts (s). */
   seconds: number;
-  /** How many players are coming: it starts once they're all in, or JOIN_MS after the first. */
+  /** How many players are coming: it starts once they're all in, or JOIN_MS after the match. */
   expected: number;
+  /** The accounts matched to it, each with its group (a party starts together, at its
+   * own spawn): no one else is let in. */
+  members: Record<string, string>;
 }
+
+export { RaidQueue } from './queue';
+import type { RaidQueue } from './queue';
 
 export default {
   fetch(): Response {
@@ -47,9 +72,29 @@ const READY_MS = 60_000;
 /** The biggest message a player may send (bytes): a few inputs, with inventory actions. */
 const MOST_IN = 16_384;
 
+/**
+ * How often the raid is saved to the object's storage (ticks), to come back from a reset (a
+ * deploy, an eviction): at most this much of the raid is lost. Each save is one row written.
+ */
+const CHECKPOINT_TICKS = 150;
+
+/**
+ * A running raid keeps an alarm this far ahead (ms). An object only wakes when called, so
+ * after a reset with no one coming back, the alarm is what brings the raid back, for its
+ * players' grace to run out and the raid to end.
+ */
+const WAKE_MS = 30_000;
+/** How soon a result the API didn't take (unreachable, or a clash) is sent again (ms). */
+const RETRY_MS = 2_000;
+
 const unzip = async (res: Response): Promise<Uint8Array> => {
   if (!res.ok || !res.body) throw new Error(`asset ${res.url}: ${res.status}`);
   const body = res.body.pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(body).arrayBuffer());
+};
+
+const gzip = async (text: string): Promise<Uint8Array> => {
+  const body = new Response(text).body!.pipeThrough(new CompressionStream('gzip'));
   return new Uint8Array(await new Response(body).arrayBuffer());
 };
 
@@ -68,17 +113,55 @@ export class RaidRoom extends DurableObject<Env> {
   /** When the ticking started, and the ticks run since (or skipped, too far behind). */
   private started = 0;
   private ticks = 0;
+  /** A checkpoint is being written. */
+  private saving = false;
+  private results: Results = {};
+  private delivering = false;
+
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    // Woken after a reset with a raid saved: it carries on from there, its players
+    // reconnecting. One that ended stays ended.
+    void ctx.blockConcurrencyWhile(async () => {
+      const [over, setup, results] = await Promise.all([
+        ctx.storage.get<boolean>('over'),
+        ctx.storage.get<RaidSetup>('setup'),
+        ctx.storage.get<Results>('results'),
+      ]);
+      if (results) {
+        this.results = results;
+        void this.deliver();
+      }
+      if (over) this.over = true;
+      else if (setup) {
+        this.setup = setup;
+        this.loading = this.load(setup, true);
+        console.log(`raid ${setup.raid} resuming after a reset`);
+      }
+    });
+  }
+
+  /**
+   * The queue made a match for this room (C18): what raid, and who. It loads the raid, and
+   * starts once they're all connected, or JOIN_MS from now with those who are.
+   */
+  async prepare(setup: RaidSetup): Promise<void> {
+    if (this.setup || this.over) return;
+    this.setup = setup;
+    this.loading = this.load(setup);
+    this.joinTimer = setTimeout(() => void this.begin(), JOIN_MS);
+    await this.loading;
+  }
 
   /** Lets a player in (from the API): null, or why not. */
-  async admit(joiner: RaidJoiner, setup: RaidSetup): Promise<string | null> {
+  async admit(joiner: RaidJoiner, raid: string): Promise<string | null> {
     if (this.over) return 'raid-over';
-    if (this.setup && (setup.raid !== this.setup.raid || setup.map !== this.setup.map))
-      return 'another-raid';
-    if (!this.setup) {
-      this.setup = setup;
-      this.loading = this.load(setup);
-      this.joinTimer = setTimeout(() => void this.begin(), JOIN_MS);
-    }
+    if (!this.setup) return 'no-raid';
+    if (raid !== this.setup.raid) return 'another-raid';
+    const group = this.setup.members[joiner.account];
+    if (!group) return 'not-yours';
+    // The group is the queue's, never the API's guess.
+    joiner = { ...joiner, group };
     if (this.loop) {
       if (!this.loop.join(joiner)) return 'raid-started';
     } else this.waiting.push(joiner);
@@ -86,7 +169,7 @@ export class RaidRoom extends DurableObject<Env> {
     return null;
   }
 
-  private async load(setup: RaidSetup): Promise<void> {
+  private async load(setup: RaidSetup, resume = false): Promise<void> {
     const get = (name: string) => this.env.ASSETS.fetch(`https://assets/${name}`).then(unzip);
     const [c, m, nav] = await Promise.all([
       get('content.dat'),
@@ -99,6 +182,19 @@ export class RaidRoom extends DurableObject<Env> {
       Object.entries(entries).map(([k, v]) => [k, new Map(v)]),
     ) as unknown as RaidContent;
     const map = JSON.parse(text.decode(m));
+    if (resume) {
+      const saved = await this.ctx.storage.get<Uint8Array>('raid');
+      if (saved) {
+        const unzipped = await unzip(new Response(saved));
+        const checkpoint = JSON.parse(text.decode(unzipped)) as RaidCheckpoint;
+        this.loop = RaidLoop.restore(content, map, nav, checkpoint);
+        // Results made after that checkpoint stand: those players stay out.
+        for (const account of Object.keys(this.results)) this.loop.settled(account);
+        // At once: the players' grace runs whether or not they come back.
+        this.tickOn();
+        return;
+      }
+    }
     this.loop = new RaidLoop(
       content,
       map,
@@ -126,6 +222,11 @@ export class RaidRoom extends DurableObject<Env> {
     // Their first socket: a whole view if the raid is running (they came late, or back).
     const welcome = this.loop.connection(account, true);
     if (welcome) server.send(JSON.stringify(welcome));
+    else if (this.loop.phase === 'running' && this.loop.out(account)) {
+      // Back after they'd left (dead, missing in action while away, or the raid ended for them).
+      this.close(account, 'out');
+      return new Response(null, { status: 101, webSocket: client });
+    }
     // Everyone expected is connected: no need to wait out the join window.
     if (this.loop.phase === 'joining' && this.loop.connected >= this.setup!.expected)
       void this.begin();
@@ -140,7 +241,8 @@ export class RaidRoom extends DurableObject<Env> {
       }
       if (m && typeof m === 'object') this.loop?.receive(account, m);
     });
-    const gone = (): void => {
+    const gone = (ev: Event): void => {
+      if (ev.type === 'close') console.log(`socket closed ${(ev as CloseEvent).code}`);
       const left = (this.sockets.get(account) ?? []).filter((w) => w !== server);
       if (left.length) this.sockets.set(account, left);
       else {
@@ -173,8 +275,89 @@ export class RaidRoom extends DurableObject<Env> {
       }, 100);
     });
     if (this.stopIfEmpty()) return;
+    // Saved from now on: a reset before this was only the waiting room.
+    await this.ctx.storage.put('setup', this.setup);
+    this.tickOn();
+  }
+
+  /**
+   * The alarm: woken after a reset (the constructor resumes), or still running, or with
+   * results the API hasn't taken: again later.
+   */
+  override async alarm(): Promise<void> {
+    await this.loading;
+    await this.deliver();
+    if ((this.loop && !this.over) || this.undelivered)
+      await this.ctx.storage.setAlarm(Date.now() + WAKE_MS);
+  }
+
+  private get undelivered(): boolean {
+    return Object.values(this.results).some((r) => r !== true);
+  }
+
+  /** Stores results the moment they're made, then sends them. */
+  private keep(out: RaidResultOut[]): void {
+    for (const r of out) this.results[r.account] = r;
+    void this.ctx.storage.put('results', this.results);
+    void this.deliver();
+  }
+
+  /**
+   * Sends the API each result it doesn't have. A refusal other than a clash (stale) is a
+   * bug or a raid ended another way (abandoned): logged and dropped. Unreachable, or a
+   * clash, it's sent again soon, and by the alarm after a reset.
+   */
+  private async deliver(): Promise<void> {
+    if (this.delivering) return;
+    this.delivering = true;
+    let again = false;
+    try {
+      for (const [account, r] of Object.entries(this.results)) {
+        if (r === true) continue;
+        try {
+          const refused = await this.env.API.end(account, r.raid, r.end);
+          if (refused?.error === 'stale') {
+            again = true;
+            continue;
+          }
+          if (refused)
+            console.error(
+              `result for ${r.raid} refused: ${refused.error} ${refused.message ?? ''}`,
+            );
+          this.results[account] = true;
+        } catch (err) {
+          console.warn(`result for ${r.raid} not sent: ${String(err)}`);
+          again = true;
+        }
+      }
+      await this.ctx.storage.put('results', this.results);
+    } finally {
+      this.delivering = false;
+    }
+    if (again) setTimeout(() => void this.deliver(), RETRY_MS);
+    else if (this.over && !this.undelivered) {
+      await this.ctx.storage.deleteAlarm();
+      await this.ctx.storage.deleteAll();
+      await this.ctx.storage.put('over', true);
+    }
+  }
+
+  private tickOn(): void {
+    void this.ctx.storage.setAlarm(Date.now() + WAKE_MS);
     this.started = Date.now();
+    this.ticks = 0;
     this.timer = setInterval(() => this.due(), TICK_MS);
+  }
+
+  /** Saves the raid, to come back from a reset; one save at a time. */
+  private async save(): Promise<void> {
+    if (!this.loop || this.saving) return;
+    this.saving = true;
+    try {
+      await this.ctx.storage.put('raid', await gzip(JSON.stringify(this.loop.checkpoint())));
+    } finally {
+      this.saving = false;
+    }
   }
 
   /**
@@ -194,8 +377,12 @@ export class RaidRoom extends DurableObject<Env> {
     if (!loop) return;
     this.ticks++;
     for (const [account, t] of loop.tick()) this.send(account, t);
+    const made = loop.takeResults();
+    if (made.length) this.keep(made);
+    if (loop.sim.tick % CHECKPOINT_TICKS === 0) void this.save();
     for (const account of this.sockets.keys())
-      // Out of the raid (extracted, or out of time): nothing more to watch.
+      // Out of the raid (dead, extracted, or out of time): after the tick that showed it,
+      // nothing more to see.
       if (loop.out(account)) this.close(account, 'out');
     this.stopIfEmpty();
   }
@@ -228,6 +415,17 @@ export class RaidRoom extends DurableObject<Env> {
     console.log(`raid ${this.setup?.raid} stopped at tick ${loop.sim.tick}`);
     this.over = true;
     this.loop = null;
+    // Nothing kept but that it ended, so a late player or a reset can't start it again.
+    // Results not yet taken by the API are kept, and the alarm with them, until they are.
+    if (this.undelivered)
+      void this.ctx.storage
+        .delete(['raid', 'setup'])
+        .then(() => this.ctx.storage.put('over', true));
+    else
+      void this.ctx.storage
+        .deleteAlarm()
+        .then(() => this.ctx.storage.deleteAll())
+        .then(() => this.ctx.storage.put('over', true));
     return true;
   }
 }

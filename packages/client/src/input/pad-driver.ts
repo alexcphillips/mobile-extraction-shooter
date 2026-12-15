@@ -43,7 +43,7 @@ const has = (mask: number, b: PadButton): boolean => (mask & bit(b)) !== 0;
  * the control its touch button would (`Controls.press`), so toggles, holds and long
  * presses behave the same; only △ (tap: the other primary, hold: sidearm), R3 (knife),
  * L3 (sprint until you stop pushing forwards, aim or fire) and □ (use when the prompt
- * shows, else reload) are the pad's own. While a raid screen, the results or spectating is
+ * shows, else reload) are the pad's own. While a raid screen, the results is
  * up (`Controls.uiOpen`), its frames go to the menu cursor instead (`pad-cursor.ts`, CP-2);
  * while you play, it claims the pad so the cursor stays hidden. While the game is paused
  * (settings) the raid's loop stops, and the cursor reads the pad itself.

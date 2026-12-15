@@ -1,6 +1,9 @@
 import type { ApiError, Profile, ProfileResponse } from '@mes/shared';
 import type { Env } from '../env';
+import { STATUS } from '../errors';
 import { app } from '../index';
+import { profileResponse } from '../profiles';
+import { endFromServer } from '../raids';
 
 /** A signed-in (or not) client for tests: requests to the app with a cookie jar of one. */
 export class TestClient {
@@ -12,6 +15,9 @@ export class TestClient {
   ) {}
 
   async request(method: string, path: string, json?: unknown) {
+    // A raid's result comes from the raid server (C16, C17): sent as it sends it.
+    const end = method === 'POST' && /^\/raids\/([^/]+)\/end$/.exec(path);
+    if (end) return this.endFromServer(decodeURIComponent(end[1]!), json);
     const headers: Record<string, string> = {};
     if (this.cookie) headers.cookie = this.cookie;
     if (json !== undefined) headers['content-type'] = 'application/json';
@@ -33,6 +39,21 @@ export class TestClient {
     const res = await this.request(method, path, json);
     if (!res.ok) throw new Error(`${method} ${path}: ${res.status} ${await res.text()}`);
     return res.json<ProfileResponse>();
+  }
+
+  /** A raid's result as the raid server sends it (endFromServer), answered as a route would. */
+  private async endFromServer(raid: string, json: unknown): Promise<Response> {
+    const row = await this.env.DB.prepare('SELECT account_id FROM raids WHERE id = ?')
+      .bind(raid)
+      .first<{ account_id: string }>();
+    if (!row) return Response.json({ error: 'not-found' }, { status: STATUS['not-found'] });
+    const refused = await endFromServer(this.env, row.account_id, raid, json);
+    if (refused)
+      return Response.json(
+        refused[1] ? { error: refused[0], message: refused[1] } : { error: refused[0] },
+        { status: STATUS[refused[0]] },
+      );
+    return Response.json(await profileResponse(this.env.DB, row.account_id));
   }
 
   /** A request that should fail: its status and error. */

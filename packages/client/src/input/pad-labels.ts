@@ -43,7 +43,7 @@ export function padLayout(s: Pick<Settings, 'aim' | 'crouch' | 'lean'>): PadRow[
     },
     {
       keys: ['□'],
-      raid: 'Use when a prompt shows, else reload; held: keep using',
+      raid: 'Use when a prompt shows, else reload (held: check magazine); held at a prompt: keep using',
       menus: 'Quick move (as a double-tap)',
     },
     {

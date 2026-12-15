@@ -1,5 +1,5 @@
 // Two browsers in one party raid on the raid server (docs/coop.md C14's test): two fresh
-// accounts make a party, the leader starts it, both pages (?raidserver) go in, one walks,
+// accounts make a party, the leader starts it, both pages go in, one walks,
 // and each is screenshotted. Prints the page errors.
 // Usage: node scripts/raid-bench/party-browsers.mjs [--base http://localhost:5190]
 //          [--raid port] [--secs 20] [--out dir]
@@ -48,7 +48,7 @@ const api = async (p, path, data) => {
 
 const made = await api(leader, '/party');
 await api(member, '/party/join', { code: made.party.code });
-for (const p of players) await p.page.goto(`${o.base}/?raidserver`);
+for (const p of players) await p.page.goto(`${o.base}/`);
 await leader.page.waitForTimeout(5000);
 // After the menus load: the leader's menu picks its own raid, which clears everyone's ready.
 await api(leader, '/party/raid', { raid: o.raid });

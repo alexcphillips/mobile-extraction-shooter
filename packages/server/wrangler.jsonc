@@ -1,7 +1,7 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "mobile-extraction-shooter",
-  "main": "src/index.ts",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-10-01",
   // One Worker serves the built client and the API, so they share an origin
   // (no CORS, and session cookies just work). Only /api/* reaches the Worker code.
@@ -22,7 +22,10 @@
   // The raid server's rooms, in their own Worker (packages/raid): run beside this one with
   // `npm run dev`, deployed on their own so deploying the API never resets a raid.
   "durable_objects": {
-    "bindings": [{ "name": "RAIDS", "class_name": "RaidRoom", "script_name": "mes-raids" }],
+    "bindings": [
+      { "name": "RAIDS", "class_name": "RaidRoom", "script_name": "mes-raids" },
+      { "name": "QUEUES", "class_name": "RaidQueue", "script_name": "mes-raids" },
+    ],
   },
   "observability": { "enabled": true },
 }

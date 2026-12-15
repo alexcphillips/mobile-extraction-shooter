@@ -1,7 +1,7 @@
 import type { Context } from 'hono';
 import type { ApiErrorCode } from '@mes/shared';
 
-const STATUS = {
+export const STATUS = {
   'bad-request': 400,
   invalid: 422,
   'signed-out': 401,

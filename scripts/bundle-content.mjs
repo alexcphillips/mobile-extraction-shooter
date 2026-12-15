@@ -22,7 +22,8 @@ export default function bundleContent() {
     }
   }
   // Maps are too big to bundle: only what the server needs of each, its extraction zones'
-  // requirements (features/extraction.md), as content/map-exits/<map>.json.
+  // requirements (features/extraction.md) and how many player spawns it has (a raid's most
+  // groups, docs/coop.md C18), as content/map-exits/<map>.json.
   for (const name of readdirSync(join(root, 'content/maps')).sort()) {
     if (!name.endsWith('.json')) continue;
     const map = JSON.parse(readFileSync(join(root, 'content/maps', name), 'utf8'));
@@ -33,7 +34,17 @@ export default function bundleContent() {
         ...(z.extraction.pay ? { pay: z.extraction.pay } : {}),
         ...(z.extraction.noBackpack ? { noBackpack: true } : {}),
       }));
-    files[`content/map-exits/${name}`] = { id: map.id, exits };
+    // Spawns are markers anywhere in the map's tree of nodes and groups.
+    let spawns = 0;
+    const walk = (o) => {
+      if (Array.isArray(o)) o.forEach(walk);
+      else if (o && typeof o === 'object') {
+        if (o.type === 'playerSpawn') spawns++;
+        Object.values(o).forEach(walk);
+      }
+    };
+    walk(map.nodes);
+    files[`content/map-exits/${name}`] = { id: map.id, exits, spawns };
   }
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, `export default ${JSON.stringify(files)};\n`);

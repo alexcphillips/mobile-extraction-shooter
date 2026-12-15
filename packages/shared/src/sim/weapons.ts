@@ -147,6 +147,13 @@ export interface WeaponState extends Item {
    * loaded magazine in reach (RELOAD.aiLoosePerRound).
    */
   reloadLoose?: true;
+  /** Seconds left of a magazine check (MC-1); left out when not checking. */
+  checking?: number;
+  /**
+   * Magazine checks finished with this gun in hand (MC-1), so the HUD shows each once.
+   * A count, not a tick: a guest's prediction finishes the same check the host does.
+   */
+  checks?: number;
   /** The attachment item in each slot, or null. */
   attachments: Record<AttachmentSlot, string | null>;
 }
@@ -688,6 +695,33 @@ export const RELOAD = {
   aiLoosePerRound: 0,
 };
 
+/**
+ * A magazine check (MC-1): taking the magazine out (or opening a gun without one) and
+ * looking in. The gun can't fire or aim meanwhile; firing, aiming, reloading, sprinting,
+ * a throw, a med, packing or putting the gun away ends it early with nothing learned, and
+ * the gun takes `reseat` seconds before it fires.
+ */
+export const MAG_CHECK = {
+  time: 1.6,
+  reseat: 0.35,
+};
+
+/**
+ * What a magazine check tells (MC-1), never the count: 0 empty, 1 almost empty, 2 less
+ * than half, 3 about half, 4 nearly full, 5 full. Only empty and full are exact.
+ */
+export function magLevel(rounds: number, capacity: number): number {
+  if (rounds <= 0) return 0;
+  if (rounds >= capacity) return 5;
+  const f = rounds / capacity;
+  return f > 0.7 ? 4 : f >= 0.4 ? 3 : f > 0.15 ? 2 : 1;
+}
+
+/** Whether w has anything to check: a magazine-fed gun with none in has nothing. */
+export function canCheckMag(items: ItemDb, w: WeaponState): boolean {
+  return !(magazineFed(weaponDef(items, w.item)) && w.attachments.magazine === null);
+}
+
 /** Spread and aim time are worse with broken arms. */
 function armScale(c: Character, perArm: number): number {
   return perArm ** brokenArms(c.health);
@@ -810,7 +844,7 @@ export function updateWeapon(
   }
   const def = weaponDef(items, w.item);
   const s = weaponStats(items, w, stats);
-  const kick = RECOIL.scale * (input?.thumb ? RECOIL.thumb : 1);
+  const kick = RECOIL.scale * (c.ai ? 1 : RECOIL.player);
   s.recoilUp *= kick;
   s.recoilSide *= kick;
   // Not on a ladder or vaulting, nor until it's drawn.
@@ -853,12 +887,13 @@ export function updateWeapon(
   } else if ((input?.reload || quick) && free) {
     startReload(state, c, items, w, s, input?.ammo, quick);
   }
+  updateMagCheck(c, input, items, w, free);
 
   // Held while the gun comes up, it fires once it's up: a semi-auto's first pull too.
   const trigger = !!input?.fire && free && up;
   const pulled = trigger && !w.triggerHeld;
   w.triggerHeld = trigger;
-  if (trigger && w.reloading === 0) {
+  if (trigger && w.reloading === 0 && w.checking === undefined) {
     if (w.mag === 0) {
       startReload(state, c, items, w, s);
     } else if (def.fireMode === 'auto' || pulled) {
@@ -874,6 +909,46 @@ export function updateWeapon(
   // While the trigger is held a little overshoot carries over, so the rate stays exact.
   w.cooldown = Math.max(w.cooldown - DT, trigger ? -DT : 0);
   settleRecoil(c, s.recoilSnap, s.recoilRecovery, trigger);
+}
+
+/**
+ * One tick of a magazine check (MC-1, MAG_CHECK): starts on its press with the gun drawn,
+ * down and idle; anything else the hands or the gun do ends it early, the gun then
+ * reseating before it fires. A finished check counts in `checks`.
+ */
+function updateMagCheck(
+  c: Character,
+  input: PlayerInput | undefined,
+  items: ItemDb,
+  w: WeaponState,
+  free: boolean,
+): void {
+  const busy =
+    !free ||
+    !!c.using ||
+    !!c.packing ||
+    !!c.sprinting ||
+    w.reloading > 0 ||
+    !!input?.reload ||
+    !!input?.quickReload ||
+    !!input?.fire ||
+    !!input?.aim ||
+    !!input?.throw ||
+    !canCheckMag(items, w);
+  if (w.checking === undefined) {
+    if (input?.magCheck && !busy) w.checking = MAG_CHECK.time;
+    return;
+  }
+  if (busy) {
+    delete w.checking;
+    w.cooldown = Math.max(w.cooldown, MAG_CHECK.reseat);
+    return;
+  }
+  w.checking -= DT;
+  if (w.checking <= 1e-9) {
+    delete w.checking;
+    w.checks = (w.checks ?? 0) + 1;
+  }
 }
 
 /** The rolls for a co-op guest's shots from one input: the same on the guest and the host. */

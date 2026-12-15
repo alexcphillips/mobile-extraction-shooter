@@ -86,9 +86,9 @@ describe('wiping accounts', () => {
     for (const { id, username } of results) {
       await env.DB.batch([
         env.DB.prepare(
-          `INSERT INTO parties (id, code, leader, raid, created_at, started_at, session, host)
-           VALUES (?, ?, ?, 'port', 1, 1, 's', ?)`,
-        ).bind(username, username, id, id),
+          `INSERT INTO parties (id, code, leader, raid, created_at, started_at, session)
+           VALUES (?, ?, ?, 'port', 1, 1, 's')`,
+        ).bind(username, username, id),
         env.DB.prepare(
           'INSERT INTO party_members (account_id, party_id, joined_at) VALUES (?, ?, 1)',
         ).bind(id, username),

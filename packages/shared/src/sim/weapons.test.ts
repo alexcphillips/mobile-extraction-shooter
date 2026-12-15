@@ -617,22 +617,24 @@ describe('firing', () => {
     const kick =
       2 *
       RECOIL.scale *
+      RECOIL.player *
       RECOIL.firstShot *
       (Math.PI / 180) *
       Math.exp((-10 * RECOIL.inBurst) / TICK_RATE);
     expect(shooter.recoil?.kickPitch).toBeCloseTo(kick, 6);
   });
 
-  it('kicks a thumb (touch or a controller) RECOIL.thumb as hard as a mouse', () => {
-    const fireOnce = (thumb: boolean) => {
+  it('kicks every player RECOIL.player as hard as the AI, whatever they aim with', () => {
+    const fireOnce = (ai: boolean) => {
       const { world, state, shooter } = range();
       giveWeapon(shooter, TEST_ITEMS, 'shotgun');
-      step(state, world, TEST_ITEMS, { [shooter.id]: input({ pitch: 0.2, fire: true, thumb }) });
+      if (ai) shooter.ai = {} as NonNullable<Character['ai']>;
+      step(state, world, TEST_ITEMS, { [shooter.id]: input({ pitch: 0.2, fire: true }) });
       return shooter.recoil?.kickPitch ?? 0;
     };
-    const mouse = fireOnce(false);
-    expect(mouse).toBeGreaterThan(0);
-    expect(fireOnce(true)).toBeCloseTo(mouse * RECOIL.thumb, 9);
+    const ai = fireOnce(true);
+    expect(ai).toBeGreaterThan(0);
+    expect(fireOnce(false)).toBeCloseTo(ai * RECOIL.player, 9);
   });
 
   it('spreads pellets apart', () => {
@@ -814,6 +816,7 @@ describe('attachments', () => {
     const kick =
       0.5 *
       RECOIL.scale *
+      RECOIL.player *
       RECOIL.firstShot *
       (Math.PI / 180) *
       Math.exp((-10 * RECOIL.inBurst) / TICK_RATE);

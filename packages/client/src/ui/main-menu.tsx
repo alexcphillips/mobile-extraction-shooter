@@ -2,7 +2,6 @@ import {
   applyStash,
   itemDef,
   itemSize,
-  pickHost,
   sortGrid,
   sortToCategoryPages,
   STASH_MODULE,
@@ -20,7 +19,6 @@ import {
   type ProfileResponse,
   MARKET,
   type MyMarketResponse,
-  type SignalsResponse,
   type HangarModuleDef,
   type QuestDef,
   type SortKey,
@@ -42,15 +40,11 @@ import {
 import { LevelBadge } from './level-badge';
 import { createRoot } from 'react-dom/client';
 import { AccountError, call } from '../account';
-import { ConnTest, type TestReport } from '../net/conn-test';
 import { applySimCheats, readCheats } from '../admin-cheats';
-import type { CoopOptions } from '../play/coop';
-import { onRaidServer } from '../play/raid-server';
 import { PartyWatch, joinParty, pickPartyRaid, setReady, startPartyRaid } from '../social';
 import { settings } from '../settings';
 import { StashSaver } from '../stash';
 import { AdminPage } from './admin-page';
-import { ConnTestPanel } from './conn-test-panel';
 import { FriendsPage } from './friends-page';
 import { lastMode, rememberMode, rememberRaid, type GameMode } from './last-raid';
 import {
@@ -127,8 +121,6 @@ export interface MenuOptions {
 export interface MenuChoice {
   raid: string;
   me: ProfileResponse;
-  /** A party raid: whether this device hosts it or joins it, and who's in it. */
-  coop?: CoopOptions;
 }
 
 /**
@@ -242,49 +234,6 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     : (opts.raids.find((r) => r.id === raidId && open(r)) ?? opts.raids.find(open));
   const together = !!party && party.members.length > 1;
 
-  // The connection test (co-op C4): started here, or by a call from another member.
-  const test = useRef<ConnTest | null>(null);
-  const [testReport, setTestReport] = useState<TestReport | null>(null);
-  const nameOf = (id: string): string =>
-    party?.members.find((m) => m.id === id)?.username ?? 'someone';
-  // The test outlives renders: it reads the names as they are now.
-  const names = useRef(nameOf);
-  useEffect(() => {
-    names.current = nameOf;
-  });
-  const openTest = (): ConnTest => {
-    test.current ??= new ConnTest((id) => names.current(id), setTestReport);
-    return test.current;
-  };
-  const closeTest = (): void => {
-    test.current?.stop();
-    test.current = null;
-    setTestReport(null);
-  };
-  useEffect(() => () => test.current?.stop(), []);
-  // Someone's calling: pick the signals up and answer. Not once a party raid has started:
-  // its calls are for the raid, which picks them up itself.
-  const signals = partyRes?.signals ?? 0;
-  const starting = !!party?.start && !joined.has(party.start.session);
-  useEffect(() => {
-    if (!signals || starting) return;
-    call('GET', '/party/signals')
-      .then((r) => r.json() as Promise<SignalsResponse>)
-      .then((r) => (r.signals.length ? openTest().handle(r.signals) : undefined))
-      .catch((err: unknown) => {
-        if (!(err instanceof AccountError)) throw err;
-      });
-  }, [signals, starting, partyRes]);
-  const startTest = (): void => {
-    if (!party) return;
-    closeTest();
-    void openTest()
-      .callAll(party.members.filter((m) => m.username !== me.username && m.online).map((m) => m.id))
-      .catch((err: unknown) => {
-        if (!(err instanceof AccountError)) throw err;
-        setNotice(`The test couldn't start: ${err.message}`);
-      });
-  };
   // Leading, the party follows your pick.
   useEffect(() => {
     if (!leading || !raid || party?.raid === raid.id) return;
@@ -294,7 +243,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   }, [leading, raid, party?.raid]);
 
   /** Saves the stash, then goes into the raid. */
-  const go = (raidId: string, coop?: CoopOptions): void => {
+  const go = (raidId: string): void => {
     setBusy(true);
     void saver.flush().then((status) => {
       if (status.kind === 'failed') {
@@ -305,7 +254,6 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       onRaid({
         raid: raidId,
         me: saver.me,
-        ...(coop ? { coop } : {}),
       });
     });
   };
@@ -330,40 +278,16 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     );
   };
   // The party's raid has started (seen in a heartbeat, or the reply to starting it): in we
-  // go, hosting it or joining the host. Read through a ref, as the heartbeat outlives renders.
+  // go, to the queue with the rest of the party. Read through a ref, as the heartbeat outlives renders.
   useEffect(() => {
     onStart.current = (p) => {
       const s = p.party?.start;
       const self = p.party?.members.find((m) => m.username === me.username);
       if (!s || !p.party || !self || joined.has(s.session)) return;
       joined.add(s.session);
-      test.current?.stop();
-      const hostName = p.party.members.find((m) => m.id === s.host)?.username ?? 'the host';
-      const coop: CoopOptions = onRaidServer()
-        ? { role: 'server', room: `party:${s.session}`, name: self.username }
-        : s.host === self.id
-          ? {
-              role: 'host',
-              session: s.session,
-              name: self.username,
-              guests: p.party.members
-                .filter((m) => m.id !== self.id)
-                .map((m) => ({ id: m.id, name: m.username })),
-            }
-          : {
-              role: 'guest',
-              session: s.session,
-              name: self.username,
-              host: { id: s.host, name: hostName },
-            };
-      setNotice(
-        coop.role === 'server'
-          ? 'Starting the party raid.'
-          : s.host === self.id
-            ? 'Starting the party raid: you host.'
-            : `Joining ${hostName}'s raid…`,
-      );
-      go(s.raid, coop);
+      // Into the queue with the rest of the party (C18), which the API knows by the start.
+      setNotice('Starting the party raid.');
+      go(s.raid);
     };
   });
   const waiting = together
@@ -906,28 +830,15 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           />
         </Drawer>
       )}
-      {(sheet === 'party' || testReport) && (
-        <Drawer
-          side="right"
-          title="Party"
-          onClose={() => (testReport ? closeTest() : setSheet(null))}
-        >
+      {sheet === 'party' && (
+        <Drawer side="right" title="Party" onClose={() => setSheet(null)}>
           <PartyStrip
             party={partyRes}
             me={me.username}
             onParty={setPartyRes}
             onNotice={setNotice}
-            onTest={startTest}
             onFriends={() => setPage('friends')}
           />
-          {testReport && (
-            <ConnTestPanel
-              report={testReport}
-              host={party ? nameOf(pickHost(party) ?? '') : null}
-              text={() => test.current?.text() ?? ''}
-              onClose={closeTest}
-            />
-          )}
         </Drawer>
       )}
     </div>

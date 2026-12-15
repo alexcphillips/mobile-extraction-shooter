@@ -284,7 +284,7 @@ function outsideItem<T extends Item>(it: T | null | undefined): T | null {
   return out as T;
 }
 
-/** A gun as it's seen: what it is and what's on it, whether it's reloading; not its ammo. */
+/** A gun as it's seen: what it is and what's on it, whether it's reloading or checked; not its ammo. */
 function outsideWeapon<T extends Item & { reloading: number; triggerHeld: boolean }>(
   w: T | null,
 ): T | null {
@@ -294,6 +294,10 @@ function outsideWeapon<T extends Item & { reloading: number; triggerHeld: boolea
     mag: 0,
     cooldown: 0,
     reloading: w.reloading,
+    // A magazine check shows on the body (MC-1); its finding doesn't.
+    ...((w as { checking?: number }).checking !== undefined && {
+      checking: (w as { checking?: number }).checking,
+    }),
     triggerHeld: w.triggerHeld,
     attachments: w.attachments,
   } as unknown as T;

@@ -22,13 +22,11 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
 - **Paid exits take money from the balance, not cash carried** *(Claude's call, open to change)*: cash found in a raid goes into the balance as the raid ends, so nobody carries cash in, and paying with found cash only would make a paid exit a gamble on loot.
 - **Extraction needs are a map feature, not a quest kind**: a quest that wants a particular exit uses the survive objective's exits (features/vendors-and-quests.md → Kinds).
 
-### Trusted from the phone
-Until the raid server ([coop.md](../coop.md) C16, C17), raids run in the browser (a party's on one member's device), and the server sees only the start and the result. It checks a result's shape, sanity limits and what the rules can check without the map, and **trusts the browser's sim for what happened**. This is the list C16 empties; nothing is added to it.
-- **Which exit they left by** comes from the quest record (`record.exit.at`). A result without one pays nothing and skips the no-backpack check.
-- **Kills, investigated markers and the quest record** (kills with their details, zones entered, spots used): shape and size only.
-- **Found-in-raid on an extract**, and the gear brought out: the server checks it's well-formed and fits, not that it was found in this raid.
-- **Time in the raid and the outcome** (extracted, killed, missing): only against the raid's length and sanity limits.
-- What the server does enforce: a death brings nothing new out found-in-raid, the quest pouch can't grow past what went in plus what the raid put out, and a paid exit needs the balance.
+### Where results come from
+- **Every raid that brings loot out runs on the raid server** ([coop.md](../coop.md) C17); only the tutorial and editor play-tests run in the browser, and they save nothing. The phone sends inputs, nothing about how a raid went.
+- **The raid server makes each player's result from its own sim** as they die or leave, and sends it to the API (C16). There is no route for a phone to send one.
+- **The API still checks a result as if it could be wrong**: its shape and sanity limits, a death bringing nothing new out found-in-raid, the quest pouch growing by no more than the raid put out, a paid exit needing the balance.
+- **A raid the player left mid-way** (a reload, iOS unloading the page) is gone back to while the raid server still holds it (its grace); one it has let go, with no result, counts as missing in action.
 
 ## Where it lives
 

@@ -185,6 +185,8 @@ const itemShape: z.ZodType = z.lazy(() =>
     reloadWith: idSchema.optional(),
     reloadByHand: z.literal(true).optional(),
     reloadQuick: z.literal(true).optional(),
+    checking: z.number().optional(),
+    checks: z.int().optional(),
     triggerHeld: z.boolean().optional(),
   }),
 );
@@ -952,6 +954,8 @@ export function restGear(gear: Gear): void {
     delete w.reloadWith;
     delete w.reloadByHand;
     delete w.reloadQuick;
+    delete w.checking;
+    delete w.checks;
   });
 }
 

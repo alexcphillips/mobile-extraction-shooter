@@ -22,8 +22,10 @@ import {
   type RaidPerf,
   type ProfileResponse,
   type RaidKillXp,
+  type ApiErrorCode,
 } from '@mes/shared';
 import type { AppEnv } from './auth';
+import type { Env } from './env';
 import { loadEnemies, loadItems, loadQuests, mapExits, raidDef } from './content';
 import { body, fail, isObject } from './errors';
 import { AT_VERSION, playedToday, profileResponse, writeProfile } from './profiles';
@@ -31,8 +33,8 @@ import { closedRaids } from './raid-switches';
 import { gearWorth } from './worth';
 
 /*
- * Starting and ending raids (session 12). Solo raids run on the phone; the server only
- * sees the start and the result. While a raid is open the profile's gear is in it: the
+ * Starting and ending raids (session 12). A raid in the browser reports its own result
+ * (/end); one on the raid server gets its result from there (endFromServer, C16). While a raid is open the profile's gear is in it: the
  * profile can't be edited, and a result replaces the gear with what the outcome keeps.
  * See design.md → Raids and maps → Saving raids.
  */
@@ -248,6 +250,24 @@ raids.post('/', async (c) => {
 });
 
 /**
+ * Calls off a raid that never got going (C18): left in the queue, or matched but never let
+ * into its room. Nothing was risked, so it's as if it never started: the row goes, and the
+ * gear stays. Once let into a room it can't be: that raid is on, and ends as it ends.
+ */
+raids.post('/:id/cancel', async (c) => {
+  const db = c.env.DB;
+  const account = c.var.account;
+  const gone = await db
+    .prepare(
+      'DELETE FROM raids WHERE id = ? AND account_id = ? AND ended_at IS NULL AND room IS NULL',
+    )
+    .bind(c.req.param('id'), account)
+    .run();
+  if (!gone.meta.changes) return fail(c, 'invalid', 'that raid has started, or ended');
+  return c.json(await profileResponse(db, account));
+});
+
+/**
  * Counts a raid that never reported as missing in action now, rather than when the next
  * raid starts, so the stash can be edited (session 13: the game opens on the main menu).
  * The client asks after telling the player. A raid already ended gets the profile as it is.
@@ -271,8 +291,28 @@ raids.post('/:id/abandon', async (c) => {
   return c.json(await profileResponse(db, account));
 });
 
+/** Why a result was refused: the error code and its message. */
+type Refusal = [ApiErrorCode, string?];
+
 /**
- * Ends a raid: the profile's gear becomes what the player kept (everything if they
+ * A result from the raid server (docs/coop.md C16): worked out from its own sim, so it's
+ * trusted for what happened, and still checked as a phone's is. Called over the raid
+ * Worker's service binding (index.ts RaidResults), never from outside. Null once saved
+ * (or already saved, for a retry), or why not.
+ */
+export async function endFromServer(
+  env: Env,
+  account: string,
+  id: string,
+  raw: unknown,
+): Promise<Refusal | null> {
+  const end = parseEnd(raw);
+  if (typeof end === 'string') return ['bad-request', end];
+  return endRaid(env, account, id, end);
+}
+
+/**
+ * Ends a raid with the raid server's result: the profile's gear becomes what the player kept (everything if they
  * extracted; otherwise the knife and the vault), and the money (cash) in it goes into
  * the balance (session 13b). Quests (session 14b): markers investigated on the raid's map
  * count whatever the outcome, and quest items in the kept gear are taken, counting for an
@@ -280,12 +320,13 @@ raids.post('/:id/abandon', async (c) => {
  * well-formed and the time and kills are plausible. The same result sent again (a retry
  * whose reply was lost) gets the profile; a different one for an ended raid is raid-over.
  */
-raids.post('/:id/end', async (c) => {
-  const end = parseEnd(await body(c));
-  if (typeof end === 'string') return fail(c, 'bad-request', end);
-  const db = c.env.DB;
-  const account = c.var.account;
-  const id = c.req.param('id');
+async function endRaid(
+  env: Env,
+  account: string,
+  id: string,
+  end: EndRaidRequest,
+): Promise<Refusal | null> {
+  const db = env.DB;
   const row = await db
     .prepare(
       'SELECT raid, started_at, ended_at, outcome, result FROM raids WHERE id = ? AND account_id = ?',
@@ -298,18 +339,18 @@ raids.post('/:id/end', async (c) => {
       outcome: string;
       result: string | null;
     }>();
-  if (!row) return fail(c, 'not-found');
+  if (!row) return ['not-found'];
   const result = JSON.stringify(end);
   if (row.ended_at !== null) {
-    if (row.result === result) return c.json(await profileResponse(db, account));
-    return fail(c, 'raid-over', `that raid already ended (${row.outcome})`);
+    if (row.result === result) return null;
+    return ['raid-over', `that raid already ended (${row.outcome})`];
   }
 
   const duration = raidDef(row.raid)?.duration;
   if (duration !== undefined && end.seconds > duration + RAIDS.slackSeconds)
-    return fail(c, 'invalid', `${end.seconds} s is longer than the raid`);
-  if (end.kills > RAIDS.maxKills) return fail(c, 'invalid', `${end.kills} kills is too many`);
-  if ((end.detail?.length ?? 0) > RAIDS.maxDetail) return fail(c, 'invalid', 'detail is too long');
+    return ['invalid', `${end.seconds} s is longer than the raid`];
+  if (end.kills > RAIDS.maxKills) return ['invalid', `${end.kills} kills is too many`];
+  if ((end.detail?.length ?? 0) > RAIDS.maxDetail) return ['invalid', 'detail is too long'];
 
   const current = await profileResponse(db, account);
   const { version, profile } = current;
@@ -320,12 +361,12 @@ raids.post('/:id/end', async (c) => {
   const exitMap = raidDef(row.raid)?.map;
   const exit = exitId && exitMap ? mapExits(exitMap).find((x) => x.id === exitId) : undefined;
   if (exit?.noBackpack && end.gear.backpack)
-    return fail(c, 'invalid', `${exit.id} can't be left by with a backpack`);
+    return ['invalid', `${exit.id} can't be left by with a backpack`];
   if (exit?.pay && profile.money < exit.pay)
-    return fail(c, 'invalid', `${exit.id} costs ${exit.pay}, more than the balance`);
+    return ['invalid', `${exit.id} costs ${exit.pay}, more than the balance`];
   if (exit?.pay) profile.money -= exit.pay;
   // Keeping your gear after a death is an admin cheat: only on the dev server (see admin.ts).
-  const keepAll = end.how === 'extracted' || (end.keepGear === true && c.env.ADMIN === '1');
+  const keepAll = end.how === 'extracted' || (end.keepGear === true && env.ADMIN === '1');
   const gear = keptGear(end.gear, keepAll, profile.gear.knife);
   // A lost raid brings nothing new out found in raid, the vault included: no more found
   // items of a kind than went in (profile.gear is the gear as it went in).
@@ -348,7 +389,7 @@ raids.post('/:id/end', async (c) => {
   // Items that grew since; only when everything's kept anyway (see settleFits).
   if (keepAll) settleFits(items, gear, profile.stash);
   const bad = checkGear(items, gear, vaultShape(profile));
-  if (bad) return fail(c, 'invalid', bad);
+  if (bad) return ['invalid', bad];
   const map = raidDef(row.raid)?.map;
   if (map)
     raidProgress(
@@ -387,6 +428,6 @@ raids.post('/:id/end', async (c) => {
       .bind(Date.now(), end.how, result, worthOut, foundOut, id, account, version),
     writeProfile(db, account, version, profile, 'raid-end'),
   ]);
-  if (!results.at(-1)?.meta.changes) return fail(c, 'stale');
-  return c.json(await profileResponse(db, account));
-});
+  if (!results.at(-1)?.meta.changes) return ['stale'];
+  return null;
+}

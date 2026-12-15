@@ -341,11 +341,6 @@ export interface PlayerInput {
   fire: boolean;
   /** Aiming down the sights, held (toggling is the client's setting). */
   aim: boolean;
-  /**
-   * Aiming with a thumb (a touchscreen or a controller), not a mouse: recoil kicks
-   * RECOIL.thumb as hard. Left out, a mouse.
-   */
-  thumb?: boolean;
   /** Start a reload: a press, true for one tick. */
   reload: boolean;
   /**
@@ -353,6 +348,11 @@ export interface PlayerInput {
    * quicker, and the magazine taken out is dropped. During a reload it speeds that one up.
    */
   quickReload?: boolean;
+  /**
+   * Check the magazine (MC-1, MAG_CHECK): a press, with the gun drawn and idle. Its
+   * finding is the HUD's, from the gun's rounds when the check finishes (`checks`).
+   */
+  magCheck?: boolean;
   /**
    * With reload: the round to load, of the gun's caliber (the reload button's picker).
    * Another than the one loaded swaps them. Left out, see reloadRound.

@@ -32,7 +32,6 @@ import {
   resetEnemy,
   killCharacter,
   restoreHealth,
-  Rewind,
   shootCharacter,
   spawnCharacter,
   extractionsOf,
@@ -79,7 +78,6 @@ import {
   startRaid,
   itemDef,
   type LeaveReason,
-  type Gear,
   type GraphicsQuality,
   findKey,
   keyName,
@@ -96,9 +94,7 @@ import {
   raidXp,
   type RaidKillXp,
   startQuests,
-  knownObjectives,
   type Profile,
-  type SimState,
   totalHp,
   isBleeding,
   BREATH,
@@ -126,9 +122,9 @@ import type { Hud } from '../hud/hud';
 import { AIM_FOV, FOV, aimedFov, gunFov, gunToWorld, type OpticOverlay } from '../hud/optic';
 import { EnemyBars } from '../hud/enemy-bars';
 import type { RaidHud } from '../hud/raid-hud';
-import { SpectateBar } from '../hud/spectate';
 import type { HitDirection } from '../hud/hit-direction';
 import type { Vitals } from '../hud/vitals';
+import type { MagCheckReadout } from '../hud/mag-check';
 import { Controls } from '../input/controls';
 import { keyLabel } from '../input/key-labels';
 import { inputMode } from '../input/mode';
@@ -166,9 +162,8 @@ import { errorScreen, reportError } from '../errors';
 import { deviceKind } from '../social';
 import { FrameRecord } from './frame-record';
 import type { RaidScreenHandle } from '../ui/raid';
-import { clearSnapshot, saveResult, saveSnapshot, type RaidSnapshot } from '../raids';
 import type { RaidKill, RaidResult } from '../ui/results';
-import { CoopGuest, CoopHost, type CoopOptions, type Welcome } from './coop';
+import { CoopGuest, type CoopOptions, type Welcome } from './coop';
 import { giveUp, skipTutorial } from './give-up';
 import { fetchNavBake, navFromBake } from '../nav-load';
 import { TutorialCard } from '../hud/tutorial-card';
@@ -185,6 +180,8 @@ export interface PlayElements {
   vitals: Vitals;
   /** Where hits on you came from (TU-1). */
   hitDirection: HitDirection;
+  /** A magazine check's finding (MC-1). */
+  magCheck: MagCheckReadout;
   /** The raid timer and the extraction countdown. */
   raidHud: RaidHud;
   /** Where the raid screen (inventory, map, quests) opens. */
@@ -225,8 +222,6 @@ export interface PlayOptions {
    * active quests set up markers and quest items.
    */
   profile: Profile;
-  /** A raid saved when the page was hidden, to carry on instead of starting afresh. */
-  resume: RaidSnapshot | null;
   /** Debug: the raid timer in seconds, instead of the raid's. */
   duration: number | null;
   /** A player spawn's id; otherwise one is picked at random. */
@@ -251,9 +246,12 @@ export interface PlayOptions {
   peaceful: boolean;
   /** Shown in the stats header, e.g. "standalone". */
   note: string;
-  /** A party raid (docs/coop.md, C5): this device hosts it, or joins the host's. */
+  /**
+   * The raid on the raid server (docs/coop.md C17): every raid that brings loot out. Left
+   * out, it runs here: the tutorial, and a play-test from an editor (nothing is saved).
+   */
   coop?: CoopOptions | null;
-  /** Says what a party raid is waiting for while it connects. */
+  /** Says what a raid on the raid server is waiting for while it connects. */
   status?: (text: string) => void;
   /**
    * The tutorial (TU-3) in its offline raid (`raid`), wearing the profile's gear (its kit):
@@ -268,6 +266,8 @@ const RETICLE_IN = 0.95;
 /** How far into aiming a scope switches to its full-screen zoom. */
 const SCOPE_IN = 0.9;
 const DEG = Math.PI / 180;
+/** How often a raid on the raid server is sent how it runs here (RaidPerf), for the admin board. */
+const PERF_EVERY_MS = 30_000;
 /**
  * The view's jump per shot at a middling stability (jumpAt's 1×), in degrees: up, and the
  * most either way sideways. Display only, like the gun's kick: the reticle stays where shots go.
@@ -326,8 +326,8 @@ function outfitOf(type: EnemyDef, outfit: number): Outfit {
  * enemies' pockets are rolled from loot tables, and every enemy spawn has an enemy of its
  * type with a rolled loadout, which guards its spawn or walks its patrol, and fights you
  * once it notices you. The dead stay down. It ends for you when you extract, die or run
- * out of time, with a results screen. The raid is saved on the phone whenever the page is
- * hidden, and options.resume carries one on from there. Your active quests' markers on
+ * out of time, with a results screen. On the raid server it starts from the welcome's view
+ * and runs there; here only the tutorial and a play-test run. Your active quests' markers on
  * this map show through walls until investigated, and their quest items lie at one of
  * their spots (session 14b).
  */
@@ -344,21 +344,13 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     // On the raid server (C14): your gear and quests went from the database, not from here.
     ({ guest, welcome } = await CoopGuest.server(coop.room, status));
     status('');
-  } else if (coop?.role === 'guest') {
-    // Your quests are set up by the host, on your character: tell it what they want here.
-    const objectives = {
-      ...raidObjectives(options.profile, loadQuests().values(), loadRaid(options.raid).map),
-      // Your balance, for paid extractions.
-      balance: options.profile.money,
-    };
-    ({ guest, welcome } = await CoopGuest.connect(
-      coop,
-      coop.name,
-      options.profile.gear,
-      objectives,
-      status,
-    ));
-    status('');
+    // Its result is the raid server's (C16), with how the raid ran here, sent now and then.
+    const server = guest;
+    const sendPerf = setInterval(() => {
+      if (server.lost) return clearInterval(sendPerf);
+      const perf = frames.result();
+      if (perf) server.perf({ ...perf, device: deviceKind(), graphics: settings.current.graphics });
+    }, PERF_EVERY_MS);
   }
   const tutorialMode = options.tutorial ?? null;
   const raid = options.test?.raid ?? loadRaid(options.raid);
@@ -456,22 +448,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const rumble = new PadRumble();
   controls.pad.onSoundLocked = () =>
     el.raidHud.note('No sound yet: click or press a key once', performance.now(), 5000);
-  const resume: RaidSnapshot | null =
-    options.resume ??
-    (welcome && {
-      version: 1,
-      serverRaid: options.serverRaid,
-      raid: options.raid,
-      spawn: welcome.spawn,
-      player: welcome.you,
-      kills: 0,
-      taken: [],
-      sim: welcome.state,
-    });
-  const sim = resume?.sim ?? createState(Date.now() >>> 0);
-  // A raid saved before grenades (2026-10-30) has none in flight, nor smoke (2026-10-31).
-  (sim as Partial<SimState>).grenades ??= [];
-  (sim as Partial<SimState>).smokes ??= [];
+  // On the raid server: its view of the raid, and who you are in it.
+  const joined = welcome && { spawn: welcome.spawn, player: welcome.you, sim: welcome.state };
+  const sim = joined?.sim ?? createState(Date.now() >>> 0);
   // How far noises carry for the AI on this map (AI rework session 1).
   sim.hearingScale = map.hearingScale ?? 1;
   const spawns = map.markers.filter((m) => m.type === 'playerSpawn');
@@ -484,15 +463,13 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     return { type: 'playerSpawn', id: 'at', x, z, y: y ?? world.terrain.heightAt(x, z), yaw: 0 };
   };
   const spawn =
-    spawns.find((m) => m.id === (resume?.spawn ?? options.spawn)) ??
+    spawns.find((m) => m.id === (joined?.spawn ?? options.spawn)) ??
     (spawns.length ? pick(createRng(Date.now() >>> 0), spawns) : atSpawn());
   let player: Character;
-  if (resume) {
-    const found = sim.entities.find((e) => e.id === resume.player);
-    if (!found) throw new Error('the saved raid has no player');
+  if (joined) {
+    const found = sim.entities.find((e) => e.id === joined.player);
+    if (!found) throw new Error('the raid server sent no player');
     player = found;
-    // A raid saved before found-in-raid marks: nothing in it counts as found.
-    if (!player.marked) markBrought(player);
     controls.yaw = player.yaw;
     controls.pitch = player.pitch;
   } else {
@@ -603,25 +580,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     enemyBars?.add(c);
   }
   // A new raid puts its enemies in (sim/waves.ts): the bosses and a third of the scavs now,
-  // the rest of the scavs in waves. Resumed, or a co-op guest, they're in the state already.
+  // the rest of the scavs in waves. On the raid server they're in its state already.
   // With the no enemies cheat none come in, now or later; the tutorial needs its own.
-  if (!resume) {
-    if (!cheats.noEnemies || tutorialMode)
-      startEnemies(sim, world, map, items, { types, loadouts, tables: lootTables, patrols });
-  } else {
-    // Saved before enemies kept their look (AI rework session 2): their type from the
-    // spawn marker, or the spawner gun's key, they were saved under; the first outfit.
-    for (const [key, id] of Object.entries(resume.enemies ?? {})) {
-      const c = sim.entities.find((e) => e.id === id);
-      const marker = map.markers.find((m) => m.id === key);
-      const type = key.startsWith('spawner:')
-        ? key.split(':')[1]
-        : marker?.type === 'enemySpawn'
-          ? marker.enemy
-          : undefined;
-      if (c && !c.look && type) c.look = { type, outfit: 0 };
-    }
-  }
+  if (!joined && (!cheats.noEnemies || tutorialMode))
+    startEnemies(sim, world, map, items, { types, loadouts, tables: lootTables, patrols });
   /** Arming for ?respawn: its type's loadout and loot (not a spawn's own). */
   const armOf = (c: Character, type: EnemyDef) => (): void => {
     equipLoadout(c, items, loadouts.get(type.loadout)!, sim.rng);
@@ -629,7 +591,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   };
   /**
    * Draws every enemy in the state not drawn yet: at the start, and each tick for those
-   * arriving in waves or from a spawner gun, on the host and on co-op guests alike.
+   * arriving in waves or from a spawner gun, here or on the raid server.
    */
   function drawNewEnemies(): void {
     for (const c of sim.entities) {
@@ -641,6 +603,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   drawNewEnemies();
   // The other players in a party raid, drawn like enemies but never armed or brought back.
   const others: { c: Character; body: CharacterBody }[] = [];
+  /** The player's party mates in the raid, whom aim assist never helps aim at. */
+  const mates = new Set<number>(welcome?.mates ?? []);
   function addOther(c: Character, name: string): void {
     const body = new CharacterBody(rig, DEFAULT_OUTFIT, c);
     scene.add(body.root);
@@ -648,42 +612,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     bodyOf.set(c.id, body);
     names.set(c.id, name);
   }
-  let host: CoopHost | null = null;
-  if (coop?.role === 'host') {
-    host = await CoopHost.connect(coop, status);
-    status(host.size ? 'Letting everyone in…' : '');
-    // Guests start beside the host, either side of it in turn.
-    const rx = Math.cos(spawn.yaw);
-    const rz = -Math.sin(spawn.yaw);
-    const admitted = await host.admit(
-      (_name, join, i) => {
-        const side = (i % 2 ? -1 : 1) * (Math.floor(i / 2) + 1) * 0.9;
-        const c = spawnCharacter(
-          sim,
-          world,
-          player.x + rx * side,
-          player.z + rz * side,
-          spawn.yaw,
-          spawn.y + 0.5,
-        );
-        c.gear = structuredClone(join.gear);
-        markBrought(c);
-        // Beside you, from your spawn: the same extractions as yours.
-        openExtractions(sim, c, spawn);
-        // Their quests' markers and items, as for yours. A marker this map lacks (the
-        // guest on other content) is dropped rather than failing the raid.
-        if (join.quests && !tutorialMode)
-          startQuests(sim, map, items, c.id, knownObjectives(map, items, join.quests));
-        return c;
-      },
-      { spawn: spawn.id, host: player, name: coop.name },
-      sim,
-    );
-    for (const a of admitted) addOther(a.character, a.name);
-    status('');
-  }
-  // The host remembers where everyone was, to judge guests' shots by what they saw.
-  const rewind = host?.size ? new Rewind() : undefined;
   if (guest && welcome) {
     for (const [id, name] of Object.entries(welcome.players)) {
       const c = sim.entities.find((e) => e.id === Number(id));
@@ -716,8 +644,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const inputs: Record<EntityId, PlayerInput> = { [player.id]: input };
   // What the frame draws between ticks: the eye, aim, recoil and how far drawn what's in
   // hand is, from the last two ticks.
-  // The view between ticks. Look (yaw, pitch) is only used spectating: your own is the
-  // controls', every frame.
+  // The view between ticks. Look comes from the controls, every frame.
   const prev = {
     x: eyeX(player),
     y: eyeHeight(player),
@@ -764,15 +691,16 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     return parts.length ? parts.join(' ') : 'calm';
   }
 
-  // Scratch for the auto-fire and aim-assist check.
+  // Scratch for the aim-assist check.
   const aimHit = createCharacterHit();
   const aimWorld = createRayHit();
   /** The knife, if it's in hand. */
   const knifeOut = (): boolean => player.gear.hand === 'knife' && !!player.gear.knife;
 
   /**
-   * Whether the crosshair (with recoil) is on a living enemy in range (the knife's reach
-   * with the knife out) and in sight; not on another player.
+   * Whether the crosshair (with recoil) is on someone living in range (the knife's reach
+   * with the knife out) and in sight: the AI and other players alike, so assist never tells
+   * one from the other (C19), but never a party mate.
    */
   function onTarget(): boolean {
     const w = heldWeapon(player);
@@ -793,10 +721,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const wall = world.raycast(ex, ey, ez, dx, dy, dz, range, aimWorld);
     const reach = Math.min(wall, range);
     const d = raycastCharacters(sim, ex, ey, ez, dx, dy, dz, reach, player.id, aimHit);
-    // No help aiming at someone hidden in smoke, or at another player in a party raid.
+    // No help aiming at a party mate, or at someone hidden in smoke.
     return (
       d < Infinity &&
-      !others.some((o) => o.c.id === aimHit.id) &&
+      !mates.has(aimHit.id) &&
       !smokeBlocks(sim.smokes, ex, ey, ez, ex + dx * d, ey + dy * d, ez + dz * d)
     );
   }
@@ -1030,17 +958,17 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
 
   // The raid ends for you when you extract, die or run out of time; the results screen
   // comes up a moment later after a death, so you see it happen.
-  let kills = resume?.kills ?? 0;
+  let kills = 0;
   /** Who you killed and when, oldest first (for the results' kill list). */
-  const killList: RaidKill[] = resume?.killList ?? [];
+  const killList: RaidKill[] = [];
   /** Your kills' enemy types and headshots, for PMC XP (2026-11-11). */
-  const xpKills: RaidKillXp[] = resume?.xpKills ?? [];
+  const xpKills: RaidKillXp[] = [];
   /** Containers you searched first, for PMC XP. */
-  let searched = resume?.searched ?? 0;
+  let searched = 0;
   /** The enemy type that killed you, if one did. */
   let killedBy: string | null = null;
   /** What hurt you, for the results screen after a death. */
-  const taken: DamageLog = resume?.taken ?? [];
+  const taken: DamageLog = [];
   // Fetch the screens a raid opens later (inventory, settings, results) now, while the
   // build this page came from is still the one deployed: a deploy mid-raid would leave their
   // chunks missing (2026-11-10, "settings failed" while spectating). Failing here reloads
@@ -1049,7 +977,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     () => undefined,
   );
   /** Hits between you and enemies, for the fight with your killer. */
-  const fight: FightLog = resume?.fight ?? [];
+  const fight: FightLog = [];
   /** The enemy that killed you, if one did. */
   let killerId = 0;
   let ended: RaidResult | null = null;
@@ -1111,7 +1039,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       return;
     }
     const survived = how === 'extracted';
-    const keepAll = survived || cheats.keepGear;
+    const keepAll = survived;
     const kept = keptItems(player.gear, keepAll);
     const seconds = sim.tick / TICK_RATE;
     const investigated = investigatedBy(sim, player.id);
@@ -1159,40 +1087,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       keptAll: keepAll,
       xp: { ...xp, before: options.profile.xp },
     };
-    // Sent now, as it is: the server keeps what the outcome allows. A run-through or a
-    // lost raid brings nothing new out found in raid, the vault included.
-    const gear = JSON.parse(JSON.stringify(player.gear)) as Gear;
-    settleFound(gear, xp.runThrough, survived);
-    if (!options.test) {
-      const perf = frames.result();
-      saveResult(options.serverRaid, {
-        how,
-        gear,
-        seconds,
-        kills,
-        killed: xpKills,
-        searched,
-        detail,
-        investigated,
-        ...(record ? { record } : {}),
-        ...(cheats.keepGear ? { keepGear: true } : {}),
-        spawn: spawn.id,
-        at: [player.x, player.y, player.z],
-        ...(perf
-          ? {
-              perf: {
-                ...perf,
-                device: deviceKind(),
-                graphics: settings.current.graphics,
-              },
-            }
-          : {}),
-      }).catch((err: unknown) => {
-        console.error('saving the raid failed', err);
-        reportError(err);
-      });
-      clearSnapshot();
-    }
+    // The raid server sends the API its own result (C16): nothing is sent from here.
     resultsAt = now + (how === 'killed' ? RESULTS_AFTER_DEATH_MS : 0);
     closeScreen();
   }
@@ -1201,16 +1096,16 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     if (resultsShown) return;
     resultsShown = true;
     errorScreen.current = 'results';
-    // A guest is done with the host's raid: let it stop sending.
+    // Done with the raid server's raid: stop sending.
     guest?.close();
     import('../ui/results')
       .then((ui) => {
-        // The next raid starts from the page, which sends anything not yet saved first.
+        // The next raid starts from the page.
         ui.showResults(el.results, result, items, () =>
           tutorialMode ? tutorialMode.leave() : location.reload(),
         );
-        // Nothing more to play: stop drawing. A host keeps the raid going for its guests.
-        if (!host?.playing(sim)) pause.set('ended', true);
+        // Nothing more to play: stop drawing.
+        pause.set('ended', true);
       })
       .catch((err: unknown) => {
         console.error('results screen failed', err);
@@ -1218,52 +1113,21 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       });
   }
 
-  // Spectating (docs/coop.md, C8): killed in a party raid, you watch through the eyes of a
-  // teammate still in it, until they're out too or you go to the results. Only what they
-  // see, never a free camera, so it tells you no more than they could.
-  let watching: Character | null = null;
   /** The view's sideways jolt from the last hit (TU-1), radians; it fades each frame. */
   let punchRoll = 0;
   /** The view's jump from the viewer's own shots (STABILITY), radians; it fades each frame. */
   let jumpPitch = 0;
   let jumpYaw = 0;
   const jumpStats = createWeaponStats();
-  const spectateBar = coop
-    ? new SpectateBar(
-        () => watch(-1),
-        () => watch(1),
-        () => stopWatching(),
-      )
-    : null;
-  const stillIn = (c: Character): boolean => !c.health.dead && sim.entities.includes(c);
-  /** Watches the next teammate still in the raid (or the one before), or goes to the results. */
-  function watch(step: 1 | -1): void {
-    const live = others.filter((o) => stillIn(o.c));
-    if (!live.length) return stopWatching();
-    const i = live.findIndex((o) => o.c === watching);
-    watching = live[i < 0 ? 0 : (i + step + live.length) % live.length]!.c;
-    showOthers();
-    el.hitDirection.clear();
-    // Straight there, not swept across the map from the last view.
-    follow();
-    Object.assign(prev, cur);
-    spectateBar?.show(names.get(watching.id) ?? 'Teammate');
-  }
-  function stopWatching(): void {
-    watching = null;
-    spectateBar?.hide();
-    showOthers();
-    showResults(ended!);
-  }
   /** The other players still in the raid are drawn, but not the one you see through. */
   function showOthers(): void {
-    for (const o of others) o.body.root.visible = o.c !== watching && sim.entities.includes(o.c);
+    for (const o of others) o.body.root.visible = sim.entities.includes(o.c);
   }
-  /** Where the view is after a tick: through your eyes, or the teammate's you're watching. */
+  /** Where the view is after a tick: through your eyes. */
   function follow(): void {
-    const v = watching ?? player;
-    // A co-op guest put right by the host is eased there, not jumped.
-    const ease = !watching && guest ? guest.ease : null;
+    const v = player;
+    // Put right by the raid server, you're eased there, not jumped.
+    const ease = guest ? guest.ease : null;
     cur.x = eyeX(v) + (ease?.x ?? 0);
     cur.y = eyeHeight(v) + (ease?.y ?? 0);
     cur.z = eyeZ(v) + (ease?.z ?? 0);
@@ -1279,30 +1143,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     cur.pitch = v.pitch;
   }
 
-  // Saved whenever the page is hidden, in case iOS unloads it while you're away.
-  const snapshot = (): void => {
-    // A party raid can't be picked up again from one device (C7).
-    if (ended || options.test || coop || tutorialMode) return;
-    saveSnapshot({
-      version: 1,
-      serverRaid: options.serverRaid,
-      raid: options.raid,
-      spawn: spawn.id,
-      player: player.id,
-      kills,
-      killList,
-      xpKills,
-      searched,
-      taken,
-      fight,
-      sim,
-    });
-  };
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) snapshot();
-  });
-  window.addEventListener('pagehide', snapshot);
-
   function tick(): void {
     const t0 = performance.now();
     const now = performance.now();
@@ -1311,7 +1151,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     controls.update();
     // Dead, or out of the raid: no more control.
     const dead = player.health.dead || ended !== null;
-    const target = !dead && onTarget();
+    // Aim assist is for thumbs, on a touchscreen or a controller: a mouse gets none (C19).
+    const target = !dead && !inputMode.desktop && onTarget();
     controls.assist = target
       ? (inputMode.gamepad ? PAD_ASSIST : ASSIST)[settings.current.aimAssist]
       : 1;
@@ -1320,14 +1161,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     controls.assistPitch = (player.recoil?.shots ?? 0) > 0 ? 1 : controls.assist;
     let fire = controls.fire;
     const held = heldWeapon(player);
-    // Auto-fire holds the trigger (or swings the knife), but never stops a med being used,
-    // and never fires an admin spawner gun: its new enemy is under the crosshair.
-    const spawner = !!held && weaponDef(items, held.item).spawns !== undefined;
-    if (target && settings.current.fire === 'auto' && !player.using && !spawner) {
-      // A semi-automatic gun is pulled every other tick.
-      const semi = !!held && weaponDef(items, held.item).fireMode === 'semi';
-      fire ||= !semi || sim.tick % 2 === 0;
-    }
     noteGun?.tick(
       controls.fire,
       !dead && !screenOpen && !devScreen && !pause.paused && !controls.cursor.resuming,
@@ -1353,9 +1186,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     lastHand = player.gear.hand;
     controls.canAim = !!held && !noting;
     input.aim = controls.aim && !!held && !noting;
-    input.thumb = !inputMode.desktop;
     input.reload = controls.reload;
     input.quickReload = controls.quickReload;
+    input.magCheck = controls.magCheck;
     input.draw = controls.draw ?? (controls.swapPrimary ? otherPrimary(player.gear) : null);
     input.throw = controls.throw;
     input.grenade = hands.grenadeChoice;
@@ -1455,7 +1288,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       if (dead) closeScreen();
       input.moveX = input.moveY = 0;
       input.sprint = input.jump = input.fire = input.aim = input.reload = false;
-      input.quickReload = false;
+      input.quickReload = input.magCheck = false;
       input.throw = false;
     }
     // Jumping lets go of a ladder, and ends sprint lock with it.
@@ -1500,25 +1333,21 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const bleeding = isBleeding(player.health);
     const hpBefore = bleeding ? totalHp(player.health) : -1;
     if (guest) {
-      // A guest's raid runs on the host: send this tick's input, take what came back, and
+      // The raid runs on the raid server: send this tick's input, take what came back, and
       // run your own character ahead of it.
       guest.tick(sim, player, input, world, items);
       syncDoors(sim, world, nav);
       syncGlass(sim, world);
     } else {
-      host?.fillInputs(inputs, (c) => killCharacter(sim, c, 0));
-      step(sim, world, items, inputs, nav, rewind);
-      rewind?.record(sim);
-      host?.afterTick(sim);
+      step(sim, world, items, inputs, nav);
     }
     pending.length = 0;
     if (tutorialMode && advanceTutorial(tutorialMode.def, tutorialProgress!, sim, player.id))
       tutorialCard!.show(tutorialProgress!.step);
     follow();
-    // Whose eyes and ears the screen and sound are: yours, or the teammate's you watch.
-    const viewer = watching ?? player;
+    const viewer = player;
 
-    cues.tick(sim, viewer, watching ? watching.yaw : controls.yaw);
+    cues.tick(sim, viewer, controls.yaw);
     grenades.tick(sim.grenades);
     grenades.tickSmokes(sim.smokes);
     let hitLost = 0;
@@ -1675,22 +1504,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         e.arm();
       }
     }
-    // The teammate you watch died or left: on to the next, or the results if none is left.
-    if (watching && (!stillIn(watching) || guest?.lost)) {
-      if (guest?.lost) stopWatching();
-      else watch(1);
-    }
     // Gone from the raid (extracted, or out of time): no longer drawn.
     for (const o of others) o.body.tick(o.c);
     showOthers();
-    if (guest?.lost && !ended)
-      endRaid(
-        'mia',
-        `Lost the connection to the ${coop?.role === 'server' ? 'raid' : 'host'}`,
-        now,
-      );
-    // A host that's out keeps the raid going until its guests are too.
-    if (host && resultsShown && !host.playing(sim)) pause.set('ended', true);
+    if (guest?.lost && !ended) endRaid('mia', 'Lost the connection to the raid', now);
     // Redraw the raid screen when the inventory changed, and now and then for what's in
     // reach and what enemies took from their dead; more often while a med or repair is in
     // use, for its progress.
@@ -1712,9 +1529,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
               : 'From bleeding or a fall';
       endRaid('killed', killedBy ? `by a ${killedBy}` : how, now);
     }
-    // Spectating, the HUD shows the teammate you watch: their limbs, gun and rounds (the
-    // user's call, 2026-11-06).
-    el.vitals.update(watching ?? player, items, sim);
+    el.vitals.update(player, items, sim);
+    el.magCheck.update(player, items, now);
     el.raidHud.update(sim, player, ended !== null);
     const flipping = player.switching;
     el.raidHud.setUse(
@@ -1723,7 +1539,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         : questingProgress(sim, player),
     );
     // Held breath left, while aimed and not full (BW-1).
-    const breather = watching ?? player;
+    const breather = player;
     const breath = breather.breath ?? BREATH.hold;
     el.raidHud.setBreath(
       !breather.health.dead && breather.aim >= 0.5 && breath < BREATH.hold
@@ -1774,15 +1590,13 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         inputMode.gamepad ? '□' : keyLabel(keyBindings(settings.current).use[0] ?? ''),
       );
     } else el.raidHud.setPrompt(prompt, now);
-    const shown = watching ?? player;
-    hands.update(shown, items);
+    hands.update(player, items);
     // The mouse is captured unless a screen needs the cursor.
     controls.cursor.want(!screenOpen && !ended && !hands.pickerOpen && !devScreen);
     if (ended && resultsAt && now >= resultsAt) {
       resultsAt = 0;
-      // Killed in a party raid: watch a teammate first, if one's still in it.
-      if (ended.how === 'killed' && coop) watch(1);
-      else showResults(ended);
+      // Dead, you're out of the raid: straight to the results (docs/coop.md).
+      showResults(ended);
     }
     stats.tick(performance.now() - t0);
   }
@@ -1864,16 +1678,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const lerp = (a: number, b: number): number => a + (b - a) * alpha;
     camera.position.set(lerp(prev.x, cur.x), lerp(prev.y, cur.y), lerp(prev.z, cur.z));
     // Look is applied every frame, not every tick, so turning never lags. Recoil is the
-    // sim's, so it's interpolated between ticks. A teammate's look only comes with ticks.
-    const v = watching ?? player;
-    let yaw = controls.yaw;
-    let pitch = controls.pitch;
-    if (watching) {
-      let turn = cur.yaw - prev.yaw;
-      turn -= Math.round(turn / (2 * Math.PI)) * 2 * Math.PI;
-      yaw = prev.yaw + turn * alpha;
-      pitch = lerp(prev.pitch, cur.pitch);
-    }
+    // sim's, so it's interpolated between ticks.
+    const v = player;
+    const yaw = controls.yaw;
+    const pitch = controls.pitch;
     // Leaning tilts the view a third as far as the body (about 10°), towards the lean.
     // A hit's jolt (TU-1) fades in about a fifth of a second.
     punchRoll *= Math.exp(-dtMs / 70);
@@ -1958,11 +1766,12 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       placeMarker(aimMarker, ex + dx * d, ey + dy * d, ez + dz * d, 0.01);
     }
     const knife = !w && v.gear.hand === 'knife' && !!v.gear.knife;
-    const tool = noteGun?.out && !watching ? noteGunModel : null;
+    const tool = noteGun?.out ? noteGunModel : null;
     viewmodel.visible = alive && (!!w || knife || !!tool);
     if (tool) viewmodel.setTool('note gun', tool.shapes, tool.grip);
     else if (w) viewmodel.setGun(w, items);
     else if (knife) viewmodel.setKnife(v.gear.knife!.item, items);
+    viewmodel.checking = tool ? 0 : (w?.checking ?? 0);
     // Lowered for a med, and while sprinting until the gun is back up (WS-4).
     const down = v.using ? 1 : 1 - (v.raised ?? 1);
     lowered += (down - lowered) * (1 - Math.exp(-dtMs / 90));

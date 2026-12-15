@@ -160,9 +160,10 @@ const settingsObject = z.object({
   crouch: z.enum(['hold', 'toggle']).catch('toggle'),
   /** Leaning aims too, for as long as you lean (2026-11-07, the user's request). */
   leanAim: z.boolean().catch(false),
-  /** auto: the gun also fires by itself while the crosshair is on an enemy. */
-  fire: z.enum(['auto', 'manual']).catch('auto'),
-  /** How much aim slows while passing over an enemy. */
+  /**
+   * How much aim slows while passing over someone, on a touchscreen or a controller (a mouse
+   * gets none: C19). There's no auto-fire: in PvP it would shoot faster than anyone can.
+   */
   aimAssist: z.enum(['off', 'low', 'medium', 'high']).catch('low'),
   /** Look speed multiplier. */
   lookSensitivity: range(0.2, 3, 1),

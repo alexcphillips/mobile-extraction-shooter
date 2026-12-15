@@ -1,8 +1,6 @@
 import { Hono, type Context } from 'hono';
 import {
-  SIGNAL,
   levelOf,
-  pickHost,
   underLevel,
   SOCIAL,
   type Activity,
@@ -10,18 +8,16 @@ import {
   type Friend,
   type FriendRequest,
   type FriendsResponse,
-  type IceResponse,
   type Party,
   type PartyInvite,
   type PartyMember,
   type PartyResponse,
-  type Signal,
-  type SignalsResponse,
 } from '@mes/shared';
 import type { AppEnv } from './auth';
 import { raidDef } from './content';
 import { body, fail, isObject } from './errors';
 import { playedToday } from './profiles';
+import { regionOf } from './raid-rooms';
 import { closedRaids } from './raid-switches';
 
 /*
@@ -246,13 +242,12 @@ interface PartyRow {
   raid: string | null;
   started_at: number | null;
   session: string | null;
-  host: string | null;
 }
 
 async function partyOf(db: Db, me: string): Promise<PartyRow | null> {
   return db
     .prepare(
-      `SELECT p.id, p.code, p.leader, p.raid, p.started_at, p.session, p.host
+      `SELECT p.id, p.code, p.leader, p.raid, p.started_at, p.session
        FROM party_members m
        JOIN parties p ON p.id = m.party_id WHERE m.account_id = ?`,
     )
@@ -304,8 +299,8 @@ export async function partyResponse(
     // The leader first; the rest in the order they joined.
     members.sort((a, b) => Number(b.id === row.leader) - Number(a.id === row.leader));
     const start =
-      row.started_at && row.session && row.host && row.raid && now - row.started_at < SOCIAL.startMs
-        ? { session: row.session, raid: row.raid, host: row.host, at: row.started_at }
+      row.started_at && row.session && row.raid && now - row.started_at < SOCIAL.startMs
+        ? { session: row.session, raid: row.raid, at: row.started_at }
         : null;
     party = { id: row.id, code: row.code, leader: row.leader, raid: row.raid, members, start };
   }
@@ -332,15 +327,6 @@ export async function partyResponse(
     size: i.size,
     at: i.created_at,
   }));
-  const waiting = row
-    ? await db
-        .prepare(
-          `SELECT count(*) AS n FROM party_signals
-           WHERE to_account = ? AND party_id = ? AND created_at > ?`,
-        )
-        .bind(me, row.id, now - SIGNAL.lifeMs)
-        .first<{ n: number }>()
-    : null;
   const friends = await db
     .prepare(
       `SELECT count(f.accepted_at) AS friends,
@@ -358,7 +344,6 @@ export async function partyResponse(
   return {
     party,
     invites,
-    signals: waiting?.n ?? 0,
     friendCount: friends?.friends ?? 0,
     friendsOnline: friends?.online ?? 0,
     friendRequests: friends?.requests ?? 0,
@@ -602,110 +587,10 @@ presence.post('/', async (c) => {
   return reply(c);
 });
 
-// Connecting devices directly (C4): offers and answers through the server.
-
-party.post('/signal', async (c) => {
-  const raw = await body(c);
-  if (
-    !isObject(raw) ||
-    typeof raw.to !== 'string' ||
-    typeof raw.session !== 'string' ||
-    raw.session.length > 64 ||
-    (raw.kind !== 'offer' && raw.kind !== 'answer') ||
-    typeof raw.sdp !== 'string'
-  )
-    return fail(c, 'bad-request', 'to, session, kind (offer or answer) and sdp are required');
-  if (raw.sdp.length > SIGNAL.maxSdp) return fail(c, 'invalid', 'that description is too long');
-  const db = c.env.DB;
-  const me = c.var.account;
-  const row = await partyOf(db, me);
-  const theirs = await partyOf(db, raw.to);
-  if (!row || theirs?.id !== row.id || raw.to === me)
-    return fail(c, 'invalid', "they're not in your party");
-  await db
-    .prepare(
-      `INSERT INTO party_signals
-         (id, party_id, from_account, to_account, session, kind, sdp, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT (from_account, to_account, kind) DO UPDATE SET
-         id = excluded.id, party_id = excluded.party_id, session = excluded.session,
-         sdp = excluded.sdp, created_at = excluded.created_at`,
-    )
-    .bind(crypto.randomUUID(), row.id, me, raw.to, raw.session, raw.kind, raw.sdp, Date.now())
-    .run();
-  return c.body(null, 204);
-});
-
-/** The signals to you, oldest first; they're deleted as they're handed over. */
-party.get('/signals', async (c) => {
-  const db = c.env.DB;
-  const me = c.var.account;
-  const { results } = await db
-    .prepare(
-      `DELETE FROM party_signals WHERE to_account = ?
-       RETURNING from_account, session, kind, sdp, created_at`,
-    )
-    .bind(me)
-    .all<{
-      from_account: string;
-      session: string;
-      kind: string;
-      sdp: string;
-      created_at: number;
-    }>();
-  const live = Date.now() - SIGNAL.lifeMs;
-  const signals: Signal[] = results
-    .filter((r) => r.created_at > live && (r.kind === 'offer' || r.kind === 'answer'))
-    .sort((a, b) => a.created_at - b.created_at)
-    .map((r) => ({
-      from: r.from_account,
-      session: r.session,
-      kind: r.kind as Signal['kind'],
-      sdp: r.sdp,
-      at: r.created_at,
-    }));
-  return c.json<SignalsResponse>({ signals });
-});
-
-const STUN = { urls: 'stun:stun.cloudflare.com:3478' };
-/** TURN credentials last this long (s): longer than a raid and the menu before it. */
-const TURN_TTL = 4 * 60 * 60;
-
 /**
- * The ICE servers to connect with: Cloudflare's STUN, plus short-lived TURN credentials
- * if the Worker has a TURN key. Port 53 URLs are left out: browsers block them, and
- * without trickle ICE a dead URL only slows gathering down.
- */
-party.post('/ice', async (c) => {
-  const { TURN_KEY_ID: id, TURN_KEY_TOKEN: token } = c.env;
-  if (!id || !token) return c.json<IceResponse>({ iceServers: [STUN], relay: false });
-  const res = await fetch(
-    `https://rtc.live.cloudflare.com/v1/turn/keys/${id}/credentials/generate-ice-servers`,
-    {
-      method: 'POST',
-      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ ttl: TURN_TTL }),
-    },
-  );
-  if (!res.ok) {
-    console.error('TURN credentials failed', res.status, await res.text());
-    return c.json<IceResponse>({ iceServers: [STUN], relay: false });
-  }
-  const got = await res.json<IceResponse>();
-  const iceServers = got.iceServers.map((s) => {
-    const urls = (Array.isArray(s.urls) ? s.urls : [s.urls]).filter((u) => !/:53(\?|$)/.test(u));
-    return { ...s, urls };
-  });
-  return c.json<IceResponse>({
-    iceServers,
-    relay: iceServers.some((s) => s.urls.some((u) => u.startsWith('turn'))),
-  });
-});
-
-/**
- * The leader starts the party's raid (C5): everyone online and ready, the raid picked. The
- * host is picked now (pickHost), everyone's ready is cleared for next time, and each
- * member's menu sees `start` on its next heartbeat and joins.
+ * The leader starts the party's raid (C5): everyone online and ready, the raid picked.
+ * Everyone's ready is cleared for next time, and each member's menu sees `start` on its
+ * next heartbeat and joins the party's room on the raid server.
  */
 party.post('/start', async (c) => {
   const db = c.env.DB;
@@ -723,12 +608,11 @@ party.post('/start', async (c) => {
   const minLevel = raidDef(p.raid)?.minLevel ?? 1;
   const low = underLevel(p.members, minLevel);
   if (low) return fail(c, 'invalid', low);
-  const host = pickHost(p);
-  if (!host) return fail(c, 'invalid', 'no one is online to host');
   await db.batch([
     db
-      .prepare('UPDATE parties SET started_at = ?, session = ?, host = ? WHERE id = ?')
-      .bind(Date.now(), crypto.randomUUID(), host, p.id),
+      // Its region is the leader's: every member queues there (C18).
+      .prepare('UPDATE parties SET started_at = ?, session = ?, region = ? WHERE id = ?')
+      .bind(Date.now(), crypto.randomUUID(), regionOf(c.req.raw), p.id),
     db.prepare('UPDATE party_members SET ready = 0 WHERE party_id = ?').bind(p.id),
   ]);
   return reply(c);

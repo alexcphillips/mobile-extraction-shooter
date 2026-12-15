@@ -50,7 +50,6 @@ export async function startPlayTest(
     },
     serverRaid: '',
     profile: newProfile(items, loadStartingKit(KIT)),
-    resume: null,
   });
 }
 

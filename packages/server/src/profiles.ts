@@ -55,16 +55,25 @@ export async function profileResponse(db: D1Database, account: string): Promise<
         data: string;
       }>(),
     db
-      .prepare('SELECT id, raid, started_at FROM raids WHERE account_id = ? AND ended_at IS NULL')
+      .prepare(
+        'SELECT id, raid, started_at, room FROM raids WHERE account_id = ? AND ended_at IS NULL',
+      )
       .bind(account)
-      .first<{ id: string; raid: string; started_at: number }>(),
+      .first<{ id: string; raid: string; started_at: number; room: string | null }>(),
   ]);
   if (!row) throw new Error(`account ${account} has no profile`);
   return {
     username: row.username,
     version: row.version,
     profile: parseProfile(row.data),
-    raid: raid ? { id: raid.id, raid: raid.raid, startedAt: raid.started_at } : null,
+    raid: raid
+      ? {
+          id: raid.id,
+          raid: raid.raid,
+          startedAt: raid.started_at,
+          ...(raid.room ? { room: raid.room } : {}),
+        }
+      : null,
     settings: row.settings
       ? { settings: loadSettings(JSON.parse(row.settings)), at: row.settings_at }
       : null,

@@ -434,6 +434,16 @@ export function updateRaid(state: SimState): void {
   }
 }
 
+/**
+ * A player who lost their connection and didn't come back in time (the raid server's grace,
+ * net/raid-loop.ts) is missing in action now, as if the time had run out for them.
+ */
+export function leaveAsMissing(state: SimState, c: Character): void {
+  if (!state.entities.includes(c) || c.health.dead) return;
+  leave(state, c, 'mia', null);
+  state.entities.splice(state.entities.indexOf(c), 1);
+}
+
 function leave(state: SimState, c: Character, how: LeaveReason, at: string | null): true {
   state.left.push({ character: c, how, at, tick: state.tick });
   state.events.push({ type: 'leave', by: c.id, how, at });

@@ -1,0 +1,148 @@
+import { DurableObject } from 'cloudflare:workers';
+import { matchQueue, type FromQueue, type ToQueue, type Waiting } from '@mes/shared';
+import type { Env, RaidSetup } from './index';
+
+/*
+ * Matchmaking (docs/coop.md C18): one object per region and raid, which players wait in
+ * until a raid starts. The API signs a player in and forwards their socket here with who
+ * they are and their group (X-Mes-Account, X-Mes-Group, X-Mes-Size); what raid and where
+ * comes in X-Mes-Queue. Sockets are hibernated (acceptWebSocket): a queue with players
+ * waiting costs nothing between messages, and its alarm wakes it when a raid is due.
+ *
+ * Making a match: a room of its own (match:<id>) in the queue's region, told who's coming
+ * (RaidRoom.prepare), then each player is sent the room and their queue socket is closed.
+ */
+
+/** What the API tells the queue about the raid its players wait for. */
+export interface QueueSetup {
+  raid: string;
+  map: string;
+  seconds: number;
+  /** The map's player spawns: the most groups in a raid. */
+  spawns: number;
+  /** Where its raids' rooms are made, or null for anywhere. */
+  hint: DurableObjectLocationHint | null;
+}
+
+/** Kept on each socket across hibernation. */
+interface Seat {
+  account: string;
+  group: string;
+  size: number;
+  since: number;
+}
+
+export class RaidQueue extends DurableObject<Env> {
+  /** One match at a time: a run in progress, which a new one waits for. */
+  private running: Promise<void> = Promise.resolve();
+
+  override async fetch(req: Request): Promise<Response> {
+    const account = req.headers.get('X-Mes-Account');
+    const group = req.headers.get('X-Mes-Group');
+    const size = Number(req.headers.get('X-Mes-Size'));
+    const setup = req.headers.get('X-Mes-Queue');
+    if (req.headers.get('Upgrade') !== 'websocket' || !account || !group || !setup || !(size >= 1))
+      return new Response('websocket only', { status: 426 });
+    await this.ctx.storage.put('setup', JSON.parse(setup) as QueueSetup);
+    // A second socket for the same player (a reload) replaces the first.
+    for (const ws of this.ctx.getWebSockets(account)) ws.close(1000, 'replaced');
+    const pair = new WebSocketPair();
+    const [client, server] = [pair[0], pair[1]];
+    this.ctx.acceptWebSocket(server, [account]);
+    server.serializeAttachment({ account, group, size, since: Date.now() } satisfies Seat);
+    await this.run();
+    return new Response(null, { status: 101, webSocket: client });
+  }
+
+  override async webSocketMessage(ws: WebSocket, data: string | ArrayBuffer): Promise<void> {
+    if (typeof data !== 'string' || data.length > 100) return;
+    let m: ToQueue;
+    try {
+      m = JSON.parse(data) as ToQueue;
+    } catch {
+      return;
+    }
+    if (m?.t === 'leave') ws.close(1000, 'left');
+    await this.run();
+  }
+
+  override async webSocketClose(): Promise<void> {
+    await this.run();
+  }
+
+  override async webSocketError(): Promise<void> {
+    await this.run();
+  }
+
+  override async alarm(): Promise<void> {
+    await this.run();
+  }
+
+  /** Matches whoever can go, tells the rest how many wait, and sets the alarm for the next. */
+  private run(): Promise<void> {
+    this.running = this.running
+      .then(() => this.match())
+      .catch((err: unknown) => {
+        console.error('queue run failed', err);
+      });
+    return this.running;
+  }
+
+  private async match(): Promise<void> {
+    const setup = await this.ctx.storage.get<QueueSetup>('setup');
+    const open = this.ctx.getWebSockets().filter((ws) => ws.readyState === WebSocket.OPEN);
+    const seats = new Map<WebSocket, Seat>();
+    const groups = new Map<string, Waiting>();
+    for (const ws of open) {
+      const s = ws.deserializeAttachment() as Seat | null;
+      if (!s) continue;
+      seats.set(ws, s);
+      const g = groups.get(s.group);
+      if (g) {
+        g.accounts.push(s.account);
+        g.since = Math.min(g.since, s.since);
+      } else
+        groups.set(s.group, {
+          group: s.group,
+          accounts: [s.account],
+          size: s.size,
+          since: s.since,
+        });
+    }
+    if (!setup || !groups.size) {
+      await this.ctx.storage.deleteAlarm();
+      return;
+    }
+    const { matches, next } = matchQueue([...groups.values()], setup.spawns, Date.now());
+    for (const match of matches) {
+      const members: Record<string, string> = {};
+      for (const w of match) for (const a of w.accounts) members[a] = w.group;
+      const count = Object.keys(members).length;
+      const room = `match:${crypto.randomUUID()}`;
+      const stub = this.env.RAID.get(
+        this.env.RAID.idFromName(room),
+        setup.hint ? { locationHint: setup.hint } : {},
+      );
+      const raid: RaidSetup = {
+        raid: setup.raid,
+        map: setup.map,
+        seconds: setup.seconds,
+        expected: count,
+        members,
+      };
+      await stub.prepare(raid);
+      console.log(`queue ${setup.raid}: a raid of ${count} in ${match.length} groups`);
+      const told: FromQueue = { t: 'match', room };
+      for (const [ws, s] of seats)
+        if (members[s.account]) {
+          ws.send(JSON.stringify(told));
+          ws.close(1000, 'matched');
+          seats.delete(ws);
+        }
+    }
+    const waiting: FromQueue = { t: 'waiting', players: seats.size };
+    for (const ws of seats.keys()) ws.send(JSON.stringify(waiting));
+    if (next !== null) await this.ctx.storage.setAlarm(next);
+    else await this.ctx.storage.deleteAlarm();
+  }
+}

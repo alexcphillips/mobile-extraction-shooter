@@ -1,13 +1,16 @@
 import type { Character, EntityId, SimState } from './state';
 
 /*
- * Judging a co-op guest's shots by what it saw (docs/coop.md, C6). A guest draws everyone
- * else a little in the past (the trip there, the cushion, the trip back), so the host
- * remembers where everyone was, and puts them back there while that guest's shots and
- * knife are worked out.
+ * Judging a player's shots by what they saw (docs/coop.md, C16). A player draws everyone
+ * else a little in the past (the trip there, the cushion, the trip back), so the raid server
+ * remembers where everyone was, and puts them back there while that player's shots and
+ * knife are worked out. How far back is the raid loop's call (RaidLoop, LAG_SLACK).
  */
 
-/** The furthest back a shot is judged, in ticks (half a second). */
+/**
+ * The furthest back a shot is judged, in ticks (half a second): enough for a phone on a
+ * poor cellular link within its continent's queue (C19, the user's call to keep it).
+ */
 export const REWIND_TICKS = 15;
 
 type Place = Pick<Character, 'x' | 'y' | 'z' | 'yaw' | 'pitch' | 'height' | 'lean'>;

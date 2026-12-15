@@ -3,7 +3,14 @@ import type { CompiledMap } from '../content/compile';
 import { createGear } from '../sim/gear';
 import type { PlayerInput, SimState } from '../sim/state';
 import { TEST_ITEMS as items } from '../sim/test-items';
-import { RaidLoop, type RaidJoiner } from './raid-loop';
+import { createRng } from '../rng';
+import {
+  GRACE_TICKS,
+  RaidLoop,
+  spreadSpawn,
+  type RaidCheckpoint,
+  type RaidJoiner,
+} from './raid-loop';
 import { apply } from './sync';
 
 const world = {
@@ -44,6 +51,7 @@ const content = {
 };
 
 const joiner = (account: string, group: string): RaidJoiner => ({
+  raid: `raid-${account}`,
   account,
   name: account,
   gear: createGear(false),
@@ -89,6 +97,10 @@ describe('RaidLoop', () => {
     const at = (id: number) => r.sim.entities.find((e) => e.id === id)!;
     expect(Math.hypot(at(a.you).x - at(b.you).x, at(a.you).z - at(b.you).z)).toBeCloseTo(0.9);
     expect(Object.values(a.players).sort()).toEqual(['a', 'b', 'c']);
+    // Each knows their party mates (aim assist skips them), and only them.
+    expect(a.mates).toEqual([b.you]);
+    expect(b.mates).toEqual([a.you]);
+    expect(c.mates).toEqual([]);
     expect(r.join(joiner('late', 'solo'))).toBe(false);
   });
 
@@ -117,19 +129,19 @@ describe('RaidLoop', () => {
     expect(mine.x).toBeCloseTo(me.x);
   });
 
-  it('is over once no one is connected, a dead player watching still counts', () => {
+  it('puts a player out the moment they die, after the tick that shows it, and is over once no one is in', () => {
     const r = raid();
     enter(r, 'a');
     enter(r, 'b');
     r.begin();
     r.receive('a', { t: 'giveUp' });
+    // The tick they die in is still theirs, to show it; then they're out, still connected.
+    expect(r.tick().has('a')).toBe(true);
+    expect(r.out('a')).toBe(true);
+    expect(r.out('b')).toBe(false);
+    expect(r.anyoneIn).toBe(true);
+    r.receive('b', { t: 'giveUp' });
     r.tick();
-    expect(r.anyoneIn).toBe(true);
-    r.connection('b', false);
-    // A is dead but still connected: watching.
-    expect(r.anyoneIn).toBe(true);
-    expect(r.tick().has('b')).toBe(false);
-    r.connection('a', false);
     expect(r.anyoneIn).toBe(false);
   });
 
@@ -154,5 +166,188 @@ describe('RaidLoop', () => {
       expect(mine.z).toBeCloseTo(me.z);
       r.connection('b', false);
     }
+  });
+
+  it('holds a dropped player for the grace, then counts them missing in action', () => {
+    const r = raid();
+    enter(r, 'a');
+    const you = r.begin().get('a')!.you;
+    r.connection('a', false);
+    for (let i = 0; i < GRACE_TICKS; i++) r.tick();
+    expect(r.anyoneIn).toBe(true);
+    expect(r.out('a')).toBe(false);
+    r.tick();
+    expect(r.out('a')).toBe(true);
+    expect(r.sim.left.find((l) => l.character.id === you)?.how).toBe('mia');
+    expect(r.anyoneIn).toBe(false);
+    // Back too late: nothing to see.
+    expect(r.connection('a', true)).toBeNull();
+  });
+
+  it('carries on from a checkpoint after a reset, each player sent a whole new view', () => {
+    const r = raid();
+    enter(r, 'a');
+    enter(r, 'b');
+    const w = r.begin();
+    const a = w.get('a')!.you;
+    for (let i = 1; i <= 20; i++) {
+      r.receive('a', { t: 'input', i: [input(i, { moveY: 1 })] });
+      r.tick();
+    }
+    const saved = JSON.parse(JSON.stringify(r.checkpoint())) as RaidCheckpoint;
+    const was = r.sim.entities.find((e) => e.id === a)!;
+    const back = RaidLoop.restore(content, map, new Uint8Array(0), saved);
+    expect(back.sim.tick).toBe(r.sim.tick);
+    // No one is connected yet, but both are in their grace.
+    expect(back.anyoneIn).toBe(true);
+    expect(back.tick().size).toBe(0);
+    const again = back.connection('a', true)!;
+    expect(again.you).toBe(a);
+    let copy = JSON.parse(JSON.stringify(again.state)) as SimState;
+    const me = back.sim.entities.find((e) => e.id === a)!;
+    expect(me.x).toBeCloseTo(was.x);
+    // An input it had taken before the reset is not taken again; a new one is.
+    back.receive('a', { t: 'input', i: [input(20, { moveY: 1 }), input(21, { moveY: 1 })] });
+    let last = 0;
+    for (let i = 0; i < 4; i++) {
+      const t = back.tick().get('a')!;
+      if (t.p) copy = apply(copy, t.p) as SimState;
+      last = t.a;
+    }
+    expect(last).toBe(21);
+    const mine = (copy.entities as { id: number; z: number }[]).find((e) => e.id === a)!;
+    expect(mine.z).toBeCloseTo(me.z);
+    expect(back.missed).toEqual([]);
+  });
+});
+
+describe('what the raid server takes from a player (C16)', () => {
+  type Inside = {
+    seats: Map<string, { newest: number }>;
+    inputs: Record<number, PlayerInput>;
+  };
+  const inside = (r: RaidLoop) => r as unknown as Inside;
+  const begun = () => {
+    const r = raid();
+    enter(r, 'a');
+    const you = r.begin().get('a')!.you;
+    const me = r.sim.entities.find((e) => e.id === you)!;
+    return { r, you, me };
+  };
+
+  it('makes each result once, from its own sim, as players die, run out of time or are gone too long', () => {
+    const r = new RaidLoop(content, map, new Uint8Array(0), 1, 7);
+    enter(r, 'a');
+    enter(r, 'b');
+    enter(r, 'c');
+    r.begin();
+    r.receive('a', { t: 'giveUp' });
+    r.connection('c', false);
+    r.tick();
+    const first = r.takeResults();
+    expect(first.map((x) => [x.account, x.raid, x.end.how, x.end.detail])).toEqual([
+      ['a', 'raid-a', 'killed', 'Gave up'],
+    ]);
+    expect(first[0]!.end.gear).toBeTruthy();
+    for (let i = 0; i < 40; i++) r.tick();
+    const rest = r.takeResults();
+    expect(rest.map((x) => [x.account, x.end.how, x.end.detail])).toEqual([
+      ['b', 'mia', 'Time ran out'],
+      ['c', 'mia', 'Lost connection'],
+    ]);
+    for (let i = 0; i < GRACE_TICKS + 5; i++) r.tick();
+    expect(r.takeResults()).toEqual([]);
+  });
+
+  it('keeps a result made after the checkpoint it carries on from: that player stays out', () => {
+    const r = raid();
+    enter(r, 'a');
+    r.begin();
+    const saved = JSON.parse(JSON.stringify(r.checkpoint())) as RaidCheckpoint;
+    r.receive('a', { t: 'giveUp' });
+    r.tick();
+    expect(r.takeResults()).toHaveLength(1);
+    const back = RaidLoop.restore(content, map, new Uint8Array(0), saved);
+    back.settled('a');
+    expect(back.out('a')).toBe(true);
+    for (let i = 0; i < GRACE_TICKS + 5; i++) back.tick();
+    expect(back.takeResults()).toEqual([]);
+  });
+
+  it('checks each field of an input, and turns no faster than a flick', () => {
+    const { r, you, me } = begun();
+    r.receive('a', {
+      t: 'input',
+      i: [
+        {
+          ...input(1, { moveX: 5 }),
+          yaw: Number.NaN,
+          inventory: [{ type: 'move', from: { owner: { kind: 'nope' } } }, { type: 'pack' }],
+          cheat: true,
+        } as unknown as PlayerInput,
+      ],
+    });
+    r.tick();
+    const taken = inside(r).inputs[you]!;
+    expect(taken.moveX).toBe(1);
+    expect(Number.isFinite(me.yaw)).toBe(true);
+    expect(taken.inventory).toEqual([{ type: 'pack' }]);
+    expect('cheat' in taken).toBe(false);
+    r.receive('a', { t: 'input', i: [input(2, { yaw: me.yaw + Math.PI * 0.9 })] });
+    r.tick();
+    expect(me.yaw).toBeCloseTo(Math.PI / 2);
+  });
+
+  it('takes no more inputs than the ticks allow, and skips no more than a couple', () => {
+    const { r } = begun();
+    const seat = inside(r).seats.get('a')!;
+    for (let n = 1; n <= 40; n++) r.receive('a', { t: 'input', i: [input(n)] });
+    expect(seat.newest).toBe(30);
+    r.tick();
+    r.receive('a', { t: 'input', i: [input(31)] });
+    expect(seat.newest).toBe(31);
+    r.tick();
+    r.receive('a', { t: 'input', i: [input(40)] });
+    expect(seat.newest).toBe(31);
+    r.receive('a', { t: 'input', i: [input(34)] });
+    expect(seat.newest).toBe(34);
+  });
+
+  it("judges a shot no further back than the player's usual delay", () => {
+    const { r, you } = begun();
+    for (let n = 1; n <= 40; n++) {
+      r.receive('a', { t: 'input', i: [input(n, { seen: Math.max(0, r.sim.tick - 2) })] });
+      r.tick();
+    }
+    const now = r.sim.tick;
+    r.receive('a', { t: 'input', i: [input(41, { fire: true, seen: now - 14 })] });
+    r.tick();
+    // The median delay is 2 ticks, and 4 more are allowed (it claimed 14).
+    expect(now - inside(r).inputs[you]!.seen!).toBe(2 + 4);
+  });
+});
+
+describe('spreadSpawn', () => {
+  // Eight spawns in a row, 10 m apart.
+  const row = Array.from({ length: 8 }, (_, i) => ({ id: i, x: i * 10, z: 0 }));
+
+  it('puts the next group in the far half from those already placed, never the near half', () => {
+    const rng = createRng(7);
+    const seen = new Set<number>();
+    for (let k = 0; k < 200; k++) {
+      const s = spreadSpawn(rng, row.slice(1), [row[0]!]);
+      expect(s.x).toBeGreaterThanOrEqual(40);
+      seen.add(s.id);
+    }
+    // Still a choice: any of the far half can come up.
+    expect([...seen].sort()).toEqual([4, 5, 6, 7]);
+  });
+
+  it('measures from the nearest spawn taken', () => {
+    const rng = createRng(3);
+    const free = row.filter((s) => s.id !== 0 && s.id !== 7);
+    // Taken at both ends: the middle is farthest from both.
+    for (let k = 0; k < 100; k++)
+      expect([2, 3, 4, 5]).toContain(spreadSpawn(rng, free, [row[0]!, row[7]!]).id);
   });
 });

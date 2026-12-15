@@ -95,6 +95,12 @@ export class Controls {
    */
   quickReload = false;
   private lastReload = -Infinity;
+  /**
+   * Check the magazine (MC-1): reload held for LONG_PRESS_MS, so reload itself goes on the
+   * lift, as heal and grenade do. Any reload button: the touch one, R or □.
+   */
+  magCheck = false;
+  private pressedMagCheck = false;
   /** Night vision on or off (GZ-5): N on a keyboard. Touch and pads: the helmet's details. */
   nightVision = false;
   private pressedNightVision = false;
@@ -149,7 +155,7 @@ export class Controls {
   /** Set by the game: a raid screen (the bag, a container) is open. */
   screenOpen = false;
   /**
-   * Set by the game: a raid screen, the results or spectating is up, so the pad works the
+   * Set by the game: a raid screen or the results is up, so the pad works the
    * menu cursor (CP-2) rather than playing.
    */
   uiOpen = false;
@@ -262,6 +268,8 @@ export class Controls {
     this.aim = this.canAim && (this.touchAim || holdAim);
     this.fire = this.touchFire || this.held('fire');
     this.reload = this.pressedReload;
+    this.magCheck = this.pressedMagCheck;
+    this.pressedMagCheck = false;
     this.quickReload = false;
     if (this.pressedReload) {
       const now = performance.now();
@@ -484,10 +492,19 @@ export class Controls {
         }
         break;
       }
-      case 'reload':
-        this.pressedReload = true;
-        held(() => {});
+      case 'reload': {
+        // A tap reloads when it lifts; holding checks the magazine instead (MC-1).
+        let checked = false;
+        const timer = setTimeout(() => {
+          checked = true;
+          this.checkMag();
+        }, LONG_PRESS_MS);
+        held(() => {
+          clearTimeout(timer);
+          if (!checked) this.pressedReload = true;
+        });
         break;
+      }
       case 'interact':
         this.pressedInteract = true;
         this.touchInteract = true;
@@ -542,6 +559,12 @@ export class Controls {
     if (!this.canAim || !settings.current.leanAim || this.leanOn === 0) return false;
     this.setLean(0);
     return true;
+  }
+
+  /** A magazine check (MC-1): the gun comes down for it, so a toggled aim lets go. */
+  private checkMag(): void {
+    this.pressedMagCheck = true;
+    this.dropAim();
   }
 
   /**
@@ -636,7 +659,11 @@ export class Controls {
     const s = settings.current;
     switch (action) {
       case 'reload':
-        this.pressedReload = true;
+        this.holdKey(
+          code,
+          () => (this.pressedReload = true),
+          () => this.checkMag(),
+        );
         break;
       // Sprint, which aiming stops, is the breath button while aimed (BW-2).
       case 'sprint':

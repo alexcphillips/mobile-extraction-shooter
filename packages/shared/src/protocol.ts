@@ -41,6 +41,8 @@ export interface OpenRaid {
   raid: string;
   /** Unix time in milliseconds. */
   startedAt: number;
+  /** Its room on the raid server, once the player was let in: where a reload goes back to. */
+  room?: string;
 }
 
 /** GET /api/profile, and the reply to everything that changes it. */
@@ -342,12 +344,10 @@ export interface Party {
 
 /** POST /api/party/start: the leader starts the party's raid (C5). */
 export interface PartyStart {
-  /** Names this raid: the devices find each other by it. */
+  /** Names this raid: its room on the raid server is party:<session>. */
   session: string;
   /** The raid config. */
   raid: string;
-  /** Whose device hosts it (pickHost when it started). */
-  host: string;
   /** Unix ms. */
   at: number;
 }
@@ -370,8 +370,6 @@ export interface PartyInvite {
 export interface PartyResponse {
   party: Party | null;
   invites: PartyInvite[];
-  /** Connection signals waiting for you (GET /api/party/signals takes them): someone's calling. */
-  signals: number;
   /** Your friends, and how many are online (in the menu or a raid, as FriendsResponse has it), for the menu's Friends button (UX-5). */
   friendCount: number;
   friendsOnline: number;
@@ -407,55 +405,4 @@ export interface PartyReadyRequest {
 
 export interface PartyRaidRequest {
   raid: string;
-}
-
-/*
- * Connecting party members' devices directly (docs/coop.md, C4): WebRTC, with the offer
- * and answer passed through the server. Each is the whole session description with every
- * ICE candidate in it (no trickle), so one each way connects.
- */
-
-export const SIGNAL = {
-  /** A signal not picked up in this long is dropped (ms). */
-  lifeMs: 2 * 60_000,
-  /** The longest session description accepted (characters). */
-  maxSdp: 20_000,
-  /** How often a device waiting for an answer asks for it (ms). */
-  pollMs: 1_000,
-} as const;
-
-export type SignalKind = 'offer' | 'answer';
-
-/** POST /api/party/signal: to another member of your party. */
-export interface SignalRequest {
-  /** Their account id. */
-  to: string;
-  /** Names one attempt, so an answer is matched to its offer. */
-  session: string;
-  kind: SignalKind;
-  sdp: string;
-}
-
-export interface Signal {
-  from: string;
-  session: string;
-  kind: SignalKind;
-  sdp: string;
-  /** Unix ms. */
-  at: number;
-}
-
-/** GET /api/party/signals: the signals to you, which are then gone from the server. */
-export interface SignalsResponse {
-  signals: Signal[];
-}
-
-/**
- * POST /api/party/ice: the STUN and TURN servers to connect with. The TURN credentials
- * are short-lived, made by the Worker from its TURN key; without one, STUN only.
- */
-export interface IceResponse {
-  iceServers: { urls: string | string[]; username?: string; credential?: string }[];
-  /** Whether a relay is included, for when a direct connection can't be made. */
-  relay: boolean;
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addItem, createItem, type EndRaidRequest, type Gear } from '@mes/shared';
+import { endFromServer } from './raids';
 import { loadItems } from './content';
 import { testEnv } from './test/d1';
 import { TestClient } from './test/client';
@@ -215,13 +216,12 @@ describe('raids', () => {
     expect((await client.ok('GET', '/profile')).raid?.id).toBe(raid!.id);
   });
 
-  it("refuses unknown raids and other players' raids", async () => {
+  it("refuses unknown raids, and a result for someone else's", async () => {
     const client = await signedIn();
     expect((await client.fails('POST', '/raids', { raid: 'moon' })).error).toBe('invalid');
     const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
-    const other = new TestClient(client.env);
-    await other.register('bob');
-    expect((await other.fails('POST', `/raids/${raid!.id}/end`, end(profile.gear))).error).toBe(
+    // A result for someone else's raid: the raid server names the account, never the phone.
+    expect((await endFromServer(client.env, 'someone', raid!.id, end(profile.gear)))?.[0]).toBe(
       'not-found',
     );
   });

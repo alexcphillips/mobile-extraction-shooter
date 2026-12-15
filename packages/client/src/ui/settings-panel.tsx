@@ -164,28 +164,21 @@ export function SettingsPanel({
             }
             onChange={(v) => set('crouch', v)}
           />
-          <Choice
-            label="Firing"
-            value={s.fire}
-            options={[
-              ['auto', 'Auto-fire on target'],
-              ['manual', 'Fire button only'],
-            ]}
-            hint="Auto-fire shoots by itself while the crosshair is on an enemy. The fire button always works too."
-            onChange={(v) => set('fire', v)}
-          />
-          <Choice
-            label="Aim assist"
-            value={s.aimAssist}
-            options={[
-              ['off', 'Off'],
-              ['low', 'Low'],
-              ['medium', 'Medium'],
-              ['high', 'High'],
-            ]}
-            hint="Slows your aim slightly as it passes over an enemy."
-            onChange={(v) => set('aimAssist', v)}
-          />
+          {/* A mouse gets no aim assist (C19), so it's not offered on a PC. */}
+          {!inputMode.desktop && (
+            <Choice
+              label="Aim assist"
+              value={s.aimAssist}
+              options={[
+                ['off', 'Off'],
+                ['low', 'Low'],
+                ['medium', 'Medium'],
+                ['high', 'High'],
+              ]}
+              hint="Slows your aim slightly as it passes over someone, but never a party member."
+              onChange={(v) => set('aimAssist', v)}
+            />
+          )}
           {/* Each way of playing has its own look speed; only the one in use shows. */}
           {inputMode.gamepad ? (
             <Slider

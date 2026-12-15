@@ -13,10 +13,8 @@ import {
   createWeaponStats,
   itemDef,
   itemSize,
-  loadedAmmo,
   isMagazine,
   packable,
-  roundOf,
   carrierOf,
   softZonesOf,
   armorStatsOf,
@@ -92,7 +90,7 @@ import { favorites, holdsFavorite, toggleFavorite } from './favorites';
 import { settings } from '../settings';
 import { LOADOUT_SPLIT, sectionBoxes } from './inventory-layout';
 import { ZONE_COLORS, zoneColor } from '../hud/vitals';
-import { RARITY_COLORS, colorOf, levelColor, tileName } from './levels';
+import { RARITY_COLORS, colorOf, tileName } from './levels';
 
 export { RARITY_COLORS, colorOf, tileName };
 
@@ -1807,15 +1805,6 @@ function tintOf(def: ItemDef): string {
 const gunStats = createWeaponStats();
 
 /**
- * A loaded gun's or magazine's stripe, in its round's tip color (its level's, MG-2), so AP
- * and flesh rounds read at a glance. Nothing when it's empty.
- */
-function RoundStripe({ round }: { round: ReturnType<typeof roundOf> }): ReactNode {
-  if (!round) return null;
-  return <span className="inv-item-stripe" style={{ background: levelColor(round.level) }} />;
-}
-
-/**
  * What a tile shows: its name, and bottom right a badge (a stack's count, durability…).
  * Every count or amount goes bottom right, in that one badge (the user's rule, 2026-11-09).
  * A gun shows the caliber it takes under its name, without dots (5.56x45 reads 556x45),
@@ -1824,10 +1813,8 @@ function RoundStripe({ round }: { round: ReturnType<typeof roundOf> }): ReactNod
 function ItemLabel({ items, item, def }: { items: ItemDb; item: Item; def: ItemDef }): ReactNode {
   if (def.type === 'weapon') {
     const capacity = weaponStats(items, item as WeaponState, gunStats).magazine;
-    const round = (item.mag ?? 0) > 0 ? roundOf(items, loadedAmmo(items, item)) : null;
     return (
       <>
-        <RoundStripe round={round} />
         <span className="inv-item-name">
           {tileName(def)}
           <span className="inv-item-ammo">{caliberOf(items, def).replaceAll('.', '')}</span>
@@ -1840,10 +1827,8 @@ function ItemLabel({ items, item, def }: { items: ItemDb; item: Item; def: ItemD
   }
   if (isMagazine(def)) {
     // How full it is (MG-1).
-    const round = (item.mag ?? 0) > 0 && item.loaded ? roundOf(items, item.loaded) : null;
     return (
       <>
-        <RoundStripe round={round} />
         <span className="inv-item-name">{tileName(def)}</span>
         <span className="inv-item-badge inv-item-mag">
           {item.mag ?? 0}/{def.capacity}

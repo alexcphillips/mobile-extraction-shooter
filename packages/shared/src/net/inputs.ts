@@ -12,6 +12,7 @@ export const PRESSES = {
   jump: false,
   reload: false,
   quickReload: false,
+  magCheck: false,
   draw: null,
   throw: false,
   breathe: false,

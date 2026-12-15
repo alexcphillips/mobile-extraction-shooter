@@ -35,6 +35,7 @@ Docs hold what the code and content can't tell you: **what a feature is for, the
 Each feature doc gets written in its own session: read the code for that feature, then ask the user the "why"s. Before asking, search the archive (below) for that one topic. Status: ☐ not written · ◐ started · ☑ written.
 
 - ☐ **combat**: guns, attachments, recoil, aiming, grenades, melee
+  - ☑ [magazine-check](features/magazine-check.md): holding reload to see roughly how full the magazine is
 - ☑ [weapon-stats](features/weapon-stats.md): the shown gun stats, points, and what attachments may change (split from combat)
 - ☐ **damage-and-health**: hit zones, armor and plates, limbs, meds, timed effects
 - ☐ **movement-and-controls**: movement, stamina, touch/keyboard/pad input
@@ -68,6 +69,7 @@ These come from before this system. They are kept because no code holds what's i
 - [props.md](props.md): the house style for props and item models.
 - [optics.md](optics.md): how to build optics to the bar they need (the reference build, anatomy, budget, aimed checks, reticles).
 - [level-design.md](level-design.md): what we look for in tactical layouts.
+- [ui.md](ui.md): the house style for screens outside the raid (color roles, type, spacing, page anatomy, shared pieces).
 - [exteriors.md](exteriors.md): how to dress a building's outside to the bar, without changing how it plays.
 - [coop.md](coop.md): the multiplayer plan (PvP raids on Cloudflare).
 - [hangar.md](hangar.md): the Hangar plan. Partly stale (crafting was removed for barters).

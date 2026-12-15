@@ -1,296 +1,71 @@
 import {
   apply,
-  mergeInputs,
   Cushion,
   diff,
   NEVER_SENT,
   predictOwn,
   restoreOwn,
   saveOwn,
-  strip,
   type Character,
   type CollisionWorld,
   type EntityId,
-  type Gear,
   type ItemDb,
   type OwnState,
-  type Patch,
   type PlayerInput,
-  type RaidObjectives,
+  type RaidPerf,
+  type RaidWelcome,
+  type ToPlayer,
   type SimEvent,
   type SimState,
 } from '@mes/shared';
-import { answerHost, callGuests } from '../net/coop-link';
-import type { PeerLink } from '../net/peer';
 import { RaidLink } from '../net/raid-link';
 
 /*
- * A party raid (docs/coop.md, C5). The host's device runs the raid as a solo raid runs,
- * with a character for each guest driven by the inputs they send. After every tick it
- * sends each guest what changed in the state (net/sync's diff), with the tick's events;
- * a guest applies that to its copy in place and draws it, and sends its input every tick.
+ * Playing a raid on the raid server (docs/coop.md, C14, C17): every raid that brings loot
+ * out. The server runs it; after every tick it sends what changed in your view (net/sync's
+ * diff) with the events you saw or heard, which this applies to its copy in place and
+ * draws, and it sends your input every tick.
  *
- * Smoothing (C6): a guest runs its own character ahead of the host (sim/predict.ts), and
- * both ends take what the other sends about one a tick, through a Cushion, so packets
- * arriving in bunches don't show.
+ * Smoothing (C6): your own character runs ahead of the server (sim/predict.ts), and what it
+ * sends is taken about one a tick, through a Cushion, so packets arriving in bunches don't
+ * show. (The class keeps its co-op name: the player is the raid server's guest.)
  */
 
-export type CoopOptions =
-  | { role: 'host'; session: string; name: string; guests: { id: string; name: string }[] }
-  | { role: 'guest'; session: string; name: string; host: { id: string; name: string } }
-  // A raid on the raid server (C14): a party's (party:<session>) or your own (solo:<raid id>).
-  | { role: 'server'; room: string; name: string };
+/** A raid on the raid server: a party's room (party:<session>) or your own (solo:<raid id>). */
+export type CoopOptions = { role: 'server'; room: string; name: string };
 
-/** What a guest needs of its link: a peer (device hosting) or the raid server's sockets. */
+/** What a guest needs of its link: the raid server's sockets (net/raid-link.ts). */
 interface GuestLink {
   listen(fn: (data: string) => void): void;
   send(data: string): void;
   close(): void;
   onClose: (why: string) => void;
+  /** Whether a lost connection is dialed again: not once you're dead (you're out). */
+  redial: boolean;
 }
 
-/** Left out of what's sent: the RNG and the AI's workings stay on the host. */
-// The waves' queue and the content copied into it (sim/waves.ts) too: only the host spawns.
+/** Never sent: the RNG and the AI's workings stay on the raid server. */
 const OMIT = NEVER_SENT;
 
-/** What the host sends a guest once, when it joins. */
-export interface Welcome {
-  t: 'welcome';
-  /** The guest's own character. */
-  you: EntityId;
-  /** The whole state, without OMIT. */
-  state: SimState;
-  /** The player spawn everyone started at. */
-  spawn: string;
-  /** Every player's character and name, the host's included. */
-  players: Record<EntityId, string>;
-}
+/** What the raid server sends once you're in (or back): your first view of the raid. */
+export type Welcome = RaidWelcome;
 
-/** A guest's join: its name, the gear it brought, and what its own quests want here. */
-interface Join {
-  t: 'join';
-  name: string;
-  gear: Gear;
-  /** Its active quests' markers and quest items on this map (missing from an older guest). */
-  quests?: RaidObjectives;
-}
+type ToHost =
+  { t: 'ready' } | { t: 'input'; i: PlayerInput } | { t: 'giveUp' } | { t: 'perf'; perf: RaidPerf };
 
-type ToHost = Join | { t: 'ready' } | { t: 'input'; i: PlayerInput } | { t: 'giveUp' };
-
-/**
- * A tick on the host. `a`: the last of this guest's inputs it had used (PlayerInput.seed).
- * From the raid server also `n`, its tick, and `over` when it closes your sockets.
- */
-type ToGuest =
-  | Welcome
-  | { t: 'tick'; n?: number; a: number; p: Patch | null; e: SimEvent[] }
-  | { t: 'over'; why: string };
-
-/** How long the host waits for a connected guest's join message (ms). */
-const JOIN_MS = 15_000;
+/** What the raid server sends (ToPlayer): welcomes, ticks, and `over` when it closes your sockets. */
+type ToGuest = ToPlayer;
 
 /** How long a guest waits for its welcome: the raid server's join window and loading (ms). */
 const WELCOME_MS = 90_000;
 
-/** How long the host holds the raid's start for a guest to load the map (ms). */
-const READY_MS = 60_000;
-
-/** With no input from a guest for this many ticks, it stops rather than carrying on as it was. */
-const SILENT_TICKS = 15;
-
-/** Over this much waiting to go out (bytes), a guest's ticks are saved up into one. */
-const BACKED_UP = 32_000;
-
-/** The most of its inputs a guest runs ahead of the host by. */
+/** The most of your inputs you run ahead of the raid server by. */
 const AHEAD_TICKS = 45;
 
 /** A correction further than this (meters) is a jump, not eased into. */
 const EASE_WITHIN = 2;
 /** How much of a correction is left to ease in after each tick. */
 const EASE = 0.8;
-
-interface Guest {
-  account: string;
-  name: string;
-  link: PeerLink;
-  character: Character | null;
-  /** Inputs since the last tick, merged into one when it runs. */
-  queue: PlayerInput[];
-  last: PlayerInput | null;
-  givingUp: boolean;
-  ready: () => void;
-  cushion: Cushion;
-  /** Ticks since it last sent an input. */
-  silent: number;
-  /** The last input used (PlayerInput.seed). */
-  used: number;
-  /** The state as it was last sent it. */
-  mirror: unknown;
-  /** Events of ticks not sent yet. */
-  events: SimEvent[];
-}
-
-export class CoopHost {
-  private readonly guests: Guest[] = [];
-
-  /** Calls the guests; resolves with the host once those who answered are connected. */
-  static async connect(
-    opts: Extract<CoopOptions, { role: 'host' }>,
-    status: (text: string) => void,
-  ): Promise<CoopHost> {
-    const links = await callGuests(opts.session, opts.guests, status);
-    const host = new CoopHost();
-    for (const g of opts.guests) {
-      const link = links.get(g.id);
-      if (link)
-        host.guests.push({
-          account: g.id,
-          name: g.name,
-          link,
-          character: null,
-          queue: [],
-          last: null,
-          givingUp: false,
-          ready: () => {},
-          cushion: new Cushion(),
-          silent: 0,
-          used: 0,
-          mirror: null,
-          events: [],
-        });
-    }
-    return host;
-  }
-
-  /** How many guests connected. */
-  get size(): number {
-    return this.guests.length;
-  }
-
-  /**
-   * Waits for each connected guest's join, makes its character (`spawn`, wearing the gear
-   * it brought and set up with its quests), and sends it the state as it is, with the
-   * players and the raid's spawns.
-   */
-  async admit(
-    spawn: (name: string, join: Join, index: number) => Character,
-    base: { spawn: string; host: Character; name: string },
-    sim: SimState,
-  ): Promise<{ character: Character; name: string }[]> {
-    const joins = this.guests.map(
-      (g) =>
-        new Promise<Join | null>((resolve) => {
-          const timer = setTimeout(() => resolve(null), JOIN_MS);
-          g.link.listen((data) => {
-            const m = JSON.parse(data) as ToHost;
-            if (m.t === 'join') {
-              clearTimeout(timer);
-              resolve(m);
-            } else if (m.t === 'input') g.queue.push(m.i);
-            else if (m.t === 'giveUp') g.givingUp = true;
-            else if (m.t === 'ready') g.ready();
-          });
-          g.link.onClose = () => resolve(null);
-        }),
-    );
-    const got = await Promise.all(joins);
-    const admitted: { character: Character; name: string }[] = [];
-    got.forEach((join, i) => {
-      const g = this.guests[i]!;
-      if (!join) return;
-      g.character = spawn(g.name, join, i);
-      admitted.push({ character: g.character, name: g.name });
-    });
-    const players: Record<EntityId, string> = { [base.host.id]: base.name };
-    for (const a of admitted) players[a.character.id] = a.name;
-    for (const g of this.guests) {
-      if (!g.character) {
-        g.link.close();
-        continue;
-      }
-      g.mirror = strip(sim, OMIT);
-      this.send(g, {
-        t: 'welcome',
-        you: g.character.id,
-        state: g.mirror as SimState,
-        spawn: base.spawn,
-        players,
-      });
-    }
-    // The raid starts once they've loaded the map, not while they stand in it blind.
-    await Promise.all(
-      this.guests.map((g) =>
-        g.character && g.link.open
-          ? new Promise<void>((resolve) => {
-              g.ready = resolve;
-              g.link.onClose = () => resolve();
-              setTimeout(resolve, READY_MS);
-            })
-          : null,
-      ),
-    );
-    return admitted;
-  }
-
-  /** Puts each guest's input for this tick into `inputs`, and those giving up to death. */
-  fillInputs(inputs: Record<EntityId, PlayerInput>, kill: (c: Character) => void): void {
-    for (const g of this.guests) {
-      if (!g.character) continue;
-      const now = g.queue.splice(0, g.cushion.take(g.queue.length));
-      let merged = mergeInputs(now, g.last);
-      if (now.length) {
-        g.silent = 0;
-        g.used = now[now.length - 1]!.seed ?? g.used;
-      } else if (merged && ++g.silent > SILENT_TICKS) {
-        merged = { ...merged, moveX: 0, moveY: 0, sprint: false, fire: false, aim: false };
-        merged.investigate = false;
-        merged.looting = null;
-        merged.switch = null;
-      }
-      if (merged) {
-        g.last = merged;
-        inputs[g.character.id] = merged;
-      }
-      if (g.givingUp) {
-        g.givingUp = false;
-        if (!g.character.health.dead) kill(g.character);
-      }
-    }
-  }
-
-  /** After a tick: what changed, and the tick's events, to every guest still connected. */
-  afterTick(sim: SimState): void {
-    for (const g of this.guests) {
-      if (!g.character || !g.link.open) continue;
-      g.events.push(...sim.events);
-      // A connection that can't keep up gets fewer, bigger steps rather than falling behind.
-      if (g.link.buffered > BACKED_UP) continue;
-      const p = diff(g.mirror, sim, OMIT) ?? null;
-      this.send(g, { t: 'tick', a: g.used, p, e: g.events });
-      if (p) g.mirror = apply(g.mirror, p);
-      g.events = [];
-    }
-  }
-
-  /** Whether a guest is still playing: connected, with a live character in the raid. */
-  playing(sim: SimState): boolean {
-    return this.guests.some(
-      (g) =>
-        g.link.open &&
-        g.character &&
-        !g.character.health.dead &&
-        sim.entities.includes(g.character),
-    );
-  }
-
-  close(): void {
-    for (const g of this.guests) g.link.close();
-  }
-
-  private send(g: Guest, m: ToGuest): void {
-    g.link.send(JSON.stringify(m));
-  }
-}
 
 export class CoopGuest {
   private readonly ticks: Extract<ToGuest, { t: 'tick' }>[] = [];
@@ -309,6 +84,8 @@ export class CoopGuest {
   readonly ease = { x: 0, y: 0, z: 0 };
   /** Why the connection went, once it has. */
   private gone: string | null = null;
+  /** A whole new view from the raid server, back after a loss (C15), not taken in yet. */
+  private again: Welcome | null = null;
 
   private constructor(private readonly link: GuestLink) {}
 
@@ -332,12 +109,12 @@ export class CoopGuest {
     const link = await RaidLink.connect(room);
     const guest = new CoopGuest(link);
     status('Waiting for the raid to start…');
-    const welcome = await guest.welcomed(link, null);
+    const welcome = await guest.welcomed(link);
     return { guest, welcome };
   }
 
-  /** Waits for the welcome, keeping any tick that comes with it; `join` is sent first. */
-  private welcomed(link: GuestLink, join: ToHost | null): Promise<Welcome> {
+  /** Waits for the welcome, keeping any tick that comes with it. */
+  private welcomed(link: GuestLink): Promise<Welcome> {
     return new Promise<Welcome>((resolve, reject) => {
       // The raid server waits for a party to join (15 s), then for it to load: longer here.
       const timer = setTimeout(() => reject(new Error('the raid never let us in')), WELCOME_MS);
@@ -358,26 +135,7 @@ export class CoopGuest {
         clearTimeout(timer);
         reject(new Error(`the connection closed (${why})`));
       };
-      if (join) link.send(JSON.stringify(join));
     });
-  }
-
-  /**
-   * Connects to the host and joins, wearing `gear`, with `quests` (what its own quests want
-   * on this map) for the host to set up; resolves with the state to start from.
-   */
-  static async connect(
-    opts: Extract<CoopOptions, { role: 'guest' }>,
-    name: string,
-    gear: Gear,
-    quests: RaidObjectives,
-    status: (text: string) => void,
-  ): Promise<{ guest: CoopGuest; welcome: Welcome }> {
-    const link = await answerHost(opts.session, opts.host, status);
-    const guest = new CoopGuest(link);
-    status(`Joining ${opts.host.name}'s raid…`);
-    const welcome = await guest.welcomed(link, { t: 'join', name, gear, quests });
-    return { guest, welcome };
   }
 
   /**
@@ -407,6 +165,8 @@ export class CoopGuest {
     if (this.ahead.length > AHEAD_TICKS) this.ahead.splice(0, this.ahead.length - AHEAD_TICKS);
 
     if (me.health.dead || !sim.entities.includes(me)) {
+      // Dead, you're out of the raid: a lost connection ends it here, with no dialing back in.
+      this.link.redial = false;
       this.own = null;
       this.ahead.length = 0;
       ease.x = ease.y = ease.z = 0;
@@ -436,6 +196,7 @@ export class CoopGuest {
   /** Applies the host's ticks due now, in order; the state's events are all of theirs. */
   private takeTicks(sim: SimState, me: EntityId): void {
     this.events.length = 0;
+    if (this.again) this.takeAgain(sim);
     for (const t of this.ticks.splice(0, this.cushion.take(this.ticks.length))) {
       if (t.p) apply(sim, t.p);
       this.used = t.a;
@@ -449,12 +210,33 @@ export class CoopGuest {
     for (const seed of this.shown) if (seed < this.used - 300) this.shown.delete(seed);
   }
 
+  /**
+   * Takes in a whole new view: what differs from the copy is changed in place, so what's
+   * drawn keeps its objects. Inputs sent while away are dropped, and prediction starts over.
+   */
+  private takeAgain(sim: SimState): void {
+    const w = this.again!;
+    this.again = null;
+    w.state.events = [];
+    w.state.noises ??= [];
+    const p = diff(sim, w.state, OMIT);
+    if (p) apply(sim, p);
+    this.ahead.length = 0;
+    this.own = null;
+    this.used = 0;
+  }
+
   /** Starts listening for ticks: call once the copy is set up. */
   start(): void {
     this.link.listen((data) => {
       const m = JSON.parse(data) as ToGuest;
       if (m.t === 'tick') this.ticks.push(m);
       else if (m.t === 'over') this.gone ??= m.why;
+      else if (m.t === 'welcome') {
+        // Back after a loss: what came before it is from a view that's gone.
+        this.ticks.length = 0;
+        this.again = m;
+      }
     });
     this.link.onClose = (why) => (this.gone ??= why);
     this.link.send(JSON.stringify({ t: 'ready' } satisfies ToHost));
@@ -462,6 +244,11 @@ export class CoopGuest {
 
   giveUp(): void {
     this.link.send(JSON.stringify({ t: 'giveUp' } satisfies ToHost));
+  }
+
+  /** How the raid runs here, for the admin board: the raid server sends it with your result. */
+  perf(perf: RaidPerf): void {
+    this.link.send(JSON.stringify({ t: 'perf', perf } satisfies ToHost));
   }
 
   close(): void {

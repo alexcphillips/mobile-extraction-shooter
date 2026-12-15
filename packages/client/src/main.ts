@@ -6,7 +6,7 @@ import {
   type ProfileResponse,
 } from '@mes/shared';
 import { unlockAudioOnTap } from './app/audio';
-import { reportError, watchErrors } from './errors';
+import { watchErrors } from './errors';
 import { reloadOnStaleBuild } from './app/stale-build';
 import { holdReloads } from './dev/hold-reload';
 import { GAME_SOUNDS } from './audio/sound-ids';
@@ -18,23 +18,17 @@ import { OpticOverlay } from './hud/optic';
 import { RaidHud } from './hud/raid-hud';
 import { HitDirection } from './hud/hit-direction';
 import { Vitals } from './hud/vitals';
+import { MagCheckReadout } from './hud/mag-check';
 import { startBodies } from './bodies';
 import { startPerfTest } from './perf';
 import { readParams } from './perf/params';
 import { mountPresets } from './perf/presets';
 import { AccountError, fetchProfile, syncSettings } from './account';
 import type { CoopOptions } from './play/coop';
-import { onRaidServer } from './play/raid-server';
 import { joinCodeIn } from './social';
 import { startPlay, type PlayElements, type PlayOptions } from './play';
-import {
-  abandonRaid,
-  clearSnapshot,
-  readSnapshot,
-  sendPending,
-  startServerRaid,
-  type RaidSnapshot,
-} from './raids';
+import { abandonRaid, cancelRaid, forgetBrowserRaids, startServerRaid } from './raids';
+import { joinQueue } from './net/raid-queue';
 import {
   loadItems,
   loadQuests,
@@ -232,7 +226,6 @@ async function playTutorial(q: URLSearchParams): Promise<void> {
     test: null,
     serverRaid: '',
     profile: newProfile(loadItems(), loadStartingKit(def.kit)),
-    resume: null,
     tutorial: {
       def,
       leave: () => {
@@ -269,6 +262,7 @@ function playElements(): PlayElements {
     optic: new OpticOverlay(byId('optic')),
     vitals: new Vitals(byId('vitals'), byId('ammo'), byId('hurt'), byId('pain')),
     hitDirection: new HitDirection(byId('hit-dir')),
+    magCheck: new MagCheckReadout(byId('mag-check')),
     raidHud: new RaidHud(
       byId('timer'),
       byId('extract'),
@@ -287,7 +281,7 @@ function playElements(): PlayElements {
 /** The raid options set from the URL (see above), for testing. */
 function debugOptions(
   q: URLSearchParams,
-): Omit<PlayOptions, 'raid' | 'test' | 'serverRaid' | 'profile' | 'resume'> {
+): Omit<PlayOptions, 'raid' | 'test' | 'serverRaid' | 'profile'> {
   return {
     duration: Number(q.get('time')) > 0 ? Number(q.get('time')) : null,
     spawn: q.get('spawn'),
@@ -302,8 +296,8 @@ function debugOptions(
 }
 
 /**
- * The game: sign in, the main menu (stash and loadout), then a raid with the gear the
- * server hands back; or straight back into a raid saved when the page was hidden. The
+ * The game: sign in, the main menu (stash and loadout), then a raid on the raid server
+ * with the gear the API hands back; or straight back into a raid still on. The
  * results screen's button reloads the page, which comes back here. With no connection when
  * starting, it says so and goes back to the menu.
  */
@@ -333,45 +327,30 @@ async function runGame(
       region: r.region,
       dev: r.dev,
     }));
-  const play = (
-    raid: string,
-    serverRaid: string,
-    profile: Profile,
-    resume: RaidSnapshot | null,
-    coop: CoopOptions | null = null,
-  ) =>
+  const play = (raid: string, serverRaid: string, profile: Profile, coop: CoopOptions) =>
     startPlay(playElements(), {
       raid,
       test: null,
       serverRaid,
       profile,
-      resume,
       ...debugOptions(q),
       coop,
       status: (text) => (status.textContent = text),
     });
 
-  const resume = prepared.resume;
-  if (resume && me.raid) {
+  // A raid still on (the page reloaded, or iOS unloaded it): back into its room.
+  if (prepared.rejoin && me.raid?.room) {
+    const open = me.raid;
+    const room = me.raid.room;
     try {
-      await play(resume.raid, resume.serverRaid, me.profile, resume);
+      await play(open.raid, open.id, me.profile, { role: 'server', room, name: me.username });
       return;
     } catch (err) {
-      // A saved raid that won't load (say, the map changed since): it counts as missing.
-      console.error('resuming failed', err);
-      reportError(err);
-      clearSnapshot();
-      await abandonRaid(me.raid.id);
-      await (
-        await accountUi()
-      ).showMessage(byId('account'), {
-        title: 'Your last raid',
-        text: [
-          "Your last raid couldn't be picked up again, so it counted as missing in action: you kept only your knife and your vault.",
-        ],
-        button: 'Continue',
-      });
-      // The page has a half-built raid in it: start clean, on the menu.
+      console.error('rejoining failed', err);
+      // The raid server let it go (its grace ran out, or it ended): its result is in, or
+      // it never got there and counts as missing in action.
+      const now = await fetchProfile();
+      if (now?.raid?.id === open.id) await abandonRaid(open.id);
       location.reload();
       return;
     }
@@ -415,18 +394,42 @@ async function runGame(
       await noConnection('Try again');
       continue;
     }
-    // A raid of your own on the raid server, while it's being tried (?raidserver, C14).
-    const coop: CoopOptions | null =
-      choice.coop ??
-      (onRaidServer() && !loadRaid(choice.raid).offline
-        ? { role: 'server', room: `solo:${started.raid!.id}`, name: started.username }
-        : null);
-    await play(choice.raid, started.raid!.id, started.profile, null, coop);
+    // Matchmaking (C18): the queue finds the raid, your party with you if it started this.
+    const open = started.raid!;
+    const room = await findRaid(loadRaid(choice.raid).name);
+    if (!room) {
+      // Left the queue: called off, as if never started (unless a match beat the leaving).
+      try {
+        me = await cancelRaid(open.id);
+      } catch (err) {
+        if (!(err instanceof AccountError)) throw err;
+        location.reload();
+        return;
+      }
+      continue;
+    }
+    await play(choice.raid, open.id, started.profile, {
+      role: 'server',
+      room,
+      name: started.username,
+    });
     return;
   }
 }
 
 const accountUi = (): Promise<typeof import('./ui/account')> => import('./ui/account');
+
+/** Waits in the queue for the open raid: the room it's matched to, or null if left. */
+async function findRaid(raidName: string): Promise<string | null> {
+  const { showQueue } = await import('./ui/queue-screen');
+  let leave = (): void => {};
+  const screen = showQueue(byId('account'), raidName, () => leave());
+  const queue = joinQueue((n) => screen.waiting(n));
+  leave = queue.leave;
+  const room = await queue.room;
+  screen.close();
+  return room;
+}
 
 /** Says there's no connection, and resolves when its button is pressed. */
 async function noConnection(button: string): Promise<void> {
@@ -443,15 +446,12 @@ async function noConnection(button: string): Promise<void> {
 }
 
 /**
- * Everything before the main menu, on the server: sign in if no one is, and send a result
- * left from an earlier raid. A raid still open is resumed if this phone saved it when the
- * page was hidden; otherwise it's counted as missing in action once the player has been
- * told, so the stash can be edited. With no connection it says
- * so, with a button to try again, since the profile lives on the server.
+ * Everything before the main menu, on the server: sign in if no one is. A raid still open
+ * is gone back to, once the player has been told (rejoin). With no connection it says so,
+ * with a button to try again, since the profile lives on the server.
  */
-async function prepareMenu(
-  signup: boolean,
-): Promise<{ me: ProfileResponse; resume: RaidSnapshot | null }> {
+async function prepareMenu(signup: boolean): Promise<{ me: ProfileResponse; rejoin: boolean }> {
+  forgetBrowserRaids();
   for (;;) {
     try {
       let me =
@@ -459,40 +459,21 @@ async function prepareMenu(
         (await (await accountUi()).showAccount(byId('account'), signup ? 'register' : 'login'));
       setTutorialSeen();
       syncSettings(me);
-      const notices: string[] = [];
-      const pending = await sendPending();
-      if (pending.notice) notices.push(pending.notice);
-      if (pending.sent) me = (await fetchProfile()) ?? me;
-      // A raid left mid-way (iOS unloaded the page, or it was closed) and saved: carry on.
-      const resume = readSnapshot(me.raid?.id ?? null);
-      if (resume) {
+      // Left in the queue (never let into a room): nothing happened, so it's called off.
+      if (me.raid && !me.raid.room) me = await cancelRaid(me.raid.id);
+      if (me.raid) {
         await (
           await accountUi()
         ).showMessage(byId('account'), {
           title: 'Your raid is still on',
           text: [
-            ...notices,
-            `You left ${loadRaid(resume.raid).name} part-way through. Pick up where you were; the clock stopped while you were away.`,
+            `You left ${loadRaid(me.raid.raid).name} part-way through. It carried on without you: go back before you're counted missing in action.`,
           ],
-          button: 'Resume raid',
+          button: 'Back to the raid',
         });
-        return { me, resume };
+        return { me, rejoin: true };
       }
-      if (me.raid)
-        notices.push(
-          'Your last raid never finished, so it counted as missing in action: you kept only your knife and your vault.',
-        );
-      if (notices.length) {
-        await (
-          await accountUi()
-        ).showMessage(byId('account'), {
-          title: 'Your last raid',
-          text: notices,
-          button: 'Continue',
-        });
-      }
-      if (me.raid) me = await abandonRaid(me.raid.id);
-      return { me, resume: null };
+      return { me, rejoin: false };
     } catch (err) {
       if (!(err instanceof AccountError && err.code === 'offline')) throw err;
       await noConnection('Try again');

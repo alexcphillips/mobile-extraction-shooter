@@ -281,6 +281,7 @@ export function drawTime(items: ItemDb, gear: Gear, hand: Hand): number {
 
 function holster(w: WeaponState): void {
   w.reloading = 0;
+  delete w.checking;
   w.triggerHeld = false;
   w.cooldown = 0;
 }

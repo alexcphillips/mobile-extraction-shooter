@@ -1,30 +1,35 @@
 import { Hono } from 'hono';
 import { SOCIAL, raidObjectives, type RaidJoiner } from '@mes/shared';
 import type { AppEnv } from './auth';
-import { loadQuests, raidDef } from './content';
+import { loadQuests, mapSpawns, raidDef } from './content';
 import { fail } from './errors';
 import { profileResponse } from './profiles';
 
 /*
- * The way into a raid on the raid server (docs/coop.md C14). The player's sockets come
- * here, signed in; this checks they belong in the room, reads what they bring from the
- * database (never from the client), admits them to the room's Durable Object in the raid
- * Worker, and forwards the socket there with their account.
- *
- * A room is a party's raid (party:<session>, from its start) or a lone player's
- * (solo:<raid id>, from POST /raids). Matchmaking replaces both (C18).
+ * The ways into a raid on the raid server: the queue (C18), then the room it matched the
+ * player to (C14). Both take the player's sockets here, signed in. The queue route works out
+ * their group (their party, if it started this raid; otherwise just them) and region, and
+ * forwards the socket to the queue for that region and raid. The room route reads what they
+ * bring from the database (never from the client), admits them to the room, which checks
+ * they were matched to it, and forwards the socket with their account.
  */
 
 /** The raid Worker's room, as the API calls it (packages/raid's RaidRoom). */
 interface RaidRoomStub {
-  admit(
-    joiner: RaidJoiner,
-    setup: { raid: string; map: string; seconds: number; expected: number },
-  ): Promise<string | null>;
+  admit(joiner: RaidJoiner, raid: string): Promise<string | null>;
   fetch(req: Request): Promise<Response>;
 }
 
-/** Where a raid's object is made, from the first player's continent, until queues place it (C18). */
+/** What a queue is told of the raid its players wait for (packages/raid queue.ts QueueSetup). */
+interface QueueSetup {
+  raid: string;
+  map: string;
+  seconds: number;
+  spawns: number;
+  hint: DurableObjectLocationHint | null;
+}
+
+/** Where a queue's raids are made, from a player's continent; none (anywhere) if unknown. */
 const HINTS: Record<string, DurableObjectLocationHint> = {
   NA: 'enam',
   SA: 'sam',
@@ -34,6 +39,75 @@ const HINTS: Record<string, DurableObjectLocationHint> = {
   OC: 'oc',
 };
 
+/** The region a request comes from, as a location hint, or null. */
+export function regionOf(req: Request): DurableObjectLocationHint | null {
+  const continent = (req.cf as { continent?: string } | undefined)?.continent;
+  return (continent && HINTS[continent]) || null;
+}
+
+const forward = (req: Request, headers: Record<string, string>): Request => {
+  const h = new Headers(req.headers);
+  for (const [k, v] of Object.entries(headers)) h.set(k, v);
+  return new Request(req, { headers: h });
+};
+
+export const raidQueue = new Hono<AppEnv>();
+
+raidQueue.get('/', async (c) => {
+  if (c.req.header('Upgrade') !== 'websocket') return fail(c, 'bad-request', 'websocket only');
+  const db = c.env.DB;
+  const account = c.var.account;
+  const current = await profileResponse(db, account);
+  if (!current.raid) return fail(c, 'invalid', 'start the raid first');
+  // Matched and let into a room already: back to that, not the queue.
+  if (current.raid.room) return fail(c, 'invalid', 'that raid has started');
+  const def = raidDef(current.raid.raid);
+  if (!def || def.offline) return fail(c, 'invalid', 'that raid runs on the phone');
+  // Their party's raid, started by its leader: they queue together.
+  const party = await db
+    .prepare(
+      `SELECT p.session, p.raid, p.started_at, p.region,
+         (SELECT COUNT(*) FROM party_members WHERE party_id = p.id) AS n
+       FROM parties p JOIN party_members m ON m.party_id = p.id WHERE m.account_id = ?`,
+    )
+    .bind(account)
+    .first<{
+      session: string | null;
+      raid: string | null;
+      started_at: number | null;
+      region: string | null;
+      n: number;
+    }>();
+  const together =
+    party?.session &&
+    party.raid === def.id &&
+    party.started_at &&
+    Date.now() - party.started_at < SOCIAL.startMs &&
+    party.n > 1;
+  const group = together ? `party:${party.session}` : `solo:${current.raid.id}`;
+  const size = together ? party.n : 1;
+  const hint = together
+    ? ((party.region as DurableObjectLocationHint | null) ?? null)
+    : regionOf(c.req.raw);
+  const setup: QueueSetup = {
+    raid: def.id,
+    map: def.map,
+    seconds: def.duration,
+    spawns: mapSpawns(def.map),
+    hint,
+  };
+  const ns = c.env.QUEUES;
+  const stub = ns.get(ns.idFromName(`${hint ?? 'any'}:${def.id}`));
+  return stub.fetch(
+    forward(c.req.raw, {
+      'X-Mes-Account': account,
+      'X-Mes-Group': group,
+      'X-Mes-Size': String(size),
+      'X-Mes-Queue': JSON.stringify(setup),
+    }),
+  );
+});
+
 export const raidRooms = new Hono<AppEnv>();
 
 raidRooms.get('/:room', async (c) => {
@@ -41,56 +115,38 @@ raidRooms.get('/:room', async (c) => {
   const db = c.env.DB;
   const account = c.var.account;
   const room = c.req.param('room');
+  if (!room.startsWith('match:')) return fail(c, 'not-found');
   const current = await profileResponse(db, account);
   // Their gear went in with POST /raids: no open raid, nothing to bring.
   if (!current.raid) return fail(c, 'invalid', 'start the raid first');
   const def = raidDef(current.raid.raid);
   if (!def || def.offline) return fail(c, 'invalid', 'that raid runs on the phone');
-  let expected = 1;
-  const [kind, id] = room.split(':');
-  if (kind === 'solo') {
-    if (id !== current.raid.id) return fail(c, 'not-found');
-  } else if (kind === 'party' && id) {
-    const party = await db
-      .prepare(
-        `SELECT p.raid, p.started_at,
-           (SELECT COUNT(*) FROM party_members WHERE party_id = p.id) AS n
-         FROM parties p JOIN party_members m ON m.party_id = p.id
-         WHERE p.session = ? AND m.account_id = ?`,
-      )
-      .bind(id, account)
-      .first<{ raid: string; started_at: number; n: number }>();
-    if (!party || party.raid !== current.raid.raid) return fail(c, 'not-found');
-    if (Date.now() - party.started_at > SOCIAL.startMs) return fail(c, 'raid-over');
-    expected = party.n;
-  } else return fail(c, 'not-found');
-
+  // Back after a reload: only to the room it was let into.
+  if (current.raid.room && current.raid.room !== room) return fail(c, 'not-found');
   const { profile, username } = current;
   const joiner: RaidJoiner = {
     account,
+    raid: current.raid.id,
     name: username,
     gear: profile.gear,
     objectives: {
       ...raidObjectives(profile, loadQuests().values(), def.map),
       balance: profile.money,
     },
-    group: room,
+    // The room sets it from its match: each group at its own spawn.
+    group: '',
   };
-  const continent = (c.req.raw.cf as { continent?: string } | undefined)?.continent;
-  const hint = continent ? HINTS[continent] : undefined;
   const ns = c.env.RAIDS;
-  const stub = ns.get(
-    ns.idFromName(room),
-    hint ? { locationHint: hint } : {},
-  ) as unknown as RaidRoomStub;
-  const refused = await stub.admit(joiner, {
-    raid: def.id,
-    map: def.map,
-    seconds: def.duration,
-    expected,
-  });
-  if (refused) return fail(c, 'raid-over', refused);
-  const headers = new Headers(c.req.raw.headers);
-  headers.set('X-Mes-Account', account);
-  return stub.fetch(new Request(c.req.raw, { headers }));
+  const stub = ns.get(ns.idFromName(room)) as unknown as RaidRoomStub;
+  // The room says whether they were matched to it.
+  const refused = await stub.admit(joiner, def.id);
+  if (refused) return fail(c, refused === 'not-yours' ? 'not-found' : 'raid-over', refused);
+  // Its room, for a reload to go back to; its result comes from the raid server (C16).
+  await db
+    .prepare(
+      'UPDATE raids SET on_server = 1, room = ? WHERE id = ? AND account_id = ? AND ended_at IS NULL',
+    )
+    .bind(room, current.raid.id, account)
+    .run();
+  return stub.fetch(forward(c.req.raw, { 'X-Mes-Account': account }));
 });

@@ -53,7 +53,6 @@ export function PartyStrip({
   me,
   onParty,
   onNotice,
-  onTest,
   onFriends,
 }: {
   party: PartyResponse | null;
@@ -61,8 +60,6 @@ export function PartyStrip({
   me: string;
   onParty: (p: PartyResponse) => void;
   onNotice: (text: string | null) => void;
-  /** Starts the connection test with the rest of the party (C4). */
-  onTest: () => void;
   /** Opens the friends page, to add or remove friends. */
   onFriends: () => void;
 }): ReactNode {
@@ -200,16 +197,10 @@ export function PartyStrip({
           </ul>
         ) : (
           <span className="party-alone">
-            Playing alone. Invite a friend below, or send anyone the invite link; Test connection
-            shows up once they've joined.
+            Playing alone. Invite a friend below, or send anyone the invite link.
           </span>
         )}
         <span className="raid-spacer" />
-        {party && party.members.length > 1 && (
-          <button disabled={busy} onClick={onTest}>
-            Test connection
-          </button>
-        )}
         <button disabled={busy} onClick={invite}>
           Invite link
         </button>

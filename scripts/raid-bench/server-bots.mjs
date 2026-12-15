@@ -4,7 +4,12 @@
 // copy, and reports what came: ticks, gaps, duplicates taken once, bytes.
 // Usage: node scripts/raid-bench/server-bots.mjs [--base http://127.0.0.1:8797]
 //          [--players 2] [--secs 60] [--raid port]
-// Each bot raids alone (a solo room each) unless --together, which needs a party (later, C18).
+//          [--drop <s> --away <s>]: the first bot's connection is cut at --drop for --away
+//          [--give-up <s>]: the first bot gives up (dies) then, for a 'killed' result
+//          [--parties 2,3]: the first bots in parties of these sizes, the rest alone; all go
+//          through the queue (C18), and each line says which room it was matched to
+// Each bot raids alone (a solo room each). It dials again when both its sockets drop, as
+// the client does, and reports every close, every whole new view, and any rollback.
 import { parseArgs } from 'node:util';
 import { importTs, SHARED } from '../mapkit/import-ts.mjs';
 
@@ -14,6 +19,10 @@ const { values: o } = parseArgs({
     players: { type: 'string', default: '2' },
     secs: { type: 'string', default: '60' },
     raid: { type: 'string', default: 'port' },
+    drop: { type: 'string' },
+    away: { type: 'string', default: '5' },
+    'give-up': { type: 'string' },
+    parties: { type: 'string', default: '' },
   },
 });
 const lib = await importTs([SHARED]);
@@ -33,14 +42,48 @@ async function api(cookie, method, path, body) {
   return { json, cookie: set ? set.split(';')[0] : cookie };
 }
 
-async function bot(i) {
+/** Waits in the queue for the open raid: the room it's matched to. */
+function queue(cookie) {
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket(`${base.replace(/^http/, 'ws')}/api/raid-queue`, {
+      headers: { cookie },
+    });
+    ws.addEventListener('message', (ev) => {
+      const m = JSON.parse(ev.data);
+      if (m.t === 'match') resolve(m.room);
+    });
+    ws.addEventListener('close', () => reject(new Error('the queue closed with no match')));
+  });
+}
+
+/** Signs a bot up: its name and cookie. */
+async function signUp(i) {
   const name = `bot${Date.now().toString(36).slice(-5)}${i}`;
-  let { cookie } = await api(null, 'POST', '/register', { username: name, password: 'hunter22' });
-  const { json: started } = await api(cookie, 'POST', '/raids', { raid: o.raid });
-  const room = `solo:${started.raid.id}`;
+  const { cookie } = await api(null, 'POST', '/register', { username: name, password: 'hunter22' });
+  return { name, cookie };
+}
+
+/** Puts bots in a party, picks the raid, readies them and starts it, as the menu does. */
+async function party(members) {
+  const [lead, ...rest] = members;
+  const { json } = await api(lead.cookie, 'POST', '/party');
+  for (const m of rest) await api(m.cookie, 'POST', '/party/join', { code: json.party.code });
+  for (const m of members) await api(m.cookie, 'POST', '/presence', { device: 'pc' });
+  await api(lead.cookie, 'POST', '/party/raid', { raid: o.raid });
+  for (const m of rest) await api(m.cookie, 'POST', '/party/ready', { ready: true });
+  await api(lead.cookie, 'POST', '/party/start');
+}
+
+async function bot(i, { name, cookie }) {
+  await api(cookie, 'POST', '/raids', { raid: o.raid });
+  const q0 = Date.now();
+  const room = await queue(cookie);
+  const queuedS = (Date.now() - q0) / 1000;
   const url = `${base.replace(/^http/, 'ws')}/api/raid-room/${room}`;
   const r = {
     name,
+    room: room.slice(6, 14),
+    queuedS,
     ticks: 0,
     dupes: 0,
     skipped: 0,
@@ -53,31 +96,60 @@ async function bot(i) {
     applyErrors: 0,
   };
   const t0 = Date.now();
+  const at = () => +((Date.now() - t0) / 1000).toFixed(1);
   let copy = null;
   let you = 0;
   let last = 0;
   let lastAt = 0;
   const sent = [];
-  const sockets = [0, 1].map(() => new WebSocket(url, { headers: { cookie } }));
+  let sockets = [];
   let timer = null;
-  const done = new Promise((resolve) => {
-    let closed = 0;
-    for (const ws of sockets) {
-      ws.addEventListener('close', () => {
-        if (++closed === 2) {
-          clearInterval(timer);
-          resolve();
-        }
+  let finished = false;
+  let lostAt = 0;
+  // Every socket's close (code, seconds in), every welcome after the first, and any tick
+  // count that went back (the raid resumed from a checkpoint after a reset).
+  r.closes = [];
+  r.rewelcomes = [];
+  r.rolledBack = 0;
+  let resolveDone;
+  const done = new Promise((resolve) => (resolveDone = resolve));
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearInterval(timer);
+    resolveDone();
+  };
+  const dial = () => {
+    const pair = [0, 1].map(() => new WebSocket(url, { headers: { cookie } }));
+    sockets = pair;
+    for (const ws of pair) {
+      ws.addEventListener('close', (ev) => {
+        r.closes.push([ev.code, at()]);
+        if (finished || !sockets.includes(ws)) return;
+        if (sockets.some((o) => o !== ws && o.readyState <= 1)) return;
+        // Dead, you're out: no dialing back in, as the client does.
+        const dead = copy?.entities?.find((e) => e.id === you)?.health?.dead;
+        if (r.over || dead || Date.now() - t0 > secs * 1000) return finish();
+        // Lost both: dial again for up to a minute, as the client does.
+        lostAt ||= Date.now();
+        if (Date.now() - lostAt > 58_000) return finish();
+        setTimeout(() => !finished && dial(), 500);
       });
+      ws.addEventListener('open', () => (lostAt = 0));
       ws.addEventListener('message', (ev) => {
         const text = String(ev.data);
         const m = JSON.parse(text);
         if (m.t === 'welcome') {
-          r.welcomeMs = Date.now() - t0;
+          if (copy) r.rewelcomes.push(at());
+          else r.welcomeMs = Date.now() - t0;
+          if (copy && m.state.tick < last) r.rolledBack += last - m.state.tick;
           copy = m.state;
           you = m.you;
+          r.spawn = m.spawn;
+          last = 0;
+          lastAt = 0;
           ws.send(JSON.stringify({ t: 'ready' }));
-          start();
+          if (!timer) start();
         } else if (m.t === 'tick') {
           if (m.n <= last) return void r.dupes++;
           if (last && m.n !== last + 1) r.skipped += m.n - last - 1;
@@ -96,7 +168,25 @@ async function bot(i) {
         } else if (m.t === 'over') r.over = m.why;
       });
     }
-  });
+  };
+  dial();
+  if (o['give-up'] && i === 0)
+    setTimeout(
+      () => sockets[0]?.send(JSON.stringify({ t: 'giveUp' })),
+      Number(o['give-up']) * 1000,
+    );
+  // --drop: this bot's connection is cut at that second, for --away seconds.
+  if (o.drop && i === 0)
+    setTimeout(
+      () => {
+        const cut = sockets;
+        sockets = [];
+        for (const ws of cut) ws.close(4000, 'dropped');
+        r.dropped = at();
+        setTimeout(dial, Number(o.away) * 1000);
+      },
+      Number(o.drop) * 1000,
+    );
   const start = () => {
     timer = setInterval(() => {
       const seed = ++r.seq;
@@ -118,10 +208,12 @@ async function bot(i) {
       sent.push(input);
       if (sent.length > INPUTS_PER_MESSAGE) sent.shift();
       const ws = sockets[seed % 2];
-      if (ws.readyState === 1) ws.send(JSON.stringify({ t: 'input', i: sent }));
+      if (ws?.readyState === 1) ws.send(JSON.stringify({ t: 'input', i: sent }));
       if (Date.now() - t0 > secs * 1000) {
         clearInterval(timer);
+        finished = true;
         for (const s of sockets) s.close(1000, 'done');
+        resolveDone();
       }
     }, 1000 / 30);
   };
@@ -131,12 +223,20 @@ async function bot(i) {
     ...r,
     kB: +(r.bytes / Math.max(1, r.ticks) / 1000).toFixed(2),
     moved: me ? `${me.x.toFixed(0)},${me.z.toFixed(0)}` : 'gone',
+    dead: !!me?.health?.dead,
     wallS: (Date.now() - t0) / 1000,
   };
 }
 
 const n = Number(o.players);
-const results = await Promise.all(Array.from({ length: n }, (_, i) => bot(i)));
+const bots = [];
+for (let i = 0; i < n; i++) bots.push(await signUp(i));
+let k = 0;
+for (const size of o.parties.split(',').filter(Boolean).map(Number)) {
+  await party(bots.slice(k, k + size));
+  k += size;
+}
+const results = await Promise.all(bots.map((b, i) => bot(i, b)));
 for (const r of results) {
   delete r.bytes;
   console.log(JSON.stringify(r));

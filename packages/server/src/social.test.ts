@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  SOCIAL,
-  xpForLevel,
-  type FriendsResponse,
-  type IceResponse,
-  type PartyResponse,
-  type SignalsResponse,
-} from '@mes/shared';
+import { SOCIAL, xpForLevel, type FriendsResponse, type PartyResponse } from '@mes/shared';
 import { testEnv } from './test/d1';
 import { TestClient } from './test/client';
 
@@ -260,42 +253,8 @@ describe('the party', () => {
   });
 });
 
-describe('connection signals', () => {
-  it('passes an offer and an answer between members, once each', async () => {
-    const [ana, bob, cat] = await players('ana', 'bob', 'cat');
-    const { code } = (await json<PartyResponse>(ana!, 'POST', '/party')).party!;
-    const p = (await json<PartyResponse>(bob!, 'POST', '/party/join', { code })).party!;
-    const [anaId, bobId] = [p.members[0]!.id, p.members[1]!.id];
-    const offer = { to: bobId, session: 's1', kind: 'offer', sdp: 'v=0 offer' };
-    expect((await ana!.request('POST', '/party/signal', offer)).status).toBe(204);
-    expect((await partyOf(bob!)).signals).toBe(1);
-    const got = await json<SignalsResponse>(bob!, 'GET', '/party/signals');
-    expect(got.signals).toMatchObject([{ from: anaId, session: 's1', kind: 'offer' }]);
-    expect((await json<SignalsResponse>(bob!, 'GET', '/party/signals')).signals).toEqual([]);
-    const answer = { to: anaId, session: 's1', kind: 'answer', sdp: 'v=0 answer' };
-    await bob!.request('POST', '/party/signal', answer);
-    expect((await json<SignalsResponse>(ana!, 'GET', '/party/signals')).signals[0]!.sdp).toBe(
-      'v=0 answer',
-    );
-    // Only to someone in your party.
-    expect((await cat!.fails('POST', '/party/signal', { ...offer, to: anaId })).error).toBe(
-      'invalid',
-    );
-    expect((await ana!.fails('POST', '/party/signal', { ...offer, kind: 'hello' })).error).toBe(
-      'bad-request',
-    );
-  });
-
-  it('gives STUN only without a TURN key', async () => {
-    const [ana] = await players('ana');
-    const ice = await json<IceResponse>(ana!, 'POST', '/party/ice');
-    expect(ice.relay).toBe(false);
-    expect(ice.iceServers).toEqual([{ urls: 'stun:stun.cloudflare.com:3478' }]);
-  });
-});
-
 describe('starting a party raid', () => {
-  it('lets the leader start once everyone is ready, and picks a PC to host', async () => {
+  it('lets the leader start once everyone is ready', async () => {
     const [ana, bob] = await players('ana', 'bob');
     const { code } = (await json<PartyResponse>(ana!, 'POST', '/party')).party!;
     await json(bob!, 'POST', '/party/join', { code });
@@ -306,8 +265,7 @@ describe('starting a party raid', () => {
     await json(bob!, 'POST', '/party/ready', { ready: true });
     expect((await bob!.fails('POST', '/party/start')).message).toMatch(/leader/);
     const started = (await json<PartyResponse>(ana!, 'POST', '/party/start')).party!;
-    const bobId = started.members.find((m) => m.username === 'bob')!.id;
-    expect(started.start).toMatchObject({ raid: 'port', host: bobId });
+    expect(started.start).toMatchObject({ raid: 'port' });
     expect(started.members.every((m) => !m.ready)).toBe(true);
     expect((await partyOf(bob!)).party!.start!.session).toBe(started.start!.session);
     await ana!.env.DB.prepare('UPDATE parties SET started_at = 1').run();

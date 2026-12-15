@@ -1,0 +1,54 @@
+import type { EnemyDef } from '../content/enemies';
+import type { EndRaidRequest, RaidOutcome } from '../protocol';
+import type { Gear } from '../sim/gear';
+import { investigatedBy, settleFound } from '../sim/raid';
+import type { Character, SimState } from '../sim/state';
+import { TICK_RATE } from '../tick';
+import { raidXp, type RaidKillXp } from '../xp';
+
+/*
+ * A player's raid result, worked out by whoever runs the raid from its own sim (docs/coop.md,
+ * C16): the raid server sends it to the API, which keeps what the outcome allows. It is
+ * built the way the client builds its own (play/index.ts endRaid), so the results screen and
+ * the profile agree.
+ */
+
+/** What a player did that the sim's state doesn't keep: counted from its events. */
+export interface Tally {
+  kills: number;
+  killed: RaidKillXp[];
+  /** Containers they searched first. */
+  searched: number;
+}
+
+export const newTally = (): Tally => ({ kills: 0, killed: [], searched: 0 });
+
+/** The result for `c`, as the raid is now. */
+export function raidResult(
+  state: SimState,
+  c: Character,
+  how: RaidOutcome,
+  detail: string,
+  tally: Tally,
+  enemies: ReadonlyMap<string, Pick<EnemyDef, 'faction' | 'xp'>>,
+  spawn: string,
+): EndRaidRequest {
+  const seconds = state.tick / TICK_RATE;
+  const xp = raidXp(how, seconds, tally.killed, tally.searched, enemies);
+  const gear = JSON.parse(JSON.stringify(c.gear)) as Gear;
+  settleFound(gear, xp.runThrough, how === 'extracted');
+  const record = state.raid?.records?.[c.id];
+  return {
+    how,
+    gear,
+    seconds,
+    kills: tally.kills,
+    killed: tally.killed.slice(),
+    searched: tally.searched,
+    detail: detail.slice(0, 100),
+    investigated: investigatedBy(state, c.id),
+    ...(record ? { record: JSON.parse(JSON.stringify(record)) as typeof record } : {}),
+    spawn,
+    at: [c.x, c.y, c.z].map((n) => Math.round(n * 10) / 10) as [number, number, number],
+  };
+}

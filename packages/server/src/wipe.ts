@@ -52,7 +52,7 @@ export function wipeSql(target: WipeTarget, now: number): string[] {
   const data = quote(JSON.stringify(wipedProfile()));
   return [
     `UPDATE raids SET ended_at = ${now}, outcome = 'wiped' WHERE ended_at IS NULL AND account_id IN (${ids})`,
-    `UPDATE parties SET started_at = NULL, session = NULL, host = NULL
+    `UPDATE parties SET started_at = NULL, session = NULL
       WHERE started_at IS NOT NULL
         AND id IN (SELECT party_id FROM party_members WHERE account_id IN (${ids}))`,
     `UPDATE profiles SET version = version + 1, data = ${data}, updated_at = ${now}, why = 'wipe' WHERE account_id IN (${ids})`,

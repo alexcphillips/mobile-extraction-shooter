@@ -3,6 +3,8 @@ export interface Env {
   DB: D1Database;
   /** The raid server's rooms (packages/raid, docs/coop.md C14): its own Worker. */
   RAIDS: DurableObjectNamespace;
+  /** The matchmaking queues (C18), one per region and raid, in the same Worker. */
+  QUEUES: DurableObjectNamespace;
   /** "1" on the dev server only (`wrangler dev --var`): turns on the admin routes. */
   ADMIN?: string;
   /**
@@ -11,10 +13,4 @@ export interface Env {
    * the admin routes and cheats still need ADMIN. On the dev server everyone is an admin.
    */
   ADMIN_USERS?: string;
-  /**
-   * Cloudflare Realtime TURN key (secrets: `wrangler secret put`), for the relay co-op
-   * falls back on when two devices can't connect directly. Without them, STUN only.
-   */
-  TURN_KEY_ID?: string;
-  TURN_KEY_TOKEN?: string;
 }

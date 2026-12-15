@@ -23,7 +23,7 @@ import {
   LOOT_REACH,
   bodyInReach,
 } from './looting';
-import { gearItems, limitFoundTo, markBrought, settleFound } from './raid';
+import { gearItems, keptGear, limitFoundTo, markBrought, settleFound } from './raid';
 import { createState, spawnCharacter, type PlayerInput } from './state';
 import { step } from './step';
 import { TEST_ITEMS as items } from './test-items';
@@ -237,17 +237,43 @@ describe('found in raid', () => {
     expect(kept.find((i) => i.item === 'watch')?.found).toBe(true);
   });
 
-  it('a lost raid brings nothing new out found, the vault included, but keeps what was', () => {
+  it('an extract brings loot in the vault out found, and what you brought as it was', () => {
     const { c, crate, act } = setup();
-    addItem(items, c.gear.backpack!.grid!, { item: 'watch', count: 1, found: true });
+    // A built Secure locker's vault: room for both brought items and the loot.
+    const vault = (c.gear.vault = createGrid(2, 2));
+    placeAt(items, vault, { item: 'watch', count: 1, found: true }, 0, 0, false);
+    placeAt(items, vault, createItem(items, 'bandage'), 1, 0, false);
     markBrought(c);
     addItem(items, crate.grid, createItem(items, 'bandage'));
-    act({ type: 'quick', from: loot('bandage'), to: self });
+    const into = { owner: self, grid: 'vault', x: 0, y: 1, rotated: false } as const;
+    expect(act({ type: 'move', from: loot('bandage'), to: into })).toBe(true);
     const gear = JSON.parse(JSON.stringify(c.gear)) as typeof c.gear;
+    settleFound(gear, false, true);
+    const at = (x: number, y: number) =>
+      gear.vault!.items.find((g) => g.x === x && g.y === y)!.item;
+    expect(at(0, 1).found).toBe(true); // looted, moved into the vault
+    expect(at(1, 0).found).toBeUndefined(); // brought in plain
+    expect(at(0, 0).found).toBe(true); // brought in found
+    expect(gearItems(gear).some((i) => i.brought || i.refound)).toBe(false);
+  });
+
+  it('a lost raid brings nothing new out found, the vault included, but keeps what was', () => {
+    const { c, crate, act } = setup();
+    const vault = (c.gear.vault = createGrid(2, 2));
+    placeAt(items, vault, { item: 'watch', count: 1, found: true }, 0, 0, false);
+    markBrought(c);
+    addItem(items, crate.grid, createItem(items, 'bandage'));
+    const into = { owner: self, grid: 'vault', x: 0, y: 1, rotated: false } as const;
+    expect(act({ type: 'move', from: loot('bandage'), to: into })).toBe(true);
+    // Killed: only the knife and the vault come out (keptGear), then settled as a loss.
+    const gear = keptGear(JSON.parse(JSON.stringify(c.gear)) as typeof c.gear, false);
     settleFound(gear, false, false);
-    const kept = gearItems(gear);
-    expect(kept.find((i) => i.item === 'bandage')?.found).toBeUndefined();
-    expect(kept.find((i) => i.item === 'watch')?.found).toBe(true);
+    const at = (x: number, y: number) =>
+      gear.vault!.items.find((g) => g.x === x && g.y === y)!.item;
+    expect(at(0, 1).item).toBe('bandage');
+    expect(at(0, 1).found).toBeUndefined(); // looted, moved into the vault
+    expect(at(0, 0).found).toBe(true); // brought in found
+    expect(gearItems(gear).some((i) => i.brought || i.refound)).toBe(false);
   });
 
   it('the server keeps no more found items of a kind than went in, after a lost raid', () => {

@@ -48,15 +48,16 @@ export const RECOIL = {
   /** The spring's damping ratio, below 1: the gun overshoots each kick a little. */
   damping: 0.6,
   /**
-   * Every kick (up and sideways) of a player aiming with a thumb, on a touchscreen or a
-   * controller (PlayerInput.thumb): a mouse pulls down 20° with a flick of the wrist, a thumb
-   * runs out of screen (the user's call, 2026-11-08). Guns' numbers stay as scaled from Tarkov.
-   * Raised from 0.6 on 2026-11-11 with the eased burst: at 0.6 an AKM held at 10 m with no
+   * Every player's kick (up and sideways), on a touchscreen, a controller or a mouse alike;
+   * the AI's is left at the guns' own. Set for a thumb, which runs out of screen where a mouse
+   * pulls down 20° with a flick of the wrist (the user's call, 2026-11-08), and the same for
+   * everyone since PvP (C19, the user's call, 2026-12-14): the sim never asks what a player
+   * aims with, which a client could claim falsely. At 0.6 an AKM held at 10 m with no
    * pull-down landed 29 of 30.
    */
-  thumb: 0.75,
+  player: 0.75,
   /**
-   * Every gun's kick (up and sideways), for everyone, on top of thumb: guns' numbers stay as
+   * Every gun's kick (up and sideways), for everyone, on top of player: guns' numbers stay as
    * scaled from Tarkov (the user's call, 2026-11-10: "reduce recoil across the board by 30%").
    */
   scale: 0.7,

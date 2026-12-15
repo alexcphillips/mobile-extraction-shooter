@@ -1,4 +1,10 @@
-import type { ItemDb, Outfit, ModelShape, WeaponState } from '@mes/shared';
+import {
+  MAG_CHECK,
+  type ItemDb,
+  type Outfit,
+  type ModelShape,
+  type WeaponState,
+} from '@mes/shared';
 import * as THREE from 'three';
 import { DEFAULT_OUTFIT } from './character';
 import { TriangleBuilder } from './geometry';
@@ -49,10 +55,15 @@ function arms(grip: Point, support: Point | null, outfit: Outfit): ModelShape[] 
     limb([gx, gy - 0.01, gz - 0.02], [gx + 0.01, gy - 0.02, gz + 0.06], 0.022, 0.032, glove),
     limb([gx + 0.01, gy - 0.03, gz + 0.06], [gx + 0.1, gy - 0.22, gz + 0.36], 0.03, 0.034, sleeve),
   ];
-  if (!support) return right;
+  return support ? [...right, ...leftArm(support, outfit)] : right;
+}
+
+/** The left forearm and hand, the hand at `support`, the sleeve back and down out of view. */
+function leftArm(support: Point, outfit: Outfit): ModelShape[] {
+  const sleeve = hex(outfit.top);
+  const glove = hex(outfit.hands);
   const [sx, sy, sz] = support;
   return [
-    ...right,
     limb([sx, sy - 0.02, sz + 0.035], [sx, sy - 0.02, sz - 0.045], 0.026, 0.03, glove),
     limb(
       [sx - 0.005, sy - 0.04, sz + 0.03],
@@ -63,6 +74,21 @@ function arms(grip: Point, support: Point | null, outfit: Outfit): ModelShape[] 
     ),
   ];
 }
+
+/** 0 at a, 1 at b, eased between. */
+function ease(a: number, b: number, t: number): number {
+  const x = Math.max(0, Math.min(1, (t - a) / (b - a)));
+  return x * x * (3 - 2 * x);
+}
+
+/**
+ * Where the left hand holds a magazine taken out for a check (MC-1), from its top (the
+ * mount): down its left side, so the top faces up to the eye.
+ */
+const MAG_HOLD: Point = [-0.028, -0.065, 0.01];
+/** How far the magazine comes down out of the well, then left, up and back to be seen (m). */
+const MAG_PULL = 0.07;
+const MAG_SHOW: Point = [0.1, 0.13, 0.08];
 
 /** Where the gun sits relative to the camera, from the hip and aimed down the sight. */
 const HIP = new THREE.Vector3(0.1, -0.115, -0.46);
@@ -120,6 +146,17 @@ export class Viewmodel {
   private suppressed = false;
   /** How long the current reload takes, from when it started; 0 when not reloading. */
   private reloadTotal = 0;
+  /**
+   * A magazine check (MC-1), set by the game each frame: seconds left, or 0. The gun rolls
+   * to the right and dips; a magazine-fed gun's left hand takes the magazine out and tilts
+   * its top up to the eye, drawn as the gun without it (checkModel) and the magazine in hand
+   * (magModel), both built with the gun so a check builds nothing.
+   */
+  checking = 0;
+  private readonly checkModel: THREE.Mesh;
+  private readonly magHand = new THREE.Group();
+  private readonly magModel: THREE.Mesh;
+  private magAt: THREE.Vector3 | null = null;
   /** When the last knife swing started, and how long its slash lasts (ms). */
   private slashAt = -Infinity;
   private slashMs = SLASH_MS;
@@ -134,12 +171,18 @@ export class Viewmodel {
     );
     this.lens.renderOrder = -1;
     this.lens.visible = false;
+    this.checkModel = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
+    this.magModel = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
+    this.checkModel.visible = false;
+    this.magHand.visible = false;
+    this.magHand.add(this.magModel);
     this.flash = new THREE.Mesh(
       new THREE.BoxGeometry(0.06, 0.06, 0.08),
       new THREE.MeshBasicMaterial({ color: 0xffd36b }),
     );
     // Visible until the first update, so the warm-up draw compiles its shader.
     this.gun.add(this.model, this.scopedModel, this.lens, this.flash, this.muzzle);
+    this.gun.add(this.checkModel, this.magHand);
     this.pointing.rotation.order = 'YXZ';
     this.pointing.add(this.gun);
     this.holder.add(this.pointing);
@@ -156,6 +199,20 @@ export class Viewmodel {
     const hands = arms(gun.grip, gun.support, this.outfit);
     this.build([...gun.shapes, ...hands]);
     this.build([...(gun.scope?.shapes ?? []), ...hands], this.scopedModel);
+    // The magazine check's two parts (MC-1): the gun without its magazine or left hand, and
+    // the magazine about its top, the left hand on it.
+    const m = gun.mag;
+    this.magAt = m ? new THREE.Vector3(...m.at) : null;
+    if (m) {
+      const [ax, ay, az] = m.at;
+      const own = gun.shapes.filter((_, i) => i < m.from || i >= m.to);
+      this.build([...own, ...arms(gun.grip, null, this.outfit)], this.checkModel);
+      const magShapes = gun.shapes
+        .slice(m.from, m.to)
+        .map((s) => ({ ...s, x: s.x - ax, y: s.y - ay, z: s.z - az }));
+      this.build([...magShapes, ...leftArm(MAG_HOLD, this.outfit)], this.magModel);
+      this.magHand.position.set(ax, ay, az);
+    }
     // Looking through a scope, its eyepiece (the sight point) comes up to the eye.
     this.scopeAim = gun.scope
       ? new THREE.Vector3(
@@ -207,6 +264,7 @@ export class Viewmodel {
     const knife = knifeModel(items, id);
     this.build([...knife.shapes, ...arms(knife.grip, null, this.outfit)]);
     this.scopeAim = null;
+    this.magAt = null;
     this.hip.copy(KNIFE_HIP);
     this.aimed.copy(KNIFE_HIP);
   }
@@ -221,6 +279,7 @@ export class Viewmodel {
     this.lasers.length = 0;
     this.build([...shapes, ...arms(grip, null, this.outfit)]);
     this.scopeAim = null;
+    this.magAt = null;
     this.hip.copy(PISTOL_HIP);
     this.aimed.copy(PISTOL_HIP);
     this.aimRoll = 0;
@@ -290,9 +349,27 @@ export class Viewmodel {
     const across = p >= 0 && p < 1 ? (1 - Math.cos(Math.PI * p)) / 2 : 0;
     // Looking through a scope the eyepiece is at the eye; otherwise between hip and sights.
     const through = scoped && !!this.scopeAim;
-    this.model.visible = !through;
-    this.scopedModel.visible = through;
-    this.lens.visible = through;
+    // A magazine check (MC-1): cp runs 0 to 1 over it. The gun rolls and dips (look); the
+    // magazine is pulled down out of the well (pull), then brought up toward the face, its
+    // top tilted to the eye (show), and back the same way.
+    const checking = this.checking > 0;
+    const cp = checking ? 1 - this.checking / MAG_CHECK.time : 0;
+    const look = checking ? ease(0, 0.2, cp) * (1 - ease(0.8, 1, cp)) : 0;
+    const pull = checking && this.magAt ? ease(0.1, 0.24, cp) * (1 - ease(0.8, 0.92, cp)) : 0;
+    const show = pull ? ease(0.22, 0.4, cp) * (1 - ease(0.64, 0.8, cp)) : 0;
+    const magOut = pull > 0 && !through;
+    this.model.visible = !through && !magOut;
+    this.checkModel.visible = magOut;
+    this.magHand.visible = magOut;
+    if (magOut) {
+      const at = this.magAt!;
+      this.magHand.position.set(
+        at.x - show * MAG_SHOW[0],
+        at.y - pull * MAG_PULL + show * MAG_SHOW[1],
+        at.z + show * MAG_SHOW[2],
+      );
+      this.magHand.rotation.set(show * 0.75, show * 0.4, show * 0.55);
+    }
     if (through) this.gun.position.copy(this.scopeAim!);
     else this.gun.position.lerpVectors(this.hip, this.aimed, aim);
     // A canted sight: the gun rolls as it comes up, about the sight point, so the sight stays
@@ -306,11 +383,13 @@ export class Viewmodel {
       this.gun.position.y += aim * (sy - (s * sx + c * sy));
     }
     this.gun.position.x += swayX - across * 0.26 + slash * 0.04;
-    this.gun.position.y += swayY - dip * 0.08 - down * 0.3 - lowered * 0.14 + slash * 0.05;
+    this.gun.position.y +=
+      swayY - dip * 0.08 - down * 0.3 - lowered * 0.14 + slash * 0.05 - look * 0.03;
     this.gun.position.z += this.kick * 0.03 - slash * 0.16 + lowered * 0.04;
-    this.gun.rotation.x = this.kick * 0.04 * (1 - aim) - dip * 0.35 - down * 1.1 - lowered * 0.7;
-    this.gun.rotation.y = slash * 0.9;
-    this.gun.rotation.z = dip * 0.5 - slash * 1.2 + roll;
+    this.gun.rotation.x =
+      this.kick * 0.04 * (1 - aim) - dip * 0.35 - down * 1.1 - lowered * 0.7 - look * 0.12;
+    this.gun.rotation.y = slash * 0.9 + look * 0.15;
+    this.gun.rotation.z = dip * 0.5 - slash * 1.2 + roll - look * 0.45;
     this.flash.visible = now < this.flashUntil;
   }
 

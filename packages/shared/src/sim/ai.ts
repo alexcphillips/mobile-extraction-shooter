@@ -27,7 +27,7 @@ import {
 } from './grenades';
 import { HEALTH, LEFT_ARM, RIGHT_LEG, TOTAL_HP, totalHp } from './health';
 import { zoneToTreat, type MedRef } from './meds';
-import { createCharacterHit, raycastCharacters } from './hit-zones';
+import { HIT_CAPSULES, capsuleEnds, createCharacterHit, raycastCharacters } from './hit-zones';
 import { MOVEMENT } from './movement';
 import {
   bodyPoint,
@@ -239,7 +239,11 @@ export const AI = {
    * for a moment at a time, each one restarting quickReaction, and never fired).
    */
   blink: 0.3,
-  /** Degrees added to its settled aim error by a target moving at sprint speed... */
+  /**
+   * Degrees added to its settled aim error by a target moving at sprint speed, side to side
+   * only: tracking a mover misses ahead or behind, not over or under (2026-12-12: up and
+   * down it swung a strafer's chest aim into the face)...
+   */
   targetMoveError: 2.5,
   /** ...while it moves itself... */
   selfMoveError: 0.5,
@@ -273,6 +277,20 @@ export const AI = {
   aimHeight: 0.75,
   aimVertical: 0.45,
   /**
+   * It aims lower the less sure its shot is, as a shooter goes for center mass (2026-12-12,
+   * the user's call: face shots ended most fights). The top of its error (vertical wander
+   * plus aimMargin times its gun's spread, hip or aimed, in radians times the range) stays
+   * aimChinGap meters under the bottom of the head where it is now (a runner's head drops
+   * and leans into the run; a fixed share of standing height left the aim a few
+   * centimeters under a strafer's face at 3–5 m); never lower than aimLowest.
+   * Aiming at the upper chest with error that reached the face put head or face in 60–90%
+   * of deaths (shots-to-kill.measure.test.ts, rifle held, still and strafing): a wander up
+   * killed outright while one down only wounded. A sure shot still aims at aimHeight.
+   */
+  aimChinGap: 0,
+  aimMargin: 0.45,
+  aimLowest: 0.55,
+  /**
    * Degrees of aim error added, at once, while all it can see of its target is the head
    * (over cover or round a corner). A head is a small mark: it takes a few bursts to find
    * it rather than the first, so a head over cover has time to drop or move (the user's
@@ -291,8 +309,12 @@ export const AI = {
   /** Seconds between bursts, and between pulls of a semi-automatic. */
   burstPause: [0.35, 0.8],
   semiPause: [0.25, 0.5],
-  /** Aims down the sights at targets further than this. */
-  aimDownRange: 12,
+  /**
+   * Aims down the sights at targets further than this; closer, it fires from the hip. Not
+   * further (2026-12-12): at 9–12 m a hip cone is wider than a body, so a wander up through
+   * it ended a quarter to two thirds of fights in the face.
+   */
+  aimDownRange: 8,
   /** Sidesteps while fighting in range: stick push and how long each way. */
   strafePace: 0.5,
   strafeTime: [0.8, 2],
@@ -5247,9 +5269,15 @@ function fight(
   let ty = ai.focusY + MOVEMENT.standHeight * 0.6;
   let tz = ai.focusZ;
   let headOnly = false;
+  // The share of its aim error that's from its target moving: side to side only (aimAt).
+  const sideways = sees
+    ? AI.targetMoveError *
+      DEG *
+      Math.min(1, Math.hypot(target.vx, target.vz) / MOVEMENT.sprintSpeed)
+    : 0;
   if (sees) {
     const p = chestPoint;
-    bodyPoint(target, target.height * AI.aimHeight, p);
+    bodyPoint(target, aimHeightOn(c, ai, def, target, sideways), p);
     if (!clearLine(world, c.x, eyeHeight(c), c.z, p.x, p.y, p.z)) {
       bodyPoint(target, target.height - 0.15, p);
       headOnly = true;
@@ -5313,7 +5341,7 @@ function fight(
       DEG;
     ai.aimError = settled + (ai.aimError - settled) * Math.exp(-DT / ai.skill.aimSettle);
   }
-  aimAt(state, c, ai, tx, ty, tz, headOnly ? AI.headOnlyError * DEG : 0);
+  aimAt(state, c, ai, tx, ty, tz, headOnly ? AI.headOnlyError * DEG : 0, sideways);
   input.aim = sees && across > AI.aimDownRange;
   // Jug empties his drum before reloading (AI-8): volume of fire.
   reloadIfLow(state, c, items, sees || ai.skill.charge ? 0 : 0.5);
@@ -5355,6 +5383,29 @@ function fight(
   }
 }
 
+/** How high on a seen target's body it aims, from its feet (AI.aimChinGap). */
+function aimHeightOn(
+  c: Character,
+  ai: AiState,
+  def: ReturnType<typeof weaponDef>,
+  target: Character,
+  /** Radians of its aim error that are side to side only (aimAt). */
+  sideways: number,
+): number {
+  const hip = statAt('hipFire', def.stats.hipFire);
+  const spread = (hip + (statAt('accuracy', def.stats.accuracy) - hip) * c.aim) * DEG;
+  const error = Math.max(0, ai.aimError - sideways) * AI.aimVertical + spread * AI.aimMargin;
+  const below = error * Math.hypot(target.x - c.x, target.z - c.z);
+  const head = HIT_CAPSULES[0]!;
+  capsuleEnds(target, head, chinA, chinB);
+  const chin = Math.min(chinA[1]!, chinB[1]!) - head.radius - target.y;
+  const h = target.height;
+  return Math.max(h * AI.aimLowest, Math.min(h * AI.aimHeight, chin - AI.aimChinGap - below));
+}
+// Scratch: the target's head zone's ends (aimHeightOn).
+const chinA = [0, 0, 0];
+const chinB = [0, 0, 0];
+
 /** Looks at a point, off by its aim error, wandering smoothly, and pulls against recoil. */
 function aimAt(
   state: SimState,
@@ -5365,13 +5416,16 @@ function aimAt(
   z: number,
   /** Radians of error on top of its own (AI.headOnlyError). */
   extra = 0,
+  /** Radians of its own error that are side to side only (AI.targetMoveError). */
+  sideways = 0,
 ): void {
   const t = state.tick * DT;
   const e = ai.aimError + extra;
+  const up = Math.max(0, ai.aimError - sideways) + extra;
   aimYaw = yawTo(c, x, z) + e * Math.sin(t * 2.3 + ai.aimPhase) - c.recoilYaw * AI.recoilControl;
   aimPitch =
     Math.atan2(y - eyeHeight(c), Math.hypot(x - c.x, z - c.z)) +
-    e * AI.aimVertical * Math.sin(t * 3.1 + ai.aimPhase * 1.7) -
+    up * AI.aimVertical * Math.sin(t * 3.1 + ai.aimPhase * 1.7) -
     c.recoilPitch * AI.recoilControl;
 }
 

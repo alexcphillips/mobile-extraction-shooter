@@ -10,8 +10,21 @@
   "preview_urls": false,
   // Built by scripts/raid-assets.mjs: maps cut to their sim parts, nav bakes, content.
   "assets": { "directory": "assets", "binding": "ASSETS", "run_worker_first": true },
-  "durable_objects": { "bindings": [{ "name": "RAID", "class_name": "RaidRoom" }] },
+  // Raids, and the matchmaking queues that start them (C18).
+  "durable_objects": {
+    "bindings": [
+      { "name": "RAID", "class_name": "RaidRoom" },
+      { "name": "QUEUE", "class_name": "RaidQueue" },
+    ],
+  },
+  // Each player's result goes to the API (C16), over its RaidResults entrypoint.
+  "services": [
+    { "binding": "API", "service": "mobile-extraction-shooter", "entrypoint": "RaidResults" },
+  ],
   // SQLite-backed: the only kind the free plan has.
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RaidRoom"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["RaidRoom"] },
+    { "tag": "v2", "new_sqlite_classes": ["RaidQueue"] },
+  ],
   "observability": { "enabled": true },
 }

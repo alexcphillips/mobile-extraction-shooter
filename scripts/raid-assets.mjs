@@ -12,6 +12,8 @@ import { importTs, SHARED } from './mapkit/import-ts.mjs';
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = resolve(ROOT, 'packages/raid/assets');
 mkdirSync(OUT, { recursive: true });
+// The rebuild stamps stay here: Cloudflare reads the ignore list from inside the assets folder.
+writeFileSync(resolve(OUT, '.assetsignore'), '*.stamp\n');
 
 /** Every JSON file in a content folder, keyed by its path as the loaders expect. */
 function readDir(dir) {

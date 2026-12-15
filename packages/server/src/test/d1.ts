@@ -77,6 +77,9 @@ const noRaids = new Proxy({} as DurableObjectNamespace, {
   },
 });
 
-export function testEnv(raids: DurableObjectNamespace = noRaids): Env {
-  return { DB: createTestDb(), RAIDS: raids };
+export function testEnv(
+  raids: DurableObjectNamespace = noRaids,
+  queues: DurableObjectNamespace = noRaids,
+): Env {
+  return { DB: createTestDb(), RAIDS: raids, QUEUES: queues };
 }

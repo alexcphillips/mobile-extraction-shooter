@@ -2,7 +2,6 @@ export { FixedTimestep, TICK_RATE, TICK_SECONDS } from './tick';
 export {
   ACCOUNT,
   PROTOCOL_VERSION,
-  SIGNAL,
   SOCIAL,
   type Activity,
   type Device,
@@ -10,7 +9,6 @@ export {
   type FriendRequest,
   type FriendRequestRequest,
   type FriendsResponse,
-  type IceResponse,
   type Party,
   type PartyInvite,
   type PartyInviteRequest,
@@ -22,10 +20,6 @@ export {
   type PartyResponse,
   type PartyStart,
   type PresenceRequest,
-  type Signal,
-  type SignalKind,
-  type SignalRequest,
-  type SignalsResponse,
   type AdminGiveRequest,
   type ApiError,
   type ApiErrorCode,
@@ -216,6 +210,7 @@ export {
   keptItems,
   startQuests,
   knownObjectives,
+  leaveAsMissing,
   startRaid,
   timeLeft,
   updateRaid,
@@ -494,6 +489,9 @@ export {
   partIn,
   partOut,
   RELOAD,
+  MAG_CHECK,
+  magLevel,
+  canCheckMag,
   updateWeapon,
   weaponStats,
   falloffAt,
@@ -951,7 +949,6 @@ export {
   upgradeModule,
 } from './hangar';
 export { findInStash, plainItem, stashCount, takeFromStash, takeOneFromStash } from './stash';
-export { pickHost } from './coop/host';
 export { Cushion } from './net/cushion';
 export { PRESSES, mergeInputs } from './net/inputs';
 export { apply, diff, strip, type Patch } from './net/sync';
@@ -961,6 +958,8 @@ export { SIM_KEYS, prepMap } from './content/sim-map';
 export {
   RaidLoop,
   INPUTS_PER_MESSAGE,
+  GRACE_TICKS,
+  type RaidCheckpoint,
   type RaidContent,
   type RaidJoiner,
   type RaidWelcome,
@@ -968,7 +967,18 @@ export {
   type RaidOver,
   type ToPlayer,
   type ToRaid,
+  type RaidResultOut,
 } from './net/raid-loop';
+export { cleanInput, limitTurn, MOST_ACTIONS, TURN_PER_TICK } from './net/clean-input';
+export { newTally, raidResult, type Tally } from './net/raid-result';
+export {
+  QUEUE,
+  matchQueue,
+  type FromQueue,
+  type Match,
+  type ToQueue,
+  type Waiting,
+} from './net/queue';
 export { Perception, STEP_RANGE, VIEW, noiseCell, type Seen } from './net/view';
 export { touchDoor, touchGround, touchLoot, trackTouched, type Touched } from './sim/touched';
 export { gunRecoil } from './sim/recoil';

@@ -6,6 +6,7 @@ import {
   blockedBy,
   fittedLook,
   foldParts,
+  magazineFed,
   meleeDef,
   modelShapes,
   SCOPE_LENS,
@@ -45,6 +46,11 @@ export interface GunModel {
   window: { lens: number; fill: number } | null;
   /** The back of the gun's own model (its factory stock's butt), in z: where the shoulder is. */
   butt: number;
+  /**
+   * A magazine-fed gun's fitted magazine: its shapes are shapes[from, to), and `at` its
+   * mount, the top of the magazine (MC-1: the first-person view takes it out). Else null.
+   */
+  mag: { from: number; to: number; at: Vec3 } | null;
 }
 
 /**
@@ -87,6 +93,7 @@ export function gunModel(w: WeaponState, items: ItemDb): GunModel {
   let support: Vec3 = m.support;
   let suppressed = gun.suppressed ?? false;
   const lasers: Vec3[] = [];
+  let mag: GunModel['mag'] = null;
   for (const slot of ATTACHMENT_SLOTS) {
     const id = a[slot];
     const at = m.mounts?.[slot];
@@ -98,7 +105,9 @@ export function gunModel(w: WeaponState, items: ItemDb): GunModel {
     // A folded stock turns about its hinge, the gun's or its own (WF-1).
     const fold = slot === 'stock' && w.folded ? (m.stockFold ?? def.model.fold) : undefined;
     const parts = fold ? { parts: foldParts(def.model.parts, fold) } : def.model;
+    const from = shapes.length;
     modelShapes(parts, shapes, mount);
+    if (slot === 'magazine' && magazineFed(gun)) mag = { from, to: shapes.length, at: mount };
     if (scoped) modelShapes(parts, scoped, mount, undefined, slot === 'optic');
     if (slot === 'muzzle') {
       if (def.model.muzzle) muzzle = addVec(mount, def.model.muzzle);
@@ -134,6 +143,7 @@ export function gunModel(w: WeaponState, items: ItemDb): GunModel {
         ? { lens: look.lens, fill: look.fill }
         : null,
     butt: backOf(m.parts),
+    mag,
   };
 }
 
