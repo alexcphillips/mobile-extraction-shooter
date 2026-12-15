@@ -50,7 +50,7 @@ Each feature doc gets written in its own session: read the code for that feature
 - ◐ [monitoring](features/monitoring.md): errors and crashes on devices, the raid server's health, costs and quotas, integrity, alerts (started: the rules; the work is roadmap MO-1–MO-6)
   - ◐ [morning-report](features/morning-report.md): the owner's daily report by email and phone (started: the rules; built in MO-4)
 - ☐ **hangar**: the base between raids
-- ☐ **profile-and-server**: accounts, saves, wipes, social, admin
+- ◐ [profile-and-server](features/profile-and-server.md): accounts, saves, wipes, social, admin (started: stash saves, limits on abuse, dev powers)
 - ☐ **coop**: raid server, sync, party
 - ☐ **hud-and-ui**: HUD, menus, stash screens
 - ☐ **rendering-and-performance**: rendering, chunk merging, the phone budget
@@ -72,6 +72,7 @@ These come from before this system. They are kept because no code holds what's i
 - [ui.md](ui.md): the house style for screens outside the raid (color roles, type, spacing, page anatomy, shared pieces).
 - [exteriors.md](exteriors.md): how to dress a building's outside to the bar, without changing how it plays.
 - [coop.md](coop.md): the multiplayer plan (PvP raids on Cloudflare).
+- [platforms.md](platforms.md): the plan for desktop (Steam) and phone apps.
 - [hangar.md](hangar.md): the Hangar plan. Partly stale (crafting was removed for barters).
 
 ## The archive

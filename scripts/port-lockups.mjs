@@ -126,9 +126,15 @@ export function lockupCourt({ C }) {
     n.push(ided(`court-lockup-${k + 1}-roof`, box(RX0 - 0.1, a, RX1 + 0.3, b, h, h + 0.2, col)));
   });
   // The works: its upper floor (the stair's hole cut), the roofs, the mezzanine.
-  const hole = [63.3, 36.5, 68.7, 37.9];
+  // The rail stands in its north strip, beside the stair (on it, it cuts into the treads); the
+  // floor fills that strip at the head, where the rail is clear above it, so no slit at floor
+  // height looks down beside the top step (map-voids.mjs).
+  const holes = [
+    [64, 36.5, 68.7, 36.6],
+    [63.3, 36.6, 68.7, 37.9],
+  ];
   n.push(
-    ...union([[58.2, 33, 72.5, 38]], [hole], G - 0.2, G, '#7d7a74').map((b, k) =>
+    ...union([[58.2, 33, 72.5, 38]], holes, G - 0.2, G, '#7d7a74').map((b, k) =>
       ided(`court-works-floor-${k + 1}`, b),
     ),
   );
@@ -137,9 +143,11 @@ export function lockupCourt({ C }) {
     type: 'stairs',
     id: 'court-works-stairs',
     color: STEEL,
-    pos: [66.0, 0, 37.2],
+    // to the hole's south edge, its head at its west edge: short of them it left slits onto
+    // the drop (map-voids.mjs)
+    pos: [65.95, 0, 37.25],
     yaw: -90,
-    size: [1.2, G, 5.2],
+    size: [1.3, G, 5.3],
   });
   n.push(
     ided(

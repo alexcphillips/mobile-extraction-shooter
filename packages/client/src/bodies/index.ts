@@ -17,6 +17,7 @@ import { CapsuleBody } from '../render/capsule-body';
 import { DEFAULT_OUTFIT, loadCharacter } from '../render/character';
 import { CharacterBody, CharacterRig } from '../render/character-body';
 import { startOwnBodies } from './own';
+import { startBodySheet } from './sheet';
 
 /** One pose to show: a character set up in that state. */
 interface Pose {
@@ -164,12 +165,14 @@ function character(id: number, x: number): Character {
  * zones drawn see-through over them, to check animation and that bodies match their hit
  * zones. ?focus=<n> looks at one, ?view=front|side|back|top turns the camera, ?zones=0
  * hides the hit zones, ?close frames the head, ?t=<seconds> stops time there (for screenshots).
- * ?body=own shows our own body instead (bodies/own.ts).
+ * ?body=own shows our own body instead (bodies/own.ts); ?body=sheet the body sheet (bodies/sheet.ts).
  */
 export async function startBodies(canvas: HTMLCanvasElement, status: HTMLElement): Promise<void> {
   const q = new URLSearchParams(location.search);
   // CH-3: our own body in the fit check's poses, wearing the test kit.
   if (q.get('body') === 'own') return startOwnBodies(canvas, status, q);
+  // CH-3e: kits by poses, close and at range (scripts/body-sheet.mjs).
+  if (q.get('body') === 'sheet') return startBodySheet(canvas, status, q);
   const items = loadItems();
   const enemies = loadEnemies();
   const rig = new CharacterRig(await loadCharacter('/characters/mannequin.glb'));

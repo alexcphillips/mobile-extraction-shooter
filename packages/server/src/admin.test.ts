@@ -1,7 +1,11 @@
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { countOf, itemDef, stackSize } from '@mes/shared';
-import { MAX_GIVE_STACKS } from './admin';
-import { loadItems } from './content';
+import { MAX_GIVE_STACKS, admin } from './admin';
+import { loadItems, raidDefs } from './content';
+import { closedRaids } from './raid-switches';
 import { testEnv } from './test/d1';
 import { TestClient } from './test/client';
 
@@ -28,6 +32,48 @@ describe('admin', () => {
     expect((await named.register('carl')).admin).toBe(false);
     // Everyone on the dev server.
     expect((await (await signedIn(true)).ok('GET', '/profile')).admin).toBe(true);
+  });
+
+  it('has every route not there without ADMIN, signed in or not (T3)', async () => {
+    const client = await signedIn(false);
+    const out = new TestClient(testEnv());
+    expect(admin.routes.length).toBeGreaterThan(0);
+    for (const r of admin.routes) {
+      const path = `/admin${r.path.replace(/:[^/]+/g, 'x')}`;
+      for (const who of [client, out])
+        expect((await who.fails(r.method, path, {})).error, `${r.method} ${path}`).toBe(
+          'not-found',
+        );
+    }
+  });
+
+  it('keeps maps still being built closed without ADMIN (T3)', async () => {
+    const env = testEnv();
+    const port = raidDefs().find((r) => r.id === 'port')!;
+    const building = { ...port, id: 'building', dev: true as const };
+    expect(await closedRaids(env, [port, building])).toEqual(['building']);
+    expect(await closedRaids({ ...env, ADMIN: '1' }, [port, building])).toEqual([]);
+  });
+
+  it('keeps admin-only items out of every content file but their own (T3)', () => {
+    const only = [...items.values()]
+      .filter((d) => ('admin' in d && d.admin) || (d.type === 'weapon' && d.spawns !== undefined))
+      .map((d) => d.id);
+    const content = fileURLToPath(new URL('../../../content', import.meta.url));
+    const named: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const path = join(dir, name);
+        if (statSync(path).isDirectory()) {
+          if (path !== join(content, 'items')) walk(path);
+        } else if (name.endsWith('.json')) {
+          const text = readFileSync(path, 'utf8');
+          for (const id of only) if (text.includes(`"${id}"`)) named.push(`${id} in ${path}`);
+        }
+      }
+    };
+    walk(content);
+    expect(named).toEqual([]);
   });
 
   it('is not there without ADMIN', async () => {

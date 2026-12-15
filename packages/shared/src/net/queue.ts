@@ -12,7 +12,7 @@
 
 export const QUEUE = {
   /** How long the first player in the queue waits before a raid starts with whoever's there (ms). */
-  waitMs: 30_000,
+  waitMs: 14_000,
   /** How long a party is held for its other members to queue (ms); then it goes as it is. */
   groupMs: 15_000,
   /** The most players in one raid: the raid server's budget (C10–C13 benchmarks). */
@@ -37,12 +37,14 @@ const ready = (w: Waiting, now: number): boolean =>
 /**
  * The raids to start now from those waiting (oldest first), and when to look again (ms,
  * or null with no one waiting). A raid starts once it's full, or once its oldest group has
- * waited QUEUE.waitMs. Groups that don't fit wait for the next.
+ * waited waitMs (QUEUE.waitMs, or less on the dev server). Groups that don't fit wait for
+ * the next.
  */
 export function matchQueue(
   waiting: readonly Waiting[],
   spawns: number,
   now: number,
+  waitMs: number = QUEUE.waitMs,
 ): { matches: Match[]; next: number | null } {
   const most = Math.max(1, Math.min(spawns, QUEUE.mostPlayers));
   const left = [...waiting].sort((a, b) => a.since - b.since);
@@ -60,7 +62,7 @@ export function matchQueue(
       players += n;
     }
     const full = match.length >= most || players >= QUEUE.mostPlayers;
-    const due = now - match[0]!.since >= QUEUE.waitMs;
+    const due = now - match[0]!.since >= waitMs;
     if (!full && !due) break;
     matches.push(match);
     for (const w of match) left.splice(left.indexOf(w), 1);
@@ -68,13 +70,13 @@ export function matchQueue(
   let next: number | null = null;
   for (const w of left) {
     const t = Math.min(
-      w.since + QUEUE.waitMs,
+      w.since + waitMs,
       w.accounts.length < w.size ? w.since + QUEUE.groupMs : Infinity,
     );
     if (t > now && (next === null || t < next)) next = t;
   }
   // Someone left over who could go now but didn't fill a raid: look again when they're due.
-  if (left.length && next === null) next = now + QUEUE.waitMs;
+  if (left.length && next === null) next = now + waitMs;
   return { matches, next };
 }
 

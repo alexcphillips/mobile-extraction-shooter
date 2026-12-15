@@ -372,6 +372,13 @@ export const HOLD = {
     lowDrop: 0.03,
     /** The chest turns right (spine and chest share it; the neck turns the head back). */
     twist: 0.5,
+    /**
+     * The collarbones (CH-3f), aimed: each shoulder rolled forward and shrugged up, right
+     * then left, radians. The right meets the stock, the left reaches for the handguard. A
+     * third of it at the low ready; looking up shrugs both more (LOOK_SHRUG).
+     */
+    roll: [0.2, 0.12],
+    shrug: [0.08, 0.03],
   },
   pistol: {
     sight: [0.02, -0.02, -0.42],
@@ -382,8 +389,15 @@ export const HOLD = {
     lowPitch: -0.8,
     lowDrop: 0,
     twist: 0,
+    /** Both shoulders pushed forward to the gun, aimed. */
+    roll: [0.15, 0.15],
+    shrug: [0.04, 0.04],
   },
 } as const;
+/** How much of looking up the collarbones shrug, both shoulders, with a gun. */
+const LOOK_SHRUG = 0.2;
+/** How much of the shoulders' roll and shrug the low ready keeps. */
+const LOW_SHOULDERS = 1 / 3;
 /** The eye from the neck joint: up and forward. */
 const EYE_FROM_NECK = [0, 0.12, -0.09] as const;
 /** How much of looking up or down the upper body leans (spine and chest share it, the
@@ -463,6 +477,17 @@ export function holdGun(pose: Pose, h: GunHold, gun: GunPoints, layer: Layer = '
     pose.turnLocal(index.spine, upAxis, -spec.twist / 2);
     pose.turnLocal(index.chest, upAxis, -spec.twist / 2);
     pose.turnLocal(index.neck, upAxis, spec.twist);
+  }
+  // The shoulders roll forward and shrug to the gun (CH-3f), before anything is measured
+  // from them: the rifle's butt goes in the rolled shoulder's pocket.
+  const into = LOW_SHOULDERS + (1 - LOW_SHOULDERS) * h.aim;
+  const lookShrug = Math.max(0, h.pitch) * LOOK_SHRUG;
+  for (const [k, side, bone] of [
+    [0, 1, index.clavicleR],
+    [1, -1, index.clavicleL],
+  ] as const) {
+    pose.turnLocal(bone, upAxis, side * spec.roll[k] * into);
+    pose.turnLocal(bone, leanAxis, -side * (spec.shrug[k] * into + lookShrug));
   }
   pose.update();
   pose.position(index.upperArmR, shoulder);
@@ -597,7 +622,7 @@ export const KNIFE = {
   slashYaw: [0.7, -0.9],
 } as const;
 /** Empty hands: each wrist (the right's; the left mirrors it). */
-export const ARMS_DOWN = [0.21, 0.9, -0.06] as const;
+export const ARMS_DOWN = [0.21, 0.93, -0.06] as const;
 
 const knifeQ = new THREE.Quaternion();
 const wristQ = new THREE.Quaternion();
@@ -790,6 +815,13 @@ function armDepth(
 }
 
 /**
+ * How far the last clearArms moved each arm to clear the torso and its gear, in degrees:
+ * a hanging arm raised out sideways, and the elbow turned round the shoulder–wrist line
+ * (signed). The fit check's arm spread reads it (`anim-check --spread`, the body sheet).
+ */
+export const ARM_CLEAR = { raiseL: 0, raiseR: 0, swivelL: 0, swivelR: 0 };
+
+/**
  * Keeps both arms out of the torso and what's worn on it. A free arm (hanging) first
  * swings its hand out until the arm clears; any arm then turns its elbow round the line
  * from shoulder to wrist (the hand staying where it is) to where it's clearest, preferring
@@ -798,6 +830,7 @@ function armDepth(
 export function clearArms(pose: Pose, layer: Layer, free: boolean): void {
   const { index } = pose.skeleton;
   const boxes = BOXES[layer];
+  ARM_CLEAR.raiseL = ARM_CLEAR.raiseR = ARM_CLEAR.swivelL = ARM_CLEAR.swivelR = 0;
   for (const side of [1, -1]) {
     const [upper, lower, hand] =
       side > 0
@@ -817,6 +850,8 @@ export function clearArms(pose: Pose, layer: Layer, free: boolean): void {
       const c = index.chest * 16;
       out.set(w[c + 8]!, w[c + 9]!, w[c + 10]!).normalize();
       for (let k = 0; k < 20 && depth > SLACK; k++) {
+        if (side > 0) ARM_CLEAR.raiseR += 2;
+        else ARM_CLEAR.raiseL += 2;
         cw.sub(cs)
           .applyAxisAngle(out, (side * 2 * Math.PI) / 180)
           .add(cs);
@@ -841,6 +876,8 @@ export function clearArms(pose: Pose, layer: Layer, free: boolean): void {
       if (d < best - 1e-4) [best, bestAngle] = [d, a];
     }
     if (!bestAngle) continue;
+    if (side > 0) ARM_CLEAR.swivelR = bestAngle / DEG;
+    else ARM_CLEAR.swivelL = bestAngle / DEG;
     swivel.applyAxisAngle(axisU, bestAngle);
     pose.reach(upper, lower, hand, cw, swivel, handQ);
   }

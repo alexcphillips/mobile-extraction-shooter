@@ -98,7 +98,7 @@ export function lootableInReach(
       searchedAimedAt(sim, looks, ex, ey, ez, lx, ly, lz, d) ??
       (solid >= 0 ? containerOf(sim, solid) : null);
     if (shaped) {
-      if (containerInReach(player, shaped)) {
+      if (containerInReach(player, shaped, world)) {
         best = 1.5;
         scratch.container.c = shaped;
         found = scratch.container as Lootable;
@@ -132,7 +132,7 @@ export function lootableInReach(
   }
   for (const e of sim.entities) {
     if (e === player || !e.health.dead) continue;
-    const s = bodyScore(player, ex, ey, ez, lx, ly, lz, e);
+    const s = bodyScore(player, ex, ey, ez, lx, ly, lz, e, world);
     if (s > best && inSight(world, player, e.x, e.y, e.z)) {
       best = s;
       scratch.body.c = e;
@@ -359,8 +359,9 @@ function bodyScore(
   ly: number,
   lz: number,
   b: Character,
+  world: CollisionWorld,
 ): number {
-  if (!bodyInReach(p, b)) return -Infinity;
+  if (!bodyInReach(p, b, world)) return -Infinity;
   // Where the look meets the floor it lies on, a little above its feet.
   const drop = b.y + 0.2 - ey;
   if (ly >= 0 || drop >= 0) return -Infinity;

@@ -20,7 +20,7 @@
 // gensets, a chassis, lashing cages.
 //
 // Ramps are placed by intent; the user fits each one by hand afterwards.
-import { box, group, prefab, r2 } from './mapkit/nodes.mjs';
+import { box, group, prefab, r2, r3 } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
 import { OFFICES_LOOK, officesOutside } from './port-container-offices-exterior.mjs';
 import { inspectionPost, scannerPortal } from './port-inspection-post.mjs';
@@ -291,7 +291,7 @@ function craneBlock(C) {
 
 /**
  * The reefer rack (west strip, map axes): reefers 3 high along z (x 294.5–302.5), the rack
- * along their east ends (x 302.6–305.4) with decks at 2.8 and 5.6, stairs at its south end
+ * along their east ends (x 302.6–305.5) with decks at 2.8 and 5.6, stairs at its south end
  * and from the lower deck up at its north end, and a block east of it whose tops the decks
  * step onto, empty rows giving ways through from the corridor under the rack.
  */
@@ -318,7 +318,9 @@ function reeferRack(C) {
         ),
       );
   // the rack
-  const [RX0, RX1] = [302.6, 305.4];
+  // its east edge meets the east block's container ends (309.5 − LEN / 2), so the decks step
+  // onto their tops with no slit between (map-voids.mjs)
+  const [RX0, RX1] = [302.6, 309.5 - LEN / 2];
   const steel = C.fence;
   // The lower flight lands at the south end; the upper flight rises north from beside its
   // landing, on the lower deck's east side, leaving a way past it on the west to the deck's
@@ -361,7 +363,8 @@ function reeferRack(C) {
     type: 'stairs',
     id: 'yc-rack-stairs-2',
     color: steel,
-    pos: [r2(RX1 - 0.05 - SW / 2), TIER, r2((FZ0 + FZ1) / 2)],
+    // a millimeter short of the east block (5 cm off, a slit onto the drop: map-voids.mjs)
+    pos: [r3(RX1 - 0.001 - SW / 2), TIER, r2((FZ0 + FZ1) / 2)],
     yaw: 180,
     size: [SW, TIER, FZ1 - FZ0],
   });
@@ -369,7 +372,9 @@ function reeferRack(C) {
   const east = [3, 2, 1, 0, 2, 2, 1, 0, 1, 2, 2, 0];
   east.forEach((h, j) => {
     for (let l = 0; l < h; l++)
-      n.push(stacked(C, `yc-rack-east-${j + 1}-${l + 1}`, 309.5, rowZ(j), l, j * 3 + l * 4));
+      // doors east: their plain ends to the rack, so no door gear reaches over the decks or
+      // into the upper flight
+      n.push(stacked(C, `yc-rack-east-${j + 1}-${l + 1}`, 309.5, rowZ(j), l, j * 3 + l * 4, -90));
   });
   // rails on the decks' east edge where nothing meets them, and round the upper deck's ends
   east.forEach((h, j) => {

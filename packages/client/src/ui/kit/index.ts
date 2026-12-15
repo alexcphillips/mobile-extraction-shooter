@@ -1,0 +1,17 @@
+/*
+ * The house style's shared pieces (docs/ui.md, Shared pieces), styled in styles/kit.css.
+ * Pages adopt them screen by screen (the UI rework, docs/roadmap.md); uikit.html shows them all.
+ */
+export { CountBadge, Tag } from './badge';
+export { Button, IconButton } from './button';
+export { ChipRow, type Chip } from './chips';
+export { Icon, type IconName } from './icon';
+export { ItemCard } from './item-card';
+export { InventoryTile } from './item-tile';
+export { ListRow } from './list-row';
+export { Modal } from './modal';
+export { Money } from './money';
+export { Panel } from './panel';
+export { Empty, Locked } from './states';
+export { TabBar, type Tab } from './tabs';
+export { TopBar, type PageBar, type QuickLink } from './top-bar';

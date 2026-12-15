@@ -28,6 +28,7 @@ import {
   stackSize,
   medHelps,
   type AttachmentSlot,
+  type CollisionWorld,
   type BagRef,
   type Character,
   type GearSlot,
@@ -174,12 +175,35 @@ export interface OpenBag {
   y: number;
 }
 
+/**
+ * The screen's width less what a notch's safe area takes from the page past its own
+ * padding (styles/inventory.css → .raid: the larger of 12 px and the inset, each side),
+ * which inventory-layout.ts counts as part of its chrome.
+ */
+function roomAcross(): number {
+  const probe = document.createElement('div');
+  probe.style.cssText =
+    'position:fixed;visibility:hidden;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)';
+  document.body.append(probe);
+  const cs = getComputedStyle(probe);
+  const extra =
+    Math.max(0, (parseFloat(cs.paddingLeft) || 0) - 12) +
+    Math.max(0, (parseFloat(cs.paddingRight) || 0) - 12);
+  probe.remove();
+  return window.innerWidth - extra;
+}
+
 /** A bag window's width: its grid's cells and the window's padding and border. */
 export function bagWindowWidth(def: ItemDef, cell: number): number {
   return def.type === 'container' ? def.grid[0] * cell + 14 : 200;
 }
 
 export class InventoryController implements DragHost {
+  /** The raid's world, for what's in sight (looting.ts); null on the stash screen. */
+  private get sight(): CollisionWorld | null {
+    return this.ctx.world ?? null;
+  }
+
   /** The columns' widths and the cell size in CSS pixels (inventory-layout.ts). */
   readonly layout: InventoryLayout;
   readonly cell: number;
@@ -210,7 +234,7 @@ export class InventoryController implements DragHost {
     private readonly redraw: () => void,
   ) {
     this.target = target;
-    this.layout = inventoryLayout(ctx.items, window.innerWidth, window.innerHeight, !!ctx.stash);
+    this.layout = inventoryLayout(ctx.items, roomAcross(), window.innerHeight, !!ctx.stash);
     this.cell = this.layout.cell;
   }
 
@@ -293,7 +317,7 @@ export class InventoryController implements DragHost {
 
   /** Whether the open body or container is in reach. */
   get reach(): boolean {
-    return this.target !== null && canReach(this.ctx.sim, this.ctx.player, this.target);
+    return this.target !== null && canReach(this.ctx.sim, this.ctx.player, this.target, this.sight);
   }
 
   /**
@@ -314,7 +338,7 @@ export class InventoryController implements DragHost {
   quickBag(ref: ItemRef): OpenBag | null {
     const found = this.find(ref);
     if (!found) return null;
-    const from = 'index' in ref ? gridOf(this.ctx.sim, this.ctx.player, ref) : null;
+    const from = 'index' in ref ? gridOf(this.ctx.sim, this.ctx.player, ref, this.sight) : null;
     // The top one with room for it.
     const open = this.openBags().reverse();
     return open.find((b) => b.grid !== from && canHold(this.ctx.items, b.grid, found.item)) ?? null;
@@ -352,7 +376,7 @@ export class InventoryController implements DragHost {
   /** Whether a stack in a grid can be split there: it's more than one, and there's room. */
   canSplit(ref: InGrid): boolean {
     const found = this.find(ref);
-    const grid = gridOf(this.ctx.sim, this.ctx.player, ref);
+    const grid = gridOf(this.ctx.sim, this.ctx.player, ref, this.sight);
     return (
       !!found && !!grid && found.item.count > 1 && !!findSpot(this.ctx.items, grid, found.item)
     );
@@ -490,7 +514,7 @@ export class InventoryController implements DragHost {
     const owners = this.target && this.reach ? [SELF, this.target] : [SELF];
     for (const owner of owners) {
       for (const name of GRID_NAMES) {
-        const grid = gridOf(this.ctx.sim, this.ctx.player, { owner, grid: name });
+        const grid = gridOf(this.ctx.sim, this.ctx.player, { owner, grid: name }, this.sight);
         grid?.items.forEach((g, index) => {
           const def = itemDef(items, g.item.item);
           if (def.type !== 'attachment' || seen.has(def.id)) return;
@@ -534,7 +558,7 @@ export class InventoryController implements DragHost {
   kitFor(armor: ItemRef): ItemRef | null {
     const { sim, player } = this.ctx;
     for (const place of this.kitPlaces()) {
-      const grid = gridOf(sim, player, place);
+      const grid = gridOf(sim, player, place, this.sight);
       if (!grid) continue;
       for (let index = 0; index < grid.items.length; index++) {
         const ref = { ...place, index, item: grid.items[index]!.item.item };
@@ -682,7 +706,7 @@ export class InventoryController implements DragHost {
     if ('gun' in desc) return { kind: 'part', gun: desc.gun, slot: desc.slot };
     if ('slot' in desc) return { kind: 'slot', owner: desc.owner, slot: desc.slot };
     if (desc.owner.kind === 'ground') return { kind: 'ground' };
-    const grid = gridOf(this.ctx.sim, this.ctx.player, desc);
+    const grid = gridOf(this.ctx.sim, this.ctx.player, desc, this.sight);
     return grid ? { kind: 'grid', ref: desc, grid } : null;
   }
 
@@ -695,7 +719,7 @@ export class InventoryController implements DragHost {
       return !isPart(src.ref) && 'grid' in src.ref;
     if (zone.kind === 'load') {
       if (isPart(src.ref)) return false;
-      return !!loadKind(sim, player, items, zone.gun, src.ref, !!this.ctx.stash);
+      return !!loadKind(sim, player, items, zone.gun, src.ref, !!this.ctx.stash, this.sight);
     }
     if (isPart(src.ref)) {
       // An attachment comes off a gun into a grid, or onto another gun (see gunZone).
@@ -714,7 +738,7 @@ export class InventoryController implements DragHost {
     if (zone.kind === 'into') {
       // Not into where it already is; and only if that grid has room for some of it.
       if (JSON.stringify(src.ref.owner) === JSON.stringify(zone.owner)) return false;
-      const grid = gridOf(sim, player, { owner: zone.owner, grid: 'loot' });
+      const grid = gridOf(sim, player, { owner: zone.owner, grid: 'loot' }, this.sight);
       if (!grid || !canHold(items, grid, found.item)) return false;
       const stack = stackSize(found.def);
       return (
@@ -734,7 +758,7 @@ export class InventoryController implements DragHost {
     if (zone.kind === 'slot') {
       if (!fitsSlot(items, zone.slot, found.item)) return false;
       // Body armor and an armored rig never go on together (2026-11-11).
-      const ch = ownerCharacter(sim, player, zone.owner);
+      const ch = ownerCharacter(sim, player, zone.owner, this.sight);
       return !ch || !gearConflict(items, ch.gear, zone.slot, found.item);
     }
     const grid = zone.grid;
@@ -744,7 +768,7 @@ export class InventoryController implements DragHost {
     if (under && under.item !== found.item && sameStack(under.item, found.item)) {
       return under.item.count < stackSize(found.def);
     }
-    const fromGrid = 'index' in src.ref ? gridOf(sim, player, src.ref) : null;
+    const fromGrid = 'index' in src.ref ? gridOf(sim, player, src.ref, this.sight) : null;
     const ignore = fromGrid === grid && 'index' in src.ref ? src.ref.index : -1;
     const w = rotated ? src.h : src.w;
     const h = rotated ? src.w : src.h;
@@ -761,7 +785,7 @@ export class InventoryController implements DragHost {
   refused(src: DragSource, zone: DropZone): void {
     if (zone.kind !== 'slot' || isPart(src.ref)) return;
     const found = this.find(src.ref);
-    const ch = ownerCharacter(this.ctx.sim, this.ctx.player, zone.owner);
+    const ch = ownerCharacter(this.ctx.sim, this.ctx.player, zone.owner, this.sight);
     if (!found || !ch || !fitsSlot(this.ctx.items, zone.slot, found.item)) return;
     const why = gearConflict(this.ctx.items, ch.gear, zone.slot, found.item);
     if (why) flashHint(src.el, why);
@@ -910,7 +934,7 @@ export class InventoryController implements DragHost {
         }
       }
       for (const name of GRID_NAMES) {
-        const grid = gridOf(this.ctx.sim, this.ctx.player, { owner, grid: name });
+        const grid = gridOf(this.ctx.sim, this.ctx.player, { owner, grid: name }, this.sight);
         const at = grid && this.locateIn(grid, owner, name, undefined, item);
         if (at) return at;
       }
@@ -966,7 +990,7 @@ export class InventoryController implements DragHost {
       const ch = this.character(ref.owner);
       item = ch && (ch.gear as unknown as Record<GearSlot, Item | null>)[ref.slot];
     } else {
-      item = gridOf(sim, player, ref)?.items[ref.index]?.item;
+      item = gridOf(sim, player, ref, this.sight)?.items[ref.index]?.item;
     }
     return item && item.item === ref.item ? { item, def: itemDef(items, item.item) } : null;
   }

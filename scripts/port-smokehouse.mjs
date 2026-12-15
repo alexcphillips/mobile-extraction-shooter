@@ -97,9 +97,10 @@ export function smokehouse({ C, id }) {
     type: 'stairs',
     id: `${id}-loft-stairs`,
     color: L.steel,
-    pos: [-9.3, 0, -3.0],
+    // wall to the hole's east edge: short of it, it left a slit onto the drop (map-voids.mjs)
+    pos: [-9.275, 0, -3.0],
     yaw: 180,
-    size: [1.2, G, 5.2],
+    size: [1.25, G, 5.2],
     thickness: 0.2,
   });
   out.push(...railing(`${id}-loft-stairs-rail`, [-8.62, -0.4], [-8.62, -5.6], 0, L.steel, G));

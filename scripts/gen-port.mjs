@@ -780,7 +780,7 @@ const PLACES = [
         'Skybridge and yard',
         dormsYard({
           C,
-          x0: r2(DORMS.west.pos[0] + DORMS.west.hz),
+          x0: DORMS.west.pos[0] + DORMS.west.hz, // exact: the bridge's floor meets the block's
           x1: r2(DORMS.north.pos[0] - DORMS.north.hx),
           z: DORMS.bridgeZ,
         }),

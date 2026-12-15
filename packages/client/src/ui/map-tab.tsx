@@ -11,6 +11,7 @@ import {
 } from '@mes/shared';
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CUT_ABOVE } from '../editor/cut';
+import { formatMoney } from './money';
 
 /*
  * The map tab (session 11b): an SVG drawn from the map data, looking straight down with
@@ -561,7 +562,7 @@ export function MapTab({ map, sim, player }: Props): ReactNode {
               z: northOf(p) - font,
               text:
                 p.name +
-                (p.pay ? ` · $${p.pay.toLocaleString('en-US')}` : '') +
+                (p.pay ? ` · ${formatMoney(p.pay)}` : '') +
                 (p.noBackpack ? ' · no backpack' : '') +
                 away(p.y),
               big: false,

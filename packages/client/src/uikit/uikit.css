@@ -1,0 +1,54 @@
+/* The proving page's own layout (uikit.html): only what lays the pieces out, on the tokens. */
+#uikit {
+  position: fixed;
+  inset: 0;
+}
+
+#uikit > .raid {
+  gap: 10px;
+  overflow-y: auto;
+  touch-action: pan-y;
+  font:
+    var(--fs-body) / 1.4 system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+}
+
+#uikit > .raid > * {
+  flex: none;
+}
+
+.proof-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.proof-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 6px;
+}
+
+.proof-tiles {
+  --cell: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+  .proof-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 6px;
+  }
+}

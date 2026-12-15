@@ -1,0 +1,24 @@
+{
+  "port": [
+    {
+      "kind": "crack",
+      "area": [313, 89, 395.5, 123.5],
+      "why": "Containers yc-main: neighboring stacked containers stand 5 cm apart, as at a real yard; set flush, their proud corner rails cut into each other and their faces tear (port-container-yard.mjs GAP)"
+    },
+    {
+      "kind": "crack",
+      "area": [334.5, 50.5, 370.5, 68.5],
+      "why": "Containers yc-crane: neighboring stacked containers stand 5 cm apart, as at a real yard; set flush, their proud corner rails cut into each other and their faces tear (port-container-yard.mjs GAP)"
+    },
+    {
+      "kind": "crack",
+      "area": [305.5, 44, 313.5, 77.5],
+      "why": "The reefer rack's east block: neighboring stacked containers stand 5 cm apart, as at a real yard; set flush, their proud corner rails cut into each other and their faces tear (port-container-yard.mjs GAP)"
+    },
+    {
+      "kind": "leak",
+      "area": [565, 204, 596, 222],
+      "why": "The slipway: an open trench of terrain holes running down into the sea under the ship on the slip, open to the sky by design (docs/features/maps/port.md → Slipway); its floor is barely below ground and the hull stands over it, so the leak test's stairwell rule can't see it's open"
+    }
+  ]
+}

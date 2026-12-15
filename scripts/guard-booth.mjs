@@ -3,8 +3,8 @@
 // footprint and origin (floor under its middle, doorway on +x, service window on +z), since
 // maps place it by them. The wall opposite the service window is solid, so the coat hooks
 // never hang over glass; each hook rolls a jacket or nothing each raid (none to two).
-import { writeFileSync } from 'node:fs';
 import { paint } from './mapkit/lettering.mjs';
+import { writePrefabs } from './mapkit/prefab-writer.mjs';
 
 const r3 = (n) => Math.round(n * 1000) / 1000;
 /** A box by its ends. */
@@ -285,8 +285,4 @@ const jacket = {
   nodes: [{ type: 'group', pos: [0, 0, 0], loot: { container: 'guard-jacket' }, nodes: j }],
 };
 
-for (const p of [booth, jacket])
-  writeFileSync(
-    new URL(`../content/prefabs/${p.id}.json`, import.meta.url),
-    JSON.stringify(p, null, 2) + '\n',
-  );
+await writePrefabs([booth, jacket], { by: import.meta.url });

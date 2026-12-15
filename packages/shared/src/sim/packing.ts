@@ -255,11 +255,12 @@ export function startLoad(
   items: ItemDb,
   mag: ItemRef,
   from: ItemRef,
+  world: CollisionWorld | null,
 ): boolean {
-  const item = reachableItem(state, c, mag);
-  const stack = reachableItem(state, c, from);
+  const item = reachableItem(state, c, mag, world);
+  const stack = reachableItem(state, c, from, world);
   const m = item && magOf(items, item, scratch);
-  if (!m || !stack || loadKind(state, c, items, mag, from, false) !== 'load') return false;
+  if (!m || !stack || loadKind(state, c, items, mag, from, false, world) !== 'load') return false;
   const total = Math.min(m.capacity - m.n, stack.count);
   if (total <= 0) return false;
   begin(c, { kind: 'load', mag, from, next: PACKING.perRound, done: 0, total });
@@ -267,8 +268,14 @@ export function startLoad(
 }
 
 /** Starts unloading a magazine (loose or in a gun), a round at a time. */
-export function startUnload(state: SimState, c: Character, items: ItemDb, mag: ItemRef): boolean {
-  const item = reachableItem(state, c, mag);
+export function startUnload(
+  state: SimState,
+  c: Character,
+  items: ItemDb,
+  mag: ItemRef,
+  world: CollisionWorld | null,
+): boolean {
+  const item = reachableItem(state, c, mag, world);
   const m = item && magOf(items, item, scratch);
   if (!m || m.n <= 0) return false;
   begin(c, { kind: 'unload', mag, next: PACKING.unloadPerRound, done: 0, total: m.n });
@@ -340,7 +347,8 @@ function moveOne(
   world: CollisionWorld | undefined,
 ): boolean {
   if (p.kind === 'pack') return packSome(c, items, 1) > 0;
-  const item = reachableItem(state, c, p.mag!);
+  const sight = world ?? null;
+  const item = reachableItem(state, c, p.mag!, sight);
   const m = item && magOf(items, item, scratch);
   if (!m) return false;
   if (p.kind === 'unload') {
@@ -351,10 +359,10 @@ function moveOne(
     stowRoundsFor(state, c, items, world, round, 1);
     return true;
   }
-  if (loadKind(state, c, items, p.mag!, p.from!, false) !== 'load') return false;
-  const stack = reachableItem(state, c, p.from!)!;
+  if (loadKind(state, c, items, p.mag!, p.from!, false, sight) !== 'load') return false;
+  const stack = reachableItem(state, c, p.from!, sight)!;
   const round = stack.item;
-  if (!takeRounds(state, c, p.from!, 1)) return false;
+  if (!takeRounds(state, c, p.from!, 1, sight)) return false;
   setMag(items, item, m.n + 1, round);
   return true;
 }

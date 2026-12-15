@@ -1005,6 +1005,56 @@ export function itemGained(items: ItemDb, before: Profile, after: Profile): stri
 }
 
 /**
+ * What an item's state is worth to a save check: uses left, as the sim reads them when
+ * left is left out (a med 1, a repair kit 0, a key no limit). Null for items without uses.
+ */
+function usesLeft(items: ItemDb, item: Item): number | null {
+  const type = items.get(item.item)?.type;
+  if (type === 'med') return item.left ?? 1;
+  if (type === 'repair') return item.left ?? 0;
+  if (type === 'key') return item.left ?? Infinity;
+  return null;
+}
+
+/**
+ * The first way an item got better between two profiles that moving things around can't
+ * explain (T1), as a message, or null. Found in raid: no item has more of it found than
+ * before (stacks only join with the same mark). Uses left: matched item by item, best to
+ * best, none has more than one before it, so a save can't refill meds, kits or keys, or
+ * pour one into another. Armor durability is overRepaired's, as kits mend it.
+ */
+export function stateGained(items: ItemDb, before: Profile, after: Profile): string | null {
+  const tally = (p: Profile) => {
+    const found = new Map<string, number>();
+    const uses = new Map<string, number[]>();
+    const add = (item: Item) => {
+      if (item.found) found.set(item.item, (found.get(item.item) ?? 0) + item.count);
+      const left = usesLeft(items, item);
+      if (left !== null) {
+        const list = uses.get(item.item) ?? [];
+        for (let n = 0; n < item.count; n++) list.push(left);
+        uses.set(item.item, list);
+      }
+      if (item.fitted) add(item.fitted);
+      for (const plate of Object.values(item.plates ?? {})) if (plate) add(plate);
+    };
+    forEachItem(p.gear, p.stash, add);
+    for (const list of uses.values()) list.sort((a, b) => b - a);
+    return { found, uses };
+  };
+  const a = tally(before);
+  const b = tally(after);
+  for (const [id, n] of b.found)
+    if (n > (a.found.get(id) ?? 0)) return `more "${id}" found in raid than before`;
+  for (const [id, list] of b.uses) {
+    const had = a.uses.get(id) ?? [];
+    if (list.some((left, i) => left > (had[i] ?? -Infinity) + 1e-6))
+      return `"${id}" has more uses left than before`;
+  }
+  return null;
+}
+
+/**
  * The durability of all the armor, its max durability (sim/repair.ts), and the points
  * left in all the repair kits. Visors on helmets and plates in carriers count too, so
  * taking one off (or putting it on) changes nothing.

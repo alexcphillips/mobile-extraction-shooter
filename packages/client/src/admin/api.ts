@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { formatMoney } from '../ui/money';
 import type { ItemDb } from '@mes/shared';
 import type {
   BoardContent,
@@ -84,10 +85,8 @@ export function useBoard(): Board {
 
 // How things are written.
 
-const SHORT = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
-
-export const cash = (n: number): string => `$${n.toLocaleString('en')}`;
-export const shortCash = (n: number): string => `$${SHORT.format(n)}`;
+export const cash = (n: number): string => formatMoney(n);
+export const shortCash = (n: number): string => formatMoney(n, { compact: true });
 export const plural = (n: number, one: string, many = `${one}s`): string =>
   `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
 

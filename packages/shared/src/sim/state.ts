@@ -269,6 +269,11 @@ export interface SimState {
   nextGround: number;
   /** Grenades thrown and not yet gone off. */
   grenades: Grenade[];
+  /**
+   * The raid server's secret for players' spread (weapons.ts shotRng, C21), never sent;
+   * missing (0) in a browser raid and in a phone's copy, which then guesses its spread.
+   */
+  shotSalt?: number;
   /** Smoke grenades' clouds, until they clear (2026-10-31). */
   smokes: Smoke[];
   /** Each of the world's doors, by index; filled in by the first step (see syncDoors). */

@@ -1,0 +1,51 @@
+/*
+ * The house style's tokens (docs/ui.md). Screens outside the raid use these, never a raw
+ * color or font size; scripts/ui-check.mjs lists any it finds outside this block.
+ *
+ * Breakpoints: a media query can't read a custom property, so these are named here and
+ * written out where they're used; ui-check allows no other layout query.
+ *   touch    not ((hover: hover) and (pointer: fine))      the phone layout and tap sizes
+ *   short    (max-height: 500px)                            a phone held sideways
+ *   roomy    (min-width: 1280px) and (min-height: 720px)    more columns on a PC
+ *   upright  (orientation: portrait) and (pointer: coarse)  only the turn-your-phone screen
+ */
+/* ui-check: tokens */
+:root {
+  /* Neutrals, darkest first. */
+  --well: #0b0f12; /* sunk below the page: bar tracks, the lobby floor */
+  --bg: #0f1417;
+  --cell-bg: #10151a;
+  --panel: #141a1f;
+  --panel-glass: rgb(14 18 21 / 0.86);
+  --raised: #1a2228;
+  --cell-line: #212a31;
+  --raised-hi: #222b32;
+  --line: #2b353d;
+  --line-strong: #3a4650;
+  --dim: #5d6872;
+  --muted: #8d99a3;
+  --text-soft: #c8d1d8;
+  --text: #e8edf1;
+
+  /* Roles: each color has one meaning (ui.md, Color roles). */
+  --accent: #e3a33a;
+  --accent-deep: #c4842a;
+  --accent-ink: #1d1404;
+  --money: var(--text);
+  --danger: #e5533f;
+  --gain: #6fbf5a;
+  --new: #4fb8d6;
+  --favorite: #ffd25a;
+  --barter: #7fd0c0;
+
+  /* Type scale (ui.md, Type scale). */
+  --fs-tag: 10px;
+  --fs-tag-tight: 8px; /* a one-cell-wide tile's labels on a phone's small cells (kit/parts.ts) */
+  --fs-label: 11px;
+  --fs-meta: 12px;
+  --fs-body: 13px;
+  --fs-title: 16px;
+  --fs-hero: 20px;
+  --fs-input: 16px; /* text fields: iOS zooms in on focus below 16px */
+}
+/* ui-check: end tokens */

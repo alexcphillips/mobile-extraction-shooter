@@ -105,7 +105,9 @@ const placed = {
   /**
    * For the item editor only (2026-11-09, IE-1): a part's name ("bolt carrier") and the
    * group it belongs to ("stock"), so a model of many parts can be found and picked a group
-   * at a time. The game ignores both, so adding them changed no format version.
+   * at a time. The game ignores both, so adding them changed no format version, with
+   * one exception: in a worn armor or rig, a group of `clavicleL` or `clavicleR` hangs the
+   * part on that collarbone (CH-3f; client render/body-model.ts → wornPieces).
    */
   name: z.string().min(1).max(40).optional(),
   group: z.string().min(1).max(40).optional(),

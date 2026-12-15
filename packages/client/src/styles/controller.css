@@ -1,0 +1,163 @@
+/* The controller cursor and pad test, and the map editor's switch row. */
+
+/* A switch's row in the map editor's inspector (2026-11-05). */
+.ed-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 0 6px 8px;
+  border-left: 2px solid rgb(255 255 255 / 15%);
+}
+
+/* The controller's menu cursor (CP-2): a dot, and a ring round what it's on. */
+.raid-tab-strip {
+  display: contents;
+}
+
+.pad-cursor,
+.pad-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.pad-cursor {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid var(--cell-bg);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5);
+  box-sizing: border-box;
+}
+
+/* Holding something: an item being dragged, or a slider grabbed. */
+.pad-cursor.grab {
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background: var(--gain);
+}
+
+.pad-ring {
+  box-sizing: border-box;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 45%, transparent);
+  transition:
+    transform 60ms linear,
+    width 60ms linear,
+    height 60ms linear;
+}
+
+.pad-cursor[hidden],
+.pad-ring[hidden] {
+  display: none;
+}
+
+input[type='range'].pad-grabbed {
+  outline: 2px solid var(--gain);
+  outline-offset: 3px;
+}
+
+/* The controller test (input/pad-test.ts): over everything, including settings. */
+.pad-test {
+  position: fixed;
+  inset: max(12px, env(safe-area-inset-top)) 12px 12px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+  font:
+    var(--fs-body)/1.4 system-ui,
+    sans-serif;
+  box-shadow: 0 6px 30px rgb(0 0 0 / 0.6);
+}
+.pad-test header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.pad-test button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--line-strong);
+  color: inherit;
+  font: inherit;
+}
+.pad-test p {
+  margin: 0;
+}
+.pad-test .good {
+  color: var(--gain);
+  font-weight: 600;
+}
+.pad-test .bad {
+  color: var(--danger);
+  font-weight: 600;
+}
+.pad-test-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--raised-hi);
+  overflow-wrap: anywhere;
+}
+.pad-test-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.pad-test-btn {
+  min-width: 24px;
+  padding: 2px 0;
+  border-radius: 4px;
+  background: var(--line-strong);
+  text-align: center;
+  font-size: var(--fs-label);
+}
+.pad-test-btn.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.pad-test-axes {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  align-items: center;
+  font-size: var(--fs-label);
+}
+.pad-test-axis {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line-strong);
+}
+.pad-test-axis i {
+  position: absolute;
+  top: -2px;
+  width: 4px;
+  height: 10px;
+  margin-left: -2px;
+  background: var(--accent);
+}
+.pad-test-log {
+  max-height: 140px;
+  margin: 0;
+  overflow: auto;
+  font-size: var(--fs-label);
+  white-space: pre-wrap;
+}

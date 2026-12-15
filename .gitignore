@@ -160,3 +160,6 @@ look-*.png
 
 # The admin board's log of changes (scripts/admin.mjs)
 .admin/
+
+# Raid bench bot accounts and sessions (scripts/raid-bench/server-bots.mjs)
+scripts/raid-bench/.bots.json

@@ -1,0 +1,69 @@
+import { levelProgress } from '@mes/shared';
+import type { ReactNode } from 'react';
+import { IconButton } from './button';
+import { Money } from './money';
+
+export type QuickLink = 'stash' | 'vendors' | 'market';
+const LINKS: readonly { id: QuickLink; label: string }[] = [
+  { id: 'stash', label: 'Stash' },
+  { id: 'vendors', label: 'Vendors' },
+  { id: 'market', label: 'Market' },
+];
+
+/** What every page's bar shares, handed down by the menu: the money, the level and where the quick links go. */
+export interface PageBar {
+  money: number;
+  xp: number;
+  onLink: (to: QuickLink) => void;
+}
+
+/**
+ * The top bar of every page but the main menu and the raid (ui.md, Top bar): back on the
+ * left, the title with an optional overline, then the money, the player's level (neutral)
+ * and the quick links, the current page's in accent. A hairline under it.
+ */
+export function TopBar({
+  title,
+  overline,
+  onBack,
+  money,
+  xp,
+  current,
+  onLink,
+}: {
+  title: string;
+  overline?: string;
+  onBack: () => void;
+  money: number;
+  xp: number;
+  current?: QuickLink;
+  onLink: (to: QuickLink) => void;
+}): ReactNode {
+  const { level } = levelProgress(xp);
+  return (
+    <header className="ui-topbar">
+      <IconButton icon="back" label="Back" onClick={onBack} />
+      <span className="ui-topbar-title">
+        {overline && <span className="ui-overline">{overline}</span>}
+        <h1>{title}</h1>
+      </span>
+      <span className="ui-topbar-end">
+        <span className="ui-topbar-money">
+          <Money amount={money} />
+        </span>
+        <span className="ui-level" title={`PMC level ${level}`}>
+          {level}
+        </span>
+        {LINKS.map((l) => (
+          <IconButton
+            key={l.id}
+            icon={l.id}
+            label={l.label}
+            on={l.id === current}
+            onClick={() => onLink(l.id)}
+          />
+        ))}
+      </span>
+    </header>
+  );
+}

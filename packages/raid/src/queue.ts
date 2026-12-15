@@ -22,6 +22,8 @@ export interface QueueSetup {
   spawns: number;
   /** Where its raids' rooms are made, or null for anywhere. */
   hint: DurableObjectLocationHint | null;
+  /** How long the first player waits before a raid starts (ms); set on the dev server only. */
+  waitMs?: number;
 }
 
 /** Kept on each socket across hibernation. */
@@ -113,7 +115,12 @@ export class RaidQueue extends DurableObject<Env> {
       await this.ctx.storage.deleteAlarm();
       return;
     }
-    const { matches, next } = matchQueue([...groups.values()], setup.spawns, Date.now());
+    const { matches, next } = matchQueue(
+      [...groups.values()],
+      setup.spawns,
+      Date.now(),
+      setup.waitMs,
+    );
     for (const match of matches) {
       const members: Record<string, string> = {};
       for (const w of match) for (const a of w.accounts) members[a] = w.group;

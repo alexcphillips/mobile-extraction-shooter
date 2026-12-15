@@ -8,8 +8,11 @@
 //          [--give-up <s>]: the first bot gives up (dies) then, for a 'killed' result
 //          [--parties 2,3]: the first bots in parties of these sizes, the rest alone; all go
 //          through the queue (C18), and each line says which room it was matched to
+// Bots keep their accounts and sessions between runs (in .bots.json here, by --base), as
+// sign-ups are limited per IP (T2); new ones wait out the limit.
 // Each bot raids alone (a solo room each). It dials again when both its sockets drop, as
 // the client does, and reports every close, every whole new view, and any rollback.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { importTs, SHARED } from '../mapkit/import-ts.mjs';
 
@@ -56,11 +59,43 @@ function queue(cookie) {
   });
 }
 
-/** Signs a bot up: its name and cookie. */
+const KEPT = new URL('./.bots.json', import.meta.url);
+const kept = existsSync(KEPT) ? JSON.parse(readFileSync(KEPT, 'utf8')) : {};
+
+/**
+ * Bot i: its name and cookie. A kept one whose session still works, its last raid let go
+ * if it's still open; else a new one, waiting out the sign-up limit (T2) when it's hit.
+ */
 async function signUp(i) {
+  const old = kept[base]?.[i];
+  if (old) {
+    try {
+      const { json } = await api(old.cookie, 'GET', '/profile');
+      if (json.raid) await api(old.cookie, 'POST', `/raids/${json.raid.id}/abandon`);
+      // Out of last run's party, so --parties makes them afresh.
+      await api(old.cookie, 'POST', '/party/leave').catch(() => {});
+      return old;
+    } catch {
+      // Signed out, or a fresh database: a new one.
+    }
+  }
   const name = `bot${Date.now().toString(36).slice(-5)}${i}`;
-  const { cookie } = await api(null, 'POST', '/register', { username: name, password: 'hunter22' });
-  return { name, cookie };
+  for (;;) {
+    try {
+      const { cookie } = await api(null, 'POST', '/register', {
+        username: name,
+        password: 'hunter22',
+      });
+      const bot = { name, cookie };
+      (kept[base] ??= [])[i] = bot;
+      writeFileSync(KEPT, JSON.stringify(kept, null, 2));
+      return bot;
+    } catch (err) {
+      if (!String(err).includes('too-many')) throw err;
+      console.log(`bot ${i}: sign-ups limited, waiting a minute`);
+      await new Promise((r) => setTimeout(r, 61_000));
+    }
+  }
 }
 
 /** Puts bots in a party, picks the raid, readies them and starts it, as the menu does. */

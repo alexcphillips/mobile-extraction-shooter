@@ -25,9 +25,11 @@ export const SKELETON_BONES = [
   'chest',
   'neck',
   'head',
+  'clavicleL',
   'upperArmL',
   'forearmL',
   'handL',
+  'clavicleR',
   'upperArmR',
   'forearmR',
   'handR',
@@ -188,7 +190,8 @@ export type OutfitSlot = (typeof OUTFIT_SLOTS)[number];
 
 /** Which outfit color a bone's pieces take. */
 export function outfitSlotOf(bone: SkeletonBone): OutfitSlot {
-  if (bone === 'head' || bone === 'neck') return 'skin';
+  // The neck wears the top's color: a neck gaiter covers it (CH-3f), so no neck shows.
+  if (bone === 'head') return 'skin';
   if (bone === 'handL' || bone === 'handR') return 'hands';
   if (bone === 'footL' || bone === 'footR') return 'feet';
   if (LOWER_BONES.includes(bone)) return 'bottom';

@@ -9,6 +9,7 @@ import {
   type ItemDb,
   type Outfit,
   type OutfitSlot,
+  type ModelPart,
   type ModelShape,
   type SkeletonBone,
 } from '@mes/shared';
@@ -79,6 +80,26 @@ export const MOUNT_OF = {
   backpack: 'backpack',
 } as const;
 
+/**
+ * The bones a worn piece's parts may ride instead of its mount (CH-3f): an armor's or a
+ * rig's shoulder pieces, grouped `clavicleL` or `clavicleR`, hang on the collarbone, so
+ * they shrug and roll with the shoulder rather than stay on the chest.
+ */
+const RIDDEN: readonly SkeletonBone[] = ['clavicleL', 'clavicleR'];
+
+/** A worn item's parts split by the bone they ride: its mount's (null), or a collarbone. */
+export function wornPieces(model: {
+  readonly parts: readonly ModelPart[];
+}): { bone: SkeletonBone | null; parts: ModelPart[] }[] {
+  const by = new Map<SkeletonBone | null, ModelPart[]>();
+  for (const p of model.parts) {
+    const bone = RIDDEN.includes(p.group as SkeletonBone) ? (p.group as SkeletonBone) : null;
+    if (!by.has(bone)) by.set(bone, []);
+    by.get(bone)!.push(p);
+  }
+  return [...by].map(([bone, parts]) => ({ bone, parts }));
+}
+
 const tint = new THREE.Color();
 const base = new THREE.Color();
 
@@ -138,10 +159,11 @@ export function bodyGeometry(
   for (const slot of WORN) {
     const id = gear[slot];
     if (id)
-      pieces.push({
-        shapes: modelShapes(itemDef(items, id).model),
-        bone: skeleton.mounts[MOUNT_OF[slot]],
-      });
+      for (const w of wornPieces(itemDef(items, id).model))
+        pieces.push({
+          shapes: modelShapes({ parts: w.parts }),
+          bone: w.bone ? skeleton.index[w.bone] : skeleton.mounts[MOUNT_OF[slot]],
+        });
   }
 
   const built = pieces.map((p) => {

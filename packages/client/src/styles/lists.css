@@ -1,0 +1,129 @@
+/* Admin item cards and the older lists of rows (friends, quests, admin pages). */
+
+/* The admin page's items, as cards (2026-11-06). */
+.admin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  padding-bottom: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: linear-gradient(to bottom, var(--cell-line), var(--raised));
+}
+
+.admin-give {
+  display: flex;
+  gap: 4px;
+  margin-top: auto;
+  padding: 0 6px;
+}
+
+.raid .admin-give button {
+  flex: 1;
+  padding: 4px 6px;
+  font-size: var(--fs-meta);
+}
+
+/* Lists of rows, from before the vendors page's rework: the friends, quests and admin pages. */
+.vendors-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.vendors-offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vendors-offers li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.vendors-icon {
+  flex: none;
+  width: 32px;
+  max-height: 32px;
+  border-radius: 3px;
+}
+
+.vendors-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.vendors-name span {
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.vendors-offers button {
+  min-width: 92px;
+}
+
+.raid .vendors-offers button.vendors-item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.vendors-offers button:disabled {
+  opacity: 0.45;
+}
+
+/* Picked to sell, several at once (session 13b). */
+.inv-item.picked {
+  outline: 2px solid var(--gain);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 100px color-mix(in srgb, var(--gain) 18%, transparent);
+}
+
+/* The med or repair in use, in the raid screen's top bar: a tap stops it. */
+.raid button.inv-use {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  max-width: 45%;
+  background: var(--line);
+  outline: 1px solid var(--gain);
+  outline-offset: -1px;
+}
+
+.inv-use-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--gain) 28%, transparent);
+  transition: width 0.1s linear;
+}
+
+.inv-use-text,
+.inv-use-stop {
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inv-use-stop {
+  flex: none;
+  font-weight: 700;
+}

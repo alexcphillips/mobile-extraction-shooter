@@ -101,6 +101,40 @@ describe('the raid queue', () => {
     ]);
   });
 
+  it('queues alone a member back from the party raid, however soon (C21: a dead player may queue again)', async () => {
+    const queues = fakeQueues();
+    const env = testEnv(undefined, queues.ns);
+    const [ana, bob] = [new TestClient(env), new TestClient(env)];
+    await ana.register('ana');
+    await bob.register('bob');
+    const { code } = (await (await ana.request('POST', '/party')).json<PartyResponse>()).party!;
+    await bob.request('POST', '/party/join', { code });
+    await ana.request('POST', '/presence', { device: 'pc' });
+    await bob.request('POST', '/presence', { device: 'pc' });
+    await ana.request('POST', '/party/raid', { raid: 'port' });
+    await bob.request('POST', '/party/ready', { ready: true });
+    await ana.request('POST', '/party/start');
+    for (const c of [ana, bob]) {
+      await c.ok('POST', '/raids', { raid: 'port' });
+      await socket(c, 'raid-queue');
+    }
+    // Ana dies at once, and queues the same map again inside the start's window.
+    await env.DB.prepare(
+      `UPDATE raids SET ended_at = ?, outcome = 'killed' WHERE account_id IN
+       (SELECT id FROM accounts WHERE username = 'ana')`,
+    )
+      .bind(Date.now())
+      .run();
+    // Her menu no longer offers the start, so a reload doesn't send her in by itself.
+    const after = await (await ana.request('GET', '/party')).json<PartyResponse>();
+    expect(after.party!.start).toBeNull();
+    const still = await (await bob.request('GET', '/party')).json<PartyResponse>();
+    expect(still.party!.start).not.toBeNull();
+    const { raid } = await ana.ok('POST', '/raids', { raid: 'port' });
+    await socket(ana, 'raid-queue');
+    expect(queues.queued.at(-1)!.headers).toMatchObject({ group: `solo:${raid!.id}`, size: '1' });
+  });
+
   it('calls off a raid that never got into a room, gear and all', async () => {
     const client = new TestClient(testEnv(fakeRaids(new Set()).ns));
     await client.register();

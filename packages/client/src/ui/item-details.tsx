@@ -45,6 +45,7 @@ import { useEffect, useMemo, type ReactNode } from 'react';
 import { hangarContent, itemOrigins, loadVendors } from '../content';
 import { itemPortrait } from '../render/item-portrait';
 import { levelColor } from './levels';
+import { formatMoney } from './money';
 import { colorOf, tenths } from './raid-screen';
 import { signedShare, STAT_NAMES, StatChange, StatScore } from './stat-bars';
 
@@ -304,13 +305,13 @@ function Value({
       {buyFor !== undefined && (
         <div className="item-details-total">
           <span>Costs</span>
-          <b>{buyFor.toLocaleString()}</b>
+          <b>{formatMoney(buyFor)}</b>
         </div>
       )}
       {total > 0 && (
         <div className="item-details-total">
           <span>{money ? 'Worth' : 'Vendors pay'}</span>
-          <b>{total.toLocaleString()}</b>
+          <b>{formatMoney(total)}</b>
         </div>
       )}
       {total > 0 && parts.length > 1 && (
@@ -321,7 +322,7 @@ function Value({
                 {itemDef(items, p.id).name}
                 {p.count > 1 && ` × ${p.count}`}
               </span>
-              <span>{p.price.toLocaleString()}</span>
+              <span>{formatMoney(p.price)}</span>
             </li>
           ))}
         </ul>

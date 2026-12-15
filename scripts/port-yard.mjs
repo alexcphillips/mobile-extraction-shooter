@@ -96,6 +96,10 @@ export function fuelDepot({ C, tanks, R }) {
   const DECK = 3.2; // the middle level: under 3.3 m, so every open edge is a free drop
   const BURNT = 3; // tank 4 burned out
   const CLIMB = [4, 5]; // tanks 5 and 6: the stairs and the bridge
+  // How far in the stair's top run and the bridge reach: R is the shell's corners, its
+  // sixteen flat sides stand at R cos 11.25°, so stopping at R left a slit up to 13 cm wide
+  // onto the drop (map-voids.mjs); this is a little inside the flat sides.
+  const RIM = R * Math.cos((11.25 * Math.PI) / 180) - 0.05;
 
   // ---------------------------------------------------------------- the tanks
   // `fuel-storage-tank`: drawn over round solids, its low cone roof one you can stand on.
@@ -501,7 +505,7 @@ export function fuelDepot({ C, tanks, R }) {
     };
     for (let j = 1; j <= steps; j++) tread(j, j - 0.5, j * rise);
     // the flat run onto the roof, reaching in to the rim
-    for (let j = 1; j <= FLAT; j++) tread(steps + j, steps + j - 0.5, TOP, R, RC + HW);
+    for (let j = 1; j <= FLAT; j++) tread(steps + j, steps + j - 0.5, TOP, RIM, RC + HW);
     const end = steps + FLAT; // the stair's far end, in treads
     // the spiral's line at radius r and height dy over the treads, every four treads
     const at = (t, r, dy) => {
@@ -604,8 +608,8 @@ export function fuelDepot({ C, tanks, R }) {
   // the gauger's bridge
   {
     const z = tanks[4][1];
-    const xa = tanks[4][0] + R - 0.1;
-    const xb = tanks[5][0] - R + 0.1;
+    const xa = tanks[4][0] + RIM;
+    const xb = tanks[5][0] - RIM;
     n.push(ided('tank-bridge', box(xa, z - 0.6, xb, z + 0.6, TOP - 0.12, TOP, grate)));
     for (const [s, dz] of [
       ['n', -0.62],

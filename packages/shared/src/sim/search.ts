@@ -2,6 +2,7 @@ import { TICK_SECONDS } from '../tick';
 import type { Grid, Item } from '../inventory/grid';
 import type { InventoryAction, Owner } from './looting';
 import type { Character, SimState } from './state';
+import { touchLoot } from './touched';
 
 /*
  * Searching (2026-11-06, the user's call, as Tarkov does): what's in a container, or in a
@@ -123,6 +124,8 @@ export function searchTick(state: SimState, c: Character, key: string | null): v
   if (s.t + 1e-9 < SEARCH.perItem) return;
   s.t -= SEARCH.perItem;
   s.found.push(next.pos);
+  // The searcher's view of it changes: the item replaces its stand-in (net/view.ts).
+  if (owner.kind === 'container') touchLoot(state, owner.id);
 }
 
 /** The containers and bodies an inventory action names, anywhere in it, as search keys. */

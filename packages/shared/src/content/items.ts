@@ -1745,9 +1745,49 @@ export const containerDef = (items: ItemDb, id: string): ContainerDef =>
 export const repairDef = (items: ItemDb, id: string): RepairDef => itemOf(items, id, 'repair');
 
 export function itemDef(items: ItemDb, id: string): ItemDef {
-  const item = items.get(id);
+  const item = items.get(id) ?? hiddenDef(id);
   if (!item) throw new Error(`no item "${id}"`);
   return item;
+}
+
+/*
+ * Stand-ins (C21): what a player hasn't found yet in a container or a body is sent to them
+ * as a stand-in of its size in its place (net/view.ts), so a modified client can't read it
+ * early. Made here from the id, never content, so no list of every item meets them.
+ */
+const HIDDEN = /^hidden-(\d+)x(\d+)$/;
+const hiddenDefs = new Map<string, ItemDef>();
+
+/** The stand-in's id for an item w × h cells, unturned. */
+export function hiddenItemId(w: number, h: number): string {
+  return `hidden-${w}x${h}`;
+}
+
+/** Whether an id is a stand-in's. */
+export function isHiddenItem(id: string): boolean {
+  return HIDDEN.test(id);
+}
+
+function hiddenDef(id: string): ItemDef | undefined {
+  const m = HIDDEN.exec(id);
+  if (!m) return undefined;
+  let def = hiddenDefs.get(id);
+  if (!def) {
+    def = {
+      formatVersion: ITEM_FORMAT_VERSION,
+      id,
+      name: 'Unknown',
+      type: 'loot',
+      size: [Number(m[1]), Number(m[2])],
+      value: 0,
+      weight: 0,
+      rarity: RARITIES[0],
+      // Never drawn in the world: stand-ins only sit in grids.
+      model: { parts: [{ type: 'box', size: [0.1, 0.1, 0.1], pos: [0, 0, 0], color: '#808080' }] },
+    };
+    hiddenDefs.set(id, def);
+  }
+  return def;
 }
 
 /** How many of an item fit in one place: 1 unless it stacks. */

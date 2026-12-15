@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from
 import { AccountError } from '../account';
 import { acceptFriend, askFriend, declineFriend, inviteFriend, unfriend } from '../social';
 import { Avatar, friendLine, useFriends } from './friends';
+import { TopBar, type PageBar } from './kit';
 
 /*
  * The friends page between raids (docs/coop.md, C1–C2): your friends with what they're
@@ -20,11 +21,13 @@ import { Avatar, friendLine, useFriends } from './friends';
 export function FriendsPage({
   party,
   onBack,
+  bar,
   onParty,
 }: {
   /** Your party, to show who's in it already. */
   party: Party | null;
   onBack: () => void;
+  bar: PageBar;
   /** A party route's reply: the menu shows it at once. */
   onParty: (p: PartyResponse) => void;
 }): ReactNode {
@@ -99,11 +102,7 @@ export function FriendsPage({
 
   return (
     <div className="raid stash friends" role="dialog" aria-label="Friends">
-      <header className="raid-tabs">
-        <button onClick={onBack}>Back</button>
-        <span className="stash-title">Friends</span>
-        <span className="raid-spacer" />
-      </header>
+      <TopBar title="Friends" onBack={onBack} {...bar} />
       {notice && <p className="menu-notice">{notice}</p>}
       {/* Two panels (2026-11-06): adding and requests, and your friends. */}
       <div className="friends-layout">

@@ -13,6 +13,7 @@ import type { GroundItem } from '../sim/ground';
 import { containerInReach, groundInReach } from '../sim/looting';
 import type { Character, EntityId, SimEvent, SimState } from '../sim/state';
 import { trackTouched, type Touched } from '../sim/touched';
+import type { ItemDb } from '../content/items';
 import type { CollisionWorld } from '../world/collision-world';
 import { NEVER_SENT, StateSync, clearTouched, keyedPatch, recheckSlice } from './state-sync';
 import { apply, diff, strip, type Patch } from './sync';
@@ -38,7 +39,6 @@ export const SHARED: ReadonlySet<string> = new Set([
   'tick',
   'nextId',
   'nextGround',
-  'grenades',
   'smokes',
   'doors',
   'switches',
@@ -64,6 +64,8 @@ export class RaidSync {
     private readonly world: CollisionWorld,
     /** How far anyone sees: the map's fog. */
     private readonly range: number,
+    /** For stand-ins of what each player hasn't found yet (view.ts hideUnfound). */
+    private readonly items: ItemDb,
   ) {
     this.touched = trackTouched(state);
     clearTouched(this.touched);
@@ -73,7 +75,7 @@ export class RaidSync {
 
   /** Starts sending to a player; returns their whole first copy. */
   join(state: SimState, id: EntityId): Json {
-    const p = new PlayerSync(state, this.world, id, this.range, this.missed);
+    const p = new PlayerSync(state, this.world, id, this.range, this.missed, this.items);
     this.players.set(id, p);
     return { ...(strip(this.shared.mirror) as Json), ...(strip(p.mirror) as Json) };
   }
@@ -83,7 +85,7 @@ export class RaidSync {
     const p = this.players.get(id)!;
     return {
       ...this.sharedNow(state),
-      ...(strip(personalView(state, p.perception, this.world), NEVER_SENT) as Json),
+      ...(strip(personalView(state, p.perception, this.world, this.items), NEVER_SENT) as Json),
     };
   }
 
@@ -146,13 +148,14 @@ class PlayerSync {
     readonly viewer: EntityId,
     range: number,
     private readonly missed: string[],
+    private readonly items: ItemDb,
   ) {
     this.perception = new Perception(viewer, range);
     this.perception.update(state, world);
     const me = this.me(state);
     if (me) this.reach = this.inReach(state, me);
     if (me) this.bagReach = this.bagsInReach(state, me);
-    this.mirror = strip(personalView(state, this.perception, world), NEVER_SENT) as Json;
+    this.mirror = strip(personalView(state, this.perception, world, items), NEVER_SENT) as Json;
   }
 
   private me(state: SimState): Character | undefined {
@@ -162,7 +165,11 @@ class PlayerSync {
   private inReach(state: SimState, me: Character): Set<string> {
     const out = new Set<string>();
     for (const l of state.loot)
-      if (Math.abs(l.x - me.x) < 8 && Math.abs(l.z - me.z) < 8 && containerInReach(me, l))
+      if (
+        Math.abs(l.x - me.x) < 8 &&
+        Math.abs(l.z - me.z) < 8 &&
+        containerInReach(me, l, this.world)
+      )
         out.add(l.id);
     return out;
   }
@@ -188,7 +195,7 @@ class PlayerSync {
 
     const views: Character[] = [];
     for (const e of state.entities) {
-      const v = characterView(state, e, this.perception.level(e.id), me);
+      const v = characterView(state, e, this.perception.level(e.id), me, this.world, this.items);
       if (v) views.push(v);
     }
     put('entities', diff(m.entities, views, NEVER_SENT));
@@ -213,7 +220,7 @@ class PlayerSync {
           return touched.loot.has(id) || reach.has(id) !== was.has(id);
         },
         lootSlice,
-        (x) => containerView(x as never, me),
+        (x) => containerView(x as never, me, this.world, { state, items: this.items }),
         NEVER_SENT,
         (id) => this.miss('loot', id),
         visit,
@@ -261,6 +268,15 @@ class PlayerSync {
       ),
     );
     put('raid', diff(m.raid, raidView(state.raid, this.viewer), NEVER_SENT));
+    const sees = this.perception.grenades;
+    put(
+      'grenades',
+      diff(
+        m.grenades,
+        state.grenades.filter((g) => sees.has(g.id)),
+        NEVER_SENT,
+      ),
+    );
     return o;
   }
 

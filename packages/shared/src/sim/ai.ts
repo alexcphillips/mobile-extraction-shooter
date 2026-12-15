@@ -4948,7 +4948,7 @@ function lootStep(state: SimState, c: Character, ai: AiState, items: ItemDb, nav
   }
   t.search -= DT;
   if (t.search <= 0) {
-    if (t.key.startsWith('c:')) searchContainer(state, c, t.key.slice(2));
+    if (t.key.startsWith('c:')) searchContainer(state, c, t.key.slice(2), null);
     takeLoot(state, items, c, t.key);
     doneWith(sq, t);
     ai.loot = null;

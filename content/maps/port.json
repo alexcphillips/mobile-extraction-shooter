@@ -20630,32 +20630,32 @@
             {
               "type": "box",
               "id": "tank-5-stair-tread-45",
-              "pos": [328.82, 11.04, 115.19],
-              "size": [0.48, 0.06, 1.6],
+              "pos": [328.78, 11.04, 115.28],
+              "size": [0.48, 0.06, 1.79],
               "yaw": 154.31,
               "color": "#4a4d50"
             },
             {
               "type": "box",
               "id": "tank-5-stair-tread-46",
-              "pos": [329.22, 11.04, 115.4],
-              "size": [0.48, 0.06, 1.6],
+              "pos": [329.18, 11.04, 115.48],
+              "size": [0.48, 0.06, 1.79],
               "yaw": 151.03,
               "color": "#4a4d50"
             },
             {
               "type": "box",
               "id": "tank-5-stair-tread-47",
-              "pos": [329.62, 11.04, 115.63],
-              "size": [0.48, 0.06, 1.6],
+              "pos": [329.57, 11.04, 115.71],
+              "size": [0.48, 0.06, 1.79],
               "yaw": 147.76,
               "color": "#4a4d50"
             },
             {
               "type": "box",
               "id": "tank-5-stair-tread-48",
-              "pos": [330, 11.04, 115.89],
-              "size": [0.48, 0.06, 1.6],
+              "pos": [329.94, 11.04, 115.97],
+              "size": [0.48, 0.06, 1.79],
               "yaw": 144.48,
               "color": "#4a4d50"
             },
@@ -21974,32 +21974,32 @@
             {
               "type": "box",
               "id": "tank-6-stair-tread-45",
-              "pos": [334.26, 11.04, 125.69],
-              "size": [0.48, 0.06, 1.6],
+              "pos": [334.34, 11.04, 125.65],
+              "size": [0.48, 0.06, 1.79],
               "yaw": -65.69,
               "color": "#4a4d50"
             },
             {
               "type": "box",
               "id": "tank-6-stair-tread-46",
-              "pos": [334.08, 11.04, 125.27],
-              "size": [0.48, 0.06, 1.6],
+              "pos": [334.17, 11.04, 125.24],
+              "size": [0.48, 0.06, 1.79],
               "yaw": -68.97,
               "color": "#4a4d50"
             },
             {
               "type": "box",
               "id": "tank-6-stair-tread-47",
-              "pos": [333.93, 11.04, 124.84],
-              "size": [0.48, 0.06, 1.6],
+              "pos": [334.02, 11.04, 124.81],
+              "size": [0.48, 0.06, 1.79],
               "yaw": -72.24,
               "color": "#4a4d50"
             },
             {
               "type": "box",
               "id": "tank-6-stair-tread-48",
-              "pos": [333.8, 11.04, 124.4],
-              "size": [0.48, 0.06, 1.6],
+              "pos": [333.9, 11.04, 124.38],
+              "size": [0.48, 0.06, 1.79],
               "yaw": -75.52,
               "color": "#4a4d50"
             },
@@ -24437,14 +24437,14 @@
               "id": "tank-bridge",
               "type": "box",
               "pos": [333.45, 10.98, 122.4],
-              "size": [2, 0.12, 1.2],
+              "size": [2.177, 0.12, 1.2],
               "color": "#4a4d50"
             },
             {
               "type": "box",
               "id": "tank-bridge-rail-n-top",
               "pos": [333.45, 12.05, 121.78],
-              "size": [0.06, 0.06, 2],
+              "size": [0.06, 0.06, 2.18],
               "yaw": 90,
               "color": "#e0a526"
             },
@@ -24452,7 +24452,7 @@
               "type": "box",
               "id": "tank-bridge-rail-n-mid",
               "pos": [333.45, 11.58, 121.78],
-              "size": [0.05, 0.05, 2],
+              "size": [0.05, 0.05, 2.18],
               "yaw": 90,
               "color": "#e0a526"
             },
@@ -24460,7 +24460,7 @@
               "type": "box",
               "id": "tank-bridge-rail-n-toe",
               "pos": [333.45, 11.1, 121.78],
-              "size": [0.04, 0.12, 2],
+              "size": [0.04, 0.12, 2.18],
               "yaw": 90,
               "color": "#e0a526"
             },
@@ -24477,7 +24477,7 @@
               "type": "box",
               "id": "tank-bridge-rail-s-top",
               "pos": [333.45, 12.05, 123.02],
-              "size": [0.06, 0.06, 2],
+              "size": [0.06, 0.06, 2.18],
               "yaw": 90,
               "color": "#e0a526"
             },
@@ -24485,7 +24485,7 @@
               "type": "box",
               "id": "tank-bridge-rail-s-mid",
               "pos": [333.45, 11.58, 123.02],
-              "size": [0.05, 0.05, 2],
+              "size": [0.05, 0.05, 2.18],
               "yaw": 90,
               "color": "#e0a526"
             },
@@ -24493,7 +24493,7 @@
               "type": "box",
               "id": "tank-bridge-rail-s-toe",
               "pos": [333.45, 11.1, 123.02],
-              "size": [0.04, 0.12, 2],
+              "size": [0.04, 0.12, 2.18],
               "yaw": 90,
               "color": "#e0a526"
             },
@@ -61215,8 +61215,8 @@
             {
               "id": "club-escape-landing",
               "type": "box",
-              "pos": [20.875, 3, -1.6],
-              "size": [1.45, 0.2, 2],
+              "pos": [20.85, 3, -1.6],
+              "size": [1.5, 0.2, 2],
               "color": "#2f3337"
             },
             {
@@ -75543,12 +75543,19 @@
               "color": "#5d5b57"
             },
             {
+              "type": "box",
+              "id": "court-works-floor-head",
+              "pos": [63.65, 3, 36.55],
+              "size": [0.7, 0.2, 0.1],
+              "color": "#7d7a74"
+            },
+            {
               "type": "stairs",
               "id": "court-works-stairs",
               "color": "#3d4148",
-              "pos": [66, 0, 37.2],
+              "pos": [65.95, 0, 37.25],
               "yaw": -90,
-              "size": [1.2, 3.2, 5.2]
+              "size": [1.3, 3.2, 5.3]
             },
             {
               "id": "court-works-stairs-rail",
@@ -91635,9 +91642,9 @@
               "type": "stairs",
               "id": "smoke-loft-stairs",
               "color": "#3d4148",
-              "pos": [-9.3, 0, -3],
+              "pos": [-9.275, 0, -3],
               "yaw": 180,
-              "size": [1.2, 3.2, 5.2],
+              "size": [1.25, 3.2, 5.2],
               "thickness": 0.2
             },
             {
@@ -111656,9 +111663,9 @@
               "type": "stairs",
               "id": "marina-office-stairs",
               "color": "#3d4148",
-              "pos": [-15.8, 0, -7.2],
+              "pos": [-15.825, 0, -7.225],
               "yaw": 180,
-              "size": [1.2, 3.2, 5.2],
+              "size": [1.25, 3.2, 5.25],
               "thickness": 0.2
             },
             {
@@ -111947,9 +111954,9 @@
               "type": "stairs",
               "id": "marina-balcony-stairs",
               "color": "#3d4148",
-              "pos": [-11.9, 0, 0.85],
+              "pos": [-11.95, 0, 0.85],
               "yaw": -90,
-              "size": [1.2, 3.2, 5.2],
+              "size": [1.2, 3.2, 5.3],
               "thickness": 0.2
             },
             {
@@ -111962,55 +111969,55 @@
             {
               "id": "marina-balcony-stairs-rail-post-2",
               "type": "box",
-              "pos": [-10.34, 0.64, 1.5],
+              "pos": [-10.36, 0.64, 1.5],
               "size": [0.06, 1, 0.06],
               "color": "#3d4148"
             },
             {
               "id": "marina-balcony-stairs-rail-post-3",
               "type": "box",
-              "pos": [-11.38, 1.28, 1.5],
+              "pos": [-11.42, 1.28, 1.5],
               "size": [0.06, 1, 0.06],
               "color": "#3d4148"
             },
             {
               "id": "marina-balcony-stairs-rail-post-4",
               "type": "box",
-              "pos": [-12.42, 1.92, 1.5],
+              "pos": [-12.48, 1.92, 1.5],
               "size": [0.06, 1, 0.06],
               "color": "#3d4148"
             },
             {
               "id": "marina-balcony-stairs-rail-post-5",
               "type": "box",
-              "pos": [-13.46, 2.56, 1.5],
+              "pos": [-13.54, 2.56, 1.5],
               "size": [0.06, 1, 0.06],
               "color": "#3d4148"
             },
             {
               "id": "marina-balcony-stairs-rail-post-6",
               "type": "box",
-              "pos": [-14.5, 3.2, 1.5],
+              "pos": [-14.6, 3.2, 1.5],
               "size": [0.06, 1, 0.06],
               "color": "#3d4148"
             },
             {
               "id": "marina-balcony-stairs-rail-top",
               "type": "box",
-              "pos": [-11.9, 2.6, 1.5],
-              "size": [0.06, 0.05, 6.11],
+              "pos": [-11.95, 2.6, 1.5],
+              "size": [0.06, 0.05, 6.19],
               "yaw": -90,
-              "pitch": -31.61,
+              "pitch": -31.12,
               "color": "#3d4148",
               "collide": true
             },
             {
               "id": "marina-balcony-stairs-rail-mid",
               "type": "box",
-              "pos": [-11.9, 2.08, 1.5],
-              "size": [0.04, 0.04, 6.11],
+              "pos": [-11.95, 2.08, 1.5],
+              "size": [0.04, 0.04, 6.19],
               "yaw": -90,
-              "pitch": -31.61,
+              "pitch": -31.12,
               "color": "#3d4148",
               "collide": false
             },
@@ -124249,7 +124256,7 @@
           "id": "cm-h1-tier-stairs",
           "color": "#5a5d60",
           "pos": [483.6, 8, 68.2],
-          "size": [1.8, 2.8000000000000007, 4.4]
+          "size": [1.998, 2.8000000000000007, 4.4]
         },
         {
           "id": "cm-lash-base",
@@ -130030,9 +130037,9 @@
           "type": "stairs",
           "id": "cm-aft-stairs-2",
           "color": "#5a5d60",
-          "pos": [478.8, 6, 162.05],
+          "pos": [478.83, 6, 162.05],
           "yaw": 90,
-          "size": [1.7, 3.1999999999999993, 5.5]
+          "size": [1.7, 3.1999999999999993, 5.55]
         },
         {
           "id": "cm-aft-stairs-2-rail-post-1",
@@ -130044,55 +130051,55 @@
         {
           "id": "cm-aft-stairs-2-rail-post-2",
           "type": "box",
-          "pos": [477.15, 6.64, 162.96],
+          "pos": [477.16, 6.64, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-2-rail-post-3",
           "type": "box",
-          "pos": [478.25, 7.28, 162.96],
+          "pos": [478.27, 7.28, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-2-rail-post-4",
           "type": "box",
-          "pos": [479.35, 7.92, 162.96],
+          "pos": [479.38, 7.92, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-2-rail-post-5",
           "type": "box",
-          "pos": [480.45, 8.56, 162.96],
+          "pos": [480.49, 8.56, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-2-rail-post-6",
           "type": "box",
-          "pos": [481.55, 9.2, 162.96],
+          "pos": [481.6, 9.2, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-2-rail-top",
           "type": "box",
-          "pos": [478.8, 8.6, 162.96],
-          "size": [0.06, 0.05, 6.36],
+          "pos": [478.83, 8.6, 162.96],
+          "size": [0.06, 0.05, 6.41],
           "yaw": 90,
-          "pitch": -30.19,
+          "pitch": -29.97,
           "color": "#e0a526",
           "collide": true
         },
         {
           "id": "cm-aft-stairs-2-rail-mid",
           "type": "box",
-          "pos": [478.8, 8.08, 162.96],
-          "size": [0.04, 0.04, 6.36],
+          "pos": [478.83, 8.08, 162.96],
+          "size": [0.04, 0.04, 6.41],
           "yaw": 90,
-          "pitch": -30.19,
+          "pitch": -29.97,
           "color": "#e0a526",
           "collide": false
         },
@@ -130706,9 +130713,9 @@
           "type": "stairs",
           "id": "cm-aft-stairs-3",
           "color": "#5a5d60",
-          "pos": [485.3, 9.2, 162.05],
+          "pos": [485.33, 9.2, 162.05],
           "yaw": 90,
-          "size": [1.7, 3.200000000000001, 5.5]
+          "size": [1.7, 3.200000000000001, 5.55]
         },
         {
           "id": "cm-aft-stairs-3-rail-post-1",
@@ -130720,55 +130727,55 @@
         {
           "id": "cm-aft-stairs-3-rail-post-2",
           "type": "box",
-          "pos": [483.65, 9.84, 162.96],
+          "pos": [483.66, 9.84, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-3-rail-post-3",
           "type": "box",
-          "pos": [484.75, 10.48, 162.96],
+          "pos": [484.77, 10.48, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-3-rail-post-4",
           "type": "box",
-          "pos": [485.85, 11.12, 162.96],
+          "pos": [485.88, 11.12, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-3-rail-post-5",
           "type": "box",
-          "pos": [486.95, 11.76, 162.96],
+          "pos": [486.99, 11.76, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-3-rail-post-6",
           "type": "box",
-          "pos": [488.05, 12.4, 162.96],
+          "pos": [488.1, 12.4, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-3-rail-top",
           "type": "box",
-          "pos": [485.3, 11.8, 162.96],
-          "size": [0.06, 0.05, 6.36],
+          "pos": [485.33, 11.8, 162.96],
+          "size": [0.06, 0.05, 6.41],
           "yaw": 90,
-          "pitch": -30.19,
+          "pitch": -29.97,
           "color": "#e0a526",
           "collide": true
         },
         {
           "id": "cm-aft-stairs-3-rail-mid",
           "type": "box",
-          "pos": [485.3, 11.28, 162.96],
-          "size": [0.04, 0.04, 6.36],
+          "pos": [485.33, 11.28, 162.96],
+          "size": [0.04, 0.04, 6.41],
           "yaw": 90,
-          "pitch": -30.19,
+          "pitch": -29.97,
           "color": "#e0a526",
           "collide": false
         },
@@ -131390,9 +131397,9 @@
           "type": "stairs",
           "id": "cm-aft-stairs-4",
           "color": "#5a5d60",
-          "pos": [491.8, 12.4, 162.05],
+          "pos": [491.83, 12.4, 162.05],
           "yaw": 90,
-          "size": [1.7, 3.1999999999999993, 5.5]
+          "size": [1.7, 3.1999999999999993, 5.55]
         },
         {
           "id": "cm-aft-stairs-4-rail-post-1",
@@ -131404,55 +131411,55 @@
         {
           "id": "cm-aft-stairs-4-rail-post-2",
           "type": "box",
-          "pos": [490.15, 13.04, 162.96],
+          "pos": [490.16, 13.04, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-4-rail-post-3",
           "type": "box",
-          "pos": [491.25, 13.68, 162.96],
+          "pos": [491.27, 13.68, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-4-rail-post-4",
           "type": "box",
-          "pos": [492.35, 14.32, 162.96],
+          "pos": [492.38, 14.32, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-4-rail-post-5",
           "type": "box",
-          "pos": [493.45, 14.96, 162.96],
+          "pos": [493.49, 14.96, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-4-rail-post-6",
           "type": "box",
-          "pos": [494.55, 15.6, 162.96],
+          "pos": [494.6, 15.6, 162.96],
           "size": [0.06, 1, 0.06],
           "color": "#e0a526"
         },
         {
           "id": "cm-aft-stairs-4-rail-top",
           "type": "box",
-          "pos": [491.8, 15, 162.96],
-          "size": [0.06, 0.05, 6.36],
+          "pos": [491.83, 15, 162.96],
+          "size": [0.06, 0.05, 6.41],
           "yaw": 90,
-          "pitch": -30.19,
+          "pitch": -29.97,
           "color": "#e0a526",
           "collide": true
         },
         {
           "id": "cm-aft-stairs-4-rail-mid",
           "type": "box",
-          "pos": [491.8, 14.48, 162.96],
-          "size": [0.04, 0.04, 6.36],
+          "pos": [491.83, 14.48, 162.96],
+          "size": [0.04, 0.04, 6.41],
           "yaw": 90,
-          "pitch": -30.19,
+          "pitch": -29.97,
           "color": "#e0a526",
           "collide": false
         },
@@ -158529,15 +158536,15 @@
             {
               "id": "yc-rack-deck-1",
               "type": "box",
-              "pos": [304, 2.6, 62.275],
-              "size": [2.8, 0.2, 36.55],
+              "pos": [304.05, 2.6, 62.275],
+              "size": [2.9, 0.2, 36.55],
               "color": "#5a5d60"
             },
             {
               "id": "yc-rack-deck-2",
               "type": "box",
-              "pos": [304, 5.4, 60.075],
-              "size": [2.8, 0.2, 28.15],
+              "pos": [304.05, 5.4, 60.075],
+              "size": [2.9, 0.2, 28.15],
               "color": "#5a5d60"
             },
             {
@@ -158550,7 +158557,7 @@
             {
               "id": "yc-rack-post-e-1-1",
               "type": "box",
-              "pos": [305.28, 0, 44.15],
+              "pos": [305.38, 0, 44.15],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
@@ -158571,14 +158578,14 @@
             {
               "id": "yc-rack-post-e-2-1",
               "type": "box",
-              "pos": [305.28, 0, 50.192],
+              "pos": [305.38, 0, 50.192],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-post-e-2-2",
               "type": "box",
-              "pos": [305.28, 2.8, 50.192],
+              "pos": [305.38, 2.8, 50.192],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
@@ -158599,14 +158606,14 @@
             {
               "id": "yc-rack-post-e-3-1",
               "type": "box",
-              "pos": [305.28, 0, 56.233],
+              "pos": [305.38, 0, 56.233],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-post-e-3-2",
               "type": "box",
-              "pos": [305.28, 2.8, 56.233],
+              "pos": [305.38, 2.8, 56.233],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
@@ -158627,14 +158634,14 @@
             {
               "id": "yc-rack-post-e-4-1",
               "type": "box",
-              "pos": [305.28, 0, 62.275],
+              "pos": [305.38, 0, 62.275],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-post-e-4-2",
               "type": "box",
-              "pos": [305.28, 2.8, 62.275],
+              "pos": [305.38, 2.8, 62.275],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
@@ -158655,14 +158662,14 @@
             {
               "id": "yc-rack-post-e-5-1",
               "type": "box",
-              "pos": [305.28, 0, 68.317],
+              "pos": [305.38, 0, 68.317],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-post-e-5-2",
               "type": "box",
-              "pos": [305.28, 2.8, 68.317],
+              "pos": [305.38, 2.8, 68.317],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
@@ -158676,7 +158683,7 @@
             {
               "id": "yc-rack-post-e-6-1",
               "type": "box",
-              "pos": [305.28, 0, 74.358],
+              "pos": [305.38, 0, 74.358],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
@@ -158690,7 +158697,7 @@
             {
               "id": "yc-rack-post-e-7-1",
               "type": "box",
-              "pos": [305.28, 0, 80.4],
+              "pos": [305.38, 0, 80.4],
               "size": [0.2, 2.6, 0.2],
               "color": "#e0a526"
             },
@@ -158698,15 +158705,15 @@
               "type": "stairs",
               "id": "yc-rack-stairs-1",
               "color": "#5a5d60",
-              "pos": [304, 0, 83.05],
+              "pos": [304.05, 0, 83.05],
               "yaw": 180,
-              "size": [2.7999999999999545, 2.8, 5]
+              "size": [2.8999999999999773, 2.8, 5]
             },
             {
               "type": "stairs",
               "id": "yc-rack-stairs-2",
               "color": "#5a5d60",
-              "pos": [304.6, 2.8, 76.65],
+              "pos": [304.749, 2.8, 76.65],
               "yaw": 180,
               "size": [1.5, 2.8, 5]
             },
@@ -158715,7 +158722,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 0, 45.5],
               "id": "yc-rack-east-1-1",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#7a3b2e",
                 "paint-dark": "#5c2c23"
@@ -158726,7 +158733,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 2.8, 45.5],
               "id": "yc-rack-east-1-2",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#6b6f73",
                 "paint-dark": "#505356"
@@ -158737,7 +158744,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 5.6, 45.5],
               "id": "yc-rack-east-1-3",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#2f5f8a",
                 "paint-dark": "#234768"
@@ -158748,7 +158755,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 0, 48.55],
               "id": "yc-rack-east-2-1",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#8a6d2f",
                 "paint-dark": "#685223"
@@ -158759,7 +158766,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 2.8, 48.55],
               "id": "yc-rack-east-2-2",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#7a3b2e",
                 "paint-dark": "#5c2c23"
@@ -158770,7 +158777,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 0, 51.6],
               "id": "yc-rack-east-3-1",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#3d4f6b",
                 "paint-dark": "#2e3b50"
@@ -158781,7 +158788,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 0, 57.7],
               "id": "yc-rack-east-5-1",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#8a4f2f",
                 "paint-dark": "#683b23"
@@ -158792,7 +158799,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 2.8, 57.7],
               "id": "yc-rack-east-5-2",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#3f6b45",
                 "paint-dark": "#2f5034"
@@ -158803,7 +158810,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 0, 60.75],
               "id": "yc-rack-east-6-1",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#2f5f8a",
                 "paint-dark": "#234768"
@@ -158814,7 +158821,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 2.8, 60.75],
               "id": "yc-rack-east-6-2",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#8a4f2f",
                 "paint-dark": "#683b23"
@@ -158825,7 +158832,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 0, 63.8],
               "id": "yc-rack-east-7-1",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#6b6f73",
                 "paint-dark": "#505356"
@@ -158836,7 +158843,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 0, 69.9],
               "id": "yc-rack-east-9-1",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#8a6d2f",
                 "paint-dark": "#685223"
@@ -158847,7 +158854,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 0, 72.95],
               "id": "yc-rack-east-10-1",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#3d4f6b",
                 "paint-dark": "#2e3b50"
@@ -158858,7 +158865,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 2.8, 72.95],
               "id": "yc-rack-east-10-2",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#8a6d2f",
                 "paint-dark": "#685223"
@@ -158869,7 +158876,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 0, 76],
               "id": "yc-rack-east-11-1",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#3f6b45",
                 "paint-dark": "#2f5034"
@@ -158880,7 +158887,7 @@
               "prefab": "shipping-container-stacked",
               "pos": [309.5, 2.8, 76],
               "id": "yc-rack-east-11-2",
-              "yaw": 90,
+              "yaw": -90,
               "colors": {
                 "paint": "#3d4f6b",
                 "paint-dark": "#2e3b50"
@@ -158889,35 +158896,35 @@
             {
               "id": "yc-rack-rail-2-3-post-1",
               "type": "box",
-              "pos": [305.35, 5.6, 50.1],
+              "pos": [305.45, 5.6, 50.1],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-3-post-2",
               "type": "box",
-              "pos": [305.35, 5.6, 51.1],
+              "pos": [305.45, 5.6, 51.1],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-3-post-3",
               "type": "box",
-              "pos": [305.35, 5.6, 52.1],
+              "pos": [305.45, 5.6, 52.1],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-3-post-4",
               "type": "box",
-              "pos": [305.35, 5.6, 53.1],
+              "pos": [305.45, 5.6, 53.1],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-3-top",
               "type": "box",
-              "pos": [305.35, 6.6, 51.6],
+              "pos": [305.45, 6.6, 51.6],
               "size": [0.06, 0.05, 3],
               "yaw": 0,
               "pitch": 0,
@@ -158927,7 +158934,7 @@
             {
               "id": "yc-rack-rail-2-3-mid",
               "type": "box",
-              "pos": [305.35, 6.08, 51.6],
+              "pos": [305.45, 6.08, 51.6],
               "size": [0.04, 0.04, 3],
               "yaw": 0,
               "pitch": 0,
@@ -158937,35 +158944,35 @@
             {
               "id": "yc-rack-rail-2-4-post-1",
               "type": "box",
-              "pos": [305.35, 5.6, 53.15],
+              "pos": [305.45, 5.6, 53.15],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-4-post-2",
               "type": "box",
-              "pos": [305.35, 5.6, 54.15],
+              "pos": [305.45, 5.6, 54.15],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-4-post-3",
               "type": "box",
-              "pos": [305.35, 5.6, 55.15],
+              "pos": [305.45, 5.6, 55.15],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-4-post-4",
               "type": "box",
-              "pos": [305.35, 5.6, 56.15],
+              "pos": [305.45, 5.6, 56.15],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-4-top",
               "type": "box",
-              "pos": [305.35, 6.6, 54.65],
+              "pos": [305.45, 6.6, 54.65],
               "size": [0.06, 0.05, 3],
               "yaw": 0,
               "pitch": 0,
@@ -158975,7 +158982,7 @@
             {
               "id": "yc-rack-rail-2-4-mid",
               "type": "box",
-              "pos": [305.35, 6.08, 54.65],
+              "pos": [305.45, 6.08, 54.65],
               "size": [0.04, 0.04, 3],
               "yaw": 0,
               "pitch": 0,
@@ -158985,35 +158992,35 @@
             {
               "id": "yc-rack-rail-2-7-post-1",
               "type": "box",
-              "pos": [305.35, 5.6, 62.3],
+              "pos": [305.45, 5.6, 62.3],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-7-post-2",
               "type": "box",
-              "pos": [305.35, 5.6, 63.3],
+              "pos": [305.45, 5.6, 63.3],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-7-post-3",
               "type": "box",
-              "pos": [305.35, 5.6, 64.3],
+              "pos": [305.45, 5.6, 64.3],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-7-post-4",
               "type": "box",
-              "pos": [305.35, 5.6, 65.3],
+              "pos": [305.45, 5.6, 65.3],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-7-top",
               "type": "box",
-              "pos": [305.35, 6.6, 63.8],
+              "pos": [305.45, 6.6, 63.8],
               "size": [0.06, 0.05, 3],
               "yaw": 0,
               "pitch": 0,
@@ -159023,7 +159030,7 @@
             {
               "id": "yc-rack-rail-2-7-mid",
               "type": "box",
-              "pos": [305.35, 6.08, 63.8],
+              "pos": [305.45, 6.08, 63.8],
               "size": [0.04, 0.04, 3],
               "yaw": 0,
               "pitch": 0,
@@ -159033,35 +159040,35 @@
             {
               "id": "yc-rack-rail-2-8-post-1",
               "type": "box",
-              "pos": [305.35, 5.6, 65.35],
+              "pos": [305.45, 5.6, 65.35],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-8-post-2",
               "type": "box",
-              "pos": [305.35, 5.6, 66.35],
+              "pos": [305.45, 5.6, 66.35],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-8-post-3",
               "type": "box",
-              "pos": [305.35, 5.6, 67.35],
+              "pos": [305.45, 5.6, 67.35],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-8-post-4",
               "type": "box",
-              "pos": [305.35, 5.6, 68.35],
+              "pos": [305.45, 5.6, 68.35],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-8-top",
               "type": "box",
-              "pos": [305.35, 6.6, 66.85],
+              "pos": [305.45, 6.6, 66.85],
               "size": [0.06, 0.05, 3],
               "yaw": 0,
               "pitch": 0,
@@ -159071,7 +159078,7 @@
             {
               "id": "yc-rack-rail-2-8-mid",
               "type": "box",
-              "pos": [305.35, 6.08, 66.85],
+              "pos": [305.45, 6.08, 66.85],
               "size": [0.04, 0.04, 3],
               "yaw": 0,
               "pitch": 0,
@@ -159081,35 +159088,35 @@
             {
               "id": "yc-rack-rail-2-9-post-1",
               "type": "box",
-              "pos": [305.35, 5.6, 68.4],
+              "pos": [305.45, 5.6, 68.4],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-9-post-2",
               "type": "box",
-              "pos": [305.35, 5.6, 69.4],
+              "pos": [305.45, 5.6, 69.4],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-9-post-3",
               "type": "box",
-              "pos": [305.35, 5.6, 70.4],
+              "pos": [305.45, 5.6, 70.4],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-9-post-4",
               "type": "box",
-              "pos": [305.35, 5.6, 71.4],
+              "pos": [305.45, 5.6, 71.4],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-9-top",
               "type": "box",
-              "pos": [305.35, 6.6, 69.9],
+              "pos": [305.45, 6.6, 69.9],
               "size": [0.06, 0.05, 3],
               "yaw": 0,
               "pitch": 0,
@@ -159119,7 +159126,7 @@
             {
               "id": "yc-rack-rail-2-9-mid",
               "type": "box",
-              "pos": [305.35, 6.08, 69.9],
+              "pos": [305.45, 6.08, 69.9],
               "size": [0.04, 0.04, 3],
               "yaw": 0,
               "pitch": 0,
@@ -159129,28 +159136,28 @@
             {
               "id": "yc-rack-rail-1-12-post-1",
               "type": "box",
-              "pos": [305.35, 2.8, 79.25],
+              "pos": [305.45, 2.8, 79.25],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-1-12-post-2",
               "type": "box",
-              "pos": [305.35, 2.8, 79.9],
+              "pos": [305.45, 2.8, 79.9],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-1-12-post-3",
               "type": "box",
-              "pos": [305.35, 2.8, 80.55],
+              "pos": [305.45, 2.8, 80.55],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-1-12-top",
               "type": "box",
-              "pos": [305.35, 3.8, 79.9],
+              "pos": [305.45, 3.8, 79.9],
               "size": [0.06, 0.05, 1.3],
               "yaw": 0,
               "pitch": 0,
@@ -159160,7 +159167,7 @@
             {
               "id": "yc-rack-rail-1-12-mid",
               "type": "box",
-              "pos": [305.35, 3.28, 79.9],
+              "pos": [305.45, 3.28, 79.9],
               "size": [0.04, 0.04, 1.3],
               "yaw": 0,
               "pitch": 0,
@@ -159177,29 +159184,29 @@
             {
               "id": "yc-rack-rail-2-n-post-2",
               "type": "box",
-              "pos": [303.567, 5.6, 46.05],
+              "pos": [303.6, 5.6, 46.05],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-n-post-3",
               "type": "box",
-              "pos": [304.433, 5.6, 46.05],
+              "pos": [304.5, 5.6, 46.05],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-n-post-4",
               "type": "box",
-              "pos": [305.3, 5.6, 46.05],
+              "pos": [305.4, 5.6, 46.05],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-n-top",
               "type": "box",
-              "pos": [304, 6.6, 46.05],
-              "size": [0.06, 0.05, 2.6],
+              "pos": [304.05, 6.6, 46.05],
+              "size": [0.06, 0.05, 2.7],
               "yaw": 90,
               "pitch": 0,
               "color": "#e0a526",
@@ -159208,8 +159215,8 @@
             {
               "id": "yc-rack-rail-2-n-mid",
               "type": "box",
-              "pos": [304, 6.08, 46.05],
-              "size": [0.04, 0.04, 2.6],
+              "pos": [304.05, 6.08, 46.05],
+              "size": [0.04, 0.04, 2.7],
               "yaw": 90,
               "pitch": 0,
               "color": "#e0a526",
@@ -159225,15 +159232,15 @@
             {
               "id": "yc-rack-rail-2-s-post-2",
               "type": "box",
-              "pos": [303.7, 5.6, 74.1],
+              "pos": [303.8, 5.6, 74.1],
               "size": [0.06, 1, 0.06],
               "color": "#e0a526"
             },
             {
               "id": "yc-rack-rail-2-s-top",
               "type": "box",
-              "pos": [303.2, 6.6, 74.1],
-              "size": [0.06, 0.05, 1],
+              "pos": [303.25, 6.6, 74.1],
+              "size": [0.06, 0.05, 1.1],
               "yaw": 90,
               "pitch": 0,
               "color": "#e0a526",
@@ -159242,8 +159249,8 @@
             {
               "id": "yc-rack-rail-2-s-mid",
               "type": "box",
-              "pos": [303.2, 6.08, 74.1],
-              "size": [0.04, 0.04, 1],
+              "pos": [303.25, 6.08, 74.1],
+              "size": [0.04, 0.04, 1.1],
               "yaw": 90,
               "pitch": 0,
               "color": "#e0a526",
@@ -194333,19 +194340,19 @@
             {
               "id": "sky-floor",
               "type": "box",
-              "pos": [144.88, 3.4, 152.06],
-              "size": [6.36, 0.2, 3],
+              "pos": [144.828, 3.4, 152.06],
+              "size": [6.465, 0.2, 3],
               "color": "#8a8478"
             },
             {
               "type": "wall",
-              "pos": [144.88, 3.6, 150.56],
-              "size": [6.56, 2.6, 0.2],
+              "pos": [144.878, 3.6, 150.56],
+              "size": [6.565, 2.6, 0.2],
               "color": "#c2b69c",
               "openings": [
                 {
                   "along": 0,
-                  "width": 3.3600000000000136,
+                  "width": 3.365000000000009,
                   "bottom": 0.9,
                   "top": 2.2,
                   "glass": "#3a5566"
@@ -194355,13 +194362,13 @@
             },
             {
               "type": "wall",
-              "pos": [144.88, 3.6, 153.56],
-              "size": [6.56, 2.6, 0.2],
+              "pos": [144.878, 3.6, 153.56],
+              "size": [6.565, 2.6, 0.2],
               "color": "#c2b69c",
               "openings": [
                 {
                   "along": 0,
-                  "width": 3.3600000000000136,
+                  "width": 3.365000000000009,
                   "bottom": 0.9,
                   "top": 2.2,
                   "glass": "#3a5566"
@@ -194371,7 +194378,7 @@
             },
             {
               "type": "wall",
-              "pos": [141.7, 3.6, 152.06],
+              "pos": [141.695, 3.6, 152.06],
               "yaw": 90,
               "size": [2.8, 2.6, 0.2],
               "color": "#c2b69c",
@@ -194390,21 +194397,21 @@
             {
               "id": "sky-roof",
               "type": "box",
-              "pos": [144.88, 6.2, 152.06],
-              "size": [6.36, 0.25, 3.4],
+              "pos": [144.878, 6.2, 152.06],
+              "size": [6.365, 0.25, 3.4],
               "color": "#4b4741"
             },
             {
               "id": "sky-column-n",
               "type": "box",
-              "pos": [144.88, 0, 150.91],
+              "pos": [144.878, 0, 150.91],
               "size": [0.5, 3.4, 0.5],
               "color": "#5a5d60"
             },
             {
               "id": "sky-column-s",
               "type": "box",
-              "pos": [144.88, 0, 153.21],
+              "pos": [144.878, 0, 153.21],
               "size": [0.5, 3.4, 0.5],
               "color": "#5a5d60"
             }
@@ -239943,17 +239950,17 @@
               "type": "stairs",
               "id": "sw-stair-hold",
               "color": "#5a5d60",
-              "pos": [543.3, 1.25, 209.9],
+              "pos": [543.275, 1.25, 209.9],
               "yaw": -90,
-              "size": [1.2, 2.45, 4.5]
+              "size": [1.2, 2.45, 4.55]
             },
             {
               "type": "stairs",
               "id": "sw-stair-main",
               "color": "#5a5d60",
-              "pos": [533.8, 3.7, 218.2],
+              "pos": [533.825, 3.7, 218.2],
               "yaw": 90,
-              "size": [1.2, 3.25, 5.5]
+              "size": [1.2, 3.25, 5.55]
             },
             {
               "id": "sw-pillar-535-212",
@@ -240326,8 +240333,8 @@
             {
               "id": "sw-stage-na",
               "type": "box",
-              "pos": [542, 3.22, 206.2],
-              "size": [24, 0.08, 4.4],
+              "pos": [542, 3.22, 206.25],
+              "size": [24, 0.08, 4.5],
               "color": "#8a6a44"
             },
             {
@@ -240549,8 +240556,8 @@
             {
               "id": "sw-stage-nb",
               "type": "box",
-              "pos": [541, 6.52, 206.9],
-              "size": [16, 0.08, 3],
+              "pos": [541, 6.52, 206.95],
+              "size": [16, 0.08, 3.1],
               "color": "#8a6a44"
             },
             {
@@ -240698,8 +240705,8 @@
             {
               "id": "sw-stage-sa",
               "type": "box",
-              "pos": [542, 3.22, 221.8],
-              "size": [20, 0.08, 4.4],
+              "pos": [542, 3.22, 221.75],
+              "size": [20, 0.08, 4.5],
               "color": "#8a6a44"
             },
             {
@@ -240887,8 +240894,8 @@
             {
               "id": "sw-stage-sb",
               "type": "box",
-              "pos": [543.25, 6.52, 221.3],
-              "size": [11.5, 0.08, 3.4],
+              "pos": [543.25, 6.52, 221.25],
+              "size": [11.5, 0.08, 3.5],
               "color": "#8a6a44"
             },
             {
@@ -285380,14 +285387,14 @@
       "customs-office": "34d7f88f37d3",
       "fuel-depot/depot/tanker": "28e9f61cfd74",
       "fuel-depot/depot/waiting-tanker": "29ad6a556981",
-      "fuel-depot/depot": "0aa253f33cd4",
+      "fuel-depot/depot": "c2254962513a",
       "fuel-depot": "82b0cf11fe4c",
       "north-checkpoint/checkpoint": "1e655b152571",
       "north-checkpoint/checkpoint-grounds": "9033bd3f88e9",
       "north-checkpoint": "9906e189e4b4",
       "coast-guard/coast-guard-station": "34cc71397e11",
       "coast-guard": "d14730bc81ab",
-      "dockers-club/dockers-club": "b1dc8851cfb0",
+      "dockers-club/dockers-club": "8c818751eff1",
       "dockers-club/club-grounds": "c14314d115eb",
       "dockers-club": "eb3ba65fcd65",
       "trawler/trawler": "cee3220644ee",
@@ -285418,7 +285425,7 @@
       "tug-base": "30d6d6f8588e",
       "back-lane/welding-shop": "ba866d3ad7ff",
       "back-lane/tire-shop": "c9253cc3d768",
-      "back-lane/smokehouse": "46b53e099e02",
+      "back-lane/smokehouse": "80a4628c0ca3",
       "back-lane/smokehouse-grounds": "27895b9be29f",
       "back-lane/service-lane": "eeb1c23edc38",
       "back-lane": "b9bca2bfda8b",
@@ -285471,7 +285478,7 @@
       "pilot-station": "e21226cb3490",
       "marina/marina/boat-shed-inside": "4496f776790b",
       "marina/marina/boat-shed-roof": "ec10250cce94",
-      "marina/marina": "3acbd6a90649",
+      "marina/marina": "d7dcdf0c483c",
       "marina/marina-grounds": "686bb853ad13",
       "marina": "9543cb8bdb5c",
       "radio-hut/radio-hut": "88aa948cef6a",
@@ -285482,7 +285489,7 @@
       "houses": "8cdd14311222",
       "vehicles-and-cargo": "2f765115eb8d",
       "spawn-cover": "cbb0d47a2a28",
-      "cargo-ship": "7226fd928daf",
+      "cargo-ship": "e531b4ea4cb2",
       "supply-ship": "bfb592322fde",
       "harbor-pier": "1b5213df32df",
       "south-quay": "0a9eb75bfe7d",
@@ -285496,7 +285503,7 @@
       "shore": "a655d45f077d",
       "container-yard/containers-yc-main": "0828f23dade0",
       "container-yard/containers-yc-crane": "0f83632540f5",
-      "container-yard/reefer-rack": "6c7a41478d5f",
+      "container-yard/reefer-rack": "6bd4c1ced807",
       "container-yard/container-offices": "ddce49a0d44c",
       "container-yard/customs-inspection": "b88a3428ef1d",
       "container-yard/yard-cover": "f5cc032753b0",
@@ -285510,7 +285517,7 @@
       "dorms/barracks-north": "36afd17cb800",
       "dorms/barracks-south": "18fe13564893",
       "dorms/grounds": "54c2f2bc9024",
-      "dorms/skybridge-and-yard": "2bf1fd726859",
+      "dorms/skybridge-and-yard": "0b84c3b37b2a",
       "dorms": "1661d41e5232",
       "main-warehouse/warehouse-building": "19072b370576",
       "main-warehouse/warehouse-grounds": "7be204065cb9",
@@ -285521,7 +285528,7 @@
       "shipyard-workshop/steel-shed": "7f495ab9f953",
       "shipyard-workshop/shipyard-grounds": "945da0e256bf",
       "shipyard-workshop/shipyard-services": "46f91ccbd74f",
-      "shipyard-workshop/slipway": "b9ebeddf4f03",
+      "shipyard-workshop/slipway": "4e5d70ec5b8c",
       "shipyard-workshop": "93b12dbb7b32",
       "maintenance-facility/garage": "2d3e0ecff968",
       "maintenance-facility/workshop": "5ee5896ca39d",

@@ -46,8 +46,8 @@ describe('skeleton', () => {
   it('stands 1.8 m tall in the T-pose, arms out along x', () => {
     const pose = new Pose(skeleton);
     close(at(pose, index.hips), [0, 0.91, 0]);
-    close(at(pose, index.handR), [0.75, 1.43, 0]);
-    close(at(pose, index.handL), [-0.75, 1.43, 0]);
+    close(at(pose, index.handR), [0.72, 1.43, 0]);
+    close(at(pose, index.handL), [-0.72, 1.43, 0]);
     close(at(pose, index.footR), [0.1, 0.075, 0]);
     // At rest every skin matrix is the identity.
     close(
@@ -159,12 +159,12 @@ describe('skeleton', () => {
     // Elbow bent 90° forward: the right forearm then points along −z.
     pose.applyClip(clip({ keys: { forearmR: [[0, 0, 90, 0]] } }), 0, 1);
     pose.update();
-    close(at(pose, index.handR), [0.49, 1.43, -0.26]);
+    close(at(pose, index.handR), [0.47, 1.43, -0.25]);
     // A rest-pose point on the hand moves with it.
-    const p = new THREE.Vector3(0.83, 1.43, 0).applyMatrix4(
+    const p = new THREE.Vector3(0.8, 1.43, 0).applyMatrix4(
       new THREE.Matrix4().fromArray(pose.skin, index.handR * 16),
     );
-    close(p.toArray(), [0.49, 1.43, -0.34]);
+    close(p.toArray(), [0.47, 1.43, -0.33]);
   });
 });
 
@@ -242,7 +242,7 @@ describe('IK and the gun', () => {
     // The bones keep their lengths.
     const u = pose.position(index.upperArmR, new THREE.Vector3());
     const l = pose.position(index.forearmR, new THREE.Vector3());
-    expect(u.distanceTo(l)).toBeCloseTo(0.3, 4);
+    expect(u.distanceTo(l)).toBeCloseTo(0.28, 4);
   });
 
   it('holds a rifle aimed with its sight under the eye, butt in the shoulder, hands on it', () => {

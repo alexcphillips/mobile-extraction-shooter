@@ -79,7 +79,7 @@ const fromCrate = {
 describe('the raid server sync', () => {
   it("keeps a player's copy exact through looting, the ground and doors, with no missed touch", () => {
     const { state, c, sync, tick, inSync, act } = setup();
-    searchContainer(state, c, 'crate-0');
+    searchContainer(state, c, 'crate-0', null);
     tick();
     inSync();
     expect(act({ type: 'quick', from: fromCrate, to: { kind: 'self' } })).toBe(true);
@@ -121,7 +121,7 @@ describe('the raid server sync', () => {
 
   it('sends a crate that changed without every crate id', () => {
     const { state, c, tick } = setup();
-    searchContainer(state, c, 'crate-0');
+    searchContainer(state, c, 'crate-0', null);
     const p = tick() as { o: Record<string, unknown> };
     expect(p.o.loot).toEqual({ k: [['crate-0', { o: { searched: { $: true } } }]] });
   });

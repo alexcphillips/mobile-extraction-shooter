@@ -311,4 +311,24 @@ describe('PUT /profile', () => {
     profile.xp += 1000;
     expect((await client.fails('PUT', '/profile', { version, profile })).message).toMatch(/XP/);
   });
+
+  it("refuses an item's state made better: found in raid, uses refilled (T1)", async () => {
+    const client = await signedIn();
+    const me = await client.ok('GET', '/profile');
+    const bandageOf = (p: typeof me.profile) =>
+      p.gear.pockets.items.find((g) => g.item.item === 'bandage')!.item;
+    // A bandage with a use spent, saved.
+    bandageOf(me.profile).left = 1;
+    const { version, profile } = await client.ok('PUT', '/profile', me);
+    const bandage = bandageOf(profile);
+    bandage.found = true;
+    expect((await client.fails('PUT', '/profile', { version, profile })).message).toMatch(
+      /"bandage" found in raid/,
+    );
+    delete bandage.found;
+    bandage.left = 2;
+    expect((await client.fails('PUT', '/profile', { version, profile })).message).toMatch(
+      /"bandage" has more uses/,
+    );
+  });
 });

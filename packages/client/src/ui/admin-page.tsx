@@ -2,6 +2,7 @@ import { createItem, stackSize, type ItemDb, type ItemDef } from '@mes/shared';
 import { useEffect, useState, type ReactNode } from 'react';
 import { readCheats, saveCheats, type Cheats } from '../admin-cheats';
 import type { GameMode } from './last-raid';
+import { TabBar, TopBar, type PageBar } from './kit';
 import { itemPortrait } from '../render/item-portrait';
 import { colorOf } from './raid-screen';
 
@@ -121,7 +122,7 @@ export function AdminPage({
   items,
   notice,
   onBack,
-  onStash,
+  bar,
   onGive,
 }: {
   /** The mode whose menu opened it, which picks the tabs. */
@@ -129,7 +130,7 @@ export function AdminPage({
   items: ItemDb;
   notice: string | null;
   onBack: () => void;
-  onStash: () => void;
+  bar: PageBar;
   /** Gives `count` of an item; resolves when given or refused. */
   onGive: (def: ItemDef, count: number) => Promise<void>;
 }): ReactNode {
@@ -154,16 +155,12 @@ export function AdminPage({
   };
   return (
     <div className="raid stash vendors" role="dialog" aria-label="Admin">
-      <header className="raid-tabs">
-        <button onClick={onBack}>Back</button>
-        {tabs.map((t, i) => (
-          <button key={t.label} className={t === tab ? 'active' : ''} onClick={() => setShown(i)}>
-            {t.label}
-          </button>
-        ))}
-        <span className="raid-spacer" />
-        {mode === 'extraction' && <button onClick={onStash}>Stash</button>}
-      </header>
+      <TopBar title="Admin" onBack={onBack} {...bar} />
+      <TabBar
+        tabs={tabs.map((t, i) => ({ id: String(i), label: t.label }))}
+        value={String(tabs.indexOf(tab))}
+        onChange={(i) => setShown(Number(i))}
+      />
       {notice && <p className="menu-notice">{notice}</p>}
       {'page' in tab ? (
         <div className="vendors-body">

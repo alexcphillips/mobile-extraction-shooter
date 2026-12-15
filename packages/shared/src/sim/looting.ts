@@ -53,7 +53,7 @@ import {
   type Gear,
   type GearSlot,
 } from './gear';
-import type { CollisionWorld } from '../world/collision-world';
+import { createRayHit, type CollisionWorld } from '../world/collision-world';
 import { isRevealed, keepSearches, revealed } from './search';
 import { createItem } from './create-item';
 import { dropItem, groundById, type GroundItem } from './ground';
@@ -288,6 +288,51 @@ export interface InventoryEvent {
   type: 'inventory';
   by: EntityId;
   ok: boolean;
+  /**
+   * Refused because the item it names is no longer where the player saw it: someone else
+   * took or moved it first, or it's out of reach or sight now (C21). The client says so.
+   */
+  gone?: true;
+}
+
+/** The item an action is about, as the player saw it, if it names one. */
+function actionItem(action: InventoryAction): ItemRef | null {
+  switch (action.type) {
+    case 'move':
+    case 'quick':
+    case 'mount':
+    case 'plate':
+      return action.from;
+    case 'rotate':
+    case 'split':
+      return action.at;
+    case 'attach':
+    case 'detach':
+    case 'unload':
+    case 'strip':
+    case 'fold':
+    case 'load':
+      return action.gun;
+    case 'repair':
+      return action.armor;
+    case 'unplate':
+      return action.carrier;
+    case 'unmount':
+      return action.helmet;
+    case 'pack':
+      return null;
+  }
+}
+
+/** Whether an action's item is no longer where it was seen, for InventoryEvent.gone. */
+export function actionItemGone(
+  state: SimState,
+  c: Character,
+  action: InventoryAction,
+  world: CollisionWorld | null,
+): boolean {
+  const ref = actionItem(action);
+  return !!ref && !find(state, c, ref, world);
 }
 
 /**
@@ -333,24 +378,46 @@ function near(c: Character, x: number, y: number, z: number): boolean {
  */
 export const BODY_RADIUS = 1.2;
 
+/*
+ * Reach and sight (C21): what's looted must be near c's feet and in sight of c's eye, so
+ * nothing is looted through a wall or a closed door. Each check takes the world, or null
+ * where there's none to see through (the stash, outside a raid). The sim always passes it.
+ */
+
 /**
  * Whether c's feet are near enough a body to loot it: LOOT_REACH from any of it, so
- * LOOT_REACH + BODY_RADIUS from its feet. The use prompt asks the same, so it never offers
- * a body that then says it's out of reach.
+ * LOOT_REACH + BODY_RADIUS from its feet, and some of it in sight. The use prompt asks the
+ * same, so it never offers a body that then says it's out of reach.
  */
-export function bodyInReach(c: Character, b: Character): boolean {
+export function bodyInReach(c: Character, b: Character, world: CollisionWorld | null): boolean {
+  if (
+    Math.hypot(b.x - c.x, b.z - c.z) > LOOT_REACH + BODY_RADIUS ||
+    Math.abs(b.y - c.y) > LOOT_REACH
+  )
+    return false;
+  if (!world) return true;
+  // Its feet, and along it either way, as it may lie (BODY_RADIUS).
+  const fx = -Math.sin(b.yaw) * BODY_RADIUS * 0.6;
+  const fz = -Math.cos(b.yaw) * BODY_RADIUS * 0.6;
+  const y = b.y + 0.2;
   return (
-    Math.hypot(b.x - c.x, b.z - c.z) <= LOOT_REACH + BODY_RADIUS &&
-    Math.abs(b.y - c.y) <= LOOT_REACH
+    lootInSight(world, c, b.x, y, b.z) ||
+    lootInSight(world, c, b.x + fx, y, b.z + fz) ||
+    lootInSight(world, c, b.x - fx, y, b.z - fz)
   );
 }
 
 /** The character whose gear an owner is, if c may reach it: c itself, or a dead body. */
-export function ownerCharacter(state: SimState, c: Character, owner: Owner): Character | null {
+export function ownerCharacter(
+  state: SimState,
+  c: Character,
+  owner: Owner,
+  world: CollisionWorld | null,
+): Character | null {
   if (owner.kind === 'self') return c;
   if (owner.kind !== 'body' || owner.id === c.id) return null;
   for (const e of state.entities) {
-    if (e.id === owner.id) return e.health.dead && bodyInReach(c, e) ? e : null;
+    if (e.id === owner.id) return e.health.dead && bodyInReach(c, e, world) ? e : null;
   }
   return null;
 }
@@ -359,26 +426,93 @@ export function ownerCharacter(state: SimState, c: Character, owner: Owner): Cha
  * Whether c can reach an owner's items now. The ground always: each item on it is
  * checked on its own (groundInReach).
  */
-export function canReach(state: SimState, c: Character, owner: Owner): boolean {
+export function canReach(
+  state: SimState,
+  c: Character,
+  owner: Owner,
+  world: CollisionWorld | null,
+): boolean {
   if (owner.kind === 'ground') return true;
-  if (owner.kind === 'groundBag') return !!groundBagOf(state, c, owner.id);
-  if (owner.kind !== 'container') return !!ownerCharacter(state, c, owner);
+  if (owner.kind === 'groundBag') return !!groundBagOf(state, c, owner.id, world);
+  if (owner.kind !== 'container') return !!ownerCharacter(state, c, owner, world);
   const l = lootContainerById(state, owner.id);
-  return !!l && containerInReach(c, l);
+  return !!l && containerInReach(c, l, world);
 }
 
 /** A rig or backpack lying on the ground that c can reach, by its id, or null. */
-export function groundBagOf(state: SimState, c: Character, id: number): GroundItem | null {
+export function groundBagOf(
+  state: SimState,
+  c: Character,
+  id: number,
+  world: CollisionWorld | null,
+): GroundItem | null {
   const g = groundById(state, id);
-  return g?.item.grid && groundInReach(c, g) ? g : null;
+  return g?.item.grid && groundInReach(c, g, world) ? g : null;
 }
 
-/** Whether c's feet are within LOOT_REACH of a container: its footprint, or its point. */
-export function containerInReach(c: Character, l: LootContainer): boolean {
-  if (!l.shape) return near(c, l.x, l.y, l.z);
+/**
+ * Whether c's feet are within LOOT_REACH of a container (its footprint, or its point) and
+ * it's in sight: its middle or a corner, the first thing seen that way being the container
+ * itself, so one half behind a pillar can still be looted, as the prompt offers it.
+ */
+export function containerInReach(
+  c: Character,
+  l: LootContainer,
+  world: CollisionWorld | null,
+): boolean {
+  if (!l.shape)
+    return near(c, l.x, l.y, l.z) && (!world || lootInSight(world, c, l.x, l.y + 0.3, l.z));
+  if (!footprintInReach(c, l, l.shape)) return false;
+  if (!world) return true;
+  const { hx, hz, yaw, solids } = l.shape;
+  const cs = Math.cos(yaw);
+  const sn = Math.sin(yaw);
+  const y = l.y + CONTAINER_SIGHT_Y;
+  for (let k = 0; k < 5; k++) {
+    // The middle, then the corners pulled in a little.
+    const ax = k === 0 ? 0 : (k & 1 ? 1 : -1) * Math.max(0, hx - 0.1);
+    const az = k === 0 ? 0 : (k & 2 ? 1 : -1) * Math.max(0, hz - 0.1);
+    const x = l.x + ax * cs + az * sn;
+    const z = l.z - ax * sn + az * cs;
+    if (seesSolid(world, c, x, y, z, solids)) return true;
+  }
+  return false;
+}
+
+/** How high on a container its sight test aims, over its floor: low, as crates are. */
+const CONTAINER_SIGHT_Y = 0.35;
+const sightHit = createRayHit();
+
+/** Whether the first thing c's eye meets toward a point is one of these solids, or nothing. */
+function seesSolid(
+  world: CollisionWorld,
+  c: Character,
+  x: number,
+  y: number,
+  z: number,
+  solids: readonly number[],
+): boolean {
+  const ex = eyeX(c);
+  const ey = eyeHeight(c);
+  const ez = eyeZ(c);
+  const dx = x - ex;
+  const dy = y - ey;
+  const dz = z - ez;
+  const d = Math.hypot(dx, dy, dz);
+  if (d <= LOOT_SIGHT_SLACK) return true;
+  const free = world.raycast(ex, ey, ez, dx / d, dy / d, dz / d, d, sightHit, false, true);
+  if (free >= d - LOOT_SIGHT_SLACK) return true;
+  return sightHit.kind === 'solid' && solids.includes(sightHit.index);
+}
+
+function footprintInReach(
+  c: Character,
+  l: LootContainer,
+  shape: NonNullable<LootContainer['shape']>,
+): boolean {
   if (Math.abs(l.y - c.y) > LOOT_REACH) return false;
   // Into its frame, then the distance to its footprint.
-  const { hx, hz, yaw } = l.shape;
+  const { hx, hz, yaw } = shape;
   const dx = c.x - l.x;
   const dz = c.z - l.z;
   const cs = Math.cos(yaw);
@@ -389,9 +523,14 @@ export function containerInReach(c: Character, l: LootContainer): boolean {
 }
 
 /** Marks a container searched by c, if it's in reach and wasn't already. */
-export function searchContainer(state: SimState, c: Character, id: string): void {
+export function searchContainer(
+  state: SimState,
+  c: Character,
+  id: string,
+  world: CollisionWorld | null,
+): void {
   const l = lootContainerById(state, id);
-  if (!l || l.searched || c.health.dead || !containerInReach(c, l)) return;
+  if (!l || l.searched || c.health.dead || !containerInReach(c, l, world)) return;
   l.searched = true;
   touchLoot(state, id);
   state.events.push({ type: 'search', by: c.id, container: id });
@@ -413,19 +552,24 @@ function gearGrid(gear: Gear, name: GridName): Grid | null {
 }
 
 /** A grid c can reach, or null. */
-export function gridOf(state: SimState, c: Character, ref: GridRef): Grid | null {
+export function gridOf(
+  state: SimState,
+  c: Character,
+  ref: GridRef,
+  world: CollisionWorld | null,
+): Grid | null {
   let grid: Grid | null = null;
   if (ref.owner.kind === 'container') {
-    if (ref.grid === 'loot' && canReach(state, c, ref.owner)) {
+    if (ref.grid === 'loot' && canReach(state, c, ref.owner, world)) {
       grid = lootContainerById(state, ref.owner.id)?.grid ?? null;
       // Found to be changed, most likely: the sync rechecks it (touched.ts).
       if (grid) touchLoot(state, ref.owner.id);
     }
   } else if (ref.owner.kind === 'groundBag') {
-    if (ref.grid === 'loot') grid = groundBagOf(state, c, ref.owner.id)?.item.grid ?? null;
+    if (ref.grid === 'loot') grid = groundBagOf(state, c, ref.owner.id, world)?.item.grid ?? null;
     if (grid) touchGround(state, ref.owner.id);
   } else {
-    const ch = ownerCharacter(state, c, ref.owner);
+    const ch = ownerCharacter(state, c, ref.owner, world);
     grid = ch ? gearGrid(ch.gear, ref.grid) : null;
   }
   // A bag not yet searched out doesn't open; what's in one shows with it.
@@ -477,7 +621,7 @@ const LOOT_SIGHT_SLACK = 0.15;
  * Whether c can reach an item on the ground. With the world, it must be in sight too
  * (lootInSight).
  */
-export function groundInReach(c: Character, g: GroundItem, world?: CollisionWorld): boolean {
+export function groundInReach(c: Character, g: GroundItem, world?: CollisionWorld | null): boolean {
   return near(c, g.x, g.y, g.z) && (!world || lootInSight(world, c, g.x, g.y + 0.1, g.z));
 }
 
@@ -491,20 +635,25 @@ type Found =
   | { at: 'slot'; ch: Character; slot: GearSlot; item: Item }
   | { at: 'ground'; list: GroundItem[]; index: number; g: GroundItem; item: Item };
 
-function find(state: SimState, c: Character, ref: ItemRef): Found | null {
+function find(
+  state: SimState,
+  c: Character,
+  ref: ItemRef,
+  world: CollisionWorld | null,
+): Found | null {
   if ('ground' in ref) {
     const index = state.ground.findIndex((g) => g.id === ref.ground);
     const g = state.ground[index];
-    if (!g || g.item.item !== ref.item || !groundInReach(c, g)) return null;
+    if (!g || g.item.item !== ref.item || !groundInReach(c, g, world)) return null;
     touchGround(state, g.id);
     return { at: 'ground', list: state.ground, index, g, item: g.item };
   }
   if ('slot' in ref) {
-    const ch = ownerCharacter(state, c, ref.owner);
+    const ch = ownerCharacter(state, c, ref.owner, world);
     const item = ch && slotOf(ch.gear, ref.slot);
     return ch && item?.item === ref.item ? { at: 'slot', ch, slot: ref.slot, item } : null;
   }
-  const grid = gridOf(state, c, ref);
+  const grid = gridOf(state, c, ref, world);
   const g = grid?.items[ref.index];
   if (!grid || g?.item.item !== ref.item) return null;
   // Not yet searched out (search.ts): as good as not there. A bag's inside shows with it.
@@ -544,7 +693,7 @@ export function applyInventory(
   world?: CollisionWorld,
   stash = false,
 ): boolean {
-  const ctx: Ctx = { state, c, items, world, stash };
+  const ctx: Ctx = { state, c, items, world: world ?? null, stash };
   if (c.health.dead) return false;
   return keepSearches(state, c, action, () => applyAction(ctx, action));
 }
@@ -553,17 +702,17 @@ function applyAction(ctx: Ctx, action: InventoryAction): boolean {
   const { state, c, items, world, stash } = ctx;
   switch (action.type) {
     case 'rotate': {
-      const grid = gridOf(state, c, action.at);
+      const grid = gridOf(state, c, action.at, world);
       const g = grid?.items[action.at.index];
       return !!grid && g?.item.item === action.at.item && rotateAt(items, grid, action.at.index);
     }
     case 'move': {
-      const from = find(state, c, action.from);
+      const from = find(state, c, action.from, world);
       if (from && isQuestItem(items, from.item.item)) return pouchFromGround(c, from);
       return !!from && moveTo(ctx, from, action.to);
     }
     case 'quick': {
-      const from = find(state, c, action.from);
+      const from = find(state, c, action.from, world);
       if (from && isQuestItem(items, from.item.item)) return pouchFromGround(c, from);
       const count = action.count ?? from?.item.count ?? 0;
       const inside: GridRef | undefined = action.inside && {
@@ -586,7 +735,7 @@ function applyAction(ctx: Ctx, action: InventoryAction): boolean {
     case 'detach':
       return detachPart(ctx, action.gun, action.slot, action.part, action.to);
     case 'repair':
-      return startRepair(state, c, items, action.kit, action.armor);
+      return startRepair(state, c, items, action.kit, action.armor, world);
     case 'unload':
       return unload(ctx, action.gun);
     case 'strip':
@@ -631,9 +780,10 @@ export function loadKind(
   gunRef: ItemRef,
   fromRef: ItemRef,
   instant: boolean,
+  world: CollisionWorld | null,
 ): 'reload' | 'load' | null {
-  const f = find(state, c, gunRef);
-  const from = find(state, c, fromRef);
+  const f = find(state, c, gunRef, world);
+  const from = find(state, c, fromRef, world);
   // A loose magazine takes rounds of its caliber, one round type at a time (MG-1).
   const magDef = f && !f.item.attachments ? itemDef(items, f.item.item) : null;
   if (f && from && magDef && isMagazine(magDef)) {
@@ -672,16 +822,16 @@ export function loadGun(
   gunRef: ItemRef,
   fromRef: ItemRef,
   instant: boolean,
-  world?: CollisionWorld,
+  world?: CollisionWorld | null,
 ): boolean {
-  const kind = loadKind(state, c, items, gunRef, fromRef, instant);
+  const kind = loadKind(state, c, items, gunRef, fromRef, instant, world ?? null);
   if (!kind) return false;
-  const target = find(state, c, gunRef)!.item;
+  const target = find(state, c, gunRef, world ?? null)!.item;
   // Into a magazine, loose or in a gun: a round at a time in a raid (MG-2).
   if (kind === 'load' && packingTimed(state, c, instant) && holdsMagazine(items, target)) {
-    return startLoad(state, c, items, gunRef, fromRef);
+    return startLoad(state, c, items, gunRef, fromRef, world ?? null);
   }
-  const from = find(state, c, fromRef)!;
+  const from = find(state, c, fromRef, world ?? null)!;
   const round = from.item.item;
   if (!target.attachments) {
     // A loose magazine (MG-1).
@@ -712,7 +862,7 @@ export function loadGun(
   delete gun.reloadByHand;
   if (round === weaponDef(items, gun.item).ammo) delete gun.loaded;
   else gun.loaded = round;
-  stowRounds({ state, c, items, world, stash: instant }, old, out);
+  stowRounds({ state, c, items, world: world ?? null, stash: instant }, old, out);
   return true;
 }
 
@@ -734,8 +884,13 @@ export function ownItem(gear: Gear, ref: ItemRef): Item | null {
  * An item c can reach now, by ref, checked against what the sender saw: c's own, a dead
  * body's, a container's in reach, or one on the ground in reach. Null if not.
  */
-export function reachableItem(state: SimState, c: Character, ref: ItemRef): Item | null {
-  return find(state, c, ref)?.item ?? null;
+export function reachableItem(
+  state: SimState,
+  c: Character,
+  ref: ItemRef,
+  world: CollisionWorld | null,
+): Item | null {
+  return find(state, c, ref, world)?.item ?? null;
 }
 
 /**
@@ -750,11 +905,12 @@ function startRepair(
   items: ItemDb,
   kitRef: ItemRef,
   armorRef: ItemRef,
+  world: CollisionWorld | null,
 ): boolean {
   if (!('grid' in kitRef)) return false;
   const grid = CARRIED_NAMES.indexOf(kitRef.grid);
   const kit = grid < 0 ? null : ownItem(c.gear, kitRef);
-  const armor = reachableItem(state, c, armorRef);
+  const armor = reachableItem(state, c, armorRef, world);
   if (!kit || !armor || repairable(items, kit, armor) <= 0) return false;
   const def = itemDef(items, kit.item);
   if (def.type !== 'repair') return false;
@@ -769,18 +925,19 @@ interface Ctx {
   state: SimState;
   c: Character;
   items: ItemDb;
-  world: CollisionWorld | undefined;
+  /** Null outside a raid (the stash): nothing to see through. */
+  world: CollisionWorld | null;
   stash: boolean;
 }
 
 function moveTo(ctx: Ctx, from: Found, to: Target): boolean {
-  const { state, c, items } = ctx;
+  const { state, c, items, world } = ctx;
   if ('slot' in to) {
-    const ch = ownerCharacter(state, c, to.owner);
+    const ch = ownerCharacter(state, c, to.owner, world);
     return !!ch && toSlot(ctx, from, ch, to.slot);
   }
   if (!('grid' in to)) return toGround(ctx, from);
-  const grid = gridOf(state, c, to);
+  const grid = gridOf(state, c, to, world);
   if (!grid) return false;
   if (!to.inside && hidesUnder(ctx, to, grid, from.item)) return false;
   if (from.at === 'grid') return dropAt(items, from.grid, from.index, grid, to.x, to.y, to.rotated);
@@ -976,8 +1133,8 @@ function validCount(n: number, of: number): boolean {
 
 /** Takes n off a stack in a grid into a new stack in the same grid's first free spot. */
 function splitStack(ctx: Ctx, at: InGrid, n: number): boolean {
-  const { state, c, items } = ctx;
-  const grid = gridOf(state, c, at);
+  const { state, c, items, world } = ctx;
+  const grid = gridOf(state, c, at, world);
   const g = grid?.items[at.index];
   if (!grid || g?.item.item !== at.item || !validCount(n, g.item.count - 1)) return false;
   const spot = findSpot(items, grid, g.item);
@@ -1004,7 +1161,7 @@ function quickMove(
   n: number,
   own = false,
 ): boolean {
-  const { state, c, items } = ctx;
+  const { state, c, items, world } = ctx;
   // Part of a stack moves as a new item; the rest stays.
   const whole = n === from.item.count;
   if (to.kind === 'ground') {
@@ -1014,10 +1171,10 @@ function quickMove(
     dropItem(state, c, stackOf(from.item, n), ctx.world, ctx.items);
     return true;
   }
-  if (!canReach(state, c, to)) return false;
+  if (!canReach(state, c, to, world)) return false;
   // You or a body: an empty gear slot it fits first (a body's too, so a gun taken off a
   // scav goes back on it: the user's call, 2026-11-06), then the grids.
-  const ch = ownerCharacter(state, c, to);
+  const ch = ownerCharacter(state, c, to, world);
   if (!inside && whole && ch && !(from.at === 'slot' && from.ch === ch)) {
     const def = itemDef(items, from.item.item);
     const slots =
@@ -1057,9 +1214,9 @@ function quickMove(
     if (grid && !(from.at === 'grid' && grid === from.grid)) targets.push(grid);
   };
   if (inside) {
-    target(gridOf(state, c, inside));
+    target(gridOf(state, c, inside, world));
   } else if (to.kind === 'container' || to.kind === 'groundBag') {
-    target(gridOf(state, c, { owner: to, grid: 'loot' }));
+    target(gridOf(state, c, { owner: to, grid: 'loot' }, world));
   } else {
     for (let i = 0; ch && i < CARRIED_GRIDS; i++) target(carriedGrid(ch.gear, i));
     // Your vault last, once pockets, rig and backpack are full (the user's call, 2026-10-30).
@@ -1082,7 +1239,7 @@ function findGun(ctx: Ctx, ref: ItemRef): WeaponState | null {
 
 /** A gun c can reach, and where it is. */
 function findGunAt(ctx: Ctx, ref: ItemRef): (Found & { item: WeaponState }) | null {
-  const f = find(ctx.state, ctx.c, ref);
+  const f = find(ctx.state, ctx.c, ref, ctx.world);
   return f?.item.attachments ? (f as Found & { item: WeaponState }) : null;
 }
 
@@ -1133,9 +1290,9 @@ export function plateSide(items: ItemDb, carrier: Item, side?: PlateSide): Plate
 
 /** Puts a plate in (see plate in InventoryAction): at once between raids, else timed. */
 function startPlate(ctx: Ctx, carrierRef: ItemRef, fromRef: ItemRef, want?: PlateSide): boolean {
-  const { state, c, items } = ctx;
-  const carrier = find(state, c, carrierRef);
-  const from = find(state, c, fromRef);
+  const { state, c, items, world } = ctx;
+  const carrier = find(state, c, carrierRef, world);
+  const from = find(state, c, fromRef, world);
   if (!carrier || from?.at !== 'grid' || itemDef(items, from.item.item).type !== 'plate')
     return false;
   const side = plateSide(items, carrier.item, want);
@@ -1172,7 +1329,7 @@ export function insertPlate(
   side: PlateSide,
   grid: Grid,
   index: number,
-  world?: CollisionWorld,
+  world?: CollisionWorld | null,
 ): void {
   const g = grid.items[index];
   if (!g || itemDef(items, g.item.item).type !== 'plate') return;
@@ -1192,12 +1349,12 @@ function takePlate(
   plate: string,
   to: GridSpot | null,
 ): boolean {
-  const { state, c, items } = ctx;
-  const carrier = find(state, c, carrierRef);
+  const { state, c, items, world } = ctx;
+  const carrier = find(state, c, carrierRef, world);
   const p = carrier?.item.plates?.[side];
   if (!carrier || p?.item !== plate) return false;
   if (to) {
-    const grid = gridOf(state, c, to);
+    const grid = gridOf(state, c, to, world);
     if (!grid || !placeAt(items, grid, p, to.x, to.y, to.rotated)) return false;
   } else stowOrDrop(ctx, p);
   delete carrier.item.plates![side];
@@ -1207,9 +1364,9 @@ function takePlate(
 
 /** Fits a visor or goggles to a helmet (see mount in InventoryAction). */
 function mountPart(ctx: Ctx, helmetRef: ItemRef, fromRef: ItemRef): boolean {
-  const { state, c, items } = ctx;
-  const h = find(state, c, helmetRef);
-  const from = find(state, c, fromRef);
+  const { state, c, items, world } = ctx;
+  const h = find(state, c, helmetRef, world);
+  const from = find(state, c, fromRef, world);
   if (!h || from?.at !== 'grid' || h.item === from.item) return false;
   if (!mountsOn(itemDef(items, h.item.item), itemDef(items, from.item.item))) return false;
   const old = h.item.fitted;
@@ -1228,12 +1385,12 @@ function mountPart(ctx: Ctx, helmetRef: ItemRef, fromRef: ItemRef): boolean {
 
 /** Takes a helmet's visor or goggles off (see unmount in InventoryAction). */
 function unmountPart(ctx: Ctx, helmetRef: ItemRef, part: string, to: GridSpot | null): boolean {
-  const { state, c, items } = ctx;
-  const h = find(state, c, helmetRef);
+  const { state, c, items, world } = ctx;
+  const h = find(state, c, helmetRef, world);
   const fitted = h?.item.fitted;
   if (!h || fitted?.item !== part) return false;
   if (to) {
-    const grid = gridOf(state, c, to);
+    const grid = gridOf(state, c, to, world);
     if (!grid || !placeAt(items, grid, fitted, to.x, to.y, to.rotated)) return false;
   } else stowOrDrop(ctx, fitted);
   delete h.item.fitted;
@@ -1254,10 +1411,10 @@ function fold(ctx: Ctx, gunRef: ItemRef, folded: boolean): boolean {
 }
 
 function attachPart(ctx: Ctx, gunRef: ItemRef, fromRef: ItemRef, toSlot?: AttachmentSlot): boolean {
-  const { state, c, items } = ctx;
+  const { state, c, items, world } = ctx;
   const at = findGunAt(ctx, gunRef);
   const gun = at?.item;
-  const from = find(state, c, fromRef);
+  const from = find(state, c, fromRef, world);
   if (!at || !gun || from?.at !== 'grid') return false;
   const def = itemDef(items, from.item.item);
   if (def.type !== 'attachment') return false;
@@ -1305,7 +1462,7 @@ function detachPart(
   part: string,
   to: GridSpot | null,
 ): boolean {
-  const { state, c, items } = ctx;
+  const { state, c, items, world } = ctx;
   const gun = findGun(ctx, gunRef);
   if (!gun || gun.attachments[slot] !== part) return false;
   const ammo = loadedAmmo(items, gun);
@@ -1314,7 +1471,7 @@ function detachPart(
   cameOffGun(c, loose);
   if (to) {
     // To a spot: refused if it doesn't fit there.
-    const grid = gridOf(state, c, to);
+    const grid = gridOf(state, c, to, world);
     if (!grid || !placeAt(items, grid, loose, to.x, to.y, to.rotated)) {
       partIn(gun, items, loose);
       delete loose.brought;
@@ -1381,10 +1538,10 @@ function movePart(ctx: Ctx, from: PartRef, toRef: ItemRef, toSlot?: AttachmentSl
 
 /** Empties a gun's or a loose magazine's rounds into what c carries; refused if empty. */
 function unload(ctx: Ctx, gunRef: ItemRef): boolean {
-  const f = find(ctx.state, ctx.c, gunRef);
+  const f = find(ctx.state, ctx.c, gunRef, ctx.world);
   // A magazine, loose or in a gun: a round at a time in a raid (MG-2).
   if (f && packingTimed(ctx.state, ctx.c, ctx.stash) && holdsMagazine(ctx.items, f.item)) {
-    return startUnload(ctx.state, ctx.c, ctx.items, gunRef);
+    return startUnload(ctx.state, ctx.c, ctx.items, gunRef, ctx.world);
   }
   const mag =
     f && !f.item.attachments && isMagazine(itemDef(ctx.items, f.item.item)) ? f.item : null;
@@ -1432,8 +1589,14 @@ function bagOrDrop(ctx: Ctx, item: Item): void {
 
 /** Rounds a gun handed back, into what c carries or else at its feet. */
 /** Takes n rounds off a stack c can reach (MG-2's packing); false if it isn't there. */
-export function takeRounds(state: SimState, c: Character, ref: ItemRef, n: number): boolean {
-  const f = find(state, c, ref);
+export function takeRounds(
+  state: SimState,
+  c: Character,
+  ref: ItemRef,
+  n: number,
+  world: CollisionWorld | null,
+): boolean {
+  const f = find(state, c, ref, world);
   if (!f || f.item.count < n) return false;
   f.item.count -= n;
   if (f.item.count === 0) takeOut(f);
@@ -1445,11 +1608,11 @@ export function stowRoundsFor(
   state: SimState,
   c: Character,
   items: ItemDb,
-  world: CollisionWorld | undefined,
+  world: CollisionWorld | null | undefined,
   ammo: string,
   n: number,
 ): void {
-  stowRounds({ state, c, items, world, stash: false }, ammo, n);
+  stowRounds({ state, c, items, world: world ?? null, stash: false }, ammo, n);
 }
 
 function stowRounds(ctx: Ctx, ammo: string, n: number): void {

@@ -37,7 +37,7 @@ class Pause {
 export const pause = new Pause();
 
 /**
- * Pauses while a phone is held upright (the #portrait overlay in style.css uses the same
+ * Pauses while a phone is held upright (the #portrait overlay in styles/base.css uses the same
  * query) and while the page is hidden.
  */
 export function watchPauseTriggers(): void {

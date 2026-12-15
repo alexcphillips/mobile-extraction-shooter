@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import type { Env } from '../env';
+import { LIMITS } from '../limits';
 
 /*
  * A stand-in for D1 over node:sqlite (D1 is SQLite too), covering what the server uses:
@@ -81,5 +82,26 @@ export function testEnv(
   raids: DurableObjectNamespace = noRaids,
   queues: DurableObjectNamespace = noRaids,
 ): Env {
-  return { DB: createTestDb(), RAIDS: raids, QUEUES: queues };
+  return {
+    DB: createTestDb(),
+    RAIDS: raids,
+    QUEUES: queues,
+    SIGNUPS: fakeLimit(LIMITS.SIGNUPS),
+    LOGINS: fakeLimit(LIMITS.LOGINS),
+    WRITES: fakeLimit(LIMITS.WRITES),
+  };
+}
+
+/** Cloudflare's rate limiting, as one location counts it: a fixed window per key. */
+export function fakeLimit({ limit, period }: { limit: number; period: number }): RateLimit {
+  const windows = new Map<string, { start: number; n: number }>();
+  return {
+    limit: ({ key }) => {
+      const now = Date.now();
+      let w = windows.get(key);
+      if (!w || now - w.start >= period * 1000) windows.set(key, (w = { start: now, n: 0 }));
+      w.n++;
+      return Promise.resolve({ success: w.n <= limit });
+    },
+  };
 }

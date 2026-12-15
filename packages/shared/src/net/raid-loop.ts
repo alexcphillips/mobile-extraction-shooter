@@ -4,7 +4,7 @@ import type { ItemDb } from '../content/items';
 import { CollisionWorld } from '../world/collision-world';
 import { NavGrid } from '../nav/nav-grid';
 import { readNavBake } from '../nav/bake';
-import { createRng, pick, type Rng } from '../rng';
+import { createRng, nextInt, pick, type Rng } from '../rng';
 import type { Gear } from '../sim/gear';
 import { killCharacter } from '../sim/health';
 import { placeLootContainers } from '../sim/looting';
@@ -85,7 +85,11 @@ export interface RaidWelcome {
   state: SimState;
   /** The player spawn they started at. */
   spawn: string;
-  /** Every player's character and name. */
+  /**
+   * The characters and names of the player and their party (C21): not strangers, so a
+   * modified client can't list who in the raid is a player. A stranger's name comes on a
+   * death the player is in (DeathEvent.name).
+   */
   players: Record<EntityId, string>;
   /** The characters of the player's own party, themselves left out (aim assist skips them). */
   mates: EntityId[];
@@ -229,6 +233,25 @@ export function spreadSpawn<S extends { x: number; z: number }>(
   return pick(rng, ranked.slice(0, Math.ceil(ranked.length / 2)));
 }
 
+/**
+ * A player's events with the other one's name on a death they're in (DeathEvent.name): the
+ * welcome names only their party, so this is how a stranger's name reaches the one who
+ * killed them or was killed by them, and nobody else. `nameOf` names players only.
+ */
+export function nameDeaths(
+  events: SimEvent[],
+  me: EntityId,
+  nameOf: (id: EntityId) => string | undefined,
+): SimEvent[] {
+  if (!events.some((e) => e.type === 'death')) return events;
+  return events.map((e) => {
+    if (e.type !== 'death' || (e.by !== me && e.target !== me)) return e;
+    const other = e.by === me ? e.target : e.by;
+    const name = other !== me ? nameOf(other) : undefined;
+    return name ? { ...e, name } : e;
+  });
+}
+
 export class RaidLoop {
   readonly sim: SimState;
   readonly world: CollisionWorld;
@@ -304,7 +327,7 @@ export class RaidLoop {
       loop.seats.set(s.joiner.account, seat);
       if (character) loop.byId.set(character.id, seat);
     }
-    loop.sync = new RaidSync(sim, loop.world, map.environment?.fogFar ?? 150);
+    loop.sync = new RaidSync(sim, loop.world, map.environment?.fogFar ?? 150, content.items);
     loop.phase = 'running';
     return loop;
   }
@@ -400,6 +423,8 @@ export class RaidLoop {
         this.byId.set(c.id, s);
       });
     }
+    // Players' spread mixes this in, which no phone knows (weapons.ts shotRng).
+    sim.shotSalt = nextInt(sim.rng, 0x7fffffff);
     placeLootContainers(sim, map, content.lootContainers);
     fillLootContainers(sim, map, content.items, content.lootTables, content.lootContainers);
     rollLootSpawns(sim, map, content.items, content.lootTables);
@@ -426,7 +451,7 @@ export class RaidLoop {
       tables: content.lootTables,
       patrols,
     });
-    this.sync = new RaidSync(sim, world, map.environment?.fogFar ?? 150);
+    this.sync = new RaidSync(sim, world, map.environment?.fogFar ?? 150, content.items);
     const out = new Map<string, RaidWelcome>();
     // Those not connected now get theirs when they are (connection); their grace runs.
     for (const [account, s] of this.seats)
@@ -501,9 +526,9 @@ export class RaidLoop {
     const players: Record<EntityId, string> = {};
     const mates: EntityId[] = [];
     for (const o of this.seats.values()) {
-      if (!o.character) continue;
+      if (!o.character || o.joiner.group !== s.joiner.group) continue;
       players[o.character.id] = o.joiner.name;
-      if (o !== s && o.joiner.group === s.joiner.group) mates.push(o.character.id);
+      if (o !== s) mates.push(o.character.id);
     }
     const state = this.sync!.join(this.sim, c.id) as unknown as SimState;
     return { t: 'welcome', you: c.id, state, spawn: s.spawn, players, mates };
@@ -584,7 +609,13 @@ export class RaidLoop {
     for (const [id, t] of this.sync!.next(sim)) {
       const s = this.byId.get(id)!;
       if (s.connected)
-        out.set(s.joiner.account, { t: 'tick', n: sim.tick, a: s.used, p: t.p, e: t.e });
+        out.set(s.joiner.account, {
+          t: 'tick',
+          n: sim.tick,
+          a: s.used,
+          p: t.p,
+          e: nameDeaths(t.e, id, (c) => this.byId.get(c)?.joiner.name),
+        });
     }
     return out;
   }

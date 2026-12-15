@@ -1,0 +1,1321 @@
+/* The raid HUD and touch controls (hud/), off the tokens until UI-11. */
+
+/* ui-check: off (the raid HUD, put on the tokens in UI-11) */
+
+#hud {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  pointer-events: none;
+}
+
+#hud > div {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  font:
+    11px/1.4 ui-monospace,
+    monospace;
+  white-space: pre;
+}
+
+#hud > div:empty {
+  display: none;
+}
+
+/* The raid timer, above the stats; red with under two minutes left. */
+#hud > #timer {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.4);
+  font:
+    bold 15px/1.2 ui-monospace,
+    monospace;
+}
+
+#hud > #timer[hidden] {
+  display: none;
+}
+
+#timer.low {
+  color: #ff6b5a;
+}
+
+/* While you stand in an extraction point: its name and the countdown. */
+#extract {
+  position: fixed;
+  top: 26%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgb(20 60 30 / 0.75);
+  color: #b9ffca;
+  font:
+    bold 16px/1.2 ui-monospace,
+    monospace;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#extract[hidden] {
+  display: none;
+}
+
+/* The tutorial (TU-3, hud/tutorial-card.ts): the prompt card at the top, the bright marker
+   over the step's spot, and the step's touch buttons outlined. Over the raid screen, since
+   a step can need the bag open. */
+#tutorial {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#tutorial[hidden],
+#tutorial [hidden] {
+  display: none;
+}
+
+/* Top left, under the raid timer: the top middle is where the body figure shows when
+   you're hurt (the bandage and heal steps), and the right has the touch buttons. */
+.tutorial-card {
+  position: absolute;
+  top: calc(max(10px, env(safe-area-inset-top)) + 36px);
+  left: max(12px, env(safe-area-inset-left));
+  width: min(320px, 36vw);
+  padding: 8px 12px 9px;
+  border: 2px solid #ffd23f;
+  border-radius: 10px;
+  background: rgb(14 18 24 / 0.92);
+  color: #f6f2e6;
+  font:
+    14px/1.3 system-ui,
+    sans-serif;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.45);
+}
+
+.tutorial-card.new {
+  animation: tutorial-in 0.45s ease-out;
+}
+
+@keyframes tutorial-in {
+  from {
+    opacity: 0;
+    translate: -8px 0;
+  }
+}
+
+.tutorial-count {
+  color: #ffd23f;
+  font:
+    bold 11px/1.2 ui-monospace,
+    monospace;
+  letter-spacing: 0.05em;
+}
+
+.tutorial-card p {
+  margin: 2px 0 0;
+}
+
+.tutorial-skip {
+  margin-top: 6px;
+  color: rgb(246 242 230 / 0.65);
+  font-size: 12px;
+}
+
+/* Touch taps the button; a mouse or pad is told the way through settings instead. */
+.tutorial-skip > button {
+  display: none;
+  pointer-events: auto;
+  padding: 4px 12px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.08);
+  color: inherit;
+  font: inherit;
+}
+
+.tutorial-skip.touch > button {
+  display: inline-block;
+}
+
+/* With the raid screen open, in the tab bar's gap (between the tabs and the health
+   figure), smaller and without the step count, clear of the grids. */
+body:has(#raid:not([hidden])) .tutorial-card {
+  top: max(4px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(400px, 46vw);
+  text-align: center;
+  padding: 3px 8px 4px;
+  border-width: 1px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+body:has(#raid:not([hidden])) .tutorial-count {
+  display: none;
+}
+
+/* A gold chevron bobbing over the spot, with the distance under it. */
+.tutorial-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -34px 0 0 -30px;
+  width: 60px;
+  padding-top: 30px;
+  color: #ffd23f;
+  font:
+    bold 13px/1.2 ui-monospace,
+    monospace;
+  text-align: center;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.85);
+  will-change: transform;
+}
+
+.tutorial-marker::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 0;
+  height: 0;
+  border: 12px solid transparent;
+  border-top: 18px solid #ffd23f;
+  border-bottom: 0;
+  filter: drop-shadow(0 0 4px rgb(255 210 63 / 0.8));
+  animation: tutorial-bob 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes tutorial-bob {
+  to {
+    translate: 0 6px;
+  }
+}
+
+/* The button the prompt names, pulsing gold. */
+.control.tutorial-hint {
+  border-color: #ffd23f;
+  animation: tutorial-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes tutorial-pulse {
+  from {
+    box-shadow: 0 0 0 2px rgb(255 210 63 / 0.7);
+  }
+  to {
+    box-shadow: 0 0 0 7px rgb(255 210 63 / 0.15);
+  }
+}
+
+/* The enemy health bars admin cheat: one over each living enemy (hud/enemy-bars.ts). */
+#enemy-bars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.enemy-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -7px 0 0 -32px;
+  width: 64px;
+  height: 14px;
+  border: 1px solid rgb(0 0 0 / 0.7);
+  background: rgb(0 0 0 / 0.45);
+}
+
+/* The HP as a number, over the fill. */
+.enemy-bar > span {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  font:
+    bold 10px/12px ui-monospace,
+    monospace;
+  text-align: center;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
+}
+
+.enemy-bar > div {
+  height: 100%;
+  background: #6fd05a;
+}
+
+.enemy-bar.low > div {
+  background: #e0503c;
+}
+
+.enemy-bar[hidden] {
+  display: none;
+}
+
+/* Under the crosshair: the item on the ground the use button would take, or "No room". */
+#prompt {
+  position: fixed;
+  top: calc(50% + 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgb(0 0 0 / 0.45);
+  color: #f2efe6;
+  font:
+    13px/1.2 system-ui,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#prompt.warn {
+  color: #ffb36b;
+}
+
+#prompt[hidden] {
+  display: none;
+}
+
+/* The perf scene's preset buttons, under the settings button. */
+#presets {
+  position: fixed;
+  top: calc(max(8px, env(safe-area-inset-top)) + 48px);
+  right: max(8px, env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+#presets button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  font:
+    12px/1 ui-monospace,
+    monospace;
+}
+
+#presets button.active {
+  background: #e3a33a;
+  color: #000;
+}
+
+/* Fills while the use button is held on a switch with a use time (hud/raid-hud.ts). */
+#use-ring {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background: conic-gradient(#fff var(--done, 0%), rgb(0 0 0 / 0.35) 0);
+  mask: radial-gradient(closest-side, transparent 72%, #000 75%);
+  -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 75%);
+  pointer-events: none;
+}
+
+#use-ring[hidden] {
+  display: none;
+}
+
+/*
+ * Held breath left while aimed (BW-1, hud/raid-hud.ts): a thin upright bar left of the sights,
+ * in view but off the aim line, filling from the bottom. Over the scope mask.
+ */
+#breath-bar {
+  position: fixed;
+  top: 50%;
+  left: calc(50% - 110px);
+  width: 3px;
+  height: 48px;
+  margin-top: -24px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 2px;
+  background: rgb(0 0 0 / 0.3);
+  pointer-events: none;
+  z-index: 2;
+}
+
+#breath-bar i {
+  display: block;
+  width: 100%;
+  height: var(--left, 0%);
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+#breath-bar[hidden] {
+  display: none;
+}
+
+/* Stamina while not full (BW-4): a thin bar under the sights, red while winded. */
+#stamina-bar {
+  position: fixed;
+  top: calc(50% + 46px);
+  left: 50%;
+  width: 64px;
+  height: 3px;
+  margin-left: -32px;
+  border-radius: 2px;
+  background: rgb(0 0 0 / 0.3);
+  pointer-events: none;
+  z-index: 2;
+}
+
+#stamina-bar i {
+  display: block;
+  width: var(--left, 0%);
+  height: 100%;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+#stamina-bar.winded i {
+  background: rgb(231 76 60 / 0.8);
+}
+
+#stamina-bar[hidden] {
+  display: none;
+}
+
+/* The optic's reticle and the scope mask, full screen (hud/optic.ts). */
+#optic {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#optic[hidden] {
+  display: none;
+}
+
+#optic svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Health, status chips and armor, top center. */
+#vitals {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  color: #fff;
+  font:
+    11px/1 ui-monospace,
+    monospace;
+}
+
+.vitals-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.4);
+}
+
+.armor {
+  display: flex;
+}
+
+/* Each zone colored by HP with its HP beside it; a bleeding one pulses a white outline, seen on any color. */
+.body {
+  display: flex;
+}
+
+.body [data-zone] {
+  stroke: rgb(0 0 0 / 0.6);
+  stroke-width: 0.6;
+}
+
+.body text {
+  fill: #fff;
+  font:
+    bold 7.5px ui-monospace,
+    monospace;
+  stroke: rgb(0 0 0 / 0.8);
+  stroke-width: 1.6px;
+  paint-order: stroke;
+}
+
+.armor-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.body [data-zone].bleed {
+  stroke: #fff;
+  stroke-width: 1.4;
+  animation: bleed-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes bleed-pulse {
+  from {
+    stroke-opacity: 1;
+  }
+  to {
+    stroke-opacity: 0.25;
+  }
+}
+
+.armor[hidden] {
+  display: none;
+}
+
+.chips {
+  display: flex;
+  gap: 4px;
+}
+
+.chip {
+  padding: 3px 6px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.5);
+}
+
+.chip.bleed {
+  background: rgb(150 20 20 / 0.75);
+}
+
+/* Rounds in the gun and spare, left of the settings button. */
+#ammo {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  right: calc(max(8px, env(safe-area-inset-right)) + 52px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.4);
+  color: #fff;
+  font:
+    bold 16px/1 ui-monospace,
+    monospace;
+  pointer-events: none;
+}
+
+#ammo[hidden] {
+  display: none;
+}
+
+#ammo .empty {
+  color: #e74c3c;
+}
+
+/* The round loaded, with its level's color down its left edge. */
+#ammo .round {
+  display: block;
+  margin-top: 2px;
+  padding-left: 5px;
+  border-left: 3px solid;
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+/* An ammo or armor level, in its color (gray to red). */
+.level-tag {
+  display: inline-block;
+  min-width: 11px;
+  margin-right: 4px;
+  border-radius: 3px;
+  color: #fff;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+
+#ammo .reload {
+  height: 3px;
+  margin-top: 4px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+#ammo .reload[hidden] {
+  display: none;
+}
+
+#ammo .reload div {
+  height: 100%;
+  background: #e3a33a;
+  transform-origin: left;
+}
+
+/* A red edge when hurt. */
+#hurt {
+  position: fixed;
+  inset: 0;
+  box-shadow: inset 0 0 80px 20px rgb(200 0 0 / 0.7);
+  opacity: 0;
+  pointer-events: none;
+  /* Over the raid screen too, so you see you're being shot while looting. */
+  z-index: 2;
+}
+
+#hurt.flash {
+  animation: hurt 0.5s ease-out;
+}
+
+/* A blacked stomach (PS-1): a faint, slow-throbbing dark red at the edges. One static
+   gradient layer whose opacity animates (composited, no repaint), never a blur. */
+#pain {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(90 0 0 / 0.55) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 1.5s;
+}
+
+#pain.on {
+  animation: pain 3.2s ease-in-out infinite;
+}
+
+@keyframes pain {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Where a hit came from (TU-1): red arcs around the middle, turned by hud/hit-direction.ts. */
+#hit-dir {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  --hit-arc-radius: -22vmin;
+}
+
+.hit-arc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18vmin;
+  height: 4vmin;
+  border-top: 5px solid rgb(225 30 30 / 0.95);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  filter: drop-shadow(0 0 4px rgb(255 0 0 / 0.7));
+  opacity: 0;
+}
+
+@keyframes hurt {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Standing in smoke: gray over the world, under the HUD. */
+#smoke-veil {
+  position: fixed;
+  inset: 0;
+  background: #b8b8b4;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * Wearing a mask (AI-7, Jug's): the sides of the view dark, fading in over --edge of the
+ * screen's width (play/index.ts sets it from the item's mask.edge). Under the HUD.
+ */
+#mask-view {
+  --edge: 16%;
+  position: fixed;
+  inset: 0;
+  display: none;
+  background: linear-gradient(
+    to right,
+    #050505 0,
+    rgb(5 5 5 / 0.9) calc(var(--edge) * 0.45),
+    transparent var(--edge),
+    transparent calc(100% - var(--edge)),
+    rgb(5 5 5 / 0.9) calc(100% - var(--edge) * 0.45),
+    #050505 100%
+  );
+  pointer-events: none;
+}
+#mask-view.on {
+  display: block;
+}
+
+/*
+ * A helmet's view (GZ-2): drawn over the screen, never a narrower field of view. A soft
+ * vignette by --vignette (0–1), or a hard shape set as its background (render/vision.ts).
+ * One element, so it costs nothing per frame.
+ */
+#helmet-view {
+  --vignette: 0;
+  --vignette-image: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgb(5 5 5 / calc(var(--vignette) * 0.95)) 100%
+  );
+  position: fixed;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  background: var(--vignette-image);
+}
+
+/*
+ * Night vision (GZ-5): the tint multiplied over the picture, grain shifting a step a frame
+ * (one small tiled texture), and the tube's dark mask: one overlay, so one pass. The canvas
+ * is brightened with a CSS filter and drawn at a lower resolution for softness (play).
+ */
+#nv-view {
+  --nv-tint: #7dff8a;
+  --nv-noise: 0.3;
+  position: fixed;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  background: var(--nv-tint);
+  mix-blend-mode: multiply;
+}
+
+#nv-view.on {
+  display: block;
+}
+
+#nv-view::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: var(--nv-noise);
+  mix-blend-mode: screen;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/></filter><rect width='128' height='128' filter='url(%23n)'/></svg>");
+  animation: nv-grain 0.25s steps(4) infinite;
+}
+
+#nv-view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 38vmin, #000 40vmin);
+}
+
+/* Two tubes: a wide oval with a dark divider down the middle. */
+#nv-view.dual::after {
+  background:
+    linear-gradient(to right, transparent 49.2%, rgb(0 0 0 / 0.85) 50%, transparent 50.8%),
+    radial-gradient(ellipse 64vmin 40vmin at 50% 50%, transparent 94%, #000 100%);
+}
+
+@keyframes nv-grain {
+  0% {
+    background-position: 0 0;
+  }
+  25% {
+    background-position: -37px 23px;
+  }
+  50% {
+    background-position: 19px -41px;
+  }
+  75% {
+    background-position: -11px 53px;
+  }
+}
+
+#helmet-view.on {
+  display: block;
+}
+
+/* Floating move stick, placed where the left thumb lands. */
+#stick {
+  position: fixed;
+  top: -60px;
+  left: -60px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.15);
+  border: 2px solid rgb(255 255 255 / 0.4);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#stick[hidden] {
+  display: none;
+}
+
+/* Where dragging the stick up locks sprinting: LOCK_DISTANCE (110px) above the center. */
+#sprint-zone {
+  position: absolute;
+  top: -78px;
+  left: 30px;
+  width: 60px;
+  height: 36px;
+  border-radius: 18px;
+  border: 2px dashed rgb(255 255 255 / 0.45);
+  box-sizing: border-box;
+  color: rgb(255 255 255 / 0.8);
+  font:
+    10px/32px ui-monospace,
+    monospace;
+  text-align: center;
+}
+
+#sprint-zone.active {
+  border-style: solid;
+  background: #e3a33a;
+  color: #000;
+}
+
+#sprint-lock {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #e3a33a;
+  color: #000;
+  font:
+    11px/1 ui-monospace,
+    monospace;
+  pointer-events: none;
+}
+
+#sprint-lock[hidden] {
+  display: none;
+}
+
+#knob {
+  position: absolute;
+  top: 35px;
+  left: 35px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+}
+
+/*
+ * Desktop (input/mode.ts sets body[data-input]): mouse and keys replace the touch controls.
+ * The hand slots and heal button stay as a read-out (1–4, H), but can't be clicked. The
+ * grenade button is hidden (G only, the user's call, 2026-11-01). A controller (CP-1) hides
+ * the same ones, and labels the read-outs with its buttons.
+ */
+body:is([data-input='desktop'], [data-input='gamepad'])
+  :is(
+    #stick,
+    #sprint-lock,
+    .control:is(
+      [data-id='fire'],
+      [data-id='aim'],
+      [data-id='reload'],
+      [data-id='interact'],
+      [data-id='bag'],
+      [data-id='jump'],
+      [data-id='crouch'],
+      [data-id='grenade'],
+      [data-id='breathe'],
+      [data-id='sight'],
+      [data-id='laser'],
+      [data-id='leanLeft'],
+      [data-id='leanRight']
+    )
+  ) {
+  display: none;
+}
+
+body:is([data-input='desktop'], [data-input='gamepad']) .control {
+  pointer-events: none;
+}
+
+/* The mouse isn't captured with a pad, so its pointer is hidden; moving it brings it back. */
+body[data-input='gamepad'],
+body[data-input='gamepad'] * {
+  cursor: none !important;
+}
+
+body[data-input='gamepad'] .control[data-id='heal']::after {
+  position: absolute;
+  top: 3px;
+  font-size: 9px;
+  color: #fff;
+  opacity: 0.7;
+}
+
+body[data-input='gamepad'] .control[data-id='heal']::after {
+  content: 'L1';
+}
+
+body[data-input='desktop'] .control[data-id='heal']::after {
+  content: 'H';
+  position: absolute;
+  top: 3px;
+  font-size: 9px;
+  color: #fff;
+  opacity: 0.7;
+}
+
+body.cursor-locked #settings-button {
+  display: none;
+}
+
+kbd {
+  padding: 1px 5px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.1);
+  font:
+    11px/1.3 ui-monospace,
+    monospace;
+}
+
+/* A controller's face buttons, in their usual colors (hud/raid-hud.ts). */
+kbd.pad {
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+kbd.pad[data-glyph='□'] {
+  color: #e98ac4;
+}
+
+kbd.pad[data-glyph='✕'] {
+  color: #8ab4f0;
+}
+
+kbd.pad[data-glyph='○'] {
+  color: #f07a7a;
+}
+
+kbd.pad[data-glyph='△'] {
+  color: #6fd6b0;
+}
+
+/* HUD buttons, placed by hud/hud.ts from the saved layout (center as % of the screen). */
+#controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.control {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.35);
+  color: #fff;
+  font:
+    11px/1 ui-monospace,
+    monospace;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.control[data-id='fire'] {
+  border-color: rgb(255 255 255 / 0.6);
+  background: rgb(150 30 30 / 0.45);
+  font-size: 13px;
+}
+
+.control.idle {
+  opacity: 0.5;
+}
+
+.control.active {
+  background: #e3a33a;
+  color: #000;
+}
+
+/* Hand slots (hud/hands.ts): an icon of what's in each, outlined when it's in hand. */
+.control:is([data-id='primary1'], [data-id='primary2'], [data-id='sidearm'], [data-id='knife']) {
+  display: grid;
+  place-items: center;
+}
+
+.control.in-hand {
+  border-color: #e3a33a;
+  box-shadow: 0 0 0 2px rgb(227 163 58 / 0.35);
+}
+
+.slot-num {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+/* With a pad, the button that takes it out (CP-3) in place of the number. */
+body[data-input='gamepad'] .slot-num {
+  font-size: 0;
+  white-space: nowrap;
+}
+
+body[data-input='gamepad'] .slot-num::after {
+  content: attr(data-pad);
+  font-size: 9px;
+}
+
+/* Only while aimed (hud/hands.ts, BW-2; sight only with a two-sight optic); aim only with a
+ * gun in hand (2026-11-16); laser only with a laser on the gun. */
+.control[data-id='breathe'].unaimed,
+.control[data-id='sight'].unaimed,
+.control[data-id='laser'].unarmed,
+.control[data-id='aim'].unarmed {
+  display: none;
+}
+
+/* The heal button: the med a tap uses, and a ring that fills while using one. The grenade
+   button likewise names the kind a tap throws. */
+.control:is([data-id='heal'], [data-id='grenade']) {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+}
+
+.control[data-id='heal'] {
+  color: #ff8a80;
+}
+
+.heal-name {
+  max-width: 90%;
+  overflow: hidden;
+  color: #fff;
+  font-size: 8px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.control .ring {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.control .ring circle {
+  fill: none;
+  stroke: #7ddc7a;
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.control.using .ring circle {
+  opacity: 1;
+}
+
+.heal-picker[hidden] {
+  display: none;
+}
+
+.heal-picker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.heal-picker button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+  padding: 8px 10px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 8px;
+  background: rgb(20 20 20 / 0.85);
+  color: #fff;
+  font:
+    12px/1.2 ui-monospace,
+    monospace;
+  text-align: left;
+  touch-action: none;
+}
+
+.heal-picker button span {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* The entry a pad would pick on letting go of L1 or R1 (CP-1). */
+body[data-input='gamepad'] .heal-picker button.highlight {
+  border-color: #fff;
+  background: rgb(70 70 70 / 0.95);
+}
+
+/* The heal button's body picker (2026-11-15): a front-on body, each zone with its med. */
+.body-picker[hidden] {
+  display: none;
+}
+
+.body-picker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgb(10 10 10 / 0.8);
+  transform: translateX(-50%);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.body-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 76px);
+  grid-template-areas:
+    '. head .'
+    'larm chest rarm'
+    'larm stom rarm'
+    'lleg any rleg';
+  gap: 4px;
+}
+
+.body-picker button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 40px;
+  padding: 3px;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-radius: 8px;
+  background: rgb(30 30 30 / 0.9);
+  color: #fff;
+  font:
+    11px/1.15 ui-monospace,
+    monospace;
+}
+
+.body-picker button b {
+  font-size: 12px;
+}
+
+.body-picker button span {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.body-picker .body-grid button.idle {
+  opacity: 0.4;
+}
+
+.body-picker .body-grid button.expanded {
+  background: rgb(70 70 70 / 0.95);
+}
+
+.body-meds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 236px;
+}
+
+.body-meds:empty {
+  display: none;
+}
+
+.body-picker .body-auto {
+  grid-area: any;
+  border-style: dashed;
+}
+
+/* A phone held sideways has about 340 px of height. */
+@media (max-height: 500px) {
+  .body-grid {
+    grid-template-columns: repeat(3, 70px);
+  }
+
+  .body-picker button {
+    min-height: 34px;
+  }
+}
+
+.body-meds button {
+  flex: 1 1 70px;
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+/* What a pad would pick on letting go of L1. */
+body[data-input='gamepad'] .body-picker button.highlight,
+body[data-input='gamepad'] .body-meds button.highlight {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+/* ?debug: hurt, heal, next optic and next muzzle (keys 7–0), down the left edge. */
+.debug-actions {
+  position: fixed;
+  top: 58%;
+  left: calc(env(safe-area-inset-left) + 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.debug-actions button {
+  padding: 4px 6px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  font:
+    10px ui-monospace,
+    monospace;
+}
+
+#controls.editing .control {
+  border-style: dashed;
+}
+
+#controls.editing .control[data-id='breathe'].unaimed,
+#controls.editing .control[data-id='sight'].unaimed,
+#controls.editing .control[data-id='laser'].unarmed,
+#controls.editing .control[data-id='aim'].unarmed {
+  display: block;
+}
+
+#controls.editing .control.selected {
+  z-index: 1;
+  border: 3px solid #e3a33a;
+}
+
+/* Hidden by the player's layout (UX-4); the editor shows them faded so they can come back. */
+#controls > .control.off {
+  display: none;
+}
+
+#controls.editing > .control.off {
+  display: grid;
+  place-items: center;
+  border-style: dotted;
+  opacity: 0.35;
+}
+
+#layout-bar button:disabled {
+  opacity: 0.4;
+}
+
+/* While editing the layout, only the controls and the toolbar show. */
+body:has(#controls.editing) :is(#hud, #presets, #settings-button, #vitals, #ammo) {
+  display: none;
+}
+
+#settings-button {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(8px, env(safe-area-inset-right));
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.4);
+  color: #fff;
+}
+
+/* Layout editor toolbar. */
+#layout-bar {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgb(20 24 28 / 0.9);
+  color: #fff;
+  font:
+    12px/1 ui-monospace,
+    monospace;
+  white-space: nowrap;
+}
+
+#layout-bar span {
+  min-width: 190px;
+  padding: 0 4px;
+}
+
+#layout-bar button,
+.panel button {
+  padding: 8px 12px;
+  border: 1px solid #36424b;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #2a333a, #222a30);
+  color: #fff;
+  font: inherit;
+}
+
+#layout-bar button:last-child,
+.panel button.primary {
+  border-color: #f0b850;
+  background: linear-gradient(to bottom, #f0b24a, #d8952c);
+  color: #000;
+}
+
+/* A magazine check's finding (MC-1), under the ammo readout; it fades out. */
+#mag-check {
+  position: fixed;
+  top: calc(max(8px, env(safe-area-inset-top)) + 58px);
+  right: calc(max(8px, env(safe-area-inset-right)) + 52px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.4);
+  color: #fff;
+  font:
+    12px/1.3 system-ui,
+    sans-serif;
+  text-align: right;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+#mag-check.on {
+  opacity: 1;
+  transition-duration: 0.15s;
+}
+
+#mag-check .level-tag[hidden] {
+  display: none;
+}
+
+#mag-check .mag-level {
+  font-weight: 700;
+  font-size: 14px;
+}

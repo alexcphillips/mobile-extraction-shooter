@@ -272,6 +272,26 @@ describe('starting a party raid', () => {
     expect((await partyOf(bob!)).party!.start).toBeNull();
   });
 
+  it("won't start while anyone in the party is still in a raid (C21: a dead leader can't drag the living in)", async () => {
+    const [ana, bob] = await players('ana', 'bob');
+    const { code } = (await json<PartyResponse>(ana!, 'POST', '/party')).party!;
+    await json(bob!, 'POST', '/party/join', { code });
+    await json(ana!, 'POST', '/presence', { device: 'pc' });
+    await json(bob!, 'POST', '/presence', { device: 'pc' });
+    await json(ana!, 'POST', '/party/raid', { raid: 'port' });
+    // Bob is still in a raid (pressed ready on another device first, say).
+    await json(bob!, 'POST', '/party/ready', { ready: true });
+    await bob!.ok('POST', '/raids', { raid: 'port' });
+    expect((await ana!.fails('POST', '/party/start')).message).toMatch(/bob is still in a raid/);
+    // Nor can anyone mark themselves ready from inside one.
+    expect((await bob!.fails('POST', '/party/ready', { ready: true })).message).toMatch(
+      /in a raid/,
+    );
+    await ana!.env.DB.prepare('UPDATE raids SET ended_at = ?').bind(Date.now()).run();
+    await json(bob!, 'POST', '/party/ready', { ready: true });
+    expect((await json<PartyResponse>(ana!, 'POST', '/party/start')).party!.start).not.toBeNull();
+  });
+
   it("won't start a locked map until everyone has its level, and says who is short", async () => {
     const [ana, bob] = await players('ana', 'bob');
     const { code } = (await json<PartyResponse>(ana!, 'POST', '/party')).party!;

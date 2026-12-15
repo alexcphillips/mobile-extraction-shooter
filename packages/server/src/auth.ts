@@ -6,6 +6,7 @@ import type { Env } from './env';
 import { body, fail, isObject } from './errors';
 import { profileResponse } from './profiles';
 import { withAdmin } from './admin-users';
+import { allowed, ipOf } from './limits';
 
 /*
  * Accounts and sessions (session 12): a username and password. See tech-stack.md →
@@ -133,6 +134,9 @@ export const signedIn: MiddlewareHandler<AppEnv> = async (c, next) => {
     setSessionCookie(c, token, expires);
   }
   c.set('account', row.account_id);
+  // T2: changes are limited per account; reads cost no writes and the edge rule holds floods.
+  if (c.req.method !== 'GET' && !(await allowed(c.env, 'WRITES', row.account_id)))
+    return fail(c, 'too-many');
   await next();
 };
 
@@ -140,6 +144,7 @@ export const auth = new Hono<AppEnv>();
 
 /** Makes an account with the new-player kit, signs in, and replies with the profile. */
 auth.post('/register', async (c) => {
+  if (!(await allowed(c.env, 'SIGNUPS', ipOf(c)))) return fail(c, 'too-many');
   const login = parseLogin(await body(c));
   if (typeof login === 'string') return fail(c, 'bad-request', login);
   const db = c.env.DB;
@@ -171,6 +176,7 @@ auth.post('/register', async (c) => {
 });
 
 auth.post('/login', async (c) => {
+  if (!(await allowed(c.env, 'LOGINS', ipOf(c)))) return fail(c, 'too-many');
   const raw = await body(c);
   if (!isObject(raw) || typeof raw.username !== 'string' || typeof raw.password !== 'string')
     return fail(c, 'bad-request', 'username and password are required');

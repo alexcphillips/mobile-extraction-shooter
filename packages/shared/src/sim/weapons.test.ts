@@ -637,6 +637,25 @@ describe('firing', () => {
     expect(fireOnce(false)).toBeCloseTo(ai * RECOIL.player, 9);
   });
 
+  it("rolls a player's spread with the raid server's secret, and the kick without (C21)", () => {
+    const fireOnce = (salt: number) => {
+      const { world, state, shooter } = range();
+      state.shotSalt = salt;
+      giveWeapon(shooter, TEST_ITEMS, 'shotgun');
+      step(state, world, TEST_ITEMS, {
+        [shooter.id]: input({ pitch: 0.2, fire: true, seed: 41 }),
+      });
+      const ends = state.events.flatMap((e) => (e.type === 'shot' ? [[e.toX, e.toY, e.toZ]] : []));
+      return { ends, kick: [shooter.recoil?.kickPitch, shooter.recoil?.kickYaw] };
+    };
+    const phone = fireOnce(0);
+    const server = fireOnce(123_456_789);
+    expect(server.ends).not.toEqual(phone.ends);
+    expect(server.kick).toEqual(phone.kick);
+    // Without the secret, the same input rolls the same spread: the phone's guess.
+    expect(fireOnce(0).ends).toEqual(phone.ends);
+  });
+
   it('spreads pellets apart', () => {
     const { world, state, shooter } = range();
     const items = new Map(TEST_ITEMS);

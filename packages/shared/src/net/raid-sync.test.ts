@@ -10,6 +10,9 @@ import { CollisionWorld, type BoxDef } from '../world/collision-world';
 import { RaidSync } from './raid-sync';
 import { apply } from './sync';
 import { VIEW, noiseCell } from './view';
+import { isHiddenItem } from '../content/items';
+import { SEARCH } from '../sim/search';
+import { TICK_RATE } from '../tick';
 
 /** A wall along x at z = 5, 3 m high, from x = −20 to 20. */
 const wall: BoxDef = { x: 0, y: 1.5, z: 5, hx: 20, hy: 1.5, hz: 0.2, yaw: 0 };
@@ -72,7 +75,7 @@ function setup() {
     open: { [me.id]: ['a'], [hidden.id]: ['b'] },
     wallet: { [me.id]: 5, [hidden.id]: 99_999 },
   } as never;
-  const sync = new RaidSync(state, world, 150);
+  const sync = new RaidSync(state, world, 150, items);
   let copy: unknown = JSON.parse(JSON.stringify(sync.join(state, me.id)));
   const events: unknown[] = [];
   /** A step with these inputs (the walker walks), then my message applied to my copy. */
@@ -89,6 +92,48 @@ function setup() {
 }
 
 describe("a player's view of the raid", () => {
+  it('sends a grenade only to those who see it, and its thrower (C21)', () => {
+    const { state, hidden, open, tick, mine, exact } = setup();
+    const lying = (id: number, by: number, x: number, z: number) => ({
+      id,
+      item: 'grenade',
+      by,
+      x,
+      y: 0.1,
+      z,
+      vx: 0,
+      vy: 0,
+      vz: 0,
+      fuse: 60,
+      resting: true,
+    });
+    // One behind the wall, by the one hidden there; one in the open, by the one in sight.
+    state.grenades.push(lying(900, hidden.id, 0, 10), lying(901, open.id, 8, 2));
+    tick();
+    exact();
+    expect(mine().grenades.map((g) => g.id)).toEqual([901]);
+  });
+
+  it("sends what they haven't found as stand-ins, and each item as it's found (C21)", () => {
+    const { state, me, tick, mine, exact } = setup();
+    const near = state.loot.find((l) => l.id === 'near')!;
+    addItem(items, near.grid, createItem(items, 'watch'));
+    (state.raid as unknown as { searches: object }).searches = {};
+    const looting = { ...still, looting: 'c:near' };
+    tick({ [me.id]: looting });
+    exact();
+    const shown = () =>
+      mine()
+        .loot.find((l) => l.id === 'near')!
+        .grid.items.map((g) => g.item);
+    // Both hidden: the right size and place, nothing of what they are.
+    expect(shown().every((i) => isHiddenItem(i.item))).toBe(true);
+    expect(JSON.stringify(mine().loot)).not.toMatch(/helmet|watch/);
+    for (let i = 0; i < Math.ceil(SEARCH.perItem * TICK_RATE) + 1; i++) tick({ [me.id]: looting });
+    exact();
+    expect(shown().map((i) => i.item)).toEqual(['helmet', expect.stringMatching(/^hidden-/)]);
+  });
+
   it('holds nothing they could not perceive, and stays exact', () => {
     const { me, hidden, walker, open, sync, tick, mine, exact } = setup();
     for (let i = 0; i < 20; i++) tick();
@@ -155,7 +200,7 @@ describe("a player's view of the raid", () => {
       pellet: 0,
       seed: 0,
     });
-    const s = new RaidSync(state, world, 150);
+    const s = new RaidSync(state, world, 150, items);
     s.join(state, 1);
     state.events.push(
       shot(hidden.id, hidden.x, hidden.z) as never,
@@ -172,7 +217,7 @@ describe("a player's view of the raid", () => {
   it('sends a new part of the state to nobody until the view lists it', () => {
     const { state, me } = setup();
     (state as unknown as Record<string, unknown>).secret = { where: 42 };
-    const s = new RaidSync(state, world, 150);
+    const s = new RaidSync(state, world, 150, items);
     expect(JSON.stringify(s.join(state, me.id))).not.toContain('secret');
     (state as unknown as Record<string, { where: number }>).secret!.where = 43;
     expect(JSON.stringify(s.next(state).get(me.id))).not.toContain('secret');
@@ -180,7 +225,7 @@ describe("a player's view of the raid", () => {
 
   it('never sends a sound out of its range, nor another player’s own events', () => {
     const { state, hidden } = setup();
-    const s = new RaidSync(state, world, 150);
+    const s = new RaidSync(state, world, 150, items);
     s.join(state, 1);
     state.events.push(
       { type: 'glass', by: hidden.id, glass: 0, x: 0, y: 0, z: 200, loudness: 20 } as never,

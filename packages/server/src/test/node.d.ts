@@ -1,4 +1,4 @@
-// The few Node APIs the tests' D1 stand-in uses. The server is typed for Workers, so
+// The few Node APIs the tests use (the D1 stand-in, the content and deploy checks). The server is typed for Workers, so
 // @types/node (whose globals clash with workers-types) isn't installed.
 
 declare module 'node:sqlite' {
@@ -16,8 +16,31 @@ declare module 'node:sqlite' {
 }
 
 declare module 'node:fs' {
-  export function readFileSync(path: URL, encoding: 'utf8'): string;
-  export function readdirSync(path: URL): string[];
+  export function readFileSync(path: URL | string, encoding: 'utf8'): string;
+  export function readdirSync(path: URL | string): string[];
+  // For the content and deploy checks (T3).
+  export function statSync(path: string): { isDirectory(): boolean };
+  export function cpSync(from: string, to: string): void;
+  export function mkdirSync(path: string, options?: { recursive?: boolean }): void;
+  export function mkdtempSync(prefix: string): string;
+  export function writeFileSync(path: string, data: string): void;
+}
+
+declare module 'node:path' {
+  export function join(...parts: string[]): string;
+  export function dirname(path: string): string;
+}
+
+declare module 'node:url' {
+  export function fileURLToPath(url: URL | string): string;
+}
+
+declare module 'node:os' {
+  export function tmpdir(): string;
+}
+
+declare module 'node:child_process' {
+  export function execFileSync(file: string, args: string[], options: { encoding: 'utf8' }): string;
 }
 
 // Vitest runs the tests as Node modules, which have import.meta.url.

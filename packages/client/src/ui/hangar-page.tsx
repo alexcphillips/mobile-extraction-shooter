@@ -10,7 +10,8 @@ import {
   type Profile,
 } from '@mes/shared';
 import { useEffect, useState, type ReactNode } from 'react';
-import { shortMoney } from './lobby';
+import { TopBar, type PageBar } from './kit';
+import { formatMoney } from './money';
 import { ROMAN } from './vendors-page';
 
 /*
@@ -31,7 +32,7 @@ export function HangarPage({
   profile,
   notice,
   onBack,
-  onStash,
+  bar,
   onUpgrade,
   onTurnIn,
 }: {
@@ -42,7 +43,7 @@ export function HangarPage({
   profile: Profile;
   notice: string | null;
   onBack: () => void;
-  onStash: () => void;
+  bar: PageBar;
   /** Resolves when done or refused. */
   onUpgrade: (module: HangarModuleDef) => Promise<void>;
   /** Turns in one item towards the module's next level. Resolves when done or refused. */
@@ -66,12 +67,7 @@ export function HangarPage({
   const color = COLORS[shown % COLORS.length]!;
   return (
     <div className="raid stash vendors hangar" role="dialog" aria-label="Hangar">
-      <header className="raid-tabs">
-        <button onClick={onBack}>Back</button>
-        <span className="stash-title">Hangar</span>
-        <span className="raid-spacer" />
-        <button onClick={onStash}>Stash</button>
-      </header>
+      <TopBar title="Hangar" onBack={onBack} {...bar} />
       {notice && <p className="menu-notice">{notice}</p>}
       <div className="vendors-layout">
         <nav className="vendors-list" role="tablist" aria-label="Modules">
@@ -193,9 +189,9 @@ function ModuleHead({
           {!!money && (
             <span
               className={`hangar-need${profile.money >= money ? ' met' : ''}`}
-              aria-label={`Money: ${profile.money} of ${money}`}
+              aria-label={`Money: ${formatMoney(profile.money)} of ${formatMoney(money)}`}
             >
-              <b>{shortMoney(money)}</b> money
+              <b>{formatMoney(money)}</b>
             </span>
           )}
           {cost.map((c) => (

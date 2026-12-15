@@ -33,9 +33,9 @@ describe('meds in the vault (2026-12-04)', () => {
   it('a med in the vault is used by hand, from the inventory', () => {
     const { state, c } = hurtWithVaultMed();
     const use = { grid: MED_VAULT_GRID, index: 0, item: 'bandage' };
-    updateMedUse(state, c, items, { use } as never);
+    updateMedUse(state, c, items, { use } as never, null);
     expect(c.using).not.toBeNull();
-    for (let i = 0; i < 1000 && c.using; i++) updateMedUse(state, c, items, undefined);
+    for (let i = 0; i < 1000 && c.using; i++) updateMedUse(state, c, items, undefined, null);
     expect(c.health.bleeding[CHEST]).toBe(false);
     expect(c.gear.vault!.items).toEqual([]);
   });

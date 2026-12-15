@@ -1,0 +1,396 @@
+/* The item details card (ui/item-details.tsx), with gun stats and stack splitting. */
+
+/*
+ * The item details (2026-10-30, after Delta Force): a card over the inventory or vendors,
+ * picture on the left and what the item is on the right, its actions along the bottom.
+ * Sized for a phone held sideways: the card scrolls if it's taller than the screen.
+ */
+.item-details-back {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgb(0 0 0 / 0.55);
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+  width: min(600px, 100%);
+  max-height: 100%;
+  border-top: 4px solid;
+  border-radius: 8px;
+  background: var(--raised);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.6);
+}
+
+/* Everything between the title and the actions scrolls; they stay put. */
+.item-details-scroll {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+/*
+ * UX-2 (2026-11-08, the user's call, as Delta Force does): in the inventory the details are
+ * a panel over your Loadout and Carried columns, with no backdrop, so the stash, body or
+ * container stays in view: tap through it and the panel follows. Hidden while dragging, so
+ * you can drop onto your gear.
+ */
+.inv-left {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 8px;
+  min-height: 0;
+}
+
+.item-details.panel {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: auto;
+  max-height: none;
+  border: 1px solid var(--line);
+  border-top: 3px solid;
+  border-radius: 4px;
+  background: var(--panel);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.5);
+}
+
+body.inv-dragging .item-details.panel {
+  visibility: hidden;
+}
+
+.item-details.panel .item-details-head {
+  padding: 4px 6px 0 10px;
+}
+
+.item-details.panel .item-details-head h2 {
+  font-size: var(--fs-title);
+}
+
+.item-details.panel .item-details-body {
+  gap: 10px;
+  padding: 6px 10px 0;
+}
+
+.item-details.panel .item-details-pic {
+  width: min(38%, 120px);
+}
+
+.item-details.panel .item-details-stats,
+.item-details.panel .item-details-more {
+  padding: 0 10px;
+}
+
+.item-details.panel .item-details-stats {
+  grid-template-columns: 1fr;
+}
+
+.item-details.panel .item-details-actions {
+  padding: 6px 8px;
+  background: var(--panel);
+}
+
+.item-details-more {
+  padding: 0 12px;
+}
+
+.item-details-more h3 {
+  margin: 8px 0 2px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+.item-details-more p {
+  margin: 0 0 2px;
+}
+
+.item-details-list {
+  margin: 0;
+}
+
+.item-details-list div {
+  display: flex;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item-details-list dt {
+  flex: none;
+  width: 92px;
+  color: var(--muted);
+}
+
+.item-details-list dd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.item-details-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 8px 0 12px;
+}
+
+.item-details-head h2 {
+  margin: 0;
+  color: inherit;
+  font-size: var(--fs-title);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.item-details-kind {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.raid button.item-details-close {
+  align-self: center;
+  padding: 4px 10px;
+}
+
+.item-details-body {
+  display: flex;
+  gap: 12px;
+  padding: 8px 12px 0;
+}
+
+.item-details-pic {
+  position: relative;
+  flex: none;
+  width: min(34%, 180px);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 1px solid;
+  border-radius: 6px;
+}
+
+.item-details-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The favorite star, in the picture's top right corner (2026-11-11, the user's call). */
+.raid .item-details-pic .item-details-fav {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px 6px;
+  border: none;
+  background: none;
+  color: color-mix(in srgb, var(--text) 80%, transparent);
+  font-size: var(--fs-hero);
+  line-height: 1;
+}
+.raid .item-details-pic .item-details-fav.favorited {
+  color: var(--favorite);
+}
+@media (hover: hover) {
+  .raid .item-details-pic .item-details-fav:hover {
+    background: none;
+    color: var(--favorite);
+  }
+}
+
+.item-details-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-details-desc {
+  margin: 0 0 6px;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+.item-details-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 2px 12px;
+  margin: 8px 0 0;
+  padding: 0 12px;
+}
+
+.item-details-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item-details-stats dt {
+  color: var(--muted);
+}
+
+/* A gun's 0–100 scores (ergonomics, accuracy): a short bar before the number. */
+.stat-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-bar {
+  display: inline-block;
+  width: 56px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.stat-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* A part's change (WS-3): a bar from the middle, a point to a percent as on a gun's. */
+.stat-change {
+  position: relative;
+}
+
+.stat-change::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--dim);
+}
+
+.stat-change i {
+  position: absolute;
+  top: 0;
+}
+
+/* Whether a change helps the gun: more kick or noise is worse, more of the rest better. */
+.stat-good {
+  color: var(--gain);
+}
+
+.stat-bad {
+  color: var(--danger);
+}
+
+.stat-good .stat-bar i {
+  background: var(--gain);
+}
+
+.stat-bad .stat-bar i {
+  background: var(--danger);
+}
+
+/* A changed stat in a short line, in the part picker. */
+.stat-chip {
+  font-style: normal;
+  font-size: var(--fs-label);
+  white-space: nowrap;
+}
+
+/* Handling's parts, under its bar. */
+.item-details-stats div.sub dt {
+  padding-left: 12px;
+  font-size: 0.92em;
+}
+
+.item-details-stats dd {
+  margin: 0;
+  text-align: right;
+}
+
+.item-details-value {
+  margin-top: 8px;
+}
+
+.item-details-info > :first-child {
+  margin-top: 0;
+}
+
+.item-details-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-body);
+}
+
+.item-details-total b {
+  color: var(--accent);
+}
+
+.item-details-parts {
+  margin: 2px 0 0;
+  padding: 0 0 0 10px;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.item-details-parts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.item-details-actions {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--raised);
+}
+
+.item-details-actions button.confirm {
+  background: var(--gain);
+  color: var(--accent-ink);
+}
+
+.item-details-actions .inv-bar-info {
+  align-self: center;
+}
+
+/* Splitting a stack: a row of its own across the bottom. */
+.item-split {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.item-split input[type='range'] {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+.item-split-count {
+  min-width: 5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

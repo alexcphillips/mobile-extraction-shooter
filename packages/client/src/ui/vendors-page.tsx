@@ -21,9 +21,12 @@ import {
   type VendorOffer,
   type VendorStanding,
 } from '@mes/shared';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { itemPortrait } from '../render/item-portrait';
 import { ItemDetails } from './item-details';
+import { ChipRow, Empty, Icon, ItemCard, Money, TopBar, type PageBar } from './kit';
+import { formatMoney } from './money';
 import { TraderQuests, vendorQuestCounts } from './quests-page';
 import { colorOf } from './raid-screen';
 import { CATEGORIES, searcher, type Category } from './stash-search';
@@ -52,8 +55,6 @@ type Tab = 'shop' | 'quests';
 /** Level numbers as Tarkov writes loyalty levels. */
 export const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 
-const COMPACT = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
-
 export function VendorsPage({
   vendors,
   items,
@@ -61,7 +62,7 @@ export function VendorsPage({
   me,
   notice,
   onBack,
-  onStash,
+  bar,
   onBuy,
   onAccept,
   onHandOver,
@@ -73,7 +74,7 @@ export function VendorsPage({
   me: ProfileResponse;
   notice: string | null;
   onBack: () => void;
-  onStash: () => void;
+  bar: PageBar;
   /** Buys `times` of an offer by its index; resolves when bought or refused. */
   onBuy: (vendor: VendorDef, offer: number, times: number) => Promise<void>;
   /** Each resolves when done or refused. */
@@ -108,22 +109,11 @@ export function VendorsPage({
   };
   const known = (v: VendorDef): boolean => vendorKnown(profile, v);
   const vendor = vendors.find((v) => v.id === open && known(v));
-  const money = (
-    <span className="vendors-money">
-      <b>{profile.money.toLocaleString()}</b> money
-    </span>
-  );
 
   if (!vendor) {
     return (
       <div className="raid stash vendors traders" role="dialog" aria-label="Vendors">
-        <header className="raid-tabs">
-          <button onClick={onBack}>Back</button>
-          <span className="stash-title">Vendors</span>
-          <span className="raid-spacer" />
-          {money}
-          <button onClick={onStash}>Stash</button>
-        </header>
+        <TopBar title="Vendors" onBack={onBack} current="vendors" {...bar} />
         {notice && <p className="menu-notice">{notice}</p>}
         <ul className="trader-hub" aria-label="Vendors">
           {vendors.map((v, i) =>
@@ -150,29 +140,26 @@ export function VendorsPage({
   const restock = nextRestock(vendor, now);
   return (
     <div className="raid stash vendors traders" role="dialog" aria-label={vendor.name}>
-      <header className="raid-tabs">
-        <button onClick={() => setOpen(null)} aria-label="All vendors">
-          ‹ Vendors
-        </button>
-        <span className="stash-title trader-crumb">{vendor.name}</span>
-        <span className="raid-spacer" />
-        {money}
-        <button onClick={onStash}>Stash</button>
-      </header>
+      <TopBar
+        overline="Vendor"
+        title={vendor.name}
+        onBack={() => setOpen(null)}
+        current="vendors"
+        {...bar}
+      />
       {notice && <p className="menu-notice">{notice}</p>}
       <div className="trader-layout" style={{ ['--vendor' as string]: colorOf2(vendor) }}>
         <aside className="trader-side">
           <div className="trader-id">
             <Emblem vendor={vendor} />
             <div className="trader-id-text">
-              <h2>{vendor.name}</h2>
               <span className="trader-ll">
                 Level <b>{ROMAN[level]}</b>
               </span>
             </div>
           </div>
           {vendor.blurb && <p className="trader-blurb">{vendor.blurb}</p>}
-          <Standing vendor={vendor} profile={profile} level={level} />
+          <Standing vendor={vendor} standing={standingOf(profile, vendor.id)} level={level} />
           {((vendor.markup && vendor.markup > 1) || restock !== null) && (
             <div className="trader-tags">
               {vendor.markup && vendor.markup > 1 && (
@@ -215,7 +202,7 @@ export function VendorsPage({
                   <button
                     key={v.id}
                     disabled
-                    style={{ ['--vendor' as string]: '#5d666d' }}
+                    style={{ ['--vendor' as string]: 'var(--dim)' }}
                     aria-label="Unknown vendor"
                     title="Unknown vendor"
                   >
@@ -276,7 +263,7 @@ export function VendorsPage({
 
 /** A vendor's color, or the amber the screens use. */
 function colorOf2(vendor: VendorDef): string {
-  return vendor.color ?? '#e3a33a';
+  return vendor.color ?? 'var(--accent)';
 }
 
 /** A vendor's mark: its initial on a hexagon in its color. */
@@ -310,14 +297,6 @@ function QuestPills({ counts }: { counts: { ready: number; fresh: number } }): R
   );
 }
 
-/** How far to the next level: the lesser of the rep and spending shares. 1 at the top. */
-function nextShare(vendor: VendorDef, standing: VendorStanding, level: number): number {
-  const next = level < VENDOR_LEVELS ? vendor.levels[level - 1] : undefined;
-  if (!next) return 1;
-  const share = (v: number, need: number): number => (need <= 0 ? 1 : Math.min(1, v / need));
-  return Math.min(share(standing.rep, next.rep), share(standing.spent, next.spent));
-}
-
 /** What an unknown vendor waits on: its required quests not done yet, and whose they are. */
 function unknownHint(
   vendor: VendorDef,
@@ -342,28 +321,26 @@ function UnknownTile({ index, hint }: { index: number; hint: string }): ReactNod
     <li style={{ ['--i' as string]: index }}>
       <button
         className="trader-tile unknown"
-        style={{ ['--vendor' as string]: '#5d666d' }}
+        style={{ ['--vendor' as string]: 'var(--dim)' }}
         disabled
         aria-label={`Unknown vendor. ${hint}`}
       >
-        <span className="trader-tile-art">
-          <span className="trader-tile-mark" aria-hidden>
-            ?
-          </span>
-          <span className="trader-emblem unknown" aria-hidden>
+        <span className="trader-tile-head">
+          <span className="trader-emblem small unknown" aria-hidden>
             <span>?</span>
           </span>
-        </span>
-        <span className="trader-tile-body">
           <b className="trader-tile-name">Unknown</b>
-          <span className="trader-tile-wait">{hint}</span>
         </span>
+        <span className="trader-tile-wait">{hint}</span>
       </button>
     </li>
   );
 }
 
-/** A vendor on the hub: a tall card in its color with its mark, level and quests. */
+/**
+ * A vendor on the hub, progress first (UI-6): its mark and name, its level and quest
+ * pills, then what the next level still needs as the two bars the side panel shows.
+ */
 function TraderTile({
   vendor,
   index,
@@ -378,8 +355,6 @@ function TraderTile({
   onClick: () => void;
 }): ReactNode {
   const level = vendorLevel(vendor, standing);
-  const f = nextShare(vendor, standing, level);
-  const top = level >= VENDOR_LEVELS;
   return (
     <li style={{ ['--i' as string]: index }}>
       <button
@@ -388,31 +363,23 @@ function TraderTile({
         aria-label={`${vendor.name}, level ${level}${counts.ready ? `, ${counts.ready} quests ready` : ''}${counts.fresh ? `, ${counts.fresh} new quests` : ''}`}
         onClick={onClick}
       >
-        <span className="trader-tile-art">
-          <span className="trader-tile-mark" aria-hidden>
-            {vendor.name[0]}
-          </span>
-          <Emblem vendor={vendor} />
+        <span className="trader-tile-head">
+          <Emblem vendor={vendor} small />
+          <b className="trader-tile-name">{vendor.name}</b>
+        </span>
+        <span className="trader-tile-meta">
           <span className="trader-tile-ll" aria-hidden>
             Lv <b>{ROMAN[level]}</b>
           </span>
-          <span className="trader-tile-pills">
-            <QuestPills counts={counts} />
-          </span>
+          <QuestPills counts={counts} />
         </span>
-        <span className="trader-tile-body">
-          <b className="trader-tile-name">{vendor.name}</b>
-          {vendor.blurb && <span className="trader-tile-blurb">{vendor.blurb}</span>}
-          <span className="trader-tile-next">
-            <span className="trader-tile-track">
-              <span className="trader-tile-fill" style={{ transform: `scaleX(${f})` }} />
-            </span>
-            <span>{top ? 'Top level' : `To ${ROMAN[level + 1]}`}</span>
-          </span>
+        {vendor.blurb && <span className="trader-tile-blurb">{vendor.blurb}</span>}
+        <Standing vendor={vendor} standing={standing} level={level} />
+        {counts.active > 0 && (
           <span className="trader-tile-sub">
-            {counts.active ? `${counts.active} quest${counts.active > 1 ? 's' : ''} active` : ' '}
+            {counts.active} quest{counts.active > 1 ? 's' : ''} active
           </span>
-        </span>
+        )}
       </button>
     </li>
   );
@@ -421,18 +388,17 @@ function TraderTile({
 /** The vendor's standing: what the next level needs, with bars for rep and money so far. */
 function Standing({
   vendor,
-  profile,
+  standing,
   level,
 }: {
   vendor: VendorDef;
-  profile: ProfileResponse['profile'];
+  standing: VendorStanding;
   level: number;
 }): ReactNode {
-  const standing = standingOf(profile, vendor.id);
   const next = level < VENDOR_LEVELS ? vendor.levels[level - 1]! : null;
-  if (!next) return <p className="trader-standing top">Top level: everything is yours to buy.</p>;
+  if (!next) return <span className="trader-standing top">Top level: everything is yours to buy.</span>;
   return (
-    <div className="trader-standing" aria-label={`To level ${level + 1}`}>
+    <span className="trader-standing" aria-label={`To level ${level + 1}`}>
       <span className="trader-standing-head">To level {ROMAN[level + 1]}</span>
       <Bar
         label="Rep"
@@ -444,9 +410,9 @@ function Standing({
         label="Spent"
         value={standing.spent}
         need={next.spent}
-        text={`${COMPACT.format(standing.spent)} / ${COMPACT.format(next.spent)}`}
+        text={`${formatMoney(standing.spent, { compact: true })} / ${formatMoney(next.spent, { compact: true })}`}
       />
-    </div>
+    </span>
   );
 }
 
@@ -474,6 +440,9 @@ function TraderShop({
   const [sort, setSort] = useState<Sort>('level');
   const [sortOpen, setSortOpen] = useState(false);
   const [locked, setLocked] = useState(true);
+  const [searching, setSearching] = useState(false);
+  const field = useRef<HTMLInputElement>(null);
+  const sortLabel = SORTS.find(([s]) => s === sort)![1];
   // Each offer as the item it buys, to draw and search (made once per vendor).
   const goods = useMemo(() => vendor.sells.map((o) => newStashItem(items, o)), [vendor, items]);
   const hit = searcher(items, query, category);
@@ -489,8 +458,27 @@ function TraderShop({
     });
   return (
     <>
-      <div className="vendors-tools">
+      {/*
+       * Search, kinds, sort and locked. On touch (UI-6) search folds into an icon that opens
+       * the field across the row, and Show locked moves into the sort menu, so the chips
+       * get the row.
+       */}
+      <div className={`vendors-tools${searching ? ' searching' : ''}`}>
+        <button
+          type="button"
+          className="ui-icon-btn vendors-search-open"
+          aria-label="Search"
+          title="Search"
+          onClick={() => {
+            // Synchronously, so the focus is inside the tap and iOS opens the keyboard.
+            flushSync(() => setSearching(true));
+            field.current?.focus();
+          }}
+        >
+          <Icon name="search" />
+        </button>
         <input
+          ref={field}
           type="search"
           enterKeyHint="search"
           autoComplete="off"
@@ -509,28 +497,35 @@ function TraderShop({
             if (e.key === 'Enter') e.currentTarget.blur();
           }}
         />
-        <div className="stash-chips" role="radiogroup" aria-label="Show">
-          {CATEGORIES.map((c) => (
-            <button
-              key={c.id}
-              role="radio"
-              aria-checked={c.id === category}
-              className={c.id === category ? 'active' : undefined}
-              onClick={() => setCategory(c.id)}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
+        <button
+          type="button"
+          className="ui-icon-btn vendors-search-close"
+          aria-label="Close search"
+          title="Close search"
+          onClick={() => {
+            setQuery('');
+            setSearching(false);
+          }}
+        >
+          <Icon name="close" />
+        </button>
+        <ChipRow
+          chips={CATEGORIES}
+          on={category}
+          onPick={(id) => setCategory(id as Category)}
+          label="Show"
+        />
         {/* Not a <select> (CP-2): a pad's cursor can't open a native one. */}
-        <span className="stash-sort">
+        <span className="stash-sort vendors-sort">
           <button
             className={sortOpen ? 'active' : undefined}
             aria-expanded={sortOpen}
-            aria-label="Sort by"
+            aria-label={`Sort: ${sortLabel}`}
+            title={`Sort: ${sortLabel}`}
             onClick={() => setSortOpen(!sortOpen)}
           >
-            Sort: {SORTS.find(([s]) => s === sort)![1]}
+            <Icon name="sort" />
+            <span className="vendors-sort-label">Sort: {sortLabel}</span>
           </button>
           {sortOpen && (
             <span className="stash-sort-menu" role="menu">
@@ -548,11 +543,22 @@ function TraderShop({
                   {label}
                 </button>
               ))}
+              <button
+                role="menuitemcheckbox"
+                aria-checked={locked}
+                className={`vendors-sort-locked${locked ? ' active' : ''}`}
+                onClick={() => {
+                  setLocked(!locked);
+                  setSortOpen(false);
+                }}
+              >
+                {locked ? '✓ ' : ''}Show locked
+              </button>
             </span>
           )}
         </span>
         <button
-          className={locked ? undefined : 'active'}
+          className={`vendors-locked-toggle${locked ? '' : ' active'}`}
           aria-pressed={!locked}
           title="Hide what this vendor won't sell you yet"
           onClick={() => setLocked(!locked)}
@@ -573,8 +579,8 @@ function TraderShop({
             onClick={() => setInspecting(i)}
           />
         ))}
-        {!offers.length && <li className="raid-note">Nothing here matches.</li>}
       </ul>
+      {!offers.length && <Empty>Nothing here matches.</Empty>}
       <p className="raid-note">
         Bought items go into your stash. A barter takes its items from your stash pages (never your
         worn gear) in place of money. Buying, trading and doing a vendor's quests raise your level
@@ -613,7 +619,7 @@ function Bar({
   const f = need <= 0 ? 1 : Math.min(1, value / need);
   return (
     <span className={`vendors-bar${f >= 1 ? ' met' : ''}`}>
-      {label}
+      <span className="vendors-bar-label">{label}</span>
       <span className="vendors-bar-track">
         <span className="vendors-bar-fill" style={{ transform: `scaleX(${f})` }} />
       </span>
@@ -629,8 +635,9 @@ function duration(ms: number): string {
 }
 
 /**
- * An offer as a card: its picture, name, price (or a barter's items) and level; locked
- * above the vendor's level.
+ * An offer as the kit's item card: its picture, name and price, or a barter's items in
+ * the barter color. One the player can't afford is dimmed with "short", never in danger
+ * red; one above the vendor's level is locked but still opens.
  */
 function OfferCard({
   items,
@@ -649,45 +656,35 @@ function OfferCard({
   profile: ProfileResponse['profile'];
   onClick: () => void;
 }): ReactNode {
-  const money = profile.money;
   const def = itemDef(items, offer.item);
   const need = offerLevel(offer);
   const lock = need > level;
   const price = buyPrice(items, offer, vendor);
-  const url = itemPortrait(items, item, itemSize(items, item));
   const n = offer.count ?? 1;
   const cost = barterCost(profile, offer);
   const barter = cost.length > 0;
-  const priceText = barter
-    ? cost.map((c) => barterText(items, c.item, c.need)).join(' + ')
-    : price.toLocaleString();
-  const short = barter ? cost.some((c) => c.have < c.need) : money < price;
+  const barterItems = cost.map((c) => barterText(items, c.item, c.need)).join(' + ');
+  const short = barter ? cost.some((c) => c.have < c.need) : profile.money < price;
   return (
     <li>
-      <button
-        className={`vendors-offer${lock ? ' locked' : ''}${barter ? ' barter' : ''}`}
-        style={{ ['--rarity' as string]: colorOf(def) }}
-        aria-label={`${def.name}${n > 1 ? ` ×${n}` : ''}, ${barter ? `barter: ${priceText}` : priceText}${lock ? `, from level ${need}` : ''}`}
+      <ItemCard
+        name={def.name}
+        amount={n}
+        rarity={colorOf(def)}
+        art={itemPortrait(items, item, itemSize(items, item))}
+        locked={lock ? `Lv ${ROMAN[need]}` : undefined}
+        label={`${def.name}${n > 1 ? ` ×${n}` : ''}, ${barter ? `barter: ${barterItems}` : formatMoney(price)}${short ? ', short' : ''}${lock ? `, from level ${need}` : ''}`}
+        price={
+          barter ? (
+            <span className={`vendors-barter-price${short ? ' is-short' : ''}`}>
+              ⇄ {barterItems}
+            </span>
+          ) : (
+            <Money amount={price} short={short && !lock} />
+          )
+        }
         onClick={onClick}
-      >
-        <span className="vendors-offer-art">
-          {url && <img src={url} alt="" draggable={false} />}
-        </span>
-        <span className="vendors-offer-name">
-          {def.name}
-          {n > 1 && <span> ×{n}</span>}
-        </span>
-        <span className={`vendors-offer-price${short ? ' short' : ''}`}>
-          {barter && <span className="vendors-barter-tag">⇄ </span>}
-          {priceText}
-        </span>
-        {need > 1 && (
-          <span className="vendors-offer-ll" title={`Sold from level ${need}`}>
-            {lock ? '🔒 ' : ''}
-            {ROMAN[need]}
-          </span>
-        )}
-      </button>
+      />
     </li>
   );
 }
@@ -802,8 +799,8 @@ function OfferDetails({
                 : buying
                   ? 'Buying…'
                   : confirming
-                    ? `Buy for ${total.toLocaleString()}?`
-                    : `Buy · ${total.toLocaleString()}`}
+                    ? `Buy for ${formatMoney(total)}?`
+                    : `Buy · ${formatMoney(total)}`}
             </button>
           </>
         )

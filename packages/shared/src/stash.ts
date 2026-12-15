@@ -97,7 +97,8 @@ function itemAt(s: StashState, ref: ItemRef): Item | null {
     if (ref.owner.kind !== 'self') return null;
     return (s.profile.gear as unknown as Record<GearSlot, Item | null>)[ref.slot];
   }
-  return gridOf(s.sim, s.player, ref)?.items[ref.index]?.item ?? null;
+  // The stash, outside a raid: nothing to see through.
+  return gridOf(s.sim, s.player, ref, null)?.items[ref.index]?.item ?? null;
 }
 
 /**

@@ -1,15 +1,23 @@
 // Gaps a map shouldn't have (the user's notes, 2026-12-09: slits in Calder's subway floor
 // that showed the void under it).
 //
-//   node scripts/map-voids.mjs <map> [--limit <n, 20>]
+//   node scripts/map-voids.mjs <map> [--limit <n, 20>] [--kept]
 //
 // Kinds:
 //   void   a slit at a floor's edge with floor again past it, and nothing at all under it
 //   crack  the same, with something a step or more down: two slabs that should meet
 //   leak   from where someone can stand below ground, a line of sight that leaves the map
 //          without meeting anything (a gap in a wall, floor or ceiling): not one up a stairwell
-// It knows solids only, so a drawn floor laid over a crack doesn't clear it. Exits 1 if there
-// are any.
+// It knows solids only, so a drawn floor laid over a crack doesn't clear it. Floor past a slit
+// has to go on (a handrail's bar at the floor's height isn't one), and a drop has to hold a
+// millimeter on and to the side (a ray exactly on the line where two solids meet slips
+// between them).
+//
+// One that's there on purpose goes in scripts/mapkit/voids-keep.json: its kind, the area it's
+// in ([x0, z0, x1, z1] in map meters, and `y: [y0, y1]` if it needs one) and why. Kept ones
+// are counted, not listed (--kept lists them); an entry that keeps nothing is named, to be
+// taken out. Exits 1 if any aren't kept. Map generators run it as a gate (mapkit/generated.mjs).
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { readContent } from './mapkit/import-ts.mjs';
 import { lib, loadPrefabs } from './mapkit/sim.mjs';
@@ -24,6 +32,7 @@ const DROP = 0.5;
 const LEVEL = 0.1;
 const DEEP = 60;
 const EYE = 1.5;
+const FOOT = 0.1;
 
 /** @returns {{ kind: string, pos: number[], text: string }[]} */
 export function findVoids(compiled) {
@@ -35,6 +44,7 @@ export function findVoids(compiled) {
 
   /** How far down from (x, z) at `top` the next thing is; 0 for the same floor or a wall. */
   const below = (x, top, z) => {
+    if (Array.isArray(x)) [x, z] = x;
     const d = world.raycast(x, top + LEVEL, z, 0, -1, 0, DEEP) - LEVEL;
     return d < LEVEL ? 0 : d;
   };
@@ -60,20 +70,43 @@ export function findVoids(compiled) {
         if (world.raycast(ex, top + 0.05, ez, 0, 1, 0, 0.5) !== Infinity) continue;
         for (const d of IN) {
           const [x, z] = point(t, d);
-          const drop = below(x, top, z);
+          // and a millimeter on and to the side: a ray down exactly on the line where two
+          // solids meet slips between them
+          const drop = Math.min(
+            below(x, top, z),
+            below(point(t, d + 0.001), top),
+            below(point(t + 0.001, d), top),
+          );
           if (drop < DROP) continue;
-          const over = OVER.find((o) => {
-            if (o <= d || (drop !== Infinity && o > CRACK)) return false;
+          // floor again, with room to stand on it, and no drop 10 cm on (a handrail's sloping
+          // bar passing the floor's height, with the stair a meter under it, isn't a floor)
+          const floorAt = (o) => {
             const [x2, z2] = point(t, o);
-            // floor again, with room to stand on it
-            return (
-              Math.abs(world.raycast(x2, top + 0.3, z2, 0, -1, 0, 1) - 0.3) <= LEVEL &&
-              world.raycast(x2, top + 0.3, z2, 0, 1, 0, 0.8) === Infinity
-            );
-          });
+            return Math.abs(world.raycast(x2, top + 0.3, z2, 0, -1, 0, 1) - 0.3) <= LEVEL;
+          };
+          const noDrop = (o) => {
+            const [x2, z2] = point(t, o);
+            return world.raycast(x2, top + 0.3, z2, 0, -1, 0, 1) <= 0.3 + DROP;
+          };
+          const roomAt = (o) => {
+            const [x2, z2] = point(t, o);
+            return world.raycast(x2, top + 0.3, z2, 0, 1, 0, 0.8) === Infinity;
+          };
+          const over = OVER.find(
+            (o) =>
+              o > d &&
+              (drop === Infinity || o <= CRACK) &&
+              floorAt(o) &&
+              roomAt(o) &&
+              noDrop(o + FOOT),
+          );
           if (over === undefined) continue;
           hits++;
-          if (!worst || drop > worst.drop) worst = { drop, x, z };
+          // how wide it is, to the next 2 mm
+          let w = d;
+          for (let [x3, z3] = point(t, w); w < over && below(x3, top, z3) >= DROP; [x3, z3] = point(t, w))
+            w += 0.002;
+          if (!worst || drop > worst.drop) worst = { drop, x, z, wide: w };
           break;
         }
       }
@@ -89,7 +122,7 @@ export function findVoids(compiled) {
         rows.push({
           kind: worst.drop === Infinity ? 'void' : 'crack',
           pos: [worst.x, top, worst.z],
-          text: `${hits > 1 ? `about ${(hits * 0.25).toFixed(1)} m long` : 'one spot'}${worst.drop === Infinity ? '' : `, ${worst.drop.toFixed(1)} m down`}`,
+          text: `${Math.round(worst.wide * 1000)} mm wide, ${hits > 1 ? `about ${(hits * 0.25).toFixed(1)} m long` : 'one spot'}${worst.drop === Infinity ? '' : `, ${worst.drop.toFixed(1)} m down`}`,
         });
     }
   }
@@ -173,19 +206,82 @@ export function checkVoids(id) {
   return findVoids(lib.compileMap(file, loadPrefabs()));
 }
 
+const KEEP_FILE = new URL('./mapkit/voids-keep.json', import.meta.url);
+
+/**
+ * Splits a map's rows into those kept on purpose (voids-keep.json) and the rest; `stale` are
+ * the entries that kept nothing.
+ * @param {{ kind: string, pos: number[] }[]} rows
+ * @param {{ kind: string, area: number[], y?: number[], why: string }[]} keep
+ */
+export function applyKeep(rows, keep) {
+  const hits = keep.map(() => 0);
+  const shown = [];
+  let kept = 0;
+  for (const r of rows) {
+    const [x, y, z] = r.pos;
+    const k = keep.findIndex(
+      (e) =>
+        e.kind === r.kind &&
+        x >= e.area[0] &&
+        z >= e.area[1] &&
+        x <= e.area[2] &&
+        z <= e.area[3] &&
+        (!e.y || (y >= e.y[0] && y <= e.y[1])),
+    );
+    if (k < 0) shown.push(r);
+    else {
+      hits[k]++;
+      kept++;
+    }
+  }
+  return { rows: shown, kept, stale: keep.filter((_, k) => !hits[k]) };
+}
+
+/** The map's entries in voids-keep.json. */
+export function keepOf(id) {
+  return JSON.parse(readFileSync(KEEP_FILE, 'utf8'))[id] ?? [];
+}
+
+/**
+ * The gate, for map generators: the voids in a map as written (raw JSON, migrated here), less
+ * those kept on purpose.
+ */
+export function voidsGate(raw, id) {
+  const map = lib
+    .loadById(lib.MAP_FORMAT, { [`content/maps/${id}.json`]: structuredClone(raw) })
+    .get(id);
+  return applyKeep(findVoids(lib.compileMap(map, loadPrefabs())), keepOf(id));
+}
+
+const line = (r) =>
+  `${r.kind.padEnd(6)} (${r.pos.map((v) => v.toFixed(2)).join(', ')}) ${r.text}`;
+
+/** One line for a gate's result: counts by kind, kept and stale entries. */
+export function formatVoids(id, { rows, kept, stale }) {
+  const n = (k) => rows.filter((r) => r.kind === k).length;
+  const out = [
+    `${id}: ${n('void')} voids, ${n('crack')} cracks, ${n('leak')} leaks${kept ? `, ${kept} kept on purpose` : ''}`,
+  ];
+  for (const e of stale)
+    out.push(`  keeps nothing (take it out of voids-keep.json): ${e.kind} [${e.area.join(', ')}]`);
+  return out.join('\n');
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const args = process.argv.slice(2);
   const li = args.indexOf('--limit');
   const limit = li >= 0 ? Number(args.splice(li, 2)[1]) : 20;
-  const [id] = args;
+  const showKept = args.includes('--kept');
+  const [id] = args.filter((a) => !a.startsWith('--'));
   if (!id) {
-    console.error('usage: node scripts/map-voids.mjs <map> [--limit <n>]');
+    console.error('usage: node scripts/map-voids.mjs <map> [--limit <n>] [--kept]');
     process.exit(2);
   }
-  const rows = checkVoids(id);
-  for (const r of rows.slice(0, limit))
-    console.log(`${r.kind.padEnd(6)} (${r.pos.map((v) => v.toFixed(2)).join(', ')}) ${r.text}`);
-  const n = (k) => rows.filter((r) => r.kind === k).length;
-  console.log(`${id}: ${n('void')} voids, ${n('crack')} cracks, ${n('leak')} leaks`);
-  process.exit(rows.length ? 1 : 0);
+  const all = checkVoids(id);
+  const result = applyKeep(all, keepOf(id));
+  const list = showKept ? all.filter((r) => !result.rows.includes(r)) : result.rows;
+  for (const r of list.slice(0, limit)) console.log(line(r));
+  console.log(formatVoids(id, result));
+  process.exit(result.rows.length ? 1 : 0);
 }

@@ -437,11 +437,23 @@ export async function writeGenerated({ file, map, by, root, argv, seed }) {
   const check = checkMap(merged, id);
   console.log(`${rel} overlaps: ${formatRows(check.map, check.rows, 10)}`);
   // The gate for showing a map to the user (CLAUDE.md, level-design.md → Review checklist).
+  // Slits in floors and lines of sight out from below ground (scripts/map-voids.mjs), less
+  // those kept on purpose (mapkit/voids-keep.json): a gate as the overlaps are.
+  const { voidsGate, formatVoids } = await import('../map-voids.mjs');
+  const voids = voidsGate(merged, id);
+  console.log(`${rel} voids: ${formatVoids(id, voids)}`);
+  for (const r of voids.rows.slice(0, 10))
+    console.log(`  ${r.kind} (${r.pos.map((v) => v.toFixed(2)).join(', ')}) ${r.text}`);
+  const problems = [
+    check.rows.length && `${check.rows.length} overlap problems`,
+    voids.rows.length && `${voids.rows.length} voids`,
+  ].filter(Boolean);
   console.log(
-    check.rows.length
-      ? `${rel}: NOT READY FOR REVIEW (${check.rows.length} overlap problems; fix them before the user sees it)`
-      : `${rel}: overlap check passed, ready for review`,
+    problems.length
+      ? `${rel}: NOT READY FOR REVIEW (${problems.join(', ')}; fix them before the user sees it)`
+      : `${rel}: overlap and voids checks passed, ready for review`,
   );
+  if (problems.length) process.exitCode = 1;
   // Drawn-only shapes that could pass for cover (scripts/map-fake-cover.mjs; level-design.md
   // 6a): a report, not a gate. Its first line, and the shapes when there are a few.
   const { scanMap, formatScan } = await import('../map-fake-cover.mjs');

@@ -116,7 +116,8 @@ describe('the body (CH-2)', () => {
 
   it('colors each bone by its outfit slot', () => {
     expect(outfitSlotOf('head')).toBe('skin');
-    expect(outfitSlotOf('neck')).toBe('skin');
+    expect(outfitSlotOf('neck')).toBe('top');
+    expect(outfitSlotOf('clavicleR')).toBe('top');
     expect(outfitSlotOf('chest')).toBe('top');
     expect(outfitSlotOf('forearmL')).toBe('top');
     expect(outfitSlotOf('handR')).toBe('hands');

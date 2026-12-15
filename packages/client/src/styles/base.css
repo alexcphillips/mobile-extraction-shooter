@@ -1,0 +1,90 @@
+/* The page under everything: the body and the 3D scene, and the turn-your-phone screen. */
+
+/* ui-check: off (the page under the 3D scene, with the raid HUD until UI-11) */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #9fb3c8;
+  /* Stop Safari's pinch and double-tap zoom (with app/no-zoom.ts), text selection and callouts. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+#scene {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* ui-check: on */
+
+/*
+ * Landscape only: on a phone held upright, cover everything (the game pauses too). Above
+ * every screen, the menu and the stash included (2026-11-06: without a z-index the menu,
+ * which covers the screen too, hid it, so a phone opened upright showed the menu sideways
+ * instead of this). Only signing in shows over it (below), where typing is easier upright.
+ */
+#portrait {
+  display: none;
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+  #portrait {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    background:
+      radial-gradient(
+        ellipse at 50% 30%,
+        color-mix(in srgb, var(--line-strong) 35%, transparent),
+        transparent 60%
+      ),
+      var(--bg);
+    color: var(--text);
+    font:
+      var(--fs-title)/1.5 system-ui,
+      -apple-system,
+      sans-serif;
+    text-align: center;
+  }
+}
+
+/* A phone turning on its side, over and over. */
+.portrait-phone {
+  color: var(--accent);
+  animation: portrait-turn 2.4s ease-in-out infinite;
+}
+
+@keyframes portrait-turn {
+  0%,
+  25% {
+    transform: rotate(0deg);
+  }
+  50%,
+  85% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-phone {
+    animation: none;
+    transform: rotate(-90deg);
+  }
+}

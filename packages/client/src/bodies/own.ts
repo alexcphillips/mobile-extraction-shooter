@@ -118,14 +118,14 @@ export function startOwnBodies(
 }
 
 /** `scav-2`: that enemy type's second outfit; the default outfit otherwise. */
-function outfitOf(name: string | null): Outfit {
+export function outfitOf(name: string | null): Outfit {
   if (!name) return DEFAULT_OUTFIT;
   const [enemy, n] = name.split(/-(?=\d+$)/);
   return loadEnemies().types.get(enemy!)?.outfits?.[Number(n ?? 1) - 1] ?? DEFAULT_OUTFIT;
 }
 
 /** A gun (with what it comes with) or knife in the gun's frame, as a body holds it. */
-function heldGeometry(items: ItemDb, id: string): THREE.BufferGeometry {
+export function heldGeometry(items: ItemDb, id: string): THREE.BufferGeometry {
   const def = items.get(id)!;
   const shapes =
     def.type === 'weapon'

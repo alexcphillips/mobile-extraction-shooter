@@ -1,3 +1,4 @@
+import type { CollisionWorld } from '../world/collision-world';
 import {
   itemDef,
   type ItemDb,
@@ -220,6 +221,8 @@ export function updateMedUse(
   c: Character,
   items: ItemDb,
   input: PlayerInput | undefined,
+  /** For what's reached to repair or plate, in sight (looting.ts); null outside a raid. */
+  world: CollisionWorld | null,
 ): void {
   if (c.health.dead) {
     c.using = null;
@@ -243,9 +246,9 @@ export function updateMedUse(
   if (!still && u.zone !== undefined) ref.zone = u.zone;
   if (u.plate) {
     const grid = carriedGrid(c.gear, ref.grid)!;
-    const carrier = reachableItem(state, c, u.plate.carrier);
-    if (carrier) insertPlate(state, c, items, carrier, u.plate.side, grid, ref.index);
-  } else if (u.armor) finishRepair(state, c, items, ref, u.armor);
+    const carrier = reachableItem(state, c, u.plate.carrier, world);
+    if (carrier) insertPlate(state, c, items, carrier, u.plate.side, grid, ref.index, world);
+  } else if (u.armor) finishRepair(state, c, items, ref, u.armor, world);
   else useMed(c, items, ref);
 }
 
@@ -259,10 +262,11 @@ function finishRepair(
   items: ItemDb,
   ref: CarriedRef,
   armorRef: ItemRef,
+  world: CollisionWorld | null,
 ): void {
   const grid = carriedGrid(c.gear, ref.grid)!;
   const kit = grid.items[ref.index]!.item;
-  const armor = reachableItem(state, c, armorRef);
+  const armor = reachableItem(state, c, armorRef, world);
   const points = kit.left ?? 0;
   if (!armor || repairArmor(items, kit, armor) <= 0) return;
   // The infinite consumables cheat gives the points back.

@@ -897,10 +897,12 @@ export function updateWeapon(
     if (w.mag === 0) {
       startReload(state, c, items, w, s);
     } else if (def.fireMode === 'auto' || pulled) {
-      const rolls = input?.seed === undefined ? state : { rng: shotRng(input.seed) };
+      const seed = input?.seed;
+      const rolls = seed === undefined ? state : { rng: shotRng(seed, state.shotSalt ?? 0) };
+      const kicks = seed === undefined ? state : { rng: shotRng(seed, 0) };
       // The epsilon stops rounding from delaying a shot by a tick.
       while (w.cooldown <= 1e-9 && w.mag > 0) {
-        fire(state, c, def, s, w, world, items, rolls, input?.seed, predict);
+        fire(state, c, def, s, w, world, items, rolls, kicks, seed, predict);
         w.cooldown += 60 / def.rpm;
         if (def.fireMode === 'semi') break;
       }
@@ -951,8 +953,13 @@ function updateMagCheck(
   }
 }
 
-/** The rolls for a co-op guest's shots from one input: the same on the guest and the host. */
-const shotRng = (seed: number): Rng => createRng(Math.imul(seed, 0x9e3779b1));
+/**
+ * The rolls for a player's shots from one input (PlayerInput.seed). The kick's are the same
+ * on the phone and the raid server, so the sights move as predicted. The spread's mix in the
+ * raid server's secret (SimState.shotSalt, C21), so a modified phone can't choose or foresee
+ * where its shots go: the phone's tracers are its guess, the server's the hit.
+ */
+const shotRng = (seed: number, salt: number): Rng => createRng(Math.imul(seed ^ salt, 0x9e3779b1));
 
 /**
  * Firing and reloading take no rounds: the infinite ammo cheat or an admin spawner gun.
@@ -1098,7 +1105,10 @@ function fire(
   w: WeaponState,
   world: CollisionWorld,
   items: ItemDb,
+  /** For the spread. */
   rolls: Pick<SimState, 'rng'>,
+  /** For the kick. */
+  kicks: Pick<SimState, 'rng'>,
   seed: number | undefined,
   predict: boolean,
 ): void {
@@ -1137,7 +1147,7 @@ function fire(
     }
   }
 
-  kickRecoil(rolls, c, s.recoilUp, s.recoilSide, s.recoilAngle, s.recoilStableAfter);
+  kickRecoil(kicks, c, s.recoilUp, s.recoilSide, s.recoilAngle, s.recoilStableAfter);
 }
 
 /** The round as it hits at a distance: itself at full damage, else `fallen` scaled. */

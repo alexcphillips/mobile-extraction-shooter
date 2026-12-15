@@ -801,7 +801,7 @@ const FRAME_NOTES: Record<string, string> = {
   weapon: 'Meters; the barrel along −z, y up. The origin sits on the body’s weapon bone.',
   attachment: 'Meters; its origin goes on the gun’s mount for its slot.',
   melee: 'Meters; the blade along −z, held at the grip.',
-  body: 'Meters; the rest pose (a T-pose), feet at y = 0, facing −z. Each part’s group is the bone it moves with (hips, spine, chest, neck, head, upperArmL…footR); the head stays inside the sim’s head volume, drawn as a wire.',
+  body: 'Meters; the rest pose (a T-pose), feet at y = 0, facing −z. Each part’s group is the bone it moves with (hips, spine, chest, neck, head, clavicleL, upperArmL…footR); the head stays inside the sim’s head volume, drawn as a wire.',
   armor: 'Meters, on the body as it stands (feet at 0, facing −z).',
   container: 'Meters, on the body as it stands (feet at 0, facing −z).',
   other: 'Meters. On the ground it rests on its lowest point.',

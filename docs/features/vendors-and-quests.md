@@ -98,6 +98,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - **Barter inputs can be any category, for any vendor** *(user's call)*. **A barter is a trade, not a recipe:** you're paying the vendor in goods, not building the item at the counter. So inputs don't have to match what's being sold: a gun can take craftwork or electronics rather than gun parts, and `medic` takes electronics on purpose because they're high value.
 - **Hand-overs come from the stash**, not from extracting with the item *(user's call)*, so loot you already own counts.
 - **Locked quests show**, with the level or quests they wait on *(user's call)*: seeing what's ahead is a reason to keep going.
+- **Vendor cards lead with the next level** *(user's call)*: each card on the hub shows what the vendor's next level still needs, rep and spending as bars with their numbers (the same bars as its side panel), so progress reads without opening the vendor. An offer above the vendor's level shows locked and still opens, to show what it needs.
 - **Run-throughs are punished** as in Tarkov: getting out very early with little done halves XP and nothing comes out found-in-raid.
 - **A lost raid brings nothing new out found-in-raid** *(user's call)*: dying or going missing strips it from everything the raid gained, the vault included, so the vault can't launder loot for found-in-raid hand-overs. An item that went in already found-in-raid keeps it. The phone settles it, and the server enforces it: after a lost raid, no more found items of a kind come out than went in.
 

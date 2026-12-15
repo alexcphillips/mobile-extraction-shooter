@@ -17,6 +17,7 @@ import {
 } from '@mes/shared';
 import { useState, type ReactNode } from 'react';
 import { ItemTile } from './item-tile';
+import { formatMoney } from './money';
 
 /*
  * Quests between raids (session 14): each vendor's quests, in a chain. Accept
@@ -76,7 +77,7 @@ function Rewards({ items, q }: { items: ItemDb; q: QuestDef }): ReactNode {
     <div className="quests-rewards">
       <span className="quests-rewards-label">Rewards</span>
       {none && <span className="quests-chip">Nothing</span>}
-      {money > 0 && <span className="quests-chip money">{money.toLocaleString()} money</span>}
+      {money > 0 && <span className="quests-chip money">{formatMoney(money)}</span>}
       {rep > 0 && <span className="quests-chip rep">+{rep.toFixed(2)} rep</span>}
       {xp > 0 && <span className="quests-chip xp">+{xp.toLocaleString()} XP</span>}
       {q.rewards.repLoss?.map((l) => (
@@ -302,7 +303,7 @@ export function TraderQuests({
                                   : 'Handing over…'
                                 : o.type === 'pay'
                                   ? confirming === key
-                                    ? `Pay $${o.amount.toLocaleString('en-US')}?`
+                                    ? `Pay ${formatMoney(o.amount)}?`
                                     : have
                                       ? 'Pay'
                                       : 'Not enough money'

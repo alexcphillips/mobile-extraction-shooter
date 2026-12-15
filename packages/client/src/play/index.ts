@@ -501,10 +501,16 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   }
   // Admin cheats (dev builds only); ?peaceful turns that one on too. Set again when
   // resuming, so a change on the admin page applies.
+  // Never on the raid server (C21): it runs the raid and gives no one cheats, so setting
+  // them here would only make this copy guess wrong.
   const cheats = readCheats();
   cheats.peaceful ||= options.peaceful;
-  applySimCheats(player, cheats);
-  if (anyCheat(cheats)) el.raidHud.note('Admin cheats on', performance.now());
+  if (!guest) applySimCheats(player, cheats);
+  if (anyCheat(cheats))
+    el.raidHud.note(
+      guest ? 'Admin cheats are off on the raid server' : 'Admin cheats on',
+      performance.now(),
+    );
   const held = heldWeapon(player);
   if (held) viewmodel.setGun(held, items);
   // The tutorial's steps (TU-3), followed after every tick; its card shows the one on.
@@ -590,35 +596,41 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     rollEnemyLoot(c, items, lootTables, type.loot, undefined, sim.rng);
   };
   /**
-   * Draws every enemy in the state not drawn yet: at the start, and each tick for those
-   * arriving in waves or from a spawner gun, here or on the raid server.
+   * Draws everyone in the state not drawn yet: at the start, and each tick for those
+   * arriving in waves or from a spawner gun, or coming into view on the raid server. A
+   * character with no look is another player (C21: the welcome names only the party).
    */
   function drawNewEnemies(): void {
     for (const c of sim.entities) {
-      if (!c.look || bodyOf.has(c.id)) continue;
+      if (bodyOf.has(c.id) || c.id === player.id) continue;
+      if (!c.look) {
+        if (guest) addOther(c);
+        continue;
+      }
       const type = types.get(c.look.type);
       if (type) addEnemy(c, type.name, outfitOf(type, c.look.outfit), armOf(c, type));
     }
   }
-  drawNewEnemies();
-  // The other players in a party raid, drawn like enemies but never armed or brought back.
+  // The other players on the raid server, drawn like enemies but never armed or brought back.
   const others: { c: Character; body: CharacterBody }[] = [];
   /** The player's party mates in the raid, whom aim assist never helps aim at. */
   const mates = new Set<number>(welcome?.mates ?? []);
-  function addOther(c: Character, name: string): void {
+  /** Another player; named if in the party (a stranger's name comes with a death: DeathEvent.name). */
+  function addOther(c: Character, name?: string): void {
     const body = new CharacterBody(rig, DEFAULT_OUTFIT, c);
     scene.add(body.root);
     others.push({ c, body });
     bodyOf.set(c.id, body);
-    names.set(c.id, name);
+    if (name) names.set(c.id, name);
   }
   if (guest && welcome) {
     for (const [id, name] of Object.entries(welcome.players)) {
       const c = sim.entities.find((e) => e.id === Number(id));
       if (c && c !== player) addOther(c, name);
     }
-    guest.start();
   }
+  drawNewEnemies();
+  guest?.start();
 
   /** An admin spawner gun's shot landed: an enemy of its type there, armed, facing back. */
   function spawnRequested(e: SpawnRequestEvent): void {
@@ -1443,6 +1455,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         if ((e.by === player.id) !== (e.target === player.id) && e.by !== 0)
           logFight(fight, e, player.id, sim.tick, fightInfo(e));
       } else if (e.type === 'death' && e.by === player.id && e.target !== player.id) {
+        if (e.name) names.set(e.target, e.name);
         kills++;
         killList.push({ name: names.get(e.target) ?? 'Unknown', tick: sim.tick });
         const enemy = entityById(sim, e.target)?.look?.type;
@@ -1450,6 +1463,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       } else if (e.type === 'search' && e.by === player.id) {
         searched++;
       } else if (e.type === 'death' && e.target === player.id) {
+        if (e.name) names.set(e.by, e.name);
         killedBy = names.get(e.by) ?? null;
         if (e.by !== 0 && e.by !== player.id) killerId = e.by;
         died = true;
@@ -1467,7 +1481,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         spawnRequested(e);
       } else if (e.type === 'inventory' && e.by === player.id) {
         inventoryChanged = true;
-        if (taking && !e.ok) el.raidHud.warn(`No room for ${taking}`, now);
+        // Someone else got to it first, or it's out of reach now (C21).
+        if (!e.ok && e.gone) el.raidHud.warn('Not there any more', now);
+        else if (taking && !e.ok) el.raidHud.warn(`No room for ${taking}`, now);
       }
     }
 

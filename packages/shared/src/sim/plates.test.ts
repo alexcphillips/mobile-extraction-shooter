@@ -84,9 +84,9 @@ describe('plates', () => {
     const from = { owner: self, grid: 'backpack', index: 0, item: 'plate-4' } as const;
     expect(applyInventory(state, c, items, { type: 'plate', carrier, from }, world)).toBe(true);
     expect(c.using?.left).toBe(4);
-    for (let i = 0; i < 2 * TICK_RATE; i++) updateMedUse(state, c, items, undefined);
+    for (let i = 0; i < 2 * TICK_RATE; i++) updateMedUse(state, c, items, undefined, null);
     expect(c.gear.bodyArmor!.plates).toBeUndefined();
-    for (let i = 0; i < 2 * TICK_RATE + 1; i++) updateMedUse(state, c, items, undefined);
+    for (let i = 0; i < 2 * TICK_RATE + 1; i++) updateMedUse(state, c, items, undefined, null);
     expect(c.gear.bodyArmor!.plates!.front!.item).toBe('plate-4');
     // Called off by firing.
     addItem(items, c.gear.backpack!.grid, createItem(items, 'plate-2'));
@@ -97,7 +97,7 @@ describe('plates', () => {
       { type: 'plate', carrier, from: { ...from, item: 'plate-2' } },
       world,
     );
-    updateMedUse(state, c, items, { fire: true } as never);
+    updateMedUse(state, c, items, { fire: true } as never, null);
     expect(c.using).toBeNull();
   });
 });

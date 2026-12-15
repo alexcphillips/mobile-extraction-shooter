@@ -11,7 +11,7 @@ import { applyFall, bleed, painNoise } from './health';
 import { TICK_SECONDS } from '../tick';
 import { switchHand } from './gear';
 import { updateGrenades, updateThrow } from './grenades';
-import { applyInventory, canReach, searchContainer } from './looting';
+import { actionItemGone, applyInventory, canReach, searchContainer } from './looting';
 import { ownerOfKey, searchTick } from './search';
 import { updateMedUse } from './meds';
 import { updatePacking } from './packing';
@@ -53,11 +53,9 @@ export function step(
     const actions = inputs[e.id]?.inventory;
     if (!actions) continue;
     for (const a of actions) {
-      state.events.push({
-        type: 'inventory',
-        by: e.id,
-        ok: applyInventory(state, e, items, a, world),
-      });
+      const ok = applyInventory(state, e, items, a, world);
+      const gone = !ok && actionItemGone(state, e, a, world);
+      state.events.push({ type: 'inventory', by: e.id, ok, ...(gone ? { gone } : {}) });
     }
     if (!e.ai && actions.length) countLoad(items, e);
   }
@@ -68,11 +66,11 @@ export function step(
     const used = inputs[e.id]?.switch;
     if (used != null || e.switching) holdSwitch(state, world, e, used ?? null);
     const search = inputs[e.id]?.search;
-    if (search != null) searchContainer(state, e, search);
+    if (search != null) searchContainer(state, e, search, world);
     const looting = inputs[e.id]?.looting;
     if (looting) {
       const owner = ownerOfKey(looting);
-      if (owner && canReach(state, e, owner)) searchTick(state, e, looting);
+      if (owner && canReach(state, e, owner, world)) searchTick(state, e, looting);
     }
     const holding = !!inputs[e.id]?.investigate;
     if (holding || e.questing) holdQuestSpot(state, e, holding);
@@ -82,7 +80,7 @@ export function step(
     const input = e.health.dead ? undefined : (inputs[e.id] ?? e.ai?.input);
     if (e.draw > 0) e.draw = Math.max(0, e.draw - TICK_SECONDS);
     if (input?.draw) switchHand(e, items, input.draw);
-    updateMedUse(state, e, items, input);
+    updateMedUse(state, e, items, input, world);
     updatePacking(state, e, items, input, world);
   }
   // Everyone moves, then everyone shoots, so shots see this tick's positions.

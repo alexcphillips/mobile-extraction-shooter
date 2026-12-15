@@ -753,6 +753,7 @@ export {
   stashHeightsOf,
   STASH_TOP,
   overRepaired,
+  stateGained,
   parseGear,
   restGear,
   settleGuns,

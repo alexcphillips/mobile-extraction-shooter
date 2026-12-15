@@ -213,6 +213,11 @@ export interface DeathEvent {
   by: EntityId;
   /** The killing hit was to the head (for PMC XP's headshot bonus, 2026-11-11). */
   head?: true;
+  /**
+   * Set by the raid server for the killer and the killed only (C21): the other one's name,
+   * if they're a player, for the results. No one else learns who a stranger is.
+   */
+  name?: string;
 }
 
 /**

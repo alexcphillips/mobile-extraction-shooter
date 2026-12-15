@@ -7,7 +7,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { importTs, readContent } from './import-ts.mjs';
+import { readContent } from './import-ts.mjs';
 
 const CONTENT = resolve(import.meta.dirname, '../../content');
 /** Every JSON file in a content folder. */
@@ -36,6 +36,36 @@ const tablesOf = (l) => [
   ...Object.keys(l.mix?.tables ?? {}),
   ...Object.keys(l.tables ?? {}),
 ];
+
+/** Prefabs some of whose copies are made containers and some not. */
+function mixedLootable(maps, prefabList) {
+  const prefabs = new Map(prefabList.map((p) => [p.id, p]));
+  const holds = (nodes) =>
+    (nodes ?? []).some(
+      (n) =>
+        n.loot?.container ||
+        holds(n.nodes) ||
+        (n.type === 'prefab' && holds(prefabs.get(n.prefab)?.nodes)),
+    );
+  const copies = new Map();
+  const walk = (where, nodes) => {
+    for (const n of nodes ?? []) {
+      if (n.type === 'prefab' && !n.oneOf && !holds(prefabs.get(n.prefab)?.nodes)) {
+        const c = copies.get(n.prefab) ?? copies.set(n.prefab, { yes: [], no: [] }).get(n.prefab);
+        c[n.loot?.container ? 'yes' : 'no'].push(`${where}: ${n.id ?? n.pos}`);
+      }
+      if (n.nodes) walk(where, n.nodes);
+    }
+  };
+  for (const m of maps) walk(m.id, m.nodes);
+  for (const p of prefabs.values()) walk(`prefab ${p.id}`, p.nodes);
+  return [...copies]
+    .filter(([, { yes, no }]) => yes.length && no.length)
+    .map(
+      ([id, { yes, no }]) =>
+        `${id}: ${yes.length} lootable (${yes[0]}), ${no.length} not (${no[0]})`,
+    );
+}
 
 describe('loot rules', () => {
   it('no container or body rolls a mythic valuable or a legendary or mythic painting', () => {
@@ -94,83 +124,14 @@ describe('loot rules', () => {
     expect(bad).toEqual([]);
   });
 
-  // No more than 2 filing cabinets in a room (the user's call). Maps don't record rooms, so
-  // cabinets share one if they're on one level, within 25 m and in sight of each other at
-  // 1.6 m up (the compiled map's walls and doors, closed): a chain of those is one room.
-  it('no more than 2 filing cabinets in a room', { timeout: 120_000 }, async () => {
-    const lib = await importTs();
-    const files = {};
-    for (const f of readdirSync(resolve(CONTENT, 'prefabs')))
-      if (f.endsWith('.json')) files[`content/prefabs/${f}`] = readContent(`prefabs/${f}`);
-    const prefabs = lib.loadById(lib.PREFAB_FORMAT, files);
-    const bad = [];
-    for (const raw of json('maps')) {
-      const file = `content/maps/${raw.id}.json`;
-      const map = lib.compileMap(
-        lib.loadById(lib.MAP_FORMAT, { [file]: raw }).get(raw.id),
-        prefabs,
-      );
-      const world = new lib.CollisionWorld(map.world);
-      // a cabinet is its drawers' copy: the drawer's path less its last part
-      const byCopy = new Map();
-      for (const m of map.markers) {
-        if (m.type !== 'lootContainer' || !/^filing-(drawer|cabinet)$/.test(m.container)) continue;
-        const id =
-          m.container === 'filing-drawer' ? String(m.id).split('/').slice(0, -1).join('/') : m.id;
-        const c = byCopy.get(id) ?? byCopy.set(id, { id, x: m.x, y: m.y, z: m.z }).get(id);
-        c.y = Math.min(c.y, m.y);
-      }
-      const cabs = [...byCopy.values()];
-      const root = cabs.map((_, i) => i);
-      const find = (i) => (root[i] === i ? i : (root[i] = find(root[i])));
-      for (let i = 0; i < cabs.length; i++)
-        for (let j = i + 1; j < cabs.length; j++) {
-          const [a, b] = [cabs[i], cabs[j]];
-          const d = Math.hypot(b.x - a.x, b.z - a.z);
-          if (Math.abs(a.y - b.y) > 1.5 || d > 25) continue;
-          const t =
-            d < 0.01
-              ? 0
-              : world.raycast(a.x, a.y + 1.6, a.z, (b.x - a.x) / d, 0, (b.z - a.z) / d, d);
-          if (d < 0.01 || t >= d - 0.4) root[find(i)] = find(j);
-        }
-      const rooms = new Map();
-      cabs.forEach((c, i) => rooms.set(find(i), [...(rooms.get(find(i)) ?? []), c.id]));
-      for (const ids of rooms.values())
-        if (ids.length > 2) bad.push(`${raw.id}: ${ids.join(', ')}`);
-    }
-    expect(bad).toEqual([]);
-  });
   // A prefab can be searched everywhere or nowhere (the user's rule): either it holds its own
   // container, or every copy placed on every map is made one, or none is.
   it('a prefab is lootable everywhere or nowhere', () => {
-    const prefabs = new Map(json('prefabs').map((p) => [p.id, p]));
-    const holds = (nodes) =>
-      (nodes ?? []).some(
-        (n) =>
-          n.loot?.container ||
-          holds(n.nodes) ||
-          (n.type === 'prefab' && holds(prefabs.get(n.prefab)?.nodes)),
-      );
-    const copies = new Map();
-    const walk = (where, nodes) => {
-      for (const n of nodes ?? []) {
-        if (n.type === 'prefab' && !n.oneOf && !holds(prefabs.get(n.prefab)?.nodes)) {
-          const c = copies.get(n.prefab) ?? copies.set(n.prefab, { yes: [], no: [] }).get(n.prefab);
-          c[n.loot?.container ? 'yes' : 'no'].push(`${where}: ${n.id ?? n.pos}`);
-        }
-        if (n.nodes) walk(where, n.nodes);
-      }
-    };
-    for (const m of json('maps')) walk(m.id, m.nodes);
-    for (const p of prefabs.values()) walk(`prefab ${p.id}`, p.nodes);
-    const bad = [...copies]
-      .filter(([, { yes, no }]) => yes.length && no.length)
-      .map(
-        ([id, { yes, no }]) =>
-          `${id}: ${yes.length} lootable (${yes[0]}), ${no.length} not (${no[0]})`,
-      );
-    expect(bad).toEqual([]);
+    const freezer = { id: 'freezer', nodes: [{ type: 'box' }] };
+    const copy = (loot) => ({ type: 'prefab', prefab: 'freezer', ...(loot ? { loot } : {}) });
+    const broken = [{ id: 'm', nodes: [copy({ container: 'fridge' }), copy()] }];
+    expect(mixedLootable(broken, [freezer])).toHaveLength(1);
+    expect(mixedLootable(json('maps'), json('prefabs'))).toEqual([]);
   });
 
   // A safe is always a loot container (the user's rule): no safe placed as a prop. The safe

@@ -23,8 +23,13 @@ const P = {
   head: 1.56,
   shoulderX: 0.19,
   shoulder: 1.43,
-  upperArm: 0.3,
-  forearm: 0.26,
+  // The collarbone's inner end (CH-3f): it turns there to shrug and roll the shoulder
+  // forward, carrying the shoulder joint, which stays at shoulderX at rest.
+  clavicleX: 0.04,
+  clavicle: 1.45,
+  // Arm span about the height (the look target: shorter, thicker arms).
+  upperArm: 0.28,
+  forearm: 0.25,
 };
 
 // Colors as authored (the default soldier outfit); the game tints each slot per channel.
@@ -34,8 +39,10 @@ const HAIR = '#3a2e26';
 const EYES = '#1e1a18';
 const SHIRT = '#5e6650'; // top
 const SHIRT_D = '#4c533f';
-const PANTS = '#545a46'; // bottom
-const PANTS_D = '#434837';
+const GAITER = '#3f4539'; // on the neck, which wears the top's color
+// Coyote pants under a green-gray shirt, so top and bottom read apart at a distance.
+const PANTS = '#6a6250'; // bottom
+const PANTS_D = '#57503f';
 const BELT = '#2a2c27';
 const GLOVE = '#2b2d2f'; // hands
 const GLOVE_D = '#1f2123';
@@ -116,7 +123,6 @@ add(
       [0.78, 0.16, 0.15],
       [0.84, 0.3, 0.2],
       [0.93, 0.33, 0.215, 0, 0.005],
-      [1.0, 0.315, 0.205],
       [1.06, 0.3, 0.195],
     ],
     PANTS,
@@ -161,29 +167,21 @@ add(
     ],
     SHIRT,
   ),
-  loft(
-    'collar',
-    'chest',
-    [0, 0, 0],
-    [
-      [1.49, 0.135, 0.13, 0, 0.005],
-      [1.525, 0.125, 0.12, 0, 0.005],
-    ],
-    SHIRT_D,
-  ),
 );
 
-// --- Neck and head (inside the head volume).
+// --- Neck and head (inside the head volume). No neck shows: a gaiter fills from the
+// shirt's neckline up under the jaw, between a mask and a carrier (the look target).
 add(
   loft(
-    'neck',
+    'gaiter',
     'neck',
     [0, 0, -0.005],
     [
-      [1.45, 0.11, 0.11],
-      [1.57, 0.095, 0.1],
+      [1.45, 0.145, 0.14, 0, 0.005],
+      [1.52, 0.128, 0.128],
+      [1.585, 0.112, 0.118, 0, -0.012],
     ],
-    SKIN,
+    GAITER,
     { sides: 6 },
   ),
   loft(
@@ -259,16 +257,45 @@ add(
 // --- Arms (rolled so the loft runs out along +x). Ring w is up and down, d front to back.
 const arm = (group, at, rings, color, extra = {}) =>
   loft(group, group, at, rings, color, { roll: -90, ...extra });
+// The shoulder (collarbone): the trapezius sloping from the neck, over the joint as a cap,
+// so the deltoid under it never shows a gap or pokes out as the arm turns or shrugs.
+add(
+  ...both(
+    hull(
+      'shoulder R',
+      'clavicleR',
+      [0, 0, 0],
+      [
+        [0.055, 1.51, -0.045],
+        [0.055, 1.51, 0.05],
+        [0.055, 1.47, -0.05],
+        [0.055, 1.47, 0.055],
+        [0.14, 1.484, -0.058],
+        [0.14, 1.488, 0.065],
+        [0.205, 1.48, -0.066],
+        [0.205, 1.48, 0.062],
+        [0.252, 1.452, -0.05],
+        [0.252, 1.452, 0.045],
+        [0.262, 1.41, -0.04],
+        [0.262, 1.41, 0.035],
+        [0.175, 1.4, -0.062],
+        [0.175, 1.4, 0.06],
+      ],
+      SHIRT,
+    ),
+  ),
+);
+// Thick arms in a loose sleeve, bunched at the elbow; the deltoid's mass at the top.
 add(
   ...both(
     arm(
       'upperArmR',
       [P.shoulderX, P.shoulder, 0],
       [
-        [-0.035, 0.1, 0.11],
-        [0.03, 0.118, 0.12],
-        [0.17, 0.095, 0.094],
-        [0.3, 0.08, 0.08],
+        [-0.04, 0.12, 0.125],
+        [0.04, 0.142, 0.142],
+        [0.15, 0.114, 0.112],
+        [0.275, 0.118, 0.114],
       ],
       SHIRT,
     ),
@@ -278,7 +305,7 @@ add(
     box(
       'patch R',
       'upperArmR',
-      [P.shoulderX + 0.09, P.shoulder + 0.052, 0.005],
+      [P.shoulderX + 0.1, P.shoulder + 0.064, 0.005],
       [0.07, 0.008, 0.05],
       SHIRT_D,
       { roll: -8 },
@@ -289,21 +316,22 @@ add(
       'forearmR',
       [P.shoulderX + P.upperArm, P.shoulder, 0],
       [
-        [-0.02, 0.085, 0.085],
-        [0.06, 0.09, 0.094],
-        [0.17, 0.07, 0.075],
-        [0.235, 0.064, 0.068],
+        [-0.02, 0.1, 0.1],
+        [0.06, 0.106, 0.11],
+        [0.16, 0.084, 0.088],
+        [0.215, 0.078, 0.082],
       ],
       SHIRT,
     ),
   ),
+  // The cuff, loose and bunched over the glove.
   ...both(
     arm(
       'cuff R',
       [P.shoulderX + P.upperArm, P.shoulder, 0],
       [
-        [0.215, 0.072, 0.076],
-        [0.255, 0.07, 0.074],
+        [0.19, 0.094, 0.098],
+        [0.245, 0.088, 0.092],
       ],
       SHIRT_D,
       { group: 'forearmR' },
@@ -486,10 +514,12 @@ const OFFSETS = {
   chest: [0, P.chest - P.spine, 0],
   neck: [0, P.neck - P.chest, 0],
   head: [0, P.head - P.neck, 0],
-  upperArmL: [-P.shoulderX, P.shoulder - P.chest, 0],
+  clavicleL: [-P.clavicleX, P.clavicle - P.chest, 0],
+  upperArmL: [P.clavicleX - P.shoulderX, P.shoulder - P.clavicle, 0],
   forearmL: [-P.upperArm, 0, 0],
   handL: [-P.forearm, 0, 0],
-  upperArmR: [P.shoulderX, P.shoulder - P.chest, 0],
+  clavicleR: [P.clavicleX, P.clavicle - P.chest, 0],
+  upperArmR: [P.shoulderX - P.clavicleX, P.shoulder - P.clavicle, 0],
   forearmR: [P.upperArm, 0, 0],
   handR: [P.forearm, 0, 0],
   thighL: [-P.hipJointX, P.hipJoint - P.hips, 0],

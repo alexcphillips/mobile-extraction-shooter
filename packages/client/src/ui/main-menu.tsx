@@ -38,6 +38,7 @@ import {
   type ReactNode,
 } from 'react';
 import { LevelBadge } from './level-badge';
+import { formatMoney } from './money';
 import { createRoot } from 'react-dom/client';
 import { AccountError, call } from '../account';
 import { applySimCheats, readCheats } from '../admin-cheats';
@@ -81,6 +82,7 @@ import { questCounts, questsLine } from './quests-page';
 import { VendorsPage } from './vendors-page';
 import { MarketPage } from './market-page';
 import { HangarPage } from './hangar-page';
+import { TopBar, type PageBar } from './kit';
 import { hangarLine } from './hangar-text';
 
 /** A raid the menu can start. */
@@ -340,6 +342,17 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const look = useMemo(() => lobbyLook(stash.player), [stash, page]);
 
+  /** Every page's top bar: the money, the level, and the quick links, which save the stash on the way. */
+  const bar: PageBar = {
+    money: me.profile.money,
+    xp: me.profile.xp,
+    onLink: (to) => {
+      setNotice(null);
+      void saver.flush();
+      setPage(to);
+    },
+  };
+
   if (page === 'vendors') {
     const progress = (r: ProfileResponse, q: QuestDef, o: string): number => {
       const s = r.profile.quests[q.id];
@@ -356,10 +369,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           setNotice(null);
           setPage('menu');
         }}
-        onStash={() => {
-          setNotice(null);
-          setPage('stash');
-        }}
+        bar={bar}
         onBuy={(vendor, offer, times) => {
           const o = vendor.sells[offer]!;
           const name = itemDef(opts.items, o.item).name;
@@ -414,16 +424,13 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           setNotice(null);
           setPage('menu');
         }}
-        onStash={() => {
-          setNotice(null);
-          setPage('stash');
-        }}
+        bar={bar}
         onList={(from, price) => {
           const name = itemDef(opts.items, from.item).name;
           return saver
             .listOnMarket(from, price)
             .then(
-              (r) => reopen(r, startPage, `Listed ${name} for ${price.toLocaleString()} each.`),
+              (r) => reopen(r, startPage, `Listed ${name} for ${formatMoney(price)} each.`),
               refused(`${name} wasn't listed`),
             );
         }}
@@ -446,9 +453,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
             const c = r.collected;
             const said: string[] = [];
             if (c.sales)
-              said.push(
-                `${c.money.toLocaleString()} money from ${c.sales} sale${c.sales === 1 ? '' : 's'}`,
-              );
+              said.push(`${formatMoney(c.money)} from ${c.sales} sale${c.sales === 1 ? '' : 's'}`);
             if (c.returned)
               said.push(`the items of ${c.returned} listing${c.returned === 1 ? '' : 's'}`);
             const waiting = c.noRoom
@@ -473,10 +478,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           setNotice(null);
           setPage('menu');
         }}
-        onStash={() => {
-          setNotice(null);
-          setPage('stash');
-        }}
+        bar={bar}
         onUpgrade={(m) =>
           saver.upgradeModule(m.id).then(
             (r) => {
@@ -503,9 +505,12 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     );
   }
   if (page === 'friends') {
-    return <FriendsPage party={party} onBack={() => setPage('menu')} onParty={setPartyRes} />;
+    return (
+      <FriendsPage party={party} onBack={() => setPage('menu')} bar={bar} onParty={setPartyRes} />
+    );
   }
-  if (page === 'admin') {
+  // Dev builds only (T3): the check lets a production build leave the page out.
+  if (page === 'admin' && import.meta.env.DEV) {
     return (
       <AdminPage
         mode={mode}
@@ -515,10 +520,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           setNotice(null);
           setPage('menu');
         }}
-        onStash={() => {
-          setNotice(null);
-          setPage('stash');
-        }}
+        bar={bar}
         onGive={(def, count) =>
           saver
             .give(def.id, count, startPage)
@@ -544,6 +546,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           void saver.flush();
           setPage('menu');
         }}
+        bar={bar}
         startPage={startPage}
         onSell={(refs, on) => {
           const name =
@@ -553,11 +556,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
             .sell(refs)
             .then(
               (sold) =>
-                reopen(
-                  sold,
-                  on,
-                  `Sold ${name} for ${(sold.profile.money - before).toLocaleString()}.`,
-                ),
+                reopen(sold, on, `Sold ${name} for ${formatMoney(sold.profile.money - before)}.`),
               refused(`${name} wasn't sold`),
             );
         }}
@@ -682,8 +681,8 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       </button>
       <span className="raid-spacer" />
       {
-        <span className="lobby-money" title={`${me.profile.money.toLocaleString()} money`}>
-          ${me.profile.money.toLocaleString()}
+        <span className="lobby-money" title={`Money ${formatMoney(me.profile.money)}`}>
+          {formatMoney(me.profile.money)}
         </span>
       }
       <LevelBadge xp={me.profile.xp} />
@@ -759,7 +758,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
               </Fact>
             )}
             <Fact icon="squad" label="At risk">
-              ${atRisk.toLocaleString()}
+              {formatMoney(atRisk)}
             </Fact>
             <p className="lobby-legend">
               <i className="fixed" /> Always open <i className="maybe" /> Some raids
@@ -865,6 +864,7 @@ function StashPage({
   saver,
   notice,
   onBack,
+  bar,
   onUpgradePage,
   onSell,
   startPage,
@@ -875,6 +875,7 @@ function StashPage({
   saver: StashSaver;
   notice: string | null;
   onBack: () => void;
+  bar: PageBar;
   /** Opens the Hangar on the Stash module, whose next level gives the next page; null without one. */
   onUpgradePage: (() => void) | null;
   /** Sells items, all or none; the page shown is kept. Resolves when sold or refused. */
@@ -896,8 +897,8 @@ function StashPage({
   }, [toast]);
   const hit = searcher(items, query, category);
   const hits = stash.profile.stash.map((page) => (hit ? countHits(page, hit) : 0));
-  /** Leaving the stash: auto sort puts loose items onto their category pages first (H4). */
-  const close = (): void => {
+  /** Leaving the stash, back or by a quick link: auto sort puts loose items onto their category pages first (H4). */
+  const leave = (go: () => void): void => {
     let changed = sortToCategoryPages(items, stash.profile);
     if (settings.current.autoSort) {
       // A page that wouldn't all fit sorted stays as it is.
@@ -907,8 +908,9 @@ function StashPage({
       if (JSON.stringify(pages) !== before) changed = true;
     }
     if (changed) saver.changed();
-    onBack();
+    go();
   };
+  const close = (): void => leave(onBack);
   // The controller's open "container" is the page shown: a double-tap into the stash
   // tries it first. A new stash (a page added, or reloaded) opens on startPage.
   const inv = useMemo(() => {
@@ -1087,11 +1089,8 @@ function StashPage({
     setCategory,
     hit,
     found: hits.reduce((sum, n) => sum + n, 0),
-    title: (
-      <>
-        Stash <Worth n={stashWorth} />
-      </>
-    ),
+    // The page's top bar names it; the panel's bar says only what it's worth (UI-4).
+    title: <Worth n={stashWorth} />,
     head,
     foot,
     gearFoot: (
@@ -1107,26 +1106,15 @@ function StashPage({
   };
   return (
     <div className="raid stash" role="dialog" aria-label="Stash">
-      {/* A back arrow and the title, and the money on the right (2026-11-09, the user's
-          call); Vendors and the raid button are on the menu, selling and sorting in the bar
-          along the stash's bottom. */}
-      <header className="raid-tabs stash-top">
-        <button className="stash-back" aria-label="Back" onClick={close}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M19 12H5M11 5l-7 7 7 7"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
-        <span className="stash-top-title">Stash</span>
-        <span className="raid-spacer" />
-        <span className="stash-money">${stash.profile.money.toLocaleString()}</span>
-      </header>
+      {/* The raid button is on the menu; selling and sorting in the bar along the stash's bottom. */}
+      <TopBar
+        title="Stash"
+        onBack={close}
+        current="stash"
+        {...bar}
+        money={stash.profile.money}
+        onLink={(to) => leave(() => bar.onLink(to))}
+      />
       {(sortNote ?? notice) && <p className="menu-notice">{sortNote ?? notice}</p>}
       <StashSearchContext.Provider value={search}>
         <Inventory inv={inv} version={version} />

@@ -25,9 +25,14 @@ interface QueueSetup {
   raid: string;
   map: string;
   seconds: number;
+  /** The queue's wait (ms), set on the dev server only so local raids start at once. */
+  waitMs?: number;
   spawns: number;
   hint: DurableObjectLocationHint | null;
 }
+
+/** The queue's wait on the dev server (ADMIN): long enough for a second local tab to join. */
+const DEV_QUEUE_MS = 1_000;
 
 /** Where a queue's raids are made, from a player's continent; none (anywhere) if unknown. */
 const HINTS: Record<string, DurableObjectLocationHint> = {
@@ -78,12 +83,21 @@ raidQueue.get('/', async (c) => {
       region: string | null;
       n: number;
     }>();
+  // A member back from the party's raid (dead, say) who queues again goes alone (C21):
+  // the start is for each member's first raid after it.
+  const since =
+    party?.started_at &&
+    (await db
+      .prepare('SELECT 1 FROM raids WHERE account_id = ? AND id != ? AND started_at >= ?')
+      .bind(account, current.raid.id, party.started_at)
+      .first());
   const together =
     party?.session &&
     party.raid === def.id &&
     party.started_at &&
     Date.now() - party.started_at < SOCIAL.startMs &&
-    party.n > 1;
+    party.n > 1 &&
+    !since;
   const group = together ? `party:${party.session}` : `solo:${current.raid.id}`;
   const size = together ? party.n : 1;
   const hint = together
@@ -95,6 +109,7 @@ raidQueue.get('/', async (c) => {
     seconds: def.duration,
     spawns: mapSpawns(def.map),
     hint,
+    ...(c.env.ADMIN ? { waitMs: DEV_QUEUE_MS } : {}),
   };
   const ns = c.env.QUEUES;
   const stub = ns.get(ns.idFromName(`${hint ?? 'any'}:${def.id}`));

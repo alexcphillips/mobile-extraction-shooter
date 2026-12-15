@@ -5,9 +5,13 @@ import { app } from '../index';
 import { profileResponse } from '../profiles';
 import { endFromServer } from '../raids';
 
+let nextIp = 1;
+
 /** A signed-in (or not) client for tests: requests to the app with a cookie jar of one. */
 export class TestClient {
   cookie = '';
+  /** Its own IP, as each player has (the sign-up and login limits count by IP, T2). */
+  ip = `10.0.${(nextIp >> 8) & 255}.${nextIp++ & 255}`;
 
   constructor(
     readonly env: Env,
@@ -19,6 +23,7 @@ export class TestClient {
     const end = method === 'POST' && /^\/raids\/([^/]+)\/end$/.exec(path);
     if (end) return this.endFromServer(decodeURIComponent(end[1]!), json);
     const headers: Record<string, string> = {};
+    headers['cf-connecting-ip'] = this.ip;
     if (this.cookie) headers.cookie = this.cookie;
     if (json !== undefined) headers['content-type'] = 'application/json';
     const res = await app.request(

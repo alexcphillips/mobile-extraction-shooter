@@ -80,15 +80,17 @@ import {
 import { itemPortrait } from '../render/item-portrait';
 import { refKey, type InventoryController, type OpenBag } from './inventory-controller';
 import { ItemDetails } from './item-details';
+import { InventoryTile } from './kit/item-tile';
 import { modChips } from './stat-bars';
 import { MapTab } from './map-tab';
+import { formatMoney } from './money';
 import type { RaidContext } from './raid';
 import { RaidQuests } from './raid-quests';
 import { CATEGORIES, type Category } from './stash-search';
 import { CategoryIcon } from './category-icons';
 import { favorites, holdsFavorite, toggleFavorite } from './favorites';
 import { settings } from '../settings';
-import { LOADOUT_SPLIT, sectionBoxes } from './inventory-layout';
+import { LOADOUT_SPLIT, PANEL_CHROME, sectionBoxes } from './inventory-layout';
 import { ZONE_COLORS, zoneColor } from '../hud/vitals';
 import { RARITY_COLORS, colorOf, tileName } from './levels';
 
@@ -411,13 +413,27 @@ export function Inventory({ inv, version }: Props): ReactNode {
           <Panel
             className="inv-gear"
             width={layout.merged ? layout.gear : layout.gear + LOADOUT_SPLIT + layout.carried}
-            foot={stashSearch?.gearFoot}
+            foot={
+              // In the stash, Pack Mags sits by Quick equip, so the bar above stays as low
+              // as the stash's beside it (UI-4); a raid has no bar along the bottom.
+              stashSearch && (
+                <>
+                  <PackButton inv={inv} />
+                  {stashSearch.gearFoot}
+                </>
+              )
+            }
             head={
               <>
-                <Worth n={gearWorth(ctx.items, ctx.player.gear)} label="Gear Value" full />
-                <Load kg={gearWeight(ctx.items, ctx.player.gear)} />
+                {/* On a phone the bar fits the column: the sum compact, the weight bare. */}
+                <Worth
+                  n={gearWorth(ctx.items, ctx.player.gear)}
+                  label={layout.merged ? 'Gear' : 'Gear Value'}
+                  full={!layout.merged}
+                />
+                <Load kg={gearWeight(ctx.items, ctx.player.gear)} bare={layout.merged} />
                 <span className="inv-panel-fill" />
-                <PackButton inv={inv} />
+                {!stashSearch && <PackButton inv={inv} />}
                 {/* Not in the stash (2026-11-09, the user's call); still in a raid. */}
                 {!ctx.stash && (
                   <button
@@ -611,7 +627,8 @@ function Panel({
   children: ReactNode;
 }): ReactNode {
   return (
-    <section className={`inv-panel ${className}`}>
+    // As wide as its content, so a long title bar wraps rather than widening the column.
+    <section className={`inv-panel ${className}`} style={{ width: width + PANEL_CHROME }}>
       {(title || head) && (
         <header className="inv-panel-head">
           {title && <h2>{title}</h2>}
@@ -638,8 +655,8 @@ export function Worth({
   full?: boolean;
 }): ReactNode {
   return (
-    <span className="inv-worth" title={`${label} ${n.toLocaleString()}`}>
-      {label} <b>{full ? n.toLocaleString('en') : COMPACT.format(n)}</b>
+    <span className="inv-worth" title={`${label} ${formatMoney(n)}`}>
+      {label} <b>{formatMoney(n, { compact: !full })}</b>
     </span>
   );
 }
@@ -648,7 +665,7 @@ export function Worth({
  * What you carry against the weight thresholds (BW-3): against WEIGHT.from while it
  * doesn't slow you, then against WEIGHT.heavy, amber while slowed and red with no sprint.
  */
-function Load({ kg }: { kg: number }): ReactNode {
+function Load({ kg, bare = false }: { kg: number; bare?: boolean }): ReactNode {
   const level = !canSprint(kg) ? 'over' : kg > WEIGHT.from ? 'slow' : '';
   const limit = kg > WEIGHT.from ? WEIGHT.heavy : WEIGHT.from;
   const title =
@@ -656,12 +673,11 @@ function Load({ kg }: { kg: number }): ReactNode {
     `down to ×${WEIGHT.slowest} at ${WEIGHT.heavy} kg; over ${WEIGHT.heavy} kg you can't sprint.`;
   return (
     <span className={`inv-worth inv-load ${level}`} title={title}>
-      Weight <b>{kg.toFixed(1)}</b> / {limit} kg
+      {!bare && 'Weight '}
+      <b>{kg.toFixed(1)}</b> / {limit} kg
     </span>
   );
 }
-
-const COMPACT = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 
 /**
  * What a vendor would pay for everything a character has on them: the gear slots, pockets,
@@ -710,8 +726,8 @@ function HoverCard({ inv, hover }: { inv: InventoryController; hover: Hover }): 
       {state && <span>{hoverState(def, state)}</span>}
       <span>
         {no && item.grid?.items.length
-          ? `Sells for ${sellPrice(items, item).toLocaleString()} once empty`
-          : (no ?? `Sells for ${sellPrice(items, item).toLocaleString()}`)}
+          ? `Sells for ${formatMoney(sellPrice(items, item))} once empty`
+          : (no ?? `Sells for ${formatMoney(sellPrice(items, item))}`)}
       </span>
     </div>
   );
@@ -866,7 +882,7 @@ function SellButton({ inv, at, item }: { inv: InventoryController; at: ItemRef; 
   const { items, sell } = inv.ctx;
   const why = 'slot' in at && at.slot === 'knife' ? 'Always kept' : cantSell(items, item);
   if (why) return <span className="inv-bar-info">{why}</span>;
-  const price = sellPrice(items, item).toLocaleString();
+  const price = formatMoney(sellPrice(items, item));
   return (
     <ConfirmButton
       label={`Sell · ${price}`}
@@ -884,7 +900,7 @@ function SellButton({ inv, at, item }: { inv: InventoryController; at: ItemRef; 
 function SellBar({ inv }: { inv: InventoryController }): ReactNode {
   const { items, sell } = inv.ctx;
   const picked = inv.picked();
-  const total = sellTotal(items, picked).toLocaleString();
+  const total = formatMoney(sellTotal(items, picked));
   const n = picked.length;
   return (
     <>
@@ -1365,17 +1381,15 @@ function Ground({ inv }: { inv: InventoryController }): ReactNode {
           const def = itemDef(ctx.items, g.item.item);
           const [sw, sh] = itemSize(ctx.items, g.item);
           return (
-            <div
+            <InventoryTile
               key={ref.ground}
-              className={`inv-item${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}${inv.isOpenBag(ref) ? ' open' : ''}${holdsFavorite(g.item, favs) ? ' favorite' : ''}`}
+              {...tileProps(ctx.items, g.item, def, sw, sh, cell)}
+              favorite={holdsFavorite(g.item, favs)}
+              className={`inv-item${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}${inv.isOpenBag(ref) ? ' open' : ''}`}
               data-ref={JSON.stringify(ref)}
               data-gun={def.type === 'weapon' || isMagazine(def) ? JSON.stringify(ref) : undefined}
               data-armor={armorOf(def) ? JSON.stringify(ref) : undefined}
-              style={{
-                width: sw * cell,
-                height: sh * cell,
-                background: tintOf(def),
-              }}
+              style={{ width: sw * cell, height: sh * cell }}
               onContextMenu={(e) => {
                 e.preventDefault();
                 inv.inspect(ref);
@@ -1395,10 +1409,7 @@ function Ground({ inv }: { inv: InventoryController }): ReactNode {
               }
             >
               <ItemArt items={ctx.items} item={g.item} def={def} cell={cell} />
-              <ItemLabel items={ctx.items} item={g.item} def={def} />
-              {g.item.found && <span className="inv-item-found">✓</span>}
-              {holdsFavorite(g.item, favs) && <span className="inv-item-star">★</span>}
-            </div>
+            </InventoryTile>
           );
         })}
         {!near.length && (
@@ -1454,12 +1465,14 @@ function CharacterGrids({
           {/* Not in the stash (2026-11-09, the user's call); still in a raid. */}
           {!inv.ctx.stash && <h3>Kept if you die</h3>}
           <div className="inv-holder">
-            <VaultSlot items={inv.ctx.items} />
+            <VaultSlot items={inv.ctx.items} cell={inv.cell} />
             <GridView inv={inv} gref={{ owner, grid: 'vault' }} grid={g.vault} />
           </div>
         </div>
       )}
-      {vault && !!g.quest?.length && <QuestPouch items={inv.ctx.items} pouch={g.quest} />}
+      {vault && !!g.quest?.length && (
+        <QuestPouch items={inv.ctx.items} pouch={g.quest} cell={inv.cell} />
+      )}
     </>
   );
 }
@@ -1469,7 +1482,15 @@ function CharacterGrids({
  * every grid, shown only. They can't be moved, dropped, sold or vaulted; a banked one is
  * kept on a death, a new one only once you get out with it.
  */
-function QuestPouch({ items, pouch }: { items: ItemDb; pouch: readonly QuestStack[] }): ReactNode {
+function QuestPouch({
+  items,
+  pouch,
+  cell,
+}: {
+  items: ItemDb;
+  pouch: readonly QuestStack[];
+  cell: number;
+}): ReactNode {
   return (
     <div className="inv-section">
       <h3>Quest items</h3>
@@ -1479,18 +1500,17 @@ function QuestPouch({ items, pouch }: { items: ItemDb; pouch: readonly QuestStac
           const def = itemDef(items, s.item);
           return (
             <div key={`${s.item}/${s.banked ? 'b' : 'n'}`} className="inv-slot">
-              <div
+              <InventoryTile
+                {...tileProps(items, item, def, SLOT_CELLS, SLOT_CELLS, cell)}
                 className="inv-item"
                 title={
                   s.banked
                     ? `${def.name}: banked, kept if you die until it's used`
                     : `${def.name}: get out with it to bank it; lost if you die`
                 }
-                style={{ background: tintOf(def) }}
               >
                 <ItemArt items={items} item={item} def={def} />
-                <ItemLabel items={items} item={item} def={def} />
-              </div>
+              </InventoryTile>
               <span className={`inv-pouch-tag ${s.banked ? 'banked' : ''}`}>
                 {s.banked ? 'Banked' : 'Get out with it'}
               </span>
@@ -1506,20 +1526,19 @@ function QuestPouch({ items, pouch }: { items: ItemDb; pouch: readonly QuestStac
  * The vault, shown as VAULT_ITEM equipped beside its grid (the user's call, 2026-11-06).
  * Only shown: it has no ref, so it can't be dragged, selected, sold or taken off.
  */
-function VaultSlot({ items }: { items: ItemDb }): ReactNode {
+function VaultSlot({ items, cell }: { items: ItemDb; cell: number }): ReactNode {
   const item: Item = { item: VAULT_ITEM, count: 1 };
   const def = itemDef(items, VAULT_ITEM);
   return (
     <div className="inv-slots">
       <div className="inv-slot">
-        <div
+        <InventoryTile
+          {...tileProps(items, item, def, SLOT_CELLS, SLOT_CELLS, cell)}
           className="inv-item"
           title="Your vault: always equipped"
-          style={{ background: tintOf(def) }}
         >
           <ItemArt items={items} item={item} def={def} />
-          <ItemLabel items={items} item={item} def={def} />
-        </div>
+        </InventoryTile>
       </div>
     </div>
   );
@@ -1578,15 +1597,23 @@ function Slots({
               </span>
             )}
             {item && def && ref && (
-              <div
-                className={`inv-item${inHand ? ' in-hand' : ''}${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}${holdsFavorite(item, favs, shown) ? ' favorite' : ''}`}
+              <InventoryTile
+                {...tileProps(
+                  inv.ctx.items,
+                  item,
+                  def,
+                  WIDE.has(slot) ? SLOT_CELLS * 2 : SLOT_CELLS,
+                  SLOT_CELLS,
+                  inv.cell,
+                )}
+                favorite={holdsFavorite(item, favs, shown)}
+                className={`inv-item${inHand ? ' in-hand' : ''}${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}`}
                 data-ref={JSON.stringify(ref)}
-                title={inHand ? 'In hand' : undefined}
+                title={inHand ? 'In hand' : def.name}
                 data-gun={
                   def.type === 'weapon' || isMagazine(def) ? JSON.stringify(ref) : undefined
                 }
                 data-armor={armorOf(def) ? JSON.stringify(ref) : undefined}
-                style={{ background: tintOf(def) }}
                 onContextMenu={(e) => {
                   e.preventDefault();
                   inv.inspect(ref);
@@ -1606,10 +1633,7 @@ function Slots({
                 }
               >
                 <ItemArt items={inv.ctx.items} item={item} def={def} />
-                <ItemLabel items={inv.ctx.items} item={item} def={def} />
-                {item.found && <span className="inv-item-found">✓</span>}
-                {holdsFavorite(item, favs, shown) && <span className="inv-item-star">★</span>}
-              </div>
+              </InventoryTile>
             )}
           </div>
         );
@@ -1660,9 +1684,11 @@ function GridView({
     const h = g.rotated ? size[0] : size[1];
     const ref: ItemRef = { ...gref, index, item: g.item.item };
     return (
-      <div
+      <InventoryTile
         key={index}
-        className={`inv-item${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}${inv.isOpenBag(ref) ? ' open' : ''}${hit && !hit(g.item) ? ' dimmed' : ''}${holdsFavorite(g.item, favs) ? ' favorite' : ''}`}
+        {...tileProps(inv.ctx.items, g.item, def, w, h, cell)}
+        favorite={holdsFavorite(g.item, favs)}
+        className={`inv-item${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}${inv.isOpenBag(ref) ? ' open' : ''}${hit && !hit(g.item) ? ' dimmed' : ''}`}
         data-ref={JSON.stringify(ref)}
         data-gun={def.type === 'weapon' || isMagazine(def) ? JSON.stringify(ref) : undefined}
         data-armor={armorOf(def) ? JSON.stringify(ref) : undefined}
@@ -1671,8 +1697,6 @@ function GridView({
           top: (g.y - oy) * cell,
           width: w * cell,
           height: h * cell,
-          background: tintOf(def),
-          ['--lines' as string]: nameLines(h, cell),
         }}
         onContextMenu={(e) => {
           e.preventDefault();
@@ -1694,10 +1718,7 @@ function GridView({
         }}
       >
         <ItemArt items={inv.ctx.items} item={g.item} def={def} cell={cell} rotated={g.rotated} />
-        <ItemLabel items={inv.ctx.items} item={g.item} def={def} />
-        {g.item.found && <span className="inv-item-found">✓</span>}
-        {holdsFavorite(g.item, favs) && <span className="inv-item-star">★</span>}
-      </div>
+      </InventoryTile>
     );
   };
   if (!grid.sections) {
@@ -1804,47 +1825,33 @@ function tintOf(def: ItemDef): string {
 // Scratch for a gun's magazine size with its attachments.
 const gunStats = createWeaponStats();
 
+/** A gear slot's height in cells, and a normal slot's width (a primary's is twice it). */
+const SLOT_CELLS = 2;
+
 /**
- * What a tile shows: its name, and bottom right a badge (a stack's count, durability…).
- * Every count or amount goes bottom right, in that one badge (the user's rule, 2026-11-09).
- * A gun shows the caliber it takes under its name, without dots (5.56x45 reads 556x45),
- * and loaded/capacity in the corner, larger; rigs and backpacks show only their name.
+ * What a tile shows (the kit's InventoryTile): its name, and bottom right one badge (a
+ * stack's count, durability…). Every count or amount goes bottom right, in that one badge
+ * (the user's rule, 2026-11-09). A gun shows the caliber it takes under its name where the
+ * tile has a second line, without dots (5.56x45 reads 556x45), and loaded/capacity in the
+ * corner, larger where there's room; rigs and backpacks show only their name.
  */
-function ItemLabel({ items, item, def }: { items: ItemDb; item: Item; def: ItemDef }): ReactNode {
+function tileProps(items: ItemDb, item: Item, def: ItemDef, w: number, h: number, cell: number) {
+  const base = { name: def.name, shortName: def.shortName, w, h, cell, rarity: colorOf(def) };
   if (def.type === 'weapon') {
     const capacity = weaponStats(items, item as WeaponState, gunStats).magazine;
-    return (
-      <>
-        <span className="inv-item-name">
-          {tileName(def)}
-          <span className="inv-item-ammo">{caliberOf(items, def).replaceAll('.', '')}</span>
-        </span>
-        <span className="inv-item-badge inv-item-mag">
-          {item.mag ?? 0}/{capacity}
-        </span>
-      </>
-    );
+    return {
+      ...base,
+      sub: caliberOf(items, def).replaceAll('.', ''),
+      count: `${item.mag ?? 0}/${capacity}`,
+      big: true,
+      found: item.found,
+    };
   }
-  if (isMagazine(def)) {
-    // How full it is (MG-1).
-    return (
-      <>
-        <span className="inv-item-name">{tileName(def)}</span>
-        <span className="inv-item-badge inv-item-mag">
-          {item.mag ?? 0}/{def.capacity}
-        </span>
-      </>
-    );
-  }
+  // How full a magazine is (MG-1).
+  if (isMagazine(def))
+    return { ...base, count: `${item.mag ?? 0}/${def.capacity}`, found: item.found };
   // No level tag on ammo and armor tiles (2026-11-09): the tile's rarity color says it.
-  return (
-    <>
-      <span className="inv-item-name">{tileName(def)}</span>
-      <span className={armorOf(def) ? 'inv-item-badge inv-item-light' : 'inv-item-badge'}>
-        {carrierBadge(items, item, def) ?? badge(item, def)}
-      </span>
-    </>
-  );
+  return { ...base, count: carrierBadge(items, item, def) ?? badge(item, def), found: item.found };
 }
 
 /**
@@ -1854,16 +1861,6 @@ function ItemLabel({ items, item, def }: { items: ItemDb; item: Item; def: ItemD
 function cellsInside(def: Extract<ItemDef, { type: 'container' }>): number {
   if (!def.sections) return def.grid[0] * def.grid[1];
   return def.sections.reduce((n, s) => n + s.size[0] * s.size[1], 0);
-}
-
-/**
- * How many whole lines of its name a tile this many cells tall has room for above its
- * badges, so a line is never half hidden (fonts as in style.css, by the cell size).
- */
-function nameLines(cellsHigh: number, cell: number): number {
-  const line = Math.min(9, cell * 0.26) * 1.1;
-  const badges = Math.min(10, cell * 0.27) + 1;
-  return Math.max(1, Math.floor((cellsHigh * cell - 2 - badges) / line));
 }
 
 /** A tile's badge in words, for the hover card: "Durability 40/40", "12 cells", "2/2 uses". */

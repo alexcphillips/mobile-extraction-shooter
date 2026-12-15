@@ -15,6 +15,7 @@ import {
   canReach,
   gridOf,
   lootInSight,
+  containerInReach,
   placeLootContainers,
   type InventoryAction,
   type LootContainer,
@@ -351,12 +352,12 @@ describe('looting', () => {
   it('reaches a body as far as it lies from its feet', () => {
     const { c, enemy } = setup();
     enemy.x = 3;
-    expect(bodyInReach(c, enemy)).toBe(true);
+    expect(bodyInReach(c, enemy, null)).toBe(true);
     enemy.x = LOOT_REACH + BODY_RADIUS + 0.1;
-    expect(bodyInReach(c, enemy)).toBe(false);
+    expect(bodyInReach(c, enemy, null)).toBe(false);
     enemy.x = 1;
     enemy.y = LOOT_REACH + 0.1;
-    expect(bodyInReach(c, enemy)).toBe(false);
+    expect(bodyInReach(c, enemy, null)).toBe(false);
   });
 
   it('only reaches dead bodies and containers within reach', () => {
@@ -412,6 +413,76 @@ describe('looting', () => {
     expect(lootInSight(walled, c, 0.5, 0.5, 0)).toBe(true);
     // On the counter's top: the hit just short of it is what it rests on.
     expect(lootInSight(walled, c, 0, 0.9, -1.2)).toBe(true);
+  });
+
+  describe('in sight (C21)', () => {
+    /** A wall at x 1 over z from..to, and a crate (box 1) just past it, in reach of c at 0, 0. */
+    const behind = (from: number, to: number) => {
+      const walled = new CollisionWorld({
+        terrain: { minX: -8, minZ: -8, cellSize: 4, cols: 4, rows: 4, heights: Array(25).fill(0) },
+        boxes: [
+          { x: 1, y: 1.3, z: (from + to) / 2, hx: 0.05, hy: 1.3, hz: (to - from) / 2, yaw: 0 },
+          { x: 1.8, y: 0.5, z: 0, hx: 0.4, hy: 0.5, hz: 0.4, yaw: 0 },
+        ],
+        ramps: [],
+        ladders: [],
+      });
+      const { state, c, crate, box } = setup();
+      Object.assign(crate, { x: 1.8, z: 0, shape: { solids: [1], hx: 0.4, hz: 0.4, yaw: 0 } });
+      addItem(items, crate.grid, { item: 'watch', count: 1 });
+      return { walled, state, c, crate, box };
+    };
+
+    it("doesn't loot a container through a wall, in reach as it is", () => {
+      const { walled, state, c, crate, box } = behind(-3, 3);
+      expect(containerInReach(c, crate, null)).toBe(true);
+      expect(containerInReach(c, crate, walled)).toBe(false);
+      expect(gridOf(state, c, { owner: box, grid: 'loot' }, walled)).toBeNull();
+      const take: InventoryAction = {
+        type: 'quick',
+        from: { owner: box, grid: 'loot', index: 0, item: 'watch' },
+        to: self,
+      };
+      expect(applyInventory(state, c, items, take, walled)).toBe(false);
+      expect(crate.grid.items).toHaveLength(1);
+    });
+
+    it('loots one half behind a wall, as the prompt offers it by the part in sight', () => {
+      const { walled, state, c, crate, box } = behind(-3, 0.1);
+      expect(containerInReach(c, crate, walled)).toBe(true);
+      expect(gridOf(state, c, { owner: box, grid: 'loot' }, walled)).toBe(crate.grid);
+    });
+
+    it("doesn't loot a body through a wall", () => {
+      const { walled, c } = behind(-3, 3);
+      const { enemy } = setup();
+      enemy.x = 1.6;
+      enemy.z = 0;
+      expect(bodyInReach(c, enemy, null)).toBe(true);
+      expect(bodyInReach(c, enemy, walled)).toBe(false);
+    });
+  });
+
+  it('gives a watch to the first of two players taking it on one tick; the other is told it went (C21)', () => {
+    const { state, c, crate, box } = setup();
+    const other = spawnCharacter(state, world, 0.5, 0.5);
+    equip(other, items, 'backpack', createItem(items, 'backpack'));
+    addItem(items, crate.grid, { item: 'watch', count: 1 });
+    const take: InventoryAction = {
+      type: 'quick',
+      from: { owner: box, grid: 'loot', index: 0, item: 'watch' },
+      to: self,
+    };
+    step(state, world, items, {
+      [c.id]: { ...stand, inventory: [take] },
+      [other.id]: { ...stand, inventory: [take] },
+    });
+    const told = state.events.filter((e) => e.type === 'inventory');
+    expect(told).toEqual([
+      { type: 'inventory', by: c.id, ok: true },
+      { type: 'inventory', by: other.id, ok: false, gone: true },
+    ]);
+    expect(crate.grid.items).toHaveLength(0);
   });
 
   it('refuses an action whose item has moved since it was sent', () => {
@@ -616,7 +687,7 @@ describe('looting', () => {
     const now = { index: worn.grid.items.findIndex((g) => g.item === mid), item: 'backpack' };
     const deep = { ...now, inside: { index: 1, item: 'rig' } };
     const deepRef = { owner: self, grid: 'backpack', inside: deep } as const;
-    expect(gridOf(state, c, deepRef)).toBe(rig.grid);
+    expect(gridOf(state, c, deepRef, null)).toBe(rig.grid);
     // A double-tap into the open one goes there, not into a gear slot.
     placeAt(items, crate.grid, createItem(items, 'bandage'), 0, 0, false);
     const bandage = { owner: box, grid: 'loot', index: 0, item: 'bandage' } as const;
@@ -1329,7 +1400,7 @@ describe('looting', () => {
     const at = (x: number, z: number): boolean => {
       p.x = x;
       p.z = z;
-      return canReach(state, p, owner);
+      return canReach(state, p, owner, null);
     };
     // By its end, 4 m from its middle; and 2 m off its side.
     expect(at(0, 4.5)).toBe(true);

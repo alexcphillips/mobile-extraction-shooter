@@ -1,3 +1,4 @@
+import type { RaidDef } from '@mes/shared';
 import { raidDefs } from './content';
 import type { Env } from './env';
 
@@ -25,9 +26,12 @@ export async function raidSwitches(db: D1Database): Promise<Map<string, boolean>
  * The raids that can't be started now, by id: those switched off, and maps still being
  * built (`dev`) unless switched on. On the dev server those are open anyway.
  */
-export async function closedRaids(env: Pick<Env, 'DB' | 'ADMIN'>): Promise<string[]> {
+export async function closedRaids(
+  env: Pick<Env, 'DB' | 'ADMIN'>,
+  defs: readonly RaidDef[] = raidDefs(),
+): Promise<string[]> {
   const switches = await raidSwitches(env.DB);
-  return raidDefs()
+  return defs
     .filter((r) => !r.offline && !(switches.get(r.id) ?? (!r.dev || env.ADMIN === '1')))
     .map((r) => r.id);
 }

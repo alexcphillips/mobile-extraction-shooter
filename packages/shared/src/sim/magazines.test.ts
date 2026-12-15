@@ -182,12 +182,12 @@ describe('magazines in the inventory', () => {
     expect(loaded).toMatchObject({ mag: 20, loaded: 'round' });
     expect(c.gear.rig!.grid.items[1]!.item.count).toBe(10);
     // Full; and another round type needs it emptied first.
-    expect(loadKind(state, c, items, m, rounds, false)).toBeNull();
+    expect(loadKind(state, c, items, m, rounds, false, null)).toBeNull();
     loaded.mag = 10;
-    expect(loadKind(state, c, items, m, ap, false)).toBeNull();
+    expect(loadKind(state, c, items, m, ap, false, null)).toBeNull();
     expect(act({ type: 'unload', gun: m }, true)).toBe(true);
     expect(loaded.mag).toBeUndefined();
-    expect(loadKind(state, c, items, m, ap, false)).toBe('load');
+    expect(loadKind(state, c, items, m, ap, false, null)).toBe('load');
   });
 
   it("a magazine's rounds count when it's sold", () => {

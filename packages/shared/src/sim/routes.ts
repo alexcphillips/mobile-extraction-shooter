@@ -614,11 +614,14 @@ export function lootGrids(state: SimState, key: string): Grid[] {
   return [g.pockets, g.rig?.grid, g.backpack?.grid].filter((x): x is Grid => !!x);
 }
 
-/** Whether c is close enough to a loot target to search it. */
+/**
+ * Whether c is close enough to a loot target to search it. The AI walks up to it on the nav
+ * grid, so no sight test (the world's null): only players' looting is checked for walls.
+ */
 export function lootInReach(state: SimState, c: Character, t: LootTarget): boolean {
   if (t.key.startsWith('c:')) {
     const l = lootContainerById(state, t.key.slice(2));
-    return !!l && containerInReach(c, l);
+    return !!l && containerInReach(c, l, null);
   }
   const e = entityById(state, Number(t.key.slice(2)));
   return !!e && Math.hypot(e.x - c.x, e.z - c.z) <= 2 && Math.abs(e.y - c.y) <= 2;

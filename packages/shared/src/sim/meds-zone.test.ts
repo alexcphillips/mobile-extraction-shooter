@@ -91,8 +91,8 @@ describe('meds on a chosen zone (body picker, 2026-11-15)', () => {
     c.health.bleeding[HEAD] = true;
     c.health.bleeding[LEFT_ARM] = true;
     const use = treatmentsFor(c, items, LEFT_ARM)[0]!;
-    updateMedUse(state, c, items, { use } as never);
-    for (let t = 0; t < 2.1; t += TICK_SECONDS) updateMedUse(state, c, items, undefined);
+    updateMedUse(state, c, items, { use } as never, null);
+    for (let t = 0; t < 2.1; t += TICK_SECONDS) updateMedUse(state, c, items, undefined, null);
     expect(c.health.bleeding[LEFT_ARM]).toBe(false);
     expect(c.health.bleeding[HEAD]).toBe(true);
   });

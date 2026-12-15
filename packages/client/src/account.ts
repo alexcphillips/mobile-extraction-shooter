@@ -28,6 +28,7 @@ const MESSAGES: Partial<Record<ApiErrorCode | 'offline', string>> = {
   'wrong-login': 'Wrong username or password.',
   'username-taken': 'That username is taken.',
   locked: 'Too many wrong passwords. Try again in a few minutes.',
+  'too-many': 'Too many tries in a short time. Wait a minute and try again.',
   'signed-out': 'You were signed out. Sign in again.',
   offline: "Can't reach the server. Check your connection.",
 };

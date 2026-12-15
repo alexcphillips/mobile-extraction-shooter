@@ -1,0 +1,408 @@
+/* The menu shell and the stash page (ui/main-menu.tsx, the stash beside the inventory). */
+
+/* The main menu between raids (ui/main-menu.tsx), over the empty scene, and the stash
+   page, which is the raid screen's inventory beside the stash. Settings (#ui) open over
+   it, being later in the page. */
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+}
+
+#menu[hidden] {
+  display: none;
+}
+
+body:has(#menu:not([hidden])):not(:has(#layout-bar))
+  :is(#hud, #ammo, #controls, #settings-button, #vitals) {
+  display: none;
+}
+
+/* The layout editor, opened from settings over the menu, shows the controls instead. */
+body:has(#layout-bar) #menu {
+  display: none;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background:
+    radial-gradient(
+      ellipse at 70% 0%,
+      color-mix(in srgb, var(--line-strong) 30%, transparent),
+      transparent 60%
+    ),
+    var(--bg);
+  color: var(--text);
+  font:
+    var(--fs-title)/1.35 system-ui,
+    -apple-system,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.menu button {
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: linear-gradient(to bottom, var(--line), var(--cell-line));
+  color: inherit;
+  font: inherit;
+}
+
+@media (hover: hover) {
+  .menu button:not(:disabled):hover {
+    border-color: var(--dim);
+  }
+}
+
+.menu button:disabled {
+  opacity: 0.45;
+}
+
+.menu-notice {
+  margin: 0 0 6px;
+  max-width: 560px;
+  color: var(--accent);
+}
+
+.stash {
+  background:
+    radial-gradient(
+      ellipse at 70% 0%,
+      color-mix(in srgb, var(--line-strong) 30%, transparent),
+      transparent 60%
+    ),
+    var(--bg);
+}
+
+/*
+ * Stash page tabs and the next page's +, down the right of the grid (UX-3, 2026-11-08),
+ * staying in view under the search box while the page scrolls. PAGE_TABS in
+ * ui/inventory-layout.ts is this strip's width and the gap before it.
+ */
+.stash-paged {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.stash-pages {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  width: 28px;
+}
+
+.raid .stash-pages button {
+  min-width: 28px;
+  height: 32px;
+  padding: 0 6px;
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+
+.raid .stash-pages button.stash-page.active {
+  border-color: var(--accent);
+  background: var(--line);
+  color: var(--accent);
+}
+
+/* Dragging an item onto a page's tab puts it in that page. */
+.raid .stash-pages button.stash-page.drop-ok {
+  background: color-mix(in srgb, var(--gain) 35%, var(--bg));
+  outline: 2px solid var(--gain);
+}
+
+.raid .stash-pages button.stash-page.drop-bad {
+  outline: 2px solid var(--danger);
+}
+
+/* Searching: how many are found on each page, on its tab. */
+.raid .stash-pages button.stash-page.no-hits {
+  opacity: 0.45;
+}
+
+/* Category pages (H4) sit apart below the bought pages and the next page's button. */
+.raid .stash-pages button.stash-cat {
+  margin-top: 6px;
+}
+
+.raid .stash-pages button.stash-cat ~ button.stash-cat {
+  margin-top: 0;
+}
+
+.raid .stash-pages button.stash-cat svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The count goes under the page's number, so the tab stays the strip's width. */
+.raid .stash-pages button.stash-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.stash-page-hits {
+  color: var(--gain);
+  font-size: var(--fs-tag);
+}
+
+.stash-used {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.stash-sort {
+  position: relative;
+}
+
+.raid .stash-sort > button {
+  height: 24px;
+  padding: 0 8px;
+  font-size: var(--fs-meta);
+}
+
+.stash-sort-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  min-width: 110px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--cell-bg);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+}
+
+.raid .stash-sort-menu button {
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .raid .stash-sort-menu button:hover {
+    background: var(--line);
+  }
+}
+
+.stash-auto-sort {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 6px 10px 4px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+
+.stash-auto-sort input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* Above the page, and stays in view while the stash scrolls under it. */
+.stash-search {
+  position: sticky;
+  top: -8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -8px 0 6px;
+  padding: 8px 0 4px;
+  background: var(--panel);
+}
+
+.stash-search-row {
+  display: flex;
+  flex: 0 1 130px;
+  align-items: center;
+  gap: 4px;
+  min-width: 90px;
+}
+
+/* The kinds of item to show (the vendors page); scrolls sideways if the column is narrow. */
+.stash-chips {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.raid .stash-chips button {
+  flex: none;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 12px;
+  font-size: var(--fs-label);
+}
+
+/*
+ * The stash's kinds of item, a column of icons down the left of its page (2026-11-09), on
+ * a phone too: STASH_CHIPS wide in inventory-layout.ts with the gap after it.
+ */
+.stash-kinds {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 30px;
+}
+
+/* Squares (2026-11-09, the user's call), as wide as the column. */
+.raid .stash-kinds button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 4px;
+}
+
+.stash-kinds svg {
+  width: 18px;
+  height: 18px;
+}
+
+/*
+ * On a phone the stash's right edge has no scrollbar to leave room for (they float over
+ * the content), so the page tabs sit right against the panel's edge (2026-11-09, the
+ * user's call).
+ */
+@media not ((hover: hover) and (pointer: fine)) {
+  .inv-loot.is-stash .inv-panel-body {
+    padding-right: 0;
+  }
+}
+
+/*
+ * A thin bar along a panel's bottom (2026-11-09, the user's call: the stash's sort and
+ * sell), outside its scrolling body so it stays put.
+ */
+.inv-panel-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(to bottom, var(--raised), var(--panel));
+}
+
+.raid .inv-panel-foot button {
+  height: 22px;
+  padding: 0 10px;
+  font-size: var(--fs-meta);
+}
+
+/* From the bottom bar, the sort menu opens upward. */
+.inv-panel-foot .stash-sort-menu {
+  top: auto;
+  bottom: calc(100% + 4px);
+  left: 0;
+  right: auto;
+}
+
+/* Quick equip, along the equipment panel's bottom in the stash (2026-11-09). */
+.raid .inv-panel-foot .stash-quick-equip {
+  flex: 1;
+}
+
+/* A message over the stash that goes by itself: quick equip's "Stash full". */
+.raid .stash-toast {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 40px);
+  max-width: min(520px, calc(100% - 32px));
+  height: auto;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--cell-bg) 96%, transparent);
+  color: var(--text);
+  font-size: var(--fs-body);
+  transform: translateX(-50%);
+}
+
+/*
+ * The stash's title bar, shorter than the other panels' (2026-11-09, the user's call); the
+ * loadout's beside it the same, now its Pack Mags is in the bar below (UI-4).
+ */
+.inv-loot.is-stash .inv-panel-head,
+.stash .inv-gear .inv-panel-head {
+  min-height: 0;
+  padding-block: 2px;
+}
+
+/* 16px or more, or iOS zooms in on focus. The page's user-select: none would stop typing. */
+.stash-search input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  outline: none;
+  appearance: none;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-input);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.stash-search input:focus {
+  border-color: var(--accent);
+}
+
+/* The box has its own clear button. */
+.stash-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.raid .stash-search-row button {
+  flex: none;
+  min-height: 30px;
+  padding: 0 10px;
+}
+
+.inv-item.dimmed {
+  opacity: 0.22;
+}
+
+/* Selling from the stash: a second tap confirms. */
+.inv-bar button.confirm {
+  background: var(--gain);
+  color: var(--accent-ink);
+}

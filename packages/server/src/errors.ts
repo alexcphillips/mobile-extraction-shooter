@@ -8,6 +8,7 @@ export const STATUS = {
   'username-taken': 409,
   'wrong-login': 401,
   locked: 429,
+  'too-many': 429,
   'in-raid': 409,
   'raid-over': 409,
   'raid-closed': 409,

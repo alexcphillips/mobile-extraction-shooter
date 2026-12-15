@@ -57,10 +57,11 @@ const PLATING_BONES: Record<BodyBone, string> = {
 /** The worn gear slots, in the order they're built. */
 const WORN = ['helmet', 'armor', 'rig', 'backpack'] as const;
 
+/** A slate top over coyote pants: apart in shade and hue, so they read apart at 15 m. */
 export const DEFAULT_OUTFIT: Outfit = {
   skin: '#c99a78',
-  top: '#5d6670',
-  bottom: '#3f4650',
+  top: '#4f5963',
+  bottom: '#6f6753',
   hands: '#3b3530',
   feet: '#2e2a26',
 };

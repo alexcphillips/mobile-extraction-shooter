@@ -2,24 +2,26 @@
 
 The conventions every screen outside the raid follows. The style is the main menu's (*user's call*): dark panels with hairline borders, one amber accent, uppercase tracked labels, flat fills. This guide is the legend; read it before building or changing a screen, and check the result with the `look` skill on phone (`--phone`) and PC.
 
-Until the tokens exist (roadmap UI-2), the values below are the spec. After that the token block in [style.css](../packages/client/src/style.css) is the source and this guide only names the tokens.
+The game's stylesheets are in [styles/](../packages/client/src/styles/): [tokens.css](../packages/client/src/styles/tokens.css) holds the values, then one file per screen, then `kit.css` for the shared pieces, all imported in cascade order by `index.css`. A new screen gets its own file and a line in `index.css`. This guide names the tokens and says what each is for. `node scripts/ui-check.mjs` lists any raw color, font size or unnamed media query outside the token block (the raid HUD is marked off until UI-11); a real exception goes in `scripts/uikit/ui-check-keep.json` with its reason.
 
 ## Rules
 
 ### Color roles
 Each color has one meaning. Never use a role's color for anything else, and never mark a meaning without its color.
 
-| Role | Value | Means | Never |
+| Role | Token | Means | Never |
 |---|---|---|---|
-| accent | `#e3a33a`, ink `#1d1404` | selected, or the screen's main action | money, levels, decoration |
-| money | text color, the `$` in muted | an amount of money | amber, red |
-| danger | `#e5533f` | loss, damage, errors, destructive confirms | prices you can't afford, "new" |
-| gain | `#6fbf5a` | something gained or kept (results, extracted) | decoration |
-| new | `#4fb8d6` | unseen: new offers, quests, unlocks | warnings |
+| accent | `--accent`, `--accent-deep`; `--accent-ink` on it | selected, or the screen's main action | money, levels, decoration |
+| money | `--money` (the text color), the `$` in muted | an amount of money | amber, red |
+| danger | `--danger` | loss, damage, errors, destructive confirms | prices you can't afford, "new" |
+| gain | `--gain` | something gained, kept, met or ready (results, extracted, a quest to hand in) | decoration |
+| new | `--new` | unseen: new offers, quests, unlocks | warnings |
+| favorite | `--favorite` | an item the player starred | anything else |
+| barter | `--barter` | items a barter takes in place of money | money prices |
 | rarity | `RARITY_COLORS` in [levels.ts](../packages/client/src/ui/levels.ts) | an item's rarity | text, buttons, borders of non-item things |
-| vendor hue | per vendor | that vendor's identity | anywhere but that vendor's card and panel tint |
+| vendor hue | per vendor, set as `--vendor` | that vendor's identity (a Hangar module's hue the same) | anywhere but that vendor's card and panel tint |
 
-Neutrals: background `#0f1417`, panel `rgb(14 18 21 / 0.86)`, line `#2b353d`, strong line `#3a4650`, text `#e8edf1`, muted `#8d99a3`, dim `#5d6872`, grid cell `#10151a`.
+Neutrals, darkest first: `--well` (sunk below the page: bar tracks, the lobby floor), `--bg` (the page), `--cell-bg` and `--cell-line` (grid cells), `--panel` (a panel on a page), `--panel-glass` (a panel over the 3D scene, the main menu's), `--raised` and `--raised-hi` (buttons, chips, cards on a panel), `--line`, `--line-strong`, then text: `--dim`, `--muted`, `--text-soft` (secondary content), `--text`.
 
 Rarity only ever fills item tiles and item pictures, so its gold and red sitting near accent and danger never collide.
 
@@ -29,16 +31,18 @@ Flat fills and hairline borders. No hatching, no watermark letters, no glows; at
 ### Type scale
 System font. Sizes in CSS pixels; the same on phone and PC unless a piece says otherwise.
 
-| Size | Weight | Use |
+| Token | Weight | Use |
 |---|---|---|
-| 10 | 700 | tile labels, tags |
-| 11 | 800 | section heads, tab labels (uppercase) |
-| 12 | 600 | chips, meta text, secondary buttons (uppercase) |
-| 13 | 700–800 | item names in cards and rows, prices |
-| 16 | 800 | page title (uppercase), money in the top bar, vendor name |
-| 20 | 800 | a screen's one hero number (results total) |
+| `--fs-tag` | 700 | tile labels, tags |
+| `--fs-tag-tight` | 700 | a one-cell-wide inventory tile's labels on a phone's small cells |
+| `--fs-label` | 800 | section heads, tab labels (uppercase) |
+| `--fs-meta` | 600 | chips, meta text, secondary buttons (uppercase) |
+| `--fs-body` | 700–800 | item names in cards and rows, prices; body text at normal weight |
+| `--fs-title` | 800 | page title (uppercase), money in the top bar, vendor name |
+| `--fs-hero` | 800 | a screen's one hero number (results total) |
+| `--fs-input` | any | text fields: iOS zooms in on focus below this size |
 
-The main menu keeps its own display sizes (nav, Deploy, the mark); no other screen uses them. Every number that updates or lines up in a column uses tabular figures.
+The main menu keeps its own display sizes (nav, Deploy, the mark); no other screen uses them, and they sit on the check's keep list. Every number that updates or lines up in a column uses tabular figures.
 
 ### When to use uppercase
 Uppercase, bold and tracked (0.12–0.18em) for short interface labels of one or two words: page titles and their overline, section heads, tabs, buttons, tags. Never for item names, prices, counts, body text, chips, quest or vendor text, or anything a player reads as content.
@@ -47,28 +51,35 @@ Uppercase, bold and tracked (0.12–0.18em) for short interface labels of one or
 Steps of 2, 4, 6, 8, 12, 16. Grid gaps 1–2; page padding and the gap between panels are 8 and 6 on phone, 16 and 10 on PC.
 
 ### Breakpoints
-Named by what they decide, not by width:
-- **touch**: `not ((hover: hover) and (pointer: fine))`, the phone layout and tap sizes.
-- **short**: `(max-height: 500px)`, a phone held sideways; trims heads and padding.
-- **roomy**: `(min-width: 1280px) and (min-height: 720px)`, more columns on PC.
+Named by what they decide, not by width. A media query can't read a custom property, so the queries are written out where they're used, and the comment in tokens.css lists them; ui-check allows no others.
+- **touch**: the phone layout and tap sizes (and its opposite, the PC side).
+- **short**: a phone held sideways; trims heads and padding.
+- **roomy**: more columns on PC.
+- **upright**: a phone held upright, which only gets the turn-your-phone screen.
 
-Upright phones only get the turn-your-phone screen. No other width breakpoints.
+Hover-only styles and reduced motion are capability queries, not breakpoints, and are allowed anywhere. No other width breakpoints.
 
 ### Tap targets
 At least 40px tall on touch for every button, tab, chip row and icon button, including the top bar. A smaller icon pads its hit area to 40. Grid tiles are exempt: their size is the inventory's.
 
 ### Money
-`$` plus grouped digits: `$12,500`. Full precision wherever a player decides on a price (shops, market, barters, item details). Compact (`$168.1K`, `$1.2M`, one decimal) only in summaries too narrow for the full number. One formatter in the client makes both. A price you can't afford is dimmed with a "short" note, never danger red.
+`$` plus grouped digits: `$12,500`. Full precision wherever a player decides on a price (shops, market, barters, item details). Compact (`$168.1K`, `$1.2M`, one decimal) only in summaries too narrow for the full number. One formatter makes both: `formatMoney` in [money.ts](../packages/client/src/ui/money.ts); never write money with `toLocaleString` or a hand-made `$`. A price you can't afford is dimmed with a "short" note, never danger red.
 
 ## Page anatomy
 
 ### Top bar
-Every page except the main menu and the raid: back icon button on the left; the title (uppercase, with an optional small overline such as VENDOR); then on the right the money, the player's level badge (neutral, not accent), and the quick links (Stash, Vendors, Market) as icon buttons, the current page's in accent. A hairline under it. One bar per page: nothing below it repeats the title.
+Every page except the main menu and the raid: back icon button on the left; the title (uppercase, with an optional small overline such as VENDOR); then on the right the money, the player's level badge (neutral, not accent), and the quick links (Stash, Vendors, Market) as icon buttons, the current page's in accent. A hairline under it. One bar per page: nothing below it repeats the title, and a page's own tabs go in a tab bar under it, never in it.
+- **Built once.** `TopBar` takes the page's title, overline, back and current link; the menu hands every page the rest (money, level, where the links go) as one `PageBar`, so no page wires its own.
+- **Leaving by a quick link is leaving the page.** It does whatever back does on the way out (the stash sorts and saves first).
+- **Inside a page, back goes up a level** (a shop goes back to the vendors, with VENDOR as its overline); from the top level it goes to the main menu.
+- **The stash takes the standard bar** (*user's call*), its line included: the same bar everywhere is worth the few pixels of grid it costs on a phone.
+- **Settings is a modal, not a page** (*user's call*): it also opens over a raid, where there's no money or stash to link to, so it keeps the Modal anatomy.
 
 ### Body
 Panels side by side on PC; on touch the same panels, narrower, with heads no taller than 30px so the content gets the height.
 
 ## Shared pieces
+Each piece is a component in [ui/kit/](../packages/client/src/ui/kit/) with its CSS in `styles/kit.css`; build a screen from them rather than restyling its own copies. `kit.css` loads last and each of its selectors is at least as specific as the screens' blanket rules (`.raid button`, `.menu button`), so a piece looks the same on any page; keep it that way when adding one. The proving page shows every piece on real items: `npm run look -- --path /uikit.html` (add `--phone`), dev only and not in the game's build.
 
 ### Panel
 Panel fill, hairline border. A head (section label left, meta right in muted with values in text), a body that scrolls, an optional foot holding its actions, the main one on the right.
@@ -78,15 +89,20 @@ Uppercase labels; the active tab in text color with an accent underline, the res
 
 ### Chip row
 Filters in sentence case. Active chip: accent border and text on a faint accent fill. A row that overflows scrolls sideways and shows a fade at the edge it scrolls toward.
+- **On touch the chips get the toolbar's row.** A search beside them folds into an icon button that opens the field across the row (a close button puts the chips back), sort is an icon button, and toggles such as Show locked go in the sort menu. A PC keeps the field and buttons in the row.
 
 ### List row
 For market, quest and result lists: name left, meta in muted under or beside it, the value right-aligned in tabular figures. The whole row is the tap target.
 
 ### Item tile
-The inventory tile: rarity fill and edge; the name top-left and the count bottom-right in fixed corners that never overlap; one-cell-wide tiles show the item's short name. A favorite gets an accent strip on its left edge.
+The inventory tile (`InventoryTile`, every grid, slot and the ground use it): rarity fill and edge; the name top-left and the count bottom-right in fixed corners that never overlap; one-cell-wide tiles show the item's short name. A favorite gets a strip in the favorite color down its left edge; found in raid, a notch in the top-right corner.
+- **Corners never collide.** `tileText` in [kit/parts.ts](../packages/client/src/ui/kit/parts.ts) gives each tile as many whole lines of name as fit above its count, and when not even one fits, stops the name short beside the count; its test runs every tile size at every cell size. CSS and that function share the sizes, so change them together.
+- **Names wrap, then end in …** Between words where possible; a word too long for a wide tile hyphenates or breaks.
+- **One-wide tiles on a phone** (*user's call*): most short names are wider than a phone's one-cell tile, so there the labels drop to `--fs-tag-tight` and the name breaks anywhere across its two lines before the …, rather than renaming content to fit; the full name is a tap away. On a PC the tile is wide enough for the tag size.
+- **Counts** are the tag size, tabular; a gun's rounds go up to `--fs-meta` only on a tile two cells each way. A gun's caliber shows under its name only where there's a second line.
 
 ### Item card
-An offer or listing: the picture on its rarity, a rarity edge under it, the name (amounts such as ×30 in muted) and the price below.
+An offer or listing (`ItemCard`): the picture on its rarity in a 2:1 frame, a rarity edge under it, the name on up to two lines (amounts such as ×30 in muted) and the price at the foot, so prices line up along a row. A locked card is dimmed and gray with a lock tag, but still opens, so the player can see what it needs.
 
 ### Button
 Secondary: strong line border, uppercase 12px tracked. Main action: accent fill with the angled corner, one per screen. States: pressed darkens; disabled at 40% opacity and ignores taps; busy swaps the label for a spinner and keeps the button's size.

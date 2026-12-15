@@ -30,6 +30,8 @@ import {
   type SimState,
 } from '../sim/state';
 import type { CollisionWorld } from '../world/collision-world';
+import { hiddenItemId, itemSize, type ItemDb } from '../content/items';
+import { revealed } from '../sim/search';
 import { MOVEMENT } from '../sim/movement';
 
 /** Footsteps: below minSpeed (m/s) silent; sprinting above `sprinting`; how far each kind carries. */
@@ -103,6 +105,13 @@ export class Perception {
   private doors = 0;
   /** What each other character is to this player, as of the last update. */
   readonly levels = new Map<EntityId, Seen>();
+  /**
+   * The grenades this player sees (C21): their own, and any in a clear line from their eye
+   * within the fog (glass seen through), held VIEW.grace after. Bounces and the blast are
+   * heard as sounds (eventsFor) by those who don't.
+   */
+  readonly grenades = new Set<number>();
+  private readonly grenadeSeen = new Map<number, number>();
 
   constructor(
     readonly viewer: EntityId,
@@ -165,6 +174,7 @@ export class Perception {
       }
       this.levels.set(e.id, seen ? 'seen' : d <= heardWithin(e) ? 'heard' : 'hidden');
     }
+    this.seeGrenades(state, world, me);
     for (const id of this.tests.keys())
       if (!this.levels.has(id)) {
         this.lastSeen.delete(id);
@@ -175,6 +185,34 @@ export class Perception {
 
   level(id: EntityId): Seen {
     return this.levels.get(id) ?? 'hidden';
+  }
+
+  private seeGrenades(state: SimState, world: CollisionWorld, me: Character | undefined): void {
+    this.grenades.clear();
+    for (const g of state.grenades) {
+      if (g.by === this.viewer) {
+        this.grenades.add(g.id);
+        continue;
+      }
+      if (!me) continue;
+      const ex = eyeX(me);
+      const ey = eyeHeight(me);
+      const ez = eyeZ(me);
+      const dx = g.x - ex;
+      const dy = g.y - ey;
+      const dz = g.z - ez;
+      const d = Math.hypot(dx, dy, dz);
+      // A hit just short of it is what it lies on.
+      if (
+        d <= this.range &&
+        world.raycast(ex, ey, ez, dx / d, dy / d, dz / d, d, undefined, true) >= d - 0.2
+      )
+        this.grenadeSeen.set(g.id, state.tick);
+      const at = this.grenadeSeen.get(g.id);
+      if (at !== undefined && state.tick - at <= VIEW.grace) this.grenades.add(g.id);
+    }
+    for (const id of this.grenadeSeen.keys())
+      if (!state.grenades.some((g) => g.id === id)) this.grenadeSeen.delete(id);
   }
 }
 
@@ -374,6 +412,10 @@ export function characterView(
   c: Character,
   seen: Seen,
   viewer: Character | undefined,
+  /** For a body: whole only in reach and sight, as the sim lets it be looted. */
+  world?: CollisionWorld | null,
+  /** The item list, to put stand-ins for what the viewer hasn't found (hideUnfound). */
+  items?: ItemDb,
 ): Character | null {
   if (seen === 'self') return c;
   if (seen === 'hidden') return null;
@@ -404,15 +446,58 @@ export function characterView(
   out.health = { hp: [], bleeding: [], dead: c.health.dead };
   // A body in reach is looted through its gear: then it's seen whole, but for its own records.
   out.gear =
-    c.health.dead && viewer && canReach(state, viewer, { kind: 'body', id: c.id })
-      ? c.gear
+    c.health.dead && viewer && canReach(state, viewer, { kind: 'body', id: c.id }, world ?? null)
+      ? bodyGear(state, c, viewer, items)
       : outsideGear(c.gear);
   return out as unknown as Character;
 }
 
-/** A container as the viewer sees it: its contents only within reach. */
-export function containerView(l: LootContainer, viewer: Character | undefined): LootContainer {
-  return viewer && containerInReach(viewer, l) ? l : { ...l, grid: emptyGrid(l.grid) };
+/** A container as the viewer sees it: its contents only within reach (and sight, with the world). */
+export function containerView(
+  l: LootContainer,
+  viewer: Character | undefined,
+  world?: CollisionWorld | null,
+  /** The state and item list, to put stand-ins for what the viewer hasn't found. */
+  hide?: { state: SimState; items: ItemDb },
+): LootContainer {
+  if (!viewer || !containerInReach(viewer, l, world ?? null))
+    return { ...l, grid: emptyGrid(l.grid) };
+  if (!hide) return l;
+  const r = revealed(hide.state, viewer, { kind: 'container', id: l.id });
+  return r ? { ...l, grid: hideUnfound(l.grid, r.shown, hide.items) } : l;
+}
+
+/*
+ * What a viewer hasn't found yet (search.ts) goes to them as a stand-in of its size in its
+ * place (C21): grid places stay as the sim has them, so their actions still name the right
+ * cell, and the client draws a "?" there as it always did. Nothing of it is sent: not what
+ * it is, how many, or what's inside a bag. Found, the real item replaces it.
+ */
+function hideUnfound(grid: Grid, shown: ReadonlySet<Item>, items: ItemDb): Grid {
+  if (grid.items.every((g) => shown.has(g.item))) return grid;
+  return {
+    ...grid,
+    items: grid.items.map((g) => (shown.has(g.item) ? g : { ...g, item: standIn(items, g.item) })),
+  };
+}
+
+function standIn(items: ItemDb, item: Item): Item {
+  const [w, h] = itemSize(items, item);
+  return { item: hiddenItemId(w, h), count: 1 };
+}
+
+/** A body's gear for a viewer in reach: what it wears whole, its grids as found (hideUnfound). */
+function bodyGear(state: SimState, c: Character, viewer: Character, items?: ItemDb): Gear {
+  const r = items && revealed(state, viewer, { kind: 'body', id: c.id });
+  if (!items || !r) return c.gear;
+  const g = c.gear;
+  const hide = (grid: Grid): Grid => hideUnfound(grid, r.shown, items);
+  return {
+    ...g,
+    pockets: hide(g.pockets),
+    rig: g.rig?.grid ? { ...g.rig, grid: hide(g.rig.grid) } : g.rig,
+    backpack: g.backpack?.grid ? { ...g.backpack, grid: hide(g.backpack.grid) } : g.backpack,
+  };
 }
 
 /** A ground item as the viewer sees it (if inside the fog): a bag's contents only in reach. */
@@ -571,7 +656,7 @@ function heardEvent(e: SimEvent, d: number, perception: Perception): SimEvent {
 }
 
 /** The keys of the state each player gets their own view of (net/raid-sync.ts). */
-export const PERSONAL = ['entities', 'loot', 'ground', 'left', 'raid'] as const;
+export const PERSONAL = ['entities', 'loot', 'ground', 'left', 'raid', 'grenades'] as const;
 
 /** Never sent at all: the server's own (AI planning, switch noises the AI hears). */
 export const SERVER_ONLY = ['pois', 'squads', 'noises'] as const;
@@ -584,20 +669,23 @@ export function personalView(
   state: SimState,
   perception: Perception,
   world?: CollisionWorld,
+  /** With it, what the viewer hasn't found is sent as stand-ins (the raid server's views). */
+  items?: ItemDb,
 ): Record<(typeof PERSONAL)[number], unknown> {
   const me = state.entities.find((c) => c.id === perception.viewer);
   const entities: Character[] = [];
   for (const e of state.entities) {
-    const v = characterView(state, e, perception.level(e.id), me);
+    const v = characterView(state, e, perception.level(e.id), me, world, items);
     if (v) entities.push(v);
   }
   return {
     entities,
-    loot: state.loot.map((l) => containerView(l, me)),
+    loot: state.loot.map((l) => containerView(l, me, world, items && { state, items })),
     ground: state.ground
       .filter((g) => groundSeen(g, me, perception.range))
       .map((g) => groundView(g, me, world)),
     left: state.left.filter((l) => l.character.id === perception.viewer),
     raid: raidView(state.raid, perception.viewer),
+    grenades: state.grenades.filter((g) => perception.grenades.has(g.id)),
   };
 }

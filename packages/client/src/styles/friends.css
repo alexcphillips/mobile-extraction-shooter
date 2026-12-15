@@ -1,0 +1,130 @@
+/* The friends page (ui/friends-page.tsx). */
+
+/* The friends page (co-op C1–C2). */
+/* The friends page (restyled 2026-11-06): adding and requests, and your friends, as panels. */
+.friends-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(300px, 2fr);
+  align-items: start;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@media (max-width: 640px) {
+  .friends-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.friends-panel {
+  padding: 0 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.friends-head {
+  margin: 0 -12px 10px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(to bottom, var(--raised-hi), var(--raised));
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--text);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.friends-head span {
+  color: var(--muted);
+}
+
+.friends-sub {
+  margin: 14px 0 6px;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.friends-add {
+  display: flex;
+  gap: 6px;
+}
+
+.friends-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: inherit;
+  /* 16px stops iOS zooming in on focus. */
+  font-size: var(--fs-title);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.friends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friends-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--raised);
+}
+
+.friends-avatar {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: linear-gradient(to bottom right, var(--line-strong), var(--raised-hi));
+  font-weight: 800;
+}
+
+.friends-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--raised);
+  border-radius: 50%;
+  background: var(--dim);
+}
+
+.friends-dot.menu {
+  background: var(--gain);
+}
+
+.friends-dot.raid {
+  background: var(--accent);
+}
+
+.friends-line {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 400;
+}
+
+.friends-offline .vendors-name {
+  opacity: 0.6;
+}

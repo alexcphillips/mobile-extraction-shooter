@@ -14,8 +14,16 @@ import {
 } from '@mes/shared';
 import * as THREE from 'three';
 import { TriangleBuilder } from './geometry';
-import { MOUNT_OF, PLATING_TO_SKELETON } from './body-model';
-import { Pose, SHOULDER_CAP, armsDown, holdGun, holdKnife, type Skeleton } from './skeleton-pose';
+import { MOUNT_OF, PLATING_TO_SKELETON, wornPieces } from './body-model';
+import {
+  ARM_CLEAR,
+  Pose,
+  SHOULDER_CAP,
+  armsDown,
+  holdGun,
+  holdKnife,
+  type Skeleton,
+} from './skeleton-pose';
 
 /*
  * The fit check (CH-3): how well worn gear fits our body, measured in a set of poses.
@@ -57,7 +65,7 @@ const UNDER: Record<FitSlot, readonly FitSlot[]> = {
 };
 const COVERS: Record<Stack, readonly SkeletonBone[]> = {
   head: ['head'],
-  torso: ['neck', 'chest', 'spine', 'hips'],
+  torso: ['neck', 'clavicleL', 'clavicleR', 'chest', 'spine', 'hips'],
 };
 
 /** The test kit built in CH-3 to the look target. */
@@ -416,13 +424,18 @@ export function fitCheck(
   const boneOf = (label: string): SkeletonBone | null =>
     label in index ? (label as SkeletonBone) : null;
 
-  const worn = FIT_SLOTS.filter((s) => kit[s]).map((slot) => {
-    const shapes = modelShapes(itemDef(items, kit[slot]!).model);
-    const mount = skeleton.mounts[MOUNT_OF[slot]];
-    const s: Samples = { p: [], n: [], area: [], reach: [], mat: [], what: [], labels: [] };
-    sample(s, shapes, mount, `${slot}`);
-    return { slot, id: kit[slot]!, mount, solids: solids(shapes), samples: s };
-  });
+  // Each worn item, split by the bone its parts ride (a carrier's shoulder pieces on the
+  // collarbones, CH-3f); the pieces of one item share its row.
+  const wornSlots = FIT_SLOTS.filter((s) => kit[s]);
+  const worn = wornSlots.flatMap((slot, row) =>
+    wornPieces(itemDef(items, kit[slot]!).model).map((piece) => {
+      const shapes = modelShapes({ parts: piece.parts });
+      const mount = piece.bone ? index[piece.bone] : skeleton.mounts[MOUNT_OF[slot]];
+      const s: Samples = { p: [], n: [], area: [], reach: [], mat: [], what: [], labels: [] };
+      sample(s, shapes, mount, `${slot}`);
+      return { slot, id: kit[slot]!, row: row + 1, mount, solids: solids(shapes), samples: s };
+    }),
+  );
   // What gear covers, in the rest frame: head gear the head volume's middle, torso gear the
   // upright line through the chest. A face turned away from it is an outside face; one
   // turned toward it is the inside or the opening (the head comes out of a helmet's bottom).
@@ -469,7 +482,7 @@ export function fitCheck(
 
   const rows: FitRow[] = [
     { slot: 'body', item: '(chest)', cells: [] },
-    ...worn.map((w) => ({ slot: w.slot, item: w.id, cells: [] })),
+    ...wornSlots.map((slot) => ({ slot, item: kit[slot]!, cells: [] })),
   ];
   const pose = new Pose(skeleton);
   const skin = (m: number, out: THREE.Matrix4): THREE.Matrix4 =>
@@ -483,6 +496,7 @@ export function fitCheck(
   const nv = new THREE.Vector3();
   const nm = new THREE.Matrix3();
   const hit = new THREE.Vector3();
+  const kv = new THREE.Vector3();
 
   for (const fp of poses) {
     pose.reset();
@@ -491,13 +505,24 @@ export function fitCheck(
     pose.update();
     const gun = fp.holds ? held.get(fp.holds)! : null;
 
-    const targets = [{ slot: 'body' as const, id: '(chest)', ...chest }, ...worn];
-    targets.forEach((w, wi) => {
+    const targets = [{ slot: 'body' as const, id: '(chest)', row: 0, ...chest }, ...worn];
+    const cells: (FitCell | undefined)[] = [];
+    targets.forEach((w) => {
       const stack = w.slot === 'body' ? null : STACK[w.slot];
       // Everything into the gear's own rest frame (its mount's skin matrix undone).
       skin(w.mount, inv).invert();
       for (let m = 0; m < skeleton.count; m++) rel[m]!.multiplyMatrices(inv, skin(m, rel[m]!));
       rel[skeleton.count]!.multiplyMatrices(inv, skin(WEAPON, rel[skeleton.count]!));
+      // The item's pieces on other bones (a carrier's straps on the collarbones), with the
+      // matrix from this piece's frame to theirs: what's inside them is hidden too.
+      const kin = worn
+        .filter((o) => o.slot === w.slot && o.mount !== w.mount)
+        .map((o) => ({
+          solids: o.solids,
+          to: skin(o.mount, new THREE.Matrix4())
+            .invert()
+            .multiply(skin(w.mount, new THREE.Matrix4())),
+        }));
       const cell: FitCell = {
         through: 0,
         throughBy: '',
@@ -546,6 +571,15 @@ export function fitCheck(
                   depthIn(solid, v.x, v.y, v.z) >= 0,
               ),
           );
+          for (const k of kin) {
+            if (hidden) break;
+            kv.copy(v).applyMatrix4(k.to);
+            hidden = k.solids.some(
+              (solid) =>
+                Math.hypot(kv.x - solid.c[0], kv.y - solid.c[1], kv.z - solid.c[2]) <= solid.r &&
+                depthIn(solid, kv.x, kv.y, kv.z) >= 0,
+            );
+          }
           let first = Infinity;
           for (const solid of hidden ? [] : w.solids) {
             if (Math.hypot(v.x - solid.c[0], v.y - solid.c[1], v.z - solid.c[2]) > solid.r + probe)
@@ -587,7 +621,7 @@ export function fitCheck(
         // Gear worn under it shows through; gear beside it (or on the other stack) sinks in.
         // Gear worn over it is checked from that side.
         for (const o of worn) {
-          if (o === w || UNDER[o.slot].includes(w.slot)) continue;
+          if (o.slot === w.slot || UNDER[o.slot].includes(w.slot)) continue;
           const under = UNDER[w.slot].includes(o.slot);
           check(
             o.samples,
@@ -603,8 +637,84 @@ export function fitCheck(
           () => fp.holds!,
           () => 'into',
         );
-      rows[wi]!.cells.push(cell);
+      cells[w.row] = cells[w.row] ? worse(cells[w.row]!, cell) : cell;
     });
+    cells.forEach((c, row) => rows[row]!.cells.push(c!));
   }
   return rows;
+}
+
+/** Two pieces of one item in one pose: the worse of each, the area sunk in added up. */
+function worse(a: FitCell, b: FitCell): FitCell {
+  const through = b.through > a.through ? b : a;
+  const into = b.into > a.into ? b : a;
+  return {
+    through: through.through,
+    throughBy: through.throughBy,
+    throughAt: through.throughAt,
+    into: into.into,
+    intoBy: into.intoBy,
+    intoAt: into.intoAt,
+    intoArea: a.intoArea + b.intoArea,
+  };
+}
+
+/** How far the arms were moved to clear the torso and its gear in one pose, per side. */
+export interface ArmSpread {
+  /** Degrees a hanging arm was raised out sideways (clearArms). */
+  raise: [number, number];
+  /** Degrees the elbow was turned round the shoulder–wrist line (clearArms, unsigned). */
+  swivel: [number, number];
+  /** How far the elbow sits out from its shoulder, sideways in the chest's frame (m). */
+  elbowOut: [number, number];
+  /** How far the elbow sits above its shoulder in the chest's frame (m; hanging, about −0.3). */
+  elbowUp: [number, number];
+}
+
+/**
+ * The arm spread (CH-3e) in each pose for a torso layer: what clearArms did, and where it
+ * left the elbows. Left first, then right. Compare a layer with 'bare' to see what the
+ * gear costs the arms.
+ */
+export function armSpread(
+  skeleton: Skeleton,
+  items: ItemDb,
+  layer: Layer,
+  poses: readonly FitPose[] = FIT_POSES,
+): ArmSpread[] {
+  const { index } = skeleton;
+  const chestInv = new THREE.Matrix4();
+  const s = new THREE.Vector3();
+  const e = new THREE.Vector3();
+  const local = (pose: Pose, upper: number, lower: number): void => {
+    chestInv.fromArray(pose.world, index.chest * 16).invert();
+    pose.position(upper, s).applyMatrix4(chestInv);
+    pose.position(lower, e).applyMatrix4(chestInv);
+  };
+  const out = (pose: Pose, upper: number, lower: number): number => {
+    local(pose, upper, lower);
+    return Math.sign(s.x) * (e.x - s.x);
+  };
+  const up = (pose: Pose, upper: number, lower: number): number => {
+    local(pose, upper, lower);
+    return e.y - s.y;
+  };
+  return poses.map((fp) => {
+    const pose = new Pose(skeleton);
+    ARM_CLEAR.raiseL = ARM_CLEAR.raiseR = ARM_CLEAR.swivelL = ARM_CLEAR.swivelR = 0;
+    fp.set(pose, items, layer);
+    pose.update();
+    return {
+      raise: [ARM_CLEAR.raiseL, ARM_CLEAR.raiseR],
+      swivel: [Math.abs(ARM_CLEAR.swivelL), Math.abs(ARM_CLEAR.swivelR)],
+      elbowOut: [
+        out(pose, index.upperArmL, index.forearmL),
+        out(pose, index.upperArmR, index.forearmR),
+      ],
+      elbowUp: [
+        up(pose, index.upperArmL, index.forearmL),
+        up(pose, index.upperArmR, index.forearmR),
+      ],
+    };
+  });
 }

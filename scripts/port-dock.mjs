@@ -636,17 +636,17 @@ export function slipway({ C }) {
     type: 'stairs',
     id: 'sw-stair-hold',
     color: steel,
-    pos: [543.3, HOLD, 209.9],
+    pos: [543.275, HOLD, 209.9],
     yaw: -90,
-    size: [1.2, r2(TWEEN - HOLD), 4.5],
+    size: [1.2, r2(TWEEN - HOLD), 4.55], // its head at the hole's west edge, 541
   });
   n.push({
     type: 'stairs',
     id: 'sw-stair-main',
     color: steel,
-    pos: [533.8, TWEEN, 218.2],
+    pos: [533.825, TWEEN, 218.2],
     yaw: 90,
-    size: [1.2, r2(MAIN - TWEEN), 5.5],
+    size: [1.2, r2(MAIN - TWEEN), 5.55], // its head at the hole's east edge, 536.6
   });
   // pillars in the hold, gear on the decks
   for (const x of [535, 541, 547, 553])
@@ -691,7 +691,9 @@ export function slipway({ C }) {
   n.push(...guardRail('sw-guard-hold-end', S0 + T, S1 - T, STERN - 0.15, false, HOLD + 0.4, tube));
   n.push(ided('sw-transom', box(STERN - 0.1, S0 + T, STERN, S1 - T, HOLD, HOLD + 0.4, primer))); // a lip at the hold's open end
 
-  // ---- the staging: lower both sides, upper on the north; posts solid, tubes drawn
+  // ---- the staging: lower both sides, upper on the north; posts solid, tubes drawn. Its
+  // boards run in to her plating: a hand's width off, it left a slit at each door onto the
+  // drop (map-voids.mjs)
   const stage = (id, xa, xb, za, zb, y, color = board) =>
     n.push(ided(id, box(xa, za, xb, zb, y - 0.08, y, color)));
   const post = (id, x, z, y0, y1) =>
@@ -699,7 +701,7 @@ export function slipway({ C }) {
   const railX = (id, xa, xb, z, y) => n.push(...guardRail(id, xa, xb, z, true, y, tube));
   const railZ = (id, za, zb, x, y) => n.push(...guardRail(id, za, zb, x, false, y, tube));
   // north lower: z 204 to her side; up from the quay by a scaffold stair at x 532
-  stage('sw-stage-na', 530, 554, 204, S0 - 0.1, STAGE_A);
+  stage('sw-stage-na', 530, 554, 204, S0, STAGE_A);
   for (let x = 531; x <= 553; x += 4.4) {
     post(`sw-stage-na-post-q-${Math.round(x)}`, x, 204.1, 0, STAGE_A - 0.08);
     post(
@@ -719,7 +721,7 @@ export function slipway({ C }) {
   railZ('sw-stage-na-rail-w', 204, S0 - 0.1, 530.03, STAGE_A);
   railZ('sw-stage-na-rail-e', 204, S0 - 0.1, 553.97, STAGE_A);
   // north upper: z 205.4 to her side, x 533 to 549; up from the lower by a stair onto its east end
-  stage('sw-stage-nb', 533, 549, 205.4, S0 - 0.1, STAGE_B);
+  stage('sw-stage-nb', 533, 549, 205.4, S0, STAGE_B);
   for (const x of [533.3, 537.3, 541.3, 545.3, 548.7]) {
     post(`sw-stage-nb-post-q-${Math.round(x)}`, x, 205.5, STAGE_A, STAGE_B - 0.08);
     post(`sw-stage-nb-post-a-${Math.round(x)}`, x, S0 - 0.25, STAGE_A, STAGE_B - 0.08);
@@ -737,7 +739,7 @@ export function slipway({ C }) {
   railZ('sw-stage-nb-rail-w', 205.4, S0 - 0.1, 533.03, STAGE_B);
   railZ('sw-stage-nb-rail-e', 206.7, S0 - 0.1, 548.97, STAGE_B); // the stair's head at z 205.6 to 206.6
   // south lower: her side to z 224; up from the quay by a scaffold stair at x 546
-  stage('sw-stage-sa', 532, 552, S1 + 0.1, 224, STAGE_A);
+  stage('sw-stage-sa', 532, 552, S1, 224, STAGE_A);
   for (let x = 532.3; x <= 552; x += 4.9) {
     post(`sw-stage-sa-post-q-${Math.round(x)}`, x, 223.9, 0, STAGE_A - 0.08);
     post(
@@ -756,7 +758,7 @@ export function slipway({ C }) {
   railZ('sw-stage-sa-rail-e', S1 + 0.1, 224, 551.97, STAGE_A);
 
   // south upper: her side to z 223, x 537.5 to 549; up from the lower by a stair onto its west end
-  stage('sw-stage-sb', 537.5, 549, S1 + 0.1, 223, STAGE_B);
+  stage('sw-stage-sb', 537.5, 549, S1, 223, STAGE_B);
   for (const x of [538, 541.7, 545.4, 548.7]) {
     post(`sw-stage-sb-post-q-${Math.round(x)}`, x, 222.9, STAGE_A, STAGE_B - 0.08);
     post(`sw-stage-sb-post-a-${Math.round(x)}`, x, S1 + 0.25, STAGE_A, STAGE_B - 0.08);

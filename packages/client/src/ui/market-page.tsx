@@ -23,6 +23,8 @@ import {
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AccountError, call } from '../account';
 import { itemPortrait } from '../render/item-portrait';
+import { TabBar, TopBar, type PageBar } from './kit';
+import { formatMoney } from './money';
 import { colorOf } from './raid-screen';
 
 /*
@@ -60,7 +62,10 @@ async function getJson<T>(path: string): Promise<T> {
 function Art({ items, item }: { items: ItemDb; item: Item }): ReactNode {
   const url = itemPortrait(items, item, itemSize(items, item));
   return (
-    <span className="market-art" style={{ ['--rarity' as string]: colorOf(itemDef(items, item.item)) }}>
+    <span
+      className="market-art"
+      style={{ ['--rarity' as string]: colorOf(itemDef(items, item.item)) }}
+    >
       {url && <img src={url} alt="" draggable={false} />}
       {item.count > 1 && <span className="market-art-count">×{item.count.toLocaleString()}</span>}
     </span>
@@ -83,7 +88,7 @@ export function MarketPage({
   me,
   notice,
   onBack,
-  onStash,
+  bar,
   onList,
   onBuy,
   onCollect,
@@ -92,7 +97,7 @@ export function MarketPage({
   me: ProfileResponse;
   notice: string | null;
   onBack: () => void;
-  onStash: () => void;
+  bar: PageBar;
   /** Each resolves when done or refused (the notice says which). */
   onList: (from: ItemRef, price: number) => Promise<void>;
   onBuy: (listing: MarketListing, count: number) => Promise<void>;
@@ -133,34 +138,16 @@ export function MarketPage({
   const open = mine?.listings.filter((l) => l.status === 'open').length ?? 0;
   return (
     <div className="raid stash vendors market" role="dialog" aria-label="Market">
-      <header className="raid-tabs">
-        <button onClick={onBack}>Back</button>
-        <span className="stash-title">Market</span>
-        <nav className="market-tabs" role="tablist">
-          {(
-            [
-              ['browse', 'Browse'],
-              ['sell', 'Sell'],
-              ['mine', `My listings${open ? ` (${open})` : ''}`],
-            ] as const
-          ).map(([t, label]) => (
-            <button
-              key={t}
-              role="tab"
-              aria-selected={tab === t}
-              className={tab === t ? 'active' : undefined}
-              onClick={() => setTab(t)}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
-        <span className="raid-spacer" />
-        <span className="vendors-money">
-          <b>{profile.money.toLocaleString()}</b> money
-        </span>
-        <button onClick={onStash}>Stash</button>
-      </header>
+      <TopBar title="Market" onBack={onBack} current="market" {...bar} />
+      <TabBar
+        tabs={[
+          { id: 'browse', label: 'Browse' },
+          { id: 'sell', label: 'Sell' },
+          { id: 'mine', label: 'My listings', count: open },
+        ]}
+        value={tab}
+        onChange={(t) => setTab(t as Tab)}
+      />
       {notice && <p className="menu-notice">{notice}</p>}
       {error && <p className="menu-notice">{error}</p>}
       {locked && (
@@ -169,11 +156,15 @@ export function MarketPage({
         </p>
       )}
       <section className="market-main">
-        {tab === 'browse' && (
-          <Browse items={items} me={me} locked={locked} onBuy={onBuy} />
-        )}
+        {tab === 'browse' && <Browse items={items} me={me} locked={locked} onBuy={onBuy} />}
         {tab === 'sell' && (
-          <Sell items={items} me={me} locked={locked} slotsLeft={MARKET.maxListings - open} onList={onList} />
+          <Sell
+            items={items}
+            me={me}
+            locked={locked}
+            slotsLeft={MARKET.maxListings - open}
+            onList={onList}
+          />
         )}
         {tab === 'mine' && (
           <Mine
@@ -227,7 +218,8 @@ function Browse({
   // The barter categories, from the items' own.
   const lootCats = useMemo(() => {
     const set = new Set<string>();
-    for (const def of items.values()) if (def.type === 'loot' && def.category) set.add(def.category);
+    for (const def of items.values())
+      if (def.type === 'loot' && def.category) set.add(def.category);
     return [...set].sort();
   }, [items]);
 
@@ -444,11 +436,11 @@ function ListingRow({
         </button>
         <span className="market-meta">
           {listing.mine ? 'Yours' : listing.seller} · {timeLeft(listing.expiresAt - now)} · vendor
-          pays {vendor.toLocaleString()}
+          pays {formatMoney(vendor)}
         </span>
       </span>
       <span className="market-price">
-        <b>{listing.price.toLocaleString()}</b>
+        <b>{formatMoney(listing.price)}</b>
         {max > 1 && <span className="market-each">each</span>}
       </span>
       {!listing.mine && (
@@ -485,7 +477,7 @@ function ListingRow({
               void onBuy(count).finally(() => setBusy(false));
             }}
           >
-            {total > money ? `Need ${total.toLocaleString()}` : `Buy for ${total.toLocaleString()}`}
+            {total > money ? `Need ${formatMoney(total)}` : `Buy for ${formatMoney(total)}`}
           </button>
         </span>
       )}
@@ -564,14 +556,17 @@ function Sell({
       ) : (
         <ul className="market-list">
           {shown.map((l) => (
-            <li key={`${l.ref.owner.kind === 'container' ? l.ref.owner.id : ''}:${'index' in l.ref ? l.ref.index : ''}`} className={`market-row${l.why ? ' disabled' : ''}`}>
+            <li
+              key={`${l.ref.owner.kind === 'container' ? l.ref.owner.id : ''}:${'index' in l.ref ? l.ref.index : ''}`}
+              className={`market-row${l.why ? ' disabled' : ''}`}
+            >
               <Art items={items} item={l.item} />
               <span className="market-info">
                 <span className="market-name">
                   <ItemName items={items} item={l.item} />
                 </span>
                 <span className="market-meta">
-                  {l.why ?? `Vendor pays ${marketFloor(items, l.item).toLocaleString()} each`}
+                  {l.why ?? `Vendor pays ${formatMoney(marketFloor(items, l.item))} each`}
                 </span>
               </span>
               {!l.why && (
@@ -636,8 +631,8 @@ function ListForm({
             <ItemName items={items} item={what.item} />
           </span>
           <span className="market-meta">
-            Vendor pays {floor.toLocaleString()} each ·{' '}
-            {cheapest === null ? 'no other offers' : `cheapest offer ${cheapest.toLocaleString()}`}
+            Vendor pays {formatMoney(floor)} each ·{' '}
+            {cheapest === null ? 'no other offers' : `cheapest offer ${formatMoney(cheapest)}`}
           </span>
         </span>
       </div>
@@ -654,11 +649,11 @@ function ListForm({
       <p className="market-sum">
         {count > 1 && (
           <>
-            {count} for <b>{(price * count).toLocaleString()}</b> ·{' '}
+            {count} for <b>{formatMoney(price * count)}</b> ·{' '}
           </>
         )}
-        Fee <b>{fee.toLocaleString()}</b>, paid now and not refunded
-        {price < floor && <span className="market-warn"> · at least {floor.toLocaleString()}</span>}
+        Fee <b>{formatMoney(fee)}</b>, paid now and not refunded
+        {price < floor && <span className="market-warn"> · at least {formatMoney(floor)}</span>}
         {fee > money && <span className="market-warn"> · not enough money for the fee</span>}
       </p>
       <div className="market-actions">
@@ -671,7 +666,7 @@ function ListForm({
             void onList(price).finally(() => setBusy(false));
           }}
         >
-          List for {(price * count).toLocaleString()}
+          List for {formatMoney(price * count)}
         </button>
       </div>
     </div>
@@ -681,7 +676,7 @@ function ListForm({
 const STATUS: Record<MyListing['status'], string> = {
   open: 'Up',
   sold: 'Sold out',
-  cancelled: 'Cancelled',
+  cancelled: 'Canceled',
   expired: 'Expired',
 };
 
@@ -700,9 +695,10 @@ function Mine({
     <>
       {(mine.money > 0 || mine.returns > 0) && (
         <p className="market-hint">
-          Waiting to collect: {mine.money.toLocaleString()} money from {mine.sales} sale
+          Waiting to collect: {formatMoney(mine.money)} from {mine.sales} sale
           {mine.sales === 1 ? '' : 's'}
-          {mine.returns > 0 && `, items from ${mine.returns} listing${mine.returns === 1 ? '' : 's'}`}
+          {mine.returns > 0 &&
+            `, items from ${mine.returns} listing${mine.returns === 1 ? '' : 's'}`}
           . Make room in your stash if they don't come in.
         </p>
       )}
@@ -719,13 +715,13 @@ function Mine({
                 </span>
                 <span className="market-meta">
                   {STATUS[l.status]}
-                  {l.status === 'open' && ` · ${timeLeft(l.expiresAt - mine.now)}`} · sold {l.sold} of{' '}
-                  {l.count}
+                  {l.status === 'open' && ` · ${timeLeft(l.expiresAt - mine.now)}`} · sold {l.sold}{' '}
+                  of {l.count}
                   {l.toReturn > 0 && ` · ${l.toReturn} to come back`}
                 </span>
               </span>
               <span className="market-price">
-                <b>{l.price.toLocaleString()}</b>
+                <b>{formatMoney(l.price)}</b>
                 {l.count > 1 && <span className="market-each">each</span>}
               </span>
               {l.status === 'open' && (

@@ -113,7 +113,7 @@ export function setupRaid(
         slot.due = Math.min(slot.due, fullAt);
         slots++;
       }
-  const sync = new RaidSync(sim, world, map.environment?.fogFar ?? 150);
+  const sync = new RaidSync(sim, world, map.environment?.fogFar ?? 150, items);
   let copy: unknown = null;
   for (const c of out) {
     const first = sync.join(sim, c.id);

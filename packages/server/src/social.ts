@@ -298,8 +298,19 @@ export async function partyResponse(
     }));
     // The leader first; the rest in the order they joined.
     members.sort((a, b) => Number(b.id === row.leader) - Number(a.id === row.leader));
+    // Not for a member who has played it already (C21): back from dying, a reload mustn't
+    // send them in again.
+    const played =
+      row.started_at &&
+      (await db
+        .prepare(
+          `SELECT 1 FROM raids WHERE account_id = ? AND started_at >= ?
+             AND (ended_at IS NOT NULL OR room IS NOT NULL)`,
+        )
+        .bind(me, row.started_at)
+        .first());
     const start =
-      row.started_at && row.session && row.raid && now - row.started_at < SOCIAL.startMs
+      row.started_at && row.session && row.raid && now - row.started_at < SOCIAL.startMs && !played
         ? { session: row.session, raid: row.raid, at: row.started_at }
         : null;
     party = { id: row.id, code: row.code, leader: row.leader, raid: row.raid, members, start };
@@ -542,11 +553,29 @@ party.post('/ready', async (c) => {
   const raw = await body(c);
   if (!isObject(raw) || typeof raw.ready !== 'boolean')
     return fail(c, 'bad-request', 'ready is true or false');
+  if (raw.ready && (await inRaid(c.env.DB, [c.var.account])).length)
+    return fail(c, 'invalid', "you're in a raid");
   await c.env.DB.prepare('UPDATE party_members SET ready = ? WHERE account_id = ?')
     .bind(raw.ready ? 1 : 0, c.var.account)
     .run();
   return reply(c);
 });
+
+/**
+ * Which of these accounts are in a raid that could still be running (C21). A party never
+ * starts round one: a leader back from dying mustn't pull a member out of theirs.
+ */
+async function inRaid(db: Db, accounts: string[]): Promise<string[]> {
+  if (!accounts.length) return [];
+  const { results } = await db
+    .prepare(
+      `SELECT DISTINCT account_id FROM raids WHERE ended_at IS NULL AND started_at > ?
+         AND account_id IN (${accounts.map(() => '?').join(', ')})`,
+    )
+    .bind(Date.now() - SOCIAL.longestRaidMs, ...accounts)
+    .all<{ account_id: string }>();
+  return results.map((r) => r.account_id);
+}
 
 /** The leader picks the raid; everyone's ready is cleared, so they agree to the new one. */
 party.post('/raid', async (c) => {
@@ -601,6 +630,16 @@ party.post('/start', async (c) => {
   if (!p.raid) return fail(c, 'invalid', 'pick a raid first');
   if ((await closedRaids(c.env)).includes(p.raid))
     return fail(c, 'raid-closed', 'that map is closed for now');
+  const busy = new Set(
+    await inRaid(
+      db,
+      p.members.map((m) => m.id),
+    ),
+  );
+  if (busy.size) {
+    const who = p.members.filter((m) => busy.has(m.id)).map((m) => m.username);
+    return fail(c, 'invalid', `${who.join(', ')} ${who.length > 1 ? 'are' : 'is'} still in a raid`);
+  }
   const waiting = p.members.filter((m) => m.id !== me && (!m.online || !m.ready));
   if (waiting.length)
     return fail(c, 'invalid', `waiting for ${waiting.map((m) => m.username).join(', ')}`);

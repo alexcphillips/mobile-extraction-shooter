@@ -1,0 +1,797 @@
+/*
+ * The shared pieces (docs/ui.md, Shared pieces; components in ui/kit/). Loaded last, and
+ * each selector at least as specific as the screens' old blanket rules (`.raid button`,
+ * `.menu button`, `.panel button`), so a piece looks the same on whichever page adopts it.
+ */
+
+/* Money: the amount in the money color, its $ muted. */
+.ui-money {
+  color: var(--money);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ui-money-sign {
+  margin-right: 0.05em;
+  color: var(--muted);
+}
+
+.ui-money.is-short {
+  color: var(--dim);
+}
+
+.ui-money-short {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: var(--fs-tag);
+  font-weight: 600;
+}
+
+/* Buttons. Secondary: strong line border, uppercase tracked. */
+button.ui-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  button.ui-btn:not(:disabled):hover {
+    border-color: var(--muted);
+    background: var(--raised-hi);
+  }
+
+  button.ui-btn.main:not(:disabled):hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    filter: brightness(1.08);
+  }
+}
+
+button.ui-btn:not(:disabled):active {
+  background: var(--cell-bg);
+}
+
+/* The screen's one main action: accent fill, the angled corner (the Deploy shape). */
+button.ui-btn.main {
+  padding-right: 22px;
+  border-color: var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+button.ui-btn.main:not(:disabled):active {
+  background: var(--accent-deep);
+}
+
+/* Confirms something destructive. */
+button.ui-btn.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--text);
+}
+
+button.ui-btn.danger:not(:disabled):active {
+  background: color-mix(in srgb, var(--danger) 80%, var(--well));
+}
+
+/* Disabled reads as disabled: 40%, and the button takes no taps. Busy isn't dimmed. */
+button.ui-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button.ui-btn.is-busy:disabled {
+  opacity: 1;
+}
+
+/* Busy: the label keeps the size, hidden behind a spinner. */
+.ui-btn.is-busy .ui-btn-label {
+  visibility: hidden;
+}
+
+.ui-spinner {
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  height: 14px;
+  margin: auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ui-spin 0.7s linear infinite;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* Icon buttons: square, the current one in accent. */
+button.ui-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--text-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  button.ui-icon-btn:not(:disabled):hover {
+    border-color: var(--line-strong);
+    background: var(--raised-hi);
+    color: var(--text);
+  }
+}
+
+button.ui-icon-btn.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+button.ui-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button.ui-btn:focus-visible,
+button.ui-icon-btn:focus-visible,
+button.ui-tab:focus-visible,
+button.ui-chip:focus-visible,
+button.ui-row:focus-visible,
+button.ui-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Badges. Count: a pill in the new color. Tag: a small uppercase rectangle. */
+.ui-count {
+  display: inline-block;
+  min-width: 16px;
+  margin-left: 6px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--new);
+  color: var(--well);
+  font-size: var(--fs-tag);
+  font-weight: 800;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+  border-radius: 2px;
+  font-size: var(--fs-tag);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ui-tag.new {
+  background: color-mix(in srgb, var(--new) 18%, transparent);
+  color: var(--new);
+}
+
+.ui-tag.lock {
+  border: 1px solid var(--line);
+  background: var(--well);
+  color: var(--muted);
+}
+
+/* Panels: a head no taller than 30px on touch, a body that scrolls, a foot for actions. */
+.ui-panel,
+.ui-modal {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.ui-panel-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--line);
+}
+
+.ui-panel-head h2 {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ui-panel-meta {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ui-panel-meta b {
+  color: var(--text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px;
+  overflow-y: auto;
+  touch-action: pan-y;
+  font-size: var(--fs-body);
+}
+
+.ui-panel-foot {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Tab bar: uppercase, the open tab in text with an accent underline. */
+.ui-tabs {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+button.ui-tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: -1px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  button.ui-tab:not(:disabled):hover {
+    border-color: transparent;
+    background: none;
+    color: var(--text-soft);
+  }
+}
+
+button.ui-tab.on,
+button.ui-tab.on:not(:disabled):hover {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+/* Chip row: sentence case; scrolls sideways and fades toward the side with more. */
+.ui-chips {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  --fade-start: 0px;
+  --fade-end: 0px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+
+.ui-chips::-webkit-scrollbar,
+.ui-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ui-chips[data-more-start] {
+  --fade-start: 28px;
+}
+
+.ui-chips[data-more-end] {
+  --fade-end: 28px;
+}
+
+button.ui-chip {
+  flex: none;
+  min-height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
+  color: var(--text-soft);
+  font: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  button.ui-chip:not(:disabled):hover {
+    border-color: var(--line-strong);
+    background: var(--raised-hi);
+  }
+}
+
+button.ui-chip.on,
+button.ui-chip.on:not(:disabled):hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+/* List row: name left with its meta under it, the value right, the whole row tappable. */
+.ui-row,
+button.ui-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+button.ui-row {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  button.ui-row:not(:disabled):hover {
+    border-color: var(--line);
+    background: var(--raised);
+  }
+}
+
+button.ui-row:not(:disabled):active {
+  background: var(--raised-hi);
+}
+
+.ui-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ui-row-name {
+  overflow: hidden;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-row-meta {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-row-value {
+  flex: none;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Inventory tile: rarity fill and edge; name top-left, count bottom-right, never
+ * overlapping. The sizes and line heights here are the ones tileText (kit/parts.ts) counts
+ * with: a line is the text plus 1px, the name starts 1px down and the count sits on the
+ * bottom edge. --lines and --clear come from it per tile.
+ */
+.ui-tile {
+  position: relative;
+  display: block;
+  width: calc(var(--w) * var(--cell, 48px) - 2px);
+  height: calc(var(--h) * var(--cell, 48px) - 2px);
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--rarity) 75%, var(--text));
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--rarity) 45%, var(--cell-bg));
+  color: var(--text);
+  font-size: var(--fs-tag);
+}
+
+.ui-tile.tight {
+  font-size: var(--fs-tag-tight);
+}
+
+/*
+ * A one-wide tile on a phone's small cells is narrower than most words (UI-4, the user's
+ * call): its short name breaks anywhere across its lines, no hyphens, then ends in …; the full name
+ * is a tap away.
+ */
+.ui-tile.tight .ui-tile-name {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+.ui-tile-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ui-tile-name,
+.ui-tile-count {
+  position: absolute;
+  font-weight: 700;
+  line-height: calc(1em + 1px);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
+}
+
+/*
+ * Whole words, as many lines as fit, ending in … when the name runs past the last.
+ */
+.ui-tile-name {
+  top: 1px;
+  left: 3px;
+  right: calc(3px + var(--clear, 0px));
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines, 2);
+  line-clamp: var(--lines, 2);
+  /*
+   * Between words where it can; a word longer than the tile breaks with a hyphen where
+   * the language allows ("tacti-cal"), else anywhere rather than run off the edge.
+   */
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+/* The caliber a gun takes, under its name. */
+.ui-tile-sub {
+  display: block;
+  color: var(--text-soft);
+}
+
+.ui-tile-count {
+  right: 3px;
+  bottom: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-tile-count.big {
+  font-size: var(--fs-meta);
+}
+
+.ui-tile.favorite {
+  box-shadow: inset 3px 0 0 var(--favorite);
+}
+
+.ui-tile.favorite .ui-tile-name {
+  left: 6px;
+}
+
+/* Found in raid: a notch in the top-right corner, clear of the name's text. */
+.ui-tile-found {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--gain);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+/* Item card: the picture on its rarity with a rarity edge under it, name, then price. */
+.ui-card,
+button.ui-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+button.ui-card {
+  cursor: pointer;
+}
+
+/* Locked: dimmed and gray with a lock tag, but it still opens to show what it needs. */
+.ui-card.is-locked > :not(.ui-tag) {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.ui-card > .ui-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+@media (hover: hover) {
+  button.ui-card:not(:disabled):hover {
+    border-color: var(--line-strong);
+    background: var(--raised-hi);
+  }
+}
+
+.ui-card-art {
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 2 / 1;
+  border-bottom: 2px solid var(--rarity);
+  background: color-mix(in srgb, var(--rarity) 35%, var(--cell-bg));
+}
+
+.ui-card-art img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  object-fit: contain;
+}
+
+/* Two lines, then …: an ammo name and its ×30 rarely fit one. */
+.ui-card-name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ui-card-amount {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ui-card-price {
+  margin-top: auto;
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+
+/* Modal: a panel centered over a dark scrim. */
+.ui-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: rgb(0 0 0 / 0.65);
+}
+
+.ui-modal {
+  width: min(420px, 100%);
+  max-height: 100%;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+}
+
+/* Empty and locked. */
+.ui-empty {
+  margin: 0;
+  padding: 16px 0;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  text-align: center;
+}
+
+.ui-locked {
+  position: relative;
+}
+
+.ui-locked-thing {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.ui-locked > .ui-tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+}
+
+/* The top bar: back, title, then money, level and the quick links; a hairline under it. */
+.ui-topbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.ui-topbar-title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ui-topbar-title h1 {
+  margin: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--fs-title);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ui-overline {
+  color: var(--muted);
+  font-size: var(--fs-tag);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ui-topbar-end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.ui-topbar-money {
+  margin-right: 6px;
+  font-size: var(--fs-title);
+  font-weight: 800;
+}
+
+.ui-level {
+  min-width: 24px;
+  margin-right: 6px;
+  padding: 2px 6px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--text-soft);
+  font-size: var(--fs-body);
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Touch: 40px tap targets (ui.md, Tap targets) and tighter page padding. */
+@media not ((hover: hover) and (pointer: fine)) {
+  button.ui-btn,
+  button.ui-icon-btn,
+  button.ui-tab,
+  button.ui-chip,
+  button.ui-row {
+    min-height: 40px;
+  }
+
+  button.ui-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  button.ui-chip {
+    border-radius: 20px;
+  }
+
+  .ui-panel-head {
+    min-height: 30px;
+    max-height: 30px;
+    padding: 0 8px;
+  }
+
+  .ui-panel-body {
+    padding: 8px;
+  }
+
+  .ui-panel-foot {
+    padding: 6px 8px;
+  }
+
+  .ui-topbar {
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left));
+  }
+
+  .ui-topbar-end {
+    gap: 2px;
+  }
+}

@@ -712,7 +712,9 @@ export function dormsYard({ C, x0, x1, z }) {
   const glass = C['ship-glass'];
   const [z0, z1] = [z - 1.5, z + 1.5];
   const [b0, b1] = [x0 + 0.1, x1 - 0.1];
-  n.push(ided('sky-floor', box(b0, z0, b1, z1, U - 0.2, U, FLOOR)));
+  // its floor runs in to the west block's edge, under its end wall: from the wall, it left a
+  // slit at the doorway onto the drop (map-voids.mjs)
+  n.push(ided('sky-floor', box(x0, z0, b1, z1, U - 0.2, U, FLOOR)));
   n.push(
     ...roomWalls({
       rooms: [{ r: [b0, z0, b1, z1], yb: U, yt: U + 2.6 }],

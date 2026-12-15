@@ -499,7 +499,7 @@ A working harbor that's emptied out, and the big extraction map: room for six pa
 
 - Code: `scripts/gen-port.mjs` builds the whole map from its traced tables: the land's outline, the places' buildings and lots, the roads, the woods, the spawns and the extractions.
 - Content: `content/maps/port.json`, `content/raids/port.json` (dev only, tagged test).
-- Tools: `node scripts/map-report.mjs port`, `node scripts/map-overlaps.mjs port` (the generator runs the overlap and fake-cover checks itself).
+- Tools: `node scripts/map-report.mjs port`, `node scripts/map-overlaps.mjs port` (the generator runs the overlap, voids and fake-cover checks itself).
 
 ## Open questions
 

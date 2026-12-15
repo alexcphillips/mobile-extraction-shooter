@@ -226,7 +226,7 @@ export function showVision(el: HTMLElement, view: View | undefined): void {
 
 /**
  * Night vision (GZ-5) as one overlay over the screen: the tube's dark mask, grain and the
- * tint, blended over the picture (style.css, #nv-view); brightness and softness are set on
+ * tint, blended over the picture (styles/hud.css, #nv-view); brightness and softness are set on
  * the canvas and the renderer by the caller. Null hides it.
  */
 export function showNightVision(el: HTMLElement, nv: NightVisionDef | null): void {

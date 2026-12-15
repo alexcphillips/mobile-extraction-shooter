@@ -7,6 +7,7 @@ import { createRng } from '../rng';
 import {
   GRACE_TICKS,
   RaidLoop,
+  nameDeaths,
   spreadSpawn,
   type RaidCheckpoint,
   type RaidJoiner,
@@ -96,7 +97,9 @@ describe('RaidLoop', () => {
     expect(c.spawn).not.toBe(a.spawn);
     const at = (id: number) => r.sim.entities.find((e) => e.id === id)!;
     expect(Math.hypot(at(a.you).x - at(b.you).x, at(a.you).z - at(b.you).z)).toBeCloseTo(0.9);
-    expect(Object.values(a.players).sort()).toEqual(['a', 'b', 'c']);
+    // Each knows only their own party by name (C21).
+    expect(Object.values(a.players).sort()).toEqual(['a', 'b']);
+    expect(Object.values(c.players)).toEqual(['c']);
     // Each knows their party mates (aim assist skips them), and only them.
     expect(a.mates).toEqual([b.you]);
     expect(b.mates).toEqual([a.you]);
@@ -349,5 +352,31 @@ describe('spreadSpawn', () => {
     // Taken at both ends: the middle is farthest from both.
     for (let k = 0; k < 100; k++)
       expect([2, 3, 4, 5]).toContain(spreadSpawn(rng, free, [row[0]!, row[7]!]).id);
+  });
+});
+
+describe('nameDeaths', () => {
+  const nameOf = (id: number) => ({ 1: 'ana', 2: 'bob' })[id];
+  const events = [
+    { type: 'death' as const, target: 1, by: 2 },
+    { type: 'death' as const, target: 3, by: 1 },
+    { type: 'death' as const, target: 1, by: 0 },
+  ];
+
+  it('names the other player on a death you are in, and nothing else', () => {
+    expect(nameDeaths(events, 1, nameOf)).toEqual([
+      { type: 'death', target: 1, by: 2, name: 'bob' },
+      // Killed an AI: no name to give.
+      { type: 'death', target: 3, by: 1 },
+      { type: 'death', target: 1, by: 0 },
+    ]);
+    // Bob killed ana: he learns her name. A third player who saw it learns nobody's.
+    expect(nameDeaths(events, 2, nameOf)[0]).toEqual({
+      type: 'death',
+      target: 1,
+      by: 2,
+      name: 'ana',
+    });
+    expect(nameDeaths(events, 9, nameOf)).toEqual(events);
   });
 });

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadContent } from './content/format';
 import { STARTING_KIT_FORMAT } from './content/starting-kits';
 import { noAttachments } from './content/items';
-import { addItem, createGrid, isFree, placeAt } from './inventory/grid';
+import { addItem, createGrid, isFree, placeAt, type Item } from './inventory/grid';
 import {
   PROFILE_FORMAT,
   PROFILE,
@@ -10,6 +10,7 @@ import {
   checkProfile,
   countItems,
   itemGained,
+  stateGained,
   newProfile,
   parseGear,
   restGear,
@@ -418,6 +419,62 @@ describe('itemGained', () => {
     const after = profile();
     (after.gear.primary1 as WeaponState).attachments.optic = 'scope';
     expect(itemGained(items, before, after)).toBe('scope');
+  });
+});
+
+describe('stateGained (T1)', () => {
+  const copy = (p: Profile): Profile => JSON.parse(JSON.stringify(p)) as Profile;
+  const add = (p: Profile, id: string, extra: Partial<Item> = {}) => {
+    const item = { ...createItem(items, id), ...extra };
+    addItem(items, p.stash[0]!, item);
+    return item;
+  };
+
+  it('lets items move, be used up and lose found, but refuses found set on any item', () => {
+    const before = profile();
+    add(before, 'watch', { found: true });
+    add(before, 'watch');
+    const after = copy(before);
+    expect(stateGained(items, before, after)).toBeNull();
+    const watches = after.stash[0]!.items.filter((gi) => gi.item.item === 'watch');
+    for (const gi of watches) delete gi.item.found;
+    expect(stateGained(items, before, after)).toBeNull();
+    for (const gi of watches) gi.item.found = true;
+    expect(stateGained(items, before, after)).toMatch(/more "watch" found/);
+  });
+
+  it('refuses found on a fitted visor or a plate', () => {
+    const before = profile();
+    const helmet = add(before, 'full-helmet');
+    helmet.fitted = createItem(items, 'visor');
+    const after = copy(before);
+    after.stash[0]!.items.at(-1)!.item.fitted!.found = true;
+    expect(stateGained(items, before, after)).toMatch(/"visor" found/);
+  });
+
+  it('refuses refilled meds, repair kits and keys, and uses poured from one into another', () => {
+    const before = profile();
+    add(before, 'medkit', { left: 40 });
+    add(before, 'medkit', { left: 60 });
+    add(before, 'repair-kit', { left: 10 });
+    add(before, 'worn-key', { left: 1 });
+    const edit = (fn: (it: Item) => void, id: string) => {
+      const after = copy(before);
+      fn(after.stash[0]!.items.find((gi) => gi.item.item === id)!.item);
+      return stateGained(items, before, after);
+    };
+    expect(edit((it) => (it.left = 30), 'medkit')).toBeNull();
+    expect(edit((it) => (it.left = 100), 'medkit')).toMatch(/"medkit" has more uses/);
+    // 40 and 60 into 0 and 100: no more in all, but one has more than either had.
+    const poured = copy(before);
+    const kits = poured.stash[0]!.items.filter((gi) => gi.item.item === 'medkit');
+    kits[0]!.item.left = 0;
+    kits[1]!.item.left = 100;
+    expect(stateGained(items, before, poured)).toMatch(/"medkit"/);
+    expect(edit((it) => (it.left = 50), 'repair-kit')).toMatch(/"repair-kit"/);
+    // Left out, a key has no limit.
+    expect(edit((it) => delete it.left, 'worn-key')).toMatch(/"worn-key"/);
+    expect(edit((it) => delete it.left, 'medkit')).toBeNull(); // 1, as the sim reads it
   });
 });
 

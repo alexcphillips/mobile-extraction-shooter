@@ -1,0 +1,982 @@
+/* The raid screen and the inventory (ui/raid-screen.tsx), the map tab included. */
+
+/* The raid screen: tabs, then the inventory's three columns (your gear, your grids, what
+   you're looting) over a bar about the selected item. The game keeps running behind it. */
+#raid {
+  position: fixed;
+  inset: 0;
+}
+
+#raid[hidden] {
+  display: none;
+}
+
+/* While it's open, the HUD goes, except the health bar, which sits in the tab bar's gap. */
+body:has(#raid:not([hidden])) :is(#hud, #ammo, #controls, #settings-button) {
+  display: none;
+}
+
+/* The raid screen shows its own small health strip in the top bar instead (2026-11-06). */
+body:has(#raid:not([hidden])) #vitals {
+  display: none;
+}
+
+.raid-health {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.raid-health small {
+  color: var(--muted);
+  font-size: var(--fs-tag);
+}
+
+/* A bleeding zone: a pulsing white outline, as on the HUD. */
+.raid-health svg .bleed {
+  stroke: var(--text);
+  stroke-width: 1.6;
+  animation: bleed-pulse 0.9s ease-in-out infinite alternate;
+}
+
+/* The inventory screens' palette (2026-11-06, the Delta Force look). */
+.raid {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  padding: max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background:
+    radial-gradient(
+      ellipse at 70% 0%,
+      color-mix(in srgb, var(--line-strong) 25%, transparent),
+      transparent 60%
+    ),
+    color-mix(in srgb, var(--bg) 95%, transparent);
+  color: var(--text);
+  font:
+    var(--fs-body)/1.3 system-ui,
+    -apple-system,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.raid button {
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: linear-gradient(to bottom, var(--line), var(--cell-line));
+  color: inherit;
+  font: inherit;
+}
+
+@media (hover: hover) {
+  .raid button:not(:disabled):hover {
+    border-color: var(--dim);
+    background: linear-gradient(to bottom, var(--line), var(--line));
+  }
+}
+
+.raid button.active,
+.raid button.primary {
+  border-color: var(--accent);
+  background: linear-gradient(to bottom, var(--accent), var(--accent));
+  color: var(--accent-ink);
+}
+
+.raid-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.raid-spacer {
+  flex: 1;
+}
+
+.raid-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+/* The map tab: the SVG fills it, with the zoom button over its corner. */
+.raid-map {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.raid-map-svg {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.raid-map-svg text {
+  font-family: system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.raid-map-tools {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* The floor buttons (2026-11-09), top floor first; the one shown lit, yours marked •. */
+.raid-map-floors {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.raid-map-floors button.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.raid-note {
+  margin: 4px 0;
+  color: var(--muted);
+}
+
+.inv {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/*
+ * The columns (2026-11-06, the user's call, after Delta Force's warehouse): framed panels
+ * side by side on a phone too, each as wide as its content can ever be (inventory-
+ * layout.ts), so nothing moves when a bag goes on or off. The open stash, body or
+ * container is anchored to the right, past a spacer.
+ */
+.inv-cols {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-height: 0;
+  padding-right: max(0px, min(24px, calc(100vw - 1200px)));
+}
+
+.inv-spacer {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Loadout's bar has no title, so no amber edge either (2026-11-09). */
+.inv-gear .inv-panel-head {
+  box-shadow: none;
+}
+
+/* Pushes what follows it in a title bar to the right (Loadout's worth left, ? right). */
+.inv-panel-fill {
+  flex: 1;
+}
+
+/*
+ * On a PC (2026-11-09, the user's call): the loadout off the screen's left edge. A phone
+ * keeps it tight. inventory-layout.ts counts this room (PC_ROOM).
+ */
+@media (hover: hover) and (pointer: fine) {
+  .inv-cols {
+    padding-left: 24px;
+  }
+}
+
+/* On a PC, your gear and what you carry side by side on one card (inventory-layout.ts → LOADOUT_SPLIT). */
+.inv-split {
+  display: flex;
+  align-items: flex-start;
+}
+
+.inv-panel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.35);
+}
+
+.inv-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(to bottom, var(--raised-hi), var(--raised));
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.inv .inv-panel-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex: 1;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* Each panel scrolls on its own; a finger on an item scrolls it until the item lifts (ui/drag.ts). */
+.inv-panel-body {
+  box-sizing: content-box;
+  flex: 1;
+  min-height: 0;
+  padding: 8px 8px 8px;
+  /* Room for a scrollbar, so the content keeps its width when one shows. */
+  padding-right: 14px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.inv-worth {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.inv-worth b {
+  color: var(--money);
+  font-weight: 600;
+}
+
+/* The carried weight (BW-3): plain, amber while it slows you, red with no sprint. */
+.inv-load b {
+  color: var(--text);
+}
+
+.inv-load.slow b {
+  color: var(--accent);
+}
+
+.inv-load.over b {
+  color: var(--danger);
+}
+
+.raid .inv-help-button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: var(--fs-meta);
+  font-weight: 700;
+}
+
+/* How the inventory works, from the ? in the Loadout panel. A tap closes it. */
+.inv-help {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 6;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--cell-bg);
+  color: var(--text-soft);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+}
+
+/* The card beside the mouse over an item (PC only). */
+.inv-hover {
+  position: fixed;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 220px;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border: 1px solid;
+  border-left-width: 3px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  color: var(--text-soft);
+  font-size: var(--fs-meta);
+  pointer-events: none;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+}
+
+.inv-hover b {
+  font-size: var(--fs-body);
+}
+
+.inv-hover-kind {
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.inv h2,
+.inv h3 {
+  margin: 2px 0 4px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.inv-section {
+  margin-bottom: 8px;
+}
+
+.inv-slots {
+  display: grid;
+  grid-template-columns: repeat(3, calc(var(--cell) * 2));
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+/* The quest pouch: shown only, each tile tagged banked or not. */
+.inv-pouch .inv-slot {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--bg));
+}
+
+.inv-pouch-tag {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  font-size: var(--fs-tag);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--accent);
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.inv-pouch-tag.banked {
+  color: var(--gain);
+}
+
+.inv-holder {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.inv-holder > * {
+  flex: none;
+}
+
+.inv-holder .inv-slots {
+  grid-template-columns: calc(var(--cell) * 2);
+  margin-bottom: 0;
+}
+
+/* The open container or stash page, and a rig or backpack opened from it beside it. */
+.inv-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.inv-open > * {
+  flex: none;
+}
+
+/*
+ * An open rig's or backpack's window (2026-11-11, the user's call): floating over the whole
+ * inventory, dragged by its title bar; later windows are later in the page, so on top. The
+ * item details card (z-index 5) stays above them.
+ */
+.inv-bag {
+  position: fixed;
+  z-index: 4;
+  padding: 6px;
+  border: 1px solid;
+  border-radius: 4px;
+  background: var(--raised);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.55);
+}
+
+.inv-bag-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.inv-bag-head h3 {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.inv-bag-head button {
+  min-height: 28px;
+  padding: 0 8px;
+}
+
+/* The rig or backpack whose contents are open. */
+.inv-item.open {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+/* A body's gear and grids: side by side where the column is wide enough, else stacked. */
+.inv-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 16px;
+}
+
+.inv-body > * {
+  flex: none;
+}
+
+.inv-slot {
+  position: relative;
+  height: calc(var(--cell) * 2);
+  box-sizing: border-box;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  background: var(--cell-bg);
+}
+
+.inv-slot.wide {
+  grid-column: span 2;
+}
+
+.inv-slot.center {
+  grid-column: span 3;
+  justify-self: center;
+  width: calc(var(--cell) * 2);
+}
+
+/*
+ * On a phone (2026-11-09, the user's call): the same width as three two-cell columns, cut
+ * into six so the helmet and armor can take half the row each, as wide together as a
+ * primary and the knife. Six columns of a cell less 2 px with 4 px gaps keep a primary at
+ * four cells and 4 px, and the sidearm and knife at two cells.
+ */
+.inv-slots.halves {
+  grid-template-columns: repeat(6, calc(var(--cell) - 2px));
+}
+
+/*
+ * In the merged phone column (UI-4): the six columns share the column's whole width, as
+ * wide as the widest backpack beside its slot, so the gear doesn't leave a third of it empty.
+ */
+.inv-gear .inv-slots.halves {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.inv-slots.halves .inv-slot {
+  grid-column: span 2;
+}
+
+.inv-slots.halves .inv-slot.wide {
+  grid-column: span 4;
+}
+
+.inv-slots.halves .inv-slot.half {
+  grid-column: span 3;
+}
+
+/* GZ-2: the helmet in the middle column with the headset to its right, on a PC. */
+.inv-slots:not(.halves) .inv-slot.head {
+  grid-column: 2;
+}
+
+.inv-slots:not(.halves) .inv-slot.ears {
+  grid-column: 3;
+}
+
+.inv-slot-name {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: var(--fs-tag);
+  color: var(--muted);
+}
+
+/* The armor slot while an armored rig is worn (2026-11-11): shut, hatched, saying why. */
+.inv-slot.shut {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgb(255 255 255 / 0.03) 0 6px,
+    rgb(0 0 0 / 0.18) 6px 12px
+  );
+  opacity: 0.7;
+}
+
+.inv-slot-shut {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: var(--fs-tag);
+  color: var(--muted);
+  text-align: center;
+  pointer-events: none;
+}
+
+.inv-slot-shut small {
+  font-size: var(--fs-tag);
+  color: var(--muted);
+}
+
+/* An empty slot's ghost: the picture of what goes there, flat light gray and faint. */
+.inv-slot-ghost {
+  position: absolute;
+  inset: 6px;
+  background: var(--text-soft);
+  opacity: 0.14;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  pointer-events: none;
+}
+
+.inv-slot.drop-ok {
+  outline: 2px solid var(--gain);
+}
+
+/* While dragging, every empty slot the item would go in: shaded green, its ghost too. */
+.inv-slot.drop-fits {
+  background-color: color-mix(in srgb, var(--gain) 14%, transparent);
+}
+
+.inv-slot.drop-fits .inv-slot-ghost {
+  background: var(--gain);
+  opacity: 0.32;
+}
+
+.inv-slot.drop-bad {
+  outline: 2px solid var(--danger);
+}
+
+.inv-slot .inv-item {
+  inset: 0;
+}
+
+/* The kit's tile (kit/item-tile.tsx) placed by a grid, or stretched to fill its slot. */
+.inv-grid > .inv-item.ui-tile,
+.inv-slot .inv-item.ui-tile {
+  position: absolute;
+}
+
+.inv-slot .inv-item.ui-tile {
+  width: auto;
+  height: auto;
+}
+
+/* The gun (or knife) in hand: a bar down its left edge; a favorite's strip inside it. */
+.inv-item.in-hand {
+  box-shadow: inset 3px 0 0 var(--text);
+}
+
+.inv-item.in-hand.favorite {
+  box-shadow:
+    inset 3px 0 0 var(--text),
+    inset 6px 0 0 var(--favorite);
+}
+
+.inv-ground {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4px;
+  min-height: calc(var(--cell) * 4);
+  padding: 4px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 4px;
+}
+
+.inv-ground.drop-ok {
+  border-color: var(--gain);
+  background: color-mix(in srgb, var(--gain) 8%, transparent);
+}
+
+.inv-ground.drop-bad {
+  border-color: var(--danger);
+}
+
+.inv-ground .inv-item {
+  position: relative;
+  flex: none;
+}
+
+.inv-grid {
+  position: relative;
+  background-color: var(--cell-bg);
+  background-image:
+    linear-gradient(to right, var(--cell-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cell-line) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  outline: 1px solid var(--line);
+}
+
+/* A vault cell not yet opened by the Secure locker: hatched, takes nothing. */
+.inv-locked {
+  position: absolute;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(45deg, rgb(0 0 0 / 0.55) 0 4px, rgb(0 0 0 / 0.3) 4px 8px);
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+/* A rig's or backpack's sections: each its own .inv-grid, a gap apart. */
+.inv-sections {
+  position: relative;
+}
+
+.inv-sections > .inv-grid {
+  position: absolute;
+}
+
+.inv-item {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 3px;
+  /* A finger can scroll the panel from an item; holding still lifts it (ui/drag.ts). */
+  touch-action: pan-y;
+}
+
+/* Where a double-tap would put it, shaded over the tile the first few taps (UX-2). */
+.inv-item[data-hint]::after {
+  content: attr(data-hint);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  background: rgb(0 0 0 / 0.62);
+  color: var(--accent);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: none;
+  animation: quick-hint 1.6s ease-out forwards;
+}
+
+@keyframes quick-hint {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A white border when the mouse is on it (a glow until 2026-11-09). */
+@media (hover: hover) {
+  .inv-item:hover {
+    border-color: var(--text);
+  }
+}
+
+.inv-item.selected {
+  border: 2px solid var(--accent);
+}
+
+/* A gun an attachment is dragged over that it fits. */
+.inv-item.drop-ok {
+  outline: 2px solid var(--gain);
+}
+
+.inv-item.dragging {
+  opacity: 0.3;
+}
+
+/* An item's picture (2026-11-02), behind its name and badges. */
+.inv-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+
+.inv-art-fit {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: none;
+}
+
+/* Not searched out yet (2026-11-06): a dark tile with a "?", pulsing while it's searched. */
+.inv-item.inv-unsearched {
+  display: grid;
+  place-items: center;
+  border-color: var(--line-strong);
+  background: repeating-linear-gradient(-45deg, var(--panel) 0 6px, var(--raised) 6px 12px);
+  color: var(--dim);
+  font-size: var(--fs-title);
+  font-weight: 700;
+  animation: unsearched 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes unsearched {
+  to {
+    color: var(--muted);
+  }
+}
+
+.inv-searching {
+  color: var(--text-soft);
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-item.inv-unsearched {
+    animation: none;
+  }
+}
+
+/*
+ * Where a favorite turns up in a body, a container or on the ground (not your own gear
+ * or the stash): a gold outline that glows, so it's seen at a glance.
+ */
+.inv-loot:not(.is-stash) .inv-item.favorite {
+  border-color: var(--favorite);
+  box-shadow:
+    0 0 0 1px var(--favorite),
+    0 0 12px 1px color-mix(in srgb, var(--favorite) 65%, transparent);
+  animation: favorite-glow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes favorite-glow {
+  from {
+    box-shadow:
+      0 0 0 1px var(--favorite),
+      0 0 6px 0 color-mix(in srgb, var(--favorite) 40%, transparent);
+  }
+  to {
+    box-shadow:
+      0 0 0 1px var(--favorite),
+      0 0 14px 2px color-mix(in srgb, var(--favorite) 75%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-loot:not(.is-stash) .inv-item.favorite {
+    animation: none;
+  }
+}
+
+.raid button.favorited {
+  border-color: var(--favorite);
+  color: var(--favorite);
+}
+
+.inv-drop {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--gain);
+  background: color-mix(in srgb, var(--gain) 25%, transparent);
+  pointer-events: none;
+}
+
+.inv-drop.bad {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 25%, transparent);
+}
+
+.inv-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  padding: 2px 3px;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  opacity: 0.85;
+  color: var(--text);
+  font:
+    var(--fs-tag)/1.1 system-ui,
+    -apple-system,
+    sans-serif;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Lifted by a held finger (UX-1): it pops up off the grid, so you know it's picked up. */
+.inv-ghost.lifted {
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.55);
+  animation: inv-lift 120ms ease-out;
+}
+
+@keyframes inv-lift {
+  from {
+    scale: 1;
+    box-shadow: none;
+  }
+  50% {
+    scale: 1.12;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+.inv-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.inv-bar-name {
+  font-weight: 600;
+}
+
+.inv-bar-info,
+.inv-hint {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.inv-bar-info {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The open gun's attachment slots in its details, and the picker that opens under them. */
+.inv-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px 0;
+}
+
+.inv-parts-slots {
+  display: flex;
+  gap: 6px;
+}
+
+.raid button.inv-part {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--line-strong);
+  text-align: left;
+}
+
+.raid button.inv-part.open {
+  outline: 2px solid var(--accent);
+}
+
+.inv-part-slot {
+  color: var(--muted);
+  font-size: var(--fs-tag);
+}
+
+.inv-part-name,
+.inv-part-empty {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inv-part-empty {
+  color: var(--dim);
+}
+
+.inv-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--raised);
+}
+
+.raid .inv-picker button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.inv-picker button span {
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+/* What a choice does to the gun (WS-3), on its own line under the name. */
+.raid .inv-picker button {
+  flex-wrap: wrap;
+}
+
+.inv-picker button .inv-picker-changes {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+/* Pack Mags (MG-2), in the gear panel's header. */
+.inv-pack {
+  flex: none;
+  padding: 2px 8px;
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}

@@ -13,4 +13,10 @@ export interface Env {
    * the admin routes and cheats still need ADMIN. On the dev server everyone is an admin.
    */
   ADMIN_USERS?: string;
+  /** Sign-ups per IP (T2, limits.ts): Cloudflare's rate limiting, counted per location. */
+  SIGNUPS: RateLimit;
+  /** Logins per IP (T2). */
+  LOGINS: RateLimit;
+  /** Requests that change something, per account (T2). */
+  WRITES: RateLimit;
 }

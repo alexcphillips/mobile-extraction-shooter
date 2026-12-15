@@ -154,9 +154,11 @@ export function marina({ C }) {
     type: 'stairs',
     id: 'marina-office-stairs',
     color: L.steel,
-    pos: [-15.8, 0, -7.2],
+    // to the hole's west and north edges: short of them it left slits onto the drop
+    // (map-voids.mjs)
+    pos: [-15.825, 0, -7.225],
     yaw: 180,
-    size: [1.2, G, 5.2],
+    size: [1.25, G, 5.25],
     thickness: 0.2,
   });
   out.push(...railing('marina-office-stairs-rail', [-16.45, -4.6], [-16.45, -9.8], 0, L.steel, G));
@@ -170,12 +172,12 @@ export function marina({ C }) {
     type: 'stairs',
     id: 'marina-balcony-stairs',
     color: L.steel,
-    pos: [-11.9, 0, 0.85],
+    pos: [-11.95, 0, 0.85], // its head at the balcony's edge, -14.6
     yaw: -90,
-    size: [1.2, G, 5.2],
+    size: [1.2, G, 5.3],
     thickness: 0.2,
   });
-  out.push(...railing('marina-balcony-stairs-rail', [-9.3, 1.5], [-14.5, 1.5], 0, L.steel, G));
+  out.push(...railing('marina-balcony-stairs-rail', [-9.3, 1.5], [-14.6, 1.5], 0, L.steel, G));
   // its roof: gabled, slate
   const kit = buildingKit({ C: {} });
   out.push(

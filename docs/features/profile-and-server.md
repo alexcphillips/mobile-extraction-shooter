@@ -1,0 +1,37 @@
+# Profile and server
+
+The profile is a player's stash, gear, money and progress, kept on the server. Between raids the player arranges it freely, and it must feel instant, but nothing done on the phone can make anything: only raids, vendors, the market, quests and the Hangar add to a profile, and each of those is decided on the server.
+
+## Rules
+
+### Stash saves
+`PUT /profile` takes the whole profile, edited on the phone, so it checks the edit against the stored one and refuses it whole if any check fails.
+- **Checks:** well-formed and within the stash pages the Stash level gives. Money, XP, quests, quest items, vendor standing and the Hangar are unchanged. No item there's more of, counting stacks, attachments and loaded rounds. No item found in raid that wasn't. No item with more uses left than one before it had, matched best to best, so meds, repair kits and keys can't be refilled or poured into each other. No armor mended by more than repair kits spent, and no max durability gained. Refused while the gear is in a raid, or from an old version.
+- **Trusts:** where things are, how they're arranged and loaded, and settings on an item that change nothing it's worth: a folded stock, lasers off, the sight in use, a visor's cracks.
+
+### Limits on abuse
+Nothing one client sends may fill D1 or spend a daily quota. Three layers:
+- **The edge rule** holds back a flood of requests before it reaches the Worker, since every request that reaches it counts toward the Worker's quota, refused or not. It is set in Cloudflare's dashboard, not in code (Security → WAF → Rate limiting rules; the free plan allows one): requests whose path starts with `/api/`, counted per IP over the plan's shortest period, blocked for the same time. The threshold sits well above what a menu-browsing player sends, including friends and party polling.
+- **The Worker's limits** (`packages/server/src/limits.ts`, Cloudflare's rate limiting binding, nothing stored): sign-ups and logins per IP, and every request that changes something per account, checked as the session is. A refusal is `too-many`. Counts are approximate and kept per Cloudflare location, which is enough to hold back one flooder. The numbers live in `LIMITS` and `wrangler.jsonc` together; a test keeps them equal.
+- **Caps on rows per account**, for what does get written: friends and requests waiting, listings up, error reports an hour.
+
+### Dev powers stay in dev
+The admin routes, free repairs, keeping gear after a death and maps still being built need `ADMIN` on the Worker, which only `wrangler dev` sets; the cheats, the Admin page and the editors need a dev build. In production every admin route answers not found, as if it weren't there.
+- Every deploy runs `scripts/prod-check.mjs` first: no Worker config, environment or deploy command sets `ADMIN`, and the built client holds no dev-only code. A deploy that fails it stops before uploading.
+- An admin-only item (marked `admin`, or a spawner gun) is named in no content file but its own, so no loot table, loadout, vendor, quest or kit hands one out.
+- Inside a server raid the cheats never apply and spawner guns do nothing (coop.md C21).
+
+## Decisions
+
+- **The whole-profile save stays, with checks** rather than moves the server applies one by one: every state an item carries is either counted, held to what it was, or harmless to set. A new state on items needs a check here before it ships.
+
+## Where it lives
+
+- Code: `packages/server/src/profiles.ts`; the limits in `packages/server/src/limits.ts` and `packages/server/wrangler.jsonc`; the checks in `packages/shared/src/profile.ts` (`itemGained`, `stateGained`, `overRepaired`, `checkProfile`).
+- Tests: `packages/server/src/raids.test.ts` (PUT /profile), `packages/shared/src/profile.test.ts`, `packages/server/src/limits.test.ts`, `packages/server/src/admin.test.ts` and `packages/server/src/prod-check.test.ts` (dev powers).
+- Tools: `scripts/prod-check.mjs`, run by every deploy. `scripts/raid-bench/server-bots.mjs` keeps its bot accounts between runs, as sign-ups are limited.
+
+## Open questions
+
+- **Sign-ups from many IPs.** The limits hold back one place; someone rotating IPs can still make accounts. Cloudflare Turnstile on the sign-up form (free) would stop scripts; worth it once strangers can sign up.
+- **Locking someone else out.** Wrong passwords lock an account, so anyone who knows a username can keep it locked from many IPs. Lock the guesser's IP instead, or ask for Turnstile after a few wrong tries.

@@ -47,7 +47,7 @@ The courtyard, aprons and verges round a building, once its outside is done. The
 2. **Find the builder and its frame.** Grep the map's feature doc for the building, read the builder's header, and get world bounds with a `node -e` over the map. Never read the map file whole.
 3. **Write the dressing** as its own function, wire it into the generator, and regenerate. The generator runs the overlap and fake-cover checks and pulls back coplanar faces.
 4. **Check that play didn't change:** `node scripts/map-report.mjs <map> --zone <area> --detail` (perches and drops the same as before), and `node scripts/poi-review.mjs` with `--lines` and `--reach` for the area. For a new prefab, run `node scripts/prefab-flicker.mjs <id>` and `node scripts/coplanar-faces.mjs --prefab <id>`, and look at it with `node scripts/prefabs.mjs <id> --sheet`.
-5. **Look again from the same views**, and fix what reads wrong: mirrored letters, floating parts, trims inside a room.
+5. **Look again from the same views** with `--before <ref>` added (each picture is the ref's map beside the disk's, same camera), and fix what reads wrong: mirrored letters, floating parts, trims inside a room.
 6. **Report** with the screenshots' paths and one short table of the checks.
 
 ## Pitfalls

@@ -224,6 +224,8 @@ export type ApiErrorCode =
   | 'wrong-login'
   /** Too many wrong passwords; try again later. */
   | 'locked'
+  /** Too many requests from this account or place in a short time (T2); try again soon. */
+  | 'too-many'
   /** The gear is in a raid. */
   | 'in-raid'
   /** That raid has already ended differently (for example counted as missing). */

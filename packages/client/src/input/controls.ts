@@ -24,7 +24,7 @@ const PITCH_LIMIT = 1.4;
  */
 const BUTTON_SLOP = 12;
 
-/** Dragging this far straight up from where the thumb landed locks sprinting. #sprint-zone in style.css marks the spot. */
+/** Dragging this far straight up from where the thumb landed locks sprinting. #sprint-zone in styles/hud.css marks the spot. */
 const LOCK_DISTANCE = 110;
 /** A touch shorter and smaller than this is a tap (which unlocks sprinting). */
 const TAP_MS = 250;

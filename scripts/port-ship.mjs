@@ -116,9 +116,9 @@ function flight(id, [x0, x1], from, to, y, rise, color) {
     type: 'stairs',
     id,
     color,
-    pos: [r2((x0 + x1) / 2), y, r2((from + to) / 2)],
+    pos: [r3((x0 + x1) / 2), y, r2((from + to) / 2)],
     ...(up ? {} : { yaw: 180 }),
-    size: [r2(x1 - x0), rise, r2(Math.abs(to - from))],
+    size: [r3(x1 - x0), rise, r2(Math.abs(to - from))],
   };
 }
 /** Straight stairs over [z0, z1] climbing from x `from` (y) toward x `to` (y + rise). */
@@ -745,9 +745,19 @@ export function shipNodes({ C, BED, rand }) {
     put('cable-drum', 487.6, 46.6, 'h1-deck-drum-1', 0, COVER);
     put('cable-drum', 490.6, 49.2, 'h1-deck-drum-2', 90, COVER);
     put('steel-coil-row', 493.6, 46.4, 'h1-deck-coils', 0, COVER);
-    // the stair up from the cover to the lashing bridge's upper tier, in the first lane
+    // the stair up from the cover to the lashing bridge's upper tier, the first lane's width
+    // less a millimeter each side (narrower, it stood a slit off the stacks: map-voids.mjs;
+    // touching, the containers' proud corner rails cut into it: map-overlaps.mjs)
     n.push(
-      flight('cm-h1-tier-stairs', [482.7, 484.5], cz1 - 4.4, cz1, COVER, TIER - COVER, col.steel),
+      flight(
+        'cm-h1-tier-stairs',
+        [482.601, 484.599],
+        cz1 - 4.4,
+        cz1,
+        COVER,
+        TIER - COVER,
+        col.steel,
+      ),
     );
   }
   // The lashing bridge between holds 1 and 2: a solid base up to the covers' height, posts,
@@ -1697,7 +1707,8 @@ export function shipNodes({ C, BED, rand }) {
         col.rail,
       ),
     );
-    // the flight up from the deck below, rising toward +x
+    // the flight up from the deck below, rising toward +x to the hole's far edge (stopping
+    // short of it left a slit onto the drop: map-voids.mjs)
     const from = LV[k];
     const x0 = hole[0] + 0.05;
     n.push(
@@ -1705,7 +1716,7 @@ export function shipNodes({ C, BED, rand }) {
         `cm-aft-stairs-${lv}`,
         [AFT_STAIR.z0, AFT_STAIR.z1],
         x0,
-        x0 + 5.5,
+        hole[1],
         from,
         y - from,
         col.steel,
@@ -1715,7 +1726,7 @@ export function shipNodes({ C, BED, rand }) {
       ...slopeRail(
         `cm-aft-stairs-${lv}-rail`,
         [x0, from, AFT_STAIR.z1 + 0.06],
-        [x0 + 5.5, y, AFT_STAIR.z1 + 0.06],
+        [hole[1], y, AFT_STAIR.z1 + 0.06],
         col.rail,
       ),
     );

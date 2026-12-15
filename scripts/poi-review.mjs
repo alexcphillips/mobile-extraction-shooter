@@ -4,6 +4,7 @@
 //
 //   node scripts/poi-review.mjs <map> --box x0,z0,x1,z1 [--plan] [--lines] [--eye 1.6]
 //        [--reach name=x,y,z ...] [--from x,z] [--trace x,z,deg ...] [--frame ox,oz,yaw]
+//        [--before <git ref>] [--shots <out-dir>]
 //
 // --plan    the box at 1 m: '#' solid at standing eye height, 'o' waist only, ',' open
 //           floor under a roof, '.' open sky. Door nodes count as solid (doors are closed).
@@ -17,7 +18,15 @@
 // --trace   one line from x,z at deg (0° +x, 90° +z): its length, end and points along it, also
 //           in a building's own frame with --frame (its group's pos and yaw), to find the gap it
 //           threads.
-import { readdirSync } from 'node:fs';
+// --shots   five views of the box (one high over its south side, one from each corner) saved
+//           in <out-dir> by map-shot.mjs; with --before <ref>, each the ref's map beside the
+//           disk's, same camera. Use it whenever the POI has changed. Needs `npm run dev`.
+// --before  also marks the --plan's cells that changed since the ref: '+' more solid (open to
+//           roofed, waist or wall; waist to wall), '-' more open. Compile only, no dev server.
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { importTs, readContent, SHARED } from './mapkit/import-ts.mjs';
 
 const args = process.argv.slice(2);
@@ -37,33 +46,79 @@ const [X0, Z0, X1, Z1] = nums(opt('--box'));
 const eye = Number(opt('--eye') ?? 1.6);
 
 const lib = await importTs([SHARED]);
-const files = {};
-for (const f of readdirSync('content/prefabs'))
-  if (f.endsWith('.json')) files[`content/prefabs/${f}`] = readContent(`prefabs/${f}`);
-const prefabs = lib.loadById(lib.PREFAB_FORMAT, files);
-const map = lib
-  .loadById(lib.MAP_FORMAT, { [`content/maps/${id}.json`]: readContent(`maps/${id}.json`) })
-  .get(id);
-const world = new lib.CollisionWorld(lib.compileMap(map, prefabs).world);
 
-if (args.includes('--plan')) {
+/** The map's collision world, its files read by `read` (a path under content/). */
+function worldFrom(read, prefabNames) {
+  const files = {};
+  for (const f of prefabNames)
+    if (f.endsWith('.json')) files[`content/prefabs/${f}`] = read(`prefabs/${f}`);
+  const prefabs = lib.loadById(lib.PREFAB_FORMAT, files);
+  const map = lib
+    .loadById(lib.MAP_FORMAT, { [`content/maps/${id}.json`]: read(`maps/${id}.json`) })
+    .get(id);
+  return new lib.CollisionWorld(lib.compileMap(map, prefabs).world);
+}
+const world = worldFrom(readContent, readdirSync('content/prefabs'));
+
+/** The box's plan cells, row by row: '#' solid at eye, 'o' waist, ',' roofed, '.' sky. */
+function planCells(w) {
   // rays across each cell, so 0.2 m walls between sample points still show
   const solid = (x, y, z) =>
-    world.raycast(x - 0.5, y, z, 1, 0, 0, 1) !== Infinity ||
-    world.raycast(x, y, z - 0.5, 0, 0, 1, 1) !== Infinity;
-  const roofed = (x, z) => world.raycast(x, 2.2, z, 0, 1, 0, 12) !== Infinity;
-  let head = '      ';
-  for (let x = X0; x <= X1; x++) head += x % 10 === 0 ? '|' : ' ';
-  const rows = [head + `  (| every 10 m from x ${X0})`];
+    w.raycast(x - 0.5, y, z, 1, 0, 0, 1) !== Infinity ||
+    w.raycast(x, y, z - 0.5, 0, 0, 1, 1) !== Infinity;
+  const roofed = (x, z) => w.raycast(x, 2.2, z, 0, 1, 0, 12) !== Infinity;
+  const rows = [];
   for (let z = Z0; z <= Z1; z++) {
-    let row = String(z).padStart(5) + ' ';
+    let row = '';
     for (let x = X0; x <= X1; x++) {
       const [cx, cz] = [x + 0.5, z + 0.5];
       row += solid(cx, 1.7, cz) ? '#' : solid(cx, 1.0, cz) ? 'o' : roofed(cx, cz) ? ',' : '.';
     }
     rows.push(row);
   }
-  console.log(rows.join('\n'));
+  return rows;
+}
+
+if (args.includes('--plan')) {
+  const now = planCells(world);
+  // with --before, cells that changed since the ref: '+' more solid, '-' more open
+  let was = null;
+  if (opt('--before')) {
+    const ref = opt('--before');
+    const dir = mkdtempSync(join(tmpdir(), 'poi-before-'));
+    const tar = execFileSync(
+      'git',
+      ['archive', ref, 'content/prefabs', `content/maps/${id}.json`],
+      {
+        maxBuffer: 1 << 30,
+      },
+    );
+    execFileSync('tar', ['-x', '-C', dir], { input: tar });
+    const read = (f) => JSON.parse(readFileSync(join(dir, 'content', f), 'utf8'));
+    was = planCells(worldFrom(read, readdirSync(join(dir, 'content/prefabs'))));
+    rmSync(dir, { recursive: true });
+  }
+  let head = '      ';
+  for (let x = X0; x <= X1; x++) head += x % 10 === 0 ? '|' : ' ';
+  const out = [head + `  (| every 10 m from x ${X0})`];
+  const rank = { '#': 3, o: 2, ',': 1, '.': 0 };
+  let [more, less] = [0, 0];
+  now.forEach((row, i) => {
+    let line = '';
+    for (let j = 0; j < row.length; j++) {
+      const [a, b] = [was?.[i][j] ?? row[j], row[j]];
+      if (a === b) line += b;
+      else if (rank[b] > rank[a]) ((line += '+'), more++);
+      else ((line += '-'), less++);
+    }
+    out.push(String(Z0 + i).padStart(5) + ' ' + line);
+  });
+  console.log(out.join('\n'));
+  if (was)
+    console.log(
+      `since ${opt('--before')}: ${more} cells more solid (+), ${less} more open (-)` +
+        (more + less ? '' : ', no change in the box'),
+    );
 }
 
 const reach = [];
@@ -137,4 +192,27 @@ for (let i = 0; i < args.length; i++) {
     `trace ${x},${z} at ${deg}°: ${d === Infinity ? 'clear' : d.toFixed(1) + ' m'}, ends at (${(x + dx * d).toFixed(1)}, ${(z + dz * d).toFixed(1)})${local(x + dx * d, z + dz * d)}`,
   );
   console.log('  ' + pts.join(' '));
+}
+
+if (opt('--shots')) {
+  const r = (n) => Math.round(n * 10) / 10;
+  const [cx, cz] = [(X0 + X1) / 2, (Z0 + Z1) / 2];
+  const R = Math.max(X1 - X0, Z1 - Z0) / 2;
+  const views = [`top=${r(cx)},${r(1.6 * R + 20)},${r(cz + R + 10)},${r(cx)},0,${r(cz)}`];
+  for (const [name, x, z] of [
+    ['nw', X0, Z0],
+    ['ne', X1, Z0],
+    ['se', X1, Z1],
+    ['sw', X0, Z1],
+  ]) {
+    const [dx, dz] = [Math.sign(x - cx), Math.sign(z - cz)];
+    const out = 0.4 * R + 8;
+    views.push(
+      `${name}=${r(x + dx * out)},${r(0.6 * R + 6)},${r(z + dz * out)},${r(cx)},2,${r(cz)}`,
+    );
+  }
+  const before = opt('--before') ? ['--before', opt('--before')] : [];
+  execFileSync('node', ['scripts/map-shot.mjs', id, opt('--shots'), ...views, ...before], {
+    stdio: 'inherit',
+  });
 }

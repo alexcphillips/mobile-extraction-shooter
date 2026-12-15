@@ -242,7 +242,7 @@ export function dropItem(
   state: SimState,
   c: Character,
   item: Item,
-  world?: CollisionWorld,
+  world?: CollisionWorld | null,
   items?: ItemDb,
 ): GroundItem {
   const yaw = nextFloat(state.rng) * Math.PI * 2;

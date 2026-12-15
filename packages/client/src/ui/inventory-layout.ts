@@ -9,6 +9,8 @@ import { GEAR, POCKET_SECTIONS, PROFILE, sectionsOf, type ItemDb, type Section }
  * largest that fits them all across the screen and about ten rows down it.
  */
 
+/** A panel's border and its body's side padding (styles/inventory.css → .inv-panel, .inv-panel-body). */
+export const PANEL_CHROME = 2 + 8 + 14;
 /** Pixels between a grid's sections. */
 export const SECTION_GAP = 6;
 /** Pixels between a rig's or backpack's slot and its grid. */
@@ -16,14 +18,19 @@ export const HOLDER_GAP = 6;
 /** Gear slots across: three two-cell columns (a primary, then the sidearm or knife), and the gaps between them. */
 const GEAR_CELLS = 6;
 const GEAR_GAP = 8;
-/** What isn't cells across the screen: the page's padding, panel padding, gaps, scrollbars. */
-const OVERHEAD = 150;
+/**
+ * What isn't cells across the screen (the controller has already taken off a notch's safe
+ * area): the page's 12 px each side, two panels' chrome, the 8 px gap between them, and a
+ * few pixels for rounding. It had been a guessed 150, which left a phone's cells 4 px
+ * smaller than they fit (UI-4).
+ */
+const OVERHEAD = 2 * 12 + 2 * PANEL_CHROME + 8 + 6;
 const MIN_CELL = 24;
 /** The stash's page tabs, down the right of its grid (UX-3): a tab and the gap before it. */
 export const PAGE_TABS = 34;
 /**
  * The stash's kinds of item, a column of icons down the left of its grid (2026-11-09, on a
- * phone too): the column and its gap (style.css → .stash-kinds).
+ * phone too): the column and its gap (styles/stash.css → .stash-kinds).
  */
 const STASH_CHIPS = 30 + 6;
 const MAX_CELL = 44;
@@ -32,11 +39,9 @@ const MAX_CELL = 44;
  * (2026-11-09, the user's call: they had been two panels 48 px apart).
  */
 export const LOADOUT_SPLIT = 40;
-/** A panel's border and its body's side padding (style.css → .inv-panel, .inv-panel-body). */
-const PANEL_CHROME = 2 + 8 + 14;
 /**
  * Extra pixels across on a PC, against OVERHEAD's 8 px gap and panel per column: the
- * loadout's space from the left (style.css, the same media query), the split inside its
+ * loadout's space from the left (styles/inventory.css, the same media query), the split inside its
  * card, less the panel the carried column no longer has.
  */
 const PC_ROOM = 24 + (LOADOUT_SPLIT - 8) - PANEL_CHROME;

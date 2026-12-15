@@ -24,6 +24,7 @@ import {
 } from '../play/damage-log';
 import { ItemTile, tallied } from './item-tile';
 import { CharacterStage, lobbyLook } from './lobby';
+import { formatMoney } from './money';
 
 /** A list of rows with bullets: opens a breakdown sheet. */
 function RowsIcon() {
@@ -165,7 +166,7 @@ function Gain({ items, result }: { items: ItemDb; result: RaidResult }) {
     <Panel
       title="Raid gain"
       className="results-gain"
-      aside={<b className="results-gain-total">{total.toLocaleString()}</b>}
+      aside={<b className="results-gain-total">{formatMoney(total)}</b>}
     >
       {gains.length > 0 ? (
         <ul>
@@ -175,7 +176,7 @@ function Gain({ items, result }: { items: ItemDb; result: RaidResult }) {
                 {itemDef(items, g.id).name}
                 {g.count > 1 && <span className="results-count"> ×{g.count}</span>}
               </span>
-              <span>{g.price.toLocaleString()}</span>
+              <span>{formatMoney(g.price)}</span>
             </li>
           ))}
         </ul>
@@ -252,8 +253,6 @@ function Sheet({
   );
 }
 
-const money = (n: number): string => `$${n.toLocaleString()}`;
-
 /** A big number with its label, and beside it the button for its list (none: grayed). */
 function BigStat({
   label,
@@ -304,7 +303,7 @@ function ValueSheet({
   onClose: () => void;
 }) {
   return (
-    <Sheet title={`${title} · ${money(total)}`} onClose={onClose}>
+    <Sheet title={`${title} · ${formatMoney(total)}`} onClose={onClose}>
       <ul className="victory-list">
         {gains.map((g) => (
           <li key={g.id}>
@@ -314,7 +313,7 @@ function ValueSheet({
                 <span className="results-count"> ×{g.count}</span>
               )}
             </span>
-            <span className="gain">{money(g.price)}</span>
+            <span className="gain">{formatMoney(g.price)}</span>
           </li>
         ))}
       </ul>
@@ -441,7 +440,7 @@ function Victory({
         <div className="victory-stats">
           <BigStat
             label="Extracted value"
-            value={money(total)}
+            value={formatMoney(total)}
             className="gain"
             more="View details"
             none="Nothing found in raid"
@@ -617,7 +616,7 @@ function Defeat({
         <div className="victory-stats">
           <BigStat
             label="Match total"
-            value={money(total)}
+            value={formatMoney(total)}
             className="gain"
             more="View details"
             none="Nothing found in raid kept"
@@ -722,12 +721,12 @@ function Results({
           )}
           <div>
             <dt>Raid gain</dt>
-            <dd className="gain">{gain.toLocaleString()}</dd>
+            <dd className="gain">{formatMoney(gain)}</dd>
           </div>
           {!result.keptAll && lost > 0 && (
             <div>
               <dt>Lost</dt>
-              <dd className="loss">{lost.toLocaleString()}</dd>
+              <dd className="loss">{formatMoney(lost)}</dd>
             </div>
           )}
         </dl>
@@ -744,7 +743,7 @@ function Results({
         >
           <Tiles items={items} list={result.kept} empty="Nothing" />
           {cash > 0 && (
-            <p className="results-cash">{cash.toLocaleString()} cash goes into your money.</p>
+            <p className="results-cash">{formatMoney(cash)} in cash goes into your money.</p>
           )}
         </Panel>
         {!result.keptAll && (

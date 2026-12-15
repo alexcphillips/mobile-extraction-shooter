@@ -13,7 +13,7 @@
     {
       "type": "stairs",
       "pos": [0, 0, 3.5],
-      "size": [3.98, 3.6, 7],
+      "size": [4, 3.6, 7],
       "steps": 40,
       "thickness": 0.3,
       "color": "crack"

@@ -5,7 +5,7 @@
   "scripts": {
     "assets": "node ../../scripts/raid-assets.mjs",
     "predeploy": "npm run assets",
-    "deploy": "wrangler deploy",
+    "deploy": "node ../../scripts/prod-check.mjs --configs && wrangler deploy",
     "typecheck": "tsc -p ."
   },
   "dependencies": {

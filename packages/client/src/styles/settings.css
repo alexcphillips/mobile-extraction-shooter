@@ -1,0 +1,292 @@
+/* Settings, controls and the layout share codes (ui/settings-panel.tsx, ui/controls-panel.tsx). */
+
+/*
+ * Settings screen (restyled 2026-11-06, the inventory screens' look): a framed panel with a
+ * title bar, its sections as cards, two columns where there's room, choices as one
+ * segmented control.
+ */
+#ui {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: rgb(0 0 0 / 0.6);
+}
+
+#ui[hidden] {
+  display: none;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 100%);
+  max-height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background:
+    radial-gradient(
+      ellipse at 70% 0%,
+      color-mix(in srgb, var(--line-strong) 25%, transparent),
+      transparent 60%
+    ),
+    var(--cell-bg);
+  color: var(--text);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.5);
+  font:
+    var(--fs-body)/1.4 system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px 16px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(to bottom, var(--raised-hi), var(--raised));
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: var(--fs-title);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* The body blocks all touch scrolling; only this scrolls. */
+.panel-body {
+  padding: 12px;
+  overflow-y: auto;
+  columns: 2 360px;
+  column-gap: 12px;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.panel-body section {
+  break-inside: avoid;
+  margin: 0 0 12px;
+  padding: 0 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.panel h2 {
+  margin: 0 -12px 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.panel fieldset {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.panel legend {
+  padding: 0 0 6px;
+  color: var(--text-soft);
+}
+
+/* Choices as one segmented control. */
+.choices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+
+.choices label {
+  padding: 7px 12px;
+  border-right: 1px solid var(--line-strong);
+  background: var(--raised);
+  cursor: pointer;
+}
+
+.choices label:last-child {
+  border-right: 0;
+}
+
+.choices label.checked {
+  background: linear-gradient(to bottom, var(--accent), var(--accent));
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.choices input {
+  display: none;
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 0 12px;
+}
+
+.slider input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+
+.toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+/* A section across both columns of settings: the controller's button layout (CP-3). */
+.panel-body section.wide {
+  column-span: all;
+}
+
+/* Key bindings (2026-12-08): an action per row, then its two key slots. */
+.keybinds {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.keybinds th {
+  padding: 3px 6px 3px 0;
+  color: var(--text-soft);
+  font-weight: 400;
+  text-align: left;
+}
+
+.keybinds td {
+  width: 7.5em;
+  padding: 3px 0 3px 6px;
+}
+
+.panel .keybinds button {
+  width: 100%;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+
+.panel .keybinds button.empty {
+  color: var(--dim);
+}
+
+.panel .keybinds button.listening {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pad-layout {
+  width: 100%;
+  margin: 10px 0 0;
+  border-collapse: collapse;
+  font-size: var(--fs-meta);
+}
+
+.pad-layout th {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+}
+
+.pad-layout td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--cell-line);
+  color: var(--text-soft);
+  vertical-align: top;
+}
+
+.pad-layout td:first-child {
+  white-space: nowrap;
+}
+
+.pad-layout kbd + kbd {
+  margin-left: 4px;
+}
+
+.row {
+  margin: 4px 0 8px;
+}
+
+/* Layout share codes in settings (UX-4): a label over a text field, a button beside it. */
+.layout-share {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.layout-share label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.layout-share input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--cell-bg);
+  color: var(--text);
+  /* 16px keeps iOS from zooming in on focus. */
+  font:
+    var(--fs-title)/1.2 ui-monospace,
+    monospace;
+}
+
+.hint.bad {
+  color: var(--danger);
+}
+
+.panel button:disabled {
+  opacity: 0.45;
+}
+
+.account-row,
+.give-up-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.give-up-row {
+  flex-wrap: wrap;
+}
+
+.panel button.danger {
+  background: var(--danger);
+}

@@ -1,0 +1,752 @@
+/* The main menu as a lobby (ui/lobby.tsx). */
+
+/*
+ * The main menu as a lobby (2026-11-09, the user's request): the character on a plinth in
+ * the middle (a canvas behind everything), small framed buttons down the left, the
+ * loadout and Deploy on the right, the mode switch top left. Deploy opens the map screen
+ * over it. Amber for extraction, through --accent.
+ */
+.menu.lobby {
+  --mark: 'EXTRACTION';
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background:
+    radial-gradient(
+      ellipse 46% 62% at 50% 64%,
+      color-mix(in srgb, var(--accent) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--line-strong) 28%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(to bottom, var(--cell-bg), var(--well) 75%);
+}
+
+/* A floor grid running away under the plinth. */
+.menu.lobby::before {
+  content: '';
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: 58%;
+  bottom: -30%;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(300px) rotateX(58deg);
+  transform-origin: top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, transparent 85%);
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, transparent 85%);
+  pointer-events: none;
+}
+
+.lobby-stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* The mode's name, huge and faint, behind the character. */
+.lobby-stage::before {
+  content: var(--mark);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18%;
+  text-align: center;
+  font:
+    900 clamp(64px, 15vw, 220px) / 1 system-ui,
+    -apple-system,
+    sans-serif;
+  letter-spacing: 0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.07);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lobby-canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.4s;
+  touch-action: none;
+  cursor: grab;
+}
+
+.lobby-canvas.ready {
+  opacity: 1;
+}
+
+.lobby-canvas:active {
+  cursor: grabbing;
+}
+
+/* Everything over the canvas lets drags through to it, except what's on it. */
+.lobby-top,
+.lobby-main,
+.lobby-party {
+  position: relative;
+  pointer-events: none;
+}
+
+.lobby-top > *,
+.lobby-main > *,
+.lobby-party > * {
+  pointer-events: auto;
+}
+
+.lobby .lobby-icon {
+  flex: none;
+}
+
+/* The top bar: the mode on the left; party, money, name and settings on the right. */
+.lobby-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0
+    max(16px, env(safe-area-inset-left));
+}
+
+.lobby .lobby-mode-button,
+.lobby .lobby-chip,
+.lobby .lobby-icon-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.lobby .lobby-mode-button {
+  padding: 5px 12px 5px 10px;
+  color: var(--accent);
+}
+
+.lobby-mode-button > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.lobby-mode-button small {
+  font-size: var(--fs-tag);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+}
+
+.lobby .lobby-mode-button:disabled {
+  opacity: 1;
+}
+
+.lobby .lobby-chip {
+  position: relative;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.lobby .lobby-chip.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lobby .lobby-chip .lobby-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+}
+
+.lobby .lobby-icon-button {
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.lobby-money {
+  padding: 0 4px 0 6px;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* The PMC level (2026-11-11): a badge with a bar to the next level under it. */
+.level-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 30px;
+  padding: 0 2px;
+}
+
+.level-badge b {
+  min-width: 22px;
+  padding: 1px 5px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-size: var(--fs-body);
+  line-height: 16px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.level-bar {
+  display: block;
+  width: 100%;
+  min-width: 30px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 15%);
+}
+
+.level-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.results-level {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 10px;
+}
+
+.results-level .level-bar {
+  flex: 1 1 120px;
+  height: 6px;
+}
+
+.lobby-who {
+  max-width: 10em;
+  overflow: hidden;
+  padding-right: 4px;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lobby-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--new);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--new) 55%, transparent);
+  color: var(--text);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+/* The body: buttons down the left, loadout and Deploy down the right. */
+.lobby-main {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  min-height: 0;
+  padding: 12px max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+.lobby-nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 184px;
+}
+
+.lobby .lobby-nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--panel-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--text-soft);
+  font-size: var(--fs-body);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    padding 0.12s;
+}
+
+.lobby .lobby-nav button:not(:disabled):active {
+  background: color-mix(in srgb, var(--raised-hi) 90%, transparent);
+}
+
+@media (hover: hover) {
+  .lobby .lobby-nav button:not(:disabled):hover {
+    padding-left: 16px;
+    border-color: var(--line);
+    border-left-color: var(--accent);
+    background: color-mix(in srgb, var(--raised) 90%, transparent);
+    color: var(--text);
+  }
+}
+
+.lobby .lobby-nav button.soon {
+  color: var(--muted);
+}
+
+.lobby-nav .lobby-icon {
+  color: var(--accent);
+}
+
+.lobby-nav .soon .lobby-icon {
+  color: var(--muted);
+}
+
+.lobby-nav-label {
+  flex: 1;
+}
+
+.lobby-soon {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  font-size: var(--fs-tag);
+  letter-spacing: 0.12em;
+}
+
+/* Two columns: the loadout card and Deploy share the right one; Party sits left of Deploy and
+   the cell above it stays empty, so Deploy keeps the card's width. */
+.lobby-right {
+  --lobby-right-w: 248px;
+  display: grid;
+  grid-template-columns: auto var(--lobby-right-w);
+  align-content: end;
+  gap: 8px;
+}
+
+.lobby-right > :not(.lobby-party-button) {
+  grid-column: 2;
+}
+
+.lobby-right > .lobby-party-button {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.lobby .lobby-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  text-align: left;
+}
+
+.lobby-card-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lobby-worth {
+  color: var(--money);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lobby-card p {
+  margin: 0 2px;
+  font-size: var(--fs-body);
+}
+
+.lobby-card .lobby-card-note {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.lobby-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 44px;
+  gap: 4px;
+}
+
+.lobby-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--rarity) 42%, transparent),
+    rgb(255 255 255 / 0.03) 75%
+  );
+}
+
+.lobby-slot.wide {
+  grid-column: span 2;
+}
+
+.lobby-slot img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.lobby-slot-name {
+  position: absolute;
+  left: 4px;
+  bottom: 2px;
+  max-width: calc(100% - 8px);
+  overflow: hidden;
+  font-size: var(--fs-tag);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px #000;
+  white-space: nowrap;
+}
+
+.lobby-slot.empty {
+  border-style: dashed;
+  border-color: var(--line);
+  background: none;
+}
+
+.lobby-slot.empty .lobby-slot-name {
+  position: static;
+  color: var(--dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+@media (hover: hover) {
+  .lobby .lobby-card.lobby-loadout:hover {
+    border-color: var(--dim);
+  }
+}
+
+/* Deploy: big, in the mode's color, with a cut corner. */
+.lobby .lobby-deploy-button,
+.lobby .lobby-go {
+  position: relative;
+  border: none;
+  border-radius: 0;
+  background: linear-gradient(to bottom, var(--accent), var(--accent-deep));
+  box-shadow: none;
+  color: var(--accent-ink);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+.lobby .lobby-deploy-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 10px 16px 11px;
+  text-align: left;
+}
+
+.lobby .lobby-deploy-button::after,
+.lobby .lobby-go::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.lobby .lobby-chip.lobby-party-button {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: auto;
+  width: 64px;
+  padding: 0 6px;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+}
+
+.lobby-deploy-label {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.lobby-deploy-line {
+  max-width: calc(100% - 28px);
+  overflow: hidden;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  opacity: 0.8;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .lobby .lobby-deploy-button:not(:disabled):hover,
+  .lobby .lobby-go:not(:disabled):hover {
+    filter: brightness(1.08);
+  }
+}
+
+/* The party, along the bottom under the character. */
+.lobby-party {
+  position: absolute;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateX(-50%);
+}
+
+.lobby-party li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--panel-glass);
+  font-size: var(--fs-meta);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lobby-party li span {
+  color: var(--accent);
+}
+
+.lobby-party li i {
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.lobby-party li.ready {
+  border-color: color-mix(in srgb, var(--gain) 50%, var(--bg));
+}
+
+.lobby-party li.ready i {
+  color: var(--gain);
+}
+
+.lobby-party li.away {
+  opacity: 0.55;
+}
+
+.lobby .lobby-toast {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 40px);
+  max-width: min(520px, calc(100% - 32px));
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--cell-bg) 96%, transparent);
+  color: var(--text);
+  font-size: var(--fs-body);
+  transform: translateX(-50%);
+  animation: lobby-rise 0.18s ease-out;
+}
+
+/* Drawers: the modes from the left, the party from the right. */
+.lobby-drawer-wrap {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  background: rgb(0 0 0 / 0.45);
+  animation: lobby-fade 0.15s ease-out;
+}
+
+.lobby-drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, 86vw);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--cell-bg);
+}
+
+.lobby-drawer.left {
+  left: 0;
+  padding-left: env(safe-area-inset-left);
+  border-right: 1px solid var(--line);
+  animation: lobby-slide-left 0.18s ease-out;
+}
+
+.lobby-drawer.right {
+  right: 0;
+  padding-right: env(safe-area-inset-right);
+  border-left: 1px solid var(--line);
+  animation: lobby-slide-right 0.18s ease-out;
+}
+
+.lobby-drawer > header {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lobby-drawer h2 {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lobby-drawer-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 16px;
+}
+
+.lobby-drawer .party {
+  width: 100%;
+}
+
+.lobby-drawer .party-row {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.lobby-drawer .party-members {
+  flex-direction: column;
+}
+
+.lobby-drawer .party-row .raid-spacer {
+  display: none;
+}
+
+.lobby-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lobby .lobby-modes button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--panel);
+  text-align: left;
+}
+
+.lobby .lobby-modes button.active {
+  border-left-color: var(--accent);
+  background: var(--raised);
+}
+
+.lobby-mode-name {
+  font-size: var(--fs-title);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lobby-modes .active[data-mode='extraction'] .lobby-mode-name {
+  color: var(--accent);
+}
+
+.lobby-mode-line {
+  color: var(--muted);
+  font-size: var(--fs-body);
+}
+
+.lobby-mode-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.lobby-mode-tags span {
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--text-soft);
+  font-size: var(--fs-tag);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

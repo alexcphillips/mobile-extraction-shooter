@@ -14,7 +14,14 @@ import { trackTouched, type Touched } from '../sim/touched';
 import { apply, diff, strip, type Patch } from './sync';
 
 /** State keys never sent to players: the server's own (random numbers, AI minds, queues). */
-export const NEVER_SENT: ReadonlySet<string> = new Set(['rng', 'events', 'ai', 'waves', 'pmcLate']);
+export const NEVER_SENT: ReadonlySet<string> = new Set([
+  'rng',
+  'events',
+  'ai',
+  'waves',
+  'pmcLate',
+  'shotSalt',
+]);
 
 /** Ticks over which every element of a tracked list is rechecked once. */
 export const RECHECK_TICKS = 30;

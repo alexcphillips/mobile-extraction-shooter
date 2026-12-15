@@ -93,4 +93,37 @@ describe('our body (CH-2)', () => {
     for (let i = 0; i < bare.count; i++) if (bare.getX(i) === skeleton.index.head) headVerts++;
     expect(onHead(open) - onHead(items)).toBe(headVerts);
   });
+
+  it("hangs an armor's shoulder pieces on the collarbones, the rest on its mount (CH-3f)", () => {
+    const armor = items.get('plate-carrier')!;
+    const parts = armor.model!.parts;
+    const padded = {
+      ...armor,
+      model: {
+        ...armor.model!,
+        parts: [
+          ...parts,
+          { ...parts[0]!, group: 'clavicleR' },
+          { ...parts[0]!, group: 'clavicleL' },
+        ],
+      },
+    } as typeof armor;
+    const db = new Map(items).set(armor.id, padded);
+    const on = (bone: number, d: typeof items) => {
+      const index = bodyGeometry(
+        body,
+        skeleton,
+        outfit,
+        { ...NO_WORN, armor: armor.id },
+        d,
+      ).getAttribute('skinIndex');
+      let n = 0;
+      for (let i = 0; i < index.count; i++) if (index.getX(i) === bone) n++;
+      return n;
+    };
+    const { clavicleL, clavicleR, chest } = skeleton.index;
+    expect(on(clavicleR, db) - on(clavicleR, items)).toBeGreaterThan(0);
+    expect(on(clavicleL, db) - on(clavicleL, items)).toBe(on(clavicleR, db) - on(clavicleR, items));
+    expect(on(chest, db)).toBe(on(chest, items));
+  });
 });

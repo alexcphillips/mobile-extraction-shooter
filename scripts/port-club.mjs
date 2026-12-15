@@ -176,7 +176,8 @@ export function dockersClub({ C }) {
   n.push(...railing('club-terrace-rail-s1', [20.05, -6.45], [20.05, -2.65], ty, RAIL));
   n.push(...railing('club-terrace-rail-s2', [20.05, -0.55], [20.05, 1.45], ty, RAIL));
   // the fire escape: a landing off the terrace's south end and a stair down into the garden
-  n.push(ided('club-escape-landing', box(20.15, -2.6, 21.6, -0.6, G - 0.2, G, RAIL)));
+  // flush with the deck's edge: 5 cm off, it left a slit onto the drop (map-voids.mjs)
+  n.push(ided('club-escape-landing', box(20.1, -2.6, 21.6, -0.6, G - 0.2, G, RAIL)));
   for (const [k, [x, z]] of [
     [21.5, -2.5],
     [21.5, -0.7],

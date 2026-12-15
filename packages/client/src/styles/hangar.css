@@ -1,0 +1,116 @@
+/* The Hangar (ui/hangar-page.tsx). */
+
+/*
+ * The Hangar page (H3): the vendors page's layout, with a module's levels, the next one's
+ * cost (have / need) and Upgrade.
+ */
+.raid .vendors-card.unbuilt .vendors-portrait {
+  filter: grayscale(0.85);
+  opacity: 0.6;
+}
+
+.hangar-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  list-style: none;
+}
+
+.hangar-levels b {
+  margin-right: 3px;
+  color: var(--muted);
+}
+
+.hangar-levels li.done,
+.hangar-levels li.done b {
+  color: var(--text);
+}
+
+.hangar-levels li.done b::after {
+  content: ' ✓';
+  color: var(--gain);
+}
+
+.hangar-levels li.next b {
+  color: var(--text);
+}
+
+.hangar-upgrade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.hangar-upgrade .primary {
+  margin-left: auto;
+}
+
+.hangar-why {
+  flex-basis: 100%;
+  text-align: right;
+}
+
+.hangar button.primary:disabled {
+  opacity: 0.45;
+}
+
+/* A phone's narrow side list: no initial, so the module's name has the room. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .hangar .vendors-portrait {
+    display: none;
+  }
+
+  .hangar .vendors-card-text .vendors-ll {
+    white-space: nowrap;
+  }
+}
+
+/*
+ * An item a cost takes, turned in / need: the border green once the stash and what's in
+ * cover it, the count green once it's all turned in.
+ */
+.hangar-need {
+  padding: 2px 7px;
+  border: 1px solid var(--danger);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+
+.hangar-need b {
+  color: var(--danger);
+  font-variant-numeric: tabular-nums;
+}
+
+.hangar-need.met {
+  border-color: color-mix(in srgb, var(--gain) 55%, transparent);
+}
+
+.hangar-need.in b {
+  color: var(--gain);
+}
+
+.hangar-have {
+  color: var(--muted);
+}
+
+.hangar .hangar-turn-in {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-size: var(--fs-meta);
+}
+
+.raid button.confirm {
+  border-color: var(--gain);
+  background: var(--gain);
+  color: var(--accent-ink);
+}

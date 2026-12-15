@@ -41,6 +41,16 @@ npm run look -- --phone --click "text=Vendors" --out <scratchpad>/vendors-phone.
 - `--wait <ms>`: extra time before the shot (default 600) for the 3D character or
   animations.
 - `--fresh`: a brand-new account, for a new character's starting kit.
+- `--path <p>`: another page of the dev server; `/uikit.html` is the UI kit's proving page
+  (docs/ui.md, Shared pieces). Its column scrolls inside the page, so a tall phone view
+  needs a Playwright script that sets its `scrollTop` between shots.
+
+- `--eval <js>`: runs an expression in the page after the clicks and before the shot, and
+  prints its result as JSON. Measure a layout instead of reading pixels (`--cell`, panel
+  rects, `scrollWidth` against `clientWidth`), or set up the shot (scroll a panel:
+  `document.querySelector('.inv-loot .inv-panel-body').scrollTop = 400`).
+- The phone's first load can land before the menu is up: if a click times out or the shot
+  shows the raid HUD's "starting…", run it again with a longer `--wait`.
 
 The script prints page errors and console errors after the shot; mention any you see.
 

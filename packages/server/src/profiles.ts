@@ -4,6 +4,7 @@ import {
   PROFILE_FORMAT,
   checkProfile,
   itemGained,
+  stateGained,
   loadContent,
   overRepaired,
   loadSettings,
@@ -140,8 +141,8 @@ profiles.get('/', async (c) =>
 /**
  * Saves a profile edited between raids (session 13's stash). Sanity limits: well-formed,
  * the same money (only vendors change it, on the server), no item there's more of than
- * before, no armor mended by more than repair kits spent (13b), and the same quests
- * (14). Refused while the gear is in a raid. On the dev server, freeRepairs (the infinite
+ * before, none found in raid or with uses left that it didn't have (T1), no armor mended
+ * by more than repair kits spent (13b), and the same quests (14). Refused while the gear is in a raid. On the dev server, freeRepairs (the infinite
  * consumables cheat) lets armor mend without kits spending points.
  */
 profiles.put('/', async (c) => {
@@ -178,6 +179,8 @@ profiles.put('/', async (c) => {
     return fail(c, 'invalid', 'the Hangar only changes through its upgrade and turn-in routes');
   const gained = itemGained(items, current.profile, next);
   if (gained) return fail(c, 'invalid', `more "${gained}" than before`);
+  const better = stateGained(items, current.profile, next);
+  if (better) return fail(c, 'invalid', better);
   // Free repairs are an admin cheat: only on the dev server (see admin.ts).
   const freeRepairs = raw.freeRepairs === true && c.env.ADMIN === '1';
   if (!freeRepairs && overRepaired(items, current.profile, next))
