@@ -13,6 +13,7 @@ import {
   type RaidJoiner,
 } from './raid-loop';
 import { apply } from './sync';
+import type { Tally } from './raid-result';
 
 const world = {
   terrain: {
@@ -49,6 +50,7 @@ const content = {
   loadouts: new Map(),
   lootTables: new Map(),
   lootContainers: new Map(),
+  lootBlends: new Map(),
 };
 
 const joiner = (account: string, group: string): RaidJoiner => ({
@@ -237,6 +239,22 @@ describe('what the raid server takes from a player (C16)', () => {
     const me = r.sim.entities.find((e) => e.id === you)!;
     return { r, you, me };
   };
+
+  it("counts a player killed outside the killer's party, not one in it, for the rankings", () => {
+    const r = raid();
+    enter(r, 'a', 'party');
+    enter(r, 'b', 'party');
+    enter(r, 'c', 'solo');
+    const w = r.begin();
+    const [a, b, c] = ['a', 'b', 'c'].map((n) => w.get(n)!.you);
+    r.sim.events = [
+      { type: 'death', target: b!, by: a! },
+      { type: 'death', target: c!, by: a! },
+    ] as typeof r.sim.events;
+    (r as unknown as { count(): void }).count();
+    const seat = (r as unknown as { seats: Map<string, { tally: Tally }> }).seats.get('a')!;
+    expect([seat.tally.kills, seat.tally.players]).toEqual([2, 1]);
+  });
 
   it('makes each result once, from its own sim, as players die, run out of time or are gone too long', () => {
     const r = new RaidLoop(content, map, new Uint8Array(0), 1, 7);

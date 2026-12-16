@@ -32,6 +32,7 @@ for (let i = 0; i < args.length; i++) {
   else throw new Error(`unknown option ${a}`);
 }
 
+await (await import("./heavy-slot.mjs")).heavySlot("gun-shot");
 const browser = await chromium.launch();
 const page = await browser.newPage({
   viewport: { width: 1600, height: 1000 },

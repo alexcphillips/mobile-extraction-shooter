@@ -20,6 +20,7 @@ import { HitDirection } from './hud/hit-direction';
 import { Vitals } from './hud/vitals';
 import { MagCheckReadout } from './hud/mag-check';
 import { startBodies } from './bodies';
+import { DEV_OR_PERF } from './dev/perf-build';
 import { startPerfTest } from './perf';
 import { readParams } from './perf/params';
 import { mountPresets } from './perf/presets';
@@ -165,7 +166,12 @@ if (location.pathname === '/bodies') {
   import('./sound-editor')
     .then((editor) => editor.startSoundEditor(byId('editor')))
     .catch((err: unknown) => (status.textContent = `sound editor failed: ${message(err)}`));
-} else if (location.pathname === '/play-test' && import.meta.env.DEV) {
+} else if (location.pathname === '/map-view' && import.meta.env.DEV) {
+  for (const id of ['controls', 'settings-button']) byId(id).hidden = true;
+  import('./dev/map-view')
+    .then((view) => view.startMapView(byId('scene') as HTMLCanvasElement))
+    .catch((err: unknown) => (status.textContent = `map view failed: ${message(err)}`));
+} else if (location.pathname === '/play-test' && DEV_OR_PERF) {
   // Opened by the map editor's Play button, with the map as edited.
   import('./play-test')
     .then((test) =>
@@ -292,6 +298,9 @@ function debugOptions(
     peaceful: q.has('peaceful'),
     hitZones: q.has('hitzones'),
     note: standalone ? 'standalone' : 'browser',
+    // the perf report's repeatable minute (PF-3): dev and perf builds only
+    seed: DEV_OR_PERF && q.has('seed') ? Number(q.get('seed')) >>> 0 : null,
+    stepped: DEV_OR_PERF && q.has('stepped'),
   };
 }
 

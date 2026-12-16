@@ -118,11 +118,7 @@
       "id": "loose",
       "pos": [1.05, 0.82, -0.15],
       "mix": {
-        "tables": {
-          "documents": 0.6,
-          "electronics": 1.5,
-          "jewelry": 0.3
-        }
+        "blend": "executive-desk"
       },
       "chance": 0.5
     }

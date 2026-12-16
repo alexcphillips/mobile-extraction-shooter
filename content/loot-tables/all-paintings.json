@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "id": "all-paintings",
+  "name": "Every painting (loose only)",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "golden-harvest",
+      "weight": 1
+    },
+    {
+      "item": "autumn-overlook",
+      "weight": 0.9
+    },
+    {
+      "item": "lighthouse-painting",
+      "weight": 0.8
+    },
+    {
+      "item": "waterfall-painting",
+      "weight": 0.8
+    },
+    {
+      "item": "lavender-fields",
+      "weight": 0.7
+    },
+    {
+      "item": "the-tempest",
+      "weight": 0.25
+    },
+    {
+      "item": "portrait-of-the-regent",
+      "weight": 0.034
+    },
+    {
+      "item": "the-unfinished-masterpiece",
+      "weight": 0.027
+    },
+    {
+      "item": "the-eternal-city",
+      "weight": 0.02
+    },
+    {
+      "item": "a-world-beyond",
+      "weight": 0.01
+    }
+  ]
+}

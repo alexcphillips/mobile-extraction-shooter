@@ -21,6 +21,7 @@ import { rollEnemyLoot, type LootTables } from './loot-roll';
 import { place, startSquads } from './squads';
 import { oneOfPicks } from './spawn-roll';
 import { entityById, eyeHeight, type Character, type EntityId, type SimState } from './state';
+import { hypot3 } from '../math';
 
 /*
  * Enemies in a raid (AI rework session 2; design.md → AI → Scavs, PMCs and bosses).
@@ -608,7 +609,7 @@ function trickle(state: SimState, waves: WavesState): void {
     let bestD = g.loudness;
     for (const e of state.entities) {
       if (!e.ai || factionOf(e) !== 'scav' || !freeToCheck(e)) continue;
-      const d = Math.hypot(e.x - g.x, e.y - g.y, e.z - g.z);
+      const d = hypot3(e.x - g.x, e.y - g.y, e.z - g.z);
       if (d < bestD) {
         bestD = d;
         best = e;

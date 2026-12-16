@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "pawn-shelf",
+  "name": "Pawn shelf",
+  "about": "A pawnbroker's shelves: pledged goods, tools and electronics, tagged and waiting.",
+  "mix": {
+    "tables": {
+      "craftwork": 1,
+      "electronics": 0.5,
+      "power-tools": 0.3,
+      "till": 0.2
+    },
+    "each": true
+  }
+}

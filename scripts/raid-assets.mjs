@@ -70,9 +70,11 @@ for (const [key, format, dir] of [
   ['loadouts', lib.LOADOUT_FORMAT, 'loadouts'],
   ['lootTables', lib.LOOT_TABLE_FORMAT, 'loot-tables'],
   ['lootContainers', lib.LOOT_CONTAINER_FORMAT, 'loot-containers'],
+  ['lootBlends', lib.LOOT_BLEND_FORMAT, 'loot-blends'],
 ])
   content[key] = [...lib.loadById(format, readDir(dir))];
 lib.checkItems(new Map(content.items));
+lib.checkLootBlends(new Map(content.lootBlends), new Map(content.lootTables));
 const text = JSON.stringify(content);
 const contentStamp = resolve(OUT, 'content.stamp');
 if (!existsSync(contentStamp) || readFileSync(contentStamp, 'utf8') !== hash(text)) {

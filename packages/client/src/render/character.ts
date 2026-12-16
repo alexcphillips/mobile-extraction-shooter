@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import { TriangleBuilder } from './geometry';
-import { shadeGlsl } from './material';
+import { addLight, shadeGlsl } from './material';
 
 /** Characters are drawn this tall, the simulation's standing height. */
 const HEIGHT = 1.8;
@@ -38,6 +38,8 @@ const PLATING_BONES: Record<BodyBone, string> = {
   upperChest: 'DEF-spine003',
   neck: 'DEF-neck',
   head: 'DEF-head',
+  clavicleL: 'DEF-shoulderL',
+  clavicleR: 'DEF-shoulderR',
   upperArmL: 'DEF-upper_armL',
   upperArmR: 'DEF-upper_armR',
   forearmL: 'DEF-forearmL',
@@ -362,6 +364,7 @@ export function cloneCharacter(t: CharacterTemplate): {
 export function characterMaterial(): THREE.MeshBasicMaterial {
   const m = new THREE.MeshBasicMaterial({ vertexColors: true });
   m.onBeforeCompile = (shader) => {
+    addLight(shader);
     shader.vertexShader = shader.vertexShader.replace(
       '#include <fog_vertex>',
       `#include <fog_vertex>

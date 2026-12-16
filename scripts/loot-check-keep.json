@@ -1,0 +1,113 @@
+{
+  "_about": "Intent for scripts/loot-check.mjs that the numbers can't know. Every entry is a reason. Keys are the check's codes: no-table, never-rolled, unrolled-table, few-items and median take an item or table id; pricier-likelier a table, then an item; kind-share a container kind, then an item; one-spot an item; off-map a map, then an item that map must never roll; category-bands a map, then each loot category's share of that map's loot as [low, high].",
+  "category-bands": {
+    "port": {
+      "reason": "Port is industrial: household is the bulk but industrial and electronics are close behind; medical items are scarce and craftwork rare.",
+      "Household": [0.25, 0.45],
+      "Industrial": [0.18, 0.35],
+      "Electronics": [0.12, 0.28],
+      "Intel": [0.06, 0.18],
+      "Medical item": [0.015, 0.06],
+      "Craftwork": [0.01, 0.06]
+    },
+    "calder": {
+      "reason": "Calder is a town, not an industrial site: household is the clear bulk; medical items are scarce. Craftwork runs a little higher than Port for its size because evacuees carried their keepsakes and the pawn shop sells them.",
+      "Household": [0.35, 0.55],
+      "Industrial": [0.08, 0.25],
+      "Electronics": [0.1, 0.25],
+      "Intel": [0.03, 0.12],
+      "Medical item": [0.02, 0.08],
+      "Craftwork": [0.02, 0.09]
+    }
+  },
+  "rarity-targets": {
+    "port": {
+      "reason": "How often the top finds turn up across the whole map in a raid, bodies included: a mythic somewhere about one raid in three or four, legendaries a real but uncommon find, the shuttle robot a rare sight.",
+      "mythic": [0.2, 0.4],
+      "legendary": [18, 26],
+      "storage-shuttle-robot": [0.04, 0.12]
+    },
+    "calder": {
+      "reason": "Calder is beginner only in layout, smaller and simpler, not in loot: its rates sit near Port's for its size.",
+      "mythic": [0.12, 0.3],
+      "legendary": [9, 14],
+      "storage-shuttle-robot": [0.03, 0.08]
+    }
+  },
+  "unrolled-table": {
+    "mythic-household": "LB-2: rolled by the loose spots made from the user's loot- boxes.",
+    "mythic-industrial": "LB-2: rolled by the loose spots made from the user's loot- boxes.",
+    "mythic-medical": "LB-2: rolled by the loose spots made from the user's loot- boxes.",
+    "mythic-paintings": "The red-painting jackpot (usually nothing, the user's call): waits for the spots the user picks for it.",
+    "gold-bar": "Loose gold-bar spots: the hotel's was taken out; waits for the places the user picks."
+  },
+  "never-rolled": {
+    "fusion-reactor-core": "LB-2: only its mythic table holds it, which waits for the loose spots made from the user's loot- boxes.",
+    "limited-edition-slow-cooker": "LB-2: only its mythic table holds it, which waits for the loose spots made from the user's loot- boxes.",
+    "microreactor": "LB-2: only its mythic table holds it, which waits for the loose spots made from the user's loot- boxes.",
+    "portable-x-ray-unit": "LB-2: only its mythic table holds it, which waits for the loose spots made from the user's loot- boxes.",
+    "rocket-thruster": "LB-2: only its mythic table holds it, which waits for the loose spots made from the user's loot- boxes."
+  },
+  "no-table": {},
+  "few-items": {
+    "till": "A till holds cash, on purpose.",
+    "fridge-parts": "What a fridge is made of: a short list by nature, and only a third of a fridge's picks.",
+    "legendary-electronics": "Holds every legendary electronic there is; it grows when one is made."
+  },
+  "pricier-likelier": {},
+  "median": {
+    "gold-bar": "The most common mythic on purpose (the user's call): a Power grid input wanted more than once.",
+    "portrait-of-the-regent": "A red painting: a jackpot, far rarer than other mythics on purpose (the user's call).",
+    "the-unfinished-masterpiece": "A red painting: a jackpot, far rarer than other mythics on purpose (the user's call).",
+    "a-world-beyond": "A red painting: a jackpot, far rarer than other mythics on purpose (the user's call).",
+    "the-eternal-city": "A red painting: a jackpot, far rarer than other mythics on purpose (the user's call).",
+    "cash": "Cheap everyday find worth little: the most rolled of its rarity by design, and within a rarity a cheaper item is never less likely, so it can't be cut below the pricier ones beside it.",
+    "rechargeable-battery": "Cheap everyday find worth little: the most rolled of its rarity by design, and within a rarity a cheaper item is never less likely, so it can't be cut below the pricier ones beside it.",
+    "thermobrew": "Cheap everyday find worth little: the most rolled of its rarity by design, and within a rarity a cheaper item is never less likely, so it can't be cut below the pricier ones beside it.",
+    "gold-watch": "The cheapest of its rarity in most tables that hold it, so the price rule stops it being cut further; it was trimmed as far as the rule allows.",
+    "ram-stick": "The cheapest of its rarity in most tables that hold it, so the price rule stops it being cut further; it was trimmed as far as the rule allows.",
+    "ledx": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "medical-ventilator": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "military-defibrillator": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "bone-saw": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "ecg-monitor": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "basic-suture-kit": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "glass-sample-vial": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "surgical-gloves": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "glass-petri-dish-set": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "infusion-set": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "stethoscope": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "surgical-forceps": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "blood-analyzer": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "fluorescence-microscope": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "the-tempest": "Rolls from painting spots (`all-paintings`); more come with LB-2's boxes. Out of the keep file once they are placed.",
+    "autumn-overlook": "Rolls from painting spots (`all-paintings`); more come with LB-2's boxes. Out of the keep file once they are placed.",
+    "lavender-fields": "Rolls from painting spots (`all-paintings`); more come with LB-2's boxes. Out of the keep file once they are placed.",
+    "storage-shuttle-robot": "Rare on purpose: its count a raid is set by each map's `rarity-targets`.",
+    "moon-ornament": "The cheapest commons, a craftwork stall's trinkets: added anywhere else they would have to be that table's likeliest item.",
+    "turtle-carving": "The cheapest commons, a craftwork stall's trinkets: added anywhere else they would have to be that table's likeliest item.",
+    "engine-oil": "Fuel and oil lie loose around industrial places (freight floors, rail freight) and in fuel stores, never in trunks or toolboxes: uncommon on purpose (the user's call).",
+    "fuel-filter": "Fuel and oil lie loose around industrial places (freight floors, rail freight) and in fuel stores, never in trunks or toolboxes: uncommon on purpose (the user's call).",
+    "fuel-jerrycan": "Fuel and oil lie loose around industrial places (freight floors, rail freight) and in fuel stores, never in trunks or toolboxes: uncommon on purpose (the user's call).",
+    "premix-concrete-bag": "The priciest common in its tables, so the price rule keeps it their least likely common; it turns up in building sites, warehouse goods and ship's cargo.",
+    "global-surveillance-database": "The Customs director's safe rolls mythic intel on purpose (the user's call, about one raid in 30), so it sits above the few loose-only mythics.",
+    "project-nightfall-archive": "The Customs director's safe rolls mythic intel on purpose (the user's call, about one raid in 30), so it sits above the few loose-only mythics.",
+    "malachite-money-frog": "Cheapest epic in safe valuables and the director's safe, so the price rule keeps it their likeliest epic.",
+    "midnight-onyx-fountain-pen": "Cheapest epic craftwork in the director's safe, so the price rule keeps it its likeliest epic.",
+    "jade-dragon": "A small red that safes may hold now and then (the user's call), so it turns up more often than the loose-only mythics.",
+    "oximeter": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
+    "ornate-teacup": "The cheapest rares in keepsakes and craftwork, so the price rule keeps them the likeliest rares there.",
+    "antique-chess-set": "The cheapest rares in keepsakes and craftwork, so the price rule keeps them the likeliest rares there.",
+    "crystal-swan-ornament": "The cheapest rares in keepsakes, which every safe rolls, so the price rule keeps them the likeliest rares there.",
+    "porcelain-koi-fish": "The cheapest rares in keepsakes, which every safe rolls, so the price rule keeps them the likeliest rares there."
+  },
+  "kind-share": {
+    "cash-register": {
+      "cash": "A cash register holds cash, on purpose."
+    }
+  },
+  "one-spot": {},
+  "off-map": {
+    "calder": {}
+  }
+}

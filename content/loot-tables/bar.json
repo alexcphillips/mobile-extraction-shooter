@@ -19,6 +19,22 @@
     {
       "item": "vintage-champagne",
       "weight": 0.4
+    },
+    {
+      "item": "cigarette-carton",
+      "weight": 3
+    },
+    {
+      "item": "cigar-box",
+      "weight": 1.4
+    },
+    {
+      "item": "flip-lighter",
+      "weight": 5
+    },
+    {
+      "item": "matches",
+      "weight": 5
     }
   ]
 }

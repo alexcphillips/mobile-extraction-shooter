@@ -8,5 +8,6 @@
       "computer-parts-basic": 1
     },
     "empty": 0.05
-  }
+  },
+  "maxEmpty": 0.1
 }

@@ -388,7 +388,7 @@ class PadCursor {
   }
 
   private closeSettings(s: HTMLElement): void {
-    s.querySelector<HTMLButtonElement>('header button.primary')?.click();
+    s.querySelector<HTMLButtonElement>('.ui-panel-foot .ui-btn.main')?.click();
   }
 
   /** ○: back. A drag is dropped where it began, then settings, details, the screen, the page. */

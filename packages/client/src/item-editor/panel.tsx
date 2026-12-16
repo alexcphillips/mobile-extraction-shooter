@@ -57,6 +57,7 @@ import { StatChange, StatScore } from '../ui/stat-bars';
 import { sectionBoxes } from '../ui/inventory-layout';
 import { BODY_ID, type Doc, type ItemEditor, type ItemEditorState } from './editor';
 import { fitPointsToSlot, setSlots } from './model-edit';
+import { ClipViewer } from './clip-viewer';
 import { FitsPage, type OpenFit } from './fits-panel';
 import { Group, Labeled, RarityPicker, S, Segmented, T, Tick } from './form';
 import { ModelTab } from './model-panel';
@@ -72,7 +73,7 @@ import { BLANK_OPTIC, ITEM_KINDS, kindOf, type ItemKind, type ItemType } from '.
 export function ItemEditorPanel({ editor }: { editor: ItemEditor }) {
   const s = useSyncExternalStore(editor.subscribe, editor.getState);
   const [making, setMaking] = useState<'new' | 'copy' | null>(null);
-  const [tab, setTab] = useState<'stats' | 'model' | 'fits'>('stats');
+  const [tab, setTab] = useState<'stats' | 'model' | 'fits' | 'clips'>('stats');
   /** A fit picked on the fits page, for the model tab to show; n tells repeats apart. */
   const [fit, setFit] = useState<(OpenFit & { n: number }) | null>(null);
   const openFit = (f: OpenFit): void => {
@@ -123,7 +124,7 @@ export function ItemEditorPanel({ editor }: { editor: ItemEditor }) {
           </button>
         </div>
         <div className="ed-row ie-tabs">
-          {(['stats', 'model', 'fits'] as const).map((t) => (
+          {(['stats', 'model', 'fits', 'clips'] as const).map((t) => (
             <Toggle key={t} on={tab === t} onClick={() => setTab(t)}>
               {t}
             </Toggle>
@@ -141,7 +142,10 @@ export function ItemEditorPanel({ editor }: { editor: ItemEditor }) {
           Map editor
         </a>
       </aside>
-      {!def ? (
+      {tab === 'clips' ? (
+        // CH-4c: our body's clips, whatever item is open.
+        <ClipViewer items={s.items} />
+      ) : !def ? (
         <main />
       ) : isBody ? (
         <ModelTab editor={editor} state={s} def={def} />

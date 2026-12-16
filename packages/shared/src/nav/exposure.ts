@@ -2,6 +2,7 @@ import { AI, clearLine } from '../sim/ai';
 import { MOVEMENT } from '../sim/movement';
 import type { CollisionWorld } from '../world/collision-world';
 import type { NavGrid } from './nav-grid';
+import { hypot } from '../math';
 
 /** Tuning for the map editor's search for hiding spots, in meters. */
 export const EXPOSURE = {
@@ -151,7 +152,7 @@ export class Exposure {
     const ox = eyes[e]!;
     const oy = eyes[e + 1]!;
     const oz = eyes[e + 2]!;
-    if (Math.hypot(x - ox, z - oz) > EXPOSURE.range) return false;
+    if (hypot(x - ox, z - oz) > EXPOSURE.range) return false;
     return (
       clearLine(this.world, ox, oy, oz, x, y + HEAD, z) ||
       clearLine(this.world, ox, oy, oz, x, y + BODY, z)

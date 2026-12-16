@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "bar-back",
+  "name": "Behind the bar",
+  "about": "Behind a bar: bottles, the staff's things, the till.",
+  "mix": {
+    "tables": {
+      "bar": 0.5,
+      "household": 1,
+      "till": 0.6
+    },
+    "each": true
+  }
+}

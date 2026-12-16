@@ -7,7 +7,8 @@ import { openPadTest } from '../input/pad-test';
 import { inputMode } from '../input/mode';
 import { PAD_GLYPHS, padLayout } from '../input/pad-labels';
 import { keysText } from '../input/key-labels';
-import { ControlsPanel } from './controls-panel';
+import { ControlsTab } from './controls-panel';
+import { Button, Modal, TabBar, type Tab } from './kit';
 import { settings } from '../settings';
 
 /** Signing out reloads the page, which then asks to sign in. */
@@ -35,7 +36,13 @@ interface Props {
   onReplayTutorial?: (() => void) | null;
 }
 
-/** The settings screen. Every change saves and applies straight away. */
+type TabId = 'controls' | 'keys' | 'controller' | 'display' | 'account';
+
+/**
+ * Settings (UI-10): a modal with a tab per topic, so a phone held sideways scrolls little.
+ * Every change saves and applies straight away; the foot holds Done (or Resume) and, in a
+ * raid, giving up or skipping the tutorial.
+ */
 export function SettingsPanel({
   onClose,
   onEditLayout,
@@ -49,8 +56,7 @@ export function SettingsPanel({
   // Giving up asks again first: it loses everything you carry.
   const [confirming, setConfirming] = useState(false);
   const [showLayout, setShowLayout] = useState(false);
-  // The Controls screen (key bindings, or the touch button layouts) in place of this one.
-  const [showControls, setShowControls] = useState(startInControls);
+  const [tab, setTab] = useState<TabId>(startInControls ? 'keys' : 'controls');
   const keys = keyBindings(s);
   // With a pad in use, or one plugged in (Chrome lists a pad only after a press on it).
   const pad = inputMode.gamepad || firstPad(navigator.getGamepads?.() ?? []) !== null;
@@ -60,57 +66,53 @@ export function SettingsPanel({
     settings.update((draft) => {
       draft[key] = value;
     });
+  // Always on desktop, so a pad that isn't picked up can be looked into.
+  const showPad = pad || !inputMode.touch;
+  const tabs: Tab[] = [
+    { id: 'controls', label: 'Controls' },
+    // Key bindings with a keyboard, the touch button layouts on a phone or tablet.
+    { id: 'keys', label: inputMode.touch ? 'Buttons' : 'Keys' },
+    ...(showPad ? [{ id: 'controller', label: 'Controller' }] : []),
+    { id: 'display', label: 'Display & sound' },
+    { id: 'account', label: 'Account' },
+  ];
 
-  if (showControls)
-    return (
-      <ControlsPanel s={s} onBack={() => setShowControls(false)} onEditLayout={onEditLayout} />
-    );
+  const leave = onGiveUp ? (
+    confirming ? (
+      <span className="settings-confirm">
+        <span>Die here and lose what you carry?</span>
+        <Button onClick={() => setConfirming(false)}>Cancel</Button>
+        <Button kind="danger" onClick={onGiveUp}>
+          Give up
+        </Button>
+      </span>
+    ) : (
+      <Button onClick={() => setConfirming(true)}>Give up</Button>
+    )
+  ) : onSkipTutorial ? (
+    <Button onClick={onSkipTutorial}>Skip tutorial</Button>
+  ) : null;
 
   return (
-    <div className="panel" role="dialog" aria-label="Settings">
-      <header>
-        <h1>Settings</h1>
-        <button className="primary" onClick={onClose}>
-          {closeLabel}
-        </button>
-      </header>
-      <div className="panel-body">
-        {onGiveUp && (
-          <section>
-            <h2>Raid</h2>
-            {confirming ? (
-              <div className="row give-up-row">
-                <span>Die here and lose what you carry?</span>
-                <button className="danger" onClick={onGiveUp}>
-                  Give up
-                </button>
-                <button onClick={() => setConfirming(false)}>Cancel</button>
-              </div>
-            ) : (
-              <div className="row">
-                <button onClick={() => setConfirming(true)}>Give up</button>
-              </div>
-            )}
-          </section>
-        )}
-        {(onSkipTutorial || onReplayTutorial) && (
-          <section>
-            <h2>Tutorial</h2>
-            <div className="row">
-              {onSkipTutorial ? (
-                <button onClick={onSkipTutorial}>Skip tutorial</button>
-              ) : (
-                <button onClick={onReplayTutorial!}>Play the tutorial again</button>
-              )}
-            </div>
-          </section>
-        )}
-        <section>
-          <h2>Controls</h2>
-          {/* One button: key bindings with a keyboard, the button layouts on touch. */}
-          <div className="row">
-            <button onClick={() => setShowControls(true)}>Edit controls</button>
-          </div>
+    <Modal
+      title="Settings"
+      label="Settings"
+      className="settings-modal"
+      onCancel={onClose}
+      bar={<TabBar tabs={tabs} value={tab} onChange={(id) => setTab(id as TabId)} />}
+      actions={
+        <>
+          {leave && <span className="settings-leave">{leave}</span>}
+          {!confirming && (
+            <Button kind="main" onClick={onClose}>
+              {closeLabel}
+            </Button>
+          )}
+        </>
+      }
+    >
+      {tab === 'controls' && (
+        <section className="settings-section">
           <Choice
             label="Aim"
             value={s.aim}
@@ -218,36 +220,36 @@ export function SettingsPanel({
             onChange={(v) => set('invertY', v)}
           />
         </section>
-        {/* Always on desktop, so a pad that isn't picked up can be looked into. */}
-        {(pad || !inputMode.touch) && (
-          <section className={showLayout ? 'wide' : undefined}>
-            <h2>Controller</h2>
-            <p className={padStatus.status === 'ok' ? 'hint' : 'hint bad'}>{padStatus.title}</p>
-            <Choice
-              label="Input"
-              value={s.inputPreference}
-              options={[
-                ['auto', 'Last used'],
-                ['controller', 'Controller only'],
-              ]}
-              hint="Controller only: while a controller is connected, the keyboard and mouse never switch the game away from it."
-              onChange={(v) => set('inputPreference', v)}
-            />
-            {padStatus.status !== 'ok' && <p className="hint">{padStatus.detail}</p>}
-            {pad && <Toggle label="Rumble" value={s.rumble} onChange={(v) => set('rumble', v)} />}
-            <div className="row">
-              {pad && (
-                <button onClick={() => setShowLayout((v) => !v)}>
-                  {showLayout ? 'Hide button layout' : 'Show button layout'}
-                </button>
-              )}
-              <button onClick={openPadTest}>Test controller</button>
-            </div>
-            {showLayout && <PadLayoutTable s={s} />}
-          </section>
-        )}
-        <section>
-          <h2>Sound</h2>
+      )}
+      {tab === 'keys' && <ControlsTab s={s} onEditLayout={onEditLayout} />}
+      {tab === 'controller' && showPad && (
+        <section className="settings-section">
+          <p className={padStatus.status === 'ok' ? 'hint' : 'hint bad'}>{padStatus.title}</p>
+          <Choice
+            label="Input"
+            value={s.inputPreference}
+            options={[
+              ['auto', 'Last used'],
+              ['controller', 'Controller only'],
+            ]}
+            hint="Controller only: while a controller is connected, the keyboard and mouse never switch the game away from it."
+            onChange={(v) => set('inputPreference', v)}
+          />
+          {padStatus.status !== 'ok' && <p className="hint">{padStatus.detail}</p>}
+          {pad && <Toggle label="Rumble" value={s.rumble} onChange={(v) => set('rumble', v)} />}
+          <div className="settings-buttons">
+            {pad && (
+              <Button onClick={() => setShowLayout((v) => !v)}>
+                {showLayout ? 'Hide button layout' : 'Show button layout'}
+              </Button>
+            )}
+            <Button onClick={openPadTest}>Test controller</Button>
+          </div>
+          {showLayout && <PadLayoutTable s={s} />}
+        </section>
+      )}
+      {tab === 'display' && (
+        <section className="settings-section">
           <Slider
             label="Volume"
             value={s.volume}
@@ -255,9 +257,6 @@ export function SettingsPanel({
             max={1}
             onChange={(v) => set('volume', v)}
           />
-        </section>
-        <section>
-          <h2>Display</h2>
           <Choice
             label="Graphics"
             value={s.graphics}
@@ -277,26 +276,32 @@ export function SettingsPanel({
             />
           )}
         </section>
-        <section>
-          <h2>Account</h2>
+      )}
+      {tab === 'account' && (
+        <section className="settings-section">
           {username ? (
-            <div className="row account-row">
+            <div className="settings-row">
               <span>
                 Signed in as <strong>{username}</strong>
               </span>
-              <button onClick={signOutAndReload}>Sign out</button>
+              <Button onClick={signOutAndReload}>Sign out</Button>
             </div>
           ) : (
             <p className="hint">Not signed in: the server can't be reached.</p>
           )}
-        </section>
-        <section>
-          <div className="row">
-            <button onClick={() => settings.reset()}>Reset all settings</button>
+          {onReplayTutorial && (
+            <div className="settings-row">
+              <span>The tutorial raid</span>
+              <Button onClick={onReplayTutorial}>Play it again</Button>
+            </div>
+          )}
+          <div className="settings-row">
+            <span>Every setting back to how it started</span>
+            <Button onClick={() => settings.reset()}>Reset all settings</Button>
           </div>
         </section>
-      </div>
-    </div>
+      )}
+    </Modal>
   );
 }
 

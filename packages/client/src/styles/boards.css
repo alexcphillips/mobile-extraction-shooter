@@ -1,0 +1,146 @@
+/* The leaderboards page (ui/leaderboards-page.tsx): the boards beside the open one. */
+
+/*
+ * Two kit panels side by side, the open board taking the width; they never wrap (the game
+ * is only played sideways), so each fills the height and its body scrolls under its head.
+ */
+.boards-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+}
+
+.boards-layout > .boards-list {
+  flex: 0 1 220px;
+}
+
+.boards-layout > .boards-board {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+/* A phone held sideways: a narrow boards column, so the board gets the width. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .boards-layout {
+    gap: 6px;
+  }
+
+  .boards-layout > .boards-list {
+    flex-basis: 190px;
+  }
+
+  .boards-layout > .boards-board {
+    flex-basis: 300px;
+  }
+}
+
+.boards ul,
+.boards ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Period and scope side by side; each chip row scrolls on its own if it must. */
+.boards-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 0 0 6px;
+}
+
+.boards-rule {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+/* The rank before the name: tabular, never colored (no medals; accent means selected). */
+.boards-rank {
+  min-width: 28px;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.boards .ui-row-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Your row: a raised fill and a small "you" after your name, in place or pinned in the foot. */
+.boards li.is-you .ui-row {
+  background: var(--raised);
+}
+
+.boards-you {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: var(--fs-tag);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.boards-pinned {
+  flex: 1;
+  min-width: 0;
+}
+
+.boards-pinned .ui-row {
+  border-bottom: 0;
+}
+
+.boards-unlisted {
+  margin: 0 auto 0 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.boards-board .ui-panel-foot:has(.boards-pinned) {
+  padding: 0;
+}
+
+/* The pinned row lines up with the rows above it, inside the body's padding. */
+.boards ol.boards-pinned {
+  padding: 0 12px;
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+  .boards ol.boards-pinned {
+    padding: 0 8px;
+  }
+}
+
+/* Your rank beside each board's name; "Not listed" in muted (being short isn't a loss). */
+.boards-standing {
+  font-size: var(--fs-meta);
+}
+
+.boards-standing.is-unlisted {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/*
+ * A phone held sideways: one-line rows, the raid count muted between the name and the value,
+ * so about five rows fit under the chips.
+ */
+@media not ((hover: hover) and (pointer: fine)) {
+  .boards-rows .ui-row-text,
+  .boards-pinned .ui-row-text {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .boards-rows .ui-row,
+  .boards-pinned .ui-row {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}

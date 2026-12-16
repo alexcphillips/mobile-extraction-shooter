@@ -157,6 +157,7 @@ if (import.meta.filename === process.argv[1]) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" font-family="Helvetica" fill="#222"><rect width="100%" height="100%" fill="#fff"/>
 <text x="${M}" y="36" font-size="18">Shipyard Workshop, the south strip. Orange: ways through. Blue: stairs. North (the hall) is up; the bay is off the right end.</text>
 ${FLOORS.map(floor).join('')}</svg>`;
+  await (await import("./heavy-slot.mjs")).heavySlot("port-shipyard-plan");
   const browser = await chromium.launch();
   const page = await browser.newPage({
     viewport: { width: Math.ceil(W), height: Math.ceil(height) },

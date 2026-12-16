@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "bonded-store",
+  "name": "Bonded store",
+  "about": "Bar stock held in bond with seized goods, and now and then the estate reserve among it.",
+  "mix": {
+    "tables": {
+      "bar": 1,
+      "contraband": 0.6,
+      "high-value": 0.15,
+      "fine-wine": 0.08
+    },
+    "each": true
+  }
+}

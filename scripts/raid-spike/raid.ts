@@ -32,6 +32,7 @@ export interface Content {
   loadouts: [string, any][];
   lootTables: [string, any][];
   lootContainers: [string, any][];
+  lootBlends?: [string, any][];
 }
 
 export interface Raid {
@@ -51,6 +52,7 @@ export function setupRaid(content: Content, map: any, navBytes: Uint8Array, play
   const loadouts = new Map(content.loadouts);
   const tables = new Map(content.lootTables);
   const kinds = new Map(content.lootContainers);
+  const blends = new Map(content.lootBlends ?? []);
   const patrols = new Map((map.patrols ?? []).map((p: any) => [p.id, p]));
   const world = new CollisionWorld(map.world);
   const bake = readNavBake(navBytes);
@@ -66,14 +68,20 @@ export function setupRaid(content: Content, map: any, navBytes: Uint8Array, play
     equipLoadout(c, items as any, loadouts.get('pmc-kit') as any, sim.rng);
     markBrought(c);
     // Can't die and never runs dry, so the fighting goes on for the whole raid.
-    c.admin = { infiniteHealth: true, infiniteAmmo: true, peaceful: false, infiniteConsumables: true };
+    c.admin = {
+      infiniteHealth: true,
+      infiniteAmmo: true,
+      peaceful: false,
+      infiniteConsumables: true,
+    };
     out.push(c);
   }
   placeLootContainers(sim, map, kinds as any);
-  fillLootContainers(sim, map, items as any, tables as any, kinds as any);
-  rollLootSpawns(sim, map, items as any, tables as any);
+  fillLootContainers(sim, map, items as any, tables as any, kinds as any, blends as any);
+  rollLootSpawns(sim, map, items as any, tables as any, blends as any);
   startRaid(sim, map, 60 * 60);
-  for (let i = 0; i < out.length; i++) openExtractions(sim, out[i], spawns[(i * 3) % spawns.length]);
+  for (let i = 0; i < out.length; i++)
+    openExtractions(sim, out[i], spawns[(i * 3) % spawns.length]);
   const enemies = startEnemies(sim, world, map, items as any, {
     types: types as any,
     loadouts: loadouts as any,
@@ -85,8 +93,16 @@ export function setupRaid(content: Content, map: any, navBytes: Uint8Array, play
 }
 
 const idle = (): PlayerInput => ({
-  moveX: 0, moveY: 0, yaw: 0, pitch: 0, sprint: false, crouch: false, jump: false,
-  fire: false, aim: false, reload: false,
+  moveX: 0,
+  moveY: 0,
+  yaw: 0,
+  pitch: 0,
+  sprint: false,
+  crouch: false,
+  jump: false,
+  fire: false,
+  aim: false,
+  reload: false,
 });
 
 /**
@@ -105,7 +121,10 @@ export function botInput(r: Raid, c: Character, hunt: boolean): PlayerInput {
   for (const e of r.sim.entities) {
     if (!e.ai || e.health.dead) continue;
     const d = Math.hypot(e.x - c.x, e.z - c.z);
-    if (d < bd) { bd = d; best = e; }
+    if (d < bd) {
+      bd = d;
+      best = e;
+    }
   }
   if (!best) return inp;
   const dx = best.x - c.x;

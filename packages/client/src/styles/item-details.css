@@ -22,10 +22,10 @@
   flex-direction: column;
   width: min(600px, 100%);
   max-height: 100%;
-  border-top: 4px solid;
-  border-radius: 8px;
-  background: var(--raised);
-  box-shadow: 0 8px 32px rgb(0 0 0 / 0.6);
+  border: 1px solid var(--line);
+  border-top: 3px solid;
+  background: var(--panel);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
 }
 
 /* Everything between the title and the actions scrolls; they stay put. */
@@ -54,7 +54,7 @@
   min-height: 0;
 }
 
-.item-details.panel {
+.item-details.docked {
   position: absolute;
   inset: 0;
   z-index: 5;
@@ -62,42 +62,41 @@
   max-height: none;
   border: 1px solid var(--line);
   border-top: 3px solid;
-  border-radius: 4px;
   background: var(--panel);
   box-shadow: 0 4px 18px rgb(0 0 0 / 0.5);
 }
 
-body.inv-dragging .item-details.panel {
+body.inv-dragging .item-details.docked {
   visibility: hidden;
 }
 
-.item-details.panel .item-details-head {
+.item-details.docked .item-details-head {
   padding: 4px 6px 0 10px;
 }
 
-.item-details.panel .item-details-head h2 {
+.item-details.docked .item-details-head h2 {
   font-size: var(--fs-title);
 }
 
-.item-details.panel .item-details-body {
+.item-details.docked .item-details-body {
   gap: 10px;
   padding: 6px 10px 0;
 }
 
-.item-details.panel .item-details-pic {
+.item-details.docked .item-details-pic {
   width: min(38%, 120px);
 }
 
-.item-details.panel .item-details-stats,
-.item-details.panel .item-details-more {
+.item-details.docked .item-details-stats,
+.item-details.docked .item-details-more {
   padding: 0 10px;
 }
 
-.item-details.panel .item-details-stats {
+.item-details.docked .item-details-stats {
   grid-template-columns: 1fr;
 }
 
-.item-details.panel .item-details-actions {
+.item-details.docked .item-details-actions {
   padding: 6px 8px;
   background: var(--panel);
 }
@@ -106,13 +105,14 @@ body.inv-dragging .item-details.panel {
   padding: 0 12px;
 }
 
+/* Section heads (ui.md, Type scale): uppercase, tracked, as a panel's. */
 .item-details-more h3 {
-  margin: 8px 0 2px;
-  letter-spacing: normal;
-  text-transform: none;
-  color: var(--muted);
-  font-size: var(--fs-meta);
-  font-weight: 600;
+  margin: 12px 0 4px;
+  color: var(--text-soft);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .item-details-more p {
@@ -162,9 +162,8 @@ body.inv-dragging .item-details.panel {
   font-size: var(--fs-meta);
 }
 
-.raid button.item-details-close {
+.item-details-head .ui-icon-btn {
   align-self: center;
-  padding: 4px 10px;
 }
 
 .item-details-body {
@@ -180,7 +179,6 @@ body.inv-dragging .item-details.panel {
   aspect-ratio: 1;
   box-sizing: border-box;
   border: 1px solid;
-  border-radius: 6px;
 }
 
 .item-details-pic img {
@@ -261,10 +259,11 @@ body.inv-dragging .item-details.panel {
   overflow: hidden;
 }
 
+/* Neutral: accent means selected or the main action (ui.md, Color roles), never a score. */
 .stat-bar i {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--text-soft);
 }
 
 /* A part's change (WS-3): a bar from the middle, a point to a percent as on a gun's. */
@@ -337,7 +336,7 @@ body.inv-dragging .item-details.panel {
 }
 
 .item-details-total b {
-  color: var(--accent);
+  font-weight: 700;
 }
 
 .item-details-parts {
@@ -362,7 +361,7 @@ body.inv-dragging .item-details.panel {
   gap: 6px;
   padding: 8px 12px;
   border-top: 1px solid var(--line);
-  background: var(--raised);
+  background: var(--panel);
 }
 
 .item-details-actions button.confirm {
@@ -393,4 +392,16 @@ body.inv-dragging .item-details.panel {
   min-width: 5em;
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* A phone held sideways: a smaller picture, so the stats start on the first screen. */
+@media (max-height: 500px) {
+  .item-details-pic,
+  .item-details.docked .item-details-pic {
+    width: min(26%, 88px);
+  }
+
+  .item-details-head {
+    padding-top: 4px;
+  }
 }

@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "smuggler-bag",
+  "name": "Smuggler's bag",
+  "about": "A bag someone brought through customs: goods they meant to hide.",
+  "mix": {
+    "tables": {
+      "contraband": 1,
+      "household": 0.6
+    },
+    "each": true
+  }
+}

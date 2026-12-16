@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "harbor-office",
+  "name": "Harbor office",
+  "about": "A harbor or ferry office desk: papers, radios, marine kit.",
+  "mix": {
+    "tables": {
+      "documents": 1,
+      "electronics": 0.6,
+      "marine-kit": 0.5
+    },
+    "each": true
+  }
+}

@@ -67,9 +67,14 @@ export const kindSchema = z.enum(ATTACHMENT_KINDS);
 
 const RAILS: readonly AttachmentSlot[] = ['leftRail', 'rightRail'];
 
+// One array per kind, made once: reloads ask for these every tick.
+const SLOTS_OF_KIND = Object.fromEntries(
+  ATTACHMENT_KINDS.map((k) => [k, k === 'rail' ? RAILS : [k]]),
+) as Record<AttachmentKind, readonly AttachmentSlot[]>;
+
 /** The gun slots an attachment of this kind goes in. */
 export function slotsOfKind(kind: AttachmentKind): readonly AttachmentSlot[] {
-  return kind === 'rail' ? RAILS : [kind];
+  return SLOTS_OF_KIND[kind];
 }
 
 /** A gun's attachments with nothing fitted: every slot null. */

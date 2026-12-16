@@ -1,11 +1,12 @@
 import { MOVEMENT, convexHull, loftRing, type HeightGridDef, type ModelShape } from '@mes/shared';
 import * as THREE from 'three';
 import type { FaceCull } from './face-cull';
-import { shade } from './shade';
+import { STUDIO_LIGHT, shadeRgb, type Light } from './shade';
 
 /**
  * Collects flat-shaded triangles into a non-indexed BufferGeometry with vertex colors.
- * Baked mode multiplies each face's color by its shade, for static geometry. Otherwise it
+ * Baked mode multiplies each face's color by its shade under a light (shade.ts: the map's
+ * for map chunks), for static geometry. Otherwise it
  * stores plain colors and face normals, and the material shades them (see material.ts),
  * for geometry that's instanced or moves.
  */
@@ -13,6 +14,7 @@ const sl0 = new THREE.Vector3();
 const sr0 = new THREE.Vector3();
 const sl1 = new THREE.Vector3();
 const sr1 = new THREE.Vector3();
+const lit: [number, number, number] = [1, 1, 1];
 
 export class TriangleBuilder {
   private readonly pos: number[] = [];
@@ -20,10 +22,14 @@ export class TriangleBuilder {
   private readonly nor: number[] = [];
   private readonly color = new THREE.Color();
 
-  /** With cull, faces it finds hidden are left out (static map geometry only). */
+  /**
+   * With cull, faces it finds hidden are left out (static map geometry only). `light` is
+   * what baked faces are shaded by.
+   */
   constructor(
     private readonly baked: boolean,
     private readonly cull?: FaceCull,
+    private readonly light: Light = STUDIO_LIGHT,
   ) {}
 
   get triangles(): number {
@@ -38,10 +44,11 @@ export class TriangleBuilder {
     if (len < 1e-9) return;
     e1.divideScalar(len);
     this.color.setHex(color);
-    const f = this.baked ? shade(e1.x, e1.y) : 1;
+    if (this.baked) shadeRgb(this.light, e1.x, e1.y, e1.z, lit);
+    else lit[0] = lit[1] = lit[2] = 1;
     for (const p of [a, b, c]) {
       this.pos.push(p.x, p.y, p.z);
-      this.col.push(this.color.r * f, this.color.g * f, this.color.b * f);
+      this.col.push(this.color.r * lit[0], this.color.g * lit[1], this.color.b * lit[2]);
       if (!this.baked) this.nor.push(e1.x, e1.y, e1.z);
     }
   }
@@ -318,6 +325,11 @@ export class TriangleBuilder {
     corners[1] = b;
     corners[2] = c;
     return this.cull.hidden(corners, 3, e1.x, e1.y, e1.z, false);
+  }
+
+  /** The vertices added so far. */
+  get vertices(): number {
+    return this.pos.length / 3;
   }
 
   build(): THREE.BufferGeometry {

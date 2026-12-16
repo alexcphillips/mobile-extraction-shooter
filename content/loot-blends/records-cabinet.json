@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "records-cabinet",
+  "name": "Records cabinet",
+  "about": "A records cabinet: files and ledgers, the odd sensitive document, and now and then a valuable locked in a drawer.",
+  "mix": {
+    "tables": {
+      "documents": 1,
+      "intel": 0.15,
+      "household": 0.3,
+      "safe-jewelry": 0.4
+    },
+    "each": true
+  }
+}

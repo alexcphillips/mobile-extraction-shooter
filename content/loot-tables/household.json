@@ -6,22 +6,12 @@
   "items": [
     {
       "item": "cash",
-      "weight": 4,
+      "weight": 3.6,
       "count": [20, 300]
     },
     {
       "item": "bandage",
       "weight": 4
-    },
-    {
-      "item": "ammo-9mm-pso",
-      "weight": 4,
-      "count": [8, 30]
-    },
-    {
-      "item": "ammo-9mm",
-      "weight": 2,
-      "count": [8, 30]
     },
     {
       "item": "alarm-clock",
@@ -33,7 +23,7 @@
     },
     {
       "item": "electrical-tape",
-      "weight": 3.3
+      "weight": 2.5
     },
     {
       "item": "flip-lighter",
@@ -53,7 +43,7 @@
     },
     {
       "item": "rechargeable-battery",
-      "weight": 3.6
+      "weight": 2.5
     },
     {
       "item": "toothpaste",
@@ -73,15 +63,15 @@
     },
     {
       "item": "thermobrew",
-      "weight": 2
+      "weight": 1.9
     },
     {
       "item": "black-gold-coffee-beans",
-      "weight": 0.5
+      "weight": 0.13
     },
     {
       "item": "midnight-onyx-fountain-pen",
-      "weight": 0.5
+      "weight": 0.13
     },
     {
       "item": "coffee-grinder",
@@ -97,19 +87,23 @@
     },
     {
       "item": "label-maker",
-      "weight": 1
+      "weight": 0.6
     },
     {
       "item": "fire-extinguisher",
-      "weight": 1
+      "weight": 0.24
     },
     {
       "item": "coffee-maker",
-      "weight": 0.5
+      "weight": 0.17
     },
     {
       "item": "imperial-matcha",
-      "weight": 0.4
+      "weight": 0.24
+    },
+    {
+      "item": "mantel-clock",
+      "weight": 0.05
     }
   ]
 }

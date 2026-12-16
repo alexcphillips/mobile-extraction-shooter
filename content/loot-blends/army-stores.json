@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "army-stores",
+  "name": "Army stores",
+  "about": "An army post's locker: rounds, kit, first aid.",
+  "mix": {
+    "tables": {
+      "ammo": 1,
+      "military": 0.6,
+      "medical": 0.4,
+      "military-tech": 0.45
+    },
+    "each": true
+  }
+}

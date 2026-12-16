@@ -212,13 +212,7 @@ function voltex(cell) {
         yaw: 0,
         loot: {
           container: 'server',
-          mix: {
-            tables: {
-              'pc-parts': 0.5,
-              'legendary-electronics': 0.3,
-              electronics: 0.12,
-            },
-          },
+          mix: { blend: 'server-highend' },
         },
       },
       F,
@@ -232,10 +226,7 @@ function voltex(cell) {
         yaw: 0,
         loot: {
           container: 'server',
-          mix: {
-            tables: { 'pc-parts': 0.6, 'legendary-electronics': 0.25 },
-            empty: 0.1,
-          },
+          mix: { blend: 'server-highend', empty: 0.12 },
         },
       },
       F,
@@ -252,7 +243,7 @@ function voltex(cell) {
     chance,
   });
   n.push(
-    spot('yc-voltex-bench-1', vx - 1.3, F + 0.02, vz + 0.85, 'mythic-electronics', 0.3),
+    spot('yc-voltex-bench-1', vx - 1.3, F + 0.02, vz + 0.85, 'mythic-electronics', 0.05),
     spot('yc-voltex-bench-2', vx + 0.1, F + 0.02, vz + 0.85, 'legendary-electronics', 0.5),
     spot('yc-voltex-floor', vx - 3.2, F + 0.02, vz + 0.3, 'pc-parts', 0.8),
     spot('yc-voltex-cartons-top', vx + 2.6, F + 1.32, vz - 0.7, 'electronics', 0.7),

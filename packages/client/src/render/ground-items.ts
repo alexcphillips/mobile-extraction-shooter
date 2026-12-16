@@ -37,11 +37,23 @@ export class GroundItems {
   private readonly p = new THREE.Vector3();
   private readonly v = new THREE.Vector3();
   private readonly up = new THREE.Vector3(0, 1, 0);
+  /**
+   * How dark an item lying at a point is drawn (LT-2b: StandingLight), or null for none.
+   * Each item's is worked out once, when it first lies there.
+   */
+  private shadeAt: ((x: number, y: number, z: number) => number) | null = null;
+  private readonly shades = new WeakMap<GroundItem, number>();
 
   constructor(private readonly items: ItemDb) {
     this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
     this.mesh.frustumCulled = false;
     this.root.add(this.mesh);
+  }
+
+  /** Darkens items by where they lie from now on, the ones already down included. */
+  setShade(at: (x: number, y: number, z: number) => number): void {
+    this.shadeAt = at;
+    this.drawn = [];
   }
 
   /** Call once per tick. `lit`: the index of the item the use button would take, or -1. */
@@ -124,6 +136,14 @@ export class GroundItems {
           .toArray(normal, (start + k) * 3);
       }
       color.set(src.getAttribute('color').array, start * 3);
+      if (this.shadeAt) {
+        let f = this.shades.get(g);
+        if (f === undefined) {
+          f = this.shadeAt(g.x, g.y, g.z);
+          this.shades.set(g, f);
+        }
+        for (let j = start * 3; j < this.starts[i + 1]! * 3; j++) color[j]! *= f;
+      }
     });
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(position, 3));

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "contraband-freight",
+  "name": "Contraband freight",
+  "about": "A crate smuggled in among the cargo.",
+  "mix": {
+    "tables": {
+      "contraband": 0.2,
+      "luxuries": 0.3,
+      "ships-provisions": 1
+    },
+    "each": true
+  }
+}

@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { loadBody, loadItems, loadSkeleton } from '../content';
 import { BodyMesh, NO_WORN, bodyGeometry, type WornGear } from '../render/body-model';
-import { FIT_KIT, FIT_POSES, kitLayer, type FitKit } from '../render/fit-check';
+import { FIT_KIT, FIT_POSES, kitLayer, type FitKit, type FitPose } from '../render/fit-check';
 import { itemMaterial } from '../render/material';
 import { FOV } from '../hud/optic';
 import { Pose, compileSkeleton } from '../render/skeleton-pose';
+import { clipPose, hasClip } from './clip-pose';
 import { heldGeometry, outfitOf } from './own';
 
 /**
@@ -12,7 +13,8 @@ import { heldGeometry, outfitOf } from './own';
  * each cell is the body close up from the front left (the look target's angle) and at
  * RANGE as a phone shows it, pixel for pixel. `scripts/body-sheet.mjs` picks the kits from
  * the fit numbers and screenshots the page once `data-sheet="ready"` is on the body.
- * ?kits=[{"label":"…","kit":{"armor":"plate-carrier"}},…] (JSON), ?poses=T,down,rAim,
+ * ?kits=[{"label":"…","kit":{"armor":"plate-carrier"}},…] (JSON), ?poses=T,down,rAim (a
+ * clip at a part of its length too: walk@0.25),
  * ?outfit=scav-2.
  */
 const LABEL_W = 200;
@@ -50,7 +52,16 @@ export function startBodySheet(
         { label: 'test kit', kit: FIT_KIT },
       ];
   const wanted = q.get('poses')?.split(',');
-  const poses = wanted ? FIT_POSES.filter((p) => wanted.includes(p.name)) : FIT_POSES;
+  // A fit pose by name, or a clip at a part of its length: walk@0.25 (CH-4a).
+  const poses: FitPose[] = wanted
+    ? wanted.flatMap((name): FitPose[] => {
+        const fit = FIT_POSES.find((p) => p.name === name);
+        if (fit) return [fit];
+        const [id, part] = name.split('@');
+        if (!id || !hasClip(id)) return [];
+        return [{ name, set: (p, _, layer) => clipPose(p, id, Number(part ?? 0), layer) }];
+      })
+    : [...FIT_POSES];
 
   const cellW = CLOSE_W + RANGE_W;
   const width = poses.length * cellW;

@@ -83,8 +83,12 @@ const NOT_NEW_PREFABS = {
   'scripts/loot-report.mjs': 'reads prefabs, writes a report',
   'scripts/map-report.mjs': 'reads prefabs, writes pictures',
   'scripts/raid-assets.mjs': 'reads prefabs, writes the raid server assets',
+  'scripts/light-bake.mjs': 'reads prefabs, writes the baked light files',
+  'scripts/bot-raids/run.mjs': 'reads prefabs, writes its cache and heat maps',
   'scripts/raid-bench/bench.mjs': 'reads prefabs, writes its cache',
   'scripts/raid-spike/prep.mjs': 'reads prefabs, writes its assets',
+  'scripts/perf-report.mjs': 'reads prefabs, writes its report',
+  'scripts/draw-budget.mjs': 'reads prefabs to draw the maps, writes its report',
 };
 
 /** Scripts (path → source) that could write a prefab without the writer. */

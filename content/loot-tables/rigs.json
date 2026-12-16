@@ -2,7 +2,10 @@
   "formatVersion": 1,
   "id": "rigs",
   "name": "Rigs and packs",
-  "rolls": [1, 1],
+  "rolls": [
+    1,
+    1
+  ],
   "items": [
     {
       "item": "scout-utility-rig",
@@ -75,6 +78,10 @@
     {
       "item": "r-45b-chest-harness",
       "weight": 0.15
+    },
+    {
+      "item": "expedition-chest-rig",
+      "weight": 0.5
     }
   ]
 }

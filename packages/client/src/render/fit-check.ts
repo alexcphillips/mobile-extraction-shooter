@@ -11,6 +11,7 @@ import {
   type ModelShape,
   type SkeletonBone,
   type Layer,
+  hypot3,
 } from '@mes/shared';
 import * as THREE from 'three';
 import { TriangleBuilder } from './geometry';
@@ -22,6 +23,8 @@ import {
   armsDown,
   holdGun,
   holdKnife,
+  torsoBoxes,
+  torsoDistance,
   type Skeleton,
 } from './skeleton-pose';
 
@@ -97,12 +100,12 @@ const X = new THREE.Vector3(1, 0, 0);
 const Y = new THREE.Vector3(0, 1, 0);
 const ANKLE = new THREE.Vector3();
 const rifle =
-  (aim: number, pitch = 0) =>
+  (aim: number, pitch = 0, gun = 'akm') =>
   (pose: Pose, items: ItemDb, layer: Layer): void =>
     holdGun(
       pose,
       { kind: 'rifle', aim, pitch, tilt: 0, kick: 0 },
-      weaponDef(items, 'akm').model,
+      weaponDef(items, gun).model,
       layer,
     );
 const knife =
@@ -112,7 +115,11 @@ const knife =
 
 /**
  * The test poses until CH-5 brings clips: the code poses (the holds, empty hands), a
- * crouch and the head turned over the shoulder. Angles in radians.
+ * crouch and the head turned over the shoulder. Angles in radians. Guns hold alike but
+ * for where their hands go (CH-3g), so besides the akm: a bullpup (p90: both hands back
+ * by the trigger), a compact (uzi: the support hand close in) and a long rifle (awm: the
+ * support hand as far out as the arm reaches). A shotgun's hands are within a few
+ * centimeters of the akm's.
  */
 export const FIT_POSES: readonly FitPose[] = [
   { name: 'T', set: () => {} },
@@ -121,6 +128,10 @@ export const FIT_POSES: readonly FitPose[] = [
   { name: 'rAim', holds: 'akm', set: rifle(1) },
   { name: 'rUp', holds: 'akm', set: rifle(1, 0.6) },
   { name: 'rDown', holds: 'akm', set: rifle(1, -0.6) },
+  { name: 'bLow', holds: 'p90', set: rifle(0, 0, 'p90') },
+  { name: 'bAim', holds: 'p90', set: rifle(1, 0, 'p90') },
+  { name: 'cLow', holds: 'uzi', set: rifle(0, 0, 'uzi') },
+  { name: 'lAim', holds: 'awm', set: rifle(1, 0, 'awm') },
   {
     name: 'pAim',
     holds: 'm9a3',
@@ -259,7 +270,7 @@ function sample(out: Samples, shapes: readonly ModelShape[], mat: number, label:
   });
 }
 const dist = (a: number[], b: number[]): number =>
-  Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+  hypot3(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 
 /** A convex part: its face planes (n·x ≤ d inside) and a bounding sphere. */
 interface Solid {
@@ -289,7 +300,7 @@ function solid(s: ModelShape): Solid {
       for (let k = 0; k < 3; k++) c[k]! += pos[i + k]! / count;
     let r = 0;
     for (let i = 0; i < pos.length; i += 3)
-      r = Math.max(r, Math.hypot(pos[i]! - c[0], pos[i + 1]! - c[1], pos[i + 2]! - c[2]));
+      r = Math.max(r, hypot3(pos[i]! - c[0], pos[i + 1]! - c[1], pos[i + 2]! - c[2]));
     const planes: number[] = [];
     const seen = new Set<string>();
     for (let t = 0; t < pos.length; t += 9) {
@@ -547,8 +558,7 @@ export function fitCheck(
           if (how === 'into') {
             let deepest = 0;
             for (const solid of w.solids) {
-              if (Math.hypot(v.x - solid.c[0], v.y - solid.c[1], v.z - solid.c[2]) > solid.r)
-                continue;
+              if (hypot3(v.x - solid.c[0], v.y - solid.c[1], v.z - solid.c[2]) > solid.r) continue;
               deepest = Math.max(deepest, depthIn(solid, v.x, v.y, v.z));
             }
             if (deepest > 0.002) cell.intoArea += s.area[i]!;
@@ -567,7 +577,7 @@ export function fitCheck(
               o.mount === w.mount &&
               o.solids.some(
                 (solid) =>
-                  Math.hypot(v.x - solid.c[0], v.y - solid.c[1], v.z - solid.c[2]) <= solid.r &&
+                  hypot3(v.x - solid.c[0], v.y - solid.c[1], v.z - solid.c[2]) <= solid.r &&
                   depthIn(solid, v.x, v.y, v.z) >= 0,
               ),
           );
@@ -576,13 +586,13 @@ export function fitCheck(
             kv.copy(v).applyMatrix4(k.to);
             hidden = k.solids.some(
               (solid) =>
-                Math.hypot(kv.x - solid.c[0], kv.y - solid.c[1], kv.z - solid.c[2]) <= solid.r &&
+                hypot3(kv.x - solid.c[0], kv.y - solid.c[1], kv.z - solid.c[2]) <= solid.r &&
                 depthIn(solid, kv.x, kv.y, kv.z) >= 0,
             );
           }
           let first = Infinity;
           for (const solid of hidden ? [] : w.solids) {
-            if (Math.hypot(v.x - solid.c[0], v.y - solid.c[1], v.z - solid.c[2]) > solid.r + probe)
+            if (hypot3(v.x - solid.c[0], v.y - solid.c[1], v.z - solid.c[2]) > solid.r + probe)
               continue;
             if (depthIn(solid, v.x, v.y, v.z) >= 0) {
               hidden = true;
@@ -659,6 +669,57 @@ function worse(a: FitCell, b: FitCell): FitCell {
   };
 }
 
+/** How far one armor or rig model sticks out of its layer's room (envelopeFit). */
+export interface EnvelopeFit {
+  item: string;
+  layer: 'armor' | 'rig';
+  /** Meters outside the layer's boxes at the worst point (0 or less: inside). */
+  out: number;
+  /** The part with the worst point (its name, or its index), and the point (rest pose). */
+  part: string;
+  at: [number, number, number];
+}
+
+/** Where the arms go, by height (rest pose): the hips to under the shoulders. */
+export const ENVELOPE_Y: readonly [number, number] = [0.95, 1.45];
+
+/**
+ * Every body armor and rig model against its layer's room (CH-3c, LAYER_BOXES), where the
+ * arms go (ENVELOPE_Y; straps over the shoulders and anything lower are free): how far its
+ * worst point is out, and in which part. fit-check.test.ts holds every item to it.
+ */
+export function envelopeFit(items: ItemDb): EnvelopeFit[] {
+  const out: EnvelopeFit[] = [];
+  for (const def of items.values()) {
+    const layer =
+      def.type === 'armor' && def.slot === 'body'
+        ? 'armor'
+        : def.type === 'container' && def.slot === 'rig'
+          ? 'rig'
+          : null;
+    if (!layer || !def.model) continue;
+    const boxes = torsoBoxes(layer);
+    const row: EnvelopeFit = { item: def.id, layer, out: -Infinity, part: '', at: [0, 0, 0] };
+    def.model.parts.forEach((part, i) => {
+      const b = new TriangleBuilder(false);
+      for (const s of modelShapes({ parts: [part] })) b.shape(s);
+      const p = b.build().getAttribute('position').array;
+      for (let j = 0; j < p.length; j += 3) {
+        const y = p[j + 1]!;
+        if (y <= ENVELOPE_Y[0] || y >= ENVELOPE_Y[1]) continue;
+        const d = torsoDistance(boxes, p[j]!, y - 1.28, p[j + 2]!);
+        if (d > row.out) {
+          row.out = d;
+          row.part = part.name ?? String(i);
+          row.at = [p[j]!, y, p[j + 2]!];
+        }
+      }
+    });
+    out.push(row);
+  }
+  return out.sort((a, b) => b.out - a.out);
+}
+
 /** How far the arms were moved to clear the torso and its gear in one pose, per side. */
 export interface ArmSpread {
   /** Degrees a hanging arm was raised out sideways (clearArms). */
@@ -669,7 +730,26 @@ export interface ArmSpread {
   elbowOut: [number, number];
   /** How far the elbow sits above its shoulder in the chest's frame (m; hanging, about −0.3). */
   elbowUp: [number, number];
+  /** How deep the arm is still in the torso and its gear when clearArms couldn't clear it
+   * within its turn (m): the hold or the gear is wrong (CH-3g). */
+  inside: [number, number];
 }
+
+/**
+ * How far the arms may spread to clear each layer's gear (CH-3g), in every fit pose: a
+ * hanging arm raised out (°), the elbow out from its shoulder (m), and an arm left in the
+ * torso or gear where the solver's turn (clearArms, capped) can't clear it (m: the upper
+ * arm resting on the ribs or a rig's straps by the shoulder, a slash across the chest).
+ * Past these, the layer's room (LAYER_BOXES) is too wide for the arms or the hold must
+ * change, never the arms splayed further without anyone deciding it (fit-check.test.ts).
+ */
+export const ARM_SPREAD_LIMIT: Readonly<
+  Record<Layer, { raise: number; elbowOut: number; inside: number }>
+> = {
+  bare: { raise: 8, elbowOut: 0.08, inside: 0.03 },
+  armor: { raise: 12, elbowOut: 0.1, inside: 0.035 },
+  rig: { raise: 18, elbowOut: 0.12, inside: 0.045 },
+};
 
 /**
  * The arm spread (CH-3e) in each pose for a torso layer: what clearArms did, and where it
@@ -702,11 +782,13 @@ export function armSpread(
   return poses.map((fp) => {
     const pose = new Pose(skeleton);
     ARM_CLEAR.raiseL = ARM_CLEAR.raiseR = ARM_CLEAR.swivelL = ARM_CLEAR.swivelR = 0;
+    ARM_CLEAR.inL = ARM_CLEAR.inR = 0;
     fp.set(pose, items, layer);
     pose.update();
     return {
       raise: [ARM_CLEAR.raiseL, ARM_CLEAR.raiseR],
       swivel: [Math.abs(ARM_CLEAR.swivelL), Math.abs(ARM_CLEAR.swivelR)],
+      inside: [ARM_CLEAR.inL, ARM_CLEAR.inR],
       elbowOut: [
         out(pose, index.upperArmL, index.forearmL),
         out(pose, index.upperArmR, index.forearmR),

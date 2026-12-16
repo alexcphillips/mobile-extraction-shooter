@@ -1,4 +1,5 @@
 import { CellWalk } from './grid';
+import { hypot, hypot3 } from '../math';
 
 /** Terrain as plain data, the way a map file stores it. */
 export interface HeightGridDef {
@@ -117,7 +118,7 @@ export class HeightGrid {
   /** Ground height at (x, z), holes or not; positions outside the grid use its edge. */
   heightAt(x: number, z: number): number {
     this.locate(x, z);
-    return this.triHeight(cellI, cellJ, cellU, cellV);
+    return this.triHeight(cellI, cellJ, CELL_UV[0]!, CELL_UV[1]!);
   }
 
   /** Slope (dh/dx, dh/dz) of the triangle under (x, z), written to out. */
@@ -129,7 +130,7 @@ export class HeightGrid {
     const h10 = this.h[k + 1]!;
     const h01 = this.h[k + c]!;
     const h11 = this.h[k + c + 1]!;
-    if (cellU + cellV <= 1) {
+    if (CELL_UV[0]! + CELL_UV[1]! <= 1) {
       out.x = (h10 - h00) / this.cellSize;
       out.z = (h01 - h00) / this.cellSize;
     } else {
@@ -189,7 +190,7 @@ export class HeightGrid {
         const t = Math.max(0, walk.tEnter);
         if (t <= maxDist && oy + dy * t < this.heightAt(ox + dx * t, oz + dz * t)) {
           if (hit) {
-            const len = Math.hypot(dx, dz) || 1;
+            const len = hypot(dx, dz) || 1;
             setHit(hit, t, -dx / len, 0, -dz / len);
           }
           return t;
@@ -230,7 +231,7 @@ export class HeightGrid {
       }
       if (best <= maxDist) {
         if (hit) {
-          const len = Math.hypot(gx, 1, gz);
+          const len = hypot3(gx, 1, gz);
           setHit(hit, Math.max(0, best), -gx / len, 1 / len, -gz / len);
         }
         return Math.max(0, best);
@@ -244,8 +245,8 @@ export class HeightGrid {
     const fz = (z - this.minZ) / this.cellSize;
     cellI = Math.min(this.cols - 1, Math.max(0, Math.floor(fx)));
     cellJ = Math.min(this.rows - 1, Math.max(0, Math.floor(fz)));
-    cellU = Math.min(1, Math.max(0, fx - cellI));
-    cellV = Math.min(1, Math.max(0, fz - cellJ));
+    CELL_UV[0] = Math.min(1, Math.max(0, fx - cellI));
+    CELL_UV[1] = Math.min(1, Math.max(0, fz - cellJ));
   }
 
   private triHeight(i: number, j: number, u: number, v: number): number {
@@ -263,8 +264,9 @@ export class HeightGrid {
 // Scratch output of HeightGrid.locate, kept outside so lookups allocate nothing.
 let cellI = 0;
 let cellJ = 0;
-let cellU = 0;
-let cellV = 0;
+// Fractions in a typed array, not module `let`s: V8 boxes a fresh heap number for every
+// fractional value written to a module variable (the cell's integers are fine).
+const CELL_UV = new Float64Array(2);
 
 /**
  * Where a ray y = oy + dy t meets a plane whose height along the ray is h0 + dh t,

@@ -36,6 +36,11 @@ export const lootTableSchema = z.strictObject({
   /** How many items a container with this table gets, rolled between these. */
   rolls: countRange,
   items: z.array(entrySchema).min(1),
+  /**
+   * A weight for nothing, picked beside the items each time the table rolls: a jackpot
+   * table (`mythic-paintings`) is usually empty, whichever spot or container rolls it.
+   */
+  empty: positive.optional(),
 });
 
 export type LootTableDef = z.infer<typeof lootTableSchema>;

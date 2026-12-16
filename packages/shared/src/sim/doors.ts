@@ -194,7 +194,11 @@ export function openDoorAhead(
   kick?: number,
 ): void {
   const reach = kick ?? DOOR.aiReach;
-  for (let i = 0; i < state.doors.length; i++) {
+  // Only the doors close by (lowest index first, as before): every door on a big map, per
+  // character per tick, was most of the AI's time and garbage.
+  const near = world.doorsNear(c.x, c.z, reach);
+  for (let k = 0; k < near; k++) {
+    const i = world.near[k]!;
     const s = state.doors[i]!;
     if (s.open || s.locked) continue;
     const d = world.doors[i]!;

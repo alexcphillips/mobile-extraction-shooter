@@ -1,7 +1,9 @@
 import { TICK_SECONDS } from '../tick';
 import { stomachBlacked } from './health';
 import type { Character } from './state';
+import { unset } from './unset';
 import { WEIGHT } from './weight';
+import { hypot } from '../math';
 
 const DT = TICK_SECONDS;
 
@@ -80,15 +82,15 @@ export function updateStamina(c: Character, sprinting: boolean): void {
   }
   if (now >= cap) {
     if (now > cap) setStamina(c, cap);
-    delete c.staminaRest;
+    unset(c, 'staminaRest');
     return;
   }
   if (c.staminaRest !== undefined) {
     c.staminaRest -= DT;
     if (c.staminaRest > 1e-9) return;
-    delete c.staminaRest;
+    unset(c, 'staminaRest');
   }
-  const still = Math.hypot(c.vx, c.vz) < STAMINA.stillSpeed;
+  const still = hypot(c.vx, c.vz) < STAMINA.stillSpeed;
   const load = c.load ?? 0;
   const loaded =
     (load > WEIGHT.heavy ? STAMINA.refillHeavy : load > WEIGHT.from ? STAMINA.refillLoaded : 1) *
@@ -100,8 +102,8 @@ export function updateStamina(c: Character, sprinting: boolean): void {
 function setStamina(c: Character, value: number): void {
   const v = Math.max(0, Math.min(1, value));
   if (v === 0) c.winded = true;
-  else if (c.winded && v >= STAMINA.recover) delete c.winded;
-  if (v >= 1) delete c.stamina;
+  else if (c.winded && v >= STAMINA.recover) unset(c, 'winded');
+  if (v >= 1) unset(c, 'stamina');
   else c.stamina = v;
 }
 

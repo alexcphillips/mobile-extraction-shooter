@@ -1,8 +1,8 @@
 # UI: the house style
 
-The conventions every screen outside the raid follows. The style is the main menu's (*user's call*): dark panels with hairline borders, one amber accent, uppercase tracked labels, flat fills. This guide is the legend; read it before building or changing a screen, and check the result with the `look` skill on phone (`--phone`) and PC.
+The conventions every screen follows; the raid HUD has its own rule on top (Raid HUD below). The style is the main menu's (*user's call*): dark panels with hairline borders, one amber accent, uppercase tracked labels, flat fills. This guide is the legend; read it before building or changing a screen, and check the result with the `look` skill on phone (`--phone`) and PC.
 
-The game's stylesheets are in [styles/](../packages/client/src/styles/): [tokens.css](../packages/client/src/styles/tokens.css) holds the values, then one file per screen, then `kit.css` for the shared pieces, all imported in cascade order by `index.css`. A new screen gets its own file and a line in `index.css`. This guide names the tokens and says what each is for. `node scripts/ui-check.mjs` lists any raw color, font size or unnamed media query outside the token block (the raid HUD is marked off until UI-11); a real exception goes in `scripts/uikit/ui-check-keep.json` with its reason.
+The game's stylesheets are in [styles/](../packages/client/src/styles/): [tokens.css](../packages/client/src/styles/tokens.css) holds the values, then one file per screen, then `kit.css` for the shared pieces, all imported in cascade order by `index.css`. A new screen gets its own file and a line in `index.css`. This guide names the tokens and says what each is for. `node scripts/ui-check.mjs` lists any raw color, font size or unnamed media query outside the token block; a real exception goes in `scripts/uikit/ui-check-keep.json` with its reason.
 
 ## Rules
 
@@ -39,7 +39,8 @@ System font. Sizes in CSS pixels; the same on phone and PC unless a piece says o
 | `--fs-meta` | 600 | chips, meta text, secondary buttons (uppercase) |
 | `--fs-body` | 700–800 | item names in cards and rows, prices; body text at normal weight |
 | `--fs-title` | 800 | page title (uppercase), money in the top bar, vendor name |
-| `--fs-hero` | 800 | a screen's one hero number (results total) |
+| `--fs-hero` | 800 | a screen's hero numbers (the results' kills and XP, a vendor's level) |
+| `--fs-display` | 800 | the results' total, the one display size outside the main menu |
 | `--fs-input` | any | text fields: iOS zooms in on focus below this size |
 
 The main menu keeps its own display sizes (nav, Deploy, the mark); no other screen uses them, and they sit on the check's keep list. Every number that updates or lines up in a column uses tabular figures.
@@ -65,6 +66,14 @@ At least 40px tall on touch for every button, tab, chip row and icon button, inc
 ### Money
 `$` plus grouped digits: `$12,500`. Full precision wherever a player decides on a price (shops, market, barters, item details). Compact (`$168.1K`, `$1.2M`, one decimal) only in summaries too narrow for the full number. One formatter makes both: `formatMoney` in [money.ts](../packages/client/src/ui/money.ts); never write money with `toLocaleString` or a hand-made `$`. A price you can't afford is dimmed with a "short" note, never danger red.
 
+### What's still needed
+A screen that asks the player for things (a Hangar level's costs, a quest's objectives) leads with what's missing, not with help text.
+- **One row per need, the missing first**, each with how many you have of how many it takes (`have / need`, tabular), then a muted "N short" or a tick in gain. Never danger red: being short isn't a loss.
+- **Say what the stash holds** where it can be given now ("2 in stash", "None in stash") as text; a button appears only when there's something to give, never as a disabled label.
+- **One plain line by the main action** says whether it can go ahead ("1 of 4 still missing"), and the action is disabled until it can.
+- **Rules the player needs** (where items are taken from) go in one short muted line under the list, not a paragraph above it.
+- **Quests:** one under way leads with its objectives and puts its pitch after them; a new one leads with the pitch. Ready to hand in is gain text, new is the NEW tag, locked is a lock tag naming the level and the quests before it.
+
 ## Page anatomy
 
 ### Top bar
@@ -73,10 +82,28 @@ Every page except the main menu and the raid: back icon button on the left; the 
 - **Leaving by a quick link is leaving the page.** It does whatever back does on the way out (the stash sorts and saves first).
 - **Inside a page, back goes up a level** (a shop goes back to the vendors, with VENDOR as its overline); from the top level it goes to the main menu.
 - **The stash takes the standard bar** (*user's call*), its line included: the same bar everywhere is worth the few pixels of grid it costs on a phone.
-- **Settings is a modal, not a page** (*user's call*): it also opens over a raid, where there's no money or stash to link to, so it keeps the Modal anatomy.
+- **Settings is a modal, not a page** (*user's call*): it also opens over a raid, where there's no money or stash to link to, so it keeps the Modal anatomy. A tab per topic under its title (*user's call*), so a phone held sideways scrolls little: controls, then key bindings on a PC or the touch button layouts on a phone, the controller (shown with a pad, or on a PC to look into one that isn't seen), display and sound, account. Done (Resume over a raid) is the main action in the foot; giving up or skipping the tutorial sits apart on its left, and giving up asks first. Its choices are chips.
 
 ### Body
 Panels side by side on PC; on touch the same panels, narrower, with heads no taller than 30px so the content gets the height.
+
+### Raid results
+The one screen with no top bar: a bar with how the raid ended (in gain or danger), the map, where or why, and how long. Under it, the totals on the left and the items panel on the right, Continue under them; it fits a phone held sideways without the page scrolling.
+- **One big number**, the found-in-raid value you came out with, at `--fs-display`; kills and XP beside each other at `--fs-hero`. Each opens its list in a Modal; a list with nothing in it has its button disabled.
+- **What you brought out and what you lost are on the screen**, not behind a button: tabs in the items panel, the last fight first after a death. Lost tiles are grayed and their value is in danger.
+- **No 3D character** (*user's call*): it showed nothing the player needs and costs a second scene right after a raid.
+
+### Item details
+An item's card: a modal over a scrim on the vendor pages, or docked over the Loadout and Carried columns in the inventory so the grid stays in view. Prices are `Money`; gun score bars are neutral, green or red only for a part's change. On a phone held sideways the picture shrinks so the stats start on the first screen.
+
+### Raid HUD
+The rule *(user's call)*: Tarkov's harshness, no arcade-shooter UI. The player reads a fight from the world and learns what happened afterwards (the death log, the results).
+- **Never** hit markers, damage numbers, kill confirmations, player or enemy pings, or 3D overlays and markers on people, places or loot in the world. Extracts aren't drawn in the world either: the map tab and the place itself show them. Debug and admin-cheat overlays (dev stats, enemy health bars) and the tutorial's marker are outside the rule.
+- **Never a round count.** The ammo readout names the round loaded for a moment when a gun comes to hand or finishes a reload, and shows the reload's progress; how full the magazine is comes only from a magazine check (features/magazine-check.md), which takes the readout's place while it shows.
+- **Your body in colors, not numbers.** The HUD's body colors each zone by HP left (`--zone-*`) and shows chips in words (Bleeding, Leg broken, Stomach) and an icon per armor worn, never its condition. It fades back while you're unhurt, so a hurt body stands out. Exact HP is in the raid screen and the heal picker, where you decide what to treat.
+- **What you'd know in the world stays:** where a hit came from (the red arc), the hurt flash and pain edge, stamina and breath while they matter, the raid timer, the extract countdown while you stand in one, and the prompt under the sights (what the use button would take, or a short warning).
+- **Built for the frame:** HUD code writes the DOM straight (never React), only when what it shows changes, with no per-frame allocation; touch controls stay where the player's layout puts them (`layout-settings.tsx`).
+- **On the tokens** like every screen, in the system font with tabular figures. Screen effects that stand in for the world (hurt and pain edges, smoke, gas mask, faceshield, night vision), controller glyph colors and the heal button's red cross are on the check's keep list. `ui-check` covers `hud/` code as well as `ui/`.
 
 ## Shared pieces
 Each piece is a component in [ui/kit/](../packages/client/src/ui/kit/) with its CSS in `styles/kit.css`; build a screen from them rather than restyling its own copies. `kit.css` loads last and each of its selectors is at least as specific as the screens' blanket rules (`.raid button`, `.menu button`), so a piece looks the same on any page; keep it that way when adding one. The proving page shows every piece on real items: `npm run look -- --path /uikit.html` (add `--phone`), dev only and not in the game's build.
@@ -90,9 +117,12 @@ Uppercase labels; the active tab in text color with an accent underline, the res
 ### Chip row
 Filters in sentence case. Active chip: accent border and text on a faint accent fill. A row that overflows scrolls sideways and shows a fade at the edge it scrolls toward.
 - **On touch the chips get the toolbar's row.** A search beside them folds into an icon button that opens the field across the row (a close button puts the chips back), sort is an icon button, and toggles such as Show locked go in the sort menu. A PC keeps the field and buttons in the row.
+- **One toolbar.** `Tools` is that row (search, chips, sort, one toggle), sticky over the list; a list with a search or sort uses it rather than building its own.
 
 ### List row
-For market, quest and result lists: name left, meta in muted under or beside it, the value right-aligned in tabular figures. The whole row is the tap target.
+For market, quest and result lists: an optional picture first, the name, meta in muted under or beside it, the value right-aligned in tabular figures. The whole row is the tap target: no buttons inside a row.
+- **A tapped row opens under it** what can be done with it (buy, list, cancel, invite), one row at a time, marked open with an accent edge; that's where its main action goes. `RowOpen` is that strip: actions on the right, a note or a lesser action on the left.
+- **A closed or unusable row is dimmed**, not hidden.
 
 ### Item tile
 The inventory tile (`InventoryTile`, every grid, slot and the ground use it): rarity fill and edge; the name top-left and the count bottom-right in fixed corners that never overlap; one-cell-wide tiles show the item's short name. A favorite gets a strip in the favorite color down its left edge; found in raid, a notch in the top-right corner.
@@ -111,7 +141,7 @@ Secondary: strong line border, uppercase 12px tracked. Main action: accent fill 
 Two kinds. Count: a small pill in the new color. Tag: a small rectangle, uppercase 9–10px: NEW in the new color, a lock tag (LV II) in muted on a dark fill.
 
 ### Modal
-A panel centered over a dark scrim: title as a section head, the body, actions in the foot with the main one on the right. Tapping the scrim cancels unless the modal confirms something destructive.
+A panel centered over a dark scrim: title as a section head, the body, actions in the foot with the main one on the right. Tapping the scrim or Escape cancels unless the modal confirms something destructive. A modal with topics takes a tab bar under its title (outside the scrolling body) and a fixed height, so changing tab doesn't make it jump.
 
 ### Empty and locked states
-Empty: one muted line in the panel body saying what will fill it. Locked: the thing shown dimmed and grayscale with a lock tag naming the requirement ("Opens at level 3"), never hidden.
+Empty: one muted line in the panel body saying what will fill it. Locked: the thing shown dimmed and grayscale with a lock tag naming the requirement ("Opens at level 3"), never hidden. A locked list or panel puts its lock tag in the panel head and dims the list, so the tag never covers a row; a locked card carries its own.

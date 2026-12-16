@@ -10,6 +10,7 @@ import { MOVEMENT } from './movement';
 import { insidePolygon } from './raid';
 import { entityById, type Character, type EntityId, type SimState } from './state';
 import { touchLoot } from './touched';
+import { hypot, hypot3 } from '../math';
 
 /*
  * PMC routes, looting and extracting (AI rework session 4; design.md → AI → PMCs).
@@ -379,7 +380,7 @@ export function pickStop(state: SimState, sq: SquadState, c: Character, nav: Nav
     if (s > 0 && bossEarly && nearBoss(state, p.x, p.z, ROUTES.bossClear)) s *= ROUTES.apartRate;
     if (s > 0 && areaEarly && p.area !== sq.area) s = 0;
     if (s > 0) {
-      const d = Math.hypot(p.x - c.x, p.z - c.z);
+      const d = hypot(p.x - c.x, p.z - c.z);
       if (d < ROUTES.hopNear)
         s *= ROUTES.hopNearRate + (1 - ROUTES.hopNearRate) * (d / ROUTES.hopNear);
       else if (d > far) s *= (far / d) ** 2;
@@ -431,11 +432,11 @@ export function nearBoss(state: SimState, x: number, z: number, r: number): bool
     if (!ai || e.health.dead || ai.faction !== 'boss') continue;
     const p = ai.patrol;
     if (p.length === 0) {
-      if (Math.hypot(x - ai.homeX, z - ai.homeZ) <= r) return true;
+      if (hypot(x - ai.homeX, z - ai.homeZ) <= r) return true;
       continue;
     }
     for (let i = 0; i < p.length; i += 3)
-      if (Math.hypot(x - p[i]!, z - p[i + 2]!) <= r) return true;
+      if (hypot(x - p[i]!, z - p[i + 2]!) <= r) return true;
   }
   return false;
 }
@@ -447,12 +448,12 @@ function nearRival(state: SimState, sq: SquadState, x: number, z: number): boole
   for (const o of state.squads ?? []) {
     if (o.id === sq.id || o.stop < 0) continue;
     const p = pois[o.stop];
-    if (p && Math.hypot(p.x - x, p.z - z) < r) return true;
+    if (p && hypot(p.x - x, p.z - z) < r) return true;
   }
   for (const e of state.entities) {
     const s = e.ai?.squad;
     if (s === undefined || s === sq.id || e.health.dead) continue;
-    if (Math.hypot(e.x - x, e.z - z) < r) return true;
+    if (hypot(e.x - x, e.z - z) < r) return true;
   }
   return false;
 }
@@ -492,7 +493,7 @@ export function nearestStop(state: SimState, sq: SquadState, c: Character, nav: 
     if (sq.visited.includes(i)) continue;
     const p = pois[i]!;
     if (own && p.area !== sq.area) continue;
-    const d = Math.hypot(p.x - c.x, p.y - c.y, p.z - c.z);
+    const d = hypot3(p.x - c.x, p.y - c.y, p.z - c.z);
     if (d < bestD && reachable(nav, c, p.x, p.y, p.z)) {
       bestD = d;
       best = i;
@@ -515,14 +516,14 @@ export function stopToward(
 ): number {
   const pois = state.pois ?? [];
   const toward = Math.atan2(x - c.x, z - c.z);
-  const far = Math.hypot(x - c.x, z - c.z);
+  const far = hypot(x - c.x, z - c.z);
   const arc = (ROUTES.towardArc * Math.PI) / 180;
   let best = -1;
   let bestD = Infinity;
   for (let i = 0; i < pois.length; i++) {
     const p = pois[i]!;
-    const d = Math.hypot(p.x - c.x, p.z - c.z);
-    if (d < 3 || d >= bestD || Math.hypot(p.x - x, p.z - z) >= far) continue;
+    const d = hypot(p.x - c.x, p.z - c.z);
+    if (d < 3 || d >= bestD || hypot(p.x - x, p.z - z) >= far) continue;
     let off = Math.atan2(p.x - c.x, p.z - c.z) - toward;
     off = Math.atan2(Math.sin(off), Math.cos(off));
     if (Math.abs(off) > arc || !reachable(nav, c, p.x, p.y, p.z)) continue;
@@ -566,9 +567,9 @@ export function pickContainer(
   let bestD = Infinity;
   for (const l of state.loot) {
     if (Math.abs(l.y - stop.y) > ROUTES.lootRise) continue;
-    if (Math.hypot(l.x - stop.x, l.z - stop.z) > stop.radius) continue;
+    if (hypot(l.x - stop.x, l.z - stop.z) > stop.radius) continue;
     if (sq.looted.includes(l.id) || (l.searched && !l.grid.items.length)) continue;
-    const d = Math.hypot(l.x - c.x, l.y - c.y, l.z - c.z);
+    const d = hypot3(l.x - c.x, l.y - c.y, l.z - c.z);
     if (d >= bestD || claimed(state, c, `c:${l.id}`)) continue;
     if (!reachable(nav, c, l.x, l.y, l.z)) continue;
     bestD = d;
@@ -589,7 +590,7 @@ export function pickBody(
     const ok =
       !!e &&
       e.health.dead &&
-      Math.hypot(e.x - c.x, e.z - c.z) <= ROUTES.bodyRange &&
+      hypot(e.x - c.x, e.z - c.z) <= ROUTES.bodyRange &&
       reachable(nav, c, e.x, e.y, e.z);
     if (!ok) {
       sq.kills.splice(i, 1);
@@ -624,7 +625,7 @@ export function lootInReach(state: SimState, c: Character, t: LootTarget): boole
     return !!l && containerInReach(c, l, null);
   }
   const e = entityById(state, Number(t.key.slice(2)));
-  return !!e && Math.hypot(e.x - c.x, e.z - c.z) <= 2 && Math.abs(e.y - c.y) <= 2;
+  return !!e && hypot(e.x - c.x, e.z - c.z) <= 2 && Math.abs(e.y - c.y) <= 2;
 }
 
 /** Seconds to search a loot target, by how many items are in it. */

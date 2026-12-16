@@ -58,6 +58,19 @@ export const lootMixSchema = z
 export type LootMix = z.infer<typeof lootMixSchema>;
 
 /**
+ * Loot as content names it (LB-4): a named blend of content/loot-blends, or a mix written
+ * out. A blend is how places of one kind roll alike; loot-check flags a written-out mix of
+ * several tables. The blend says what's there; the place says only how full, as `empty`:
+ * the share of picks that come up nothing (the user's call), whatever the blend's weights.
+ */
+export const blendRefSchema = z.strictObject({
+  blend: idSchema,
+  empty: finite.refine((n) => n >= 0 && n < 1, 'a share from 0 up to 1').optional(),
+});
+export const lootRefSchema = z.union([lootMixSchema, blendRefSchema]);
+export type LootRef = z.infer<typeof lootRefSchema>;
+
+/**
  * Where a container's loot comes from: its own mix, else its one table (as maps had before
  * mixes), else its kind's default mix (content/loot-containers).
  */
@@ -65,7 +78,7 @@ const containerLoot = {
   /** Its kind, in content/loot-containers. */
   container: idSchema,
   lootTable: idSchema.optional(),
-  mix: lootMixSchema.optional(),
+  mix: lootRefSchema.optional(),
 };
 
 /**
@@ -281,6 +294,7 @@ const prefabRefSchema = z
       .union([
         idSchema,
         lootMixSchema.refine((m) => !m.each, { message: "a spot's mix has no each" }),
+        blendRefSchema,
       ])
       .optional(),
     /**
@@ -520,7 +534,7 @@ const lootSpawnSchema = z
      */
     yaw: angle,
     lootTable: idSchema.optional(),
-    mix: lootMixSchema.optional(),
+    mix: lootRefSchema.optional(),
     /** The chance anything is there, 0 to 1 (1 if left out). */
     chance: finite.refine((n) => n >= 0 && n <= 1, 'must be from 0 to 1').optional(),
     /**
@@ -535,7 +549,10 @@ const lootSpawnSchema = z
     message: 'a loot spawn has a lootTable or a mix, not both',
     path: ['lootTable'],
   })
-  .refine((m) => !m.mix?.each, { message: "a loot spawn's mix has no each", path: ['mix'] });
+  .refine((m) => !(m.mix && 'each' in m.mix && m.mix.each), {
+    message: "a loot spawn's mix has no each",
+    path: ['mix'],
+  });
 
 /**
  * A point of interest for PMC squads' routes (AI rework session 4; design.md → AI → PMCs):
@@ -829,6 +846,22 @@ const terrainSchema = z
 
 export const MAP_FORMAT_VERSION = 4;
 
+/**
+ * A map's sun and sky (render/shade.ts has the formula). No time of day: one sun per map.
+ * Left out, the map takes the client's default light.
+ */
+export const mapLightSchema = z.strictObject({
+  /** Which way the sun is, in degrees from +x toward +z. */
+  azimuth: finite,
+  /** How high the sun is, in degrees above the horizon. */
+  elevation: finite.refine((n) => n > 0 && n <= 90, 'must be in (0, 90]'),
+  /** How much of the light is the sun's rather than the sky's: the contrast, 0 to 0.8. */
+  strength: finite.refine((n) => n >= 0 && n <= 0.8, 'must be in [0, 0.8]'),
+  sun: hexColorSchema,
+  sky: hexColorSchema,
+});
+export type MapLight = z.infer<typeof mapLightSchema>;
+
 export const mapSchema = z
   .strictObject({
     formatVersion: z.literal(MAP_FORMAT_VERSION),
@@ -838,6 +871,7 @@ export const mapSchema = z
       sky: hexColorSchema,
       fogNear: positive,
       fogFar: positive,
+      light: mapLightSchema.optional(),
     }),
     terrain: terrainSchema,
     /** Water over the whole map, as one `water` node covering the terrain would be. */

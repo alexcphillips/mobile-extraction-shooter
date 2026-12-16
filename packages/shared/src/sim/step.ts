@@ -49,7 +49,8 @@ export function step(
   syncDoors(state, world, nav);
   tickSwitches(state, world);
   syncGlass(state, world);
-  for (const e of state.entities) {
+  for (let ei = 0; ei < state.entities.length; ei++) {
+    const e = state.entities[ei]!;
     const actions = inputs[e.id]?.inventory;
     if (!actions) continue;
     for (const a of actions) {
@@ -60,7 +61,8 @@ export function step(
     if (!e.ai && actions.length) countLoad(items, e);
   }
   updateLoads(state, items);
-  for (const e of state.entities) {
+  for (let ei = 0; ei < state.entities.length; ei++) {
+    const e = state.entities[ei]!;
     const door = inputs[e.id]?.door;
     if (door != null) useDoor(state, world, items, e, door);
     const used = inputs[e.id]?.switch;
@@ -76,7 +78,8 @@ export function step(
     if (holding || e.questing) holdQuestSpot(state, e, holding);
   }
   // Switching hands and using meds before moving, which is slower while using one.
-  for (const e of state.entities) {
+  for (let ei = 0; ei < state.entities.length; ei++) {
+    const e = state.entities[ei]!;
     const input = e.health.dead ? undefined : (inputs[e.id] ?? e.ai?.input);
     if (e.draw > 0) e.draw = Math.max(0, e.draw - TICK_SECONDS);
     if (input?.draw) switchHand(e, items, input.draw);
@@ -84,15 +87,17 @@ export function step(
     updatePacking(state, e, items, input, world);
   }
   // Everyone moves, then everyone shoots, so shots see this tick's positions.
-  for (const e of state.entities) {
+  for (let ei = 0; ei < state.entities.length; ei++) {
+    const e = state.entities[ei]!;
     const input = e.health.dead ? undefined : (inputs[e.id] ?? e.ai?.input);
     moveCharacter(e, input, world);
     applyFall(state, e);
   }
   separateCharacters(state.entities, world);
-  for (const e of state.entities) fitLean(e, world);
-  for (const e of state.entities) snagOnWire(state, world, e);
-  for (const e of state.entities) {
+  for (let ei = 0; ei < state.entities.length; ei++) fitLean(state.entities[ei]!, world);
+  for (let ei = 0; ei < state.entities.length; ei++) snagOnWire(state, world, state.entities[ei]!);
+  for (let ei = 0; ei < state.entities.length; ei++) {
+    const e = state.entities[ei]!;
     if (e.health.dead) continue;
     const input = inputs[e.id] ?? e.ai?.input;
     const seen = rewind && inputs[e.id]?.seen;
@@ -104,7 +109,8 @@ export function step(
   }
   // Thrown this tick or before: they fly, and those whose fuse is up go off. Smoke clears.
   updateGrenades(state, world, items);
-  for (const e of state.entities) {
+  for (let ei = 0; ei < state.entities.length; ei++) {
+    const e = state.entities[ei]!;
     bleed(state, e);
     painNoise(state, e);
   }

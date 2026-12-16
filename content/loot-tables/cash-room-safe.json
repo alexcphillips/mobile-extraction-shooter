@@ -24,6 +24,18 @@
     {
       "item": "royal-heirloom-tiara",
       "weight": 0.09
+    },
+    {
+      "item": "bearer-bonds",
+      "weight": 0.09
+    },
+    {
+      "item": "malachite-money-frog",
+      "weight": 0.25
+    },
+    {
+      "item": "sales-records",
+      "weight": 4
     }
   ]
 }

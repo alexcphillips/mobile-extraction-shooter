@@ -19,6 +19,7 @@ import {
   type Vec3,
   type WeaponState,
 } from '@mes/shared';
+import { TriangleBuilder } from './geometry';
 
 export interface GunModel {
   hold: 'rifle' | 'pistol';
@@ -51,6 +52,35 @@ export interface GunModel {
    * mount, the top of the magazine (MC-1: the first-person view takes it out). Else null.
    */
   mag: { from: number; to: number; at: Vec3 } | null;
+  /** Whether it takes magazines (CH-6a): else it's loaded round by round. */
+  fed: boolean;
+  /**
+   * Where a reload's hand goes into the gun (CH-6a): the magazine mount, with or without a
+   * magazine in it; on a gun loaded round by round, just ahead of the grip.
+   */
+  well: Vec3;
+  /** Where a hand holds the fitted magazine: the middle of its lower half. Else under well. */
+  magGrip: Vec3;
+}
+
+/** A gun loaded round by round takes them this far ahead of and under its grip (m). */
+const LOADING_PORT: Vec3 = [0, -0.03, -0.11];
+/** With no magazine fitted, a hand takes one this far under the well (m). */
+const MAG_REACH = 0.08;
+
+/** The middle of the lower half of shapes[from, to), by their bounds. */
+function lowerMiddle(shapes: readonly ModelShape[], from: number, to: number): Vec3 {
+  const b = new TriangleBuilder(false);
+  for (let i = from; i < to; i++) b.shape(shapes[i]!);
+  const geo = b.build();
+  geo.computeBoundingBox();
+  const box = geo.boundingBox!;
+  geo.dispose();
+  return [
+    (box.min.x + box.max.x) / 2,
+    box.min.y + (box.max.y - box.min.y) * 0.3,
+    (box.min.z + box.max.z) / 2,
+  ];
 }
 
 /**
@@ -127,8 +157,15 @@ export function gunModel(w: WeaponState, items: ItemDb): GunModel {
       support = addVec(under, kit.support);
     }
   }
+  const fed = magazineFed(gun);
+  // A gun loaded round by round may still have a magazine mount (a tube extension's, out
+  // along the barrel): its rounds go in by the grip all the same.
+  const well: Vec3 = fed && m.mounts?.magazine ? m.mounts.magazine : addVec(grip, LOADING_PORT);
   return {
     hold: gun.hold ?? 'rifle',
+    fed,
+    well,
+    magGrip: mag ? lowerMiddle(shapes, mag.from, mag.to) : addVec(well, [0, -MAG_REACH, 0]),
     shapes,
     sight,
     roll: (roll * Math.PI) / 180,

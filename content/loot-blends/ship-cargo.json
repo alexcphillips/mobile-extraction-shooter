@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "ship-cargo",
+  "name": "Ship's cargo",
+  "about": "A ship's hold: industrial cargo, freight, a top piece rarely.",
+  "mix": {
+    "tables": {
+      "industrial": 1,
+      "rail-cargo": 0.6,
+      "legendary-industrial": 0.06,
+      "building-materials": 0.3
+    },
+    "each": true
+  }
+}

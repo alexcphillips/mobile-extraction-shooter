@@ -14,11 +14,271 @@
   "damage": 139,
   "armorDamage": 22,
   "bleedChance": 0.4,
-  "falloff": { "from": 25, "to": 80, "floor": 0.55 },
+  "falloff": {
+    "from": 25,
+    "to": 80,
+    "floor": 0.55
+  },
   "model": {
     "parts": [
-      { "type": "box", "pos": [0, 0, 0.015], "size": [0.14, 0.07, 0.11], "color": "#3a3a3a" },
-      { "type": "box", "pos": [0, 0, -0.055], "size": [0.14, 0.07, 0.03], "color": "#4677b3" }
+      {
+        "type": "box",
+        "pos": [0, 0.029, 0],
+        "size": [0.0896, 0.058, 0.0468],
+        "color": "#a88a5c",
+        "name": "carton",
+        "group": "carton"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0295, 0],
+        "size": [0.0856, 0.057, 0.0428],
+        "color": "#3a2e20",
+        "name": "opening",
+        "group": "carton"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.08094, 0.02805],
+        "pitch": 100,
+        "size": [0.0896, 0.0012, 0.0468],
+        "color": "#a88a5c",
+        "name": "lid",
+        "group": "carton"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.03596, -0.0239],
+        "size": [0.0836, 0.022, 0.001],
+        "color": "#e6e0d3",
+        "name": "label",
+        "group": "carton"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.04146, -0.0244],
+        "size": [0.0826, 0.0066, 0.001],
+        "color": "#3f6b3a",
+        "name": "label band",
+        "group": "carton"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0321, 0.064, -0.0107],
+        "radius": 0.0101,
+        "height": 0.012,
+        "sides": 6,
+        "color": "#3f6b3a",
+        "name": "shell",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0321, 0.0703, -0.0107],
+        "radius": 0.00808,
+        "radiusTop": 0,
+        "height": 0.0012,
+        "sides": 6,
+        "color": "#1d1f21",
+        "name": "crimp",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0321, 0.064, 0.0107],
+        "radius": 0.0101,
+        "height": 0.012,
+        "sides": 6,
+        "color": "#3f6b3a",
+        "name": "shell",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0321, 0.0703, 0.0107],
+        "radius": 0.00808,
+        "radiusTop": 0,
+        "height": 0.0012,
+        "sides": 6,
+        "color": "#1d1f21",
+        "name": "crimp",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0107, 0.064, -0.0107],
+        "radius": 0.0101,
+        "height": 0.012,
+        "sides": 6,
+        "color": "#3f6b3a",
+        "name": "shell",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0107, 0.0703, -0.0107],
+        "radius": 0.00808,
+        "radiusTop": 0,
+        "height": 0.0012,
+        "sides": 6,
+        "color": "#1d1f21",
+        "name": "crimp",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0107, 0.064, 0.0107],
+        "radius": 0.0101,
+        "height": 0.012,
+        "sides": 6,
+        "color": "#3f6b3a",
+        "name": "shell",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.0107, 0.0703, 0.0107],
+        "radius": 0.00808,
+        "radiusTop": 0,
+        "height": 0.0012,
+        "sides": 6,
+        "color": "#1d1f21",
+        "name": "crimp",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0107, 0.064, -0.0107],
+        "radius": 0.0101,
+        "height": 0.012,
+        "sides": 6,
+        "color": "#3f6b3a",
+        "name": "shell",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0107, 0.0703, -0.0107],
+        "radius": 0.00808,
+        "radiusTop": 0,
+        "height": 0.0012,
+        "sides": 6,
+        "color": "#1d1f21",
+        "name": "crimp",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0107, 0.064, 0.0107],
+        "radius": 0.0101,
+        "height": 0.012,
+        "sides": 6,
+        "color": "#3f6b3a",
+        "name": "shell",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0107, 0.0703, 0.0107],
+        "radius": 0.00808,
+        "radiusTop": 0,
+        "height": 0.0012,
+        "sides": 6,
+        "color": "#1d1f21",
+        "name": "crimp",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0321, 0.064, -0.0107],
+        "radius": 0.0101,
+        "height": 0.012,
+        "sides": 6,
+        "color": "#3f6b3a",
+        "name": "shell",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0321, 0.0703, -0.0107],
+        "radius": 0.00808,
+        "radiusTop": 0,
+        "height": 0.0012,
+        "sides": 6,
+        "color": "#1d1f21",
+        "name": "crimp",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0321, 0.064, 0.0107],
+        "radius": 0.0101,
+        "height": 0.012,
+        "sides": 6,
+        "color": "#3f6b3a",
+        "name": "shell",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0321, 0.0703, 0.0107],
+        "radius": 0.00808,
+        "radiusTop": 0,
+        "height": 0.0012,
+        "sides": 6,
+        "color": "#1d1f21",
+        "name": "crimp",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02513, 0.01293, -0.03906],
+        "pitch": 90,
+        "yaw": 132.7974,
+        "radius": 0.01115,
+        "height": 0.0015,
+        "sides": 6,
+        "color": "#9c7a34",
+        "name": "rim",
+        "group": "loose round"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.01882, 0.01293, -0.0449],
+        "pitch": 90,
+        "yaw": 132.7974,
+        "radius": 0.0103,
+        "height": 0.0163,
+        "sides": 6,
+        "color": "#c49a45",
+        "name": "head",
+        "group": "loose round"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00605, 0.01293, -0.06793],
+        "pitch": 90,
+        "yaw": 132.7974,
+        "radius": 0.0101,
+        "height": 0.0535,
+        "sides": 6,
+        "color": "#3f6b3a",
+        "name": "hull",
+        "group": "loose round"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0259, 0.01293, -0.08631],
+        "pitch": 90,
+        "yaw": 132.7974,
+        "radius": 0.00808,
+        "radiusTop": 0,
+        "height": 0.0012,
+        "sides": 6,
+        "color": "#1d1f21",
+        "name": "crimp",
+        "group": "loose round"
+      }
     ]
   }
 }

@@ -13,17 +13,20 @@ export function Button({
   onClick,
   children,
   title,
+  submit = false,
 }: {
   kind?: 'secondary' | 'main' | 'danger';
   busy?: boolean;
   disabled?: boolean;
   onClick?: () => void;
   children: ReactNode;
-  title?: string;
+  title?: string | undefined;
+  /** Submits its form (a field's Add), rather than a plain button. */
+  submit?: boolean;
 }): ReactNode {
   return (
     <button
-      type="button"
+      type={submit ? 'submit' : 'button'}
       className={`ui-btn ${kind}${busy ? ' is-busy' : ''}`}
       disabled={disabled || busy}
       aria-busy={busy || undefined}

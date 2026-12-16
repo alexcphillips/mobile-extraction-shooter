@@ -12,8 +12,8 @@
 }
 
 /*
- * The quests page (session 14; reworked 2026-11-06): the vendors page's layout, tabs by
- * status, and each quest a card with an edge in its status's color.
+ * A vendor's Quests tab: a chip row by status, and each quest a card with an edge in its
+ * status's color (ready gain, new the new color, under way a plain strong line).
  */
 .vendors-badge {
   margin-left: auto;
@@ -25,11 +25,6 @@
   font-weight: 700;
 }
 
-.quests-tab-count {
-  margin-left: 2px;
-  color: var(--muted);
-  font-size: var(--fs-label);
-}
 
 .quests-list {
   display: grid;
@@ -53,7 +48,7 @@
 }
 
 .quests-quest.active {
-  --status: var(--accent);
+  --status: var(--text-soft);
 }
 
 .quests-quest.ready {
@@ -66,6 +61,7 @@
 }
 
 .quests-quest.locked {
+  filter: grayscale(1);
   opacity: 0.55;
 }
 
@@ -86,19 +82,42 @@
   font-weight: 700;
 }
 
-.quests-status {
-  padding: 1px 8px;
-  border: 1px solid var(--status, var(--dim));
-  border-radius: 10px;
-  color: var(--status, var(--muted));
-  font-size: var(--fs-label);
+.quests-state {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
   white-space: nowrap;
+}
+
+.quests-state.ready {
+  color: var(--gain);
+}
+
+.quests-head .ui-tag {
+  flex: none;
 }
 
 .quests-text {
   margin: 0;
   color: var(--text-soft);
   font-style: italic;
+}
+
+/* Under way, the pitch follows the objectives and steps back. */
+.quests-objectives + .quests-text {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.quests-gives {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+/* What you have towards an objective, after its count: "2 in stash". */
+.quests-have {
+  color: var(--text-soft);
 }
 
 .quests-objectives {
@@ -141,8 +160,10 @@
 
 .quests-progress {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
+  white-space: nowrap;
   color: var(--muted);
   font-size: var(--fs-label);
   font-variant-numeric: tabular-nums;
@@ -182,13 +203,10 @@
   font-size: var(--fs-meta);
 }
 
-.quests-chip.money {
-  color: var(--money);
-}
-
 .quests-chip.rep {
   color: var(--text);
 }
+
 
 .traders button:disabled {
   opacity: 0.45;

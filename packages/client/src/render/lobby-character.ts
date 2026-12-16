@@ -2,6 +2,10 @@ import type { Character, ItemDb, Outfit } from '@mes/shared';
 import * as THREE from 'three';
 import { DEFAULT_OUTFIT, loadCharacter } from './character';
 import { CharacterBody, CharacterRig } from './character-body';
+import { wantsOwnBody, type GameBody } from './game-body';
+import { OwnBody } from './own-body';
+import { setSceneLight } from './material';
+import { STUDIO_LIGHT } from './shade';
 
 /*
  * The main menu's character (2026-11-09): you, in the gear you're wearing, standing on a
@@ -35,7 +39,7 @@ export class LobbyCharacter {
   private readonly frustum = new THREE.Frustum();
   private readonly viewProj = new THREE.Matrix4();
   private readonly plinth: THREE.Mesh[] = [];
-  private body: CharacterBody | null = null;
+  private body: GameBody | null = null;
   private character: Character | null = null;
   private outfit: Outfit = DEFAULT_OUTFIT;
   private raf = 0;
@@ -55,6 +59,8 @@ export class LobbyCharacter {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setClearColor(0x000000, 0);
     this.scene.add(this.turntable);
+    // The body's material is shared with the raid's, whose light is the last map's.
+    setSceneLight(STUDIO_LIGHT);
 
     // The plinth: a dark disc, a lighter top and a thin ring in the mode's color.
     const base = new THREE.Mesh(
@@ -95,13 +101,17 @@ export class LobbyCharacter {
     if (c === this.character && outfit === this.outfit) return;
     this.character = c;
     this.outfit = outfit;
-    void lobbyRig().then((rig) => {
+    // Ours (the default, CH-5c); the pack's with ?body=pack for comparing.
+    const made = wantsOwnBody()
+      ? Promise.resolve((): GameBody => new OwnBody(outfit, c))
+      : lobbyRig().then((rig) => (): GameBody => new CharacterBody(rig, outfit, c));
+    void made.then((make) => {
       if (this.disposed || this.character !== c) return;
       if (this.body) {
         this.turntable.remove(this.body.root);
         this.body.dispose();
       }
-      this.body = new CharacterBody(rig, outfit, c);
+      this.body = make();
       this.turntable.add(this.body.root);
       this.canvas.classList.add('ready');
     });

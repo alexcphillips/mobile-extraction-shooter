@@ -9,7 +9,7 @@ import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from
 import { AccountError } from '../account';
 import { acceptFriend, askFriend, declineFriend, inviteFriend, unfriend } from '../social';
 import { Avatar, friendLine, useFriends } from './friends';
-import { TopBar, type PageBar } from './kit';
+import { Button, Empty, ListRow, Panel, RowOpen, TopBar, type PageBar } from './kit';
 
 /*
  * The friends page between raids (docs/coop.md, C1–C2): your friends with what they're
@@ -37,6 +37,12 @@ export function FriendsPage({
   const [busy, setBusy] = useState(false);
   // Unfriending asks for a second tap.
   const [confirming, setConfirming] = useState<string | null>(null);
+  // The row whose actions show under it: one at a time.
+  const [opened, setOpened] = useState<string | null>(null);
+  const toggle = (id: string): void => {
+    setConfirming(null);
+    setOpened((o) => (o === id ? null : id));
+  };
 
   /** Runs a friends route, showing its reply, or why it was refused. */
   const run = useCallback(
@@ -104,10 +110,9 @@ export function FriendsPage({
     <div className="raid stash friends" role="dialog" aria-label="Friends">
       <TopBar title="Friends" onBack={onBack} {...bar} />
       {notice && <p className="menu-notice">{notice}</p>}
-      {/* Two panels (2026-11-06): adding and requests, and your friends. */}
+      {/* Two panels: adding and requests, and your friends (UI-10: kit panels and rows). */}
       <div className="friends-layout">
-        <section className="friends-panel">
-          <h2 className="friends-head">Add a friend</h2>
+        <Panel title="Add a friend" className="friends-panel">
           <form className="friends-add" onSubmit={add}>
             <input
               type="text"
@@ -120,11 +125,11 @@ export function FriendsPage({
               maxLength={20}
               onChange={(e) => setName(e.target.value)}
             />
-            <button className="primary" type="submit" disabled={busy || !name.trim()}>
+            <Button submit disabled={busy || !name.trim()}>
               Add
-            </button>
+            </Button>
           </form>
-          <p className="raid-note">
+          <p className="friends-note">
             Or send them your party's invite link from the Party button on the menu.
           </p>
           {data && data.incoming.length > 0 && (
@@ -133,18 +138,29 @@ export function FriendsPage({
               <ul className="friends-list">
                 {data.incoming.map((r) => (
                   <li key={r.id}>
-                    <Avatar name={r.username} />
-                    <span className="vendors-name">{r.username}</span>
-                    <button
-                      className="primary"
-                      disabled={busy}
-                      onClick={() => void run(acceptFriend(r.id), `${r.username} is a friend now.`)}
-                    >
-                      Accept
-                    </button>
-                    <button disabled={busy} onClick={() => void run(declineFriend(r.id))}>
-                      Decline
-                    </button>
+                    <ListRow
+                      lead={<Avatar name={r.username} />}
+                      name={r.username}
+                      meta="Wants to be your friend"
+                      open={opened === r.id}
+                      onClick={() => toggle(r.id)}
+                    />
+                    {opened === r.id && (
+                      <RowOpen>
+                        <Button disabled={busy} onClick={() => void run(declineFriend(r.id))}>
+                          Decline
+                        </Button>
+                        <Button
+                          kind="main"
+                          disabled={busy}
+                          onClick={() =>
+                            void run(acceptFriend(r.id), `${r.username} is a friend now.`)
+                          }
+                        >
+                          Accept
+                        </Button>
+                      </RowOpen>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -156,52 +172,81 @@ export function FriendsPage({
               <ul className="friends-list">
                 {data.outgoing.map((r) => (
                   <li key={r.id}>
-                    <Avatar name={r.username} />
-                    <span className="vendors-name">{r.username}</span>
-                    <button disabled={busy} onClick={() => void run(declineFriend(r.id))}>
-                      Take back
-                    </button>
+                    <ListRow
+                      lead={<Avatar name={r.username} />}
+                      name={r.username}
+                      meta="Asked"
+                      open={opened === r.id}
+                      onClick={() => toggle(r.id)}
+                    />
+                    {opened === r.id && (
+                      <RowOpen>
+                        <Button disabled={busy} onClick={() => void run(declineFriend(r.id))}>
+                          Take back
+                        </Button>
+                      </RowOpen>
+                    )}
                   </li>
                 ))}
               </ul>
             </>
           )}
-        </section>
-        <section className="friends-panel">
-          <h2 className="friends-head">
-            Friends{data && data.friends.length > 0 && <span> · {data.friends.length}</span>}
-          </h2>
-          {!data && <p className="raid-note">Loading…</p>}
+        </Panel>
+        <Panel
+          title="Friends"
+          meta={data && data.friends.length > 0 ? <b>{data.friends.length}</b> : undefined}
+          className="friends-panel"
+        >
+          {!data && <Empty>Loading…</Empty>}
           {data && data.friends.length === 0 && (
-            <p className="raid-note">No friends yet. Add one by their username.</p>
+            <Empty>No friends yet. Add one by their username.</Empty>
           )}
           {data && data.friends.length > 0 && (
             <ul className="friends-list">
               {data.friends.map((f) => (
-                <li key={f.id} className={`friends-${f.activity}`}>
-                  <Avatar name={f.username} activity={f.activity} />
-                  <span className="vendors-name">
-                    {f.username}
-                    <span className="friends-line">{friendLine(f, party)}</span>
-                  </span>
-                  {!inMyParty(f.id) && (
-                    <button className="primary" disabled={busy || full} onClick={() => invite(f)}>
-                      Invite
-                    </button>
+                <li key={f.id}>
+                  <ListRow
+                    lead={<Avatar name={f.username} activity={f.activity} />}
+                    name={f.username}
+                    meta={friendLine(f, party)}
+                    dim={f.activity === 'offline'}
+                    open={opened === f.id}
+                    onClick={() => toggle(f.id)}
+                  />
+                  {opened === f.id && (
+                    <RowOpen>
+                      {confirming === f.id ? (
+                        <>
+                          <span className="friends-note">Remove {f.username} as a friend?</span>
+                          <Button onClick={() => setConfirming(null)}>Cancel</Button>
+                          <Button kind="danger" disabled={busy} onClick={() => remove(f)}>
+                            Remove
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Button disabled={busy} onClick={() => remove(f)}>
+                            Remove
+                          </Button>
+                          {!inMyParty(f.id) && (
+                            <Button
+                              kind="main"
+                              disabled={busy || full}
+                              title={full ? 'Your party is full' : undefined}
+                              onClick={() => invite(f)}
+                            >
+                              Invite to party
+                            </Button>
+                          )}
+                        </>
+                      )}
+                    </RowOpen>
                   )}
-                  <button
-                    className={confirming === f.id ? 'confirm' : ''}
-                    disabled={busy}
-                    onBlur={() => setConfirming((c) => (c === f.id ? null : c))}
-                    onClick={() => remove(f)}
-                  >
-                    {confirming === f.id ? 'Remove?' : 'Remove'}
-                  </button>
                 </li>
               ))}
             </ul>
           )}
-        </section>
+        </Panel>
       </div>
     </div>
   );

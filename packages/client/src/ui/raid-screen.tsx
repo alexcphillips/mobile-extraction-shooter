@@ -200,7 +200,9 @@ export function RaidScreen({ inv, version, ctx }: Props & { ctx: RaidContext }):
  */
 function HealthStrip({ c }: { c: Character }): ReactNode {
   const h = c.health;
-  const fill = (zone: number) => ZONE_COLORS[zoneColor(h.hp[zone]!, HEALTH.maxHp[zone]!)];
+  const fill = (zone: number) => ({
+    fill: ZONE_COLORS[zoneColor(h.hp[zone]!, HEALTH.maxHp[zone]!)],
+  });
   const bleed = (zone: number) => (h.bleeding[zone] ? 'bleed' : undefined);
   const broken = ([LEFT_ARM, RIGHT_ARM, LEFT_LEG, RIGHT_LEG] as const).filter((z) =>
     isBroken(h, z),
@@ -214,14 +216,14 @@ function HealthStrip({ c }: { c: Character }): ReactNode {
       title={`Head ${hp(HEAD)} · Chest ${hp(CHEST)} · Stomach ${hp(STOMACH)} · Arms ${hp(LEFT_ARM)}/${hp(RIGHT_ARM)} · Legs ${hp(LEFT_LEG)}/${hp(RIGHT_LEG)}`}
     >
       <svg viewBox="16 0 32 60" width="16" height="28" aria-hidden>
-        <circle cx="32" cy="6" r="5" fill={fill(HEAD)} className={bleed(HEAD)} />
+        <circle cx="32" cy="6" r="5" style={fill(HEAD)} className={bleed(HEAD)} />
         <rect
           x="26"
           y="13"
           width="12"
           height="11.5"
           rx="1.5"
-          fill={fill(CHEST)}
+          style={fill(CHEST)}
           className={bleed(CHEST)}
         />
         <rect
@@ -230,7 +232,7 @@ function HealthStrip({ c }: { c: Character }): ReactNode {
           width="12"
           height="7"
           rx="1.5"
-          fill={fill(STOMACH)}
+          style={fill(STOMACH)}
           className={bleed(STOMACH)}
         />
         <rect
@@ -239,7 +241,7 @@ function HealthStrip({ c }: { c: Character }): ReactNode {
           width="4.5"
           height="19"
           rx="1.5"
-          fill={fill(LEFT_ARM)}
+          style={fill(LEFT_ARM)}
           className={bleed(LEFT_ARM)}
         />
         <rect
@@ -248,7 +250,7 @@ function HealthStrip({ c }: { c: Character }): ReactNode {
           width="4.5"
           height="19"
           rx="1.5"
-          fill={fill(RIGHT_ARM)}
+          style={fill(RIGHT_ARM)}
           className={bleed(RIGHT_ARM)}
         />
         <rect
@@ -257,7 +259,7 @@ function HealthStrip({ c }: { c: Character }): ReactNode {
           width="5.5"
           height="26"
           rx="1.5"
-          fill={fill(LEFT_LEG)}
+          style={fill(LEFT_LEG)}
           className={bleed(LEFT_LEG)}
         />
         <rect
@@ -266,7 +268,7 @@ function HealthStrip({ c }: { c: Character }): ReactNode {
           width="5.5"
           height="26"
           rx="1.5"
-          fill={fill(RIGHT_LEG)}
+          style={fill(RIGHT_LEG)}
           className={bleed(RIGHT_LEG)}
         />
       </svg>
@@ -275,9 +277,9 @@ function HealthStrip({ c }: { c: Character }): ReactNode {
         <small> head</small> {hp(CHEST)}
         <small> chest</small>
       </span>
-      {isBleeding(h) && <span className="chip bleed">🩸</span>}
-      {broken > 0 && <span className="chip">🦴{broken > 1 ? ` ×${broken}` : ''}</span>}
-      {stomachBlacked(h) && <span className="chip">🤢</span>}
+      {isBleeding(h) && <span className="chip bleed">Bleeding</span>}
+      {broken > 0 && <span className="chip">Broken{broken > 1 ? ` ×${broken}` : ''}</span>}
+      {stomachBlacked(h) && <span className="chip">Stomach</span>}
     </span>
   );
 }

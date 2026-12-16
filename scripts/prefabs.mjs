@@ -143,6 +143,7 @@ async function sheet(rows) {
   const { chromium } = await import('playwright');
   const out = resolve(ROOT, o.out ?? 'node_modules/.cache/prefabs/sheet.png');
   mkdirSync(dirname(out), { recursive: true });
+  await (await import("./heavy-slot.mjs")).heavySlot("prefabs");
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   const errors = [];

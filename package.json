@@ -14,7 +14,7 @@
     "dev:server": "npm run dev -w @mes/server",
     "admin": "node scripts/admin.mjs --open",
     "look": "node scripts/look.mjs",
-    "build": "npm run build -w @mes/client",
+    "build": "node scripts/light-bake.mjs && npm run build -w @mes/client",
     "deploy": "npm run build && npm run deploy -w @mes/server",
     "deploy:raid": "npm run deploy -w @mes/raid",
     "deploy:all": "npm run deploy:raid && npm run deploy",

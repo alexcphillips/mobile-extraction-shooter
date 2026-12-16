@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "rail-freight",
+  "name": "Rail freight",
+  "about": "A freight car's or rail shed's load, loose. Loose spots only: it holds the shuttle robot.",
+  "mix": {
+    "tables": {
+      "rail-cargo": 1,
+      "industrial": 0.3,
+      "warehouse-robotics": 0.015,
+      "legendary-industrial": 0.03,
+      "port-fuel": 0.25
+    },
+    "each": true
+  }
+}

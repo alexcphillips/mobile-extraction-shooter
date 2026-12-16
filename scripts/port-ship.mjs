@@ -496,7 +496,7 @@ export function shipNodes({ C, BED, rand }) {
   put('tool-chest', 482.6, 28.0, 'store-chest', 0, DECK, {
     loot: {
       container: 'tool-cabinet',
-      mix: { tables: { industrial: 1, hydraulics: 0.5 }, empty: 0.2 },
+      mix: { blend: 'machine-shop', empty: 0.12 },
     },
   });
   // on the forecastle: the windlasses and their chains, bitts, the foremast
@@ -1181,7 +1181,7 @@ export function shipNodes({ C, BED, rand }) {
   put('tool-chest', 498.6, 165.6, 'er-chest', -90, FLOOR, {
     loot: {
       container: 'tool-cabinet',
-      mix: { tables: { industrial: 1, hydraulics: 0.6, 'legendary-industrial': 0.08 } },
+      mix: { blend: 'machine-shop' },
     },
   });
   put('drum-rack', 490.6, 152, 'er-drums', 90, FLOOR);
@@ -1242,7 +1242,7 @@ export function shipNodes({ C, BED, rand }) {
   put('electrical-cabinet', 498.6, 146, 'ecr-cabinet', -90, FLAT, {
     loot: {
       container: 'electrical-cabinet',
-      mix: { tables: { 'switch-room': 1, electrical: 0.4 } },
+      mix: { blend: 'switch-room' },
     },
   });
   // The steering gear on the aft flat: the rudder stock, its rams and the power packs.
@@ -1326,25 +1326,21 @@ export function shipNodes({ C, BED, rand }) {
     put('office-computer', cx0 + 1.4, cz1 - 2.2, 'citadel-comms', 90, f + 0.76, {
       loot: {
         container: 'military-computer',
-        mix: { tables: { 'military-tech': 1, 'legendary-electronics': 0.25 }, each: true },
+        mix: { blend: 'military-server' },
       },
     });
     put('office-safe', cx1 - 0.7, cz1 - 1.0, 'citadel-safe', -90, f, {
       loot: {
         container: 'office-safe',
         searched: 'office-safe-open',
-        mix: {
-          tables: { 'cash-room-safe': 1, 'high-value': 0.35, 'safe-jewelry': 0.35 },
-          each: true,
-        },
       },
     });
     put('bunk-bed', cx1 - 3.2, cz1 - 1.2, 'citadel-bunk', 90, f);
     loose('citadel-intel', cx0 + 1.4, f + 0.8, cz1 - 2.5, {
       lootTable: 'mythic-intel',
-      chance: 0.15,
+      chance: 0.04,
     });
-    loose('citadel-tech', 485, f, cz0 + 3.5, { lootTable: 'mythic-electronics', chance: 0.12 });
+    loose('citadel-tech', 485, f, cz0 + 3.5, { lootTable: 'mythic-electronics', chance: 0.04 });
     // The ship's log's spots (QC-6, Fence's `the-log`): on the desk beside the comms, or
     // dropped on the deck by the bunk. One is picked each raid.
     n.push({ type: 'questMarker', id: 'cm-quest-log-desk', pos: [cx0 + 1.4, f + 0.8, cz1 - 1.6] });
@@ -1783,13 +1779,11 @@ export function shipNodes({ C, BED, rand }) {
     put('table-and-chairs', 477, 147.4, 'mess-table-3', 90, a);
     put('table-and-chairs', 480.4, 147.4, 'mess-table-4', 90, a);
     put('desk', 489, 142.2, 'office-desk-1', 180, a, {
-      spotLoot: {
-        tables: { household: 1, electronics: 0.6, documents: 0.4, intel: 0.25 },
-      },
+      spotLoot: { blend: 'officers-cabin' },
     });
     put('office-chair', 489, 143.2, 'office-chair-1', 0, a);
     put('desk', 493.6, 142.2, 'office-desk-2', 180, a, {
-      spotLoot: { tables: { documents: 1, electronics: 0.3 } },
+      spotLoot: { blend: 'harbor-office' },
     });
     put('filing-cabinet', 495.4, 146.2, 'office-files-1', -90, a);
     loose('key-office', 493.6, a + 0.76, 142.4, {
@@ -1828,22 +1822,18 @@ export function shipNodes({ C, BED, rand }) {
     put('footlocker', 482.6, 154.2, 'bond-footlocker', 90, b, {
       loot: {
         container: 'footlocker',
-        mix: {
-          tables: { luxuries: 1, 'ships-provisions': 0.8, 'high-value': 0.05 },
-          empty: 0.3,
-          each: true,
-        },
+        mix: { blend: 'contraband-freight', empty: 0.14 },
       },
     });
     loose('bond-wine-1', 486.2, b, 159.2, { lootTable: 'bar', chance: 0.6 });
     loose('bond-wine-2', 487.5, b, 156.2, {
-      mix: { tables: { bar: 1, 'fine-wine': 0.25 } },
+      mix: { blend: 'top-shelf-bar' },
       chance: 0.5,
     });
     loose('bond-luxury', 484.6, b, 159.2, { lootTable: 'luxuries', chance: 0.5 });
     // C deck: the officers. The captain's cabin (locked): his desk, his bed, his bar.
     put('executive-desk', 478.5, 144.2, 'captain-desk', 180, c, {
-      spotLoot: { tables: { intel: 1, documents: 0.6 } },
+      spotLoot: { blend: 'intel-files' },
     });
     put('office-chair', 478.5, 142.9, 'captain-chair', 0, c);
     // the citadel's other key, on his desk
@@ -1852,11 +1842,11 @@ export function shipNodes({ C, BED, rand }) {
     put('wardrobe', 474.5, 147.9, 'captain-wardrobe', 90, c);
     put('briefcase', 476.6, 148.9, 'captain-briefcase', 0, c);
     loose('captain-bottle', 477.6, c + 0.76, 144.2, { lootTable: 'fine-wine', chance: 0.3 });
-    loose('captain-intel', 479.4, c + 0.76, 144.2, { lootTable: 'mythic-intel', chance: 0.1 });
+    loose('captain-intel', 479.4, c + 0.76, 144.2, { lootTable: 'mythic-intel', chance: 0.04 });
     cabin('cheng', [486, 141, 496, 149.6], [494.9, 147.0, 90], [487.9, 141.35, 0], c, [
       () =>
         put('desk', 488.2, 148.9, 'cheng-desk', 180, c, {
-          spotLoot: { tables: { electronics: 1, 'computer-parts-highend': 0.3 } },
+          spotLoot: { blend: 'tech-desk' },
         }),
       () => put('laptop-bag', 491.4, 148.9, 'cheng-laptop', 0, c),
       () => loose('key-cheng', 488.2, c + 0.76, 148.9, { lootTable: CITADEL_KEY, chance: 0.08 }),
@@ -1864,9 +1854,7 @@ export function shipNodes({ C, BED, rand }) {
     cabin('choff', [474, 152.4, 481.5, 161], [475.0, 159.9, 0], [478.5, 160.65, 180], c, [
       () =>
         put('desk', 480.6, 158.2, 'choff-desk', -90, c, {
-          spotLoot: {
-            tables: { household: 1, electronics: 0.6, documents: 0.4, intel: 0.3 },
-          },
+          spotLoot: { blend: 'officers-cabin' },
         }),
       () =>
         loose('key-choff', 480.6, c + 0.76, 158.2, {
@@ -1896,11 +1884,11 @@ export function shipNodes({ C, BED, rand }) {
     put('office-computer', 476, 157.5, 'radio-set', 90, d + 0.76, {
       loot: {
         container: 'military-computer',
-        mix: { tables: { 'military-tech': 1, 'computer-parts-highend': 0.4 }, each: true },
+        mix: { blend: 'military-server' },
       },
     });
     put('metal-cabinet', 484.5, 160.5, 'radio-chart-locker', 180, d, {
-      loot: { container: 'metal-cabinet', mix: { tables: { intel: 1, documents: 0.8 } } },
+      loot: { container: 'metal-cabinet', mix: { blend: 'intel-files' } },
     });
     put('server-rack', 486.6, 160.4, 'radio-rack', 180, d);
   }
@@ -2050,7 +2038,4 @@ function captainNodes() {
 }
 
 /** Hold cargo: building and industrial stock, now and then something worth the trip. */
-export const CARGO_MIX = {
-  tables: { industrial: 1, 'rail-cargo': 0.6, 'legendary-industrial': 0.04 },
-  each: true,
-};
+export const CARGO_MIX = { blend: 'ship-cargo' };

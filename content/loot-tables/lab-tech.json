@@ -5,32 +5,37 @@
   "rolls": [1, 2],
   "items": [
     {
+      "item": "cash",
+      "weight": 5,
+      "count": [10, 150]
+    },
+    {
+      "item": "basic-suture-kit",
+      "weight": 4.8
+    },
+    {
+      "item": "surgical-gloves",
+      "weight": 4.5
+    },
+    {
+      "item": "allergy-medication",
+      "weight": 4.2
+    },
+    {
       "item": "glass-sample-vial",
       "weight": 4
     },
     {
-      "item": "glass-petri-dish-set",
-      "weight": 2
+      "item": "flash-drive",
+      "weight": 2.4
     },
     {
       "item": "laboratory-notebook",
+      "weight": 2.2
+    },
+    {
+      "item": "glass-petri-dish-set",
       "weight": 2
-    },
-    {
-      "item": "nuclear-research-files",
-      "weight": 0.84
-    },
-    {
-      "item": "titanium-turbine-blade",
-      "weight": 1
-    },
-    {
-      "item": "cryogenic-micro-cooler-engine",
-      "weight": 0.2
-    },
-    {
-      "item": "nuclear-fuel",
-      "weight": 0.2
     }
   ]
 }

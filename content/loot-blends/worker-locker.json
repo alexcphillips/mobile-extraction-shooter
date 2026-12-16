@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "worker-locker",
+  "name": "Worker's locker",
+  "about": "A worker's locker: their own things and the tools they took home.",
+  "mix": {
+    "tables": {
+      "personal-kit": 1,
+      "hand-tools": 0.6,
+      "industrial": 0.3
+    },
+    "each": true
+  }
+}

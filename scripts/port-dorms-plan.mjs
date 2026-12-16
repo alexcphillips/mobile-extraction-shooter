@@ -286,6 +286,7 @@ if (import.meta.filename === process.argv[1]) {
   for (const b of bad) console.log('!', b);
   const dir = resolve(process.argv[2] ?? 'node_modules/.cache/port-dorms-plan');
   mkdirSync(dir, { recursive: true });
+  await (await import("./heavy-slot.mjs")).heavySlot("port-dorms-plan");
   const browser = await chromium.launch();
   const w = west();
   for (const [name, b, hx, hz] of [

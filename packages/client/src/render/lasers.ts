@@ -36,6 +36,8 @@ const material = (): THREE.MeshBasicMaterial =>
     blending: THREE.AdditiveBlending,
     depthWrite: false,
     side: THREE.DoubleSide,
+    // added light, so the order of its sides doesn't matter: one pass, not three's two
+    forceSinglePass: true,
     fog: false,
   });
 

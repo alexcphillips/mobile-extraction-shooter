@@ -33,6 +33,7 @@ import type { CollisionWorld } from '../world/collision-world';
 import { hiddenItemId, itemSize, type ItemDb } from '../content/items';
 import { revealed } from '../sim/search';
 import { MOVEMENT } from '../sim/movement';
+import { hypot, hypot3 } from '../math';
 
 /** Footsteps: below minSpeed (m/s) silent; sprinting above `sprinting`; how far each kind carries. */
 export const STEP_RANGE = {
@@ -134,7 +135,7 @@ export class Perception {
         this.levels.set(e.id, 'hidden');
         continue;
       }
-      const d = Math.hypot(e.x - me.x, e.z - me.z);
+      const d = hypot(e.x - me.x, e.z - me.z);
       let seen = false;
       if (d <= this.range) {
         const every = d > VIEW.far ? VIEW.farRecheck : VIEW.recheck;
@@ -145,8 +146,8 @@ export class Perception {
             test &&
             !test.seen &&
             test.doors === this.doors &&
-            Math.hypot(me.x - test.mx, me.y - test.my, me.z - test.mz) < VIEW.still &&
-            Math.hypot(e.x - test.tx, e.y - test.ty, e.z - test.tz) < VIEW.still &&
+            hypot3(me.x - test.mx, me.y - test.my, me.z - test.mz) < VIEW.still &&
+            hypot3(e.x - test.tx, e.y - test.ty, e.z - test.tz) < VIEW.still &&
             Math.abs((me.lean ?? 0) - test.lean) < 0.05 &&
             Math.abs(me.height - test.height) < 0.05;
           if (!still) {
@@ -201,7 +202,7 @@ export class Perception {
       const dx = g.x - ex;
       const dy = g.y - ey;
       const dz = g.z - ez;
-      const d = Math.hypot(dx, dy, dz);
+      const d = hypot3(dx, dy, dz);
       // A hit just short of it is what it lies on.
       if (
         d <= this.range &&
@@ -219,7 +220,7 @@ export class Perception {
 /** How far a character's movement is heard right now (0: silent). */
 function heardWithin(c: Character): number {
   if (c.health.dead) return 0;
-  const speed = Math.hypot(c.vx, c.vz);
+  const speed = hypot(c.vx, c.vz);
   const moving =
     (c.mode === 'ground' && speed > STEP_RANGE.minSpeed) ||
     c.mode === 'ladder' ||
@@ -264,7 +265,7 @@ function inSight(world: CollisionWorld, me: Character, t: Character, first: numb
   // Sideways, across the line between them.
   const dx = tx - ex;
   const dz = tz - ez;
-  const d = Math.hypot(dx, dz) || 1;
+  const d = hypot(dx, dz) || 1;
   const sx = (-dz / d) * VIEW.side;
   const sz = (dx / d) * VIEW.side;
   for (let k = 0; k < RAYS.length; k++) {
@@ -288,7 +289,7 @@ function clear(
   const dx = tx - ox;
   const dy = ty - oy;
   const dz = tz - oz;
-  const d = Math.hypot(dx, dy, dz);
+  const d = hypot3(dx, dy, dz);
   if (d < 1e-6) return true;
   return world.raycast(ox, oy, oz, dx / d, dy / d, dz / d, d, undefined, true) === Infinity;
 }
@@ -332,6 +333,12 @@ function outsideWeapon<T extends Item & { reloading: number; triggerHeld: boolea
     mag: 0,
     cooldown: 0,
     reloading: w.reloading,
+    // A fast reload lets the old magazine fall, which shows (CH-6a).
+    ...((w as { reloadQuick?: true }).reloadQuick && { reloadQuick: true }),
+    // How far through a reload or check it is, as the body draws it (CH-6a).
+    ...((w as { actionFull?: number }).actionFull !== undefined && {
+      actionFull: (w as { actionFull?: number }).actionFull,
+    }),
     // A magazine check shows on the body (MC-1); its finding doesn't.
     ...((w as { checking?: number }).checking !== undefined && {
       checking: (w as { checking?: number }).checking,
@@ -420,7 +427,7 @@ export function characterView(
   if (seen === 'self') return c;
   if (seen === 'hidden') return null;
   if (seen === 'heard') {
-    const d = viewer ? Math.hypot(c.x - viewer.x, c.z - viewer.z) : 0;
+    const d = viewer ? hypot(c.x - viewer.x, c.z - viewer.z) : 0;
     return {
       id: c.id,
       kind: c.kind,
@@ -512,7 +519,7 @@ export function groundView(
 
 /** Whether a ground item is inside the fog for the viewer. */
 export function groundSeen(g: GroundItem, viewer: Character | undefined, range: number): boolean {
-  return !!viewer && Math.hypot(g.x - viewer.x, g.z - viewer.z) <= range;
+  return !!viewer && hypot(g.x - viewer.x, g.z - viewer.z) <= range;
 }
 
 /** The raid's records, the viewer's own only. */
@@ -618,7 +625,7 @@ export function eventsFor(
     }
     const s = soundOf(e, state, world);
     if (!s || !me) continue;
-    const d = Math.hypot(s.x - me.x, s.y - me.y, s.z - me.z);
+    const d = hypot3(s.x - me.x, s.y - me.y, s.z - me.z);
     if (d > s.range) continue;
     const by = 'by' in e ? e.by : 'target' in e ? e.target : undefined;
     if (by === undefined || sees(by)) {

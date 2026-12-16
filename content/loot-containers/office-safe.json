@@ -5,9 +5,11 @@
   "grid": [3, 3],
   "loot": {
     "tables": {
-      "cash-room-safe": 1,
-      "high-value": 0.25
+      "safe-jewelry": 1,
+      "keepsakes": 0.6,
+      "safe-reds": 0.016
     },
     "each": true
-  }
+  },
+  "maxEmpty": 0.1
 }

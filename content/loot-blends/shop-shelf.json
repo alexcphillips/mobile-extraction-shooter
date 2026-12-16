@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "shop-shelf",
+  "name": "Shop shelf",
+  "about": "A shop's shelves: stock for sale.",
+  "mix": {
+    "tables": {
+      "groceries": 0.6,
+      "household": 1
+    },
+    "each": true
+  }
+}

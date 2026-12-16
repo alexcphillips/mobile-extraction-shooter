@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "aid-station",
+  "name": "Aid station",
+  "about": "A first-aid post set up in a hurry: dressings and drugs, and the medics' own things.",
+  "mix": {
+    "tables": {
+      "medical": 1,
+      "personal-kit": 0.5,
+      "electronics": 0.3
+    },
+    "each": true
+  }
+}

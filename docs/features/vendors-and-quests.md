@@ -90,7 +90,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 ## Decisions
 
 - **Unlimited stock** *(user's call)*, for simplicity and stability.
-- **One sell price for every vendor, selling from the stash** *(user's call)*, so there's no learning which vendor buys what: time between raids stays short and simple. When an auction house comes (with PvP, later), the vendor sell price becomes the minimum price there.
+- **One sell price for every vendor, selling from the stash** *(user's call)*, so there's no learning which vendor buys what: time between raids stays short and simple. The vendor sell price is also the lowest asking price on the player market (features/market.md).
 - **Vendor levels need reputation and spending, not a player level** *(user's call)*. The PMC level came later, for gating quests only.
 - **One vendor per kind of gear**, so each vendor's id says what it sells *(user's call)*: `guns-ammo-vendor` (every gun, rounds, grenades), `attachments-vendor` (attachments, each gun's own magazine and stock, extended magazines), `armorer` (armor, helmets, plates, visors, headsets, night vision, rigs, backpacks), `medic` (meds), `fence` (loot, keys, rare finds, the top gear).
 - **Guns are expensive** *(user's call)*: a gun's value scales with how good it is and how rare it is in loot, so the rarer and better a gun, the steeper its price rises. The commonest guns start around 10,000. `mcx-spear` is the most expensive gun, bartered for two gold watches, military binoculars and a waterjet head.

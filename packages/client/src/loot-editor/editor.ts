@@ -7,7 +7,7 @@ import {
   type LootContainerDef,
   type LootTableDef,
 } from '@mes/shared';
-import { checkLootKinds, lootTableContentProblem } from '../content';
+import { checkLootKinds, loadLootBlends, lootTableContentProblem } from '../content';
 import type { Doc } from '../editor/bound-fields';
 
 /** What the loot editor edits: a loot table, or a kind of loot container (2026-11-02). */
@@ -257,7 +257,7 @@ export class LootEditor {
     if (!problem) problem = lootTableContentProblem(tableDb);
     if (!problem) {
       try {
-        checkLootKinds(containerDb, tableDb);
+        checkLootKinds(containerDb, tableDb, loadLootBlends());
       } catch (err) {
         problem = err instanceof Error ? err.message : String(err);
       }

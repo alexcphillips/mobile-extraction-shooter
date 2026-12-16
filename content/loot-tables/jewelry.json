@@ -6,11 +6,11 @@
   "items": [
     {
       "item": "ruby-ring",
-      "weight": 0.5
+      "weight": 0.21
     },
     {
       "item": "gold-watch",
-      "weight": 0.2
+      "weight": 0.18
     },
     {
       "item": "diamond-necklace",
@@ -18,11 +18,11 @@
     },
     {
       "item": "jade-dragon",
-      "weight": 0.042
+      "weight": 0.012
     },
     {
       "item": "gold-bar",
-      "weight": 0.143
+      "weight": 0.04
     },
     {
       "item": "royal-heirloom-tiara",

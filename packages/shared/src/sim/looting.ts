@@ -82,6 +82,7 @@ import {
   weaponStats,
   type WeaponState,
 } from './weapons';
+import { hypot, hypot3 } from '../math';
 
 /**
  * How far a body or a loot container can be from your feet to loot it, in meters:
@@ -369,7 +370,7 @@ export function lootContainerById(state: SimState, id: string): LootContainer | 
 }
 
 function near(c: Character, x: number, y: number, z: number): boolean {
-  return Math.hypot(x - c.x, z - c.z) <= LOOT_REACH && Math.abs(y - c.y) <= LOOT_REACH;
+  return hypot(x - c.x, z - c.z) <= LOOT_REACH && Math.abs(y - c.y) <= LOOT_REACH;
 }
 
 /**
@@ -390,10 +391,7 @@ export const BODY_RADIUS = 1.2;
  * same, so it never offers a body that then says it's out of reach.
  */
 export function bodyInReach(c: Character, b: Character, world: CollisionWorld | null): boolean {
-  if (
-    Math.hypot(b.x - c.x, b.z - c.z) > LOOT_REACH + BODY_RADIUS ||
-    Math.abs(b.y - c.y) > LOOT_REACH
-  )
+  if (hypot(b.x - c.x, b.z - c.z) > LOOT_REACH + BODY_RADIUS || Math.abs(b.y - c.y) > LOOT_REACH)
     return false;
   if (!world) return true;
   // Its feet, and along it either way, as it may lie (BODY_RADIUS).
@@ -498,7 +496,7 @@ function seesSolid(
   const dx = x - ex;
   const dy = y - ey;
   const dz = z - ez;
-  const d = Math.hypot(dx, dy, dz);
+  const d = hypot3(dx, dy, dz);
   if (d <= LOOT_SIGHT_SLACK) return true;
   const free = world.raycast(ex, ey, ez, dx / d, dy / d, dz / d, d, sightHit, false, true);
   if (free >= d - LOOT_SIGHT_SLACK) return true;
@@ -519,7 +517,7 @@ function footprintInReach(
   const sn = Math.sin(yaw);
   const ox = Math.max(0, Math.abs(dx * cs - dz * sn) - hx);
   const oz = Math.max(0, Math.abs(dx * sn + dz * cs) - hz);
-  return Math.hypot(ox, oz) <= LOOT_REACH;
+  return hypot(ox, oz) <= LOOT_REACH;
 }
 
 /** Marks a container searched by c, if it's in reach and wasn't already. */
@@ -608,7 +606,7 @@ export function lootInSight(
   const dx = x - ex;
   const dy = y - ey;
   const dz = z - ez;
-  const d = Math.hypot(dx, dy, dz);
+  const d = hypot3(dx, dy, dz);
   if (d <= LOOT_SIGHT_SLACK) return true;
   const free = world.raycast(ex, ey, ez, dx / d, dy / d, dz / d, d, undefined, false, true);
   return free >= d - LOOT_SIGHT_SLACK;
@@ -916,7 +914,14 @@ function startRepair(
   if (def.type !== 'repair') return false;
   const w = heldWeapon(c);
   if (w) w.reloading = 0;
-  c.using = { grid, index: kitRef.index, item: kit.item, left: def.useTime, armor: armorRef };
+  c.using = {
+    grid,
+    index: kitRef.index,
+    item: kit.item,
+    left: def.useTime,
+    full: def.useTime,
+    armor: armorRef,
+  };
   return true;
 }
 
@@ -1310,6 +1315,7 @@ function startPlate(ctx: Ctx, carrierRef: ItemRef, fromRef: ItemRef, want?: Plat
       index: from.index,
       item: from.item.item,
       left: time,
+      full: time,
       plate: { carrier: carrierRef, side },
     };
     return true;

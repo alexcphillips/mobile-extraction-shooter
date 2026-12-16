@@ -23,6 +23,7 @@ if (!o.live && !/^(localhost|127\.|192\.168\.|10\.)/.test(host))
   throw new Error(`refusing ${host} without --live: it makes accounts there`);
 mkdirSync(o.out, { recursive: true });
 
+await (await import("../heavy-slot.mjs")).heavySlot("party-browsers");
 const browser = await chromium.launch();
 const players = [];
 for (const role of ['leader', 'member']) {

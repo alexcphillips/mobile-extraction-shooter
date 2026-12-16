@@ -9,5 +9,6 @@
       "household": 0.4
     },
     "empty": 0.15
-  }
+  },
+  "maxEmpty": 0.1
 }

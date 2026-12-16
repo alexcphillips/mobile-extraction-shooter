@@ -2,6 +2,7 @@ import { MOVEMENT } from '../sim/movement';
 import { CellWalk } from '../world/grid';
 import { DIR_Q, DIR_R, type NavGrid } from './nav-grid';
 import { REGIONS } from './regions';
+import { hypot } from '../math';
 
 /**
  * found: the path reaches the goal. partial: the goal can't be reached (or the search
@@ -216,7 +217,7 @@ function search(
         if (corridor && !regions.inCorridor(m)) continue;
         const g =
           s.g[n]! +
-          Math.hypot(nav.nodeX(m) - nav.nodeX(n), nav.nodeZ(m) - nav.nodeZ(n)) +
+          hypot(nav.nodeX(m) - nav.nodeX(n), nav.nodeZ(m) - nav.nodeZ(n)) +
           Math.abs(nav.nodeY(m) - hn) * LADDER_COST;
         if (s.seen[m] === s.search && g >= s.g[m]!) continue;
         if (s.size >= s.heap.length) break search;
@@ -362,7 +363,7 @@ export function straight(nav: NavGrid, walk: CellWalk, a: number, b: number, dry
   const az = nav.nodeZ(a);
   const dx = nav.nodeX(b) - ax;
   const dz = nav.nodeZ(b) - az;
-  const len = Math.hypot(dx, dz);
+  const len = hypot(dx, dz);
   if (len < 1e-6) return a === b;
   if (
     !walk.begin(

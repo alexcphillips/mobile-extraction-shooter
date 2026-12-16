@@ -16,6 +16,8 @@ import { chestArmor } from './gear';
 import { punchAim } from './recoil';
 import { maxDurability } from './repair';
 import type { Character, EntityId, SimState } from './state';
+import { unset } from './unset';
+import { hypot } from '../math';
 
 /** Hit zones, as indices into Health's arrays. */
 export const HEAD = 0;
@@ -336,7 +338,7 @@ export const FRONT_COS = Math.cos((70 * Math.PI) / 180);
 export function fromFront(c: Character, fromX: number, fromZ: number, cos = FRONT_COS): boolean {
   const dx = fromX - c.x;
   const dz = fromZ - c.z;
-  const d = Math.hypot(dx, dz);
+  const d = hypot(dx, dz);
   if (!(d > 1e-6)) return true;
   return (-Math.sin(c.yaw) * dx - Math.cos(c.yaw) * dz) / d >= cos;
 }
@@ -501,7 +503,7 @@ export interface PainEvent {
 /** One tick of a character's pain noises: a groan now and then while its stomach is blacked. */
 export function painNoise(state: SimState, c: Character): void {
   if (!stomachBlacked(c.health)) {
-    delete c.painIn;
+    unset(c, 'painIn');
     return;
   }
   if (c.painIn === undefined) c.painIn = nextRange(state.rng, PAIN.first[0], PAIN.first[1]);

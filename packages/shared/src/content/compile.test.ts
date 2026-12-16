@@ -864,6 +864,43 @@ describe('compileMap', () => {
     ]);
   });
 
+  it("gives each of a placed prefab's containers of one kind the placement's loot", () => {
+    const drawer = (y: number) => ({
+      type: 'group' as const,
+      pos: [0, y, 0] as [number, number, number],
+      loot: { container: 'filing-drawer' },
+      nodes: [
+        {
+          type: 'box' as const,
+          pos: [0, 0, 0] as [number, number, number],
+          size: [1, 0.4, 1] as [number, number, number],
+          color: '#ff0000',
+        },
+      ],
+    });
+    const cabinet: PrefabFile = {
+      formatVersion: 3,
+      id: 'cabinet',
+      nodes: [drawer(0), drawer(0.5)],
+    };
+    const mix = { blend: 'records-cabinet' };
+    const held = compileMap(
+      map([
+        {
+          type: 'prefab',
+          prefab: 'cabinet',
+          pos: [5, 0, 0],
+          loot: { container: 'filing-drawer', mix },
+        } as MapNode,
+      ]),
+      prefabs(cabinet),
+    ).markers.filter((k) => k.type === 'lootContainer');
+    expect(held).toMatchObject([
+      { container: 'filing-drawer', mix },
+      { container: 'filing-drawer', mix },
+    ]);
+  });
+
   it("gives a placed prefab's own loose spots the placement's spotLoot, keys aside", () => {
     const desk: PrefabFile = {
       formatVersion: 3,

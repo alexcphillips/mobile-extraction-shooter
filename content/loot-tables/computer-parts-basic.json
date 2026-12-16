@@ -2,16 +2,58 @@
   "formatVersion": 1,
   "id": "computer-parts-basic",
   "name": "Computer parts basic",
-  "rolls": [1, 2],
+  "rolls": [
+    1,
+    2
+  ],
   "items": [
-    { "item": "power-supply-unit", "weight": 1.2 },
-    { "item": "hd-webcam", "weight": 2 },
-    { "item": "phase-change-thermal-paste", "weight": 2 },
-    { "item": "ram-stick", "weight": 1.2 },
-    { "item": "ssd", "weight": 2 },
-    { "item": "flash-drive", "weight": 2 },
-    { "item": "dvd-drive", "weight": 2 },
-    { "item": "cpu-fan", "weight": 2 },
-    { "item": "mouse", "weight": 1.5 }
+    {
+      "item": "power-supply-unit",
+      "weight": 0.34
+    },
+    {
+      "item": "hd-webcam",
+      "weight": 0.42
+    },
+    {
+      "item": "phase-change-thermal-paste",
+      "weight": 2
+    },
+    {
+      "item": "ram-stick",
+      "weight": 0.078
+    },
+    {
+      "item": "ssd",
+      "weight": 0.42
+    },
+    {
+      "item": "flash-drive",
+      "weight": 2
+    },
+    {
+      "item": "dvd-drive",
+      "weight": 2
+    },
+    {
+      "item": "cpu-fan",
+      "weight": 0.42
+    },
+    {
+      "item": "mouse",
+      "weight": 3
+    },
+    {
+      "item": "wireless-earbuds",
+      "weight": 3
+    },
+    {
+      "item": "portable-power-bank",
+      "weight": 3
+    },
+    {
+      "item": "extension-cord",
+      "weight": 3
+    }
   ]
 }

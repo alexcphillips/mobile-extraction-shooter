@@ -14,6 +14,7 @@ import {
   makeParty,
 } from '../social';
 import { Avatar, friendLine, useFriends } from './friends';
+import { Button, Empty, ListRow, RowOpen } from './kit';
 
 /*
  * The party on the main menu (docs/coop.md, C3): invites to you, the members with their
@@ -67,6 +68,9 @@ export function PartyStrip({
   const [friends, setFriends] = useFriends(onNotice);
   // Who you've invited while the drawer's been open, so their + reads "Invited".
   const [invited, setInvited] = useState<ReadonlySet<string>>(new Set());
+  // The row whose actions show under it: one at a time.
+  const [opened, setOpened] = useState<string | null>(null);
+  const toggle = (id: string): void => setOpened((o) => (o === id ? null : id));
   const party = res?.party ?? null;
   const invites = res?.invites ?? [];
   const mine = party?.members.find((m) => m.username === me);
@@ -157,124 +161,139 @@ export function PartyStrip({
             <b>{i.username}</b> invited you to their party
             {i.size > 1 ? ` (${i.size} in it)` : ''}.
           </span>
-          <button
-            className="primary"
+          <Button disabled={busy} onClick={() => act(() => declineInvite(i.id))}>
+            Decline
+          </Button>
+          <Button
+            kind="main"
             disabled={busy}
             onClick={() => act(() => acceptInvite(i.id), `You're in ${i.username}'s party.`)}
           >
             Join
-          </button>
-          <button disabled={busy} onClick={() => act(() => declineInvite(i.id))}>
-            Decline
-          </button>
+          </Button>
         </div>
       ))}
-      <div className="party-row">
+      <section aria-label="Party">
+        {/* The drawer's title says Party: only the members get a head of their own. */}
+        {party && (
+          <h3 className="friends-sub">
+            Members<span className="party-count"> · {party.members.length}</span>
+          </h3>
+        )}
         {party ? (
-          <ul className="party-members" aria-label="Party">
-            {party.members.map((m) => (
-              <li key={m.id} className={m.online ? '' : 'offline'}>
-                <span className="party-name">
-                  {m.id === party.leader && <span title="Leader">★ </span>}
-                  {m.username}
-                </span>
-                <span className="party-state">
-                  {m.ready ? '✓ Ready' : m.online ? 'Not ready' : 'Away'}
-                  {m.device && ` · ${m.device === 'pc' ? 'PC' : 'phone'}`}
-                </span>
-                {leader && m.username !== me && (
-                  <button
-                    className="party-kick"
-                    aria-label={`Remove ${m.username}`}
-                    disabled={busy}
-                    onClick={() => act(() => kickMember(m.id))}
-                  >
-                    ×
-                  </button>
-                )}
-              </li>
-            ))}
+          <ul className="friends-list">
+            {party.members.map((m) => {
+              const kick = leader && m.username !== me;
+              const state = `${m.ready ? 'Ready' : m.online ? 'Not ready' : 'Away'}${m.device ? ` · ${m.device === 'pc' ? 'PC' : 'phone'}` : ''}`;
+              return (
+                <li key={m.id}>
+                  <ListRow
+                    lead={<Avatar name={m.username} />}
+                    name={
+                      <>
+                        {m.username}
+                        {m.id === party.leader && <span className="party-leader"> · leader</span>}
+                      </>
+                    }
+                    meta={m.ready ? <span className="party-ready">{state}</span> : state}
+                    dim={!m.online}
+                    open={opened === m.id}
+                    onClick={kick ? () => toggle(m.id) : undefined}
+                  />
+                  {kick && opened === m.id && (
+                    <RowOpen>
+                      <Button disabled={busy} onClick={() => act(() => kickMember(m.id))}>
+                        Remove from party
+                      </Button>
+                    </RowOpen>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         ) : (
-          <span className="party-alone">
+          <p className="friends-note">
             Playing alone. Invite a friend below, or send anyone the invite link.
-          </span>
+          </p>
         )}
-        <span className="raid-spacer" />
-        <button disabled={busy} onClick={invite}>
-          Invite link
-        </button>
-        {party && (
-          <button disabled={busy} onClick={() => act(leaveParty, 'You left the party.')}>
-            Leave
-          </button>
-        )}
-      </div>
+        <div className="party-buttons">
+          <Button disabled={busy} onClick={invite}>
+            Invite link
+          </Button>
+          {party && (
+            <Button disabled={busy} onClick={() => act(leaveParty, 'You left the party.')}>
+              Leave
+            </Button>
+          )}
+        </div>
+      </section>
       <section className="party-friends" aria-label="Friends">
-        <h3 className="friends-sub">Friends online{friends && <span> · {online.length}</span>}</h3>
-        {requests.length > 0 && (
+        <h3 className="friends-sub">
+          Friends online{friends && <span className="party-count"> · {online.length}</span>}
+        </h3>
+        {(requests.length > 0 || online.length > 0) && (
           <ul className="friends-list">
             {requests.map((r) => (
               <li key={r.id}>
-                <Avatar name={r.username} />
-                <span className="vendors-name">
-                  {r.username}
-                  <span className="friends-line">Wants to be your friend</span>
-                </span>
-                <button
-                  className="primary"
-                  disabled={busy}
-                  onClick={() => answer(() => acceptFriend(r.id), `${r.username} is a friend now.`)}
-                >
-                  Accept
-                </button>
-                <button disabled={busy} onClick={() => answer(() => declineFriend(r.id))}>
-                  Decline
-                </button>
+                <ListRow
+                  lead={<Avatar name={r.username} />}
+                  name={r.username}
+                  meta="Wants to be your friend"
+                  open={opened === r.id}
+                  onClick={() => toggle(r.id)}
+                />
+                {opened === r.id && (
+                  <RowOpen>
+                    <Button disabled={busy} onClick={() => answer(() => declineFriend(r.id))}>
+                      Decline
+                    </Button>
+                    <Button
+                      kind="main"
+                      disabled={busy}
+                      onClick={() =>
+                        answer(() => acceptFriend(r.id), `${r.username} is a friend now.`)
+                      }
+                    >
+                      Accept
+                    </Button>
+                  </RowOpen>
+                )}
               </li>
             ))}
-          </ul>
-        )}
-        {!friends && <p className="raid-note">Loading…</p>}
-        {friends && online.length > 0 && (
-          <ul className="friends-list">
             {online.map((f) => (
-              <li key={f.id} className={`friends-${f.activity}`}>
-                <Avatar name={f.username} activity={f.activity} />
-                <span className="vendors-name">
-                  {f.username}
-                  <span className="friends-line">{friendLine(f, party)}</span>
-                </span>
-                {invited.has(f.id) ? (
-                  <span className="party-state">Invited</span>
-                ) : (
-                  <button
-                    className="primary party-add"
-                    aria-label={`Invite ${f.username}`}
-                    title={full ? 'Your party is full' : `Invite ${f.username}`}
-                    disabled={busy || full}
-                    onClick={() => inviteOne(f)}
-                  >
-                    +
-                  </button>
+              <li key={f.id}>
+                <ListRow
+                  lead={<Avatar name={f.username} activity={f.activity} />}
+                  name={f.username}
+                  meta={invited.has(f.id) ? 'Invited' : friendLine(f, party)}
+                  open={opened === f.id}
+                  onClick={invited.has(f.id) ? undefined : () => toggle(f.id)}
+                />
+                {opened === f.id && !invited.has(f.id) && (
+                  <RowOpen>
+                    {full && <span className="friends-note">Your party is full.</span>}
+                    <Button kind="main" disabled={busy || full} onClick={() => inviteOne(f)}>
+                      Invite to party
+                    </Button>
+                  </RowOpen>
                 )}
               </li>
             ))}
           </ul>
         )}
-        {friends && online.length === 0 && (
-          <p className="raid-note">
+        {!friends && <Empty>Loading…</Empty>}
+        {friends && online.length === 0 && requests.length === 0 && (
+          <Empty>
             {friends.friends.length
               ? 'None of your friends are online.'
               : 'No friends yet. Add one by their username.'}
-          </p>
+          </Empty>
         )}
-        <div className="party-row">
-          {offline > 0 && <span className="party-state">{offline} offline</span>}
-          <span className="raid-spacer" />
-          <button disabled={busy} onClick={onFriends}>
+        <div className="party-buttons">
+          {offline > 0 && <span className="friends-note">{offline} offline</span>}
+          <Button disabled={busy} onClick={onFriends}>
             Add or manage friends
-          </button>
+          </Button>
         </div>
       </section>
     </div>

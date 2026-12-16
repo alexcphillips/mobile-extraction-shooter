@@ -11,12 +11,21 @@ export function Modal({
   actions,
   onCancel,
   destructive = false,
+  bar,
+  label,
+  className = '',
 }: {
   title: ReactNode;
   children: ReactNode;
   actions: ReactNode;
   onCancel: () => void;
   destructive?: boolean;
+  /** Under the head, outside the scrolling body: a tab bar. */
+  bar?: ReactNode;
+  /** The dialog's name for screen readers (and the pad cursor), when the title isn't text. */
+  label?: string;
+  /** Sizes a bigger modal (settings). */
+  className?: string;
 }): ReactNode {
   useEffect(() => {
     if (destructive) return;
@@ -33,10 +42,16 @@ export function Modal({
         if (!destructive && e.target === e.currentTarget) onCancel();
       }}
     >
-      <div className="ui-modal" role="dialog" aria-modal="true">
+      <div
+        className={`ui-modal ${className}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={label ?? (typeof title === 'string' ? title : undefined)}
+      >
         <header className="ui-panel-head">
           <h2>{title}</h2>
         </header>
+        {bar}
         <div className="ui-panel-body">{children}</div>
         <footer className="ui-panel-foot">{actions}</footer>
       </div>

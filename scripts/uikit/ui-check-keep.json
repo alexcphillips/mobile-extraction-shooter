@@ -42,54 +42,6 @@
     "reason": "the main menu's nav on a roomy screen, a display size (ui.md)"
   },
   {
-    "file": "packages/client/src/styles/party.css",
-    "selector": ".menu .party button.party-add",
-    "kind": "font-size",
-    "reason": "the party's + glyph, an icon"
-  },
-  {
-    "file": "packages/client/src/styles/results.css",
-    "selector": ".results h1",
-    "kind": "font-size",
-    "reason": "the results banner's headline; UI-9 puts the results in the house style"
-  },
-  {
-    "file": "packages/client/src/styles/results.css",
-    "selector": ".victory-big",
-    "kind": "font-size",
-    "reason": "the results' big numbers; UI-9 settles them against the hero size"
-  },
-  {
-    "file": "packages/client/src/styles/results.css",
-    "selector": ".victory-stat + .victory-stat .victory-big",
-    "kind": "font-size",
-    "reason": "the results' big numbers; UI-9 settles them against the hero size"
-  },
-  {
-    "file": "packages/client/src/styles/account.css",
-    "selector": ".account h1",
-    "kind": "font-size",
-    "reason": "the sign-in screen's title; UI-10 puts it in the house style"
-  },
-  {
-    "file": "packages/client/src/styles/friends.css",
-    "kind": "media",
-    "value": "(max-width: 640px)",
-    "reason": "a narrow PC window (upright phones only see the turn screen); UI-9 and UI-10 replace these with the named breakpoints"
-  },
-  {
-    "file": "packages/client/src/styles/results.css",
-    "kind": "media",
-    "value": "(max-width: 640px)",
-    "reason": "a narrow PC window (upright phones only see the turn screen); UI-9 and UI-10 replace these with the named breakpoints"
-  },
-  {
-    "file": "packages/client/src/styles/market.css",
-    "kind": "media",
-    "value": "(max-width: 560px)",
-    "reason": "a narrow PC window on the market; UI-8 replaces it with the named breakpoints"
-  },
-  {
     "file": "packages/client/src/ui/levels.ts",
     "kind": "color",
     "reason": "rarity and ammo or armor level colors: item art, only on item tiles and pictures (ui.md, rarity)"
@@ -114,5 +66,70 @@
     "kind": "color",
     "value": "#000",
     "reason": "the region map's edge fade, a gradient stop with its own opacity"
+  },
+  {
+    "file": "packages/client/src/styles/hud.css",
+    "selector": "#hurt",
+    "kind": "color",
+    "reason": "a screen effect standing in for the world (not interface): the red edge of being hurt"
+  },
+  {
+    "file": "packages/client/src/styles/hud.css",
+    "selector": "#pain",
+    "kind": "color",
+    "reason": "a screen effect standing in for the world (not interface): the dark red edge of a blacked stomach's pain"
+  },
+  {
+    "file": "packages/client/src/styles/hud.css",
+    "selector": "#smoke-veil",
+    "kind": "color",
+    "reason": "a screen effect standing in for the world (not interface): the gray of grenade smoke round the camera"
+  },
+  {
+    "file": "packages/client/src/styles/hud.css",
+    "selector": "#mask-view",
+    "kind": "color",
+    "reason": "a screen effect standing in for the world (not interface): the inside of a gas mask"
+  },
+  {
+    "file": "packages/client/src/styles/hud.css",
+    "selector": "#helmet-view",
+    "kind": "color",
+    "reason": "a screen effect standing in for the world (not interface): a faceshield's vignette"
+  },
+  {
+    "file": "packages/client/src/styles/hud.css",
+    "selector": "#nv-view*",
+    "kind": "color",
+    "reason": "a screen effect standing in for the world (not interface): the night-vision tube's black surround"
+  },
+  {
+    "file": "packages/client/src/styles/hud.css",
+    "selector": "kbd.pad*",
+    "kind": "color",
+    "reason": "a controller's face-button glyph in its own color, as printed on the pad"
+  },
+  {
+    "file": "packages/client/src/styles/hud.css",
+    "selector": ".control[data-id='heal']",
+    "kind": "color",
+    "reason": "the heal button's red cross, the medical sign, not the danger role"
+  },
+  {
+    "file": "packages/client/src/styles/base.css",
+    "selector": "html, body",
+    "kind": "color",
+    "value": "#9fb3c8",
+    "reason": "the sky under the 3D scene, seen while it loads: part of the world, not interface"
+  },
+  {
+    "file": "packages/client/src/hud/armor.ts",
+    "kind": "color",
+    "reason": "three.js material colors for the hit-zone debug body (render/capsule-body.ts), not interface"
+  },
+  {
+    "file": "packages/client/src/hud/optic.ts",
+    "kind": "color",
+    "reason": "a scope's black tube round its lens: the optic itself, not interface"
   }
 ]

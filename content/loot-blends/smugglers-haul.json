@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "smugglers-haul",
+  "name": "Smugglers' haul",
+  "about": "Goods laid out loose: contraband with real jewelry among it. Loose spots only: its jewelry holds mythic valuables, which never go in a container.",
+  "mix": {
+    "tables": {
+      "contraband": 1,
+      "jewelry": 0.6,
+      "documents": 0.3
+    },
+    "each": true
+  }
+}

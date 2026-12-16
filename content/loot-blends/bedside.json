@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "bedside",
+  "name": "Bedside",
+  "about": "A nightstand: the things people keep by the bed.",
+  "mix": {
+    "tables": {
+      "household": 1,
+      "medical": 0.5,
+      "documents": 0.25,
+      "personal-kit": 0.3
+    },
+    "each": true
+  }
+}

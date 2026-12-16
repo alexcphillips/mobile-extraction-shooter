@@ -8,11 +8,13 @@ import type {
   InstancedGroup,
   Shape,
 } from '@mes/shared';
-import { openingProgress } from '@mes/shared';
+import { openingProgress, shapeExtent } from '@mes/shared';
 import * as THREE from 'three';
 import { FaceCull } from './face-cull';
 import { TriangleBuilder } from './geometry';
-import { bakedMaterial, shadedMaterial } from './material';
+import { bakedMaterial, setSceneLight, shadedMaterial } from './material';
+import { loadBake } from './light-bake';
+import { STUDIO_LIGHT, lightOf, type Light } from './shade';
 
 export const CHUNK = 32;
 
@@ -65,6 +67,18 @@ interface MoverView {
 
 export interface MapView {
   root: THREE.Group;
+  /** The terrain and static shapes, one mesh per chunk, in buildChunks' order. */
+  chunks: THREE.Group;
+  /**
+   * The chunks' sealed faces (PF-6: no one outdoors can see them), a mesh per enclosed space
+   * per chunk, each with its box in userData.box: showSealed draws one only while the camera
+   * is in its box. Empty until the bake is applied, which takes them out of the chunks.
+   */
+  sealed: THREE.Group;
+  /** One per instanced prefab and color set, in the order of map.instanced. */
+  instanced: THREE.InstancedMesh[];
+  /** Whether the baked shadows (light-bake.ts) went in, once that's settled. */
+  baked: Promise<boolean>;
   /** By the sim's door index (the order of map.doors). */
   doors: DoorView[];
   movers: MoverView[];
@@ -82,6 +96,11 @@ export interface MapView {
   batched: boolean[];
   /** Every doorknob, moved with its door; null with none. */
   knobs: THREE.InstancedMesh | null;
+  /**
+   * Builds the chunks' geometry again after a lost WebGL context is restored, when their
+   * arrays were freed (buildMap's `free`); does nothing otherwise.
+   */
+  restoreChunks: () => void;
 }
 
 /** A container's two looks, and whether the searched one is showing in its chunk's mesh. */
@@ -106,23 +125,43 @@ interface LookChunk {
  * 32 m chunk, one instanced mesh per instanced prefab and color set, the doors at rest as
  * one mesh (and a mesh per door, drawn while it moves), one instanced see-through mesh for
  * all the glass, the looks of the containers with a searched look as one mesh per chunk,
- * and the water surface.
+ * and the water surface. Sets the scene light to the map's: the chunks are baked under it,
+ * everything else is shaded by it on the GPU.
  */
-export function buildMap(map: CompiledMap): MapView {
+/**
+ * opts.bake: false leaves the baked light out. opts.free (PF-5): drop the merged chunks'
+ * arrays from JS once they're on the GPU and the bake is settled; nothing may read a
+ * chunk's geometry after (a mesh raycast, a rebuild).
+ */
+export function buildMap(map: CompiledMap, opts: { bake?: boolean; free?: boolean } = {}): MapView {
   const root = new THREE.Group();
+  const light = lightOf(map.environment.light);
+  setSceneLight(light);
   const apart = new Set(map.searchedLooks.flatMap((l) => l.closed));
   const merged = apart.size ? map.shapes.filter((s) => !apart.has(s)) : map.shapes;
-  root.add(
-    buildChunks(
+  // The raid's own materials: the bake as an attribute, and lit by flashes (LT-4).
+  const baked = bakedMaterial({ world: true });
+  const chunkMaterial = bakedMaterial({ world: true, packed: true });
+  const makeChunks = (): THREE.Group => {
+    const group = buildChunks(
       map.world.terrain,
       map.terrainColor,
       merged,
       [...map.roads, ...map.marks],
       map.cliffColor,
-    ),
-  );
-
-  const baked = bakedMaterial();
+      light,
+    );
+    for (const c of group.children) {
+      const mesh = c as THREE.Mesh;
+      mesh.material = chunkMaterial;
+      packColors(mesh.geometry);
+    }
+    return group;
+  };
+  const chunks = makeChunks();
+  root.add(chunks);
+  const sealed = new THREE.Group();
+  root.add(sealed);
   const looks = new Map<string, LookView>();
   const lookChunks = new Map<string, LookChunk>();
   for (const l of map.searchedLooks) {
@@ -137,8 +176,8 @@ export function buildMap(map: CompiledMap): MapView {
       lookChunks.set(key, chunk);
     }
     const look = {
-      closed: buildLook(l.closed),
-      searched: buildLook(l.searched),
+      closed: buildLook(l.closed, light),
+      searched: buildLook(l.searched, light),
       shown: false,
       here: !l.rolled,
       chunk,
@@ -148,8 +187,12 @@ export function buildMap(map: CompiledMap): MapView {
   }
   for (const chunk of lookChunks.values()) mergeLooks(chunk);
 
-  const shaded = shadedMaterial();
-  for (const group of map.instanced) root.add(buildInstanced(group, shaded));
+  const shaded = shadedMaterial({ world: true });
+  // Its own for what's instanced: one material drawn both ways makes three pick its program
+  // again on every switch, every frame. Same shader, so it's the same compiled program.
+  const shadedInstanced = shadedMaterial({ world: true });
+  const instanced = map.instanced.map((group) => buildInstanced(group, shadedInstanced));
+  for (const mesh of instanced) root.add(mesh);
 
   let knobCount = 0;
   const doors = map.doors.map((door) => {
@@ -170,8 +213,13 @@ export function buildMap(map: CompiledMap): MapView {
   doorBatch.matrixAutoUpdate = false;
   doorBatch.name = 'doors';
   root.add(doorBatch);
-  const knobs = knobCount ? new THREE.InstancedMesh(buildKnob(), shaded, knobCount) : null;
+  const knobs = knobCount ? new THREE.InstancedMesh(buildKnob(), shadedInstanced, knobCount) : null;
   if (knobs) {
+    // White until the bake darkens it, as the props.
+    knobs.instanceColor = new THREE.InstancedBufferAttribute(
+      new Float32Array(knobCount * 3).fill(1),
+      3,
+    );
     for (const d of doors) placeKnobs(knobs, d);
     knobs.computeBoundingSphere();
     // Room for the doors to swing.
@@ -197,8 +245,19 @@ export function buildMap(map: CompiledMap): MapView {
 
   const water = buildWater(map.water);
   if (water) root.add(water);
+  // Everything else drawn with the raid's materials gets an unbaked `bake` now (their shader
+  // reads it), before the doors are first batched.
+  root.traverse((o) => {
+    const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+    if (m && m.defines?.WORLD_BAKE !== undefined && m.defines.PACKED_BAKE === undefined)
+      withBake((o as THREE.Mesh).geometry);
+  });
   const view: MapView = {
     root,
+    chunks,
+    sealed,
+    instanced,
+    baked: Promise.resolve(false),
     doors,
     movers,
     clock: 0,
@@ -208,16 +267,149 @@ export function buildMap(map: CompiledMap): MapView {
     doorBatch,
     batched: doors.map(() => false),
     knobs,
+    restoreChunks: () => undefined,
   };
   batchDoors(view);
+  // The baked shadows (light-bake.ts), when the map has a current bake: in the browser only.
+  if (typeof window !== 'undefined' && opts.bake !== false)
+    view.baked = loadBake(map, view)
+      .then((ok) => {
+        if (!ok) return ok;
+        for (const chunk of lookChunks.values()) mergeLooks(chunk);
+        // The doors at rest again, from their darkened meshes; those swinging stay out.
+        const moving = view.batched.map((b) => !b);
+        view.batched.fill(false);
+        batchDoors(view, moving);
+        return ok;
+      })
+      .catch((e: unknown) => {
+        // No file is normal (a map not baked yet); a file that fails to apply is a bug.
+        if (import.meta.env?.DEV) console.error('the light bake failed to apply', e);
+        return false;
+      });
+  if (opts.free) {
+    // The chunks' own attributes so far: the bake reads them, so they go once it's settled.
+    const free = freeOnceUploaded([chunks, sealed]);
+    void view.baked.then(free);
+    // Built again from the map, baked and freed again: a restored context uploads every
+    // buffer afresh, and these have no arrays left to upload.
+    view.restoreChunks = () => {
+      const fresh = makeChunks();
+      for (const [k, c] of chunks.children.entries()) {
+        const mesh = c as THREE.Mesh;
+        mesh.geometry.dispose();
+        mesh.geometry = (fresh.children[k] as THREE.Mesh).geometry;
+      }
+      const again = freeOnceUploaded([chunks, sealed]);
+      // Applying the bake again only sets what it set before, on the other parts.
+      void loadBake(map, view)
+        .catch(() => false)
+        .then(again);
+    };
+  }
   return view;
 }
 
+/**
+ * Draws each group of sealed faces (MapView.sealed) only while the eye is in its box. No one
+ * outside the box can see them, so a view from anywhere else is the same without them.
+ */
+export function showSealed(view: MapView, eye: THREE.Vector3): void {
+  const list = view.sealed.children;
+  for (let i = 0; i < list.length; i++) {
+    const m = list[i]!;
+    const b = m.userData.box as number[];
+    m.visible =
+      eye.x >= b[0]! &&
+      eye.y >= b[1]! &&
+      eye.z >= b[2]! &&
+      eye.x <= b[3]! &&
+      eye.y <= b[4]! &&
+      eye.z <= b[5]!;
+  }
+}
+
+/**
+ * Drops each chunk attribute's JS array once it's on the GPU and the returned function has
+ * been called (PF-5): three keeps the array after uploading, so the merged map, most of a
+ * raid's memory, was held twice. Attributes the bake adds later (its values, split faces) go
+ * as they're uploaded. After this a chunk's geometry can't be read or uploaded again.
+ */
+function freeOnceUploaded(groups: readonly THREE.Group[]): () => void {
+  let settled = false;
+  /** Each attribute uploaded before the bake settled, and its version as uploaded. */
+  const waiting = new Map<THREE.BufferAttribute, number>();
+  const drop = (a: THREE.BufferAttribute): void => {
+    // what was uploaded, for the perf report's memory count once the array is gone
+    (a as { freedBytes?: number }).freedBytes = (
+      a.array as ArrayLike<number> & { byteLength: number }
+    ).byteLength;
+    (a as { array: unknown }).array = null;
+  };
+  const watch = (a: THREE.BufferAttribute): void => {
+    a.onUpload(() => (settled ? drop(a) : waiting.set(a, a.version)));
+  };
+  const attributes = (): THREE.BufferAttribute[] =>
+    groups.flatMap((group) =>
+      group.children.flatMap((c) =>
+        Object.values((c as THREE.Mesh).geometry.attributes).filter(
+          (a): a is THREE.BufferAttribute => a instanceof THREE.BufferAttribute,
+        ),
+      ),
+    );
+  const before = new Set(attributes());
+  for (const a of before) watch(a);
+  return () => {
+    settled = true;
+    const now = new Set(attributes());
+    // Uploaded already, still the chunk's (a split chunk's old position and color aren't) and
+    // unchanged since (the bake rewrites a chunk's own `bake`): those wait for their upload.
+    for (const [a, version] of waiting) if (now.has(a) && a.version === version) drop(a);
+    for (const a of now) if (!before.has(a)) watch(a);
+    // Every upload callback shares this scope, so these would keep a split chunk's old
+    // attributes (and their arrays) alive for the whole raid.
+    waiting.clear();
+    before.clear();
+  };
+}
+
 /** Baked like the chunks, so a drawer matches the merged cabinet around it. */
-function buildLook(shapes: readonly Shape[]): THREE.BufferGeometry {
-  const b = new TriangleBuilder(true);
+function buildLook(shapes: readonly Shape[], light: Light): THREE.BufferGeometry {
+  const b = new TriangleBuilder(true, undefined, light);
   for (const s of shapes) b.shape(s);
-  return b.build();
+  return withBake(b.build());
+}
+
+/**
+ * A chunk's colors as 4 bytes a vertex instead of 3 floats, the bake (unbaked: 255) in the
+ * fourth (PF-7): the merged chunks are most of the map's vertices. sRGB-encoded, as the
+ * content's colors are, so the dark shades keep their steps; the shader decodes them
+ * (material.ts → PACKED_BAKE).
+ */
+export function packColors(g: THREE.BufferGeometry): void {
+  const src = g.getAttribute('color').array as Float32Array;
+  const n = src.length / 3;
+  const out = new Uint8Array(n * 4);
+  for (let i = 0; i < n; i++) {
+    for (let k = 0; k < 3; k++) {
+      const c = Math.min(1, Math.max(0, src[i * 3 + k]!));
+      const e = c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+      out[i * 4 + k] = Math.round(e * 255);
+    }
+    out[i * 4 + 3] = 255;
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(out, 4, true));
+}
+
+/**
+ * Gives a geometry an unbaked `bake` (1 a vertex) if it has none, as the raid's materials
+ * need. A float, so mergeGeometry copies it as it is.
+ */
+function withBake(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  if (g.getAttribute('bake') || !g.getAttribute('position')) return g;
+  const n = g.getAttribute('position').count;
+  g.setAttribute('bake', new THREE.Float32BufferAttribute(new Float32Array(n).fill(1), 1));
+  return g;
 }
 
 /** Shows each container's look for the sim's searched flag, merging its chunk's again. */
@@ -315,14 +507,45 @@ function mergeGeometry(
 
 /**
  * One mesh per chunk: its terrain cells, every shape whose center is in it, and the stretches
- * of road (RD-1) that start in it.
+ * of road (RD-1) that start in it, baked under `light` (the map's: shade.ts).
  */
+/** Shapes smaller than this all round are detail: left out of far chunks. */
+const DETAIL_SIZE = 0.5;
+/** A chunk whose nearest point is this far from the camera is drawn without its detail. */
+const DETAIL_FAR = 80;
+
+function isDetail(s: Shape): boolean {
+  const [x, y, z] = shapeExtent(s);
+  return 2 * Math.max(x, y, z) < DETAIL_SIZE;
+}
+
+/**
+ * Draws each chunk without its small detail (shapes under DETAIL_SIZE, last in the chunk)
+ * while its nearest point is over DETAIL_FAR from the eye: a few pixels each there, in the
+ * fog, and a large share of a far view's triangles.
+ */
+export function showDetail(view: MapView, eye: THREE.Vector3): void {
+  const far2 = DETAIL_FAR * DETAIL_FAR;
+  const list = view.chunks.children;
+  for (let i = 0; i < list.length; i++) {
+    const g = (list[i] as THREE.Mesh).geometry;
+    const detail = g.userData.detail as number | undefined;
+    const box = g.boundingBox;
+    if (detail === undefined || !box) continue;
+    const dx = Math.max(box.min.x - eye.x, 0, eye.x - box.max.x);
+    const dy = Math.max(box.min.y - eye.y, 0, eye.y - box.max.y);
+    const dz = Math.max(box.min.z - eye.z, 0, eye.z - box.max.z);
+    g.drawRange.count = dx * dx + dy * dy + dz * dz > far2 ? detail : Infinity;
+  }
+}
+
 export function buildChunks(
   terrain: HeightGridDef,
   terrainColor: number,
   shapes: readonly Shape[],
   roads: readonly CompiledRoad[] = [],
   cliffColor = terrainColor,
+  light: Light = STUDIO_LIGHT,
 ): THREE.Group {
   const cells = Math.max(1, Math.round(CHUNK / terrain.cellSize));
   const size = cells * terrain.cellSize;
@@ -361,7 +584,7 @@ export function buildChunks(
   const cull = new FaceCull(shapes, terrain);
   for (let cz = 0; cz < nz; cz++) {
     for (let cx = 0; cx < nx; cx++) {
-      const b = new TriangleBuilder(true, cull);
+      const b = new TriangleBuilder(true, cull, light);
       const i0 = cx * cells;
       const j0 = cz * cells;
       b.terrain(
@@ -373,9 +596,16 @@ export function buildChunks(
         terrainColor,
         cliffColor,
       );
-      for (const s of byChunk[cz * nx + cx]!) b.shape(s);
+      // Small detail last, so a far chunk can be drawn without it (showDetail).
+      const own = byChunk[cz * nx + cx]!;
+      for (const s of own) if (!isDetail(s)) b.shape(s);
       for (const r of runs[cz * nx + cx]!) b.strip(r.road.strip, r.from, r.to, r.road.color);
-      const mesh = new THREE.Mesh(b.build(), material);
+      const detail = b.vertices;
+      for (const s of own) if (isDetail(s)) b.shape(s);
+      const g = b.build();
+      g.userData.detail = detail;
+      g.computeBoundingBox();
+      const mesh = new THREE.Mesh(g, material);
       mesh.matrixAutoUpdate = false;
       group.add(mesh);
     }
@@ -387,6 +617,12 @@ function buildInstanced(group: InstancedGroup, material: THREE.Material): THREE.
   const b = new TriangleBuilder(false);
   for (const s of group.shapes) b.shape(s);
   const mesh = new THREE.InstancedMesh(b.build(), material, group.placements.length);
+  // White until the bake darkens it: there from the start, so its arrival doesn't
+  // recompile the shader.
+  mesh.instanceColor = new THREE.InstancedBufferAttribute(
+    new Float32Array(group.placements.length * 3).fill(1),
+    3,
+  );
   const m = new THREE.Matrix4();
   group.placements.forEach((p, i) => {
     mesh.setMatrixAt(i, m.makeRotationY(p.yaw).setPosition(p.x, p.y, p.z));
@@ -486,6 +722,10 @@ export function glassMaterial(): THREE.MeshBasicMaterial {
     opacity: GLASS_OPACITY,
     depthWrite: false,
     side: THREE.DoubleSide,
+    // three draws a transparent two-sided material as two passes, back then front, flagging
+    // it for a new program each time: every frame. Thin panes that don't write depth look
+    // the same in one.
+    forceSinglePass: true,
   });
 }
 
@@ -730,6 +970,8 @@ export function buildWater(water: readonly CompiledWater[]): THREE.Mesh | null {
       transparent: true,
       depthWrite: false,
       side: THREE.DoubleSide,
+      // one pass, not three's two (as glass): a flat surface looks the same
+      forceSinglePass: true,
     }),
   );
   mesh.name = 'water';

@@ -8,5 +8,6 @@
       "computer-parts-basic": 1,
       "computer-parts-highend": 0.05
     }
-  }
+  },
+  "maxEmpty": 0.1
 }

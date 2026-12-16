@@ -1,13 +1,26 @@
-import { MOVEMENT, heldWeapon, type Character, type ItemDb, type Outfit } from '@mes/shared';
+import {
+  ATTACHMENT_SLOTS,
+  MOVEMENT,
+  heldWeapon,
+  type Character,
+  type ItemDb,
+  type Outfit,
+  hypot,
+} from '@mes/shared';
 import * as THREE from 'three';
 import {
   WEAPON_BONE,
   characterGeometry,
+  characterMaterial,
   cloneCharacter,
   type CharacterTemplate,
   type Gear,
 } from './character';
 import { gunKey, gunModel, knifeModel, type GunModel } from './gun-model';
+import { Shading, type StandingLight } from './light-bake';
+
+/** Where a body's darkness is sampled, above its feet (meters). */
+const CHEST = 1.2;
 
 /** The clips the body plays, by their names in the Universal Animation Library. */
 const CLIP = {
@@ -69,9 +82,15 @@ const TUNE = {
   /** The arms hold the gun by IK within this distance (m) of the camera... */
   ikRange: 30,
   /** ...and the animation updates every frame within the first distance, every 2nd within
-   * the second, then every 4th; off screen, every 8th. */
+   * the second, every 4th within the third, then every 8th. Off screen it doesn't, unless
+   * its laser (drawn from the gun's pose) could still be in view or it's falling dead: then
+   * every 8th. */
   lodNear: 20,
   lodMid: 45,
+  lodFar: 80,
+  /** The most time an update catches up on after a pause (s): a clip's place in its cycle
+   * after a long time off screen doesn't matter. */
+  catchUp: 0.5,
   /** After dying, the body stops animating once the fall is over (seconds). */
   deadFreeze: 3,
 };
@@ -293,6 +312,8 @@ function reach(
 export class CharacterBody {
   readonly root: THREE.Group;
   private readonly mesh: THREE.SkinnedMesh;
+  private readonly material: THREE.MeshBasicMaterial;
+  private readonly shading = new Shading();
   private readonly mixer: THREE.AnimationMixer;
   private readonly legs: Layer;
   private readonly top: Layer;
@@ -308,6 +329,8 @@ export class CharacterBody {
   private readonly posed: THREE.Object3D[];
   private readonly clipQ: THREE.Quaternion[];
   private look = '';
+  /** What the look was last worked out from, to tell a change without building its key. */
+  private readonly seen: unknown[] = [];
   private gun: GunModel | null = null;
   /** The knife is out (and no gun). */
   private knife = false;
@@ -340,6 +363,10 @@ export class CharacterBody {
     const { root, mesh } = cloneCharacter(rig.template);
     this.root = root;
     this.mesh = mesh;
+    // Its own material, for its own darkness (shade); the shader is the same for all, so
+    // no new program is compiled.
+    this.material = characterMaterial();
+    mesh.material = this.material;
     this.mixer = new THREE.AnimationMixer(root);
     this.legs = new Layer(this.mixer, rig.lower);
     this.top = new Layer(this.mixer, rig.upper);
@@ -389,6 +416,22 @@ export class CharacterBody {
     dir.setFromMatrixColumn(m, 2).normalize().negate();
   }
 
+  /**
+   * Draws it as dark as where it stands (LT-2b), eased as it moves, so it doesn't glow in a
+   * dark room: from its chest, after update has placed it. Its gun and gear are in its one
+   * mesh, so they follow.
+   */
+  light(standing: StandingLight, dt: number): void {
+    if (!standing.on) return;
+    const p = this.root.position;
+    this.material.color.setScalar(this.shading.update(standing, p.x, p.y + CHEST, p.z, dt));
+  }
+
+  /** Whether its gun is suppressed (a dimmer flash, LT-4). */
+  get suppressed(): boolean {
+    return this.gun?.suppressed ?? false;
+  }
+
   /** It fired: the gun kicks. */
   fired(): void {
     this.kick = Math.min(1.5, this.kick + 1);
@@ -405,10 +448,11 @@ export class CharacterBody {
   }
 
   /**
-   * Frees what's its own once it's out of the scene: the skeleton's bone texture and the
-   * mixer's actions. The geometry and material are shared by every body with the look.
+   * Frees what's its own once it's out of the scene: the skeleton's bone texture, its
+   * material and the mixer's actions. The geometry is shared by every body with the look.
    */
   dispose(): void {
+    this.material.dispose();
     this.mixer.stopAllAction();
     this.mixer.uncacheRoot(this.root);
     this.mesh.skeleton.dispose();
@@ -442,16 +486,57 @@ export class CharacterBody {
     sphere.set(this.root.position, 1.6);
     sphere.center.y += 0.9;
     const onScreen = frustum.intersectsSphere(sphere);
-    const every = !onScreen ? 8 : distance < TUNE.lodNear ? 1 : distance < TUNE.lodMid ? 2 : 4;
+    // Animating is three's mixer, the biggest garbage in a raid left: only what's seen.
+    // (A body falling dead goes on falling, or it would start its fall when first seen.)
+    if (!onScreen && !this.laserCount && !ch.health.dead) return;
+    const every = !onScreen
+      ? 8
+      : distance < TUNE.lodNear
+        ? 1
+        : distance < TUNE.lodMid
+          ? 2
+          : distance < TUNE.lodFar
+            ? 4
+            : 8;
     if (++this.frame % every !== 0) return;
-    const step = this.pending;
+    const step = Math.min(this.pending, TUNE.catchUp);
     this.pending = 0;
     if (this.deadFor > TUNE.deadFreeze && ch.health.dead) return;
     this.animate(ch, step, onScreen && distance < TUNE.ikRange);
   }
 
+  /** Whether seen[k] was something else; it's v now. */
+  private see(k: number, v: unknown): boolean {
+    if (this.seen[k] === v) return false;
+    this.seen[k] = v;
+    return true;
+  }
+
+  /**
+   * Whether anything the look is keyed on has changed since last asked. Every frame for every
+   * body, so it compares in place and allocates nothing; the key is built only on a change.
+   */
+  private lookChanged(ch: Character): boolean {
+    const w = heldWeapon(ch);
+    const g = ch.gear;
+    let changed = this.seen.length === 0;
+    changed = this.see(0, g.helmet?.item) || changed;
+    changed = this.see(1, g.bodyArmor?.item) || changed;
+    changed = this.see(2, g.rig?.item) || changed;
+    changed = this.see(3, g.backpack?.item) || changed;
+    changed = this.see(4, g.hand) || changed;
+    changed = this.see(5, g.knife?.item) || changed;
+    changed = this.see(6, w?.item) || changed;
+    changed = this.see(7, w?.folded) || changed;
+    changed = this.see(8, w?.sight) || changed;
+    for (let k = 0; k < ATTACHMENT_SLOTS.length; k++)
+      changed = this.see(9 + k, w?.attachments[ATTACHMENT_SLOTS[k]!]) || changed;
+    return changed;
+  }
+
   /** Rebuilds the mesh's geometry only when the gear changes. */
   private setLook(ch: Character, items: ItemDb): void {
+    if (!this.lookChanged(ch)) return;
     const w = heldWeapon(ch);
     const g = ch.gear;
     const knife = !w && g.hand === 'knife' && g.knife ? g.knife.item : null;
@@ -479,7 +564,7 @@ export class CharacterBody {
     const cy = Math.cos(ch.yaw);
     const fwd = -ch.vx * sy - ch.vz * cy;
     const right = ch.vx * cy - ch.vz * sy;
-    const speed = Math.hypot(fwd, right);
+    const speed = hypot(fwd, right);
     const crouched = ch.height < (MOVEMENT.standHeight + MOVEMENT.crouchHeight) / 2;
     const dead = ch.health.dead;
 

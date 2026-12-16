@@ -12,12 +12,8 @@
       "loot": {
         "container": "fridge",
         "mix": {
-          "tables": {
-            "fridge-food": 0.66,
-            "fridge-parts": 0.34
-          },
-          "empty": 0.5,
-          "each": true
+          "blend": "fridge",
+          "empty": 0.33
         }
       }
     }

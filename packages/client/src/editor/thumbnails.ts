@@ -15,7 +15,7 @@ const FOV = 30;
 export class Thumbnails {
   private renderer: THREE.WebGLRenderer | null = null;
   private readonly camera = new THREE.PerspectiveCamera(FOV, 1, 0.05, 2000);
-  private readonly material = shadedMaterial();
+  private readonly material = shadedMaterial({ studio: true });
   /** Image URLs by what was drawn (the compiled shapes and doors), so a change draws it again. */
   private readonly cache = new Map<string, string>();
 

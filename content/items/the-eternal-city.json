@@ -4,7 +4,7 @@
   "name": "The eternal city",
   "type": "loot",
   "size": [4, 4],
-  "value": 250000,
+  "value": 220000,
   "weight": 8,
   "rarity": "mythic",
   "model": {

@@ -144,7 +144,7 @@ export function railYard({ C }) {
 }
 
 /** Grid electrics roll the substation's table (looting.md). */
-const GRID_MIX = { tables: { substation: 0.8, industrial: 0.2 }, empty: 0.15 };
+const GRID_MIX = { blend: 'switch-room', empty: 0.13 };
 
 /** A loose item's spot: a table's id, or a mix of tables. */
 const spot = (id, x, y, z, loot, chance) => ({

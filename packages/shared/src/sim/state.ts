@@ -87,6 +87,11 @@ export interface Character {
   mode: MoveMode;
   /** Capsule height; eases between standing, crouching and prone over a few ticks. */
   height: number;
+  /**
+   * Wanting to lie down, with no room for the lying body here (CH-5d, body-fit.ts): it stays
+   * crouched. Missing is false.
+   */
+  noRoom?: boolean;
   /** Index into the world's ladders while climbing, otherwise -1. */
   ladder: number;
   /** The vault in progress while mode is 'vault', otherwise null. */
@@ -480,8 +485,65 @@ export function spawnCharacter(
     recoilYaw: 0,
     ai: null,
   };
+  fillCharacterShape(c);
   state.entities.push(c);
   return c;
+}
+
+/** The keys of T that may be left out. */
+export type OptionalKeys<T> = { [K in keyof T]-?: object extends Pick<T, K> ? K : never }[keyof T];
+
+/**
+ * Every optional field of Character. Each character is given all of them (as undefined) when
+ * it's spawned, in this order, so players and AI share one shape in V8. Left to come and go,
+ * they came in five shapes, past the four V8 keeps fast, and every fraction the sim read from
+ * a character was boxed. Clear a field with unset (unset.ts) rather than deleting it.
+ */
+const CHARACTER_OPTIONAL = [
+  'lean',
+  'slide',
+  'look',
+  'sprinting',
+  'raised',
+  'aimMove',
+  'throwCooldown',
+  'load',
+  'burden',
+  'stamina',
+  'winded',
+  'staminaRest',
+  'painIn',
+  'packing',
+  'switching',
+  'questing',
+  'inWire',
+  'recoil',
+  'swayYaw',
+  'swayPitch',
+  'lagYaw',
+  'lagPitch',
+  'breath',
+  'breathOut',
+  'steady',
+  'exhale',
+  'lookYaw',
+  'lookPitch',
+  'admin',
+  'noRoom',
+] as const satisfies readonly OptionalKeys<Character>[];
+// An optional field missing from CHARACTER_OPTIONAL is a type error here, naming it.
+type MissingCharacterOptional = Exclude<
+  OptionalKeys<Character>,
+  (typeof CHARACTER_OPTIONAL)[number]
+>;
+const characterOptionalListed: [MissingCharacterOptional] extends [never]
+  ? true
+  : MissingCharacterOptional = true;
+void characterOptionalListed;
+
+function fillCharacterShape(c: Character): void {
+  const o = c as unknown as Record<string, unknown>;
+  for (const k of CHARACTER_OPTIONAL) if (!(k in o)) o[k] = undefined;
 }
 
 export function entityById(state: SimState, id: EntityId): Entity | undefined {
@@ -503,17 +565,6 @@ export function eyeX(c: Character): number {
 
 export function eyeZ(c: Character): number {
   return c.z - leanedSide(c, c.height - MOVEMENT.eyeBelowTop) * Math.sin(c.yaw);
-}
-
-/**
- * A point on the body's center line, h meters above the feet, written into out: where it
- * is with the lean, which tips everything above the hips sideways.
- */
-export function bodyPoint(c: Character, h: number, out: { x: number; y: number; z: number }): void {
-  const side = leanedSide(c, h);
-  out.x = c.x + side * Math.cos(c.yaw);
-  out.y = c.y + leanedHeight(c, h);
-  out.z = c.z - side * Math.sin(c.yaw);
 }
 
 /** How far a point h above the feet on the center line is moved to the right by the lean. */

@@ -45,6 +45,7 @@ if (!/^(localhost|127\.|192\.168\.|10\.)/.test(host))
   throw new Error(`refusing to sign in to ${host}: local dev servers only`);
 
 const [w, h] = opt.size.split('x').map(Number);
+await (await import("./heavy-slot.mjs")).heavySlot("look");
 const browser = await chromium.launch();
 const context = await browser.newContext(
   opt.phone ? devices['iPhone 15 landscape'] : { viewport: { width: w, height: h } },

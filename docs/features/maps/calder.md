@@ -6,7 +6,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 
 ### Role and tier
 
-- **The starter map** *(user's call)*: below Port, gentle on new players. Mostly entry loot, few enemies, one or two high-value spots that reward learning the map. Higher-tier settings (hospital, airport, casino resort, a Voltex campus) stay off it.
+- **The starter map** *(user's call)*: below Port, gentle on new players. Beginner in layout only, smaller and simpler, not in loot: its rates sit near Port's for its size (`rarity-targets` in the loot-check keep file). Few enemies, and high-value rooms that reward learning the map. Higher-tier settings (hospital, airport, casino resort, a Voltex campus) stay off it.
 - **Our own district** *(user's call)*. It fills the role a small beginner city map plays in the genre, but its streets, buildings, landmarks and story are ours. No single corporation's tower at its heart.
 - **Built-up, little terrain** *(user's call)*: streets, plazas, buildings. No woods, no mall.
 
@@ -75,7 +75,9 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 
 ### Loot by place
 
-- **Mostly entry loot, and items rather than cash** *(user's call)*: safes hold `keepsakes`, counters the shop's goods, with cash only now and then.
+- **Items rather than cash** *(user's call)*: safes hold `keepsakes`, counters the shop's goods, with cash only now and then.
+- **Evacuees carried their valuables** *(user's call)*: their cases and bags name `evacuee-bag`, so keepsakes and the odd valuable turn up across the streets, not only in rich rooms.
+- **Records are kept where business was done** *(user's call)*: the offices, the bank and the grocery office hold `records-cabinet` drawers, the hotel desk a safe, its server racks `military-server`.
 - **The bank isn't the map's richest place in total** *(user's call)*: the hotel and the offices come to more. Its deposit room is worth a lot for one room, and sometimes holds a legendary.
 - **Safes only at the hotel, the offices and the bank** *(user's call)*: every other place's worth comes from other containers and loose spots. The bank's safe is downstairs, with the vault.
 - **Three locked rooms**: the bank's deposit room, the hotel's command room and Voltex's server room.

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "hydraulics-bay",
+  "name": "Hydraulics bay",
+  "about": "Where cranes and lifts are kept running: hydraulics and machine parts.",
+  "mix": {
+    "tables": {
+      "hydraulics": 1,
+      "machine-parts": 0.8,
+      "hand-tools": 0.3
+    },
+    "each": true
+  }
+}

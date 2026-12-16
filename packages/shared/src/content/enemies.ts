@@ -200,7 +200,8 @@ const skillSchema = z.strictObject({
 
 /**
  * The body's bones that plating can ride, by body part (L is the body's left, −x facing −z).
- * The client maps them onto its rig.
+ * The client maps them onto its rig. The collarbones (CH-3d) carry a jacket's shoulders,
+ * so they shrug and roll with the shoulder as worn gear's pads do.
  */
 export const BODY_BONES = [
   'hips',
@@ -209,6 +210,8 @@ export const BODY_BONES = [
   'upperChest',
   'neck',
   'head',
+  'clavicleL',
+  'clavicleR',
   'upperArmL',
   'upperArmR',
   'forearmL',

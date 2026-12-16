@@ -17,6 +17,7 @@ import {
   type ItemRef,
   type PartyResponse,
   type ProfileResponse,
+  BOARDS,
   MARKET,
   type MyMarketResponse,
   type HangarModuleDef,
@@ -47,6 +48,8 @@ import { settings } from '../settings';
 import { StashSaver } from '../stash';
 import { AdminPage } from './admin-page';
 import { FriendsPage } from './friends-page';
+import { LeaderboardsPage } from './leaderboards-page';
+import { fetchBoard, fetchMyRanks } from '../leaderboards';
 import { lastMode, rememberMode, rememberRaid, type GameMode } from './last-raid';
 import {
   ACCENT,
@@ -139,7 +142,8 @@ interface RaidButton {
 /** Party raids already joined from this tab, so coming back to the menu doesn't rejoin one. */
 const joined = new Set<string>();
 
-type Page = 'menu' | 'stash' | 'vendors' | 'market' | 'hangar' | 'admin' | 'friends';
+type Page =
+  'menu' | 'stash' | 'vendors' | 'market' | 'hangar' | 'admin' | 'friends' | 'leaderboards';
 
 /** What you're wearing, for the stash button's tooltip: guns and armor by name. */
 const SHOWN: readonly GearSlot[] = ['primary1', 'primary2', 'sidearm', 'helmet', 'bodyArmor'];
@@ -510,6 +514,17 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     );
   }
   // Dev builds only (T3): the check lets a production build leave the page out.
+  if (page === 'leaderboards') {
+    return (
+      <LeaderboardsPage
+        boards={BOARDS}
+        load={fetchBoard}
+        loadMine={fetchMyRanks}
+        onBack={() => setPage('menu')}
+        bar={bar}
+      />
+    );
+  }
   if (page === 'admin' && import.meta.env.DEV) {
     return (
       <AdminPage
@@ -647,6 +662,13 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       badge: partyRes?.friendRequests ?? 0,
       title: friendsLine(partyRes),
       onClick: () => setPage('friends'),
+    },
+    {
+      id: 'leaderboards',
+      label: 'Rankings',
+      icon: 'leaderboards',
+      title: 'Ranked against everyone, or your friends',
+      onClick: () => setPage('leaderboards'),
     },
   ];
   if (import.meta.env.DEV) {

@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "warehouse-goods",
+  "name": "Warehouse goods",
+  "about": "A warehouse's stock in transit.",
+  "mix": {
+    "tables": {
+      "industrial": 1,
+      "household": 0.7,
+      "electronics": 0.7,
+      "building-materials": 0.3
+    },
+    "each": true
+  }
+}

@@ -450,8 +450,10 @@ describe('prone', () => {
   });
 
   it("can't jump or vault", () => {
-    const { c, run } = setup(makeWorld({ boxes: [aabb(-5, 0, -3.3, 5, 0.9, -3)] }), 0, -2.5);
+    // A meter back: nearer, facing it, there's no room to lie down (CH-5d).
+    const { c, run } = setup(makeWorld({ boxes: [aabb(-5, 0, -3.3, 5, 0.9, -3)] }), 0, -2);
     run(TICK_RATE, input({ prone: true }));
+    expect(c.height).toBeCloseTo(MOVEMENT.proneHeight);
     expect(run(TICK_RATE, input({ prone: true, jump: true }))).toBe(0);
     expect(c.z).toBeGreaterThan(-3);
   });

@@ -27,6 +27,18 @@
     {
       "item": "circular-saw",
       "weight": 1
+    },
+    {
+      "item": "bolt-cutters",
+      "weight": 2.3
+    },
+    {
+      "item": "extension-cord",
+      "weight": 2.7
+    },
+    {
+      "item": "plasma-cutter",
+      "weight": 0.11
     }
   ]
 }

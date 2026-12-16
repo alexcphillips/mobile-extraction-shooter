@@ -12,6 +12,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { itemPortrait } from '../render/item-portrait';
 import { LobbyCharacter } from '../render/lobby-character';
 import { MapOverview } from './map-overview';
+import { IconButton } from './kit';
 import { Icon, type IconName } from './kit/icon';
 import { formatMoney } from './money';
 import { colorOf, tileName } from './raid-screen';
@@ -255,9 +256,7 @@ export function Drawer({
         <header>
           <h2>{title}</h2>
           <span className="raid-spacer" />
-          <button className="lobby-icon-button" aria-label="Close" onClick={onClose}>
-            ×
-          </button>
+          <IconButton icon="close" label="Close" onClick={onClose} />
         </header>
         <div className="lobby-drawer-body">{children}</div>
       </aside>

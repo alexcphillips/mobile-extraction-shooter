@@ -266,7 +266,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [0.97, 1.0, 0.1],
+      "pos": [0.97, 1, 0.1],
       "radius": 0.012,
       "height": 0.22,
       "sides": 6,
@@ -275,7 +275,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [0.92, 1.0, 0.13],
+      "pos": [0.92, 1, 0.13],
       "radius": 0.012,
       "height": 0.2,
       "sides": 6,
@@ -287,10 +287,7 @@
       "id": "loose",
       "pos": [-0.6, 0.94, 0.08],
       "mix": {
-        "tables": {
-          "groceries": 1,
-          "fridge-food": 0.7
-        }
+        "blend": "kitchen"
       },
       "chance": 0.3
     }

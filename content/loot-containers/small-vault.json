@@ -1,7 +1,0 @@
-{
-  "formatVersion": 1,
-  "id": "small-vault",
-  "name": "Small vault",
-  "grid": [3, 2],
-  "loot": { "tables": { "valuables": 1 }, "each": true }
-}

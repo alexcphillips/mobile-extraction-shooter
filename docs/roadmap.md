@@ -15,23 +15,8 @@ Weekly challenges and trading are post-v1.
 - At the end of a session:
   - delete the finished session from this file (keep one line under its milestone only if later sessions depend on what it built);
   - record changed purpose, rules or decisions in the feature's doc, following [README.md](README.md). Don't record values or history.
+- **Every new item stat goes into the item editor in the same session that adds it** *(the user's call)*, so all of it can be configured there.
 - If a session is too big, split it here before starting rather than leaving it half done.
-
-## Milestone A: foundation and performance gate
-
-- 2 finished sessions.
-
-## Milestone B: a raid you can play offline (no server)
-
-- 15 finished sessions.
-
-## Milestone C: the meta loop and server
-
-- 7 finished sessions.
-
-## Milestone D: editors
-
-- 7 finished sessions.
 
 ## Milestone E: content and release
 
@@ -69,11 +54,6 @@ The design is in design.md → AI → Scavs, PMCs and bosses. Scavs and PMCs fir
 - ~~**(AI-7) Enemies face −z on their first tick**~~ Fixed 2026-11-08 (AI-8 → Follow-up), with a wider arc search so the roof throw still works.
 - ~~**Enemies never treat their wounds**~~ (found 2026-11-08: Jug won against every PMC squad in 3 of 6 raids, then bled to death 8–11 minutes in). **The user's call (2026-11-08): no healing.** Jug is meant to be aggressive, not to stop and heal; bleeding out after a big fight is fine.
 
-## Inventory and controls UX (planned 2026-11-08 with the user, from their mobile UI notes)
-Cut at the user's call: valuables going to the vault by themselves, item and ammo cases, and extra vaults from quests (design.md → Inventory and UI → Not doing).
-
-- 7 finished sessions.
-
 ## PC controller (planned 2026-11-08 with the user)
 A PS4 controller (DualShock 4) on a PC browser: raids **and** every menu and inventory action, with no mouse needed. **PC browsers only for now** (Chrome first, then Edge and Firefox); not the phone, not Safari (the user's call, 2026-11-08). The user accepts a common shooter layout, as long as everything the game needs fits. **Stop and call out problems** (too few buttons for an action, something a pad can't reach) instead of quietly working around them. See design.md → Controls → Controller (PC).
 
@@ -104,16 +84,6 @@ A PS4 controller (DualShock 4) on a PC browser: raids **and** every menu and inv
   - Diagnostics added: `input/pad-diagnostics.ts` (pure `diagnose`: no API / blocked by permissions policy or a frame / no pad listed yet / non-standard mapping / ready; `padLog` of connect events, started in main.ts) and `input/pad-test.ts`, a live plain-DOM panel (every pad slot's id, mapping, buttons lit, axes; the input mode and what last switched it; Copy report). Opened from **Settings → Controller → Test controller** (the section now always shows off touch) or `?padtest`. `input/mode.ts` records the cause of each mode switch.
   - New setting `inputPreference` (auto / controller only): with a pad listed, keys and the mouse don't take the mode from it; touch always does, so a phone that synced it stays playable.
   - **Next:** the user's copied report decides the fix (e.g. a fallback map for a non-standard DS4, or a header change).
-
-## Tutorial (planned 2026-11-09 with the user)
-See design.md → Tutorial for the flow and the user's calls (offline before sign-in, nothing kept, a barbed-wire crawl and a bandage, a harmless scav who fires back, a key in his pocket, out through an extraction).
-
-- 3 finished sessions.
-
-## Item editor before the content push (planned 2026-11-09 with the user)
-Before building a lot of content and reworking gun and reticle models. Today's guns have 15–28 parts; detailed ones may reach 60–150, and the model tab was built for one part at a time. Sessions 18 and 18b built the editor; see tech-stack.md → Editors.
-
-- 2 finished sessions.
 
 ## The Hangar (planned 2026-11-07 with the user)
 The design is [hangar.md](hangar.md). The material items and loot tables are the user's.
@@ -165,6 +135,7 @@ Loot buys something that happens in your next raid. The rules, and Manhunt's des
 A five-party beginner map, a tier below Port: an abandoned evacuation point in a business district. Purpose, places and rules: [features/maps/calder.md](features/maps/calder.md). Every session re-runs the generator, passes the overlap check and reads `node scripts/map-report.mjs calder --compare port` before handing over.
 
 - 8 finished sessions (CA-1 to CA-7).
+- [ ] **CA-8. A room off the hotel's upstairs** *(the user's box, to brainstorm with the user first)*: a doorway in the upstairs north wall (`hotel-wall-9`) near x 204, into a big new room beyond it. Agree what the room is for: every room needs a reason, and its program mustn't repeat the hotel's other rooms, then build it in `calder-hotel.mjs`.
 
 ## Map tools (planned 2026-11-12 with the user)
 Tools for building many maps together: faster loops, better-measured layouts, less repetition, fewer tokens. MK-1 to MK-6 are done. The rest land when a map session needs them. **Kit rule: a generator piece written once lives in its map script; written a second time, it moves to `scripts/mapkit/` with a sim test** (tech/editors.md → Map kit). Tool decisions go in tech/editors.md (editor and board) and level-design.md (the report's measures and yardsticks).
@@ -177,8 +148,11 @@ Tools for building many maps together: faster loops, better-measured layouts, le
 - [ ] **MK-9. Make the face check a gate.** Every prefab passes `node scripts/coplanar-faces.mjs --prefabs` (it meets every face at any turn, skips invisible colliders and faces lying against a box, so it replaces `prefab-flicker.mjs`, whose remaining hits are those). Make it a gate in the content test for prefabs, then retire `prefab-flicker.mjs`. Maps and item models still list pairs (see MK-10).
 - [ ] **MK-10. Coplanar faces in the tutorial.** `node scripts/coplanar-faces.mjs --maps` lists flush faces of two colors that tear. Generators pull their own boxes' and cylinders' faces back before writing (mapkit/generated.mjs); the tutorial has no generator, so fix its pairs by hand: walls, prefabs set flush, as Port's container spacing, kitchen run and customs wall were. Port passes.
   - **Read:** tech/editors.md (navigation overlay); MK-4's notes.
-- [ ] **MK-9. Flow runs.** Headless raids (AI-9's runs) with simple player bots (spawn, a POI, an extraction) logging positions, fights and deaths to heatmaps: where fights happen, which routes get used, which areas nobody visits. A pointer, not a verdict: bots don't play like the user.
+- [ ] **MK-11. Flow runs.** Headless raids (AI-9's runs) with simple player bots (spawn, a POI, an extraction) logging positions, fights and deaths to heatmaps: where fights happen, which routes get used, which areas nobody visits. A pointer, not a verdict: bots don't play like the user.
   - **Read:** AI-9's notes (archive); design/ai.md.
+
+- [ ] **MK-12. Extracts you find by sight.** The raid no longer marks extracts in the world (ui.md → Raid HUD), so each must read as an exit from the place itself: a kit in `scripts/mapkit/` of things that belong there (an exit sign, a lit gate, a flare stand, a painted arrow), set by each extraction zone on Port and Calder. Agree the kit and how each kind of extract looks with the user first; a paid or no-backpack exit should look like one.
+  - **Read:** docs/props.md; features/raids.md (Extraction).
 
 **Token habits for map sessions** (in force now; CLAUDE.md's lean-token rule applied to maps): query maps and prefabs with scripts (`map-report`, `prefabs.mjs`, a `node -e` over the JSON), never read a map file; read a map's summary in its design file, then search; one report table per check, not logs; roadmap notes a few lines, detail in the map's design file.
 
@@ -187,17 +161,11 @@ Replace the Quaternius mannequin and clips with our own, **before the real armor
 
 **Our own systems, not the pack's (2026-11-13, the user's call):** our own skeleton in `content/`, our own clip format and player, no GLB, `GLTFLoader` or `AnimationMixer`. Reuse what exists: body pieces are item-model parts made in the **item editor** (palette, budget, faceting), pictures come from **`item-shot.mjs`**, the clip viewer is a tab of the item editor. **The pack stays the default** behind `?body=own` until CH-5 lands legs and stance, so the game is never left in a T-pose.
 
-- 8 finished sessions (CH-1 to CH-3c, CH-3e, CH-3f).
-**Order (the user's call, 2026-12-14):** CH-3g, then CH-3d, then CH-4 onward. The body changes first, so armors are refitted once and clips are authored on the final skeleton.
-- [ ] **CH-3g. Holds and hit zones.** **Fit poses per hold:** add one for every hold that differs (shotgun, long scoped rifle, any other) beside the `akm`, `m9a3` and knife. **The arm spread gets a limit** per armor class, in a test: past it the gear is too wide or the hold changes, never a silent splay. **The sim's arm zones move with the body:** the shoulder points in `sim/hit-zones.ts` (`ARM_CAPSULES`) re-fitted per hold, with a test that fails when the drawn arms and the zones disagree.
-  - **The head zone follows what's drawn** (Claude's suggestion, the user's OK): one head capsule (radius 0.125) serves every character, about a helmet's outline, so a bare skull (about 16 cm wide) is hit by shots that visibly miss it by up to about 4 cm. Size the zone to the skull when bareheaded, and to the helmet's outline when one is worn (a per-helmet value in its item, read by the sim; the helmet's armor then takes those hits). The test that keeps the head inside the zone checks each helmet as well. Re-measure shots to kill.
-  - **Read:** `render/fit-check.ts`; `sim/hit-zones.ts`; `node scripts/anim-check.mjs --spread`.
-- [ ] **CH-3d. Refits** (after CH-3g, so each armor is refitted once, on the final body). The eight older armors and rigs refitted inside the layer envelopes (the `REFIT` list in `fit-check.test.ts`); the scav jacket plating refitted to the CH-3b body and inside the armor envelope; a PMC outfit to wear the kit; **the plate carriers less of a flat slab** (the user's call, 2026-12-14: more effort into the models): shoulder pads (on the collarbones: props.md → Worn gear), a cummerbund that shows, pouch flaps standing proud, still inside the envelopes; the support arm's 2.5 cm on the outer rig pouch at the low ready, if a hold or pouch tweak clears it. No look approval needed (the user approved CH-3's on 2026-11-13).
-  - **Read:** props.md → Fitting worn gear and The body; `node scripts/anim-check.mjs --fit --each`.
-- [ ] **CH-4. Animation tools for Claude.** Cycles (walk, run, crawl) come from a gait generator with a few numbers (stride, cadence, bounce, arm swing, lean), mirrored left to right. `scripts/anim-shot.mjs <clip>` (on item-shot's page) renders a filmstrip (frames across the clip, side and front, ground line) and foot and hand trails; the body sheet takes a clip as well as a pose. `anim-check` prints a table: foot slide while planted, feet through the floor, hands off the grip or magazine, joint limits, arm spread, the jump at the loop seam. **`anim-check --head`** measures where each clip carries the head and writes the sim's head-offset table (`HEAD_MOVING` and the crouch numbers in `sim/hit-zones.ts`, hand-measured from the pack today), with a test that fails when clips and table disagree, so hits and the drawn head stay matched. **`anim-check --fit --pairs`:** every body armor × rig (× backpack, overnight) in every fit pose, as proof the layer envelopes hold; a failing pair is a piece outside its envelope, fixed in that piece. Settle whether armored rigs (`sabre-armored-rig`, `talon-plate-rig`, `armored-chest-rig`) may be worn with body armor; if so, which layer they take. **The user's viewer** (an item editor tab): pick a clip, a kit and a gun; play, scrub, speed, orbit. No sliders or key editing.
-- [ ] **CH-5. Legs and stance, and the switch.** Idle, walk, run, sprint; crouch idle and walk (**the sim's crouch lowered to about 1.1 m with it**, the user's call 2026-11-13); prone idle and crawl; jump; vault; death. Regenerate the head table. Our body becomes the default (lobby, raid, item editor's fit view); the pack stays behind `?body=pack` for comparing.
-- [ ] **CH-6. Upper-body actions,** played over any stance: aim and low ready, reload per gun class, knife ready and slash, grenade throw, each med, packing mags, the magazine check (the gun's `checking`, already in other players' view; the body shows nothing for it until this clip). Recoil, hands on the gun (IK) and turning to the aim stay in code. No animations for searching, levers or anything else that tells another player nothing. **The gun hold was retuned in CH-1** (sights at the eye, butt in the shoulder; tech/overview.md → Characters); knife ready, slash and empty hands are code poses there too, with the sim's arm zones per hold; left here: the hands' turns on the gun and knife (`HANDS`, once CH-2 has hands to judge). Re-measure shots to kill after any hold change.
-- [ ] **CH-7. Drop the pack.** Remove `mannequin.glb`, `scripts/build-character.mjs`, the GLB loading, the `@gltf-transform` and `meshoptimizer` dependencies if nothing else uses them, and update the docs.
+- 21 finished sessions (CH-1 to CH-6c).
+**Order (the user's call, 2026-12-14):** CH-5 onward, so clips are authored on the final skeleton.
+**CH-6, upper-body actions,** played over any stance, split by what tells another player most (the user's call): reloads, then meds, then the hold, then the knife and throw. Recoil, hands on the gun (IK) and turning to the aim stay in code. No animations for searching, packing mags, levers or anything else another player doesn't see (`net/view.ts` decides what they see). **The gun hold was retuned in CH-1** (sights at the eye, butt in the shoulder; tech/overview.md → Characters); knife ready, slash and empty hands are code poses there too; the hold is shaped by keys over the look (`content/holds`); each gun's arm zones are its own, drawn at each aim and pitch (`sim/zone-table.ts`). After any hold change: `node scripts/anim-check.mjs --zones`, then re-measure shots to kill.
+- [ ] **CH-6d. Knife and grenade.** Knife ready and slash, and the grenade throw. Also the hands' turns on the gun and knife (`HANDS` in `render/skeleton-pose.ts`).
+- [ ] **CH-7. Drop the pack.** Remove `mannequin.glb`, `scripts/build-character.mjs`, the GLB loading, the `@gltf-transform` and `meshoptimizer` dependencies if nothing else uses them, and update the docs. `/perf` and the map view (`dev/map-view.ts`) still draw the pack's mannequin: move them to our body first, so perf's character cost is ours.
 
 ## Port (planned 2026-11-25 with the user)
 The big six-party map, built as the user's reference image is (its eleven places, buildings, roads, lots, grass and coast) by `scripts/gen-port.mjs`. Purpose and rules: [features/maps/port.md](features/maps/port.md). Built so far: the whole layout as massing, the cargo ship's, the break-bulk berth's (shed, stevedores' tower, grounds), the Main Warehouse's, the Customs Office's, the Harbor Offices' and the Shipyard Workshop's insides, the Container Yard, the Fuel Depot, the Worker Barracks, the Maintenance Facility, the Storage Sheds and the North Checkpoint, the boardable cargo ship, the moored ship, cranes, woods, the image's vehicles and cargo, the harbor dock, the south road's quay, the in-between, each area dressed on purpose in its own builder, spawns with their cover, the image's four extractions, and two conditional ones (the paid Boat, the no-backpack Rail Tunnel). Every session re-runs the generator, passes the overlap check, reads `node scripts/map-report.mjs port`, and checks its changes on an overlay of the image before handing over.
@@ -217,49 +185,16 @@ The big six-party map, built as the user's reference image is (its eleven places
 
 Then the user: final extractions.
 
-## Port notes (planned 2026-12-10 with the user)
-The user's play-test notes in `content/notes/port.json`, by session; each session lists its note ids (without `note-`). Query them with `node -e`, and delete each note from the file when it's done.
-
-
 ## Port quality pass (planned 2026-12-14 with the user)
 A side-by-side check found Port behind Calder, the newer map: it fails the voids check, its outdoor ground between buildings is bare, it has AI-reachable perches and big drops Calder doesn't, and it draws about twice the triangles in view. Port is the yardstick other maps are measured against (level-design.md → Map report), so it's fixed first and then measured again. Every session follows the Port section's rules (re-run the generator, overlap check, `map-report port`), and diffs the user's hand edits before re-running a builder.
 
 **Baseline** (Port / Calder): voids 61 cracks and 27 leaks / 0 (by the old check: 13 of those cracks were handrail bars, thin strips and exact seams it now passes, and 11 container gaps and the 27 slipway leaks are now kept on purpose in `voids-keep.json`); exposed ground on runs over 40 m 29.2k m² (9.5% of the map) / 3.6k m² (2%); longest run 193 m / 87 m, with 11 of Port's 26 areas over 100 m; AI perches 50 / 0; drops over 3.9 m 73 / 0; triangles in view p95 943k / 478k; draw calls p95 157 / 107. Overlaps, fake cover and floating props were clean on both.
 
-- [ ] **PQ-2. Perches and drops.** Go through `map-report port --detail`'s AI perches and drops over 3.9 m against level-design.md's PvP rules (no unanswerable power positions; several ways up or a counter). For each one: fix it (a rail, a solid edge, another way up) or record why it stays in features/maps/port.md.
-  - **Read:** level-design.md → Principles and Review checklist.
 - [ ] **PQ-3. Open ground, inland.** Building Site, Substation, Radio Hut, Customs Office (the forecourt), Car Park, Back Lane and North Checkpoint: the longest exposed runs and the most exposed ground. First a plan sheet per area for the user (what goes where and why); place nothing until it's approved. Then place things that belong to each place, by area. No random scatter, no lone blockers, no portacabins. **Target** (agree it with the user at the start): no exposed run over about 100 m unless the place calls for it, with the reason recorded.
   - **Read:** level-design.md (the open-ground check); exteriors.md; `node scripts/map-report.mjs port --zone <area>` before and after.
 - [ ] **PQ-4. Open ground, waterfront and industrial.** Fuel Depot (the apron between the cold store and the tanks), Container Yard, Coast Guard, Cash Van, Trawler and Marina, the same way as PQ-3. A quay edge or the water side may stay open on purpose: record why.
 - [ ] **PQ-5. Draw cost.** Port's railings are hundreds of raw-box posts and bars spread across builders. Move them into one railing piece in `scripts/mapkit/` (the kit rule) that merges well, then measure triangles and draw calls in view again. Name the unnamed parts generators write (thousands on Port, a few on Calder) so the editor and the checks can point at them. This is PT-11's performance part; PT-11 keeps palette and finish.
 - [ ] **PQ-6. The quality check, again.** Re-run the comparison on both maps and give the user one table against the baseline above: `map-overlaps`, `map-fake-cover`, `map-floating`, `map-voids`, `map-facings` and `coplanar-faces --maps` on both maps, plus `map-report calder --compare port` with Port's per-area rows. Use the same street-level and overhead shots as the first check (`map-shot.mjs`: Port over 330,260,520→330,0,200; Customs 240,2,140→200,2,95; Building Site 60,2,220→110,1,170; Substation 110,2,70→60,2,35; Fuel Depot from the air 250,45,60→290,0,140; Calder over 210,230,480→210,0,200; Pharmacy 90,2,140→64,2,111). Then settle with the user whether Port stays the only yardstick, and record the decision in level-design.md → Map report.
-
-## Breath, weight and stamina (planned 2026-11-11 with the user)
-Aim sway makes careful shots frustrating (design/combat.md → Sights move). **Sprint speed stays 6 m/s** (the user's call). **Weight slows players only, never enemies** (the user's call). Every number below is a first guess.
-
-- 4 finished sessions.
-
-## Gear stats and hit zones (proposed 2026-11-11 by the user, design to confirm before building)
-- All 5 sessions finished, (git log).
-
-**Every new stat goes into the item editor in the same session that adds it** (the user's note, 2026-11-12), so all of it can be configured there.
-
-## Magazines as items (planned 2026-11-12 with the user)
-Reverses "packing rounds into magazines, multiple mags" being out (design/overview.md): the user wants it because it's fun, and it makes rigs worth their slots. Loose rounds stay as what you pack from. Every number below is a first guess. Each session puts its new stats in the item editor.
-
-- 4 finished sessions; none open.
-
-## Stocks and weapon footprints (planned 2026-11-12 with the user)
-A gun's grid size follows its state, and stocks become parts you swap. Each change is set per item in the item editor; many attachments change nothing. **Saved stashes that no longer fit get a migration**: prod is no longer wiped (the user's call).
-
-- 2 finished sessions; none left.
-
-## Pain and tremors (planned 2026-11-12 with the user)
-Painkillers hiding it come with Painkillers and injectors (below).
-
-- 1 finished session; none open.
-
-**No suppression effects** (near misses blurring or muffling): dropped by the user, 2026-11-12. **Enemies get no headset hearing**: the cough's range does the job (the user's OK).
 
 ## Painkillers and injectors (planned 2026-11-12 with the user)
 Consumables that give **timed effects**: painkillers hide pain, injectors boost (or cost) something for a while. They go in the sim (`packages/shared`), so the raid server runs them. The Hangar's rule holds: only items change your character, and only in a raid (hangar.md). Each session puts its new stats in the item editor. Sessions after PK-1 are a first cut; PK-1 may reshape them.
@@ -314,6 +249,7 @@ The user's brief: **a few dollars** for extra vault squares, an extra stash page
 Every vendor's six-quest chain is written (QC-1 to QC-6). Rules: features/vendors-and-quests.md (Quests, Quest chains, Objectives). Quests are rewritten in place, never migrated.
 
 - [ ] **Category pages (cases) as quest rewards** (the user's call): a reward that unlocks one case, one per kind. Guns, Ammo and Meds exist; add Materials, Documents and Treasures (which item categories each takes is to settle with the user), then the rewards. The pages, their checks and auto sort exist (hangar.md → Stash); `categoryPages` in shared profile.ts returns none until a reward sets them. **Read:** hangar.md → The modules, Sizes.
+- [ ] **Map names in objective text:** shared `objectiveText` writes map ids as words ("on calder", "on port"), not the map's name (Port Sterling); give it the raids' display names so the Quests tab, the raid's Quests tab and the editors read right.
 - [ ] **The stash's + explains cases** (the user's ask): tapping the + by the stash tabs opens a modal on what cases are (one per kind, from quest rewards) and which you have, with the way to more stash rows (the Stash module in the Hangar). **Read:** hangar.md → The modules.
 
 ## Attachments from the user's list (planned with the user)
@@ -339,72 +275,34 @@ The rules: [features/monitoring.md](features/monitoring.md). Each builds on the 
 - Inventory icons drawn from item models (left out of session 18b).
 
 ## Loot balance (planned 2026-12-14 with the user)
-A short run, closed when done: a check that catches bad items and tables, then fixing what it finds. Rules go into [features/looting.md](features/looting.md). Order: LB-1 first, LB-5 last (table changes move the weights); LB-2 whenever the user has placed the boxes. The last session deletes this section.
+A short run, closed when done: a check that catches bad items and tables, then fixing what it finds. Rules go into [features/looting.md](features/looting.md). `node scripts/loot-check.mjs` finds the problems. LB-5 goes last (table and blend changes move the weights); LB-2 whenever the user has placed the boxes. The last session deletes this section.
 
-- [ ] **LB-1. The loot check.** a new script in scripts, `loot-check.mjs`, on the compiled live maps (port, calder) like `loot-report.mjs`. Bodies count too (the report leaves them out). **Errors** (exit non-zero) mean something is certainly wrong:
-  - an item no table holds;
-  - an item no live map can roll;
-  - a table nothing rolls;
-  - a table rolled often but with too few items (`fridge-food` and `fridge-home` have 3);
-  - within one rarity in a table, a pricier item weighted above a cheaper one (looting.md → Decisions; `protein-power` was the example).
-
-  **Warnings:**
-  - an item far above or below its rarity's median;
-  - one item taking a big share of a container's rolls;
-  - an item category's share of a map's loot outside its intended band.
-
-  Intent lives in a keep file beside it, `loot-check-keep.json`, each entry with its reason:
-  - each item category's volume band, as a share of a map's loot (Household bulk, Medical item scarce, Craftwork rare). The bands can differ by map: Port is industrial, Calder isn't;
-  - items allowed one spot (mythics);
-  - items kept off Calder on purpose.
-
-  Loose-only placement (mythic valuables, high-tier paintings) is already enforced by `loot-rules.test.mjs`; don't repeat it here.
-
-  Thresholds go in the script header. Add a test that proves each error fires. Then add a CLAUDE.md standing rule (run it after adding or changing an item, table or container, and fix its errors) and a looting.md rule.
-- [ ] **LB-2. Mythic loose spots from the user's boxes.** **Remind the user first:** place a box on each map where a mythic should lie, id `loot-<what>` (`loot-slow-cooker`, `loot-red-paintings`; not `todo-`, which means a prop request). Then for each box: a loose spot rolling the right table (`mythic-household`, `mythic-paintings`…), `oneOf` across boxes with the same id. Fold them into the map's loot script (`port-loot.mjs`, `calder-loot.mjs`) so a re-run keeps them, then remove the boxes. Run the overlap check and `loot-check`; every never-rolled mythic must now roll.
-- [ ] **LB-3. Tables that are too small.** For each table `loot-check` flags (`fridge-food`, `fridge-home`, `bar`, `contraband`, `marine-kit`, `hydraulics`, `port-fuel`, `computer-parts-highend`; `till` is cash on purpose), count existing items that belong there. Recommend one of three per table: add them, make a new item, or keep it small with a reason in the keep file. The fridge is already split: `fridge-parts` holds the refrigerant and control board, so the food tables need only food and drink.
-- [ ] **LB-4. Containers that should split.** Find tables so broad that a search reads as random (`industrial` has 50 items, `household` 26) and container kinds that roll the same thing under two looks. First case: `toolbox` and `tool-cabinet` both roll mostly `hand-tools`. Proposed: the toolbox holds hand tools and consumables; the standing tool chest holds power tools and machine parts, never empty, a better find. Agree the splits with the user before changing content.
-- [ ] **LB-5. Weight review.** Work through the warnings left after LB-3 and LB-4. Fix each one or add it to the keep file with a reason. Known: `thermobrew` (2.8× the uncommon median, mostly from `household`), `ram-stick` (8×), `black-gold-coffee-beans` (6.6×), `ssd`, `gold-watch` (in 10 tables); low: the medical, lab and fancy-food items, `port-fuel`. Also `dehumidifier` vs `portable-dehumidifier` (merge or make them look clearly different), and rename `protein-power` to `protein-powder`.
+- [ ] **LB-2. Mythic loose spots from the user's boxes.** Calder's hotel is done (the command room's `mythic-intel` and `all-paintings` spots). **Remind the user:** place a box where a mythic should lie, id `loot-<what>` (`loot-slow-cooker`, `loot-red-paintings`; not `todo-`, which means a prop request), on Port and anywhere else on Calder; and pick new places for loose `gold-bar` spots (the hotel's was taken out; its table waits in the keep file). Then for each box: a loose spot rolling the right table (`mythic-household`, `mythic-paintings` for a red-painting jackpot, `all-paintings`…; a painting against a wall with `lean`), `oneOf` across boxes with the same id. Fold them into the map's loot script (`port-loot.mjs`, `calder-loot.mjs`) so a re-run keeps them, then remove the boxes. Set each new spot's chance against the map's `rarity-targets` (a mythic-only spot is a long shot; Calder's mythics are under its band, Port's are near the top of its), not on its own. Run the overlap check and `loot-check`; every never-rolled mythic must now roll, and its LB-2 keep entries go.
+- [ ] **LB-5. Weight review.** Work through `loot-check`'s `median` warnings with the user: fix each, or keep it with a reason. Keep each map inside its `rarity-targets`. Within a rarity a cheaper item is never less likely, so a cheap item that's too common can't be cut below the pricier ones beside it: take it out of a busy table instead, or keep it. Also `dehumidifier` vs `portable-dehumidifier` (merge or make them look clearly different), and rename `protein-power` to `protein-powder`.
 
 ## UI rework (planned 2026-12-14 with the user)
 The aim: one house style across every screen (it reads as two games now: the main menu's style, and plain "Back"-button pages for vendors, market and hangar) and screens that work on a phone held sideways. System first, then screens, one at a time; never a big-bang rewrite. Every session checks its screens with the `look` skill on phone (`--phone`) and PC, before and after, and changes no game rules. The conventions live in [ui.md](ui.md); read it at the start of every session.
 
-- [ ] **UI-7. Hangar and quests.** The hangar puts help paragraphs where "what do I still need" belongs; lead with the missing parts and how many you have, make Build's state plain. The same pass on the quests page.
-- [ ] **UI-8. Market.** Browse, sell and my listings (already on the kit's tab bar) with the shared chip row; the locked state ("opens at level 3") and empty state from `ui.md`. Its `(max-width: 560px)` query becomes a named breakpoint (drop the keep entry).
-- [ ] **UI-9. Raid results and item details.** `results.tsx` and `item-details.tsx` are the two biggest screens outside the raid; put both in the house style and fit the results on one phone screen where the user can see what they brought out and what they lost. Settle the banner and big numbers on the type scale and the `(max-width: 640px)` queries on named breakpoints, and drop their ui-check keep entries.
-- [ ] **UI-10. Social and settings.** Friends, party strip, lobby, settings (as a Modal, not a page: ui.md, Top bar), controls and layout settings in the house style, and the sign-in screen's title on the type scale (drop its ui-check keep entry).
-- [ ] **UI-11. The raid HUD.** Evaluate, brainstorm with the user, then rework. The rule *(user's call)*: Tarkov's harshness, no arcade-shooter UI. Never hit markers, damage numbers, kill confirmations, player or enemy pings, 3D overlays or markers on people, places or loot in the world; the player reads fights from the world and learns what happened afterwards (the death log, the results). Start by listing everything `raid-screen.tsx` and the HUD draw in a raid, on phone and PC, and sort each into keep, cut or rethink against that rule and the house style; agree the list with the user before changing anything. Touch controls stay where players' layouts put them (`layout-settings.tsx`). Phone frame time must not get worse: no per-frame allocation or layout thrash in HUD updates. Put the HUD's rules in `styles/hud.css` on the tokens and remove their `ui-check: off` markers. Write the rule and the HUD's patterns into `ui.md`. *Done when* the agreed changes are in and a raid on phone and PC shows nothing the rule forbids.
-- [ ] **UI-12. Leaderboards: design the page.** A screen for ranked boards (richest, K/D, extracts, survival rate and the like). The session designs the page and its contract, not which boards ship or how each is scored. Mock it on phone and PC for the user before building: a tab or chip per board, the period (all time, this wipe, this week), friends or everyone, the top rows, and your own row pinned when you're off the page; a board that has no data yet shows a clear empty state. Agree the contract with the user: a board is an id, a title, how its value is shown (money, ratio, count, percent) and a minimum (raids played, say) before a ratio board lists you, so one lucky raid can't top it.
-- [ ] **UI-13. Leaderboards: build it end to end.** Build the agreed page against a real server route so it's tested end to end, with two or three boards from data the server already has (`raids` outcomes for extracts and survival rate, `worth.ts` for wealth); K/D only if the server records kills, otherwise the board is defined and shows its empty state. Rules: rank only from what the server trusts (raids run on the raid server, not values the client sent), and don't scan every raid per view: keep ranks in a table updated when a raid ends and read the top rows plus the viewer's row. A test seeds accounts and checks the order, ties, the minimum and the viewer's row. Write the board rules into a new feature doc, `leaderboards.md`. *Done when* a seeded dev database shows every board on phone and PC.
-
-## Lighting (planned 2026-12-14 with the user)
-Today nothing is lit: faces are shaded by which way they point (`shade.ts`; map chunks baked on the CPU with `bakedMaterial`, instanced props, doors and characters on the GPU with `shadedMaterial`, characters adding a key light from the camera's left). These sessions give a real sun and depth at almost no frame cost; blob shadows under characters were left out (the user's call: not worth it).
-
-- [ ] **LT-1. Sun and sky light.** Replace the fixed shade with one sun direction and a sky term per face, the same formula in `shade.ts` (CPU, map chunks) and the shaded material (GPU), so the map, props, characters and items are lit alike. The sun's direction and colors are per map in content (no time of day). Keep the facet contrast the item and prop styles depend on: compare item portraits and a map shot before and after. No new draw calls, nothing allocated per frame.
-  - **Read:** `render/shade.ts`, `render/material.ts`; props.md → Worn gear (the key light); exteriors.md (map shots).
-- [ ] **LT-2. Shadows and occlusion baked into the map.** At chunk build time, darken vertex colors where the sun is blocked (under roofs, overhangs, in building interiors and at wall bases) and where the sky is hidden (ambient occlusion in corners), with a ray test against the map's own geometry. Instanced props are not in the merged chunks, so they get a per-instance shade from where they stand (indoors or under cover is darker). Free in game; it only adds build time, which is measured and kept small. Characters indoors take the same darkness from where they stand, so they don't glow in a dark room.
-  - **Read:** `render/map.ts` (`buildChunks`); LT-1's formula.
-- [ ] **LT-3. Measure real-time shadows and lights before deciding.** On the perf page, add URL knobs: `shadows` (a sun shadow map over a small area round the player, map size and distance as knobs) and `lights` (a fixed pool of point lights, as muzzle flashes and lamps would use, so shaders never recompile). Record the frame time each adds next to the baseline, then decide with the user whether either goes in. The bar is the phone frame budget, not the desktop.
-  - **Read:** `perf/params.ts`, `perf/index.ts`.
+- All sessions finished; the conventions are in [ui.md](ui.md).
 
 ## Performance and size (planned 2026-12-14 with the user)
 Numbers first, then budgets, then tests that hold them, then the real devices' numbers. The raid server's cost per tick is coop.md's (C10's benchmark), not this section's. Budgets live in one JSON file the checks read; a new feature doc (features/performance.md, from the template) holds why each budget exists and what to do when one is broken, never the numbers.
 
 **Found while planning:** every item and prefab is bundled into one script the client loads at startup (about 10 MB raw, 1.3 MB gzipped, in the last build), so the lobby parses every prefab and a raid parses every item model whether it needs them or not.
 
-- [ ] **PF-1. Measure what we have.** A new perf report script (Playwright, like map-shot) that opens each live map's raid on fixed camera spots (spawns, the busiest place, the widest view) with the full AI count and reports, per spot: draw calls, triangles, geometry count and GPU memory estimate, JS heap, garbage collections over a scripted minute of play, and frame time (as a relative number: the Mac isn't the phone). Also: the build's files by size (raw and gzipped), time to the lobby and to a raid's first frame, each map's download (map JSON, nav), and a character in the heaviest kit (body, six worn pieces, gun: triangles, one draw call). One short table per map. Then set the budgets with the user from what it shows.
-  - **Read:** `debug/stats.ts` (the draws and tris it already shows), `perf/`, `render/map.ts`; props.md (frame rules); `item-editor/budget.ts`.
 - [ ] **PF-2. Download and startup.** Split content by what a screen needs: the lobby loads item data and icons but no prefab or item models; a raid loads its own map's prefabs and the models it can show; content the server bundles is unaffected. Drop the pack's mannequin.glb with CH-7. Measure time to the lobby and to a raid before and after.
-  - **Read:** PF-1's table; the client's content loader (`content.ts`); `scripts/bundle-content.mjs` (the server's side, which stays whole).
-- [ ] **PF-3. Budgets as tests.** Checks that fail the build: the largest script and the total download (gzipped), each live map's worst draw calls and triangles from PF-1's spots, every item model and worn piece under its triangle budget, the heaviest kit's triangles, and no garbage collection during a scripted minute of a raid (allocation in hot loops). Map generators print the map's numbers beside the overlap check; a map change that breaks its budget says which chunk.
-  - **Read:** PF-1's script and budgets file.
+  - **Read:** a run of `scripts/perf-report.mjs`; the client's content loader (`content.ts`); `scripts/bundle-content.mjs` (the server's side, which stays whole).
+- [ ] **PF-3b. Allocation under budget.** `perf-report.mjs --build` fails on allocation (Calder 77–81 KB a frame against 20, now that a frame is a phone's; Port not yet run this way) and on long frames. `perf-report.mjs --maps port --alloc` lists where; what's left in the sim is fractions boxed across small function calls (`walk`, `groundAt`, the AI's `behave` and `look`), spread thin (`scripts/raid-bench/alloc-profile.mjs`), and inside three, `projectObject` and the built-in sort's work arrays. Then make "no collection in the minute" a check before a deploy.
+  - **Read:** `scripts/perf-report.mjs`; features/rendering-and-performance.md → Rules.
 - [ ] **PF-4. Numbers from real devices.** Every raid reports, with its result: device and build, frame time (median, 95th percentile, frames over 50 ms), the worst minute and where the player stood, JS heap peak, and resolution scale. A board page by device and map, and a morning report line when a build's frame times get worse. Ties into Monitoring (MO-1 reports context loss and crashes, which on iPhone are mostly memory).
   - **Read:** features/monitoring.md; features/admin-board.md.
+- [ ] **PF-7. Indexed chunks.** If the raid's memory is over budget (`perf-report.mjs --build`). Box faces drawn as 4 shared vertices with an index instead of 6: about a fifth less vertex memory. The bake's face splits, sealed runs, detail mark and per-vertex file all assume whole triangles, so they change with it.
+  - **Read:** a run of `scripts/perf-report.mjs`; `render/geometry.ts`, `render/map.ts`, `render/light-bake.ts` (the file and `applyBake`).
+- [ ] **PF-8. Detail by distance.** If far views or a full raid's characters go over the budgets. Distant characters drawn from a cheaper body; a draw-distance choice in the graphics setting for weak phones. Keep what a player can hide behind or be seen past: a prop left out far away must not change who can see whom.
+  - **Read:** a run of `scripts/perf-report.mjs`; `render/map.ts`, `render/character-body.ts`, the graphics setting.
 
 ## Tools for Claude (planned 2026-12-14 with the user)
-Tools that let a session check its own work, find the right script and measure what it can't feel. A tool only helps if sessions know it exists: each one lands with a line in CLAUDE.md saying when to run it. The raid server's cost per tick is already measured (`scripts/raid-bench`, MO-2), so it isn't here. `scripts/check.mjs` is where new checks plug in. TL-3 is the big one.
-- [ ] **TL-3. Bot raids that report numbers.** A headless run of N seeded raids per map, built on raid-bench's raid (sim only, no rendering), with scripted players who play a raid: spawn, loot toward a goal, fight, extract. It reports one table per map: time to first contact, where fights happen (grid heat map as a PNG over the map's plan), survival and extract rates by spawn, loot value extracted, deaths by cause, AI kills and deaths by AI type, and spawns that see each other early. `--compare <git ref>` runs both and shows the change. This is how a session judges an AI or map change it can't play: it supports level-design.md's PvP fairness checks and the no-mercy AI. *Done when* a deliberately unfair spawn on Port shows in the report, and an AI aim change shows up as a change in deaths per raid.
-  - **Read:** `scripts/raid-bench/common.mjs` and `raid.ts`; `scripts/spawn-fairness.mjs`; level-design.md → Reviewing a POI.
+Tools that let a session check its own work, find the right script and measure what it can't feel. A tool only helps if sessions know it exists: each one lands with a line in CLAUDE.md saying when to run it. The raid server's cost per tick is already measured (`scripts/raid-bench`, MO-2), so it isn't here. `scripts/check.mjs` is where new checks plug in.
 
 ## Open questions
 - **Container search time** (session 10): Tarkov reveals a container's items one by one. Not designed; containers open instantly for now.

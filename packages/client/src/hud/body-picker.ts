@@ -158,12 +158,12 @@ export class BodyPicker {
       this.options.set(z, opts);
       const hp = h.hp[z]!;
       const max = HEALTH.maxHp[z]!;
-      const status = h.bleeding[z] ? '🩸 ' : hp <= 0 ? '💔 ' : '';
+      const status = h.bleeding[z] ? ' · bleeding' : hp <= 0 ? ' · broken' : '';
       const med = opts[0] ? medDef(items, opts[0].item).name : '';
       const key = `${hp | 0} ${status} ${med} ${opts.length}`;
       if (b.dataset.key === key) continue;
       b.dataset.key = key;
-      b.children[0]!.textContent = `${status}${LABELS[z]}`;
+      b.children[0]!.textContent = `${LABELS[z]}${status}`;
       b.children[1]!.textContent = `${Math.ceil(hp)}/${max}`;
       b.children[2]!.textContent = med
         ? opts.length > 1

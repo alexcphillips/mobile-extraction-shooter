@@ -12,6 +12,7 @@ import type { CollisionWorld } from '../world/collision-world';
 import { QUICK_GRIDS, carriedGrid, heldWeapon } from './gear';
 import { loadKind, reachableItem, stowRoundsFor, takeRounds, type ItemRef } from './looting';
 import type { Character, PlayerInput, SimState } from './state';
+import { unset } from './unset';
 import { createWeaponStats, loadedAmmo, weaponStats, type WeaponState } from './weapons';
 
 /**
@@ -297,7 +298,7 @@ function begin(c: Character, p: Packing): void {
 
 /** Stops packing, keeping what's done. */
 export function stopPacking(c: Character): void {
-  delete c.packing;
+  unset(c, 'packing');
 }
 
 /**

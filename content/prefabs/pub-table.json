@@ -135,11 +135,7 @@
       "id": "loose",
       "pos": [-0.08, 0.78, 0.12],
       "mix": {
-        "tables": {
-          "bar": 1,
-          "groceries": 0.6,
-          "personal-kit": 0.4
-        }
+        "blend": "pub-table"
       },
       "chance": 0.3
     }

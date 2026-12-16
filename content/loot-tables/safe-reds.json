@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "safe-reds",
+  "name": "Safe reds (the only mythics a safe may hold)",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "gold-bar",
+      "weight": 3
+    },
+    {
+      "item": "jade-dragon",
+      "weight": 1
+    }
+  ]
+}

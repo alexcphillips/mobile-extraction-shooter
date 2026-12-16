@@ -218,10 +218,7 @@
       "id": "loose",
       "pos": [0.25, 1, 0.05],
       "mix": {
-        "tables": {
-          "port-fuel": 1,
-          "hand-tools": 0.6
-        }
+        "blend": "fuel-store"
       },
       "chance": 0.5
     }

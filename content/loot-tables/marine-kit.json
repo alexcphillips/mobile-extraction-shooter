@@ -31,6 +31,10 @@
     {
       "item": "carbon-fiber-laminate",
       "weight": 0.04
+    },
+    {
+      "item": "survey-map-collection",
+      "weight": 1.2
     }
   ]
 }

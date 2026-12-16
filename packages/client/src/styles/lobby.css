@@ -634,7 +634,7 @@
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--cell-bg);
+  background: var(--panel);
 }
 
 .lobby-drawer.left {
@@ -651,18 +651,19 @@
   animation: lobby-slide-right 0.18s ease-out;
 }
 
+/* The drawer's head: its title as a page title, and the kit's close button. */
 .lobby-drawer > header {
   display: flex;
   align-items: center;
-  padding: 10px 12px 10px 16px;
+  padding: 6px 8px 6px 16px;
   border-bottom: 1px solid var(--line);
 }
 
 .lobby-drawer h2 {
   margin: 0;
-  font-size: var(--fs-body);
+  font-size: var(--fs-title);
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -678,19 +679,6 @@
 
 .lobby-drawer .party {
   width: 100%;
-}
-
-.lobby-drawer .party-row {
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.lobby-drawer .party-members {
-  flex-direction: column;
-}
-
-.lobby-drawer .party-row .raid-spacer {
-  display: none;
 }
 
 .lobby-modes {

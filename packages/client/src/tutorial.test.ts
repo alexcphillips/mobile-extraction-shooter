@@ -25,6 +25,7 @@ import {
   loadEnemies,
   loadItems,
   loadLootTables,
+  loadLootBlends,
   loadMap,
   loadRaid,
   loadStartingKit,
@@ -73,7 +74,7 @@ function setup() {
   const player = spawnCharacter(state, world, spawn.x, spawn.z, spawn.yaw, spawn.y + 0.5);
   player.gear = structuredClone(newProfile(items, loadStartingKit(tutorial.kit)).gear);
   markBrought(player);
-  rollLootSpawns(state, map, items, tables);
+  rollLootSpawns(state, map, items, tables, loadLootBlends());
   startRaid(state, map, raid.duration);
   openExtractions(state, player, spawn);
   startEnemies(state, world, map, items, { types, loadouts, tables, patrols });

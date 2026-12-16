@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { ContentFormat } from './format';
-import { idSchema, lootMixSchema } from './schema';
+import { idSchema, lootRefSchema } from './schema';
 
 /*
  * Loot containers (content/loot-containers/<id>.json), from session 10: the kinds of desk,
@@ -21,7 +21,12 @@ export const lootContainerSchema = z.strictObject({
   /** The size inside, [width, height] in cells. */
   grid: z.tuple([cells, cells]),
   /** What one is filled from when it names no loot of its own. */
-  loot: lootMixSchema.optional(),
+  loot: lootRefSchema.optional(),
+  /**
+   * The most of its picks that may come up empty, a share in [0, 1), whatever loot it rolls:
+   * a kind players should rarely find bare (a toolbox) caps what a place may set.
+   */
+  maxEmpty: z.number().min(0).lt(1).optional(),
 });
 
 export type LootContainerDef = z.infer<typeof lootContainerSchema>;

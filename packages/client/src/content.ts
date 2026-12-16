@@ -1,6 +1,8 @@
 import {
   BODY_FORMAT,
   fits,
+  ACTION_FORMAT,
+  MED_ACTION_FORMAT,
   CLIP_FORMAT,
   SKELETON_FORMAT,
   containerMix,
@@ -9,12 +11,15 @@ import {
   ITEM_FORMAT,
   LOADOUT_FORMAT,
   LOOT_CONTAINER_FORMAT,
+  LOOT_BLEND_FORMAT,
   LOOT_TABLE_FORMAT,
   MAP_FORMAT,
   PREFAB_FORMAT,
   QUEST_FORMAT,
   loadContent,
   type BodyDef,
+  type ActionDef,
+  type MedActionDef,
   type ClipDef,
   type SkeletonDef,
   RAID_FORMAT,
@@ -29,7 +34,10 @@ import {
   checkEnemies,
   checkEnemyLoot,
   checkItems,
+  checkLootBlends,
   checkLootTables,
+  resolveMix,
+  type LootBlends,
   checkQuests,
   checkVendors,
   checkProfile,
@@ -96,6 +104,10 @@ const lootContainerFiles = import.meta.glob<unknown>('../../../content/loot-cont
   eager: true,
   import: 'default',
 });
+const lootBlendFiles = import.meta.glob<unknown>('../../../content/loot-blends/*.json', {
+  eager: true,
+  import: 'default',
+});
 const lootTableFiles = import.meta.glob<unknown>('../../../content/loot-tables/*.json', {
   eager: true,
   import: 'default',
@@ -139,6 +151,14 @@ const clipFiles = import.meta.glob<unknown>('../../../content/animations/*.json'
   eager: true,
   import: 'default',
 });
+const actionFiles = import.meta.glob<unknown>('../../../content/actions/*.json', {
+  eager: true,
+  import: 'default',
+});
+const medActionFiles = import.meta.glob<unknown>('../../../content/med-actions/*.json', {
+  eager: true,
+  import: 'default',
+});
 
 /** Our own character skeleton (CH-1), content/characters/skeleton.json. */
 export function loadSkeleton(): SkeletonDef {
@@ -169,12 +189,23 @@ export function loadClips(): Map<string, ClipDef> {
   return loadById(CLIP_FORMAT, clipFiles);
 }
 
+/** The gun actions (CH-6a): what the hands do while a gun is reloaded or checked. */
+export function loadActions(): Map<string, ActionDef> {
+  return loadById(ACTION_FORMAT, actionFiles);
+}
+
+/** The med actions (CH-6b), content/med-actions. */
+export function loadMedActions(): Map<string, MedActionDef> {
+  return loadById(MED_ACTION_FORMAT, medActionFiles);
+}
+
 let prefabs: Map<string, PrefabFile> | undefined;
 let items: ItemDb | undefined;
 let maps: Map<string, MapFile> | undefined;
 let enemies: Enemies | undefined;
 let lootContainers: Map<string, LootContainerDef> | undefined;
 let lootTables: Map<string, LootTableDef> | undefined;
+let lootBlends: LootBlends | undefined;
 let raids: Map<string, RaidDef> | undefined;
 let vendors: ReadonlyMap<string, VendorDef> | undefined;
 let quests: ReadonlyMap<string, QuestDef> | undefined;
@@ -221,6 +252,7 @@ export function itemOrigins(): ReadonlyMap<string, ItemSource> {
       items: loadItems(),
       lootTables: loadLootTables(),
       lootContainers: loadLootContainers(),
+      lootBlends: loadLootBlends(),
       enemies: e.types,
       loadouts: e.loadouts,
       vendors: loadVendors().values(),
@@ -405,7 +437,7 @@ export function checkDoorKeys(map: CompiledMap): void {
 export function loadLootContainers(): ReadonlyMap<string, LootContainerDef> {
   if (!lootContainers) {
     const all = loadById(LOOT_CONTAINER_FORMAT, lootContainerFiles);
-    checkLootKinds(all, loadLootTables());
+    checkLootKinds(all, loadLootTables(), loadLootBlends());
     lootContainers = all;
   }
   return lootContainers;
@@ -415,16 +447,17 @@ export function loadLootContainers(): ReadonlyMap<string, LootContainerDef> {
 export function checkLootContainers(map: CompiledMap): void {
   const kinds = loadLootContainers();
   const tables = loadLootTables();
+  const blends = loadLootBlends();
   for (const m of map.markers) {
     if (m.type === 'lootContainer' && !kinds.has(m.container))
       throw new Error(
         `loot container ${m.id}: no kind "${m.container}" in content/loot-containers`,
       );
     if (m.type === 'lootSpawn')
-      for (const t of Object.keys(spotMix(m).tables))
+      for (const t of Object.keys(spotMix(m, blends).tables))
         if (!tables.has(t)) throw new Error(`${m.type} ${m.id}: no loot table "${t}"`);
     if (m.type === 'lootContainer') {
-      const mix = containerMix(m, kinds);
+      const mix = containerMix(m, kinds, blends);
       if (!mix)
         throw new Error(`loot container ${m.id}: no loot, and kind "${m.container}" has none`);
       for (const t of Object.keys(mix.tables))
@@ -437,12 +470,23 @@ export function checkLootContainers(map: CompiledMap): void {
 export function checkLootKinds(
   kinds: ReadonlyMap<string, LootContainerDef>,
   tables: ReadonlyMap<string, LootTableDef>,
+  blends: LootBlends,
 ): void {
   for (const k of kinds.values()) {
-    for (const t of Object.keys(k.loot?.tables ?? {}))
+    for (const t of Object.keys(k.loot ? resolveMix(k.loot, blends).tables : {}))
       if (!tables.has(t))
         throw new Error(`content/loot-containers/${k.id}.json: no loot table "${t}"`);
   }
+}
+
+/** Every loot blend in content/loot-blends, with their tables checked. */
+export function loadLootBlends(): LootBlends {
+  if (!lootBlends) {
+    const all = loadById(LOOT_BLEND_FORMAT, lootBlendFiles);
+    checkLootBlends(all, loadLootTables());
+    lootBlends = all;
+  }
+  return lootBlends;
 }
 
 /** Every loot table in content/loot-tables, with their items checked. */
@@ -530,12 +574,14 @@ export function lootTableUses(id: string): readonly Use[] {
       };
       for (const m of loadMap(map).markers) {
         if (m.type === 'lootContainer') {
-          for (const t of Object.keys(containerMix(m, loadLootContainers())?.tables ?? {}))
+          for (const t of Object.keys(
+            containerMix(m, loadLootContainers(), loadLootBlends())?.tables ?? {},
+          ))
             count(t).containers++;
         }
         if (m.type === 'lootSpawn') {
           // A spot in a mix counts for each of its tables, at that table's share of its odds.
-          const mix = spotMix(m);
+          const mix = spotMix(m, loadLootBlends());
           const total = Object.values(mix.tables).reduce((a, b) => a + b, 0) + (mix.empty ?? 0);
           for (const [t, w] of Object.entries(mix.tables)) {
             const c = count(t);
@@ -566,7 +612,9 @@ export function lootTableUses(id: string): readonly Use[] {
       }
     }
     for (const k of loadLootContainers().values()) {
-      for (const [table, w] of Object.entries(k.loot?.tables ?? {}))
+      for (const [table, w] of Object.entries(
+        k.loot ? resolveMix(k.loot, loadLootBlends()).tables : {},
+      ))
         add(table, `container kind ${k.name}: weight ${w} (its containers counted above)`, {
           open: `loot-containers/${k.id}`,
         });

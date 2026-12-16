@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CompiledMap } from '../content/compile';
 import { ammoDef, type ItemDb, type ItemDef } from '../content/items';
+import { NO_BLENDS } from '../content/loot-blends';
 import { LOOT_TABLE_FORMAT_VERSION, type LootTableDef } from '../content/loot-tables';
 import { countOf, createGrid } from '../inventory/grid';
 import { createRng } from '../rng';
@@ -9,6 +10,7 @@ import { spawnEnemy } from './ai';
 import { createItem } from './create-item';
 import { equip } from './gear';
 import {
+  containerMix,
   fillLootContainers,
   lootRounds,
   rollEnemyLoot,
@@ -88,6 +90,21 @@ describe('loot tables', () => {
     expect(rollTable(items, tables.get('guns')!, rng)[0]).toMatchObject({ item: 'rifle', mag: 0 });
   });
 
+  it("rolls nothing as often as a table's empty weight says", () => {
+    const rng = createRng(11);
+    const [, jackpot] = table('jackpot', [1, 1], [{ item: 'watch', weight: 1 }]);
+    jackpot.empty = 9;
+    let found = 0;
+    for (let i = 0; i < 2000; i++) {
+      const out = rollTable(items, jackpot, rng);
+      expect(out.length).toBeLessThanOrEqual(1);
+      found += out.length;
+    }
+    // About 1 in 10.
+    expect(found / 2000).toBeGreaterThan(0.07);
+    expect(found / 2000).toBeLessThan(0.13);
+  });
+
   it('loads a found gun full, with a common or uncommon round of level 1 or 2 of its caliber', () => {
     const round = (id: string, level: number, rarity: string): [string, ItemDef] => [
       id,
@@ -123,7 +140,7 @@ describe('loot tables', () => {
       for (const id of ['a', 'b']) {
         state.loot.push({ id, def: 'desk', x: 0, y: 0, z: 0, grid: createGrid(4, 3, true) });
       }
-      fillLootContainers(state, map, items, tables, kinds);
+      fillLootContainers(state, map, items, tables, kinds, NO_BLENDS);
       return state.loot;
     };
     const [a, b] = fill(3);
@@ -135,7 +152,7 @@ describe('loot tables', () => {
     const state = createState(1);
     state.loot.push({ id: 'a', def: 'desk', x: 0, y: 0, z: 0, grid: createGrid(4, 3, true) });
     expect(() =>
-      fillLootContainers(state, missing as unknown as CompiledMap, items, tables, kinds),
+      fillLootContainers(state, missing as unknown as CompiledMap, items, tables, kinds, NO_BLENDS),
     ).toThrow(/no loot table "nope"/);
   });
 
@@ -164,7 +181,7 @@ describe('loot tables', () => {
     const state = createState(2);
     for (const id of ['a', 'b'])
       state.loot.push({ id, def: 'fridge', x: 0, y: 0, z: 0, grid: createGrid(4, 3, true) });
-    fillLootContainers(state, map, items, tables, kinds);
+    fillLootContainers(state, map, items, tables, kinds, NO_BLENDS);
     expect(state.loot.map((l) => l.grid.items.map((g) => g.item.item))).toEqual([
       ['bandage'],
       ['rifle'],
@@ -172,7 +189,7 @@ describe('loot tables', () => {
 
     const none = { markers: [{ type: 'lootContainer', id: 'a', container: 'desk' }] };
     expect(() =>
-      fillLootContainers(state, none as unknown as CompiledMap, items, tables, kinds),
+      fillLootContainers(state, none as unknown as CompiledMap, items, tables, kinds, NO_BLENDS),
     ).toThrow(/no loot/);
   });
 
@@ -240,7 +257,7 @@ describe('loot tables', () => {
     } as unknown as CompiledMap;
     const roll = (seed: number) => {
       const state = createState(seed);
-      rollLootSpawns(state, map, items, tables);
+      rollLootSpawns(state, map, items, tables, NO_BLENDS);
       return state.ground;
     };
     const ground = roll(5);
@@ -269,7 +286,7 @@ describe('loot tables', () => {
     const roll = (first: boolean) => {
       const state = createState(9);
       const map = { markers: [spot('a', first), spot('b', false)] } as unknown as CompiledMap;
-      rollLootSpawns(state, map, items, tables);
+      rollLootSpawns(state, map, items, tables, NO_BLENDS);
       return state.ground;
     };
     const [placed, after] = roll(true);
@@ -297,7 +314,7 @@ describe('loot tables', () => {
     const used = new Set<number>();
     for (let seed = 1; seed <= 60; seed++) {
       const state = createState(seed);
-      rollLootSpawns(state, map, items, tables);
+      rollLootSpawns(state, map, items, tables, NO_BLENDS);
       const xs = state.ground.map((g) => g.x);
       // One of the group, and the spot outside it as usual.
       expect(xs).toHaveLength(2);
@@ -332,7 +349,7 @@ describe('loot tables', () => {
     const units = new Set<string>();
     for (let seed = 1; seed <= 80; seed++) {
       const state = createState(seed);
-      rollLootSpawns(state, map, items, tables);
+      rollLootSpawns(state, map, items, tables, NO_BLENDS);
       const xs = state.ground.map((g) => g.x);
       const picked = new Set(xs.map((x) => (x < 2 ? 's1' : String(x))));
       expect(picked.size).toBe(2);
@@ -344,13 +361,62 @@ describe('loot tables', () => {
     // A pick above the group's size uses all of it.
     const all = { ...map, lootGroups: { shelves: { pick: 9 } } } as CompiledMap;
     const state = createState(1);
-    rollLootSpawns(state, all, items, tables);
+    rollLootSpawns(state, all, items, tables, NO_BLENDS);
     expect(state.ground).toHaveLength(5);
     // A pick of 0 switches the group off.
     const off = { ...map, lootGroups: { shelves: { pick: 0 } } } as CompiledMap;
     const none = createState(1);
-    rollLootSpawns(none, off, items, tables);
+    rollLootSpawns(none, off, items, tables, NO_BLENDS);
     expect(none.ground).toEqual([]);
+  });
+
+  it("rolls a named blend's mix, and stops on a blend that isn't there", () => {
+    const blends = new Map([
+      [
+        'clinic',
+        {
+          formatVersion: 1 as const,
+          id: 'clinic',
+          name: 'Clinic',
+          about: 'test',
+          mix: { tables: { meds: 1 } },
+        },
+      ],
+    ]);
+    const map = {
+      markers: [{ type: 'lootSpawn', id: 'a', mix: { blend: 'clinic' }, x: 0, y: 0, z: 0, yaw: 0 }],
+    } as unknown as CompiledMap;
+    const state = createState(1);
+    rollLootSpawns(state, map, items, tables, blends);
+    expect(state.ground.map((g) => g.item.item)).toEqual(['bandage']);
+    expect(() => rollLootSpawns(createState(1), map, items, tables, NO_BLENDS)).toThrow(
+      'no loot blend "clinic"',
+    );
+  });
+
+  it("caps a container's empty share at its kind's maxEmpty, whatever the place set", () => {
+    const capped: LootKinds = new Map([
+      ['box', { formatVersion: 1, id: 'box', name: 'Box', grid: [2, 2], maxEmpty: 0.05 }],
+      ['chest', { formatVersion: 1, id: 'chest', name: 'Chest', grid: [2, 2], maxEmpty: 0 }],
+    ]);
+    const box = containerMix(
+      { container: 'box', mix: { tables: { meds: 1 }, empty: 1 } },
+      capped,
+      NO_BLENDS,
+    )!;
+    expect(box.empty! / (1 + box.empty!)).toBeCloseTo(0.05);
+    const light = containerMix(
+      { container: 'box', mix: { tables: { meds: 1 }, empty: 0.01 } },
+      capped,
+      NO_BLENDS,
+    )!;
+    expect(light.empty).toBe(0.01);
+    const chest = containerMix(
+      { container: 'chest', mix: { tables: { meds: 1 }, empty: 1 } },
+      capped,
+      NO_BLENDS,
+    )!;
+    expect(chest.empty).toBeUndefined();
   });
 
   it("rolls a spot's mix: a table by weight, or nothing by its empty weight", () => {
@@ -368,7 +434,7 @@ describe('loot tables', () => {
     for (let seed = 1; seed <= 400; seed++) {
       const state = createState(seed);
       const map = { markers: [spot({ tables: { meds: 1, guns: 1 }, empty: 2 })] };
-      rollLootSpawns(state, map as unknown as CompiledMap, items, tables);
+      rollLootSpawns(state, map as unknown as CompiledMap, items, tables, NO_BLENDS);
       if (!state.ground.length) empty++;
       for (const g of state.ground) seen.set(g.item.item, (seen.get(g.item.item) ?? 0) + 1);
     }

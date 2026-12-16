@@ -2,6 +2,7 @@ import { nextFloat } from '../rng';
 import { TICK_SECONDS } from '../tick';
 import { isCrouched, isProne } from './movement';
 import type { Character, SimState } from './state';
+import { hypot } from '../math';
 
 /*
  * Recoil (2026-11-04, the user's spec, after Delta Force and Tarkov): each shot kicks a
@@ -117,7 +118,7 @@ export function punchAim(state: SimState, c: Character, hp: number): void {
   if (c.ai || c.health.dead) return;
   const r = (c.recoil ??= createRecoil());
   const most = PUNCH.most * DEG;
-  const off = Math.hypot(c.recoilPitch - r.kickPitch, c.recoilYaw - r.kickYaw);
+  const off = hypot(c.recoilPitch - r.kickPitch, c.recoilYaw - r.kickYaw);
   const size = Math.min(most - off, Math.min(PUNCH.most, PUNCH.base + PUNCH.perHp * hp) * DEG);
   if (size <= 0) return;
   const angle = (punchRoll(state.tick, c.id) * 2 - 1) * PUNCH.spread * DEG;
@@ -157,7 +158,7 @@ export function createRecoil(): RecoilState {
 /** How hard the character's stance and movement make each kick, as a multiplier. */
 export function recoilScale(c: Character): number {
   const stance = isProne(c) ? RECOIL.prone : isCrouched(c) ? RECOIL.crouched : 1;
-  return Math.hypot(c.vx, c.vz) > RECOIL.movingSpeed ? stance * RECOIL.moving : stance;
+  return hypot(c.vx, c.vz) > RECOIL.movingSpeed ? stance * RECOIL.moving : stance;
 }
 
 /**

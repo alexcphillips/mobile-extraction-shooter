@@ -4,10 +4,8 @@
   "name": "Lab coat",
   "grid": [2, 2],
   "loot": {
-    "tables": {
-      "lab-tech": 0.4,
-      "documents": 0.3
-    },
-    "empty": 0.3
-  }
+    "blend": "lab-kit",
+    "empty": 0.1
+  },
+  "maxEmpty": 0.1
 }

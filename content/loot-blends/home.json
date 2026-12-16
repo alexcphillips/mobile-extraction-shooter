@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "home",
+  "name": "Home",
+  "about": "A home or living quarters: what people kept around them.",
+  "mix": {
+    "tables": {
+      "household": 1,
+      "craftwork": 0.6,
+      "keepsakes": 0.6
+    },
+    "each": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "tech-shop",
+  "name": "Tech shop",
+  "about": "A shop's electronics on show.",
+  "mix": {
+    "tables": {
+      "electronics": 1,
+      "computer-parts-basic": 0.5,
+      "household": 0.4
+    },
+    "each": true
+  }
+}

@@ -1,6 +1,4 @@
-/* The raid HUD and touch controls (hud/), off the tokens until UI-11. */
-
-/* ui-check: off (the raid HUD, put on the tokens in UI-11) */
+/* The raid HUD and touch controls (hud/), on the tokens; its rule is docs/ui.md → Raid HUD. */
 
 #hud {
   position: fixed;
@@ -17,10 +15,11 @@
   padding: 4px 8px;
   border-radius: 4px;
   background: rgb(0 0 0 / 0.5);
-  color: #fff;
+  color: var(--text);
   font:
-    11px/1.4 ui-monospace,
-    monospace;
+    var(--fs-label)/1.4 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
   white-space: pre;
 }
 
@@ -34,8 +33,9 @@
   border-radius: 6px;
   background: rgb(0 0 0 / 0.4);
   font:
-    bold 15px/1.2 ui-monospace,
-    monospace;
+    bold var(--fs-title)/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 #hud > #timer[hidden] {
@@ -43,7 +43,7 @@
 }
 
 #timer.low {
-  color: #ff6b5a;
+  color: var(--danger);
 }
 
 /* While you stand in an extraction point: its name and the countdown. */
@@ -54,11 +54,12 @@
   transform: translateX(-50%);
   padding: 8px 14px;
   border-radius: 8px;
-  background: rgb(20 60 30 / 0.75);
-  color: #b9ffca;
+  background: rgb(0 0 0 / 0.5);
+  color: var(--gain);
   font:
-    bold 16px/1.2 ui-monospace,
-    monospace;
+    bold var(--fs-title)/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -90,13 +91,14 @@
   left: max(12px, env(safe-area-inset-left));
   width: min(320px, 36vw);
   padding: 8px 12px 9px;
-  border: 2px solid #ffd23f;
+  border: 2px solid var(--guide);
   border-radius: 10px;
-  background: rgb(14 18 24 / 0.92);
-  color: #f6f2e6;
+  background: var(--panel-glass);
+  color: var(--text);
   font:
-    14px/1.3 system-ui,
+    var(--fs-body)/1.3 system-ui,
     sans-serif;
+  font-variant-numeric: tabular-nums;
   box-shadow: 0 2px 10px rgb(0 0 0 / 0.45);
 }
 
@@ -112,10 +114,11 @@
 }
 
 .tutorial-count {
-  color: #ffd23f;
+  color: var(--guide);
   font:
-    bold 11px/1.2 ui-monospace,
-    monospace;
+    bold var(--fs-label)/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.05em;
 }
 
@@ -125,8 +128,8 @@
 
 .tutorial-skip {
   margin-top: 6px;
-  color: rgb(246 242 230 / 0.65);
-  font-size: 12px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
 }
 
 /* Touch taps the button; a mouse or pad is told the way through settings instead. */
@@ -155,7 +158,7 @@ body:has(#raid:not([hidden])) .tutorial-card {
   text-align: center;
   padding: 3px 8px 4px;
   border-width: 1px;
-  font-size: 12px;
+  font-size: var(--fs-meta);
   line-height: 1.25;
 }
 
@@ -171,10 +174,11 @@ body:has(#raid:not([hidden])) .tutorial-count {
   margin: -34px 0 0 -30px;
   width: 60px;
   padding-top: 30px;
-  color: #ffd23f;
+  color: var(--guide);
   font:
-    bold 13px/1.2 ui-monospace,
-    monospace;
+    bold var(--fs-body)/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
   text-align: center;
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.85);
   will-change: transform;
@@ -188,9 +192,9 @@ body:has(#raid:not([hidden])) .tutorial-count {
   width: 0;
   height: 0;
   border: 12px solid transparent;
-  border-top: 18px solid #ffd23f;
+  border-top: 18px solid var(--guide);
   border-bottom: 0;
-  filter: drop-shadow(0 0 4px rgb(255 210 63 / 0.8));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--guide) 80%, transparent));
   animation: tutorial-bob 0.9s ease-in-out infinite alternate;
 }
 
@@ -202,16 +206,16 @@ body:has(#raid:not([hidden])) .tutorial-count {
 
 /* The button the prompt names, pulsing gold. */
 .control.tutorial-hint {
-  border-color: #ffd23f;
+  border-color: var(--guide);
   animation: tutorial-pulse 0.9s ease-in-out infinite alternate;
 }
 
 @keyframes tutorial-pulse {
   from {
-    box-shadow: 0 0 0 2px rgb(255 210 63 / 0.7);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--guide) 70%, transparent);
   }
   to {
-    box-shadow: 0 0 0 7px rgb(255 210 63 / 0.15);
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--guide) 15%, transparent);
   }
 }
 
@@ -238,21 +242,22 @@ body:has(#raid:not([hidden])) .tutorial-count {
 .enemy-bar > span {
   position: absolute;
   inset: 0;
-  color: #fff;
+  color: var(--text);
   font:
-    bold 10px/12px ui-monospace,
-    monospace;
+    bold var(--fs-tag)/12px system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
   text-align: center;
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
 }
 
 .enemy-bar > div {
   height: 100%;
-  background: #6fd05a;
+  background: var(--gain);
 }
 
 .enemy-bar.low > div {
-  background: #e0503c;
+  background: var(--danger);
 }
 
 .enemy-bar[hidden] {
@@ -268,16 +273,17 @@ body:has(#raid:not([hidden])) .tutorial-count {
   padding: 3px 8px;
   border-radius: 5px;
   background: rgb(0 0 0 / 0.45);
-  color: #f2efe6;
+  color: var(--text);
   font:
-    13px/1.2 system-ui,
+    var(--fs-body)/1.2 system-ui,
     sans-serif;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
   pointer-events: none;
 }
 
 #prompt.warn {
-  color: #ffb36b;
+  color: var(--danger);
 }
 
 #prompt[hidden] {
@@ -300,15 +306,16 @@ body:has(#raid:not([hidden])) .tutorial-count {
   border: 0;
   border-radius: 4px;
   background: rgb(0 0 0 / 0.5);
-  color: #fff;
+  color: var(--text);
   font:
-    12px/1 ui-monospace,
-    monospace;
+    var(--fs-meta)/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 #presets button.active {
-  background: #e3a33a;
-  color: #000;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* Fills while the use button is held on a switch with a use time (hud/raid-hud.ts). */
@@ -320,7 +327,7 @@ body:has(#raid:not([hidden])) .tutorial-count {
   height: 36px;
   margin: -18px 0 0 -18px;
   border-radius: 50%;
-  background: conic-gradient(#fff var(--done, 0%), rgb(0 0 0 / 0.35) 0);
+  background: conic-gradient(var(--text) var(--done, 0%), rgb(0 0 0 / 0.35) 0);
   mask: radial-gradient(closest-side, transparent 72%, #000 75%);
   -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 75%);
   pointer-events: none;
@@ -384,7 +391,7 @@ body:has(#raid:not([hidden])) .tutorial-count {
 }
 
 #stamina-bar.winded i {
-  background: rgb(231 76 60 / 0.8);
+  background: color-mix(in srgb, var(--danger) 80%, transparent);
 }
 
 #stamina-bar[hidden] {
@@ -419,10 +426,20 @@ body:has(#raid:not([hidden])) .tutorial-count {
   align-items: center;
   gap: 4px;
   pointer-events: none;
-  color: #fff;
+  color: var(--text);
   font:
-    11px/1 ui-monospace,
-    monospace;
+    var(--fs-label)/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Faded back while you're unhurt (UI-11), so a hurt body stands out. */
+#vitals {
+  transition: opacity 0.4s;
+}
+
+#vitals.fine {
+  opacity: 0.45;
 }
 
 .vitals-row {
@@ -438,7 +455,7 @@ body:has(#raid:not([hidden])) .tutorial-count {
   display: flex;
 }
 
-/* Each zone colored by HP with its HP beside it; a bleeding one pulses a white outline, seen on any color. */
+/* Each zone colored by HP, no numbers (UI-11); a bleeding one pulses a white outline, seen on any color. */
 .body {
   display: flex;
 }
@@ -448,16 +465,6 @@ body:has(#raid:not([hidden])) .tutorial-count {
   stroke-width: 0.6;
 }
 
-.body text {
-  fill: #fff;
-  font:
-    bold 7.5px ui-monospace,
-    monospace;
-  stroke: rgb(0 0 0 / 0.8);
-  stroke-width: 1.6px;
-  paint-order: stroke;
-}
-
 .armor-icons {
   display: flex;
   flex-direction: column;
@@ -465,7 +472,7 @@ body:has(#raid:not([hidden])) .tutorial-count {
 }
 
 .body [data-zone].bleed {
-  stroke: #fff;
+  stroke: var(--text);
   stroke-width: 1.4;
   animation: bleed-pulse 0.9s ease-in-out infinite alternate;
 }
@@ -495,10 +502,10 @@ body:has(#raid:not([hidden])) .tutorial-count {
 }
 
 .chip.bleed {
-  background: rgb(150 20 20 / 0.75);
+  background: color-mix(in srgb, var(--danger) 60%, transparent);
 }
 
-/* Rounds in the gun and spare, left of the settings button. */
+/* The round loaded, for a moment, and the reload's progress, left of the settings button: never a count (UI-11). */
 #ammo {
   position: fixed;
   top: max(8px, env(safe-area-inset-top));
@@ -506,10 +513,11 @@ body:has(#raid:not([hidden])) .tutorial-count {
   padding: 6px 10px;
   border-radius: 6px;
   background: rgb(0 0 0 / 0.4);
-  color: #fff;
+  color: var(--text);
   font:
-    bold 16px/1 ui-monospace,
-    monospace;
+    bold var(--fs-meta)/1.2 system-ui,
+    sans-serif;
+  min-width: 96px;
   pointer-events: none;
 }
 
@@ -517,18 +525,15 @@ body:has(#raid:not([hidden])) .tutorial-count {
   display: none;
 }
 
-#ammo .empty {
-  color: #e74c3c;
-}
-
 /* The round loaded, with its level's color down its left edge. */
 #ammo .round {
   display: block;
-  margin-top: 2px;
-  padding-left: 5px;
+  padding-left: 6px;
   border-left: 3px solid;
-  font-size: 10px;
-  opacity: 0.85;
+}
+
+#ammo .round[hidden] {
+  display: none;
 }
 
 /* An ammo or armor level, in its color (gray to red). */
@@ -537,7 +542,7 @@ body:has(#raid:not([hidden])) .tutorial-count {
   min-width: 11px;
   margin-right: 4px;
   border-radius: 3px;
-  color: #fff;
+  color: var(--text);
   font-style: normal;
   font-weight: 700;
   text-align: center;
@@ -545,7 +550,7 @@ body:has(#raid:not([hidden])) .tutorial-count {
 
 #ammo .reload {
   height: 3px;
-  margin-top: 4px;
+  margin: 4px 0 2px;
   background: rgb(255 255 255 / 0.2);
 }
 
@@ -555,7 +560,7 @@ body:has(#raid:not([hidden])) .tutorial-count {
 
 #ammo .reload div {
   height: 100%;
-  background: #e3a33a;
+  background: var(--text);
   transform-origin: left;
 }
 
@@ -615,9 +620,9 @@ body:has(#raid:not([hidden])) .tutorial-count {
   top: 50%;
   width: 18vmin;
   height: 4vmin;
-  border-top: 5px solid rgb(225 30 30 / 0.95);
+  border-top: 5px solid color-mix(in srgb, var(--danger) 95%, transparent);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  filter: drop-shadow(0 0 4px rgb(255 0 0 / 0.7));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--danger) 70%, transparent));
   opacity: 0;
 }
 
@@ -775,15 +780,16 @@ body:has(#raid:not([hidden])) .tutorial-count {
   box-sizing: border-box;
   color: rgb(255 255 255 / 0.8);
   font:
-    10px/32px ui-monospace,
-    monospace;
+    var(--fs-tag)/32px system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
   text-align: center;
 }
 
 #sprint-zone.active {
   border-style: solid;
-  background: #e3a33a;
-  color: #000;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 #sprint-lock {
@@ -792,11 +798,12 @@ body:has(#raid:not([hidden])) .tutorial-count {
   bottom: max(16px, env(safe-area-inset-bottom));
   padding: 8px 12px;
   border-radius: 16px;
-  background: #e3a33a;
-  color: #000;
+  background: var(--accent);
+  color: var(--accent-ink);
   font:
-    11px/1 ui-monospace,
-    monospace;
+    var(--fs-label)/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
 
@@ -856,8 +863,8 @@ body[data-input='gamepad'] * {
 body[data-input='gamepad'] .control[data-id='heal']::after {
   position: absolute;
   top: 3px;
-  font-size: 9px;
-  color: #fff;
+  font-size: var(--fs-tag);
+  color: var(--text);
   opacity: 0.7;
 }
 
@@ -869,8 +876,8 @@ body[data-input='desktop'] .control[data-id='heal']::after {
   content: 'H';
   position: absolute;
   top: 3px;
-  font-size: 9px;
-  color: #fff;
+  font-size: var(--fs-tag);
+  color: var(--text);
   opacity: 0.7;
 }
 
@@ -884,8 +891,9 @@ kbd {
   border-radius: 4px;
   background: rgb(255 255 255 / 0.1);
   font:
-    11px/1.3 ui-monospace,
-    monospace;
+    var(--fs-label)/1.3 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 /* A controller's face buttons, in their usual colors (hud/raid-hud.ts). */
@@ -924,18 +932,19 @@ kbd.pad[data-glyph='△'] {
   border: 2px solid rgb(255 255 255 / 0.4);
   border-radius: 50%;
   background: rgb(0 0 0 / 0.35);
-  color: #fff;
+  color: var(--text);
   font:
-    11px/1 ui-monospace,
-    monospace;
+    var(--fs-label)/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
   pointer-events: auto;
   touch-action: none;
 }
 
 .control[data-id='fire'] {
   border-color: rgb(255 255 255 / 0.6);
-  background: rgb(150 30 30 / 0.45);
-  font-size: 13px;
+  background: color-mix(in srgb, var(--danger) 40%, transparent);
+  font-size: var(--fs-body);
 }
 
 .control.idle {
@@ -943,8 +952,8 @@ kbd.pad[data-glyph='△'] {
 }
 
 .control.active {
-  background: #e3a33a;
-  color: #000;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* Hand slots (hud/hands.ts): an icon of what's in each, outlined when it's in hand. */
@@ -954,8 +963,8 @@ kbd.pad[data-glyph='△'] {
 }
 
 .control.in-hand {
-  border-color: #e3a33a;
-  box-shadow: 0 0 0 2px rgb(227 163 58 / 0.35);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .slot-num {
@@ -963,7 +972,7 @@ kbd.pad[data-glyph='△'] {
   top: 3px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 9px;
+  font-size: var(--fs-tag);
   opacity: 0.7;
 }
 
@@ -975,7 +984,7 @@ body[data-input='gamepad'] .slot-num {
 
 body[data-input='gamepad'] .slot-num::after {
   content: attr(data-pad);
-  font-size: 9px;
+  font-size: var(--fs-tag);
 }
 
 /* Only while aimed (hud/hands.ts, BW-2; sight only with a two-sight optic); aim only with a
@@ -1003,8 +1012,8 @@ body[data-input='gamepad'] .slot-num::after {
 .heal-name {
   max-width: 90%;
   overflow: hidden;
-  color: #fff;
-  font-size: 8px;
+  color: var(--text);
+  font-size: var(--fs-tag-tight);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1020,7 +1029,7 @@ body[data-input='gamepad'] .slot-num::after {
 
 .control .ring circle {
   fill: none;
-  stroke: #7ddc7a;
+  stroke: var(--gain);
   stroke-width: 2.5;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -1052,24 +1061,25 @@ body[data-input='gamepad'] .slot-num::after {
   padding: 8px 10px;
   border: 1px solid rgb(255 255 255 / 0.4);
   border-radius: 8px;
-  background: rgb(20 20 20 / 0.85);
-  color: #fff;
+  background: var(--panel-glass);
+  color: var(--text);
   font:
-    12px/1.2 ui-monospace,
-    monospace;
+    var(--fs-meta)/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
   text-align: left;
   touch-action: none;
 }
 
 .heal-picker button span {
-  font-size: 10px;
+  font-size: var(--fs-tag);
   opacity: 0.7;
 }
 
 /* The entry a pad would pick on letting go of L1 or R1 (CP-1). */
 body[data-input='gamepad'] .heal-picker button.highlight {
-  border-color: #fff;
-  background: rgb(70 70 70 / 0.95);
+  border-color: var(--text);
+  background: var(--line-strong);
 }
 
 /* The heal button's body picker (2026-11-15): a front-on body, each zone with its med. */
@@ -1084,7 +1094,7 @@ body[data-input='gamepad'] .heal-picker button.highlight {
   gap: 6px;
   padding: 8px;
   border-radius: 10px;
-  background: rgb(10 10 10 / 0.8);
+  background: var(--panel-glass);
   transform: translateX(-50%);
   pointer-events: auto;
   touch-action: none;
@@ -1113,19 +1123,20 @@ body[data-input='gamepad'] .heal-picker button.highlight {
   padding: 3px;
   border: 2px solid rgb(255 255 255 / 0.4);
   border-radius: 8px;
-  background: rgb(30 30 30 / 0.9);
-  color: #fff;
+  background: var(--raised);
+  color: var(--text);
   font:
-    11px/1.15 ui-monospace,
-    monospace;
+    var(--fs-label)/1.15 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 .body-picker button b {
-  font-size: 12px;
+  font-size: var(--fs-meta);
 }
 
 .body-picker button span {
-  font-size: 10px;
+  font-size: var(--fs-tag);
   opacity: 0.75;
 }
 
@@ -1134,7 +1145,7 @@ body[data-input='gamepad'] .heal-picker button.highlight {
 }
 
 .body-picker .body-grid button.expanded {
-  background: rgb(70 70 70 / 0.95);
+  background: var(--line-strong);
 }
 
 .body-meds {
@@ -1172,7 +1183,7 @@ body[data-input='gamepad'] .heal-picker button.highlight {
 /* What a pad would pick on letting go of L1. */
 body[data-input='gamepad'] .body-picker button.highlight,
 body[data-input='gamepad'] .body-meds button.highlight {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--text);
   outline-offset: 1px;
 }
 
@@ -1191,10 +1202,11 @@ body[data-input='gamepad'] .body-meds button.highlight {
   border: 1px solid rgb(255 255 255 / 0.4);
   border-radius: 4px;
   background: rgb(0 0 0 / 0.5);
-  color: #fff;
+  color: var(--text);
   font:
-    10px ui-monospace,
-    monospace;
+    var(--fs-tag) system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 #controls.editing .control {
@@ -1210,7 +1222,7 @@ body[data-input='gamepad'] .body-meds button.highlight {
 
 #controls.editing .control.selected {
   z-index: 1;
-  border: 3px solid #e3a33a;
+  border: 3px solid var(--accent);
 }
 
 /* Hidden by the player's layout (UX-4); the editor shows them faded so they can come back. */
@@ -1244,7 +1256,7 @@ body:has(#controls.editing) :is(#hud, #presets, #settings-button, #vitals, #ammo
   border: 0;
   border-radius: 50%;
   background: rgb(0 0 0 / 0.4);
-  color: #fff;
+  color: var(--text);
 }
 
 /* Layout editor toolbar. */
@@ -1258,11 +1270,12 @@ body:has(#controls.editing) :is(#hud, #presets, #settings-button, #vitals, #ammo
   gap: 6px;
   padding: 6px 8px;
   border-radius: 8px;
-  background: rgb(20 24 28 / 0.9);
-  color: #fff;
+  background: var(--panel-glass);
+  color: var(--text);
   font:
-    12px/1 ui-monospace,
-    monospace;
+    var(--fs-meta)/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -1271,39 +1284,45 @@ body:has(#controls.editing) :is(#hud, #presets, #settings-button, #vitals, #ammo
   padding: 0 4px;
 }
 
-#layout-bar button,
-.panel button {
+#layout-bar button {
   padding: 8px 12px;
-  border: 1px solid #36424b;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
-  background: linear-gradient(to bottom, #2a333a, #222a30);
-  color: #fff;
+  background: linear-gradient(to bottom, var(--raised-hi), var(--raised));
+  color: var(--text);
   font: inherit;
 }
 
-#layout-bar button:last-child,
-.panel button.primary {
-  border-color: #f0b850;
-  background: linear-gradient(to bottom, #f0b24a, #d8952c);
-  color: #000;
+#layout-bar button:last-child {
+  border-color: var(--accent);
+  background: linear-gradient(to bottom, var(--accent), var(--accent-deep));
+  color: var(--accent-ink);
 }
 
-/* A magazine check's finding (MC-1), under the ammo readout; it fades out. */
+/*
+ * A magazine check's finding (MC-1), in the ammo readout's place (it names the same round),
+ * clear of the controls under that corner; it fades out.
+ */
 #mag-check {
   position: fixed;
-  top: calc(max(8px, env(safe-area-inset-top)) + 58px);
+  top: max(8px, env(safe-area-inset-top));
   right: calc(max(8px, env(safe-area-inset-right)) + 52px);
   padding: 6px 10px;
   border-radius: 6px;
   background: rgb(0 0 0 / 0.4);
-  color: #fff;
+  color: var(--text);
   font:
-    12px/1.3 system-ui,
+    var(--fs-meta)/1.3 system-ui,
     sans-serif;
+  font-variant-numeric: tabular-nums;
   text-align: right;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.6s;
+}
+
+body:has(#mag-check.on) #ammo {
+  visibility: hidden;
 }
 
 #mag-check.on {
@@ -1317,5 +1336,5 @@ body:has(#controls.editing) :is(#hud, #presets, #settings-button, #vitals, #ammo
 
 #mag-check .mag-level {
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--fs-body);
 }

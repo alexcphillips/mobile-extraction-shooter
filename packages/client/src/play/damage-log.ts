@@ -61,24 +61,6 @@ export function logKiller(log: DamageLog, key: string): void {
   for (const s of log) s.killed = s.key === key;
 }
 
-/** One line for a source: "Jug shot you 4 times for 142 (head, chest) · armor took 30". */
-export function describeSource(s: DamageSource): string {
-  const hp = Math.round(s.damage);
-  if (s.cause === 'bleed') return `Bleeding took ${hp}`;
-  const times = s.hits === 1 ? 'once' : `${s.hits} times`;
-  const verb =
-    s.cause === 'melee'
-      ? 'stabbed you'
-      : s.cause === 'fall'
-        ? 'hurt you'
-        : s.cause === 'explosion'
-          ? 'blew you up'
-          : 'shot you';
-  const what = s.cause === 'fall' ? `A fall ${verb}` : `${s.name} ${verb}`;
-  const armor = s.absorbed >= 1 ? ` · armor took ${Math.round(s.absorbed)}` : '';
-  return `${what} ${times} for ${hp} (${s.zones.join(', ')})${armor}`;
-}
-
 /**
  * One hit, or one tick's hits (a shotgun's pellets, a blast's zones), between you and an
  * enemy, either way: the results screen lists the fight with whoever killed you, hit by
@@ -170,10 +152,6 @@ export function logKillingHit(log: FightLog, other: number): void {
   }
 }
 
-/** The fight with one enemy, newest hit first. */
-export const fightWith = (log: FightLog, other: number): FightHit[] =>
-  log.filter((h) => h.other === other).reverse();
-
 /** Hits more than 30 s apart are separate fights. */
 export const COMBAT_GAP_TICKS = 30 * TICK_RATE;
 
@@ -190,13 +168,4 @@ export function lastCombat(log: FightLog, gap = COMBAT_GAP_TICKS): FightHit[] {
     out.push(h);
   }
   return out;
-}
-
-/** One row: "You shot Scav · head, chest ×2 · 48 · armor took 12". */
-export function describeFightHit(h: FightHit, name: string): string {
-  const verb = h.cause === 'melee' ? 'stabbed' : h.cause === 'explosion' ? 'blew up' : 'shot';
-  const who = h.dealt ? `You ${verb} ${name}` : `${name} ${verb} you`;
-  const times = h.hits > 1 ? ` ×${h.hits}` : '';
-  const armor = h.absorbed >= 1 ? ` · armor took ${Math.round(h.absorbed)}` : '';
-  return `${who} · ${h.zones.join(', ')}${times} · ${Math.round(h.damage)}${armor}`;
 }

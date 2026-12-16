@@ -1,23 +1,43 @@
 import {
+  ARM_AIMS,
+  ARM_CAPSULES,
+  ARM_GUNS,
+  ARM_PITCHES,
   CHEST,
   HEAD,
   HIT_CAPSULES,
-  ARM_CAPSULES,
-  HOLDS,
   LAYERS,
   LEFT_ARM,
   LEFT_LEG,
   RIGHT_ARM,
   RIGHT_LEG,
   STOMACH,
+  HELMET_SHELLS,
+  VISOR_SHELLS,
+  OWN_HEAD_CROUCH,
+  OWN_HEAD_MOVING,
+  OWN_HEAD_PRONE,
+  CROUCH_ARMS,
+  PRONE_ARMS,
+  STANCES,
+  STANCE_BODY,
+  STANCE_LINE,
+  STANCE_SHOULDERS,
+  gunArms,
+  modelShapes,
   weaponDef,
+  type HitCapsule,
   type ClipDef,
-  type Hold,
   type Layer,
+  type WeaponDef,
 } from '@mes/shared';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { loadItems, loadSkeleton } from '../content';
+import { loadBody, loadClips, loadItems, loadSkeleton } from '../content';
+import { headTable } from './head-table';
+import { stanceZones } from './stance-zones';
+import { armJoints, helmetShell, visorShell } from './zone-table';
+import { TriangleBuilder } from './geometry';
 import {
   ClipLayer,
   Pose,
@@ -31,6 +51,13 @@ import {
 } from './skeleton-pose';
 
 const skeleton = compileSkeleton(loadSkeleton());
+const body = loadBody();
+/**
+ * How far a blended arm joint may be from the drawn one between the table's pitches (m):
+ * at the low ready and aimed, inside the arm capsules' radius; partway (a fraction of a
+ * second, raising the gun), a little more.
+ */
+const ARM_BLEND_LIMIT = { held: 0.045, raising: 0.075 };
 const { index } = skeleton;
 const at = (pose: Pose, bone: number) => pose.position(bone, new THREE.Vector3()).toArray();
 const close = (a: number[], b: number[], digits = 4, what?: string) =>
@@ -56,17 +83,94 @@ describe('skeleton', () => {
     );
   });
 
-  it("puts the head volume where the sim's head zone is", () => {
-    // The sim's capsules: side (+ right), height, forward; ours face −z.
-    const sim = HIT_CAPSULES.find((c) => c.zone === HEAD)!;
-    const { headVolume } = skeleton.def;
-    const head = Array.from(skeleton.rest.subarray(index.head * 3, index.head * 3 + 3));
-    for (const end of ['a', 'b'] as const) {
-      const [x, y, z] = headVolume[end];
-      close([x + head[0]!, y + head[1]!, -(z + head[2]!)], [...sim[end]]);
-    }
-    expect(headVolume.radius).toBe(sim.radius);
+  it("fits the sim's head zone to the drawn skull, and the neck under it (CH-3g)", () => {
+    // In the sim's frame: side (+ right), height, forward; ours face −z.
+    const corners = (shapes: ReturnType<typeof modelShapes>) => {
+      const b = new TriangleBuilder(false);
+      for (const shape of shapes) b.shape(shape);
+      const p = b.build().getAttribute('position').array;
+      const out: number[][] = [];
+      for (let i = 0; i < p.length; i += 3) out.push([p[i]!, p[i + 1]!, -p[i + 2]!]);
+      return out;
+    };
+    const parts = (group: string, names?: string[]) =>
+      corners(
+        modelShapes({
+          parts: body.model.parts.filter(
+            (p) => p.group === group && (!names || names.includes(p.name ?? '')),
+          ),
+        }),
+      );
+    const [head, neck] = HIT_CAPSULES.filter((c) => c.zone === HEAD);
+    const fromAxis = (c: HitCapsule, p: number[]) => {
+      const y = Math.max(c.a[1], Math.min(c.b[1], p[1]!));
+      return Math.hypot(p[0]! - c.a[0], p[1]! - y, p[2]! - c.a[2]);
+    };
+    // The skull and hair (the ears and nose stick out) within 1.5 cm of the zone's surface
+    // all round, crown and chin too: a shot that visibly misses the head misses it.
+    const skull = parts('head', ['skull', 'hair']);
+    let worst = 0;
+    for (const p of skull) worst = Math.max(worst, Math.abs(fromAxis(head!, p) - head!.radius));
+    const ys = skull.map((p) => p[1]!);
+    worst = Math.max(
+      worst,
+      Math.abs(Math.max(...ys) - head!.b[1] - head!.radius),
+      Math.abs(head!.a[1] - Math.min(...ys) - head!.radius),
+    );
+    expect(head!.face).toBe(true);
+    expect(worst).toBeLessThan(0.016);
+    // The neck: no wider than the drawn one, from the chest's top to the head's bottom.
+    const gaiter = parts('neck');
+    const neckHalf = Math.min(
+      ...[0, 2].map((k) => Math.max(...gaiter.map((p) => Math.abs(p[k]!)))),
+    );
+    expect(neck!.radius).toBeLessThanOrEqual(neckHalf);
+    expect(neck!.face).toBeUndefined();
+    const chestTop = Math.max(
+      ...HIT_CAPSULES.filter((c) => c.zone === CHEST).map((c) => {
+        const half = Math.sqrt(c.radius ** 2 - c.a[0] ** 2);
+        return c.b[1] + half;
+      }),
+    );
+    expect(neck!.a[1] - neck!.radius).toBeLessThan(chestTop);
+    expect(neck!.b[1] + neck!.radius).toBeGreaterThan(head!.a[1] - head!.radius);
   });
+
+  it("fits each helmet's shell to its model (CH-3g)", () => {
+    // Out of date (a helmet added or reshaped): run `node scripts/anim-check.mjs --zones`.
+    for (const def of loadItems().values())
+      if (def.type === 'armor' && def.slot === 'helmet')
+        expect([...(HELMET_SHELLS[def.id] ?? [])], def.id).toEqual(helmetShell(def));
+  }, 30_000);
+
+  it("keeps our body's head table to the clips (CH-4b, CH-5a, CH-5c)", () => {
+    // Out of date (a legs clip added or changed): run `node scripts/anim-check.mjs --head`.
+    const table = headTable(skeleton, [...loadClips().values()]);
+    expect(OWN_HEAD_MOVING.map((r) => [...r])).toEqual(table.moving);
+    expect(OWN_HEAD_CROUCH.map((r) => [...r])).toEqual(table.crouch);
+    expect([...OWN_HEAD_PRONE]).toEqual(table.prone);
+  });
+
+  it('keeps the crouched and prone zones to the clips (CH-5c)', () => {
+    // Out of date (crouch-idle or prone-idle changed, or a body zone moved): run
+    // `node scripts/anim-check.mjs --zones`.
+    const got = stanceZones(skeleton, [...loadClips().values()], loadItems());
+    for (const stance of STANCES) {
+      expect([...STANCE_BODY[stance]]).toEqual(got.body[stance]);
+      expect([...STANCE_LINE[stance]]).toEqual(got.line[stance]);
+    }
+    expect([...STANCE_SHOULDERS]).toEqual(got.shoulders);
+    expect([...CROUCH_ARMS.rifle]).toEqual(got.crouchArms.rifle);
+    expect([...CROUCH_ARMS.pistol]).toEqual(got.crouchArms.pistol);
+    expect([...PRONE_ARMS]).toEqual(got.proneArms);
+  });
+
+  it("fits each visor's shell to its model (CH-3h)", () => {
+    // Out of date (a visor added or reshaped): run `node scripts/anim-check.mjs --zones`.
+    for (const def of loadItems().values())
+      if (def.type === 'visor')
+        expect([...(VISOR_SHELLS[def.id] ?? [])], def.id).toEqual(visorShell(def));
+  }, 30_000);
 
   it("fits the sim's hit zones to the body", () => {
     // In the sim's frame: side (+ right), height, forward.
@@ -79,62 +183,47 @@ describe('skeleton', () => {
     expect(zones(HEAD)[0]!.a[0]).toBe(0);
     expect(top(CHEST)).toBeCloseTo(rest(index.neck)[1]!, 1);
     expect(bottom(STOMACH)).toBeLessThan(rest(index.thighR)[1]!);
-    // Legs hang under the hip joints, down to the soles.
-    for (const [zone, thigh] of [
-      [LEFT_LEG, index.thighL],
-      [RIGHT_LEG, index.thighR],
+    // Legs hang under the hip joints, down to the soles, in two meeting at the knee (CH-5c:
+    // a bent leg is posed as drawn).
+    for (const [zone, thigh, shin] of [
+      [LEFT_LEG, index.thighL, index.shinL],
+      [RIGHT_LEG, index.thighR, index.shinR],
     ] as const) {
-      const [leg] = zones(zone);
-      expect(leg!.a[0]).toBeCloseTo(rest(thigh)[0]!, 3);
-      expect(leg!.a[1] - leg!.radius).toBeCloseTo(0, 3);
-      expect(leg!.b[1] + leg!.radius).toBeGreaterThan(rest(thigh)[1]!);
+      const [upper, lower] = zones(zone);
+      expect(upper!.a[0]).toBeCloseTo(rest(thigh)[0]!, 1);
+      expect(upper!.b[1] + upper!.radius).toBeGreaterThan(rest(thigh)[1]!);
+      expect(upper!.a).toEqual(lower!.b);
+      expect(upper!.a[1]).toBeCloseTo(rest(shin)[1]!, 1);
+      expect(lower!.a[1] - lower!.radius).toBeCloseTo(0, 3);
     }
 
-    // Arms, for each hold and layer worn (CH-3c): shoulder, elbow and wrist of its pose,
-    // averaged over its poses. FIT_ZONES=1 prints the table for sim/hit-zones.ts.
-    const items = loadItems();
-    const gun = (id: string, aim: number) => (layer: Layer) => {
-      const def = weaponDef(items, id);
-      const pose = new Pose(skeleton);
-      const h = { kind: def.hold ?? 'rifle', aim, pitch: 0, tilt: 0, kick: 0 } as const;
-      holdGun(pose, h, def.model, layer);
-      return pose;
-    };
-    const knifeGrip = (items.get('knife')!.model as { grip: [number, number, number] }).grip;
-    const posesFor: Record<Hold, ((layer: Layer) => Pose)[]> = {
-      rifle: [gun('akm', 0), gun('akm', 1), gun('m416', 0), gun('m416', 1)],
-      pistol: [gun('m9a3', 0), gun('m9a3', 1)],
-      knife: [
-        (layer) => {
-          const pose = new Pose(skeleton);
-          holdKnife(pose, knifeGrip, -1, layer);
-          return pose;
-        },
-      ],
-      none: [
-        (layer) => {
-          const pose = new Pose(skeleton);
-          armsDown(pose, layer);
-          return pose;
-        },
-      ],
+    // Arms with a knife or empty hands, for each layer worn (CH-3c): shoulder, elbow and
+    // wrist of its pose. FIT_ZONES=1 prints the table for sim/hit-zones.ts.
+    const knifeGrip = (loadItems().get('knife')!.model as { grip: [number, number, number] }).grip;
+    const posesFor: Record<'knife' | 'none', (layer: Layer) => Pose> = {
+      knife: (layer) => {
+        const pose = new Pose(skeleton);
+        holdKnife(pose, knifeGrip, -1, layer);
+        return pose;
+      },
+      none: (layer) => {
+        const pose = new Pose(skeleton);
+        armsDown(pose, layer);
+        return pose;
+      },
     };
     const r3 = (n: number) => Math.round(n * 1000) / 1000 || 0;
     const table: string[] = [];
-    for (const hold of HOLDS)
+    for (const hold of ['knife', 'none'] as const)
       for (const layer of LAYERS) {
-        const poses = posesFor[hold].map((make) => make(layer));
+        const pose = posesFor[hold](layer);
         const arms: string[] = [];
         for (const [zone, bones] of [
           [LEFT_ARM, [index.upperArmL, index.forearmL, index.handL]],
           [RIGHT_ARM, [index.upperArmR, index.forearmR, index.handR]],
         ] as const) {
           const [shoulder, elbow, wrist] = bones.map((b) =>
-            [0, 1, 2].map(
-              (k) =>
-                poses.reduce((sum, p) => sum + sim(p.position(b, new THREE.Vector3()))[k]!, 0) /
-                poses.length,
-            ),
+            sim(pose.position(b, new THREE.Vector3())),
           );
           arms.push(
             `...arm(${zone === LEFT_ARM ? 'LEFT_ARM' : 'RIGHT_ARM'}, ${[shoulder!, elbow!, wrist!]
@@ -153,6 +242,56 @@ describe('skeleton', () => {
       }
     if (import.meta.env.FIT_ZONES) console.log(table.join('\n'));
   });
+
+  it("fits each gun's arm zones to its drawn hold, at every aim and look (CH-3g)", () => {
+    // sim/zone-table.ts is the drawn joints at its aims, pitches and layers; the sim blends
+    // between them. Out of date (a gun added or its points moved, a hold changed): run
+    // `node scripts/anim-check.mjs --zones`.
+    const items = loadItems();
+    const guns = [...items.values()].filter((d): d is WeaponDef => d.type === 'weapon');
+    const got = new Float64Array(18);
+    type Where = 'grid' | 'held' | 'raising';
+    const worst: Record<Where, { d: number; at: string }> = {
+      grid: { d: 0, at: '' },
+      held: { d: 0, at: '' },
+      raising: { d: 0, at: '' },
+    };
+    const measure = (gun: WeaponDef, aim: number, pitch: number, layer: Layer, key: Where) => {
+      const want = armJoints(skeleton, gun, aim, pitch, layer);
+      gunArms(gun.id, gun.hold ?? 'rifle', layer, aim, pitch, got);
+      for (let j = 0; j < 18; j += 3) {
+        const d = Math.hypot(
+          got[j]! - want[j]!,
+          got[j + 1]! - want[j + 1]!,
+          got[j + 2]! - want[j + 2]!,
+        );
+        if (d > worst[key].d)
+          worst[key] = {
+            d,
+            at: `${gun.id} ${layer} aim ${aim} pitch ${pitch.toFixed(3)} joint ${j / 3}`,
+          };
+      }
+    };
+    for (const gun of guns) {
+      expect(ARM_GUNS[gun.id], `${gun.id}: run anim-check --zones`).toBeDefined();
+      for (const layer of LAYERS) {
+        // On the table's samples, all of them: only its rounding to the centimeter.
+        for (const aim of ARM_AIMS)
+          for (const pitch of ARM_PITCHES) measure(gun, aim, pitch, layer, 'grid');
+        // Between them, where a fight looks (within 0.7 of level): the blend holds.
+        for (const aim of [0, 0.25, 0.75, 1])
+          for (let i = 0; i < ARM_PITCHES.length - 1; i++) {
+            const pitch = (ARM_PITCHES[i]! + ARM_PITCHES[i + 1]!) / 2;
+            if (Math.abs(pitch) <= 0.7)
+              measure(gun, aim, pitch, layer, aim % 1 ? 'raising' : 'held');
+          }
+      }
+    }
+    expect(worst.grid.d, `${worst.grid.at}: run anim-check --zones`).toBeLessThan(0.009);
+    expect(worst.held.d, worst.held.at).toBeLessThan(ARM_BLEND_LIMIT.held);
+    expect(worst.raising.d, worst.raising.at).toBeLessThan(ARM_BLEND_LIMIT.raising);
+    // A minute or so with the whole suite running.
+  }, 120_000);
 
   it("puts a bent pose's joints where they should be", () => {
     const pose = new Pose(skeleton);

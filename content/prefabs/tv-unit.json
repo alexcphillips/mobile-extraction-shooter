@@ -127,10 +127,7 @@
       "id": "loose",
       "pos": [0.8, 0.5, 0.05],
       "mix": {
-        "tables": {
-          "household": 1,
-          "electronics": 1
-        }
+        "blend": "living-room"
       },
       "chance": 0.25
     }

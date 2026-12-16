@@ -27,6 +27,7 @@ import { ROUTES } from '../../shared/src/sim/routes';
 import {
   loadEnemies,
   loadItems,
+  loadLootBlends,
   loadLootContainers,
   loadLootTables,
   loadMap,
@@ -174,8 +175,8 @@ function raids(id: string, seeds: number[], minutes: number): void {
       infiniteConsumables: false,
     };
     placeLootContainers(sim, map, kinds);
-    fillLootContainers(sim, map, items, tables, kinds);
-    rollLootSpawns(sim, map, items, tables);
+    fillLootContainers(sim, map, items, tables, kinds, loadLootBlends());
+    rollLootSpawns(sim, map, items, tables, loadLootBlends());
     startRaid(sim, map, minutes * 60 + 10);
     openExtractions(sim, player, spawn);
     syncDoors(sim, world, nav);

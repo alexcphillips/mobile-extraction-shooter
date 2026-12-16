@@ -5,6 +5,7 @@ import { isBleeding } from './sim/health';
 import { MOVEMENT } from './sim/movement';
 import { insidePolygon } from './sim/raid';
 import type { Character, EntityId, SimState } from './sim/state';
+import { hypot } from './math';
 
 /*
  * Following the tutorial's steps (TU-2, 2026-11-09; content/tutorials.ts): which step
@@ -68,7 +69,7 @@ function triggered(
   if (!c || c.health.dead) return false;
   switch (trigger.type) {
     case 'moved':
-      return Math.hypot(c.x - p.fromX, c.z - p.fromZ) >= trigger.distance;
+      return hypot(c.x - p.fromX, c.z - p.fromZ) >= trigger.distance;
     case 'zone':
       return insidePolygon(step.zonePoints ?? [], c.x, c.z);
     case 'vault':

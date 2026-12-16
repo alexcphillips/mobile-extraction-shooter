@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "kitchen",
+  "name": "Kitchen",
+  "about": "A kitchen: food out and in the fridge, and the kitchen things.",
+  "mix": {
+    "tables": {
+      "fridge-food": 1,
+      "groceries": 0.7,
+      "household": 0.4
+    },
+    "each": true
+  }
+}

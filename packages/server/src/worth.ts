@@ -43,6 +43,24 @@ export function gearWorth(items: ItemDb, g: Gear, found = false): number {
   );
 }
 
+/**
+ * What a profile is worth now, for the money board: the balance, plus everything it owns
+ * (stash, gear, the knife and quest pouch too) at what a vendor pays. Not what's listed on
+ * the market: that's escrowed until it sells or comes back.
+ */
+export function profileWorth(items: ItemDb, p: Profile): number {
+  return (
+    p.money +
+    itemsWorth(items, [
+      ...GEAR_SLOTS.map((s) => p.gear[s]),
+      ...(p.gear.quest ?? []),
+      ...inGrid(p.gear.pockets),
+      ...inGrid(p.gear.vault),
+      ...p.stash.flatMap(inGrid),
+    ])
+  );
+}
+
 /** Every item in a profile, those in bags and guns' fitted parts too: each with its count. */
 export function* everyItem(p: Profile): Generator<Item> {
   function* walk(item: Item | null | undefined): Generator<Item> {

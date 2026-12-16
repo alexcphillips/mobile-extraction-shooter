@@ -22,6 +22,7 @@ import {
 } from '@mes/shared';
 import type { AppEnv } from './auth';
 import { loadItems } from './content';
+import { profileWorth } from './worth';
 import { body, fail, isObject } from './errors';
 
 /**
@@ -115,11 +116,14 @@ export function writeProfile(
   p: Profile,
   why: Why,
 ) {
-  return db
-    .prepare(
-      'UPDATE profiles SET version = version + 1, data = ?, updated_at = ?, why = ? WHERE account_id = ? AND version = ?',
-    )
-    .bind(JSON.stringify(p), Date.now(), why, account, version);
+  return (
+    db
+      .prepare(
+        'UPDATE profiles SET version = version + 1, data = ?, updated_at = ?, why = ?, worth = ? WHERE account_id = ? AND version = ?',
+      )
+      // Its worth with it, for the money board (features/leaderboards.md).
+      .bind(JSON.stringify(p), Date.now(), why, profileWorth(loadItems(), p), account, version)
+  );
 }
 
 /** Notes that a player played today (UTC), for the board's return rates. */

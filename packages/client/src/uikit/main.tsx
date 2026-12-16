@@ -16,11 +16,15 @@ import {
   Modal,
   Money,
   Panel,
+  RowOpen,
   TabBar,
   Tag,
+  Tools,
   TopBar,
 } from '../ui/kit';
+import { LeaderboardsPage } from '../ui/leaderboards-page';
 import { colorOf } from '../ui/levels';
+import { MOCK_BOARDS, mockLoad, mockMine } from './boards-fixture';
 import './uikit.css';
 
 /*
@@ -69,6 +73,10 @@ const CHIPS = [
 function Proof(): ReactNode {
   const [tab, setTab] = useState('browse');
   const [chip, setChip] = useState('all');
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState<'cheap' | 'dear'>('cheap');
+  const [showLocked, setShowLocked] = useState(true);
+  const [opened, setOpened] = useState(false);
   const [busy, setBusy] = useState(false);
   const [modal, setModal] = useState<null | 'plain' | 'destructive'>(
     new URLSearchParams(location.search).has('modal') ? 'plain' : null,
@@ -105,6 +113,24 @@ function Proof(): ReactNode {
         onChange={setTab}
       />
       <ChipRow chips={CHIPS} on={chip} onPick={setChip} label="Item kinds" />
+      <Tools
+        search={{ value: query, onChange: setQuery, label: 'Search' }}
+        chips={{ chips: CHIPS, on: chip, onPick: setChip, label: 'Item kinds' }}
+        sort={{
+          options: [
+            ['cheap', 'Price ↑'],
+            ['dear', 'Price ↓'],
+          ],
+          value: sort,
+          onChange: setSort,
+        }}
+        toggle={{
+          on: showLocked,
+          onChange: setShowLocked,
+          label: 'Show locked',
+          button: showLocked ? 'Hide locked' : 'Show locked',
+        }}
+      />
       <div className="proof-grid">
         <Panel
           title="Buttons and badges"
@@ -147,11 +173,26 @@ function Proof(): ReactNode {
         </Panel>
         <Panel title="List rows" meta="Market">
           <ListRow
+            lead={
+              <img
+                className="proof-lead"
+                style={{ ['--rarity' as string]: colorOf(gun) }}
+                src={art(gun) ?? ''}
+                alt=""
+              />
+            }
             name={gun.name}
-            meta="3 listed · cheapest"
+            meta="3 listed · cheapest; tap to open"
             value={<Money amount={48_250} />}
-            onClick={() => {}}
+            open={opened}
+            onClick={() => setOpened(!opened)}
           />
+          {opened && (
+            <RowOpen>
+              <Button>All offers</Button>
+              <Button kind="main">Buy</Button>
+            </RowOpen>
+          )}
           <ListRow
             name={ammo.name}
             meta="×60"
@@ -170,6 +211,12 @@ function Proof(): ReactNode {
             value={<Money amount={168_120} compact />}
           />
           <ListRow name="Repairs" meta="A loss" value={<Money amount={-2_500} />} />
+          <ListRow
+            name="Canceled listing"
+            meta="Dimmed: closed"
+            value={<Money amount={385} />}
+            dim
+          />
         </Panel>
         <Panel title="Item cards" meta="Each rarity">
           <div className="proof-cards">
@@ -254,4 +301,18 @@ function Proof(): ReactNode {
   );
 }
 
-createRoot(document.getElementById('uikit')!).render(<Proof />);
+// ?page=leaderboards: the leaderboards page on made-up boards (UI-12's mock).
+const page = new URLSearchParams(location.search).get('page');
+createRoot(document.getElementById('uikit')!).render(
+  page === 'leaderboards' ? (
+    <LeaderboardsPage
+      boards={MOCK_BOARDS}
+      load={mockLoad}
+      loadMine={mockMine}
+      onBack={() => {}}
+      bar={{ money: 81_300, xp: 4_000, onLink: () => {} }}
+    />
+  ) : (
+    <Proof />
+  ),
+);

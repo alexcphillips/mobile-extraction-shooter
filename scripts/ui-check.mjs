@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The house style's check (docs/ui.md): lists raw colors, font sizes and layout media queries
-// outside the token block in the client's stylesheets (src/styles/), and raw colors in its ui/ code.
+// outside the token block in the client's stylesheets (src/styles/), and raw colors in its ui/ and hud/ code.
 // Real exceptions go in scripts/uikit/ui-check-keep.json, each with its reason.
 // Usage: node scripts/ui-check.mjs   (exits 1 on findings or stale keep entries)
 import fs from 'node:fs';
@@ -19,8 +19,11 @@ const files = [];
 for (const name of fs.readdirSync(path.join(root, client, 'styles')).sort()) {
   if (name.endsWith('.css')) files.push(`${client}/styles/${name}`);
 }
-for (const name of fs.readdirSync(path.join(root, client, 'ui'), { recursive: true }).sort()) {
-  if (/\.tsx?$/.test(name) && !/\.test\./.test(name)) files.push(`${client}/ui/${name}`);
+// The screens' code, and the raid HUD's (UI-11).
+for (const dir of ['ui', 'hud']) {
+  for (const name of fs.readdirSync(path.join(root, client, dir), { recursive: true }).sort()) {
+    if (/\.tsx?$/.test(name) && !/\.test\./.test(name)) files.push(`${client}/${dir}/${name}`);
+  }
 }
 
 let bad = 0;

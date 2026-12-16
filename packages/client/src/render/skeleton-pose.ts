@@ -1,12 +1,19 @@
 import {
   SKELETON_BONES,
   type Layer,
+  type ActionPlace,
   type ClipDef,
   type MountSlot,
   type SkeletonBone,
   type SkeletonDef,
+  hypot,
 } from '@mes/shared';
 import * as THREE from 'three';
+import { DROP, PLACES, placePoint, type ActionFrame, type ActionGun } from './gun-actions';
+import { CARRY, ITEM_IN_HAND, MED_PLACE_POSE, type MedFrame } from './med-actions';
+import { createHoldShape, sampleHold } from './hold-keys';
+
+const holdShape = createHoldShape();
 
 /*
  * Our own character player (CH-1): poses the skeleton of content/characters/skeleton.json
@@ -176,6 +183,17 @@ export class Pose {
   readonly skin: Float32Array;
   /** The gun's matrix in the character's frame (the old weapon bone). */
   readonly weapon = new Float32Array(16);
+  /**
+   * The fitted magazine's matrix (CH-6a): its shapes are in the gun's frame, so in the gun
+   * it's the weapon matrix, which it is unless a gun action set it this frame (ownMagazine).
+   */
+  readonly magazine = new Float32Array(16);
+  /** Whether magazine was set this frame (a gun action); reset() clears it. */
+  ownMagazine = false;
+  /** The item in the left hand during a med action (CH-6b), in the character's frame. */
+  readonly item = new Float32Array(16);
+  /** Whether item is shown this frame (a med action has it in hand); reset() clears it. */
+  showItem = false;
 
   constructor(readonly skeleton: Skeleton) {
     this.local = new Float32Array(skeleton.count * 4);
@@ -194,6 +212,8 @@ export class Pose {
       q[i + 3] = 1;
     }
     this.move.fill(0);
+    this.ownMagazine = false;
+    this.showItem = false;
   }
 
   /**
@@ -460,16 +480,38 @@ export interface GunPoints {
 }
 
 /**
- * Turns the chest for the hold, places the gun (the weapon matrix) and puts both hands on
- * it by IK: the right on the grip, the left on the support point. Call after the clips and
- * update().
+ * Where holdGun last sent each wrist, in the character's frame: what the clip check
+ * measures a hand off its grip, support or magazine by (CH-6a, clip-check.ts → actionCheck).
  */
-export function holdGun(pose: Pose, h: GunHold, gun: GunPoints, layer: Layer = 'bare'): void {
+export const HAND_TARGETS = { right: new THREE.Vector3(), left: new THREE.Vector3() };
+
+/** A gun action this frame (CH-6a, gun-actions.ts): where it is, and the gun's points. */
+export interface HeldAction {
+  frame: ActionFrame;
+  gun: ActionGun;
+}
+
+/**
+ * Turns the chest for the hold, places the gun (the weapon matrix) and puts both hands on
+ * it by IK: the right on the grip, the left on the support point. With a gun action, the
+ * gun moves by it, the left hand goes where it says and the magazine is placed (the
+ * magazine matrix). Call after the clips and update().
+ */
+export function holdGun(
+  pose: Pose,
+  h: GunHold,
+  gun: GunPoints,
+  layer: Layer = 'bare',
+  act: HeldAction | null = null,
+): void {
   const { index } = pose.skeleton;
   const spec = HOLD[h.kind];
   // The chest turns for a rifle, and the upper body leans with the look, as the shoulders
   // follow the gun up and down.
-  const lean = h.pitch * LOOK_LEAN;
+  // The hold's keys over the look (CH-6c, content/holds): the bend now, the gun's move and
+  // the elbows below.
+  const shape = sampleHold(h.kind, h.aim, h.pitch, holdShape);
+  const lean = h.pitch * LOOK_LEAN - shape.bend;
   pose.turnLocal(index.spine, pitchAxis, lean / 2);
   pose.turnLocal(index.chest, pitchAxis, lean / 2);
   pose.turnLocal(index.neck, pitchAxis, -lean);
@@ -491,7 +533,8 @@ export function holdGun(pose: Pose, h: GunHold, gun: GunPoints, layer: Layer = '
   }
   pose.update();
   pose.position(index.upperArmR, shoulder);
-  pose.position(index.neck, eye).add(v1.fromArray(EYE_FROM_NECK));
+  // The eye tips with the lean, as the head does.
+  pose.position(index.neck, eye).add(v1.fromArray(EYE_FROM_NECK).applyAxisAngle(leanAxis, h.tilt));
 
   // Aimed: the sight under the eye, the butt (if any) back in the shoulder pocket.
   aimed.fromArray(spec.sight).add(eye).sub(v1.fromArray(gun.sight));
@@ -523,30 +566,105 @@ export function holdGun(pose: Pose, h: GunHold, gun: GunPoints, layer: Layer = '
   }
   const tip = h.pitch - follow + spec.lowPitch * (1 - h.aim) + h.kick * 0.06;
   gunQ.multiply(qd.setFromAxisAngle(pitchAxis, tip));
+  // The hold's turn about the grip, then its move in the gun's own frame.
+  v1.fromArray(gun.grip);
+  gunPos.add(va.copy(v1).applyQuaternion(gunQ));
+  gunQ.multiply(shape.turn);
+  gunPos.sub(va.copy(v1).applyQuaternion(gunQ)).add(va.copy(shape.move).applyQuaternion(gunQ));
+  if (act) {
+    // The action's turn about the grip, in the gun's frame, then its move.
+    v1.fromArray(gun.grip);
+    gunPos.add(va.copy(v1).applyQuaternion(gunQ));
+    gunQ.multiply(act.frame.turn);
+    gunPos.sub(va.copy(v1).applyQuaternion(gunQ)).add(act.frame.move);
+  }
   gunMatrix.compose(gunPos, gunQ, ONE).toArray(pose.weapon);
 
   target.fromArray(gun.grip).add(HANDS.rightWrist).applyMatrix4(gunMatrix);
+  HAND_TARGETS.right.copy(target);
   handGoal.copy(gunQ).multiply(HANDS.rightQ);
-  pose.reach(
-    index.upperArmR,
-    index.forearmR,
-    index.handR,
-    target,
-    pole.set(0.25, -1, 0.15),
-    handGoal,
-  );
-  target.fromArray(gun.support).add(HANDS.leftWrist).applyMatrix4(gunMatrix);
-  slideInReach(pose, index.upperArmL, index.forearmL, index.handL, target);
-  handGoal.copy(gunQ).multiply(HANDS.leftQ);
-  pose.reach(
-    index.upperArmL,
-    index.forearmL,
-    index.handL,
-    target,
-    pole.set(-0.25, -1, 0.15),
-    handGoal,
-  );
-  clearArms(pose, layer, false);
+  pose.reach(index.upperArmR, index.forearmR, index.handR, target, shape.elbowR, handGoal);
+  if (act) actionHand(pose, act, target, handGoal);
+  else {
+    target.fromArray(gun.support).add(HANDS.leftWrist).applyMatrix4(gunMatrix);
+    slideInReach(pose, index.upperArmL, index.forearmL, index.handL, target);
+    handGoal.copy(gunQ).multiply(HANDS.leftQ);
+  }
+  HAND_TARGETS.left.copy(target);
+  if (act) {
+    const f = act.frame;
+    pole.lerpVectors(PLACES[f.from].elbow, PLACES[f.to].elbow, f.blend);
+  } else pole.copy(shape.elbowL);
+  pose.reach(index.upperArmL, index.forearmL, index.handL, target, pole, handGoal);
+  // An action's arms follow its places' elbow directions instead: clearing them flips the elbow between frames.
+  if (!act) clearArms(pose, layer, false);
+  if (act) placeMagazine(pose, act);
+}
+
+const placeAt = new THREE.Vector3();
+const placeQ = new THREE.Quaternion();
+const placeAt2 = new THREE.Vector3();
+const placeQ2 = new THREE.Quaternion();
+const chestM = new THREE.Matrix4();
+const chestQ = new THREE.Quaternion();
+
+/** Where the left wrist goes at a place, and the hand's world turn (gunMatrix and gunQ set). */
+function resolvePlace(
+  pose: Pose,
+  place: ActionPlace,
+  off: THREE.Vector3,
+  gun: ActionGun,
+  at: THREE.Vector3,
+  q: THREE.Quaternion,
+): void {
+  const p = PLACES[place];
+  if (p.onGun) {
+    placePoint(place, gun, at).add(p.wrist).add(off).applyMatrix4(gunMatrix);
+    // The support hand takes the handguard where it reaches, as the hold's does.
+    const { index } = pose.skeleton;
+    if (place === 'support') slideInReach(pose, index.upperArmL, index.forearmL, index.handL, at);
+    q.copy(gunQ).multiply(p.hand);
+  } else {
+    chestM.fromArray(pose.world, pose.skeleton.index.chest * 16);
+    at.copy(p.wrist).add(off).applyMatrix4(chestM);
+    q.copy(chestQ.setFromRotationMatrix(chestM)).multiply(p.hand);
+  }
+}
+
+/** The left hand's target and turn for a gun action: eased from one place to the next. */
+function actionHand(pose: Pose, act: HeldAction, to: THREE.Vector3, q: THREE.Quaternion): void {
+  const f = act.frame;
+  resolvePlace(pose, f.from, f.fromOff, act.gun, placeAt, placeQ);
+  resolvePlace(pose, f.to, f.toOff, act.gun, placeAt2, placeQ2);
+  to.lerpVectors(placeAt, placeAt2, f.blend);
+  q.slerpQuaternions(placeQ, placeQ2, f.blend);
+}
+
+const magInHand = new THREE.Matrix4();
+
+/** The magazine for a gun action (pose.magazine): in the gun, in the left hand, let fall or gone. */
+function placeMagazine(pose: Pose, act: HeldAction): void {
+  const f = act.frame;
+  if (f.mag === 'in') return;
+  pose.ownMagazine = true;
+  if (f.mag === 'hidden' || (f.mag === 'drop' && f.dropped > DROP.seen)) {
+    pose.magazine.fill(0);
+    return;
+  }
+  if (f.mag === 'drop') {
+    // Out of the well and falling, from where the gun is now.
+    m1.copy(gunMatrix);
+    m1.elements[13] = m1.elements[13]! - 0.5 * DROP.gravity * f.dropped * f.dropped;
+    m1.toArray(pose.magazine);
+    return;
+  }
+  // In the hand as the hand holds it at the 'mag' place: the hand's matrix times the
+  // inverse of the hand on the magazine in the gun's frame.
+  const p = PLACES.mag;
+  magInHand.compose(placePoint('mag', act.gun, v1).add(p.wrist), p.hand, ONE).invert();
+  m1.fromArray(pose.world, pose.skeleton.index.handL * 16)
+    .multiply(magInHand)
+    .toArray(pose.magazine);
 }
 
 const along = new THREE.Vector3();
@@ -578,6 +696,47 @@ function slideInReach(
   // The nearer of the two places along the gun where the reach is just met.
   const t = -b - Math.sqrt(disc) > 0 ? -b - Math.sqrt(disc) : -b + Math.sqrt(disc);
   if (t > 0) to.addScaledVector(along, t);
+}
+
+const medAt = new THREE.Vector3();
+const medQ = new THREE.Quaternion();
+const medAt2 = new THREE.Vector3();
+const medQ2 = new THREE.Quaternion();
+
+/**
+ * A med action (CH-6b, med-actions.ts): the right hand holds the gun low (CARRY, carried
+ * the gun's in-hand matrix, null with nothing in hand), the left goes from place to place
+ * on the body by IK and the item shows in it (pose.item). Call after the clips and update().
+ */
+export function holdMed(pose: Pose, f: MedFrame, carried: THREE.Matrix4 | null): void {
+  const { index } = pose.skeleton;
+  chestM.fromArray(pose.world, index.chest * 16);
+  chestQ.setFromRotationMatrix(chestM);
+  // The right hand on the grip of a gun held low, as a held gun's hand is (HANDS).
+  gunQ.copy(chestQ).multiply(CARRY.turn);
+  target.copy(CARRY.grip).applyMatrix4(chestM).add(va.copy(HANDS.rightWrist).applyQuaternion(gunQ));
+  handGoal.copy(gunQ).multiply(HANDS.rightQ);
+  HAND_TARGETS.right.copy(target);
+  pose.reach(index.upperArmR, index.forearmR, index.handR, target, CARRY.elbow, handGoal);
+  // The left hand, eased from one place to the next.
+  const a = MED_PLACE_POSE[f.from];
+  const b = MED_PLACE_POSE[f.to];
+  medAt.copy(a.wrist).add(f.fromOff).applyMatrix4(chestM);
+  medQ.copy(chestQ).multiply(a.hand);
+  medAt2.copy(b.wrist).add(f.toOff).applyMatrix4(chestM);
+  medQ2.copy(chestQ).multiply(b.hand);
+  target.lerpVectors(medAt, medAt2, f.blend);
+  handGoal.slerpQuaternions(medQ, medQ2, f.blend);
+  pole.lerpVectors(a.elbow, b.elbow, f.blend);
+  HAND_TARGETS.left.copy(target);
+  pose.reach(index.upperArmL, index.forearmL, index.handL, target, pole, handGoal);
+  if (carried) carryGun(pose, carried);
+  if (f.item === 'hand') {
+    m1.fromArray(pose.world, index.handL * 16)
+      .multiply(m2.makeTranslation(ITEM_IN_HAND.x, ITEM_IN_HAND.y, ITEM_IN_HAND.z))
+      .toArray(pose.item);
+    pose.showItem = true;
+  }
 }
 
 /** The gun follows the right hand (carried while reloading or sprinting, or far away). */
@@ -767,8 +926,8 @@ export function torsoDistance(boxes: readonly TorsoBox[], x: number, y: number, 
     const qy = Math.abs(y - b.y) - b.hy;
     const qz = Math.abs(z - b.z) - b.hd + r;
     // Rounded only round the upright edges, flat top and bottom.
-    const flat = Math.hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - r;
-    const d = Math.hypot(Math.max(flat, 0), Math.max(qy, 0)) + Math.min(Math.max(flat, qy), 0);
+    const flat = hypot(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - r;
+    const d = hypot(Math.max(flat, 0), Math.max(qy, 0)) + Math.min(Math.max(flat, qy), 0);
     best = Math.min(best, d);
   }
   return best;
@@ -784,6 +943,11 @@ export const SHOULDER_CAP = 0.45;
 const FORE_R = 0.045;
 /** Overlap let pass (m): a sleeve brushing the ribs. */
 const SLACK = 0.004;
+/** The elbow's turn is searched this far at a time (radians, 5°), out to SWIVEL_STEPS of
+ * them, then halved this many times (to about 0.3°). */
+const SWIVEL_STEP = (5 * Math.PI) / 180;
+const SWIVEL_STEPS = 12;
+const SWIVEL_HALVINGS = 4;
 const chestInv = new THREE.Matrix4();
 const cs = new THREE.Vector3();
 const ce = new THREE.Vector3();
@@ -814,12 +978,42 @@ function armDepth(
   return worst;
 }
 
+const ins = new THREE.Vector3();
+const ine = new THREE.Vector3();
+const inw = new THREE.Vector3();
+/**
+ * How deep each arm goes into the torso and a layer's gear in a posed body (m, 0 clear;
+ * left, right), the upper arm from under the armpit as clearArms measures it. For checking
+ * clips that key the arms (render/clip-check.ts).
+ */
+export function armsInside(pose: Pose, layer: Layer): [number, number] {
+  const { index } = pose.skeleton;
+  chestInv.fromArray(pose.world, index.chest * 16).invert();
+  const depth = (upper: number, lower: number, hand: number): number =>
+    armDepth(
+      BOXES[layer],
+      pose.position(upper, ins),
+      pose.position(lower, ine),
+      pose.position(hand, inw),
+    );
+  return [
+    depth(index.upperArmL, index.forearmL, index.handL),
+    depth(index.upperArmR, index.forearmR, index.handR),
+  ];
+}
+
+/** How deep the arm goes in with its elbow turned by a round the shoulder–wrist line. */
+function swivelDepth(boxes: readonly TorsoBox[], a: number): number {
+  ce.copy(swivel).applyAxisAngle(axisU, a).add(cs);
+  return armDepth(boxes, cs, ce, cw);
+}
+
 /**
  * How far the last clearArms moved each arm to clear the torso and its gear, in degrees:
  * a hanging arm raised out sideways, and the elbow turned round the shoulder–wrist line
  * (signed). The fit check's arm spread reads it (`anim-check --spread`, the body sheet).
  */
-export const ARM_CLEAR = { raiseL: 0, raiseR: 0, swivelL: 0, swivelR: 0 };
+export const ARM_CLEAR = { raiseL: 0, raiseR: 0, swivelL: 0, swivelR: 0, inL: 0, inR: 0 };
 
 /**
  * Keeps both arms out of the torso and what's worn on it. A free arm (hanging) first
@@ -831,6 +1025,7 @@ export function clearArms(pose: Pose, layer: Layer, free: boolean): void {
   const { index } = pose.skeleton;
   const boxes = BOXES[layer];
   ARM_CLEAR.raiseL = ARM_CLEAR.raiseR = ARM_CLEAR.swivelL = ARM_CLEAR.swivelR = 0;
+  ARM_CLEAR.inL = ARM_CLEAR.inR = 0;
   for (const side of [1, -1]) {
     const [upper, lower, hand] =
       side > 0
@@ -863,18 +1058,38 @@ export function clearArms(pose: Pose, layer: Layer, free: boolean): void {
       }
       if (depth <= SLACK) continue;
     }
-    // Turn the elbow round the shoulder–wrist line.
+    // Turn the elbow round the shoulder–wrist line: the least turn either way that clears
+    // (CH-3g), so the elbow moves smoothly as the hold does and never swings further than
+    // it must. Stepped out SWIVEL_STEP at a time, then halved down to the edge; if nothing
+    // clears, the turn that goes in least.
     axisU.subVectors(cw, cs).normalize();
     swivel.subVectors(ce, cs);
     let bestAngle = 0;
     let best = depth;
-    for (let k = -12; k <= 12; k++) {
-      if (!k) continue;
-      const a = (k * 10 * Math.PI) / 180;
-      ce.copy(swivel).applyAxisAngle(axisU, a).add(cs);
-      const d = armDepth(boxes, cs, ce, cw) + Math.abs(a) * 0.002;
-      if (d < best - 1e-4) [best, bestAngle] = [d, a];
+    let cleared = 0;
+    for (let k = 1; k <= SWIVEL_STEPS && !cleared; k++)
+      for (const sign of [1, -1]) {
+        const a = sign * k * SWIVEL_STEP;
+        const d = swivelDepth(boxes, a);
+        if (d <= SLACK) {
+          cleared = a;
+          break;
+        }
+        if (d < best - 1e-4) [best, bestAngle] = [d, a];
+      }
+    if (cleared) {
+      let lo = cleared - Math.sign(cleared) * SWIVEL_STEP;
+      let hi = cleared;
+      for (let i = 0; i < SWIVEL_HALVINGS; i++) {
+        const mid = (lo + hi) / 2;
+        if (swivelDepth(boxes, mid) <= SLACK) hi = mid;
+        else lo = mid;
+      }
+      bestAngle = hi;
     }
+    const left = cleared ? 0 : Math.max(0, best - SLACK);
+    if (side > 0) ARM_CLEAR.inR = left;
+    else ARM_CLEAR.inL = left;
     if (!bestAngle) continue;
     if (side > 0) ARM_CLEAR.swivelR = bestAngle / DEG;
     else ARM_CLEAR.swivelL = bestAngle / DEG;

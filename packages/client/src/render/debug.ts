@@ -1,4 +1,4 @@
-import { RAID, type CompiledMap, type CompiledMarker, type HeightGrid } from '@mes/shared';
+import { RAID, type CompiledMap, type CompiledMarker, type HeightGrid, hypot } from '@mes/shared';
 import * as THREE from 'three';
 import { TriangleBuilder } from './geometry';
 import { bakedMaterial } from './material';
@@ -73,7 +73,7 @@ export function buildDebug(
       const [x0, z0] = zone.points[i]!;
       const [x1, z1] = zone.points[(i + 1) % n]!;
       // Every 2 m, so the outline follows the hills; an extraction's lies on its floor.
-      const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 2));
+      const steps = Math.max(1, Math.ceil(hypot(x1 - x0, z1 - z0) / 2));
       for (let k = 0; k < steps; k++) {
         const x = x0 + ((x1 - x0) * k) / steps;
         const z = z0 + ((z1 - z0) * k) / steps;

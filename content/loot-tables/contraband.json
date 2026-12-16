@@ -10,7 +10,7 @@
     },
     {
       "item": "cigar-box",
-      "weight": 1.2
+      "weight": 0.84
     },
     {
       "item": "caviar-tin",
@@ -19,6 +19,26 @@
     {
       "item": "bearer-bonds",
       "weight": 0.1
+    },
+    {
+      "item": "case-of-saffron",
+      "weight": 0.84
+    },
+    {
+      "item": "black-truffles",
+      "weight": 0.84
+    },
+    {
+      "item": "imperial-matcha",
+      "weight": 0.84
+    },
+    {
+      "item": "aged-bourbon",
+      "weight": 0.84
+    },
+    {
+      "item": "smartphone",
+      "weight": 0.84
     }
   ]
 }

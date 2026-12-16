@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "shop-counter",
+  "name": "Shop counter",
+  "about": "Behind a shop's counter: stock and the till.",
+  "mix": {
+    "tables": {
+      "groceries": 1,
+      "till": 0.4
+    },
+    "each": true
+  }
+}

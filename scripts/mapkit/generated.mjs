@@ -399,6 +399,8 @@ export async function writeJson(path, doc) {
  */
 export async function writeGenerated({ file, map, by, root, argv, seed }) {
   const { dryRun, reclaim, dump, reseed } = options(argv);
+  // One of the Mac's shared heavy-work slots (scripts/heavy-slot.mjs) for the checks below.
+  await (await import('../heavy-slot.mjs')).heavySlot(basename(by));
   // Flush faces of two colors tear on screen (scripts/coplanar-faces.mjs; the user's report,
   // 2026-12-03): the script's own boxes and cylinders have the smaller face of each pair
   // pulled 2 mm back before anything is written or compared.

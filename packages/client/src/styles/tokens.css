@@ -37,6 +37,14 @@
   --new: #4fb8d6;
   --favorite: #ffd25a;
   --barter: #7fd0c0;
+  --guide: #ffd23f; /* the tutorial's highlight: its card, marker and outlined buttons */
+
+  /* Raid HUD: a body zone's color by HP left, full to gone (hud/vitals.ts ZONE_COLORS). */
+  --zone-ok: #5cb85c;
+  --zone-hurt: #c9d23f;
+  --zone-bad: #f0a030;
+  --zone-critical: #e74c3c;
+  --zone-gone: #222;
 
   /* Type scale (ui.md, Type scale). */
   --fs-tag: 10px;
@@ -46,6 +54,7 @@
   --fs-body: 13px;
   --fs-title: 16px;
   --fs-hero: 20px;
+  --fs-display: 40px; /* the results' one total, the only display size outside the main menu */
   --fs-input: 16px; /* text fields: iOS zooms in on focus below 16px */
 }
 /* ui-check: end tokens */

@@ -16,7 +16,10 @@ import { loadEnemies, loadItems } from '../content';
 import { CapsuleBody } from '../render/capsule-body';
 import { DEFAULT_OUTFIT, loadCharacter } from '../render/character';
 import { CharacterBody, CharacterRig } from '../render/character-body';
+import type { GameBody } from '../render/game-body';
+import { OwnBody } from '../render/own-body';
 import { startOwnBodies } from './own';
+import { startClipFilm } from './film';
 import { startBodySheet } from './sheet';
 
 /** One pose to show: a character set up in that state. */
@@ -63,6 +66,13 @@ const POSES: Pose[] = [
     name: 'crouch walk',
     set: (c, i) => (rifle(c, i), (c.height = MOVEMENT.crouchHeight), moving(1.5, 0)(c)),
   },
+  { name: 'prone', set: (c, i) => (rifle(c, i), (c.height = MOVEMENT.proneHeight)) },
+  {
+    name: 'crawl',
+    set: (c, i) => (rifle(c, i), (c.height = MOVEMENT.proneHeight), moving(0.8, 0)(c)),
+  },
+  { name: 'jump', set: (c, i) => (rifle(c, i), (c.mode = 'air')) },
+  { name: 'vault', set: (c, i) => (rifle(c, i), (c.mode = 'vault')) },
   { name: 'lean left aimed', set: (c, i) => (rifle(c, i), (c.aim = 1), (c.lean = -1)) },
   { name: 'lean right aimed', set: (c, i) => (rifle(c, i), (c.aim = 1), (c.lean = 1)) },
   {
@@ -165,7 +175,9 @@ function character(id: number, x: number): Character {
  * zones drawn see-through over them, to check animation and that bodies match their hit
  * zones. ?focus=<n> looks at one, ?view=front|side|back|top turns the camera, ?zones=0
  * hides the hit zones, ?close frames the head, ?t=<seconds> stops time there (for screenshots).
- * ?body=own shows our own body instead (bodies/own.ts); ?body=sheet the body sheet (bodies/sheet.ts).
+ * ?body=pack shows the pack's body for comparing; ?body=own our body in the fit check's poses
+ * (bodies/own.ts); ?body=sheet the body sheet (bodies/sheet.ts);
+ * ?body=film&clip=<id> a clip's filmstrip (bodies/film.ts).
  */
 export async function startBodies(canvas: HTMLCanvasElement, status: HTMLElement): Promise<void> {
   const q = new URLSearchParams(location.search);
@@ -173,9 +185,13 @@ export async function startBodies(canvas: HTMLCanvasElement, status: HTMLElement
   if (q.get('body') === 'own') return startOwnBodies(canvas, status, q);
   // CH-3e: kits by poses, close and at range (scripts/body-sheet.mjs).
   if (q.get('body') === 'sheet') return startBodySheet(canvas, status, q);
+  // CH-4a: a clip's filmstrip (scripts/anim-shot.mjs).
+  if (q.get('body') === 'film') return startClipFilm(canvas, status, q);
   const items = loadItems();
   const enemies = loadEnemies();
-  const rig = new CharacterRig(await loadCharacter('/characters/mannequin.glb'));
+  // Our own game body (CH-5c: the default); ?body=pack the pack's, to compare them.
+  const own = q.get('body') !== 'pack';
+  const rig = own ? null : new CharacterRig(await loadCharacter('/characters/mannequin.glb'));
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -200,7 +216,7 @@ export async function startBodies(canvas: HTMLCanvasElement, status: HTMLElement
     const outfit: Outfit = pose.enemy
       ? (enemies.types.get(pose.enemy)?.outfits?.[0] ?? DEFAULT_OUTFIT)
       : DEFAULT_OUTFIT;
-    const body = new CharacterBody(rig, outfit, c);
+    const body: GameBody = rig ? new CharacterBody(rig, outfit, c) : new OwnBody(outfit, c);
     scene.add(body.root);
     const zones = q.get('zones') === '0' ? null : new CapsuleBody(0.35);
     if (zones) scene.add(zones.root);

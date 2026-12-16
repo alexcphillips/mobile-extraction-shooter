@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "server-highend",
+  "name": "High-end server",
+  "about": "A serious company's servers.",
+  "mix": {
+    "tables": {
+      "computer-parts-highend": 1,
+      "legendary-electronics": 0.36
+    },
+    "each": true
+  }
+}

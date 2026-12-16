@@ -16,14 +16,20 @@ const readDir = (dir) => {
   const files = {};
   for (const f of readdirSync(resolve(ROOT, 'content', dir)))
     if (f.endsWith('.json'))
-      files[`content/${dir}/${f}`] = JSON.parse(readFileSync(resolve(ROOT, 'content', dir, f), 'utf8'));
+      files[`content/${dir}/${f}`] = JSON.parse(
+        readFileSync(resolve(ROOT, 'content', dir, f), 'utf8'),
+      );
   return files;
 };
 
 const lib = await importTs([SHARED]);
 const t0 = performance.now();
 const prefabs = lib.loadById(lib.PREFAB_FORMAT, readDir('prefabs'));
-const maps = lib.loadById(lib.MAP_FORMAT, { [`content/maps/${mapId}.json`]: JSON.parse(readFileSync(resolve(ROOT, 'content/maps', `${mapId}.json`), 'utf8')) });
+const maps = lib.loadById(lib.MAP_FORMAT, {
+  [`content/maps/${mapId}.json`]: JSON.parse(
+    readFileSync(resolve(ROOT, 'content/maps', `${mapId}.json`), 'utf8'),
+  ),
+});
 const compiled = lib.compileMap(maps.get(mapId), prefabs);
 const t1 = performance.now();
 const world = new lib.CollisionWorld(compiled.world);
@@ -38,6 +44,7 @@ for (const [key, format, dir] of [
   ['loadouts', lib.LOADOUT_FORMAT, 'loadouts'],
   ['lootTables', lib.LOOT_TABLE_FORMAT, 'loot-tables'],
   ['lootContainers', lib.LOOT_CONTAINER_FORMAT, 'loot-containers'],
+  ['lootBlends', lib.LOOT_BLEND_FORMAT, 'loot-blends'],
 ])
   content[key] = [...lib.loadById(format, readDir(dir))];
 
@@ -46,11 +53,35 @@ const write = (name, data) => {
   writeFileSync(resolve(OUT, name), gz);
   return `${name} ${(data.length / 1e6).toFixed(1)} MB raw, ${(gz.length / 1e6).toFixed(2)} MB gz`;
 };
-console.log(`compile ${(t1 - t0).toFixed(0)} ms, live nav build ${(t2 - t1).toFixed(0)} ms (${nav.nodeCount} nodes)`);
+console.log(
+  `compile ${(t1 - t0).toFixed(0)} ms, live nav build ${(t2 - t1).toFixed(0)} ms (${nav.nodeCount} nodes)`,
+);
 // Only what the sim reads (grep of map.* in shared/sim and nav): no shapes or looks.
-const SIM_KEYS = ['id', 'world', 'markers', 'zones', 'movers', 'doors', 'glass', 'patrols', 'pmcs',
-  'rotatingExtractions', 'scavStartShare', 'scavPerSlot', 'lootGroups', 'hearingScale', 'enemyClearance'];
-const simMap = Object.fromEntries(SIM_KEYS.filter((k) => k in compiled).map((k) => [k, compiled[k]]));
-console.log(write(`${mapId}-map.dat`, Buffer.from(JSON.stringify(simMap, (_k, v) => (ArrayBuffer.isView(v) ? Array.from(v) : v)))));
+const SIM_KEYS = [
+  'id',
+  'world',
+  'markers',
+  'zones',
+  'movers',
+  'doors',
+  'glass',
+  'patrols',
+  'pmcs',
+  'rotatingExtractions',
+  'scavStartShare',
+  'scavPerSlot',
+  'lootGroups',
+  'hearingScale',
+  'enemyClearance',
+];
+const simMap = Object.fromEntries(
+  SIM_KEYS.filter((k) => k in compiled).map((k) => [k, compiled[k]]),
+);
+console.log(
+  write(
+    `${mapId}-map.dat`,
+    Buffer.from(JSON.stringify(simMap, (_k, v) => (ArrayBuffer.isView(v) ? Array.from(v) : v))),
+  ),
+);
 console.log(write(`${mapId}-nav.dat`, Buffer.from(bake)));
 console.log(write('content.dat', Buffer.from(JSON.stringify(content))));

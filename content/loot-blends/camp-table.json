@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "camp-table",
+  "name": "Camp table",
+  "about": "A folding table in a post or a camp: radios and the crew's things.",
+  "mix": {
+    "tables": {
+      "electronics": 1,
+      "personal-kit": 0.5
+    },
+    "each": true
+  }
+}

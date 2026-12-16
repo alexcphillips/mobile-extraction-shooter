@@ -2,6 +2,7 @@ import { LAYOUT_SLOTS, equippedLayout, type Settings } from '@mes/shared';
 import { useRef, useState, type ReactNode } from 'react';
 import { decodeLayout, encodeLayout } from '../hud/layout-code';
 import { settings } from '../settings';
+import { Button } from './kit';
 
 const isDefault = (s: Settings, slot: number): boolean => {
   const l = s.layouts[slot]!;
@@ -78,8 +79,8 @@ export function LayoutSettings(props: { s: Settings; onEdit: () => void }): Reac
           in raids.
         </p>
       </fieldset>
-      <div className="row">
-        <button onClick={props.onEdit}>Edit layout {slot + 1}</button>
+      <div className="settings-buttons">
+        <Button onClick={props.onEdit}>Edit layout {slot + 1}</Button>
       </div>
       <div className="layout-share">
         <label>
@@ -92,7 +93,7 @@ export function LayoutSettings(props: { s: Settings; onEdit: () => void }): Reac
             onFocus={(e) => e.target.select()}
           />
         </label>
-        <button onClick={copy}>Copy</button>
+        <Button onClick={copy}>Copy</Button>
       </div>
       <div className="layout-share">
         <label>
@@ -113,15 +114,15 @@ export function LayoutSettings(props: { s: Settings; onEdit: () => void }): Reac
         </label>
         {confirming ? (
           <>
-            <button className="danger" onClick={() => load(true)}>
+            <Button onClick={() => setConfirming(false)}>Cancel</Button>
+            <Button kind="danger" onClick={() => load(true)}>
               Replace layout {slot + 1}
-            </button>
-            <button onClick={() => setConfirming(false)}>Cancel</button>
+            </Button>
           </>
         ) : (
-          <button disabled={!pasted.trim()} onClick={() => load(false)}>
+          <Button disabled={!pasted.trim()} onClick={() => load(false)}>
             Load
-          </button>
+          </Button>
         )}
       </div>
       {message && <p className={message.bad ? 'hint bad' : 'hint'}>{message.text}</p>}

@@ -1,52 +1,24 @@
-/* The friends page (ui/friends-page.tsx). */
+/* The friends page (ui/friends-page.tsx) and the avatars it shares with the party drawer. */
 
-/* The friends page (co-op C1–C2). */
-/* The friends page (restyled 2026-11-06): adding and requests, and your friends, as panels. */
+/*
+ * Two kit panels (UI-10): adding and requests, then your friends, twice as wide. They wrap
+ * to one column in a narrow window without a width query.
+ */
 .friends-layout {
-  display: grid;
-  grid-template-columns: minmax(260px, 1fr) minmax(300px, 2fr);
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 10px;
   min-height: 0;
   overflow-y: auto;
 }
 
-@media (max-width: 640px) {
-  .friends-layout {
-    grid-template-columns: 1fr;
-  }
+.friends-layout > .friends-panel:first-child {
+  flex: 1 1 260px;
 }
 
-.friends-panel {
-  padding: 0 12px 12px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--panel);
-}
-
-.friends-head {
-  margin: 0 -12px 10px;
-  padding: 7px 12px;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(to bottom, var(--raised-hi), var(--raised));
-  box-shadow: inset 3px 0 0 var(--accent);
-  color: var(--text);
-  font-size: var(--fs-label);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.friends-head span {
-  color: var(--muted);
-}
-
-.friends-sub {
-  margin: 14px 0 6px;
-  color: var(--muted);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.friends-layout > .friends-panel:last-child {
+  flex: 2 1 300px;
 }
 
 .friends-add {
@@ -57,45 +29,50 @@
 .friends-add input {
   flex: 1;
   min-width: 0;
-  padding: 7px 10px;
+  padding: 6px 10px;
   border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--bg);
+  background: var(--well);
   color: inherit;
-  /* 16px stops iOS zooming in on focus. */
-  font-size: var(--fs-title);
+  font-size: var(--fs-input);
   user-select: text;
   -webkit-user-select: text;
 }
 
+.friends-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.ui-row-open .friends-note {
+  margin: 0 auto 0 0;
+}
+
+.friends-sub {
+  margin: 16px 0 4px;
+  color: var(--text-soft);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 .friends-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 0;
+  margin: 0 -12px;
   padding: 0;
   list-style: none;
 }
 
-.friends-list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--raised);
-}
-
+/* A player's initial in a square, with a dot for where they are. */
 .friends-avatar {
   position: relative;
   display: grid;
   flex: none;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 4px;
-  background: linear-gradient(to bottom right, var(--line-strong), var(--raised-hi));
+  width: 32px;
+  height: 32px;
+  background: var(--raised-hi);
+  color: var(--text-soft);
   font-weight: 800;
 }
 
@@ -105,7 +82,7 @@
   bottom: -3px;
   width: 10px;
   height: 10px;
-  border: 2px solid var(--raised);
+  border: 2px solid var(--panel);
   border-radius: 50%;
   background: var(--dim);
 }
@@ -114,8 +91,9 @@
   background: var(--gain);
 }
 
+/* In a raid: busy, so not the gain of "online"; accent would read as selected. */
 .friends-dot.raid {
-  background: var(--accent);
+  background: var(--text-soft);
 }
 
 .friends-line {
@@ -123,8 +101,4 @@
   color: var(--muted);
   font-size: var(--fs-meta);
   font-weight: 400;
-}
-
-.friends-offline .vendors-name {
-  opacity: 0.6;
 }

@@ -9,5 +9,6 @@
       "industrial": 0.2
     },
     "empty": 0.15
-  }
+  },
+  "maxEmpty": 0.1
 }

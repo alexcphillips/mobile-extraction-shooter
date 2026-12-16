@@ -125,6 +125,8 @@ export interface MedRef extends CarriedRef {
  */
 export interface MedUse extends MedRef {
   left: number;
+  /** Its whole time as it started (s), so a body times its action to it (CH-6b). */
+  full?: number;
   /** A repair kit's: the armor piece, as the sender saw it. */
   armor?: ItemRef;
   /** A plate going into a carrier (GZ-4): which, and which slot. */
@@ -205,7 +207,13 @@ export function startUse(c: Character, items: ItemDb, ref: MedRef): boolean {
     return false;
   const w = heldWeapon(c);
   if (w) w.reloading = 0;
-  c.using = { grid: ref.grid, index: ref.index, item: ref.item, left: def.useTime };
+  c.using = {
+    grid: ref.grid,
+    index: ref.index,
+    item: ref.item,
+    left: def.useTime,
+    full: def.useTime,
+  };
   if (zone !== undefined) c.using.zone = zone;
   return true;
 }

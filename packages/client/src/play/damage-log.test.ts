@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CHEST, HEAD, LEFT_LEG, TICK_RATE, type DamageEvent } from '@mes/shared';
 import {
-  describeFightHit,
-  describeSource,
-  fightWith,
   lastCombat,
   logBleed,
   logFight,
@@ -33,10 +30,10 @@ describe('the damage log', () => {
     logBleed(log, -1);
     const key = logHit(log, hit(5, HEAD, 35), 'Jug');
     logKiller(log, key);
-    expect(log.map(describeSource)).toEqual([
-      'Jug shot you 2 times for 75 (chest, head) · armor took 12',
-      'Scav shot you once for 20 (left leg)',
-      'Bleeding took 3',
+    expect(log.map((s) => [s.name, s.hits, Math.round(s.damage), s.absorbed])).toEqual([
+      ['Jug', 2, 75, 12],
+      ['Scav', 1, 20, 0],
+      ['Bleeding', 0, 3, 0],
     ]);
     expect(log.filter((s) => s.killed).map((s) => s.name)).toEqual(['Jug']);
   });
@@ -58,11 +55,11 @@ describe('the fight log', () => {
     logFight(log, at(5, 1, HEAD, 0), 1, 17); // did nothing
     logFight(log, at(1, 5, HEAD, 50), 1, 20);
     logKillingHit(log, 5);
-    const rows = fightWith(log, 5);
-    expect(rows.map((h) => describeFightHit(h, 'Jug'))).toEqual([
-      'Jug shot you · head · 50',
-      'Jug shot you · chest, left leg ×2 · 25',
-      'You shot Jug · chest · 30',
+    const rows = log.filter((h) => h.other === 5).reverse();
+    expect(rows.map((h) => [h.dealt, h.zones, h.hits, h.damage])).toEqual([
+      [false, ['head'], 1, 50],
+      [false, ['chest', 'left leg'], 2, 25],
+      [true, ['chest'], 1, 30],
     ]);
     expect(rows.map((h) => !!h.killing)).toEqual([true, false, false]);
   });

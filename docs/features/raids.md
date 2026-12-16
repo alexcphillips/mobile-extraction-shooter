@@ -5,6 +5,7 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
 ## Rules
 
 ### Extraction
+- **Extracts aren't marked in the world** (the raid HUD's rule, ui.md → Raid HUD): you find yours on the map tab and by the place itself.
 - You leave by standing in one of your extraction zones long enough. Stepping out starts it over; being shot doesn't. Which zones are yours depends on where you spawned, and rotating ones are open only in some raids.
 - **An extraction can have needs**, set per zone in the map editor:
   - **Pay to leave:** money from your balance, paid as you leave. Your balance is fixed for the raid (it can't change while the gear is in one), so the countdown doesn't start unless you can afford it.

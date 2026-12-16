@@ -11,40 +11,26 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { inputMode } from '../input/mode';
 import { KEY_ACTION_GROUPS, keyLabel } from '../input/key-labels';
 import { settings } from '../settings';
+import { Button } from './kit';
 import { LayoutSettings } from './layout-settings';
 
-interface Props {
-  s: Settings;
-  onBack: () => void;
-  onEditLayout: () => void;
-}
-
 /**
- * The Controls screen from settings (2026-12-08): one button, two screens. On a phone or
- * tablet it holds the touch button layouts; with a keyboard and mouse (or a pad, which has
- * its own section in settings) the key bindings.
+ * Settings' second tab (2026-12-08; a tab since UI-10): on a phone or tablet the touch
+ * button layouts, with a keyboard and mouse the key bindings (a pad has its own tab).
  */
-export function ControlsPanel({ s, onBack, onEditLayout }: Props): ReactNode {
-  const touch = inputMode.touch;
-  return (
-    <div className="panel controls-panel" role="dialog" aria-label="Controls">
-      <header>
-        <h1>{touch ? 'Buttons' : 'Key bindings'}</h1>
-        <button className="primary" onClick={onBack}>
-          Back
-        </button>
-      </header>
-      <div className="panel-body">
-        {touch ? (
-          <section>
-            <h2>Layouts</h2>
-            <LayoutSettings s={s} onEdit={onEditLayout} />
-          </section>
-        ) : (
-          <KeyBindings s={s} />
-        )}
-      </div>
-    </div>
+export function ControlsTab({
+  s,
+  onEditLayout,
+}: {
+  s: Settings;
+  onEditLayout: () => void;
+}): ReactNode {
+  return inputMode.touch ? (
+    <section className="settings-section">
+      <LayoutSettings s={s} onEdit={onEditLayout} />
+    </section>
+  ) : (
+    <KeyBindings s={s} />
   );
 }
 
@@ -150,7 +136,7 @@ function KeyBindings({ s }: { s: Settings }): ReactNode {
 
   return (
     <>
-      <section className="keybind-help">
+      <section className="settings-section">
         <p className="hint">
           Click a slot, then press a key or mouse button. Esc cancels; Backspace clears the slot. A
           key on another action moves here.
@@ -162,8 +148,8 @@ function KeyBindings({ s }: { s: Settings }): ReactNode {
             the browser asks before leaving, so say Stay.
           </p>
         )}
-        <div className="row">
-          <button
+        <div className="settings-buttons">
+          <Button
             disabled={Object.keys(s.keys).length === 0}
             onClick={() => {
               setNote(null);
@@ -173,12 +159,12 @@ function KeyBindings({ s }: { s: Settings }): ReactNode {
             }}
           >
             Reset keys to defaults
-          </button>
+          </Button>
         </div>
       </section>
       {KEY_ACTION_GROUPS.map((group) => (
-        <section key={group.title}>
-          <h2>{group.title}</h2>
+        <section key={group.title} className="settings-section">
+          <h3 className="settings-head">{group.title}</h3>
           <table className="keybinds">
             <tbody>
               {group.actions.map(([action, name]) => (
@@ -192,7 +178,8 @@ function KeyBindings({ s }: { s: Settings }): ReactNode {
                     return (
                       <td key={slot}>
                         <button
-                          className={on ? 'listening' : code ? undefined : 'empty'}
+                          type="button"
+                          className={`settings-key${on ? ' listening' : code ? '' : ' empty'}`}
                           onClick={() => {
                             setNote(null);
                             setListening({ action, slot });

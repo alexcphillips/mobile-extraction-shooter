@@ -419,6 +419,28 @@ button.ui-row:not(:disabled):active {
   background: var(--raised-hi);
 }
 
+/* The row whose details show under it; a closed or unusable one, dimmed. */
+.ui-row.is-open,
+button.ui-row.is-open {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.ui-row.is-dim {
+  opacity: 0.55;
+}
+
+/* What an open row can do, under it: actions right, a note or secondary action left. */
+.ui-row-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--raised);
+}
+
 .ui-row-text {
   display: flex;
   flex: 1;
@@ -752,6 +774,92 @@ button.ui-card {
   font-variant-numeric: tabular-nums;
 }
 
+/*
+ * The toolbar over a list (Tools): search, chips, sort and a toggle, in view while the list
+ * scrolls. 16px in the field, or iOS zooms in on focus; the page's user-select: none would
+ * stop typing.
+ */
+.ui-tools {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 -10px 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.ui-tools input {
+  flex: 0 1 160px;
+  min-width: 80px;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  outline: none;
+  appearance: none;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-input);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ui-tools input:focus {
+  border-color: var(--accent);
+}
+
+.ui-tools input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.ui-tools .ui-chips {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-right: auto;
+}
+
+/* Touch only: search as an icon that opens the field, and its close. */
+.ui-tools button.ui-tools-search-open,
+.ui-tools button.ui-tools-search-close {
+  display: none;
+}
+
+.ui-tools .stash-sort > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  font-size: var(--fs-meta);
+}
+
+.ui-tools-sort svg {
+  display: none;
+}
+
+.ui-tools .stash-sort-menu button.active {
+  color: var(--accent);
+}
+
+/* In the sort menu on touch only; a PC has the toggle's button. */
+.ui-tools .stash-sort-menu button.ui-tools-menu-toggle {
+  display: none;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.ui-tools > button.ui-tools-toggle {
+  flex: none;
+  height: 30px;
+  padding: 0 8px;
+  font-size: var(--fs-meta);
+}
+
 /* Touch: 40px tap targets (ui.md, Tap targets) and tighter page padding. */
 @media not ((hover: hover) and (pointer: fine)) {
   button.ui-btn,
@@ -793,5 +901,61 @@ button.ui-card {
 
   .ui-topbar-end {
     gap: 2px;
+  }
+
+  /* The tools: search icon, the chips, a sort icon whose menu holds the toggle. */
+  .ui-tools {
+    gap: 4px;
+    padding: 4px 10px;
+  }
+
+  .ui-tools button.ui-tools-search-open {
+    display: grid;
+  }
+
+  .ui-tools input,
+  .ui-tools > button.ui-tools-toggle,
+  .ui-tools-sort-label {
+    display: none;
+  }
+
+  .ui-tools.searching input {
+    display: block;
+    flex: 1;
+    height: 40px;
+  }
+
+  .ui-tools.searching button.ui-tools-search-close {
+    display: grid;
+  }
+
+  .ui-tools.searching .ui-tools-search-open,
+  .ui-tools.searching .ui-chips,
+  .ui-tools.searching .ui-tools-sort {
+    display: none;
+  }
+
+  .ui-tools .ui-chips {
+    flex: 1;
+  }
+
+  .ui-tools-sort svg {
+    display: block;
+  }
+
+  .ui-tools .stash-sort > button {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .ui-tools .stash-sort-menu button.ui-tools-menu-toggle {
+    display: block;
+  }
+
+  .ui-tools-sort .stash-sort-menu button {
+    min-height: 40px;
+    white-space: nowrap;
   }
 }

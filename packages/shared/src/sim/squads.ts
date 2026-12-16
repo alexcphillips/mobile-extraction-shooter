@@ -14,6 +14,7 @@ import { inExtraction, nearBoss, newSquad, squadState, startPois, stopAreas } fr
 import type { Character, SimState } from './state';
 import { TICK_SECONDS } from '../tick';
 import type { EnemyContent } from './waves';
+import { hypot } from '../math';
 
 /*
  * PMC squads (AI rework session 3; design.md → AI → PMCs). A map's `pmcs` puts 3–6 (say)
@@ -282,7 +283,7 @@ function pickArea<A extends { id: string; x: number; y: number; z: number }>(
   const from = free.length ? free : areas;
   if (!from.length) return null;
   const d = from.map(
-    (a) => Math.hypot(a.x - spot.x, a.z - spot.z) + Math.abs(a.y - spot.y) * PMC_SQUADS.areaFloor,
+    (a) => hypot(a.x - spot.x, a.z - spot.z) + Math.abs(a.y - spot.y) * PMC_SQUADS.areaFloor,
   );
   const near = Math.min(...d);
   const w = d.map((x) => Math.exp(-(x - near) / PMC_SQUADS.areaSpread));
@@ -380,7 +381,7 @@ function pickSpawn(
     const d = playerDistance(state, world, s.x, s.eye, s.z);
     if (d < (late ? PMC_SQUADS.preferDistance : PMC_SQUADS.minDistance)) continue;
     const apart = used.every((u) => {
-      const gap = Math.hypot(u.x - s.x, u.z - s.z);
+      const gap = hypot(u.x - s.x, u.z - s.z);
       return (
         gap >= PMC_SQUADS.apart &&
         !(gap <= AI.sightRange && clearLine(world, u.x, u.eye, u.z, s.x, s.eye, s.z))
@@ -399,7 +400,7 @@ function pickSpawn(
     let bestGap = -1;
     for (const s of t) {
       let gap = Infinity;
-      for (const u of used) gap = Math.min(gap, Math.hypot(u.x - s.x, u.z - s.z));
+      for (const u of used) gap = Math.min(gap, hypot(u.x - s.x, u.z - s.z));
       if (gap > bestGap) {
         bestGap = gap;
         best = s;

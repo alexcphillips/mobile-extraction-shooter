@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "id": "metal-cabinet",
   "name": "Metal cabinet",
-  "grid": [3, 4],
+  "grid": [3, 5],
   "loot": {
     "tables": {
       "industrial": 0.5,
@@ -10,5 +10,6 @@
       "documents": 0.2
     },
     "empty": 0.15
-  }
+  },
+  "maxEmpty": 0.1
 }

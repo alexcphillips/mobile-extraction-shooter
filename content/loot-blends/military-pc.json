@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "military-pc",
+  "name": "Military computer",
+  "about": "The army's computers and racks.",
+  "mix": {
+    "tables": {
+      "military-tech": 0.45,
+      "electronics": 1
+    },
+    "each": true
+  }
+}

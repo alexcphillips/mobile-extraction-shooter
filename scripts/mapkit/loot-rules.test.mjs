@@ -1,5 +1,5 @@
 // The user's loot rules (2026-11-17): mythic ("red") valuables are loose loot only, never
-// in a container or on a body. So no table a container kind, a placed container, a prefab's
+// in a container or on a body, but for safes. So no table a container kind, a placed container, a prefab's
 // container or an enemy's loot rolls may hold one. Legendary and mythic paintings are loose
 // only too; epic and lower may roll in containers (the user's call). The paintings are
 // listed by hand, since two are modeled without a canvas; their rarity decides the rest.
@@ -30,11 +30,22 @@ const PAINTINGS = new Set([
   'the-eternal-city',
 ]);
 
+/** The tables a mix or a blend ref (content/loot-blends, LB-4) rolls. */
+const mixTables = (m) => {
+  if (!m) return [];
+  if (m.blend) {
+    const b = json('loot-blends').find((x) => x.id === m.blend);
+    if (!b) throw new Error(`no loot blend "${m.blend}"`);
+    return Object.keys(b.mix.tables);
+  }
+  return Object.keys(m.tables ?? {});
+};
+
 /** The tables a loot field rolls: its one table, its mix's, a container kind's. */
 const tablesOf = (l) => [
   ...(l.lootTable ? [l.lootTable] : []),
-  ...Object.keys(l.mix?.tables ?? {}),
-  ...Object.keys(l.tables ?? {}),
+  ...mixTables(l.mix),
+  ...mixTables(l),
 ];
 
 /** Prefabs some of whose copies are made containers and some not. */
@@ -68,12 +79,14 @@ function mixedLootable(maps, prefabList) {
 }
 
 describe('loot rules', () => {
-  it('no container or body rolls a mythic valuable or a legendary or mythic painting', () => {
+  it('no container or body rolls a mythic valuable, a legendary or mythic painting or the shuttle robot', () => {
     const items = new Map(json('items').map((i) => [i.id, i]));
     for (const id of PAINTINGS) expect(items.has(id), `painting ${id}`).toBe(true);
     const looseOnly = (id) => {
       const i = items.get(id);
       if (!i || i.type !== 'loot') return false;
+      // the shuttle robot lies loose in warehouse and cargo places only (looting.md)
+      if (id === 'storage-shuttle-robot') return true;
       return i.rarity === 'mythic' || (PAINTINGS.has(id) && i.rarity === 'legendary');
     };
     const rolled = new Set();
@@ -90,6 +103,9 @@ describe('loot rules', () => {
     const tables = new Map(json('loot-tables').map((t) => [t.id, t]));
     const bad = [];
     for (const id of rolled) {
+      // a safe may hold a red (the user's calls): now and then a small one in any safe
+      // (`safe-reds`), and mythic intel and craftwork in the Customs director's (`vault`)
+      if (id === 'vault' || id === 'safe-reds') continue;
       const t = tables.get(id);
       for (const i of t?.items ?? []) if (looseOnly(i.item)) bad.push(`${id}: ${i.item}`);
     }
@@ -98,6 +114,15 @@ describe('loot rules', () => {
 
   // A locked door's key can be found: a table rolled on its map holds it, or something
   // outside maps gives it (a boss's loadout, a vendor, a quest, a kit).
+  // No container is often empty, an empty one never feels good (the user's call): every
+  // kind caps the empty share a place or blend can give it.
+  it('every container kind is rarely empty', () => {
+    const loose = json('loot-containers')
+      .filter((k) => !(k.maxEmpty !== undefined && k.maxEmpty <= 0.1))
+      .map((k) => `${k.id}: maxEmpty ${k.maxEmpty ?? 'unset'}`);
+    expect(loose).toEqual([]);
+  });
+
   it("every locked door's key can be found", () => {
     const tables = new Map(json('loot-tables').map((t) => [t.id, t]));
     const elsewhere = ['loadouts', 'enemies', 'vendors', 'quests', 'starting-kits', 'tutorials']
@@ -134,11 +159,12 @@ describe('loot rules', () => {
     expect(mixedLootable(json('maps'), json('prefabs'))).toEqual([]);
   });
 
-  // A safe is always a loot container (the user's rule): no safe placed as a prop. The safe
-  // prefabs hold no container themselves, so their searched look can swap in, so each
+  // A safe is always a loot container (the user's rule): no safe placed as a prop. There is
+  // one safe, `office-safe` (the user's call): no second look for a richer one. It holds no
+  // container itself, so their searched look can swap in, so each
   // placement must make it one.
   it('every safe is a loot container', () => {
-    const SAFES = new Set(['office-safe', 'vault-safe']);
+    const SAFES = new Set(['office-safe']);
     const bad = [];
     const walk = (where, nodes) => {
       for (const n of nodes ?? []) {

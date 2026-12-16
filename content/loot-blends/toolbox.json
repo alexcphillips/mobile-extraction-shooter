@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "toolbox",
+  "name": "Toolbox",
+  "about": "A carry toolbox: hand tools and the consumables used up on a job (tape, screws, fittings). Rarely empty.",
+  "mix": {
+    "tables": {
+      "hand-tools": 1,
+      "building-materials": 0.3,
+      "electrical": 0.2
+    },
+    "each": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "soldier-kit",
+  "name": "Soldier's kit",
+  "about": "A soldier's footlocker or bag: kit, rigs and rounds.",
+  "mix": {
+    "tables": {
+      "personal-kit": 1,
+      "rigs": 0.6,
+      "ammo": 0.4,
+      "medical": 0.3
+    },
+    "each": true
+  }
+}

@@ -176,12 +176,7 @@
       "id": "loose",
       "pos": [0, 0.9, 0.12],
       "mix": {
-        "tables": {
-          "weapons": 1,
-          "attachments": 1,
-          "ammo": 1,
-          "military-tech": 0.2
-        }
+        "blend": "armory"
       },
       "chance": 0.5
     }

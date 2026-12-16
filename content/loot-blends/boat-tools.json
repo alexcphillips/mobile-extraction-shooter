@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "boat-tools",
+  "name": "Boat tools",
+  "about": "A boatyard's tool cabinet: hand tools and what boats need.",
+  "mix": {
+    "tables": {
+      "hand-tools": 1,
+      "marine-kit": 0.5,
+      "hydraulics": 0.4
+    },
+    "each": true
+  }
+}

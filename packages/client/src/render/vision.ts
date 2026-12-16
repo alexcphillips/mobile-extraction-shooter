@@ -1,4 +1,5 @@
 import type { NightVisionDef, VisionShape } from '@mes/shared';
+import { hypot } from '@mes/shared';
 
 /*
  * What a helmet takes of the view (GZ-2, 2026-11-12): drawn over the screen as one
@@ -185,7 +186,7 @@ export function crackBackground(seed: number, wear: number): string {
     for (let tries = 0; tries < 8; tries++) {
       x = 18 + rnd() * (VW - 36);
       y = 14 + rnd() * (VH - 28);
-      if (Math.hypot(x - VW / 2, y - VH / 2) > 24) break;
+      if (hypot(x - VW / 2, y - VH / 2) > 24) break;
     }
     const grown = Math.min(1, (step - i * per) / per);
     const size = (0.55 + 0.45 * grown) * (0.8 + rnd() * 0.5) * (1 + 0.08 * (impacts - 1 - i));

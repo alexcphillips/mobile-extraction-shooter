@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "locked-flat",
+  "name": "Locked flat",
+  "about": "A flat its owner locked behind them: what they could not carry.",
+  "mix": {
+    "tables": {
+      "valuables": 1,
+      "keepsakes": 1.2,
+      "electronics": 0.4,
+      "household": 0.4
+    },
+    "each": true
+  }
+}

@@ -19,6 +19,22 @@
     {
       "item": "fuel-jerrycan",
       "weight": 1.5
+    },
+    {
+      "item": "ev-battery",
+      "weight": 0.32
+    },
+    {
+      "item": "duct-tape",
+      "weight": 3.1
+    },
+    {
+      "item": "corrugated-tubing",
+      "weight": 3
+    },
+    {
+      "item": "pressure-gauge",
+      "weight": 1.8
     }
   ]
 }

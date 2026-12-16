@@ -8,10 +8,6 @@
       "item": "cash",
       "weight": 10,
       "count": [40, 800]
-    },
-    {
-      "item": "gold-watch",
-      "weight": 0.2
     }
   ]
 }

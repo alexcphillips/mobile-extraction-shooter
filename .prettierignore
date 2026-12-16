@@ -4,3 +4,4 @@ coverage
 package-lock.json
 *.md
 packages/server/src/generated/content.js
+packages/shared/src/sim/zone-table.ts

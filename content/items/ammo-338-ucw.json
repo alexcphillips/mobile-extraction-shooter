@@ -14,11 +14,279 @@
   "damage": 121,
   "armorDamage": 20,
   "bleedChance": 0.45,
-  "falloff": { "from": 250, "to": 650, "floor": 0.75 },
+  "falloff": {
+    "from": 250,
+    "to": 650,
+    "floor": 0.75
+  },
   "model": {
     "parts": [
-      { "type": "box", "pos": [0, 0, 0.015], "size": [0.14, 0.07, 0.11], "color": "#b39448" },
-      { "type": "box", "pos": [0, 0, -0.055], "size": [0.14, 0.07, 0.03], "color": "#4677b3" }
+      {
+        "type": "box",
+        "pos": [0, 0.0346, 0],
+        "size": [0.0684, 0.0692, 0.0362],
+        "color": "#a88a5c",
+        "name": "carton",
+        "group": "carton"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0351, 0],
+        "size": [0.0644, 0.0682, 0.0322],
+        "color": "#3a2e20",
+        "name": "opening",
+        "group": "carton"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.08692, 0.02183],
+        "pitch": 100,
+        "size": [0.0684, 0.0012, 0.0362],
+        "color": "#a88a5c",
+        "name": "lid",
+        "group": "carton"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0429, -0.0186],
+        "size": [0.0624, 0.022, 0.001],
+        "color": "#e6e0d3",
+        "name": "label",
+        "group": "carton"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0484, -0.0191],
+        "size": [0.0614, 0.0066, 0.001],
+        "color": "#3d6fb3",
+        "name": "label band",
+        "group": "carton"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02415, 0.0771, -0.00805],
+        "radius": 0.0043,
+        "radiusTop": 0.00194,
+        "height": 0.01579,
+        "sides": 5,
+        "color": "#b4693a",
+        "name": "bullet",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02415, 0.08925, -0.00805],
+        "radius": 0.00194,
+        "radiusTop": 0,
+        "height": 0.0085,
+        "sides": 3,
+        "color": "#3d6fb3",
+        "name": "tip",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02415, 0.0771, 0.00805],
+        "radius": 0.0043,
+        "radiusTop": 0.00194,
+        "height": 0.01579,
+        "sides": 5,
+        "color": "#b4693a",
+        "name": "bullet",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.02415, 0.08925, 0.00805],
+        "radius": 0.00194,
+        "radiusTop": 0,
+        "height": 0.0085,
+        "sides": 3,
+        "color": "#3d6fb3",
+        "name": "tip",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00805, 0.0771, -0.00805],
+        "radius": 0.0043,
+        "radiusTop": 0.00194,
+        "height": 0.01579,
+        "sides": 5,
+        "color": "#b4693a",
+        "name": "bullet",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00805, 0.08925, -0.00805],
+        "radius": 0.00194,
+        "radiusTop": 0,
+        "height": 0.0085,
+        "sides": 3,
+        "color": "#3d6fb3",
+        "name": "tip",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00805, 0.0771, 0.00805],
+        "radius": 0.0043,
+        "radiusTop": 0.00194,
+        "height": 0.01579,
+        "sides": 5,
+        "color": "#b4693a",
+        "name": "bullet",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.00805, 0.08925, 0.00805],
+        "radius": 0.00194,
+        "radiusTop": 0,
+        "height": 0.0085,
+        "sides": 3,
+        "color": "#3d6fb3",
+        "name": "tip",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00805, 0.0771, -0.00805],
+        "radius": 0.0043,
+        "radiusTop": 0.00194,
+        "height": 0.01579,
+        "sides": 5,
+        "color": "#b4693a",
+        "name": "bullet",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00805, 0.08925, -0.00805],
+        "radius": 0.00194,
+        "radiusTop": 0,
+        "height": 0.0085,
+        "sides": 3,
+        "color": "#3d6fb3",
+        "name": "tip",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00805, 0.0771, 0.00805],
+        "radius": 0.0043,
+        "radiusTop": 0.00194,
+        "height": 0.01579,
+        "sides": 5,
+        "color": "#b4693a",
+        "name": "bullet",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00805, 0.08925, 0.00805],
+        "radius": 0.00194,
+        "radiusTop": 0,
+        "height": 0.0085,
+        "sides": 3,
+        "color": "#3d6fb3",
+        "name": "tip",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02415, 0.0771, -0.00805],
+        "radius": 0.0043,
+        "radiusTop": 0.00194,
+        "height": 0.01579,
+        "sides": 5,
+        "color": "#b4693a",
+        "name": "bullet",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02415, 0.08925, -0.00805],
+        "radius": 0.00194,
+        "radiusTop": 0,
+        "height": 0.0085,
+        "sides": 3,
+        "color": "#3d6fb3",
+        "name": "tip",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02415, 0.0771, 0.00805],
+        "radius": 0.0043,
+        "radiusTop": 0.00194,
+        "height": 0.01579,
+        "sides": 5,
+        "color": "#b4693a",
+        "name": "bullet",
+        "group": "rounds"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.02415, 0.08925, 0.00805],
+        "radius": 0.00194,
+        "radiusTop": 0,
+        "height": 0.0085,
+        "sides": 3,
+        "color": "#3d6fb3",
+        "name": "tip",
+        "group": "rounds"
+      },
+      {
+        "type": "loft",
+        "pos": [-0.0343, 0.00806, -0.02955],
+        "pitch": 90,
+        "yaw": 132.7974,
+        "sides": 8,
+        "rings": [
+          [0, 0.0149, 0.0149],
+          [0.001, 0.0149, 0.0149],
+          [0.0016, 0.01192, 0.01192],
+          [0.0026, 0.0146, 0.0146],
+          [0.06, 0.01415, 0.01415],
+          [0.06495, 0.0094, 0.0094],
+          [0.0692, 0.0094, 0.0094]
+        ],
+        "color": "#c49a45",
+        "name": "case",
+        "group": "loose round"
+      },
+      {
+        "type": "loft",
+        "pos": [-0.0343, 0.00806, -0.02955],
+        "pitch": 90,
+        "yaw": 132.7974,
+        "sides": 6,
+        "rings": [
+          [0.0682, 0.00731, 0.00731],
+          [0.07649, 0.0086, 0.0086],
+          [0.08378, 0.00688, 0.00688],
+          [0.08864, 0.0043, 0.0043]
+        ],
+        "color": "#b4693a",
+        "name": "bullet",
+        "group": "loose round"
+      },
+      {
+        "type": "loft",
+        "pos": [-0.0343, 0.00806, -0.02955],
+        "pitch": 90,
+        "yaw": 132.7974,
+        "sides": 6,
+        "rings": [
+          [0.08864, 0.0043, 0.0043],
+          [0.0935, 0.00138, 0.00138]
+        ],
+        "color": "#3d6fb3",
+        "name": "tip",
+        "group": "loose round"
+      }
     ]
   }
 }

@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "freight-floor",
+  "name": "Freight floor",
+  "about": "Goods loose on a warehouse or cargo floor (a pallet, a belt, a crate's top), now and then a shuttle robot. Loose spots only: the robot never goes in a container.",
+  "mix": {
+    "tables": {
+      "industrial": 1,
+      "household": 0.7,
+      "electronics": 0.7,
+      "warehouse-robotics": 0.015,
+      "port-fuel": 0.3
+    },
+    "each": true
+  }
+}

@@ -38,7 +38,8 @@ Each feature doc gets written in its own session: read the code for that feature
   - ☑ [magazine-check](features/magazine-check.md): holding reload to see roughly how full the magazine is
 - ☑ [weapon-stats](features/weapon-stats.md): the shown gun stats, points, and what attachments may change (split from combat)
 - ☐ **damage-and-health**: hit zones, armor and plates, limbs, meds, timed effects
-- ☐ **movement-and-controls**: movement, stamina, touch/keyboard/pad input
+- ◐ [character-body](features/character-body.md): our body, skeleton, clips and gun actions (started: gun actions)
+- ◐ [movement-and-controls](features/movement-and-controls.md): movement, stamina, touch/keyboard/pad input (started: the body's room by walls)
 - ◐ [ai](features/ai.md): enemy types, squads, tactics, bosses, hearing (started: long-range pathfinding and the nav bake so far)
   - ☑ [bosses/captain](features/bosses/captain.md): Port's boss, his crew, ambushes and pushing
 - ☐ **inventory-and-gear**: grids, worn gear and rigs, weight, packing, item details
@@ -46,6 +47,7 @@ Each feature doc gets written in its own session: read the code for that feature
 - ◐ [raids](features/raids.md): raid flow, spawns, waves, zones, extraction, switches, doors (started: extraction only)
 - ☑ [vendors-and-quests](features/vendors-and-quests.md): vendors, barters, rep and levels, quests, XP
 - ☑ [market](features/market.md): the player market: listing, buying, escrow and collecting, and its transactions
+- ☑ [leaderboards](features/leaderboards.md): the Rankings page: boards, their scoring, periods and friends
 - ◐ [admin-board](features/admin-board.md): the owner's board: player changes, what the game records for it, and its pages
 - ◐ [monitoring](features/monitoring.md): errors and crashes on devices, the raid server's health, costs and quotas, integrity, alerts (started: the rules; the work is roadmap MO-1–MO-6)
   - ◐ [morning-report](features/morning-report.md): the owner's daily report by email and phone (started: the rules; built in MO-4)
@@ -53,7 +55,8 @@ Each feature doc gets written in its own session: read the code for that feature
 - ◐ [profile-and-server](features/profile-and-server.md): accounts, saves, wipes, social, admin (started: stash saves, limits on abuse, dev powers)
 - ☐ **coop**: raid server, sync, party
 - ☐ **hud-and-ui**: HUD, menus, stash screens
-- ☐ **rendering-and-performance**: rendering, chunk merging, the phone budget
+- ◐ [rendering-and-performance](features/rendering-and-performance.md): rendering, chunk merging, the phone budget (started: freeing the map's memory, dynamic resolution)
+  - ◐ [lighting](features/lighting.md): the sun and sky every face is shaded by, per map (the sun and sky, baked shadows, what moves darkened where it stands, and flashes lighting the room)
 - ☐ **audio**
 - ☐ **tutorial**
 - ☐ **editors**: map, item, loot, quest, sound editors, layout board

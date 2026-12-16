@@ -1,6 +1,7 @@
 import type { CompiledMap, Shape } from '@mes/shared';
 import * as THREE from 'three';
 import { TriangleBuilder } from './geometry';
+import { hypot } from '@mes/shared';
 
 /** A silhouette is the sky's color times this: a hazy shape, darker than the fog. */
 export const SILHOUETTE_SHADE = 0.72;
@@ -24,7 +25,7 @@ export class LandmarkPass {
     this.mesh = buildSilhouettes(map);
     if (this.mesh) this.scene.add(this.mesh);
     const t = map.world.terrain;
-    const reach = Math.hypot(t.cols * t.cellSize, t.rows * t.cellSize) + 100;
+    const reach = hypot(t.cols * t.cellSize, t.rows * t.cellSize) + 100;
     this.camera = new THREE.PerspectiveCamera(60, 1, 1, reach);
     // It takes the eye's matrices as they are; render must not recompute them.
     this.camera.matrixAutoUpdate = false;

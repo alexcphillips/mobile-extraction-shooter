@@ -6,6 +6,13 @@ const PRESETS: readonly [label: string, search: string][] = [
   ['6000 boxes', '?boxes=6000'],
   ['dpr 3', '?dpr=3'],
   ['All', '?chars=30&boxes=6000&dpr=3'],
+  ['Lit', '?lit=1'],
+  ['Shadows', '?shadows=1024'],
+  ['Shadows 2048', '?shadows=2048&shadowArea=50'],
+  ['8 lights', '?lights=8'],
+  ['Shadows + 8 lights', '?shadows=1024&lights=8'],
+  ['Raid materials', '?flashes=0'],
+  ['4 flashes', '?flashes=4'],
 ];
 
 export function mountPresets(el: HTMLElement): void {

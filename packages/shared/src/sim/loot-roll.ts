@@ -2,8 +2,9 @@ import type { CompiledMap } from '../content/compile';
 import type { EnemyLoot } from '../content/enemies';
 import { caliberOf, itemDef, weaponDef, type ItemDb } from '../content/items';
 import type { LootContainerDef } from '../content/loot-containers';
-import type { LootTableDef } from '../content/loot-tables';
-import type { LootMix } from '../content/schema';
+import type { LootEntry, LootTableDef } from '../content/loot-tables';
+import { resolveMix, type LootBlends } from '../content/loot-blends';
+import type { LootMix, LootRef } from '../content/schema';
 import { addItem, type Item } from '../inventory/grid';
 import { byWeight, chance, nextFloat, nextInt, nextIntIn, type Rng } from '../rng';
 import { createItem } from './create-item';
@@ -65,9 +66,24 @@ export function createLootGun(items: ItemDb, id: string, rng: Rng): WeaponState 
   return createWeapon(items, id, [], rounds[nextInt(rng, rounds.length)]);
 }
 
-/** One item from a table, picked by weight, with its count rolled. A gun: createLootGun. */
-export function rollItem(items: ItemDb, t: LootTableDef, rng: Rng): Item {
-  const e = byWeight(rng, t.items);
+/** A table's entry picked by weight, or undefined when its empty weight wins. */
+function pickEntry(t: LootTableDef, rng: Rng): LootEntry | undefined {
+  if (!t.empty) return byWeight(rng, t.items);
+  const options: { weight: number; e?: LootEntry }[] = t.items.map((e) => ({
+    weight: e.weight,
+    e,
+  }));
+  options.push({ weight: t.empty });
+  return byWeight(rng, options).e;
+}
+
+/**
+ * One item from a table, picked by weight, with its count rolled. A gun: createLootGun.
+ * Undefined when the table's empty weight wins.
+ */
+export function rollItem(items: ItemDb, t: LootTableDef, rng: Rng): Item | undefined {
+  const e = pickEntry(t, rng);
+  if (!e) return undefined;
   if (itemDef(items, e.item).type === 'weapon') return createLootGun(items, e.item, rng);
   const count = e.count ? nextIntIn(rng, e.count[0], e.count[1]) : 1;
   return createItem(items, e.item, Math.max(1, count));
@@ -77,7 +93,10 @@ export function rollItem(items: ItemDb, t: LootTableDef, rng: Rng): Item {
 export function rollTable(items: ItemDb, t: LootTableDef, rng: Rng): Item[] {
   const out: Item[] = [];
   const n = nextIntIn(rng, t.rolls[0], t.rolls[1]);
-  for (let i = 0; i < n; i++) out.push(rollItem(items, t, rng));
+  for (let i = 0; i < n; i++) {
+    const item = rollItem(items, t, rng);
+    if (item) out.push(item);
+  }
   return out;
 }
 
@@ -85,19 +104,44 @@ export function rollTable(items: ItemDb, t: LootTableDef, rng: Rng): Item[] {
 export interface ContainerLoot {
   container: string;
   lootTable?: string | undefined;
-  mix?: LootMix | undefined;
+  mix?: LootRef | undefined;
 }
 
-/** A container's mix: its own, its one table, else its kind's; undefined if none. */
-export function containerMix(c: ContainerLoot, kinds: LootKinds): LootMix | undefined {
-  if (c.mix) return c.mix;
-  if (c.lootTable !== undefined) return { tables: { [c.lootTable]: 1 } };
-  return kinds.get(c.container)?.loot;
+/**
+ * A container's mix: its own (its blend's), its one table, else its kind's; undefined if
+ * none.
+ */
+export function containerMix(
+  c: ContainerLoot,
+  kinds: LootKinds,
+  blends: LootBlends,
+): LootMix | undefined {
+  const kind = kinds.get(c.container);
+  let mix: LootMix | undefined;
+  if (c.mix) mix = resolveMix(c.mix, blends);
+  else if (c.lootTable !== undefined) mix = { tables: { [c.lootTable]: 1 } };
+  else mix = kind?.loot && resolveMix(kind.loot, blends);
+  return mix && kind?.maxEmpty !== undefined ? capEmpty(mix, kind.maxEmpty) : mix;
 }
 
-/** A loose spot's loot as a mix: its own, or its one table as a mix of one. */
-export function spotMix(m: { lootTable?: string | undefined; mix?: LootMix | undefined }): LootMix {
-  return m.mix ?? { tables: m.lootTable === undefined ? {} : { [m.lootTable]: 1 } };
+/** A mix whose empty pick is at most `max` of its picks. */
+function capEmpty(mix: LootMix, max: number): LootMix {
+  if (!mix.empty) return mix;
+  let sum = 0;
+  for (const w of Object.values(mix.tables)) sum += w;
+  const most = (sum * max) / (1 - max);
+  if (mix.empty <= most) return mix;
+  const { empty: _, ...rest } = mix;
+  return most > 0 ? { ...rest, empty: most } : rest;
+}
+
+/** A loose spot's loot as a mix: its own (its blend's), or its one table as a mix of one. */
+export function spotMix(
+  m: { lootTable?: string | undefined; mix?: LootRef | undefined },
+  blends: LootBlends,
+): LootMix {
+  if (m.mix) return resolveMix(m.mix, blends);
+  return { tables: m.lootTable === undefined ? {} : { [m.lootTable]: 1 } };
 }
 
 /** The empty pick in a mix's options: no table has an empty id. */
@@ -125,7 +169,8 @@ export function rollMix(items: ItemDb, tables: LootTables, mix: LootMix, rng: Rn
   const n = nextIntIn(rng, t.rolls[0], t.rolls[1]);
   for (let i = 0; i < n; i++) {
     const id = pick();
-    if (id !== NOTHING) out.push(rollItem(items, table(tables, id), rng));
+    const item = id === NOTHING ? undefined : rollItem(items, table(tables, id), rng);
+    if (item) out.push(item);
   }
   return out;
 }
@@ -140,11 +185,12 @@ export function fillLootContainers(
   items: ItemDb,
   tables: LootTables,
   kinds: LootKinds,
+  blends: LootBlends,
 ): void {
   const mixOf = new Map<string, LootMix>();
   for (const m of map.markers) {
     if (m.type !== 'lootContainer') continue;
-    const mix = containerMix(m, kinds);
+    const mix = containerMix(m, kinds, blends);
     if (!mix) throw new Error(`loot container ${m.id}: no loot, and its kind has none`);
     mixOf.set(m.id, mix);
   }
@@ -177,7 +223,8 @@ export function rollEnemyLoot(
   if (!options.length) return;
   const n = nextIntIn(rng, loot.rolls[0], loot.rolls[1]);
   for (let i = 0; i < n; i++) {
-    stow(c, items, rollItem(items, table(tables, byWeight(rng, options).id), rng));
+    const item = rollItem(items, table(tables, byWeight(rng, options).id), rng);
+    if (item) stow(c, items, item);
   }
 }
 
@@ -192,15 +239,17 @@ export function rollLootSpawns(
   map: CompiledMap,
   items: ItemDb,
   tables: LootTables,
+  blends: LootBlends,
 ): void {
   const picked = oneOfPicks(state.rng, map.markers, 'lootSpawn', map.lootGroups);
   for (const m of map.markers) {
     if (m.type !== 'lootSpawn') continue;
     if (m.oneOf !== undefined && !picked.has(unitOf(m))) continue;
     if (!chance(state.rng, m.chance ?? 1)) continue;
-    const id = m.lootTable ?? spotTable(m.mix!, state.rng);
+    const id = m.lootTable ?? spotTable(resolveMix(m.mix!, blends), state.rng);
     if (id === NOTHING) continue;
     const item = rollItem(items, table(tables, id), state.rng);
+    if (!item) continue;
     // Rolled either way, so a spot with its own yaw doesn't shift the rolls after it.
     const turn = nextFloat(state.rng) * Math.PI * 2;
     addGround(

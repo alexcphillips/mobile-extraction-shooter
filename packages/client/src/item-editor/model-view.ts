@@ -12,7 +12,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js';
 import { AIM_FOV, FOV, aimedFov, gunFov as gunFovAt, reticleMarkup } from '../hud/optic';
-import { cloneCharacter, loadCharacter } from '../render/character';
+import { loadBody as loadBodyDef, loadItems, loadSkeleton } from '../content';
+import { DEFAULT_OUTFIT } from '../render/character';
+import { BodyMesh, NO_WORN, bodyGeometry } from '../render/body-model';
+import { Pose, compileSkeleton } from '../render/skeleton-pose';
 import { TriangleBuilder } from '../render/geometry';
 import { itemMaterial } from '../render/material';
 import { Viewmodel } from '../render/viewmodel';
@@ -145,8 +148,8 @@ export class ModelView {
   /** Parts and point dots: rebuilt by show(). */
   private readonly item = new THREE.Group();
   private readonly context = new THREE.Group();
-  private readonly material = itemMaterial();
-  private readonly faint = itemMaterial();
+  private readonly material = itemMaterial({ studio: true });
+  private readonly faint = itemMaterial({ studio: true });
   private body: THREE.Object3D | null = null;
   private bodyWanted = false;
   private viewmodel: Viewmodel | null = null;
@@ -569,11 +572,19 @@ export class ModelView {
     this.orbit.update();
   }
 
+  /** Our body (CH-5c), bare in the default outfit, standing in its rest pose: what worn
+   * gear is fitted to. */
   private async loadBody(): Promise<void> {
     if (this.body) return;
-    const template = await loadCharacter('/characters/mannequin.glb');
-    if (this.body) return;
-    this.body = cloneCharacter(template).root;
+    const skeleton = compileSkeleton(loadSkeleton());
+    const items = loadItems();
+    const geometry = bodyGeometry(loadBodyDef(), skeleton, DEFAULT_OUTFIT, NO_WORN, items);
+    const pose = new Pose(skeleton);
+    pose.reset();
+    pose.update();
+    const mesh = new BodyMesh(geometry, skeleton);
+    mesh.pose(pose);
+    this.body = mesh.mesh;
     this.body.visible = this.bodyWanted;
     this.scene.add(this.body);
   }

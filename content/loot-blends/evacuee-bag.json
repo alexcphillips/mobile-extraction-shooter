@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "evacuee-bag",
+  "name": "Evacuee's bag",
+  "about": "What someone packed to leave the city with: clothes and papers, and the few things worth carrying, a keepsake or a piece of jewelry.",
+  "mix": {
+    "tables": {
+      "personal-kit": 1,
+      "household": 0.5,
+      "documents": 0.25,
+      "keepsakes": 0.35,
+      "valuables": 0.1
+    },
+    "each": true
+  }
+}

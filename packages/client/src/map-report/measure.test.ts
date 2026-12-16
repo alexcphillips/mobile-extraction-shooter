@@ -47,7 +47,9 @@ describe('measureMap', () => {
     expect(block?.above).toBeCloseTo(2.6, 1);
     expect(tower?.reach).toBe('ladder');
     expect(tower?.above).toBeCloseTo(6, 1);
+    expect(tower?.ways).toBe(0);
   });
+
 
   it('finds the drop off the tower, from ground only a player gets onto', () => {
     const drop = m.drops.find((d) => Math.abs(d.x - 20) < 4 && Math.abs(d.z - 20) < 4);
@@ -72,4 +74,41 @@ describe('measureMap', () => {
     expect(m.escapes).toEqual([]);
     expect(m.mainShare).toBeGreaterThan(0.9);
   });
+});
+
+describe('a perch’s ways on and off', () => {
+  // A walled yard (open ground to the map's edge counts as outside the play area) with a
+  // spawn and a deck 3 m up, a stair onto each end.
+  const wall = (x: number, z: number, sx: number, sz: number): MapNode => ({
+    type: 'box',
+    pos: [x, 0, z],
+    size: [sx, 4, sz],
+    color: gray,
+  });
+  const yard = (stairs: MapNode[]): number | undefined => {
+    const map = compileMap(
+      field([
+        { type: 'playerSpawn', pos: [0, 0, 10] },
+        { type: 'mapLabel', pos: [0, 0, 0], text: 'Yard', size: 'area' },
+        wall(0, -20, 40, 0.4),
+        wall(0, 20, 40, 0.4),
+        wall(-20, 0, 0.4, 40),
+        wall(20, 0, 0.4, 40),
+        { type: 'box', pos: [0, 0, -5], size: [6, 3, 4], color: gray },
+        ...stairs,
+      ]),
+      new Map(),
+    );
+    const world = new CollisionWorld(map.world);
+    const nav = new NavGrid(world);
+    const deck = measureMap(map, world, nav).perches.find(
+      (p) => Math.abs(p.x) < 4 && Math.abs(p.z + 5) < 3,
+    );
+    return deck?.reach === 'AI' ? deck.ways : undefined;
+  };
+  const west: MapNode = { type: 'stairs', pos: [-6, 0, -5], yaw: 90, size: [2, 3, 6], color: gray };
+  const south: MapNode = { type: 'stairs', pos: [0, 0, 0], yaw: 180, size: [2, 3, 6], color: gray };
+
+  it('one stair is one way', () => expect(yard([west])).toBe(1));
+  it('two stairs are two', () => expect(yard([west, south])).toBe(2));
 });

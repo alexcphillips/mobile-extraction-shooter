@@ -198,6 +198,10 @@ body:has(#layout-bar) #menu {
   text-align: left;
 }
 
+.raid .stash-sort-menu button.active {
+  color: var(--accent);
+}
+
 @media (hover: hover) {
   .raid .stash-sort-menu button:hover {
     background: var(--line);

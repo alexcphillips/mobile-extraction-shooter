@@ -6,8 +6,16 @@
 //     server rack's, a car's): a prefab is searchable everywhere or nowhere (looting.md);
 //   - spotLoot: re-themes the loose spots built into a piece of furniture;
 //   - spot: puts a loose spot on a piece of furniture, on the surface found under the point
-//     (the prefab's own solids), so it lies on the shelf or bench, not in the air.
+//     (the prefab's own solids), so it lies on the shelf or bench, not in the air;
+//   - lean: puts a loose spot on the floor against a flat piece, facing away (a painting).
 // All name nodes by id and stop the build if an id is gone, so a builder's rename shows.
+
+/**
+ * A blend from content/loot-blends (LB-4), and how full this place is: `empty`, the share of
+ * picks that come up nothing (blank: the blend's own). Places name a blend; a written-out mix
+ * of several tables is loot-check's `own-mix` error.
+ */
+export const blend = (id, empty) => ({ blend: id, ...(empty !== undefined && { empty }) });
 
 /** A mix: tables by weight, then `empty` (a weight for nothing) and `each` (per item). */
 export const mix = (tables, { empty, each } = {}) => ({
@@ -115,8 +123,9 @@ export class LootPass {
         node.loot = { container: kind, ...(loot && { mix: loot }), ...(searched && { searched }) };
       } else if (node.type === 'prefab') {
         const { held } = this.compiled(node.prefab);
-        if (held.length !== 1)
-          throw new Error(`loot: '${id}' (${node.prefab}) holds ${held.length} containers, not 1`);
+        // one container, or several of one kind (a filing cabinet's drawers): each takes the mix
+        if (!held.length || held.some((h) => h.container !== held[0].container))
+          throw new Error(`loot: '${id}' (${node.prefab}) holds no containers, or two kinds`);
         node.loot = { container: held[0].container, mix: loot };
       } else throw new Error(`loot: '${id}' isn't a container`);
       this.counts.fill++;
@@ -237,6 +246,38 @@ export class LootPass {
     });
     this.counts.spot++;
   }
+
+  /**
+   * A loose spot on the floor against a flat piece (a screen, a board), facing away from it,
+   * so a leaning item (a painting) stands against it: `side` 1 its front (+z in its own
+   * frame), -1 its back; `along` m along it.
+   */
+  lean(anchor, id, loot, { side = 1, along = 0, chance, oneOf } = {}) {
+    const { node, list } = this.find(anchor);
+    if (node.type !== 'prefab') throw new Error(`loot: '${anchor}' isn't a prefab`);
+    const boxes = this.compiled(node.prefab).boxes;
+    // its face on that side, then a hair off it, where the picture's back meets it
+    const face = Math.max(...boxes.map((b) => side * b.z + b.hz));
+    const z = side * (face + 0.08);
+    const deg = node.yaw ?? 0;
+    const yaw = (deg * Math.PI) / 180;
+    const c = Math.cos(yaw);
+    const s = Math.sin(yaw);
+    const [px, py, pz] = node.pos ?? [0, 0, 0];
+    const r = (v) => Math.round(v * 100) / 100;
+    let facing = side > 0 ? deg : deg + 180;
+    if (facing > 180) facing -= 360;
+    list.push({
+      type: 'lootSpawn',
+      id,
+      pos: [r(px + along * c + z * s), r(py + 0.02), r(pz - along * s + z * c)],
+      yaw: facing,
+      ...(typeof loot === 'string' ? { lootTable: loot } : { mix: loot }),
+      ...(chance !== undefined && { chance }),
+      ...(oneOf !== undefined && { oneOf }),
+    });
+    this.counts.spot++;
+  }
 }
 
 /** A safe: the container it's placed as, with its searched look (every safe holds loot). */
@@ -270,6 +311,7 @@ export function lootPass(nodes, lib, prefabs) {
     /** The ids that match a pattern (at least one). */
     ids: (re) => pass.ids(re),
     spot,
+    lean: tried('lean'),
     spots: (anchors, loot, opts) => anchors.forEach((a) => spot(a, `${a}-loot`, loot, opts)),
     done(name) {
       if (errors.length) throw new Error(errors.join('\n'));

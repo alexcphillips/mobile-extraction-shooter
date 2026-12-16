@@ -987,3 +987,25 @@ body.item-editor #scene {
 .ie-statbars dd {
   margin: 0;
 }
+
+/* The clips tab (CH-4c): the viewer fills the page under its two rows of picks. */
+.ie-clips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+.ie-clips .ie-tools {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.ie-clip-canvas {
+  flex: 1;
+  min-height: 300px;
+  width: 100%;
+  border-radius: 4px;
+}
+.ie-scrub {
+  width: 240px;
+}

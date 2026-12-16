@@ -230,7 +230,7 @@ export function portFurnish(nodes) {
         type: 'lootSpawn',
         id: 'ss-dig-loot',
         pos: [22.71, -2.98, 99.98],
-        mix: { tables: { substation: 1, 'hand-tools': 1 } },
+        mix: { blend: 'switch-room' },
         chance: 0.8,
       });
   }

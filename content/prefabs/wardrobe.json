@@ -18,11 +18,8 @@
       "loot": {
         "container": "cabinet",
         "mix": {
-          "tables": {
-            "household": 1,
-            "craftwork": 0.15
-          },
-          "empty": 0.5
+          "blend": "home",
+          "empty": 0.3
         },
         "searched": "wardrobe-open"
       },

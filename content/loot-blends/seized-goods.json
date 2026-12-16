@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "seized-goods",
+  "name": "Seized goods",
+  "about": "What customs took off people.",
+  "mix": {
+    "tables": {
+      "contraband": 1,
+      "high-value": 0.6,
+      "documents": 0.4,
+      "safe-jewelry": 0.15
+    },
+    "each": true
+  }
+}

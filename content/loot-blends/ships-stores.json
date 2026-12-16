@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "ships-stores",
+  "name": "Ship's stores",
+  "about": "A ship's or quay's stores: provisions and the kit to keep a boat going.",
+  "mix": {
+    "tables": {
+      "ships-provisions": 1,
+      "household": 0.5,
+      "marine-kit": 0.5
+    },
+    "each": true
+  }
+}

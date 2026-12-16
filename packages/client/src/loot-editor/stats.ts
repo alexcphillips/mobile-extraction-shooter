@@ -33,7 +33,8 @@ export interface TableStats {
 
 /** A table's odds and values. Items not in `items` count as worth nothing. */
 export function tableStats(t: LootTableDef, items: ItemDb): TableStats {
-  const total = t.items.reduce((sum, e) => sum + e.weight, 0);
+  // the empty weight, if any, takes its share of the picks
+  const total = t.items.reduce((sum, e) => sum + e.weight, t.empty ?? 0);
   const [lo, hi] = t.rolls;
   const rolls = (lo + hi) / 2;
   const entries = t.items.map((e): EntryStats => {

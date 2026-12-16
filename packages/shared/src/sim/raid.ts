@@ -11,6 +11,7 @@ import { bankedOnly } from './quest-pouch';
 import { zoneKey, type QuestRecord, type UseSetup, type WatchZone } from './quest-record';
 import { addGround } from './ground';
 import type { Character, EntityId, SimState } from './state';
+import { hypot } from '../math';
 
 /*
  * The raid lifecycle (session 11): a timer, extraction points, and players leaving. See
@@ -341,7 +342,7 @@ export function investigateInReach(state: SimState, c: Character): InvestigateSp
   let bestD = RAID.investigateReach;
   for (const s of state.raid?.investigate ?? []) {
     if (s.holder !== c.id || s.done || Math.abs(c.y - s.y) > RAID.extractHeight) continue;
-    const d = Math.hypot(c.x - s.x, c.z - s.z);
+    const d = hypot(c.x - s.x, c.z - s.z);
     if (d <= bestD) {
       bestD = d;
       best = s;

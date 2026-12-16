@@ -8,5 +8,6 @@
       "till": 1
     },
     "empty": 0.3
-  }
+  },
+  "maxEmpty": 0.1
 }

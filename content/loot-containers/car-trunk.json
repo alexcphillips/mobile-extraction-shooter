@@ -5,8 +5,10 @@
   "grid": [4, 3],
   "loot": {
     "tables": {
-      "car-trunk": 1
+      "car-trunk": 1,
+      "rigs": 0.12
     },
     "empty": 0.8
-  }
+  },
+  "maxEmpty": 0.1
 }

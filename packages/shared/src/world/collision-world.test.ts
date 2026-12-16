@@ -290,3 +290,37 @@ describe('waterLevelAt (MT-1)', () => {
     expect(waterLevelAt([], 0, 0)).toBe(-Infinity);
   });
 });
+
+describe('doors near a point', () => {
+  it('finds every door a scan of them all would, lowest index first', () => {
+    const rng = createRng(7);
+    const doors = Array.from({ length: 300 }, () => ({
+      x: (nextFloat(rng) - 0.5) * 180,
+      y: 0,
+      z: (nextFloat(rng) - 0.5) * 180,
+      yaw: nextFloat(rng) * Math.PI,
+      width: 0.8 + nextFloat(rng) * 1.6,
+      height: 2.1,
+      thickness: 0.05,
+      hinge: 'left' as const,
+      key: undefined,
+      open: false,
+    }));
+    const w = world({ doors });
+    for (let t = 0; t < 200; t++) {
+      const x = (nextFloat(rng) - 0.5) * 220;
+      const z = (nextFloat(rng) - 0.5) * 220;
+      const r = nextFloat(rng) * 20;
+      const n = w.doorsNear(x, z, r);
+      const found = Array.from(w.near.subarray(0, n));
+      // what a caller checks: every door whose footprint is within r
+      const want = doors.flatMap((_, i) => (w.doorDistance(i, false, x, z) <= r ? [i] : []));
+      expect(found).toEqual([...found].sort((a, b) => a - b));
+      for (const i of want) expect(found).toContain(i);
+    }
+  });
+
+  it('works with no doors at all', () => {
+    expect(world().doorsNear(0, 0, 10)).toBe(0);
+  });
+});

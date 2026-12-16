@@ -1257,13 +1257,14 @@ export function customsOffice({ C }) {
     for (const [c, z] of [86.5, 87.4, 89.6, 90.5].entries())
       put('folding-chair', x, z, `customs-brief-chair-${r + 1}-${c + 1}`, 90, U);
 
-  // ---------------------------------------------------------------- the director's vault
-  // The prize: a vault safe in the director's office, which has one door, locked, off the
-  // Long Room's gallery between the bridge's way in and the east links, in sight of the
-  // stair, both links and the Long Room below (level-design principle 8: the rich room is
-  // the watched one). No outside wall, so no window to leave by. High-tier loot.
-  put('vault-safe', 235.65, 87, 'customs-director-vault', 90, U, {
-    loot: { container: 'vault', searched: 'vault-safe-open' },
+  // ---------------------------------------------------------------- the director's safe
+  // The prize: a safe in the director's office, which has one door, locked, off the Long
+  // Room's gallery between the bridge's way in and the east links, in sight of the stair,
+  // both links and the Long Room below (level-design principle 8: the rich room is the
+  // watched one). No outside wall, so no window to leave by. The one safe the game has,
+  // its back on the wall; port-loot.mjs gives it the director's high-tier loot.
+  put('office-safe', 235.53, 87, 'customs-director-safe', 90, U, {
+    loot: { container: 'office-safe', searched: 'office-safe-open' },
   });
   // His key, loose, in one of three places, now and then (as the captain's on the ship).
   for (const [k, x, y, z] of [

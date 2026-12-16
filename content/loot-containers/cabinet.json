@@ -2,5 +2,6 @@
   "formatVersion": 1,
   "id": "cabinet",
   "name": "Cabinet",
-  "grid": [3, 4]
+  "grid": [3, 4],
+  "maxEmpty": 0.1
 }

@@ -15713,12 +15713,7 @@
                   "id": "hotel-f9-folding-table-set",
                   "yaw": 180,
                   "spotLoot": {
-                    "tables": {
-                      "electronics": 1,
-                      "personal-kit": 0.8,
-                      "documents": 0.2,
-                      "medical": 0.2
-                    }
+                    "blend": "camp-table"
                   }
                 },
                 {
@@ -15748,12 +15743,7 @@
                   "id": "hotel-f15-folding-table-set",
                   "yaw": 180,
                   "spotLoot": {
-                    "tables": {
-                      "electronics": 1,
-                      "personal-kit": 0.8,
-                      "documents": 0.2,
-                      "medical": 0.2
-                    }
+                    "blend": "camp-table"
                   }
                 },
                 {
@@ -15763,12 +15753,7 @@
                   "id": "hotel-f16-folding-table-set",
                   "yaw": 180,
                   "spotLoot": {
-                    "tables": {
-                      "electronics": 1,
-                      "personal-kit": 0.8,
-                      "documents": 0.2,
-                      "medical": 0.2
-                    }
+                    "blend": "camp-table"
                   }
                 },
                 {
@@ -15791,12 +15776,7 @@
                   "pos": [170.6, 0.15, 115.2],
                   "id": "hotel-f21-folding-table-set",
                   "spotLoot": {
-                    "tables": {
-                      "electronics": 1,
-                      "personal-kit": 0.8,
-                      "documents": 0.2,
-                      "medical": 0.2
-                    }
+                    "blend": "camp-table"
                   }
                 },
                 {
@@ -16105,10 +16085,7 @@
                   "loot": {
                     "container": "server",
                     "mix": {
-                      "tables": {
-                        "military-tech": 0.6,
-                        "electronics": 1
-                      }
+                      "blend": "military-server"
                     }
                   }
                 },
@@ -16124,10 +16101,7 @@
                   "pos": [163, 3.75, 93.6],
                   "id": "hotel-f69-folding-table-set",
                   "spotLoot": {
-                    "tables": {
-                      "intel": 1,
-                      "electronics": 1
-                    }
+                    "blend": "office-intel"
                   }
                 },
                 {
@@ -16151,12 +16125,7 @@
                   "id": "hotel-f79-folding-table-set",
                   "yaw": 90,
                   "spotLoot": {
-                    "tables": {
-                      "electronics": 1,
-                      "personal-kit": 0.8,
-                      "documents": 0.2,
-                      "medical": 0.2
-                    }
+                    "blend": "camp-table"
                   }
                 },
                 {
@@ -16166,12 +16135,7 @@
                   "id": "hotel-f84-folding-table-set",
                   "yaw": 90,
                   "spotLoot": {
-                    "tables": {
-                      "electronics": 1,
-                      "personal-kit": 0.8,
-                      "documents": 0.2,
-                      "medical": 0.2
-                    }
+                    "blend": "camp-table"
                   }
                 },
                 {
@@ -16199,10 +16163,7 @@
                   "id": "hotel-f90-folding-table-set",
                   "yaw": 180,
                   "spotLoot": {
-                    "tables": {
-                      "electronics": 1,
-                      "ammo": 0.4
-                    }
+                    "blend": "camp-table"
                   }
                 },
                 {
@@ -16214,10 +16175,7 @@
                   "loot": {
                     "container": "server",
                     "mix": {
-                      "tables": {
-                        "electronics": 1,
-                        "military-tech": 0.15
-                      }
+                      "blend": "military-server"
                     }
                   }
                 },
@@ -16434,11 +16392,7 @@
                   "id": "hotel-f2-luggage-cart-loot",
                   "pos": [182.39, 1.02, 85.93],
                   "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "household": 0.6,
-                      "documents": 0.2
-                    }
+                    "blend": "personal-bag"
                   },
                   "chance": 0.6
                 },
@@ -16447,11 +16401,7 @@
                   "id": "hotel-f44-luggage-cart-loot",
                   "pos": [206.83, 1.02, 87.8],
                   "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "household": 0.6,
-                      "documents": 0.2
-                    }
+                    "blend": "personal-bag"
                   },
                   "chance": 0.6
                 },
@@ -16460,11 +16410,7 @@
                   "id": "hotel-f52-luggage-cart-loot",
                   "pos": [208.7, 1.02, 104.23],
                   "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "household": 0.6,
-                      "documents": 0.2
-                    }
+                    "blend": "personal-bag"
                   },
                   "chance": 0.6
                 },
@@ -16473,11 +16419,7 @@
                   "id": "hotel-f49-metal-shelving-loot",
                   "pos": [208, 1.12, 100.6],
                   "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "household": 0.6,
-                      "documents": 0.2
-                    }
+                    "blend": "personal-bag"
                   },
                   "chance": 0.6
                 },
@@ -16486,11 +16428,7 @@
                   "id": "hotel-f51-metal-shelving-loot",
                   "pos": [211.4, 1.12, 103.4],
                   "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "household": 0.6,
-                      "documents": 0.2
-                    }
+                    "blend": "personal-bag"
                   },
                   "chance": 0.6
                 },
@@ -16519,38 +16457,31 @@
                   "id": "hotel-f71-metal-desk-loot",
                   "pos": [171.9, 4.53, 85.45],
                   "mix": {
-                    "tables": {
-                      "intel": 1,
-                      "military-tech": 0.5,
-                      "attachments": 0.4
-                    }
+                    "blend": "office-intel"
                   },
                   "chance": 0.9
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-command-gold-bar",
-                  "pos": [160.51, 4.51, 89.18],
-                  "lootTable": "gold-bar",
-                  "chance": 0.08
+                  "id": "hotel-command-intel",
+                  "pos": [160.51, 4.51, 90.18],
+                  "lootTable": "mythic-intel",
+                  "chance": 0.05
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "hotel-command-launch-protocols",
-                  "pos": [160.51, 4.51, 90.18],
-                  "lootTable": "launch-protocols",
-                  "chance": 0.05
+                  "id": "hotel-command-painting",
+                  "pos": [164.13, 3.77, 88.5],
+                  "yaw": 90,
+                  "lootTable": "all-paintings",
+                  "chance": 0.5
                 },
                 {
                   "type": "lootSpawn",
                   "id": "hotel-f93-metal-shelving-loot",
                   "pos": [205.6, 4.72, 88],
                   "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "household": 0.6,
-                      "documents": 0.2
-                    }
+                    "blend": "personal-bag"
                   },
                   "chance": 0.5
                 },
@@ -25718,11 +25649,7 @@
                   "id": "office-f71-executive-desk",
                   "yaw": 90,
                   "spotLoot": {
-                    "tables": {
-                      "electronics": 1,
-                      "documents": 0.3,
-                      "luxuries": 0.15
-                    }
+                    "blend": "executive-desk"
                   }
                 },
                 {
@@ -26222,11 +26149,7 @@
                   "id": "office-f29-metal-desk-loot",
                   "pos": [177.1, 0.93, 205.45],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "household": 0.8,
-                      "documents": 0.2
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.5
                 },
@@ -26235,11 +26158,7 @@
                   "id": "office-f65-metal-desk-loot",
                   "pos": [149.35, 8.13, 202.7],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "household": 0.8,
-                      "documents": 0.2
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.5
                 },
@@ -26248,11 +26167,7 @@
                   "id": "office-f84-metal-desk-loot",
                   "pos": [160.4, 8.13, 224.85],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "household": 0.8,
-                      "documents": 0.2
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.5
                 },
@@ -26261,10 +26176,7 @@
                   "id": "office-f20-metal-shelving-loot",
                   "pos": [144.5, 1.12, 217],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "electronics": 0.8
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.6
                 },
@@ -26273,10 +26185,7 @@
                   "id": "office-f25-metal-shelving-loot",
                   "pos": [148.4, 1.12, 227.5],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "electronics": 0.8
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.6
                 },
@@ -26285,11 +26194,7 @@
                   "id": "office-f34-metal-shelving-loot",
                   "pos": [179.4, 1.12, 214],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "electronics": 0.8,
-                      "documents": 0.2
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.5
                 },
@@ -26298,11 +26203,7 @@
                   "id": "office-f68-metal-shelving-loot",
                   "pos": [140.5, 8.32, 217.9],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "electronics": 0.8,
-                      "documents": 0.2
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.5
                 },
@@ -26311,11 +26212,7 @@
                   "id": "office-copy-loot",
                   "pos": [175.45, 1.07, 216.5],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "household": 0.8,
-                      "documents": 0.2
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.6
                 },
@@ -26324,10 +26221,7 @@
                   "id": "office-cafe-loot",
                   "pos": [142.4, 1.21, 200.65],
                   "mix": {
-                    "tables": {
-                      "groceries": 1,
-                      "till": 0.4
-                    }
+                    "blend": "shop-counter"
                   },
                   "chance": 0.6
                 },
@@ -26336,10 +26230,7 @@
                   "id": "office-f19-metal-desk-loot",
                   "pos": [141.05, 0.93, 208.7],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "ammo": 0.4
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.5
                 },
@@ -26348,10 +26239,7 @@
                   "id": "office-f56-loot",
                   "pos": [170, 8.32, 200.6],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "computer-parts-basic": 0.6
-                    }
+                    "blend": "tech-desk"
                   },
                   "chance": 0.7
                 },
@@ -26360,11 +26248,7 @@
                   "id": "office-f83-loot",
                   "pos": [175.6, 8.32, 212.4],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "documents": 0.5,
-                      "intel": 0.15
-                    }
+                    "blend": "office-intel"
                   },
                   "chance": 0.7
                 },
@@ -29441,11 +29325,7 @@
                   "id": "bank-f2-teller-counter-loot",
                   "pos": [116.2, 1.32, 155.8],
                   "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "electronics": 0.6,
-                      "till": 0.4
-                    }
+                    "blend": "bank-teller"
                   },
                   "chance": 0.5
                 },
@@ -29454,11 +29334,7 @@
                   "id": "bank-f3-teller-counter-loot",
                   "pos": [116.2, 1.32, 158.8],
                   "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "electronics": 0.6,
-                      "till": 0.4
-                    }
+                    "blend": "bank-teller"
                   },
                   "chance": 0.5
                 },
@@ -29467,11 +29343,7 @@
                   "id": "bank-f4-teller-counter-loot",
                   "pos": [116.2, 1.32, 161.8],
                   "mix": {
-                    "tables": {
-                      "personal-kit": 1,
-                      "electronics": 0.6,
-                      "till": 0.4
-                    }
+                    "blend": "bank-teller"
                   },
                   "chance": 0.5
                 },
@@ -29480,11 +29352,7 @@
                   "id": "bank-f26-cash-counting-table-loot",
                   "pos": [125.72, 0.93, 156.66],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "craftwork": 0.6,
-                      "till": 0.8
-                    }
+                    "blend": "cash-room"
                   },
                   "chance": 0.6
                 },
@@ -29493,11 +29361,7 @@
                   "id": "bank-f27-cash-shelf-loot",
                   "pos": [124.5, 1.22, 159.2],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "craftwork": 0.6,
-                      "till": 0.8
-                    }
+                    "blend": "cash-room"
                   },
                   "chance": 0.6
                 },
@@ -29506,11 +29370,7 @@
                   "id": "bank-f18-loot",
                   "pos": [112.5, 1.12, 172.8],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "household": 0.8,
-                      "documents": 0.2
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.4
                 },
@@ -29519,10 +29379,7 @@
                   "id": "bank-f25-loot",
                   "pos": [128.95, 1.17, 152.9],
                   "mix": {
-                    "tables": {
-                      "craftwork": 0.5,
-                      "till": 1
-                    }
+                    "blend": "cash-room"
                   },
                   "chance": 0.5
                 },
@@ -29531,11 +29388,7 @@
                   "id": "bank-f16-metal-desk-loot",
                   "pos": [110.95, 0.93, 171.7],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "household": 0.8,
-                      "documents": 0.2
-                    }
+                    "blend": "office-desk"
                   },
                   "chance": 0.5
                 },
@@ -30369,12 +30222,8 @@
                   "loot": {
                     "container": "deposit-boxes",
                     "mix": {
-                      "tables": {
-                        "keepsakes": 1,
-                        "craftwork-fine": 0.06
-                      },
-                      "empty": 1.3,
-                      "each": true
+                      "blend": "deposit-box",
+                      "empty": 0.55
                     },
                     "searched": "deposit-boxes-open"
                   }
@@ -30388,12 +30237,8 @@
                   "loot": {
                     "container": "deposit-boxes",
                     "mix": {
-                      "tables": {
-                        "keepsakes": 1,
-                        "craftwork-fine": 0.06
-                      },
-                      "empty": 1.3,
-                      "each": true
+                      "blend": "deposit-box",
+                      "empty": 0.55
                     },
                     "searched": "deposit-boxes-open"
                   }
@@ -30407,12 +30252,8 @@
                   "loot": {
                     "container": "deposit-boxes",
                     "mix": {
-                      "tables": {
-                        "keepsakes": 1,
-                        "craftwork-fine": 0.06
-                      },
-                      "empty": 1.3,
-                      "each": true
+                      "blend": "deposit-box",
+                      "empty": 0.55
                     },
                     "searched": "deposit-boxes-open"
                   }
@@ -30426,12 +30267,8 @@
                   "loot": {
                     "container": "deposit-boxes",
                     "mix": {
-                      "tables": {
-                        "keepsakes": 1,
-                        "craftwork-fine": 0.06
-                      },
-                      "empty": 1.3,
-                      "each": true
+                      "blend": "deposit-box",
+                      "empty": 0.55
                     },
                     "searched": "deposit-boxes-open"
                   }
@@ -30445,12 +30282,8 @@
                   "loot": {
                     "container": "deposit-boxes",
                     "mix": {
-                      "tables": {
-                        "keepsakes": 1,
-                        "craftwork-fine": 0.06
-                      },
-                      "empty": 1.3,
-                      "each": true
+                      "blend": "deposit-box",
+                      "empty": 0.55
                     },
                     "searched": "deposit-boxes-open"
                   }
@@ -30609,10 +30442,7 @@
                   "id": "bank-f48-cash-shelf-loot",
                   "pos": [120.5, -2.78, 157],
                   "mix": {
-                    "tables": {
-                      "craftwork": 1,
-                      "till": 0.6
-                    }
+                    "blend": "cash-room"
                   },
                   "chance": 0.6
                 },
@@ -30621,10 +30451,7 @@
                   "id": "bank-f50-cash-shelf-loot",
                   "pos": [126.4, -2.78, 149],
                   "mix": {
-                    "tables": {
-                      "craftwork": 1,
-                      "till": 0.6
-                    }
+                    "blend": "cash-room"
                   },
                   "chance": 0.6
                 },
@@ -30633,10 +30460,7 @@
                   "id": "bank-f53-cash-loot",
                   "pos": [125.94, -3.07, 162.92],
                   "mix": {
-                    "tables": {
-                      "craftwork": 1,
-                      "till": 0.6
-                    }
+                    "blend": "cash-room"
                   },
                   "chance": 0.6
                 },
@@ -32148,11 +31972,7 @@
                   "id": "market-f37-folding-table-set",
                   "yaw": 180,
                   "spotLoot": {
-                    "tables": {
-                      "medical": 1,
-                      "electronics": 0.7,
-                      "personal-kit": 0.5
-                    }
+                    "blend": "aid-station"
                   }
                 },
                 {
@@ -32162,11 +31982,7 @@
                   "id": "market-f38-folding-table-set",
                   "yaw": 180,
                   "spotLoot": {
-                    "tables": {
-                      "medical": 1,
-                      "electronics": 0.7,
-                      "personal-kit": 0.5
-                    }
+                    "blend": "aid-station"
                   }
                 },
                 {
@@ -32481,10 +32297,7 @@
                   "id": "market-f16-checkout-lane-loot",
                   "pos": [252.6, 1.02, 107.6],
                   "mix": {
-                    "tables": {
-                      "groceries": 1,
-                      "till": 0.4
-                    }
+                    "blend": "shop-counter"
                   },
                   "chance": 0.5
                 },
@@ -32493,10 +32306,7 @@
                   "id": "market-f19-checkout-lane-loot",
                   "pos": [252.6, 1.02, 122.6],
                   "mix": {
-                    "tables": {
-                      "groceries": 1,
-                      "till": 0.4
-                    }
+                    "blend": "shop-counter"
                   },
                   "chance": 0.5
                 },
@@ -32505,10 +32315,7 @@
                   "id": "market-f56-metal-shelving-loot",
                   "pos": [234.4, 1.12, 93.6],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "groceries": 0.6
-                    }
+                    "blend": "shop-shelf"
                   },
                   "chance": 0.6
                 },
@@ -32517,10 +32324,7 @@
                   "id": "market-f64-metal-shelving-loot",
                   "pos": [247, 1.12, 93.5],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "groceries": 0.6
-                    }
+                    "blend": "shop-shelf"
                   },
                   "chance": 0.6
                 },
@@ -32529,10 +32333,7 @@
                   "id": "market-f71-metal-shelving-loot",
                   "pos": [233.5, 1.12, 113],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "groceries": 0.6
-                    }
+                    "blend": "shop-shelf"
                   },
                   "chance": 0.6
                 },
@@ -32541,10 +32342,7 @@
                   "id": "market-f77-metal-shelving-loot",
                   "pos": [233.5, 1.12, 119],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "groceries": 0.6
-                    }
+                    "blend": "shop-shelf"
                   },
                   "chance": 0.6
                 },
@@ -38724,10 +38522,7 @@
                   "id": "garage-v30-metal-desk-loot",
                   "pos": [126.55, 0.93, 213.1],
                   "mix": {
-                    "tables": {
-                      "till": 0.4,
-                      "household": 1
-                    }
+                    "blend": "mechanic-desk"
                   },
                   "chance": 0.5
                 }
@@ -40499,10 +40294,7 @@
                   "id": "pharmacy-f8-till-counter",
                   "yaw": 90,
                   "spotLoot": {
-                    "tables": {
-                      "medicine-cabinet": 1,
-                      "till": 0.4
-                    }
+                    "blend": "pharmacy"
                   }
                 },
                 {
@@ -40645,10 +40437,7 @@
                   "id": "pharmacy-f11-metal-shelving-loot",
                   "pos": [49.4, 1.12, 101.4],
                   "mix": {
-                    "tables": {
-                      "medicine-cabinet": 1,
-                      "medical": 0.6
-                    }
+                    "blend": "pharmacy"
                   },
                   "chance": 0.7
                 },
@@ -40657,10 +40446,7 @@
                   "id": "pharmacy-f13-metal-shelving-loot",
                   "pos": [51.8, 1.12, 101.4],
                   "mix": {
-                    "tables": {
-                      "medicine-cabinet": 1,
-                      "medical": 0.6
-                    }
+                    "blend": "pharmacy"
                   },
                   "chance": 0.7
                 },
@@ -40669,10 +40455,7 @@
                   "id": "pharmacy-f14-metal-shelving-loot",
                   "pos": [50.2, 1.12, 104.6],
                   "mix": {
-                    "tables": {
-                      "medicine-cabinet": 1,
-                      "medical": 0.6
-                    }
+                    "blend": "pharmacy"
                   },
                   "chance": 0.7
                 },
@@ -40681,10 +40464,7 @@
                   "id": "pharmacy-f24-metal-shelving-loot",
                   "pos": [50, 1.12, 124.8],
                   "mix": {
-                    "tables": {
-                      "medical-loot": 1,
-                      "household": 0.5
-                    }
+                    "blend": "pharmacist"
                   },
                   "chance": 0.6
                 },
@@ -40693,10 +40473,7 @@
                   "id": "pharmacy-f25-metal-shelving-loot",
                   "pos": [51.2, 1.12, 124.8],
                   "mix": {
-                    "tables": {
-                      "medical-loot": 1,
-                      "household": 0.5
-                    }
+                    "blend": "pharmacist"
                   },
                   "chance": 0.6
                 },
@@ -40705,10 +40482,7 @@
                   "id": "pharmacy-f5-retail-gondola-loot",
                   "pos": [66.4, 1.56, 115.6],
                   "mix": {
-                    "tables": {
-                      "medicine-cabinet": 1,
-                      "household": 0.8
-                    }
+                    "blend": "pharmacy"
                   },
                   "chance": 0.5
                 },
@@ -40717,10 +40491,7 @@
                   "id": "pharmacy-f19-metal-desk-loot",
                   "pos": [51.95, 0.93, 117.3],
                   "mix": {
-                    "tables": {
-                      "medical-loot": 1,
-                      "household": 0.4
-                    }
+                    "blend": "pharmacist"
                   },
                   "chance": 0.6
                 }
@@ -41834,11 +41605,8 @@
                   "loot": {
                     "container": "office-computer",
                     "mix": {
-                      "tables": {
-                        "computer-parts-basic": 1,
-                        "electronics": 0.2
-                      },
-                      "empty": 0.05
+                      "blend": "office-pc",
+                      "empty": 0.04
                     }
                   }
                 },
@@ -41920,10 +41688,7 @@
                   "id": "liquor-f8-loot",
                   "pos": [217.7, 1.27, 57.2],
                   "mix": {
-                    "tables": {
-                      "bar": 1,
-                      "till": 0.4
-                    }
+                    "blend": "bar-back"
                   },
                   "chance": 0.6
                 },
@@ -41939,10 +41704,7 @@
                   "id": "liquor-f16-metal-desk-loot",
                   "pos": [226.15, 0.93, 64.5],
                   "mix": {
-                    "tables": {
-                      "till": 0.6,
-                      "household": 1
-                    }
+                    "blend": "bar-back"
                   },
                   "chance": 0.5
                 }
@@ -42424,10 +42186,7 @@
                   "id": "gas-f5-till-counter",
                   "yaw": -90,
                   "spotLoot": {
-                    "tables": {
-                      "groceries": 1,
-                      "till": 0.4
-                    }
+                    "blend": "shop-counter"
                   }
                 },
                 {
@@ -42559,10 +42318,7 @@
                   "id": "gas-f15-workbench-loot",
                   "pos": [320, 1.09, 65.3],
                   "mix": {
-                    "tables": {
-                      "port-fuel": 1,
-                      "depot-mechanic": 0.5
-                    }
+                    "blend": "fuel-store"
                   },
                   "chance": 0.7
                 },
@@ -42571,10 +42327,7 @@
                   "id": "gas-f16-metal-shelving-loot",
                   "pos": [315.6, 1.12, 53.6],
                   "mix": {
-                    "tables": {
-                      "port-fuel": 1,
-                      "depot-mechanic": 0.5
-                    }
+                    "blend": "fuel-store"
                   },
                   "chance": 0.7
                 }
@@ -43976,10 +43729,7 @@
                   "id": "restaurant-f9-loot",
                   "pos": [230.4, 1.27, 289],
                   "mix": {
-                    "tables": {
-                      "diner": 1,
-                      "till": 0.4
-                    }
+                    "blend": "diner"
                   },
                   "chance": 0.6
                 },
@@ -44024,10 +43774,7 @@
                   "id": "restaurant-f19-metal-shelving-loot",
                   "pos": [236, 1.12, 278.6],
                   "mix": {
-                    "tables": {
-                      "diner": 1,
-                      "household": 0.3
-                    }
+                    "blend": "diner"
                   },
                   "chance": 0.6
                 },
@@ -44897,10 +44644,7 @@
                   "id": "laundromat-f12-folding-table-loot",
                   "pos": [138.4, 0.91, 62.4],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "personal-kit": 0.5
-                    }
+                    "blend": "personal-bag"
                   },
                   "chance": 0.6
                 },
@@ -44909,10 +44653,7 @@
                   "id": "laundromat-f21-metal-shelving-loot",
                   "pos": [138.6, 1.12, 45],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "personal-kit": 0.5
-                    }
+                    "blend": "personal-bag"
                   },
                   "chance": 0.6
                 },
@@ -44921,10 +44662,7 @@
                   "id": "laundromat-f23-metal-shelving-loot",
                   "pos": [147.5, 1.12, 37.4],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "personal-kit": 0.5
-                    }
+                    "blend": "personal-bag"
                   },
                   "chance": 0.6
                 }
@@ -46264,11 +46002,8 @@
                   "loot": {
                     "container": "cabinet",
                     "mix": {
-                      "tables": {
-                        "craftwork": 1,
-                        "household": 1
-                      },
-                      "empty": 0.4
+                      "blend": "home",
+                      "empty": 0.17
                     }
                   }
                 },
@@ -46342,11 +46077,7 @@
                   "id": "pawn-f24-till-counter",
                   "yaw": 90,
                   "spotLoot": {
-                    "tables": {
-                      "craftwork": 1,
-                      "electronics": 0.5,
-                      "till": 0.4
-                    }
+                    "blend": "pawn-shelf"
                   }
                 },
                 {
@@ -46363,10 +46094,7 @@
                   "id": "pawn-f26-jewelry-case",
                   "yaw": 90,
                   "spotLoot": {
-                    "tables": {
-                      "jewelry": 0.4,
-                      "craftwork": 1
-                    }
+                    "blend": "pawn-case"
                   }
                 },
                 {
@@ -46374,10 +46102,7 @@
                   "id": "pawn-f1-pawn-case-loot",
                   "pos": [52.6, 0.72, 180],
                   "mix": {
-                    "tables": {
-                      "craftwork": 1,
-                      "jewelry": 0.08
-                    }
+                    "blend": "pawn-case"
                   },
                   "chance": 0.6
                 },
@@ -46386,10 +46111,7 @@
                   "id": "pawn-f3-pawn-case-loot",
                   "pos": [50.4, 0.72, 185.4],
                   "mix": {
-                    "tables": {
-                      "craftwork": 1,
-                      "jewelry": 0.08
-                    }
+                    "blend": "pawn-case"
                   },
                   "chance": 0.6
                 },
@@ -46398,11 +46120,7 @@
                   "id": "pawn-f14-evidence-shelf-loot",
                   "pos": [36.6, 1.22, 179],
                   "mix": {
-                    "tables": {
-                      "craftwork": 1,
-                      "electronics": 0.4,
-                      "power-tools": 0.4
-                    }
+                    "blend": "pawn-shelf"
                   },
                   "chance": 0.5
                 },
@@ -46411,11 +46129,7 @@
                   "id": "pawn-f16-evidence-shelf-loot",
                   "pos": [40, 1.22, 176.6],
                   "mix": {
-                    "tables": {
-                      "craftwork": 1,
-                      "electronics": 0.4,
-                      "power-tools": 0.4
-                    }
+                    "blend": "pawn-shelf"
                   },
                   "chance": 0.5
                 },
@@ -46424,11 +46138,7 @@
                   "id": "pawn-f18-evidence-shelf-loot",
                   "pos": [38.4, 1.22, 184.4],
                   "mix": {
-                    "tables": {
-                      "craftwork": 1,
-                      "electronics": 0.4,
-                      "power-tools": 0.4
-                    }
+                    "blend": "pawn-shelf"
                   },
                   "chance": 0.5
                 },
@@ -46437,11 +46147,7 @@
                   "id": "pawn-f20-workbench-loot",
                   "pos": [36.7, 1.09, 194],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "hand-tools": 0.8,
-                      "power-tools": 0.3
-                    }
+                    "blend": "repair-bench"
                   },
                   "chance": 0.5
                 },
@@ -46450,11 +46156,7 @@
                   "id": "pawn-f21-workbench-loot",
                   "pos": [41, 1.09, 190.4],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "hand-tools": 0.8,
-                      "power-tools": 0.3
-                    }
+                    "blend": "repair-bench"
                   },
                   "chance": 0.5
                 },
@@ -46463,11 +46165,7 @@
                   "id": "pawn-f22-metal-shelving-loot",
                   "pos": [37, 1.12, 188.6],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "hand-tools": 0.8,
-                      "power-tools": 0.3
-                    }
+                    "blend": "repair-bench"
                   },
                   "chance": 0.5
                 }
@@ -47334,11 +47032,8 @@
                   "loot": {
                     "container": "office-computer",
                     "mix": {
-                      "tables": {
-                        "computer-parts-basic": 1,
-                        "electronics": 0.2
-                      },
-                      "empty": 0.05
+                      "blend": "office-pc",
+                      "empty": 0.04
                     }
                   }
                 },
@@ -47368,10 +47063,7 @@
                   "id": "phone-repair-f14-loot",
                   "pos": [301.5, 1.12, 188.3],
                   "mix": {
-                    "tables": {
-                      "electronics": 1,
-                      "pc-parts": 0.3
-                    }
+                    "blend": "repair-bench"
                   },
                   "chance": 0.5
                 }
@@ -49219,10 +48911,7 @@
                   "id": "grocery-f12-till-counter",
                   "yaw": 180,
                   "spotLoot": {
-                    "tables": {
-                      "groceries": 1,
-                      "till": 0.4
-                    }
+                    "blend": "shop-counter"
                   }
                 },
                 {
@@ -49338,10 +49027,7 @@
                   "pos": [176.2, 3.75, 51.43],
                   "id": "grocery-u10-kitchen-run",
                   "spotLoot": {
-                    "tables": {
-                      "household": 1,
-                      "fridge-food": 0.3
-                    }
+                    "blend": "kitchen"
                   }
                 },
                 {
@@ -49353,7 +49039,7 @@
                     "container": "fridge",
                     "mix": {
                       "tables": {
-                        "fridge-home": 1
+                        "fridge-food": 1
                       },
                       "empty": 0.4
                     }
@@ -49593,10 +49279,7 @@
                   "id": "grocery-f13-loot",
                   "pos": [187.5, 1.12, 42.4],
                   "mix": {
-                    "tables": {
-                      "household": 1,
-                      "groceries": 1
-                    }
+                    "blend": "shop-shelf"
                   },
                   "chance": 0.6
                 },
@@ -49605,10 +49288,7 @@
                   "id": "grocery-u29-metal-shelving-loot",
                   "pos": [181.6, 4.72, 43.4],
                   "mix": {
-                    "tables": {
-                      "groceries": 1,
-                      "household": 0.8
-                    }
+                    "blend": "shop-shelf"
                   },
                   "chance": 0.5
                 },
@@ -49617,10 +49297,7 @@
                   "id": "grocery-u34-metal-shelving-loot",
                   "pos": [178.4, 4.72, 47],
                   "mix": {
-                    "tables": {
-                      "groceries": 1,
-                      "household": 0.8
-                    }
+                    "blend": "shop-shelf"
                   },
                   "chance": 0.5
                 },
@@ -49629,10 +49306,7 @@
                   "id": "grocery-u37-metal-shelving-loot",
                   "pos": [184.8, 4.72, 47.8],
                   "mix": {
-                    "tables": {
-                      "groceries": 1,
-                      "household": 0.8
-                    }
+                    "blend": "shop-shelf"
                   },
                   "chance": 0.5
                 },
@@ -86834,11 +86508,7 @@
           "pos": [157.6, 0.16, 130.4],
           "id": "plaza-desk-1",
           "spotLoot": {
-            "tables": {
-              "electronics": 1,
-              "personal-kit": 1,
-              "documents": 0.2
-            }
+            "blend": "camp-table"
           }
         },
         {
@@ -86872,10 +86542,7 @@
           "id": "plaza-food-stand-1-loot",
           "pos": [140.95, 1.24, 175.65],
           "mix": {
-            "tables": {
-              "groceries": 1,
-              "till": 0.3
-            }
+            "blend": "shop-counter"
           },
           "chance": 0.6
         },
@@ -86884,10 +86551,7 @@
           "id": "plaza-food-stand-3-loot",
           "pos": [140.95, 1.24, 185.65],
           "mix": {
-            "tables": {
-              "groceries": 1,
-              "till": 0.3
-            }
+            "blend": "shop-counter"
           },
           "chance": 0.6
         },
@@ -86896,10 +86560,7 @@
           "id": "plaza-umbrella-table-2-loot",
           "pos": [201.23, 0.95, 143.28],
           "mix": {
-            "tables": {
-              "personal-kit": 1,
-              "groceries": 1
-            }
+            "blend": "personal-bag"
           },
           "chance": 0.4
         },
@@ -90530,10 +90191,7 @@
           "id": "motorpool-9-crate-pallet-loot",
           "pos": [198.4, 2.03, 200.4],
           "mix": {
-            "tables": {
-              "groceries": 1,
-              "ammo": 0.4
-            }
+            "blend": "army-stores"
           },
           "chance": 0.6
         },
@@ -90542,10 +90200,7 @@
           "id": "motorpool-11-crate-pallet-loot",
           "pos": [197.6, 2.03, 231.4],
           "mix": {
-            "tables": {
-              "groceries": 1,
-              "ammo": 0.4
-            }
+            "blend": "army-stores"
           },
           "chance": 0.6
         }
@@ -91229,11 +90884,7 @@
           "id": "checkpoint-29-loot",
           "pos": [140.68, 0.91, 112.62],
           "mix": {
-            "tables": {
-              "ammo": 1,
-              "rigs": 0.6,
-              "medical": 0.4
-            }
+            "blend": "army-stores"
           }
         },
         {
@@ -91241,10 +90892,7 @@
           "id": "checkpoint-32-loot",
           "pos": [122.85, 2.02, 117.62],
           "mix": {
-            "tables": {
-              "rigs": 1,
-              "ammo": 1
-            }
+            "blend": "army-stores"
           },
           "chance": 0.6
         },
@@ -95064,14 +94712,8 @@
           "loot": {
             "container": "suitcase",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.5,
-                "documents": 0.2,
-                "craftwork": 0.15
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -95084,13 +94726,8 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6,
-                "medical": 0.3
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -95103,13 +94740,8 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6,
-                "medical": 0.3
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -95122,14 +94754,8 @@
           "loot": {
             "container": "suitcase",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.5,
-                "documents": 0.2,
-                "craftwork": 0.15
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -95142,14 +94768,8 @@
           "loot": {
             "container": "suitcase",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.5,
-                "documents": 0.2,
-                "craftwork": 0.15
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -95171,10 +94791,27 @@
         },
         {
           "type": "prefab",
+          "prefab": "office-safe",
+          "pos": [176.45, 0.15, 93.6],
+          "id": "hotel-loot-desk-safe",
+          "yaw": 90,
+          "loot": {
+            "container": "office-safe",
+            "searched": "office-safe-open"
+          }
+        },
+        {
+          "type": "prefab",
           "prefab": "filing-cabinet",
           "pos": [172.5, 3.75, 88],
           "id": "hotel-loot-command-files",
-          "yaw": -90
+          "yaw": -90,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -95190,13 +94827,8 @@
           "loot": {
             "container": "footlocker",
             "mix": {
-              "tables": {
-                "rigs": 0.5,
-                "personal-kit": 1,
-                "ammo": 0.4
-              },
-              "empty": 0.3,
-              "each": true
+              "blend": "soldier-kit",
+              "empty": 0.14
             }
           }
         },
@@ -95208,13 +94840,8 @@
           "loot": {
             "container": "footlocker",
             "mix": {
-              "tables": {
-                "rigs": 0.5,
-                "personal-kit": 1,
-                "ammo": 0.4
-              },
-              "empty": 0.3,
-              "each": true
+              "blend": "soldier-kit",
+              "empty": 0.14
             }
           }
         },
@@ -95227,14 +94854,8 @@
           "loot": {
             "container": "suitcase",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.5,
-                "documents": 0.2,
-                "craftwork": 0.15
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -95247,14 +94868,8 @@
           "loot": {
             "container": "suitcase",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.5,
-                "documents": 0.2,
-                "craftwork": 0.15
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -95267,12 +94882,8 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "personal-bag",
+              "empty": 0.11
             }
           }
         },
@@ -95285,13 +94896,8 @@
           "loot": {
             "container": "weapon-crate",
             "mix": {
-              "tables": {
-                "attachments": 1,
-                "weapons": 0.3,
-                "ammo": 0.6
-              },
-              "empty": 0.1,
-              "each": true
+              "blend": "armory",
+              "empty": 0.05
             }
           }
         },
@@ -95304,13 +94910,8 @@
           "loot": {
             "container": "weapon-crate",
             "mix": {
-              "tables": {
-                "attachments": 0.8,
-                "ammo": 1,
-                "weapons": 0.25
-              },
-              "empty": 0.1,
-              "each": true
+              "blend": "armory",
+              "empty": 0.05
             }
           }
         },
@@ -95322,11 +94923,8 @@
           "loot": {
             "container": "office-computer",
             "mix": {
-              "tables": {
-                "computer-parts-basic": 1,
-                "electronics": 0.2
-              },
-              "empty": 0.05
+              "blend": "office-pc",
+              "empty": 0.04
             }
           }
         },
@@ -95339,11 +94937,8 @@
           "loot": {
             "container": "office-computer",
             "mix": {
-              "tables": {
-                "computer-parts-basic": 1,
-                "electronics": 0.2
-              },
-              "empty": 0.05
+              "blend": "office-pc",
+              "empty": 0.04
             }
           }
         },
@@ -95356,11 +94951,8 @@
           "loot": {
             "container": "office-computer",
             "mix": {
-              "tables": {
-                "computer-parts-basic": 1,
-                "electronics": 0.2
-              },
-              "empty": 0.05
+              "blend": "office-pc",
+              "empty": 0.04
             }
           }
         },
@@ -95373,11 +94965,8 @@
           "loot": {
             "container": "office-computer",
             "mix": {
-              "tables": {
-                "computer-parts-basic": 1,
-                "electronics": 0.2
-              },
-              "empty": 0.05
+              "blend": "office-pc",
+              "empty": 0.04
             }
           }
         },
@@ -95389,11 +94978,7 @@
           "loot": {
             "container": "server",
             "mix": {
-              "tables": {
-                "computer-parts-highend": 1,
-                "legendary-electronics": 0.12
-              },
-              "each": true
+              "blend": "server-highend"
             }
           }
         },
@@ -95405,10 +94990,7 @@
           "loot": {
             "container": "server",
             "mix": {
-              "tables": {
-                "computer-parts-highend": 1,
-                "computer-parts-basic": 1
-              }
+              "blend": "server-highend"
             }
           }
         },
@@ -95421,10 +95003,7 @@
           "loot": {
             "container": "server",
             "mix": {
-              "tables": {
-                "computer-parts-basic": 1,
-                "computer-parts-highend": 0.25
-              }
+              "blend": "office-pc"
             }
           }
         },
@@ -95436,15 +95015,6 @@
           "yaw": 180,
           "loot": {
             "container": "office-safe",
-            "mix": {
-              "tables": {
-                "keepsakes": 0.7,
-                "documents": 0.5,
-                "till": 0.4
-              },
-              "empty": 0.2,
-              "each": true
-            },
             "searched": "office-safe-open"
           }
         },
@@ -95456,12 +95026,8 @@
           "loot": {
             "container": "laptop-bag",
             "mix": {
-              "tables": {
-                "electronics": 1,
-                "computer-parts-basic": 0.6,
-                "documents": 0.2
-              },
-              "empty": 0.2
+              "blend": "tech-desk",
+              "empty": 0.1
             }
           }
         },
@@ -95474,12 +95040,8 @@
           "loot": {
             "container": "laptop-bag",
             "mix": {
-              "tables": {
-                "electronics": 1,
-                "computer-parts-basic": 0.6,
-                "documents": 0.2
-              },
-              "empty": 0.2
+              "blend": "tech-desk",
+              "empty": 0.1
             }
           }
         },
@@ -95495,7 +95057,39 @@
           "prefab": "filing-cabinet",
           "pos": [144.5, 7.35, 217.3],
           "id": "office-loot-archive-files",
-          "yaw": -90
+          "yaw": -90,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [144.5, 7.35, 216.7],
+          "id": "office-loot-archive-files-2",
+          "yaw": -90,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [150.65, 7.35, 196.9],
+          "id": "office-loot-associates-files",
+          "yaw": -90,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -95505,13 +95099,6 @@
           "yaw": 180,
           "loot": {
             "container": "office-safe",
-            "mix": {
-              "tables": {
-                "keepsakes": 1,
-                "valuables": 0.35
-              },
-              "each": true
-            },
             "searched": "office-safe-open"
           }
         },
@@ -95524,11 +95111,8 @@
           "loot": {
             "container": "office-computer",
             "mix": {
-              "tables": {
-                "computer-parts-basic": 1,
-                "electronics": 0.2
-              },
-              "empty": 0.05
+              "blend": "office-pc",
+              "empty": 0.04
             }
           }
         },
@@ -95557,12 +95141,8 @@
           "loot": {
             "container": "backpack",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "personal-bag",
+              "empty": 0.11
             }
           }
         },
@@ -95575,13 +95155,8 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "tables": {
-                "craftwork": 0.6,
-                "personal-kit": 0.5,
-                "till": 0.4
-              },
-              "empty": 0.1,
-              "each": true
+              "blend": "cash-room",
+              "empty": 0.06
             }
           }
         },
@@ -95592,11 +95167,7 @@
           "id": "bank-loot-manager-desk",
           "yaw": 180,
           "spotLoot": {
-            "tables": {
-              "electronics": 1,
-              "household": 0.8,
-              "documents": 0.2
-            }
+            "blend": "office-desk"
           }
         },
         {
@@ -95604,7 +95175,50 @@
           "prefab": "filing-cabinet",
           "pos": [113.6, 0.15, 173.5],
           "id": "bank-loot-manager-files",
-          "yaw": 180
+          "yaw": 180,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [108.6, 0.15, 142.415],
+          "id": "bank-loot-accounts-files-1",
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [109.15, 0.15, 142.415],
+          "id": "bank-loot-accounts-files-2",
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [107.6, 0.15, 173.585],
+          "id": "bank-loot-loans-files",
+          "yaw": 180,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -95615,12 +95229,8 @@
           "loot": {
             "container": "medical-crate",
             "mix": {
-              "tables": {
-                "medical": 1,
-                "personal-kit": 0.4
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "aid-station",
+              "empty": 0.13
             }
           }
         },
@@ -95640,13 +95250,8 @@
           "loot": {
             "container": "metal-cabinet",
             "mix": {
-              "tables": {
-                "household": 1,
-                "groceries": 0.5,
-                "medical": 0.3
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "shop-shelf",
+              "empty": 0.1
             }
           }
         },
@@ -95659,11 +95264,8 @@
           "loot": {
             "container": "office-computer",
             "mix": {
-              "tables": {
-                "computer-parts-basic": 1,
-                "electronics": 0.2
-              },
-              "empty": 0.05
+              "blend": "office-pc",
+              "empty": 0.04
             }
           }
         },
@@ -95683,12 +95285,8 @@
           "loot": {
             "container": "suitcase",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -95701,12 +95299,8 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -95718,12 +95312,8 @@
           "loot": {
             "container": "medical-crate",
             "mix": {
-              "tables": {
-                "medical": 1,
-                "medical-loot": 0.5
-              },
-              "empty": 0.15,
-              "each": true
+              "blend": "pharmacist",
+              "empty": 0.09
             }
           }
         },
@@ -95736,12 +95326,8 @@
           "loot": {
             "container": "medical-crate",
             "mix": {
-              "tables": {
-                "medical": 1,
-                "medical-loot": 0.5
-              },
-              "empty": 0.15,
-              "each": true
+              "blend": "pharmacist",
+              "empty": 0.09
             }
           }
         },
@@ -95790,12 +95376,8 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "bar": 0.5
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "personal-bag",
+              "empty": 0.12
             }
           }
         },
@@ -95808,12 +95390,8 @@
           "loot": {
             "container": "tool-cabinet",
             "mix": {
-              "tables": {
-                "depot-mechanic": 1,
-                "port-fuel": 0.6
-              },
-              "empty": 0.1,
-              "each": true
+              "blend": "fuel-store",
+              "empty": 0.06
             }
           }
         },
@@ -95825,11 +95403,8 @@
           "loot": {
             "container": "toolbox",
             "mix": {
-              "tables": {
-                "depot-mechanic": 1,
-                "hand-tools": 0.5
-              },
-              "empty": 0.2
+              "blend": "mechanic",
+              "empty": 0.12
             }
           }
         },
@@ -95841,13 +95416,7 @@
           "loot": {
             "container": "tool-cabinet",
             "mix": {
-              "tables": {
-                "power-tools": 0.5,
-                "hand-tools": 0.6,
-                "craftwork": 0.5
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "tool-chest"
             }
           }
         },
@@ -95860,11 +95429,8 @@
           "loot": {
             "container": "metal-cabinet",
             "mix": {
-              "tables": {
-                "craftwork": 1,
-                "hand-tools": 0.6
-              },
-              "empty": 0.2
+              "blend": "pawn-shelf",
+              "empty": 0.11
             }
           }
         },
@@ -95877,11 +95443,8 @@
           "loot": {
             "container": "toolbox",
             "mix": {
-              "tables": {
-                "hand-tools": 1,
-                "electronics": 0.5
-              },
-              "empty": 0.2
+              "blend": "repair-bench",
+              "empty": 0.12
             }
           }
         },
@@ -95893,11 +95456,8 @@
           "loot": {
             "container": "toolbox",
             "mix": {
-              "tables": {
-                "hand-tools": 1,
-                "electronics": 0.6
-              },
-              "empty": 0.2
+              "blend": "repair-bench",
+              "empty": 0.11
             }
           }
         },
@@ -95910,11 +95470,8 @@
           "loot": {
             "container": "toolbox",
             "mix": {
-              "tables": {
-                "hand-tools": 1,
-                "electronics": 0.6
-              },
-              "empty": 0.2
+              "blend": "repair-bench",
+              "empty": 0.11
             }
           }
         },
@@ -95942,13 +95499,8 @@
           "loot": {
             "container": "footlocker",
             "mix": {
-              "tables": {
-                "rigs": 0.6,
-                "personal-kit": 1,
-                "ammo": 0.5
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "soldier-kit",
+              "empty": 0.09
             }
           }
         },
@@ -95968,12 +95520,8 @@
           "loot": {
             "container": "tool-cabinet",
             "mix": {
-              "tables": {
-                "depot-mechanic": 1,
-                "port-fuel": 0.6,
-                "hand-tools": 0.4
-              },
-              "empty": 0.2
+              "blend": "mechanic",
+              "empty": 0.09
             }
           }
         },
@@ -95986,21 +95534,10 @@
           "loot": {
             "container": "toolbox",
             "mix": {
-              "tables": {
-                "depot-mechanic": 1,
-                "port-fuel": 0.6,
-                "hand-tools": 0.4
-              },
-              "empty": 0.2
+              "blend": "mechanic",
+              "empty": 0.09
             }
           }
-        },
-        {
-          "type": "lootSpawn",
-          "id": "motorpool-tent-robot",
-          "pos": [204.6, 0.18, 211.1],
-          "lootTable": "warehouse-robotics",
-          "chance": 0.2
         },
         {
           "type": "prefab",
@@ -96011,12 +95548,8 @@
           "loot": {
             "container": "suitcase",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.5
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "personal-bag",
+              "empty": 0.12
             }
           }
         },
@@ -96026,6 +95559,19 @@
           "pos": [182.48, 3.75, 53.2],
           "id": "grocery-loot-flat-medicine",
           "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [181.605, 3.75, 58.2],
+          "id": "grocery-loot-office-files",
+          "yaw": -90,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -96068,13 +95614,8 @@
           "loot": {
             "container": "weapon-crate",
             "mix": {
-              "tables": {
-                "weapons": 0.5,
-                "attachments": 0.4,
-                "ammo": 1
-              },
-              "empty": 0.1,
-              "each": true
+              "blend": "armory",
+              "empty": 0.05
             }
           }
         },
@@ -96107,7 +95648,14 @@
           "prefab": "duffle-bag",
           "pos": [201.3, 0.16, 184.3],
           "id": "plaza-loot-south-bag",
-          "yaw": 35
+          "yaw": 35,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "evacuee-bag",
+              "empty": 0.1
+            }
+          }
         },
         {
           "type": "prefab",
@@ -96118,12 +95666,8 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "rigs": 0.4
-              },
-              "empty": 0.2,
-              "each": true
+              "blend": "soldier-kit",
+              "empty": 0.13
             }
           }
         },
@@ -96132,14 +95676,28 @@
           "prefab": "duffle-bag",
           "pos": [149.6, 0.16, 180.9],
           "id": "plaza-loot-cafe-bag",
-          "yaw": -20
+          "yaw": -20,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "evacuee-bag",
+              "empty": 0.1
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "loot-backpack",
           "pos": [144, 0.16, 157.3],
           "id": "plaza-loot-bench-pack",
-          "yaw": 100
+          "yaw": 100,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "evacuee-bag",
+              "empty": 0.1
+            }
+          }
         },
         {
           "type": "prefab",
@@ -96160,28 +95718,56 @@
           "prefab": "duffle-bag",
           "pos": [155.15, 0.52, 290.32],
           "id": "bus-lot-loot-bus-bag",
-          "yaw": 82
+          "yaw": 82,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "evacuee-bag",
+              "empty": 0.1
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "loot-backpack",
           "pos": [185.91, 0.52, 305.37],
           "id": "bus-lot-loot-bus-pack",
-          "yaw": 60
+          "yaw": 60,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "evacuee-bag",
+              "empty": 0.1
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "duffle-bag",
           "pos": [263.71, 0.36, 39.66],
           "id": "street-loot-bus-bag",
-          "yaw": 86
+          "yaw": 86,
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "evacuee-bag",
+              "empty": 0.1
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "loot-backpack",
           "pos": [268.44, 0.36, 39.39],
           "id": "street-loot-bus-pack",
-          "yaw": 20
+          "yaw": 20,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "evacuee-bag",
+              "empty": 0.1
+            }
+          }
         },
         {
           "type": "prefab",
@@ -96192,12 +95778,8 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6
-              },
-              "empty": 0.25,
-              "each": true
+              "blend": "personal-bag",
+              "empty": 0.14
             }
           }
         },
@@ -96210,12 +95792,8 @@
           "loot": {
             "container": "suitcase",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6
-              },
-              "empty": 0.25,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -96228,12 +95806,8 @@
           "loot": {
             "container": "suitcase",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6
-              },
-              "empty": 0.25,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -96246,12 +95820,8 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6
-              },
-              "empty": 0.25,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -96264,12 +95834,8 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "tables": {
-                "personal-kit": 1,
-                "household": 0.6
-              },
-              "empty": 0.25,
-              "each": true
+              "blend": "evacuee-bag",
+              "empty": 0.1
             }
           }
         },
@@ -96304,6 +95870,13 @@
               "empty": 0.25
             }
           }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "motorpool-tent-robot",
+          "pos": [204.6, 0.18, 211.1],
+          "lootTable": "warehouse-robotics",
+          "chance": 0.05
         }
       ]
     }
@@ -96332,51 +95905,51 @@
       "markings": "fae1e10004c6",
       "street-furniture": "dd626f6dc662",
       "places/hotel/hotel-structure": "5f11809a9b20",
-      "places/hotel/hotel-furniture": "d5be46cec2a7",
+      "places/hotel/hotel-furniture": "85820c9cf44d",
       "places/hotel/hotel-court": "611510fc0329",
       "places/hotel/hotel-outside": "b6a0d1a552f2",
       "places/hotel": "b1aff7e00db1",
       "places/office/office-structure": "0420291ecee6",
-      "places/office/office-furniture": "3514868651cc",
+      "places/office/office-furniture": "b81365260a8a",
       "places/office/office-outside": "e2659ffec3b2",
       "places/office": "ecef38c9229b",
-      "places/bank/bank-ground": "a9ccab37e6a0",
-      "places/bank/bank-vault": "711ff736da37",
+      "places/bank/bank-ground": "3c77e69dae6d",
+      "places/bank/bank-vault": "527fb4c39327",
       "places/bank/bank-outside": "a3b2c7713f09",
       "places/bank": "efb0ead9b093",
       "places/supermarket/market-structure": "aacb9e719127",
-      "places/supermarket/market-furniture": "46c125f36672",
+      "places/supermarket/market-furniture": "fb788956a0b3",
       "places/supermarket/market-outside": "83bfd8548fa1",
       "places/supermarket": "029d46bd2e2a",
       "places/garage/garage-structure": "baaf2825aeaf",
-      "places/garage/garage-cars": "3446559020c1",
+      "places/garage/garage-cars": "a113431176c4",
       "places/garage/garage-bridge": "e37eb8dad530",
       "places/garage/garage-outside": "05fcc6944913",
       "places/garage": "3899b7128ce6",
       "places/pharmacy/pharmacy-building": "bd50f08107ed",
-      "places/pharmacy/pharmacy-furniture": "adb0677ccd0f",
+      "places/pharmacy/pharmacy-furniture": "861f1e9a5edf",
       "places/pharmacy": "768a621f2793",
       "places/liquor/liquor-building": "07a36f870e9b",
-      "places/liquor/liquor-furniture": "bf74b70406b1",
+      "places/liquor/liquor-furniture": "614bc7c98906",
       "places/liquor": "602149caadae",
       "places/gas/gas-building": "9042162eaec5",
-      "places/gas/gas-furniture": "761f2619f852",
+      "places/gas/gas-furniture": "d20d942fbad0",
       "places/gas": "7e102fbab868",
       "places/restaurant/restaurant-building": "df6ace3674bc",
-      "places/restaurant/restaurant-furniture": "c743c16da210",
+      "places/restaurant/restaurant-furniture": "7a9b9a17cde1",
       "places/restaurant": "adb18ea79bc6",
       "places/laundromat/laundromat-building": "18a9d37044bf",
-      "places/laundromat/laundromat-furniture": "d718e61b0ff3",
+      "places/laundromat/laundromat-furniture": "0e0c148a8b3f",
       "places/laundromat": "4e95341d4f18",
       "places/pawn/pawn-building": "8131a5f503f0",
-      "places/pawn/pawn-furniture": "e34499a7a55f",
+      "places/pawn/pawn-furniture": "1345f37aaa16",
       "places/pawn": "13b2c1224d35",
       "places/phone-repair/phone-repair-building": "a17048aaa798",
-      "places/phone-repair/phone-repair-furniture": "3f04bc5233fa",
+      "places/phone-repair/phone-repair-furniture": "bd68bf80c79f",
       "places/phone-repair": "81df8f185fae",
       "places/bus-lot": "1933880ecbf7",
       "places/grocery/grocery-building": "3d63d2a70085",
-      "places/grocery/grocery-furniture": "568b7d05f538",
+      "places/grocery/grocery-furniture": "3b6cb8eb4c58",
       "places/grocery": "6b431cc7d5e5",
       "places/n1-a": "3bffff787147",
       "places/n2-a": "d574ce6b7dc6",
@@ -96406,21 +95979,21 @@
       "places": "5e8e545596b6",
       "service-alley": "0064b9f2dfbf",
       "scaffolding": "f516660b9b5a",
-      "plaza-cover": "48b31e7984d1",
+      "plaza-cover": "e6c7162e6e0f",
       "pocket-square": "f9a276fffe0d",
       "yards": "55be717fa508",
       "ball-court": "8c0e66b9e9e0",
       "street-traffic": "8b16a8696fff",
-      "motor-pool": "566aca841c1f",
+      "motor-pool": "c1f0462a6acf",
       "street-gaps": "08d201e34183",
-      "checkpoint": "5a87c06f09e7",
+      "checkpoint": "af485410aa47",
       "cordon": "f7d603ee6877",
       "spawn-cover": "fedbdde290fe",
       "line-breakers": "d2dfe0144369",
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "c49f703c60ca",
-      "loot-furniture": "43f01db1a535"
+      "loot-furniture": "638dc978f8d3"
     }
   }
 }

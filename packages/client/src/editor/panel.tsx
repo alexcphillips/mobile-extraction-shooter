@@ -4,7 +4,6 @@ import {
   ROAD,
   idSchema,
   nodeSchema,
-  spotMix,
   type MapFile,
   type MapNode,
   type PrefabFile,
@@ -22,7 +21,7 @@ import {
   loadQuests,
   loadSounds,
 } from '../content';
-import { ContainerLootFields, MixFields } from './loot-mix';
+import { ContainerLootFields, LootRefFields } from './loot-mix';
 import {
   canEnter,
   canTurn,
@@ -2553,8 +2552,8 @@ function MarkerFields(props: { editor: MapEditor; node: MapNode; num: NumField; 
       // An old single table shows as a mix of one, and is written as a mix once changed.
       return (
         <>
-          <MixFields
-            mix={spotMix(n)}
+          <LootRefFields
+            value={n.mix ?? { tables: n.lootTable === undefined ? {} : { [n.lootTable]: 1 } }}
             tables={tables}
             single
             onChange={(mix) =>

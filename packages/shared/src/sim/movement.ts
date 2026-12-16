@@ -7,18 +7,20 @@ import {
   type Ladder,
   waterLevelAt,
 } from '../world/collision-world';
+import { bodyReaches, fitBody, lyingWeight } from './body-fit';
 import { heldWeapon } from './gear';
 import { legSpeedScale } from './health';
 import { canSprint, loadSpeed } from './weight';
 import { STAMINA, spendStamina, staminaToSprint, updateStamina } from './stamina';
 import { eyeHeight, eyeX, eyeZ, type Character, type PlayerInput } from './state';
+import { hypot, hypot3 } from '../math';
 
 /** Movement tuning. Distances in meters, speeds in meters per second. */
 export const MOVEMENT = {
   radius: 0.35,
   standHeight: 1.8,
   crouchHeight: 1.2,
-  /** Prone is still an upright capsule, just a short one. */
+  /** Prone is still an upright capsule, just a short one; body-fit.ts adds the lying body. */
   proneHeight: 0.6,
   /** The eye is this far below the top of the capsule. */
   eyeBelowTop: 0.2,
@@ -121,6 +123,9 @@ const pos = { x: 0, z: 0 };
 const grad = { x: 0, z: 0 };
 const groundHit: GroundHit = { solid: -1 };
 const rayHit = createRayHit();
+const lieAt = { x: 0, z: 0 };
+/** The character's yaw before this tick's input turned it, which a turn that won't fit keeps. */
+let yawBefore = 0;
 
 /**
  * Advances one character by one tick. Without input it stands still, keeps its look
@@ -138,6 +143,7 @@ export function moveCharacter(
   let prone = false;
   let jump = false;
   c.landingSpeed = 0;
+  yawBefore = c.yaw;
   if (input) {
     if (Number.isFinite(input.yaw)) c.yaw = input.yaw;
     if (Number.isFinite(input.pitch)) {
@@ -145,7 +151,7 @@ export function moveCharacter(
     }
     mx = Number.isFinite(input.moveX) ? input.moveX : 0;
     my = Number.isFinite(input.moveY) ? input.moveY : 0;
-    const len = Math.hypot(mx, my);
+    const len = hypot(mx, my);
     if (len > 1) {
       mx /= len;
       my /= len;
@@ -200,6 +206,12 @@ export function moveCharacter(
 
   const M = MOVEMENT;
   let stance: number = M.standHeight;
+  if (c.mode === 'ground' && prone && !roomToLie(c, world)) {
+    // No room to lie down here (CH-5d): stay crouched, and say so (the client's message).
+    prone = false;
+    crouch = true;
+    c.noRoom = true;
+  } else if (c.noRoom) c.noRoom = false;
   if (c.mode === 'ground' && prone) stance = M.proneHeight;
   else if (c.slide) stance = M.slideHeight;
   else if (c.mode !== 'ladder' && (crouch || prone)) stance = M.crouchHeight;
@@ -214,7 +226,7 @@ export function moveCharacter(
  */
 function startSlide(c: Character): void {
   if (!c.ai?.skill.slide || c.mode !== 'ground' || isCrouched(c)) return;
-  const speed = Math.hypot(c.vx, c.vz);
+  const speed = hypot(c.vx, c.vz);
   if (speed < MOVEMENT.slideFrom) return;
   c.slide = { t: 0, dx: c.vx / speed, dz: c.vz / speed };
 }
@@ -256,6 +268,52 @@ export function isProne(c: Character): boolean {
   return c.height < MOVEMENT.crouchHeight - 1e-6;
 }
 
+/**
+ * Whether c, wanting to lie down, can: already lying, or the whole lying body fits here
+ * along its facing (fitBody, sliding up to LYING.maxShift).
+ */
+function roomToLie(c: Character, world: CollisionWorld): boolean {
+  if (isProne(c)) return true;
+  lieAt.x = c.x;
+  lieAt.z = c.z;
+  return fitBody(c, c.yaw, lieAt, world, MOVEMENT.proneHeight);
+}
+
+/**
+ * Fits the body past the column (body-fit.ts) at pos, where the column has just moved to.
+ * Crouched, the head only pushes. Lying, a turn or move it can't fit is refused: first the
+ * turn, then the move, then both; stuck either way (a door shut on it), it takes the push.
+ */
+function fitMovedBody(c: Character, world: CollisionWorld): void {
+  const movedX = pos.x;
+  const movedZ = pos.z;
+  if (fitBody(c, c.yaw, pos, world) || lyingWeight(c) <= 0) return;
+  const pushedX = pos.x;
+  const pushedZ = pos.z;
+  const turned = c.yaw !== yawBefore;
+  if (turned) {
+    pos.x = movedX;
+    pos.z = movedZ;
+    if (fitBody(c, yawBefore, pos, world)) {
+      c.yaw = yawBefore;
+      return;
+    }
+  }
+  pos.x = c.x;
+  pos.z = c.z;
+  if (fitBody(c, c.yaw, pos, world)) return;
+  if (turned) {
+    pos.x = c.x;
+    pos.z = c.z;
+    if (fitBody(c, yawBefore, pos, world)) {
+      c.yaw = yawBefore;
+      return;
+    }
+  }
+  pos.x = pushedX;
+  pos.z = pushedZ;
+}
+
 /** Eases the capsule height towards the target stance; getting up needs headroom. */
 function updateStance(c: Character, target: number, world: CollisionWorld): void {
   const change = MOVEMENT.stanceRate * DT;
@@ -272,7 +330,7 @@ function updateStance(c: Character, target: number, world: CollisionWorld): void
 function sprintSpeedOf(c: Character): number {
   const M = MOVEMENT;
   if (!c.ai || c.ai.skill.charge) return M.sprintSpeed;
-  const now = Math.max(M.walkSpeed, Math.hypot(c.vx, c.vz));
+  const now = Math.max(M.walkSpeed, hypot(c.vx, c.vz));
   return Math.min(M.aiSprintSpeed, now + M.aiSprintUp * DT);
 }
 
@@ -317,6 +375,7 @@ function walk(
   world.pushOut(pos, M.radius, c.y + M.stepUp, c.y + c.height);
   pos.x = Math.max(t.minX + M.radius, Math.min(t.maxX - M.radius, pos.x));
   pos.z = Math.max(t.minZ + M.radius, Math.min(t.maxZ - M.radius, pos.z));
+  if (bodyReaches(c)) fitMovedBody(c, world);
   keepOutOfEarth(c, world);
   keepOutOfDeepWater(c, world);
   keepHeadroom(c, world);
@@ -326,7 +385,7 @@ function walk(
   c.x = pos.x;
   c.z = pos.z;
   // A slide ends on time, or against a wall that has stopped it.
-  if (c.slide && (c.slide.t >= M.slideTime || Math.hypot(c.vx, c.vz) < M.slideEndSpeed * 0.5))
+  if (c.slide && (c.slide.t >= M.slideTime || hypot(c.vx, c.vz) < M.slideEndSpeed * 0.5))
     c.slide = null;
 
   if (c.mode === 'ground') {
@@ -476,7 +535,7 @@ function keepOutOfDeepWater(c: Character, world: CollisionWorld): void {
  * against a ledge carry you onto it.
  */
 function steerInAir(c: Character, wishX: number, wishZ: number, speed: number): void {
-  const wish = Math.hypot(wishX, wishZ);
+  const wish = hypot(wishX, wishZ);
   if (wish === 0) return;
   const dirX = wishX / wish;
   const dirZ = wishZ / wish;
@@ -641,7 +700,7 @@ function moveVault(c: Character): void {
 
 /** Starts climbing if pushing into a ladder from the front, or off its top from behind. */
 function grabLadder(c: Character, wishX: number, wishZ: number, world: CollisionWorld): boolean {
-  const wish = Math.hypot(wishX, wishZ);
+  const wish = hypot(wishX, wishZ);
   if (wish < LADDER_GRAB) return false;
   const reach = MOVEMENT.radius + MOVEMENT.ladderReach;
   for (let i = 0; i < world.ladders.length; i++) {
@@ -749,7 +808,7 @@ export function fitLean(c: Character, world: CollisionWorld): void {
   const dx = eyeX(c) - ox;
   const dy = eyeHeight(c) - oy;
   const dz = eyeZ(c) - oz;
-  const d = Math.hypot(dx, dy, dz);
+  const d = hypot3(dx, dy, dz);
   if (d < 1e-6) return;
   const hit = world.raycast(ox, oy, oz, dx / d, dy / d, dz / d, d + M.leanHeadRoom);
   if (hit === Infinity) return;
@@ -760,18 +819,49 @@ export function fitLean(c: Character, world: CollisionWorld): void {
  * Pushes overlapping living bodies apart, half each, then out of any wall that put them
  * in. Characters are few, so every pair is checked.
  */
+/**
+ * separateCharacters' copy of each one's place, read once a call. Characters gain and lose
+ * optional fields, so they come in many shapes, and V8 boxes every fraction it reads from an
+ * object of too many shapes: read per pair, that was the sim's biggest garbage.
+ */
+let sepX = new Float64Array(64);
+let sepY = new Float64Array(64);
+let sepZ = new Float64Array(64);
+let sepTop = new Float64Array(64);
+/** 1 for those that take part: alive and not vaulting. */
+let sepIn = new Uint8Array(64);
+
 export function separateCharacters(characters: readonly Character[], world: CollisionWorld): void {
   const r2 = MOVEMENT.radius * 2;
-  for (let i = 0; i < characters.length; i++) {
-    const a = characters[i]!;
-    if (a.health.dead || a.mode === 'vault') continue;
-    for (let j = i + 1; j < characters.length; j++) {
+  const n = characters.length;
+  if (sepX.length < n) {
+    const size = Math.max(n, sepX.length * 2);
+    sepX = new Float64Array(size);
+    sepY = new Float64Array(size);
+    sepZ = new Float64Array(size);
+    sepTop = new Float64Array(size);
+    sepIn = new Uint8Array(size);
+  }
+  for (let i = 0; i < n; i++) {
+    const c = characters[i]!;
+    sepIn[i] = c.health.dead || c.mode === 'vault' ? 0 : 1;
+    sepX[i] = c.x;
+    sepY[i] = c.y;
+    sepZ[i] = c.z;
+    sepTop[i] = c.y + c.height;
+  }
+  for (let i = 0; i < n; i++) {
+    if (!sepIn[i]) continue;
+    for (let j = i + 1; j < n; j++) {
+      if (!sepIn[j] || sepY[i]! >= sepTop[j]! || sepY[j]! >= sepTop[i]!) continue;
+      // close enough to touch (the copies follow every shove, the only thing that moves
+      // anyone here, so this is the live answer)
+      if (Math.abs(sepX[j]! - sepX[i]!) >= r2 || Math.abs(sepZ[j]! - sepZ[i]!) >= r2) continue;
+      const a = characters[i]!;
       const b = characters[j]!;
-      if (b.health.dead || b.mode === 'vault' || a.y >= b.y + b.height || b.y >= a.y + a.height)
-        continue;
       let dx = b.x - a.x;
       let dz = b.z - a.z;
-      const d = Math.hypot(dx, dz);
+      const d = hypot(dx, dz);
       if (d >= r2) continue;
       if (d < 1e-6) {
         dx = 1;
@@ -783,6 +873,10 @@ export function separateCharacters(characters: readonly Character[], world: Coll
       const push = (r2 - d) / 2;
       shove(a, -dx * push, -dz * push, world);
       shove(b, dx * push, dz * push, world);
+      sepX[i] = a.x;
+      sepZ[i] = a.z;
+      sepX[j] = b.x;
+      sepZ[j] = b.z;
     }
   }
 }
@@ -800,7 +894,7 @@ export function pushOffOthers(
     if (c.y >= b.y + b.height || b.y >= c.y + c.height) continue;
     const dx = c.x - b.x;
     const dz = c.z - b.z;
-    const d = Math.hypot(dx, dz);
+    const d = hypot(dx, dz);
     if (d >= r2 || d < 1e-6) continue;
     const push = (r2 - d) / 2 / d;
     shove(c, dx * push, dz * push, world);
@@ -811,6 +905,7 @@ function shove(c: Character, dx: number, dz: number, world: CollisionWorld): voi
   pos.x = c.x + dx;
   pos.z = c.z + dz;
   world.pushOut(pos, MOVEMENT.radius, c.y + MOVEMENT.stepUp, c.y + c.height);
+  if (bodyReaches(c)) fitBody(c, c.yaw, pos, world);
   keepOutOfEarth(c, world);
   keepOutOfDeepWater(c, world);
   keepHeadroom(c, world);

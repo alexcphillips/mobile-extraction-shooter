@@ -3,14 +3,15 @@ import {
   idSchema,
   stackSize,
   type LootContainerDef,
-  type LootMix,
+  resolveMix,
+  type LootRef,
   type LootTableDef,
 } from '@mes/shared';
 import { useState, useSyncExternalStore } from 'react';
-import { loadItems, lootContainerUses, lootTableUses, type Use } from '../content';
+import { loadItems, loadLootBlends, lootContainerUses, lootTableUses, type Use } from '../content';
 import { put, type Doc } from '../editor/bound-fields';
 import { Num, Text } from '../editor/fields';
-import { MixFields, ShareBar, WeightSlider, partColor } from '../editor/loot-mix';
+import { LootRefFields, ShareBar, WeightSlider, partColor } from '../editor/loot-mix';
 import { colorOf } from '../ui/raid-screen';
 import {
   fileKey,
@@ -195,7 +196,8 @@ function Uses(props: { title: string; uses: readonly Use[]; editor: LootEditor; 
 /** Container kinds to roll a table into: the ones whose loot names it first. */
 function kindsFor(state: LootEditorState, table: string): LootContainerDef[] {
   const all = [...state.containers.values()].filter((k) => Array.isArray(k.grid));
-  const uses = (k: LootContainerDef) => (k.loot?.tables[table] ? 0 : 1);
+  const uses = (k: LootContainerDef) =>
+    k.loot && resolveMix(k.loot, loadLootBlends()).tables[table] ? 0 : 1;
   return all.sort((a, b) => uses(a) - uses(b) || a.name.localeCompare(b.name));
 }
 
@@ -458,7 +460,7 @@ function ContainerPage(props: {
   const edit = (change: (d: Doc) => void) => editor.edit(change);
   const tables = [...s.tables.keys()].sort();
   const valid = !s.problems.has(s.current) && !s.problem;
-  const setLoot = (mix: LootMix | undefined, gesture = false) =>
+  const setLoot = (mix: LootRef | undefined, gesture = false) =>
     editor.edit((d) => put(d, ['loot'], mix), gesture);
   return (
     <main className="ie-main">
@@ -488,8 +490,8 @@ function ContainerPage(props: {
         </p>
         {def.loot ? (
           <>
-            <MixFields
-              mix={def.loot}
+            <LootRefFields
+              value={def.loot}
               tables={tables}
               onChange={(mix) => setLoot(mix)}
               onDrag={(mix) => setLoot(mix, true)}
@@ -510,10 +512,29 @@ function ContainerPage(props: {
             </button>
           </div>
         )}
+        <div className="ed-row">
+          <Num
+            label="most empty"
+            value={def.maxEmpty}
+            min={0}
+            placeholder="as set"
+            onChange={(v) =>
+              edit((d) => put(d, ['maxEmpty'], v === undefined ? undefined : Math.min(v, 0.95)))
+            }
+          />
+          <span className="ed-note">
+            The largest share of picks that may come up empty, whatever a place sets.
+          </span>
+        </div>
       </section>
       <aside className="ie-side le-side">
         {def.loot && valid && (
-          <RollPreview items={items} tables={s.tables} mix={def.loot} kinds={[def]} />
+          <RollPreview
+            items={items}
+            tables={s.tables}
+            mix={resolveMix(def.loot, loadLootBlends())}
+            kinds={[def]}
+          />
         )}
         <Uses title="placed" uses={lootContainerUses(def.id)} editor={editor} none="Nowhere yet." />
       </aside>

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "office-intel",
+  "name": "Office intel",
+  "about": "A desk where someone handled what they shouldn't share.",
+  "mix": {
+    "tables": {
+      "electronics": 1,
+      "intel": 0.9,
+      "documents": 0.4
+    },
+    "each": true
+  }
+}

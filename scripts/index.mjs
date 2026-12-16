@@ -19,7 +19,7 @@ const MAPS = readdirSync(resolve(ROOT, 'content/maps'))
   .filter((f) => f.endsWith('.json'))
   .map((f) => f.slice(0, -5));
 
-/** The scripts indexed: top level, the raid bench and spike, and the kits' modules. */
+/** The scripts indexed: top level, the raid bench and spike, bot raids, and the kits' modules. */
 function listScripts() {
   const out = [];
   const add = (sub, pred) => {
@@ -32,6 +32,7 @@ function listScripts() {
   add('', (f) => f.endsWith('.mjs'));
   add('raid-bench', () => true);
   add('raid-spike', () => true);
+  add('bot-raids', () => true);
   add('mapkit', () => true);
   add('uikit', () => true);
   return out;
@@ -91,7 +92,7 @@ const GROUPS = [
     (f) =>
       /^(map-(overlaps|fake-cover|floating|voids|facings|report)|coplanar-faces|prefab-flicker|prefabs|spawn-fairness|poi-review|loot-report|ground-drops|layout-sketch)\.mjs$/.test(
         f,
-      ),
+      ) || f.startsWith('bot-raids/'),
   ],
   [
     'Checks for a session',

@@ -11,17 +11,13 @@ import {
   isBroken,
   createWeaponStats,
   weaponStats,
-  type ArmorState,
   type Character,
   type ItemDb,
   heldWeapon,
-  spareRounds,
-  type SimState,
   roundOf,
   loadedAmmo,
 } from '@mes/shared';
 import { levelColor } from '../ui/levels';
-import { armorColor } from './armor';
 
 const HELMET_ICON =
   '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 15a9 9 0 0 1 18 0v2H3z M2 17h20v2H2z"/></svg>';
@@ -29,11 +25,11 @@ const stats = createWeaponStats();
 
 /**
  * A front-on body, one shape per zone in Health's order (head, chest, left arm, right arm,
- * left leg, right leg, stomach), facing you, so its left side is on your right. Each zone's
- * HP is written beside it (the chest's and stomach's on them), as Tarkov's health widget
- * does. Shapes and texts are matched to zones by their order here, not their attributes.
+ * left leg, right leg, stomach), facing you, so its left side is on your right. Colors only,
+ * no HP (UI-11, the user's call): the numbers are in the raid screen. Shapes are matched to
+ * zones by their order here, not their attributes.
  */
-const BODY_ICON = `<svg viewBox="0 0 64 60" width="80" height="75">
+const BODY_ICON = `<svg viewBox="16 0 32 60" width="32" height="60">
   <circle data-zone="0" cx="32" cy="6" r="5"/>
   <rect data-zone="1" x="26" y="13" width="12" height="11.5" rx="1.5"/>
   <rect data-zone="2" x="39.5" y="13" width="4.5" height="19" rx="1.5"/>
@@ -41,17 +37,16 @@ const BODY_ICON = `<svg viewBox="0 0 64 60" width="80" height="75">
   <rect data-zone="4" x="32.5" y="33.5" width="5.5" height="26" rx="1.5"/>
   <rect data-zone="5" x="26" y="33.5" width="5.5" height="26" rx="1.5"/>
   <rect data-zone="6" x="26" y="25" width="12" height="7" rx="1.5"/>
-  <text data-hp="0" x="39" y="9"/>
-  <text data-hp="1" x="32" y="21.5" text-anchor="middle"/>
-  <text data-hp="2" x="46" y="25"/>
-  <text data-hp="3" x="18" y="25" text-anchor="end"/>
-  <text data-hp="4" x="40" y="50"/>
-  <text data-hp="5" x="24" y="50" text-anchor="end"/>
-  <text data-hp="6" x="32" y="31" text-anchor="middle"/>
 </svg>`;
 
 /** Zone colors by HP left: full, hurt, badly hurt, nearly gone, and 0 (broken, or dead). */
-export const ZONE_COLORS = ['#5cb85c', '#c9d23f', '#f0a030', '#e74c3c', '#222'];
+export const ZONE_COLORS = [
+  'var(--zone-ok)',
+  'var(--zone-hurt)',
+  'var(--zone-bad)',
+  'var(--zone-critical)',
+  'var(--zone-gone)',
+];
 
 export function zoneColor(hp: number, max: number): number {
   if (hp <= 0) return 4;
@@ -62,38 +57,43 @@ export function zoneColor(hp: number, max: number): number {
 const VEST_ICON =
   '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M7 2h3l2 3 2-3h3l2 4v15H5V6z"/></svg>';
 
-/** Writes text only when it changes, so the HUD costs nothing while nothing happens. */
-function setText(el: HTMLElement, text: string): void {
-  if (el.textContent !== text) el.textContent = text;
-}
+/** How long the loaded round's name shows, in ms. */
+const ROUND_MS = 2500;
 
 function setHidden(el: HTMLElement, hidden: boolean): void {
   if (el.hidden !== hidden) el.hidden = hidden;
 }
 
 /**
- * The player's status, written straight to the DOM (never through React): a body with
- * each zone colored by its HP and its HP beside it, bleeding zones pulsing (as Tarkov
- * does: there's no total, since the head or chest decides death), chips for broken limbs
- * and bleeding, armor icons colored by durability, and the ammo count with the round
- * loaded (colored by level) and a reload bar. Also a red flash when hurt. There's no
- * crosshair or hit marker (the user's call, 2026-11-05, as in Tarkov).
+ * The player's status, written straight to the DOM (never through React), by the raid HUD's
+ * rule (docs/ui.md → Raid HUD): a body with each zone colored by its HP, bleeding zones
+ * pulsing (no numbers and no total: the head or chest decides death), chips for broken limbs,
+ * bleeding and a blacked stomach, and an icon for each armor worn (not its condition). Dimmed
+ * while you're unhurt. The ammo readout never counts rounds (UI-11): it names the round
+ * loaded for a moment when a gun comes to hand or finishes a reload, and shows the reload's
+ * progress; how full the magazine is comes only from a magazine check. Also a red flash when
+ * hurt. No crosshair or hit marker (the user's call, as in Tarkov).
  */
 export class Vitals {
+  private readonly root: HTMLElement;
   private readonly zones: SVGElement[];
   /** What each zone shows: its color index, plus 8 when bleeding. */
   private readonly zoneShown = Array<number>(ZONE_COUNT).fill(-1);
-  private readonly hpTexts: SVGTextElement[];
-  private readonly hpShown = Array<number>(ZONE_COUNT).fill(-1);
   private readonly chips: HTMLElement;
   private readonly helmet: HTMLElement;
   private readonly vest: HTMLElement;
-  private readonly rounds: HTMLElement;
   private readonly round: HTMLElement;
-  private roundId = '';
   private readonly reload: HTMLElement;
   private readonly reloadFill: HTMLElement;
   private chipKey = '';
+  private fine: boolean | null = null;
+  /** The gun in hand (slot, item and round loaded), and whether it was reloading, when last seen. */
+  private gunHand: string | null = null;
+  private gunItem = '';
+  private gunRound = '';
+  private wasReloading = false;
+  /** When the round's name stops showing, in ms (performance.now), or 0 hidden. */
+  private roundUntil = 0;
 
   constructor(
     vitals: HTMLElement,
@@ -102,6 +102,7 @@ export class Vitals {
     /** The faint pain edge while the stomach is blacked (PS-1). */
     private readonly pain?: HTMLElement,
   ) {
+    this.root = vitals;
     vitals.innerHTML = `
       <div class="vitals-row">
         <span class="body">${BODY_ICON}</span>
@@ -113,28 +114,22 @@ export class Vitals {
       <div class="chips"></div>`;
     const q = (sel: string): HTMLElement => vitals.querySelector<HTMLElement>(sel)!;
     this.zones = [...vitals.querySelectorAll<SVGElement>('[data-zone]')];
-    this.hpTexts = [...vitals.querySelectorAll<SVGTextElement>('[data-hp]')];
     this.chips = q('.chips');
     this.helmet = q('.helmet');
     this.vest = q('.vest');
-    ammo.innerHTML =
-      '<span class="rounds"></span><span class="round"></span><div class="reload"><div></div></div>';
-    this.rounds = ammo.querySelector<HTMLElement>('.rounds')!;
+    ammo.innerHTML = '<span class="round"></span><div class="reload"><div></div></div>';
     this.round = ammo.querySelector<HTMLElement>('.round')!;
     this.reload = ammo.querySelector<HTMLElement>('.reload')!;
     this.reloadFill = this.reload.firstElementChild as HTMLElement;
   }
 
-  /** Call once per tick. */
-  update(c: Character, items: ItemDb, sim: SimState): void {
+  /** Call once per tick. `now`: performance.now(), in ms. */
+  update(c: Character, items: ItemDb, now: number): void {
     const h = c.health;
+    let hurt = false;
     for (let zone = 0; zone < ZONE_COUNT; zone++) {
-      const hp = Math.ceil(h.hp[zone]!);
-      if (hp !== this.hpShown[zone]) {
-        this.hpShown[zone] = hp;
-        this.hpTexts[zone]!.textContent = String(hp);
-      }
       const color = zoneColor(h.hp[zone]!, HEALTH.maxHp[zone]!);
+      if (h.hp[zone]! < HEALTH.maxHp[zone]!) hurt = true;
       const shown = color + (h.bleeding[zone] ? 8 : 0);
       if (shown === this.zoneShown[zone]) continue;
       this.zoneShown[zone] = shown;
@@ -152,47 +147,51 @@ export class Vitals {
     if (key !== this.chipKey) {
       this.chipKey = key;
       const chips: string[] = [];
-      if (bleeding) chips.push('<span class="chip bleed">🩸 bleeding</span>');
-      if (legs) chips.push(`<span class="chip">🦴 ${legs === 2 ? 'both legs' : 'leg'}</span>`);
-      if (arms) chips.push(`<span class="chip">🦴 ${arms === 2 ? 'both arms' : 'arm'}</span>`);
-      if (stomach) chips.push('<span class="chip">🤢 stomach</span>');
+      if (bleeding) chips.push('<span class="chip bleed">Bleeding</span>');
+      if (legs) chips.push(`<span class="chip">${legs === 2 ? 'Both legs' : 'Leg'} broken</span>`);
+      if (arms) chips.push(`<span class="chip">${arms === 2 ? 'Both arms' : 'Arm'} broken</span>`);
+      if (stomach) chips.push('<span class="chip">Stomach</span>');
       this.chips.innerHTML = chips.join('');
       this.pain?.classList.toggle('on', stomach);
     }
+    // Faded back while nothing's wrong, so a hurt body stands out (UI-11).
+    const fine = !hurt && key === '0000';
+    if (fine !== this.fine) {
+      this.fine = fine;
+      this.root.classList.toggle('fine', fine);
+    }
 
-    this.armor(this.helmet, c.gear.helmet, items);
+    setHidden(this.helmet, !c.gear.helmet);
     // Body armor, or an armored rig (2026-11-11).
-    this.armor(this.vest, chestArmor(items, c.gear), items);
+    setHidden(this.vest, !chestArmor(items, c.gear));
 
     const w = heldWeapon(c);
-    setHidden(this.ammo, !w);
-    if (w) {
-      const id = loadedAmmo(items, w);
-      // With magazines, what's in the ones in reach that fit (MG-1).
-      setText(this.rounds, `${w.mag} / ${spareRounds(sim, c, items, w)}`);
-      if (id !== this.roundId) {
-        this.roundId = id;
-        const def = roundOf(items, id)!;
+    const id = w ? loadedAmmo(items, w) : '';
+    const hand = w ? c.gear.hand : null;
+    const item = w ? w.item : '';
+    const reloading = !!w && w.reloading > 0;
+    // The round's name, for a moment: a gun to hand (or another round in it), or a reload done.
+    // Compared part by part, not as one key, so a tick allocates nothing.
+    const changed = hand !== this.gunHand || item !== this.gunItem || id !== this.gunRound;
+    if (changed || (this.wasReloading && !reloading)) {
+      this.gunHand = hand;
+      this.gunItem = item;
+      this.gunRound = id;
+      const def = w ? roundOf(items, id) : null;
+      this.roundUntil = def ? now + ROUND_MS : 0;
+      if (def) {
         this.round.textContent = def.name;
         this.round.style.borderColor = levelColor(def.level);
       }
-      this.rounds.classList.toggle('empty', w.mag === 0);
-      setHidden(this.reload, w.reloading === 0);
-      if (w.reloading > 0) {
-        const done = 1 - w.reloading / weaponStats(items, w, stats).reloadTime;
-        this.reloadFill.style.transform = `scaleX(${done})`;
-      }
     }
-  }
-
-  private armor(el: HTMLElement, a: ArmorState | null, items: ItemDb): void {
-    setHidden(el, !a);
-    if (a) {
-      const color = armorColor(a, items);
-      if (el.dataset.color !== color) {
-        el.dataset.color = color;
-        el.style.color = color;
-      }
+    this.wasReloading = reloading;
+    if (this.roundUntil && now >= this.roundUntil) this.roundUntil = 0;
+    setHidden(this.round, !this.roundUntil);
+    setHidden(this.reload, !reloading);
+    setHidden(this.ammo, !w || (!reloading && !this.roundUntil));
+    if (w && reloading) {
+      const done = 1 - w.reloading / weaponStats(items, w, stats).reloadTime;
+      this.reloadFill.style.transform = `scaleX(${done})`;
     }
   }
 

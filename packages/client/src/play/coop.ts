@@ -17,6 +17,7 @@ import {
   type ToPlayer,
   type SimEvent,
   type SimState,
+  hypot3,
 } from '@mes/shared';
 import { RaidLink } from '../net/raid-link';
 
@@ -180,7 +181,7 @@ export class CoopGuest {
     ease.x += x - me.x;
     ease.y += y - me.y;
     ease.z += z - me.z;
-    if (first || Math.hypot(ease.x, ease.y, ease.z) > EASE_WITHIN) ease.x = ease.y = ease.z = 0;
+    if (first || hypot3(ease.x, ease.y, ease.z) > EASE_WITHIN) ease.x = ease.y = ease.z = 0;
     ease.x *= EASE;
     ease.y *= EASE;
     ease.z *= EASE;

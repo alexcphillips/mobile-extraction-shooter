@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "machine-shop",
+  "name": "Machine shop",
+  "about": "A machine shop's tool cabinets: machine parts and hydraulics.",
+  "mix": {
+    "tables": {
+      "hydraulics": 0.4,
+      "machine-parts": 0.4,
+      "industrial": 1
+    },
+    "each": true
+  }
+}

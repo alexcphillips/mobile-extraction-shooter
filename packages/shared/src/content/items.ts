@@ -1797,7 +1797,11 @@ export function stackSize(def: ItemDef): number {
 
 /** Whether an attachment can go on a gun in any slot of its kind (fitsIn). */
 export function fits(items: ItemDb, weapon: WeaponDef, attachment: AttachmentDef): boolean {
-  return slotsOfKind(attachment.slot).some((slot) => fitsIn(items, weapon, attachment, slot));
+  // A loop, not .some: reloads call this for every carried magazine, each tick (no closure).
+  const slots = slotsOfKind(attachment.slot);
+  for (let i = 0; i < slots.length; i++)
+    if (fitsIn(items, weapon, attachment, slots[i]!)) return true;
+  return false;
 }
 
 /**

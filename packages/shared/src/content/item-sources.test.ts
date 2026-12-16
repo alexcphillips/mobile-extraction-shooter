@@ -57,6 +57,7 @@ const content: SourceContent = {
     ['meds', table('meds', 'bandage')],
     ['scav-pockets', table('scav-pockets', 'bandage')],
   ]),
+  lootBlends: new Map(),
   lootContainers: new Map([
     ['desk', kind('desk', 'Desk', { valuables: 1 })],
     ['safe', kind('safe', 'Safe', { valuables: 1 })],

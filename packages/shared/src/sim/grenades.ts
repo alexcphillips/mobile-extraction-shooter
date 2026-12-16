@@ -21,6 +21,7 @@ import {
   type PlayerInput,
   type SimState,
 } from './state';
+import { hypot3 } from '../math';
 
 const DEG = Math.PI / 180;
 
@@ -396,7 +397,7 @@ function moveGrenade(state: SimState | null, g: Grenade, world: CollisionWorld):
   g.vy -= GRENADE.gravity * TICK_SECONDS;
   let left = TICK_SECONDS;
   for (let leg = 0; leg < 3 && left > 1e-6; leg++) {
-    const speed = Math.hypot(g.vx, g.vy, g.vz);
+    const speed = hypot3(g.vx, g.vy, g.vz);
     if (speed < 1e-6) break;
     const dx = g.vx / speed;
     const dy = g.vy / speed;
@@ -436,7 +437,7 @@ function moveGrenade(state: SimState | null, g: Grenade, world: CollisionWorld):
         speed: -into,
       });
     }
-    if (hit.ny > GRENADE.floor && Math.hypot(g.vx, g.vy, g.vz) < GRENADE.restSpeed) {
+    if (hit.ny > GRENADE.floor && hypot3(g.vx, g.vy, g.vz) < GRENADE.restSpeed) {
       g.vx = g.vy = g.vz = 0;
       g.resting = true;
       break;
@@ -544,7 +545,7 @@ export function blastShare(
   const low = c.y + 0.2;
   const high = c.y + c.height - 0.1;
   const near = Math.min(high, Math.max(low, y));
-  const d = Math.hypot(c.x - x, near - y, c.z - z);
+  const d = hypot3(c.x - x, near - y, c.z - z);
   if (d >= def.radius) return 0;
   const inner = def.radius * GRENADE.inner;
   const f = d <= inner ? 1 : 1 - (d - inner) / (def.radius - inner);
@@ -567,7 +568,7 @@ function clear(
   const dx = bx - ax;
   const dy = by - ay;
   const dz = bz - az;
-  const d = Math.hypot(dx, dy, dz);
+  const d = hypot3(dx, dy, dz);
   if (d < 1e-6) return true;
   return world.raycast(ax, ay, az, dx / d, dy / d, dz / d, d) === Infinity;
 }

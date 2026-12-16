@@ -34,7 +34,6 @@ import {
   restoreHealth,
   shootCharacter,
   spawnCharacter,
-  extractionsOf,
   openExtractions,
   spawnEnemy,
   step,
@@ -67,6 +66,7 @@ import {
   meleeDef,
   type MedRef,
   TICK_RATE,
+  TICK_SECONDS,
   fillLootContainers,
   gearItems,
   markBrought,
@@ -99,6 +99,8 @@ import {
   isBleeding,
   BREATH,
   keyBindings,
+  hypot,
+  hypot3,
 } from '@mes/shared';
 import * as THREE from 'three';
 import { startLoop, tickWhileHidden } from '../app/loop';
@@ -111,6 +113,7 @@ import {
   loadEnemies,
   loadItems,
   loadLootContainers,
+  loadLootBlends,
   loadLootTables,
   loadMap,
   loadQuests,
@@ -133,7 +136,6 @@ import { HIP_FOLLOW, PAD_FOLLOW, bearing, followRate } from '../input/aim-follow
 import { anyCheat, applySimCheats, readCheats } from '../admin-cheats';
 import { buildDebug } from '../render/debug';
 import {
-  fightWith,
   lastCombat,
   logBleed,
   logFight,
@@ -147,16 +149,28 @@ import {
 import { CapsuleBody } from '../render/capsule-body';
 import { DEFAULT_OUTFIT, loadCharacter } from '../render/character';
 import { CharacterBody, CharacterRig } from '../render/character-body';
+import { wantsOwnBody, type BodyMaker, type GameBody } from '../render/game-body';
+import { OwnBody } from '../render/own-body';
 import { Effects } from '../render/effects';
-import { buildExtractions } from '../render/extractions';
 import { TRACER_COLOR } from '../render/effects';
 import { GrenadeViews } from '../render/grenades';
 import { GroundItems } from '../render/ground-items';
 import { LandmarkPass } from '../render/landmarks';
-import { buildMap, updateDoors, updateGlass, updateSearchedLooks } from '../render/map';
+import {
+  buildMap,
+  showDetail,
+  showSealed,
+  updateDoors,
+  updateGlass,
+  updateSearchedLooks,
+} from '../render/map';
 import { AiDebug, buildNavOverlay } from '../render/nav-debug';
 import { Lasers } from '../render/lasers';
 import { Viewmodel } from '../render/viewmodel';
+import { Shading, StandingLight } from '../render/light-bake';
+import { FLASH, Flashes } from '../render/flashes';
+import { DynamicResolution } from '../render/dynamic-resolution';
+import { useQuietSorts } from '../render/render-sort';
 import { settings } from '../settings';
 import { errorScreen, reportError } from '../errors';
 import { deviceKind } from '../social';
@@ -171,6 +185,8 @@ import { lootableInReach } from './loot';
 import { CRACK_STEPS, showNightVision, showVision } from '../render/vision';
 import type { NOTE_GUN, NoteGun } from '../dev-notes';
 import { nightVisionOn, resetNightVision, toggleNightVision } from './night-vision';
+import { PropCuller } from '../render/prop-cull';
+import { DEV_OR_PERF } from '../dev/perf-build';
 
 export interface PlayElements {
   canvas: HTMLCanvasElement;
@@ -208,6 +224,14 @@ export interface DevHooks {
 }
 
 export interface PlayOptions {
+  /** The sim's seed, instead of the clock (?seed, dev and perf builds): a raid that repeats. */
+  seed?: number | null;
+  /**
+   * The sim held until the perf report starts it, then a tick every second frame whatever
+   * the frame's time, as a phone at 60 frames a second runs it (?stepped, dev and perf builds):
+   * with a seed, the same raid every run (PF-3).
+   */
+  stepped?: boolean;
   /** A raid config's id, in content/raids. */
   raid: string;
   /**
@@ -363,6 +387,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   checkEnemySpawns(map);
   checkLootContainers(map);
   const lootKinds = loadLootContainers();
+  const lootBlends = loadLootBlends();
   const quests = [...loadQuests().values()];
   const world = new CollisionWorld(map.world);
   const navStart = performance.now();
@@ -380,12 +405,18 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   });
   // Night vision's softness draws the scene at a lower resolution (GZ-5): cheaper, not dearer.
   let nvScale = 1;
-  const pixelRatio = (): number =>
-    Math.min(window.devicePixelRatio, graphics().pixelRatio) * nvScale;
+  // Lowered while the GPU is behind, never under one device pixel a CSS pixel.
+  const dynamic = new DynamicResolution();
+  const pixelRatio = (): number => {
+    const chosen = Math.min(window.devicePixelRatio, graphics().pixelRatio);
+    return Math.max(Math.min(chosen, 1), chosen * dynamic.scale) * nvScale;
+  };
   renderer.setPixelRatio(pixelRatio());
   // Landmarks past the fog, the world over them, then the gun over it, depth cleared
   // between each, so the gun never pokes into walls.
   renderer.autoClear = false;
+  // three's order, sorted without boxing a number per comparison (render-sort.ts).
+  useQuietSorts(renderer);
   // Count every pass in the stats.
   renderer.info.autoReset = false;
   const { sky, fogNear, fogFar } = map.environment;
@@ -405,27 +436,20 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   camera.rotation.order = 'YXZ';
   const landmarks = new LandmarkPass(map);
 
-  const mapView = buildMap(map);
+  // A build drops the merged map's JS copies once they're on the GPU (PF-5); the dev server
+  // keeps them for the note gun, which picks what's drawn.
+  const mapView = buildMap(map, { free: !import.meta.env.DEV });
+  // Only the props within the fog and in view go to the GPU (PF-6).
+  const props = new PropCuller(mapView.instanced, fogFar);
   scene.add(mapView.root);
+  // three uploads every buffer again when a lost context comes back (iOS can drop it).
+  // Restoring also resets the clear color, the sky, to black.
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    renderer.setClearColor(sky);
+    mapView.restoreChunks();
+  });
   // The raid's open extraction points, drawn once it has them: built again when they
   // change (the raid starting, or a co-op guest getting the host's pick).
-  let extractView: THREE.Mesh | null = null;
-  let extractShown: readonly unknown[] | null = null;
-  let extractCount = -1;
-  const showExtractions = (): void => {
-    // Yours (the raid's list for you is made once, so a change of it is a new array).
-    const open = sim.raid ? (sim.raid.open?.[player.id] ?? sim.raid.extractions) : null;
-    if (open === extractShown && (open?.length ?? -1) === extractCount) return;
-    extractShown = open;
-    extractCount = open?.length ?? -1;
-    if (extractView) {
-      scene.remove(extractView);
-      extractView.geometry.dispose();
-      (extractView.material as THREE.Material).dispose();
-    }
-    extractView = open ? buildExtractions(extractionsOf(sim, player)) : null;
-    if (extractView) scene.add(extractView);
-  };
   const groundItems = new GroundItems(items);
   scene.add(groundItems.root);
   if (options.debug) scene.add(buildDebug(map, world.terrain));
@@ -437,12 +461,28 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const grenades = new GrenadeViews(items, world);
   scene.add(grenades.root);
   const viewmodel = new Viewmodel();
+  // What moves takes the bake's darkness where it stands (LT-2b), once the bake is applied.
+  const standing = new StandingLight(world, map.environment.light);
+  const gunShading = new Shading();
+  // Shots and explosions light the world for a moment (LT-4).
+  const flashes = new Flashes(world);
+  void mapView.baked.then((ok) => {
+    if (!ok) return;
+    standing.on = true;
+    groundItems.setShade((x, y, z) => standing.at(x, y, z));
+  });
   const lasers = new Lasers();
   scene.add(lasers.root);
   const cues = new SoundCues(sounds(), world, items, types);
   // Rendered now rather than as each is first heard (if audio is unlocked yet).
   sounds().prepare();
-  const rig = new CharacterRig(await loadCharacter('/characters/mannequin.glb'));
+  // The bodies: ours (the default, CH-5c), or the pack's with ?body=pack for comparing.
+  const makeBody: BodyMaker = wantsOwnBody()
+    ? (outfit, c) => new OwnBody(outfit, c)
+    : await (async (): Promise<BodyMaker> => {
+        const rig = new CharacterRig(await loadCharacter('/characters/mannequin.glb'));
+        return (outfit, c) => new CharacterBody(rig, outfit, c);
+      })();
 
   const controls = new Controls(el.canvas, el.hud);
   const rumble = new PadRumble();
@@ -450,7 +490,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     el.raidHud.note('No sound yet: click or press a key once', performance.now(), 5000);
   // On the raid server: its view of the raid, and who you are in it.
   const joined = welcome && { spawn: welcome.spawn, player: welcome.you, sim: welcome.state };
-  const sim = joined?.sim ?? createState(Date.now() >>> 0);
+  const sim = joined?.sim ?? createState(options.seed ?? Date.now() >>> 0);
   // How far noises carry for the AI on this map (AI rework session 1).
   sim.hearingScale = map.hearingScale ?? 1;
   const spawns = map.markers.filter((m) => m.type === 'playerSpawn');
@@ -487,8 +527,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     player.gear = structuredClone(options.profile.gear);
     markBrought(player);
     placeLootContainers(sim, map, lootKinds);
-    fillLootContainers(sim, map, items, lootTables, lootKinds);
-    rollLootSpawns(sim, map, items, lootTables);
+    fillLootContainers(sim, map, items, lootTables, lootKinds, lootBlends);
+    rollLootSpawns(sim, map, items, lootTables, lootBlends);
     startRaid(sim, map, options.duration ?? raid.duration);
     // Your extractions: those your spawn allows, rotating ones picked for it.
     openExtractions(sim, player, spawn);
@@ -562,20 +602,20 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const names = new Map<number, string>();
   const enemies: {
     c: Character;
-    body: CharacterBody;
+    body: GameBody;
     zones: CapsuleBody | null;
     diedAt: number;
     arm: () => void;
   }[] = [];
   const enemyChars: Character[] = [];
-  const bodyOf = new Map<number, CharacterBody>();
+  const bodyOf = new Map<number, GameBody>();
   const enemyBars = cheats.enemyHealth ? new EnemyBars(el.enemyBars) : null;
   el.enemyBars.hidden = !enemyBars;
   /**
    * Draws an enemy of a type that's in the state, armed by `arm` (if it isn't yet).
    */
   function addEnemy(c: Character, name: string, outfit: Outfit, arm: () => void): void {
-    const body = new CharacterBody(rig, outfit, c);
+    const body = makeBody(outfit, c);
     scene.add(body.root);
     const zones = options.hitZones ? new CapsuleBody(0.45) : null;
     if (zones) scene.add(zones.root);
@@ -612,12 +652,12 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     }
   }
   // The other players on the raid server, drawn like enemies but never armed or brought back.
-  const others: { c: Character; body: CharacterBody }[] = [];
+  const others: { c: Character; body: GameBody }[] = [];
   /** The player's party mates in the raid, whom aim assist never helps aim at. */
   const mates = new Set<number>(welcome?.mates ?? []);
   /** Another player; named if in the party (a stranger's name comes with a death: DeathEvent.name). */
   function addOther(c: Character, name?: string): void {
-    const body = new CharacterBody(rig, DEFAULT_OUTFIT, c);
+    const body = makeBody(DEFAULT_OUTFIT, c);
     scene.add(body.root);
     others.push({ c, body });
     bodyOf.set(c.id, body);
@@ -681,9 +721,24 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     () =>
       `${awarenessSummary()}  ${player.mode}${player.height < 1.19 ? ' prone' : player.height < 1.79 ? ' crouched' : ''}  ` +
       `x ${player.x.toFixed(1)} y ${player.y.toFixed(2)} z ${player.z.toFixed(1)}  ` +
-      `speed ${Math.hypot(player.vx, player.vz).toFixed(1)} m/s` +
+      `speed ${hypot(player.vx, player.vz).toFixed(1)} m/s` +
       `${controls.sprint ? '  sprint' : ''}${controls.aim ? '  aim' : ''}${input.fire ? '  fire' : ''}`,
   );
+
+  // The perf report (scripts/perf-report.mjs, PF-1) reads the renderer and the scene and turns
+  // the view through this; dev and perf builds only, so a player's build leaves it out.
+  // stepping.go starts a ?stepped raid's sim.
+  const stepping = { go: false };
+  if (DEV_OR_PERF)
+    (globalThis as { __raid?: unknown }).__raid = {
+      renderer,
+      scene,
+      camera,
+      controls,
+      sim,
+      enemies,
+      step: stepping,
+    };
 
   /** How many enemies are on edge, e.g. "1 alert 2 suspicious"; "calm" if none. */
   function awarenessSummary(): string {
@@ -820,7 +875,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     return Math.min(wall, raycastCharacters(sim, ox, oy, oz, dx, dy, dz, reach, skip));
   }
   /** Someone else's lasers, along their gun, when they're near enough to see. */
-  function bodyLasers(c: Character, body: CharacterBody, viewer: Character): void {
+  function bodyLasers(c: Character, body: GameBody, viewer: Character): void {
     if (c === viewer || c.health.dead || !body.laserCount || !body.root.visible) return;
     if (heldWeapon(c)?.laserOff) return;
     if (camera.position.distanceToSquared(body.root.position) > LASER_SEEN ** 2) return;
@@ -905,6 +960,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const pending: InventoryAction[] = [];
   input.inventory = pending;
   let inventoryChanged = false;
+  /** Whether "No room to lie down" is up for this try (CH-5d), so it shows once a try. */
+  let noRoomShown = false;
   const useButton = el.hud.button('interact');
   let useLabel = '';
   const nameOf = (o: Owner): string => {
@@ -979,7 +1036,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   let searched = 0;
   /** The enemy type that killed you, if one did. */
   let killedBy: string | null = null;
-  /** What hurt you, for the results screen after a death. */
+  /** What hurt you, to tell what killed you. */
   const taken: DamageLog = [];
   // Fetch the screens a raid opens later (inventory, settings, results) now, while the
   // build this page came from is still the one deployed: a deploy mid-raid would leave their
@@ -988,7 +1045,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   void Promise.all([import('../ui/raid'), import('../ui/results'), import('../ui/menu')]).catch(
     () => undefined,
   );
-  /** Hits between you and enemies, for the fight with your killer. */
+  /** Hits between you and enemies, for the last fight on the results. */
   const fight: FightLog = [];
   /** The enemy that killed you, if one did. */
   let killerId = 0;
@@ -1003,11 +1060,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       // The results screen wants the cursor free.
       controls.cursor.want(false);
     });
-  /** The fight with whoever killed you, newest hit first. */
-  const fightOf = (): RaidResult['fight'] => {
-    const hits = killerId ? fightWith(fight, killerId) : [];
-    return hits.length ? { name: names.get(killerId) ?? 'Someone', hits } : undefined;
-  };
   /** The latest fight, everyone in it, newest hit first, each with the other's name. */
   const combatOf = (): NonNullable<RaidResult['combat']> =>
     lastCombat(fight).map((h) => ({ ...h, name: names.get(h.other) ?? 'Someone' }));
@@ -1016,7 +1068,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const from = sim.entities.find((c) => c.id === e.by);
     const to = sim.entities.find((c) => c.id === e.target);
     const info: FightInfo = {};
-    if (from && to) info.distance = Math.hypot(from.x - to.x, from.y - to.y, from.z - to.z);
+    if (from && to) info.distance = hypot3(from.x - to.x, from.y - to.y, from.z - to.z);
     if (from && e.cause === 'melee' && from.gear.knife) info.weapon = from.gear.knife.item;
     const gun = from && e.cause === 'shot' ? heldWeapon(from) : null;
     if (gun) {
@@ -1041,8 +1093,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         kept: [],
         lost: [],
         quests: [],
-        taken,
-        fight: fightOf(),
         keptAll: false,
         tutorial: true,
       };
@@ -1080,7 +1130,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       killList: [...killList].reverse(),
       map: raid.name,
       ...(place ? { place } : {}),
-      player: { ...player, gear: structuredClone(player.gear) },
       kept: kept.filter((i) => !isQuestItem(i)),
       lost: gearItems(player.gear).filter((i) => !kept.includes(i)),
       quests: [
@@ -1093,8 +1142,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
             text: `${itemDef(items, x.item).name}: kept now, even if you die, until it's used`,
           })),
       ],
-      taken,
-      fight: fightOf(),
       ...(how === 'killed' ? { combat: combatOf(), killedBy: killedBy ?? detail } : {}),
       keptAll: keepAll,
       xp: { ...xp, before: options.profile.xp },
@@ -1114,7 +1161,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       .then((ui) => {
         // The next raid starts from the page.
         ui.showResults(el.results, result, items, () =>
-          tutorialMode ? tutorialMode.leave() : location.reload(),
+          tutorialMode ? (flashes.clear(), tutorialMode.leave()) : location.reload(),
         );
         // Nothing more to play: stop drawing.
         pause.set('ended', true);
@@ -1354,6 +1401,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       step(sim, world, items, inputs, nav);
     }
     pending.length = 0;
+    // Lying, a turn the body won't fit is refused (CH-5d): the view stops where the body did.
+    if (!dead && player.height < MOVEMENT.crouchHeight && player.yaw !== input.yaw)
+      controls.yaw = player.yaw;
+    if (player.noRoom && !noRoomShown) el.raidHud.warn('No room to lie down', now);
+    noRoomShown = !!player.noRoom;
     if (tutorialMode && advanceTutorial(tutorialMode.def, tutorialProgress!, sim, player.id))
       tutorialCard!.show(tutorialProgress!.step);
     follow();
@@ -1399,9 +1451,18 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
             jumpYaw += (Math.random() * 2 - 1) * SHOT_JUMP_SIDE * jump * DEG;
           }
           viewmodel.muzzleWorld(muzzle);
+          if (e.pellet === 0) {
+            const kind = viewmodel.suppressedShot ? FLASH.suppressed : FLASH.shot;
+            flashes.add(now, muzzle.x, muzzle.y, muzzle.z, kind);
+          }
           effects.tracer(now, muzzle.x, muzzle.y, muzzle.z, e.toX, e.toY, e.toZ, color);
         } else {
-          if (e.pellet === 0) bodyOf.get(e.by)?.fired();
+          if (e.pellet === 0) {
+            const body = bodyOf.get(e.by);
+            body?.fired();
+            const kind = body?.suppressed ? FLASH.suppressed : FLASH.shot;
+            flashes.add(now, e.fromX, e.fromY, e.fromZ, kind);
+          }
           effects.tracer(now, e.fromX, e.fromY, e.fromZ, e.toX, e.toY, e.toZ, color);
         }
         if (e.hit !== 'none') effects.impact(now, e.toX, e.toY, e.toZ, e.hit === 'character');
@@ -1431,9 +1492,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
           );
         }
       } else if (e.type === 'explosion') {
-        grenades.explode(now, e.x, e.y, e.z, e.radius, grenadeEffect(grenadeDef(items, e.item)));
+        const effect = grenadeEffect(grenadeDef(items, e.item));
+        grenades.explode(now, e.x, e.y, e.z, e.radius, effect);
+        if (effect !== 'smoke') flashes.add(now, e.x, e.y + 0.5, e.z, FLASH.explosion);
         if (!player.health.dead) {
-          rumble.blast(Math.hypot(e.x - player.x, e.y - player.y, e.z - player.z), e.radius, now);
+          rumble.blast(hypot3(e.x - player.x, e.y - player.y, e.z - player.z), e.radius, now);
         }
       } else if (e.type === 'damage') {
         if (e.amount > 0) bodyOf.get(e.target)?.hit();
@@ -1530,7 +1593,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     // More often while using something or searching, so it shows as it goes.
     const often = player.using || input.looting;
     if (screen && (inventoryChanged || sim.tick % (often ? 3 : 10) === 0)) screen.refresh();
-    showExtractions();
     // From the state, not the death event: a debug hurt or giving up kills outside the tick.
     if (player.health.dead) {
       const killer = taken.find((s) => s.killed)?.key;
@@ -1545,7 +1607,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
               : 'From bleeding or a fall';
       endRaid('killed', killedBy ? `by a ${killedBy}` : how, now);
     }
-    el.vitals.update(player, items, sim);
+    el.vitals.update(player, items, now);
     el.magCheck.update(player, items, now);
     el.raidHud.update(sim, player, ended !== null);
     const flipping = player.switching;
@@ -1648,6 +1710,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     renderer.info.reset();
     renderer.clear();
     if (landmarks.render(renderer, camera)) renderer.clearDepth();
+    props.update(camera);
+    showSealed(mapView, camera.position);
+    showDetail(mapView, camera.position);
     renderer.render(scene, camera);
     renderer.clearDepth();
     gunCamera.position.copy(camera.position);
@@ -1690,7 +1755,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const t0 = performance.now();
     if (!ended) frames.frame(time, dtMs);
     controls.frame(dtMs);
-    const alpha = loop.advance(dtMs / 1000, tick);
+    const alpha = loop.advance(options.stepped ? (stepping.go ? TICK_SECONDS / 2 : 0) : dtMs / 1000, tick);
     const lerp = (a: number, b: number): number => a + (b - a) * alpha;
     camera.position.set(lerp(prev.x, cur.x), lerp(prev.y, cur.y), lerp(prev.z, cur.z));
     // Look is applied every frame, not every tick, so turning never lags. Recoil is the
@@ -1759,9 +1824,13 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     frustum.setFromProjectionMatrix(viewProjection);
     for (const e of enemies) {
       e.body.update(e.c, items, alpha, dtMs / 1000, camera, frustum);
+      e.body.light(standing, dtMs / 1000);
       e.zones?.update(e.c, items);
     }
-    for (const o of others) o.body.update(o.c, items, alpha, dtMs / 1000, camera, frustum);
+    for (const o of others) {
+      o.body.update(o.c, items, alpha, dtMs / 1000, camera, frustum);
+      o.body.light(standing, dtMs / 1000);
+    }
     aiDebug?.update(enemyChars);
     tutorialCard?.update(camera, player, alive && !screenOpen && !ended);
     enemyBars?.update(camera, alive && !screenOpen && !ended);
@@ -1791,6 +1860,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     // Lowered for a med, and while sprinting until the gun is back up (WS-4).
     const down = v.using ? 1 : 1 - (v.raised ?? 1);
     lowered += (down - lowered) * (1 - Math.exp(-dtMs / 90));
+    flashes.update(performance.now(), camera.position);
+    if (standing.on) {
+      const { x, y, z } = camera.position;
+      viewmodel.shade(gunShading.update(standing, x, y, z, dtMs / 1000));
+    }
     viewmodel.update(
       camera,
       time,
@@ -1892,6 +1966,11 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       smokeVeil.style.opacity = String(veilStep);
     }
     render();
-    stats.frame(time, dtMs, performance.now() - t0);
+    const workMs = performance.now() - t0;
+    stats.frame(time, dtMs, workMs);
+    if (dynamic.frame(time, dtMs, workMs)) {
+      renderer.setPixelRatio(pixelRatio());
+      resize();
+    }
   });
 }

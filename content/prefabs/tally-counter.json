@@ -233,11 +233,7 @@
       "id": "loose",
       "pos": [-0.1, 1.02, 0.05],
       "mix": {
-        "tables": {
-          "register": 1,
-          "household": 1,
-          "electronics": 0.5
-        }
+        "blend": "service-counter"
       },
       "chance": 0.3
     }

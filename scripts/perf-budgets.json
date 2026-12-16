@@ -1,0 +1,15 @@
+{
+  "_comment": "The phone budgets, set with the user from PF-1's report. perf-report.mjs checks a run against them in the browser; draw-budget.mjs checks each map's triangles and draw calls in Node (check.mjs runs it). Worst spot = the worst of the report's spots and headings on any live map. raidExtra*: what a raid draws over the map at those spots, typically (the median of the browser's minus Node's, characters at a raid's start and the gun), added to Node's map numbers.",
+  "trianglesWorstSpot": 800000,
+  "drawCallsWorstSpot": 160,
+  "allocatedKBPerFrame": 20,
+  "framesOver50msPerMinute": 0,
+  "raidMemoryMB": 500,
+  "heaviestEnemyTriangles": 12000,
+  "heaviestEnemyDraws": 1,
+  "downloadGzMB": 5,
+  "largestScriptGzMB": 1.5,
+  "mapJsonGzKB": 600,
+  "raidExtraTriangles": 65000,
+  "raidExtraDraws": 8
+}

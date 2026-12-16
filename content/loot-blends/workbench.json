@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "workbench",
+  "name": "Workbench",
+  "about": "A workshop's bench and cabinets: hand tools and stock.",
+  "mix": {
+    "tables": {
+      "hand-tools": 0.4,
+      "industrial": 1
+    },
+    "each": true
+  }
+}

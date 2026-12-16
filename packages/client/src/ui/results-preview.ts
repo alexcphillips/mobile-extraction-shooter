@@ -1,4 +1,4 @@
-import { createItem, newProfile, TICK_RATE, type Character } from '@mes/shared';
+import { createItem, gearItems, newProfile, TICK_RATE } from '@mes/shared';
 import { loadItems, loadRaid, loadStartingKit } from '../content';
 import { showResults } from './results';
 
@@ -10,7 +10,6 @@ export function previewVictory(container: HTMLElement): void {
   // Over the main menu, which a real raid has taken down.
   container.style.zIndex = '50';
   const items = loadItems();
-  const profile = newProfile(items, loadStartingKit('new-player'));
   const found = (id: string, count = 1) => ({ ...createItem(items, id), count });
   const kept = [
     found('graphics-card', 2),
@@ -33,12 +32,20 @@ export function previewVictory(container: HTMLElement): void {
       killList: killList.reverse(),
       map: loadRaid('port').name,
       place: 'North gate',
-      player: { gear: profile.gear } as Character,
       kept,
       lost: [],
       quests: [],
-      taken: [],
       keptAll: true,
+      xp: {
+        kills: 900,
+        headshots: 150,
+        searching: 240,
+        base: 1290,
+        multiplier: 1.3,
+        runThrough: false,
+        total: 1677,
+        before: 3200,
+      },
     },
     items,
     () => location.reload(),
@@ -52,6 +59,7 @@ export function previewVictory(container: HTMLElement): void {
 export function previewDefeat(container: HTMLElement): void {
   container.style.zIndex = '50';
   const items = loadItems();
+  const profile = newProfile(items, loadStartingKit('new-player'));
   const found = (id: string, count = 1) => ({ ...createItem(items, id), count });
   const t = (s: number): number => s * TICK_RATE;
   const hit = (
@@ -102,11 +110,21 @@ export function previewDefeat(container: HTMLElement): void {
       ],
       map: loadRaid('port').name,
       kept: [found('gold-watch'), found('cash', 12000)],
-      lost: [],
-      quests: [],
-      taken: [],
+      // Everything the new player's kit carries in, which a death leaves behind.
+      lost: gearItems(profile.gear),
+      quests: [{ quest: 'Street sweep', text: 'Kill 3 Scavs on Port Sterling' }],
       combat,
       keptAll: false,
+      xp: {
+        kills: 300,
+        headshots: 50,
+        searching: 60,
+        base: 410,
+        multiplier: 1,
+        runThrough: false,
+        total: 410,
+        before: 3200,
+      },
     },
     items,
     () => location.reload(),

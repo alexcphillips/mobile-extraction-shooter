@@ -9,5 +9,6 @@
       "computer-parts-highend": 0.7
     },
     "each": true
-  }
+  },
+  "maxEmpty": 0.1
 }

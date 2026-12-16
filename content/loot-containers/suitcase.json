@@ -7,5 +7,6 @@
     "tables": {
       "documents": 1
     }
-  }
+  },
+  "maxEmpty": 0.1
 }

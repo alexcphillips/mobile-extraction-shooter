@@ -181,11 +181,7 @@
       "id": "loose",
       "pos": [0.3, 0.76, 0.05],
       "mix": {
-        "tables": {
-          "documents": 0.5,
-          "electronics": 1.5,
-          "household": 1
-        }
+        "blend": "office-desk"
       },
       "chance": 0.35
     }

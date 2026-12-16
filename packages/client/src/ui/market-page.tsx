@@ -20,10 +20,24 @@ import {
   type MyMarketResponse,
   type ProfileResponse,
 } from '@mes/shared';
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AccountError, call } from '../account';
 import { itemPortrait } from '../render/item-portrait';
-import { TabBar, TopBar, type PageBar } from './kit';
+import {
+  Button,
+  ChipRow,
+  Empty,
+  Icon,
+  ListRow,
+  RowOpen,
+  Money,
+  Panel,
+  TabBar,
+  Tag,
+  Tools,
+  TopBar,
+  type PageBar,
+} from './kit';
 import { formatMoney } from './money';
 import { colorOf } from './raid-screen';
 
@@ -32,20 +46,27 @@ import { colorOf } from './raid-screen';
  * listing, with a search, category chips (and the barter categories under Barter), a sort
  * and an item's own offers a tap away. Sell: what in the stash can be listed, with the
  * vendor's price as the floor and the fee shown. My listings: yours, to cancel, and the
- * money and items waiting are collected whenever the page opens.
+ * money and items waiting are collected whenever the page opens. Each list is one panel of
+ * list rows (ui.md); tapping a row opens what can be done with it under it.
  */
 
 type Tab = 'browse' | 'sell' | 'mine';
 
-const SORTS: readonly [MarketSort, string][] = [
+const SORTS: readonly (readonly [MarketSort, string])[] = [
   ['cheap', 'Price ↑'],
   ['dear', 'Price ↓'],
   ['new', 'Newest'],
   ['ending', 'Ending soon'],
 ];
 
+/** The market's lock (ui.md, Empty and locked states): browsing is open to everyone. */
+const OPENS = `Opens at level ${MARKET.level}`;
+
 /** Item names use ×, which nobody types on a phone. */
 const normalize = (text: string): string => text.toLowerCase().replaceAll('×', 'x');
+
+const plural = (n: number, one: string): string =>
+  `${n.toLocaleString()} ${one}${n === 1 ? '' : 's'}`;
 
 function timeLeft(ms: number): string {
   if (ms <= 0) return 'ended';
@@ -80,6 +101,32 @@ function ItemName({ items, item }: { items: ItemDb; item: Item }): ReactNode {
       {itemDef(items, item.item).name}
       {c < 1 && <span className="market-cond"> {Math.round(c * 100)}%</span>}
     </>
+  );
+}
+
+/** A price, with "each" under it when it's per item of a stack. */
+function Price({
+  amount,
+  each,
+  short = false,
+}: {
+  amount: number;
+  each: boolean;
+  short?: boolean;
+}): ReactNode {
+  return (
+    <>
+      <Money amount={amount} short={short} />
+      {each && <span className="market-each">each</span>}
+    </>
+  );
+}
+
+function LockTag(): ReactNode {
+  return (
+    <Tag kind="lock">
+      <Icon name="lock" size={10} /> {OPENS}
+    </Tag>
   );
 }
 
@@ -143,18 +190,13 @@ export function MarketPage({
         tabs={[
           { id: 'browse', label: 'Browse' },
           { id: 'sell', label: 'Sell' },
-          { id: 'mine', label: 'My listings', count: open },
+          { id: 'mine', label: 'My listings' },
         ]}
         value={tab}
         onChange={(t) => setTab(t as Tab)}
       />
       {notice && <p className="menu-notice">{notice}</p>}
       {error && <p className="menu-notice">{error}</p>}
-      {locked && (
-        <p className="menu-notice">
-          The market opens at level {MARKET.level}: you can look, but not buy or sell yet.
-        </p>
-      )}
       <section className="market-main">
         {tab === 'browse' && <Browse items={items} me={me} locked={locked} onBuy={onBuy} />}
         {tab === 'sell' && (
@@ -170,6 +212,7 @@ export function MarketPage({
           <Mine
             items={items}
             mine={mine}
+            open={open}
             onCancel={async (l) => {
               try {
                 await call('POST', `/market/${encodeURIComponent(l.id)}/cancel`);
@@ -201,13 +244,12 @@ function Browse({
   const [query, setQuery] = useState('');
   const [typed, setTyped] = useState('');
   const [category, setCategory] = useState<MarketCategory>('all');
-  const [loot, setLoot] = useState<string | null>(null);
+  const [loot, setLoot] = useState<string>('');
   const [only, setOnly] = useState<string | null>(null);
   const [sort, setSort] = useState<MarketSort>('cheap');
-  const [sortOpen, setSortOpen] = useState(false);
   const [result, setResult] = useState<MarketSearchResponse | null>(null);
   const [pages, setPages] = useState(1);
-  const [buying, setBuying] = useState<string | null>(null);
+  const [opened, setOpened] = useState<string | null>(null);
 
   // What's typed is searched a moment after typing stops.
   useEffect(() => {
@@ -215,12 +257,12 @@ function Browse({
     return () => clearTimeout(t);
   }, [typed]);
 
-  // The barter categories, from the items' own.
-  const lootCats = useMemo(() => {
+  // The barter categories, from the items' own ('' is all of them).
+  const lootChips = useMemo(() => {
     const set = new Set<string>();
     for (const def of items.values())
       if (def.type === 'loot' && def.category) set.add(def.category);
-    return [...set].sort();
+    return [{ id: '', label: 'All barter' }, ...[...set].sort().map((c) => ({ id: c, label: c }))];
   }, [items]);
 
   const search = useCallback(
@@ -263,140 +305,116 @@ function Browse({
     const names = normalize(`${def.name} ${def.shortName ?? ''}`);
     return words.every((w) => names.includes(w));
   });
+  const filtered = words.length > 0 || category !== 'all' || only !== null;
 
   return (
     <>
-      <div className="vendors-tools market-tools">
-        <input
-          type="search"
-          enterKeyHint="search"
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          placeholder="Search"
-          aria-label="Search the market"
-          value={typed}
-          onChange={(e) => {
-            setTyped(e.target.value);
+      <Tools
+        search={{
+          value: typed,
+          onChange: (text) => {
+            setTyped(text);
             setPages(1);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'Escape' && typed) {
-              e.stopPropagation();
-              setTyped('');
-            }
-            if (e.key === 'Enter') e.currentTarget.blur();
-          }}
-        />
-        <div className="stash-chips" role="radiogroup" aria-label="Show">
-          {MARKET_CATEGORIES.map((c) => (
-            <button
-              key={c.id}
-              role="radio"
-              aria-checked={c.id === category}
-              className={c.id === category ? 'active' : undefined}
-              onClick={() => {
-                setCategory(c.id);
-                setLoot(null);
-                setPages(1);
-              }}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
-        {/* Not a <select> (CP-2): a pad's cursor can't open a native one. */}
-        <span className="stash-sort">
-          <button
-            className={sortOpen ? 'active' : undefined}
-            aria-expanded={sortOpen}
-            aria-label="Sort by"
-            onClick={() => setSortOpen(!sortOpen)}
-          >
-            Sort: {SORTS.find(([s]) => s === sort)![1]}
-          </button>
-          {sortOpen && (
-            <span className="stash-sort-menu" role="menu">
-              {SORTS.map(([s, label]) => (
-                <button
-                  key={s}
-                  role="menuitemradio"
-                  aria-checked={s === sort}
-                  className={s === sort ? 'active' : undefined}
-                  onClick={() => {
-                    setSort(s);
-                    setSortOpen(false);
-                    setPages(1);
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-            </span>
-          )}
-        </span>
-      </div>
+          },
+          label: 'Search the market',
+        }}
+        chips={{
+          chips: MARKET_CATEGORIES,
+          on: category,
+          onPick: (id) => {
+            setCategory(id as MarketCategory);
+            setLoot('');
+            setPages(1);
+          },
+          label: 'Show',
+        }}
+        sort={{
+          options: SORTS,
+          value: sort,
+          onChange: (s) => {
+            setSort(s);
+            setPages(1);
+          },
+        }}
+      />
       {category === 'loot' && (
-        <div className="stash-chips market-sub" role="radiogroup" aria-label="Barter category">
-          {[null, ...lootCats].map((c) => (
-            <button
-              key={c ?? 'all'}
-              role="radio"
-              aria-checked={c === loot}
-              className={c === loot ? 'active' : undefined}
-              onClick={() => {
-                setLoot(c);
-                setPages(1);
-              }}
-            >
-              {c ?? 'All barter'}
-            </button>
-          ))}
+        <div className="market-sub">
+          <ChipRow
+            chips={lootChips}
+            on={loot}
+            onPick={(id) => {
+              setLoot(id);
+              setPages(1);
+            }}
+            label="Barter category"
+          />
         </div>
       )}
-      {only && (
-        <p className="market-only">
-          Offers for <b>{itemDef(items, only).name}</b>
-          <button onClick={() => setOnly(null)}>Show all</button>
-        </p>
-      )}
-      {!result ? (
-        <p className="market-empty">Loading…</p>
-      ) : !shown.length ? (
-        <p className="market-empty">
-          No listings{words.length || category !== 'all' || only ? ' match' : ' yet'}.
-        </p>
-      ) : (
-        <ul className="market-list">
-          {shown.map((l) => (
-            <ListingRow
-              key={l.id}
-              items={items}
-              listing={l}
-              now={result.now}
-              money={me.profile.money}
-              locked={locked}
-              open={buying === l.id}
-              onOpen={() => setBuying(buying === l.id ? null : l.id)}
-              onItem={() => {
-                setOnly(l.item.item);
-                setTyped('');
-                setPages(1);
-              }}
-              onBuy={async (n) => {
-                await onBuy(l, n);
-                setBuying(null);
-              }}
-            />
-          ))}
-        </ul>
-      )}
-      {result && result.listings.length < result.total && (
-        <button className="market-more" onClick={() => setPages(pages + 1)}>
-          Show more ({(result.total - result.listings.length).toLocaleString()})
-        </button>
-      )}
+      <Panel
+        className="market-panel"
+        title={only ? itemDef(items, only).name : 'Offers'}
+        meta={
+          locked ? (
+            <LockTag />
+          ) : result ? (
+            <>
+              <b>{result.total.toLocaleString()}</b> {result.total === 1 ? 'offer' : 'offers'}
+            </>
+          ) : undefined
+        }
+        foot={
+          only || (result && result.listings.length < result.total) ? (
+            <>
+              {only && <Button onClick={() => setOnly(null)}>All items</Button>}
+              {result && result.listings.length < result.total && (
+                <Button onClick={() => setPages(pages + 1)}>
+                  Show {plural(result.total - result.listings.length, 'more offer')}
+                </Button>
+              )}
+            </>
+          ) : undefined
+        }
+      >
+        {!result ? (
+          <Empty>Loading…</Empty>
+        ) : !shown.length ? (
+          <Empty>
+            {filtered
+              ? 'No offers match. Try another search or category.'
+              : 'Nothing is listed yet. Offers show here as players list what they find.'}
+          </Empty>
+        ) : (
+          <ul className="market-list">
+            {shown.map((l) => (
+              <ListingRow
+                key={l.id}
+                items={items}
+                listing={l}
+                now={result.now}
+                money={me.profile.money}
+                locked={locked}
+                open={opened === l.id}
+                onOpen={() => setOpened(opened === l.id ? null : l.id)}
+                onItem={
+                  only
+                    ? undefined
+                    : () => {
+                        setOnly(l.item.item);
+                        setTyped('');
+                        setPages(1);
+                        setOpened(null);
+                      }
+                }
+                onBuy={async (n) => {
+                  await onBuy(l, n);
+                  setOpened(null);
+                }}
+              />
+            ))}
+          </ul>
+        )}
+      </Panel>
+      <p className="market-line">Bought items go to your stash and aren't found in raid.</p>
     </>
   );
 }
@@ -419,7 +437,8 @@ function ListingRow({
   locked: boolean;
   open: boolean;
   onOpen: () => void;
-  onItem: () => void;
+  /** Shows only this item's offers; none when they already are. */
+  onItem?: (() => void) | undefined;
   onBuy: (count: number) => Promise<void>;
 }): ReactNode {
   const [count, setCount] = useState(1);
@@ -427,59 +446,86 @@ function ListingRow({
   const max = listing.item.count;
   const total = listing.price * count;
   const vendor = marketFloor(items, { ...listing.item, count: 1 });
+  const short = !listing.mine && listing.price > money;
   return (
-    <li className={`market-row${open ? ' open' : ''}`}>
-      <Art items={items} item={listing.item} />
-      <span className="market-info">
-        <button className="market-name" onClick={onItem} title="Show only offers for this item">
-          <ItemName items={items} item={listing.item} />
-        </button>
-        <span className="market-meta">
-          {listing.mine ? 'Yours' : listing.seller} · {timeLeft(listing.expiresAt - now)} · vendor
-          pays {formatMoney(vendor)}
-        </span>
-      </span>
-      <span className="market-price">
-        <b>{formatMoney(listing.price)}</b>
-        {max > 1 && <span className="market-each">each</span>}
-      </span>
-      {!listing.mine && (
-        <button className="market-buy" disabled={locked} onClick={onOpen}>
-          {open ? 'Close' : 'Buy'}
-        </button>
-      )}
+    <li className="market-item">
+      <ListRow
+        lead={<Art items={items} item={listing.item} />}
+        name={<ItemName items={items} item={listing.item} />}
+        meta={
+          <>
+            {listing.mine ? 'Yours' : listing.seller} · {timeLeft(listing.expiresAt - now)} · vendor
+            pays <Money amount={vendor} />
+          </>
+        }
+        value={<Price amount={listing.price} each={max > 1} short={short} />}
+        open={open}
+        onClick={onOpen}
+      />
       {open && (
-        <span className="market-confirm">
-          {max > 1 && (
-            <span className="market-count">
-              <button onClick={() => setCount(Math.max(1, count - 1))} aria-label="Fewer">
-                −
-              </button>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={max}
-                value={count}
-                onChange={(e) => setCount(Math.min(max, Math.max(1, Number(e.target.value) || 1)))}
-              />
-              <button onClick={() => setCount(Math.min(max, count + 1))} aria-label="More">
-                +
-              </button>
-              <button onClick={() => setCount(max)}>All</button>
+        <RowOpen>
+          {onItem && (
+            <span className="market-all">
+              <Button onClick={onItem}>All offers for this</Button>
             </span>
           )}
-          <button
-            className="primary"
-            disabled={busy || total > money}
-            onClick={() => {
-              setBusy(true);
-              void onBuy(count).finally(() => setBusy(false));
-            }}
-          >
-            {total > money ? `Need ${formatMoney(total)}` : `Buy for ${formatMoney(total)}`}
-          </button>
-        </span>
+          {listing.mine ? (
+            <span className="market-note">Yours: cancel it from My listings.</span>
+          ) : locked ? (
+            <LockTag />
+          ) : (
+            <>
+              {max > 1 && (
+                <span className="market-count">
+                  <button
+                    type="button"
+                    onClick={() => setCount(Math.max(1, count - 1))}
+                    aria-label="Fewer"
+                  >
+                    −
+                  </button>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    aria-label="How many"
+                    min={1}
+                    max={max}
+                    value={count}
+                    onChange={(e) =>
+                      setCount(Math.min(max, Math.max(1, Number(e.target.value) || 1)))
+                    }
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setCount(Math.min(max, count + 1))}
+                    aria-label="More"
+                  >
+                    +
+                  </button>
+                  <button type="button" onClick={() => setCount(max)}>
+                    All
+                  </button>
+                </span>
+              )}
+              {total > money && (
+                <span className="market-note">
+                  <Money amount={total - money} /> short
+                </span>
+              )}
+              <Button
+                kind="main"
+                busy={busy}
+                disabled={total > money}
+                onClick={() => {
+                  setBusy(true);
+                  void onBuy(count).finally(() => setBusy(false));
+                }}
+              >
+                Buy {count > 1 ? `${count} ` : ''}for {formatMoney(total)}
+              </Button>
+            </>
+          )}
+        </RowOpen>
       )}
     </li>
   );
@@ -519,10 +565,11 @@ function Sell({
     );
     return out;
   }, [items, profile]);
-  const [showAll, setShowAll] = useState(false);
+  const [show, setShow] = useState<'can' | 'all'>('can');
   const [picked, setPicked] = useState<Listable | null>(null);
   const listable = all.filter((l) => !l.why);
-  const shown = showAll ? all : listable;
+  const shown = show === 'all' ? all : listable;
+  const full = slotsLeft <= 0;
 
   if (picked) {
     return (
@@ -530,7 +577,7 @@ function Sell({
         items={items}
         what={picked}
         money={profile.money}
-        disabled={locked || slotsLeft <= 0}
+        full={full}
         onCancel={() => setPicked(null)}
         onList={async (price) => {
           await onList(picked.ref, price);
@@ -539,45 +586,69 @@ function Sell({
       />
     );
   }
+  const list = !shown.length ? (
+    <Empty>
+      {show === 'can'
+        ? 'Nothing in your stash can be listed. Items you find in raid can be.'
+        : 'Your stash is empty.'}
+    </Empty>
+  ) : (
+    <ul className={`market-list${locked ? ' is-locked' : ''}`} inert={locked}>
+      {shown.map((l) => (
+        <li
+          key={`${l.ref.owner.kind === 'container' ? l.ref.owner.id : ''}:${'index' in l.ref ? l.ref.index : ''}`}
+        >
+          <ListRow
+            lead={<Art items={items} item={l.item} />}
+            name={<ItemName items={items} item={l.item} />}
+            meta={
+              l.why ?? (
+                <>
+                  Vendor pays <Money amount={marketFloor(items, l.item)} /> each
+                </>
+              )
+            }
+            dim={!!l.why}
+            onClick={l.why || locked ? undefined : () => setPicked(l)}
+          />
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <>
-      <p className="market-hint">
-        Only items found in raid can be listed, empty and unloaded. You can have{' '}
-        {MARKET.maxListings} listings up ({Math.max(0, slotsLeft)} left); each costs a{' '}
+      <div className="ui-tools">
+        <ChipRow
+          chips={[
+            { id: 'can', label: `Can list ${listable.length}` },
+            { id: 'all', label: `Everything ${all.length}` },
+          ]}
+          on={show}
+          onPick={(id) => setShow(id as 'can' | 'all')}
+          label="Show"
+        />
+      </div>
+      <Panel
+        className="market-panel"
+        title="Your stash"
+        meta={
+          locked ? (
+            <LockTag />
+          ) : full ? (
+            'Every listing slot is in use'
+          ) : (
+            <>
+              <b>{slotsLeft}</b> of {MARKET.maxListings} listing slots free
+            </>
+          )
+        }
+      >
+        {list}
+      </Panel>
+      <p className="market-line">
+        Only items found in raid, empty and unloaded. A listing costs a{' '}
         {Math.round(MARKET.feeRate * 100)}% fee and runs {MARKET.durationMs / 3_600_000} hours.
-        Bought items are no longer found in raid.
       </p>
-      <label className="market-toggle">
-        <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} />{' '}
-        Show what can't be listed ({all.length - listable.length})
-      </label>
-      {!shown.length ? (
-        <p className="market-empty">Nothing in your stash can be listed.</p>
-      ) : (
-        <ul className="market-list">
-          {shown.map((l) => (
-            <li
-              key={`${l.ref.owner.kind === 'container' ? l.ref.owner.id : ''}:${'index' in l.ref ? l.ref.index : ''}`}
-              className={`market-row${l.why ? ' disabled' : ''}`}
-            >
-              <Art items={items} item={l.item} />
-              <span className="market-info">
-                <span className="market-name">
-                  <ItemName items={items} item={l.item} />
-                </span>
-                <span className="market-meta">
-                  {l.why ?? `Vendor pays ${formatMoney(marketFloor(items, l.item))} each`}
-                </span>
-              </span>
-              {!l.why && (
-                <button className="market-buy" disabled={locked} onClick={() => setPicked(l)}>
-                  List
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
-      )}
     </>
   );
 }
@@ -586,14 +657,14 @@ function ListForm({
   items,
   what,
   money,
-  disabled,
+  full,
   onCancel,
   onList,
 }: {
   items: ItemDb;
   what: Listable;
   money: number;
-  disabled: boolean;
+  full: boolean;
   onCancel: () => void;
   onList: (price: number) => Promise<void>;
 }): ReactNode {
@@ -621,21 +692,45 @@ function ListForm({
   }, [what.item.item, floor]);
   const count = what.item.count;
   const fee = marketFee(price, count);
-  const ok = Number.isInteger(price) && price >= floor && fee <= money;
+  const low = !Number.isInteger(price) || price < floor;
+  const ok = !low && fee <= money && !full;
   return (
-    <div className="market-form">
-      <div className="market-row">
-        <Art items={items} item={what.item} />
-        <span className="market-info">
-          <span className="market-name">
-            <ItemName items={items} item={what.item} />
-          </span>
-          <span className="market-meta">
-            Vendor pays {formatMoney(floor)} each ·{' '}
-            {cheapest === null ? 'no other offers' : `cheapest offer ${formatMoney(cheapest)}`}
-          </span>
-        </span>
-      </div>
+    <Panel
+      className="market-panel market-form"
+      title="List an item"
+      foot={
+        <>
+          <Button onClick={onCancel}>Back</Button>
+          <Button
+            kind="main"
+            busy={busy}
+            disabled={!ok}
+            onClick={() => {
+              setBusy(true);
+              void onList(price).finally(() => setBusy(false));
+            }}
+          >
+            List for {formatMoney(price * count)}
+          </Button>
+        </>
+      }
+    >
+      <ListRow
+        lead={<Art items={items} item={what.item} />}
+        name={<ItemName items={items} item={what.item} />}
+        meta={
+          <>
+            Vendor pays <Money amount={floor} /> each ·{' '}
+            {cheapest === null ? (
+              'no other offers'
+            ) : (
+              <>
+                cheapest offer <Money amount={cheapest} />
+              </>
+            )}
+          </>
+        }
+      />
       <label className="market-field">
         Price{count > 1 ? ' each' : ''}
         <input
@@ -646,30 +741,23 @@ function ListForm({
           onChange={(e) => setPrice(Math.floor(Number(e.target.value) || 0))}
         />
       </label>
+      {/* One line by the action that says whether it can go ahead (ui.md, What's still needed). */}
       <p className="market-sum">
         {count > 1 && (
           <>
-            {count} for <b>{formatMoney(price * count)}</b> ·{' '}
+            {count} for <Money amount={price * count} /> ·{' '}
           </>
         )}
-        Fee <b>{formatMoney(fee)}</b>, paid now and not refunded
-        {price < floor && <span className="market-warn"> · at least {formatMoney(floor)}</span>}
-        {fee > money && <span className="market-warn"> · not enough money for the fee</span>}
+        Fee <Money amount={fee} short={fee > money} />, paid now and not refunded
+        {low && (
+          <span className="market-warn">
+            {' '}
+            · at least <Money amount={floor} />
+          </span>
+        )}
+        {full && ' · every listing slot is in use'}
       </p>
-      <div className="market-actions">
-        <button onClick={onCancel}>Back</button>
-        <button
-          className="primary"
-          disabled={disabled || !ok || busy}
-          onClick={() => {
-            setBusy(true);
-            void onList(price).finally(() => setBusy(false));
-          }}
-        >
-          List for {formatMoney(price * count)}
-        </button>
-      </div>
-    </div>
+    </Panel>
   );
 }
 
@@ -683,63 +771,83 @@ const STATUS: Record<MyListing['status'], string> = {
 function Mine({
   items,
   mine,
+  open,
   onCancel,
 }: {
   items: ItemDb;
   mine: MyMarketResponse | null;
+  open: number;
   onCancel: (listing: MyListing) => Promise<void>;
 }): ReactNode {
   const [busy, setBusy] = useState<string | null>(null);
-  if (!mine) return <p className="market-empty">Loading…</p>;
+  const [opened, setOpened] = useState<string | null>(null);
   return (
-    <>
-      {(mine.money > 0 || mine.returns > 0) && (
-        <p className="market-hint">
-          Waiting to collect: {formatMoney(mine.money)} from {mine.sales} sale
-          {mine.sales === 1 ? '' : 's'}
-          {mine.returns > 0 &&
-            `, items from ${mine.returns} listing${mine.returns === 1 ? '' : 's'}`}
-          . Make room in your stash if they don't come in.
+    <Panel
+      className="market-panel"
+      title="Your listings"
+      meta={
+        <>
+          <b>{open}</b> of {MARKET.maxListings} up
+        </>
+      }
+    >
+      {mine && (mine.money > 0 || mine.returns > 0) && (
+        <p className="market-line">
+          Waiting to collect: <Money amount={mine.money} /> from {plural(mine.sales, 'sale')}
+          {mine.returns > 0 && `, items from ${plural(mine.returns, 'listing')}`}. Make room in your
+          stash if they don't come in.
         </p>
       )}
-      {!mine.listings.length ? (
-        <p className="market-empty">You have no listings. List something from the Sell tab.</p>
+      {!mine ? (
+        <Empty>Loading…</Empty>
+      ) : !mine.listings.length ? (
+        <Empty>Nothing listed. What you list from Sell shows here.</Empty>
       ) : (
         <ul className="market-list">
           {mine.listings.map((l) => (
-            <li key={l.id} className={`market-row${l.status === 'open' ? '' : ' closed'}`}>
-              <Art items={items} item={{ ...l.item, count: l.count }} />
-              <span className="market-info">
-                <span className="market-name">
-                  <ItemName items={items} item={l.item} />
-                </span>
-                <span className="market-meta">
-                  {STATUS[l.status]}
-                  {l.status === 'open' && ` · ${timeLeft(l.expiresAt - mine.now)}`} · sold {l.sold}{' '}
-                  of {l.count}
-                  {l.toReturn > 0 && ` · ${l.toReturn} to come back`}
-                </span>
-              </span>
-              <span className="market-price">
-                <b>{formatMoney(l.price)}</b>
-                {l.count > 1 && <span className="market-each">each</span>}
-              </span>
-              {l.status === 'open' && (
-                <button
-                  className="market-buy"
-                  disabled={busy === l.id}
-                  onClick={() => {
-                    setBusy(l.id);
-                    void onCancel(l).finally(() => setBusy(null));
-                  }}
-                >
-                  Cancel
-                </button>
+            <li key={l.id} className="market-item">
+              <ListRow
+                lead={<Art items={items} item={{ ...l.item, count: l.count }} />}
+                name={<ItemName items={items} item={l.item} />}
+                meta={
+                  <>
+                    {STATUS[l.status]}
+                    {l.status === 'open' && ` · ${timeLeft(l.expiresAt - mine.now)}`} · sold{' '}
+                    {l.sold} of {l.count}
+                    {l.toReturn > 0 && ` · ${l.toReturn} to come back`}
+                  </>
+                }
+                value={<Price amount={l.price} each={l.count > 1} />}
+                dim={l.status !== 'open'}
+                open={opened === l.id}
+                onClick={
+                  l.status === 'open' ? () => setOpened(opened === l.id ? null : l.id) : undefined
+                }
+              />
+              {opened === l.id && (
+                <RowOpen>
+                  <span className="market-note">
+                    The fee isn't refunded; what hasn't sold comes back to your stash.
+                  </span>
+                  <Button
+                    kind="danger"
+                    busy={busy === l.id}
+                    onClick={() => {
+                      setBusy(l.id);
+                      void onCancel(l).finally(() => {
+                        setBusy(null);
+                        setOpened(null);
+                      });
+                    }}
+                  >
+                    Cancel listing
+                  </Button>
+                </RowOpen>
               )}
             </li>
           ))}
         </ul>
       )}
-    </>
+    </Panel>
   );
 }

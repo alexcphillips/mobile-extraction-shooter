@@ -1,0 +1,22 @@
+{
+  "formatVersion": 1,
+  "id": "tourniquet",
+  "kind": "bandage",
+  "items": ["cat-tourniquet"],
+  "left": [
+    [0, "side", 0, 0, 0],
+    [0.15, "pouch", 0, 0, 0],
+    [0.3, "belly", 0, 0, 0],
+    [0.42, "belly", -0.14, 0.08, 0.02],
+    [0.52, "belly", 0, 0, 0],
+    [0.64, "belly", -0.16, 0.1, 0.02],
+    [0.76, "belly", 0, 0, 0],
+    [0.88, "pouch", 0, 0, 0],
+    [1, "side", 0, 0, 0]
+  ],
+  "item": [
+    [0, "hidden"],
+    [0.18, "hand"],
+    [0.86, "hidden"]
+  ]
+}

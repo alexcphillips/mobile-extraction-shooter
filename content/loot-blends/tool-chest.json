@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "tool-chest",
+  "name": "Tool chest",
+  "about": "A standing tool chest: power tools and machine parts, the better find of the two. Never empty.",
+  "mix": {
+    "tables": {
+      "power-tools": 1,
+      "machine-parts": 0.8,
+      "hand-tools": 0.3
+    },
+    "each": true
+  }
+}

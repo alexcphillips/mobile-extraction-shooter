@@ -379,10 +379,7 @@
       "id": "loose",
       "pos": [0.92, 1.02, 0.2],
       "mix": {
-        "tables": {
-          "register": 1,
-          "household": 1
-        }
+        "blend": "service-counter"
       },
       "chance": 0.3
     }

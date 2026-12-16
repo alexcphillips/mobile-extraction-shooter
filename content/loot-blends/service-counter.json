@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "service-counter",
+  "name": "Service counter",
+  "about": "A counter where money changed hands: the register, the clerk's things.",
+  "mix": {
+    "tables": {
+      "register": 1,
+      "household": 1,
+      "electronics": 0.5
+    },
+    "each": true
+  }
+}

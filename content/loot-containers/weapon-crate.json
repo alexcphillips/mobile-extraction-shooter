@@ -10,5 +10,6 @@
       "rigs": 0.3
     },
     "each": true
-  }
+  },
+  "maxEmpty": 0.1
 }

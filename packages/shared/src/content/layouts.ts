@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { loadContent, type ContentFormat } from './format';
 import { hexColorSchema, idSchema } from './schema';
+import { hypot } from '../math';
 
 /*
  * A map's bones as data (content/layouts/<map>.json, MK-3, 2026-11-12; tech/editors.md →
@@ -215,7 +216,7 @@ export function rectDistance(r: LayoutRect, x: number, z: number): number {
   const [lx, lz] = toLocal(r, x, z);
   const ox = Math.max(0, Math.abs(lx) - r.w / 2);
   const oz = Math.max(0, Math.abs(lz) - r.d / 2);
-  return Math.hypot(ox, oz);
+  return hypot(ox, oz);
 }
 
 /** The ground's height from the slope alone. */

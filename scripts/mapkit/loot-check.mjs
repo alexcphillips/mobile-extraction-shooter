@@ -1,0 +1,229 @@
+// The rules behind scripts/loot-check.mjs (LB-1), on plain data so a test can feed it a
+// made-up world and prove each error fires. The script works out the data from the live
+// maps (mapkit/loot-math.mjs) and holds the limits; this only judges.
+
+/**
+ * @typedef {object} MapLoot  one map's average raid, bodies included
+ * @property {string} id
+ * @property {boolean} volume  whether its shares count (the tutorial's don't)
+ * @property {Map<string, number>} itemRolls   item -> items picked per raid
+ * @property {Map<string, number>} tableRolls  table -> rolls per raid
+ * @property {Map<string, Map<string, number>>} kindItems  container kind -> item -> picked
+ * @property {Map<string, number>} itemMarkers  item -> containers and spots that can roll it
+ * @property {Set<string>} bodyItems  items the map's bodies can carry as loot
+ * @property {string[]} [ownMixes]  containers and spots that write out a mix of several
+ *   tables instead of naming a blend
+ *
+ * @typedef {object} Limits
+ * @property {number} oftenRolls   a table rolled this often a raid on one map ...
+ * @property {number} fewItems     ... needs at least this many items
+ * @property {number} medianHigh   warn when an item rolls this many times its rarity's median
+ * @property {number} medianLow    or this share of it
+ * @property {number} kindShare    warn when one item is this share of a container kind's picks
+ * @property {number} kindMin      only for kinds picking at least this many items a raid
+ */
+
+/** Each rule's own keep list, by the error or warning's code. */
+const reasonOf = (keep, code, ...path) => {
+  let at = keep[code];
+  for (const p of path) at = at?.[p];
+  return typeof at === 'string' ? at : undefined;
+};
+
+/**
+ * @param {{ items: Map<string, any>, tables: Map<string, any>, maps: MapLoot[], kinds?: Map<string, any> }} world
+ *   kinds: container kind -> its content (loot-containers), for the grid each must fit in
+ * @param {Record<string, any>} keep  loot-check-keep.json
+ * @param {Limits} limits
+ * @returns {{ errors: {code: string, msg: string}[], warnings: {code: string, msg: string}[] }}
+ */
+export function checkLoot(world, keep, limits) {
+  const { items, tables, maps } = world;
+  const errors = [];
+  const warnings = [];
+  const err = (code, msg) => errors.push({ code, msg });
+  const warn = (code, msg) => warnings.push({ code, msg });
+  const loot = [...items.values()].filter((i) => i.type === 'loot');
+  const r2 = (n) => (n >= 10 ? n.toFixed(0) : n >= 1 ? n.toFixed(1) : n.toFixed(2));
+
+  // An item no table holds: it can't drop (vendor- or quest-only items are kept on purpose).
+  const held = new Set();
+  for (const t of tables.values()) for (const e of t.items) held.add(e.item);
+  for (const i of loot)
+    if (!held.has(i.id) && !reasonOf(keep, 'no-table', i.id))
+      err('no-table', `${i.id}: no loot table holds it`);
+
+  // An item no live map can roll: in a table, but nothing on any map rolls that table.
+  const rolled = (item) => maps.some((m) => (m.itemRolls.get(item) ?? 0) > 0);
+  for (const i of loot)
+    if (held.has(i.id) && !rolled(i.id) && !reasonOf(keep, 'never-rolled', i.id))
+      err('never-rolled', `${i.id}: no live map can roll it`);
+
+  // A table nothing rolls.
+  for (const t of tables.keys())
+    if (!maps.some((m) => (m.tableRolls.get(t) ?? 0) > 0) && !reasonOf(keep, 'unrolled-table', t))
+      err('unrolled-table', `${t}: nothing on a live map rolls it`);
+
+  // A table rolled often with too few items: the same few things in every search.
+  for (const [id, t] of tables) {
+    if (t.items.length >= limits.fewItems || reasonOf(keep, 'few-items', id)) continue;
+    const top = maps.reduce(
+      (a, m) => ((m.tableRolls.get(id) ?? 0) > a[1] ? [m.id, m.tableRolls.get(id)] : a),
+      ['', 0],
+    );
+    if (top[1] >= limits.oftenRolls)
+      err(
+        'few-items',
+        `${id}: ${t.items.length} items, rolled ${r2(top[1])} times a raid on ${top[0]}`,
+      );
+  }
+
+  // Within one rarity in a table, a pricier item weighted above a cheaper one (gear aside).
+  for (const [id, t] of tables) {
+    const es = t.items
+      .map((e) => ({ e, def: items.get(e.item) }))
+      .filter((x) => x.def?.type === 'loot');
+    for (const a of es)
+      for (const b of es)
+        if (
+          a.def.rarity === b.def.rarity &&
+          b.def.value > a.def.value &&
+          b.e.weight > a.e.weight &&
+          !reasonOf(keep, 'pricier-likelier', id, b.e.item)
+        )
+          err(
+            'pricier-likelier',
+            `${id}: ${b.e.item} (${b.def.value}, weight ${b.e.weight}) above cheaper ${a.e.item} (${a.def.value}, weight ${a.e.weight})`,
+          );
+  }
+
+  // Items kept off a map on purpose, that the map rolls after all.
+  for (const m of maps)
+    for (const item of Object.keys(keep['off-map']?.[m.id] ?? {}))
+      if ((m.itemRolls.get(item) ?? 0) > 0)
+        err(
+          'off-map',
+          `${item}: kept off ${m.id}, but it rolls ${r2(m.itemRolls.get(item))} a raid`,
+        );
+
+  // A container or spot that writes out its own mix: places of one kind name one blend
+  // (content/loot-blends), so they roll alike and can't drift apart (LB-4).
+  for (const m of maps) {
+    const own = m.ownMixes ?? [];
+    if (own.length)
+      err(
+        'own-mix',
+        `${m.id}: ${own.length} containers and spots write out their own mix instead of a blend (${own.slice(0, 4).join(', ')}${own.length > 4 ? ', …' : ''})`,
+      );
+  }
+
+  // An item a container kind can roll that its grid can't hold, turned either way: the
+  // game leaves out what doesn't fit without a word, so the roll is wasted and the report
+  // counts loot nobody finds. Keep big or out-of-place items out of the kind's tables.
+  const fits = (s, g) => (s[0] <= g[0] && s[1] <= g[1]) || (s[1] <= g[0] && s[0] <= g[1]);
+  const misfit = new Map();
+  for (const m of maps)
+    for (const [kind, picked] of m.kindItems) {
+      const grid = world.kinds?.get(kind)?.grid;
+      if (!grid) continue;
+      for (const [item, n] of picked) {
+        const size = items.get(item)?.size;
+        if (n <= 0 || !size || fits(size, grid) || reasonOf(keep, 'fit', kind, item)) continue;
+        if (!misfit.has(kind)) misfit.set(kind, { grid, items: new Map(), maps: new Set() });
+        misfit.get(kind).items.set(item, size);
+        misfit.get(kind).maps.add(m.id);
+      }
+    }
+  for (const [kind, { grid, items: big, maps: on }] of misfit)
+    err(
+      'fit',
+      `${kind} (${grid.join('×')}, ${[...on].join(', ')}): can't hold ${[...big].map(([i, s]) => `${i} ${s.join('×')}`).join(', ')}`,
+    );
+
+  // Warnings. Far from its rarity's median, all live maps together.
+  const total = new Map();
+  for (const m of maps.filter((x) => x.volume))
+    for (const [i, n] of m.itemRolls) total.set(i, (total.get(i) ?? 0) + n);
+  const byRarity = new Map();
+  for (const i of loot) {
+    const n = total.get(i.id) ?? 0;
+    if (n <= 0) continue;
+    if (!byRarity.has(i.rarity)) byRarity.set(i.rarity, []);
+    byRarity.get(i.rarity).push([i.id, n]);
+  }
+  for (const [rarity, list] of byRarity) {
+    if (list.length < 3) continue;
+    const sorted = list.map(([, n]) => n).sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)];
+    for (const [id, n] of list) {
+      const x = n / median;
+      if ((x >= limits.medianHigh || x <= limits.medianLow) && !reasonOf(keep, 'median', id))
+        warn('median', `${id}: ${x.toFixed(2)}× the ${rarity} median (${r2(n)} a raid)`);
+    }
+  }
+
+  // One item taking a big share of a container kind's picks.
+  for (const m of maps.filter((x) => x.volume))
+    for (const [kind, picked] of m.kindItems) {
+      const sum = [...picked.values()].reduce((s, n) => s + n, 0);
+      if (sum < limits.kindMin) continue;
+      for (const [item, n] of picked)
+        if (n / sum >= limits.kindShare && !reasonOf(keep, 'kind-share', kind, item))
+          warn(
+            'kind-share',
+            `${m.id} ${kind}: ${item} is ${Math.round((100 * n) / sum)}% of what it holds`,
+          );
+    }
+
+  // A category's share of a map's loot outside its band.
+  for (const m of maps.filter((x) => x.volume)) {
+    const bands = keep['category-bands']?.[m.id];
+    if (!bands) continue;
+    const share = new Map();
+    let all = 0;
+    for (const [i, n] of m.itemRolls) {
+      const d = items.get(i);
+      if (d?.type !== 'loot' || !d.category) continue;
+      share.set(d.category, (share.get(d.category) ?? 0) + n);
+      all += n;
+    }
+    for (const [cat, band] of Object.entries(bands)) {
+      if (cat === 'reason') continue;
+      const s = all ? (share.get(cat) ?? 0) / all : 0;
+      if (s < band[0] || s > band[1])
+        warn(
+          'category-band',
+          `${m.id}: ${cat} is ${(100 * s).toFixed(1)}% of the loot, outside ${band[0] * 100}–${band[1] * 100}%`,
+        );
+    }
+    for (const cat of share.keys())
+      if (!(cat in bands)) warn('category-band', `${m.id}: ${cat} has no band in the keep file`);
+  }
+
+  // A map's count a raid of a rarity (mythic, legendary) or of one item, outside its band:
+  // how rare the top finds are is set per map, so many spots can't add up to a common jackpot.
+  for (const m of maps.filter((x) => x.volume)) {
+    const targets = keep['rarity-targets']?.[m.id];
+    if (!targets) continue;
+    for (const [what, band] of Object.entries(targets)) {
+      if (what === 'reason') continue;
+      let n = 0;
+      for (const [i, v] of m.itemRolls) {
+        const d = items.get(i);
+        if (i === what || (d?.type === 'loot' && d.rarity === what)) n += v;
+      }
+      if (n < band[0] || n > band[1])
+        warn('rarity-target', `${m.id}: ${what} ${r2(n)} a raid, outside ${band[0]}–${band[1]}`);
+    }
+  }
+
+  // A loot item that only one container or spot on all the live maps can roll.
+  for (const i of loot) {
+    const spots = maps.reduce((s, m) => s + (m.itemMarkers.get(i.id) ?? 0), 0);
+    const bodies = maps.some((m) => m.bodyItems.has(i.id));
+    if (spots === 1 && !bodies && !reasonOf(keep, 'one-spot', i.id))
+      warn('one-spot', `${i.id}: only one container or spot rolls it`);
+  }
+
+  return { errors, warnings };
+}

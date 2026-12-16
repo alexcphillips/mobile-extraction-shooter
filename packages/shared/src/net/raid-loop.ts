@@ -1,5 +1,6 @@
 import type { CompiledMap, CompiledMarker } from '../content/compile';
 import type { EnemyDef, LoadoutDef } from '../content/enemies';
+import type { LootBlends } from '../content/loot-blends';
 import type { ItemDb } from '../content/items';
 import { CollisionWorld } from '../world/collision-world';
 import { NavGrid } from '../nav/nav-grid';
@@ -44,6 +45,7 @@ import { mergeInputs } from './inputs';
 import { newTally, raidResult, type Tally } from './raid-result';
 import { RaidSync } from './raid-sync';
 import type { Patch } from './sync';
+import { hypot } from '../math';
 
 /*
  * One raid as the raid server runs it (docs/coop.md C14), with no Cloudflare in it: the
@@ -61,6 +63,7 @@ export interface RaidContent {
   loadouts: ReadonlyMap<string, LoadoutDef>;
   lootTables: LootTables;
   lootContainers: LootKinds;
+  lootBlends: LootBlends;
 }
 
 /** A player let in by the API: who they are and what they bring, from the database. */
@@ -228,7 +231,7 @@ export function spreadSpawn<S extends { x: number; z: number }>(
 ): S {
   if (!taken.length) return pick(rng, from);
   const near = (s: S): number =>
-    taken.reduce((d, t) => Math.min(d, Math.hypot(t.x - s.x, t.z - s.z)), Infinity);
+    taken.reduce((d, t) => Math.min(d, hypot(t.x - s.x, t.z - s.z)), Infinity);
   const ranked = [...from].sort((a, b) => near(b) - near(a));
   return pick(rng, ranked.slice(0, Math.ceil(ranked.length / 2)));
 }
@@ -320,7 +323,8 @@ export class RaidLoop {
         spawn: s.spawn,
         newest: s.newest,
         used: s.used,
-        tally: s.tally ?? newTally(),
+        // A tally saved before a field was added gets that field's start.
+        tally: { ...newTally(), ...s.tally },
         done: s.done ?? false,
       });
       seat.goneAt = sim.tick;
@@ -426,8 +430,15 @@ export class RaidLoop {
     // Players' spread mixes this in, which no phone knows (weapons.ts shotRng).
     sim.shotSalt = nextInt(sim.rng, 0x7fffffff);
     placeLootContainers(sim, map, content.lootContainers);
-    fillLootContainers(sim, map, content.items, content.lootTables, content.lootContainers);
-    rollLootSpawns(sim, map, content.items, content.lootTables);
+    fillLootContainers(
+      sim,
+      map,
+      content.items,
+      content.lootTables,
+      content.lootContainers,
+      content.lootBlends,
+    );
+    rollLootSpawns(sim, map, content.items, content.lootTables, content.lootBlends);
     startRaid(sim, map, this.seconds);
     for (const s of this.seats.values()) {
       const c = s.character!;
@@ -655,12 +666,14 @@ export class RaidLoop {
     for (const e of sim.events) {
       if (e.type === 'death') {
         const killer = this.byId.get(e.by);
+        const victim = this.byId.get(e.target);
         if (killer && e.target !== e.by) {
           killer.tally.kills++;
           const enemy = sim.entities.find((x) => x.id === e.target)?.look?.type;
           if (enemy) killer.tally.killed.push(e.head ? { enemy, head: true } : { enemy });
+          // A player killed, not one of the killer's own party: the rankings' player kills.
+          if (victim && victim.joiner.group !== killer.joiner.group) killer.tally.players++;
         }
-        const victim = this.byId.get(e.target);
         if (victim) this.finish(victim, 'killed', this.nameOf(e.by));
       } else if (e.type === 'search') {
         const s = this.byId.get(e.by);

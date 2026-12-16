@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "lab-kit",
+  "name": "Lab kit",
+  "about": "A lab coat's pockets: small lab things, a little cash, now and then a key.",
+  "mix": {
+    "tables": {
+      "lab-tech": 1,
+      "keys": 0.06
+    }
+  }
+}

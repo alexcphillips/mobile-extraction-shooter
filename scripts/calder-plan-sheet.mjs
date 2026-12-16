@@ -366,6 +366,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out.replace(/\.png$/, '.svg'), svg);
+await (await import("./heavy-slot.mjs")).heavySlot("calder-plan-sheet");
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width, height } });
 await page.setContent(`<html><body style="margin:0">${svg}</body></html>`);

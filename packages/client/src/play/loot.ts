@@ -18,6 +18,8 @@ import {
   type LootContainer,
   type SearchedLook,
   type SimState,
+  hypot,
+  hypot3,
 } from '@mes/shared';
 
 /**
@@ -78,7 +80,7 @@ export function lootableInReach(
     const dx = g.x - ex;
     const dy = g.y - ey;
     const dz = g.z - ez;
-    const facing = (dx * lx + dy * ly + dz * lz) / Math.hypot(dx, dy, dz);
+    const facing = (dx * lx + dy * ly + dz * lz) / hypot3(dx, dy, dz);
     // Above anything a container or body scores, so aiming at an item takes it.
     if (facing >= GROUND_CONE && facing + 2 > best) {
       best = facing + 2;
@@ -366,7 +368,7 @@ function bodyScore(
   const drop = b.y + 0.2 - ey;
   if (ly >= 0 || drop >= 0) return -Infinity;
   const t = drop / ly;
-  const r = Math.hypot(ex + lx * t - b.x, ez + lz * t - b.z);
+  const r = hypot(ex + lx * t - b.x, ez + lz * t - b.z);
   return r <= BODY_RADIUS ? 1 - (0.5 * r) / BODY_RADIUS : -Infinity;
 }
 
@@ -389,7 +391,7 @@ function containerScore(
   lz: number,
   c: LootContainer,
 ): number {
-  if (Math.hypot(c.x - p.x, c.z - p.z) > LOOT_REACH || Math.abs(c.y - p.y) > LOOT_REACH) {
+  if (hypot(c.x - p.x, c.z - p.z) > LOOT_REACH || Math.abs(c.y - p.y) > LOOT_REACH) {
     return -Infinity;
   }
   const dx = c.x - ex;

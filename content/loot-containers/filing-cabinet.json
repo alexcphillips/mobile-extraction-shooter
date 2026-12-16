@@ -10,5 +10,6 @@
     },
     "empty": 0.5,
     "each": true
-  }
+  },
+  "maxEmpty": 0.1
 }

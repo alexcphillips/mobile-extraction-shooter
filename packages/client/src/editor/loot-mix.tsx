@@ -1,6 +1,6 @@
-import type { LootMix } from '@mes/shared';
+import { resolveMix, type LootMix, type LootRef } from '@mes/shared';
 import { useState } from 'react';
-import { loadLootContainers, loadLootTables } from '../content';
+import { loadLootBlends, loadLootContainers, loadLootTables } from '../content';
 import { Num, Pick } from './fields';
 
 /*
@@ -228,11 +228,107 @@ export function MixFields(props: {
   );
 }
 
+/** A written-out mix, rather than a blend: places should name a blend (LB-4). */
+const OWN = '(own mix)';
+
+/**
+ * Loot as content names it (LB-4): a blend from content/loot-blends, picked from the list
+ * and shown as its share bar, or a mix written out (MixFields). Places name a blend, so
+ * places of one kind roll alike; loot-check flags a written-out mix on a map.
+ */
+export function LootRefFields(props: {
+  value: LootRef;
+  tables: readonly string[];
+  onChange: (ref: LootRef) => void;
+  onDrag?: (mix: LootMix) => void;
+  begin?: () => void;
+  open?: (table: string) => void;
+  single?: boolean;
+}) {
+  const blends = loadLootBlends();
+  const { value } = props;
+  const blend = 'blend' in value ? value.blend : null;
+  const def = blend === null ? undefined : blends.get(blend);
+  const mix = blend === null ? (value as LootMix) : (def?.mix ?? { tables: {} });
+  const ids = [...blends.keys()].sort();
+  return (
+    <>
+      <div className="ed-row">
+        <Pick
+          label="blend"
+          value={blend ?? OWN}
+          options={[...ids, OWN]}
+          onChange={(v) => {
+            if (!v) return;
+            // a blend's mix is where an own mix starts from
+            if (v === OWN) props.onChange(structuredClone(mix));
+            else props.onChange({ blend: v });
+          }}
+        />
+        {blend !== null && (
+          <a
+            href={`/loot-editor?open=loot-blends/${blend}`}
+            target="loot-editor"
+            title={`Open ${blend} in the loot editor`}
+          >
+            ↗
+          </a>
+        )}
+      </div>
+      {blend !== null ? (
+        <>
+          <ShareBar
+            parts={[
+              ...Object.entries(mix.tables).map(([t, w], i) => ({
+                label: t,
+                weight: w,
+                color: partColor(i),
+              })),
+              ...(mix.empty ? [{ label: 'empty', weight: mix.empty, color: EMPTY_COLOR }] : []),
+            ]}
+          />
+          <span className="ed-note">{def ? def.about : `no blend "${blend}"`}</span>
+          {!props.single && (
+            <div
+              className="ed-row"
+              title="How full this place is: the share of picks that come up nothing, 0 to under 1. Blank: the blend's own."
+            >
+              <Num
+                label="empty share"
+                value={'blend' in value ? value.empty : undefined}
+                min={0}
+                placeholder="the blend's"
+                onChange={(v) =>
+                  props.onChange(
+                    v === undefined || v < 0 || v >= 1
+                      ? { blend: blend }
+                      : { blend: blend, empty: v },
+                  )
+                }
+              />
+            </div>
+          )}
+        </>
+      ) : (
+        <MixFields
+          mix={mix}
+          tables={props.tables}
+          onChange={props.onChange}
+          {...(props.onDrag && { onDrag: props.onDrag })}
+          {...(props.begin && { begin: props.begin })}
+          {...(props.open && { open: props.open })}
+          {...(props.single && { single: true })}
+        />
+      )}
+    </>
+  );
+}
+
 /** Where a container's loot comes from, as a map names it. */
 export interface ContainerLootValue {
   container: string;
   lootTable?: string | undefined;
-  mix?: LootMix | undefined;
+  mix?: LootRef | undefined;
 }
 
 /**
@@ -248,7 +344,13 @@ export function ContainerLootFields(props: {
   const tables = [...loadLootTables().keys()].sort();
   const kind = kinds.get(v.container);
   const own = v.mix ?? (v.lootTable !== undefined ? { tables: { [v.lootTable]: 1 } } : null);
-  const describe = (m: LootMix): string =>
+  const blends = loadLootBlends();
+  const describe = (ref: LootRef): string => {
+    const m = resolveMix(ref, blends);
+    const name = 'blend' in ref ? `${ref.blend}: ` : '';
+    return name + describeMix(m);
+  };
+  const describeMix = (m: LootMix): string =>
     [
       ...Object.entries(m.tables).map(([t, w]) => `${t} ${share(w, m)}`),
       ...(m.empty ? [`empty ${share(m.empty, m)}`] : []),
@@ -277,8 +379,8 @@ export function ContainerLootFields(props: {
       </div>
       {own ? (
         <>
-          <MixFields
-            mix={own}
+          <LootRefFields
+            value={own}
             tables={tables}
             onChange={(mix) => props.onChange({ container: v.container, mix })}
           />

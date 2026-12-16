@@ -17,7 +17,7 @@ import { along, box, drawn, prefab } from './mapkit/nodes.mjs';
 import { roomWalls } from './mapkit/rooms.mjs';
 
 /** The cars' and the goods shed's freight, with the odd warehouse robot (looting.md). */
-export const RAIL_FREIGHT = { tables: { 'rail-cargo': 1, 'warehouse-robotics': 0.05 } };
+export const RAIL_FREIGHT = { blend: 'rail-freight' };
 
 const FL = 1;
 const [X0, XM, X1] = [26.5, 37.5, 42.5];

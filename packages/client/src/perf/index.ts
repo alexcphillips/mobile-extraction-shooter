@@ -20,7 +20,9 @@ import { cloneCharacter, loadCharacter } from '../render/character';
 import { Controls } from '../input/controls';
 import type { PerfParams } from './params';
 import { Stats } from '../debug/stats';
+import { FLASH, Flashes } from '../render/flashes';
 import { buildChunks } from '../render/map';
+import { bakedMaterial } from '../render/material';
 import { GRASS, boxShapes, makeBoxes, makeTerrain } from './world';
 
 const SKY = 0x9fb3c8;
@@ -75,7 +77,30 @@ export async function startPerfTest(el: PerfElements, params: PerfParams): Promi
   const boxes = makeBoxes(params.boxes, 1, new HeightGrid(terrainDef));
   const world = new CollisionWorld({ terrain: terrainDef, boxes, ramps: [], ladders: [] });
   const terrain = world.terrain;
-  scene.add(buildChunks(terrainDef, GRASS, boxShapes(boxes, 1)));
+  const chunks = buildChunks(terrainDef, GRASS, boxShapes(boxes, 1));
+  scene.add(chunks);
+  const lit = params.lit || params.shadows > 0 || params.lights > 0;
+  const lighting = lit ? new Lighting(scene, renderer, params) : null;
+  lighting?.light(chunks, false);
+  // LT-4: the raid's materials, and flashes held on round the spawn.
+  const flashes = params.flashes === null ? null : new Flashes(world);
+  if (flashes) {
+    const raid = bakedMaterial({ world: true });
+    chunks.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      o.material = raid;
+      const n = o.geometry.getAttribute('position').count;
+      o.geometry.setAttribute(
+        'bake',
+        new THREE.BufferAttribute(new Uint8Array(n).fill(255), 1, true),
+      );
+    });
+    for (let i = 0; i < params.flashes!; i++) {
+      const a = (i / 4) * Math.PI * 2;
+      const kind = { ...FLASH.explosion, ms: 1e12 };
+      flashes.add(0, Math.cos(a) * 6, 1.4, Math.sin(a) * 6, kind);
+    }
+  }
 
   const r = createRng(2);
   const rng = (): number => nextFloat(r);
@@ -109,6 +134,7 @@ export async function startPerfTest(el: PerfElements, params: PerfParams): Promi
     const run = template.clips.get('Jog_Fwd_Loop');
     for (let i = 0; i < params.chars; i++) {
       const object = cloneCharacter(template).root;
+      lighting?.light(object, true);
       const mixer = new THREE.AnimationMixer(object);
       const running = i % 3 === 0;
       const clip = running ? run : walk;
@@ -144,7 +170,11 @@ export async function startPerfTest(el: PerfElements, params: PerfParams): Promi
   const stats = new Stats(
     el.stats,
     renderer,
-    `boxes ${params.boxes}  chars ${wanderers.length} (${charTris} tris each)  rays/tick ${raysPerTick}  fog ${params.fogFar}  aa ${params.antialias ? 'on' : 'off'}`,
+    `boxes ${params.boxes}  chars ${wanderers.length} (${charTris} tris each)  rays/tick ${raysPerTick}  fog ${params.fogFar}  aa ${params.antialias ? 'on' : 'off'}` +
+      (lit
+        ? `\nlit  shadows ${params.shadows ? `${params.shadows} over ${params.shadowArea} m` : 'off'}  lights ${params.lights}`
+        : '') +
+      (flashes ? `\nraid materials  flashes ${params.flashes}` : ''),
     () =>
       `aim ${aimDist === Infinity ? '—' : `${aimDist.toFixed(1)} m`}  seen by ${seenBy}/${wanderers.length}  rays ${rayCount}\n` +
       `${player.mode}${player.height < 1.79 ? ' crouched' : ''}  y ${player.y.toFixed(2)}  ` +
@@ -247,6 +277,8 @@ export async function startPerfTest(el: PerfElements, params: PerfParams): Promi
       w.mixer.update(dt);
     }
 
+    lighting?.follow(camera.position, dt);
+    flashes?.update(1, camera.position);
     renderer.render(scene, camera);
   }
 
@@ -278,4 +310,76 @@ export async function startPerfTest(el: PerfElements, params: PerfParams): Promi
     render(alpha, dtMs / 1000);
     stats.frame(time, dtMs, performance.now() - t0);
   });
+}
+
+/** The sun's direction in the perf scene, toward the light. */
+const SUN = new THREE.Vector3(0.5, 0.8, 0.3).normalize();
+/** How far from the player the point lights circle, and how far each reaches (meters). */
+const LIGHT_RING = 10;
+const LIGHT_REACH = 12;
+
+/**
+ * LT-3's real-time light, to measure before deciding on it: three's lit material, a sun
+ * that can cast a shadow map over a small area round the player, and a fixed pool of point
+ * lights. The pool is made once and never changes size, so shaders never recompile; every
+ * light stays on, the worst case. The look isn't the game's (the colors are already shaded),
+ * only the cost is.
+ */
+class Lighting {
+  private readonly material = new THREE.MeshLambertMaterial({ vertexColors: true });
+  private readonly sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  private readonly points: THREE.PointLight[] = [];
+  private readonly shadows: boolean;
+  private t = 0;
+
+  constructor(scene: THREE.Scene, renderer: THREE.WebGLRenderer, params: PerfParams) {
+    this.shadows = params.shadows > 0;
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    scene.add(this.sun, this.sun.target);
+    if (this.shadows) {
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+      this.sun.castShadow = true;
+      this.sun.shadow.mapSize.set(params.shadows, params.shadows);
+      const c = this.sun.shadow.camera;
+      c.left = c.bottom = -params.shadowArea;
+      c.right = c.top = params.shadowArea;
+      c.near = 1;
+      c.far = 200;
+      c.updateProjectionMatrix();
+    }
+    for (let i = 0; i < params.lights; i++) {
+      const p = new THREE.PointLight(0xffd36b, 3, LIGHT_REACH, 2);
+      this.points.push(p);
+      scene.add(p);
+    }
+  }
+
+  /** Puts three's lit material on everything under root; casting and taking shadows. */
+  light(root: THREE.Object3D, skinned: boolean): void {
+    const material = skinned ? this.material.clone() : this.material;
+    root.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      if (!o.geometry.getAttribute('normal')) o.geometry.computeVertexNormals();
+      o.material = material;
+      o.castShadow = this.shadows;
+      o.receiveShadow = this.shadows;
+    });
+  }
+
+  /** Each frame: the sun's shadow area on the player, the point lights circling them. */
+  follow(at: THREE.Vector3, dt: number): void {
+    this.t += dt;
+    this.sun.target.position.copy(at);
+    this.sun.position.copy(at).addScaledVector(SUN, 100);
+    const n = this.points.length;
+    for (let i = 0; i < n; i++) {
+      const a = this.t * 0.7 + (i / n) * Math.PI * 2;
+      this.points[i]!.position.set(
+        at.x + Math.cos(a) * LIGHT_RING,
+        at.y + 0.5,
+        at.z + Math.sin(a) * LIGHT_RING,
+      );
+    }
+  }
 }

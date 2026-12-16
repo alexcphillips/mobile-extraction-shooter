@@ -33,6 +33,8 @@ export const PLATING_TO_SKELETON: Readonly<Record<BodyBone, SkeletonBone>> = {
   upperChest: 'chest',
   neck: 'neck',
   head: 'head',
+  clavicleL: 'clavicleL',
+  clavicleR: 'clavicleR',
   upperArmL: 'upperArmL',
   upperArmR: 'upperArmR',
   forearmL: 'forearmL',
@@ -140,6 +142,9 @@ export function bodyGeometry(
   outfit: Outfit,
   gear: WornGear,
   items: ItemDb,
+  held: readonly ModelShape[] | null = null,
+  /** The held gun's fitted magazine: held[from, to), which rides the magazine bone (CH-6a). */
+  mag: { from: number; to: number } | null = null,
 ): THREE.BufferGeometry {
   const helmet = gear.helmet ? itemDef(items, gear.helmet) : null;
   const hidesHead = helmet?.type === 'armor' && !!helmet.hidesHead;
@@ -165,6 +170,16 @@ export function bodyGeometry(
           bone: w.bone ? skeleton.index[w.bone] : skeleton.mounts[MOUNT_OF[slot]],
         });
   }
+  // A gun or knife in the hands rides the weapon bone, after the skeleton's (BodyMesh), so
+  // the body and what it holds are one draw.
+  // Its magazine rides its own bone, after the weapon's, so a reload can take it out.
+  if (held && mag) {
+    pieces.push({
+      shapes: [...held.slice(0, mag.from), ...held.slice(mag.to)],
+      bone: skeleton.count,
+    });
+    pieces.push({ shapes: held.slice(mag.from, mag.to), bone: skeleton.count + 1 });
+  } else if (held) pieces.push({ shapes: [...held], bone: skeleton.count });
 
   const built = pieces.map((p) => {
     const b = new TriangleBuilder(false);
@@ -206,9 +221,47 @@ export function bodyGeometry(
  * its children, each set to the pose's world matrix (character frame), with the inverse
  * bind the rest position, so the GPU applies the pose's skin matrices.
  */
+const inHand = new Map<string, THREE.BufferGeometry | null>();
+
+/**
+ * An item's model as the left hand holds it in a med action (CH-6b): on the palm, its
+ * underside at the origin. Shared by every body, built once per item; null if the item has no model.
+ */
+export function itemInHandGeometry(items: ItemDb, id: string): THREE.BufferGeometry | null {
+  let g = inHand.get(id);
+  if (g !== undefined) return g;
+  const model = itemDef(items, id).model;
+  if (model) {
+    const b = new TriangleBuilder(false);
+    for (const shape of modelShapes(model)) b.shape(shape);
+    g = b.build();
+    // Item models stand any way up, so lay it by its size: its thinnest side against the
+    // palm (y), its longest along the fingers (x).
+    const size = (): THREE.Vector3 => {
+      g!.computeBoundingBox();
+      return g!.boundingBox!.getSize(new THREE.Vector3());
+    };
+    let d = size();
+    if (d.z < d.y && d.z <= d.x) g.rotateX(Math.PI / 2);
+    else if (d.x < d.y && d.x < d.z) g.rotateZ(Math.PI / 2);
+    d = size();
+    if (d.z > d.x) g.rotateY(Math.PI / 2);
+    // Its underside's middle at the origin, the rest on the palm's side (−y: the rest hand
+    // is palm down).
+    size();
+    const box = g.boundingBox!;
+    g.translate(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
+    g.rotateX(Math.PI);
+  } else g = null;
+  inHand.set(id, g);
+  return g;
+}
+
 export class BodyMesh {
   readonly mesh: THREE.SkinnedMesh;
   private readonly bones: THREE.Bone[];
+  /** The item in the left hand during a med action (CH-6b): its own draw while shown. */
+  private readonly item: THREE.Mesh;
 
   constructor(geometry: THREE.BufferGeometry, skeleton: Skeleton, material = characterMaterial()) {
     this.mesh = new THREE.SkinnedMesh(geometry, material);
@@ -224,7 +277,24 @@ export class BodyMesh {
         new THREE.Matrix4().makeTranslation(-r[i * 3]!, -r[i * 3 + 1]!, -r[i * 3 + 2]!),
       );
     }
+    // The weapon bone (bodyGeometry's held gun), last: its matrix is the pose's weapon matrix,
+    // the gun's frame, so it binds at the origin.
+    const weapon = new THREE.Bone();
+    weapon.matrixAutoUpdate = false;
+    this.mesh.add(weapon);
+    this.bones.push(weapon);
+    inverses.push(new THREE.Matrix4());
+    // The magazine bone (CH-6a): the held gun's magazine, in the gun's frame as the gun is.
+    const magazine = new THREE.Bone();
+    magazine.matrixAutoUpdate = false;
+    this.mesh.add(magazine);
+    this.bones.push(magazine);
+    inverses.push(new THREE.Matrix4());
     this.mesh.bind(new THREE.Skeleton(this.bones, inverses), new THREE.Matrix4());
+    this.item = new THREE.Mesh(undefined, material);
+    this.item.matrixAutoUpdate = false;
+    this.item.visible = false;
+    this.mesh.add(this.item);
     // Poses move it far from its rest bounds, so cull by a sphere round the whole body.
     this.mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.9, 0), 1.6);
     this.mesh.frustumCulled = true;
@@ -232,10 +302,31 @@ export class BodyMesh {
 
   /** Shows a pose (call after the pose's update()). */
   pose(pose: Pose): void {
-    for (let i = 0; i < this.bones.length; i++) {
+    const n = this.bones.length - 2;
+    for (let i = 0; i < n; i++) {
       const bone = this.bones[i]!;
       bone.matrix.fromArray(pose.world, i * 16);
       bone.matrixWorldNeedsUpdate = true;
     }
+    const weapon = this.bones[n]!;
+    weapon.matrix.fromArray(pose.weapon);
+    weapon.matrixWorldNeedsUpdate = true;
+    const magazine = this.bones[n + 1]!;
+    magazine.matrix.fromArray(pose.ownMagazine ? pose.magazine : pose.weapon);
+    magazine.matrixWorldNeedsUpdate = true;
+    this.item.visible = pose.showItem && !!this.itemShown;
+    if (this.item.visible) {
+      this.item.matrix.fromArray(pose.item);
+      this.item.matrixWorldNeedsUpdate = true;
+    }
+  }
+
+  private itemShown: THREE.BufferGeometry | null = null;
+
+  /** The item a med action shows in the hand (itemInHandGeometry), or null for none. */
+  setItem(geometry: THREE.BufferGeometry | null): void {
+    if (geometry === this.itemShown) return;
+    this.itemShown = geometry;
+    if (geometry) this.item.geometry = geometry;
   }
 }

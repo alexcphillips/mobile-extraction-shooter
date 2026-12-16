@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "electrician",
+  "name": "Electrician",
+  "about": "An electrician's cabinet or bench.",
+  "mix": {
+    "tables": {
+      "electrical": 1,
+      "hand-tools": 0.6,
+      "machine-parts": 0.4
+    },
+    "each": true
+  }
+}

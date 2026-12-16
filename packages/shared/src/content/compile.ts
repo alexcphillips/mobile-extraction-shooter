@@ -14,7 +14,8 @@ import { ContentError } from './format';
 import { loftRing } from './hull';
 import { wallPieces } from './walls';
 import { DEFAULT_CLIFF_COLOR } from './schema';
-import type { LootMix, MapFile, MapNode, MapZone, PrefabFile } from './schema';
+import type { LootRef, MapFile, MapLight, MapNode, MapZone, PrefabFile } from './schema';
+import { hypot } from '../math';
 
 /*
  * Flattens a map and the prefabs it places into plain data: the collision WorldDef for
@@ -275,7 +276,8 @@ export interface CompiledRoad {
 export interface CompiledMap {
   id: string;
   name: string;
-  environment: { sky: number; fogNear: number; fogFar: number };
+  /** `light` as in the map's file; the client's default when left out. */
+  environment: { sky: number; fogNear: number; fogFar: number; light?: MapLight | undefined };
   terrainColor: number;
   /** The ground too steep to walk. */
   cliffColor: number;
@@ -751,20 +753,23 @@ class Compiler {
         if (landmark) this.node(node, f, scope, id, stack, { ...DRAW_ONLY, shapes: landmark });
         this.node(node, f, scope, id, stack, sink);
       }
-      // A placed prefab that holds one container of its own, given loot: the placement's
-      // loot replaces that container's (2026-11-17), so a footlocker or a tool chest can
-      // roll a place's own tables and keep its searched look.
-      const held =
+      // A placed prefab that holds containers of its own, all of one kind, given loot: the
+      // placement's loot replaces each one's (2026-11-17), so a footlocker, a tool chest or a
+      // filing cabinet's drawers can roll a place's own tables and keep their searched look.
+      const held = (
         node.type === 'prefab' && 'loot' in node && node.loot && out.markers
           ? out.markers.slice(markers).filter((m) => m.type === 'lootContainer')
-          : [];
-      if (held.length === 1 && 'loot' in node && node.loot && !node.loot.searched) {
-        const m = held[0] as Extract<CompiledMarker, { type: 'lootContainer' }>;
-        m.container = node.loot.container;
-        if (node.loot.lootTable === undefined) delete m.lootTable;
-        else m.lootTable = node.loot.lootTable;
-        if (node.loot.mix === undefined) delete m.mix;
-        else m.mix = node.loot.mix;
+          : []
+      ) as Extract<CompiledMarker, { type: 'lootContainer' }>[];
+      const oneKind = held.length > 0 && held.every((m) => m.container === held[0]!.container);
+      if (oneKind && 'loot' in node && node.loot && !node.loot.searched) {
+        for (const m of held) {
+          m.container = node.loot.container;
+          if (node.loot.lootTable === undefined) delete m.lootTable;
+          else m.lootTable = node.loot.lootTable;
+          if (node.loot.mix === undefined) delete m.mix;
+          else m.mix = node.loot.mix;
+        }
       } else if ('loot' in node && node.loot) {
         const [x, y, z] = place(f, node.pos);
         // A box or cylinder tilts on its own, about its center: its look stays upright.
@@ -816,7 +821,7 @@ class Compiler {
     const solids: number[] = [];
     for (let k = first; k < out.boxes.length; k++) {
       const b = out.boxes[k]!;
-      const r = Math.hypot(b.hx, b.hz);
+      const r = hypot(b.hx, b.hz);
       x0 = Math.min(x0, b.x - r);
       x1 = Math.max(x1, b.x + r);
       z0 = Math.min(z0, b.z - r);
@@ -842,7 +847,7 @@ class Compiler {
    * lootContainer marker at the middle of the base of their bounds, in the node's yaw.
    */
   private container(
-    loot: { container: string; lootTable?: string | undefined; mix?: LootMix | undefined },
+    loot: { container: string; lootTable?: string | undefined; mix?: LootRef | undefined },
     path: string,
     yaw: number,
     first: number,
@@ -1679,7 +1684,7 @@ function tiltedBox(at: Vec3, r: Mat3, yaw: number, hx: number, hy: number, hz: n
 function tiltedSolid(at: Vec3, r: Mat3, yaw: number, hx: number, hy: number, hz: number): BoxDef[] {
   const box = tiltedBox(at, r, yaw, hx, hy, hz);
   const slope = box.slope;
-  if (!slope || Math.hypot(slope.topX, slope.topZ) < STEEP) return [box];
+  if (!slope || hypot(slope.topX, slope.topZ) < STEEP) return [box];
   const alongX = Math.abs(slope.topX) > Math.abs(slope.topZ);
   const rise = alongX ? slope.topX : slope.topZ;
   const across = alongX ? Math.abs(slope.topZ) * box.hz : Math.abs(slope.topX) * box.hx;
@@ -1717,7 +1722,7 @@ function tiltedWedge(at: Vec3, r: Mat3, yaw: number, hx: number, hy: number, hz:
   const box = tiltedBox(at, r, yaw, hx, hy, hz);
   const up: Vec3 = [r[1], r[4], r[7]];
   const top = turned(r, [0, hz, -hy]);
-  if (up[1] < MIN_UP || top[1] < MIN_UP * Math.hypot(hy, hz)) return box;
+  if (up[1] < MIN_UP || top[1] < MIN_UP * hypot(hy, hz)) return box;
   const [e, g] = footprintAxes(yaw);
   const [topX, topZ] = rise(top, e, g);
   const [underX, underZ] = rise(up, e, g);

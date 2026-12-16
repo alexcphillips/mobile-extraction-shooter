@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "pub-table",
+  "name": "Pub table",
+  "about": "A pub or diner table: drinks, food, what people left.",
+  "mix": {
+    "tables": {
+      "bar": 1,
+      "groceries": 0.6,
+      "personal-kit": 0.4
+    },
+    "each": true
+  }
+}

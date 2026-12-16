@@ -2,5 +2,6 @@
   "formatVersion": 1,
   "id": "desk",
   "name": "Desk",
-  "grid": [4, 3]
+  "grid": [4, 3],
+  "maxEmpty": 0.1
 }

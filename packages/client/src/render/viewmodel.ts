@@ -4,6 +4,7 @@ import {
   type Outfit,
   type ModelShape,
   type WeaponState,
+  hypot3,
 } from '@mes/shared';
 import * as THREE from 'three';
 import { DEFAULT_OUTFIT } from './character';
@@ -23,7 +24,7 @@ function limb(
   const dx = to[0]! - from[0]!;
   const dy = to[1]! - from[1]!;
   const dz = to[2]! - from[2]!;
-  const len = Math.hypot(dx, dy, dz);
+  const len = hypot3(dx, dy, dz);
   return {
     kind: 'box',
     x: (from[0]! + to[0]!) / 2,
@@ -187,6 +188,23 @@ export class Viewmodel {
     this.pointing.add(this.gun);
     this.holder.add(this.pointing);
     this.scene.add(this.holder);
+  }
+
+  /**
+   * How dark the gun and hands are drawn, 0–1, from where the camera stands (LT-2b:
+   * StandingLight), so they're as dark as the room. The flash stays bright.
+   */
+  shade(v: number): void {
+    // each in turn, not over an array: it runs every frame
+    (this.model.material as THREE.MeshBasicMaterial).color.setScalar(v);
+    (this.scopedModel.material as THREE.MeshBasicMaterial).color.setScalar(v);
+    (this.checkModel.material as THREE.MeshBasicMaterial).color.setScalar(v);
+    (this.magModel.material as THREE.MeshBasicMaterial).color.setScalar(v);
+  }
+
+  /** Whether a shot now is through a suppressor (a dimmer flash, LT-4). */
+  get suppressedShot(): boolean {
+    return this.suppressed;
   }
 
   /** Shows the gun and its attachments, rebuilding the model only when they change. */

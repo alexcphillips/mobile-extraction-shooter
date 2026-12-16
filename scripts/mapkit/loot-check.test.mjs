@@ -1,0 +1,142 @@
+// Each of loot-check's errors fires on a made-up world built to break it, a clean world
+// passes, and a keep entry with a reason silences it (LB-1).
+import { describe, expect, it } from 'vitest';
+import { checkLoot } from './loot-check.mjs';
+
+const LIMITS = {
+  oftenRolls: 3,
+  fewItems: 8,
+  medianHigh: 2.5,
+  medianLow: 0.25,
+  kindShare: 0.4,
+  kindMin: 1,
+};
+const loot = (id, rarity, value, category = 'Household') => ({
+  id,
+  type: 'loot',
+  rarity,
+  value,
+  category,
+});
+const ids = (n, p = 'i') => Array.from({ length: n }, (_, k) => `${p}${k}`);
+
+/** Ten cheap commons in one big table, rolled by one map: nothing wrong. */
+function world() {
+  const items = new Map(ids(10).map((id, k) => [id, loot(id, 'common', 300 + k)]));
+  const tables = new Map([
+    ['big', { id: 'big', items: ids(10).map((item, k) => ({ item, weight: 10 - k })) }],
+  ]);
+  const map = {
+    id: 'm',
+    volume: true,
+    itemRolls: new Map(ids(10).map((id) => [id, 1])),
+    tableRolls: new Map([['big', 10]]),
+    kindItems: new Map(),
+    itemMarkers: new Map(ids(10).map((id) => [id, 5])),
+    bodyItems: new Set(),
+  };
+  return { items, tables, maps: [map] };
+}
+const codes = (r) => r.errors.map((e) => e.code);
+
+describe('loot-check', () => {
+  it('passes a clean world', () => {
+    const r = checkLoot(world(), {}, LIMITS);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
+  });
+
+  it('errs on a loot item no table holds', () => {
+    const w = world();
+    w.items.set('lost', loot('lost', 'common', 500));
+    expect(codes(checkLoot(w, {}, LIMITS))).toEqual(['no-table']);
+    expect(codes(checkLoot(w, { 'no-table': { lost: 'vendor only' } }, LIMITS))).toEqual([]);
+  });
+
+  it("errs on an item too big for a container kind's grid either way round", () => {
+    const w = world();
+    w.items.set('i0', { ...w.items.get('i0'), size: [3, 1] }); // fits a 1×3 turned
+    w.items.set('i1', { ...w.items.get('i1'), size: [2, 2] }); // fits nothing 1 wide
+    w.maps[0].kindItems.set(
+      'coat',
+      new Map([
+        ['i0', 0.5],
+        ['i1', 0.5],
+      ]),
+    );
+    w.kinds = new Map([['coat', { id: 'coat', grid: [1, 3] }]]);
+    const r = checkLoot(w, {}, LIMITS);
+    expect(codes(r)).toEqual(['fit']);
+    expect(r.errors[0].msg).toContain('i1 2×2');
+    expect(r.errors[0].msg).not.toContain('i0');
+    expect(
+      codes(checkLoot(w, { fit: { coat: { i1: 'drawn bigger than it is' } } }, LIMITS)),
+    ).toEqual([]);
+  });
+
+  it('errs on an item in a table no map rolls, and on that table', () => {
+    const w = world();
+    w.items.set('shelved', loot('shelved', 'rare', 5000));
+    w.tables.set('shelf', { id: 'shelf', items: [{ item: 'shelved', weight: 1 }] });
+    expect(codes(checkLoot(w, {}, LIMITS)).sort()).toEqual(['never-rolled', 'unrolled-table']);
+  });
+
+  it('errs on a table rolled often with too few items', () => {
+    const w = world();
+    w.tables.set('fridge', { id: 'fridge', items: ids(3).map((item) => ({ item, weight: 1 })) });
+    w.maps[0].tableRolls.set('fridge', 3);
+    expect(codes(checkLoot(w, {}, LIMITS))).toEqual(['few-items']);
+    // rolled less often, it's fine
+    w.maps[0].tableRolls.set('fridge', 2.9);
+    expect(codes(checkLoot(w, {}, LIMITS))).toEqual([]);
+  });
+
+  it('errs on a pricier item weighted above a cheaper one of its rarity', () => {
+    const w = world();
+    w.tables.get('big').items[9].weight = 20; // i9 is the priciest
+    const r = checkLoot(w, {}, LIMITS);
+    expect(new Set(codes(r))).toEqual(new Set(['pricier-likelier']));
+    // across rarities nothing is implied
+    w.items.set('i9', loot('i9', 'uncommon', 2000));
+    expect(codes(checkLoot(w, {}, LIMITS))).toEqual([]);
+  });
+
+  it('leaves gear out of the weight rule', () => {
+    const w = world();
+    w.items.set('i9', { id: 'i9', type: 'ammo', rarity: 'common', value: 9999 });
+    w.tables.get('big').items[9].weight = 20;
+    expect(codes(checkLoot(w, {}, LIMITS))).toEqual([]);
+  });
+
+  it('errs on a map whose containers or spots write out their own mix', () => {
+    const w = world();
+    w.maps[0].ownMixes = ['desk-1'];
+    expect(codes(checkLoot(w, {}, LIMITS))).toEqual(['own-mix']);
+  });
+
+  it('errs when a map rolls an item kept off it', () => {
+    const keep = { 'off-map': { m: { i0: 'not in a town' } } };
+    expect(codes(checkLoot(world(), keep, LIMITS))).toEqual(['off-map']);
+  });
+
+  it('warns on an item far from its rarity median, a box with one item, a category off its band, one spot', () => {
+    const w = world();
+    w.maps[0].itemRolls.set('i0', 5); // 5x the median
+    w.maps[0].kindItems.set(
+      'crate',
+      new Map([
+        ['i1', 3],
+        ['i2', 1],
+      ]),
+    );
+    w.maps[0].itemMarkers.set('i3', 1);
+    const keep = {
+      'category-bands': { m: { Household: [0, 0.5] } },
+      'rarity-targets': { m: { common: [0, 1] } },
+    };
+    const warned = checkLoot(w, keep, LIMITS).warnings.map((x) => x.code);
+    expect(new Set(warned)).toEqual(
+      new Set(['median', 'kind-share', 'category-band', 'rarity-target', 'one-spot']),
+    );
+  });
+});

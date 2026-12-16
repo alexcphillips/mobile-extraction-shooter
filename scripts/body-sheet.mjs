@@ -5,8 +5,9 @@
 // (items that share a model are checked once). Needs
 // `npm run dev` (Vite on 5180).
 //
-//   node scripts/body-sheet.mjs [--top 8] [--poses T,down,rAim] [--kits "armor=police-vest;rig="]
+//   node scripts/body-sheet.mjs [--top 8] [--poses T,down,rAim,walk@0.25] [--kits "armor=police-vest;rig="]
 //                               [--outfit scav-2] [--out body-sheet.png] [--base <url>]
+// --poses takes a clip at a part of its length too (walk@0.25, CH-4a): shown, not scored.
 // --kits replaces the picked kits: each is test-kit slots changed, `;` between kits (an
 // empty id takes the slot off). --top 0 shows only bare and the test kit.
 import { spawn } from 'node:child_process';
@@ -52,8 +53,14 @@ if (opt.outfit) {
   outfit = def.outfits?.[Number(n ?? 1) - 1];
   if (!outfit) throw new Error(`${opt.outfit}: no such outfit`);
 }
-const poses = opt.poses ? ts.FIT_POSES.filter((p) => opt.poses.includes(p.name)) : ts.FIT_POSES;
-if (!poses.length) throw new Error(`no such poses: ${opt.poses}`);
+// A clip at a part of its length (walk@0.25) is shown but not scored: the fit poses pick
+// the kits (all of them when only clips are asked for).
+const clipPoses = (opt.poses ?? []).filter((p) => p.includes('@'));
+const fitPoses = opt.poses ? ts.FIT_POSES.filter((p) => opt.poses.includes(p.name)) : ts.FIT_POSES;
+if (opt.poses && fitPoses.length + clipPoses.length < opt.poses.length)
+  throw new Error(`no such poses: ${opt.poses}`);
+const poses = fitPoses.length ? fitPoses : ts.FIT_POSES;
+const shownPoses = opt.poses ? opt.poses.length : ts.FIT_POSES.length;
 
 /**
  * The worst fit of a kit's gear (not the bare chest's), as cm and words. With `focus` (an
@@ -194,9 +201,10 @@ const query = new URLSearchParams({
 });
 if (opt.poses) query.set('poses', opt.poses.join(','));
 if (opt.outfit) query.set('outfit', opt.outfit);
+await (await import('./heavy-slot.mjs')).heavySlot('body-sheet');
 const browser = await chromium.launch();
 const page = await browser.newPage({
-  viewport: { width: 200 + poses.length * 210, height: 24 + shown.length * 200 },
+  viewport: { width: 200 + shownPoses * 210, height: 24 + shown.length * 200 },
 });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));

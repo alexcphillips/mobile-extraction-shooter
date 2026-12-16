@@ -1,0 +1,124 @@
+{
+  "formatVersion": 1,
+  "id": "vault",
+  "name": "Vault",
+  "rolls": [2, 3],
+  "items": [
+    {
+      "item": "ornate-teacup",
+      "weight": 2.1
+    },
+    {
+      "item": "crystal-swan-ornament",
+      "weight": 2
+    },
+    {
+      "item": "signed-diplomatic-letter",
+      "weight": 2
+    },
+    {
+      "item": "antique-chess-set",
+      "weight": 1.9
+    },
+    {
+      "item": "sealed-government-decree",
+      "weight": 1.8
+    },
+    {
+      "item": "nuclear-research-files",
+      "weight": 1.8
+    },
+    {
+      "item": "porcelain-koi-fish",
+      "weight": 1.8
+    },
+    {
+      "item": "apache-helicopter-model",
+      "weight": 1.6
+    },
+    {
+      "item": "historical-manuscript",
+      "weight": 7.8
+    },
+    {
+      "item": "marine-compass",
+      "weight": 7.1
+    },
+    {
+      "item": "radar-system-designs",
+      "weight": 6.7
+    },
+    {
+      "item": "weapons-development-files",
+      "weight": 6.7
+    },
+    {
+      "item": "malachite-money-frog",
+      "weight": 6
+    },
+    {
+      "item": "ruby-ring",
+      "weight": 5.7
+    },
+    {
+      "item": "gold-watch",
+      "weight": 5.1
+    },
+    {
+      "item": "executive-blackmail-file",
+      "weight": 4.8
+    },
+    {
+      "item": "royal-heirloom-tiara",
+      "weight": 4.7
+    },
+    {
+      "item": "experimental-drug-formula",
+      "weight": 4.6
+    },
+    {
+      "item": "nuclear-facility-schematics",
+      "weight": 4.6
+    },
+    {
+      "item": "strategic-defense-plans",
+      "weight": 4.3
+    },
+    {
+      "item": "marble-toad-sculpture",
+      "weight": 4.1
+    },
+    {
+      "item": "bearer-bonds",
+      "weight": 4.1
+    },
+    {
+      "item": "diamond-necklace",
+      "weight": 3.8
+    },
+    {
+      "item": "mantel-clock",
+      "weight": 3.8
+    },
+    {
+      "item": "gold-bar",
+      "weight": 0.165
+    },
+    {
+      "item": "jade-dragon",
+      "weight": 0.14
+    },
+    {
+      "item": "project-nightfall-archive",
+      "weight": 0.1
+    },
+    {
+      "item": "global-surveillance-database",
+      "weight": 0.1
+    },
+    {
+      "item": "nuclear-launch-protocols",
+      "weight": 0.095
+    }
+  ]
+}

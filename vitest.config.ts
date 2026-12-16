@@ -1,4 +1,8 @@
 import { defineConfig } from 'vitest/config';
+import { vitestSlot } from './scripts/heavy-slot.mjs';
+
+// A one-off run waits for one of the Mac's shared heavy-work slots (scripts/heavy-slot.mjs).
+await vitestSlot();
 
 // Two workers per run: several sessions often test at once on an 8 GB Mac, and the default
 // (cores - 1 per run) filled memory and swapped. Projects don't inherit the root's maxWorkers,

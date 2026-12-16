@@ -38,6 +38,7 @@ for (let i = 0; i < args.length; i++) {
 }
 if (!opt.views.length) opt.views = ['3D', 'side'];
 
+await (await import("./heavy-slot.mjs")).heavySlot("item-shot");
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
 const errors = [];

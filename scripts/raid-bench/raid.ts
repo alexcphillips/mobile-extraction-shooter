@@ -26,6 +26,7 @@ import {
   type EnemyDef,
   type ItemDb,
   type LoadoutDef,
+  type LootBlends,
   type LootKinds,
   type LootTables,
   type PatrolDef,
@@ -42,6 +43,7 @@ export interface Content {
   loadouts: ReadonlyMap<string, LoadoutDef>;
   lootTables: LootTables;
   lootContainers: LootKinds;
+  lootBlends: LootBlends;
 }
 
 export interface Raid {
@@ -72,7 +74,14 @@ export function setupRaid(
   players: number,
   fullAt?: number,
 ): Raid {
-  const { items, enemies: types, loadouts, lootTables: tables, lootContainers: kinds } = content;
+  const {
+    items,
+    enemies: types,
+    loadouts,
+    lootTables: tables,
+    lootContainers: kinds,
+    lootBlends: blends,
+  } = content;
   const patrols = new Map<string, PatrolDef>((map.patrols ?? []).map((p) => [p.id, p]));
   const world = new CollisionWorld(map.world);
   const bake = readNavBake(navBytes);
@@ -101,8 +110,8 @@ export function setupRaid(
     out.push(c);
   }
   placeLootContainers(sim, map, kinds);
-  fillLootContainers(sim, map, items, tables, kinds);
-  rollLootSpawns(sim, map, items, tables);
+  fillLootContainers(sim, map, items, tables, kinds, blends);
+  rollLootSpawns(sim, map, items, tables, blends);
   startRaid(sim, map, 60 * 60);
   for (let i = 0; i < out.length; i++) openExtractions(sim, out[i]!, at(i));
   const enemies = startEnemies(sim, world, map, items, { types, loadouts, tables, patrols }).length;

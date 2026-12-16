@@ -9,5 +9,6 @@
       "intel": 0.25
     },
     "each": true
-  }
+  },
+  "maxEmpty": 0.1
 }

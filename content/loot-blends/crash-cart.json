@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "crash-cart",
+  "name": "Crash cart",
+  "about": "A hospital or sick bay's crash cart: emergency kit and medicine.",
+  "mix": {
+    "tables": {
+      "medical": 0.6,
+      "crash-cart": 0.5
+    },
+    "each": true
+  }
+}

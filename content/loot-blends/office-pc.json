@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "office-pc",
+  "name": "Office computer",
+  "about": "An office computer or a plain server.",
+  "mix": {
+    "tables": {
+      "electronics": 0.2,
+      "computer-parts-basic": 1
+    },
+    "each": true
+  }
+}

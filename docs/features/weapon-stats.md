@@ -59,6 +59,7 @@ Shown on every gun and part, in this order:
 
 ## Decisions
 
+- **No suppression effects** *(user's call)*: near misses don't blur or muffle the view or sound.
 - **Points over multipliers**: a percentage per part can't be compared at a glance or added up on a phone card. Points add up, so the bar shows the gun as built, and the clamp keeps stacking in bounds. On a same-share curve, points stack exactly as multipliers did; the gain is readability, not less compounding.
 - **Same share per point over linear curves**: guns' values are many times apart, so a fixed amount per point would barely touch a heavy gun and swamp a light one.
 - **Handling is kept rather than split into its parts** *(user's call)*: one setting to tune instead of four per part across every attachment, and one bar on the card. Item details list what it works out to (seconds, %).

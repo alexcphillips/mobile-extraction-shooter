@@ -1,6 +1,7 @@
 import { TICK_SECONDS } from '../tick';
 import type { CollisionWorld } from '../world/collision-world';
 import type { Character, EntityId, SimState } from './state';
+import { unset } from './unset';
 import { touchDoor } from './touched';
 
 /*
@@ -77,7 +78,7 @@ export function holdSwitch(
 ): void {
   const s = i === null ? undefined : world.switches[i];
   if (i === null || !s || !canUse(state, world, c, i)) {
-    delete c.switching;
+    unset(c, 'switching');
     return;
   }
   const held = c.switching?.index === i ? c.switching.held + TICK_SECONDS : TICK_SECONDS;
@@ -85,7 +86,7 @@ export function holdSwitch(
     c.switching = { index: i, held };
     return;
   }
-  delete c.switching;
+  unset(c, 'switching');
   useSwitch(state, world, c, i);
 }
 

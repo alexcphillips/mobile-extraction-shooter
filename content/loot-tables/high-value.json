@@ -5,10 +5,6 @@
   "rolls": [1, 1],
   "items": [
     {
-      "item": "a5-kuroge-prime-ribeye",
-      "weight": 0.16
-    },
-    {
       "item": "cryogenic-micro-cooler-engine",
       "weight": 0.16
     },
@@ -37,24 +33,12 @@
       "weight": 0.15
     },
     {
-      "item": "ledx",
-      "weight": 0.13
-    },
-    {
       "item": "marble-toad-sculpture",
       "weight": 0.16
     },
     {
-      "item": "medical-ventilator",
-      "weight": 0.14
-    },
-    {
       "item": "military-binoculars",
       "weight": 0.16
-    },
-    {
-      "item": "military-defibrillator",
-      "weight": 0.14
     },
     {
       "item": "nuclear-facility-schematics",
@@ -67,10 +51,6 @@
     {
       "item": "laser-resonator",
       "weight": 0.15
-    },
-    {
-      "item": "oximeter",
-      "weight": 0.17
     },
     {
       "item": "portable-satcom",

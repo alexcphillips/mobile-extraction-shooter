@@ -171,6 +171,8 @@ export interface EndRaidRequest {
   kills: number;
   /** Each kill's enemy type and whether to the head, for PMC XP (2026-11-11; xp.ts). */
   killed?: RaidKillXp[];
+  /** Of the kills, players outside their own party: the rankings' player kills. */
+  players?: number;
   /** Containers they searched first, for PMC XP. */
   searched?: number;
   /** Where they extracted, or what killed them. */

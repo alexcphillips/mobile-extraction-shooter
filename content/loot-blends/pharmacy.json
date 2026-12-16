@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "pharmacy",
+  "name": "Pharmacy",
+  "about": "A pharmacy's or first-aid room's shelves.",
+  "mix": {
+    "tables": {
+      "medicine-cabinet": 1,
+      "medical": 0.67
+    },
+    "each": true
+  }
+}

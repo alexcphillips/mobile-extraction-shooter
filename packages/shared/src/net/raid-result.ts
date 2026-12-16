@@ -17,11 +17,13 @@ import { raidXp, type RaidKillXp } from '../xp';
 export interface Tally {
   kills: number;
   killed: RaidKillXp[];
+  /** Players killed outside their own party, for the rankings (features/leaderboards.md). */
+  players: number;
   /** Containers they searched first. */
   searched: number;
 }
 
-export const newTally = (): Tally => ({ kills: 0, killed: [], searched: 0 });
+export const newTally = (): Tally => ({ kills: 0, killed: [], players: 0, searched: 0 });
 
 /** The result for `c`, as the raid is now. */
 export function raidResult(
@@ -44,6 +46,7 @@ export function raidResult(
     seconds,
     kills: tally.kills,
     killed: tally.killed.slice(),
+    players: tally.players,
     searched: tally.searched,
     detail: detail.slice(0, 100),
     investigated: investigatedBy(state, c.id),

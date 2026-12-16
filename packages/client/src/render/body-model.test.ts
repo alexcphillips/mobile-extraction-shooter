@@ -1,4 +1,4 @@
-import { HEAD, HIT_CAPSULES, SKELETON_BONES, type Outfit } from '@mes/shared';
+import { SKELETON_BONES, type ModelPart, type Outfit } from '@mes/shared';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { loadBody, loadItems, loadSkeleton } from '../content';
@@ -30,10 +30,13 @@ describe('our body (CH-2)', () => {
     const g = bodyGeometry(body, skeleton, outfit, NO_WORN, items);
     const pos = g.getAttribute('position');
     const index = g.getAttribute('skinIndex');
-    const head = HIT_CAPSULES.find((c) => c.zone === HEAD)!;
+    // The head volume is in the head bone's frame (CH-3g: the volume the head and head
+    // gear are built round; the sim's head zone is fitted to the skull inside it).
+    const head = skeleton.def.headVolume;
+    const headAt = new THREE.Vector3().fromArray(skeleton.rest, skeleton.index.head * 3);
     const axis = new THREE.Line3(
-      new THREE.Vector3(head.a[0], head.a[1], -head.a[2]),
-      new THREE.Vector3(head.b[0], head.b[1], -head.b[2]),
+      new THREE.Vector3(...head.a).add(headAt),
+      new THREE.Vector3(...head.b).add(headAt),
     );
     const p = new THREE.Vector3();
     const near = new THREE.Vector3();
@@ -92,6 +95,32 @@ describe('our body (CH-2)', () => {
     let headVerts = 0;
     for (let i = 0; i < bare.count; i++) if (bare.getX(i) === skeleton.index.head) headVerts++;
     expect(onHead(open) - onHead(items)).toBe(headVerts);
+  });
+
+  it("hangs an outfit's collarbone plating on the collarbones, mirrored to both (CH-3d)", () => {
+    const pad: ModelPart = {
+      type: 'box',
+      pos: [-0.16, 1.5, 0],
+      size: [0.08, 0.02, 0.1],
+      color: '#445544',
+    };
+    const plated: Outfit = {
+      ...outfit,
+      plating: [{ bone: 'clavicleL', mirror: true, parts: [pad] }],
+    };
+    const count = (o: Outfit) => {
+      const index = bodyGeometry(body, skeleton, o, NO_WORN, items).getAttribute('skinIndex');
+      const n = new Map<number, number>();
+      for (let i = 0; i < index.count; i++) n.set(index.getX(i), (n.get(index.getX(i)) ?? 0) + 1);
+      return n;
+    };
+    const bare = count(outfit);
+    const with_ = count(plated);
+    const { clavicleL, clavicleR, chest } = skeleton.index;
+    const added = (bone: number) => (with_.get(bone) ?? 0) - (bare.get(bone) ?? 0);
+    expect(added(clavicleL)).toBeGreaterThan(0);
+    expect(added(clavicleR)).toBe(added(clavicleL));
+    expect(added(chest)).toBe(0);
   });
 
   it("hangs an armor's shoulder pieces on the collarbones, the rest on its mount (CH-3f)", () => {

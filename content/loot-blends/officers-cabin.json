@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "officers-cabin",
+  "name": "Officer's cabin",
+  "about": "An officer's cabin: their things, papers, and what they were told.",
+  "mix": {
+    "tables": {
+      "household": 1,
+      "documents": 0.5,
+      "electronics": 0.5,
+      "intel": 0.45
+    },
+    "each": true
+  }
+}

@@ -21,11 +21,10 @@ import {
   type VendorOffer,
   type VendorStanding,
 } from '@mes/shared';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { flushSync } from 'react-dom';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { itemPortrait } from '../render/item-portrait';
 import { ItemDetails } from './item-details';
-import { ChipRow, Empty, Icon, ItemCard, Money, TopBar, type PageBar } from './kit';
+import { Empty, ItemCard, Money, Tools, TopBar, type PageBar } from './kit';
 import { formatMoney } from './money';
 import { TraderQuests, vendorQuestCounts } from './quests-page';
 import { colorOf } from './raid-screen';
@@ -53,7 +52,7 @@ const SORTS: readonly [Sort, string][] = [
 type Tab = 'shop' | 'quests';
 
 /** Level numbers as Tarkov writes loyalty levels. */
-export const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+export const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
 export function VendorsPage({
   vendors,
@@ -396,7 +395,8 @@ function Standing({
   level: number;
 }): ReactNode {
   const next = level < VENDOR_LEVELS ? vendor.levels[level - 1]! : null;
-  if (!next) return <span className="trader-standing top">Top level: everything is yours to buy.</span>;
+  if (!next)
+    return <span className="trader-standing top">Top level: everything is yours to buy.</span>;
   return (
     <span className="trader-standing" aria-label={`To level ${level + 1}`}>
       <span className="trader-standing-head">To level {ROMAN[level + 1]}</span>
@@ -438,11 +438,7 @@ function TraderShop({
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category>('all');
   const [sort, setSort] = useState<Sort>('level');
-  const [sortOpen, setSortOpen] = useState(false);
   const [locked, setLocked] = useState(true);
-  const [searching, setSearching] = useState(false);
-  const field = useRef<HTMLInputElement>(null);
-  const sortLabel = SORTS.find(([s]) => s === sort)![1];
   // Each offer as the item it buys, to draw and search (made once per vendor).
   const goods = useMemo(() => vendor.sells.map((o) => newStashItem(items, o)), [vendor, items]);
   const hit = searcher(items, query, category);
@@ -463,109 +459,23 @@ function TraderShop({
        * the field across the row, and Show locked moves into the sort menu, so the chips
        * get the row.
        */}
-      <div className={`vendors-tools${searching ? ' searching' : ''}`}>
-        <button
-          type="button"
-          className="ui-icon-btn vendors-search-open"
-          aria-label="Search"
-          title="Search"
-          onClick={() => {
-            // Synchronously, so the focus is inside the tap and iOS opens the keyboard.
-            flushSync(() => setSearching(true));
-            field.current?.focus();
-          }}
-        >
-          <Icon name="search" />
-        </button>
-        <input
-          ref={field}
-          type="search"
-          enterKeyHint="search"
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="off"
-          spellCheck={false}
-          placeholder="Search"
-          aria-label={`Search ${vendor.name}'s goods`}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Escape' && query) {
-              e.stopPropagation();
-              setQuery('');
-            }
-            if (e.key === 'Enter') e.currentTarget.blur();
-          }}
-        />
-        <button
-          type="button"
-          className="ui-icon-btn vendors-search-close"
-          aria-label="Close search"
-          title="Close search"
-          onClick={() => {
-            setQuery('');
-            setSearching(false);
-          }}
-        >
-          <Icon name="close" />
-        </button>
-        <ChipRow
-          chips={CATEGORIES}
-          on={category}
-          onPick={(id) => setCategory(id as Category)}
-          label="Show"
-        />
-        {/* Not a <select> (CP-2): a pad's cursor can't open a native one. */}
-        <span className="stash-sort vendors-sort">
-          <button
-            className={sortOpen ? 'active' : undefined}
-            aria-expanded={sortOpen}
-            aria-label={`Sort: ${sortLabel}`}
-            title={`Sort: ${sortLabel}`}
-            onClick={() => setSortOpen(!sortOpen)}
-          >
-            <Icon name="sort" />
-            <span className="vendors-sort-label">Sort: {sortLabel}</span>
-          </button>
-          {sortOpen && (
-            <span className="stash-sort-menu" role="menu">
-              {SORTS.map(([s, label]) => (
-                <button
-                  key={s}
-                  role="menuitemradio"
-                  aria-checked={s === sort}
-                  className={s === sort ? 'active' : undefined}
-                  onClick={() => {
-                    setSort(s);
-                    setSortOpen(false);
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-              <button
-                role="menuitemcheckbox"
-                aria-checked={locked}
-                className={`vendors-sort-locked${locked ? ' active' : ''}`}
-                onClick={() => {
-                  setLocked(!locked);
-                  setSortOpen(false);
-                }}
-              >
-                {locked ? '✓ ' : ''}Show locked
-              </button>
-            </span>
-          )}
-        </span>
-        <button
-          className={`vendors-locked-toggle${locked ? '' : ' active'}`}
-          aria-pressed={!locked}
-          title="Hide what this vendor won't sell you yet"
-          onClick={() => setLocked(!locked)}
-        >
-          {locked ? 'Hide locked' : 'Show locked'}
-        </button>
-      </div>
+      <Tools
+        search={{ value: query, onChange: setQuery, label: `Search ${vendor.name}'s goods` }}
+        chips={{
+          chips: CATEGORIES,
+          on: category,
+          onPick: (id) => setCategory(id as Category),
+          label: 'Show',
+        }}
+        sort={{ options: SORTS, value: sort, onChange: setSort }}
+        toggle={{
+          on: locked,
+          onChange: setLocked,
+          label: 'Show locked',
+          button: locked ? 'Hide locked' : 'Show locked',
+          title: "Hide what this vendor won't sell you yet",
+        }}
+      />
       <ul className="vendors-grid">
         {offers.map((i) => (
           <OfferCard

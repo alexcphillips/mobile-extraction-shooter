@@ -5,7 +5,7 @@ Holding reload takes the magazine out and looks at it. The answer is a rough fil
 ## Rules
 
 - **A check tells a level, never the count.** Only empty and full are exact; the levels between are bands of the magazine's capacity (`magLevel`), so a small magazine is never called full or empty when it's neither.
-- **The finding shows once, then fades**: the round's level tag and name, then the level, under the ammo readout. It's the HUD's reading of the gun when the check finishes, not something the server sends.
+- **The finding shows once, then fades**: the round's level tag and name, then the level, in the ammo readout's place. The HUD never counts rounds, so this is the only way to learn how full the magazine is (ui.md → Raid HUD). It's the HUD's reading of the gun when the check finishes, not something the server sends.
 - **A check is a sim action that takes time** (`MAG_CHECK`), run by the raid server like a reload. The gun can't fire or aim during it.
 - **Anything else the hands or the gun do ends it unfinished**: fire, aim, reload, sprint, a throw, a med, packing, a ladder or vault, putting the gun away. Nothing is learned, and the gun reseats before it can fire, so canceling to shoot isn't free.
 - **It starts only with the gun drawn and idle.** A magazine-fed gun with no magazine in has nothing to check. A gun without magazines (a tube or internal magazine) is checked the same way, with no magazine coming out.

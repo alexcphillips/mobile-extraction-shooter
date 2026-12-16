@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "personal-bag",
+  "name": "Personal bag",
+  "about": "A traveler's or worker's bag or footlocker: their own things.",
+  "mix": {
+    "tables": {
+      "personal-kit": 1,
+      "household": 0.6,
+      "documents": 0.2
+    },
+    "each": true
+  }
+}

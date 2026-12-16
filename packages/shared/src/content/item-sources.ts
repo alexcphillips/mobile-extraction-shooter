@@ -3,6 +3,7 @@ import { containerMix, spotMix } from '../sim/loot-roll';
 import type { CompiledMarker } from './compile';
 import type { EnemyDef, LoadoutDef } from './enemies';
 import type { HangarModuleDef } from './hangar';
+import type { LootBlends } from './loot-blends';
 import type { LootContainerDef } from './loot-containers';
 import type { LootTableDef } from './loot-tables';
 import type { QuestDef, QuestObjective } from './quests';
@@ -25,6 +26,7 @@ export interface SourceContent {
   items: ItemDb;
   lootTables: ReadonlyMap<string, LootTableDef>;
   lootContainers: ReadonlyMap<string, LootContainerDef>;
+  lootBlends: LootBlends;
   enemies: ReadonlyMap<string, EnemyDef>;
   loadouts: ReadonlyMap<string, LoadoutDef>;
   vendors: Iterable<VendorDef>;
@@ -83,7 +85,7 @@ export function sourceIndex(c: SourceContent): ReadonlyMap<string, ItemSource> {
     for (const m of map.markers) {
       if (m.type === 'lootContainer') {
         const kind = c.lootContainers.get(m.container);
-        const mix = containerMix(m, c.lootContainers);
+        const mix = containerMix(m, c.lootContainers, c.lootBlends);
         if (!kind || !mix) continue;
         const seen = new Set<string>();
         for (const t of Object.keys(mix.tables)) for (const i of tableItems(t)) seen.add(i);
@@ -93,7 +95,7 @@ export function sourceIndex(c: SourceContent): ReadonlyMap<string, ItemSource> {
           kinds.set(kind.name, (kinds.get(kind.name) ?? 0) + 1);
         }
       } else if (m.type === 'lootSpawn') {
-        for (const i of Object.keys(spotMix(m).tables).flatMap(tableItems)) {
+        for (const i of Object.keys(spotMix(m, c.lootBlends).tables).flatMap(tableItems)) {
           let maps = loose.get(i);
           if (!maps) loose.set(i, (maps = new Set()));
           maps.add(map.name);

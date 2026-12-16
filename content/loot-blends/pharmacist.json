@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "pharmacist",
+  "name": "Pharmacist",
+  "about": "A pharmacy's back room: stock not yet on the shelves and the gear to dispense it.",
+  "mix": {
+    "tables": {
+      "medical-loot": 1,
+      "medical": 0.5,
+      "household": 0.4
+    },
+    "each": true
+  }
+}

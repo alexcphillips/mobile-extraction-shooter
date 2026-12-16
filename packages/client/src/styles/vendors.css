@@ -169,89 +169,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Search, kinds, sort and locked: stays in view while the goods scroll. */
-.vendors-tools {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 -10px 8px;
-  padding: 6px 10px;
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
-}
-
-/* 16px, or iOS zooms in on focus; the page's user-select: none would stop typing. */
-.vendors-tools input {
-  flex: 0 1 160px;
-  min-width: 80px;
-  box-sizing: border-box;
-  height: 30px;
-  padding: 0 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  outline: none;
-  appearance: none;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  font-size: var(--fs-input);
-  user-select: text;
-  -webkit-user-select: text;
-}
-
-.vendors-tools input:focus {
-  border-color: var(--accent);
-}
-
-.vendors-tools input::-webkit-search-cancel-button {
-  display: none;
-}
-
-.vendors-tools .ui-chips {
-  flex: 0 1 auto;
-  min-width: 0;
-  margin-right: auto;
-}
-
-/* Touch only: search as an icon that opens the field, and its close. */
-.raid .vendors-tools .vendors-search-open,
-.raid .vendors-tools .vendors-search-close {
-  display: none;
-}
-
-.raid .vendors-tools .stash-sort > button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  font-size: var(--fs-meta);
-}
-
-.vendors-sort svg {
-  display: none;
-}
-
-.raid .stash-sort-menu button.active {
-  color: var(--accent);
-}
-
-/* In the sort menu on touch only; a PC has the Hide locked button. */
-.raid .stash-sort-menu .vendors-sort-locked {
-  display: none;
-  margin-top: 4px;
-  border-top: 1px solid var(--line);
-}
-
-.raid .vendors-tools > button {
-  flex: none;
-  height: 30px;
-  padding: 0 8px;
-  font-size: var(--fs-meta);
-}
-
 /* A barter's items in place of a price, in the barter color; dimmed when short. */
 .vendors-barter-price {
   color: var(--barter);
@@ -801,7 +718,7 @@
   margin: auto;
 }
 
-.raid .traders .vendors-tools button.active .quests-tab-count {
+.raid .traders .ui-tools button.active .quests-tab-count {
   color: var(--accent-ink);
 }
 
@@ -827,62 +744,6 @@
   .trader-tile-name {
     font-size: var(--fs-body);
     letter-spacing: 0.03em;
-  }
-
-  /* The tools: search icon, the chips, a sort icon whose menu holds Show locked. */
-  .vendors-tools {
-    gap: 4px;
-    padding: 4px 10px;
-  }
-
-  .raid .vendors-tools .vendors-search-open {
-    display: grid;
-  }
-
-  .vendors-tools input,
-  .raid .vendors-tools > .vendors-locked-toggle,
-  .vendors-sort-label {
-    display: none;
-  }
-
-  .vendors-tools.searching input {
-    display: block;
-    flex: 1;
-    height: 40px;
-  }
-
-  .raid .vendors-tools.searching .vendors-search-close {
-    display: grid;
-  }
-
-  .vendors-tools.searching .vendors-search-open,
-  .vendors-tools.searching .ui-chips,
-  .vendors-tools.searching .vendors-sort {
-    display: none;
-  }
-
-  .vendors-tools .ui-chips {
-    flex: 1;
-  }
-
-  .vendors-sort svg {
-    display: block;
-  }
-
-  .raid .vendors-tools .stash-sort > button {
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-  }
-
-  .raid .stash-sort-menu .vendors-sort-locked {
-    display: block;
-  }
-
-  .raid .vendors-sort .stash-sort-menu button {
-    min-height: 40px;
-    white-space: nowrap;
   }
 
   .trader-side {

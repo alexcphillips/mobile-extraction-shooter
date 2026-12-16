@@ -51,6 +51,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 
 ### Hearing them come
 
+- **Enemies get no headset hearing** *(the user's OK)*: the cough's range does that job.
 - **The AI's footsteps are heard coming, and running is loud** *(the user's call)*. Running has its own sound (`footstep-run`). A wall muffles a step less than other sounds (`STEP_WALL` in `packages/client/src/audio/spatial.ts`), and both sounds carry enough mid-range for a phone's speaker, which can't play a low thud. Your own steps stay quiet so they don't cover someone else's.
 
 ### Bosses

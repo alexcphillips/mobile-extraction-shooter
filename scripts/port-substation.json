@@ -1594,11 +1594,7 @@
             "loot": {
               "container": "lab-coat",
               "mix": {
-                "tables": {
-                  "documents": 0.3,
-                  "lab-tech": 0.2
-                },
-                "empty": 1
+                "blend": "lab-kit"
               }
             }
           },
@@ -1642,11 +1638,7 @@
             "loot": {
               "container": "lab-coat",
               "mix": {
-                "tables": {
-                  "documents": 0.3,
-                  "lab-tech": 0.2
-                },
-                "empty": 1
+                "blend": "lab-kit"
               }
             }
           },
@@ -1730,11 +1722,8 @@
             "loot": {
               "container": "metal-cabinet",
               "mix": {
-                "tables": {
-                  "electrical": 0.4,
-                  "industrial": 0.3
-                },
-                "empty": 0.7
+                "blend": "switch-room",
+                "empty": 0.5
               }
             }
           },
@@ -1745,11 +1734,8 @@
             "loot": {
               "container": "metal-cabinet",
               "mix": {
-                "tables": {
-                  "electrical": 0.4,
-                  "industrial": 0.3
-                },
-                "empty": 0.7
+                "blend": "switch-room",
+                "empty": 0.5
               }
             }
           },
@@ -1827,11 +1813,8 @@
             "loot": {
               "container": "server",
               "mix": {
-                "tables": {
-                  "computer-parts-basic": 0.4,
-                  "computer-parts-highend": 0.2
-                },
-                "empty": 0.6
+                "blend": "office-pc",
+                "empty": 0.5
               }
             }
           },
@@ -1940,11 +1923,8 @@
             "loot": {
               "container": "server",
               "mix": {
-                "tables": {
-                  "computer-parts-highend": 0.5,
-                  "legendary-electronics": 0.12
-                },
-                "empty": 0.4
+                "blend": "server-highend",
+                "empty": 0.39
               }
             }
           },
@@ -1955,11 +1935,8 @@
             "loot": {
               "container": "server",
               "mix": {
-                "tables": {
-                  "computer-parts-highend": 0.5,
-                  "legendary-electronics": 0.12
-                },
-                "empty": 0.4
+                "blend": "server-highend",
+                "empty": 0.39
               }
             }
           },
@@ -1975,11 +1952,7 @@
             "loot": {
               "container": "lab-coat",
               "mix": {
-                "tables": {
-                  "lab-tech": 0.4,
-                  "documents": 0.2
-                },
-                "empty": 0.6
+                "blend": "lab-kit"
               }
             }
           },
@@ -1995,11 +1968,7 @@
             "loot": {
               "container": "lab-coat",
               "mix": {
-                "tables": {
-                  "lab-tech": 0.4,
-                  "documents": 0.2
-                },
-                "empty": 0.6
+                "blend": "lab-kit"
               }
             }
           },
@@ -3631,12 +3600,8 @@
         "loot": {
           "container": "electrical-cabinet",
           "mix": {
-            "tables": {
-              "substation": 0.6,
-              "electrical": 0.3,
-              "legendary-industrial": 0.04
-            },
-            "empty": 0.5
+            "blend": "switch-room",
+            "empty": 0.35
           }
         }
       },
@@ -3648,11 +3613,8 @@
         "loot": {
           "container": "toolbox",
           "mix": {
-            "tables": {
-              "hand-tools": 0.5,
-              "machine-parts": 0.3
-            },
-            "empty": 0.6
+            "blend": "toolbox",
+            "empty": 0.43
           }
         }
       },
@@ -4102,12 +4064,8 @@
         "loot": {
           "container": "electrical-cabinet",
           "mix": {
-            "tables": {
-              "substation": 0.6,
-              "electrical": 0.3,
-              "legendary-industrial": 0.04
-            },
-            "empty": 0.5
+            "blend": "switch-room",
+            "empty": 0.35
           }
         }
       },
@@ -4294,12 +4252,7 @@
         "loot": {
           "container": "tool-cabinet",
           "mix": {
-            "tables": {
-              "machine-parts": 0.5,
-              "hand-tools": 0.3,
-              "legendary-industrial": 0.06
-            },
-            "empty": 0.4
+            "blend": "tool-chest"
           }
         }
       },
@@ -4311,11 +4264,8 @@
         "loot": {
           "container": "metal-cabinet",
           "mix": {
-            "tables": {
-              "substation": 0.4,
-              "industrial": 0.3
-            },
-            "empty": 0.6
+            "blend": "switch-room",
+            "empty": 0.46
           }
         }
       },
@@ -4327,11 +4277,8 @@
         "loot": {
           "container": "freight-crate",
           "mix": {
-            "tables": {
-              "substation": 0.5,
-              "machine-parts": 0.3
-            },
-            "empty": 0.5
+            "blend": "switch-room",
+            "empty": 0.38
           }
         }
       },
@@ -5527,11 +5474,8 @@
         "loot": {
           "container": "toolbox",
           "mix": {
-            "tables": {
-              "power-tools": 0.4,
-              "hand-tools": 0.4
-            },
-            "empty": 0.5
+            "blend": "toolbox",
+            "empty": 0.38
           }
         }
       },
@@ -5583,11 +5527,7 @@
         "loot": {
           "container": "tool-cabinet",
           "mix": {
-            "tables": {
-              "power-tools": 0.4,
-              "hand-tools": 0.4
-            },
-            "empty": 0.5
+            "blend": "tool-chest"
           }
         }
       },
@@ -5852,12 +5792,8 @@
         "loot": {
           "container": "metal-cabinet",
           "mix": {
-            "tables": {
-              "electrical": 0.5,
-              "legendary-electronics": 0.08,
-              "legendary-industrial": 0.08
-            },
-            "empty": 0.3
+            "blend": "switch-room",
+            "empty": 0.31
           }
         }
       },

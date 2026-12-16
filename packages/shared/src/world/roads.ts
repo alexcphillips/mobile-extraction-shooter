@@ -3,6 +3,7 @@
 // terrain when a map is compiled. The file keeps the ground as shaped, so moving a road
 // puts the ground back where it was. No rendering here: the strip is plain numbers.
 import type { HeightGridDef } from './terrain';
+import { hypot } from '../math';
 
 export const ROAD = {
   /** Asphalt, when a road has no color of its own. */
@@ -57,8 +58,8 @@ export function centerline(
     const [px, pz] = points[k - 1]!;
     const [cx, cz] = points[k]!;
     const [nx, nz] = points[k + 1]!;
-    const la = Math.hypot(cx - px, cz - pz);
-    const lb = Math.hypot(nx - cx, nz - cz);
+    const la = hypot(cx - px, cz - pz);
+    const lb = hypot(nx - cx, nz - cz);
     if (la < 1e-6 || lb < 1e-6) continue;
     const ux = (cx - px) / la;
     const uz = (cz - pz) / la;
@@ -94,7 +95,7 @@ export function centerline(
   for (let k = 1; k < path.length; k++) {
     const a = path[k - 1]!;
     const b = path[k]!;
-    const len = Math.hypot(b.x - a.x, b.z - a.z);
+    const len = hypot(b.x - a.x, b.z - a.z);
     if (len < 1e-6) continue;
     const n = Math.max(1, Math.ceil(len / step));
     for (let i = 1; i <= n; i++) {
@@ -179,11 +180,11 @@ export function gradeRoads(
     if (road.maxGrade) {
       const g = road.maxGrade;
       for (let k = 1; k < n; k++) {
-        const d = Math.hypot(x[k]! - x[k - 1]!, z[k]! - z[k - 1]!) * g;
+        const d = hypot(x[k]! - x[k - 1]!, z[k]! - z[k - 1]!) * g;
         y[k] = Math.min(y[k - 1]! + d, Math.max(y[k - 1]! - d, y[k]!));
       }
       for (let k = n - 2; k >= 0; k--) {
-        const d = Math.hypot(x[k]! - x[k + 1]!, z[k]! - z[k + 1]!) * g;
+        const d = hypot(x[k]! - x[k + 1]!, z[k]! - z[k + 1]!) * g;
         y[k] = Math.min(y[k + 1]! + d, Math.max(y[k + 1]! - d, y[k]!));
       }
       for (let k = 0; k < n; k++) if (pinned[k]) y[k] = fixed[k]!;
@@ -213,7 +214,7 @@ export function gradeRoads(
           const px = t.minX + i * t.cellSize - ax;
           const pz = t.minZ + j * t.cellSize - az;
           const u = len2 > 0 ? Math.min(1, Math.max(0, (px * dx + pz * dz) / len2)) : 0;
-          const d = Math.hypot(px - dx * u, pz - dz * u);
+          const d = hypot(px - dx * u, pz - dz * u);
           if (d > reach) continue;
           const q = j * c + i;
           if (bestD[q] === Infinity) touched.push(q);
@@ -261,7 +262,7 @@ function endOf(lines: readonly RoadLine[], j: number, last: boolean): EndAt {
   const [a, b] = last ? [n - 1, n - 2] : [0, 1];
   const dx = l.x[b]! - l.x[a]!;
   const dz = l.z[b]! - l.z[a]!;
-  const len = Math.hypot(dx, dz) || 1;
+  const len = hypot(dx, dz) || 1;
   return { j, last, x: l.x[a]!, z: l.z[a]!, dx: dx / len, dz: dz / len };
 }
 
@@ -278,7 +279,7 @@ function forks(lines: readonly RoadLine[]): { bend: [EndAt, EndAt]; rest: EndAt[
     if (l.x.length < 2) return;
     for (const last of [false, true]) {
       const e = endOf(lines, j, last);
-      const g = groups.find((q) => Math.hypot(q[0]!.x - e.x, q[0]!.z - e.z) <= 0.5);
+      const g = groups.find((q) => hypot(q[0]!.x - e.x, q[0]!.z - e.z) <= 0.5);
       if (g) g.push(e);
       else groups.push([e]);
     }
@@ -326,7 +327,7 @@ export function roadLifts(lines: readonly RoadLine[], widths: readonly number[])
     for (let i = 0; i < la.x.length; i++)
       for (let j = 0; j < lb.x.length; j++)
         if (Math.abs(la.x[i]! - lb.x[j]!) < reach && Math.abs(la.z[i]! - lb.z[j]!) < reach)
-          if (Math.hypot(la.x[i]! - lb.x[j]!, la.z[i]! - lb.z[j]!) < reach) return true;
+          if (hypot(la.x[i]! - lb.x[j]!, la.z[i]! - lb.z[j]!) < reach) return true;
     return false;
   };
   // File order, top first, with each fork's other roads moved down past its bend's.
@@ -395,7 +396,7 @@ export function roadEnds(
     const o = lines[j]!;
     const n = o.x.length;
     if (n < 2) return false;
-    const away = (i: number): boolean => Math.hypot(o.x[i]! - x, o.z[i]! - z) > 0.5;
+    const away = (i: number): boolean => hypot(o.x[i]! - x, o.z[i]! - z) > 0.5;
     if (!away(0) || !away(n - 1)) return false;
     for (let i = 0; i + 1 < n; i++) {
       const ax = o.x[i]!;
@@ -406,7 +407,7 @@ export function roadEnds(
         0,
         Math.min(1, ((x - ax) * sx + (z - az) * sz) / (sx * sx + sz * sz || 1)),
       );
-      if (Math.hypot(ax + sx * t - x, az + sz * t - z) < widths[j]! / 2) return true;
+      if (hypot(ax + sx * t - x, az + sz * t - z) < widths[j]! / 2) return true;
     }
     return false;
   };
@@ -423,7 +424,7 @@ export function roadEnds(
         if (j === k || o.x.length < 2) return;
         for (const oLast of [false, true]) {
           const f = endOf(lines, j, oLast);
-          if (Math.hypot(f.x - e.x, f.z - e.z) <= 0.5) met.push({ j, f });
+          if (hypot(f.x - e.x, f.z - e.z) <= 0.5) met.push({ j, f });
         }
       });
       const fork = fs.find((q) => [...q.bend, ...q.rest].some((x) => x.j === k && x.last === last));
@@ -434,7 +435,7 @@ export function roadEnds(
           // Any other runs on square under the bend, just far enough that its near corner
           // reaches in past the bend's near edge, and never so far a corner pokes past its far
           // edge: a road meeting the bend square on needs none.
-          const tl = Math.hypot(a!.f.dx - b!.f.dx, a!.f.dz - b!.f.dz) || 1;
+          const tl = hypot(a!.f.dx - b!.f.dx, a!.f.dz - b!.f.dz) || 1;
           const [tx, tz] = [(a!.f.dx - b!.f.dx) / tl, (a!.f.dz - b!.f.dz) / tl];
           const sin = Math.abs(e.dx * -tz + e.dz * tx); // across the bend
           const cos = Math.abs(e.dx * tx + e.dz * tz); // along it
@@ -461,7 +462,7 @@ export function roadEnds(
         // the sum of their left normals, a half-width over the half-angle's cosine.
         const [n1x, n1z] = [e.dz, -e.dx];
         const [n2x, n2z] = [-f.dz, f.dx];
-        const nl = Math.hypot(n1x + n2x, n1z + n2z);
+        const nl = hypot(n1x + n2x, n1z + n2z);
         if (nl < 1e-6) continue; // turning straight back: leave it square
         const [nx, nz] = [(n1x + n2x) / nl, (n1z + n2z) / nl];
         const cosHalf = Math.max(0.35, nx * n1x + nz * n1z);
@@ -517,7 +518,7 @@ export function roadStrip(
   const dir = (a: number, b: number): [number, number] => {
     const dx = line.x[b]! - line.x[a]!;
     const dz = line.z[b]! - line.z[a]!;
-    const len = Math.hypot(dx, dz) || 1;
+    const len = hypot(dx, dz) || 1;
     return [dx / len, dz / len];
   };
   // How far along the road from each end a seam reaches: samples nearer it than that are
@@ -563,7 +564,7 @@ export function roadStrip(
     const b = Math.min(n - 1, k + 1);
     let dx = line.x[b]! - line.x[a]!;
     let dz = line.z[b]! - line.z[a]!;
-    const len = Math.hypot(dx, dz) || 1;
+    const len = hypot(dx, dz) || 1;
     dx /= len;
     dz /= len;
     across(line.x[k]!, line.z[k]!, dx, dz);
@@ -626,7 +627,7 @@ export function markStrip(
         if (
           Math.abs(r.x[i]! - px) < w &&
           Math.abs(r.z[i]! - pz) < w &&
-          Math.hypot(r.x[i]! - px, r.z[i]! - pz) < w
+          hypot(r.x[i]! - px, r.z[i]! - pz) < w
         )
           top = Math.max(top, roadLifts[k]!);
     });

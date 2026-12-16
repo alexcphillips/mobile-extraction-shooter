@@ -126,6 +126,12 @@ export interface Perch {
   via?: Way | undefined;
   /** Of eight directions from its middle at eye height, how many see 70 m or more. */
   long: number;
+  /**
+   * Ways the AI walks up to its level (a stair, a ramp) from below perch height, counting
+   * the level as everything joined to it that high, indoors too. 0 for one the AI doesn't
+   * walk onto.
+   */
+  ways: number;
 }
 
 export interface Drop {
@@ -649,6 +655,53 @@ export function measureMap(
     const ground = groundAt(x, z);
     return nav.heights[n]! - ground >= REPORT.perch && skyAbove(x, nav.heights[n]!, z);
   };
+  // Ways up to a perch's level: everything joined to it at perch height or more over the
+  // ground (a roof terrace with the floor it opens off, a bridge wing with its wheelhouse),
+  // and the nav links leaving that down, grouped where they lie together (a stair's foot is
+  // one way, however wide). Worked out once a level.
+  const raised = (n: number): boolean =>
+    nav.heights[n]! - groundAt(nav.nodeX(n), nav.nodeZ(n)) >= REPORT.perch;
+  const levelOf = new Map<number, number>();
+  const levelWays: number[] = [];
+  const waysUp = (from: number): number => {
+    const known = levelOf.get(from);
+    if (known !== undefined) return levelWays[known]!;
+    const level = levelWays.length;
+    const todo = [from];
+    levelOf.set(from, level);
+    const edge = new Set<number>();
+    while (todo.length) {
+      const a = todo.pop()!;
+      for (let d = 0; d < 8; d++) {
+        const b = nav.neighbor(a, d);
+        if (b < 0 || levelOf.has(b)) continue;
+        if (raised(b)) {
+          levelOf.set(b, level);
+          todo.push(b);
+        } else edge.add(b);
+      }
+    }
+    let ways = 0;
+    const grouped = new Set<number>();
+    for (const e of edge) {
+      if (grouped.has(e)) continue;
+      ways++;
+      grouped.add(e);
+      const group = [e];
+      while (group.length) {
+        const a = group.pop()!;
+        for (let d = 0; d < 8; d++) {
+          const b = nav.neighbor(a, d);
+          if (b >= 0 && edge.has(b) && !grouped.has(b)) {
+            grouped.add(b);
+            group.push(b);
+          }
+        }
+      }
+    }
+    levelWays.push(ways);
+    return ways;
+  };
   const perches: Perch[] = [];
   const stack: number[] = [];
   for (let n = 0; n < total; n++) {
@@ -696,6 +749,7 @@ export function measureMap(
       }
     }
     const { long } = lookFrom(nav.nodeX(mid), nav.heights[mid]! + REPORT.eye, nav.nodeZ(mid));
+    const ways = waysUp(mid);
     perches.push({
       x,
       y,
@@ -706,6 +760,7 @@ export function measureMap(
       reach: reachOf(nav.component[mid]!),
       via: via.get(nav.component[mid]!),
       long,
+      ways: reachOf(nav.component[mid]!) === 'AI' ? ways : 0,
     });
   }
   // Ones someone gets onto first, highest first; then the roofs nobody does.

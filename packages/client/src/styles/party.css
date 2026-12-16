@@ -1,25 +1,22 @@
-/* The party strip and drawer (ui/party-strip.tsx). */
+/* The party drawer (ui/party-strip.tsx), on the kit's rows and buttons (UI-10). */
 
-/* The party on the main menu (co-op C3): invites, members with ready ticks, the link. */
 .party {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  width: min(560px, 100%);
+  gap: 16px;
+  width: 100%;
 }
 
-.party-invite,
-.party-row {
+/* An invite to someone's party: one line and its answer, at the top. */
+.party-invite {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-}
-
-.party-invite {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--accent) 25%, var(--bg));
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--new);
+  background: var(--raised);
 }
 
 .party-invite span {
@@ -27,69 +24,33 @@
   min-width: 12em;
 }
 
-.menu .party button.primary {
-  background: var(--accent);
-  color: var(--accent-ink);
+.party-count,
+.party-leader {
+  color: var(--muted);
 }
 
-.party-members {
+.party-ready {
+  color: var(--gain);
+}
+
+.party-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.party-members li {
-  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 4px 4px 10px;
-  border-radius: 6px;
-  background: var(--raised-hi);
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
 }
 
-.party-members li.offline {
-  opacity: 0.55;
+.party-buttons .friends-note {
+  margin: 0 auto 0 0;
 }
 
-.party-name {
-  font-weight: 600;
+/* The drawer's body is the panel here: its rows run edge to edge. */
+.lobby-drawer .friends-list {
+  margin: 0 -16px;
 }
 
-.party-state,
-.party-alone {
-  font-size: var(--fs-body);
-  color: var(--muted);
-}
-
-.menu .party button.party-kick {
-  padding: 2px 8px;
-  background: none;
-  color: var(--muted);
-}
-
-/* The party drawer's friends online, each with a + to invite (2026-11-10). */
-.party-friends {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 6px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-}
-
-.party-friends .friends-list .vendors-name {
-  flex: 1;
-  min-width: 0;
-}
-
-.menu .party button.party-add {
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1;
+.lobby-drawer .friends-sub {
+  margin-top: 0;
 }

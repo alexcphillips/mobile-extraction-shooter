@@ -42,19 +42,19 @@
     },
     {
       "item": "executive-blackmail-file",
-      "weight": 0.2
+      "weight": 0.5
     },
     {
       "item": "experimental-drug-formula",
-      "weight": 0.2
+      "weight": 0.5
     },
     {
       "item": "nuclear-facility-schematics",
-      "weight": 0.2
+      "weight": 0.5
     },
     {
       "item": "strategic-defense-plans",
-      "weight": 0.2
+      "weight": 0.5
     }
   ]
 }

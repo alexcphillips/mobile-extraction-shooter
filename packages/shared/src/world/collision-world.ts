@@ -1,5 +1,6 @@
 import { CellWalk, StaticGrid } from './grid';
 import { HeightGrid, setHit, type HeightGridDef, type SurfaceHit } from './terrain';
+import { hypot, hypot3 } from '../math';
 
 /*
  * Rotation convention (matches three.js rotation.y): a local point (lx, lz) on something
@@ -214,6 +215,8 @@ export interface GroundHit {
 // the middle and its rise per meter along x and z; highest point. All but tilted boxes have
 // flat undersides, and their rises are 0.
 const STRIDE = 14;
+/** The door grid's square, in meters (doorsNear). */
+const DOOR_CELL = 8;
 const WIRE_STRIDE = 8;
 const GRID_CELL = 4;
 /**
@@ -252,6 +255,20 @@ export class CollisionWorld {
   readonly water: readonly WaterDef[];
   readonly ladders: readonly Ladder[];
   readonly doors: readonly DoorDef[];
+  /**
+   * The doors by DOOR_CELL square, each in the one its middle is in: doorCellStart[k] to
+   * doorCellStart[k + 1] in doorCellList are cell k's, lowest index first.
+   */
+  private readonly doorCellStart: Int32Array;
+  private readonly doorCellList: Int32Array;
+  private readonly doorGridX: number;
+  private readonly doorGridZ: number;
+  private readonly doorCols: number;
+  private readonly doorRows: number;
+  /** The widest door's width, so a query reaches doors whose middle is just outside it. */
+  private readonly doorReach: number;
+  /** What doorsNear found, by door index, lowest first: read the count it returns. */
+  readonly near: Int32Array;
   readonly switches: readonly SwitchDef[];
   /** Which switch each solid is part of, for those that are. */
   private readonly switchSolids = new Map<number, number>();
@@ -293,6 +310,38 @@ export class CollisionWorld {
     this.terrain = new HeightGrid(def.terrain);
     this.water = def.water ?? [];
     this.doors = def.doors ?? [];
+    {
+      const ds = this.doors;
+      let x0 = Infinity;
+      let z0 = Infinity;
+      let x1 = -Infinity;
+      let z1 = -Infinity;
+      let widest = 0;
+      for (const d of ds) {
+        x0 = Math.min(x0, d.x);
+        z0 = Math.min(z0, d.z);
+        x1 = Math.max(x1, d.x);
+        z1 = Math.max(z1, d.z);
+        widest = Math.max(widest, d.width);
+      }
+      if (!ds.length) x0 = z0 = x1 = z1 = 0;
+      this.doorGridX = x0;
+      this.doorGridZ = z0;
+      this.doorCols = Math.floor((x1 - x0) / DOOR_CELL) + 1;
+      this.doorRows = Math.floor((z1 - z0) / DOOR_CELL) + 1;
+      this.doorReach = widest;
+      const cellOf = (d: DoorDef): number =>
+        Math.floor((d.z - z0) / DOOR_CELL) * this.doorCols + Math.floor((d.x - x0) / DOOR_CELL);
+      const start = new Int32Array(this.doorCols * this.doorRows + 1);
+      for (const d of ds) start[cellOf(d) + 1]!++;
+      for (let k = 0; k < this.doorCols * this.doorRows; k++) start[k + 1]! += start[k]!;
+      const list = new Int32Array(ds.length);
+      const fill = start.slice(0, -1);
+      ds.forEach((d, i) => (list[fill[cellOf(d)]!++] = i));
+      this.doorCellStart = start;
+      this.doorCellList = list;
+      this.near = new Int32Array(ds.length);
+    }
     this.switches = def.switches ?? [];
     this.switches.forEach((s, k) => {
       for (const solid of s.solids) this.switchSolids.set(solid, k);
@@ -433,10 +482,41 @@ export class CollisionWorld {
    * How far (x, z) is from a door's footprint closed, or open on the side it's open to
    * (or last was), across the ground: 0 inside it.
    */
+  /**
+   * The doors whose middle is within r of (x, z) across the ground, give or take a door's
+   * width (a square, not a circle: callers check each door themselves), into `near`, lowest
+   * index first. Returns how many. No allocation.
+   */
+  doorsNear(x: number, z: number, r: number): number {
+    const reach = r + this.doorReach;
+    const c0 = Math.max(0, Math.floor((x - reach - this.doorGridX) / DOOR_CELL));
+    const c1 = Math.min(this.doorCols - 1, Math.floor((x + reach - this.doorGridX) / DOOR_CELL));
+    const r0 = Math.max(0, Math.floor((z - reach - this.doorGridZ) / DOOR_CELL));
+    const r1 = Math.min(this.doorRows - 1, Math.floor((z + reach - this.doorGridZ) / DOOR_CELL));
+    let n = 0;
+    for (let row = r0; row <= r1; row++)
+      for (let col = c0; col <= c1; col++) {
+        const k = row * this.doorCols + col;
+        for (let j = this.doorCellStart[k]!; j < this.doorCellStart[k + 1]!; j++) {
+          const i = this.doorCellList[j]!;
+          const d = this.doors[i]!;
+          if (Math.abs(d.x - x) <= reach && Math.abs(d.z - z) <= reach) this.near[n++] = i;
+        }
+      }
+    // lowest index first, as a loop over every door would meet them
+    for (let a = 1; a < n; a++) {
+      const v = this.near[a]!;
+      let b = a - 1;
+      for (; b >= 0 && this.near[b]! > v; b--) this.near[b + 1] = this.near[b]!;
+      this.near[b + 1] = v;
+    }
+    return n;
+  }
+
   doorDistance(door: number, open: boolean, x: number, z: number): number {
     const pose = open ? 1 + this.doorFlipped[door]! : 0;
     distanceTo(this.doorPoses, (door * 3 + pose) * STRIDE, x, z);
-    return closestDist;
+    return SCRATCH[CLOSESTDIST]!;
   }
 
   private setSolid(
@@ -486,7 +566,7 @@ export class CollisionWorld {
       // A point: over it when it's inside (distance 0), which a strict circle test never is.
       if (point) {
         distanceTo(this.s, i * STRIDE, x, z);
-        if (closestDist > 0) continue;
+        if (SCRATCH[CLOSESTDIST]! > 0) continue;
       } else if (!this.circleOverlaps(i, x, z, radius)) continue;
       const top = this.topAtClosest(i);
       if (top <= maxTop && top > best) {
@@ -677,10 +757,10 @@ export class CollisionWorld {
         // Push direction in the solid's local frame, then rotated back to world.
         let px: number;
         let pz: number;
-        if (closestDist > 1e-9) {
-          const f = (radius - closestDist) / closestDist;
-          px = (localX - closestX) * f;
-          pz = (localZ - closestZ) * f;
+        if (SCRATCH[CLOSESTDIST]! > 1e-9) {
+          const f = (radius - SCRATCH[CLOSESTDIST]!) / SCRATCH[CLOSESTDIST]!;
+          px = (SCRATCH[LOCALX]! - SCRATCH[CLOSESTX]!) * f;
+          pz = (SCRATCH[LOCALZ]! - SCRATCH[CLOSESTZ]!) * f;
         } else if (under >= low && (this.s[o + 11] !== 0 || this.s[o + 12] !== 0)) {
           // Walked in under a sloped underside: back the way it rises until the head fits,
           // not out through a side meters away.
@@ -694,11 +774,11 @@ export class CollisionWorld {
           // Deeper than the radius, it's something big you were put inside (a ceiling at
           // head height): pushing out through a side meters away threw you through walls,
           // so it doesn't block until you've walked out to its edge.
-          const penX = this.s[o + 2]! - Math.abs(localX);
-          const penZ = this.s[o + 3]! - Math.abs(localZ);
+          const penX = this.s[o + 2]! - Math.abs(SCRATCH[LOCALX]!);
+          const penZ = this.s[o + 3]! - Math.abs(SCRATCH[LOCALZ]!);
           if (Math.min(penX, penZ) > radius) continue;
-          px = penX < penZ ? (localX < 0 ? -1 : 1) * (penX + radius) : 0;
-          pz = penX < penZ ? 0 : (localZ < 0 ? -1 : 1) * (penZ + radius);
+          px = penX < penZ ? (SCRATCH[LOCALX]! < 0 ? -1 : 1) * (penX + radius) : 0;
+          pz = penX < penZ ? 0 : (SCRATCH[LOCALZ]! < 0 ? -1 : 1) * (penZ + radius);
         }
         const c = this.s[o + 4]!;
         const sn = this.s[o + 5]!;
@@ -830,7 +910,7 @@ export class CollisionWorld {
   /** Is a circle overlapping solid i's footprint? Leaves the closest point in the scratch. */
   private circleOverlaps(i: number, x: number, z: number, radius: number): boolean {
     distanceTo(this.s, i * STRIDE, x, z);
-    return closestDist < radius;
+    return SCRATCH[CLOSESTDIST]! < radius;
   }
 
   /** Top height of solid i at the closest point; call right after circleOverlaps(i). */
@@ -841,7 +921,8 @@ export class CollisionWorld {
     const topX = this.s[o + 9]!;
     if (top0 === top1 && topX === 0) return top0;
     const hz = this.s[o + 3]!;
-    const top = top0 + ((top1 - top0) * (closestZ + hz)) / (2 * hz) + topX * closestX;
+    const top =
+      top0 + ((top1 - top0) * (SCRATCH[CLOSESTZ]! + hz)) / (2 * hz) + topX * SCRATCH[CLOSESTX]!;
     return Math.min(top, this.s[o + 13]!);
   }
 
@@ -851,7 +932,10 @@ export class CollisionWorld {
     const ux = this.s[o + 11]!;
     const uz = this.s[o + 12]!;
     if (ux === 0 && uz === 0) return this.s[o + 6]!;
-    return Math.max(this.s[o + 10]! + ux * closestX + uz * closestZ, this.s[o + 6]!);
+    return Math.max(
+      this.s[o + 10]! + ux * SCRATCH[CLOSESTX]! + uz * SCRATCH[CLOSESTZ]!,
+      this.s[o + 6]!,
+    );
   }
 
   /**
@@ -883,8 +967,8 @@ export class CollisionWorld {
     const bottom = this.s[o + 6]!;
     const top0 = this.s[o + 7]!;
     const k = (this.s[o + 8]! - top0) / (2 * hz);
-    rayT0 = 0;
-    rayT1 = maxT;
+    SCRATCH[RAYT0] = 0;
+    SCRATCH[RAYT1] = maxT;
     rayFace = -1;
     if (!slab(lox, ldx, hx, FACE_X)) return Infinity;
     if (!slab(loz, ldz, hz, FACE_Z)) return Infinity;
@@ -902,7 +986,7 @@ export class CollisionWorld {
       if (!halfSpace(under, ux * ldx + uz * ldz - dy, FACE_UNDER)) return Infinity;
     }
     if (!halfSpace(oy - this.s[o + 13]!, dy, FACE_CAP)) return Infinity;
-    return rayT0;
+    return SCRATCH[RAYT0]!;
   }
 
   private faceNormal(
@@ -929,14 +1013,14 @@ export class CollisionWorld {
     else if (face === FACE_TOP) {
       const k = (this.s[o + 8]! - this.s[o + 7]!) / (2 * this.s[o + 3]!);
       const topX = this.s[o + 9]!;
-      const len = Math.hypot(1, topX, k);
+      const len = hypot3(1, topX, k);
       nx = -topX / len;
       ny = 1 / len;
       nz = -k / len;
     } else if (face === FACE_UNDER) {
       const ux = this.s[o + 11]!;
       const uz = this.s[o + 12]!;
-      const len = Math.hypot(1, ux, uz);
+      const len = hypot3(1, ux, uz);
       nx = ux / len;
       ny = -1 / len;
       nz = uz / len;
@@ -999,21 +1083,28 @@ function distanceTo(s: Float64Array, o: number, x: number, z: number): void {
   const sn = s[o + 5]!;
   const hx = s[o + 2]!;
   const hz = s[o + 3]!;
-  localX = c * px - sn * pz;
-  localZ = sn * px + c * pz;
-  closestX = localX < -hx ? -hx : localX > hx ? hx : localX;
-  closestZ = localZ < -hz ? -hz : localZ > hz ? hz : localZ;
-  closestDist = Math.hypot(localX - closestX, localZ - closestZ);
+  const lx = c * px - sn * pz;
+  const lz = sn * px + c * pz;
+  const cx = lx < -hx ? -hx : lx > hx ? hx : lx;
+  const cz = lz < -hz ? -hz : lz > hz ? hz : lz;
+  SCRATCH[LOCALX] = lx;
+  SCRATCH[LOCALZ] = lz;
+  SCRATCH[CLOSESTX] = cx;
+  SCRATCH[CLOSESTZ] = cz;
+  SCRATCH[CLOSESTDIST] = hypot(lx - cx, lz - cz);
 }
 
 // Scratch outputs, kept outside the class so the hot paths allocate nothing.
-let localX = 0;
-let localZ = 0;
-let closestX = 0;
-let closestZ = 0;
-let closestDist = 0;
-let rayT0 = 0;
-let rayT1 = 0;
+// In a typed array, not module `let`s: V8 boxes a fresh heap number for every fractional
+// value written to a module variable, and these are written on every query.
+const SCRATCH = new Float64Array(7);
+const LOCALX = 0;
+const LOCALZ = 1;
+const CLOSESTX = 2;
+const CLOSESTZ = 3;
+const CLOSESTDIST = 4;
+const RAYT0 = 5;
+const RAYT1 = 6;
 let rayFace = -1;
 
 const FACE_X = 0;
@@ -1028,22 +1119,22 @@ function slab(lo: number, ld: number, h: number, face: number): boolean {
   const ta = (-h - lo) / ld;
   const tb = (h - lo) / ld;
   const near = Math.min(ta, tb);
-  if (near > rayT0) {
-    rayT0 = near;
+  if (near > SCRATCH[RAYT0]!) {
+    SCRATCH[RAYT0] = near;
     rayFace = face;
   }
-  rayT1 = Math.min(rayT1, Math.max(ta, tb));
-  return rayT0 <= rayT1;
+  SCRATCH[RAYT1] = Math.min(SCRATCH[RAYT1]!, Math.max(ta, tb));
+  return SCRATCH[RAYT0]! <= SCRATCH[RAYT1]!;
 }
 
 /** Clips the ray to a0 + a1 t ≤ 0. */
 function halfSpace(a0: number, a1: number, face: number): boolean {
   if (Math.abs(a1) < 1e-12) return a0 <= 0;
   const t = -a0 / a1;
-  if (a1 > 0) rayT1 = Math.min(rayT1, t);
-  else if (t > rayT0) {
-    rayT0 = t;
+  if (a1 > 0) SCRATCH[RAYT1] = Math.min(SCRATCH[RAYT1]!, t);
+  else if (t > SCRATCH[RAYT0]!) {
+    SCRATCH[RAYT0] = t;
     rayFace = face;
   }
-  return rayT0 <= rayT1;
+  return SCRATCH[RAYT0]! <= SCRATCH[RAYT1]!;
 }

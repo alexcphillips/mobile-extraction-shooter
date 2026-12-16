@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "intel-files",
+  "name": "Intel files",
+  "about": "Files someone meant to keep from others.",
+  "mix": {
+    "tables": {
+      "intel": 1,
+      "documents": 0.7
+    },
+    "each": true
+  }
+}

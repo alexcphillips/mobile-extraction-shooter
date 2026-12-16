@@ -10,16 +10,17 @@ import {
   type Profile,
 } from '@mes/shared';
 import { useEffect, useState, type ReactNode } from 'react';
-import { TopBar, type PageBar } from './kit';
+import { Button, ListRow, Money, TopBar, type PageBar } from './kit';
 import { formatMoney } from './money';
 import { ROMAN } from './vendors-page';
 
 /*
  * The Hangar page between raids (session H3; design in docs/hangar.md): the modules down
  * the side with their levels, as the vendors page lists vendors, and the one picked beside
- * them: its levels and what they unlock, what the next one costs (turned in / need, with
- * Turn in) and Upgrade. Only the next level's costs show (the user's call, 2026-12-12).
- * Upgrading takes what isn't turned in from the stash and asks for a second tap.
+ * them. The picked one leads with what its next level still needs, the missing first, and
+ * how many you have of each (with Turn in), then whether it can go ahead, then its levels.
+ * Only the next level's costs show (the user's call, 2026-12-12). Upgrading takes what
+ * isn't turned in from the stash and asks for a second tap.
  */
 
 /** The modules' colors down the side, in their order (the vendors page's amber first). */
@@ -77,6 +78,7 @@ export function HangarPage({
               module={m}
               color={COLORS[i % COLORS.length]!}
               level={moduleLevel(profile, m.id)}
+              ready={!cantUpgrade(profile, items, m)}
               active={i === shown}
               onClick={() => setShown(i)}
             />
@@ -90,29 +92,27 @@ export function HangarPage({
             profile={profile}
             onUpgrade={() => onUpgrade(module)}
             onTurnIn={(item) => onTurnIn(module, item)}
+            onOpen={(id) => setShown(Math.max(0, modules.findIndex((m) => m.id === id)))}
           />
-          <p className="raid-note">
-            Upgrades take plain items from your stash pages and the rigs and backpacks on them,
-            never your worn gear. Turn items in as you find them; what's turned in stays towards
-            this level.
-          </p>
         </section>
       </div>
     </div>
   );
 }
 
-/** A module in the list down the side: its initial, name and level. */
+/** A module in the list down the side: its initial, name and level, and Ready when it can go up. */
 function ModuleCard({
   module,
   color,
   level,
+  ready,
   active,
   onClick,
 }: {
   module: HangarModuleDef;
   color: string;
   level: number;
+  ready: boolean;
   active: boolean;
   onClick: () => void;
 }): ReactNode {
@@ -131,15 +131,36 @@ function ModuleCard({
         <b>{module.name}</b>
         <span className="vendors-ll" aria-label={level ? `level ${level}` : 'not built'}>
           {level ? ROMAN[level] : 'Not built'}
+          {ready && <span className="hangar-ready"> · Ready</span>}
         </span>
       </span>
     </button>
   );
 }
 
+/** One thing the next level takes: an item, the money or the Power grid's level. */
+interface Need {
+  key: string;
+  name: string;
+  /** Under the name, in muted: where it stands. */
+  meta: string;
+  /** How many you have towards it (stash and turned in), capped at `need`. */
+  got: ReactNode;
+  need: ReactNode;
+  met: boolean;
+  /** How many short, for the note; 0 when met or not countable. */
+  short: number;
+  /** Items in the stash it can turn in now. */
+  give: number;
+  item?: string;
+  /** Tapping the row goes there (the Power grid's row). */
+  open?: (() => void) | undefined;
+}
+
 /**
- * The module picked: its name, level and blurb; each level and what it unlocks; and the
- * next level's cost (have / need), the Power grid it needs, and Upgrade (a second tap).
+ * The module picked: its name, level and blurb; then what the next level still needs, the
+ * missing first, with how many you have of each; whether it can go ahead and Build or
+ * Upgrade (a second tap); and its levels and what each unlocks last.
  */
 function ModuleHead({
   module,
@@ -147,21 +168,21 @@ function ModuleHead({
   profile,
   onUpgrade,
   onTurnIn,
+  onOpen,
 }: {
   module: HangarModuleDef;
   items: ItemDb;
   profile: Profile;
   onUpgrade: () => Promise<void>;
   onTurnIn: (item: string) => Promise<void>;
+  /** Shows another module (the Power grid, from its row). */
+  onOpen: (id: string) => void;
 }): ReactNode {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const level = moduleLevel(profile, module.id);
   const cost = upgradeCost(profile, module);
   const bad = cantUpgrade(profile, items, module);
-  const power = level < module.levels.length ? powerNeeded(module, level + 1) : 0;
-  const money = module.levels[level]?.money ?? 0;
-  const grid = moduleLevel(profile, POWER_GRID);
   const upgrade = (): void => {
     if (busy) return;
     if (!confirming) return setConfirming(true);
@@ -169,108 +190,166 @@ function ModuleHead({
     setBusy(true);
     void onUpgrade().finally(() => setBusy(false));
   };
+  const needs = cost ? nextNeeds(module, items, profile, cost, level, onOpen) : [];
+  const missing = needs.filter((n) => !n.met).length;
   return (
-    <header className="vendors-head">
-      <div className="vendors-title">
-        <h2>{module.name}</h2>
-        <span className="vendors-ll big">{level ? `Level ${ROMAN[level]}` : 'Not built'}</span>
-      </div>
-      <p className="vendors-blurb">{module.blurb}</p>
-      <ol className="hangar-levels">
-        {module.levels.map((l, i) => (
-          <li key={i} className={i < level ? 'done' : i === level ? 'next' : undefined}>
-            <b>{ROMAN[i + 1]}</b> {l.unlocks}
-          </li>
-        ))}
-      </ol>
-      {cost ? (
-        <div className="hangar-upgrade">
-          <span>{level ? `To level ${ROMAN[level + 1]}:` : 'To build it:'}</span>
-          {!!money && (
-            <span
-              className={`hangar-need${profile.money >= money ? ' met' : ''}`}
-              aria-label={`Money: ${formatMoney(profile.money)} of ${formatMoney(money)}`}
-            >
-              <b>{formatMoney(money)}</b>
-            </span>
-          )}
-          {cost.map((c) => (
-            <Need
-              key={c.item}
-              items={items}
-              cost={c}
-              busy={busy}
-              onTurnIn={() => {
-                setBusy(true);
-                void onTurnIn(c.item).finally(() => setBusy(false));
-              }}
-            />
-          ))}
-          {power > 0 && (
-            <span className={`hangar-need${grid >= power ? ' met' : ''}`}>
-              Power grid {ROMAN[power]}
-            </span>
-          )}
-          <button
-            className={`primary${confirming ? ' confirm' : ''}`}
-            disabled={busy || !!bad}
-            title={bad ?? undefined}
-            onBlur={() => setConfirming(false)}
-            onClick={upgrade}
-          >
-            {busy
-              ? 'Upgrading…'
-              : confirming
-                ? 'Use these items?'
-                : level
-                  ? `Upgrade to ${ROMAN[level + 1]}`
-                  : 'Build'}
-          </button>
-          {bad && <span className="hangar-why">{sentence(bad)}</span>}
+    <>
+      <header className="vendors-head">
+        <div className="vendors-title">
+          <h2>{module.name}</h2>
+          <span className="vendors-ll big">{level ? `Level ${ROMAN[level]}` : 'Not built'}</span>
         </div>
+        <p className="vendors-blurb">{module.blurb}</p>
+      </header>
+      {cost ? (
+        <section className="hangar-next" aria-label="Next level">
+          <h3 className="hangar-section">
+            {level ? `To level ${ROMAN[level + 1]}` : 'To build it'}
+            <span className="hangar-section-meta">
+              <b>{needs.length - missing}</b> of {needs.length} ready
+            </span>
+          </h3>
+          <div className="hangar-needs">
+            {needs.map((n) => (
+              <ListRow
+                key={n.key}
+                name={n.name}
+                meta={n.meta}
+                {...(n.open ? { onClick: n.open } : {})}
+                value={
+                  <span className={`hangar-count${n.met ? ' met' : ''}`}>
+                    {n.give > 0 && n.item && (
+                      <Button
+                        disabled={busy}
+                        onClick={() => {
+                          setBusy(true);
+                          void onTurnIn(n.item!).finally(() => setBusy(false));
+                        }}
+                      >
+                        Turn in {n.give}
+                      </Button>
+                    )}
+                    <span>
+                      {n.got}
+                      <span className="hangar-of"> / {n.need}</span>
+                    </span>
+                    {n.met ? (
+                      <span className="hangar-tick" aria-label="ready">
+                        ✓
+                      </span>
+                    ) : (
+                      <span className="hangar-short">
+                        {n.short ? `${n.short} short` : 'short'}
+                      </span>
+                    )}
+                  </span>
+                }
+              />
+            ))}
+          </div>
+          <div className="hangar-act">
+            <span className={`hangar-state${bad ? '' : ' ready'}`}>
+              {bad
+                ? `${missing} of ${needs.length} still missing`
+                : level
+                  ? 'Everything is here: ready to upgrade.'
+                  : 'Everything is here: ready to build.'}
+            </span>
+            <Button kind="main" busy={busy} disabled={!!bad} onClick={upgrade}>
+              {confirming ? 'Use these?' : level ? `Upgrade to ${ROMAN[level + 1]}` : 'Build'}
+            </Button>
+          </div>
+          <p className="hangar-fine">
+            Taken from your stash and the rigs and bags in it, never your worn gear. Turned-in items
+            stay towards this level.
+          </p>
+        </section>
       ) : (
         <p className="vendors-progress">Top level: everything it has is yours.</p>
       )}
-    </header>
+      <section aria-label="Levels">
+        <h3 className="hangar-section">Levels</h3>
+        <ol className="hangar-levels">
+          {module.levels.map((l, i) => (
+            <li key={i} className={i < level ? 'done' : i === level ? 'next' : undefined}>
+              <b>{ROMAN[i + 1]}</b>
+              <span>{l.unlocks}</span>
+              {i < level && (
+                <span className="hangar-tick" aria-label="built">
+                  ✓
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
   );
-}
-
-/** A rule's reason as a sentence: "it needs …" to "It needs …." */
-function sentence(why: string): string {
-  return `${why[0]!.toUpperCase()}${why.slice(1)}.`;
 }
 
 /**
- * An item a cost takes: its name, turned in / need and how many more the stash has, green
- * once there are enough, and Turn in while the stash has some it still needs.
+ * The next level's needs as rows, the missing first (the Power grid's level, then items
+ * and money short), then the ones that are ready. Order within each keeps the content's.
  */
-function Need({
-  items,
-  cost,
-  busy,
-  onTurnIn,
-}: {
-  items: ItemDb;
-  cost: { item: string; have: number; turned: number; need: number };
-  busy: boolean;
-  onTurnIn: () => void;
-}): ReactNode {
-  const { have, turned, need } = cost;
-  const name = itemDef(items, cost.item).name;
-  const left = need - turned;
-  const give = Math.min(left, have);
-  return (
-    <span
-      className={`hangar-need${turned + have >= need ? ' met' : ''}${turned >= need ? ' in' : ''}`}
-      aria-label={`${name}: ${turned} of ${need} turned in, ${have} in your stash`}
-    >
-      {name} <b>{turned}</b>/{need}
-      {left > 0 && <span className="hangar-have"> ({Math.min(have, 9999)} in stash)</span>}
-      {give > 0 && (
-        <button className="hangar-turn-in" disabled={busy} onClick={onTurnIn}>
-          Turn in {give}
-        </button>
-      )}
-    </span>
-  );
+function nextNeeds(
+  module: HangarModuleDef,
+  items: ItemDb,
+  profile: Profile,
+  cost: { item: string; have: number; turned: number; need: number }[],
+  level: number,
+  onOpen: (id: string) => void,
+): Need[] {
+  const out: Need[] = [];
+  const power = powerNeeded(module, level + 1);
+  if (power > 0) {
+    const grid = moduleLevel(profile, POWER_GRID);
+    out.push({
+      key: 'power',
+      name: 'Power grid',
+      meta: grid >= power ? 'Powered' : 'Build up the Power grid first',
+      got: grid ? ROMAN[Math.min(grid, power)] : '0',
+      need: ROMAN[power],
+      met: grid >= power,
+      short: 0,
+      give: 0,
+      open: grid >= power ? undefined : () => onOpen(POWER_GRID),
+    });
+  }
+  for (const c of cost) {
+    const left = c.need - c.turned;
+    const got = Math.min(c.need, c.turned + c.have);
+    const parts =
+      c.turned >= c.need
+        ? ['All turned in']
+        : [
+            c.have ? `${Math.min(c.have, 9999)} in stash` : 'None in stash',
+            c.turned && `${c.turned} turned in`,
+          ].filter(Boolean);
+    out.push({
+      key: c.item,
+      item: c.item,
+      name: itemDef(items, c.item).name,
+      meta: parts.join(' · '),
+      got,
+      need: c.need,
+      met: got >= c.need,
+      short: c.need - got,
+      give: Math.min(left, c.have),
+    });
+  }
+  const money = module.levels[level]?.money ?? 0;
+  if (money) {
+    const enough = profile.money >= money;
+    out.push({
+      key: 'money',
+      name: 'Money',
+      meta: `You have ${formatMoney(profile.money)}`,
+      got: <Money amount={Math.min(profile.money, money)} />,
+      need: <Money amount={money} />,
+      met: enough,
+      short: 0,
+      give: 0,
+    });
+  }
+  return [...out.filter((n) => !n.met), ...out.filter((n) => n.met)];
 }

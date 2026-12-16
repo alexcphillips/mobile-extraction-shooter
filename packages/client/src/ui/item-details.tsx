@@ -45,7 +45,7 @@ import { useEffect, useMemo, type ReactNode } from 'react';
 import { hangarContent, itemOrigins, loadVendors } from '../content';
 import { itemPortrait } from '../render/item-portrait';
 import { levelColor } from './levels';
-import { formatMoney } from './money';
+import { IconButton, Money } from './kit';
 import { colorOf, tenths } from './raid-screen';
 import { signedShare, STAT_NAMES, StatChange, StatScore } from './stat-bars';
 
@@ -136,7 +136,7 @@ export function ItemDetails({
   const source = itemOrigins().get(def.id);
   const card = (
     <div
-      className={`item-details${panel ? ' panel' : ''}`}
+      className={`item-details${panel ? ' docked' : ''}`}
       role="dialog"
       aria-label={def.name}
       style={{ borderTopColor: colorOf(def) }}
@@ -147,9 +147,7 @@ export function ItemDetails({
           {kindOf(def)} · {def.rarity[0]!.toUpperCase() + def.rarity.slice(1)}
         </span>
         <span className="raid-spacer" />
-        <button className="item-details-close" aria-label="Close" onClick={onClose}>
-          ✕
-        </button>
+        <IconButton icon="close" label="Close" onClick={onClose} />
       </header>
       <div className="item-details-scroll">
         <div className="item-details-body">
@@ -305,13 +303,17 @@ function Value({
       {buyFor !== undefined && (
         <div className="item-details-total">
           <span>Costs</span>
-          <b>{formatMoney(buyFor)}</b>
+          <b>
+            <Money amount={buyFor} />
+          </b>
         </div>
       )}
       {total > 0 && (
         <div className="item-details-total">
           <span>{money ? 'Worth' : 'Vendors pay'}</span>
-          <b>{formatMoney(total)}</b>
+          <b>
+            <Money amount={total} />
+          </b>
         </div>
       )}
       {total > 0 && parts.length > 1 && (
@@ -322,7 +324,7 @@ function Value({
                 {itemDef(items, p.id).name}
                 {p.count > 1 && ` × ${p.count}`}
               </span>
-              <span>{formatMoney(p.price)}</span>
+              <Money amount={p.price} />
             </li>
           ))}
         </ul>

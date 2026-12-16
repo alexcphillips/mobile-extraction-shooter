@@ -2,6 +2,7 @@ import { ACCOUNT, type ProfileResponse } from '@mes/shared';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AccountError, signIn } from '../account';
+import { Button } from './kit';
 
 type Mode = 'login' | 'register';
 
@@ -105,9 +106,9 @@ function AccountScreen({ onDone, start }: Props): ReactNode {
         <p className="account-error" role="alert">
           {error}
         </p>
-        <button type="submit" className="primary" disabled={busy}>
-          {busy ? 'One moment…' : register ? 'Create account' : 'Sign in'}
-        </button>
+        <Button kind="main" submit busy={busy}>
+          {register ? 'Create account' : 'Sign in'}
+        </Button>
         <p className="account-switch">
           {register ? 'Have an account? ' : 'New here? '}
           <button type="button" onClick={() => switchTo(register ? 'login' : 'register')}>
@@ -162,9 +163,9 @@ function MessageScreen({ message, onDone }: { message: Message; onDone: () => vo
             {t}
           </p>
         ))}
-        <button type="button" className="primary" onClick={onDone}>
+        <Button kind="main" onClick={onDone}>
           {message.button}
-        </button>
+        </Button>
       </div>
     </div>
   );

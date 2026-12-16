@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "top-shelf-bar",
+  "name": "Top-shelf bar",
+  "about": "A top spot's bar: good bottles and now and then a fine one.",
+  "mix": {
+    "tables": {
+      "bar": 1,
+      "fine-wine": 0.25
+    },
+    "each": true
+  }
+}

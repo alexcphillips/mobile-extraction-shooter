@@ -31,6 +31,10 @@
     {
       "item": "military-mre",
       "weight": 1.2
+    },
+    {
+      "item": "jug-of-cooking-oil",
+      "weight": 2.5
     }
   ]
 }

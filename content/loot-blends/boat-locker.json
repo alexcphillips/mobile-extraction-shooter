@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "boat-locker",
+  "name": "Boat locker",
+  "about": "A boat's or quay's locker: marine kit, papers, a first-aid kit.",
+  "mix": {
+    "tables": {
+      "marine-kit": 1,
+      "documents": 0.4,
+      "medical": 0.3
+    },
+    "each": true
+  }
+}

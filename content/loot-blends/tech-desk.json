@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "tech-desk",
+  "name": "Tech desk",
+  "about": "A workstation where someone built and fixed machines.",
+  "mix": {
+    "tables": {
+      "electronics": 1,
+      "pc-parts": 0.5,
+      "documents": 0.2
+    },
+    "each": true
+  }
+}

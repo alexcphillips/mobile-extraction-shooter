@@ -271,7 +271,16 @@ export function stevedoreTower({ C }) {
         { axis: 'z', c: T.x0, at: 23.4, w: 1.4, y: F + 0.95, h: 1.3, glass },
         { axis: 'z', c: T.x0, at: 24.9, w: 1.4, y: 2 * F + 0.95, h: 1.3, glass },
         // east: the outside stair's doors at the first and second floors
-        { axis: 'z', c: T.x1, at: 22.75, w: 1, y: F, h: 2.1, door: door('Mess') },
+        // hinged on the north, so it opens along the landing's rail, clear of the flight's head
+        {
+          axis: 'z',
+          c: T.x1,
+          at: 22.75,
+          w: 1,
+          y: F,
+          h: 2.1,
+          door: { ...door('Mess'), hinge: 'right' },
+        },
         { axis: 'z', c: T.x1, at: 29.2, w: 1, y: 2 * F, h: 2.1, door: door('Tally office') },
       ],
       inside: L.renderIn,

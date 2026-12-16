@@ -6,6 +6,8 @@ import { CHEST, HEAD, STOMACH, type DamageEvent, type Zone } from './health';
 import { pouchCount, pouchTake } from './quest-pouch';
 import { insidePolygon, investigateInReach, type InvestigateSpot } from './raid';
 import type { Character, EntityId, SimState } from './state';
+import { unset } from './unset';
+import { hypot3 } from '../math';
 
 /*
  * The facts a raid records for each player's quests (features/vendors-and-quests.md →
@@ -147,7 +149,7 @@ export function recordQuests(state: SimState): void {
         attachments: gun
           ? Object.values(gun.attachments ?? {}).filter((a): a is string => !!a)
           : [],
-        distance: Math.hypot(killer.x - dead.x, killer.y - dead.y, killer.z - dead.z),
+        distance: hypot3(killer.x - dead.x, killer.y - dead.y, killer.z - dead.z),
         ...(hit && hit.cause !== 'explosion' && hit.cause !== 'fall'
           ? { hit: hitPart(hit.zone) }
           : {}),
@@ -226,7 +228,7 @@ export function spotHas(gear: Gear, item: string): number {
 export function holdQuestSpot(state: SimState, c: Character, holding: boolean): void {
   const s = holding && !c.ai && !c.health.dead ? investigateInReach(state, c) : null;
   if (!s || spotBlocked(state, c, s)) {
-    delete c.questing;
+    unset(c, 'questing');
     return;
   }
   const held = c.questing?.marker === s.marker ? c.questing.held + TICK_SECONDS : TICK_SECONDS;
@@ -234,7 +236,7 @@ export function holdQuestSpot(state: SimState, c: Character, holding: boolean): 
     c.questing = { marker: s.marker, held };
     return;
   }
-  delete c.questing;
+  unset(c, 'questing');
   if (s.item) {
     // The quest pouch first (a quest item), then what they carry (a regular item).
     const need = (s.count ?? 1) - pouchTake(c.gear, s.item, s.count ?? 1);

@@ -4,9 +4,25 @@
   "name": "House paintings",
   "rolls": [1, 1],
   "items": [
-    { "item": "lighthouse-painting", "weight": 0.45 },
-    { "item": "waterfall-painting", "weight": 0.45 },
-    { "item": "the-tempest", "weight": 0.07 },
-    { "item": "portrait-of-the-regent", "weight": 0.03 }
+    {
+      "item": "lighthouse-painting",
+      "weight": 0.45
+    },
+    {
+      "item": "waterfall-painting",
+      "weight": 0.45
+    },
+    {
+      "item": "lavender-fields",
+      "weight": 0.4
+    },
+    {
+      "item": "the-tempest",
+      "weight": 0.07
+    },
+    {
+      "item": "portrait-of-the-regent",
+      "weight": 0.03
+    }
   ]
 }

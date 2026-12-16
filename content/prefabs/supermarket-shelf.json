@@ -1008,10 +1008,7 @@
       "id": "loose",
       "pos": [0.62, 1.06, 0.22],
       "mix": {
-        "tables": {
-          "groceries": 1,
-          "household": 0.6
-        }
+        "blend": "shop-shelf"
       },
       "chance": 0.2
     }

@@ -27,10 +27,15 @@ import {
 } from './grenades';
 import { HEALTH, LEFT_ARM, RIGHT_LEG, TOTAL_HP, totalHp } from './health';
 import { zoneToTreat, type MedRef } from './meds';
-import { HIT_CAPSULES, capsuleEnds, createCharacterHit, raycastCharacters } from './hit-zones';
+import {
+  HIT_CAPSULES,
+  bodyPoint,
+  capsuleEnds,
+  createCharacterHit,
+  raycastCharacters,
+} from './hit-zones';
 import { MOVEMENT } from './movement';
 import {
-  bodyPoint,
   entityById,
   eyeHeight,
   spawnCharacter,
@@ -61,6 +66,7 @@ import {
 } from './routes';
 import { searchContainer } from './looting';
 import { timeLeft } from './raid';
+import { hypot, hypot3 } from '../math';
 
 /*
  * Enemy AI. Session 7: getting around, seeing and hearing. Session 8: fighting. Each
@@ -280,14 +286,16 @@ export const AI = {
    * It aims lower the less sure its shot is, as a shooter goes for center mass (2026-12-12,
    * the user's call: face shots ended most fights). The top of its error (vertical wander
    * plus aimMargin times its gun's spread, hip or aimed, in radians times the range) stays
-   * aimChinGap meters under the bottom of the head where it is now (a runner's head drops
-   * and leans into the run; a fixed share of standing height left the aim a few
+   * aimChinGap meters under the bottom of the head's capsule where it is now (a runner's
+   * head drops and leans into the run; a fixed share of standing height left the aim a few
    * centimeters under a strafer's face at 3–5 m); never lower than aimLowest.
    * Aiming at the upper chest with error that reached the face put head or face in 60–90%
    * of deaths (shots-to-kill.measure.test.ts, rifle held, still and strafing): a wander up
    * killed outright while one down only wounded. A sure shot still aims at aimHeight.
+   * CH-3g fitted the head's capsule to the skull, its bottom 7 cm higher (the neck under it
+   * is a capsule of its own): the gap keeps the aim where it was measured.
    */
-  aimChinGap: 0,
+  aimChinGap: 0.07,
   aimMargin: 0.45,
   aimLowest: 0.55,
   /**
@@ -1070,6 +1078,86 @@ function createInput(): PlayerInput {
  * Adds an enemy at a spawn, guarding it or walking a patrol from its first point. With a
  * radius it stands at a random clear spot within it; that spot is its home.
  */
+/** The keys of T that may be left out. */
+type OptionalKeys<T> = { [K in keyof T]-?: object extends Pick<T, K> ? K : never }[keyof T];
+
+/**
+ * Every optional field of AiState. Each AI state is given all of them (as undefined) when
+ * it's made, in this order, so they all have one shape in V8. Left to come and go, they came
+ * in nearly as many shapes as there were AI, and V8 then boxes every fraction it reads from
+ * one: most of the sim's garbage. Leave a field undefined rather than deleting it.
+ */
+const AI_OPTIONAL = [
+  'faction',
+  'cautious',
+  'offFor',
+  'offAgain',
+  'stuckX',
+  'stuckZ',
+  'flee',
+  'quirk',
+  'quirkTime',
+  'quirkNext',
+  'squad',
+  'squadSlot',
+  'followYaw',
+  'followSide',
+  'loot',
+  'reroute',
+  'unstick',
+  'unstickSide',
+  'detour',
+  'detours',
+  'legTries',
+  'hunt',
+  'rush',
+  'below',
+  'climb',
+  'planned',
+  'pinTry',
+  'calledAt',
+  'toss',
+  'nextThrow',
+  'nextSlide',
+  'quarry',
+  'trail',
+  'blocked',
+  'vantage',
+  'aggro',
+  'blindFor',
+  'open',
+  'seenX',
+  'seenY',
+  'seenZ',
+  'bait',
+  'rage',
+  'rageHurt',
+  'rageSince',
+  'nextRage',
+  'healCover',
+  'stagger',
+  'voiced',
+  'deaf',
+  'passive',
+  'harmless',
+  'ground',
+  'fixIn',
+  'fixed',
+  'ambush',
+  'ambushAgain',
+  'closeIn',
+  'bound',
+] as const satisfies readonly OptionalKeys<AiState>[];
+// An optional field missing from AI_OPTIONAL is a type error here, naming it.
+type MissingAiOptional = Exclude<OptionalKeys<AiState>, (typeof AI_OPTIONAL)[number]>;
+const aiOptionalListed: [MissingAiOptional] extends [never] ? true : MissingAiOptional = true;
+void aiOptionalListed;
+
+function fillAiShape(ai: AiState): void {
+  const o = ai as unknown as Record<string, unknown>;
+  for (const k of AI_OPTIONAL) if (!(k in o)) o[k] = undefined;
+}
+
 export function spawnEnemy(
   state: SimState,
   world: CollisionWorld,
@@ -1175,6 +1263,7 @@ export function spawnEnemy(
     wayY: 0,
     wayZ: 0,
   };
+  fillAiShape(c.ai);
   if (voiced) c.ai.voiced = true;
   if (options.deaf) c.ai.deaf = true;
   if (options.passive) c.ai.passive = true;
@@ -1313,10 +1402,11 @@ function look(
   let playerD = Infinity;
   const saw = ai.seesTarget;
   ai.seesTarget = false;
-  for (const e of state.entities) {
+  for (let ei = 0; ei < state.entities.length; ei++) {
+    const e = state.entities[ei]!;
     if (e.health.dead || e.admin?.peaceful || !hostile(c, e)) continue;
     // Another AI further off than aiEngage isn't its business, unless it's fighting it.
-    if (e.ai && e.id !== ai.target && Math.hypot(e.x - c.x, e.y - c.y, e.z - c.z) > AI.aiEngage)
+    if (e.ai && e.id !== ai.target && hypot3(e.x - c.x, e.y - c.y, e.z - c.z) > AI.aiEngage)
       continue;
     const rate = sightRate(state, c, ai, e, world);
     if (e.id === ai.target && rate > 0) ai.seesTarget = true;
@@ -1328,7 +1418,7 @@ function look(
       best = e;
     }
     if (rate > 0 && !e.ai) {
-      const d = Math.hypot(e.x - c.x, e.z - c.z);
+      const d = hypot(e.x - c.x, e.z - c.z);
       if (d < playerD) {
         playerD = d;
         player = e;
@@ -1344,7 +1434,7 @@ function look(
     }
     // Fighting an AI with a player in view and near enough: it turns on the player.
     if (target.ai && player && playerD <= AI.playerSwitch) {
-      const td = Math.hypot(target.x - c.x, target.z - c.z);
+      const td = hypot(target.x - c.x, target.z - c.z);
       if (!ai.seesTarget || playerD <= td * AI.playerCloser) {
         turnOn(ai, player);
         return;
@@ -1354,7 +1444,7 @@ function look(
       ai.closeIn = false;
       // Back in sight. Where it last saw you (focus, still) it's ready for; somewhere
       // else after a while takes a fresh reaction, and aim off by about how far you went.
-      const moved = Math.hypot(target.x - ai.focusX, target.z - ai.focusZ);
+      const moved = hypot(target.x - ai.focusX, target.z - ai.focusZ);
       if (
         (ai.activity === 'ambush' && ai.ambush?.set) ||
         (ai.activity === 'advance' && ai.bound?.set)
@@ -1369,7 +1459,7 @@ function look(
         ai.ambush = null;
         ai.bound = null;
       } else if (ai.unseen > AI.reacquire && moved > AI.relocated) {
-        const d = Math.max(1, Math.hypot(target.x - c.x, target.z - c.z));
+        const d = Math.max(1, hypot(target.x - c.x, target.z - c.z));
         ai.reaction = reactionTo(ai, target);
         ai.aimError = Math.max(
           ai.aimError,
@@ -1456,7 +1546,7 @@ function sightRate(
   const oz = c.z;
   const dx = e.x - ox;
   const dz = e.z - oz;
-  const across = Math.hypot(dx, dz);
+  const across = hypot(dx, dz);
   if (across > AI.sightRange) return 0;
   const ahead = across > 1e-6 ? (dx * -Math.sin(c.yaw) + dz * -Math.cos(c.yaw)) / across : 1;
   const halfFov = ai.skill.fov === undefined ? HALF_FOV_COS : Math.cos((ai.skill.fov / 2) * DEG);
@@ -1473,7 +1563,7 @@ function sightRate(
     smokeBlocks(state.smokes, ox, oy, oz, b.x, b.y, b.z)
   )
     return 0;
-  const d = Math.hypot(across, h.y - oy);
+  const d = hypot(across, h.y - oy);
   if (d < AI.instantRange) return Infinity;
 
   let rate = 1 / AI.reaction;
@@ -1485,7 +1575,7 @@ function sightRate(
   if (e.height < MOVEMENT.standHeight - 0.1) rate *= AI.crouchedRate;
   if (e.height < MOVEMENT.crouchHeight - 0.1) rate *= AI.proneRate;
   if (e.lean) rate *= 1 - (1 - AI.leaningRate) * Math.abs(e.lean);
-  const speed = Math.hypot(e.vx, e.vz);
+  const speed = hypot(e.vx, e.vz);
   if (speed < 0.2) rate *= AI.stillRate;
   else if (speed > MOVEMENT.walkSpeed + 0.5) rate *= AI.sprintingRate;
   if (ai.awareness !== 'unaware') rate *= AI.waryRate;
@@ -1501,7 +1591,7 @@ function sightRate(
  */
 function sprintOpen(ai: AiState): void {
   if (!ai.skill.sprints || !ai.open) return;
-  const d = Math.hypot(wishX, wishZ);
+  const d = hypot(wishX, wishZ);
   if (d < 1e-6) return;
   wishX /= d;
   wishZ /= d;
@@ -1514,7 +1604,7 @@ function sprintOpen(ai: AiState): void {
  */
 function sprintFar(ai: AiState, d: number, from: number): void {
   if (!ai.skill.sprints || d <= from) return;
-  const w = Math.hypot(wishX, wishZ);
+  const w = hypot(wishX, wishZ);
   if (w < 1e-6) return;
   wishX /= w;
   wishZ /= w;
@@ -1549,9 +1639,11 @@ function slowForBlind(state: SimState, c: Character, ai: AiState, world: Collisi
 /** Whether its path, in the next AI.blindAhead meters, has a doorway or (hunting) a corner it can't see round. */
 function blindAhead(c: Character, ai: AiState, world: CollisionWorld, hunting: boolean): boolean {
   if (!ai.hasGoal) return false;
-  const corners = hunting && Math.hypot(ai.focusX - c.x, ai.focusZ - c.z) < AI.blindNear;
+  const corners = hunting && hypot(ai.focusX - c.x, ai.focusZ - c.z) < AI.blindNear;
   const eye = eyeHeight(c);
   const step = 0.5;
+  // Every point it looks at is within AI.blindAhead (and a step) of it: the doors there.
+  const near = world.doorsNear(c.x, c.z, AI.blindAhead + step);
   let x = c.x;
   let y = c.y;
   let z = c.z;
@@ -1560,19 +1652,20 @@ function blindAhead(c: Character, ai: AiState, world: CollisionWorld, hunting: b
     const dx = ai.path[i]! - x;
     const dy = ai.path[i + 1]! - y;
     const dz = ai.path[i + 2]! - z;
-    const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / step));
+    const n = Math.max(1, Math.ceil(hypot(dx, dz) / step));
     for (let k = 1; k <= n; k++) {
       const px = x + (dx * k) / n;
       const py = y + (dy * k) / n;
       const pz = z + (dz * k) / n;
-      for (let j = 0; j < world.doors.length; j++) {
+      for (let q = 0; q < near; q++) {
+        const j = world.near[q]!;
         const d = world.doors[j]!;
         if (Math.abs(d.x - px) > d.width || Math.abs(d.z - pz) > d.width) continue;
         if (Math.abs(d.y - py) > 1 || world.isDoorGone(j)) continue;
         if (world.doorDistance(j, false, px, pz) < step) return true;
       }
       if (corners && !clearLine(world, c.x, eye, c.z, px, py + AI.watchHeight, pz)) return true;
-      gone += Math.hypot(dx, dz) / n;
+      gone += hypot(dx, dz) / n;
       if (gone >= AI.blindAhead) return false;
     }
     x += dx;
@@ -1596,8 +1689,8 @@ function onGround(ai: AiState, x: number, z: number, beyond = 0): boolean {
   if (ai.ground) return insideOutline(ai.ground, x, z);
   const r = ai.skill.territory + beyond;
   const p = ai.patrol;
-  if (p.length === 0) return Math.hypot(x - ai.homeX, z - ai.homeZ) <= r;
-  for (let i = 0; i < p.length; i += 3) if (Math.hypot(x - p[i]!, z - p[i + 2]!) <= r) return true;
+  if (p.length === 0) return hypot(x - ai.homeX, z - ai.homeZ) <= r;
+  for (let i = 0; i < p.length; i += 3) if (hypot(x - p[i]!, z - p[i + 2]!) <= r) return true;
   return false;
 }
 
@@ -1650,7 +1743,7 @@ function pushUp(state: SimState, c: Character, ai: AiState): boolean {
     ai.below < TACTICS.climbAfter ||
     !ai.reachable ||
     !CLIMB_FROM.includes(ai.activity) ||
-    Math.hypot(ai.focusX - c.x, ai.focusZ - c.z) > TACTICS.climbRange ||
+    hypot(ai.focusX - c.x, ai.focusZ - c.z) > TACTICS.climbRange ||
     !mayGo(ai, ai.focusX, ai.focusZ)
   )
     return false;
@@ -1719,7 +1812,7 @@ export function clearLine(
   const dx = tx - ox;
   const dy = ty - oy;
   const dz = tz - oz;
-  const d = Math.hypot(dx, dy, dz);
+  const d = hypot3(dx, dy, dz);
   if (d < 1e-6) return true;
   // Glass is seen and heard through. Foliage hides (MT-3) but sound and blasts pass it.
   if (world.raycast(ox, oy, oz, dx / d, dy / d, dz / d, d, undefined, true) !== Infinity)
@@ -1742,7 +1835,7 @@ export function playerDistance(
   for (const e of state.entities) {
     if (e.ai || e.health.dead) continue;
     const ey = eyeHeight(e);
-    const d = Math.hypot(e.x - x, ey - eye, e.z - z);
+    const d = hypot3(e.x - x, ey - eye, e.z - z);
     if (d <= AI.sightRange && clearLine(world, e.x, ey, e.z, x, eye, z)) return 0;
     if (d < best) best = d;
   }
@@ -1776,7 +1869,7 @@ export function exposedSpawns(
     const py = ground(p);
     for (const e of markers) {
       if (e.type !== 'enemySpawn') continue;
-      const distance = Math.hypot(e.x - p.x, e.z - p.z);
+      const distance = hypot(e.x - p.x, e.z - p.z);
       if (distance > Math.max(clearance, AI.sightRange)) continue;
       const seen = distance <= AI.sightRange && clearLine(world, p.x, py, p.z, e.x, ground(e), e.z);
       if (seen || distance < clearance) out.push({ enemy: e.id, player: p.id, distance, seen });
@@ -1803,12 +1896,12 @@ function listenForSteps(state: SimState, c: Character, ai: AiState, items: ItemD
   for (const e of state.entities) {
     if (e.ai || e.health.dead || e.admin?.peaceful || e.mode !== 'ground') continue;
     if (e.height < MOVEMENT.standHeight - 0.1) continue;
-    const speed = Math.hypot(e.vx, e.vz);
+    const speed = hypot(e.vx, e.vz);
     const range =
       (speed > MOVEMENT.walkSpeed + 0.5 ? AI.sprintSteps : speed > 1 ? AI.walkSteps : 0) *
       (ai.skill.hearing ?? 1) *
       stepNoise(items, e);
-    const d = Math.hypot(e.x - c.x, e.y - c.y, e.z - c.z);
+    const d = hypot3(e.x - c.x, e.y - c.y, e.z - c.z);
     if (d > range) continue;
     if (ai.awareness === 'alert') {
       if (e.id === ai.target) setFocus(ai, e.x, e.y, e.z);
@@ -1846,7 +1939,7 @@ function listenForHands(state: SimState, c: Character, ai: AiState): void {
   for (const e of state.entities) {
     if (e.ai || e.health.dead || e.admin?.peaceful) continue;
     if (!e.using && !((heldWeapon(e)?.reloading ?? 0) > 0)) continue;
-    const d = Math.hypot(e.x - c.x, e.y - c.y, e.z - c.z);
+    const d = hypot3(e.x - c.x, e.y - c.y, e.z - c.z);
     if (d > range) continue;
     const fighting = ai.awareness === 'alert' || ai.awareness === 'searching';
     if (fighting && e.id === ai.target && !ai.skill.listen) {
@@ -1885,7 +1978,8 @@ function hearEvents(
       const by = entityById(state, ev.by);
       if (by && !by.health.dead && hostile(c, by) && !by.admin?.peaceful) {
         // A hit wakes a passive enemy (TU-2): from now on it sees as any other does.
-        delete ai.passive;
+        // (cleared, not deleted, so every AI state keeps one shape: fillAiShape)
+        (ai as { passive?: unknown }).passive = undefined;
         // Hurt by someone it can't see (asked before it turns to them): Jug's rage (AI-8).
         if (ai.skill.enrage && !ai.rage) hurtUnseen(state, c, ai, world, by, ev.amount);
         alarm(ai, by, by.x, by.y, by.z);
@@ -1918,7 +2012,7 @@ function hearEvents(
       // walls or not, and placed as they are. Enemies' groans are for players only.
       const by = entityById(state, ev.by);
       if (!by || by.ai || by.health.dead || by.admin?.peaceful) continue;
-      const d = Math.hypot(by.x - c.x, by.y - c.y, by.z - c.z);
+      const d = hypot3(by.x - c.x, by.y - c.y, by.z - c.z);
       if (d > AI.sprintSteps * (ai.skill.hearing ?? 1)) continue;
       if (ai.awareness !== 'alert') heardAt(state, c, ai, by, d, true);
       else if (by.id === ai.target) setFocus(ai, by.x, by.y, by.z);
@@ -1961,7 +2055,7 @@ function hearEvents(
       ev.toY,
       ev.toZ,
     );
-    const d = Math.hypot(ev.fromX - c.x, ev.fromY - eyeHeight(c), ev.fromZ - c.z);
+    const d = hypot3(ev.fromX - c.x, ev.fromY - eyeHeight(c), ev.fromZ - c.z);
     if (miss <= AI.nearMiss) {
       alarm(ai, by, by.x, by.y, by.z);
       continue;
@@ -2011,7 +2105,7 @@ function allyShot(
   loudness: number,
 ): void {
   if (ai.awareness === 'alert' || !ally.ai || ally.ai.target === 0) return;
-  const d = Math.hypot(x - c.x, y - eyeHeight(c), z - c.z);
+  const d = hypot3(x - c.x, y - eyeHeight(c), z - c.z);
   if (d > loudness * AI.investigateShot) return;
   const target = entityById(state, ally.ai.target);
   if (!target || target.health.dead || target.admin?.peaceful || !hostile(c, target)) return;
@@ -2045,7 +2139,7 @@ function heardExplosion(
   // A squad doesn't go looking for AI's fights (as for their gunfire), nor a boss off its
   // ground.
   if (source?.ai && (ai.squad !== undefined || !onGround(ai, x, z))) return;
-  const d = Math.hypot(x - c.x, y - eyeHeight(c), z - c.z);
+  const d = hypot3(x - c.x, y - eyeHeight(c), z - c.z);
   if (d > loudness) return;
   const loud = heardLoudness(world, c, x, y, z, loudness);
   if (d <= loud) heardNoise(state, c, ai, x, y, z, d, true, true);
@@ -2119,7 +2213,7 @@ function heardNoise(
  */
 function canWatch(state: SimState, c: Character, ai: AiState, world: CollisionWorld): boolean {
   if ((state.tick + c.id) % AI.perceiveEvery !== 0) return false;
-  if (Math.hypot(ai.focusX - c.x, ai.focusY - c.y, ai.focusZ - c.z) > AI.watchRange) return false;
+  if (hypot3(ai.focusX - c.x, ai.focusY - c.y, ai.focusZ - c.z) > AI.watchRange) return false;
   return clearLine(world, c.x, eyeHeight(c), c.z, ai.focusX, ai.focusY + AI.watchHeight, ai.focusZ);
 }
 
@@ -2171,16 +2265,16 @@ function joinResponders(state: SimState, c: Character, x: number, z: number): bo
   let furthestD = -1;
   for (const e of state.entities) {
     if (e === c || !e.ai || e.health.dead || !responding(e.ai) || hostile(c, e)) continue;
-    if (Math.hypot(e.ai.focusX - x, e.ai.focusZ - z) > AI.responderRadius) continue;
+    if (hypot(e.ai.focusX - x, e.ai.focusZ - z) > AI.responderRadius) continue;
     count++;
-    const d = Math.hypot(e.x - x, e.z - z);
+    const d = hypot(e.x - x, e.z - z);
     if (d > furthestD) {
       furthestD = d;
       furthest = e;
     }
   }
   if (count < AI.responders) return true;
-  if (!furthest || Math.hypot(c.x - x, c.z - z) >= furthestD) return false;
+  if (!furthest || hypot(c.x - x, c.z - z) >= furthestD) return false;
   const ai = furthest.ai!;
   ai.investigate = false;
   if (ai.activity !== 'look') {
@@ -2211,7 +2305,7 @@ function segmentDistance(
     len2 > 0
       ? Math.max(0, Math.min(1, ((px - ax) * abx + (py - ay) * aby + (pz - az) * abz) / len2))
       : 0;
-  return Math.hypot(ax + abx * t - px, ay + aby * t - py, az + abz * t - pz);
+  return hypot3(ax + abx * t - px, ay + aby * t - py, az + abz * t - pz);
 }
 
 // ----------------------------------------------------------------------- awareness changes
@@ -2374,7 +2468,7 @@ function calmDown(c: Character, ai: AiState, resume = true): void {
     ai.legSet = false;
     let best = Infinity;
     for (let i = 0; resume && i < ai.patrol.length / 3; i++) {
-      const d = Math.hypot(ai.patrol[i * 3]! - c.x, ai.patrol[i * 3 + 2]! - c.z);
+      const d = hypot(ai.patrol[i * 3]! - c.x, ai.patrol[i * 3 + 2]! - c.z);
       if (d < best) {
         best = d;
         ai.patrolIndex = i;
@@ -2437,7 +2531,7 @@ function behave(
         const r = moveTo(state, c, ai, nav, ai.legX, ai.legY, ai.legZ, AI.walkPace, false, arrive);
         faceYaw = moveYaw;
         if (r === 'moving') {
-          sprintAbout(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
+          sprintAbout(ai, hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
           break;
         }
         if (wait > 0) {
@@ -2470,7 +2564,7 @@ function behave(
           ai.hasGoal = false;
           break;
         }
-        if (Math.hypot(ai.homeX - c.x, ai.homeZ - c.z) > 1.5) {
+        if (hypot(ai.homeX - c.x, ai.homeZ - c.z) > 1.5) {
           const r = moveTo(
             state,
             c,
@@ -2486,7 +2580,7 @@ function behave(
           );
           faceYaw = moveYaw;
           if (r === 'moving') {
-            sprintAbout(ai, Math.hypot(ai.homeX - c.x, ai.homeZ - c.z), AI.travelSprint);
+            sprintAbout(ai, hypot(ai.homeX - c.x, ai.homeZ - c.z), AI.travelSprint);
             break;
           }
           // As close as it gets (a long way round that runs out of search, or a spot it
@@ -2529,7 +2623,7 @@ function behave(
         faceYaw = moveYaw;
         // Rushing toward gunfire or a blast; footsteps and glimpses are walked up to.
         if (r === 'moving' && ai.cautious)
-          sprintAbout(ai, Math.hypot(ai.focusX - c.x, ai.focusZ - c.z), AI.noiseSprint);
+          sprintAbout(ai, hypot(ai.focusX - c.x, ai.focusZ - c.z), AI.noiseSprint);
         if (r !== 'moving') {
           ai.activity = 'scan';
           ai.timer = AI.scanTime;
@@ -2539,7 +2633,7 @@ function behave(
       }
       case 'watch': {
         faceYaw = yawTo(c, ai.focusX, ai.focusZ);
-        const across = Math.hypot(ai.focusX - c.x, ai.focusZ - c.z);
+        const across = hypot(ai.focusX - c.x, ai.focusZ - c.z);
         facePitch = Math.atan2(ai.focusY + AI.watchHeight - eyeHeight(c), across);
         ai.input.aim = true;
         reloadIfLow(state, c, items, 1);
@@ -2612,7 +2706,7 @@ function behave(
         if (!w) {
           // Unarmed: faces you and closes in.
           faceYaw = yawTo(c, ai.focusX, ai.focusZ);
-          const across = Math.hypot(ai.focusX - c.x, ai.focusZ - c.z);
+          const across = hypot(ai.focusX - c.x, ai.focusZ - c.z);
           facePitch = Math.atan2(ai.focusY + MOVEMENT.standHeight * 0.8 - eyeHeight(c), across);
           if (!ai.seesTarget || across > AI.approachRange)
             moveTo(state, c, ai, nav, ai.focusX, ai.focusY, ai.focusZ, AI.walkPace, true);
@@ -2650,7 +2744,7 @@ function behave(
           !ai.seesTarget &&
           !c.slide &&
           (wishX !== 0 || wishZ !== 0) &&
-          Math.hypot(quarryX - c.x, quarryZ - c.z) >
+          hypot(quarryX - c.x, quarryZ - c.z) >
             (charging ? JUG.chargeSprint : rushing ? TACTICS.rushSprint : TACTICS.sprintFrom)
         ) {
           // Sprinting round the corner, slowing to come round it aimed.
@@ -2674,10 +2768,7 @@ function behave(
         const wantCover =
           !rushing &&
           !ai.skill.charge &&
-          !(
-            ai.skill.sprintToCover &&
-            Math.hypot(target.x - c.x, target.z - c.z) < TACTICS.closeFight
-          ) &&
+          !(ai.skill.sprintToCover && hypot(target.x - c.x, target.z - c.z) < TACTICS.closeFight) &&
           (ai.hurt || ai.exposed >= ai.exposeLimit || (w.mag === 0 && ai.exposed > 0.5));
         if (!wantCover || coversLeft <= 0) break;
         coversLeft--;
@@ -2703,7 +2794,7 @@ function behave(
         if (
           sees &&
           ai.skill.sprintToCover &&
-          Math.hypot(target!.x - c.x, target!.z - c.z) < TACTICS.closeFight
+          hypot(target!.x - c.x, target!.z - c.z) < TACTICS.closeFight
         ) {
           backToFight(state, ai);
           break;
@@ -2714,7 +2805,7 @@ function behave(
         // A PMC sprints there (AI rework session 5), turning to face you for the last of it;
         // seeing its target, it walks there firing instead (2026-11-08).
         const sprint =
-          !!ai.skill.sprintToCover && !sees && Math.hypot(ai.coverX - c.x, ai.coverZ - c.z) > 2;
+          !!ai.skill.sprintToCover && !sees && hypot(ai.coverX - c.x, ai.coverZ - c.z) > 2;
         // Right onto the spot: a little off it may not be hidden.
         const r = moveTo(
           state,
@@ -2764,7 +2855,7 @@ function behave(
           ai.activity = 'peek';
           ai.hasGoal = false;
           ai.timer =
-            AI.peekTime + Math.hypot(ai.peekX - c.x, ai.peekZ - c.z) / (MOVEMENT.walkSpeed * 0.8);
+            AI.peekTime + hypot(ai.peekX - c.x, ai.peekZ - c.z) / (MOVEMENT.walkSpeed * 0.8);
         }
         break;
       case 'peek': {
@@ -2790,7 +2881,7 @@ function behave(
           faceYaw = yawTo(c, ai.focusX, ai.focusZ);
           facePitch = Math.atan2(
             ai.focusY + MOVEMENT.standHeight * 0.6 - eyeHeight(c),
-            Math.hypot(ai.focusX - c.x, ai.focusZ - c.z),
+            hypot(ai.focusX - c.x, ai.focusZ - c.z),
           );
           ai.input.aim = true;
           if (r !== 'moving') {
@@ -2816,7 +2907,7 @@ function behave(
           break;
         }
         // Right onto the spot: a little off, round a corner, it may not see.
-        const off = Math.hypot(ai.coverX - c.x, ai.coverZ - c.z);
+        const off = hypot(ai.coverX - c.x, ai.coverZ - c.z);
         if (off > TACTICS.flankArrive) {
           const far = off > TACTICS.sprintFrom;
           const r = moveTo(
@@ -2855,7 +2946,7 @@ function behave(
           ai.timer = TACTICS.flankWatch;
         }
         faceYaw = yawTo(c, ai.focusX, ai.focusZ);
-        const across = Math.hypot(ai.focusX - c.x, ai.focusZ - c.z);
+        const across = hypot(ai.focusX - c.x, ai.focusZ - c.z);
         facePitch = Math.atan2(ai.focusY + 1.2 - eyeHeight(c), across);
         ai.input.aim = true;
         reloadIfLow(state, c, items, 1);
@@ -2877,7 +2968,7 @@ function behave(
         // Time's up, or a fix puts its target well off where it planned from: planned
         // again, keeping its spot if you'd still come round the same corner. Time's up
         // with its target gone from its ground: searching (or back to its patrol).
-        const drift = Math.hypot(ai.focusX - a.fx, ai.focusZ - a.fz) > AMBUSH.drift;
+        const drift = hypot(ai.focusX - a.fx, ai.focusZ - a.fz) > AMBUSH.drift;
         if (ai.timer <= 0 && !drift && !ai.fixed) {
           ai.ambush = null;
           searchOrReturn(state, c, ai);
@@ -2893,7 +2984,7 @@ function behave(
           ai.ambushAgain = 0;
           if (setAmbush(state, c, ai, world, nav)) {
             const b = ai.ambush!;
-            if (Math.hypot(b.px - a.px, b.pz - a.pz) < AMBUSH.sameCorner)
+            if (hypot(b.px - a.px, b.pz - a.pz) < AMBUSH.sameCorner)
               ai.ambush = { ...a, fx: b.fx, fz: b.fz, crew: b.crew };
           } else if (ai.ambushAgain) {
             // No better one found: it keeps this one a while longer.
@@ -2905,16 +2996,15 @@ function behave(
           // Else no search left this tick: on as it was, planning again next tick.
         }
         const now = ai.ambush!;
-        const across = Math.hypot(now.px - c.x, now.pz - c.z);
+        const across = hypot(now.px - c.x, now.pz - c.z);
         faceYaw = yawTo(c, now.px, now.pz);
         facePitch = Math.atan2(now.py + AI.watchHeight - eyeHeight(c), across);
         if (!now.set) {
           // Out of its target's sight: sprints there, then comes up on it aimed.
           // Sprinting only to a spot no nearer its target than it is: never a run at you.
-          const off = Math.hypot(now.x - c.x, now.z - c.z);
+          const off = hypot(now.x - c.x, now.z - c.z);
           const toward =
-            Math.hypot(now.x - ai.focusX, now.z - ai.focusZ) <
-            Math.hypot(c.x - ai.focusX, c.z - ai.focusZ);
+            hypot(now.x - ai.focusX, now.z - ai.focusZ) < hypot(c.x - ai.focusX, c.z - ai.focusZ);
           const far = off > TACTICS.sprintFrom && !toward;
           const r = moveTo(state, c, ai, nav, now.x, now.y, now.z, AI.walkPace, !far, 0.4);
           if (r === 'moving') {
@@ -2953,10 +3043,7 @@ function behave(
         }
         // Aimed down the stretch it's working toward, walking: never a run at you.
         faceYaw = yawTo(c, b.lx, b.lz);
-        facePitch = Math.atan2(
-          b.ly + AI.watchHeight - eyeHeight(c),
-          Math.hypot(b.lx - c.x, b.lz - c.z),
-        );
+        facePitch = Math.atan2(b.ly + AI.watchHeight - eyeHeight(c), hypot(b.lx - c.x, b.lz - c.z));
         ai.input.aim = true;
         if (!b.set) {
           const r = moveTo(state, c, ai, nav, b.x, b.y, b.z, AI.walkPace, true, 0.5);
@@ -3008,7 +3095,7 @@ function behave(
         }
         // Watching the way up, ready.
         faceYaw = yawTo(c, ai.wayX, ai.wayZ);
-        const across = Math.hypot(ai.wayX - c.x, ai.wayZ - c.z);
+        const across = hypot(ai.wayX - c.x, ai.wayZ - c.z);
         facePitch = Math.atan2(ai.wayY + 1 - eyeHeight(c), across);
         ai.input.aim = true;
         reloadIfLow(state, c, items, 1);
@@ -3082,7 +3169,7 @@ function behave(
         // Where to stand, checked on its perception ticks (a few rays).
         if (!ai.legSet || (state.tick + c.id) % AI.perceiveEvery === 0)
           followSpot(state, c, ai, world, leader);
-        const d = Math.hypot(ai.legX - c.x, ai.legZ - c.z);
+        const d = hypot(ai.legX - c.x, ai.legZ - c.z);
         if (ai.hasGoal || d > SQUAD.slack) {
           // Walking back to its place, sprinting to catch up when well behind.
           const r = moveTo(
@@ -3159,7 +3246,7 @@ function behave(
           if (r === 'moving') {
             faceYaw = moveYaw;
             sprintOpen(ai);
-            sprintAbout(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
+            sprintAbout(ai, hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
             break;
           }
           if (!inExtraction(state, c, sq)) {
@@ -3387,7 +3474,7 @@ function track(state: SimState, c: Character, ai: AiState): void {
   } else if (
     q.mode === 'ground' &&
     (n === 0 ||
-      Math.hypot(q.x - t[n - 3]!, q.z - t[n - 1]!) >= JUG.trailStep ||
+      hypot(q.x - t[n - 3]!, q.z - t[n - 1]!) >= JUG.trailStep ||
       Math.abs(q.y - t[n - 2]!) > MOVEMENT.stepUp)
   ) {
     // The oldest dropped when it's full (shifted down in place: no allocation).
@@ -3411,7 +3498,7 @@ function followTrail(state: SimState, c: Character, ai: AiState, world: Collisio
   if ((state.tick + c.id) % AI.perceiveEvery === 0) {
     const eye = eyeHeight(c);
     for (let i = t.length - 3, looks = 0; i > 0 && looks < JUG.trailLooks; i -= 3) {
-      if (Math.hypot(t[i]! - c.x, t[i + 2]! - c.z) > JUG.trailSee) continue;
+      if (hypot(t[i]! - c.x, t[i + 2]! - c.z) > JUG.trailSee) continue;
       looks++;
       if (clearLine(world, c.x, eye, c.z, t[i]!, t[i + 1]! + 1, t[i + 2]!)) {
         drop = i;
@@ -3421,7 +3508,7 @@ function followTrail(state: SimState, c: Character, ai: AiState, world: Collisio
   }
   while (
     drop + 3 < t.length &&
-    Math.hypot(t[drop]! - c.x, t[drop + 2]! - c.z) < JUG.trailReach &&
+    hypot(t[drop]! - c.x, t[drop + 2]! - c.z) < JUG.trailReach &&
     Math.abs(t[drop + 1]! - c.y) < 1.5
   )
     drop += 3;
@@ -3466,11 +3553,11 @@ function slideIn(
   nav: NavGrid,
 ): 'none' | 'sprint' | 'slide' {
   if (c.slide || c.mode !== 'ground' || state.tick < (ai.nextSlide ?? 0)) return 'none';
-  const wish = Math.hypot(wishX, wishZ);
+  const wish = hypot(wishX, wishZ);
   if (wish < 0.5) return 'none';
   const qx = quarryX - c.x;
   const qz = quarryZ - c.z;
-  const d = Math.hypot(qx, qz);
+  const d = hypot(qx, qz);
   if (d < JUG.slideRange[0] || d > JUG.slideRange[1]) return 'none';
   const dx = wishX / wish;
   const dz = wishZ / wish;
@@ -3490,10 +3577,10 @@ function slideIn(
   if (
     n < 0 ||
     Math.abs(nav.nodeY(n) - c.y) > MOVEMENT.stepUp ||
-    Math.hypot(nav.nodeX(n) - ex, nav.nodeZ(n) - ez) > nav.cellSize
+    hypot(nav.nodeX(n) - ex, nav.nodeZ(n) - ez) > nav.cellSize
   )
     return 'none';
-  if (Math.hypot(c.vx, c.vz) >= MOVEMENT.slideFrom) {
+  if (hypot(c.vx, c.vz) >= MOVEMENT.slideFrom) {
     ai.input.slide = true;
     ai.nextSlide = state.tick + Math.round(JUG.slideGap / DT);
     return 'slide';
@@ -3524,9 +3611,9 @@ function pinDown(
   const x = ai.seenX;
   const y = ai.seenY!;
   const z = ai.seenZ!;
-  if (Math.hypot(target.x - x, target.z - z) > JUG.pinSlack || Math.abs(target.y - y) > 1.5)
+  if (hypot(target.x - x, target.z - z) > JUG.pinSlack || Math.abs(target.y - y) > 1.5)
     return false;
-  const across = Math.hypot(x - c.x, z - c.z);
+  const across = hypot(x - c.x, z - c.z);
   const w = heldWeapon(c);
   if (
     !w ||
@@ -3644,11 +3731,11 @@ const smashHit = createRayHit();
  * going, or towards where it's after, at the knees or the chest, it breaks.
  */
 function smashGlass(state: SimState, c: Character, ai: AiState, world: CollisionWorld): void {
-  const wish = Math.hypot(wishX, wishZ);
+  const wish = hypot(wishX, wishZ);
   if (wish > 0.1) smashAlong(state, c, world, wishX / wish, wishZ / wish);
   const dx = ai.focusX - c.x;
   const dz = ai.focusZ - c.z;
-  const d = Math.hypot(dx, dz);
+  const d = hypot(dx, dz);
   if (d > 0.1) smashAlong(state, c, world, dx / d, dz / d);
 }
 
@@ -3683,7 +3770,7 @@ function chargeGrenade(state: SimState, c: Character, ai: AiState, world: Collis
     if (g.id <= (ai.bait ?? 0)) continue;
     const by = entityById(state, g.by);
     if (!by || by.health.dead || by.admin?.peaceful || !hostile(c, by)) continue;
-    if (Math.hypot(g.x - c.x, g.y - c.y, g.z - c.z) > JUG.baitRange) continue;
+    if (hypot3(g.x - c.x, g.y - c.y, g.z - c.z) > JUG.baitRange) continue;
     if (!clearLine(world, c.x, eye, c.z, g.x, g.y + 0.1, g.z)) continue;
     ai.bait = g.id;
     alarm(ai, by, g.x, g.y, g.z);
@@ -3794,7 +3881,7 @@ function followSpot(
   world: CollisionWorld,
   leader: Character,
 ): void {
-  const moving = Math.hypot(leader.vx, leader.vz) > 0.5;
+  const moving = hypot(leader.vx, leader.vz) > 0.5;
   if (ai.legSet && !moving) return;
   const heading = moving
     ? Math.atan2(-leader.vx, -leader.vz)
@@ -3834,7 +3921,7 @@ function followSpot(
   }
   const dx = c.x - leader.x;
   const dz = c.z - leader.z;
-  const d = Math.hypot(dx, dz);
+  const d = hypot(dx, dz);
   const k = d > SQUAD.close ? SQUAD.close / d : 1;
   ai.legX = leader.x + dx * k;
   ai.legY = leader.y;
@@ -3993,7 +4080,7 @@ function pinnedFlank(
   if (ai.unseen < pin.after || coversLeft <= 0) return false;
   const target = entityById(state, ai.target);
   if (!target || target.health.dead) return false;
-  if (Math.hypot(target.x - ai.focusX, target.z - ai.focusZ) > pin.within) return false;
+  if (hypot(target.x - ai.focusX, target.z - ai.focusZ) > pin.within) return false;
   let hx = 0;
   let hz = 0;
   let n = 0;
@@ -4039,9 +4126,7 @@ function findFlank(
   const fz = ai.focusZ;
   const fy = ai.focusY + 1.2;
   const from =
-    Math.hypot(hx - fx, hz - fz) > 1
-      ? Math.atan2(hz - fz, hx - fx)
-      : Math.atan2(c.z - fz, c.x - fx);
+    hypot(hx - fx, hz - fz) > 1 ? Math.atan2(hz - fz, hx - fx) : Math.atan2(c.z - fz, c.x - fx);
   const minCos = Math.cos(TACTICS.flankAngle * DEG);
   const eye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
   let best = Infinity;
@@ -4055,12 +4140,12 @@ function findFlank(
     const x = nav.nodeX(n);
     const y = nav.nodeY(n);
     const z = nav.nodeZ(n);
-    const d = Math.hypot(x - c.x, z - c.z);
+    const d = hypot(x - c.x, z - c.z);
     if (d >= best || d < 2 || taken(state, c, x, z)) continue;
     // Still far enough round once on the nav grid.
     const sx = x - fx;
     const sz = z - fz;
-    const sd = Math.hypot(sx, sz);
+    const sd = hypot(sx, sz);
     if (sd < TACTICS.flankRange[0] * 0.8) continue;
     if ((sx * Math.cos(from) + sz * Math.sin(from)) / sd > minCos) continue;
     // Seeing it from a little either side too, not just past a corner's edge.
@@ -4111,7 +4196,7 @@ function senseAboard(state: SimState, c: Character, ai: AiState, nav: NavGrid): 
   for (const e of state.entities) {
     if (e.ai || e.health.dead || e.admin?.peaceful) continue;
     if (!insideOutline(ai.ground!, e.x, e.z)) continue;
-    const d = e.id === ai.target ? -1 : Math.hypot(e.x - c.x, e.z - c.z);
+    const d = e.id === ai.target ? -1 : hypot(e.x - c.x, e.z - c.z);
     if (d < bestD) {
       bestD = d;
       best = e;
@@ -4197,7 +4282,7 @@ function setAmbush(
   if (!back) {
     for (; k >= 1; k--) {
       const i = k * 3;
-      along += Math.hypot(ambushWay[i + 3]! - ambushWay[i]!, ambushWay[i + 5]! - ambushWay[i + 2]!);
+      along += hypot(ambushWay[i + 3]! - ambushWay[i]!, ambushWay[i + 5]! - ambushWay[i + 2]!);
       if (along >= AMBUSH.near) break;
     }
     if (k < 1) return false;
@@ -4212,12 +4297,12 @@ function setAmbush(
   const wz = ambushWay[i - 1]!;
   const nx = ambushWay[i + 3]! - px;
   const nz = ambushWay[i + 5]! - pz;
-  const nd = Math.hypot(nx, nz) || 1;
+  const nd = hypot(nx, nz) || 1;
   const sideCos = Math.cos(AMBUSH.side * DEG);
   const eye = MOVEMENT.standHeight - MOVEMENT.eyeBelowTop;
   const chest = 1.2;
-  const fromTarget = Math.hypot(c.x - ai.focusX, c.z - ai.focusZ);
-  const pFromTarget = Math.hypot(px - ai.focusX, pz - ai.focusZ);
+  const fromTarget = hypot(c.x - ai.focusX, c.z - ai.focusZ);
+  const pFromTarget = hypot(px - ai.focusX, pz - ai.focusZ);
   let best = Infinity;
   let sx = 0;
   let sy = 0;
@@ -4234,14 +4319,14 @@ function setAmbush(
     const x = nav.nodeX(s);
     const y = nav.nodeY(s);
     const z = nav.nodeZ(s);
-    const cost = Math.hypot(x - c.x, z - c.z);
+    const cost = hypot(x - c.x, z - c.z);
     if (cost >= best || taken(state, c, x, z) || !mayGo(ai, x, z)) continue;
     const ox = x - px;
     const oz = z - pz;
-    const od = Math.hypot(ox, oz);
+    const od = hypot(ox, oz);
     if (od < AMBUSH.range[0] * 0.75) continue;
     // Not on the target's side of the corner; falling back, further than it is now.
-    const tFrom = Math.hypot(x - ai.focusX, z - ai.focusZ);
+    const tFrom = hypot(x - ai.focusX, z - ai.focusZ);
     if (tFrom < pFromTarget) continue;
     if (back && tFrom < fromTarget + AMBUSH.back) continue;
     // Side-on to the way on, not straight down it.
@@ -4338,14 +4423,14 @@ function startBound(state: SimState, c: Character, ai: AiState, nav: NavGrid): b
   let k = 1;
   for (; k < n; k++) {
     const i = k * 3;
-    along += Math.hypot(boundWay[i]! - boundWay[i - 3]!, boundWay[i + 2]! - boundWay[i - 1]!);
+    along += hypot(boundWay[i]! - boundWay[i - 3]!, boundWay[i + 2]! - boundWay[i - 1]!);
     if (along >= AMBUSH.boundMin) break;
   }
   if (k >= n) k = n - 1;
   const i = k * 3;
   const ax = boundWay[i - 3]!;
   const az = boundWay[i - 1]!;
-  const seg = Math.hypot(boundWay[i]! - ax, boundWay[i + 2]! - az) || 1;
+  const seg = hypot(boundWay[i]! - ax, boundWay[i + 2]! - az) || 1;
   const corner = k < n - 1;
   // How far back from waypoint k along its segment: short of the turn, or on a straight
   // way to the target, a bound's length at most and boundStop short of it.
@@ -4355,8 +4440,8 @@ function startBound(state: SimState, c: Character, ai: AiState, nav: NavGrid): b
   const cx = boundWay[i]! - ((boundWay[i]! - ax) / seg) * back;
   const cy = boundWay[i + 1]!;
   const cz = boundWay[i + 2]! - ((boundWay[i + 2]! - az) / seg) * back;
-  if (Math.hypot(cx - ai.focusX, cz - ai.focusZ) < AMBUSH.boundStop * 0.8) return false;
-  if (Math.hypot(cx - c.x, cz - c.z) < 1.5 || !mayGo(ai, cx, cz)) return false;
+  if (hypot(cx - ai.focusX, cz - ai.focusZ) < AMBUSH.boundStop * 0.8) return false;
+  if (hypot(cx - c.x, cz - c.z) < 1.5 || !mayGo(ai, cx, cz)) return false;
   // Where it watches from there: the next waypoint past the turn, or the target's spot.
   ai.ambushAgain = 0;
   ai.ambush = null;
@@ -4395,7 +4480,7 @@ function driveAvoid(state: SimState, c: Character): Avoid | undefined {
     const b = m.bound;
     const a = m.ambush ?? (b ? { x: b.x, y: b.y, z: b.z, px: b.lx, py: b.ly, pz: b.lz } : null);
     if (!a) continue;
-    const len = Math.hypot(a.px - a.x, a.pz - a.z);
+    const len = hypot(a.px - a.x, a.pz - a.z);
     const steps = Math.max(1, Math.ceil(len / AMBUSH.shun));
     for (let k = 0; k <= steps; k++) {
       const t = k / steps;
@@ -4426,7 +4511,7 @@ function suppress(
   const tx = ai.focusX;
   const ty = ai.focusY + MOVEMENT.standHeight * 0.6;
   const tz = ai.focusZ;
-  const across = Math.hypot(tx - c.x, tz - c.z);
+  const across = hypot(tx - c.x, tz - c.z);
   const settled = ai.skill.aimSettled * DEG;
   ai.aimError = settled + (ai.aimError - settled) * Math.exp(-DT / ai.skill.aimSettle);
   aimAt(state, c, ai, tx, ty, tz);
@@ -4482,8 +4567,8 @@ function findVantage(
     const x = nav.nodeX(n);
     const y = nav.nodeY(n);
     const z = nav.nodeZ(n);
-    const d = Math.hypot(x - c.x, z - c.z);
-    if (d >= best || Math.hypot(x - ai.focusX, z - ai.focusZ) < TACTICS.vantageMin) continue;
+    const d = hypot(x - c.x, z - c.z);
+    if (d >= best || hypot(x - ai.focusX, z - ai.focusZ) < TACTICS.vantageMin) continue;
     if (taken(state, c, x, z)) continue;
     if (!landsFrom(world, x, y + eye, z, ai.focusX, ty, ai.focusZ)) continue;
     best = d;
@@ -4514,7 +4599,7 @@ function landsFrom(
   const dx = x - ox;
   const dy = y - oy;
   const dz = z - oz;
-  const d = Math.hypot(dx, dy, dz);
+  const d = hypot3(dx, dy, dz);
   if (d < 1e-6) return true;
   const hit = world.raycast(ox, oy, oz, dx / d, dy / d, dz / d, d, undefined, true);
   return hit >= d - TACTICS.coverSlack;
@@ -4555,7 +4640,7 @@ function considerThrow(
   const x = ai.focusX;
   const y = ai.focusY;
   const z = ai.focusZ;
-  if (Math.hypot(x - c.x, z - c.z) < TACTICS.throwMin) return;
+  if (hypot(x - c.x, z - c.z) < TACTICS.throwMin) return;
   if (tokenTaken(state, items, x, z)) return;
   if (!throwArc(state, world, c, def, x, y, z)) {
     ai.nextThrow = state.tick + Math.round(TACTICS.retry / DT);
@@ -4587,12 +4672,12 @@ function carriedFrag(c: Character, items: ItemDb): GrenadeDef | null {
 function tokenTaken(state: SimState, items: ItemDb, x: number, z: number): boolean {
   const r = TACTICS.tokenRadius;
   for (const g of state.grenades) {
-    if (Math.hypot(g.x - x, g.z - z) > r || grenadeDef(items, g.item).damage <= 0) continue;
+    if (hypot(g.x - x, g.z - z) > r || grenadeDef(items, g.item).damage <= 0) continue;
     if (entityById(state, g.by)?.ai) return true;
   }
   for (const e of state.entities) {
     const t = e.ai?.toss;
-    if (t && !e.health.dead && Math.hypot(t.x - x, t.z - z) <= r) return true;
+    if (t && !e.health.dead && hypot(t.x - x, t.z - z) <= r) return true;
   }
   return false;
 }
@@ -4623,7 +4708,7 @@ function throwArc(
 ): boolean {
   const dx = x - c.x;
   const dz = z - c.z;
-  const d = Math.hypot(dx, dz);
+  const d = hypot(dx, dz);
   if (d < 1e-3) return false;
   const h = y + 0.1 - eyeHeight(c);
   const v = def.throwSpeed;
@@ -4669,7 +4754,7 @@ function arcLands(
   ty: number,
 ): boolean {
   predictThrow(world, c, def, yaw, pitch, landed);
-  if (Math.hypot(landed.x - x, landed.z - z) > TACTICS.throwSlack) return false;
+  if (hypot(landed.x - x, landed.z - z) > TACTICS.throwSlack) return false;
   if (Math.abs(landed.y - y) > 1.5) return false;
   // Where it lands sees the spot (lifted off the surface, as a blast is).
   const ly = landed.y + GRENADE.lift;
@@ -4706,7 +4791,7 @@ function throwing(state: SimState, c: Character, ai: AiState): boolean {
   if (
     Math.abs(angleDiff(c.yaw, tossYaw)) <= step &&
     Math.abs(c.pitch - tossPitch) <= step &&
-    Math.hypot(c.vx, c.vz) < AI.stuckSpeed
+    hypot(c.vx, c.vz) < AI.stuckSpeed
   ) {
     ai.input.throw = true;
     ai.input.grenade = t.item;
@@ -4824,11 +4909,11 @@ function walkRoute(
   );
   if (r === 'moving') {
     if (sq.leaving) sprintOpen(ai);
-    sprintAbout(ai, Math.hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
+    sprintAbout(ai, hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
     return moveYaw;
   }
   // The end of a path that got only part way (a long way round): on from here.
-  const short = r === 'failed' || Math.hypot(ai.legX - c.x, ai.legZ - c.z) > ROUTES.partial;
+  const short = r === 'failed' || hypot(ai.legX - c.x, ai.legZ - c.z) > ROUTES.partial;
   if (r === 'arrived' && short) {
     ai.legTries = (ai.legTries ?? 0) + 1;
     if (ai.legTries <= ROUTES.partialTries) return moveYaw;
@@ -4933,7 +5018,7 @@ function lootStep(state: SimState, c: Character, ai: AiState, items: ItemDb, nav
         ROUTES.greed,
       );
       if (r === 'moving') {
-        sprintAbout(ai, Math.hypot(t.x - c.x, t.z - c.z), AI.travelSprint);
+        sprintAbout(ai, hypot(t.x - c.x, t.z - c.z), AI.travelSprint);
         return moveYaw;
       }
       if (!lootInReach(state, c, t)) {
@@ -4982,7 +5067,7 @@ function joinLeader(
   if (!sq) return false;
   if (l.activity === 'extract') {
     // Only from close by: one left far behind follows on until it's caught up.
-    if (Math.hypot(leader.x - c.x, leader.z - c.z) > ROUTES.joinExtract) return false;
+    if (hypot(leader.x - c.x, leader.z - c.z) > ROUTES.joinExtract) return false;
     ai.activity = 'extract';
     ai.legSet = false;
     return true;
@@ -5060,7 +5145,7 @@ function fleeGrenade(
     const def = grenadeDef(items, g.item);
     if (def.damage <= 0) continue;
     const r = def.radius;
-    if (Math.hypot(g.x - c.x, g.y - c.y, g.z - c.z) > r + AI.fleeMargin) continue;
+    if (hypot3(g.x - c.x, g.y - c.y, g.z - c.z) > r + AI.fleeMargin) continue;
     if (ai.flee?.grenade !== g.id && !clearLine(world, c.x, eye, c.z, g.x, g.y + 0.1, g.z))
       continue;
     found = g;
@@ -5076,7 +5161,7 @@ function fleeGrenade(
   }
   // A new grenade, or this one has bounced or rolled up to where it was running: run anew.
   const f0 = ai.flee;
-  if (f0?.grenade !== found.id || Math.hypot(f0.x - found.x, f0.z - found.z) < radius + FLEE_SAFE) {
+  if (f0?.grenade !== found.id || hypot(f0.x - found.x, f0.z - found.z) < radius + FLEE_SAFE) {
     if (!pickFleeSpot(state, c, ai, world, nav, found, radius) && f0?.grenade !== found.id)
       return false;
     ai.hasGoal = false;
@@ -5084,7 +5169,7 @@ function fleeGrenade(
   const f = ai.flee!;
   const r = moveTo(state, c, ai, nav, f.x, f.y, f.z, AI.walkPace);
   // Running from it.
-  if (r === 'moving') sprintFar(ai, Math.hypot(f.x - c.x, f.z - c.z), 0);
+  if (r === 'moving') sprintFar(ai, hypot(f.x - c.x, f.z - c.z), 0);
   fleeYaw = r === 'moving' ? moveYaw : yawTo(c, found.x, found.z);
   return true;
 }
@@ -5115,8 +5200,8 @@ function pickFleeSpot(
     if (node < 0 || nav.component[node] !== nav.component[from]) continue;
     const x = nav.nodeX(node);
     const z = nav.nodeZ(node);
-    if (Math.hypot(x - g.x, z - g.z) < radius + FLEE_SAFE) continue;
-    let d = Math.hypot(x - c.x, z - c.z);
+    if (hypot(x - g.x, z - g.z) < radius + FLEE_SAFE) continue;
+    let d = hypot(x - c.x, z - c.z);
     if (
       hostileThrower &&
       d - AI.fleeHidden < bestD &&
@@ -5230,7 +5315,7 @@ function randomSpotNear(
 
 /** Close enough to a spot to be there, without planning a path to it. */
 function near(c: Character, x: number, y: number, z: number): boolean {
-  return Math.hypot(x - c.x, z - c.z) < 1.2 && Math.abs(y - c.y) < 1;
+  return hypot(x - c.x, z - c.z) < 1.2 && Math.abs(y - c.y) < 1;
 }
 
 // ---------------------------------------------------------------------------- fighting
@@ -5271,9 +5356,7 @@ function fight(
   let headOnly = false;
   // The share of its aim error that's from its target moving: side to side only (aimAt).
   const sideways = sees
-    ? AI.targetMoveError *
-      DEG *
-      Math.min(1, Math.hypot(target.vx, target.vz) / MOVEMENT.sprintSpeed)
+    ? AI.targetMoveError * DEG * Math.min(1, hypot(target.vx, target.vz) / MOVEMENT.sprintSpeed)
     : 0;
   if (sees) {
     const p = chestPoint;
@@ -5286,7 +5369,7 @@ function fight(
     ty = p.y;
     tz = p.z;
   }
-  const across = Math.hypot(tx - c.x, tz - c.z);
+  const across = hypot(tx - c.x, tz - c.z);
 
   let moving = hold;
   if (hold) {
@@ -5332,7 +5415,7 @@ function fight(
 
   if (sees) {
     ai.reaction -= DT;
-    const speed = Math.min(1, Math.hypot(target.vx, target.vz) / MOVEMENT.sprintSpeed);
+    const speed = Math.min(1, hypot(target.vx, target.vz) / MOVEMENT.sprintSpeed);
     const settled =
       (ai.skill.aimSettled +
         AI.targetMoveError * speed +
@@ -5395,7 +5478,7 @@ function aimHeightOn(
   const hip = statAt('hipFire', def.stats.hipFire);
   const spread = (hip + (statAt('accuracy', def.stats.accuracy) - hip) * c.aim) * DEG;
   const error = Math.max(0, ai.aimError - sideways) * AI.aimVertical + spread * AI.aimMargin;
-  const below = error * Math.hypot(target.x - c.x, target.z - c.z);
+  const below = error * hypot(target.x - c.x, target.z - c.z);
   const head = HIT_CAPSULES[0]!;
   capsuleEnds(target, head, chinA, chinB);
   const chin = Math.min(chinA[1]!, chinB[1]!) - head.radius - target.y;
@@ -5424,7 +5507,7 @@ function aimAt(
   const up = Math.max(0, ai.aimError - sideways) + extra;
   aimYaw = yawTo(c, x, z) + e * Math.sin(t * 2.3 + ai.aimPhase) - c.recoilYaw * AI.recoilControl;
   aimPitch =
-    Math.atan2(y - eyeHeight(c), Math.hypot(x - c.x, z - c.z)) +
+    Math.atan2(y - eyeHeight(c), hypot(x - c.x, z - c.z)) +
     up * AI.aimVertical * Math.sin(t * 3.1 + ai.aimPhase * 1.7) -
     c.recoilPitch * AI.recoilControl;
 }
@@ -5442,7 +5525,7 @@ function clearOfAllies(
   const dx = x - c.x;
   const dy = y - oy;
   const dz = z - c.z;
-  const d = Math.hypot(dx, dy, dz);
+  const d = hypot3(dx, dy, dz);
   if (d < 1e-6) return true;
   if (raycastCharacters(state, c.x, oy, c.z, dx / d, dy / d, dz / d, d, c.id, allyHit) === Infinity)
     return true;
@@ -5472,7 +5555,7 @@ function sidestep(state: SimState, c: Character, ai: AiState, nav: NavGrid): boo
   if (
     n < 0 ||
     Math.abs(nav.nodeY(n) - c.y) > MOVEMENT.stepUp ||
-    Math.hypot(nav.nodeX(n) - px, nav.nodeZ(n) - pz) > nav.cellSize
+    hypot(nav.nodeX(n) - px, nav.nodeZ(n) - pz) > nav.cellSize
   ) {
     ai.strafe = -ai.strafe;
     return false;
@@ -5575,7 +5658,7 @@ function findCover(
       const dx = px - tx;
       const dy = nav.nodeY(n) + crouchedEye - ty;
       const dz = pz - tz;
-      const full = Math.hypot(dx, dy, dz);
+      const full = hypot3(dx, dy, dz);
       const hit = world.raycast(
         tx,
         ty,
@@ -5595,9 +5678,9 @@ function findCover(
     const x = nav.nodeX(n);
     const y = nav.nodeY(n);
     const z = nav.nodeZ(n);
-    const d = Math.hypot(x - c.x, z - c.z);
+    const d = hypot(x - c.x, z - c.z);
     if (d >= best || d > AI.coverRadius + 1) continue;
-    if (Math.hypot(x - tx, z - tz) < AI.coverMinThreat || taken(state, c, x, z)) continue;
+    if (hypot(x - tx, z - tz) < AI.coverMinThreat || taken(state, c, x, z)) continue;
     // Hidden a little either side of the spot too, as it stops near it, not on it.
     if (hiddenFrom(world, tx, ty, tz, x, y + crouchedEye, z) < 3) continue;
     const low = clearLine(world, tx, ty, tz, x, y + standingEye, z);
@@ -5625,7 +5708,7 @@ function hiddenFrom(
   ey: number,
   z: number,
 ): number {
-  const td = Math.hypot(x - tx, z - tz);
+  const td = hypot(x - tx, z - tz);
   if (td < 1e-6) return 0;
   const sx = ((z - tz) / td) * AI.coverMargin;
   const sz = (-(x - tx) / td) * AI.coverMargin;
@@ -5643,11 +5726,10 @@ function taken(state: SimState, c: Character, x: number, z: number): boolean {
     const a = o.activity;
     if (
       (a === 'takeCover' || a === 'cover' || a === 'hold' || a === 'flank') &&
-      Math.hypot(o.coverX - x, o.coverZ - z) < 1.2
+      hypot(o.coverX - x, o.coverZ - z) < 1.2
     )
       return true;
-    if (a === 'suppress' && o.vantage && Math.hypot(o.vantage.x - x, o.vantage.z - z) < 1.2)
-      return true;
+    if (a === 'suppress' && o.vantage && hypot(o.vantage.x - x, o.vantage.z - z) < 1.2) return true;
   }
   return false;
 }
@@ -5679,7 +5761,7 @@ function moveTo(
   shun?: Avoid,
 ): 'moving' | 'arrived' | 'failed' {
   moveYaw = c.yaw;
-  if (!ai.hasGoal || Math.hypot(ai.goalX - x, ai.goalY - y, ai.goalZ - z) > AI.replanDistance) {
+  if (!ai.hasGoal || hypot3(ai.goalX - x, ai.goalY - y, ai.goalZ - z) > AI.replanDistance) {
     if (stepOff(state, c, ai, nav, pace, x, y, z)) return 'moving';
     if (plansLeft <= 0) return 'moving';
     // A goal that only moved on (a leader walking, a target running) keeps the time it has
@@ -5701,7 +5783,7 @@ function moveTo(
     ai.goalZ = z;
     ai.pathIndex = ai.path.length > 3 ? 1 : 0;
     if (fresh) ai.stuck = 0;
-    if (result === 'none' && Math.hypot(x - c.x, z - c.z) > arrive) return 'failed';
+    if (result === 'none' && hypot(x - c.x, z - c.z) > arrive) return 'failed';
   }
 
   const last = ai.path.length / 3 - 1;
@@ -5711,7 +5793,7 @@ function moveTo(
     // down the wrong side of the leaf, and again on every new plan.
     const cut = ai.replans > 0 ? AI.waypointTight : AI.waypoint;
     const reach = ai.pathIndex === last ? arrive : cut;
-    if (Math.hypot(ai.path[i]! - c.x, ai.path[i + 2]! - c.z) > reach) break;
+    if (hypot(ai.path[i]! - c.x, ai.path[i + 2]! - c.z) > reach) break;
     // A waypoint on the floor above or below (a ladder's other end, 2026-12-08) isn't
     // reached by standing over or under it.
     if (Math.abs(ai.path[i + 1]! - c.y) > AI.waypointRise) break;
@@ -5735,7 +5817,7 @@ function moveTo(
   ai.stuck += DT;
   if (
     ai.stuck > AI.stuckTime &&
-    Math.hypot(c.x - ai.stuckX, c.z - ai.stuckZ!) >= AI.stuckSpeed * AI.stuckTime
+    hypot(c.x - ai.stuckX, c.z - ai.stuckZ!) >= AI.stuckSpeed * AI.stuckTime
   )
     ai.stuck = 0;
   if (ai.stuck > AI.stuckTime) {
@@ -5764,7 +5846,7 @@ function moveTo(
   }
   const dx = ai.path[i]! - c.x;
   const dz = ai.path[i + 2]! - c.z;
-  const d = Math.hypot(dx, dz);
+  const d = hypot(dx, dz);
   moveYaw = Math.atan2(-dx, -dz);
   // Turn before walking off sideways, unless it's meant to (alert, facing its target).
   const off = Math.abs(angleDiff(c.yaw, moveYaw));
@@ -5846,7 +5928,7 @@ function stranded(
       if ((nav.componentSizes[nav.component[n]!] ?? 0) <= AI.island) continue;
       // Down off it: a small room's floor is level with its surroundings, a tabletop isn't.
       if (nav.nodeY(n) < c.y - AI.offDrop || nav.nodeY(n) > c.y - 0.3) continue;
-      const d = Math.hypot(nav.nodeX(n) - c.x, nav.nodeZ(n) - c.z);
+      const d = hypot(nav.nodeX(n) - c.x, nav.nodeZ(n) - c.z);
       if (d < bestD) {
         bestD = d;
         best = n;
@@ -5858,11 +5940,11 @@ function stranded(
   // edge to that node, so it would stand at the node still half on the top.
   let dx = nav.nodeX(best) - c.x;
   let dz = nav.nodeZ(best) - c.z;
-  if (Math.hypot(dx, dz) < 0.6) {
+  if (hypot(dx, dz) < 0.6) {
     dx = nav.nodeX(best) - nav.nodeX(from);
     dz = nav.nodeZ(best) - nav.nodeZ(from);
   }
-  const d = Math.max(1e-6, Math.hypot(dx, dz));
+  const d = Math.max(1e-6, hypot(dx, dz));
   wishX = (dx / d) * pace;
   wishZ = (dz / d) * pace;
   moveYaw = Math.atan2(-dx, -dz);
@@ -5892,18 +5974,35 @@ function flankAvoid(state: SimState, ai: AiState): Avoid {
  * ground (their patrols); later, or with none about, nothing.
  */
 const bossSpots: { x: number; y: number; z: number }[] = [];
+/** The spots, reused: asked for by every squad leader walking a route, every tick. */
+const bossPool: { x: number; y: number; z: number }[] = [];
 const avoidBoss: Avoid = { spots: bossSpots, radius: 0, cost: 0 };
+/** Which state and tick bossSpots were last gathered for. */
+let bossState: SimState | null = null;
+let bossTick = -1;
+
+function bossSpot(k: number, x: number, y: number, z: number): void {
+  const s = (bossPool[k] ??= { x: 0, y: 0, z: 0 });
+  s.x = x;
+  s.y = y;
+  s.z = z;
+  bossSpots.push(s);
+}
 
 function bossAvoid(state: SimState): Avoid | undefined {
   const start = state.waves?.start;
   if (start === undefined || state.tick - start > ROUTES.bossPathFor / DT) return undefined;
-  bossSpots.length = 0;
-  for (const e of state.entities) {
-    const a = e.ai;
-    if (!a || e.health.dead || a.faction !== 'boss') continue;
-    if (a.patrol.length === 0) bossSpots.push({ x: a.homeX, y: a.homeY, z: a.homeZ });
-    for (let i = 0; i < a.patrol.length; i += 3)
-      bossSpots.push({ x: a.patrol[i]!, y: a.patrol[i + 1]!, z: a.patrol[i + 2]! });
+  if (bossState !== state || bossTick !== state.tick) {
+    bossState = state;
+    bossTick = state.tick;
+    bossSpots.length = 0;
+    for (const e of state.entities) {
+      const a = e.ai;
+      if (!a || e.health.dead || a.faction !== 'boss') continue;
+      if (a.patrol.length === 0) bossSpot(bossSpots.length, a.homeX, a.homeY, a.homeZ);
+      for (let i = 0; i < a.patrol.length; i += 3)
+        bossSpot(bossSpots.length, a.patrol[i]!, a.patrol[i + 1]!, a.patrol[i + 2]!);
+    }
   }
   if (!bossSpots.length) return undefined;
   avoidBoss.radius = ROUTES.bossPathRadius;

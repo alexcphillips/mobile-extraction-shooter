@@ -5,7 +5,14 @@
   "environment": {
     "sky": "#9fb3c8",
     "fogNear": 40,
-    "fogFar": 120
+    "fogFar": 120,
+    "light": {
+      "azimuth": 300,
+      "elevation": 55,
+      "strength": 0.5,
+      "sun": "#ffffff",
+      "sky": "#ffffff"
+    }
   },
   "terrain": {
     "origin": [-8, -12],

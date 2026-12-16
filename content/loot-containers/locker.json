@@ -8,5 +8,6 @@
       "household": 1,
       "rigs": 0.15
     }
-  }
+  },
+  "maxEmpty": 0.1
 }

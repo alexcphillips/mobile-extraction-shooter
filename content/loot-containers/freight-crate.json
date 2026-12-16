@@ -7,5 +7,6 @@
     "tables": {
       "rail-cargo": 1
     }
-  }
+  },
+  "maxEmpty": 0.1
 }

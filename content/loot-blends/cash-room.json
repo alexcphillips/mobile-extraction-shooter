@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "cash-room",
+  "name": "Cash room",
+  "about": "A bank's cash room: bundled cash and the odd pawned piece waiting to be logged.",
+  "mix": {
+    "tables": {
+      "till": 1,
+      "craftwork": 0.6,
+      "personal-kit": 0.3
+    },
+    "each": true
+  }
+}

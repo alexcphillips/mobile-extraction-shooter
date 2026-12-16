@@ -60,6 +60,8 @@ import {
   type PlayerInput,
   type SimState,
 } from './state';
+import { unset } from './unset';
+import { hypot } from '../math';
 
 const DT = TICK_SECONDS;
 const DEG = Math.PI / 180;
@@ -149,6 +151,12 @@ export interface WeaponState extends Item {
   reloadLoose?: true;
   /** Seconds left of a magazine check (MC-1); left out when not checking. */
   checking?: number;
+  /**
+   * Seconds the reload or magazine check in progress had when it started (CH-6a): how far
+   * through it is, for the body drawing it and the arms' zones. A fast reload's cut doesn't
+   * change it. Left out before the first.
+   */
+  actionFull?: number;
   /**
    * Magazine checks finished with this gun in hand (MC-1), so the HUD shows each once.
    * A count, not a tick: a guest's prediction finishes the same check the host does.
@@ -755,7 +763,7 @@ function updateSway(
   c.lagYaw = Math.max(-MAX_LAG_YAW, Math.min(MAX_LAG_YAW, lagYaw));
   c.lagPitch = Math.max(-MAX_LAG_PITCH, Math.min(MAX_LAG_PITCH, lagPitch));
   const t = tick * DT;
-  const moving = Math.min(1, Math.hypot(c.vx, c.vz) / SWAY_WALK_SPEED);
+  const moving = Math.min(1, hypot(c.vx, c.vz) / SWAY_WALK_SPEED);
   // Feeling hurt (PS-1): broken arms, low stamina and being badly hurt. Painkillers
   // (planned, not built) will hide the arms and the tremor while they last.
   const tired = Math.max(0, 1 - (c.stamina ?? 1) / STAMINA.breathFrom);
@@ -802,14 +810,14 @@ function updateBreath(c: Character, aiming: boolean, breathe: boolean): number {
       exhale = BREATH.exhale;
     }
   }
-  const still = Math.hypot(c.vx, c.vz) < BREATH.stillSpeed;
+  const still = hypot(c.vx, c.vz) < BREATH.stillSpeed;
   const toward = aiming && !out && still ? 1 : 0;
   const step = DT / BREATH.ease;
   const held = c.steady ?? 0;
   const steady = toward > held ? Math.min(toward, held + step) : Math.max(toward, held - step);
   c.breath = breath;
   if (out) c.breathOut = true;
-  else delete c.breathOut;
+  else unset(c, 'breathOut');
   c.exhale = exhale;
   c.steady = steady;
   const ease = steady * steady * (3 - 2 * steady);
@@ -938,7 +946,7 @@ function updateMagCheck(
     !!input?.throw ||
     !canCheckMag(items, w);
   if (w.checking === undefined) {
-    if (input?.magCheck && !busy) w.checking = MAG_CHECK.time;
+    if (input?.magCheck && !busy) w.checking = w.actionFull = MAG_CHECK.time;
     return;
   }
   if (busy) {
@@ -995,6 +1003,7 @@ function startReload(
       const round = reloadRound(c, items, w)!;
       const n = Math.min(s.magazine - w.mag, carriedAmmo(c, round));
       w.reloading = s.reloadTime + n * RELOAD.aiLoosePerRound;
+      w.actionFull = w.reloading;
       w.reloadWith = round;
       w.reloadLoose = true;
       delete w.reloadQuick;
@@ -1003,6 +1012,7 @@ function startReload(
     }
     delete w.reloadLoose;
     w.reloading = s.reloadTime * (quick ? RELOAD.quick : 1);
+    w.actionFull = w.reloading;
     if (quick) w.reloadQuick = true;
     else delete w.reloadQuick;
     if (want) w.reloadWith = want;
@@ -1015,6 +1025,7 @@ function startReload(
   const swap = round !== loadedAmmo(items, w) && w.mag > 0;
   if (w.mag < s.magazine || swap) {
     w.reloading = s.reloadTime;
+    w.actionFull = w.reloading;
     w.reloadWith = round;
     delete w.reloadByHand;
   }

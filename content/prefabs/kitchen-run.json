@@ -353,10 +353,7 @@
       "id": "loose",
       "pos": [0, 0.9, 0.05],
       "mix": {
-        "tables": {
-          "fridge-food": 2,
-          "household": 1
-        }
+        "blend": "kitchen"
       },
       "chance": 0.25
     }

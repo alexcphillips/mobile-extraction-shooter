@@ -46,6 +46,7 @@ for (let i = 0; i < args.length; i++) {
 }
 if (!opt.slot) throw new Error('--slot is required');
 
+await (await import("./heavy-slot.mjs")).heavySlot("gun-fits");
 const browser = await chromium.launch();
 const page = await browser.newPage({
   viewport: { width: 1600, height: 1000 },

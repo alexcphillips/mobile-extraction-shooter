@@ -142,6 +142,14 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     )
   )
     return 'investigated must be a list of marker ids';
+  const { players } = raw;
+  if (
+    players !== undefined &&
+    (!Number.isInteger(players) ||
+      (players as number) < 0 ||
+      (players as number) > (kills as number))
+  )
+    return 'players must be a whole number up to the kills';
   const killed = raw.killed === undefined ? undefined : parseKilled(raw.killed, kills as number);
   if (typeof killed === 'string') return killed;
   const record = raw.record === undefined ? undefined : parseRecord(raw.record);
@@ -170,6 +178,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     ...(detail !== undefined ? { detail } : {}),
     ...(investigated !== undefined ? { investigated: investigated as string[] } : {}),
     ...(killed !== undefined ? { killed } : {}),
+    ...(players !== undefined ? { players: players as number } : {}),
     ...(record !== undefined ? { record } : {}),
     ...(searched !== undefined ? { searched: searched as number } : {}),
     ...(raw.keepGear === true ? { keepGear: true } : {}),

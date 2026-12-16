@@ -25,7 +25,8 @@ import { TransformControls } from 'three/examples/jsm/controls/TransformControls
 import { buildDebug } from '../render/debug';
 import { TriangleBuilder } from '../render/geometry';
 import { CHUNK, buildDoor, buildGlassPane, buildWater } from '../render/map';
-import { bakedMaterial, shadedMaterial } from '../render/material';
+import { bakedMaterial, setSceneLight, shadedMaterial } from '../render/material';
+import { STUDIO_LIGHT, lightOf } from '../render/shade';
 import { nodePos, nodeYaw, round, type NodePath, type Vec3 } from './doc';
 import { disposeLabels } from '../notes';
 import { footprintsOverlap } from './overlap';
@@ -145,6 +146,8 @@ export class EditorView {
   private readonly material = shadedMaterial();
   private prefabs: PrefabLookup = new Map();
   private readonly baked = bakedMaterial();
+  /** The map's light (shade.ts): the ground is baked under it, the rest shaded by it. */
+  private light = STUDIO_LIGHT;
   private terrain: HeightGrid;
   /** The terrain without its holes, to find where the ground would be over one. */
   private surface: HeightGrid;
@@ -521,6 +524,7 @@ export class EditorView {
       map.terrain,
       map.water,
       map.environment.sky,
+      map.environment.light,
       map.zones,
       map.roads,
       map.marks,
@@ -570,6 +574,8 @@ export class EditorView {
   /** The terrain by chunk, water and zones, and the sky. */
   private buildGround(map: MapFile): void {
     this.scene.background = new THREE.Color(hex(map.environment.sky));
+    this.light = lightOf(map.environment.light);
+    setSceneLight(this.light);
     dispose(this.ground, this.material);
     this.ground.clear();
     const t = terrainGrid(map);
@@ -656,7 +662,7 @@ export class EditorView {
     this.roads.forEach((r, k) => {
       const line = lines[k];
       if (!line) return;
-      const b = new TriangleBuilder(true);
+      const b = new TriangleBuilder(true, undefined, this.light);
       const strip = roadStrip(shown, shown.heights, line, r.width, lifts[k], ends[k]);
       b.strip(strip, 0, strip.length / 6 - 1, hex(r.color ?? ROAD.color));
       const mesh = new THREE.Mesh(b.build(), this.baked);
@@ -666,7 +672,7 @@ export class EditorView {
     // Marks on the ground, as the game draws them (markStrip); not picked like roads.
     if (lines.length === this.roads.length)
       for (const m of this.marks) {
-        const b = new TriangleBuilder(true);
+        const b = new TriangleBuilder(true, undefined, this.light);
         const widths = this.roads.map((r) => r.width);
         const strip = markStrip(shown, shown.heights, m, lines, widths, lifts);
         if (strip.length < 12) continue;
@@ -759,7 +765,7 @@ export class EditorView {
     const nx = Math.ceil(t.cols / n);
     const i0 = (k % nx) * n;
     const j0 = Math.floor(k / nx) * n;
-    const b = new TriangleBuilder(true);
+    const b = new TriangleBuilder(true, undefined, this.light);
     b.terrain(
       t,
       i0,

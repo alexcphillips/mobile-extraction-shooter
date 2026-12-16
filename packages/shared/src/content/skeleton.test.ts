@@ -73,6 +73,13 @@ describe('animation clips', () => {
     expect(() => loadClip({ ...walk, layer: 'upper', keys: {} })).toThrow(/moves the hips/);
   });
 
+  it('gives a legs clip a ground speed, and only a legs clip (CH-4a)', () => {
+    expect(loadClip({ ...walk, speed: 1.3 }).speed).toBe(1.3);
+    expect(() => loadClip({ ...walk, speed: 0 })).toThrow(/greater than 0/);
+    const arms = { ...walk, layer: 'upper', keys: { spine: [[0, 0, 5, 0]] }, move: undefined };
+    expect(() => loadClip({ ...arms, speed: 1.3 })).toThrow(/only the legs layer has a speed/);
+  });
+
   it('rejects times out of order or outside the clip', () => {
     const keys = (k: number[][]) => loadClip({ ...walk, keys: { thighL: k } });
     expect(() =>

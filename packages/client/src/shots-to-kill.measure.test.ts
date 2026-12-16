@@ -45,13 +45,16 @@ const world = new CollisionWorld({
 });
 const nav = new NavGrid(world);
 
+// STANCE=crouch or prone has the player crouched or lying down (CH-5c).
+const STANCE = import.meta.env.STANCE as string | undefined;
 const still: PlayerInput = {
   moveX: 0,
   moveY: 0,
   yaw: Math.PI,
   pitch: 0,
   sprint: false,
-  crouch: false,
+  crouch: STANCE === 'crouch',
+  prone: STANCE === 'prone',
   jump: false,
   fire: false,
   aim: false,

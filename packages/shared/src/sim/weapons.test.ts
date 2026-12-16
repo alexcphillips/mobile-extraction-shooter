@@ -28,10 +28,16 @@ import {
   TOTAL_HP,
   totalHp,
 } from './health';
+import { OWN_HEAD_CROUCH, OWN_HEAD_MOVING } from './head-table';
 import {
+  BOUND_RADIUS,
   HIT_CAPSULES,
+  ARM_PITCHES,
   capsuleEnds,
+  characterCapsules,
+  gunArms,
   holdOf,
+  medArms,
   createCharacterHit,
   rayCapsule,
   raycastCharacters,
@@ -187,10 +193,11 @@ describe('hit zones', () => {
     // GZ-3: the thorax over the stomach.
     expect(zoneAt(state, 1.4, 0)).toBe(CHEST);
     expect(zoneAt(state, 1.0, 0)).toBe(STOMACH);
-    // The left forearm, held forward across the chest to the gun; the right upper arm out
-    // to the side, the elbow up (CH-3c: clear of the chest).
-    expect(zoneAt(state, 1.28, 0)).toBe(LEFT_ARM);
-    expect(zoneAt(state, 1.37, -0.25)).toBe(RIGHT_ARM);
+    // At the low ready: the left forearm across the belly to the handguard (the muzzle
+    // turned across the body, CH-6c); the right upper arm out to the side, the elbow out
+    // (CH-3c: clear of the chest).
+    expect(zoneAt(state, 1.25, 0)).toBe(LEFT_ARM);
+    expect(zoneAt(state, 1.3, -0.27)).toBe(RIGHT_ARM);
     expect(zoneAt(state, 0.5, 0.11)).toBe(LEFT_LEG);
     expect(zoneAt(state, 0.5, -0.11)).toBe(RIGHT_LEG);
     expect(zoneAt(state, 2.0, 0)).toBe(null);
@@ -215,8 +222,96 @@ describe('hit zones', () => {
     expect(at('knife', 1.12, -0.22)).toBe(RIGHT_ARM);
     expect(at('rifle', 1.12, -0.22)).toBe(null);
     // A pistol's left elbow is out past the side of the chest.
-    expect(at('pistol', 1.29, 0.214)).toBe(LEFT_ARM);
-    expect(at('rifle', 1.29, 0.214)).toBe(null);
+    expect(at('pistol', 1.27, 0.25)).toBe(LEFT_ARM);
+    expect(at('rifle', 1.27, 0.25)).toBe(null);
+  });
+
+  it("raises a gun's arms as it aims and with the look (CH-3g)", () => {
+    // Facing the shots (−x), so its right is −z: the left wrist on the handguard.
+    const { state, t } = target(Math.PI / 2, 'rifle');
+    expect(zoneAt(state, 1.47, -0.07)).toBe(CHEST);
+    t.aim = 1;
+    expect(zoneAt(state, 1.47, -0.07)).toBe(LEFT_ARM);
+    // Aimed level, the face is open over the handguard; looking up, the arms come up too.
+    expect(zoneAt(state, 1.71, -0.05)).toBe(HEAD);
+    t.pitch = 0.6;
+    expect(zoneAt(state, 1.71, -0.05)).toBe(LEFT_ARM);
+  });
+
+  it("puts each gun's hands where its own grip and handguard are (CH-3g)", () => {
+    const joints = (gun: string) => {
+      const out = new Float64Array(18);
+      gunArms(gun, 'rifle', 'bare', 0, 0, out);
+      return out;
+    };
+    // The left wrist (joints 6–8): a bullpup's support hand is back by the trigger.
+    const rifle = joints('akm');
+    const bullpup = joints('p90');
+    const apart = Math.hypot(
+      rifle[6]! - bullpup[6]!,
+      rifle[7]! - bullpup[7]!,
+      rifle[8]! - bullpup[8]!,
+    );
+    expect(apart).toBeGreaterThan(0.1);
+    // The table's looks reach the look's limit either way.
+    expect([ARM_PITCHES[0], ARM_PITCHES[ARM_PITCHES.length - 1]]).toEqual([
+      -MOVEMENT.pitchLimit,
+      MOVEMENT.pitchLimit,
+    ]);
+    // A gun not in the table yet borrows the akm's.
+    expect(Array.from(joints('no-such-gun'))).toEqual(Array.from(joints('akm')));
+  });
+
+  it("hits a helmet's shell as the head, and the bare head only where the skull is (CH-3g)", () => {
+    // Facing the shots (−x), so its left is +z.
+    const { state, t } = target(Math.PI / 2);
+    // Over the crown and beside the skull, bare: nothing there.
+    expect(zoneAt(state, 1.79, 0)).toBe(null);
+    expect(zoneAt(state, 1.72, 0.15)).toBe(null);
+    // A neck shot is the head, never the face.
+    const neck = createCharacterHit();
+    raycastCharacters(state, -10, 1.5, 0, 1, 0, 0, 100, 0, neck);
+    expect([neck.zone, neck.face]).toEqual([HEAD, false]);
+    // In a helmet, its shell (sim/zone-table.ts, from its model) takes them, and it moves
+    // with the head: crouched, it's lower.
+    t.gear.helmet = { item: 'combat-helmet', count: 1, durability: 10 };
+    expect(zoneAt(state, 1.79, 0)).toBe(HEAD);
+    expect(zoneAt(state, 1.72, 0.15)).toBe(HEAD);
+    const over = createCharacterHit();
+    raycastCharacters(state, -10, 1.72, 0, 1, 0, 0, 100, 0, over);
+    expect(over.face).toBe(false);
+    t.height = MOVEMENT.crouchHeight;
+    expect(zoneAt(state, 1.79, 0)).toBe(null);
+  });
+
+  it("hits a fitted visor's shell as the face, from any side, and only its front (CH-3h)", () => {
+    // Facing −x: forward is −x. Across the face 15 cm forward, in front of the skull.
+    const { state, t } = target(Math.PI / 2);
+    const across = (forward: number): [number | null, boolean] => {
+      const hit = createCharacterHit();
+      raycastCharacters(state, -forward, 1.62, -10, 0, 0, 1, 100, 0, hit);
+      return [hit.id ? hit.zone : null, hit.face];
+    };
+    expect(across(0.15)).toEqual([null, false]);
+    t.gear.helmet = { item: 'combat-helmet', count: 1, durability: 10 };
+    expect(across(0.15)).toEqual([null, false]);
+    // With the visor (sim/zone-table.ts, from its model) fitted, it's the face.
+    t.gear.helmet.fitted = { item: 'heavy-visor', count: 1, durability: 10 };
+    expect(across(0.15)).toEqual([HEAD, true]);
+    // Behind its cut, nothing of it: the back of the head is still just the head.
+    const behind = createCharacterHit();
+    raycastCharacters(state, 10, 1.62, 0, -1, 0, 0, 100, 0, behind);
+    expect([behind.zone, behind.face]).toEqual([HEAD, false]);
+    // A face shield reaches over the helmet's rim: where the helmet's outline stands in
+    // front of it, in the shield's band, the shield still takes the shot.
+    const level = (y: number) => {
+      const hit = createCharacterHit();
+      raycastCharacters(state, -10, y, 0, 1, 0, 0, 100, 0, hit);
+      return [hit.zone, hit.face];
+    };
+    expect(level(1.74)).toEqual([HEAD, false]);
+    t.gear.helmet.fitted = { item: 'face-shield', count: 1, durability: 10 };
+    expect(level(1.74)).toEqual([HEAD, true]);
   });
 
   it('counts a head hit from the front under the brow as the face (GZ-3)', () => {
@@ -244,13 +339,73 @@ describe('hit zones', () => {
     expect(zoneAt(facingPlusZ, 1.37, 0.02)).toBe(RIGHT_ARM);
   });
 
-  it('shrinks with crouching', () => {
+  it('goes down and forward crouching, as our crouch is drawn (CH-5c)', () => {
     const { state, t } = target(Math.PI / 2);
     expect(zoneAt(state, 1.62, 0)).toBe(HEAD);
     t.height = MOVEMENT.crouchHeight;
     expect(zoneAt(state, 1.62, 0)).toBe(null);
-    // Crouched still, the drawn head sits about 13 cm to the left.
-    expect(zoneAt(state, 1.08, 0.13)).toBe(HEAD);
+    // The head comes down with the crouch (its table), in front of the body.
+    expect(zoneAt(state, 1.65 - OWN_HEAD_CROUCH[0]![3], 0)).toBe(HEAD);
+  });
+
+  it('leans the crouched chest forward and lays the prone body down (CH-5c)', () => {
+    // Facing −z: shots along +x cross it side on; forward is −z.
+    const { state, t } = target(0);
+    t.height = MOVEMENT.crouchHeight;
+    // The chest leans 20 cm forward of where a squashed standing body would have it...
+    expect(zoneAt(state, 0.77, -0.2)).toBe(CHEST);
+    // ...and nothing's left on the old column behind it.
+    expect(zoneAt(state, 0.77, 0.1)).toBe(null);
+    // Prone, the body lies along the way it faces, the head ahead and the feet behind.
+    t.height = MOVEMENT.proneHeight;
+    expect(zoneAt(state, 0.4, -0.6)).toBe(HEAD);
+    expect(zoneAt(state, 0.2, 0.55)).toBe(LEFT_LEG);
+    expect(zoneAt(state, 1.0, 0)).toBe(null);
+  });
+
+  it('keeps every stance inside the ray bound round the middle of the body', () => {
+    // raycastCharacters skips a character whose bound a ray misses (BOUND_RADIUS).
+    for (const height of [MOVEMENT.standHeight, MOVEMENT.crouchHeight, MOVEMENT.proneHeight])
+      for (const held of [undefined, 'rifle', 'knife'])
+        for (const aim of [0, 1])
+          for (const left of [undefined, 0, 1.5, 3]) {
+            const { t } = target(0, held);
+            t.height = height;
+            t.aim = aim;
+            // Using a med: its action's arms (CH-6b), at its start, middle and end.
+            if (left !== undefined) t.using = { grid: 0, index: 0, item: 'bandage', left, full: 3 };
+            const a = [0, 0, 0];
+            const b = [0, 0, 0];
+            for (const cap of characterCapsules(t))
+              for (const end of (capsuleEnds(t, cap, a, b), [a, b]))
+                expect(
+                  Math.hypot(end[0]!, end[1]! - height / 2, end[2]!) + cap.radius,
+                ).toBeLessThanOrEqual(BOUND_RADIUS);
+          }
+  });
+
+  it("puts the arms where a med use's action does, whatever's held (CH-6b)", () => {
+    const { t } = target(0, 'rifle');
+    const arms = (): number[] =>
+      characterCapsules(t)
+        .slice(-4)
+        .flatMap((cap) => {
+          const a = [0, 0, 0];
+          const b = [0, 0, 0];
+          capsuleEnds(t, cap, a, b);
+          return [...a, ...b];
+        });
+    const held = arms();
+    t.using = { grid: 0, index: 0, item: 'bandage', left: 1.5, full: 3 };
+    const using = arms();
+    const out = new Float64Array(18);
+    expect(medArms(t.using, out)).toBe(true);
+    // The left wrist is where the med action has it at the use's middle, not on the gun.
+    expect(using).not.toEqual(held);
+    // Something that plays no med action keeps the hold's arms.
+    t.using = { grid: 0, index: 0, item: 'no-such-item', left: 1, full: 2 };
+    expect(medArms(t.using, out)).toBe(false);
+    expect(arms()).toEqual(held);
   });
 
   it('skips the dead and the shooter', () => {
@@ -289,22 +444,38 @@ describe('hit zones', () => {
     return a;
   }
 
+  /** How far our clips carry the head along the way it goes at a speed (head table). */
+  function along(speed: number): number {
+    const rows = OWN_HEAD_MOVING;
+    for (let i = 1; i < rows.length; i++)
+      if (speed < rows[i]![0]) {
+        const [s0, a0] = rows[i - 1]!;
+        const [s1, a1] = rows[i]!;
+        return a0 + ((a1 - a0) * (speed - s0)) / (s1 - s0);
+      }
+    return rows[rows.length - 1]![1];
+  }
+
   it('goes forward when sprinting, as the drawn body does', () => {
     const still = headEnd(() => {});
     const running = headEnd((t) => (t.vz = -6));
-    expect(still[2]! - running[2]!).toBeCloseTo(0.35);
-    expect(running[1]!).toBeCloseTo(still[1]! - 0.145);
+    const last = OWN_HEAD_MOVING[OWN_HEAD_MOVING.length - 1]!;
+    expect(still[2]! - running[2]!).toBeCloseTo(last[1]);
+    expect(running[1]!).toBeCloseTo(still[1]! - (last[2] - OWN_HEAD_MOVING[0]![2]));
   });
 
   it('goes the way it strafes, and forward backing up', () => {
     const still = headEnd(() => {});
-    expect(headEnd((t) => (t.vx = 3.2))[0]! - still[0]!).toBeCloseTo(0.17);
-    expect(still[2]! - headEnd((t) => (t.vz = 3.2))[2]!).toBeCloseTo(0.17);
+    expect(headEnd((t) => (t.vx = 3.2))[0]! - still[0]!).toBeCloseTo(along(3.2));
+    expect(still[2]! - headEnd((t) => (t.vz = 3.2))[2]!).toBeCloseTo(along(3.2));
   });
 
-  it('goes forward and down looking down', () => {
-    const still = headEnd(() => {});
-    const down = headEnd((t) => (t.pitch = -0.5));
+  it('goes forward and down looking down with a gun up (CH-6c)', () => {
+    const still = headEnd((t) => giveWeapon(t, TEST_ITEMS, 'rifle'));
+    const down = headEnd((t) => {
+      giveWeapon(t, TEST_ITEMS, 'rifle');
+      t.pitch = -0.5;
+    });
     expect(down[2]!).toBeLessThan(still[2]!);
     expect(down[1]!).toBeLessThan(still[1]!);
   });

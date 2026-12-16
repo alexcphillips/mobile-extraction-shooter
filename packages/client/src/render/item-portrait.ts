@@ -32,7 +32,11 @@ let renderer: THREE.WebGLRenderer | null = null;
 let failed = false;
 const scene = new THREE.Scene();
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 10);
-const mesh = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
+const mesh = new THREE.Mesh(
+  new THREE.BufferGeometry(),
+  // the same on every map: a picture is drawn once and kept
+  itemMaterial({ studio: true }),
+);
 scene.add(mesh);
 const cache = new Map<string, string>();
 

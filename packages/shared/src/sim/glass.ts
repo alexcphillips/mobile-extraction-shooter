@@ -1,5 +1,6 @@
 import type { CollisionWorld, RayHit } from '../world/collision-world';
 import type { EntityId, SimState } from './state';
+import { hypot3 } from '../math';
 
 /*
  * Glass (design.md → Glass). A pane fills a window: solid to walk, vault and throw against,
@@ -84,7 +85,7 @@ export function breakGlassNear(
     const dx = px - x;
     const dy = py - y;
     const dz = pz - z;
-    const d = Math.hypot(dx, dy, dz);
+    const d = hypot3(dx, dy, dz);
     if (d > radius) continue;
     if (d > 1e-6 && world.raycast(x, y, z, dx / d, dy / d, dz / d, d - 0.05, undefined, true) < d)
       continue;

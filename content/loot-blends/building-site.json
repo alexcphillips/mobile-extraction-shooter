@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "building-site",
+  "name": "Building site",
+  "about": "A building site's stock and tools.",
+  "mix": {
+    "tables": {
+      "building-materials": 1,
+      "industrial": 0.6,
+      "power-tools": 0.4
+    },
+    "each": true
+  }
+}

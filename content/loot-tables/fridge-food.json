@@ -15,6 +15,30 @@
     {
       "item": "smoked-fish",
       "weight": 2.4
+    },
+    {
+      "item": "a5-kuroge-prime-ribeye",
+      "weight": 0.061
+    },
+    {
+      "item": "black-truffles",
+      "weight": 0.51
+    },
+    {
+      "item": "caviar-tin",
+      "weight": 0.2
+    },
+    {
+      "item": "jar-of-raw-honey",
+      "weight": 1
+    },
+    {
+      "item": "jug-of-cooking-oil",
+      "weight": 2
+    },
+    {
+      "item": "bottle-of-vodka",
+      "weight": 1.5
     }
   ]
 }

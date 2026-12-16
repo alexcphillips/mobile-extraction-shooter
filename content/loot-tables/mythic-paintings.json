@@ -1,10 +1,25 @@
 {
   "formatVersion": 1,
   "id": "mythic-paintings",
-  "name": "Mythic paintings",
+  "name": "Red paintings (jackpot, usually nothing)",
   "rolls": [1, 1],
   "items": [
-    { "item": "a-world-beyond", "weight": 1 },
-    { "item": "the-eternal-city", "weight": 0.15 }
-  ]
+    {
+      "item": "portrait-of-the-regent",
+      "weight": 1
+    },
+    {
+      "item": "the-unfinished-masterpiece",
+      "weight": 0.8
+    },
+    {
+      "item": "the-eternal-city",
+      "weight": 0.6
+    },
+    {
+      "item": "a-world-beyond",
+      "weight": 0.3
+    }
+  ],
+  "empty": 132.3
 }

@@ -1,11 +1,17 @@
 import { itemDef, type ItemDb, type ItemDef } from '@mes/shared';
 import { describe, expect, it } from 'vitest';
 import { loadBody, loadItems, loadSkeleton } from '../content';
-import { FIT_KIT, FIT_POSES, fitCheck } from './fit-check';
+import {
+  ARM_SPREAD_LIMIT,
+  FIT_KIT,
+  FIT_POSES,
+  armSpread,
+  envelopeFit,
+  fitCheck,
+} from './fit-check';
 import * as THREE from 'three';
-import { Pose, compileSkeleton, torsoBoxes, torsoDistance } from './skeleton-pose';
-import { TriangleBuilder } from './geometry';
-import { modelShapes } from '@mes/shared';
+import { Pose, compileSkeleton } from './skeleton-pose';
+import { LAYERS } from '@mes/shared';
 
 const skeleton = compileSkeleton(loadSkeleton());
 const body = loadBody();
@@ -64,8 +70,8 @@ describe('fit check', () => {
     // The head gear clears the head and each other in every pose.
     for (const row of rows.filter((r) => ['tactical-headset', 'combat-helmet'].includes(r.item)))
       for (const cell of row.cells) expect(cell.into).toBeLessThan(0.005);
-    // About a second alone; slower with the whole suite running.
-  }, 30_000);
+    // A couple of seconds alone; much slower with the whole suite running.
+  }, 90_000);
 
   it('hangs arms clear of the torso and a carrier, and finds an arm forced into them', () => {
     const down = FIT_POSES.filter((p) => p.name === 'down');
@@ -89,36 +95,23 @@ describe('fit check', () => {
     expect(a2!.cells[0]!.intoArea).toBeGreaterThan(0);
   });
 
-  it('keeps every armor and rig inside its layer, where the arms keep out (CH-3c)', () => {
-    // Made for the pack's body before our own; CH-3d refits them. Nothing new joins this.
-    const REFIT = new Set([
-      'assault-armor',
-      'heavy-plate-carrier',
-      'jug-armor',
-      'police-vest',
-      'soft-vest',
-      'tactical-vest',
-    ]);
-    for (const def of items.values()) {
-      const layer =
-        def.type === 'armor' && def.slot === 'body'
-          ? 'armor'
-          : def.type === 'container' && def.slot === 'rig'
-            ? 'rig'
-            : null;
-      if (!layer || REFIT.has(def.id)) continue;
-      const b = new TriangleBuilder(false);
-      for (const s of modelShapes(def.model)) b.shape(s);
-      const p = b.build().getAttribute('position').array;
-      let worst = 0;
-      // Where the arms go: from the hips to under the shoulders (straps over them are fine).
-      for (let i = 0; i < p.length; i += 3)
-        if (p[i + 1]! > 0.95 && p[i + 1]! < 1.45)
-          worst = Math.max(
-            worst,
-            torsoDistance(torsoBoxes(layer), p[i]!, p[i + 1]! - 1.28, p[i + 2]!),
-          );
-      expect(worst, def.id).toBeLessThan(0.005);
+  it('keeps the arms within their spread for each layer, in every pose (CH-3g)', () => {
+    // Over the limit: the layer's room is too wide for the arms, or the hold must change.
+    for (const layer of LAYERS) {
+      const limit = ARM_SPREAD_LIMIT[layer];
+      armSpread(skeleton, items, layer).forEach((s, i) => {
+        const what = `${layer} in ${FIT_POSES[i]!.name}`;
+        if (FIT_POSES[i]!.name === 'T') return;
+        for (const side of [0, 1]) {
+          expect(s.raise[side], `${what}: raised out`).toBeLessThanOrEqual(limit.raise);
+          expect(s.elbowOut[side], `${what}: elbow out`).toBeLessThanOrEqual(limit.elbowOut);
+          expect(s.inside[side], `${what}: still in`).toBeLessThanOrEqual(limit.inside);
+        }
+      });
     }
+  });
+
+  it('keeps every armor and rig inside its layer, where the arms keep out (CH-3c)', () => {
+    for (const r of envelopeFit(items)) expect(r.out, `${r.item}: ${r.part}`).toBeLessThan(0.005);
   });
 });

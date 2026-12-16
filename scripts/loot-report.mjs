@@ -10,12 +10,10 @@
 // places (marker ids' first word) by value; --tables every table rolled; --items lists one
 // rarity's items by how often they roll; --place one place's containers and spots, richest first;
 // --gaps the ground too far to walk from anything to find, under a roof and in the open.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { importTs, SHARED, readContent } from './mapkit/import-ts.mjs';
+import { writeFileSync } from 'node:fs';
 import { FAR, lootGaps } from './mapkit/loot-gaps.mjs';
+import { loadLoot, mapLoot } from './mapkit/loot-math.mjs';
 
-const ROOT = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
 const mapId = args.find(
   (a, i) => !a.startsWith('--') && !['--items', '--json', '--place'].includes(args[i - 1]),
@@ -27,123 +25,12 @@ if (!mapId)
 const flag = (f) => args.includes(f);
 const opt = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
 
-const lib = await importTs([SHARED]);
-const dir = (d) =>
-  readdirSync(resolve(ROOT, 'content', d))
-    .filter((f) => f.endsWith('.json'))
-    .map((f) => JSON.parse(readFileSync(resolve(ROOT, 'content', d, f), 'utf8')));
-const files = {};
-for (const f of readdirSync(resolve(ROOT, 'content/prefabs')))
-  if (f.endsWith('.json')) files[`content/prefabs/${f}`] = readContent(`prefabs/${f}`);
-const prefabs = lib.loadById(lib.PREFAB_FORMAT, files);
-const raw = readContent(`maps/${mapId}.json`);
-if (!raw) throw new Error(`no map content/maps/${mapId}.json`);
-const map = lib.compileMap(
-  lib.loadById(lib.MAP_FORMAT, { [`content/maps/${mapId}.json`]: raw }).get(mapId),
-  prefabs,
-);
-
-const items = new Map(dir('items').map((i) => [i.id, i]));
-const tables = new Map(dir('loot-tables').map((t) => [t.id, t]));
-const kinds = new Map(dir('loot-containers').map((c) => [c.id, c]));
-const mean = (r) => (r[0] + r[1]) / 2;
+const ctx = await loadLoot();
+const { lib, items, tables, picks } = ctx;
+const map = ctx.compile(mapId);
 const value = (i) => i.value ?? i.price ?? 0;
 const tier = (i) => (i.type === 'loot' ? i.rarity : i.type);
-const table = (id) => {
-  const t = tables.get(id);
-  if (!t) throw new Error(`no loot table '${id}'`);
-  return t;
-};
-
-/** Each table's items as [item, chance of a pick, mean count]. */
-const picks = new Map();
-for (const [id, t] of tables) {
-  const tot = t.items.reduce((s, e) => s + e.weight, 0);
-  picks.set(
-    id,
-    t.items.map((e) => [
-      e.item,
-      e.weight / tot,
-      items.get(e.item)?.type === 'weapon' || !e.count ? 1 : mean(e.count),
-    ]),
-  );
-}
-
-/** The odds that a container is there at all: an option of a `oneOf` copy by its weight. */
-function oneOfShare(m) {
-  if (!m.rolled) return 1;
-  const all = map.markers.filter((o) => o.rolled?.of === m.rolled.of);
-  return m.rolled.weight / all.reduce((s, o) => s + o.rolled.weight, m.rolled.empty);
-}
-
-/** A marker's tables as [table, items it rolls from it on average]. */
-function rollsOf(m, groups) {
-  if (m.type === 'lootContainer') {
-    const mix = lib.containerMix(m, kinds);
-    if (!mix) return [];
-    const opts = Object.entries(mix.tables);
-    const sum = opts.reduce((s, [, w]) => s + w, 0);
-    const there = oneOfShare(m); // a oneOf's option: its odds of being there
-    const all = sum + (mix.empty ?? 0);
-    if (!mix.each) return opts.map(([t, w]) => [t, ((there * w) / all) * mean(table(t).rolls)]);
-    // with `each`: the rolls of a table picked without the empty weight, then a pick per item
-    const n = opts.reduce((s, [t, w]) => s + (w / sum) * mean(table(t).rolls), 0);
-    return opts.map(([t, w]) => [t, (there * n * w) / all]);
-  }
-  let p = m.chance ?? 1;
-  if (m.oneOf !== undefined) {
-    const units = groups.get(m.oneOf).size;
-    p *= Math.min(map.lootGroups?.[m.oneOf]?.pick ?? 1, units) / units;
-  }
-  const mix = lib.spotMix(m);
-  const opts = Object.entries(mix.tables);
-  const all = opts.reduce((s, [, w]) => s + w, 0) + (mix.empty ?? 0);
-  return opts.map(([t, w]) => [t, (p * w) / all]);
-}
-
-const groups = new Map();
-for (const m of map.markers)
-  if (m.type === 'lootSpawn' && m.oneOf !== undefined) {
-    if (!groups.has(m.oneOf)) groups.set(m.oneOf, new Set());
-    groups.get(m.oneOf).add(m.unit ?? m.id);
-  }
-
-const byItem = new Map(); // item -> { cont, loose }
-const byTable = new Map(); // table -> { cont, loose }
-const byPlace = new Map(); // place -> { containers, spots, n, value, top }
-const byMarker = []; // [id, place, items, leg+myth, value]
-let containers = 0;
-let spots = 0;
-const add = (m, k, where, v) => {
-  if (!m.has(k)) m.set(k, { cont: 0, loose: 0 });
-  m.get(k)[where] += v;
-};
-const placeOf = (id) => (id.startsWith('#') ? '(unnamed)' : id.split('-')[0]);
-for (const m of map.markers) {
-  if (m.type !== 'lootContainer' && m.type !== 'lootSpawn') continue;
-  const where = m.type === 'lootContainer' ? 'cont' : 'loose';
-  if (where === 'cont') containers++;
-  else spots++;
-  const place = placeOf(m.id);
-  if (!byPlace.has(place)) byPlace.set(place, { containers: 0, spots: 0, n: 0, value: 0, top: 0 });
-  const P = byPlace.get(place);
-  P[where === 'cont' ? 'containers' : 'spots']++;
-  const M = [m.id, place, 0, 0, 0];
-  for (const [t, r] of rollsOf(m, groups)) {
-    add(byTable, t, where, r);
-    for (const [item, p, count] of picks.get(t)) {
-      const i = items.get(item);
-      add(byItem, item, where, r * p);
-      M[2] += r * p;
-      M[4] += r * p * count * value(i);
-      if (i.type === 'loot' && (i.rarity === 'legendary' || i.rarity === 'mythic')) M[3] += r * p;
-    }
-  }
-  P.n += M[2];
-  P.top += M[3];
-  P.value += M[4];
-  byMarker.push(M);
-}
+const { containers, spots, byItem, byTable, byPlace, byMarker } = mapLoot(ctx, map);
 
 const f1 = (v) => v.toFixed(1);
 const k = (v) => `${Math.round(v / 1000)}k`;

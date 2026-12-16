@@ -1,7 +1,5 @@
 /* The page under everything: the body and the 3D scene, and the turn-your-phone screen. */
 
-/* ui-check: off (the page under the 3D scene, with the raid HUD until UI-11) */
-
 html,
 body {
   margin: 0;

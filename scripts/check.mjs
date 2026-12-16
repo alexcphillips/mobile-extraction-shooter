@@ -20,6 +20,11 @@
 //              the overlap check itself changes
 //   fake-cover per map touched, as overlaps: a report, never a failure (CLAUDE.md)
 //   flicker    the changed prefabs (content/prefabs/<id>.json)
+//   draws      per map touched, as overlaps, and every map when the renderer's map code or
+//              the budgets change: its worst view's triangles and draw calls against the
+//              phone budgets (scripts/draw-budget.mjs, in Node)
+//   download   the client, shared code, content or dependencies changed: a production build's
+//              download, largest script and map JSON against the budgets (download-budget.mjs)
 //   typecheck  per package touched; packages/shared touches them all; scripts/ typechecks
 //              shared, whose TypeScript the scripts run
 //   vitest     quiet run of the touched test projects (packages with tests, scripts/mapkit,
@@ -28,6 +33,8 @@
 //              no churches or schools, lootable all or nothing, two filing cabinets a room,
 //              prefabs written only through the guarded writer) and the content tests that
 //              validate every item, gun and prefab. Left out when vitest runs them anyway.
+//   loot       items, loot tables, blends, container kinds, maps, prefabs, enemies or the loot
+//              scripts: scripts/loot-check.mjs, failing on its errors (its warnings are a report)
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
@@ -82,6 +89,22 @@ const exists = (f) => existsSync(resolve(ROOT, f));
 // ---- What the changes touch.
 const maps = new Set();
 const fakeMaps = new Set();
+/** Maps whose worst view is drawn again against the budgets (draw-budget.mjs). */
+const drawMaps = new Set();
+/** The client's build changed: its download is measured again (download-budget.mjs). */
+let download = false;
+const DOWNLOAD =
+  /^packages\/(client|shared)\/|^content\/|^package(-lock)?\.json$|^scripts\/(perf-budgets\.json|download-budget\.mjs)$/;
+/** What decides how a map is drawn: a change to one measures every map again. */
+const DRAW_CHECK = [
+  'scripts/draw-budget.mjs',
+  'scripts/perf-budgets.json',
+  'packages/client/src/render/map.ts',
+  'packages/client/src/render/geometry.ts',
+  'packages/client/src/render/face-cull.ts',
+  'packages/client/src/render/light-bake.ts',
+  'packages/client/src/render/prop-cull.ts',
+];
 const prefabs = new Set();
 const typecheck = new Set();
 const tests = new Set();
@@ -127,6 +150,10 @@ function mapsPlacing(ids) {
 const RULES = ['standing-rules', 'loot-rules', 'filing-cabinets'];
 const CONTENT_TESTS = 'src/content/';
 let rules = false;
+/** Loot content or its scripts changed: loot-check's errors fail the run (its warnings don't). */
+let loot = false;
+const LOOT =
+  /^content\/(items|loot-tables|loot-blends|loot-containers|maps|prefabs|enemies)\/|^scripts\/(loot-check|.*-loot\.mjs$|mapkit\/loot-)/;
 
 const OVERLAP_CHECK = [
   'scripts/map-overlaps.mjs',
@@ -141,6 +168,8 @@ if (all) {
   MAPS.forEach((m) => (maps.add(m), fakeMaps.add(m)));
   PACKAGES.forEach((p) => typecheck.add(p));
   [...TESTED, 'mapkit', 'uikit'].forEach((p) => tests.add(p));
+  loot = true;
+  download = true;
 } else {
   for (const f of changed) {
     const name = f.split('/').pop();
@@ -149,6 +178,8 @@ if (all) {
     else if ((m = f.match(/^content\/prefabs\/([^/]+)\.json$/)) && exists(f)) prefabs.add(m[1]);
     if (OVERLAP_CHECK.includes(f)) MAPS.forEach((x) => maps.add(x));
     if (FAKE_CHECK.includes(f)) MAPS.forEach((x) => fakeMaps.add(x));
+    if (DRAW_CHECK.includes(f)) MAPS.forEach((x) => drawMaps.add(x));
+    if (DOWNLOAD.test(f)) download = true;
     if (f.startsWith('scripts/') && !f.includes('/', 'scripts/'.length)) {
       const map = MAPS.find((x) => name.startsWith(`${x}-`) || name === `gen-${x}.mjs`);
       if (map) maps.add(map);
@@ -162,12 +193,14 @@ if (all) {
     }
     if (f.startsWith('scripts/')) typecheck.add('shared');
     if (f.startsWith('content/') || f.startsWith('scripts/')) rules = true;
+    if (LOOT.test(f)) loot = true;
     if (f.startsWith('scripts/mapkit/')) tests.add('mapkit');
     if (f.startsWith('scripts/uikit/')) tests.add('uikit');
   }
   if (prefabs.size) mapsPlacing([...prefabs]).forEach((m) => maps.add(m));
   maps.forEach((m) => fakeMaps.add(m));
 }
+maps.forEach((m) => drawMaps.add(m));
 
 // ---- The gates.
 const node = process.execPath;
@@ -214,6 +247,29 @@ for (const m of [...fakeMaps].sort())
       return { ok: code === 0, note: !/no fake cover/.test(sum), detail: [sum] };
     },
   });
+for (const m of [...drawMaps].sort())
+  gate('draws', m, node, ['scripts/draw-budget.mjs', m], {
+    show: pick(/OVER|heaviest|Error/),
+    // measured without its bake (stale after a change), which undercounts: bake, then check
+    judge: (code, out) => {
+      const stale = /no current bake/.test(out);
+      return {
+        ok: code === 0,
+        note: stale,
+        // a failure shows the report's own lines (show)
+        detail:
+          code !== 0
+            ? undefined
+            : stale
+              ? [`no current bake: node scripts/light-bake.mjs ${m}`]
+              : [],
+      };
+    },
+  });
+if (download)
+  gate('download', 'client build', node, ['scripts/download-budget.mjs'], {
+    show: pick(/OVER|largest files|failed/),
+  });
 if (prefabs.size)
   gate('flicker', [...prefabs].sort().join(' '), node, [
     'scripts/prefab-flicker.mjs',
@@ -253,6 +309,11 @@ if (rules && !(tests.has('mapkit') && tests.has('shared')))
     { show: pick(/FAIL|Error:|AssertionError|^\s+[-+] /) },
   );
 
+if (loot)
+  gate('loot', 'loot-check', node, ['scripts/loot-check.mjs'], {
+    show: pick(/^errors|^ {2}\S|^ {4}\S/),
+  });
+
 if (planOnly) {
   console.log(all ? 'every gate (--all)' : `${changed.length} changed files`);
   for (const g of gates) console.log(`  ${g.name.padEnd(10)} ${g.target}`);
@@ -260,10 +321,12 @@ if (planOnly) {
 }
 
 // ---- Run them, the slow ones first, a few at a time.
-const SLOW = { typecheck: 3, vitest: 3, overlaps: 2 };
+const SLOW = { typecheck: 3, vitest: 3, overlaps: 2, draws: 2 };
 const queue = [...gates].sort((a, b) => (SLOW[b.name] ?? 0) - (SLOW[a.name] ?? 0));
 // Two at a time: several sessions run checks at once on an 8 GB Mac, and more filled memory.
 const width = Math.min(2, availableParallelism());
+// One of the Mac's shared heavy-work slots for the whole check; the gates inherit it.
+await (await import('./heavy-slot.mjs')).heavySlot('check');
 console.log(
   `check: ${all ? 'everything' : `${changed.length} changed files`}, ${gates.length} gates…`,
 );

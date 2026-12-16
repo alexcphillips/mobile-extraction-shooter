@@ -2,14 +2,10 @@
   "formatVersion": 1,
   "id": "toolbox",
   "name": "Toolbox",
-  "grid": [4, 2],
+  "grid": [4, 3],
   "loot": {
-    "tables": {
-      "hand-tools": 0.5,
-      "machine-parts": 0.3,
-      "industrial": 0.2
-    },
-    "empty": 0.25,
-    "each": true
-  }
+    "blend": "toolbox",
+    "empty": 0.05
+  },
+  "maxEmpty": 0.05
 }

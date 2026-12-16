@@ -6,45 +6,18 @@ import {
   raidGains,
   sellPrice,
   TICK_RATE,
-  type Character,
   type Item,
   type ItemDb,
   type LeaveReason,
   type RaidXp,
   ZONE_NAMES,
 } from '@mes/shared';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { clock } from '../hud/raid-hud';
-import {
-  describeFightHit,
-  describeSource,
-  type DamageLog,
-  type FightHit,
-} from '../play/damage-log';
+import type { FightHit } from '../play/damage-log';
 import { ItemTile, tallied } from './item-tile';
-import { CharacterStage, lobbyLook } from './lobby';
-import { formatMoney } from './money';
-
-/** A list of rows with bullets: opens a breakdown sheet. */
-function RowsIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-      <g fill="currentColor">
-        <circle cx="5" cy="6" r="1.6" />
-        <circle cx="5" cy="12" r="1.6" />
-        <circle cx="5" cy="18" r="1.6" />
-      </g>
-      <path
-        d="M9.5 6H20M9.5 12H20M9.5 18H20"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+import { Button, Empty, IconButton, Modal, Money, TabBar, type Tab } from './kit';
 
 /** Someone you killed, and the tick they died on. */
 export interface RaidKill {
@@ -66,23 +39,17 @@ export interface RaidResult {
   map?: string;
   /** The extraction point you left by, if you did. */
   place?: string;
-  /** You as you came out (a copy), for the victory screen's character. */
-  player?: Character;
   /** Without quest items, which the server takes (session 14b). */
   kept: Item[];
   lost: Item[];
   /** Quest objectives the raid finished, as the server will count them. */
   quests: { quest: string; text: string }[];
-  /** What hurt you during the raid, shown after a death. */
-  taken: DamageLog;
   /**
    * After a death (2026-11-11): the latest fight, everyone in it both ways, newest hit
    * first, each with the other's name; and what killed you ("Scav", "Bled out").
    */
   combat?: (FightHit & { name: string })[];
   killedBy?: string;
-  /** The fight with the enemy that killed you, newest hit first, if one did (2026-11-10). */
-  fight?: { name: string; hits: FightHit[] } | undefined;
   /** Everything kept: extracted, or the keep-gear admin cheat. */
   keptAll: boolean;
   /** The tutorial (TU-3): nothing is kept or lost in it. */
@@ -91,24 +58,9 @@ export interface RaidResult {
   xp?: RaidXp & { before: number };
 }
 
-/** The fight with your killer, hit by hit both ways, the latest at the top. */
-function FightRows({ fight }: { fight: NonNullable<RaidResult['fight']> }) {
-  return (
-    <ol className="results-fight">
-      {fight.hits.map((h, i) => (
-        <li key={i} className={`${h.dealt ? 'dealt' : 'taken'}${h.killing ? ' killer' : ''}`}>
-          <span className="results-count">{clock(h.tick / TICK_RATE)}</span>{' '}
-          {describeFightHit(h, fight.name)}
-          {h.killing && <span className="results-count"> · killing blow</span>}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 const TITLES: Record<RaidResult['how'], string> = {
   extracted: 'Extracted',
-  killed: 'Killed in action',
+  killed: 'Extraction failed',
   mia: 'Missing in action',
 };
 
@@ -125,7 +77,7 @@ function Tiles({
   lost?: boolean;
 }) {
   const rows = tallied(list, (i) => sellPrice(items, i));
-  if (!rows.length) return <p className="results-empty">{empty}</p>;
+  if (!rows.length) return <Empty>{empty}</Empty>;
   return (
     <div className="results-tiles">
       {rows.map((r) => (
@@ -135,156 +87,28 @@ function Tiles({
   );
 }
 
-/** A panel of the results screen: a title bar and what's in it. */
-function Panel({
-  title,
-  aside,
-  className = '',
-  children,
-}: {
-  title: string;
-  aside?: ReactNode;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className={`results-panel ${className}`}>
-      <header>
-        <h2>{title}</h2>
-        {aside}
-      </header>
-      {children}
-    </section>
-  );
-}
-
-/** The items you found and kept, at vendor prices, line by line, and their sum: 0 if nothing's new. */
-function Gain({ items, result }: { items: ItemDb; result: RaidResult }) {
-  const gains = raidGains(items, result.kept);
-  const total = gains.reduce((n, g) => n + g.price, 0);
-  return (
-    <Panel
-      title="Raid gain"
-      className="results-gain"
-      aside={<b className="results-gain-total">{formatMoney(total)}</b>}
-    >
-      {gains.length > 0 ? (
-        <ul>
-          {gains.map((g) => (
-            <li key={g.id}>
-              <span>
-                {itemDef(items, g.id).name}
-                {g.count > 1 && <span className="results-count"> ×{g.count}</span>}
-              </span>
-              <span>{formatMoney(g.price)}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="results-empty">Nothing found in this raid came out with you.</p>
-      )}
-      <p className="results-note">Found in raid, at vendor prices (cash at its full value).</p>
-    </Panel>
-  );
-}
-
-/**
- * The tutorial's end (TU-3): what extracting means, then on to the account (or the menu,
- * played again). Killed, it offers another go.
- */
-function TutorialResults({ result, onNext }: { result: RaidResult; onNext: () => void }) {
-  const out = result.how === 'extracted';
-  return (
-    <div className={`results ${result.how}`}>
-      <header>
-        <h1>{out ? 'Extracted' : TITLES[result.how]}</h1>
-        <p className="results-stats">
-          Tutorial · {clock(result.seconds)} · {result.kills}{' '}
-          {result.kills === 1 ? 'kill' : 'kills'}
-        </p>
-        <p>
-          {out
-            ? "That's a raid: go in with your gear, take what you find, and get out alive. Die in a real raid and you lose everything you carried in."
-            : 'Die in a real raid and you lose everything you carried in. Nothing was at stake here.'}
-        </p>
-      </header>
-      {!out && <button onClick={() => location.reload()}>Try again</button>}
-      <button className="primary" onClick={onNext}>
-        Continue
-      </button>
-    </div>
-  );
-}
-
-/** The victory screen's pop-up list: the value's breakdown or the kills. */
+/** A list behind a stat: a modal with its rows, closed by its button, the scrim or Escape. */
 function Sheet({
   title,
   onClose,
   children,
 }: {
-  title: string;
+  title: ReactNode;
   onClose: () => void;
   children: ReactNode;
 }) {
-  useEffect(() => {
-    const key = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
-  }, [onClose]);
   return (
-    <div className="victory-backdrop" onClick={onClose}>
-      <section
-        className="victory-sheet"
-        role="dialog"
-        aria-label={title}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <header>
-          <h2>{title}</h2>
-          <button className="victory-close" onClick={onClose} aria-label="Close">
-            ✕
-          </button>
-        </header>
-        {children}
-      </section>
-    </div>
-  );
-}
-
-/** A big number with its label, and beside it the button for its list (none: grayed). */
-function BigStat({
-  label,
-  value,
-  className = '',
-  more,
-  none,
-  onMore,
-}: {
-  label: string;
-  value: ReactNode;
-  className?: string;
-  more: string;
-  none: string;
-  onMore: (() => void) | null;
-}) {
-  return (
-    <section className="victory-stat">
-      <span className="victory-label">{label}</span>
-      <div className="victory-row">
-        <b className={`victory-big ${className}`}>{value}</b>
-        <button
-          className="victory-more"
-          disabled={!onMore}
-          aria-label={onMore ? more : none}
-          title={onMore ? more : none}
-          onClick={onMore ?? undefined}
-        >
-          <RowsIcon />
-        </button>
-      </div>
-    </section>
+    <Modal
+      title={title}
+      onCancel={onClose}
+      actions={
+        <Button kind="secondary" onClick={onClose}>
+          Close
+        </Button>
+      }
+    >
+      <div className="results-sheet">{children}</div>
+    </Modal>
   );
 }
 
@@ -303,17 +127,24 @@ function ValueSheet({
   onClose: () => void;
 }) {
   return (
-    <Sheet title={`${title} · ${formatMoney(total)}`} onClose={onClose}>
-      <ul className="victory-list">
+    <Sheet
+      title={
+        <>
+          {title} · <Money amount={total} />
+        </>
+      }
+      onClose={onClose}
+    >
+      <ul className="results-list">
         {gains.map((g) => (
           <li key={g.id}>
             <span>
               {itemDef(items, g.id).name}
               {g.count > 1 && !isMoney(items, g.id) && (
-                <span className="results-count"> ×{g.count}</span>
+                <span className="results-muted"> ×{g.count}</span>
               )}
             </span>
-            <span className="gain">{formatMoney(g.price)}</span>
+            <Money amount={g.price} />
           </li>
         ))}
       </ul>
@@ -332,7 +163,7 @@ function XpSheet({ xp, onClose }: { xp: NonNullable<RaidResult['xp']>; onClose: 
   const mult = xp.runThrough ? 'Run-through' : xp.multiplier > 1 ? 'Survived' : 'Did not survive';
   return (
     <Sheet title={`PMC XP · +${xp.total.toLocaleString()}`} onClose={onClose}>
-      <ul className="victory-list">
+      <ul className="results-list">
         {lines.map(([label, n]) => (
           <li key={label}>
             <span>{label}</span>
@@ -341,7 +172,7 @@ function XpSheet({ xp, onClose }: { xp: NonNullable<RaidResult['xp']>; onClose: 
         ))}
         <li>
           <span>{mult}</span>
-          <span className="results-count">×{xp.multiplier}</span>
+          <span className="results-muted">×{xp.multiplier}</span>
         </li>
       </ul>
       <LevelLine xp={xp} />
@@ -363,14 +194,14 @@ function LevelLine({ xp }: { xp: NonNullable<RaidResult['xp']> }) {
     <div className="results-level">
       <span>
         PMC level {now.level}
-        {now.level > was && <b className="gain"> · level up!</b>}
+        {now.level > was && <b className="results-gain"> · level up</b>}
       </span>
       {now.need !== null && (
         <>
           <span className="level-bar" aria-hidden>
             <span style={{ width: `${(100 * now.into) / now.need}%` }} />
           </span>
-          <span className="results-count">
+          <span className="results-muted">
             {now.into.toLocaleString()} / {now.need.toLocaleString()} XP
           </span>
         </>
@@ -383,11 +214,11 @@ function LevelLine({ xp }: { xp: NonNullable<RaidResult['xp']> }) {
 function KillsSheet({ kills, onClose }: { kills: RaidKill[]; onClose: () => void }) {
   return (
     <Sheet title={`Kills · ${kills.length}`} onClose={onClose}>
-      <ol className="victory-list">
+      <ol className="results-list">
         {kills.map((k, i) => (
           <li key={i}>
             <span>{k.name}</span>
-            <span className="results-count">{clock(k.tick / TICK_RATE)}</span>
+            <span className="results-muted">{clock(k.tick / TICK_RATE)}</span>
           </li>
         ))}
       </ol>
@@ -395,100 +226,229 @@ function KillsSheet({ kills, onClose }: { kills: RaidKill[]; onClose: () => void
   );
 }
 
+/** A number with its label, and the button for the list behind it (none: disabled). */
+function Stat({
+  label,
+  value,
+  big = false,
+  more,
+  onMore,
+}: {
+  label: string;
+  value: ReactNode;
+  big?: boolean;
+  /** What the list button opens, for its label. */
+  more: string;
+  onMore: (() => void) | null;
+}) {
+  return (
+    <div className={`results-stat${big ? ' big' : ''}`}>
+      <span className="results-label">{label}</span>
+      <div className="results-stat-row">
+        <b className="results-value">{value}</b>
+        <IconButton
+          icon="list"
+          label={more}
+          disabled={!onMore}
+          {...(onMore ? { onClick: onMore } : {})}
+        />
+      </div>
+    </div>
+  );
+}
+
 /**
- * A successful extract (2026-11-11): a thin bar with the map, extraction point and time;
- * then what you came out with that you didn't bring in, in big numbers, and your kills,
- * each with a list behind a button; you, on the menu's plinth, on the right.
+ * The tutorial's end (TU-3): what extracting means, then on to the account (or the menu,
+ * played again). Killed, it offers another go.
  */
-function Victory({
+function TutorialResults({ result, onNext }: { result: RaidResult; onNext: () => void }) {
+  const out = result.how === 'extracted';
+  return (
+    <div className={`results ${result.how}`}>
+      <Bar title={out ? 'Extracted' : TITLES[result.how]}>
+        <Fact term="Map">Tutorial</Fact>
+        <Fact term="Kills">{result.kills}</Fact>
+        <Fact term="Duration">{clock(result.seconds)}</Fact>
+      </Bar>
+      <p className="results-tutorial">
+        {out
+          ? "That's a raid: go in with your gear, take what you find, and get out alive. Die in a real raid and you lose everything you carried in."
+          : 'Die in a real raid and you lose everything you carried in. Nothing was at stake here.'}
+      </p>
+      <footer className="results-foot">
+        {!out && <Button onClick={() => location.reload()}>Try again</Button>}
+        <Button kind="main" onClick={onNext}>
+          Continue
+        </Button>
+      </footer>
+    </div>
+  );
+}
+
+/** The bar across the top: how it ended, in its color, then the facts. */
+function Bar({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <header className="results-bar">
+      <h1>{title}</h1>
+      <dl className="results-facts">{children}</dl>
+    </header>
+  );
+}
+
+function Fact({ term, children }: { term: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt>{term}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+type TabId = 'fight' | 'out' | 'lost';
+
+/**
+ * The results when a raid ends for you (UI-9): a bar with how it ended, where and how long;
+ * on the left what you came out with that's new (the one big number), kills and XP, each
+ * with its list behind a button; on the right what you brought out and what you lost, and
+ * after a death the last fight first, as tabs, so it all fits a phone held sideways.
+ */
+function Results({
   result,
-  player,
   items,
   onNext,
 }: {
   result: RaidResult;
-  player: Character;
   items: ItemDb;
   onNext: () => void;
 }) {
+  const survived = result.how === 'extracted';
+  const combat = result.combat;
+  const [tab, setTab] = useState<TabId>(combat ? 'fight' : 'out');
   const [sheet, setSheet] = useState<'value' | 'kills' | 'xp' | null>(null);
   const [gains] = useState(() => raidGains(items, result.kept).sort((a, b) => b.price - a.price));
-  const [look] = useState(() => lobbyLook(player));
+  if (result.tutorial) return <TutorialResults result={result} onNext={onNext} />;
   const total = gains.reduce((n, g) => n + g.price, 0);
   const kills = result.killList ?? [];
   const close = (): void => setSheet(null);
+  // Cash you kept goes into your money when the server has the result (session 13b).
+  const cash = result.kept.reduce(
+    (n, i) => n + (isMoney(items, i.item) ? sellPrice(items, i) : 0),
+    0,
+  );
+  const lostWorth = result.lost.reduce((n, i) => n + sellPrice(items, i), 0);
+  const count = (list: readonly Item[]): number => tallied(list, () => 0).length;
+  const valueLabel = survived ? 'Extracted value' : 'Kept value';
+  const tabs: Tab[] = [
+    ...(combat ? [{ id: 'fight', label: 'Last fight' }] : []),
+    {
+      id: 'out',
+      label: `${survived ? 'Brought out' : 'Kept'} · ${count(result.kept)}`,
+    },
+    ...(result.keptAll ? [] : [{ id: 'lost', label: `Lost · ${count(result.lost)}` }]),
+  ];
   return (
-    <div className="results extracted victory">
-      <header className="victory-bar">
-        <h1>Extracted</h1>
-        <dl className="victory-facts">
-          <div>
-            <dt>Map</dt>
-            <dd>{result.map ?? '—'}</dd>
-          </div>
-          <div>
-            <dt>Extraction</dt>
-            <dd>{result.place ?? '—'}</dd>
-          </div>
-          <div>
-            <dt>Duration</dt>
-            <dd>{clock(result.seconds)}</dd>
-          </div>
-        </dl>
-      </header>
-      <div className="victory-main">
-        <div className="victory-stats">
-          <BigStat
-            label="Extracted value"
-            value={formatMoney(total)}
-            className="gain"
-            more="View details"
-            none="Nothing found in raid"
+    <div className={`results ${result.how}`}>
+      <Bar title={TITLES[result.how]}>
+        <Fact term="Map">{result.map ?? '—'}</Fact>
+        {survived ? (
+          <Fact term="Extraction">{result.place ?? result.detail}</Fact>
+        ) : (
+          <Fact term={result.how === 'killed' ? 'Killed by' : 'Why'}>
+            {result.killedBy ?? result.detail}
+          </Fact>
+        )}
+        <Fact term="Duration">{clock(result.seconds)}</Fact>
+      </Bar>
+      <div className="results-main">
+        <div className="results-stats">
+          <Stat
+            big
+            label={valueLabel}
+            value={<Money amount={total} />}
+            more={gains.length ? 'What it was' : 'Nothing found in raid'}
             onMore={gains.length ? () => setSheet('value') : null}
           />
-          <BigStat
-            label="Kills"
-            value={result.kills}
-            more="View kills"
-            none="No kills"
-            onMore={kills.length ? () => setSheet('kills') : null}
-          />
-          {result.xp && (
-            <BigStat
-              label={result.xp.runThrough ? 'PMC XP · run-through' : 'PMC XP'}
-              value={`+${result.xp.total.toLocaleString()}`}
-              more="View XP"
-              none="No XP"
-              onMore={() => setSheet('xp')}
+          <div className="results-stat-pair">
+            <Stat
+              label="Kills"
+              value={result.kills}
+              more={kills.length ? 'Who you killed' : 'No kills'}
+              onMore={kills.length ? () => setSheet('kills') : null}
             />
-          )}
+            {result.xp && (
+              <Stat
+                label={result.xp.runThrough ? 'PMC XP · run-through' : 'PMC XP'}
+                value={`+${result.xp.total.toLocaleString()}`}
+                more="Where it came from"
+                onMore={() => setSheet('xp')}
+              />
+            )}
+          </div>
           {result.quests.length > 0 && (
-            <ul className="victory-quests">
+            <ul className="results-quests" aria-label="Quests">
               {result.quests.map((q, i) => (
                 <li key={i}>
-                  ✓ {q.text} <span className="results-count">· {q.quest}</span>
+                  <span className="results-gain">✓</span> {q.text}{' '}
+                  <span className="results-muted">· {q.quest}</span>
                 </li>
               ))}
             </ul>
           )}
         </div>
-        <div className="victory-character">
-          <CharacterStage items={items} character={look} accent={0x4fd06a} />
-        </div>
+        <section className="ui-panel results-items">
+          <TabBar tabs={tabs} value={tab} onChange={(id) => setTab(id as TabId)} />
+          <div className="ui-panel-body">
+            {tab === 'fight' &&
+              combat &&
+              (combat.length ? (
+                <ol className="results-combat" aria-label="Last fight">
+                  {combat.map((h, i) => (
+                    <CombatRow key={i} hit={h} items={items} />
+                  ))}
+                </ol>
+              ) : (
+                <Empty>No one hit you, and you hit no one.</Empty>
+              ))}
+            {tab === 'out' && (
+              <>
+                {!survived && (
+                  <p className="results-note">
+                    {result.keptAll
+                      ? 'You kept everything (admin cheat).'
+                      : 'What a death leaves you: your vault and knife.'}
+                  </p>
+                )}
+                <Tiles items={items} list={result.kept} empty="Nothing" />
+                {cash > 0 && (
+                  <p className="results-note">
+                    <Money amount={cash} /> in cash goes into your money.
+                  </p>
+                )}
+              </>
+            )}
+            {tab === 'lost' && (
+              <>
+                {lostWorth > 0 && (
+                  <p className="results-note">
+                    <span className="results-loss">
+                      <Money amount={lostWorth} />
+                    </span>{' '}
+                    at vendor prices
+                  </p>
+                )}
+                <Tiles items={items} list={result.lost} empty="Nothing" lost />
+              </>
+            )}
+          </div>
+        </section>
       </div>
-      <footer className="victory-foot">
-        <button className="primary results-continue" onClick={onNext}>
+      <footer className="results-foot">
+        <Button kind="main" onClick={onNext}>
           Continue
-        </button>
+        </Button>
       </footer>
       {sheet === 'value' && (
-        <ValueSheet
-          title="Extracted value"
-          items={items}
-          gains={gains}
-          total={total}
-          onClose={close}
-        />
+        <ValueSheet title={valueLabel} items={items} gains={gains} total={total} onClose={close} />
       )}
       {sheet === 'kills' && <KillsSheet kills={kills} onClose={close} />}
       {sheet === 'xp' && result.xp && <XpSheet xp={result.xp} onClose={close} />}
@@ -496,6 +456,20 @@ function Victory({
   );
 }
 
+/**
+ * The results screen over the game when the raid ends for you: how it ended, time and
+ * kills, and what you keep. Loaded lazily, like the raid
+ * screen. The button goes back to the main menu (by reloading the page).
+ */
+export function showResults(
+  container: HTMLElement,
+  result: RaidResult,
+  items: ItemDb,
+  onNext: () => void,
+): void {
+  container.hidden = false;
+  createRoot(container).render(<Results result={result} items={items} onNext={onNext} />);
+}
 const HELMET_PATH = 'M3 15a9 9 0 0 1 18 0v2H3z M2 17h20v2H2z';
 const VEST_PATH = 'M7 2h3l2 3 2-3h3l2 4v15H5V6z';
 
@@ -571,239 +545,4 @@ function CombatRow({ hit, items }: { hit: FightHit & { name: string }; items: It
       </div>
     </li>
   );
-}
-
-/**
- * A death in a raid (2026-11-11): a red bar with the map, what killed you and the time;
- * what you found and kept (the vault's), in big numbers, and your kills, each with a list
- * behind a button; beside them the last fight, hit by hit both ways, the fatal one first.
- */
-function Defeat({
-  result,
-  items,
-  onNext,
-}: {
-  result: RaidResult;
-  items: ItemDb;
-  onNext: () => void;
-}) {
-  const [sheet, setSheet] = useState<'value' | 'kills' | 'xp' | null>(null);
-  const [gains] = useState(() => raidGains(items, result.kept).sort((a, b) => b.price - a.price));
-  const total = gains.reduce((n, g) => n + g.price, 0);
-  const kills = result.killList ?? [];
-  const combat = result.combat ?? [];
-  const close = (): void => setSheet(null);
-  return (
-    <div className="results killed victory defeat">
-      <header className="victory-bar">
-        <h1>Extraction failed</h1>
-        <dl className="victory-facts">
-          <div>
-            <dt>Map</dt>
-            <dd>{result.map ?? '—'}</dd>
-          </div>
-          <div>
-            <dt>Killed by</dt>
-            <dd>{result.killedBy ?? result.detail}</dd>
-          </div>
-          <div>
-            <dt>Duration</dt>
-            <dd>{clock(result.seconds)}</dd>
-          </div>
-        </dl>
-      </header>
-      <div className="victory-main">
-        <div className="victory-stats">
-          <BigStat
-            label="Match total"
-            value={formatMoney(total)}
-            className="gain"
-            more="View details"
-            none="Nothing found in raid kept"
-            onMore={gains.length ? () => setSheet('value') : null}
-          />
-          <BigStat
-            label="Kills"
-            value={result.kills}
-            more="View kills"
-            none="No kills"
-            onMore={kills.length ? () => setSheet('kills') : null}
-          />
-          {result.xp && (
-            <BigStat
-              label={result.xp.runThrough ? 'PMC XP · run-through' : 'PMC XP'}
-              value={`+${result.xp.total.toLocaleString()}`}
-              more="View XP"
-              none="No XP"
-              onMore={() => setSheet('xp')}
-            />
-          )}
-          {result.quests.length > 0 && (
-            <ul className="victory-quests">
-              {result.quests.map((q, i) => (
-                <li key={i}>
-                  ✓ {q.text} <span className="results-count">· {q.quest}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <section className="defeat-combat" aria-label="Last fight">
-          <span className="victory-label">Last fight</span>
-          {combat.length ? (
-            <ol>
-              {combat.map((h, i) => (
-                <CombatRow key={i} hit={h} items={items} />
-              ))}
-            </ol>
-          ) : (
-            <p className="results-empty">No one hit you, and you hit no one.</p>
-          )}
-        </section>
-      </div>
-      <footer className="victory-foot">
-        <button className="primary results-continue" onClick={onNext}>
-          Continue
-        </button>
-      </footer>
-      {sheet === 'value' && (
-        <ValueSheet title="Match total" items={items} gains={gains} total={total} onClose={close} />
-      )}
-      {sheet === 'kills' && <KillsSheet kills={kills} onClose={close} />}
-      {sheet === 'xp' && result.xp && <XpSheet xp={result.xp} onClose={close} />}
-    </div>
-  );
-}
-
-function Results({
-  result,
-  items,
-  onNext,
-}: {
-  result: RaidResult;
-  items: ItemDb;
-  onNext: () => void;
-}) {
-  if (result.tutorial) return <TutorialResults result={result} onNext={onNext} />;
-  if (result.how === 'extracted' && result.player)
-    return <Victory result={result} player={result.player} items={items} onNext={onNext} />;
-  if (result.how === 'killed' && result.combat)
-    return <Defeat result={result} items={items} onNext={onNext} />;
-  const survived = result.how === 'extracted';
-  // Cash you kept goes into your money when the server has the result (session 13b).
-  const cash = result.kept.reduce(
-    (n, i) => n + (isMoney(items, i.item) ? sellPrice(items, i) : 0),
-    0,
-  );
-  const gain = raidGains(items, result.kept).reduce((n, g) => n + g.price, 0);
-  const lost = result.lost.reduce((n, i) => n + sellPrice(items, i), 0);
-  return (
-    <div className={`results ${result.how}`}>
-      <header className="results-banner">
-        <div>
-          <h1>{TITLES[result.how]}</h1>
-          <p className="results-detail">{result.detail}</p>
-        </div>
-        <dl className="results-stats">
-          <div>
-            <dt>Time</dt>
-            <dd>{clock(result.seconds)}</dd>
-          </div>
-          <div>
-            <dt>Kills</dt>
-            <dd>{result.kills}</dd>
-          </div>
-          {result.xp && (
-            <div>
-              <dt>XP</dt>
-              <dd>+{result.xp.total.toLocaleString()}</dd>
-            </div>
-          )}
-          <div>
-            <dt>Raid gain</dt>
-            <dd className="gain">{formatMoney(gain)}</dd>
-          </div>
-          {!result.keptAll && lost > 0 && (
-            <div>
-              <dt>Lost</dt>
-              <dd className="loss">{formatMoney(lost)}</dd>
-            </div>
-          )}
-        </dl>
-      </header>
-      <div className="results-grid">
-        <Panel
-          title={
-            survived
-              ? 'You brought out'
-              : result.keptAll
-                ? 'You kept everything (admin cheat)'
-                : 'You kept (vault and knife)'
-          }
-        >
-          <Tiles items={items} list={result.kept} empty="Nothing" />
-          {cash > 0 && (
-            <p className="results-cash">{formatMoney(cash)} in cash goes into your money.</p>
-          )}
-        </Panel>
-        {!result.keptAll && (
-          <Panel title="You lost" className="results-lost">
-            <Tiles items={items} list={result.lost} empty="Nothing" lost />
-          </Panel>
-        )}
-        <Gain items={items} result={result} />
-        {result.xp && (
-          <Panel title="PMC XP" className="results-quests">
-            <LevelLine xp={result.xp} />
-          </Panel>
-        )}
-        {result.how === 'killed' && result.fight && (
-          <Panel title={`Fight with ${result.fight.name}`} className="results-damage">
-            <FightRows fight={result.fight} />
-          </Panel>
-        )}
-        {result.how === 'killed' && result.taken.length > 0 && (
-          <Panel title="What hit you" className="results-damage">
-            <ul>
-              {result.taken.map((s) => (
-                <li key={s.key} className={s.killed ? 'killer' : undefined}>
-                  {describeSource(s)}
-                  {s.killed && <span className="results-count"> · killing blow</span>}
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        )}
-        {result.quests.length > 0 && (
-          <Panel title="Quests" className="results-quests">
-            <ul>
-              {result.quests.map((q, i) => (
-                <li key={i}>
-                  ✓ {q.text} <span className="results-count">· {q.quest}</span>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        )}
-      </div>
-      <button className="primary results-continue" onClick={onNext}>
-        Continue
-      </button>
-    </div>
-  );
-}
-
-/**
- * The results screen over the game when the raid ends for you: how it ended, time and
- * kills, and what you keep. Loaded lazily, like the raid
- * screen. The button goes back to the main menu (by reloading the page).
- */
-export function showResults(
-  container: HTMLElement,
-  result: RaidResult,
-  items: ItemDb,
-  onNext: () => void,
-): void {
-  container.hidden = false;
-  createRoot(container).render(<Results result={result} items={items} onNext={onNext} />);
 }

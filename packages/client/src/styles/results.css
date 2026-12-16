@@ -12,27 +12,22 @@
 }
 
 /*
- * The results screen (reworked 2026-11-06): a banner in how the raid ended's color with
- * the time, kills, raid gain and losses, then panels, as the inventory's.
+ * The results (UI-9): a bar with how the raid ended in its color, then the totals on the
+ * left and the items panel on the right, the Continue button under them. Fits a phone held
+ * sideways without scrolling the page: the panel's body scrolls instead.
  */
 .results {
-  --tone: var(--accent);
+  --tone: var(--danger);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  justify-content: center;
   gap: 10px;
   height: 100%;
   box-sizing: border-box;
-  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
-    max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  overflow-y: auto;
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in srgb, var(--tone) 22%, transparent),
-      transparent 55%
-    ),
-    color-mix(in srgb, var(--bg) 97%, transparent);
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow: hidden;
+  background: var(--bg);
   color: var(--text);
   font:
     var(--fs-body)/1.3 system-ui,
@@ -45,143 +40,138 @@
   --tone: var(--gain);
 }
 
-.results.killed {
-  --tone: var(--danger);
-}
-
-.results.mia {
-  --tone: var(--accent);
-}
-
 @keyframes results-in {
   from {
     opacity: 0;
   }
 }
 
-/* A plain results header (test raids, the tutorial), centered. */
-.results > header:not(.results-banner) {
-  text-align: center;
+/* On a big screen the content keeps a readable width, centered. */
+.results > * {
+  width: 100%;
+  max-width: 1100px;
+  box-sizing: border-box;
+  margin: 0 auto;
 }
 
-.results h1 {
-  margin: 0;
-  color: var(--tone);
-  font-size: 28px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.results header p {
-  margin: 4px 0 0;
-}
-
-.results-banner {
+.results-bar {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 24px;
-  width: min(100%, 1100px);
-  box-sizing: border-box;
-  padding: 12px 16px;
+  gap: 4px 24px;
+  padding: 8px 12px;
   border: 1px solid var(--line);
-  border-radius: 4px;
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--tone) 20%, var(--panel)),
-    var(--panel) 60%
-  );
-  box-shadow: inset 4px 0 0 var(--tone);
+  border-left: 3px solid var(--tone);
+  background: var(--panel);
 }
 
-.results-detail {
-  color: var(--text-soft);
-}
-
-.results-stats {
-  display: flex;
-  gap: 22px;
+.results-bar h1 {
   margin: 0;
-}
-
-.results-stats dt {
-  color: var(--muted);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
+  color: var(--tone);
+  font-size: var(--fs-title);
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.results-stats dd {
+.results-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
   margin: 0;
-  font-size: var(--fs-hero);
+}
+
+.results-facts div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.results-facts dt,
+.results-label {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.results-facts dd {
+  margin: 0;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.results-stats dd.gain {
-  color: var(--money);
-}
-
-.results-stats dd.loss {
-  color: var(--danger);
-}
-
-.results-banner .results-save {
-  flex-basis: 100%;
-}
-
-.results-empty,
-.results-count,
-.results-note {
-  color: var(--muted);
-}
-
-.results-note {
-  margin: 6px 0 0;
-  font-size: var(--fs-meta);
-}
-
-.results-save {
-  margin: 4px 0 0;
-  max-width: 480px;
-  font-size: var(--fs-body);
-  color: var(--muted);
-}
-
-/* The panels, two across where there's room. */
-.results-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  align-items: start;
+.results-main {
+  display: flex;
+  flex: 1;
   gap: 10px;
-  width: min(100%, 1100px);
+  min-height: 0;
+  max-height: 560px;
 }
 
-.results-panel {
-  padding: 0 12px 12px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--panel);
+/* The totals: the one big number, then kills and XP beside each other, then quests. */
+.results-stats {
+  display: flex;
+  flex: 0 1 40%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 0 16px;
 }
 
-.results-panel > header {
+.results-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.results-stat-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin: 0 -12px 10px;
-  padding: 7px 12px;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(to bottom, var(--raised-hi), var(--raised));
-  box-shadow: inset 3px 0 0 var(--ui-accent, var(--accent));
+  gap: 12px;
+  min-width: 0;
 }
 
-.results h2 {
+.results-value {
+  overflow: hidden;
+  font-size: var(--fs-hero);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.results-stat.big .results-value {
+  font-size: var(--fs-display);
+}
+
+.results-stat-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.results-quests {
+  max-height: 6em;
   margin: 0;
-  color: var(--text);
-  font-size: var(--fs-label);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.results-quests li {
+  padding: 2px 0;
+}
+
+/* What you brought out, lost and the last fight, as tabs; the body scrolls. */
+.results-items {
+  flex: 1 1 60%;
+  min-width: 0;
 }
 
 .results-tiles {
@@ -190,310 +180,79 @@
   gap: 6px;
 }
 
-.results-cash {
-  margin: 8px 0 0;
-  color: var(--money);
-}
-
-/* What the new items are worth: one a line, the price on the right. */
-.results-gain li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.results-gain-total {
-  color: var(--money);
-  font-size: var(--fs-title);
-}
-
-.results-damage li.killer {
-  color: var(--danger);
-}
-
-/* The fight with your killer (2026-11-10): newest at the top, yours green, theirs red. */
-.results-fight {
-  max-height: 14em;
-  overflow-y: auto;
-  list-style: none;
-}
-
-.results-fight li {
-  padding: 2px 0 2px 8px;
-  border-left: 3px solid;
-}
-
-.results-fight li.dealt {
-  border-color: var(--gain);
-}
-
-.results-fight li.taken {
-  border-color: var(--danger);
-}
-
-.results ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.results li {
-  padding: 3px 0;
-  border-bottom: 1px solid rgb(255 255 255 / 0.05);
-}
-
-.results button {
-  padding: 10px 24px;
-  border: 0;
-  border-radius: 4px;
-  background: linear-gradient(to bottom, var(--accent), var(--accent));
-  color: var(--accent-ink);
-  font: inherit;
-  font-weight: bold;
-}
-
-.results-continue {
-  min-width: 200px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/*
- * The victory screen (2026-11-11): a thin bar (map, extraction, time), the extracted value
- * and kills in big numbers on the left, you on the menu's plinth on the right. Sized off the
- * height too, so a landscape phone (about 390px tall) fits it without scrolling.
- */
-.results.victory {
-  align-items: stretch;
-  gap: 0;
-  padding-top: max(8px, env(safe-area-inset-top));
-  padding-bottom: max(10px, env(safe-area-inset-bottom));
-  overflow: hidden;
-}
-
-.victory-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 28px;
-  padding: 6px 14px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--tone) 22%, var(--panel)),
-    var(--panel) 55%
-  );
-  box-shadow: inset 4px 0 0 var(--tone);
-}
-
-.victory-bar h1 {
-  font-size: var(--fs-hero);
-}
-
-.victory-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 24px;
-  margin: 0;
-}
-
-.victory-facts div {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.victory-facts dt {
-  color: var(--muted);
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.victory-facts dd {
-  margin: 0;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.victory-main {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-}
-
-.victory-stats {
-  display: flex;
-  flex: 1 1 55%;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(10px, 4vh, 36px);
-  min-width: 0;
-  padding: 8px clamp(4px, 3vw, 40px);
-}
-
-.victory-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-}
-
-.victory-label {
+.results-note {
+  margin: 0 0 8px;
   color: var(--muted);
   font-size: var(--fs-meta);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
-.victory-big {
-  max-width: 100%;
-  overflow: hidden;
-  font-size: clamp(36px, min(12vh, 9vw), 104px);
-  font-weight: 800;
-  line-height: 1.05;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.results-tiles + .results-note {
+  margin: 8px 0 0;
 }
 
-.victory-stat + .victory-stat .victory-big {
-  font-size: clamp(30px, min(9vh, 7vw), 72px);
+.results-muted {
+  color: var(--muted);
 }
 
-.results .gain {
-  color: var(--money);
+.results-gain {
+  color: var(--gain);
 }
 
-.victory-row {
+.results-loss .ui-money {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.results-foot {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.results .victory-more {
-  display: grid;
   flex: none;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--line);
-  background: var(--raised);
-  color: var(--text);
-}
-
-.results .victory-more:disabled {
-  opacity: 0.35;
-  background: transparent;
-}
-
-.victory-quests {
-  max-height: 5.5em;
-  overflow-y: auto;
-  font-size: var(--fs-body);
-}
-
-.victory-character {
-  position: relative;
-  flex: 1 1 45%;
-  min-width: 0;
-}
-
-.victory-foot {
-  display: flex;
   justify-content: flex-end;
+  gap: 8px;
 }
 
-/* The breakdown and kill list: a sheet over the screen, the list scrolling inside it. */
-.victory-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
-    max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  background: rgb(0 0 0 / 0.6);
-  animation: results-in 0.15s ease-out;
+.results-tutorial {
+  flex: 1;
+  max-width: 560px;
+  margin: 0;
+  padding: 16px;
+  color: var(--text-soft);
 }
 
-.victory-sheet {
+/* A list behind a stat, in its modal: one row a line, the value on the right. */
+.results-sheet {
   display: flex;
   flex-direction: column;
-  width: min(100%, 520px);
-  max-height: 100%;
-  padding: 0 12px 12px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--panel);
 }
 
-.victory-sheet > header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 -12px 6px;
-  padding: 4px 4px 4px 12px;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(to bottom, var(--raised-hi), var(--raised));
-  box-shadow: inset 3px 0 0 var(--tone);
-}
-
-.results .victory-close {
-  padding: 8px 12px;
-  background: transparent;
-  color: var(--text);
-}
-
-.victory-list {
-  min-height: 0;
+.results-list {
   margin: 0;
   padding: 0;
-  overflow-y: auto;
   list-style: none;
 }
 
-.victory-list li {
+.results-list li {
   display: flex;
   justify-content: space-between;
   gap: 16px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }
 
+.results-sheet .results-note {
+  margin: 8px 0 0;
+}
+
 /*
- * The defeat screen (2026-11-11): the victory screen's bar and big numbers, with the last
- * fight beside them in place of you. Taken hits red, ghost on the left; dealt light gray,
- * mirrored. The list scrolls inside its column, so the screen itself doesn't.
+ * The last fight: taken hits red, the body on the left; dealt in gray, mirrored. The
+ * fatal one at the top, outlined.
  */
-.defeat .victory-bar h1 {
-  color: var(--danger);
-}
-
-.defeat-combat {
-  display: flex;
-  flex: 1 1 45%;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  min-height: 0;
-  padding: 8px 0 8px 8px;
-}
-
-.defeat-combat ol {
+.results-combat {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  min-height: 0;
   margin: 0;
-  padding: 0 2px 0 0;
-  overflow-y: auto;
+  padding: 0;
   list-style: none;
 }
 
@@ -507,33 +266,20 @@
   gap: 10px;
   padding: 4px 10px;
   border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
-  border-radius: 4px;
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--danger) 22%, transparent),
-    color-mix(in srgb, var(--danger) 8%, transparent)
-  );
+  background: color-mix(in srgb, var(--danger) 14%, var(--panel));
 }
 
 .results .combat-row.killing {
   border-color: var(--danger);
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--danger) 40%, transparent),
-    color-mix(in srgb, var(--danger) 14%, transparent)
-  );
+  background: color-mix(in srgb, var(--danger) 26%, var(--panel));
 }
 
 .results .combat-row.dealt {
   --hit: var(--text);
   --ghost: color-mix(in srgb, var(--text-soft) 35%, transparent);
   flex-direction: row-reverse;
-  border-color: rgb(255 255 255 / 0.12);
-  background: linear-gradient(
-    to left,
-    color-mix(in srgb, var(--text-soft) 16%, transparent),
-    color-mix(in srgb, var(--text-soft) 6%, transparent)
-  );
+  border-color: var(--line);
+  background: var(--raised);
 }
 
 .combat-body {
@@ -639,21 +385,25 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* A portrait phone: the numbers above, the fight below taking what height is left. */
-@media (max-width: 640px) {
-  .defeat .victory-main {
-    flex-direction: column;
+/* On touch: the phone's padding and gaps (ui.md, Spacing), the totals tighter. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .results {
+    gap: 6px;
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
   }
 
-  .defeat .victory-stats {
-    flex: none;
-    gap: 10px;
-    padding: 10px 4px;
+  .results-main {
+    gap: 6px;
   }
 
-  .defeat-combat {
-    flex: 1 1 auto;
-    padding: 0 0 8px;
+  .results-stats {
+    gap: 12px;
+    padding: 0 8px;
+  }
+
+  .results-bar {
+    padding: 4px 12px;
   }
 }
 
@@ -664,7 +414,6 @@
   width: 74px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--rarity) 70%, transparent);
-  border-radius: 3px;
   background: var(--panel);
 }
 
@@ -673,11 +422,7 @@
   display: grid;
   place-items: center;
   height: 52px;
-  background: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--rarity) 55%, transparent),
-    transparent 85%
-  );
+  background: color-mix(in srgb, var(--rarity) 30%, var(--cell-bg));
 }
 
 .item-tile-art img {
@@ -692,13 +437,14 @@
   bottom: 2px;
   font-size: var(--fs-label);
   font-weight: 700;
-  text-shadow: 0 0 3px #000;
+  font-variant-numeric: tabular-nums;
 }
 
 .item-tile-name {
   overflow: hidden;
   padding: 3px 5px;
-  font-size: var(--fs-label);
+  font-size: var(--fs-tag);
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

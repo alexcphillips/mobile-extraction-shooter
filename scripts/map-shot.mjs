@@ -11,6 +11,17 @@
 // --before <ref>  each <name>.png is the ref's map (left) beside the one on disk (right), same
 //                 camera. The ref's map and prefab files are served in place of the disk's,
 //                 through the same dev server, so only content differs, not the renderer.
+// --game          the map as the raid draws it (the dev page /map-view: buildMap and its baked
+//                 shadows, docs/features/lighting.md) instead of the editor's view of it.
+// --bake-pair     with --game implied: each view without the baked shadows (left) beside
+//                 with them (right). Bake first: node scripts/light-bake.mjs <map>.
+//                 --game draws far chunks without their small detail, as the raid does.
+// --detail-pair   with --game implied: each view with every chunk's small detail (left)
+//                 beside the raid's far chunks without it (right): what PF-6 leaves out.
+// --bodies x,y,z;x,y,z  with --game: the mannequin standing at each point (its feet), as dark
+//                 as a raid draws a character there.
+// --flashes x,y,z;boom:x,y,z  with --game: a shot's flash (or with boom:, an explosion's) at
+//                 its brightest at each point.
 /* global window, document -- page.evaluate runs these in the browser */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync } from 'node:fs';
@@ -23,6 +34,17 @@ const flag = (k) => {
 };
 const base = flag('--base') ?? 'http://localhost:5180';
 const ref = flag('--before');
+const bodies = flag('--bodies');
+const flashes = flag('--flashes');
+const bakePair = args.includes('--bake-pair');
+const detailPair = args.includes('--detail-pair');
+const game = bakePair || detailPair || args.includes('--game');
+for (const f of ['--bake-pair', '--detail-pair', '--game'])
+  if (args.includes(f)) args.splice(args.indexOf(f), 1);
+if ([bakePair, detailPair, !!ref].filter(Boolean).length > 1) {
+  console.error('map-shot: --bake-pair, --detail-pair and --before each make the pair; use one');
+  process.exit(2);
+}
 const [map, out, ...views] = args;
 if (!map || !out || !views.length) {
   console.error(
@@ -87,6 +109,7 @@ if (ref) {
 }
 
 mkdirSync(out, { recursive: true });
+await (await import("./heavy-slot.mjs")).heavySlot("map-shot");
 const browser = await chromium.launch({
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
 });
@@ -97,9 +120,10 @@ async function openEditor(fromRef) {
   page.on('pageerror', (e) =>
     console.error(fromRef ? 'pageerror (before)' : 'pageerror', e.message),
   );
-  if (fromRef) {
+  if (fromRef && ref) {
     const cache = new Map();
-    await page.route(/\/content\/(maps|prefabs)\/[^/?]+\.json\?import/, (route) => {
+    // After Vite hot-reloads a file, its URL reads `?t=<stamp>&import`, not `?import`.
+    await page.route(/\/content\/(maps|prefabs)\/[^/?]+\.json\?(?:[^#]*&)?import\b/, (route) => {
       const path = 'content/' + new URL(route.request().url()).pathname.split('/content/')[1];
       if (!cache.has(path)) cache.set(path, atRef(path));
       const text = cache.get(path);
@@ -111,8 +135,24 @@ async function openEditor(fromRef) {
       });
     });
   }
-  await page.goto(`${base}/editor?map=${map}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
-  await page.waitForFunction(() => window.editor?.view, null, { timeout: 120000 });
+  if (game) {
+    const bake =
+      (bakePair && fromRef ? '&bake=0' : '') + (detailPair && fromRef ? '&detail=all' : '');
+    const at =
+      (bodies ? `&bodies=${encodeURIComponent(bodies)}` : '') +
+      (flashes ? `&flashes=${encodeURIComponent(flashes)}` : '');
+    await page.goto(`${base}/map-view?map=${map}${bake}${at}`, {
+      waitUntil: 'domcontentloaded',
+      timeout: 120000,
+    });
+    await page.waitForFunction(() => window.mapView, null, { timeout: 180000 });
+    const baked = await page.evaluate(() => window.mapView.baked);
+    if (!baked && !(bakePair && fromRef))
+      console.warn(`map-shot: no current bake for ${map}: node scripts/light-bake.mjs ${map}`);
+  } else {
+    await page.goto(`${base}/editor?map=${map}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+    await page.waitForFunction(() => window.editor?.view, null, { timeout: 120000 });
+  }
   await page.waitForTimeout(4000);
   // hide everything but the canvas
   await page.evaluate(() => {
@@ -124,6 +164,10 @@ async function openEditor(fromRef) {
 }
 
 async function shoot(page, p, path) {
+  if (game) {
+    await page.evaluate((p) => window.mapView.look(...p), p);
+    return page.screenshot({ ...(path && { path }), timeout: 180000 });
+  }
   await page.evaluate(([cx, cy, cz, tx, ty, tz]) => {
     const view = window.editor.view;
     view.setLabels(null); // the map's notes, drawn over everything
@@ -132,7 +176,8 @@ async function shoot(page, p, path) {
     view.orbit.update();
   }, p);
   await page.waitForTimeout(1500);
-  return page.screenshot(path ? { path } : {});
+  // A big map under SwiftShader on a busy machine can take longer than the 30 s default.
+  return page.screenshot({ ...(path && { path }), timeout: 180000 });
 }
 
 /** Every view on one editor, then the editor closed: two at once stall under SwiftShader. */
@@ -142,16 +187,16 @@ async function shootAll(fromRef) {
   for (const v of views) {
     const [name, cam] = v.split('=');
     // alone, a view is saved as it is; paired, it waits for the sheet
-    const path = ref ? null : `${out}/${name}.png`;
+    const path = ref || bakePair || detailPair ? null : `${out}/${name}.png`;
     shots.push(await shoot(page, cam.split(',').map(Number), path));
   }
   await page.close();
   return shots;
 }
 
-const before = ref ? await shootAll(true) : null;
+const before = ref || bakePair || detailPair ? await shootAll(true) : null;
 const now = await shootAll(false);
-const sheet = ref
+const sheet = before
   ? await browser.newPage({ viewport: { width: W * 2 + 12, height: H + 40 } })
   : null;
 const img = (buf) => `data:image/png;base64,${buf.toString('base64')}`;
@@ -161,8 +206,8 @@ for (const [i, v] of views.entries()) {
   if (sheet) {
     await sheet.setContent(
       `<body style="margin:0;background:#222;display:flex;gap:12px">
-        <div>${label(`before: ${ref}`)}<img src="${img(before[i])}" width="${W}" height="${H}"></div>
-        <div>${label('now: on disk')}<img src="${img(now[i])}" width="${W}" height="${H}"></div>
+        <div>${label(ref ? `before: ${ref}` : detailPair ? 'all detail' : 'no baked light')}<img src="${img(before[i])}" width="${W}" height="${H}"></div>
+        <div>${label(ref ? 'now: on disk' : detailPair ? 'as the raid draws it' : 'baked light')}<img src="${img(now[i])}" width="${W}" height="${H}"></div>
       </body>`,
     );
     await sheet.screenshot({ path: file });

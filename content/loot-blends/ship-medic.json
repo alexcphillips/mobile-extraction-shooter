@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "ship-medic",
+  "name": "Ship's medic",
+  "about": "A first-aid locker aboard or on the quay.",
+  "mix": {
+    "tables": {
+      "medical": 1,
+      "marine-kit": 0.5
+    },
+    "each": true
+  }
+}

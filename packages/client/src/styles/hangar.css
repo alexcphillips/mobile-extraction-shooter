@@ -1,64 +1,136 @@
 /* The Hangar (ui/hangar-page.tsx). */
 
 /*
- * The Hangar page (H3): the vendors page's layout, with a module's levels, the next one's
- * cost (have / need) and Upgrade.
+ * The Hangar page: the vendors page's layout. The picked module leads with what its next
+ * level still needs as list rows, the missing first, then Build, then its levels.
  */
 .raid .vendors-card.unbuilt .vendors-portrait {
   filter: grayscale(0.85);
   opacity: 0.6;
 }
 
-.hangar-levels {
+.hangar-ready {
+  color: var(--gain);
+}
+
+/* A section head: uppercase label left, meta right in muted with values in text. */
+.hangar-section {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 8px 0 2px;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hangar-section-meta {
+  margin-left: auto;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hangar-section-meta b {
+  color: var(--text);
+}
+
+.hangar-needs {
+  border-top: 1px solid var(--line);
+}
+
+.hangar-needs .ui-row {
+  padding-inline: 4px;
+}
+
+/* A need's count: have / need, then short (muted) or a tick (gain); Turn in before it. */
+.hangar-count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hangar-of {
+  color: var(--muted);
+}
+
+.hangar-count:not(.met) > span:first-of-type {
+  color: var(--dim);
+}
+
+.hangar-short {
+  min-width: 52px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  text-align: left;
+}
+
+.hangar-tick {
+  min-width: 52px;
+  color: var(--gain);
+  text-align: left;
+}
+
+/* Whether it can go ahead, then Build. */
+.hangar-act {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
-  margin: 0 0 8px;
-  padding: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+  padding: 8px 0 4px;
+}
+
+.hangar-state {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.hangar-state.ready {
+  color: var(--gain);
+}
+
+.hangar-fine {
+  margin: 0 0 4px;
+  color: var(--dim);
+  font-size: var(--fs-meta);
+}
+
+/* The levels, one a line: done ones ticked, the next in text, later ones muted. */
+.hangar-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 4px 0 0;
+  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--fs-meta);
   list-style: none;
 }
 
+.hangar-levels li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 4px;
+}
+
 .hangar-levels b {
-  margin-right: 3px;
-  color: var(--muted);
+  min-width: 28px;
 }
 
 .hangar-levels li.done,
-.hangar-levels li.done b {
+.hangar-levels li.next {
   color: var(--text);
 }
 
-.hangar-levels li.done b::after {
-  content: ' ✓';
-  color: var(--gain);
-}
-
-.hangar-levels li.next b {
-  color: var(--text);
-}
-
-.hangar-upgrade {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  color: var(--muted);
-  font-size: var(--fs-meta);
-}
-
-.hangar-upgrade .primary {
-  margin-left: auto;
-}
-
-.hangar-why {
-  flex-basis: 100%;
-  text-align: right;
-}
-
-.hangar button.primary:disabled {
-  opacity: 0.45;
+.hangar-levels li.next {
+  background: var(--raised);
 }
 
 /* A phone's narrow side list: no initial, so the module's name has the room. */
@@ -70,45 +142,17 @@
   .hangar .vendors-card-text .vendors-ll {
     white-space: nowrap;
   }
+
+  .hangar .vendors-head {
+    padding-top: 6px;
+  }
+
+  .hangar .vendors-title h2 {
+    font-size: var(--fs-title);
+  }
 }
 
-/*
- * An item a cost takes, turned in / need: the border green once the stash and what's in
- * cover it, the count green once it's all turned in.
- */
-.hangar-need {
-  padding: 2px 7px;
-  border: 1px solid var(--danger);
-  border-radius: 10px;
-  color: var(--text);
-  font-size: var(--fs-meta);
-  white-space: nowrap;
-}
-
-.hangar-need b {
-  color: var(--danger);
-  font-variant-numeric: tabular-nums;
-}
-
-.hangar-need.met {
-  border-color: color-mix(in srgb, var(--gain) 55%, transparent);
-}
-
-.hangar-need.in b {
-  color: var(--gain);
-}
-
-.hangar-have {
-  color: var(--muted);
-}
-
-.hangar .hangar-turn-in {
-  margin-left: 6px;
-  padding: 1px 8px;
-  border-radius: 8px;
-  font-size: var(--fs-meta);
-}
-
+/* The second tap on Upgrade, and on a quest's hand-over. */
 .raid button.confirm {
   border-color: var(--gain);
   background: var(--gain);

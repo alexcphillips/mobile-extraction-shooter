@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "executive-desk",
+  "name": "Executive desk",
+  "about": "A boss's desk: papers, a good machine, a watch in the drawer.",
+  "mix": {
+    "tables": {
+      "electronics": 1,
+      "documents": 0.4,
+      "jewelry": 0.3
+    },
+    "each": true
+  }
+}

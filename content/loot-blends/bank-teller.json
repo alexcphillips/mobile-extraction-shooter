@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "bank-teller",
+  "name": "Bank teller",
+  "about": "A teller's window: the drawer's cash and what the clerk kept to hand.",
+  "mix": {
+    "tables": {
+      "till": 1,
+      "personal-kit": 0.6,
+      "electronics": 0.4
+    },
+    "each": true
+  }
+}
