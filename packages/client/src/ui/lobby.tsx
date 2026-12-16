@@ -102,8 +102,12 @@ export function CharacterStage({
     // The accent and character are passed on below; a new view only for new items.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
-  useEffect(() => view.current?.show(character), [character]);
-  useEffect(() => view.current?.setAccent(accent), [accent]);
+  useEffect(() => {
+    view.current?.show(character);
+  }, [character]);
+  useEffect(() => {
+    view.current?.setAccent(accent);
+  }, [accent]);
   return (
     <div className="lobby-stage" aria-hidden="true">
       <canvas ref={canvasRef} className="lobby-canvas" />

@@ -118,7 +118,9 @@ function Operator({ profile }: { profile: Profile }): ReactNode {
     view.current = v;
     return () => v.dispose();
   }, [items]);
-  useEffect(() => view.current?.show(character), [character, items]);
+  useEffect(() => {
+    view.current?.show(character);
+  }, [character, items]);
   return <canvas ref={canvas} className="operator" aria-label="Their character" />;
 }
 

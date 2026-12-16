@@ -166,3 +166,6 @@ scripts/raid-bench/.bots.json
 
 # Baked map light (scripts/light-bake.mjs): generated, `npm run build` bakes it
 packages/client/public/light/
+
+# macOS folder metadata
+.DS_Store

@@ -387,8 +387,12 @@ export function ModelTab(props: {
     // db changes with every edit; the key says when the gun drawn would.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fpKey, db]);
-  useEffect(() => view.current?.setGizmo(gizmo, step, angle), [gizmo, step, angle]);
-  useEffect(() => view.current?.setLook(look), [look]);
+  useEffect(() => {
+    view.current?.setGizmo(gizmo, step, angle);
+  }, [gizmo, step, angle]);
+  useEffect(() => {
+    view.current?.setLook(look);
+  }, [look]);
   // A new item: look at it.
   useEffect(() => {
     requestAnimationFrame(() => view.current?.frame());
@@ -1416,7 +1420,9 @@ function ReferenceFields(props: { item: string; view: { current: ModelView | nul
     };
   }, [item]);
   // Shown while this is; each picture's URL let go once it's replaced or gone.
-  useEffect(() => view.current?.setReference(ref), [ref, view]);
+  useEffect(() => {
+    view.current?.setReference(ref);
+  }, [ref, view]);
   useEffect(() => () => view.current?.setReference(null), [view]);
   const url = ref?.url;
   useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url]);

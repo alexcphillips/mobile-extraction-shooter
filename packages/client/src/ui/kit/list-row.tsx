@@ -49,7 +49,11 @@ export function ListRow({
  */
 export function RowOpen({ children }: { children: ReactNode }): ReactNode {
   const el = useRef<HTMLDivElement>(null);
-  useEffect(() => el.current?.scrollIntoView({ block: 'nearest' }), []);
+  // A block body: an effect returns its cleanup or nothing, and Chrome's scrollIntoView now
+  // returns a promise, which React would call as the cleanup when the row closes.
+  useEffect(() => {
+    el.current?.scrollIntoView({ block: 'nearest' });
+  }, []);
   return (
     <div ref={el} className="ui-row-open">
       {children}
