@@ -52,6 +52,7 @@ describe('what the board records', () => {
       seconds: 300,
       kills: 1,
       perf: { fps: 58.37, low: 24, frames: 9000, loadMs: 4200, device: 'phone', graphics: 'low' },
+      net: { dropped: 5, held: 60, merged: 0, corrections: 12, pulled: 3, snaps: 1 },
     });
     const days = await env.DB.prepare('SELECT count(*) AS n FROM active_days').first<{
       n: number;
@@ -62,7 +63,20 @@ describe('what the board records', () => {
     expect(e.days.at(-1)).toMatchObject({ players: 1, joined: 1, raids: 1, minutes: 5 });
     expect(e.funnel.slice(0, 3).map((f) => f.players)).toEqual([1, 1, 1]);
     expect(e.perf.maps).toEqual([
-      { key: 'port', device: 'phone', raids: 1, fps: 58.4, low: 24, loadMs: 4200, choppy: 1 },
+      {
+        key: 'port',
+        device: 'phone',
+        raids: 1,
+        fps: 58.4,
+        low: 24,
+        loadMs: 4200,
+        choppy: 1,
+        // Over its 5 minutes: 3 m put right, 2 s held (60 ticks), 5 inputs dropped.
+        pulled: 0.6,
+        snapped: 1,
+        stalled: 0.4,
+        dropped: 1,
+      },
     ]);
   });
 

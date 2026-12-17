@@ -10,6 +10,7 @@ import {
   type Zone,
 } from './health';
 import { headOffset, SKULL, stanceWeights } from './head-offset';
+import { unpackInts } from './packed-ints';
 
 export { headOffset, SKULL };
 import {
@@ -785,7 +786,7 @@ export type ActionKind = (typeof ACTION_KINDS)[number];
 
 /** Undoes ACTION_ARMS' packing ([..][share] × width, centimeters, steps) into meters. */
 function unpackShares(
-  packed: readonly number[],
+  packed: ArrayLike<number>,
   width: number,
   shares: number = ACTION_SHARES,
 ): Float32Array {
@@ -795,16 +796,25 @@ function unpackShares(
     out[i] = i % run < width ? packed[i]! / 100 : out[i - width]! + packed[i]! / 100;
   return out;
 }
-let actionRowsCache: Map<string, Map<string, Float32Array>> | null = null;
-function actionRows(): Map<string, Map<string, Float32Array>> {
-  if (!actionRowsCache)
-    actionRowsCache = new Map(
-      Object.entries(ACTION_ARMS).map(([id, kinds]) => [
-        id,
-        new Map(Object.entries(kinds).map(([k, packed]) => [k, unpackShares(packed, 12)])),
-      ]),
-    );
-  return actionRowsCache;
+/**
+ * A gun's action rows (by ACTION_GUNS' row id, then kind), each unpacked the first time it's
+ * wanted (packed-ints.ts); undefined if the gun has no such action. Keyed in two steps so a
+ * look-up in a hit check builds no string.
+ */
+const actionRowsCache = new Map<string, Map<string, Float32Array | null>>();
+function actionRow(id: string, kind: string): Float32Array | undefined {
+  let kinds = actionRowsCache.get(id);
+  if (!kinds) {
+    kinds = new Map();
+    actionRowsCache.set(id, kinds);
+  }
+  let row = kinds.get(kind);
+  if (row === undefined) {
+    const packed = ACTION_ARMS[id]?.[kind];
+    row = packed === undefined ? null : unpackShares(unpackInts(packed), 12);
+    kinds.set(kind, row);
+  }
+  return row ?? undefined;
 }
 
 /** How far through its action (0–1) the gun gunAction last named is. */
@@ -844,13 +854,13 @@ export function actionArms(
   pitch: number,
   out: Float64Array,
 ): boolean {
-  const row = actionRows().get(ACTION_GUNS[gun] ?? '');
-  if (!row) return false;
+  const id = ACTION_GUNS[gun];
+  if (id === undefined || !ACTION_ARMS[id]) return false;
   // A gun loaded round by round has its own reload; a fast one is a reload if none is made.
   const table =
-    row.get(kind) ??
-    (kind === 'quick' ? row.get('reload') : undefined) ??
-    (kind === 'reload' || kind === 'quick' ? row.get('loose') : undefined);
+    actionRow(id, kind) ??
+    (kind === 'quick' ? actionRow(id, 'reload') : undefined) ??
+    (kind === 'reload' || kind === 'quick' ? actionRow(id, 'loose') : undefined);
   if (!table) return false;
   gunArms(gun, hold, layer, 0, pitch, out);
   const x = Math.min(1, Math.max(0, share)) * (ACTION_SHARES - 1);

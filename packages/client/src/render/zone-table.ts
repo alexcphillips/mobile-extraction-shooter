@@ -19,6 +19,7 @@ import {
   type ModelShape,
   type WeaponDef,
   hypot,
+  packInts,
 } from '@mes/shared';
 import * as THREE from 'three';
 import { TriangleBuilder } from './geometry';
@@ -491,22 +492,15 @@ ${Object.entries(table.actionGuns)
  * Gun actions' arms (CH-6a), per row and kind of action: [layer: bare, armor, rig][pitch,
  * ACTION_PITCHES][share, ACTION_SHARES from 0 to 1] × elbow and wrist, left then right (xyz
  * each), in the sim's frame. Packed as the arms are, each share after the first as its step
- * from the one before.
+ * from the one before, then as a string (sim/packed-ints.ts): as numbers it cost the raid
+ * server 18 MB once loaded.
  */
-export const ACTION_ARMS: Readonly<Record<string, Readonly<Record<string, readonly number[]>>>> = {
+export const ACTION_ARMS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 ${Object.entries(table.actions)
   .map(
     ([id, kinds]) =>
       `  ${JSON.stringify(id)}: {\n${Object.entries(kinds)
-        .map(([kind, nums]) => {
-          const width = ARM_JOINTS * 3;
-          const run = ACTION_SHARES * width;
-          const packed = packShares(nums, width);
-          const out: string[] = [];
-          for (let i = 0; i < packed.length; i += run)
-            out.push(`      ${packed.slice(i, i + run).join(',')},`);
-          return `    ${kind}: [\n${out.join('\n')}\n    ],`;
-        })
+        .map(([kind, nums]) => `    ${kind}: ${JSON.stringify(packInts(packShares(nums, ARM_JOINTS * 3)))},`)
         .join('\n')}\n  },`,
   )
   .join('\n')}

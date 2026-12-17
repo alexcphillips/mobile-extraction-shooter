@@ -67,6 +67,7 @@ async function main() {
     ['loadouts', lib.LOADOUT_FORMAT, 'loadouts'],
     ['lootTables', lib.LOOT_TABLE_FORMAT, 'loot-tables'],
     ['lootContainers', lib.LOOT_CONTAINER_FORMAT, 'loot-containers'],
+    ['lootBlends', lib.LOOT_BLEND_FORMAT, 'loot-blends'],
   ])
     content[key] = [...lib.loadById(format, readDir(dir))];
   writeFileSync(resolve(CACHE, 'content.json'), JSON.stringify(content));

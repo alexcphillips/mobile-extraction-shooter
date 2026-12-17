@@ -185,6 +185,16 @@ function PerfTable({
               <th title="The slowest 5% of frames, halfway raid">Low</th>
               <th title="Raids whose slowest 5% of frames were under 30 a second">Choppy</th>
               <th title="From choosing the raid to its first frame, halfway raid">Load</th>
+              <th title="Rubber-banding: meters your own character was put right by the raid server, a minute">
+                Pulled
+              </th>
+              <th title="Raids with a correction too far to ease in, which jumped">Jumps</th>
+              <th title="Seconds a minute the raid server held a player waiting for an input (a stall on the line or the server)">
+                Stalled
+              </th>
+              <th title="Inputs the raid server refused a minute (too many at once): each one is a pull back">
+                Dropped
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -197,6 +207,18 @@ function PerfTable({
                 <td className={r.low < 20 ? 'bad' : r.low < 30 ? 'note' : ''}>{r.low}</td>
                 <td className={r.choppy > 0.25 ? 'bad' : ''}>{Math.round(r.choppy * 100)}%</td>
                 <td>{(r.loadMs / 1000).toFixed(1)} s</td>
+                <td className={r.pulled === null ? 'muted' : r.pulled > 1 ? 'bad' : r.pulled > 0.2 ? 'note' : ''}>
+                  {r.pulled === null ? '–' : `${r.pulled} m`}
+                </td>
+                <td className={r.snapped === null ? 'muted' : r.snapped > 0.1 ? 'bad' : ''}>
+                  {r.snapped === null ? '–' : `${Math.round(r.snapped * 100)}%`}
+                </td>
+                <td className={r.stalled === null ? 'muted' : r.stalled > 1 ? 'bad' : r.stalled > 0.2 ? 'note' : ''}>
+                  {r.stalled === null ? '–' : `${r.stalled} s`}
+                </td>
+                <td className={r.dropped === null ? 'muted' : r.dropped > 0 ? 'bad' : ''}>
+                  {r.dropped ?? '–'}
+                </td>
               </tr>
             ))}
           </tbody>

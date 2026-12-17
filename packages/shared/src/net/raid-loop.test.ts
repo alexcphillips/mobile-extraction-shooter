@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CompiledMap } from '../content/compile';
 import { createGear } from '../sim/gear';
+import { predictOwn } from '../sim/predict';
 import type { PlayerInput, SimState } from '../sim/state';
 import { TEST_ITEMS as items } from '../sim/test-items';
 import { createRng } from '../rng';
@@ -132,6 +133,49 @@ describe('RaidLoop', () => {
     expect(r.missed).toEqual([]);
     const mine = (copy.entities as { id: number; x: number }[]).find((e) => e.id === w.you)!;
     expect(mine.x).toBeCloseTo(me.x);
+  });
+
+  it('moves a player once per input, however bunched or late they come, as their phone predicted', () => {
+    const r = raid();
+    enter(r, 'a');
+    const w = r.begin().get('a')!;
+    const me = r.sim.entities.find((e) => e.id === w.you)!;
+    // The phone: from the same start, one movement step per input (sim/predict.ts).
+    const phone = JSON.parse(JSON.stringify(me)) as typeof me;
+    const alone = { ...r.sim, entities: [phone] };
+    const at = new Map<number, { x: number; z: number }>([[0, { x: me.x, z: me.z }]]);
+    // Walking and turning, sprinting a stretch: velocity carries across ticks.
+    const sent = Array.from({ length: 120 }, (_, k) =>
+      input(k + 1, { moveY: 1, moveX: Math.sin(k / 9), yaw: k / 30, sprint: k > 40 && k < 80 }),
+    );
+    for (const i of sent) {
+      predictOwn(alone, phone, i, r.world, items);
+      at.set(i.seed!, { x: phone.x, z: phone.z });
+    }
+    // Delivered like a phone line that stalls: steady, a few bunches, then nothing for a
+    // third of a second (more than the cushion holds) and all of it at once.
+    const gaps = [1, 1, 1, 3, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 1, 1, 1];
+    let next = 0;
+    let worst = 0;
+    for (let t = 0; next < sent.length || t < 200; t++) {
+      const due = gaps[t % gaps.length]!;
+      for (let k = 0; k < due && next < sent.length; k++) {
+        const s = sent[next++]!;
+        r.receive('a', { t: 'input', i: [s] });
+      }
+      const tick = r.tick().get('a')!;
+      const want = at.get(tick.a)!;
+      worst = Math.max(worst, Math.hypot(me.x - want.x, me.z - want.z));
+      if (next >= sent.length && tick.a === sent.length) break;
+    }
+    // Where the server has you is where your phone had you after the last input it used.
+    expect(worst).toBeLessThan(0.01);
+    // The stalls are counted for the admin board (RaidNet); nothing was refused or merged.
+    const seat = (r as unknown as { seats: Map<string, { net: Record<string, number> }> }).seats;
+    const net = seat.get('a')!.net;
+    expect(net.held).toBeGreaterThan(0);
+    expect(net.dropped).toBe(0);
+    expect(net.merged).toBe(0);
   });
 
   it('puts a player out the moment they die, after the tick that shows it, and is over once no one is in', () => {

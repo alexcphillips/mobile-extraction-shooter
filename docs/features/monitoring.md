@@ -12,6 +12,7 @@ The admin board's records hold, and aren't repeated here: errors nothing caught 
 - **WebGL context loss**, a failed asset or script load (an old page asking for a deployed build's files), and a screen that won't open are reported as errors, like any other.
 - **Every report carries the build and the device** (phone or PC, browser, graphics setting), so a bad deploy shows as new errors in one build, and a phone-only crash shows as such.
 - **The network as the player saw it** rides the raid's result: round trip, stalls on each socket and on the pair, reconnects. It's what tells whether two sockets and the lag-compensation cap are doing their job.
+- **Rubber-banding is measured from both ends** (`RaidNet`, in the result's `net`): the phone counts how far its own character was put right (and the jumps too far to ease), the raid server counts the ticks it held a player for a missing input and the inputs it refused or merged. The board shows them per map as totals over minutes played, not medians, so a few bad raids show; the phone's half tells it's felt, the server's half tells why.
 
 ### The raid server
 - **One record per raid, written when its object shuts down:** players and AI at their most, how long it ran, how each player left, resets and resumes from checkpoints, reconnects, and its ticks that ran late. Never per tick: the cost and the noise would bury what matters.

@@ -35,7 +35,7 @@ import {
   type SimEvent,
   type SimState,
 } from '../sim/state';
-import { step } from '../sim/step';
+import { moveOnce, step } from '../sim/step';
 import { startEnemies } from '../sim/waves';
 import { TICK_RATE } from '../tick';
 import { Cushion } from './cushion';
@@ -140,8 +140,19 @@ export interface RaidResultOut {
 export const INPUTS_PER_MESSAGE = 4;
 const MOST_WAITING = 90;
 
-/** With no input from a player for this many ticks, they stop rather than carry on as they were. */
+/**
+ * With no input from a player, they're held where they are (step's held) for this many
+ * ticks, to move on their inputs once they come; longer, they stand as anyone without input
+ * would (falling, if in the air), and their phone is put right when it's back.
+ */
 const SILENT_TICKS = 15;
+
+/**
+ * The most movement steps a player takes in one tick: one per input taken, so bunched
+ * inputs move them as far as their phone showed (step's moveOnce). The cushion takes two
+ * at a time to catch up; more is a hidden page come back, whose oldest inputs are merged.
+ */
+const STEPS_PER_TICK = 3;
 
 /**
  * Inputs a player may send ahead of the raid's ticks (C16): one a tick, with this many
@@ -217,6 +228,8 @@ interface Seat {
   skips: number;
   /** The next input is the first since a welcome: its seed is taken as it comes. */
   fresh: boolean;
+  /** Rubber-banding: the raid server's half of RaidNet (inputs dropped, ticks held, merged). */
+  net: { dropped: number; held: number; merged: number };
   /** Their recent delays, round and round, and how many of each (for the median). */
   lags: Uint8Array;
   lagAt: number;
@@ -270,6 +283,8 @@ export class RaidLoop {
   private readonly byId = new Map<EntityId, Seat>();
   private sync: RaidSync | null = null;
   private readonly inputs: Record<EntityId, PlayerInput> = {};
+  /** Players whose next input hasn't come this tick (step's held). */
+  private readonly held = new Set<EntityId>();
   /** joining: players are let in; running: the raid has started (no one new comes in). */
   phase: 'joining' | 'running' = 'joining';
 
@@ -363,6 +378,7 @@ export class RaidLoop {
       tokens: INPUT_BURST,
       skips: SKIP_BURST,
       fresh: true,
+      net: { dropped: 0, held: 0, merged: 0 },
       lags: new Uint8Array(LAG_WINDOW),
       lagAt: 0,
       lagCount: new Uint16Array(REWIND_TICKS + 1),
@@ -511,14 +527,20 @@ export class RaidLoop {
           s.newest = seed - 1;
         }
         const skipped = seed - s.newest - 1;
-        if (s.tokens < 1 || skipped > s.skips) continue;
+        if (s.tokens < 1 || skipped > s.skips) {
+          s.net.dropped++;
+          continue;
+        }
         const i = cleanInput(raw);
         if (!i) continue;
         s.tokens--;
         s.skips -= skipped;
         s.newest = seed;
         s.queue.push(i);
-        if (s.queue.length > MOST_WAITING) s.queue.shift();
+        if (s.queue.length > MOST_WAITING) {
+          s.queue.shift();
+          s.net.dropped++;
+        }
       }
   }
 
@@ -583,8 +605,9 @@ export class RaidLoop {
 
   /** One tick of the raid; returns each connected player's message for it. */
   tick(): Map<string, RaidTick> {
-    const { sim, inputs } = this;
+    const { sim, inputs, held } = this;
     for (const k in inputs) delete inputs[k];
+    held.clear();
     for (const s of this.seats.values()) {
       s.tokens = Math.min(INPUT_BURST, s.tokens + 1);
       s.skips = Math.min(SKIP_BURST, s.skips + 1 / TICK_RATE);
@@ -603,11 +626,21 @@ export class RaidLoop {
       if (now.length) {
         s.silent = 0;
         s.used = now[now.length - 1]!.seed ?? s.used;
+        s.net.merged += Math.max(0, now.length - STEPS_PER_TICK);
+        // Each input moves them once, as on their phone: all but the last here, turned no
+        // faster than a flick, and the last with the tick. Shots and presses go merged.
+        for (let k = Math.max(0, now.length - STEPS_PER_TICK); k < now.length - 1; k++) {
+          const i = now[k]!;
+          moveOnce(sim, c, { ...i, yaw: limitTurn(c.yaw, i.yaw) }, this.world);
+        }
       } else if (merged && ++s.silent > SILENT_TICKS) {
         merged = { ...merged, moveX: 0, moveY: 0, sprint: false, fire: false, aim: false };
         merged.investigate = false;
         merged.looting = null;
         merged.switch = null;
+      } else if (merged) {
+        held.add(c.id);
+        s.net.held++;
       }
       if (merged) {
         // Turned no faster than a flick allows, from where they face now.
@@ -617,7 +650,7 @@ export class RaidLoop {
         inputs[c.id] = merged;
       }
     }
-    step(sim, this.world, this.content.items, inputs, this.nav, this.rewind);
+    step(sim, this.world, this.content.items, inputs, this.nav, this.rewind, held);
     // After the step, so their death is among its events (counted, and seen by others).
     for (const s of this.seats.values()) {
       if (!s.givingUp) continue;
@@ -722,7 +755,10 @@ export class RaidLoop {
       this.content.enemies,
       s.spawn,
     );
-    if (s.perf) end.perf = s.perf;
+    // The phone's half of the rubber-banding comes with its perf; the rest is counted here.
+    const { net: device, ...perf } = s.perf ?? {};
+    if (s.perf) end.perf = perf as RaidPerf;
+    end.net = { ...s.net, ...(device ?? {}) };
     this.results.push({ account: s.joiner.account, raid: s.joiner.raid, end });
   }
 

@@ -13,6 +13,7 @@ import {
   type OwnState,
   type PlayerInput,
   type RaidPerf,
+  type RaidNetDevice,
   type RaidWelcome,
   type ToPlayer,
   type SimEvent,
@@ -67,6 +68,8 @@ const AHEAD_TICKS = 45;
 const EASE_WITHIN = 2;
 /** How much of a correction is left to ease in after each tick. */
 const EASE = 0.8;
+/** A correction smaller than this (meters) isn't counted (RaidNet): no one feels it. */
+const FELT = 0.05;
 
 export class CoopGuest {
   private readonly ticks: Extract<ToGuest, { t: 'tick' }>[] = [];
@@ -83,6 +86,8 @@ export class CoopGuest {
   private readonly shown = new Set<number>();
   /** How far you're drawn from where you are, easing a correction in. */
   readonly ease = { x: 0, y: 0, z: 0 };
+  /** Rubber-banding so far, for the admin board (RaidNet): sent with the raid's perf. */
+  readonly net: RaidNetDevice = { corrections: 0, pulled: 0, snaps: 0 };
   /** Why the connection went, once it has. */
   private gone: string | null = null;
   /** A whole new view from the raid server, back after a loss (C15), not taken in yet. */
@@ -178,6 +183,12 @@ export class CoopGuest {
     const last = this.ahead.length - 1;
     for (let i = 0; i < last; i++) predictOwn(sim, me, this.ahead[i]!, world, items);
     // Here is where last tick's drawing had you, unless the host saw it differently.
+    const off = first ? 0 : hypot3(x - me.x, y - me.y, z - me.z);
+    if (off > FELT) {
+      this.net.corrections++;
+      this.net.pulled += off;
+      if (off > EASE_WITHIN) this.net.snaps++;
+    }
     ease.x += x - me.x;
     ease.y += y - me.y;
     ease.z += z - me.z;

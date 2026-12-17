@@ -185,6 +185,8 @@ export interface EndRaidRequest {
   keepGear?: boolean;
   /** How the raid ran on the device, for the admin board (RaidPerf). */
   perf?: RaidPerf;
+  /** How the player's own movement held up between their phone and the raid server (RaidNet). */
+  net?: RaidNet;
   /** The spawn it started from, by id, and where the player was when it ended (x, y, z): for the admin board's maps. */
   spawn?: string;
   at?: [number, number, number];
@@ -202,6 +204,30 @@ export interface RaidPerf {
   device: 'phone' | 'pc';
   /** The graphics setting it ran at. */
   graphics: string;
+  /** The device's half of RaidNet, so far: sent with the rest, then kept in the result's net. */
+  net?: RaidNetDevice;
+}
+
+/**
+ * Rubber-banding, for the admin board: how often a player's phone had them somewhere the
+ * raid server didn't. Counts over the whole raid; the board makes them a minute's.
+ */
+export interface RaidNet extends Partial<RaidNetDevice> {
+  /** Inputs the raid server refused: more than the ticks allow, too many skipped, or too many waiting. */
+  dropped: number;
+  /** Ticks the player was held waiting for an input that hadn't come (a stall). */
+  held: number;
+  /** Inputs merged into others, more coming in one tick than it moves a player for. */
+  merged: number;
+}
+
+/** The phone's half of RaidNet (play/coop.ts), sent with RaidPerf. */
+export interface RaidNetDevice {
+  /** Times your own character was put right by more than 5 cm, and the meters in all. */
+  corrections: number;
+  pulled: number;
+  /** Of those, the ones too far to ease in, which jumped. */
+  snaps: number;
 }
 
 /** POST /api/errors: an error caught on the player's device. */

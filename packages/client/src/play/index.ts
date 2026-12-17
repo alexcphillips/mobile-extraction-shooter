@@ -373,7 +373,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const sendPerf = setInterval(() => {
       if (server.lost) return clearInterval(sendPerf);
       const perf = frames.result();
-      if (perf) server.perf({ ...perf, device: deviceKind(), graphics: settings.current.graphics });
+      if (perf) {
+        const net = { ...server.net, pulled: Math.round(server.net.pulled * 10) / 10 };
+        server.perf({ ...perf, device: deviceKind(), graphics: settings.current.graphics, net });
+      }
     }, PERF_EVERY_MS);
   }
   const tutorialMode = options.tutorial ?? null;

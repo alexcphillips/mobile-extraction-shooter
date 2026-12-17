@@ -314,6 +314,16 @@ export interface PerfRow {
   loadMs: number;
   /** Share of these raids whose slowest 5% of frames were under 30 a second. */
   choppy: number;
+  /**
+   * Rubber-banding (RaidNet), over the raids that reported it, as totals over their minutes so
+   * a few bad raids show: meters you were put right a minute, and the share of raids with a
+   * jump (from the phones that sent theirs); seconds held stalled, and inputs dropped, a minute
+   * (the raid server's). Null with none reported.
+   */
+  pulled: number | null;
+  snapped: number | null;
+  stalled: number | null;
+  dropped: number | null;
 }
 
 export interface ErrorGroup {

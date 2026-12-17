@@ -20,6 +20,7 @@ import {
   settlePockets,
   type EndRaidRequest,
   type RaidPerf,
+  type RaidNet,
   type ProfileResponse,
   type RaidKillXp,
   type ApiErrorCode,
@@ -124,6 +125,29 @@ function parsePerf(raw: unknown): RaidPerf | undefined {
   };
 }
 
+/** A result's `net`, kept only if well-formed: the raid server's counts, and maybe the phone's. */
+function parseNet(raw: unknown): RaidNet | undefined {
+  if (!isObject(raw)) return undefined;
+  const count = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= 1e7;
+  const { dropped, held, merged, corrections, pulled, snaps } = raw;
+  if (!count(dropped) || !count(held) || !count(merged)) return undefined;
+  const net: RaidNet = { dropped, held, merged };
+  // The phone's half is only there if it sent its perf; the board reads it alone.
+  if (
+    count(corrections) &&
+    count(snaps) &&
+    typeof pulled === 'number' &&
+    Number.isFinite(pulled) &&
+    pulled >= 0 &&
+    pulled <= 1e6
+  ) {
+    net.corrections = corrections;
+    net.snaps = snaps;
+    net.pulled = Math.round(pulled * 10) / 10;
+  }
+  return net;
+}
+
 function parseEnd(raw: unknown): EndRaidRequest | string {
   if (!isObject(raw)) return 'a result is required';
   const { how, seconds, kills, detail, investigated, searched } = raw;
@@ -162,6 +186,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
   )
     return `searched must be a whole number up to ${XP.maxSearched}`;
   const perf = parsePerf(raw.perf);
+  const net = parseNet(raw.net);
   // Where it began and ended, for the board: kept only if well-formed, never refused.
   const spawn = typeof raw.spawn === 'string' && raw.spawn.length <= 64 ? raw.spawn : undefined;
   const at =
@@ -183,6 +208,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     ...(searched !== undefined ? { searched: searched as number } : {}),
     ...(raw.keepGear === true ? { keepGear: true } : {}),
     ...(perf ? { perf } : {}),
+    ...(net ? { net } : {}),
     ...(spawn ? { spawn } : {}),
     ...(at ? { at } : {}),
   };

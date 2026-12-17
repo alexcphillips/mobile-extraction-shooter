@@ -285,11 +285,19 @@ export function insightRoutes(app: Hono, all: All): void {
       fps: number | null;
       low: number | null;
       load: number | null;
+      seconds: number | null;
+      pulled: number | null;
+      snaps: number | null;
+      held: number | null;
+      dropped: number | null;
     }>(
       `SELECT raid, json_extract(result, '$.perf.device') AS device,
          json_extract(result, '$.perf.graphics') AS graphics,
          json_extract(result, '$.perf.fps') AS fps, json_extract(result, '$.perf.low') AS low,
-         json_extract(result, '$.perf.loadMs') AS load
+         json_extract(result, '$.perf.loadMs') AS load,
+         json_extract(result, '$.seconds') AS seconds,
+         json_extract(result, '$.net.pulled') AS pulled, json_extract(result, '$.net.snaps') AS snaps,
+         json_extract(result, '$.net.held') AS held, json_extract(result, '$.net.dropped') AS dropped
        FROM raids WHERE started_at >= ? AND json_extract(result, '$.perf.fps') IS NOT NULL`,
       now - INSIGHT_DAYS.perf * DAY,
     );
@@ -312,6 +320,7 @@ export function insightRoutes(app: Hono, all: All): void {
           low: round1(median(rs.map((r) => r.low ?? 0))),
           loadMs: Math.round(median(rs.map((r) => r.load ?? 0))),
           choppy: rs.filter((r) => (r.low ?? 0) < 30).length / rs.length,
+          ...netRates(rs),
         };
       });
     };
@@ -653,4 +662,30 @@ export function insightRoutes(app: Hono, all: All): void {
       items: list.sort((a, b) => b.held * b.vendor - a.held * a.vendor),
     });
   });
+}
+
+/** Rubber-banding over raids (PerfRow's pulled, snapped, stalled, dropped). */
+export function netRates(
+  rs: readonly {
+    seconds: number | null;
+    pulled: number | null;
+    snaps: number | null;
+    held: number | null;
+    dropped: number | null;
+  }[],
+): Pick<PerfRow, 'pulled' | 'snapped' | 'stalled' | 'dropped'> {
+  const phone = rs.filter((r) => r.pulled !== null && r.snaps !== null && (r.seconds ?? 0) > 0);
+  const server = rs.filter((r) => r.held !== null && r.dropped !== null && (r.seconds ?? 0) > 0);
+  const minutes = (of: typeof rs): number => of.reduce((n, r) => n + r.seconds! / 60, 0);
+  const sum = (of: typeof rs, k: 'pulled' | 'held' | 'dropped'): number =>
+    of.reduce((n, r) => n + r[k]!, 0);
+  const pm = minutes(phone);
+  const sm = minutes(server);
+  return {
+    pulled: pm ? round1(sum(phone, 'pulled') / pm) : null,
+    snapped: phone.length ? phone.filter((r) => r.snaps! > 0).length / phone.length : null,
+    // Held ticks are thirtieths of a second.
+    stalled: sm ? round1(sum(server, 'held') / 30 / sm) : null,
+    dropped: sm ? round1(sum(server, 'dropped') / sm) : null,
+  };
 }

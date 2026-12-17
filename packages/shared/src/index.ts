@@ -29,6 +29,8 @@ export {
   type BuyRequest,
   type EndRaidRequest,
   type RaidPerf,
+  type RaidNet,
+  type RaidNetDevice,
   type ClientErrorReport,
   type HelloResponse,
   type LoginRequest,
@@ -545,6 +547,7 @@ export {
   type WeaponStats,
 } from './sim/weapons';
 export { step } from './sim/step';
+export { packInts, unpackInts } from './sim/packed-ints';
 export {
   ContentError,
   loadById,

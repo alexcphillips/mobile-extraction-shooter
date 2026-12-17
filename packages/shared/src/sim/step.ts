@@ -20,7 +20,7 @@ import { fitLean, moveCharacter, separateCharacters } from './movement';
 import { holdQuestSpot, recordQuests } from './quest-record';
 import { updateRaid } from './raid';
 import type { Rewind } from './rewind';
-import type { SimState, TickInputs } from './state';
+import type { Character, EntityId, PlayerInput, SimState, TickInputs } from './state';
 import { updateWeapon } from './weapons';
 import { snagOnWire } from './wire';
 import { countLoad, updateLoads } from './weight';
@@ -44,6 +44,11 @@ export function step(
   nav?: NavGrid,
   /** Where everyone was, for judging co-op guests' shots; the host records it. */
   rewind?: Rewind,
+  /**
+   * Players whose next input hasn't come: they don't move this tick (raid-loop.ts), so the
+   * raid server never moves anyone on an input their phone didn't send.
+   */
+  held?: ReadonlySet<EntityId>,
 ): void {
   state.events.length = 0;
   syncDoors(state, world, nav);
@@ -89,6 +94,7 @@ export function step(
   // Everyone moves, then everyone shoots, so shots see this tick's positions.
   for (let ei = 0; ei < state.entities.length; ei++) {
     const e = state.entities[ei]!;
+    if (held?.has(e.id)) continue;
     const input = e.health.dead ? undefined : (inputs[e.id] ?? e.ai?.input);
     moveCharacter(e, input, world);
     applyFall(state, e);
@@ -124,4 +130,20 @@ export function step(
   // Last, so a player who leaves did everything else this tick.
   updateRaid(state);
   recordQuests(state);
+}
+
+/**
+ * One input's movement alone, as step moves a character. The raid server runs it for each
+ * input but the last when a player's inputs come bunched (raid-loop.ts), so they move once
+ * per input, as their phone did (sim/predict.ts), and the last moves with the tick.
+ */
+export function moveOnce(
+  state: SimState,
+  c: Character,
+  input: PlayerInput,
+  world: CollisionWorld,
+): void {
+  moveCharacter(c, input, world);
+  applyFall(state, c);
+  fitLean(c, world);
 }
