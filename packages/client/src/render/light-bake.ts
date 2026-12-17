@@ -80,9 +80,9 @@ const SPLIT_CELL_MAX = 8;
 /**
  * The most triangles a map's splits may add, all chunks together: a fixed count, not a share,
  * so a light map can spend it on its big streets and fronts. scripts/light-bake.mjs fails a
- * map over it.
+ * map over it. 600k (the user's call): Port's shading takes about 511k.
  */
-export const SPLIT_BUDGET = 250_000;
+export const SPLIT_BUDGET = 600_000;
 
 /**
  * Directions to the sky: a fixed spread over the upper half, even over it rather than dense
