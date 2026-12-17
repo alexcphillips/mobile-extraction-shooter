@@ -317,7 +317,7 @@ export interface PerfRow {
   /**
    * Rubber-banding (RaidNet), over the raids that reported it, as totals over their minutes so
    * a few bad raids show: meters you were put right a minute, and the share of raids with a
-   * jump (from the phones that sent theirs); seconds held stalled, and inputs dropped, a minute
+   * jump (from the phones that sent theirs); seconds held stalled, and inputs never used, a minute
    * (the raid server's). Null with none reported.
    */
   pulled: number | null;

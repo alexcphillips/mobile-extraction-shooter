@@ -192,7 +192,7 @@ function PerfTable({
               <th title="Seconds a minute the raid server held a player waiting for an input (a stall on the line or the server)">
                 Stalled
               </th>
-              <th title="Inputs the raid server refused a minute (too many at once): each one is a pull back">
+              <th title="Inputs a minute the raid server never used (lost in a stall, or too many at once): each one is a pull back">
                 Dropped
               </th>
             </tr>

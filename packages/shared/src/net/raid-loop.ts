@@ -160,12 +160,6 @@ const STEPS_PER_TICK = 3;
  */
 const INPUT_BURST = TICK_RATE;
 /**
- * Inputs a player may skip (an input's seed more than one past the last): their shots'
- * spread is rolled from the seed, so skipping would pick the roll. Never needed while a
- * socket is up; one a second, two saved, covers anything odd.
- */
-const SKIP_BURST = 2;
-/**
  * How far behind the last seed taken a reconnecting player's first may be and still be a
  * resend from the same page (a few messages of INPUTS_PER_MESSAGE): further, the page was
  * reloaded and counts from 1 again. A second of ticks.
@@ -223,9 +217,8 @@ interface Seat {
   /** Their result was made (it's in RaidLoop's results until taken). */
   done: boolean;
   perf: RaidPerf | null;
-  /** Inputs and skips they may still send (INPUT_BURST, SKIP_BURST). */
+  /** Inputs they may still send (INPUT_BURST). */
   tokens: number;
-  skips: number;
   /** The next input is the first since a welcome: its seed is taken as it comes. */
   fresh: boolean;
   /** Rubber-banding: the raid server's half of RaidNet (inputs dropped, ticks held, merged). */
@@ -376,7 +369,6 @@ export class RaidLoop {
       done: false,
       perf: null,
       tokens: INPUT_BURST,
-      skips: SKIP_BURST,
       fresh: true,
       net: { dropped: 0, held: 0, merged: 0 },
       lags: new Uint8Array(LAG_WINDOW),
@@ -521,20 +513,20 @@ export class RaidLoop {
           s.used = s.newest;
         }
         if (seed <= s.newest) continue;
-        // No faster than the ticks, and no picking the seed (INPUT_BURST, SKIP_BURST).
         if (s.fresh) {
           s.fresh = false;
           s.newest = seed - 1;
         }
-        const skipped = seed - s.newest - 1;
-        if (s.tokens < 1 || skipped > s.skips) {
-          s.net.dropped++;
-          continue;
-        }
+        // No faster than the ticks (INPUT_BURST): refused, it's offered again in the next
+        // few messages, or skipped over.
+        if (s.tokens < 1) continue;
         const i = cleanInput(raw);
         if (!i) continue;
+        // Inputs before it that never came (a stall longer than the few each message
+        // carries) are gone: skipped over, or the player would be refused from here on.
+        // Skipping picks no roll: the spread mixes in the raid's secret (C21).
+        s.net.dropped += seed - s.newest - 1;
         s.tokens--;
-        s.skips -= skipped;
         s.newest = seed;
         s.queue.push(i);
         if (s.queue.length > MOST_WAITING) {
@@ -610,7 +602,6 @@ export class RaidLoop {
     held.clear();
     for (const s of this.seats.values()) {
       s.tokens = Math.min(INPUT_BURST, s.tokens + 1);
-      s.skips = Math.min(SKIP_BURST, s.skips + 1 / TICK_RATE);
       const c = s.character;
       if (!c) continue;
       // Gone longer than the grace: missing in action.

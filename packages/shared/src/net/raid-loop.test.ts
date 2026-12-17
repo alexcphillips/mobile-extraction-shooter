@@ -385,7 +385,7 @@ describe('what the raid server takes from a player (C16)', () => {
     expect(me.yaw).toBeCloseTo(Math.PI / 2);
   });
 
-  it('takes no more inputs than the ticks allow, and skips no more than a couple', () => {
+  it('takes no more inputs than the ticks allow', () => {
     const { r } = begun();
     const seat = inside(r).seats.get('a')!;
     for (let n = 1; n <= 40; n++) r.receive('a', { t: 'input', i: [input(n)] });
@@ -393,11 +393,41 @@ describe('what the raid server takes from a player (C16)', () => {
     r.tick();
     r.receive('a', { t: 'input', i: [input(31)] });
     expect(seat.newest).toBe(31);
-    r.tick();
-    r.receive('a', { t: 'input', i: [input(40)] });
+    r.receive('a', { t: 'input', i: [input(32)] });
     expect(seat.newest).toBe(31);
-    r.receive('a', { t: 'input', i: [input(34)] });
-    expect(seat.newest).toBe(34);
+  });
+
+  it('skips over inputs that never came, and never locks a player out after a stall', () => {
+    const { r, me } = begun();
+    const seat = inside(r).seats.get('a')! as unknown as {
+      newest: number;
+      net: { dropped: number };
+    };
+    let seed = 0;
+    // Each message carries the last four, as the phone sends them.
+    const send = () => {
+      seed++;
+      const i = [];
+      for (let k = Math.max(1, seed - 3); k <= seed; k++) i.push(input(k, { moveY: 1 }));
+      r.receive('a', { t: 'input', i });
+    };
+    for (let t = 0; t < 30; t++) {
+      send();
+      r.tick();
+    }
+    // A stall: a second of the phone's messages never reach the server (a dead socket).
+    seed += 30;
+    r.tick();
+    const z = me.z;
+    for (let t = 0; t < 60; t++) {
+      send();
+      r.tick();
+    }
+    // Back on its inputs, moving again, and the ones lost counted once each: 31-57, as the
+    // first message after carries 58-61.
+    expect(seat.newest).toBe(seed);
+    expect(Math.abs(me.z - z)).toBeGreaterThan(3);
+    expect(seat.net.dropped).toBe(27);
   });
 
   it("judges a shot no further back than the player's usual delay", () => {

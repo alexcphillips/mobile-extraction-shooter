@@ -213,7 +213,7 @@ export interface RaidPerf {
  * raid server didn't. Counts over the whole raid; the board makes them a minute's.
  */
 export interface RaidNet extends Partial<RaidNetDevice> {
-  /** Inputs the raid server refused: more than the ticks allow, too many skipped, or too many waiting. */
+  /** Inputs the raid server never used: lost in a stall (skipped over), or too many waiting. */
   dropped: number;
   /** Ticks the player was held waiting for an input that hadn't come (a stall). */
   held: number;
