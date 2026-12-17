@@ -191,6 +191,38 @@ describe('found in raid', () => {
     expect(plate.found).toBe(true);
   });
 
+  it('marks plates, visors and a stored bag contents, so taken out they are not found', () => {
+    const { c } = setup();
+    const plate: Item = { item: 'plate', count: 1 };
+    const foundPlate: Item = { item: 'plate', count: 1, found: true };
+    const visor: Item = { item: 'visor', count: 1 };
+    const watch: Item = { item: 'watch', count: 1 };
+    Object.assign(c.gear, {
+      bodyArmor: { item: 'carrier', count: 1, plates: { front: plate, back: foundPlate } },
+      helmet: { item: 'full-helmet', count: 1, fitted: visor },
+    });
+    const bag: Item = { item: 'bag', count: 1, grid: createGrid(4, 4) };
+    bag.grid!.items.push({ x: 0, y: 0, rotated: false, item: watch });
+    c.gear.backpack!.grid!.items.length = 0;
+    c.gear.backpack!.grid!.items.push({ x: 0, y: 0, rotated: false, item: bag });
+    markBrought(c);
+    // In the raid, each is taken out loose into the backpack: the marks go with them.
+    delete c.gear.bodyArmor!.plates;
+    delete c.gear.helmet!.fitted;
+    bag.grid!.items.length = 0;
+    for (const [x, item] of [plate, foundPlate, visor, watch].entries())
+      c.gear.backpack!.grid!.items.push({ x: x + 1, y: 2, rotated: false, item });
+    const gear = JSON.parse(JSON.stringify(c.gear)) as typeof c.gear;
+    settleFound(gear);
+    const loose = gear.backpack!.grid.items.slice(1).map((g) => [g.item.item, !!g.item.found]);
+    expect(loose).toEqual([
+      ['plate', false],
+      ['plate', true],
+      ['visor', false],
+      ['watch', false],
+    ]);
+  });
+
   it('stays brought through a drop and pick up', () => {
     const { c, box, act } = setup();
     equip(c, items, 'primary1', createItem(items, 'rifle'));

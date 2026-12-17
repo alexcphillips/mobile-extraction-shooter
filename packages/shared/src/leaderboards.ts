@@ -16,15 +16,10 @@ export interface BoardDef {
   about: string;
   format: BoardFormat;
   /**
-   * Raids played in the period before you're listed (a ratio or percent board), so one lucky
-   * raid can't top it. 0 for boards a single raid can't skew.
+   * Raids played before you're listed (a ratio or percent board), so one lucky raid can't
+   * top it. 0 for boards a single raid can't skew.
    */
   minRaids: number;
-  /**
-   * Ranked as things stand now, not over a period (money: what you have, not what you
-   * earned): the period chips don't show and the server ignores the period.
-   */
-  now?: true;
   /** Split by tabs the server names (BoardResponse.tabs), each its own ranking. */
   tabbed?: true;
 }
@@ -38,8 +33,6 @@ export interface BoardTab {
 /** A tabbed board's first tab: every tab's count together. */
 export const BOARD_TAB_ALL = 'all';
 
-/** The periods a board is ranked over. No "this wipe": prod is never wiped. */
-export type BoardPeriod = 'all' | 'month' | 'week';
 /** Everyone, or you and your friends. */
 export type BoardScope = 'everyone' | 'friends';
 
@@ -49,7 +42,7 @@ export interface BoardRow {
   accountId: string;
   username: string;
   value: number;
-  /** Raids played in the period (all time, for a board ranked now), shown as the row's meta. */
+  /** Raids played, shown as the row's meta. */
   raids: number;
 }
 
@@ -57,11 +50,12 @@ export interface BoardRow {
 export type BoardYou =
   { listed: true; row: BoardRow } | { listed: false; raids: number; minRaids: number };
 
-/** One board, period and scope, as the page asks for it. */
+/**
+ * One board and scope, as the page asks for it. Every board is ranked over all time: prod is
+ * never wiped and has no seasons, so there's no period to pick.
+ */
 export interface BoardResponse {
   board: string;
-  /** The period ranked over: always 'all' for a board ranked as things stand now. */
-  period: BoardPeriod;
   scope: BoardScope;
   /** A tabbed board's tabs, in order, and the one shown. */
   tabs?: BoardTab[];
@@ -80,7 +74,6 @@ export interface BoardResponse {
  * a tabbed board by its first tab. A board missing from `ranks` has no one on it yet.
  */
 export interface MyRanksResponse {
-  period: BoardPeriod;
   scope: BoardScope;
   ranks: Record<string, BoardYou>;
 }
@@ -106,7 +99,6 @@ export const BOARDS: readonly BoardDef[] = [
     about: 'Money, stash and gear, at what vendors pay',
     format: 'money',
     minRaids: 1,
-    now: true,
   },
   {
     id: 'bosses',
@@ -118,18 +110,4 @@ export const BOARDS: readonly BoardDef[] = [
   },
 ];
 
-/**
- * When the period holding `now` began, in ms: 0 for all time, the first of the month, or
- * Monday of the week, at midnight UTC. Must match the migration's trigger
- * (server/migrations/0014_board_stats.sql), which files each raid under these.
- */
-export function periodStart(period: BoardPeriod, now: number): number {
-  if (period === 'all') return 0;
-  const d = new Date(now);
-  if (period === 'month') return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1);
-  const day = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  return day - ((d.getUTCDay() + 6) % 7) * 86_400_000;
-}
-
-export const BOARD_PERIODS: readonly BoardPeriod[] = ['all', 'month', 'week'];
 export const BOARD_SCOPES: readonly BoardScope[] = ['everyone', 'friends'];

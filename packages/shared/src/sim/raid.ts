@@ -469,16 +469,27 @@ export function gearItems(gear: Gear): Item[] {
  * Marks what a player takes into a raid, before it starts. In the raid `brought` tells
  * their own items from the raid's, which need no marking however they arrive: unmarked
  * means found. A found item taken back in swaps `found` for `refound`: it comes out found
- * again, but isn't counted as the raid's gain (2026-11-11).
+ * again, but isn't counted as the raid's gain (2026-11-11). Everything inside is marked too:
+ * a carrier's plates, a helmet's visor, a stored bag's contents. Taken out in the raid, each
+ * keeps its mark, so a bought plate can't come out loose as found.
  */
 export function markBrought(c: Character): void {
   c.marked = true;
-  for (const item of gearItems(c.gear)) {
+  const seen = new Set<Item>();
+  const mark = (item: Item | undefined): void => {
+    // A worn rig's or backpack's contents are in gearItems as well as in its grid.
+    if (!item || seen.has(item)) return;
+    seen.add(item);
     if (item.found) {
       delete item.found;
       item.refound = true;
     } else item.brought = true;
-  }
+    mark(item.fitted);
+    mark(item.plates?.front);
+    mark(item.plates?.back);
+    for (const g of item.grid?.items ?? []) mark(g.item);
+  };
+  for (const item of gearItems(c.gear)) mark(item);
 }
 
 /**

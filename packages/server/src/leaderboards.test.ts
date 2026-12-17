@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   BOARD_TOP,
-  periodStart,
   type BoardResponse,
   type EndRaidRequest,
   type MyRanksResponse,
@@ -114,7 +113,7 @@ describe('leaderboards', () => {
     const items = loadItems();
     const ana = await profileOf(env, p.get('ana')!.id);
     const bob = await profileOf(env, p.get('bob')!.id);
-    // Ana richer than Bob; the period doesn't matter (raids were long ago).
+    // Ana richer than Bob (their raids were long ago).
     await writeProfile(
       env.DB,
       p.get('ana')!.id,
@@ -129,8 +128,7 @@ describe('leaderboards', () => {
       { ...bob.profile, money: 20_000 },
       'cheat',
     ).run();
-    const before = await board(p.get('ana')!.client, 'money', '?period=week');
-    expect(before.period).toBe('all');
+    const before = await board(p.get('ana')!.client, 'money');
     expect(before.rows.map((r) => [r.rank, r.username])).toEqual([
       [1, 'ana'],
       [2, 'bob'],
@@ -227,44 +225,19 @@ describe('leaderboards', () => {
     expect(b.listed).toBe(2);
   });
 
-  it('counts each period from its start: this week, this month, all time', async () => {
+  it('ranks every board over all time, filing a raid under all time alone', async () => {
     const env = testEnv();
     const p = await players(env, 'ana');
     const now = Date.now();
-    const week = periodStart('week', now);
-    const month = periodStart('month', now);
     const one: Played[] = [{ how: 'extracted', players: 1, killed: ['jug'] }];
+    // Today, and long ago: both count.
     await raids(env, p.get('ana')!.id, one, now);
-    // Just before this week began, and long ago.
-    await raids(env, p.get('ana')!.id, one, week - 1);
-    await raids(env, p.get('ana')!.id, one, month - 40 * DAY);
+    await raids(env, p.get('ana')!.id, one, now - 400 * DAY);
     const c = p.get('ana')!.client;
-    for (const id of ['kills', 'bosses']) {
-      const value = async (period: string) =>
-        (await board(c, id, `?period=${period}`)).rows[0]?.value;
-      expect(await value('week')).toBe(1);
-      expect(await value('month')).toBe(week - 1 >= month ? 2 : 1);
-      expect(await value('all')).toBe(3);
-    }
-  });
-
-  it('files a raid under the same week and month as periodStart', async () => {
-    const env = testEnv();
-    const p = await players(env, 'ana');
-    // A Sunday night, a Monday just past midnight, and the last moment of a month, UTC.
-    for (const at of [
-      Date.UTC(2026, 11, 13, 23, 59, 59),
-      Date.UTC(2026, 11, 14, 0, 0, 1),
-      Date.UTC(2026, 10, 30, 23, 59, 59, 999),
-    ]) {
-      await raids(env, p.get('ana')!.id, [{ how: 'extracted', killed: ['jug'] }], at);
-      for (const table of ['board_stats', 'enemy_kills'])
-        for (const period of ['week', 'month'] as const) {
-          const row = await env.DB.prepare(`SELECT 1 FROM ${table} WHERE period = ? AND starts = ?`)
-            .bind(period, periodStart(period, at))
-            .first();
-          expect(row, `${table} ${period} of ${new Date(at).toISOString()}`).not.toBeNull();
-        }
+    for (const id of ['kills', 'bosses']) expect((await board(c, id)).rows[0]?.value).toBe(2);
+    for (const table of ['board_stats', 'enemy_kills']) {
+      const other = await env.DB.prepare(`SELECT 1 FROM ${table} WHERE period <> 'all'`).first();
+      expect(other, table).toBeNull();
     }
   });
 
@@ -294,13 +267,13 @@ describe('leaderboards', () => {
       players: 1,
     };
     await c.ok('POST', `/raids/${raid!.id}/end`, end);
-    const mine = await json<MyRanksResponse>(c, '/leaderboards?period=week');
+    const mine = await json<MyRanksResponse>(c, '/leaderboards');
     expect(mine.ranks.kills).toMatchObject({ listed: true, row: { rank: 1, value: 1 } });
     expect(mine.ranks.bosses).toMatchObject({ listed: true, row: { rank: 1, value: 1 } });
     expect(mine.ranks.money).toMatchObject({ listed: true, row: { rank: 1 } });
     // Someone with no raids sees nothing for boards nobody else is on; money needs a raid.
     const other = (await players(env, 'bob')).get('bob')!.client;
-    const theirs = await json<MyRanksResponse>(other, '/leaderboards?period=week');
+    const theirs = await json<MyRanksResponse>(other, '/leaderboards');
     expect(theirs.ranks.kills).toEqual({ listed: false, raids: 0, minRaids: 0 });
     expect(theirs.ranks.money).toEqual({ listed: false, raids: 0, minRaids: 1 });
   });
@@ -313,11 +286,10 @@ describe('leaderboards', () => {
     expect((await c.fails('POST', `/raids/${raid!.id}/end`, end)).error).toBe('bad-request');
   });
 
-  it('refuses an unknown board, period or scope', async () => {
+  it('refuses an unknown board or scope', async () => {
     const env = testEnv();
     const c = (await players(env, 'ana')).get('ana')!.client;
     expect((await c.fails('GET', '/leaderboards/richest')).error).toBe('not-found');
-    expect((await c.fails('GET', '/leaderboards/kills?period=wipe')).error).toBe('bad-request');
     expect((await c.fails('GET', '/leaderboards?scope=world')).error).toBe('bad-request');
     expect((await new TestClient(env).fails('GET', '/leaderboards')).status).toBe(401);
   });

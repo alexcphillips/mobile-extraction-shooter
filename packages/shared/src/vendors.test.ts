@@ -106,6 +106,24 @@ describe('vendors', () => {
       { id: 'scope', count: 1, price: 100 * share },
       { id: rifle.loaded ?? 'round', count: 30, price: 30 * 100 * share },
     ]);
+    // A carrier's plates and a helmet's visor sell with it, each by its own wear.
+    const plate = createItem(items, 'plate-4');
+    plate.durability = 20;
+    expect(sellPrice(items, plate)).toBe(
+      Math.floor(sellPrice(items, createItem(items, 'plate-4')) / 2),
+    );
+    const carrier = createItem(items, 'carrier');
+    delete carrier.plates;
+    const bare = sellPrice(items, carrier);
+    carrier.plates = { front: plate, back: createItem(items, 'plate-4') };
+    expect(sellPrice(items, carrier)).toBe(
+      bare + sellPrice(items, plate) + sellPrice(items, carrier.plates.back!),
+    );
+    const helmet = createItem(items, 'full-helmet');
+    const visor = createItem(items, 'visor');
+    const bareHelmet = sellPrice(items, helmet);
+    helmet.fitted = visor;
+    expect(sellPrice(items, helmet)).toBe(bareHelmet + sellPrice(items, visor));
     // Money is worth its full value.
     expect(sellPrice(items, createItem(items, 'cash', 250))).toBe(250);
     // A backpack with something in it isn't bought.

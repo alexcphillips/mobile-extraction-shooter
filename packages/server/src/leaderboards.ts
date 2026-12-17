@@ -1,13 +1,10 @@
 import { Hono } from 'hono';
 import {
   BOARDS,
-  BOARD_PERIODS,
   BOARD_SCOPES,
   BOARD_TAB_ALL,
   BOARD_TOP,
-  periodStart,
   type BoardDef,
-  type BoardPeriod,
   type BoardResponse,
   type BoardRow,
   type BoardScope,
@@ -25,9 +22,10 @@ import { profileWorth } from './worth';
  * Leaderboards (features/leaderboards.md): ranks read from tables kept as raids end and
  * profiles change (migrations/0014_board_stats.sql), so a view never scans raids or parses
  * profiles. Each board's scoring is SQL giving one value per player, and who it lists; a
- * board in shared BOARDS without scoring here can't be asked for.
+ * board in shared BOARDS without scoring here can't be asked for. Every board is over all
+ * time: the tables' rows have period 'all' and starts 0 (migrations/0015_boards_all_time.sql).
  *
- * Binds: ?1 period, ?2 its start, ?3 you, ?4 a tabbed board's enemy ids (JSON).
+ * Binds: ?1 you, ?2 a tabbed board's enemy ids (JSON).
  */
 
 /** A board's players: account_id, username, raids (for the row's meta) and v, the value. */
@@ -36,18 +34,18 @@ type Scoring = (def: BoardDef) => string;
 const SCORING: Record<string, Scoring> = {
   kills: (def) => `SELECT s.account_id, a.username, s.raids, s.kills AS v
     FROM board_stats s JOIN accounts a ON a.id = s.account_id
-    WHERE s.period = ?1 AND s.starts = ?2 AND s.kills > 0 AND s.raids >= ${def.minRaids}`,
-  // What you have now: the period doesn't apply, and raids are all time.
+    WHERE s.period = 'all' AND s.kills > 0 AND s.raids >= ${def.minRaids}`,
+  // What you have now.
   money: (def) => `SELECT p.account_id, a.username, coalesce(s.raids, 0) AS raids, p.worth AS v
     FROM profiles p JOIN accounts a ON a.id = p.account_id
-    LEFT JOIN board_stats s ON s.account_id = p.account_id AND s.period = 'all' AND s.starts = 0
+    LEFT JOIN board_stats s ON s.account_id = p.account_id AND s.period = 'all'
     WHERE p.worth IS NOT NULL AND coalesce(s.raids, 0) >= ${def.minRaids}`,
   bosses: (
     def,
   ) => `SELECT e.account_id, a.username, coalesce(s.raids, 0) AS raids, sum(e.kills) AS v
     FROM enemy_kills e JOIN accounts a ON a.id = e.account_id
-    LEFT JOIN board_stats s ON s.account_id = e.account_id AND s.period = ?1 AND s.starts = ?2
-    WHERE e.period = ?1 AND e.starts = ?2 AND e.enemy IN (SELECT value FROM json_each(?4))
+    LEFT JOIN board_stats s ON s.account_id = e.account_id AND s.period = 'all'
+    WHERE e.period = 'all' AND e.enemy IN (SELECT value FROM json_each(?2))
       AND coalesce(s.raids, 0) >= ${def.minRaids}
     GROUP BY e.account_id HAVING v > 0`,
 };
@@ -73,10 +71,10 @@ function tabEnemies(tabs: BoardTab[], tab: string): string[] {
     : [tab];
 }
 
-/** You (?3) and your friends, accepted either way round. */
-const CIRCLE = `SELECT ?3 UNION
-  SELECT CASE WHEN f.from_account = ?3 THEN f.to_account ELSE f.from_account END
-  FROM friends f WHERE f.accepted_at IS NOT NULL AND (f.from_account = ?3 OR f.to_account = ?3)`;
+/** You (?1) and your friends, accepted either way round. */
+const CIRCLE = `SELECT ?1 UNION
+  SELECT CASE WHEN f.from_account = ?1 THEN f.to_account ELSE f.from_account END
+  FROM friends f WHERE f.accepted_at IS NOT NULL AND (f.from_account = ?1 OR f.to_account = ?1)`;
 
 interface Ranked {
   account_id: string;
@@ -89,7 +87,7 @@ interface Ranked {
 }
 
 /**
- * One board's rows for a period and scope: the top BOARD_TOP and yours, each with its rank
+ * One board's rows for a scope: the top BOARD_TOP and yours, each with its rank
  * (ties share it: 1, 2, 2, 4) and how many are listed. Ties order by name.
  */
 function rankedSql(def: BoardDef, scoring: Scoring, scope: BoardScope): string {
@@ -102,7 +100,7 @@ function rankedSql(def: BoardDef, scoring: Scoring, scope: BoardScope): string {
         count(*) OVER () AS listed
       FROM b
     )
-    SELECT * FROM r WHERE n <= ${BOARD_TOP} OR account_id = ?3 ORDER BY n`;
+    SELECT * FROM r WHERE n <= ${BOARD_TOP} OR account_id = ?1 ORDER BY n`;
 }
 
 const toRow = (r: Ranked): BoardRow => ({
@@ -119,24 +117,20 @@ async function youOn(
   def: BoardDef,
   mine: Ranked | undefined,
   me: string,
-  period: BoardPeriod,
-  starts: number,
 ): Promise<BoardYou> {
   if (mine) return { listed: true, row: toRow(mine) };
   const s = await db
-    .prepare('SELECT raids FROM board_stats WHERE account_id = ? AND period = ? AND starts = ?')
-    .bind(me, period, starts)
+    .prepare("SELECT raids FROM board_stats WHERE account_id = ? AND period = 'all'")
+    .bind(me)
     .first<{ raids: number }>();
   return { listed: false, raids: s?.raids ?? 0, minRaids: def.minRaids };
 }
 
-/** The period and scope asked for, or why they're wrong. */
-function view(q: Record<string, string>): { period: BoardPeriod; scope: BoardScope } | string {
-  const period = (q.period ?? 'week') as BoardPeriod;
+/** The scope asked for, or why it's wrong. */
+function view(q: Record<string, string>): { scope: BoardScope } | string {
   const scope = (q.scope ?? 'everyone') as BoardScope;
-  if (!BOARD_PERIODS.includes(period)) return `no period "${period}"`;
   if (!BOARD_SCOPES.includes(scope)) return `no scope "${scope}"`;
-  return { period, scope };
+  return { scope };
 }
 
 /** How many stale worths one board view works out: enough to catch up, bounded per request. */
@@ -173,9 +167,6 @@ export async function fillWorth(db: D1Database, limit = FILL_WORTH): Promise<voi
 interface Asked {
   def: BoardDef;
   scoring: Scoring;
-  /** The period ranked: 'all' for a board ranked now. */
-  period: BoardPeriod;
-  starts: number;
   tabs?: BoardTab[];
   tab?: string;
 }
@@ -183,27 +174,25 @@ interface Asked {
 /** A board's rows, ranked for you, after anything it needs brought up to date. */
 async function rank(db: D1Database, a: Asked, scope: BoardScope, me: string) {
   if (a.def.id === 'money') await fillWorth(db);
-  const binds: unknown[] = [a.period, a.starts, me];
-  // ?4 only where it's used: D1 refuses more binds than the SQL has.
+  const binds: unknown[] = [me];
+  // ?2 only where it's used: D1 refuses more binds than the SQL has.
   if (a.tabs && a.tab) binds.push(JSON.stringify(tabEnemies(a.tabs, a.tab)));
   const { results } = await db
     .prepare(rankedSql(a.def, a.scoring, scope))
     .bind(...binds)
     .all<Ranked>();
   const mine = results.find((r) => r.account_id === me);
-  return { results, you: await youOn(db, a.def, mine, me, a.period, a.starts) };
+  return { results, you: await youOn(db, a.def, mine, me) };
 }
 
-/** A board as asked: its period (all time when ranked now) and tab (the first by default). */
-function ask(def: BoardDef, period: BoardPeriod, tab?: string): Asked | string {
+/** A board as asked, and its tab (the first by default). */
+function ask(def: BoardDef, tab?: string): Asked | string {
   const scoring = SCORING[def.id]!;
-  const p: BoardPeriod = def.now ? 'all' : period;
-  const starts = periodStart(p, Date.now());
-  if (!def.tabbed) return { def, scoring, period: p, starts };
+  if (!def.tabbed) return { def, scoring };
   const tabs = bossTabs();
   const t = tab ?? BOARD_TAB_ALL;
   if (!tabs.some((x) => x.id === t)) return `no tab "${t}" on ${def.id}`;
-  return { def, scoring, period: p, starts, tabs, tab: t };
+  return { def, scoring, tabs, tab: t };
 }
 
 export const leaderboards = new Hono<AppEnv>();
@@ -215,19 +204,19 @@ export const leaderboards = new Hono<AppEnv>();
 leaderboards.get('/', async (c) => {
   const v = view(c.req.query());
   if (typeof v === 'string') return fail(c, 'bad-request', v);
-  const { period, scope } = v;
+  const { scope } = v;
   const me = c.var.account;
   const ranks: Record<string, BoardYou> = {};
   for (const def of BOARDS) {
     if (!SCORING[def.id]) continue;
-    const a = ask(def, period);
+    const a = ask(def);
     if (typeof a === 'string') continue;
     const { results, you } = await rank(c.env.DB, a, scope, me);
     // Left out only when there's nothing to say: no one on it, and you haven't played.
     if (results.length === 0 && !you.listed && you.raids === 0) continue;
     ranks[def.id] = you;
   }
-  return c.json<MyRanksResponse>({ period, scope, ranks });
+  return c.json<MyRanksResponse>({ scope, ranks });
 });
 
 /** One board (and tab): the top rows, how many are listed, and where you stand. */
@@ -236,12 +225,11 @@ leaderboards.get('/:board', async (c) => {
   if (!def || !SCORING[def.id]) return fail(c, 'not-found', `no board "${c.req.param('board')}"`);
   const v = view(c.req.query());
   if (typeof v === 'string') return fail(c, 'bad-request', v);
-  const a = ask(def, v.period, c.req.query('tab'));
+  const a = ask(def, c.req.query('tab'));
   if (typeof a === 'string') return fail(c, 'bad-request', a);
   const { results, you } = await rank(c.env.DB, a, v.scope, c.var.account);
   return c.json<BoardResponse>({
     board: def.id,
-    period: a.period,
     scope: v.scope,
     ...(a.tabs ? { tabs: a.tabs, tab: a.tab } : {}),
     rows: results.filter((r) => r.n <= BOARD_TOP).map(toRow),

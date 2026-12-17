@@ -1,7 +1,6 @@
 import type {
   BoardDef,
   BoardFormat,
-  BoardPeriod,
   BoardResponse,
   BoardRow,
   BoardScope,
@@ -14,17 +13,12 @@ import { ChipRow, Empty, ListRow, Money, Panel, TopBar, type PageBar } from './k
 /*
  * The leaderboards page (features/leaderboards.md). Two panels: the
  * boards on the left as rows, the open one with the accent edge; the open board on the right,
- * a tabbed board's tabs (the boss board's bosses), then its period (none on a board ranked
- * as things stand now) and scope as chips over the top rows, and your own row pinned in the foot when
- * it isn't among them. Built from the kit only (docs/ui.md); also shown on made-up boards at
+ * a tabbed board's tabs (the boss board's bosses), then its scope as chips over the top rows,
+ * and your own row pinned in the foot when it isn't among them. Every board is all time: prod
+ * is never wiped and has no seasons, so there's no period to pick. Built from the kit only (docs/ui.md); also shown on made-up boards at
  * /uikit.html?page=leaderboards.
  */
 
-const PERIODS: readonly { id: BoardPeriod; label: string; words: string }[] = [
-  { id: 'all', label: 'All time', words: '' },
-  { id: 'month', label: 'This month', words: ' this month' },
-  { id: 'week', label: 'This week', words: ' this week' },
-];
 const SCOPES: readonly { id: BoardScope; label: string }[] = [
   { id: 'everyone', label: 'Everyone' },
   { id: 'friends', label: 'Friends' },
@@ -44,22 +38,20 @@ export function boardValue(format: BoardFormat, v: number): ReactNode {
   }
 }
 
-/** The board, period and scope last looked at, so the page opens where you left it. */
+/** The board and scope last looked at, so the page opens where you left it. */
 const VIEW_KEY = 'boards-view';
 interface View {
   board: string;
-  period: BoardPeriod;
   scope: BoardScope;
   /** A tabbed board's tab; none is its first. */
   tab?: string | undefined;
 }
 function savedView(boards: readonly BoardDef[]): View {
-  const first: View = { board: boards[0]?.id ?? '', period: 'week', scope: 'everyone' };
+  const first: View = { board: boards[0]?.id ?? '', scope: 'everyone' };
   try {
     const v = JSON.parse(localStorage.getItem(VIEW_KEY) ?? 'null') as Partial<View> | null;
     return {
       board: boards.some((b) => b.id === v?.board) ? v!.board! : first.board,
-      period: PERIODS.some((p) => p.id === v?.period) ? v!.period! : first.period,
       scope: SCOPES.some((p) => p.id === v?.scope) ? v!.scope! : first.scope,
       ...(typeof v?.tab === 'string' ? { tab: v.tab } : {}),
     };
@@ -88,19 +80,14 @@ export function LeaderboardsPage({
   bar,
 }: {
   boards: readonly BoardDef[];
-  load: (
-    board: string,
-    period: BoardPeriod,
-    scope: BoardScope,
-    tab?: string,
-  ) => Promise<BoardResponse>;
+  load: (board: string, scope: BoardScope, tab?: string) => Promise<BoardResponse>;
   /** Your rank on every board, for the boards list. */
-  loadMine: (period: BoardPeriod, scope: BoardScope) => Promise<MyRanksResponse>;
+  loadMine: (scope: BoardScope) => Promise<MyRanksResponse>;
   onBack: () => void;
   bar: PageBar;
 }): ReactNode {
   const [view, setView] = useState(() => savedView(boards));
-  const { board: boardId, period, scope, tab } = view;
+  const { board: boardId, scope, tab } = view;
   const [data, setData] = useState<BoardResponse | null>(null);
   const [mine, setMine] = useState<MyRanksResponse | null>(null);
   const board = boards.find((b) => b.id === boardId) ?? boards[0];
@@ -120,27 +107,25 @@ export function LeaderboardsPage({
 
   useEffect(() => {
     let live = true;
-    void loadMine(period, scope).then((d) => live && setMine(d));
+    void loadMine(scope).then((d) => live && setMine(d));
     return () => {
       live = false;
     };
-  }, [loadMine, period, scope]);
+  }, [loadMine, scope]);
 
   useEffect(() => {
     let live = true;
     setData(null);
-    void load(boardId, period, scope, tab)
+    void load(boardId, scope, tab)
       .then((d) => live && setData(d))
       // A saved tab that's gone (a boss removed): back to the board's first tab.
       .catch(() => live && tab !== undefined && setView((v) => ({ ...v, tab: undefined })));
     return () => {
       live = false;
     };
-  }, [load, boardId, period, scope, tab]);
+  }, [load, boardId, scope, tab]);
 
   if (!board) return null;
-  // A board ranked now has no period: its words say nothing of one.
-  const words = board.now ? '' : PERIODS.find((p) => p.id === period)!.words;
   const you = data?.you;
   // You, by your own row's account: only a listed you has a row to mark.
   const me = you?.listed ? you.row.accountId : null;
@@ -173,10 +158,10 @@ export function LeaderboardsPage({
     ) : (
       <p className="boards-unlisted">
         {you.minRaids === 1 && you.raids === 0
-          ? `Not listed until you've played a raid${words}`
+          ? "Not listed until you've played a raid"
           : you.minRaids > 0
-            ? `Not listed yet: ${you.raids} of ${you.minRaids} raids played${words}`
-            : `Not on this board yet${words}`}
+            ? `Not listed yet: ${you.raids} of ${you.minRaids} raids played`
+            : 'Not on this board yet'}
       </p>
     );
   }
@@ -220,14 +205,6 @@ export function LeaderboardsPage({
             />
           )}
           <div className="boards-filters">
-            {!board.now && (
-              <ChipRow
-                chips={PERIODS}
-                on={period}
-                onPick={(id) => change({ period: id as BoardPeriod })}
-                label="Period"
-              />
-            )}
             <ChipRow
               chips={SCOPES}
               on={scope}
@@ -237,16 +214,15 @@ export function LeaderboardsPage({
           </div>
           <p className="boards-rule">
             {board.about}
-            {board.minRaids > 0 &&
-              ` · lists players with ${raids(board.minRaids)} or more${board.now ? ' played' : words}`}
+            {board.minRaids > 0 && ` · lists players with ${raids(board.minRaids)} or more played`}
           </p>
           {!data ? (
             <Empty>Loading…</Empty>
           ) : data.rows.length === 0 ? (
             <Empty>
               {scope === 'friends'
-                ? `None of your friends are on this board${words || ''} yet.`
-                : `No one is on this board${words} yet. Finish a raid to be the first.`}
+                ? 'None of your friends are on this board yet.'
+                : 'No one is on this board yet. Finish a raid to be the first.'}
             </Empty>
           ) : (
             <ol className="boards-rows">{data.rows.map(row)}</ol>

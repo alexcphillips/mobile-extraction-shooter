@@ -28,6 +28,8 @@ export function condition(items: ItemDb, item: Item): number {
   const of = (left: number | undefined, max: number) => Math.min(1, (left ?? max) / max);
   switch (def.type) {
     case 'armor':
+    case 'plate':
+    case 'visor':
       return of(item.durability, def.durability);
     case 'container':
       // An armored rig wears as armor does (2026-11-11).
@@ -58,9 +60,23 @@ export interface SellPart {
 
 /**
  * What a vendor pays for an item (or stack), part by part: the item first, then a gun's
- * attachments and loaded rounds. For the item details; sellPrice is their sum.
+ * attachments and loaded rounds, a helmet's visor or goggles and a carrier's plates (each by
+ * its own condition). For the item details; sellPrice is their sum.
  */
 export function sellParts(items: ItemDb, item: Item): SellPart[] {
+  return [...ownParts(items, item), ...fittedItems(item).flatMap((f) => sellParts(items, f))];
+}
+
+/** The items fitted into an item, with their own state: a helmet's visor, a carrier's plates. */
+function fittedItems(item: Item): Item[] {
+  const out: Item[] = [];
+  if (item.fitted) out.push(item.fitted);
+  for (const p of Object.values(item.plates ?? {})) if (p) out.push(p);
+  return out;
+}
+
+/** sellParts without the fitted items. */
+function ownParts(items: ItemDb, item: Item): SellPart[] {
   const def = itemDef(items, item.item);
   const share = (id: string): number => Math.floor(itemDef(items, id).value * VENDOR.sellShare);
   if (isMoney(items, def.id))

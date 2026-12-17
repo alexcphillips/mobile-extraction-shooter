@@ -1,7 +1,6 @@
 import {
   BOARDS,
   type BoardDef,
-  type BoardPeriod,
   type BoardResponse,
   type BoardRow,
   type BoardScope,
@@ -12,7 +11,7 @@ import {
 /*
  * Made-up players on the boards that ship, for the leaderboards page on the proving page,
  * one case the page must show on each: you far down the list (pinned in the foot, Player
- * kills), you in the top rows (Money, ranked now: no period), and a tabbed board where
+ * kills), you in the top rows (Money), and a tabbed board where
  * you're not on it (Boss kills), one of whose tabs has no one on it (Jug).
  */
 
@@ -80,25 +79,20 @@ const BOSS_TABS = [
 
 export async function mockLoad(
   board: string,
-  period: BoardPeriod,
   scope: BoardScope,
   tab?: string,
 ): Promise<BoardResponse> {
   await new Promise((r) => setTimeout(r, 150));
-  const now = board === 'money';
-  const p: BoardPeriod = now ? 'all' : period;
   const tabs = board === 'bosses' ? { tabs: BOSS_TABS, tab: tab ?? 'all' } : {};
-  const base = { board, period: p, scope, ...tabs, updated: Date.now() };
+  const base = { board, scope, ...tabs, updated: Date.now() };
   const value = shape[board];
   if (!value || (board === 'bosses' && tab === 'jug'))
     return { ...base, rows: [], listed: 0, you: { listed: false, raids: 4, minRaids: 0 } };
-  const scale = p === 'all' ? 1 : p === 'month' ? 0.4 : 0.12;
-  const scaled = (v: number): number => (now ? v : Math.max(1, Math.round(v * scale)));
   let people = NAMES.map((name, i) => ({
     id: name,
     name,
-    value: scaled(value(i)),
-    raids: Math.max(10, Math.round((300 - i * 7) * scale)),
+    value: value(i),
+    raids: Math.max(10, 300 - i * 7),
   }));
   if (board === 'bosses' && tab === 'captain') people = people.slice(0, 6);
   if (board === 'money')
@@ -111,7 +105,7 @@ export async function mockLoad(
       ...base,
       rows,
       listed,
-      you: { listed: false, raids: Math.round(40 * scale), minRaids: 0 },
+      you: { listed: false, raids: 40, minRaids: 0 },
     };
   const mine = rows.find((r) => r.accountId === MOCK_ME);
   if (mine) return { ...base, rows, listed, you: { listed: true, row: mine } };
@@ -120,17 +114,17 @@ export async function mockLoad(
     accountId: MOCK_ME,
     username: 'claude-test',
     value: 3,
-    raids: Math.round(140 * scale),
+    raids: 140,
   };
   return { ...base, rows, listed, you: { listed: true, row } };
 }
 
 /** Your rank on every board, from the same made-up boards. */
-export async function mockMine(period: BoardPeriod, scope: BoardScope): Promise<MyRanksResponse> {
+export async function mockMine(scope: BoardScope): Promise<MyRanksResponse> {
   const ranks: Record<string, BoardYou> = {};
   for (const b of MOCK_BOARDS) {
-    const r = await mockLoad(b.id, period, scope);
+    const r = await mockLoad(b.id, scope);
     if (r.rows.length > 0) ranks[b.id] = r.you;
   }
-  return { period, scope, ranks };
+  return { scope, ranks };
 }
