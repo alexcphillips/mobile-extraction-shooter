@@ -1178,9 +1178,23 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   let jumpPitch = 0;
   let jumpYaw = 0;
   const jumpStats = createWeaponStats();
-  /** The other players still in the raid are drawn, but not the one you see through. */
+  /**
+   * The other players in your view are drawn, the rest hidden. One who drops out of your view
+   * (out of sight and unheard: net/view.ts) comes back as a new object with the same id, so
+   * each is found again by id, or their body would stay hidden on the old one.
+   */
   function showOthers(): void {
-    for (const o of others) o.body.root.visible = sim.entities.includes(o.c);
+    for (const o of others) {
+      let now: Character | undefined;
+      for (const c of sim.entities) {
+        if (c.id === o.c.id) {
+          now = c;
+          break;
+        }
+      }
+      if (now) o.c = now;
+      o.body.root.visible = !!now;
+    }
   }
   /** Where the view is after a tick: through your eyes. */
   function follow(): void {
@@ -1583,9 +1597,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
         e.arm();
       }
     }
-    // Gone from the raid (extracted, or out of time): no longer drawn.
-    for (const o of others) o.body.tick(o.c);
+    // Out of your view (or gone from the raid): not drawn.
     showOthers();
+    for (const o of others) o.body.tick(o.c);
     if (guest?.lost && !ended) endRaid('mia', 'Lost the connection to the raid', now);
     // Redraw the raid screen when the inventory changed, and now and then for what's in
     // reach and what enemies took from their dead; more often while a med or repair is in

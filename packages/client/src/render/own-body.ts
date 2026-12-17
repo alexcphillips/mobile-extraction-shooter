@@ -157,6 +157,8 @@ export class OwnBody implements GameBody {
   private kick = 0;
   private flinch = 0;
   private deadFor = 0;
+  /** Not animated yet: one already dead when first drawn is lying where it fell. */
+  private fresh = true;
   private pending = 0;
   private frame: number;
   private readonly prev = { x: 0, y: 0, z: 0, yaw: 0 };
@@ -262,7 +264,10 @@ export class OwnBody implements GameBody {
             ? 4
             : 8;
     if (++this.frame % every !== 0) return;
-    const step = Math.min(this.pending, TUNE.catchUp);
+    // Dead before it was first drawn (it fell out of your view, which the raid server drops
+    // it from: net/view.ts, so it comes back as a new body): the fall is over, not replayed.
+    const step = this.fresh && ch.health.dead ? TUNE.deadFreeze + 1 : Math.min(this.pending, TUNE.catchUp);
+    this.fresh = false;
     this.pending = 0;
     if (this.deadFor > TUNE.deadFreeze && ch.health.dead) return;
     this.animate(ch, step, onScreen && distance < TUNE.ikRange);
