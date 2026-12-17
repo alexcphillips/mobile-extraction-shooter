@@ -11,6 +11,11 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 - Lying down where the lying body won't fit, even after that short slide, leaves you crouched, with a "No room to lie down" message.
 - The same rules hold for everyone, the AI too, since they live in the sim.
 
+### Fire button that aims
+- A touch setting (`fireAim`, off by default) makes the fire button aim as well, so one thumb aims, looks and shoots. Pads keep L2.
+- The trigger waits until the gun is fully aimed (*user's call*): no hip-spread first shots, at the cost of the gun's aim time on the first press. Aim stays up a moment after the button lifts, so follow-up taps fire at once and the view doesn't zoom in and out.
+- Anything that drops aim (a magazine check, a weapon switch, packing) drops this aim too, until fire is pressed again.
+
 ## Decisions
 
 - **Slide, then stop** *(user's call)*: the body's facing stays the view's (one yaw), as in Tarkov. A short slide first keeps walls from feeling sticky; past it, the view stops rather than the body turning on its own.

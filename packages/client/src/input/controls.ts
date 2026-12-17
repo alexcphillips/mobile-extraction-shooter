@@ -31,6 +31,11 @@ const TAP_MS = 250;
 const TAP_SLOP = 12;
 /** Holding the heal button this long opens the picker instead of using the default. */
 const LONG_PRESS_MS = 400;
+/**
+ * With fire aims too (a setting), how long aim stays up after the fire button lifts, so
+ * tap-firing doesn't zoom in and out on every shot.
+ */
+const FIRE_AIM_LINGER_MS = 500;
 /** Hold-to-crouch's double-tap to prone: each tap this short, the second this soon. */
 const DOUBLE_TAP_MS = 300;
 /** A key typed into a text field, which the game's bindings leave alone. */
@@ -195,6 +200,17 @@ export class Controls {
   /** The lean from the buttons, or toggled with Q and E: −1, 0 or 1. */
   private leanOn = 0;
   private touchFire = false;
+  /** The touch fire button is down with fire aims too on (the fireAim setting). */
+  private touchFireAim = false;
+  /**
+   * Firing comes from the touch fire button with fire aims too on, so the game holds the
+   * trigger until the gun is fully aimed (the user's call: no hip-spread first shots).
+   */
+  get fireWaitsForAim(): boolean {
+    return this.touchFireAim && this.canAim;
+  }
+  /** With fire aims too, aim holds until this time (performance.now) after the fire button lifts. */
+  private fireAimUntil = 0;
   /** The keys and mouse buttons of each action (keyBindings), kept in step with settings. */
   private bindings = keyBindings(settings.current);
   /** Which action each key or mouse button does (a key does at most one). */
@@ -265,7 +281,8 @@ export class Controls {
   update(): void {
     this.jump = this.touchJump || this.held('jump');
     const holdAim = settings.current.aim === 'hold' && this.held('aim');
-    this.aim = this.canAim && (this.touchAim || holdAim);
+    const fireAim = this.touchFireAim || performance.now() < this.fireAimUntil;
+    this.aim = this.canAim && (this.touchAim || holdAim || fireAim);
     this.fire = this.touchFire || this.held('fire');
     this.reload = this.pressedReload;
     this.magCheck = this.pressedMagCheck;
@@ -391,6 +408,7 @@ export class Controls {
     this.look.clear();
     for (const release of this.releases.values()) release();
     this.releases.clear();
+    this.fireAimUntil = 0;
     // Letting go of the heal or grenade button isn't a tap when it's the game letting go.
     this.pressedHeal = this.pressedThrow = false;
     this.keys.clear();
@@ -402,7 +420,20 @@ export class Controls {
     button.setPointerCapture(e.pointerId);
     // The fire button also looks, so the thumb can track a target while shooting.
     if (id === 'fire') this.look.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    this.releases.set(e.pointerId, this.press(id));
+    const release = this.press(id);
+    // Fire aims too (a setting) is the touch button's alone: a pad aims with L2.
+    if (id !== 'fire' || !settings.current.fireAim) {
+      this.releases.set(e.pointerId, release);
+      return;
+    }
+    this.touchFireAim = true;
+    this.fireAimUntil = 0;
+    this.releases.set(e.pointerId, () => {
+      release();
+      if (!this.touchFireAim) return; // Dropped meanwhile (a magazine check, a switch).
+      this.touchFireAim = false;
+      this.fireAimUntil = performance.now() + FIRE_AIM_LINGER_MS;
+    });
   }
 
   /**
@@ -574,6 +605,8 @@ export class Controls {
    */
   dropAim(): void {
     if (this.touchAim) this.setTouchAim(false);
+    this.touchFireAim = false;
+    this.fireAimUntil = 0;
     this.leanAimBlocked = this.lean;
   }
 

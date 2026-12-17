@@ -1245,6 +1245,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     );
     const noting = !!noteGun?.out;
     if (noting) fire = false;
+    // Fire aims too (a setting): the trigger waits for the gun to come all the way up.
+    if (controls.fireWaitsForAim && !!held && player.aim < 1) fire = false;
     input.moveX = controls.moveX;
     input.moveY = controls.moveY;
     input.yaw = controls.yaw;

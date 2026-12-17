@@ -129,6 +129,22 @@ export function SettingsPanel({
             }
             onChange={(v) => set('aim', v)}
           />
+          {inputMode.touch && (
+            <Choice
+              label="Fire button"
+              value={s.fireAim ? 'aim' : 'fire'}
+              options={[
+                ['fire', 'Fire only'],
+                ['aim', 'Aim and fire'],
+              ]}
+              hint={
+                s.fireAim
+                  ? "Aim and fire: holding fire aims, then shoots once the gun is up, so one thumb does both. There's no hip fire."
+                  : 'Fire only: the fire button shoots from wherever the gun is; aim has its own button.'
+              }
+              onChange={(v) => set('fireAim', v === 'aim')}
+            />
+          )}
           <Choice
             label="Lean"
             value={s.lean}

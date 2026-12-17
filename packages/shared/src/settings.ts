@@ -161,6 +161,12 @@ const settingsObject = z.object({
   /** Leaning aims too, for as long as you lean (2026-11-07, the user's request). */
   leanAim: z.boolean().catch(false),
   /**
+   * The touch fire button aims too, for as long as it's held and a moment after, so aiming
+   * and shooting take one thumb (2026-12-17, the user's call). Touch only: a pad has L2. No
+   * hip fire while it's on, and the first shot waits until the gun is fully up.
+   */
+  fireAim: z.boolean().catch(false),
+  /**
    * How much aim slows while passing over someone, on a touchscreen or a controller (a mouse
    * gets none: C19). There's no auto-fire: in PvP it would shoot faster than anyone can.
    */

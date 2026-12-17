@@ -15,6 +15,7 @@ describe('settings', () => {
     expect(s.aim).toBe('hold');
     expect(s.lean).toBe('toggle');
     expect(s.leanAim).toBe(false);
+    expect(s.fireAim).toBe(false);
     expect(s.crouch).toBe('toggle');
     expect(s.aimAssist).toBe('low');
     expect(s.graphics).toBe('high');
