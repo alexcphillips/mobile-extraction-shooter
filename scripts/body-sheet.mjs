@@ -6,10 +6,11 @@
 // `npm run dev` (Vite on 5180).
 //
 //   node scripts/body-sheet.mjs [--top 8] [--poses T,down,rAim,walk@0.25] [--kits "armor=police-vest;rig="]
-//                               [--outfit scav-2] [--out body-sheet.png] [--base <url>]
+//                               [--outfit scav-2] [--out body-sheet.png] [--base <url>] [--scale 3]
 // --poses takes a clip at a part of its length too (walk@0.25, CH-4a): shown, not scored.
 // --kits replaces the picked kits: each is test-kit slots changed, `;` between kits (an
-// empty id takes the slot off). --top 0 shows only bare and the test kit.
+// empty id takes the slot off). --top 0 shows only bare and the test kit. --scale draws the
+// same sheet at that many pixels per CSS pixel, to judge small detail (faces, seams).
 import { spawn } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
@@ -27,6 +28,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--outfit') opt.outfit = args[++i];
   else if (a === '--out') opt.out = args[++i];
   else if (a === '--base') base = args[++i];
+  else if (a === '--scale') opt.scale = Number(args[++i]);
   // Internal: score these kits (JSON) and print the results as JSON.
   else if (a === '--worker') opt.worker = JSON.parse(args[++i]);
   else throw new Error(`unknown option ${a}`);
@@ -205,6 +207,7 @@ await (await import('./heavy-slot.mjs')).heavySlot('body-sheet');
 const browser = await chromium.launch();
 const page = await browser.newPage({
   viewport: { width: 200 + shownPoses * 210, height: 24 + shown.length * 200 },
+  deviceScaleFactor: opt.scale ?? 1,
 });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));

@@ -11,38 +11,21 @@ const SMALL = { in: 25, out: 300 };
 /**
  * The areas of a compiled map too far from any loot, the biggest first.
  * @returns {{ kind: 'in'|'out', area: number, far: number, pos: number[], near: number[] }[]}
- * `near` is the middle of the area; `pos` its farthest spot, `far` m from loot.
+ * `near` is the middle of the area; `pos` its farthest spot, `far` m from loot. With `spots`,
+ * each area also lists its ground as x, z pairs (for drawing it).
  */
-export function lootGaps(map, lib, { far = FAR, small = SMALL } = {}) {
-  const world = new lib.CollisionWorld(map.world);
-  const nav = new lib.NavGrid(world);
+export function lootGaps(map, lib, { far = FAR, small = SMALL, world, nav, spots = false } = {}) {
+  world ??= new lib.CollisionWorld(map.world);
+  nav ??= new lib.NavGrid(world);
   const n = nav.nodeCount;
   const main = nav.componentSizes.indexOf(Math.max(...nav.componentSizes));
-
-  // walking distance from the nearest loot, in a bucket queue of 0.25 m
-  const dist = new Float32Array(n).fill(Infinity);
-  const buckets = [];
-  const put = (i, d) => {
-    if (d >= dist[i]) return;
-    dist[i] = d;
-    (buckets[Math.floor(d * 4)] ??= []).push(i);
-  };
+  const starts = [];
   for (const m of map.markers) {
     if (m.type !== 'lootContainer' && m.type !== 'lootSpawn') continue;
     const i = nav.nearest(m.x, m.y, m.z);
-    if (i >= 0) put(i, 0);
+    if (i >= 0) starts.push(i);
   }
-  for (let b = 0; b < buckets.length; b++)
-    for (let k = 0; k < (buckets[b]?.length ?? 0); k++) {
-      const i = buckets[b][k];
-      const d = dist[i];
-      if (Math.floor(d * 4) !== b) continue;
-      for (let q = 0; q < 8; q++) {
-        const j = nav.neighbor(i, q);
-        if (j >= 0) put(j, d + nav.cellSize * (q < 4 ? 1 : Math.SQRT2));
-      }
-      for (const j of nav.ladderNeighbors(i) ?? []) put(j, d + 3);
-    }
+  const dist = walkFrom(nav, starts);
 
   // 1 an indoor gap, 2 an outdoor one
   const gap = new Uint8Array(n);
@@ -61,12 +44,14 @@ export function lootGaps(map, lib, { far = FAR, small = SMALL } = {}) {
     const stack = [s];
     gap[s] = 0;
     let [count, x, y, z, worst] = [0, 0, 0, 0, s];
+    const at = spots ? [] : null;
     while (stack.length) {
       const i = stack.pop();
       count++;
       x += nav.nodeX(i);
       y += nav.nodeY(i);
       z += nav.nodeZ(i);
+      at?.push(nav.nodeX(i), nav.nodeZ(i));
       if (dist[i] > dist[worst]) worst = i;
       for (let q = 0; q < 8; q++) {
         const j = nav.neighbor(i, q);
@@ -84,7 +69,35 @@ export function lootGaps(map, lib, { far = FAR, small = SMALL } = {}) {
       far: dist[worst],
       pos: [nav.nodeX(worst), nav.nodeY(worst), nav.nodeZ(worst)],
       near: [x / count, y / count, z / count],
+      ...(at ? { spots: at } : {}),
     });
   }
   return rows.sort((a, b) => b.area - a.area);
+}
+
+/**
+ * Walking distance (m) from the nearest of `starts` (nav nodes) to every node, Infinity where
+ * none reaches: eight ways on the grid and ladders, in a bucket queue of 0.25 m.
+ */
+export function walkFrom(nav, starts) {
+  const dist = new Float32Array(nav.nodeCount).fill(Infinity);
+  const buckets = [];
+  const put = (i, d) => {
+    if (d >= dist[i]) return;
+    dist[i] = d;
+    (buckets[Math.floor(d * 4)] ??= []).push(i);
+  };
+  for (const i of starts) put(i, 0);
+  for (let b = 0; b < buckets.length; b++)
+    for (let k = 0; k < (buckets[b]?.length ?? 0); k++) {
+      const i = buckets[b][k];
+      const d = dist[i];
+      if (Math.floor(d * 4) !== b) continue;
+      for (let q = 0; q < 8; q++) {
+        const j = nav.neighbor(i, q);
+        if (j >= 0) put(j, d + nav.cellSize * (q < 4 ? 1 : Math.SQRT2));
+      }
+      for (const j of nav.ladderNeighbors(i) ?? []) put(j, d + 3);
+    }
+  return dist;
 }

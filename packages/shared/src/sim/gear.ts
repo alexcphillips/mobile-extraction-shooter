@@ -117,6 +117,30 @@ export function createGear(vault: boolean): Gear {
   };
 }
 
+/**
+ * Gear as others see it (the lobby's party members): what's worn and carried, with every
+ * grid emptied and no vault or quest items, so nothing packed is shown or sent.
+ */
+export function wornGear(g: Gear): Gear {
+  const empty = (grid: Grid): Grid => ({ ...grid, items: [] });
+  const bag = (c: ContainerState | null): ContainerState | null =>
+    c && { ...c, grid: empty(c.grid) };
+  return {
+    primary1: g.primary1,
+    primary2: g.primary2,
+    sidearm: g.sidearm,
+    knife: g.knife,
+    hand: g.hand,
+    helmet: g.helmet,
+    headset: g.headset,
+    bodyArmor: g.bodyArmor,
+    rig: bag(g.rig),
+    backpack: bag(g.backpack),
+    pockets: empty(g.pockets),
+    vault: null,
+  };
+}
+
 /** The gun in a character's hands, or null (empty hands or the knife). */
 export function heldWeapon(c: Character): WeaponState | null {
   const g = c.gear;

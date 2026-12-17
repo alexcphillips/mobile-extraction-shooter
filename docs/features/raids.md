@@ -18,6 +18,11 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
 - A map can be switched off or on for everyone without a deploy, from the admin board (`scripts/admin.mjs`). The server refuses new raids there and the menu shows it closed; raids under way carry on.
 - A map still being built (`dev` in its raid file) is closed in the live game until it's switched on.
 
+### Choosing a map
+- **No beginner map and no difficulty labels** *(user's call)*. Maps differ in size and in what they hold: a bigger map rolls more loot in all, but a smaller one is only a bit worse for its size, never far worse, and offers a different mix. The map list and raid files carry no tier or "starter" tag.
+- **The deploy screen sells a map by its loot**: its loot by category and the Hangar items the player still needs, each with its odds there and a map where it rolls at least twice as often. Both come from the game's own per-raid loot math (`packages/shared/src/loot-rates.ts`), the same numbers `loot-report` and `hangar-difficulty` print, never written by hand.
+- **The Hangar list leads with what this map won't give you**, then what it will, so the choice it informs is where to go next.
+
 ## Decisions
 
 - **Paid exits take money from the balance, not cash carried** *(Claude's call, open to change)*: cash found in a raid goes into the balance as the raid ends, so nobody carries cash in, and paying with found cash only would make a paid exit a gamble on loot.
@@ -31,7 +36,7 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
 
 ## Where it lives
 
-- Code: `packages/shared/src/sim/raid.ts` (extraction points, `extractBlocked`, leaving and paying), `packages/server/src/raids.ts` (the result: charging and refusing), `scripts/bundle-content.mjs` (the map exits the server gets).
+- Code: `packages/shared/src/sim/raid.ts` (extraction points, `extractBlocked`, leaving and paying), `packages/server/src/raids.ts` (the result: charging and refusing), `scripts/bundle-content.mjs` (the map exits the server gets), `packages/client/src/ui/deploy-loot.tsx` and `map-loot.ts` (the deploy screen's loot panel).
 - UI: `packages/client/src/hud/raid-hud.ts` (the extraction line), `packages/client/src/ui/map-tab.tsx` (exit labels).
 - Content: `content/maps/<map>.json`, a zone's `extraction` (`pay`, `noBackpack`).
 - Tests: `packages/shared/src/sim/raid.test.ts`, `packages/server/src/raids.test.ts` (extraction needs).

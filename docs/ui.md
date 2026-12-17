@@ -138,7 +138,7 @@ An offer or listing (`ItemCard`): the picture on its rarity in a 2:1 frame, a ra
 Secondary: strong line border, uppercase 12px tracked. Main action: accent fill with the angled corner, one per screen. States: pressed darkens; disabled at 40% opacity and ignores taps; busy swaps the label for a spinner and keeps the button's size.
 
 ### Badge
-Two kinds. Count: a small pill in the new color. Tag: a small rectangle, uppercase 9–10px: NEW in the new color, a lock tag (LV II) in muted on a dark fill.
+Two kinds. Count: a small pill in the new color with dark text (`--well`), no glow. Tag: a small rectangle, uppercase 9–10px: NEW in the new color, a lock tag (LV II) in muted on a dark fill.
 
 ### Modal
 A panel centered over a dark scrim: title as a section head, the body, actions in the foot with the main one on the right. Tapping the scrim or Escape cancels unless the modal confirms something destructive. A modal with topics takes a tab bar under its title (outside the scrolling body) and a fixed height, so changing tab doesn't make it jump.

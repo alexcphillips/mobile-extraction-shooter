@@ -896,12 +896,12 @@ export const TORSO: readonly TorsoBox[] = [
 ];
 /**
  * The room each layer's gear may take, on top of the bare torso (rest pose, meters).
- * Armor: wide only low down, where a thin cummerbund goes (1.17–1.32, 18 cm out); up by
+ * Armor: wide only low down, where a thin cummerbund goes (1.065–1.29, 18 cm out); up by
  * the armpits only the plate bags (15 cm out), 5 cm deep front and back (to z −0.17 and
  * 0.15). A rig: its pouches in front of that (to z −0.225), straps round the sides (19 cm).
  */
 export const LAYER_BOXES: Readonly<Record<Exclude<Layer, 'bare'>, readonly TorsoBox[]>> = {
-  armor: [restBox(1.17, 1.32, 0.18, -0.17, 0.15), restBox(1.17, 1.5, 0.15, -0.17, 0.15)],
+  armor: [restBox(1.065, 1.29, 0.18, -0.17, 0.15), restBox(1.065, 1.5, 0.15, -0.17, 0.15)],
   rig: [restBox(1.22, 1.37, 0.165, -0.225, 0.15), restBox(1.27, 1.33, 0.19, -0.17, 0.15)],
 };
 /** Corner rounding of the boxes. */

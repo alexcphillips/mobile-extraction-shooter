@@ -25,6 +25,134 @@
       "text": "should have a door i think",
       "author": "Alexander Phillips",
       "date": "2026-12-11"
+    },
+    {
+      "id": "note-0eef0ecc",
+      "pos": [83.71, 1.15, 300.6],
+      "from": [83.32, 1.6, 301.5],
+      "text": "floating",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-9a229c7d",
+      "pos": [83.8, 0.67, 300.52],
+      "from": [83.27, 1.6, 301.62],
+      "text": "floating",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-999a9e03",
+      "pos": [85.34, 0.64, 300.91],
+      "from": [84.07, 1.6, 302.02],
+      "text": "floating",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-310f01f0",
+      "pos": [88.02, 0.65, 300.78],
+      "from": [90.62, 1.6, 302.22],
+      "text": "detached",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-dcbd01f3",
+      "pos": [110.06, 0.91, 171.57],
+      "from": [108.64, 1.75, 170.36],
+      "text": "room should be a little office kind of setup",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-668d04ff",
+      "pos": [115.4, 0.98, 171.37],
+      "from": [115.82, 1.75, 172.6],
+      "text": "verify this desk prefab gets a loose loot roll most of the time",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-c2e01f8d",
+      "pos": [127.44, 0.89, 166.6],
+      "from": [126.56, 1.75, 165.56],
+      "text": "this prefab is a little too cluttered (table surface), hard to tell if there are any spawns sometimes",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-64f83be6",
+      "pos": [88.42, 0, 307.13],
+      "from": [81.27, 1.75, 310.97],
+      "text": "weird lots of light triangles splaying out from a point",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-8bf4e33d",
+      "pos": [114.07, 0.02, 266.82],
+      "from": [110.34, 1.6, 267.5],
+      "text": "more strange shadows and lights splaying from a point",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-3b17fccd",
+      "pos": [102.54, 0.19, 232],
+      "from": [105.82, 1.75, 232.91],
+      "text": "light doesnt make snese based on window position nearby",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-706324de",
+      "pos": [118.41, 0.19, 211.59],
+      "from": [116.13, 1.75, 208.02],
+      "text": "light here doesnt make sense",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-1674c5e0",
+      "pos": [130.38, 0.19, 212.5],
+      "from": [126.97, 1.75, 211.1],
+      "text": "light doenst make sense here",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-d6e74686",
+      "pos": [133.56, 3.75, 206.52],
+      "from": [132.91, 5.35, 208.45],
+      "text": "light comes from nowhere",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-8cfc2783",
+      "pos": [151.77, 7.37, 199.03],
+      "from": [153.7, 8.95, 205.41],
+      "text": "another mystery light",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-030fafd9",
+      "pos": [146.67, 7.37, 197.29],
+      "from": [148.21, 8.95, 200.5],
+      "text": "lights come from all kinds of angles",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "note-f9f90d24",
+      "pos": [140.1, 8.45, 218.81],
+      "from": [143.42, 8.95, 218.46],
+      "text": "no lights in here despite having a window",
+      "author": "Alexander Phillips",
+      "date": "2026-12-16"
     }
   ]
 }

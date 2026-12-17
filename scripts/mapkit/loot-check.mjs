@@ -31,8 +31,9 @@ const reasonOf = (keep, code, ...path) => {
 };
 
 /**
- * @param {{ items: Map<string, any>, tables: Map<string, any>, maps: MapLoot[], kinds?: Map<string, any> }} world
- *   kinds: container kind -> its content (loot-containers), for the grid each must fit in
+ * @param {{ items: Map<string, any>, tables: Map<string, any>, maps: MapLoot[], kinds?: Map<string, any>, hangar?: any[], sold?: Map<string, string> }} world
+ *   kinds: container kind -> its content (loot-containers), for the grid each must fit in;
+ *   hangar: the Hangar modules (content/hangar); sold: item -> the vendor that sells it
  * @param {Record<string, any>} keep  loot-check-keep.json
  * @param {Limits} limits
  * @returns {{ errors: {code: string, msg: string}[], warnings: {code: string, msg: string}[] }}
@@ -224,6 +225,29 @@ export function checkLoot(world, keep, limits) {
     if (spots === 1 && !bodies && !reasonOf(keep, 'one-spot', i.id))
       warn('one-spot', `${i.id}: only one container or spot rolls it`);
   }
+
+  // A Hangar upgrade's cost item that no live map can roll and no vendor sells: that level
+  // can't be built. One some live map can't roll is a warning: maps may differ in what they
+  // offer, but each gap should be a choice.
+  const live = maps.filter((m) => m.volume);
+  for (const mod of world.hangar ?? [])
+    mod.levels.forEach((lvl, li) => {
+      for (const { item } of lvl.cost) {
+        if (world.sold?.has(item)) continue;
+        const where = `${mod.id} L${li + 1}`;
+        const off = live.filter((m) => !((m.itemRolls.get(item) ?? 0) > 0)).map((m) => m.id);
+        if (off.length === live.length) {
+          if (!reasonOf(keep, 'hangar-unobtainable', item))
+            err(
+              'hangar-unobtainable',
+              `${item}: ${where} needs it, but no live map rolls it and no vendor sells it`,
+            );
+        } else
+          for (const m of off)
+            if (!reasonOf(keep, 'hangar-off-map', m, item))
+              warn('hangar-off-map', `${item}: ${where} needs it, but ${m} can't roll it`);
+      }
+    });
 
   return { errors, warnings };
 }

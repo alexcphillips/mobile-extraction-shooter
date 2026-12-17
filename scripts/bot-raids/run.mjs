@@ -29,6 +29,7 @@ import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import { cellOf, planOf as planOfMap, planPng } from '../mapkit/plan-map.mjs';
 import { seedRandom } from '../raid-bench/common.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
@@ -96,8 +97,14 @@ async function main() {
         early,
       );
       const meta = JSON.parse(readFileSync(resolve(side.dir, `${map}-plan.json`), 'utf8'));
-      const name = sides.length > 1 && side.name !== 'now' ? `${map}-fights-before` : `${map}-fights`;
-      await heatMap(meta, rs.map((r) => r.report), resolve(o.out, `${name}.png`), addSpawn);
+      const name =
+        sides.length > 1 && side.name !== 'now' ? `${map}-fights-before` : `${map}-fights`;
+      await heatMap(
+        meta,
+        rs.map((r) => r.report),
+        resolve(o.out, `${name}.png`),
+        addSpawn,
+      );
     }
   }
   const secs = (performance.now() - t0) / 1000;
@@ -201,35 +208,7 @@ async function prepare(side, maps) {
 
 /** What the heat map draws: the ground's extent, the solids from above, spawns and extracts. */
 function planOf(map, seconds) {
-  const t = map.world.terrain;
-  const ground = (x, z) => {
-    const i = Math.max(0, Math.min(t.cols, Math.round((x - t.minX) / t.cellSize)));
-    const j = Math.max(0, Math.min(t.rows, Math.round((z - t.minZ) / t.cellSize)));
-    return t.heights[j * (t.cols + 1) + i] ?? 0;
-  };
-  const boxes = [];
-  for (const b of map.world.boxes) {
-    const floor = ground(b.x, b.z);
-    const above = b.y + b.hy - floor;
-    // Walls and cover; roofs, upper floors and anything overhead left out, so a building
-    // shows its rooms and the fights in them.
-    if (above < 0.6 || b.y - b.hy - floor > 1.5 || b.hx * b.hz < 0.05) continue;
-    boxes.push([b.x, b.z, b.hx, b.hz, b.yaw, above > 2.2 ? 1 : 0]);
-  }
-  const spawns = map.markers
-    .filter((m) => m.type === 'playerSpawn')
-    .map((m) => [shortId(m.id), m.x, m.z]);
-  const extracts = (map.zones ?? []).filter((z) => z.extraction).map((z) => z.points);
-  return {
-    seconds,
-    minX: t.minX,
-    minZ: t.minZ,
-    maxX: t.minX + t.cols * t.cellSize,
-    maxZ: t.minZ + t.rows * t.cellSize,
-    boxes,
-    spawns,
-    extracts,
-  };
+  return { seconds, ...planOfMap(map) };
 }
 
 const shortId = (id) => String(id).split('/').pop();
@@ -241,7 +220,9 @@ function pool(jobs, n) {
     let next = 0;
     let busy = 0;
     const start = () => {
-      const p = fork(import.meta.filename, ['--worker'], { stdio: ['ignore', 'inherit', 'inherit', 'ipc'] });
+      const p = fork(import.meta.filename, ['--worker'], {
+        stdio: ['ignore', 'inherit', 'inherit', 'ipc'],
+      });
       const give = () => {
         if (next >= jobs.length) {
           p.kill();
@@ -275,7 +256,8 @@ function worker() {
   const loaded = new Map();
   process.on('message', async (job) => {
     try {
-      if (!libs.has(job.dir)) libs.set(job.dir, await import(pathToFileURL(resolve(job.dir, 'lib.mjs')).href));
+      if (!libs.has(job.dir))
+        libs.set(job.dir, await import(pathToFileURL(resolve(job.dir, 'lib.mjs')).href));
       const L = libs.get(job.dir);
       const key = `${job.dir}|${job.map}`;
       if (!loaded.has(key)) {
@@ -316,7 +298,14 @@ function sum(reports, early) {
   const players = reports.flatMap((r) => r.players);
   const bySpawn = {};
   for (const p of players) {
-    const s = (bySpawn[shortId(p.spawn)] ??= { n: 0, extracted: 0, killed: 0, mia: 0, value: 0, pvp: 0 });
+    const s = (bySpawn[shortId(p.spawn)] ??= {
+      n: 0,
+      extracted: 0,
+      killed: 0,
+      mia: 0,
+      value: 0,
+      pvp: 0,
+    });
     s.n++;
     if (p.how === 'extracted') s.extracted++;
     else if (p.how === 'killed') s.killed++;
@@ -357,7 +346,10 @@ function sum(reports, early) {
     causes,
     ai,
     pairs: Object.fromEntries(
-      Object.entries(pairs).map(([k, v]) => [k, { raids: v.raids, early: v.early, first: Math.min(...v.times) }]),
+      Object.entries(pairs).map(([k, v]) => [
+        k,
+        { raids: v.raids, early: v.early, first: Math.min(...v.times) },
+      ]),
     ),
   };
 }
@@ -380,7 +372,9 @@ function print(out, sides, maps, raids, early, dir, secs) {
   for (const map of maps) {
     const S = out[map];
     const g = (name) => S[name];
-    console.log(`\n${map}: ${raids} raids${two ? ` (${before} → now)` : ''}, ${g(now).players / raids} players each`);
+    console.log(
+      `\n${map}: ${raids} raids${two ? ` (${before} → now)` : ''}, ${g(now).players / raids} players each`,
+    );
     table(
       ['', ''],
       [
@@ -444,7 +438,9 @@ function print(out, sides, maps, raids, early, dir, secs) {
         ]),
       );
     else console.log(`No spawns saw each other within ${early} s.`);
-    console.log(`Fights: ${resolve(dir, `${map}-fights.png`)}${two ? ` (and ${map}-fights-before.png)` : ''}`);
+    console.log(
+      `Fights: ${resolve(dir, `${map}-fights.png`)}${two ? ` (and ${map}-fights-before.png)` : ''}`,
+    );
   }
   console.log(`\n${Math.round(secs)} s`);
 }
@@ -462,62 +458,17 @@ function table(head, rows) {
 
 /** Where the players fought, in 5 m cells over the map's plan from above, as a PNG. */
 async function heatMap(plan, reports, file, addSpawn) {
-  const sharp = (await import('sharp')).default;
   const CELL = 5;
-  const W = plan.maxX - plan.minX;
-  const H = plan.maxZ - plan.minZ;
-  const scale = Math.min(4, 1600 / Math.max(W, H));
-  const px = (x) => ((x - plan.minX) * scale).toFixed(1);
-  const pz = (z) => ((z - plan.minZ) * scale).toFixed(1);
-  const parts = [];
-  for (const [x, z, hx, hz, yaw, tall] of plan.boxes) {
-    const c = Math.cos(yaw);
-    const s = Math.sin(yaw);
-    const pts = [
-      [-hx, -hz],
-      [hx, -hz],
-      [hx, hz],
-      [-hx, hz],
-    ]
-      .map(([a, b]) => `${px(x + a * c + b * s)},${pz(z - a * s + b * c)}`)
-      .join(' ');
-    parts.push(`<polygon points="${pts}" fill="${tall ? '#5b6168' : '#8d939a'}"/>`);
-  }
-  for (const pts of plan.extracts)
-    parts.push(
-      `<polygon points="${pts.map(([x, z]) => `${px(x)},${pz(z)}`).join(' ')}" fill="#3fa34d" fill-opacity="0.45" stroke="#2c7a37"/>`,
-    );
-  const cols = Math.ceil(W / CELL);
-  const counts = new Map();
-  let most = 0;
+  const cells = new Map();
   for (const r of reports)
     for (const [x, z] of r.fights) {
-      const k = Math.floor((x - plan.minX) / CELL) + Math.floor((z - plan.minZ) / CELL) * cols;
-      const n = (counts.get(k) ?? 0) + 1;
-      counts.set(k, n);
-      most = Math.max(most, n);
+      const k = cellOf(plan, CELL, x, z);
+      cells.set(k, (cells.get(k) ?? 0) + 1);
     }
-  for (const [k, n] of counts) {
-    const i = k % cols;
-    const j = Math.floor(k / cols);
-    const a = 0.25 + 0.65 * Math.sqrt(n / most);
-    const hot = n / most > 0.5 ? '#d7301f' : n / most > 0.2 ? '#fc8d59' : '#fdcc8a';
-    parts.push(
-      `<rect x="${px(plan.minX + i * CELL)}" y="${pz(plan.minZ + j * CELL)}" width="${(CELL * scale).toFixed(1)}" height="${(CELL * scale).toFixed(1)}" fill="${hot}" fill-opacity="${a.toFixed(2)}"/>`,
-    );
-  }
-  const spawns = [...plan.spawns];
-  if (addSpawn) spawns.push(['added-spawn', addSpawn.x, addSpawn.z]);
-  for (const [id, x, z] of spawns)
-    parts.push(
-      `<circle cx="${px(x)}" cy="${pz(z)}" r="5" fill="#2166ac" stroke="#fff" stroke-width="1.5"/>`,
-      `<text x="${Number(px(x)) + 8}" y="${Number(pz(z)) + 4}" font-size="13" fill="#0b2545" stroke="#fff" stroke-width="3" paint-order="stroke">${id}</text>`,
-    );
-  const w = Math.ceil(W * scale);
-  const h = Math.ceil(H * scale);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" font-family="Helvetica, Arial, sans-serif"><rect width="${w}" height="${h}" fill="#d9d4c7"/>${parts.join('')}<text x="10" y="22" font-size="15" fill="#222">Fights over ${reports.length} raids (5 m cells; darker red = more hits given or taken by players). Blue: spawns. Green: extracts.</text></svg>`;
-  mkdirSync(resolve(file, '..'), { recursive: true });
-  await sharp(Buffer.from(svg)).png().toFile(file);
+  await planPng(plan, { cell: CELL, cells }, file, {
+    title: `Fights over ${reports.length} raids (5 m cells; darker red = more hits given or taken by players). Blue: spawns. Green: extracts.`,
+    spawns: addSpawn ? [['added-spawn', addSpawn.x, addSpawn.z]] : [],
+  });
 }
 
 // Last, so everything above is defined first.

@@ -87,12 +87,12 @@
   background: var(--dim);
 }
 
-.friends-dot.menu {
+.friends-dot.is-menu {
   background: var(--gain);
 }
 
 /* In a raid: busy, so not the gain of "online"; accent would read as selected. */
-.friends-dot.raid {
+.friends-dot.is-raid {
   background: var(--text-soft);
 }
 

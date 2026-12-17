@@ -757,3 +757,66 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* What's here: the map's loot by category and the Hangar items still to find (2026-12-16). */
+.lobby-intel-head {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lobby-share {
+  display: grid;
+  grid-template-columns: minmax(0, 7em) 1fr 3ch;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-meta);
+}
+
+.lobby-share-name,
+.lobby-need-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lobby-share-bar {
+  height: 6px;
+  background: var(--well);
+}
+
+.lobby-share-bar i {
+  display: block;
+  height: 100%;
+  background: var(--text-soft);
+}
+
+.lobby-share-pct {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.lobby-need {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 6px;
+  font-size: var(--fs-meta);
+}
+
+.lobby-need-name {
+  font-weight: 700;
+}
+
+.lobby-need-short {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lobby-need-odds {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}

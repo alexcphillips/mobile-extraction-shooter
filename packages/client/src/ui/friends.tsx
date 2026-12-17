@@ -60,7 +60,8 @@ export function Avatar({ name, activity }: { name: string; activity?: Activity }
   return (
     <span className="friends-avatar" aria-hidden>
       {name[0]?.toUpperCase()}
-      {activity && <span className={`friends-dot ${activity}`} />}
+      {/* is-: a bare `menu` would pick up the main menu's own .menu styles. */}
+      {activity && <span className={`friends-dot is-${activity}`} />}
     </span>
   );
 }

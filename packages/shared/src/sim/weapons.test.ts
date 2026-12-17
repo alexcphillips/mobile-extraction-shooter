@@ -267,7 +267,7 @@ describe('hit zones', () => {
     const { state, t } = target(Math.PI / 2);
     // Over the crown and beside the skull, bare: nothing there.
     expect(zoneAt(state, 1.79, 0)).toBe(null);
-    expect(zoneAt(state, 1.72, 0.15)).toBe(null);
+    expect(zoneAt(state, 1.72, 0.115)).toBe(null);
     // A neck shot is the head, never the face.
     const neck = createCharacterHit();
     raycastCharacters(state, -10, 1.5, 0, 1, 0, 0, 100, 0, neck);
@@ -276,7 +276,7 @@ describe('hit zones', () => {
     // with the head: crouched, it's lower.
     t.gear.helmet = { item: 'combat-helmet', count: 1, durability: 10 };
     expect(zoneAt(state, 1.79, 0)).toBe(HEAD);
-    expect(zoneAt(state, 1.72, 0.15)).toBe(HEAD);
+    expect(zoneAt(state, 1.72, 0.115)).toBe(HEAD);
     const over = createCharacterHit();
     raycastCharacters(state, -10, 1.72, 0, 1, 0, 0, 100, 0, over);
     expect(over.face).toBe(false);

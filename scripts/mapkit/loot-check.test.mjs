@@ -46,6 +46,36 @@ describe('loot-check', () => {
     expect(r.warnings).toEqual([]);
   });
 
+  it('errs on a Hangar cost item no live map rolls and no vendor sells; warns on one a live map misses', () => {
+    const w = world();
+    w.items.set('core', loot('core', 'mythic', 900000));
+    w.items.set('gem', loot('gem', 'epic', 50000));
+    w.tables.get('big').items.push({ item: 'core', weight: 0 }, { item: 'gem', weight: 0 });
+    w.maps.push({ ...w.maps[0], id: 'n', itemRolls: new Map([['i0', 1]]) });
+    w.maps.push({ ...w.maps[0], id: 'tut', volume: false, itemRolls: new Map([['core', 1]]) });
+    w.hangar = [
+      {
+        id: 'grid',
+        levels: [
+          {
+            cost: [
+              { item: 'core', count: 1 },
+              { item: 'i1', count: 2 },
+            ],
+          },
+        ],
+      },
+    ];
+    const keep = { 'no-table': {}, 'never-rolled': { core: 'x', gem: 'x' } };
+    const r = checkLoot(w, keep, LIMITS);
+    expect(codes(r)).toEqual(['hangar-unobtainable']);
+    expect(r.warnings.filter((x) => x.code === 'hangar-off-map').map((x) => x.msg)).toEqual([
+      "i1: grid L1 needs it, but n can't roll it",
+    ]);
+    w.sold = new Map([['core', 'fence']]);
+    expect(codes(checkLoot(w, keep, LIMITS))).toEqual([]);
+  });
+
   it('errs on a loot item no table holds', () => {
     const w = world();
     w.items.set('lost', loot('lost', 'common', 500));

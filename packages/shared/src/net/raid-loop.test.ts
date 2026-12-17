@@ -224,6 +224,28 @@ describe('RaidLoop', () => {
     expect(mine.z).toBeCloseTo(me.z);
     expect(back.missed).toEqual([]);
   });
+
+  it('takes inputs from a reloaded page, whose seeds count from 1 again', () => {
+    const r = raid();
+    enter(r, 'a');
+    const a = r.begin().get('a')!.you;
+    for (let i = 1; i <= 200; i++) {
+      r.receive('a', { t: 'input', i: [input(i)] });
+      r.tick();
+    }
+    r.connection('a', false);
+    r.tick();
+    r.connection('a', true);
+    const me = r.sim.entities.find((e) => e.id === a)!;
+    const from = me.z;
+    let last = 0;
+    for (let i = 1; i <= 10; i++) {
+      r.receive('a', { t: 'input', i: [input(i, { moveY: 1 })] });
+      last = r.tick().get('a')!.a;
+    }
+    expect(me.z).not.toBeCloseTo(from);
+    expect(last).toBeLessThanOrEqual(10);
+  });
 });
 
 describe('what the raid server takes from a player (C16)', () => {

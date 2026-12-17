@@ -357,7 +357,7 @@ function moveOne(
     const round = m.round;
     setMag(items, item, m.n - 1, round);
     if (item.attachments && item === heldWeapon(c)) (item as WeaponState).reloading = 0;
-    stowRoundsFor(state, c, items, world, round, 1);
+    stowRoundsFor(state, c, items, world, p.mag!, round, 1);
     return true;
   }
   if (loadKind(state, c, items, p.mag!, p.from!, false, sight) !== 'load') return false;

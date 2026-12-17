@@ -566,6 +566,15 @@ function pickTower({ n, put, rail, stairRail }) {
   put('roll-cage', -32.6, -6.2, 'wh-pt-cage2-1', 0, l2);
   put('roll-cage', -29.3, 2.2, 'wh-pt-cage2-2', 90, l2);
   put('roll-cage', -19.4, -5.4, 'wh-pt-cage2-3', 0, l2);
+  // The tower's prize: now and then a microreactor on its skid in the top deck's aisle,
+  // between the jacks, where taking it means being seen from the floor and both stairs.
+  n.push({
+    type: 'lootSpawn',
+    id: 'wh-pt-reactor',
+    pos: [-26.0, l2, -2.0],
+    lootTable: 'reactor-freight',
+    chance: 0.03,
+  });
   // The first deck's belt ends over the spiral east of the tower: a hung belt over its
   // rail, above head height.
   put('conveyor-hung', -14.4, -2, 'wh-pt-hung-1', 0, l1 + 2.1);

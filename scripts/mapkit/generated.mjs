@@ -463,6 +463,23 @@ export async function writeGenerated({ file, map, by, root, argv, seed }) {
   const lines = formatScan(scan).split('\n');
   console.log(`${rel} fake cover: ${lines[0]}`);
   if (scan.rows.length && scan.rows.length <= 10) console.log(lines.slice(1).join('\n'));
+  // How the loot is spread (mapkit/loot-spread.mjs, loot-heatmap.mjs draws it): warnings
+  // against Port, a report, not a gate.
+  const [{ loadLoot }, spread] = await Promise.all([
+    import('./loot-math.mjs'),
+    import('./loot-spread.mjs'),
+  ]);
+  const ctx = await loadLoot();
+  const mine = spread.measureSpread(ctx, id, { raw: merged });
+  if (!mine) console.log(`${rel} loot spread: no loot yet`);
+  else {
+    const other = spread.compareTo(id);
+    const warn = spread.spreadWarnings(mine, other ? spread.measureSpread(ctx, other) : null);
+    console.log(
+      `${rel} loot spread: ${warn.length ? `${warn.length} warnings (node scripts/loot-heatmap.mjs ${id} draws it)` : 'no warnings'}`,
+    );
+    for (const w of warn) console.log(`  ${w}`);
+  }
   return { map: merged, rows };
 }
 

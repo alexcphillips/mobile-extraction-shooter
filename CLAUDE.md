@@ -15,6 +15,7 @@ Read only what the task needs. **Code and `content/` are the source of truth;** 
 - [docs/hangar.md](docs/hangar.md): the Hangar, the base between raids (modules and upgrades; crafting was removed for vendor barters).
 - [docs/coop.md](docs/coop.md): the multiplayer to-do (friends, party, the raid server on Cloudflare, matchmaking), in the same session format; also what Cloudflare's limits decide for us.
 - [docs/platforms.md](docs/platforms.md): the plan for installed apps (iOS, Android, Steam) from the same client, in the same session format; the notes and open questions behind it.
+- [docs/customization.md](docs/customization.md): the plan for choosing your character's look (face, hair, skin, outfit), in the same session format; examples for the user come first (LK-0), and the fairness rules a look must keep.
 
 ## Standing rules
 - **Run `node scripts/check.mjs` before handing work back.** It works out from the changed files which gates apply (overlap and fake-cover for a touched map, flicker for a touched prefab, docs-check, spelling, typecheck, quiet vitest), runs them and prints one table; fix what fails. When the tree holds other uncommitted work than the session's own, name the session's files with `--files`. `--plan` lists the gates without running them.

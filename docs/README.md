@@ -63,7 +63,7 @@ Each feature doc gets written in its own session: read the code for that feature
 - ☐ **content-pipeline**: formats, schemas, compile, bundling
 - ☐ **maps/<map>**: one per playable map, covering its layout intent and areas
   - ◐ [maps/port](features/maps/port.md): the six-party harbor map, built from the user's reference image
-  - ◐ [maps/calder](features/maps/calder.md): the five-party beginner map, an abandoned evacuation point in a business district (planned, not built)
+  - ◐ [maps/calder](features/maps/calder.md): the five-party city map beside Port, an abandoned evacuation point in a business district (planned, not built)
 
 ## Other docs (older format, to be trimmed)
 
@@ -76,6 +76,7 @@ These come from before this system. They are kept because no code holds what's i
 - [exteriors.md](exteriors.md): how to dress a building's outside to the bar, without changing how it plays.
 - [coop.md](coop.md): the multiplayer plan (PvP raids on Cloudflare).
 - [platforms.md](platforms.md): the plan for desktop (Steam) and phone apps.
+- [customization.md](customization.md): the plan for choosing your character's look (examples first).
 - [hangar.md](hangar.md): the Hangar plan. Partly stale (crafting was removed for barters).
 
 ## The archive

@@ -299,7 +299,7 @@ describe('found in raid', () => {
     markBrought(c);
     const mag = enemy.gear.primary1!.mag!;
     act({ type: 'unload', gun: { owner: body, slot: 'primary1', item: 'rifle' } });
-    const rounds = gearItems(c.gear).find((i) => i.item === 'round')!;
+    const rounds = gearItems(enemy.gear).find((i) => i.item === 'round')!;
     expect(rounds.count).toBe(mag);
     expect(rounds.brought).toBe(true);
   });
@@ -929,7 +929,7 @@ describe('looting', () => {
       }),
     ).toBe(true);
     expect(pack.items).toMatchObject([{ x: 2, y: 3, item: { item: 'scope' } }]);
-    // Off to a spot, then into what you carry; a part the gun no longer has is refused.
+    // Off to a spot, then with nowhere chosen; a part the gun no longer has is refused.
     const off = { type: 'detach', gun, slot: 'optic', part: 'scope' } as const;
     expect(act({ ...off, to: { owner: self, grid: 'backpack', x: 3, y: 3, rotated: false } })).toBe(
       false,
@@ -941,11 +941,12 @@ describe('looting', () => {
     expect(rifle.attachments.optic).toBeNull();
     expect(act({ ...off, to: null })).toBe(false);
     act({ type: 'attach', gun, from: { owner: self, grid: 'backpack', index: 1, item: 'scope' } });
+    equip(enemy, items, 'backpack', createItem(items, 'backpack'));
     expect(act({ ...off, to: null })).toBe(true);
-    // Into the backpack, beside the one already there: a 2×1 doesn't go in the pockets'
-    // 1×1 slots.
-    expect(countOf(c.gear.pockets, 'scope')).toBe(0);
-    expect(countOf(pack, 'scope')).toBe(2);
+    // Off the body's gun with nowhere chosen, it stays the body's, never yours: a 2×1
+    // doesn't go in the pockets' 1×1 slots, so into its backpack.
+    expect(countOf(pack, 'scope')).toBe(1);
+    expect(countOf(enemy.gear.backpack!.grid, 'scope')).toBe(1);
   });
 
   it('moves an attachment from one gun to another, swapping when it can', () => {
@@ -967,7 +968,7 @@ describe('looting', () => {
     expect(act({ type: 'attach', gun: myRifle, from: scope })).toBe(false);
     expect(act({ type: 'attach', gun: myRifle, from: { ...scope, gun: myRifle } })).toBe(false);
     // A real swap: your brake for their suppressor. Then the pistol's suppressor onto
-    // their rifle: the brake doesn't fit a pistol, so it goes in your pockets.
+    // their rifle: the brake doesn't fit a pistol, so it stays with the body.
     const more = new Map<string, ItemDef>(items);
     more.set('brake', {
       formatVersion: ITEM_FORMAT_VERSION,
@@ -1006,7 +1007,8 @@ describe('looting', () => {
       }),
     ).toBe(true);
     expect([pistol.attachments.muzzle, theirs.attachments.muzzle]).toEqual([null, 'suppressor']);
-    expect(countOf(c.gear.pockets, 'brake')).toBe(1);
+    expect(countOf(c.gear.pockets, 'brake')).toBe(0);
+    expect(countOf(enemy.gear.pockets, 'brake')).toBe(1);
   });
 
   it('moves a magazine between guns, stowing what the old one held or dropping it', () => {
@@ -1023,8 +1025,8 @@ describe('looting', () => {
       part: 'big-mag',
     } as const;
     const gun = { owner: self, slot: 'primary1', item: 'rifle' } as const;
-    // Their 20 extra rounds have nowhere to go with everything full: they're dropped.
-    const full = [c.gear.pockets, c.gear.backpack!.grid];
+    // Their 20 extra rounds stay theirs; with the body full, they're dropped.
+    const full = [c.gear.pockets, c.gear.backpack!.grid, enemy.gear.pockets];
     for (const g of full) while (addItem(items, g, { item: 'watch', count: 1 }) === 0);
     expect(act({ type: 'attach', gun, from })).toBe(true);
     expect([theirs.mag, mine.mag, mine.attachments.magazine]).toEqual([30, 30, 'big-mag']);
@@ -1130,7 +1132,25 @@ describe('looting', () => {
     expect(state.ground.map((g) => g.item.item).sort()).toEqual(['round', 'scope']);
   });
 
-  it("unloads a gun's rounds into what you carry, and a body's gun into yours", () => {
+  it("strips a body's gun into the body's gear, never yours", () => {
+    const { state, c, enemy, body, act } = setup();
+    equip(enemy, items, 'backpack', createItem(items, 'backpack'));
+    const rifle = enemy.gear.primary1 as WeaponState;
+    Object.assign(rifle.attachments, { optic: 'scope', muzzle: 'suppressor', magazine: 'big-mag' });
+    rifle.mag = 50;
+    expect(act({ type: 'strip', gun: { owner: body, slot: 'primary1', item: 'rifle' } })).toBe(
+      true,
+    );
+    expect(rifle.attachments).toEqual(noAttachments());
+    const theirs = gearItems(enemy.gear);
+    for (const id of ['scope', 'suppressor', 'big-mag'])
+      expect(theirs.filter((i) => i.item === id)).toHaveLength(1);
+    expect(theirs.filter((i) => i.item === 'round').reduce((n, i) => n + i.count, 0)).toBe(50);
+    expect(gearItems(c.gear).some((i) => i.item === 'round' || i.item === 'scope')).toBe(false);
+    expect(state.ground).toEqual([]);
+  });
+
+  it("unloads a gun's rounds into what you carry, and a body's gun into its own gear", () => {
     const { state, c, enemy, body, act } = setup();
     equip(c, items, 'primary1', createItem(items, 'rifle'));
     const rifle = c.gear.primary1 as WeaponState;
@@ -1142,12 +1162,13 @@ describe('looting', () => {
     expect(countOf(c.gear.pockets, 'round')).toBe(30);
     // Empty: nothing to do.
     expect(act({ type: 'unload', gun })).toBe(false);
-    // A dead body's gun, in reach: its rounds come to you.
+    // A dead body's gun, in reach: its rounds stay in its gear, not yours.
     expect(act({ type: 'unload', gun: { owner: body, slot: 'primary1', item: 'rifle' } })).toBe(
       true,
     );
     expect((enemy.gear.primary1 as WeaponState).mag).toBe(0);
-    expect(countOf(c.gear.pockets, 'round') + countOf(c.gear.backpack!.grid, 'round')).toBe(60);
+    expect(countOf(c.gear.pockets, 'round') + countOf(c.gear.backpack!.grid, 'round')).toBe(30);
+    expect(countOf(enemy.gear.pockets, 'round')).toBe(30);
     expect(state.ground).toEqual([]);
   });
 

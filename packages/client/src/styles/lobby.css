@@ -90,15 +90,14 @@
 /* Everything over the canvas lets drags through to it, except what's on it. */
 .lobby-top,
 .lobby-main,
-.lobby-party {
-  position: relative;
-  pointer-events: none;
+.lobby-top > *,
+.lobby-main > * {
+  pointer-events: auto;
 }
 
-.lobby-top > *,
-.lobby-main > *,
-.lobby-party > * {
-  pointer-events: auto;
+/* The gap between the nav and the loadout is the stage's: drags and taps go through. */
+.lobby-main > .raid-spacer {
+  pointer-events: none;
 }
 
 .lobby .lobby-icon {
@@ -262,8 +261,7 @@
   padding: 0 5px;
   border-radius: 9px;
   background: var(--new);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--new) 55%, transparent);
-  color: var(--text);
+  color: var(--well);
   font-size: var(--fs-label);
   font-weight: 800;
   letter-spacing: 0;
@@ -551,52 +549,107 @@
   }
 }
 
-/* The party, along the bottom under the character. */
-.lobby-party {
+/*
+ * The party on the stage: a tap area over each member's figure and the invite plinth, laid
+ * where the renderer says the figure is, with a tag on the plinth's front.
+ */
+.lobby .lobby-figure {
   position: absolute;
-  left: 50%;
-  bottom: max(14px, env(safe-area-inset-bottom));
-  display: flex;
-  gap: 6px;
-  margin: 0;
+  display: block;
   padding: 0;
-  list-style: none;
-  transform: translateX(-50%);
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
 }
 
-.lobby-party li {
+.lobby .lobby-figure:focus-visible {
+  outline: 1px solid var(--line-strong);
+}
+
+.lobby-figure-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border: 1px solid var(--line);
   border-radius: 2px;
   background: var(--panel-glass);
+  box-sizing: border-box;
+  /* --tag-max: the gap to its nearest neighbor, set by the stage. */
+  max-width: min(160px, var(--tag-max, 160px));
   font-size: var(--fs-meta);
   font-weight: 700;
   white-space: nowrap;
+  /* --nudge: set by the stage to keep it clear of the panels. */
+  transform: translateX(calc(-50% + var(--nudge, 0px)));
 }
 
-.lobby-party li span {
-  color: var(--accent);
+.lobby-figure-name {
+  overflow: hidden;
+  min-width: 0;
+  font-weight: 700;
+  text-overflow: ellipsis;
 }
 
-.lobby-party li i {
+.lobby-figure-tag i,
+.lobby-figure-tag > span {
+  flex: none;
+}
+
+.lobby-figure-tag i {
   color: var(--muted);
   font-style: normal;
   font-weight: 600;
 }
 
-.lobby-party li.ready {
+.lobby-figure.ready .lobby-figure-tag {
   border-color: color-mix(in srgb, var(--gain) 50%, var(--bg));
 }
 
-.lobby-party li.ready i {
+.lobby-figure.ready .lobby-figure-tag i {
   color: var(--gain);
 }
 
-.lobby-party li.away {
-  opacity: 0.55;
+/* The back row's tag sits over its head, so it never meets the front row's. */
+.lobby-figure.far .lobby-figure-tag {
+  top: 0;
+  bottom: auto;
+  transform: translate(calc(-50% + var(--nudge, 0px)), calc(-100% - 4px));
+}
+
+.lobby-figure.invite .lobby-figure-tag {
+  /* Raised off the plinth's front edge, so it reads as standing on it. Still inside the
+     button, so it taps as the invite. */
+  bottom: 18px;
+  color: var(--text-soft);
+}
+
+/* The invite's +, leading its tag. */
+.lobby-figure-plus {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: -4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--text);
+  font-size: var(--fs-body);
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .lobby-figure:hover .lobby-figure-tag {
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
 }
 
 .lobby .lobby-toast {

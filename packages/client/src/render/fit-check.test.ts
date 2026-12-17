@@ -53,6 +53,57 @@ describe('fit check', () => {
     expect(row!.cells[0]!.throughBy).toBe('head');
   });
 
+  it('finds hair standing out through the front of a shell that sits low', () => {
+    // The steel helmet's placeholder: a pot below the brow, centered behind the face, its
+    // 8 sides falling back from a front edge so the hair stands out on either side of it.
+    const pot = {
+      ...itemDef(items, 'combat-helmet'),
+      id: 'low-pot',
+      model: {
+        parts: [
+          {
+            type: 'cylinder' as const,
+            pos: [0, 1.719, 0] as [number, number, number],
+            radius: 0.138,
+            radiusTop: 0.113,
+            height: 0.118,
+            color: '#56603f',
+          },
+          {
+            type: 'cylinder' as const,
+            pos: [0, 1.793, 0] as [number, number, number],
+            radius: 0.113,
+            radiusTop: 0.059,
+            height: 0.035,
+            color: '#56603f',
+          },
+        ],
+      },
+    } as ItemDef;
+    const [, row] = fitCheck(
+      body,
+      skeleton,
+      { helmet: 'low-pot' },
+      plus(pot),
+      FIT_POSES.slice(0, 1),
+    );
+    expect(row!.cells[0]!.through).toBeGreaterThan(0);
+    expect(row!.cells[0]!.throughBy).toBe('head');
+  });
+
+  it('fits every helmet worn alone: no hair, brow or skull shows through it', () => {
+    // Placeholders awaiting their rebuild to the reference helmet (docs/props.md → Helmets);
+    // a helmet leaves this list when it is rebuilt, and the list goes when it's empty.
+    const helmets = [...items.values()].filter(
+      (d) => d.type === 'armor' && d.slot === 'helmet' && !d.hidesHead,
+    );
+    expect(helmets.length).toBeGreaterThanOrEqual(10);
+    for (const d of helmets) {
+      const [, row] = fitCheck(body, skeleton, { helmet: d.id }, items, FIT_POSES.slice(0, 1));
+      expect(row!.cells[0]!.through, `${d.id}: ${row!.cells[0]!.throughBy}`).toBeLessThan(0.001);
+    }
+  }, 90_000);
+
   it("fits CH-3's test kit: nothing shows through any piece in any test pose", () => {
     const rows = fitCheck(body, skeleton, FIT_KIT, items);
     expect(rows.map((r) => r.item)).toEqual([

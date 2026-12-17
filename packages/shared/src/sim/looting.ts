@@ -234,6 +234,8 @@ export type Target = GridSpot | Omit<InSlot, 'item'> | ToGround;
  *   a med (see updateMedUse). The stash does it at once, from anywhere (applyStash).
  * - unload: takes the rounds out of a gun, wherever it is, into what you carry. A
  *   reload in progress stops.
+ * - In a raid, what comes off a body's or a container's gun or magazine (an unload, a strip,
+ *   an attach or detach with nowhere chosen) stays theirs, never yours (keepWith).
  * - load (2026-10-30): a stack of rounds dropped on a gun that fires them (loadGun).
  *   Into a magazine (loose, or the one in a gun) it's a round at a time in a raid (MG-2,
  *   sim/packing.ts), and so is unloading one.
@@ -860,7 +862,7 @@ export function loadGun(
   delete gun.reloadByHand;
   if (round === weaponDef(items, gun.item).ammo) delete gun.loaded;
   else gun.loaded = round;
-  stowRounds({ state, c, items, world: world ?? null, stash: instant }, old, out);
+  stowRounds({ state, c, items, world: world ?? null, stash: instant }, old, out, gunRef);
   return true;
 }
 
@@ -1439,15 +1441,15 @@ function attachPart(ctx: Ctx, gunRef: ItemRef, fromRef: ItemRef, toSlot?: Attach
         placeAt(items, grid, out, g.x, g.y, g.rotated) ||
         placeAt(items, grid, out, g.x, g.y, !g.rotated) ||
         addItem(items, grid, out) === 0;
-      if (!placed) stowOrDrop(ctx, out);
+      if (!placed) keepWith(ctx, out, gunRef);
     }
     // Into the gun in your hands in a raid, it's out of action for as long as a reload.
     if (!ctx.stash && at.at === 'slot' && at.ch === c && at.slot === c.gear.hand)
       c.draw = Math.max(c.draw, weaponStats(items, gun, loadStats).reloadTime);
     return true;
   }
-  // A stock kit takes the foregrip's slot: that foregrip comes off into what c carries.
-  clearTaken(ctx, gun, def);
+  // A stock kit takes the foregrip's slot: that foregrip comes off (keepWith).
+  clearTaken(ctx, gun, def, gunRef);
   // What was on the gun goes where the new part was, else anywhere in that grid or carried.
   if (old !== null) {
     const oldPart = createItem(items, old);
@@ -1455,9 +1457,9 @@ function attachPart(ctx: Ctx, gunRef: ItemRef, fromRef: ItemRef, toSlot?: Attach
       placeAt(items, grid, oldPart, g.x, g.y, g.rotated) ||
       placeAt(items, grid, oldPart, g.x, g.y, !g.rotated) ||
       addItem(items, grid, oldPart) === 0;
-    if (!placed) stowOrDrop(ctx, oldPart);
+    if (!placed) keepWith(ctx, oldPart, gunRef);
   }
-  stowRounds(ctx, loadedAmmo(items, gun), attach(gun, items, def.id, slot));
+  stowRounds(ctx, loadedAmmo(items, gun), attach(gun, items, def.id, slot), gunRef);
   return true;
 }
 
@@ -1485,22 +1487,22 @@ function detachPart(
       return false;
     }
   } else {
-    stowOrDrop(ctx, loose);
+    keepWith(ctx, loose, gunRef);
   }
-  stowRounds(ctx, ammo, rounds);
+  stowRounds(ctx, ammo, rounds, gunRef);
   return true;
 }
 
 /**
  * Takes off what's in the slots a part takes as it goes on (slotsTakenBy: the foregrip
- * under a stock kit, AT-7b), into what c carries or onto the ground.
+ * under a stock kit, AT-7b), kept with the gun's owner (keepWith).
  */
-function clearTaken(ctx: Ctx, gun: WeaponState, def: AttachmentDef): void {
+function clearTaken(ctx: Ctx, gun: WeaponState, def: AttachmentDef, gunRef: ItemRef): void {
   for (const slot of slotsTakenBy(def)) {
     if (!gun.attachments[slot]) continue;
     const { part, rounds } = partOut(gun, ctx.items, slot);
-    stowOrDrop(ctx, cameOffGun(ctx.c, part));
-    stowRounds(ctx, loadedAmmo(ctx.items, gun), rounds);
+    keepWith(ctx, cameOffGun(ctx.c, part), gunRef);
+    stowRounds(ctx, loadedAmmo(ctx.items, gun), rounds, gunRef);
   }
 }
 
@@ -1527,18 +1529,18 @@ function movePart(ctx: Ctx, from: PartRef, toRef: ItemRef, toSlot?: AttachmentSl
     const theirs = old !== null ? partOut(b, items, slot).part : null;
     partIn(b, items, moving);
     if (theirs && swap) partIn(a, items, theirs);
-    else if (theirs) stowOrDrop(ctx, cameOffGun(ctx.c, theirs));
+    else if (theirs) keepWith(ctx, cameOffGun(ctx.c, theirs), toRef);
     return true;
   }
   // A stock kit swapping onto the first gun takes its foregrip off (AT-7b).
-  if (swap) clearTaken(ctx, a, attachmentDef(items, old));
+  if (swap) clearTaken(ctx, a, attachmentDef(items, old), from.gun);
   const outA = swap ? attach(a, items, old, from.slot) : detach(a, items, from.slot);
-  clearTaken(ctx, b, def);
+  clearTaken(ctx, b, def, toRef);
   const outB = attach(b, items, def.id, slot);
-  // What was on the second gun goes into what you carry if it can't go on the first.
-  if (old !== null && !swap) stowOrDrop(ctx, cameOffGun(ctx.c, createItem(items, old)));
-  stowRounds(ctx, loadedAmmo(items, a), outA);
-  stowRounds(ctx, loadedAmmo(items, b), outB);
+  // What was on the second gun stays with its owner if it can't go on the first.
+  if (old !== null && !swap) keepWith(ctx, cameOffGun(ctx.c, createItem(items, old)), toRef);
+  stowRounds(ctx, loadedAmmo(items, a), outA, from.gun);
+  stowRounds(ctx, loadedAmmo(items, b), outB, toRef);
   return true;
 }
 
@@ -1557,7 +1559,7 @@ function unload(ctx: Ctx, gunRef: ItemRef): boolean {
     if (n <= 0 || !round) return false;
     delete mag.mag;
     delete mag.loaded;
-    stowRounds(ctx, round, n);
+    stowRounds(ctx, round, n, gunRef);
     return true;
   }
   const gun = findGun(ctx, gunRef);
@@ -1565,7 +1567,7 @@ function unload(ctx: Ctx, gunRef: ItemRef): boolean {
   const n = gun.mag;
   gun.mag = 0;
   gun.reloading = 0;
-  stowRounds(ctx, loadedAmmo(ctx.items, gun), n);
+  stowRounds(ctx, loadedAmmo(ctx.items, gun), n, gunRef);
   return true;
 }
 
@@ -1577,10 +1579,11 @@ function strip(ctx: Ctx, gunRef: ItemRef): boolean {
   const slots = ATTACHMENT_SLOTS.filter((s) => gun.attachments[s] !== null);
   if (!slots.length && gun.mag <= 0) return false;
   const ammo = loadedAmmo(items, gun);
-  if (gun.mag > 0) bagOrDrop(ctx, cameOffGun(c, createItem(items, ammo, gun.mag)));
+  if (gun.mag > 0) keepWith(ctx, cameOffGun(c, createItem(items, ammo, gun.mag)), gunRef, bagOrDrop);
   gun.mag = 0;
   gun.reloading = 0;
-  for (const slot of slots) bagOrDrop(ctx, cameOffGun(c, partOut(gun, items, slot).part));
+  for (const slot of slots)
+    keepWith(ctx, cameOffGun(c, partOut(gun, items, slot).part), gunRef, bagOrDrop);
   return true;
 }
 
@@ -1593,7 +1596,6 @@ function bagOrDrop(ctx: Ctx, item: Item): void {
   if (left > 0) dropItem(ctx.state, ctx.c, item, ctx.world, ctx.items);
 }
 
-/** Rounds a gun handed back, into what c carries or else at its feet. */
 /** Takes n rounds off a stack c can reach (MG-2's packing); false if it isn't there. */
 export function takeRounds(
   state: SimState,
@@ -1609,18 +1611,45 @@ export function takeRounds(
   return true;
 }
 
-/** Puts n rounds into what c carries, or at its feet (MG-2's unloading). */
+/** Puts n rounds unloaded from the magazine at `from` back with its owner (see stowRounds). */
 export function stowRoundsFor(
   state: SimState,
   c: Character,
   items: ItemDb,
   world: CollisionWorld | null | undefined,
+  from: ItemRef,
   ammo: string,
   n: number,
 ): void {
-  stowRounds({ state, c, items, world: world ?? null, stash: false }, ammo, n);
+  stowRounds({ state, c, items, world: world ?? null, stash: false }, ammo, n, from);
 }
 
-function stowRounds(ctx: Ctx, ammo: string, n: number): void {
-  if (n > 0) stowOrDrop(ctx, cameOffGun(ctx.c, createItem(ctx.items, ammo, n)));
+/**
+ * Rounds out of a magazine go into what c carries, or at its feet. In a raid, with `from`
+ * (an unload, a strip, a part swapped, or rounds swapped for others), a body's or a loot
+ * container's rounds and parts stay theirs: the grid the gun or magazine lies in first,
+ * then a body's pockets, rig and backpack, never c's (the user's call, 2026-12-16). What
+ * doesn't fit is dropped at c's feet.
+ */
+function stowRounds(ctx: Ctx, ammo: string, n: number, from?: ItemRef): void {
+  if (n > 0) keepWith(ctx, cameOffGun(ctx.c, createItem(ctx.items, ammo, n)), from);
+}
+
+/**
+ * Puts what came off the gun or magazine at `from` (rounds, parts, a magazine) back with
+ * its owner, as stowRounds does; c's own, one on the ground, one with no `from`, and any
+ * between raids go to `own` (into what c carries by default).
+ */
+function keepWith(ctx: Ctx, item: Item, from?: ItemRef, own = stowOrDrop): void {
+  const owner = from?.owner;
+  if (ctx.stash || !owner || owner.kind === 'self' || owner.kind === 'ground') {
+    own(ctx, item);
+    return;
+  }
+  const body = owner.kind === 'body' ? ownerCharacter(ctx.state, ctx.c, owner, ctx.world) : null;
+  let left = item.count;
+  const grid = from && 'grid' in from ? gridOf(ctx.state, ctx.c, from, ctx.world) : null;
+  if (grid) left = addItem(ctx.items, grid, item);
+  if (left > 0 && body) left = stow(body, ctx.items, item);
+  if (left > 0) dropItem(ctx.state, ctx.c, item, ctx.world, ctx.items);
 }

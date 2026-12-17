@@ -145,6 +145,8 @@ export function bodyGeometry(
   held: readonly ModelShape[] | null = null,
   /** The held gun's fitted magazine: held[from, to), which rides the magazine bone (CH-6a). */
   mag: { from: number; to: number } | null = null,
+  /** What's carried but not held (carried-gear.ts), placed in the rest pose on its bone. */
+  carried: readonly { shapes: readonly ModelShape[]; bone: SkeletonBone }[] = [],
 ): THREE.BufferGeometry {
   const helmet = gear.helmet ? itemDef(items, gear.helmet) : null;
   const hidesHead = helmet?.type === 'armor' && !!helmet.hidesHead;
@@ -170,6 +172,7 @@ export function bodyGeometry(
           bone: w.bone ? skeleton.index[w.bone] : skeleton.mounts[MOUNT_OF[slot]],
         });
   }
+  for (const c of carried) pieces.push({ shapes: [...c.shapes], bone: skeleton.index[c.bone] });
   // A gun or knife in the hands rides the weapon bone, after the skeleton's (BodyMesh), so
   // the body and what it holds are one draw.
   // Its magazine rides its own bone, after the weapon's, so a reload can take it out.

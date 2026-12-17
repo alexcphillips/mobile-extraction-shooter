@@ -330,6 +330,23 @@ export interface PartyMember {
   online: boolean;
   /** Their PMC level, so the leader sees who is too low for a locked map (2026-11-11). */
   level: number;
+  /**
+   * Changes when their gear does, so the lobby fetches how they look (GET
+   * /api/party/looks) only then, not with every heartbeat. Empty with no profile.
+   */
+  look: string;
+}
+
+/** A party member's gear as the lobby draws them: wornGear, nothing packed. */
+export interface PartyLook {
+  id: string;
+  look: string;
+  gear: Gear;
+}
+
+/** GET /api/party/looks: how your party's members look, you included. */
+export interface PartyLooksResponse {
+  looks: PartyLook[];
 }
 
 export interface Party {
@@ -377,6 +394,8 @@ export interface PartyResponse {
   /** Your friends, and how many are online (in the menu or a raid, as FriendsResponse has it), for the menu's Friends button (UX-5). */
   friendCount: number;
   friendsOnline: number;
+  /** Friends you could invite now: in the menu, not in a raid and not in your party (the lobby's invite figure). */
+  friendsFree: number;
   /** Friend requests to you, not yet answered. */
   friendRequests: number;
   /** The raids that can't be started now, by id: switched off, or still being built. */

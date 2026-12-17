@@ -1130,7 +1130,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       killList: [...killList].reverse(),
       map: raid.name,
       ...(place ? { place } : {}),
-      kept: kept.filter((i) => !isQuestItem(i)),
+      // The knife is always yours: not listed as kept or brought out (the user's call).
+      kept: kept.filter((i) => !isQuestItem(i) && i !== player.gear.knife),
       lost: gearItems(player.gear).filter((i) => !kept.includes(i)),
       quests: [
         ...done.map((d) => ({ quest: d.quest.name, text: objectiveText(items, d.objective) })),
@@ -1600,7 +1601,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     // Out of your view (or gone from the raid): not drawn.
     showOthers();
     for (const o of others) o.body.tick(o.c);
-    if (guest?.lost && !ended) endRaid('mia', 'Lost the connection to the raid', now);
     // Redraw the raid screen when the inventory changed, and now and then for what's in
     // reach and what enemies took from their dead; more often while a med or repair is in
     // use, for its progress.
@@ -1621,6 +1621,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
               : 'From bleeding or a fall';
       endRaid('killed', killedBy ? `by a ${killedBy}` : how, now);
     }
+    // After the death check: the raid server closes a dead player's connection right after
+    // the tick that killed them, and both can land in one frame.
+    if (guest?.lost && !ended) endRaid('mia', 'Lost the connection to the raid', now);
     el.vitals.update(player, items, now);
     el.magCheck.update(player, items, now);
     el.raidHud.update(sim, player, ended !== null);

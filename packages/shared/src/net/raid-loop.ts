@@ -154,6 +154,12 @@ const INPUT_BURST = TICK_RATE;
  * socket is up; one a second, two saved, covers anything odd.
  */
 const SKIP_BURST = 2;
+/**
+ * How far behind the last seed taken a reconnecting player's first may be and still be a
+ * resend from the same page (a few messages of INPUTS_PER_MESSAGE): further, the page was
+ * reloaded and counts from 1 again. A second of ticks.
+ */
+const RESTARTED = TICK_RATE;
 /** How many of a player's recent delays (ticks from what they saw to using the input) are kept. */
 const LAG_WINDOW = 2 * TICK_RATE;
 /** A shot is judged no further back than the player's usual delay and this. */
@@ -490,12 +496,20 @@ export class RaidLoop {
       for (const raw of m.i.slice(-INPUTS_PER_MESSAGE)) {
         // Each input comes on both sockets, and in the next few messages too: take it once.
         const seed = (raw as { seed?: unknown } | null)?.seed;
-        if (typeof seed !== 'number' || seed <= s.newest) continue;
+        if (typeof seed !== 'number') continue;
+        // Back on a new socket from a reloaded page, which counts its seeds from 1 again:
+        // further behind than any resend of recent inputs, so it starts their count over.
+        // Without this every input is dropped until the new count passes the old one.
+        if (s.fresh && seed < s.newest - RESTARTED) {
+          s.newest = seed - 1;
+          s.used = s.newest;
+        }
+        if (seed <= s.newest) continue;
+        // No faster than the ticks, and no picking the seed (INPUT_BURST, SKIP_BURST).
         if (s.fresh) {
           s.fresh = false;
           s.newest = seed - 1;
         }
-        // No faster than the ticks, and no picking the seed (INPUT_BURST, SKIP_BURST).
         const skipped = seed - s.newest - 1;
         if (s.tokens < 1 || skipped > s.skips) continue;
         const i = cleanInput(raw);

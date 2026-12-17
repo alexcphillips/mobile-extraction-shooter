@@ -90,7 +90,7 @@ The design is [hangar.md](hangar.md). The material items and loot tables are the
 
 - 9 finished sessions.
 
-- [ ] **Re-evaluate where high-tier Hangar inputs come from** (the user's ask): check every upgrade input against hangar.md → Where required items come from (3+ tables, 2 maps, or sold), then place or swap. Known gaps: `microreactor` (no table placed: Power grid IV can't be built), `the-tempest` (one painting spot a map, rare), `pool-pump-impeller-assembly`, `wide-angle-lens` (1 table each), `industrial-air-duct-fan` (2 tables). `scripts/loot-report.mjs <map> --items <rarity>` shows what rolls where. **Read:** hangar.md → Where required items come from.
+- [ ] **Re-evaluate where high-tier Hangar inputs come from** (the user's ask): check every upgrade input against hangar.md → Where required items come from (3+ tables, 2 maps, or sold), then place or swap. Known gaps: `microreactor` (one loose spot, `reactor-freight` on Port's pick tower), `the-tempest` (one painting spot a map, rare), `pool-pump-impeller-assembly`, `wide-angle-lens` (1 table each), `industrial-air-duct-fan` (2 tables). `scripts/loot-report.mjs <map> --items <rarity>` shows what rolls where. **Read:** hangar.md → Where required items come from.
 
 - [ ] **Migrate old stashes before H4 ships**: stored pages and vaults are reshaped on load, but a full old stash could fail its check. Prod is no longer wiped (the user's call), so H4 ships with a migration and a test on a full old-format stash.
 
@@ -131,11 +131,12 @@ Loot buys something that happens in your next raid. The rules, and Manhunt's des
 - [ ] **OP-4. The board.** The module's card and page, operations as content, choosing one before a raid, the server taking the loot at deployment, Power grid unlocks, and Manhunt's squad kit and cost. Starting numbers: guns worth 60,000–80,000 with mostly epic gear, about 185,000 a member; the cost, 2 `portable-satcom` and 2 `radar-system-designs` (about 141,000).
 - [ ] **OP-5. The other events**, as OP-1 settles them. **Waits for** OP-1.
 
-## Calder, the new starter map (planned 2026-12-09 with the user)
-A five-party beginner map, a tier below Port: an abandoned evacuation point in a business district. Purpose, places and rules: [features/maps/calder.md](features/maps/calder.md). Every session re-runs the generator, passes the overlap check and reads `node scripts/map-report.mjs calder --compare port` before handing over.
+## Calder (planned 2026-12-09 with the user)
+A five-party city map beside Port, not below it: an abandoned evacuation point in a business district. Purpose, places and rules: [features/maps/calder.md](features/maps/calder.md). Every session re-runs the generator, passes the overlap check and reads `node scripts/map-report.mjs calder --compare port` before handing over.
 
 - 8 finished sessions (CA-1 to CA-7).
 - [ ] **CA-8. A room off the hotel's upstairs** *(the user's box, to brainstorm with the user first)*: a doorway in the upstairs north wall (`hotel-wall-9`) near x 204, into a big new room beyond it. Agree what the room is for: every room needs a reason, and its program mustn't repeat the hotel's other rooms, then build it in `calder-hotel.mjs`.
+- [ ] **CA-9. Rework the laundromat** *(the user's to-do)*. Once it's rebuilt, give it a resident scav like the inner ring's (a sector in `calder-ai.mjs`, its stops through its rooms).
 
 ## Map tools (planned 2026-11-12 with the user)
 Tools for building many maps together: faster loops, better-measured layouts, less repetition, fewer tokens. MK-1 to MK-6 are done. The rest land when a map session needs them. **Kit rule: a generator piece written once lives in its map script; written a second time, it moves to `scripts/mapkit/` with a sim test** (tech/editors.md → Map kit). Tool decisions go in tech/editors.md (editor and board) and level-design.md (the report's measures and yardsticks).
@@ -194,6 +195,8 @@ A side-by-side check found Port behind Calder, the newer map: it fails the voids
   - **Read:** level-design.md (the open-ground check); exteriors.md; `node scripts/map-report.mjs port --zone <area>` before and after.
 - [ ] **PQ-4. Open ground, waterfront and industrial.** Fuel Depot (the apron between the cold store and the tanks), Container Yard, Coast Guard, Cash Van, Trawler and Marina, the same way as PQ-3. A quay edge or the water side may stay open on purpose: record why.
 - [ ] **PQ-5. Draw cost.** Port's railings are hundreds of raw-box posts and bars spread across builders. Move them into one railing piece in `scripts/mapkit/` (the kit rule) that merges well, then measure triangles and draw calls in view again. Name the unnamed parts generators write (thousands on Port, a few on Calder) so the editor and the checks can point at them. This is PT-11's performance part; PT-11 keeps palette and finish.
+- [ ] **PQ-7. Replace the truckers' canteen** *(the user's call: it reads crude)*. Delete it from the truck yard (`canteen()` in `scripts/port-truckyard.mjs`, its `canteen-` loot in `scripts/port-loot.mjs`, its line in features/maps/port.md → the truck yard and the Truck Yard loot row) and fill its ground west of the loading bays with a different kind of prefab. First a plan sheet for the user: what goes there and why, checked against the map's other places (distinct identities) and keeping a way through where the canteen's two doors gave one. Place nothing until it's approved.
+  - **Read:** exteriors.md; props.md; `node scripts/map-report.mjs port --zone <truck yard>` before and after.
 - [ ] **PQ-6. The quality check, again.** Re-run the comparison on both maps and give the user one table against the baseline above: `map-overlaps`, `map-fake-cover`, `map-floating`, `map-voids`, `map-facings` and `coplanar-faces --maps` on both maps, plus `map-report calder --compare port` with Port's per-area rows. Use the same street-level and overhead shots as the first check (`map-shot.mjs`: Port over 330,260,520→330,0,200; Customs 240,2,140→200,2,95; Building Site 60,2,220→110,1,170; Substation 110,2,70→60,2,35; Fuel Depot from the air 250,45,60→290,0,140; Calder over 210,230,480→210,0,200; Pharmacy 90,2,140→64,2,111). Then settle with the user whether Port stays the only yardstick, and record the decision in level-design.md → Map report.
 
 ## Painkillers and injectors (planned 2026-11-12 with the user)
@@ -283,7 +286,8 @@ A short run, closed when done: a check that catches bad items and tables, then f
 ## UI rework (planned 2026-12-14 with the user)
 The aim: one house style across every screen (it reads as two games now: the main menu's style, and plain "Back"-button pages for vendors, market and hangar) and screens that work on a phone held sideways. System first, then screens, one at a time; never a big-bang rewrite. Every session checks its screens with the `look` skill on phone (`--phone`) and PC, before and after, and changes no game rules. The conventions live in [ui.md](ui.md); read it at the start of every session.
 
-- All sessions finished; the conventions are in [ui.md](ui.md).
+- Sessions UI-1 to UI-9 finished; the conventions are in [ui.md](ui.md).
+- [ ] **UI-10. Short names on item tiles.** Tiles should show a short name that fits, like `combat-helmet` showing "Summit", not its full name. Two causes: `ItemTile` (`packages/client/src/ui/kit/item-tile.tsx`) uses `shortName` only on 1-wide tiles, and many items have no `shortName`. Tiles show `shortName` always, at every size *(the user's call)*; the full name stays in the tooltip and inspect view. Give every item without one a `shortName` (a script that lists them; the user signs off on the names), and make `shortName` required in the item schema once all have one. Check stash, vendors, market and raid loot with `look` on phone and PC.
 
 ## Performance and size (planned 2026-12-14 with the user)
 Numbers first, then budgets, then tests that hold them, then the real devices' numbers. The raid server's cost per tick is coop.md's (C10's benchmark), not this section's. Budgets live in one JSON file the checks read; a new feature doc (features/performance.md, from the template) holds why each budget exists and what to do when one is broken, never the numbers.

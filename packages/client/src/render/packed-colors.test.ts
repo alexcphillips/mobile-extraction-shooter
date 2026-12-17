@@ -33,12 +33,12 @@ describe("the merged chunks' packed colors (PF-7)", () => {
   });
 
   it('splits a face with its bytes, each new vertex in the face color', () => {
-    const p = new Float32Array([0, 0, 0, 1, 0, 0, 0, 0, 1, 5, 0, 5, 6, 0, 5, 5, 0, 6]);
+    const p = new Float32Array([0, 0, 0, 4, 0, 0, 0, 0, 4, 5, 0, 5, 6, 0, 5, 5, 0, 6]);
     const c = new Uint8Array([10, 20, 30, 40, 10, 20, 30, 40, 10, 20, 30, 40]).slice();
     const all = new Uint8Array(24);
     all.set(c);
     all.set([1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4], 12);
-    const s = splitFaces(p, all, [0, 2], 4);
+    const s = splitFaces(p, all, [0, 4], 4)!;
     expect(s.col).toBeInstanceOf(Uint8Array);
     // 4 faces from the first, then the second as it was
     expect(s.col!.length).toBe((4 + 1) * 3 * 4);

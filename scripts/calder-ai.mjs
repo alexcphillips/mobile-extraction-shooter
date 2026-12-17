@@ -1,6 +1,6 @@
 // Calder's AI (CA-7), used by gen-calder.mjs: scavs at the places with their patrols, two
 // roamers on the avenues, the PMC squads and their points of interest in five areas
-// (docs/features/maps/calder.md → Enemies). Few, as it's the beginner map.
+// (docs/features/maps/calder.md → Enemies). A bit under Port's for its size, as its loot is.
 //
 // Map meters: x east, z south, y up (each spot's floor). The spawns come first in a sector's
 // stops, and every stop is reachable on the nav grid (scripts/mapkit/calder-ai.test.mjs).
@@ -52,7 +52,7 @@ export const SECTORS = [
   {
     id: 'bank',
     area: 'west',
-    chance: 0.7,
+    chance: 1,
     spawns: [
       [109, F, 158],
       [112, V, 149],
@@ -68,7 +68,7 @@ export const SECTORS = [
   {
     id: 'market',
     area: 'east',
-    chance: 0.7,
+    chance: 1,
     spawns: [
       [250, F, 102],
       [238, F, 110],
@@ -99,7 +99,7 @@ export const SECTORS = [
   {
     id: 'garage',
     area: 'south',
-    chance: 0.3,
+    chance: 0.7,
     spawns: [
       [114, F, 228],
       [122, U, 244],
@@ -114,7 +114,7 @@ export const SECTORS = [
   {
     id: 'pharmacy',
     area: 'west',
-    chance: 0.3,
+    chance: 0.6,
     spawns: [
       [63.5, F, 111],
       [62, F, 127],
@@ -129,7 +129,7 @@ export const SECTORS = [
   {
     id: 'gas',
     area: 'east',
-    chance: 0.3,
+    chance: 0.6,
     spawns: [
       [307, F, 57],
       [307, F, 40],
@@ -140,13 +140,40 @@ export const SECTORS = [
       [318, F, 60.5],
     ],
   },
+  // The inner ring round the hotel, offices and bank: a scav most raids that keeps to its
+  // own place (the user's call), round the shop floor and the rooms behind or above it.
+  {
+    id: 'grocery',
+    area: 'north',
+    chance: 0.7,
+    spawns: [[179, F, 55]],
+    stops: [
+      [179, F, 55],
+      [176, F, 45],
+      [185, F, 44],
+      [184, F, 57],
+      [175, U, 54],
+      [182, U, 45],
+    ],
+  },
+  {
+    id: 'liquor',
+    area: 'north',
+    chance: 0.7,
+    spawns: [[213, F, 57]],
+    stops: [
+      [213, F, 57],
+      [210, F, 47],
+      [224, F, 48],
+      [224, F, 62],
+      [210, F, 63],
+    ],
+  },
 ];
 
 /** Points of interest with no scav of their own: the PMCs' stops at the smaller places. */
 const STOPS = [
-  { id: 'grocery', area: 'north', spawns: [[179, F, 55]] },
   { id: 'laundromat', area: 'north', spawns: [[139, F, 64]] },
-  { id: 'liquor', area: 'north', spawns: [[213, F, 57]] },
   { id: 'phone', area: 'east', spawns: [[284, F, 187]] },
   { id: 'pawn', area: 'west', spawns: [[50, F, 190]] },
   { id: 'restaurant', area: 'south', spawns: [[222, F, 293]] },
@@ -154,9 +181,9 @@ const STOPS = [
 ];
 
 /** The places that hold a group; the rest keep one scav. */
-const GROUP_PLACES = new Set(['hotel', 'checkpoint']);
+const GROUP_PLACES = new Set(['hotel', 'office', 'checkpoint']);
 /** The chance in a raid of each scav between the places. */
-const BETWEEN_CHANCE = 0.25;
+const BETWEEN_CHANCE = 0.5;
 
 /** The avenues, a roamer each, clear of the spawns at their ends. */
 const ROAMS = [
@@ -181,7 +208,7 @@ export const CALDER_PMCS = {
   late: { squads: 3, from: 300, every: 180, floor: 2 },
 };
 /** Each scav slot fills at most this many times a raid. */
-export const CALDER_SCAV_PER_SLOT = 2;
+export const CALDER_SCAV_PER_SLOT = 3;
 /** The share of scav slots in at raid start; the rest come in waves. */
 export const CALDER_SCAV_START_SHARE = 0.7;
 

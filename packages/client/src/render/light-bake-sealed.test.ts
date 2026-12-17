@@ -125,15 +125,15 @@ describe('sealed faces (PF-6)', () => {
   });
 
   it('takes the sealed faces out of a split chunk, the rest kept in order', () => {
-    // Four faces before splitting; the second split into 2² = 4.
-    const tri = (y: number) => [0, y, 0, 1, y, 0, 0, y, 1];
+    // Four faces before splitting; the second cut on the 2 m grid into 4.
+    const tri = (y: number) => [0, y, 0, 4, y, 0, 0, y, 4];
     const p0 = new Float32Array([...tri(0), ...tri(1), ...tri(2), ...tri(3)]);
-    const s = splitFaces(p0, p0, [1, 2]);
+    const s = splitFaces(p0, p0, [1, 4])!;
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(s.pos, 3));
     const bake = new Uint8Array(s.pos.length / 3).map((_, i) => i);
     g.setAttribute('bake', new THREE.BufferAttribute(bake, 1, true));
-    const out = takeSealed(g, [1, 2], [{ box: [0, 0, 0, 1, 1, 1], runs: [1, 1, 3, 1] }]);
+    const out = takeSealed(g, [1, 4], [{ box: [0, 0, 0, 1, 1, 1], runs: [1, 1, 3, 1] }]);
     const heights = (geo: THREE.BufferGeometry) => {
       const p = geo.getAttribute('position');
       const ys: number[] = [];
@@ -149,15 +149,15 @@ describe('sealed faces (PF-6)', () => {
 
   it("keeps a chunk's detail mark on the same face through splits and sealed faces", () => {
     // Four faces; the detail starts at the fourth (vertex 9).
-    const tri = (y: number) => [0, y, 0, 1, y, 0, 0, y, 1];
+    const tri = (y: number) => [0, y, 0, 4, y, 0, 0, y, 4];
     const p0 = new Float32Array([...tri(0), ...tri(1), ...tri(2), ...tri(3)]);
-    const s = splitFaces(p0, p0, [1, 2]);
-    expect(splitMark(9, [1, 2])).toBe(18); // the second face became 4
-    expect(splitMark(3, [1, 2])).toBe(3); // splits at or after it don't move it
+    const s = splitFaces(p0, p0, [1, 4])!;
+    expect(splitMark(9, [1, 4])).toBe(18); // the second face became 4
+    expect(splitMark(3, [1, 4])).toBe(3); // splits at or after it don't move it
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(s.pos, 3));
-    g.userData.detail = splitMark(9, [1, 2]);
-    takeSealed(g, [1, 2], [{ box: [0, 0, 0, 1, 1, 1], runs: [1, 1] }]);
+    g.userData.detail = splitMark(9, [1, 4]);
+    takeSealed(g, [1, 4], [{ box: [0, 0, 0, 1, 1, 1], runs: [1, 1] }]);
     // Left: faces 0, 2, 3; the detail is still face 3, now the third.
     const p = g.getAttribute('position');
     expect(g.userData.detail).toBe(6);

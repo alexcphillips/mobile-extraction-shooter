@@ -415,7 +415,7 @@ function Results({
                   <p className="results-note">
                     {result.keptAll
                       ? 'You kept everything (admin cheat).'
-                      : 'What a death leaves you: your vault and knife.'}
+                      : 'What a death leaves you: your vault.'}
                   </p>
                 )}
                 <Tiles items={items} list={result.kept} empty="Nothing" />

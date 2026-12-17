@@ -1,6 +1,4 @@
 import {
-  MOVEMENT,
-  createHealth,
   itemDef,
   type Character,
   type CompiledMap,
@@ -8,9 +6,9 @@ import {
   type Item,
   type ItemDb,
 } from '@mes/shared';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { itemPortrait } from '../render/item-portrait';
-import { LobbyCharacter } from '../render/lobby-character';
+import { LobbyCharacter, type LobbyRect } from '../render/lobby-character';
 import { MapOverview } from './map-overview';
 import { IconButton } from './kit';
 import { Icon, type IconName } from './kit/icon';
@@ -33,69 +31,72 @@ export const ACCENT = { extraction: 0xe3a33a } as const;
 export { Icon, type IconName };
 
 // ---------------------------------------------------------------------------------------
-// The character on its plinth.
+// The character on its plinth (drawn as lobby-look.ts makes it).
+export { lobbyLook, standing } from './lobby-look';
 
-/** A character standing still, for the lobby to show in some gear. */
-function standing(gear: Character['gear']): Character {
-  return {
-    id: 1,
-    kind: 'character',
-    x: 0,
-    y: 0,
-    z: 0,
-    vx: 0,
-    vy: 0,
-    vz: 0,
-    yaw: 0,
-    pitch: 0,
-    mode: 'ground',
-    height: MOVEMENT.standHeight,
-    ladder: -1,
-    vaulting: null,
-    jumpHeld: false,
-    landingSpeed: 0,
-    health: createHealth(),
-    gear,
-    marked: false,
-    aim: 0,
-    draw: 0,
-    swing: 0,
-    using: null,
-    extracting: 0,
-    recoilPitch: 0,
-    recoilYaw: 0,
-    ai: null,
-  };
+
+/** A party member's or the invite's figure beside you, as the stage draws and labels it. */
+export interface StageFigure {
+  key: string;
+  /** Who stands on its plinth; null for a bare one. */
+  character: Character | null;
+  /** A dark stand-in (friends free to invite), not a lit body. */
+  silhouette: boolean;
+  /** The ring: ready (gain), not ready, or the invite plinth. */
+  ring: 'ready' | 'waiting' | 'invite';
+  /** The tag under the plinth. */
+  tag: ReactNode;
+  /** What tapping it does, for screen readers. */
+  label: string;
+  onClick: () => void;
 }
 
-/**
- * You as the lobby shows you: your gear as it is, but with something in your hands if
- * the slot in hand is empty (the first gun you carry, else the knife), as you'd go in.
- */
-export function lobbyLook(player: Character): Character {
-  const g = player.gear;
-  const hand =
-    g.hand !== 'knife' && !g[g.hand]
-      ? ((['primary1', 'primary2', 'sidearm'] as const).find((s) => g[s]) ?? 'knife')
-      : g.hand;
-  return standing({ ...g, hand });
-}
+/** The rings' colors: gain for ready (ui.md, Color roles), neutrals otherwise. */
+const RINGS: Record<StageFigure['ring'], number> = {
+  ready: 0x6fbf5a,
+  waiting: 0x5d6872,
+  invite: 0x3a4650,
+};
 
 export function CharacterStage({
   items,
   character,
   accent,
+  figures = [],
 }: {
   items: ItemDb;
   character: Character;
   accent: number;
+  figures?: readonly StageFigure[];
 }): ReactNode {
+  const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const view = useRef<LobbyCharacter | null>(null);
+  const [rects, setRects] = useState<readonly LobbyRect[]>([]);
+  // The figures last given to the view, so it's told only of changes.
+  const shown = useRef<readonly StageFigure[]>([]);
+  // The clear band in page pixels, for keeping tags out from under the panels.
+  const band = useRef({ left: 0, right: Infinity });
   useEffect(() => {
-    const v = new LobbyCharacter(canvasRef.current!, items, accent);
+    const v = new LobbyCharacter(canvasRef.current!, items, accent, (next) =>
+      setRects((was) => (JSON.stringify(was) === JSON.stringify(next) ? was : next)),
+    );
     view.current = v;
+    shown.current = [];
+    // The band the figures fit in: clear of the nav on the left and the loadout on the right.
+    const lobby = stageRef.current!.parentElement!;
+    const measure = (): void => {
+      const nav = lobby.querySelector('.lobby-nav')?.getBoundingClientRect();
+      const right = lobby.querySelector('.lobby-right')?.getBoundingClientRect();
+      const stage = stageRef.current!.getBoundingClientRect();
+      band.current = { left: nav?.right ?? stage.left, right: right?.left ?? stage.right };
+      v.setBand(band.current.left - stage.left, band.current.right - stage.left);
+    };
+    measure();
+    const watch = new ResizeObserver(measure);
+    watch.observe(lobby);
     return () => {
+      watch.disconnect();
       v.dispose();
       view.current = null;
     };
@@ -108,9 +109,91 @@ export function CharacterStage({
   useEffect(() => {
     view.current?.setAccent(accent);
   }, [accent]);
+  // Only what the 3D needs, so a tag's text changing doesn't redress anyone: passed on
+  // when a figure's key, character (by identity), stand-in or ring changes.
+  useEffect(() => {
+    const same = (a: StageFigure, b: StageFigure | undefined): boolean =>
+      !!b &&
+      a.key === b.key &&
+      a.character === b.character &&
+      a.silhouette === b.silhouette &&
+      a.ring === b.ring;
+    if (
+      view.current &&
+      (figures.length !== shown.current.length ||
+        figures.some((f, i) => !same(f, shown.current[i])))
+    ) {
+      view.current.setOthers(
+        figures.map((f) => ({
+          key: f.key,
+          character: f.character,
+          silhouette: f.silhouette,
+          ring: RINGS[f.ring],
+        })),
+      );
+      shown.current = figures;
+    }
+  });
+  // A tag that would reach under the nav or the loadout slides back into the band.
+  useLayoutEffect(() => {
+    for (const tag of stageRef.current!.querySelectorAll<HTMLElement>('.lobby-figure-tag')) {
+      const was = parseFloat(tag.style.getPropertyValue('--nudge')) || 0;
+      const r = tag.getBoundingClientRect();
+      const left = r.left - was;
+      const right = r.right - was;
+      const { left: l, right: rr } = band.current;
+      const nudge = left < l + 4 ? l + 4 - left : right > rr - 4 ? rr - 4 - right : 0;
+      tag.style.setProperty('--nudge', `${Math.round(nudge)}px`);
+    }
+  });
   return (
-    <div className="lobby-stage" aria-hidden="true">
-      <canvas ref={canvasRef} className="lobby-canvas" />
+    <div ref={stageRef} className="lobby-stage">
+      <canvas ref={canvasRef} className="lobby-canvas" aria-hidden="true" />
+      {figures.map((f) => {
+        const r = rects.find((x) => x.key === f.key);
+        if (!r) return null;
+        // A tag no wider than the gap to its nearest neighbor in its row, nor than fits
+        // centered inside the band, so tags never meet and never need nudging into each other.
+        const cx = r.x + r.w / 2;
+        const stageLeft = stageRef.current?.getBoundingClientRect().left ?? 0;
+        const edge = Math.min(
+          cx - (band.current.left - stageLeft),
+          band.current.right - stageLeft - cx,
+        );
+        const gap = Math.min(
+          2 * edge - 2,
+          ...rects.filter((o) => o !== r && o.far === r.far).map((o) => Math.abs(o.x + o.w / 2 - cx)),
+        );
+        return (
+          <button
+            key={f.key}
+            type="button"
+            className={`lobby-figure ${f.ring}${r.far ? ' far' : ''}`}
+            aria-label={f.label}
+            style={{
+              left: r.x,
+              top: r.y,
+              width: r.w,
+              height: r.h,
+              // Never below a short name's width, even if that overhangs a panel a little.
+              ['--tag-max' as string]: Number.isFinite(gap)
+                ? `${Math.max(72, Math.floor(gap - 6))}px`
+                : undefined,
+            }}
+            onClick={f.onClick}
+          >
+            <span className="lobby-figure-tag">
+              {/* The invite's + sits in its tag, on the plinth with its words. */}
+              {f.ring === 'invite' && (
+                <span className="lobby-figure-plus" aria-hidden="true">
+                  +
+                </span>
+              )}
+              {f.tag}
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -127,6 +210,8 @@ export interface NavItem {
   badge?: number;
   /** Shown but not ready yet: a lock and a "Soon" tag (the Hangar). */
   soon?: boolean;
+  /** Shown but not open to you yet: a lock and this tag ("PMC level 3"), and it can't be opened. */
+  locked?: string | null;
   disabled?: boolean;
   title?: string;
 }
@@ -138,16 +223,16 @@ export function LobbyNav({ items }: { items: readonly NavItem[] }): ReactNode {
         <button
           key={n.id}
           data-nav={n.id}
-          className={n.soon ? 'soon' : undefined}
-          disabled={n.disabled}
+          className={n.soon || n.locked ? 'soon' : undefined}
+          disabled={n.disabled || !!n.locked}
           title={n.title}
           onClick={n.onClick}
         >
           <Icon name={n.icon} />
           <span className="lobby-nav-label">{n.label}</span>
-          {n.soon && (
+          {(n.soon || n.locked) && (
             <span className="lobby-soon">
-              <Icon name="lock" size={11} /> Soon
+              <Icon name="lock" size={11} /> {n.locked || 'Soon'}
             </span>
           )}
           {!!n.badge && <b className="lobby-badge">{n.badge}</b>}
@@ -335,7 +420,7 @@ export interface DeployEntry {
   name: string;
   /** Under the name: "20 min", "Solo · endless". */
   line: string;
-  /** Beside the line: "starter". */
+  /** Beside the line, such as "new". */
   tags?: readonly string[] | undefined;
   /** Its spot on the region map; with every entry placed, the region map stands in for the list. */
   at?: { x: number; y: number } | undefined;

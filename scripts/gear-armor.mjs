@@ -14,8 +14,8 @@
 //
 // The room (rest pose, chest joint at 1.28): front plates to z −0.17, back to +0.15, 15 cm
 // out up by the armpits, the vertical edges rounded 5 cm (so a front face is about ±0.12
-// wide at −0.163); a cummerbund 1.17–1.32, 18 cm out. Nothing below 1.17 but the bare body,
-// so armor stops there. Above 1.45 is free: straps, collars, and shoulder pads, which ride
+// wide at −0.163); a cummerbund 1.07–1.29, 18 cm out. Nothing below 1.07 but the bare body,
+// so armor stops there. The builders draw from 1.18 up and `stretch` lowers it to LOW. Above 1.45 is free: straps, collars, and shoulder pads, which ride
 // the collarbones (group clavicleL/R; props.md → Worn gear). A rig's room is in front of
 // that: pouches to z −0.225 between 1.22 and 1.37, 16.5 cm out; side straps 19 cm out.
 import * as prettier from 'prettier';
@@ -907,11 +907,37 @@ function colorsOf(id, rig) {
   return [main, web];
 }
 
+/**
+ * Body armor reaches down to the thorax zone's lower edge (the user's call, 2026-12-16: it
+ * read as a strip across the chest). The builders draw it from 1.18 up; this stretches
+ * everything between there and HOLD up, about HOLD, so it starts at LOW, each look's rows,
+ * pouches and plates taller in proportion. Above HOLD (the plates' tops, straps, collars,
+ * pads) is left as built. Rigs keep their height: they sit high on the chest.
+ */
+const BUILT_LOW = 1.18;
+const LOW = 1.08;
+const HOLD = 1.4;
+const K = (HOLD - LOW) / (HOLD - BUILT_LOW);
+const sy = (y) => (y < HOLD ? r5(HOLD - (HOLD - y) * K) : y);
+function stretch(parts) {
+  return parts.map((p) => {
+    if (p.points) return { ...p, points: p.points.map(([x, y, z]) => [x, sy(y), z]) };
+    if (p.type !== 'box') return p;
+    // A box keeps its edges where the stretch puts them (a pitched box, its middle's scale).
+    const [x, y, z] = p.pos;
+    const h = p.size[1];
+    const lo = sy(y - h / 2);
+    const hi = sy(y + h / 2);
+    return { ...p, pos: v3([x, (lo + hi) / 2, z]), size: v3([p.size[0], hi - lo, p.size[2]]) };
+  });
+}
+
 let changed = 0;
 for (const { ids, build, colors, rig } of MODELS)
   for (const id of ids) {
     if (only && id !== only) continue;
-    if (await writeModel(item(id), { parts: build(...(colors ?? colorsOf(id, rig))) })) changed++;
+    const parts = build(...(colors ?? colorsOf(id, rig)));
+    if (await writeModel(item(id), { parts: rig ? parts : stretch(parts) })) changed++;
   }
 console.log(
   `${changed} item file(s) ${process.argv.includes('--dry') ? 'would change' : 'written'}`,

@@ -581,6 +581,18 @@ export function fitCheck(
                   depthIn(solid, v.x, v.y, v.z) >= 0,
               ),
           );
+          // Under the helmet's shell, seen from outside (the brow in the pocket above a mask's
+          // brow bar, behind the shell's front): the shell is open below, so the brow isn't
+          // inside it, but the shell stands between it and anyone looking.
+          if (!hidden && stack === 'head' && w.slot !== 'helmet' && s === bodyS) {
+            kv.set(v.x - headMiddle[0], v.y - headMiddle[1], v.z - headMiddle[2]).normalize();
+            hidden = worn.some(
+              (o) =>
+                o.slot === 'helmet' &&
+                o.mount === w.mount &&
+                o.solids.some((solid) => entry(solid, v.x, v.y, v.z, kv.x, kv.y, kv.z, 0.2) < 0.2),
+            );
+          }
           for (const k of kin) {
             if (hidden) break;
             kv.copy(v).applyMatrix4(k.to);
@@ -611,6 +623,22 @@ export function fitCheck(
             if (t >= first || entered < 0) continue;
             hit.copy(v).addScaledVector(nv, -t);
             if (outside(stack!, solid.planes.slice(entered, entered + 3), hit)) first = t;
+          }
+          // The head under head gear, probed again straight at the head's middle and past its
+          // own parts: hair or a brow standing out of a shell is a thin layer over the skull,
+          // so the probe along its normal stops at the skull before it meets the shell's face
+          // (the face below a rim goes in by the opening, an inside face, and is fine). Shells
+          // only: hair above a mask's brow bar is under the helmet, not out of the mask.
+          if (!hidden && w.slot === 'helmet' && s === bodyS) {
+            kv.set(headMiddle[0] - v.x, headMiddle[1] - v.y, headMiddle[2] - v.z);
+            const len = kv.length();
+            kv.divideScalar(len);
+            for (const solid of w.solids) {
+              const t = entry(solid, v.x, v.y, v.z, kv.x, kv.y, kv.z, len);
+              if (t >= first || entered < 0) continue;
+              hit.copy(v).addScaledVector(kv, t);
+              if (outside('head', solid.planes.slice(entered, entered + 3), hit)) first = t;
+            }
           }
           if (!hidden && first < Infinity && first > cell.through) {
             cell.through = first;

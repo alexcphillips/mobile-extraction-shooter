@@ -323,7 +323,7 @@ async function runGame(
   let me = prepared.me;
   const items = loadItems();
   const wanted = q.get('raid') ?? lastRaid();
-  // In the list's order (MT-2: the starter map first); the last one played is picked.
+  // In the list's order (MT-2); the last one played is picked.
   const raids = raidIds()
     .map((id) => loadRaid(id))
     .map((r) => ({

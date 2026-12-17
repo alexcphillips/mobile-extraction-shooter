@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "id": "reactor-freight",
+  "name": "Reactor freight (loose only)",
+  "rolls": [1, 1],
+  "items": [{ "item": "microreactor", "weight": 1 }]
+}

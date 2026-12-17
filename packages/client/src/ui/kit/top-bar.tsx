@@ -1,4 +1,4 @@
-import { levelProgress } from '@mes/shared';
+import { MARKET, levelProgress } from '@mes/shared';
 import type { ReactNode } from 'react';
 import { IconButton } from './button';
 import { Money } from './money';
@@ -40,6 +40,8 @@ export function TopBar({
   onLink: (to: QuickLink) => void;
 }): ReactNode {
   const { level } = levelProgress(xp);
+  // Below its level the market is shut, as the server refuses it (shared marketLocked).
+  const marketShut = level < MARKET.level;
   return (
     <header className="ui-topbar">
       <IconButton icon="back" label="Back" onClick={onBack} />
@@ -58,8 +60,11 @@ export function TopBar({
           <IconButton
             key={l.id}
             icon={l.id}
-            label={l.label}
+            label={
+              l.id === 'market' && marketShut ? `Market: needs PMC level ${MARKET.level}` : l.label
+            }
             on={l.id === current}
+            disabled={l.id === 'market' && marketShut}
             onClick={() => onLink(l.id)}
           />
         ))}

@@ -24,27 +24,139 @@
   min-width: 12em;
 }
 
-.party-count,
-.party-leader {
+.party-count {
   color: var(--muted);
+}
+
+.party-leader {
+  color: var(--text-soft);
+}
+
+/* The squad: a place for each of the party's size, two to a row. */
+.party-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.party .party-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.party button.party-slot {
+  cursor: pointer;
+}
+
+.party .party-slot.is-open {
+  border-color: var(--line-strong);
+  background: var(--raised-hi);
+}
+
+.party .party-slot.is-away {
+  opacity: 0.55;
+}
+
+.party .party-slot.is-free {
+  border-style: dashed;
+  background: transparent;
+  color: var(--text-soft);
+}
+
+.party-slot-plus {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px dashed var(--line-strong);
+  font-size: var(--fs-title);
+  font-weight: 800;
+}
+
+.party-slot-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.party-slot-name {
+  overflow: hidden;
+  font-size: var(--fs-body);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.party-slot-meta {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.party-slot-meta.party-ready {
+  color: var(--gain);
+}
+
+.party-invited {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .party button.party-slot:not(:disabled):hover {
+    border-color: var(--line-strong);
+  }
 }
 
 .party-ready {
   color: var(--gain);
 }
 
+/* A head with a muted count on its right: how many friends are offline. */
+.party-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.party-offline {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* The foot: leave on the left, manage friends on the right. */
 .party-buttons {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
   gap: 8px;
-  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
-.party-buttons .friends-note {
-  margin: 0 auto 0 0;
-}
 
 /* The drawer's body is the panel here: its rows run edge to edge. */
 .lobby-drawer .friends-list {

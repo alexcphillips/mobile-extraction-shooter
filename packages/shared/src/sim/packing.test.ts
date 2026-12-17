@@ -174,6 +174,29 @@ describe('loading and unloading a magazine in a raid', () => {
     expect(c.packing).toBeUndefined();
   });
 
+  it("a body's magazine unloads into the body's gear, never yours or the floor", () => {
+    const { state, c, rig, act, secs } = setup();
+    const e = spawnEnemy(state, world, 1, 0, 0, 0, { faction: 'scav' });
+    equip(e, items, 'rig', createItem(items, 'rig'));
+    const eGun = giveWeapon(e, items, 'smg');
+    e.health.dead = true;
+    const body: Owner = { kind: 'body', id: e.id };
+    const eRig = e.gear.rig!.grid;
+    addItem(items, eRig, mag(10));
+    act({ type: 'unload', gun: { owner: body, grid: 'rig', index: 0, item: 'smg-mag' } });
+    secs(PACKING.unloadPerRound * 10 + 0.01);
+    expect(eRig.items[0]!.item.mag).toBeUndefined();
+    expect(countOf(eRig, 'round')).toBe(10);
+    // The gun in its hands: into its pockets, rig or backpack.
+    eGun.mag = 6;
+    act({ type: 'unload', gun: { owner: body, slot: 'primary1', item: 'smg' } });
+    secs(PACKING.unloadPerRound * 6 + 0.01);
+    expect(eGun.mag).toBe(0);
+    expect(countOf(e.gear.pockets, 'round') + countOf(eRig, 'round')).toBe(16);
+    expect(countOf(c.gear.pockets, 'round') + countOf(rig, 'round')).toBe(0);
+    expect(state.ground).toHaveLength(0);
+  });
+
   it('a med stops it', () => {
     const { c, rig, act, tick } = setup();
     addItem(items, rig, mag(10));

@@ -2,6 +2,7 @@ import { Hono, type Context } from 'hono';
 import {
   levelOf,
   underLevel,
+  wornGear,
   SOCIAL,
   type Activity,
   type Device,
@@ -10,13 +11,15 @@ import {
   type FriendsResponse,
   type Party,
   type PartyInvite,
+  type PartyLook,
+  type PartyLooksResponse,
   type PartyMember,
   type PartyResponse,
 } from '@mes/shared';
 import type { AppEnv } from './auth';
 import { raidDef } from './content';
 import { body, fail, isObject } from './errors';
-import { playedToday } from './profiles';
+import { parseProfile, playedToday } from './profiles';
 import { regionOf } from './raid-rooms';
 import { closedRaids } from './raid-switches';
 
@@ -255,6 +258,20 @@ async function partyOf(db: Db, me: string): Promise<PartyRow | null> {
     .first<PartyRow>();
 }
 
+/**
+ * A short tag that changes with a member's stored gear (FNV-1a over its JSON), so the lobby
+ * refetches their look only when it changes. Packed items count too: a refetch then is
+ * cheap and rare.
+ */
+export function lookRev(gear: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < gear.length; i++) {
+    h ^= gear.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(36);
+}
+
 async function memberCount(db: Db, party: string): Promise<number> {
   const row = await db
     .prepare('SELECT count(*) AS n FROM party_members WHERE party_id = ?')
@@ -274,7 +291,8 @@ export async function partyResponse(
     const { results } = await db
       .prepare(
         `SELECT a.id, a.username, a.seen_at, a.device, m.ready,
-           json_extract(p.data, '$.xp') AS xp FROM party_members m
+           json_extract(p.data, '$.xp') AS xp, json_extract(p.data, '$.gear') AS gear
+         FROM party_members m
          JOIN accounts a ON a.id = m.account_id
          LEFT JOIN profiles p ON p.account_id = a.id
          WHERE m.party_id = ? ORDER BY m.joined_at`,
@@ -287,6 +305,7 @@ export async function partyResponse(
         device: string | null;
         ready: number;
         xp: number | null;
+        gear: string | null;
       }>();
     const members: PartyMember[] = results.map((m) => ({
       id: m.id,
@@ -295,6 +314,7 @@ export async function partyResponse(
       device: device(m.device),
       online: m.id === me || now - m.seen_at <= SOCIAL.onlineMs,
       level: levelOf(m.xp ?? 0),
+      look: m.gear ? lookRev(m.gear) : '',
     }));
     // The leader first; the rest in the order they joined.
     members.sort((a, b) => Number(b.id === row.leader) - Number(a.id === row.leader));
@@ -344,19 +364,35 @@ export async function partyResponse(
          count(CASE WHEN f.accepted_at IS NOT NULL AND (a.seen_at >= ? OR EXISTS (
            SELECT 1 FROM raids r WHERE r.account_id = a.id AND r.ended_at IS NULL
              AND r.started_at > ?)) THEN 1 END) AS online,
+         count(CASE WHEN f.accepted_at IS NOT NULL AND a.seen_at >= ? AND NOT EXISTS (
+           SELECT 1 FROM raids r WHERE r.account_id = a.id AND r.ended_at IS NULL
+             AND r.started_at > ?) AND NOT EXISTS (
+           SELECT 1 FROM party_members pm WHERE pm.account_id = a.id AND pm.party_id IS ?)
+           THEN 1 END) AS free,
          count(CASE WHEN f.accepted_at IS NULL AND f.to_account = ? THEN 1 END) AS requests
        FROM friends f
        JOIN accounts a ON a.id = CASE WHEN f.from_account = ? THEN f.to_account
          ELSE f.from_account END
        WHERE f.from_account = ? OR f.to_account = ?`,
     )
-    .bind(now - SOCIAL.onlineMs, now - SOCIAL.raidMs, me, me, me, me)
-    .first<{ friends: number; online: number; requests: number }>();
+    .bind(
+      now - SOCIAL.onlineMs,
+      now - SOCIAL.raidMs,
+      now - SOCIAL.onlineMs,
+      now - SOCIAL.raidMs,
+      row?.id ?? null,
+      me,
+      me,
+      me,
+      me,
+    )
+    .first<{ friends: number; online: number; free: number; requests: number }>();
   return {
     party,
     invites,
     friendCount: friends?.friends ?? 0,
     friendsOnline: friends?.online ?? 0,
+    friendsFree: friends?.free ?? 0,
     friendRequests: friends?.requests ?? 0,
   };
 }
@@ -456,6 +492,34 @@ export const party = new Hono<AppEnv>();
 party.get('/', async (c) => {
   await dropAway(c.env.DB, c.var.account);
   return reply(c);
+});
+
+/** How your party's members look: their gear with nothing packed (wornGear). */
+party.get('/looks', async (c) => {
+  const db = c.env.DB;
+  const row = await partyOf(db, c.var.account);
+  if (!row) return c.json<PartyLooksResponse>({ looks: [] });
+  const { results } = await db
+    .prepare(
+      `SELECT m.account_id AS id, p.data, json_extract(p.data, '$.gear') AS raw
+       FROM party_members m
+       JOIN profiles p ON p.account_id = m.account_id WHERE m.party_id = ?`,
+    )
+    .bind(row.id)
+    .all<{ id: string; data: string; raw: string | null }>();
+  const looks: PartyLook[] = [];
+  for (const r of results) {
+    if (!r.raw) continue;
+    let gear;
+    try {
+      gear = wornGear(parseProfile(r.data).gear);
+    } catch {
+      continue; // A profile that won't load: they show as the stand-in.
+    }
+    // Tagged from the same text as the heartbeat's, so the two agree.
+    looks.push({ id: r.id, look: lookRev(r.raw), gear });
+  }
+  return c.json<PartyLooksResponse>({ looks });
 });
 
 /** Makes a party with you leading (for its invite link), or replies with yours. */

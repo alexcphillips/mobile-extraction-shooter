@@ -15,6 +15,8 @@ export {
   type PartyInviteRequest,
   type PartyJoinRequest,
   type PartyKickRequest,
+  type PartyLook,
+  type PartyLooksResponse,
   type PartyMember,
   type PartyRaidRequest,
   type PartyReadyRequest,
@@ -183,6 +185,7 @@ export {
   type LootTables,
 } from './sim/loot-roll';
 export { oneOfPicks, rollEnemySpawns } from './sim/spawn-roll';
+export { mapItemRates, markerRolls, tablePicks, type MarkerRolls } from './loot-rates';
 export {
   SCAV_WAVES,
   startEnemies,
@@ -251,6 +254,7 @@ export {
   switchHand,
   takeAmmo,
   unequip,
+  wornGear,
   type ContainerState,
   type Gear,
   type GearSlot,

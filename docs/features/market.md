@@ -5,7 +5,7 @@ A player market after Tarkov's flea market: players list items for money and buy
 ## Rules
 
 ### Who and what
-- Listing and buying need the market's level. Anyone can browse.
+- The market opens at its level (the user's call): below it, its menu tile and quick link show a lock naming the level and don't open. The server refuses listing and buying below it; browsing isn't a server check, as it gives nothing away.
 - Only items found in raid can be listed, whole stacks, empty and unloaded. Quest items and money never.
 - A bought item is never found in raid, so it can't be relisted. An item that comes back to its seller keeps its mark.
 - The asking price is never under what a vendor pays for the item. The fee is paid when listing and isn't refunded.

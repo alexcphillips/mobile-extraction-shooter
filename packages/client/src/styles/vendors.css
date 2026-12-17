@@ -354,7 +354,7 @@
 
 .trader-pill.new {
   background: var(--new);
-  color: var(--text);
+  color: var(--well);
 }
 
 /* The hub: a card per trader, progress first (UI-6); a phone scrolls them sideways. */

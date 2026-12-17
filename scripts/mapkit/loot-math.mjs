@@ -29,22 +29,10 @@ export async function loadLoot() {
   const kinds = new Map(contentDir('loot-containers').map((c) => [c.id, c]));
   const blends = new Map(contentDir('loot-blends').map((b) => [b.id, b]));
   const enemies = new Map(contentDir('enemies').map((e) => [e.id, e]));
-  /** Each table's items as [item, chance of a pick, mean count]. */
-  const picks = new Map();
-  for (const [id, t] of tables) {
-    // a table's empty weight takes its share of the picks
-    const tot = t.items.reduce((s, e) => s + e.weight, t.empty ?? 0);
-    picks.set(
-      id,
-      t.items.map((e) => [
-        e.item,
-        e.weight / tot,
-        items.get(e.item)?.type === 'weapon' || !e.count ? 1 : mean(e.count),
-      ]),
-    );
-  }
-  const compile = (mapId) => {
-    const raw = readContent(`maps/${mapId}.json`);
+  /** Each table's items as [item, chance of a pick, mean count] (shared/loot-rates.ts). */
+  const picks = new Map([...tables].map(([id, t]) => [id, lib.tablePicks(t, items)]));
+  /** A map compiled from content/maps, or from `raw` (a generator's map before it's written). */
+  const compile = (mapId, raw = readContent(`maps/${mapId}.json`)) => {
     if (!raw) throw new Error(`no map content/maps/${mapId}.json`);
     return lib.compileMap(
       lib.loadById(lib.MAP_FORMAT, { [`content/maps/${mapId}.json`]: raw }).get(mapId),
@@ -63,48 +51,6 @@ export async function loadLoot() {
 export function mapLoot(ctx, map) {
   const { lib, items, tables, kinds, blends, picks } = ctx;
   const value = (i) => i.value ?? i.price ?? 0;
-  const table = (id) => {
-    const t = tables.get(id);
-    if (!t) throw new Error(`no loot table '${id}'`);
-    return t;
-  };
-  /** The odds that a container is there at all: an option of a `oneOf` copy by its weight. */
-  const oneOfShare = (m) => {
-    if (!m.rolled) return 1;
-    const all = map.markers.filter((o) => o.rolled?.of === m.rolled.of);
-    return m.rolled.weight / all.reduce((s, o) => s + o.rolled.weight, m.rolled.empty);
-  };
-  const groups = new Map();
-  for (const m of map.markers)
-    if (m.type === 'lootSpawn' && m.oneOf !== undefined) {
-      if (!groups.has(m.oneOf)) groups.set(m.oneOf, new Set());
-      groups.get(m.oneOf).add(m.unit ?? m.id);
-    }
-  /** A marker's tables as [table, rolls it makes on it on average]. */
-  const rollsOf = (m) => {
-    if (m.type === 'lootContainer') {
-      const mix = lib.containerMix(m, kinds, blends);
-      if (!mix) return [];
-      const opts = Object.entries(mix.tables);
-      const sum = opts.reduce((s, [, w]) => s + w, 0);
-      const there = oneOfShare(m);
-      const all = sum + (mix.empty ?? 0);
-      if (!mix.each) return opts.map(([t, w]) => [t, ((there * w) / all) * mean(table(t).rolls)]);
-      // with `each`: the rolls of a table picked without the empty weight, then a pick per item
-      const n = opts.reduce((s, [t, w]) => s + (w / sum) * mean(table(t).rolls), 0);
-      return opts.map(([t, w]) => [t, (there * n * w) / all]);
-    }
-    let p = m.chance ?? 1;
-    if (m.oneOf !== undefined) {
-      const units = groups.get(m.oneOf).size;
-      p *= Math.min(map.lootGroups?.[m.oneOf]?.pick ?? 1, units) / units;
-    }
-    const mix = lib.spotMix(m, blends);
-    const opts = Object.entries(mix.tables);
-    const all = opts.reduce((s, [, w]) => s + w, 0) + (mix.empty ?? 0);
-    return opts.map(([t, w]) => [t, (p * w) / all]);
-  };
-
   const byItem = new Map();
   const byTable = new Map();
   const byPlace = new Map();
@@ -119,9 +65,8 @@ export function mapLoot(ctx, map) {
     to.get(k)[where] += v;
   };
   const placeOf = (id) => (id.startsWith('#') ? '(unnamed)' : id.split('-')[0]);
-  for (const m of map.markers) {
-    if (m.type !== 'lootContainer' && m.type !== 'lootSpawn') continue;
-    const where = m.type === 'lootContainer' ? 'cont' : 'loose';
+  // what each container and spot rolls: the game's own math (shared/loot-rates.ts)
+  for (const { marker: m, where, rolls } of lib.markerRolls(map, kinds, blends, tables)) {
     if (where === 'cont') containers++;
     else spots++;
     const place = placeOf(m.id);
@@ -133,7 +78,7 @@ export function mapLoot(ctx, map) {
     if (kind && !byKind.has(kind)) byKind.set(kind, new Map());
     const M = [m.id, place, 0, 0, 0];
     const seen = new Set();
-    for (const [t, r] of rollsOf(m)) {
+    for (const [t, r] of rolls) {
       add(byTable, t, where, r);
       for (const [item, p, count] of picks.get(t)) {
         const i = items.get(item);

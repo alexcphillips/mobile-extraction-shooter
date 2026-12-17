@@ -85,7 +85,7 @@ export function startBodySheet(
     antialias: true,
     preserveDrawingBuffer: true,
   });
-  renderer.setPixelRatio(1);
+  renderer.setPixelRatio(window.devicePixelRatio); // body-sheet.mjs --scale sets it
   renderer.setSize(width, height, false);
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x9fb4c4);

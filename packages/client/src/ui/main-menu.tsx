@@ -1,5 +1,7 @@
 import {
   applyStash,
+  createGear,
+  SOCIAL,
   itemDef,
   itemSize,
   sortGrid,
@@ -15,6 +17,8 @@ import {
   type Item,
   type ItemDb,
   type ItemRef,
+  type Character,
+  type Party,
   type PartyResponse,
   type ProfileResponse,
   BOARDS,
@@ -43,7 +47,14 @@ import { formatMoney } from './money';
 import { createRoot } from 'react-dom/client';
 import { AccountError, call } from '../account';
 import { applySimCheats, readCheats } from '../admin-cheats';
-import { PartyWatch, joinParty, pickPartyRaid, setReady, startPartyRaid } from '../social';
+import {
+  PartyWatch,
+  fetchPartyLooks,
+  joinParty,
+  pickPartyRaid,
+  setReady,
+  startPartyRaid,
+} from '../social';
 import { settings } from '../settings';
 import { StashSaver } from '../stash';
 import { AdminPage } from './admin-page';
@@ -62,7 +73,9 @@ import {
   LobbyNav,
   ModeList,
   lobbyLook,
+  standing,
   type ModeCard,
+  type StageFigure,
   type NavItem,
 } from './lobby';
 import { overviewMap } from './map-overview';
@@ -84,6 +97,7 @@ import { CategoryIcon } from './category-icons';
 import { questCounts, questsLine } from './quests-page';
 import { VendorsPage } from './vendors-page';
 import { MarketPage } from './market-page';
+import { DeployLoot } from './deploy-loot';
 import { HangarPage } from './hangar-page';
 import { TopBar, type PageBar } from './kit';
 import { hangarLine } from './hangar-text';
@@ -96,7 +110,7 @@ export interface RaidChoice {
   duration: number;
   /** Its map's id in content/maps, for the deploy screen's overview. */
   map: string;
-  /** Shown on its entry: "starter". */
+  /** Shown on its entry, such as "new". */
   tags?: string[] | undefined;
   /** The PMC level it unlocks at; left out, open from the start. */
   minLevel?: number | undefined;
@@ -342,6 +356,13 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
 
   // The lobby's drawers and the deploy screen (2026-11-09).
   const [sheet, setSheet] = useState<null | 'deploy' | 'modes' | 'party'>(null);
+  // A member tapped on the stage: the party drawer opens on them.
+  const [partyFocus, setPartyFocus] = useState<string | null>(null);
+  const openParty = (focus: string | null = null): void => {
+    setPartyFocus(focus);
+    setSheet('party');
+  };
+  const looks = usePartyLooks(party, me.username);
   // You as the lobby shows you, afresh each time you come back from another page.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const look = useMemo(() => lobbyLook(stash.player), [stash, page]);
@@ -637,10 +658,12 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       label: 'Market',
       icon: 'market',
       badge: marketWaiting,
+      // Locked below its level, as the server refuses it (shared marketLocked).
+      locked: levelOf(me.profile.xp) < MARKET.level ? `PMC level ${MARKET.level}` : null,
       title: marketWaiting
         ? 'Sales and returns waiting to collect'
         : levelOf(me.profile.xp) < MARKET.level
-          ? `Opens at level ${MARKET.level}`
+          ? `Needs PMC level ${MARKET.level}`
           : 'Buy from and sell to other players',
       onClick: () => setPage('market'),
     },
@@ -686,6 +709,41 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   // The vault and knife survive a death, so only the rest is at risk.
   const atRisk = gearWorth(opts.items, me.profile.gear, false);
 
+  // The party beside you on the stage, then a plinth for inviting while there's room.
+  const figures: StageFigure[] = (party?.members ?? [])
+    .filter((m) => m.username !== me.username)
+    .map((m) => ({
+      key: m.id,
+      character: looks.get(m.id) ?? null,
+      silhouette: false,
+      ring: m.ready ? 'ready' : 'waiting',
+      // Ready shows on the ring and as a tick; not ready is the gray ring alone.
+      tag: (
+        <>
+          {m.id === party!.leader && <span title="Leader">★</span>}
+          <b className="lobby-figure-name">{m.username}</b>
+          {m.ready ? <i>✓</i> : !m.online && <i>away</i>}
+        </>
+      ),
+      label: `${m.username}: ${m.ready ? 'ready' : m.online ? 'not ready' : 'away'}. Open the party`,
+      onClick: () => openParty(m.id),
+    }));
+  const freeFriends = partyRes?.friendsFree ?? 0;
+  if ((party?.members.length ?? 1) < SOCIAL.maxParty) {
+    const tag = freeFriends
+      ? `${freeFriends} friend${freeFriends === 1 ? '' : 's'} online`
+      : 'Invite';
+    figures.push({
+      key: 'invite',
+      character: freeFriends ? STAND_IN : null,
+      silhouette: true,
+      ring: 'invite',
+      tag,
+      label: `${tag}. Invite to your party`,
+      onClick: () => openParty(),
+    });
+  }
+
   const top = (
     <header className="lobby-top">
       <button
@@ -720,18 +778,6 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     </header>
   );
 
-  const members = party && together && (
-    <ul className="lobby-party" aria-label="Party">
-      {party.members.map((m) => (
-        <li key={m.id} className={`${m.ready ? 'ready' : ''}${m.online ? '' : ' away'}`}>
-          {m.id === party.leader && <span title="Leader">★</span>}
-          {m.username}
-          <i>{m.ready ? '✓' : m.online ? '…' : 'away'}</i>
-        </li>
-      ))}
-    </ul>
-  );
-
   // The card over Deploy: your loadout.
   const side = (
     <LoadoutCard
@@ -745,6 +791,10 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   const deployLine = raid ? `${raid.name} · ${Math.round(raid.duration / 60)} min` : 'No maps';
 
   let deploy: ReactNode = null;
+  // not a hook: the menu returns early above for its other pages (map-loot.ts caches the rates)
+  const deployMaps = opts.raids
+    .filter((r) => !r.dev)
+    .map((r) => ({ id: r.id, map: r.map, name: r.name }));
   if (sheet === 'deploy' && raid) {
     const map = overviewMap(raid.map);
     const squads = map?.pmcs?.squads ?? null;
@@ -782,6 +832,13 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
             <Fact icon="squad" label="At risk">
               {formatMoney(atRisk)}
             </Fact>
+            <DeployLoot
+              mapId={raid.id}
+              maps={deployMaps}
+              items={opts.items}
+              profile={me.profile}
+              hangar={opts.hangar}
+            />
             <p className="lobby-legend">
               <i className="fixed" /> Always open <i className="maybe" /> Some raids
             </p>
@@ -801,7 +858,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
 
   return (
     <div className="menu lobby">
-      <CharacterStage items={opts.items} character={look} accent={accent} />
+      <CharacterStage items={opts.items} character={look} accent={accent} figures={figures} />
       {top}
       <div className="lobby-main">
         <LobbyNav items={nav} />
@@ -813,7 +870,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
             <button
               className={`lobby-chip lobby-party-button${together ? ' active' : ''}`}
               aria-label="Party"
-              onClick={() => setSheet('party')}
+              onClick={() => openParty()}
             >
               <Icon name="party" size={20} />
               <span>{party ? `${party.members.length}` : 'Party'}</span>
@@ -834,7 +891,6 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           </button>
         </div>
       </div>
-      {members}
       {notice && (
         <button className="lobby-toast" onClick={() => setNotice(null)}>
           {notice}
@@ -855,6 +911,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         <Drawer side="right" title="Party" onClose={() => setSheet(null)}>
           <PartyStrip
             party={partyRes}
+            focus={partyFocus}
             me={me.username}
             onParty={setPartyRes}
             onNotice={setNotice}
@@ -864,6 +921,50 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       )}
     </div>
   );
+}
+
+/** The invite plinth's dark figure: no gear, empty hands. */
+const STAND_IN = standing(createGear(false));
+
+/**
+ * How the other members look, by account id, for the stage: fetched once when someone
+ * joins and again when a member's look tag changes, not with every heartbeat.
+ */
+function usePartyLooks(party: Party | null, me: string): ReadonlyMap<string, Character> {
+  const [looks, setLooks] = useState<{ tags: Map<string, string>; chars: Map<string, Character> }>(
+    () => ({ tags: new Map(), chars: new Map() }),
+  );
+  const others = (party?.members ?? []).filter((m) => m.username !== me);
+  const want = others.map((m) => `${m.id}:${m.look}`).join(',');
+  useEffect(() => {
+    if (!others.length || others.every((m) => !m.look || looks.tags.get(m.id) === m.look)) return;
+    let live = true;
+    fetchPartyLooks().then(
+      ({ looks: got }) => {
+        if (!live) return;
+        setLooks((was) => {
+          const tags = new Map(was.tags);
+          const chars = new Map(was.chars);
+          for (const l of got) {
+            if (tags.get(l.id) === l.look) continue;
+            tags.set(l.id, l.look);
+            chars.set(l.id, lobbyLook(standing(l.gear)));
+          }
+          return { tags, chars };
+        });
+      },
+      (err: unknown) => {
+        // Not worth a notice: they stand on a bare plinth until the next change.
+        if (!(err instanceof AccountError)) throw err;
+      },
+    );
+    return () => {
+      live = false;
+    };
+    // Keyed by who's in the party and how they look, not the party object.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [want]);
+  return looks.chars;
 }
 
 /** The Friends button's line: who's online, from the menu's heartbeat (UX-5). */

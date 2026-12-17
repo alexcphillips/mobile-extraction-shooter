@@ -1,13 +1,13 @@
 # Calder
 
-The beginner map, a tier below Port: a few blocks of a city's business district that the army fenced off as an evacuation point, then left with its supplies still inside. It must be quick to learn (a new player knows its streets after a few raids), hold five parties, and give each place its own kind of loot, so where you go depends on what you're after.
+A smaller map beside Port, not below it: a few blocks of a city's business district that the army fenced off as an evacuation point, then left with its supplies still inside. It must be quick to learn (its streets known after a few raids), hold five parties, and give each place its own kind of loot, so where you go depends on what you're after.
 
 ## Rules
 
 ### Role and tier
 
-- **The starter map** *(user's call)*: below Port, gentle on new players. Beginner in layout only, smaller and simpler, not in loot: its rates sit near Port's for its size (`rarity-targets` in the loot-check keep file). Few enemies, and high-value rooms that reward learning the map. Higher-tier settings (hospital, airport, casino resort, a Voltex campus) stay off it.
-- **Our own district** *(user's call)*. It fills the role a small beginner city map plays in the genre, but its streets, buildings, landmarks and story are ours. No single corporation's tower at its heart.
+- **No beginner map, no tier below Port** *(user's call)*. Calder is smaller and simpler to learn, so it rolls less loot in all than Port, but only a bit less for its size, never far worse: a Hangar level or quest item should be a fair chase on either map. What sets it apart is different loot (offices, a hotel, shops and an aid depot against Port's industry), so the map you pick depends on what you're after. Its rates sit near Port's for its size (`rarity-targets` in the loot-check keep file); check Hangar items with `node scripts/hangar-difficulty.mjs`. High-value rooms reward learning the map. Higher-tier settings (hospital, airport, casino resort, a Voltex campus) stay off it.
+- **Our own district** *(user's call)*. It fills the role a small city map plays in the genre, but its streets, buildings, landmarks and story are ours. No single corporation's tower at its heart.
 - **Built-up, little terrain** *(user's call)*: streets, plazas, buildings. No woods, no mall.
 
 ### Size and parties
@@ -105,7 +105,8 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 
 ### Enemies
 
-- **Few** (Claude's call, for the beginner map): no boss, a pair of scavs at the hotel and at the checkpoint, one at the other big places, and at the smaller ones only some raids. Two roam the avenues, some raids.
+- **Scavs a bit under Port's for its size** *(user's call: Calder is only a bit worse than Port, never far worse)*: no boss; a pair at each co-main landmark (hotel and offices) and at the checkpoint, one at the other big places. The inner ring of smaller places round them (the garage, grocery and liquor store) each has a scav most raids that keeps to its own place, patrolling its rooms, so the center's second places are never dead for long *(user's call)*; the pharmacy and gas station one some raids, the other edge places none, and none at the laundromat until it's reworked. Two roam the avenues, some raids. Measure against Port per area, slots and refills both, before changing it.
+- **No more squads than Port's for its size** *(Claude's call)*: per area they already match, and Calder's short sightlines put a sixth or seventh party on top of the five player parties.
 - **Four PMC squads, one at each spawn players don't use**, each with its own area, and a few late ones.
 - A change to a place's rooms needs its scavs' stops checked: `scripts/mapkit/calder-ai.test.mjs` fails on one the AI can't reach.
 
@@ -121,7 +122,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 
 ## Decisions
 
-- **Mixed offices, Voltex as a tenant, not its headquarters** *(user's call)*. Voltex is the top-end electronics brand; a Voltex building on the beginner map would put top-tier loot in front of new players. A Voltex campus can be its own higher-tier map later, so its name is only inside its wing, never on the building.
+- **Mixed offices, Voltex as a tenant, not its headquarters** *(user's call)*. Voltex is the top-end electronics brand; a Voltex headquarters would make Calder a top-electronics map rather than an office district. A Voltex campus can be its own higher-tier map later, so its name is only inside its wing, never on the building.
 - **Two co-main landmarks, hotel and offices, on opposite sides of the plaza** *(user's call)*: two anchors to fight over instead of one.
 - **The bus lot is small** *(user's call)*: it shares its block with other buildings, so it isn't a big open field.
 - **Major places in the center, minor ones round them, the edge kept clear**: five parties need more than a handful of places to spread over, and spawns stay clear of the big places.
@@ -132,7 +133,7 @@ The beginner map, a tier below Port: a few blocks of a city's business district 
 
 ## Where it lives
 
-- Content: `content/maps/calder.json` and its raid `content/raids/calder.json` (the starter map, listed before Port).
+- Content: `content/maps/calder.json` and its raid `content/raids/calder.json` (listed before Port).
 - Plan: `scripts/calder-plan.mjs` holds the layout as data (streets, blocks, places and their ways in, gates, extracts, line breakers); `scripts/calder-plan-sheet.mjs` draws it for review. The generator builds from the same module, so a change to the plan is made there first.
 - Hotel: `scripts/calder-hotel.mjs` (its own module, called by the generator): its rooms, stairs, furniture, court and tower.
 - Offices and garage: `scripts/calder-office.mjs` and `scripts/calder-garage.mjs` (the bridge is the garage's; both read its `DECK` and `BRIDGE`).

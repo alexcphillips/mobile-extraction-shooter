@@ -11,6 +11,7 @@ import {
   bakeThings,
   encodeBake,
   Shading,
+  gridPieces,
   splitFaces,
   StandingLight,
 } from './light-bake';
@@ -141,17 +142,15 @@ describe('what moves takes the darkness where it stands (LT-2b)', () => {
 });
 
 describe('splitting a face (LT-2)', () => {
-  it('covers the face exactly with rows² triangles wound as it was', () => {
-    const face = [0, 0, 0, 4, 0, 0, 0, 0, -4]; // up-facing: (b - a) × (c - a) points +y
+  it('cuts a face on the world grid, covering it exactly, wound as it was', () => {
+    const face = [1, 0, 1, 9, 0, 1, 1, 0, -7]; // up-facing: (b - a) × (c - a) points +y
     const col = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5];
-    const { pos, col: c } = splitFaces(
-      [...face, ...face.map((v) => v + 10)],
-      [...col, ...col],
-      [0, 3],
-    );
-    expect(pos.length / 9).toBe(9 + 1);
+    const pieces = gridPieces(face, 0, null);
+    const split = splitFaces([...face, ...face.map((v) => v + 10)], [...col, ...col], [0, pieces]);
+    const { pos, col: c } = split!;
+    expect(pos.length / 9).toBe(pieces + 1);
     let area = 0;
-    for (let t = 0; t < 9 * 9; t += 9) {
+    for (let t = 0; t < 9 * pieces; t += 9) {
       const bx = pos[t + 3]! - pos[t]!,
         bz = pos[t + 5]! - pos[t + 2]!;
       const cx = pos[t + 6]! - pos[t]!,
@@ -159,11 +158,35 @@ describe('splitting a face (LT-2)', () => {
       const ny = bz * cx - bx * cz;
       expect(ny).toBeGreaterThan(0);
       area += ny / 2;
+      // every piece inside one cell of the world's grid (2 m on a face this size)
+      const xs = [pos[t]! / 2, pos[t + 3]! / 2, pos[t + 6]! / 2];
+      const zs = [pos[t + 2]! / 2, pos[t + 5]! / 2, pos[t + 8]! / 2];
+      expect(Math.floor(Math.min(...xs) + 1e-6)).toBe(Math.ceil(Math.max(...xs) - 1e-6) - 1);
+      expect(Math.floor(Math.min(...zs) + 1e-6)).toBe(Math.ceil(Math.max(...zs) - 1e-6) - 1);
     }
-    expect(area).toBeCloseTo(8, 6);
+    expect(area).toBeCloseTo(32, 5);
     // the face after it, untouched, last
-    expect([...pos.slice(81)]).toEqual(face.map((v) => v + 10));
+    expect([...pos.slice(9 * pieces)]).toEqual(face.map((v) => v + 10));
     expect(c!.every((v) => v === 0.5)).toBe(true);
+  });
+
+  it('refuses a listed count the cut does not give', () => {
+    const face = [0, 0, 0, 4, 0, 0, 0, 0, -4];
+    expect(splitFaces(face, null, [0, gridPieces(face, 0, null) + 1])).toBeNull();
+  });
+
+  it('cuts a long sliver across its length, not into thinner slivers', () => {
+    // the street fan: 14 m long, 2 m wide at its end
+    const face = [0, 0, 0, -14, 0, 2, -14, 0, 0];
+    let longest = 0;
+    const pos = splitFaces(face, null, [0, gridPieces(face, 0, null)])!.pos;
+    for (let t = 0; t < pos.length; t += 9)
+      for (let k = 0; k < 9; k += 3) {
+        const a = k,
+          b = (k + 3) % 9;
+        longest = Math.max(longest, Math.hypot(pos[t + a]! - pos[t + b]!, pos[t + a + 2]! - pos[t + b + 2]!));
+      }
+    expect(longest).toBeLessThan(3); // a 2 m cell's diagonal
   });
 });
 

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { SOCIAL, xpForLevel, type FriendsResponse, type PartyResponse } from '@mes/shared';
+import {
+  SOCIAL,
+  xpForLevel,
+  type FriendsResponse,
+  type PartyLooksResponse,
+  type PartyResponse,
+} from '@mes/shared';
 import { testEnv } from './test/d1';
 import { TestClient } from './test/client';
 
@@ -124,10 +130,40 @@ describe('friends', () => {
     await json(dee!, 'POST', '/presence', { device: 'pc' });
     seen = await json<PartyResponse>(ana!, 'POST', '/presence', { device: 'pc' });
     expect(seen).toMatchObject({ friendCount: 2, friendsOnline: 2, friendRequests: 1 });
+    // Only bob could be invited now: cas is in a raid.
+    expect(seen.friendsFree).toBe(1);
+  });
+
+  it("doesn't count a friend already in your party as free to invite", async () => {
+    const [ana, bob] = await players('ana', 'bob');
+    await befriend(ana!, bob!, 'bob');
+    await json(bob!, 'POST', '/presence', { device: 'pc' });
+    expect((await partyOf(ana!)).friendsFree).toBe(1);
+    const { party } = await json<PartyResponse>(ana!, 'POST', '/party');
+    await json(bob!, 'POST', '/party/join', { code: party!.code });
+    expect((await partyOf(ana!)).friendsFree).toBe(0);
   });
 });
 
 describe('the party', () => {
+  it("sends members' looks with nothing packed, tagged as the heartbeat tags them", async () => {
+    const [ana, bob] = await players('ana', 'bob');
+    for (const c of [ana!, bob!]) await c.ok('GET', '/profile');
+    const { party } = await json<PartyResponse>(ana!, 'POST', '/party');
+    const joined = await json<PartyResponse>(bob!, 'POST', '/party/join', { code: party!.code });
+    const { looks } = await json<PartyLooksResponse>(bob!, 'GET', '/party/looks');
+    expect(looks).toHaveLength(2);
+    for (const m of joined.party!.members) {
+      const look = looks.find((l) => l.id === m.id)!;
+      expect(m.look).not.toBe('');
+      expect(look.look).toBe(m.look);
+      expect(look.gear.pockets.items).toEqual([]);
+      expect(look.gear.vault).toBeNull();
+    }
+    await json(ana!, 'POST', '/party/leave');
+    expect((await json<PartyLooksResponse>(ana!, 'GET', '/party/looks')).looks).toEqual([]);
+  });
+
   it('invites a friend, who accepts and sees the same party', async () => {
     const [ana, bob] = await players('ana', 'bob');
     const bobId = await befriend(ana!, bob!, 'bob');

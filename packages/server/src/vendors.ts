@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { GEAR_SLOTS, MAX_SELL, buyOffer, sellItems, type ItemRef, type Owner } from '@mes/shared';
+import { GEAR_SLOTS, MAX_SELL, buyOffer, sellItems, type BagRef, type ItemRef, type Owner } from '@mes/shared';
 import type { AppEnv } from './auth';
 import { loadItems, vendorDef } from './content';
 import { body, fail, isObject } from './errors';
@@ -24,6 +24,25 @@ function parseOwner(raw: unknown): Owner | null {
   return null;
 }
 
+/** The deepest bag in a bag a ref may name. */
+const BAG_DEPTH = 8;
+
+/**
+ * The bag a grid ref is inside (a bag on a stash page or in the backpack, at any depth), or
+ * undefined for none; null if it's malformed.
+ */
+function parseBag(raw: unknown, depth = 0): BagRef | undefined | null {
+  if (raw === undefined) return undefined;
+  if (depth >= BAG_DEPTH || !isObject(raw)) return null;
+  if (typeof raw.item !== 'string' || !Number.isInteger(raw.index) || (raw.index as number) < 0)
+    return null;
+  const inside = parseBag(raw.inside, depth + 1);
+  if (inside === null) return null;
+  const bag: BagRef = { index: raw.index as number, item: raw.item };
+  if (inside) bag.inside = inside;
+  return bag;
+}
+
 /** An item's place in the gear or stash, or null if it's malformed. */
 export function parseRef(raw: unknown): ItemRef | null {
   if (!isObject(raw) || typeof raw.item !== 'string') return null;
@@ -31,13 +50,18 @@ export function parseRef(raw: unknown): ItemRef | null {
   if (!owner) return null;
   if (typeof raw.slot === 'string' && SLOTS.has(raw.slot))
     return { owner, slot: raw.slot as (typeof GEAR_SLOTS)[number], item: raw.item };
-  if (typeof raw.grid === 'string' && GRIDS.has(raw.grid) && Number.isInteger(raw.index))
+  if (typeof raw.grid === 'string' && GRIDS.has(raw.grid) && Number.isInteger(raw.index)) {
+    // An item in a bag: without where the bag is, it would be looked for on the page itself.
+    const inside = parseBag(raw.inside);
+    if (inside === null) return null;
     return {
       owner,
       grid: raw.grid as 'pockets',
       index: raw.index as number,
       item: raw.item,
+      ...(inside ? { inside } : {}),
     };
+  }
   return null;
 }
 

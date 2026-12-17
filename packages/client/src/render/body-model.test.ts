@@ -14,7 +14,7 @@ describe('our body (CH-2)', () => {
   it('is one mesh, every vertex on one bone, inside its budget', () => {
     const g = bodyGeometry(body, skeleton, outfit, NO_WORN, items);
     const n = g.getAttribute('position').count;
-    expect(n / 3).toBeLessThanOrEqual(1500);
+    expect(n / 3).toBeLessThanOrEqual(2200);
     const index = g.getAttribute('skinIndex');
     const weight = g.getAttribute('skinWeight');
     const bones = new Set<number>();

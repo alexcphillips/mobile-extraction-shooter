@@ -197694,6 +197694,13 @@
               "id": "wh-pt-cage2-3"
             },
             {
+              "type": "lootSpawn",
+              "id": "wh-pt-reactor",
+              "pos": [-26, 6.4, -2],
+              "lootTable": "reactor-freight",
+              "chance": 0.03
+            },
+            {
               "type": "prefab",
               "prefab": "conveyor-hung",
               "pos": [-14.4, 5.3, -2],

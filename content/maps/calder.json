@@ -1937,7 +1937,7 @@
   },
   "hearingScale": 0.6,
   "scavStartShare": 0.7,
-  "scavPerSlot": 2,
+  "scavPerSlot": 3,
   "pmcs": {
     "count": [4, 6],
     "squads": 4,
@@ -2196,7 +2196,8 @@
               "enemy": "scav",
               "patrol": "pt-office",
               "oneOf": "calder-office",
-              "radius": 1.5
+              "radius": 1.5,
+              "group": 2
             },
             {
               "type": "enemySpawn",
@@ -2206,7 +2207,8 @@
               "enemy": "scav",
               "patrol": "pt-office",
               "oneOf": "calder-office",
-              "radius": 1.5
+              "radius": 1.5,
+              "group": 2
             },
             {
               "type": "patrol",
@@ -2228,8 +2230,7 @@
               "enemy": "scav",
               "patrol": "pt-bank",
               "oneOf": "calder-bank",
-              "radius": 1.5,
-              "chance": 0.7
+              "radius": 1.5
             },
             {
               "type": "enemySpawn",
@@ -2239,8 +2240,7 @@
               "enemy": "scav",
               "patrol": "pt-bank",
               "oneOf": "calder-bank",
-              "radius": 1.5,
-              "chance": 0.7
+              "radius": 1.5
             },
             {
               "type": "patrol",
@@ -2262,8 +2262,7 @@
               "enemy": "scav",
               "patrol": "pt-market",
               "oneOf": "calder-market",
-              "radius": 1.5,
-              "chance": 0.7
+              "radius": 1.5
             },
             {
               "type": "enemySpawn",
@@ -2273,8 +2272,7 @@
               "enemy": "scav",
               "patrol": "pt-market",
               "oneOf": "calder-market",
-              "radius": 1.5,
-              "chance": 0.7
+              "radius": 1.5
             },
             {
               "type": "patrol",
@@ -2329,7 +2327,7 @@
               "patrol": "pt-garage",
               "oneOf": "calder-garage",
               "radius": 1.5,
-              "chance": 0.3
+              "chance": 0.7
             },
             {
               "type": "enemySpawn",
@@ -2340,7 +2338,7 @@
               "patrol": "pt-garage",
               "oneOf": "calder-garage",
               "radius": 1.5,
-              "chance": 0.3
+              "chance": 0.7
             },
             {
               "type": "patrol",
@@ -2362,7 +2360,7 @@
               "patrol": "pt-pharmacy",
               "oneOf": "calder-pharmacy",
               "radius": 1.5,
-              "chance": 0.3
+              "chance": 0.6
             },
             {
               "type": "enemySpawn",
@@ -2373,7 +2371,7 @@
               "patrol": "pt-pharmacy",
               "oneOf": "calder-pharmacy",
               "radius": 1.5,
-              "chance": 0.3
+              "chance": 0.6
             },
             {
               "type": "patrol",
@@ -2394,7 +2392,7 @@
               "patrol": "pt-gas",
               "oneOf": "calder-gas",
               "radius": 1.5,
-              "chance": 0.3
+              "chance": 0.6
             },
             {
               "type": "enemySpawn",
@@ -2405,7 +2403,54 @@
               "patrol": "pt-gas",
               "oneOf": "calder-gas",
               "radius": 1.5,
-              "chance": 0.3
+              "chance": 0.6
+            },
+            {
+              "type": "patrol",
+              "id": "pt-grocery",
+              "points": [
+                { "pos": [179, 0.15, 55], "wait": 4, "radius": 1.5 },
+                { "pos": [176, 0.15, 45], "wait": 4, "radius": 1.5 },
+                { "pos": [185, 0.15, 44], "wait": 4, "radius": 1.5 },
+                { "pos": [184, 0.15, 57], "wait": 4, "radius": 1.5 },
+                { "pos": [175, 3.75, 54], "wait": 4, "radius": 1.5 },
+                { "pos": [182, 3.75, 45], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-grocery-1",
+              "pos": [179, 0.15, 55],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-grocery",
+              "oneOf": "calder-grocery",
+              "radius": 1.5,
+              "chance": 0.7
+            },
+            {
+              "type": "patrol",
+              "id": "pt-liquor",
+              "points": [
+                { "pos": [213, 0.15, 57], "wait": 4, "radius": 1.5 },
+                { "pos": [210, 0.15, 47], "wait": 4, "radius": 1.5 },
+                { "pos": [224, 0.15, 48], "wait": 4, "radius": 1.5 },
+                { "pos": [224, 0.15, 62], "wait": 4, "radius": 1.5 },
+                { "pos": [210, 0.15, 63], "wait": 4, "radius": 1.5 }
+              ],
+              "loop": true
+            },
+            {
+              "type": "enemySpawn",
+              "id": "scav-liquor-1",
+              "pos": [213, 0.15, 57],
+              "yaw": 0,
+              "enemy": "scav",
+              "patrol": "pt-liquor",
+              "oneOf": "calder-liquor",
+              "radius": 1.5,
+              "chance": 0.7
             }
           ]
         },
@@ -2436,7 +2481,7 @@
               "enemy": "scav",
               "patrol": "pt-avenue-1",
               "radius": 2,
-              "chance": 0.25
+              "chance": 0.5
             },
             {
               "type": "patrol",
@@ -2459,7 +2504,7 @@
               "enemy": "scav",
               "patrol": "pt-avenue-2",
               "radius": 2,
-              "chance": 0.25
+              "chance": 0.5
             }
           ]
         },
@@ -2607,16 +2652,16 @@
             },
             {
               "type": "poi",
-              "id": "poi-laundromat-1",
-              "pos": [139, 0.15, 64],
+              "id": "poi-liquor-1",
+              "pos": [213, 0.15, 57],
               "kind": "loot",
               "radius": 10,
               "area": "north"
             },
             {
               "type": "poi",
-              "id": "poi-liquor-1",
-              "pos": [213, 0.15, 57],
+              "id": "poi-laundromat-1",
+              "pos": [139, 0.15, 64],
               "kind": "loot",
               "radius": 10,
               "area": "north"
@@ -95889,16 +95934,16 @@
       "terrain": "828019747223",
       "hearingScale": "fbccebab4a05",
       "scavStartShare": "7177575ab526",
-      "scavPerSlot": "da4b9237bacc",
+      "scavPerSlot": "77de68daecd8",
       "pmcs": "c0de4c21eed7",
       "zones": "085d8c4732a9"
     },
     "groups": {
       "spawns": "5db36093093f",
       "quests": "bc15771b9400",
-      "ai/scavs-at-the-places": "8ec5c0523b19",
-      "ai/roaming-scavs": "89514ae1f506",
-      "ai/points-of-interest": "ab3826ae4b3f",
+      "ai/scavs-at-the-places": "dc946f3b1eee",
+      "ai/roaming-scavs": "88c9fd9c36cd",
+      "ai/points-of-interest": "c3e897cbceb4",
       "ai": "b9ae3b4b3576",
       "blocks": "ce26a115c8ca",
       "plaza": "2ef2a5b3c5e7",

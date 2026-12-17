@@ -48,6 +48,9 @@ const GLOVE = '#2b2d2f'; // hands
 const GLOVE_D = '#1f2123';
 const BOOT = '#3a3229'; // feet
 const SOLE = '#211d18';
+const STUBBLE = '#8f6c55'; // a shaved jaw's shadow, on the skin
+const LACES = '#4d4236';
+const BUCKLE = '#4a4b47';
 
 const r3 = (n) => Math.round(n * 1000) / 1000 || 0;
 const clean = (p) => {
@@ -137,7 +140,13 @@ add(
     ],
     BELT,
   ),
-  box('buckle', 'hips', [0, 1.043, -0.098], [0.045, 0.03, 0.01], PANTS_D),
+  box('buckle', 'hips', [0, 1.043, -0.098], [0.045, 0.03, 0.01], BUCKLE),
+  // Belt loops over the belt, front and sides, no taller than it: armor reaches down to it.
+  ...both(box('loop R', 'hips', [0.085, 1.042, -0.098], [0.012, 0.032, 0.006], PANTS_D)),
+  ...both(box('loop side R', 'hips', [0.151, 1.042, -0.01], [0.006, 0.032, 0.012], PANTS_D)),
+  // Back pockets on the seat, with their flaps.
+  ...both(box('back pocket R', 'hips', [0.07, 0.93, 0.112], [0.085, 0.09, 0.008], PANTS_D)),
+  ...both(box('back flap R', 'hips', [0.07, 0.968, 0.117], [0.09, 0.024, 0.006], PANTS_D)),
 );
 
 // --- Belly (spine) and chest: narrow at the armpits so hanging arms clear the ribs, broad
@@ -184,6 +193,19 @@ add(
     GAITER,
     { sides: 6 },
   ),
+  // The combat shirt's mandarin collar, zipped up round the gaiter's foot.
+  loft(
+    'collar',
+    'chest',
+    [0, 0, -0.005],
+    [
+      [1.485, 0.172, 0.165, 0, 0.004],
+      [1.548, 0.15, 0.146],
+    ],
+    SHIRT_D,
+    { sides: 6 },
+  ),
+  box('zip', 'chest', [0, 1.515, -0.084], [0.012, 0.05, 0.006], SHIRT_D, { pitch: -12 }),
   loft(
     'skull',
     'head',
@@ -206,6 +228,19 @@ add(
       [1.705, 0.161, 0.19, 0, 0.003],
       [1.74, 0.14, 0.158, 0, -0.004],
       [1.762, 0.07, 0.09, 0, -0.005],
+    ],
+    HAIR,
+  ),
+  // Cut short and faded down the sides and back (a high-and-tight), its front tucked under
+  // the forehead's skin, so the top reads as hair, not a cap.
+  loft(
+    'hair fade',
+    'head',
+    [0, 0, -0.03],
+    [
+      [1.625, 0.152, 0.16, 0, 0.022],
+      [1.66, 0.162, 0.186, 0, 0.012],
+      [1.705, 0.165, 0.194, 0, 0.004],
     ],
     HAIR,
   ),
@@ -236,6 +271,27 @@ add(
     SKIN_D,
   ),
   box('eyes', 'head', [0, 1.655, -0.112], [0.105, 0.014, 0.012], EYES),
+  ...both(
+    box('eyebrow R', 'head', [0.035, 1.686, -0.121], [0.042, 0.009, 0.008], HAIR, { yaw: -12 }),
+  ),
+  box('mouth', 'head', [0, 1.585, -0.114], [0.036, 0.006, 0.006], SKIN_D),
+  // A shaved jaw's shadow: under the mouth, round the chin and up the jaw line.
+  hull(
+    'stubble',
+    'head',
+    [0, 0, 0],
+    sym([
+      [0, 1.545, -0.108],
+      [0, 1.572, -0.117],
+      [0.03, 1.548, -0.1],
+      [0.03, 1.574, -0.112],
+      [0.058, 1.575, -0.085],
+      [0.06, 1.61, -0.088],
+      [0.045, 1.56, -0.075],
+      [0.055, 1.6, -0.07],
+    ]),
+    STUBBLE,
+  ),
   ...both(
     hull(
       'ear R',
@@ -309,6 +365,45 @@ add(
       [0.07, 0.008, 0.05],
       SHIRT_D,
       { roll: -8 },
+    ),
+  ),
+  // The sleeve pocket the patch rides on, its flap over the top.
+  ...both(
+    box(
+      'sleeve pocket R',
+      'upperArmR',
+      [P.shoulderX + 0.1, P.shoulder + 0.058, 0.005],
+      [0.1, 0.006, 0.065],
+      SHIRT,
+      { roll: -8 },
+    ),
+  ),
+  ...both(
+    box(
+      'sleeve flap R',
+      'upperArmR',
+      [P.shoulderX + 0.045, P.shoulder + 0.068, 0.005],
+      [0.025, 0.008, 0.07],
+      SHIRT_D,
+      { roll: -8 },
+    ),
+  ),
+  // Elbow pads: a faceted cap on the point of the elbow (the back, +z, in the T-pose).
+  ...both(
+    hull(
+      'elbow pad R',
+      'forearmR',
+      [0, 0, 0],
+      [
+        [P.shoulderX + P.upperArm - 0.03, P.shoulder + 0.03, 0.045],
+        [P.shoulderX + P.upperArm - 0.03, P.shoulder - 0.03, 0.045],
+        [P.shoulderX + P.upperArm + 0.07, P.shoulder + 0.028, 0.048],
+        [P.shoulderX + P.upperArm + 0.07, P.shoulder - 0.028, 0.048],
+        [P.shoulderX + P.upperArm + 0.01, P.shoulder + 0.02, 0.064],
+        [P.shoulderX + P.upperArm + 0.01, P.shoulder - 0.02, 0.064],
+        [P.shoulderX + P.upperArm + 0.045, P.shoulder, 0.063],
+      ],
+      SHIRT_D,
     ),
   ),
   ...both(
@@ -453,6 +548,47 @@ add(
       PANTS_D,
     ),
   ),
+  // The knee pad's straps round the back of the knee, above and below it.
+  ...both(
+    loft(
+      'pad strap R',
+      'shinR',
+      [hx, P.knee, 0],
+      [
+        [0.048, 0.118, 0.13, 0, 0.004],
+        [0.062, 0.118, 0.13, 0, 0.004],
+      ],
+      BELT,
+      { sides: 6 },
+    ),
+  ),
+  ...both(
+    loft(
+      'pad strap low R',
+      'shinR',
+      [hx, P.knee, 0],
+      [
+        [-0.062, 0.117, 0.138, 0, 0.01],
+        [-0.048, 0.117, 0.138, 0, 0.01],
+      ],
+      BELT,
+      { sides: 6 },
+    ),
+  ),
+  // The pants bloused over the boot tops.
+  ...both(
+    loft(
+      'blousing R',
+      'shinR',
+      [hx, P.knee, 0],
+      [
+        [-0.305, 0.104, 0.116, 0, 0.004],
+        [-0.275, 0.112, 0.124, 0, 0.004],
+        [-0.25, 0.1, 0.11, 0, 0.004],
+      ],
+      PANTS_D,
+    ),
+  ),
 );
 
 // --- Boots (foot bone, from the ankle): a shaft round the ankle, the upper with a toe, a sole.
@@ -499,6 +635,35 @@ add(
         [0.054, 0.025, 0.07],
         [0.056, 0.025, -0.1],
         [0.04, 0.025, -0.186],
+      ]),
+      SOLE,
+    ),
+  ),
+  // The laced front, up the instep, and a scuffed rubber toe cap.
+  ...both(
+    hull(
+      'laces R',
+      'footR',
+      [hx, 0, 0],
+      sym([
+        [0.022, 0.118, -0.04],
+        [0.022, 0.084, -0.118],
+        [0.016, 0.124, -0.042],
+        [0.016, 0.089, -0.122],
+      ]),
+      LACES,
+    ),
+  ),
+  ...both(
+    hull(
+      'toe cap R',
+      'footR',
+      [hx, 0, 0],
+      sym([
+        [0.042, 0.024, -0.15],
+        [0.038, 0.026, -0.184],
+        [0.035, 0.058, -0.15],
+        [0.027, 0.05, -0.178],
       ]),
       SOLE,
     ),

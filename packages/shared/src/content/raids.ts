@@ -35,11 +35,10 @@ export const raidSchema = z.strictObject({
    */
   dev: z.literal(true).optional(),
   /**
-   * Where it sits in the map list, lowest first (MT-2: the starter
-   * map, first); left out, after those that have one. An optional field, so still format 1.
+   * Where it sits in the map list, lowest first (MT-2); left out, after those that have one. An optional field, so still format 1.
    */
   order: z.int().optional(),
-  /** Short tags shown on its entry in the map list, such as "starter" (MT-2). */
+  /** Short tags shown on its entry in the map list, such as "new" (MT-2). */
   tags: z.array(z.string().min(1).max(12)).optional(),
   /**
    * The PMC level it unlocks at (2026-11-11: Northpoint at 2); left out, open from the

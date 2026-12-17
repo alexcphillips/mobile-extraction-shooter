@@ -1,4 +1,10 @@
-import { SOCIAL, type Device, type FriendsResponse, type PartyResponse } from '@mes/shared';
+import {
+  SOCIAL,
+  type Device,
+  type FriendsResponse,
+  type PartyLooksResponse,
+  type PartyResponse,
+} from '@mes/shared';
 import { AccountError, call } from './account';
 
 /*
@@ -42,6 +48,8 @@ export const setReady = (ready: boolean) => json<PartyResponse>('POST', '/party/
 /** The leader starts the party's raid (C5). */
 export const startPartyRaid = () => json<PartyResponse>('POST', '/party/start');
 export const pickPartyRaid = (raid: string) => json<PartyResponse>('POST', '/party/raid', { raid });
+/** How the party's members look, for the lobby's stage: fetched when a member's look tag changes. */
+export const fetchPartyLooks = () => json<PartyLooksResponse>('GET', '/party/looks');
 
 /** The invite link for a party's code. */
 export function joinLink(code: string): string {

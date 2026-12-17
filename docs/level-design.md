@@ -66,6 +66,7 @@ Run through this for a new area or a review. Report problems ranked by how much 
 - [ ] **Falls:** each drop-off point under about 3.9 m, or deliberately higher.
 - [ ] **Loops:** routes in and out, flanks, and whether the area funnels.
 - [ ] **Reward versus risk:** where loot or objectives will go relative to exposure and enemy paths (even before they're placed).
+- [ ] **Loot spread (a report):** `node scripts/loot-heatmap.mjs <map>` draws where a raid's loot value sits and the ground far from any loot, and warns, against Port, on dead ground, value bunched in a few rooms, a spawn with nothing to search on the way in, and spawns with unequal loot in reach (PvP-first: fair spawns). Weigh each; a spawn's reach is a third of the map's diagonal so maps of any size compare. The generators print the same warnings after each build.
 - [ ] **Variety:** repeated modules that are still identical.
 - [ ] **Cost:** parts and triangles against the phone budget (props.md); draw calls in the debug overlay.
 

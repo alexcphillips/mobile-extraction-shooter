@@ -11,11 +11,13 @@
 // table rolled at least OFTEN_ROLLS times a raid on one map with fewer than FEW_ITEMS items;
 // within one rarity in a table, a pricier item weighted above a cheaper one; an item kept
 // off a map that the map rolls; a container or spot that writes out a mix of several tables
-// instead of naming a blend from content/loot-blends (LB-4).
+// instead of naming a blend from content/loot-blends (LB-4); a Hangar cost item no live map
+// rolls and no vendor sells.
 // Warnings: an item rolled MEDIAN_HIGH times its rarity's median or more, or MEDIAN_LOW of
 // it or less (live maps added up); one item at least KIND_SHARE of what a container kind
 // holds (kinds picking at least KIND_MIN items a raid); a category's share of a map's loot
-// outside its band; a loot item only one container or spot rolls. --errors hides warnings.
+// outside its band; a loot item only one container or spot rolls; a Hangar cost item one
+// live map can't roll (and no vendor sells). --errors hides warnings.
 //
 // Limits:
 //   OFTEN_ROLLS 3 and FEW_ITEMS 8: three rolls a raid is a table a player meets most raids.
@@ -25,7 +27,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { checkLoot } from './mapkit/loot-check.mjs';
-import { bodyLoot, loadLoot, mapLoot } from './mapkit/loot-math.mjs';
+import { bodyLoot, contentDir, loadLoot, mapLoot } from './mapkit/loot-math.mjs';
 
 const LIMITS = {
   oftenRolls: 3,
@@ -81,7 +83,14 @@ for (const id of [...LIVE, ...PRESENCE_ONLY]) {
 }
 
 const { errors, warnings } = checkLoot(
-  { items: ctx.items, tables: ctx.tables, maps, kinds: ctx.kinds },
+  {
+    items: ctx.items,
+    tables: ctx.tables,
+    maps,
+    kinds: ctx.kinds,
+    hangar: contentDir('hangar'),
+    sold: new Map(contentDir('vendors').flatMap((v) => (v.sells ?? []).map((s) => [s.item, v.id]))),
+  },
   keep,
   LIMITS,
 );

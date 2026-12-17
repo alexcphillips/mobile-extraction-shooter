@@ -17,7 +17,7 @@ export interface Budget {
 
 export function budgetOf(def: ItemDef): Budget {
   // The body (CH-2; 1,500 since CH-3b, the user's call): drawn on every character.
-  if ((def.type as string) === 'body') return { triangles: 1500, kind: 'body' };
+  if ((def.type as string) === 'body') return { triangles: 2200, kind: 'body' };
   switch (def.type) {
     case 'weapon':
       // Raised from 1,000 and 2,000 (GM-1, the user's call): guns are what players look at

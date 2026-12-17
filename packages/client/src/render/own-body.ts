@@ -1,3 +1,4 @@
+import { carriedKey, carriedPieces } from './carried-gear';
 import {
   ATTACHMENT_SLOTS,
   MOVEMENT,
@@ -118,6 +119,9 @@ const hold: GunHold = { kind: 'rifle', aim: 0, pitch: 0, tilt: 0, kick: 0 };
 const sphere = new THREE.Sphere();
 const m1 = new THREE.Matrix4();
 const handGrip = new THREE.Matrix4();
+
+/** The gun slots that may be carried while something else is held. */
+const CARRIED_SLOTS = ['primary1', 'primary2', 'sidearm'] as const;
 
 export class OwnBody implements GameBody {
   readonly root = new THREE.Group();
@@ -266,7 +270,8 @@ export class OwnBody implements GameBody {
     if (++this.frame % every !== 0) return;
     // Dead before it was first drawn (it fell out of your view, which the raid server drops
     // it from: net/view.ts, so it comes back as a new body): the fall is over, not replayed.
-    const step = this.fresh && ch.health.dead ? TUNE.deadFreeze + 1 : Math.min(this.pending, TUNE.catchUp);
+    const step =
+      this.fresh && ch.health.dead ? TUNE.deadFreeze + 1 : Math.min(this.pending, TUNE.catchUp);
     this.fresh = false;
     this.pending = 0;
     if (this.deadFor > TUNE.deadFreeze && ch.health.dead) return;
@@ -298,6 +303,15 @@ export class OwnBody implements GameBody {
     changed = this.see(10, w?.sight) || changed;
     for (let k = 0; k < ATTACHMENT_SLOTS.length; k++)
       changed = this.see(11 + k, w?.attachments[ATTACHMENT_SLOTS[k]!]) || changed;
+    // The guns carried but not held (carried-gear.ts), each as closely.
+    let i = 11 + ATTACHMENT_SLOTS.length;
+    for (const slot of CARRIED_SLOTS) {
+      const c = g[slot];
+      changed = this.see(i++, c?.item) || changed;
+      changed = this.see(i++, c?.folded) || changed;
+      for (let k = 0; k < ATTACHMENT_SLOTS.length; k++)
+        changed = this.see(i++, c?.attachments[ATTACHMENT_SLOTS[k]!]) || changed;
+    }
     return changed;
   }
 
@@ -316,7 +330,7 @@ export class OwnBody implements GameBody {
       backpack: g.backpack?.item ?? null,
     };
     const held = w ? gunKey(w) : (knife ?? '');
-    const key = `${Object.values(worn).join(' ')} ${held}`;
+    const key = `${Object.values(worn).join(' ')} ${held} ${carriedKey(g, worn)}`;
     if (key === this.look) return;
     this.look = key;
     this.gun = w ? gunModel(w, items) : null;
@@ -329,7 +343,16 @@ export class OwnBody implements GameBody {
     let geometry = byKey.get(key);
     if (!geometry) {
       const shapes = this.gun?.shapes ?? k?.shapes ?? null;
-      geometry = bodyGeometry(body, skeleton, this.outfit, worn, items, shapes, this.gun?.mag);
+      geometry = bodyGeometry(
+        body,
+        skeleton,
+        this.outfit,
+        worn,
+        items,
+        shapes,
+        this.gun?.mag,
+        carriedPieces(g, worn, items),
+      );
       byKey.set(key, geometry);
     }
     this.mesh.mesh.geometry = geometry;

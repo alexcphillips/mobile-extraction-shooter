@@ -26,6 +26,16 @@ Our own body, skeleton and animations, drawn the same in the raid, the lobby and
 - The sim's head follows the drawn head: a table of where each hold carries the head at each look and aim (`HEAD_LOOK`, from `node scripts/anim-check.mjs --zones`), held to it by a test. A knife, empty hands, a med, a sprint or a draw leave the head where it stands, as the drawn body does.
 - After any change to the hold keys: regenerate the zones, then re-measure shots to kill.
 
+### Carried gear
+- What a character carries and isn't holding is drawn on the body, so another player can see it *(user's call)*: a primary slung across the back, muzzle up over the left shoulder (a second one crossed over it), the sidearm in a drop-leg holster on the right thigh, the knife in a sheath on the left hip.
+- A back gun lies just off whatever is worn on the back (the pack, armor or rig, measured from their drawn models), never floating off it or into it (`carried-gear.test.ts`).
+- Every body in a raid carries them, so each is drawn from its largest shapes up to a triangle cap (`CARRIED_TRIANGLES`): the silhouette, not the small parts. The body stays one draw.
+- Hit zones don't grow for carried gear: a shot through a slung gun or a holster counts as the zone behind it, or a miss.
+
+### The lobby
+- The lobby has its own light (a warm key from the camera's front left, a cool fill) and a pool of light on your plinth; it never changes the shading of the shared character material, which the raid uses.
+- The lobby shows you holding a gun whenever you carry one (the one in hand, else the first of primary 1, primary 2 and the sidearm), so a hand left on the knife after a raid doesn't hide a gun just equipped (`lobby-look.test.ts`).
+
 ## Decisions
 
 - **Actions key places, not bones** *(user's call)*: the gun's move off its hold, the left hand's place (support, magazine well, magazine, pouch, chest) and where the magazine is. Hands kept on the gun by code can't slide off it when a gun is longer or held further out, which bone keys would.
@@ -40,6 +50,7 @@ Our own body, skeleton and animations, drawn the same in the raid, the lobby and
 - **The low ready leaves the chest more open up close** *(user's call)*: with the right arm out to the side, more close shots reach the chest, so a rifle at the low ready dies in fewer shots; damage and armor aren't changed to make up for it.
 - **The pistol aimed up keeps a few centimeters of arm in the gear**: clearing it took a forward bend that looks wrong.
 - **Gun-action arms sample the look as finely as the hold keys** *(user's call)*: the keys bend between coarser samples, and a reload's arms strayed from the drawn ones; the bigger table is the price.
+- **The body is detailed as a soldier, within a raised budget** *(user's call)*: worn as gear is, it's what every body in a raid draws, so detail goes where it reads at a fight's range (collar, pads, straps, bloused pants, face) and nothing changes the joints, the hit zones or the layer rooms.
 - **Split by what tells most** *(user's call)*: reloads and the check first, then meds, then aim and low ready, then the knife and throw (roadmap CH-6a to CH-6d).
 
 ## Where it lives
@@ -47,5 +58,6 @@ Our own body, skeleton and animations, drawn the same in the raid, the lobby and
 - Code: `packages/client/src/render/hold-keys.ts` (reading and blending the hold keys), `packages/client/src/render/hold-check.ts` (arms and gun against the torso and gear, every gun, look and aim), `packages/client/src/render/gun-actions.ts` (places, sampling), `packages/client/src/render/med-actions.ts` (med places, the low carry, sampling, which item plays which), `packages/client/src/render/action-content.ts`, `packages/client/src/render/skeleton-pose.ts` (`holdGun` with an action, the magazine), `packages/client/src/render/own-body.ts` (which action plays and how far through), `packages/client/src/render/body-model.ts` (the magazine bone), `packages/shared/src/content/skeleton.ts` (`actionSchema`)
 - Content: `content/holds/`, `content/actions/`, `content/med-actions/`, `content/animations/`, `content/characters/`
 - Code (sim): `packages/shared/src/sim/head-offset.ts` (the head, with the hold's look), `packages/shared/src/sim/hit-zones.ts` (`gunAction`, `actionArms`, `medArms`), `packages/shared/src/sim/zone-table.ts` (generated), `packages/client/src/render/zone-table.ts` (its generator)
-- Tests: `packages/client/src/render/hold-check.test.ts`, `packages/client/src/render/gun-actions.test.ts`, `packages/client/src/render/med-actions.test.ts`, `packages/client/src/render/clip-check.test.ts`
+- Code (carried gear and lobby): `packages/client/src/render/carried-gear.ts`, `packages/client/src/render/lobby-character.ts`, `packages/client/src/ui/lobby-look.ts`; the body itself from `scripts/gen-body.mjs`
+- Tests: `packages/client/src/render/carried-gear.test.ts`, `packages/client/src/ui/lobby-look.test.ts`, `packages/client/src/render/hold-check.test.ts`, `packages/client/src/render/gun-actions.test.ts`, `packages/client/src/render/med-actions.test.ts`, `packages/client/src/render/clip-check.test.ts`
 - Tools: `node scripts/anim-check.mjs --actions [--each]` (hands and magazine, in numbers), `node scripts/anim-shot.mjs <action> --upper [--gun <id>] [--item <id>]` (the filmstrip; a med action takes the item in hand), `node scripts/anim-shot.mjs hold --gun <id> [--aim 0|1]` (the hold through the looks), `node scripts/anim-check.mjs --fit` (gear against the gun and arms)

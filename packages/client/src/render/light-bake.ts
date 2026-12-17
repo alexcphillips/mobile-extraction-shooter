@@ -30,7 +30,7 @@ import { propColors, propColorsChanged } from './prop-cull';
  */
 
 /** Bumped when the bake's rules change, so every old file reads as stale. */
-export const BAKE_VERSION = 18;
+export const BAKE_VERSION = 19;
 const MAGIC = 0x3142544c; // 'LTB1'
 const HEAD = 20;
 
@@ -41,7 +41,7 @@ const SKY_REACH = 40;
  * The share of the sky's light a face keeps however enclosed it is: light bounced in. A
  * windowless room isn't black.
  */
-const SKY_FLOOR = 0.35;
+const SKY_FLOOR = 0.28;
 /** A sample starts this far off its face. */
 const LIFT = 0.03;
 /** A door's samples start this much further off it, clear of its knobs and frame. */
@@ -55,6 +55,10 @@ const STEP_OUT_TRIES = 5;
  */
 const PULL_SHARE = 0.3;
 const PULL_MAX = 1;
+/** A corner still buried is tried again this share of the way in (the first is PULL_SHARE). */
+const PULL_RETRY = [0, 0.6, 0.9];
+/** A face's three corner values while they're worked out. */
+const corner = [0, 0, 0];
 /**
  * A face with an edge longer than this (meters) is sampled over its inside: a grid of about
  * one every BIG_STEP meters along its longest edge, at most BIG_ROWS rows. Its corners are
@@ -63,31 +67,33 @@ const PULL_MAX = 1;
  * it's split.
  */
 const BIG_EDGE = 3;
-const BIG_AGREE = 0.15;
-const BIG_STEP = 6;
+const BIG_AGREE = 0.06;
+const BIG_STEP = 2;
 const BIG_ROWS = 12;
 /**
- * A split face's grid: rows² triangles about SPLIT_STEP meters across (from its area, not its
- * longest edge, so a long thin strip isn't cut into hundreds of slivers), at most SPLIT_ROWS
- * rows. A face that comes out under two rows is too small to be worth it: corners, as a
- * small face.
+ * A split face is cut on a grid fixed in the world (gridPieces), SPLIT_CELL meters across,
+ * doubled while the face would take more than SPLIT_CELLS cells, up to SPLIT_CELL_MAX.
  */
-const SPLIT_STEP = 2;
+const SPLIT_CELL = 2;
+const SPLIT_CELLS = 64;
+const SPLIT_CELL_MAX = 8;
 /**
  * The most triangles a map's splits may add, all chunks together: a fixed count, not a share,
  * so a light map can spend it on its big streets and fronts. scripts/light-bake.mjs fails a
  * map over it.
  */
 export const SPLIT_BUDGET = 250_000;
-const SPLIT_ROWS = 48;
 
-/** Directions to the sky: a fixed spread over the upper half, denser toward the top. */
+/**
+ * Directions to the sky: a fixed spread over the upper half, even over it rather than dense
+ * toward the top, so a window in a wall is seen from the floor of its room.
+ */
 const SKY: readonly [number, number, number][] = (() => {
   const out: [number, number, number][] = [];
-  const n = 12;
+  const n = 24;
   for (let i = 0; i < n; i++) {
-    // cosine-weighted, golden-angle spiral
-    const r = Math.sqrt((i + 0.5) / n);
+    // even over the half sphere, golden-angle spiral
+    const r = Math.sqrt(1 - (1 - (i + 0.5) / n) ** 2);
     const a = i * 2.399963;
     const y = Math.sqrt(1 - r * r);
     out.push([r * Math.cos(a), y, r * Math.sin(a)]);
@@ -133,7 +139,7 @@ export function thingCount(parts: BakeParts): number {
   return n;
 }
 
-/** One chunk's bake: the faces it splits (face index, rows) and a byte per vertex after. */
+/** One chunk's bake: the faces it splits (face index, pieces) and a byte per vertex after. */
 export interface ChunkBake {
   splits: number[];
   values: Uint8Array;
@@ -682,15 +688,108 @@ function longestEdge(p: ArrayLike<number>, t: number): number {
 export function splitMark(mark: number, splits: readonly number[]): number {
   const face = mark / 3;
   let out = face;
-  for (let s = 0; s < splits.length && splits[s]! < face; s += 2)
-    out += splits[s + 1]! * splits[s + 1]! - 1;
+  for (let s = 0; s < splits.length && splits[s]! < face; s += 2) out += splits[s + 1]! - 1;
   return out * 3;
 }
 
 /**
- * The chunk's positions and colors with each listed face (splits: face index, rows pairs, in
- * face order) replaced, where it stood, by rows² triangles of a grid over it, wound as it
- * was, in its color. The bake and the game both split through this, so they agree.
+ * The grid a split face is cut on, in meters: finer on a small face, coarser on a huge one,
+ * each a double of the last so the lines of a coarse grid are lines of the fine ones too.
+ */
+function splitCell(areaM2: number): number {
+  let cell = SPLIT_CELL;
+  while (cell < SPLIT_CELL_MAX && areaM2 / (cell * cell) > SPLIT_CELLS) cell *= 2;
+  return cell;
+}
+
+/**
+ * The face at t cut along a grid fixed in the world (its lines at whole multiples of a cell,
+ * across the two axes the face lies most along), each piece wound as the face was. Fixed in
+ * the world, not in the face, so faces that meet share the grid's points and their values:
+ * a face cut into smaller copies of itself kept a sliver's fan of rays (the street fans).
+ * Only + - * / and floor, so the bake and every browser cut alike. Calls put per corner;
+ * returns the triangles.
+ */
+export function gridPieces(
+  pos: ArrayLike<number>,
+  t: number,
+  put: ((x: number, y: number, z: number) => void) | null,
+): number {
+  const [nx, ny, nz] = normal(pos, t);
+  const ax = Math.abs(nx),
+    ay = Math.abs(ny),
+    az = Math.abs(nz);
+  // the two axes across the face: x and z for a floor, the wall's own two for a wall
+  const u = ay >= ax && ay >= az ? 0 : ax >= az ? 2 : 0;
+  const v = ay >= ax && ay >= az ? 2 : 1;
+  const cell = splitCell(area(pos, t));
+  const tri = [
+    [pos[t]!, pos[t + 1]!, pos[t + 2]!],
+    [pos[t + 3]!, pos[t + 4]!, pos[t + 5]!],
+    [pos[t + 6]!, pos[t + 7]!, pos[t + 8]!],
+  ];
+  let n = 0;
+  const cells = (piece: number[][]) => {
+    forStrips(piece, v, cell, (c) => {
+      // fan from the first corner; drop pieces with no area across the grid's axes
+      for (let k = 1; k + 1 < c.length; k++) {
+        const a = c[0]!,
+          b = c[k]!,
+          d = c[k + 1]!;
+        const cross = (b[u]! - a[u]!) * (d[v]! - a[v]!) - (b[v]! - a[v]!) * (d[u]! - a[u]!);
+        if (Math.abs(cross) < 1e-6) continue;
+        n++;
+        if (put) {
+          put(a[0]!, a[1]!, a[2]!);
+          put(b[0]!, b[1]!, b[2]!);
+          put(d[0]!, d[1]!, d[2]!);
+        }
+      }
+    });
+  };
+  forStrips(tri, u, cell, cells);
+  return n;
+}
+
+/** The polygon cut into strips between whole multiples of cell along axis, low to high. */
+function forStrips(p: number[][], axis: number, cell: number, each: (piece: number[][]) => void) {
+  let lo = Infinity,
+    hi = -Infinity;
+  for (const q of p) {
+    lo = Math.min(lo, q[axis]!);
+    hi = Math.max(hi, q[axis]!);
+  }
+  let rest = p;
+  for (let k = Math.floor(lo / cell) + 1; k * cell < hi && rest.length >= 3; k++) {
+    const line = k * cell;
+    const below: number[][] = [];
+    const above: number[][] = [];
+    for (let i = 0; i < rest.length; i++) {
+      const a = rest[i]!,
+        b = rest[(i + 1) % rest.length]!;
+      const da = a[axis]! - line,
+        db = b[axis]! - line;
+      if (da <= 0) below.push(a);
+      if (da >= 0) above.push(a);
+      if ((da < 0 && db > 0) || (da > 0 && db < 0)) {
+        const f = da / (da - db);
+        const x = [a[0]! + (b[0]! - a[0]!) * f, a[1]! + (b[1]! - a[1]!) * f, a[2]! + (b[2]! - a[2]!) * f];
+        x[axis] = line;
+        below.push(x);
+        above.push(x);
+      }
+    }
+    if (below.length >= 3) each(below);
+    rest = above;
+  }
+  if (rest.length >= 3) each(rest);
+}
+
+/**
+ * The chunk's positions and colors with each listed face (splits: face index, piece count
+ * pairs, in face order) replaced, where it stood, by its gridPieces, in its color. The bake
+ * and the game both split through this, so they agree; null if a face's pieces don't come
+ * to the count listed (a file from other geometry).
  */
 export function splitFaces(
   pos: ArrayLike<number>,
@@ -698,9 +797,9 @@ export function splitFaces(
   splits: readonly number[],
   /** Color values a vertex: 3 floats, or a chunk's 4 bytes (map.ts → packColors). */
   colSize = 3,
-): { pos: Float32Array; col: Float32Array | Uint8Array | null } {
+): { pos: Float32Array; col: Float32Array | Uint8Array | null } | null {
   let extra = 0;
-  for (let s = 1; s < splits.length; s += 2) extra += splits[s]! * splits[s]! - 1;
+  for (let s = 1; s < splits.length; s += 2) extra += splits[s]! - 1;
   const n = pos.length + extra * 9;
   const outP = new Float32Array(n);
   // a color array of the same kind: a chunk's bytes stay bytes
@@ -712,42 +811,29 @@ export function splitFaces(
   let o = 0;
   let next = 0;
   const faces = pos.length / 9;
+  let tc = 0;
+  const put = (x: number, y: number, z: number) => {
+    if (o + 3 > n) {
+      o += 3; // over: counted, not written, and caught below
+      return;
+    }
+    outP[o] = x;
+    outP[o + 1] = y;
+    outP[o + 2] = z;
+    if (outC && col) {
+      const oc = (o / 3) * colSize;
+      for (let k = 0; k < colSize; k++) outC[oc + k] = col[tc + k]!;
+    }
+    o += 3;
+  };
   for (let f = 0; f < faces; f++) {
     const t = f * 9;
-    const tc = f * 3 * colSize;
+    tc = f * 3 * colSize;
     if (next < splits.length && splits[next] === f) {
-      const r = splits[next + 1]!;
+      const want = splits[next + 1]!;
       next += 2;
-      const ax = pos[t]!,
-        ay = pos[t + 1]!,
-        az = pos[t + 2]!;
-      const ux = (pos[t + 3]! - ax) / r,
-        uy = (pos[t + 4]! - ay) / r,
-        uz = (pos[t + 5]! - az) / r;
-      const vx = (pos[t + 6]! - ax) / r,
-        vy = (pos[t + 7]! - ay) / r,
-        vz = (pos[t + 8]! - az) / r;
-      const put = (i: number, j: number) => {
-        outP[o] = ax + ux * i + vx * j;
-        outP[o + 1] = ay + uy * i + vy * j;
-        outP[o + 2] = az + uz * i + vz * j;
-        if (outC && col) {
-          const oc = (o / 3) * colSize;
-          for (let k = 0; k < colSize; k++) outC[oc + k] = col[tc + k]!;
-        }
-        o += 3;
-      };
-      for (let i = 0; i < r; i++)
-        for (let j = 0; i + j < r; j++) {
-          put(i, j);
-          put(i + 1, j);
-          put(i, j + 1);
-          if (i + j < r - 1) {
-            put(i + 1, j);
-            put(i + 1, j + 1);
-            put(i, j + 1);
-          }
-        }
+      const before = o;
+      if (gridPieces(pos, t, put) !== want || o - before !== want * 9) return null;
     } else {
       for (let k = 0; k < 9; k++) outP[o + k] = pos[t + k]!;
       if (outC && col) {
@@ -757,7 +843,7 @@ export function splitFaces(
       o += 9;
     }
   }
-  return { pos: outP, col: outC };
+  return o === n ? { pos: outP, col: outC } : null;
 }
 
 // ---- working it out ------------------------------------------------------------------
@@ -778,8 +864,18 @@ export class Baker {
     this.sun = (l.sun[0] + l.sun[1] + l.sun[2]) / 3;
   }
 
-  /** From (ox, oy, oz), already off the face, with the face's unit normal n. */
+  /**
+   * From (ox, oy, oz), already off the face, with the face's unit normal n. A point still
+   * inside a solid after stepping out counts as open (1): what moves, doors and props have
+   * nothing better to go on. A chunk's faces use `sample` and look elsewhere instead.
+   */
   at(ox: number, oy: number, oz: number, nx: number, ny: number, nz: number): number {
+    const v = this.sample(ox, oy, oz, nx, ny, nz);
+    return v === v ? v : 1;
+  }
+
+  /** As `at`, but NaN for a point that's still inside a solid after stepping out. */
+  private sample(ox: number, oy: number, oz: number, nx: number, ny: number, nz: number): number {
     // A drawn face a little inside its collision box (a floor whose box stands proud of it)
     // starts every ray inside: step out along the normal until clear.
     for (let k = 0; k < STEP_OUT_TRIES && this.inside(ox, oy, oz, nx, ny, nz); k++) {
@@ -787,6 +883,7 @@ export class Baker {
       oy += ny * STEP_OUT;
       oz += nz * STEP_OUT;
     }
+    if (this.inside(ox, oy, oz, nx, ny, nz)) return NaN;
     const lx = this.sunDir[0],
       ly = this.sunDir[1],
       lz = this.sunDir[2];
@@ -802,8 +899,12 @@ export class Baker {
       const sx = SKY[i]![0],
         sy = SKY[i]![1],
         sz = SKY[i]![2];
-      const w = sx * nx + sy * ny + sz * nz;
-      if (w <= 0) continue;
+      // Weighted by the square root of its angle to the face, not the angle itself: a window
+      // low in a room's wall lights its floor somewhat, as light bounced in would, while a
+      // roof still shades more than a wall beside.
+      const c = sx * nx + sy * ny + sz * nz;
+      if (c <= 0) continue;
+      const w = Math.sqrt(c);
       all += w;
       if (!blocks(this.world.raycast(ox, oy, oz, sx, sy, sz, SKY_REACH, undefined, true)))
         open += w;
@@ -829,22 +930,24 @@ export class Baker {
   chunk(g: THREE.BufferGeometry, seen: Map<number, number>, seal?: Sealer): ChunkBake {
     const p0 = g.getAttribute('position').array as ArrayLike<number>;
     const splits: number[] = [];
-    const flat = new Map<number, number>();
+    // Faces whose inside agrees: their corners, held to what the inside found. A value per
+    // corner, not one for the face, so the two halves of a wall meet without a seam.
+    const flat = new Map<number, [number, number]>();
     for (let t = 0; t < p0.length; t += 9) {
       const edge = longestEdge(p0, t);
       if (edge <= BIG_EDGE) continue;
       const s = this.spread(p0, t, edge);
+      if (s.mean !== s.mean) continue; // every sample inside something: corners, as a small face
       if (s.hi - s.lo <= BIG_AGREE) {
-        flat.set(t / 9, s.mean);
+        flat.set(t / 9, [s.lo, s.hi]);
         continue;
       }
-      // a triangle of rows² pieces SPLIT_STEP across has area ≈ rows² · SPLIT_STEP² / 2
-      const rows = Math.min(SPLIT_ROWS, Math.ceil(Math.sqrt((2 * area(p0, t)) / SPLIT_STEP ** 2)));
-      if (rows >= 2) splits.push(t / 9, rows);
+      const pieces = gridPieces(p0, t, null);
+      if (pieces >= 2 && pieces <= 0xffff) splits.push(t / 9, pieces);
     }
-    // The faces as the game will have them: each unsplit face in turn, a split one's grid
+    // The faces as the game will have them: each unsplit face in turn, a split one's pieces
     // where it stood.
-    const p = splits.length ? splitFaces(p0, null, splits).pos : p0;
+    const p = splits.length ? splitFaces(p0, null, splits)!.pos : p0;
     const values = new Uint8Array(p.length / 3);
     let o = 0; // the next face of p, in floats
     let next = 0;
@@ -852,12 +955,14 @@ export class Baker {
       if (next < splits.length && splits[next] === f) {
         const r = splits[next + 1]!;
         next += 2;
-        for (let s = 0; s < r * r; s++, o += 9) this.corners(p, o, values, seen);
+        for (let s = 0; s < r; s++, o += 9) this.corners(p, o, values, seen);
         continue;
       }
-      const v = flat.get(f);
-      if (v === undefined) this.corners(p, o, values, seen);
-      else values.fill(Math.round(v * 255), o / 3, o / 3 + 3);
+      this.corners(p, o, values, seen);
+      const range = flat.get(f);
+      if (range)
+        for (let k = o / 3; k < o / 3 + 3; k++)
+          values[k] = Math.min(Math.round(range[1] * 255), Math.max(Math.round(range[0] * 255), values[k]!));
       o += 9;
     }
     return { splits, values, sealed: seal ? seal.groups(p0) : [] };
@@ -885,7 +990,7 @@ export class Baker {
       for (let j = 0; i + j < rows; j++) {
         const wb = (i + 1 / 3) / rows;
         const wc = (j + 1 / 3) / rows;
-        const v = this.at(
+        const v = this.sample(
           ax + bx * wb + cx * wc + nx * LIFT,
           ay + by * wb + cy * wc + ny * LIFT,
           az + bz * wb + cz * wc + nz * LIFT,
@@ -893,20 +998,28 @@ export class Baker {
           ny,
           nz,
         );
+        if (v !== v) continue; // inside something: no guide to the face
         sum += v;
         n++;
         lo = Math.min(lo, v);
         hi = Math.max(hi, v);
       }
-    return { mean: sum / n, lo, hi };
+    return { mean: n ? sum / n : NaN, lo, hi };
   }
 
-  /** A value per corner of the face at t, each a little in toward the face's middle. */
+  /**
+   * A value per corner of the face at t, each a little in toward the face's middle. A corner
+   * buried in a solid (a floor's corner under the wall it meets) is tried further in; if
+   * it's still buried it takes the mean of the face's other corners, or the face's middle.
+   * Never lit for want of knowing: that drew bright strips along wall bases.
+   */
   private corners(p: ArrayLike<number>, t: number, out: Uint8Array, seen: Map<number, number>) {
     const [nx, ny, nz] = normal(p, t);
     const mx = (p[t]! + p[t + 3]! + p[t + 6]!) / 3;
     const my = (p[t + 1]! + p[t + 4]! + p[t + 7]!) / 3;
     const mz = (p[t + 2]! + p[t + 5]! + p[t + 8]!) / 3;
+    let sum = 0;
+    let n = 0;
     for (let k = 0; k < 9; k += 3) {
       const x = p[t + k]!,
         y = p[t + k + 1]!,
@@ -918,18 +1031,32 @@ export class Baker {
           ty = my - y,
           tz = mz - z;
         const tl = hypot3(tx, ty, tz);
-        const pull = tl > 0 ? Math.min(PULL_MAX, tl * PULL_SHARE) / tl : 0;
-        v = this.at(
-          x + nx * LIFT + tx * pull,
-          y + ny * LIFT + ty * pull,
-          z + nz * LIFT + tz * pull,
-          nx,
-          ny,
-          nz,
-        );
+        v = NaN;
+        for (let i = 0; i < PULL_RETRY.length && v !== v; i++) {
+          const d = i === 0 ? Math.min(PULL_MAX, tl * PULL_SHARE) : tl * PULL_RETRY[i]!;
+          const pull = tl > 0 ? d / tl : 0;
+          v = this.sample(
+            x + nx * LIFT + tx * pull,
+            y + ny * LIFT + ty * pull,
+            z + nz * LIFT + tz * pull,
+            nx,
+            ny,
+            nz,
+          );
+        }
         seen.set(key, v);
       }
-      out[t / 3 + k / 3] = Math.round(v * 255);
+      corner[k / 3] = v;
+      if (v === v) {
+        sum += v;
+        n++;
+      }
+    }
+    let fill = n ? sum / n : NaN;
+    if (n < 3 && fill !== fill) fill = this.at(mx + nx * LIFT, my + ny * LIFT, mz + nz * LIFT, nx, ny, nz);
+    for (let k = 0; k < 3; k++) {
+      const v = corner[k]!;
+      out[t / 3 + k] = Math.round((v === v ? v : fill) * 255);
     }
   }
 
@@ -1040,7 +1167,7 @@ export function bakeThings(b: Baker, parts: BakeParts): Uint8Array {
 
 /**
  * The file's bytes, before it's gzipped: the head (magic, version, key, chunk count, thing
- * count), then per chunk its split count, its splits (face u32, rows u16), its vertex count
+ * count), then per chunk its split count, its splits (face u32, pieces u16), its vertex count
  * and a byte per vertex, its sealed group count and each group's box (6 f32), run count and
  * runs (first face u32, count u32), then a byte per thing. Little-endian.
  */
@@ -1153,14 +1280,16 @@ export function applyBake(map: CompiledMap, view: MapView, file: Uint8Array): bo
     const pos = g.getAttribute('position').array;
     if (!c.splits.length) return null;
     const col = g.getAttribute('color') as THREE.BufferAttribute;
-    return splitFaces(pos, col.array, c.splits, col.itemSize);
+    return splitFaces(pos, col.array, c.splits, col.itemSize) ?? false;
   });
+  if (split.includes(false)) return false;
   for (const [k, g] of parts.chunks.entries()) {
-    const n = split[k] ? split[k].pos.length / 3 : g.getAttribute('position').count;
+    const sk = split[k];
+    const n = sk ? sk.pos.length / 3 : g.getAttribute('position').count;
     if (n !== bake.chunks[k]!.values.length) return false;
   }
   for (const [k, g] of parts.chunks.entries()) {
-    const s = split[k];
+    const s = split[k] || null;
     if (s) {
       g.dispose();
       g.setAttribute('position', new THREE.Float32BufferAttribute(s.pos, 3));
@@ -1242,14 +1371,14 @@ export function takeSealed(
 ): { geometry: THREE.BufferGeometry; box: number[] }[] {
   const outFaces = g.getAttribute('position').count / 3;
   let faces = outFaces;
-  for (let s = 1; s < splits.length; s += 2) faces -= splits[s]! * splits[s]! - 1;
+  for (let s = 1; s < splits.length; s += 2) faces -= splits[s]! - 1;
   // Where each face before splitting starts among the faces now, and how many it became.
   const start = new Uint32Array(faces + 1);
   let next = 0;
   for (let f = 0, o = 0; f < faces; f++) {
     start[f] = o;
     if (next < splits.length && splits[next] === f) {
-      o += splits[next + 1]! * splits[next + 1]!;
+      o += splits[next + 1]!;
       next += 2;
     } else o++;
   }
