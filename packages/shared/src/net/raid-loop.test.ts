@@ -135,7 +135,15 @@ describe('RaidLoop', () => {
     expect(mine.x).toBeCloseTo(me.x);
   });
 
-  it('moves a player once per input, however bunched or late they come, as their phone predicted', () => {
+  // Delivered like a phone line that stalls: steady, a few bunches, then nothing for a third
+  // of a second (more than the cushion holds) and all of it at once; or for a whole second,
+  // more than the cushion ever keeps waiting.
+  const third = [1, 1, 1, 3, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 1, 1, 1];
+  const second = [1, 1, 1, 1, 1, 1, ...Array<number>(30).fill(0), 31, 1, 1, 1, 1, 1, 1, 1];
+  it.each([
+    ['a third of a second', third],
+    ['a whole second', second],
+  ])('moves a player once per input, as their phone predicted, through a stall of %s', (_, gaps) => {
     const r = raid();
     enter(r, 'a');
     const w = r.begin().get('a')!;
@@ -152,16 +160,14 @@ describe('RaidLoop', () => {
       predictOwn(alone, phone, i, r.world, items);
       at.set(i.seed!, { x: phone.x, z: phone.z });
     }
-    // Delivered like a phone line that stalls: steady, a few bunches, then nothing for a
-    // third of a second (more than the cushion holds) and all of it at once.
-    const gaps = [1, 1, 1, 3, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 1, 1, 1];
     let next = 0;
     let worst = 0;
     for (let t = 0; next < sent.length || t < 200; t++) {
       const due = gaps[t % gaps.length]!;
+      // Each message carries the last four, as the phone sends them (net/raid-link.ts).
       for (let k = 0; k < due && next < sent.length; k++) {
-        const s = sent[next++]!;
-        r.receive('a', { t: 'input', i: [s] });
+        next++;
+        r.receive('a', { t: 'input', i: sent.slice(Math.max(0, next - 4), next) });
       }
       const tick = r.tick().get('a')!;
       const want = at.get(tick.a)!;

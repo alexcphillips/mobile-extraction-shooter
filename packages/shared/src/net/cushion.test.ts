@@ -30,4 +30,18 @@ describe('Cushion', () => {
   it('goes straight to the latest after a long gap', () => {
     expect(run([1, 0, 300]).left).toBeLessThanOrEqual(5);
   });
+
+  it('never jumps when told not to, only takes a burst faster', () => {
+    const c = new Cushion({ most: Infinity, burst: 3 });
+    let waiting = 1;
+    const took: number[] = [];
+    for (const came of [0, 0, 30, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) {
+      waiting += came;
+      const n = c.take(waiting);
+      took.push(n);
+      waiting -= n;
+    }
+    expect(Math.max(...took)).toBe(3);
+    expect(waiting).toBeLessThanOrEqual(6);
+  });
 });

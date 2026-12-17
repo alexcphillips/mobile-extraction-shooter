@@ -155,6 +155,12 @@ const SILENT_TICKS = 15;
 const STEPS_PER_TICK = 3;
 
 /**
+ * A player's inputs are each a step their phone already showed, so after a stall they're
+ * taken STEPS_PER_TICK at a time, never jumped over (MOST_WAITING bounds the line).
+ */
+const INPUT_CUSHION = { most: Infinity, burst: STEPS_PER_TICK };
+
+/**
  * Inputs a player may send ahead of the raid's ticks (C16): one a tick, with this many
  * saved up for a burst after a stall. More than that is dropped.
  */
@@ -364,7 +370,7 @@ export class RaidLoop {
       ready: false,
       connected: false,
       goneAt: null,
-      cushion: new Cushion(),
+      cushion: new Cushion(INPUT_CUSHION),
       tally: newTally(),
       done: false,
       perf: null,
@@ -555,7 +561,7 @@ export class RaidLoop {
     if (this.out(account)) return null;
     // Inputs from before they went are stale.
     s.queue.length = 0;
-    s.cushion = new Cushion();
+    s.cushion = new Cushion(INPUT_CUSHION);
     s.fresh = true;
     return this.welcome(s);
   }

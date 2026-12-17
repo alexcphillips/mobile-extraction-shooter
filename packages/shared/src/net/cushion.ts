@@ -17,13 +17,32 @@ const BURST = 4;
 /** More than this waiting (a hidden page came back): straight to the latest. */
 const MOST = 20;
 
+/**
+ * How a Cushion catches up. The raid server's ticks, on the phone, jump to the latest after
+ * a long gap (the defaults): what's past is past. A player's inputs, on the raid server,
+ * are each a step their phone already showed: never jumped over, only taken faster.
+ */
+export interface CushionOptions {
+  /** More than this waiting: straight to the latest (Infinity: never). */
+  most?: number;
+  /** How many it takes a tick in a burst after a stall. */
+  burst?: number;
+}
+
 export class Cushion {
+  private readonly most: number;
+  private readonly burst: number;
   private keep = KEEP;
   private low = Infinity;
   private age = 0;
   private calm = 0;
   private dry = false;
   private started = false;
+
+  constructor(options: CushionOptions = {}) {
+    this.most = options.most ?? MOST;
+    this.burst = options.burst ?? 2;
+  }
 
   /** How many of the `waiting` to use this tick. */
   take(waiting: number): number {
@@ -34,11 +53,11 @@ export class Cushion {
       return 0;
     }
     this.started = true;
-    if (waiting > MOST) {
+    if (waiting > this.most) {
       this.low = this.keep;
       return waiting - this.keep;
     }
-    let n = waiting > this.keep + BURST ? 2 : 1;
+    let n = waiting > this.keep + BURST ? Math.min(this.burst, waiting) : 1;
     this.low = Math.min(this.low, waiting - n);
     // The whole window it had more in hand than it needs: one tick shorter.
     if (this.age + 1 >= WINDOW && n === 1 && this.low > this.keep) n = 2;
