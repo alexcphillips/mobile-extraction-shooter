@@ -97,8 +97,11 @@ export interface MagazineRefund {
   sold: Map<string, number>;
 }
 
-/** The Mail message for magazines gone: what they sold for, with their rounds attached. */
-export function magazineMail(r: MagazineRefund, at: number) {
+/**
+ * The Mail message for magazines gone: what they sold for, with their rounds attached.
+ * `partOfGun`: why, as of format 29 (a gun's own magazine is part of it), not format 27.
+ */
+export function magazineMail(r: MagazineRefund, at: number, partOfGun = false) {
   const parts: string[] = [];
   let money = 0;
   const list = [...r.sold]
@@ -109,13 +112,20 @@ export function magazineMail(r: MagazineRefund, at: number) {
       return `${n > 1 ? `${n} × ` : ''}${m.name} (${price})`;
     })
     .join(', ');
-  if (list) parts.push(`the vendors bought your magazines: ${list}`);
+  if (list)
+    parts.push(
+      partOfGun
+        ? `the vendors bought the loose ones you had: ${list}`
+        : `the vendors bought your magazines: ${list}`,
+    );
   const n = [...r.rounds.values()].reduce((a, b) => a + b, 0);
   if (n) parts.push(`the ${n} rounds that were in them are attached`);
   return {
     at,
-    title: 'Magazines are gone',
-    text: `Guns now load straight from the rounds you carry, so ${parts.join(', and ')}.`,
+    title: partOfGun ? 'Magazines are part of the gun' : 'Magazines are gone',
+    text: partOfGun
+      ? `A gun's standard magazine is part of the gun now, not an item, so ${parts.join(', and ')}.`
+      : `Guns now load straight from the rounds you carry, so ${parts.join(', and ')}.`,
     items: [...r.rounds].map(([item, count]) => ({ item, count })),
     money,
   };

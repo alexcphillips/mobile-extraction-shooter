@@ -778,7 +778,8 @@ market.post('/collect', async (c) => {
       items: mailed,
     });
   if (plates.length) sendMail(profile, plateMail(plates, now));
-  if (mags.sold.size) sendMail(profile, magazineMail(mags, now));
+  // Listed before a gun's own magazine became part of it (ID-10).
+  if (mags.sold.size) sendMail(profile, magazineMail(mags, now, true));
   if (!saleIds.length && !back.length)
     return c.json({ ...current, collected } satisfies MarketCollectResponse);
   const op = crypto.randomUUID();

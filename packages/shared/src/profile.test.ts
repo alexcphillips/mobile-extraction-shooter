@@ -407,7 +407,7 @@ describe('PROFILE_FORMAT', () => {
     ]);
   });
 
-  it("takes a gun's own magazine out of its slot, worn, stored and in Mail, and sells a loose one (format 28 → 29)", () => {
+  it("takes a gun's own magazine out of its slot, worn, stored and in Mail, and sells a loose one, losing no rounds (format 28 → 29)", () => {
     const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
     old.formatVersion = 28;
     const cell = (x: number, item: unknown) => ({ x, y: 0, rotated: false, item });
@@ -416,6 +416,8 @@ describe('PROFILE_FORMAT', () => {
         ...JSON.parse(JSON.stringify(createWeapon(items, 'smg'))),
         item: 'm416',
         mag: 12,
+        // Rare rounds in it: they're the gun's, and stay with it.
+        loaded: 'ammo-556x45-m995',
       };
       g.attachments.magazine = own;
       return g;
@@ -426,20 +428,27 @@ describe('PROFILE_FORMAT', () => {
       // A magazine part fitted over its own stays.
       cell(4, gun('smg-drum')),
       cell(8, { item: 'm9a3-mag', count: 1 }),
+      // A loose one still holding rare rounds: they come back as loose rounds, never lost.
+      cell(9, { item: 'm416-mag', count: 1, mag: 25, loaded: 'ammo-556x45-m995' }),
     ];
     old.mail = [{ id: 'm-1', at: 1, title: 't', text: '', items: [gun('m416-mag')], money: 0 }];
     const p = loadContent(PROFILE_FORMAT, old, 'p');
     expect(p.gear.primary1!.attachments!.magazine).toBeNull();
     expect(p.gear.primary1!.mag).toBe(12);
+    expect(p.gear.primary1!.loaded).toBe('ammo-556x45-m995');
     const left = p.stash[0]!.items.map((g) => g.item);
     expect(left.map((i) => [i.item, i.attachments?.magazine])).toEqual([
       ['m416', null],
       ['m416', 'smg-drum'],
     ]);
     expect(p.mail![0]!.items[0]!.attachments!.magazine).toBeNull();
-    // The loose one is sold as in 26 → 27; nothing is paid for the ones in guns.
+    // The loose ones are sold as in 26 → 27, their rounds attached; nothing is paid for
+    // the ones in guns.
     expect(p.mail).toHaveLength(2);
-    expect(p.mail![1]!.money).toBe(750);
+    expect(p.mail![1]!.money).toBe(750 + 1250);
+    expect(p.mail![1]!.items).toEqual([{ item: 'ammo-556x45-m995', count: 25 }]);
+    expect(p.mail![1]!.title).toBe('Magazines are part of the gun');
+    expect(p.mail![1]!.text).toMatch(/part of the gun now, not an item.*25 rounds/);
   });
 
   it('starts the PMC level at 0 and moves British spellings to American (format 18 → 19)', () => {

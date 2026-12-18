@@ -478,7 +478,7 @@ export function retireMagazines(
     const mail = ((doc.mail as MailMessage[] | undefined) ??= []);
     let n = 0;
     for (const m of mail) n = Math.max(n, Number(m.id.slice(2)) || 0);
-    mail.push({ id: `m-${n + 1}`, ...(magazineMail(r, at) as Omit<MailMessage, 'id'>) });
+    mail.push({ id: `m-${n + 1}`, ...(magazineMail(r, at, !fitOwn) as Omit<MailMessage, 'id'>) });
   }
   return doc;
 }
