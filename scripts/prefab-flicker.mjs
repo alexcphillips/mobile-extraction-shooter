@@ -46,7 +46,8 @@ const colorOf = (c, slots) => (c && slots[c]) || c || '?';
 
 /**
  * Every box and cylinder in a prefab, in its frame: [{ kind, x, y, z, yaw, sx, sy, sz, r,
- * color, path }], skipping anything pitched or rolled (its faces aren't level or upright).
+ * color, path }], skipping anything pitched or rolled (its faces aren't level or upright) and
+ * invisible boxes (never drawn).
  */
 function shapes(id, frame = { x: 0, y: 0, z: 0, yaw: 0 }, slots = {}, path = [], seen = []) {
   const own = seen.length === 0;
@@ -72,7 +73,7 @@ function shapes(id, frame = { x: 0, y: 0, z: 0, yaw: 0 }, slots = {}, path = [],
         Object.entries(n.colors ?? {}).map(([k, v]) => [k, colorOf(v, colors)]),
       );
       out.push(...shapes(n.prefab, at, passed, here, seen.concat(id)));
-    } else if (n.type === 'box' && n.size) {
+    } else if (n.type === 'box' && n.size && !n.invisible) {
       const [sx, sy, sz] = n.size;
       out.push({
         kind: 'box',
