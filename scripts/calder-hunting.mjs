@@ -87,6 +87,8 @@ export function hunting(street) {
       door('x', 304, 40.5, F, 0.9),
       op('x', 304, 45.5, 4.6, F, 2.9),
       door('x', 309, 45.5),
+      // the stockroom's back aisle, past the stair, comes out in returns: no dead end
+      door('z', 38, 315.9, F, 1),
       // ground windows
       ...[280, 292].map((z) => win('z', 23, z, 1.6)),
       ...[282, 294].map((z) => win('z', 48, z, 1.6)),
@@ -201,7 +203,7 @@ export function hunting(street) {
   put('decoy-shelf', 36, 279.6);
   put('archery-target', 32.5, 299.4, 180);
   put('bow-rack', 47.9, 297.5, -90);
-  put('bear-mount', 25.6, 297.3);
+  put('bear-mount', 25.6, 297.3, 180);
   // under the mezzanine: clothing on racks, boots on the wall
   for (const z of [280.6, 285.4]) put('round-rack', 26.6, z);
   put('mannequin', 28.8, 278.2);
@@ -218,7 +220,7 @@ export function hunting(street) {
   put('stock-crate', 30.8, 309.6);
   // the restroom: one, for everyone
   put('toilet', 42.4, 306.5, -90);
-  put('steel-sink', 38.35, 306.5, 90);
+  put('restroom-basin', 38.3, 306.5, 90);
   // returns and repairs
   put('issue-counter', 42.6, 311.6);
   put('store-shelf', 43, 316.4, 180);
@@ -241,9 +243,26 @@ export function hunting(street) {
   put('office-chair', 43.8, 305.2, 180, U);
   put('filing-cabinet', 47.55, 301, -90, U);
   // the staff room
-  put('folding-table-set', 42, 312.6, 0, U);
+  put('wooden-table', 42, 312.6, 0, U);
   put('fridge-v2', 47.2, 309.1, -90, U);
   put('couch', 40, 316.5, 180, U);
+  // added after the user's notes (new pieces go last: calder-loot names them by number).
+  // The stockroom: two stock cabinets, a shelf down the back aisle
+  put('metal-cabinet', 32.7, 316.66, 180);
+  put('metal-cabinet', 23.35, 305, 90);
+  put('bond-shelf', 37.55, 310, -90);
+  // the office is the manager's: the store's cameras, its safe, the notices
+  put('monitor-desk', 36.45, 304, 90, U);
+  put('office-chair', 37.4, 304, -90, U);
+  put('office-safe', 47.5, 307.15, -90, U);
+  put('notice-board', 38.6, 307.96, 180, U);
+  put('water-cooler', 36.45, 300.5, 0, U);
+  // the staff room is the break room: its kitchen, chairs round the table, a low table
+  put('kitchen-run', 45.3, 308.35, 0, U);
+  put('folding-chair', 41.2, 312.6, 90, U);
+  put('folding-chair', 42.8, 312.6, -90, U);
+  put('folding-chair', 42, 313.45, 180, U);
+  put('coffee-table', 40, 315.3, 0, U);
 
   return group('hunting', [
     group('hunting-inside', [...walls, ...trims, ...floors, ...stairs, ...rails]),

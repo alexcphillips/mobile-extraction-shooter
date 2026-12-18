@@ -30,6 +30,7 @@
   "portrait-gilt": "scripts/calder-south-props.mjs",
   "postcard-spinner": "scripts/calder-south-props.mjs",
   "printing-press": "scripts/calder-south-props.mjs",
+  "restroom-basin": "scripts/calder-south-props.mjs",
   "sculpture-abstract": "scripts/calder-south-props.mjs",
   "tapestry": "scripts/calder-south-props.mjs"
 }

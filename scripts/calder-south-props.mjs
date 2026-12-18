@@ -1053,9 +1053,48 @@ const catalogingTable = prefab(
   { front: 0 },
 );
 
+
+// A public restroom's basin (the user's note: the steel kitchen sink read wrong): a wall-hung
+// basin on a tiled splashback, its mirror, soap and paper towels, a bin under the towels.
+// Faces +z with its back on the wall at z −0.25; everything hangs from the splashback.
+const restroomBasin = prefab(
+  'restroom-basin',
+  'Restroom basin',
+  ['home', 'office'],
+  {
+    tile: '#c9cfcc',
+    porcelain: '#e6e4dd',
+    bowl: '#c8ccc9',
+    steel: '#a3a9ae',
+    dark: '#3b3e42',
+    mirror: '#9db0b8',
+    white: '#d9d9d3',
+  },
+  [
+    d(-0.85, 0.5, 0.74, 1.12, -0.25, -0.23, 'tile'),
+    b(-0.28, 0.28, 0.68, 0.86, -0.245, 0.2, 'porcelain'),
+    d(-0.22, 0.22, 0.86, 0.862, -0.17, 0.14, 'bowl'),
+    d(-0.2, -0.17, 0.46, 0.68, -0.245, 0.02, 'steel'),
+    d(0.17, 0.2, 0.46, 0.68, -0.245, 0.02, 'steel'),
+    cyl(0, 0.36, -0.15, 0.025, 0.32, 'steel'),
+    d(-0.02, 0.02, 0.862, 0.98, -0.2, -0.16, 'steel'),
+    d(-0.02, 0.02, 0.95, 0.98, -0.16, -0.07, 'steel'),
+    d(-0.32, 0.32, 1.1, 1.75, -0.248, -0.235, 'steel'),
+    d(-0.29, 0.29, 1.13, 1.72, -0.235, -0.231, 'mirror'),
+    d(0.36, 0.46, 1.0, 1.2, -0.23, -0.15, 'white'),
+    d(0.4, 0.42, 0.96, 1.0, -0.19, -0.17, 'dark'),
+    d(-0.8, -0.48, 1.04, 1.44, -0.23, -0.1, 'white'),
+    d(-0.74, -0.54, 1.06, 1.08, -0.1, -0.096, 'dark'),
+    b(-0.79, -0.49, 0, 0.62, -0.245, 0.05, 'steel'),
+    d(-0.8, -0.48, 0.62, 0.65, -0.255, 0.06, 'dark'),
+  ],
+  { front: 0 },
+);
+
 await writePrefabs(
   [
     vitrine,
+    restroomBasin,
     conservationTable,
     cardCatalog,
     catalogingTable,

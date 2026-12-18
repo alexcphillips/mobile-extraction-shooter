@@ -1,0 +1,130 @@
+{
+  "formatVersion": 3,
+  "id": "restroom-basin",
+  "name": "Restroom basin",
+  "tags": ["home", "office"],
+  "colors": {
+    "tile": "#c9cfcc",
+    "porcelain": "#e6e4dd",
+    "bowl": "#c8ccc9",
+    "steel": "#a3a9ae",
+    "dark": "#3b3e42",
+    "mirror": "#9db0b8",
+    "white": "#d9d9d3"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.175, 0.74, -0.24],
+      "size": [1.35, 0.38, 0.02],
+      "color": "tile",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.68, -0.022],
+      "size": [0.56, 0.18, 0.445],
+      "color": "porcelain"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, -0.015],
+      "size": [0.44, 0.002, 0.31],
+      "color": "bowl",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.185, 0.46, -0.112],
+      "size": [0.03, 0.22, 0.265],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.185, 0.46, -0.112],
+      "size": [0.03, 0.22, 0.265],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.36, -0.15],
+      "radius": 0.025,
+      "height": 0.32,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.862, -0.18],
+      "size": [0.04, 0.118, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, -0.115],
+      "size": [0.04, 0.03, 0.09],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.1, -0.241],
+      "size": [0.64, 0.65, 0.013],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.13, -0.233],
+      "size": [0.58, 0.59, 0.004],
+      "color": "mirror",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.41, 1, -0.19],
+      "size": [0.1, 0.2, 0.08],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.41, 0.96, -0.18],
+      "size": [0.02, 0.04, 0.02],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.64, 1.04, -0.165],
+      "size": [0.32, 0.4, 0.13],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.64, 1.06, -0.098],
+      "size": [0.2, 0.02, 0.004],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.64, 0, -0.097],
+      "size": [0.3, 0.62, 0.295],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.64, 0.62, -0.097],
+      "size": [0.32, 0.03, 0.315],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}
