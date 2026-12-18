@@ -5,7 +5,7 @@
   "type": "weapon",
   "class": "sniper",
   "size": [5, 2],
-  "value": 50200,
+  "value": 52700,
   "weight": 5.15,
   "rarity": "common",
   "ammo": "ammo-762x54r-hpbt",

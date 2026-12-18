@@ -5,7 +5,7 @@
   "type": "weapon",
   "class": "sniper",
   "size": [5, 2],
-  "value": 150800,
+  "value": 153300,
   "weight": 5.7,
   "rarity": "common",
   "ammo": "ammo-338",

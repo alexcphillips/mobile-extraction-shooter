@@ -6,7 +6,7 @@ How guns are fed: straight from the loose rounds a player carries, with no magaz
 
 ### Rounds
 - Magazines are not items. A gun holds rounds up to its capacity; a magazine part in its magazine slot changes that capacity and its reload speed, like any other part.
-- A magazine-fed gun's standard magazine is part of the gun (`model.magazine` in content), never an item *(user's call)*: drawn and moved by the reload as before, but never looted, sold, carried, shown in the gun's magazine slot or taken off. Its weight is the gun's; the gun's value is its own, with nothing added for it *(user's call)*. Fitting an extended or drum magazine replaces its look; taking that off brings it back, and rounds over the own magazine's capacity go back into the inventory.
+- A magazine-fed gun's standard magazine is part of the gun (`model.magazine` in content), never an item *(user's call)*: drawn and moved by the reload as before, but never looted, sold, carried, shown in the gun's magazine slot or taken off. Its weight and value are the gun's. Fitting an extended or drum magazine replaces its look; taking that off brings it back, and rounds over the own magazine's capacity go back into the inventory.
 - One reload only: no fast reload that drops the magazine. Loading or unloading a gun from the inventory is instant.
 - A gun holds one kind of round at a time, never a mix. A reload takes rounds of the kind loaded, stack after stack; an empty gun takes the first ammo it fires found in the inventory.
 - With none of the loaded kind left to carry, a reload switches kind: the rounds in the gun go back into the inventory, and it fills with the first other ammo it fires found. If they don't fit back, the reload doesn't happen.

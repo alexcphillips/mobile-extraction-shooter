@@ -5,7 +5,7 @@
   "type": "weapon",
   "class": "pistol",
   "size": [2, 1],
-  "value": 13300,
+  "value": 14800,
   "weight": 0.9,
   "rarity": "common",
   "ammo": "ammo-9mm",

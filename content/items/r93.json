@@ -5,7 +5,7 @@
   "type": "weapon",
   "class": "sniper",
   "size": [5, 2],
-  "value": 30900,
+  "value": 33400,
   "weight": 4.65,
   "rarity": "common",
   "ammo": "ammo-762-tcw",

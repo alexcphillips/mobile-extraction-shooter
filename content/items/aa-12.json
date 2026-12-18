@@ -5,7 +5,7 @@
   "type": "weapon",
   "class": "shotgun",
   "size": [5, 2],
-  "value": 126000,
+  "value": 128500,
   "weight": 5.1,
   "rarity": "common",
   "ammo": "buckshot",

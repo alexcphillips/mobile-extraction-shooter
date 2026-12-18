@@ -5,7 +5,7 @@
   "type": "weapon",
   "class": "pistol",
   "size": [2, 1],
-  "value": 25000,
+  "value": 27000,
   "weight": 0.88,
   "rarity": "common",
   "ammo": "ammo-57x28-ss197sr",

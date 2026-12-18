@@ -339,10 +339,6 @@
       "barter": [
         {
           "item": "graphics-card",
-          "count": 1
-        },
-        {
-          "item": "ram-stick",
           "count": 2
         }
       ]

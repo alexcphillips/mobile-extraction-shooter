@@ -5,7 +5,7 @@
   "type": "weapon",
   "class": "dmr",
   "size": [5, 1],
-  "value": 29600,
+  "value": 31200,
   "weight": 4.1,
   "rarity": "common",
   "ammo": "ammo-762x54r-hpbt",

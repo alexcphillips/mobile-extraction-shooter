@@ -5,7 +5,7 @@
   "type": "weapon",
   "class": "smg",
   "size": [3, 2],
-  "value": 58000,
+  "value": 61200,
   "weight": 2.9,
   "rarity": "common",
   "ammo": "ammo-57x28",
