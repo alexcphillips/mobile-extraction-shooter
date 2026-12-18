@@ -9,11 +9,13 @@ import {
   bakeKey,
   bakeParts,
   bakeThings,
+  decodeBake,
   encodeBake,
   Shading,
   gridPieces,
   splitFaces,
   StandingLight,
+  thingCount,
 } from './light-bake';
 import { buildMap } from './map';
 import { DEFAULT_LIGHT } from './shade';
@@ -184,7 +186,10 @@ describe('splitting a face (LT-2)', () => {
       for (let k = 0; k < 9; k += 3) {
         const a = k,
           b = (k + 3) % 9;
-        longest = Math.max(longest, Math.hypot(pos[t + a]! - pos[t + b]!, pos[t + a + 2]! - pos[t + b + 2]!));
+        longest = Math.max(
+          longest,
+          Math.hypot(pos[t + a]! - pos[t + b]!, pos[t + a + 2]! - pos[t + b + 2]!),
+        );
       }
     expect(longest).toBeLessThan(3); // a 2 m cell's diagonal
   });
@@ -215,3 +220,42 @@ function colorSum(chunks: readonly THREE.BufferGeometry[]): number {
   }
   return s / Math.max(1, n);
 }
+
+describe('the bake file (PF-3)', () => {
+  it('reads back what was written: splits, sealed runs and things exactly, light within a step', () => {
+    const map = loadMap('tutorial');
+    const parts = bakeParts(buildMap(map));
+    const chunks = parts.chunks.map((g, k) => ({
+      splits: k ? [3, 4, 10, 2, 200, 129] : [],
+      values: Uint8Array.from(
+        { length: g.getAttribute('position').count },
+        (_, i) => (i * 37 + k * 11) % 256,
+      ),
+      sealed:
+        k === 1 ? [{ box: [-1.5, 0, 2, 3, 4.25, 5], runs: [0, 1, 127, 16_384, 2 ** 31, 300] }] : [],
+    }));
+    const things = Uint8Array.from({ length: thingCount(parts) }, (_, i) => (i * 7) % 256);
+    const file = encodeBake(7, chunks, things);
+    expect(bakeFileKey(file)).toBe(7);
+    const back = decodeBake(file, parts)!;
+    expect(back).not.toBeNull();
+    for (const [k, c] of chunks.entries()) {
+      const b = back.chunks[k]!;
+      expect(b.splits).toEqual(c.splits);
+      expect(b.sealed).toEqual(c.sealed);
+      expect(b.values.length).toBe(c.values.length);
+      const worst = c.values.reduce((m, v, i) => Math.max(m, Math.abs(b.values[i]! - v)), 0);
+      expect(worst).toBeLessThanOrEqual(1);
+    }
+    expect([...back.things]).toEqual([...things]);
+
+    // full light and full dark come back exact
+    const ends = chunks.map((c) => ({ ...c, values: c.values.map((v) => (v % 2) * 255) }));
+    const endsBack = decodeBake(encodeBake(7, ends, things), parts)!;
+    endsBack.chunks.forEach((c, k) => expect([...c.values]).toEqual([...ends[k]!.values]));
+
+    // a file cut short or with bytes left over reads as nothing
+    expect(decodeBake(file.subarray(0, file.length - 1), parts)).toBeNull();
+    expect(decodeBake(Uint8Array.of(...file, 0), parts)).toBeNull();
+  });
+});

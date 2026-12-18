@@ -30,7 +30,7 @@ import { propColors, propColorsChanged } from './prop-cull';
  */
 
 /** Bumped when the bake's rules change, so every old file reads as stale. */
-export const BAKE_VERSION = 19;
+export const BAKE_VERSION = 20;
 const MAGIC = 0x3142544c; // 'LTB1'
 const HEAD = 20;
 
@@ -773,7 +773,11 @@ function forStrips(p: number[][], axis: number, cell: number, each: (piece: numb
       if (da >= 0) above.push(a);
       if ((da < 0 && db > 0) || (da > 0 && db < 0)) {
         const f = da / (da - db);
-        const x = [a[0]! + (b[0]! - a[0]!) * f, a[1]! + (b[1]! - a[1]!) * f, a[2]! + (b[2]! - a[2]!) * f];
+        const x = [
+          a[0]! + (b[0]! - a[0]!) * f,
+          a[1]! + (b[1]! - a[1]!) * f,
+          a[2]! + (b[2]! - a[2]!) * f,
+        ];
         x[axis] = line;
         below.push(x);
         above.push(x);
@@ -962,7 +966,10 @@ export class Baker {
       const range = flat.get(f);
       if (range)
         for (let k = o / 3; k < o / 3 + 3; k++)
-          values[k] = Math.min(Math.round(range[1] * 255), Math.max(Math.round(range[0] * 255), values[k]!));
+          values[k] = Math.min(
+            Math.round(range[1] * 255),
+            Math.max(Math.round(range[0] * 255), values[k]!),
+          );
       o += 9;
     }
     return { splits, values, sealed: seal ? seal.groups(p0) : [] };
@@ -1053,7 +1060,8 @@ export class Baker {
       }
     }
     let fill = n ? sum / n : NaN;
-    if (n < 3 && fill !== fill) fill = this.at(mx + nx * LIFT, my + ny * LIFT, mz + nz * LIFT, nx, ny, nz);
+    if (n < 3 && fill !== fill)
+      fill = this.at(mx + nx * LIFT, my + ny * LIFT, mz + nz * LIFT, nx, ny, nz);
     for (let k = 0; k < 3; k++) {
       const v = corner[k]!;
       out[t / 3 + k] = Math.round((v === v ? v : fill) * 255);
@@ -1167,50 +1175,137 @@ export function bakeThings(b: Baker, parts: BakeParts): Uint8Array {
 
 /**
  * The file's bytes, before it's gzipped: the head (magic, version, key, chunk count, thing
- * count), then per chunk its split count, its splits (face u32, pieces u16), its vertex count
- * and a byte per vertex, its sealed group count and each group's box (6 f32), run count and
- * runs (first face u32, count u32), then a byte per thing. Little-endian.
+ * count; u32 little-endian), then per chunk, in varints (7 bits a byte, low first): its split
+ * count and splits (face as the step from the last split's, pieces), its vertex count and a
+ * byte per vertex, its sealed group count and each group's box (6 f32), run count and runs
+ * (first face as the step from the last run's end, count); then a byte per thing.
+ *
+ * A vertex's byte is its light in 128 steps (a step is under 1% of brightness, too fine to
+ * see), less a guess, mod 256: a face's first corner is guessed as the face before's first,
+ * its others as its first. Corners of one face mostly match, so the bytes are mostly 0 and
+ * gzip far better than the light itself (PF-3's download budget). Things keep 256 steps.
  */
 export function encodeBake(key: number, chunks: readonly ChunkBake[], things: Uint8Array) {
-  let size = HEAD + things.length;
+  const w = new Writer();
+  for (const x of [MAGIC, BAKE_VERSION, key, chunks.length, things.length]) w.u32(x);
   for (const c of chunks) {
-    size += 12 + (c.splits.length / 2) * 6 + c.values.length;
-    for (const g of c.sealed) size += 28 + g.runs.length * 4;
-  }
-  const out = new Uint8Array(size);
-  const v = new DataView(out.buffer);
-  v.setUint32(0, MAGIC, true);
-  v.setUint32(4, BAKE_VERSION, true);
-  v.setUint32(8, key, true);
-  v.setUint32(12, chunks.length, true);
-  v.setUint32(16, things.length, true);
-  let at = HEAD;
-  for (const c of chunks) {
-    v.setUint32(at, c.splits.length / 2, true);
-    at += 4;
+    w.uint(c.splits.length / 2);
+    let last = 0;
     for (let s = 0; s < c.splits.length; s += 2) {
-      v.setUint32(at, c.splits[s]!, true);
-      v.setUint16(at + 4, c.splits[s + 1]!, true);
-      at += 6;
+      w.uint(c.splits[s]! - last);
+      w.uint(c.splits[s + 1]!);
+      last = c.splits[s]!;
     }
-    v.setUint32(at, c.values.length, true);
-    at += 4;
-    out.set(c.values, at);
-    at += c.values.length;
-    v.setUint32(at, c.sealed.length, true);
-    at += 4;
+    const n = c.values.length;
+    w.uint(n);
+    const q = Uint8Array.from(c.values, toStep);
+    const out = w.take(n);
+    for (let i = 0; i < n; i++) out[i] = (q[i]! - (i ? q[guessFrom(i)]! : 0)) & 0xff;
+    w.uint(c.sealed.length);
     for (const g of c.sealed) {
-      for (let k = 0; k < 6; k++, at += 4) v.setFloat32(at, g.box[k]!, true);
-      v.setUint32(at, g.runs.length / 2, true);
-      at += 4;
-      for (const n of g.runs) {
-        v.setUint32(at, n, true);
-        at += 4;
+      for (const b of g.box) w.f32(b);
+      w.uint(g.runs.length / 2);
+      let end = 0;
+      for (let r = 0; r < g.runs.length; r += 2) {
+        w.uint(g.runs[r]! - end);
+        w.uint(g.runs[r + 1]!);
+        end = g.runs[r]! + g.runs[r + 1]!;
       }
     }
   }
-  out.set(things, at);
-  return out;
+  w.take(things.length).set(things);
+  return w.bytes();
+}
+
+/** A light (0-255) in the file's 128 steps, and back. */
+const toStep = (v: number) => Math.round((v * 127) / 255);
+const fromStep = (q: number) => Math.round((q * 255) / 127);
+
+/**
+ * The vertex whose step a vertex's is coded against: its face's first corner, or for a
+ * first corner, the face before's. The first vertex of all is sent whole.
+ */
+function guessFrom(i: number): number {
+  const corner = i % 3;
+  return corner ? i - corner : i - 3;
+}
+
+/** The file's bytes as they're written: grows as it goes. */
+class Writer {
+  private buf = new Uint8Array(1 << 16);
+  private at = 0;
+  private room(n: number) {
+    if (this.at + n <= this.buf.length) return;
+    let size = this.buf.length * 2;
+    while (size < this.at + n) size *= 2;
+    const next = new Uint8Array(size);
+    next.set(this.buf.subarray(0, this.at));
+    this.buf = next;
+  }
+  /** n bytes to fill in, in place. */
+  take(n: number): Uint8Array {
+    this.room(n);
+    const out = this.buf.subarray(this.at, this.at + n);
+    this.at += n;
+    return out;
+  }
+  u32(x: number) {
+    new DataView(this.take(4).buffer, this.at - 4, 4).setUint32(0, x, true);
+  }
+  f32(x: number) {
+    new DataView(this.take(4).buffer, this.at - 4, 4).setFloat32(0, x, true);
+  }
+  uint(x: number) {
+    if (!(x >= 0 && Number.isInteger(x))) throw new Error(`encodeBake: ${x} isn't a count`);
+    while (x > 0x7f) {
+      this.take(1)[0] = (x & 0x7f) | 0x80;
+      x = Math.floor(x / 128);
+    }
+    this.take(1)[0] = x;
+  }
+  bytes(): Uint8Array {
+    return this.buf.slice(0, this.at);
+  }
+}
+
+/** The file read in order; `ok` turns false, and reads give 0, once it runs past the end. */
+class Reader {
+  at = 0;
+  ok = true;
+  private readonly view: DataView;
+  constructor(readonly file: Uint8Array) {
+    this.view = new DataView(file.buffer, file.byteOffset, file.byteLength);
+  }
+  private has(n: number): boolean {
+    if (this.at + n > this.file.length) this.ok = false;
+    return this.ok;
+  }
+  u32(): number {
+    if (!this.has(4)) return 0;
+    this.at += 4;
+    return this.view.getUint32(this.at - 4, true);
+  }
+  f32(): number {
+    if (!this.has(4)) return 0;
+    this.at += 4;
+    return this.view.getFloat32(this.at - 4, true);
+  }
+  uint(): number {
+    let x = 0;
+    for (let scale = 1; this.has(1); scale *= 128) {
+      const b = this.file[this.at++]!;
+      x += (b & 0x7f) * scale;
+      if (b < 0x80) return x;
+      if (scale > 2 ** 35) break;
+    }
+    this.ok = false;
+    return 0;
+  }
+  bytes(n: number): Uint8Array {
+    if (!this.has(n)) return new Uint8Array(0);
+    this.at += n;
+    return this.file.subarray(this.at - n, this.at);
+  }
 }
 
 /** The key a file was baked with, or null if it isn't a bake of this version. */
@@ -1222,45 +1317,48 @@ export function bakeFileKey(file: Uint8Array): number | null {
 }
 
 /** The file's chunks and things, or null if it doesn't fit `parts`. */
-function decodeBake(
+export function decodeBake(
   file: Uint8Array,
   parts: BakeParts,
 ): { chunks: ChunkBake[]; things: Uint8Array } | null {
-  const v = new DataView(file.buffer, file.byteOffset, file.byteLength);
-  if (v.getUint32(12, true) !== parts.chunks.length) return null;
-  if (v.getUint32(16, true) !== thingCount(parts)) return null;
+  const r = new Reader(file);
+  r.at = 12;
+  if (r.u32() !== parts.chunks.length) return null;
+  const thingTotal = r.u32();
+  if (thingTotal !== thingCount(parts)) return null;
   const chunks: ChunkBake[] = [];
-  let at = HEAD;
   for (let k = 0; k < parts.chunks.length; k++) {
-    if (at + 4 > file.length) return null;
-    const n = v.getUint32(at, true);
-    at += 4;
     const splits: number[] = [];
-    for (let s = 0; s < n; s++, at += 6)
-      splits.push(v.getUint32(at, true), v.getUint16(at + 4, true));
-    const count = v.getUint32(at, true);
-    at += 4;
-    if (at + count + 4 > file.length) return null;
-    const values = file.subarray(at, at + count);
-    at += count;
+    let last = 0;
+    for (let s = r.uint(); s > 0 && r.ok; s--) {
+      last += r.uint();
+      splits.push(last, r.uint());
+    }
+    const n = r.uint();
+    const coded = r.bytes(n);
+    if (!r.ok) return null;
+    const q = new Uint8Array(n);
+    for (let i = 0; i < n; i++) q[i] = (coded[i]! + (i ? q[guessFrom(i)]! : 0)) & 0xff;
+    const values = Uint8Array.from(q, fromStep);
     const sealed: SealedGroup[] = [];
-    const groups = v.getUint32(at, true);
-    at += 4;
-    for (let g = 0; g < groups; g++) {
-      if (at + 28 > file.length) return null;
+    for (let g = r.uint(); g > 0 && r.ok; g--) {
       const box: number[] = [];
-      for (let k = 0; k < 6; k++, at += 4) box.push(v.getFloat32(at, true));
-      const n = v.getUint32(at, true) * 2;
-      at += 4;
-      if (at + n * 4 > file.length) return null;
+      for (let b = 0; b < 6; b++) box.push(r.f32());
       const runs: number[] = [];
-      for (let k = 0; k < n; k++, at += 4) runs.push(v.getUint32(at, true));
+      let end = 0;
+      for (let c = r.uint(); c > 0 && r.ok; c--) {
+        const first = end + r.uint();
+        const count = r.uint();
+        runs.push(first, count);
+        end = first + count;
+      }
       sealed.push({ box, runs });
     }
+    if (!r.ok) return null;
     chunks.push({ splits, values, sealed });
   }
-  const things = file.subarray(at);
-  return things.length === thingCount(parts) ? { chunks, things } : null;
+  const things = r.bytes(thingTotal);
+  return r.ok && r.at === file.length ? { chunks, things } : null;
 }
 
 // ---- in game -------------------------------------------------------------------------
