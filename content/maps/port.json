@@ -283369,10 +283369,10 @@
     },
     {
       "type": "lootSpawn",
-      "pos": [484.5, 15.6, 54],
-      "yaw": -30,
-      "id": "tester",
-      "lootTable": "house-paintings",
+      "pos": [194.5, 3.618, 64.095],
+      "yaw": 0,
+      "id": "loose-painting",
+      "lootTable": "all-paintings",
       "chance": 0.2
     }
   ],
