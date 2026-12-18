@@ -736,8 +736,12 @@ export function calderLoot(nodes, lib, prefabs) {
       'museum-f65-museum-vitrine',
     ],
     blend('museum-case'),
-    { chance: 0.3 },
+    // inside, on the felt under the glass, not on the lid
+    { chance: 0.3, under: 1 },
   );
+  // the history hall's bench: a visitor's papers left behind, so the hall isn't empty half
+  // the time (the press has no clear surface)
+  L.spot('museum-f12-mall-bench', 'museum-hall-bench-spot', 'documents', { chance: 0.4 });
   L.spots(
     [
       'museum-f64-plan-rack',
@@ -759,7 +763,7 @@ export function calderLoot(nodes, lib, prefabs) {
       under: 1.3,
     },
   );
-  L.spots(['museum-f76-lab-bench', 'museum-f77-lab-bench'], 'craftwork-fine', {
+  L.spots(['museum-f76-conservation-table', 'museum-f77-conservation-table'], 'craftwork-fine', {
     chance: 0.1,
     under: 1.3,
   });
@@ -780,10 +784,7 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('museum-f74-filing-cabinet', blend('records-cabinet'));
   L.spotLoot('museum-f111-executive-desk', blend('executive-desk'));
   // the other cabinets: the staff's own papers; the records are in the archive's one
-  L.fill(
-    ['museum-f70-filing-cabinet', 'museum-f75-filing-cabinet', 'museum-f114-filing-cabinet'],
-    blend('office-desk'),
-  );
+  L.fill(['museum-f70-filing-cabinet', 'museum-f75-filing-cabinet'], blend('office-desk'));
   L.spot('museum-f102-conference-table', 'museum-board-spot', 'documents', { chance: 0.5 });
 
   // ---- The locked rooms' keys.

@@ -1,0 +1,186 @@
+{
+  "formatVersion": 3,
+  "id": "conservation-table",
+  "name": "Conservation table",
+  "tags": ["office"],
+  "colors": {
+    "steel": "#8a8e90",
+    "felt": "#c9c6bc",
+    "frame": "#8a6a3a",
+    "sky": "#8fa3a8",
+    "land": "#5e6a48",
+    "lamp": "#3c4043",
+    "lens": "#b8d2d8",
+    "jar": "#d8d4c8",
+    "amber": "#8a5a24",
+    "brush": "#6b4a2e"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-1.14, 0, -0.54],
+      "size": [0.06, 0.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [1.14, 0, -0.54],
+      "size": [0.06, 0.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-1.14, 0, 0.54],
+      "size": [0.06, 0.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [1.14, 0, 0.54],
+      "size": [0.06, 0.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.15, -0.51],
+      "size": [2.22, 0.03, 0.02],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.15, 0.51],
+      "size": [2.22, 0.03, 0.02],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0],
+      "size": [2.4, 0.04, 1.2],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.84, 0],
+      "size": [2.34, 0.02, 1.14],
+      "color": "felt"
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.86, 0],
+      "size": [1, 0.03, 0.76],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.89, -0.155],
+      "size": [0.86, 0.005, 0.31],
+      "color": "sky",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.89, 0.155],
+      "size": [0.86, 0.005, 0.31],
+      "color": "land",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.48, 0.895, -0.16],
+      "size": [0.24, 0.003, 0.16],
+      "color": "felt",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.86, -0.56],
+      "size": [0.08, 0.05, 0.08],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.91, -0.56],
+      "radius": 0.015,
+      "height": 0.40999999999999986,
+      "sides": 8,
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 1.32, -0.31],
+      "size": [0.03, 0.03, 0.5],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 1.2, -0.06],
+      "radius": 0.11,
+      "height": 0.035,
+      "sides": 12,
+      "color": "lens",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 1.235, -0.06],
+      "size": [0.03, 0.085, 0.03],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 0.86, -0.38],
+      "radius": 0.05,
+      "height": 0.12,
+      "sides": 8,
+      "color": "jar",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 0.98, -0.39],
+      "size": [0.012, 0.12, 0.012],
+      "color": "brush",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.72, 0.98, -0.37],
+      "size": [0.012, 0.12, 0.012],
+      "color": "brush",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.98, -0.4],
+      "size": [0.012, 0.12, 0.012],
+      "color": "brush",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.92, 0.86, -0.42],
+      "radius": 0.04,
+      "height": 0.16,
+      "sides": 8,
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.04, 0.86, -0.36],
+      "radius": 0.035,
+      "height": 0.12,
+      "sides": 8,
+      "color": "amber",
+      "collide": false
+    }
+  ]
+}

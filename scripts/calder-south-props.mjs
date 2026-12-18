@@ -70,9 +70,35 @@ function glassBox(hx, hz, y0, y1) {
   ];
 }
 
+/**
+ * glassBox with real panes (seen through, shot out, solid to a hand until broken) in place
+ * of drawn ones: four upright panes, the same posts at the corners.
+ */
+function realGlassBox(hx, hz, y0, y1) {
+  const t = 0.01;
+  const p = 0.025;
+  const pane = (x, z, yaw, width) => ({
+    type: 'glass',
+    pos: [r3(x), r3(y0), r3(z)],
+    ...(yaw ? { yaw } : {}),
+    size: [r3(width), r3(y1 - y0)],
+    thickness: t,
+    color: 'glass',
+  });
+  return [
+    pane(0, hz - t / 2, 0, 2 * (hx - p)),
+    pane(0, -hz + t / 2, 0, 2 * (hx - p)),
+    pane(-hx + t / 2, 0, 90, 2 * (hz - p)),
+    pane(hx - t / 2, 0, 90, 2 * (hz - p)),
+    ...glassBox(hx, hz, y0, y1).filter((n) => n.color === 'frame'),
+  ];
+}
+
 // ---------------------------------------------------------------- museum display case
-// A plinth of dark wood with a glass case on it: a silver ewer, a plate on its stand, a row
-// of coins on the felt. Waist-high where it collides (the plinth), the glass over it too.
+// A plinth of dark wood with a glass case on it: a row of coins and their card on the felt,
+// room beside them for the piece loot puts in (calder-loot, on the felt). The panes are real
+// glass, so what's inside is seen, and taking it means breaking the glass (the user's call:
+// smash to loot, loud). The lid is solid. Waist-high where it collides (the plinth).
 const vitrine = prefab(
   'museum-vitrine',
   'Museum display case',
@@ -90,18 +116,10 @@ const vitrine = prefab(
   [
     b(-0.5, 0.5, 0, 0.9, -0.35, 0.35, 'base'),
     d(-0.52, 0.52, 0.01, 0.1, -0.37, 0.37, 'trim'),
-    d(-0.52, 0.52, 0.86, 0.9, -0.37, 0.37, 'trim'),
-    solid(-0.48, 0.48, 0.9, 1.64, -0.33, 0.33),
-    d(-0.47, 0.47, 0.9, 0.92, -0.32, 0.32, 'felt'),
-    ...glassBox(0.5, 0.35, 0.905, 1.65),
-    d(-0.52, 0.52, 1.65, 1.69, -0.37, 0.37, 'frame'),
-    // the ewer: foot, body, neck
-    cyl(-0.24, 0.92, -0.02, 0.05, 0.03, 'silver'),
-    cyl(-0.24, 0.95, -0.02, 0.08, 0.16, 'silver', { sides: 10 }),
-    cyl(-0.24, 1.11, -0.02, 0.035, 0.12, 'silver'),
-    // the plate on its stand
-    d(0.04, 0.2, 0.92, 0.96, 0.02, 0.1, 'trim'),
-    cyl(0.12, 0.96, 0.06, 0.15, 0.02, 'silver', { sides: 12, pitch: -70 }),
+    d(-0.52, 0.52, 0.86, 0.898, -0.37, 0.37, 'trim'),
+    b(-0.47, 0.47, 0.9, 0.92, -0.32, 0.32, 'felt'),
+    ...realGlassBox(0.5, 0.35, 0.905, 1.65),
+    b(-0.52, 0.52, 1.65, 1.69, -0.37, 0.37, 'frame'),
     // the coins, and their card
     ...[-0.02, 0.1, 0.22, 0.34].map((x) => cyl(x, 0.92, 0.22, 0.025, 0.008, 'gold')),
     d(0.28, 0.42, 0.92, 0.925, -0.25, -0.17, 'card'),
@@ -840,9 +858,207 @@ const kayak = prefab(
   ],
 );
 
+// ---------------------------------------------------------------- the museum's back rooms
+// (the user's notes: the curator's office read as any office, the conservation lab as a
+// science lab.) A conservation table, where a painting lies face up under a magnifier while
+// it's cleaned; a card catalog, the curator's oak cabinet of index drawers; a cataloging table
+// with finds on trays, their tags, gloves and the ledger. Origin on the floor under the
+// middle, front on +z. Muted finishes (the house's plain-finish rule).
+/** A magnifier on a clamped post, its arm reaching +z over the work, the lens at (x, y, z). */
+const magnifier = (x, z0, y0, reach, y, color) => [
+  d(x - 0.04, x + 0.04, y0, y0 + 0.05, z0 - 0.04, z0 + 0.04, color),
+  cyl(x, y0 + 0.05, z0, 0.015, y + 0.12 - y0 - 0.05, color),
+  d(x - 0.015, x + 0.015, y + 0.12, y + 0.15, z0, z0 + reach, color),
+  cyl(x, y, z0 + reach, 0.11, 0.035, 'lens', { sides: 12 }),
+  d(x - 0.015, x + 0.015, y + 0.035, y + 0.12, z0 + reach - 0.015, z0 + reach + 0.015, color),
+];
+
+const conservationTable = prefab(
+  'conservation-table',
+  'Conservation table',
+  ['office'],
+  {
+    steel: '#8a8e90',
+    felt: '#c9c6bc',
+    frame: '#8a6a3a',
+    sky: '#8fa3a8',
+    land: '#5e6a48',
+    lamp: '#3c4043',
+    lens: '#b8d2d8',
+    jar: '#d8d4c8',
+    amber: '#8a5a24',
+    brush: '#6b4a2e',
+  },
+  [
+    // steel legs and a slab top, the padded felt over it: you work standing, it's waist cover
+    ...[
+      [-1.14, -0.54],
+      [1.14, -0.54],
+      [-1.14, 0.54],
+      [1.14, 0.54],
+    ].map(([x, z]) => b(x - 0.03, x + 0.03, 0, 0.8, z - 0.03, z + 0.03, 'steel')),
+    d(-1.11, 1.11, 0.15, 0.18, -0.52, -0.5, 'steel'),
+    d(-1.11, 1.11, 0.15, 0.18, 0.5, 0.52, 'steel'),
+    b(-1.2, 1.2, 0.8, 0.84, -0.6, 0.6, 'steel'),
+    b(-1.17, 1.17, 0.84, 0.86, -0.57, 0.57, 'felt'),
+    // the painting face up, mid-cleaning: its frame, the sky and the land, a cleaned patch
+    d(-1.0, 0.0, 0.86, 0.89, -0.38, 0.38, 'frame'),
+    d(-0.93, -0.07, 0.89, 0.895, -0.31, 0.0, 'sky'),
+    d(-0.93, -0.07, 0.89, 0.895, 0.0, 0.31, 'land'),
+    d(-0.6, -0.36, 0.895, 0.898, -0.24, -0.08, 'felt'),
+    ...magnifier(-0.5, -0.56, 0.86, 0.5, 1.2, 'lamp'),
+    // the brushes in their jar, the solvents
+    cyl(0.7, 0.86, -0.38, 0.05, 0.12, 'jar'),
+    ...[
+      [0.68, -0.39],
+      [0.72, -0.37],
+      [0.7, -0.4],
+    ].map(([x, z]) => d(x - 0.006, x + 0.006, 0.98, 1.1, z - 0.006, z + 0.006, 'brush')),
+    cyl(0.92, 0.86, -0.42, 0.04, 0.16, 'amber'),
+    cyl(1.04, 0.86, -0.36, 0.035, 0.12, 'amber'),
+  ],
+  { front: 0 },
+);
+
+const cardCatalog = prefab(
+  'card-catalog',
+  'Card catalog',
+  ['office'],
+  { oak: '#7a5a38', dark: '#3e2e20', brass: '#b0904a', card: '#e4dfcf' },
+  (() => {
+    const W = 0.9;
+    const H = 1.35;
+    const D = 0.5;
+    const rows = 5;
+    const cols = 3;
+    const fz = D / 2;
+    const n = [
+      b(-W / 2, W / 2, 0, H, -D / 2, D / 2, 'oak'),
+      d(-W / 2 - 0.02, W / 2 + 0.02, H, H + 0.04, -D / 2 - 0.02, D / 2 + 0.02, 'oak'),
+      d(-W / 2 + 0.02, W / 2 - 0.02, 0, 0.09, fz, fz + 0.004, 'dark'),
+    ];
+    const y0 = 0.12;
+    const rowH = (H - 0.05 - y0) / rows;
+    const colW = (W - 0.06) / cols;
+    // the gaps between drawers, as dark lines on the front
+    for (let r = 0; r <= rows; r++)
+      n.push(
+        d(
+          -W / 2 + 0.03,
+          W / 2 - 0.03,
+          y0 + r * rowH - 0.006,
+          y0 + r * rowH,
+          fz,
+          fz + 0.004,
+          'dark',
+        ),
+      );
+    for (let c = 1; c < cols; c++) {
+      const x = -W / 2 + 0.03 + c * colW;
+      n.push(d(x - 0.004, x + 0.004, y0, y0 + rows * rowH - 0.006, fz, fz + 0.004, 'dark'));
+    }
+    // a pull and a label card on each drawer; one drawer pulled out, its cards showing
+    for (let r = 0; r < rows; r++)
+      for (let c = 0; c < cols; c++) {
+        const x = -W / 2 + 0.03 + (c + 0.5) * colW;
+        const y = y0 + (r + 0.5) * rowH;
+        if (r === 2 && c === 0) continue;
+        n.push(d(x - 0.03, x + 0.03, y - 0.03, y - 0.012, fz + 0.004, fz + 0.024, 'brass'));
+        n.push(d(x - 0.035, x + 0.035, y + 0.01, y + 0.04, fz + 0.004, fz + 0.007, 'card'));
+      }
+    {
+      const x = -W / 2 + 0.03 + 0.5 * colW;
+      const y = y0 + 2 * rowH;
+      n.push(
+        d(
+          x - colW / 2 + 0.01,
+          x + colW / 2 - 0.01,
+          y + 0.005,
+          y + rowH - 0.01,
+          fz,
+          fz + 0.3,
+          'oak',
+        ),
+      );
+      n.push(
+        d(
+          x - colW / 2 + 0.03,
+          x + colW / 2 - 0.03,
+          y + rowH - 0.01,
+          y + rowH + 0.03,
+          fz + 0.04,
+          fz + 0.26,
+          'card',
+        ),
+      );
+      n.push(
+        d(
+          x - 0.03,
+          x + 0.03,
+          y + rowH / 2 - 0.03,
+          y + rowH / 2 - 0.012,
+          fz + 0.3,
+          fz + 0.32,
+          'brass',
+        ),
+      );
+    }
+    return n;
+  })(),
+  { front: 0 },
+);
+
+const catalogingTable = prefab(
+  'cataloging-table',
+  'Cataloging table',
+  ['office'],
+  {
+    wood: '#6b5038',
+    tray: '#2e3134',
+    shard: '#a8784c',
+    pot: '#8c5a3a',
+    tag: '#e6e2d6',
+    glove: '#eeeae0',
+    ledger: '#3d4a3a',
+    page: '#e4dfcf',
+    lamp: '#3c4043',
+    lens: '#b8d2d8',
+  },
+  [
+    ...[
+      [-0.86, -0.36],
+      [0.86, -0.36],
+      [-0.86, 0.36],
+      [0.86, 0.36],
+    ].map(([x, z]) => b(x - 0.03, x + 0.03, 0, 0.72, z - 0.03, z + 0.03, 'wood')),
+    b(-0.9, 0.9, 0.72, 0.76, -0.4, 0.4, 'wood'),
+    // two trays of finds, each with its tag
+    d(-0.78, -0.3, 0.76, 0.79, -0.3, 0.05, 'tray'),
+    d(-0.7, -0.6, 0.79, 0.81, -0.22, -0.14, 'shard', { yaw: 20 }),
+    d(-0.52, -0.42, 0.79, 0.8, -0.2, -0.1, 'shard', { yaw: -35 }),
+    d(-0.66, -0.54, 0.79, 0.805, -0.06, 0.02, 'shard', { yaw: 50 }),
+    cyl(-0.4, 0.79, -0.05, 0.05, 0.1, 'pot', { sides: 10 }),
+    d(-0.76, -0.68, 0.76, 0.762, 0.08, 0.13, 'tag'),
+    d(-0.2, 0.25, 0.76, 0.79, -0.3, 0.0, 'tray'),
+    ...[-0.12, -0.02, 0.08, 0.18].map((x) => cyl(x, 0.79, -0.15, 0.022, 0.008, 'shard')),
+    d(-0.18, -0.1, 0.76, 0.762, 0.03, 0.08, 'tag'),
+    // the ledger open, the gloves laid by it
+    d(0.35, 0.85, 0.76, 0.775, 0.0, 0.33, 'ledger'),
+    d(0.37, 0.595, 0.775, 0.785, 0.02, 0.31, 'page'),
+    d(0.605, 0.83, 0.775, 0.785, 0.02, 0.31, 'page'),
+    d(0.4, 0.5, 0.76, 0.775, -0.3, -0.18, 'glove', { yaw: 15 }),
+    d(0.55, 0.65, 0.76, 0.775, -0.28, -0.16, 'glove', { yaw: -10 }),
+    ...magnifier(-0.05, -0.37, 0.76, 0.22, 1.05, 'lamp'),
+  ],
+  { front: 0 },
+);
+
 await writePrefabs(
   [
     vitrine,
+    conservationTable,
+    cardCatalog,
+    catalogingTable,
     bust,
     statue,
     model,

@@ -1,0 +1,224 @@
+{
+  "formatVersion": 3,
+  "id": "cataloging-table",
+  "name": "Cataloging table",
+  "tags": ["office"],
+  "colors": {
+    "wood": "#6b5038",
+    "tray": "#2e3134",
+    "shard": "#a8784c",
+    "pot": "#8c5a3a",
+    "tag": "#e6e2d6",
+    "glove": "#eeeae0",
+    "ledger": "#3d4a3a",
+    "page": "#e4dfcf",
+    "lamp": "#3c4043",
+    "lens": "#b8d2d8"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.86, 0, -0.36],
+      "size": [0.06, 0.72, 0.06],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.86, 0, -0.36],
+      "size": [0.06, 0.72, 0.06],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.86, 0, 0.36],
+      "size": [0.06, 0.72, 0.06],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.86, 0, 0.36],
+      "size": [0.06, 0.72, 0.06],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0],
+      "size": [1.8, 0.04, 0.8],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.54, 0.76, -0.125],
+      "size": [0.48, 0.03, 0.35],
+      "color": "tray",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.65, 0.79, -0.18],
+      "size": [0.1, 0.02, 0.08],
+      "color": "shard",
+      "collide": false,
+      "yaw": 20
+    },
+    {
+      "type": "box",
+      "pos": [-0.47, 0.79, -0.15],
+      "size": [0.1, 0.01, 0.1],
+      "color": "shard",
+      "collide": false,
+      "yaw": -35
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.79, -0.02],
+      "size": [0.12, 0.015, 0.08],
+      "color": "shard",
+      "collide": false,
+      "yaw": 50
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.4, 0.79, -0.05],
+      "radius": 0.05,
+      "height": 0.1,
+      "sides": 10,
+      "color": "pot",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 0.76, 0.105],
+      "size": [0.08, 0.002, 0.05],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.025, 0.76, -0.15],
+      "size": [0.45, 0.03, 0.3],
+      "color": "tray",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.12, 0.79, -0.15],
+      "radius": 0.022,
+      "height": 0.008,
+      "sides": 8,
+      "color": "shard",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.02, 0.79, -0.15],
+      "radius": 0.022,
+      "height": 0.008,
+      "sides": 8,
+      "color": "shard",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.08, 0.79, -0.15],
+      "radius": 0.022,
+      "height": 0.008,
+      "sides": 8,
+      "color": "shard",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.18, 0.79, -0.15],
+      "radius": 0.022,
+      "height": 0.008,
+      "sides": 8,
+      "color": "shard",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0.76, 0.055],
+      "size": [0.08, 0.002, 0.05],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.76, 0.165],
+      "size": [0.5, 0.015, 0.33],
+      "color": "ledger",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.483, 0.775, 0.165],
+      "size": [0.225, 0.01, 0.29],
+      "color": "page",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.718, 0.775, 0.165],
+      "size": [0.225, 0.01, 0.29],
+      "color": "page",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 0.76, -0.24],
+      "size": [0.1, 0.015, 0.12],
+      "color": "glove",
+      "collide": false,
+      "yaw": 15
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.76, -0.22],
+      "size": [0.1, 0.015, 0.12],
+      "color": "glove",
+      "collide": false,
+      "yaw": -10
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0.76, -0.37],
+      "size": [0.08, 0.05, 0.08],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.05, 0.81, -0.37],
+      "radius": 0.015,
+      "height": 0.35999999999999993,
+      "sides": 8,
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 1.17, -0.26],
+      "size": [0.03, 0.03, 0.22],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.05, 1.05, -0.15],
+      "radius": 0.11,
+      "height": 0.035,
+      "sides": 12,
+      "color": "lens",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 1.085, -0.15],
+      "size": [0.03, 0.085, 0.03],
+      "color": "lamp",
+      "collide": false
+    }
+  ]
+}

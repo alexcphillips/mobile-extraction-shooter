@@ -31,51 +31,45 @@
     {
       "type": "box",
       "pos": [0, 0.86, 0],
-      "size": [1.04, 0.04, 0.74],
+      "size": [1.04, 0.038, 0.74],
       "color": "trim",
       "collide": false
     },
     {
       "type": "box",
       "pos": [0, 0.9, 0],
-      "size": [0.96, 0.74, 0.66],
-      "color": "#000000",
-      "invisible": true
-    },
-    {
-      "type": "box",
-      "pos": [0, 0.9, 0],
       "size": [0.94, 0.02, 0.64],
-      "color": "felt",
-      "collide": false
+      "color": "felt"
     },
     {
-      "type": "box",
+      "type": "glass",
       "pos": [0, 0.905, 0.345],
-      "size": [0.95, 0.745, 0.01],
-      "color": "glass",
-      "collide": false
+      "size": [0.95, 0.745],
+      "thickness": 0.01,
+      "color": "glass"
     },
     {
-      "type": "box",
+      "type": "glass",
       "pos": [0, 0.905, -0.345],
-      "size": [0.95, 0.745, 0.01],
-      "color": "glass",
-      "collide": false
+      "size": [0.95, 0.745],
+      "thickness": 0.01,
+      "color": "glass"
     },
     {
-      "type": "box",
+      "type": "glass",
       "pos": [-0.495, 0.905, 0],
-      "size": [0.01, 0.745, 0.65],
-      "color": "glass",
-      "collide": false
+      "yaw": 90,
+      "size": [0.65, 0.745],
+      "thickness": 0.01,
+      "color": "glass"
     },
     {
-      "type": "box",
+      "type": "glass",
       "pos": [0.495, 0.905, 0],
-      "size": [0.01, 0.745, 0.65],
-      "color": "glass",
-      "collide": false
+      "yaw": 90,
+      "size": [0.65, 0.745],
+      "thickness": 0.01,
+      "color": "glass"
     },
     {
       "type": "box",
@@ -109,52 +103,7 @@
       "type": "box",
       "pos": [0, 1.65, 0],
       "size": [1.04, 0.04, 0.74],
-      "color": "frame",
-      "collide": false
-    },
-    {
-      "type": "cylinder",
-      "pos": [-0.24, 0.92, -0.02],
-      "radius": 0.05,
-      "height": 0.03,
-      "sides": 8,
-      "color": "silver",
-      "collide": false
-    },
-    {
-      "type": "cylinder",
-      "pos": [-0.24, 0.95, -0.02],
-      "radius": 0.08,
-      "height": 0.16,
-      "sides": 10,
-      "color": "silver",
-      "collide": false
-    },
-    {
-      "type": "cylinder",
-      "pos": [-0.24, 1.11, -0.02],
-      "radius": 0.035,
-      "height": 0.12,
-      "sides": 8,
-      "color": "silver",
-      "collide": false
-    },
-    {
-      "type": "box",
-      "pos": [0.12, 0.92, 0.06],
-      "size": [0.16, 0.04, 0.08],
-      "color": "trim",
-      "collide": false
-    },
-    {
-      "type": "cylinder",
-      "pos": [0.12, 0.96, 0.06],
-      "radius": 0.15,
-      "height": 0.02,
-      "sides": 12,
-      "color": "silver",
-      "collide": false,
-      "pitch": -70
+      "color": "frame"
     },
     {
       "type": "cylinder",

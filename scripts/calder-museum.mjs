@@ -302,6 +302,8 @@ export function museum(street) {
     furniture.push(
       prefab(name, x, z, { id: id(`f${++fn}-${name}`), ...(yaw ? { yaw } : {}), ...extra }, y),
     );
+  // a piece taken out keeps its number, so the pieces after it keep the ids calder-loot names
+  const gone = () => ++fn;
   const art = (x, z, yaw, y, k) =>
     put('framed-painting', x, z, yaw, y, { colors: PAINTINGS[k % PAINTINGS.length] });
   // ground: the history hall's model of the city, its cases and the founders' portraits
@@ -330,7 +332,7 @@ export function museum(street) {
   put('mall-bench', 299.6, 229.6, 180);
   put('museum-bust', 305.2, 227.4);
   put('museum-bust', 305.2, 244.6);
-  put('sculpture-abstract', 304.7, 236);
+  put('sculpture-abstract', 304.7, 234.6); // off the door's side
   // security
   put('monitor-desk', 309, 233.3, 180);
   put('office-chair', 309, 232, 180);
@@ -358,10 +360,11 @@ export function museum(street) {
   // floor 2: the paintings gallery, hung on every wall and on two free walls down its middle
   [285, 294, 299, 304, 306.5].forEach((x, k) => art(x, 212.1, 0, U2, k + 3));
   [284.5, 296, 307].forEach((x, k) => art(x, 223.9, 180, U2, k + 1));
-  for (const [k, x] of [291, 304].entries()) {
+  for (const x of [291, 304]) {
     put('display-partition', x, 218, 0, U2);
-    art(x, 218.16, 0, U2, k + 4);
-    art(x, 217.84, 180, U2, k + 6);
+    // no paintings hung on the partitions (the user's): loot leans pieces against them
+    gone();
+    gone();
   }
   put('mall-bench', 297.5, 218, 0, U2);
   // silver and coins
@@ -385,9 +388,9 @@ export function museum(street) {
   put('metal-shelving', 311.65, 244.6, -90, U2);
   put('filing-cabinet', 306.45, 244.6, 90, U2);
   put('filing-cabinet', 306.45, 236.2, 90, U2);
-  // the conservation lab: a painting on the bench, the solvents' cabinet
-  put('lab-bench', 288, 251, 0, U2);
-  put('lab-bench', 288, 255, 180, U2);
+  // the conservation lab: paintings face up on the tables, one on the easel, the solvents' cabinet
+  put('conservation-table', 288, 251, 0, U2);
+  put('conservation-table', 288, 255, 180, U2);
   art(282.1, 251.6, 90, U2, 2);
   put('conservation-easel', 284, 254.4, 90, U2);
   put('metal-cabinet', 295.35, 256.6, -90, U2);
@@ -402,10 +405,10 @@ export function museum(street) {
   [286.6, 291, 299.9, 306.2, 309.8].forEach((x, k) => art(x, 212.1, 0, U3, k + 8));
   [285.8, 308.5].forEach((x, k) => art(x, 223.9, 180, U3, k + 2));
   put('portrait-gilt', 302, 223.9, 180, U3);
-  for (const [k, x] of [290.5, 304.5].entries()) {
+  for (const x of [290.5, 304.5]) {
     put('display-partition', x, 218, 0, U3);
-    art(x, 218.16, 0, U3, k + 5);
-    art(x, 217.84, 180, U3, k + 9);
+    gone();
+    gone();
   }
   put('museum-bust', 297.5, 216.2, 0, U3);
   put('mall-bench', 297.5, 219.8, 0, U3);
@@ -420,15 +423,24 @@ export function museum(street) {
   put('drinks-cabinet', 291.6, 233.5, -90, U3);
   put('tapestry', 282.1, 231, 90, U3);
   // the director
-  put('executive-desk', 287.4, 241, 0, U3);
+  put('executive-desk', 287.4, 241, 180, U3); // its drawers to the chair
   put('office-chair', 287.4, 242.4, 180, U3);
   put('bookcase-tall', 282.35, 241, 90, U3);
-  put('filing-cabinet', 291.55, 237, -90, U3);
+  gone(); // the director's filing cabinet, taken out (the user's)
   put('globe-stand', 284.2, 244.6, 0, U3);
   // the library
   for (const z of [231.6, 235, 238.4]) put('bookcase-tall', 311.65, z, -90, U3);
   put('wooden-table', 308.6, 242.4, 0, U3);
   for (const x of [307.6, 309.6]) put('wooden-chair', x, 243.6, 180, U3);
+
+  // added last, so the pieces before keep the ids calder-loot names: the curator's card
+  // catalog on the east wall and the cataloging table south of the desk (the user's notes:
+  // the room read as any office)
+  put('card-catalog', 311.7, 227.2, -90, U2);
+  put('cataloging-table', 309, 233.2, 0, U2);
+  // the lab's next jobs, crated, standing east of the tables: solid cover in the open room
+  put('painting-crate', 292.8, 253.2, 90, U2);
+  put('painting-crate', 294.1, 253.4, 84, U2);
 
   return group('museum', [
     group('museum-inside', [...walls, ...trims, ...floors, ...stairs, ...parapets, ...rails]),
@@ -452,8 +464,19 @@ function museumOutside(F, U2, U3, ROOF) {
   const [x0, z0, x1, z1] = FOOT;
   const look = [];
   // the cornice round the tall part and the low part's coping: out of reach
+  // a rim round the edge only (a slab over the whole roof hid the skylight's opening)
+  const RIM = 0.9;
   look.push(
-    box(x0 - 0.5, z0 - 0.5, x1 + 0.5, 246, ROOF, ROOF + 0.5, C.pale, { id: id('cornice') }),
+    box(x0 - 0.5, z0 - 0.5, x1 + 0.5, z0 + RIM - 0.5, ROOF, ROOF + 0.5, C.pale, {
+      id: id('cornice-n'),
+    }),
+    box(x0 - 0.5, 246 - RIM, x1 + 0.5, 246, ROOF, ROOF + 0.5, C.pale, { id: id('cornice-s') }),
+    box(x0 - 0.5, z0 + RIM - 0.5, x0 + RIM - 0.5, 246 - RIM, ROOF, ROOF + 0.5, C.pale, {
+      id: id('cornice-w'),
+    }),
+    box(x1 - RIM + 0.5, z0 + RIM - 0.5, x1 + 0.5, 246 - RIM, ROOF, ROOF + 0.5, C.pale, {
+      id: id('cornice-e'),
+    }),
   );
   // the low part's coping: a rim round its three outer edges
   look.push(
@@ -461,23 +484,78 @@ function museumOutside(F, U2, U3, ROOF) {
     box(x1 - 0.1, 246, x1 + 0.3, z1 + 0.3, U3, U3 + 0.6, C.pale, { id: id('coping-e') }),
     box(x0 + 0.1, z1 - 0.1, x1 - 0.1, z1 + 0.3, U3, U3 + 0.6, C.pale, { id: id('coping-s') }),
   );
-  // the skylight: a glazed lantern on a stone kerb over the void
+  // the skylight (the user's call): a glazed lantern over the void, on a stone kerb round
+  // its edge. Its sides are real glass in bays between posts; its top is glazing bars over
+  // open sky (glass can only stand upright), so the atrium floor sees sky through a grid and
+  // sun falls in. Out of reach.
   const [vx0, vz0, vx1, vz1] = VOID;
+  const KERB = 0.3;
+  const G0 = ROOF + 0.5;
+  const G1 = ROOF + 1.7;
+  const POST = 0.14;
+  const BAR = 0.08;
+  const mid = (vx0 + vx1) / 2;
   look.push(
-    box(vx0 - 0.3, vz0 - 0.3, vx1 + 0.3, vz0, ROOF + 0.5, ROOF + 1.4, C.stone, {
-      id: id('kerb-n'),
-    }),
-    box(vx0 - 0.3, vz1, vx1 + 0.3, vz1 + 0.3, ROOF + 0.5, ROOF + 1.4, C.stone, {
-      id: id('kerb-s'),
-    }),
-    box(vx0 - 0.3, vz0, vx0, vz1, ROOF + 0.5, ROOF + 1.4, C.stone, { id: id('kerb-w') }),
-    box(vx1, vz0, vx1 + 0.3, vz1, ROOF + 0.5, ROOF + 1.4, C.stone, { id: id('kerb-e') }),
-    drawn(vx0, vz0, vx1, vz1, ROOF + 1.3, ROOF + 1.36, C.glass, { id: id('skylight') }),
+    box(vx0 - KERB, vz0 - KERB, vx1 + KERB, vz0, ROOF, G0, C.stone, { id: id('kerb-n') }),
+    box(vx0 - KERB, vz1, vx1 + KERB, vz1 + KERB, ROOF, G0, C.stone, { id: id('kerb-s') }),
+    box(vx0 - KERB, vz0, vx0, vz1, ROOF, G0, C.stone, { id: id('kerb-w') }),
+    box(vx1, vz0, vx1 + KERB, vz1, ROOF, G0, C.stone, { id: id('kerb-e') }),
+    // the top: an edge beam on the posts, a spine down the long way, bars across
+    box(vx0 - KERB, vz0 - KERB, vx1 + KERB, vz0, G1, G1 + 0.2, C.dark, { id: id('beam-n') }),
+    box(vx0 - KERB, vz1, vx1 + KERB, vz1 + KERB, G1, G1 + 0.2, C.dark, { id: id('beam-s') }),
+    box(vx0 - KERB, vz0, vx0, vz1, G1, G1 + 0.2, C.dark, { id: id('beam-w') }),
+    box(vx1, vz0, vx1 + KERB, vz1, G1, G1 + 0.2, C.dark, { id: id('beam-e') }),
+    drawn(mid - BAR, vz0, mid + BAR, vz1, G1 + 0.04, G1 + 0.16, C.dark, { id: id('spine') }),
   );
-  for (let x = vx0 + 2; x < vx1 - 0.5; x += 2)
+  for (let z = vz0 + 1.5, k = 1; z < vz1 - 0.5; z += 1.5, k++)
     look.push(
-      drawn(x - 0.05, vz0, x + 0.05, vz1, ROOF + 1.36, ROOF + 1.44, C.dark, { id: id(`rib-${x}`) }),
+      drawn(vx0, z - BAR / 2, vx1, z + BAR / 2, G1 + 0.07, G1 + 0.13, C.dark, {
+        id: id(`bar-${k}`),
+      }),
     );
+  // the posts on the kerb's middle line, each corner once, and a pane in every bay
+  const lx0 = vx0 - KERB / 2;
+  const lx1 = vx1 + KERB / 2;
+  const lz0 = vz0 - KERB / 2;
+  const lz1 = vz1 + KERB / 2;
+  const post = (x, z, name) =>
+    look.push(
+      box(x - POST / 2, z - POST / 2, x + POST / 2, z + POST / 2, G0, G1, C.dark, {
+        id: id(`lantern-post-${name}`),
+      }),
+    );
+  const pane = (a, b, at, alongX, name) =>
+    look.push({
+      id: id(`lantern-pane-${name}`),
+      type: 'glass',
+      pos: alongX ? [(a + b) / 2, G0, at] : [at, G0, (a + b) / 2],
+      ...(alongX ? {} : { yaw: 90 }),
+      size: [b - a, G1 - G0],
+      thickness: 0.03,
+      color: C.glass,
+    });
+  for (const [x, z, k] of [
+    [lx0, lz0, 'nw'],
+    [lx1, lz0, 'ne'],
+    [lx0, lz1, 'sw'],
+    [lx1, lz1, 'se'],
+  ])
+    post(x, z, k);
+  for (const [a, b, at, alongX, side] of [
+    [lx0, lx1, lz0, true, 'n'],
+    [lx0, lx1, lz1, true, 's'],
+    [lz0, lz1, lx0, false, 'w'],
+    [lz0, lz1, lx1, false, 'e'],
+  ]) {
+    const n = Math.round((b - a) / 2.1);
+    const step = (b - a) / n;
+    for (let i = 0; i < n; i++) {
+      const p0 = a + i * step;
+      const p1 = p0 + step;
+      if (i > 0) post(alongX ? p0 : at, alongX ? at : p0, `${side}${i}`);
+      pane(p0 + POST / 2, p1 - POST / 2, at, alongX, `${side}${i + 1}`);
+    }
+  }
   // the front: pilasters either side of the doors, the entablature and a stepped pediment over
   for (const [k, z] of [229.6, 232.6, 237.4, 240.4].entries())
     look.push(

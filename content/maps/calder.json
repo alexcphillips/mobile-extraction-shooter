@@ -56187,7 +56187,7 @@
                 {
                   "type": "prefab",
                   "prefab": "sculpture-abstract",
-                  "pos": [304.7, 0.15, 236],
+                  "pos": [304.7, 0.15, 234.6],
                   "id": "museum-f25-sculpture-abstract"
                 },
                 {
@@ -56442,59 +56442,9 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [291, 4.45, 218.16],
-                  "id": "museum-f54-framed-painting",
-                  "colors": {
-                    "frame": "#8f7440",
-                    "sky": "#a5b5a0",
-                    "sea": "#5a7050",
-                    "hill": "#7a6a4a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [291, 4.45, 217.84],
-                  "id": "museum-f55-framed-painting",
-                  "yaw": 180,
-                  "colors": {
-                    "frame": "#6b4a2a",
-                    "sky": "#c9b98a",
-                    "sea": "#7a5a3a",
-                    "hill": "#4f5a3a"
-                  }
-                },
-                {
-                  "type": "prefab",
                   "prefab": "display-partition",
                   "pos": [304, 4.45, 218],
                   "id": "museum-f56-display-partition"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [304, 4.45, 218.16],
-                  "id": "museum-f57-framed-painting",
-                  "colors": {
-                    "frame": "#8f7440",
-                    "sky": "#b9b79f",
-                    "sea": "#51707a",
-                    "hill": "#5f6650"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [304, 4.45, 217.84],
-                  "id": "museum-f58-framed-painting",
-                  "yaw": 180,
-                  "colors": {
-                    "frame": "#a08a50",
-                    "sky": "#8fa3b5",
-                    "sea": "#3f5a6a",
-                    "hill": "#6a6a5a"
-                  }
                 },
                 {
                   "type": "prefab",
@@ -56630,15 +56580,15 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "lab-bench",
+                  "prefab": "conservation-table",
                   "pos": [288, 4.45, 251],
-                  "id": "museum-f76-lab-bench"
+                  "id": "museum-f76-conservation-table"
                 },
                 {
                   "type": "prefab",
-                  "prefab": "lab-bench",
+                  "prefab": "conservation-table",
                   "pos": [288, 4.45, 255],
-                  "id": "museum-f77-lab-bench",
+                  "id": "museum-f77-conservation-table",
                   "yaw": 180
                 },
                 {
@@ -56811,59 +56761,9 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [290.5, 8.75, 218.16],
-                  "id": "museum-f95-framed-painting",
-                  "colors": {
-                    "frame": "#8f7440",
-                    "sky": "#b9b79f",
-                    "sea": "#51707a",
-                    "hill": "#5f6650"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [290.5, 8.75, 217.84],
-                  "id": "museum-f96-framed-painting",
-                  "yaw": 180,
-                  "colors": {
-                    "frame": "#8f7440",
-                    "sky": "#a5b5a0",
-                    "sea": "#5a7050",
-                    "hill": "#7a6a4a"
-                  }
-                },
-                {
-                  "type": "prefab",
                   "prefab": "display-partition",
                   "pos": [304.5, 8.75, 218],
                   "id": "museum-f97-display-partition"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [304.5, 8.75, 218.16],
-                  "id": "museum-f98-framed-painting",
-                  "colors": {
-                    "frame": "#6b4a2a",
-                    "sky": "#c9b98a",
-                    "sea": "#7a5a3a",
-                    "hill": "#4f5a3a"
-                  }
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "framed-painting",
-                  "pos": [304.5, 8.75, 217.84],
-                  "id": "museum-f99-framed-painting",
-                  "yaw": 180,
-                  "colors": {
-                    "frame": "#8f7440",
-                    "sky": "#b9b79f",
-                    "sea": "#51707a",
-                    "hill": "#5f6650"
-                  }
                 },
                 {
                   "type": "prefab",
@@ -56945,6 +56845,7 @@
                   "prefab": "executive-desk",
                   "pos": [287.4, 8.75, 241],
                   "id": "museum-f111-executive-desk",
+                  "yaw": 180,
                   "spotLoot": {
                     "blend": "executive-desk"
                   }
@@ -56962,19 +56863,6 @@
                   "pos": [282.35, 8.75, 241],
                   "id": "museum-f113-bookcase-tall",
                   "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "filing-cabinet",
-                  "pos": [291.55, 8.75, 237],
-                  "id": "museum-f114-filing-cabinet",
-                  "yaw": -90,
-                  "loot": {
-                    "container": "filing-drawer",
-                    "mix": {
-                      "blend": "office-desk"
-                    }
-                  }
                 },
                 {
                   "type": "prefab",
@@ -57022,6 +56910,33 @@
                   "pos": [309.6, 8.75, 243.6],
                   "id": "museum-f121-wooden-chair",
                   "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "card-catalog",
+                  "pos": [311.625, 4.45, 227.2],
+                  "id": "museum-f122-card-catalog",
+                  "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "cataloging-table",
+                  "pos": [309, 4.45, 233.2],
+                  "id": "museum-f123-cataloging-table"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "painting-crate",
+                  "pos": [292.8, 4.45, 253.2],
+                  "id": "museum-f124-painting-crate",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "painting-crate",
+                  "pos": [294.1, 4.45, 253.4],
+                  "id": "museum-f125-painting-crate",
+                  "yaw": 84
                 },
                 {
                   "type": "lootSpawn",
@@ -57138,7 +57053,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "museum-f2-museum-vitrine-loot",
-                  "pos": [285.5, 1.07, 218.9],
+                  "pos": [285.5, 1.09, 219],
                   "mix": {
                     "blend": "museum-case"
                   },
@@ -57147,7 +57062,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "museum-f3-museum-vitrine-loot",
-                  "pos": [308.5, 1.07, 219.4],
+                  "pos": [308.5, 1.09, 219.5],
                   "mix": {
                     "blend": "museum-case"
                   },
@@ -57156,7 +57071,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "museum-f60-museum-vitrine-loot",
-                  "pos": [285, 5.37, 227.1],
+                  "pos": [285, 5.39, 227.2],
                   "mix": {
                     "blend": "museum-case"
                   },
@@ -57165,7 +57080,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "museum-f61-museum-vitrine-loot",
-                  "pos": [289, 5.37, 227.5],
+                  "pos": [289, 5.39, 227.6],
                   "mix": {
                     "blend": "museum-case"
                   },
@@ -57174,7 +57089,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "museum-f62-museum-vitrine-loot",
-                  "pos": [285, 5.37, 232.3],
+                  "pos": [285, 5.39, 232.4],
                   "mix": {
                     "blend": "museum-case"
                   },
@@ -57183,7 +57098,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "museum-f63-museum-vitrine-loot",
-                  "pos": [289, 5.37, 232.7],
+                  "pos": [289, 5.39, 232.8],
                   "mix": {
                     "blend": "museum-case"
                   },
@@ -57192,11 +57107,18 @@
                 {
                   "type": "lootSpawn",
                   "id": "museum-f65-museum-vitrine-loot",
-                  "pos": [287.4, 5.37, 239.9],
+                  "pos": [287.4, 5.39, 240],
                   "mix": {
                     "blend": "museum-case"
                   },
                   "chance": 0.3
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "museum-hall-bench-spot",
+                  "pos": [291.5, 0.66, 219.5],
+                  "lootTable": "documents",
+                  "chance": 0.4
                 },
                 {
                   "type": "lootSpawn",
@@ -57249,15 +57171,15 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f76-lab-bench-loot",
-                  "pos": [288, 5.39, 250.8],
+                  "id": "museum-f76-conservation-table-loot",
+                  "pos": [288.1, 5.33, 251],
                   "lootTable": "craftwork-fine",
                   "chance": 0.1
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "museum-f77-lab-bench-loot",
-                  "pos": [288, 5.39, 255.2],
+                  "id": "museum-f77-conservation-table-loot",
+                  "pos": [287.9, 5.33, 255],
                   "lootTable": "craftwork-fine",
                   "chance": 0.1
                 },
@@ -57306,10 +57228,31 @@
               "nodes": [
                 {
                   "type": "box",
-                  "pos": [297, 12.95, 228.75],
-                  "size": [31, 0.5, 34.5],
+                  "pos": [297, 12.95, 211.95],
+                  "size": [31, 0.5, 0.9],
                   "color": "#dcd6c8",
-                  "id": "museum-ext-cornice"
+                  "id": "museum-ext-cornice-n"
+                },
+                {
+                  "type": "box",
+                  "pos": [297, 12.95, 245.55],
+                  "size": [31, 0.5, 0.9],
+                  "color": "#dcd6c8",
+                  "id": "museum-ext-cornice-s"
+                },
+                {
+                  "type": "box",
+                  "pos": [281.95, 12.95, 228.75],
+                  "size": [0.9, 0.5, 32.7],
+                  "color": "#dcd6c8",
+                  "id": "museum-ext-cornice-w"
+                },
+                {
+                  "type": "box",
+                  "pos": [312.05, 12.95, 228.75],
+                  "size": [0.9, 0.5, 32.7],
+                  "color": "#dcd6c8",
+                  "id": "museum-ext-cornice-e"
                 },
                 {
                   "type": "box",
@@ -57334,71 +57277,593 @@
                 },
                 {
                   "type": "box",
-                  "pos": [299, 13.45, 225.85],
-                  "size": [10.6, 0.9, 0.3],
+                  "pos": [299, 12.95, 225.85],
+                  "size": [10.6, 0.5, 0.3],
                   "color": "#c9c2b0",
                   "id": "museum-ext-kerb-n"
                 },
                 {
                   "type": "box",
-                  "pos": [299, 13.45, 244.15],
-                  "size": [10.6, 0.9, 0.3],
+                  "pos": [299, 12.95, 244.15],
+                  "size": [10.6, 0.5, 0.3],
                   "color": "#c9c2b0",
                   "id": "museum-ext-kerb-s"
                 },
                 {
                   "type": "box",
-                  "pos": [293.85, 13.45, 235],
-                  "size": [0.3, 0.9, 18],
+                  "pos": [293.85, 12.95, 235],
+                  "size": [0.3, 0.5, 18],
                   "color": "#c9c2b0",
                   "id": "museum-ext-kerb-w"
                 },
                 {
                   "type": "box",
-                  "pos": [304.15, 13.45, 235],
-                  "size": [0.3, 0.9, 18],
+                  "pos": [304.15, 12.95, 235],
+                  "size": [0.3, 0.5, 18],
                   "color": "#c9c2b0",
                   "id": "museum-ext-kerb-e"
                 },
                 {
                   "type": "box",
-                  "pos": [299, 14.25, 235],
-                  "size": [10, 0.06, 18],
-                  "color": "#9fd0d8",
-                  "collide": false,
-                  "id": "museum-ext-skylight"
+                  "pos": [299, 14.65, 225.85],
+                  "size": [10.6, 0.2, 0.3],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-beam-n"
                 },
                 {
                   "type": "box",
-                  "pos": [296, 14.31, 235],
-                  "size": [0.1, 0.08, 18],
+                  "pos": [299, 14.65, 244.15],
+                  "size": [10.6, 0.2, 0.3],
                   "color": "#3a3d40",
-                  "collide": false,
-                  "id": "museum-ext-rib-296"
+                  "id": "museum-ext-beam-s"
                 },
                 {
                   "type": "box",
-                  "pos": [298, 14.31, 235],
-                  "size": [0.1, 0.08, 18],
+                  "pos": [293.85, 14.65, 235],
+                  "size": [0.3, 0.2, 18],
                   "color": "#3a3d40",
-                  "collide": false,
-                  "id": "museum-ext-rib-298"
+                  "id": "museum-ext-beam-w"
                 },
                 {
                   "type": "box",
-                  "pos": [300, 14.31, 235],
-                  "size": [0.1, 0.08, 18],
+                  "pos": [304.15, 14.65, 235],
+                  "size": [0.3, 0.2, 18],
                   "color": "#3a3d40",
-                  "collide": false,
-                  "id": "museum-ext-rib-300"
+                  "id": "museum-ext-beam-e"
                 },
                 {
                   "type": "box",
-                  "pos": [302, 14.31, 235],
-                  "size": [0.1, 0.08, 18],
+                  "pos": [299, 14.69, 235],
+                  "size": [0.16, 0.12, 18],
                   "color": "#3a3d40",
                   "collide": false,
-                  "id": "museum-ext-rib-302"
+                  "id": "museum-ext-spine"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 227.5],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-1"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 229],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-2"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 230.5],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-3"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 232],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-4"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 233.5],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-5"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 235],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-6"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 236.5],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-7"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 238],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-8"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 239.5],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-9"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 241],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-10"
+                },
+                {
+                  "type": "box",
+                  "pos": [299, 14.72, 242.5],
+                  "size": [10, 0.06, 0.08],
+                  "color": "#3a3d40",
+                  "collide": false,
+                  "id": "museum-ext-bar-11"
+                },
+                {
+                  "type": "box",
+                  "pos": [293.85, 13.45, 225.85],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-nw"
+                },
+                {
+                  "type": "box",
+                  "pos": [304.15, 13.45, 225.85],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-ne"
+                },
+                {
+                  "type": "box",
+                  "pos": [293.85, 13.45, 244.15],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-sw"
+                },
+                {
+                  "type": "box",
+                  "pos": [304.15, 13.45, 244.15],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-se"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-n1",
+                  "type": "glass",
+                  "pos": [294.88, 13.450000000000001, 225.85],
+                  "size": [1.920000000000016, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [295.91, 13.45, 225.85],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-n1"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-n2",
+                  "type": "glass",
+                  "pos": [296.94000000000005, 13.450000000000001, 225.85],
+                  "size": [1.920000000000016, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [297.97, 13.45, 225.85],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-n2"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-n3",
+                  "type": "glass",
+                  "pos": [299, 13.450000000000001, 225.85],
+                  "size": [1.920000000000016, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [300.03, 13.45, 225.85],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-n3"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-n4",
+                  "type": "glass",
+                  "pos": [301.05999999999995, 13.450000000000001, 225.85],
+                  "size": [1.920000000000016, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [302.09, 13.45, 225.85],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-n4"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-n5",
+                  "type": "glass",
+                  "pos": [303.12, 13.450000000000001, 225.85],
+                  "size": [1.920000000000016, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-s1",
+                  "type": "glass",
+                  "pos": [294.88, 13.450000000000001, 244.15],
+                  "size": [1.920000000000016, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [295.91, 13.45, 244.15],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-s1"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-s2",
+                  "type": "glass",
+                  "pos": [296.94000000000005, 13.450000000000001, 244.15],
+                  "size": [1.920000000000016, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [297.97, 13.45, 244.15],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-s2"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-s3",
+                  "type": "glass",
+                  "pos": [299, 13.450000000000001, 244.15],
+                  "size": [1.920000000000016, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [300.03, 13.45, 244.15],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-s3"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-s4",
+                  "type": "glass",
+                  "pos": [301.05999999999995, 13.450000000000001, 244.15],
+                  "size": [1.920000000000016, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [302.09, 13.45, 244.15],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-s4"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-s5",
+                  "type": "glass",
+                  "pos": [303.12, 13.450000000000001, 244.15],
+                  "size": [1.920000000000016, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-w1",
+                  "type": "glass",
+                  "pos": [293.85, 13.450000000000001, 226.86666666666667],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [293.85, 13.45, 227.883],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-w1"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-w2",
+                  "type": "glass",
+                  "pos": [293.85, 13.450000000000001, 228.89999999999998],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [293.85, 13.45, 229.917],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-w2"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-w3",
+                  "type": "glass",
+                  "pos": [293.85, 13.450000000000001, 230.93333333333334],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [293.85, 13.45, 231.95],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-w3"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-w4",
+                  "type": "glass",
+                  "pos": [293.85, 13.450000000000001, 232.96666666666664],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [293.85, 13.45, 233.983],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-w4"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-w5",
+                  "type": "glass",
+                  "pos": [293.85, 13.450000000000001, 235],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [293.85, 13.45, 236.017],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-w5"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-w6",
+                  "type": "glass",
+                  "pos": [293.85, 13.450000000000001, 237.03333333333336],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [293.85, 13.45, 238.05],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-w6"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-w7",
+                  "type": "glass",
+                  "pos": [293.85, 13.450000000000001, 239.06666666666666],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [293.85, 13.45, 240.083],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-w7"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-w8",
+                  "type": "glass",
+                  "pos": [293.85, 13.450000000000001, 241.10000000000002],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [293.85, 13.45, 242.117],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-w8"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-w9",
+                  "type": "glass",
+                  "pos": [293.85, 13.450000000000001, 243.13333333333333],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-e1",
+                  "type": "glass",
+                  "pos": [304.15, 13.450000000000001, 226.86666666666667],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [304.15, 13.45, 227.883],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-e1"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-e2",
+                  "type": "glass",
+                  "pos": [304.15, 13.450000000000001, 228.89999999999998],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [304.15, 13.45, 229.917],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-e2"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-e3",
+                  "type": "glass",
+                  "pos": [304.15, 13.450000000000001, 230.93333333333334],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [304.15, 13.45, 231.95],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-e3"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-e4",
+                  "type": "glass",
+                  "pos": [304.15, 13.450000000000001, 232.96666666666664],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [304.15, 13.45, 233.983],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-e4"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-e5",
+                  "type": "glass",
+                  "pos": [304.15, 13.450000000000001, 235],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [304.15, 13.45, 236.017],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-e5"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-e6",
+                  "type": "glass",
+                  "pos": [304.15, 13.450000000000001, 237.03333333333336],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [304.15, 13.45, 238.05],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-e6"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-e7",
+                  "type": "glass",
+                  "pos": [304.15, 13.450000000000001, 239.06666666666666],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [304.15, 13.45, 240.083],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-e7"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-e8",
+                  "type": "glass",
+                  "pos": [304.15, 13.450000000000001, 241.10000000000002],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
+                },
+                {
+                  "type": "box",
+                  "pos": [304.15, 13.45, 242.117],
+                  "size": [0.14, 1.2, 0.14],
+                  "color": "#3a3d40",
+                  "id": "museum-ext-lantern-post-e8"
+                },
+                {
+                  "id": "museum-ext-lantern-pane-e9",
+                  "type": "glass",
+                  "pos": [304.15, 13.450000000000001, 243.13333333333333],
+                  "yaw": 90,
+                  "size": [1.893333333333345, 1.1999999999999993],
+                  "thickness": 0.03,
+                  "color": "#9fd0d8"
                 },
                 {
                   "type": "box",
@@ -101468,8 +101933,8 @@
       "places/hunting/hunting-outside": "cceb1c466366",
       "places/hunting": "5d7369c88781",
       "places/museum/museum-inside": "06b7489643fb",
-      "places/museum/museum-furniture": "c5915002797c",
-      "places/museum/museum-outside": "72b596910eb0",
+      "places/museum/museum-furniture": "5c48d36ddae2",
+      "places/museum/museum-outside": "3ee88909a827",
       "places/museum": "717ad00eb706",
       "places/n1-a": "fe4b887dbf2f",
       "places/n2-a": "1cdb874e7644",
