@@ -16,6 +16,7 @@ import {
 import type { AppEnv } from './auth';
 import { loadEnemies, loadItems } from './content';
 import { fail } from './errors';
+import { TESTERS } from './testers';
 import { profileWorth } from './worth';
 
 /*
@@ -102,12 +103,13 @@ interface Ranked {
 
 /**
  * One board's rows for a scope: the top BOARD_TOP and yours, each with its rank
- * (ties share it: 1, 2, 2, 4) and how many are listed. Ties order by name.
+ * (ties share it: 1, 2, 2, 4) and how many are listed. Ties order by name. Tester accounts
+ * (testers.ts) are never listed.
  */
 function rankedSql(def: BoardDef, scoring: Scoring, scope: BoardScope): string {
   return `WITH b AS (
-      SELECT * FROM (${scoring(def)})
-      ${scope === 'friends' ? `WHERE account_id IN (${CIRCLE})` : ''}
+      SELECT * FROM (${scoring(def)}) WHERE account_id NOT IN ${TESTERS}
+      ${scope === 'friends' ? `AND account_id IN (${CIRCLE})` : ''}
     ), r AS (
       SELECT *, RANK() OVER (ORDER BY v DESC) AS rank,
         ROW_NUMBER() OVER (ORDER BY v DESC, username COLLATE NOCASE) AS n,

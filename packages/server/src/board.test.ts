@@ -73,6 +73,26 @@ describe('the admin board', () => {
     ]);
   });
 
+  it('leaves tester accounts off the list and out of every figure', async () => {
+    const { env, get } = await setUp();
+    const bot = new TestClient(env);
+    await bot.register('bot1');
+    await env.DB.prepare("UPDATE accounts SET tester = 1 WHERE username = 'bot1'").run();
+    const started = await bot.ok('POST', '/raids', { raid: 'port' });
+    await bot.ok('POST', `/raids/${started.raid!.id}/end`, {
+      how: 'killed',
+      gear: started.profile.gear,
+      seconds: 90,
+      kills: 0,
+      detail: 'scav',
+    });
+    expect((await get<PlayerRow[]>('/players')).map((r) => r.username)).toEqual(['ana']);
+    const overview = await get<{ feed: unknown[]; deaths: unknown[] }>('/overview');
+    expect(overview).toMatchObject({ feed: [], deaths: [] });
+    const engagement = await get<{ funnel: { step: string; players: number }[] }>('/engagement');
+    expect(engagement.funnel[0]).toEqual({ step: 'Signed up', players: 1 });
+  });
+
   it('gives and takes money, items and gear, and undoes it', async () => {
     const { ana, player, edit, post } = await setUp();
     const before = (await player()).profile!;

@@ -54,6 +54,7 @@ import {
 import { body, isObject } from './errors';
 import { AT_VERSION, parseProfile, profileResponse, writeProfile } from './profiles';
 import { closedRaids, raidSwitches } from './raid-switches';
+import { TESTERS } from './testers';
 import { insightRoutes } from './board-insights';
 import { gearWorth as gearWorthOf, inGrid, itemsWorth } from './worth';
 import { statusOf } from './market';
@@ -477,7 +478,8 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
 
   app.get('/players', async (c) => {
     const [rows, stats] = await Promise.all([
-      all<BaseRow>(BASE),
+      // Tester accounts (testers.ts) are left off the list, as from every figure here.
+      all<BaseRow>(`${BASE} WHERE a.tester = 0`),
       all<StatRow>(`${STATS} GROUP BY account_id, outcome`),
     ]);
     await worthsOf(rows);
@@ -662,14 +664,18 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
     const [ended, feed, deaths] = await Promise.all([
       all<{ ended_at: number; outcome: 'extracted' | 'killed' | 'mia' }>(
         `SELECT ended_at, outcome FROM raids
-         WHERE ended_at >= ? AND outcome IN ('extracted', 'killed', 'mia')`,
+         WHERE ended_at >= ? AND outcome IN ('extracted', 'killed', 'mia')
+           AND account_id NOT IN ${TESTERS}`,
         since,
       ),
-      all<RaidDbRow>(`${RAID} ORDER BY coalesce(r.ended_at, r.started_at) DESC LIMIT ?`, FEED),
+      all<RaidDbRow>(
+        `${RAID} WHERE a.tester = 0 ORDER BY coalesce(r.ended_at, r.started_at) DESC LIMIT ?`,
+        FEED,
+      ),
       all<{ detail: string; n: number }>(
         `SELECT json_extract(result, '$.detail') AS detail, count(*) AS n FROM raids
          WHERE ended_at >= ? AND outcome IN ('killed', 'mia')
-           AND json_extract(result, '$.detail') IS NOT NULL
+           AND json_extract(result, '$.detail') IS NOT NULL AND account_id NOT IN ${TESTERS}
          GROUP BY 1 ORDER BY n DESC LIMIT 8`,
         since,
       ),
@@ -838,7 +844,8 @@ export function makeBoard({ db, place, log, unreleased }: BoardDeps): Hono {
       closedRaids({ DB: db, ...(place === 'local' && { ADMIN: '1' }) }),
       raidSwitches(db),
       all<{ raid: string; started_at: number; ended_at: number | null }>(
-        'SELECT raid, started_at, ended_at FROM raids WHERE started_at > ?',
+        `SELECT raid, started_at, ended_at FROM raids
+         WHERE started_at > ? AND account_id NOT IN ${TESTERS}`,
         now - 7 * DAY,
       ),
       all<{ n: number }>(

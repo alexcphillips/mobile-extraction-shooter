@@ -28,6 +28,7 @@ import type {
 } from './board-types';
 import { loadHangar, loadItems, loadQuests, raidDef } from './content';
 import { parseProfile } from './profiles';
+import { TESTERS } from './testers';
 import { everyItem } from './worth';
 
 /*
@@ -69,7 +70,7 @@ export function insightRoutes(app: Hono, all: All): void {
   const cache = new Map<string, { version: number; profile: Profile | null }>();
   async function profiles(): Promise<Map<string, Profile>> {
     const versions = await all<{ account_id: string; version: number }>(
-      'SELECT account_id, version FROM profiles',
+      `SELECT account_id, version FROM profiles WHERE account_id NOT IN ${TESTERS}`,
     );
     const stale = versions.filter((v) => cache.get(v.account_id)?.version !== v.version);
     for (let i = 0; i < stale.length; i += 50) {
@@ -102,9 +103,11 @@ export function insightRoutes(app: Hono, all: All): void {
     const day0 = today(now);
     const ready = await has(all, 'active_days');
     const [accounts, active, raids, profileMap] = await Promise.all([
-      all<{ id: string; created_at: number }>('SELECT id, created_at FROM accounts'),
+      all<{ id: string; created_at: number }>('SELECT id, created_at FROM accounts WHERE tester = 0'),
       ready
-        ? all<{ account_id: string; day: number }>('SELECT account_id, day FROM active_days')
+        ? all<{ account_id: string; day: number }>(
+            `SELECT account_id, day FROM active_days WHERE account_id NOT IN ${TESTERS}`,
+          )
         : Promise.resolve([]),
       all<{
         account_id: string;
@@ -113,7 +116,7 @@ export function insightRoutes(app: Hono, all: All): void {
         seconds: number | null;
       }>(
         `SELECT account_id, started_at, outcome, json_extract(result, '$.seconds') AS seconds
-         FROM raids`,
+         FROM raids WHERE account_id NOT IN ${TESTERS}`,
       ),
       profiles(),
     ]);
@@ -202,7 +205,8 @@ export function insightRoutes(app: Hono, all: All): void {
       const xp = await all<{ account_id: string; at: number; n: number; start: number }>(
         `SELECT e.account_id, e.at, e.n, s.at AS start FROM events e
          JOIN events s ON s.account_id = e.account_id AND s.kind = 'money' AND s.ref = 'start'
-         WHERE e.kind = 'xp' AND e.ref != 'board' AND e.ref != 'cheat' ORDER BY e.at`,
+         WHERE e.kind = 'xp' AND e.ref != 'board' AND e.ref != 'cheat'
+           AND e.account_id NOT IN ${TESTERS} ORDER BY e.at`,
       );
       const reached = new Map<number, Map<string, number>>();
       for (const x of xp) {
@@ -231,7 +235,8 @@ export function insightRoutes(app: Hono, all: All): void {
         at: number;
       }>(
         `SELECT key, message, stack, device, version, screen, account_id, at FROM client_errors
-         WHERE at >= ? ORDER BY at DESC LIMIT 5000`,
+         WHERE at >= ? AND (account_id IS NULL OR account_id NOT IN ${TESTERS})
+         ORDER BY at DESC LIMIT 5000`,
         now - INSIGHT_DAYS.errors * DAY,
       );
       const groups = new Map<string, ErrorGroup & { who: Set<string> }>();
@@ -298,7 +303,8 @@ export function insightRoutes(app: Hono, all: All): void {
          json_extract(result, '$.seconds') AS seconds,
          json_extract(result, '$.net.pulled') AS pulled, json_extract(result, '$.net.snaps') AS snaps,
          json_extract(result, '$.net.held') AS held, json_extract(result, '$.net.dropped') AS dropped
-       FROM raids WHERE started_at >= ? AND json_extract(result, '$.perf.fps') IS NOT NULL`,
+       FROM raids WHERE started_at >= ? AND json_extract(result, '$.perf.fps') IS NOT NULL
+         AND account_id NOT IN ${TESTERS}`,
       now - INSIGHT_DAYS.perf * DAY,
     );
     // Only maps still in the game: a deleted map's raids stay in the table.
@@ -354,7 +360,7 @@ export function insightRoutes(app: Hono, all: All): void {
 
     const questEvents = (await has(all, 'events'))
       ? await all<{ account_id: string; ref: string; n: number; at: number }>(
-          "SELECT account_id, ref, n, at FROM events WHERE kind = 'quest' ORDER BY at",
+          `SELECT account_id, ref, n, at FROM events WHERE kind = 'quest' AND account_id NOT IN ${TESTERS} ORDER BY at`,
         )
       : [];
     const accepted = new Map<string, number>();
@@ -413,7 +419,8 @@ export function insightRoutes(app: Hono, all: All): void {
          json_extract(result, '$.kills') AS kills, json_extract(result, '$.record.exit.at') AS exit,
          json_extract(result, '$.detail') AS detail, json_extract(result, '$.spawn') AS spawn,
          json_extract(result, '$.at') AS at, ${(await has(all, 'raids', 'worth_in')) ? 'worth_in, worth_out, found_out' : 'NULL AS worth_in, NULL AS worth_out, NULL AS found_out'}
-       FROM raids WHERE started_at >= ? AND outcome IN ('extracted', 'killed', 'mia')`,
+       FROM raids WHERE started_at >= ? AND outcome IN ('extracted', 'killed', 'mia')
+         AND account_id NOT IN ${TESTERS}`,
       now - INSIGHT_DAYS.chart * DAY,
     );
     const byMap = new Map<string, typeof raids>();
@@ -533,7 +540,7 @@ export function insightRoutes(app: Hono, all: All): void {
     const since = (day0 - INSIGHT_DAYS.chart + 1) * DAY;
     const money = ready
       ? await all<{ at: number; ref: string; n: number }>(
-          "SELECT at, ref, n FROM events WHERE kind = 'money' AND at >= ?",
+          `SELECT at, ref, n FROM events WHERE kind = 'money' AND at >= ? AND account_id NOT IN ${TESTERS}`,
           since,
         )
       : [];
@@ -619,7 +626,8 @@ export function insightRoutes(app: Hono, all: All): void {
 
     const vendorEvents = ready
       ? await all<{ kind: 'offer' | 'sold'; ref: string; n: number; account_id: string }>(
-          "SELECT kind, ref, n, account_id FROM events WHERE kind IN ('offer', 'sold') AND at >= ?",
+          `SELECT kind, ref, n, account_id FROM events
+           WHERE kind IN ('offer', 'sold') AND at >= ? AND account_id NOT IN ${TESTERS}`,
           since,
         )
       : [];

@@ -10,6 +10,7 @@ Ranked boards of players, the Rankings page off the main menu: something to meas
 - **Boss kills** (count), with a tab per boss and an "All bosses" tab first: bosses are content's boss-faction enemies that aren't another's guards (a boss's crew doesn't count as a boss). The boards list ranks you by the first tab.
 - A raid counts once, when its end is written: survived, killed or missing in action. A wipe's close of an open raid isn't a raid played, and a wiped player starts the boards over.
 - **Only what the server recorded counts**: kills from the raid server's result, worth from the profile the server holds; never a value the client sent.
+- **Tester accounts are never listed** ([admin-board](admin-board.md)): scripted players on the live server, marked on the account.
 - A player is listed only with something to show (a kill, a boss), and on Money only after a raid played, so accounts that never raided stay off it.
 
 ### The page

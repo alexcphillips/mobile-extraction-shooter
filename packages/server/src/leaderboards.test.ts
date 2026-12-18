@@ -297,6 +297,21 @@ describe('leaderboards', () => {
     expect(theirs.ranks.money).toEqual({ listed: false, raids: 0, minRaids: 1 });
   });
 
+  it('never lists a tester account, on any board or among friends', async () => {
+    const env = testEnv();
+    const p = await players(env, 'ana', 'bot1');
+    const now = Date.now();
+    await raids(env, p.get('ana')!.id, times(1, { how: 'extracted', players: 1 }), now);
+    await raids(env, p.get('bot1')!.id, times(5, { how: 'extracted', players: 2 }), now);
+    await env.DB.prepare("UPDATE accounts SET tester = 1 WHERE username = 'bot1'").run();
+
+    const kills = await board(p.get('ana')!.client, 'kills');
+    expect(kills.rows.map((r) => r.username)).toEqual(['ana']);
+    expect(kills.listed).toBe(1);
+    const money = await board(p.get('ana')!.client, 'money');
+    expect(money.rows.map((r) => r.username)).toEqual(['ana']);
+  });
+
   it('refuses players killed beyond the kills', async () => {
     const env = testEnv();
     const c = (await players(env, 'ana')).get('ana')!.client;

@@ -22,15 +22,17 @@ The owner's view of the game, live or on this machine (`npm run admin`): who pla
 - Deleted maps' raids stay in the database; the pages show only maps still in the game.
 - A page whose tables a deploy hasn't brought yet says so, rather than failing.
 - Money's figures count only from when recording began; time to each level counts only players who joined since.
+- **Tester accounts are left out of everything**: the player list, the overview's feed and deaths, and every figure on the insight pages. They're scripted players (load tests against the live server), not people, so counting them misstates the game.
 
 ## Decisions
 - **Triggers, not logging in each route**: complete by construction and atomic with the write, at the cost of each writer naming its `why`.
 - **Read only for progress** *(user's call)*: quests and the Hangar are for looking at; changing them hid what really happened to a player.
 - **Performance rides the raid's result**: no extra requests from a phone, and every figure belongs to a raid on a map.
 - **Error reports need a session**: errors before signing in (the tutorial, the login screen) go unreported, in exchange for no open endpoint to flood.
+- **Testers marked on the account, from the developer's machine only** (`accounts.tester`, `scripts/mark-tester.mjs`): the game has no way to set it, so a player can't hide; `scripts/raid-bench/server-bots.mjs` marks each bot it signs up. A username pattern was passed over, as a real player could pick one.
 - **No cheat hunting** *(user's call, PvE for now)*: the board shows outliers for bugs and balance, not to catch players.
 
 ## Where it lives
 - Code: `scripts/admin.mjs` (the board's server), `packages/server/src/board.ts`, `board-insights.ts`, `board-types.ts`, `client-errors.ts`; `packages/client/src/admin/` (`map-heat.tsx` draws a map's raids); the device side in `packages/client/src/errors.ts` and `play/frame-record.ts`
-- Database: `packages/server/migrations/0008_insights.sql`, `0009_raid_values.sql`; values from `packages/server/src/worth.ts`
+- Database: `packages/server/migrations/0008_insights.sql`, `0009_raid_values.sql`, `0020_tester_accounts.sql` (with `packages/server/src/testers.ts`); values from `packages/server/src/worth.ts`
 - Tests: `packages/server/src/board.test.ts`, `insights.test.ts`; `packages/client/src/play/frame-record.test.ts`

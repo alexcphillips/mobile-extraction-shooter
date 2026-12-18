@@ -9,12 +9,14 @@
 //          [--parties 2,3]: the first bots in parties of these sizes, the rest alone; all go
 //          through the queue (C18), and each line says which room it was matched to
 // Bots keep their accounts and sessions between runs (in .bots.json here, by --base), as
-// sign-ups are limited per IP (T2); new ones wait out the limit.
+// sign-ups are limited per IP (T2); new ones wait out the limit. Each is marked a tester
+// (scripts/mark-tester.mjs), so it stays off the rankings and the admin board.
 // Each bot raids alone (a solo room each). It dials again when both its sockets drop, as
 // the client does, and reports every close, every whole new view, and any rollback.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { importTs, SHARED } from '../mapkit/import-ts.mjs';
+import { markTesters } from '../mark-tester.mjs';
 
 const { values: o } = parseArgs({
   options: {
@@ -87,6 +89,8 @@ async function signUp(i) {
         password: 'hunter22',
       });
       const bot = { name, cookie };
+      // Off the rankings and the admin board: the live database unless it's a local server.
+      markTesters([name], { remote: !/^https?:\/\/(127\.0\.0\.1|localhost)[:/]/.test(base) });
       (kept[base] ??= [])[i] = bot;
       writeFileSync(KEPT, JSON.stringify(kept, null, 2));
       return bot;
