@@ -1,9 +1,10 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "wayfarer-pack",
   "name": "Wayfarer pack",
   "type": "container",
   "size": [2, 3],
+  "rolled": [2, 1],
   "value": 7500,
   "weight": 0.8,
   "rarity": "common",
@@ -24,6 +25,81 @@
         "color": "#7a5c3e"
       },
       { "type": "box", "pos": [0, 1.064, 0.325], "size": [0.217, 0.138, 0.059], "color": "#7a5c3e" }
+    ]
+  },
+  "rolledModel": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.071, 0],
+        "roll": 90,
+        "radius": 0.071,
+        "height": 0.314,
+        "sides": 12,
+        "color": "#57422c",
+        "name": "roll"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.159, 0.071, 0],
+        "roll": 90,
+        "radius": 0.047,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#443322",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.159, 0.071, 0],
+        "roll": 90,
+        "radius": 0.047,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#443322",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.088, 0.071, 0],
+        "roll": 90,
+        "radius": 0.077,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#7a5c3e",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [-0.088, 0.071, -0.079],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#271e14",
+        "name": "buckle"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.088, 0.071, 0],
+        "roll": 90,
+        "radius": 0.077,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#7a5c3e",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [0.088, 0.071, -0.079],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#271e14",
+        "name": "buckle"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.154, 0],
+        "size": [0.09, 0.014, 0.024],
+        "color": "#7a5c3e",
+        "name": "handle"
+      }
     ]
   }
 }

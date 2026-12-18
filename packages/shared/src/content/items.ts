@@ -17,6 +17,7 @@ import {
   vec3Schema,
 } from './models';
 import { placeholderModel } from './placeholder-models';
+import { RETIRED_PLATES } from './retired-plates';
 import { idSchema } from './schema';
 
 export {
@@ -74,8 +75,10 @@ const statsSchema = z.strictObject({
  *    multiplier) is now `recovery`.
  * 13 (WS-1): a gun's shown stats became points in `stats` (GUN_STATS, STAT_CURVES), and an
  *    attachment's mods became points added to them; recovery mods were dropped.
+ * 14 (ID-13): armor lost its own repairLoss; a repair kit gained what it mends (`repairs`)
+ *    and its `efficiency`, the loss being the kit's alone.
  */
-export const ITEM_FORMAT_VERSION = 13;
+export const ITEM_FORMAT_VERSION = 15;
 
 /**
  * Handling (2026-11-13, the user's call, after Tarkov): one number per gun, 0 to 100, higher
@@ -373,7 +376,7 @@ const common = {
   value: z.int().min(0),
   /**
    * What one weighs in kg (BW-3): a stack's is this times its count. A gun's is without its
-   * attachments, which weigh their own; a carrier's without its plates. 0 for things never
+   * attachments, which weigh their own. 0 for things never
    * carried (admin tools).
    */
   weight: nonNegative,
@@ -622,51 +625,27 @@ const armorStats = {
   /** Its protection level, against a round's level. */
   level: levelSchema,
   durability: positive,
-  /**
-   * The share of the durability a repair mends that comes off its max instead (Delta
-   * Force's "durability cost", 2026-11-06; sim/repair.ts). REPAIR.loss if left out.
-   */
-  repairLoss: z.number().min(0).lt(1).optional(),
 };
 
-/** A carrier's plate slots (GZ-4): front and back, no sides. */
-export const PLATE_SIDES = ['front', 'back'] as const;
-export type PlateSide = (typeof PLATE_SIDES)[number];
-/** The zones a carrier can cover (GZ-4; the stomach since GZ-3). */
+/** The zones body armor can cover (GZ-4; the stomach since GZ-3). */
 export const COVER_ZONES = ['thorax', 'stomach'] as const;
 export type CoverZone = (typeof COVER_ZONES)[number];
-/** A plate's material (GZ-4): the item editor's preset; the stats are what count. */
-export const PLATE_MATERIALS = ['ceramic', 'steel', 'polyethylene'] as const;
 
 /**
- * Body armor or an armored rig as a plate carrier (GZ-4, 2026-11-12). One check per hit,
- * no layering: a plate in the side hit (front or back, by the hit's direction against
- * the body's facing) on a zone its plates cover; else its own soft rating (its level and
- * durability) on a zone that covers; else flesh. Without this, armor protects as before.
+ * What body armor and an armored rig's armor have besides their protection (ID-6: one
+ * piece, one level, one durability, no plates). One check per hit: a zone it covers meets
+ * its level and durability, any other is flesh.
  */
-const carrierSchema = z.strictObject({
-  /** Its plate slots. Any plate fits any carrier with the slot. None if left out. */
-  plates: z
-    .array(z.enum(PLATE_SIDES))
-    .refine((a) => new Set(a).size === a.length, 'lists a side twice')
+const bodyStats = {
+  /** What it covers. Left out, the thorax. */
+  zones: z
+    .array(z.enum(COVER_ZONES))
+    .min(1)
+    .refine((a) => new Set(a).size === a.length, 'lists a zone twice')
     .optional(),
-  /** What its plates cover. Left out, the thorax. */
-  plateZones: z.array(z.enum(COVER_ZONES)).optional(),
-  /** What its own (soft) rating covers. Left out: the thorax without plate slots, else nothing. */
-  softZones: z.array(z.enum(COVER_ZONES)).optional(),
-  /** The plates a new one comes with, by side (from a vendor, loot or a loadout). */
-  comesWith: z.partialRecord(z.enum(PLATE_SIDES), idSchema).optional(),
-  /** Bulky: no chest rig over it (as an armored rig shuts the armor slot). */
-  blocksRig: z.literal(true).optional(),
   /** Footsteps carry this much further to enemies (1.2–1.3 for a heavy one). Left out, 1. */
   noise: z.number().min(0.5).max(3).optional(),
-  /** Seconds to put a plate in, in a raid. Left out, CARRIER.swapTime. */
-  swapTime: positive.optional(),
-});
-export type CarrierDef = z.infer<typeof carrierSchema>;
-
-/** Defaults for carriers (GZ-4). */
-export const CARRIER = { swapTime: 6 };
+};
 
 /**
  * What worn gear costs its wearer (GZ-1, 2026-11-12): helmets, body armor, rigs and
@@ -681,15 +660,6 @@ const burden = {
    */
   moveSpeed: z.number().min(0.5).max(1).optional(),
 };
-
-/** A plate (GZ-4): the protection that goes in a carrier's front or back slot. */
-const plateSchema = z.strictObject({
-  ...common,
-  type: z.literal('plate'),
-  ...armorStats,
-  material: z.enum(PLATE_MATERIALS).optional(),
-  ...plainModel,
-});
 
 /**
  * The hard shapes a helmet's view can have (GZ-2, 2026-11-12), drawn over the screen by the
@@ -740,8 +710,10 @@ const armorSchema = z
      */
     visor: z.literal(true).optional(),
     nightVision: z.literal(true).optional(),
-    /** Body armor (GZ-4): a plate carrier. */
-    carrier: carrierSchema.optional(),
+    /** Body armor: what it covers and how loud it is (ID-6). */
+    ...bodyStats,
+    /** Body armor: bulky, so no chest rig goes over it (as an armored rig shuts the armor slot). */
+    blocksRig: z.literal(true).optional(),
     /**
      * A helmet with a full face mask (AI-7, Jug's): worn by a player, it hides `edge` of the
      * view at each side (0–0.4 of the screen's width, fading in) and muffles every sound
@@ -770,9 +742,9 @@ const armorSchema = z
       path: ['hearing'],
     },
   )
-  .refine((a) => a.slot === 'body' || !a.carrier, {
-    message: 'only body armor is a carrier',
-    path: ['carrier'],
+  .refine((a) => a.slot === 'body' || (!a.zones && !a.noise && !a.blocksRig), {
+    message: 'only body armor has zones, noise or blocksRig',
+    path: ['zones'],
   })
   .refine((a) => (a.hearing ?? 0) <= 0 || a.blocksHeadset, {
     message: 'only a helmet that blocks the headset slot hears better (integrated comms)',
@@ -961,12 +933,18 @@ const attachmentSchema = z
     classes: z.array(z.enum(WEAPON_CLASSES)).min(1).optional(),
     mods: modsSchema.optional(),
     /**
-     * Magazines (MG-1): the rounds it holds and their caliber, so it's a magazine item that
-     * keeps its own rounds (one round type at a time). Without, a magazine-slot part is an
-     * extension (a tube's), adding mods.magazine.
+     * Magazines: the rounds the gun holds with it fitted, and their caliber. A magazine
+     * never holds rounds itself (ID-10, features/reloading.md): the gun does. Without, a
+     * magazine-slot part is an extension (a tube's), adding mods.magazine.
      */
     capacity: z.int().min(1).optional(),
     caliber: z.string().min(1).optional(),
+    /**
+     * A gun's own magazine (ID-10, the user's call): its `defaults.magazine`, drawn on it and
+     * setting what it holds, but never an item. It's never looted, sold, carried or taken
+     * off; a magazine part fitted over it takes its place, and it's back when that comes off.
+     */
+    factory: z.literal(true).optional(),
     /**
      * Optics only: how it looks through it. `alt` is a second sight on the same optic (a
      * small red dot riding on a scope), with its own sight point in the model; the gun's
@@ -1021,6 +999,10 @@ const attachmentSchema = z
   .refine((a) => a.capacity === undefined || (a.slot === 'magazine' && !a.mods?.magazine), {
     message: 'only a magazine-slot part holds rounds, and then it adds none (mods.magazine)',
     path: ['capacity'],
+  })
+  .refine((a) => !a.factory || (a.slot === 'magazine' && a.capacity !== undefined), {
+    message: 'only a magazine is a gun\'s own (factory)',
+    path: ['factory'],
   })
   .refine((a) => a.capacity === undefined || !!a.weapons || !!a.platforms, {
     message: 'a magazine lists the guns it fits (weapons or platforms)',
@@ -1138,6 +1120,17 @@ const containerSchema = z
     /** The grid inside, [width, height] in cells: with sections, the box around them. */
     grid: sizeSchema,
     /**
+     * Its size rolled up (ID-8; bags-and-rigs.md → Storage). A bag or rig in a grid always
+     * is, so this is its size in every grid; `size` is only what it would be unrolled.
+     * Every rig and backpack has one, smaller than `size`; the vault, never in a grid, none.
+     */
+    rolled: sizeSchema.optional(),
+    /**
+     * What it looks like rolled up (ID-8): drawn wherever it lies in a grid; `model` is
+     * worn and on the ground. Written by scripts/rolled-models.mjs from its own colors.
+     */
+    rolledModel: plainModelSchema.optional(),
+    /**
      * The grid's sections, drawn apart with a gap (2026-11-06). Left out, the grid is one
      * section. Cells in no section hold nothing.
      */
@@ -1147,7 +1140,7 @@ const containerSchema = z
      * armor does, with the same levels, wear and repairs, and body armor can't be worn
      * with it (gearConflict). Rigs only.
      */
-    armor: z.strictObject({ ...armorStats, carrier: carrierSchema.optional() }).optional(),
+    armor: z.strictObject({ ...armorStats, ...bodyStats }).optional(),
     /**
      * For testing only (2026-10-31): given from the admin page's Admin tab, so keep it out of
      * loot tables, loadouts and vendors (as an admin spawner gun).
@@ -1166,6 +1159,14 @@ const containerSchema = z
   .refine((c) => !c.armor || c.slot === 'rig', {
     message: 'only a rig can have armor',
     path: ['armor'],
+  })
+  .refine((c) => (c.slot === 'vault') === !c.rolled, {
+    message: 'every rig and backpack has a rolled size, and the vault none',
+    path: ['rolled'],
+  })
+  .refine((c) => !c.rolled || c.rolled[0] * c.rolled[1] < c.size[0] * c.size[1], {
+    message: 'rolled up, it must take fewer cells than its size',
+    path: ['rolled'],
   });
 
 type SectionDef = z.infer<typeof sectionSchema>;
@@ -1310,9 +1311,20 @@ const lootSchema = z.strictObject({
 });
 
 /** Armor repair kits. */
+/** What a repair kit mends (ID-13): body armor and armored rigs, or helmets and visors. */
+export const REPAIR_KINDS = ['body', 'helmet'] as const;
+export type RepairKind = (typeof REPAIR_KINDS)[number];
+
 const repairSchema = z.strictObject({
   ...common,
   type: z.literal('repair'),
+  /** What it mends (repair-kits.md → Repairs): the server refuses any other piece. */
+  repairs: z.enum(REPAIR_KINDS),
+  /**
+   * The share of each repair that stays (sim/repair.ts): the rest of the durability it
+   * mends comes off the piece's max. A standard kit's is REPAIR.efficiency.
+   */
+  efficiency: z.number().gt(0).max(1),
   /** The durability it can restore in all, spent across repairs. */
   points: positive,
   /** How long a repair takes in a raid (session 13b). Between raids it's at once. */
@@ -1338,7 +1350,6 @@ export const itemSchema = z.discriminatedUnion('type', [
   headsetSchema,
   visorSchema,
   nightVisionSchema,
-  plateSchema,
 ]);
 
 export type ItemDef = z.infer<typeof itemSchema>;
@@ -1353,18 +1364,25 @@ export type ContainerDef = z.infer<typeof containerSchema>;
 export type RepairDef = z.infer<typeof repairSchema>;
 export type HeadsetDef = z.infer<typeof headsetSchema>;
 export type VisorDef = z.infer<typeof visorSchema>;
-export type PlateDef = z.infer<typeof plateSchema>;
 
-/** An item's carrier settings (GZ-4): body armor's or an armored rig's, or null. */
-export function carrierOf(def: ItemDef): CarrierDef | null {
-  if (def.type === 'armor') return def.carrier ?? null;
-  if (def.type === 'container') return def.armor?.carrier ?? null;
-  return null;
+/** What body armor or an armored rig's armor covers and costs (ID-6), or null for anything else. */
+export interface BodyArmor {
+  zones: readonly CoverZone[];
+  /** Footsteps carry this much further (1 for none). */
+  noise: number;
+  /** No chest rig over it. */
+  blocksRig: boolean;
 }
 
-/** What a carrier's own soft rating covers (GZ-4; see softZones). */
-export function softZonesOf(carrier: CarrierDef): readonly CoverZone[] {
-  return carrier.softZones ?? (carrier.plates?.length ? [] : ['thorax']);
+const THORAX: readonly CoverZone[] = ['thorax'];
+
+/** An item's body armor (bodyStats): body armor's own or an armored rig's, or null. */
+export function bodyArmorOf(def: ItemDef): BodyArmor | null {
+  if (def.type === 'armor' && def.slot === 'body')
+    return { zones: def.zones ?? THORAX, noise: def.noise ?? 1, blocksRig: !!def.blocksRig };
+  if (def.type === 'container' && def.armor)
+    return { zones: def.armor.zones ?? THORAX, noise: def.armor.noise ?? 1, blocksRig: false };
+  return null;
 }
 export type NightVisionDef = z.infer<typeof nightVisionSchema>;
 
@@ -1547,8 +1565,66 @@ export const ITEM_FORMAT: ContentFormat<ItemDef> = {
       const { mods: _, ...rest } = doc;
       return Object.keys(out).length ? { ...rest, mods: out } : rest;
     },
+    // ID-6: plates were removed (armor is one piece). A carrier takes the level of the plates
+    // it came with, covers its plate and soft zones, and weighs them too (its value already
+    // paid for them: vendors sold it with them; its durability stays, the user's call).
+    13: (doc) => {
+      const armor = (doc.type === 'container' ? doc.armor : doc) as
+        (Record<string, unknown> & { carrier?: OldCarrier }) | undefined;
+      if (!armor?.carrier) return doc;
+      const { carrier, ...kept } = armor;
+      const plates = Object.values(carrier.comesWith ?? {}).map((id) => RETIRED_PLATES[id]!);
+      const zones = new Set<string>([
+        ...(carrier.plates?.length ? (carrier.plateZones ?? ['thorax']) : []),
+        ...(carrier.softZones ?? (carrier.plates?.length ? [] : ['thorax'])),
+      ]);
+      const body: Record<string, unknown> = {
+        ...kept,
+        ...(plates.length && { level: Math.max(...plates.map((p) => p.level)) }),
+        ...(!(zones.size === 1 && zones.has('thorax')) && {
+          zones: COVER_ZONES.filter((z) => zones.has(z)),
+        }),
+        ...(carrier.noise !== undefined && { noise: carrier.noise }),
+        ...(carrier.blocksRig && { blocksRig: true }),
+      };
+      const out: Record<string, unknown> = {
+        ...doc,
+        weight:
+          Math.round(((doc.weight as number) + plates.reduce((n, p) => n + p.weight, 0)) * 1000) /
+          1000,
+      };
+      if (doc.type === 'container') return { ...out, armor: body };
+      const { carrier: _, ...bodyArmor } = { ...out, ...body };
+      return bodyArmor;
+    },
+    // ID-13: the loss is the kit's alone (a standard one for the kits there were, which
+    // mended body armor); armor's own repairLoss goes.
+    14: (doc) => {
+      if (doc.type === 'repair')
+        return { ...doc, repairs: 'body', efficiency: STANDARD_REPAIR_EFFICIENCY };
+      if (doc.type === 'container' && doc.armor) {
+        const { repairLoss: _, ...armor } = doc.armor as Record<string, unknown>;
+        return { ...doc, armor };
+      }
+      const { repairLoss: _, ...rest } = doc;
+      return rest;
+    },
   },
 };
+
+/** A standard kit's efficiency (sim/repair.ts REPAIR.efficiency), for the item migration. */
+const STANDARD_REPAIR_EFFICIENCY = 0.9;
+
+/** A carrier as format 13 had it (format 13 → 14). */
+interface OldCarrier {
+  plates?: string[];
+  plateZones?: string[];
+  softZones?: string[];
+  comesWith?: Record<string, string>;
+  blocksRig?: true;
+  noise?: number;
+  swapTime?: number;
+}
 
 /**
  * The sounds an item of its kind starts with (session 19): the first ones made, by hold or
@@ -1654,12 +1730,12 @@ export function pointsOf(
 export const ammoDef = (items: ItemDb, id: string): AmmoDef => itemOf(items, id, 'ammo');
 export const armorDef = (items: ItemDb, id: string): ArmorDef => itemOf(items, id, 'armor');
 
-/** What protects: armor's level, durability and repair loss, or an armored rig's. */
+/** What protects: armor's level and durability, or an armored rig's. */
 export type ArmorStats = z.infer<z.ZodObject<typeof armorStats>>;
 
 /** An item's armor (2026-11-11): armor's own, an armored rig's, or null. */
 export function armorOf(def: ItemDef): ArmorStats | null {
-  if (def.type === 'armor' || def.type === 'visor' || def.type === 'plate') return def;
+  if (def.type === 'armor' || def.type === 'visor') return def;
   if (def.type === 'container') return def.armor ?? null;
   return null;
 }
@@ -1669,6 +1745,14 @@ export function armorStatsOf(items: ItemDb, id: string): ArmorStats {
   const a = armorOf(itemDef(items, id));
   if (!a) throw new Error(`item "${id}" has no armor`);
   return a;
+}
+
+/** The kind of kit that mends an item (ID-13), or null if none does. */
+export function repairKindOf(def: ItemDef): RepairKind | null {
+  if (def.type === 'visor') return 'helmet';
+  if (def.type === 'armor') return def.slot === 'helmet' ? 'helmet' : 'body';
+  if (def.type === 'container' && def.armor) return 'body';
+  return null;
 }
 
 /** Whether an item is a rig with armor (2026-11-11). */
@@ -1915,14 +1999,22 @@ function feedsGun(items: ItemDb, weapon: WeaponDef, attachment: AttachmentDef): 
   return magazineFed(weapon) && attachment.caliber === caliberOf(items, weapon);
 }
 
-/** Whether an item is a magazine that holds its own rounds (MG-1). */
+/**
+ * Whether an item is a gun's own magazine (ID-10): part of the gun, never an item on its
+ * own. Loot, vendors, the market and the inventory skip it.
+ */
+export function isFactory(def: ItemDef): boolean {
+  return def.type === 'attachment' && !!def.factory;
+}
+
+/** Whether an item is a magazine: a magazine-slot part that sets what the gun holds. */
 export function isMagazine(
   def: ItemDef,
 ): def is AttachmentDef & { capacity: number; caliber: string } {
   return def.type === 'attachment' && def.capacity !== undefined;
 }
 
-/** Whether a gun takes magazine items (MG-1). */
+/** Whether a gun takes magazines (MG-1): its own (factory), or a part fitted over it. */
 export const magazineFed = (def: WeaponDef): boolean => def.feed === 'magazine';
 
 /**
@@ -1952,6 +2044,8 @@ export function itemSize(
   item: { item: string; attachments?: Record<AttachmentSlot, string | null>; folded?: true },
 ): readonly [number, number] {
   const def = itemDef(items, item.item);
+  // A bag or rig in a grid is always rolled up (ID-8).
+  if (def.type === 'container') return def.rolled ?? def.size;
   const a = def.type === 'weapon' ? item.attachments : undefined;
   if (!a) return def.size;
   let w = 0;
@@ -2018,8 +2112,11 @@ export function checkItems(items: ItemDb): void {
       if (magazineFed(item)) {
         const id = item.defaults?.magazine;
         const mag = id ? items.get(id) : undefined;
-        if (!mag || !isMagazine(mag)) {
-          throw new ContentError(source, 'a magazine-fed gun comes with a magazine (defaults)');
+        if (!mag || !isMagazine(mag) || !mag.factory) {
+          throw new ContentError(
+            source,
+            'a magazine-fed gun comes with its own magazine (defaults, factory)',
+          );
         }
         if (mag.capacity !== item.magazine) {
           throw new ContentError(
@@ -2040,12 +2137,6 @@ export function checkItems(items: ItemDb): void {
           throw new ContentError(source, `default ${slot} "${id}" doesn't fit it`);
         }
       }
-    }
-    const carrier = carrierOf(item);
-    for (const [side, id] of Object.entries(carrier?.comesWith ?? {})) {
-      if (items.get(id)?.type !== 'plate') throw new ContentError(source, `"${id}" is not a plate`);
-      if (!carrier!.plates?.includes(side as PlateSide))
-        throw new ContentError(source, `comes with a ${side} plate but has no ${side} slot`);
     }
     if (item.type === 'grenade') {
       const effect = grenadeEffect(item);

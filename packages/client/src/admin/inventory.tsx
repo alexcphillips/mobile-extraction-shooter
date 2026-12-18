@@ -2,7 +2,6 @@ import {
   VAULT_ITEM,
   createItem,
   isMoney,
-  isMagazine,
   isQuestItem,
   itemHeight,
   itemSize,
@@ -27,7 +26,7 @@ const CELL = 40;
 
 /** What's in a tile's corner: a stack's count, a magazine's rounds, how worn or used it is. */
 function corner(item: Item, def: ItemDef): string {
-  if (def.type === 'weapon' || isMagazine(def)) return item.mag ? `${item.mag}` : '';
+  if (def.type === 'weapon') return item.mag ? `${item.mag}` : '';
   if (item.durability !== undefined) return `${Math.round(item.durability)}`;
   if (item.left !== undefined) return `${Math.floor(item.left)}`;
   return item.count > 1 ? `${item.count}` : '';
@@ -286,12 +285,9 @@ export function PickedItem({
   const [count, setCount] = useState(item.count);
   const def = items.get(item.item);
   const name = (id: string): string => items.get(id)?.name ?? id;
-  const parts = [
-    ...Object.values(item.attachments ?? {}),
-    item.fitted?.item,
-    item.plates?.front?.item,
-    item.plates?.back?.item,
-  ].filter((x): x is string => !!x);
+  const parts = [...Object.values(item.attachments ?? {}), item.fitted?.item].filter(
+    (x): x is string => !!x,
+  );
   const full = def && 'durability' in def ? def.durability : undefined;
   const take = (n?: number): void =>
     onEdit({ type: 'take', at, item: item.item, ...(n !== undefined && { count: n }) });
@@ -406,7 +402,7 @@ const KINDS: readonly { name: string; has: (d: ItemDef) => boolean }[] = [
   { name: 'Parts', has: (d) => d.type === 'attachment' },
   {
     name: 'Armor',
-    has: (d) => ['armor', 'plate', 'visor', 'headset', 'nightVision'].includes(d.type),
+    has: (d) => ['armor', 'visor', 'headset', 'nightVision'].includes(d.type),
   },
   { name: 'Bags', has: (d) => d.type === 'container' },
   { name: 'Meds', has: (d) => d.type === 'med' || d.type === 'repair' },

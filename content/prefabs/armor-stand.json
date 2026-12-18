@@ -1,0 +1,149 @@
+{
+  "formatVersion": 3,
+  "id": "armor-stand",
+  "name": "Suit of armor on a stand",
+  "tags": ["store", "home"],
+  "colors": {
+    "base": "#4a3a2e",
+    "steel": "#a8adb0",
+    "dark": "#5c6266",
+    "slit": "#1e2124",
+    "plume": "#7a2e2a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.64, 0.14, 0.6],
+      "color": "base"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [0.52, 1.76, 0.34],
+      "color": "#000000",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [-0.105, 0.14, 0],
+      "size": [0.13, 0.76, 0.16],
+      "color": "steel",
+      "collide": false,
+      "top": [0.1, 0.14]
+    },
+    {
+      "type": "box",
+      "pos": [0.105, 0.14, 0],
+      "size": [0.13, 0.76, 0.16],
+      "color": "steel",
+      "collide": false,
+      "top": [0.1, 0.14]
+    },
+    {
+      "type": "box",
+      "pos": [-0.11, 0.14, 0.05],
+      "size": [0.18, 0.06, 0.22],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.11, 0.14, 0.05],
+      "size": [0.18, 0.06, 0.22],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0],
+      "size": [0.4, 0.18, 0.24],
+      "color": "dark",
+      "collide": false,
+      "top": [0.36, 0.22]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.08, 0],
+      "size": [0.44, 0.42, 0.26],
+      "color": "steel",
+      "collide": false,
+      "bulge": [0.02, 0.02, 0, 0.02, 0.02, 0.06]
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 1.38, 0],
+      "size": [0.18, 0.14, 0.24],
+      "color": "steel",
+      "collide": false,
+      "top": [0.14, 0.2]
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.98, 0],
+      "size": [0.1, 0.4, 0.1],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.86, 0.01],
+      "size": [0.12, 0.12, 0.12],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 1.38, 0],
+      "size": [0.18, 0.14, 0.24],
+      "color": "steel",
+      "collide": false,
+      "top": [0.14, 0.2]
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.98, 0],
+      "size": [0.1, 0.4, 0.1],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.86, 0.01],
+      "size": [0.12, 0.12, 0.12],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, 0],
+      "size": [0.12, 0.06, 0.12],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.56, 0],
+      "size": [0.24, 0.28, 0.26],
+      "color": "steel",
+      "collide": false,
+      "top": [0.2, 0.22]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.68, 0.135],
+      "size": [0.16, 0.02, 0.01],
+      "color": "slit",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.84, -0.02],
+      "size": [0.03, 0.14, 0.12],
+      "color": "plume",
+      "collide": false,
+      "lean": [0, -0.06]
+    }
+  ]
+}

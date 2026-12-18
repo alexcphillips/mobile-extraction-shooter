@@ -35,8 +35,6 @@ export interface Item {
   fitted?: Item;
   /** Visors (GZ-5): where its cracks run, for the client's drawing only. */
   seed?: number;
-  /** Carriers (GZ-4): the plates in its front and back slots, with their own durability. */
-  plates?: { front?: Item; back?: Item };
   /** Rigs and backpacks: what's in them. */
   grid?: Grid;
   /** Found in a raid and brought out: what some quests want. Only ever on stored items. */
@@ -84,21 +82,18 @@ export interface GridItem {
 
 /**
  * A grid of cells that items sit in by size: pockets, a rig, a backpack, the vault, the
- * stash, or a loot container. Only grids with containers set (the stash, loot containers)
- * or bags set (a backpack's) take rigs and backpacks, full or not.
+ * stash, or a loot container. Any of them takes an empty rig or backpack, rolled up,
+ * and none a full one (ID-8; canHold).
  */
 export interface Grid {
   w: number;
   h: number;
-  /** Whether rigs and backpacks can go in it, full or not. */
-  containers: boolean;
   /**
-   * A backpack's grid (2026-11-10, the user's call: to carry a looted bag out and keep
-   * your own): rigs and backpacks can go in it, full or not, as deep as you like
-   * (2026-11-11, the user's call), and each opens where it lies. A rig's grid never takes
-   * bags. A bag never goes inside itself (holdsGrid).
-   * Set by createItem, and by settleBags on what was saved before.
+   * Set on the stash's pages and loot containers. No longer decides what goes in: since
+   * ID-8 any grid takes an empty bag and none a full one (canHold). Kept as saved data.
    */
+  containers: boolean;
+  /** Set on a backpack's grid (createItem, settleBags). No longer decides anything (ID-8); kept as saved data. */
   bags?: true;
   /**
    * Its sections (2026-11-06), from a rig's or backpack's def: every item lies wholly in
@@ -220,8 +215,9 @@ export function canHold(items: ItemDb, grid: Grid, item: Item): boolean {
   if (def.type !== 'container') return true;
   // The vault is never an item anywhere (see VAULT_ITEM), even if content gives one out.
   if (def.slot === 'vault') return false;
-  if (!grid.containers && !grid.bags) return false;
-  return !holdsGrid(item, grid);
+  // A bag in a grid is rolled up and empty (ID-8; bags-and-rigs.md → Storage): any grid
+  // takes an empty one, none a full one. A full one is emptied first (looting.ts, bagIn).
+  return !item.grid?.items.length && !holdsGrid(item, grid);
 }
 
 /** Whether grid is item's own grid or lies anywhere inside it: a bag can't go in itself. */

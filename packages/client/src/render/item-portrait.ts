@@ -86,18 +86,24 @@ const VIEWS: Record<ItemView, { from: THREE.Vector3; up: THREE.Vector3 }> = {
 /**
  * A picture of an item as a data URL, or null if it can't be drawn (no WebGL). With
  * `shape` ([w, h] cells) it's drawn that shape, for a tile; else square, for the details.
+ * A bag or rig is drawn rolled up (its rolledModel) unless `worn`.
  */
 export function itemPortrait(
   items: ItemDb,
   item: Item,
   shape?: readonly [number, number],
+  worn = false,
 ): string | null {
   const def = itemDef(items, item.item);
   const gun = def.type === 'weapon' && item.attachments;
-  const key = `${gun ? gunKey(item as WeaponState) : def.id}@${shape ? shape.join('x') : 'sq'}`;
+  // A bag or rig is rolled up everywhere but on you (ID-8).
+  const rolled = !worn && def.type === 'container' ? def.rolledModel : undefined;
+  const key = `${gun ? gunKey(item as WeaponState) : def.id}${rolled ? '~rolled' : ''}@${shape ? shape.join('x') : 'sq'}`;
   const hit = cache.get(key);
   if (hit) return hit;
-  const shapes = gun ? gunModel(item as WeaponState, items).shapes : modelShapes(def.model);
+  const shapes = gun
+    ? gunModel(item as WeaponState, items).shapes
+    : modelShapes(rolled ?? def.model);
   const url = drawPortrait(shapes, viewOf(def), shape);
   if (url) cache.set(key, url);
   return url;

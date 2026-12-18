@@ -781,7 +781,7 @@ export function rayCapsule(
 export const ACTION_SHARES = 21;
 /** Evenly spaced, as the hold keys (content/holds) are: they bend between them (CH-6c). */
 export const ACTION_PITCHES = [-1.4, -1.05, -0.7, -0.35, 0, 0.35, 0.7, 1.05, 1.4] as const;
-export const ACTION_KINDS = ['reload', 'quick', 'loose', 'check'] as const;
+export const ACTION_KINDS = ['reload', 'loose', 'check'] as const;
 export type ActionKind = (typeof ACTION_KINDS)[number];
 
 /** Undoes ACTION_ARMS' packing ([..][share] × width, centimeters, steps) into meters. */
@@ -830,7 +830,7 @@ export function gunAction(w: WeaponState): ActionKind | null {
   let kind: ActionKind;
   if (w.reloading > 0) {
     left = w.reloading;
-    kind = w.reloadQuick ? 'quick' : 'reload';
+    kind = 'reload';
   } else if (w.checking !== undefined) {
     left = w.checking;
     kind = 'check';
@@ -856,11 +856,8 @@ export function actionArms(
 ): boolean {
   const id = ACTION_GUNS[gun];
   if (id === undefined || !ACTION_ARMS[id]) return false;
-  // A gun loaded round by round has its own reload; a fast one is a reload if none is made.
-  const table =
-    actionRow(id, kind) ??
-    (kind === 'quick' ? actionRow(id, 'reload') : undefined) ??
-    (kind === 'reload' || kind === 'quick' ? actionRow(id, 'loose') : undefined);
+  // A gun loaded round by round has its own reload.
+  const table = actionRow(id, kind) ?? (kind === 'reload' ? actionRow(id, 'loose') : undefined);
   if (!table) return false;
   gunArms(gun, hold, layer, 0, pitch, out);
   const x = Math.min(1, Math.max(0, share)) * (ACTION_SHARES - 1);

@@ -1,6 +1,6 @@
 import type { EnemySkill, Faction } from '../content/enemies';
 import {
-  carrierOf,
+  bodyArmorOf,
   grenadeDef,
   grenadeEffect,
   itemDef,
@@ -855,6 +855,8 @@ export interface AiState {
    * searching; null or missing when none.
    */
   loot?: LootTarget | null;
+  /** How many more items it takes this raid (ROUTES.lootTake); rolled at its first search. */
+  lootLeft?: number;
   /** A squad's leader: back on the route at the nearest stop, after a fight or a check. */
   reroute?: boolean;
   /**
@@ -1103,6 +1105,7 @@ const AI_OPTIONAL = [
   'followYaw',
   'followSide',
   'loot',
+  'lootLeft',
   'reroute',
   'unstick',
   'unstickSide',
@@ -1340,10 +1343,8 @@ export function updateAi(
       }
       hearEvents(state, c, ai, world, nav);
       behave(state, c, ai, world, items, nav);
-      // Out of a fight, it tops its magazine up from what it carries (2026-11-08: PMCs
-      // walked into the next fight half empty and ran dry).
-      // Its magazines fill as they go in (MG-4, weapons.ts: magRounds), so one is always
-      // full while it has loose rounds; no packing.
+      // Out of a fight, it tops its gun up (2026-11-08: PMCs walked into the next fight
+      // half empty). Its reloads never run out (features/reloading.md → Enemies).
       if (ai.awareness === 'unaware' && !c.using) reloadIfLow(state, c, items, 1);
       if (ai.voiced) breathe(state, c, ai);
     }
@@ -1616,6 +1617,15 @@ function sprintAbout(ai: AiState, d: number, from: number): void {
   if (!ai.skill.walksAbout) sprintFar(ai, d, from);
 }
 
+/**
+ * A squad on its route walks it (the user's call: PMCs zoomed between loot spots), sprinting
+ * only to get out with little time left (ROUTES.leaveBy). Fights, gunfire and catching up
+ * sprint as before.
+ */
+function sprintRoute(state: SimState, ai: AiState, sq: SquadState, d: number): void {
+  if (sq.leaving && timeLeft(state) < ROUTES.leaveBy) sprintAbout(ai, d, AI.travelSprint);
+}
+
 /** Drops a sprint to a walk for a doorway or blind corner ahead (AI.blindAhead). */
 function slowForBlind(state: SimState, c: Character, ai: AiState, world: CollisionWorld): void {
   if (ai.blindFor) ai.blindFor = Math.max(0, ai.blindFor - DT);
@@ -1884,8 +1894,8 @@ export function exposedSpawns(
  */
 function stepNoise(items: ItemDb, e: Character): number {
   const chest = chestArmor(items, e.gear);
-  const carrier = (chest && carrierOf(itemDef(items, chest.item))?.noise) || 1;
-  return carrier * (e.ai || e.load === undefined ? 1 : loadNoise(e.load));
+  const armor = (chest && bodyArmorOf(itemDef(items, chest.item))?.noise) || 1;
+  return armor * (e.ai || e.load === undefined ? 1 : loadNoise(e.load));
 }
 
 /**
@@ -3246,7 +3256,7 @@ function behave(
           if (r === 'moving') {
             faceYaw = moveYaw;
             sprintOpen(ai);
-            sprintAbout(ai, hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
+            sprintRoute(state, ai, sq, hypot(ai.legX - c.x, ai.legZ - c.z));
             break;
           }
           if (!inExtraction(state, c, sq)) {
@@ -4909,7 +4919,7 @@ function walkRoute(
   );
   if (r === 'moving') {
     if (sq.leaving) sprintOpen(ai);
-    sprintAbout(ai, hypot(ai.legX - c.x, ai.legZ - c.z), AI.travelSprint);
+    sprintRoute(state, ai, sq, hypot(ai.legX - c.x, ai.legZ - c.z));
     return moveYaw;
   }
   // The end of a path that got only part way (a long way round): on from here.
@@ -5018,7 +5028,7 @@ function lootStep(state: SimState, c: Character, ai: AiState, items: ItemDb, nav
         ROUTES.greed,
       );
       if (r === 'moving') {
-        sprintAbout(ai, hypot(t.x - c.x, t.z - c.z), AI.travelSprint);
+        sprintRoute(state, ai, sq, hypot(t.x - c.x, t.z - c.z));
         return moveYaw;
       }
       if (!lootInReach(state, c, t)) {

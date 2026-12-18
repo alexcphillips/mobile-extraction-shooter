@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "aks-74u-mag",
   "name": "AKS-74U 30-round magazine",
   "shortName": "AKS-74U 30",
@@ -9,6 +9,7 @@
   "weight": 0.22,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "platforms": ["ak"],
   "capacity": 30,
   "caliber": "5.45x39",

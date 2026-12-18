@@ -758,7 +758,7 @@ const TOOL_HINT: Record<Tool, string> = {
   road: 'Click each point; Enter or double-click finishes.',
   zone: 'Click each corner; click the first again, press Enter or double-click to close.',
   entrance: 'Click on an area’s side to put a way in there.',
-  rings: 'Click to center the walking-time rings (3.5 m/s solid, 6 m/s dashed); Esc clears.',
+  rings: `Click to center the walking-time rings (${LAYOUT_SPEEDS.walk} m/s solid, ${LAYOUT_SPEEDS.sprint} m/s dashed); Esc clears.`,
 };
 
 /** A rect resized by dragging one corner, the opposite one staying put. */

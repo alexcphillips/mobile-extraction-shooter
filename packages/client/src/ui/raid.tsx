@@ -14,6 +14,7 @@ import type {
 import { createRoot, type Root } from 'react-dom/client';
 import { InventoryController } from './inventory-controller';
 import { RaidScreen } from './raid-screen';
+import type { PlayerView } from './item-details/sources';
 
 /**
  * What the inventory needs: the state to draw (it never changes it) and where to send
@@ -32,8 +33,14 @@ export interface InventoryContext {
   close: () => void;
   /** Between raids: the stash is open, and nothing can be dropped on the ground. */
   stash?: boolean;
-  /** Between raids: sells items to the vendors (session 13b); resolves when done or refused. */
-  sell?: (refs: ItemRef[]) => Promise<void>;
+  /** Between raids: sells items to the vendors (session 13b), or `count` of one stack; resolves when done or refused. */
+  sell?: (refs: ItemRef[], count?: number) => Promise<void>;
+  /** Between raids: lists `count` of an item on the market at `price` each; resolves when done or refused. */
+  list?: (ref: ItemRef, price: number, count: number) => Promise<void>;
+  /** Between raids: the money there is for a listing's fee, and why the market is shut, if it is. */
+  market?: () => { money: number; locked: string | null };
+  /** Between raids: the player, for an item's Usage and Source. */
+  account?: PlayerView;
   /** In a raid: starts using a carried med, or stops the med or repair being used. */
   use?: (use: MedRef | 'cancel') => void;
   /** Every quest, for the item details to name the quests that want an item. */

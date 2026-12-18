@@ -142,6 +142,9 @@ describe('PMC fighting', () => {
       for (let k = 0; k < 4; k++) {
         c.ai!.hurt = true;
         run(state, world, nav, 4, () => {
+          // Kept full: its reloads never run dry now (ID-10), and one in cover would hold it
+          // there for the reload, which isn't what this measures.
+          heldWeapon(c)!.mag = 30;
           if (c.ai!.activity === 'takeCover' && c.ai!.input.sprint) sprinted = true;
           inCover = c.ai!.activity === 'cover' ? inCover + 1 / TICK_RATE : 0;
           longest = Math.max(longest, inCover);
@@ -424,7 +427,7 @@ describe('PMC fighting', () => {
 
 describe('PMC grenades', () => {
   /** A seed whose squad throws behind the wall within the test's time (re-pick if moves change). */
-  const THROWS = 12;
+  const THROWS = 16;
   /** A squad of n carrying `kit` each, standing `dist` m north of a 3 m wall you hide 2 m behind. */
   function behindWall(
     seed: number,

@@ -1,0 +1,51 @@
+{
+  "formatVersion": 3,
+  "id": "sculpture-abstract",
+  "name": "Abstract sculpture",
+  "tags": ["office", "street"],
+  "colors": {
+    "stone": "#cfc9bc",
+    "trim": "#a8a294",
+    "bronze": "#7a5a34",
+    "patina": "#5f8070"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.6, 0.8, 0.6],
+      "color": "stone"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0],
+      "size": [0.68, 0.05, 0.68],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0.85, 0],
+      "size": [0.18, 0.7, 0.16],
+      "color": "bronze",
+      "collide": false,
+      "lean": [0.18, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0.85, 0.02],
+      "size": [0.18, 0.5, 0.16],
+      "color": "patina",
+      "collide": false,
+      "lean": [-0.16, -0.06]
+    },
+    {
+      "type": "box",
+      "pos": [0.01, 1.5, 0.01],
+      "size": [0.42, 0.1, 0.12],
+      "color": "bronze",
+      "collide": false,
+      "lean": [0.06, 0]
+    }
+  ]
+}

@@ -1,31 +1,20 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "granite-ruck",
   "name": "Granite ruck",
   "type": "container",
   "size": [4, 4],
+  "rolled": [3, 3],
   "value": 30000,
   "weight": 2.8,
   "rarity": "legendary",
   "slot": "backpack",
   "grid": [6, 6],
   "sections": [
-    {
-      "at": [4, 4],
-      "size": [2, 2]
-    },
-    {
-      "at": [2, 4],
-      "size": [2, 2]
-    },
-    {
-      "at": [0, 4],
-      "size": [2, 2]
-    },
-    {
-      "at": [0, 0],
-      "size": [6, 4]
-    }
+    { "at": [4, 4], "size": [2, 2] },
+    { "at": [2, 4], "size": [2, 2] },
+    { "at": [0, 4], "size": [2, 2] },
+    { "at": [0, 0], "size": [6, 4] }
   ],
   "moveSpeed": 0.96,
   "model": {
@@ -42,11 +31,81 @@
         "size": [0.276, 0.059, 0.158],
         "color": "#55585a"
       },
+      { "type": "box", "pos": [0, 1.064, 0.325], "size": [0.217, 0.138, 0.059], "color": "#55585a" }
+    ]
+  },
+  "rolledModel": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.12, 0],
+        "roll": 90,
+        "radius": 0.12,
+        "height": 0.476,
+        "sides": 12,
+        "color": "#3d3f40",
+        "name": "roll"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.24, 0.12, 0],
+        "roll": 90,
+        "radius": 0.079,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#303132",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.24, 0.12, 0],
+        "roll": 90,
+        "radius": 0.079,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#303132",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.133, 0.12, 0],
+        "roll": 90,
+        "radius": 0.126,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#55585a",
+        "name": "strap"
+      },
       {
         "type": "box",
-        "pos": [0, 1.064, 0.325],
-        "size": [0.217, 0.138, 0.059],
-        "color": "#55585a"
+        "pos": [-0.133, 0.12, -0.128],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#1b1c1d",
+        "name": "buckle"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.133, 0.12, 0],
+        "roll": 90,
+        "radius": 0.126,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#55585a",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [0.133, 0.12, -0.128],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#1b1c1d",
+        "name": "buckle"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.252, 0],
+        "size": [0.09, 0.014, 0.024],
+        "color": "#55585a",
+        "name": "handle"
       }
     ]
   }

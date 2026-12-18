@@ -1,0 +1,73 @@
+/* The Mail page (ui/mail-page.tsx, features/mail.md): messages, then the open one, wider. */
+
+.mail-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.mail-layout > .mail-panel:first-child {
+  flex: 1 1 260px;
+}
+
+.mail-layout > .mail-panel:last-child:not(:first-child) {
+  flex: 2 1 300px;
+}
+
+.mail-list {
+  margin: 0 -12px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Unread: a dot in the new color; read, a hollow one. */
+.mail-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.mail-dot.is-new {
+  border-color: var(--new);
+  background: var(--new);
+}
+
+.mail-when {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.mail-text {
+  margin: 6px 0 12px;
+  color: var(--text-soft);
+}
+
+.mail-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button.mail-item {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.mail-money {
+  margin: 12px 0 0;
+  font-size: var(--fs-title);
+}
+
+.mail-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}

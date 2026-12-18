@@ -1,4 +1,4 @@
-import { itemDef, type ItemDb, type ItemDef } from './content/items';
+import { isFactory, itemDef, stackSize, type ItemDb, type ItemDef } from './content/items';
 import { type Item } from './inventory/grid';
 import { PROFILE, type Profile } from './profile';
 import type { ProfileResponse } from './protocol';
@@ -30,6 +30,16 @@ export const MARKET = {
   maxListings: 10,
   /** Listings a search returns per page. */
   pageSize: 40,
+  /** Items a browse by item returns per page. */
+  itemsPageSize: 60,
+  /** At most this many item ids in one browse's filter (a gun's rounds). */
+  maxItemFilter: 100,
+  /** An item's market price is the median of its cheapest this-many open listings… */
+  priceListings: 5,
+  /** …and it has none with fewer open listings than this: too few for a fair price. */
+  priceMinListings: 3,
+  /** How long the server keeps the market prices before working them out again. */
+  priceCacheMs: 5 * 60 * 1000,
 } as const;
 
 /** The market's category filters, Tarkov's broad groups: each picks out kinds of item. */
@@ -38,7 +48,11 @@ export const MARKET_CATEGORIES = [
   { id: 'guns', label: 'Guns', types: ['weapon', 'melee'] },
   { id: 'parts', label: 'Parts', types: ['attachment'] },
   { id: 'ammo', label: 'Ammo', types: ['ammo', 'grenade'] },
-  { id: 'gear', label: 'Gear', types: ['armor', 'plate', 'container', 'headset', 'visor', 'nightVision'] },
+  {
+    id: 'gear',
+    label: 'Gear',
+    types: ['armor', 'container', 'headset', 'visor', 'nightVision'],
+  },
   { id: 'meds', label: 'Meds', types: ['med', 'repair'] },
   { id: 'keys', label: 'Keys', types: ['key'] },
   { id: 'loot', label: 'Barter', types: ['loot'] },
@@ -80,6 +94,7 @@ export function cantList(items: ItemDb, item: Item): string | null {
   const def = itemDef(items, item.item);
   if (def.type === 'quest') return "quest items can't be listed";
   if (isMoney(items, item.item)) return "money can't be listed";
+  if (isFactory(def)) return 'it is part of a gun';
   if (!item.found) return 'only items found in raid can be listed';
   if (item.grid?.items.length) return `empty the ${def.name.toLowerCase()} first`;
   if ((item.mag ?? 0) > 0) return `unload the ${def.name.toLowerCase()} first`;
@@ -99,8 +114,9 @@ export interface NewListing {
 }
 
 /**
- * Takes an item out of the gear or stash for a listing at `price` each and charges the fee.
- * Returns why it can't be (locked, not listable, price out of bounds, can't pay the fee),
+ * Takes `count` of an item (all of it by default) out of the gear or stash for a listing at
+ * `price` each and charges the fee; part of a stack leaves the rest where it was. Returns
+ * why it can't be (locked, not listable, count or price out of bounds, can't pay the fee),
  * or the listing; refused, nothing changes.
  */
 export function listItem(
@@ -108,6 +124,7 @@ export function listItem(
   items: ItemDb,
   ref: ItemRef,
   price: number,
+  count?: number,
 ): NewListing | string {
   const locked = marketLocked(profile);
   if (locked) return locked;
@@ -116,17 +133,24 @@ export function listItem(
   const { item } = found;
   const bad = cantList(items, item);
   if (bad) return bad;
+  const n = count ?? item.count;
+  if (!Number.isInteger(n) || n < 1 || n > item.count)
+    return `list between 1 and ${item.count.toLocaleString('en')}`;
   if (!Number.isInteger(price) || price < 1) return 'the price must be a whole number';
   const floor = marketFloor(items, item);
   if (price < floor) return `ask at least ${floor.toLocaleString('en')} each: a vendor pays that`;
-  if (price * item.count > PROFILE.maxMoney) return 'that price is too high';
-  const fee = marketFee(price, item.count);
+  if (price * n > PROFILE.maxMoney) return 'that price is too high';
+  const fee = marketFee(price, n);
   if (profile.money < fee)
     return `the fee is ${fee.toLocaleString('en')}, and you have ${profile.money.toLocaleString('en')}`;
-  found.take();
+  const listed = copy(item);
+  listed.count = n;
+  // Part of a stack: the rest stays where it is.
+  if (n < item.count) item.count -= n;
+  else found.take();
   if (!profile.gear[profile.gear.hand]) profile.gear.hand = 'knife';
   profile.money -= fee;
-  return { item: copy(item), def: itemDef(items, item.item), fee };
+  return { item: listed, def: itemDef(items, item.item), fee };
 }
 
 /**
@@ -161,15 +185,95 @@ export function buyListing(
   count: number,
   page = 0,
 ): string | null {
+  return buyFor(profile, items, item, count, price * count, page);
+}
+
+/**
+ * Buys `count` of an item for `total` into the stash (one listing's, or a pool's filled
+ * across listings): the money goes down, the item comes in without found. Returns why it
+ * can't be, or null once bought; refused, nothing changes.
+ */
+export function buyFor(
+  profile: Profile,
+  items: ItemDb,
+  item: Item,
+  count: number,
+  total: number,
+  page = 0,
+): string | null {
   const locked = marketLocked(profile);
   if (locked) return locked;
-  const total = price * count;
   if (profile.money < total)
     return `that costs ${total.toLocaleString('en')}, and you have ${profile.money.toLocaleString('en')}`;
   if (!addItemToStash(profile, items, fromEscrow(item, count, false), page))
     return 'there is no room in your stash';
   profile.money -= total;
   return null;
+}
+
+/**
+ * Whether an item's listings are one pool (features/market.md → Browsing by item): it
+ * stacks, so its copies are alike and a buyer takes a count, not a listing.
+ */
+export function isPooled(items: ItemDb, id: string): boolean {
+  const def = items.get(id);
+  return !!def && stackSize(def) > 1;
+}
+
+/** A pool's listings at one price: how many there are at it. Cheapest first in a pool. */
+export interface PoolLevel {
+  price: number;
+  count: number;
+}
+
+/** What `count` of a pool costs, filled cheapest first; null if it holds fewer. */
+export function poolTotal(levels: readonly PoolLevel[], count: number): number | null {
+  let left = count;
+  let total = 0;
+  for (const l of levels) {
+    if (left <= 0) break;
+    const take = Math.min(left, l.count);
+    total += take * l.price;
+    left -= take;
+  }
+  return left > 0 ? null : total;
+}
+
+/** One listing in a pool as a buy reads it: what's left on it, at what price. */
+export interface PoolListing {
+  id: string;
+  remaining: number;
+  price: number;
+}
+
+/**
+ * Fills `count` from a pool's listings, already ordered cheapest then oldest: how many
+ * each gives. Null if they hold fewer.
+ */
+export function fillPool<T extends PoolListing>(
+  listings: readonly T[],
+  count: number,
+): { listing: T; take: number }[] | null {
+  const out: { listing: T; take: number }[] = [];
+  let left = count;
+  for (const listing of listings) {
+    if (left <= 0) break;
+    const take = Math.min(left, listing.remaining);
+    out.push({ listing, take });
+    left -= take;
+  }
+  return left > 0 ? null : out;
+}
+
+/**
+ * An item's market price (MR-4): the median of its cheapest few open listings' prices each,
+ * given cheapest first; null with too few for a fair price. Never the vendor's price.
+ */
+export function marketPrice(cheapest: readonly number[]): number | null {
+  const few = cheapest.slice(0, MARKET.priceListings);
+  if (few.length < MARKET.priceMinListings) return null;
+  const mid = few.length >> 1;
+  return few.length % 2 ? few[mid]! : Math.round((few[mid - 1]! + few[mid]!) / 2);
 }
 
 // --- The API ---
@@ -192,6 +296,52 @@ export interface MarketSearchResponse {
   listings: MarketListing[];
   total: number;
   now: number;
+}
+
+/** One item's open listings, as a market tile shows them (features/market.md → Browsing by item). */
+export interface MarketItemGroup {
+  /** The item's id. */
+  item: string;
+  /** The cheapest asking price, each. */
+  price: number;
+  /** How many are listed, over every listing. */
+  listed: number;
+  /** How many listings. */
+  listings: number;
+}
+
+/** GET /api/market/items?q=&category=&loot=&items=&sort=&page=: one row per item. */
+export interface MarketItemsResponse {
+  groups: MarketItemGroup[];
+  /** How many items match, over every page. */
+  total: number;
+  now: number;
+}
+
+/** GET /api/market/pool/:item: a stackable item's pool, your own listings left out. */
+export interface MarketPoolResponse {
+  item: string;
+  /** Price levels, cheapest first. */
+  levels: PoolLevel[];
+  /** How many there are to buy, over every level. */
+  available: number;
+  now: number;
+}
+
+/** POST /api/market/pool/:item/buy: `count` from the pool, for no more than the total seen. */
+export interface MarketPoolBuyRequest {
+  version: number;
+  count: number;
+  /** The total the buyer saw: the server refuses if filling now costs more. */
+  total: number;
+  page?: number;
+}
+
+/** GET /api/market/prices: every item with a market price, by id, as of `at`. */
+export interface MarketPricesResponse {
+  prices: Record<string, number>;
+  /** When the server worked them out. */
+  at: number;
 }
 
 export type MyListingStatus = 'open' | 'sold' | 'canceled' | 'expired';
@@ -218,12 +368,14 @@ export interface MyMarketResponse {
   now: number;
 }
 
-/** POST /api/market/list: lists an item from the gear or stash. */
+/** POST /api/market/list: lists an item from the gear or stash, or part of a stack. */
 export interface MarketListRequest {
   version: number;
   from: ItemRef;
   /** Each. */
   price: number;
+  /** How many of the stack; all of it when left out. */
+  count?: number;
 }
 
 /** POST /api/market/:id/buy: buys `count` of a listing at the price seen. */
@@ -240,12 +392,12 @@ export interface MarketCollectRequest {
   page?: number;
 }
 
-/** What a collect brought in, and the listings whose items didn't fit. */
+/** What a collect brought in; `toMail` listings' items had no room and went to Mail. */
 export interface MarketCollected {
   money: number;
   sales: number;
   returned: number;
-  noRoom: number;
+  toMail: number;
 }
 
 /** POST /api/market/collect's reply: the profile, and what came in. */

@@ -5,13 +5,32 @@ import {
   MARKET_SORTS,
   PROFILE,
   addItemToStash,
+  foldPlates,
+  isRetiredMagazine,
+  magazineMail,
+  OWN_MAGAZINES_27,
+  type MagazineRefund,
+  isRetiredPlate,
+  plateMail,
+  plateRefunds,
+  sendMail,
+  type PlateRefund,
+  buyFor,
   buyListing,
+  fillPool,
+  isPooled,
   fromEscrow,
   listItem,
+  marketPrice,
   marketSearchIds,
   type Item,
   type MarketCollected,
   type MarketCollectResponse,
+  type MarketItemGroup,
+  type MarketItemsResponse,
+  type MarketPoolResponse,
+  type MarketPricesResponse,
+  type PoolLevel,
   type MarketListing,
   type MarketSearchResponse,
   type MarketSort,
@@ -78,6 +97,9 @@ function writeProfileIf(
     .bind(JSON.stringify(p), Date.now(), why, account, version, ...binds);
 }
 
+/** A total as an error message writes it: "$1,250". */
+const formatTotal = (n: number): string => `$${n.toLocaleString('en-US')}`;
+
 /** A listing open to buyers, as SQL over market_listings l (1 bind: now). */
 const OPEN = 'l.canceled_at IS NULL AND l.remaining > 0 AND l.expires_at > ?';
 
@@ -129,19 +151,30 @@ export function statusOf(
 
 export const market = new Hono<AppEnv>();
 
-/** Searches the open listings: by name, category, a barter category or one item; sorted; a page at a time. */
-market.get('/', async (c) => {
-  const q = c.req.query();
-  const now = Date.now();
+/**
+ * The open listings a browse asks for, as SQL over market_listings l: by name, category,
+ * a barter category, one item or a list of items (a gun's rounds). Null when nothing can
+ * match (a search no item's name has, an empty list).
+ */
+function openWhere(
+  q: Record<string, string>,
+  now: number,
+): { where: string; binds: (string | number)[] } | null {
   const where = [OPEN];
   const binds: (string | number)[] = [now];
   if (q.item) {
     where.push('l.item = ?');
     binds.push(q.item);
   }
+  if (q.items !== undefined) {
+    const ids = q.items.split(',').filter(Boolean).slice(0, MARKET.maxItemFilter);
+    if (!ids.length) return null;
+    where.push('l.item IN (SELECT value FROM json_each(?))');
+    binds.push(JSON.stringify(ids));
+  }
   if (q.q?.trim()) {
     const ids = marketSearchIds(loadItems(), q.q);
-    if (!ids.length) return c.json({ listings: [], total: 0, now } satisfies MarketSearchResponse);
+    if (!ids.length) return null;
     where.push('l.item IN (SELECT value FROM json_each(?))');
     binds.push(JSON.stringify(ids));
   }
@@ -154,20 +187,36 @@ market.get('/', async (c) => {
     where.push('l.category = ?');
     binds.push(q.loot);
   }
-  const sort: MarketSort = (MARKET_SORTS as readonly string[]).includes(q.sort ?? '')
+  return { where: where.join(' AND '), binds };
+}
+
+function sortOf(q: Record<string, string>): MarketSort {
+  return (MARKET_SORTS as readonly string[]).includes(q.sort ?? '')
     ? (q.sort as MarketSort)
     : 'cheap';
-  const page = Math.max(0, Math.min(1000, Number.parseInt(q.page ?? '0', 10) || 0));
+}
+
+function pageOf(q: Record<string, string>): number {
+  return Math.max(0, Math.min(1000, Number.parseInt(q.page ?? '0', 10) || 0));
+}
+
+/** Searches the open listings, one row per listing (an item's page); sorted; a page at a time. */
+market.get('/', async (c) => {
+  const q = c.req.query();
+  const now = Date.now();
+  const open = openWhere(q, now);
+  if (!open) return c.json({ listings: [], total: 0, now } satisfies MarketSearchResponse);
+  const page = pageOf(q);
   const db = c.env.DB;
-  const sql = `FROM market_listings l JOIN accounts a ON a.id = l.seller_id WHERE ${where.join(' AND ')}`;
+  const sql = `FROM market_listings l JOIN accounts a ON a.id = l.seller_id WHERE ${open.where}`;
   const [rows, total] = await Promise.all([
     db
-      .prepare(`SELECT l.*, a.username ${sql} ORDER BY ${ORDER[sort]} LIMIT ? OFFSET ?`)
-      .bind(...binds, MARKET.pageSize, page * MARKET.pageSize)
+      .prepare(`SELECT l.*, a.username ${sql} ORDER BY ${ORDER[sortOf(q)]} LIMIT ? OFFSET ?`)
+      .bind(...open.binds, MARKET.pageSize, page * MARKET.pageSize)
       .all<ListingRow>(),
     db
       .prepare(`SELECT count(*) AS n ${sql}`)
-      .bind(...binds)
+      .bind(...open.binds)
       .first<{ n: number }>(),
   ]);
   const account = c.var.account;
@@ -176,6 +225,48 @@ market.get('/', async (c) => {
     total: total?.n ?? 0,
     now,
   } satisfies MarketSearchResponse);
+});
+
+/** How a browse by item sorts its rows: by the cheapest, newest or soonest-ending listing. */
+const GROUP_ORDER: Record<MarketSort, string> = {
+  cheap: 'price ASC, l.item ASC',
+  dear: 'price DESC, l.item ASC',
+  new: 'max(l.created_at) DESC, l.item ASC',
+  ending: 'min(l.expires_at) ASC, l.item ASC',
+};
+
+/**
+ * Browses by item (MR-1): one row per item with open listings, its cheapest price and how
+ * many. Your own listings are left out, as they are from a pool: the tiles show what you
+ * can buy (yours are in My listings).
+ */
+market.get('/items', async (c) => {
+  const q = c.req.query();
+  const now = Date.now();
+  const open = openWhere(q, now);
+  if (!open) return c.json({ groups: [], total: 0, now } satisfies MarketItemsResponse);
+  const page = pageOf(q);
+  const db = c.env.DB;
+  const sql = `FROM market_listings l WHERE ${open.where} AND l.seller_id <> ?`;
+  const binds = [...open.binds, c.var.account];
+  const [rows, total] = await Promise.all([
+    db
+      .prepare(
+        `SELECT l.item, min(l.price) AS price, sum(l.remaining) AS listed, count(*) AS listings
+         ${sql} GROUP BY l.item ORDER BY ${GROUP_ORDER[sortOf(q)]} LIMIT ? OFFSET ?`,
+      )
+      .bind(...binds, MARKET.itemsPageSize, page * MARKET.itemsPageSize)
+      .all<MarketItemGroup>(),
+    db
+      .prepare(`SELECT count(DISTINCT l.item) AS n ${sql}`)
+      .bind(...binds)
+      .first<{ n: number }>(),
+  ]);
+  return c.json({
+    groups: rows.results,
+    total: total?.n ?? 0,
+    now,
+  } satisfies MarketItemsResponse);
 });
 
 /** Your listings (open, waiting to come back, or closed in the last two days) and what's waiting to collect. */
@@ -208,17 +299,21 @@ market.get('/mine', async (c) => {
       .bind(account, now)
       .first<{ n: number }>(),
   ]);
-  const listings: MyListing[] = rows.results.map((r) => {
-    const status = statusOf(r, now);
-    return {
-      ...toListing(r, account),
-      count: r.count,
-      sold: r.count - r.remaining,
-      fee: r.fee,
-      status,
-      toReturn: status !== 'open' && r.returned_at === null ? r.remaining : 0,
-    };
-  });
+  // Plates' listings (ID-6) are left out: their items are gone.
+  const known = loadItems();
+  const listings: MyListing[] = rows.results
+    .filter((r) => known.has(r.item))
+    .map((r) => {
+      const status = statusOf(r, now);
+      return {
+        ...toListing(r, account),
+        count: r.count,
+        sold: r.count - r.remaining,
+        fee: r.fee,
+        status,
+        toReturn: status !== 'open' && r.returned_at === null ? r.remaining : 0,
+      };
+    });
   return c.json({
     listings,
     money: sales?.money ?? 0,
@@ -235,6 +330,8 @@ market.post('/list', async (c) => {
     return fail(c, 'bad-request', 'version, from and price are required');
   const ref = parseRef(raw.from);
   if (!ref) return fail(c, 'bad-request', 'from is malformed');
+  if (raw.count !== undefined && !Number.isInteger(raw.count))
+    return fail(c, 'bad-request', 'count must be a whole number');
   const db = c.env.DB;
   const account = c.var.account;
   const current = await profileResponse(db, account);
@@ -248,7 +345,13 @@ market.post('/list', async (c) => {
   if ((up?.n ?? 0) >= MARKET.maxListings)
     return fail(c, 'invalid', `you can have ${MARKET.maxListings} listings up at once`);
   const { profile, version } = current;
-  const made = listItem(profile, loadItems(), ref, raw.price as number);
+  const made = listItem(
+    profile,
+    loadItems(),
+    ref,
+    raw.price as number,
+    raw.count as number | undefined,
+  );
   if (typeof made === 'string') return fail(c, 'invalid', made);
   const id = crypto.randomUUID();
   const results = await runChecked(db, [
@@ -394,6 +497,182 @@ market.post('/:id/buy', async (c) => {
   return c.json(await profileResponse(db, account));
 });
 
+/** The market prices as last worked out, kept for MARKET.priceCacheMs (per worker isolate). */
+let prices: MarketPricesResponse | null = null;
+
+/** Forgets the cached market prices (tests). */
+export function forgetMarketPrices(): void {
+  prices = null;
+}
+
+/**
+ * Every item's market price (MR-4): the median of its cheapest few open listings, none with
+ * too few. One query over every item, cached for minutes rather than live, so the item
+ * panel and Source can ask for many at once without a query each.
+ */
+market.get('/prices', async (c) => {
+  const now = Date.now();
+  if (!prices || now - prices.at >= MARKET.priceCacheMs) {
+    const rows = await c.env.DB.prepare(
+      `SELECT item, price FROM (
+         SELECT l.item, l.price,
+           row_number() OVER (PARTITION BY l.item ORDER BY l.price ASC, l.created_at ASC) AS r
+         FROM market_listings l WHERE ${OPEN}
+       ) WHERE r <= ? ORDER BY item, price`,
+    )
+      .bind(now, MARKET.priceListings)
+      .all<{ item: string; price: number }>();
+    const byItem = new Map<string, number[]>();
+    for (const r of rows.results) {
+      const list = byItem.get(r.item) ?? [];
+      list.push(r.price);
+      byItem.set(r.item, list);
+    }
+    const out: Record<string, number> = {};
+    for (const [item, list] of byItem) {
+      const p = marketPrice(list);
+      if (p !== null) out[item] = p;
+    }
+    prices = { prices: out, at: now };
+  }
+  return c.json(prices satisfies MarketPricesResponse);
+});
+
+/** A pool's open listings, not the buyer's own (binds: item, account, now). */
+const POOL = `FROM market_listings l WHERE l.item = ? AND l.seller_id <> ? AND ${OPEN}`;
+
+/** A stackable item's pool (MR-2): its price levels, cheapest first, without your own listings. */
+market.get('/pool/:item', async (c) => {
+  const item = c.req.param('item');
+  const now = Date.now();
+  if (!isPooled(loadItems(), item)) return fail(c, 'not-found');
+  const rows = await c.env.DB.prepare(
+    `SELECT l.price AS price, sum(l.remaining) AS count ${POOL} GROUP BY l.price ORDER BY l.price ASC`,
+  )
+    .bind(item, c.var.account, now)
+    .all<PoolLevel>();
+  return c.json({
+    item,
+    levels: rows.results,
+    available: rows.results.reduce((n, l) => n + l.count, 0),
+    now,
+  } satisfies MarketPoolResponse);
+});
+
+/**
+ * Buys `count` from a stackable item's pool (MR-2), filling cheapest then oldest, for no
+ * more than the total the buyer saw. One batch: a sale per listing it takes from, each
+ * guarded by that listing's count left as read; the buyer's profile written only if every
+ * sale went in; and a last check rolls it all back if only some did.
+ */
+market.post('/pool/:item/buy', async (c) => {
+  const raw = await body(c);
+  if (
+    !isObject(raw) ||
+    typeof raw.version !== 'number' ||
+    !Number.isInteger(raw.count) ||
+    !Number.isInteger(raw.total)
+  )
+    return fail(c, 'bad-request', 'version, count and total are required');
+  const count = raw.count as number;
+  const seen = raw.total as number;
+  if (count < 1) return fail(c, 'bad-request', 'count must be at least 1');
+  const page = raw.page ?? 0;
+  if (!Number.isInteger(page) || (page as number) < 0)
+    return fail(c, 'bad-request', 'page must be a whole number');
+  const items = loadItems();
+  const id = c.req.param('item');
+  if (!isPooled(items, id)) return fail(c, 'not-found');
+  const db = c.env.DB;
+  const account = c.var.account;
+  const now = Date.now();
+  const rows = await db
+    .prepare(`SELECT l.* ${POOL} ORDER BY l.price ASC, l.created_at ASC, l.id ASC`)
+    .bind(id, account, now)
+    .all<ListingRow>();
+  const fills = fillPool(rows.results, count);
+  if (!fills) {
+    const left = rows.results.reduce((n, r) => n + r.remaining, 0);
+    return fail(c, 'invalid', left ? `only ${left} left` : 'none are listed now');
+  }
+  const total = fills.reduce((n, f) => n + f.take * f.listing.price, 0);
+  if (total > seen)
+    return fail(c, 'invalid', `the total is now ${formatTotal(total)}: check it and buy again`);
+  const current = await profileResponse(db, account);
+  if (current.raid) return fail(c, 'in-raid');
+  if (current.version !== raw.version) return fail(c, 'stale');
+  const { profile, version } = current;
+  const item = JSON.parse(fills[0]!.listing.data) as Item;
+  const bad = buyFor(
+    profile,
+    items,
+    item,
+    count,
+    total,
+    Math.min(page as number, profile.stash.length - 1),
+  );
+  if (bad) return fail(c, 'invalid', bad);
+  const sales = JSON.stringify(fills.map(() => crypto.randomUUID()));
+  const ids = JSON.parse(sales) as string[];
+  const MADE = 'SELECT count(*) FROM market_sales WHERE id IN (SELECT value FROM json_each(?))';
+  const results = await runChecked(db, [
+    ...fills.flatMap(({ listing, take }, i) => [
+      db
+        .prepare(
+          `INSERT INTO market_sales (id, listing_id, seller_id, buyer_id, count, total, sold_at)
+           SELECT ?, l.id, l.seller_id, ?, ?, ?, ? FROM market_listings l
+           WHERE l.id = ? AND l.seller_id <> ? AND ${OPEN} AND l.remaining = ? AND l.price = ?
+             AND ${AT_VERSION}`,
+        )
+        .bind(
+          ids[i]!,
+          account,
+          take,
+          take * listing.price,
+          now,
+          listing.id,
+          account,
+          now,
+          listing.remaining,
+          listing.price,
+          account,
+          version,
+        ),
+      db
+        .prepare(
+          'UPDATE market_listings SET remaining = remaining - ? WHERE id = ? AND EXISTS (SELECT 1 FROM market_sales WHERE id = ?)',
+        )
+        .bind(take, listing.id, ids[i]!),
+    ]),
+    writeProfileIf(db, account, version, profile, 'market-buy', `(${MADE}) = ?`, sales, ids.length),
+    // Every sale and the profile, or none: a listing that changed under the batch undoes it all.
+    checkStatement(
+      db,
+      `(${MADE}) = 0 OR ((${MADE}) = ? AND (SELECT version FROM profiles WHERE account_id = ?) = ?)`,
+      sales,
+      sales,
+      ids.length,
+      account,
+      version + 1,
+    ),
+  ]);
+  if (!results?.[fills.length * 2]?.meta.changes) {
+    // Nothing happened: the pool changed under it, or the profile moved on.
+    const still = await db
+      .prepare(`SELECT l.id, l.remaining ${POOL}`)
+      .bind(id, account, Date.now())
+      .all<{ id: string; remaining: number }>();
+    const changed = fills.some(
+      ({ listing }) =>
+        still.results.find((r) => r.id === listing.id)?.remaining !== listing.remaining,
+    );
+    return changed
+      ? fail(c, 'invalid', 'the listings changed as you bought: check the total and buy again')
+      : fail(c, 'stale');
+  }
+  return c.json(await profileResponse(db, account));
+});
+
 /** Takes a listing down; what's left comes back with the next collect. */
 market.post('/:id/cancel', async (c) => {
   const db = c.env.DB;
@@ -418,8 +697,8 @@ market.post('/:id/cancel', async (c) => {
 
 /**
  * Collects sale money and the items of canceled or expired listings into the profile,
- * page `page` first. Money past the profile's limit, and items with no room, stay to
- * collect later.
+ * page `page` first. Money past the profile's limit stays to collect later; returned
+ * items with no room go into one Mail message (features/mail.md).
  */
 market.post('/collect', async (c) => {
   const raw = await body(c);
@@ -452,7 +731,7 @@ market.post('/collect', async (c) => {
       .bind(account, now)
       .all<{ id: string; data: string; remaining: number }>(),
   ]);
-  const collected: MarketCollected = { money: 0, sales: 0, returned: 0, noRoom: 0 };
+  const collected: MarketCollected = { money: 0, sales: 0, returned: 0, toMail: 0 };
   const saleIds: string[] = [];
   for (const s of sales.results) {
     if (profile.money + s.total > PROFILE.maxMoney) break;
@@ -464,12 +743,45 @@ market.post('/collect', async (c) => {
   const back: [string, number][] = [];
   const items = loadItems();
   const start = Math.min(page as number, profile.stash.length - 1);
+  const mailed: Item[] = [];
+  const plates: PlateRefund[] = [];
+  const mags: MagazineRefund = { rounds: new Map(), sold: new Map() };
+  let platesBack = 0;
   for (const r of returns.results) {
     const item = fromEscrow(JSON.parse(r.data) as Item, r.remaining, true);
-    if (addItemToStash(profile, items, item, start)) back.push([r.id, r.remaining]);
-    else collected.noRoom++;
+    // Listed before plates went (ID-6): a plate comes back as money, a carrier without them.
+    if (isRetiredPlate(item.item)) {
+      plates.push(...plateRefunds(item));
+      back.push([r.id, r.remaining]);
+      platesBack++;
+      continue;
+    }
+    // Listed before magazines went (ID-10): a magazine comes back as money.
+    if (isRetiredMagazine(item.item)) {
+      mags.sold.set(item.item, (mags.sold.get(item.item) ?? 0) + item.count);
+      back.push([r.id, r.remaining]);
+      platesBack++;
+      continue;
+    }
+    foldPlates(item);
+    const own = OWN_MAGAZINES_27[item.item];
+    if (own && item.attachments && !item.attachments.magazine) item.attachments.magazine = own;
+    if (!addItemToStash(profile, items, item, start)) {
+      mailed.push(item);
+      collected.toMail++;
+    }
+    back.push([r.id, r.remaining]);
   }
-  collected.returned = back.length;
+  collected.returned = back.length - collected.toMail - platesBack;
+  if (mailed.length)
+    sendMail(profile, {
+      at: now,
+      title: 'Market items returned',
+      text: `Your stash had no room for the items of ${mailed.length} canceled or expired listing${mailed.length === 1 ? '' : 's'}, so they came here.`,
+      items: mailed,
+    });
+  if (plates.length) sendMail(profile, plateMail(plates, now));
+  if (mags.sold.size) sendMail(profile, magazineMail(mags, now));
   if (!saleIds.length && !back.length)
     return c.json({ ...current, collected } satisfies MarketCollectResponse);
   const op = crypto.randomUUID();

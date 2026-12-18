@@ -115,31 +115,61 @@ describe('vendors', () => {
     expect(bad.error).toBe('bad-request');
   });
 
-  it('sells an item out of a bag on a stash page, and that one only', async () => {
+  it('sells part of a stack, leaving the rest where it is', async () => {
+    const client = await signedIn();
+    await client.editProfile((p) => {
+      p.stash[0]!.items = [];
+      addItem(items, p.stash[0]!, createItem(items, 'ammo-45acp', 50));
+    });
+    const saved = await client.ok('GET', '/profile');
+    const from = [{ ...page0, index: 0, item: 'ammo-45acp' }];
+    for (const count of [0, 51]) {
+      const bad = await client.fails('POST', '/vendors/sell', {
+        version: saved.version,
+        from,
+        count,
+      });
+      expect(bad.message).toMatch(/between 1 and 50/);
+    }
+    const sold = await client.ok('POST', '/vendors/sell', {
+      version: saved.version,
+      from,
+      count: 20,
+    });
+    expect(sold.profile.stash[0]!.items[0]!.item).toMatchObject({ item: 'ammo-45acp', count: 30 });
+    expect(sold.profile.money).toBe(
+      saved.profile.money + sellPrice(items, createItem(items, 'ammo-45acp', 20)),
+    );
+    // All of what's left sells as a whole stack does.
+    const rest = await client.ok('POST', '/vendors/sell', {
+      version: sold.version,
+      from,
+      count: 30,
+    });
+    expect(rest.profile.stash[0]!.items).toEqual([]);
+  });
+
+  it('sells nothing out of a bag stored on a stash page: it never opens (ID-8)', async () => {
     const client = await signedIn();
     await client.editProfile((p) => {
       const page = p.stash[0]!;
       page.items = [];
-      const bag = createItem(items, 'small-backpack');
-      expect(addItem(items, page, bag)).toBe(0);
-      expect(addItem(items, bag.grid!, createItem(items, 'bandage'))).toBe(0);
+      expect(addItem(items, page, createItem(items, 'small-backpack'))).toBe(0);
+      expect(addItem(items, page, createItem(items, 'bandage'))).toBe(0);
     });
     const me = await client.ok('GET', '/profile');
     const bagAt = me.profile.stash[0]!.items.findIndex((g) => g.item.item === 'small-backpack');
     const inside = { index: bagAt, item: 'small-backpack' };
-    const sold = await client.ok('POST', '/vendors/sell', {
+    const refused = await client.fails('POST', '/vendors/sell', {
       version: me.version,
       from: [{ ...page0, index: 0, item: 'bandage', inside }],
     });
-    const bag = sold.profile.stash[0]!.items[bagAt]!.item;
-    expect(bag.item).toBe('small-backpack');
-    expect(bag.grid!.items).toHaveLength(0);
-    expect(sold.profile.money).toBe(sellPrice(items, createItem(items, 'bandage')));
+    expect(refused.error).not.toBe('bad-request');
     // A bag in a bag deeper than any stash holds is refused as malformed.
     let deep: object = { index: 0, item: 'small-backpack' };
     for (let i = 0; i < 9; i++) deep = { index: 0, item: 'small-backpack', inside: deep };
     const tooDeep = await client.fails('POST', '/vendors/sell', {
-      version: sold.version,
+      version: me.version,
       from: [{ ...page0, index: 0, item: 'bandage', inside: deep }],
     });
     expect(tooDeep.error).toBe('bad-request');

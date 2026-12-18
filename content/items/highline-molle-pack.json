@@ -1,9 +1,10 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "highline-molle-pack",
   "name": "Highline MOLLE pack",
   "type": "container",
   "size": [3, 4],
+  "rolled": [2, 2],
   "value": 17000,
   "weight": 1.7,
   "rarity": "rare",
@@ -29,6 +30,81 @@
         "color": "#6b6553"
       },
       { "type": "box", "pos": [0, 1.064, 0.325], "size": [0.217, 0.138, 0.059], "color": "#6b6553" }
+    ]
+  },
+  "rolledModel": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.091, 0],
+        "roll": 90,
+        "radius": 0.091,
+        "height": 0.38,
+        "sides": 12,
+        "color": "#4d483b",
+        "name": "roll"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.192, 0.091, 0],
+        "roll": 90,
+        "radius": 0.06,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#3c382e",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.192, 0.091, 0],
+        "roll": 90,
+        "radius": 0.06,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#3c382e",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.106, 0.091, 0],
+        "roll": 90,
+        "radius": 0.097,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#6b6553",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [-0.106, 0.091, -0.099],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#23201b",
+        "name": "buckle"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.106, 0.091, 0],
+        "roll": 90,
+        "radius": 0.097,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#6b6553",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [0.106, 0.091, -0.099],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#23201b",
+        "name": "buckle"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.194, 0],
+        "size": [0.09, 0.014, 0.024],
+        "color": "#6b6553",
+        "name": "handle"
+      }
     ]
   }
 }

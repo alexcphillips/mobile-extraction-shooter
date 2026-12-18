@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "museum-crate",
+  "name": "Museum crate",
+  "about": "A museum's crate packed for a truck: the collection's lesser pieces, a fine one now and then.",
+  "mix": {
+    "tables": {
+      "craftwork": 1,
+      "craftwork-fine": 0.2
+    },
+    "each": true
+  }
+}

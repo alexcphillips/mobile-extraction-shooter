@@ -5,7 +5,9 @@ import type {
   TurnInRequest,
   ItemRef,
   MarketBuyRequest,
+  MarketPoolBuyRequest,
   MarketCollectRequest,
+  MailTakeResponse,
   MarketCollectResponse,
   MarketListRequest,
   ProfileResponse,
@@ -86,16 +88,21 @@ export class StashSaver {
   }
 
   /** Sells items from the gear or the stash, all or none (session 13b), like upgradeModule. */
-  sell(from: ItemRef[]): Promise<ProfileResponse> {
-    return this.post('/vendors/sell', { version: this.me.version, from } satisfies SellRequest);
+  sell(from: ItemRef[], count?: number): Promise<ProfileResponse> {
+    return this.post('/vendors/sell', {
+      version: this.me.version,
+      from,
+      ...(count === undefined ? {} : { count }),
+    } satisfies SellRequest);
   }
 
   /** Lists an item on the player market at `price` each, paying the fee, like upgradeModule. */
-  listOnMarket(from: ItemRef, price: number): Promise<ProfileResponse> {
+  listOnMarket(from: ItemRef, price: number, count: number): Promise<ProfileResponse> {
     return this.post('/market/list', {
       version: this.me.version,
       from,
       price,
+      count,
     } satisfies MarketListRequest);
   }
 
@@ -109,12 +116,42 @@ export class StashSaver {
     } satisfies MarketBuyRequest);
   }
 
+  /** Buys `count` of a stackable item from the market's pool, for no more than `total`, like upgradeModule. */
+  buyPool(item: string, count: number, total: number, page: number): Promise<ProfileResponse> {
+    return this.post(`/market/pool/${encodeURIComponent(item)}/buy`, {
+      version: this.me.version,
+      count,
+      total,
+      page,
+    } satisfies MarketPoolBuyRequest);
+  }
+
   /** Collects market sale money and returned items into the profile, like upgradeModule. */
   collectMarket(page: number): Promise<MarketCollectResponse> {
     return this.post('/market/collect', {
       version: this.me.version,
       page,
     } satisfies MarketCollectRequest) as Promise<MarketCollectResponse>;
+  }
+
+  /** Takes a Mail message's item `index`, or everything in it, into the stash, page `page` first, like upgradeModule. */
+  takeMail(id: string, index: number | undefined, page: number): Promise<MailTakeResponse> {
+    return this.post('/mail/take', {
+      version: this.me.version,
+      id,
+      ...(index !== undefined && { index }),
+      page,
+    }) as Promise<MailTakeResponse>;
+  }
+
+  /** Marks a Mail message read, like upgradeModule. */
+  readMail(id: string): Promise<ProfileResponse> {
+    return this.post('/mail/read', { version: this.me.version, id });
+  }
+
+  /** Deletes an empty Mail message, like upgradeModule. */
+  deleteMail(id: string): Promise<ProfileResponse> {
+    return this.post('/mail/delete', { version: this.me.version, id });
   }
 
   /** Gives new items into the stash, free (dev server only), like upgradeModule. */

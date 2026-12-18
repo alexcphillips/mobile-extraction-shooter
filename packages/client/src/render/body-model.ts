@@ -14,6 +14,7 @@ import {
   type SkeletonBone,
 } from '@mes/shared';
 import * as THREE from 'three';
+import { facetPiece, shadeBody } from './body-shade';
 import { characterMaterial } from './character';
 import { TriangleBuilder } from './geometry';
 import type { Pose, Skeleton } from './skeleton-pose';
@@ -72,6 +73,8 @@ export const NO_WORN: WornGear = {
   backpack: null,
 };
 const WORN = ['helmet', 'visor', 'headset', 'armor', 'rig', 'backpack'] as const;
+/** Worn slots whose gear is hard (shells, lenses, cups): worn edges, CS-2. */
+const HARD: ReadonlySet<(typeof WORN)[number]> = new Set(['helmet', 'visor', 'headset']);
 /** The skeleton mount each worn slot hangs on. */
 export const MOUNT_OF = {
   helmet: 'helmet',
@@ -147,12 +150,22 @@ export function bodyGeometry(
   mag: { from: number; to: number } | null = null,
   /** What's carried but not held (carried-gear.ts), placed in the rest pose on its bone. */
   carried: readonly { shapes: readonly ModelShape[]; bone: SkeletonBone }[] = [],
+  /** Draw the body's surface detail too (CS-7): the lobby only, never a raid. */
+  detail = false,
 ): THREE.BufferGeometry {
   const helmet = gear.helmet ? itemDef(items, gear.helmet) : null;
   const hidesHead = helmet?.type === 'armor' && !!helmet.hidesHead;
-  const pieces: { shapes: ModelShape[]; bone: number; tint?: [number, number, number] }[] = [];
+  const pieces: {
+    shapes: ModelShape[];
+    bone: number;
+    tint?: [number, number, number];
+    /** Hard gear: worn, lighter upward faces (CS-2). */
+    hard?: boolean;
+  }[] = [];
   const tinted = tints(body, outfit);
-  for (const part of body.model.parts) {
+  const bodyParts =
+    detail && body.detail ? [...body.model.parts, ...body.detail.parts] : body.model.parts;
+  for (const part of bodyParts) {
     const bone = part.group as SkeletonBone;
     if (hidesHead && bone === 'head') continue;
     pieces.push({
@@ -170,6 +183,7 @@ export function bodyGeometry(
         pieces.push({
           shapes: modelShapes({ parts: w.parts }),
           bone: w.bone ? skeleton.index[w.bone] : skeleton.mounts[MOUNT_OF[slot]],
+          hard: HARD.has(slot),
         });
   }
   for (const c of carried) pieces.push({ shapes: [...c.shapes], bone: skeleton.index[c.bone] });
@@ -180,14 +194,15 @@ export function bodyGeometry(
     pieces.push({
       shapes: [...held.slice(0, mag.from), ...held.slice(mag.to)],
       bone: skeleton.count,
+      hard: true,
     });
-    pieces.push({ shapes: held.slice(mag.from, mag.to), bone: skeleton.count + 1 });
-  } else if (held) pieces.push({ shapes: [...held], bone: skeleton.count });
+    pieces.push({ shapes: held.slice(mag.from, mag.to), bone: skeleton.count + 1, hard: true });
+  } else if (held) pieces.push({ shapes: [...held], bone: skeleton.count, hard: true });
 
   const built = pieces.map((p) => {
     const b = new TriangleBuilder(false);
     for (const s of p.shapes) b.shape(s);
-    return { geo: b.build(), bone: p.bone, tint: p.tint };
+    return { geo: b.build(), bone: p.bone, tint: p.tint, hard: p.hard === true };
   });
   const count = built.reduce((n, b) => n + b.geo.getAttribute('position').count, 0);
   const position = new Float32Array(count * 3);
@@ -196,7 +211,8 @@ export function bodyGeometry(
   const skinIndex = new Uint16Array(count * 4);
   const skinWeight = new Float32Array(count * 4);
   let v = 0;
-  for (const { geo, bone, tint: k } of built) {
+  let restEnd = 0;
+  for (const { geo, bone, tint: k, hard } of built) {
     const n = geo.getAttribute('position').count;
     position.set(geo.getAttribute('position').array, v * 3);
     normal.set(geo.getAttribute('normal').array, v * 3);
@@ -207,9 +223,13 @@ export function bodyGeometry(
       skinIndex[(v + i) * 4] = bone;
       skinWeight[(v + i) * 4] = 1;
     }
+    facetPiece(position, normal, color, v, v + n, hard);
     v += n;
+    // What's held (last) is in the gun's own frame, not the rest pose: no baked shading.
+    if (bone < skeleton.count) restEnd = v;
     geo.dispose();
   }
+  shadeBody(position, normal, color, restEnd);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(position, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(normal, 3));

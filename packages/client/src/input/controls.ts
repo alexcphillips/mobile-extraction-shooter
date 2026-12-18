@@ -95,12 +95,6 @@ export class Controls {
   /** Presses, each true for the one tick after its button went down. */
   reload = false;
   /**
-   * A second reload press within DOUBLE_TAP_MS of the first (MG-1, as crouch's double-tap): a fast reload, which
-   * drops the magazine taken out. Any reload button: the touch one, R or □.
-   */
-  quickReload = false;
-  private lastReload = -Infinity;
-  /**
    * Check the magazine (MC-1): reload held for LONG_PRESS_MS, so reload itself goes on the
    * lift, as heal and grenade do. Any reload button: the touch one, R or □.
    */
@@ -287,12 +281,6 @@ export class Controls {
     this.reload = this.pressedReload;
     this.magCheck = this.pressedMagCheck;
     this.pressedMagCheck = false;
-    this.quickReload = false;
-    if (this.pressedReload) {
-      const now = performance.now();
-      this.quickReload = now - this.lastReload < DOUBLE_TAP_MS;
-      this.lastReload = this.quickReload ? -Infinity : now;
-    }
     this.interact = this.pressedInteract;
     this.interactHeld = this.touchInteract || this.held('use');
     this.bag = this.pressedBag;

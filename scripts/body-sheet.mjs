@@ -6,11 +6,14 @@
 // `npm run dev` (Vite on 5180).
 //
 //   node scripts/body-sheet.mjs [--top 8] [--poses T,down,rAim,walk@0.25] [--kits "armor=police-vest;rig="]
-//                               [--outfit scav-2] [--out body-sheet.png] [--base <url>] [--scale 3]
+//                               [--outfit scav-2] [--light lobby] [--detail] [--turn 90] [--out body-sheet.png] [--base <url>] [--scale 3]
 // --poses takes a clip at a part of its length too (walk@0.25, CH-4a): shown, not scored.
 // --kits replaces the picked kits: each is test-kit slots changed, `;` between kits (an
 // empty id takes the slot off). --top 0 shows only bare and the test kit. --scale draws the
 // same sheet at that many pixels per CSS pixel, to judge small detail (faces, seams).
+// --light lobby draws it in the lobby's light instead of the studio's; --detail adds the
+// body's lobby-only surface detail (CS-7); --turn <degrees> turns the figures in place, the
+// light and cameras fixed, as dragging the lobby's figure does.
 import { spawn } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
@@ -26,6 +29,9 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--poses') opt.poses = args[++i].split(',');
   else if (a === '--kits') opt.kits = args[++i].split(';');
   else if (a === '--outfit') opt.outfit = args[++i];
+  else if (a === '--light') opt.light = args[++i];
+  else if (a === '--detail') opt.detail = true;
+  else if (a === '--turn') opt.turn = args[++i];
   else if (a === '--out') opt.out = args[++i];
   else if (a === '--base') base = args[++i];
   else if (a === '--scale') opt.scale = Number(args[++i]);
@@ -203,6 +209,9 @@ const query = new URLSearchParams({
 });
 if (opt.poses) query.set('poses', opt.poses.join(','));
 if (opt.outfit) query.set('outfit', opt.outfit);
+if (opt.light) query.set('light', opt.light);
+if (opt.detail) query.set('detail', '1');
+if (opt.turn) query.set('turn', opt.turn);
 await (await import('./heavy-slot.mjs')).heavySlot('body-sheet');
 const browser = await chromium.launch();
 const page = await browser.newPage({

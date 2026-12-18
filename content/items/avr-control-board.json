@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "avr-control-board",
   "name": "AVR control board",
   "type": "loot",

@@ -25,7 +25,7 @@ export const KEY_ACTION_GROUPS: readonly {
     actions: [
       ['fire', 'Fire'],
       ['aim', 'Aim'],
-      ['reload', 'Reload (twice quickly: fast reload; hold: check magazine)'],
+      ['reload', 'Reload (hold: check magazine)'],
       ['heal', 'Heal (hold to pick)'],
       ['grenade', 'Grenade (hold to pick)'],
       ['primary1', 'Primary 1'],

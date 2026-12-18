@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "five-seven-mag",
   "name": "Five-seveN 20-round magazine",
   "shortName": "5-7 20",
@@ -9,6 +9,7 @@
   "weight": 0.08,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "weapons": ["five-seven"],
   "capacity": 20,
   "caliber": "5.7x28",

@@ -22,7 +22,8 @@ const JOBS = {
   // East Avenue, both sides
   'east-ave-e': ['w', 286, 138, 'obo', [2, 3, 3]],
   'east-ave-w': ['e', 258, 170, 'bob', [2, 2, 1]],
-  'east-ave-s': ['w', 282, 244, 'bo', [3, 2]],
+  // the museum's south front, below its roofline
+  'east-ave-s': ['w', 282, 244, 'bo', [2, 1]],
   // Delmar Street, and the lane behind the offices
   'delmar-w': ['s', 258, 44, 'obo', [1, 2, 1]],
   'delmar-s': ['n', 276, 121, 'bob', [2, 3, 2]],

@@ -5,15 +5,15 @@ import {
   ATTACHMENT_SLOTS,
   noAttachments,
   armorOf,
+  repairKindOf,
+  REPAIR_KINDS,
+  type RepairKind,
   firesRound,
   isArmoredRig,
   blockedBy,
   fitsIn,
-  isMagazine,
-  carrierOf,
+  isFactory,
   mountsOn,
-  type PlateSide,
-  roundOf,
   stockFolds,
   itemDef,
   sectionsOf,
@@ -23,6 +23,20 @@ import {
   type ItemDb,
   type WeaponDef,
 } from './content/items';
+import {
+  foldPlates,
+  isRetiredPlate,
+  plateMail,
+  plateRefunds,
+  type PlateRefund,
+  type PlatedItem,
+} from './content/retired-plates';
+import {
+  OWN_MAGAZINES_27,
+  isRetiredMagazine,
+  magazineMail,
+  type MagazineRefund,
+} from './content/retired-magazines';
 import { idSchema } from './content/schema';
 import type { StartingKitDef } from './content/starting-kits';
 import {
@@ -133,7 +147,7 @@ export interface VendorStanding {
 }
 
 export interface Profile {
-  formatVersion: 24;
+  formatVersion: 28;
   money: number;
   /** PMC XP in all (2026-11-11); the level is worked out from it (xp.ts). Only the server changes it. */
   xp: number;
@@ -152,6 +166,24 @@ export interface Profile {
    * reached. Only the server changes it.
    */
   turnedIn?: Record<string, Record<string, number>>;
+  /**
+   * Messages from the game, some with items or money to take (features/mail.md): what a
+   * change to the game did to the profile and gave back. Newest last. Only the server
+   * changes it, and a profile migration may write to it.
+   */
+  mail?: MailMessage[];
+}
+
+/** A Mail message (mail.ts): its title and text, and what's left in it to take. */
+export interface MailMessage {
+  id: string;
+  /** When it was sent, in ms. */
+  at: number;
+  title: string;
+  text: string;
+  items: Item[];
+  money: number;
+  read?: true;
 }
 
 const count = z.int().min(0);
@@ -175,7 +207,6 @@ const itemShape: z.ZodType = z.lazy(() =>
     laserOff: z.literal(true).optional(),
     sight: z.int().min(1).optional(),
     fitted: itemShape.optional(),
-    plates: z.strictObject({ front: itemShape.optional(), back: itemShape.optional() }).optional(),
     seed: z.int().optional(),
     grid: gridShape.optional(),
     found: z.literal(true).optional(),
@@ -184,7 +215,6 @@ const itemShape: z.ZodType = z.lazy(() =>
     reloading: z.number().optional(),
     reloadWith: idSchema.optional(),
     reloadByHand: z.literal(true).optional(),
-    reloadQuick: z.literal(true).optional(),
     checking: z.number().optional(),
     checks: z.int().optional(),
     triggerHeld: z.boolean().optional(),
@@ -236,7 +266,7 @@ const questStateShape = z.discriminatedUnion('status', [
 ]);
 
 const profileShape = z.strictObject({
-  formatVersion: z.literal(24),
+  formatVersion: z.literal(28),
   money: count,
   xp: count,
   stash: z.array(gridShape).min(1),
@@ -248,9 +278,22 @@ const profileShape = z.strictObject({
   ),
   hangar: z.record(idSchema, count),
   turnedIn: z.record(idSchema, z.record(idSchema, count)).optional(),
+  mail: z
+    .array(
+      z.strictObject({
+        id: idSchema,
+        at: count,
+        title: z.string().min(1),
+        text: z.string(),
+        items: z.array(itemShape),
+        money: count,
+        read: z.literal(true).optional(),
+      }),
+    )
+    .optional(),
 });
 
-export const PROFILE_FORMAT_VERSION = 24;
+export const PROFILE_FORMAT_VERSION = 28;
 
 export const PROFILE_FORMAT: ContentFormat<Profile> = {
   kind: 'profile',
@@ -355,8 +398,149 @@ export const PROFILE_FORMAT: ContentFormat<Profile> = {
       });
       return doc;
     },
+    // ID-6: plates were removed (armor is one piece). A carrier keeps its fitted plates'
+    // share of durability; loose plates are sold to the vendors, the money sent in Mail.
+    24: (doc) => retirePlates(doc, Date.now()),
+    // ID-8: a bag or rig in a grid is rolled up and empty. What was in each stored one, at
+    // any depth, goes to Mail (the user's call), never the stash; worn ones keep theirs.
+    25: (doc) => storeBagsEmpty(doc, Date.now()),
+    // ID-10: magazines aren't items (features/reloading.md). Stored ones become money and
+    // the rounds in them loose rounds, in one Mail message; a gun keeps its own.
+    26: (doc) => retireMagazines(doc, Date.now()),
+    // ID-13: kits mend one kind, so the one there was is named for it.
+    27: (doc) => renameItems(doc, { 'armor-repair-kit': 'vest-repair-kit' }),
   },
 };
+
+/**
+ * Format 26 → 27 (ID-10): takes every magazine item out of its grid or Mail message,
+ * wherever it lies, and the rounds out of every loose magazine part, into one Mail message:
+ * the magazines' vendor price, and the rounds as loose ones. A magazine-fed gun with none
+ * fitted gets its own back; a gun keeps the rounds in it.
+ */
+export function retireMagazines(doc: Record<string, unknown>, at: number): Record<string, unknown> {
+  const r: MagazineRefund = { rounds: new Map(), sold: new Map() };
+  const rounds = (o: Record<string, unknown>): void => {
+    if (typeof o.mag === 'number' && o.mag > 0 && typeof o.loaded === 'string')
+      r.rounds.set(o.loaded, (r.rounds.get(o.loaded) ?? 0) + o.mag);
+  };
+  eachObject(doc, (o) => {
+    const att = o.attachments as Record<string, unknown> | undefined;
+    if (typeof o.item === 'string' && att && typeof att === 'object') {
+      if (!att.magazine && Object.hasOwn(OWN_MAGAZINES_27, o.item))
+        att.magazine = OWN_MAGAZINES_27[o.item];
+    } else if (typeof o.item === 'string' && 'mag' in o) {
+      // A loose magazine part (an extended one) keeps no rounds now.
+      rounds(o);
+      delete o.mag;
+      delete o.loaded;
+    }
+    const cells = o.items;
+    if (!Array.isArray(cells)) return;
+    // A grid's placed items, or a Mail message's loose ones.
+    o.items = cells.filter((e: unknown) => {
+      if (typeof e !== 'object' || e === null) return true;
+      const cell = e as Record<string, unknown>;
+      const item = (typeof cell.x === 'number' ? cell.item : cell) as
+        Record<string, unknown> | undefined;
+      if (!item || !isRetiredMagazine(item.item)) return true;
+      const id = item.item as string;
+      r.sold.set(id, (r.sold.get(id) ?? 0) + (typeof item.count === 'number' ? item.count : 1));
+      rounds(item);
+      return false;
+    });
+  });
+  if (r.sold.size || r.rounds.size) {
+    const mail = ((doc.mail as MailMessage[] | undefined) ??= []);
+    let n = 0;
+    for (const m of mail) n = Math.max(n, Number(m.id.slice(2)) || 0);
+    mail.push({ id: `m-${n + 1}`, ...(magazineMail(r, at) as Omit<MailMessage, 'id'>) });
+  }
+  return doc;
+}
+
+/**
+ * Empties every bag lying in a grid (the stash's pages, pockets, the vault, a worn bag's
+ * grid), and any bag in a Mail message, at any depth, into one Mail message (format 25 →
+ * 26). The bags stay where they are, empty; the worn ones keep what's in them.
+ */
+export function storeBagsEmpty(doc: Record<string, unknown>, at: number): Record<string, unknown> {
+  type Cell = { item: Raw };
+  type Raw = { grid?: { items?: Cell[] } };
+  const out: Raw[] = [];
+  // A bag's contents, and theirs, as loose items, each bag left empty.
+  let bags = 0;
+  const unpack = (item: Raw | undefined, into: Raw[]): void => {
+    const cells = item?.grid?.items;
+    if (!Array.isArray(cells) || !cells.length) return;
+    if (into === out) bags++;
+    item!.grid!.items = [];
+    for (const c of cells) {
+      into.push(c.item);
+      unpack(c.item, into);
+    }
+  };
+  const grid = (g: unknown): void => {
+    const cells = (g as { items?: Cell[] } | null | undefined)?.items;
+    if (Array.isArray(cells)) for (const c of cells) unpack(c.item, out);
+  };
+  for (const page of (doc.stash as unknown[] | undefined) ?? []) grid(page);
+  const gear = (doc.gear ?? {}) as Record<string, Raw | null>;
+  grid(gear.pockets);
+  grid(gear.vault);
+  grid(gear.rig?.grid);
+  grid(gear.backpack?.grid);
+  const mail = ((doc.mail as MailMessage[] | undefined) ??= []);
+  for (const m of mail) {
+    const loose: Raw[] = [];
+    for (const item of m.items as Raw[]) unpack(item, loose);
+    (m.items as Raw[]).push(...loose);
+  }
+  if (out.length) {
+    let n = 0;
+    for (const m of mail) n = Math.max(n, Number(m.id.slice(2)) || 0);
+    mail.push({
+      id: `m-${n + 1}`,
+      at,
+      title: 'Stored bags emptied',
+      text: `Bags and rigs are kept rolled up and empty now. Here is what was in the ${bags === 1 ? 'one' : bags} you had stored.`,
+      items: out as unknown as Item[],
+      money: 0,
+    });
+  }
+  return doc;
+}
+
+/**
+ * Format 24 → 25 (ID-6): folds every carrier's plates into it and takes every loose plate
+ * out of its grid, wherever it lies (the stash, a bag, Mail), sending one Mail message with
+ * what the vendors paid for them.
+ */
+export function retirePlates(doc: Record<string, unknown>, at: number): Record<string, unknown> {
+  const refunds: PlateRefund[] = [];
+  eachObject(doc, (o) => {
+    if (typeof o.item === 'string' && typeof o.count === 'number')
+      foldPlates(o as unknown as PlatedItem);
+    const cells = o.items;
+    if (!Array.isArray(cells)) return;
+    // A grid's placed items, or a Mail message's loose ones.
+    o.items = cells.filter((e: unknown) => {
+      if (typeof e !== 'object' || e === null) return true;
+      const cell = e as Record<string, unknown>;
+      const item = (typeof cell.x === 'number' ? cell.item : cell) as PlatedItem | undefined;
+      if (!item || !isRetiredPlate(item.item)) return true;
+      refunds.push(...plateRefunds(item));
+      return false;
+    });
+  });
+  if (refunds.length) {
+    const mail = ((doc.mail as MailMessage[] | undefined) ??= []);
+    let n = 0;
+    for (const m of mail) n = Math.max(n, Number(m.id.slice(2)) || 0);
+    mail.push({ id: `m-${n + 1}`, items: [], ...plateMail(refunds, at) });
+  }
+  return doc;
+}
 
 /**
  * Each gun's own stock when stocks became parts (WF-1, format 19 → 20): the gun's
@@ -594,17 +778,12 @@ export function parseGear(raw: unknown): Gear | null {
 }
 
 /**
- * A kit's item: a gun has the attachments kit.fitted names for it, and a full magazine of
- * the round kit.loaded names for it, or none.
+ * A kit's item: a gun has the attachments kit.fitted names for it, and a full load of the
+ * round kit.loaded names for it, or none.
  */
-function kitItem(items: ItemDb, kit: StartingKitDef, id: string, count = 1, loaded?: string): Item {
+function kitItem(items: ItemDb, kit: StartingKitDef, id: string, count = 1): Item {
   const def = itemDef(items, id);
-  if (loaded !== undefined) {
-    const round = roundOf(items, loaded);
-    if (!isMagazine(def) || round?.type !== 'ammo' || round.caliber !== def.caliber)
-      throw new Error(`kit ${kit.id}: "${id}" can't be loaded with "${loaded}"`);
-    return { ...createItem(items, id, count), mag: def.capacity, loaded };
-  }
+  if (isFactory(def)) throw new Error(`kit ${kit.id}: "${id}" is part of a gun, not an item`);
   if (def.type !== 'weapon') return createItem(items, id, count);
   const gun = createWeapon(items, id, kit.fitted[id] ?? [], kit.loaded[id]);
   if (kit.loaded[id] === undefined) gun.mag = 0;
@@ -633,7 +812,7 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
   gear.hand = gear.primary1 ? 'primary1' : gear.sidearm ? 'sidearm' : 'knife';
   for (const s of kit.carried) {
     let left = s.count ?? 1;
-    const item = kitItem(items, kit, s.item, left, s.loaded);
+    const item = kitItem(items, kit, s.item, left);
     for (let i = 0; i < CARRIED_GRIDS && left > 0; i++) {
       const grid = carriedGrid(gear, i);
       if (grid) left = addItem(items, grid, item);
@@ -642,11 +821,11 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
   }
   const stash = createGrid(PROFILE.stash[0], PROFILE.stashRows[0], true);
   for (const s of kit.stash) {
-    if (addItem(items, stash, kitItem(items, kit, s.item, s.count ?? 1, s.loaded)) > 0)
+    if (addItem(items, stash, kitItem(items, kit, s.item, s.count ?? 1)) > 0)
       throw new Error(`kit ${kit.id}: no room in the stash for "${s.item}"`);
   }
   return {
-    formatVersion: 24,
+    formatVersion: 28,
     money: kit.money,
     xp: 0,
     stash: [stash],
@@ -953,7 +1132,6 @@ export function restGear(gear: Gear): void {
     w.triggerHeld = false;
     delete w.reloadWith;
     delete w.reloadByHand;
-    delete w.reloadQuick;
     delete w.checking;
     delete w.checks;
   });
@@ -987,7 +1165,6 @@ export function countItems(items: ItemDb, p: Profile): Map<string, number> {
   forEachItem(p.gear, p.stash, (item) => {
     add(item.item, item.count);
     if (item.fitted) add(item.fitted.item, 1);
-    for (const p of Object.values(item.plates ?? {})) if (p) add(p.item, 1);
     for (const a of Object.values(item.attachments ?? {})) if (a) add(a, 1);
     if (item.mag) add(loadedAmmo(items, item), item.mag);
   });
@@ -1036,7 +1213,6 @@ export function stateGained(items: ItemDb, before: Profile, after: Profile): str
         uses.set(item.item, list);
       }
       if (item.fitted) add(item.fitted);
-      for (const plate of Object.values(item.plates ?? {})) if (plate) add(plate);
     };
     forEachItem(p.gear, p.stash, add);
     for (const list of uses.values()) list.sort((a, b) => b - a);
@@ -1055,36 +1231,42 @@ export function stateGained(items: ItemDb, before: Profile, after: Profile): str
 }
 
 /**
- * The durability of all the armor, its max durability (sim/repair.ts), and the points
- * left in all the repair kits. Visors on helmets and plates in carriers count too, so
- * taking one off (or putting it on) changes nothing.
+ * By the kind of kit that mends them (ID-13): the durability of all the armor, its max
+ * durability (sim/repair.ts), and the points left in all the repair kits of that kind.
+ * Visors on helmets count too, so taking one off (or putting it on) changes nothing.
  */
 function repairTotals(items: ItemDb, p: Profile) {
-  const out = { durability: 0, max: 0, points: 0 };
+  const out = Object.fromEntries(
+    REPAIR_KINDS.map((k) => [k, { durability: 0, max: 0, points: 0 }]),
+  ) as Record<RepairKind, { durability: number; max: number; points: number }>;
   const add = (item: Item) => {
     const def = items.get(item.item);
     // Armor, and armored rigs (2026-11-11).
     const armor = def && armorOf(def);
-    if (armor) {
-      out.durability += item.durability ?? 0;
-      out.max += item.max ?? armor.durability;
-    } else if (def?.type === 'repair') out.points += item.left ?? 0;
+    const kind = def && repairKindOf(def);
+    if (armor && kind) {
+      out[kind].durability += item.durability ?? 0;
+      out[kind].max += item.max ?? armor.durability;
+    } else if (def?.type === 'repair') out[def.repairs].points += item.left ?? 0;
     if (item.fitted) add(item.fitted);
-    for (const plate of Object.values(item.plates ?? {})) if (plate) add(plate);
   };
   forEachItem(p.gear, p.stash, add);
   return out;
 }
 
 /**
- * Whether armor gained more durability between two profiles than repair kits lost
- * points (session 13b): between raids, only repairs mend armor. Or gained max durability,
- * which nothing gives back (2026-11-06).
+ * Whether armor gained more durability between two profiles than repair kits of its kind
+ * lost points (session 13b, ID-13): between raids, only repairs mend armor, and a vest kit
+ * never mends a helmet. Or gained max durability, which nothing gives back (2026-11-06).
  */
 export function overRepaired(items: ItemDb, before: Profile, after: Profile): boolean {
   const a = repairTotals(items, before);
   const b = repairTotals(items, after);
-  return b.durability - a.durability > a.points - b.points + 1e-6 || b.max > a.max + 1e-6;
+  return REPAIR_KINDS.some(
+    (k) =>
+      b[k].durability - a[k].durability > a[k].points - b[k].points + 1e-6 ||
+      b[k].max > a[k].max + 1e-6,
+  );
 }
 
 /**
@@ -1110,6 +1292,12 @@ export function checkProfile(items: ItemDb, p: Profile): string | null {
     const bad = checkGrid(items, page, w, h, !cat, `stash page ${i + 1}`);
     if (bad) return bad;
   }
+  // A Mail item may be more than a stack (a migration's rounds): taking it splits it.
+  for (const m of p.mail ?? [])
+    for (const item of m.items) {
+      const bad = checkItem(items, item, `mail "${m.title}"`, true);
+      if (bad) return bad;
+    }
   return checkGear(items, p.gear, vaultShape(p));
 }
 
@@ -1137,8 +1325,11 @@ export function checkGear(
   for (const s of gear.quest ?? []) {
     if (!isQuestItem(items, s.item)) return `quest pouch: "${s.item}" isn't a quest item`;
   }
-  // Only a backpack's grid takes bags (checkItem checks those).
+  // Only a backpack's grid is marked as one (checkItem checks those).
   if (gear.pockets.bags || gear.vault.bags) return "pockets and the vault can't take bags";
+  // No bag in the vault, even rolled up (ID-8).
+  if (gear.vault.items.some((g) => items.get(g.item.item)?.type === 'container'))
+    return "the vault can't take a bag or rig";
   return (
     checkGrid(
       items,
@@ -1192,22 +1383,15 @@ function checkDurability(item: Item, full: number, at: string): string | null {
   return null;
 }
 
-function checkItem(items: ItemDb, item: Item, where: string): string | null {
+function checkItem(items: ItemDb, item: Item, where: string, stacks = false): string | null {
   const def = items.get(item.item);
   if (!def) return `${where}: no item "${item.item}"`;
   const at = `${where}: ${def.id}`;
-  if (item.count > stackSize(def)) return `${at}: ${item.count} is more than a stack`;
+  if (stacks ? stackSize(def) === 1 && item.count !== 1 : item.count > stackSize(def))
+    return `${at}: ${item.count} is more than a stack`;
   if (item.grid && def.type !== 'container') return `${at}: only rigs and backpacks have a grid`;
   if (item.attachments && def.type !== 'weapon') return `${at}: only guns have attachments`;
   if (item.fitted && def.type !== 'armor') return `${at}: only helmets have a visor or goggles`;
-  // A carrier's plates (GZ-4): plates, in slots it has.
-  for (const [side, p] of Object.entries(item.plates ?? {}) as [PlateSide, Item | undefined][]) {
-    if (!p) continue;
-    if (!carrierOf(def)?.plates?.includes(side)) return `${at}: no ${side} plate slot`;
-    if (items.get(p.item)?.type !== 'plate') return `${at}: "${p.item}" isn't a plate`;
-    const bad = checkItem(items, p, `${at} ${side} plate`);
-    if (bad) return bad;
-  }
   switch (def.type) {
     case 'weapon':
       return checkWeapon(items, item, def, at);
@@ -1222,7 +1406,6 @@ function checkItem(items: ItemDb, item: Item, where: string): string | null {
       return checkDurability(item, def.durability, at);
     }
     case 'visor':
-    case 'plate':
       return checkDurability(item, def.durability, at);
     case 'container':
       if (!item.grid) return `${at}: no grid`;
@@ -1242,25 +1425,12 @@ function checkItem(items: ItemDb, item: Item, where: string): string | null {
     case 'key':
       return def.uses === undefined ? null : checkLeft(item, def.uses, at);
     case 'attachment':
-      return checkMagazine(items, item, def, at);
+      // A gun's own magazine is part of it (ID-10), and no part holds rounds.
+      if (def.factory) return `${at}: "${def.id}" is part of a gun, not an item`;
+      return item.mag !== undefined || item.loaded !== undefined ? `${at}: holds no rounds` : null;
     default:
       return null;
   }
-}
-
-/** A loose magazine's rounds (MG-1): up to its capacity, of one round of its caliber. */
-function checkMagazine(items: ItemDb, item: Item, def: AttachmentDef, at: string): string | null {
-  if (!isMagazine(def)) {
-    return item.mag !== undefined || item.loaded !== undefined ? `${at}: holds no rounds` : null;
-  }
-  const n = item.mag ?? 0;
-  if (n > def.capacity) return `${at}: ${n} rounds is more than it holds`;
-  if (n > 0 !== (item.loaded !== undefined))
-    return `${at}: rounds and the round loaded go together`;
-  const round = item.loaded === undefined ? null : roundOf(items, item.loaded);
-  if (item.loaded !== undefined && (round?.type !== 'ammo' || round.caliber !== def.caliber))
-    return `${at}: "${item.loaded}" isn't a ${def.caliber} round`;
-  return null;
 }
 
 function checkLeft(item: Item, max: number, at: string): string | null {

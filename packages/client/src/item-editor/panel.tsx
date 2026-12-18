@@ -29,11 +29,7 @@ import {
   type Fold,
   VISION_SHAPES,
   NIGHT_VISION_SHAPES,
-  PLATE_MATERIALS,
-  PLATE_SIDES,
   COVER_ZONES,
-  CARRIER,
-  type CarrierDef,
   type VisionShape,
   ATTACHMENT_KINDS,
   slotsOfKind,
@@ -808,25 +804,8 @@ function TypeFields(props: Bound & { def: ItemDef; items: ReadonlyMap<string, It
             </div>
           </Group>
           {def.slot === 'helmet' && <HelmetFields {...b} def={def} />}
-          {def.slot === 'body' && <CarrierFields {...b} at={['carrier']} items={items} />}
+          {def.slot === 'body' && <BodyFields {...b} at={[]} bulky />}
         </>
-      );
-    case 'plate':
-      return (
-        <Group title="Plate" aside={<span className="ed-note">GZ-4</span>}>
-          <S
-            {...b}
-            path={['material']}
-            label="Material"
-            options={PLATE_MATERIALS}
-            titles={MATERIAL_NOTES}
-            then={(d, m) => {
-              // A preset: fills the stats in, all still editable.
-              if (m) Object.assign(d, MATERIAL_PRESETS[m]);
-            }}
-          />
-          <ArmorStats {...b} at={[]} />
-        </Group>
       );
     case 'visor':
       return (
@@ -948,7 +927,7 @@ function TypeFields(props: Bound & { def: ItemDef; items: ReadonlyMap<string, It
             {def.armor && <ArmorStats {...b} at={['armor']} />}
             {def.slot !== 'vault' && <BurdenFields {...b} />}
           </Group>
-          {def.armor && <CarrierFields {...b} at={['armor', 'carrier']} items={items} />}
+          {def.armor && <BodyFields {...b} at={['armor']} />}
           <SectionFields {...b} def={def} />
         </>
       );
@@ -1046,6 +1025,15 @@ function TypeFields(props: Bound & { def: ItemDef; items: ReadonlyMap<string, It
       return (
         <Group title="Repair kit">
           <div className="ie-grid">
+            <S {...b} path={['repairs']} label="Mends" options={['body', 'helmet']} />
+            <N
+              {...b}
+              path={['efficiency']}
+              label="Efficiency"
+              min={0}
+              placeholder="0.9"
+              hint="0–1: the share of each repair that stays; the rest comes off the max"
+            />
             <N {...b} path={['points']} label="Durability in all" min={0} />
             <N {...b} path={['useTime']} label="Use time (s)" min={0} />
           </div>
@@ -1060,21 +1048,13 @@ function TypeFields(props: Bound & { def: ItemDef; items: ReadonlyMap<string, It
   }
 }
 
-/** Armor's level, durability and repair loss, on armor or under an armored rig's `armor`. */
+/** Armor's level and durability, on armor or under an armored rig's `armor`. */
 function ArmorStats(props: Bound & { at: Path }) {
   const { at, ...b } = props;
   return (
     <div className="ie-grid">
       <N {...b} path={[...at, 'level']} label="Level (1–6)" min={1} />
       <N {...b} path={[...at, 'durability']} label="Durability" min={0} />
-      <N
-        {...b}
-        path={[...at, 'repairLoss']}
-        label="Repair loss"
-        min={0}
-        placeholder="0.1"
-        hint="0–1: the share of what a repair mends that comes off its max"
-      />
     </div>
   );
 }
@@ -1600,92 +1580,39 @@ function ViewFields(props: Bound & { path: Path; title: string }) {
   return title ? <Group title={title}>{body}</Group> : body;
 }
 
-/** What each plate material is like (GZ-4, the user's call), for its button's tooltip. */
-const MATERIAL_NOTES: Record<(typeof PLATE_MATERIALS)[number], string> = {
-  ceramic: 'Light and high level, but low durability and terrible repair loss',
-  steel: 'Good durability and repair loss at any level, but very heavy',
-  polyethylene: 'Very light with excellent repair loss and fair durability, but a low level',
-};
-/** What picking a material fills in (Claude's first guesses). Steel keeps the level. */
-const MATERIAL_PRESETS: Record<(typeof PLATE_MATERIALS)[number], Record<string, number>> = {
-  ceramic: { level: 5, durability: 40, repairLoss: 0.3 },
-  steel: { durability: 80, repairLoss: 0.05 },
-  polyethylene: { level: 3, durability: 55, repairLoss: 0.03 },
-};
-
 /**
- * Body armor or an armored rig as a plate carrier (GZ-4): plate slots, what plates and its
- * own soft rating cover, the plates it comes with, bulk, footstep noise and swap time.
- * Ticked off, it protects as before (its own rating over the chest).
+ * What body armor or an armored rig's armor covers (ID-6: one piece, one check per hit),
+ * its footstep noise, and for body armor its bulk.
  */
-function CarrierFields(props: Bound & { at: Path; items: ReadonlyMap<string, ItemDef> }) {
-  const { at, items, ...b } = props;
-  const carrier = get(b.doc, at) as CarrierDef | undefined;
-  const plates = [...items.values()].filter((d) => d.type === 'plate').map((d) => d.id);
-  const list = (key: 'plates' | 'plateZones' | 'softZones', options: readonly string[]) => (
-    <Chips
-      options={options}
-      on={(o) => ((carrier?.[key] as string[] | undefined) ?? []).includes(o)}
-      toggle={(o, on) =>
-        b.edit((d) => {
-          const was = (get(d, [...at, key]) as string[] | undefined) ?? [];
-          const next = options.filter((x) => (x === o ? on : was.includes(x)));
-          put(d, [...at, key], next);
-          if (key === 'plates')
-            for (const s of PLATE_SIDES)
-              if (!next.includes(s)) put(d, [...at, 'comesWith', s], undefined);
-        })
-      }
-    />
-  );
+function BodyFields(props: Bound & { at: Path; bulky?: boolean }) {
+  const { at, bulky, ...b } = props;
+  const zones = get(b.doc, [...at, 'zones']) as string[] | undefined;
   return (
-    <Group title="Carrier" aside={<span className="ed-note">GZ-4: one check per hit</span>}>
-      <Tick
-        label="A plate carrier"
-        checked={!!carrier}
-        title="Plates in front and back slots take the hits; off, it protects as before"
-        onChange={(on) =>
-          b.edit((d) => put(d, at, on ? { plates: ['front', 'back'], softZones: [] } : undefined))
-        }
-      />
-      {carrier && (
-        <>
-          <Labeled label="Plate slots">{list('plates', PLATE_SIDES)}</Labeled>
-          <Labeled label="Plates cover (blank: thorax)">{list('plateZones', COVER_ZONES)}</Labeled>
-          <Labeled label="Its own rating covers">{list('softZones', COVER_ZONES)}</Labeled>
-          <div className="ie-grid">
-            {(carrier.plates ?? []).map((side) => (
-              <P
-                key={side}
-                {...b}
-                path={[...at, 'comesWith', side]}
-                label={`Comes with (${side})`}
-                options={plates}
-                unset="no plate"
-              />
-            ))}
-          </div>
-          <T {...b} path={[...at, 'blocksRig']} label="Bulky: no chest rig over it" />
-          <div className="ie-grid">
-            <N
-              {...b}
-              path={[...at, 'noise']}
-              label="Footstep noise (×)"
-              min={0.5}
-              placeholder="1"
-              hint="How much further enemies hear your steps: 1.2–1.3 for a heavy one"
-            />
-            <N
-              {...b}
-              path={[...at, 'swapTime']}
-              label="Plate swap (s)"
-              min={0}
-              placeholder={String(CARRIER.swapTime)}
-              hint="Quick-release about 3, cheap about 8"
-            />
-          </div>
-        </>
-      )}
+    <Group title="Covers" aside={<span className="ed-note">ID-6: one check per hit</span>}>
+      <Labeled label="Zones (blank: thorax)">
+        <Chips
+          options={COVER_ZONES}
+          on={(o) => (zones ?? []).includes(o)}
+          toggle={(o, on) =>
+            b.edit((d) => {
+              const was = (get(d, [...at, 'zones']) as string[] | undefined) ?? [];
+              const next = COVER_ZONES.filter((x) => (x === o ? on : was.includes(x)));
+              put(d, [...at, 'zones'], next.length ? next : undefined);
+            })
+          }
+        />
+      </Labeled>
+      {bulky && <T {...b} path={[...at, 'blocksRig']} label="Bulky: no chest rig over it" />}
+      <div className="ie-grid">
+        <N
+          {...b}
+          path={[...at, 'noise']}
+          label="Footstep noise (×)"
+          min={0.5}
+          placeholder="1"
+          hint="How much further enemies hear your steps: 1.2–1.3 for a heavy one"
+        />
+      </div>
     </Group>
   );
 }
@@ -1944,6 +1871,13 @@ function SectionFields(props: Bound & { def: ContainerDef }) {
         <N {...props} path={['grid', 0]} label="Width" min={1} />
         <N {...props} path={['grid', 1]} label="Height" min={1} />
       </div>
+      {/* Stored in a grid it's rolled up to this size (ID-8), smaller than its own. */}
+      {def.slot !== 'vault' && (
+        <div className="ie-grid">
+          <N {...props} path={['rolled', 0]} label="Rolled width" min={1} />
+          <N {...props} path={['rolled', 1]} label="Rolled height" min={1} />
+        </div>
+      )}
       <Labeled label="Layout">
         <Segmented
           value={layout}

@@ -71,45 +71,23 @@ describe('grids', () => {
     expect(g.items).toEqual([]);
   });
 
-  it('puts no containers in containers', () => {
+  it('stores a bag in any grid only empty, never a full one, the vault, or in itself (ID-8)', () => {
     const pockets = createGrid(4, 4);
-    const stash = createGrid(10, 10, true);
     const backpack = one('backpack');
-    expect(canHold(items, pockets, backpack)).toBe(false);
-    expect(addItem(items, pockets, backpack)).toBe(1);
-    expect(placeAt(items, pockets, backpack, 0, 0, false)).toBe(false);
-    expect(addItem(items, stash, backpack)).toBe(0);
-    expect(transfer(items, stash, 0, pockets)).toBe(false);
-    expect(dropAt(items, stash, 0, pockets, 0, 0, false)).toBe(false);
-    expect(stash.items).toHaveLength(1);
-  });
-
-  it("takes rigs and backpacks, full or not, in a backpack's grid, but never in themselves", () => {
-    const pack = createGrid(10, 10);
-    pack.bags = true;
-    const empty: Item = { item: 'rig', count: 1, grid: createGrid(3, 2) };
-    expect(canHold(items, pack, empty)).toBe(true);
-    expect(addItem(items, pack, empty)).toBe(0);
-    // A rig full of meds, and a full backpack, go in too (2026-11-11).
+    // Rolled up and empty, any grid takes it: pockets, a rig's, a stash page.
+    expect(canHold(items, pockets, backpack)).toBe(true);
+    expect(addItem(items, pockets, backpack)).toBe(0);
+    // A full one, nowhere: it's emptied first (looting.ts).
     const fullRig: Item = { item: 'rig', count: 1, grid: createGrid(3, 2) };
     addItem(items, fullRig.grid!, one('round'));
-    expect(addItem(items, pack, fullRig)).toBe(0);
-    const full: Item = { item: 'backpack', count: 1, grid: createGrid(4, 4) };
-    full.grid!.bags = true;
-    addItem(items, full.grid!, one('pistol'));
-    expect(addItem(items, pack, full)).toBe(0);
-    // As deep as you like, but a bag never goes in its own grid or one inside it.
-    const outer: Item = { item: 'backpack', count: 1, grid: pack };
-    expect(canHold(items, full.grid!, outer)).toBe(false);
-    expect(canHold(items, pack, outer)).toBe(false);
-    expect(canHold(items, full.grid!, { item: 'backpack', count: 1, grid: createGrid(2, 2) })).toBe(
-      true,
-    );
-    // Never a rig's grid, and never the vault, even empty.
-    expect(canHold(items, fullRig.grid!, { item: 'rig', count: 1, grid: createGrid(1, 1) })).toBe(
-      false,
-    );
-    expect(canHold(items, pack, { item: 'vault', count: 1, grid: createGrid(2, 2) })).toBe(false);
+    const stash = createGrid(10, 10, true);
+    expect(canHold(items, stash, fullRig)).toBe(false);
+    expect(addItem(items, stash, fullRig)).toBe(1);
+    expect(placeAt(items, stash, fullRig, 0, 0, false)).toBe(false);
+    // Never in its own grid, and the vault is never an item anywhere.
+    const outer: Item = { item: 'backpack', count: 1, grid: createGrid(4, 4) };
+    expect(canHold(items, outer.grid!, outer)).toBe(false);
+    expect(canHold(items, stash, { item: 'vault', count: 1, grid: createGrid(2, 2) })).toBe(false);
   });
 
   it('moves and rotates by dropping, if there is room', () => {
@@ -172,13 +150,6 @@ describe('grids', () => {
     expect(canSwap(items, g, 1, g, 0, 0, false)).toBe(false);
     expect(dropAt(items, g, 1, g, 0, 0, false)).toBe(false);
     expect(g.items[1]).toMatchObject({ x: 2, y: 0 });
-    // Nor a backpack into pockets.
-    const stash = createGrid(4, 4, true);
-    const pockets = createGrid(4, 4);
-    placeAt(items, stash, one('backpack'), 0, 0, false);
-    placeAt(items, pockets, one('watch'), 0, 0, false);
-    expect(dropAt(items, pockets, 0, stash, 0, 0, false)).toBe(false);
-    expect(stash.items[0]!.item.item).toBe('backpack');
   });
 
   it('merges a dropped stack into a stack of the same item, leaving what does not fit', () => {

@@ -288,7 +288,7 @@ describe('Jug', () => {
     let wasSliding = false;
     let closest = Infinity;
     const activities = new Set<string>();
-    run(state, world, nav, 12, () => {
+    run(state, world, nav, 16, () => {
       // Hurt every so often: it still doesn't hide.
       if (state.tick % TICK_RATE === 0) c.ai!.hurt = true;
       activities.add(c.ai!.activity);

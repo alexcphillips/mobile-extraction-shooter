@@ -166,8 +166,6 @@ const defs = [
     slot: 'helmet',
     level: 3,
     durability: 30,
-    // No repair wear, so tests of kits' points and timing stay simple; 'plate' wears.
-    repairLoss: 0,
   },
   {
     formatVersion: ITEM_FORMAT_VERSION,
@@ -179,7 +177,6 @@ const defs = [
     slot: 'body',
     level: 4,
     durability: 50,
-    repairLoss: 0,
   },
   {
     formatVersion: ITEM_FORMAT_VERSION,
@@ -191,7 +188,6 @@ const defs = [
     slot: 'body',
     level: 4,
     durability: 100,
-    repairLoss: 0.1,
   },
   {
     formatVersion: ITEM_FORMAT_VERSION,
@@ -308,7 +304,7 @@ const defs = [
     stock: { length: 2, foldedLength: 1 },
     mods: { recoilUp: scale('recoilUp', 0.25), recoilSide: scale('recoilSide', 0.25) },
   },
-  // MG-1: a gun that takes magazines, its own and a big one.
+  // MG-1: a gun that takes magazines: its own (factory, ID-10) and a drum part.
   {
     formatVersion: ITEM_FORMAT_VERSION,
     id: 'smg',
@@ -331,6 +327,7 @@ const defs = [
     ...common('smg-mag', [1, 1]),
     type: 'attachment',
     slot: 'magazine',
+    factory: true,
     weapons: ['smg'],
     capacity: 20,
     caliber: 'round',
@@ -375,24 +372,22 @@ const defs = [
     durability: 50,
     coversFace: true,
   },
-  // GZ-4: plates, a carrier that comes with a front plate, and a bulky one.
-  { ...common('plate-4', [2, 2]), type: 'plate', level: 4, durability: 40 },
-  { ...common('plate-2', [2, 2]), type: 'plate', level: 2, durability: 40 },
+  // ID-6: body armor over the thorax and stomach, and a bulky one that shuts the rig slot.
   {
-    ...common('carrier', [3, 3]),
+    ...common('full-vest', [3, 3]),
     type: 'armor',
     slot: 'body',
-    level: 2,
-    durability: 30,
-    carrier: { plates: ['front', 'back'], comesWith: { front: 'plate-4' } },
+    level: 4,
+    durability: 40,
+    zones: ['thorax', 'stomach'],
   },
   {
-    ...common('bulky-carrier', [3, 3]),
+    ...common('bulky-vest', [3, 3]),
     type: 'armor',
     slot: 'body',
     level: 1,
     durability: 30,
-    carrier: { plates: ['front'], softZones: ['thorax'], blocksRig: true, swapTime: 4 },
+    blocksRig: true,
   },
   // GZ-5: a visor for it.
   {
@@ -413,8 +408,22 @@ const defs = [
     hp: 100,
     bleedCost: 30,
   },
-  { ...common('rig', [2, 2]), type: 'container', slot: 'rig', grid: [3, 2] },
-  { ...common('backpack', [3, 3]), type: 'container', slot: 'backpack', grid: [4, 4] },
+  { ...common('rig', [2, 2]), type: 'container', slot: 'rig', grid: [3, 2], rolled: [2, 1] },
+  {
+    ...common('backpack', [3, 3]),
+    type: 'container',
+    slot: 'backpack',
+    grid: [4, 4],
+    rolled: [2, 2],
+  },
+  // A small one, for a swap that leaves some behind (ID-8).
+  {
+    ...common('day-pack', [2, 2]),
+    type: 'container',
+    slot: 'backpack',
+    grid: [1, 1],
+    rolled: [2, 1],
+  },
   { ...common('vault', [2, 2]), type: 'container', slot: 'vault', grid: [2, 2] },
   {
     // An armored rig (2026-11-11): the vest's level, chest armor as a rig.
@@ -422,13 +431,15 @@ const defs = [
     type: 'container',
     slot: 'rig',
     grid: [2, 2],
-    armor: { level: 4, durability: 60, repairLoss: 0.1 },
+    rolled: [2, 2],
+    armor: { level: 4, durability: 60 },
   },
   {
     ...common('pouch-rig', [2, 2]),
     type: 'container',
     slot: 'rig',
     grid: [3, 2],
+    rolled: [2, 1],
     sections: [0, 1, 2].map((x) => ({ at: [x, 0], size: [1, 2] })),
   },
   {
@@ -475,7 +486,32 @@ const defs = [
   { ...common('watch', [1, 1]), type: 'loot' },
   // A kg each, to carry a load in tests (BW-3; see carryLoad).
   { ...common('ballast', [1, 1]), weight: 1, type: 'loot', stack: 1000 },
-  { ...common('repair-kit', [2, 1]), type: 'repair', points: 50, useTime: 5 },
+  // ID-13: no repair wear on the plain kits, so tests of points and timing stay simple;
+  // 'worn-kit' wears like a standard one.
+  {
+    ...common('repair-kit', [2, 1]),
+    type: 'repair',
+    repairs: 'body',
+    efficiency: 1,
+    points: 50,
+    useTime: 5,
+  },
+  {
+    ...common('helmet-kit', [2, 1]),
+    type: 'repair',
+    repairs: 'helmet',
+    efficiency: 1,
+    points: 50,
+    useTime: 5,
+  },
+  {
+    ...common('worn-kit', [2, 1]),
+    type: 'repair',
+    repairs: 'body',
+    efficiency: 0.9,
+    points: 200,
+    useTime: 5,
+  },
 ];
 
 /** A rig's or backpack's grid; null for anything else (a vault has no rarity rule). */

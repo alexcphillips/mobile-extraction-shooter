@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 15,
   "id": "jug-armor",
   "name": "Jug's plate armor",
   "shortName": "Jug plates",
@@ -11,7 +11,6 @@
   "slot": "body",
   "level": 6,
   "durability": 260,
-  "repairLoss": 0.06,
   "model": {
     "parts": [
       {
@@ -289,6 +288,14 @@
         "color": "#5a4a3c"
       },
       {
+        "name": "buckle R",
+        "type": "box",
+        "pos": [0.097, 1.483, -0.139],
+        "size": [0.046, 0.014, 0.006],
+        "color": "#322921",
+        "pitch": -28
+      },
+      {
         "name": "strap L",
         "type": "hull",
         "pos": [0, 0, 0],
@@ -335,6 +342,14 @@
           [-0.117, 1.467, 0.11]
         ],
         "color": "#5a4a3c"
+      },
+      {
+        "name": "buckle L",
+        "type": "box",
+        "pos": [-0.097, 1.483, -0.139],
+        "size": [0.046, 0.014, 0.006],
+        "color": "#322921",
+        "pitch": -28
       },
       {
         "name": "shoulder pad R",

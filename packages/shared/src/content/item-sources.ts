@@ -52,10 +52,21 @@ export interface ItemSource {
 export interface ItemUsage {
   /** Quest objectives that want it (to hand over, or bring out). */
   quests: { quest: QuestDef; objective: QuestObjective }[];
-  /** Vendor barters that take it: the vendor's name, its level, what it gives and how many it takes. */
-  barters: { vendor: string; level: number; item: string; count: number }[];
-  /** Hangar upgrades that cost it: each module's name with how many each level takes. */
-  upgrades: { module: string; levels: { level: number; count: number }[] }[];
+  /**
+   * Vendor barters that take it: the vendor (name and id), the offer's index in its
+   * `sells`, its level, what it gives, how many of this it takes and every input it takes.
+   */
+  barters: {
+    vendor: string;
+    vendorId: string;
+    offer: number;
+    level: number;
+    item: string;
+    count: number;
+    inputs: { item: string; count: number }[];
+  }[];
+  /** Hangar upgrades that cost it: each module (name and id) with how many each level takes. */
+  upgrades: { module: string; id: string; levels: { level: number; count: number }[] }[];
 }
 
 const empty = (): ItemSource => ({
@@ -158,10 +169,19 @@ export function itemUsage(
 ): ItemUsage {
   const barters: ItemUsage['barters'] = [];
   for (const v of vendors)
-    for (const o of v.sells) {
+    v.sells.forEach((o, offer) => {
       const b = o.barter?.find((x) => x.item === item);
-      if (b) barters.push({ vendor: v.name, level: o.level ?? 1, item: o.item, count: b.count });
-    }
+      if (b)
+        barters.push({
+          vendor: v.name,
+          vendorId: v.id,
+          offer,
+          level: o.level ?? 1,
+          item: o.item,
+          count: b.count,
+          inputs: o.barter!.map((x) => ({ item: x.item, count: x.count })),
+        });
+    });
   const upgrades: ItemUsage['upgrades'] = [];
   if (hangar) {
     for (const m of hangar.modules.values()) {
@@ -170,7 +190,7 @@ export function itemUsage(
         const c = l.cost.find((x) => x.item === item);
         if (c) levels.push({ level: i + 1, count: c.count });
       });
-      if (levels.length) upgrades.push({ module: m.name, levels });
+      if (levels.length) upgrades.push({ module: m.name, id: m.id, levels });
     }
   }
   return { quests: questsFor(quests, item), barters, upgrades };

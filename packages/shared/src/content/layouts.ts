@@ -181,7 +181,7 @@ export const LAYOUT_FORMAT: ContentFormat<LayoutDef> = {
 };
 
 /** Walking and sprinting speeds for the board's rings (sim movement.ts's walk and sprint). */
-export const LAYOUT_SPEEDS = { walk: 3.5, sprint: 6 } as const;
+export const LAYOUT_SPEEDS = { walk: 2.8, sprint: 5.6 } as const;
 
 const RAD = Math.PI / 180;
 

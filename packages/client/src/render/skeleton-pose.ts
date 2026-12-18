@@ -9,7 +9,7 @@ import {
   hypot,
 } from '@mes/shared';
 import * as THREE from 'three';
-import { DROP, PLACES, placePoint, type ActionFrame, type ActionGun } from './gun-actions';
+import { PLACES, placePoint, type ActionFrame, type ActionGun } from './gun-actions';
 import { CARRY, ITEM_IN_HAND, MED_PLACE_POSE, type MedFrame } from './med-actions';
 import { createHoldShape, sampleHold } from './hold-keys';
 
@@ -642,20 +642,13 @@ function actionHand(pose: Pose, act: HeldAction, to: THREE.Vector3, q: THREE.Qua
 
 const magInHand = new THREE.Matrix4();
 
-/** The magazine for a gun action (pose.magazine): in the gun, in the left hand, let fall or gone. */
+/** The magazine for a gun action (pose.magazine): in the gun, in the left hand or gone. */
 function placeMagazine(pose: Pose, act: HeldAction): void {
   const f = act.frame;
   if (f.mag === 'in') return;
   pose.ownMagazine = true;
-  if (f.mag === 'hidden' || (f.mag === 'drop' && f.dropped > DROP.seen)) {
+  if (f.mag === 'hidden') {
     pose.magazine.fill(0);
-    return;
-  }
-  if (f.mag === 'drop') {
-    // Out of the well and falling, from where the gun is now.
-    m1.copy(gunMatrix);
-    m1.elements[13] = m1.elements[13]! - 0.5 * DROP.gravity * f.dropped * f.dropped;
-    m1.toArray(pose.magazine);
     return;
   }
   // In the hand as the hand holds it at the 'mag' place: the hand's matrix times the

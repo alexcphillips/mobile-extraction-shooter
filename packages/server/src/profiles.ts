@@ -102,6 +102,7 @@ export type Why =
   | 'market-list'
   | 'market-buy'
   | 'market-collect'
+  | 'mail'
   | 'raid-start'
   | 'raid-abandon'
   | 'raid-end'
@@ -181,6 +182,8 @@ profiles.put('/', async (c) => {
     return fail(c, 'invalid', 'standing with vendors only changes through buying and quests');
   if (!sameHangar(current.profile, next))
     return fail(c, 'invalid', 'the Hangar only changes through its upgrade and turn-in routes');
+  if (JSON.stringify(next.mail ?? []) !== JSON.stringify(current.profile.mail ?? []))
+    return fail(c, 'invalid', 'mail only changes through the mail routes');
   const gained = itemGained(items, current.profile, next);
   if (gained) return fail(c, 'invalid', `more "${gained}" than before`);
   const better = stateGained(items, current.profile, next);

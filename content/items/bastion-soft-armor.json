@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 15,
   "id": "bastion-soft-armor",
   "name": "Bastion soft armor",
   "type": "armor",
@@ -10,12 +10,9 @@
   "slot": "body",
   "level": 4,
   "durability": 90,
-  "repairLoss": 0.1,
   "moveSpeed": 0.95,
-  "carrier": {
-    "softZones": ["thorax", "stomach"],
-    "noise": 1.1
-  },
+  "zones": ["thorax", "stomach"],
+  "noise": 1.1,
   "model": {
     "parts": [
       {
@@ -73,23 +70,107 @@
       {
         "name": "front row 1",
         "type": "box",
-        "pos": [0, 1.25454, -0.16],
-        "size": [0.2, 0.01745, 0.004],
+        "pos": [0, 1.25455, -0.16],
+        "size": [0.2, 0.02327, 0.006],
         "color": "#3c3f42"
+      },
+      {
+        "name": "front row 1 slit 1",
+        "type": "box",
+        "pos": [-0.06, 1.25455, -0.164],
+        "size": [0.004, 0.02619, 0.002],
+        "color": "#212324"
+      },
+      {
+        "name": "front row 1 slit 2",
+        "type": "box",
+        "pos": [-0.02, 1.25455, -0.164],
+        "size": [0.004, 0.02619, 0.002],
+        "color": "#212324"
+      },
+      {
+        "name": "front row 1 slit 3",
+        "type": "box",
+        "pos": [0.02, 1.25455, -0.164],
+        "size": [0.004, 0.02619, 0.002],
+        "color": "#212324"
+      },
+      {
+        "name": "front row 1 slit 4",
+        "type": "box",
+        "pos": [0.06, 1.25455, -0.164],
+        "size": [0.004, 0.02619, 0.002],
+        "color": "#212324"
       },
       {
         "name": "front row 2",
         "type": "box",
-        "pos": [0, 1.29818, -0.16],
-        "size": [0.2, 0.01746, 0.004],
+        "pos": [0, 1.29819, -0.16],
+        "size": [0.2, 0.02327, 0.006],
         "color": "#3c3f42"
+      },
+      {
+        "name": "front row 2 slit 1",
+        "type": "box",
+        "pos": [-0.06, 1.29818, -0.164],
+        "size": [0.004, 0.02618, 0.002],
+        "color": "#212324"
+      },
+      {
+        "name": "front row 2 slit 2",
+        "type": "box",
+        "pos": [-0.02, 1.29818, -0.164],
+        "size": [0.004, 0.02618, 0.002],
+        "color": "#212324"
+      },
+      {
+        "name": "front row 2 slit 3",
+        "type": "box",
+        "pos": [0.02, 1.29818, -0.164],
+        "size": [0.004, 0.02618, 0.002],
+        "color": "#212324"
+      },
+      {
+        "name": "front row 2 slit 4",
+        "type": "box",
+        "pos": [0.06, 1.29818, -0.164],
+        "size": [0.004, 0.02618, 0.002],
+        "color": "#212324"
       },
       {
         "name": "front row 3",
         "type": "box",
         "pos": [0, 1.34182, -0.16],
-        "size": [0.2, 0.01746, 0.004],
+        "size": [0.2, 0.02327, 0.006],
         "color": "#3c3f42"
+      },
+      {
+        "name": "front row 3 slit 1",
+        "type": "box",
+        "pos": [-0.06, 1.34182, -0.164],
+        "size": [0.004, 0.02618, 0.002],
+        "color": "#212324"
+      },
+      {
+        "name": "front row 3 slit 2",
+        "type": "box",
+        "pos": [-0.02, 1.34182, -0.164],
+        "size": [0.004, 0.02618, 0.002],
+        "color": "#212324"
+      },
+      {
+        "name": "front row 3 slit 3",
+        "type": "box",
+        "pos": [0.02, 1.34182, -0.164],
+        "size": [0.004, 0.02618, 0.002],
+        "color": "#212324"
+      },
+      {
+        "name": "front row 3 slit 4",
+        "type": "box",
+        "pos": [0.06, 1.34182, -0.164],
+        "size": [0.004, 0.02618, 0.002],
+        "color": "#212324"
       },
       {
         "name": "kangaroo",
@@ -126,28 +207,28 @@
         "name": "back row 1",
         "type": "box",
         "pos": [0, 1.19637, 0.148],
-        "size": [0.2, 0.01745, 0.004],
+        "size": [0.2, 0.02327, 0.004],
         "color": "#3c3f42"
       },
       {
         "name": "back row 2",
         "type": "box",
         "pos": [0, 1.24, 0.148],
-        "size": [0.2, 0.01746, 0.004],
+        "size": [0.2, 0.02328, 0.004],
         "color": "#3c3f42"
       },
       {
         "name": "back row 3",
         "type": "box",
         "pos": [0, 1.28363, 0.148],
-        "size": [0.2, 0.01745, 0.004],
+        "size": [0.2, 0.02327, 0.004],
         "color": "#3c3f42"
       },
       {
         "name": "back row 4",
         "type": "box",
         "pos": [0, 1.32728, 0.148],
-        "size": [0.2, 0.01745, 0.004],
+        "size": [0.2, 0.02327, 0.004],
         "color": "#3c3f42"
       },
       {
@@ -185,21 +266,21 @@
         "name": "cummerbund row R1",
         "type": "box",
         "pos": [0.173, 1.11152, -0.012],
-        "size": [0.004, 0.02036, 0.13],
+        "size": [0.006, 0.02328, 0.13],
         "color": "#2d2f31"
       },
       {
         "name": "cummerbund row R2",
         "type": "box",
         "pos": [0.173, 1.17455, -0.012],
-        "size": [0.004, 0.02037, 0.13],
+        "size": [0.006, 0.02327, 0.13],
         "color": "#2d2f31"
       },
       {
         "name": "cummerbund row R3",
         "type": "box",
         "pos": [0.173, 1.23757, -0.012],
-        "size": [0.004, 0.02036, 0.13],
+        "size": [0.006, 0.02328, 0.13],
         "color": "#2d2f31"
       },
       {
@@ -230,21 +311,21 @@
         "name": "cummerbund row L1",
         "type": "box",
         "pos": [-0.173, 1.11152, -0.012],
-        "size": [0.004, 0.02036, 0.13],
+        "size": [0.006, 0.02328, 0.13],
         "color": "#2d2f31"
       },
       {
         "name": "cummerbund row L2",
         "type": "box",
         "pos": [-0.173, 1.17455, -0.012],
-        "size": [0.004, 0.02037, 0.13],
+        "size": [0.006, 0.02327, 0.13],
         "color": "#2d2f31"
       },
       {
         "name": "cummerbund row L3",
         "type": "box",
         "pos": [-0.173, 1.23757, -0.012],
-        "size": [0.004, 0.02036, 0.13],
+        "size": [0.006, 0.02328, 0.13],
         "color": "#2d2f31"
       },
       {
@@ -296,6 +377,14 @@
         "color": "#3c3f42"
       },
       {
+        "name": "buckle R",
+        "type": "box",
+        "pos": [0.097, 1.483, -0.139],
+        "size": [0.046, 0.014, 0.006],
+        "color": "#212324",
+        "pitch": -28
+      },
+      {
         "name": "strap L",
         "type": "hull",
         "pos": [0, 0, 0],
@@ -342,6 +431,14 @@
           [-0.117, 1.467, 0.11]
         ],
         "color": "#3c3f42"
+      },
+      {
+        "name": "buckle L",
+        "type": "box",
+        "pos": [-0.097, 1.483, -0.139],
+        "size": [0.046, 0.014, 0.006],
+        "color": "#212324",
+        "pitch": -28
       },
       {
         "name": "shoulder pad R",

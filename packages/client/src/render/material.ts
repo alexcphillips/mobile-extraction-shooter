@@ -180,7 +180,7 @@ export interface LightUniforms {
   uSkyColor: { value: THREE.Color };
 }
 
-function lightUniforms(l: Light): LightUniforms {
+export function lightUniforms(l: Light): LightUniforms {
   const u = {
     uSunDir: { value: new THREE.Vector3() },
     uSunColor: { value: new THREE.Color() },
@@ -190,7 +190,7 @@ function lightUniforms(l: Light): LightUniforms {
   return u;
 }
 
-function setLightUniforms(u: LightUniforms, l: Light): void {
+export function setLightUniforms(u: LightUniforms, l: Light): void {
   u.uSunDir.value.set(...l.dir);
   u.uSunColor.value.setRGB(...l.sun, THREE.LinearSRGBColorSpace);
   u.uSkyColor.value.setRGB(...l.sky, THREE.LinearSRGBColorSpace);
@@ -229,9 +229,88 @@ export function shadeGlsl(key: boolean): string {
   return `vColor.rgb *= ${base} - 0.08 * normalize( mat3( viewMatrix ) * shadeN ).x;`;
 }
 
-/** Adds a light's uniforms to a shader being compiled, with their declarations. */
-export function addLight(shader: THREE.WebGLProgramParametersWithUniforms, studio = false) {
-  Object.assign(shader.uniforms, studio ? studioLight : sceneLight);
+/**
+ * The character light (CS-1): how characters and what they wear are shaded, by the map's
+ * own sun and sky but harder than the world, toward the look target's light and dark
+ * (docs/reference/character-target.png). Value contrast is what reads at a fight's range.
+ */
+export const CHARACTER_LIGHT = {
+  /**
+   * The sun's light comes in over this band of n·L rather than as a plain ramp, so faces
+   * split into lit and shaded planes, as the look target's are: soft two-tone, not a cartoon.
+   */
+  band: [-0.15, 0.45] as const,
+  /** How much brighter the sky makes a top than a bottom: more than the world's UP. */
+  up: 0.3,
+  /**
+   * The sun's light, warmed and raised, and the sky's, cooled and lowered, per channel: more
+   * sun for less sky, as a map's strength trades them, so the lit side stays about as bright.
+   */
+  warm: [1.3, 1.19, 1.03] as const,
+  cool: [0.86, 0.9, 0.96] as const,
+  /** The rim: faces turned edge-on to the camera brightened by up to this share of their color. */
+  rim: 1.4,
+  /** How tight the rim is to the outline (a higher power, a thinner rim). */
+  rimPower: 3,
+  /** The rim's floor, added in the sun's color, so dark gear still shows an edge. */
+  rimLift: 0.07,
+  /**
+   * The camera's key: faces turned toward the camera's upper left brighter, those turned
+   * away darker, by up to this much. It follows the camera, so a body's planes read even
+   * when the sun is behind it (its front all in shade), as the look target is lit.
+   */
+  key: 0.3,
+  /** Where the key comes from, in view space (x right, y up, z toward the camera). */
+  keyDir: [-0.55, 0.45, 0.7] as const,
+  /** The key's middle: a face this far turned to it is neither brightened nor darkened. */
+  keyMid: 0.35,
+  /**
+   * The most the key takes from a face turned away from it (a share of `key`'s reach): it
+   * lights, it never blacks out. Without it, a figure turned with its front away from the
+   * sun and the key (dragging the lobby's, or a raider with the sun behind) went near black.
+   */
+  keyFloor: -0.1,
+  /**
+   * The shade is spread round `pivot` by this power before it's applied: shading multiplies
+   * linear color, so without it a shade of 0.5 looks only a quarter darker on screen. Round a
+   * pivot, not from 1, so lit faces brighten as shaded ones darken and a body's overall
+   * brightness holds (no body darker than the world's would draw it: customization.md).
+   */
+  gamma: 1.5,
+  pivot: 0.35,
+  /** The brightest a face is lit, so a lit olive doesn't go lime. */
+  max: 1.25,
+};
+
+/**
+ * GLSL for the character light, multiplying vColor; `shadeN` is the world-space normal and
+ * `mvPosition` the view-space position (both set where it's spliced in, after fog_vertex).
+ * Keep every pow's base above zero: pow(0, y) is undefined in GLSL.
+ */
+export function characterShadeGlsl(): string {
+  const L = CHARACTER_LIGHT;
+  const f = (n: number) => n.toFixed(4);
+  const v3 = (c: readonly number[]) => `vec3( ${c.map(f).join(', ')} )`;
+  return `
+    vec3 viewN = normalize( mat3( viewMatrix ) * shadeN );
+    vec3 charShade = uSkyColor * ${v3(L.cool)} * ( 1.0 + ${f(L.up)} * shadeN.y )
+      + uSunColor * ${v3(L.warm)} * smoothstep( ${f(L.band[0])}, ${f(L.band[1])}, dot( shadeN, uSunDir ) )
+      + ${f(L.key)} * max( dot( viewN, normalize( ${v3(L.keyDir)} ) ) - ${f(L.keyMid)}, ${f(L.keyFloor)} );
+    charShade = min( ${f(L.pivot)} * pow( max( charShade, vec3( 1e-4 ) ) / ${f(L.pivot)}, vec3( ${f(L.gamma)} ) ), vec3( ${f(L.max)} ) );
+    float rim = pow( max( 1.0 - clamp( dot( viewN, normalize( -mvPosition.xyz ) ), 0.0, 1.0 ), 1e-4 ), ${f(L.rimPower)} );
+    vColor.rgb = vColor.rgb * charShade * ( 1.0 + ${f(L.rim)} * rim ) + ${f(L.rimLift)} * rim * uSunColor;`;
+}
+
+/**
+ * Adds a light's uniforms to a shader being compiled, with their declarations: the scene's,
+ * the studio's, or a light of the material's own (`own`, which only it follows).
+ */
+export function addLight(
+  shader: THREE.WebGLProgramParametersWithUniforms,
+  studio = false,
+  own?: LightUniforms,
+) {
+  Object.assign(shader.uniforms, own ?? (studio ? studioLight : sceneLight));
   shader.vertexShader = shader.vertexShader.replace(
     '#include <common>',
     `#include <common>\n${LIGHT_HEAD}`,

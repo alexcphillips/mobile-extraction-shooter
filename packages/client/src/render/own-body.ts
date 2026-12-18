@@ -19,6 +19,7 @@ import { createMedFrame, sampleMedAction, type MedFrame } from './med-actions';
 import { createActionFrame, sampleAction } from './gun-actions';
 import { BodyMesh, bodyGeometry, itemInHandGeometry, type WornGear } from './body-model';
 import { characterMaterial } from './character';
+import type { LightUniforms } from './material';
 import type { GameBody } from './game-body';
 import { gunKey, gunModel, knifeModel, type GunModel } from './gun-model';
 import { Shading, type StandingLight } from './light-bake';
@@ -128,7 +129,7 @@ export class OwnBody implements GameBody {
   private readonly parts = sharedParts();
   private readonly pose: Pose;
   private readonly mesh: BodyMesh;
-  private readonly material = characterMaterial();
+  private readonly material: THREE.MeshBasicMaterial;
   private readonly shading = new Shading();
   private readonly legs = new ClipLayer();
   private readonly top = new ClipLayer();
@@ -171,7 +172,12 @@ export class OwnBody implements GameBody {
   constructor(
     private readonly outfit: Outfit,
     c: Character,
+    /** Draw the body's surface detail (CS-7): the lobby, seen close and never fought. */
+    private readonly detail = false,
+    /** A light of its own instead of the scene's (the lobby's figure, turned with it). */
+    light?: LightUniforms,
   ) {
+    this.material = characterMaterial(light);
     this.pose = new Pose(this.parts.skeleton);
     this.mesh = new BodyMesh(new THREE.BufferGeometry(), this.parts.skeleton, this.material);
     this.root.add(this.mesh.mesh);
@@ -330,7 +336,7 @@ export class OwnBody implements GameBody {
       backpack: g.backpack?.item ?? null,
     };
     const held = w ? gunKey(w) : (knife ?? '');
-    const key = `${Object.values(worn).join(' ')} ${held} ${carriedKey(g, worn)}`;
+    const key = `${Object.values(worn).join(' ')} ${held} ${carriedKey(g, worn)}${this.detail ? ' detail' : ''}`;
     if (key === this.look) return;
     this.look = key;
     this.gun = w ? gunModel(w, items) : null;
@@ -352,6 +358,7 @@ export class OwnBody implements GameBody {
         shapes,
         this.gun?.mag,
         carriedPieces(g, worn, items),
+        this.detail,
       );
       byKey.set(key, geometry);
     }
@@ -516,7 +523,7 @@ export class OwnBody implements GameBody {
     let kind: ActionDef['kind'] | null = null;
     let left = 0;
     if (gun && w.reloading > 0) {
-      kind = !gun.fed ? 'loose' : w.reloadQuick ? 'quick' : 'reload';
+      kind = !gun.fed ? 'loose' : 'reload';
       left = w.reloading;
     } else if (gun && w.checking !== undefined) {
       kind = 'check';
@@ -532,7 +539,7 @@ export class OwnBody implements GameBody {
     const a = actionFor(kind, gun.hold);
     if (!a || this.actionTotal <= 0) return null;
     const share = Math.min(1, Math.max(0, 1 - left / this.actionTotal));
-    sampleAction(a, share, this.actionTotal, this.act.frame);
+    sampleAction(a, share, this.act.frame);
     this.act.gun = gun;
     return this.act;
   }

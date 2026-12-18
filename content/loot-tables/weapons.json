@@ -25,6 +25,8 @@
     { "item": "glock-17", "weight": 1.2 },
     { "item": "m1911a1", "weight": 0.9 },
     { "item": "five-seven", "weight": 0.4 },
+    { "item": "python", "weight": 0.6 },
+    { "item": "desert-eagle", "weight": 0.25 },
     { "item": "r93", "weight": 0.4 },
     { "item": "svt-40", "weight": 0.5 },
     { "item": "sv-98", "weight": 0.3 },

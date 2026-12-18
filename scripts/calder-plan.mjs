@@ -260,6 +260,33 @@ export const PLACES = [
       ['s', 26, 'side'],
     ],
   },
+  // the south corners' own places, so the south spawns have one within reach (CA-10; the
+  // user's call): rooms in scripts/calder-south-plan.mjs
+  {
+    id: 'hunting',
+    name: 'Hunting store',
+    kind: 'minor',
+    r: [23, 276, 48, 317],
+    h: 10,
+    ways: [
+      ['n', 10, 'front'],
+      ['w', 35, 'delivery'],
+      ['e', 30.5, 'side'],
+    ],
+  },
+  {
+    id: 'museum',
+    name: 'City museum',
+    kind: 'minor',
+    r: [282, 212, 312, 258],
+    h: 14,
+    ways: [
+      ['w', 23, 'front'],
+      ['s', 7, 'shop'],
+      ['e', 40, 'dock'],
+      ['n', 18, 'fire exit'],
+    ],
+  },
   // shut: boarded up, chained, barred
   ...[
     ['n1-a', [102, 23, 126, 66], 13],
@@ -270,8 +297,6 @@ export const PLACES = [
     ['w-a', [23, 134, 62, 158], 8],
     ['w-b', [23, 206, 70, 224], 14],
     ['e-b', [286, 124, 337, 160], 16],
-    ['e-c', [282, 212, 312, 258], 13],
-    ['sw-a', [23, 276, 48, 317], 12],
     ['s-a', [102, 276, 146, 317], 14],
     ['se-a', [322, 276, 337, 296], 9],
     ['garage-shops', [102, 184, 134, 205.8], 7],

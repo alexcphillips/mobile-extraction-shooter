@@ -1,5 +1,5 @@
 import {
-  carrierOf,
+  bodyArmorOf,
   drawTimeAt,
   pointsOf,
   isArmoredRig,
@@ -250,11 +250,36 @@ export function gearConflict(items: ItemDb, gear: Gear, slot: GearSlot, item: It
   if (slot === 'rig' && isArmoredRig(def) && gear.bodyArmor) return BODY_ARMOR_WORN;
   if (slot === 'headset' && blocksHeadset(items, gear.helmet)) return EARS_COVERED;
   const body = gear.bodyArmor && itemDef(items, gear.bodyArmor.item);
-  if (slot === 'rig' && body && carrierOf(body)?.blocksRig) return CARRIER_BULKY;
-  if (slot === 'bodyArmor' && carrierOf(def)?.blocksRig && gear.rig) return RIG_WORN;
+  if (slot === 'rig' && body && bodyArmorOf(body)?.blocksRig) return CARRIER_BULKY;
+  if (slot === 'bodyArmor' && bodyArmorOf(def)?.blocksRig && gear.rig) return RIG_WORN;
   if (slot === 'helmet' && def.type === 'armor' && def.blocksHeadset && gear.headset)
     return HEADSET_WORN;
   return null;
+}
+
+/**
+ * The slots that must come off for an item to go in `slot` (ID-7, Equip and Swap): what
+ * is there now, and whatever gearConflict says the new item can't be worn with (a rig
+ * bulky armor shuts out, a headset a full helmet covers, body armor or an armored rig).
+ */
+export function wearTakesOff(items: ItemDb, gear: Gear, slot: GearSlot, item: Item): GearSlot[] {
+  const out: GearSlot[] = [];
+  const worn = (s: GearSlot): boolean => !!(gear as unknown as Record<GearSlot, Item | null>)[s];
+  if (worn(slot)) out.push(slot);
+  const def = itemDef(items, item.item);
+  const body = bodyArmorOf(def);
+  if (slot === 'bodyArmor' && worn('rig')) {
+    const rig = itemDef(items, gear.rig!.item);
+    if (isArmoredRig(rig) || body?.blocksRig) out.push('rig');
+  }
+  if (slot === 'rig' && worn('bodyArmor')) {
+    const armor = itemDef(items, gear.bodyArmor!.item);
+    if (isArmoredRig(def) || bodyArmorOf(armor)?.blocksRig) out.push('bodyArmor');
+  }
+  if (slot === 'helmet' && def.type === 'armor' && def.blocksHeadset && worn('headset'))
+    out.push('headset');
+  if (slot === 'headset' && blocksHeadset(items, gear.helmet)) out.push('helmet');
+  return out;
 }
 
 /**

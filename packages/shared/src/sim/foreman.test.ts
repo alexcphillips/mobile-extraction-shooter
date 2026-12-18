@@ -122,9 +122,17 @@ describe('the foreman’s crew (MT-12)', () => {
       ...extra,
     });
     const kit: LoadoutDef = {
-      formatVersion: 1,
+      formatVersion: 2,
       id: 'kit',
-      weapons: [{ weight: 1, item: 'rifle', spare: [30, 30] }],
+      weapons: [{ weight: 1, item: 'rifle' }],
+
+      spares: {
+        auto: [30, 30],
+        sniper: [30, 30],
+        semi: [30, 30],
+        autoPistol: [30, 30],
+        byLevel: [1, 1, 1, 1, 1, 1],
+      },
     };
     const patrol: PatrolDef = {
       points: [
@@ -185,9 +193,17 @@ describe('the foreman’s crew (MT-12)', () => {
       ...extra,
     });
     const kit: LoadoutDef = {
-      formatVersion: 1,
+      formatVersion: 2,
       id: 'kit',
-      weapons: [{ weight: 1, item: 'rifle', spare: [30, 30] }],
+      weapons: [{ weight: 1, item: 'rifle' }],
+
+      spares: {
+        auto: [30, 30],
+        sniper: [30, 30],
+        semi: [30, 30],
+        autoPistol: [30, 30],
+        byLevel: [1, 1, 1, 1, 1, 1],
+      },
     };
     const line = (x0: number, x1: number, z: number): PatrolDef => ({
       points: [

@@ -1,0 +1,111 @@
+{
+  "formatVersion": 3,
+  "id": "deer-mount",
+  "name": "Deer head mount",
+  "tags": ["store", "home", "wall"],
+  "colors": {
+    "plaque": "#5c3f2a",
+    "hide": "#7a5a3c",
+    "muzzle": "#3a2a20",
+    "antler": "#d9ccb0"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 2.1, 0.02],
+      "size": [0.48, 0.6, 0.04],
+      "color": "plaque",
+      "collide": false,
+      "top": [0.36, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.2, 0.17],
+      "size": [0.26, 0.32, 0.26],
+      "color": "hide",
+      "collide": false,
+      "bulge": [0.02, 0.02, 0, 0.02, 0, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.36, 0.41],
+      "size": [0.2, 0.2, 0.22],
+      "color": "hide",
+      "collide": false,
+      "top": [0.16, 0.18]
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.34, 0.59],
+      "size": [0.12, 0.12, 0.14],
+      "color": "muzzle",
+      "collide": false,
+      "top": [0.1, 0.12]
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 2.52, 0.4],
+      "size": [0.12, 0.08, 0.04],
+      "color": "hide",
+      "collide": false,
+      "lean": [-0.08, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.06, 2.56, 0.42],
+      "size": [0.04, 0.3, 0.04],
+      "color": "antler",
+      "collide": false,
+      "lean": [-0.16, -0.06]
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 2.72, 0.38],
+      "size": [0.03, 0.24, 0.04],
+      "color": "antler",
+      "collide": false,
+      "lean": [-0.06, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [-0.16, 2.66, 0.44],
+      "size": [0.03, 0.16, 0.04],
+      "color": "antler",
+      "collide": false,
+      "lean": [0.02, 0.08]
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 2.52, 0.4],
+      "size": [0.12, 0.08, 0.04],
+      "color": "hide",
+      "collide": false,
+      "lean": [0.08, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0.06, 2.56, 0.42],
+      "size": [0.04, 0.3, 0.04],
+      "color": "antler",
+      "collide": false,
+      "lean": [0.16, -0.06]
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 2.72, 0.38],
+      "size": [0.03, 0.24, 0.04],
+      "color": "antler",
+      "collide": false,
+      "lean": [0.06, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [0.16, 2.66, 0.44],
+      "size": [0.03, 0.16, 0.04],
+      "color": "antler",
+      "collide": false,
+      "lean": [-0.02, 0.08]
+    }
+  ]
+}

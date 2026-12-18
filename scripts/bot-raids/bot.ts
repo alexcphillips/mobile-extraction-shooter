@@ -26,6 +26,8 @@ import {
   foundValue,
   gearItems,
   heldWeapon,
+  itemHeight,
+  itemWidth,
   isRevealed,
   spawnCharacter,
   totalHp,
@@ -103,6 +105,11 @@ export interface RaidReport {
   fights: [number, number][];
   /** By AI type: how many were in the raid, killed players, died (and to players). */
   ai: Record<string, { in: number; kills: number; deaths: number; byPlayers: number }>;
+  /**
+   * By AI type: how full its rig and backpack were (share of their cells, summed) when it
+   * came in and when it died or the raid ended, how many ended over 90% full, and of how many.
+   */
+  bags: Record<string, { n: number; start: number; end: number; full: number }>;
 }
 
 export interface PlayerRow {
@@ -295,6 +302,7 @@ export function botRaid(
     pvpSight: {},
     fights: [],
     ai: {},
+    bags: {},
   };
   const aiSeen = new Set<EntityId>();
   const lastCause = new Map<EntityId, string>();
@@ -303,12 +311,26 @@ export function botRaid(
   const aiRow = (type: string) =>
     (report.ai[type] ??= { in: 0, kills: 0, deaths: 0, byPlayers: 0 });
 
+  const bagStart = new Map<EntityId, number>();
+  const bagEnd = (c: Character) => {
+    const start = bagStart.get(c.id);
+    if (start === undefined) return;
+    bagStart.delete(c.id);
+    const f = bagFill(items, c.gear);
+    const row = (report.bags[c.look?.type ?? 'ai'] ??= { n: 0, start: 0, end: 0, full: 0 });
+    row.n++;
+    row.start += start;
+    row.end += f;
+    if (f > 0.9) row.full++;
+  };
+
   const end = opts.seconds * TICK_RATE + 2 * TICK_RATE;
   while (sim.tick < end && loop.anyoneIn) {
     for (const e of sim.entities)
       if (e.ai && !aiSeen.has(e.id)) {
         aiSeen.add(e.id);
         aiRow(e.look?.type ?? 'ai').in++;
+        bagStart.set(e.id, bagFill(items, e.gear));
       }
     for (const b of bots) {
       if (b.c.health.dead || !sim.entities.includes(b.c)) continue;
@@ -361,6 +383,7 @@ export function botRaid(
                   : 'bled';
           if (killerType) aiRow(killerType).kills++;
         } else if (victimChar?.ai) {
+          bagEnd(victimChar);
           const row = aiRow(victimChar.look?.type ?? 'ai');
           row.deaths++;
           if (killer) row.byPlayers++;
@@ -369,6 +392,7 @@ export function botRaid(
     }
   }
   report.ticks = sim.tick;
+  for (const e of sim.entities) if (e.ai) bagEnd(e);
   // Anyone with no result when the clock stopped is missing in action, as the raid has it.
   const results = loop.takeResults();
   for (const b of bots) {
@@ -794,6 +818,18 @@ const itemValue = (items: ItemDb, item: { item: string; count: number }): number
   (items.get(item.item)?.value ?? 0) * item.count;
 
 /** What it picked up in this raid is worth: everything on it it didn't bring in. */
+/** The share of a character's rig and backpack cells that items take up. */
+function bagFill(items: ItemDb, gear: Gear): number {
+  let used = 0;
+  let cells = 0;
+  for (const g of [gear.rig?.grid, gear.backpack?.grid]) {
+    if (!g) continue;
+    cells += g.w * g.h;
+    for (const i of g.items) used += itemWidth(items, i.item, false) * itemHeight(items, i.item, false);
+  }
+  return cells ? used / cells : 0;
+}
+
 function carried(items: ItemDb, gear: Gear): number {
   let n = 0;
   // Worn items and what lies in the pockets, rig and backpack (gearItems lists both).

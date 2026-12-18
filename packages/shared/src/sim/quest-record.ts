@@ -103,7 +103,6 @@ export function snapshotOf(c: Character): Snapshot {
     if (!item) continue;
     worn.push(item.item);
     for (const a of Object.values(item.attachments ?? {})) if (a) worn.push(a);
-    for (const p of Object.values(item.plates ?? {})) if (p) worn.push(p.item);
   }
   const h = c.health;
   const status: QuestStatusCondition[] = [];

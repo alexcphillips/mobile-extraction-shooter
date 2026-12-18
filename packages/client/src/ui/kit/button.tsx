@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CountBadge } from './badge';
 import { Icon, type IconName } from './icon';
 
 /**
@@ -45,6 +46,7 @@ export function IconButton({
   label,
   on = false,
   disabled = false,
+  badge = 0,
   onClick,
 }: {
   icon: IconName;
@@ -52,6 +54,8 @@ export function IconButton({
   label: string;
   on?: boolean;
   disabled?: boolean;
+  /** A count in its corner (CountBadge): what waits behind it. */
+  badge?: number;
   onClick?: () => void;
 }): ReactNode {
   return (
@@ -65,6 +69,7 @@ export function IconButton({
       onClick={onClick}
     >
       <Icon name={icon} size={18} />
+      <CountBadge n={badge} />
     </button>
   );
 }

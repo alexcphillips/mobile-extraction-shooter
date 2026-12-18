@@ -333,8 +333,6 @@ function outsideWeapon<T extends Item & { reloading: number; triggerHeld: boolea
     mag: 0,
     cooldown: 0,
     reloading: w.reloading,
-    // A fast reload lets the old magazine fall, which shows (CH-6a).
-    ...((w as { reloadQuick?: true }).reloadQuick && { reloadQuick: true }),
     // How far through a reload or check it is, as the body draws it (CH-6a).
     ...((w as { actionFull?: number }).actionFull !== undefined && {
       actionFull: (w as { actionFull?: number }).actionFull,

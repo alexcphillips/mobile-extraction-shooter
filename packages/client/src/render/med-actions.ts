@@ -138,12 +138,11 @@ export function sampleMedAction(a: MedActionDef, share: number, out: MedFrame): 
   out.item = a.item[m]![1];
 }
 
-/** The kind of med action an item plays, or null if it's no med, repair kit or plate. */
+/** The kind of med action an item plays, or null if it's no med or repair kit. */
 export function medKindOf(items: ItemDb, id: string): MedActionKind | null {
   const def = itemDef(items, id);
   if (def.type === 'med') return def.effect;
   if (def.type === 'repair') return 'repair';
-  if (def.type === 'plate') return 'plate';
   return null;
 }
 

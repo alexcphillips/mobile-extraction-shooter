@@ -20,4 +20,4 @@ export const OWN_HEAD_CROUCH: readonly (readonly [number, number, number, number
 ];
 
 /** Prone: how far forward, left and down (m) off its rest place. */
-export const OWN_HEAD_PRONE: readonly [number, number, number] = [0.632, 0, 1.219];
+export const OWN_HEAD_PRONE: readonly [number, number, number] = [0.632, 0, 1.21];

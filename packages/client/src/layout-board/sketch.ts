@@ -21,7 +21,7 @@ export interface SketchOptions {
   scale?: number;
   /** Ground shading cell in meters (0 leaves it out). Default 5. */
   cell?: number;
-  /** Walking-time rings round this point (3.5 and 6 m/s at 10, 20 and 30 s). */
+  /** Walking-time rings round this point (walking and sprinting speed at 10, 20 and 30 s). */
   rings?: { x: number; z: number } | null;
   /** The selected piece's id, drawn highlighted. */
   selected?: string | undefined;

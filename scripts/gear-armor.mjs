@@ -45,6 +45,8 @@ const HARNESS_W = 0.044;
  * off the body) between the body and the gear: no inner face nearer the body than these
  * (rest pose). Gear that cuts into a jacket shows it through at the gear's edges.
  */
+/** Magazines standing in a rig's pouches (CS-5): one dark polymer gray on every rig. */
+const MAG = '#2b2c2e';
 const JACKET = { front: -0.128, back: 0.118, side: 0.166 };
 
 // ---- Part makers (the item-model frame: meters, front −z, y up)
@@ -92,11 +94,37 @@ function bag(name, { side, zi, zo, w, wi, y0, y1, cut = 0.04, bevel = 0.015, top
   return hull(name, pts, color);
 }
 
-/** Rows of webbing across a face, `n` strips from y0 up `step` apart, at depth z. */
-function webbing(name, { n, y0, step, w, z, h = 0.012, d = 0.004 }, color) {
+/** A color made darker by `k` (0–1, a share of each channel kept): slits, buckles, mag tops. */
+function darker(hex, k = 0.55) {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k));
+  return `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+/**
+ * Rows of webbing across a face, `n` strips from y0 up `step` apart, at depth z: MOLLE
+ * (CS-5). On a front face (z < 0) the strips stand 6 mm proud and dark slits cut each one
+ * every 4 cm, where the stitching holds it, so the rows read as webbing, not stripes; a
+ * back face stays 4 mm (the back room ends at +0.15) and plain.
+ */
+function webbing(name, { n, y0, step, w, z, h = 0.016, d = z < 0 ? 0.006 : 0.004 }, color) {
   const out = [];
-  for (let i = 0; i < n; i++)
-    out.push(box(`${name} ${i + 1}`, [0, y0 + i * step, z], [w * 2, h, d], color));
+  const slit = darker(color);
+  const cols = Math.floor((w * 2) / 0.04);
+  for (let i = 0; i < n; i++) {
+    const y = y0 + i * step;
+    out.push(box(`${name} ${i + 1}`, [0, y, z], [w * 2, h, d], color));
+    if (z < 0)
+      for (let k = 1; k < cols; k++)
+        out.push(
+          box(
+            `${name} ${i + 1} slit ${k}`,
+            [-w + (k * w * 2) / cols, y, z - d / 2 - 0.001],
+            [0.004, h + 0.002, 0.002],
+            slit,
+          ),
+        );
+  }
   return out;
 }
 
@@ -142,7 +170,7 @@ function cummerbund(
     for (let i = 0; i < rows; i++) {
       const y = y0 + (h * (i + 0.5)) / rows;
       parts.push(
-        box(`cummerbund row ${LR}${i + 1}`, [s * out, y, -0.012], [0.004, 0.014, 0.13], web),
+        box(`cummerbund row ${LR}${i + 1}`, [s * out, y, -0.012], [0.006, 0.016, 0.13], web),
       );
     }
     return parts;
@@ -190,6 +218,16 @@ function straps({ w = 0.04, t = 0.012, front = -0.132, back = 0.122 }, color) {
         [y - 0.05, back - 0.012],
       ]),
       color,
+    ),
+    // a buckle on the front drop, where the strap adjusts (CS-5)
+    box(
+      `buckle ${LR}`,
+      [s * x, y - 0.034, front - 0.007],
+      [w + 0.006, 0.014, 0.006],
+      darker(color),
+      {
+        pitch: -28,
+      },
     ),
   ]).flat();
 }
@@ -772,22 +810,25 @@ function chestRig(web, pouch, flap, o = {}) {
     ])
       for (const z of [zb, zf]) for (const y of [y0, 1.335]) pts.push([xe - sx * cut(sx, z), y, z]);
     parts.push(hull(`pouch ${n}`, pts, pouch));
-    // The flap: over the pouch's top, its front edge hanging down and out past the front.
-    parts.push(
-      hull(
-        `flap ${n}`,
-        [xl - 0.002, xr + 0.002].flatMap((xe) => [
-          [xe, 1.348, zb],
-          [xe, 1.348, zf - 0.004],
-          [xe, 1.333, zb],
-          [xe, 1.318, zf - 0.006],
-          [xe, 1.326, zf - 0.011],
-          [xe, 1.348, zf - 0.009],
-        ]),
-        flap,
-      ),
-    );
-    parts.push(box(`tab ${n}`, [x, 1.312, zf - 0.009], [0.022, 0.016, 0.004], flap));
+    // Open top (CS-5): two magazines standing out of it, the pouch's binding round its
+    // mouth (the `flap` color), a bungee across the mags and a pull tab hanging from it.
+    // Everything stays under the rig room's top (1.37).
+    const zm = (zb + zf) / 2;
+    for (const dx of [-1, 1])
+      parts.push(
+        box(
+          `mag ${n}${dx < 0 ? 'a' : 'b'}`,
+          [x + dx * pw * 0.22, 1.345, zm],
+          [pw * 0.36, 0.03, 0.026],
+          MAG,
+          {
+            pitch: -6,
+          },
+        ),
+      );
+    parts.push(box(`flap ${n}`, [x, 1.33, zm], [pw + 0.003, 0.012, zb - zf + 0.003], flap));
+    parts.push(box(`bungee ${n}`, [x, 1.352, zf + 0.002], [pw - 0.008, 0.005, 0.005], flap));
+    parts.push(box(`tab ${n}`, [x, 1.338, zf - 0.002], [0.016, 0.022, 0.004], flap));
   });
   parts.push(
     // The harness runs down the chest and back thin, between a jacket and any armor's inner

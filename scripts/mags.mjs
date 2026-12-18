@@ -32,6 +32,13 @@ const BUILD = {
   'mag-p226-20': (k) => pistolMag(k, PISTOL.p226, { below: 0.024, extended: true, holes: 4 }),
   'm1911-mag': (k) => pistolMag(k, PISTOL.m1911a1, { plate: 0.0035, holes: 4 }),
   'five-seven-mag': (k) => pistolMag(k, PISTOL['five-seven'], { holes: 5, color: '#1b1c1e' }),
+  'desert-eagle-mag': (k) =>
+    pistolMag(k, PISTOL['desert-eagle'], {
+      plate: 0.007,
+      holes: 4,
+      color: '#8e9297',
+      colorPlate: '#a2a6ab',
+    }),
   // The MPX's: a long smoky polymer box curving forward, leaning as its well does.
   'mpx-mag': (k) => mpxMag(k, 0.125),
   'mag-mpx-41': (k) => mpxMag(k, 0.17),

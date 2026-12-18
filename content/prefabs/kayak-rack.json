@@ -1,0 +1,114 @@
+{
+  "formatVersion": 3,
+  "id": "kayak-rack",
+  "name": "Kayak on a rack",
+  "tags": ["store", "leisure"],
+  "colors": {
+    "steel": "#3d4448",
+    "hull": "#c8642a",
+    "deck": "#a8501e",
+    "rim": "#1e2124",
+    "seat": "#2f3336"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-1.1, 0, -0.29],
+      "size": [0.1, 0.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0, 0.29],
+      "size": [0.1, 0.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0.74, 0],
+      "size": [0.1, 0.06, 0.52],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0, 0],
+      "size": [0.36, 0.04, 0.76],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0, -0.29],
+      "size": [0.1, 0.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0, 0.29],
+      "size": [0.1, 0.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0.74, 0],
+      "size": [0.1, 0.06, 0.52],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0, 0],
+      "size": [0.36, 0.04, 0.76],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0],
+      "size": [3.4, 0.26, 0.52],
+      "color": "hull",
+      "top": [3.4, 0.56]
+    },
+    {
+      "type": "box",
+      "pos": [-1.9, 0.86, 0],
+      "size": [0.4, 0.2, 0.32],
+      "color": "hull",
+      "collide": false,
+      "top": [0.02, 0.04],
+      "lean": [-0.15, 0]
+    },
+    {
+      "type": "box",
+      "pos": [1.9, 0.86, 0],
+      "size": [0.4, 0.2, 0.32],
+      "color": "hull",
+      "collide": false,
+      "top": [0.02, 0.04],
+      "lean": [0.15, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.06, 0],
+      "size": [3.2, 0.06, 0.48],
+      "color": "deck",
+      "collide": false,
+      "top": [2.6, 0.1]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.12, 0],
+      "size": [0.84, 0.04, 0.44],
+      "color": "rim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.13, 0],
+      "size": [0.68, 0.01, 0.32],
+      "color": "seat",
+      "collide": false
+    }
+  ]
+}

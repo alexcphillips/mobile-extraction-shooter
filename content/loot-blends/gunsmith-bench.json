@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "gunsmith-bench",
+  "name": "Gunsmith's bench",
+  "about": "A gunsmith's bench: scopes and mounts being fitted, the tools to do it.",
+  "mix": {
+    "tables": {
+      "attachments": 1,
+      "hand-tools": 0.4
+    },
+    "each": true
+  }
+}

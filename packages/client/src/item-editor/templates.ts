@@ -37,7 +37,6 @@ export const ITEM_KINDS: readonly ItemKind[] = [
   'headset',
   'visor',
   'nightVision',
-  'plate',
 ];
 
 /** An item's kind: a container by its slot and armor, anything else by its type. */
@@ -91,30 +90,40 @@ const RIG_MODEL: ItemModel = {
       color: '#5d6266',
     },
     {
+      name: 'mag 1a',
+      type: 'box',
+      pos: [-0.11864, 1.345, -0.188],
+      size: [0.02232, 0.03, 0.026],
+      color: '#2b2c2e',
+      pitch: -6,
+    },
+    {
+      name: 'mag 1b',
+      type: 'box',
+      pos: [-0.09136, 1.345, -0.188],
+      size: [0.02232, 0.03, 0.026],
+      color: '#2b2c2e',
+      pitch: -6,
+    },
+    {
       name: 'flap 1',
-      type: 'hull',
-      pos: [0, 0, 0],
-      points: [
-        [-0.138, 1.348, -0.168],
-        [-0.138, 1.348, -0.212],
-        [-0.138, 1.333, -0.168],
-        [-0.138, 1.318, -0.214],
-        [-0.138, 1.326, -0.219],
-        [-0.138, 1.348, -0.217],
-        [-0.072, 1.348, -0.168],
-        [-0.072, 1.348, -0.212],
-        [-0.072, 1.333, -0.168],
-        [-0.072, 1.318, -0.214],
-        [-0.072, 1.326, -0.219],
-        [-0.072, 1.348, -0.217],
-      ],
+      type: 'box',
+      pos: [-0.105, 1.33, -0.188],
+      size: [0.065, 0.012, 0.043],
+      color: '#4e5357',
+    },
+    {
+      name: 'bungee 1',
+      type: 'box',
+      pos: [-0.105, 1.352, -0.206],
+      size: [0.054, 0.005, 0.005],
       color: '#4e5357',
     },
     {
       name: 'tab 1',
       type: 'box',
-      pos: [-0.105, 1.312, -0.217],
-      size: [0.022, 0.016, 0.004],
+      pos: [-0.105, 1.338, -0.21],
+      size: [0.016, 0.022, 0.004],
       color: '#4e5357',
     },
     {
@@ -134,30 +143,40 @@ const RIG_MODEL: ItemModel = {
       color: '#5d6266',
     },
     {
+      name: 'mag 2a',
+      type: 'box',
+      pos: [-0.04864, 1.345, -0.188],
+      size: [0.02232, 0.03, 0.026],
+      color: '#2b2c2e',
+      pitch: -6,
+    },
+    {
+      name: 'mag 2b',
+      type: 'box',
+      pos: [-0.02136, 1.345, -0.188],
+      size: [0.02232, 0.03, 0.026],
+      color: '#2b2c2e',
+      pitch: -6,
+    },
+    {
       name: 'flap 2',
-      type: 'hull',
-      pos: [0, 0, 0],
-      points: [
-        [-0.068, 1.348, -0.168],
-        [-0.068, 1.348, -0.212],
-        [-0.068, 1.333, -0.168],
-        [-0.068, 1.318, -0.214],
-        [-0.068, 1.326, -0.219],
-        [-0.068, 1.348, -0.217],
-        [-0.002, 1.348, -0.168],
-        [-0.002, 1.348, -0.212],
-        [-0.002, 1.333, -0.168],
-        [-0.002, 1.318, -0.214],
-        [-0.002, 1.326, -0.219],
-        [-0.002, 1.348, -0.217],
-      ],
+      type: 'box',
+      pos: [-0.035, 1.33, -0.188],
+      size: [0.065, 0.012, 0.043],
+      color: '#4e5357',
+    },
+    {
+      name: 'bungee 2',
+      type: 'box',
+      pos: [-0.035, 1.352, -0.206],
+      size: [0.054, 0.005, 0.005],
       color: '#4e5357',
     },
     {
       name: 'tab 2',
       type: 'box',
-      pos: [-0.035, 1.312, -0.217],
-      size: [0.022, 0.016, 0.004],
+      pos: [-0.035, 1.338, -0.21],
+      size: [0.016, 0.022, 0.004],
       color: '#4e5357',
     },
     {
@@ -177,30 +196,40 @@ const RIG_MODEL: ItemModel = {
       color: '#5d6266',
     },
     {
+      name: 'mag 3a',
+      type: 'box',
+      pos: [0.02136, 1.345, -0.188],
+      size: [0.02232, 0.03, 0.026],
+      color: '#2b2c2e',
+      pitch: -6,
+    },
+    {
+      name: 'mag 3b',
+      type: 'box',
+      pos: [0.04864, 1.345, -0.188],
+      size: [0.02232, 0.03, 0.026],
+      color: '#2b2c2e',
+      pitch: -6,
+    },
+    {
       name: 'flap 3',
-      type: 'hull',
-      pos: [0, 0, 0],
-      points: [
-        [0.002, 1.348, -0.168],
-        [0.002, 1.348, -0.212],
-        [0.002, 1.333, -0.168],
-        [0.002, 1.318, -0.214],
-        [0.002, 1.326, -0.219],
-        [0.002, 1.348, -0.217],
-        [0.068, 1.348, -0.168],
-        [0.068, 1.348, -0.212],
-        [0.068, 1.333, -0.168],
-        [0.068, 1.318, -0.214],
-        [0.068, 1.326, -0.219],
-        [0.068, 1.348, -0.217],
-      ],
+      type: 'box',
+      pos: [0.035, 1.33, -0.188],
+      size: [0.065, 0.012, 0.043],
+      color: '#4e5357',
+    },
+    {
+      name: 'bungee 3',
+      type: 'box',
+      pos: [0.035, 1.352, -0.206],
+      size: [0.054, 0.005, 0.005],
       color: '#4e5357',
     },
     {
       name: 'tab 3',
       type: 'box',
-      pos: [0.035, 1.312, -0.217],
-      size: [0.022, 0.016, 0.004],
+      pos: [0.035, 1.338, -0.21],
+      size: [0.016, 0.022, 0.004],
       color: '#4e5357',
     },
     {
@@ -220,30 +249,40 @@ const RIG_MODEL: ItemModel = {
       color: '#5d6266',
     },
     {
+      name: 'mag 4a',
+      type: 'box',
+      pos: [0.09136, 1.345, -0.188],
+      size: [0.02232, 0.03, 0.026],
+      color: '#2b2c2e',
+      pitch: -6,
+    },
+    {
+      name: 'mag 4b',
+      type: 'box',
+      pos: [0.11864, 1.345, -0.188],
+      size: [0.02232, 0.03, 0.026],
+      color: '#2b2c2e',
+      pitch: -6,
+    },
+    {
       name: 'flap 4',
-      type: 'hull',
-      pos: [0, 0, 0],
-      points: [
-        [0.072, 1.348, -0.168],
-        [0.072, 1.348, -0.212],
-        [0.072, 1.333, -0.168],
-        [0.072, 1.318, -0.214],
-        [0.072, 1.326, -0.219],
-        [0.072, 1.348, -0.217],
-        [0.138, 1.348, -0.168],
-        [0.138, 1.348, -0.212],
-        [0.138, 1.333, -0.168],
-        [0.138, 1.318, -0.214],
-        [0.138, 1.326, -0.219],
-        [0.138, 1.348, -0.217],
-      ],
+      type: 'box',
+      pos: [0.105, 1.33, -0.188],
+      size: [0.065, 0.012, 0.043],
+      color: '#4e5357',
+    },
+    {
+      name: 'bungee 4',
+      type: 'box',
+      pos: [0.105, 1.352, -0.206],
+      size: [0.054, 0.005, 0.005],
       color: '#4e5357',
     },
     {
       name: 'tab 4',
       type: 'box',
-      pos: [0.105, 1.312, -0.217],
-      size: [0.022, 0.016, 0.004],
+      pos: [0.105, 1.338, -0.21],
+      size: [0.016, 0.022, 0.004],
       color: '#4e5357',
     },
     {
@@ -468,6 +507,7 @@ function blankStats(kind: ItemKind, id: string, name: string, ammo: string) {
         ...common,
         type: 'container' as const,
         size: [2, 3],
+        rolled: [2, 2],
         value: 6_000,
         slot: 'rig',
         grid: [4, 2],
@@ -478,17 +518,19 @@ function blankStats(kind: ItemKind, id: string, name: string, ammo: string) {
         ...common,
         type: 'container' as const,
         size: [3, 3],
+        rolled: [3, 2],
         value: 26_000,
         slot: 'rig',
         grid: [4, 2],
         sections: RIG_POUCHES,
-        armor: { level: 3, durability: 55, repairLoss: 0.12 },
+        armor: { level: 3, durability: 55 },
       };
     case 'backpack':
       return {
         ...common,
         type: 'container' as const,
         size: [3, 3],
+        rolled: [2, 2],
         value: 5_000,
         slot: 'backpack',
         grid: [4, 4],
@@ -533,7 +575,7 @@ function blankStats(kind: ItemKind, id: string, name: string, ammo: string) {
     case 'loot':
       return { ...common, type, size: [1, 1], value: 1_000 };
     case 'repair':
-      return { ...common, type, size: [2, 1], value: 10_000, points: 50, useTime: 8 };
+      return { ...common, type, size: [2, 1], value: 10_000, repairs: 'body', efficiency: 0.9, points: 50, useTime: 8 };
     case 'headset':
       return { ...common, type, size: [2, 1], value: 8_000, hearing: 0.15 };
     case 'visor':
@@ -544,18 +586,7 @@ function blankStats(kind: ItemKind, id: string, name: string, ammo: string) {
         value: 12_000,
         level: 3,
         durability: 30,
-        repairLoss: 0.5,
         vision: { vignette: 0.25 },
-      };
-    case 'plate':
-      return {
-        ...common,
-        type,
-        size: [2, 2],
-        value: 15_000,
-        level: 4,
-        durability: 50,
-        repairLoss: 0.1,
       };
     case 'nightVision':
       return {
@@ -591,8 +622,11 @@ export function retype(def: ItemDef, kind: ItemKind, ammo = ''): ItemDef {
   // One container kind to another keeps its inside too: only its slot and armor change.
   if (def.type === 'container' && CONTAINER_KINDS.includes(kind)) {
     const out = { ...was, slot: kindSlot(kind) } as Record<string, unknown>;
-    if (kind === 'armored rig') out.armor ??= { level: 3, durability: 55, repairLoss: 0.12 };
+    if (kind === 'armored rig') out.armor ??= { level: 3, durability: 55 };
     else delete out.armor;
+    // Every rig and backpack rolls up for storage (ID-8); the vault never does.
+    if (kind === 'container') delete out.rolled;
+    else out.rolled ??= [2, 1];
     return out as unknown as ItemDef;
   }
   const out = blankItem(kind, def.id, def.name, ammo) as unknown as Record<string, unknown>;

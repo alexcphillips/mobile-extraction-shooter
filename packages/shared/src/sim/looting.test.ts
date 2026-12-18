@@ -178,9 +178,9 @@ describe('found in raid', () => {
     const inBag = { ...createItem(items, 'watch'), brought: true as const };
     const bag: Item = { item: 'bag', count: 1, grid: createGrid(4, 4) };
     bag.grid!.items.push({ x: 0, y: 0, rotated: false, item: inBag });
-    const plate: Item = { item: 'plate', count: 1, refound: true };
+    const visor: Item = { item: 'visor', count: 1, refound: true };
     Object.assign(gear, {
-      bodyArmor: { item: 'carrier', count: 1, brought: true, plates: { front: plate } },
+      helmet: { item: 'full-helmet', count: 1, brought: true, fitted: visor },
     });
     gear.backpack = { ...bag, brought: true } as ContainerState;
     const nested = JSON.parse(JSON.stringify(bag)) as Item;
@@ -188,38 +188,35 @@ describe('found in raid', () => {
     settleFound(gear);
     expect(JSON.stringify(gear)).not.toMatch(/brought|refound/);
     expect(inBag.found).toBeUndefined();
-    expect(plate.found).toBe(true);
+    expect(visor.found).toBe(true);
   });
 
-  it('marks plates, visors and a stored bag contents, so taken out they are not found', () => {
+  it('marks visors and a stored bag contents, so taken out they are not found', () => {
     const { c } = setup();
-    const plate: Item = { item: 'plate', count: 1 };
-    const foundPlate: Item = { item: 'plate', count: 1, found: true };
     const visor: Item = { item: 'visor', count: 1 };
     const watch: Item = { item: 'watch', count: 1 };
+    const foundWatch: Item = { item: 'watch', count: 1, found: true };
     Object.assign(c.gear, {
-      bodyArmor: { item: 'carrier', count: 1, plates: { front: plate, back: foundPlate } },
       helmet: { item: 'full-helmet', count: 1, fitted: visor },
     });
     const bag: Item = { item: 'bag', count: 1, grid: createGrid(4, 4) };
     bag.grid!.items.push({ x: 0, y: 0, rotated: false, item: watch });
+    bag.grid!.items.push({ x: 1, y: 0, rotated: false, item: foundWatch });
     c.gear.backpack!.grid!.items.length = 0;
     c.gear.backpack!.grid!.items.push({ x: 0, y: 0, rotated: false, item: bag });
     markBrought(c);
     // In the raid, each is taken out loose into the backpack: the marks go with them.
-    delete c.gear.bodyArmor!.plates;
     delete c.gear.helmet!.fitted;
     bag.grid!.items.length = 0;
-    for (const [x, item] of [plate, foundPlate, visor, watch].entries())
+    for (const [x, item] of [visor, watch, foundWatch].entries())
       c.gear.backpack!.grid!.items.push({ x: x + 1, y: 2, rotated: false, item });
     const gear = JSON.parse(JSON.stringify(c.gear)) as typeof c.gear;
     settleFound(gear);
     const loose = gear.backpack!.grid.items.slice(1).map((g) => [g.item.item, !!g.item.found]);
     expect(loose).toEqual([
-      ['plate', false],
-      ['plate', true],
       ['visor', false],
       ['watch', false],
+      ['watch', true],
     ]);
   });
 
@@ -667,66 +664,24 @@ describe('looting', () => {
     expect(small.grid.items).toMatchObject([{ x: 0, y: 0, item: { item: 'cash' } }]);
     expect(fresh.grid!.items).toEqual([]);
     expect(state.ground.map((g) => g.item.item)).toContain('watch');
-
-    // A bag with things in it swaps on its own.
-    placeAt(items, fresh.grid!, createItem(items, 'watch'), 0, 0, false);
-    expect(act({ type: 'move', from, to: onto })).toBe(true);
-    expect(c.gear.backpack).toBe(fresh);
-    expect(fresh.grid!.items.map((g) => g.item.item)).toEqual(['watch']);
-    expect(small.grid.items.map((g) => g.item.item)).toEqual(['cash']);
   });
 
-  it('nests full rigs and backpacks in a backpack, opening at any depth (2026-11-11)', () => {
-    const { state, c, crate, box, act } = setup();
+  it('never opens a bag lying in a grid (ID-8)', () => {
+    const { state, c, act } = setup();
     const rig = createItem(items, 'rig');
-    placeAt(items, rig.grid!, createItem(items, 'bandage'), 0, 0, false);
-    equip(c, items, 'rig', rig);
-    const worn = c.gear.backpack!;
-    // Room for a backpack beside the rig.
-    worn.grid = createGrid(8, 8);
-    worn.grid.bags = true;
-    const pack = { owner: self, grid: 'backpack', x: 0, y: 0, rotated: false } as const;
-    // The worn rig, meds and all, dragged into the backpack.
-    expect(act({ type: 'move', from: { owner: self, slot: 'rig', item: 'rig' }, to: pack })).toBe(
-      true,
-    );
-    expect(c.gear.rig).toBeNull();
-    expect(worn.grid!.items[0]!.item).toBe(rig);
-    expect(rig.grid!.items.map((g) => g.item.item)).toEqual(['bandage']);
-
-    // A full backpack from the crate goes in too.
-    const mid = createItem(items, 'backpack');
-    placeAt(items, mid.grid!, createItem(items, 'watch'), 0, 0, false);
-    placeAt(items, crate.grid, mid, 0, 0, false);
-    const fromCrate = { owner: box, grid: 'loot', index: 0, item: 'backpack' } as const;
-    expect(act({ type: 'quick', from: fromCrate, to: self })).toBe(true);
-    const at = worn.grid!.items.findIndex((g) => g.item === mid);
-    expect(at).toBeGreaterThan(-1);
-
-    // It opens where it lies: the rig dragged into it, then a double-tap into it.
-    const inMid = { index: at, item: 'backpack' } as const;
-    const rigRef = { owner: self, grid: 'backpack', index: 0, item: 'rig' } as const;
+    addItem(items, c.gear.backpack!.grid!, rig);
+    const inside = { index: 0, item: 'rig' } as const;
+    expect(gridOf(state, c, { owner: self, grid: 'backpack', inside }, null)).toBeNull();
+    addItem(items, c.gear.pockets, createItem(items, 'watch'));
+    const w = c.gear.pockets.items.findIndex((g) => g.item.item === 'watch');
     expect(
       act({
         type: 'move',
-        from: rigRef,
-        to: { owner: self, grid: 'backpack', inside: inMid, x: 0, y: 1, rotated: false },
+        from: { owner: self, grid: 'pockets', index: w, item: 'watch' },
+        to: { owner: self, grid: 'backpack', inside, x: 0, y: 0, rotated: false },
       }),
-    ).toBe(true);
-    expect(mid.grid!.items.map((g) => g.item.item)).toEqual(['watch', 'rig']);
-    // A bag in a bag in a bag: the rig inside it opens too.
-    // (The rig left index 0, so the backpack moved down one.)
-    const now = { index: worn.grid.items.findIndex((g) => g.item === mid), item: 'backpack' };
-    const deep = { ...now, inside: { index: 1, item: 'rig' } };
-    const deepRef = { owner: self, grid: 'backpack', inside: deep } as const;
-    expect(gridOf(state, c, deepRef, null)).toBe(rig.grid);
-    // A double-tap into the open one goes there, not into a gear slot.
-    placeAt(items, crate.grid, createItem(items, 'bandage'), 0, 0, false);
-    const bandage = { owner: box, grid: 'loot', index: 0, item: 'bandage' } as const;
-    expect(act({ type: 'quick', from: bandage, to: self, grid: 'backpack', inside: deep })).toBe(
-      true,
-    );
-    expect(rig.grid!.items.map((g) => g.item.item)).toEqual(['bandage', 'bandage']);
+    ).toBe(false);
+    expect(rig.grid!.items).toEqual([]);
   });
 
   it('never puts a bag inside itself (2026-11-11)', () => {
@@ -865,43 +820,73 @@ describe('looting', () => {
     expect(c.gear.primary2).toBe(theirs);
   });
 
-  it('keeps containers out of containers, except loot containers', () => {
+  it('empties your own worn bag into what you carry before it goes in a grid, or nothing moves (ID-8)', () => {
     const { c, crate, box, act } = setup();
     const pack = c.gear.backpack as ContainerState;
     addItem(items, pack.grid, { item: 'watch', count: 1 });
-    const to = (owner: Owner, grid: 'pockets' | 'loot') => ({
-      owner,
-      grid,
-      x: 0,
-      y: 0,
-      rotated: false,
-    });
+    const into = { owner: box, grid: 'loot', x: 0, y: 0, rotated: false } as const;
+    const worn = { owner: self, slot: 'backpack', item: 'backpack' } as const;
+    // Pockets full: the watch has nowhere to go, so nothing moves.
+    const pockets = c.gear.pockets.items.slice();
+    while (addItem(items, c.gear.pockets, createItem(items, 'watch')) === 0);
+    expect(act({ type: 'move', from: worn, to: into })).toBe(false);
+    expect(c.gear.backpack).toBe(pack);
+    expect(countOf(pack.grid, 'watch')).toBe(1);
+    // With room, the watch goes into your pockets and the bag in rolled up and empty.
+    c.gear.pockets.items = pockets;
+    expect(act({ type: 'move', from: worn, to: into })).toBe(true);
+    expect(crate.grid.items[0]!.item).toBe(pack);
+    expect(pack.grid.items).toEqual([]);
+    expect(countOf(c.gear.pockets, 'watch')).toBe(1);
+    // Never into the vault.
+    expect(countOf(c.gear.vault!, 'watch')).toBe(0);
+    // And no bag goes in the vault itself, even rolled up.
+    c.gear.vault!.w = 4;
+    c.gear.vault!.h = 4;
     expect(
       act({
         type: 'move',
-        from: { owner: self, slot: 'backpack', item: 'backpack' },
-        to: to(self, 'pockets'),
+        from: { owner: box, grid: 'loot', index: 0, item: 'backpack' },
+        to: { owner: self, grid: 'vault', x: 0, y: 0, rotated: false },
       }),
     ).toBe(false);
+  });
+
+  it("leaves a looted bag's contents on the ground where it lay (ID-8)", () => {
+    const { state, c, enemy, body, act } = setup();
+    const theirs = createItem(items, 'rig');
+    addItem(items, theirs.grid!, createItem(items, 'bandage'));
+    equip(enemy, items, 'rig', theirs);
+    const ground = state.ground.length;
     expect(
       act({
         type: 'move',
-        from: { owner: self, slot: 'backpack', item: 'backpack' },
-        to: to(box, 'loot'),
+        from: { owner: body, slot: 'rig', item: 'rig' },
+        to: { owner: self, grid: 'backpack', x: 0, y: 0, rotated: false },
       }),
     ).toBe(true);
-    // It went with what's in it.
-    expect(crate.grid.items[0]!.item).toBe(pack);
-    expect(countOf(pack.grid, 'watch')).toBe(1);
-    // Double-tapped back, it goes on your back.
+    expect(c.gear.backpack!.grid!.items[0]!.item).toBe(theirs);
+    expect(theirs.grid!.items).toEqual([]);
+    const pile = state.ground.slice(ground);
+    expect(pile.map((g) => g.item.item)).toEqual(['bandage']);
+    expect(Math.hypot(pile[0]!.x - enemy.x, pile[0]!.z - enemy.z)).toBeLessThan(2);
+
+    // One on the ground the same, double-tapped into your grids (your rig slot taken, or it
+    // would go on, contents and all): its contents stay there.
+    equip(c, items, 'rig', createItem(items, 'rig'));
+    const bag = createItem(items, 'rig');
+    addItem(items, bag.grid!, createItem(items, 'watch'));
+    const g = addGround(state, { item: bag, x: c.x, y: c.y, z: c.z, yaw: 0 });
     expect(
       act({
         type: 'quick',
-        from: { owner: box, grid: 'loot', index: 0, item: 'backpack' },
+        from: { owner: { kind: 'ground' }, ground: g.id, item: 'rig' },
         to: self,
       }),
     ).toBe(true);
-    expect(c.gear.backpack).toBe(pack);
+    expect(bag.grid!.items).toEqual([]);
+    expect(state.ground.some((o) => o.item.item === 'watch')).toBe(true);
+    expect(state.ground.some((o) => o.item === bag)).toBe(false);
   });
 
   it('applies actions sent with the input at the start of the tick', () => {

@@ -23,6 +23,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 - **A raid's PMCs needn't all start at the start** *(the user's call)*. A map's `pmcs.late` brings squads in during the raid whenever too few PMCs are alive, at a player spawn out of every player's sight and well away, apart from the living squads. None come in a raid's last minutes, where they'd only arrive to leave. Each gets its leave time from the time left, like the first squads.
 - **PMC squads keep apart for most of a raid and may meet late** *(the user's call: they're to fight the AI, not each other, for most of it)*. Each keeps to its own area, and a stop near a rival squad hardly draws it, for a share of the raid (`ROUTES.areaShare`, `apartShare`), not just its first minutes. A late squad gets an area no living squad holds.
 - **Who holds where, and for how long, varies by raid** *(the user's call)*. A squad's area is a free one picked at random, the nearer to its spawn the likelier (`PMC_SQUADS.areaSpread`), not always the nearest; and each squad keeps to it for its own share of the raid, so they don't all leave at one moment and fill the map at once. Always the nearest made the same places held every raid, and some never. After that they go where they like, and PMC meets PMC.
+- **A PMC takes only a few things in a raid** *(the user's call: they ended raids with full bags)*. It still searches containers and the bodies it kills, but takes at most one item from each, and a handful in the whole raid (`ROUTES.lootTake`, rolled per PMC); any rarity, mythics included. A container it searched is still the poorer for it, so someone having been there still shows.
 - **What they're made from is copied into the state**, as for scav waves, so a saved raid and the raid server need no content to bring one in.
 
 ### Fights between AI
@@ -41,7 +42,7 @@ Enemies that move and fight through the same simulation as players, on any map, 
 
 ### Walking and sprinting
 
-- **A sprint means something** *(the user's call)*. Scavs walk whenever they're calm and walk to gunfire (`walksAbout`). They sprint only to hunt someone, get to cover, flank, run from a grenade or catch up with their group. There are no random sprints. PMCs still run to gunfire and on long trips.
+- **A sprint means something** *(the user's call)*. Scavs walk whenever they're calm and walk to gunfire (`walksAbout`). They sprint only to hunt someone, get to cover, flank, run from a grenade or catch up with their group. There are no random sprints. PMCs walk their routes between loot spots and sprint to gunfire, in fights, to catch up with their leader, and to get out when the raid's time is short (`ROUTES.leaveBy`).
 - **Nobody sprints blind into a room** *(the user's call)*. A doorway ahead, or a blind corner near where a hunter thinks its target is, drops it to a walk, and a hunter comes through aimed. So you hear running, then walking, then the door. Running from a grenade or to cover is exempt, and so is Jug. The thresholds are `AI.blind*` in `packages/shared/src/sim/ai.ts`.
 - **An AI sprints slower than you and works up to it** *(the user's call: they looked too fast)*. It has no stamina or load to slow it, so at your speed it had the edge. Jug runs as fast as you.
 

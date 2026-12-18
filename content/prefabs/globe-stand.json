@@ -1,0 +1,106 @@
+{
+  "formatVersion": 3,
+  "id": "globe-stand",
+  "name": "Globe on a stand",
+  "tags": ["home", "office"],
+  "colors": {
+    "wood": "#5a3a24",
+    "sea": "#6f8fa0",
+    "land": "#a89a6a",
+    "brass": "#b08d45"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.64, 1.25, 0.64],
+      "color": "#000000",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.16],
+      "size": [0.06, 0.62, 0.06],
+      "color": "wood",
+      "collide": false,
+      "lean": [0, -0.14]
+    },
+    {
+      "type": "box",
+      "pos": [0.139, 0, -0.08],
+      "size": [0.06, 0.62, 0.06],
+      "color": "wood",
+      "collide": false,
+      "lean": [-0.121, 0.07]
+    },
+    {
+      "type": "box",
+      "pos": [-0.139, 0, -0.08],
+      "size": [0.06, 0.62, 0.06],
+      "color": "wood",
+      "collide": false,
+      "lean": [0.121, 0.07]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.6, 0],
+      "radius": 0.08,
+      "height": 0.1,
+      "sides": 8,
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.68, 0],
+      "radius": 0.18,
+      "height": 0.06,
+      "sides": 10,
+      "color": "sea",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.74, 0],
+      "radius": 0.28,
+      "height": 0.4,
+      "sides": 10,
+      "color": "sea",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.14, 0],
+      "radius": 0.18,
+      "height": 0.06,
+      "sides": 10,
+      "color": "sea",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.07, 0.86, 0.25],
+      "size": [0.26, 0.18, 0.1],
+      "color": "land",
+      "collide": false,
+      "lean": [0.02, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0.15, 0.78, -0.22],
+      "size": [0.14, 0.2, 0.16],
+      "color": "land",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.0125, 0.6, 0],
+      "radius": 0.33,
+      "height": 0.025,
+      "sides": 12,
+      "color": "brass",
+      "collide": false,
+      "roll": 90
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "tactical-headset",
   "name": "Tracker Pro headset",
   "shortName": "Tracker Pro",
@@ -15,31 +15,45 @@
         "name": "cup L",
         "type": "cylinder",
         "pos": [-0.122, 1.643, -0.008],
-        "radius": 0.046,
-        "radiusTop": 0.046,
+        "radius": 0.044,
+        "radiusTop": 0.041,
         "height": 0.04,
-        "sides": 6,
+        "sides": 8,
         "color": "#5a6340",
         "roll": -90,
-        "pitch": 30
+        "pitch": 22.5
       },
       {
         "name": "cup cap L",
         "type": "cylinder",
-        "pos": [-0.146, 1.643, -0.008],
-        "radius": 0.034,
+        "pos": [-0.145, 1.643, -0.008],
+        "radius": 0.036,
         "radiusTop": 0.03,
-        "height": 0.012,
-        "sides": 6,
+        "height": 0.014,
+        "sides": 8,
         "color": "#2b2d2f",
         "roll": -90,
-        "pitch": 30
+        "pitch": 22.5
+      },
+      {
+        "name": "cup rib L",
+        "type": "box",
+        "pos": [-0.147, 1.643, -0.008],
+        "size": [0.01, 0.05, 0.012],
+        "color": "#5a6340"
+      },
+      {
+        "name": "yoke hub L",
+        "type": "box",
+        "pos": [-0.11, 1.684, -0.008],
+        "size": [0.016, 0.01, 0.03],
+        "color": "#2b2d2f"
       },
       {
         "name": "band side L",
         "type": "box",
         "pos": [-0.091, 1.722, -0.008],
-        "size": [0.01, 0.08, 0.026],
+        "size": [0.008, 0.08, 0.018],
         "color": "#2b2d2f",
         "roll": -14
       },
@@ -47,31 +61,59 @@
         "name": "cup R",
         "type": "cylinder",
         "pos": [0.122, 1.643, -0.008],
-        "radius": 0.046,
-        "radiusTop": 0.046,
+        "radius": 0.044,
+        "radiusTop": 0.041,
         "height": 0.04,
-        "sides": 6,
+        "sides": 8,
         "color": "#5a6340",
         "roll": 90,
-        "pitch": 30
+        "pitch": 22.5
       },
       {
         "name": "cup cap R",
         "type": "cylinder",
-        "pos": [0.146, 1.643, -0.008],
-        "radius": 0.034,
+        "pos": [0.145, 1.643, -0.008],
+        "radius": 0.036,
         "radiusTop": 0.03,
-        "height": 0.012,
-        "sides": 6,
+        "height": 0.014,
+        "sides": 8,
         "color": "#2b2d2f",
         "roll": 90,
-        "pitch": 30
+        "pitch": 22.5
+      },
+      {
+        "name": "cup rib R",
+        "type": "box",
+        "pos": [0.147, 1.643, -0.008],
+        "size": [0.01, 0.05, 0.012],
+        "color": "#5a6340"
+      },
+      {
+        "name": "cup button",
+        "type": "box",
+        "pos": [0.13, 1.656, -0.056],
+        "size": [0.012, 0.009, 0.008],
+        "color": "#2b2d2f"
+      },
+      {
+        "name": "cup button",
+        "type": "box",
+        "pos": [0.13, 1.636, -0.056],
+        "size": [0.012, 0.009, 0.008],
+        "color": "#2b2d2f"
+      },
+      {
+        "name": "yoke hub R",
+        "type": "box",
+        "pos": [0.11, 1.684, -0.008],
+        "size": [0.016, 0.01, 0.03],
+        "color": "#2b2d2f"
       },
       {
         "name": "band side R",
         "type": "box",
         "pos": [0.091, 1.722, -0.008],
-        "size": [0.01, 0.08, 0.026],
+        "size": [0.008, 0.08, 0.018],
         "color": "#2b2d2f",
         "roll": 14
       },
@@ -79,7 +121,14 @@
         "name": "band top",
         "type": "box",
         "pos": [0, 1.768, -0.008],
-        "size": [0.15, 0.01, 0.026],
+        "size": [0.15, 0.008, 0.018],
+        "color": "#2b2d2f"
+      },
+      {
+        "name": "band pad",
+        "type": "box",
+        "pos": [0, 1.766, -0.008],
+        "size": [0.1, 0.008, 0.03],
         "color": "#2b2d2f"
       }
     ]

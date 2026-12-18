@@ -50,6 +50,16 @@
       "count": [10, 25]
     },
     {
+      "item": "ammo-357",
+      "weight": 0.6,
+      "count": [12, 30]
+    },
+    {
+      "item": "ammo-357-ap",
+      "weight": 0.25,
+      "count": [8, 20]
+    },
+    {
       "item": "buckshot",
       "weight": 2,
       "count": [10, 30]
@@ -208,6 +218,10 @@
     {
       "item": "five-seven",
       "weight": 0.6
+    },
+    {
+      "item": "desert-eagle",
+      "weight": 0.4
     },
     {
       "item": "akm",
@@ -458,8 +472,12 @@
       "weight": 0.05
     },
     {
-      "item": "armor-repair-kit",
+      "item": "vest-repair-kit",
       "weight": 1
+    },
+    {
+      "item": "helmet-repair-kit",
+      "weight": 0.7
     },
     {
       "item": "assault-armor",
@@ -536,30 +554,6 @@
     {
       "item": "nvg-binocular",
       "weight": 0.03
-    },
-    {
-      "item": "steel-plate-3",
-      "weight": 0.4
-    },
-    {
-      "item": "pe-plate-3",
-      "weight": 0.3
-    },
-    {
-      "item": "steel-plate-4",
-      "weight": 0.15
-    },
-    {
-      "item": "ceramic-plate-4",
-      "weight": 0.15
-    },
-    {
-      "item": "ceramic-plate-5",
-      "weight": 0.06
-    },
-    {
-      "item": "ceramic-plate-6",
-      "weight": 0.02
     },
     {
       "item": "quietbore-suppressor",

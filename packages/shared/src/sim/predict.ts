@@ -27,7 +27,6 @@ const KEPT: ReadonlySet<string> = new Set([
   'admin',
   'load',
   'burden',
-  'packing',
   'switching',
   'questing',
   'extracting',

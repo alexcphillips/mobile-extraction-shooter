@@ -1,0 +1,159 @@
+{
+  "formatVersion": 15,
+  "id": "helmet-repair-kit",
+  "name": "Helmet repair kit",
+  "shortName": "Helmet kit",
+  "type": "repair",
+  "size": [2, 1],
+  "value": 18000,
+  "weight": 1.1,
+  "rarity": "rare",
+  "repairs": "helmet",
+  "efficiency": 0.9,
+  "points": 40,
+  "useTime": 6,
+  "sounds": {
+    "use": "repair-use"
+  },
+  "view": "angled",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "name": "body",
+        "group": "case",
+        "pos": [0, 0.0425, 0],
+        "size": [0.26, 0.085, 0.15],
+        "color": "#5d6b3a"
+      },
+      {
+        "type": "box",
+        "name": "seam",
+        "group": "case",
+        "pos": [0, 0.086, 0],
+        "size": [0.264, 0.006, 0.154],
+        "color": "#1b1d1e"
+      },
+      {
+        "type": "box",
+        "name": "lid",
+        "group": "case",
+        "pos": [0, 0.101, 0],
+        "size": [0.262, 0.028, 0.152],
+        "color": "#6d7c45"
+      },
+      {
+        "type": "box",
+        "name": "lid stripe",
+        "group": "case",
+        "pos": [0, 0.1155, 0],
+        "size": [0.23, 0.001, 0.018],
+        "color": "#d9822b"
+      },
+      {
+        "type": "box",
+        "name": "bumper",
+        "group": "case",
+        "pos": [0, 0.008, 0],
+        "size": [0.266, 0.016, 0.156],
+        "color": "#232526"
+      },
+      {
+        "type": "box",
+        "name": "latch left",
+        "group": "latches",
+        "pos": [-0.075, 0.085, -0.079],
+        "size": [0.028, 0.036, 0.008],
+        "color": "#1b1d1e"
+      },
+      {
+        "type": "box",
+        "name": "hasp left",
+        "group": "latches",
+        "pos": [-0.075, 0.089, -0.0835],
+        "size": [0.016, 0.014, 0.002],
+        "color": "#a9adb0"
+      },
+      {
+        "type": "box",
+        "name": "handle post left",
+        "group": "handle",
+        "pos": [-0.05, 0.125, 0],
+        "size": [0.012, 0.02, 0.014],
+        "color": "#1b1d1e"
+      },
+      {
+        "type": "box",
+        "name": "latch right",
+        "group": "latches",
+        "pos": [0.075, 0.085, -0.079],
+        "size": [0.028, 0.036, 0.008],
+        "color": "#1b1d1e"
+      },
+      {
+        "type": "box",
+        "name": "hasp right",
+        "group": "latches",
+        "pos": [0.075, 0.089, -0.0835],
+        "size": [0.016, 0.014, 0.002],
+        "color": "#a9adb0"
+      },
+      {
+        "type": "box",
+        "name": "handle post right",
+        "group": "handle",
+        "pos": [0.05, 0.125, 0],
+        "size": [0.012, 0.02, 0.014],
+        "color": "#1b1d1e"
+      },
+      {
+        "type": "box",
+        "name": "handle grip",
+        "group": "handle",
+        "pos": [0, 0.139, 0],
+        "size": [0.114, 0.012, 0.018],
+        "color": "#2a2c2e"
+      },
+      {
+        "type": "box",
+        "name": "label",
+        "group": "label",
+        "pos": [0, 0.045, -0.0765],
+        "size": [0.1, 0.048, 0.002],
+        "color": "#e4dfd2"
+      },
+      {
+        "type": "box",
+        "name": "label band",
+        "group": "label",
+        "pos": [0, 0.063, -0.0778],
+        "size": [0.1, 0.01, 0.001],
+        "color": "#d9822b"
+      },
+      {
+        "type": "box",
+        "name": "helmet icon",
+        "group": "label",
+        "pos": [0, 0.04, -0.0778],
+        "size": [0.034, 0.014, 0.001],
+        "color": "#2b2e30"
+      },
+      {
+        "type": "box",
+        "name": "helmet crown",
+        "group": "label",
+        "pos": [0, 0.05, -0.0778],
+        "size": [0.024, 0.008, 0.001],
+        "color": "#2b2e30"
+      },
+      {
+        "type": "box",
+        "name": "helmet brim",
+        "group": "label",
+        "pos": [0, 0.0325, -0.0778],
+        "size": [0.042, 0.003, 0.0012],
+        "color": "#2b2e30"
+      }
+    ]
+  }
+}

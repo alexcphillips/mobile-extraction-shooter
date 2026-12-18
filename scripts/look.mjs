@@ -3,11 +3,15 @@
 // request). Needs `npm run dev` (Vite on 5180 and the Worker on 8787).
 //
 //   node scripts/look.mjs [--phone] [--size 1440x900] [--click <selector>]... \
-//     [--wait <ms>] [--out <file.png>] [--base <url>] [--path <p>] [--query <q>] [--fresh]
+//     [--drag <selector>@<dx>,<dy>]... [--wait <ms>] [--out <file.png>] [--base <url>]
+//     [--path <p>] [--query <q>] [--fresh]
 //
 // --click takes a Playwright selector ("text=Stash", "[aria-label='Loadout: open stash']")
 // and can be given several times, run in order. --phone is an iPhone 15 held sideways, as
 // the game wants (touch, no hover), which the inventory lays out differently from a PC.
+// --drag presses the mouse on a selector's element, moves it by dx,dy px and lets go, run
+// after the clicks in order (a window's title bar: "[role=dialog] h2@600,0"). Ending it
+// with ! holds the mouse down for the shot, to see what lights up mid-drag.
 // --fresh signs in with a new account (a new character's starting kit) instead of the
 // shared test one.
 // --path opens another page of the dev server, e.g. /uikit.html (the UI kit's proving page).
@@ -29,6 +33,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--fresh') opt.fresh = true;
   else if (a === '--size') opt.size = args[++i];
   else if (a === '--click') opt.clicks.push(args[++i]);
+  else if (a === '--drag') (opt.drags ??= []).push(args[++i]);
   else if (a === '--wait') opt.wait = Number(args[++i]);
   else if (a === '--out') opt.out = args[++i];
   else if (a === '--base') opt.base = args[++i];
@@ -72,6 +77,20 @@ for (const sel of opt.clicks) {
   else await page.locator(sel).first().click();
   // Past the inventory's double-tap window (350 ms), so a tap's open isn't canceled by the next.
   await page.waitForTimeout(450);
+}
+for (const drag of opt.drags ?? []) {
+  const hold = drag.endsWith('!');
+  const d = hold ? drag.slice(0, -1) : drag;
+  const at = d.lastIndexOf('@');
+  const [dx, dy] = d.slice(at + 1).split(',').map(Number);
+  const box = await page.locator(d.slice(0, at)).first().boundingBox();
+  if (!box) throw new Error(`nothing to drag at ${d}`);
+  const x = box.x + Math.min(20, box.width / 2);
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + dx, y + dy, { steps: 8 });
+  if (!hold) await page.mouse.up();
 }
 await page.waitForTimeout(opt.wait);
 const evaluated = opt.eval ? await page.evaluate(opt.eval) : undefined;

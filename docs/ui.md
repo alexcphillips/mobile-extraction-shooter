@@ -19,6 +19,7 @@ Each color has one meaning. Never use a role's color for anything else, and neve
 | favorite | `--favorite` | an item the player starred | anything else |
 | barter | `--barter` | items a barter takes in place of money | money prices |
 | rarity | `RARITY_COLORS` in [levels.ts](../packages/client/src/ui/levels.ts) | an item's rarity | text, buttons, borders of non-item things |
+| level | the rarity palette, by level | an armor or penetration level's number and its shields (the item panel's help tips) | anything but a level |
 | vendor hue | per vendor, set as `--vendor` | that vendor's identity (a Hangar module's hue the same) | anywhere but that vendor's card and panel tint |
 
 Neutrals, darkest first: `--well` (sunk below the page: bar tracks, the lobby floor), `--bg` (the page), `--cell-bg` and `--cell-line` (grid cells), `--panel` (a panel on a page), `--panel-glass` (a panel over the 3D scene, the main menu's), `--raised` and `--raised-hi` (buttons, chips, cards on a panel), `--line`, `--line-strong`, then text: `--dim`, `--muted`, `--text-soft` (secondary content), `--text`.
@@ -94,7 +95,7 @@ The one screen with no top bar: a bar with how the raid ended (in gain or danger
 - **No 3D character** (*user's call*): it showed nothing the player needs and costs a second scene right after a raid.
 
 ### Item details
-An item's card: a modal over a scrim on the vendor pages, or docked over the Loadout and Carried columns in the inventory so the grid stays in view. Prices are `Money`; gun score bars are neutral, green or red only for a part's change. On a phone held sideways the picture shrinks so the stats start on the first screen.
+An item's card: a modal over a scrim on the vendor pages, or in the inventory a narrow window with no scrim, moved by its title row as a bag's window is, so the grids stay in view and usable *(the user's call)*. It opens at the top left of the gear side and stays where it was last put; past the screen's middle, what it opens beside it goes on its left. Prices are `Money`; gun score bars are neutral, green or red only for a part's change. On a phone held sideways the picture band is shorter so the buttons start on the first screen. Its layout and pieces are in [features/item-details.md](features/item-details.md).
 
 ### Raid HUD
 The rule *(user's call)*: Tarkov's harshness, no arcade-shooter UI. The player reads a fight from the world and learns what happened afterwards (the death log, the results).
@@ -125,8 +126,9 @@ For market, quest and result lists: an optional picture first, the name, meta in
 - **A closed or unusable row is dimmed**, not hidden.
 
 ### Item tile
-The inventory tile (`InventoryTile`, every grid, slot and the ground use it): rarity fill and edge; the name top-left and the count bottom-right in fixed corners that never overlap; one-cell-wide tiles show the item's short name. A favorite gets a strip in the favorite color down its left edge; found in raid, a notch in the top-right corner.
-- **Corners never collide.** `tileText` in [kit/parts.ts](../packages/client/src/ui/kit/parts.ts) gives each tile as many whole lines of name as fit above its count, and when not even one fits, stops the name short beside the count; its test runs every tile size at every cell size. CSS and that function share the sizes, so change them together.
+The inventory tile (`InventoryTile`, every grid, slot and the ground use it): rarity fill and edge; the name top-left and the count bottom-right in fixed corners that never overlap; one-cell-wide tiles show the item's short name. A favorite gets a strip in the favorite color down its left edge; found in raid, a white check on a dark square in the bottom-right corner, the count moving left of it.
+- **Found in raid is a check, in no color** (*user's call*): a colored corner notch was lost on rarity fills of the same hue and didn't say what it meant. The check reads on every rarity and doesn't borrow `--gain`.
+- **Corners never collide.** `tileText` in [kit/parts.ts](../packages/client/src/ui/kit/parts.ts) gives each tile as many whole lines of name as fit above its count and found check, and when not even one fits, stops the name short beside them; its test runs every tile size at every cell size. CSS and that function share the sizes, so change them together.
 - **Names wrap, then end in …** Between words where possible; a word too long for a wide tile hyphenates or breaks.
 - **One-wide tiles on a phone** (*user's call*): most short names are wider than a phone's one-cell tile, so there the labels drop to `--fs-tag-tight` and the name breaks anywhere across its two lines before the …, rather than renaming content to fit; the full name is a tap away. On a PC the tile is wide enough for the tag size.
 - **Counts** are the tag size, tabular; a gun's rounds go up to `--fs-meta` only on a tile two cells each way. A gun's caliber shows under its name only where there's a second line.
@@ -136,6 +138,9 @@ An offer or listing (`ItemCard`): the picture on its rarity in a 2:1 frame, a ra
 
 ### Button
 Secondary: strong line border, uppercase 12px tracked. Main action: accent fill with the angled corner, one per screen. States: pressed darkens; disabled at 40% opacity and ignores taps; busy swaps the label for a spinner and keeps the button's size.
+
+### Quantity slider
+How many of something: a range slider in the accent color with minus and plus buttons at its ends (`QuantitySlider`). Every count a player picks (split, sell, list, buy) uses it, so they all work the same.
 
 ### Badge
 Two kinds. Count: a small pill in the new color with dark text (`--well`), no glow. Tag: a small rectangle, uppercase 9–10px: NEW in the new color, a lock tag (LV II) in muted on a dark fill.

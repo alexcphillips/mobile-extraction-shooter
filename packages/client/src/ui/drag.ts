@@ -38,11 +38,6 @@ export interface MountOn {
   mount: ItemRef;
 }
 
-/** Onto a carrier, to put the plate dropped in (GZ-4). */
-export interface PlateOn {
-  plateInto: ItemRef;
-}
-
 /**
  * Something items can be dropped on. Its element has a data-drop attribute describing it,
  * which the host turns into this.
@@ -59,8 +54,6 @@ export type DropZone =
   | { kind: 'repair'; armor: ItemRef }
   /** A visor or night vision goggles onto a helmet with the mount (GZ-5, data-armor too). */
   | { kind: 'mount'; helmet: ItemRef }
-  /** A plate onto a carrier with a plate slot (GZ-4, data-armor too). */
-  | { kind: 'plate'; carrier: ItemRef }
   /** Rounds onto a gun that fires them (an element with a data-gun attribute). */
   | { kind: 'load'; gun: ItemRef };
 
@@ -91,6 +84,8 @@ export interface DragHost {
    * grid or gear slot.
    */
   gunZone: (src: DragSource, gun: ItemRef) => DropZone | null;
+  /** Whether a dragged part would go on this gun now: it fits and its slot is free. */
+  gunTakes?: (src: DragSource, gun: ItemRef) => boolean;
   /**
    * A repair zone if the dragged item is a repair kit (an element with a data-armor
    * attribute is armor); otherwise null, and the armor is part of its grid or slot.
@@ -98,10 +93,7 @@ export interface DragHost {
   armorZone: (src: DragSource, armor: ItemRef) => DropZone | null;
   /** Whether the item may drop on a zone there (x, y: the top-left cell for a grid). */
   canDrop: (src: DragSource, zone: DropZone, x: number, y: number, rotated: boolean) => boolean;
-  drop: (
-    src: DragSource,
-    to: Target | PartSlot | Into | RepairOn | LoadOn | MountOn | PlateOn,
-  ) => void;
+  drop: (src: DragSource, to: Target | PartSlot | Into | RepairOn | LoadOn | MountOn) => void;
   /** Let go over a zone that won't take it: to say why, if there's a reason worth it. */
   refused?: (src: DragSource, zone: DropZone) => void;
   tap: (src: DragSource) => void;
@@ -313,11 +305,9 @@ export class DragController {
                   ? { repair: z.armor }
                   : z.kind === 'mount'
                     ? { mount: z.helmet }
-                    : z.kind === 'plate'
-                      ? { plateInto: z.carrier }
-                      : z.kind === 'load'
-                        ? { load: z.gun }
-                        : { gun: z.gun, slot: z.slot },
+                    : z.kind === 'load'
+                      ? { load: z.gun }
+                      : { gun: z.gun, slot: z.slot },
       );
     } else if (hover) {
       this.host.refused?.(src, hover.zone);
@@ -363,9 +353,20 @@ export class DragController {
     this.markFits();
   }
 
-  /** Empty gear slots the item could go in, shaded green while it's dragged (2026-11-09). */
+  /**
+   * Empty gear slots the item could go in, shaded green while it's dragged (2026-11-09),
+   * and every gun in view a dragged part would go on (attachments.md).
+   */
   private markFits(): void {
     const src = this.src!;
+    if (this.host.gunTakes)
+      for (const el of document.querySelectorAll<HTMLElement>('[data-gun]')) {
+        if (el === src.el) continue;
+        if (this.host.gunTakes(src, JSON.parse(el.dataset.gun!) as ItemRef)) {
+          el.classList.add('drop-fits');
+          this.fits.push(el);
+        }
+      }
     for (const el of document.querySelectorAll<HTMLElement>('.inv-slot[data-drop]')) {
       if (el.querySelector('.inv-item')) continue;
       const zone = this.host.zoneAt(el);

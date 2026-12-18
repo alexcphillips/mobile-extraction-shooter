@@ -64,7 +64,9 @@ import {
   type StartingKitDef,
   type VendorDef,
   sourceIndex,
-  type CompiledMarker,
+  hotspotIndex,
+  type Hotspot,
+  type HotspotMap,
   type ItemSource,
   objectiveMap,
   objectiveMarkers,
@@ -223,12 +225,21 @@ export function loadMap(id: string): CompiledMap {
   const map = maps.get(id);
   if (!map) throw new Error(`no map "${id}" in content/maps`);
   const compiled = compileMap(map, prefabs);
-  compiledMarkers.set(id, compiled.markers);
+  compiledMarkers.set(id, { markers: compiled.markers, lootGroups: compiled.lootGroups });
   return compiled;
 }
 
 /** Each map's markers from when it was last compiled, for the item sources (a raid's own map is). */
-const compiledMarkers = new Map<string, readonly CompiledMarker[]>();
+const compiledMarkers = new Map<string, Pick<CompiledMap, 'markers' | 'lootGroups'>>();
+let hotspots: ReadonlyMap<string, Hotspot[]> | undefined;
+
+/** The raids' maps (not the offline tutorial's or dev raids'), compiled, by their raid's name. */
+function raidMaps(): HotspotMap[] {
+  raids ??= loadById(RAID_FORMAT, raidFiles);
+  return [...raids.values()]
+    .filter((r) => !r.offline && !r.dev)
+    .map((r) => ({ id: r.map, name: r.name, ...(compiledMarkers.get(r.map) ?? loadMap(r.map)) }));
+}
 let origins: ReadonlyMap<string, ItemSource> | undefined;
 
 /**
@@ -238,15 +249,6 @@ let origins: ReadonlyMap<string, ItemSource> | undefined;
  */
 export function itemOrigins(): ReadonlyMap<string, ItemSource> {
   if (!origins) {
-    raids ??= loadById(RAID_FORMAT, raidFiles);
-    // The tutorial's raid (offline) isn't somewhere items come from.
-    const raidMaps = [...raids.values()]
-      .filter((r) => !r.offline && !r.dev)
-      .map((r) => ({
-        id: r.map,
-        name: r.name,
-        markers: compiledMarkers.get(r.map) ?? loadMap(r.map).markers,
-      }));
     const e = loadEnemies();
     origins = sourceIndex({
       items: loadItems(),
@@ -257,10 +259,25 @@ export function itemOrigins(): ReadonlyMap<string, ItemSource> {
       loadouts: e.loadouts,
       vendors: loadVendors().values(),
       quests: [...loadQuests().values()],
-      maps: raidMaps,
+      maps: raidMaps(),
     });
   }
   return origins;
+}
+
+/**
+ * Each item's hotspot maps (features/item-details/usage-and-source.md → Source): the
+ * finds a raid on each map holds, most first, and the area holding the most.
+ */
+export function itemHotspots(): ReadonlyMap<string, Hotspot[]> {
+  hotspots ??= hotspotIndex({
+    items: loadItems(),
+    lootTables: loadLootTables(),
+    lootContainers: loadLootContainers(),
+    lootBlends: loadLootBlends(),
+    maps: raidMaps(),
+  });
+  return hotspots;
 }
 
 /** Compiles the raids' maps for itemOrigins one at a time, between frames, then builds it. */

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "g18c-mag",
   "name": "Glock 17-round magazine",
   "shortName": "Glock 18C 17",
@@ -9,6 +9,7 @@
   "weight": 0.1,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "platforms": ["glock"],
   "capacity": 17,
   "caliber": "9x19",

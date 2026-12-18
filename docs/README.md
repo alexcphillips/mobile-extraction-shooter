@@ -36,13 +36,24 @@ Each feature doc gets written in its own session: read the code for that feature
 
 - ☐ **combat**: guns, attachments, recoil, aiming, grenades, melee
   - ☑ [magazine-check](features/magazine-check.md): holding reload to see roughly how full the magazine is
+  - ◐ [reloading](features/reloading.md): reloading from loose rounds, no magazine items, enemies' ammo (started: the rules; the work is roadmap ID-10)
 - ☑ [weapon-stats](features/weapon-stats.md): the shown gun stats, points, and what attachments may change (split from combat)
-- ☐ **damage-and-health**: hit zones, armor and plates, limbs, meds, timed effects
+- ☐ **damage-and-health**: hit zones, armor, limbs, meds, timed effects
 - ◐ [character-body](features/character-body.md): our body, skeleton, clips and gun actions (started: gun actions)
 - ◐ [movement-and-controls](features/movement-and-controls.md): movement, stamina, touch/keyboard/pad input (started: the body's room by walls)
 - ◐ [ai](features/ai.md): enemy types, squads, tactics, bosses, hearing (started: long-range pathfinding and the nav bake so far)
   - ☑ [bosses/captain](features/bosses/captain.md): Port's boss, his crew, ambushes and pushing
-- ☐ **inventory-and-gear**: grids, worn gear and rigs, weight, packing, item details
+- ☐ **inventory-and-gear**: grids, worn gear and rigs, weight, packing
+  - ◐ [item-details](features/item-details.md): the item panel, its Sell, Source and Usage, and pooled market buying (started: the shell and material items; the work is roadmap ID-)
+    - ◐ [item-details/usage-and-source](features/item-details/usage-and-source.md): the Usage and Source attached panels
+    - ◐ [item-details/guns](features/item-details/guns.md): the gun panel: ammo, equip, stats, attachments
+    - ◐ [item-details/ammo](features/item-details/ammo.md): the ammo panel: split, penetration, damage, firearms
+    - ◐ [item-details/armor](features/item-details/armor.md): the armor panel: durability, protection, effects, coverage
+    - ◐ [item-details/bags-and-rigs](features/item-details/bags-and-rigs.md): the bag and rig panel, and stored bags rolled and empty
+    - ◐ [item-details/attachments](features/item-details/attachments.md): the gun part panel: effects, type, fits, fitting by dragging
+    - ◐ [item-details/meds](features/item-details/meds.md): the med panel: HP or uses, activation time, what it does
+    - ◐ [item-details/repair-kits](features/item-details/repair-kits.md): the repair kit panel, vest and helmet kits, and how repairs start
+  - ☑ [mail](features/mail.md): messages, and what migrations and the market give back
 - ◐ [looting](features/looting.md): loot tables, containers, rolls, item sources (started: only the rules settled so far)
 - ◐ [raids](features/raids.md): raid flow, spawns, waves, zones, extraction, switches, doors (started: extraction only)
 - ☑ [vendors-and-quests](features/vendors-and-quests.md): vendors, barters, rep and levels, quests, XP

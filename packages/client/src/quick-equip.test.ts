@@ -8,6 +8,9 @@ import {
   newProfile,
   openStash,
   quickEquip,
+  createWeaponStats,
+  weaponStats,
+  type WeaponState,
   type Item,
   type Profile,
 } from '@mes/shared';
@@ -158,91 +161,49 @@ describe('quick equip', () => {
     expect(JSON.stringify(p)).toBe(before);
   });
 
-  describe('magazines (MG-4)', () => {
-    const mag = (n = 0, round = 'ammo-556x45'): Item => ({
-      ...one('m416-mag'),
-      ...(n > 0 && { mag: n, loaded: round }),
-    });
-    /** The M416's magazines carried, as [rounds, round]. */
-    const spares = (p: Profile): [number, string | undefined][] =>
+  describe('rounds (ID-10: magazines are no items)', () => {
+    /** Loose rounds of a kind carried, the gun's load left out. */
+    const carried = (p: Profile, id: string): number =>
       [
         ...p.gear.pockets.items,
         ...(p.gear.rig?.grid?.items ?? []),
         ...(p.gear.backpack?.grid?.items ?? []),
       ]
-        .filter((g) => g.item.item === 'm416-mag')
-        .map((g) => [g.item.mag ?? 0, g.item.loaded]);
+        .filter((g) => g.item.item === id)
+        .reduce((n, g) => n + g.item.count, 0);
 
-    it('packs the gun and 3 spares, the highest level that fills each first', () => {
-      const empty = { ...one('m416'), mag: 0 };
+    it('loads the highest level with enough for a load and 3 reloads, and carries the reloads', () => {
       const p = profile([
-        empty,
-        mag(),
-        mag(10, 'ammo-556x45-fmj'),
-        mag(),
-        mag(),
+        { ...one('m416'), mag: 0 },
         one('ammo-556x45-m995', 50),
+        one('ammo-556x45', 60),
         one('ammo-556x45', 60),
         one('m12-patrol-rig'),
       ]);
       const before = JSON.parse(JSON.stringify(p)) as Profile;
       expect(quickEquip(p, items)).toBe('equipped');
       const gun = p.gear.primary1!;
-      expect([gun.mag, gun.loaded]).toEqual([30, 'ammo-556x45-m995']);
-      // 20 M995 left can't fill one: M855 fills two, then the 20 M995, as many as there are.
-      expect(spares(p).sort()).toEqual(
-        [
-          [20, 'ammo-556x45-m995'],
-          [30, 'ammo-556x45'],
-          [30, 'ammo-556x45'],
-        ].sort(),
-      );
-      // The FMJ that was in a magazine went back to the stash, loose.
-      expect(rounds(p, 'ammo-556x45-fmj')).toBe(0);
+      // 50 M995 can't cover a load and 3 reloads (120): M855 can.
+      expect([gun.mag, gun.loaded ?? 'ammo-556x45']).toEqual([30, 'ammo-556x45']);
+      expect(carried(p, 'ammo-556x45')).toBe(90);
+      expect(carried(p, 'ammo-556x45-m995')).toBe(0);
       sound(before, p);
     });
 
-    it('short of spares, brings loose rounds for the missing reloads', () => {
-      const p = profile([
-        one('m416'),
-        mag(),
-        one('ammo-556x45', 60),
-        one('ammo-556x45', 60),
-        one('m12-patrol-rig'),
-      ]);
-      expect(quickEquip(p, items)).toBe('equipped');
-      expect(p.gear.primary1!.mag).toBe(30);
-      expect(spares(p)).toEqual([[30, 'ammo-556x45']]);
-      expect(rounds(p, 'ammo-556x45') - 30).toBe(60);
-    });
-
-    it('brings at most 2 spare sidearm magazines (2026-12-04)', () => {
-      const pmag = one('m9a3-mag');
-      const p = profile([
-        one('m9a3'),
-        ...[1, 2, 3, 4].map(() => ({ ...pmag })),
-        one('ammo-9mm', 200),
-        one('m12-patrol-rig'),
-      ]);
+    it('carries rounds for at most 2 sidearm reloads (2026-12-04)', () => {
+      const p = profile([one('m9a3'), one('ammo-9mm', 200), one('m12-patrol-rig')]);
       const before = JSON.parse(JSON.stringify(p)) as Profile;
       expect(quickEquip(p, items)).toBe('equipped');
-      const carried = [
-        ...p.gear.pockets.items,
-        ...(p.gear.rig?.grid?.items ?? []),
-        ...(p.gear.backpack?.grid?.items ?? []),
-      ].filter((g) => g.item.item === 'm9a3-mag');
-      expect(carried.length).toBe(2);
-      expect(p.stash[0]!.items.filter((g) => g.item.item === 'm9a3-mag').length).toBe(2);
+      const gun = p.gear.sidearm!;
+      expect(carried(p, 'ammo-9mm')).toBe(2 * weaponStats(items, gun as WeaponState, createWeaponStats()).magazine);
       sound(before, p);
     });
 
-    it('fits a magazine to a gun that has none', () => {
-      const bare = one('m416') as Item & { attachments: Record<string, string | null> };
-      bare.attachments.magazine = null;
-      const p = profile([bare, mag(), one('ammo-556x45', 60), one('ammo-556x45', 60)]);
+    it("never takes a gun's own magazine off or carries one", () => {
+      const p = profile([one('m416'), one('ammo-556x45', 120), one('m12-patrol-rig')]);
       expect(quickEquip(p, items)).toBe('equipped');
       expect(p.gear.primary1!.attachments!.magazine).toBe('m416-mag');
-      expect(p.gear.primary1!.mag).toBe(30);
+      expect(carried(p, 'm416-mag')).toBe(0);
     });
   });
 });

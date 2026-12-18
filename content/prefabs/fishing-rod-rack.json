@@ -1,0 +1,192 @@
+{
+  "formatVersion": 3,
+  "id": "fishing-rod-rack",
+  "name": "Fishing rod rack",
+  "tags": ["store", "leisure"],
+  "colors": {
+    "wood": "#8b6a44",
+    "rod": "#2f3336",
+    "rod2": "#6f4a2e",
+    "reel": "#8d9296",
+    "cork": "#c9a87a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.4, 0.2, 0.44],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.1, -0.14],
+      "size": [1.4, 0.08, 0.08],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.66, 0.2, -0.14],
+      "size": [0.08, 0.9, 0.08],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.66, 0.2, -0.14],
+      "size": [0.08, 0.9, 0.08],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.2, -0.01],
+      "size": [0.024, 2, 0.02],
+      "color": "rod2",
+      "collide": false,
+      "lean": [0, -0.1]
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.2, -0.01],
+      "size": [0.04, 0.25, 0.04],
+      "color": "cork",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.5, 0.04],
+      "radius": 0.04,
+      "height": 0.05,
+      "sides": 8,
+      "color": "reel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.2, -0.01],
+      "size": [0.024, 2, 0.02],
+      "color": "rod",
+      "collide": false,
+      "lean": [0, -0.1]
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.2, -0.01],
+      "size": [0.04, 0.25, 0.04],
+      "color": "cork",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.3, 0.5, 0.04],
+      "radius": 0.04,
+      "height": 0.05,
+      "sides": 8,
+      "color": "reel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.2, -0.01],
+      "size": [0.024, 2, 0.02],
+      "color": "rod2",
+      "collide": false,
+      "lean": [0, -0.1]
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.2, -0.01],
+      "size": [0.04, 0.25, 0.04],
+      "color": "cork",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.1, 0.5, 0.04],
+      "radius": 0.04,
+      "height": 0.05,
+      "sides": 8,
+      "color": "reel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.2, -0.01],
+      "size": [0.024, 2, 0.02],
+      "color": "rod",
+      "collide": false,
+      "lean": [0, -0.1]
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.2, -0.01],
+      "size": [0.04, 0.25, 0.04],
+      "color": "cork",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, 0.5, 0.04],
+      "radius": 0.04,
+      "height": 0.05,
+      "sides": 8,
+      "color": "reel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.2, -0.01],
+      "size": [0.024, 2, 0.02],
+      "color": "rod2",
+      "collide": false,
+      "lean": [0, -0.1]
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0.2, -0.01],
+      "size": [0.04, 0.25, 0.04],
+      "color": "cork",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.3, 0.5, 0.04],
+      "radius": 0.04,
+      "height": 0.05,
+      "sides": 8,
+      "color": "reel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0.2, -0.01],
+      "size": [0.024, 2, 0.02],
+      "color": "rod",
+      "collide": false,
+      "lean": [0, -0.1]
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0.2, -0.01],
+      "size": [0.04, 0.25, 0.04],
+      "color": "cork",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 0.5, 0.04],
+      "radius": 0.04,
+      "height": 0.05,
+      "sides": 8,
+      "color": "reel",
+      "collide": false,
+      "roll": 90
+    }
+  ]
+}

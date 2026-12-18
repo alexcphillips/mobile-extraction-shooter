@@ -31,6 +31,8 @@ import {
   type VendorDef,
   levelOf,
   underLevel,
+  marketLocked,
+  mailWaiting,
 } from '@mes/shared';
 import { warmItemOrigins } from '../content';
 import {
@@ -42,6 +44,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import type { PlayerView } from './item-details';
 import { LevelBadge } from './level-badge';
 import { formatMoney } from './money';
 import { createRoot } from 'react-dom/client';
@@ -96,9 +99,10 @@ import { CATEGORIES, countHits, searcher, type Category } from './stash-search';
 import { CategoryIcon } from './category-icons';
 import { questCounts, questsLine } from './quests-page';
 import { VendorsPage } from './vendors-page';
-import { MarketPage } from './market-page';
+import { MarketPage, type MarketStart } from './market-page';
 import { DeployLoot } from './deploy-loot';
 import { HangarPage } from './hangar-page';
+import { MailPage } from './mail-page';
 import { TopBar, type PageBar } from './kit';
 import { hangarLine } from './hangar-text';
 
@@ -157,7 +161,15 @@ interface RaidButton {
 const joined = new Set<string>();
 
 type Page =
-  'menu' | 'stash' | 'vendors' | 'market' | 'hangar' | 'admin' | 'friends' | 'leaderboards';
+  | 'menu'
+  | 'stash'
+  | 'vendors'
+  | 'market'
+  | 'mail'
+  | 'hangar'
+  | 'admin'
+  | 'friends'
+  | 'leaderboards';
 
 /** What you're wearing, for the stash button's tooltip: guns and armor by name. */
 const SHOWN: readonly GearSlot[] = ['primary1', 'primary2', 'sidearm', 'helmet', 'bodyArmor'];
@@ -172,6 +184,15 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   const [page, setPage] = useState<Page>('menu');
   /** The module the Hangar opens on: the stash's + opens it on Stash. */
   const [hangarStart, setHangarStart] = useState<string | null>(null);
+  /** Where an item's Usage or Source row opened the vendors (an offer) or the market (an item). */
+  const [vendorStart, setVendorStart] = useState<{ vendor: string; offer: number } | null>(null);
+  const [marketStart, setMarketStart] = useState<MarketStart>(null);
+  const [vendorFilter, setVendorFilter] = useState<{
+    ids: readonly string[];
+    label: string;
+  } | null>(null);
+  /** Bumped by each such jump, so the page opens afresh on it even if already there. */
+  const [jump, setJump] = useState(0);
   const [, redraw] = useReducer((n: number) => n + 1, 0);
   const [notice, setNotice] = useState<string | null>(null);
   // The stash being edited, wrapped for the inventory; replaced when the server's copy wins.
@@ -371,10 +392,46 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   const bar: PageBar = {
     money: me.profile.money,
     xp: me.profile.xp,
+    mail: mailWaiting(me.profile),
     onLink: (to) => {
       setNotice(null);
       void saver.flush();
+      setVendorStart(null);
+      setVendorFilter(null);
+      setMarketStart(null);
       setPage(to);
+    },
+  };
+  /** An item's Usage and Source rows: to a vendor's offer, or to the market on the item. */
+  const links: Pick<PlayerView, 'goVendor' | 'goMarket' | 'goItems'> = {
+    goVendor: (vendor, offer) => {
+      setNotice(null);
+      void saver.flush();
+      setVendorStart({ vendor, offer });
+      setVendorFilter(null);
+      setJump((n) => n + 1);
+      setPage('vendors');
+    },
+    goMarket: (item) => {
+      setNotice(null);
+      void saver.flush();
+      setMarketStart(item);
+      setJump((n) => n + 1);
+      setPage('market');
+    },
+    // Below the market's level, the vendors filtered the same way (guns.md → Buttons).
+    goItems: (ids, label) => {
+      setNotice(null);
+      void saver.flush();
+      setJump((n) => n + 1);
+      if (marketLocked(saver.me.profile)) {
+        setVendorStart(null);
+        setVendorFilter({ ids, label });
+        setPage('vendors');
+      } else {
+        setMarketStart({ ids, label });
+        setPage('market');
+      }
     },
   };
 
@@ -385,6 +442,10 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     };
     return (
       <VendorsPage
+        key={jump}
+        start={vendorStart}
+        filter={vendorFilter}
+        player={{ profile: me.profile, ...links }}
         vendors={opts.vendors}
         items={opts.items}
         quests={opts.quests}
@@ -442,6 +503,8 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   if (page === 'market') {
     return (
       <MarketPage
+        key={jump}
+        start={marketStart}
         items={opts.items}
         me={me}
         notice={notice}
@@ -450,12 +513,17 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           setPage('menu');
         }}
         bar={bar}
-        onList={(from, price) => {
+        onList={(from, price, count) => {
           const name = itemDef(opts.items, from.item).name;
           return saver
-            .listOnMarket(from, price)
+            .listOnMarket(from, price, count)
             .then(
-              (r) => reopen(r, startPage, `Listed ${name} for ${formatMoney(price)} each.`),
+              (r) =>
+                reopen(
+                  r,
+                  startPage,
+                  `Listed ${name}${count > 1 ? ` ×${count}` : ''} for ${formatMoney(price)} each.`,
+                ),
               refused(`${name} wasn't listed`),
             );
         }}
@@ -473,6 +541,20 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
               refused(`${name} wasn't bought`),
             );
         }}
+        onBuyPool={(item, count, total) => {
+          const name = itemDef(opts.items, item).name;
+          return saver
+            .buyPool(item, count, total, startPage)
+            .then(
+              (r) =>
+                reopen(
+                  r,
+                  startPage,
+                  `Bought ${name} ×${count} for ${formatMoney(total)}: it's in your stash.`,
+                ),
+              refused(`${name} wasn't bought`),
+            );
+        }}
         onCollect={() =>
           saver.collectMarket(startPage).then((r) => {
             const c = r.collected;
@@ -481,12 +563,44 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
               said.push(`${formatMoney(c.money)} from ${c.sales} sale${c.sales === 1 ? '' : 's'}`);
             if (c.returned)
               said.push(`the items of ${c.returned} listing${c.returned === 1 ? '' : 's'}`);
-            const waiting = c.noRoom
-              ? ` ${c.noRoom} listing${c.noRoom === 1 ? "'s" : "s'"} items wait for room in your stash.`
+            const waiting = c.toMail
+              ? ` ${c.toMail} listing${c.toMail === 1 ? "'s" : "s'"} items had no room and went to Mail.`
               : '';
             if (said.length) reopen(r, startPage, `Collected ${said.join(' and ')}.${waiting}`);
             else if (waiting) setNotice(waiting.trim());
           }, refused('Nothing was collected'))
+        }
+      />
+    );
+  }
+  if (page === 'mail') {
+    return (
+      <MailPage
+        items={opts.items}
+        mail={me.profile.mail ?? []}
+        notice={notice}
+        bar={bar}
+        onBack={() => {
+          setNotice(null);
+          setPage('menu');
+        }}
+        onTake={(m, index) =>
+          saver.takeMail(m.id, index, startPage).then((r) => {
+            const t = r.taken;
+            const said: string[] = [];
+            if (t.items) said.push(`${t.items} item${t.items === 1 ? '' : 's'}`);
+            if (t.money) said.push(formatMoney(t.money));
+            const left = t.left ? ` ${t.left} didn't fit and stay in Mail.` : '';
+            reopen(r, startPage, `Took ${said.join(' and ')}.${left}`);
+          }, refused('Mail'))
+        }
+        onRead={(m) =>
+          saver.readMail(m.id).then((r) => {
+            setStash(openStash(r.profile));
+          }, refused('Mail'))
+        }
+        onDelete={(m) =>
+          saver.deleteMail(m.id).then((r) => reopen(r, startPage, 'Deleted.'), refused('Mail'))
         }
       />
     );
@@ -584,16 +698,33 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         }}
         bar={bar}
         startPage={startPage}
-        onSell={(refs, on) => {
+        go={links}
+        onSell={(refs, on, count) => {
           const name =
-            refs.length === 1 ? itemDef(opts.items, refs[0]!.item).name : `${refs.length} items`;
+            refs.length === 1
+              ? `${itemDef(opts.items, refs[0]!.item).name}${count && count > 1 ? ` ×${count}` : ''}`
+              : `${refs.length} items`;
           const before = saver.me.profile.money;
           return saver
-            .sell(refs)
+            .sell(refs, count)
             .then(
               (sold) =>
                 reopen(sold, on, `Sold ${name} for ${formatMoney(sold.profile.money - before)}.`),
               refused(`${name} wasn't sold`),
+            );
+        }}
+        onList={(from, price, count, on) => {
+          const name = itemDef(opts.items, from.item).name;
+          return saver
+            .listOnMarket(from, price, count)
+            .then(
+              (r) =>
+                reopen(
+                  r,
+                  on,
+                  `Listed ${name}${count > 1 ? ` ×${count}` : ''} for ${formatMoney(price)} each.`,
+                ),
+              refused(`${name} wasn't listed`),
             );
         }}
         onUpgradePage={
@@ -744,6 +875,8 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     });
   }
 
+  // Mail sits by Settings in the top bar, not among the places to go.
+  const mailCount = mailWaiting(me.profile);
   const top = (
     <header className="lobby-top">
       <button
@@ -767,6 +900,15 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       }
       <LevelBadge xp={me.profile.xp} />
       <span className="lobby-who">{me.username}</span>
+      <button
+        className="lobby-icon-button"
+        aria-label={mailCount ? `Mail, ${mailCount} waiting` : 'Mail'}
+        title="Messages from the game, and items it gives back"
+        onClick={() => setPage('mail')}
+      >
+        <Icon name="mail" size={20} />
+        {mailCount > 0 && <b className="lobby-badge">{mailCount > 99 ? '99+' : mailCount}</b>}
+      </button>
       <button
         className="lobby-icon-button"
         aria-label="Settings"
@@ -990,7 +1132,9 @@ function StashPage({
   bar,
   onUpgradePage,
   onSell,
+  onList,
   startPage,
+  go,
 }: {
   stash: StashState;
   items: ItemDb;
@@ -1001,10 +1145,14 @@ function StashPage({
   bar: PageBar;
   /** Opens the Hangar on the Stash module, whose next level gives the next page; null without one. */
   onUpgradePage: (() => void) | null;
-  /** Sells items, all or none; the page shown is kept. Resolves when sold or refused. */
-  onSell: (refs: ItemRef[], page: number) => Promise<void>;
+  /** Sells items, all or none, or `count` of one stack; the page shown is kept. Resolves when sold or refused. */
+  onSell: (refs: ItemRef[], page: number, count?: number) => Promise<void>;
+  /** Lists `count` of an item on the market at `price` each. Resolves when listed or refused. */
+  onList: (from: ItemRef, price: number, count: number, page: number) => Promise<void>;
   /** The page to show when the stash is (re)opened. */
   startPage: number;
+  /** Where an item's Usage and Source rows lead: a vendor's offer, the market on an item. */
+  go: Pick<PlayerView, 'goVendor' | 'goMarket' | 'goItems'>;
 }): ReactNode {
   const [version, bump] = useReducer((n: number) => n + 1, 0);
   const [query, setQuery] = useState('');
@@ -1056,7 +1204,13 @@ function StashPage({
         },
         close,
         stash: true,
-        sell: (refs) => onSell(refs, pageOf()),
+        sell: (refs, count) => onSell(refs, pageOf(), count),
+        list: (ref, price, count) => onList(ref, price, count, pageOf()),
+        market: () => ({ money: stash.profile.money, locked: marketLocked(stash.profile) }),
+        get account(): PlayerView {
+          // The links are new each render but do the same (they only set the menu's state).
+          return { profile: stash.profile, ...go };
+        },
         quests,
       },
       stashOwner(Math.min(startPage, stash.profile.stash.length - 1)),

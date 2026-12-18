@@ -14,8 +14,18 @@
     "grille": "#3d4148"
   },
   "nodes": [
-    { "type": "box", "pos": [0, 1.25, 0], "size": [2.55, 2.75, 13.6], "color": "paint" },
-    { "type": "box", "pos": [0, 0.95, 0], "size": [1.0, 0.3, 13.2], "color": "chassis" },
+    {
+      "type": "box",
+      "pos": [0, 1.25, 0],
+      "size": [2.55, 2.75, 13.6],
+      "color": "paint"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, 0],
+      "size": [1, 0.3, 13.2],
+      "color": "chassis"
+    },
     {
       "type": "box",
       "pos": [-1.28, 1.5, 0.3],
@@ -25,9 +35,9 @@
     },
     {
       "type": "box",
-      "pos": [-1.225, 0.55, -4.2],
-      "size": [0.1, 0.4, 3.8],
-      "color": "trim",
+      "pos": [-0.95, 0.3, -6.05],
+      "size": [0.45, 0.95, 0.03],
+      "color": "chassis",
       "collide": false
     },
     {
@@ -52,7 +62,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [-0.95, 0.325, -3.0],
+      "pos": [-0.95, 0.325, -3],
       "radius": 0.5,
       "height": 0.35,
       "color": "wheel",
@@ -83,9 +93,9 @@
     },
     {
       "type": "box",
-      "pos": [1.225, 0.55, -4.2],
-      "size": [0.1, 0.4, 3.8],
-      "color": "trim",
+      "pos": [0.95, 0.3, -6.05],
+      "size": [0.45, 0.95, 0.03],
+      "color": "chassis",
       "collide": false
     },
     {
@@ -110,7 +120,7 @@
     },
     {
       "type": "cylinder",
-      "pos": [0.95, 0.325, -3.0],
+      "pos": [0.95, 0.325, -3],
       "radius": 0.5,
       "height": 0.35,
       "color": "wheel",
@@ -169,14 +179,14 @@
     },
     {
       "type": "box",
-      "pos": [-1.0, 1.05, -6.82],
+      "pos": [-1, 1.05, -6.82],
       "size": [0.3, 0.12, 0.03],
       "color": "light",
       "collide": false
     },
     {
       "type": "box",
-      "pos": [1.0, 1.05, -6.82],
+      "pos": [1, 1.05, -6.82],
       "size": [0.3, 0.12, 0.03],
       "color": "light",
       "collide": false
@@ -185,6 +195,62 @@
       "type": "box",
       "pos": [0, 0.55, -6.7],
       "size": [2.3, 0.12, 0.12],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.8, 0.67, -6.7],
+      "size": [0.1, 0.58, 0.1],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.8, 0.67, -6.7],
+      "size": [0.1, 0.58, 0.1],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.5, -4.2],
+      "size": [0.14, 0.45, 3.6],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.5, -4.2],
+      "size": [0.14, 0.45, 3.6],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.44, -5.4],
+      "size": [1.9, 0.12, 0.12],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.44, -4.2],
+      "size": [1.9, 0.12, 0.12],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.44, -3],
+      "size": [1.9, 0.12, 0.12],
+      "color": "chassis",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.05, -6.75],
+      "size": [2.5, 0.2, 0.1],
       "color": "chassis",
       "collide": false
     }

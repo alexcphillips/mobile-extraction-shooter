@@ -375,7 +375,7 @@ describe('what the raid server takes from a player (C16)', () => {
         {
           ...input(1, { moveX: 5 }),
           yaw: Number.NaN,
-          inventory: [{ type: 'move', from: { owner: { kind: 'nope' } } }, { type: 'pack' }],
+          inventory: [{ type: 'move', from: { owner: { kind: 'nope' } } }, { type: 'unload', gun: { owner: { kind: 'self' }, slot: 'primary1', item: 'rifle' } }],
           cheat: true,
         } as unknown as PlayerInput,
       ],
@@ -384,7 +384,7 @@ describe('what the raid server takes from a player (C16)', () => {
     const taken = inside(r).inputs[you]!;
     expect(taken.moveX).toBe(1);
     expect(Number.isFinite(me.yaw)).toBe(true);
-    expect(taken.inventory).toEqual([{ type: 'pack' }]);
+    expect(taken.inventory).toEqual([{ type: 'unload', gun: { owner: { kind: 'self' }, slot: 'primary1', item: 'rifle' } }]);
     expect('cheat' in taken).toBe(false);
     r.receive('a', { t: 'input', i: [input(2, { yaw: me.yaw + Math.PI * 0.9 })] });
     r.tick();

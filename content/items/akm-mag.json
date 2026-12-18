@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "akm-mag",
   "name": "AKM 30-round magazine",
   "shortName": "AKM 30",
@@ -9,6 +9,7 @@
   "weight": 0.3,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "platforms": ["ak"],
   "capacity": 30,
   "caliber": "7.62x39",

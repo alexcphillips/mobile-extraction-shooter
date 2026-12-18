@@ -1148,14 +1148,16 @@ body[data-input='gamepad'] .heal-picker button.highlight {
   background: var(--line-strong);
 }
 
-.body-meds {
+.body-meds,
+.body-repairs {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   max-width: 236px;
 }
 
-.body-meds:empty {
+.body-meds:empty,
+.body-repairs:empty {
   display: none;
 }
 
@@ -1175,14 +1177,16 @@ body[data-input='gamepad'] .heal-picker button.highlight {
   }
 }
 
-.body-meds button {
+.body-meds button,
+.body-repairs button {
   flex: 1 1 70px;
   border-color: rgb(255 255 255 / 0.6);
 }
 
 /* What a pad would pick on letting go of L1. */
 body[data-input='gamepad'] .body-picker button.highlight,
-body[data-input='gamepad'] .body-meds button.highlight {
+body[data-input='gamepad'] .body-meds button.highlight,
+body[data-input='gamepad'] .body-repairs button.highlight {
   outline: 2px solid var(--text);
   outline-offset: 1px;
 }

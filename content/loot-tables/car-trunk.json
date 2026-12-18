@@ -73,6 +73,11 @@
       "count": [8, 30]
     },
     {
+      "item": "ammo-357-jhp",
+      "weight": 0.3,
+      "count": [6, 18]
+    },
+    {
       "item": "duct-tape",
       "weight": 1.41
     },

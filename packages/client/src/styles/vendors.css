@@ -802,3 +802,30 @@
     transition: none;
   }
 }
+
+/* What every vendor offers of a set of items (a gun's rounds while the market is locked). */
+.vendors-within {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.vendors-within h2 {
+  margin: 0;
+  font-size: var(--fs-title);
+}
+
+.vendors-within-vendor {
+  padding: 0 12px;
+}
+
+.vendors-within-vendor h3 {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

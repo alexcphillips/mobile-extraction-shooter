@@ -1,22 +1,22 @@
 # Character body
 
-Our own body, skeleton and animations, drawn the same in the raid, the lobby and `/bodies`. What a body does must tell another player what that character is doing, as in Tarkov: a reload, a med, a check reads from across a room. Claude authors the body, poses and clips from scripts and numbers; the user reviews them in the viewers *(user's call)*. (Started: gun and med actions and the hold so far.)
+Our own body, skeleton and animations, drawn the same in the raid, the lobby and `/bodies`, except for the lobby's surface detail (below). What a body does must tell another player what that character is doing, as in Tarkov: a reload, a med, a check reads from across a room. Claude authors the body, poses and clips from scripts and numbers; the user reviews them in the viewers *(user's call)*. (Started: gun and med actions and the hold so far.)
 
 ## Rules
 
 ### Gun actions
-- A reload, a fast reload, loading round by round and the magazine check each have a gun action per hold (`content/actions`), timed to that gun's own time for it: the action is keyed over its share of the time, so one action fits every gun.
-- Only what another player sees gets an action: what `net/view.ts` sends. Packing magazines, searching and levers get none *(user's call)*.
+- A reload, loading round by round and the magazine check each have a gun action per hold (`content/actions`), timed to that gun's own time for it: the action is keyed over its share of the time, so one action fits every gun.
+- Only what another player sees gets an action: what `net/view.ts` sends. Searching and levers get none *(user's call)*.
 - The right hand stays on the grip and the left goes to its places by IK, so neither drifts off the gun. Every action, on every gun it plays for, bare and in a rig, keeps both hands on their places and the magazine in the hand that holds it.
-- The fitted magazine is drawn apart from the gun (its own bone in the body's mesh): out in the hand, stowed out of sight, or let fall on a fast reload, which another player sees.
+- The fitted magazine is drawn apart from the gun (its own bone in the body's mesh): out in the hand or stowed out of sight. It is the gun's own magazine or the part fitted over it, never an item ([reloading.md](reloading.md)).
 - An action starts and ends on the hold (the left hand on the support point, the magazine in), so it blends in and out of the hold.
 - The arms' hit zones follow the drawn arms through an action: the sim reads each gun's elbows and wrists from a table made from the drawn actions (`node scripts/anim-check.mjs --zones`), and a test holds them to the drawn arms at every look.
 - During an action the elbows follow each place's own direction rather than being pushed out of the torso and gear, which flips the elbow from frame to frame.
 
 ### Med actions
-- A med, a repair kit and a plate going in each play a med action while used (`content/med-actions`), one per kind of use, keyed over its share of the use's own time; an item can name its own action rather than its kind's.
+- A med and a repair kit each play a med action while used (`content/med-actions`), one per kind of use, keyed over its share of the use's own time; an item can name its own action rather than its kind's.
 - The right hand holds the gun low at the side, muzzle down, the same for every gun, so the arms are the same whatever's held; the left hand goes from place to place on the body by IK with the item's own model in it.
-- An action starts and ends with the left hand at the side and nothing in it. Only on the way into a pouch or onto a plate does the arm meet the gear; everywhere else it stays out of the torso and every layer.
+- An action starts and ends with the left hand at the side and nothing in it. Only on the way into a pouch or onto the armor's front does the arm meet the gear; everywhere else it stays out of the torso and every layer.
 - The arms' hit zones follow the med action as they follow a gun action, whatever the character holds.
 
 ### Hold
@@ -32,8 +32,17 @@ Our own body, skeleton and animations, drawn the same in the raid, the lobby and
 - Every body in a raid carries them, so each is drawn from its largest shapes up to a triangle cap (`CARRIED_TRIANGLES`): the silhouette, not the small parts. The body stays one draw.
 - Hit zones don't grow for carried gear: a shot through a slung gun or a holster counts as the zone behind it, or a miss.
 
+### Look
+- The look target is `docs/reference/character-target.png`, built for what reads at 15 m on a phone: the outline, light against dark and big gear shapes, not fine painted detail. Shade changes are value only, never a patchwork of hues, and no textures.
+- Characters are lit harder than the world (lighting.md, `CHARACTER_LIGHT`), and each look's vertex colors carry baked shading (`render/body-shade.ts`, once per look): darker toward the feet, and darker where another surface stands close in front (under a rig's edge, between pouches). It's worked out in the rest pose, so it costs nothing per frame; what's held isn't shaded this way, being in the gun's own frame.
+- Each flat face steps a little lighter or darker by its plane (`facetPiece`), so both triangles of a quad match and the low poly reads as cut planes. Hard gear (helmets, visors, headsets, what's held) is lighter on faces turned up, as worn edges. Value only, every channel alike.
+- **Bulk goes where the hit zones have room** (CS-3): thighs, calves, knee pads and boots are drawn out toward their leg zones' radius, never past it, so a heavier outline never shows a hit that misses. The arms and the torso are already at their zones (and every armor is fitted to the torso), so they stay as they are *(user's call)*: the chunky look comes from gear, which can't show a hit that misses.
+- A character is no darker overall than the world's light would draw it: the character light's contrast is spread round a pivot, set so a body sheet's figures keep their brightness (customization.md: no look darker than the darkest default).
+
 ### The lobby
-- The lobby has its own light (a warm key from the camera's front left, a cool fill) and a pool of light on your plinth; it never changes the shading of the shared character material, which the raid uses.
+- The lobby has its own light (a warm key from high on the camera's front left, a cool fill) and a pool of light on your plinth. Only your figure turns, and its light turns with it, as a photo studio's does *(user's call)*, so its front is never put in shade: it has a light of its own (`characterMaterial(own)`). Party figures can't be turned and keep the lobby's light, fixed; a press nearer one of them than yours turns nothing. It never changes the shading of the shared character material, which the raid uses.
+- **The lobby draws the body's surface detail; raids never do** *(user's call, CS-7)*. Seams, snaps, buckles, eyelets and folds sit in the body's `detail` list, written by `gen-body.mjs` beside `model`; `bodyGeometry` adds them only when asked (`OwnBody`'s `detail`, the body sheet's `--detail`). Detail never changes the outline: each piece sits on a measured surface, a few millimeters proud at most, inside the jacket's room that worn gear keeps clear, so gear still covers it and the fit check, hit zones and raid, which read `model` alone, stay true.
+- **The character light lights, it never blacks out:** a figure turned with its front away from the sun and the camera's key (dragging the lobby's, or a raider with the sun behind) still reads its planes in shade. The key takes only a little from faces turned away from it (`keyFloor`), and the contrast curve stays gentle enough that shade keeps about half the lit value. Check it turned (`body-sheet.mjs --light lobby --turn 60`), not only from the sheet's front-left. Keep every `pow` base in the shader above zero (`material.test.ts`): `pow(0, y)` is undefined in GLSL.
 - The lobby shows you holding a gun whenever you carry one (the one in hand, else the first of primary 1, primary 2 and the sidearm), so a hand left on the knife after a raid doesn't hide a gun just equipped (`lobby-look.test.ts`).
 
 ## Decisions

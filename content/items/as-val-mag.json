@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "as-val-mag",
   "name": "AS VAL 20-round magazine",
   "shortName": "AS VAL 20",
@@ -9,6 +9,7 @@
   "weight": 0.15,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "platforms": ["as-val"],
   "capacity": 20,
   "caliber": "9x39",

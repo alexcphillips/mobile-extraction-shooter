@@ -1,0 +1,179 @@
+{
+  "formatVersion": 1,
+  "id": "revolver-reload",
+  "name": "Revolver reload",
+  "gain": 0.8,
+  "range": 18,
+  "pitchJitter": 0.03,
+  "layers": [
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 0.12,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.02,
+      "curve": 2,
+      "gain": 0.4,
+      "filter": {
+        "type": "highpass",
+        "freq": [3400, 3400],
+        "q": 0.7
+      }
+    },
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 0.24,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.05,
+      "curve": 2,
+      "gain": 0.55,
+      "filter": {
+        "type": "bandpass",
+        "freq": [2200, 2200],
+        "q": 1
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "sine",
+      "freq": [240, 160],
+      "at": 0.24,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.05,
+      "gain": 0.25
+    },
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 0.55,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.04,
+      "curve": 2,
+      "gain": 0.4,
+      "filter": {
+        "type": "bandpass",
+        "freq": [1800, 1800],
+        "q": 1
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "sine",
+      "freq": [3300, 3201],
+      "at": 0.66,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.09,
+      "gain": 0.16
+    },
+    {
+      "source": "tone",
+      "wave": "sine",
+      "freq": [2900, 2813],
+      "at": 0.71,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.09,
+      "gain": 0.13
+    },
+    {
+      "source": "tone",
+      "wave": "sine",
+      "freq": [3600, 3492],
+      "at": 0.77,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.09,
+      "gain": 0.12
+    },
+    {
+      "source": "tone",
+      "wave": "sine",
+      "freq": [3100, 3007],
+      "at": 0.84,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.09,
+      "gain": 0.1
+    },
+    {
+      "source": "tone",
+      "wave": "sine",
+      "freq": [2700, 2619],
+      "at": 0.93,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.09,
+      "gain": 0.08
+    },
+    {
+      "source": "tone",
+      "wave": "sine",
+      "freq": [3400, 3298],
+      "at": 1,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.09,
+      "gain": 0.06
+    },
+    {
+      "source": "noise",
+      "color": "pink",
+      "at": 1.55,
+      "attack": 0.002,
+      "hold": 0,
+      "decay": 0.08,
+      "gain": 0.3,
+      "filter": {
+        "type": "bandpass",
+        "freq": [1500, 1500],
+        "q": 1
+      }
+    },
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 1.72,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.03,
+      "curve": 2,
+      "gain": 0.35,
+      "filter": {
+        "type": "bandpass",
+        "freq": [2600, 2600],
+        "q": 1
+      }
+    },
+    {
+      "source": "noise",
+      "color": "white",
+      "at": 2.3,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.045,
+      "curve": 2,
+      "gain": 0.65,
+      "filter": {
+        "type": "bandpass",
+        "freq": [2700, 2700],
+        "q": 1
+      }
+    },
+    {
+      "source": "tone",
+      "wave": "sine",
+      "freq": [210, 140],
+      "at": 2.3,
+      "attack": 0.001,
+      "hold": 0,
+      "decay": 0.05,
+      "gain": 0.3
+    }
+  ]
+}

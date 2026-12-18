@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "g3-mag",
   "name": "G3 20-round magazine",
   "shortName": "G3 20",
@@ -9,6 +9,7 @@
   "weight": 0.25,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "weapons": ["g3"],
   "capacity": 20,
   "caliber": "7.62x51",

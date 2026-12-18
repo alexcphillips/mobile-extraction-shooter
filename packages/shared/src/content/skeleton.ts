@@ -199,9 +199,9 @@ export const ACTION_FORMAT_VERSION = 1;
 export const ACTION_PLACES = ['support', 'well', 'mag', 'pouch', 'chest'] as const;
 export type ActionPlace = (typeof ACTION_PLACES)[number];
 
-/** Where the magazine is: in the gun, in the left hand, out of sight (stowed or not yet
- * out), or let fall (out of the gun's well, falling, then out of sight). */
-export const MAG_STATES = ['in', 'hand', 'hidden', 'drop'] as const;
+/** Where the magazine is: in the gun, in the left hand, or out of sight (stowed or not yet
+ * out). */
+export const MAG_STATES = ['in', 'hand', 'hidden'] as const;
 export type MagState = (typeof MAG_STATES)[number];
 
 const share = finite.refine((n) => n >= 0 && n <= 1, 'must be from 0 to 1');
@@ -211,7 +211,7 @@ export const actionSchema = z
     formatVersion: z.number(),
     id: idSchema,
     /** What it plays for: a reload from a magazine, rounds loaded one by one, or a check. */
-    kind: z.enum(['reload', 'quick', 'loose', 'check']),
+    kind: z.enum(['reload', 'loose', 'check']),
     hold: z.enum(['rifle', 'pistol']),
     /**
      * The gun's move off its hold: share, then right, up and forward-back (+ back) meters
@@ -313,7 +313,7 @@ export const MED_ACTION_FORMAT_VERSION = 1;
  * in the right hand, held low; the left hand works the item. The kinds: a med's effect, an
  * armor repair or a plate going in.
  */
-export const MED_ACTION_KINDS = ['bandage', 'surgery', 'heal', 'repair', 'plate'] as const;
+export const MED_ACTION_KINDS = ['bandage', 'surgery', 'heal', 'repair'] as const;
 export type MedActionKind = (typeof MED_ACTION_KINDS)[number];
 
 /** Where the left hand can go, on the body: hanging at the side (where it starts and ends),
@@ -411,22 +411,34 @@ export const bodySchema = z
       feet: hexColorSchema,
     }),
     model: z.strictObject({ parts: z.array(partSchema).min(1) }),
+    /**
+     * Surface detail drawn only where the body is seen close and never fought (the lobby,
+     * CS-7): seams, snaps, buckles, folds. It never changes the outline, so the raid, the
+     * fit check and the hit zones read `model` alone.
+     */
+    detail: z.strictObject({ parts: z.array(partSchema) }).optional(),
   })
   .superRefine((b, ctx) => {
-    b.model.parts.forEach((p, i) => {
-      if (!SKELETON_BONES.includes(p.group as SkeletonBone))
-        ctx.addIssue({
-          code: 'custom',
-          path: ['model', 'parts', i, 'group'],
-          message: `a body part's group is its bone (${SKELETON_BONES.join(', ')})`,
-        });
-      if (p.hiddenBy)
-        ctx.addIssue({
-          code: 'custom',
-          path: ['model', 'parts', i, 'hiddenBy'],
-          message: 'body parts are never hidden by attachments',
-        });
-    });
+    const check = (
+      list: 'model' | 'detail',
+      parts: readonly { group?: string | undefined; hiddenBy?: unknown }[],
+    ) =>
+      parts.forEach((p, i) => {
+        if (!SKELETON_BONES.includes(p.group as SkeletonBone))
+          ctx.addIssue({
+            code: 'custom',
+            path: [list, 'parts', i, 'group'],
+            message: `a body part's group is its bone (${SKELETON_BONES.join(', ')})`,
+          });
+        if (p.hiddenBy)
+          ctx.addIssue({
+            code: 'custom',
+            path: [list, 'parts', i, 'hiddenBy'],
+            message: 'body parts are never hidden by attachments',
+          });
+      });
+    check('model', b.model.parts);
+    if (b.detail) check('detail', b.detail.parts);
   });
 export type BodyDef = z.infer<typeof bodySchema>;
 

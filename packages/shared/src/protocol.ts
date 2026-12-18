@@ -104,6 +104,8 @@ export interface BuyRequest {
 export interface SellRequest {
   version: number;
   from: ItemRef[];
+  /** With one item: how many of its stack (the rest stays); all of it when left out. */
+  count?: number;
 }
 
 /**

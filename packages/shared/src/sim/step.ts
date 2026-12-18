@@ -14,7 +14,6 @@ import { updateGrenades, updateThrow } from './grenades';
 import { actionItemGone, applyInventory, canReach, searchContainer } from './looting';
 import { ownerOfKey, searchTick } from './search';
 import { updateMedUse } from './meds';
-import { updatePacking } from './packing';
 import { updateMelee } from './melee';
 import { fitLean, moveCharacter, separateCharacters } from './movement';
 import { holdQuestSpot, recordQuests } from './quest-record';
@@ -89,7 +88,6 @@ export function step(
     if (e.draw > 0) e.draw = Math.max(0, e.draw - TICK_SECONDS);
     if (input?.draw) switchHand(e, items, input.draw);
     updateMedUse(state, e, items, input, world);
-    updatePacking(state, e, items, input, world);
   }
   // Everyone moves, then everyone shoots, so shots see this tick's positions.
   for (let ei = 0; ei < state.entities.length; ei++) {

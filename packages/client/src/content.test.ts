@@ -13,6 +13,7 @@ import {
   createRng,
   createWeaponStats,
   itemDef,
+  isFactory,
   newProfile,
   PROFILE,
   STASH_MODULE,
@@ -24,6 +25,8 @@ import {
   lootRounds,
   weaponStats,
   spawnCharacter,
+  armorOf,
+  repairKindOf,
 } from '@mes/shared';
 import { describe, expect, it } from 'vitest';
 import {
@@ -98,6 +101,27 @@ describe('content', () => {
 
   it('items load and their references are sound', () => {
     expect(loadItems().size).toBeGreaterThan(0);
+  });
+
+  it("a gun's own magazine is never an item: no loot table, vendor, kit, loadout or quest names one (ID-10)", () => {
+    const own = new Set([...loadItems().values()].filter((d) => isFactory(d)).map((d) => d.id));
+    // Every content file but the items themselves and the maps (no item ids in them).
+    const files = import.meta.glob<string>(
+      ['../../../content/**/*.json', '!../../../content/items/**', '!../../../content/maps/**'],
+      { query: '?raw', import: 'default', eager: true },
+    );
+    const found: string[] = [];
+    for (const [path, text] of Object.entries(files))
+      for (const id of own) if (text.includes(`"${id}"`)) found.push(`${path}: ${id}`);
+    expect(own.size).toBeGreaterThan(0);
+    expect(found).toEqual([]);
+  });
+
+  it('every rig and backpack has a rolled model (ID-8: scripts/rolled-models.mjs writes them)', () => {
+    const missing = [...loadItems().values()]
+      .filter((d) => d.type === 'container' && d.slot !== 'vault' && !d.rolledModel)
+      .map((d) => d.id);
+    expect(missing).toEqual([]);
   });
 
   it("the vault's item is a vault the size of the starting vault's grid", () => {
@@ -267,10 +291,14 @@ describe('content', () => {
     for (const kit of defs) {
       if (kit.type !== 'repair') continue;
       for (const a of defs) {
-        if (a.type !== 'armor') continue;
-        // What a point of durability adds to the armor's sell price, against its cost.
+        // Every piece the kit mends (repair-kits.md → Repairs): body armor and armored rigs
+        // with a vest kit, helmets and visors with a helmet kit.
+        const armor = armorOf(a);
+        if (!armor || repairKindOf(a) !== kit.repairs) continue;
+        // What a point of durability adds to the piece's sell price, against its cost.
         expect(
-          (a.value * VENDOR.sellShare) / a.durability,
+          (a.value * VENDOR.sellShare * (a.type === 'container' ? VENDOR.rigArmorShare : 1)) /
+            armor.durability,
           `${kit.id} on ${a.id}`,
         ).toBeLessThanOrEqual(kit.value / kit.points);
       }

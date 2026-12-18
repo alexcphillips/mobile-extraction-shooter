@@ -13,7 +13,7 @@ import {
   type SimState,
 } from './state';
 import { step } from './step';
-import { equip, heldWeapon, stow } from './gear';
+import { carriedAmmo, equip, heldWeapon, stow } from './gear';
 import { createItem } from './create-item';
 import { CHEST, HEAD, LEFT_LEG, PAIN, RIGHT_LEG, STOMACH } from './health';
 import { giveWeapon } from './weapons';
@@ -669,7 +669,7 @@ function hiddenFromPlayer(s: Setup, x: number, y: number, z: number): boolean {
 }
 
 describe('topping up', () => {
-  it('calm, it fills a part-empty magazine from the rounds it carries', () => {
+  it('calm, it tops its gun up, taking nothing it carries (ID-10)', () => {
     const go = (spare: number) => {
       const world = makeWorld();
       const nav = new NavGrid(world);
@@ -679,11 +679,11 @@ describe('topping up', () => {
       if (spare) stow(c, TEST_ITEMS, createItem(TEST_ITEMS, 'round', spare));
       heldWeapon(c)!.mag = 7;
       for (let i = 0; i < 4 * TICK_RATE; i++) step(state, world, TEST_ITEMS, {}, nav);
-      return heldWeapon(c)!.mag;
+      return [heldWeapon(c)!.mag, carriedAmmo(c, 'round')];
     };
-    expect(go(100)).toBe(30);
-    // Nothing to load: it stays as it was.
-    expect(go(0)).toBe(7);
+    // Its reloads never run out (features/reloading.md → Enemies): what it carries is loot.
+    expect(go(100)).toEqual([30, 100]);
+    expect(go(0)).toEqual([30, 0]);
   });
 });
 
@@ -760,7 +760,7 @@ describe('enemy combat', () => {
     expect(s.enemy.ai!.aimError).toBeGreaterThan(aimError);
   });
 
-  it('reloads from the rounds it carries, and stops shooting once they run out', () => {
+  it('never runs dry, and its reloads leave what it carries for its loot (ID-10)', () => {
     const s = setup(0, -15);
     giveWeapon(s.enemy, TEST_ITEMS, 'rifle');
     stow(s.enemy, TEST_ITEMS, { item: 'round', count: 40 });
@@ -770,9 +770,9 @@ describe('enemy combat', () => {
       s.run(1 / TICK_RATE);
       for (const e of s.state.events) if (e.type === 'shot' && e.by === s.enemy.id) shots++;
     }
-    // 30 loaded and 40 carried.
-    expect(shots).toBe(70);
-    expect(s.enemy.gear.pockets.items).toEqual([]);
+    // More than the 30 loaded and 40 carried, and the 40 still there.
+    expect(shots).toBeGreaterThan(70);
+    expect(carriedAmmo(s.enemy, 'round')).toBe(40);
   });
 
   it('settles its aim while watching, and less so on a target on the move', () => {

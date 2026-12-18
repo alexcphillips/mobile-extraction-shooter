@@ -98,13 +98,15 @@ vendors.post('/sell', async (c) => {
     if (!ref) return fail(c, 'bad-request', 'from is malformed');
     from.push(ref);
   }
+  if (raw.count !== undefined && !Number.isInteger(raw.count))
+    return fail(c, 'bad-request', 'count must be a whole number');
   const db = c.env.DB;
   const account = c.var.account;
   const current = await profileResponse(db, account);
   if (current.raid) return fail(c, 'in-raid');
   if (current.version !== raw.version) return fail(c, 'stale');
   const before = itemCounts(current.profile);
-  const bad = sellItems(current.profile, loadItems(), from);
+  const bad = sellItems(current.profile, loadItems(), from, raw.count as number | undefined);
   if (bad) return fail(c, 'invalid', bad);
   // What went, by item, for the board: what's fewer than before.
   const after = itemCounts(current.profile);

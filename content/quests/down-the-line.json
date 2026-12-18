@@ -17,12 +17,7 @@
     }
   ],
   "rewards": {
-    "money": 25000,
-    "items": [
-      {
-        "item": "ceramic-plate-5"
-      }
-    ],
+    "money": 49000,
     "rep": 0.1,
     "xp": 6000
   }

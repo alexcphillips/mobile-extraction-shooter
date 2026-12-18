@@ -1,11 +1,10 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "id": "pmc-kit",
   "weapons": [
     {
       "weight": 2,
       "item": "m416",
-      "spare": [120, 210],
       "attachments": [
         {
           "item": "scope-4x",
@@ -58,7 +57,6 @@
     {
       "weight": 2,
       "item": "ak-74m",
-      "spare": [120, 210],
       "attachments": [
         {
           "item": "scope-4x",
@@ -111,7 +109,6 @@
     {
       "weight": 1.5,
       "item": "akm",
-      "spare": [120, 210],
       "attachments": [
         {
           "item": "scope-4x",
@@ -164,7 +161,6 @@
     {
       "weight": 1.2,
       "item": "mpx",
-      "spare": [120, 210],
       "attachments": [
         {
           "item": "holographic-sight",
@@ -205,7 +201,6 @@
     {
       "weight": 1,
       "item": "mp7",
-      "spare": [120, 210],
       "attachments": [
         {
           "item": "holographic-sight",
@@ -250,7 +245,6 @@
     {
       "weight": 0.8,
       "item": "scar-h",
-      "spare": [130, 220],
       "attachments": [
         {
           "item": "scope-4x",
@@ -299,7 +293,6 @@
     {
       "weight": 0.5,
       "item": "as-val",
-      "spare": [130, 220],
       "attachments": [
         {
           "item": "holographic-sight",
@@ -328,7 +321,6 @@
     {
       "weight": 0.6,
       "item": "saiga-12",
-      "spare": [40, 60],
       "attachments": [
         {
           "item": "red-dot",
@@ -357,7 +349,6 @@
     {
       "weight": 0.8,
       "item": "uzi-pro",
-      "spare": [120, 210],
       "attachments": [
         {
           "item": "holographic-sight",
@@ -394,7 +385,6 @@
     {
       "weight": 0.8,
       "item": "p90",
-      "spare": [100, 200],
       "attachments": [
         {
           "item": "holographic-sight",
@@ -431,7 +421,6 @@
     {
       "weight": 0.5,
       "item": "vss",
-      "spare": [60, 120],
       "attachments": [
         {
           "item": "scope-4x",
@@ -440,10 +429,6 @@
         {
           "item": "red-dot",
           "chance": 0.3
-        },
-        {
-          "item": "as-val-mag",
-          "chance": 0.4
         },
         {
           "item": "harrow-6x-scope",
@@ -466,6 +451,13 @@
       ]
     }
   ],
+  "spares": {
+    "auto": [90, 150],
+    "sniper": [20, 40],
+    "semi": [24, 48],
+    "autoPistol": [40, 80],
+    "byLevel": [1, 1, 0.8, 0.6, 0.4, 0.25]
+  },
   "helmets": [
     {
       "weight": 1,

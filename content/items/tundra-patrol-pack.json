@@ -1,9 +1,10 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "tundra-patrol-pack",
   "name": "Tundra patrol pack",
   "type": "container",
   "size": [4, 4],
+  "rolled": [3, 2],
   "value": 18500,
   "weight": 2,
   "rarity": "epic",
@@ -24,6 +25,81 @@
         "color": "#5b6470"
       },
       { "type": "box", "pos": [0, 1.064, 0.325], "size": [0.217, 0.138, 0.059], "color": "#5b6470" }
+    ]
+  },
+  "rolledModel": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.109, 0],
+        "roll": 90,
+        "radius": 0.109,
+        "height": 0.44,
+        "sides": 12,
+        "color": "#414850",
+        "name": "roll"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.222, 0.109, 0],
+        "roll": 90,
+        "radius": 0.072,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#33383e",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.222, 0.109, 0],
+        "roll": 90,
+        "radius": 0.072,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#33383e",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.123, 0.109, 0],
+        "roll": 90,
+        "radius": 0.115,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#5b6470",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [-0.123, 0.109, -0.117],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#1d2024",
+        "name": "buckle"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.123, 0.109, 0],
+        "roll": 90,
+        "radius": 0.115,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#5b6470",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [0.123, 0.109, -0.117],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#1d2024",
+        "name": "buckle"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.23, 0],
+        "size": [0.09, 0.014, 0.024],
+        "color": "#5b6470",
+        "name": "handle"
+      }
     ]
   }
 }

@@ -1,27 +1,19 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "sapper-assault-pack",
   "name": "Sapper assault pack",
   "type": "container",
   "size": [3, 4],
+  "rolled": [3, 2],
   "value": 19500,
-  "weight": 2.0,
+  "weight": 2,
   "rarity": "epic",
   "slot": "backpack",
   "grid": [4, 6],
   "sections": [
-    {
-      "at": [0, 0],
-      "size": [4, 4]
-    },
-    {
-      "at": [0, 4],
-      "size": [2, 2]
-    },
-    {
-      "at": [2, 4],
-      "size": [2, 2]
-    }
+    { "at": [0, 0], "size": [4, 4] },
+    { "at": [0, 4], "size": [2, 2] },
+    { "at": [2, 4], "size": [2, 2] }
   ],
   "model": {
     "parts": [
@@ -37,11 +29,81 @@
         "size": [0.276, 0.059, 0.158],
         "color": "#4b5340"
       },
+      { "type": "box", "pos": [0, 1.064, 0.325], "size": [0.217, 0.138, 0.059], "color": "#4b5340" }
+    ]
+  },
+  "rolledModel": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.098, 0],
+        "roll": 90,
+        "radius": 0.098,
+        "height": 0.404,
+        "sides": 12,
+        "color": "#363b2e",
+        "name": "roll"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.204, 0.098, 0],
+        "roll": 90,
+        "radius": 0.065,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#2a2e24",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.204, 0.098, 0],
+        "roll": 90,
+        "radius": 0.065,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#2a2e24",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.113, 0.098, 0],
+        "roll": 90,
+        "radius": 0.104,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#4b5340",
+        "name": "strap"
+      },
       {
         "type": "box",
-        "pos": [0, 1.064, 0.325],
-        "size": [0.217, 0.138, 0.059],
-        "color": "#4b5340"
+        "pos": [-0.113, 0.098, -0.106],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#181b15",
+        "name": "buckle"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.113, 0.098, 0],
+        "roll": 90,
+        "radius": 0.104,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#4b5340",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [0.113, 0.098, -0.106],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#181b15",
+        "name": "buckle"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.208, 0],
+        "size": [0.09, 0.014, 0.024],
+        "color": "#4b5340",
+        "name": "handle"
       }
     ]
   }

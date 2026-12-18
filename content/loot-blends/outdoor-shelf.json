@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "outdoor-shelf",
+  "name": "Outdoor shelf",
+  "about": "A hunting and outdoor store's shelves: camping kit, trail food, now and then a vest or a rig.",
+  "mix": {
+    "tables": {
+      "personal-kit": 1,
+      "groceries": 0.4,
+      "rigs": 0.3
+    },
+    "each": true
+  }
+}

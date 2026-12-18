@@ -375,7 +375,7 @@ export function actionCheck(
     const share = i / ACTION_SAMPLES;
     pose.reset();
     pose.update();
-    sampleAction(action, share, 2, held.frame);
+    sampleAction(action, share, held.frame);
     holdGun(pose, hold, gun, layer, held);
     pose.update();
     out.right = Math.max(
@@ -389,7 +389,7 @@ export function actionCheck(
     }
     // The magazine changing hands (in the gun to the hand and back) mustn't jump.
     const state = held.frame.mag;
-    if (gun.mag && state !== 'hidden' && state !== 'drop') {
+    if (gun.mag && state !== 'hidden') {
       mag
         .fromArray(gun.magGrip)
         .applyMatrix4(m.fromArray(pose.ownMagazine ? pose.magazine : pose.weapon));

@@ -1,6 +1,5 @@
 import {
   MAX_BUY,
-  VENDOR,
   VENDOR_LEVELS,
   barterCost,
   buyPrice,
@@ -23,8 +22,9 @@ import {
 } from '@mes/shared';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { itemPortrait } from '../render/item-portrait';
-import { ItemDetails } from './item-details';
-import { Empty, ItemCard, Money, Tools, TopBar, type PageBar } from './kit';
+import { ItemDetails, type PlayerView } from './item-details';
+import { ROMAN } from './kit/parts';
+import { Button, Empty, ItemCard, Money, Tools, TopBar, type PageBar } from './kit';
 import { formatMoney } from './money';
 import { TraderQuests, vendorQuestCounts } from './quests-page';
 import { colorOf } from './raid-screen';
@@ -51,9 +51,6 @@ const SORTS: readonly [Sort, string][] = [
 
 type Tab = 'shop' | 'quests';
 
-/** Level numbers as Tarkov writes loyalty levels. */
-export const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-
 export function VendorsPage({
   vendors,
   items,
@@ -66,6 +63,9 @@ export function VendorsPage({
   onAccept,
   onHandOver,
   onComplete,
+  start,
+  filter,
+  player,
 }: {
   vendors: readonly VendorDef[];
   items: ItemDb;
@@ -80,9 +80,21 @@ export function VendorsPage({
   onAccept: (q: QuestDef) => Promise<void>;
   onHandOver: (q: QuestDef, objective: string) => Promise<void>;
   onComplete: (q: QuestDef) => Promise<void>;
+  /** Opens on a vendor's offer with its details (an item's Usage or Source barter). */
+  start?: { vendor: string; offer: number } | null | undefined;
+  /**
+   * Opens on what every vendor offers of a set of items (a gun's rounds while the market
+   * is locked), named by its label, in the hub's place until cleared.
+   */
+  filter?: { ids: readonly string[]; label: string } | null | undefined;
+  /** The player, for an offer's Usage and Source. */
+  player?: PlayerView | undefined;
 }): ReactNode {
   // The vendor open, by id; null is the hub.
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(start?.vendor ?? null);
+  // The offer a vendor opens on: from `start`, or one picked from the filtered view.
+  const [opening, setOpening] = useState(start ?? null);
+  const [within, setWithin] = useState(filter ?? null);
   const [tab, setTab] = useState<Tab>('shop');
   // The time, for a rotating vendor's stock and its countdown.
   const [now, setNow] = useState(() => Date.now());
@@ -108,6 +120,53 @@ export function VendorsPage({
   };
   const known = (v: VendorDef): boolean => vendorKnown(profile, v);
   const vendor = vendors.find((v) => v.id === open && known(v));
+
+  if (!vendor && within) {
+    const ids = new Set(within.ids);
+    const shown = vendors.filter((v) => known(v) && v.sells.some((o) => ids.has(o.item)));
+    return (
+      <div className="raid stash vendors traders" role="dialog" aria-label="Vendors">
+        <TopBar title="Vendors" onBack={onBack} current="vendors" {...bar} />
+        {notice && <p className="menu-notice">{notice}</p>}
+        <div className="vendors-within">
+          <h2>{within.label}</h2>
+          <Button onClick={() => setWithin(null)}>All vendors</Button>
+        </div>
+        {shown.length ? (
+          shown.map((v) => {
+            const lvl = vendorLevel(v, standingOf(profile, v.id));
+            return (
+              <section key={v.id} className="vendors-within-vendor">
+                <h3>{v.name}</h3>
+                <ul className="vendors-grid">
+                  {v.sells.map((o, i) =>
+                    ids.has(o.item) ? (
+                      <OfferCard
+                        key={i}
+                        items={items}
+                        vendor={v}
+                        offer={o}
+                        item={newStashItem(items, o)}
+                        level={lvl}
+                        profile={profile}
+                        onClick={() => {
+                          setOpening({ vendor: v.id, offer: i });
+                          setTab('shop');
+                          setOpen(v.id);
+                        }}
+                      />
+                    ) : null,
+                  )}
+                </ul>
+              </section>
+            );
+          })
+        ) : (
+          <Empty>No vendor you know sells these.</Empty>
+        )}
+      </div>
+    );
+  }
 
   if (!vendor) {
     return (
@@ -241,6 +300,8 @@ export function VendorsPage({
               profile={profile}
               level={level}
               now={now}
+              start={opening?.vendor === vendor.id ? opening.offer : undefined}
+              player={player}
               onBuy={(offer, times) => onBuy(vendor, offer, times)}
             />
           ) : (
@@ -424,6 +485,8 @@ function TraderShop({
   profile,
   level,
   now,
+  start,
+  player,
   onBuy,
 }: {
   vendor: VendorDef;
@@ -432,9 +495,12 @@ function TraderShop({
   profile: ProfileResponse['profile'];
   level: number;
   now: number;
+  /** The offer to open on. */
+  start?: number | undefined;
+  player?: PlayerView | undefined;
   onBuy: (offer: number, times: number) => Promise<void>;
 }): ReactNode {
-  const [inspecting, setInspecting] = useState<number | null>(null);
+  const [inspecting, setInspecting] = useState<number | null>(start ?? null);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category>('all');
   const [sort, setSort] = useState<Sort>('level');
@@ -491,12 +557,6 @@ function TraderShop({
         ))}
       </ul>
       {!offers.length && <Empty>Nothing here matches.</Empty>}
-      <p className="raid-note">
-        Bought items go into your stash. A barter takes its items from your stash pages (never your
-        worn gear) in place of money. Buying, trading and doing a vendor's quests raise your level
-        with it. To sell, open the stash, select an item and press Sell: vendors pay{' '}
-        {Math.round(VENDOR.sellShare * 100)}% of its value, less if it's worn or used.
-      </p>
       {inspecting !== null && vendor.sells[inspecting] && (
         <OfferDetails
           key={`${vendor.id}:${inspecting}`}
@@ -507,6 +567,7 @@ function TraderShop({
           item={goods[inspecting]!}
           level={level}
           profile={profile}
+          player={player}
           onBuy={(times) => onBuy(inspecting, times)}
           onClose={() => setInspecting(null)}
         />
@@ -611,6 +672,7 @@ function OfferDetails({
   item,
   level,
   profile,
+  player,
   onBuy,
   onClose,
 }: {
@@ -621,6 +683,7 @@ function OfferDetails({
   item: Item;
   level: number;
   profile: ProfileResponse['profile'];
+  player?: PlayerView | undefined;
   onBuy: (times: number) => Promise<void>;
   onClose: () => void;
 }): ReactNode {
@@ -670,6 +733,7 @@ function OfferDetails({
       item={item}
       quests={quests}
       buyFor={barter ? undefined : each}
+      player={player}
       onClose={onClose}
       actions={
         need > level ? (

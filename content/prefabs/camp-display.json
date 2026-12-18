@@ -1,0 +1,142 @@
+{
+  "formatVersion": 3,
+  "id": "camp-display",
+  "name": "Camp display",
+  "tags": ["store", "leisure"],
+  "colors": {
+    "mat": "#5f6650",
+    "frame": "#2f3336",
+    "sling": "#3f5a6a",
+    "sling2": "#7a2e2a",
+    "cooler": "#c9cdd0",
+    "lid": "#3f6f9f",
+    "lantern": "#f2ecd0",
+    "stone": "#8a8478"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.4, 0.06, 1.8],
+      "color": "mat"
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.38, 0.01],
+      "size": [0.56, 0.06, 0.42],
+      "color": "sling"
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.44, -0.21],
+      "size": [0.56, 0.51, 0.06],
+      "color": "sling",
+      "lean": [0, -0.1]
+    },
+    {
+      "type": "box",
+      "pos": [-0.88, 0.06, 0.01],
+      "size": [0.04, 0.36, 0.46],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.32, 0.06, 0.01],
+      "size": [0.04, 0.36, 0.46],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.38, 0.01],
+      "size": [0.56, 0.06, 0.42],
+      "color": "sling2"
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.44, -0.21],
+      "size": [0.56, 0.51, 0.06],
+      "color": "sling2",
+      "lean": [0, -0.1]
+    },
+    {
+      "type": "box",
+      "pos": [0.32, 0.06, 0.01],
+      "size": [0.04, 0.36, 0.46],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.88, 0.06, 0.01],
+      "size": [0.04, 0.36, 0.46],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, 0.625],
+      "size": [0.6, 0.4, 0.35],
+      "color": "cooler"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.46, 0.625],
+      "size": [0.62, 0.06, 0.37],
+      "color": "lid",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.12, 0.52, 0.62],
+      "radius": 0.06,
+      "height": 0.2,
+      "sides": 8,
+      "color": "lantern",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, -0.15],
+      "size": [0.14, 0.1, 0.12],
+      "color": "stone",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.06, -0.3],
+      "size": [0.14, 0.1, 0.12],
+      "color": "stone",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.06, -0.6],
+      "size": [0.14, 0.1, 0.12],
+      "color": "stone",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, -0.75],
+      "size": [0.14, 0.1, 0.12],
+      "color": "stone",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.06, -0.6],
+      "size": [0.14, 0.1, 0.12],
+      "color": "stone",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.06, -0.3],
+      "size": [0.14, 0.1, 0.12],
+      "color": "stone",
+      "collide": false
+    }
+  ]
+}

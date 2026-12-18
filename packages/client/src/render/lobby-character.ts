@@ -4,8 +4,8 @@ import { DEFAULT_OUTFIT, loadCharacter } from './character';
 import { CharacterBody, CharacterRig } from './character-body';
 import { wantsOwnBody, type GameBody } from './game-body';
 import { OwnBody } from './own-body';
-import { setSceneLight } from './material';
-import { lightOf } from './shade';
+import { lightUniforms, setLightUniforms, setSceneLight } from './material';
+import { lightOf, type Light } from './shade';
 
 /*
  * The main menu's character (2026-11-09): you, in the gear you're wearing, standing on a
@@ -70,13 +70,14 @@ const SILHOUETTE = new THREE.MeshBasicMaterial({ color: 0x080b0d });
 /**
  * The lobby's own light (the user's call, 2026-12-16: the figure read flat): a warm key
  * from high on the camera's left and in front, a cool fill from the sky, more contrast than
- * the studio's, so the gear's planes read. Fixed in the world, so turning the figure turns
- * its faces through the light.
+ * the studio's, so the gear's planes read. It turns with your figure, as a photo studio's
+ * does (the user's call, CS-7), so turning it never puts its front in shade: this is its
+ * direction at rest (REST_TURN).
  */
-const LOBBY_LIGHT = lightOf({
+export const LOBBY_LIGHT = lightOf({
   azimuth: -45,
-  elevation: 40,
-  strength: 0.68,
+  elevation: 58,
+  strength: 0.58,
   sun: '#ffe6c4',
   sky: '#c6d2e4',
 });
@@ -210,6 +211,17 @@ export class LobbyCharacter {
   private raf = 0;
   private last = 0;
   private turn = REST_TURN;
+  /**
+   * Your figure's own light, the lobby's turned with it, and the turn it was last set for.
+   * Everyone else's figure keeps the scene's, set once: theirs never turn.
+   */
+  private readonly light: Light = {
+    dir: [...LOBBY_LIGHT.dir],
+    sun: LOBBY_LIGHT.sun,
+    sky: LOBBY_LIGHT.sky,
+  };
+  private readonly ownLight = lightUniforms(LOBBY_LIGHT);
+  private lightTurn = NaN;
   private spin = 0;
   private dragX: number | null = null;
   private idleFor = 0;
@@ -260,7 +272,7 @@ export class LobbyCharacter {
     if (c === this.character && outfit === this.outfit) return;
     this.character = c;
     this.outfit = outfit;
-    void this.makeBody(c, outfit).then((body) => {
+    void this.makeBody(c, outfit, true).then((body) => {
       if (this.disposed || this.character !== c) return body.dispose();
       if (this.body) {
         this.turntable.remove(this.body.root);
@@ -327,9 +339,9 @@ export class LobbyCharacter {
   }
 
   // Ours (the default, CH-5c); the pack's with ?body=pack for comparing.
-  private makeBody(c: Character, outfit: Outfit): Promise<GameBody> {
+  private makeBody(c: Character, outfit: Outfit, yours = false): Promise<GameBody> {
     return wantsOwnBody()
-      ? Promise.resolve(new OwnBody(outfit, c))
+      ? Promise.resolve(new OwnBody(outfit, c, true, yours ? this.ownLight : undefined))
       : lobbyRig().then((rig) => new CharacterBody(rig, outfit, c));
   }
 
@@ -363,9 +375,26 @@ export class LobbyCharacter {
   }
 
   private readonly onDown = (e: PointerEvent): void => {
+    // Only your figure turns: a press nearer anyone else's starts nothing.
+    if (!this.nearestYours(e.clientX)) return;
     this.dragX = e.clientX;
     this.spin = 0;
   };
+
+  /** Where a stage point (at chest height) falls across the canvas, -1 to 1. */
+  private readonly onScreen = new THREE.Vector3();
+  private screenX(x: number, z: number): number {
+    return this.onScreen.set(x, 1.2, z).project(this.camera).x;
+  }
+
+  /** Whether a press at this CSS x is nearer your figure than any other's, on screen. */
+  private nearestYours(clientX: number): boolean {
+    const r = this.canvas.getBoundingClientRect();
+    const px = ((clientX - r.left) / r.width) * 2 - 1;
+    const p = this.turntable.position;
+    const mine = Math.abs(px - this.screenX(p.x, p.z));
+    return this.others.every((o) => Math.abs(px - this.screenX(o.x, o.z)) > mine);
+  }
 
   private readonly onMove = (e: PointerEvent): void => {
     if (this.dragX === null) return;
@@ -502,6 +531,18 @@ export class LobbyCharacter {
       }
     }
     this.turntable.rotation.y = this.turn;
+    if (this.turn !== this.lightTurn) {
+      // The light turns about y with the figure, from where it stands at rest.
+      this.lightTurn = this.turn;
+      const a = this.turn - REST_TURN;
+      const [x, y, z] = LOBBY_LIGHT.dir;
+      const c = Math.cos(a);
+      const sn = Math.sin(a);
+      this.light.dir[0] = x * c + z * sn;
+      this.light.dir[1] = y;
+      this.light.dir[2] = -x * sn + z * c;
+      setLightUniforms(this.ownLight, this.light);
+    }
 
     this.frustum.setFromProjectionMatrix(
       this.viewProj.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse),

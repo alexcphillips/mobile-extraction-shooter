@@ -1,9 +1,10 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "cascade-assault-pack",
   "name": "Cascade assault pack",
   "type": "container",
   "size": [3, 3],
+  "rolled": [2, 2],
   "value": 14000,
   "weight": 1.4,
   "rarity": "rare",
@@ -24,6 +25,81 @@
         "color": "#4f5a46"
       },
       { "type": "box", "pos": [0, 1.064, 0.325], "size": [0.217, 0.138, 0.059], "color": "#4f5a46" }
+    ]
+  },
+  "rolledModel": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.084, 0],
+        "roll": 90,
+        "radius": 0.084,
+        "height": 0.356,
+        "sides": 12,
+        "color": "#384032",
+        "name": "roll"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.18, 0.084, 0],
+        "roll": 90,
+        "radius": 0.055,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#2c3227",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.18, 0.084, 0],
+        "roll": 90,
+        "radius": 0.055,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#2c3227",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.1, 0.084, 0],
+        "roll": 90,
+        "radius": 0.09,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#4f5a46",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [-0.1, 0.084, -0.092],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#191d17",
+        "name": "buckle"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.1, 0.084, 0],
+        "roll": 90,
+        "radius": 0.09,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#4f5a46",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [0.1, 0.084, -0.092],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#191d17",
+        "name": "buckle"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.18, 0],
+        "size": [0.09, 0.014, 0.024],
+        "color": "#4f5a46",
+        "name": "handle"
+      }
     ]
   }
 }

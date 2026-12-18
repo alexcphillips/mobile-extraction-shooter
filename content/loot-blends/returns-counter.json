@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "returns-counter",
+  "name": "Returns counter",
+  "about": "A hunting store's returns and repairs: scopes and gadgets tagged to go back.",
+  "mix": {
+    "tables": {
+      "attachments": 1,
+      "electronics": 0.5
+    },
+    "each": true
+  }
+}

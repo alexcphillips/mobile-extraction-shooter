@@ -954,8 +954,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   let screen: RaidScreenHandle | null = null;
   let opening = false;
   let screenOpen = false;
-  // Packing magazines last frame (MG-2): it starts by letting go of a toggled aim.
-  let wasPacking = false;
   // The hand last frame: switching weapons lets go of a toggled aim (2026-11-16).
   let lastHand: string | null = null;
   // What the open screen shows beside your gear (a container or body is searched while open).
@@ -1257,8 +1255,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     input.lean = controls.lean;
     input.jump = controls.jump;
     input.fire = fire;
-    if (!!player.packing && !wasPacking) controls.dropAim();
-    wasPacking = !!player.packing;
     // A new weapon starts at the hip (a lean stays, without aim on lean's aim), and the knife
     // or empty hands can't aim at all (controls.canAim gates every aim, aim on lean too).
     if (lastHand !== null && player.gear.hand !== lastHand) controls.dropAim();
@@ -1266,7 +1262,6 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     controls.canAim = !!held && !noting;
     input.aim = controls.aim && !!held && !noting;
     input.reload = controls.reload;
-    input.quickReload = controls.quickReload;
     input.magCheck = controls.magCheck;
     input.draw = controls.draw ?? (controls.swapPrimary ? otherPrimary(player.gear) : null);
     input.throw = controls.throw;
@@ -1367,7 +1362,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       if (dead) closeScreen();
       input.moveX = input.moveY = 0;
       input.sprint = input.jump = input.fire = input.aim = input.reload = false;
-      input.quickReload = input.magCheck = false;
+      input.magCheck = false;
       input.throw = false;
     }
     // Jumping lets go of a ladder, and ends sprint lock with it.

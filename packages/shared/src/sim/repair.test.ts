@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { Item } from '../inventory/grid';
-import { REPAIR, maxDurability, repairArmor, repairLossOf, repairable } from './repair';
+import { REPAIR, kitMends, maxDurability, repairArmor, repairPiece, repairable } from './repair';
 import { TEST_ITEMS as items } from './test-items';
-import { armorDef } from '../content/items';
 
-/** The plate (100 durability, repairLoss 0.1) worn down to this much. */
+/** The plate (100 durability) worn down to this much. */
 const plate = (durability: number): Item => ({ item: 'plate', count: 1, durability });
-const kit = (left: number): Item => ({ item: 'repair-kit', count: 1, left });
+/** A kit at REPAIR.efficiency-like wear (0.9): a tenth of what it mends comes off the max. */
+const kit = (left: number): Item => ({ item: 'worn-kit', count: 1, left });
 
-describe('repairs wear down the max', () => {
+describe('repairs wear down the max, by the kit (ID-13)', () => {
   it('mends to a new max: the missing durability times the loss comes off it', () => {
     const a = plate(30);
     const k = kit(200);
@@ -38,13 +38,34 @@ describe('repairs wear down the max', () => {
     expect(k.left).toBeCloseTo(0);
   });
 
-  it('a new piece is at its full max, and armor with no loss never wears', () => {
+  it('a new piece is at its full max, and a kit that keeps all it mends never wears it', () => {
     expect(maxDurability(items, plate(100))).toBe(100);
     const vest: Item = { item: 'vest', count: 1, durability: 10 };
-    repairArmor(items, kit(50), vest);
+    repairArmor(items, { item: 'repair-kit', count: 1, left: 50 }, vest);
     expect(vest.durability).toBe(50);
     expect(vest.max).toBe(50);
-    expect(repairLossOf(armorDef(items, 'vest'))).toBe(0);
-    expect(REPAIR.loss).toBeGreaterThan(0);
+    expect(REPAIR.efficiency).toBeLessThan(1);
+  });
+});
+
+describe('a kit mends one kind (ID-13)', () => {
+  const vestKit = (): Item => ({ item: 'repair-kit', count: 1, left: 50 });
+  const helmetKit = (): Item => ({ item: 'helmet-kit', count: 1, left: 50 });
+
+  it('a vest kit mends body armor and armored rigs, never a helmet or visor', () => {
+    expect(repairable(items, vestKit(), { item: 'vest', count: 1, durability: 10 })).toBe(40);
+    expect(repairable(items, vestKit(), { item: 'plate-rig', count: 1, durability: 10 })).toBe(50);
+    expect(repairable(items, vestKit(), { item: 'helmet', count: 1, durability: 10 })).toBe(0);
+    expect(kitMends(items, vestKit(), { item: 'visor', count: 1 })).toBe(false);
+  });
+
+  it('a helmet kit mends a helmet and the visor fitted to it, never body armor', () => {
+    const visor: Item = { item: 'visor', count: 1, durability: 5 };
+    const helmet: Item = { item: 'helmet', count: 1, durability: 30, fitted: visor };
+    expect(repairable(items, helmetKit(), { item: 'vest', count: 1, durability: 10 })).toBe(0);
+    expect(repairPiece(helmet, true)).toBe(visor);
+    expect(repairPiece(helmet)).toBe(helmet);
+    expect(repairArmor(items, helmetKit(), repairPiece(helmet, true)!)).toBe(15);
+    expect(visor.durability).toBe(20);
   });
 });

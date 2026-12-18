@@ -289,7 +289,7 @@ if (opt.pairs) {
     }
     return [...seen.values()];
   };
-  const armors = models('armor').filter((a) => !ts.carrierOf(items.get(a.id))?.blocksRig);
+  const armors = models('armor').filter((a) => !ts.bodyArmorOf(items.get(a.id))?.blocksRig);
   const rigs = models('rig');
   const packs = opt.backpacks ? models('backpack') : [{ id: null }];
   const name = (m) => (m.same ? `${m.id} (+${m.same})` : m.id);

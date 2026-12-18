@@ -53,7 +53,7 @@ describe('footprints', () => {
     expect(placeAt(items, pack, gun, 0, 1, false)).toBe(true);
   });
 
-  it('a drum needs the row under the gun; the magazine out goes elsewhere', () => {
+  it("a drum needs the row under the gun; the gun's own magazine stays part of it", () => {
     const { pack, act, inPack } = setup();
     const gun = createWeapon(items, 'smg');
     placeAt(items, pack, gun, 0, 0, false); // 3 × 2 at the top left
@@ -70,9 +70,7 @@ describe('footprints', () => {
     expect(act(attach)).toBe(true);
     expect(gun.attachments.magazine).toBe('smg-drum');
     expect(itemSize(items, gun)).toEqual([3, 3]);
-    const out = pack.items.find((g) => g.item.item === 'smg-mag')!;
-    expect(out).toBeDefined();
-    expect(out.x >= 3 || out.y >= 3).toBe(true); // not under the grown gun
+    expect(pack.items.some((g) => g.item.item === 'smg-mag')).toBe(false);
   });
 
   it('a long suppressor grows the gun right, or down when turned', () => {

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 15,
   "id": "riot-helmet",
   "name": "Patrol riot helmet",
   "type": "armor",
@@ -10,7 +10,6 @@
   "slot": "helmet",
   "level": 2,
   "durability": 30,
-  "repairLoss": 0.14,
   "hearing": -0.1,
   "vision": {
     "vignette": 0.2

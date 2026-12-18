@@ -29,7 +29,7 @@ export const WEIGHT = {
   recount: 1,
 } as const;
 
-/** A gun's attachments, its magazine's rounds, a helmet's visor, a carrier's plates and a bag's contents count. */
+/** A gun's attachments, its magazine's rounds, a helmet's visor and a bag's contents count. */
 export function itemWeight(items: ItemDb, item: Item): number {
   let kg = itemDef(items, item.item).weight * item.count;
   if (item.attachments) {
@@ -43,8 +43,6 @@ export function itemWeight(items: ItemDb, item: Item): number {
     kg += item.mag * itemDef(items, item.loaded).weight;
   }
   if (item.fitted) kg += itemWeight(items, item.fitted);
-  if (item.plates?.front) kg += itemWeight(items, item.plates.front);
-  if (item.plates?.back) kg += itemWeight(items, item.plates.back);
   if (item.grid) kg += gridWeight(items, item.grid);
   return kg;
 }

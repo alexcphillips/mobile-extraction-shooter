@@ -143,6 +143,16 @@ const GROUND_SPOTS = [
   // the motor pool's tent: a warehouse robot off a convoy, at the back clear of the crews' kit
   // (the user's call; looting.md)
   ['motorpool-tent-robot', 'warehouse-robotics', 'motorpool-15-army-tent', 204.6, 211.1, 0.05],
+  // the army's field power, set down by the genset: a long shot, as at Port's warehouse, so
+  // the Hangar's power grid is a fair chase on either map
+  [
+    'motorpool-genset-reactor',
+    'reactor-freight',
+    'motorpool-4-container-genset',
+    206.2,
+    216.5,
+    0.03,
+  ],
 ];
 
 export function lootFurniture(nodes) {
@@ -439,6 +449,12 @@ export function calderLoot(nodes, lib, prefabs) {
   L.spot('liquor-f5-bar-counter', 'liquor-f8-loot', blend('bar-back'), { chance: 0.6 });
   L.fill('liquor-loot-stock', each({ bar: 1 }, 0.1));
   L.spots(['liquor-f22-liquor-shelf'], 'bar', { at: [0, 0.2], chance: 0.6, under: 1.3 });
+  // the dear bottles on the top shelf, out of reach of the counter (the same table as the
+  // bottle in Port's captain's cabin), so the Hangar's secure locker is a chase on either map
+  L.spot('liquor-f22-liquor-shelf', 'liquor-f22-fine-wine', 'fine-wine', {
+    at: [-0.8, 0.1],
+    chance: 0.3,
+  });
   L.fill('liquor-loot-bag', blend('personal-bag', 0.12));
   onDesk('liquor-f16-metal-desk', blend('bar-back'));
   L.fill('liquor-f21-office-computer', pc);
@@ -619,6 +635,156 @@ export function calderLoot(nodes, lib, prefabs) {
       chance: 0.5,
     },
   );
+
+  // ---- Hunting store (CA-10): kit, not guns (the army took those); scopes and ammo at the
+  // counters, camping kit and the odd rig on the shelves and racks, the gunsmith's parts.
+  L.spots(
+    [
+      'hunting-f4-pawn-case',
+      'hunting-f5-pawn-case',
+      'hunting-f6-pawn-case',
+      'hunting-f7-pawn-case',
+    ],
+    blend('gun-counter'),
+    { chance: 0.6, under: 1.3 },
+  );
+  L.spots(
+    [
+      'hunting-f11-store-shelf-low',
+      'hunting-f12-store-shelf-low',
+      'hunting-f13-store-shelf-low',
+      'hunting-f23-retail-wall-shelf',
+      'hunting-f24-retail-wall-shelf',
+      'hunting-f42-retail-wall-shelf',
+      'hunting-f41-boot-wall',
+    ],
+    blend('outdoor-shelf'),
+    { chance: 0.5, under: 1.3 },
+  );
+  // its boards are full of stock: what's for the taking stands in front of it
+  L.lean('hunting-f14-store-shelf', 'hunting-f14-store-shelf-loot', blend('outdoor-shelf'), {
+    chance: 0.5,
+  });
+  L.spots(['hunting-f15-camp-display'], blend('outdoor-shelf'), { chance: 0.5 });
+  // the decoys' stand is all ducks: nothing to set loot among
+  // the clothing racks: a vest or a rig among the jackets
+  for (const r of [
+    'hunting-f20-round-rack',
+    'hunting-f21-round-rack',
+    'hunting-f37-round-rack',
+    'hunting-f38-round-rack',
+  ])
+    L.lean(r, `${r}-rig`, 'rigs', { chance: 0.3 });
+  L.spots(
+    ['hunting-f28-bond-shelf', 'hunting-f29-bond-shelf', 'hunting-f30-bond-shelf'],
+    blend('outdoor-shelf'),
+    {
+      chance: 0.4,
+      under: 1.3,
+    },
+  );
+  L.spotLoot('hunting-f1-till-counter', blend('shop-counter'));
+  L.spotLoot('hunting-f34-issue-counter', blend('returns-counter'));
+  L.spots(['hunting-f36-workbench'], blend('repair-bench'), { chance: 0.5, under: 1.3 });
+  // the gunsmith's bench: scopes being fitted, parts in the drawers
+  L.spots(['hunting-f45-workbench'], blend('gunsmith-bench'), {
+    chance: 0.6,
+    under: 1.3,
+  });
+  L.spots(['hunting-f46-repair-bench'], 'attachments', { chance: 0.5, under: 1.3 });
+  L.lean('hunting-f48-hardware-shelf', 'hunting-f48-hardware-shelf-loot', 'attachments', {
+    chance: 0.5,
+    gap: 0.16,
+  });
+  L.fill('hunting-f47-tool-chest', blend('tool-chest'));
+  L.fill('hunting-f51-filing-cabinet', blend('records-cabinet'));
+  L.spotLoot('hunting-f52-folding-table-set', blend('camp-table'));
+  L.fill('hunting-f53-fridge-v2', mix({ groceries: 1 }, { empty: 0.35 }));
+
+  // ---- City museum (CA-10): its worth spread over three floors (the user's call: no one
+  // hot room). Paintings lean against the free walls and the crates, taken down to be packed;
+  // the city's silver and coins in the cases; records where its business was done. No safe.
+  for (const p of [
+    'museum-f53-display-partition',
+    'museum-f56-display-partition',
+    'museum-f94-display-partition',
+    'museum-f97-display-partition',
+  ])
+    for (const side of [1, -1])
+      L.lean(p, `${p}-painting-${side > 0 ? 'n' : 's'}`, 'all-paintings', {
+        side,
+        chance: 0.1,
+        gap: 0.16,
+      });
+  for (const p of [
+    'museum-f39-painting-crate',
+    'museum-f40-painting-crate',
+    'museum-f41-painting-crate',
+    'museum-f42-painting-crate',
+    'museum-f84-painting-crate',
+    'museum-f85-painting-crate',
+  ])
+    L.lean(p, `${p}-painting`, 'all-paintings', { chance: 0.05, gap: 0.16 });
+  L.spots(
+    [
+      'museum-f2-museum-vitrine',
+      'museum-f3-museum-vitrine',
+      'museum-f60-museum-vitrine',
+      'museum-f61-museum-vitrine',
+      'museum-f62-museum-vitrine',
+      'museum-f63-museum-vitrine',
+      'museum-f65-museum-vitrine',
+    ],
+    blend('museum-case'),
+    { chance: 0.3 },
+  );
+  L.spots(
+    [
+      'museum-f64-plan-rack',
+      'museum-f71-metal-shelving',
+      'museum-f72-metal-shelving',
+      'museum-f73-metal-shelving',
+    ],
+    'documents',
+    {
+      chance: 0.3,
+      under: 1.3,
+    },
+  );
+  L.spots(
+    ['museum-f81-bond-shelf', 'museum-f82-bond-shelf', 'museum-f83-bond-shelf'],
+    'craftwork',
+    {
+      chance: 0.3,
+      under: 1.3,
+    },
+  );
+  L.spots(['museum-f76-lab-bench', 'museum-f77-lab-bench'], 'craftwork-fine', {
+    chance: 0.1,
+    under: 1.3,
+  });
+  L.spots(['museum-f69-bookcase-tall', 'museum-f117-bookcase-tall'], 'documents', {
+    chance: 0.4,
+    under: 1.3,
+  });
+  L.spots(['museum-f35-store-shelf-low', 'museum-f36-store-shelf-low'], 'craftwork', {
+    chance: 0.4,
+    under: 1.3,
+  });
+  L.spotLoot('museum-f13-reception-desk', blend('service-counter'));
+  L.spotLoot('museum-f34-till-counter', blend('shop-counter'));
+  L.spotLoot('museum-f26-monitor-desk', blend('office-desk'));
+  L.fill(['museum-f29-metal-cabinet', 'museum-f80-metal-cabinet'], blend('office-desk', 0.2));
+  L.fill('museum-f43-freight-crate', blend('museum-crate', 0.3));
+  L.spotLoot('museum-f67-desk', blend('office-desk'));
+  L.fill('museum-f74-filing-cabinet', blend('records-cabinet'));
+  L.spotLoot('museum-f111-executive-desk', blend('executive-desk'));
+  // the other cabinets: the staff's own papers; the records are in the archive's one
+  L.fill(
+    ['museum-f70-filing-cabinet', 'museum-f75-filing-cabinet', 'museum-f114-filing-cabinet'],
+    blend('office-desk'),
+  );
+  L.spot('museum-f102-conference-table', 'museum-board-spot', 'documents', { chance: 0.5 });
 
   // ---- The locked rooms' keys.
   key(COMMAND_KEY, ['hotel-f1-reception-desk', 'checkpoint-29-folding-table', 'plaza-desk-2']);

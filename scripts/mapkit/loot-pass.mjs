@@ -252,13 +252,14 @@ export class LootPass {
    * so a leaning item (a painting) stands against it: `side` 1 its front (+z in its own
    * frame), -1 its back; `along` m along it.
    */
-  lean(anchor, id, loot, { side = 1, along = 0, chance, oneOf } = {}) {
+  // gap: how far off the collider's face; more where drawn trim sticks out past it
+  lean(anchor, id, loot, { side = 1, along = 0, gap = 0.08, chance, oneOf } = {}) {
     const { node, list } = this.find(anchor);
     if (node.type !== 'prefab') throw new Error(`loot: '${anchor}' isn't a prefab`);
     const boxes = this.compiled(node.prefab).boxes;
     // its face on that side, then a hair off it, where the picture's back meets it
     const face = Math.max(...boxes.map((b) => side * b.z + b.hz));
-    const z = side * (face + 0.08);
+    const z = side * (face + gap);
     const deg = node.yaw ?? 0;
     const yaw = (deg * Math.PI) / 180;
     const c = Math.cos(yaw);

@@ -7,14 +7,8 @@ import {
   attachmentDef,
   firesRound,
   fitsIn,
-  isMagazine,
   itemDef,
-  magazineFed,
   mountsOn,
-  carrierOf,
-  CARRIER,
-  type PlateSide,
-  roundOf,
   slotsTakenBy,
   stockFolds,
   weaponDef,
@@ -50,6 +44,7 @@ import {
   heldWeapon,
   stow,
   unequip,
+  wearTakesOff,
   type Gear,
   type GearSlot,
 } from './gear';
@@ -57,21 +52,13 @@ import { createRayHit, type CollisionWorld } from '../world/collision-world';
 import { isRevealed, keepSearches, revealed } from './search';
 import { createItem } from './create-item';
 import { dropItem, groundById, type GroundItem } from './ground';
-import {
-  holdsMagazine,
-  packAll,
-  packingTimed,
-  startLoad,
-  startPack,
-  startUnload,
-  stopPacking,
-} from './packing';
 import { cameOffGun } from './raid';
-import { repairable } from './repair';
+import { repairPiece, repairable } from './repair';
 import { eyeHeight, eyeX, eyeZ, type Character, type EntityId, type SimState } from './state';
 import { touchGround, touchLoot } from './touched';
 import {
   attach,
+  builtIn,
   slotFor,
   createWeaponStats,
   detach,
@@ -231,7 +218,9 @@ export type Target = GridSpot | Omit<InSlot, 'item'> | ToGround;
  *   spot in a grid, or with to null into what you carry.
  * - repair (session 13b): starts repairing one of your armor pieces (worn or in a grid)
  *   with a repair kit you carry (pockets, rig or backpack), taking the kit's use time like
- *   a med (see updateMedUse). The stash does it at once, from anywhere (applyStash).
+ *   a med (see updateMedUse). The stash does it at once, from anywhere (applyStash). With
+ *   fitted, the piece is the visor fitted to the helmet named (ID-13); the kit must be the
+ *   kind that mends it (sim/repair.ts).
  * - unload: takes the rounds out of a gun, wherever it is, into what you carry. A
  *   reload in progress stops.
  * - In a raid, what comes off a body's or a container's gun or magazine (an unload, a strip,
@@ -245,14 +234,13 @@ export type Target = GridSpot | Omit<InSlot, 'item'> | ToGround;
  * - strip (2026-11-11, the user's call): unloads a gun and takes off every attachment
  *   (the magazine too) into c's backpack, then rig, then at its feet (between raids, the
  *   stash's pages). Refused if there's nothing to take off.
- * - plate (GZ-4, 2026-11-12): puts a plate (in a grid) into a carrier's slot (`side`, or
- *   the first empty one, else the front), what was there going where the plate was or into
- *   what you carry. Between raids at once; in a raid it takes the carrier's swap time like
- *   a med (MedUse.plate), and the plate must be carried. unplate takes one out, at once.
  * - mount (GZ-5, 2026-11-12): fits a visor or night vision goggles (in a grid) to a helmet
  *   that has the mount, wherever the helmet is; what was fitted goes where the part was,
  *   else into what you carry. unmount takes it off (`part`, as the sender saw it) to a
  *   grid spot, or with to null into what you carry.
+ * - wear (ID-7): between raids only, puts an item from a grid on in `slot`, taking off into
+ *   the stash what's there and whatever it can't be worn with (wearTakesOff). All or
+ *   nothing: refused if what comes off wouldn't all fit on the stash's pages.
  * - fold (WF-1, 2026-11-12): folds or unfolds a gun's stock, if it folds. The gun in c's
  *   hands takes FOLD_TIME to be ready again, as a draw does.
  * A gun lying in a grid grows where it lies (to the right, or down when turned) when a
@@ -275,16 +263,14 @@ export type InventoryAction =
       part: string;
       to: GridSpot | null;
     }
-  | { type: 'repair'; kit: ItemRef; armor: ItemRef }
+  | { type: 'repair'; kit: ItemRef; armor: ItemRef; fitted?: true }
   | { type: 'unload'; gun: ItemRef }
   | { type: 'strip'; gun: ItemRef }
   | { type: 'fold'; gun: ItemRef; folded: boolean }
   | { type: 'mount'; helmet: ItemRef; from: ItemRef }
-  | { type: 'plate'; carrier: ItemRef; from: ItemRef; side?: PlateSide }
-  | { type: 'unplate'; carrier: ItemRef; side: PlateSide; plate: string; to: GridSpot | null }
+  | { type: 'wear'; from: ItemRef; slot: GearSlot }
   | { type: 'unmount'; helmet: ItemRef; part: string; to: GridSpot | null }
-  | { type: 'load'; gun: ItemRef; from: ItemRef }
-  | { type: 'pack'; stop?: boolean };
+  | { type: 'load'; gun: ItemRef; from: ItemRef };
 
 /** An inventory action was applied (ok) or refused. */
 export interface InventoryEvent {
@@ -304,7 +290,7 @@ function actionItem(action: InventoryAction): ItemRef | null {
     case 'move':
     case 'quick':
     case 'mount':
-    case 'plate':
+    case 'wear':
       return action.from;
     case 'rotate':
     case 'split':
@@ -318,12 +304,8 @@ function actionItem(action: InventoryAction): ItemRef | null {
       return action.gun;
     case 'repair':
       return action.armor;
-    case 'unplate':
-      return action.carrier;
     case 'unmount':
       return action.helmet;
-    case 'pack':
-      return null;
   }
 }
 
@@ -579,16 +561,11 @@ export function gridOf(
 }
 
 /**
- * The grid inside a rig or backpack lying in a grid that takes them (a loot container, a
- * stash page, a backpack), following `inside` down as deep as it goes, checked against
- * what the sender saw at each step; with no bag, the grid itself.
+ * A grid, or with `inside` the grid of a bag lying in it: none, as a bag in a grid is
+ * stored, rolled up and empty, and never opens (ID-8; bags-and-rigs.md → Storage).
  */
 export function bagGrid(grid: Grid | null, inside: BagRef | undefined): Grid | null {
-  if (!grid || !inside) return grid;
-  if (!grid.containers && !grid.bags) return null;
-  const bag = grid.items[inside.index]?.item;
-  if (bag?.item !== inside.item || !bag.grid) return null;
-  return bagGrid(bag.grid, inside.inside);
+  return inside ? null : grid;
 }
 
 /**
@@ -735,7 +712,7 @@ function applyAction(ctx: Ctx, action: InventoryAction): boolean {
     case 'detach':
       return detachPart(ctx, action.gun, action.slot, action.part, action.to);
     case 'repair':
-      return startRepair(state, c, items, action.kit, action.armor, world);
+      return startRepair(state, c, items, action.kit, action.armor, world, action.fitted);
     case 'unload':
       return unload(ctx, action.gun);
     case 'strip':
@@ -744,21 +721,12 @@ function applyAction(ctx: Ctx, action: InventoryAction): boolean {
       return fold(ctx, action.gun, action.folded);
     case 'mount':
       return mountPart(ctx, action.helmet, action.from);
-    case 'plate':
-      return startPlate(ctx, action.carrier, action.from, action.side);
-    case 'unplate':
-      return takePlate(ctx, action.carrier, action.side, action.plate, action.to);
+    case 'wear':
+      return wearItem(ctx, action.from, action.slot);
     case 'unmount':
       return unmountPart(ctx, action.helmet, action.part, action.to);
     case 'load':
       return loadGun(state, c, items, action.gun, action.from, stash, world);
-    case 'pack':
-      if (action.stop) {
-        if (!c.packing) return false;
-        stopPacking(c);
-        return true;
-      }
-      return packingTimed(state, c, stash) ? startPack(c, items) : packAll(c, items);
   }
 }
 
@@ -784,23 +752,8 @@ export function loadKind(
 ): 'reload' | 'load' | null {
   const f = find(state, c, gunRef, world);
   const from = find(state, c, fromRef, world);
-  // A loose magazine takes rounds of its caliber, one round type at a time (MG-1).
-  const magDef = f && !f.item.attachments ? itemDef(items, f.item.item) : null;
-  if (f && from && magDef && isMagazine(magDef)) {
-    const round = roundOf(items, from.item.item);
-    if (round?.type !== 'ammo' || round.caliber !== magDef.caliber) return null;
-    const n = f.item.mag ?? 0;
-    if (n >= magDef.capacity || (n > 0 && f.item.loaded !== round.id)) return null;
-    return 'load';
-  }
   const gun = f?.item.attachments ? (f.item as WeaponState) : null;
   if (!gun || !from || !firesRound(items, weaponDef(items, gun.item), from.item.item)) return null;
-  if (magazineFed(weaponDef(items, gun.item))) {
-    // Into the magazine in it, at once; the same rule as a loose one (MG-1).
-    if (gun.attachments.magazine === null) return null;
-    if (gun.mag > 0 && from.item.item !== loadedAmmo(items, gun)) return null;
-    return gun.mag < weaponStats(items, gun, loadStats).magazine ? 'load' : null;
-  }
   const full = gun.mag >= weaponStats(items, gun, loadStats).magazine;
   if (full && from.item.item === loadedAmmo(items, gun)) return null;
   if (instant || gun !== heldWeapon(c)) return 'load';
@@ -826,24 +779,9 @@ export function loadGun(
 ): boolean {
   const kind = loadKind(state, c, items, gunRef, fromRef, instant, world ?? null);
   if (!kind) return false;
-  const target = find(state, c, gunRef, world ?? null)!.item;
-  // Into a magazine, loose or in a gun: a round at a time in a raid (MG-2).
-  if (kind === 'load' && packingTimed(state, c, instant) && holdsMagazine(items, target)) {
-    return startLoad(state, c, items, gunRef, fromRef, world ?? null);
-  }
+  const gun = find(state, c, gunRef, world ?? null)!.item as WeaponState;
   const from = find(state, c, fromRef, world ?? null)!;
   const round = from.item.item;
-  if (!target.attachments) {
-    // A loose magazine (MG-1).
-    const capacity = attachmentDef(items, target.item).capacity!;
-    const n = Math.min(capacity - (target.mag ?? 0), from.item.count);
-    from.item.count -= n;
-    if (from.item.count === 0) takeOut(from);
-    target.mag = (target.mag ?? 0) + n;
-    target.loaded = round;
-    return true;
-  }
-  const gun = target as WeaponState;
   if (kind === 'reload') {
     gun.reloading = weaponStats(items, gun, loadStats).reloadTime;
     gun.reloadWith = round;
@@ -906,11 +844,12 @@ function startRepair(
   kitRef: ItemRef,
   armorRef: ItemRef,
   world: CollisionWorld | null,
+  fitted?: true,
 ): boolean {
   if (!('grid' in kitRef)) return false;
   const grid = CARRIED_NAMES.indexOf(kitRef.grid);
   const kit = grid < 0 ? null : ownItem(c.gear, kitRef);
-  const armor = reachableItem(state, c, armorRef, world);
+  const armor = repairPiece(reachableItem(state, c, armorRef, world), fitted);
   if (!kit || !armor || repairable(items, kit, armor) <= 0) return false;
   const def = itemDef(items, kit.item);
   if (def.type !== 'repair') return false;
@@ -923,6 +862,7 @@ function startRepair(
     left: def.useTime,
     full: def.useTime,
     armor: armorRef,
+    ...(fitted && { fitted }),
   };
   return true;
 }
@@ -946,11 +886,15 @@ function moveTo(ctx: Ctx, from: Found, to: Target): boolean {
   if (!('grid' in to)) return toGround(ctx, from);
   const grid = gridOf(state, c, to, world);
   if (!grid) return false;
+  if (to.grid === 'vault' && noVault(ctx, from.item)) return false;
   if (!to.inside && hidesUnder(ctx, to, grid, from.item)) return false;
-  if (from.at === 'grid') return dropAt(items, from.grid, from.index, grid, to.x, to.y, to.rotated);
-  if (!placeAt(items, grid, from.item, to.x, to.y, to.rotated)) return false;
-  takeOut(from);
-  return true;
+  return bagIn(ctx, from, () => {
+    if (from.at === 'grid')
+      return dropAt(items, from.grid, from.index, grid, to.x, to.y, to.rotated);
+    if (!placeAt(items, grid, from.item, to.x, to.y, to.rotated)) return false;
+    takeOut(from);
+    return true;
+  });
 }
 
 /** Whether dropping an item at a grid spot would land on something not yet searched out. */
@@ -986,6 +930,83 @@ function stowOrDrop(ctx: Ctx, item: Item): void {
 }
 
 /**
+ * A bag going into a grid goes rolled up and empty (ID-8; bags-and-rigs.md → Storage):
+ * `place` puts it there once its contents are out. Your own (worn, or in your grids or
+ * the stash) empties into what you carry, never the vault, or onto the stash's pages
+ * between raids, all or nothing with the bag itself: if anything doesn't fit, nothing
+ * moves. Any other (a body's, one on the ground) leaves its contents where it lay, a loose
+ * pile on the ground still lootable: it never fails for them.
+ */
+function bagIn(ctx: Ctx, from: Found, place: () => boolean): boolean {
+  const bag = from.item.grid;
+  if (!bag?.items.length) return place();
+  const { state, c, items, world } = ctx;
+  const own = ownFound(ctx, from);
+  const contents = bag.items;
+  // Where a looted bag lay, for its pile.
+  const at =
+    from.at === 'ground'
+      ? { ...c, x: from.g.x, y: from.g.y, z: from.g.z }
+      : from.at === 'slot'
+        ? from.ch
+        : c;
+  const into = own
+    ? ctx.stash
+      ? stashPages(ctx)
+      : carriedGrids(c.gear).filter((g) => g !== bag)
+    : [];
+  const undo = snapshot(into, contents);
+  bag.items = [];
+  const back = (): false => {
+    undo();
+    bag.items = contents;
+    return false;
+  };
+  if (own && !contents.every((g) => into.some((grid) => addItem(items, grid, g.item) === 0)))
+    return back();
+  if (!place()) return back();
+  if (!own) for (const g of contents) dropItem(state, at, g.item, world, items);
+  return true;
+}
+
+/** Whether an item stays out of the vault: a bag or rig, even rolled up (ID-8). */
+const noVault = (ctx: Ctx, item: Item): boolean =>
+  itemDef(ctx.items, item.item).type === 'container';
+
+/** Whether a found item is c's own: worn, in c's grids, or anywhere between raids. */
+function ownFound(ctx: Ctx, f: Found): boolean {
+  if (ctx.stash) return true;
+  if (f.at === 'slot') return f.ch === ctx.c;
+  if (f.at === 'ground') return false;
+  return carriedGrids(ctx.c.gear).includes(f.grid) || f.grid === ctx.c.gear.vault;
+}
+
+/** c's pockets, rig and backpack grids, in that order. */
+function carriedGrids(gear: Gear): Grid[] {
+  const out: Grid[] = [];
+  for (let i = 0; i < CARRIED_GRIDS; i++) {
+    const g = carriedGrid(gear, i);
+    if (g) out.push(g);
+  }
+  return out;
+}
+
+/**
+ * Takes a note of grids and loose items, to put them back as they were: each grid's
+ * items and every stack's count (addItem tops stacks up and pushes new ones).
+ */
+function snapshot(grids: readonly Grid[], loose: readonly GridItem[]): () => void {
+  const lists = grids.map((g) => [...g.items]);
+  const counts = [...grids.flatMap((g) => g.items), ...loose].map(
+    (g) => [g.item, g.item.count] as const,
+  );
+  return () => {
+    grids.forEach((g, i) => (g.items = lists[i]!));
+    for (const [item, n] of counts) item.count = n;
+  };
+}
+
+/**
  * Drops an item on a gear slot, swapping with what's there if that fits where it came from.
  * An empty rig or backpack dropped on a slot whose bag has things in it takes them along
  * (the user's call, 2026-11-06; any rig, armored or not, or backpack): see moveContents.
@@ -998,7 +1019,7 @@ function toSlot(ctx: Ctx, from: Found, ch: Character, slot: GearSlot): boolean {
   if (gunToBag(ctx, from, ch, slot)) return true;
   const oldBag = slotOf(ch.gear, slot)?.grid;
   const newBag = from.item.grid;
-  if (!oldBag?.items.length || newBag?.items.length !== 0) return swapSlot(items, from, ch, slot);
+  if (!oldBag?.items.length || newBag?.items.length !== 0) return swapSlot(ctx, from, ch, slot);
   // An empty bag lying in the bag it would replace (at any depth): that bag would end up
   // inside itself.
   const oldItem = slotOf(ch.gear, slot);
@@ -1006,16 +1027,12 @@ function toSlot(ctx: Ctx, from: Found, ch: Character, slot: GearSlot): boolean {
   // What wouldn't fit, tried on copies first, and whether it has somewhere to go.
   const trialOld = copyOf(oldBag);
   moveContents(items, trialOld, copyOf(newBag));
-  const spill = !trialOld.items.length || !ctx.stash || fitsStash(ctx, trialOld.items);
-  if (!spill) {
-    if (!swapSlot(items, from, ch, slot)) return false;
-    moveContents(items, oldBag, newBag);
-    return true;
-  }
+  // Between raids what the new bag can't take goes to the stash: with no room, nothing moves.
+  if (trialOld.items.length && ctx.stash && !fitsStash(ctx, trialOld.items)) return false;
   // The old bag goes empty, so it may go wherever an empty one can (into a backpack too).
   const contents = oldBag.items;
   oldBag.items = [];
-  const swapped = swapSlot(items, from, ch, slot);
+  const swapped = swapSlot(ctx, from, ch, slot);
   oldBag.items = contents;
   if (!swapped) return false;
   moveContents(items, oldBag, newBag);
@@ -1079,7 +1096,8 @@ function moveContents(items: ItemDb, from: Grid, to: Grid): void {
   from.items = left.filter((g) => addItem(items, to, g.item) > 0);
 }
 
-function swapSlot(items: ItemDb, from: Found, ch: Character, slot: GearSlot): boolean {
+function swapSlot(ctx: Ctx, from: Found, ch: Character, slot: GearSlot): boolean {
+  const { items } = ctx;
   if (from.at === 'slot' && from.ch === ch && from.slot === slot) return false;
   if (!fitsSlot(items, slot, from.item)) return false;
   // Body armor and an armored rig never go on together (2026-11-11).
@@ -1105,20 +1123,24 @@ function swapSlot(items: ItemDb, from: Found, ch: Character, slot: GearSlot): bo
     equip(from.ch, items, from.slot, old);
     return true;
   }
-  // From a grid: the old item goes where the new one was, or anywhere else in that grid.
-  if (!canHold(items, from.grid, old)) return false;
+  // From a grid: the old item goes where the new one was, or anywhere else in that grid,
+  // emptied first if it's a full bag (bagIn).
+  const grid = from.grid;
   const { x, y, rotated } = from.g;
-  removeAt(from.grid, from.index);
-  const placed =
-    placeAt(items, from.grid, old, x, y, rotated) ||
-    placeAt(items, from.grid, old, x, y, !rotated) ||
-    addItem(items, from.grid, old) === 0;
-  if (!placed) {
-    from.grid.items.splice(from.index, 0, from.g);
-    return false;
-  }
-  equip(ch, items, slot, from.item);
-  return true;
+  return bagIn(ctx, { at: 'slot', ch, slot, item: old }, () => {
+    if (!canHold(items, grid, old)) return false;
+    removeAt(grid, from.index);
+    const placed =
+      placeAt(items, grid, old, x, y, rotated) ||
+      placeAt(items, grid, old, x, y, !rotated) ||
+      addItem(items, grid, old) === 0;
+    if (!placed) {
+      grid.items.splice(from.index, 0, from.g);
+      return false;
+    }
+    equip(ch, items, slot, from.item);
+    return true;
+  });
 }
 
 /** Gun slots in the order a double-tapped gun fills them: a pistol has only the sidearm. */
@@ -1227,12 +1249,20 @@ function quickMove(
   } else {
     for (let i = 0; ch && i < CARRIED_GRIDS; i++) target(carriedGrid(ch.gear, i));
     // Your vault last, once pockets, rig and backpack are full (the user's call, 2026-10-30).
-    if (to.kind === 'self') target(c.gear.vault);
+    if (to.kind === 'self' && !noVault(ctx, from.item)) target(c.gear.vault);
   }
-  for (const grid of targets) if (left > 0) left = addItem(items, grid, moving);
-  // No free spot anywhere: shift one section's items to make room, in the same order
-  // (placeByShifting; the user's call, 2026-12-04). Never a sort when it already fits.
-  if (left > 0 && targets.some((grid) => placeByShifting(items, grid, moving))) left = 0;
+  const fill = (): void => {
+    for (const grid of targets) if (left > 0) left = addItem(items, grid, moving);
+    // No free spot anywhere: shift one section's items to make room, in the same order
+    // (placeByShifting; the user's call, 2026-12-04). Never a sort when it already fits.
+    if (left > 0 && targets.some((grid) => placeByShifting(items, grid, moving))) left = 0;
+  };
+  // A full bag goes in emptied (bagIn), its contents first where they're yours.
+  if (whole && from.item.grid?.items.length) {
+    if (bagIn(ctx, from, () => (fill(), left === 0 && (takeOut(from), true)))) return true;
+    return !ctx.stash && swap();
+  }
+  fill();
   if (!whole) from.item.count -= before - left;
   else if (left === 0) takeOut(from);
   if (left === before && !ctx.stash) return swap();
@@ -1288,85 +1318,91 @@ function roomAs(
   });
 }
 
-/** Where a plate dropped on a carrier goes (GZ-4): the side asked for, the first empty, or the front. */
-export function plateSide(items: ItemDb, carrier: Item, side?: PlateSide): PlateSide | null {
-  const slots = carrierOf(itemDef(items, carrier.item))?.plates ?? [];
-  if (side) return slots.includes(side) ? side : null;
-  return slots.find((s) => !carrier.plates?.[s]) ?? slots[0] ?? null;
-}
-
-/** Puts a plate in (see plate in InventoryAction): at once between raids, else timed. */
-function startPlate(ctx: Ctx, carrierRef: ItemRef, fromRef: ItemRef, want?: PlateSide): boolean {
-  const { state, c, items, world } = ctx;
-  const carrier = find(state, c, carrierRef, world);
-  const from = find(state, c, fromRef, world);
-  if (!carrier || from?.at !== 'grid' || itemDef(items, from.item.item).type !== 'plate')
-    return false;
-  const side = plateSide(items, carrier.item, want);
-  if (!side) return false;
-  if (ctx.stash) {
-    insertPlate(state, c, items, carrier.item, side, from.grid, from.index, ctx.world);
-    return true;
-  }
-  // In a raid, from what you carry, and it takes time (canceled like a med's).
-  for (let i = 0; i < CARRIED_GRIDS; i++) {
-    if (carriedGrid(c.gear, i) !== from.grid) continue;
-    const time = carrierOf(itemDef(items, carrier.item.item))?.swapTime ?? CARRIER.swapTime;
-    c.using = {
-      grid: i,
-      index: from.index,
-      item: from.item.item,
-      left: time,
-      full: time,
-      plate: { carrier: carrierRef, side },
-    };
-    return true;
-  }
-  return false;
-}
-
+/** Puts an item on, what comes off going to the stash (see wear in InventoryAction). */
 /**
- * Moves the plate at grid[index] into a carrier's side (GZ-4): the one there goes where
- * it was, else into what c carries, else at its feet.
+ * Whether wearing the item at `fromRef` in `slot` would work in the stash now (ID-7, the
+ * item panel's Equip and Swap): it's in a grid, fits the slot, and everything that comes
+ * off it (wearTakesOff) has room in the stash, counting the cells it leaves.
  */
-export function insertPlate(
+export function canWear(
   state: SimState,
   c: Character,
   items: ItemDb,
-  carrier: Item,
-  side: PlateSide,
-  grid: Grid,
-  index: number,
-  world?: CollisionWorld | null,
-): void {
-  const g = grid.items[index];
-  if (!g || itemDef(items, g.item.item).type !== 'plate') return;
-  removeAt(grid, index);
-  const old = carrier.plates?.[side];
-  carrier.plates = { ...carrier.plates, [side]: g.item };
-  if (!old) return;
-  if (placeAt(items, grid, old, g.x, g.y, g.rotated) || addItem(items, grid, old) === 0) return;
-  if (stow(c, items, old) > 0) dropItem(state, c, old, world, items);
+  fromRef: ItemRef,
+  slot: GearSlot,
+): boolean {
+  return wearCheck({ state, c, items, world: null, stash: true }, fromRef, slot) !== null;
 }
 
-/** Takes a plate out (see unplate in InventoryAction). */
-function takePlate(
+/**
+ * Whether what's worn in a slot can go to the stash between raids: rolled and empty, its
+ * contents beside it (bags-and-rigs.md → Storage). The panel's Unequip asks it.
+ */
+export function canTakeOff(state: SimState, c: Character, items: ItemDb, slot: GearSlot): boolean {
+  const item = (c.gear as unknown as Record<GearSlot, Item | null>)[slot];
+  if (!item) return false;
+  const ctx: Ctx = { state, c, items, world: null, stash: true };
+  const left: GridItem[] = [...(item.grid?.items ?? [])];
+  left.push({
+    x: 0,
+    y: 0,
+    rotated: false,
+    item: item.grid ? { ...item, grid: { ...item.grid, items: [] } } : item,
+  });
+  return fitsStash(ctx, left);
+}
+
+/** canWear's check: the item found and the slots that come off, or null if it can't. */
+function wearCheck(
   ctx: Ctx,
-  carrierRef: ItemRef,
-  side: PlateSide,
-  plate: string,
-  to: GridSpot | null,
-): boolean {
+  fromRef: ItemRef,
+  slot: GearSlot,
+): { from: Found; off: GearSlot[] } | null {
   const { state, c, items, world } = ctx;
-  const carrier = find(state, c, carrierRef, world);
-  const p = carrier?.item.plates?.[side];
-  if (!carrier || p?.item !== plate) return false;
-  if (to) {
-    const grid = gridOf(state, c, to, world);
-    if (!grid || !placeAt(items, grid, p, to.x, to.y, to.rotated)) return false;
-  } else stowOrDrop(ctx, p);
-  delete carrier.item.plates![side];
-  if (!Object.keys(carrier.item.plates!).length) delete carrier.item.plates;
+  if (!ctx.stash) return null;
+  const from = find(state, c, fromRef, world);
+  if (from?.at !== 'grid' || !fitsSlot(items, slot, from.item)) return null;
+  const off = wearTakesOff(items, c.gear, slot, from.item);
+  const gear = c.gear as unknown as Record<GearSlot, Item | null>;
+  // Tried with the new item's cells free, as it leaves them; a bag coming off goes in
+  // rolled and empty, its contents beside it (ID-8). A bag swapped for one in its own slot
+  // fills the new one first (ID-9; bags-and-rigs.md → Buttons), so only the rest needs room.
+  const into = from.item.grid && copyOf(from.item.grid);
+  const left: GridItem[] = [];
+  for (const s of off) {
+    const item = gear[s]!;
+    for (const g of item.grid?.items ?? []) {
+      const rest = copyOf(g.item);
+      if (s === slot && into && addItem(items, into, rest) === 0) continue;
+      left.push({ ...g, item: rest });
+    }
+    left.push({
+      x: 0,
+      y: 0,
+      rotated: false,
+      item: item.grid ? { ...item, grid: { ...item.grid, items: [] } } : item,
+    });
+  }
+  from.grid.items.splice(from.index, 1);
+  const fits = fitsStash(ctx, left);
+  from.grid.items.splice(from.index, 0, from.g);
+  return fits ? { from, off } : null;
+}
+
+function wearItem(ctx: Ctx, fromRef: ItemRef, slot: GearSlot): boolean {
+  const { c, items } = ctx;
+  const ok = wearCheck(ctx, fromRef, slot);
+  if (!ok) return false;
+  takeOut(ok.from);
+  const into = ok.from.item.grid;
+  for (const s of ok.off) {
+    const item = unequip(c, s)!;
+    // As wearCheck tried it: into the new bag first, the rest to the stash.
+    for (const g of item.grid?.items.splice(0) ?? [])
+      if (!(s === slot && into && addItem(items, into, g.item) === 0)) addToStash(ctx, g.item);
+    addToStash(ctx, item);
+  }
+  equip(c, items, slot, ok.from.item);
   return true;
 }
 
@@ -1429,25 +1465,14 @@ function attachPart(ctx: Ctx, gunRef: ItemRef, fromRef: ItemRef, toSlot?: Attach
   const slot = slotFor(gun, items, def.id, toSlot);
   if (!slot) return false;
   if (!roomAs(ctx, at, { slot, part: def.id }, from.item)) return false;
-  const old = gun.attachments[slot];
+  // The gun's own magazine is part of it (ID-10): replaced, never handed back.
+  const was = gun.attachments[slot];
+  const old = builtIn(items, was) ? null : was;
   const { grid, index, g } = from;
   removeAt(grid, index);
-  if (isMagazine(def)) {
-    // A magazine goes in with its rounds, and the one out keeps its own (MG-1).
-    const out = old !== null ? partOut(gun, items, 'magazine').part : null;
-    partIn(gun, items, from.item);
-    if (out) {
-      const placed =
-        placeAt(items, grid, out, g.x, g.y, g.rotated) ||
-        placeAt(items, grid, out, g.x, g.y, !g.rotated) ||
-        addItem(items, grid, out) === 0;
-      if (!placed) keepWith(ctx, out, gunRef);
-    }
-    // Into the gun in your hands in a raid, it's out of action for as long as a reload.
-    if (!ctx.stash && at.at === 'slot' && at.ch === c && at.slot === c.gear.hand)
-      c.draw = Math.max(c.draw, weaponStats(items, gun, loadStats).reloadTime);
-    return true;
-  }
+  // A magazine into the gun in your hands in a raid: out of action for as long as a reload.
+  if (slot === 'magazine' && !ctx.stash && at.at === 'slot' && at.ch === c && at.slot === c.gear.hand)
+    c.draw = Math.max(c.draw, weaponStats(items, gun, loadStats).reloadTime);
   // A stock kit takes the foregrip's slot: that foregrip comes off (keepWith).
   clearTaken(ctx, gun, def, gunRef);
   // What was on the gun goes where the new part was, else anywhere in that grid or carried.
@@ -1472,9 +1497,9 @@ function detachPart(
 ): boolean {
   const { state, c, items, world } = ctx;
   const gun = findGun(ctx, gunRef);
-  if (!gun || gun.attachments[slot] !== part) return false;
+  if (!gun || gun.attachments[slot] !== part || builtIn(items, part)) return false;
   const ammo = loadedAmmo(items, gun);
-  // Off first (a magazine takes its rounds with it, MG-1); back on if it can't go there.
+  // Off first; back on if it can't go there.
   const { part: loose, rounds } = partOut(gun, items, slot);
   cameOffGun(c, loose);
   if (to) {
@@ -1514,24 +1539,18 @@ function movePart(ctx: Ctx, from: PartRef, toRef: ItemRef, toSlot?: AttachmentSl
   const a = fa?.item;
   const b = fb?.item;
   if (!fa || !fb || !a || !b || a === b || a.attachments[from.slot] !== from.part) return false;
+  if (builtIn(items, from.part)) return false;
   const def = attachmentDef(items, from.part);
   const slot = slotFor(b, items, def.id, toSlot);
   if (!slot) return false;
-  const old = b.attachments[slot];
+  // The second gun's own magazine stays its own (ID-10): replaced, never moved.
+  const was = b.attachments[slot];
+  const old = builtIn(items, was) ? null : was;
   // What was there swaps onto the first gun if it goes in the slot this came out of.
   const swap =
     old !== null && fitsIn(items, weaponDef(items, a.item), attachmentDef(items, old), from.slot);
   if (!roomAs(ctx, fb, { slot, part: def.id })) return false;
   if (swap && !roomAs(ctx, fa, { slot: from.slot, part: old })) return false;
-  if (isMagazine(def)) {
-    // Magazines move with their rounds (MG-1).
-    const moving = partOut(a, items, from.slot).part;
-    const theirs = old !== null ? partOut(b, items, slot).part : null;
-    partIn(b, items, moving);
-    if (theirs && swap) partIn(a, items, theirs);
-    else if (theirs) keepWith(ctx, cameOffGun(ctx.c, theirs), toRef);
-    return true;
-  }
   // A stock kit swapping onto the first gun takes its foregrip off (AT-7b).
   if (swap) clearTaken(ctx, a, attachmentDef(items, old), from.gun);
   const outA = swap ? attach(a, items, old, from.slot) : detach(a, items, from.slot);
@@ -1544,24 +1563,8 @@ function movePart(ctx: Ctx, from: PartRef, toRef: ItemRef, toSlot?: AttachmentSl
   return true;
 }
 
-/** Empties a gun's or a loose magazine's rounds into what c carries; refused if empty. */
+/** Empties a gun's rounds into what c carries, at once; refused if empty. */
 function unload(ctx: Ctx, gunRef: ItemRef): boolean {
-  const f = find(ctx.state, ctx.c, gunRef, ctx.world);
-  // A magazine, loose or in a gun: a round at a time in a raid (MG-2).
-  if (f && packingTimed(ctx.state, ctx.c, ctx.stash) && holdsMagazine(ctx.items, f.item)) {
-    return startUnload(ctx.state, ctx.c, ctx.items, gunRef, ctx.world);
-  }
-  const mag =
-    f && !f.item.attachments && isMagazine(itemDef(ctx.items, f.item.item)) ? f.item : null;
-  if (mag) {
-    const n = mag.mag ?? 0;
-    const round = mag.loaded;
-    if (n <= 0 || !round) return false;
-    delete mag.mag;
-    delete mag.loaded;
-    stowRounds(ctx, round, n, gunRef);
-    return true;
-  }
   const gun = findGun(ctx, gunRef);
   if (!gun || gun.mag <= 0) return false;
   const n = gun.mag;
@@ -1576,10 +1579,13 @@ function strip(ctx: Ctx, gunRef: ItemRef): boolean {
   const { c, items } = ctx;
   const gun = findGun(ctx, gunRef);
   if (!gun) return false;
-  const slots = ATTACHMENT_SLOTS.filter((s) => gun.attachments[s] !== null);
+  const slots = ATTACHMENT_SLOTS.filter(
+    (s) => gun.attachments[s] !== null && !builtIn(items, gun.attachments[s]),
+  );
   if (!slots.length && gun.mag <= 0) return false;
   const ammo = loadedAmmo(items, gun);
-  if (gun.mag > 0) keepWith(ctx, cameOffGun(c, createItem(items, ammo, gun.mag)), gunRef, bagOrDrop);
+  if (gun.mag > 0)
+    keepWith(ctx, cameOffGun(c, createItem(items, ammo, gun.mag)), gunRef, bagOrDrop);
   gun.mag = 0;
   gun.reloading = 0;
   for (const slot of slots)

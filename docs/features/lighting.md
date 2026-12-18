@@ -34,7 +34,8 @@ How the flat-color world is lit: one sun and a sky per map, which every face is 
 - **Where something stands is sampled once per cell**, a meter across and half a meter tall, so every floor has its own; later samples there are a lookup. A door swinging doesn't change a cell's value.
 - **No darkening without the bake.** Until the map's bake is applied, what moves isn't darkened either, so it never stands dark in a world drawn without shadows.
 - **The darkness goes in the material's color**, not the shader: every character has its own material on the one shared program, so nothing recompiles. Muzzle flashes and other effects stay bright.
-- **Characters and items keep the key light** on top of the sun (props.md → Worn gear): faces turned to the camera's left a little brighter, so facets that differ only left to right still read.
+- **Items keep the key light** on top of the sun (characters have their own, stronger one: below) (props.md → Worn gear): faces turned to the camera's left a little brighter, so facets that differ only left to right still read.
+- **Characters have a harder light than the world** (`CHARACTER_LIGHT`, character-body.md → Look): the same map sun and sky, with the sun split into lit and shaded planes (a soft two-tone step, not a ramp), more sun for less sky, more top-to-bottom difference, the sun warmed and the sky cooled a little, a key from the camera's upper left (so a body's planes read when the sun is behind it; it only lightly darkens what's turned from it, so a body never goes black), the contrast spread round a pivot that keeps overall brightness, and a rim on faces turned edge-on to the camera. Only the character material uses it; guns in view and items on the ground keep the world's formula. It has no CPU twin, since nothing about a character is baked per map.
 
 ## Decisions
 

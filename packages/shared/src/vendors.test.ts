@@ -7,6 +7,7 @@ import { PROFILE, PROFILE_FORMAT, newProfile, overRepaired, type Profile } from 
 import { completeQuest } from './quests';
 import { QUEST_FORMAT } from './content/quests';
 import { createItem } from './sim/create-item';
+import { canTakeOff, canWear } from './sim/looting';
 import { keptItems, markBrought, settleFound } from './sim/raid';
 import type { Character } from './sim/state';
 import { applyStash, openStash, stashOwner } from './stash';
@@ -14,6 +15,7 @@ import { TEST_ITEMS as items } from './sim/test-items';
 import {
   MAX_BUY,
   VENDOR,
+  condition,
   buyOffer,
   buyPrice,
   nextRestock,
@@ -106,18 +108,11 @@ describe('vendors', () => {
       { id: 'scope', count: 1, price: 100 * share },
       { id: rifle.loaded ?? 'round', count: 30, price: 30 * 100 * share },
     ]);
-    // A carrier's plates and a helmet's visor sell with it, each by its own wear.
-    const plate = createItem(items, 'plate-4');
-    plate.durability = 20;
-    expect(sellPrice(items, plate)).toBe(
-      Math.floor(sellPrice(items, createItem(items, 'plate-4')) / 2),
-    );
-    const carrier = createItem(items, 'carrier');
-    delete carrier.plates;
-    const bare = sellPrice(items, carrier);
-    carrier.plates = { front: plate, back: createItem(items, 'plate-4') };
-    expect(sellPrice(items, carrier)).toBe(
-      bare + sellPrice(items, plate) + sellPrice(items, carrier.plates.back!),
+    // Worn armor sells by its wear; a helmet's visor sells with it, by its own.
+    const full = createItem(items, 'full-vest');
+    full.durability = 20;
+    expect(sellPrice(items, full)).toBe(
+      Math.floor(sellPrice(items, createItem(items, 'full-vest')) / 2),
     );
     const helmet = createItem(items, 'full-helmet');
     const visor = createItem(items, 'visor');
@@ -302,6 +297,15 @@ describe('vendors', () => {
   });
 });
 
+describe('armored rig wear', () => {
+  it("takes only the armor's share off an armored rig's condition", () => {
+    const rig = { ...createItem(items, 'plate-rig'), durability: 0 };
+    expect(condition(items, rig)).toBeCloseTo(1 - VENDOR.rigArmorShare);
+    expect(condition(items, { ...rig, durability: 30 })).toBeCloseTo(1 - VENDOR.rigArmorShare / 2);
+    expect(condition(items, { ...rig, durability: 60 })).toBe(1);
+  });
+});
+
 describe('repairs in the stash', () => {
   it('mend at once with a kit from anywhere, and the server can tell honest ones', () => {
     const p = profile();
@@ -338,16 +342,17 @@ describe('repairs in the stash', () => {
     delete unworn.gear.bodyArmor!.max;
     expect(overRepaired(items, worn, unworn)).toBe(true);
   });
-  it("mends armor that isn't worn: on a stash page, or in a bag stored there", () => {
+  it("mends armor that isn't worn: on a stash page", () => {
     const p = profile();
     const vest = createItem(items, 'vest');
     vest.durability = 20;
     addItem(items, p.stash[0]!, vest);
-    const bag = createItem(items, 'backpack');
     const helmet = createItem(items, 'helmet');
     helmet.durability = 10;
-    addItem(items, bag.grid!, helmet);
-    addItem(items, p.stash[0]!, bag);
+    addItem(items, p.stash[0]!, helmet);
+    const plate = createItem(items, 'plate');
+    plate.durability = 80;
+    addItem(items, p.stash[0]!, plate);
     const before = clone(p);
     const s = openStash(p);
     const at = (item: string) => p.stash[0]!.items.findIndex((g) => g.item.item === item);
@@ -361,47 +366,38 @@ describe('repairs in the stash', () => {
       }),
     ).toBe(true);
     expect(vest.durability).toBe(50);
-    // The helmet in the stored backpack takes the other 20.
+    // A vest kit never mends a helmet (ID-13).
     expect(
       applyStash(s, items, {
         type: 'repair',
         kit,
-        armor: {
-          ...page0,
-          inside: { index: at('backpack'), item: 'backpack' },
-          index: 0,
-          item: 'helmet',
-        },
+        armor: { ...page0, index: at('helmet'), item: 'helmet' },
+      }),
+    ).toBe(false);
+    expect(helmet.durability).toBe(10);
+    // The plate takes the other 20.
+    expect(
+      applyStash(s, items, {
+        type: 'repair',
+        kit,
+        armor: { ...page0, index: at('plate'), item: 'plate' },
       }),
     ).toBe(true);
-    expect(helmet.durability).toBe(30);
+    expect(plate.durability).toBe(100);
     expect(countOf(p.stash[0]!, 'repair-kit')).toBe(0);
     expect(overRepaired(items, before, p)).toBe(false);
   });
-  it('taking a visor or a plate off, or putting it on, mends nothing', () => {
+  it('taking a visor off, or putting it on, mends nothing', () => {
     const p = profile();
     const heavy = createItem(items, 'full-helmet');
     heavy.fitted = createItem(items, 'visor');
     heavy.fitted.durability = 8;
     p.gear.helmet = heavy as typeof p.gear.helmet & object;
-    const carrier = createItem(items, 'carrier');
-    carrier.plates = { front: createItem(items, 'plate-4') };
-    p.gear.bodyArmor = carrier as typeof p.gear.bodyArmor & object;
     const before = clone(p);
     const s = openStash(p);
     const helmet = { owner: self, slot: 'helmet', item: 'full-helmet' } as const;
     expect(applyStash(s, items, { type: 'unmount', helmet, part: 'visor', to: null })).toBe(true);
-    expect(
-      applyStash(s, items, {
-        type: 'unplate',
-        carrier: { owner: self, slot: 'bodyArmor', item: 'carrier' },
-        side: 'front',
-        plate: 'plate-4',
-        to: null,
-      }),
-    ).toBe(true);
     expect(p.gear.helmet!.fitted).toBeUndefined();
-    expect(p.gear.bodyArmor!.plates).toBeUndefined();
     expect(overRepaired(items, before, p)).toBe(false);
     expect(overRepaired(items, p, before)).toBe(false);
     // Mending the visor for free is still caught, on the helmet or off it.
@@ -523,5 +519,90 @@ describe('vendor levels', () => {
       ],
     });
     expect(() => checkVendors(new Map([['smith', bad]]), items)).toThrow(/needs less/);
+  });
+});
+
+describe('wear (ID-7: Equip and Swap)', () => {
+  const put = (p: Profile, id: string): void => {
+    expect(addItem(items, p.stash[0]!, createItem(items, id))).toBe(0);
+  };
+  const ref = (p: Profile, id: string) => ({
+    ...page0,
+    index: p.stash[0]!.items.findIndex((g) => g.item.item === id),
+    item: id,
+  });
+
+  it('swaps the worn piece into the stash, and takes off a rig bulky armor shuts out', () => {
+    const p = profile();
+    p.gear.rig = createItem(items, 'rig') as typeof p.gear.rig;
+    // The rig goes in rolled up and empty, what was in it beside it (ID-8).
+    addItem(items, p.gear.rig!.grid, createItem(items, 'bandage'));
+    const bandages = countOf(p.stash[0]!, 'bandage');
+    put(p, 'bulky-vest');
+    const s = openStash(p);
+    expect(canWear(s.sim, s.player, items, ref(p, 'bulky-vest'), 'bodyArmor')).toBe(true);
+    expect(
+      applyStash(s, items, { type: 'wear', from: ref(p, 'bulky-vest'), slot: 'bodyArmor' }),
+    ).toBe(true);
+    expect(p.gear.bodyArmor!.item).toBe('bulky-vest');
+    expect(p.gear.rig).toBeNull();
+    expect(countOf(p.stash[0]!, 'vest')).toBe(1);
+    expect(countOf(p.stash[0]!, 'rig')).toBe(1);
+    expect(countOf(p.stash[0]!, 'bandage')).toBe(bandages + 1);
+    expect(p.stash[0]!.items.find((g) => g.item.item === 'rig')!.item.grid!.items).toEqual([]);
+  });
+
+  it('is all or nothing: refused with no room in the stash for what comes off', () => {
+    // The worn vest and the rig both come off, into only the cells the new one leaves.
+    const p = profile();
+    p.gear.rig = createItem(items, 'rig') as typeof p.gear.rig;
+    p.stash[0]!.items = [];
+    put(p, 'bulky-vest');
+    // Fill every other cell of the page.
+    while (addItem(items, p.stash[0]!, createItem(items, 'watch')) === 0);
+    p.stash = [p.stash[0]!];
+    const before = clone(p);
+    const s = openStash(p);
+    expect(canWear(s.sim, s.player, items, ref(p, 'bulky-vest'), 'bodyArmor')).toBe(false);
+    expect(
+      applyStash(s, items, { type: 'wear', from: ref(p, 'bulky-vest'), slot: 'bodyArmor' }),
+    ).toBe(false);
+    expect(p).toEqual(before);
+  });
+
+  it('swaps a backpack: what was in the old one goes into the new one first (ID-9)', () => {
+    const p = profile();
+    p.gear.backpack = createItem(items, 'day-pack') as typeof p.gear.backpack;
+    addItem(items, p.gear.backpack!.grid, createItem(items, 'watch'));
+    put(p, 'backpack');
+    const watches = countOf(p.stash[0]!, 'watch');
+    const s = openStash(p);
+    expect(canWear(s.sim, s.player, items, ref(p, 'backpack'), 'backpack')).toBe(true);
+    expect(applyStash(s, items, { type: 'wear', from: ref(p, 'backpack'), slot: 'backpack' })).toBe(
+      true,
+    );
+    expect(p.gear.backpack!.item).toBe('backpack');
+    expect(countOf(p.gear.backpack!.grid, 'watch')).toBe(1);
+    expect(countOf(p.stash[0]!, 'watch')).toBe(watches);
+    expect(p.stash[0]!.items.find((g) => g.item.item === 'day-pack')!.item.grid!.items).toEqual([]);
+  });
+
+  it('can take a worn bag off only with room in the stash for it and what it holds', () => {
+    const p = profile();
+    p.gear.backpack = createItem(items, 'backpack') as typeof p.gear.backpack;
+    p.stash = [p.stash[0]!];
+    const page = p.stash[0]!;
+    page.items = [];
+    while (addItem(items, page, createItem(items, 'watch')) === 0);
+    const can = (): boolean => {
+      const s = openStash(p);
+      return canTakeOff(s.sim, s.player, items, 'backpack');
+    };
+    expect(can()).toBe(false);
+    // Free cells from the top until the empty pack, rolled, just fits.
+    while (!can()) page.items.shift();
+    // Something inside it then needs a cell more.
+    addItem(items, p.gear.backpack!.grid, createItem(items, 'watch'));
+    expect(can()).toBe(false);
   });
 });

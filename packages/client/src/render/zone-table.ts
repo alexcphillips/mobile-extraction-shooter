@@ -87,7 +87,7 @@ export function actionArmJoints(
   const { index } = skeleton;
   const pose = new Pose(skeleton);
   const held: HeldAction = { frame: createActionFrame(), gun };
-  sampleAction(action, share, 2, held.frame);
+  sampleAction(action, share, held.frame);
   holdGun(pose, { kind: gun.hold, aim: 0, pitch, tilt: 0, kick: 0 }, gun, layer, held);
   pose.update();
   const v = new THREE.Vector3();
@@ -399,7 +399,7 @@ function actionRows(
     table.actionGuns[def.id] = def.id;
     const kinds: Record<string, number[]> = {};
     for (const kind of gun.fed
-      ? (['reload', 'quick', 'check'] as const)
+      ? (['reload', 'check'] as const)
       : (['loose', 'check'] as const)) {
       const action = actions.find((a) => a.kind === kind && a.hold === gun.hold);
       if (!action) continue;

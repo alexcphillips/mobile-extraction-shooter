@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "museum-case",
+  "name": "Museum case",
+  "about": "A museum's glass case: the city's silver, coins and medals, a fine piece now and then. Loose spots only, set on the case.",
+  "mix": {
+    "tables": {
+      "keepsakes": 1,
+      "craftwork-fine": 0.1
+    },
+    "each": true
+  }
+}

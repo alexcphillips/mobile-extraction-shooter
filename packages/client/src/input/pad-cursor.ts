@@ -401,7 +401,7 @@ class PadCursor {
     }
     const s = this.settings();
     if (s) return this.closeSettings(s);
-    // The details close on Esc, before the page's own Esc (item-details.tsx).
+    // The details close on Esc, before the page's own Esc (item-details/index.tsx).
     if (ctx.close && !document.querySelector('.item-details')) return ctx.close();
     this.key('Escape');
   }

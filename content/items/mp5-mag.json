@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "mp5-mag",
   "name": "MP5-N 30-round magazine",
   "shortName": "MP5-N 30",
@@ -9,6 +9,7 @@
   "weight": 0.15,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "weapons": ["mp5"],
   "capacity": 30,
   "caliber": "9x19",

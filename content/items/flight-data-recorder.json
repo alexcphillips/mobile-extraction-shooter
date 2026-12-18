@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "flight-data-recorder",
   "name": "Flight data recorder",
   "type": "loot",

@@ -1,0 +1,91 @@
+{
+  "formatVersion": 3,
+  "id": "grandfather-clock",
+  "name": "Grandfather clock",
+  "tags": ["home", "office"],
+  "colors": {
+    "wood": "#5a3a24",
+    "dark": "#2e2018",
+    "face": "#ece6d4",
+    "brass": "#b08d45",
+    "hand": "#1e2124"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.48, 0.3, 0.32],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [0.38, 1.2, 0.26],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, 0],
+      "size": [0.48, 0.5, 0.32],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2, 0],
+      "size": [0.54, 0.12, 0.38],
+      "color": "dark",
+      "collide": false,
+      "top": [0.4, 0.3]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.5, 0.135],
+      "size": [0.2, 0.85, 0.01],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.62, 0.147],
+      "radius": 0.06,
+      "height": 0.01,
+      "sides": 10,
+      "color": "brass",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.68, 0.144],
+      "size": [0.02, 0.62, 0.005],
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.745, 0.165],
+      "radius": 0.17,
+      "height": 0.01,
+      "sides": 12,
+      "color": "face",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.75, 0.174],
+      "size": [0.01, 0.13, 0.004],
+      "color": "hand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.045, 1.745, 0.174],
+      "size": [0.09, 0.01, 0.004],
+      "color": "hand",
+      "collide": false
+    }
+  ]
+}

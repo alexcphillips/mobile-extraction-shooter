@@ -11,6 +11,7 @@ import {
 import { HEAD, LEFT_LEG } from './health';
 import { createCharacterHit, raycastCharacters } from './hit-zones';
 import { MOVEMENT } from './movement';
+import { LAYOUT_SPEEDS } from '../content/layouts';
 import {
   createState,
   eyeHeight,
@@ -97,6 +98,11 @@ const FORWARD = input({ moveY: 1 });
 const BACK = input({ moveY: -1 });
 
 describe('walking', () => {
+  it("matches the layout board's walking-time rings", () => {
+    expect(LAYOUT_SPEEDS).toEqual({ walk: MOVEMENT.walkSpeed, sprint: MOVEMENT.sprintSpeed });
+  });
+
+
   it('walks, sprints and crouch-walks at their speeds', () => {
     for (const [inp, speed] of [
       [FORWARD, MOVEMENT.walkSpeed],
@@ -147,7 +153,7 @@ describe('walking', () => {
     expect(c.z).toBeCloseTo(-5 + R);
     expect(c.vz).toBeCloseTo(0);
     // Pushing diagonally into it still moves along it.
-    run(TICK_RATE, input({ moveY: 1, moveX: 1 }));
+    run(TICK_RATE * 2, input({ moveY: 1, moveX: 1 }));
     expect(c.z).toBeCloseTo(-5 + R);
     expect(c.x).toBeGreaterThan(2);
   });
@@ -357,7 +363,7 @@ describe('terrain holes', () => {
     const world = holed({ boxes: [aabb(-2, -3.2, -20, 2, -3, -12)], ramps: [ramp] });
     const { c, run } = setup(world);
     expect(c.y).toBe(0);
-    run(TICK_RATE * 4, FORWARD);
+    run(TICK_RATE * 5, FORWARD);
     expect(c.y).toBe(-3);
     expect(c.z).toBeLessThan(-12);
     expect(c.mode).toBe('ground');
@@ -683,7 +689,7 @@ describe('terrain slopes', () => {
 
   it('walks up a gentle slope', () => {
     const { c, run } = setup(slopeWorld(0.5), -2);
-    run(TICK_RATE * 2, EAST);
+    run(TICK_RATE * 3, EAST);
     expect(c.x).toBeGreaterThan(4);
     expect(c.y).toBeCloseTo(c.x * 0.5, 5);
   });
@@ -857,7 +863,7 @@ describe('deep water (MT-1)', () => {
   it('lets you wade water up to 1.2 m deep, and walk the bed with no water', () => {
     for (const level of [-0.9, undefined]) {
       const { c, run } = setup(river(level), -6, 0);
-      run(TICK_RATE * 4, EAST);
+      run(TICK_RATE * 6, EAST);
       expect(c.x).toBeGreaterThan(4);
     }
   });
@@ -884,7 +890,7 @@ describe('deep water (MT-1)', () => {
   it('lets you cross on a bridge over it', () => {
     const deck = aabb(-6, -0.3, -1, 6, 0.2, 1);
     const { c, run } = setup(river(0, { boxes: [deck] }), -6, 0);
-    run(TICK_RATE * 4, EAST);
+    run(TICK_RATE * 5, EAST);
     // Over the river and off the far end of the deck.
     expect(c.x).toBeGreaterThan(6.5);
     expect(c.y).toBeCloseTo(0);

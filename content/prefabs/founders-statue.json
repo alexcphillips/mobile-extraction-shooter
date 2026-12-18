@@ -1,0 +1,107 @@
+{
+  "formatVersion": 3,
+  "id": "founders-statue",
+  "name": "Founders' statue",
+  "tags": ["street", "office"],
+  "colors": {
+    "stone": "#bdb7aa",
+    "step": "#a49e91",
+    "bronze": "#55604f",
+    "plaque": "#8a7a4c"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2, 0.3, 2],
+      "color": "step"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [1.6, 1.3, 1.6],
+      "color": "stone"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.6, 0],
+      "size": [1.7, 0.1, 1.7],
+      "color": "step",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0.81],
+      "size": [0.8, 0.4, 0.02],
+      "color": "plaque",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.7, 0],
+      "size": [0.6, 1.65, 0.4],
+      "color": "#000000",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [-0.12, 1.7, 0],
+      "size": [0.16, 0.75, 0.2],
+      "color": "bronze",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.12, 1.7, 0.04],
+      "size": [0.16, 0.75, 0.2],
+      "color": "bronze",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.1, 0],
+      "size": [0.58, 0.9, 0.34],
+      "color": "bronze",
+      "collide": false,
+      "top": [0.5, 0.3],
+      "bulge": [0.03, 0.03, 0.06, 0, 0.03, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [0, 3, 0],
+      "size": [0.16, 0.08, 0.14],
+      "color": "bronze",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.08, 0],
+      "size": [0.24, 0.28, 0.26],
+      "color": "bronze",
+      "collide": false,
+      "bulge": [0.02, 0.02, 0, 0.03, 0.02, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 2.72, 0.22],
+      "size": [0.12, 0.14, 0.56],
+      "color": "bronze",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 2.7, 0.55],
+      "size": [0.16, 0.2, 0.1],
+      "color": "bronze",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.28, 2.3, 0.01],
+      "size": [0.12, 0.66, 0.14],
+      "color": "bronze",
+      "collide": false
+    }
+  ]
+}

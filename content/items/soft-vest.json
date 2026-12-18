@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 15,
   "id": "soft-vest",
   "name": "Courier soft vest",
   "type": "armor",
@@ -10,7 +10,6 @@
   "slot": "body",
   "level": 1,
   "durability": 40,
-  "repairLoss": 0.16,
   "model": {
     "parts": [
       {
@@ -252,6 +251,14 @@
         "color": "#3a3d40"
       },
       {
+        "name": "buckle R",
+        "type": "box",
+        "pos": [0.097, 1.483, -0.139],
+        "size": [0.046, 0.014, 0.006],
+        "color": "#202223",
+        "pitch": -28
+      },
+      {
         "name": "strap L",
         "type": "hull",
         "pos": [0, 0, 0],
@@ -298,6 +305,14 @@
           [-0.117, 1.467, 0.11]
         ],
         "color": "#3a3d40"
+      },
+      {
+        "name": "buckle L",
+        "type": "box",
+        "pos": [-0.097, 1.483, -0.139],
+        "size": [0.046, 0.014, 0.006],
+        "color": "#202223",
+        "pitch": -28
       }
     ]
   }

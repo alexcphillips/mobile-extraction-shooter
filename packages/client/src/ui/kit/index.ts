@@ -12,6 +12,7 @@ export { ListRow, RowOpen } from './list-row';
 export { Modal } from './modal';
 export { Money } from './money';
 export { Panel } from './panel';
+export { QuantitySlider } from './quantity-slider';
 export { Empty, Locked } from './states';
 export { TabBar, type Tab } from './tabs';
 export { Tools, type ToolToggle } from './tools';

@@ -165,11 +165,15 @@
       "level": 2
     },
     {
-      "item": "armor-repair-kit",
+      "item": "vest-repair-kit",
       "level": 2
     },
     {
-      "item": "armor-repair-kit",
+      "item": "helmet-repair-kit",
+      "level": 2
+    },
+    {
+      "item": "vest-repair-kit",
       "level": 2,
       "barter": [
         {
@@ -237,42 +241,6 @@
     {
       "item": "kite-lv-carrier",
       "level": 3
-    },
-    {
-      "item": "steel-plate-3",
-      "level": 3
-    },
-    {
-      "item": "steel-plate-3",
-      "level": 3,
-      "barter": [
-        {
-          "item": "steel-framing",
-          "count": 1
-        },
-        {
-          "item": "steel-angle-bar",
-          "count": 1
-        }
-      ]
-    },
-    {
-      "item": "pe-plate-3",
-      "level": 3
-    },
-    {
-      "item": "pe-plate-3",
-      "level": 3,
-      "barter": [
-        {
-          "item": "fiberglass-roll",
-          "count": 3
-        },
-        {
-          "item": "anchoring-epoxy",
-          "count": 2
-        }
-      ]
     },
     {
       "item": "face-shield",
@@ -461,50 +429,6 @@
     {
       "item": "bastion-soft-armor",
       "level": 4
-    },
-    {
-      "item": "ceramic-plate-4",
-      "level": 4
-    },
-    {
-      "item": "ceramic-plate-4",
-      "level": 4,
-      "barter": [
-        {
-          "item": "titanium-turbine-blade",
-          "count": 1
-        },
-        {
-          "item": "steel-framing",
-          "count": 1
-        },
-        {
-          "item": "premix-concrete-bag",
-          "count": 2
-        }
-      ]
-    },
-    {
-      "item": "steel-plate-4",
-      "level": 4
-    },
-    {
-      "item": "steel-plate-4",
-      "level": 4,
-      "barter": [
-        {
-          "item": "steel-framing",
-          "count": 1
-        },
-        {
-          "item": "titanium-turbine-blade",
-          "count": 1
-        },
-        {
-          "item": "steel-angle-bar",
-          "count": 3
-        }
-      ]
     },
     {
       "item": "heavy-visor",

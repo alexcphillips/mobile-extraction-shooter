@@ -21,8 +21,6 @@ export interface ActionFrame {
   readonly toOff: THREE.Vector3;
   blend: number;
   mag: MagState;
-  /** Seconds since the magazine was let fall (mag 'drop'). */
-  dropped: number;
 }
 
 export function createActionFrame(): ActionFrame {
@@ -35,7 +33,6 @@ export function createActionFrame(): ActionFrame {
     toOff: new THREE.Vector3(),
     blend: 0,
     mag: 'in',
-    dropped: 0,
   };
 }
 
@@ -120,9 +117,6 @@ export function placePoint(place: ActionPlace, gun: ActionGun, out: THREE.Vector
   }
 }
 
-/** How a magazine falls when let go (m/s²), and how long it's seen falling (s). */
-export const DROP = { gravity: 9.8, seen: 0.45 };
-
 /** Eased in and out between keys. */
 function ease(t: number): number {
   return t * t * (3 - 2 * t);
@@ -146,10 +140,9 @@ const qa = new THREE.Quaternion();
 const qb = new THREE.Quaternion();
 
 /**
- * Reads an action at share (0–1) of its time into out. seconds is the whole action's time,
- * for how far a let-go magazine has fallen. Allocates nothing.
+ * Reads an action at share (0–1) of its time into out. Allocates nothing.
  */
-export function sampleAction(a: ActionDef, share: number, seconds: number, out: ActionFrame): void {
+export function sampleAction(a: ActionDef, share: number, out: ActionFrame): void {
   between(a.gun, share);
   const g0 = a.gun[span.i]!;
   const g1 = a.gun[span.j]!;
@@ -175,5 +168,4 @@ export function sampleAction(a: ActionDef, share: number, seconds: number, out: 
   let m = 0;
   while (m + 1 < a.mag.length && a.mag[m + 1]![0] <= share) m++;
   out.mag = a.mag[m]![1];
-  out.dropped = out.mag === 'drop' ? (share - a.mag[m]![0]) * seconds : 0;
 }

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "mag-stanag-20",
   "name": "STANAG 20-round magazine",
   "shortName": "STANAG 20",
@@ -9,6 +9,7 @@
   "weight": 0.09,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "platforms": ["ar15"],
   "capacity": 20,
   "caliber": "5.56x45",

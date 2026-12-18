@@ -3,16 +3,21 @@ import {
   MARKET_CATEGORIES,
   cantList,
   condition,
+  createItem,
+  isPooled,
+  poolTotal,
   itemDef,
   itemSize,
   levelOf,
-  marketFee,
   marketFloor,
   stashOwner,
   type Item,
   type ItemDb,
   type ItemRef,
   type MarketCategory,
+  type MarketItemGroup,
+  type MarketItemsResponse,
+  type MarketPoolResponse,
   type MarketListing,
   type MarketSearchResponse,
   type MarketSort,
@@ -20,7 +25,7 @@ import {
   type MyMarketResponse,
   type ProfileResponse,
 } from '@mes/shared';
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AccountError, call } from '../account';
 import { itemPortrait } from '../render/item-portrait';
 import {
@@ -28,6 +33,8 @@ import {
   ChipRow,
   Empty,
   Icon,
+  ItemCard,
+  QuantitySlider,
   ListRow,
   RowOpen,
   Money,
@@ -38,6 +45,7 @@ import {
   TopBar,
   type PageBar,
 } from './kit';
+import { ListingForm } from './listing-form';
 import { formatMoney } from './money';
 import { colorOf } from './raid-screen';
 
@@ -130,6 +138,9 @@ function LockTag(): ReactNode {
   );
 }
 
+/** Where the market opens: an item's page, or a set of items as one tile each. */
+export type MarketStart = string | { ids: readonly string[]; label: string } | null | undefined;
+
 export function MarketPage({
   items,
   me,
@@ -138,7 +149,9 @@ export function MarketPage({
   bar,
   onList,
   onBuy,
+  onBuyPool,
   onCollect,
+  start,
 }: {
   items: ItemDb;
   me: ProfileResponse;
@@ -146,9 +159,13 @@ export function MarketPage({
   onBack: () => void;
   bar: PageBar;
   /** Each resolves when done or refused (the notice says which). */
-  onList: (from: ItemRef, price: number) => Promise<void>;
+  onList: (from: ItemRef, price: number, count: number) => Promise<void>;
   onBuy: (listing: MarketListing, count: number) => Promise<void>;
+  /** Buys `count` of a stackable item from its pool, for no more than `total`. */
+  onBuyPool: (item: string, count: number, total: number) => Promise<void>;
   onCollect: () => Promise<void>;
+  /** Opens Browse on an item (an item's Source), or on a set of them (a gun's rounds). */
+  start?: MarketStart;
 }): ReactNode {
   const [tab, setTab] = useState<Tab>('browse');
   const [mine, setMine] = useState<MyMarketResponse | null>(null);
@@ -198,7 +215,16 @@ export function MarketPage({
       {notice && <p className="menu-notice">{notice}</p>}
       {error && <p className="menu-notice">{error}</p>}
       <section className="market-main">
-        {tab === 'browse' && <Browse items={items} me={me} locked={locked} onBuy={onBuy} />}
+        {tab === 'browse' && (
+          <Browse
+            items={items}
+            me={me}
+            locked={locked}
+            start={start}
+            onBuy={onBuy}
+            onBuyPool={onBuyPool}
+          />
+        )}
         {tab === 'sell' && (
           <Sell
             items={items}
@@ -234,20 +260,27 @@ function Browse({
   items,
   me,
   locked,
+  start,
   onBuy,
+  onBuyPool,
 }: {
   items: ItemDb;
   me: ProfileResponse;
   locked: boolean;
+  start?: MarketStart;
   onBuy: (listing: MarketListing, count: number) => Promise<void>;
+  onBuyPool: (item: string, count: number, total: number) => Promise<void>;
 }): ReactNode {
   const [query, setQuery] = useState('');
   const [typed, setTyped] = useState('');
   const [category, setCategory] = useState<MarketCategory>('all');
   const [loot, setLoot] = useState<string>('');
-  const [only, setOnly] = useState<string | null>(null);
+  const [only, setOnly] = useState<string | null>(typeof start === 'string' ? start : null);
+  // A set of items shown as one tile each (a gun's rounds, a slot's parts), named by its label.
+  const [within, setWithin] = useState(start && typeof start !== 'string' ? start : null);
   const [sort, setSort] = useState<MarketSort>('cheap');
   const [result, setResult] = useState<MarketSearchResponse | null>(null);
+  const [groups, setGroups] = useState<MarketItemsResponse | null>(null);
   const [pages, setPages] = useState(1);
   const [opened, setOpened] = useState<string | null>(null);
 
@@ -265,15 +298,51 @@ function Browse({
     return [{ id: '', label: 'All barter' }, ...[...set].sort().map((c) => ({ id: c, label: c }))];
   }, [items]);
 
-  const search = useCallback(
-    async (n: number): Promise<MarketSearchResponse> => {
+  /** The filters as a query, page `page`. */
+  const params = useCallback(
+    (page: number): URLSearchParams => {
+      const q = new URLSearchParams({ sort, page: String(page) });
+      if (query.trim()) q.set('q', query.trim());
+      if (category !== 'all') q.set('category', category);
+      if (category === 'loot' && loot) q.set('loot', loot);
+      if (within) q.set('items', within.ids.join(','));
+      return q;
+    },
+    [query, category, loot, sort, within],
+  );
+
+  // Browsing: one tile per item (MR-1), `pages` pages of them.
+  useEffect(() => {
+    if (only) return;
+    let live = true;
+    void (async () => {
+      const all: MarketItemsResponse = { groups: [], total: 0, now: Date.now() };
+      for (let page = 0; page < pages; page++) {
+        const r = await getJson<MarketItemsResponse>(`/market/items?${params(page)}`);
+        all.groups.push(...r.groups);
+        all.total = r.total;
+        all.now = r.now;
+        if (r.groups.length < MARKET.itemsPageSize) break;
+      }
+      return all;
+    })().then(
+      (r) => live && setGroups(r),
+      () => live && setGroups({ groups: [], total: 0, now: Date.now() }),
+    );
+    return () => {
+      live = false;
+    };
+    // The profile's version: a buy changes what's left.
+  }, [params, pages, only, me.version]);
+
+  // An item's page: its listings one by one, `pages` pages of them.
+  useEffect(() => {
+    if (!only || isPooled(items, only)) return;
+    let live = true;
+    void (async () => {
       const all: MarketSearchResponse = { listings: [], total: 0, now: Date.now() };
-      for (let page = 0; page < n; page++) {
-        const q = new URLSearchParams({ sort, page: String(page) });
-        if (query.trim()) q.set('q', query.trim());
-        if (category !== 'all') q.set('category', category);
-        if (category === 'loot' && loot) q.set('loot', loot);
-        if (only) q.set('item', only);
+      for (let page = 0; page < pages; page++) {
+        const q = new URLSearchParams({ item: only, sort, page: String(page) });
         const r = await getJson<MarketSearchResponse>(`/market?${q}`);
         all.listings.push(...r.listings);
         all.total = r.total;
@@ -281,31 +350,26 @@ function Browse({
         if (r.listings.length < MARKET.pageSize) break;
       }
       return all;
-    },
-    [query, category, loot, only, sort],
-  );
-
-  useEffect(() => {
-    let live = true;
-    search(pages).then(
+    })().then(
       (r) => live && setResult(r),
       () => live && setResult({ listings: [], total: 0, now: Date.now() }),
     );
     return () => {
       live = false;
     };
-    // The profile's version: a buy changes what's left.
-  }, [search, pages, me.version]);
+  }, [items, only, sort, pages, me.version]);
 
   // Typing a search shows matches only by name, never stale results for an older query.
   const words = normalize(typed).split(/\s+/).filter(Boolean);
-  const shown = (result?.listings ?? []).filter((l) => {
+  const named = (id: string): boolean => {
     if (!words.length) return true;
-    const def = itemDef(items, l.item.item);
+    const def = itemDef(items, id);
     const names = normalize(`${def.name} ${def.shortName ?? ''}`);
     return words.every((w) => names.includes(w));
-  });
-  const filtered = words.length > 0 || category !== 'all' || only !== null;
+  };
+  const tiles = (groups?.groups ?? []).filter((g) => named(g.item));
+  const shown = result?.listings ?? [];
+  const filtered = words.length > 0 || category !== 'all' || !!within;
 
   return (
     <>
@@ -314,6 +378,7 @@ function Browse({
           value: typed,
           onChange: (text) => {
             setTyped(text);
+            setOnly(null);
             setPages(1);
           },
           label: 'Search the market',
@@ -324,6 +389,8 @@ function Browse({
           onPick: (id) => {
             setCategory(id as MarketCategory);
             setLoot('');
+            setWithin(null);
+            setOnly(null);
             setPages(1);
           },
           label: 'Show',
@@ -344,78 +411,302 @@ function Browse({
             on={loot}
             onPick={(id) => {
               setLoot(id);
+              setOnly(null);
               setPages(1);
             }}
             label="Barter category"
           />
         </div>
       )}
-      <Panel
-        className="market-panel"
-        title={only ? itemDef(items, only).name : 'Offers'}
-        meta={
-          locked ? (
-            <LockTag />
-          ) : result ? (
+      {only && isPooled(items, only) ? (
+        <Pool
+          key={only}
+          items={items}
+          item={only}
+          me={me}
+          locked={locked}
+          onBuy={(count, total) => onBuyPool(only, count, total)}
+          onBack={() => {
+            setOnly(null);
+            setPages(1);
+          }}
+        />
+      ) : only ? (
+        <Panel
+          className="market-panel"
+          title={itemDef(items, only).name}
+          meta={
+            locked ? (
+              <LockTag />
+            ) : result ? (
+              <>
+                <b>{result.total.toLocaleString()}</b> {result.total === 1 ? 'offer' : 'offers'}
+              </>
+            ) : undefined
+          }
+          foot={
             <>
-              <b>{result.total.toLocaleString()}</b> {result.total === 1 ? 'offer' : 'offers'}
-            </>
-          ) : undefined
-        }
-        foot={
-          only || (result && result.listings.length < result.total) ? (
-            <>
-              {only && <Button onClick={() => setOnly(null)}>All items</Button>}
+              <Button
+                onClick={() => {
+                  setOnly(null);
+                  setResult(null);
+                  setPages(1);
+                }}
+              >
+                All items
+              </Button>
               {result && result.listings.length < result.total && (
                 <Button onClick={() => setPages(pages + 1)}>
                   Show {plural(result.total - result.listings.length, 'more offer')}
                 </Button>
               )}
             </>
-          ) : undefined
-        }
-      >
-        {!result ? (
-          <Empty>Loading…</Empty>
-        ) : !shown.length ? (
-          <Empty>
-            {filtered
-              ? 'No offers match. Try another search or category.'
-              : 'Nothing is listed yet. Offers show here as players list what they find.'}
-          </Empty>
-        ) : (
-          <ul className="market-list">
-            {shown.map((l) => (
-              <ListingRow
-                key={l.id}
-                items={items}
-                listing={l}
-                now={result.now}
-                money={me.profile.money}
-                locked={locked}
-                open={opened === l.id}
-                onOpen={() => setOpened(opened === l.id ? null : l.id)}
-                onItem={
-                  only
-                    ? undefined
-                    : () => {
-                        setOnly(l.item.item);
-                        setTyped('');
-                        setPages(1);
-                        setOpened(null);
-                      }
-                }
-                onBuy={async (n) => {
-                  await onBuy(l, n);
-                  setOpened(null);
-                }}
-              />
-            ))}
-          </ul>
-        )}
-      </Panel>
+          }
+        >
+          {!result ? (
+            <Empty>Loading…</Empty>
+          ) : !shown.length ? (
+            <Empty>Nothing of this is listed now.</Empty>
+          ) : (
+            <ul className="market-list">
+              {shown.map((l) => (
+                <ListingRow
+                  key={l.id}
+                  items={items}
+                  listing={l}
+                  now={result.now}
+                  money={me.profile.money}
+                  locked={locked}
+                  open={opened === l.id}
+                  onOpen={() => setOpened(opened === l.id ? null : l.id)}
+                  onBuy={async (n) => {
+                    await onBuy(l, n);
+                    setOpened(null);
+                  }}
+                />
+              ))}
+            </ul>
+          )}
+        </Panel>
+      ) : (
+        <Panel
+          className="market-panel"
+          title={within?.label ?? 'Items'}
+          meta={
+            locked ? (
+              <LockTag />
+            ) : groups ? (
+              <>
+                <b>{groups.total.toLocaleString()}</b> {groups.total === 1 ? 'item' : 'items'}
+              </>
+            ) : undefined
+          }
+          foot={
+            within || (groups && groups.groups.length < groups.total) ? (
+              <>
+                {groups && groups.groups.length < groups.total && (
+                  <Button onClick={() => setPages(pages + 1)}>
+                    Show {plural(groups.total - groups.groups.length, 'more item')}
+                  </Button>
+                )}
+                {within && (
+                  <Button
+                    onClick={() => {
+                      setWithin(null);
+                      setPages(1);
+                    }}
+                  >
+                    All items
+                  </Button>
+                )}
+              </>
+            ) : undefined
+          }
+        >
+          {!groups ? (
+            <Empty>Loading…</Empty>
+          ) : !tiles.length ? (
+            <Empty>
+              {within
+                ? 'None of these are listed now.'
+                : filtered
+                  ? 'Nothing listed matches. Try another search or category.'
+                  : 'Nothing is listed yet. Items show here as players list what they find.'}
+            </Empty>
+          ) : (
+            <ul className="vendors-grid market-tiles">
+              {tiles.map((g) => (
+                <ItemTile
+                  key={g.item}
+                  items={items}
+                  group={g}
+                  onClick={() => {
+                    setOnly(g.item);
+                    setResult(null);
+                    setPages(1);
+                    setOpened(null);
+                  }}
+                />
+              ))}
+            </ul>
+          )}
+        </Panel>
+      )}
       <p className="market-line">Bought items go to your stash and aren't found in raid.</p>
     </>
+  );
+}
+
+/**
+ * A stackable item's page (MR-2): its listings as one pool. The buyer picks a count on the
+ * slider and the total fills cheapest first; the price levels are listed under it. Your own
+ * listings are left out (cancel them from My listings).
+ */
+function Pool({
+  items,
+  item,
+  me,
+  locked,
+  onBuy,
+  onBack,
+}: {
+  items: ItemDb;
+  item: string;
+  me: ProfileResponse;
+  locked: boolean;
+  onBuy: (count: number, total: number) => Promise<void>;
+  onBack: () => void;
+}): ReactNode {
+  const [pool, setPool] = useState<MarketPoolResponse | null>(null);
+  const [count, setCount] = useState(1);
+  const [busy, setBusy] = useState(false);
+  // Read again after every buy, done or refused: a refusal comes with a new total.
+  const [reads, setReads] = useState(0);
+  useEffect(() => {
+    let live = true;
+    getJson<MarketPoolResponse>(`/market/pool/${encodeURIComponent(item)}`).then(
+      (p) => live && setPool(p),
+      () => live && setPool({ item, levels: [], available: 0, now: Date.now() }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [item, me.version, reads]);
+  const def = itemDef(items, item);
+  const available = pool?.available ?? 0;
+  const n = Math.max(1, Math.min(count, available));
+  const total = pool ? (poolTotal(pool.levels, n) ?? 0) : 0;
+  const money = me.profile.money;
+  return (
+    <Panel
+      className="market-panel"
+      title={def.name}
+      meta={
+        locked ? (
+          <LockTag />
+        ) : pool ? (
+          <>
+            <b>{available.toLocaleString()}</b> available
+          </>
+        ) : undefined
+      }
+      foot={
+        <>
+          <Button onClick={onBack}>All items</Button>
+          {!locked && available > 0 && (
+            <>
+              {total > money && (
+                <span className="market-note">
+                  <Money amount={total - money} /> short
+                </span>
+              )}
+              <Button
+                kind="main"
+                busy={busy}
+                disabled={total > money}
+                onClick={() => {
+                  setBusy(true);
+                  void onBuy(n, total).finally(() => {
+                    setBusy(false);
+                    setReads((r) => r + 1);
+                  });
+                }}
+              >
+                Buy {n.toLocaleString()} for {formatMoney(total)}
+              </Button>
+            </>
+          )}
+        </>
+      }
+    >
+      {!pool ? (
+        <Empty>Loading…</Empty>
+      ) : !available ? (
+        <Empty>Nothing of this is listed by anyone else now.</Empty>
+      ) : (
+        <>
+          {!locked && (
+            <div className="market-pool">
+              <span className="market-pool-qty">
+                {n.toLocaleString()} / {available.toLocaleString()}
+              </span>
+              <QuantitySlider value={n} min={1} max={available} onChange={setCount} />
+              <span className="market-pool-avg">
+                avg <Money amount={Math.round(total / n)} /> each
+              </span>
+            </div>
+          )}
+          <ul className="market-list">
+            {pool.levels.map((l) => (
+              <li key={l.price} className="market-item">
+                <ListRow
+                  name={
+                    <>
+                      <Money amount={l.price} /> each
+                    </>
+                  }
+                  value={`${l.count.toLocaleString()} listed`}
+                />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </Panel>
+  );
+}
+
+/** One item on the market: its picture, name, cheapest price and how many are listed. */
+function ItemTile({
+  items,
+  group,
+  onClick,
+}: {
+  items: ItemDb;
+  group: MarketItemGroup;
+  onClick: () => void;
+}): ReactNode {
+  const def = itemDef(items, group.item);
+  const art = useMemo(() => {
+    const item = createItem(items, group.item, 1);
+    return itemPortrait(items, item, itemSize(items, item));
+  }, [items, group.item]);
+  return (
+    <li>
+      <ItemCard
+        name={def.name}
+        rarity={colorOf(def)}
+        art={art}
+        label={`${def.name}, from ${formatMoney(group.price)}, ${group.listed.toLocaleString()} listed`}
+        price={
+          <>
+            <Money amount={group.price} />
+            <span className="market-listed">{group.listed.toLocaleString()} listed</span>
+          </>
+        }
+        onClick={onClick}
+      />
+    </li>
   );
 }
 
@@ -427,7 +718,6 @@ function ListingRow({
   locked,
   open,
   onOpen,
-  onItem,
   onBuy,
 }: {
   items: ItemDb;
@@ -437,8 +727,6 @@ function ListingRow({
   locked: boolean;
   open: boolean;
   onOpen: () => void;
-  /** Shows only this item's offers; none when they already are. */
-  onItem?: (() => void) | undefined;
   onBuy: (count: number) => Promise<void>;
 }): ReactNode {
   const [count, setCount] = useState(1);
@@ -464,11 +752,6 @@ function ListingRow({
       />
       {open && (
         <RowOpen>
-          {onItem && (
-            <span className="market-all">
-              <Button onClick={onItem}>All offers for this</Button>
-            </span>
-          )}
           {listing.mine ? (
             <span className="market-note">Yours: cancel it from My listings.</span>
           ) : locked ? (
@@ -549,7 +832,7 @@ function Sell({
   me: ProfileResponse;
   locked: boolean;
   slotsLeft: number;
-  onList: (from: ItemRef, price: number) => Promise<void>;
+  onList: (from: ItemRef, price: number, count: number) => Promise<void>;
 }): ReactNode {
   const profile = me.profile;
   const all = useMemo(() => {
@@ -573,14 +856,14 @@ function Sell({
 
   if (picked) {
     return (
-      <ListForm
+      <ListingForm
         items={items}
-        what={picked}
+        item={picked.item}
         money={profile.money}
         full={full}
         onCancel={() => setPicked(null)}
-        onList={async (price) => {
-          await onList(picked.ref, price);
+        onList={async (price, count) => {
+          await onList(picked.ref, price, count);
           setPicked(null);
         }}
       />
@@ -650,114 +933,6 @@ function Sell({
         {Math.round(MARKET.feeRate * 100)}% fee and runs {MARKET.durationMs / 3_600_000} hours.
       </p>
     </>
-  );
-}
-
-function ListForm({
-  items,
-  what,
-  money,
-  full,
-  onCancel,
-  onList,
-}: {
-  items: ItemDb;
-  what: Listable;
-  money: number;
-  full: boolean;
-  onCancel: () => void;
-  onList: (price: number) => Promise<void>;
-}): ReactNode {
-  const floor = marketFloor(items, what.item);
-  const [price, setPrice] = useState(floor);
-  const [cheapest, setCheapest] = useState<number | null>(null);
-  const [busy, setBusy] = useState(false);
-  // The going rate: the cheapest offer for the same item.
-  useEffect(() => {
-    let live = true;
-    getJson<MarketSearchResponse>(
-      `/market?${new URLSearchParams({ item: what.item.item, sort: 'cheap' })}`,
-    ).then(
-      (r) => {
-        if (!live) return;
-        const best = r.listings[0]?.price ?? null;
-        setCheapest(best);
-        if (best !== null) setPrice(Math.max(floor, best - 1));
-      },
-      () => {},
-    );
-    return () => {
-      live = false;
-    };
-  }, [what.item.item, floor]);
-  const count = what.item.count;
-  const fee = marketFee(price, count);
-  const low = !Number.isInteger(price) || price < floor;
-  const ok = !low && fee <= money && !full;
-  return (
-    <Panel
-      className="market-panel market-form"
-      title="List an item"
-      foot={
-        <>
-          <Button onClick={onCancel}>Back</Button>
-          <Button
-            kind="main"
-            busy={busy}
-            disabled={!ok}
-            onClick={() => {
-              setBusy(true);
-              void onList(price).finally(() => setBusy(false));
-            }}
-          >
-            List for {formatMoney(price * count)}
-          </Button>
-        </>
-      }
-    >
-      <ListRow
-        lead={<Art items={items} item={what.item} />}
-        name={<ItemName items={items} item={what.item} />}
-        meta={
-          <>
-            Vendor pays <Money amount={floor} /> each ·{' '}
-            {cheapest === null ? (
-              'no other offers'
-            ) : (
-              <>
-                cheapest offer <Money amount={cheapest} />
-              </>
-            )}
-          </>
-        }
-      />
-      <label className="market-field">
-        Price{count > 1 ? ' each' : ''}
-        <input
-          type="number"
-          inputMode="numeric"
-          min={floor}
-          value={price}
-          onChange={(e) => setPrice(Math.floor(Number(e.target.value) || 0))}
-        />
-      </label>
-      {/* One line by the action that says whether it can go ahead (ui.md, What's still needed). */}
-      <p className="market-sum">
-        {count > 1 && (
-          <>
-            {count} for <Money amount={price * count} /> ·{' '}
-          </>
-        )}
-        Fee <Money amount={fee} short={fee > money} />, paid now and not refunded
-        {low && (
-          <span className="market-warn">
-            {' '}
-            · at least <Money amount={floor} />
-          </span>
-        )}
-        {full && ' · every listing slot is in use'}
-      </p>
-    </Panel>
   );
 }
 

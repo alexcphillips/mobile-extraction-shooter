@@ -26,22 +26,22 @@ export const MOVEMENT = {
   eyeBelowTop: 0.2,
   /** How fast the capsule grows or shrinks when changing stance. */
   stanceRate: 6,
-  walkSpeed: 3.5,
-  sprintSpeed: 6,
+  /** Slowed from 3.5 and 6 (the user's call: everyone crossed the maps too fast). */
+  walkSpeed: 2.8,
+  sprintSpeed: 5.6,
   /**
    * An AI's sprint (the user's call: theirs looked too fast): slower than yours, since they
    * have no stamina or load to slow them, and worked up to by aiSprintUp m/s each second
-   * rather than at once. Jug (skill.charge) runs as you do.
+   * rather than at once. Jug (skill.charge) runs as you do. Kept over the client's sprint
+   * clip threshold (character-body.ts, TUNE.jogUpTo), or a sprinting AI is drawn jogging.
    */
-  aiSprintSpeed: 5.2,
+  aiSprintSpeed: 4.9,
   aiSprintUp: 3,
   crouchSpeed: 1.8,
   proneSpeed: 0.8,
   climbSpeed: 2,
   /** The most you can walk while using a med. */
   useSpeed: 1.5,
-  /** At most this fast while packing or unloading magazines (MG-4: a little quicker than a med). */
-  packSpeed: 2,
   /** Walking and sprinting are this much faster with the knife out. */
   knifeSpeed: 1.1,
   /**
@@ -359,7 +359,6 @@ function walk(
       // Aiming slows it by its gun's handling, as far as it's aimed (WS-4), AI too.
       (1 - (1 - (c.aimMove ?? 1)) * c.aim);
     if (c.using) speed = Math.min(speed, M.useSpeed);
-    if (c.packing) speed = Math.min(speed, M.packSpeed);
     c.vx = wishX * speed;
     c.vz = wishZ * speed;
     limitSlope(c, world);

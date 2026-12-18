@@ -1,0 +1,163 @@
+{
+  "formatVersion": 3,
+  "id": "gun-rack-empty",
+  "name": "Emptied gun rack",
+  "tags": ["store", "wall"],
+  "colors": {
+    "board": "#5c4632",
+    "peg": "#2a2d30",
+    "bar": "#8d9296",
+    "tag": "#e4dfcf"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 1, 0.02],
+      "size": [2.4, 1.3, 0.04],
+      "color": "board",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.96, 0.04],
+      "size": [2.44, 0.04, 0.08],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1, 1.35, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1, 1.95, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.92, 1.22, 0.042],
+      "size": [0.06, 0.08, 0.005],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 1.35, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 1.95, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.52, 1.22, 0.042],
+      "size": [0.06, 0.08, 0.005],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 1.35, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 1.95, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.12, 1.22, 0.042],
+      "size": [0.06, 0.08, 0.005],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 1.35, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 1.95, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 1.22, 0.042],
+      "size": [0.06, 0.08, 0.005],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 1.35, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 1.95, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.68, 1.22, 0.042],
+      "size": [0.06, 0.08, 0.005],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 1.35, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1, 1.95, 0.1],
+      "size": [0.04, 0.04, 0.12],
+      "color": "peg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.08, 1.22, 0.042],
+      "size": [0.06, 0.08, 0.005],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.625, 1.62, 0.065],
+      "size": [1.05, 0.04, 0.03],
+      "color": "bar",
+      "collide": false,
+      "lean": [0, 0]
+    }
+  ]
+}

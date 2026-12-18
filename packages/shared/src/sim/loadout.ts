@@ -1,32 +1,33 @@
 import {
-  attachmentDef,
   placeParts,
   isArmoredRig,
   itemDef,
-  magazineFed,
+  roundOf,
   weaponDef,
   type ItemDb,
 } from '../content/items';
-import type {
-  ArmorOption,
-  ContainerOption,
-  GrenadeOption,
-  LoadoutDef,
-  MedOption,
+import {
+  spareKind,
+  type ArmorOption,
+  type ContainerOption,
+  type GrenadeOption,
+  type LoadoutDef,
+  type MedOption,
 } from '../content/enemies';
 import { byWeight, nextFloat, nextRange, type Rng } from '../rng';
 import { createItem } from './create-item';
 import { createGear, equip, gearConflict, stow, type GearSlot } from './gear';
 import { createArmor } from './health';
 import type { Character } from './state';
-import { giveWeapon, type WeaponState } from './weapons';
+import { giveWeapon } from './weapons';
 
 /**
  * Rolls a loadout and equips a character with it, each part picked by weight on its own:
- * a gun with its attachments and a full magazine of its round (picked by weight, if it
+ * a gun with its attachments and a full load of its round (picked by weight, if it
  * lists rounds), taken out; armor, a rig and a backpack
  * (or none) in each slot; grenades (AI-6), stowed first so they're in reach to throw; and
- * spare rounds stowed in pockets, rig and backpack (what doesn't fit is left out). What it
+ * spare rounds (the loadout's spares, by gun kind and round level) stowed in pockets, rig
+ * and backpack (what doesn't fit is left out). What it
  * always carries (`carried`, TU-2) is stowed before the grenades.
  * Replaces everything it had except the vault.
  */
@@ -44,9 +45,13 @@ export function equipLoadout(c: Character, items: ItemDb, loadout: LoadoutDef, r
     if (placeParts(gunDef, items, [...attachments, a.item]).at(-1) === null) continue;
     attachments.push(a.item);
   }
-  const spare = Math.round(nextRange(rng, w.spare[0], w.spare[1]));
-  const ammo = w.ammo?.length ? byWeight(rng, w.ammo).item : weaponDef(items, w.item).ammo;
-  const gun = giveWeapon(c, items, w.item, attachments, ammo);
+  const ammo = w.ammo?.length ? byWeight(rng, w.ammo).item : gunDef.ammo;
+  // Spares are loot only, as its reloads never run out (features/reloading.md → Enemies).
+  const [lo, hi] = loadout.spares[spareKind(gunDef)];
+  const level = roundOf(items, ammo)?.level ?? 1;
+  const share = loadout.spares.byLevel[Math.min(6, Math.max(1, level)) - 1]!;
+  const spare = Math.round(nextRange(rng, lo, hi) * share);
+  giveWeapon(c, items, w.item, attachments, ammo);
   c.gear.helmet = rollArmor(items, loadout.helmets, rng);
   // GZ-2: a headset, kept off under a helmet that covers the ears (the helmet wins).
   rollContainer(c, items, 'headset', loadout.headsets, rng);
@@ -71,40 +76,8 @@ export function equipLoadout(c: Character, items: ItemDb, loadout: LoadoutDef, r
     }
   }
   rollGrenades(c, items, loadout.grenades, rng);
-  // MG-3: spare magazines first, so they land in pockets and rig, in reach of a reload.
-  const loose = spare - stowMagazines(c, items, gun, ammo, spare);
   for (const group of loadout.meds ?? []) rollGrenades(c, items, group, rng);
-  if (loose > 0) stow(c, items, { item: ammo, count: loose });
-}
-
-/** How many full spare magazines an enemy carries (MG-3): 3, or 4 with rounds for 5. */
-export const SPARE_MAGAZINES = { few: 3, many: 4 };
-
-/**
- * A magazine-fed gun's spare magazines (MG-3): of the kind fitted, full of its round, 3 or
- * 4 (4 with rounds for 5 or more), as many as the spare rounds fill. Returns the rounds
- * they took; the rest go loose. Nothing for other guns.
- */
-function stowMagazines(
-  c: Character,
-  items: ItemDb,
-  gun: WeaponState,
-  ammo: string,
-  spare: number,
-): number {
-  const id = gun.attachments.magazine;
-  if (!id || !magazineFed(weaponDef(items, gun.item))) return 0;
-  const cap = attachmentDef(items, id).capacity ?? 0;
-  if (cap <= 0) return 0;
-  const want = spare >= cap * 5 ? SPARE_MAGAZINES.many : SPARE_MAGAZINES.few;
-  const n = Math.min(want, Math.floor(spare / cap));
-  let took = 0;
-  for (let i = 0; i < n; i++) {
-    const m = { ...createItem(items, id), mag: cap, loaded: ammo };
-    if (stow(c, items, m) > 0) break;
-    took += cap;
-  }
-  return took;
+  if (spare > 0) stow(c, items, { item: ammo, count: spare });
 }
 
 function rollArmor(

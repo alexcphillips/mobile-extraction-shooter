@@ -1,4 +1,4 @@
-import { itemDef, placeParts, type AttachmentSlot, type ItemDb } from './content/items';
+import { isFactory, itemDef, placeParts, type AttachmentSlot, type ItemDb } from './content/items';
 import { VENDOR_LEVELS, type VendorDef, type VendorOffer } from './content/vendors';
 import { removeAt, type Grid, type Item } from './inventory/grid';
 import { PROFILE, type Profile, type VendorStanding } from './profile';
@@ -20,6 +20,11 @@ import { addToStash, newStashItem, stashCount, stashGridOf, takeFromStash } from
 export const VENDOR = {
   /** The share of an item's value a vendor pays for it, new. */
   sellShare: 0.5,
+  /**
+   * The share of an armored rig's price its armor's wear takes off: a worn rig still carries
+   * as well, and wearing all of its price would make repairing one pay (repair-kits.md).
+   */
+  rigArmorShare: 0.5,
 } as const;
 
 /** How used an item is, from 0 (spent) to 1 (new): armor's durability, a med's uses. */
@@ -28,12 +33,13 @@ export function condition(items: ItemDb, item: Item): number {
   const of = (left: number | undefined, max: number) => Math.min(1, (left ?? max) / max);
   switch (def.type) {
     case 'armor':
-    case 'plate':
     case 'visor':
       return of(item.durability, def.durability);
     case 'container':
-      // An armored rig wears as armor does (2026-11-11).
-      return def.armor ? of(item.durability, def.armor.durability) : 1;
+      // An armored rig's armor wears only its share of the price (VENDOR.rigArmorShare).
+      return def.armor
+        ? 1 - VENDOR.rigArmorShare * (1 - of(item.durability, def.armor.durability))
+        : 1;
     case 'med':
       return of(item.left, def.hp ?? def.uses ?? 1);
     case 'repair':
@@ -60,18 +66,17 @@ export interface SellPart {
 
 /**
  * What a vendor pays for an item (or stack), part by part: the item first, then a gun's
- * attachments and loaded rounds, a helmet's visor or goggles and a carrier's plates (each by
+ * attachments and loaded rounds, a helmet's visor or goggles (by
  * its own condition). For the item details; sellPrice is their sum.
  */
 export function sellParts(items: ItemDb, item: Item): SellPart[] {
   return [...ownParts(items, item), ...fittedItems(item).flatMap((f) => sellParts(items, f))];
 }
 
-/** The items fitted into an item, with their own state: a helmet's visor, a carrier's plates. */
+/** The items fitted into an item, with their own state: a helmet's visor or goggles. */
 function fittedItems(item: Item): Item[] {
   const out: Item[] = [];
   if (item.fitted) out.push(item.fitted);
-  for (const p of Object.values(item.plates ?? {})) if (p) out.push(p);
   return out;
 }
 
@@ -88,11 +93,12 @@ function ownParts(items: ItemDb, item: Item): SellPart[] {
       price: Math.floor(def.value * VENDOR.sellShare * condition(items, item)) * item.count,
     },
   ];
+  // Its parts; a gun's own magazine is part of it (ID-10), paid for in its own price.
   for (const a of Object.values(item.attachments ?? {})) {
-    if (a) parts.push({ id: a, count: 1, price: share(a) });
+    if (a && !isFactory(itemDef(items, a))) parts.push({ id: a, count: 1, price: share(a) });
   }
-  // A gun's loaded rounds, or a loose magazine's (MG-1).
-  if (def.type === 'weapon' || item.loaded) {
+  // A gun's loaded rounds.
+  if (def.type === 'weapon') {
     const mag = item.mag ?? 0;
     const round = loadedAmmo(items, item);
     if (mag > 0) parts.push({ id: round, count: mag, price: share(round) * mag });
@@ -319,6 +325,30 @@ export function findToSell(profile: Profile, ref: ItemRef): ToSell | string {
 }
 
 /**
+ * Sells `count` of one stack (item-details.md → Sell: part of a stack without splitting
+ * it first): the rest stays where it is. All of it sells as sellItems does.
+ */
+function sellPart(
+  profile: Profile,
+  items: ItemDb,
+  refs: readonly ItemRef[],
+  count: number,
+): string | null {
+  if (refs.length !== 1) return 'part of a stack is sold one stack at a time';
+  const f = findToSell(profile, refs[0]!);
+  if (typeof f === 'string') return f;
+  if (!Number.isInteger(count) || count < 1 || count > f.item.count)
+    return `sell between 1 and ${f.item.count}`;
+  if (count === f.item.count) return sellItems(profile, items, refs);
+  const price = sellPrice(items, { ...f.item, count });
+  if (price <= 0) return `no vendor wants the ${itemDef(items, f.item.item).name.toLowerCase()}`;
+  if (profile.money + price > PROFILE.maxMoney) return 'you have as much money as there can be';
+  f.item.count -= count;
+  profile.money += price;
+  return null;
+}
+
+/**
  * Sells items from the gear or the stash (refs as the stash screen sees them), all or
  * none: they're gone, and their sellPrice goes into the money. The knife can't be sold,
  * nor a rig or backpack with anything in it that isn't being sold too. If the slot in
@@ -328,9 +358,11 @@ export function sellItems(
   profile: Profile,
   items: ItemDb,
   refs: readonly ItemRef[],
+  count?: number,
 ): string | null {
   if (!refs.length) return 'nothing to sell';
   if (refs.length > MAX_SELL) return `at most ${MAX_SELL} items at once`;
+  if (count !== undefined) return sellPart(profile, items, refs, count);
   const found: ToSell[] = [];
   for (const ref of refs) {
     const f = findToSell(profile, ref);

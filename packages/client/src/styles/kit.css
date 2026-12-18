@@ -130,6 +130,7 @@ button.ui-btn.is-busy:disabled {
 
 /* Icon buttons: square, the current one in accent. */
 button.ui-icon-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -142,6 +143,14 @@ button.ui-icon-btn {
   color: var(--text-soft);
   font: inherit;
   cursor: pointer;
+}
+
+/* A count in an icon button's corner: what waits behind it (Mail). */
+button.ui-icon-btn .ui-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  margin: 0;
 }
 
 @media (hover: hover) {
@@ -569,15 +578,42 @@ button.ui-row.is-open {
   left: 6px;
 }
 
-/* Found in raid: a notch in the top-right corner, clear of the name's text. */
+/*
+ * Found in raid: a white check on a dark square in the bottom-right corner, the count moving
+ * left of it. Neutral so it reads on every rarity; sized with the labels (tileText's badge).
+ */
+.ui-tile.found .ui-tile-count {
+  right: calc(2px + var(--badge) + 2px); /* TILE_BADGE_GAP */
+}
+
+/* A big stack and the check don't fit across the tile: the check sits above the count. */
+.ui-tile.found.stacked .ui-tile-count {
+  right: 3px;
+}
+
+.ui-tile.found.stacked .ui-tile-found {
+  bottom: calc(var(--count-row) + 1px);
+}
+
 .ui-tile-found {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 6px;
-  height: 6px;
-  background: var(--gain);
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  right: 2px;
+  bottom: 1px;
+  width: var(--badge);
+  height: var(--badge);
+  border-radius: 2px;
+  background: rgb(0 0 0 / 0.6);
+}
+
+.ui-tile-found svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Item card: the picture on its rarity with a rarity edge under it, name, then price. */
@@ -958,4 +994,32 @@ button.ui-card {
     min-height: 40px;
     white-space: nowrap;
   }
+}
+
+/* Quantity slider (ui.md): how many, with minus and plus at its ends. */
+.ui-qty-slider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ui-qty-slider input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.ui-qty-slider button {
+  min-width: 40px;
+  min-height: 32px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--raised);
+  color: var(--text);
+  font-size: var(--fs-title);
+}
+
+.ui-qty-slider button:disabled {
+  opacity: 0.4;
 }

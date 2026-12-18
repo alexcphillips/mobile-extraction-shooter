@@ -302,16 +302,16 @@ describe('hit zones', () => {
     const behind = createCharacterHit();
     raycastCharacters(state, 10, 1.62, 0, -1, 0, 0, 100, 0, behind);
     expect([behind.zone, behind.face]).toEqual([HEAD, false]);
-    // A face shield reaches over the helmet's rim: where the helmet's outline stands in
-    // front of it, in the shield's band, the shield still takes the shot.
+    // A face shield's top stands up beside the helmet's rim: where the helmet's outline
+    // stands in front of it, in the shield's band, the shield still takes the shot.
     const level = (y: number) => {
       const hit = createCharacterHit();
       raycastCharacters(state, -10, y, 0, 1, 0, 0, 100, 0, hit);
       return [hit.zone, hit.face];
     };
-    expect(level(1.74)).toEqual([HEAD, false]);
+    expect(level(1.7)).toEqual([HEAD, false]);
     t.gear.helmet.fitted = { item: 'face-shield', count: 1, durability: 10 };
-    expect(level(1.74)).toEqual([HEAD, true]);
+    expect(level(1.7)).toEqual([HEAD, true]);
   });
 
   it('counts a head hit from the front under the brow as the face (GZ-3)', () => {
@@ -887,25 +887,26 @@ describe('firing', () => {
     expect(carriedAmmo(shooter, 'ap-round')).toBe(13);
   });
 
-  it('reloads the best round carried when the loaded one runs out, never another caliber', () => {
+  it('reloads the first round it fires found when the loaded one runs out, never another caliber', () => {
     const { world, state, shooter } = range();
     giveWeapon(shooter, TEST_ITEMS, 'rifle');
     stow(shooter, TEST_ITEMS, { item: 'shell', count: 10 });
     stow(shooter, TEST_ITEMS, { item: 'bleeder', count: 10 });
     stow(shooter, TEST_ITEMS, { item: 'ap-round', count: 10 });
     const w = heldWeapon(shooter)!;
-    expect(reloadRound(shooter, TEST_ITEMS, w)).toBe('ap-round');
-    expect(reloadRound(shooter, TEST_ITEMS, w, 'shell')).toBe('ap-round');
-    expect(reloadRound(shooter, TEST_ITEMS, w, 'bleeder')).toBe('bleeder');
+    // features/reloading.md (ID-10): the first found, pockets first, not the best.
+    expect(reloadRound(shooter, TEST_ITEMS, w)).toBe('bleeder');
+    expect(reloadRound(shooter, TEST_ITEMS, w, 'shell')).toBe('bleeder');
+    expect(reloadRound(shooter, TEST_ITEMS, w, 'ap-round')).toBe('ap-round');
     w.mag = 0;
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ reload: true, ammo: 'shell' }) });
     for (let i = 0; i < TICK_RATE * 2.2; i++) step(state, world, TEST_ITEMS, {});
-    expect(loadedAmmo(TEST_ITEMS, w)).toBe('ap-round');
+    expect(loadedAmmo(TEST_ITEMS, w)).toBe('bleeder');
     expect(w.mag).toBe(10);
     expect(carriedAmmo(shooter, 'shell')).toBe(10);
   });
 
-  it('drops the rounds it swaps out when there is no room for them', () => {
+  it("doesn't switch kind when the rounds coming out have no room (ID-10)", () => {
     const { world, state, shooter } = range();
     giveWeapon(shooter, TEST_ITEMS, 'pistol');
     // Pockets full: 4 cells of watches, 1 of AP rounds.
@@ -914,8 +915,9 @@ describe('firing', () => {
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ reload: true, ammo: 'ap-round' }) });
     for (let i = 0; i < TICK_RATE * 1.2; i++) step(state, world, TEST_ITEMS, {});
     expect(heldWeapon(shooter)?.mag).toBe(12);
-    expect(carriedAmmo(shooter, 'round')).toBe(0);
-    expect(state.ground.map((g) => g.item)).toEqual([{ item: 'round', count: 12 }]);
+    expect(heldWeapon(shooter)?.loaded).toBeUndefined();
+    expect(carriedAmmo(shooter, 'ap-round')).toBe(100);
+    expect(state.ground).toHaveLength(0);
   });
 
   it('cannot fire while reloading', () => {

@@ -168,13 +168,15 @@
   color: var(--accent);
 }
 
-.lobby .lobby-chip .lobby-badge {
+.lobby .lobby-chip .lobby-badge,
+.lobby .lobby-icon-button .lobby-badge {
   position: absolute;
   top: -7px;
   right: -7px;
 }
 
 .lobby .lobby-icon-button {
+  position: relative;
   justify-content: center;
   width: 36px;
   height: 36px;

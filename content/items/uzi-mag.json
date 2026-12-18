@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "uzi-mag",
   "name": "Uzi 32-round magazine",
   "shortName": "Uzi 32",
@@ -9,6 +9,7 @@
   "weight": 0.23,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "platforms": ["uzi"],
   "capacity": 32,
   "caliber": "9x19",

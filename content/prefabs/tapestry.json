@@ -1,0 +1,73 @@
+{
+  "formatVersion": 3,
+  "id": "tapestry",
+  "name": "Wall tapestry",
+  "tags": ["home", "office", "wall"],
+  "colors": {
+    "rod": "#2f3336",
+    "cloth": "#7a2e2a",
+    "band": "#b8973e",
+    "field": "#3f5a4a",
+    "fringe": "#d8c8a0"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 2.62, 0.04],
+      "size": [2.6, 0.04, 0.04],
+      "color": "rod",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.02],
+      "size": [2.4, 1.72, 0.02],
+      "color": "cloth",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1, 0.033],
+      "size": [2.2, 1.52, 0.005],
+      "color": "field",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.25, 0.038],
+      "size": [2.2, 0.06, 0.005],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.75, 0.038],
+      "size": [2.2, 0.06, 0.005],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.25, 0.038],
+      "size": [2.2, 0.06, 0.005],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.45, 0.042],
+      "size": [0.6, 0.6, 0.005],
+      "color": "band",
+      "collide": false,
+      "top": [0, 0.005]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0.02],
+      "size": [2.4, 0.1, 0.01],
+      "color": "fringe",
+      "collide": false
+    }
+  ]
+}

@@ -29,7 +29,7 @@ import { createItem } from './sim/create-item';
 import { POCKET_SECTIONS } from './sim/gear';
 import { keptGear } from './sim/raid';
 import { TEST_ITEMS as items } from './sim/test-items';
-import type { WeaponState } from './sim/weapons';
+import { createWeapon, type WeaponState } from './sim/weapons';
 
 const kit = loadContent(
   STARTING_KIT_FORMAT,
@@ -277,6 +277,134 @@ describe('PROFILE_FORMAT', () => {
     expect('laser' in gun.attachments!).toBe(false);
   });
 
+  it('folds plates into carriers and sells loose ones into Mail (format 24 → 25)', () => {
+    const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
+    old.formatVersion = 24;
+    const plate = (item: string, durability: number) => ({ item, count: 1, durability });
+    // Worn: half and all of its plates' durability left, so three quarters of its max.
+    old.gear.bodyArmor = {
+      item: 'plate-carrier',
+      count: 1,
+      durability: 80,
+      max: 70,
+      plates: { front: plate('ceramic-plate-4', 20), back: plate('ceramic-plate-4', 40) },
+    };
+    old.stash[0].items = [
+      // Stored with no plates: nothing left, to repair.
+      { x: 0, y: 0, rotated: false, item: { item: 'kite-lv-carrier', count: 1, durability: 65 } },
+      // Loose, half worn, and a stack of two new in a bag.
+      { x: 3, y: 0, rotated: false, item: plate('pe-plate-3', 27.5) },
+      {
+        x: 5,
+        y: 0,
+        rotated: false,
+        item: {
+          item: 'bag',
+          count: 1,
+          grid: {
+            w: 4,
+            h: 4,
+            containers: false,
+            items: [{ x: 0, y: 0, rotated: false, item: { item: 'steel-plate-3', count: 2 } }],
+          },
+        },
+      },
+    ];
+    const p = loadContent(PROFILE_FORMAT, old, 'p');
+    expect(p.gear.bodyArmor).toEqual({
+      item: 'plate-carrier',
+      count: 1,
+      durability: 52.5,
+      max: 70,
+    });
+    const [carrier, bag] = p.stash[0]!.items.map((g) => g.item);
+    expect(carrier).toEqual({ item: 'kite-lv-carrier', count: 1, durability: 0 });
+    expect(p.stash[0]!.items).toHaveLength(2);
+    expect(bag!.grid!.items).toEqual([]);
+    // What a vendor paid: half the value new, by wear.
+    expect(p.mail).toHaveLength(1);
+    expect(p.mail![0]).toMatchObject({ id: 'm-1', items: [], money: 3000 + 2 * 4500 });
+    expect(p.mail![0]!.text).toContain('Polyethylene plate III ($3,000)');
+    expect(p.mail![0]!.text).toContain('2 × Steel plate III ($4,500)');
+  });
+
+  it('empties stored bags into Mail, at any depth, and leaves worn ones full (format 25 → 26)', () => {
+    const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
+    old.formatVersion = 25;
+    const cell = (x: number, item: unknown) => ({ x, y: 0, rotated: false, item });
+    const grid = (...items: unknown[]) => ({ w: 4, h: 4, containers: false, items });
+    // A rig in the stash with a watch in it, and a bag in that rig with a bandage.
+    old.stash[0].items = [
+      cell(0, {
+        item: 'rig',
+        count: 1,
+        grid: grid(
+          cell(0, { item: 'watch', count: 1 }),
+          cell(1, { item: 'bag', count: 1, grid: grid(cell(0, { item: 'bandage', count: 1 })) }),
+        ),
+      }),
+    ];
+    // A worn backpack keeps its own.
+    old.gear.backpack = {
+      item: 'bag',
+      count: 1,
+      grid: grid(cell(0, { item: 'pistol', count: 1 })),
+    };
+    const p = loadContent(PROFILE_FORMAT, old, 'p');
+    const rig = p.stash[0]!.items[0]!.item;
+    expect(rig.item).toBe('rig');
+    expect(rig.grid!.items).toEqual([]);
+    expect(p.gear.backpack!.grid.items.map((g) => g.item.item)).toEqual(['pistol']);
+    expect(p.mail).toHaveLength(1);
+    const sent = p.mail![0]!.items;
+    expect(sent.map((i) => i.item)).toEqual(['watch', 'bag', 'bandage']);
+    expect(sent[1]!.grid!.items).toEqual([]);
+  });
+
+  it('renames the armor repair kit the vest repair kit, worn, stored and in Mail (format 27 → 28)', () => {
+    const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
+    old.formatVersion = 27;
+    const kitItem = { item: 'armor-repair-kit', count: 1, left: 20 };
+    old.stash[0].items = [{ x: 0, y: 0, rotated: false, item: kitItem }];
+    old.mail = [{ id: 'm', at: 1, title: 't', text: '', items: [{ ...kitItem }], money: 0 }];
+    const p = loadContent(PROFILE_FORMAT, old, 'p');
+    expect(p.stash[0]!.items[0]!.item).toEqual({ ...kitItem, item: 'vest-repair-kit' });
+    expect(p.mail![0]!.items[0]!.item).toBe('vest-repair-kit');
+  });
+
+  it('sells stored magazines and gives their rounds back through Mail (format 26 → 27)', () => {
+    const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
+    old.formatVersion = 26;
+    const cell = (x: number, item: unknown) => ({ x, y: 0, rotated: false, item });
+    // A gun with no magazine fitted gets its own back, and keeps its rounds.
+    const gun = {
+      ...JSON.parse(JSON.stringify(createWeapon(items, 'smg'))),
+      item: 'm416',
+      mag: 12,
+    };
+    gun.attachments.magazine = null;
+    old.stash[0].items = [
+      cell(0, { item: 'm416-mag', count: 1, mag: 30, loaded: 'ammo-556x45' }),
+      cell(1, { item: 'm9a3-mag', count: 1 }),
+      // An extended magazine is still a part, but holds no rounds now.
+      cell(2, { item: 'smg-drum', count: 1, mag: 10, loaded: 'round' }),
+      cell(3, gun),
+    ];
+    const p = loadContent(PROFILE_FORMAT, old, 'p');
+    const left = p.stash[0]!.items.map((g) => g.item);
+    expect(left.map((i) => i.item)).toEqual(['smg-drum', 'm416']);
+    expect(left[0]!.mag).toBeUndefined();
+    expect(left[1]!.attachments!.magazine).toBe('m416-mag');
+    expect(left[1]!.mag).toBe(12);
+    expect(p.mail).toHaveLength(1);
+    const m = p.mail![0]!;
+    expect(m.money).toBe(1250 + 750);
+    expect(m.items).toEqual([
+      { item: 'ammo-556x45', count: 30 },
+      { item: 'round', count: 10 },
+    ]);
+  });
+
   it('starts the PMC level at 0 and moves British spellings to American (format 18 → 19)', () => {
     const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
     old.formatVersion = 18;
@@ -292,7 +420,8 @@ describe('PROFILE_FORMAT', () => {
     expect(p.vendors).toEqual({ armorer: { rep: 0.2, spent: 5000 } });
     // Renamed to the armor bench, which format 23 then deleted.
     expect(p.hangar).toEqual({});
-    expect(p.stash[0]!.items[0]!.item.item).toBe('armor-repair-kit');
+    // Renamed to the armor repair kit, which format 28 then named the vest repair kit (ID-13).
+    expect(p.stash[0]!.items[0]!.item.item).toBe('vest-repair-kit');
   });
 
   it('takes out crafting and its four modules (format 22 → 23)', () => {
@@ -342,12 +471,15 @@ describe('checkProfile', () => {
     expect(checkProfile(items, p)).toMatch(/overlaps/);
   });
 
-  it('refuses a container in a container, a resized grid and gear in the wrong slot', () => {
+  it('refuses a full bag in a grid, a resized grid and gear in the wrong slot', () => {
     let p = profile();
-    addItem(items, p.gear.rig!.grid!, createItem(items, 'rig'));
-    // addItem refuses it; force it in.
-    p.gear.rig!.grid!.items.push({ x: 0, y: 1, rotated: false, item: createItem(items, 'rig') });
-    expect(checkProfile(items, p)).toMatch(/can't go in rig/);
+    // An empty one is stored rolled up (ID-8): fine anywhere.
+    const rig = createItem(items, 'rig');
+    expect(addItem(items, p.stash[0]!, rig)).toBe(0);
+    expect(checkProfile(items, p)).toBeNull();
+    // A full one never is; addItem refuses it, so fill it where it lies.
+    addItem(items, rig.grid!, createItem(items, 'watch'));
+    expect(checkProfile(items, p)).toMatch(/"rig" can't go in/);
 
     p = profile();
     p.gear.vault!.w = 6;

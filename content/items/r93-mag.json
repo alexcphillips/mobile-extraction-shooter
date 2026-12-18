@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "r93-mag",
   "name": "R93 10-round magazine",
   "shortName": "R93 10",
@@ -9,6 +9,7 @@
   "weight": 0.15,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "weapons": ["r93"],
   "capacity": 10,
   "caliber": "7.62x51",

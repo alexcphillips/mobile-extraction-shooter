@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "sv-98-mag",
   "name": "SV-98 10-round magazine",
   "shortName": "SV-98 10",
@@ -9,6 +9,7 @@
   "weight": 0.15,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "weapons": ["sv-98"],
   "capacity": 10,
   "caliber": "7.62x54R",

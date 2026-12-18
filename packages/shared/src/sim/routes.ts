@@ -2,7 +2,7 @@ import type { CompiledMap } from '../content/compile';
 import { itemDef, type ItemDb } from '../content/items';
 import { addItem, itemHeight, itemWidth, removeAt, type Grid } from '../inventory/grid';
 import type { NavGrid } from '../nav/nav-grid';
-import { nextFloat, nextRange } from '../rng';
+import { nextFloat, nextIntIn, nextRange } from '../rng';
 import { TICK_RATE } from '../tick';
 import type { CollisionWorld } from '../world/collision-world';
 import { containerInReach, lootContainerById, type LootContainer } from './looting';
@@ -53,6 +53,12 @@ export const ROUTES = {
   chokeWait: [4, 8] as const,
   /** Seconds at a loot spot at most, however much is left there. */
   lootMax: 75,
+  /**
+   * How many items an AI takes in a whole raid, fewest and most, and at most how many from
+   * one container or body (the user's call: AI left with full bags; mythics are fair game).
+   */
+  lootTake: [3, 6] as const,
+  lootPerSearch: 1,
   /**
    * A stop is picked by weight × how good the walk is: full between hopNear and hopFar
    * meters, less nearer (down to hopNearRate at 0), and falling off as (hopFar / d)² beyond.
@@ -637,12 +643,16 @@ export function searchTime(state: SimState, key: string): number {
 
 /**
  * Takes what fits from a loot target's grids into c's rig and backpack, the most valuable
- * for its size first. Never its gear (it doesn't change its own). Returns how many items
+ * for its size first, up to ROUTES.lootPerSearch and what's left of its raid's ROUTES.lootTake.
+ * Never its gear (it doesn't change its own). Returns how many items
  * (stacks) it took.
  */
 export function takeLoot(state: SimState, items: ItemDb, c: Character, key: string): number {
   const bags = [c.gear.rig?.grid, c.gear.backpack?.grid].filter((x): x is Grid => !!x);
-  if (!bags.length) return 0;
+  if (!bags.length || !c.ai) return 0;
+  c.ai.lootLeft ??= nextIntIn(state.rng, ROUTES.lootTake[0], ROUTES.lootTake[1]);
+  const most = Math.min(c.ai.lootLeft, ROUTES.lootPerSearch);
+  if (most <= 0) return 0;
   const found: { grid: Grid; i: number; worth: number }[] = [];
   for (const grid of lootGrids(state, key)) {
     grid.items.forEach((g, i) => {
@@ -653,13 +663,16 @@ export function takeLoot(state: SimState, items: ItemDb, c: Character, key: stri
   }
   found.sort((a, b) => b.worth - a.worth);
   const taken = new Map<Grid, number[]>();
+  let room = most;
   for (const f of found) {
+    if (room <= 0) break;
     const item = f.grid.items[f.i]!.item;
     for (const bag of bags) {
       if (addItem(items, bag, item) === 0) {
         const list = taken.get(f.grid) ?? [];
         list.push(f.i);
         taken.set(f.grid, list);
+        room--;
         break;
       }
     }
@@ -673,5 +686,6 @@ export function takeLoot(state: SimState, items: ItemDb, c: Character, key: stri
       n++;
     }
   }
+  c.ai.lootLeft -= n;
   return n;
 }

@@ -1,9 +1,8 @@
 import { z } from 'zod';
-import { PLATE_SIDES } from '../content/items';
 import { ATTACHMENT_SLOTS } from '../content/models';
 import { GEAR_SLOTS, type Hand } from '../sim/gear';
 import type { InventoryAction } from '../sim/looting';
-import type { MedRef } from '../sim/meds';
+import { QUICK_PIECES, type MedRef } from '../sim/meds';
 import type { PlayerInput } from '../sim/state';
 
 /*
@@ -54,7 +53,6 @@ const target = z.union([
 ]);
 const slot = z.enum(ATTACHMENT_SLOTS);
 const partRef = z.object({ gun: itemRef, slot, part: id }).strict();
-const side = z.enum(PLATE_SIDES);
 const count = z.number().int().min(1).max(100_000);
 
 const action = z.discriminatedUnion('type', [
@@ -82,23 +80,30 @@ const action = z.discriminatedUnion('type', [
   z
     .object({ type: z.literal('detach'), gun: itemRef, slot, part: id, to: spot.nullable() })
     .strict(),
-  z.object({ type: z.literal('repair'), kit: itemRef, armor: itemRef }).strict(),
+  z
+    .object({
+      type: z.literal('repair'),
+      kit: itemRef,
+      armor: itemRef,
+      fitted: z.literal(true).optional(),
+    })
+    .strict(),
   z.object({ type: z.literal('unload'), gun: itemRef }).strict(),
   z.object({ type: z.literal('strip'), gun: itemRef }).strict(),
   z.object({ type: z.literal('fold'), gun: itemRef, folded: z.boolean() }).strict(),
   z.object({ type: z.literal('mount'), helmet: itemRef, from: itemRef }).strict(),
-  z
-    .object({ type: z.literal('plate'), carrier: itemRef, from: itemRef, side: side.optional() })
-    .strict(),
-  z
-    .object({ type: z.literal('unplate'), carrier: itemRef, side, plate: id, to: spot.nullable() })
-    .strict(),
+  z.object({ type: z.literal('wear'), from: itemRef, slot: gearSlot }).strict(),
   z.object({ type: z.literal('unmount'), helmet: itemRef, part: id, to: spot.nullable() }).strict(),
   z.object({ type: z.literal('load'), gun: itemRef, from: itemRef }).strict(),
-  z.object({ type: z.literal('pack'), stop: z.boolean().optional() }).strict(),
 ]);
 const med = z
-  .object({ grid: index, index, item: id, zone: z.number().int().min(0).max(6).optional() })
+  .object({
+    grid: index,
+    index,
+    item: id,
+    zone: z.number().int().min(0).max(6).optional(),
+    repair: z.enum(QUICK_PIECES).optional(),
+  })
   .strict();
 
 const HANDS = new Set<string>(['primary1', 'primary2', 'sidearm', 'knife']);
@@ -134,7 +139,6 @@ export function cleanInput(raw: unknown): PlayerInput | null {
   if (raw.prone === true) out.prone = true;
   if (raw.lean !== undefined) out.lean = num(raw.lean, -1, 1);
   if (raw.slide === true) out.slide = true;
-  if (raw.quickReload === true) out.quickReload = true;
   if (raw.magCheck === true) out.magCheck = true;
   if (raw.ammo !== undefined) out.ammo = str(raw.ammo);
   if (typeof raw.draw === 'string' && HANDS.has(raw.draw)) out.draw = raw.draw as Hand;

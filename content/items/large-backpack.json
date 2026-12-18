@@ -1,9 +1,10 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "large-backpack",
   "name": "Atlas rucksack",
   "type": "container",
   "size": [4, 4],
+  "rolled": [3, 2],
   "value": 20000,
   "weight": 2,
   "rarity": "epic",
@@ -28,6 +29,81 @@
         "color": "#3f4432"
       },
       { "type": "box", "pos": [0, 1.064, 0.325], "size": [0.217, 0.138, 0.059], "color": "#3f4432" }
+    ]
+  },
+  "rolledModel": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.109, 0],
+        "roll": 90,
+        "radius": 0.109,
+        "height": 0.44,
+        "sides": 12,
+        "color": "#4a4f3a",
+        "name": "roll"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.222, 0.109, 0],
+        "roll": 90,
+        "radius": 0.072,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#3a3e2d",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.222, 0.109, 0],
+        "roll": 90,
+        "radius": 0.072,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#3a3e2d",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.123, 0.109, 0],
+        "roll": 90,
+        "radius": 0.115,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#35392a",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [-0.123, 0.109, -0.117],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#21241a",
+        "name": "buckle"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.123, 0.109, 0],
+        "roll": 90,
+        "radius": 0.115,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#35392a",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [0.123, 0.109, -0.117],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#21241a",
+        "name": "buckle"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.23, 0],
+        "size": [0.09, 0.014, 0.024],
+        "color": "#35392a",
+        "name": "handle"
+      }
     ]
   }
 }

@@ -1,9 +1,10 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "small-backpack",
   "name": "Trailhead daypack",
   "type": "container",
   "size": [2, 2],
+  "rolled": [2, 1],
   "value": 5000,
   "weight": 0.5,
   "rarity": "common",
@@ -23,11 +24,81 @@
         "size": [0.276, 0.059, 0.158],
         "color": "#3f4432"
       },
+      { "type": "box", "pos": [0, 1.064, 0.325], "size": [0.217, 0.138, 0.059], "color": "#3f4432" }
+    ]
+  },
+  "rolledModel": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.066, 0],
+        "roll": 90,
+        "radius": 0.066,
+        "height": 0.3,
+        "sides": 12,
+        "color": "#4a4f3a",
+        "name": "roll"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.152, 0.066, 0],
+        "roll": 90,
+        "radius": 0.043,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#3a3e2d",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.152, 0.066, 0],
+        "roll": 90,
+        "radius": 0.043,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#3a3e2d",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.084, 0.066, 0],
+        "roll": 90,
+        "radius": 0.072,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#35392a",
+        "name": "strap"
+      },
       {
         "type": "box",
-        "pos": [0, 1.064, 0.325],
-        "size": [0.217, 0.138, 0.059],
-        "color": "#3f4432"
+        "pos": [-0.084, 0.066, -0.074],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#21241a",
+        "name": "buckle"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.084, 0.066, 0],
+        "roll": 90,
+        "radius": 0.072,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#35392a",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [0.084, 0.066, -0.074],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#21241a",
+        "name": "buckle"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.144, 0],
+        "size": [0.09, 0.014, 0.024],
+        "color": "#35392a",
+        "name": "handle"
       }
     ]
   }

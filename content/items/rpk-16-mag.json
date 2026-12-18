@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "rpk-16-mag",
   "name": "RPK-16 45-round magazine",
   "shortName": "RPK-16 45",
@@ -9,6 +9,7 @@
   "weight": 0.25,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "platforms": ["ak"],
   "capacity": 45,
   "caliber": "5.45x39",

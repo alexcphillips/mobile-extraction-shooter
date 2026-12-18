@@ -249,11 +249,11 @@ describe('the stash', () => {
   it('repairs at once, spending the kit unless the infinite consumables cheat is on', () => {
     const p = profile();
     const s = openStash(p);
-    addItem(items, p.stash[0]!, createItem(items, 'repair-kit'));
-    const index = p.stash[0]!.items.findIndex((g) => g.item.item === 'repair-kit');
+    addItem(items, p.stash[0]!, createItem(items, 'helmet-kit'));
+    const index = p.stash[0]!.items.findIndex((g) => g.item.item === 'helmet-kit');
     const action: InventoryAction = {
       type: 'repair',
-      kit: { ...stash, index, item: 'repair-kit' },
+      kit: { ...stash, index, item: 'helmet-kit' },
       armor: { owner: self, slot: 'helmet', item: 'helmet' },
     };
     p.gear.helmet!.durability = 10;
@@ -353,9 +353,11 @@ describe('the stash', () => {
     expect(checkProfile(items, p)).toMatch(/category pages/);
   });
 
-  it('moves items in and out of a backpack stored in the stash', () => {
+  it('stores a worn backpack rolled up and empty, its contents on the stash pages (ID-8)', () => {
     const p = profile();
+    addItem(items, p.gear.backpack!.grid!, createItem(items, 'watch'));
     const before = JSON.parse(JSON.stringify(p)) as Profile;
+    const watches = countOf(p.stash[0]!, 'watch');
     const s = openStash(p);
     expect(
       applyStash(s, items, {
@@ -364,59 +366,69 @@ describe('the stash', () => {
         to: stashOwner(0),
       }),
     ).toBe(true);
+    expect(p.gear.backpack).toBeNull();
     const at = p.stash[0]!.items.findIndex((g) => g.item.item === 'backpack');
-    const inBag = { ...stash, inside: { index: at, item: 'backpack' } };
-    expect(stashGridOf(p, inBag)).toBe(p.stash[0]!.items[at]!.item.grid);
-    // Not if what's there isn't what the sender saw.
-    expect(stashGridOf(p, { ...stash, inside: { index: at, item: 'rig' } })).toBeNull();
-    const watch = p.stash[0]!.items.findIndex((g) => g.item.item === 'watch');
+    expect(p.stash[0]!.items[at]!.item.grid!.items).toEqual([]);
+    expect(countOf(p.stash[0]!, 'watch')).toBe(watches + 1);
+    // A stored bag never opens: nothing goes in or comes out of it.
+    expect(stashGridOf(p, { ...stash, inside: { index: at, item: 'backpack' } })).toBeNull();
+    const w = p.stash[0]!.items.findIndex((g) => g.item.item === 'watch');
     expect(
       applyStash(s, items, {
         type: 'move',
-        from: { ...stash, index: watch, item: 'watch' },
-        to: { ...inBag, x: 0, y: 0, rotated: false },
-      }),
-    ).toBe(true);
-    // Moving the watch out shifted the backpack down one.
-    const at2 = p.stash[0]!.items.findIndex((g) => g.item.item === 'backpack');
-    const bag = p.stash[0]!.items[at2]!.item.grid!;
-    expect(countOf(bag, 'watch')).toBe(1);
-    // A double-tap from the backpack goes into what you carry.
-    expect(
-      applyStash(s, items, {
-        type: 'quick',
-        from: { ...stash, inside: { index: at2, item: 'backpack' }, index: 0, item: 'watch' },
-        to: self,
-      }),
-    ).toBe(true);
-    expect(countOf(bag, 'watch')).toBe(0);
-    expect(countOf(p.gear.pockets, 'watch')).toBe(1);
-    // And a double-tap of yours into the open backpack goes into it, not the page.
-    const w = p.gear.pockets.items.findIndex((g) => g.item.item === 'watch');
-    expect(
-      applyStash(s, items, {
-        type: 'quick',
-        from: { owner: self, grid: 'pockets', index: w, item: 'watch' },
-        to: stashOwner(0),
-        inside: { index: at2, item: 'backpack' },
-      }),
-    ).toBe(true);
-    expect(countOf(bag, 'watch')).toBe(1);
-    expect(itemGained(items, before, p)).toBeNull();
-    // A full backpack refuses it rather than the page taking it.
-    while (addItem(items, bag, createItem(items, 'round', 60)) === 0);
-    const r = p.gear.pockets.items.findIndex((g) => g.item.item === 'round');
-    const n = countOf(p.stash[0]!, 'round');
-    expect(
-      applyStash(s, items, {
-        type: 'quick',
-        from: { owner: self, grid: 'pockets', index: r, item: 'round' },
-        to: stashOwner(0),
-        inside: { index: at2, item: 'backpack' },
+        from: { ...stash, index: w, item: 'watch' },
+        to: { ...stash, inside: { index: at, item: 'backpack' }, x: 0, y: 0, rotated: false },
       }),
     ).toBe(false);
-    expect(countOf(p.stash[0]!, 'round')).toBe(n);
+    expect(itemGained(items, before, p)).toBeNull();
     expect(checkProfile(items, p)).toBeNull();
+  });
+
+  it("swaps a stored bag on, moving the worn one's contents in, or nothing with no room", () => {
+    const p = profile();
+    p.stash = [p.stash[0]!];
+    const small = createItem(items, 'day-pack');
+    addItem(items, p.stash[0]!, small);
+    addItem(items, p.gear.backpack!.grid!, createItem(items, 'watch'));
+    addItem(items, p.gear.backpack!.grid!, createItem(items, 'cash', 40));
+    // No room on the page for what the small one can't take.
+    while (addItem(items, p.stash[0]!, createItem(items, 'watch')) === 0);
+    const before = JSON.parse(JSON.stringify(p)) as Profile;
+    const s = openStash(p);
+    const from = () => ({
+      ...stash,
+      index: p.stash[0]!.items.findIndex((g) => g.item === small),
+      item: 'day-pack',
+    });
+    const onto = { owner: self, slot: 'backpack' } as const;
+    expect(applyStash(s, items, { type: 'move', from: from(), to: onto })).toBe(false);
+    expect(p).toEqual(before);
+    // With room, it goes on: what fits moves in, the rest goes on the page.
+    p.stash[0]!.items = p.stash[0]!.items.filter((g) => g.item.item !== 'watch');
+    const old = p.gear.backpack!;
+    expect(applyStash(s, items, { type: 'move', from: from(), to: onto })).toBe(true);
+    expect(p.gear.backpack).toBe(small);
+    expect(small.grid!.items).toHaveLength(1);
+    expect(old.grid!.items).toEqual([]);
+    expect(checkProfile(items, p)).toBeNull();
+  });
+
+  it("keeps a worn backpack on when its contents don't all fit in the stash", () => {
+    const p = profile();
+    p.stash = [p.stash[0]!];
+    p.stash[0]!.items = [];
+    while (addItem(items, p.stash[0]!, createItem(items, 'pistol')) === 0);
+    addItem(items, p.gear.backpack!.grid!, createItem(items, 'watch'));
+    const before = JSON.parse(JSON.stringify(p)) as Profile;
+    const s = openStash(p);
+    expect(
+      applyStash(s, items, {
+        type: 'quick',
+        from: { owner: self, slot: 'backpack', item: 'backpack' },
+        to: stashOwner(0),
+      }),
+    ).toBe(false);
+    expect(p).toEqual(before);
   });
 });
 

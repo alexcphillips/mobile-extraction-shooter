@@ -33,11 +33,11 @@ describe('visors', () => {
     const { state, c } = setup();
     const helmet = c.gear.helmet!;
     helmet.fitted = createItem(items, 'visor');
-    woundZone(state, items, c, HEAD, 30, round, 0, 'shot', 0, -10, true);
+    woundZone(state, items, c, HEAD, 30, round, 0, 'shot', true);
     expect(helmet.fitted.durability).toBeLessThan(20);
     expect(helmet.durability).toBe(40);
     // From the front, but over the brow.
-    woundZone(state, items, c, HEAD, 30, round, 0, 'shot', 0, -10);
+    woundZone(state, items, c, HEAD, 30, round, 0, 'shot');
     expect(helmet.durability).toBeLessThan(40);
   });
 
@@ -45,7 +45,7 @@ describe('visors', () => {
     const { state, c } = setup();
     const helmet = c.gear.helmet!;
     helmet.fitted = { ...createItem(items, 'visor'), durability: 0 };
-    woundZone(state, items, c, HEAD, 30, round, 0, 'shot', 0, -10, true);
+    woundZone(state, items, c, HEAD, 30, round, 0, 'shot', true);
     expect(helmet.durability).toBe(40);
     expect(c.health.hp[HEAD]).toBe(5);
     expect(state.events).toContainEqual(
@@ -56,7 +56,7 @@ describe('visors', () => {
   it('a helmet that covers the face takes a face hit with no visor (GZ-3)', () => {
     const { state, c } = setup();
     equip(c, items, 'helmet', createArmor(items, 'mask-helmet'));
-    woundZone(state, items, c, HEAD, 30, round, 0, 'shot', 0, -10, true);
+    woundZone(state, items, c, HEAD, 30, round, 0, 'shot', true);
     expect(c.gear.helmet!.durability).toBeLessThan(50);
     expect(c.health.hp[HEAD]).toBe(35);
   });

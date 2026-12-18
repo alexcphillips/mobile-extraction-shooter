@@ -1,12 +1,10 @@
 import {
   armorDef,
   armorStatsOf,
-  carrierOf,
+  bodyArmorOf,
   itemDef,
-  softZonesOf,
   type AmmoDef,
   type ItemDb,
-  type PlateSide,
 } from '../content/items';
 import type { Item } from '../inventory/grid';
 import { chance, nextRange } from '../rng';
@@ -308,23 +306,9 @@ export function shootCharacter(
   ammo: Wound,
   by: EntityId,
   cause: 'shot' | 'melee' = 'shot',
-  fromX = NaN,
-  fromZ = NaN,
   face = false,
 ): void {
-  woundZone(
-    state,
-    items,
-    c,
-    zone,
-    ammo.damage * HEALTH.multiplier[zone]!,
-    ammo,
-    by,
-    cause,
-    fromX,
-    fromZ,
-    face,
-  );
+  woundZone(state, items, c, zone, ammo.damage * HEALTH.multiplier[zone]!, ammo, by, cause, face);
 }
 
 /** How far either side of straight ahead a hit counts as from the front, as a cosine. */
@@ -346,28 +330,15 @@ export function fromFront(c: Character, fromX: number, fromZ: number, cos = FRON
 /**
  * What a hit on a zone meets (one check, no layering). On the head: a face hit (GZ-3) meets
  * a visor fitted to the helmet, else a helmet that covers the face (`coversFace`), else
- * nothing; any other head hit, the helmet. On the chest (the thorax) or stomach, chestArmor,
- * as its carrier covers that zone: the plate on the side hit, else its soft armor.
+ * nothing; any other head hit, the helmet. On the chest (the thorax) or stomach, chestArmor
+ * if it covers that zone (ID-6: one piece, one level, no plates).
  */
-function armorHit(
-  items: ItemDb,
-  c: Character,
-  zone: Zone,
-  fromX: number,
-  fromZ: number,
-  face: boolean,
-): ArmorState | null {
+function armorHit(items: ItemDb, c: Character, zone: Zone, face: boolean): ArmorState | null {
   if (zone === CHEST || zone === STOMACH) {
     const chest = chestArmor(items, c.gear);
-    const carrier = chest && carrierOf(itemDef(items, chest.item));
-    // Armor that isn't a carrier (an armored rig) covers the thorax only.
-    if (!chest || !carrier) return zone === CHEST ? chest : null;
-    const covers = zone === CHEST ? 'thorax' : 'stomach';
-    if (carrier.plates?.length && (carrier.plateZones ?? ['thorax']).includes(covers)) {
-      const plate = chest.plates?.[fromFront(c, fromX, fromZ, 0) ? 'front' : 'back'];
-      if (plate && (plate.durability ?? 0) > 0) return plate as ArmorState;
-    }
-    return softZonesOf(carrier).includes(covers) ? chest : null;
+    const body = chest && bodyArmorOf(itemDef(items, chest.item));
+    if (!chest || !body) return null;
+    return body.zones.includes(zone === CHEST ? 'thorax' : 'stomach') ? chest : null;
   }
   if (zone !== HEAD) return null;
   const helmet = c.gear.helmet;
@@ -393,8 +364,6 @@ export function woundZone(
   wound: Wound,
   by: EntityId,
   cause: DamageCause,
-  fromX = NaN,
-  fromZ = NaN,
   face = false,
 ): void {
   if (c.health.dead || byAlly(state, c, by)) return;
@@ -416,7 +385,7 @@ export function woundZone(
   }
   let absorbed = 0;
   let stopped = false;
-  const armor = armorHit(items, c, zone, fromX, fromZ, face);
+  const armor = armorHit(items, c, zone, face);
   if (armor && armor.durability > 0) {
     const level = armorStatsOf(items, armor.item).level;
     stopped = wound.level < level;
@@ -540,28 +509,7 @@ export function restoreHealth(c: Character, items: ItemDb): void {
 
 /** New armor, at its durability times condition (0–1). */
 export function createArmor(items: ItemDb, id: string, condition = 1): ArmorState {
-  const armor: ArmorState = {
-    item: id,
-    count: 1,
-    durability: armorStatsOf(items, id).durability * condition,
-  };
-  return withPlates(items, armor, condition);
-}
-
-/** A carrier's plates as it comes (GZ-4: comesWith), at its condition; anything else as it is. */
-export function withPlates<T extends Item>(items: ItemDb, item: T, condition = 1): T {
-  const carrier = carrierOf(itemDef(items, item.item));
-  const sides = Object.entries(carrier?.comesWith ?? {}) as [PlateSide, string][];
-  if (!sides.length) return item;
-  item.plates = {};
-  for (const [side, plate] of sides) {
-    item.plates[side] = {
-      item: plate,
-      count: 1,
-      durability: armorStatsOf(items, plate).durability * condition,
-    };
-  }
-  return item;
+  return { item: id, count: 1, durability: armorStatsOf(items, id).durability * condition };
 }
 
 /** Puts on new armor at full durability, in the slot its item says, replacing what was there. */

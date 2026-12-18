@@ -77,7 +77,7 @@ describe('a tilted container', () => {
     const y = 4 * sin - 2.8 * cos;
     const world = worldWith([{ type: 'group', pos: [0, y, 0], pitch, nodes: CONTAINER }]);
     const { c, walk } = walker(world, 0, -6);
-    walk(2);
+    walk(2.5);
     // Near the top, the height is the roof's plane there.
     expect(c.z).toBeGreaterThan(0.5);
     expect(c.y).toBeCloseTo(y + 2.8 / cos + c.z * Math.tan(20 * DEG), 1);

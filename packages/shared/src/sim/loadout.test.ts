@@ -15,11 +15,21 @@ import { equipLoadout } from './loadout';
 import { createState, spawnCharacter, type Character } from './state';
 import { TEST_ITEMS } from './test-items';
 
+/** Spares of every gun kind between these, at every round level. */
+const spares = (lo: number, hi = lo): LoadoutDef['spares'] => ({
+  auto: [lo, hi],
+  sniper: [lo, hi],
+  semi: [lo, hi],
+  autoPistol: [lo, hi],
+  byLevel: [1, 1, 1, 1, 1, 1],
+});
+
 function loadout(parts: Partial<LoadoutDef> = {}): LoadoutDef {
   return {
     formatVersion: LOADOUT_FORMAT_VERSION,
     id: 'kit',
-    weapons: [{ weight: 1, item: 'rifle', spare: [10, 20] }],
+    weapons: [{ weight: 1, item: 'rifle' }],
+    spares: spares(10, 20),
     ...parts,
   };
 }
@@ -38,8 +48,8 @@ describe('loadouts', () => {
   it('picks each part by weight', () => {
     const kit = loadout({
       weapons: [
-        { weight: 3, item: 'rifle', spare: [0, 0] },
-        { weight: 1, item: 'pistol', spare: [0, 0] },
+        { weight: 3, item: 'rifle' },
+        { weight: 1, item: 'pistol' },
       ],
       helmets: [
         { weight: 1, item: null },
@@ -66,7 +76,6 @@ describe('loadouts', () => {
         {
           weight: 1,
           item: 'rifle',
-          spare: [10, 20],
           attachments: [
             { item: 'big-mag' },
             { item: 'scope', chance: 0 },
@@ -75,6 +84,7 @@ describe('loadouts', () => {
         },
       ],
       bodyArmor: [{ weight: 1, item: 'vest', condition: [0.5, 0.6] }],
+      spares: spares(10, 20),
     });
     const rng = createRng(5);
     const c = character();
@@ -117,17 +127,17 @@ describe('loadouts', () => {
     const bad = (parts: Partial<LoadoutDef>): (() => void) => {
       return () => checkEnemies(new Map(), new Map([['kit', loadout(parts)]]), TEST_ITEMS);
     };
-    expect(bad({ weapons: [{ weight: 1, item: 'helmet', spare: [0, 0] }] })).toThrow(/not weapon/);
+    expect(bad({ weapons: [{ weight: 1, item: 'helmet' }], spares: spares(0, 0) })).toThrow(
+      /not weapon/,
+    );
     expect(
       bad({
-        weapons: [{ weight: 1, item: 'pistol', spare: [0, 0], attachments: [{ item: 'big-mag' }] }],
+        weapons: [{ weight: 1, item: 'pistol', attachments: [{ item: 'big-mag' }] }],
       }),
     ).toThrow(/doesn't fit/);
     expect(
       bad({
-        weapons: [
-          { weight: 1, item: 'rifle', spare: [0, 0], ammo: [{ weight: 1, item: 'shell' }] },
-        ],
+        weapons: [{ weight: 1, item: 'rifle', ammo: [{ weight: 1, item: 'shell' }] }],
       }),
     ).toThrow(/doesn't fire "shell"/);
     expect(bad({ helmets: [{ weight: 1, item: 'vest' }] })).toThrow(/not helmet armor/);
@@ -163,7 +173,8 @@ describe('loadouts', () => {
 
   it('rolls grenades by weight and count, stowed first so they go in the pockets (AI-6)', () => {
     const kit = loadout({
-      weapons: [{ weight: 1, item: 'rifle', spare: [200, 200] }],
+      weapons: [{ weight: 1, item: 'rifle' }],
+      spares: spares(200, 200),
       grenades: [
         { weight: 1, item: null },
         { weight: 3, item: 'grenade', count: [1, 2] },
@@ -184,7 +195,8 @@ describe('loadouts', () => {
 
   it('rolls each group of meds by weight and count, in reach before the spare rounds', () => {
     const kit = loadout({
-      weapons: [{ weight: 1, item: 'rifle', spare: [300, 300] }],
+      weapons: [{ weight: 1, item: 'rifle' }],
+      spares: spares(300, 300),
       rigs: [{ weight: 1, item: 'rig' }],
       meds: [
         [
@@ -231,7 +243,8 @@ describe('loadouts', () => {
 
   it('puts a pistol in the sidearm slot, wears a rig and backpack, and stows the spare rounds', () => {
     const kit = loadout({
-      weapons: [{ weight: 1, item: 'pistol', spare: [250, 250] }],
+      weapons: [{ weight: 1, item: 'pistol' }],
+      spares: spares(250, 250),
       rigs: [{ weight: 1, item: 'rig' }],
       backpacks: [{ weight: 1, item: 'backpack' }],
     });
@@ -258,13 +271,13 @@ describe('loadouts', () => {
         {
           weight: 1,
           item: 'rifle',
-          spare: [10, 10],
           ammo: [
             { weight: 1, item: 'round' },
             { weight: 1, item: 'ap-round' },
           ],
         },
       ],
+      spares: spares(10),
     });
     const rng = createRng(5);
     const c = character();
@@ -281,11 +294,7 @@ describe('loadouts', () => {
   it('rejects a backwards range or a condition above 1', () => {
     const raw = (parts: Record<string, unknown>) => ({ ...loadout(), ...parts });
     expect(() =>
-      loadContent(
-        LOADOUT_FORMAT,
-        raw({ weapons: [{ weight: 1, item: 'rifle', spare: [20, 10] }] }),
-        'kit',
-      ),
+      loadContent(LOADOUT_FORMAT, raw({ spares: { ...spares(0), auto: [20, 10] } }), 'kit'),
     ).toThrow(/min must not be above max/);
     expect(() =>
       loadContent(
@@ -297,35 +306,18 @@ describe('loadouts', () => {
   });
 });
 
-describe('spare magazines (MG-3)', () => {
-  const rig = { rigs: [{ weight: 1, item: 'rig' }] };
-
-  it('a magazine-fed gun gets 3 full spares, or 4 with rounds for 5; the rest stay loose', () => {
-    const count = (c: Character) => {
-      const mags = [...c.gear.pockets.items, ...c.gear.rig!.grid.items].filter(
-        (g) => g.item.item === 'smg-mag',
-      );
-      return {
-        mags: mags.length,
-        full: mags.every((g) => g.item.mag === 20),
-        loose: carriedAmmo(c, 'round'),
-      };
-    };
-    const few = character();
-    equipLoadout(
-      few,
-      TEST_ITEMS,
-      loadout({ ...rig, weapons: [{ weight: 1, item: 'smg', spare: [70, 70] }] }),
-      createRng(1),
-    );
-    expect(count(few)).toEqual({ mags: 3, full: true, loose: 10 });
-    const many = character();
-    equipLoadout(
-      many,
-      TEST_ITEMS,
-      loadout({ ...rig, weapons: [{ weight: 1, item: 'smg', spare: [110, 110] }] }),
-      createRng(1),
-    );
-    expect(count(many)).toEqual({ mags: 4, full: true, loose: 30 });
+describe('spares (ID-10)', () => {
+  it('are loot only: rounds by gun kind, cut by the round level', () => {
+    const kit = loadout({
+      weapons: [{ weight: 1, item: 'smg', ammo: [{ weight: 1, item: 'ap-round' }] }],
+      spares: { ...spares(0), auto: [100, 100], byLevel: [1, 1, 1, 1, 0.25, 0] },
+      rigs: [{ weight: 1, item: 'rig' }],
+      backpacks: [{ weight: 1, item: 'backpack' }],
+    });
+    const c = character();
+    equipLoadout(c, TEST_ITEMS, kit, createRng(1));
+    // ap-round is level 5: a quarter of the count, loose; no magazines.
+    expect(carriedAmmo(c, 'ap-round')).toBe(25);
+    expect(heldWeapon(c)!.mag).toBe(20);
   });
 });

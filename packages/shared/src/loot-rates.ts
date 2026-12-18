@@ -33,7 +33,7 @@ export interface MarkerRolls {
 
 /** Every loot container and loose spot on a map with the tables it rolls per raid, on average. */
 export function markerRolls(
-  map: CompiledMap,
+  map: Pick<CompiledMap, 'markers' | 'lootGroups'>,
   kinds: LootKinds,
   blends: LootBlends,
   tables: LootTables,

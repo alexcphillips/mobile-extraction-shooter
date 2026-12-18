@@ -154,30 +154,36 @@ function sideRail(add, rings, side, { y = 1.712, from = -0.105, to = 0.035 } = {
   const len = to - from;
   const mid = (from + to) / 2;
   const tag = side < 0 ? 'L' : 'R';
+  // A notched accessory rail: a darker base on the shell, raised teeth on it with gaps
+  // between, so the notches read as cut into it. The teeth's outer face is the rail's.
+  const h = 0.03;
   add({
     type: 'box',
     name: `rail ${tag}`,
-    pos: [x, y, mid],
-    size: [0.014, 0.026, len],
-    color: rail,
+    pos: [x - side * 0.002, y, mid],
+    size: [0.01, h, len],
+    color: dark,
   });
-  // slots: dark bars standing a little out of the rail's outer face
-  for (let i = 0; i < 4; i++) {
-    const z = from + len * ((i + 0.75) / 4.5);
+  const teeth = 5;
+  const gap = 0.007;
+  const tooth = (len - gap * (teeth - 1)) / teeth;
+  for (let i = 0; i < teeth; i++) {
+    const z = from + tooth / 2 + i * (tooth + gap);
     add({
       type: 'box',
-      name: `rail ${tag} slot ${i + 1}`,
-      pos: [x + side * 0.0075, y, z],
-      size: [0.002, 0.012, 0.009],
-      color: dark,
+      name: `rail ${tag} tooth ${i + 1}`,
+      pos: [x, y, z],
+      size: [0.014, h, tooth],
+      color: rail,
     });
   }
-  for (const z of [from + 0.012, to - 0.012])
+  // a bolt through each end tooth, proud of it
+  for (const z of [from + tooth / 2, to - tooth / 2])
     add({
       type: 'cylinder',
       name: `rail ${tag} bolt`,
-      pos: [x + side * 0.008, y + 0.0, z],
-      radius: 0.0045,
+      pos: [x + side * 0.008, y, z],
+      radius: 0.0055,
       height: 0.004,
       sides: 6,
       roll: 90,
@@ -193,12 +199,12 @@ function shroud(
   add,
   rings,
   colors,
-  { bottom = 1.7, top = 1.752, wBottom = 0.082, wTop = 0.064 } = {},
+  { bottom = 1.698, top = 1.758, wBottom = 0.096, wTop = 0.076 } = {},
 ) {
   const [plate, dark, bolt] = colors;
   const [, fb] = faceAt(rings, bottom);
   const [, ft] = faceAt(rings, top);
-  const t = 0.012;
+  const t = 0.014;
   add({
     type: 'hull',
     name: 'shroud',
@@ -215,31 +221,61 @@ function shroud(
     ],
     color: plate,
   });
-  // the slot the mount drops into, low in the middle, standing out of the plate's face
-  const ys = bottom + 0.016;
-  const fs = fb + ((ft - fb) * (ys - bottom)) / (top - bottom) - t - 0.002;
+  // Where the plate's face is at a height, and how it leans.
+  const faceZ = (y) => fb + ((ft - fb) * (y - bottom)) / (top - bottom) - t;
+  const lean = -Math.atan2(ft - fb, top - bottom) * (180 / Math.PI);
+  // A dark window framed by the plate, then the bracket the mount drops onto standing out
+  // of it, with its slot; a tab over the top.
+  const yw = bottom + (top - bottom) * 0.48;
+  add({
+    type: 'box',
+    name: 'shroud window',
+    pos: [0, yw, faceZ(yw) - 0.001],
+    size: [wTop - 0.022, (top - bottom) * 0.56, 0.004],
+    pitch: lean,
+    color: dark,
+  });
+  const yb = bottom + (top - bottom) * 0.42;
+  add({
+    type: 'box',
+    name: 'shroud bracket',
+    pos: [0, yb, faceZ(yb) - 0.004],
+    size: [0.03, 0.026, 0.008],
+    pitch: lean,
+    color: plate,
+  });
   add({
     type: 'box',
     name: 'shroud slot',
-    pos: [0, ys, fs],
-    size: [0.024, 0.02, 0.006],
-    pitch: -Math.atan2(ft - fb, top - bottom) * (180 / Math.PI),
+    pos: [0, yb - 0.002, faceZ(yb) - 0.008],
+    size: [0.014, 0.012, 0.003],
+    pitch: lean,
     color: dark,
   });
-  for (const x of [-1, 1]) {
-    const yb = top - 0.012;
-    const fz = fb + ((ft - fb) * (yb - bottom)) / (top - bottom) - t - 0.001;
-    add({
-      type: 'cylinder',
-      name: 'shroud screw',
-      pos: [x * (wTop / 2 - 0.011), yb, fz],
-      radius: 0.004,
-      height: 0.004,
-      sides: 6,
-      pitch: 90,
-      color: bolt,
-    });
-  }
+  add({
+    type: 'box',
+    name: 'shroud tab',
+    pos: [0, top - 0.002, faceZ(top) + 0.002],
+    size: [wTop * 0.5, 0.01, 0.01],
+    pitch: lean,
+    color: plate,
+  });
+  // four screws in the frame's corners
+  for (const x of [-1, 1])
+    for (const [y, w] of [
+      [top - 0.01, wTop],
+      [bottom + 0.01, wBottom],
+    ])
+      add({
+        type: 'cylinder',
+        name: 'shroud screw',
+        pos: [x * (w / 2 - 0.009), y, faceZ(y) - 0.001],
+        radius: 0.0045,
+        height: 0.004,
+        sides: 6,
+        pitch: 90,
+        color: bolt,
+      });
 }
 
 /**
@@ -268,6 +304,16 @@ function rearPouch(add, rings, colors, { y = 1.735, w = 0.09, h = 0.048, d = 0.0
     pitch: lean,
     color: flap,
   });
+  // two straps down over it, holding it to the shell
+  for (const x of [-1, 1])
+    add({
+      type: 'box',
+      name: 'rear pouch strap',
+      pos: [x * w * 0.28, y - 0.004, back + d - 0.001],
+      size: [0.012, h + 0.004, 0.004],
+      pitch: lean,
+      color: flap,
+    });
 }
 
 /** A hook-and-loop patch lying on the shell's top facet, a little forward. */
@@ -1017,37 +1063,66 @@ function assaultHelmet() {
  */
 function headset({ cup, cap, band, mic }) {
   const { parts, add } = partList();
+  // Electronic ear defenders (CS-4): 8-sided cups, a stepped outer cap with a rib across
+  // it, held in yokes on a thin band over a pad. Nothing stands further out than the cap's
+  // face (x ±0.152), so the head's outline is unchanged.
   for (const side of [-1, 1]) {
     const tag = side < 0 ? 'L' : 'R';
     add({
       name: `cup ${tag}`,
       type: 'cylinder',
       pos: [side * 0.122, 1.643, -0.008],
-      radius: 0.046,
-      radiusTop: 0.046,
+      radius: 0.044,
+      radiusTop: 0.041,
       height: 0.04,
-      sides: 6,
+      sides: 8,
       color: cup,
       roll: side * 90,
-      pitch: 30,
+      pitch: 22.5,
     });
     add({
       name: `cup cap ${tag}`,
       type: 'cylinder',
-      pos: [side * 0.146, 1.643, -0.008],
-      radius: 0.034,
+      pos: [side * 0.145, 1.643, -0.008],
+      radius: 0.036,
       radiusTop: 0.03,
-      height: 0.012,
-      sides: 6,
+      height: 0.014,
+      sides: 8,
       color: cap,
       roll: side * 90,
-      pitch: 30,
+      pitch: 22.5,
+    });
+    // the rib across the cap, and the cup's buttons on its front edge
+    add({
+      name: `cup rib ${tag}`,
+      type: 'box',
+      pos: [side * 0.147, 1.643, -0.008],
+      size: [0.01, 0.05, 0.012],
+      color: cup,
+    });
+    if (side > 0)
+      for (const y of [1.656, 1.636])
+        add({
+          name: 'cup button',
+          type: 'box',
+          pos: [0.13, y, -0.056],
+          size: [0.012, 0.009, 0.008],
+          color: cap,
+        });
+    // the yoke's hub on the cup's flat top, where the band comes in (the band on the old
+    // headset's line, so nothing stands where a helmet's shell is)
+    add({
+      name: `yoke hub ${tag}`,
+      type: 'box',
+      pos: [side * 0.11, 1.684, -0.008],
+      size: [0.016, 0.01, 0.03],
+      color: band,
     });
     add({
       name: `band side ${tag}`,
       type: 'box',
       pos: [side * 0.091, 1.722, -0.008],
-      size: [0.01, 0.08, 0.026],
+      size: [0.008, 0.08, 0.018],
       color: band,
       roll: side * 14,
     });
@@ -1056,8 +1131,15 @@ function headset({ cup, cap, band, mic }) {
     name: 'band top',
     type: 'box',
     pos: [0, 1.768, -0.008],
-    size: [0.15, 0.01, 0.026],
+    size: [0.15, 0.008, 0.018],
     color: band,
+  });
+  add({
+    name: 'band pad',
+    type: 'box',
+    pos: [0, 1.766, -0.008],
+    size: [0.1, 0.008, 0.03],
+    color: cap,
   });
   if (mic) {
     add({
@@ -1186,6 +1268,420 @@ function clearguardVisor() {
   return parts;
 }
 
+// --- Visors: a faceted mask (CS-4), to the look target's (docs/reference/character-target.png):
+// big angled planes, a dark goggle band set back in its frames, a beak with a ridge.
+
+/** A plate from its front face (four corners) pushed back along `back`: one hull. */
+function slab(add, name, front, back, color) {
+  add({
+    type: 'hull',
+    name,
+    pos: [0, 0, 0],
+    points: [...front, ...front.map(([x, y, z]) => [x + back[0], y + back[1], z + back[2]])],
+    color,
+  });
+}
+
+const lerp3 = (a, b, t) => [
+  a[0] + (b[0] - a[0]) * t,
+  a[1] + (b[1] - a[1]) * t,
+  a[2] + (b[2] - a[2]) * t,
+];
+/** A point on a four-cornered face, u across (0→1 from corner 0 to 1) and v down (0→1 to 3, 2). */
+const onQuad = (q, u, v) => lerp3(lerp3(q[0], q[1], u), lerp3(q[3], q[2], u), v);
+
+/**
+ * A frame round an opening: four bars between the outline `q` and the outline drawn in by
+ * `inset` (a share of the way to the middle), and the lens behind it, set back so the frame
+ * stands round it.
+ */
+function framedLens(add, name, q, colors, { inset = 0.2, depth = 0.016, back = [0, 0, 1] } = {}) {
+  const [frame, lens] = colors;
+  const mid = q.reduce((m, c) => [m[0] + c[0] / 4, m[1] + c[1] / 4, m[2] + c[2] / 4], [0, 0, 0]);
+  const i = q.map((c) => lerp3(c, mid, inset));
+  const b = back.map((v) => v * depth);
+  for (let k = 0; k < 4; k++) {
+    const n = (k + 1) % 4;
+    slab(add, `${name} frame ${k + 1}`, [q[k], q[n], i[n], i[k]], b, frame);
+  }
+  const set = back.map((v) => v * 0.006);
+  slab(
+    add,
+    `${name} lens`,
+    i.map((c) => [c[0] + set[0], c[1] + set[1], c[2] + set[2]]),
+    b.map((v) => v * 0.4),
+    lens,
+  );
+}
+
+/**
+ * A faceted mask under the helmet's rim: a brow bar on the rim's line (1.69), eyes (two
+ * goggles or one band), a beak of two planes meeting on a ridge, a chin plate and cheek
+ * plates turned back toward the ear cups, held on by straps up under the helmet.
+ */
+function faceMask(
+  add,
+  c,
+  { band = false, ridge = -0.164, side = -0.13, vents = 2, grill = 0, chin = 0.046 } = {},
+) {
+  const X = (sd, v) => sd * v;
+  // brow bar: a shallow V along the rim's line
+  slab(
+    add,
+    'brow bar',
+    [
+      [-0.086, 1.69, -0.126],
+      [0.086, 1.69, -0.126],
+      [0.086, 1.674, -0.128],
+      [-0.086, 1.674, -0.128],
+    ],
+    [0, 0, 0.014],
+    c.dark,
+  );
+  add({
+    type: 'hull',
+    name: 'brow bar nose',
+    pos: [0, 0, 0],
+    points: [
+      [-0.03, 1.69, -0.126],
+      [0.03, 1.69, -0.126],
+      [-0.03, 1.674, -0.128],
+      [0.03, 1.674, -0.128],
+      [0, 1.689, -0.15],
+      [0, 1.675, -0.152],
+    ],
+    color: c.dark,
+  });
+  // eyes
+  if (band) {
+    framedLens(
+      add,
+      'visor',
+      [
+        [-0.078, 1.672, -0.13],
+        [0.078, 1.672, -0.13],
+        [0.074, 1.643, -0.13],
+        [-0.074, 1.643, -0.13],
+      ].map(([x, y, z]) => [x, y, z - 0.024 * (1 - Math.abs(x) / 0.078)]),
+      [c.frame, c.lens],
+      { inset: 0.16 },
+    );
+  } else {
+    for (const sd of [-1, 1]) {
+      const tag = sd < 0 ? 'L' : 'R';
+      const q = [
+        [X(sd, 0.011), 1.673, -0.153],
+        [X(sd, 0.076), 1.673, -0.134],
+        [X(sd, 0.072), 1.641, -0.131],
+        [X(sd, 0.016), 1.643, -0.15],
+      ];
+      framedLens(add, `goggle ${tag}`, sd < 0 ? [q[1], q[0], q[3], q[2]] : q, [c.frame, c.lens], {
+        inset: 0.22,
+      });
+    }
+    slab(
+      add,
+      'bridge',
+      [
+        [-0.013, 1.672, -0.155],
+        [0.013, 1.672, -0.155],
+        [0.016, 1.644, -0.152],
+        [-0.016, 1.644, -0.152],
+      ],
+      [0, 0, 0.016],
+      c.frame,
+    );
+  }
+  // beak: two planes meeting on a ridge down the middle
+  for (const sd of [-1, 1]) {
+    const tag = sd < 0 ? 'L' : 'R';
+    const q = [
+      [0, 1.642, ridge],
+      [X(sd, 0.074), 1.642, side],
+      [X(sd, 0.052), 1.58, side + 0.004],
+      [0, 1.584, ridge + 0.014],
+    ];
+    slab(add, `beak ${tag}`, q, [0, 0, 0.014], c.plate);
+    // vents: dark slots angled down the plane
+    for (let k = 0; k < vents; k++) {
+      const v = 0.38 + k * 0.26;
+      const a = onQuad(q, 0.36, v);
+      const b = onQuad(q, 0.74, v + 0.06);
+      const d = [0, -0.006, 0.0015];
+      slab(
+        add,
+        `vent ${tag} ${k + 1}`,
+        [
+          a,
+          b,
+          [b[0] + d[0], b[1] + d[1], b[2] + d[2]],
+          [a[0] + d[0], a[1] + d[1], a[2] + d[2]],
+        ].map(([x, y, z]) => [x, y, z - 0.002]),
+        [0, 0, 0.004],
+        c.frame,
+      );
+    }
+    // a grill across the beak's foot: dark bars lying on each plane, so they follow the V
+    for (let k = 0; k < grill; k++) {
+      const v = 0.62 + k * 0.13;
+      const a = onQuad(q, 0.04, v);
+      const b = onQuad(q, 0.62, v);
+      const d = [0, -0.004, 0.001];
+      slab(
+        add,
+        `grill ${tag} ${k + 1}`,
+        [
+          a,
+          b,
+          [b[0] + d[0], b[1] + d[1], b[2] + d[2]],
+          [a[0] + d[0], a[1] + d[1], a[2] + d[2]],
+        ].map(([x, y, z]) => [x, y, z - 0.003]),
+        [0, 0, 0.005],
+        c.frame,
+      );
+    }
+    // cheek plates, turned back toward the ear cups (whose fronts are at z −0.054)
+    const cq = [
+      [X(sd, 0.074), 1.678, -0.128],
+      [X(sd, 0.1), 1.676, -0.08],
+      [X(sd, 0.094), 1.592, -0.084],
+      [X(sd, 0.052), 1.576, -0.124],
+    ];
+    slab(add, `cheek ${tag}`, cq, [-sd * 0.012, 0, 0.004], c.dark);
+    // the cheek's wing, running back along the jaw inside the ear cups' line (x 0.102), so
+    // the mask guards the face from the side as far back as the old box mask did
+    slab(
+      add,
+      `cheek wing ${tag}`,
+      [
+        [X(sd, 0.1), 1.676, -0.082],
+        [X(sd, 0.092), 1.672, -0.044],
+        [X(sd, 0.088), 1.598, -0.048],
+        [X(sd, 0.094), 1.592, -0.086],
+      ],
+      [-sd * 0.01, 0, 0],
+      c.dark,
+    );
+    const bp = onQuad(cq, 0.6, 0.35);
+    add({
+      type: 'cylinder',
+      name: `cheek bolt ${tag}`,
+      pos: [bp[0] + sd * 0.002, bp[1], bp[2] - 0.002],
+      radius: 0.006,
+      height: 0.004,
+      sides: 6,
+      roll: 90,
+      yaw: sd * -56,
+      color: c.bolt,
+    });
+    // strap up the cheek's back edge to just under the helmet's rim: no higher, and no
+    // further back, where a full-cut's shell and ear covers come down round it
+    slab(
+      add,
+      `strap ${tag}`,
+      [
+        [X(sd, 0.099), 1.694, -0.096],
+        [X(sd, 0.099), 1.694, -0.082],
+        [X(sd, 0.096), 1.64, -0.084],
+        [X(sd, 0.096), 1.64, -0.098],
+      ],
+      [-sd * 0.006, 0, 0],
+      c.strap,
+    );
+  }
+  // chin plate, set back under the beak
+  slab(
+    add,
+    'chin',
+    [
+      [-chin, 1.584, ridge + 0.02],
+      [chin, 1.584, ridge + 0.02],
+      [chin - 0.008, 1.545, -0.13],
+      [-chin + 0.008, 1.545, -0.13],
+    ],
+    [0, 0, 0.014],
+    c.dark,
+  );
+}
+
+/** Heavy visor: the look target's mask, gray plates, two goggles, a vented beak. */
+function heavyVisor() {
+  const { parts, add } = partList();
+  faceMask(add, {
+    plate: '#5d6266',
+    dark: '#4e5357',
+    frame: '#2b2d2f',
+    lens: '#141516',
+    strap: '#3f4636',
+    bolt: '#8a8f92',
+  });
+  return parts;
+}
+
+/** Anvil: a blunter, darker faceplate: one wide visor band, a flatter beak with a grill. */
+function anvilFaceplate() {
+  const { parts, add } = partList();
+  faceMask(
+    add,
+    {
+      plate: '#33363a',
+      dark: '#2a2c2f',
+      frame: '#1d1f21',
+      lens: '#101112',
+      strap: '#3f4636',
+      bolt: '#6e7376',
+    },
+    { band: true, ridge: -0.158, side: -0.134, vents: 0, grill: 3, chin: 0.056 },
+  );
+  return parts;
+}
+
+/**
+ * A ballistic face shield (CS-4b): thick smoked glass in three angled panels, framed all
+ * round by a heavy rim with bolts at its corners, hung on armored hinge plates at the
+ * helmet's sides. Heavier than the riot visor's clear sheet and rubber edge, so the two read
+ * apart at range: the frame is what you see.
+ */
+function faceShield() {
+  const { parts, add } = partList();
+  const c = {
+    glass: '#2c3a44',
+    side: '#24313a',
+    frame: '#2a2c2e',
+    plate: '#3d4246',
+    metal: '#7d8590',
+  };
+  // the top stands clear in front of every visor helmet's rim (fit-checked under each)
+  const top = 1.706;
+  const bottom = 1.566;
+  const t = 0.012;
+  // [x, z] across the top and the foot: the middle panel's corner, then the side's back edge
+  const T = { mid: [0.054, -0.18], edge: [0.108, -0.138] };
+  const B = { mid: [0.046, -0.172], edge: [0.086, -0.128] };
+  const at = (p, y) => [p[0], y, p[1]];
+  const panel = (name, a, b, color) =>
+    add({
+      type: 'hull',
+      name,
+      pos: [0, 0, 0],
+      points: [
+        at(a[0], top),
+        at(a[1], top),
+        [a[0][0], top, a[0][1] + t],
+        [a[1][0], top, a[1][1] + t],
+        at(b[0], bottom),
+        at(b[1], bottom),
+        [b[0][0], bottom, b[0][1] + t],
+        [b[1][0], bottom, b[1][1] + t],
+      ],
+      color,
+    });
+  const L = (p) => [-p[0], p[1]];
+  panel('glass', [L(T.mid), T.mid], [L(B.mid), B.mid], c.glass);
+  for (const side of [-1, 1]) {
+    const tag = side < 0 ? 'L' : 'R';
+    const m = (p) => [side * p[0], p[1]];
+    panel(`glass ${tag}`, [m(T.mid), m(T.edge)], [m(B.mid), m(B.edge)], c.side);
+  }
+  // the frame: a bar standing proud of the glass along each edge, top and foot per panel
+  const f = 0.014;
+  const bar = (name, a, b, y0, y1) =>
+    add({
+      type: 'hull',
+      name,
+      pos: [0, 0, 0],
+      points: [
+        [a[0], y0, a[1] - 0.004],
+        [b[0], y0, b[1] - 0.004],
+        [a[0], y0, a[1] + t + 0.002],
+        [b[0], y0, b[1] + t + 0.002],
+        [a[0], y1, a[1] - 0.004],
+        [b[0], y1, b[1] - 0.004],
+        [a[0], y1, a[1] + t + 0.002],
+        [b[0], y1, b[1] + t + 0.002],
+      ],
+      color: c.frame,
+    });
+  bar('frame top', L(T.mid), T.mid, top + 0.002, top - f);
+  bar('frame foot', L(B.mid), B.mid, bottom + f, bottom - 0.002);
+  for (const side of [-1, 1]) {
+    const tag = side < 0 ? 'L' : 'R';
+    const m = (p) => [side * p[0], p[1]];
+    bar(`frame top ${tag}`, m(T.mid), m(T.edge), top + 0.002, top - f);
+    bar(`frame foot ${tag}`, m(B.mid), m(B.edge), bottom + f, bottom - 0.002);
+    // the side edge: a post from top to foot at the panel's back
+    add({
+      type: 'hull',
+      name: `frame side ${tag}`,
+      pos: [0, 0, 0],
+      points: [
+        [side * T.edge[0], top + 0.002, T.edge[1] - 0.004],
+        [side * (T.edge[0] - 0.012), top + 0.002, T.edge[1] - 0.012],
+        [side * T.edge[0], top + 0.002, T.edge[1] + t],
+        [side * (T.edge[0] - 0.012), top + 0.002, T.edge[1] - 0.012 + t],
+        [side * B.edge[0], bottom - 0.002, B.edge[1] - 0.004],
+        [side * (B.edge[0] - 0.012), bottom - 0.002, B.edge[1] - 0.012],
+        [side * B.edge[0], bottom - 0.002, B.edge[1] + t],
+        [side * (B.edge[0] - 0.012), bottom - 0.002, B.edge[1] - 0.012 + t],
+      ],
+      color: c.frame,
+    });
+    // bolts at the middle panel's corners, on the frame
+    for (const [p, y] of [
+      [T.mid, top - f / 2],
+      [B.mid, bottom + f / 2],
+    ])
+      add({
+        type: 'cylinder',
+        name: `bolt ${tag} ${y > 1.65 ? 'top' : 'foot'}`,
+        pos: [side * (p[0] - 0.008), y, p[1] - 0.006],
+        radius: 0.0035,
+        height: 0.004,
+        sides: 6,
+        pitch: 90,
+        color: c.metal,
+      });
+    // the hinge plate: from the frame's top corner back along the helmet's side to its pivot
+    add({
+      type: 'hull',
+      name: `hinge plate ${tag}`,
+      pos: [0, 0, 0],
+      points: [
+        [side * T.edge[0], top + 0.002, T.edge[1] + 0.006],
+        [side * T.edge[0], top - 0.024, T.edge[1] + 0.006],
+        [side * (T.edge[0] - 0.01), top + 0.002, T.edge[1] + 0.014],
+        [side * (T.edge[0] - 0.01), top - 0.024, T.edge[1] + 0.014],
+        [side * 0.142, 1.716, -0.034],
+        [side * 0.142, 1.692, -0.034],
+        [side * 0.132, 1.716, -0.034],
+        [side * 0.132, 1.692, -0.034],
+      ],
+      color: c.plate,
+    });
+    add({
+      type: 'cylinder',
+      name: `pivot ${tag}`,
+      pos: [side * 0.141, 1.704, -0.032],
+      radius: 0.017,
+      height: 0.01,
+      sides: 8,
+      roll: side * 90,
+      color: c.plate,
+    });
+    add({
+      type: 'cylinder',
+      name: `pivot ${tag} knob`,
+      pos: [side * 0.148, 1.704, -0.032],
+      radius: 0.008,
+      height: 0.006,
+      sides: 6,
+      roll: side * 90,
+      color: c.metal,
+    });
+  }
+  return parts;
+}
+
 const MODELS = [
   { id: 'combat-helmet', build: combatHelmet },
   { id: 'bump-helmet', build: bumpHelmet },
@@ -1198,6 +1694,9 @@ const MODELS = [
   { id: 'basalt-mk2-helmet', build: basaltMk2 },
   { id: 'assault-helmet', build: assaultHelmet },
   { id: 'clearguard-riot-visor', build: clearguardVisor, raw: true },
+  { id: 'face-shield', build: faceShield, raw: true },
+  { id: 'heavy-visor', build: heavyVisor, raw: true },
+  { id: 'anvil-faceplate', build: anvilFaceplate, raw: true },
   {
     id: 'tactical-headset',
     build: () => headset({ cup: '#5a6340', cap: '#2b2d2f', band: '#2b2d2f' }),

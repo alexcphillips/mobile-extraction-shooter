@@ -77,9 +77,17 @@ const content: SourceContent = {
     [
       'kit',
       {
-        formatVersion: 1,
+        formatVersion: 2,
         id: 'kit',
-        weapons: [{ weight: 1, item: 'rifle', spare: [0, 0], attachments: [{ item: 'scope' }] }],
+        weapons: [{ weight: 1, item: 'rifle', attachments: [{ item: 'scope' }] }],
+
+        spares: {
+          auto: [0, 0],
+          sniper: [0, 0],
+          semi: [0, 0],
+          autoPistol: [0, 0],
+          byLevel: [1, 1, 1, 1, 1, 1],
+        },
         helmets: [
           { weight: 1, item: 'helmet' },
           { weight: 1, item: null },
@@ -145,6 +153,7 @@ describe('sourceIndex', () => {
     expect(uses.upgrades).toEqual([
       {
         module: 'Power grid',
+        id: 'grid',
         levels: [
           { level: 1, count: 1 },
           { level: 3, count: 3 },
@@ -152,5 +161,37 @@ describe('sourceIndex', () => {
       },
     ]);
     expect(itemUsage([quest], 'vest', hangar).upgrades).toEqual([]);
+  });
+
+  it('barters: the vendor, the offer and every input it takes', () => {
+    const v = {
+      id: 'v',
+      name: 'Vic',
+      sells: [
+        { item: 'medkit' },
+        {
+          item: 'watch',
+          level: 2,
+          barter: [
+            { item: 'bandage', count: 2 },
+            { item: 'cash', count: 5 },
+          ],
+        },
+      ],
+    } as unknown as VendorDef;
+    expect(itemUsage([], 'bandage', undefined, [v]).barters).toEqual([
+      {
+        vendor: 'Vic',
+        vendorId: 'v',
+        offer: 1,
+        level: 2,
+        item: 'watch',
+        count: 2,
+        inputs: [
+          { item: 'bandage', count: 2 },
+          { item: 'cash', count: 5 },
+        ],
+      },
+    ]);
   });
 });

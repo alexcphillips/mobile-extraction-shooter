@@ -10,7 +10,7 @@ export function actionFor(kind: ActionDef['kind'], hold: ActionDef['hold']): Act
     actions = new Map();
     for (const a of loadActions().values()) actions.set(`${a.kind} ${a.hold}`, a);
   }
-  return actions.get(`${kind} ${hold}`) ?? (kind === 'quick' ? actionFor('reload', hold) : null);
+  return actions.get(`${kind} ${hold}`) ?? null;
 }
 
 /** The med actions (CH-6b), loaded once, and each item's, found once. */

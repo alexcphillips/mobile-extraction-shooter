@@ -35,7 +35,7 @@ Ranked boards of players, the Rankings page off the main menu: something to meas
   - `profiles.worth` is written with the profile. A write that doesn't set it (the market, a wipe, the admin board) clears it through a trigger, and the money board works out cleared worths when it's read, so it never ranks a stale value.
   - The top rows and yours come from one ranked query.
 - **Player kills count only from results that carry them** (`players`); boss kills count from every recorded result.
-- **Worth is vendor sell value, item by item** (`sellPrice`): a gun's attachments and rounds, a carrier's plates and a helmet's visor or goggles each count at their own wear, the same as selling them.
+- **Worth is vendor sell value, item by item** (`sellPrice`): a gun's attachments and rounds and a helmet's visor or goggles each count at their own wear, the same as selling them.
 - **Risks left open:** Money's market funneling and its hunting signal (above).
 
 ## Where it lives

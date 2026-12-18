@@ -11,7 +11,6 @@ import type { GroundItem } from './ground';
 import { createHealth, type DamageEvent, type DeathEvent, type Health } from './health';
 import type { InventoryAction, InventoryEvent, LootContainer, SearchEvent } from './looting';
 import type { MedRef, MedUse } from './meds';
-import type { Packing } from './packing';
 import type { SwingEvent } from './melee';
 import { MOVEMENT } from './movement';
 import type { InvestigateEvent, LeaveEvent, LeftRaid, RaidState } from './raid';
@@ -157,8 +156,6 @@ export interface Character {
   staminaRest?: number;
   /** Seconds to its next groan while its stomach is blacked (GZ-3, painNoise); else missing. */
   painIn?: number;
-  /** Packing or unloading magazines (MG-2, sim/packing.ts); missing when not. */
-  packing?: Packing;
   /** The switch it's holding the use button on, and for how many seconds so far. */
   switching?: { index: number; held: number };
   /** Holding the use button at a quest spot (quest-record.ts): its marker and seconds held. */
@@ -354,11 +351,6 @@ export interface PlayerInput {
   /** Start a reload: a press, true for one tick. */
   reload: boolean;
   /**
-   * A fast reload (MG-1): a double-tap of reload, as a press. Magazines only: about 30%
-   * quicker, and the magazine taken out is dropped. During a reload it speeds that one up.
-   */
-  quickReload?: boolean;
-  /**
    * Check the magazine (MC-1, MAG_CHECK): a press, with the gun drawn and idle. Its
    * finding is the HUD's, from the gun's rounds when the check finishes (`checks`).
    */
@@ -513,7 +505,6 @@ const CHARACTER_OPTIONAL = [
   'winded',
   'staminaRest',
   'painIn',
-  'packing',
   'switching',
   'questing',
   'inWire',

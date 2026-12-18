@@ -1,4 +1,6 @@
 import {
+  findSpot,
+  gridOf,
   ARMORED_RIG_WORN,
   WEIGHT,
   canSprint,
@@ -7,17 +9,11 @@ import {
   blocksHeadset,
   armorOf,
   isArmoredRig,
-  ATTACHMENT_SLOTS,
   caliberOf,
   cantSell,
   createWeaponStats,
   itemDef,
   itemSize,
-  isMagazine,
-  packable,
-  carrierOf,
-  softZonesOf,
-  armorStatsOf,
   stockFolds,
   lootContainerById,
   revealed,
@@ -27,19 +23,14 @@ import {
   stashPageOf,
   timeToUse,
   weaponStats,
-  attachmentDef,
-  blockedBy,
-  slotsTakenBy,
-  pointsOf,
-  GUN_STATS,
-  type GunStat,
   type Character,
   type GearSlot,
+  canTakeOff,
+  canWear,
+  wearTakesOff,
   type Grid,
   type GridName,
   type GridRef,
-  type InGrid,
-  type AttachmentSlot,
   type Item,
   type ItemDb,
   type QuestStack,
@@ -79,16 +70,16 @@ import {
 } from 'react';
 import { itemPortrait } from '../render/item-portrait';
 import { refKey, type InventoryController, type OpenBag } from './inventory-controller';
-import { ItemDetails } from './item-details';
+import { ItemDetails, type ArmorActions, type GunActions } from './item-details';
+import { RepairChooser } from './item-details/pieces/repair-chooser';
 import { InventoryTile } from './kit/item-tile';
-import { modChips } from './stat-bars';
 import { MapTab } from './map-tab';
 import { formatMoney } from './money';
 import type { RaidContext } from './raid';
 import { RaidQuests } from './raid-quests';
 import { CATEGORIES, type Category } from './stash-search';
 import { CategoryIcon } from './category-icons';
-import { favorites, holdsFavorite, toggleFavorite } from './favorites';
+import { favorites, holdsFavorite } from './favorites';
 import { settings } from '../settings';
 import { LOADOUT_SPLIT, PANEL_CHROME, sectionBoxes } from './inventory-layout';
 import { ZONE_COLORS, zoneColor } from '../hud/vitals';
@@ -142,8 +133,6 @@ function rotateHint(): string {
 }
 
 /** The in-raid screen: inventory (with looting), map and quests tabs. */
-/** Whether a size is square: turning it changes nothing. */
-const square = ([w, h]: readonly [number, number]): boolean => w === h;
 
 export function RaidScreen({ inv, version, ctx }: Props & { ctx: RaidContext }): ReactNode {
   const [tab, setTab] = useState<Tab>('inventory');
@@ -168,7 +157,6 @@ export function RaidScreen({ inv, version, ctx }: Props & { ctx: RaidContext }):
         <span className="raid-spacer" />
         <HealthStrip c={ctx.player} />
         <UsePill inv={inv} />
-        <PackPill inv={inv} />
         <button className="primary" onClick={close}>
           Close
         </button>
@@ -386,7 +374,6 @@ export function Inventory({ inv, version }: Props): ReactNode {
   const stashSearch = useContext(StashSearchContext);
   // Favoriting changes the settings: redraw for it.
   useSyncExternalStore(subscribeSettings, () => settings.current);
-  const favs = favorites();
   const [hover, setHover] = useState<Hover | null>(null);
   // The hover card is for a mouse: on a phone a tap opens the details.
   const onPointerMove = (e: ReactPointerEvent): void => {
@@ -415,16 +402,7 @@ export function Inventory({ inv, version }: Props): ReactNode {
           <Panel
             className="inv-gear"
             width={layout.merged ? layout.gear : layout.gear + LOADOUT_SPLIT + layout.carried}
-            foot={
-              // In the stash, Pack Mags sits by Quick equip, so the bar above stays as low
-              // as the stash's beside it (UI-4); a raid has no bar along the bottom.
-              stashSearch && (
-                <>
-                  <PackButton inv={inv} />
-                  {stashSearch.gearFoot}
-                </>
-              )
-            }
+            foot={stashSearch?.gearFoot}
             head={
               <>
                 {/* On a phone the bar fits the column: the sum compact, the weight bare. */}
@@ -435,7 +413,6 @@ export function Inventory({ inv, version }: Props): ReactNode {
                 />
                 <Load kg={gearWeight(ctx.items, ctx.player.gear)} bare={layout.merged} />
                 <span className="inv-panel-fill" />
-                {!stashSearch && <PackButton inv={inv} />}
                 {/* Not in the stash (2026-11-09, the user's call); still in a raid. */}
                 {!ctx.stash && (
                   <button
@@ -479,98 +456,52 @@ export function Inventory({ inv, version }: Props): ReactNode {
               items={ctx.items}
               item={sel.item}
               quests={ctx.quests}
-              onClose={() => inv.select(null)}
-              extra={
-                sel.def.type === 'weapon' && <Parts inv={inv} gun={selected} item={sel.item} />
-              }
-              corner={
-                <button
-                  className={`item-details-fav${favs.has(sel.def.id) ? ' favorited' : ''}`}
-                  aria-pressed={favs.has(sel.def.id)}
-                  aria-label="Favorite"
-                  title="Favorites are starred, and light up where they turn up in a body, a container or on the ground"
-                  onClick={() => toggleFavorite(sel.def.id)}
-                >
-                  {favs.has(sel.def.id) ? '★' : '☆'}
-                </button>
-              }
-              actions={
-                <>
-                  {'index' in selected && !square(itemSize(ctx.items, sel.item)) && (
-                    <button onClick={() => inv.rotate(selected)}>Rotate</button>
-                  )}
-                  {(sel.def.type === 'weapon' || isMagazine(sel.def)) &&
-                    (sel.item.mag ?? 0) > 0 && (
-                      <button onClick={() => inv.unload(selected)}>Unload</button>
-                    )}
-                  {!ctx.stash &&
-                    sel.item.fitted &&
-                    itemDef(ctx.items, sel.item.fitted.item).type === 'nightVision' && (
-                      <button
-                        title="On or off while this helmet is worn (N on a keyboard)"
-                        onClick={() => inv.toggleNightVision()}
-                      >
-                        Night vision {nightVisionOn() ? 'off' : 'on'}
-                      </button>
-                    )}
-                  {(['front', 'back'] as const).map(
-                    (side) =>
-                      sel.item.plates?.[side] && (
-                        <button
-                          key={side}
-                          onClick={() => inv.unplate(selected, side, sel.item.plates![side]!.item)}
-                        >
-                          Take out {side} plate
-                        </button>
-                      ),
-                  )}
-                  {sel.item.fitted && (
-                    <button onClick={() => inv.unmount(selected, sel.item.fitted!.item)}>
-                      Take off {tileName(itemDef(ctx.items, sel.item.fitted.item))}
-                    </button>
-                  )}
-                  {stockFolds(ctx.items, sel.item) && (
-                    <button
-                      title={
-                        sel.item.folded
-                          ? 'Unfolds the stock: its handling back, and longer in a grid'
-                          : 'Folds the stock: shorter, but none of its handling'
+              inRaid={!ctx.stash}
+              player={ctx.account}
+              own={{
+                split:
+                  'index' in selected
+                    ? {
+                        why: inv.canSplit(selected) ? undefined : 'No room beside it',
+                        run: (n) => inv.split(selected, n),
                       }
-                      onClick={() => inv.fold(selected, !sel.item.folded)}
-                    >
-                      {sel.item.folded ? 'Unfold' : 'Fold'}
-                    </button>
-                  )}
-                  {sel.def.type === 'weapon' &&
-                    ((sel.item.mag ?? 0) > 0 ||
-                      Object.values(sel.item.attachments ?? {}).some((a) => a !== null)) && (
-                      <button
-                        title="Unloads it and takes every attachment off, the magazine too, into your backpack, then rig, then the ground"
-                        onClick={() => inv.strip(selected)}
-                      >
-                        Strip
-                      </button>
-                    )}
-                  {sel.def.type === 'med' && ctx.use && !ctx.player.using && (
-                    <button disabled={!inv.medRef(selected)} onClick={() => inv.useMed(selected)}>
-                      {inv.medRef(selected) ? 'Use' : 'Nothing to treat'}
-                    </button>
-                  )}
-                  <RepairButton inv={inv} armor={selected} item={sel.item} def={sel.def} />
-                  {ctx.sell && !('ground' in selected) && (
-                    <SellButton key={refKey(selected)} inv={inv} at={selected} item={sel.item} />
-                  )}
-                  {!('ground' in selected) && !ctx.stash && (
-                    <button onClick={() => inv.toGround(selected)}>Drop</button>
-                  )}
-                  {'index' in selected && sel.item.count > 1 && (
-                    <Split key={refKey(selected)} inv={inv} at={selected} item={sel.item} />
-                  )}
-                  <button className="primary" onClick={() => inv.quick(selected)}>
-                    {quickLabel(selected, inv.quickTo(selected))}
-                  </button>
-                </>
-              }
+                    : null,
+                drop: !('ground' in selected) && !ctx.stash ? () => inv.toGround(selected) : null,
+                sell:
+                  ctx.sell && !('ground' in selected)
+                    ? {
+                        why:
+                          'slot' in selected && selected.slot === 'knife'
+                            ? 'Always kept'
+                            : undefined,
+                        run: (n) => ctx.sell!([selected], n),
+                      }
+                    : null,
+                repair: armorOf(sel.def)
+                  ? {
+                      why: (only) => inv.repairWhy(selected, only),
+                      run: (only) => inv.askRepair(selected, null, only),
+                    }
+                  : null,
+                gun: sel.def.type === 'weapon' ? gunActions(inv, selected, sel.item) : undefined,
+                armor:
+                  sel.def.type === 'armor' ||
+                  (sel.def.type === 'container' && sel.def.slot !== 'vault')
+                    ? armorActions(inv, selected, sel.item, sel.def)
+                    : undefined,
+                list:
+                  ctx.list && ctx.market && !('ground' in selected)
+                    ? {
+                        ...ctx.market(),
+                        run: (price, n) => ctx.list!(selected, price, n),
+                      }
+                    : null,
+              }}
+              onClose={() => inv.select(null)}
+              actions={(() => {
+                const old = oldActions(inv, selected, sel.item, sel.def);
+                return old.length ? old : undefined;
+              })()}
             />
           )}
         </div>
@@ -578,6 +509,7 @@ export function Inventory({ inv, version }: Props): ReactNode {
         <Loot inv={inv} />
       </div>
       <Bags inv={inv} />
+      {inv.repairing && <RepairPick inv={inv} />}
       {help && (
         <div className="inv-help" role="note" onClick={() => setHelp(false)}>
           {inputMode.gamepad
@@ -760,86 +692,197 @@ const KIND_NAMES: Record<ItemDef['type'], string> = {
   headset: 'headset',
   visor: 'visor',
   nightVision: 'night vision',
-  plate: 'plate',
 };
 
-/** The parts of a stack the split's quick buttons take. */
-const SPLIT_PARTS: readonly [label: string, part: number][] = [
-  ['¼', 1 / 4],
-  ['½', 1 / 2],
-  ['¾', 3 / 4],
-];
+/**
+ * The buttons a type keeps until its own section takes them (features/item-details.md):
+ * each type's session moves them into its section, and the last one deletes this.
+ */
+/**
+ * What the item panel can do to a gun of yours (guns.md): Equip or Unequip between raids,
+ * Unload, Fold, and its parts off and on.
+ */
+function gunActions(inv: InventoryController, at: ItemRef, item: Item): GunActions {
+  const { ctx } = inv;
+  const worn = 'slot' in at;
+  const stash = inv.target && ctx.stash ? inv.target : null;
+  const stashGrid = stash && gridOf(ctx.sim, ctx.player, { owner: stash, grid: 'loot' }, null);
+  return {
+    wear: !ctx.stash
+      ? null
+      : worn
+        ? {
+            label: 'Unequip',
+            why:
+              stashGrid && findSpot(ctx.items, stashGrid, item)
+                ? undefined
+                : 'No room in the stash',
+            run: () => inv.quick(at),
+          }
+        : { label: 'Equip', run: () => inv.quick(at) },
+    unload: (item.mag ?? 0) > 0 ? () => inv.unload(at) : null,
+    fold: stockFolds(ctx.items, item)
+      ? { folded: !!item.folded, run: () => inv.fold(at, !item.folded) }
+      : null,
+    detach: (slot, part, toStash) =>
+      toStash ? inv.detachToStash({ gun: at, slot, part }) : inv.detach({ gun: at, slot, part }),
+    stashOpen: !!ctx.stash,
+    choices: (slot) =>
+      inv.partChoices(item, slot).map((c) => ({
+        id: c.def.id,
+        where: c.owner.kind === 'self' ? `your ${GRID_LABELS[c.where]}` : ctx.nameOf(c.owner),
+        run: () => inv.attachTo(slot, c.ref),
+      })),
+  };
+}
+
+/** A list of names in words: "the vest", "the vest and the rig". */
+const andList = (names: readonly string[]): string =>
+  names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 
 /**
- * Splitting a stack (2026-11-01): pick how many (a quarter, half, three quarters, or any
- * number on the slider), then split them off into a new stack in the same grid, or send
- * just that many where a double-tap would (out of a full vault, say).
+ * What the item panel can do to armor of yours (armor.md): Equip or Swap from a grid and
+ * Unequip back into the stash between raids, night vision in a raid, and a helmet's mount.
  */
-function Split({ inv, at, item }: { inv: InventoryController; at: InGrid; item: Item }): ReactNode {
-  const [open, setOpen] = useState(false);
-  const [n, setN] = useState(() => Math.floor(item.count / 2));
-  if (!open) return <button onClick={() => setOpen(true)}>Split</button>;
-  const most = item.count - 1;
-  const count = Math.min(n, most);
-  return (
-    <div className="item-split">
-      {SPLIT_PARTS.map(([label, part]) => (
-        <button key={label} onClick={() => setN(Math.max(1, Math.round(item.count * part)))}>
-          {label}
-        </button>
-      ))}
-      <input
-        type="range"
-        min={1}
-        max={most}
-        value={count}
-        aria-label="How many"
-        onChange={(e) => setN(Number(e.target.value))}
-      />
-      <span className="item-split-count">
-        {count} / {item.count}
-      </span>
-      <button onClick={() => setOpen(false)}>Cancel</button>
-      <button disabled={!inv.canSplit(at)} onClick={() => inv.split(at, count)}>
-        {inv.canSplit(at) ? 'Split here' : 'No room here'}
-      </button>
-      <button className="primary" onClick={() => inv.quick(at, count)}>
-        {/* A part of a stack is never equipped: from your own grid it moves to another. */}
-        {quickLabel(at, inv.quickTo(at)).replace('Equip', 'Move')} {count}
-      </button>
-    </div>
-  );
+function armorActions(
+  inv: InventoryController,
+  at: ItemRef,
+  item: Item,
+  def: ItemDef,
+): ArmorActions {
+  const { ctx } = inv;
+  // Armor, or a bag or rig (ID-9), in the slot it's worn in.
+  const slot: GearSlot =
+    def.type === 'container' && def.slot !== 'vault'
+      ? def.slot
+      : def.type === 'armor' && def.slot === 'helmet'
+        ? 'helmet'
+        : 'bodyArmor';
+  const gear = ctx.player.gear as unknown as Record<GearSlot, Item | null>;
+  let wear: ArmorActions['wear'] = null;
+  if (ctx.stash && 'slot' in at) {
+    // A bag goes in rolled up, with what it holds beside it.
+    wear = {
+      label: 'Unequip',
+      off: [],
+      why: canTakeOff(ctx.sim, ctx.player, ctx.items, at.slot) ? undefined : 'No room in the stash',
+      run: () => inv.quick(at),
+    };
+  } else if (ctx.stash && 'index' in at) {
+    const off = wearTakesOff(ctx.items, ctx.player.gear, slot, item).map(
+      (s) => itemDef(ctx.items, gear[s]!.item).name,
+    );
+    const ok = canWear(ctx.sim, ctx.player, ctx.items, at, slot);
+    wear = {
+      label: gear[slot] ? 'Swap' : 'Equip',
+      off,
+      why: ok
+        ? undefined
+        : off.length
+          ? `No room in the stash for ${andList(off)}`
+          : 'Can’t wear it',
+      run: () => inv.wear(at, slot),
+    };
+  }
+  const fitted = item.fitted && itemDef(ctx.items, item.fitted.item);
+  return {
+    wear,
+    nightVision:
+      !ctx.stash && fitted?.type === 'nightVision'
+        ? { on: nightVisionOn(), run: () => inv.toggleNightVision() }
+        : null,
+    mountChoices: inv.mountChoices(item).map((c) => ({
+      id: c.def.id,
+      where: c.owner.kind === 'self' ? `your ${GRID_LABELS[c.where]}` : ctx.nameOf(c.owner),
+      run: () => inv.mountOn(at, c.ref),
+    })),
+    takeOff: (part, toStash) => (toStash ? inv.unmountToStash(at, part) : inv.unmount(at, part)),
+    stashOpen: !!ctx.stash,
+  };
+}
+
+function oldActions(inv: InventoryController, at: ItemRef, item: Item, def: ItemDef): ReactNode[] {
+  const { ctx } = inv;
+  const out: ReactNode[] = [];
+  if (def.type === 'med' && ctx.use && !ctx.player.using)
+    out.push(
+      <button key="use" disabled={!inv.medRef(at)} onClick={() => inv.useMed(at)}>
+        {inv.medRef(at) ? 'Use' : 'Nothing to treat'}
+      </button>,
+    );
+  // A loose visor has no section of its own yet: its Repair stays in the footer.
+  if (def.type === 'visor' && !ctx.player.using) {
+    const why = inv.repairWhy(at);
+    if (why !== 'Undamaged')
+      out.push(
+        <button
+          key="repair"
+          disabled={!!why}
+          title={why ?? undefined}
+          onClick={() => inv.askRepair(at)}
+        >
+          Repair
+        </button>,
+      );
+  }
+  return out;
 }
 
 /**
- * Mends the selected armor with a repair kit you have (session 13b): at once in the
- * stash, over the kit's use time in a raid. Dragging a kit onto armor does the same.
+ * The repair chooser (repair-kits.md → Repairs), open on a piece: its damaged pieces (a
+ * helmet and its visor) and the kits within reach that mend each.
  */
-function RepairButton({
-  inv,
-  armor,
-  item,
-  def,
-}: {
-  inv: InventoryController;
-  armor: ItemRef;
-  item: Item;
-  def: ItemDef;
-}): ReactNode {
-  // Armor, or an armored rig (2026-11-11).
-  if (!armorOf(def)) return null;
-  // While anything is being used, the pill at the top shows it (and stops it).
-  if (inv.ctx.player.using) return null;
-  if ((item.durability ?? 0) >= maxDurability(inv.ctx.items, item) - 1e-6) return null;
-  const kit = inv.kitFor(armor);
+function RepairPick({ inv }: { inv: InventoryController }): ReactNode {
+  const { ctx } = inv;
+  const r = inv.repairing!;
+  const holder = inv.find(r.target)?.item;
+  const pieces = holder ? inv.repairPieces(r.target, r.kit, r.only) : [];
+  if (!holder || !pieces.length) return null;
+  const kits = new Map<string, { ref: ItemRef; mends: ('self' | 'fitted')[] }>();
+  for (const p of pieces) {
+    const key = p.fitted ? 'fitted' : 'self';
+    for (const ref of r.kit ? [r.kit] : inv.kitsFor(r.target, p.fitted)) {
+      const k = refKey(ref);
+      const had = kits.get(k) ?? { ref, mends: [] };
+      had.mends.push(key);
+      kits.set(k, had);
+    }
+  }
+  const look = (it: Item): { name: string; picture: string | null; color: string } => {
+    const d = itemDef(ctx.items, it.item);
+    return { name: d.name, picture: itemPortrait(ctx.items, it, d.size), color: colorOf(d) };
+  };
   return (
-    <button
-      disabled={!kit}
-      title={kit ? undefined : 'You need a repair kit with points left'}
-      onClick={() => inv.repair(armor)}
-    >
-      Repair
-    </button>
+    <RepairChooser
+      kitGiven={!!r.kit}
+      pieces={pieces.map((p) => {
+        const d = armorOf(itemDef(ctx.items, p.item.item))!;
+        return {
+          key: p.fitted ? 'fitted' : 'self',
+          ...look(p.item),
+          now: p.item.durability ?? d.durability,
+          max: maxDurability(ctx.items, p.item),
+          start: d.durability,
+        };
+      })}
+      kits={[...kits].map(([key, k]) => {
+        const it = inv.find(k.ref)!.item;
+        const where =
+          k.ref.owner.kind === 'self' && 'grid' in k.ref
+            ? `Your ${GRID_LABELS[k.ref.grid as keyof typeof GRID_LABELS] ?? k.ref.grid}`
+            : ctx.nameOf(k.ref.owner);
+        return {
+          key,
+          ...look(it),
+          meta: `${where} · ${Math.floor(it.left ?? 0)} points left`,
+          mends: k.mends,
+        };
+      })}
+      onRepair={(piece, key) =>
+        inv.repair(r.target, kits.get(key)!.ref, piece === 'fitted' ? true : undefined)
+      }
+      onCancel={() => inv.cancelRepair()}
+    />
   );
 }
 
@@ -876,22 +919,6 @@ function ConfirmButton({
     >
       {busy ? busyLabel : confirming ? confirm : label}
     </button>
-  );
-}
-
-/** Sells the selected item between raids, for its price: a second tap confirms. */
-function SellButton({ inv, at, item }: { inv: InventoryController; at: ItemRef; item: Item }) {
-  const { items, sell } = inv.ctx;
-  const why = 'slot' in at && at.slot === 'knife' ? 'Always kept' : cantSell(items, item);
-  if (why) return <span className="inv-bar-info">{why}</span>;
-  const price = formatMoney(sellPrice(items, item));
-  return (
-    <ConfirmButton
-      label={`Sell · ${price}`}
-      confirm={`Sell for ${price}?`}
-      busyLabel="Selling…"
-      onConfirm={() => sell!([at])}
-    />
   );
 }
 
@@ -949,106 +976,6 @@ function UsePill({ inv }: { inv: InventoryController }): ReactNode {
   );
 }
 
-/**
- * Pack Mags (MG-2): loose rounds in pockets and rig into the magazines there, the fullest
- * first. A round at a time in a raid (it goes on with the inventory closed), at once in
- * the stash. Hidden while packing: the pill at the top shows it.
- */
-function PackButton({ inv }: { inv: InventoryController }): ReactNode {
-  const { player, items } = inv.ctx;
-  if (player.packing) return null;
-  const n = packable(player, items);
-  return (
-    <button
-      className="inv-pack"
-      disabled={n === 0}
-      title={
-        n > 0
-          ? `Loads ${n} loose rounds from pockets and rig into the magazines there, fullest first`
-          : 'No loose rounds in pockets or rig for a magazine there'
-      }
-      onClick={() => inv.pack()}
-    >
-      Pack Mags
-    </button>
-  );
-}
-
-/** Packing or unloading in a raid (MG-2): rounds done of all, a bar; a tap stops it. */
-function PackPill({ inv }: { inv: InventoryController }): ReactNode {
-  const p = inv.ctx.player.packing;
-  if (!p) return null;
-  const done = p.total > 0 ? Math.min(1, p.done / p.total) : 1;
-  const label = p.kind === 'unload' ? 'Unloading' : 'Packing';
-  return (
-    <button className="inv-use" aria-label={`${label}: tap to stop`} onClick={() => inv.stopPack()}>
-      <span className="inv-use-fill" style={{ width: `${done * 100}%` }} />
-      <span className="inv-use-text">
-        {label} · {p.done}/{p.total}
-      </span>
-      <span className="inv-use-stop">✕</span>
-    </button>
-  );
-}
-
-const PART_NAMES: Record<AttachmentSlot, string> = {
-  optic: 'Optic',
-  offsetOptic: 'Offset optic',
-  muzzle: 'Muzzle',
-  barrel: 'Barrel',
-  foregrip: 'Foregrip',
-  leftRail: 'Left rail',
-  rightRail: 'Right rail',
-  grip: 'Grip',
-  magazine: 'Magazine',
-  stock: 'Stock',
-};
-
-/**
- * The open gun's attachment slots, in its details: tap one for a picker of those you can
- * reach that fit, and to take its attachment off. Dragging an attachment onto the gun's
- * tile puts it on, too.
- */
-function Parts({
-  inv,
-  gun,
-  item,
-}: {
-  inv: InventoryController;
-  gun: ItemRef;
-  item: Item;
-}): ReactNode {
-  const { items } = inv.ctx;
-  const weapon = itemDef(items, item.item);
-  if (weapon.type !== 'weapon' || !weapon.slots?.length) return null;
-  return (
-    <div className="inv-parts">
-      <div className="inv-parts-slots">
-        {ATTACHMENT_SLOTS.filter((s) => weapon.slots?.includes(s)).map((slot) => {
-          const part = item.attachments?.[slot] ?? null;
-          const def = part === null ? null : itemDef(items, part);
-          // A stock kit's own foregrip fills the foregrip slot (AT-7b).
-          const blocked = part === null && !!blockedBy(items, item, slot);
-          return (
-            <button
-              key={slot}
-              className={`inv-part${inv.picking === slot ? ' open' : ''}`}
-              style={def ? { background: tintOf(def) } : undefined}
-              onClick={() => inv.togglePicker(slot)}
-            >
-              <span className="inv-part-slot">{PART_NAMES[slot]}</span>
-              <span className={def ? 'inv-part-name' : 'inv-part-empty'}>
-                {def ? def.name : blocked ? 'built into the stock' : 'none'}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      {inv.picking && <Picker inv={inv} gun={item} slot={inv.picking} gunRef={gun} />}
-    </div>
-  );
-}
-
 const GRID_LABELS: Record<GridName, string> = {
   pockets: 'pockets',
   rig: 'rig',
@@ -1056,101 +983,6 @@ const GRID_LABELS: Record<GridName, string> = {
   vault: 'vault',
   loot: '',
 };
-
-/** What can go in one of the selected gun's attachment slots, above the bar. */
-function Picker({
-  inv,
-  gun,
-  gunRef,
-  slot,
-}: {
-  inv: InventoryController;
-  gun: Item;
-  gunRef: ItemRef;
-  slot: AttachmentSlot;
-}): ReactNode {
-  const part = gun.attachments?.[slot] ?? null;
-  const choices = inv.partChoices(gun, slot);
-  const by = blockedBy(inv.ctx.items, gun, slot);
-  if (by) {
-    return (
-      <div className="inv-picker" role="menu">
-        <p className="raid-note">
-          The {itemDef(inv.ctx.items, by).name} has its own foregrip. Take the stock off to fit one.
-        </p>
-      </div>
-    );
-  }
-  return (
-    <div className="inv-picker" role="menu">
-      {part && (
-        <button onClick={() => inv.detach({ gun: gunRef, slot, part })}>
-          Take off <span>into your pockets, rig or backpack</span>
-          <PartChanges items={inv.ctx.items} gun={gun} slot={slot} to={null} />
-        </button>
-      )}
-      {choices.map((c) => (
-        <button key={c.def.id} onClick={() => inv.attach(c.ref)}>
-          {c.def.name}
-          <span>
-            {c.owner.kind === 'self' ? `your ${GRID_LABELS[c.where]}` : inv.ctx.nameOf(c.owner)}
-            {slotsTakenBy(attachmentDef(inv.ctx.items, c.def.id)).some(
-              (t) => gun.attachments?.[t],
-            ) && ', takes the foregrip off'}
-          </span>
-          <PartChanges items={inv.ctx.items} gun={gun} slot={slot} to={c.def.id} />
-        </button>
-      ))}
-      {!choices.length && (
-        <p className="raid-note">
-          {part ? 'Nothing else you can reach fits.' : 'Nothing you can reach fits.'}
-        </p>
-      )}
-    </div>
-  );
-}
-
-/**
- * What putting a part in a slot (or taking it out, `to` null) does to the gun as it is
- * (WS-3): its stats' points, then the exceptions to handling against the part it replaces.
- */
-function PartChanges({
-  items,
-  gun,
-  slot,
-  to,
-}: {
-  items: ItemDb;
-  gun: Item;
-  slot: AttachmentSlot;
-  to: string | null;
-}): ReactNode {
-  const now = {
-    item: gun.item,
-    attachments: (gun.attachments ?? {}) as Partial<Record<AttachmentSlot, string | null>>,
-    folded: gun.folded,
-    laserOff: (gun as Partial<WeaponState>).laserOff,
-  };
-  const then = { ...now, attachments: { ...now.attachments, [slot]: to } };
-  // A stock kit going on takes the foregrip off with it (AT-7b).
-  if (to) for (const t of slotsTakenBy(attachmentDef(items, to))) then.attachments[t] = null;
-  const points: Partial<Record<GunStat, number>> = {};
-  for (const stat of GUN_STATS)
-    points[stat] = pointsOf(items, then, stat) - pointsOf(items, now, stat);
-  // A folded stock's mods count for nothing either way.
-  const counts = !(slot === 'stock' && gun.folded);
-  const modsOf = (id: string | null | undefined) =>
-    (counts && id ? attachmentDef(items, id).mods : undefined) ?? {};
-  const was = modsOf(now.attachments[slot]);
-  const will = modsOf(to);
-  const chips = modChips(points, {
-    aimTime: (will.aimTime ?? 1) / (was.aimTime ?? 1),
-    reloadTime: (will.reloadTime ?? 1) / (was.reloadTime ?? 1),
-    magazine: (will.magazine ?? 0) - (was.magazine ?? 0),
-  });
-  if (!chips.length) return null;
-  return <span className="inv-picker-changes">{chips}</span>;
-}
 
 function Loot({ inv }: { inv: InventoryController }): ReactNode {
   const { ctx, target, layout } = inv;
@@ -1389,7 +1221,7 @@ function Ground({ inv }: { inv: InventoryController }): ReactNode {
               favorite={holdsFavorite(g.item, favs)}
               className={`inv-item${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}${inv.isOpenBag(ref) ? ' open' : ''}`}
               data-ref={JSON.stringify(ref)}
-              data-gun={def.type === 'weapon' || isMagazine(def) ? JSON.stringify(ref) : undefined}
+              data-gun={def.type === 'weapon' ? JSON.stringify(ref) : undefined}
               data-armor={armorOf(def) ? JSON.stringify(ref) : undefined}
               style={{ width: sw * cell, height: sh * cell }}
               onContextMenu={(e) => {
@@ -1612,9 +1444,7 @@ function Slots({
                 className={`inv-item${inHand ? ' in-hand' : ''}${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}`}
                 data-ref={JSON.stringify(ref)}
                 title={inHand ? 'In hand' : def.name}
-                data-gun={
-                  def.type === 'weapon' || isMagazine(def) ? JSON.stringify(ref) : undefined
-                }
+                data-gun={def.type === 'weapon' ? JSON.stringify(ref) : undefined}
                 data-armor={armorOf(def) ? JSON.stringify(ref) : undefined}
                 onContextMenu={(e) => {
                   e.preventDefault();
@@ -1692,7 +1522,7 @@ function GridView({
         favorite={holdsFavorite(g.item, favs)}
         className={`inv-item${inv.isSelected(ref) ? ' selected' : ''}${inv.isPicked(ref) ? ' picked' : ''}${inv.isOpenBag(ref) ? ' open' : ''}${hit && !hit(g.item) ? ' dimmed' : ''}`}
         data-ref={JSON.stringify(ref)}
-        data-gun={def.type === 'weapon' || isMagazine(def) ? JSON.stringify(ref) : undefined}
+        data-gun={def.type === 'weapon' ? JSON.stringify(ref) : undefined}
         data-armor={armorOf(def) ? JSON.stringify(ref) : undefined}
         style={{
           left: (g.x - ox) * cell,
@@ -1787,8 +1617,10 @@ function ItemArt(props: {
   rotated?: boolean;
 }): ReactNode {
   const { cell } = props;
-  const [w, h] = itemSize(props.items, props.item);
-  const url = itemPortrait(props.items, props.item, [w, h]);
+  // In a slot it's worn, so a bag shows unrolled at its own size (ID-8).
+  const worn = cell === undefined;
+  const [w, h] = worn ? props.def.size : itemSize(props.items, props.item);
+  const url = itemPortrait(props.items, props.item, [w, h], worn);
   if (!url) return null;
   if (cell === undefined)
     return <img className="inv-art inv-art-fit" src={url} alt="" draggable={false} />;
@@ -1807,23 +1639,7 @@ function ItemArt(props: {
   );
 }
 
-function quickLabel(ref: ItemRef, to: Owner): string {
-  if (to.kind !== 'self') return 'Put in';
-  if (ref.owner.kind !== 'self') return 'Take';
-  return 'slot' in ref ? 'Stow' : 'Equip';
-}
-
 /** A color per item type, until the item editor gives items their own icons. */
-/**
- * An item tile's background: its rarity's color rising from the bottom edge over the dark
- * cell (2026-11-06, the Delta Force look). Translucent all the way, so the grid's lines show
- * through the tile (2026-11-09).
- */
-function tintOf(def: ItemDef): string {
-  const c = RARITY_COLORS[def.rarity];
-  return `linear-gradient(to top, ${c}8c, ${c}40 55%, ${c}26)`;
-}
-
 // Scratch for a gun's magazine size with its attachments.
 const gunStats = createWeaponStats();
 
@@ -1849,11 +1665,8 @@ function tileProps(items: ItemDb, item: Item, def: ItemDef, w: number, h: number
       found: item.found,
     };
   }
-  // How full a magazine is (MG-1).
-  if (isMagazine(def))
-    return { ...base, count: `${item.mag ?? 0}/${def.capacity}`, found: item.found };
   // No level tag on ammo and armor tiles (2026-11-09): the tile's rarity color says it.
-  return { ...base, count: carrierBadge(items, item, def) ?? badge(item, def), found: item.found };
+  return { ...base, count: badge(item, def), found: item.found };
 }
 
 /**
@@ -1882,21 +1695,8 @@ export function tenths(n: number): string {
  * The small text in an item's bottom-right corner: a stack's count, durability, a medkit's
  * HP, a med's or key's uses, a rig's cells or a repair kit's points left (whole numbers)…
  */
-/**
- * A carrier's tile (GZ-4): its plates' levels front/back ("5/4"), "—" for an empty slot;
- * with no plate slots, its own soft rating's level; null if it isn't a carrier.
- */
-function carrierBadge(items: ItemDb, item: Item, def: ItemDef): string | null {
-  const carrier = carrierOf(def);
-  if (!carrier) return null;
-  const level = (p: Item | undefined) => (p ? `${armorStatsOf(items, p.item).level}` : '—');
-  if (!carrier.plates?.length) return softZonesOf(carrier).length ? `${armorOf(def)!.level}` : '—';
-  return carrier.plates.map((s) => level(item.plates?.[s])).join('/');
-}
-
 function badge(item: Item, def: ItemDef): string {
   switch (def.type) {
-    case 'plate':
     case 'visor':
       return `${tenths(item.durability ?? 0)}/${tenths(item.max ?? def.durability)}`;
     case 'armor':

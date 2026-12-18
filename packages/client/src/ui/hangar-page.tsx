@@ -12,7 +12,7 @@ import {
 import { useEffect, useState, type ReactNode } from 'react';
 import { Button, ListRow, Money, TopBar, type PageBar } from './kit';
 import { formatMoney } from './money';
-import { ROMAN } from './vendors-page';
+import { ROMAN } from './kit/parts';
 
 /*
  * The Hangar page between raids (session H3; design in docs/hangar.md): the modules down

@@ -37,7 +37,11 @@ const SKIN = '#c99a78';
 const SKIN_D = '#a67b5c';
 const HAIR = '#3a2e26';
 const EYES = '#1e1a18';
-const SHIRT = '#5e6650'; // top
+const SHIRT = '#5e6650'; // top: the sleeves, the outfit's own color
+// A combat shirt (CS-6): the torso a lighter knit of the sleeves' color, the same hue, so the
+// two read apart without a second color. The torso is in the top slot, so it keeps this
+// ratio to the sleeves in every outfit.
+const TORSO = '#727b62';
 const SHIRT_D = '#4c533f';
 const GAITER = '#3f4539'; // on the neck, which wears the top's color
 // Coyote pants under a green-gray shirt, so top and bottom read apart at a distance.
@@ -161,7 +165,7 @@ add(
       [1.16, 0.3, 0.195],
       [1.28, 0.31, 0.205],
     ],
-    SHIRT,
+    TORSO,
   ),
   loft(
     'ribs',
@@ -174,7 +178,7 @@ add(
       [1.47, 0.31, 0.185],
       [1.51, 0.2, 0.13],
     ],
-    SHIRT,
+    TORSO,
   ),
 );
 
@@ -490,18 +494,18 @@ add(
       'thighR',
       [hx, P.hipJoint, 0],
       [
-        [-0.39, 0.112, 0.118],
-        [-0.3, 0.135, 0.14],
-        [-0.15, 0.16, 0.168],
-        [-0.02, 0.175, 0.185, -0.005, 0.005],
-        [0.05, 0.165, 0.175, -0.015, 0.005],
+        [-0.39, 0.122, 0.13],
+        [-0.3, 0.148, 0.158],
+        [-0.15, 0.168, 0.182],
+        [-0.02, 0.178, 0.192, -0.005, 0.005],
+        [0.05, 0.168, 0.18, -0.015, 0.005],
       ],
       PANTS,
     ),
   ),
   // Cargo pocket on the outside of the thigh, with its flap.
   ...both(
-    box('cargo R', 'thighR', [hx + 0.083, P.hipJoint - 0.21, 0.0], [0.022, 0.13, 0.11], PANTS, {
+    box('cargo R', 'thighR', [hx + 0.088, P.hipJoint - 0.215, 0.0], [0.026, 0.145, 0.12], PANTS, {
       roll: 3,
     }),
   ),
@@ -509,8 +513,8 @@ add(
     box(
       'cargo flap R',
       'thighR',
-      [hx + 0.086, P.hipJoint - 0.15, 0.0],
-      [0.024, 0.03, 0.115],
+      [hx + 0.092, P.hipJoint - 0.148, 0.0],
+      [0.028, 0.032, 0.126],
       PANTS_D,
       { roll: 3 },
     ),
@@ -521,10 +525,10 @@ add(
       'shinR',
       [hx, P.knee, 0],
       [
-        [-0.33, 0.09, 0.095],
-        [-0.17, 0.112, 0.125, 0, 0.012],
-        [-0.02, 0.112, 0.118],
-        [0.04, 0.105, 0.11],
+        [-0.33, 0.094, 0.1],
+        [-0.17, 0.122, 0.142, 0, 0.016],
+        [-0.02, 0.12, 0.128],
+        [0.04, 0.11, 0.118],
       ],
       PANTS,
     ),
@@ -536,14 +540,14 @@ add(
       'shinR',
       [hx, P.knee, 0],
       sym([
-        [0.045, 0.06, -0.045],
-        [0.045, -0.06, -0.045],
-        [0.035, 0.05, -0.068],
-        [0.035, -0.05, -0.068],
-        [0, 0.07, -0.062],
-        [0, -0.07, -0.062],
-        [0, 0.045, -0.078],
-        [0, -0.045, -0.078],
+        [0.05, 0.068, -0.048],
+        [0.05, -0.068, -0.048],
+        [0.04, 0.056, -0.074],
+        [0.04, -0.056, -0.074],
+        [0, 0.078, -0.068],
+        [0, -0.078, -0.068],
+        [0, 0.05, -0.086],
+        [0, -0.05, -0.086],
       ]),
       PANTS_D,
     ),
@@ -555,8 +559,8 @@ add(
       'shinR',
       [hx, P.knee, 0],
       [
-        [0.048, 0.118, 0.13, 0, 0.004],
-        [0.062, 0.118, 0.13, 0, 0.004],
+        [0.05, 0.124, 0.138, 0, 0.004],
+        [0.066, 0.124, 0.138, 0, 0.004],
       ],
       BELT,
       { sides: 6 },
@@ -568,8 +572,8 @@ add(
       'shinR',
       [hx, P.knee, 0],
       [
-        [-0.062, 0.117, 0.138, 0, 0.01],
-        [-0.048, 0.117, 0.138, 0, 0.01],
+        [-0.066, 0.128, 0.15, 0, 0.012],
+        [-0.05, 0.128, 0.15, 0, 0.012],
       ],
       BELT,
       { sides: 6 },
@@ -582,9 +586,9 @@ add(
       'shinR',
       [hx, P.knee, 0],
       [
-        [-0.305, 0.104, 0.116, 0, 0.004],
-        [-0.275, 0.112, 0.124, 0, 0.004],
-        [-0.25, 0.1, 0.11, 0, 0.004],
+        [-0.305, 0.116, 0.13, 0, 0.004],
+        [-0.278, 0.126, 0.14, 0, 0.004],
+        [-0.25, 0.11, 0.122, 0, 0.004],
       ],
       PANTS_D,
     ),
@@ -599,9 +603,9 @@ add(
       'footR',
       [hx, 0, 0.005],
       [
-        [0.04, 0.1, 0.115],
-        [0.14, 0.1, 0.11],
-        [0.175, 0.098, 0.106],
+        [0.04, 0.112, 0.128],
+        [0.14, 0.108, 0.12],
+        [0.175, 0.104, 0.114],
       ],
       BOOT,
     ),
@@ -612,13 +616,13 @@ add(
       'footR',
       [hx, 0, 0],
       sym([
-        [0.05, 0.022, 0.065],
-        [0.052, 0.022, -0.1],
-        [0.038, 0.022, -0.18],
-        [0.046, 0.11, 0.06],
-        [0.047, 0.1, -0.03],
-        [0.04, 0.065, -0.13],
-        [0.03, 0.048, -0.178],
+        [0.054, 0.028, 0.065],
+        [0.056, 0.028, -0.1],
+        [0.04, 0.028, -0.18],
+        [0.052, 0.12, 0.064],
+        [0.053, 0.11, -0.03],
+        [0.045, 0.074, -0.136],
+        [0.032, 0.056, -0.178],
       ]),
       BOOT,
     ),
@@ -629,12 +633,12 @@ add(
       'footR',
       [hx, 0, 0],
       sym([
-        [0.054, 0, 0.07],
-        [0.056, 0, -0.1],
-        [0.04, 0, -0.188],
-        [0.054, 0.025, 0.07],
-        [0.056, 0.025, -0.1],
-        [0.04, 0.025, -0.186],
+        [0.058, 0, 0.07],
+        [0.059, 0, -0.1],
+        [0.043, 0, -0.188],
+        [0.058, 0.032, 0.07],
+        [0.059, 0.032, -0.1],
+        [0.043, 0.032, -0.186],
       ]),
       SOLE,
     ),
@@ -646,10 +650,10 @@ add(
       'footR',
       [hx, 0, 0],
       sym([
-        [0.022, 0.118, -0.04],
-        [0.022, 0.084, -0.118],
-        [0.016, 0.124, -0.042],
-        [0.016, 0.089, -0.122],
+        [0.024, 0.128, -0.042],
+        [0.024, 0.092, -0.124],
+        [0.017, 0.134, -0.044],
+        [0.017, 0.097, -0.128],
       ]),
       LACES,
     ),
@@ -660,10 +664,10 @@ add(
       'footR',
       [hx, 0, 0],
       sym([
-        [0.042, 0.024, -0.15],
-        [0.038, 0.026, -0.184],
-        [0.035, 0.058, -0.15],
-        [0.027, 0.05, -0.178],
+        [0.044, 0.03, -0.15],
+        [0.04, 0.032, -0.184],
+        [0.037, 0.066, -0.15],
+        [0.029, 0.058, -0.178],
       ]),
       SOLE,
     ),
@@ -671,6 +675,197 @@ add(
 );
 
 // --- Write the skeleton's offsets and the body's parts.
+// --- Surface detail (CS-7): drawn only in the lobby, seen close and never fought, so the
+// raid, the fit check and the hit zones never see it. Each piece sits on a surface measured
+// from the parts above (a loft's faces are flat face to face, so its front is at its depth's
+// half) and stands no more than a few millimeters proud, inside the jacket's room that gear
+// keeps clear, so worn gear still covers it.
+const detail = [];
+const addDetail = (...ps) => detail.push(...ps.flat());
+/** A thin bar on a surface from a to b ([x, y, z] each), `t` thick along y, its front z0 → z1. */
+const bar = (name, group, a, b, t, color, proud = 0.002) =>
+  hull(
+    name,
+    group,
+    [0, 0, 0],
+    [a, b].flatMap(([x, y, z]) => [
+      [x, y + t / 2, z - proud],
+      [x, y - t / 2, z - proud],
+      [x, y + t / 2, z + 0.001],
+      [x, y - t / 2, z + 0.001],
+    ]),
+    color,
+  );
+const lerp = (a, b, t) => a + (b - a) * t;
+const elbowX = P.shoulderX + P.upperArm;
+
+// The combat shirt's sides in the sleeves' fabric, up from the belt to the armpit (on the
+// rings' flat side faces, which the belly's and the ribs' widths put at these x).
+const sidePanel = (name, group, rows) =>
+  hull(
+    name,
+    group,
+    [0, 0, 0],
+    rows.flatMap(([y, x]) => [
+      [x + 0.002, y, -0.031],
+      [x + 0.002, y, 0.025],
+      [x - 0.002, y, -0.031],
+      [x - 0.002, y, 0.025],
+    ]),
+    SHIRT,
+  );
+addDetail(
+  ...both(
+    sidePanel('side panel low R', 'spine', [
+      [1.07, 0.148],
+      [1.16, 0.15],
+      [1.27, 0.1546],
+    ]),
+  ),
+  ...both(
+    sidePanel('side panel R', 'chest', [
+      [1.27, 0.1538],
+      [1.33, 0.1575],
+      [1.39, 0.163],
+    ]),
+  ),
+  // the collar zip's pull, hanging from the zip's foot
+  box('zip pull', 'chest', [0, 1.478, -0.0885], [0.008, 0.018, 0.004], BUCKLE),
+  // the buckle's frame: a dark bar across its face
+  box('buckle bar', 'hips', [0, 1.043, -0.1035], [0.03, 0.016, 0.002], BELT),
+);
+
+// Trousers: snaps on the cargo flaps, a pleat down each cargo pocket, the slash pockets'
+// openings on the thighs' fronts, buckles on the knee pads' straps, and two folds over the
+// shins where the blousing gathers them.
+const shinFront = (off) => {
+  // the shin's front face, between its rings at -0.33 and -0.17 below the knee
+  const t = (off + 0.33) / 0.16;
+  return lerp(0, 0.016, t) - lerp(0.1, 0.142, t) / 2;
+};
+addDetail(
+  ...[0.035, -0.035].flatMap((z) =>
+    both(
+      box(
+        `cargo snap ${z > 0 ? 'back' : 'front'} R`,
+        'thighR',
+        [hx + 0.107, P.hipJoint - 0.15, z],
+        [0.004, 0.01, 0.01],
+        BUCKLE,
+        { roll: 3 },
+      ),
+    ),
+  ),
+  ...both(
+    box(
+      'cargo pleat R',
+      'thighR',
+      [hx + 0.1015, P.hipJoint - 0.225, 0],
+      [0.003, 0.11, 0.008],
+      PANTS_D,
+      {
+        roll: 3,
+      },
+    ),
+  ),
+  ...both(
+    hull(
+      'slash pocket R',
+      'thighR',
+      [0, 0, 0],
+      [
+        [hx + 0.009, P.hipJoint - 0.03],
+        [hx + 0.015, P.hipJoint - 0.03],
+        [hx + 0.026, P.hipJoint - 0.11],
+        [hx + 0.032, P.hipJoint - 0.11],
+      ].flatMap(([x, y]) => [
+        [x, y, -0.0928],
+        [x, y, -0.0898],
+      ]),
+      PANTS_D,
+    ),
+  ),
+  ...both(
+    box(
+      'pad buckle R',
+      'shinR',
+      [hx + 0.0635, P.knee + 0.058, 0.004],
+      [0.004, 0.022, 0.018],
+      BUCKLE,
+    ),
+  ),
+  ...both(
+    box(
+      'pad buckle low R',
+      'shinR',
+      [hx + 0.0655, P.knee - 0.058, 0.012],
+      [0.004, 0.022, 0.018],
+      BUCKLE,
+    ),
+  ),
+  ...both(
+    bar(
+      'shin fold R',
+      'shinR',
+      [hx - 0.017, P.knee - 0.19, shinFront(-0.19)],
+      [hx + 0.017, P.knee - 0.205, shinFront(-0.205)],
+      0.004,
+      PANTS_D,
+    ),
+  ),
+  ...both(
+    bar(
+      'shin fold low R',
+      'shinR',
+      [hx - 0.016, P.knee - 0.215, shinFront(-0.215)],
+      [hx + 0.016, P.knee - 0.228, shinFront(-0.228)],
+      0.004,
+      PANTS_D,
+    ),
+  ),
+);
+
+// Boots: eyelets down both edges of the laces.
+for (const side of [1, -1])
+  for (const t of [0.1, 0.37, 0.63, 0.9])
+    addDetail(
+      ...both(
+        box(
+          `eyelet ${side > 0 ? 'out' : 'in'} ${Math.round(t * 100)} R`,
+          'footR',
+          [hx + side * 0.026, lerp(0.128, 0.092, t) + 0.002, lerp(-0.042, -0.124, t)],
+          [0.006, 0.006, 0.006],
+          BUCKLE,
+        ),
+      ),
+    );
+
+// Sleeves and gloves: a tab on each cuff, and each glove's wrist strap, a band round it.
+addDetail(
+  ...both(
+    box(
+      'cuff tab R',
+      'forearmR',
+      [elbowX + 0.22, P.shoulder + 0.047, 0],
+      [0.03, 0.004, 0.024],
+      SHIRT_D,
+    ),
+  ),
+  ...both(
+    loft(
+      'wrist strap R',
+      'handR',
+      [elbowX + P.forearm, P.shoulder, 0],
+      [
+        [0, 0.0502, 0.0781],
+        [0.02, 0.0477, 0.0835],
+      ],
+      GLOVE_D,
+      { sides: 6, roll: -90 },
+    ),
+  ),
+);
+
 const skeletonFile = 'content/characters/skeleton.json';
 const sk = JSON.parse(readFileSync(skeletonFile, 'utf8'));
 const OFFSETS = {
@@ -701,5 +896,6 @@ const bodyFile = 'content/characters/body.json';
 const body = JSON.parse(readFileSync(bodyFile, 'utf8'));
 body.colors = { skin: SKIN, top: SHIRT, bottom: PANTS, hands: GLOVE, feet: BOOT };
 body.model = { parts: parts.map(clean) };
+body.detail = { parts: detail.map(clean) };
 writeFileSync(bodyFile, JSON.stringify(body, null, 2) + '\n');
-console.log(`${parts.length} parts`);
+console.log(`${parts.length} parts, ${detail.length} detail`);

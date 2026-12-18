@@ -7,12 +7,15 @@ import {
   RIGHT_ARM,
   RIGHT_LEG,
   STOMACH,
+  itemDef,
   medDef,
-  treatments,
+  quickChoices,
+  quickRepairs,
   treatmentsFor,
   type Character,
   type ItemDb,
   type MedRef,
+  type QuickPiece,
   type Zone,
 } from '@mes/shared';
 import { ZONE_COLORS, zoneColor } from './vitals';
@@ -45,6 +48,22 @@ const AREA: Record<Zone, string> = {
 /** The order a pad steps through: down the body, the screen's left before its right. */
 const PAD_ORDER: readonly Zone[] = [HEAD, RIGHT_ARM, CHEST, LEFT_ARM, STOMACH, RIGHT_LEG, LEFT_LEG];
 
+/** The worn pieces a quick repair names, as the heal button says them (ID-13). */
+const PIECE_NAMES: Record<QuickPiece, string> = {
+  chest: 'body armor',
+  helmet: 'helmet',
+  visor: 'visor',
+};
+
+/** What a heal button choice says: the med, or a repair's kit and the piece it mends. */
+export function choiceName(items: ItemDb, ref: MedRef): string {
+  const def = itemDef(items, ref.item);
+  return ref.repair ? `${def.shortName ?? def.name} → ${PIECE_NAMES[ref.repair]}` : def.name;
+}
+
+/** A pad's stop: a zone, a repair (its index), or Auto (null). */
+type Stop = Zone | { repair: number } | null;
+
 /** Resting on a zone this long (finger or mouse) shows its other meds. */
 const DWELL_MS = 280;
 
@@ -61,6 +80,9 @@ export class BodyPicker {
   readonly el: HTMLElement;
   private readonly tiles = new Map<Zone, HTMLButtonElement>();
   private readonly strip: HTMLElement;
+  /** Quick repairs (ID-13): each damaged worn piece and the kit that would mend it. */
+  private readonly repairs: HTMLElement;
+  private repairRefs: MedRef[] = [];
   private readonly auto: HTMLButtonElement;
   /** Per zone, the meds that help it now, best first. */
   private options = new Map<Zone, MedRef[]>();
@@ -98,7 +120,9 @@ export class BodyPicker {
     this.auto.dataset.auto = '1';
     // Auto sits between the legs, where the body has room.
     body.append(this.auto);
-    this.el.append(body, this.strip);
+    this.repairs = document.createElement('div');
+    this.repairs.className = 'body-repairs';
+    this.el.append(body, this.strip, this.repairs);
     container.append(this.el);
 
     // Nothing under the panel sees its touches.
@@ -148,7 +172,7 @@ export class BodyPicker {
   refresh(c: Character, items: ItemDb): void {
     const h = c.health;
     this.items = items;
-    this.autoRef = treatments(c, items)[0] ?? null;
+    this.autoRef = quickChoices(c, items)[0] ?? null;
     if (!this.autoRef) {
       this.hide();
       return;
@@ -173,8 +197,26 @@ export class BodyPicker {
       b.style.borderColor = ZONE_COLORS[zoneColor(hp, max)]!;
       b.classList.toggle('idle', !opts.length);
     }
-    this.auto.innerHTML = `<b>Auto</b><span>${medDef(items, this.autoRef.item).name}</span>`;
+    this.refreshRepairs(c, items);
+    this.auto.innerHTML = `<b>Auto</b><span>${choiceName(items, this.autoRef)}</span>`;
     if (this.expanded !== null) this.expand(this.expanded, items);
+  }
+
+  /** The repairs row: one button each, the piece and the kit's points (ID-13). */
+  private refreshRepairs(c: Character, items: ItemDb): void {
+    this.repairRefs = quickRepairs(c, items);
+    const key = this.repairRefs.map((r) => `${r.repair} ${r.item}`).join('|');
+    if (this.repairs.dataset.key === key) return;
+    this.repairs.dataset.key = key;
+    this.repairs.replaceChildren(
+      ...this.repairRefs.map((ref, i) => {
+        const b = document.createElement('button');
+        b.dataset.repair = String(i);
+        b.innerHTML = `<b>Repair ${PIECE_NAMES[ref.repair!]}</b><span>${itemDef(items, ref.item).shortName ?? itemDef(items, ref.item).name}</span>`;
+        return b;
+      }),
+    );
+    this.showHighlight();
   }
 
   /** Shows a zone's meds in the strip. */
@@ -216,6 +258,7 @@ export class BodyPicker {
     if (!el || !this.el.contains(el)) return;
     let ref: MedRef | null | undefined = null;
     if (el.dataset.auto) ref = this.autoRef;
+    else if (el.dataset.repair !== undefined) ref = this.repairRefs[Number(el.dataset.repair)];
     else if (el.dataset.alt !== undefined && this.expanded !== null)
       ref = this.options.get(this.expanded)?.[Number(el.dataset.alt)];
     else if (el.dataset.zone !== undefined)
@@ -231,9 +274,13 @@ export class BodyPicker {
     return el && this.el.contains(el) ? (Number(el.dataset.zone) as Zone) : null;
   }
 
-  /** The zones a pad can land on: those with a med for them, then Auto (null). */
-  private padStops(): (Zone | null)[] {
-    return [...PAD_ORDER.filter((z) => this.options.get(z)?.length), null];
+  /** The stops a pad can land on: zones with a med for them, the repairs, then Auto (null). */
+  private padStops(): Stop[] {
+    return [
+      ...PAD_ORDER.filter((z) => this.options.get(z)?.length),
+      ...this.repairRefs.map((_, i) => ({ repair: i })),
+      null,
+    ];
   }
 
   /** A pad: up/down moves between zones and Auto. */
@@ -242,7 +289,7 @@ export class BodyPicker {
     this.highlight = Math.max(0, Math.min(stops.length - 1, this.highlight + by));
     this.alt = 0;
     const z = stops[this.highlight]!;
-    if (z !== null && z !== undefined && this.items) this.expand(z, this.items);
+    if (typeof z === 'number' && this.items) this.expand(z, this.items);
     else {
       this.expanded = null;
       this.strip.replaceChildren();
@@ -254,7 +301,7 @@ export class BodyPicker {
   /** A pad: left/right moves between the highlighted zone's meds. */
   stepAlt(by: number): void {
     const z = this.padStops()[this.highlight];
-    if (z === undefined || z === null) return;
+    if (typeof z !== 'number') return;
     const n = this.options.get(z)?.length ?? 0;
     this.alt = Math.max(0, Math.min(n - 1, this.alt + by));
     this.showHighlight();
@@ -264,7 +311,13 @@ export class BodyPicker {
   choose(): void {
     const z = this.padStops()[this.highlight];
     const ref =
-      z === undefined ? null : z === null ? this.autoRef : this.options.get(z)?.[this.alt];
+      z === undefined
+        ? null
+        : z === null
+          ? this.autoRef
+          : typeof z === 'number'
+            ? this.options.get(z)?.[this.alt]
+            : this.repairRefs[z.repair];
     this.hide();
     if (ref) this.onPick(ref);
   }
@@ -273,6 +326,9 @@ export class BodyPicker {
     const z = this.padStops()[this.highlight];
     for (const [tz, t] of this.tiles) t.classList.toggle('highlight', tz === z);
     this.auto.classList.toggle('highlight', z === null);
+    const reps = this.repairs.children;
+    for (let i = 0; i < reps.length; i++)
+      reps[i]!.classList.toggle('highlight', !!z && typeof z === 'object' && z.repair === i);
     const alts = this.strip.children;
     for (let i = 0; i < alts.length; i++) alts[i]!.classList.toggle('highlight', i === this.alt);
   }

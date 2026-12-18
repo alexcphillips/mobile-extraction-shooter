@@ -457,14 +457,13 @@ export function bestZoom(items: ItemDb, parts: readonly string[]): number {
   return z;
 }
 
-/** The best body armor level among worn items: armor, an armored rig or a plate (0 with none). */
+/** The best body armor level among worn items: armor or an armored rig (0 with none). */
 export function bodyArmorLevel(items: ItemDb, worn: readonly string[]): number {
   let n = 0;
   for (const id of worn) {
     const d = items.get(id);
     if (d?.type === 'armor' && d.slot !== 'helmet') n = Math.max(n, d.level);
     else if (d?.type === 'container' && d.armor) n = Math.max(n, d.armor.level);
-    else if (d?.type === 'plate') n = Math.max(n, d.level);
   }
   return n;
 }

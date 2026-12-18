@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "ump45-mag",
   "name": "UMP 45 25-round magazine",
   "shortName": "UMP 45 25",
@@ -9,6 +9,7 @@
   "weight": 0.2,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "weapons": ["ump45"],
   "capacity": 25,
   "caliber": ".45acp",

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "p90-mag",
   "name": "P90 50-round magazine",
   "shortName": "P90 50",
@@ -9,6 +9,7 @@
   "weight": 0.3,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "weapons": ["p90"],
   "capacity": 50,
   "caliber": "5.7x28",

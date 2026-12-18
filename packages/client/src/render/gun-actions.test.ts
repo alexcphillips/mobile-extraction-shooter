@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { loadActions, loadItems, loadSkeleton } from '../content';
 import { actionFor } from './action-content';
 import { ACTION_LIMITS, actionCheck, actionGuns } from './clip-check';
-import { createActionFrame, DROP, sampleAction } from './gun-actions';
+import { createActionFrame, sampleAction } from './gun-actions';
 import { gunModel } from './gun-model';
 import { compileSkeleton } from './skeleton-pose';
 import { actionArmJoints } from './zone-table';
@@ -21,9 +21,9 @@ describe('gun actions (CH-6a)', () => {
   const items = loadItems();
   const actions = loadActions();
 
-  it('has a reload, a fast reload and a check for each hold, and a round-by-round reload', () => {
+  it('has a reload and a check for each hold, and a round-by-round reload', () => {
     for (const hold of ['rifle', 'pistol'] as const)
-      for (const kind of ['reload', 'quick', 'check'] as const)
+      for (const kind of ['reload', 'check'] as const)
         expect(actionFor(kind, hold)?.kind, `${kind} ${hold}`).toBe(kind);
     expect(actionFor('loose', 'rifle')).not.toBeNull();
   });
@@ -66,22 +66,17 @@ describe('gun actions (CH-6a)', () => {
     expect(actionCheck(early, skeleton, items, 'akm').jump).toBeGreaterThan(0.05);
   });
 
-  it('eases between keys and lets a magazine fall for its time', () => {
-    const quick = actions.get('quick-rifle')!;
+  it('eases between keys', () => {
+    const reload = actions.get('reload-rifle')!;
     const f = createActionFrame();
-    sampleAction(quick, 0, 2, f);
+    sampleAction(reload, 0, f);
     expect(f.from).toBe('support');
     expect(f.mag).toBe('in');
-    const drop = quick.mag.find((k) => k[1] === 'drop')![0];
-    sampleAction(quick, drop + 0.1, 2, f);
-    expect(f.mag).toBe('drop');
-    expect(f.dropped).toBeCloseTo(0.2);
-    expect(DROP.seen).toBeGreaterThan(0);
     // Halfway between two keys is eased to halfway; a quarter, less than a quarter.
-    const [a, b] = [quick.left[1]!, quick.left[2]!];
-    sampleAction(quick, a[0] + (b[0] - a[0]) / 4, 2, f);
+    const [a, b] = [reload.left[1]!, reload.left[2]!];
+    sampleAction(reload, a[0] + (b[0] - a[0]) / 4, f);
     expect(f.blend).toBeLessThan(0.25);
-    sampleAction(quick, (a[0] + b[0]) / 2, 2, f);
+    sampleAction(reload, (a[0] + b[0]) / 2, f);
     expect(f.blend).toBeCloseTo(0.5);
   });
 

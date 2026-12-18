@@ -33,7 +33,7 @@ Shown on every gun and part, in this order:
 - **ADS move speed has a floor** *(user's call)* (`HANDLING.minAimMove`), so the heaviest builds can still strafe.
 - **After a sprint the gun must come up before it fires.** A held trigger fires the moment it's up, and the view model shows it lowered until then.
 - **A gun's own points and recovery are set for it as it comes**, with its factory parts. A part's points are relative to the factory part it replaces, so a part with no points is as good as the factory one.
-- **A gun comes with its magazine and nothing else** *(user's call)*. Every other slot starts empty, and the gun's model draws its factory parts (stock, barrel, grip) until a part fills the slot. Factory parts aren't items: they have no points, are never found or sold, and can't come off. This keeps the inventory free of factory parts when a new gun is built out. Compact stocks are separate parts that trade control for handling.
+- **A gun comes with its own magazine and nothing else** *(user's call)*. The magazine is a factory part too (`factory: true`), drawn but never an item; an extended or drum magazine is a part that replaces it. Every other slot starts empty, and the gun's model draws its factory parts (stock, barrel, grip) until a part fills the slot. Factory parts aren't items: they have no points, are never found or sold, and can't come off. This keeps the inventory free of factory parts when a new gun is built out. Compact stocks are separate parts that trade control for handling.
 - **A factory stock is in the gun's size and value.** A fitted stock's cells take the place of the factory stock's, and taking a fitted stock off puts the factory one back.
 - **Stocks tame recoil with recoil and stability points.** A light stock trades some of that for handling.
 - **Accuracy moves mainly with barrels.** Long or heavy barrels add accuracy and range and cost handling; short barrels do the reverse *(user's call)*. Barrels don't move hip-fire. Grips, stocks and foregrips don't touch accuracy; a few muzzles (chokes, a precision compensator) add a little.
@@ -74,7 +74,7 @@ Shown on every gun and part, in this order:
 
 - Code: `packages/shared/src/sim/weapons.ts` (`weaponStats`: a gun's stats with its parts), `packages/shared/src/content/items.ts` (schemas, `GUN_STATS`, `STAT_CURVES`, `HANDLING` and `STABILITY` curves, `statAt`, `pointsOf`), `packages/shared/src/sim/recoil.ts`, `packages/shared/src/sim/movement.ts`
 - Content: `content/items/` (weapon and attachment items); `scripts/stocks.mjs` writes the stocks and stock kits (run with `--dry` first: an edited file is the source after that)
-- UI: `packages/client/src/ui/stat-bars.tsx` (the bars and +/-, shared), `packages/client/src/ui/item-details.tsx`, the part picker in `packages/client/src/ui/raid-screen.tsx` (`PartChanges`), `packages/client/src/item-editor/panel.tsx`
+- UI: `packages/client/src/ui/stat-bars.tsx` (the bars and +/-, shared), `packages/client/src/ui/item-details/`, the part picker in `packages/client/src/ui/raid-screen.tsx` (`PartChanges`), `packages/client/src/item-editor/panel.tsx`
 - Review: `node scripts/weapon-stats.mjs [gun ...] [--against <dir|git-ref>]` prints every gun with its default parts, or what changed against other content
 - Tests: `packages/shared/src/sim/points.test.ts` (curves, stacking), `packages/shared/src/sim/stock-kits.test.ts`, `packages/shared/src/sim/handling.test.ts`, `packages/shared/src/sim/weapons.test.ts`, `packages/shared/src/sim/recoil.test.ts`
 

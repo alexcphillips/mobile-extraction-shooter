@@ -1,20 +1,16 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "narrows-pack",
   "name": "Narrows pack",
   "type": "container",
   "size": [3, 4],
+  "rolled": [3, 2],
   "value": 18000,
   "weight": 1.8,
   "rarity": "epic",
   "slot": "backpack",
   "grid": [3, 7],
-  "sections": [
-    {
-      "at": [0, 0],
-      "size": [3, 7]
-    }
-  ],
+  "sections": [{ "at": [0, 0], "size": [3, 7] }],
   "model": {
     "parts": [
       {
@@ -29,11 +25,81 @@
         "size": [0.276, 0.059, 0.158],
         "color": "#5a4a3a"
       },
+      { "type": "box", "pos": [0, 1.064, 0.325], "size": [0.217, 0.138, 0.059], "color": "#5a4a3a" }
+    ]
+  },
+  "rolledModel": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0, 0.093, 0],
+        "roll": 90,
+        "radius": 0.093,
+        "height": 0.386,
+        "sides": 12,
+        "color": "#403529",
+        "name": "roll"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.195, 0.093, 0],
+        "roll": 90,
+        "radius": 0.061,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#322920",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.195, 0.093, 0],
+        "roll": 90,
+        "radius": 0.061,
+        "height": 0.004,
+        "sides": 12,
+        "color": "#322920",
+        "name": "end"
+      },
+      {
+        "type": "cylinder",
+        "pos": [-0.108, 0.093, 0],
+        "roll": 90,
+        "radius": 0.099,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#5a4a3a",
+        "name": "strap"
+      },
       {
         "type": "box",
-        "pos": [0, 1.064, 0.325],
-        "size": [0.217, 0.138, 0.059],
-        "color": "#5a4a3a"
+        "pos": [-0.108, 0.093, -0.101],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#1d1812",
+        "name": "buckle"
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.108, 0.093, 0],
+        "roll": 90,
+        "radius": 0.099,
+        "height": 0.03,
+        "sides": 12,
+        "color": "#5a4a3a",
+        "name": "strap"
+      },
+      {
+        "type": "box",
+        "pos": [0.108, 0.093, -0.101],
+        "size": [0.038, 0.03, 0.01],
+        "color": "#1d1812",
+        "name": "buckle"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.198, 0],
+        "size": [0.09, 0.014, 0.024],
+        "color": "#5a4a3a",
+        "name": "handle"
       }
     ]
   }

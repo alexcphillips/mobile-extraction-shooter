@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "p226-mag",
   "name": "P226 15-round magazine",
   "shortName": "P226 15",
@@ -9,6 +9,7 @@
   "weight": 0.1,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "weapons": ["p226"],
   "capacity": 15,
   "caliber": "9x19",

@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import { TriangleBuilder } from './geometry';
-import { addLight, shadeGlsl } from './material';
+import { addLight, characterShadeGlsl, type LightUniforms } from './material';
 
 /** Characters are drawn this tall, the simulation's standing height. */
 const HEIGHT = 1.8;
@@ -59,10 +59,13 @@ const PLATING_BONES: Record<BodyBone, string> = {
 /** The worn gear slots, in the order they're built. */
 const WORN = ['helmet', 'armor', 'rig', 'backpack'] as const;
 
-/** A slate top over coyote pants: apart in shade and hue, so they read apart at 15 m. */
+/**
+ * A smoke-green top over coyote pants (CS-6, the user's call): apart in shade and hue, so they
+ * read apart at 15 m, and clear of every map's ground (no outfit is camouflage).
+ */
 export const DEFAULT_OUTFIT: Outfit = {
   skin: '#c99a78',
-  top: '#4f5963',
+  top: '#525e5c',
   bottom: '#6f6753',
   hands: '#3b3530',
   feet: '#2e2a26',
@@ -357,20 +360,23 @@ export function cloneCharacter(t: CharacterTemplate): {
 }
 
 /**
- * Unlit vertex colors shaded per face on the GPU from the skinned normal, with the same
- * formula as shade.ts plus the key light (material.ts), so the shading stays right as the
- * body moves.
+ * Unlit vertex colors shaded per face on the GPU from the skinned normal, by the character
+ * light (material.ts, CHARACTER_LIGHT: the map's sun and sky, harder, with a rim), so the
+ * shading stays right as the body moves.
  */
-export function characterMaterial(): THREE.MeshBasicMaterial {
+export function characterMaterial(
+  /** A light of its own instead of the scene's (the lobby's figure, turned with it). */
+  own?: LightUniforms,
+): THREE.MeshBasicMaterial {
   const m = new THREE.MeshBasicMaterial({ vertexColors: true });
   m.onBeforeCompile = (shader) => {
-    addLight(shader);
+    addLight(shader, false, own);
     shader.vertexShader = shader.vertexShader.replace(
       '#include <fog_vertex>',
       `#include <fog_vertex>
       #ifdef USE_SKINNING
         vec3 shadeN = normalize( mat3( modelMatrix ) * objectNormal );
-        ${shadeGlsl(true)}
+        ${characterShadeGlsl()}
       #endif`,
     );
   };

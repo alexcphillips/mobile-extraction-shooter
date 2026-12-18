@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ItemDb, ItemDef } from '../content/items';
+import type { ItemDb } from '../content/items';
 import { TICK_RATE } from '../tick';
 import { CollisionWorld } from '../world/collision-world';
 import { createItem } from './create-item';
@@ -41,17 +41,6 @@ function setup(items: ItemDb = TEST_ITEMS) {
   return { state, c };
 }
 
-/** TEST_ITEMS with the carrier's plates and soft armor covering these zones. */
-function covering(plateZones: string[], softZones: string[]): ItemDb {
-  const db = new Map(TEST_ITEMS);
-  const def = db.get('carrier') as Extract<ItemDef, { type: 'armor' }>;
-  db.set('carrier', {
-    ...def,
-    carrier: { ...def.carrier!, plateZones, softZones },
-  } as ItemDef);
-  return db;
-}
-
 describe('the stomach', () => {
   it('is not vital: at 0 HP it blacks, and anyone lives', () => {
     const { state, c } = setup();
@@ -73,28 +62,20 @@ describe('the stomach', () => {
     expect(c.health.hp[CHEST]).toBeCloseTo(chest - (12 * HEALTH.spillover) / 5);
   });
 
-  it('is covered by a carrier whose plates or soft armor cover it, and only then', () => {
-    // Plates over the thorax only: a stomach hit from the front is bare.
+  it('is covered by body armor whose zones list it, and only then', () => {
+    // Armor over the thorax only (zones left out): a stomach hit is bare.
     const bare = setup();
-    equip(bare.c, TEST_ITEMS, 'bodyArmor', createArmor(TEST_ITEMS, 'carrier'));
-    woundZone(bare.state, TEST_ITEMS, bare.c, STOMACH, 30, round, 0, 'shot', 0, -10);
+    equip(bare.c, TEST_ITEMS, 'bodyArmor', createArmor(TEST_ITEMS, 'vest'));
+    woundZone(bare.state, TEST_ITEMS, bare.c, STOMACH, 30, round, 0, 'shot');
     expect(bare.c.health.hp[STOMACH]).toBe(40);
-    expect(bare.c.gear.bodyArmor!.plates!.front!.durability).toBe(40);
+    expect(bare.c.gear.bodyArmor!.durability).toBe(50);
 
-    // Plates over both: the front plate (level 4) stops a level 3 round.
-    const items = covering(['thorax', 'stomach'], []);
-    const plated = setup(items);
-    equip(plated.c, items, 'bodyArmor', createArmor(items, 'carrier'));
-    woundZone(plated.state, items, plated.c, STOMACH, 30, round, 0, 'shot', 0, -10);
-    expect(plated.c.health.hp[STOMACH]).toBe(70);
-    expect(plated.c.gear.bodyArmor!.plates!.front!.durability).toBeLessThan(40);
-
-    // Soft armor over both: from behind (no back plate), the soft takes it.
-    const soft = covering(['thorax'], ['thorax', 'stomach']);
-    const s = setup(soft);
-    equip(s.c, soft, 'bodyArmor', createArmor(soft, 'carrier'));
-    woundZone(s.state, soft, s.c, STOMACH, 30, round, 0, 'shot', 0, 10);
-    expect(s.c.gear.bodyArmor!.durability).toBeLessThan(30);
+    // Over both (level 4): it stops a level 3 round, and wears.
+    const s = setup();
+    equip(s.c, TEST_ITEMS, 'bodyArmor', createArmor(TEST_ITEMS, 'full-vest'));
+    woundZone(s.state, TEST_ITEMS, s.c, STOMACH, 30, round, 0, 'shot');
+    expect(s.c.health.hp[STOMACH]).toBe(70);
+    expect(s.c.gear.bodyArmor!.durability).toBeLessThan(40);
   });
 
   it('blacked, needs surgery: a heal skips it, surgery comes before legs', () => {

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 15,
   "id": "jug-mask",
   "name": "Jug's mask",
   "shortName": "Jug mask",
@@ -11,7 +11,6 @@
   "slot": "helmet",
   "level": 6,
   "durability": 120,
-  "repairLoss": 0.06,
   "blocksHeadset": true,
   "coversFace": true,
   "hidesHead": true,

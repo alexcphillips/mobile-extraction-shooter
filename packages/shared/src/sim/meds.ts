@@ -1,14 +1,9 @@
 import type { CollisionWorld } from '../world/collision-world';
-import {
-  itemDef,
-  type ItemDb,
-  type ItemDef,
-  type MedEffect,
-  type PlateSide,
-} from '../content/items';
+import { itemDef, type ItemDb, type ItemDef, type MedEffect } from '../content/items';
 import { removeAt } from '../inventory/grid';
 import { TICK_SECONDS } from '../tick';
-import { CARRIED_GRIDS, QUICK_GRIDS, carriedGrid, heldWeapon, type Gear } from './gear';
+import type { Item } from '../inventory/grid';
+import { CARRIED_GRIDS, QUICK_GRIDS, carriedGrid, chestArmor, heldWeapon, type Gear } from './gear';
 import {
   CHEST,
   HEAD,
@@ -23,8 +18,8 @@ import {
   type Health,
   type Zone,
 } from './health';
-import { insertPlate, reachableItem, type ItemRef } from './looting';
-import { kitUsedUp, repairArmor } from './repair';
+import { reachableItem, type ItemRef } from './looting';
+import { kitUsedUp, repairArmor, repairPiece, repairable } from './repair';
 import type { Character, PlayerInput, SimState } from './state';
 
 /**
@@ -117,6 +112,68 @@ export interface MedRef extends CarriedRef {
   item: string;
   /** The zone chosen in the heal button's body picker; left out, the med picks (TREATMENT_ORDER). */
   zone?: Zone;
+  /** A repair kit's quick repair (ID-13): the worn piece it mends. */
+  repair?: QuickPiece;
+}
+
+/**
+ * The worn pieces a quick repair mends, in the order it picks (repair-kits.md → Repairs):
+ * body armor (or an armored rig), then the helmet, then the visor fitted to it.
+ */
+export const QUICK_PIECES = ['chest', 'helmet', 'visor'] as const;
+export type QuickPiece = (typeof QUICK_PIECES)[number];
+
+/** A worn piece a quick repair names, as a repair's ItemRef and whether it's the visor. */
+function quickPiece(
+  items: ItemDb,
+  gear: Gear,
+  piece: QuickPiece,
+): { item: Item; ref: ItemRef; fitted?: true } | null {
+  const self = { kind: 'self' } as const;
+  if (piece === 'chest') {
+    const a = chestArmor(items, gear);
+    if (!a) return null;
+    const slot = a === gear.bodyArmor ? 'bodyArmor' : 'rig';
+    return { item: a, ref: { owner: self, slot, item: a.item } };
+  }
+  const helmet = gear.helmet;
+  if (!helmet) return null;
+  const ref = { owner: self, slot: 'helmet', item: helmet.item } as const;
+  if (piece === 'helmet') return { item: helmet, ref };
+  return helmet.fitted ? { item: helmet.fitted, ref, fitted: true } : null;
+}
+
+/**
+ * What the heal button can repair (ID-13), after what it treats: each damaged worn piece
+ * with the first kit in the pockets or rig (QUICK_GRIDS) that mends it, in QUICK_PIECES
+ * order. A kit of the wrong kind or with no points left offers nothing.
+ */
+export function quickRepairs(c: Character, items: ItemDb): MedRef[] {
+  const out: MedRef[] = [];
+  if (c.health.dead) return out;
+  for (const piece of QUICK_PIECES) {
+    const p = quickPiece(items, c.gear, piece);
+    if (!p) continue;
+    let found: MedRef | null = null;
+    for (let g = 0; g < QUICK_GRIDS && !found; g++) {
+      const grid = carriedGrid(c.gear, g);
+      if (!grid) continue;
+      grid.items.forEach((gi, index) => {
+        if (!found && repairable(items, gi.item, p.item) > 0)
+          found = { grid: g, index, item: gi.item.item, repair: piece };
+      });
+    }
+    if (found) out.push(found);
+  }
+  return out;
+}
+
+/**
+ * The heal button's choices (ID-13): what it treats first, then what it repairs. A tap
+ * uses the first.
+ */
+export function quickChoices(c: Character, items: ItemDb): MedRef[] {
+  return [...treatments(c, items), ...quickRepairs(c, items)];
 }
 
 /**
@@ -129,8 +186,8 @@ export interface MedUse extends MedRef {
   full?: number;
   /** A repair kit's: the armor piece, as the sender saw it. */
   armor?: ItemRef;
-  /** A plate going into a carrier (GZ-4): which, and which slot. */
-  plate?: { carrier: ItemRef; side: PlateSide };
+  /** A repair of the visor fitted to that helmet (ID-13). */
+  fitted?: true;
 }
 
 /**
@@ -200,6 +257,25 @@ export function startUse(c: Character, items: ItemDb, ref: MedRef): boolean {
   const it = medGrid(c.gear, ref.grid)?.items[ref.index]?.item;
   if (!it || it.item !== ref.item || c.health.dead) return false;
   const def = itemDef(items, it.item);
+  // A quick repair (ID-13): the kit on the worn piece named, from the pockets or rig.
+  if (def.type === 'repair' && ref.repair) {
+    if (ref.grid >= QUICK_GRIDS || !(QUICK_PIECES as readonly string[]).includes(ref.repair))
+      return false;
+    const p = quickPiece(items, c.gear, ref.repair);
+    if (!p || repairable(items, it, p.item) <= 0) return false;
+    const w = heldWeapon(c);
+    if (w) w.reloading = 0;
+    c.using = {
+      grid: ref.grid,
+      index: ref.index,
+      item: ref.item,
+      left: def.useTime,
+      full: def.useTime,
+      armor: p.ref,
+      ...(p.fitted && { fitted: p.fitted }),
+    };
+    return true;
+  }
   if (def.type !== 'med') return false;
   const zone = ref.zone;
   if (zone !== undefined && !isZone(zone)) return false;
@@ -229,7 +305,7 @@ export function updateMedUse(
   c: Character,
   items: ItemDb,
   input: PlayerInput | undefined,
-  /** For what's reached to repair or plate, in sight (looting.ts); null outside a raid. */
+  /** For what's reached to repair, in sight (looting.ts); null outside a raid. */
   world: CollisionWorld | null,
 ): void {
   if (c.health.dead) {
@@ -248,15 +324,11 @@ export function updateMedUse(
   if (u.left > 1e-9) return;
   c.using = null;
   const still = medGrid(c.gear, u.grid)?.items[u.index]?.item.item === u.item;
-  const found = still ? u : firstCarried(c, u.item, !u.plate && !u.armor);
+  const found = still ? u : firstCarried(c, u.item, !u.armor);
   if (!found) return;
   const ref: CarriedRef & { zone?: Zone } = found;
   if (!still && u.zone !== undefined) ref.zone = u.zone;
-  if (u.plate) {
-    const grid = carriedGrid(c.gear, ref.grid)!;
-    const carrier = reachableItem(state, c, u.plate.carrier, world);
-    if (carrier) insertPlate(state, c, items, carrier, u.plate.side, grid, ref.index, world);
-  } else if (u.armor) finishRepair(state, c, items, ref, u.armor, world);
+  if (u.armor) finishRepair(state, c, items, ref, u.armor, world, u.fitted);
   else useMed(c, items, ref);
 }
 
@@ -271,10 +343,11 @@ function finishRepair(
   ref: CarriedRef,
   armorRef: ItemRef,
   world: CollisionWorld | null,
+  fitted?: true,
 ): void {
   const grid = carriedGrid(c.gear, ref.grid)!;
   const kit = grid.items[ref.index]!.item;
-  const armor = reachableItem(state, c, armorRef, world);
+  const armor = repairPiece(reachableItem(state, c, armorRef, world), fitted);
   const points = kit.left ?? 0;
   if (!armor || repairArmor(items, kit, armor) <= 0) return;
   // The infinite consumables cheat gives the points back.

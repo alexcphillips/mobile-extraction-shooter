@@ -1,5 +1,5 @@
 import { RARITIES, createItem, itemSize, type ItemDef } from '@mes/shared';
-import { useState, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { loadItems } from '../content';
 import { itemPortrait } from '../render/item-portrait';
@@ -81,7 +81,10 @@ function Proof(): ReactNode {
   const [modal, setModal] = useState<null | 'plain' | 'destructive'>(
     new URLSearchParams(location.search).has('modal') ? 'plain' : null,
   );
-  const tile = (def: ItemDef, extra: { count?: number; favorite?: boolean } = {}): ReactNode => (
+  const tile = (
+    def: ItemDef,
+    extra: { count?: number; favorite?: boolean; found?: boolean } = {},
+  ): ReactNode => (
     <InventoryTile
       name={def.name}
       shortName={def.shortName}
@@ -237,11 +240,18 @@ function Proof(): ReactNode {
           <div className="proof-tiles">
             {tile(ammo, { count: 60 })}
             {tile(longName, { count: 2 })}
-            {tile(ammo, { count: 7, favorite: true })}
+            {tile(ammo, { count: 7, favorite: true, found: true })}
             {tile(tall)}
             {tile(wide, { favorite: true })}
-            {tile(big, { count: 3 })}
+            {tile(big, { count: 3, found: true })}
             {tile(gun)}
+          </div>
+          <div className="proof-tiles">
+            {tile(ammo, { count: 1250, found: true })}
+            {tile(longName, { found: true })}
+            {byRarity.map((d) => (
+              <Fragment key={d.id}>{tile(d, { found: true })}</Fragment>
+            ))}
           </div>
         </Panel>
         <Panel
@@ -310,7 +320,7 @@ createRoot(document.getElementById('uikit')!).render(
       load={mockLoad}
       loadMine={mockMine}
       onBack={() => {}}
-      bar={{ money: 81_300, xp: 4_000, onLink: () => {} }}
+      bar={{ money: 81_300, xp: 4_000, mail: 2, onLink: () => {} }}
     />
   ) : (
     <Proof />

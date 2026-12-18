@@ -313,7 +313,7 @@ describe('items', () => {
       { ...base, type: 'med', effect: 'bandage', useTime: 2 },
       { ...base, type: 'med', effect: 'surgery', useTime: 2, uses: 3 },
       { ...base, type: 'med', effect: 'heal', useTime: 3, hp: 200 },
-      { ...base, type: 'container', slot: 'backpack', grid: [4, 5] },
+      { ...base, size: [2, 2], rolled: [2, 1], type: 'container', slot: 'backpack', grid: [4, 5] },
       {
         ...base,
         type: 'melee',
@@ -328,7 +328,7 @@ describe('items', () => {
       { ...base, type: 'key' },
       { ...base, type: 'quest' },
       { ...base, type: 'loot', stack: 500 },
-      { ...base, type: 'repair', points: 100, useTime: 5 },
+      { ...base, type: 'repair', repairs: 'body', efficiency: 0.9, points: 100, useTime: 5 },
       { ...base, type: 'loot', stack: 500, money: true },
     ];
     for (const raw of ok) expect(() => loadContent(ITEM_FORMAT, m(raw), 'x.json')).not.toThrow();
@@ -337,6 +337,9 @@ describe('items', () => {
       { ...base, type: 'med', effect: 'bandage', useTime: 2, hp: 50 },
       { ...base, type: 'med', effect: 'heal', useTime: 3, hp: 50, uses: 2 },
       { ...base, type: 'container', slot: 'pocket', grid: [1, 1] },
+      // ID-8: a bag rolls up smaller than itself, and always has a rolled size.
+      { ...base, size: [2, 2], type: 'container', slot: 'backpack', grid: [4, 5] },
+      { ...base, size: [2, 2], rolled: [2, 2], type: 'container', slot: 'backpack', grid: [4, 5] },
       { ...base, type: 'loot', stack: 1 },
       { ...base, type: 'key', size: [0, 1] },
       { ...base, type: 'quest', value: -1 },

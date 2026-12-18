@@ -1,11 +1,10 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "id": "captain-kit",
   "weapons": [
     {
       "weight": 3,
       "item": "as-val",
-      "spare": [80, 120],
       "attachments": [
         {
           "item": "red-dot",
@@ -26,7 +25,6 @@
     {
       "weight": 1,
       "item": "saiga-12",
-      "spare": [30, 50],
       "attachments": [
         {
           "item": "red-dot",
@@ -48,6 +46,13 @@
       ]
     }
   ],
+  "spares": {
+    "auto": [180, 300],
+    "sniper": [40, 80],
+    "semi": [48, 96],
+    "autoPistol": [80, 160],
+    "byLevel": [1, 1, 0.8, 0.6, 0.4, 0.25]
+  },
   "helmets": [
     {
       "weight": 1,

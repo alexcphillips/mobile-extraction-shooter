@@ -121,7 +121,7 @@ describe('PMC routes', () => {
     expect(sq.leaving).toBe(false);
   });
 
-  it('searches the containers at a loot spot, shared out, and takes what it finds', () => {
+  it('searches the containers at a loot spot, shared out, and takes one thing from each', () => {
     const state = createState(2);
     const world = makeWorld();
     const nav = new NavGrid(world);
@@ -140,13 +140,27 @@ describe('PMC routes', () => {
       run(state, world, 1 / TICK_RATE, nav);
       for (const e of state.events) if (e.type === 'search') searched.set(e.container, e.by);
     }
-    for (const l of state.loot) {
-      expect(l.searched).toBe(true);
-      expect(l.grid.items).toHaveLength(0);
-    }
+    for (const l of state.loot) expect(l.searched).toBe(true);
+    // One item from each container (ROUTES.lootPerSearch): the left crate keeps one.
+    expect(state.loot.map((l) => l.grid.items.length).sort()).toEqual([0, 1]);
     // One each: the follower helped.
     expect(new Set(searched.values()).size).toBe(2);
-    expect(carried(team[0]!) + carried(team[1]!)).toBe(3);
+    expect(carried(team[0]!) + carried(team[1]!)).toBe(2);
+  });
+
+  it('takes nothing more once its raid’s share is taken', () => {
+    const state = createState(2);
+    const world = makeWorld();
+    const nav = new NavGrid(world);
+    const team = squadAt(state, world, 1);
+    state.loot.push(crate('left', 18, -3, [['bandage', 1]]));
+    startPois(state, mapOf([poi('shop', 'loot', 20, 0)]));
+    newSquad(state, world, team[0]!.id);
+    team[0]!.ai!.lootLeft = 0;
+    run(state, world, 40, nav);
+    expect(state.loot[0]!.searched).toBe(true);
+    expect(state.loot[0]!.grid.items).toHaveLength(1);
+    expect(carried(team[0]!)).toBe(0);
   });
 
   it('heads for its extraction when its time comes, and the squad leaves the raid', () => {
@@ -236,7 +250,7 @@ describe('PMC routes', () => {
     expect(corridor).toBeLessThan(open);
   });
 
-  it('walks to a body it killed and takes what it carried', () => {
+  it('walks to a body it killed and takes one thing it carried', () => {
     const state = createState(7);
     const world = makeWorld();
     const nav = new NavGrid(world);
@@ -252,8 +266,8 @@ describe('PMC routes', () => {
     updateAi(state, world, items, nav);
     expect(sq.kills).toEqual([you.id]);
     run(state, world, 20, nav);
-    expect(you.gear.pockets.items).toHaveLength(0);
-    expect(carried(team[0]!)).toBe(2);
+    expect(you.gear.pockets.items).toHaveLength(1);
+    expect(carried(team[0]!)).toBe(1);
     expect(sq.kills).toHaveLength(0);
   });
 

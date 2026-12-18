@@ -83,6 +83,16 @@ export const PISTOL = {
     mw: 0.0118,
     up: 0.085,
   },
+  // Long front to back for the long single-stack .357 magazine, nearly upright.
+  'desert-eagle': {
+    t: 0.24,
+    mouth: [-0.113, 0.041],
+    d: 0.0285,
+    w: 0.0158,
+    md: 0.0215,
+    mw: 0.0088,
+    up: 0.09,
+  },
 };
 
 /** Pieces drawn into `kit` (from gunParts). */

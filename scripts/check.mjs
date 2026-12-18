@@ -20,6 +20,8 @@
 //              the overlap check itself changes
 //   fake-cover per map touched, as overlaps: a report, never a failure (CLAUDE.md)
 //   flicker    the changed prefabs (content/prefabs/<id>.json)
+//   detached   the changed prefabs: parts hanging in the air, joined to nothing
+//              (prefab-detached.mjs; kept ones in mapkit/detached-keep.json)
 //   draws      per map touched, as overlaps, and every map when the renderer's map code or
 //              the budgets change: its worst view's triangles and draw calls against the
 //              phone budgets (scripts/draw-budget.mjs, in Node)
@@ -273,6 +275,11 @@ if (download)
 if (prefabs.size)
   gate('flicker', [...prefabs].sort().join(' '), node, [
     'scripts/prefab-flicker.mjs',
+    ...[...prefabs].sort(),
+  ]);
+if (prefabs.size)
+  gate('detached', [...prefabs].sort().join(' '), node, [
+    'scripts/prefab-detached.mjs',
     ...[...prefabs].sort(),
   ]);
 const TSC = resolve(ROOT, 'node_modules/.bin/tsc');

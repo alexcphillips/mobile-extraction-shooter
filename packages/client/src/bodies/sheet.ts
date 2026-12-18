@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { loadBody, loadItems, loadSkeleton } from '../content';
 import { BodyMesh, NO_WORN, bodyGeometry, type WornGear } from '../render/body-model';
 import { FIT_KIT, FIT_POSES, kitLayer, type FitKit, type FitPose } from '../render/fit-check';
-import { itemMaterial } from '../render/material';
+import { itemMaterial, setSceneLight } from '../render/material';
+import { LOBBY_LIGHT } from '../render/lobby-character';
 import { FOV } from '../hud/optic';
 import { Pose, compileSkeleton } from '../render/skeleton-pose';
 import { clipPose, hasClip } from './clip-pose';
@@ -15,7 +16,7 @@ import { heldGeometry, outfitOf } from './own';
  * the fit numbers and screenshots the page once `data-sheet="ready"` is on the body.
  * ?kits=[{"label":"…","kit":{"armor":"plate-carrier"}},…] (JSON), ?poses=T,down,rAim (a
  * clip at a part of its length too: walk@0.25),
- * ?outfit=scav-2.
+ * ?outfit=scav-2; ?light=lobby for the lobby's light; ?detail=1 for its surface detail; ?turn=90 turns the figures.
  */
 const LABEL_W = 200;
 const HEAD_H = 24;
@@ -45,6 +46,13 @@ export function startBodySheet(
   const skeleton = compileSkeleton(loadSkeleton());
   const body = loadBody();
   const outfit = outfitOf(q.get('outfit'));
+  // ?light=lobby draws the sheet in the lobby's light, not the studio's
+  if (q.get('light') === 'lobby') setSceneLight(LOBBY_LIGHT);
+  // ?detail=1 adds the body's lobby-only surface detail
+  const detail = q.get('detail') === '1';
+  // ?turn=<degrees> turns every figure on the spot, as dragging the lobby's does, while the
+  // light and the cameras stay
+  const turn = (Number(q.get('turn') ?? 0) * Math.PI) / 180;
   const kits: SheetKit[] = q.has('kits')
     ? (JSON.parse(q.get('kits')!) as SheetKit[])
     : [
@@ -101,7 +109,7 @@ export function startBodySheet(
   const guns = new Map<string, THREE.BufferGeometry>();
   const meshes = kits.map(({ kit }) => {
     const worn: WornGear = { ...NO_WORN, ...kit };
-    const geometry = bodyGeometry(body, skeleton, outfit, worn, items);
+    const geometry = bodyGeometry(body, skeleton, outfit, worn, items, null, null, [], detail);
     return poses.map((fp) => {
       const pose = new Pose(skeleton);
       fp.set(pose, items, kitLayer(kit));
@@ -116,6 +124,7 @@ export function startBodySheet(
         gun.matrix.fromArray(pose.weapon);
         mesh.mesh.add(gun);
       }
+      mesh.mesh.rotation.y = turn;
       mesh.mesh.visible = false;
       scene.add(mesh.mesh);
       return mesh.mesh;

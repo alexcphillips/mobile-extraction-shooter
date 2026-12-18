@@ -12,7 +12,8 @@ How to make a building's outside read as a building, not a box, without changing
   - *No fake cover:* anything that looks structural collides (pilasters, parapets, stacks, tank legs); decoration is drawn.
   - *Nothing new to climb:* a roof, tank or sign top is out of a jump and vault's reach from everything beside it, parapets and parked cars included. A drawn ladder is a look; a `ladder` node is a climb.
   - *Sightlines stay as designed:* openings added for looks (a car park's vent band) sit above head height, unless changing the lines is the point.
-  - *Doorways stay clear:* canopies go above the door head and shutter curtains above head height.
+  - *Doorways stay clear:* canopies go above the door head and shutter curtains above head height, and no street furniture (a lamp, a signal, a bin) stands in front of a way in. Generators that space furniture along a curb move it along the curb, off the doors (the lamps in `scripts/gen-calder.mjs`).
+- **When a new building replaces an old one, re-check what other scripts placed against the old one's fronts**: scaffolds, signs, wires and lamps sized for the old building stay behind. No check finds these (a scaffold that rises above a lower roof passes the overlap check), so look for them in the new building's shots.
 - **Put exterior code in its own file or function**, keyed off the builder's output, rather than inside a builder that's being changed for other reasons.
 
 ## The kit

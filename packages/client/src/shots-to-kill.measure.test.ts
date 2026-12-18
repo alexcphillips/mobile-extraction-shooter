@@ -21,12 +21,17 @@ import { loadEnemies, loadItems } from './content';
 // a player standing still in the open, facing it, with no helmet. How many hits it takes to
 // kill, and where they land. Skipped unless asked for:
 //   MEASURE=1 npx vitest run src/shots-to-kill.measure.test.ts --silent=false
+// ARMOR=none,tactical-vest,reaper-assault-rig chooses the armor (body armor or an armored rig).
 // HOLD=rifle, pistol or knife arms the player (its arm zones follow); empty-handed without.
 // MOVE=1 has the player strafe side to side at a walk, changing way every second, as in a
 // fight: the PMC's aim error grows with its target's speed and the head moves with the body.
 
 const items = loadItems();
 const pmc = loadEnemies().types.get('pmc')!;
+// ARMOR=a,b picks what the player wears (body armor or an armored rig); `none` for nothing.
+const ARMORS = ((import.meta.env.ARMOR as string | undefined) ?? 'none,tactical-vest,plate-carrier')
+  .split(',')
+  .map((a) => (a === 'none' ? null : a));
 
 const half = 80;
 const n = Math.ceil(half / 4) * 2;
@@ -79,7 +84,10 @@ function trial(
   giveWeapon(enemy, items, 'akm');
   stow(enemy, items, { item: 'ammo-762x39', count: 600 });
   const player = spawnCharacter(state, world, 0, -range);
-  if (armor) player.gear.bodyArmor = createArmor(items, armor);
+  // An armored rig (a container with armor) goes in the rig slot.
+  if (armor && items.get(armor)?.type === 'container')
+    player.gear.rig = createItem(items, armor) as typeof player.gear.rig;
+  else if (armor) player.gear.bodyArmor = createArmor(items, armor);
   // What the player holds places its arm zones (HOLD=rifle|pistol|knife; default empty).
   if (HOLD === 'knife') {
     player.gear.knife = createItem(items, 'knife');
@@ -108,7 +116,7 @@ describe.skipIf(!import.meta.env.MEASURE)('shots to kill (GZ-3 measurement)', ()
   it('prints a table', () => {
     const names = [...ZONE_NAMES, 'face'];
     const rows: string[] = [];
-    for (const armor of [null, 'tactical-vest', 'plate-carrier'])
+    for (const armor of ARMORS)
       for (const range of [10, 25, 50]) {
         const zones = Array<number>(names.length).fill(0);
         const kills: number[] = [];

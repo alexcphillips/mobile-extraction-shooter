@@ -1,27 +1,17 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 15,
   "id": "assault-armor",
   "name": "Citadel assault armor",
   "type": "armor",
   "size": [3, 3],
   "value": 50000,
-  "weight": 4,
+  "weight": 11,
   "rarity": "mythic",
   "slot": "body",
   "level": 6,
   "durability": 130,
-  "repairLoss": 0.08,
-  "carrier": {
-    "plates": ["front", "back"],
-    "softZones": [],
-    "comesWith": {
-      "front": "ceramic-plate-6",
-      "back": "ceramic-plate-6"
-    },
-    "blocksRig": true,
-    "noise": 1.2,
-    "swapTime": 3
-  },
+  "noise": 1.2,
+  "blocksRig": true,
   "model": {
     "parts": [
       {
@@ -317,6 +307,14 @@
         "color": "#2c3035"
       },
       {
+        "name": "buckle R",
+        "type": "box",
+        "pos": [0.097, 1.483, -0.139],
+        "size": [0.046, 0.014, 0.006],
+        "color": "#181a1d",
+        "pitch": -28
+      },
+      {
         "name": "strap L",
         "type": "hull",
         "pos": [0, 0, 0],
@@ -363,6 +361,14 @@
           [-0.117, 1.467, 0.11]
         ],
         "color": "#2c3035"
+      },
+      {
+        "name": "buckle L",
+        "type": "box",
+        "pos": [-0.097, 1.483, -0.139],
+        "size": [0.046, 0.014, 0.006],
+        "color": "#181a1d",
+        "pitch": -28
       },
       {
         "name": "shoulder pad R",

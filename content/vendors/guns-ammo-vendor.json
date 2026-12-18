@@ -56,6 +56,10 @@
       "count": 25
     },
     {
+      "item": "ammo-357-jhp",
+      "count": 25
+    },
+    {
       "item": "ammo-46x30-action",
       "count": 30
     },
@@ -267,6 +271,19 @@
       "level": 2
     },
     {
+      "item": "ammo-357",
+      "count": 25,
+      "level": 2
+    },
+    {
+      "item": "python",
+      "level": 2,
+      "barter": [
+        { "item": "ram-stick", "count": 2 },
+        { "item": "aged-bourbon", "count": 1 }
+      ]
+    },
+    {
       "item": "ammo-46x30-subsonic",
       "count": 30,
       "level": 2
@@ -408,6 +425,19 @@
       "item": "ammo-45acp-ap",
       "count": 25,
       "level": 3
+    },
+    {
+      "item": "ammo-357-ap",
+      "count": 25,
+      "level": 3
+    },
+    {
+      "item": "desert-eagle",
+      "level": 3,
+      "barter": [
+        { "item": "gold-watch", "count": 1 },
+        { "item": "ram-stick", "count": 2 }
+      ]
     },
     {
       "item": "ammo-45acp-ap",

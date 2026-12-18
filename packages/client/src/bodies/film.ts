@@ -1,7 +1,5 @@
 import {
-  CARRIER,
   MAG_CHECK,
-  RELOAD,
   createWeapon,
   timeToUse,
   weaponDef,
@@ -9,6 +7,9 @@ import {
   type ItemDb,
   type Layer,
 } from '@mes/shared';
+
+/** A med action's length with no item to time it by. */
+const MED_FALLBACK_SECONDS = 6;
 import * as THREE from 'three';
 import {
   loadActions,
@@ -102,7 +103,7 @@ export function startClipFilm(
   const seconds = action
     ? reloadSeconds(items, gunId, action.kind)
     : med
-      ? (itemId && timeToUse(items, itemId)) || CARRIER.swapTime
+      ? (itemId && timeToUse(items, itemId)) || MED_FALLBACK_SECONDS
       : (def?.length ?? 1);
   const carried = gun ? gunInHand(gun.grip, new THREE.Matrix4()) : null;
   const geometry = bodyGeometry(
@@ -136,7 +137,7 @@ export function startClipFilm(
     }
     if (!action || !gun) return clipPose(p, id, part, layer);
     clipPose(p, 'idle', 0, layer);
-    actionPose(p, action, gun, part, seconds, layer);
+    actionPose(p, action, gun, part, layer);
   };
 
   const cols = frames + 1;
@@ -293,11 +294,11 @@ export function startClipFilm(
   document.body.dataset.film = 'ready';
 }
 
-/** A gun's time for an action: its reload time (a fast one's share of it), or a check's. */
+/** A gun's time for an action: its reload time, or a check's. */
 function reloadSeconds(items: ItemDb, gun: string, kind: string): number {
   if (kind === 'check') return MAG_CHECK.time;
   const t = weaponDef(items, gun).reloadTime;
-  return kind === 'quick' ? t * RELOAD.quick : t;
+  return t;
 }
 
 const hold: GunHold = { kind: 'rifle', aim: 0, pitch: 0, tilt: 0, kick: 0 };
@@ -310,11 +311,10 @@ function actionPose(
   action: ActionDef,
   gun: GunModel,
   part: number,
-  seconds: number,
   layer: Layer,
 ): void {
   hold.kind = gun.hold;
-  sampleAction(action, part, seconds, held.frame);
+  sampleAction(action, part, held.frame);
   held.gun = gun;
   holdGun(pose, hold, gun, layer, held);
   pose.update();

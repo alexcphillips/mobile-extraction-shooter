@@ -77,7 +77,7 @@ describe('armored rigs', () => {
   it('are repaired as armor, losing some max', () => {
     const rig = createItem(items, 'plate-rig');
     rig.durability = 30;
-    const kit = createItem(items, 'repair-kit');
+    const kit = createItem(items, 'worn-kit');
     expect(repairArmor(items, kit, rig)).toBeGreaterThan(0);
     expect(rig.durability).toBeGreaterThan(30);
     expect(rig.max).toBeLessThan(60);

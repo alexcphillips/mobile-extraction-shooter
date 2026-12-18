@@ -3,8 +3,6 @@ import {
   countItems,
   createGear,
   defaultSettings,
-  QUICK_EQUIP_RELOADS,
-  QUICK_EQUIP_SIDEARM_RELOADS,
   quickEquip,
 } from '@mes/shared';
 import { AUTH, hashPassword, verifyPassword } from './auth';
@@ -61,13 +59,13 @@ describe('register', () => {
       expect(counts.get(id), id).toBe(3);
     }
     expect(counts.get('bandage')).toBe(6);
-    // Each kit has the spare magazines quick equip wants (QUICK_EQUIP_RELOADS, a sidearm's
-    // QUICK_EQUIP_SIDEARM_RELOADS), so every stash kit can be quick-equipped after losing
-    // the one worn; one more is in each gun.
-    expect(counts.get('m416-mag')).toBe(3 * (1 + QUICK_EQUIP_RELOADS));
-    expect(counts.get('m9a3-mag')).toBe(3 * (1 + QUICK_EQUIP_SIDEARM_RELOADS));
-    // A kit's rounds: in the gun and its spare magazines; the stash's two kits also have
-    // loose rounds. The worn kit carries none (the user's layout: an empty backpack).
+    // Magazines are no items (ID-10): each gun has only its own, and a kit's rounds for
+    // quick equip's reloads (QUICK_EQUIP_RELOADS, a sidearm's QUICK_EQUIP_SIDEARM_RELOADS)
+    // are loose, so every stash kit can be quick-equipped after losing the one worn.
+    expect(counts.get('m416-mag')).toBe(3);
+    expect(counts.get('m9a3-mag')).toBe(3);
+    // A kit's rounds: a full gun and its reloads, loose (the worn kit's in its rig and
+    // pockets); the stash's two kits also have rounds for three more loads.
     expect(counts.get('ammo-556x45')).toBe(3 * (30 + 3 * 30) + 2 * 90);
     expect(counts.get('ammo-9mm')).toBe(3 * (17 + 2 * 17) + 2 * 34);
     expect(profile.gear.primary1?.mag).toBe(30);

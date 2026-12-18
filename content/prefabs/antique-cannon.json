@@ -1,0 +1,119 @@
+{
+  "formatVersion": 3,
+  "id": "antique-cannon",
+  "name": "Antique cannon",
+  "tags": ["street", "military"],
+  "colors": {
+    "wood": "#6b4a2e",
+    "iron": "#2f3336",
+    "band": "#4a4f52"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.26, 0.25, -0.2],
+      "size": [0.12, 0.45, 1.4],
+      "color": "wood",
+      "top": [0.12, 1]
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.25, -0.2],
+      "size": [0.12, 0.45, 1.4],
+      "color": "wood",
+      "top": [0.12, 1]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, -0.225],
+      "size": [0.4, 0.12, 1.25],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.42, 0.36, 0.2],
+      "radius": 0.4,
+      "height": 0.08,
+      "sides": 10,
+      "color": "wood",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.42, 0.36, 0.2],
+      "radius": 0.4,
+      "height": 0.08,
+      "sides": 10,
+      "color": "wood",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.42, 0.33, 0.2],
+      "radius": 0.08,
+      "height": 0.14,
+      "sides": 10,
+      "color": "iron",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.42, 0.33, 0.2],
+      "radius": 0.08,
+      "height": 0.14,
+      "sides": 10,
+      "color": "iron",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.36, 0.2],
+      "size": [1, 0.08, 0.08],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.5, 0.2],
+      "size": [0.36, 0.4, 2.2],
+      "color": "#000000",
+      "invisible": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, -0.2, 0.2],
+      "radius": 0.16,
+      "height": 1.9,
+      "sides": 10,
+      "color": "iron",
+      "collide": false,
+      "pitch": 84
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.69, -0.6],
+      "radius": 0.18,
+      "height": 0.12,
+      "sides": 10,
+      "color": "band",
+      "collide": false,
+      "pitch": 84
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.7, 1.08],
+      "radius": 0.18,
+      "height": 0.1,
+      "sides": 10,
+      "color": "band",
+      "collide": false,
+      "pitch": 84
+    }
+  ]
+}

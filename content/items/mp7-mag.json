@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 14,
   "id": "mp7-mag",
   "name": "MP7 30-round magazine",
   "shortName": "MP7 30",
@@ -9,6 +9,7 @@
   "weight": 0.12,
   "rarity": "common",
   "slot": "magazine",
+  "factory": true,
   "weapons": ["mp7"],
   "capacity": 30,
   "caliber": "4.6x30",

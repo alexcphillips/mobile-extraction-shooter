@@ -11,11 +11,11 @@ import {
   sightsOf,
   pointsOf,
   statAt,
-  fits,
   fitsOn,
   slotsTakenBy,
   noAttachments,
   slotsOfKind,
+  isFactory,
   isMagazine,
   magazineFed,
   roundCaliber,
@@ -29,7 +29,7 @@ import {
   type ItemDb,
   type WeaponDef,
 } from '../content/items';
-import { addItem, removeAt, type Grid, type Item } from '../inventory/grid';
+import type { Item } from '../inventory/grid';
 import { createRng, nextFloat, type Rng } from '../rng';
 import { TICK_SECONDS } from '../tick';
 import { createRayHit, type CollisionWorld } from '../world/collision-world';
@@ -44,7 +44,6 @@ import {
   stow,
   takeAmmo,
 } from './gear';
-import { dropItem } from './ground';
 import { cameOffGun } from './raid';
 import { GLASS, breakGlass, glassHit } from './glass';
 import { createCharacterHit, raycastCharacters } from './hit-zones';
@@ -119,8 +118,8 @@ export const BREATH = {
 } as const;
 
 /**
- * A gun, in a gear slot or in a grid. Reloading takes rounds from the ammo carried (see
- * gear.ts), of the round loaded (Item.loaded) or another of its caliber. The timers only
+ * A gun, in a gear slot or in a grid. Reloading takes loose rounds from the ammo carried
+ * (features/reloading.md), of the round loaded (Item.loaded) or another of its caliber. The timers only
  * matter while it's in someone's hands.
  */
 export interface WeaponState extends Item {
@@ -139,22 +138,11 @@ export interface WeaponState extends Item {
   reloading: number;
   /** The trigger last tick, so semi-automatic guns fire once per pull. */
   triggerHeld: boolean;
-  /**
-   * The reload in progress is a fast one (MG-1, a double-tap): quicker, and the magazine
-   * taken out is dropped on the ground.
-   */
-  reloadQuick?: true;
-  /**
-   * An enemy's reload of loose rounds into the magazine in its gun (MG-3): it had no
-   * loaded magazine in reach (RELOAD.aiLoosePerRound).
-   */
-  reloadLoose?: true;
   /** Seconds left of a magazine check (MC-1); left out when not checking. */
   checking?: number;
   /**
    * Seconds the reload or magazine check in progress had when it started (CH-6a): how far
-   * through it is, for the body drawing it and the arms' zones. A fast reload's cut doesn't
-   * change it. Left out before the first.
+   * through it is, for the body drawing it and the arms' zones. Left out before the first.
    */
   actionFull?: number;
   /**
@@ -227,18 +215,31 @@ export function createWeaponStats(): WeaponStats {
   };
 }
 
-/** Rounds a magazine holds by its id, or 0 for none or a part that holds none. */
+/** Rounds a gun holds with a magazine by its id, or 0 for none or a part that sets none. */
 function capacityOf(items: ItemDb, id: string | null): number {
   if (id === null) return 0;
   const def = attachmentDef(items, id);
   return isMagazine(def) ? def.capacity : 0;
 }
 
+/** A magazine-fed gun's own magazine (ID-10: its factory one), or null for other guns. */
+export function ownMagazine(items: ItemDb, gun: Item): string | null {
+  const def = weaponDef(items, gun.item);
+  return magazineFed(def) ? (def.defaults?.magazine ?? null) : null;
+}
+
+/** Whether the part in a gun's slot is part of the gun (its own magazine), never taken off. */
+export function builtIn(items: ItemDb, id: string | null): boolean {
+  return id !== null && isFactory(attachmentDef(items, id));
+}
+
 /** Works out a gun's stats with its attachments into out, allocating nothing. */
 export function weaponStats(items: ItemDb, w: WeaponState, out: WeaponStats): WeaponStats {
   const def = weaponDef(items, w.item);
-  // A magazine-fed gun holds what its magazine does, nothing without one (MG-1).
-  out.magazine = magazineFed(def) ? capacityOf(items, w.attachments.magazine) : def.magazine;
+  // A magazine-fed gun holds what its magazine does: its own, or a part fitted over it.
+  out.magazine = magazineFed(def)
+    ? capacityOf(items, w.attachments.magazine) || def.magazine
+    : def.magazine;
   const p = out.points;
   for (const stat of GUN_STATS) p[stat] = pointsOf(items, w, stat);
   // Handling points from its attachments speed its reload from the gun's own (HANDLING).
@@ -350,9 +351,10 @@ export function loadedAmmo(items: ItemDb, gun: Item): string {
 }
 
 /**
- * What a reload of w would load, or null with nothing to load: the round asked for, if
- * in reach (pockets and rig: QUICK_GRIDS) and of its caliber; else the one loaded, if any
- * is in reach; else the highest level of its caliber in reach. Infinite ammo loads what's asked for or what's loaded.
+ * What a reload of w would load, or null with nothing to load (features/reloading.md): the
+ * round asked for, if in reach (pockets and rig: QUICK_GRIDS) and of its caliber; else the
+ * one loaded, if any is in reach; else the first other round it fires found there, pockets
+ * first. An enemy's reloads (and infinite ammo) never run out: what's asked for or loaded.
  */
 export function reloadRound(
   c: Character,
@@ -363,26 +365,22 @@ export function reloadRound(
   const def = weaponDef(items, w.item);
   const caliber = caliberOf(items, def);
   const loaded = loadedAmmo(items, w);
+  const endless = endlessAmmo(c, def);
   if (want) {
     const a = roundOf(items, want);
     const ok = !!a && roundCaliber(a) === caliber;
-    if (ok && (freeAmmo(c, def) || carriedAmmo(c, want) > 0)) return want;
+    if (ok && (endless || carriedAmmo(c, want) > 0)) return want;
   }
-  if (freeAmmo(c, def) || carriedAmmo(c, loaded) > 0) return loaded;
-  let best: string | null = null;
-  let bestLevel = 0;
+  if (endless || carriedAmmo(c, loaded) > 0) return loaded;
   for (let i = 0; i < QUICK_GRIDS; i++) {
     const grid = carriedGrid(c.gear, i);
     if (!grid) continue;
     for (const g of grid.items) {
       const a = roundOf(items, g.item.item);
-      if (a && roundCaliber(a) === caliber && a.level > bestLevel) {
-        best = a.id;
-        bestLevel = a.level;
-      }
+      if (a && roundCaliber(a) === caliber) return a.id;
     }
   }
-  return best;
+  return null;
 }
 
 /**
@@ -454,7 +452,8 @@ const isSightSlot = (slot: AttachmentSlot): boolean => slot === 'optic' || slot 
  */
 export function detach(w: WeaponState, items: ItemDb, slot: AttachmentSlot): number {
   const was = w.attachments[slot];
-  w.attachments[slot] = null;
+  // A magazine part off puts the gun's own back (ID-10).
+  w.attachments[slot] = slot === 'magazine' ? ownMagazine(items, w) : null;
   if (slot === 'stock') delete w.folded;
   if (!hasLaser(w, items)) delete w.laserOff;
   if (isSightSlot(slot)) delete w.sight;
@@ -527,186 +526,81 @@ function magazineChanged(w: WeaponState, items: ItemDb): number {
 }
 
 /**
- * Takes the part out of a gun's slot, as a loose item (MG-1): a magazine with the rounds
- * in it, the gun left with none; anything else bare, with the rounds the gun hands back
- * (a tube extension off). The caller puts both somewhere.
+ * Takes the part out of a gun's slot, as a loose item, with the rounds the gun hands back
+ * (a smaller magazine, or a tube extension off). A magazine part off puts the gun's own
+ * back (ID-10); the gun's own never comes out. The caller puts both somewhere.
  */
 export function partOut(
   w: WeaponState,
   items: ItemDb,
   slot: AttachmentSlot,
 ): { part: Item; rounds: number } {
-  const id = w.attachments[slot];
+  const id = w.attachments[slot] ?? null;
   if (id === null) throw new Error(`nothing in the ${slot} slot`);
-  const part: Item = { item: id, count: 1 };
-  if (!isMagazine(attachmentDef(items, id))) return { part, rounds: detach(w, items, slot) };
-  if (w.mag > 0) {
-    part.mag = w.mag;
-    part.loaded = loadedAmmo(items, w);
-  }
-  w.attachments.magazine = null;
-  w.mag = 0;
-  w.reloading = 0;
-  delete w.loaded;
-  return { part, rounds: 0 };
+  if (builtIn(items, id)) throw new Error(`"${id}" is part of "${w.item}"`);
+  return { part: { item: id, count: 1 }, rounds: detach(w, items, slot) };
 }
 
-/**
- * Puts a loose part on a gun: a magazine with its rounds into an empty magazine slot
- * (MG-1), anything else as attach does. Returns the rounds that no longer fit.
- */
+/** Puts a loose part on a gun, as attach does. Returns the rounds that no longer fit. */
 export function partIn(w: WeaponState, items: ItemDb, part: Item): number {
-  const def = attachmentDef(items, part.item);
-  if (!isMagazine(def)) return attach(w, items, def.id);
-  if (!fits(items, weaponDef(items, w.item), def))
-    throw new Error(`"${def.id}" doesn't fit "${w.item}"`);
-  w.attachments.magazine = def.id;
-  w.mag = part.mag ?? 0;
-  w.reloading = 0;
-  if (part.loaded && part.loaded !== weaponDef(items, w.item).ammo) w.loaded = part.loaded;
-  else delete w.loaded;
-  return 0;
+  return attach(w, items, part.item);
 }
 
 /**
- * Whether c's reloads of a gun take magazine items (MG-1): a magazine-fed gun without
- * free ammo. Enemies too since
- * MG-3; with no loaded magazine in reach they load loose rounds into the one in the gun
- * (reloadLoose).
+ * Whether c needs w back in hand before its rounds have somewhere to go: a reload that
+ * switches kind puts the gun's rounds back into what's carried (features/reloading.md), and
+ * doesn't happen if they don't fit, after the new rounds are taken.
  */
-export function usesMagazines(state: SimState, c: Character, def: WeaponDef): boolean {
-  return magazineFed(def) && !freeAmmo(c, def);
-}
-
-/**
- * Whether a reload of w would load anything (the AI asks before reloading): a magazine in
- * reach with more rounds than the one in; for an enemy with none, loose rounds of its
- * caliber; without magazines, reloadRound's.
- */
-export function canReload(state: SimState, c: Character, items: ItemDb, w: WeaponState): boolean {
-  const def = weaponDef(items, w.item);
-  if (!usesMagazines(state, c, def)) return reloadRound(c, items, w) !== null;
-  if (findMagazine(c, items, def, QUICK_GRIDS, loadedAmmo(items, w))) {
-    const best = foundGrid!.items[foundIndex]!.item;
-    if (w.attachments.magazine === null || worthSwap(c, items, w, best)) return true;
-  }
-  return looseReload(c, items, w);
-}
-
-/**
- * Whether a reload should swap w's magazine for `best`: it has more rounds; and for an
- * enemy (MG-4), it's full or w is under half, so it doesn't swap for a round or two and
- * spread its rounds thin over its magazines.
- */
-function worthSwap(c: Character, items: ItemDb, w: WeaponState, best: Item): boolean {
-  const def = attachmentDef(items, best.item);
-  const cap = def.capacity ?? 0;
-  const n = magRounds(c, best, cap, loadedAmmo(items, w));
-  if (n <= w.mag) return false;
-  if (!c.ai) return true;
-  return n >= cap || w.mag < weaponStats(items, w, looseStats).magazine / 2;
-}
-
-/**
- * An enemy with no fuller magazine in reach, but loose rounds and a magazine in its gun
- * with room: it loads them into that one (MG-3), as reloads did before magazines.
- */
-function looseReload(c: Character, items: ItemDb, w: WeaponState): boolean {
-  if (!c.ai || w.attachments.magazine === null) return false;
-  if (w.mag >= weaponStats(items, w, looseStats).magazine) return false;
-  const round = reloadRound(c, items, w);
-  // One round type in a magazine: another only into an empty one.
-  return round !== null && (w.mag === 0 || round === loadedAmmo(items, w));
-}
-const looseStats = createWeaponStats();
-
-// The magazine findMagazine found, so a search allocates nothing.
-let foundGrid: Grid | null = null;
-let foundIndex = -1;
-
-/**
- * The rounds a magazine counts for in a reload: its own; for an enemy (MG-4, the user's
- * call), topped up to full from its loose rounds of the magazine's round (an empty one's,
- * `round`: the gun's), since its reload fills the magazine it loads (finishReload).
- */
-function magRounds(c: Character, m: Item, capacity: number, round: string): number {
-  const n = m.mag ?? 0;
-  if (!c.ai || n >= capacity) return n;
-  return Math.min(capacity, n + carriedAmmo(c, n > 0 && m.loaded ? m.loaded : round));
-}
-
-/**
- * The fullest loaded magazine for a gun in c's first `grids` carried grids (pockets, then
- * rig, ...), of the round asked for if any is; sets foundGrid and foundIndex. The first
- * found wins a tie, so pockets before rig. Fullness is magRounds' (`round`: the gun's).
- */
-function findMagazine(
+function fitsBack(
   c: Character,
   items: ItemDb,
-  gun: WeaponDef,
   grids: number,
-  round: string,
-  want?: string | null,
+  take: string,
+  n: number,
+  back: Item,
 ): boolean {
-  foundGrid = null;
-  foundIndex = -1;
-  let best = 0;
-  let bestWanted = false;
-  for (let i = 0; i < grids; i++) {
-    const grid = carriedGrid(c.gear, i);
-    if (!grid) continue;
-    for (let j = 0; j < grid.items.length; j++) {
-      const m = grid.items[j]!.item;
-      if ((m.mag ?? 0) === 0 && !c.ai) continue;
-      const def = items.get(m.item);
-      if (!def || !isMagazine(def) || !fits(items, gun, def)) continue;
-      const n = magRounds(c, m, def.capacity, round);
-      if (n === 0) continue;
-      const wanted = !!want && m.loaded === want;
-      if ((bestWanted && !wanted) || (wanted === bestWanted && n <= best)) continue;
-      best = n;
-      bestWanted = wanted;
-      foundGrid = grid;
-      foundIndex = j;
-    }
-  }
-  return foundGrid !== null;
+  const gear = JSON.parse(JSON.stringify(c.gear)) as Character['gear'];
+  const copy = { gear } as Character;
+  takeAmmo(copy, take, n, grids);
+  return stow(copy, items, { ...back }) === 0;
 }
 
 /**
- * Rounds in reach for the gun's next reload, for the HUD: in the magazines that fit it
- * (pockets and rig) when c reloads with magazines, else loose rounds of the one loaded.
+ * Whether a reload of w would load anything (the AI and the HUD ask): a round to load, and
+ * room for it (a switch of kind needs room for the rounds coming out, fitsBack).
  */
-export function spareRounds(state: SimState, c: Character, items: ItemDb, w: WeaponState): number {
-  const def = weaponDef(items, w.item);
-  if (!usesMagazines(state, c, def)) return carriedAmmo(c, loadedAmmo(items, w));
-  let n = 0;
-  for (let i = 0; i < QUICK_GRIDS; i++) {
-    const grid = carriedGrid(c.gear, i);
-    if (!grid) continue;
-    for (const g of grid.items) {
-      const m = items.get(g.item.item);
-      if (m && isMagazine(m) && fits(items, def, m)) n += g.item.mag ?? 0;
-    }
-  }
-  return n;
+export function canReload(state: SimState, c: Character, items: ItemDb, w: WeaponState): boolean {
+  return reloadPlan(c, items, w, undefined, QUICK_GRIDS) !== null;
 }
 
-/** How a fast reload goes (MG-1): its share of the reload time. */
-export const RELOAD = {
-  quick: 0.7,
-  /**
-   * Extra seconds a round when an enemy with no loaded magazine loads loose rounds into
-   * the one in its gun (MG-3). 0: as quick as a reload was before magazines. PACKING's
-   * 0.45 would make it pack them as a player must.
-   */
-  aiLoosePerRound: 0,
-};
+/** The round a reload would load, or null if it wouldn't (full of it, or no room back). */
+function reloadPlan(
+  c: Character,
+  items: ItemDb,
+  w: WeaponState,
+  want: string | null | undefined,
+  grids: number,
+): string | null {
+  const round = reloadRound(c, items, w, want);
+  if (round === null) return null;
+  const capacity = weaponStats(items, w, planStats).magazine;
+  const switching = round !== loadedAmmo(items, w) && w.mag > 0;
+  if (!switching) return w.mag < capacity ? round : null;
+  if (endlessAmmo(c, weaponDef(items, w.item))) return round;
+  const back = { item: loadedAmmo(items, w), count: w.mag };
+  return fitsBack(c, items, grids, round, capacity, back) ? round : null;
+}
+const planStats = createWeaponStats();
+
+/** Rounds in reach for the gun's next reload, for the HUD: loose ones of the round loaded. */
+export function spareRounds(state: SimState, c: Character, items: ItemDb, w: WeaponState): number {
+  return carriedAmmo(c, loadedAmmo(items, w));
+}
 
 /**
  * A magazine check (MC-1): taking the magazine out (or opening a gun without one) and
  * looking in. The gun can't fire or aim meanwhile; firing, aiming, reloading, sprinting,
- * a throw, a med, packing or putting the gun away ends it early with nothing learned, and
+ * a throw, a med or putting the gun away ends it early with nothing learned, and
  * the gun takes `reseat` seconds before it fires.
  */
 export const MAG_CHECK = {
@@ -723,11 +617,6 @@ export function magLevel(rounds: number, capacity: number): number {
   if (rounds >= capacity) return 5;
   const f = rounds / capacity;
   return f > 0.7 ? 4 : f >= 0.4 ? 3 : f > 0.15 ? 2 : 1;
-}
-
-/** Whether w has anything to check: a magazine-fed gun with none in has nothing. */
-export function canCheckMag(items: ItemDb, w: WeaponState): boolean {
-  return !(magazineFed(weaponDef(items, w.item)) && w.attachments.magazine === null);
 }
 
 /** Spread and aim time are worse with broken arms. */
@@ -879,21 +768,15 @@ export function updateWeapon(
   if (input?.sight) switchSight(w, items);
   if (input?.laser) toggleLaser(w, items);
 
-  const quick = !!input?.quickReload && usesMagazines(state, c, def);
   if (w.reloading > 0) {
-    // A double-tap during a reload makes it a fast one: what's left of it is cut short.
-    if (quick && !w.reloadQuick) {
-      w.reloadQuick = true;
-      w.reloading = Math.max(DT, w.reloading - s.reloadTime * (1 - RELOAD.quick));
-    }
     w.reloading -= DT;
     if (w.reloading <= 0) {
       // Predicting, the rounds wait for the host: nearly done until then.
       if (predict) w.reloading = 1e-3;
-      else finishReload(state, c, w, s, world, items);
+      else finishReload(state, c, w, s, items);
     }
-  } else if ((input?.reload || quick) && free) {
-    startReload(state, c, items, w, s, input?.ammo, quick);
+  } else if (input?.reload && free) {
+    startReload(state, c, items, w, s, input?.ammo);
   }
   updateMagCheck(c, input, items, w, free);
 
@@ -936,15 +819,12 @@ function updateMagCheck(
   const busy =
     !free ||
     !!c.using ||
-    !!c.packing ||
     !!c.sprinting ||
     w.reloading > 0 ||
     !!input?.reload ||
-    !!input?.quickReload ||
     !!input?.fire ||
     !!input?.aim ||
-    !!input?.throw ||
-    !canCheckMag(items, w);
+    !!input?.throw;
   if (w.checking === undefined) {
     if (input?.magCheck && !busy) w.checking = w.actionFull = MAG_CHECK.time;
     return;
@@ -976,9 +856,15 @@ const freeAmmo = (c: Character, def: WeaponDef): boolean =>
   !!c.admin?.infiniteAmmo || def.spawns !== undefined;
 
 /**
- * Starts a reload, unless there's nothing to load or it's full of the same round. With
- * magazines (usesMagazines), unless no magazine in reach has more rounds than the one in
- * (any will do with none in); quick is a fast reload.
+ * Reloads that take no rounds: free ammo, or an enemy's (features/reloading.md → Enemies: it
+ * reloads from rounds it doesn't carry, and its loot is rolled apart). Firing still empties
+ * an enemy's gun; only free ammo fires for nothing.
+ */
+const endlessAmmo = (c: Character, def: WeaponDef): boolean => freeAmmo(c, def) || !!c.ai;
+
+/**
+ * Starts a reload, unless there's nothing to load, it's full of the same round, or a switch
+ * of kind has no room for the rounds coming out (reloadPlan).
  */
 function startReload(
   state: SimState,
@@ -987,118 +873,48 @@ function startReload(
   w: WeaponState,
   s: WeaponStats,
   want?: string | null,
-  quick = false,
 ): void {
-  const def = weaponDef(items, w.item);
-  if (usesMagazines(state, c, def)) {
-    const found = findMagazine(c, items, def, QUICK_GRIDS, loadedAmmo(items, w), want);
-    const best = found ? foundGrid!.items[foundIndex]!.item : null;
-    const better =
-      !!best && (worthSwap(c, items, w, best) || (!!want && best.loaded !== loadedAmmo(items, w)));
-    if (!(w.attachments.magazine === null ? found : better)) {
-      // An enemy loads loose rounds into the magazine in its gun instead, at a reload's
-      // time (plus RELOAD.aiLoosePerRound a round, 0 for now: MG-3 measured that scavs,
-      // most without a rig to carry magazines, reloaded in 15 s rather than 2.5).
-      if (!looseReload(c, items, w)) return;
-      const round = reloadRound(c, items, w)!;
-      const n = Math.min(s.magazine - w.mag, carriedAmmo(c, round));
-      w.reloading = s.reloadTime + n * RELOAD.aiLoosePerRound;
-      w.actionFull = w.reloading;
-      w.reloadWith = round;
-      w.reloadLoose = true;
-      delete w.reloadQuick;
-      delete w.reloadByHand;
-      return;
-    }
-    delete w.reloadLoose;
-    w.reloading = s.reloadTime * (quick ? RELOAD.quick : 1);
-    w.actionFull = w.reloading;
-    if (quick) w.reloadQuick = true;
-    else delete w.reloadQuick;
-    if (want) w.reloadWith = want;
-    else delete w.reloadWith;
-    delete w.reloadByHand;
-    return;
-  }
-  const round = reloadRound(c, items, w, want);
+  const round = reloadPlan(c, items, w, want, QUICK_GRIDS);
   if (round === null) return;
-  const swap = round !== loadedAmmo(items, w) && w.mag > 0;
-  if (w.mag < s.magazine || swap) {
-    w.reloading = s.reloadTime;
-    w.actionFull = w.reloading;
-    w.reloadWith = round;
-    delete w.reloadByHand;
-  }
+  w.reloading = s.reloadTime;
+  w.actionFull = w.reloading;
+  w.reloadWith = round;
+  delete w.reloadByHand;
 }
 
 /**
- * Loads the reload's round. Another round than the one loaded swaps them: the new rounds
- * are taken first, then the old ones go into what's carried, or at its feet with no room.
+ * Loads the reload's round, topping up what's left. Another round than the one loaded
+ * swaps them: the new rounds are taken first, then the old ones go into what's carried;
+ * with no room for them, nothing happens (features/reloading.md).
  */
 function finishReload(
   state: SimState,
   c: Character,
   w: WeaponState,
   s: WeaponStats,
-  world: CollisionWorld,
   items: ItemDb,
 ): void {
   w.reloading = 0;
-  const want = w.reloadWith;
-  const round = want ?? loadedAmmo(items, w);
+  const round = w.reloadWith ?? loadedAmmo(items, w);
   const grids = w.reloadByHand ? CARRIED_GRIDS : QUICK_GRIDS;
-  const quick = !!w.reloadQuick;
   delete w.reloadWith;
   delete w.reloadByHand;
-  delete w.reloadQuick;
-  const loose = !!w.reloadLoose;
-  delete w.reloadLoose;
   const def = weaponDef(items, w.item);
-  if (usesMagazines(state, c, def) && !loose) {
-    // The fullest magazine in reach now (things may have moved since it started).
-    const gunRound = loadedAmmo(items, w);
-    if (!findMagazine(c, items, def, QUICK_GRIDS, gunRound, want)) return;
-    const mag = foundGrid!.items[foundIndex]!.item;
-    removeAt(foundGrid!, foundIndex);
-    if (c.ai) {
-      // An enemy's fills up as it goes in (MG-4): from its loose rounds of its round.
-      const round = (mag.mag ?? 0) > 0 && mag.loaded ? mag.loaded : gunRound;
-      const cap = attachmentDef(items, mag.item).capacity ?? 0;
-      const n = takeAmmo(c, round, cap - (mag.mag ?? 0));
-      if (n > 0) {
-        mag.mag = (mag.mag ?? 0) + n;
-        mag.loaded = round;
-      }
-    }
-    const old = w.attachments.magazine !== null ? partOut(w, items, 'magazine').part : null;
-    partIn(w, items, mag);
-    if (!old) return;
-    cameOffGun(c, old);
-    // Back into pockets or rig; a fast reload, or no room, drops it.
-    let left = old.count;
-    for (let i = 0; i < QUICK_GRIDS && left > 0 && !quick; i++) {
-      const grid = carriedGrid(c.gear, i);
-      if (grid) left = addItem(items, grid, old);
-    }
-    if (left > 0) dropItem(state, c, old, world, items);
-    return;
-  }
-  const infinite = freeAmmo(c, def);
+  const endless = endlessAmmo(c, def);
   if (round === loadedAmmo(items, w)) {
-    w.mag += infinite ? s.magazine - w.mag : takeAmmo(c, round, s.magazine - w.mag, grids);
+    w.mag += endless ? s.magazine - w.mag : takeAmmo(c, round, s.magazine - w.mag, grids);
     return;
   }
-  const taken = infinite ? s.magazine : takeAmmo(c, round, s.magazine, grids);
-  if (taken === 0) return;
   const old = loadedAmmo(items, w);
   const out = w.mag;
+  if (!endless && out > 0 && !fitsBack(c, items, grids, round, s.magazine, { item: old, count: out }))
+    return;
+  const taken = endless ? s.magazine : takeAmmo(c, round, s.magazine, grids);
+  if (taken === 0) return;
   w.mag = taken;
-  if (round === weaponDef(items, w.item).ammo) delete w.loaded;
+  if (round === def.ammo) delete w.loaded;
   else w.loaded = round;
-  if (out > 0 && !infinite) {
-    const rounds = cameOffGun(c, { item: old, count: out });
-    if (stow(c, items, rounds) > 0) dropItem(state, c, rounds, world, items);
-  }
+  if (out > 0 && !endless) stow(c, items, cameOffGun(c, { item: old, count: out }));
 }
 
 /** How far short of where an admin spawner's shot stopped its enemy spawns, in meters. */
@@ -1222,8 +1038,6 @@ function castShot(
         hitWith(ammo, cd, s.rangeScale),
         c.id,
         'shot',
-        c.x,
-        c.z,
         charHit.face,
       );
     }

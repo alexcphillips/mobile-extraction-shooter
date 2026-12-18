@@ -1,11 +1,10 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "id": "jug-kit",
   "weapons": [
     {
       "weight": 1,
       "item": "rpk-16",
-      "spare": [200, 300],
       "attachments": [{ "item": "mag-545x39-100-jug" }, { "item": "red-dot", "chance": 0.5 }],
       "ammo": [
         { "weight": 3, "item": "ammo-545x39-bs" },
@@ -13,6 +12,13 @@
       ]
     }
   ],
+  "spares": {
+    "auto": [180, 300],
+    "sniper": [40, 80],
+    "semi": [48, 96],
+    "autoPistol": [80, 160],
+    "byLevel": [1, 1, 0.8, 0.6, 0.4, 0.25]
+  },
   "helmets": [{ "weight": 1, "item": "jug-mask" }],
   "bodyArmor": [{ "weight": 1, "item": "jug-armor" }],
   "rigs": [{ "weight": 1, "item": "m12-patrol-rig" }],

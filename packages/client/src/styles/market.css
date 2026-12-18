@@ -78,8 +78,20 @@
   display: block;
 }
 
+/* A market tile (MR-1): how many are listed, under the cheapest price. */
+.market-tiles {
+  padding: 6px;
+}
+
+.market-listed {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 /* What a tapped row can do, under it, the main action on the right. */
-.ui-row-open > .market-all,
 .market-note {
   margin-right: auto;
   color: var(--muted);
@@ -92,7 +104,7 @@
 }
 
 .market-count input,
-.market-field input {
+.listing-price {
   width: 72px;
   height: 32px;
   box-sizing: border-box;
@@ -110,7 +122,7 @@
 }
 
 .market-count input:focus,
-.market-field input:focus {
+.listing-price:focus {
   border-color: var(--accent);
 }
 
@@ -120,39 +132,119 @@
   padding: 0 8px;
 }
 
-.market-form .ui-panel-body {
+/*
+ * The listing screen (ui/listing-form.tsx, MR-3): the cheapest listings as bars, how many,
+ * the price with its reference, and what the seller gets.
+ */
+.listing-form .ui-panel-body {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-bottom: 12px;
+  gap: 10px;
+  padding: 10px 12px 12px;
 }
 
-.market-form .ui-row {
-  border-bottom: 0;
-}
-
-.market-field {
+.listing-chart {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 12px;
-  color: var(--text-soft);
-  font-size: var(--fs-body);
-}
-
-.market-field input {
-  width: 140px;
-}
-
-.market-sum {
+  flex-direction: column;
+  gap: 2px;
   margin: 0;
-  padding: 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.listing-chart li {
+  position: relative;
+  height: 20px;
+}
+
+.listing-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--raised-hi);
+}
+
+.listing-chart li.is-you .listing-bar {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.listing-bar-text {
+  position: relative;
+  padding: 0 8px;
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+}
+
+.listing-chart-empty {
+  margin: 0;
   color: var(--muted);
   font-size: var(--fs-meta);
 }
 
-.market-warn {
+.listing-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.listing-label {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.listing-qty {
+  font-variant-numeric: tabular-nums;
+}
+
+.listing-price {
+  width: 140px;
+}
+
+.listing-ref {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  text-align: right;
+}
+
+.listing-sum {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.listing-sum div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.listing-sum dt {
+  color: var(--muted);
+}
+
+.listing-sum dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.listing-gain {
+  color: var(--gain);
+}
+
+.listing-loss {
   color: var(--danger);
+}
+
+.listing-warn {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--fs-meta);
 }
 
 /* One short muted line for the rules a player needs, under the list. */
@@ -181,7 +273,7 @@
   }
 
   .market-count input,
-  .market-field input,
+  .listing-price,
   .raid .market-count button {
     height: 40px;
   }
@@ -189,4 +281,24 @@
   .raid .market-count button {
     min-width: 40px;
   }
+}
+
+/* A stackable item's pool (MR-2): how many of how many, the slider, the average price. */
+.market-pool {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.market-pool-qty {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-pool-avg {
+  color: var(--muted);
+  font-size: var(--fs-meta);
 }

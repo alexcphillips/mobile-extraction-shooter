@@ -40,15 +40,14 @@ describe('profileWorth (the money board)', () => {
     expect(profileWorth(items, p)).toBe(want);
   });
 
-  it("counts the plates in a stored carrier", () => {
+  it('counts a visor fitted to a stored helmet', () => {
     const p = empty();
-    const carrier = createItem(items, 'assault-armor');
-    delete carrier.plates;
-    const bare = price(carrier);
-    const plate = createItem(items, 'ceramic-plate-5');
-    carrier.plates = { front: plate };
-    addItem(items, p.stash[0]!, carrier);
-    expect(profileWorth(items, p)).toBe(bare + price(plate));
-    expect(price(plate)).toBeGreaterThan(0);
+    const helmet = createItem(items, 'combat-helmet');
+    const bare = price(helmet);
+    const visor = createItem(items, 'face-shield');
+    helmet.fitted = visor;
+    addItem(items, p.stash[0]!, helmet);
+    expect(profileWorth(items, p)).toBe(bare + price(visor));
+    expect(price(visor)).toBeGreaterThan(0);
   });
 });

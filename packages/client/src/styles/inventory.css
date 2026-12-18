@@ -726,6 +726,22 @@ body:has(#raid:not([hidden])) #vitals {
   border: 2px solid var(--accent);
 }
 
+/* While a part is dragged, every gun in view it would go on: the whole tile lit green
+   (attachments.md → Fitting by dragging). */
+.inv-item.drop-fits {
+  outline: 2px solid var(--gain);
+  outline-offset: -2px;
+}
+
+.inv-item.drop-fits::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gain);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
 /* A gun an attachment is dragged over that it fits. */
 .inv-item.drop-ok {
   outline: 2px solid var(--gain);
@@ -973,10 +989,4 @@ body:has(#raid:not([hidden])) #vitals {
   gap: 2px 10px;
 }
 
-/* Pack Mags (MG-2), in the gear panel's header. */
-.inv-pack {
-  flex: none;
-  padding: 2px 8px;
-  font-size: var(--fs-meta);
-  white-space: nowrap;
-}
+

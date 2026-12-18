@@ -153,6 +153,7 @@ Tools for building many maps together: faster loops, better-measured layouts, le
   - **Read:** AI-9's notes (archive); design/ai.md.
 
 - [ ] **MK-12. Extracts you find by sight.** The raid no longer marks extracts in the world (ui.md → Raid HUD), so each must read as an exit from the place itself: a kit in `scripts/mapkit/` of things that belong there (an exit sign, a lit gate, a flare stand, a painted arrow), set by each extraction zone on Port and Calder. Agree the kit and how each kind of extract looks with the user first; a paid or no-backpack exit should look like one.
+- [ ] **MK-13. Detached parts in shipped prefabs.** `node scripts/prefab-detached.mjs` lists prefabs whose parts hang joined to nothing (vehicle mirrors and flaps, stair and tank details, debris). Fix the real gaps in each prefab's own script or with `write-prefab.mjs --replace`; keep wall-hung parts and deliberate debris in `scripts/mapkit/detached-keep.json` with the reason. Then make it a full gate in the content test, like MK-9.
   - **Read:** docs/props.md; features/raids.md (Extraction).
 
 **Token habits for map sessions** (in force now; CLAUDE.md's lean-token rule applied to maps): query maps and prefabs with scripts (`map-report`, `prefabs.mjs`, a `node -e` over the JSON), never read a map file; read a map's summary in its design file, then search; one report table per check, not logs; roadmap notes a few lines, detail in the map's design file.
@@ -311,7 +312,6 @@ Tools that let a session check its own work, find the right script and measure w
 ## Open questions
 - **Container search time** (session 10): Tarkov reveals a container's items one by one. Not designed; containers open instantly for now.
 - **Melee** (raised in session 9; the user's answer, 2026-10-26): there is a Tarkov-style knife attack with good damage, for raids where you bring nothing at all and for close quarters (design.md → Core loop → Knife). Built in session 10b.
-- **Saved stashes after item changes** (session 18): shrinking an item can make a saved profile fail the server's checks, and the server then refuses every stash save for it. Profiles now migrate rather than being wiped (the user's call); still to design is what a migration does with what no longer fits (drop it, or move it to an overflow the player empties).
 
 ## Reminders
 - **Update the stale Characters line** in design/overview.md ("The base body is … from a CC0 asset pack"; also "Animations come from the pack") to point at our own body once CH-5 makes it the default. Noted 2026-11-13.

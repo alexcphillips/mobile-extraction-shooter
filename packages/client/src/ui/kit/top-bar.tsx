@@ -3,17 +3,20 @@ import type { ReactNode } from 'react';
 import { IconButton } from './button';
 import { Money } from './money';
 
-export type QuickLink = 'stash' | 'vendors' | 'market';
+export type QuickLink = 'stash' | 'vendors' | 'market' | 'mail';
 const LINKS: readonly { id: QuickLink; label: string }[] = [
   { id: 'stash', label: 'Stash' },
   { id: 'vendors', label: 'Vendors' },
   { id: 'market', label: 'Market' },
+  { id: 'mail', label: 'Mail' },
 ];
 
 /** What every page's bar shares, handed down by the menu: the money, the level and where the quick links go. */
 export interface PageBar {
   money: number;
   xp: number;
+  /** Mail messages unread or holding something (shared mailWaiting), on the Mail link. */
+  mail: number;
   onLink: (to: QuickLink) => void;
 }
 
@@ -29,6 +32,7 @@ export function TopBar({
   money,
   xp,
   current,
+  mail = 0,
   onLink,
 }: {
   title: string;
@@ -37,6 +41,7 @@ export function TopBar({
   money: number;
   xp: number;
   current?: QuickLink;
+  mail?: number;
   onLink: (to: QuickLink) => void;
 }): ReactNode {
   const { level } = levelProgress(xp);
@@ -64,6 +69,7 @@ export function TopBar({
               l.id === 'market' && marketShut ? `Market: needs PMC level ${MARKET.level}` : l.label
             }
             on={l.id === current}
+            badge={l.id === 'mail' ? mail : 0}
             disabled={l.id === 'market' && marketShut}
             onClick={() => onLink(l.id)}
           />

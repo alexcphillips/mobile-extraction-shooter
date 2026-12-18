@@ -6,7 +6,7 @@ import { createItem } from './create-item';
 import { equip, heldWeapon, stow } from './gear';
 import { ARMOR, CHEST, HEAD, HEALTH, LEFT_ARM, createArmor, dealDamage } from './health';
 import type { InventoryAction } from './looting';
-import { treatments } from './meds';
+import { quickChoices, quickRepairs, treatments } from './meds';
 import { MOVEMENT } from './movement';
 import {
   createState,
@@ -315,12 +315,13 @@ describe('repairing armor in a raid', () => {
 
   it("mends a body's armor, worn or in its bags, and a crate's, in the kit's time", () => {
     const s = worn();
-    // A dead scav beside you: a worn helmet on its head and a worn vest in its backpack.
+    // A dead scav beside you: body armor on it and a worn vest in its backpack.
     s.target.x = 0;
     s.target.z = -1;
-    const helmet = createArmor(items, 'helmet');
-    helmet.durability = 10;
-    equip(s.target, items, 'helmet', helmet);
+    // Worn body armor (ID-13: the vest kit mends body armor, not helmets).
+    const onBody = createArmor(items, 'plate');
+    onBody.durability = 80;
+    equip(s.target, items, 'bodyArmor', onBody);
     equip(s.target, items, 'backpack', createItem(items, 'backpack'));
     const vest = createArmor(items, 'vest');
     vest.durability = 40;
@@ -333,12 +334,12 @@ describe('repairing armor in a raid', () => {
     });
     s.run(
       1 / TICK_RATE,
-      input({ inventory: [on({ owner: body, slot: 'helmet', item: 'helmet' })] }),
+      input({ inventory: [on({ owner: body, slot: 'bodyArmor', item: 'plate' })] }),
     );
     s.run(4.9);
-    expect(helmet.durability).toBe(10);
+    expect(onBody.durability).toBe(80);
     s.run(0.2);
-    expect(helmet.durability).toBe(30);
+    expect(onBody.durability).toBe(100);
     expect(s.kit()?.left).toBe(30);
     const inBag = { owner: body, grid: 'backpack', index: 0, item: 'vest' } as const;
     s.run(1 / TICK_RATE, input({ inventory: [on(inBag)] }));
@@ -362,16 +363,43 @@ describe('repairing armor in a raid', () => {
     expect(s.kit()?.left).toBe(15);
 
     // Walked out of reach before it's done: nothing is spent.
-    helmet.durability = 10;
+    onBody.durability = 90;
     s.run(
       1 / TICK_RATE,
-      input({ inventory: [on({ owner: body, slot: 'helmet', item: 'helmet' })] }),
+      input({ inventory: [on({ owner: body, slot: 'bodyArmor', item: 'plate' })] }),
     );
     expect(s.player.using).not.toBeNull();
     s.player.x = 10;
     s.run(5.1);
-    expect(helmet.durability).toBe(10);
+    expect(onBody.durability).toBe(90);
     expect(s.kit()?.left).toBe(15);
+  });
+
+  it("mends a helmet's fitted visor with a helmet kit, never with the vest kit (ID-13)", () => {
+    const s = worn();
+    const helmet = createArmor(items, 'helmet');
+    const visor = createArmor(items, 'visor');
+    visor.durability = 5;
+    helmet.fitted = visor;
+    equip(s.player, items, 'helmet', helmet);
+    const onVisor = (kitId: string): InventoryAction => {
+      const rig = s.player.gear.rig!.grid;
+      const index = rig.items.findIndex((gi) => gi.item.item === kitId);
+      return {
+        type: 'repair',
+        kit: { owner: { kind: 'self' }, grid: 'rig', index, item: kitId },
+        armor: { owner: { kind: 'self' }, slot: 'helmet', item: 'helmet' },
+        fitted: true,
+      };
+    };
+    // The vest kit is refused: nothing starts.
+    s.run(1 / TICK_RATE, input({ inventory: [onVisor('repair-kit')] }));
+    expect(s.player.using).toBeNull();
+    stow(s.player, items, createItem(items, 'helmet-kit'));
+    s.run(1 / TICK_RATE, input({ inventory: [onVisor('helmet-kit')] }));
+    s.run(5.1);
+    expect(visor.durability).toBe(20);
+    expect(helmet.durability).toBe(30);
   });
 
   it('stops when firing, and refuses full armor or a kit in the vault', () => {
@@ -393,5 +421,58 @@ describe('repairing armor in a raid', () => {
     s.vest.durability = 50;
     s.run(1 / TICK_RATE, input({ inventory: [s.repair()] }));
     expect(s.player.using).toBeNull();
+  });
+});
+
+describe('quick repair from the heal button (ID-13)', () => {
+  /** A character with a rig, worn pieces damaged as given, and kits stowed in order. */
+  function kitted(kits: string[], hurt: { vest?: boolean; helmet?: boolean; visor?: boolean }) {
+    const s = setup(5, 5);
+    equip(s.player, items, 'rig', createItem(items, 'rig'));
+    equip(s.player, items, 'backpack', createItem(items, 'backpack'));
+    const vest = createArmor(items, 'vest');
+    if (hurt.vest) vest.durability = 10;
+    equip(s.player, items, 'bodyArmor', vest);
+    const helmet = createArmor(items, 'helmet');
+    if (hurt.helmet) helmet.durability = 10;
+    const visor = createArmor(items, 'visor');
+    if (hurt.visor) visor.durability = 5;
+    helmet.fitted = visor;
+    equip(s.player, items, 'helmet', helmet);
+    for (const k of kits) stow(s.player, items, createItem(items, k));
+    return { ...s, vest, helmet, visor };
+  }
+  const pieces = (s: ReturnType<typeof kitted>) =>
+    quickRepairs(s.player, items).map((r) => `${r.repair} ${r.item}`);
+
+  it('offers body armor, then the helmet, then its visor, each with a kit that mends it', () => {
+    const s = kitted(['repair-kit', 'helmet-kit'], { vest: true, helmet: true, visor: true });
+    expect(pieces(s)).toEqual(['chest repair-kit', 'helmet helmet-kit', 'visor helmet-kit']);
+    // With nothing to treat, a tap repairs: the first choice is the body armor's.
+    expect(treatments(s.player, items)).toEqual([]);
+    expect(quickChoices(s.player, items)[0]).toMatchObject({ repair: 'chest' });
+  });
+
+  it('a helmet kit with only the vest damaged offers nothing, nor does an empty kit', () => {
+    expect(pieces(kitted(['helmet-kit'], { vest: true }))).toEqual([]);
+    const s = kitted(['repair-kit'], { vest: true });
+    const kit = s.player.gear.rig!.grid.items.find((g) => g.item.item === 'repair-kit')!.item;
+    kit.left = 0;
+    expect(pieces(s)).toEqual([]);
+  });
+
+  it('ignores a kit in the backpack', () => {
+    const s = kitted([], { vest: true });
+    placeAt(items, s.player.gear.backpack!.grid, createItem(items, 'repair-kit'), 0, 0, false);
+    expect(pieces(s)).toEqual([]);
+  });
+
+  it('a tap repairs the piece in the kit time, the visor through its helmet', () => {
+    const s = kitted(['helmet-kit'], { visor: true });
+    const ref = quickRepairs(s.player, items)[0]!;
+    s.run(1 / TICK_RATE, input({ use: ref }));
+    s.run(5.1);
+    expect(s.visor.durability).toBe(20);
+    expect(quickRepairs(s.player, items)).toEqual([]);
   });
 });

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 13,
+  "formatVersion": 15,
   "id": "clearguard-riot-visor",
   "name": "Clearguard riot visor",
   "shortName": "Clearguard",
@@ -10,7 +10,6 @@
   "rarity": "uncommon",
   "level": 2,
   "durability": 18,
-  "repairLoss": 0.5,
   "vision": {
     "vignette": 0.1
   },

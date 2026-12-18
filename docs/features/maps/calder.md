@@ -65,6 +65,9 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 ### Minor places
 
 - **No empty pockets under stairs** *(user's call)*: solid from a stair's top to the wall behind it.
+- **Each south corner has a place of its own, so the south spawns have something near** *(user's call)*: the hunting store in the southwest, the city museum a block in from the southeast. Each sits a short walk from its spawn but not on it, and its ways in don't face the spawn.
+- **The hunting store is two floors and open** *(user's call)*: a double-height sales floor broken up only by store things, a clothing mezzanine over it, the gunsmith and offices upstairs.
+- **The city museum is three floors round an atrium** *(user's call)*: open stairs climb the atrium, a back stair serves the dock, and a fire escape outside reaches the upper floors. Its upper windows sit high, so you fight for its rooms rather than from them over the street.
 - **Above the grocery is the shop's storeroom and its owner's flat**: one whole floor is too big for a flat, so the back half is stock and the street side is the home.
 
 ### The plaza
@@ -93,12 +96,14 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 | Checkpoint | entry-level `weapons`, `ammo`, `rigs` |
 | Plaza | the army's aid, the stalls' food |
 | Pharmacy | medical, the map's one medical place |
-| Liquor store | `bar`, a till |
+| Liquor store | `bar`, a till; the dear bottles (`fine-wine`) on the top shelf |
 | Gas station | fuel and vehicle parts |
 | Garage | open car trunks |
-| Motor pool | the crews' kit, vehicle parts; now and then a warehouse robot on the tent's floor *(user's call)* |
+| Motor pool | the crews' kit, vehicle parts; now and then a warehouse robot on the tent's floor *(user's call)*; rarely the army's field power (`reactor-freight`) by the genset, so the Hangar's inputs all roll here |
 | Pawn shop | `craftwork`, now and then jewelry or tools |
 | Phone repair | `electronics` |
+| Hunting store | outdoor kit (`personal-kit`, `rigs`, camping food), optics and `ammo` at the counter, a gunsmith's bench; no guns, the army emptied its racks, so the checkpoint stays the weapons place |
+| City museum | paintings leaning on the free walls and in the packing crates, the city's silver and coins in the cases (`museum-case`), `documents` in the archive and the library; its worth spread over its floors, no one hot room *(user's call)*, and no safe |
 | Restaurant, grocery, laundromat | the `diner` table (its own kitchen food, not the shops' `groceries`); food and the flat's things; clothes and pockets |
 | Bus lot | dropped bags |
 | Service Alley | `hand-tools` only |
@@ -139,7 +144,7 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 - Offices and garage: `scripts/calder-office.mjs` and `scripts/calder-garage.mjs` (the bridge is the garage's; both read its `DECK` and `BRIDGE`).
 - Bank, supermarket, checkpoint: `scripts/calder-bank.mjs` (its vault cuts the terrain and the street slab), `scripts/calder-market.mjs`, `scripts/calder-checkpoint.mjs`.
 - Every other building's height and style: `scripts/calder-blocks.mjs` (one table, `BLOCKS`), with the shut buildings' street fronts.
-- Minor places: `scripts/calder-shops.mjs` (each shop's rooms, openings and furniture as data) and `scripts/calder-alley.mjs`.
+- Minor places: `scripts/calder-shops.mjs` (each shop's rooms, openings and furniture as data) and `scripts/calder-alley.mjs`. The hunting store and the museum have their own modules, `scripts/calder-hunting.mjs` and `scripts/calder-museum.mjs`, their props in `scripts/calder-south-props.mjs`, and their floorplans in `scripts/calder-south-plan.mjs`.
 - Plaza, and the pocket square north of the bank: `scripts/calder-plaza.mjs`. Street traffic, motor pool and gaps: `scripts/calder-streets.mjs`.
 - Ball court: `scripts/calder-court.mjs`.
 - Scaffolding: `scripts/calder-scaffolds.mjs` (one table of jobs).

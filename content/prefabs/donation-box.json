@@ -1,0 +1,150 @@
+{
+  "formatVersion": 3,
+  "id": "donation-box",
+  "name": "Donation box",
+  "tags": ["store", "office"],
+  "colors": {
+    "base": "#4a3a2e",
+    "trim": "#2c2724",
+    "frame": "#8f8a7c",
+    "glass": "#c4d6da",
+    "note": "#7a9a6a",
+    "coin": "#c2a14c",
+    "card": "#e4dfcf"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.4, 0.9, 0.4],
+      "color": "base"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.01, 0],
+      "size": [0.44, 0.07, 0.44],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0],
+      "size": [0.34, 0.48, 0.34],
+      "color": "#000000",
+      "invisible": true
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.175],
+      "size": [0.31, 0.48, 0.01],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.175],
+      "size": [0.31, 0.48, 0.01],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.175, 0.9, 0],
+      "size": [0.01, 0.48, 0.31],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.175, 0.9, 0],
+      "size": [0.01, 0.48, 0.31],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.17, 0.9, -0.17],
+      "size": [0.031, 0.48, 0.031],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.17, 0.9, 0.17],
+      "size": [0.031, 0.48, 0.031],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.17, 0.9, -0.17],
+      "size": [0.031, 0.48, 0.031],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.17, 0.9, 0.17],
+      "size": [0.031, 0.48, 0.031],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.38, 0],
+      "size": [0.38, 0.02, 0.38],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.01, 0.9, 0.005],
+      "size": [0.26, 0.06, 0.25],
+      "color": "note",
+      "collide": false,
+      "lean": [0.01, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.02, 0.96, -0.02],
+      "size": [0.16, 0.04, 0.16],
+      "color": "note",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.08, 0.9, 0.1],
+      "radius": 0.02,
+      "height": 0.01,
+      "sides": 8,
+      "color": "coin",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.02, 0.9, 0.1],
+      "radius": 0.02,
+      "height": 0.01,
+      "sides": 8,
+      "color": "coin",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, 0.9, 0.1],
+      "radius": 0.02,
+      "height": 0.01,
+      "sides": 8,
+      "color": "coin",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.62, 0.203],
+      "size": [0.3, 0.18, 0.005],
+      "color": "card",
+      "collide": false
+    }
+  ]
+}

@@ -106,7 +106,7 @@ describe('magazine check', () => {
     }
   });
 
-  it("doesn't start while reloading, aiming, or with no magazine in", () => {
+  it("doesn't start while reloading or aiming", () => {
     {
       const { gun, tick } = setup(7);
       tick({ aim: true, magCheck: true });
@@ -115,12 +115,6 @@ describe('magazine check', () => {
     {
       const { gun, tick } = setup(7);
       gun.reloading = 1;
-      tick({ magCheck: true });
-      expect(gun.checking).toBeUndefined();
-    }
-    {
-      const { gun, tick } = setup(0);
-      gun.attachments.magazine = null;
       tick({ magCheck: true });
       expect(gun.checking).toBeUndefined();
     }

@@ -1,6 +1,14 @@
 import { z } from 'zod';
 import { ContentError, type ContentFormat } from './format';
-import { attachmentDef, firesRound, fits, mountsOn, weaponDef, type ItemDb } from './items';
+import {
+  attachmentDef,
+  firesRound,
+  fits,
+  mountsOn,
+  weaponDef,
+  type ItemDb,
+  type WeaponDef,
+} from './items';
 import type { ModelShape } from './compile';
 import { modelShapes, partSchema } from './models';
 import { hexColorSchema, idSchema } from './schema';
@@ -19,7 +27,7 @@ const nonNegative = finite.refine((n) => n >= 0, 'must be 0 or more');
 const fraction = finite.refine((n) => n >= 0 && n <= 1, 'must be from 0 to 1');
 
 export const ENEMY_FORMAT_VERSION = 2;
-export const LOADOUT_FORMAT_VERSION = 1;
+export const LOADOUT_FORMAT_VERSION = 2;
 
 /** How well it fights. Bosses are better at all of it. */
 const skillSchema = z.strictObject({
@@ -389,10 +397,8 @@ const range = rangeOf(nonNegative);
 const weaponOptionSchema = z.strictObject({
   weight: positive,
   item: idSchema,
-  /** Spare rounds for it, rolled between these. */
-  spare: range,
   /**
-   * The round it's loaded with and carries spares of, picked by weight from rounds of its
+   * The round it's loaded with and carries spares of (the loadout's `spares`), picked by weight from rounds of its
    * caliber. Left out, its own (WeaponDef.ammo).
    */
   ammo: z
@@ -438,11 +444,30 @@ const medOptionSchema = z.strictObject({
   count: rangeOf(z.int().min(1)).optional(),
 });
 
+/**
+ * The spare rounds an enemy carries, as loot only (ID-10, features/reloading.md → Enemies):
+ * its reloads never run out, so these are rolled apart from what it fires. A count by its
+ * gun's kind, then cut by the round's level so a kill never pays out stacks of top rounds.
+ */
+const sparesSchema = z.strictObject({
+  /** Assault rifles, SMGs and machine guns. */
+  auto: range,
+  /** Sniper and marksman rifles. */
+  sniper: range,
+  /** Shotguns and semi-automatic pistols. */
+  semi: range,
+  /** Fully automatic pistols. */
+  autoPistol: range,
+  /** The share of the count kept for a round of each level, 1 to 6: the higher, the fewer. */
+  byLevel: z.array(fraction).length(6),
+});
+
 export const loadoutSchema = z.strictObject({
   formatVersion: z.literal(LOADOUT_FORMAT_VERSION),
   id: idSchema,
   /** A pistol goes in the sidearm slot, anything else in the first primary. */
   weapons: z.array(weaponOptionSchema).min(1),
+  spares: sparesSchema,
   helmets: z.array(armorOptionSchema).optional(),
   /** GZ-2: a headset (PMCs wear them). One rolled with a helmet that covers the ears is left off. */
   headsets: z.array(containerOptionSchema).optional(),
@@ -520,8 +545,35 @@ export const LOADOUT_FORMAT: ContentFormat<LoadoutDef> = {
   kind: 'loadout',
   version: LOADOUT_FORMAT_VERSION,
   schema: loadoutSchema,
-  migrations: {},
+  migrations: {
+    // Format 2 (ID-10): spares by gun kind and round level for the loadout, in place of a
+    // count per gun. Every kind gets the old guns' widest range, every level all of it.
+    1: (doc) => {
+      let lo = Infinity;
+      let hi = 0;
+      const weapons = (doc.weapons as { spare: [number, number] }[]).map(({ spare, ...w }) => {
+        lo = Math.min(lo, spare[0]);
+        hi = Math.max(hi, spare[1]);
+        return w;
+      });
+      const r = [lo, hi];
+      return {
+        ...doc,
+        weapons,
+        spares: { auto: r, sniper: r, semi: r, autoPistol: r, byLevel: [1, 1, 1, 1, 1, 1] },
+      };
+    },
+  },
 };
+
+/** Which of a loadout's spares a gun takes (sparesSchema). */
+export function spareKind(def: WeaponDef): 'auto' | 'sniper' | 'semi' | 'autoPistol' {
+  const cls = def.class ?? 'assault';
+  if (cls === 'sniper' || cls === 'dmr') return 'sniper';
+  if (cls === 'shotgun') return 'semi';
+  if (cls === 'pistol') return def.fireMode === 'auto' ? 'autoPistol' : 'semi';
+  return 'auto';
+}
 
 /**
  * Checks references: every enemy's loadout exists, and every loadout's items exist, are

@@ -28,6 +28,7 @@ import { SHUT_TOP, shutFront, tower } from './calder-blocks.mjs';
 import { checkpoint as checkpointNodes } from './calder-checkpoint.mjs';
 import { garage } from './calder-garage.mjs';
 import { hotel } from './calder-hotel.mjs';
+import { hunting } from './calder-hunting.mjs';
 import {
   CALDER_PMCS,
   CALDER_SCAV_PER_SLOT,
@@ -37,6 +38,7 @@ import {
 import { calderLoot, lootFurniture } from './calder-loot.mjs';
 import { market } from './calder-market.mjs';
 import { questMarkers, questZones } from './calder-quests.mjs';
+import { museum } from './calder-museum.mjs';
 import { office } from './calder-office.mjs';
 import { plaza as plazaCover, pocketSquare } from './calder-plaza.mjs';
 import { scaffolding } from './calder-scaffolds.mjs';
@@ -236,7 +238,20 @@ for (const j of P.intersections()) {
     );
   }
 }
-// street lamps down both sides of every block, every 24 m, off the corners
+// street lamps down both sides of every block, every 24 m, off the corners, and moved
+// along the curb off any place's way in, so none stands in front of a door
+const doors = P.PLACES.filter((p) => p.kind !== 'shut').flatMap(({ r: [x0, z0, x1, z1], ways }) =>
+  (ways ?? []).map(([side, at]) =>
+    side === 'n'
+      ? [x0 + at, z0]
+      : side === 's'
+        ? [x0 + at, z1]
+        : side === 'w'
+          ? [x0, z0 + at]
+          : [x1, z0 + at],
+  ),
+);
+const byDoor = (x, z) => doors.some(([dx, dz]) => Math.hypot(x - dx, z - dz) < 5.5);
 let lampN = 0;
 for (const b of P.BLOCKS) {
   const [x0, z0, x1, z1] = b.r;
@@ -250,8 +265,17 @@ for (const b of P.BLOCKS) {
     const len = Math.hypot(bx - ax, bz - az);
     const n = Math.max(1, Math.round(len / 24));
     for (let k = 0; k <= n; k++) {
-      const x = ax + ((bx - ax) * k) / n;
-      const z = az + ((bz - az) * k) / n;
+      let x = ax + ((bx - ax) * k) / n;
+      let z = az + ((bz - az) * k) / n;
+      // 3.5 m along the curb, toward the block's middle so it stays off the corner
+      if (byDoor(x, z)) {
+        const t = k < n / 2 ? 1 : -1;
+        const to = [3.5 * t, -3.5 * t, 6 * t, -6 * t]
+          .map((d) => [x + (d * (bx - ax)) / len, z + (d * (bz - az)) / len])
+          .find(([x, z]) => !byDoor(x, z));
+        if (!to) continue;
+        [x, z] = to;
+      }
       if (!offWay(x, z) || inRect([x, z], P.PLAZA.r)) continue;
       street.push(prefab('street-lamp', x, z, { id: `lamp-${++lampN}` }, SLAB));
     }
@@ -290,6 +314,8 @@ const BUILT = {
   garage: () => garage(SLAB),
   bank: () => bank(SLAB),
   supermarket: () => market(SLAB),
+  hunting: () => hunting(SLAB),
+  museum: () => museum(SLAB),
 };
 const places = P.PLACES.map((p, k) => BUILT[p.id]?.(p) ?? place(p, k));
 

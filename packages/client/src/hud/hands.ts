@@ -10,16 +10,14 @@ import {
   grenadeEffect,
   heldWeapon,
   itemDef,
-  medDef,
-  treatments,
+  quickChoices,
   timeToUse,
   type Character,
   type Hand,
   type ItemDb,
   type MedRef,
-  PACKING,
 } from '@mes/shared';
-import { BodyPicker } from './body-picker';
+import { BodyPicker, choiceName } from './body-picker';
 import type { Hud } from './hud';
 import type { ControlId } from './layout';
 
@@ -84,8 +82,6 @@ export class HandsHud {
   /** The laser button's look: 0 hidden (no laser on the gun), 1 off, 2 on. */
   private laserKey = -1;
   private ticks = 0;
-  private readonly packRing: SVGCircleElement;
-  private packing = false;
 
   constructor(
     private readonly hud: Hud,
@@ -106,12 +102,7 @@ export class HandsHud {
     hud.button('breathe').classList.add('unaimed');
     hud.button('sight').classList.add('unaimed');
     hud.button('laser').classList.add('unarmed');
-    // A ring that fills while packing or unloading magazines (MG-2); a reload stops it.
-    const reload = hud.button('reload');
-    reload.innerHTML =
-      '<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16.5" pathLength="1"/></svg>' +
-      '<span>reload</span>';
-    this.packRing = reload.querySelector('circle')!;
+    hud.button('reload').innerHTML = '<span>reload</span>';
     this.picker = document.createElement('div');
     this.picker.className = 'heal-picker';
     this.picker.hidden = true;
@@ -165,7 +156,7 @@ export class HandsHud {
     });
 
     if (this.ticks++ % 3 === 0 || c.using) {
-      this.best = c.health.dead ? null : (treatments(c, items)[0] ?? null);
+      this.best = c.health.dead ? null : (quickChoices(c, items)[0] ?? null);
     }
     if (this.body.open && this.ticks % 6 === 0) {
       if (c.health.dead) this.body.hide();
@@ -228,7 +219,7 @@ export class HandsHud {
     const name = c.using
       ? itemDef(items, c.using.item).name
       : this.best
-        ? medDef(items, this.best.item).name
+        ? choiceName(items, this.best)
         : '';
     const healKey = `${name} ${!!c.using} ${!this.best && !c.using}`;
     if (healKey !== this.healKey) {
@@ -241,17 +232,6 @@ export class HandsHud {
     if (c.using) {
       const done = 1 - c.using.left / timeToUse(items, c.using.item);
       this.ring.style.strokeDashoffset = String(1 - done);
-    }
-
-    const p = c.packing;
-    if (!!p !== this.packing) {
-      this.packing = !!p;
-      this.hud.button('reload').classList.toggle('using', !!p);
-    }
-    if (p && p.total > 0) {
-      const per = p.kind === 'unload' ? PACKING.unloadPerRound : PACKING.perRound;
-      const done = Math.min(1, (p.done + 1 - Math.max(0, p.next) / per) / p.total);
-      this.packRing.style.strokeDashoffset = String(1 - done);
     }
 
     const gun = !!heldWeapon(c);

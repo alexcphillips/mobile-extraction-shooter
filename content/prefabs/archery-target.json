@@ -1,0 +1,88 @@
+{
+  "formatVersion": 3,
+  "id": "archery-target",
+  "name": "Archery target",
+  "tags": ["store", "leisure"],
+  "colors": {
+    "hay": "#c9b06a",
+    "band": "#6b4a2e",
+    "white": "#ece6d4",
+    "black": "#2a2d30",
+    "blue": "#3f6f9f",
+    "red": "#a83a2a",
+    "gold": "#d8b23a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.2, 1.2, 0.6],
+      "color": "hay"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.28, 0],
+      "size": [1.24, 0.05, 0.64],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, 0],
+      "size": [1.24, 0.05, 0.64],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.615, 0.31],
+      "radius": 0.45,
+      "height": 0.01,
+      "sides": 12,
+      "color": "white",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.615, 0.32],
+      "radius": 0.36,
+      "height": 0.01,
+      "sides": 12,
+      "color": "black",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.615, 0.33],
+      "radius": 0.27,
+      "height": 0.01,
+      "sides": 12,
+      "color": "blue",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.615, 0.34],
+      "radius": 0.18,
+      "height": 0.01,
+      "sides": 12,
+      "color": "red",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.615, 0.35],
+      "radius": 0.09,
+      "height": 0.01,
+      "sides": 12,
+      "color": "gold",
+      "collide": false,
+      "pitch": 90
+    }
+  ]
+}

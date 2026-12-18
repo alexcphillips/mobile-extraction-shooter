@@ -321,6 +321,12 @@ function sum(reports, early) {
       const a = (ai[type] ??= { in: 0, kills: 0, deaths: 0, byPlayers: 0 });
       for (const k in a) a[k] += row[k];
     }
+  const bags = {};
+  for (const r of reports)
+    for (const [type, row] of Object.entries(r.bags ?? {})) {
+      const a = (bags[type] ??= { n: 0, start: 0, end: 0, full: 0 });
+      for (const k in a) a[k] += row[k];
+    }
   // Spawn pairs that saw each other within `early` s, in how many raids, and how soon.
   const pairs = {};
   for (const r of reports)
@@ -345,6 +351,7 @@ function sum(reports, early) {
     bySpawn,
     causes,
     ai,
+    bags,
     pairs: Object.fromEntries(
       Object.entries(pairs).map(([k, v]) => [
         k,
@@ -423,6 +430,18 @@ function print(out, sides, maps, raids, early, dir, secs) {
             cell((x) => f(x, 'deaths'), n1),
             cell((x) => f(x, 'byPlayers'), n1),
           ];
+        }),
+      );
+    const bagTypes = [...new Set(sides.flatMap((s) => Object.keys(g(s.name).bags ?? {})))].sort();
+    if (bagTypes.length)
+      table(
+        ['AI bags (rig + backpack)', 'Full at spawn', 'Full at death or end', 'Ended >90% full'],
+        bagTypes.map((t) => {
+          const f = (x, key) => {
+            const b = g(x).bags?.[t];
+            return b?.n ? b[key] / b.n : null;
+          };
+          return [t, cell((x) => f(x, 'start'), pct), cell((x) => f(x, 'end'), pct), cell((x) => f(x, 'full'), pct)];
         }),
       );
     const pairKeys = [...new Set(sides.flatMap((s) => Object.keys(g(s.name).pairs)))]

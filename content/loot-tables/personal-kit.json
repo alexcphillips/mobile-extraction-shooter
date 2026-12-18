@@ -66,6 +66,11 @@
       "item": "ammo-9mm",
       "weight": 2.5,
       "count": [8, 30]
+    },
+    {
+      "item": "ammo-357-jhp",
+      "weight": 0.8,
+      "count": [6, 18]
     }
   ]
 }
