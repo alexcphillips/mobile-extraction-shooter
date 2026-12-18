@@ -19,6 +19,7 @@ Ranked boards of players, the Rankings page off the main menu: something to meas
 - **Rows:** rank, name, raids played (muted), the value right-aligned in tabular figures. One line per row on touch, two on a PC. No medal colors for the top three: the accent only means selected.
 - **Your row is marked** with a raised fill and a small "you", in place when it's among the top rows, otherwise pinned in the board's foot so it's always on screen.
 - **A board can have a minimum** of raids before it lists you. Under it, the foot says how far along you are, in muted, never danger red; the board's line under the chips states the minimum.
+- **A tapped row opens a strip with a Profile button**, the player's record ([profile-page](profile-page.md)).
 - **Ties share a rank**, and the next rank skips the places they took.
 - **An empty board says so** in one line: no one yet, or none of your friends yet.
 

@@ -323,12 +323,11 @@ createRoot(document.getElementById('uikit')!).render(
       load={mockLoad}
       loadMine={mockMine}
       onBack={() => {}}
+      onProfile={() => {}}
       bar={{ money: 81_300, xp: 4_000, mail: 2, onLink: () => {} }}
     />
   ) : page === 'profile' ? (
     <ProfilePage
-      username="harbor_rat"
-      xp={4_000}
       load={mockRecord}
       loadRaids={mockRecordRaids}
       onBack={() => {}}

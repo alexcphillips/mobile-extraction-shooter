@@ -1195,6 +1195,7 @@ export {
 } from './leaderboards';
 export {
   RECORD_PAGE,
+  RECORD_PUBLIC_AFTER,
   type RecordOutcome,
   type RecordRaid,
   type RecordRaidsResponse,

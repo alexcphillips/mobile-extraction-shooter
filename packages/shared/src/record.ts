@@ -7,8 +7,11 @@
 /** How a raid in the history ended: the results screen's three outcomes. */
 export type RecordOutcome = 'extracted' | 'killed' | 'mia';
 
-/** Your totals over every raid you've played. */
+/** A player's totals over every raid they've played. */
 export interface RecordStats {
+  /** Whose record it is. */
+  username: string;
+  xp: number;
   /** Raids played: extracted, killed or missing in action. A wipe's close isn't played. */
   raids: number;
   extracted: number;
@@ -34,7 +37,10 @@ export interface RecordRaid {
   id: string;
   /** The raid's name, or its id if the raid is gone from content. */
   map: string;
-  /** When it ended (ms since 1970). */
+  /**
+   * When it ended (ms since 1970). On another player's record, only the day: noon UTC of it
+   * (the response's `dayOnly`), so a history doesn't say when they play.
+   */
   endedAt: number;
   outcome: RecordOutcome;
   /** Where you extracted, or what killed you. Missing for a raid the server closed. */
@@ -47,9 +53,17 @@ export interface RecordRaid {
 
 export interface RecordRaidsResponse {
   raids: RecordRaid[];
-  /** Pass as `before` for the next page; missing when there are no more. */
-  next?: number;
+  /** Pass as `before` for the next page (a raid's id); missing when there are no more. */
+  next?: string;
+  /** Another player's record: `endedAt` is the day alone, so show no time of day. */
+  dayOnly?: true;
 }
+
+/**
+ * How long a raid stays off another player's view of your record, stats included: so nobody
+ * can watch it to tell that you're online, or which map you've just been on.
+ */
+export const RECORD_PUBLIC_AFTER = 3_600_000;
 
 /** How many raids one history page sends. */
 export const RECORD_PAGE = 30;

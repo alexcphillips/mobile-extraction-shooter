@@ -29261,8 +29261,7 @@
                   "type": "prefab",
                   "prefab": "metal-desk",
                   "pos": [110.4, 0.15, 171.8],
-                  "id": "bank-f16-metal-desk",
-                  "yaw": 180
+                  "id": "bank-f16-metal-desk"
                 },
                 {
                   "type": "prefab",
@@ -29366,6 +29365,45 @@
                   "yaw": 180
                 },
                 {
+                  "type": "prefab",
+                  "prefab": "office-chair",
+                  "pos": [104.8, 0.15, 172.55],
+                  "id": "bank-f64-office-chair",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "office-chair",
+                  "pos": [110.4, 0.15, 172.75],
+                  "id": "bank-f65-office-chair",
+                  "yaw": 180
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wooden-chair",
+                  "pos": [104.8, 0.15, 170.45],
+                  "id": "bank-f66-wooden-chair"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wooden-chair",
+                  "pos": [110.4, 0.15, 170.65],
+                  "id": "bank-f67-wooden-chair"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "potted-plant",
+                  "pos": [102.7, 0.15, 168.7],
+                  "id": "bank-f68-potted-plant"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "notice-board",
+                  "pos": [111.88, 0.15, 170.6],
+                  "id": "bank-f69-notice-board",
+                  "yaw": -90
+                },
+                {
                   "type": "lootSpawn",
                   "id": "bank-f2-teller-counter-loot",
                   "pos": [116.2, 1.32, 155.8],
@@ -29431,7 +29469,7 @@
                 {
                   "type": "lootSpawn",
                   "id": "bank-f16-metal-desk-loot",
-                  "pos": [110.95, 0.93, 171.7],
+                  "pos": [109.85, 0.93, 171.9],
                   "mix": {
                     "blend": "office-desk"
                   },
@@ -102061,7 +102099,7 @@
       "places/office/office-furniture": "b81365260a8a",
       "places/office/office-outside": "e2659ffec3b2",
       "places/office": "ecef38c9229b",
-      "places/bank/bank-ground": "3c77e69dae6d",
+      "places/bank/bank-ground": "a32273f24b08",
       "places/bank/bank-vault": "527fb4c39327",
       "places/bank/bank-outside": "a3b2c7713f09",
       "places/bank": "efb0ead9b093",

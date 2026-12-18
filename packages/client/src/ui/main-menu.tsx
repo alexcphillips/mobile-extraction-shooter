@@ -185,6 +185,8 @@ function loadoutLine(items: ItemDb, me: ProfileResponse): string {
 
 function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => void }) {
   const [page, setPage] = useState<Page>('menu');
+  /** The player whose profile is open, from the rankings (back goes there); null, your own. */
+  const [profileOf, setProfileOf] = useState<string | null>(null);
   /** The module the Hangar opens on: the stash's + opens it on Stash. */
   const [hangarStart, setHangarStart] = useState<string | null>(null);
   /** Where an item's Usage or Source row opened the vendors (an offer) or the market (an item). */
@@ -659,6 +661,10 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         load={fetchBoard}
         loadMine={fetchMyRanks}
         onBack={() => setPage('menu')}
+        onProfile={(account) => {
+          setProfileOf(account);
+          setPage('profile');
+        }}
         bar={bar}
       />
     );
@@ -666,11 +672,11 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   if (page === 'profile') {
     return (
       <ProfilePage
-        username={me.username}
-        xp={me.profile.xp}
+        account={profileOf ?? undefined}
         load={fetchRecord}
         loadRaids={fetchRecordRaids}
-        onBack={() => setPage('menu')}
+        // Inside a page, back goes up a level: to the rankings it was opened from.
+        onBack={() => setPage(profileOf ? 'leaderboards' : 'menu')}
         bar={bar}
       />
     );
@@ -917,7 +923,10 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         className="lobby-profile-button"
         aria-label={`Profile: ${me.username}`}
         title="Your stats and raid history"
-        onClick={() => setPage('profile')}
+        onClick={() => {
+          setProfileOf(null);
+          setPage('profile');
+        }}
       >
         <LevelBadge xp={me.profile.xp} />
         <span className="lobby-who">{me.username}</span>

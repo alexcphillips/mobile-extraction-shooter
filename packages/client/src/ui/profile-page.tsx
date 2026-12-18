@@ -39,16 +39,18 @@ export function playtime(seconds: number): string {
 export const killDeath = (kills: number, deaths: number): string =>
   (deaths > 0 ? kills / deaths : kills).toFixed(2);
 
-/** When a raid ended: "Dec 18, 2:14 PM", with the year when it isn't this one. */
-function when(ms: number): string {
+/**
+ * When a raid ended: "Dec 18, 2:14 PM", with the year when it isn't this one. Another
+ * player's raids come as their day alone (noon UTC): "Dec 18", read in UTC so the date holds.
+ */
+function when(ms: number, dayOnly: boolean): string {
   const d = new Date(ms);
   const thisYear = d.getFullYear() === new Date().getFullYear();
   return d.toLocaleString('en-US', {
     month: 'short',
     day: 'numeric',
     ...(thisYear ? {} : { year: 'numeric' }),
-    hour: 'numeric',
-    minute: '2-digit',
+    ...(dayOnly ? { timeZone: 'UTC' } : { hour: 'numeric', minute: '2-digit' }),
   });
 }
 
@@ -60,11 +62,11 @@ function how(r: RecordRaid): string | undefined {
   return r.detail;
 }
 
-function RaidRow({ r }: { r: RecordRaid }): ReactNode {
+function RaidRow({ r, dayOnly }: { r: RecordRaid; dayOnly: boolean }): ReactNode {
   const meta = [
     how(r),
     r.map,
-    when(r.endedAt),
+    when(r.endedAt, dayOnly),
     r.seconds !== undefined ? playtime(r.seconds) : undefined,
     // A raid without kills says nothing, so more of the line fits on a phone.
     r.pmcKills > 0 ? plural(r.pmcKills, 'PMC kill') : undefined,
@@ -84,8 +86,8 @@ function RaidRow({ r }: { r: RecordRaid }): ReactNode {
   );
 }
 
-function Stats({ s, username, xp }: { s: RecordStats; username: string; xp: number }): ReactNode {
-  const { level } = levelProgress(xp);
+function Stats({ s }: { s: RecordStats }): ReactNode {
+  const { level } = levelProgress(s.xp);
   const deaths = s.killed;
   // No raid with its value kept: a dash, never a zero that isn't one.
   const valued = s.unvalued < s.raids;
@@ -94,7 +96,7 @@ function Stats({ s, username, xp }: { s: RecordStats; username: string; xp: numb
   return (
     <ul>
       <li>
-        <ListRow name={username} meta={`PMC level ${level}`} />
+        <ListRow name={s.username} meta={`PMC level ${level}`} />
       </li>
       <li>
         <ListRow name="Raids" value={count(s.raids)} />
@@ -143,47 +145,48 @@ function Stats({ s, username, xp }: { s: RecordStats; username: string; xp: numb
 }
 
 export function ProfilePage({
-  username,
-  xp,
+  account,
   load,
   loadRaids,
   onBack,
   bar,
 }: {
-  username: string;
-  xp: number;
-  load: () => Promise<RecordStats>;
-  loadRaids: (before?: number) => Promise<RecordRaidsResponse>;
+  /** Another player's record (opened from the rankings); left out, your own. */
+  account?: string | undefined;
+  load: (account?: string) => Promise<RecordStats>;
+  loadRaids: (account?: string, before?: string) => Promise<RecordRaidsResponse>;
   onBack: () => void;
   bar: PageBar;
 }): ReactNode {
   const [stats, setStats] = useState<RecordStats | null>(null);
   const [raids, setRaids] = useState<RecordRaid[] | null>(null);
-  const [next, setNext] = useState<number | undefined>(undefined);
+  const [dayOnly, setDayOnly] = useState(false);
+  const [next, setNext] = useState<string | undefined>(undefined);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let live = true;
-    void load()
+    void load(account)
       .then((s) => live && setStats(s))
       .catch(() => live && setFailed(true));
-    void loadRaids()
+    void loadRaids(account)
       .then((r) => {
         if (!live) return;
         setRaids(r.raids);
+        setDayOnly(!!r.dayOnly);
         setNext(r.next);
       })
       .catch(() => live && setFailed(true));
     return () => {
       live = false;
     };
-  }, [load, loadRaids]);
+  }, [account, load, loadRaids]);
 
   const more = (): void => {
     if (next === undefined) return;
     setBusy(true);
-    void loadRaids(next)
+    void loadRaids(account, next)
       .then((r) => {
         setRaids((old) => [...(old ?? []), ...r.raids]);
         setNext(r.next);
@@ -193,7 +196,7 @@ export function ProfilePage({
   };
 
   const loading = (
-    <Empty>{failed ? "Couldn't load your record. Try again later." : 'Loading…'}</Empty>
+    <Empty>{failed ? "Couldn't load this record. Try again later." : 'Loading…'}</Empty>
   );
 
   return (
@@ -201,7 +204,7 @@ export function ProfilePage({
       <TopBar title="Profile" onBack={onBack} {...bar} />
       <div className="profile-layout">
         <Panel title="Stats" className="profile-stats">
-          {stats ? <Stats s={stats} username={username} xp={xp} /> : loading}
+          {stats ? <Stats s={stats} /> : loading}
         </Panel>
         <Panel
           title="Raid history"
@@ -217,12 +220,16 @@ export function ProfilePage({
           {!raids ? (
             loading
           ) : raids.length === 0 ? (
-            <Empty>No raids yet. Each raid shows here when it ends.</Empty>
+            <Empty>
+              {account
+                ? 'No raids to show yet.'
+                : 'No raids yet. Each raid shows here when it ends.'}
+            </Empty>
           ) : (
             <ol>
               {raids.map((r) => (
                 <li key={r.id}>
-                  <RaidRow r={r} />
+                  <RaidRow r={r} dayOnly={dayOnly} />
                 </li>
               ))}
               {/* At the end of the list, not in a foot: a phone keeps the height for rows. */}

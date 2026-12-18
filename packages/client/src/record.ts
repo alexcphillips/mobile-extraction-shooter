@@ -7,6 +7,15 @@ async function json<T>(path: string): Promise<T> {
   return (await (await call('GET', path)).json()) as T;
 }
 
-export const fetchRecord = () => json<RecordStats>('/record');
-export const fetchRecordRaids = (before?: number) =>
-  json<RecordRaidsResponse>(`/record/raids${before === undefined ? '' : `?before=${before}`}`);
+/** The query for a player's record (none: yours) and a history page. */
+function query(account?: string, before?: string): string {
+  const q = new URLSearchParams();
+  if (account) q.set('account', account);
+  if (before) q.set('before', before);
+  const s = q.toString();
+  return s ? `?${s}` : '';
+}
+
+export const fetchRecord = (account?: string) => json<RecordStats>(`/record${query(account)}`);
+export const fetchRecordRaids = (account?: string, before?: string) =>
+  json<RecordRaidsResponse>(`/record/raids${query(account, before)}`);

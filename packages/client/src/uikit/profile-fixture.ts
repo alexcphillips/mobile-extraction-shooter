@@ -12,6 +12,8 @@ import {
  */
 
 export const MOCK_STATS: RecordStats = {
+  username: 'harbor_rat',
+  xp: 4_000,
   raids: 47,
   extracted: 29,
   killed: 14,
@@ -46,12 +48,20 @@ const raid = (i: number): RecordRaid => {
 
 const ALL = Array.from({ length: MOCK_STATS.raids }, (_, i) => raid(i));
 
-export async function mockRecordRaids(before?: number): Promise<RecordRaidsResponse> {
-  const from = before ?? 0;
+/** Your record; `?account=` in the page's URL shows it as another player's, by day only. */
+const asOther = new URLSearchParams(location.search).has('account');
+
+export async function mockRecordRaids(
+  _account?: string,
+  before?: string,
+): Promise<RecordRaidsResponse> {
+  const from = before ? ALL.findIndex((r) => r.id === before) + 1 : 0;
   const page = ALL.slice(from, from + RECORD_PAGE);
-  return from + RECORD_PAGE < ALL.length
-    ? { raids: page, next: from + RECORD_PAGE }
-    : { raids: page };
+  return {
+    raids: page,
+    ...(from + RECORD_PAGE < ALL.length ? { next: page.at(-1)!.id } : {}),
+    ...(asOther ? { dayOnly: true as const } : {}),
+  };
 }
 
 export const mockRecord = async (): Promise<RecordStats> => MOCK_STATS;

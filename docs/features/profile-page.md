@@ -1,6 +1,6 @@
 # Profile page
 
-Your own record between raids: how you've done over every raid (raids, extraction share, time in raid, PMC kills, K/D, headshot share, what you found and lost) and each raid in turn, newest first. Opened from your level and name on the main menu. Like the rankings, it's only worth trusting if every number is the server's.
+A player's record between raids: how you've done over every raid (raids, extraction share, time in raid, PMC kills, K/D, headshot share, what you found and lost) and each raid in turn, newest first. Your own opens from your level and name on the main menu; anyone's from their row in the rankings. Like the rankings, it's only worth trusting if every number is the server's.
 
 ## Rules
 
@@ -17,7 +17,8 @@ Your own record between raids: how you've done over every raid (raids, extractio
 - **Time in raid** is the seconds raids reported; a raid the server closed for you reported none.
 
 ### The page
-- **Only your own record.** The routes take no account; another player's profile is a later decision.
+- **Anyone's record opens from the rankings**: a tapped row opens a strip under it with a Profile button (the list row rule), and back from that profile goes to the rankings. Your own row opens your own record in full.
+- **Another player's record can't be watched to tell when they play**: raids that ended in the last hour are left out of it, stats included (a raid count that rose would say they just played), and each raid shows its day, not its time. The server sends the day alone (noon UTC, read in UTC), and pages the history by raid id rather than by start time, so no exact time is sent at all.
 - **The menu's level and name are one button**, styled as the menu's other buttons, with no chevron: it opens a page, not a menu. On a phone, where the name is hidden, it holds the level alone.
 - **Stats on the left, the history on the right**, as two kit panels, like the rankings.
 - **A history row** is the results screen's title for how the raid ended (gain for extracted, danger for a death), then where you got out, what killed you or why you went missing (a death no one caused, such as bleeding out, is shown as it is), the map, when it ended, its time and its PMC kills (left out when none); the value is what an extraction found, a dash otherwise.
@@ -25,7 +26,7 @@ Your own record between raids: how you've done over every raid (raids, extractio
 
 ## Decisions
 
-- **Own profile first** *(user's call)*: the route shape leaves room for viewing others later, which decides separately what of another's record is public.
+- **Others see stats and history by day** *(user's call)*, over stats only or everything: a history with times showed when and where someone plays, which helps someone queue into their raids on purpose.
 - **One PMC kills stat, AI PMCs counted** *(user's call)*: no separate AI PMC stat, and the rankings count the same way.
 - **A raid's value is its new finds, not value out less value in** *(user's call)*: extracting brings out what went in, so out less in only measures loot, and a raid's worth to the player is what it found. It's worked out on the API at the raid's end, by kind against the gear that went in, because by then the raid server has settled the items' marks and nothing says which items are new.
 - **Totals are worked out from your raids when asked**, over the index on your raids, not kept in tables like the rankings': the rankings rank everyone, which one player's page doesn't, and a query can't drift from the raids it reads.

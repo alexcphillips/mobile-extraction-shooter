@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   RECORD_PAGE,
+  RECORD_PUBLIC_AFTER,
   addItem,
   createItem,
   sellPrice,
@@ -112,6 +113,8 @@ describe('the profile record', () => {
 
     const s = await json<RecordStats>(ana.client, '/record');
     expect(s).toEqual({
+      username: 'ana',
+      xp: 0,
       raids: 4,
       extracted: 2,
       killed: 1,
@@ -178,5 +181,33 @@ describe('the profile record', () => {
     ]);
     const s = await json<RecordStats>(ana.client, '/record');
     expect(s).toMatchObject({ raids: 1, extracted: 1, found: sellPrice(items, med), unvalued: 0 });
+  });
+
+  it("shows another player's record without the last raids, and by day only", async () => {
+    const env = testEnv();
+    const ana = await player(env, 'ana');
+    const bob = await player(env, 'bob');
+    const old = Date.UTC(2026, 11, 10, 21, 7);
+    await raid(env, ana.id, { how: 'extracted', players: 1, detail: 'Pier' }, old);
+    // Ended just now: Ana sees it, Bob doesn't, so he can't tell she's online.
+    await raid(env, ana.id, { how: 'killed', players: 2 }, Date.now() - 120_000);
+
+    const mine = await json<RecordStats>(ana.client, '/record');
+    expect(mine).toMatchObject({ username: 'ana', raids: 2, pmcKills: 3 });
+    const hers = await json<RecordStats>(bob.client, `/record?account=${ana.id}`);
+    expect(hers).toMatchObject({ username: 'ana', raids: 1, pmcKills: 1 });
+
+    const own = await json<RecordRaidsResponse>(ana.client, '/record/raids');
+    expect(own.dayOnly).toBeUndefined();
+    expect(own.raids.map((r) => r.endedAt)).toEqual([expect.any(Number), old + 60_000]);
+    const seen = await json<RecordRaidsResponse>(bob.client, `/record/raids?account=${ana.id}`);
+    expect(seen.dayOnly).toBe(true);
+    expect(seen.raids).toHaveLength(1);
+    // Noon UTC of the day it ended: no time of day.
+    expect(seen.raids[0]!.endedAt).toBe(Date.UTC(2026, 11, 10, 12));
+    expect(Date.now() - RECORD_PUBLIC_AFTER).toBeGreaterThan(old);
+
+    const none = await ana.client.request('GET', '/record?account=nobody');
+    expect(none.status).toBe(404);
   });
 });

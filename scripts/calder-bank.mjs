@@ -296,7 +296,7 @@ export function bank(street) {
   put('metal-desk', 104.4, 144.4, 90);
   put('office-chair', 103.4, 144.4, 90);
   put('metal-desk', 104.8, 171.6);
-  put('metal-desk', 110.4, 171.8, 180);
+  put('metal-desk', 110.4, 171.8);
   put('metal-shelving', 102.5, 173.4, 90);
   put('metal-shelving', 112.5, 172.8, 90);
   put('potted-plant', 119.2, 173.2);
@@ -349,6 +349,14 @@ export function bank(street) {
   put('vault-drill', 113.9, 156.6, -90, V);
   put('cable-drum-small', 113, 153.8, 90, V);
   put('wood-pallet-boxes', 113.2, 158.8, 90, V);
+  // added after the user's notes (new pieces go last: calder-loot names them by number).
+  // The loans office: each officer at their desk facing the door, a client's chair across it
+  put('office-chair', 104.8, 172.55, 180);
+  put('office-chair', 110.4, 172.75, 180);
+  put('wooden-chair', 104.8, 170.45);
+  put('wooden-chair', 110.4, 170.65);
+  put('potted-plant', 102.7, 168.7);
+  put('notice-board', 111.96, 170.6, -90);
 
   // ------------------------------------------------------------ outside
   const look = [];

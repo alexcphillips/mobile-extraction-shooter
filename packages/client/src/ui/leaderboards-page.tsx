@@ -8,7 +8,17 @@ import type {
   MyRanksResponse,
 } from '@mes/shared';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ChipRow, Empty, ListRow, Money, Panel, TopBar, type PageBar } from './kit';
+import {
+  Button,
+  ChipRow,
+  Empty,
+  ListRow,
+  Money,
+  Panel,
+  RowOpen,
+  TopBar,
+  type PageBar,
+} from './kit';
 
 /*
  * The leaderboards page (features/leaderboards.md). Two panels: the
@@ -77,6 +87,7 @@ export function LeaderboardsPage({
   load,
   loadMine,
   onBack,
+  onProfile,
   bar,
 }: {
   boards: readonly BoardDef[];
@@ -84,9 +95,13 @@ export function LeaderboardsPage({
   /** Your rank on every board, for the boards list. */
   loadMine: (scope: BoardScope) => Promise<MyRanksResponse>;
   onBack: () => void;
+  /** Opens a player's profile: a tapped row opens a strip under it with the button. */
+  onProfile?: (accountId: string) => void;
   bar: PageBar;
 }): ReactNode {
   const [view, setView] = useState(() => savedView(boards));
+  /** The row whose strip is open, by account; one at a time. */
+  const [openRow, setOpenRow] = useState<string | null>(null);
   const { board: boardId, scope, tab } = view;
   const [data, setData] = useState<BoardResponse | null>(null);
   const [mine, setMine] = useState<MyRanksResponse | null>(null);
@@ -134,6 +149,12 @@ export function LeaderboardsPage({
   const row = (r: BoardRow): ReactNode => (
     <li key={r.accountId} className={r.accountId === me ? 'is-you' : undefined}>
       <ListRow
+        {...(onProfile
+          ? {
+              open: openRow === r.accountId,
+              onClick: () => setOpenRow(openRow === r.accountId ? null : r.accountId),
+            }
+          : {})}
         lead={<span className="boards-rank">{r.rank}</span>}
         name={
           r.accountId === me ? (
@@ -147,6 +168,11 @@ export function LeaderboardsPage({
         meta={raids(r.raids)}
         value={boardValue(board.format, r.value)}
       />
+      {onProfile && openRow === r.accountId && (
+        <RowOpen>
+          <Button onClick={() => onProfile(r.accountId)}>Profile</Button>
+        </RowOpen>
+      )}
     </li>
   );
 
