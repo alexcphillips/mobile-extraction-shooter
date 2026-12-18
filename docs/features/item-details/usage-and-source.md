@@ -1,6 +1,6 @@
 # Item details: Usage and Source
 
-The two attached panels that answer "what is this for" and "where do I get more" ([item-details.md](../item-details.md)). Usage is for material items only; Source is on every item type that lists it, with hotspot maps only for material items.
+The two attached panels that answer "what is this for" and "where do I get more" ([item-details.md](../item-details.md)). Usage is for material items only; Source is on every item type that lists it, with hotspot maps only for material items and keys.
 
 ## Rules
 
@@ -15,7 +15,7 @@ The two attached panels that answer "what is this for" and "where do I get more"
 - An attached panel like Usage, headed Source.
 - The market first, for items it allows (never quest items or money): the lowest price and how many are listed, opening the market filtered to the item. Whether the player's own copy can be listed doesn't hide this row. In a raid it's left out: the market can't be asked from there.
 - Then the vendors that sell it, with their price, or the barter that makes it, drawn with the same barter row as Usage.
-- For material items, the hotspot maps: one row a map, the map's full name, with its best place for the item under it. Maps are ordered by how many of the item a raid there can be expected to hold, labeled common, uncommon or rare.
+- For material items and keys, the hotspot maps: one row a map, the map's full name, with its best place for the item under it. Maps are ordered by how many of the item a raid there can be expected to hold, labeled common, uncommon or rare.
 - A raid's expected finds count stacks, not units, from the map's loot containers and loose spots with the odds the raid rolls with (`markerRolls`). Bodies aren't counted: they depend on fights. The labels' thresholds are `HOTSPOT_RARITY`.
 - The best place is the map's area label (`mapLabel` of size area) whose nearby loot holds the most of the item. Labels are points, so loot farther than `HOTSPOT_LABEL_REACH` from every label belongs to none; a map with none of the item near a label shows no place.
 
@@ -25,5 +25,5 @@ The two attached panels that answer "what is this for" and "where do I get more"
 - **Loot belongs to a label only within reach**: the nearest label alone put rail-yard crates under a trawler across the docks.
 
 ## Where it lives
-- Code: `packages/shared/src/content/item-sources.ts` (`itemUsage`), `packages/shared/src/content/item-hotspots.ts` (`hotspotIndex`), `packages/client/src/ui/item-details/` (`sources.ts` builds both panels' content, its `pieces` folder draws them (`UsageList`, `SourceList`, `BarterRow`))
+- Code: `packages/shared/src/content/item-sources.ts` (`itemUsage`), `packages/shared/src/content/item-hotspots.ts` (`hotspotIndex`), `packages/client/src/ui/item-details/` (`sources.ts` builds both panels' content, `packages/client/src/ui/item-details/types/plain.tsx` the Source button and panel the small types share, its `pieces` folder draws them (`UsageList`, `SourceList`, `BarterRow`))
 - A new type adds its Source with its own section.

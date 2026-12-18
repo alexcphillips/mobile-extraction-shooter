@@ -34,7 +34,7 @@ import {
   checkQuestMarkers,
   checkEnemySpawns,
   checkLootContainers,
-  itemOrigins,
+  itemHotspots,
   loadEnemies,
   loadHangar,
   loadItems,
@@ -348,15 +348,10 @@ describe('content', () => {
     }
   });
 
-  it('item sources (UX-2): bandages turn up in containers, loose, on enemies and at the medic', () => {
-    const b = itemOrigins().get('bandage')!;
-    expect(b.containers.length).toBeGreaterThan(0);
-    expect(b.enemies).toEqual(expect.arrayContaining(['PMC', 'Jug']));
-    expect(b.vendors.map((v) => v.vendor)).toContain('Doc');
-    // Every item a vendor sells has a source; quest items have their spot.
-    for (const v of loadVendors().values())
-      for (const o of v.sells)
-        expect(itemOrigins().get(o.item)?.vendors.length, o.item).toBeGreaterThan(0);
+  it('hotspots: keys that roll in a raid name their maps, as materials do', () => {
+    const keys = [...loadItems().values()].filter((d) => d.type === 'key');
+    const found = keys.filter((k) => (itemHotspots().get(k.id) ?? []).length > 0);
+    expect(found.length).toBeGreaterThan(0);
   });
 
   it.each(raidIds())('raid %s loads and names a map', (id) => {

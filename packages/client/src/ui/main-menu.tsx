@@ -34,7 +34,7 @@ import {
   marketLocked,
   mailWaiting,
 } from '@mes/shared';
-import { warmItemOrigins } from '../content';
+import { warmItemHotspots } from '../content';
 import {
   useCallback,
   useEffect,
@@ -174,6 +174,36 @@ type Page =
   | 'leaderboards'
   | 'profile';
 
+/**
+ * A screen as it was left, for Back: the page and what it opened on. The stash keeps its
+ * page and the item whose panel was open.
+ */
+interface Spot {
+  page: Page;
+  profileOf: string | null;
+  hangarStart: string | null;
+  vendorStart: { vendor: string; offer: number } | null;
+  vendorFilter: { ids: readonly string[]; label: string } | null;
+  marketStart: MarketStart;
+  stash: StashView | null;
+}
+
+/** The stash's page shown and its selected item (whose panel is open). */
+interface StashView {
+  page: number;
+  selected: ItemRef | null;
+}
+
+const MENU_SPOT: Spot = {
+  page: 'menu',
+  profileOf: null,
+  hangarStart: null,
+  vendorStart: null,
+  vendorFilter: null,
+  marketStart: null,
+  stash: null,
+};
+
 /** What you're wearing, for the stash button's tooltip: guns and armor by name. */
 const SHOWN: readonly GearSlot[] = ['primary1', 'primary2', 'sidearm', 'helmet', 'bodyArmor'];
 
@@ -213,6 +243,48 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   const [busy, setBusy] = useState(false);
   const [startPage, setStartPage] = useState(0);
   const me = saver.me;
+  /**
+   * Back goes to the screen you came from, as you left it (the user's call): the screens
+   * passed through, newest last. Going to the menu starts the trail afresh.
+   */
+  const trail = useRef<Spot[]>([]);
+  /** The stash's page and selection, kept current by the stash while it shows. */
+  const stashView = useRef<StashView>({ page: 0, selected: null });
+  /** The item whose panel the stash opens with, taken by the stash as it opens. */
+  const stashSelect = useRef<ItemRef | null>(null);
+  const showSpot = (s: Spot): void => {
+    setNotice(null);
+    void saver.flush();
+    setProfileOf(s.profileOf);
+    setHangarStart(s.hangarStart);
+    setVendorStart(s.vendorStart);
+    setVendorFilter(s.vendorFilter);
+    setMarketStart(s.marketStart);
+    if (s.stash) {
+      setStartPage(s.stash.page);
+      stashSelect.current = s.stash.selected;
+    }
+    setJump((n) => n + 1);
+    setPage(s.page);
+  };
+  /** Opens a page, remembering this one for Back (a link to the page shown adds nothing). */
+  const navigate = (to: Page, on: Partial<Omit<Spot, 'page' | 'stash'>> = {}): void => {
+    if (to === 'menu') trail.current = [];
+    else if (to !== page || Object.keys(on).length) {
+      trail.current.push({
+        page,
+        profileOf,
+        hangarStart,
+        vendorStart,
+        vendorFilter,
+        marketStart,
+        stash: page === 'stash' ? { ...stashView.current } : null,
+      });
+    }
+    showSpot({ ...MENU_SPOT, ...on, page: to });
+  };
+  /** Back to the last screen, as it was left; the menu when there's none. */
+  const goBack = (): void => showSpot(trail.current.pop() ?? MENU_SPOT);
   const [raidId, setRaidId] = useState(
     () => opts.raids.find((r) => r.id === opts.raid)?.id ?? opts.raids[0]?.id,
   );
@@ -398,46 +470,17 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     money: me.profile.money,
     xp: me.profile.xp,
     mail: mailWaiting(me.profile),
-    onLink: (to) => {
-      setNotice(null);
-      void saver.flush();
-      setVendorStart(null);
-      setVendorFilter(null);
-      setMarketStart(null);
-      setPage(to);
-    },
+    onLink: (to) => navigate(to),
   };
   /** An item's Usage and Source rows: to a vendor's offer, or to the market on the item. */
   const links: Pick<PlayerView, 'goVendor' | 'goMarket' | 'goItems'> = {
-    goVendor: (vendor, offer) => {
-      setNotice(null);
-      void saver.flush();
-      setVendorStart({ vendor, offer });
-      setVendorFilter(null);
-      setJump((n) => n + 1);
-      setPage('vendors');
-    },
-    goMarket: (item) => {
-      setNotice(null);
-      void saver.flush();
-      setMarketStart(item);
-      setJump((n) => n + 1);
-      setPage('market');
-    },
+    goVendor: (vendor, offer) => navigate('vendors', { vendorStart: { vendor, offer } }),
+    goMarket: (item) => navigate('market', { marketStart: item }),
     // Below the market's level, the vendors filtered the same way (guns.md → Buttons).
-    goItems: (ids, label) => {
-      setNotice(null);
-      void saver.flush();
-      setJump((n) => n + 1);
-      if (marketLocked(saver.me.profile)) {
-        setVendorStart(null);
-        setVendorFilter({ ids, label });
-        setPage('vendors');
-      } else {
-        setMarketStart({ ids, label });
-        setPage('market');
-      }
-    },
+    goItems: (ids, label) =>
+      marketLocked(saver.me.profile)
+        ? navigate('vendors', { vendorFilter: { ids, label } })
+        : navigate('market', { marketStart: { ids, label } }),
   };
 
   if (page === 'vendors') {
@@ -456,10 +499,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         quests={opts.quests}
         me={me}
         notice={notice}
-        onBack={() => {
-          setNotice(null);
-          setPage('menu');
-        }}
+        onBack={goBack}
         bar={bar}
         onBuy={(vendor, offer, times) => {
           const o = vendor.sells[offer]!;
@@ -513,10 +553,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         items={opts.items}
         me={me}
         notice={notice}
-        onBack={() => {
-          setNotice(null);
-          setPage('menu');
-        }}
+        onBack={goBack}
         bar={bar}
         onList={(from, price, count) => {
           const name = itemDef(opts.items, from.item).name;
@@ -585,10 +622,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         mail={me.profile.mail ?? []}
         notice={notice}
         bar={bar}
-        onBack={() => {
-          setNotice(null);
-          setPage('menu');
-        }}
+        onBack={goBack}
         onTake={(m, index) =>
           saver.takeMail(m.id, index, startPage).then((r) => {
             const t = r.taken;
@@ -618,10 +652,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         items={opts.items}
         profile={me.profile}
         notice={notice}
-        onBack={() => {
-          setNotice(null);
-          setPage('menu');
-        }}
+        onBack={goBack}
         bar={bar}
         onUpgrade={(m) =>
           saver.upgradeModule(m.id).then(
@@ -650,7 +681,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   }
   if (page === 'friends') {
     return (
-      <FriendsPage party={party} onBack={() => setPage('menu')} bar={bar} onParty={setPartyRes} />
+      <FriendsPage party={party} onBack={goBack} bar={bar} onParty={setPartyRes} />
     );
   }
   // Dev builds only (T3): the check lets a production build leave the page out.
@@ -660,11 +691,8 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         boards={BOARDS}
         load={fetchBoard}
         loadMine={fetchMyRanks}
-        onBack={() => setPage('menu')}
-        onProfile={(account) => {
-          setProfileOf(account);
-          setPage('profile');
-        }}
+        onBack={goBack}
+        onProfile={(account) => navigate('profile', { profileOf: account })}
         bar={bar}
       />
     );
@@ -675,8 +703,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         account={profileOf ?? undefined}
         load={fetchRecord}
         loadRaids={fetchRecordRaids}
-        // Inside a page, back goes up a level: to the rankings it was opened from.
-        onBack={() => setPage(profileOf ? 'leaderboards' : 'menu')}
+        onBack={goBack}
         bar={bar}
       />
     );
@@ -687,10 +714,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         mode={mode}
         items={opts.items}
         notice={notice}
-        onBack={() => {
-          setNotice(null);
-          setPage('menu');
-        }}
+        onBack={goBack}
         bar={bar}
         onGive={(def, count) =>
           saver
@@ -712,13 +736,11 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         quests={opts.quests}
         saver={saver}
         notice={notice}
-        onBack={() => {
-          setNotice(null);
-          void saver.flush();
-          setPage('menu');
-        }}
+        onBack={goBack}
         bar={bar}
         startPage={startPage}
+        view={stashView}
+        reselect={stashSelect}
         go={links}
         onSell={(refs, on, count) => {
           const name =
@@ -750,11 +772,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         }}
         onUpgradePage={
           opts.hangar.some((m) => m.id === STASH_MODULE)
-            ? () => {
-                setNotice(null);
-                setHangarStart(STASH_MODULE);
-                setPage('hangar');
-              }
+            ? () => navigate('hangar', { hangarStart: STASH_MODULE })
             : null
         }
       />
@@ -791,7 +809,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       label: 'Stash',
       icon: 'stash',
       title: loadoutLine(opts.items, me),
-      onClick: () => setPage('stash'),
+      onClick: () => navigate('stash'),
     },
     {
       id: 'vendors',
@@ -803,7 +821,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       title: opts.quests.length
         ? questsLine(opts.quests, me)
         : opts.vendors.map((v) => v.name).join(' · ') || 'None yet',
-      onClick: () => setPage('vendors'),
+      onClick: () => navigate('vendors'),
     },
     {
       id: 'market',
@@ -817,7 +835,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         : levelOf(me.profile.xp) < MARKET.level
           ? `Needs PMC level ${MARKET.level}`
           : 'Buy from and sell to other players',
-      onClick: () => setPage('market'),
+      onClick: () => navigate('market'),
     },
     {
       id: 'hangar',
@@ -825,10 +843,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       icon: 'hangar',
       disabled: !opts.hangar.length,
       title: hangarLine(opts.hangar, me),
-      onClick: () => {
-        setHangarStart(null);
-        setPage('hangar');
-      },
+      onClick: () => navigate('hangar'),
     },
     {
       id: 'friends',
@@ -836,14 +851,14 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       icon: 'friends',
       badge: partyRes?.friendRequests ?? 0,
       title: friendsLine(partyRes),
-      onClick: () => setPage('friends'),
+      onClick: () => navigate('friends'),
     },
     {
       id: 'leaderboards',
       label: 'Rankings',
       icon: 'leaderboards',
       title: 'Ranked against everyone, or your friends',
-      onClick: () => setPage('leaderboards'),
+      onClick: () => navigate('leaderboards'),
     },
   ];
   if (import.meta.env.DEV) {
@@ -852,7 +867,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       label: 'Admin',
       icon: 'admin',
       title: 'Give yourself items, turn on cheats (dev server only)',
-      onClick: () => setPage('admin'),
+      onClick: () => navigate('admin'),
     });
   }
   const invites = partyRes?.invites.length ?? 0;
@@ -923,10 +938,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         className="lobby-profile-button"
         aria-label={`Profile: ${me.username}`}
         title="Your stats and raid history"
-        onClick={() => {
-          setProfileOf(null);
-          setPage('profile');
-        }}
+        onClick={() => navigate('profile')}
       >
         <LevelBadge xp={me.profile.xp} />
         <span className="lobby-who">{me.username}</span>
@@ -935,7 +947,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
         className="lobby-icon-button"
         aria-label={mailCount ? `Mail, ${mailCount} waiting` : 'Mail'}
         title="Messages from the game, and items it gives back"
-        onClick={() => setPage('mail')}
+        onClick={() => navigate('mail')}
       >
         <Icon name="mail" size={20} />
         {mailCount > 0 && <b className="lobby-badge">{mailCount > 99 ? '99+' : mailCount}</b>}
@@ -957,7 +969,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       items={opts.items}
       player={stash.player}
       worth={loadoutWorth}
-      onOpen={() => setPage('stash')}
+      onOpen={() => navigate('stash')}
     />
   );
 
@@ -1088,7 +1100,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
             me={me.username}
             onParty={setPartyRes}
             onNotice={setNotice}
-            onFriends={() => setPage('friends')}
+            onFriends={() => navigate('friends')}
           />
         </Drawer>
       )}
@@ -1165,6 +1177,8 @@ function StashPage({
   onSell,
   onList,
   startPage,
+  view,
+  reselect,
   go,
 }: {
   stash: StashState;
@@ -1182,6 +1196,10 @@ function StashPage({
   onList: (from: ItemRef, price: number, count: number, page: number) => Promise<void>;
   /** The page to show when the stash is (re)opened. */
   startPage: number;
+  /** Where the stash tells the menu its page and selection, for Back to bring them back. */
+  view: { current: StashView };
+  /** An item to open the panel of as the stash opens (Back to it); taken, then cleared. */
+  reselect: { current: ItemRef | null };
   /** Where an item's Usage and Source rows lead: a vendor's offer, the market on an item. */
   go: Pick<PlayerView, 'goVendor' | 'goMarket' | 'goItems'>;
 }): ReactNode {
@@ -1209,7 +1227,12 @@ function StashPage({
       for (const page of pages) sortGrid(items, page, 'type');
       if (JSON.stringify(pages) !== before) changed = true;
     }
-    if (changed) saver.changed();
+    if (changed) {
+      saver.changed();
+      // The sort moved things: the panel stays on the same item.
+      inv.followSelection();
+    }
+    report();
     go();
   };
   const close = (): void => leave(onBack);
@@ -1247,11 +1270,22 @@ function StashPage({
       stashOwner(Math.min(startPage, stash.profile.stash.length - 1)),
       bump,
     );
+    const back = reselect.current;
+    reselect.current = null;
+    if (back) ctrl.reselect(back);
     return ctrl;
     // onBack and onSell are new each render, but do the same: no need for a new controller.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stash, items, saver]);
   const shown = stashPageOf(inv.target ?? { kind: 'self' });
+  /** Tells the menu what's shown, for Back to this screen. */
+  const report = (): void => {
+    view.current = {
+      page: Math.max(0, stashPageOf(inv.target ?? { kind: 'self' })),
+      selected: inv.selling ? null : inv.selected,
+    };
+  };
+  report();
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (e.code === 'Escape') close();
@@ -1332,10 +1366,7 @@ function StashPage({
           className="stash-buy"
           title="More stash rows come with Stash module levels (Hangar)"
           aria-label="More stash rows: see the Stash module in the Hangar"
-          onClick={() => {
-            close();
-            onUpgradePage();
-          }}
+          onClick={() => leave(onUpgradePage)}
           style={{ order: 1 }}
         >
           +
@@ -1446,7 +1477,7 @@ export function showMainMenu(container: HTMLElement, opts: MenuOptions): Promise
     const root = createRoot(container);
     container.hidden = false;
     // The item details' Source compiles every raid's map: do it now, between frames.
-    warmItemOrigins();
+    warmItemHotspots();
     root.render(
       <Menu
         opts={opts}

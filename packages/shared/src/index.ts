@@ -314,15 +314,7 @@ export {
   type Target,
   type ToGround,
 } from './sim/looting';
-export {
-  hasSource,
-  itemUsage,
-  sourceIndex,
-  type HangarContent,
-  type ItemSource,
-  type ItemUsage,
-  type SourceContent,
-} from './content/item-sources';
+export { itemUsage, type HangarContent, type ItemUsage } from './content/item-sources';
 export {
   HOTSPOT_RARITY,
   hotspotIndex,

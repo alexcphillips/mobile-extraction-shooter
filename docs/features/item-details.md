@@ -7,7 +7,7 @@ The panel that opens on an item anywhere: stash, gear, raid loot, vendors and th
 ### The shell
 - One panel component for every item type. Each type plugs in a section that gives its buttons, what each opens and its rows below the buttons. The shell (top block, button grid, Sell modal, flavor text) is shared.
 - **In the inventory it's a narrow window, moved by its title row** like a bag's window *(user's call)*, not a sheet over the whole gear side: the grids beside and under it stay in view. It keeps where it was last put. Placement rules are in [ui.md](../ui.md).
-- A type without its own section yet keeps the old rows inside the new shell, so nothing gets worse before its turn.
+- **Every item type has its own section; there is no fallback to an older style of panel** *(user's call)*. The type switch is exhaustive, so a new item type doesn't compile until it gets a section, and a test opens every item in content.
 - The top block holds the name, the favorite star, the item's picture whole across the panel at its own proportions (a gun shows end to end, never squeezed into cells), with the size grid in its bottom right corner, then the market price, the loot category and the weight *(user's call)*. The size grid is a small drawing, a key rather than a picture: a dark gray grid at least six wide and four tall, which grows only for an item bigger than that, with the cells the item covers in light gray.
 - Below the top block: the button grid, then the type's own rows, then flavor text.
 - The button grid is two columns of thin rectangular buttons, each with an icon, spanning the panel's width inside its padding. It sticks to the top of the panel once a scroll would carry it past. A button that can't act right now is grayed out and says why. A button that never works in a raid (Sell, Equip, Swap, Unequip, a gun's Ammo) is hidden there, and so are links that leave the raid (to the market or a vendor).
@@ -16,7 +16,6 @@ The panel that opens on an item anywhere: stash, gear, raid loot, vendors and th
 
 ### How it's built
 - The panel lives in one folder: the shell, a pieces folder with one file per shared piece, and a types folder with one file per item type. Only pieces carry markup and styles; a type file only chooses and orders pieces and feeds them data. A test fails if a type file adds a class name or styles of its own, so a change to a piece reaches every panel that uses it.
-- Types without their own section yet draw today's rows from one legacy file outside the types folder, the test's only exception; each type's session moves its rows out and the last deletes it.
 - Pieces take their colors, type and spacing only from ui.md's tokens and roles, never their own values.
 - Rules more than one panel uses (what Equip or Swap takes off, what a repair is offered on, what a level tip says, whether a button shows in a raid) are one function each, in shared code where the server needs them too, never worked out again in a panel.
 - Each type's own rules live in its child doc under `item-details/`.
@@ -25,6 +24,18 @@ The panel that opens on an item anywhere: stash, gear, raid loot, vendors and th
 ### Material items
 - Material items are loot with a category: the hangar and barter inputs. Keys, quest items and money are not, and get no Usage.
 - Their buttons are Sell, Source and Usage, and Split when the item stacks (else an empty slot).
+
+### Small types
+Types too small for a child doc. Each has Source (market and vendors; hotspot maps only for keys) except money and quest items, and Drop in a raid.
+- **Grenades**: Sell, Source, Split when it stacks. A frag's damage with its penetration tip, armor damage, blast radius, bleeding; a smoke's cloud as an effect row. Then fuse and how far it's heard.
+- **Melee**: Sell, Source. Damage with its penetration tip, armor damage, bleeding, swing time, reach.
+- **Keys**: Sell, Source with hotspot maps, as a material's: finding a key is the point of looking it up. Uses left over the bar, or that it never wears out. No Usage: a key isn't a material.
+- **Headsets**: Sell, Source. Hearing as a gain effect row.
+- **Visors and night vision carried loose**: Sell, Source, Repair on a visor. A visor's durability, protection with its tip, what it covers, what it fits and what it does to the view; goggles' fit, brightness and tubes. Fitted to a helmet they show in its mount ([armor.md](item-details/armor.md)).
+- **Quest items**: no Sell or Source. One line a quest that wants it, with what it asks.
+- **Money**: Split only. What the stack is worth, with a tip that it's paid in full on the way out.
+- **Loot without a category**: as a material item but without Usage.
+- **The vault** uses the bags section (its slots and layout).
 
 ### Sell
 - Sell shows only out of raid.

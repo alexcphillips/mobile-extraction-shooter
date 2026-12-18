@@ -147,6 +147,7 @@ export function ItemDetails({
     );
   const card = (
     <div
+      ref={panel ? dock.ref : undefined}
       className={`item-details${panel ? ' docked' : ''}${panel && dock.right ? ' is-right' : ''}`}
       role="dialog"
       aria-label={def.name}

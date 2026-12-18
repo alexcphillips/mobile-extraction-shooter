@@ -72,83 +72,9 @@ body.inv-dragging .item-details.docked {
   visibility: hidden;
 }
 
-.item-details.docked .item-details-stats,
-.item-details.docked .item-details-more {
-  padding: 0 10px;
-}
-
-.item-details.docked .item-details-stats {
-  grid-template-columns: 1fr;
-}
-
 .item-details.docked .item-details-actions {
   padding: 6px 8px;
   background: var(--panel);
-}
-
-.item-details-more {
-  padding: 0 12px;
-}
-
-/* Section heads (ui.md, Type scale): uppercase, tracked, as a panel's. */
-.item-details-more h3 {
-  margin: 12px 0 4px;
-  color: var(--text-soft);
-  font-size: var(--fs-label);
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.item-details-more p {
-  margin: 0 0 2px;
-}
-
-.item-details-list {
-  margin: 0;
-}
-
-.item-details-list div {
-  display: flex;
-  gap: 8px;
-  padding: 2px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.item-details-list dt {
-  flex: none;
-  width: 92px;
-  color: var(--muted);
-}
-
-.item-details-list dd {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-}
-
-.item-details-info {
-  padding: 0 12px;
-}
-
-.item-details-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 2px 12px;
-  margin: 8px 0 0;
-  padding: 0 12px;
-}
-
-.item-details-stats div {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 2px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.item-details-stats dt {
-  color: var(--muted);
 }
 
 /* A gun's 0–100 scores (ergonomics, accuracy): a short bar before the number. */
@@ -216,49 +142,6 @@ body.inv-dragging .item-details.docked {
   font-style: normal;
   font-size: var(--fs-label);
   white-space: nowrap;
-}
-
-/* Handling's parts, under its bar. */
-.item-details-stats div.sub dt {
-  padding-left: 12px;
-  font-size: 0.92em;
-}
-
-.item-details-stats dd {
-  margin: 0;
-  text-align: right;
-}
-
-.item-details-value {
-  margin-top: 8px;
-}
-
-.item-details-info > :first-child {
-  margin-top: 0;
-}
-
-.item-details-total {
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--fs-body);
-}
-
-.item-details-total b {
-  font-weight: 700;
-}
-
-.item-details-parts {
-  margin: 2px 0 0;
-  padding: 0 0 0 10px;
-  list-style: none;
-  color: var(--muted);
-  font-size: var(--fs-meta);
-}
-
-.item-details-parts li {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 .item-details-actions {

@@ -63,11 +63,9 @@ import {
   type SoundDef,
   type StartingKitDef,
   type VendorDef,
-  sourceIndex,
   hotspotIndex,
   type Hotspot,
   type HotspotMap,
-  type ItemSource,
   objectiveMap,
   objectiveMarkers,
   objectiveZones,
@@ -240,31 +238,6 @@ function raidMaps(): HotspotMap[] {
     .filter((r) => !r.offline && !r.dev)
     .map((r) => ({ id: r.map, name: r.name, ...(compiledMarkers.get(r.map) ?? loadMap(r.map)) }));
 }
-let origins: ReadonlyMap<string, ItemSource> | undefined;
-
-/**
- * Where every item comes from (UX-2, 2026-11-08), worked out from content and every raid's
- * map, for the item details. Compiling a map takes a moment (Northpoint about 40 ms on a
- * Mac), so warmItemOrigins does it in idle time first; this does what's left at once.
- */
-export function itemOrigins(): ReadonlyMap<string, ItemSource> {
-  if (!origins) {
-    const e = loadEnemies();
-    origins = sourceIndex({
-      items: loadItems(),
-      lootTables: loadLootTables(),
-      lootContainers: loadLootContainers(),
-      lootBlends: loadLootBlends(),
-      enemies: e.types,
-      loadouts: e.loadouts,
-      vendors: loadVendors().values(),
-      quests: [...loadQuests().values()],
-      maps: raidMaps(),
-    });
-  }
-  return origins;
-}
-
 /**
  * Each item's hotspot maps (features/item-details/usage-and-source.md → Source): the
  * finds a raid on each map holds, most first, and the area holding the most.
@@ -280,17 +253,20 @@ export function itemHotspots(): ReadonlyMap<string, Hotspot[]> {
   return hotspots;
 }
 
-/** Compiles the raids' maps for itemOrigins one at a time, between frames, then builds it. */
-export function warmItemOrigins(): void {
-  if (origins) return;
+/**
+ * Compiles the raids' maps for itemHotspots one at a time, between frames, then builds it,
+ * so opening an item's Source panel doesn't wait on them (compiling a map takes a moment).
+ */
+export function warmItemHotspots(): void {
+  if (hotspots) return;
   raids ??= loadById(RAID_FORMAT, raidFiles);
   const online = [...raids.values()].filter((r) => !r.offline && !r.dev);
   const left = [...new Set(online.map((r) => r.map))].filter((m) => !compiledMarkers.has(m));
   const step = (): void => {
-    if (origins) return;
+    if (hotspots) return;
     const next = left.shift();
     if (next === undefined) {
-      itemOrigins();
+      itemHotspots();
       return;
     }
     if (!compiledMarkers.has(next)) loadMap(next);

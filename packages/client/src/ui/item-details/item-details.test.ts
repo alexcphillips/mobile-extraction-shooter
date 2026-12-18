@@ -1,8 +1,9 @@
-import type { AttachmentDef } from '@mes/shared';
+import { createItem, type AttachmentDef } from '@mes/shared';
 import { describe, expect, it } from 'vitest';
-import { loadItems } from '../../content';
+import { loadItems, loadQuests } from '../../content';
 import { buttonShows, gridButtons } from './buttons';
-import type { PanelButton } from './section';
+import type { PanelButton, PanelContext } from './section';
+import { sectionFor } from './types';
 import { effects, fitsText } from './types/attachment';
 import { medEffects } from './types/med';
 import { efficiencyTip, repairEffects, repairParts } from './types/repair';
@@ -44,6 +45,36 @@ describe('item panel type files', () => {
     expect(OWN_MARKUP.test('<Thing style={{ color: "red" }} />')).toBe(true);
     expect(OWN_MARKUP.test('return <div>')).toBe(true);
     expect(OWN_MARKUP.test('<FactList lines={lines} />')).toBe(false);
+  });
+});
+
+/** Every file in the panel's folder, so a removed one can't come back unnoticed. */
+const panelFiles = Object.keys(import.meta.glob(['./*.ts', './*.tsx']));
+
+describe('every item type has its own section', () => {
+  const items = loadItems();
+  const quests = [...loadQuests().values()];
+
+  it('keeps no legacy rows file', () => {
+    expect(panelFiles.filter((f) => /legacy/i.test(f))).toEqual([]);
+  });
+
+  it.each([...items.keys()])('%s gets a type section with buttons', (id) => {
+    const def = items.get(id)!;
+    const ctx: PanelContext = {
+      items,
+      item: createItem(items, id),
+      def,
+      quests,
+      inRaid: false,
+      own: undefined,
+      player: undefined,
+      view: null,
+      open: () => {},
+      close: () => {},
+      show: () => {},
+    };
+    expect(() => sectionFor(ctx)).not.toThrow();
   });
 });
 

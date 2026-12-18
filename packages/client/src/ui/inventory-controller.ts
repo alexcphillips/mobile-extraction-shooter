@@ -423,6 +423,17 @@ export class InventoryController implements DragHost {
   }
 
   /**
+   * Selects an item again on coming back to the screen (Back), without a redraw: only if
+   * the same kind of item is still where it was, so nothing else gets picked.
+   */
+  reselect(ref: ItemRef): void {
+    const found = this.find(ref);
+    if (!found || found.item.item !== ref.item) return;
+    this.selected = ref;
+    this.selectedItem = found.item;
+  }
+
+  /**
    * Keeps the selection on the same item after a tick moved it to another index (an
    * attachment taken out of the grid the gun is in), or drops it if it's gone.
    */

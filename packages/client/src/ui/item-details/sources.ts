@@ -2,7 +2,6 @@ import {
   barterCost,
   buyPrice,
   createItem,
-  hasSource,
   isMoney,
   itemDef,
   itemUsage,
@@ -17,62 +16,12 @@ import {
   type QuestDef,
   type VendorDef,
 } from '@mes/shared';
-import { hangarContent, itemHotspots, itemOrigins, loadVendors } from '../../content';
+import { hangarContent, itemHotspots, loadVendors } from '../../content';
 import { itemPortrait } from '../../render/item-portrait';
-import { ROMAN } from '../kit/parts';
 import { colorOf } from '../levels';
 
-/*
- * Where an item comes from and what wants it, as label and text lines for the Source and
- * Usage panels of types that keep today's rows (legacy.tsx).
- */
-
-/** At most this many container kinds are named; the rest are counted. */
-const MOST_CONTAINERS = 6;
-
+/** A label and its text (a quest and what it asks). */
 export type Line = [label: string, text: string];
-
-/** Containers, loose spots, enemies, vendors and quests that give the item. */
-export function sourceLines(id: string): Line[] {
-  const s = itemOrigins().get(id);
-  if (!hasSource(s)) return [];
-  const lines: Line[] = [];
-  if (s.containers.length) {
-    const named = s.containers.slice(0, MOST_CONTAINERS).join(', ');
-    const more = s.containers.length - MOST_CONTAINERS;
-    lines.push(['Containers', more > 0 ? `${named} and ${more} more` : named]);
-  }
-  if (s.loose.length) lines.push(['Lying loose', s.loose.join(', ')]);
-  if (s.enemies.length) lines.push(['On enemies', s.enemies.join(', ')]);
-  const sold = s.vendors.filter((v) => !v.barter);
-  const traded = s.vendors.filter((v) => v.barter);
-  if (sold.length)
-    lines.push(['Sold by', sold.map((v) => `${v.vendor} ${ROMAN[v.level]}`).join(', ')]);
-  if (traded.length)
-    lines.push(['Barter at', traded.map((v) => `${v.vendor} ${ROMAN[v.level]}`).join(', ')]);
-  if (s.rewards.length) lines.push(['Quest reward', s.rewards.join(', ')]);
-  for (const q of s.questSpots) lines.push(['Quest spot', `${q.map} (${q.quest})`]);
-  return lines;
-}
-
-/** The hangar upgrades, barters and quests that take the item. */
-export function usageLines(items: ItemDb, quests: readonly QuestDef[], id: string): Line[] {
-  const uses = itemUsage(quests, id, hangarContent(), loadVendors().values());
-  return [
-    ...uses.upgrades.map(({ module, levels }): Line => [
-      module,
-      `upgrade: ${levels.map((l) => `${l.count} for ${ROMAN[l.level]}`).join(', ')}`,
-    ]),
-    ...uses.barters.map((b): Line => [
-      `${b.vendor} ${ROMAN[b.level]}`,
-      `${b.count} for ${itemDef(items, b.item).name}`,
-    ]),
-    ...uses.quests.map(({ quest, objective }): Line => [
-      quest.name,
-      objectiveText(items, objective),
-    ]),
-  ];
-}
 
 /*
  * ID-3: the Usage and Source panels' content (features/item-details/usage-and-source.md),
@@ -127,7 +76,7 @@ export interface SourceView {
   market: boolean;
   vendors: { key: string; vendor: string; level: number; locked: boolean; price: number }[];
   barters: BarterView[];
-  /** Material items only. */
+  /** Material items and keys only. */
   hotspots: Hotspot[];
 }
 
@@ -215,7 +164,8 @@ export function usageOf(
 export function sourceOf(
   items: ItemDb,
   id: string,
-  material: boolean,
+  /** Material items and keys: where on the maps to find it. */
+  hotspots: boolean,
   player: PlayerView | undefined,
 ): SourceView {
   const def = itemDef(items, id);
@@ -223,7 +173,7 @@ export function sourceOf(
     market: def.type !== 'quest' && !isMoney(items, id),
     vendors: [],
     barters: [],
-    hotspots: material ? (itemHotspots().get(id) ?? []) : [],
+    hotspots: hotspots ? (itemHotspots().get(id) ?? []) : [],
   };
   for (const v of loadVendors().values()) {
     if (!known(v, player)) continue;
