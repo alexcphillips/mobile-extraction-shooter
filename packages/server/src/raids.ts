@@ -31,7 +31,7 @@ import { loadEnemies, loadItems, loadQuests, mapExits, raidDef } from './content
 import { body, fail, isObject } from './errors';
 import { AT_VERSION, playedToday, profileResponse, writeProfile } from './profiles';
 import { closedRaids } from './raid-switches';
-import { gearWorth } from './worth';
+import { gainedWorth, gearWorth } from './worth';
 
 /*
  * Starting and ending raids (session 12). A raid in the browser reports its own result
@@ -128,7 +128,8 @@ function parsePerf(raw: unknown): RaidPerf | undefined {
 /** A result's `net`, kept only if well-formed: the raid server's counts, and maybe the phone's. */
 function parseNet(raw: unknown): RaidNet | undefined {
   if (!isObject(raw)) return undefined;
-  const count = (n: unknown): n is number => Number.isInteger(n) && (n as number) >= 0 && (n as number) <= 1e7;
+  const count = (n: unknown): n is number =>
+    Number.isInteger(n) && (n as number) >= 0 && (n as number) <= 1e7;
   const { dropped, held, merged, corrections, pulled, snaps } = raw;
   if (!count(dropped) || !count(held) || !count(merged)) return undefined;
   const net: RaidNet = { dropped, held, merged };
@@ -232,7 +233,7 @@ export function endAsMissing(
   depositInto(current.profile, items);
   return db
     .prepare(
-      `UPDATE raids SET ended_at = ?, outcome = 'mia', worth_out = ?, found_out = ?
+      `UPDATE raids SET ended_at = ?, outcome = 'mia', worth_out = ?, found_out = ?, gained = 0
        WHERE id = ? AND ended_at IS NULL AND ${AT_VERSION}`,
     )
     .bind(now, out, found, current.raid!.id, account, current.version);
@@ -385,6 +386,8 @@ async function endRaid(
   if (duration !== undefined && end.seconds > duration + RAIDS.slackSeconds)
     return ['invalid', `${end.seconds} s is longer than the raid`];
   if (end.kills > RAIDS.maxKills) return ['invalid', `${end.kills} kills is too many`];
+  if ((end.playerHeads ?? 0) > (end.players ?? 0))
+    return ['invalid', 'more players killed to the head than killed'];
   if ((end.detail?.length ?? 0) > RAIDS.maxDetail) return ['invalid', 'detail is too long'];
 
   const current = await profileResponse(db, account);
@@ -440,6 +443,8 @@ async function endRaid(
       gear,
       loadEnemies(),
     );
+  // What's new and found in raid, by kind against the gear as it went in (profile.gear).
+  const gained = gainedWorth(items, gear, profile.gear);
   profile.gear = gear;
   // What came out, before cash in it goes into the balance; a paid exit's fee comes off.
   const worthOut = gearWorth(items, gear) - (exit?.pay ?? 0);
@@ -457,10 +462,10 @@ async function endRaid(
   const results = await db.batch([
     db
       .prepare(
-        `UPDATE raids SET ended_at = ?, outcome = ?, result = ?, worth_out = ?, found_out = ?
+        `UPDATE raids SET ended_at = ?, outcome = ?, result = ?, worth_out = ?, found_out = ?, gained = ?
          WHERE id = ? AND ended_at IS NULL AND ${AT_VERSION}`,
       )
-      .bind(Date.now(), end.how, result, worthOut, foundOut, id, account, version),
+      .bind(Date.now(), end.how, result, worthOut, foundOut, gained, id, account, version),
     writeProfile(db, account, version, profile, 'raid-end'),
   ]);
   if (!results.at(-1)?.meta.changes) return ['stale'];

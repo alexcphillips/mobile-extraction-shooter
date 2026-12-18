@@ -71,3 +71,12 @@
 #uikit > .raid.boards > .boards-layout {
   flex: 1 1 auto;
 }
+
+/* The profile mock (?page=profile) fills the window too. */
+#uikit > .raid.profile {
+  overflow: hidden;
+}
+
+#uikit > .raid.profile > .profile-layout {
+  flex: 1 1 auto;
+}

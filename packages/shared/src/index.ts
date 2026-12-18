@@ -1023,6 +1023,7 @@ export { RaidSync, type PlayerTick } from './net/raid-sync';
 export { SIM_KEYS, prepMap } from './content/sim-map';
 export {
   RaidLoop,
+  NO_KILLER,
   INPUTS_PER_MESSAGE,
   GRACE_TICKS,
   type RaidCheckpoint,
@@ -1192,6 +1193,13 @@ export {
   type BoardYou,
   type MyRanksResponse,
 } from './leaderboards';
+export {
+  RECORD_PAGE,
+  type RecordOutcome,
+  type RecordRaid,
+  type RecordRaidsResponse,
+  type RecordStats,
+} from './record';
 export {
   deleteMail,
   hasAttachments,

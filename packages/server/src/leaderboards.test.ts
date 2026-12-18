@@ -103,6 +103,25 @@ describe('leaderboards', () => {
     expect(kills.you).toEqual({ listed: false, raids: 4, minRaids: 0 });
   });
 
+  it('counts AI PMCs with players as PMC kills, from raids before the change too', async () => {
+    const env = testEnv();
+    const p = await players(env, 'ana', 'bob');
+    const now = Date.now();
+    await raids(
+      env,
+      p.get('ana')!.id,
+      [{ how: 'extracted', players: 1, killed: ['pmc', 'pmc', 'scav'] }],
+      now,
+    );
+    await raids(env, p.get('bob')!.id, [{ how: 'killed', killed: ['pmc'] }], now);
+    const kills = await board(p.get('bob')!.client, 'kills');
+    expect(kills.rows.map((r) => [r.rank, r.username, r.value])).toEqual([
+      [1, 'ana', 3],
+      [2, 'bob', 1],
+    ]);
+    expect(kills.you).toMatchObject({ listed: true, row: { rank: 2, value: 1 } });
+  });
+
   it('ranks money as it stands now, dropping you as you spend, over all time', async () => {
     const env = testEnv();
     const p = await players(env, 'ana', 'bob', 'cyd');

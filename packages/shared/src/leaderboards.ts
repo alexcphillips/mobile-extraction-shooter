@@ -88,8 +88,8 @@ export const BOARD_TOP = 50;
 export const BOARDS: readonly BoardDef[] = [
   {
     id: 'kills',
-    title: 'Player kills',
-    about: 'Players killed, your own party not counted',
+    title: 'PMC kills',
+    about: 'PMCs killed, players and AI, your own party not counted',
     format: 'count',
     minRaids: 0,
   },

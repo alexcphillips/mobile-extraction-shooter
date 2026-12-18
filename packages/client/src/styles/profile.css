@@ -1,0 +1,77 @@
+/* The profile page (ui/profile-page.tsx): your stats beside your raid history. */
+
+/* Two kit panels side by side, as the rankings: the history takes the width. */
+.profile-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+}
+
+.profile-layout > .profile-stats {
+  flex: 0 1 300px;
+}
+
+.profile-layout > .profile-raids {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+  .profile-layout {
+    gap: 6px;
+  }
+
+  .profile-layout > .profile-stats {
+    flex-basis: 240px;
+  }
+
+  .profile-layout > .profile-raids {
+    flex-basis: 300px;
+  }
+}
+
+.profile ul,
+.profile ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile .ui-row-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* How a raid ended: got out in gain, a death in danger (a loss), missing in the text color. */
+.profile-outcome.is-extracted {
+  color: var(--gain);
+}
+
+.profile-outcome.is-killed {
+  color: var(--danger);
+}
+
+.profile-more {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.profile-none {
+  color: var(--muted);
+}
+
+.profile-note {
+  padding: 8px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+/* A phone held sideways: tighter rows, so more raids fit. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .profile .ui-row {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}

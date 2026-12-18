@@ -46,6 +46,8 @@ import {
 } from 'react';
 import type { PlayerView } from './item-details';
 import { LevelBadge } from './level-badge';
+import { ProfilePage } from './profile-page';
+import { fetchRecord, fetchRecordRaids } from '../record';
 import { formatMoney } from './money';
 import { createRoot } from 'react-dom/client';
 import { AccountError, call } from '../account';
@@ -169,7 +171,8 @@ type Page =
   | 'hangar'
   | 'admin'
   | 'friends'
-  | 'leaderboards';
+  | 'leaderboards'
+  | 'profile';
 
 /** What you're wearing, for the stash button's tooltip: guns and armor by name. */
 const SHOWN: readonly GearSlot[] = ['primary1', 'primary2', 'sidearm', 'helmet', 'bodyArmor'];
@@ -660,6 +663,18 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
       />
     );
   }
+  if (page === 'profile') {
+    return (
+      <ProfilePage
+        username={me.username}
+        xp={me.profile.xp}
+        load={fetchRecord}
+        loadRaids={fetchRecordRaids}
+        onBack={() => setPage('menu')}
+        bar={bar}
+      />
+    );
+  }
   if (page === 'admin' && import.meta.env.DEV) {
     return (
       <AdminPage
@@ -898,8 +913,15 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
           {formatMoney(me.profile.money)}
         </span>
       }
-      <LevelBadge xp={me.profile.xp} />
-      <span className="lobby-who">{me.username}</span>
+      <button
+        className="lobby-profile-button"
+        aria-label={`Profile: ${me.username}`}
+        title="Your stats and raid history"
+        onClick={() => setPage('profile')}
+      >
+        <LevelBadge xp={me.profile.xp} />
+        <span className="lobby-who">{me.username}</span>
+      </button>
       <button
         className="lobby-icon-button"
         aria-label={mailCount ? `Mail, ${mailCount} waiting` : 'Mail'}

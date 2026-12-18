@@ -10,7 +10,7 @@ import {
 
 /*
  * Made-up players on the boards that ship, for the leaderboards page on the proving page,
- * one case the page must show on each: you far down the list (pinned in the foot, Player
+ * one case the page must show on each: you far down the list (pinned in the foot, PMC
  * kills), you in the top rows (Money), and a tabbed board where
  * you're not on it (Boss kills), one of whose tabs has no one on it (Jug).
  */

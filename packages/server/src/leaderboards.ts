@@ -25,16 +25,26 @@ import { profileWorth } from './worth';
  * board in shared BOARDS without scoring here can't be asked for. Every board is over all
  * time: the tables' rows have period 'all' and starts 0 (migrations/0015_boards_all_time.sql).
  *
- * Binds: ?1 you, ?2 a tabbed board's enemy ids (JSON).
+ * Binds: ?1 you, ?2 the enemy ids a board counts (JSON): the PMC kills board's AI PMCs, a
+ * tabbed board's tab.
  */
 
 /** A board's players: account_id, username, raids (for the row's meta) and v, the value. */
 type Scoring = (def: BoardDef) => string;
 
 const SCORING: Record<string, Scoring> = {
-  kills: (def) => `SELECT s.account_id, a.username, s.raids, s.kills AS v
-    FROM board_stats s JOIN accounts a ON a.id = s.account_id
-    WHERE s.period = 'all' AND s.kills > 0 AND s.raids >= ${def.minRaids}`,
+  // Players killed outside the party, plus AI PMCs (the user's call): an AI PMC fights like
+  // one, so a kill that didn't count would look broken. enemy_kills holds every AI kill from
+  // before, so past raids count too.
+  kills: (def) => `SELECT * FROM (
+      SELECT s.account_id, a.username, s.raids, s.kills + coalesce((
+          SELECT sum(e.kills) FROM enemy_kills e
+          WHERE e.account_id = s.account_id AND e.period = 'all'
+            AND e.enemy IN (SELECT value FROM json_each(?2))
+        ), 0) AS v
+      FROM board_stats s JOIN accounts a ON a.id = s.account_id
+      WHERE s.period = 'all' AND s.raids >= ${def.minRaids}
+    ) WHERE v > 0`,
   // What you have now.
   money: (def) => `SELECT p.account_id, a.username, coalesce(s.raids, 0) AS raids, p.worth AS v
     FROM profiles p JOIN accounts a ON a.id = p.account_id
@@ -63,6 +73,10 @@ export function bossTabs(): BoardTab[] {
     ...bosses.map((e) => ({ id: e.id, title: e.name })),
   ];
 }
+
+/** The AI PMCs: enemies of the pmc faction, counted with players as PMC kills. */
+export const pmcEnemies = (): string[] =>
+  [...loadEnemies().values()].filter((e) => e.faction === 'pmc').map((e) => e.id);
 
 /** The enemy ids a tab counts. */
 function tabEnemies(tabs: BoardTab[], tab: string): string[] {
@@ -169,6 +183,8 @@ interface Asked {
   scoring: Scoring;
   tabs?: BoardTab[];
   tab?: string;
+  /** The enemy ids it counts, bound as ?2. */
+  enemies?: string[];
 }
 
 /** A board's rows, ranked for you, after anything it needs brought up to date. */
@@ -176,7 +192,7 @@ async function rank(db: D1Database, a: Asked, scope: BoardScope, me: string) {
   if (a.def.id === 'money') await fillWorth(db);
   const binds: unknown[] = [me];
   // ?2 only where it's used: D1 refuses more binds than the SQL has.
-  if (a.tabs && a.tab) binds.push(JSON.stringify(tabEnemies(a.tabs, a.tab)));
+  if (a.enemies) binds.push(JSON.stringify(a.enemies));
   const { results } = await db
     .prepare(rankedSql(a.def, a.scoring, scope))
     .bind(...binds)
@@ -188,11 +204,12 @@ async function rank(db: D1Database, a: Asked, scope: BoardScope, me: string) {
 /** A board as asked, and its tab (the first by default). */
 function ask(def: BoardDef, tab?: string): Asked | string {
   const scoring = SCORING[def.id]!;
+  if (def.id === 'kills') return { def, scoring, enemies: pmcEnemies() };
   if (!def.tabbed) return { def, scoring };
   const tabs = bossTabs();
   const t = tab ?? BOARD_TAB_ALL;
   if (!tabs.some((x) => x.id === t)) return `no tab "${t}" on ${def.id}`;
-  return { def, scoring, tabs, tab: t };
+  return { def, scoring, tabs, tab: t, enemies: tabEnemies(tabs, t) };
 }
 
 export const leaderboards = new Hono<AppEnv>();

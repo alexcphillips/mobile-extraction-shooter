@@ -115,7 +115,8 @@
 
 .lobby .lobby-mode-button,
 .lobby .lobby-chip,
-.lobby .lobby-icon-button {
+.lobby .lobby-icon-button,
+.lobby .lobby-profile-button {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -192,6 +193,18 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
+}
+
+/* Your level and name, one button to the profile page; pressed darkens, as the kit's buttons. */
+.lobby .lobby-profile-button {
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 10px 0 6px;
+  color: var(--text);
+}
+
+.lobby .lobby-profile-button:active {
+  background: var(--well);
 }
 
 /* The PMC level (2026-11-11): a badge with a bar to the next level under it. */

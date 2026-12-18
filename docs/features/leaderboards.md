@@ -5,7 +5,7 @@ Ranked boards of players, the Rankings page off the main menu: something to meas
 ## Rules
 
 ### The boards
-- **Player kills** (count): players killed outside your own party, as the raid server counted them. A party member you kill doesn't count, and AI never does.
+- **PMC kills** (count): players killed outside your own party, plus AI PMCs, as the raid server counted them. A party member you kill doesn't count, nor do scavs or bosses.
 - **Money** (money): what you have now: your balance, plus everything you own (stash, gear, pockets, the secure container, the quest pouch, what's in bags, on guns, and fitted into armor and helmets) at what a vendor pays, never market prices. It goes down as you spend. Items listed on the market, and sales not yet collected, don't count until they come back.
 - **Boss kills** (count), with a tab per boss and an "All bosses" tab first: bosses are content's boss-faction enemies that aren't another's guards (a boss's crew doesn't count as a boss). The boards list ranks you by the first tab.
 - A raid counts once, when its end is written: survived, killed or missing in action. A wipe's close of an open raid isn't a raid played, and a wiped player starts the boards over.
@@ -28,13 +28,14 @@ Ranked boards of players, the Rankings page off the main menu: something to meas
 - **Boards are defined in shared code, not content** *(user's call)*: each board needs its own scoring on the server, so a board can't exist without code. A board is an id, a title, a one-line description of what it counts, a format (money, ratio, count or percent), a minimum of raids, and whether it's split by tabs.
 - **The server sends the top rows plus your row** (`BOARD_TOP`), never the whole board; your rank on every board is a separate call for the boards list *(user's call)*.
 - **One-line rows on touch** *(user's call)*: two-line rows left only three rows on a phone held sideways under the chips.
-- **Player kills, Money and Boss kills** *(user's call)*. Money is net worth at vendor prices, by the user's choice over the risks raised: it can be fed from alt accounts through the market; and it shows strangers who's worth hunting.
+- **PMC kills, Money and Boss kills** *(user's call)*. Money is net worth at vendor prices, by the user's choice over the risks raised: it can be fed from alt accounts through the market; and it shows strangers who's worth hunting.
 - **Named Rankings in the game**: "Leaderboards" didn't fit the main menu's button on a phone.
 - **Ranks are read from tables kept as things change, never from raids or profiles:**
   - `board_stats` (raids and player kills) and `enemy_kills` (AI killed, by type) hold one all-time row per player. A trigger on the raids table fills them as an end is written, so every way a raid ends counts the same and no route can forget to. Every enemy type is kept, so which ones are bosses stays in content.
   - `profiles.worth` is written with the profile. A write that doesn't set it (the market, a wipe, the admin board) clears it through a trigger, and the money board works out cleared worths when it's read, so it never ranks a stale value.
   - The top rows and yours come from one ranked query.
-- **Player kills count only from results that carry them** (`players`); boss kills count from every recorded result.
+- **AI PMCs count as PMC kills** *(user's call)*: they dress, fight and loot like players and are hard to kill, so a kill that didn't count would look broken; and the game already tells them apart after a death (an AI PMC is named "PMC", a player by username), so counting them hides nothing. The board measures who's dangerous in a raid, not PvP alone. The same count is the profile page's.
+- **PMC kills read both tables:** players from `board_stats.kills` (only results that carry `players` count), AI PMCs from `enemy_kills` for the pmc faction's enemies, so raids from before the change counted at once; boss kills count from every recorded result.
 - **Worth is vendor sell value, item by item** (`sellPrice`): a gun's attachments and rounds and a helmet's visor or goggles each count at their own wear, the same as selling them.
 - **Risks left open:** Money's market funneling and its hunting signal (above).
 

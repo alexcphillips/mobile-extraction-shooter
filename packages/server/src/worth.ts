@@ -82,3 +82,43 @@ export function itemCounts(p: Profile): Map<string, number> {
   for (const i of everyItem(p)) out.set(i.item, (out.get(i.item) ?? 0) + i.count);
   return out;
 }
+
+/** Every item in a list and inside it (bags' contents), each once. */
+function allItems(list: readonly (Item | null | undefined)[], out: Item[] = []): Item[] {
+  for (const item of list) {
+    if (!item) continue;
+    out.push(item);
+    allItems(inGrid(item.grid), out);
+  }
+  return out;
+}
+
+/** Every item worn and carried, the knife aside, and what's inside them. */
+const gearAll = (g: Gear): Item[] =>
+  allItems([
+    ...GEAR_SLOTS.filter((s) => s !== 'knife').map((s) => g[s]),
+    ...inGrid(g.pockets),
+    ...inGrid(g.vault),
+  ]);
+
+/**
+ * What a raid brought out new and found in raid (raids.gained, the profile page's value),
+ * at what a vendor pays: found items in `out` beyond the found items of each kind that went
+ * in (`before`, the gear as it went in), counted as limitFoundTo counts them. A found item
+ * taken back in comes out found again, so the gear's found worth alone would count it twice.
+ */
+export function gainedWorth(items: ItemDb, out: Gear, before: Gear): number {
+  const budget = new Map<string, number>();
+  for (const item of gearAll(before))
+    if (item.found) budget.set(item.item, (budget.get(item.item) ?? 0) + item.count);
+  let n = 0;
+  for (const item of gearAll(out)) {
+    if (!item.found || !items.has(item.item)) continue;
+    const left = budget.get(item.item) ?? 0;
+    const used = Math.min(left, item.count);
+    budget.set(item.item, left - used);
+    if (used < item.count)
+      n += Math.round((sellPrice(items, item) * (item.count - used)) / item.count);
+  }
+  return n;
+}

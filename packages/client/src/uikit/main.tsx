@@ -23,6 +23,8 @@ import {
   TopBar,
 } from '../ui/kit';
 import { LeaderboardsPage } from '../ui/leaderboards-page';
+import { ProfilePage } from '../ui/profile-page';
+import { mockRecord, mockRecordRaids } from './profile-fixture';
 import { colorOf } from '../ui/levels';
 import { MOCK_BOARDS, mockLoad, mockMine } from './boards-fixture';
 import './uikit.css';
@@ -311,7 +313,8 @@ function Proof(): ReactNode {
   );
 }
 
-// ?page=leaderboards: the leaderboards page on made-up boards (UI-12's mock).
+// ?page=leaderboards: the leaderboards page on made-up boards (UI-12's mock); ?page=profile:
+// the profile page on a made-up record.
 const page = new URLSearchParams(location.search).get('page');
 createRoot(document.getElementById('uikit')!).render(
   page === 'leaderboards' ? (
@@ -319,6 +322,15 @@ createRoot(document.getElementById('uikit')!).render(
       boards={MOCK_BOARDS}
       load={mockLoad}
       loadMine={mockMine}
+      onBack={() => {}}
+      bar={{ money: 81_300, xp: 4_000, mail: 2, onLink: () => {} }}
+    />
+  ) : page === 'profile' ? (
+    <ProfilePage
+      username="harbor_rat"
+      xp={4_000}
+      load={mockRecord}
+      loadRaids={mockRecordRaids}
       onBack={() => {}}
       bar={{ money: 81_300, xp: 4_000, mail: 2, onLink: () => {} }}
     />

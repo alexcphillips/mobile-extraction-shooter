@@ -56,6 +56,9 @@ import { hypot } from '../math';
  * and quests come from the API, which read them from the database.
  */
 
+/** A death's detail when no one did it: the profile's history shows it as it is. */
+export const NO_KILLER = 'Bled out or fell';
+
 /** The content a raid runs on, as the raid server loads it. */
 export interface RaidContent {
   items: ItemDb;
@@ -716,7 +719,10 @@ export class RaidLoop {
           const enemy = sim.entities.find((x) => x.id === e.target)?.look?.type;
           if (enemy) killer.tally.killed.push(e.head ? { enemy, head: true } : { enemy });
           // A player killed, not one of the killer's own party: the rankings' player kills.
-          if (victim && victim.joiner.group !== killer.joiner.group) killer.tally.players++;
+          if (victim && victim.joiner.group !== killer.joiner.group) {
+            killer.tally.players++;
+            if (e.head) killer.tally.playerHeads++;
+          }
         }
         if (victim) this.finish(victim, 'killed', this.nameOf(e.by));
       } else if (e.type === 'search') {
@@ -733,7 +739,7 @@ export class RaidLoop {
   }
 
   private nameOf(id: EntityId): string {
-    if (id === 0) return 'Bled out or fell';
+    if (id === 0) return NO_KILLER;
     const s = this.byId.get(id);
     if (s) return s.joiner.name;
     const type = this.sim.entities.find((x) => x.id === id)?.look?.type;

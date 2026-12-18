@@ -175,6 +175,8 @@ export interface EndRaidRequest {
   killed?: RaidKillXp[];
   /** Of the kills, players outside their own party: the rankings' player kills. */
   players?: number;
+  /** Of those players, the ones killed with a shot to the head: the profile's headshot share. */
+  playerHeads?: number;
   /** Containers they searched first, for PMC XP. */
   searched?: number;
   /** Where they extracted, or what killed them. */
