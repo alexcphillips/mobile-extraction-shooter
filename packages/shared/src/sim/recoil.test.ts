@@ -210,7 +210,6 @@ describe('recoil attachment mods', () => {
     items.set('rifle', {
       ...carbine,
       id: 'rifle',
-      defaults: {},
       slots: ['muzzle'],
     } as typeof carbine);
     const brake = TEST_ITEMS.get('suppressor') as AttachmentDef;

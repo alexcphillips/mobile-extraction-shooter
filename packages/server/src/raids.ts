@@ -24,6 +24,7 @@ import {
   type ProfileResponse,
   type RaidKillXp,
   type ApiErrorCode,
+  unfitOwnMagazines,
 } from '@mes/shared';
 import type { AppEnv } from './auth';
 import type { Env } from './env';
@@ -421,6 +422,8 @@ async function endRaid(
   // A raid started before pistols left the primary slots, pockets were five slots or bags
   // had sections. The vault must come back the size it went in (no settling: that would
   // move a forged bigger vault's extra into the stash).
+  // A raid started while a gun's own magazine was an item in its slot (ID-10).
+  unfitOwnMagazines(gear);
   settleGuns(items, gear, profile.stash);
   settlePockets(items, gear, profile.stash);
   settleBags(items, gear, profile.stash);

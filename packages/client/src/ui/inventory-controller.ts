@@ -10,7 +10,6 @@ import {
   firesRound,
   mountsOn,
   fits,
-  builtIn,
   fitsSlot,
   gearConflict,
   ownerCharacter,
@@ -803,13 +802,13 @@ export class InventoryController implements DragHost {
 
   /**
    * Whether a dragged part would go on this gun now (attachments.md → Fitting by dragging):
-   * it fits, and the slot it goes in is free (or holds the gun's own magazine).
+   * it fits, and the slot it goes in is free (a gun's own magazine is part of it, ID-10).
    */
   gunTakes(src: DragSource, gun: ItemRef): boolean {
     const zone = this.gunZone(src, gun);
     if (zone?.kind !== 'part' || !this.canDrop(src, zone, 0, 0, false)) return false;
     const on = this.find(gun)?.item.attachments?.[zone.slot] ?? null;
-    return !on || builtIn(this.ctx.items, on);
+    return !on;
   }
 
   gunZone(src: DragSource, gun: ItemRef): DropZone | null {

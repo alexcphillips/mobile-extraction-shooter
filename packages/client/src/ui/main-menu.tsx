@@ -105,7 +105,7 @@ import { MarketPage, type MarketStart } from './market-page';
 import { DeployLoot } from './deploy-loot';
 import { HangarPage } from './hangar-page';
 import { MailPage } from './mail-page';
-import { TopBar, type PageBar } from './kit';
+import { TopBar, type PageBar, type QuickLink } from './kit';
 import { hangarLine } from './hangar-text';
 
 /** A raid the menu can start. */
@@ -285,6 +285,16 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
   };
   /** Back to the last screen, as it was left; the menu when there's none. */
   const goBack = (): void => showSpot(trail.current.pop() ?? MENU_SPOT);
+  /**
+   * A quick link switches tab (the user's call): it takes this screen's place rather than
+   * adding to the trail, so Back leaves the tabs for where you were before them. Switching
+   * to the screen Back would reach is Back, so it opens as you left it and isn't twice in the trail.
+   */
+  const switchTab = (to: QuickLink): void => {
+    if (to === page) return;
+    if (trail.current.at(-1)?.page === to) goBack();
+    else showSpot({ ...MENU_SPOT, page: to });
+  };
   const [raidId, setRaidId] = useState(
     () => opts.raids.find((r) => r.id === opts.raid)?.id ?? opts.raids[0]?.id,
   );
@@ -470,7 +480,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
     money: me.profile.money,
     xp: me.profile.xp,
     mail: mailWaiting(me.profile),
-    onLink: (to) => navigate(to),
+    onLink: switchTab,
   };
   /** An item's Usage and Source rows: to a vendor's offer, or to the market on the item. */
   const links: Pick<PlayerView, 'goVendor' | 'goMarket' | 'goItems'> = {

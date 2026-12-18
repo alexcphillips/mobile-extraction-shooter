@@ -153,7 +153,9 @@ export async function writeModel(file, model) {
   for (const k of Object.keys(model.mounts ?? {})) model.mounts[k] = v3(model.mounts[k]);
   const before = fs.readFileSync(file, 'utf8');
   const item = JSON.parse(before);
-  item.model = model;
+  // A gun's own magazine (ID-10) is written by mags.mjs into its model: kept unless given.
+  item.model =
+    item.model?.magazine && !model.magazine ? { ...model, magazine: item.model.magazine } : model;
   const options = (await prettier.resolveConfig(file)) ?? {};
   const after = await prettier.format(layout(item), { ...options, filepath: file });
   if (process.argv.includes('--dry'))

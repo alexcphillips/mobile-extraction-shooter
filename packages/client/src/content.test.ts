@@ -13,7 +13,7 @@ import {
   createRng,
   createWeaponStats,
   itemDef,
-  isFactory,
+  RETIRED_MAGAZINES,
   newProfile,
   PROFILE,
   STASH_MODULE,
@@ -103,8 +103,12 @@ describe('content', () => {
     expect(loadItems().size).toBeGreaterThan(0);
   });
 
-  it("a gun's own magazine is never an item: no loot table, vendor, kit, loadout or quest names one (ID-10)", () => {
-    const own = new Set([...loadItems().values()].filter((d) => isFactory(d)).map((d) => d.id));
+  it("a gun's own magazine is part of it, never an item: none is one, nothing names one, every magazine-fed gun draws its own (ID-10)", () => {
+    const own = new Set(Object.keys(RETIRED_MAGAZINES));
+    expect([...own].filter((id) => loadItems().has(id))).toEqual([]);
+    for (const d of loadItems().values())
+      if (d.type === 'weapon' && d.feed === 'magazine')
+        expect(d.model.magazine?.parts.length, d.id).toBeGreaterThan(0);
     // Every content file but the items themselves and the maps (no item ids in them).
     const files = import.meta.glob<string>(
       ['../../../content/**/*.json', '!../../../content/items/**', '!../../../content/maps/**'],

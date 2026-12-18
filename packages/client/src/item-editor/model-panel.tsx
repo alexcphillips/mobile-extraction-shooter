@@ -200,9 +200,7 @@ export function ModelTab(props: {
   const [step, setStep] = useState(0.005);
   const [angle, setAngle] = useState(15);
   /** Weapons: what's previewed in each slot. */
-  const [fitted, setFitted] = useState<Partial<Record<AttachmentSlot, string>>>(() =>
-    def.type === 'weapon' ? { ...def.defaults } : {},
-  );
+  const [fitted, setFitted] = useState<Partial<Record<AttachmentSlot, string>>>({});
   /** WF-1: the stock previewed folded (nothing can be picked while it is). */
   const [folded, setFolded] = useState(false);
   /** Which of the gun's sights it's previewed aimed with (sightsOf): 0 the first. */
@@ -229,7 +227,7 @@ export function ModelTab(props: {
     setShown(def.id);
     setPicked(null);
     setMode('build');
-    setFitted(def.type === 'weapon' ? { ...def.defaults } : {});
+    setFitted({});
     setFolded(false);
   }
 

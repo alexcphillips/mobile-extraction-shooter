@@ -15,7 +15,6 @@ import {
   slotsTakenBy,
   noAttachments,
   slotsOfKind,
-  isFactory,
   isMagazine,
   magazineFed,
   roundCaliber,
@@ -222,17 +221,6 @@ function capacityOf(items: ItemDb, id: string | null): number {
   return isMagazine(def) ? def.capacity : 0;
 }
 
-/** A magazine-fed gun's own magazine (ID-10: its factory one), or null for other guns. */
-export function ownMagazine(items: ItemDb, gun: Item): string | null {
-  const def = weaponDef(items, gun.item);
-  return magazineFed(def) ? (def.defaults?.magazine ?? null) : null;
-}
-
-/** Whether the part in a gun's slot is part of the gun (its own magazine), never taken off. */
-export function builtIn(items: ItemDb, id: string | null): boolean {
-  return id !== null && isFactory(attachmentDef(items, id));
-}
-
 /** Works out a gun's stats with its attachments into out, allocating nothing. */
 export function weaponStats(items: ItemDb, w: WeaponState, out: WeaponStats): WeaponStats {
   const def = weaponDef(items, w.item);
@@ -337,9 +325,7 @@ export function createWeapon(
   };
   const def = weaponDef(items, id);
   if (ammo !== undefined && ammo !== def.ammo) w.loaded = ammo;
-  // What it comes with (its own stock), then what was asked for over it.
-  for (const [slot, a] of Object.entries(def.defaults ?? {}))
-    attach(w, items, a, slot as AttachmentSlot);
+  // Its own magazine and stock are part of it (ID-10, AT-1b): only what was asked for.
   for (const a of attachments) attach(w, items, a);
   w.mag = weaponStats(items, w, stats).magazine;
   return w;
@@ -452,8 +438,8 @@ const isSightSlot = (slot: AttachmentSlot): boolean => slot === 'optic' || slot 
  */
 export function detach(w: WeaponState, items: ItemDb, slot: AttachmentSlot): number {
   const was = w.attachments[slot];
-  // A magazine part off puts the gun's own back (ID-10).
-  w.attachments[slot] = slot === 'magazine' ? ownMagazine(items, w) : null;
+  // A magazine part off leaves the gun's own, which is part of it (ID-10).
+  w.attachments[slot] = null;
   if (slot === 'stock') delete w.folded;
   if (!hasLaser(w, items)) delete w.laserOff;
   if (isSightSlot(slot)) delete w.sight;
@@ -537,7 +523,6 @@ export function partOut(
 ): { part: Item; rounds: number } {
   const id = w.attachments[slot] ?? null;
   if (id === null) throw new Error(`nothing in the ${slot} slot`);
-  if (builtIn(items, id)) throw new Error(`"${id}" is part of "${w.item}"`);
   return { part: { item: id, count: 1 }, rounds: detach(w, items, slot) };
 }
 

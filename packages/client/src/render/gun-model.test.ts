@@ -23,8 +23,13 @@ describe('gun models', () => {
 
   it('draws a bare gun with its irons and standard magazine', () => {
     const g = gunModel(rifle({}), items);
-    // Every part, its factory stock (AT-1b) among them, and no magazine: a part since MG-1.
-    expect(g.shapes).toHaveLength(own.parts.length);
+    // Every part, its factory stock (AT-1b) among them, and its own magazine (ID-10).
+    expect(g.shapes).toHaveLength(own.parts.length + own.magazine!.parts.length);
+    expect(g.mag).toEqual({
+      from: own.parts.length,
+      to: g.shapes.length,
+      at: own.mounts!.magazine,
+    });
     expect(g.sight).toEqual(own.sight);
     expect(g.muzzle).toEqual(own.muzzle);
     expect(g.suppressed).toBe(false);
@@ -128,9 +133,10 @@ describe('gun models', () => {
       { ...rifle({}), item: 'mp7', attachments: { ...noAttachments(), grip: grip.id } },
       items,
     );
-    // The gun less its grip shell, plus the magwell look (not the grip's normal look).
+    // The gun less its grip shell, plus the magwell look (not the grip's normal look) and
+    // its own magazine (ID-10).
     const kept = mp7.model.parts.filter((p) => p.hiddenBy !== 'grip').length;
-    expect(g.shapes).toHaveLength(kept + look.parts.length);
+    expect(g.shapes).toHaveLength(kept + look.parts.length + mp7.model.magazine!.parts.length);
     expect(g.grip).toEqual(at.map((v, i) => v + look.grip[i]!));
   });
 

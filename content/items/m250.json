@@ -6,7 +6,7 @@
   "class": "lmg",
   "size": [5, 2],
   "value": 135900,
-  "weight": 5.2,
+  "weight": 6.2,
   "rarity": "common",
   "ammo": "ammo-68x51-fmj",
   "hold": "rifle",
@@ -26,9 +26,6 @@
     "loudness": 84
   },
   "barrelRange": 1.1,
-  "defaults": {
-    "magazine": "m250-mag"
-  },
   "slots": ["optic", "muzzle", "foregrip", "rightRail", "grip", "magazine", "stock"],
   "stock": {
     "length": 1
@@ -3924,6 +3921,62 @@
       "grip": [0, -0.0305, 0.083],
       "magazine": [0, -0.013, -0.062],
       "stock": [0, 0.012, 0.15]
+    },
+    "magazine": {
+      "parts": [
+        {
+          "type": "slab",
+          "pos": [-0.012, -0.055999999999999994, 0],
+          "size": [0.06, 0.104, 0.098],
+          "corners": [0.008, 0.008, 0.008, 0.008],
+          "segments": 2,
+          "color": "#232528",
+          "name": "pouch",
+          "group": "magazine"
+        },
+        {
+          "type": "slab",
+          "pos": [-0.012, -0.012, 0],
+          "size": [0.063, 0.018, 0.101],
+          "corners": [0.004, 0.004, 0.004, 0.004],
+          "segments": 1,
+          "color": "#303337",
+          "name": "flap",
+          "group": "magazine"
+        },
+        {
+          "type": "box",
+          "pos": [0, -0.0015, 0],
+          "size": [0.024, 0.003, 0.05],
+          "color": "#161719",
+          "name": "feed chute",
+          "group": "magazine"
+        },
+        {
+          "type": "box",
+          "pos": [-0.0426, -0.05, 0.018],
+          "size": [0.0014, 0.08, 0.014],
+          "color": "#2d3034",
+          "name": "strap",
+          "group": "magazine"
+        },
+        {
+          "type": "box",
+          "pos": [-0.0436, -0.03, 0.018],
+          "size": [0.0016, 0.008, 0.018],
+          "color": "#161719",
+          "name": "buckle",
+          "group": "magazine"
+        },
+        {
+          "type": "box",
+          "pos": [-0.012, -0.1082, 0],
+          "size": [0.048, 0.0008, 0.084],
+          "color": "#161719",
+          "name": "seam",
+          "group": "magazine"
+        }
+      ]
     }
   }
 }

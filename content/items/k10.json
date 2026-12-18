@@ -7,7 +7,7 @@
   "platform": "ar15",
   "size": [3, 2],
   "value": 76300,
-  "weight": 2,
+  "weight": 2.2,
   "rarity": "common",
   "ammo": "ammo-45acp",
   "hold": "rifle",
@@ -25,9 +25,6 @@
     "accuracy": 26,
     "range": 45,
     "loudness": 67
-  },
-  "defaults": {
-    "magazine": "k10-mag"
   },
   "slots": ["optic", "muzzle", "foregrip", "rightRail", "magazine", "stock"],
   "stock": {
@@ -3651,6 +3648,17 @@
       "rightRail": [0.0395, -0.001, -0.18],
       "magazine": [0, -0.0615, -0.061],
       "stock": [0, 0.008, 0.153]
+    },
+    "magazine": {
+      "parts": [
+        {
+          "type": "box",
+          "pos": [0, -0.05, 0],
+          "size": [0.026, 0.1, 0.032],
+          "color": "#1d1f21",
+          "pitch": 4
+        }
+      ]
     }
   }
 }

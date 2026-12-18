@@ -2,12 +2,14 @@
 // (the top of what shows below the gun), hanging down −y, the front toward −z. Bodies are
 // hulls from the real magazine's side outline, with pressed ribs, a base plate and the catch
 // notch. A magazine also counts in its gun's fully built budget, so keep it lean.
-// Replaces only `model` in each item file. See docs/guns.md.
+// Replaces only `model` in each item file; a gun's own magazine (ID-10: part of the gun, not
+// an item) goes into its gun's `model.magazine` instead, for each gun in OWN. See docs/guns.md.
 //
 //   node scripts/mags.mjs [--dry] [id ...]
 //
 // The JSON is the model once anyone edits it: run with --dry first, and if it says a file
 // differs, leave that one out (it would undo the edit).
+import fs from 'node:fs';
 import { gunParts, writeModel } from './gun-kit.mjs';
 import { PISTOL, pistolMag, pistolPieces } from './gun-pistol.mjs';
 
@@ -785,10 +787,56 @@ function valMag(k, depth) {
   k.box('magazine', 'catch notch', [0, -0.006, 0.0293], [0.01, 0.005, 0.001], SLOT);
 }
 
+/** A gun's own magazine (the BUILD key it was made under) and the guns that draw it. */
+const OWN = {
+  'aa-12-mag': ['aa-12'],
+  'ak-74m-mag': ['ak-74m'],
+  'akm-mag': ['akm'],
+  'aks-74u-mag': ['aks-74u'],
+  'as-val-mag': ['as-val'],
+  'aug-a3-mag': ['aug-a3'],
+  'awm-mag': ['awm'],
+  'desert-eagle-mag': ['desert-eagle'],
+  'five-seven-mag': ['five-seven'],
+  'g18c-mag': ['g18c', 'glock-17'],
+  'g3-mag': ['g3'],
+  'k10-mag': ['k10'],
+  'm1911-mag': ['m1911a1'],
+  'm250-mag': ['m250'],
+  'm416-mag': ['m416'],
+  'm9a3-mag': ['m9a3'],
+  'mag-stanag-20': ['adar'],
+  'mcx-spear-mag': ['mcx-spear'],
+  'mp5-mag': ['mp5'],
+  'mp7-mag': ['mp7'],
+  'mpx-mag': ['mpx'],
+  'p226-mag': ['p226'],
+  'p90-mag': ['p90'],
+  'pkm-mag': ['pkm'],
+  'r93-mag': ['r93'],
+  'rpk-16-mag': ['rpk-16'],
+  'saiga-12-mag': ['saiga-12'],
+  'scar-h-mag': ['scar-h'],
+  'sv-98-mag': ['sv-98'],
+  'svt-mag': ['svt-40'],
+  'ump45-mag': ['ump45'],
+  'uzi-pro-mag': ['uzi-pro'],
+  'uzi-mag': ['uzi'],
+  'vss-mag': ['vss'],
+};
+
+/** Writes a gun's own magazine into its model, leaving the rest of the model as it is. */
+async function writeOwn(gun, parts) {
+  const file = `${DIR}${gun}.json`;
+  const { model } = JSON.parse(fs.readFileSync(file, 'utf8'));
+  return writeModel(file, { ...model, magazine: { parts } });
+}
+
 const ids = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 for (const id of ids.length ? ids : Object.keys(BUILD)) {
   const k = gunParts();
   BUILD[id](k);
-  await writeModel(`${DIR}${id}.json`, { parts: k.parts });
-  console.log(id, k.parts.length, 'parts');
+  if (OWN[id]) for (const gun of OWN[id]) await writeOwn(gun, k.parts);
+  else await writeModel(`${DIR}${id}.json`, { parts: k.parts });
+  console.log(OWN[id] ? `${id} (${OWN[id].join(', ')}'s own)` : id, k.parts.length, 'parts');
 }

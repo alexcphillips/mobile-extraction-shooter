@@ -58,7 +58,6 @@ import { eyeHeight, eyeX, eyeZ, type Character, type EntityId, type SimState } f
 import { touchGround, touchLoot } from './touched';
 import {
   attach,
-  builtIn,
   slotFor,
   createWeaponStats,
   detach,
@@ -1465,9 +1464,7 @@ function attachPart(ctx: Ctx, gunRef: ItemRef, fromRef: ItemRef, toSlot?: Attach
   const slot = slotFor(gun, items, def.id, toSlot);
   if (!slot) return false;
   if (!roomAs(ctx, at, { slot, part: def.id }, from.item)) return false;
-  // The gun's own magazine is part of it (ID-10): replaced, never handed back.
-  const was = gun.attachments[slot];
-  const old = builtIn(items, was) ? null : was;
+  const old = gun.attachments[slot];
   const { grid, index, g } = from;
   removeAt(grid, index);
   // A magazine into the gun in your hands in a raid: out of action for as long as a reload.
@@ -1497,7 +1494,7 @@ function detachPart(
 ): boolean {
   const { state, c, items, world } = ctx;
   const gun = findGun(ctx, gunRef);
-  if (!gun || gun.attachments[slot] !== part || builtIn(items, part)) return false;
+  if (!gun || gun.attachments[slot] !== part) return false;
   const ammo = loadedAmmo(items, gun);
   // Off first; back on if it can't go there.
   const { part: loose, rounds } = partOut(gun, items, slot);
@@ -1539,13 +1536,10 @@ function movePart(ctx: Ctx, from: PartRef, toRef: ItemRef, toSlot?: AttachmentSl
   const a = fa?.item;
   const b = fb?.item;
   if (!fa || !fb || !a || !b || a === b || a.attachments[from.slot] !== from.part) return false;
-  if (builtIn(items, from.part)) return false;
   const def = attachmentDef(items, from.part);
   const slot = slotFor(b, items, def.id, toSlot);
   if (!slot) return false;
-  // The second gun's own magazine stays its own (ID-10): replaced, never moved.
-  const was = b.attachments[slot];
-  const old = builtIn(items, was) ? null : was;
+  const old = b.attachments[slot];
   // What was there swaps onto the first gun if it goes in the slot this came out of.
   const swap =
     old !== null && fitsIn(items, weaponDef(items, a.item), attachmentDef(items, old), from.slot);
@@ -1579,9 +1573,7 @@ function strip(ctx: Ctx, gunRef: ItemRef): boolean {
   const { c, items } = ctx;
   const gun = findGun(ctx, gunRef);
   if (!gun) return false;
-  const slots = ATTACHMENT_SLOTS.filter(
-    (s) => gun.attachments[s] !== null && !builtIn(items, gun.attachments[s]),
-  );
+  const slots = ATTACHMENT_SLOTS.filter((s) => gun.attachments[s] !== null);
   if (!slots.length && gun.mag <= 0) return false;
   const ammo = loadedAmmo(items, gun);
   if (gun.mag > 0)

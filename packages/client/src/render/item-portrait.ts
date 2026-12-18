@@ -119,8 +119,8 @@ export function previewPortrait(
   items?: ItemDb,
 ): string | null {
   try {
-    // A gun with what it comes with (its stock, WF-1), as it's seen in the game.
-    const gun = items && def.type === 'weapon' && def.defaults ? withDefaults(def, items) : null;
+    // A gun drawn as it's seen in the game, its own magazine on (ID-10).
+    const gun = items ? asGun(def, items) : null;
     const shapes = gun ? gunModel(gun.state, gun.db).shapes : modelShapes(def.model);
     return drawPortrait(shapes, viewOf(def), shape);
   } catch {
@@ -130,13 +130,11 @@ export function previewPortrait(
 }
 
 /**
- * A gun as edited with the attachments it comes with that exist, and the items with it in,
- * or null if it comes with none of them. For the item editor's pictures and size.
+ * A magazine-fed gun as edited, bare (its own magazine is part of it, ID-10), and the items
+ * with it in, or null for anything else. For the item editor's pictures and size.
  */
-export function withDefaults(
-  def: WeaponDef,
-  items: ItemDb,
-): { state: WeaponState; db: ItemDb } | null {
+export function asGun(def: ItemDef, items: ItemDb): { state: WeaponState; db: ItemDb } | null {
+  if (def.type !== 'weapon' || def.feed !== 'magazine') return null;
   const db = new Map(items).set(def.id, def);
   const state = {
     item: def.id,
@@ -147,14 +145,7 @@ export function withDefaults(
     triggerHeld: false,
     attachments: noAttachments(),
   } as WeaponState;
-  let any = false;
-  for (const [slot, id] of Object.entries(def.defaults ?? {}) as [AttachmentSlot, string][]) {
-    const a = db.get(id);
-    if (a?.type !== 'attachment' || a.slot !== slot) continue;
-    state.attachments[slot] = id;
-    any = true;
-  }
-  return any ? { state, db } : null;
+  return { state, db };
 }
 
 const corner = new THREE.Vector3();

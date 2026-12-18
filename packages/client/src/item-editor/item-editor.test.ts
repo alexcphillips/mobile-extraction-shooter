@@ -132,8 +132,11 @@ describe('item editor', () => {
 
   it('finds what an edit breaks elsewhere in content/', () => {
     // An attachment lists the gun it fits; a loadout puts a suppressor on the PMCs' rifle.
-    const noMags = edited('akm', (d) => setSlots(d, ['optic', 'muzzle', 'grip', 'stock']));
-    expect(itemContentProblem(noMags)).toMatch(/akm-mag.*fits no gun on platform "ak"/);
+    const noMags = edited('akm', (d) => {
+      setSlots(d, ['optic', 'muzzle', 'grip', 'stock']);
+      delete d.feed; // loaded round by round: no magazine of its own (ID-10)
+    });
+    expect(itemContentProblem(noMags)).toMatch(/mag-762x39/);
     const noMuzzle = edited('akm', (d) => setSlots(d, ['optic', 'magazine', 'grip', 'stock']));
     expect(itemContentProblem(noMuzzle)).toMatch(/loadouts\/pmc-kit.*suppressor/);
     // The tutorial's front door needs a key item.
@@ -175,8 +178,9 @@ describe('item editor', () => {
       storageRisks(items.get(id)!, edited(id, change).get(id)!);
     expect(risks('m9a3', (d) => (d.size = [2, 2]))).toHaveLength(1);
     expect(risks('mp-133', (d) => (d.magazine = 4))).toHaveLength(1);
-    expect(risks('m9a3', (d) => setSlots(d, ['optic']))).toEqual([
-      expect.stringMatching(/muzzle and magazine/),
+    // Its magazine slot stays: a magazine-fed gun draws its own there (ID-10).
+    expect(risks('m9a3', (d) => setSlots(d, ['optic', 'magazine']))).toEqual([
+      expect.stringMatching(/muzzle and rightRail/),
     ]);
     expect(
       risks('m12-patrol-rig', (d) => {
@@ -199,9 +203,9 @@ describe('item editor', () => {
     expect(risks('field-suppressor', (d) => (d.classes = ['pistol']))).toHaveLength(1);
     expect(risks('front-door-key', (d) => (d.uses = 5))).toHaveLength(1);
     // Platforms (AT-1): one dropped from a part, or a gun moved off its platform.
-    expect(risks('mag-stanag-20', (d) => (d.platforms = ['ak']))).toHaveLength(1);
+    expect(risks('mag-545x39-45', (d) => (d.platforms = ['ar15']))).toHaveLength(1);
     expect(risks('m416', (d) => (d.platform = 'ak'))).toHaveLength(1);
-    expect(risks('mag-stanag-20', (d) => (d.weapons = ['mp5']))).toEqual([]);
+    expect(risks('mag-glock-33', (d) => (d.weapons = ['m9a3']))).toEqual([]);
     // Making things bigger, or changing what doesn't limit saved items, is safe.
     expect(risks('mp-133', (d) => (d.magazine = 8))).toEqual([]);
     expect(risks('mag-9mm-24', (d) => (d.capacity = 30))).toEqual([]);

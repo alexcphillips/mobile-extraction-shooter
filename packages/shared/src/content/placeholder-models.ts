@@ -197,6 +197,20 @@ export function placeholderModel(doc: Readonly<Record<string, unknown>>): ItemMo
       const slots = Array.isArray(doc.slots) ? (doc.slots as AttachmentSlot[]) : [];
       for (const slot of ATTACHMENT_SLOTS) if (!slots.includes(slot)) delete m.mounts?.[slot];
       m.parts = m.parts.filter((p) => !p.hiddenBy || slots.includes(p.hiddenBy));
+      // A magazine-fed gun's own magazine is part of it (ID-10), drawn from its mount.
+      const at = m.mounts?.magazine;
+      if (doc.feed === 'magazine' && at) {
+        const own = m.parts.filter((p) => p.hiddenBy === 'magazine');
+        m.parts = m.parts.filter((p) => p.hiddenBy !== 'magazine');
+        m.magazine = {
+          parts: own.length
+            ? own.map(({ hiddenBy: _, ...p }) => {
+                const pos = (p as { pos: V }).pos;
+                return { ...p, pos: [pos[0] - at[0], pos[1] - at[1], pos[2] - at[2]] } as ModelPart;
+              })
+            : copy(LONG_MAG).parts,
+        };
+      }
       return m;
     }
     case 'melee':

@@ -1,6 +1,6 @@
-import { isFactory, itemDef, stackSize, type ItemDb, type ItemDef } from './content/items';
+import { itemDef, stackSize, type ItemDb, type ItemDef } from './content/items';
 import { type Item } from './inventory/grid';
-import { PROFILE, type Profile } from './profile';
+import { PROFILE, unfitOwnMagazines, type Profile } from './profile';
 import type { ProfileResponse } from './protocol';
 import type { ItemRef } from './sim/looting';
 import { addToStash } from './stash';
@@ -94,7 +94,6 @@ export function cantList(items: ItemDb, item: Item): string | null {
   const def = itemDef(items, item.item);
   if (def.type === 'quest') return "quest items can't be listed";
   if (isMoney(items, item.item)) return "money can't be listed";
-  if (isFactory(def)) return 'it is part of a gun';
   if (!item.found) return 'only items found in raid can be listed';
   if (item.grid?.items.length) return `empty the ${def.name.toLowerCase()} first`;
   if ((item.mag ?? 0) > 0) return `unload the ${def.name.toLowerCase()} first`;
@@ -158,7 +157,8 @@ export function listItem(
  * A buyer's isn't (as in Tarkov, bought is never found); a seller's own back keeps it.
  */
 export function fromEscrow(item: Item, count: number, found: boolean): Item {
-  const out = copy(item);
+  // Listed while a gun's own magazine was an item in its slot (ID-10): part of it now.
+  const out = unfitOwnMagazines(copy(item));
   out.count = count;
   if (found && item.found) out.found = true;
   else delete out.found;

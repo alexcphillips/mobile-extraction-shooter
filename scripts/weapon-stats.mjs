@@ -61,10 +61,9 @@ try {
         execFileSync('git', ['show', `${ref}:content/items/${f}`], { cwd: root }).toString(),
       ]);
 
-  /** A gun's row with its default parts: points, then what they come to. */
+  /** A gun's row, bare (its own magazine is part of it): points, then what they come to. */
   const row = (items, id) => {
-    const def = items.get(id);
-    const w = S.createWeapon(items, id, Object.values(def.defaults ?? {}));
+    const w = S.createWeapon(items, id);
     const s = S.weaponStats(items, w, S.createWeaponStats());
     const r = (n, d = 2) => +n.toFixed(d);
     return {

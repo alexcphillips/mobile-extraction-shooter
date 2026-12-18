@@ -229,7 +229,8 @@ describe('PROFILE_FORMAT', () => {
       attachments: { optic: null, muzzle: null, magazine: null, laser: null, stock: null },
     };
     const p = loadContent(PROFILE_FORMAT, old, 'p');
-    expect(p.gear.sidearm!.attachments!.magazine).toBe('akm-mag');
+    // Fitted with its own in 20 → 21, which is part of the gun since 28 → 29 (ID-10).
+    expect(p.gear.sidearm!.attachments!.magazine).toBeNull();
     expect(p.gear.sidearm!.mag).toBe(12);
     expect(p.gear.primary1!.attachments!.magazine).toBeNull();
   });
@@ -394,7 +395,8 @@ describe('PROFILE_FORMAT', () => {
     const left = p.stash[0]!.items.map((g) => g.item);
     expect(left.map((i) => i.item)).toEqual(['smg-drum', 'm416']);
     expect(left[0]!.mag).toBeUndefined();
-    expect(left[1]!.attachments!.magazine).toBe('m416-mag');
+    // Its own back in 26 → 27, part of the gun since 28 → 29 (ID-10).
+    expect(left[1]!.attachments!.magazine).toBeNull();
     expect(left[1]!.mag).toBe(12);
     expect(p.mail).toHaveLength(1);
     const m = p.mail![0]!;
@@ -403,6 +405,41 @@ describe('PROFILE_FORMAT', () => {
       { item: 'ammo-556x45', count: 30 },
       { item: 'round', count: 10 },
     ]);
+  });
+
+  it("takes a gun's own magazine out of its slot, worn, stored and in Mail, and sells a loose one (format 28 → 29)", () => {
+    const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
+    old.formatVersion = 28;
+    const cell = (x: number, item: unknown) => ({ x, y: 0, rotated: false, item });
+    const gun = (own: string | null) => {
+      const g = {
+        ...JSON.parse(JSON.stringify(createWeapon(items, 'smg'))),
+        item: 'm416',
+        mag: 12,
+      };
+      g.attachments.magazine = own;
+      return g;
+    };
+    old.gear.primary1 = gun('m416-mag');
+    old.stash[0].items = [
+      cell(0, gun('m416-mag')),
+      // A magazine part fitted over its own stays.
+      cell(4, gun('smg-drum')),
+      cell(8, { item: 'm9a3-mag', count: 1 }),
+    ];
+    old.mail = [{ id: 'm-1', at: 1, title: 't', text: '', items: [gun('m416-mag')], money: 0 }];
+    const p = loadContent(PROFILE_FORMAT, old, 'p');
+    expect(p.gear.primary1!.attachments!.magazine).toBeNull();
+    expect(p.gear.primary1!.mag).toBe(12);
+    const left = p.stash[0]!.items.map((g) => g.item);
+    expect(left.map((i) => [i.item, i.attachments?.magazine])).toEqual([
+      ['m416', null],
+      ['m416', 'smg-drum'],
+    ]);
+    expect(p.mail![0]!.items[0]!.attachments!.magazine).toBeNull();
+    // The loose one is sold as in 26 → 27; nothing is paid for the ones in guns.
+    expect(p.mail).toHaveLength(2);
+    expect(p.mail![1]!.money).toBe(750);
   });
 
   it('starts the PMC level at 0 and moves British spellings to American (format 18 → 19)', () => {

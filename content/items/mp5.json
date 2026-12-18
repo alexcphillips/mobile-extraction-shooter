@@ -6,7 +6,7 @@
   "class": "smg",
   "size": [3, 2],
   "value": 24900,
-  "weight": 2.2,
+  "weight": 2.35,
   "rarity": "common",
   "ammo": "ammo-9mm",
   "hold": "rifle",
@@ -26,9 +26,6 @@
     "loudness": 67
   },
   "barrelRange": 1.15,
-  "defaults": {
-    "magazine": "mp5-mag"
-  },
   "slots": ["optic", "muzzle", "barrel", "foregrip", "rightRail", "magazine", "stock"],
   "stock": {
     "length": 1
@@ -3628,6 +3625,24 @@
       "rightRail": [0.0435, -0.008, -0.164],
       "magazine": [0, -0.045, -0.014],
       "stock": [0, 0.004, 0.167]
+    },
+    "magazine": {
+      "parts": [
+        {
+          "type": "box",
+          "pos": [0, -0.038, 0],
+          "size": [0.024, 0.075, 0.035],
+          "color": "#1d1f21",
+          "pitch": 10
+        },
+        {
+          "type": "box",
+          "pos": [0, -0.105, -0.02],
+          "size": [0.024, 0.07, 0.035],
+          "color": "#1d1f21",
+          "pitch": 25
+        }
+      ]
     }
   }
 }

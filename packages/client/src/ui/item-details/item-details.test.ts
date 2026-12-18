@@ -126,7 +126,7 @@ describe('attachment panel (ID-11)', () => {
       'Any gun with a muzzle slot but shotguns',
     );
     for (const d of items.values())
-      if (d.type === 'attachment' && !d.factory)
+      if (d.type === 'attachment')
         expect((fitsText(items, d).match(/,/g) ?? []).length, d.id).toBeLessThanOrEqual(3);
   });
 

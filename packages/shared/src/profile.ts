@@ -12,7 +12,6 @@ import {
   isArmoredRig,
   blockedBy,
   fitsIn,
-  isFactory,
   mountsOn,
   stockFolds,
   itemDef,
@@ -147,7 +146,7 @@ export interface VendorStanding {
 }
 
 export interface Profile {
-  formatVersion: 28;
+  formatVersion: 29;
   money: number;
   /** PMC XP in all (2026-11-11); the level is worked out from it (xp.ts). Only the server changes it. */
   xp: number;
@@ -266,7 +265,7 @@ const questStateShape = z.discriminatedUnion('status', [
 ]);
 
 const profileShape = z.strictObject({
-  formatVersion: z.literal(28),
+  formatVersion: z.literal(29),
   money: count,
   xp: count,
   stash: z.array(gridShape).min(1),
@@ -293,7 +292,7 @@ const profileShape = z.strictObject({
     .optional(),
 });
 
-export const PROFILE_FORMAT_VERSION = 28;
+export const PROFILE_FORMAT_VERSION = 29;
 
 export const PROFILE_FORMAT: ContentFormat<Profile> = {
   kind: 'profile',
@@ -409,16 +408,39 @@ export const PROFILE_FORMAT: ContentFormat<Profile> = {
     26: (doc) => retireMagazines(doc, Date.now()),
     // ID-13: kits mend one kind, so the one there was is named for it.
     27: (doc) => renameItems(doc, { 'armor-repair-kit': 'vest-repair-kit' }),
+    // ID-10: a gun's own magazine is part of it, not an item (the user's call): out of
+    // every gun's magazine slot, and any loose one left becomes money in Mail as in 26.
+    28: (doc) => retireMagazines(doc, Date.now(), false),
   },
 };
+
+/**
+ * Takes a gun's own magazine out of its slot, in anything holding guns at any depth (gear
+ * from a raid that started before it became part of the gun, a market listing's gun): it's
+ * part of the gun (ID-10), never in the slot. Returns the same object.
+ */
+export function unfitOwnMagazines<T>(o: T): T {
+  eachObject(o as Record<string, unknown>, (x) => {
+    const att = x.attachments as Record<string, unknown> | undefined;
+    if (att && typeof att === 'object' && isRetiredMagazine(att.magazine)) att.magazine = null;
+  });
+  return o;
+}
 
 /**
  * Format 26 → 27 (ID-10): takes every magazine item out of its grid or Mail message,
  * wherever it lies, and the rounds out of every loose magazine part, into one Mail message:
  * the magazines' vendor price, and the rounds as loose ones. A magazine-fed gun with none
- * fitted gets its own back; a gun keeps the rounds in it.
+ * fitted gets its own back (`fitOwn`); a gun keeps the rounds in it.
+ *
+ * Format 28 → 29, without `fitOwn`: a gun's own magazine is part of it, so it comes out of
+ * every gun's slot (no money: it's in the gun's value), and any loose one is sold as before.
  */
-export function retireMagazines(doc: Record<string, unknown>, at: number): Record<string, unknown> {
+export function retireMagazines(
+  doc: Record<string, unknown>,
+  at: number,
+  fitOwn = true,
+): Record<string, unknown> {
   const r: MagazineRefund = { rounds: new Map(), sold: new Map() };
   const rounds = (o: Record<string, unknown>): void => {
     if (typeof o.mag === 'number' && o.mag > 0 && typeof o.loaded === 'string')
@@ -427,7 +449,9 @@ export function retireMagazines(doc: Record<string, unknown>, at: number): Recor
   eachObject(doc, (o) => {
     const att = o.attachments as Record<string, unknown> | undefined;
     if (typeof o.item === 'string' && att && typeof att === 'object') {
-      if (!att.magazine && Object.hasOwn(OWN_MAGAZINES_27, o.item))
+      if (!fitOwn) {
+        if (isRetiredMagazine(att.magazine)) att.magazine = null;
+      } else if (!att.magazine && Object.hasOwn(OWN_MAGAZINES_27, o.item))
         att.magazine = OWN_MAGAZINES_27[o.item];
     } else if (typeof o.item === 'string' && 'mag' in o) {
       // A loose magazine part (an extended one) keeps no rounds now.
@@ -783,7 +807,6 @@ export function parseGear(raw: unknown): Gear | null {
  */
 function kitItem(items: ItemDb, kit: StartingKitDef, id: string, count = 1): Item {
   const def = itemDef(items, id);
-  if (isFactory(def)) throw new Error(`kit ${kit.id}: "${id}" is part of a gun, not an item`);
   if (def.type !== 'weapon') return createItem(items, id, count);
   const gun = createWeapon(items, id, kit.fitted[id] ?? [], kit.loaded[id]);
   if (kit.loaded[id] === undefined) gun.mag = 0;
@@ -825,7 +848,7 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
       throw new Error(`kit ${kit.id}: no room in the stash for "${s.item}"`);
   }
   return {
-    formatVersion: 28,
+    formatVersion: 29,
     money: kit.money,
     xp: 0,
     stash: [stash],
@@ -1425,8 +1448,7 @@ function checkItem(items: ItemDb, item: Item, where: string, stacks = false): st
     case 'key':
       return def.uses === undefined ? null : checkLeft(item, def.uses, at);
     case 'attachment':
-      // A gun's own magazine is part of it (ID-10), and no part holds rounds.
-      if (def.factory) return `${at}: "${def.id}" is part of a gun, not an item`;
+      // No part holds rounds (ID-10).
       return item.mag !== undefined || item.loaded !== undefined ? `${at}: holds no rounds` : null;
     default:
       return null;

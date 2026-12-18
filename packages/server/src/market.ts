@@ -8,7 +8,6 @@ import {
   foldPlates,
   isRetiredMagazine,
   magazineMail,
-  OWN_MAGAZINES_27,
   type MagazineRefund,
   isRetiredPlate,
   plateMail,
@@ -764,8 +763,6 @@ market.post('/collect', async (c) => {
       continue;
     }
     foldPlates(item);
-    const own = OWN_MAGAZINES_27[item.item];
-    if (own && item.attachments && !item.attachments.magazine) item.attachments.magazine = own;
     if (!addItemToStash(profile, items, item, start)) {
       mailed.push(item);
       collected.toMail++;

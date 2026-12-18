@@ -1,7 +1,6 @@
 import {
   GUN_STATS,
   fits,
-  isFactory,
   isStockKit,
   type AttachmentDef,
   type ItemDb,
@@ -189,7 +188,7 @@ function biggest(items: ItemDb): ReadonlyMap<string, number> {
   if (known) return known;
   const map = new Map<string, number>();
   for (const d of items.values())
-    if (d.type === 'attachment' && !isFactory(d))
+    if (d.type === 'attachment')
       for (const c of changesOf(items, d)) map.set(c.key, Math.max(map.get(c.key) ?? 0, c.size));
   biggestBy.set(items, map);
   return map;

@@ -78,7 +78,7 @@ const statsSchema = z.strictObject({
  * 14 (ID-13): armor lost its own repairLoss; a repair kit gained what it mends (`repairs`)
  *    and its `efficiency`, the loss being the kit's alone.
  */
-export const ITEM_FORMAT_VERSION = 15;
+export const ITEM_FORMAT_VERSION = 16;
 
 /**
  * Handling (2026-11-13, the user's call, after Tarkov): one number per gun, 0 to 100, higher
@@ -459,11 +459,6 @@ const weaponSchema = z
      */
     suppressed: z.literal(true).optional(),
     /**
-     * What a new one comes with (AT-1b): its magazine, and nothing else, from a vendor, loot
-     * or a loadout. It must fit it. Loadouts may put others on.
-     */
-    defaults: z.partialRecord(z.literal('magazine'), idSchema).optional(),
-    /**
      * Its factory stock (AT-1b), drawn by its model (parts hidden by a fitted stock): not
      * an item, no points of its own, can't come off. The cells it takes of the gun's size,
      * and folded (`foldedLength`, 0 if left out). It folds by the gun's stock mount
@@ -530,14 +525,13 @@ const weaponSchema = z
         });
       }
     }
-    for (const slot of Object.keys(w.defaults ?? {}) as AttachmentSlot[]) {
-      if (!slots.includes(slot)) {
-        ctx.addIssue({
-          code: 'custom',
-          message: `comes with a ${slot} but has no ${slot} slot`,
-          path: ['defaults', slot],
-        });
-      }
+    // A magazine-fed gun's own magazine is part of it (ID-10): drawn on its magazine mount.
+    if (w.feed === 'magazine' && (!w.model.magazine || !w.model.mounts?.magazine)) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'a magazine-fed gun draws its own magazine (model.magazine, mounts.magazine)',
+        path: ['model', 'magazine'],
+      });
     }
     if (w.stock && !slots.includes('stock')) {
       ctx.addIssue({
@@ -940,12 +934,6 @@ const attachmentSchema = z
     capacity: z.int().min(1).optional(),
     caliber: z.string().min(1).optional(),
     /**
-     * A gun's own magazine (ID-10, the user's call): its `defaults.magazine`, drawn on it and
-     * setting what it holds, but never an item. It's never looted, sold, carried or taken
-     * off; a magazine part fitted over it takes its place, and it's back when that comes off.
-     */
-    factory: z.literal(true).optional(),
-    /**
      * Optics only: how it looks through it. `alt` is a second sight on the same optic (a
      * small red dot riding on a scope), with its own sight point in the model; the gun's
      * `sight` says which is in use (sightsOf).
@@ -1000,10 +988,7 @@ const attachmentSchema = z
     message: 'only a magazine-slot part holds rounds, and then it adds none (mods.magazine)',
     path: ['capacity'],
   })
-  .refine((a) => !a.factory || (a.slot === 'magazine' && a.capacity !== undefined), {
-    message: 'only a magazine is a gun\'s own (factory)',
-    path: ['factory'],
-  })
+
   .refine((a) => a.capacity === undefined || !!a.weapons || !!a.platforms, {
     message: 'a magazine lists the guns it fits (weapons or platforms)',
     path: ['weapons'],
@@ -1609,6 +1594,13 @@ export const ITEM_FORMAT: ContentFormat<ItemDef> = {
       const { repairLoss: _, ...rest } = doc;
       return rest;
     },
+    // ID-10: a gun's own magazine is part of it (model.magazine), never an item, so a gun
+    // comes with nothing (`defaults` goes) and a magazine item can't be one (`factory`).
+    15: (doc) => {
+      if (doc.factory) throw new Error('a gun’s own magazine is its model.magazine now');
+      const { defaults: _, ...rest } = doc;
+      return rest;
+    },
   },
 };
 
@@ -1999,14 +1991,6 @@ function feedsGun(items: ItemDb, weapon: WeaponDef, attachment: AttachmentDef): 
   return magazineFed(weapon) && attachment.caliber === caliberOf(items, weapon);
 }
 
-/**
- * Whether an item is a gun's own magazine (ID-10): part of the gun, never an item on its
- * own. Loot, vendors, the market and the inventory skip it.
- */
-export function isFactory(def: ItemDef): boolean {
-  return def.type === 'attachment' && !!def.factory;
-}
-
 /** Whether an item is a magazine: a magazine-slot part that sets what the gun holds. */
 export function isMagazine(
   def: ItemDef,
@@ -2014,7 +1998,7 @@ export function isMagazine(
   return def.type === 'attachment' && def.capacity !== undefined;
 }
 
-/** Whether a gun takes magazines (MG-1): its own (factory), or a part fitted over it. */
+/** Whether a gun takes magazines (MG-1): its own (model.magazine), or a part fitted over it. */
 export const magazineFed = (def: WeaponDef): boolean => def.feed === 'magazine';
 
 /**
@@ -2108,34 +2092,6 @@ export function checkItems(items: ItemDb): void {
       const ammo = roundOf(items, item.ammo);
       if (!ammo) {
         throw new ContentError(source, `ammo "${item.ammo}" is not an ammo item`);
-      }
-      if (magazineFed(item)) {
-        const id = item.defaults?.magazine;
-        const mag = id ? items.get(id) : undefined;
-        if (!mag || !isMagazine(mag) || !mag.factory) {
-          throw new ContentError(
-            source,
-            'a magazine-fed gun comes with its own magazine (defaults, factory)',
-          );
-        }
-        if (mag.capacity !== item.magazine) {
-          throw new ContentError(
-            source,
-            `magazine is ${item.magazine}, its magazine holds ${mag.capacity}`,
-          );
-        }
-      }
-      for (const [slot, id] of Object.entries(item.defaults ?? {})) {
-        const part = items.get(id);
-        if (
-          part?.type !== 'attachment' ||
-          !slotsOfKind(part.slot).includes(slot as AttachmentSlot)
-        ) {
-          throw new ContentError(source, `default ${slot} "${id}" doesn't go in a ${slot} slot`);
-        }
-        if (!fitsIn(items, item, part, slot as AttachmentSlot)) {
-          throw new ContentError(source, `default ${slot} "${id}" doesn't fit it`);
-        }
       }
     }
     if (item.type === 'grenade') {

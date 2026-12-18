@@ -57,9 +57,10 @@ function setup(left = 5) {
 }
 
 describe('reloading from loose rounds', () => {
-  it('a new gun comes with its own magazine, full; a drum part sets what it holds', () => {
+  it('a new gun holds its own magazine, full, with nothing in the slot; a drum part sets what it holds', () => {
     const gun = createWeapon(items, 'smg');
-    expect(gun.attachments.magazine).toBe('smg-mag');
+    // Its own magazine is part of it (ID-10), never in the slot.
+    expect(gun.attachments.magazine).toBeNull();
     expect(gun.mag).toBe(20);
     gun.attachments.magazine = 'smg-drum';
     expect(weaponStats(items, gun, createWeaponStats()).magazine).toBe(50);
@@ -141,7 +142,8 @@ describe('magazine parts', () => {
     expect(
       act({ type: 'detach', gun: hand, slot: 'magazine', part: 'smg-drum', to: null }, true),
     ).toBe(true);
-    expect(gun.attachments.magazine).toBe('smg-mag');
+    // Its own is part of it again: the slot is empty, holding what its own holds.
+    expect(gun.attachments.magazine).toBeNull();
     expect(gun.mag).toBe(20);
     const carried = [
       ...c.gear.pockets.items,
@@ -153,11 +155,12 @@ describe('magazine parts', () => {
 
   it("the gun's own magazine never comes off, and doesn't sell apart", () => {
     const { gun, act } = setup(10);
+    // Nothing is in the slot to take off: its own is part of it (ID-10).
     expect(
-      act({ type: 'detach', gun: hand, slot: 'magazine', part: 'smg-mag', to: null }, true),
+      act({ type: 'detach', gun: hand, slot: 'magazine', part: 'smg-drum', to: null }, true),
     ).toBe(false);
     expect(act({ type: 'strip', gun: hand }, true)).toBe(true);
-    expect(gun.attachments.magazine).toBe('smg-mag');
+    expect(gun.attachments.magazine).toBeNull();
     const bare = createWeapon(items, 'smg');
     bare.mag = 0;
     expect(sellPrice(items, bare)).toBe(Math.floor(items.get('smg')!.value * 0.5));

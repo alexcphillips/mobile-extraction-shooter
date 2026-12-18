@@ -6,7 +6,7 @@
   "class": "smg",
   "size": [3, 2],
   "value": 55800,
-  "weight": 1.5,
+  "weight": 1.62,
   "rarity": "common",
   "ammo": "ammo-46x30",
   "hold": "rifle",
@@ -24,9 +24,6 @@
     "accuracy": 28,
     "range": 50,
     "loudness": 69
-  },
-  "defaults": {
-    "magazine": "mp7-mag"
   },
   "slots": ["optic", "muzzle", "barrel", "foregrip", "rightRail", "grip", "magazine", "stock"],
   "stock": {
@@ -3237,6 +3234,19 @@
       "grip": [0, -0.022, 0.008],
       "magazine": [0, -0.112, 0.008],
       "stock": [0, 0, 0.134]
+    },
+    "magazine": {
+      "parts": [
+        {
+          "type": "box",
+          "name": "magazine base",
+          "group": "grip",
+          "pos": [0, -0.015, 0.002],
+          "size": [0.026, 0.04, 0.036],
+          "color": "#1d1f21",
+          "pitch": -8
+        }
+      ]
     }
   }
 }

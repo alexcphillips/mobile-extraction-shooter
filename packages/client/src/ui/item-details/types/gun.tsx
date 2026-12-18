@@ -1,7 +1,6 @@
 import {
   ATTACHMENT_SLOTS,
   blockedBy,
-  builtIn,
   caliberOf,
   createItem,
   createWeaponStats,
@@ -100,10 +99,8 @@ export function gunSection(ctx: PanelContext): Section {
       open: view === `part:${slot}`,
     };
   });
-  // The gun's own magazine is part of it (ID-10): it never comes off.
   const takeOff = actions
     ? (slot: AttachmentSlot, part: string) => {
-        if (builtIn(items, part)) return;
         actions.detach(slot, part, actions.stashOpen);
         ctx.close();
       }
@@ -143,10 +140,7 @@ export function gunSection(ctx: PanelContext): Section {
       const part = gun.attachments?.[slot] ?? null;
       const by = blockedBy(items, gun, slot);
       const fits = [...items.values()]
-        .filter(
-          (d): d is AttachmentDef =>
-            d.type === 'attachment' && !d.factory && fitsIn(items, def, d, slot),
-        )
+        .filter((d): d is AttachmentDef => d.type === 'attachment' && fitsIn(items, def, d, slot))
         .map((d) => d.id);
       return {
         title: SLOT_NAMES[slot],
@@ -159,7 +153,7 @@ export function gunSection(ctx: PanelContext): Section {
             blockedBy={by && itemDef(items, by).name}
             choices={(actions?.choices(slot) ?? []).map((c) => ({ ...c, ...tileOf(ctx, c.id) }))}
             onUnequip={
-              part && actions && !builtIn(items, part)
+              part && actions
                 ? () => {
                     actions.detach(slot, part, false);
                     ctx.close();

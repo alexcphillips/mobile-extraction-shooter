@@ -7,7 +7,7 @@
   "platform": "ak",
   "size": [4, 2],
   "value": 50200,
-  "weight": 3,
+  "weight": 3.3,
   "rarity": "common",
   "ammo": "buckshot",
   "hold": "rifle",
@@ -27,9 +27,6 @@
     "loudness": 80
   },
   "barrelRange": 0.95,
-  "defaults": {
-    "magazine": "saiga-12-mag"
-  },
   "slots": ["optic", "muzzle", "barrel", "foregrip", "rightRail", "grip", "magazine", "stock"],
   "stock": {
     "length": 1
@@ -1274,6 +1271,17 @@
       "grip": [0, -0.028, 0.072],
       "magazine": [0, -0.028, -0.042],
       "stock": [0, 0.004, 0.135]
+    },
+    "magazine": {
+      "parts": [
+        {
+          "type": "box",
+          "pos": [0, -0.045, 0],
+          "size": [0.044, 0.09, 0.08],
+          "color": "#1d1f21",
+          "pitch": 6
+        }
+      ]
     }
   }
 }

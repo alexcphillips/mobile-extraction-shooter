@@ -1,4 +1,4 @@
-import { isFactory, itemDef, placeParts, type AttachmentSlot, type ItemDb } from './content/items';
+import { itemDef, type ItemDb } from './content/items';
 import { VENDOR_LEVELS, type VendorDef, type VendorOffer } from './content/vendors';
 import { removeAt, type Grid, type Item } from './inventory/grid';
 import { PROFILE, type Profile, type VendorStanding } from './profile';
@@ -95,7 +95,7 @@ function ownParts(items: ItemDb, item: Item): SellPart[] {
   ];
   // Its parts; a gun's own magazine is part of it (ID-10), paid for in its own price.
   for (const a of Object.values(item.attachments ?? {})) {
-    if (a && !isFactory(itemDef(items, a))) parts.push({ id: a, count: 1, price: share(a) });
+    if (a) parts.push({ id: a, count: 1, price: share(a) });
   }
   // A gun's loaded rounds.
   if (def.type === 'weapon') {
@@ -149,19 +149,13 @@ export function cantSell(items: ItemDb, item: Item): string | null {
 }
 
 /**
- * What an offer costs: the item, and any attachments it comes with (a gun's own, its
- * `defaults`, unless the offer fits another in that slot), times the vendor's markup
- * (whole money).
+ * What an offer costs: the item and any attachments it comes with (a gun's own magazine
+ * is part of it, in its value), times the vendor's markup (whole money).
  */
 export function buyPrice(items: ItemDb, offer: VendorOffer, vendor?: VendorDef): number {
   const def = itemDef(items, offer.item);
   const listed = offer.attachments ?? [];
   let parts = listed.reduce((n, a) => n + itemDef(items, a).value, 0);
-  if (def.type === 'weapon') {
-    const taken = new Set(placeParts(def, items, listed));
-    for (const [slot, a] of Object.entries(def.defaults ?? {}))
-      if (!taken.has(slot as AttachmentSlot)) parts += itemDef(items, a).value;
-  }
   const base = def.value * (offer.count ?? 1) + parts;
   return Math.round(base * (vendor?.markup ?? 1));
 }

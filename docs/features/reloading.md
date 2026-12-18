@@ -6,7 +6,7 @@ How guns are fed: straight from the loose rounds a player carries, with no magaz
 
 ### Rounds
 - Magazines are not items. A gun holds rounds up to its capacity; a magazine part in its magazine slot changes that capacity and its reload speed, like any other part.
-- A magazine-fed gun's standard magazine is its own (`factory` in content): drawn and moved by the reload as before, but never looted, sold, carried or taken off. Fitting an extended or drum magazine replaces it; taking that off brings it back, and rounds over the own magazine's capacity go back into the inventory.
+- A magazine-fed gun's standard magazine is part of the gun (`model.magazine` in content), never an item *(user's call)*: drawn and moved by the reload as before, but never looted, sold, carried, shown in the gun's magazine slot or taken off. Its weight is the gun's; the gun's value is its own, with nothing added for it *(user's call)*. Fitting an extended or drum magazine replaces its look; taking that off brings it back, and rounds over the own magazine's capacity go back into the inventory.
 - One reload only: no fast reload that drops the magazine. Loading or unloading a gun from the inventory is instant.
 - A gun holds one kind of round at a time, never a mix. A reload takes rounds of the kind loaded, stack after stack; an empty gun takes the first ammo it fires found in the inventory.
 - With none of the loaded kind left to carry, a reload switches kind: the rounds in the gun go back into the inventory, and it fills with the first other ammo it fires found. If they don't fit back, the reload doesn't happen.
@@ -22,7 +22,7 @@ How guns are fed: straight from the loose rounds a player carries, with no magaz
 ## Decisions
 - **No magazine items** *(user's call)*: filling and juggling magazines is a chore, hardest on a phone, and it made a gun's state hide behind another item, as plates did for armor.
 - **Rigs keep a job**: meds, loose rounds to reload from, grenades and loot room.
-- **The standard magazine stays as the gun's own part** *(user's call)*: the gun's look and its reload animation keep their magazine, and no gun model had to change.
+- **The standard magazine is part of the gun, not an item in its slot** *(user's call)*: the gun's look and its reload animation keep their magazine, and as an item it showed in the gun's slot as if it were fitted. Its look is kept apart from the gun's other parts because a reload takes it out.
 - **No fast reload, no packing**: both only existed to juggle magazine items.
 - **One kind of round per gun** *(user's call)*: mixed loads would need the gun to keep an ordered run of rounds through the sim, the protocol and the HUD, for little play.
 - **No penalty for reloading from empty** *(user's call)*: topping up early is what a player does anyway.

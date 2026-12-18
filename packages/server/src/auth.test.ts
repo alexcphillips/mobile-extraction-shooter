@@ -59,11 +59,11 @@ describe('register', () => {
       expect(counts.get(id), id).toBe(3);
     }
     expect(counts.get('bandage')).toBe(6);
-    // Magazines are no items (ID-10): each gun has only its own, and a kit's rounds for
+    // Magazines are no items (ID-10): each gun's own is part of it, and a kit's rounds for
     // quick equip's reloads (QUICK_EQUIP_RELOADS, a sidearm's QUICK_EQUIP_SIDEARM_RELOADS)
     // are loose, so every stash kit can be quick-equipped after losing the one worn.
-    expect(counts.get('m416-mag')).toBe(3);
-    expect(counts.get('m9a3-mag')).toBe(3);
+    expect(counts.get('m416-mag')).toBeUndefined();
+    expect(counts.get('m9a3-mag')).toBeUndefined();
     // A kit's rounds: a full gun and its reloads, loose (the worn kit's in its rig and
     // pockets); the stash's two kits also have rounds for three more loads.
     expect(counts.get('ammo-556x45')).toBe(3 * (30 + 3 * 30) + 2 * 90);

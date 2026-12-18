@@ -7,7 +7,7 @@
   "platform": "ak",
   "size": [4, 2],
   "value": 32800,
-  "weight": 2.7,
+  "weight": 2.92,
   "rarity": "common",
   "ammo": "ammo-545x39",
   "hold": "rifle",
@@ -25,9 +25,6 @@
     "accuracy": 30,
     "range": 76,
     "loudness": 78
-  },
-  "defaults": {
-    "magazine": "ak-74m-mag"
   },
   "slots": ["optic", "muzzle", "barrel", "foregrip", "rightRail", "grip", "magazine", "stock"],
   "stock": {
@@ -1716,6 +1713,24 @@
       "grip": [0, -0.022, 0.072],
       "magazine": [0, -0.022, -0.042],
       "stock": [0, 0.004, 0.13]
+    },
+    "magazine": {
+      "parts": [
+        {
+          "type": "box",
+          "pos": [0, -0.035, -0.005],
+          "size": [0.03, 0.08, 0.07],
+          "color": "#6b3a2e",
+          "pitch": 10
+        },
+        {
+          "type": "box",
+          "pos": [0, -0.103, -0.025],
+          "size": [0.03, 0.065, 0.065],
+          "color": "#6b3a2e",
+          "pitch": 25
+        }
+      ]
     }
   }
 }

@@ -304,7 +304,7 @@ const defs = [
     stock: { length: 2, foldedLength: 1 },
     mods: { recoilUp: scale('recoilUp', 0.25), recoilSide: scale('recoilSide', 0.25) },
   },
-  // MG-1: a gun that takes magazines: its own (factory, ID-10) and a drum part.
+  // MG-1: a gun that takes magazines: its own (part of it, ID-10) and a drum part.
   {
     formatVersion: ITEM_FORMAT_VERSION,
     id: 'smg',
@@ -319,18 +319,8 @@ const defs = [
     feed: 'magazine',
     reloadTime: 2,
     stats: gunStats({ range: 200, loudness: 150, up: 1, side: 0 }),
-    defaults: { magazine: 'smg-mag' },
     slots: ['muzzle', 'magazine'],
     recoil: { snap: 40, recovery: 10 },
-  },
-  {
-    ...common('smg-mag', [1, 1]),
-    type: 'attachment',
-    slot: 'magazine',
-    factory: true,
-    weapons: ['smg'],
-    capacity: 20,
-    caliber: 'round',
   },
   {
     ...common('smg-drum', [2, 2]),
@@ -529,6 +519,19 @@ function withFold(id: string, model: ItemModel): ItemModel {
   return model;
 }
 
+/** A magazine-fed gun draws its own magazine (ID-10) on its magazine mount. */
+function withOwnMagazine(d: Record<string, unknown>, model: ItemModel): ItemModel {
+  if (d.feed !== 'magazine') return model;
+  const m = model as ItemModel & { mounts?: Record<string, unknown>; parts: unknown[] };
+  return {
+    ...m,
+    mounts: { ...m.mounts, magazine: m.mounts?.magazine ?? [0, -0.05, -0.1] },
+    magazine: {
+      parts: [{ type: 'box', pos: [0, -0.04, 0], size: [0.02, 0.08, 0.03], color: '#222222' }],
+    },
+  } as ItemModel;
+}
+
 /** The laser has a beam point, which makes it a laser (hasLaser) that can be switched off. */
 function withLaser(id: string, model: ItemModel): ItemModel {
   return id === 'laser' ? { ...model, laser: [0, 0, -0.03] } : model;
@@ -546,7 +549,7 @@ export const TEST_ITEMS: ItemDb = new Map(
         // A rig's or backpack's rarity by its cells (bagRarity); the rest are common.
         rarity: bagOf(d) ? bagRarity(bagOf(d)!) : 'common',
         ...(sounds && { sounds }),
-        model: withLaser(d.id, withFold(d.id, placeholderModel(d))),
+        model: withOwnMagazine(d, withLaser(d.id, withFold(d.id, placeholderModel(d)))),
       } as ItemDef,
     ];
   }),

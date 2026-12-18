@@ -46,7 +46,7 @@ import { sounds } from '../audio/sounds';
 import { itemUses, soundSources } from '../content';
 import { C, get, N, P, put, type Bound, type Path } from '../editor/bound-fields';
 import { HexColor, Num, Text, Toggle } from '../editor/fields';
-import { previewPortrait, viewOf, withDefaults } from '../render/item-portrait';
+import { asGun, previewPortrait, viewOf } from '../render/item-portrait';
 import { crackBackground, visionBackground } from '../render/vision';
 import { colorOf, RARITY_COLORS, tileName } from '../ui/levels';
 import { StatChange, StatScore } from '../ui/stat-bars';
@@ -1663,7 +1663,7 @@ function ViewPicker(props: Bound & { def: ItemDef; items: ItemDb }) {
   const byKind = viewOf({ ...def, view: undefined } as ItemDef);
   const current = viewOf(def);
   const size = editedSize(def, items);
-  const key = JSON.stringify([def.model, size, def.type === 'weapon' && def.defaults]);
+  const key = JSON.stringify([def.model, size]);
   const arts = useMemo(
     () => ITEM_VIEWS.map((v) => previewPortrait({ ...def, view: v } as ItemDef, size, items)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1702,11 +1702,11 @@ function ViewPicker(props: Bound & { def: ItemDef; items: ItemDb }) {
 }
 
 /**
- * An item's size as the game shows a new one: a gun's with the parts it comes with (WF-1/2),
- * its own size if that's missing or still being typed in.
+ * An item's size as the game shows a new one: a gun's as it's drawn (WF-1/2), its own size
+ * if that's missing or still being typed in.
  */
 function editedSize(def: ItemDef, items: ItemDb): readonly [number, number] {
-  const gun = def.type === 'weapon' && def.defaults ? withDefaults(def, items) : null;
+  const gun = asGun(def, items);
   try {
     return gun ? itemSize(gun.db, gun.state) : def.size;
   } catch {
@@ -1718,7 +1718,7 @@ function SizePreview({ def, items }: { def: ItemDef; items: ItemDb }) {
   const [w, h] = editedSize(def, items);
   const bare = def.type === 'weapon' && (w !== def.size[0] || h !== def.size[1]);
   // Redrawn when the model, view or size changes, not on every other edit.
-  const key = JSON.stringify([def.model, def.view, w, h, def.type === 'weapon' && def.defaults]);
+  const key = JSON.stringify([def.model, def.view, w, h]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const art = useMemo(() => previewPortrait(def, [w, h], items), [key]);
   return (

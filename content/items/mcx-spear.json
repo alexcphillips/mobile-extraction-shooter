@@ -7,7 +7,7 @@
   "platform": "ar15",
   "size": [5, 2],
   "value": 155800,
-  "weight": 3.3,
+  "weight": 3.55,
   "rarity": "common",
   "ammo": "ammo-68x51-fmj",
   "hold": "rifle",
@@ -27,9 +27,6 @@
     "loudness": 82
   },
   "barrelRange": 0.9,
-  "defaults": {
-    "magazine": "mcx-spear-mag"
-  },
   "slots": ["optic", "muzzle", "foregrip", "rightRail", "grip", "magazine", "stock"],
   "stock": {
     "length": 1
@@ -4010,6 +4007,24 @@
       "grip": [0, -0.0305, 0.083],
       "magazine": [0, -0.055, -0.03],
       "stock": [0, 0.012, 0.18]
+    },
+    "magazine": {
+      "parts": [
+        {
+          "type": "box",
+          "pos": [0, -0.045, 0],
+          "size": [0.03, 0.09, 0.065],
+          "color": "#1d1f21",
+          "pitch": 6
+        },
+        {
+          "type": "box",
+          "pos": [0, -0.115, -0.01],
+          "size": [0.03, 0.06, 0.06],
+          "color": "#1d1f21",
+          "pitch": 10
+        }
+      ]
     }
   }
 }

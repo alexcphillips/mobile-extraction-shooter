@@ -202,8 +202,9 @@ describe('quick equip', () => {
     it("never takes a gun's own magazine off or carries one", () => {
       const p = profile([one('m416'), one('ammo-556x45', 120), one('m12-patrol-rig')]);
       expect(quickEquip(p, items)).toBe('equipped');
-      expect(p.gear.primary1!.attachments!.magazine).toBe('m416-mag');
-      expect(carried(p, 'm416-mag')).toBe(0);
+      // Its own magazine is part of it (ID-10): nothing in the slot, nothing carried.
+      expect(p.gear.primary1!.attachments!.magazine).toBeNull();
+      expect(p.gear.primary1!.mag).toBe(30);
     });
   });
 });

@@ -270,6 +270,12 @@ export const weaponModelSchema = z.strictObject({
    * center), and the well inside stays so the magazine keeps its home. Needs a grip mount.
    */
   magwellGrip: z.literal(true).optional(),
+  /**
+   * A magazine-fed gun's own magazine (ID-10, the user's call: part of the gun, never an
+   * item): its look, from the magazine mount, drawn there while no magazine is fitted. Kept
+   * apart from `parts` because a reload takes it out of the gun.
+   */
+  magazine: z.strictObject({ parts }).optional(),
 });
 
 export const attachmentModelSchema = z.strictObject({

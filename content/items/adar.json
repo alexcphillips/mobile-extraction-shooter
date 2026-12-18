@@ -7,7 +7,7 @@
   "platform": "ar15",
   "size": [5, 2],
   "value": 15500,
-  "weight": 3,
+  "weight": 3.09,
   "rarity": "common",
   "ammo": "ammo-556x45",
   "hold": "rifle",
@@ -25,9 +25,6 @@
     "accuracy": 35,
     "range": 70,
     "loudness": 78
-  },
-  "defaults": {
-    "magazine": "mag-stanag-20"
   },
   "slots": ["optic", "muzzle", "foregrip", "rightRail", "grip", "magazine", "stock"],
   "stock": {
@@ -3129,6 +3126,17 @@
       "grip": [0, -0.0305, 0.083],
       "magazine": [0, -0.052, -0.022],
       "stock": [0, 0.012, 0.18]
+    },
+    "magazine": {
+      "parts": [
+        {
+          "type": "box",
+          "pos": [0, -0.045, 0],
+          "size": [0.026, 0.09, 0.06],
+          "color": "#2a2d30",
+          "pitch": 6
+        }
+      ]
     }
   }
 }

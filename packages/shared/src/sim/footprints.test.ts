@@ -65,7 +65,7 @@ describe('footprints', () => {
       from: inPack(1, 'smg-drum'),
     };
     expect(act(attach)).toBe(false);
-    expect(gun.attachments.magazine).toBe('smg-mag');
+    expect(gun.attachments.magazine).toBeNull();
     pack.items.splice(2, 1); // the bandage goes
     expect(act(attach)).toBe(true);
     expect(gun.attachments.magazine).toBe('smg-drum');

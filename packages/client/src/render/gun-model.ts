@@ -158,6 +158,15 @@ export function gunModel(w: WeaponState, items: ItemDb): GunModel {
     }
   }
   const fed = magazineFed(gun);
+  // Its own magazine (ID-10, part of the gun) where no magazine part is fitted over it.
+  const ownMag = fed && !a.magazine ? m.magazine : undefined;
+  const ownAt = m.mounts?.magazine;
+  if (ownMag && ownAt) {
+    const from = shapes.length;
+    modelShapes(ownMag, shapes, ownAt);
+    mag = { from, to: shapes.length, at: ownAt };
+    if (scoped) modelShapes(ownMag, scoped, ownAt);
+  }
   // A gun loaded round by round may still have a magazine mount (a tube extension's, out
   // along the barrel): its rounds go in by the grip all the same.
   const well: Vec3 = fed && m.mounts?.magazine ? m.mounts.magazine : addVec(grip, LOADING_PORT);

@@ -7,7 +7,7 @@
   "platform": "ak",
   "size": [5, 2],
   "value": 72200,
-  "weight": 3.4,
+  "weight": 3.65,
   "rarity": "common",
   "ammo": "ammo-545x39",
   "hold": "rifle",
@@ -27,9 +27,6 @@
     "loudness": 79
   },
   "barrelRange": 1.15,
-  "defaults": {
-    "magazine": "rpk-16-mag"
-  },
   "slots": ["optic", "muzzle", "foregrip", "rightRail", "grip", "magazine", "stock"],
   "stock": {
     "length": 1
@@ -1756,6 +1753,24 @@
       "grip": [0, -0.022, 0.072],
       "magazine": [0, -0.022, -0.042],
       "stock": [0, 0.004, 0.13]
+    },
+    "magazine": {
+      "parts": [
+        {
+          "type": "box",
+          "pos": [0, -0.04, -0.005],
+          "size": [0.03, 0.09, 0.07],
+          "color": "#2a2d30",
+          "pitch": 10
+        },
+        {
+          "type": "box",
+          "pos": [0, -0.125, -0.04],
+          "size": [0.03, 0.09, 0.065],
+          "color": "#2a2d30",
+          "pitch": 28
+        }
+      ]
     }
   }
 }

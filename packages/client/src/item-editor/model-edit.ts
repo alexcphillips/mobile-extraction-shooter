@@ -41,12 +41,14 @@ export function setSlots(doc: Doc, slots: readonly AttachmentSlot[]): void {
   if (Object.keys(ordered).length) model.mounts = ordered;
   else delete model.mounts;
   for (const p of model.parts) if (p.hiddenBy && !next.includes(p.hiddenBy)) delete p.hiddenBy;
-  // What it comes with, a folding stock mount and its factory stock go with their slots
-  // (WF-1, AT-1b): without a stock slot, the factory stock's parts are just the gun's.
-  const defaults = doc.defaults as Record<string, unknown> | undefined;
-  for (const s of Object.keys(defaults ?? {}))
-    if (!next.includes(s as AttachmentSlot)) delete defaults![s];
-  if (defaults && !Object.keys(defaults).length) delete doc.defaults;
+  // A folding stock mount and its factory stock go with their slots (WF-1, AT-1b): without
+  // a stock slot, the factory stock's parts are just the gun's.
+  // A magazine-fed gun's own magazine (ID-10) is kept with its slot gone, so a hand-made one
+  // survives taking the slot off and back; with the slot back it gets a placeholder if none.
+  if (next.includes('magazine') && doc.feed === 'magazine' && !model.magazine) {
+    const own = (placeholderModel({ ...doc, slots: next }) as WeaponModel).magazine;
+    if (own) model.magazine = own;
+  }
   if (!next.includes('stock')) {
     delete model.stockFold;
     delete model.factoryFold;
