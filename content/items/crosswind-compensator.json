@@ -1,13 +1,13 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "crosswind-compensator",
   "name": "Crosswind horizontal compensator",
-  "shortName": "Crosswind",
-  "type": "attachment",
+  "shortName": "CWind comp",
   "size": [1, 1],
   "value": 3000,
   "weight": 0.09,
   "rarity": "common",
+  "type": "attachment",
   "slot": "muzzle",
   "classes": ["assault", "smg", "dmr", "sniper", "lmg"],
   "mods": {
@@ -21,77 +21,77 @@
         "type": "cylinder",
         "pos": [0, 0, -0.025],
         "pitch": 90,
-        "radius": 0.015,
-        "height": 0.05,
         "color": "#3a3d40",
-        "name": "body"
+        "name": "body",
+        "radius": 0.015,
+        "height": 0.05
       },
       {
         "type": "box",
         "pos": [-0.0135, 0, -0.013],
-        "size": [0.01, 0.006, 0.007],
-        "color": "#141516",
         "roll": 90,
-        "name": "side port"
+        "color": "#141516",
+        "name": "side port",
+        "size": [0.01, 0.006, 0.007]
       },
       {
         "type": "box",
         "pos": [-0.0135, 0, -0.025],
-        "size": [0.01, 0.006, 0.007],
-        "color": "#141516",
         "roll": 90,
-        "name": "side port"
+        "color": "#141516",
+        "name": "side port",
+        "size": [0.01, 0.006, 0.007]
       },
       {
         "type": "box",
         "pos": [-0.0135, 0, -0.037],
-        "size": [0.01, 0.006, 0.007],
-        "color": "#141516",
         "roll": 90,
-        "name": "side port"
+        "color": "#141516",
+        "name": "side port",
+        "size": [0.01, 0.006, 0.007]
       },
       {
         "type": "box",
         "pos": [0.0135, 0, -0.013],
-        "size": [0.01, 0.006, 0.007],
-        "color": "#141516",
         "roll": 270,
-        "name": "side port"
+        "color": "#141516",
+        "name": "side port",
+        "size": [0.01, 0.006, 0.007]
       },
       {
         "type": "box",
         "pos": [0.0135, 0, -0.025],
-        "size": [0.01, 0.006, 0.007],
-        "color": "#141516",
         "roll": 270,
-        "name": "side port"
+        "color": "#141516",
+        "name": "side port",
+        "size": [0.01, 0.006, 0.007]
       },
       {
         "type": "box",
         "pos": [0.0135, 0, -0.037],
-        "size": [0.01, 0.006, 0.007],
-        "color": "#141516",
         "roll": 270,
-        "name": "side port"
+        "color": "#141516",
+        "name": "side port",
+        "size": [0.01, 0.006, 0.007]
       },
       {
         "type": "cylinder",
         "pos": [0, 0, -0.049],
         "pitch": 90,
-        "radius": 0.016,
-        "height": 0.006,
         "color": "#1d1f21",
-        "name": "crown"
+        "name": "crown",
+        "radius": 0.016,
+        "height": 0.006
       },
       {
         "type": "cylinder",
         "pos": [0, 0, -0.053],
         "pitch": 90,
+        "color": "#141516",
+        "name": "bore",
         "radius": 0.006,
         "height": 0.002,
-        "color": "#141516",
-        "sides": 6,
-        "name": "bore"
+        "sides": 6
       }
     ],
     "muzzle": [0, 0, -0.054]

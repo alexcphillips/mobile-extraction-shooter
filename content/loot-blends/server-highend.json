@@ -6,7 +6,8 @@
   "mix": {
     "tables": {
       "computer-parts-highend": 1,
-      "legendary-electronics": 0.36
+      "legendary-electronics": 0.5,
+      "mythic-electronics": 0.009
     },
     "each": true
   }

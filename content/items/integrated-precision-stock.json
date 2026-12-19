@@ -1,23 +1,24 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "integrated-precision-stock",
   "name": "Integrated precision stock",
-  "shortName": "Int precision",
-  "type": "attachment",
+  "shortName": "Int stock",
   "size": [2, 1],
   "value": 14000,
   "weight": 0.55,
   "rarity": "common",
+  "type": "attachment",
   "slot": "stock",
+  "weapons": ["m250"],
   "platforms": ["ar15"],
-  "stock": {
-    "length": 1
-  },
   "mods": {
     "recoilUp": -12,
     "recoilSide": -12,
-    "handling": 12,
-    "stability": -9
+    "stability": -9,
+    "handling": 12
+  },
+  "stock": {
+    "length": 1
   },
   "model": {
     "parts": [
@@ -25,27 +26,30 @@
         "type": "cylinder",
         "pos": [0, 0, -0.049],
         "pitch": 90,
-        "radius": 0.0175,
-        "height": 0.01,
         "color": "#161719",
         "name": "castle nut",
         "group": "stock",
+        "radius": 0.0175,
+        "height": 0.01,
         "sides": 6
       },
       {
         "type": "cylinder",
         "pos": [0, 0, 0.029],
         "pitch": 90,
-        "radius": 0.0148,
-        "height": 0.158,
         "color": "#202123",
         "name": "buffer tube",
         "group": "stock",
+        "radius": 0.0148,
+        "height": 0.158,
         "sides": 8
       },
       {
         "type": "hull",
         "pos": [0, 0.00837, 0.041],
+        "color": "#3a3d41",
+        "name": "sleeve",
+        "group": "stock",
         "points": [
           [-0.01, -0.01437, -0.041],
           [-0.01, -0.01437, 0.041],
@@ -63,14 +67,14 @@
           [-0.0145, 0.00963, 0.041],
           [-0.0145, -0.00987, -0.041],
           [-0.0145, -0.00987, 0.041]
-        ],
-        "color": "#3a3d41",
-        "name": "sleeve",
-        "group": "stock"
+        ]
       },
       {
         "type": "hull",
         "pos": [0, -0.0176, 0.1004],
+        "color": "#3a3d41",
+        "name": "butt",
+        "group": "stock",
         "points": [
           [0.016, 0.0436, -0.0104],
           [-0.016, 0.0436, -0.0104],
@@ -82,14 +86,14 @@
           [-0.016, -0.0424, -0.0064],
           [0.016, -0.0024, -0.0064],
           [-0.016, -0.0024, -0.0064]
-        ],
-        "color": "#3a3d41",
-        "name": "butt",
-        "group": "stock"
+        ]
       },
       {
         "type": "hull",
         "pos": [0, -0.0315, 0.0595],
+        "color": "#45494e",
+        "name": "toe strut",
+        "group": "stock",
         "points": [
           [0.0055, 0.0275, -0.0415],
           [-0.0055, 0.0275, -0.0415],
@@ -99,46 +103,43 @@
           [-0.0055, -0.0265, 0.0405],
           [0.0055, -0.0285, 0.0265],
           [-0.0055, -0.0285, 0.0265]
-        ],
-        "color": "#45494e",
-        "name": "toe strut",
-        "group": "stock"
+        ]
       },
       {
         "type": "slab",
         "pos": [0, -0.017, 0.1195],
-        "size": [0.035, 0.09, 0.015],
-        "corners": [0.004, 0.004, 0.004, 0.004],
-        "segments": 2,
         "color": "#18191a",
         "name": "butt pad",
-        "group": "stock"
+        "group": "stock",
+        "size": [0.035, 0.09, 0.015],
+        "corners": [0.004, 0.004, 0.004, 0.004],
+        "segments": 2
       },
       {
         "type": "box",
         "pos": [0, -0.008, 0.02],
-        "size": [0.008, 0.005, 0.028],
         "color": "#161719",
         "name": "adjustment lever",
-        "group": "stock"
+        "group": "stock",
+        "size": [0.008, 0.005, 0.028]
       },
       {
         "type": "cylinder",
         "pos": [0, -0.055, 0.1],
         "roll": 90,
-        "radius": 0.0032,
-        "height": 0.036,
         "color": "#202123",
         "name": "sling loop",
-        "group": "stock"
+        "group": "stock",
+        "radius": 0.0032,
+        "height": 0.036
       },
       {
         "type": "box",
         "pos": [0, 0.028, 0.06496],
-        "size": [0.0203, 0.01, 0.06944],
         "color": "#45494e",
         "name": "cheek riser",
-        "group": "stock"
+        "group": "stock",
+        "size": [0.0203, 0.01, 0.06944]
       }
     ],
     "foregrip": {
@@ -146,49 +147,48 @@
         {
           "type": "slab",
           "pos": [0, -0.003, 0],
-          "size": [0.02, 0.006, 0.03],
           "color": "#161719",
-          "corners": [0.0015, 0.0015, 0.0015, 0.0015],
-          "segments": 1,
           "name": "rail clamp",
-          "group": "foregrip"
+          "group": "foregrip",
+          "size": [0.02, 0.006, 0.03],
+          "corners": [0.0015, 0.0015, 0.0015, 0.0015],
+          "segments": 1
         },
         {
           "type": "box",
           "pos": [0.0105, -0.004, 0],
-          "size": [0.002, 0.004, 0.01],
           "color": "#55585d",
           "name": "clamp screw",
-          "group": "foregrip"
+          "group": "foregrip",
+          "size": [0.002, 0.004, 0.01]
         },
         {
           "type": "cylinder",
           "pos": [0, -0.031, 0.006],
+          "yaw": 22.5,
+          "pitch": -13.49573,
+          "color": "#3a3d41",
+          "name": "grip",
+          "group": "foregrip",
           "radius": 0.0098,
           "radiusTop": 0.0113,
           "height": 0.05142,
-          "pitch": -13.49573,
-          "color": "#3a3d41",
-          "sides": 8,
-          "yaw": 22.5,
-          "name": "grip",
-          "group": "foregrip"
+          "sides": 8
         },
         {
           "type": "cylinder",
           "pos": [0, -0.058, 0.012],
-          "radius": 0.0108,
-          "height": 0.004,
+          "yaw": 22.5,
           "pitch": -13.49573,
           "color": "#18191a",
-          "sides": 8,
-          "yaw": 22.5,
           "name": "end cap",
-          "group": "foregrip"
+          "group": "foregrip",
+          "radius": 0.0108,
+          "height": 0.004,
+          "sides": 8
         }
       ],
       "support": [0, -0.034, 0.0054]
     }
-  },
-  "weapons": ["m250"]
+  }
 }

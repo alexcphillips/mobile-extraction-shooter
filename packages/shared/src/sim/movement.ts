@@ -12,7 +12,7 @@ import { heldWeapon } from './gear';
 import { legSpeedScale } from './health';
 import { canSprint, loadSpeed } from './weight';
 import { STAMINA, spendStamina, staminaToSprint, updateStamina } from './stamina';
-import { eyeHeight, eyeX, eyeZ, type Character, type PlayerInput } from './state';
+import { ADMIN_FAST_SCALE, eyeHeight, eyeX, eyeZ, type Character, type PlayerInput } from './state';
 import { hypot, hypot3 } from '../math';
 
 /** Movement tuning. Distances in meters, speeds in meters per second. */
@@ -355,7 +355,11 @@ function walk(
       knife *
       legSpeedScale(c.health) *
       wadeScale(c, world) *
-      (c.ai ? 1 : loadSpeed(c.load ?? 0) * (c.burden?.moveSpeed ?? 1)) *
+      (c.ai
+        ? 1
+        : c.admin?.fast
+          ? ADMIN_FAST_SCALE
+          : loadSpeed(c.load ?? 0) * (c.burden?.moveSpeed ?? 1)) *
       // Aiming slows it by its gun's handling, as far as it's aimed (WS-4), AI too.
       (1 - (1 - (c.aimMove ?? 1)) * c.aim);
     if (c.using) speed = Math.min(speed, M.useSpeed);
@@ -363,7 +367,12 @@ function walk(
     c.vz = wishZ * speed;
     limitSlope(c, world);
   } else {
-    steerInAir(c, wishX, wishZ, sprint ? M.sprintSpeed : M.walkSpeed);
+    steerInAir(
+      c,
+      wishX,
+      wishZ,
+      (sprint ? M.sprintSpeed : M.walkSpeed) * (c.admin?.fast ? ADMIN_FAST_SCALE : 1),
+    );
   }
 
   // Move across, then out of anything solid. Stepping onto low things is allowed in the

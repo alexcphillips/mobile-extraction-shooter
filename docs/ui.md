@@ -121,6 +121,11 @@ Filters in sentence case. Active chip: accent border and text on a faint accent 
 - **On touch the chips get the toolbar's row.** A search beside them folds into an icon button that opens the field across the row (a close button puts the chips back), sort is an icon button, and toggles such as Show locked go in the sort menu. A PC keeps the field and buttons in the row.
 - **One toolbar.** `Tools` is that row (search, chips, sort, one toggle), sticky over the list; a list with a search or sort uses it rather than building its own.
 
+### Menu
+A button that opens a short list over the page, such as a sort: the list on a dark cell fill with a hairline border, items as plain lines, the one picked in accent, an on/off setting ticked and set apart by a line above it. Game screens use `Menu` and `MenuItem`, never a native `<select>` (a pad's cursor can't open one; the dev editors keep theirs).
+- **It closes the way a native menu does**: picking an item, a press anywhere outside it (touch, mouse or the pad cursor) or Escape. The press outside still does what it would have; Escape closes only the menu, not the page under it.
+- It opens below its button, or above from a bar along a panel's bottom (`up`).
+
 ### List row
 For market, quest and result lists: an optional picture first, the name, meta in muted under or beside it, the value right-aligned in tabular figures. The whole row is the tap target: no buttons inside a row.
 - **A tapped row opens under it** what can be done with it (buy, list, cancel, invite), one row at a time, marked open with an accent edge; that's where its main action goes. `RowOpen` is that strip: actions on the right, a note or a lesser action on the left.

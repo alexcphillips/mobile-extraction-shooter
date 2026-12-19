@@ -398,13 +398,10 @@ const weaponOptionSchema = z.strictObject({
   weight: positive,
   item: idSchema,
   /**
-   * The round it's loaded with and carries spares of (the loadout's `spares`), picked by weight from rounds of its
-   * caliber. Left out, its own (WeaponDef.ammo).
+   * The round it's loaded with and carries spares of (the loadout's `spares`), picked by
+   * weight from rounds of its caliber. A gun has no round of its own, so it's always named.
    */
-  ammo: z
-    .array(z.strictObject({ weight: positive, item: idSchema }))
-    .min(1)
-    .optional(),
+  ammo: z.array(z.strictObject({ weight: positive, item: idSchema })).min(1),
   /** Each attachment goes on with its chance (1 if left out); the first to roll in a slot wins. */
   attachments: z.array(z.strictObject({ item: idSchema, chance: fraction.optional() })).optional(),
 });
@@ -618,7 +615,7 @@ export function checkEnemies(
           if (!fits(items, gun, attachmentDef(items, a.item)))
             throw new Error(`"${a.item}" doesn't fit "${w.item}"`);
         }
-        for (const a of w.ammo ?? []) {
+        for (const a of w.ammo) {
           if (!firesRound(items, gun, a.item))
             throw new Error(`"${w.item}" doesn't fire "${a.item}"`);
         }

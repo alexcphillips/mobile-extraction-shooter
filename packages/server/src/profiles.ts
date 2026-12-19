@@ -14,6 +14,8 @@ import {
   sameStanding,
   settleBags,
   settleFits,
+  mailSpill,
+  type Item,
   settleGuns,
   settleHangarSpace,
   settlePockets,
@@ -28,16 +30,21 @@ import { body, fail, isObject } from './errors';
 /**
  * A stored profile, loaded through its format's migrations, with any pistol moved out of
  * a primary slot, the vault and stash pages given their Hangar levels' sizes (H4), old 4×1 pockets split into slots, bags given their defs' shapes and items that
- * grew re-fitted (all need the items, so they aren't format migrations).
+ * grew re-fitted (all need the items, so they aren't format migrations). What the stash has
+ * no room for goes to Mail. That Mail, and the migrations', is dated `at`: pass the stored
+ * row's updated_at, so every read until the next write builds the same messages (PUT
+ * refuses a profile whose Mail differs from the stored one's).
  */
-export function parseProfile(data: string): Profile {
-  const p = loadContent(PROFILE_FORMAT, JSON.parse(data), 'profile');
+export function parseProfile(data: string, at = Date.now()): Profile {
+  const p = loadContent(PROFILE_FORMAT, JSON.parse(data), 'profile', at);
   const items = loadItems();
-  settleGuns(items, p.gear, p.stash);
-  settleHangarSpace(items, p);
-  settlePockets(items, p.gear, p.stash);
-  settleBags(items, p.gear, p.stash);
-  settleFits(items, p.gear, p.stash);
+  const spill: Item[] = [];
+  settleGuns(items, p.gear, p.stash, spill);
+  settleHangarSpace(items, p, spill);
+  settlePockets(items, p.gear, p.stash, spill);
+  settleBags(items, p.gear, p.stash, spill);
+  settleFits(items, p.gear, p.stash, spill);
+  mailSpill(p, spill, at);
   return p;
 }
 
@@ -46,7 +53,7 @@ export async function profileResponse(db: D1Database, account: string): Promise<
   const [row, raid] = await Promise.all([
     db
       .prepare(
-        'SELECT a.username, a.settings, a.settings_at, p.version, p.data FROM profiles p JOIN accounts a ON a.id = p.account_id WHERE p.account_id = ?',
+        'SELECT a.username, a.settings, a.settings_at, p.version, p.data, p.updated_at FROM profiles p JOIN accounts a ON a.id = p.account_id WHERE p.account_id = ?',
       )
       .bind(account)
       .first<{
@@ -55,6 +62,7 @@ export async function profileResponse(db: D1Database, account: string): Promise<
         settings_at: number;
         version: number;
         data: string;
+        updated_at: number | null;
       }>(),
     db
       .prepare(
@@ -67,7 +75,7 @@ export async function profileResponse(db: D1Database, account: string): Promise<
   return {
     username: row.username,
     version: row.version,
-    profile: parseProfile(row.data),
+    profile: parseProfile(row.data, row.updated_at ?? Date.now()),
     raid: raid
       ? {
           id: raid.id,

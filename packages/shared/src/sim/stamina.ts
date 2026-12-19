@@ -55,7 +55,7 @@ export function staminaToSprint(c: Character): boolean {
 
 /** Takes a chunk (a jump, a vault) off a player's stamina. Enemies have none to spend. */
 export function spendStamina(c: Character, share: number): void {
-  if (c.ai) return;
+  if (c.ai || c.admin?.fast) return;
   setStamina(c, (c.stamina ?? 1) - share);
   rest(c);
 }
@@ -72,6 +72,12 @@ function rest(c: Character): void {
  */
 export function updateStamina(c: Character, sprinting: boolean): void {
   if (c.ai) return;
+  // The fast cheat: always fresh.
+  if (c.admin?.fast) {
+    if (c.stamina !== undefined || c.winded) setStamina(c, 1);
+    unset(c, 'staminaRest');
+    return;
+  }
   const now = c.stamina ?? 1;
   const stomach = stomachBlacked(c.health);
   const cap = stomach ? STAMINA.stomachCap : 1;

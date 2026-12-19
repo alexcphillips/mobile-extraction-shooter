@@ -62,8 +62,8 @@ function setup(tx = 0, tz = -1, boxes: BoxDef[] = []) {
   const state = createState(3);
   const player = spawnCharacter(state, world, 0, 0);
   const target = spawnCharacter(state, world, tx, tz);
-  giveWeapon(player, items, 'rifle');
-  giveWeapon(player, items, 'pistol');
+  giveWeapon(player, items, 'rifle', [], 'round');
+  giveWeapon(player, items, 'pistol', [], 'round');
   equip(player, items, 'knife', createItem(items, 'knife'));
   equip(player, items, 'backpack', createItem(items, 'backpack'));
   stow(player, items, { item: 'round', count: 100 });

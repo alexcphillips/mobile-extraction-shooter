@@ -45,7 +45,7 @@ export function equipLoadout(c: Character, items: ItemDb, loadout: LoadoutDef, r
     if (placeParts(gunDef, items, [...attachments, a.item]).at(-1) === null) continue;
     attachments.push(a.item);
   }
-  const ammo = w.ammo?.length ? byWeight(rng, w.ammo).item : gunDef.ammo;
+  const ammo = byWeight(rng, w.ammo).item;
   // Spares are loot only, as its reloads never run out (features/reloading.md → Enemies).
   const [lo, hi] = loadout.spares[spareKind(gunDef)];
   const level = roundOf(items, ammo)?.level ?? 1;

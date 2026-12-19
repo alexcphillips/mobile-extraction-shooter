@@ -4,53 +4,18 @@
   "name": "Keys (any map)",
   "rolls": [1, 1],
   "items": [
-    {
-      "item": "harbor-spares-key",
-      "weight": 1.7
-    },
-    {
-      "item": "hotel-command-key",
-      "weight": 1.7
-    },
-    {
-      "item": "dorms-room-203-key",
-      "weight": 1
-    },
-    {
-      "item": "dorms-room-210-key",
-      "weight": 1
-    },
-    {
-      "item": "ferry-lost-property-key",
-      "weight": 1
-    },
-    {
-      "item": "substation-keycard",
-      "weight": 1
-    },
-    {
-      "item": "voltex-server-key",
-      "weight": 1
-    },
-    {
-      "item": "bank-deposit-key",
-      "weight": 0.8
-    },
-    {
-      "item": "captains-cabin-key",
-      "weight": 0.8
-    },
-    {
-      "item": "ferry-server-room-key",
-      "weight": 0.7
-    },
-    {
-      "item": "customs-director-key",
-      "weight": 0.6
-    },
-    {
-      "item": "citadel-key",
-      "weight": 0.4
-    }
+    { "item": "harbor-spares-key", "weight": 4 },
+    { "item": "dorms-room-203-key", "weight": 2 },
+    { "item": "dorms-room-210-key", "weight": 2 },
+    { "item": "ferry-lost-property-key", "weight": 2 },
+    { "item": "substation-keycard", "weight": 2 },
+    { "item": "captains-cabin-key", "weight": 1.67 },
+    { "item": "decon-booth-key", "weight": 1.56 },
+    { "item": "ferry-server-room-key", "weight": 1.43 },
+    { "item": "customs-director-key", "weight": 1.11 },
+    { "item": "citadel-key", "weight": 1 },
+    { "item": "bank-deposit-key", "weight": 0.92 },
+    { "item": "voltex-server-key", "weight": 0.86 },
+    { "item": "hotel-command-key", "weight": 0.85 }
   ]
 }

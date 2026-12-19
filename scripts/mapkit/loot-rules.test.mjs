@@ -4,9 +4,12 @@
 // only too; epic and lower may roll in containers (the user's call). The paintings are
 // listed by hand, since two are modeled without a canvas; their rarity decides the rest.
 // Gear (ammo, armor) isn't a valuable: the military table's top rounds are the user's call.
+// A table marked `looseOnly` (the mythic tables, 2026-12-18) may sit in any blend: a
+// container leaves it out, so only a loose spot rolls it.
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { keysTable } from '../keys-table.mjs';
 import { readContent } from './import-ts.mjs';
 
 const CONTENT = resolve(import.meta.dirname, '../../content');
@@ -89,18 +92,20 @@ describe('loot rules', () => {
       if (id === 'storage-shuttle-robot') return true;
       return i.rarity === 'mythic' || (PAINTINGS.has(id) && i.rarity === 'legendary');
     };
+    const tables = new Map(json('loot-tables').map((t) => [t.id, t]));
     const rolled = new Set();
-    for (const c of json('loot-containers')) tablesOf(c.loot ?? {}).forEach((t) => rolled.add(t));
+    // a container leaves a loose-only table (a mythic table) out of its blend; a body doesn't
+    const contAdd = (t) => !tables.get(t)?.looseOnly && rolled.add(t);
+    for (const c of json('loot-containers')) tablesOf(c.loot ?? {}).forEach(contAdd);
     for (const e of json('enemies')) tablesOf(e.loot ?? {}).forEach((t) => rolled.add(t));
     const walk = (n) => {
       if (Array.isArray(n)) return n.forEach(walk);
       if (!n || typeof n !== 'object') return;
       const loot = n.loot;
-      if (loot?.container) tablesOf(loot).forEach((t) => rolled.add(t));
+      if (loot?.container) tablesOf(loot).forEach(contAdd);
       Object.values(n).forEach((v) => typeof v === 'object' && walk(v));
     };
     [...json('maps'), ...json('prefabs')].forEach(walk);
-    const tables = new Map(json('loot-tables').map((t) => [t.id, t]));
     const bad = [];
     for (const id of rolled) {
       // a safe may hold a red (the user's calls): now and then a small one in any safe
@@ -116,6 +121,31 @@ describe('loot rules', () => {
   // outside maps gives it (a boss's loadout, a vendor, a quest, a kit).
   // No container is often empty, an empty one never feels good (the user's call): every
   // kind caps the empty share a place or blend can give it.
+  // The user's call (2026-12-18): a mythic rolls from its category's blends, never from a
+  // spot of its own. Port is frozen and keeps its old spots until it's deleted.
+  it('every mythic table is loose-only, and no live map has a spot that rolls only mythics', () => {
+    const tables = new Map(json('loot-tables').map((t) => [t.id, t]));
+    const notLoose = [...tables.values()]
+      .filter((t) => t.id.startsWith('mythic-') && !t.looseOnly)
+      .map((t) => t.id);
+    expect(notLoose).toEqual([]);
+    const bad = [];
+    const walk = (n, map) => {
+      if (Array.isArray(n)) return n.forEach((x) => walk(x, map));
+      if (!n || typeof n !== 'object') return;
+      for (const loot of [n.type === 'lootSpawn' ? n : null, n.spotLoot]) {
+        if (!loot) continue;
+        const ts = loot.lootTable ? [loot.lootTable] : mixTables(loot.mix ?? loot);
+        if (ts.length && ts.every((t) => tables.get(t)?.looseOnly))
+          bad.push(`${map}: ${n.id} rolls only ${ts.join(', ')}`);
+      }
+      Object.values(n).forEach((v) => typeof v === 'object' && walk(v, map));
+    };
+    for (const m of json('maps')) if (m.id !== 'port') walk(m, m.id);
+    for (const p of json('prefabs')) walk(p, `prefab ${p.id}`);
+    expect(bad).toEqual([]);
+  });
+
   it('every container kind is rarely empty', () => {
     const loose = json('loot-containers')
       .filter((k) => !(k.maxEmpty !== undefined && k.maxEmpty <= 0.1))
@@ -125,6 +155,20 @@ describe('loot rules', () => {
 
   it("every locked door's key can be found", () => {
     const tables = new Map(json('loot-tables').map((t) => [t.id, t]));
+    const prefabs = new Map(json('prefabs').map((p) => [p.id, p]));
+    // what a placed prefab's own spots roll: a kept spot always, the rest unless re-themed
+    const ownSpots = (copy, seen = new Set()) => {
+      const p = prefabs.get(copy.prefab);
+      if (!p || seen.has(p.id)) return [];
+      seen.add(p.id);
+      return (p.nodes ?? []).flatMap((n) =>
+        n.type === 'prefab'
+          ? ownSpots(n, seen)
+          : n.type === 'lootSpawn' && (n.keep || copy.spotLoot === undefined)
+            ? tablesOf(n)
+            : [],
+      );
+    };
     const elsewhere = ['loadouts', 'enemies', 'vendors', 'quests', 'starting-kits', 'tutorials']
       .map((d) => JSON.stringify(json(d)))
       .join('\n');
@@ -139,6 +183,11 @@ describe('loot rules', () => {
         if (typeof n.door?.key === 'string') keys.add(n.door.key);
         if (n.type === 'lootSpawn' || n.loot?.container)
           tablesOf(n.loot ?? n).forEach((t) => rolled.add(t));
+        if (n.type === 'prefab') {
+          ownSpots(n).forEach((t) => rolled.add(t));
+          if (typeof n.spotLoot === 'string') rolled.add(n.spotLoot);
+          else if (n.spotLoot) mixTables(n.spotLoot).forEach((t) => rolled.add(t));
+        }
         Object.values(n).forEach((v) => typeof v === 'object' && walk(v));
       };
       walk(map.nodes);
@@ -147,6 +196,13 @@ describe('loot rules', () => {
         if (!onMap(k) && !elsewhere.includes(`"${k}"`)) bad.push(`${map.id}: ${k}`);
     }
     expect(bad).toEqual([]);
+  });
+
+  // `keys` holds every key but the tutorial's, weighted by rarity and value (the user's call):
+  // scripts/keys-table.mjs writes it from the key items, so a new or repriced key needs a re-run.
+  it('the keys table is as keys-table.mjs writes it', () => {
+    const table = json('loot-tables').find((t) => t.id === 'keys');
+    expect(table).toEqual(keysTable(json('items')));
   });
 
   // A prefab can be searched everywhere or nowhere (the user's rule): either it holds its own

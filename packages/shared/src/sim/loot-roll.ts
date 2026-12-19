@@ -54,15 +54,11 @@ export function lootRounds(items: ItemDb, caliber: string): readonly string[] {
 
 /**
  * A gun found in a raid (2026-11-09): one full magazine of a round picked at random from
- * lootRounds for its caliber, whatever its own round is; empty if its caliber has none.
+ * lootRounds for its caliber; empty if its caliber has none.
  */
 export function createLootGun(items: ItemDb, id: string, rng: Rng): WeaponState {
   const rounds = lootRounds(items, caliberOf(items, weaponDef(items, id)));
-  if (!rounds.length) {
-    const gun = createWeapon(items, id);
-    gun.mag = 0;
-    return gun;
-  }
+  if (!rounds.length) return createWeapon(items, id);
   return createWeapon(items, id, [], rounds[nextInt(rng, rounds.length)]);
 }
 
@@ -109,19 +105,31 @@ export interface ContainerLoot {
 
 /**
  * A container's mix: its own (its blend's), its one table, else its kind's; undefined if
- * none.
+ * none. Loose-only tables (a mythic table) are left out, so one blend serves containers and
+ * loose spots alike and only a loose spot can turn up its mythic share.
  */
 export function containerMix(
   c: ContainerLoot,
   kinds: LootKinds,
   blends: LootBlends,
+  tables: LootTables,
 ): LootMix | undefined {
   const kind = kinds.get(c.container);
   let mix: LootMix | undefined;
   if (c.mix) mix = resolveMix(c.mix, blends);
   else if (c.lootTable !== undefined) mix = { tables: { [c.lootTable]: 1 } };
   else mix = kind?.loot && resolveMix(kind.loot, blends);
+  if (mix) mix = withoutLooseOnly(mix, tables);
   return mix && kind?.maxEmpty !== undefined ? capEmpty(mix, kind.maxEmpty) : mix;
+}
+
+/** A mix without its loose-only tables; the same mix if it has none. */
+function withoutLooseOnly(mix: LootMix, tables: LootTables): LootMix {
+  const ids = Object.keys(mix.tables);
+  if (!ids.some((id) => tables.get(id)?.looseOnly)) return mix;
+  const kept: Record<string, number> = {};
+  for (const id of ids) if (!tables.get(id)?.looseOnly) kept[id] = mix.tables[id]!;
+  return { ...mix, tables: kept };
 }
 
 /** A mix whose empty pick is at most `max` of its picks. */
@@ -149,8 +157,8 @@ const NOTHING = '';
 
 /**
  * A container's items from a mix. Without `each`, one pick (a table or nothing) for the
- * whole container, then that table's rolls; with it, the rolls of a table picked by
- * weight, then a pick for every item, so the empty weight leaves single items out. A
+ * whole container, then that table's rolls; with it, the mix's rolls or those of a table
+ * picked by weight, then a pick for every item, so the empty weight leaves single items out. A
  * mix of one table rolls the same as that table did before mixes.
  */
 export function rollMix(items: ItemDb, tables: LootTables, mix: LootMix, rng: Rng): Item[] {
@@ -164,9 +172,11 @@ export function rollMix(items: ItemDb, tables: LootTables, mix: LootMix, rng: Rn
     return id === NOTHING ? [] : rollTable(items, table(tables, id), rng);
   }
   if (!options.length) return [];
-  const t = table(tables, options.length === 1 ? options[0]!.id : byWeight(rng, options).id);
+  const rolls =
+    mix.rolls ??
+    table(tables, options.length === 1 ? options[0]!.id : byWeight(rng, options).id).rolls;
   const out: Item[] = [];
-  const n = nextIntIn(rng, t.rolls[0], t.rolls[1]);
+  const n = nextIntIn(rng, rolls[0], rolls[1]);
   for (let i = 0; i < n; i++) {
     const id = pick();
     const item = id === NOTHING ? undefined : rollItem(items, table(tables, id), rng);
@@ -190,7 +200,7 @@ export function fillLootContainers(
   const mixOf = new Map<string, LootMix>();
   for (const m of map.markers) {
     if (m.type !== 'lootContainer') continue;
-    const mix = containerMix(m, kinds, blends);
+    const mix = containerMix(m, kinds, blends, tables);
     if (!mix) throw new Error(`loot container ${m.id}: no loot, and its kind has none`);
     mixOf.set(m.id, mix);
   }

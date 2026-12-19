@@ -8,7 +8,7 @@ import { spawnEnemy } from './ai';
 import { createItem } from './create-item';
 import { addGround } from './ground';
 import { createGear, equip, heldWeapon, unequip, type ContainerState } from './gear';
-import type { WeaponState } from './weapons';
+import { createWeapon, type WeaponState } from './weapons';
 import { dealDamage, HEAD } from './health';
 import {
   applyInventory,
@@ -58,7 +58,7 @@ function setup() {
   const c = spawnCharacter(state, world, 0, 0);
   equip(c, items, 'backpack', createItem(items, 'backpack'));
   const enemy = spawnEnemy(state, world, 1, 0, 0, 0, {});
-  equip(enemy, items, 'primary1', createItem(items, 'rifle'));
+  equip(enemy, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
   dealDamage(state, enemy, HEAD, 1000, 0);
   const crate: LootContainer = {
     id: 'crate',
@@ -141,10 +141,10 @@ describe('double-tapping gear in a raid', () => {
     expect(c.gear.helmet?.item).toBe('full-helmet');
     expect(bag.items.map((g) => [g.item.item, g.x, g.y])).toEqual([['helmet', x, y]]);
     // And a gun from the bag, both gun slots full, swaps with the one in hand.
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
-    equip(c, items, 'primary2', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
+    equip(c, items, 'primary2', createWeapon(items, 'rifle', [], 'round'));
     c.gear.hand = 'primary1';
-    addItem(items, bag, createItem(items, 'rifle'));
+    addItem(items, bag, createWeapon(items, 'rifle', [], 'round'));
     const gun = { owner: self, grid: 'backpack', index: 1, item: 'rifle' } as const;
     const before = c.gear.primary1;
     expect(act({ type: 'quick', from: gun, to: self })).toBe(true);
@@ -222,7 +222,7 @@ describe('found in raid', () => {
 
   it('stays brought through a drop and pick up', () => {
     const { c, box, act } = setup();
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     markBrought(c);
     act({ type: 'quick', from: rifle, to: box });
     act({ type: 'quick', from: loot('rifle'), to: self });
@@ -347,7 +347,7 @@ describe('looting', () => {
     act({ type: 'quick', from: { owner: body, slot: 'sidearm', item: 'pistol' }, to: self });
     expect(c.gear.sidearm?.item).toBe('pistol');
     for (let i = 0; i < 2; i++) {
-      equip(enemy, items, 'primary1', createItem(items, 'rifle'));
+      equip(enemy, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
       act({ type: 'quick', from: { owner: body, slot: 'primary1', item: 'rifle' }, to: self });
     }
     expect(c.gear.primary2?.item).toBe('rifle');
@@ -597,10 +597,10 @@ describe('looting', () => {
 
   it('swaps a gun onto your gun, yours into your backpack, each with its own rounds', () => {
     const { c, crate, box, act } = setup();
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     const mine = c.gear.primary1!;
     mine.mag = 10;
-    const theirs = createItem(items, 'rifle') as WeaponState;
+    const theirs = createWeapon(items, 'rifle', [], 'round') as WeaponState;
     theirs.mag = 30;
     placeAt(items, crate.grid, theirs, 0, 0, false);
     const onto = { owner: self, slot: 'primary1' } as const;
@@ -737,7 +737,7 @@ describe('looting', () => {
     expect(enemy.gear.helmet?.item).toBe('helmet');
 
     // Your rifle dragged onto its rifle, from your hands: they swap slots.
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     const mine = c.gear.primary1!;
     const onIt = { owner: body, slot: 'primary1' } as const;
     expect(act({ type: 'move', from: onMe, to: onIt })).toBe(true);
@@ -781,7 +781,7 @@ describe('looting', () => {
       }),
     ).toBe(false);
     // Slot to slot across owners: your rifle and the body's swap.
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     const mine = c.gear.primary1;
     const theirs = enemy.gear.primary1;
     expect(
@@ -968,7 +968,7 @@ describe('looting', () => {
 
   it('moves an attachment from one gun to another, swapping when it can', () => {
     const { state, c, enemy, body, act } = setup();
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     equip(c, items, 'sidearm', createItem(items, 'pistol'));
     const mine = c.gear.primary1 as WeaponState;
     const pistol = c.gear.sidearm as WeaponState;
@@ -1030,7 +1030,7 @@ describe('looting', () => {
 
   it('moves a magazine between guns, stowing what the old one held or dropping it', () => {
     const { state, c, enemy, body, act } = setup();
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     const mine = c.gear.primary1 as WeaponState;
     const theirs = enemy.gear.primary1 as WeaponState;
     theirs.attachments.magazine = 'big-mag';
@@ -1085,7 +1085,7 @@ describe('looting', () => {
 
   it('stows the rounds a smaller magazine hands back, or drops them with no room', () => {
     const { state, c, act } = setup();
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     const rifle = c.gear.primary1 as WeaponState;
     const gun = { owner: self, slot: 'primary1', item: 'rifle' } as const;
     // From the backpack: a 1×2 doesn't go in the pockets' 1×1 slots.
@@ -1126,7 +1126,7 @@ describe('looting', () => {
 
   it('strips a gun into the backpack, then the rig, then the ground', () => {
     const { state, c, act } = setup();
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     const rifle = c.gear.primary1 as WeaponState;
     Object.assign(rifle.attachments, { optic: 'scope', muzzle: 'suppressor', magazine: 'big-mag' });
     rifle.mag = 50;
@@ -1169,7 +1169,7 @@ describe('looting', () => {
 
   it("unloads a gun's rounds into what you carry, and a body's gun into its own gear", () => {
     const { state, c, enemy, body, act } = setup();
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     const rifle = c.gear.primary1 as WeaponState;
     rifle.reloading = 1;
     const gun = { owner: self, slot: 'primary1', item: 'rifle' } as const;
@@ -1191,7 +1191,7 @@ describe('looting', () => {
 
   it('loads a gun from rounds dropped on it: tops it up, or swaps the rounds out', () => {
     const { state, c, enemy, body, act } = setup();
-    equip(c, items, 'primary2', createItem(items, 'rifle'));
+    equip(c, items, 'primary2', createWeapon(items, 'rifle', [], 'round'));
     const rifle = c.gear.primary2 as WeaponState;
     rifle.mag = 10;
     addItem(items, c.gear.pockets, createItem(items, 'round', 5));
@@ -1225,7 +1225,7 @@ describe('looting', () => {
 
   it('reloads the gun in hand with rounds dropped on it, taking the reload time', () => {
     const { state, c, box, crate, act } = setup();
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     c.draw = 0;
     const rifle = c.gear.primary1 as WeaponState;
     addItem(items, crate.grid, createItem(items, 'ap-round', 40));
@@ -1245,7 +1245,7 @@ describe('looting', () => {
 
   it('reloads the gun in hand from the backpack by hand, which R does not reach', () => {
     const { state, c, act } = setup();
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     equip(c, items, 'backpack', createItem(items, 'backpack'));
     c.draw = 0;
     const rifle = c.gear.primary1 as WeaponState;
@@ -1264,7 +1264,7 @@ describe('looting', () => {
   it('drops items at your feet and picks them up again, within reach', () => {
     const { state, c, crate, act } = setup();
     addItem(items, c.gear.pockets, createItem(items, 'bandage'));
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     const ground = { kind: 'ground' } as const;
     // Dropped by double-tap and by drag.
     expect(
@@ -1321,9 +1321,9 @@ describe('looting', () => {
   it('swaps a gear slot with an item on the ground, and leaves a partial stack there', () => {
     const { state, c, act } = setup();
     const ground = { kind: 'ground' } as const;
-    equip(c, items, 'primary1', createItem(items, 'rifle'));
+    equip(c, items, 'primary1', createWeapon(items, 'rifle', [], 'round'));
     const lying = addGround(state, {
-      item: createItem(items, 'rifle'),
+      item: createWeapon(items, 'rifle', [], 'round'),
       x: 0.5,
       y: 0,
       z: 0,

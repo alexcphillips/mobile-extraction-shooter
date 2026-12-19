@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "adar",
   "name": "ADAR 2-15",
   "type": "weapon",
@@ -9,7 +9,7 @@
   "value": 17000,
   "weight": 3.09,
   "rarity": "common",
-  "ammo": "ammo-556x45",
+  "caliber": "5.56x45",
   "hold": "rifle",
   "fireMode": "semi",
   "rpm": 800,

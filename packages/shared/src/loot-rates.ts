@@ -60,7 +60,7 @@ export function markerRolls(
   const out: MarkerRolls[] = [];
   for (const m of map.markers) {
     if (m.type === 'lootContainer') {
-      const mix = containerMix(m, kinds, blends);
+      const mix = containerMix(m, kinds, blends, tables);
       const rolls: [string, number][] = [];
       if (mix) {
         const opts = Object.entries(mix.tables);
@@ -70,8 +70,11 @@ export function markerRolls(
         if (!mix.each)
           for (const [t, w] of opts) rolls.push([t, ((there * w) / all) * mean(table(t).rolls)]);
         else {
-          // with `each`: the rolls of a table picked without the empty weight, then a pick per item
-          const n = opts.reduce((s, [t, w]) => s + (w / sum) * mean(table(t).rolls), 0);
+          // with `each`: the mix's rolls, or those of a table picked without the empty weight,
+          // then a pick per item
+          const n = mix.rolls
+            ? mean(mix.rolls)
+            : opts.reduce((s, [t, w]) => s + (w / sum) * mean(table(t).rolls), 0);
           for (const [t, w] of opts) rolls.push([t, (there * n * w) / all]);
         }
       }

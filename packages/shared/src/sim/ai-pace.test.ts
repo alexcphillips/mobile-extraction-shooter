@@ -81,7 +81,7 @@ function setup(
     patrol,
     skill: { ...DEFAULT_SKILL, sprints: true, ...(kind === 'scav' ? { walksAbout: true } : {}) },
   });
-  giveWeapon(c, TEST_ITEMS, 'rifle');
+  giveWeapon(c, TEST_ITEMS, 'rifle', [], 'round');
   if (patrol) c.ai!.activity = 'patrol';
   const run = (seconds: number, each: (c: Character) => void) => {
     for (let i = 0; i < seconds * TICK_RATE; i++) {

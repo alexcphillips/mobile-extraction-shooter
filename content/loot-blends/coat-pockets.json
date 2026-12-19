@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "coat-pockets",
+  "name": "Coat pockets",
+  "about": "A coat someone took off and left: what was in its pockets.",
+  "mix": {
+    "tables": {
+      "personal-kit": 1,
+      "household": 0.35,
+      "valuables": 0.03
+    }
+  }
+}

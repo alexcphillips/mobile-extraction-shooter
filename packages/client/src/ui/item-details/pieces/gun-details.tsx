@@ -99,15 +99,21 @@ function rowsFor(items: ItemDb, gun: WeaponState, s: WeaponStats, tab: TabId): R
   const def = weaponDef(items, gun.item);
   switch (tab) {
     case 'damage': {
-      const round = roundOf(items, loadedAmmo(items, gun))!;
+      // A gun never loaded names no round, so its damage is the rounds' (OtherRounds).
+      const loaded = loadedAmmo(gun);
+      const round = loaded === null ? null : roundOf(items, loaded);
       return [
-        ['Round', <RoundName key="r" round={round} />],
-        ['Damage', hits(round)],
-        ['Armor damage', String(round.armorDamage)],
+        ...(round
+          ? ([
+              ['Round', <RoundName key="r" round={round} />],
+              ['Damage', hits(round)],
+              ['Armor damage', String(round.armorDamage)],
+            ] as Row[])
+          : ([['Round', 'None loaded']] as Row[])),
         ['Fire rate', `${def.rpm} rpm · ${def.fireMode === 'auto' ? 'auto' : 'semi'}`],
         score(s, 'range'),
         ['Shots stop at', `${Math.round(s.range)} m`, true],
-        ...(round.falloff
+        ...(round?.falloff
           ? ([
               ['Full damage to', `${Math.round(round.falloff.from * s.rangeScale)} m`, true],
             ] as Row[])
@@ -149,10 +155,10 @@ function Rows({ rows }: { rows: Row[] }): ReactNode {
   );
 }
 
-/** The gun's other rounds against the one loaded: level, damage and armor damage. */
+/** The gun's other rounds against the one loaded (all, with none): level, damage and armor damage. */
 function OtherRounds({ items, gun }: { items: ItemDb; gun: WeaponState }): ReactNode {
   const def = weaponDef(items, gun.item);
-  const loaded = loadedAmmo(items, gun);
+  const loaded = loadedAmmo(gun);
   const rounds = [...items.values()]
     .filter(
       (d): d is RoundDef => d.type === 'ammo' && d.id !== loaded && firesRound(items, def, d.id),
@@ -161,7 +167,10 @@ function OtherRounds({ items, gun }: { items: ItemDb; gun: WeaponState }): React
   if (!rounds.length) return null;
   return (
     <section className="idp-rounds">
-      <h4>Other {caliberOf(items, def)} rounds</h4>
+      <h4>
+        {loaded === null ? '' : 'Other '}
+        {caliberOf(items, def)} rounds
+      </h4>
       <table>
         <thead>
           <tr>

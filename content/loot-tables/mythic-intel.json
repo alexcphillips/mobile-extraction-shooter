@@ -1,7 +1,8 @@
 {
   "formatVersion": 1,
   "id": "mythic-intel",
-  "name": "Mythic intel (loose only)",
+  "name": "Mythic intel",
+  "looseOnly": true,
   "rolls": [1, 1],
   "items": [
     {

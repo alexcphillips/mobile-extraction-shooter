@@ -6,7 +6,8 @@
   "mix": {
     "tables": {
       "medical": 1,
-      "marine-kit": 0.5
+      "marine-kit": 0.5,
+      "mythic-medical": 0.01
     },
     "each": true
   }

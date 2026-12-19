@@ -1,0 +1,292 @@
+{
+  "formatVersion": 3,
+  "id": "outdoor-shelf-low",
+  "name": "Outdoor gear shelf",
+  "tags": ["store"],
+  "colors": {
+    "base": "#3a3d40",
+    "body": "#7a6a55",
+    "edge": "#3a3d40",
+    "olive": "#4f6b3a",
+    "orange": "#c0602e",
+    "navy": "#2f4a6a",
+    "black": "#2b2b2b",
+    "lantern": "#3d5a3a",
+    "lamp-glass": "#e6d98c",
+    "canister": "#2f5f9a",
+    "steel": "#9aa3a8",
+    "boot": "#6b4a2e",
+    "sole": "#2b2b2b",
+    "canteen": "#5f7f6a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.92, 0.12, 0.9],
+      "color": "base"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0],
+      "size": [2.92, 1.13, 0.16],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-1.48, 0, 0],
+      "size": [0.04, 1.22, 0.9],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [1.48, 0, 0],
+      "size": [0.04, 1.22, 0.9],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0.25],
+      "size": [2.92, 0.03, 0.34],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.595, 0.423],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.085, 0.453],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, -0.25],
+      "size": [2.92, 0.03, 0.34],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.595, -0.422],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.085, -0.452],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.1, 0.09, 0.26],
+      "radius": 0.13,
+      "height": 0.32,
+      "sides": 8,
+      "color": "olive",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.1, 0.235, 0.26],
+      "radius": 0.136,
+      "height": 0.03,
+      "sides": 8,
+      "color": "black",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.09, 0.26],
+      "radius": 0.13,
+      "height": 0.32,
+      "sides": 8,
+      "color": "orange",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.235, 0.26],
+      "radius": 0.136,
+      "height": 0.03,
+      "sides": 8,
+      "color": "black",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 0.09, 0.26],
+      "radius": 0.13,
+      "height": 0.32,
+      "sides": 8,
+      "color": "navy",
+      "collide": false,
+      "pitch": 90,
+      "yaw": 70
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 0.235, 0.26],
+      "radius": 0.136,
+      "height": 0.03,
+      "sides": 8,
+      "color": "black",
+      "collide": false,
+      "pitch": 90,
+      "yaw": 70
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.63, 0.3],
+      "size": [0.3, 0.2, 0.22],
+      "color": "navy",
+      "collide": false,
+      "yaw": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.83, 0.2],
+      "size": [0.3, 0.12, 0.01],
+      "color": "orange",
+      "collide": false,
+      "yaw": 10
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.63, 0.26],
+      "size": [0.29, 0.025, 0.13],
+      "color": "sole",
+      "collide": false,
+      "yaw": -15
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.655, 0.26],
+      "size": [0.28, 0.08, 0.12],
+      "color": "boot",
+      "collide": false,
+      "yaw": -15
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.735, 0.26],
+      "size": [0.12, 0.08, 0.11],
+      "color": "boot",
+      "collide": false,
+      "yaw": -15
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.1, 0.09, -0.26],
+      "radius": 0.13,
+      "height": 0.32,
+      "sides": 8,
+      "color": "navy",
+      "collide": false,
+      "pitch": -90
+    },
+    {
+      "type": "cylinder",
+      "pos": [1.1, 0.235, -0.26],
+      "radius": 0.136,
+      "height": 0.03,
+      "sides": 8,
+      "color": "black",
+      "collide": false,
+      "pitch": -90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.75, 0.09, -0.26],
+      "radius": 0.13,
+      "height": 0.32,
+      "sides": 8,
+      "color": "orange",
+      "collide": false,
+      "pitch": -90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.75, 0.235, -0.26],
+      "radius": 0.136,
+      "height": 0.03,
+      "sides": 8,
+      "color": "black",
+      "collide": false,
+      "pitch": -90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.09, -0.26],
+      "radius": 0.13,
+      "height": 0.32,
+      "sides": 8,
+      "color": "olive",
+      "collide": false,
+      "pitch": -90,
+      "yaw": 70
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 0.235, -0.26],
+      "radius": 0.136,
+      "height": 0.03,
+      "sides": 8,
+      "color": "black",
+      "collide": false,
+      "pitch": -90,
+      "yaw": 70
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.63, -0.3],
+      "size": [0.3, 0.2, 0.22],
+      "color": "navy",
+      "collide": false,
+      "yaw": 10
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.83, -0.2],
+      "size": [0.3, 0.12, 0.01],
+      "color": "orange",
+      "collide": false,
+      "yaw": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 0.63, -0.26],
+      "size": [0.29, 0.025, 0.13],
+      "color": "sole",
+      "collide": false,
+      "yaw": -15
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 0.655, -0.26],
+      "size": [0.28, 0.08, 0.12],
+      "color": "boot",
+      "collide": false,
+      "yaw": -15
+    },
+    {
+      "type": "box",
+      "pos": [-0.7, 0.735, -0.26],
+      "size": [0.12, 0.08, 0.11],
+      "color": "boot",
+      "collide": false,
+      "yaw": -15
+    }
+  ]
+}

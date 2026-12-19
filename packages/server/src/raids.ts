@@ -16,6 +16,8 @@ import {
   restGear,
   settleBags,
   settleFits,
+  mailSpill,
+  type Item,
   settleGuns,
   settlePockets,
   type EndRaidRequest,
@@ -24,6 +26,7 @@ import {
   type ProfileResponse,
   type RaidKillXp,
   type ApiErrorCode,
+  nameOwnRounds,
   unfitOwnMagazines,
 } from '@mes/shared';
 import type { AppEnv } from './auth';
@@ -424,11 +427,22 @@ async function endRaid(
   // move a forged bigger vault's extra into the stash).
   // A raid started while a gun's own magazine was an item in its slot (ID-10).
   unfitOwnMagazines(gear);
-  settleGuns(items, gear, profile.stash);
-  settlePockets(items, gear, profile.stash);
-  settleBags(items, gear, profile.stash);
+  // A raid started while a gun holding its own round didn't name it.
+  nameOwnRounds(gear);
+  // What the stash has no room for goes to Mail (features/mail.md).
+  const spill: Item[] = [];
+  settleGuns(items, gear, profile.stash, spill);
+  settlePockets(items, gear, profile.stash, spill);
+  settleBags(items, gear, profile.stash, spill);
   // Items that grew since; only when everything's kept anyway (see settleFits).
-  if (keepAll) settleFits(items, gear, profile.stash);
+  if (keepAll) settleFits(items, gear, profile.stash, spill);
+  // Expected only when the raid Worker ran older item content than this one; a run of
+  // them with no deploy between points at a sim bug that misplaced items.
+  if (spill.length)
+    console.warn(
+      `raid ${id} (${row.raid}): ${spill.length} item(s) had no place and went to Mail: ${spill.map((i) => i.item).join(', ')}`,
+    );
+  mailSpill(profile, spill, Date.now());
   const bad = checkGear(items, gear, vaultShape(profile));
   if (bad) return ['invalid', bad];
   const map = raidDef(row.raid)?.map;

@@ -110,9 +110,11 @@ export class CoopGuest {
   static async server(
     room: string,
     status: (text: string) => void,
+    /** The admin cheats asked for (cheatQuery); the dev server alone reads them. */
+    cheats = '',
   ): Promise<{ guest: CoopGuest; welcome: Welcome }> {
     status('Connecting to the raid…');
-    const link = await RaidLink.connect(room);
+    const link = await RaidLink.connect(room, cheats);
     const guest = new CoopGuest(link);
     status('Waiting for the raid to start…');
     const welcome = await guest.welcomed(link);

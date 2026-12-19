@@ -1,0 +1,90 @@
+{
+  "formatVersion": 3,
+  "id": "army-cot",
+  "name": "Army cot",
+  "tags": ["military", "home"],
+  "colors": {
+    "frame": "#4a4f45",
+    "canvas": "#6f7a58",
+    "blanket": "#56604a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.36, 0],
+      "size": [0.72, 0.06, 1.9],
+      "color": "canvas"
+    },
+    {
+      "type": "box",
+      "pos": [-0.37, 0.38, 0],
+      "size": [0.04, 0.05, 1.94],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.37, 0.38, 0],
+      "size": [0.04, 0.05, 1.94],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.315, 0, -0.8],
+      "size": [0.03, 0.38, 0.04],
+      "color": "frame",
+      "collide": false,
+      "roll": 20
+    },
+    {
+      "type": "box",
+      "pos": [0.315, 0, -0.8],
+      "size": [0.03, 0.38, 0.04],
+      "color": "frame",
+      "collide": false,
+      "roll": -20
+    },
+    {
+      "type": "box",
+      "pos": [-0.315, 0, 0],
+      "size": [0.03, 0.38, 0.04],
+      "color": "frame",
+      "collide": false,
+      "roll": 20
+    },
+    {
+      "type": "box",
+      "pos": [0.315, 0, 0],
+      "size": [0.03, 0.38, 0.04],
+      "color": "frame",
+      "collide": false,
+      "roll": -20
+    },
+    {
+      "type": "box",
+      "pos": [-0.315, 0, 0.8],
+      "size": [0.03, 0.38, 0.04],
+      "color": "frame",
+      "collide": false,
+      "roll": 20
+    },
+    {
+      "type": "box",
+      "pos": [0.315, 0, 0.8],
+      "size": [0.03, 0.38, 0.04],
+      "color": "frame",
+      "collide": false,
+      "roll": -20
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, -0.76],
+      "size": [0.6, 0.14, 0.28],
+      "color": "blanket",
+      "collide": false,
+      "bulge": [0.02, 0.02, 0, 0.04, 0.03, 0.03]
+    }
+  ]
+}

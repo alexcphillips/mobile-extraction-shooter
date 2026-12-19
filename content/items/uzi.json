@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "uzi",
   "name": "Uzi",
   "type": "weapon",
@@ -9,7 +9,7 @@
   "value": 13300,
   "weight": 3.73,
   "rarity": "common",
-  "ammo": "ammo-9mm",
+  "caliber": "9x19",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 600,

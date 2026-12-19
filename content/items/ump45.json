@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "ump45",
   "name": "UMP 45",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 27400,
   "weight": 2.2,
   "rarity": "common",
-  "ammo": "ammo-45acp",
+  "caliber": ".45acp",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 600,

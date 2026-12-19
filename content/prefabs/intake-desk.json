@@ -1,0 +1,138 @@
+{
+  "formatVersion": 3,
+  "id": "intake-desk",
+  "name": "Decon intake desk",
+  "tags": ["military", "office"],
+  "colors": {
+    "table": "#6b6e62",
+    "leg": "#3a3d38",
+    "board": "#d8d0b8",
+    "ink": "#2a2a26",
+    "tag": "#e2c23a",
+    "bag": "#d9dfe0",
+    "paper": "#ece8da",
+    "clip": "#7a5a3a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0],
+      "size": [3, 0.04, 0.76],
+      "color": "table"
+    },
+    {
+      "type": "box",
+      "pos": [-1.42, 0, -0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.42, 0, 0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0, -0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0, 0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0, -0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.05, 0, 0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.42, 0, -0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.42, 0, 0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0.39],
+      "size": [2.6, 0.4, 0.02],
+      "color": "board",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, 0.403],
+      "size": [1.8, 0.16, 0.004],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0.76, -0.05],
+      "size": [0.4, 0.1, 0.3],
+      "color": "tag",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.76, -0.075],
+      "size": [0.5, 0.12, 0.35],
+      "color": "bag",
+      "collide": false,
+      "bulge": [0.01, 0.01, 0, 0.02, 0.01, 0.01]
+    },
+    {
+      "type": "box",
+      "pos": [0.45, 0.76, 0],
+      "size": [0.5, 0.02, 0.4],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.78, 0],
+      "size": [0.22, 0.01, 0.3],
+      "color": "clip",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.36, 0.791, 0.005],
+      "size": [0.18, 0.004, 0.25],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.585, 0.78, 0.025],
+      "size": [0.17, 0.01, 0.29],
+      "color": "paper",
+      "collide": false
+    }
+  ]
+}

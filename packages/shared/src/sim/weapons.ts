@@ -307,7 +307,10 @@ export interface ShotEvent {
 // Scratch for working out stats, so a tick allocates nothing.
 const stats = createWeaponStats();
 
-/** A new gun with its attachments and a full magazine of ammo (its own round if not given). */
+/**
+ * A new gun with its attachments: empty, or with a full magazine of `ammo` if given. A gun
+ * has no round of its own (the user's call): what it holds is always named (Item.loaded).
+ */
 export function createWeapon(
   items: ItemDb,
   id: string,
@@ -323,17 +326,30 @@ export function createWeapon(
     triggerHeld: false,
     attachments: noAttachments(),
   };
-  const def = weaponDef(items, id);
-  if (ammo !== undefined && ammo !== def.ammo) w.loaded = ammo;
+  weaponDef(items, id);
   // Its own magazine and stock are part of it (ID-10, AT-1b): only what was asked for.
   for (const a of attachments) attach(w, items, a);
-  w.mag = weaponStats(items, w, stats).magazine;
+  if (ammo !== undefined) {
+    w.loaded = ammo;
+    w.mag = weaponStats(items, w, stats).magazine;
+  }
   return w;
 }
 
-/** The round in a gun (or that its next reload keeps to): Item.loaded, else its own. */
-export function loadedAmmo(items: ItemDb, gun: Item): string {
-  return gun.loaded ?? weaponDef(items, gun.item).ammo;
+/**
+ * The round in a gun, or with none in it the one its next reload keeps to (Item.loaded);
+ * null for a gun never loaded. A gun with rounds in it always names them.
+ */
+export const loadedAmmo = (gun: Item): string | null => gun.loaded ?? null;
+
+/** The lowest-level round of a caliber in the item db (an endless reload's, with none named). */
+function plainestRound(items: ItemDb, caliber: string): string | null {
+  let best: AmmoDef | null = null;
+  for (const d of items.values()) {
+    if (d.type !== 'ammo' || roundCaliber(d) !== caliber) continue;
+    if (!best || d.level < best.level) best = d;
+  }
+  return best?.id ?? null;
 }
 
 /**
@@ -350,14 +366,14 @@ export function reloadRound(
 ): string | null {
   const def = weaponDef(items, w.item);
   const caliber = caliberOf(items, def);
-  const loaded = loadedAmmo(items, w);
+  const loaded = loadedAmmo(w);
   const endless = endlessAmmo(c, def);
   if (want) {
     const a = roundOf(items, want);
     const ok = !!a && roundCaliber(a) === caliber;
     if (ok && (endless || carriedAmmo(c, want) > 0)) return want;
   }
-  if (endless || carriedAmmo(c, loaded) > 0) return loaded;
+  if (loaded !== null && (endless || carriedAmmo(c, loaded) > 0)) return loaded;
   for (let i = 0; i < QUICK_GRIDS; i++) {
     const grid = carriedGrid(c.gear, i);
     if (!grid) continue;
@@ -366,7 +382,8 @@ export function reloadRound(
       if (a && roundCaliber(a) === caliber) return a.id;
     }
   }
-  return null;
+  // Free ammo on a gun never loaded, with none carried: any round it fires.
+  return endless ? plainestRound(items, caliber) : null;
 }
 
 /**
@@ -569,17 +586,19 @@ function reloadPlan(
   const round = reloadRound(c, items, w, want);
   if (round === null) return null;
   const capacity = weaponStats(items, w, planStats).magazine;
-  const switching = round !== loadedAmmo(items, w) && w.mag > 0;
+  const loaded = loadedAmmo(w);
+  const switching = loaded !== null && round !== loaded && w.mag > 0;
   if (!switching) return w.mag < capacity ? round : null;
   if (endlessAmmo(c, weaponDef(items, w.item))) return round;
-  const back = { item: loadedAmmo(items, w), count: w.mag };
+  const back = { item: loaded, count: w.mag };
   return fitsBack(c, items, grids, round, capacity, back) ? round : null;
 }
 const planStats = createWeaponStats();
 
 /** Rounds in reach for the gun's next reload, for the HUD: loose ones of the round loaded. */
 export function spareRounds(state: SimState, c: Character, items: ItemDb, w: WeaponState): number {
-  return carriedAmmo(c, loadedAmmo(items, w));
+  const loaded = loadedAmmo(w);
+  return loaded === null ? 0 : carriedAmmo(c, loaded);
 }
 
 /**
@@ -880,26 +899,26 @@ function finishReload(
   items: ItemDb,
 ): void {
   w.reloading = 0;
-  const round = w.reloadWith ?? loadedAmmo(items, w);
+  const old = loadedAmmo(w);
+  const round = w.reloadWith ?? old;
   const grids = w.reloadByHand ? CARRIED_GRIDS : QUICK_GRIDS;
   delete w.reloadWith;
   delete w.reloadByHand;
+  if (round === null) return;
   const def = weaponDef(items, w.item);
   const endless = endlessAmmo(c, def);
-  if (round === loadedAmmo(items, w)) {
+  if (round === old) {
     w.mag += endless ? s.magazine - w.mag : takeAmmo(c, round, s.magazine - w.mag, grids);
     return;
   }
-  const old = loadedAmmo(items, w);
-  const out = w.mag;
-  if (!endless && out > 0 && !fitsBack(c, items, grids, round, s.magazine, { item: old, count: out }))
+  const out = old === null ? 0 : w.mag;
+  if (!endless && out > 0 && !fitsBack(c, items, grids, round, s.magazine, { item: old!, count: out }))
     return;
   const taken = endless ? s.magazine : takeAmmo(c, round, s.magazine, grids);
   if (taken === 0) return;
   w.mag = taken;
-  if (round === def.ammo) delete w.loaded;
-  else w.loaded = round;
-  if (out > 0 && !endless) stow(c, items, cameOffGun(c, { item: old, count: out }));
+  w.loaded = round;
+  if (out > 0 && !endless) stow(c, items, cameOffGun(c, { item: old!, count: out }));
 }
 
 /** How far short of where an admin spawner's shot stopped its enemy spawns, in meters. */
@@ -932,7 +951,8 @@ function fire(
   const around = nextFloat(rolls.rng) * Math.PI * 2;
   const yaw = c.yaw + c.recoilYaw + (c.swayYaw ?? 0) + off * Math.cos(around);
   const pitch = c.pitch + c.recoilPitch + (c.swayPitch ?? 0) + off * Math.sin(around);
-  const ammo = roundOf(items, loadedAmmo(items, w))!;
+  // A gun with rounds in it names them (createWeapon, finishReload).
+  const ammo = roundOf(items, w.loaded!)!;
   if (!ammo.pellets) {
     castShot(state, c, yaw, pitch, def, s, ammo, world, items, 0, seed, predict);
   } else {

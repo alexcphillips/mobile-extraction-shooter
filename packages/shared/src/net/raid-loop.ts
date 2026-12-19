@@ -27,6 +27,7 @@ import {
 import { Rewind, REWIND_TICKS } from '../sim/rewind';
 import type { PatrolDef } from '../sim/ai';
 import {
+  type AdminCheats,
   createState,
   spawnCharacter,
   type Character,
@@ -36,7 +37,7 @@ import {
   type SimState,
 } from '../sim/state';
 import { moveOnce, step } from '../sim/step';
-import { startEnemies } from '../sim/waves';
+import { spawnRequested, startEnemies } from '../sim/waves';
 import { TICK_RATE } from '../tick';
 import { Cushion } from './cushion';
 import type { EndRaidRequest, RaidPerf } from '../protocol';
@@ -80,6 +81,19 @@ export interface RaidJoiner {
   objectives: RaidObjectives | null;
   /** Players of one group (a party) start together. */
   group: string;
+  /**
+   * Admin cheats for testing, set only by the API on the dev server (ADMIN): never from a
+   * client, and missing everywhere else.
+   */
+  cheats?: RaidCheats;
+}
+
+/** The admin cheats a raid server applies (the client's admin page, on the dev server). */
+export interface RaidCheats extends AdminCheats {
+  /** Dying or going missing keeps everything (EndRaidRequest.keepGear). */
+  keepGear: boolean;
+  /** No enemies in the raid, if every player in it asked. */
+  noEnemies: boolean;
 }
 
 /** What the raid server sends a player once, when the raid starts. */
@@ -445,6 +459,11 @@ export class RaidLoop {
         );
         c.gear = JSON.parse(JSON.stringify(s.joiner.gear)) as Gear;
         markBrought(c);
+        const cheats = s.joiner.cheats;
+        if (cheats) {
+          const { keepGear: _k, noEnemies: _n, ...sim } = cheats;
+          if (Object.values(sim).some(Boolean)) c.admin = sim;
+        }
         s.character = c;
         s.spawn = spawn.id;
         this.byId.set(c.id, s);
@@ -479,12 +498,15 @@ export class RaidLoop {
         });
     }
     const patrols = new Map<string, PatrolDef>((map.patrols ?? []).map((p) => [p.id, p]));
-    startEnemies(sim, world, map, content.items, {
-      types: content.enemies,
-      loadouts: content.loadouts,
-      tables: content.lootTables,
-      patrols,
-    });
+    // The no enemies cheat (dev server only) holds only if everyone in the raid asked.
+    const noEnemies = [...this.seats.values()].every((s) => s.joiner.cheats?.noEnemies);
+    if (!noEnemies)
+      startEnemies(sim, world, map, content.items, {
+        types: content.enemies,
+        loadouts: content.loadouts,
+        tables: content.lootTables,
+        patrols,
+      });
     this.sync = new RaidSync(sim, world, map.environment?.fogFar ?? 150, content.items);
     const out = new Map<string, RaidWelcome>();
     // Those not connected now get theirs when they are (connection); their grace runs.
@@ -651,6 +673,12 @@ export class RaidLoop {
       }
     }
     step(sim, this.world, this.content.items, inputs, this.nav, this.rewind, held);
+    // Admin spawner guns, for a player the API gave cheats (the dev server only).
+    for (const e of sim.events) {
+      if (e.type !== 'spawnRequest' || !this.byId.get(e.by)?.joiner.cheats) continue;
+      const { items, enemies, loadouts, lootTables } = this.content;
+      spawnRequested(sim, this.world, items, { types: enemies, loadouts, tables: lootTables }, e);
+    }
     // After the step, so their death is among its events (counted, and seen by others).
     for (const s of this.seats.values()) {
       if (!s.givingUp) continue;
@@ -761,6 +789,8 @@ export class RaidLoop {
     // The phone's half of the rubber-banding comes with its perf; the rest is counted here.
     const { net: device, ...perf } = s.perf ?? {};
     if (s.perf) end.perf = perf as RaidPerf;
+    // The API honors it only on the dev server (raids.ts).
+    if (s.joiner.cheats?.keepGear) end.keepGear = true;
     end.net = { ...s.net, ...(device ?? {}) };
     this.results.push({ account: s.joiner.account, raid: s.joiner.raid, end });
   }

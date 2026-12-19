@@ -81,7 +81,7 @@ function trial(
 ): number {
   const state = createState(seed);
   const enemy = spawnEnemy(state, world, 0, 0, 0, 0, { skill: { ...DEFAULT_SKILL, ...pmc.skill } });
-  giveWeapon(enemy, items, 'akm');
+  giveWeapon(enemy, items, 'akm', [], 'ammo-762x39');
   stow(enemy, items, { item: 'ammo-762x39', count: 600 });
   const player = spawnCharacter(state, world, 0, -range);
   // An armored rig (a container with armor) goes in the rig slot.
@@ -92,7 +92,8 @@ function trial(
   if (HOLD === 'knife') {
     player.gear.knife = createItem(items, 'knife');
     player.gear.hand = 'knife';
-  } else if (HOLD) giveWeapon(player, items, HOLD === 'pistol' ? 'm9a3' : 'akm');
+  } else if (HOLD === 'pistol') giveWeapon(player, items, 'm9a3', [], 'ammo-9mm');
+  else if (HOLD) giveWeapon(player, items, 'akm', [], 'ammo-762x39');
   let hits = 0;
   let last = -1;
   for (let t = 0; t < 60 * TICK_RATE && !player.health.dead; t++) {

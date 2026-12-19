@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "gallery-papers",
+  "name": "Gallery papers",
+  "rolls": [1, 2],
+  "items": [
+    { "item": "trade-documents", "weight": 2 },
+    { "item": "sales-records", "weight": 1.5 },
+    { "item": "laboratory-notebook", "weight": 1.7 },
+    { "item": "survey-map-collection", "weight": 1.6 },
+    { "item": "shipping-records-archive", "weight": 1.4 },
+    { "item": "signed-diplomatic-letter", "weight": 0.5 },
+    { "item": "sealed-government-decree", "weight": 0.45 },
+    { "item": "historical-manuscript", "weight": 0.15 }
+  ]
+}

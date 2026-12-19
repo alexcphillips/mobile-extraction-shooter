@@ -951,6 +951,30 @@ describe('compileMap', () => {
     ).toThrow(/no loose spot/);
   });
 
+  it("keeps a prefab's kept spot through the placement's spotLoot and lootGroup", () => {
+    const counter: PrefabFile = {
+      formatVersion: 3,
+      id: 'counter',
+      nodes: [
+        { type: 'box', pos: [0, 0, 0], size: [2, 1, 0.6], color: '#ff0000' },
+        { type: 'lootSpawn', id: 'loose', pos: [-0.5, 1, 0], lootTable: 'documents' },
+        { type: 'lootSpawn', id: 'key', pos: [0.5, 1, 0], lootTable: 'keys', chance: 0.06, keep: true },
+      ],
+    };
+    const spots = (extra: object) =>
+      compileMap(
+        map([{ type: 'prefab', prefab: 'counter', id: 'c', pos: [0, 0, 0], ...extra } as MapNode]),
+        prefabs(counter),
+      ).markers.filter((k) => k.type === 'lootSpawn');
+    expect(spots({ spotLoot: 'contraband' })).toMatchObject([
+      { id: 'c/loose', lootTable: 'contraband' },
+      { id: 'c/key', lootTable: 'keys', chance: 0.06 },
+    ]);
+    const grouped = spots({ lootGroup: 'desks' });
+    expect(grouped[0]).toMatchObject({ oneOf: 'desks' });
+    expect(grouped[1]).not.toHaveProperty('oneOf');
+  });
+
   it('loads format 2 maps unchanged', () => {
     const m = loadContent(MAP_FORMAT, { ...map([]), formatVersion: 2 }, 'test.json');
     expect(m.formatVersion).toBe(MAP_FORMAT_VERSION);

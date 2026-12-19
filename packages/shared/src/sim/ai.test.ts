@@ -122,7 +122,7 @@ function setup(
 
 /** The player shoots straight up, so nothing is hit: only the sound carries. */
 function shootUp(s: Setup): void {
-  giveWeapon(s.player, TEST_ITEMS, 'rifle');
+  giveWeapon(s.player, TEST_ITEMS, 'rifle', [], 'round');
   s.run(1 / TICK_RATE, input({ pitch: 1.4, fire: true }));
 }
 
@@ -152,7 +152,7 @@ describe('enemy sight', () => {
       peaceful: true,
       infiniteConsumables: false,
     };
-    giveWeapon(s.player, TEST_ITEMS, 'rifle');
+    giveWeapon(s.player, TEST_ITEMS, 'rifle', [], 'round');
     s.run(2, input({ yaw: Math.PI, pitch: -0.1, fire: true }));
     // It was hit, and still didn't notice.
     expect(s.enemy.health.hp[CHEST]).toBeLessThan(85);
@@ -290,7 +290,7 @@ describe('enemy hearing', () => {
 
   it('is alarmed by a near miss however far the shot came from', () => {
     const s = setup(0, 40, { yaw: 0 });
-    giveWeapon(s.player, TEST_ITEMS, 'rifle');
+    giveWeapon(s.player, TEST_ITEMS, 'rifle', [], 'round');
     // Shoots towards the enemy (yaw 0 faces −z), a little to the side.
     s.enemy.x = 1.5;
     s.run(1 / TICK_RATE, input({ yaw: 0, fire: true }));
@@ -313,7 +313,7 @@ describe('enemy hearing', () => {
     // Standing still behind it: only your hands make a sound.
     const reload = (d: number) => {
       const s = setup(0, d);
-      giveWeapon(s.player, TEST_ITEMS, 'rifle');
+      giveWeapon(s.player, TEST_ITEMS, 'rifle', [], 'round');
       heldWeapon(s.player)!.reloading = 3;
       return runFor(s, 1);
     };
@@ -653,7 +653,7 @@ describe('enemy behavior', () => {
 
 /** Gives the enemy the test rifle, and the player so much health that it never dies. */
 function arm(s: Setup, c: Character = s.enemy): void {
-  giveWeapon(c, TEST_ITEMS, 'rifle');
+  giveWeapon(c, TEST_ITEMS, 'rifle', [], 'round');
   stow(c, TEST_ITEMS, { item: 'round', count: 300 });
   s.player.health.hp.fill(1e6);
 }
@@ -675,7 +675,7 @@ describe('topping up', () => {
       const nav = new NavGrid(world);
       const state = createState(5);
       const c = spawnEnemy(state, world, 0, 0, 0, 0);
-      giveWeapon(c, TEST_ITEMS, 'rifle');
+      giveWeapon(c, TEST_ITEMS, 'rifle', [], 'round');
       if (spare) stow(c, TEST_ITEMS, createItem(TEST_ITEMS, 'round', spare));
       heldWeapon(c)!.mag = 7;
       for (let i = 0; i < 4 * TICK_RATE; i++) step(state, world, TEST_ITEMS, {}, nav);
@@ -762,7 +762,7 @@ describe('enemy combat', () => {
 
   it('never runs dry, and its reloads leave what it carries for its loot (ID-10)', () => {
     const s = setup(0, -15);
-    giveWeapon(s.enemy, TEST_ITEMS, 'rifle');
+    giveWeapon(s.enemy, TEST_ITEMS, 'rifle', [], 'round');
     stow(s.enemy, TEST_ITEMS, { item: 'round', count: 40 });
     s.player.health.hp.fill(1e6);
     let shots = 0;
@@ -946,7 +946,7 @@ describe("the tutorial's flags (TU-2)", () => {
 
   it('harmless: its shots hit, felt in full (aim punch), but take no HP and start no bleed', () => {
     const s = setup(0, -12, { flags: { harmless: true } });
-    giveWeapon(s.enemy, TEST_ITEMS, 'rifle');
+    giveWeapon(s.enemy, TEST_ITEMS, 'rifle', [], 'round');
     stow(s.enemy, TEST_ITEMS, { item: 'round', count: 300 });
     const hp = [...s.player.health.hp];
     let hits = 0;

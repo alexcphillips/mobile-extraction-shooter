@@ -1,21 +1,21 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "echo-compact-suppressor",
   "name": "Echo compact suppressor",
-  "shortName": "Echo",
-  "type": "attachment",
+  "shortName": "ESupp",
   "size": [1, 1],
   "value": 13000,
   "weight": 0.3,
   "rarity": "common",
+  "type": "attachment",
   "slot": "muzzle",
   "classes": ["assault", "smg", "dmr", "sniper", "lmg", "pistol"],
   "mods": {
-    "range": 3,
     "recoilUp": -3,
     "recoilSide": -3,
     "handling": -6,
     "hipFire": -6,
+    "range": 3,
     "loudness": -26
   },
   "model": {
@@ -24,38 +24,38 @@
         "type": "cylinder",
         "pos": [0, 0, -0.008],
         "pitch": 90,
-        "radius": 0.022,
-        "height": 0.016,
         "color": "#1d1f21",
-        "name": "mount"
+        "name": "mount",
+        "radius": 0.022,
+        "height": 0.016
       },
       {
         "type": "cylinder",
         "pos": [0, 0, -0.051],
         "pitch": 90,
-        "radius": 0.021,
-        "height": 0.078,
         "color": "#5a6340",
-        "name": "tube"
+        "name": "tube",
+        "radius": 0.021,
+        "height": 0.078
       },
       {
         "type": "cylinder",
         "pos": [0, 0, -0.092],
         "pitch": 90,
-        "radius": 0.022,
-        "height": 0.012,
         "color": "#1d1f21",
-        "name": "end cap"
+        "name": "end cap",
+        "radius": 0.022,
+        "height": 0.012
       },
       {
         "type": "cylinder",
         "pos": [0, 0, -0.099],
         "pitch": 90,
+        "color": "#141516",
+        "name": "bore",
         "radius": 0.006,
         "height": 0.002,
-        "color": "#141516",
-        "sides": 6,
-        "name": "bore"
+        "sides": 6
       }
     ],
     "muzzle": [0, 0, -0.1]

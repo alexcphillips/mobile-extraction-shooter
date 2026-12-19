@@ -28,7 +28,7 @@ function loadout(parts: Partial<LoadoutDef> = {}): LoadoutDef {
   return {
     formatVersion: LOADOUT_FORMAT_VERSION,
     id: 'kit',
-    weapons: [{ weight: 1, item: 'rifle' }],
+    weapons: [{ weight: 1, item: 'rifle', ammo: [{ weight: 1, item: 'round' }] }],
     spares: spares(10, 20),
     ...parts,
   };
@@ -48,8 +48,8 @@ describe('loadouts', () => {
   it('picks each part by weight', () => {
     const kit = loadout({
       weapons: [
-        { weight: 3, item: 'rifle' },
-        { weight: 1, item: 'pistol' },
+        { weight: 3, item: 'rifle', ammo: [{ weight: 1, item: 'round' }] },
+        { weight: 1, item: 'pistol', ammo: [{ weight: 1, item: 'round' }] },
       ],
       helmets: [
         { weight: 1, item: null },
@@ -76,6 +76,7 @@ describe('loadouts', () => {
         {
           weight: 1,
           item: 'rifle',
+          ammo: [{ weight: 1, item: 'round' }],
           attachments: [
             { item: 'big-mag' },
             { item: 'scope', chance: 0 },
@@ -127,12 +128,12 @@ describe('loadouts', () => {
     const bad = (parts: Partial<LoadoutDef>): (() => void) => {
       return () => checkEnemies(new Map(), new Map([['kit', loadout(parts)]]), TEST_ITEMS);
     };
-    expect(bad({ weapons: [{ weight: 1, item: 'helmet' }], spares: spares(0, 0) })).toThrow(
+    expect(bad({ weapons: [{ weight: 1, item: 'helmet', ammo: [{ weight: 1, item: 'round' }] }], spares: spares(0, 0) })).toThrow(
       /not weapon/,
     );
     expect(
       bad({
-        weapons: [{ weight: 1, item: 'pistol', attachments: [{ item: 'big-mag' }] }],
+        weapons: [{ weight: 1, item: 'pistol', ammo: [{ weight: 1, item: 'round' }], attachments: [{ item: 'big-mag' }] }],
       }),
     ).toThrow(/doesn't fit/);
     expect(
@@ -173,7 +174,7 @@ describe('loadouts', () => {
 
   it('rolls grenades by weight and count, stowed first so they go in the pockets (AI-6)', () => {
     const kit = loadout({
-      weapons: [{ weight: 1, item: 'rifle' }],
+      weapons: [{ weight: 1, item: 'rifle', ammo: [{ weight: 1, item: 'round' }] }],
       spares: spares(200, 200),
       grenades: [
         { weight: 1, item: null },
@@ -195,7 +196,7 @@ describe('loadouts', () => {
 
   it('rolls each group of meds by weight and count, in reach before the spare rounds', () => {
     const kit = loadout({
-      weapons: [{ weight: 1, item: 'rifle' }],
+      weapons: [{ weight: 1, item: 'rifle', ammo: [{ weight: 1, item: 'round' }] }],
       spares: spares(300, 300),
       rigs: [{ weight: 1, item: 'rig' }],
       meds: [
@@ -243,7 +244,7 @@ describe('loadouts', () => {
 
   it('puts a pistol in the sidearm slot, wears a rig and backpack, and stows the spare rounds', () => {
     const kit = loadout({
-      weapons: [{ weight: 1, item: 'pistol' }],
+      weapons: [{ weight: 1, item: 'pistol', ammo: [{ weight: 1, item: 'round' }] }],
       spares: spares(250, 250),
       rigs: [{ weight: 1, item: 'rig' }],
       backpacks: [{ weight: 1, item: 'backpack' }],

@@ -1,0 +1,195 @@
+{
+  "formatVersion": 3,
+  "id": "sample-cooler",
+  "name": "Sample cooler",
+  "tags": ["medical", "military", "office"],
+  "colors": {
+    "stand": "#4d5254",
+    "box": "#e6e6e0",
+    "box-dark": "#c8c9c2",
+    "lid": "#3b6e8f",
+    "vial": "#d4e6ea",
+    "cap": "#c0392b",
+    "log": "#d9c98e"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.62, 0],
+      "size": [0.9, 0.04, 0.54],
+      "color": "stand"
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0, -0.22],
+      "size": [0.04, 0.62, 0.04],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0, 0.22],
+      "size": [0.04, 0.62, 0.04],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 0, -0.22],
+      "size": [0.04, 0.62, 0.04],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 0, 0.22],
+      "size": [0.04, 0.62, 0.04],
+      "color": "stand",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.66, -0.01],
+      "size": [0.44, 0.32, 0.42],
+      "color": "box"
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.86, -0.01],
+      "size": [0.45, 0.04, 0.43],
+      "color": "box-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.98, -0.24],
+      "size": [0.44, 0.02, 0.12],
+      "color": "lid",
+      "collide": false,
+      "pitch": -60
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 0.665, 0],
+      "size": [0.34, 0.015, 0.3],
+      "color": "box-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.13, 0.68, -0.05],
+      "radius": 0.015,
+      "height": 0.1,
+      "sides": 8,
+      "color": "vial",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.13, 0.78, -0.05],
+      "radius": 0.017,
+      "height": 0.02,
+      "sides": 8,
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.13, 0.68, 0.06],
+      "radius": 0.015,
+      "height": 0.1,
+      "sides": 8,
+      "color": "vial",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.21, 0.68, -0.05],
+      "radius": 0.015,
+      "height": 0.1,
+      "sides": 8,
+      "color": "vial",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.21, 0.78, -0.05],
+      "radius": 0.017,
+      "height": 0.02,
+      "sides": 8,
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.21, 0.68, 0.06],
+      "radius": 0.015,
+      "height": 0.1,
+      "sides": 8,
+      "color": "vial",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.29, 0.68, -0.05],
+      "radius": 0.015,
+      "height": 0.1,
+      "sides": 8,
+      "color": "vial",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.29, 0.78, -0.05],
+      "radius": 0.017,
+      "height": 0.02,
+      "sides": 8,
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.29, 0.68, 0.06],
+      "radius": 0.015,
+      "height": 0.1,
+      "sides": 8,
+      "color": "vial",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.37, 0.68, -0.05],
+      "radius": 0.015,
+      "height": 0.1,
+      "sides": 8,
+      "color": "vial",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.37, 0.78, -0.05],
+      "radius": 0.017,
+      "height": 0.02,
+      "sides": 8,
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.37, 0.68, 0.06],
+      "radius": 0.015,
+      "height": 0.1,
+      "sides": 8,
+      "color": "vial",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 0.665, 0.21],
+      "size": [0.26, 0.01, 0.08],
+      "color": "log",
+      "collide": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "desert-eagle",
   "name": "Desert Eagle",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 70600,
   "weight": 2.07,
   "rarity": "common",
-  "ammo": "ammo-357",
+  "caliber": ".357",
   "hold": "pistol",
   "fireMode": "semi",
   "rpm": 330,

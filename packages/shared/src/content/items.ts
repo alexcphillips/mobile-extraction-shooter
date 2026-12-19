@@ -77,8 +77,11 @@ const statsSchema = z.strictObject({
  *    attachment's mods became points added to them; recovery mods were dropped.
  * 14 (ID-13): armor lost its own repairLoss; a repair kit gained what it mends (`repairs`)
  *    and its `efficiency`, the loss being the kit's alone.
+ * 15 (ID-10): a gun's own magazine is part of it, so a gun lost `defaults`.
+ * 16: a gun names its caliber, not a round it comes loaded with: there's no default round,
+ *    and a new gun comes empty (the user's call).
  */
-export const ITEM_FORMAT_VERSION = 16;
+export const ITEM_FORMAT_VERSION = 17;
 
 /**
  * Handling (2026-11-13, the user's call, after Tarkov): one number per gun, 0 to 100, higher
@@ -406,10 +409,10 @@ const weaponSchema = z
     ...common,
     type: z.literal('weapon'),
     /**
-     * The round it comes loaded with. It fires any round of the same caliber (the one
-     * loaded is on the gun, WeaponState.loaded).
+     * What it fires: any round of this caliber (AmmoDef.caliber). No round is its own: a new
+     * gun comes empty, and the round in it is on the gun (Item.loaded).
      */
-    ammo: idSchema,
+    caliber: z.string().min(1),
     /**
      * How it's held: a rifle in both hands at the shoulder, a pistol out in front. Picks the
      * animations and where the gun sits in first person. Defaults to rifle.
@@ -578,7 +581,7 @@ const ammoSchema = z
     type: z.literal('ammo'),
     /** Loose rounds stack up to this many in one place. */
     stack: stackSchema,
-    /** Which guns fire it: those whose own round has the same caliber. */
+    /** Which guns fire it: those of the same caliber (WeaponDef.caliber). */
     caliber: z.string().min(1),
     /** Its penetration level, against an armor's level. */
     level: levelSchema,
@@ -1601,7 +1604,38 @@ export const ITEM_FORMAT: ContentFormat<ItemDef> = {
       const { defaults: _, ...rest } = doc;
       return rest;
     },
+    // A gun names its caliber, not a round it comes loaded with (there's none now).
+    // A gun already naming its caliber (a test's, given an older version) passes as it is.
+    16: (doc) => {
+      if (doc.type !== 'weapon' || (doc.caliber !== undefined && doc.ammo === undefined))
+        return doc;
+      const { ammo, ...rest } = doc;
+      const caliber = CALIBER_OF_ROUND_16[ammo as string];
+      if (!caliber) throw new Error(`no caliber known for round "${String(ammo)}"`);
+      return { ...rest, caliber };
+    },
   },
+};
+
+/** The calibers of the rounds guns named at format 16, for the 16 → 17 migration. */
+const CALIBER_OF_ROUND_16: Readonly<Record<string, string>> = {
+  buckshot: '12g',
+  'ammo-556x45': '5.56x45',
+  'ammo-545x39': '5.45x39',
+  'ammo-762x39': '7.62x39',
+  'ammo-9x39': '9x39',
+  'ammo-338': '.338LM',
+  'ammo-357': '.357',
+  'ammo-57x28-ss197sr': '5.7x28',
+  'ammo-57x28': '5.7x28',
+  'ammo-9mm': '9x19',
+  'ammo-762': '7.62x51',
+  'ammo-762-tcw': '7.62x51',
+  'ammo-45acp': '.45acp',
+  'ammo-68x51-fmj': '6.8x51',
+  'ammo-46x30': '4.6x30',
+  'ammo-762x54r': '7.62x54R',
+  'ammo-762x54r-hpbt': '7.62x54R',
 };
 
 /** A standard kit's efficiency (sim/repair.ts REPAIR.efficiency), for the item migration. */
@@ -2056,12 +2090,8 @@ export function roundOf(items: ItemDb, id: string): RoundDef | null {
 /** A round's caliber. */
 export const roundCaliber = (round: RoundDef): string => round.caliber;
 
-/** The caliber a gun fires: its own round's. */
-export function caliberOf(items: ItemDb, weapon: WeaponDef): string {
-  const round = roundOf(items, weapon.ammo);
-  if (!round) throw new Error(`item "${weapon.ammo}" is not a round`);
-  return roundCaliber(round);
-}
+/** The caliber a gun fires (WeaponDef.caliber). */
+export const caliberOf = (_items: ItemDb, weapon: WeaponDef): string => weapon.caliber;
 
 /** Whether a gun fires an item: a round of its caliber. */
 export function firesRound(items: ItemDb, weapon: WeaponDef, id: string): boolean {
@@ -2070,7 +2100,7 @@ export function firesRound(items: ItemDb, weapon: WeaponDef, id: string): boolea
 }
 
 /**
- * Checks references between items: a weapon's ammo exists and is ammo, a grenade has the fields its effect needs, and an
+ * Checks references between items: a weapon's caliber is some round's, a grenade has the fields its effect needs, and an
  * attachment's guns exist and have its slot.
  */
 export function checkItems(items: ItemDb): void {
@@ -2089,10 +2119,10 @@ export function checkItems(items: ItemDb): void {
       }
     }
     if (item.type === 'weapon') {
-      const ammo = roundOf(items, item.ammo);
-      if (!ammo) {
-        throw new ContentError(source, `ammo "${item.ammo}" is not an ammo item`);
-      }
+      const fired = [...items.values()].some(
+        (d) => d.type === 'ammo' && roundCaliber(d) === item.caliber,
+      );
+      if (!fired) throw new ContentError(source, `no round is of caliber "${item.caliber}"`);
     }
     if (item.type === 'grenade') {
       const effect = grenadeEffect(item);

@@ -69,7 +69,7 @@ describe('register', () => {
     expect(counts.get('ammo-556x45')).toBe(3 * (30 + 3 * 30) + 2 * 90);
     expect(counts.get('ammo-9mm')).toBe(3 * (17 + 2 * 17) + 2 * 34);
     expect(profile.gear.primary1?.mag).toBe(30);
-    expect(profile.gear.primary1?.loaded).toBeUndefined(); // its own round, the blue M855
+    expect(profile.gear.primary1?.loaded).toBe('ammo-556x45'); // the kit's round, the blue M855
     expect(profile.gear.sidearm?.mag).toBe(17);
   });
 

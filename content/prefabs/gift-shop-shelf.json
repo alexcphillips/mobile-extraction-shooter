@@ -1,0 +1,567 @@
+{
+  "formatVersion": 3,
+  "id": "gift-shop-shelf",
+  "name": "Museum shop shelf",
+  "tags": ["store"],
+  "colors": {
+    "base": "#3a2f28",
+    "body": "#5a4636",
+    "edge": "#c9a23a",
+    "frame": "#2e2a26",
+    "print": "#5d7d8a",
+    "print2": "#b89a5a",
+    "print3": "#7a2e2a",
+    "book": "#7a2e2a",
+    "book2": "#2f4a6a",
+    "book3": "#d8d0c0",
+    "book4": "#3d5a3a",
+    "black": "#2b2b2b",
+    "mug": "#f0ede6"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.92, 0.12, 0.9],
+      "color": "base"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0],
+      "size": [2.92, 1.13, 0.16],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-1.48, 0, 0],
+      "size": [0.04, 1.22, 0.9],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [1.48, 0, 0],
+      "size": [0.04, 1.22, 0.9],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0.25],
+      "size": [2.92, 0.03, 0.34],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.595, 0.423],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.085, 0.453],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, -0.25],
+      "size": [2.92, 0.03, 0.34],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.595, -0.422],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.085, -0.452],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0.12, 0.15],
+      "size": [0.5, 0.4, 0.03],
+      "color": "frame",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0.17, 0.168],
+      "size": [0.4, 0.3, 0.01],
+      "color": "print",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.12, 0.15],
+      "size": [0.5, 0.4, 0.03],
+      "color": "frame",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.17, 0.168],
+      "size": [0.4, 0.3, 0.01],
+      "color": "print2",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0.12, 0.15],
+      "size": [0.5, 0.4, 0.03],
+      "color": "frame",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0.17, 0.168],
+      "size": [0.4, 0.3, 0.01],
+      "color": "print3",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 0.12, 0.15],
+      "size": [0.5, 0.4, 0.03],
+      "color": "frame",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 0.17, 0.168],
+      "size": [0.4, 0.3, 0.01],
+      "color": "print",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "box",
+      "pos": [-1.126, 0.63, 0.3],
+      "size": [0.04, 0.2, 0.16],
+      "color": "book",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.082, 0.63, 0.3],
+      "size": [0.04, 0.26, 0.16],
+      "color": "book2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.038, 0.63, 0.3],
+      "size": [0.04, 0.24, 0.16],
+      "color": "book3",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.994, 0.63, 0.3],
+      "size": [0.04, 0.22, 0.16],
+      "color": "book4",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.63, 0.3],
+      "size": [0.04, 0.2, 0.16],
+      "color": "book",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.906, 0.63, 0.3],
+      "size": [0.04, 0.26, 0.16],
+      "color": "book2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.862, 0.63, 0.3],
+      "size": [0.04, 0.24, 0.16],
+      "color": "book3",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.818, 0.63, 0.3],
+      "size": [0.04, 0.22, 0.16],
+      "color": "book4",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.774, 0.63, 0.3],
+      "size": [0.04, 0.2, 0.16],
+      "color": "book",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 0.63, 0.3],
+      "size": [0.012, 0.18, 0.12],
+      "color": "black",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.574, 0.63, 0.3],
+      "size": [0.04, 0.2, 0.16],
+      "color": "book",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.618, 0.63, 0.3],
+      "size": [0.04, 0.26, 0.16],
+      "color": "book2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.662, 0.63, 0.3],
+      "size": [0.04, 0.24, 0.16],
+      "color": "book3",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.706, 0.63, 0.3],
+      "size": [0.04, 0.22, 0.16],
+      "color": "book4",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.63, 0.3],
+      "size": [0.04, 0.2, 0.16],
+      "color": "book",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.794, 0.63, 0.3],
+      "size": [0.04, 0.26, 0.16],
+      "color": "book2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.838, 0.63, 0.3],
+      "size": [0.04, 0.24, 0.16],
+      "color": "book3",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.882, 0.63, 0.3],
+      "size": [0.04, 0.22, 0.16],
+      "color": "book4",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.926, 0.63, 0.3],
+      "size": [0.04, 0.2, 0.16],
+      "color": "book",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.98, 0.63, 0.3],
+      "size": [0.012, 0.18, 0.12],
+      "color": "black",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.34, 0.63, 0.3],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 8,
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.285, 0.655, 0.3],
+      "size": [0.02, 0.05, 0.012],
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.18, 0.63, 0.3],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 8,
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.125, 0.655, 0.3],
+      "size": [0.02, 0.05, 0.012],
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.02, 0.63, 0.3],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 8,
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.035, 0.655, 0.3],
+      "size": [0.02, 0.05, 0.012],
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.14, 0.63, 0.3],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 8,
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.195, 0.655, 0.3],
+      "size": [0.02, 0.05, 0.012],
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0.12, -0.15],
+      "size": [0.5, 0.4, 0.03],
+      "color": "frame",
+      "collide": false,
+      "pitch": 12
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0.17, -0.168],
+      "size": [0.4, 0.3, 0.01],
+      "color": "print2",
+      "collide": false,
+      "pitch": 12
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.12, -0.15],
+      "size": [0.5, 0.4, 0.03],
+      "color": "frame",
+      "collide": false,
+      "pitch": 12
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.17, -0.168],
+      "size": [0.4, 0.3, 0.01],
+      "color": "print3",
+      "collide": false,
+      "pitch": 12
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0.12, -0.15],
+      "size": [0.5, 0.4, 0.03],
+      "color": "frame",
+      "collide": false,
+      "pitch": 12
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0.17, -0.168],
+      "size": [0.4, 0.3, 0.01],
+      "color": "print",
+      "collide": false,
+      "pitch": 12
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 0.12, -0.15],
+      "size": [0.5, 0.4, 0.03],
+      "color": "frame",
+      "collide": false,
+      "pitch": 12
+    },
+    {
+      "type": "box",
+      "pos": [1.05, 0.17, -0.168],
+      "size": [0.4, 0.3, 0.01],
+      "color": "print2",
+      "collide": false,
+      "pitch": 12
+    },
+    {
+      "type": "box",
+      "pos": [0.574, 0.63, -0.3],
+      "size": [0.04, 0.22, 0.16],
+      "color": "book2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.618, 0.63, -0.3],
+      "size": [0.04, 0.2, 0.16],
+      "color": "book3",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.662, 0.63, -0.3],
+      "size": [0.04, 0.26, 0.16],
+      "color": "book4",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.706, 0.63, -0.3],
+      "size": [0.04, 0.24, 0.16],
+      "color": "book",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.63, -0.3],
+      "size": [0.04, 0.22, 0.16],
+      "color": "book2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.794, 0.63, -0.3],
+      "size": [0.04, 0.2, 0.16],
+      "color": "book3",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.838, 0.63, -0.3],
+      "size": [0.04, 0.26, 0.16],
+      "color": "book4",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.882, 0.63, -0.3],
+      "size": [0.04, 0.24, 0.16],
+      "color": "book",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.926, 0.63, -0.3],
+      "size": [0.04, 0.22, 0.16],
+      "color": "book2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.98, 0.63, -0.3],
+      "size": [0.012, 0.18, 0.12],
+      "color": "black",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.09, 0.63, -0.3],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 8,
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.035, 0.655, -0.3],
+      "size": [0.02, 0.05, 0.012],
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.93, 0.63, -0.3],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 8,
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.875, 0.655, -0.3],
+      "size": [0.02, 0.05, 0.012],
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.77, 0.63, -0.3],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 8,
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.715, 0.655, -0.3],
+      "size": [0.02, 0.05, 0.012],
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.61, 0.63, -0.3],
+      "radius": 0.045,
+      "height": 0.1,
+      "sides": 8,
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.555, 0.655, -0.3],
+      "size": [0.02, 0.05, 0.012],
+      "color": "mug",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.15, 0.63, -0.28],
+      "size": [0.4, 0.06, 0.28],
+      "color": "print2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.15, 0.69, -0.28],
+      "size": [0.34, 0.004, 0.24],
+      "color": "print",
+      "collide": false
+    }
+  ]
+}

@@ -19,7 +19,7 @@ Nothing one client sends may fill D1 or spend a daily quota. Three layers:
 The admin routes, free repairs, keeping gear after a death and maps still being built need `ADMIN` on the Worker, which only `wrangler dev` sets; the cheats, the Admin page and the editors need a dev build. In production every admin route answers not found, as if it weren't there.
 - Every deploy runs `scripts/prod-check.mjs` first: no Worker config, environment or deploy command sets `ADMIN`, and the built client holds no dev-only code. A deploy that fails it stops before uploading.
 - An admin-only item (marked `admin`, or a spawner gun) is named in no content file but its own, so no loot table, loadout, vendor, quest or kit hands one out.
-- Inside a server raid the cheats never apply and spawner guns do nothing (coop.md C21).
+- In a server raid the cheats come from the dev build's admin page on the room socket (`?cheats=`), and the API copies them onto the player it admits only under `ADMIN`; the raid server applies them, keeps gear on a death, leaves enemies out only if every player asked, and answers spawner guns for a player with cheats. A deployed API ignores the query, so no client can give itself one (the user's call: cheats are for checking maps in a real server raid).
 
 ## Decisions
 

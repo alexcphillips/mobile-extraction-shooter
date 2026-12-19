@@ -107,13 +107,18 @@ interface Loose {
   tables: Record<string, number>;
   empty?: number | undefined;
   each?: boolean | undefined;
+  rolls?: [number, number] | undefined;
 }
 
-/** Drops an empty weight of 0 and an `each` of false, as the schema wants them left out. */
+/**
+ * Drops an empty weight of 0 and an `each` of false, as the schema wants them left out; a
+ * mix's own rolls (set in content, not here) stay while it's mixed.
+ */
 function tidy(mix: Loose): LootMix {
   const out: LootMix = { tables: mix.tables };
   if (mix.empty) out.empty = mix.empty;
   if (mix.each) out.each = true;
+  if (mix.each && mix.rolls) out.rolls = mix.rolls;
   return out;
 }
 

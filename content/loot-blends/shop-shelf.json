@@ -6,7 +6,8 @@
   "mix": {
     "tables": {
       "groceries": 0.6,
-      "household": 1
+      "household": 1,
+      "mythic-household": 0.003
     },
     "each": true
   }

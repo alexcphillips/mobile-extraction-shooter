@@ -166,7 +166,7 @@ export class Vitals {
     setHidden(this.vest, !chestArmor(items, c.gear));
 
     const w = heldWeapon(c);
-    const id = w ? loadedAmmo(items, w) : '';
+    const id = (w && loadedAmmo(w)) ?? '';
     const hand = w ? c.gear.hand : null;
     const item = w ? w.item : '';
     const reloading = !!w && w.reloading > 0;

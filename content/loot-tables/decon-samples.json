@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "decon-samples",
+  "name": "Decon samples",
+  "rolls": [1, 2],
+  "items": [
+    {
+      "item": "glass-sample-vial",
+      "weight": 4
+    },
+    {
+      "item": "flash-drive",
+      "weight": 2.4
+    },
+    {
+      "item": "laboratory-notebook",
+      "weight": 2.2
+    },
+    {
+      "item": "glass-petri-dish-set",
+      "weight": 1.6
+    }
+  ]
+}

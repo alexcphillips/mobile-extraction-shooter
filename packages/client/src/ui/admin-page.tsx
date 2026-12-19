@@ -60,6 +60,11 @@ const CHEATS: readonly {
     hint: 'Meds and repair kits work but are never used up.',
   },
   {
+    key: 'fast',
+    label: 'Fast',
+    hint: 'Run much faster, whatever you carry, and never run out of stamina. For walking maps.',
+  },
+  {
     key: 'keepGear',
     label: 'Keep inventory on death',
     hint: 'Dying or going missing keeps everything, as if you extracted.',

@@ -193,9 +193,9 @@ export function hunting(street) {
   for (const z of [284, 287, 291.6]) put('pawn-case', 44.6, z, -90);
   for (const z of [286.5, 290.6]) put('gun-rack-empty', 47.9, z, -90);
   put('deer-mount', 47.9, 288.55, -90, F + 0.8);
-  put('store-shelf-low', 32.2, 290.4);
-  put('store-shelf-low', 35.8, 292.4);
-  put('store-shelf-low', 39.4, 290.4);
+  put('outdoor-shelf-low', 32.2, 290.4);
+  put('outdoor-shelf-low', 35.8, 292.4);
+  put('outdoor-shelf-low', 39.4, 290.4);
   put('store-shelf', 33.2, 294.4);
   // the camp set up by the tent, the decoys by the till, the target under the landing, the
   // bows by the stair's foot, the bear at the back
@@ -251,10 +251,11 @@ export function hunting(street) {
   put('metal-cabinet', 32.7, 316.66, 180);
   put('metal-cabinet', 23.35, 305, 90);
   put('bond-shelf', 37.55, 310, -90);
-  // the office is the manager's: the store's cameras, its safe, the notices
+  // the office is the manager's: the store's cameras, the notices (its safe taken out: the
+  // user's note, one safe too many on the map)
   put('monitor-desk', 36.45, 304, 90, U);
   put('office-chair', 37.4, 304, -90, U);
-  put('office-safe', 47.5, 307.15, -90, U);
+  ++fn;
   put('notice-board', 38.6, 307.96, 180, U);
   put('water-cooler', 36.45, 300.5, 0, U);
   // the staff room is the break room: its kitchen, chairs round the table, a low table

@@ -1,6 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
   RaidLoop,
+  nameOwnRounds,
   type RaidCheckpoint,
   type RaidContent,
   type RaidJoiner,
@@ -187,6 +188,8 @@ export class RaidRoom extends DurableObject<Env> {
       if (saved) {
         const unzipped = await unzip(new Response(saved));
         const checkpoint = JSON.parse(text.decode(unzipped)) as RaidCheckpoint;
+        // Saved before guns lost their own round: a gun holding it names it, or it can't fire.
+        nameOwnRounds(checkpoint.sim);
         this.loop = RaidLoop.restore(content, map, nav, checkpoint);
         // Results made after that checkpoint stand: those players stay out.
         for (const account of Object.keys(this.results)) this.loop.settled(account);

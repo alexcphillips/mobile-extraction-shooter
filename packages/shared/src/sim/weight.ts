@@ -34,12 +34,8 @@ export function itemWeight(items: ItemDb, item: Item): number {
   let kg = itemDef(items, item.item).weight * item.count;
   if (item.attachments) {
     for (const id of Object.values(item.attachments)) if (id) kg += itemDef(items, id).weight;
-    const gun = item as WeaponState;
-    if (gun.mag > 0) {
-      const round = gun.loaded ?? weaponDef(items, gun.item).ammo;
-      kg += gun.mag * itemDef(items, round).weight;
-    }
-  } else if (item.mag && item.loaded) {
+  }
+  if (item.mag && item.loaded) {
     kg += item.mag * itemDef(items, item.loaded).weight;
   }
   if (item.fitted) kg += itemWeight(items, item.fitted);

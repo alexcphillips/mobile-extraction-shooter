@@ -18,7 +18,10 @@ Messages from the game to the player, some carrying items or money: what a chang
 
 ### What sends mail
 - **Profile migrations** that take something away (a plain rename sends nothing): each writes one message with what it changed and what it gave back. A migration never tries to fit returned items into the stash itself: they go to Mail. That covers an item a change leaves with no valid place (grown past its spot, or its slot gone): it moves to Mail rather than failing the profile's checks.
+- **Settling a loaded profile or raid result** to today's content: an item that grew past its spot, or lost its slot, goes to the stash, and when the stash has no room, to one Mail message.
 - **The market's collect**: items from canceled or expired listings with no room in the stash go to Mail rather than waiting on the listing.
+
+- **Mail built on a read is dated by the profile's last save**, a migration's included: a profile is migrated and settled on every read until the next write, and PUT compares Mail exactly, so every read must build the same messages.
 
 ### Showing it
 - The top bar's Mail icon, and the main menu's Mail entry, carry a count badge in the new color for unread messages or attachments left to take (ui.md → Badge).

@@ -1,0 +1,172 @@
+{
+  "formatVersion": 3,
+  "id": "quarantine-cart",
+  "name": "Quarantine cart",
+  "tags": ["military", "medical"],
+  "colors": {
+    "cage": "#6f7578",
+    "sack": "#d8b92c",
+    "sack-dark": "#b99c22",
+    "band": "#2a2a28",
+    "wheel": "#26282a",
+    "plate": "#c9c4b4"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0],
+      "size": [1.2, 0.05, 0.8],
+      "color": "cage"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.52, 0, -0.32],
+      "radius": 0.06,
+      "height": 0.12,
+      "sides": 8,
+      "color": "wheel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.52, 0, 0.32],
+      "radius": 0.06,
+      "height": 0.12,
+      "sides": 8,
+      "color": "wheel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.52, 0, -0.32],
+      "radius": 0.06,
+      "height": 0.12,
+      "sides": 8,
+      "color": "wheel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.52, 0, 0.32],
+      "radius": 0.06,
+      "height": 0.12,
+      "sides": 8,
+      "color": "wheel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.17, -0.4],
+      "size": [0.04, 1.03, 0.04],
+      "color": "cage",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.17, 0.4],
+      "size": [0.04, 1.03, 0.04],
+      "color": "cage",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.17, -0.4],
+      "size": [0.04, 1.03, 0.04],
+      "color": "cage",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.17, 0.4],
+      "size": [0.04, 1.03, 0.04],
+      "color": "cage",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.55, 0.4],
+      "size": [1.2, 0.02, 0.02],
+      "color": "cage",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.55, -0.4],
+      "size": [1.2, 0.02, 0.02],
+      "color": "cage",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, 0.4],
+      "size": [1.2, 0.02, 0.02],
+      "color": "cage",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, -0.4],
+      "size": [1.2, 0.02, 0.02],
+      "color": "cage",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.18, 0],
+      "size": [1.2, 0.03, 0.8],
+      "color": "cage",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.17, 0],
+      "size": [0.48, 0.55, 0.6],
+      "color": "sack",
+      "bulge": [0.04, 0.04, 0, 0.06, 0.05, 0.05]
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.17, 0],
+      "size": [0.48, 0.49, 0.6],
+      "color": "sack-dark",
+      "bulge": [0.04, 0.04, 0, 0.06, 0.05, 0.05]
+    },
+    {
+      "type": "box",
+      "pos": [-0.025, 0.72, 0],
+      "size": [0.55, 0.33, 0.44],
+      "color": "sack",
+      "collide": false,
+      "bulge": [0.04, 0.04, 0, 0.08, 0.04, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [-0.26, 0.45, 0],
+      "size": [0.49, 0.05, 0.61],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.26, 0.4, 0],
+      "size": [0.49, 0.05, 0.61],
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.54, 0.414],
+      "size": [0.4, 0.18, 0.008],
+      "color": "plate",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, 0.421],
+      "size": [0.28, 0.04, 0.004],
+      "color": "band",
+      "collide": false
+    }
+  ]
+}

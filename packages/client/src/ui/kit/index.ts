@@ -9,6 +9,7 @@ export { Icon, type IconName } from './icon';
 export { ItemCard } from './item-card';
 export { InventoryTile } from './item-tile';
 export { ListRow, RowOpen } from './list-row';
+export { Menu, MenuItem } from './menu';
 export { Modal } from './modal';
 export { Money } from './money';
 export { Panel } from './panel';

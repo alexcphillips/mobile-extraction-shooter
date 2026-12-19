@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "r93",
   "name": "R93",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 33400,
   "weight": 4.65,
   "rarity": "common",
-  "ammo": "ammo-762-tcw",
+  "caliber": "7.62x51",
   "hold": "rifle",
   "fireMode": "semi",
   "rpm": 37,

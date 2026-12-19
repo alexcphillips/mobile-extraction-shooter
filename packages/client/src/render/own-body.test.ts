@@ -51,7 +51,7 @@ function character(lean: number): Character {
 function gunFromHead(lean: number): THREE.Vector3 {
   const items = loadItems();
   const c = character(lean);
-  giveWeapon(c, items, 'akm', ['red-dot']);
+  giveWeapon(c, items, 'akm', ['red-dot'], 'ammo-762x39');
   const body = new OwnBody(DEFAULT_OUTFIT, c);
   const camera = new THREE.PerspectiveCamera();
   camera.position.set(0, 1.5, 5);
@@ -85,7 +85,7 @@ function wristGap(height: number, aim: number): number {
   const c = character(0);
   c.height = height;
   c.aim = aim;
-  giveWeapon(c, items, 'akm', ['red-dot']);
+  giveWeapon(c, items, 'akm', ['red-dot'], 'ammo-762x39');
   const body = new OwnBody(DEFAULT_OUTFIT, c);
   const camera = new THREE.PerspectiveCamera();
   camera.position.set(0, 1.5, 5);

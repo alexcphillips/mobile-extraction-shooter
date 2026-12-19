@@ -2,11 +2,12 @@
   "formatVersion": 1,
   "id": "mythic-electronics",
   "name": "Mythic electronics",
+  "looseOnly": true,
   "rolls": [1, 1],
   "items": [
     {
       "item": "armored-vehicle-battery",
-      "weight": 0.68
+      "weight": 0.46
     },
     {
       "item": "combat-systems-terminal",
@@ -14,15 +15,15 @@
     },
     {
       "item": "quantum-cryptographic-core",
-      "weight": 0.93
+      "weight": 0.87
     },
     {
       "item": "voltex-quantum-storage-array",
-      "weight": 0.59
+      "weight": 0.35
     },
     {
       "item": "wifi-toaster",
-      "weight": 0.74
+      "weight": 0.55
     }
   ]
 }

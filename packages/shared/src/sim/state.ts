@@ -211,7 +211,15 @@ export interface AdminCheats {
   peaceful: boolean;
   /** Meds and repair kits work but are never used up. */
   infiniteConsumables: boolean;
+  /**
+   * Moves ADMIN_FAST_SCALE times as fast, whatever it carries, and its stamina never runs
+   * down: for walking a map over in a raid. Missing is off.
+   */
+  fast?: boolean;
 }
+
+/** How many times as fast the fast cheat moves (AdminCheats.fast). */
+export const ADMIN_FAST_SCALE = 2.5;
 
 /** Only characters so far. Loot containers and ground items have their own lists. */
 export type Entity = Character;

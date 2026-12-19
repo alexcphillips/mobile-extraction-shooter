@@ -17,6 +17,8 @@
     { "item": "cigarette-carton", "weight": 1.5 },
     { "item": "smartphone", "weight": 0.7 },
     { "item": "vhf-radio", "weight": 0.5 },
-    { "item": "military-mre", "weight": 1.5 }
+    { "item": "military-mre", "weight": 1.5 },
+    { "item": "smoke-grenade", "weight": 0.6 },
+    { "item": "frag-grenade", "weight": 0.4 }
   ]
 }

@@ -62,7 +62,7 @@ const CREW: EnemySkill = {
 function crew(state: SimState, world: CollisionWorld, xs: number[], z: number): Character[] {
   const team = xs.map((x) => {
     const c = spawnEnemy(state, world, x, 0, z, Math.PI, { faction: 'boss', skill: CREW });
-    giveWeapon(c, items, 'rifle');
+    giveWeapon(c, items, 'rifle', [], 'round');
     return c;
   });
   team.forEach((c, i) => joinSquad(c, team[0]!.id, i));
@@ -124,7 +124,7 @@ describe('the foreman’s crew (MT-12)', () => {
     const kit: LoadoutDef = {
       formatVersion: 2,
       id: 'kit',
-      weapons: [{ weight: 1, item: 'rifle' }],
+      weapons: [{ weight: 1, item: 'rifle', ammo: [{ weight: 1, item: 'round' }] }],
 
       spares: {
         auto: [30, 30],
@@ -195,7 +195,7 @@ describe('the foreman’s crew (MT-12)', () => {
     const kit: LoadoutDef = {
       formatVersion: 2,
       id: 'kit',
-      weapons: [{ weight: 1, item: 'rifle' }],
+      weapons: [{ weight: 1, item: 'rifle', ammo: [{ weight: 1, item: 'round' }] }],
 
       spares: {
         auto: [30, 30],
@@ -279,7 +279,7 @@ describe('the foreman’s crew (MT-12)', () => {
       const state = createState(7);
       const skill = { ...CREW, holdChance: 0, anchored, roam, pinFlank: undefined };
       const c = spawnEnemy(state, world, 0, 0, 0, Math.PI, { faction: 'boss', skill });
-      giveWeapon(c, items, 'rifle');
+      giveWeapon(c, items, 'rifle', [], 'round');
       const me = you(state, world, 12, 40);
       run(state, world, nav, 10);
       expect(c.ai!.awareness).toBe('alert');

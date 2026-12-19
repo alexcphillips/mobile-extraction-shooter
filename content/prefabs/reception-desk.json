@@ -291,6 +291,14 @@
         "blend": "office-desk"
       },
       "chance": 0.35
+    },
+    {
+      "type": "lootSpawn",
+      "id": "key",
+      "pos": [0.95, 0.79, -0.4],
+      "lootTable": "keys",
+      "chance": 0.06,
+      "keep": true
     }
   ]
 }

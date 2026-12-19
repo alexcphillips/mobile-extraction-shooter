@@ -176,23 +176,106 @@ const statue = prefab(
 );
 
 // ---------------------------------------------------------------- the city model
-// The city in miniature under glass on a long table: blocks of towers, the bank's dome, the
-// river along one side.
-const blocks = [
-  [-1.25, -0.7, 0.2],
-  [-0.95, -0.7, 0.32],
-  [-0.6, -0.65, 0.12],
-  [-1.2, -0.25, 0.16],
-  [-0.85, -0.2, 0.42],
-  [-0.2, -0.6, 0.24],
-  [0.15, -0.7, 0.18],
-  [0.55, -0.6, 0.36],
-  [0.95, -0.65, 0.22],
-  [1.25, -0.7, 0.14],
-  [0.4, -0.15, 0.3],
-  [0.85, -0.2, 0.16],
-  [1.2, -0.2, 0.26],
+// The city in miniature under glass on a long table (the user's note: the first one was
+// crude): its street grid, blocks of towers and walk-ups in three finishes, the bank's dome,
+// the plaza with its statue, a park with trees, the river along one side with a bridge over
+// it, and a brass placard on the front. Streets one way sit a hair over the other way's, so
+// the crossings never share a plane.
+const MODEL = 0.87;
+/** The grid: columns between the north-south streets, rows between the east-west ones. */
+const COLS = [
+  [-1.46, -0.78],
+  [-0.72, -0.08],
+  [-0.02, 0.62],
+  [0.68, 1.46],
 ];
+const ROWS = [
+  [-0.96, -0.38],
+  [-0.32, 0.06],
+  [0.12, 0.43],
+];
+/** Lots' heights, a cell at a time (row by row): 0 leaves a lot open. */
+const LOTS = [
+  [0.34, 0.2, 0.12, 0.26],
+  [0.42, 0.16, 0.22, 0.3],
+  [0.12, 0.18, 0.1, 0.24],
+  [0.28, 0.38, 0.16, 0.2],
+  [0.14, 0.1, 0.18, 0.12],
+  [0.22, 0.12, 0.16, 0.1],
+  [0.3, 0.12, 0.2, 0.36],
+  [0.08, 0.12, 0.1, 0.14],
+  [0.1, 0.14, 0.08, 0.12],
+  [0.18, 0.1, 0.12, 0.22],
+];
+/** The cells that aren't lots: the park, the plaza, the bank. */
+const SPECIAL = { '1,1': 'park', '2,1': 'plaza', '2,0': 'bank' };
+const TONES = ['tower', 'tower2', 'brick'];
+function cityModel() {
+  const out = [];
+  let lot = 0;
+  ROWS.forEach(([z0, z1], r) =>
+    COLS.forEach(([x0, x1], c) => {
+      const kind = SPECIAL[`${c},${r}`];
+      const mx = (x0 + x1) / 2;
+      const mz = (z0 + z1) / 2;
+      if (kind === 'park') {
+        out.push(d(x0, x1, MODEL, MODEL + 0.008, z0, z1, 'park'));
+        for (const [tx, tz] of [
+          [-0.2, -0.1],
+          [0.15, -0.08],
+          [-0.05, 0.1],
+          [0.22, 0.12],
+        ])
+          out.push(cyl(mx + tx, MODEL + 0.008, mz + tz, 0.045, 0.07, 'tree', { sides: 6 }));
+        return;
+      }
+      if (kind === 'plaza') {
+        out.push(d(x0, x1, MODEL, MODEL + 0.006, z0, z1, 'plaza'));
+        out.push(cyl(mx, MODEL + 0.006, mz, 0.03, 0.03, 'tower2', { sides: 6 }));
+        out.push(cyl(mx, MODEL + 0.036, mz, 0.012, 0.06, 'dome', { sides: 6 }));
+        return;
+      }
+      if (kind === 'bank') {
+        out.push(d(x0 + 0.04, x1 - 0.04, MODEL, MODEL + 0.12, z0 + 0.04, z1 - 0.04, 'tower'));
+        out.push(cyl(mx, MODEL + 0.12, mz, 0.12, 0.05, 'tower2', { sides: 10 }));
+        out.push(cyl(mx, MODEL + 0.17, mz, 0.09, 0.06, 'dome', { sides: 10 }));
+        return;
+      }
+      // four lots, a gap between them like the alleys
+      const hs = LOTS[lot++];
+      const g = 0.025;
+      [
+        [x0, mx - g / 2, z0, mz - g / 2],
+        [mx + g / 2, x1, z0, mz - g / 2],
+        [x0, mx - g / 2, mz + g / 2, z1],
+        [mx + g / 2, x1, mz + g / 2, z1],
+      ].forEach(([a0, a1, b0, b1], k) => {
+        const h = hs[k];
+        if (!h) return;
+        out.push(
+          d(a0 + 0.01, a1 - 0.01, MODEL, MODEL + h, b0 + 0.01, b1 - 0.01, TONES[(lot + k) % 3]),
+        );
+        // the tall ones get their roof plant
+        if (h >= 0.26)
+          out.push(
+            d(a0 + 0.05, a1 - 0.05, MODEL + h, MODEL + h + 0.025, b0 + 0.05, b1 - 0.05, 'roof'),
+          );
+      });
+    }),
+  );
+  // the streets: east-west ones a hair under the north-south ones
+  for (const z of [-0.35, 0.09])
+    out.push(d(-1.46, 1.46, MODEL, MODEL + 0.004, z - 0.03, z + 0.03, 'street'));
+  for (const x of [-0.75, -0.05, 0.65])
+    out.push(d(x - 0.03, x + 0.03, MODEL, MODEL + 0.006, -0.96, 0.45, 'street'));
+  // the river, its quay, and the bridge carrying the middle street over it
+  out.push(d(-1.46, 1.46, MODEL, MODEL + 0.003, 0.47, 0.96, 'river'));
+  out.push(d(-1.46, 1.46, MODEL, MODEL + 0.012, 0.45, 0.47, 'quay'));
+  out.push(d(-0.09, -0.01, MODEL + 0.02, MODEL + 0.03, 0.45, 0.96, 'street'));
+  for (const z of [0.6, 0.8])
+    out.push(d(-0.08, -0.02, MODEL, MODEL + 0.02, z - 0.02, z + 0.02, 'quay'));
+  return out;
+}
 const model = prefab(
   'city-model-table',
   'City model under glass',
@@ -203,28 +286,40 @@ const model = prefab(
     frame: '#8f8a7c',
     glass: '#a9c4cc',
     ground: '#9da08f',
-    street: '#7d8079',
+    street: '#5f625e',
     river: '#5d7d8a',
+    quay: '#c9c2b0',
     tower: '#d8d4c8',
     tower2: '#b7b2a4',
+    brick: '#a0705a',
+    roof: '#6f6a62',
+    park: '#6f8f5a',
+    tree: '#4f6b3a',
+    plaza: '#c9c2b0',
     dome: '#6f8f80',
+    brass: '#b89a4a',
+    letter: '#3a2f28',
   },
   [
     b(-1.5, 1.5, 0, 0.85, -1, 1, 'base'),
     d(-1.52, 1.52, 0.01, 0.1, -1.02, 1.02, 'trim'),
     solid(-1.48, 1.48, 0.85, 1.34, -0.98, 0.98),
-    d(-1.46, 1.46, 0.85, 0.87, -0.96, 0.96, 'ground'),
-    d(-1.46, 1.46, 0.87, 0.875, 0.45, 0.75, 'river'),
-    d(-1.46, 1.46, 0.87, 0.874, 0.05, 0.13, 'street'),
-    d(-0.42, -0.34, 0.87, 0.874, -0.96, 0.05, 'street'),
-    ...blocks.map(([x, z, h], k) =>
-      d(x - 0.12, x + 0.12, 0.87, 0.87 + h, z - 0.14, z + 0.14, k % 2 ? 'tower2' : 'tower'),
-    ),
-    cyl(-0.15, 0.87, 0.3, 0.12, 0.08, 'tower', { sides: 10 }),
-    cyl(-0.15, 0.95, 0.3, 0.08, 0.06, 'dome', { sides: 10 }),
-    ...glassBox(1.5, 1, 0.855, 1.35),
-    d(-1.52, 1.52, 1.35, 1.38, -1.02, 1.02, 'frame'),
+    d(-1.46, 1.46, 0.85, MODEL, -0.96, 0.96, 'ground'),
+    ...cityModel(),
+    // real glass round it, so the city shows through (drawn glass is opaque); glass only
+    // stands upright, so the top is an open rim over the model, the solid above keeping
+    // hands out
+    ...realGlassBox(1.5, 1, 0.855, 1.35),
+    d(-1.52, 1.52, 1.35, 1.38, -1.02, -0.97, 'frame'),
+    d(-1.52, 1.52, 1.35, 1.38, 0.97, 1.02, 'frame'),
+    d(-1.52, -1.47, 1.35, 1.38, -0.97, 0.97, 'frame'),
+    d(1.47, 1.52, 1.35, 1.38, -0.97, 0.97, 'frame'),
+    // the placard on the front: brass, the city's name and a line under it
+    d(-0.4, 0.4, 0.5, 0.72, 1, 1.006, 'brass'),
+    d(-0.3, 0.3, 0.63, 0.67, 1.006, 1.01, 'letter'),
+    d(-0.24, 0.24, 0.56, 0.58, 1.006, 1.01, 'letter'),
   ],
+  { front: 0 },
 );
 
 // ---------------------------------------------------------------- a painting's crate
@@ -1053,6 +1148,194 @@ const catalogingTable = prefab(
   { front: 0 },
 );
 
+// ---------------------------------------------------------------- the archive
+// The museum archive's own pieces (the user's note: the room was only filing cabinets).
+/** A cylinder lying along z, its middle at (x, yc, zc). */
+const lyingZ = (x, yc, zc, radius, length, color, extra = {}) =>
+  cyl(x, yc - length / 2, zc, radius, length, color, { pitch: 90, ...extra });
+
+// Rolling compact shelving, closed up but for one gap: four steel carriages on floor rails,
+// long along z, each with its handwheel and label card on the +z end. The gap between the
+// middle two is too narrow to step into (0.5 m); through it the archive boxes show on their
+// shelves. The two closed pairs collide as blocks set back from the gap.
+const CARRIAGES = [
+  [-1.3, -0.8],
+  [-0.8, -0.25],
+  [0.25, 0.8],
+  [0.8, 1.3],
+];
+function compactShelving() {
+  const out = [];
+  // the rails the carriages roll on
+  for (const z of [-0.7, -0.25, 0.25, 0.7])
+    out.push(d(-1.4, 1.4, 0, 0.015, z - 0.02, z + 0.02, 'rail'));
+  // the two closed pairs
+  out.push(
+    b(-1.3, -0.45, 0.015, 2.2, -0.95, 0.95, 'steel'),
+    b(0.45, 1.3, 0.015, 2.2, -0.95, 0.95, 'steel'),
+  );
+  // the shelves facing the gap, and the boxes on them, a label on each
+  for (const s of [-1, 1]) {
+    const [x0, x1] = s < 0 ? [-0.45, -0.27] : [0.27, 0.45];
+    for (const y of [0.1, 0.55, 1.0, 1.45]) {
+      out.push(d(x0, x1, y - 0.02, y, -0.95, 0.95, 'steel'));
+      for (const z of [-0.6, 0, 0.6]) {
+        out.push(d(x0 + 0.005, x1 - 0.005, y, y + 0.27, z - 0.25, z + 0.25, 'box'));
+        const lx = s < 0 ? x1 - 0.005 : x0 + 0.005;
+        out.push(
+          d(
+            Math.min(lx, lx - s * 0.004),
+            Math.max(lx, lx - s * 0.004),
+            y + 0.15,
+            y + 0.22,
+            z - 0.06,
+            z + 0.06,
+            'label',
+          ),
+        );
+      }
+    }
+    // the shelves' tops under the carriages' lids
+    out.push(d(x0, x1, 1.9, 1.92, -0.95, 0.95, 'steel'));
+  }
+  // each carriage's end panels, its handwheel and label card on the front
+  for (const [x0, x1] of CARRIAGES) {
+    const mx = (x0 + x1) / 2;
+    out.push(d(x0 + 0.005, x1 - 0.005, 0.03, 2.2, 0.95, 0.975, 'panel'));
+    out.push(d(x0 + 0.005, x1 - 0.005, 0.03, 2.2, -0.975, -0.95, 'panel'));
+    out.push(lyingZ(mx, 1.1, 0.985, 0.13, 0.02, 'wheel', { sides: 10 }));
+    out.push(lyingZ(mx, 1.1, 0.997, 0.1, 0.004, 'panel', { sides: 10 }));
+    out.push(lyingZ(mx, 1.1, 1.01, 0.03, 0.03, 'steel'));
+    out.push(d(mx + 0.07, mx + 0.1, 1.08, 1.12, 0.995, 1.06, 'wheel'));
+    out.push(d(mx - 0.08, mx + 0.08, 1.6, 1.7, 0.975, 0.979, 'label'));
+  }
+  return out;
+}
+const compact = prefab(
+  'compact-shelving',
+  'Compact archive shelving',
+  ['office'],
+  {
+    rail: '#5a5f63',
+    steel: '#8f969b',
+    panel: '#d9d4c4',
+    wheel: '#3a3d40',
+    box: '#7f8a8e',
+    label: '#ece8dc',
+  },
+  compactShelving(),
+  { front: 0 },
+);
+
+// A plan chest: wide shallow drawers of maps and drawings, one pulled out with its map, a
+// map weighted flat on the top. Front +z.
+function planChest() {
+  const out = [
+    b(-0.62, 0.62, 0, 0.08, -0.45, 0.45, 'dark'),
+    b(-0.65, 0.65, 0.08, 0.9, -0.475, 0.475, 'wood'),
+  ];
+  [0.78, 0.66, 0.42, 0.3, 0.18].forEach((y) =>
+    out.push(
+      d(-0.6, 0.6, y, y + 0.1, 0.475, 0.49, 'wood2'),
+      d(-0.12, 0.12, y + 0.04, y + 0.06, 0.49, 0.5, 'brass'),
+    ),
+  );
+  // the one pulled out: its tray, its front, its pull, the map in it
+  const y = 0.54;
+  out.push(
+    d(-0.6, 0.6, y, y + 0.08, 0.1, 0.84, 'wood2'),
+    d(-0.6, 0.6, y, y + 0.1, 0.84, 0.855, 'wood2'),
+    d(-0.12, 0.12, y + 0.04, y + 0.06, 0.855, 0.865, 'brass'),
+    d(-0.5, 0.5, y + 0.08, y + 0.083, 0.5, 0.82, 'map'),
+    d(-0.3, 0.1, y + 0.083, y + 0.085, 0.58, 0.7, 'ink'),
+  );
+  // on the top: a map held flat by two weights
+  out.push(
+    d(-0.58, 0.3, 0.9, 0.903, -0.42, 0.3, 'map'),
+    d(-0.4, 0.05, 0.903, 0.905, -0.25, 0.1, 'ink'),
+    cyl(-0.5, 0.903, -0.35, 0.035, 0.04, 'brass'),
+    cyl(0.22, 0.903, 0.22, 0.035, 0.04, 'brass'),
+  );
+  return out;
+}
+const chest = prefab(
+  'plan-chest',
+  'Plan chest',
+  ['office'],
+  {
+    dark: '#2e2a26',
+    wood: '#6b5038',
+    wood2: '#7a5c40',
+    brass: '#b89a4a',
+    map: '#e4dcc4',
+    ink: '#8a7a5a',
+  },
+  planChest(),
+  { front: 0 },
+);
+
+// The archive's reading table: an old volume open on a foam wedge, white gloves, an archive
+// box with its lid off, a green-shaded lamp. Long along x; the reader sits at +z. The free
+// end (+x, front) is left clear for what the loot pass lays there.
+const WEDGE = 10;
+function readingTable() {
+  const out = [
+    ...[
+      [-0.86, -0.4],
+      [0.86, -0.4],
+      [-0.86, 0.4],
+      [0.86, 0.4],
+    ].map(([x, z]) => b(x - 0.03, x + 0.03, 0, 0.72, z - 0.03, z + 0.03, 'wood')),
+    b(-0.9, 0.9, 0.72, 0.76, -0.45, 0.45, 'wood'),
+  ];
+  // the wedge tips its top to the reader; the book lies on it, offset along its tipped up
+  const t = (WEDGE * Math.PI) / 180;
+  const up = (k) => [Math.cos(t) * k, Math.sin(t) * k];
+  const cy = 0.76 + 0.07;
+  const cz = -0.08;
+  const wedge = (x0, x1, h, k, color) => {
+    const [dy, dz] = up(k);
+    return d(x0, x1, cy + dy - h / 2, cy + dy + h / 2, cz + dz - 0.17, cz + dz + 0.17, color, {
+      pitch: WEDGE,
+    });
+  };
+  out.push(
+    wedge(-0.6, 0.0, 0.08, 0, 'foam'),
+    wedge(-0.6, 0.0, 0.015, 0.0475, 'leather'),
+    wedge(-0.585, -0.31, 0.02, 0.065, 'page'),
+    wedge(-0.29, -0.015, 0.02, 0.065, 'page'),
+  );
+  // the gloves, the archive box and its lid, the lamp
+  out.push(
+    d(0.1, 0.2, 0.76, 0.775, 0.1, 0.3, 'glove', { yaw: 12 }),
+    d(0.24, 0.34, 0.76, 0.775, 0.12, 0.32, 'glove', { yaw: -8 }),
+    d(0.1, 0.48, 0.76, 0.98, -0.42, -0.1, 'box'),
+    d(0.12, 0.46, 0.98, 0.99, -0.4, -0.12, 'page'),
+    d(0.52, 0.88, 0.76, 0.78, -0.42, -0.08, 'box'),
+    cyl(-0.75, 0.76, -0.3, 0.07, 0.02, 'brass', { sides: 10 }),
+    cyl(-0.75, 0.78, -0.3, 0.012, 0.26, 'brass'),
+    d(-0.86, -0.64, 1.0, 1.06, -0.3, -0.18, 'shade'),
+    d(-0.76, -0.74, 1.0, 1.04, -0.31, -0.3, 'brass'),
+  );
+  return out;
+}
+const readingDesk = prefab(
+  'archive-reading-table',
+  'Archive reading table',
+  ['office'],
+  {
+    wood: '#6b5038',
+    foam: '#5a5f63',
+    leather: '#5a2e22',
+    page: '#e6dcc4',
+    glove: '#eeeae0',
+    box: '#7f8a8e',
+    brass: '#b89a4a',
+    shade: '#2f6a4a',
+  },
+  readingTable(),
+  { front: 0 },
+);
 
 // A public restroom's basin (the user's note: the steel kitchen sink read wrong): a wall-hung
 // basin on a tiled splashback, its mirror, soap and paper towels, a bin under the towels.
@@ -1095,6 +1378,9 @@ await writePrefabs(
   [
     vitrine,
     restroomBasin,
+    compact,
+    chest,
+    readingDesk,
     conservationTable,
     cardCatalog,
     catalogingTable,

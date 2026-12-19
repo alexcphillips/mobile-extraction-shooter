@@ -1,5 +1,6 @@
 // Calder's minor places (CA-6), built for scripts/gen-calder.mjs: the pharmacy, liquor
-// store, gas station, restaurant, laundromat, pawn shop, phone repair and corner grocery
+// store, gas station, restaurant, pawn shop, phone repair and corner grocery (the laundromat
+// has its own module, scripts/calder-laundromat.mjs)
 // (docs/features/maps/calder.md → Minor places). Each is the street floor of a tall
 // building (scripts/calder-blocks.mjs, the gas station aside): a few small rooms laid out
 // here as data, the rest of its footprint sealed. The grocery has a storeroom and a flat upstairs.
@@ -55,12 +56,12 @@ const SHOPS = {
     sign: ['PHARMACY', 'e', 110.6, 0.3],
     awning: ['e', 100.6, 120],
     furn: [
-      ['retail-gondola-tall', 65.4, 102.4, 90],
-      ['retail-gondola-tall', 61.6, 104, 90],
-      ['retail-gondola-tall', 65.4, 108, 90],
-      ['retail-gondola-tall', 62.6, 112.4],
+      ['pharmacy-gondola', 65.4, 102.4, 90],
+      ['pharmacy-gondola', 61.6, 104, 90],
+      ['pharmacy-gondola', 65.4, 108, 90],
+      ['pharmacy-gondola', 62.6, 112.4],
       ['retail-gondola', 66, 115.6, 0],
-      ['retail-gondola-tall', 61.2, 117.6, 90],
+      ['pharmacy-gondola', 61.2, 117.6, 90],
       ['retail-wall-shelf', 67, 120.6, 180],
       ['till-counter', 58.6, 100.8, 90],
       ['couch', 57, 112, 90],
@@ -260,58 +261,6 @@ const SHOPS = {
       ['fridge-v2', 234.8, 289.2, 90],
     ],
   },
-  laundromat: {
-    look: {
-      wall: '#86a0b0',
-      trim: '#4a6070',
-      inside: '#d9dedf',
-      floor: '#b4bcc0',
-      sign: '#f0ece0',
-    },
-    rooms: [
-      [130, 48, 148, 66],
-      [130, 34, 140, 48],
-      [140, 34, 148, 48],
-    ],
-    open: [
-      ['x', 66, 139, 2.4, 'way'],
-      ['x', 34, 144, 1.6, 'way'],
-      ['x', 48, 135, 1.8, 'way'],
-      ['x', 48, 144, 1.6, 'way'],
-      ['z', 140, 42, 1.6, 'way'],
-      ['x', 66, 133.6, 4, 'win'],
-      ['x', 66, 144.4, 4, 'win'],
-    ],
-    sign: ['LAUNDRY', 's', 139, 0.28],
-    awning: ['s', 131, 147],
-    furn: [
-      ['washer-row', 130.6, 52, 90],
-      ['washer-row', 130.6, 54.3, 90],
-      ['washer-row', 130.6, 56.6, 90],
-      ['dryer-bank', 136.2, 55, -90],
-      ['dryer-bank', 136.2, 57.3, -90],
-      ['dryer-bank', 137.1, 56.1, 90],
-      ['washer-row', 141.6, 53.4, -90],
-      ['washer-row', 142.4, 53.4, 90],
-      ['dryer-bank', 147.4, 56, -90],
-      ['dryer-bank', 147.4, 58.3, -90],
-      ['dryer-bank', 142.2, 59.8],
-      ['folding-table', 138.4, 62.4],
-      ['folding-table', 132.4, 61.6, 90],
-      ['vending-machine', 147.3, 50, -90],
-      ['couch', 147.2, 62, -90],
-      ['potted-plant', 131, 65],
-      ['stock-cartons', 139.2, 47.2, 180],
-      ['folding-table', 133.6, 40.6],
-      ['oil-tank-horizontal', 134, 36, 0],
-      ['metal-shelving', 130.5, 46.6, 90],
-      ['metal-shelving', 138.6, 45, 90],
-      ['stock-cartons', 147.2, 46.6, 90],
-      ['metal-shelving', 147.5, 37.4, 90],
-      ['laundry-cart', 135.4, 62.4, 20],
-      ['laundry-cart', 131.2, 44, 90],
-    ],
-  },
   pawn: {
     look: {
       goods: ['#7a5c40', '#5d6166', '#a08a5a'],
@@ -340,8 +289,8 @@ const SHOPS = {
       ['pawn-case', 52.6, 180, 90],
       ['pawn-case', 52.6, 182.5, 90],
       ['pawn-case', 50.4, 185.4],
-      ['retail-gondola-tall', 49, 189, 90],
-      ['retail-gondola-tall', 52.8, 193.8, 90],
+      ['pawn-gondola', 49, 189, 90],
+      ['pawn-gondola', 52.8, 193.8, 90],
       ['pawn-case', 49.2, 195.8],
       ['metal-shelving', 46, 199.5, 180],
       ['metal-shelving', 47.2, 199.5, 180],

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "saiga-12",
   "name": "Saiga-12",
   "type": "weapon",
@@ -9,7 +9,7 @@
   "value": 52700,
   "weight": 3.3,
   "rarity": "common",
-  "ammo": "buckshot",
+  "caliber": "12g",
   "hold": "rifle",
   "fireMode": "semi",
   "rpm": 240,

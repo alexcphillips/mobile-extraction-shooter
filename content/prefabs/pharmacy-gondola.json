@@ -1,0 +1,446 @@
+{
+  "formatVersion": 3,
+  "id": "pharmacy-gondola",
+  "name": "Pharmacy gondola",
+  "tags": ["store"],
+  "colors": {
+    "base": "#5a5f63",
+    "body": "#e4e6e3",
+    "edge": "#3d7a55",
+    "header": "#3d7a55",
+    "sign": "#f2efe4",
+    "pack": "#9fc4dc",
+    "white": "#eeece6",
+    "red": "#c0453a",
+    "blue": "#3f6f9a",
+    "green": "#4f8a5a",
+    "amber": "#b8742e",
+    "cap": "#f4f4f0",
+    "kit": "#b83a32"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.92, 0.12, 0.7],
+      "color": "base"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0],
+      "size": [2.92, 1.78, 0.04],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [-1.48, 0, 0],
+      "size": [0.04, 1.9, 0.7],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [1.48, 0, 0],
+      "size": [0.04, 1.9, 0.7],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.9, 0],
+      "size": [3, 0.22, 0.14],
+      "color": "header",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.58, 0.18],
+      "size": [2.92, 0.03, 0.32],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.575, 0.343],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.03, 0.18],
+      "size": [2.92, 0.03, 0.32],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.025, 0.343],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.48, 0.18],
+      "size": [2.92, 0.03, 0.32],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.475, 0.343],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.58, -0.18],
+      "size": [2.92, 0.03, 0.32],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.575, -0.342],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.03, -0.18],
+      "size": [2.92, 0.03, 0.32],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.025, -0.342],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.48, -0.18],
+      "size": [2.92, 0.03, 0.32],
+      "color": "body"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.475, -0.342],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.085, 0.353],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.085, -0.352],
+      "size": [2.92, 0.04, 0.005],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.93, 0.073],
+      "size": [1.2, 0.16, 0.006],
+      "color": "sign",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.99, 0.078],
+      "size": [0.2, 0.04, 0.004],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.95, 0.082],
+      "size": [0.04, 0.12, 0.004],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.93, -0.073],
+      "size": [1.2, 0.16, 0.006],
+      "color": "sign",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.99, -0.078],
+      "size": [0.2, 0.04, 0.004],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.95, -0.082],
+      "size": [0.04, 0.12, 0.004],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0.12, 0.18],
+      "size": [0.48, 0.34, 0.26],
+      "color": "pack",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0.273, 0.312],
+      "size": [0.46, 0.102, 0.004],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 0.12, 0.19],
+      "size": [0.34, 0.26, 0.48],
+      "color": "white",
+      "collide": false,
+      "yaw": 80
+    },
+    {
+      "type": "box",
+      "pos": [-1.06, 0.61, 0.25],
+      "size": [0.19, 0.22, 0.12],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.84, 0.61, 0.25],
+      "size": [0.19, 0.22, 0.12],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0.69, 0.312],
+      "size": [0.4, 0.05, 0.004],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.1, 0.61, 0.2],
+      "size": [0.22, 0.12, 0.19],
+      "color": "white",
+      "collide": false,
+      "yaw": 25
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 0.61, 0.22],
+      "size": [0.22, 0.12, 0.19],
+      "color": "white",
+      "collide": false,
+      "yaw": -40
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.6, 1.06, 0.22],
+      "radius": 0.045,
+      "height": 0.13,
+      "sides": 6,
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.6, 1.19, 0.22],
+      "radius": 0.027899999999999998,
+      "height": 0.03,
+      "sides": 6,
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 1.06, 0.22],
+      "radius": 0.045,
+      "height": 0.13,
+      "sides": 6,
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.5, 1.19, 0.22],
+      "radius": 0.027899999999999998,
+      "height": 0.03,
+      "sides": 6,
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.25, 1.04, 0.2],
+      "radius": 0.045,
+      "height": 0.13,
+      "sides": 6,
+      "color": "amber",
+      "collide": false,
+      "roll": 90,
+      "yaw": 20
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.7, 1.06, 0.19],
+      "radius": 0.08,
+      "height": 0.15,
+      "sides": 8,
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 1.51, 0.23],
+      "size": [0.3, 0.2, 0.16],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 1.59, 0.312],
+      "size": [0.28, 0.06, 0.004],
+      "color": "green",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 0.12, -0.18],
+      "size": [0.48, 0.34, 0.26],
+      "color": "pack",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 0.273, -0.312],
+      "size": [0.46, 0.102, 0.004],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.12, -0.19],
+      "size": [0.34, 0.26, 0.48],
+      "color": "white",
+      "collide": false,
+      "yaw": 80
+    },
+    {
+      "type": "box",
+      "pos": [0.84, 0.61, -0.25],
+      "size": [0.19, 0.22, 0.12],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.06, 0.61, -0.25],
+      "size": [0.19, 0.22, 0.12],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0.69, -0.312],
+      "size": [0.4, 0.05, 0.004],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.1, 0.61, -0.2],
+      "size": [0.22, 0.12, 0.19],
+      "color": "white",
+      "collide": false,
+      "yaw": 25
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0.61, -0.22],
+      "size": [0.22, 0.12, 0.19],
+      "color": "white",
+      "collide": false,
+      "yaw": -40
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.6, 1.06, -0.22],
+      "radius": 0.045,
+      "height": 0.13,
+      "sides": 6,
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.6, 1.19, -0.22],
+      "radius": 0.027899999999999998,
+      "height": 0.03,
+      "sides": 6,
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 1.06, -0.22],
+      "radius": 0.045,
+      "height": 0.13,
+      "sides": 6,
+      "color": "amber",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.5, 1.19, -0.22],
+      "radius": 0.027899999999999998,
+      "height": 0.03,
+      "sides": 6,
+      "color": "cap",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.25, 1.04, -0.2],
+      "radius": 0.045,
+      "height": 0.13,
+      "sides": 6,
+      "color": "amber",
+      "collide": false,
+      "roll": 90,
+      "yaw": 20
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.7, 1.06, -0.19],
+      "radius": 0.08,
+      "height": 0.15,
+      "sides": 8,
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 1.51, -0.23],
+      "size": [0.3, 0.2, 0.16],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 1.59, -0.312],
+      "size": [0.28, 0.06, 0.004],
+      "color": "green",
+      "collide": false
+    }
+  ]
+}

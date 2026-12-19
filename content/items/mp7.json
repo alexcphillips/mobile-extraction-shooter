@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "mp7",
   "name": "MP7",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 58300,
   "weight": 1.62,
   "rarity": "common",
-  "ammo": "ammo-46x30",
+  "caliber": "4.6x30",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 950,

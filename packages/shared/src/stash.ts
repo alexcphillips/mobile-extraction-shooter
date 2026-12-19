@@ -148,9 +148,7 @@ export interface NewStack {
  */
 export function newStashItem(items: ItemDb, s: NewStack): Item {
   if (itemDef(items, s.item).type !== 'weapon') return createItem(items, s.item, s.count ?? 1);
-  const gun = createWeapon(items, s.item, s.attachments);
-  gun.mag = 0;
-  return gun;
+  return createWeapon(items, s.item, s.attachments);
 }
 
 /**

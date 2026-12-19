@@ -53,7 +53,7 @@ const gun = m({
   size: [4, 2],
   value: 100,
   weight: 1,
-  ammo: 'round',
+  caliber: 'round',
   fireMode: 'auto',
   rpm: 600,
   magazine: 30,
@@ -149,12 +149,22 @@ describe('items', () => {
     expect(() => checkItems(item('common', 1, { stack: 500, money: true }))).not.toThrow();
   });
 
-  it('checks that weapons name a real ammo item', () => {
+  it("checks that a weapon's caliber is some round's", () => {
     const items = db(gun, ammo);
     expect(() => checkItems(items)).not.toThrow();
     items.delete('round');
-    expect(() => checkItems(items)).toThrow(/ammo "round"/);
+    expect(() => checkItems(items)).toThrow(/no round is of caliber "round"/);
     expect(() => weaponDef(items, 'round')).toThrow(/no item/);
+  });
+
+  it('upgrades format 16 weapons from the round they came with to its caliber', () => {
+    const { caliber: _, ...rest } = gun as unknown as Record<string, unknown>;
+    const old = { ...rest, formatVersion: 16, ammo: 'ammo-762x54r-hpbt' };
+    expect(loadContent(ITEM_FORMAT, old, 'gun.json')).toMatchObject({ caliber: '7.62x54R' });
+    expect(loadContent(ITEM_FORMAT, old, 'gun.json')).not.toHaveProperty('ammo');
+    expect(() => loadContent(ITEM_FORMAT, { ...old, ammo: 'round' }, 'gun.json')).toThrow(
+      /no caliber known/,
+    );
   });
 
   it('upgrades format 1 weapons with a default loudness', () => {
@@ -399,7 +409,7 @@ describe('items', () => {
       const fed = { feed: 'magazine' };
       const mags = [
         on('a', 'ar', fed),
-        on('c', 'ar', { ...fed, ammo: 'other' }),
+        on('c', 'ar', { ...fed, caliber: 'other' }),
         on('t', 'ar'), // loose rounds: no magazine goes in
       ];
       const { mods: _, weapons: _w, ...rest } = mag;

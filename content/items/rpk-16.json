@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "rpk-16",
   "name": "RPK-16",
   "type": "weapon",
@@ -9,7 +9,7 @@
   "value": 74700,
   "weight": 3.65,
   "rarity": "common",
-  "ammo": "ammo-545x39",
+  "caliber": "5.45x39",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 650,

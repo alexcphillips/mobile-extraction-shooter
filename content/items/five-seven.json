@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "five-seven",
   "name": "Five-seveN",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 27000,
   "weight": 0.88,
   "rarity": "common",
-  "ammo": "ammo-57x28-ss197sr",
+  "caliber": "5.7x28",
   "hold": "pistol",
   "fireMode": "semi",
   "rpm": 450,

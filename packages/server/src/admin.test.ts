@@ -6,6 +6,7 @@ import { countOf, itemDef, stackSize } from '@mes/shared';
 import { MAX_GIVE_STACKS, admin } from './admin';
 import { loadItems, raidDefs } from './content';
 import { closedRaids } from './raid-switches';
+import { readCheats } from './raid-rooms';
 import { testEnv } from './test/d1';
 import { TestClient } from './test/client';
 
@@ -74,6 +75,22 @@ describe('admin', () => {
     };
     walk(content);
     expect(named).toEqual([]);
+  });
+
+  it('passes cheats into a server raid only with ADMIN (T3)', () => {
+    expect(readCheats(undefined, 'fast,keepGear')).toBeNull();
+    expect(readCheats('', 'fast')).toBeNull();
+    expect(readCheats('1', '')).toBeNull();
+    expect(readCheats('1', 'nonsense')).toBeNull();
+    expect(readCheats('1', 'fast,keepGear,nonsense')).toEqual({
+      infiniteHealth: false,
+      infiniteAmmo: false,
+      peaceful: false,
+      infiniteConsumables: false,
+      fast: true,
+      keepGear: true,
+      noEnemies: false,
+    });
   });
 
   it('is not there without ADMIN', async () => {

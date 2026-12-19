@@ -31,6 +31,8 @@
     { "item": "svt-40", "weight": 0.5 },
     { "item": "sv-98", "weight": 0.3 },
     { "item": "uzi", "weight": 0.8 },
-    { "item": "uzi-pro", "weight": 0.3 }
+    { "item": "uzi-pro", "weight": 0.3 },
+    { "item": "smoke-grenade", "weight": 0.6 },
+    { "item": "frag-grenade", "weight": 0.4 }
   ]
 }

@@ -68,12 +68,16 @@ import {
   giveWeapon,
   loadedAmmo,
   reloadRound,
+  spareRounds,
   weaponStats,
 } from './weapons';
 
-/** Gives a character a gun and some spare rounds in its pockets. */
+/** The round a test gun is loaded with: guns have none of their own. */
+const roundFor = (id: string): string => (id === 'shotgun' ? 'shell' : 'round');
+
+/** Gives a character a loaded gun and some spare rounds in its pockets. */
 function arm(c: Character, id: string, spare: number, attachments: string[] = []): void {
-  giveWeapon(c, TEST_ITEMS, id, attachments);
+  giveWeapon(c, TEST_ITEMS, id, attachments, roundFor(id));
   if (spare > 0) stow(c, TEST_ITEMS, { item: 'round', count: spare });
 }
 
@@ -175,7 +179,7 @@ describe('hit zones', () => {
     if (held === 'knife') {
       t.gear.knife = createItem(TEST_ITEMS, 'knife');
       t.gear.hand = 'knife';
-    } else if (held) giveWeapon(t, TEST_ITEMS, held);
+    } else if (held) giveWeapon(t, TEST_ITEMS, held, [], roundFor(held));
     return { state, t };
   }
 
@@ -471,9 +475,9 @@ describe('hit zones', () => {
   });
 
   it('goes forward and down looking down with a gun up (CH-6c)', () => {
-    const still = headEnd((t) => giveWeapon(t, TEST_ITEMS, 'rifle'));
+    const still = headEnd((t) => giveWeapon(t, TEST_ITEMS, 'rifle', [], 'round'));
     const down = headEnd((t) => {
-      giveWeapon(t, TEST_ITEMS, 'rifle');
+      giveWeapon(t, TEST_ITEMS, 'rifle', [], 'round');
       t.pitch = -0.5;
     });
     expect(down[2]!).toBeLessThan(still[2]!);
@@ -492,7 +496,7 @@ describe('firing', () => {
 
   it('hits what it aims at and leaves an event', () => {
     const { world, state, shooter, target } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     // The stomach, below the arms held in front of the chest.
     const aim = lookAt(shooter, 0, 1.0, 0);
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ ...aim, fire: true }) });
@@ -517,7 +521,7 @@ describe('firing', () => {
     expect(falloffAt(fallen, 8, 2)).toBeCloseTo(0.75);
     // The target is 10 m off: past the falloff, half of 40.
     const { world, state, shooter, target } = range();
-    giveWeapon(shooter, items, 'rifle');
+    giveWeapon(shooter, items, 'rifle', [], 'round');
     const aim = lookAt(shooter, 0, 1.0, 0);
     step(state, world, items, { [shooter.id]: input({ ...aim, fire: true }) });
     expect(target.health.hp[STOMACH]).toBeCloseTo(70 - 20);
@@ -549,7 +553,7 @@ describe('firing', () => {
 
   it('fires at the weapon rate while held, and kicks the view up', () => {
     const { world, state, shooter } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     const fire = input({ pitch: 1, fire: true });
     let shots = 0;
     for (let i = 0; i < TICK_RATE; i++) {
@@ -566,7 +570,7 @@ describe('firing', () => {
 
   it('sways and lags only while aimed', () => {
     const { world, state, shooter } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     const hold = input({ pitch: 1, aim: true });
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ pitch: 1 }) });
     expect(shooter.swayYaw).toBe(0);
@@ -589,7 +593,7 @@ describe('firing', () => {
     function pair() {
       const a = range();
       const b = range();
-      for (const s of [a, b]) giveWeapon(s.shooter, TEST_ITEMS, 'rifle');
+      for (const s of [a, b]) giveWeapon(s.shooter, TEST_ITEMS, 'rifle', [], 'round');
       const tick = () => {
         for (const s of [a, b])
           step(s.state, s.world, TEST_ITEMS, {
@@ -650,7 +654,7 @@ describe('firing', () => {
 
     it('steadies the sway while aimed and still, until it runs out', () => {
       const s = range();
-      giveWeapon(s.shooter, TEST_ITEMS, 'rifle');
+      giveWeapon(s.shooter, TEST_ITEMS, 'rifle', [], 'round');
       run(s, 1, { aim: true });
       expect(s.shooter.aim).toBe(1);
       expect(swayShare(s.state, s.shooter)).toBeCloseTo(BREATH.steady, 5);
@@ -676,7 +680,7 @@ describe('firing', () => {
 
     it('lets go and holds again with the breath button, keeping what is left', () => {
       const s = range();
-      giveWeapon(s.shooter, TEST_ITEMS, 'rifle');
+      giveWeapon(s.shooter, TEST_ITEMS, 'rifle', [], 'round');
       run(s, 2, { aim: true });
       run(s, 1 / TICK_RATE, { aim: true, breathe: true });
       expect(s.shooter.breathOut).toBe(true);
@@ -695,7 +699,7 @@ describe('firing', () => {
 
     it('ignores the breath button with the gun down, or with no breath left', () => {
       const s = range();
-      giveWeapon(s.shooter, TEST_ITEMS, 'rifle');
+      giveWeapon(s.shooter, TEST_ITEMS, 'rifle', [], 'round');
       run(s, 1 / TICK_RATE, { breathe: true });
       expect(s.shooter.breathOut).toBeUndefined();
       s.shooter.breath = 0;
@@ -707,7 +711,7 @@ describe('firing', () => {
 
     it('refills slowly while aimed, faster with the gun down', () => {
       const s = range();
-      giveWeapon(s.shooter, TEST_ITEMS, 'rifle');
+      giveWeapon(s.shooter, TEST_ITEMS, 'rifle', [], 'round');
       s.shooter.breath = 0;
       run(s, 1, { aim: true });
       const aimed = s.shooter.breath!;
@@ -722,7 +726,7 @@ describe('firing', () => {
 
     it('is spent while moving aimed, without steadying the gun', () => {
       const s = range();
-      giveWeapon(s.shooter, TEST_ITEMS, 'rifle');
+      giveWeapon(s.shooter, TEST_ITEMS, 'rifle', [], 'round');
       run(s, 2, { aim: true, moveY: 1 });
       expect(s.shooter.breath).toBeCloseTo(BREATH.hold - 2, 5);
       expect(s.shooter.steady).toBe(0);
@@ -730,7 +734,7 @@ describe('firing', () => {
 
     it('steadies sway that broken arms made worse by the same share', () => {
       const s = range();
-      giveWeapon(s.shooter, TEST_ITEMS, 'rifle');
+      giveWeapon(s.shooter, TEST_ITEMS, 'rifle', [], 'round');
       s.shooter.health.hp[LEFT_ARM] = 0;
       run(s, 1, { aim: true });
       expect(swayShare(s.state, s.shooter)).toBeCloseTo(3 * BREATH.steady, 5);
@@ -739,7 +743,7 @@ describe('firing', () => {
 
   it('shoots where the gun points, not the view', () => {
     const { world, state, shooter } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     shooter.aim = 1;
     shooter.lagYaw = 0.006;
     shooter.lookYaw = 0;
@@ -757,7 +761,7 @@ describe('firing', () => {
 
   it('gives enemies no sway', () => {
     const { world, state, shooter } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     shooter.ai = {} as NonNullable<Character['ai']>;
     shooter.aim = 1;
     step(state, world, TEST_ITEMS, {});
@@ -766,7 +770,7 @@ describe('firing', () => {
 
   it('fires semi-automatic guns once per pull', () => {
     const { world, state, shooter } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'pistol');
+    giveWeapon(shooter, TEST_ITEMS, 'pistol', [], 'round');
     for (let i = 0; i < 10; i++) {
       step(state, world, TEST_ITEMS, { [shooter.id]: input({ pitch: 1, fire: true }) });
     }
@@ -775,7 +779,7 @@ describe('firing', () => {
 
   it('fires every pellet of a shell as its own hit, with one round and one kick', () => {
     const { world, state, shooter, target } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'shotgun');
+    giveWeapon(shooter, TEST_ITEMS, 'shotgun', [], 'shell');
     const aim = lookAt(shooter, 0, 1.0, 0);
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ ...aim, fire: true }) });
     const shots = state.events.filter((e) => e.type === 'shot');
@@ -798,7 +802,7 @@ describe('firing', () => {
   it('kicks every player RECOIL.player as hard as the AI, whatever they aim with', () => {
     const fireOnce = (ai: boolean) => {
       const { world, state, shooter } = range();
-      giveWeapon(shooter, TEST_ITEMS, 'shotgun');
+      giveWeapon(shooter, TEST_ITEMS, 'shotgun', [], 'shell');
       if (ai) shooter.ai = {} as NonNullable<Character['ai']>;
       step(state, world, TEST_ITEMS, { [shooter.id]: input({ pitch: 0.2, fire: true }) });
       return shooter.recoil?.kickPitch ?? 0;
@@ -812,7 +816,7 @@ describe('firing', () => {
     const fireOnce = (salt: number) => {
       const { world, state, shooter } = range();
       state.shotSalt = salt;
-      giveWeapon(shooter, TEST_ITEMS, 'shotgun');
+      giveWeapon(shooter, TEST_ITEMS, 'shotgun', [], 'shell');
       step(state, world, TEST_ITEMS, {
         [shooter.id]: input({ pitch: 0.2, fire: true, seed: 41 }),
       });
@@ -831,7 +835,7 @@ describe('firing', () => {
     const { world, state, shooter } = range();
     const items = new Map(TEST_ITEMS);
     items.set('shell', { ...(TEST_ITEMS.get('shell') as AmmoDef), pelletSpread: 10 });
-    giveWeapon(shooter, items, 'shotgun');
+    giveWeapon(shooter, items, 'shotgun', [], 'shell');
     step(state, world, items, { [shooter.id]: input({ pitch: 0.3, fire: true }) });
     const ends = state.events.flatMap((e) => (e.type === 'shot' ? [`${e.toX},${e.toY}`] : []));
     expect(new Set(ends).size).toBe(6);
@@ -840,7 +844,7 @@ describe('firing', () => {
   it('is stopped by walls', () => {
     const wall = { x: 0, y: 1, z: 5, hx: 2, hy: 1, hz: 0.1, yaw: 0 };
     const { world, state, shooter, target } = range([wall]);
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     const aim = lookAt(shooter, 0, 1.2, 0);
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ ...aim, fire: true }) });
     expect(totalHp(target.health)).toBe(TOTAL_HP);
@@ -871,11 +875,11 @@ describe('firing', () => {
     w.mag = 7;
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ reload: true, ammo: 'ap-round' }) });
     for (let i = 0; i < TICK_RATE * 1.2; i++) step(state, world, TEST_ITEMS, {});
-    expect(loadedAmmo(TEST_ITEMS, w)).toBe('ap-round');
+    expect(loadedAmmo(w)).toBe('ap-round');
     expect(w.mag).toBe(12);
     expect(carriedAmmo(shooter, 'ap-round')).toBe(8);
     expect(carriedAmmo(shooter, 'round')).toBe(27);
-    // A plain reload keeps to what's loaded; back to its own round, loaded is cleared.
+    // A plain reload keeps to what's loaded; another round is named as the one loaded.
     w.mag = 5;
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ reload: true }) });
     for (let i = 0; i < TICK_RATE * 1.2; i++) step(state, world, TEST_ITEMS, {});
@@ -883,13 +887,30 @@ describe('firing', () => {
     expect(carriedAmmo(shooter, 'ap-round')).toBe(1);
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ reload: true, ammo: 'round' }) });
     for (let i = 0; i < TICK_RATE * 1.2; i++) step(state, world, TEST_ITEMS, {});
-    expect(w.loaded).toBeUndefined();
+    expect(w.loaded).toBe('round');
     expect(carriedAmmo(shooter, 'ap-round')).toBe(13);
+  });
+
+  it('a gun never loaded names no round, and reloads only what it finds (free ammo: the plainest)', () => {
+    const { shooter } = range();
+    const w = giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    expect(w.mag).toBe(0);
+    expect(loadedAmmo(w)).toBeNull();
+    expect(spareRounds(createState(1), shooter, TEST_ITEMS, w)).toBe(0);
+    expect(reloadRound(shooter, TEST_ITEMS, w)).toBeNull();
+    // Free ammo has nothing named to keep to: the lowest level of its caliber, first listed.
+    shooter.admin = {
+      infiniteHealth: false,
+      infiniteAmmo: true,
+      peaceful: false,
+      infiniteConsumables: false,
+    };
+    expect(reloadRound(shooter, TEST_ITEMS, w)).toBe('round');
   });
 
   it('reloads the first round it fires found when the loaded one runs out, never another caliber', () => {
     const { world, state, shooter } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     stow(shooter, TEST_ITEMS, { item: 'shell', count: 10 });
     stow(shooter, TEST_ITEMS, { item: 'bleeder', count: 10 });
     stow(shooter, TEST_ITEMS, { item: 'ap-round', count: 10 });
@@ -901,21 +922,21 @@ describe('firing', () => {
     w.mag = 0;
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ reload: true, ammo: 'shell' }) });
     for (let i = 0; i < TICK_RATE * 2.2; i++) step(state, world, TEST_ITEMS, {});
-    expect(loadedAmmo(TEST_ITEMS, w)).toBe('bleeder');
+    expect(loadedAmmo(w)).toBe('bleeder');
     expect(w.mag).toBe(10);
     expect(carriedAmmo(shooter, 'shell')).toBe(10);
   });
 
   it("doesn't switch kind when the rounds coming out have no room (ID-10)", () => {
     const { world, state, shooter } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'pistol');
+    giveWeapon(shooter, TEST_ITEMS, 'pistol', [], 'round');
     // Pockets full: 4 cells of watches, 1 of AP rounds.
     for (let i = 0; i < 4; i++) stow(shooter, TEST_ITEMS, { item: 'watch', count: 1 });
     stow(shooter, TEST_ITEMS, { item: 'ap-round', count: 100 });
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ reload: true, ammo: 'ap-round' }) });
     for (let i = 0; i < TICK_RATE * 1.2; i++) step(state, world, TEST_ITEMS, {});
     expect(heldWeapon(shooter)?.mag).toBe(12);
-    expect(heldWeapon(shooter)?.loaded).toBeUndefined();
+    expect(heldWeapon(shooter)?.loaded).toBe('round');
     expect(carriedAmmo(shooter, 'ap-round')).toBe(100);
     expect(state.ground).toHaveLength(0);
   });
@@ -931,7 +952,7 @@ describe('firing', () => {
 
   it('aims in over the aim time, slower with a broken arm', () => {
     const { world, state, shooter } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     const aim = input({ aim: true });
     for (let i = 0; i < 3; i++) step(state, world, TEST_ITEMS, { [shooter.id]: aim });
     expect(shooter.aim).toBeCloseTo(0.5);
@@ -943,7 +964,7 @@ describe('firing', () => {
 
   it('stops sprinting while firing', () => {
     const { world, state, shooter } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     step(state, world, TEST_ITEMS, {
       [shooter.id]: input({ moveY: 1, sprint: true, fire: true, pitch: 1 }),
     });
@@ -952,8 +973,8 @@ describe('firing', () => {
 
   it('kills, and the dead stop acting', () => {
     const { world, state, shooter, target } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
-    giveWeapon(target, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
+    giveWeapon(target, TEST_ITEMS, 'rifle', [], 'round');
     const aim = lookAt(shooter, 0, 1.62, 0);
     for (let i = 0; i < 3 && !target.health.dead; i++) {
       step(state, world, TEST_ITEMS, { [shooter.id]: input({ ...aim, fire: true }) });
@@ -973,7 +994,7 @@ describe('firing', () => {
 
   it('damages legs as well as the head', () => {
     const { world, state, shooter, target } = range();
-    giveWeapon(shooter, TEST_ITEMS, 'rifle');
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', [], 'round');
     const aim = lookAt(shooter, 0.11, 0.4, 0);
     step(state, world, TEST_ITEMS, { [shooter.id]: input({ ...aim, fire: true }) });
     expect(target.health.hp[LEFT_LEG]).toBeLessThan(65);
@@ -996,7 +1017,7 @@ describe('attachments', () => {
   it('changes the stats and the shot loudness', () => {
     const state = createState(1);
     const shooter = spawnCharacter(state, world, 0, 0);
-    giveWeapon(shooter, TEST_ITEMS, 'rifle', ['suppressor', 'scope']);
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', ['suppressor', 'scope'], 'round');
     const s = weaponStats(TEST_ITEMS, heldWeapon(shooter)!, createWeaponStats());
     expect(s.loudness).toBeCloseTo(150 * 0.25);
     expect(s.recoilUp).toBeCloseTo(0.5);
@@ -1026,7 +1047,7 @@ describe('attachments', () => {
     const items = new Map(TEST_ITEMS).set('rifle', spreadRifle());
     const state = createState(1);
     const shooter = spawnCharacter(state, world, 0, 0);
-    giveWeapon(shooter, items, 'rifle', ['laser']);
+    giveWeapon(shooter, items, 'rifle', ['laser'], 'round');
     const w = heldWeapon(shooter)!;
     step(state, world, items, { [shooter.id]: input({ laser: true }) });
     expect(w.laserOff).toBe(true);
@@ -1060,7 +1081,7 @@ describe('attachments', () => {
   it('hands back rounds that no longer fit when the magazine comes off', () => {
     const state = createState(1);
     const shooter = spawnCharacter(state, world, 0, 0);
-    giveWeapon(shooter, TEST_ITEMS, 'rifle', ['big-mag']);
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', ['big-mag'], 'round');
     const w = heldWeapon(shooter)!;
     w.reloading = 1;
     expect(detach(w, TEST_ITEMS, 'magazine')).toBe(20);
@@ -1083,7 +1104,7 @@ describe('attachments', () => {
       .set('rifle', { ...rifle, slots: [...rifle.slots!, 'barrel'] })
       .set('tube-barrel', barrel('tube-barrel', 2))
       .set('plain-barrel', barrel('plain-barrel'));
-    const w = createWeapon(items, 'rifle', ['tube-barrel']);
+    const w = createWeapon(items, 'rifle', ['tube-barrel'], 'round');
     expect(w.mag).toBe(32);
     w.reloading = 1;
     expect(attach(w, items, 'plain-barrel')).toBe(2);
@@ -1098,7 +1119,7 @@ describe('attachments', () => {
   it("steps through a combo scope's sights with the sight button, cleared by an optic change", () => {
     const state = createState(1);
     const shooter = spawnCharacter(state, world, 0, 0);
-    giveWeapon(shooter, TEST_ITEMS, 'rifle', ['combo-scope']);
+    giveWeapon(shooter, TEST_ITEMS, 'rifle', ['combo-scope'], 'round');
     const w = heldWeapon(shooter)!;
     expect(sightsOf(w, TEST_ITEMS).map((s) => s.look?.zoom)).toEqual([4, 1]);
     expect(currentSight(w, TEST_ITEMS).look?.zoom).toBe(4);
@@ -1121,7 +1142,7 @@ describe('attachments', () => {
   it('only goes on guns it fits', () => {
     const state = createState(1);
     const shooter = spawnCharacter(state, world, 0, 0);
-    giveWeapon(shooter, TEST_ITEMS, 'pistol');
+    giveWeapon(shooter, TEST_ITEMS, 'pistol', [], 'round');
     const w = heldWeapon(shooter)!;
     // The pistol has no optic slot, and the big magazine is for the rifle only.
     expect(() => attach(w, TEST_ITEMS, 'scope')).toThrow(/doesn't fit/);

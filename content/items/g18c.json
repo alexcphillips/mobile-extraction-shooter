@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "g18c",
   "name": "Glock 18C",
   "type": "weapon",
@@ -9,7 +9,7 @@
   "value": 43000,
   "weight": 0.7,
   "rarity": "common",
-  "ammo": "ammo-9mm",
+  "caliber": "9x19",
   "hold": "pistol",
   "fireMode": "auto",
   "rpm": 1200,

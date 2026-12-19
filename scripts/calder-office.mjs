@@ -392,9 +392,11 @@ export function office(street) {
   put('server-row', 177, 199.6, 0, U3);
   put('server-row', 177, 204.4, 0, U3);
   put('ups-cabinet', 179.2, 207.4, 180, U3);
-  // law firm: its reception off the corridor, a meeting room and two associates' desks behind
-  put('reception-desk', 146.2, 210.7, 90, U3);
-  put('leather-sofa', 148.6, 213.35, 180, U3);
+  // law firm: a small front office off the corridor (the user's note: a hotel's reception desk
+  // made no sense here), its receptionist facing the door; a meeting room and two associates'
+  // desks behind
+  put('desk', 147.6, 209.9, 90, U3);
+  put('leather-sofa', 147.2, 213.35, 180, U3);
   put('potted-plant', 150.4, 207.7, 0, U3);
   put('metal-desk', 148.8, 199, 180, U3);
   put('office-chair', 148.8, 198.1, 0, U3);
@@ -404,11 +406,11 @@ export function office(street) {
   put('framed-painting', 146.5, 207.1, 0, U3);
   put('metal-desk', 148.8, 202.8, 180, U3);
   put('office-chair', 148.8, 201.9, 0, U3);
-  // archive, the partner's office
-  put('metal-shelving', 140.5, 216.6, 90, U3);
-  put('metal-shelving', 140.5, 217.9, 90, U3);
-  put('metal-shelving', 144.5, 218.6, 90, U3);
-  put('metal-shelving', 144.5, 219.9, 90, U3);
+  // the case files room (the user's note: bare shelves made a bad room): a bench to sort files
+  // on under the window, the boxed cases, the two filing cabinets (calder-loot); the partner's
+  put('packing-bench', 140.55, 217.2, 90, U3);
+  put('stock-cartons', 144.3, 219.4, 0, U3);
+  gone(2);
   put('executive-desk', 143.5, 225.1, 90, U3);
   put('office-chair', 142.2, 225.1, 90, U3);
   put('leather-sofa', 147.4, 227.3, 180, U3);
@@ -504,6 +506,10 @@ export function office(street) {
   put('potted-plant', 157.2, 227.3);
   put('notice-board', 157.2, 222.1, 0, F);
   put('floor-lamp', 163.6, 227.2);
+  // added last, so the pieces before keep the ids calder-loot names: the law firm's
+  // receptionist's chair and its waiting corner's table
+  put('office-chair', 146.8, 209.9, 90, U3);
+  put('coffee-table', 147.2, 212.3, 0, U3);
 
   // ------------------------------------------------------------ outside
   const look = [];

@@ -100,8 +100,8 @@ function ownParts(items: ItemDb, item: Item): SellPart[] {
   // A gun's loaded rounds.
   if (def.type === 'weapon') {
     const mag = item.mag ?? 0;
-    const round = loadedAmmo(items, item);
-    if (mag > 0) parts.push({ id: round, count: mag, price: share(round) * mag });
+    const round = loadedAmmo(item);
+    if (mag > 0 && round !== null) parts.push({ id: round, count: mag, price: share(round) * mag });
   }
   return parts;
 }

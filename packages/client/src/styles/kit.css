@@ -866,7 +866,7 @@ button.ui-card {
   display: none;
 }
 
-.ui-tools .stash-sort > button {
+.ui-tools .ui-menu > button {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -878,15 +878,9 @@ button.ui-card {
   display: none;
 }
 
-.ui-tools .stash-sort-menu button.active {
-  color: var(--accent);
-}
-
 /* In the sort menu on touch only; a PC has the toggle's button. */
-.ui-tools .stash-sort-menu button.ui-tools-menu-toggle {
+.ui-tools .ui-menu-list button.ui-tools-menu-toggle {
   display: none;
-  margin-top: 4px;
-  border-top: 1px solid var(--line);
 }
 
 .ui-tools > button.ui-tools-toggle {
@@ -979,20 +973,99 @@ button.ui-card {
     display: block;
   }
 
-  .ui-tools .stash-sort > button {
+  .ui-tools .ui-menu > button {
     justify-content: center;
     width: 40px;
     height: 40px;
     padding: 0;
   }
 
-  .ui-tools .stash-sort-menu button.ui-tools-menu-toggle {
+  .ui-tools .ui-menu-list button.ui-tools-menu-toggle {
     display: block;
   }
 
-  .ui-tools-sort .stash-sort-menu button {
+  .ui-tools-sort .ui-menu-list button {
     min-height: 40px;
     white-space: nowrap;
+  }
+}
+
+/*
+ * Menu (ui.md): a button that opens a short list over the page. The items beat the screens'
+ * blanket button rules; their size comes from where the menu sits (a panel's foot bar).
+ */
+.ui-menu {
+  position: relative;
+}
+
+/* Open: as an active chip, whatever the screen's button rules or hover say. */
+.ui-menu > button[aria-expanded='true'],
+.ui-menu > button[aria-expanded='true']:not(:disabled):hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.ui-menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  min-width: 110px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--cell-bg);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+}
+
+.ui-menu-list.up {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.ui-menu-list.start {
+  right: auto;
+  left: 0;
+}
+
+.ui-menu-list button.ui-menu-item {
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ui-menu-list button.ui-menu-item[role='menuitemradio'][aria-checked='true'] {
+  color: var(--accent);
+}
+
+.ui-menu-tick {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  color: var(--accent);
+  font-size: var(--fs-meta);
+  line-height: 1;
+  vertical-align: -2px;
+}
+
+.ui-menu-list button.ui-menu-item.split {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+@media (hover: hover) {
+  .ui-menu-list button.ui-menu-item:not(:disabled):hover {
+    background: var(--line);
   }
 }
 

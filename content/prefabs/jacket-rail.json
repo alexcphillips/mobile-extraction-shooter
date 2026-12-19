@@ -1,0 +1,70 @@
+{
+  "formatVersion": 3,
+  "id": "jacket-rail",
+  "name": "Rail of evacuees’ jackets",
+  "tags": ["home", "store"],
+  "colors": {
+    "steel": "#7d8285"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.85, 0, 0],
+      "size": [0.06, 1.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 0, 0],
+      "size": [0.08, 0.04, 0.5],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0, 0],
+      "size": [0.06, 1.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0, 0],
+      "size": [0.08, 0.04, 0.5],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.75, 0],
+      "size": [1.7, 0.04, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "prefab",
+      "prefab": "hanging-jacket",
+      "pos": [-0.5, 1.73, 0.03]
+    },
+    {
+      "type": "prefab",
+      "prefab": "hanging-jacket",
+      "pos": [0.05, 1.73, 0.03],
+      "colors": {
+        "jacket": "#6b4a3a",
+        "jacket-fold": "#56392c",
+        "jacket-light": "#7a5846"
+      }
+    },
+    {
+      "type": "prefab",
+      "prefab": "hanging-jacket",
+      "pos": [0.55, 1.73, 0.03],
+      "colors": {
+        "jacket": "#3f4a3c",
+        "jacket-fold": "#323b30",
+        "jacket-light": "#4d5a49"
+      }
+    }
+  ]
+}

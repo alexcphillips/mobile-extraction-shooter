@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "confiscated-valuables",
+  "name": "Confiscated valuables",
+  "about": "The tagged bags worth locking away at a decon point: cash, jewelry, watches and keepsakes.",
+  "mix": {
+    "tables": {
+      "valuables": 0.7,
+      "keepsakes": 0.4
+    },
+    "each": true
+  }
+}

@@ -99,7 +99,7 @@ function jug(
   skill: EnemySkill = JUG_SKILL,
 ): Character {
   const c = spawnEnemy(state, world, x, 0, z, yaw, { faction: 'boss', skill });
-  giveWeapon(c, items, 'rifle');
+  giveWeapon(c, items, 'rifle', [], 'round');
   // Loaded like his 100-round drum: the test rifle's own 30 go in two of his bursts.
   heldWeapon(c)!.mag = 100;
   stow(c, items, createItem(items, 'round', 300));
@@ -250,7 +250,7 @@ describe('Jug', () => {
       const scavs = [-4, 0, 4].map((x) => spawnEnemy(state, world, x, 0, -14, 0, {}));
       const c = jug(state, world, 0, 2, 0, skill);
       const me = you(state, world, 0, -30);
-      giveWeapon(me, items, 'rifle');
+      giveWeapon(me, items, 'rifle', [], 'round');
       const shoot = stand();
       shoot.fire = true;
       shoot.pitch = 1;
@@ -755,7 +755,7 @@ describe('Jug, AI-8', () => {
     const lines = (voiced: boolean, fight: boolean) => {
       const state = createState(18);
       const c = spawnEnemy(state, world, 0, 0, 0, 0, { faction: 'boss', skill: JUG_SKILL, voiced });
-      giveWeapon(c, items, 'rifle');
+      giveWeapon(c, items, 'rifle', [], 'round');
       stow(c, items, createItem(items, 'round', 300));
       c.health.hp.fill(1e6);
       if (fight) you(state, world, 0, -12);
@@ -801,7 +801,7 @@ describe('local AI fights, and Jug on his ground (2026-11-08)', () => {
       skill: { ...JUG_SKILL, territory: 20 },
       patrol: { points: [{ x: 0, y: 0, z: 0, wait: 30, radius: 0 }], repeatFrom: 0, loop: true },
     });
-    giveWeapon(c, items, 'rifle');
+    giveWeapon(c, items, 'rifle', [], 'round');
     const shooter = byPmc
       ? spawnEnemy(state, world, x, 0, z, 0, { faction: 'pmc', skill: DEFAULT_SKILL })
       : you(state, world, x, z);
@@ -840,7 +840,7 @@ describe('local AI fights, and Jug on his ground (2026-11-08)', () => {
         skill: { ...JUG_SKILL, territory: 20, ...(roam !== undefined && { roam }) },
         patrol: { points: [{ x: 0, y: 0, z: 0, wait: 30, radius: 0 }], repeatFrom: 0, loop: true },
       });
-      giveWeapon(c, items, 'rifle');
+      giveWeapon(c, items, 'rifle', [], 'round');
       const me = you(state, world, 0, z);
       state.events.length = 0;
       state.events.push({

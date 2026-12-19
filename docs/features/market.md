@@ -37,7 +37,7 @@ A player market after Tarkov's flea market: players list items for money and buy
 - **Sellers collect their money**, as Tarkov's money arrives in messages. Paying the seller at the moment of sale would bump their profile version under a raid or another device. The client collects whenever the market page opens, and the menu badge shows what's waiting.
 - **Canceling only closes the listing**; the items come back through the same collect as an expiry does. That's one return path, and it handles a full stash.
 - **Partial buys and partial listings** of a stack are allowed.
-- **Search runs on the server** over item names from content, so it covers every listing, not just one page. The categories are Tarkov's broad groups, and Barter splits by the loot items' own categories.
+- **Search runs on the server** over item names from content, so it covers every listing, not just one page. The categories are Tarkov's broad groups, and Loot splits by the loot items' own categories.
 - **No barter listings** (asking items instead of money) yet.
 
 ## Where it lives

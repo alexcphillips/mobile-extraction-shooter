@@ -1,0 +1,123 @@
+{
+  "formatVersion": 3,
+  "id": "canvas-bay",
+  "name": "Canvas belongings bay",
+  "tags": ["military"],
+  "colors": {
+    "cloth": "#6c7656",
+    "cloth-dark": "#5b6448",
+    "pole": "#3b3d38",
+    "board": "#d8d0b8",
+    "ink": "#2a2a26",
+    "frame": "#8c9295",
+    "deck": "#a7adb0",
+    "bag": "#d9dfe0",
+    "bag-dark": "#bcc4c6",
+    "tag": "#e2c23a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-1.4, 0, -1.4],
+      "size": [0.08, 2.3, 0.08],
+      "color": "pole"
+    },
+    {
+      "type": "box",
+      "pos": [1.4, 0, -1.4],
+      "size": [0.08, 2.3, 0.08],
+      "color": "pole"
+    },
+    {
+      "type": "box",
+      "pos": [-1.4, 0, 1.4],
+      "size": [0.08, 2.3, 0.08],
+      "color": "pole"
+    },
+    {
+      "type": "box",
+      "pos": [1.4, 0, 1.4],
+      "size": [0.08, 2.3, 0.08],
+      "color": "pole"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -1.4],
+      "size": [0.08, 2.3, 0.08],
+      "color": "pole"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.26, -1.4],
+      "size": [2.8, 0.04, 0.06],
+      "color": "pole",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.26, 1.4],
+      "size": [2.8, 0.04, 0.06],
+      "color": "pole",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.02, -1.33],
+      "size": [2.7, 2.23, 0.04],
+      "color": "cloth",
+      "foliage": true,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.33, 0.02, 0.02],
+      "size": [0.04, 2.23, 2.66],
+      "color": "cloth",
+      "foliage": true,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.33, 0.02, 0.02],
+      "size": [0.04, 2.23, 2.66],
+      "color": "cloth",
+      "foliage": true,
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.32, 0],
+      "size": [2.7, 0.04, 2.7],
+      "color": "cloth-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.05, 1.4],
+      "size": [2.6, 0.17, 0.14],
+      "color": "cloth-dark",
+      "collide": false,
+      "bulge": [0, 0, 0.03, 0.03, 0.04, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [-1.4, 1.5, 1.453],
+      "size": [0.6, 0.4, 0.015],
+      "color": "board",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.4, 1.62, 1.463],
+      "size": [0.4, 0.16, 0.005],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "prefab",
+      "prefab": "belongings-shelf",
+      "pos": [0, 0, -1.02]
+    }
+  ]
+}

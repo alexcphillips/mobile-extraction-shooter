@@ -213,8 +213,9 @@ export const PLACES = [
     r: [130, 34, 148, 66],
     h: 9,
     ways: [
-      ['s', 9, 'front'],
-      ['n', 9, 'back'],
+      ['s', 6, 'front'],
+      ['n', 14, 'back'],
+      ['e', 26, 'side'],
     ],
   },
   {

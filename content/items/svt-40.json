@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "svt-40",
   "name": "SVT-40",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 31200,
   "weight": 4.1,
   "rarity": "common",
-  "ammo": "ammo-762x54r-hpbt",
+  "caliber": "7.62x54R",
   "hold": "rifle",
   "fireMode": "semi",
   "rpm": 300,

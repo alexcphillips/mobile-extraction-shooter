@@ -37,7 +37,7 @@ function fight(enemies: number, faction: AiState['faction'] = 'scav') {
   for (let i = 0; i < enemies; i++) {
     const c = spawnEnemy(state, world, i * 3 - 1.5, 0, 14, 0, { skill: DEFAULT_SKILL });
     c.ai!.faction = faction;
-    giveWeapon(c, TEST_ITEMS, 'rifle');
+    giveWeapon(c, TEST_ITEMS, 'rifle', [], 'round');
     scavs.push(c);
   }
   /** Runs until done (or the time's up): whether it was. */

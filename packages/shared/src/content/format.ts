@@ -1,7 +1,11 @@
 import { z } from 'zod';
 
-/** Upgrades a document from one format version to the next. */
-export type Migration = (doc: Record<string, unknown>) => Record<string, unknown>;
+/**
+ * Upgrades a document from one format version to the next. `at` dates anything it writes
+ * (a profile's Mail): the caller's, so re-running it on the same stored document gives the
+ * same result.
+ */
+export type Migration = (doc: Record<string, unknown>, at: number) => Record<string, unknown>;
 
 /**
  * A kind of content file: its current version, its schema, and the migrations that
@@ -23,9 +27,15 @@ export class ContentError extends Error {
 
 /**
  * Checks a parsed JSON document's formatVersion, runs the migrations up to the current
- * version, then validates it. source names the file in error messages.
+ * version, then validates it. source names the file in error messages; `at` is passed to
+ * the migrations (see Migration).
  */
-export function loadContent<T>(format: ContentFormat<T>, raw: unknown, source: string): T {
+export function loadContent<T>(
+  format: ContentFormat<T>,
+  raw: unknown,
+  source: string,
+  at = Date.now(),
+): T {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw))
     throw new ContentError(source, `a ${format.kind} must be a JSON object`);
   let doc = raw as Record<string, unknown>;
@@ -41,7 +51,7 @@ export function loadContent<T>(format: ContentFormat<T>, raw: unknown, source: s
   for (let v = version; v < format.version; v++) {
     const migrate = format.migrations[v];
     if (!migrate) throw new ContentError(source, `no migration from ${format.kind} format ${v}`);
-    doc = { ...migrate(doc), formatVersion: v + 1 };
+    doc = { ...migrate(doc, at), formatVersion: v + 1 };
   }
   const result = format.schema.safeParse(doc);
   if (!result.success) throw new ContentError(source, `\n${z.prettifyError(result.error)}`);

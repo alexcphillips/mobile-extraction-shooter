@@ -40,11 +40,14 @@ export class RaidLink {
     this.dial();
   }
 
-  /** Opens both sockets to the room; resolves once one is open. */
-  static connect(room: string): Promise<RaidLink> {
+  /**
+   * Opens both sockets to the room; resolves once one is open. `query` is the dev build's
+   * admin cheats (cheatQuery), which only the dev server reads.
+   */
+  static connect(room: string, query = ''): Promise<RaidLink> {
     const scheme = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const link = new RaidLink(
-      `${scheme}//${location.host}/api/raid-room/${encodeURIComponent(room)}`,
+      `${scheme}//${location.host}/api/raid-room/${encodeURIComponent(room)}${query}`,
     );
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {

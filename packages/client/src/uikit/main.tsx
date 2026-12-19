@@ -13,6 +13,8 @@ import {
   ItemCard,
   ListRow,
   Locked,
+  Menu,
+  MenuItem,
   Modal,
   Money,
   Panel,
@@ -166,6 +168,17 @@ function Proof(): ReactNode {
             <IconButton icon="vendors" label="Vendors" on />
             <IconButton icon="settings" label="Settings" disabled />
             <Button onClick={() => setModal('plain')}>Open modal</Button>
+            <Menu button="Sort">
+              <MenuItem checked onPick={() => {}}>
+                Price ↑
+              </MenuItem>
+              <MenuItem checked={false} onPick={() => {}}>
+                Newest
+              </MenuItem>
+              <MenuItem check split checked={showLocked} onPick={() => setShowLocked(!showLocked)}>
+                Show locked
+              </MenuItem>
+            </Menu>
           </div>
           <div className="proof-line">
             <Tag kind="new">New</Tag>

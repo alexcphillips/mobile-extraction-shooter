@@ -2,11 +2,14 @@ import type { AdminCheats } from '@mes/shared';
 
 /*
  * Admin cheats for testing (2026-10-30, the user's call), set on the admin page and kept
- * on this device. Dev builds only: a production build never reads or sends them, and the
- * server only honors keeping your gear on the dev server.
+ * on this device. Dev builds only: a production build never reads or sends them. In a raid
+ * on the raid server they go with your socket (cheatQuery), and the API passes them on only
+ * on the dev server (ADMIN; raid-rooms.ts).
  */
 
 export interface Cheats extends AdminCheats {
+  /** Moves much faster, stamina never runs down (AdminCheats.fast). */
+  fast: boolean;
   /** Dying or going missing keeps everything, as if you'd extracted. */
   keepGear: boolean;
   /** A health bar over every living enemy, through walls. */
@@ -22,6 +25,7 @@ const OFF: Cheats = {
   infiniteAmmo: false,
   peaceful: false,
   infiniteConsumables: false,
+  fast: false,
   keepGear: false,
   enemyHealth: false,
   noEnemies: false,
@@ -34,6 +38,7 @@ export function simCheats(c: Cheats): AdminCheats | null {
     infiniteAmmo: c.infiniteAmmo,
     peaceful: c.peaceful,
     infiniteConsumables: c.infiniteConsumables,
+    fast: c.fast === true,
   };
   return Object.values(sim).some(Boolean) ? sim : null;
 }
@@ -55,6 +60,7 @@ export function readCheats(): Cheats {
       infiniteAmmo: saved.infiniteAmmo === true,
       peaceful: saved.peaceful === true,
       infiniteConsumables: saved.infiniteConsumables === true,
+      fast: saved.fast === true,
       keepGear: saved.keepGear === true,
       enemyHealth: saved.enemyHealth === true,
       noEnemies: saved.noEnemies === true,
@@ -70,6 +76,15 @@ export function saveCheats(c: Cheats): void {
   } catch {
     // Private mode or full storage: the toggle shows on, but the next raid won't see it.
   }
+}
+
+/** The cheats on, for the raid server's socket (`?cheats=a,b`); empty if none or not a dev build. */
+export function cheatQuery(c: Cheats): string {
+  if (!import.meta.env.DEV) return '';
+  const on = Object.entries(c)
+    .filter(([, v]) => v === true)
+    .map(([k]) => k);
+  return on.length ? `?cheats=${on.join(',')}` : '';
 }
 
 /** Whether any cheat is on, for a reminder in the menu and the raid. */

@@ -99,8 +99,8 @@ describe('gear', () => {
 
   it('holds the gun in the slot in hand, and switching stops a reload and aiming', () => {
     const { c } = setup();
-    const rifle = giveWeapon(c, items, 'rifle');
-    const pistol = giveWeapon(c, items, 'pistol');
+    const rifle = giveWeapon(c, items, 'rifle', [], 'round');
+    const pistol = giveWeapon(c, items, 'pistol', [], 'round');
     expect(c.gear.hand).toBe('sidearm');
     expect(heldWeapon(c)).toBe(pistol);
     switchHand(c, items, 'primary1');
@@ -133,7 +133,7 @@ describe('gear', () => {
 
   it('reloads from what is carried, but not from the vault', () => {
     const { state, c } = setup();
-    const w = giveWeapon(c, items, 'rifle');
+    const w = giveWeapon(c, items, 'rifle', [], 'round');
     w.mag = 0;
     addItem(items, c.gear.vault!, one('round', 50));
     const rig = createItem(items, 'rig') as ContainerState;
@@ -153,7 +153,7 @@ describe('gear', () => {
 
   it("doesn't reload from the backpack", () => {
     const { state, c } = setup();
-    const w = giveWeapon(c, items, 'rifle');
+    const w = giveWeapon(c, items, 'rifle', [], 'round');
     w.mag = 0;
     equip(c, items, 'backpack', createItem(items, 'backpack'));
     addItem(items, c.gear.backpack!.grid, one('round', 50));
@@ -165,7 +165,7 @@ describe('gear', () => {
 
   it('survives a JSON round trip mid-raid', () => {
     const { state, c } = setup();
-    giveWeapon(c, items, 'rifle', ['big-mag']);
+    giveWeapon(c, items, 'rifle', ['big-mag'], 'round');
     equip(c, items, 'backpack', createItem(items, 'backpack'));
     stow(c, items, one('round', 150));
     stow(c, items, createItem(items, 'medkit'));

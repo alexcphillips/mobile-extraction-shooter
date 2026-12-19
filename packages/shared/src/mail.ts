@@ -37,6 +37,21 @@ export function sendMail(profile: Profile, m: NewMail): string {
   return id;
 }
 
+/**
+ * Mails what a settle step had no room for (refit's spill: an item that grew past its
+ * spot, or lost its slot, with the stash full), as one message. Nothing when it's empty.
+ */
+export function mailSpill(profile: Profile, spill: readonly Item[], at: number): void {
+  if (!spill.length) return;
+  const n = spill.length;
+  sendMail(profile, {
+    at,
+    title: 'Items moved to Mail',
+    text: `An update changed where ${n === 1 ? 'an item' : `${n} items`} of yours could go, and your stash had no room for ${n === 1 ? 'it' : 'them'}, so ${n === 1 ? 'it came' : 'they came'} here.`,
+    items: [...spill],
+  });
+}
+
 /** Whether a message still has items or money in it. */
 export const hasAttachments = (m: MailMessage): boolean => m.items.length > 0 || m.money > 0;
 

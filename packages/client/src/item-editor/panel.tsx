@@ -24,6 +24,7 @@ import {
   type AttachmentDef,
   type ContainerDef,
   type ItemDb,
+  type AmmoDef,
   type ItemDef,
   type WeaponDef,
   type Fold,
@@ -509,7 +510,7 @@ function TypeFields(props: Bound & { def: ItemDef; items: ReadonlyMap<string, It
         <>
           <Group title="Gun">
             <div className="ie-grid">
-              <P {...b} path={['ammo']} label="Ammo" options={ofType('ammo')} />
+              <P {...b} path={['caliber']} label="Caliber" options={calibers(items)} />
               <C
                 {...b}
                 path={['platform']}
@@ -1617,7 +1618,6 @@ function BodyFields(props: Bound & { at: Path; bulky?: boolean }) {
   );
 }
 
-/** Every caliber a round in content has, for a magazine's picker. */
 /** Every platform a gun is on (AT-1). */
 function platformsOf(items: ReadonlyMap<string, ItemDef>): string[] {
   const out = new Set<string>();
@@ -1625,6 +1625,7 @@ function platformsOf(items: ReadonlyMap<string, ItemDef>): string[] {
   return [...out].sort();
 }
 
+/** Every caliber a round in content has, for a gun's or a magazine's picker. */
 function calibers(items: ReadonlyMap<string, ItemDef>): string[] {
   const out = new Set<string>();
   for (const d of items.values()) if (d.type === 'ammo') out.add(d.caliber);
@@ -2098,12 +2099,16 @@ function Facts({ def, db }: { def: ItemDef; db: ItemDb }) {
   else lines.push("Worth nothing: it can't be bought or sold.");
   switch (def.type) {
     case 'weapon': {
-      const ammo = db.get(def.ammo);
+      // Against its caliber's plainest round: a gun has none of its own.
+      let ammo: AmmoDef | null = null;
+      for (const d of db.values())
+        if (d.type === 'ammo' && d.caliber === def.caliber && (!ammo || d.level < ammo.level))
+          ammo = d;
       const gap = 60 / def.rpm;
       lines.push(
         `A shot every ${fmt(gap, 3)} s; a full magazine lasts ${fmt(def.magazine * gap)} s.`,
       );
-      if (ammo?.type === 'ammo') {
+      if (ammo) {
         // Every pellet landing.
         const round = ammo.damage * (ammo.pellets ?? 1);
         lines.push(

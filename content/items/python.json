@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "python",
   "name": "Python",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 32000,
   "weight": 1.25,
   "rarity": "common",
-  "ammo": "ammo-357",
+  "caliber": ".357",
   "hold": "pistol",
   "fireMode": "semi",
   "rpm": 400,

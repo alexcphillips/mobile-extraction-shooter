@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "id": "voltex-safe",
+  "name": "Voltex safe",
+  "rolls": [1, 2],
+  "items": [
+    { "item": "ram-stick", "weight": 1.4 },
+    { "item": "voltex-cpu", "weight": 1.3 },
+    { "item": "voltex-vr-controller", "weight": 1.1 },
+    { "item": "encrypted-router", "weight": 0.85 },
+    { "item": "voltex-v450-motherboard", "weight": 0.85 },
+    { "item": "voltex-vr-headset", "weight": 2.2 },
+    { "item": "satellite-crypto-terminal", "weight": 1.8 },
+    { "item": "cryptographic-processor", "weight": 1.5 }
+  ]
+}

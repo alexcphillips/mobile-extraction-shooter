@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { SOCIAL, raidObjectives, type RaidJoiner } from '@mes/shared';
+import { SOCIAL, raidObjectives, type RaidCheats, type RaidJoiner } from '@mes/shared';
 import type { AppEnv } from './auth';
 import { loadQuests, mapSpawns, raidDef } from './content';
 import { fail } from './errors';
@@ -48,6 +48,31 @@ const HINTS: Record<string, DurableObjectLocationHint> = {
 export function regionOf(req: Request): DurableObjectLocationHint | null {
   const continent = (req.cf as { continent?: string } | undefined)?.continent;
   return (continent && HINTS[continent]) || null;
+}
+
+/** The cheats a room socket's `?cheats=` names (the dev build's admin page), else none. */
+const CHEAT_KEYS = [
+  'infiniteHealth',
+  'infiniteAmmo',
+  'peaceful',
+  'infiniteConsumables',
+  'fast',
+  'keepGear',
+  'noEnemies',
+] as const satisfies readonly (keyof RaidCheats)[];
+
+/**
+ * The admin cheats a player asked for, read only on the dev server (ADMIN): a deployed
+ * Worker never has it, so there they're ignored. Null if none is on.
+ */
+export function readCheats(
+  adminEnv: string | undefined,
+  raw: string | undefined,
+): RaidCheats | null {
+  if (adminEnv !== '1' || !raw) return null;
+  const on = new Set(raw.split(','));
+  const cheats = Object.fromEntries(CHEAT_KEYS.map((k) => [k, on.has(k)])) as unknown as RaidCheats;
+  return Object.values(cheats).some(Boolean) ? cheats : null;
 }
 
 const forward = (req: Request, headers: Record<string, string>): Request => {
@@ -151,6 +176,8 @@ raidRooms.get('/:room', async (c) => {
     // The room sets it from its match: each group at its own spawn.
     group: '',
   };
+  const cheats = readCheats(c.env.ADMIN, c.req.query('cheats'));
+  if (cheats) joiner.cheats = cheats;
   const ns = c.env.RAIDS;
   const stub = ns.get(ns.idFromName(room)) as unknown as RaidRoomStub;
   // The room says whether they were matched to it.

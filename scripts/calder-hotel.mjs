@@ -343,7 +343,7 @@ export function hotel(street) {
   put('bunk-bed', 198, 86, 0, U);
   gone();
   put('folding-table-set', 200.6, 91.2, 180, U);
-  put('server-rack', 193, 91, 90, U);
+  put('server-rack', 192.28, 91, 90, U); // its back on the wall (the user's note)
   put('registration-screen', 196.6, 91.6, 90, U);
   // staff landing, and the gallery's own cover off its windows
   put('metal-shelving', 205.6, 88, 90, U);

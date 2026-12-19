@@ -8,7 +8,8 @@
       "household": 1,
       "documents": 0.5,
       "electronics": 0.5,
-      "intel": 0.45
+      "intel": 0.45,
+      "mythic-intel": 0.02
     },
     "each": true
   }

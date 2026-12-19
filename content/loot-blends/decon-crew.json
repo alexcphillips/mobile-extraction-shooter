@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "id": "decon-crew",
+  "name": "Decon crew kit",
+  "about": "A decon crew’s footlocker: rounds, kit and the radios they ran; no medical.",
+  "mix": {
+    "tables": {
+      "ammo": 1,
+      "personal-kit": 0.6,
+      "rigs": 0.4,
+      "military-tech": 0.25
+    },
+    "each": true
+  }
+}

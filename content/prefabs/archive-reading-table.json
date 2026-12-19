@@ -1,0 +1,150 @@
+{
+  "formatVersion": 3,
+  "id": "archive-reading-table",
+  "name": "Archive reading table",
+  "tags": ["office"],
+  "colors": {
+    "wood": "#6b5038",
+    "foam": "#5a5f63",
+    "leather": "#5a2e22",
+    "page": "#e6dcc4",
+    "glove": "#eeeae0",
+    "box": "#7f8a8e",
+    "brass": "#b89a4a",
+    "shade": "#2f6a4a"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.86, 0, -0.4],
+      "size": [0.06, 0.72, 0.06],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.86, 0, -0.4],
+      "size": [0.06, 0.72, 0.06],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.86, 0, 0.4],
+      "size": [0.06, 0.72, 0.06],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.86, 0, 0.4],
+      "size": [0.06, 0.72, 0.06],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0],
+      "size": [1.8, 0.04, 0.9],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.79, -0.08],
+      "size": [0.6, 0.08, 0.34],
+      "color": "foam",
+      "collide": false,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.3, 0.869, -0.072],
+      "size": [0.6, 0.015, 0.34],
+      "color": "leather",
+      "collide": false,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.447, 0.884, -0.069],
+      "size": [0.275, 0.02, 0.34],
+      "color": "page",
+      "collide": false,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [-0.152, 0.884, -0.069],
+      "size": [0.275, 0.02, 0.34],
+      "color": "page",
+      "collide": false,
+      "pitch": 10
+    },
+    {
+      "type": "box",
+      "pos": [0.15, 0.76, 0.2],
+      "size": [0.1, 0.015, 0.2],
+      "color": "glove",
+      "collide": false,
+      "yaw": 12
+    },
+    {
+      "type": "box",
+      "pos": [0.29, 0.76, 0.22],
+      "size": [0.1, 0.015, 0.2],
+      "color": "glove",
+      "collide": false,
+      "yaw": -8
+    },
+    {
+      "type": "box",
+      "pos": [0.29, 0.76, -0.26],
+      "size": [0.38, 0.22, 0.32],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.29, 0.98, -0.26],
+      "size": [0.34, 0.01, 0.28],
+      "color": "page",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.7, 0.76, -0.25],
+      "size": [0.36, 0.02, 0.34],
+      "color": "box",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.76, -0.3],
+      "radius": 0.07,
+      "height": 0.02,
+      "sides": 10,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.75, 0.78, -0.3],
+      "radius": 0.012,
+      "height": 0.26,
+      "sides": 8,
+      "color": "brass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.75, 1, -0.24],
+      "size": [0.22, 0.06, 0.12],
+      "color": "shade",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.75, 1, -0.305],
+      "size": [0.02, 0.04, 0.01],
+      "color": "brass",
+      "collide": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "sv-98",
   "name": "SV-98",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 52700,
   "weight": 5.15,
   "rarity": "common",
-  "ammo": "ammo-762x54r-hpbt",
+  "caliber": "7.62x54R",
   "hold": "rifle",
   "fireMode": "semi",
   "rpm": 30,

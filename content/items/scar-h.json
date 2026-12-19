@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "scar-h",
   "name": "SCAR-H",
   "type": "weapon",
@@ -9,7 +9,7 @@
   "value": 91900,
   "weight": 3.45,
   "rarity": "common",
-  "ammo": "ammo-762",
+  "caliber": "7.62x51",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 600,

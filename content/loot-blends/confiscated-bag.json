@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "confiscated-bag",
+  "name": "Confiscated bag",
+  "about": "What an evacuee had on them, handed over before decon and bagged with a tag: pockets, a phone, now and then a watch, a ring or cash.",
+  "mix": {
+    "tables": {
+      "personal-kit": 1,
+      "valuables": 0.15,
+      "keepsakes": 0.05
+    },
+    "each": true
+  }
+}

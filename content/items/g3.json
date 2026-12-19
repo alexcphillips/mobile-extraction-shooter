@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "g3",
   "name": "G3",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 72700,
   "weight": 4.05,
   "rarity": "common",
-  "ammo": "ammo-762",
+  "caliber": "7.62x51",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 533,

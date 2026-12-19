@@ -133,7 +133,7 @@ import { keyLabel } from '../input/key-labels';
 import { inputMode } from '../input/mode';
 import { PadRumble } from '../input/pad-rumble';
 import { HIP_FOLLOW, PAD_FOLLOW, bearing, followRate } from '../input/aim-follow';
-import { anyCheat, applySimCheats, readCheats } from '../admin-cheats';
+import { anyCheat, applySimCheats, cheatQuery, readCheats, simCheats } from '../admin-cheats';
 import { buildDebug } from '../render/debug';
 import {
   lastCombat,
@@ -364,9 +364,14 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   // A guest connects first: the host's raid is where it starts from, like a saved raid.
   let guest: CoopGuest | null = null;
   let welcome: Welcome | null = null;
+  // Admin cheats (dev builds only); ?peaceful turns that one on too. Read again when
+  // resuming, so a change on the admin page applies.
+  const cheats = readCheats();
+  cheats.peaceful ||= options.peaceful;
   if (coop?.role === 'server') {
     // On the raid server (C14): your gear and quests went from the database, not from here.
-    ({ guest, welcome } = await CoopGuest.server(coop.room, status));
+    // The cheats go with the socket; the dev server alone applies them (raid-rooms.ts).
+    ({ guest, welcome } = await CoopGuest.server(coop.room, status, cheatQuery(cheats)));
     status('');
     // Its result is the raid server's (C16), with how the raid ran here, sent now and then.
     const server = guest;
@@ -542,16 +547,14 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       });
     controls.yaw = spawn.yaw;
   }
-  // Admin cheats (dev builds only); ?peaceful turns that one on too. Set again when
-  // resuming, so a change on the admin page applies.
-  // Never on the raid server (C21): it runs the raid and gives no one cheats, so setting
-  // them here would only make this copy guess wrong.
-  const cheats = readCheats();
-  cheats.peaceful ||= options.peaceful;
+  // On the raid server your character comes with the cheats it gave you, which this copy
+  // keeps: none means the server isn't the dev server (or joined before they were sent).
   if (!guest) applySimCheats(player, cheats);
   if (anyCheat(cheats))
     el.raidHud.note(
-      guest ? 'Admin cheats are off on the raid server' : 'Admin cheats on',
+      guest && !player.admin && simCheats(cheats)
+        ? 'Admin cheats are off on this server'
+        : 'Admin cheats on',
       performance.now(),
     );
   const held = heldWeapon(player);
@@ -1074,7 +1077,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const gun = from && e.cause === 'shot' ? heldWeapon(from) : null;
     if (gun) {
       info.weapon = gun.item;
-      info.ammo = loadedAmmo(items, gun);
+      const round = loadedAmmo(gun);
+      if (round) info.ammo = round;
     }
     return info;
   };
@@ -1772,7 +1776,10 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const t0 = performance.now();
     if (!ended) frames.frame(time, dtMs);
     controls.frame(dtMs);
-    const alpha = loop.advance(options.stepped ? (stepping.go ? TICK_SECONDS / 2 : 0) : dtMs / 1000, tick);
+    const alpha = loop.advance(
+      options.stepped ? (stepping.go ? TICK_SECONDS / 2 : 0) : dtMs / 1000,
+      tick,
+    );
     const lerp = (a: number, b: number): number => a + (b - a) * alpha;
     camera.position.set(lerp(prev.x, cur.x), lerp(prev.y, cur.y), lerp(prev.z, cur.z));
     // Look is applied every frame, not every tick, so turning never lags. Recoil is the

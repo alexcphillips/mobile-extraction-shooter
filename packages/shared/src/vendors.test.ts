@@ -7,6 +7,7 @@ import { PROFILE, PROFILE_FORMAT, newProfile, overRepaired, type Profile } from 
 import { completeQuest } from './quests';
 import { QUEST_FORMAT } from './content/quests';
 import { createItem } from './sim/create-item';
+import { createWeapon } from './sim/weapons';
 import { canTakeOff, canWear } from './sim/looting';
 import { keptItems, markBrought, settleFound } from './sim/raid';
 import type { Character } from './sim/state';
@@ -99,7 +100,7 @@ describe('vendors', () => {
     vest.durability = 25;
     expect(sellPrice(items, vest)).toBe(100 * share * 0.5);
     // The rifle with its 30 rounds loaded and a scope on it.
-    const rifle = createItem(items, 'rifle');
+    const rifle = createWeapon(items, 'rifle', [], 'round');
     rifle.attachments!.optic = 'scope';
     expect(sellPrice(items, rifle)).toBe((100 + 100 + 30 * 100) * share);
     // Part by part, for the item details: the gun, the scope, then the rounds.

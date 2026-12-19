@@ -6,7 +6,8 @@
   "mix": {
     "tables": {
       "intel": 1,
-      "documents": 0.7
+      "documents": 0.7,
+      "mythic-intel": 0.02
     },
     "each": true
   }

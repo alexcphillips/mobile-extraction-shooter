@@ -36,6 +36,7 @@ import {
   magazineMail,
   type MagazineRefund,
 } from './content/retired-magazines';
+import { OWN_ROUNDS_29 } from './content/retired-own-rounds';
 import { idSchema } from './content/schema';
 import type { StartingKitDef } from './content/starting-kits';
 import {
@@ -146,7 +147,7 @@ export interface VendorStanding {
 }
 
 export interface Profile {
-  formatVersion: 29;
+  formatVersion: 30;
   money: number;
   /** PMC XP in all (2026-11-11); the level is worked out from it (xp.ts). Only the server changes it. */
   xp: number;
@@ -265,7 +266,7 @@ const questStateShape = z.discriminatedUnion('status', [
 ]);
 
 const profileShape = z.strictObject({
-  formatVersion: z.literal(29),
+  formatVersion: z.literal(30),
   money: count,
   xp: count,
   stash: z.array(gridShape).min(1),
@@ -292,7 +293,7 @@ const profileShape = z.strictObject({
     .optional(),
 });
 
-export const PROFILE_FORMAT_VERSION = 29;
+export const PROFILE_FORMAT_VERSION = 30;
 
 export const PROFILE_FORMAT: ContentFormat<Profile> = {
   kind: 'profile',
@@ -399,20 +400,37 @@ export const PROFILE_FORMAT: ContentFormat<Profile> = {
     },
     // ID-6: plates were removed (armor is one piece). A carrier keeps its fitted plates'
     // share of durability; loose plates are sold to the vendors, the money sent in Mail.
-    24: (doc) => retirePlates(doc, Date.now()),
+    24: (doc, at) => retirePlates(doc, at),
     // ID-8: a bag or rig in a grid is rolled up and empty. What was in each stored one, at
     // any depth, goes to Mail (the user's call), never the stash; worn ones keep theirs.
-    25: (doc) => storeBagsEmpty(doc, Date.now()),
+    25: (doc, at) => storeBagsEmpty(doc, at),
     // ID-10: magazines aren't items (features/reloading.md). Stored ones become money and
     // the rounds in them loose rounds, in one Mail message; a gun keeps its own.
-    26: (doc) => retireMagazines(doc, Date.now()),
+    26: (doc, at) => retireMagazines(doc, at),
     // ID-13: kits mend one kind, so the one there was is named for it.
     27: (doc) => renameItems(doc, { 'armor-repair-kit': 'vest-repair-kit' }),
     // ID-10: a gun's own magazine is part of it, not an item (the user's call): out of
     // every gun's magazine slot, and any loose one left becomes money in Mail as in 26.
-    28: (doc) => retireMagazines(doc, Date.now(), false),
+    28: (doc, at) => retireMagazines(doc, at, false),
+    // A gun has no round of its own: one holding the round it had names it.
+    29: (doc) => nameOwnRounds(doc),
   },
 };
+
+/**
+ * Names the round in each gun that holds rounds and names none, in anything holding guns
+ * at any depth: from when a gun's own round went unnamed (OWN_ROUNDS_29). A profile's
+ * migration 29, gear from a raid that started before, a market listing's gun. Returns the
+ * same object.
+ */
+export function nameOwnRounds<T>(o: T): T {
+  eachObject(o as Record<string, unknown>, (x) => {
+    if (typeof x.item !== 'string' || typeof x.mag !== 'number' || x.mag <= 0) return;
+    if (x.loaded === undefined && Object.hasOwn(OWN_ROUNDS_29, x.item))
+      x.loaded = OWN_ROUNDS_29[x.item];
+  });
+  return o;
+}
 
 /**
  * Takes a gun's own magazine out of its slot, in anything holding guns at any depth (gear
@@ -808,9 +826,7 @@ export function parseGear(raw: unknown): Gear | null {
 function kitItem(items: ItemDb, kit: StartingKitDef, id: string, count = 1): Item {
   const def = itemDef(items, id);
   if (def.type !== 'weapon') return createItem(items, id, count);
-  const gun = createWeapon(items, id, kit.fitted[id] ?? [], kit.loaded[id]);
-  if (kit.loaded[id] === undefined) gun.mag = 0;
-  return gun;
+  return createWeapon(items, id, kit.fitted[id] ?? [], kit.loaded[id]);
 }
 
 /**
@@ -848,7 +864,7 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
       throw new Error(`kit ${kit.id}: no room in the stash for "${s.item}"`);
   }
   return {
-    formatVersion: 29,
+    formatVersion: 30,
     money: kit.money,
     xp: 0,
     stash: [stash],
@@ -934,16 +950,16 @@ export function categoryPages(
  * locker's size (see reshape: what no longer fits goes to the stash), the plain pages at the
  * Stash level's heights (a page grows, and new ones come empty, after the plain ones), and
  * the category pages it has unlocked, empty, at the end. A category page it no longer has
- * goes, its items moved onto the plain pages where they fit (what doesn't fit stays, and
- * checkProfile refuses it). Run after an upgrade, and on stored profiles where settleVault
+ * goes, its items moved onto the plain pages where they fit (what doesn't fit goes to
+ * `spill`, see refit; without one it stays, and checkProfile refuses it). Run after an upgrade, and on stored profiles where settleVault
  * ran (only ever on what the server stored: a raid's vault must come back the size it went
  * in, checkGear's job).
  */
-export function settleHangarSpace(items: ItemDb, p: Profile): void {
+export function settleHangarSpace(items: ItemDb, p: Profile, spill?: Item[]): void {
   const v = vaultShape(p);
   const vault = p.gear.vault;
   if (vault && !sameShape(vault, v.w, v.h, undefined, v.locked))
-    reshape(items, vault, v.w, v.h, undefined, p.stash, v.locked);
+    reshape(items, vault, v.w, v.h, undefined, p.stash, v.locked, spill);
   const heights = stashHeightsOf(p);
   const w = PROFILE.stash[0];
   for (let n = plainPages(p); n < heights.length; n++)
@@ -954,7 +970,7 @@ export function settleHangarSpace(items: ItemDb, p: Profile): void {
   for (let n = 0; n < heights.length; n++) {
     const page = kept[n]!;
     if ((page.w !== w || page.h !== heights[n]) && known(page))
-      reshape(items, page, w, heights[n]!, undefined, kept);
+      reshape(items, page, w, heights[n]!, undefined, kept, undefined, spill);
   }
   // Pages the level no longer gives: plain ones past its last, category ones not unlocked.
   const cats = categoryPages(p);
@@ -963,6 +979,7 @@ export function settleHangarSpace(items: ItemDb, p: Profile): void {
   );
   for (const page of gone) {
     page.items = page.items.filter((g) => !kept.some((to) => addItem(items, to, g.item) === 0));
+    if (spill) spill.push(...page.items.splice(0).map((g) => g.item));
     if (!page.items.length) p.stash.splice(p.stash.indexOf(page), 1);
   }
   for (const c of cats) {
@@ -997,15 +1014,23 @@ export function sortToCategoryPages(items: ItemDb, p: Profile): boolean {
 
 /**
  * Moves a pistol out of a primary slot, where it could go before 2026-10-30: into the
- * sidearm if that's empty, else onto the first stash page with room (none: it stays, and
- * checkGear refuses it). Run on stored profiles and raid results before they're checked.
+ * sidearm if that's empty, else onto the first stash page with room, else to `spill` (see
+ * refit; without one it stays, and checkGear refuses it). Run on stored profiles and raid results before they're checked.
  */
-export function settleGuns(items: ItemDb, gear: Gear, stash: readonly Grid[]): void {
+export function settleGuns(
+  items: ItemDb,
+  gear: Gear,
+  stash: readonly Grid[],
+  spill?: Item[],
+): void {
   for (const slot of ['primary1', 'primary2'] as const) {
     const item = gear[slot];
     if (!item || fitsSlot(items, slot, item)) continue;
     if (!gear.sidearm && fitsSlot(items, 'sidearm', item)) gear.sidearm = item;
-    else if (!stash.some((page) => addItem(items, page, item) === 0)) continue;
+    else if (!stash.some((page) => addItem(items, page, item) === 0)) {
+      if (!spill) continue;
+      spill.push(item);
+    }
     gear[slot] = null;
     if (gear.hand === slot) gear.hand = gear.sidearm === item ? 'sidearm' : 'knife';
   }
@@ -1016,7 +1041,12 @@ export function settleGuns(items: ItemDb, gear: Gear, stash: readonly Grid[]): v
  * slots (see reshape): anything bigger than 1×1 goes to the stash. As for the vault, only
  * the old shape is settled. Run where settleGuns is.
  */
-export function settlePockets(items: ItemDb, gear: Gear, stash: readonly Grid[]): void {
+export function settlePockets(
+  items: ItemDb,
+  gear: Gear,
+  stash: readonly Grid[],
+  spill?: Item[],
+): void {
   const p = gear.pockets;
   if (p.w !== 4 || p.h !== 1 || p.sections) return;
   reshape(
@@ -1026,6 +1056,8 @@ export function settlePockets(items: ItemDb, gear: Gear, stash: readonly Grid[])
     GEAR.pockets[1],
     POCKET_SECTIONS.map((s) => ({ ...s })),
     stash,
+    undefined,
+    spill,
   );
 }
 
@@ -1036,7 +1068,12 @@ export function settlePockets(items: ItemDb, gear: Gear, stash: readonly Grid[])
  * (kept with it, or moved to the stash), so nothing is gained by sending another. Run
  * where settleGuns is.
  */
-export function settleBags(items: ItemDb, gear: Gear, stash: readonly Grid[]): void {
+export function settleBags(
+  items: ItemDb,
+  gear: Gear,
+  stash: readonly Grid[],
+  spill?: Item[],
+): void {
   const settle = (bag: Item | null) => {
     if (!bag?.grid) return;
     const def = itemDef(items, bag.item);
@@ -1049,9 +1086,11 @@ export function settleBags(items: ItemDb, gear: Gear, stash: readonly Grid[]): v
       const grid = bag.grid;
       const shed = grid.items.filter((g) => !canHold(items, grid, g.item));
       grid.items = grid.items.filter((g) => !shed.includes(g));
-      // No room in the stash: it stays, and checkGear refuses it.
+      // No room in the stash: to spill, else it stays, and checkGear refuses it.
       for (const g of shed)
-        if (!stash.some((page) => addItem(items, page, g.item) === 0)) grid.items.push(g);
+        if (!stash.some((page) => addItem(items, page, g.item) === 0))
+          if (spill) spill.push(g.item);
+          else grid.items.push(g);
     }
     // A rig that gained armor in content since starts it new; one that lost it, sheds it.
     if (def.armor) {
@@ -1066,16 +1105,20 @@ export function settleBags(items: ItemDb, gear: Gear, stash: readonly Grid[]): v
     for (const g of bag.grid.items) settle(g.item);
     const sections = sectionsOf(def);
     if (sameShape(bag.grid, def.grid[0], def.grid[1], sections)) return;
-    reshape(items, bag.grid, def.grid[0], def.grid[1], sections, stash);
+    reshape(items, bag.grid, def.grid[0], def.grid[1], sections, stash, undefined, spill);
   };
   settle(gear.rig);
   settle(gear.backpack);
   for (const page of stash) for (const g of page.items) settle(g.item);
-  // Body armor worn under a rig that became armored goes to the stash (no room: it
-  // stays, and checkGear refuses it).
+  // Body armor worn under a rig that became armored goes to the stash (no room: to spill,
+  // else it stays, and checkGear refuses it).
   const body = gear.bodyArmor;
   if (body && gear.rig && isArmoredRig(itemDef(items, gear.rig.item))) {
     if (stash.some((page) => addItem(items, page, body) === 0)) gear.bodyArmor = null;
+    else if (spill) {
+      spill.push(body);
+      gear.bodyArmor = null;
+    }
   }
 }
 
@@ -1084,9 +1127,15 @@ export function settleBags(items: ItemDb, gear: Gear, stash: readonly Grid[]): v
  * it was saved, because its size changed in content (the MP-133 grew to 4×2), moves as
  * reshape moves it. Stash pages first, so what the gear sheds lands on them as they'll
  * be. Only for stored profiles and extracted raid results: after a death it would move a
- * vault's overstuffing into the stash.
+ * vault's overstuffing into the stash. What the stash has no room for goes to `spill`
+ * (see refit).
  */
-export function settleFits(items: ItemDb, gear: Gear, stash: readonly Grid[]): void {
+export function settleFits(
+  items: ItemDb,
+  gear: Gear,
+  stash: readonly Grid[],
+  spill?: Item[],
+): void {
   const grids: Grid[] = [];
   // Every bag's grid, and the bags in it, at any depth.
   const add = (grid: Grid): void => {
@@ -1099,7 +1148,7 @@ export function settleFits(items: ItemDb, gear: Gear, stash: readonly Grid[]): v
   if (gear.vault) grids.push(gear.vault);
   for (const grid of grids) {
     // Not one with an item that doesn't exist (a forged result): checkGear refuses it.
-    if (grid.items.every((g) => items.has(g.item.item))) refit(items, grid, stash);
+    if (grid.items.every((g) => items.has(g.item.item))) refit(items, grid, stash, spill);
   }
 }
 
@@ -1112,6 +1161,7 @@ function reshape(
   sections: Section[] | undefined,
   stash: readonly Grid[],
   locked?: readonly Cell[],
+  spill?: Item[],
 ): void {
   grid.w = w;
   grid.h = h;
@@ -1119,15 +1169,17 @@ function reshape(
   else delete grid.sections;
   if (locked?.length) grid.locked = locked.map((c) => ({ ...c }));
   else delete grid.locked;
-  refit(items, grid, stash);
+  refit(items, grid, stash, spill);
 }
 
 /**
  * Moves anything in a grid that doesn't fit where it is (past its edge, across its
  * sections, or over an item before it) to a free spot in it, else onto the first stash
- * page with room (none: it stays, and checkGear refuses it).
+ * page with room, else into `spill`, which the caller sends to Mail (features/mail.md:
+ * nothing a change leaves without a place fails the profile's checks). Without a spill it
+ * stays, and checkGear refuses it.
  */
-function refit(items: ItemDb, grid: Grid, stash: readonly Grid[]): void {
+function refit(items: ItemDb, grid: Grid, stash: readonly Grid[], spill?: Item[]): void {
   const all = grid.items;
   const off: GridItem[] = [];
   grid.items = [];
@@ -1140,7 +1192,8 @@ function refit(items: ItemDb, grid: Grid, stash: readonly Grid[]): void {
   for (const g of off) {
     if (addItem(items, grid, g.item) === 0) continue;
     if (stash.some((page) => page !== grid && addItem(items, page, g.item) === 0)) continue;
-    grid.items.push(g);
+    if (spill) spill.push(g.item);
+    else grid.items.push(g);
   }
 }
 
@@ -1189,7 +1242,7 @@ export function countItems(items: ItemDb, p: Profile): Map<string, number> {
     add(item.item, item.count);
     if (item.fitted) add(item.fitted.item, 1);
     for (const a of Object.values(item.attachments ?? {})) if (a) add(a, 1);
-    if (item.mag) add(loadedAmmo(items, item), item.mag);
+    if (item.mag && item.loaded) add(item.loaded, item.mag);
   });
   return out;
 }
@@ -1476,6 +1529,7 @@ function checkWeapon(items: ItemDb, item: Item, def: WeaponDef, at: string): str
   const w = { cooldown: 0, reloading: 0, triggerHeld: false, ...item } as WeaponState;
   const magazine = weaponStats(items, w, scratchStats).magazine;
   if (item.mag > magazine) return `${at}: ${item.mag} rounds is more than its magazine`;
+  if (item.mag > 0 && item.loaded === undefined) return `${at}: holds rounds and names none`;
   if (item.loaded !== undefined && !firesRound(items, def, item.loaded))
     return `${at}: it doesn't fire "${item.loaded}"`;
   return null;

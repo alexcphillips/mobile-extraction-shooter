@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "glock-17",
   "name": "Glock 17",
   "type": "weapon",
@@ -9,7 +9,7 @@
   "value": 8700,
   "weight": 0.7,
   "rarity": "common",
-  "ammo": "ammo-9mm",
+  "caliber": "9x19",
   "hold": "pistol",
   "fireMode": "semi",
   "rpm": 450,

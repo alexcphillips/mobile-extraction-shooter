@@ -1,7 +1,8 @@
 {
   "formatVersion": 1,
   "id": "mythic-medical",
-  "name": "Mythic medical (loose only)",
+  "name": "Mythic medical",
+  "looseOnly": true,
   "rolls": [1, 1],
   "items": [
     {

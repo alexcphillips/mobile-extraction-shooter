@@ -354,6 +354,33 @@ function spawnSpot(
 }
 
 /**
+ * An admin spawner gun's shot landed (SpawnRequestEvent): an enemy of its type there,
+ * armed from its type's loadout and loot, facing back. Null for an unknown type.
+ */
+export function spawnRequested(
+  state: SimState,
+  world: CollisionWorld,
+  items: ItemDb,
+  content: Pick<EnemyContent, 'types' | 'loadouts' | 'tables'>,
+  e: { enemy: string; x: number; y: number; z: number; yaw: number },
+): Character | null {
+  const type = content.types.get(e.enemy);
+  const loadout = type && content.loadouts.get(type.loadout);
+  if (!type || !loadout) return null;
+  const c = spawnEnemy(state, world, e.x, e.y, e.z, e.yaw, {
+    skill: type.skill,
+    faction: type.faction,
+    outfits: type.outfits?.length ?? 1,
+    type: type.id,
+    voiced: !!(type.voice?.breathe || type.voice?.mutter),
+    limbHealth: type.limbHealth,
+  });
+  equipLoadout(c, items, loadout, state.rng);
+  rollEnemyLoot(c, items, content.tables, type.loot, undefined, state.rng);
+  return c;
+}
+
+/**
  * A boss's guards (MT-12, the foreman's crew): put in round him in formation where he
  * spawned (near him where that isn't clear), as his squad, which he leads. Each walks his
  * patrol too, so its ground is his and it can lead the rest on it once he's dead.

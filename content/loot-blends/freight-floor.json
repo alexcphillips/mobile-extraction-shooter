@@ -9,7 +9,8 @@
       "household": 0.7,
       "electronics": 0.7,
       "warehouse-robotics": 0.015,
-      "port-fuel": 0.3
+      "port-fuel": 0.3,
+      "mythic-industrial": 0.006
     },
     "each": true
   }

@@ -54,7 +54,7 @@ describe('weight (BW-3)', () => {
     const items = weighed({ rifle: 3, round: 0.01, backpack: 1 });
     const s = createState(1);
     const c = spawnCharacter(s, world(), 0, 0);
-    const gun = giveWeapon(c, items, 'rifle');
+    const gun = giveWeapon(c, items, 'rifle', [], 'round');
     const rounds = gun.mag;
     expect(rounds).toBeGreaterThan(0);
     expect(itemWeight(items, gun)).toBeCloseTo(3 + rounds * 0.01, 5);
@@ -152,7 +152,7 @@ describe('gear burden (GZ-1)', () => {
     const items = burdened();
     const run = (db: typeof TEST_ITEMS) => {
       const { s, w, c } = wearing(db);
-      giveWeapon(c, db, 'rifle');
+      giveWeapon(c, db, 'rifle', [], 'round');
       for (let i = 0; i < TICK_RATE; i++) step(s, w, db, { [c.id]: input({ moveY: 1 }) });
       const speed = Math.hypot(c.vx, c.vz);
       step(s, w, db, { [c.id]: input({ aim: true }) });

@@ -51,7 +51,7 @@ import { colorOf } from './raid-screen';
 
 /*
  * The player market (features/market.md), after Tarkov's flea market. Browse: every open
- * listing, with a search, category chips (and the barter categories under Barter), a sort
+ * listing, with a search, category chips (and the loot categories under Loot), a sort
  * and an item's own offers a tap away. Sell: what in the stash can be listed, with the
  * vendor's price as the floor and the fee shown. My listings: yours, to cancel, and the
  * money and items waiting are collected whenever the page opens. Each list is one panel of
@@ -290,12 +290,12 @@ function Browse({
     return () => clearTimeout(t);
   }, [typed]);
 
-  // The barter categories, from the items' own ('' is all of them).
+  // The loot categories, from the items' own ('' is all of them).
   const lootChips = useMemo(() => {
     const set = new Set<string>();
     for (const def of items.values())
       if (def.type === 'loot' && def.category) set.add(def.category);
-    return [{ id: '', label: 'All barter' }, ...[...set].sort().map((c) => ({ id: c, label: c }))];
+    return [{ id: '', label: 'All loot' }, ...[...set].sort().map((c) => ({ id: c, label: c }))];
   }, [items]);
 
   /** The filters as a query, page `page`. */
@@ -414,7 +414,7 @@ function Browse({
               setOnly(null);
               setPages(1);
             }}
-            label="Barter category"
+            label="Loot category"
           />
         </div>
       )}

@@ -1,0 +1,167 @@
+{
+  "formatVersion": 3,
+  "id": "field-radio-desk",
+  "name": "Field radio desk",
+  "tags": ["military", "office"],
+  "colors": {
+    "table": "#5a5f52",
+    "leg": "#3a3d38",
+    "case": "#4a5640",
+    "case-dark": "#38412f",
+    "panel": "#2b2e2a",
+    "dial": "#d0c49a",
+    "log": "#e0d9c2",
+    "ink": "#3a3a52",
+    "lamp": "#2f3230",
+    "bulb": "#f2dca0"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0],
+      "size": [1.8, 0.04, 0.76],
+      "color": "table"
+    },
+    {
+      "type": "box",
+      "pos": [-0.82, 0, -0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.82, 0, 0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.82, 0, -0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.82, 0, 0.28],
+      "size": [0.04, 0.72, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.76, -0.15],
+      "size": [0.6, 0.3, 0.34],
+      "color": "case"
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.98, -0.15],
+      "size": [0.62, 0.1, 0.36],
+      "color": "case-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.8, 0.024],
+      "size": [0.5, 0.16, 0.008],
+      "color": "panel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.6, 0.86, 0.03],
+      "radius": 0.03,
+      "height": 0.02,
+      "sides": 8,
+      "color": "dial",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.45, 0.86, 0.03],
+      "radius": 0.025,
+      "height": 0.02,
+      "sides": 8,
+      "color": "dial",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [0.01, 0.76, 0.04],
+      "size": [0.22, 0.04, 0.08],
+      "color": "case-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.41, 0.762, 0.1],
+      "size": [0.42, 0.013, 0.3],
+      "color": "log",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.41, 0.776, 0.1],
+      "size": [0.01, 0.004, 0.26],
+      "color": "ink",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.76, -0.2],
+      "size": [0.1, 0.02, 0.1],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 0.78, -0.2],
+      "size": [0.02, 0.37, 0.02],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 1.1, -0.16],
+      "size": [0.18, 0.08, 0.16],
+      "color": "lamp",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.75, 1.095, -0.16],
+      "size": [0.14, 0.005, 0.12],
+      "color": "bulb",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0, -0.56],
+      "size": [0.04, 2.6, 0.04],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.535, 0, -0.565],
+      "size": [0.03, 0.5, 0.03],
+      "color": "leg",
+      "collide": false,
+      "roll": -18
+    },
+    {
+      "type": "box",
+      "pos": [-0.235, 0, -0.565],
+      "size": [0.03, 0.5, 0.03],
+      "color": "leg",
+      "collide": false,
+      "roll": 18
+    }
+  ]
+}

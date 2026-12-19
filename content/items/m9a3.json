@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "m9a3",
   "name": "M9A3",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 7500,
   "weight": 0.9,
   "rarity": "common",
-  "ammo": "ammo-9mm",
+  "caliber": "9x19",
   "hold": "pistol",
   "fireMode": "semi",
   "rpm": 450,

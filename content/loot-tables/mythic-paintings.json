@@ -2,6 +2,7 @@
   "formatVersion": 1,
   "id": "mythic-paintings",
   "name": "Red paintings (jackpot, usually nothing)",
+  "looseOnly": true,
   "rolls": [1, 1],
   "items": [
     {

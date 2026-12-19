@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "k10",
   "name": "K10",
   "type": "weapon",
@@ -9,7 +9,7 @@
   "value": 78800,
   "weight": 2.2,
   "rarity": "common",
-  "ammo": "ammo-45acp",
+  "caliber": ".45acp",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 1100,

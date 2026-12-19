@@ -17,6 +17,7 @@ import {
   rollLootSpawns,
   rollMix,
   rollTable,
+  spotMix,
   type LootKinds,
 } from './loot-roll';
 import { createState } from './state';
@@ -121,9 +122,9 @@ describe('loot tables', () => {
     for (let i = 0; i < 200; i++) {
       const gun = rollTable(db, tables.get('guns')!, rng)[0]!;
       expect(gun.mag).toBe(30);
-      seen.add(loadedAmmo(db, gun));
+      seen.add(loadedAmmo(gun)!);
     }
-    // Never its own round (level 3), a rare one or another caliber's.
+    // Never the level 3 round, a rare one or another caliber's.
     expect([...seen].sort()).toEqual(['fmj', 'soft']);
     expect(lootRounds(db, 'round')).toEqual(['soft', 'fmj']);
   });
@@ -208,6 +209,17 @@ describe('loot tables', () => {
     }
     expect(mixed).toBeGreaterThan(20);
     expect(fewer).toBeGreaterThan(0);
+  });
+
+  it('with each and its own rolls, picks that many items, whatever the tables roll', () => {
+    const rng = createRng(4);
+    const counts = new Set<number>();
+    for (let i = 0; i < 100; i++) {
+      // house rolls 2 to 4 on its own; the mix says 1 or 2
+      const mix = { tables: { house: 1 }, each: true as const, rolls: [1, 2] as [number, number] };
+      counts.add(rollMix(items, tables, mix, rng).length);
+    }
+    expect([...counts].sort()).toEqual([1, 2]);
   });
 
   it('stows enemy loot from its tables, weighted by the spawn, leaving out what doesn’t fit', () => {
@@ -403,20 +415,35 @@ describe('loot tables', () => {
       { container: 'box', mix: { tables: { meds: 1 }, empty: 1 } },
       capped,
       NO_BLENDS,
+      new Map(),
     )!;
     expect(box.empty! / (1 + box.empty!)).toBeCloseTo(0.05);
     const light = containerMix(
       { container: 'box', mix: { tables: { meds: 1 }, empty: 0.01 } },
       capped,
       NO_BLENDS,
+      new Map(),
     )!;
     expect(light.empty).toBe(0.01);
     const chest = containerMix(
       { container: 'chest', mix: { tables: { meds: 1 }, empty: 1 } },
       capped,
       NO_BLENDS,
+      new Map(),
     )!;
     expect(chest.empty).toBeUndefined();
+  });
+
+  it('leaves a loose-only table out of a container’s mix, never out of a spot’s', () => {
+    const red: LootTableDef = { ...tables.get('guns')!, id: 'red', looseOnly: true };
+    const withRed = new Map([...tables, ['red', red]]);
+    const mix = { tables: { meds: 3, red: 1 }, empty: 2 };
+    const box = containerMix({ container: 'desk', mix }, kinds, NO_BLENDS, withRed)!;
+    expect(box).toEqual({ tables: { meds: 3 }, empty: 2 });
+    expect(spotMix({ mix }, NO_BLENDS).tables).toEqual({ meds: 3, red: 1 });
+    // a mix without one comes back as it was
+    const plain = { tables: { meds: 1 } };
+    expect(containerMix({ container: 'desk', mix: plain }, kinds, NO_BLENDS, withRed)).toBe(plain);
   });
 
   it("rolls a spot's mix: a table by weight, or nothing by its empty weight", () => {

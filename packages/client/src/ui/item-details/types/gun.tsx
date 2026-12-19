@@ -87,7 +87,8 @@ export function gunSection(ctx: PanelContext): Section {
   ];
 
   const capacity = weaponStats(items, gun, stats).magazine;
-  const loaded = gun.mag > 0 ? roundOf(items, loadedAmmo(items, gun)) : null;
+  const round = loadedAmmo(gun);
+  const loaded = gun.mag > 0 && round !== null ? roundOf(items, round) : null;
   const slots = ATTACHMENT_SLOTS.filter((s) => def.slots?.includes(s));
   const tiles: SlotTile<AttachmentSlot>[] = slots.map((slot) => {
     const part = gun.attachments?.[slot] ?? null;

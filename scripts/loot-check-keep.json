@@ -28,25 +28,17 @@
       "storage-shuttle-robot": [0.04, 0.12]
     },
     "calder": {
-      "reason": "Calder is beginner only in layout, smaller and simpler, not in loot: its rates sit near Port's for its size.",
+      "reason": "Calder is beginner only in layout, smaller and simpler, not in loot: its rates sit near Port's for its size, legendaries a bit higher for its locked rooms' safes and servers, still under Port's (the user's call).",
       "mythic": [0.12, 0.3],
-      "legendary": [9, 14],
+      "legendary": [11, 17],
       "storage-shuttle-robot": [0.03, 0.08]
     }
   },
   "unrolled-table": {
-    "mythic-household": "LB-2: rolled by the loose spots made from the user's loot- boxes.",
-    "mythic-industrial": "LB-2: rolled by the loose spots made from the user's loot- boxes.",
-    "mythic-medical": "LB-2: rolled by the loose spots made from the user's loot- boxes.",
     "mythic-paintings": "The red-painting jackpot (usually nothing, the user's call): waits for the spots the user picks for it.",
     "gold-bar": "Loose gold-bar spots: the hotel's was taken out; waits for the places the user picks."
   },
-  "never-rolled": {
-    "fusion-reactor-core": "LB-2: only its mythic table holds it, which waits for the loose spots made from the user's loot- boxes.",
-    "limited-edition-slow-cooker": "LB-2: only its mythic table holds it, which waits for the loose spots made from the user's loot- boxes.",
-    "portable-x-ray-unit": "LB-2: only its mythic table holds it, which waits for the loose spots made from the user's loot- boxes.",
-    "rocket-thruster": "LB-2: only its mythic table holds it, which waits for the loose spots made from the user's loot- boxes."
-  },
+  "never-rolled": {},
   "no-table": {},
   "few-items": {
     "till": "A till holds cash, on purpose.",
@@ -81,9 +73,9 @@
     "surgical-forceps": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
     "blood-analyzer": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
     "fluorescence-microscope": "Medical and lab gear belongs to the hospital, a higher-tier map; on the live maps it turns up only in med bags, crash carts and pharmacies. Out of the keep file when the hospital is built.",
-    "the-tempest": "Rolls from painting spots (`all-paintings`); more come with LB-2's boxes. Out of the keep file once they are placed.",
-    "autumn-overlook": "Rolls from painting spots (`all-paintings`); more come with LB-2's boxes. Out of the keep file once they are placed.",
-    "lavender-fields": "Rolls from painting spots (`all-paintings`); more come with LB-2's boxes. Out of the keep file once they are placed.",
+    "the-tempest": "Rolls from painting spots (`all-paintings`); more come with LB-2's painting boxes. Out of the keep file once they are placed.",
+    "autumn-overlook": "Rolls from painting spots (`all-paintings`); more come with LB-2's painting boxes. Out of the keep file once they are placed.",
+    "lavender-fields": "Rolls from painting spots (`all-paintings`); more come with LB-2's painting boxes. Out of the keep file once they are placed.",
     "storage-shuttle-robot": "Rare on purpose: its count a raid is set by each map's `rarity-targets`.",
     "moon-ornament": "The cheapest commons, a craftwork stall's trinkets: added anywhere else they would have to be that table's likeliest item.",
     "turtle-carving": "The cheapest commons, a craftwork stall's trinkets: added anywhere else they would have to be that table's likeliest item.",

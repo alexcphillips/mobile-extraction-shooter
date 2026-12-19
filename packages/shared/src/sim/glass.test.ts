@@ -91,7 +91,7 @@ describe('glass', () => {
     const state = createState(1);
     const shooter = spawnCharacter(state, world, 0, 10);
     const target = spawnCharacter(state, world, 0, 0, Math.PI);
-    giveWeapon(shooter, items, 'rifle');
+    giveWeapon(shooter, items, 'rifle', [], 'round');
     step(state, world, items, { [shooter.id]: input({ ...lookAt(shooter, 0, 1, 0), fire: true }) });
     expect(state.glass).toEqual([true]);
     expect(state.events.find((e) => e.type === 'glass')).toMatchObject({

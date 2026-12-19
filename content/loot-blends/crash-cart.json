@@ -6,7 +6,8 @@
   "mix": {
     "tables": {
       "medical": 0.6,
-      "crash-cart": 0.5
+      "crash-cart": 0.5,
+      "mythic-medical": 0.01
     },
     "each": true
   }

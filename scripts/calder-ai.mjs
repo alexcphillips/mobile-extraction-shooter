@@ -169,11 +169,27 @@ export const SECTORS = [
       [210, F, 63],
     ],
   },
+  // the decon point (CA-9): round its two loops, the hall, crew post and back rooms
+  {
+    id: 'laundromat',
+    area: 'north',
+    chance: 0.7,
+    spawns: [[138.5, F, 62]],
+    stops: [
+      [138.5, F, 62],
+      [144, F, 59],
+      [133.5, F, 47],
+      [133.5, F, 37],
+      [145, F, 36],
+      [140, F, 42],
+      [140.5, F, 49],
+      [145, F, 49.5],
+    ],
+  },
 ];
 
 /** Points of interest with no scav of their own: the PMCs' stops at the smaller places. */
 const STOPS = [
-  { id: 'laundromat', area: 'north', spawns: [[139, F, 64]] },
   { id: 'phone', area: 'east', spawns: [[284, F, 187]] },
   { id: 'pawn', area: 'west', spawns: [[50, F, 190]] },
   { id: 'restaurant', area: 'south', spawns: [[222, F, 293]] },

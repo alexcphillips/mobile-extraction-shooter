@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "private-safe",
+  "name": "Private safe",
+  "about": "A manager's or partner's own safe: one or two fine pieces, as likely legendary as epic, and a long shot at a red.",
+  "mix": {
+    "tables": {
+      "private-safe": 1,
+      "safe-reds": 0.016
+    },
+    "each": true,
+    "rolls": [1, 2]
+  }
+}

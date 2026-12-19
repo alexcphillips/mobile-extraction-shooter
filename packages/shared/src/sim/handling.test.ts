@@ -98,7 +98,7 @@ describe('handling', () => {
     const world = flat();
     const state = createState(1);
     const c = spawnCharacter(state, world, 0, 0);
-    giveWeapon(c, TEST_ITEMS, 'rifle');
+    giveWeapon(c, TEST_ITEMS, 'rifle', [], 'round');
     const strafe = (aim: boolean): number => {
       for (let i = 0; i < TICK_RATE; i++)
         step(state, world, TEST_ITEMS, { [c.id]: input({ moveX: 1, aim }) });
@@ -115,7 +115,7 @@ describe('handling', () => {
     const world = flat();
     const state = createState(1);
     const c = spawnCharacter(state, world, 0, 0);
-    giveWeapon(c, TEST_ITEMS, 'pistol');
+    giveWeapon(c, TEST_ITEMS, 'pistol', [], 'round');
     for (let i = 0; i < TICK_RATE; i++)
       step(state, world, TEST_ITEMS, { [c.id]: input({ moveY: 1, sprint: true }) });
     expect(c.sprinting).toBe(true);

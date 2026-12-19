@@ -1,6 +1,6 @@
 import { itemDef, stackSize, type ItemDb, type ItemDef } from './content/items';
 import { type Item } from './inventory/grid';
-import { PROFILE, unfitOwnMagazines, type Profile } from './profile';
+import { PROFILE, nameOwnRounds, unfitOwnMagazines, type Profile } from './profile';
 import type { ProfileResponse } from './protocol';
 import type { ItemRef } from './sim/looting';
 import { addToStash } from './stash';
@@ -55,7 +55,7 @@ export const MARKET_CATEGORIES = [
   },
   { id: 'meds', label: 'Meds', types: ['med', 'repair'] },
   { id: 'keys', label: 'Keys', types: ['key'] },
-  { id: 'loot', label: 'Barter', types: ['loot'] },
+  { id: 'loot', label: 'Loot', types: ['loot'] },
 ] as const satisfies readonly { id: string; label: string; types: readonly ItemDef['type'][] }[];
 export type MarketCategory = (typeof MARKET_CATEGORIES)[number]['id'];
 
@@ -158,7 +158,8 @@ export function listItem(
  */
 export function fromEscrow(item: Item, count: number, found: boolean): Item {
   // Listed while a gun's own magazine was an item in its slot (ID-10): part of it now.
-  const out = unfitOwnMagazines(copy(item));
+  // Listed while a gun holding its own round didn't name it.
+  const out = nameOwnRounds(unfitOwnMagazines(copy(item)));
   out.count = count;
   if (found && item.found) out.found = true;
   else delete out.found;

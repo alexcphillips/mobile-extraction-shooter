@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "p90",
   "name": "P90",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 61200,
   "weight": 2.9,
   "rarity": "common",
-  "ammo": "ammo-57x28",
+  "caliber": "5.7x28",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 900,

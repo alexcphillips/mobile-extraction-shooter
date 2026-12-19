@@ -29,6 +29,7 @@ import { checkpoint as checkpointNodes } from './calder-checkpoint.mjs';
 import { garage } from './calder-garage.mjs';
 import { hotel } from './calder-hotel.mjs';
 import { hunting } from './calder-hunting.mjs';
+import { laundromat } from './calder-laundromat.mjs';
 import {
   CALDER_PMCS,
   CALDER_SCAV_PER_SLOT,
@@ -315,6 +316,7 @@ const BUILT = {
   bank: () => bank(SLAB),
   supermarket: () => market(SLAB),
   hunting: () => hunting(SLAB),
+  laundromat: (p) => laundromat(p, SLAB),
   museum: () => museum(SLAB),
 };
 const places = P.PLACES.map((p, k) => BUILT[p.id]?.(p) ?? place(p, k));

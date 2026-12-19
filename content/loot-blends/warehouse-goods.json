@@ -8,7 +8,8 @@
       "industrial": 1,
       "household": 0.7,
       "electronics": 0.7,
-      "building-materials": 0.3
+      "building-materials": 0.3,
+      "mythic-industrial": 0.006
     },
     "each": true
   }

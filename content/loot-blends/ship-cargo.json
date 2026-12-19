@@ -8,7 +8,8 @@
       "industrial": 1,
       "rail-cargo": 0.6,
       "legendary-industrial": 0.06,
-      "building-materials": 0.3
+      "building-materials": 0.3,
+      "mythic-industrial": 0.006
     },
     "each": true
   }

@@ -33,8 +33,18 @@ export function arPieces(kit, rail) {
   const { REC, SLOT, STEEL, PIN, POLY, POLY_HI, RUBBER, SIGHT_BODY, SIGHT_LIP, BORE } = AR;
   const rounded = (core, r) => coreOutline(core, { step: Math.PI / 4 })(r);
 
-  /** The flat-top upper from UZ0 to UZ1, its port, forward assist and charging handle. */
-  function upper({ UZ0, UZ1, UW, forwardAssist = true, group = 'upper receiver' }) {
+  /**
+   * The flat-top upper from UZ0 to UZ1, its port, forward assist and charging handle
+   * (`chargingHandle: false` for a gun that charges from the side only).
+   */
+  function upper({
+    UZ0,
+    UZ1,
+    UW,
+    forwardAssist = true,
+    chargingHandle = true,
+    group = 'upper receiver',
+  }) {
     // Square sides with the top edges chamfered under the rail.
     extrudeZ(
       group,
@@ -84,6 +94,7 @@ export function arPieces(kit, rail) {
       { x: UW / 2 + 0.002 },
     );
     // Charging handle out the back, its T wings either side of the buffer tube's top.
+    if (!chargingHandle) return;
     box(group, 'charging handle', [0, 0.034, UZ1 + 0.008], [0.012, 0.008, 0.018], STEEL);
     box(group, 'charging handle wings', [0, 0.034, UZ1 + 0.0145], [0.04, 0.0085, 0.007], STEEL);
     box(group, 'charging handle latch', [-0.0165, 0.034, UZ1 + 0.009], [0.006, 0.006, 0.01], PIN);
@@ -362,9 +373,11 @@ export function arPieces(kit, rail) {
    * The flip-up rear sight (hidden by an optic), modeled on the M416's (GM-1): a diopter, one
    * wide housing whose top corners rise into a U-shaped hood, the aperture a small round hole
    * set low between them, behind the hood's face. Rounded and bevelled solids, a real round
-   * peep hole built from panels, lighter lips where light catches.
+   * peep hole built from panels, lighter lips where light catches. `frame: 'square'` closes
+   * the hood over the aperture into a square window with straight sides (the `mcx-spear`'s),
+   * so it doesn't read as the M416's U.
    */
-  function flipRear({ SIGHT_Y, REAR_Z, group = 'iron sights' }) {
+  function flipRear({ SIGHT_Y, REAR_Z, frame = 'u', group = 'iron sights' }) {
     const hideRear = { hiddenBy: 'optic' };
     clamp(group, 'rear sight', REAR_Z, 0.016, hideRear);
     tubeX(
@@ -379,7 +392,8 @@ export function arPieces(kit, rail) {
         ...hideRear,
       },
     );
-    const HW_R = 0.0094; // the housing's half width
+    const square = frame === 'square';
+    const HW_R = square ? 0.0104 : 0.0094; // the housing's half width
     const HZ = 0.005; // half its depth
     const FLOOR = SIGHT_Y - 0.003; // the hood's floor, under the aperture
     extrudeZ(
@@ -401,14 +415,24 @@ export function arPieces(kit, rail) {
     );
     // The hood's sides: the housing's corners rising either side of the aperture, their inner
     // top edges chamfered, the same depth and color as the housing so they read as one piece.
+    const TOP = SIGHT_Y + 0.0072; // a square frame's top
     for (const s of [1, -1]) {
-      const core = [
-        [0.0045, FLOOR - 0.0015],
-        [HW_R - 0.0016, FLOOR - 0.0015],
-        [HW_R - 0.0019, SIGHT_Y + 0.0028],
-        [0.0062, SIGHT_Y + 0.0028],
-        [0.0045, SIGHT_Y + 0.0006],
-      ].map(([x, y]) => [s * x, y]);
+      const core = (
+        square
+          ? [
+              [0.0047, FLOOR - 0.0015],
+              [HW_R - 0.0016, FLOOR - 0.0015],
+              [HW_R - 0.0016, TOP],
+              [0.0047, TOP],
+            ]
+          : [
+              [0.0045, FLOOR - 0.0015],
+              [HW_R - 0.0016, FLOOR - 0.0015],
+              [HW_R - 0.0019, SIGHT_Y + 0.0028],
+              [0.0062, SIGHT_Y + 0.0028],
+              [0.0045, SIGHT_Y + 0.0006],
+            ]
+      ).map(([x, y]) => [s * x, y]);
       extrudeZ(
         group,
         'rear sight hood',
@@ -419,6 +443,22 @@ export function arPieces(kit, rail) {
         hideRear,
       );
     }
+    // A square frame's bridge over the aperture, clear of the ring's top.
+    if (square)
+      extrudeZ(
+        group,
+        'rear sight bridge',
+        [
+          [-HW_R + 0.0016, SIGHT_Y + 0.0048],
+          [HW_R - 0.0016, SIGHT_Y + 0.0048],
+          [HW_R - 0.0016, TOP],
+          [-HW_R + 0.0016, TOP],
+        ],
+        REAR_Z - HZ,
+        REAR_Z + HZ,
+        SIGHT_BODY,
+        hideRear,
+      );
     // The face toward the eye: a recessed panel and an index tick below the hood.
     add({
       type: 'panel',

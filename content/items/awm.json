@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "awm",
   "name": "AWM",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 153300,
   "weight": 5.7,
   "rarity": "common",
-  "ammo": "ammo-338",
+  "caliber": ".338LM",
   "hold": "rifle",
   "fireMode": "semi",
   "rpm": 26,

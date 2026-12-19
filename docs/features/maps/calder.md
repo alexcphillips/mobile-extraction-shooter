@@ -68,6 +68,7 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 - **Each south corner has a place of its own, so the south spawns have something near** *(user's call)*: the hunting store in the southwest, the city museum a block in from the southeast. Each sits a short walk from its spawn but not on it, and its ways in don't face the spawn.
 - **The hunting store is two floors and open** *(user's call)*: a double-height sales floor broken up only by store things, a clothing mezzanine over it, the gunsmith and offices upstairs.
 - **The city museum is three floors round an atrium** *(user's call)*: open stairs climb the atrium, a back stair serves the dock, and a fire escape outside reaches the upper floors. Its upper windows sit high, so you fight for its rooms rather than from them over the street.
+- **The laundromat is the army's decontamination point** *(user's call)*: evacuees came in to the intake desk, undressed in the strip room, walked a shower line and came out on the clean side, and what they carried was bagged and tagged behind. Its loot is that: their jackets, tagged bags in two open canvas bays, and two locked plywood booths (the better bags, and quarantine with its long shot). The crew's post is up front, and a small sampling room holds samples, not medicine. Three ways in (front, back yard, the crew post's side door) and two loops through the rooms, so its scav never patrols into a dead end. Two spots are kept for future quests, the sampling room's cold box and the crew's radio log; their markers go in with a quest.
 - **Above the grocery is the shop's storeroom and its owner's flat**: one whole floor is too big for a flat, so the back half is stock and the street side is the home.
 
 ### The plaza
@@ -83,8 +84,8 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 - **Records are kept where business was done** *(user's call)*: the offices, the bank and the grocery office hold `records-cabinet` drawers, the hotel desk a safe, its server racks `military-server`.
 - **The bank isn't the map's richest place in total** *(user's call)*: the hotel and the offices come to more. Its deposit room is worth a lot for one room, and sometimes holds a legendary.
 - **Safes only at the hotel, the offices and the bank** *(user's call)*: every other place's worth comes from other containers and loose spots. The bank's safe is downstairs, with the vault.
-- **Three locked rooms**: the bank's deposit room, the hotel's command room and Voltex's server room.
-- **Each key lies loose at one of three spots its holders would use**, now and then: the command key at the hotel desk, the checkpoint or the plaza's tents; Voltex's at the offices' desks; the bank's at the bank's own desks.
+- **Locked rooms**: the bank's deposit room, the hotel's command room, Voltex's server room, and the decon point's two booths, which share one key (`decon-booth-key`) *(user's call: a couple of the belongings booths locked)*.
+- **The locked rooms' keys have no spots of their own** *(user's call)*: like every key, they turn up only from `keys`, which any reception desk rolls now and then (looting.md → Every locked door's key can be found).
 - **Every spawn has something small to search on its way in**: a few of the stalled cars near each have their trunk open.
 
 | Place | Leans toward |
@@ -99,18 +100,19 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 | Liquor store | `bar`, a till; the dear bottles (`fine-wine`) on the top shelf |
 | Gas station | fuel and vehicle parts |
 | Garage | open car trunks |
-| Motor pool | the crews' kit, vehicle parts; now and then a warehouse robot on the tent's floor *(user's call)*; rarely the army's field power (`reactor-freight`) by the genset, so the Hangar's inputs all roll here |
+| Motor pool | the crews' kit, vehicle parts; now and then a warehouse robot on the tent's floor *(user's call)* |
 | Pawn shop | `craftwork`, now and then jewelry or tools |
 | Phone repair | `electronics` |
 | Hunting store | outdoor kit (`personal-kit`, `rigs`, camping food), optics and `ammo` at the counter, a gunsmith's bench; no guns, the army emptied its racks, so the checkpoint stays the weapons place |
 | City museum | paintings leaning on the free walls and in the packing crates, the city's silver and coins in the cases (`museum-case`), `documents` in the archive and the library; its worth spread over its floors, no one hot room *(user's call)*, and no safe |
-| Restaurant, grocery, laundromat | the `diner` table (its own kitchen food, not the shops' `groceries`); food and the flat's things; clothes and pockets |
+| Restaurant, grocery | the `diner` table (its own kitchen food, not the shops' `groceries`); food and the flat's things |
+| Laundromat (the decon point) | what evacuees handed over: tagged bags (`confiscated-bag`), the better bags in the locked booths (`confiscated-valuables`), a long shot at `high-value` in quarantine; coats (`coat-pockets`); the crew's kit (`decon-crew`); `decon-samples`. No medical |
 | Bus lot | dropped bags |
 | Service Alley | `hand-tools` only |
 
 ### Enemies
 
-- **Scavs a bit under Port's for its size** *(user's call: Calder is only a bit worse than Port, never far worse)*: no boss; a pair at each co-main landmark (hotel and offices) and at the checkpoint, one at the other big places. The inner ring of smaller places round them (the garage, grocery and liquor store) each has a scav most raids that keeps to its own place, patrolling its rooms, so the center's second places are never dead for long *(user's call)*; the pharmacy and gas station one some raids, the other edge places none, and none at the laundromat until it's reworked. Two roam the avenues, some raids. Measure against Port per area, slots and refills both, before changing it.
+- **Scavs a bit under Port's for its size** *(user's call: Calder is only a bit worse than Port, never far worse)*: no boss; a pair at each co-main landmark (hotel and offices) and at the checkpoint, one at the other big places. The inner ring of smaller places round them (the garage, grocery, liquor store and laundromat) each has a scav most raids that keeps to its own place, patrolling its rooms, so the center's second places are never dead for long *(user's call)*; the pharmacy and gas station one some raids, the other edge places none. Two roam the avenues, some raids. Measure against Port per area, slots and refills both, before changing it.
 - **No more squads than Port's for its size** *(Claude's call)*: per area they already match, and Calder's short sightlines put a sixth or seventh party on top of the five player parties.
 - **Four PMC squads, one at each spawn players don't use**, each with its own area, and a few late ones.
 - A change to a place's rooms needs its scavs' stops checked: `scripts/mapkit/calder-ai.test.mjs` fails on one the AI can't reach.
@@ -149,6 +151,6 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 - Ball court: `scripts/calder-court.mjs`.
 - Scaffolding: `scripts/calder-scaffolds.mjs` (one table of jobs).
 - Quest zones and markers: `scripts/calder-quests.mjs`.
-- Loot: `scripts/calder-loot.mjs` (the containers it adds, every place's mix, the keys' spots). Enemies: `scripts/calder-ai.mjs`.
+- Loot: `scripts/calder-loot.mjs` (the containers it adds, every place's mix). Enemies: `scripts/calder-ai.mjs`.
 - Generator: `node scripts/gen-calder.mjs` builds the map from the plan (streets and their markings, blocks, the plaza, places as massing, the checkpoint, the cordon and spawn cover, the line breakers, the skyline past the fence). Re-runs keep hand edits (mapkit `generated.mjs`).
 - Tools: `scripts/map-overlaps.mjs`, `scripts/map-fake-cover.mjs`, `scripts/map-voids.mjs`, `scripts/map-report.mjs`.

@@ -127,7 +127,10 @@ export function museum(street) {
     masters: [282, 212, 312, 224],
     board: [282, 224, 292, 236],
     director: [282, 236, 292, 246],
-    library: [306, 224, 312, 246],
+    // the library split in two (the user's note: one long room read as weird), the wall in the
+    // gap between its bookcases: the reading room, the rare books room
+    library: [306, 224, 312, 236.7],
+    rareBooks: [306, 236.7, 312, 246],
   };
   const spaces = [
     ...Object.values(G).map((r) => ({ r, yb: F, yt: CEIL1 })),
@@ -345,8 +348,8 @@ export function museum(street) {
   put('bathroom-sink-counter', 309, 240.4);
   // the shop
   put('till-counter', 290.5, 248.4, 180);
-  put('store-shelf-low', 285.5, 252.5);
-  put('store-shelf-low', 292.5, 253);
+  put('gift-shop-shelf', 285.5, 252.5);
+  put('gift-shop-shelf', 292.5, 253);
   put('carton-display', 289, 255.6);
   put('postcard-spinner', 294.6, 249.2);
   // the dock: the best pieces crated for the truck
@@ -385,9 +388,11 @@ export function museum(street) {
   put('bookcase-tall', 309, 224.35, 0, U2);
   put('filing-cabinet', 311.6, 233.8, -90, U2);
   for (const z of [236.6, 238.2]) put('metal-shelving', 311.65, z, -90, U2);
-  put('metal-shelving', 311.65, 244.6, -90, U2);
-  put('filing-cabinet', 306.45, 244.6, 90, U2);
-  put('filing-cabinet', 306.45, 236.2, 90, U2);
+  // the archive's south shelf and its two filing cabinets, taken out for its own pieces
+  // (the user's note: only filing cabinets): they're added last, below
+  gone();
+  gone();
+  gone();
   // the conservation lab: paintings face up on the tables, one on the easel, the solvents' cabinet
   put('conservation-table', 288, 251, 0, U2);
   put('conservation-table', 288, 255, 180, U2);
@@ -430,17 +435,34 @@ export function museum(street) {
   put('globe-stand', 284.2, 244.6, 0, U3);
   // the library
   for (const z of [231.6, 235, 238.4]) put('bookcase-tall', 311.65, z, -90, U3);
-  put('wooden-table', 308.6, 242.4, 0, U3);
-  for (const x of [307.6, 309.6]) put('wooden-chair', x, 243.6, 180, U3);
+  put('wooden-table', 308.6, 229.6, 0, U3);
+  for (const x of [307.6, 309.6]) put('wooden-chair', x, 230.8, 180, U3);
 
   // added last, so the pieces before keep the ids calder-loot names: the curator's card
   // catalog on the east wall and the cataloging table south of the desk (the user's notes:
   // the room read as any office)
   put('card-catalog', 311.7, 227.2, -90, U2);
   put('cataloging-table', 309, 233.2, 0, U2);
+  // the archive as an archive (the user's note: it was only filing cabinets): compact
+  // shelving on its rails along the east wall, the plan chest by the door, the reading table
+  // between them with its chair
+  put('compact-shelving', 310.85, 244.75, -90, U2); // clear of the fire escape's door
+  put('plan-chest', 306.6, 243.9, 90, U2);
+  put('archive-reading-table', 308.5, 240.7, 0, U2);
+  put('wooden-chair', 308.5, 241.6, 180, U2);
   // the lab's next jobs, crated, standing east of the tables: solid cover in the open room
   put('painting-crate', 292.8, 253.2, 90, U2);
   put('painting-crate', 294.1, 253.4, 84, U2);
+  // the galleries' side tables, the exhibition's catalogs and papers on them (the user's note:
+  // the galleries were bare when no painting rolled): the paintings room's on its west wall,
+  // the masters' on its east
+  put('console-table', 282.35, 218, 90, U2);
+  put('console-table', 311.65, 218, -90, U3);
+  // the reading room's second table, and the rare books room's glass cases facing its door
+  put('wooden-table', 308.6, 233.4, 0, U3, { id: id('reading-table-2') });
+  for (const x of [307.6, 309.6]) put('wooden-chair', x, 234.6, 180, U3);
+  put('museum-vitrine', 308.2, 240.6, -90, U3, { id: id('rare-case-1') });
+  put('museum-vitrine', 308.2, 243.2, -90, U3, { id: id('rare-case-2') });
 
   return group('museum', [
     group('museum-inside', [...walls, ...trims, ...floors, ...stairs, ...parapets, ...rails]),

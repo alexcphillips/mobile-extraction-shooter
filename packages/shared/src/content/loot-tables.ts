@@ -41,6 +41,11 @@ export const lootTableSchema = z.strictObject({
    * table (`mythic-paintings`) is usually empty, whichever spot or container rolls it.
    */
   empty: positive.optional(),
+  /**
+   * Rolled only at loose spots: a container whose blend names it leaves it out, so a blend
+   * can carry a mythic table and still fill cabinets and desks (looting.md).
+   */
+  looseOnly: z.literal(true).optional(),
 });
 
 export type LootTableDef = z.infer<typeof lootTableSchema>;

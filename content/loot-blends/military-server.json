@@ -7,7 +7,8 @@
     "tables": {
       "military-tech": 1,
       "computer-parts-highend": 0.3,
-      "legendary-electronics": 0.3
+      "legendary-electronics": 0.3,
+      "mythic-electronics": 0.009
     },
     "each": true
   }

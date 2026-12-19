@@ -18,7 +18,10 @@ export interface Item {
   left?: number;
   /** Guns: rounds loaded. */
   mag?: number;
-  /** Guns: the round loaded, a round of its caliber; left out, its own (WeaponDef.ammo). */
+  /**
+   * Guns: the round in it, or with none in it the one its next reload keeps to; a round of
+   * its caliber. Always set while it holds rounds; left out, it was never loaded.
+   */
   loaded?: string;
   /** Guns: the attachment in each slot, or null. */
   attachments?: Record<AttachmentSlot, string | null>;

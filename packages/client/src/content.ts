@@ -450,7 +450,7 @@ export function checkLootContainers(map: CompiledMap): void {
       for (const t of Object.keys(spotMix(m, blends).tables))
         if (!tables.has(t)) throw new Error(`${m.type} ${m.id}: no loot table "${t}"`);
     if (m.type === 'lootContainer') {
-      const mix = containerMix(m, kinds, blends);
+      const mix = containerMix(m, kinds, blends, tables);
       if (!mix)
         throw new Error(`loot container ${m.id}: no loot, and kind "${m.container}" has none`);
       for (const t of Object.keys(mix.tables))
@@ -568,7 +568,7 @@ export function lootTableUses(id: string): readonly Use[] {
       for (const m of loadMap(map).markers) {
         if (m.type === 'lootContainer') {
           for (const t of Object.keys(
-            containerMix(m, loadLootContainers(), loadLootBlends())?.tables ?? {},
+            containerMix(m, loadLootContainers(), loadLootBlends(), loadLootTables())?.tables ?? {},
           ))
             count(t).containers++;
         }
@@ -873,15 +873,16 @@ export function itemContentProblem(items: ItemDb): string | null {
 
 /**
  * Where the rest of content/ names an item, for the item editor: one line each, like
- * "loot table household". Items naming it (a gun's ammo, an attachment's guns) come from
+ * "loot table household". Items naming it (a gun its round fits, an attachment's guns) come from
  * the items given, as edited.
  */
 export function itemUses(id: string, items: ItemDb): string[] {
   const c = rawContent();
   const out: string[] = [];
   for (const def of items.values()) {
-    if (def.type === 'weapon' && def.ammo === id) out.push(`${def.id} fires it`);
     const gun = items.get(id);
+    if (def.type === 'weapon' && gun?.type === 'ammo' && def.caliber === gun.caliber)
+      out.push(`${def.id} fires it`);
     if (
       def.type === 'attachment' &&
       (def.weapons || def.platforms) &&

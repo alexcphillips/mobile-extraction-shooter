@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { ChipRow, type Chip } from './chips';
+import { Menu, MenuItem } from './menu';
 import { Icon } from './icon';
 
 /** A toggle the toolbar carries: a button on a PC, a line in the sort menu on touch. */
@@ -33,7 +34,6 @@ export function Tools<S extends string>({
   toggle?: ToolToggle;
 }): ReactNode {
   const [searching, setSearching] = useState(false);
-  const [sortOpen, setSortOpen] = useState(false);
   const field = useRef<HTMLInputElement>(null);
   const sortLabel = sort?.options.find(([s]) => s === sort.value)?.[1] ?? '';
   return (
@@ -89,54 +89,33 @@ export function Tools<S extends string>({
       )}
       {chips && <ChipRow {...chips} />}
       {sort && (
-        // Not a <select> (CP-2): a pad's cursor can't open a native one.
-        <span className="stash-sort ui-tools-sort">
-          <button
-            type="button"
-            className={sortOpen ? 'active' : undefined}
-            aria-expanded={sortOpen}
-            aria-label={`Sort: ${sortLabel}`}
-            title={`Sort: ${sortLabel}`}
-            onClick={() => setSortOpen(!sortOpen)}
-          >
-            <Icon name="sort" />
-            <span className="ui-tools-sort-label">Sort: {sortLabel}</span>
-          </button>
-          {sortOpen && (
-            <span className="stash-sort-menu" role="menu">
-              {sort.options.map(([s, label]) => (
-                <button
-                  type="button"
-                  key={s}
-                  role="menuitemradio"
-                  aria-checked={s === sort.value}
-                  className={s === sort.value ? 'active' : undefined}
-                  onClick={() => {
-                    sort.onChange(s);
-                    setSortOpen(false);
-                  }}
-                >
-                  {label}
-                </button>
-              ))}
-              {toggle && (
-                <button
-                  type="button"
-                  role="menuitemcheckbox"
-                  aria-checked={toggle.on}
-                  className={`ui-tools-menu-toggle${toggle.on ? ' active' : ''}`}
-                  onClick={() => {
-                    toggle.onChange(!toggle.on);
-                    setSortOpen(false);
-                  }}
-                >
-                  {toggle.on ? '✓ ' : ''}
-                  {toggle.label}
-                </button>
-              )}
-            </span>
+        <Menu
+          className="ui-tools-sort"
+          label={`Sort: ${sortLabel}`}
+          button={
+            <>
+              <Icon name="sort" />
+              <span className="ui-tools-sort-label">Sort: {sortLabel}</span>
+            </>
+          }
+        >
+          {sort.options.map(([s, label]) => (
+            <MenuItem key={s} checked={s === sort.value} onPick={() => sort.onChange(s)}>
+              {label}
+            </MenuItem>
+          ))}
+          {toggle && (
+            <MenuItem
+              check
+              split
+              checked={toggle.on}
+              className="ui-tools-menu-toggle"
+              onPick={() => toggle.onChange(!toggle.on)}
+            >
+              {toggle.label}
+            </MenuItem>
           )}
-        </span>
+        </Menu>
       )}
       {toggle && (
         <button

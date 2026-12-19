@@ -158,7 +158,8 @@ describe('PROFILE_FORMAT', () => {
     old.gear.primary1 = { ...old.gear.primary1, item: 'sniper-rifle', loaded: 'ammo-762-m61' };
     const p = loadContent(PROFILE_FORMAT, old, 'p');
     expect(p.gear.primary1!.item).toBe('sv-98');
-    expect(p.gear.primary1!.loaded).toBeUndefined();
+    // Its own round then, named since format 30.
+    expect(p.gear.primary1!.loaded).toBe('ammo-762x54r-hpbt');
   });
 
   it('gives guns named by class their own ids, in the stash and in gear (format 8 → 9)', () => {
@@ -451,6 +452,31 @@ describe('PROFILE_FORMAT', () => {
     expect(p.mail![1]!.text).toMatch(/part of the gun now, not an item.*25 rounds/);
   });
 
+  it('names the round in a gun that held its own, worn, stored and in Mail (format 29 → 30)', () => {
+    const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
+    old.formatVersion = 29;
+    const gun = (item: string, mag: number, loaded?: string) => ({
+      ...JSON.parse(JSON.stringify(createWeapon(items, 'smg'))),
+      item,
+      mag,
+      ...(loaded && { loaded }),
+    });
+    const cell = (x: number, item: unknown) => ({ x, y: 0, rotated: false, item });
+    old.gear.primary1 = gun('sv-98', 5);
+    old.stash[0].items = [
+      // Another round named stays; an empty one names none (a gun has no round of its own).
+      cell(0, gun('m416', 30, 'ammo-556x45-m995')),
+      cell(4, gun('akm', 0)),
+    ];
+    old.mail = [{ id: 'm-1', at: 1, title: 't', text: '', items: [gun('glock-17', 3)], money: 0 }];
+    const p = loadContent(PROFILE_FORMAT, old, 'p');
+    expect(p.gear.primary1!.loaded).toBe('ammo-762x54r-hpbt');
+    const [m416, akm] = p.stash[0]!.items.map((g) => g.item);
+    expect(m416!.loaded).toBe('ammo-556x45-m995');
+    expect(akm!.loaded).toBeUndefined();
+    expect(p.mail![0]!.items[0]!.loaded).toBe('ammo-9mm');
+  });
+
   it('starts the PMC level at 0 and moves British spellings to American (format 18 → 19)', () => {
     const old = JSON.parse(JSON.stringify(newProfile(items, kit)));
     old.formatVersion = 18;
@@ -550,6 +576,10 @@ describe('checkProfile', () => {
     expect(checkProfile(items, p)).toBeNull();
     (p.gear.primary1 as WeaponState).loaded = 'shell';
     expect(checkProfile(items, p)).toMatch(/doesn't fire "shell"/);
+    // Rounds in it are always named: a gun has no round of its own.
+    (p.gear.primary1 as WeaponState).mag = 3;
+    delete (p.gear.primary1 as WeaponState).loaded;
+    expect(checkProfile(items, p)).toMatch(/holds rounds and names none/);
 
     p = profile();
     p.gear.helmet!.durability = 1e6;
@@ -907,6 +937,21 @@ describe('settleFits', () => {
     // The kit's rounds and bandage were there first: the rifle moves.
     expect(p.gear.pockets.items.some((g) => g.item.item === 'rifle')).toBe(false);
     expect(p.stash[0]!.items.filter((g) => g.item.item === 'rifle')).toHaveLength(1);
+    expect(checkProfile(items, p)).toBeNull();
+  });
+
+  it('spills what the full stash has no room for, instead of leaving it overlapped', () => {
+    const p = profile();
+    const page = p.stash[0]!;
+    page.items = [];
+    // Fill the page with watches, then lay a rifle over the first (as saved before it grew).
+    for (;;) if (addItem(items, page, createItem(items, 'watch')) > 0) break;
+    const rifle = createItem(items, 'rifle');
+    page.items.push({ x: 0, y: 0, rotated: false, item: rifle });
+    const spill: Item[] = [];
+    settleFits(items, p.gear, p.stash, spill);
+    expect(spill).toEqual([rifle]);
+    expect(page.items.some((g) => g.item === rifle)).toBe(false);
     expect(checkProfile(items, p)).toBeNull();
   });
 });

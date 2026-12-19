@@ -6,7 +6,8 @@
   "mix": {
     "tables": {
       "military-tech": 0.45,
-      "electronics": 1
+      "electronics": 1,
+      "mythic-electronics": 0.009
     },
     "each": true
   }

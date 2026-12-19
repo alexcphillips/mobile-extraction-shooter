@@ -167,7 +167,7 @@ describe('content', () => {
         expect(lootRounds(items, caliber), `${e.item} (${caliber})`).not.toHaveLength(0);
         for (let i = 0; i < 20; i++) {
           const gun = createLootGun(items, e.item, rng);
-          const round = ammoDef(items, loadedAmmo(items, gun));
+          const round = ammoDef(items, loadedAmmo(gun)!);
           expect(round.level).toBeLessThanOrEqual(LOOT_GUN_MAX_LEVEL);
           expect(['common', 'uncommon']).toContain(round.rarity);
           expect(round.caliber).toBe(caliber);

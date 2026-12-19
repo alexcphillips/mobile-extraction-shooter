@@ -1,8 +1,11 @@
 // The MCX-SPEAR's model (GM-2): a big-bore piston carbine on AR controls. What sets it apart
-// from the M416: a taller, wider upper with a charging handle on its left side, a long slim
-// handguard almost to the muzzle, a long three-prong flash hider, a deep magazine well for
-// its 6.8 mm magazine and a stock with a cheek riser. Its stock rides the buffer tube, so it
-// doesn't fold (the user's call). The family's common parts come from gun-ar15.mjs.
+// from the M416: coyote all over (the user's call, the second exception to guns.md's no-color
+// rule, after the M416 and it read as one gun), black kept for slots, rubber, steel and the
+// sights; a taller, wider upper that charges from its left side only (no T handle at the
+// back), a square-framed rear sight, a long slim handguard almost to the muzzle, a long
+// three-prong flash hider, a deep magazine well for its 6.8 mm magazine and a stock with a
+// cheek riser. Its stock rides the buffer tube, so it doesn't fold (the user's call). The
+// family's common parts come from gun-ar15.mjs.
 // Replaces only `model` in its item file. See docs/guns.md.
 //
 //   node scripts/gun-mcx-spear.mjs [--dry]
@@ -44,7 +47,7 @@ const ar = arPieces(kit, { RAIL_BASE, RAIL_TOP, TEETH_Y0, RAIL_W });
 
 // ================= Upper receiver, its side charging handle, and one top rail along it and
 // the handguard
-ar.upper({ UZ0, UZ1, UW, forwardAssist: false });
+ar.upper({ UZ0, UZ1, UW, forwardAssist: false, chargingHandle: false });
 // A deeper skirt under the upper's sides, so it reads taller than an AR's.
 for (const s of [1, -1])
   box(
@@ -73,11 +76,8 @@ box(
   'upper receiver',
   'side charging handle knob',
   [-(UW / 2 + 0.0115), 0.024, -0.062],
-  [0.004, 0.011, 0.013],
-  POLY,
-  {
-    pitch: 0,
-  },
+  [0.005, 0.013, 0.015],
+  RUBBER,
 );
 ar.topRail({ name: 'top rail', z0: UZ0 + 0.004, z1: UZ1 - 0.003 });
 ar.topRail({
@@ -259,8 +259,18 @@ tubeX(ST, 'sleeve pin', [0, 0.012, 0.29], 0.0022, 0.0362, PIN, { sides: 6, ...hi
 
 // ================= Iron sights: flip-up rear peep (hidden by an optic) and front post
 // (part of the gun, stays under an optic), the family's.
-ar.flipRear({ SIGHT_Y, REAR_Z });
+ar.flipRear({ SIGHT_Y, REAR_Z, frame: 'square' });
 ar.flipFront({ SIGHT_Y, FRONT_Z });
+
+// ---- Coyote: the family's receiver and polymer shades become two tans; black stays black.
+const COYOTE = {
+  [REC]: '#7a6649', // receivers, rail teeth
+  [HG]: '#86714f', // handguard, a step lighter
+  [POLY]: '#917b58', // grip, stock
+  [POLY_HI]: '#a08a65', // polymer edges that catch the light
+  [PIN]: '#3e3f42', // pins and screws: dark steel reads on tan
+};
+for (const p of parts) if (COYOTE[p.color]) p.color = COYOTE[p.color];
 
 // ---- Points and mounts
 const model = {

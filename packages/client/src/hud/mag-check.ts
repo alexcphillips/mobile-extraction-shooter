@@ -62,7 +62,7 @@ export class MagCheckReadout {
     if (w && checks > this.checks) {
       this.checks = checks;
       this.show(
-        roundOf(items, loadedAmmo(items, w)),
+        w.loaded ? roundOf(items, w.loaded) : null,
         magLevel(w.mag, weaponStats(items, w, stats).magazine),
         now,
       );

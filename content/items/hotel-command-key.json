@@ -5,9 +5,9 @@
   "shortName": "Command key",
   "type": "key",
   "size": [1, 1],
-  "value": 15000,
+  "value": 82000,
   "weight": 0.03,
-  "rarity": "uncommon",
+  "rarity": "epic",
   "uses": 3,
   "model": {
     "parts": [

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "mp5",
   "name": "MP5-N",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 27400,
   "weight": 2.35,
   "rarity": "common",
-  "ammo": "ammo-9mm",
+  "caliber": "9x19",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 800,

@@ -67,7 +67,7 @@ function pmc(
   skill: EnemySkill = PMC_SKILL,
 ): Character {
   const c = spawnEnemy(state, world, x, 0, z, yaw, { faction: 'pmc', skill });
-  giveWeapon(c, items, 'rifle');
+  giveWeapon(c, items, 'rifle', [], 'round');
   return c;
 }
 
@@ -200,7 +200,7 @@ describe('PMC fighting', () => {
       const state = createState(3);
       const c = pmc(state, world, 0, 0, 0, skill);
       const me = you(state, world, 4, at);
-      giveWeapon(me, items, 'rifle');
+      giveWeapon(me, items, 'rifle', [], 'round');
       const ai = c.ai!;
       ai.awareness = 'searching';
       ai.activity = 'searchScan';
@@ -770,7 +770,7 @@ describe('PMCs against scavs, and their fire (2026-11-08)', () => {
       const nav = new NavGrid(world);
       const state = createState(6);
       const scav = spawnEnemy(state, world, 0, 0, 0, 0, {});
-      giveWeapon(scav, items, 'rifle');
+      giveWeapon(scav, items, 'rifle', [], 'round');
       // Standing 20 m in front of it: a peaceful player in the PMC's case (so only the
       // PMC counts), or a player.
       const other = pmcTarget ? pmc(state, world, 0, -20, 0) : you(state, world, 0, -20);
@@ -839,7 +839,7 @@ describe('players first (2026-11-08)', () => {
       const state = createState(4);
       const p = armed(pmc(state, world, 0, 0, 0));
       const scav = armed(spawnEnemy(state, world, 0, 0, -15, Math.PI, {}));
-      giveWeapon(scav, items, 'rifle');
+      giveWeapon(scav, items, 'rifle', [], 'round');
       run(state, world, nav, 3);
       const watcher = watcherIsPmc ? p : scav;
       const foe = watcherIsPmc ? scav : p;

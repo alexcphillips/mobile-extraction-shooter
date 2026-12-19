@@ -40,7 +40,7 @@ function setup(left = 5) {
   const c = spawnCharacter(state, world, 0, 0);
   equip(c, items, 'rig', createItem(items, 'rig'));
   equip(c, items, 'backpack', createItem(items, 'backpack'));
-  const gun = createWeapon(items, 'smg');
+  const gun = createWeapon(items, 'smg', [], 'round');
   gun.mag = left;
   equip(c, items, 'primary1', gun);
   c.gear.hand = 'primary1';
@@ -57,11 +57,16 @@ function setup(left = 5) {
 }
 
 describe('reloading from loose rounds', () => {
-  it('a new gun holds its own magazine, full, with nothing in the slot; a drum part sets what it holds', () => {
-    const gun = createWeapon(items, 'smg');
+  it('a new gun holds its own magazine, with nothing in the slot; a drum part sets what it holds', () => {
+    // Empty with no round named: a gun has none of its own.
+    const empty = createWeapon(items, 'smg');
+    expect(empty.mag).toBe(0);
+    expect(empty.loaded).toBeUndefined();
+    const gun = createWeapon(items, 'smg', [], 'round');
     // Its own magazine is part of it (ID-10), never in the slot.
     expect(gun.attachments.magazine).toBeNull();
     expect(gun.mag).toBe(20);
+    expect(gun.loaded).toBe('round');
     gun.attachments.magazine = 'smg-drum';
     expect(weaponStats(items, gun, createWeaponStats()).magazine).toBe(50);
   });
@@ -115,7 +120,7 @@ describe('reloading from loose rounds', () => {
     addItem(items, c.gear.pockets, createItem(items, 'ap-round', 30));
     while (addItem(items, c.gear.pockets, createItem(items, 'watch')) === 0);
     reload();
-    expect(gun.loaded).toBeUndefined();
+    expect(gun.loaded).toBe('round');
     expect(gun.mag).toBe(5);
   });
 
@@ -162,7 +167,6 @@ describe('magazine parts', () => {
     expect(act({ type: 'strip', gun: hand }, true)).toBe(true);
     expect(gun.attachments.magazine).toBeNull();
     const bare = createWeapon(items, 'smg');
-    bare.mag = 0;
     expect(sellPrice(items, bare)).toBe(Math.floor(items.get('smg')!.value * 0.5));
   });
 });

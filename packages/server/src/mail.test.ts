@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countOf, createItem, sendMail } from '@mes/shared';
+import { addItem, countOf, createItem, sendMail } from '@mes/shared';
 import { loadItems } from './content';
 import { testEnv } from './test/d1';
 import { TestClient } from './test/client';
@@ -51,6 +51,45 @@ describe('mail', () => {
     expect(kept.error).toBe('invalid');
     me = await client.ok('POST', '/mail/read', { version: me.version, id });
     expect(me.profile.mail![0]!.read).toBe(true);
+  });
+
+  it('mails an item that grew past its spot when the stash is full, and PUT still saves', async () => {
+    const client = new TestClient(testEnv());
+    await client.register();
+    await client.editProfile((p) => {
+      // Every page full of bandages, and a LEDX (1×2) over the first, as saved when it was 1×1.
+      for (const page of p.stash) {
+        page.items = [];
+        for (;;) if (addItem(items, page, createItem(items, 'bandage')) > 0) break;
+      }
+      p.stash[0]!.items.push({ x: 0, y: 0, rotated: false, item: createItem(items, 'ledx') });
+    });
+    const me = await client.ok('GET', '/profile');
+    expect(me.profile.stash.some((g) => countOf(g, 'ledx') > 0)).toBe(false);
+    const sent = me.profile.mail!.at(-1)!;
+    expect(sent.items.map((i) => i.item)).toEqual(['ledx']);
+    // The same message on every read until a write, so the client's copy matches.
+    const again = await client.ok('GET', '/profile');
+    expect(again.profile.mail).toEqual(me.profile.mail);
+    await client.ok('PUT', '/profile', { version: me.version, profile: me.profile });
+  });
+
+  it("dates a migration's Mail by the last save, so reads agree and PUT still saves", async () => {
+    const client = new TestClient(testEnv());
+    await client.register();
+    await client.editProfile((p) => {
+      // Stored before 28 → 29: a loose magazine, which that migration sells through Mail.
+      (p as { formatVersion: number }).formatVersion = 28;
+      p.stash[0]!.items = [
+        { x: 0, y: 0, rotated: false, item: { item: 'm9a3-mag', count: 1 } as never },
+      ];
+    });
+    const me = await client.ok('GET', '/profile');
+    expect(me.profile.mail).toHaveLength(1);
+    await new Promise((r) => setTimeout(r, 5));
+    const again = await client.ok('GET', '/profile');
+    expect(again.profile.mail).toEqual(me.profile.mail);
+    await client.ok('PUT', '/profile', { version: me.version, profile: me.profile });
   });
 
   it('refuses Mail changes through PUT /profile and takes while in a raid', async () => {

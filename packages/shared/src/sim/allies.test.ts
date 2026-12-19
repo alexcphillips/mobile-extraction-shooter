@@ -66,7 +66,7 @@ describe('enemies never hurt each other', () => {
       const e = spawnEnemy(state, world, x!, 0, z!, Math.PI, {
         skill: { ...DEFAULT_SKILL, reaction: 0.2, aimError: 25, aimSettled: 1, holdChance: 0 },
       });
-      giveWeapon(e, items, 'rifle');
+      giveWeapon(e, items, 'rifle', [], 'round');
       return e;
     });
     const nav = new NavGrid(world);

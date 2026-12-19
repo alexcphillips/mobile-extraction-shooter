@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "m416",
   "name": "M416",
   "type": "weapon",
@@ -9,7 +9,7 @@
   "value": 63300,
   "weight": 2.72,
   "rarity": "common",
-  "ammo": "ammo-556x45",
+  "caliber": "5.56x45",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 850,

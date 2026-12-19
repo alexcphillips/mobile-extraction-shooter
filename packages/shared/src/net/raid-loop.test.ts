@@ -143,45 +143,81 @@ describe('RaidLoop', () => {
   it.each([
     ['a third of a second', third],
     ['a whole second', second],
-  ])('moves a player once per input, as their phone predicted, through a stall of %s', (_, gaps) => {
-    const r = raid();
-    enter(r, 'a');
-    const w = r.begin().get('a')!;
-    const me = r.sim.entities.find((e) => e.id === w.you)!;
-    // The phone: from the same start, one movement step per input (sim/predict.ts).
-    const phone = JSON.parse(JSON.stringify(me)) as typeof me;
-    const alone = { ...r.sim, entities: [phone] };
-    const at = new Map<number, { x: number; z: number }>([[0, { x: me.x, z: me.z }]]);
-    // Walking and turning, sprinting a stretch: velocity carries across ticks.
-    const sent = Array.from({ length: 120 }, (_, k) =>
-      input(k + 1, { moveY: 1, moveX: Math.sin(k / 9), yaw: k / 30, sprint: k > 40 && k < 80 }),
-    );
-    for (const i of sent) {
-      predictOwn(alone, phone, i, r.world, items);
-      at.set(i.seed!, { x: phone.x, z: phone.z });
-    }
-    let next = 0;
-    let worst = 0;
-    for (let t = 0; next < sent.length || t < 200; t++) {
-      const due = gaps[t % gaps.length]!;
-      // Each message carries the last four, as the phone sends them (net/raid-link.ts).
-      for (let k = 0; k < due && next < sent.length; k++) {
-        next++;
-        r.receive('a', { t: 'input', i: sent.slice(Math.max(0, next - 4), next) });
+  ])(
+    'moves a player once per input, as their phone predicted, through a stall of %s',
+    (_, gaps) => {
+      const r = raid();
+      enter(r, 'a');
+      const w = r.begin().get('a')!;
+      const me = r.sim.entities.find((e) => e.id === w.you)!;
+      // The phone: from the same start, one movement step per input (sim/predict.ts).
+      const phone = JSON.parse(JSON.stringify(me)) as typeof me;
+      const alone = { ...r.sim, entities: [phone] };
+      const at = new Map<number, { x: number; z: number }>([[0, { x: me.x, z: me.z }]]);
+      // Walking and turning, sprinting a stretch: velocity carries across ticks.
+      const sent = Array.from({ length: 120 }, (_, k) =>
+        input(k + 1, { moveY: 1, moveX: Math.sin(k / 9), yaw: k / 30, sprint: k > 40 && k < 80 }),
+      );
+      for (const i of sent) {
+        predictOwn(alone, phone, i, r.world, items);
+        at.set(i.seed!, { x: phone.x, z: phone.z });
       }
-      const tick = r.tick().get('a')!;
-      const want = at.get(tick.a)!;
-      worst = Math.max(worst, Math.hypot(me.x - want.x, me.z - want.z));
-      if (next >= sent.length && tick.a === sent.length) break;
-    }
-    // Where the server has you is where your phone had you after the last input it used.
-    expect(worst).toBeLessThan(0.01);
-    // The stalls are counted for the admin board (RaidNet); nothing was refused or merged.
-    const seat = (r as unknown as { seats: Map<string, { net: Record<string, number> }> }).seats;
-    const net = seat.get('a')!.net;
-    expect(net.held).toBeGreaterThan(0);
-    expect(net.dropped).toBe(0);
-    expect(net.merged).toBe(0);
+      let next = 0;
+      let worst = 0;
+      for (let t = 0; next < sent.length || t < 200; t++) {
+        const due = gaps[t % gaps.length]!;
+        // Each message carries the last four, as the phone sends them (net/raid-link.ts).
+        for (let k = 0; k < due && next < sent.length; k++) {
+          next++;
+          r.receive('a', { t: 'input', i: sent.slice(Math.max(0, next - 4), next) });
+        }
+        const tick = r.tick().get('a')!;
+        const want = at.get(tick.a)!;
+        worst = Math.max(worst, Math.hypot(me.x - want.x, me.z - want.z));
+        if (next >= sent.length && tick.a === sent.length) break;
+      }
+      // Where the server has you is where your phone had you after the last input it used.
+      expect(worst).toBeLessThan(0.01);
+      // The stalls are counted for the admin board (RaidNet); nothing was refused or merged.
+      const seat = (r as unknown as { seats: Map<string, { net: Record<string, number> }> }).seats;
+      const net = seat.get('a')!.net;
+      expect(net.held).toBeGreaterThan(0);
+      expect(net.dropped).toBe(0);
+      expect(net.merged).toBe(0);
+    },
+  );
+
+  it('applies the cheats the API gave a player (dev server only), and keeps their gear on a death', () => {
+    const r = raid();
+    const cheats = {
+      infiniteHealth: false,
+      infiniteAmmo: true,
+      peaceful: false,
+      infiniteConsumables: false,
+      fast: true,
+      keepGear: true,
+      noEnemies: true,
+    };
+    r.join({ ...joiner('a', 'a'), cheats });
+    r.connection('a', true);
+    enter(r, 'b');
+    const w = r.begin();
+    const at = (id: number) => r.sim.entities.find((e) => e.id === id)!;
+    // Only the sim's own cheats go on the character; only on theirs.
+    expect(at(w.get('a')!.you).admin).toEqual({
+      infiniteHealth: false,
+      infiniteAmmo: true,
+      peaceful: false,
+      infiniteConsumables: false,
+      fast: true,
+    });
+    expect(at(w.get('b')!.you).admin).toBeUndefined();
+    r.receive('a', { t: 'giveUp' });
+    r.receive('b', { t: 'giveUp' });
+    r.tick();
+    const results = r.takeResults();
+    expect(results.find((x) => x.account === 'a')!.end.keepGear).toBe(true);
+    expect(results.find((x) => x.account === 'b')!.end.keepGear).toBeUndefined();
   });
 
   it('puts a player out the moment they die, after the tick that shows it, and is over once no one is in', () => {
@@ -375,7 +411,10 @@ describe('what the raid server takes from a player (C16)', () => {
         {
           ...input(1, { moveX: 5 }),
           yaw: Number.NaN,
-          inventory: [{ type: 'move', from: { owner: { kind: 'nope' } } }, { type: 'unload', gun: { owner: { kind: 'self' }, slot: 'primary1', item: 'rifle' } }],
+          inventory: [
+            { type: 'move', from: { owner: { kind: 'nope' } } },
+            { type: 'unload', gun: { owner: { kind: 'self' }, slot: 'primary1', item: 'rifle' } },
+          ],
           cheat: true,
         } as unknown as PlayerInput,
       ],
@@ -384,7 +423,9 @@ describe('what the raid server takes from a player (C16)', () => {
     const taken = inside(r).inputs[you]!;
     expect(taken.moveX).toBe(1);
     expect(Number.isFinite(me.yaw)).toBe(true);
-    expect(taken.inventory).toEqual([{ type: 'unload', gun: { owner: { kind: 'self' }, slot: 'primary1', item: 'rifle' } }]);
+    expect(taken.inventory).toEqual([
+      { type: 'unload', gun: { owner: { kind: 'self' }, slot: 'primary1', item: 'rifle' } },
+    ]);
     expect('cheat' in taken).toBe(false);
     r.receive('a', { t: 'input', i: [input(2, { yaw: me.yaw + Math.PI * 0.9 })] });
     r.tick();

@@ -1,0 +1,82 @@
+{
+  "formatVersion": 3,
+  "id": "water-heater",
+  "name": "Water heater",
+  "tags": ["industrial", "structure"],
+  "colors": {
+    "tank": "#d6d4cc",
+    "band": "#a9a79e",
+    "pipe": "#9a6a3c",
+    "flue": "#8a8f8f",
+    "gauge": "#f2efe4"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.76, 0.18, 0.76],
+      "color": "band"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.18, 0],
+      "radius": 0.38,
+      "height": 1.9,
+      "sides": 10,
+      "color": "tank",
+      "collide": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.3, 0],
+      "radius": 0.385,
+      "height": 0.06,
+      "sides": 10,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.95, 0],
+      "radius": 0.385,
+      "height": 0.06,
+      "sides": 10,
+      "color": "band",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 2.08, 0],
+      "radius": 0.1,
+      "height": 1.5,
+      "sides": 8,
+      "color": "flue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.21, 2.08, 0],
+      "size": [0.06, 0.32, 0.06],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.21, 2.08, 0],
+      "size": [0.06, 0.32, 0.06],
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.2, 0.39],
+      "radius": 0.06,
+      "height": 0.02,
+      "sides": 8,
+      "color": "gauge",
+      "collide": false,
+      "pitch": 90
+    }
+  ]
+}

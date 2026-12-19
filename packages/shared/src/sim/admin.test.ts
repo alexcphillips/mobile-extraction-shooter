@@ -55,7 +55,7 @@ describe('admin cheats', () => {
     const state = createState(1);
     const c = spawnCharacter(state, world, 0, 0);
     c.admin = { ...OFF, infiniteAmmo: true };
-    const rifle = giveWeapon(c, items, 'rifle');
+    const rifle = giveWeapon(c, items, 'rifle', [], 'round');
     for (let i = 0; i < TICK_RATE; i++)
       step(state, world, items, { [c.id]: input({ fire: true }) });
     expect(rifle.mag).toBe(30);
@@ -75,7 +75,7 @@ describe('admin cheats', () => {
     const state = createState(1);
     const shooter = spawnCharacter(state, world, 0, 4);
     const target = spawnCharacter(state, world, 0, 0);
-    const gun = giveWeapon(shooter, spawner, 'spawner');
+    const gun = giveWeapon(shooter, spawner, 'spawner', [], 'round');
     const eye = 1.6;
     // Level at the target's chest, 4 m in front (yaw 0 faces −z).
     step(state, world, spawner, { [shooter.id]: input({ fire: true, pitch: -0.05 }) });
@@ -90,5 +90,22 @@ describe('admin cheats', () => {
     expect(req!.z).toBeCloseTo(shot.toZ + 0.6, 1);
     expect(req!.y).toBeLessThan(eye + 0.1);
     expect(Math.abs(req!.yaw)).toBeCloseTo(Math.PI, 1);
+  });
+
+  it('fast: moves well over twice as far, loaded or not, and never tires', () => {
+    const ran = (fast: boolean) => {
+      const state = createState(1);
+      const c = spawnCharacter(state, world, 0, 4);
+      if (fast) c.admin = { ...OFF, fast: true };
+      for (let i = 0; i < TICK_RATE; i++)
+        step(state, world, items, { [c.id]: input({ moveY: 1, sprint: true }) });
+      return { dist: 4 - c.z, c };
+    };
+    const slow = ran(false);
+    const fast = ran(true);
+    expect(fast.dist).toBeGreaterThan(slow.dist * 2);
+    expect(slow.c.stamina).toBeLessThan(1);
+    expect(fast.c.stamina).toBeUndefined();
+    expect(fast.c.winded).toBeUndefined();
   });
 });

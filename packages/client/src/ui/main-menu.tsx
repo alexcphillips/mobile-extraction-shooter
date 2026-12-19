@@ -105,7 +105,7 @@ import { MarketPage, type MarketStart } from './market-page';
 import { DeployLoot } from './deploy-loot';
 import { HangarPage } from './hangar-page';
 import { MailPage } from './mail-page';
-import { TopBar, type PageBar, type QuickLink } from './kit';
+import { Menu as DropMenu, MenuItem, TopBar, type PageBar, type QuickLink } from './kit';
 import { hangarLine } from './hangar-text';
 
 /** A raid the menu can start. */
@@ -1216,7 +1216,6 @@ function StashPage({
   const [version, bump] = useReducer((n: number) => n + 1, 0);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category>('all');
-  const [sortOpen, setSortOpen] = useState(false);
   const [sortNote, setSortNote] = useState<string | null>(null);
   // A short message over the stash that goes by itself (quick equip's "Stash full").
   const [toast, setToast] = useState<string | null>(null);
@@ -1308,7 +1307,6 @@ function StashPage({
   };
   /** Sorts the page shown (2026-11-06); refused, it says so and nothing moves. */
   const sort = (by: SortKey): void => {
-    setSortOpen(false);
     const page = stash.profile.stash[Math.max(0, shown)]!;
     inv.select(null);
     if (sortGrid(items, page, by)) {
@@ -1395,38 +1393,27 @@ function StashPage({
   // The bar along the stash's bottom (2026-11-09, the user's call): sort, and sell.
   const foot = (
     <>
-      <span className="stash-sort">
-        <button
-          className={sortOpen ? 'active' : undefined}
-          aria-expanded={sortOpen}
-          onClick={() => setSortOpen(!sortOpen)}
+      <DropMenu button="Sort" up start>
+        {SORTS.map(([by, label]) => (
+          <MenuItem key={by} onPick={() => sort(by)}>
+            {label}
+          </MenuItem>
+        ))}
+        <MenuItem
+          check
+          split
+          checked={settings.current.autoSort}
+          onPick={() => {
+            const on = !settings.current.autoSort;
+            settings.update((x) => {
+              x.autoSort = on;
+            });
+            bump();
+          }}
         >
-          Sort
-        </button>
-        {sortOpen && (
-          <span className="stash-sort-menu" role="menu">
-            {SORTS.map(([by, label]) => (
-              <button key={by} role="menuitem" onClick={() => sort(by)}>
-                {label}
-              </button>
-            ))}
-            <label className="stash-auto-sort" title="Sort every page by type on leaving the stash">
-              <input
-                type="checkbox"
-                checked={settings.current.autoSort}
-                onChange={(e) => {
-                  const on = e.target.checked;
-                  settings.update((s) => {
-                    s.autoSort = on;
-                  });
-                  bump();
-                }}
-              />
-              Auto sort on close
-            </label>
-          </span>
-        )}
-      </span>
+          Auto sort on close
+        </MenuItem>
+      </DropMenu>
       <span className="raid-spacer" />
       {!inv.selling && <button onClick={() => inv.startSelling()}>Sell</button>}
     </>

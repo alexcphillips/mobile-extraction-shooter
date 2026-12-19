@@ -13,6 +13,11 @@
 // Overlaps under 0.005 m² (about 7 × 7 cm: a post's end on a shelf) are left out unless
 // --small: they shimmer at most. Exits 1 if any prefab has a flicker.
 //
+// Glass panes count as thin boxes for their sides only, and a face against a pane's face
+// flickers whichever way the two face: the one behind shows through the glass (a pawn case's
+// felt meeting its front pane, the user's note 2026-12-18). PREFAB_DIR reads another folder
+// (the test's).
+//
 // --fix (only with prefab ids named): of each pair, the face with the smaller area is pulled
 // back 2 mm from the shared plane (its box made 2 mm shorter on that side), too little to
 // change a look or collision, so the larger face is the one drawn. Only the named prefabs'
@@ -23,7 +28,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const DIR = resolve(ROOT, 'content/prefabs');
+const DIR = process.env.PREFAB_DIR ?? resolve(ROOT, 'content/prefabs');
 const EPS = 0.0005; // planes closer than this are one plane
 const MIN_AREA = process.argv.includes('--small') ? 0.0004 : 0.005;
 
@@ -81,6 +86,20 @@ function shapes(id, frame = { x: 0, y: 0, z: 0, yaw: 0 }, slots = {}, path = [],
         sx,
         sy,
         sz,
+        color: colorOf(n.color, colors),
+        path: here,
+        node: n,
+        own,
+        parentYaw,
+      });
+    } else if (n.type === 'glass' && n.size) {
+      // a pane: width along x, height up from its foot, thickness along z
+      out.push({
+        kind: 'glass',
+        ...at,
+        sx: n.size[0],
+        sy: n.size[1],
+        sz: n.thickness ?? 0.02,
         color: colorOf(n.color, colors),
         path: here,
         node: n,
@@ -176,6 +195,7 @@ const ccw = (poly) => {
 
 /** Level faces: tops (up) and bottoms (down), each a footprint at a height. */
 function levelFaces(s) {
+  if (s.kind === 'glass') return []; // a pane's top and bottom are its edges
   if (s.kind === 'box') {
     const poly = ccw(rectPoly(s));
     return [
@@ -191,17 +211,19 @@ function levelFaces(s) {
 
 /** Upright faces of boxes turned by a multiple of 90°: a plane x or z = c, facing + or −. */
 function sideFaces(s) {
-  if (s.kind !== 'box') return [];
+  if (s.kind === 'cyl') return [];
   const turn = (((Math.round(s.yaw) % 360) + 360) % 360) / 90;
   if (!Number.isInteger(turn) || Math.abs(s.yaw - Math.round(s.yaw)) > 1e-6) return [];
   const [hx, hz] = turn % 2 === 0 ? [s.sx / 2, s.sz / 2] : [s.sz / 2, s.sx / 2];
   const span = { y0: s.y, y1: s.y + s.sy };
+  // a pane's edges butt into its frame: only its two broad faces (local ±z) count
+  const broad = s.kind !== 'glass' ? null : turn % 2 === 0 ? 'z' : 'x';
   return [
     { axis: 'x', dir: '+', c: s.x + hx, lo: s.z - hz, hi: s.z + hz, ...span, s },
     { axis: 'x', dir: '-', c: s.x - hx, lo: s.z - hz, hi: s.z + hz, ...span, s },
     { axis: 'z', dir: '+', c: s.z + hz, lo: s.x - hx, hi: s.x + hx, ...span, s },
     { axis: 'z', dir: '-', c: s.z - hz, lo: s.x - hx, hi: s.x + hx, ...span, s },
-  ];
+  ].filter((f) => !broad || f.axis === broad);
 }
 
 const name = (s) => s.path.join(' › ');
@@ -249,14 +271,24 @@ for (const id of only.length ? only : [...prefabs.keys()].sort()) {
   for (let i = 0; i < side.length; i++)
     for (let j = i + 1; j < side.length; j++) {
       const [a, b] = [side[i], side[j]];
-      if (a.s === b.s || a.axis !== b.axis || a.dir !== b.dir || Math.abs(a.c - b.c) > EPS)
-        continue;
-      if (!allColors && a.s.color === b.s.color) continue;
+      const glass = a.s.kind === 'glass' || b.s.kind === 'glass';
+      if (a.s === b.s || a.axis !== b.axis || Math.abs(a.c - b.c) > EPS) continue;
+      // facing each other is a contact, hidden in the solid, but not through glass
+      if (a.dir !== b.dir && !glass) continue;
+      if (a.s.kind === 'glass' && b.s.kind === 'glass') continue;
+      if (!allColors && a.s.color === b.s.color && !glass) continue;
       const w = Math.min(a.hi, b.hi) - Math.max(a.lo, b.lo);
       const h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
       if (w > 0 && h > 0 && w * h > MIN_AREA) {
         const sideArea = (f) => (f.hi - f.lo) * (f.y1 - f.y0);
-        const small = sideArea(a) <= sideArea(b) ? a : b;
+        // against glass, the opaque face is the one pulled back
+        const small = glass
+          ? a.s.kind === 'glass'
+            ? b
+            : a
+          : sideArea(a) <= sideArea(b)
+            ? a
+            : b;
         pull(id, { s: small.s, kind: 'side', dir: small.dir, axis: small.axis });
         found.push(
           `sides at ${a.axis} ${a.c.toFixed(3)} (${a.dir}): ${name(a.s)} × ${name(b.s)} (${(w * h).toFixed(3)} m²)`,

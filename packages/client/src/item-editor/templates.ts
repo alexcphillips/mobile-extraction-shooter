@@ -415,16 +415,22 @@ const RIG_MODEL: ItemModel = {
   ],
 };
 
+/** The first round's caliber in an item list, for a new gun (blankItem). */
+export function firstCaliber(items: ReadonlyMap<string, ItemDef>): string | undefined {
+  for (const d of items.values()) if (d.type === 'ammo') return d.caliber;
+  return undefined;
+}
+
 /** A rig's four 1×2 pouches, as the chest rigs have. */
 const RIG_POUCHES = [0, 1, 2, 3].map((x) => ({ at: [x, 0], size: [1, 2] }));
 
 /**
  * A new item of a type with middling stats to start from (session 18), keys in the order
  * the hand-written files use, then its kind's default sounds and placeholder model. A weapon fires
- * `ammo` (the first ammo item, say).
+ * `caliber` (the first round's, say).
  */
-export function blankItem(kind: ItemKind, id: string, name: string, ammo = ''): ItemDef {
-  const doc = blankStats(kind, id, name, ammo);
+export function blankItem(kind: ItemKind, id: string, name: string, caliber = ''): ItemDef {
+  const doc = blankStats(kind, id, name, caliber);
   const sounds = defaultSounds(doc);
   // A guessed weight and common to start with, after the value as the hand-written files have them.
   const stats = Object.entries(doc).flatMap(([k, v]) =>
@@ -441,7 +447,7 @@ export function blankItem(kind: ItemKind, id: string, name: string, ammo = ''): 
 
 const copyModel = (m: ItemModel): ItemModel => structuredClone(m);
 
-function blankStats(kind: ItemKind, id: string, name: string, ammo: string) {
+function blankStats(kind: ItemKind, id: string, name: string, caliber: string) {
   const common = { formatVersion: ITEM_FORMAT_VERSION as typeof ITEM_FORMAT_VERSION, id, name };
   const type = kind;
   switch (kind) {
@@ -451,7 +457,7 @@ function blankStats(kind: ItemKind, id: string, name: string, ammo: string) {
         type,
         size: [4, 2],
         value: 10_000,
-        ammo,
+        caliber,
         hold: 'rifle',
         fireMode: 'auto',
         rpm: 600,
@@ -617,7 +623,7 @@ const KEPT_ON_RETYPE = ['name', 'shortName', 'size', 'value', 'rarity', 'view', 
  * type's blank stats and default sounds, keeping its name, size, value, rarity, view and
  * model. What only the old type had (a loot category, a gun's stats) is dropped.
  */
-export function retype(def: ItemDef, kind: ItemKind, ammo = ''): ItemDef {
+export function retype(def: ItemDef, kind: ItemKind, caliber = ''): ItemDef {
   const was = def as unknown as Record<string, unknown>;
   // One container kind to another keeps its inside too: only its slot and armor change.
   if (def.type === 'container' && CONTAINER_KINDS.includes(kind)) {
@@ -629,7 +635,7 @@ export function retype(def: ItemDef, kind: ItemKind, ammo = ''): ItemDef {
     else out.rolled ??= [2, 1];
     return out as unknown as ItemDef;
   }
-  const out = blankItem(kind, def.id, def.name, ammo) as unknown as Record<string, unknown>;
+  const out = blankItem(kind, def.id, def.name, caliber) as unknown as Record<string, unknown>;
   for (const k of KEPT_ON_RETYPE) if (was[k] !== undefined) out[k] = was[k];
   return out as unknown as ItemDef;
 }

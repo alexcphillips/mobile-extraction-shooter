@@ -12,7 +12,7 @@ import {
 } from '@mes/shared';
 import { itemContentProblem } from '../content';
 import { storageRisks } from './risk';
-import { blankItem, kindOf, retype, type ItemKind } from './templates';
+import { blankItem, firstCaliber, kindOf, retype, type ItemKind } from './templates';
 
 /** A rig's or backpack's cells (bagCells), or null for anything else or one not valid yet. */
 function cellsOf(doc: Doc): number | null {
@@ -213,8 +213,7 @@ export class ItemEditor {
     if (file === undefined) return;
     const def = JSON.parse(file) as ItemDef;
     if (kindOf(def) === kind) return;
-    const ammo = [...this.state.items.values()].find((d) => d.type === 'ammo')?.id;
-    const next = retype(def, kind, ammo) as unknown as Doc;
+    const next = retype(def, kind, firstCaliber(this.state.items)) as unknown as Doc;
     this.edit((doc) => {
       for (const k of Object.keys(doc)) delete doc[k];
       Object.assign(doc, next);
@@ -229,8 +228,7 @@ export class ItemEditor {
     if (source !== undefined) {
       doc = { ...(JSON.parse(source) as Doc), id, name };
     } else {
-      const ammo = [...this.state.items.values()].find((d) => d.type === 'ammo')?.id;
-      doc = blankItem(kind, id, name, ammo) as unknown as Doc;
+      doc = blankItem(kind, id, name, firstCaliber(this.state.items)) as unknown as Doc;
       fillRarity(null, doc);
     }
     this.push();

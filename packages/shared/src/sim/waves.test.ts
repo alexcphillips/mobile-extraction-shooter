@@ -47,7 +47,7 @@ const enemyType = (id: string, faction: EnemyDef['faction']): EnemyDef => ({
 const kit: LoadoutDef = {
   formatVersion: 2,
   id: 'kit',
-  weapons: [{ weight: 1, item: 'rifle' }],
+  weapons: [{ weight: 1, item: 'rifle', ammo: [{ weight: 1, item: 'round' }] }],
 
   spares: {
     auto: [30, 30],

@@ -86,7 +86,7 @@ const CREW: EnemySkill = {
 
 function captain(state: SimState, world: CollisionWorld, x = 12, z = 12): Character {
   const c = spawnEnemy(state, world, x, 0, z, Math.PI, { faction: 'boss', skill: CAPTAIN });
-  giveWeapon(c, items, 'rifle');
+  giveWeapon(c, items, 'rifle', [], 'round');
   c.ai!.ground = [...GROUND];
   return c;
 }
@@ -132,11 +132,11 @@ describe('the Captain and his crew stay aboard', () => {
     joinSquad(cap, cap.id, 0);
     joinSquad(mate, cap.id, 1);
     for (const c of [cap, mate]) {
-      giveWeapon(c, items, 'rifle');
+      giveWeapon(c, items, 'rifle', [], 'round');
       c.ai!.ground = [0, 0, 16, 0, 16, 16, 0, 16];
     }
     const me = you(state, world, 28, 8);
-    giveWeapon(me, items, 'rifle');
+    giveWeapon(me, items, 'rifle', [], 'round');
     const fire = {
       moveX: 0,
       moveY: 0,
@@ -179,7 +179,7 @@ describe('the Captain (PT-16)', () => {
     const kit: LoadoutDef = {
       formatVersion: 2,
       id: 'kit',
-      weapons: [{ weight: 1, item: 'rifle' }],
+      weapons: [{ weight: 1, item: 'rifle', ammo: [{ weight: 1, item: 'round' }] }],
 
       spares: {
         auto: [30, 30],
@@ -347,7 +347,7 @@ describe('the Captain (PT-16)', () => {
       [10, 12],
     ].map(([x, z]) => {
       const c = spawnEnemy(state, world, x!, 0, z!, Math.PI, { faction: 'boss', skill: CREW });
-      giveWeapon(c, items, 'rifle');
+      giveWeapon(c, items, 'rifle', [], 'round');
       c.ai!.ground = [...GROUND];
       return c;
     });

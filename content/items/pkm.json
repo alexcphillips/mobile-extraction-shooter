@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "pkm",
   "name": "PKM",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 127400,
   "weight": 8.2,
   "rarity": "common",
-  "ammo": "ammo-762x54r",
+  "caliber": "7.62x54R",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 650,

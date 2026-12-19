@@ -7,7 +7,8 @@
     "tables": {
       "fridge-food": 1,
       "groceries": 0.7,
-      "household": 0.4
+      "household": 0.4,
+      "mythic-household": 0.003
     },
     "each": true
   }

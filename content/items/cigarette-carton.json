@@ -1,136 +1,136 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "cigarette-carton",
   "name": "Cigarette pack",
-  "shortName": "Cigarettes",
-  "type": "loot",
+  "shortName": "Cigs",
   "size": [1, 1],
   "value": 3000,
   "weight": 0.3,
   "rarity": "uncommon",
+  "type": "loot",
   "category": "Household",
   "model": {
     "parts": [
       {
         "type": "box",
+        "pos": [0, 0.036, 0],
+        "color": "#e6e0d3",
         "name": "body",
         "group": "pack",
-        "pos": [0, 0.036, 0],
-        "size": [0.055, 0.072, 0.022],
-        "color": "#e6e0d3"
+        "size": [0.055, 0.072, 0.022]
       },
       {
         "type": "box",
+        "pos": [0, 0.0807, 0.0198],
+        "pitch": 100,
+        "color": "#b8241c",
         "name": "lid",
         "group": "pack",
-        "pos": [0, 0.0807, 0.0198],
-        "size": [0.0555, 0.016, 0.0225],
-        "color": "#b8241c",
-        "pitch": 100
+        "size": [0.0555, 0.016, 0.0225]
       },
       {
         "type": "box",
+        "pos": [0, 0.0745, 0.001],
+        "color": "#c9ccd0",
         "name": "foil",
         "group": "cigarettes",
-        "pos": [0, 0.0745, 0.001],
-        "size": [0.05, 0.005, 0.018],
-        "color": "#c9ccd0"
+        "size": [0.05, 0.005, 0.018]
       },
       {
         "type": "cylinder",
-        "name": "filter",
-        "group": "cigarettes",
         "pos": [-0.016, 0.078, 0.001],
+        "color": "#c98a4b",
+        "name": "filter",
+        "group": "cigarettes",
         "radius": 0.0039,
         "height": 0.012,
-        "sides": 6,
-        "color": "#c98a4b"
+        "sides": 6
       },
       {
         "type": "cylinder",
-        "name": "filter",
-        "group": "cigarettes",
         "pos": [0, 0.078, 0.001],
+        "color": "#c98a4b",
+        "name": "filter",
+        "group": "cigarettes",
         "radius": 0.0039,
         "height": 0.012,
-        "sides": 6,
-        "color": "#c98a4b"
+        "sides": 6
       },
       {
         "type": "cylinder",
+        "pos": [0.016, 0.078, 0.001],
+        "color": "#c98a4b",
         "name": "filter",
         "group": "cigarettes",
-        "pos": [0.016, 0.078, 0.001],
         "radius": 0.0039,
         "height": 0.012,
-        "sides": 6,
-        "color": "#c98a4b"
+        "sides": 6
       },
       {
         "type": "box",
+        "pos": [0, 0.062, -0.0118],
+        "color": "#b8241c",
         "name": "band",
         "group": "print",
-        "pos": [0, 0.062, -0.0118],
-        "size": [0.0556, 0.016, 0.002],
-        "color": "#b8241c"
+        "size": [0.0556, 0.016, 0.002]
       },
       {
         "type": "box",
-        "name": "chevron",
-        "group": "print",
         "pos": [-0.0115, 0.044, -0.0118],
-        "size": [0.028, 0.012, 0.002],
+        "roll": 30,
         "color": "#b8241c",
-        "roll": 30
-      },
-      {
-        "type": "box",
         "name": "chevron",
         "group": "print",
-        "pos": [0.0115, 0.044, -0.012],
-        "size": [0.028, 0.012, 0.002],
-        "color": "#b8241c",
-        "roll": -30
+        "size": [0.028, 0.012, 0.002]
       },
       {
         "type": "box",
+        "pos": [0.0115, 0.044, -0.012],
+        "roll": -30,
+        "color": "#b8241c",
+        "name": "chevron",
+        "group": "print",
+        "size": [0.028, 0.012, 0.002]
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0325, -0.012],
+        "color": "#c8a24b",
         "name": "crest",
         "group": "print",
-        "pos": [0, 0.0325, -0.012],
-        "size": [0.012, 0.012, 0.002],
-        "color": "#c8a24b"
+        "size": [0.012, 0.012, 0.002]
       },
       {
         "type": "box",
+        "pos": [0, 0.022, -0.012],
+        "color": "#2b2d2f",
         "name": "name",
         "group": "print",
-        "pos": [0, 0.022, -0.012],
-        "size": [0.036, 0.005, 0.002],
-        "color": "#2b2d2f"
+        "size": [0.036, 0.005, 0.002]
       },
       {
         "type": "box",
+        "pos": [0, 0.0095, -0.0118],
+        "color": "#f4f1e8",
         "name": "warning",
         "group": "print",
-        "pos": [0, 0.0095, -0.0118],
-        "size": [0.05, 0.014, 0.002],
-        "color": "#f4f1e8"
+        "size": [0.05, 0.014, 0.002]
       },
       {
         "type": "box",
+        "pos": [0, 0.0095, -0.0132],
+        "color": "#1d1f21",
         "name": "warning text",
         "group": "print",
-        "pos": [0, 0.0095, -0.0132],
-        "size": [0.04, 0.005, 0.001],
-        "color": "#1d1f21"
+        "size": [0.04, 0.005, 0.001]
       },
       {
         "type": "box",
+        "pos": [-0.0283, 0.066, 0],
+        "color": "#5c9a4a",
         "name": "tax stamp",
         "group": "print",
-        "pos": [-0.0283, 0.066, 0],
-        "size": [0.002, 0.018, 0.014],
-        "color": "#5c9a4a"
+        "size": [0.002, 0.018, 0.014]
       }
     ]
   }

@@ -1,14 +1,15 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "standard-ar-grip",
   "name": "Standard AR grip",
-  "shortName": "Standard",
-  "type": "attachment",
+  "shortName": "S AR grip",
   "size": [1, 1],
   "value": 3000,
   "weight": 0.08,
   "rarity": "common",
+  "type": "attachment",
   "slot": "grip",
+  "weapons": ["g3", "m250"],
   "platforms": ["ar15"],
   "mods": {
     "recoilUp": -6,
@@ -21,41 +22,40 @@
       {
         "type": "box",
         "pos": [0, -0.04294, 0.01573],
-        "size": [0.029, 0.084, 0.034],
-        "color": "#1d1f21",
         "pitch": -22,
+        "color": "#1d1f21",
         "name": "grip",
-        "group": "grip"
+        "group": "grip",
+        "size": [0.029, 0.084, 0.034]
       },
       {
         "type": "box",
         "pos": [-0.0149, -0.04176, 0.01418],
-        "size": [0.0008, 0.04872, 0.02108],
-        "color": "#141516",
         "pitch": -22,
+        "color": "#141516",
         "name": "texture panel",
-        "group": "grip"
+        "group": "grip",
+        "size": [0.0008, 0.04872, 0.02108]
       },
       {
         "type": "box",
         "pos": [0.0149, -0.04176, 0.01418],
-        "size": [0.0008, 0.04872, 0.02108],
-        "color": "#141516",
         "pitch": -22,
+        "color": "#141516",
         "name": "texture panel",
-        "group": "grip"
+        "group": "grip",
+        "size": [0.0008, 0.04872, 0.02108]
       },
       {
         "type": "box",
         "pos": [0, -0.08374, 0.03222],
-        "size": [0.032, 0.004, 0.037],
-        "color": "#2b2d2f",
         "pitch": -22,
+        "color": "#2b2d2f",
         "name": "base plate",
-        "group": "grip"
+        "group": "grip",
+        "size": [0.032, 0.004, 0.037]
       }
     ],
     "grip": [0, -0.03671, 0.01322]
-  },
-  "weapons": ["g3", "m250"]
+  }
 }

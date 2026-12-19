@@ -1,0 +1,55 @@
+{
+  "formatVersion": 3,
+  "id": "jacket-rail-army",
+  "name": "Rail of crew jackets",
+  "tags": ["military"],
+  "colors": {
+    "steel": "#5e6359"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.85, 0, 0],
+      "size": [0.06, 1.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 0, 0],
+      "size": [0.08, 0.04, 0.5],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0, 0],
+      "size": [0.06, 1.8, 0.06],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.85, 0, 0],
+      "size": [0.08, 0.04, 0.5],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.75, 0],
+      "size": [1.7, 0.04, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "prefab",
+      "prefab": "guard-jacket",
+      "pos": [-0.42, 1.73, 0.03]
+    },
+    {
+      "type": "prefab",
+      "prefab": "guard-jacket",
+      "pos": [0.42, 1.73, 0.03]
+    }
+  ]
+}

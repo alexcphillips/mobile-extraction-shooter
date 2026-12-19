@@ -33,7 +33,7 @@ function makeWorld(half = 60, boxes: BoxDef[] = []): CollisionWorld {
 }
 
 function arm(c: Character): void {
-  giveWeapon(c, items, 'rifle');
+  giveWeapon(c, items, 'rifle', [], 'round');
   stow(c, items, { item: 'round', count: 300 });
 }
 
@@ -159,7 +159,7 @@ describe('factions', () => {
       const nav = new NavGrid(world);
       const enemy = spawnEnemy(state, world, 0, 0, 0, 0, { skill: DEFAULT_SKILL });
       const player = spawnCharacter(state, world, 0, 120);
-      giveWeapon(player, items, 'rifle');
+      giveWeapon(player, items, 'rifle', [], 'round');
       step(
         state,
         world,

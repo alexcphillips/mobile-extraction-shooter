@@ -1,0 +1,52 @@
+{
+  "formatVersion": 14,
+  "id": "decon-booth-key",
+  "name": "Decon point booth key",
+  "shortName": "Booth key",
+  "type": "key",
+  "size": [1, 1],
+  "value": 32000,
+  "weight": 0.03,
+  "rarity": "rare",
+  "uses": 3,
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0, 0.045],
+        "size": [0.045, 0.008, 0.04],
+        "color": "#c9a640"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0, 0.045],
+        "size": [0.018, 0.01, 0.016],
+        "color": "#2a2a28"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0, -0.025],
+        "size": [0.01, 0.008, 0.07],
+        "color": "#b9b4a6"
+      },
+      {
+        "type": "box",
+        "pos": [0.007, 0, -0.05],
+        "size": [0.016, 0.008, 0.012],
+        "color": "#b9b4a6"
+      },
+      {
+        "type": "box",
+        "pos": [0.006, 0, -0.032],
+        "size": [0.012, 0.008, 0.01],
+        "color": "#b9b4a6"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0, 0.082],
+        "size": [0.06, 0.004, 0.035],
+        "color": "#e2c23a"
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "mp-133",
   "name": "MP-133",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 13200,
   "weight": 3,
   "rarity": "common",
-  "ammo": "buckshot",
+  "caliber": "12g",
   "hold": "rifle",
   "fireMode": "semi",
   "rpm": 70,

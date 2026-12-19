@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "akm",
   "name": "AKM",
   "type": "weapon",
@@ -9,7 +9,7 @@
   "value": 40500,
   "weight": 3.1,
   "rarity": "common",
-  "ammo": "ammo-762x39",
+  "caliber": "7.62x39",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 600,

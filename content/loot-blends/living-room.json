@@ -7,7 +7,8 @@
     "tables": {
       "household": 1,
       "electronics": 0.5,
-      "documents": 0.4
+      "documents": 0.4,
+      "mythic-household": 0.003
     },
     "each": true
   }

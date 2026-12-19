@@ -1,18 +1,18 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "vector-mk3-foregrip",
   "name": "Vector MK3 foregrip",
-  "shortName": "MK3",
-  "type": "attachment",
+  "shortName": "Vec MK3",
   "size": [1, 1],
   "value": 6000,
   "weight": 0.13,
   "rarity": "common",
+  "type": "attachment",
   "slot": "foregrip",
   "mods": {
-    "stability": 6,
     "recoilUp": -9,
     "recoilSide": 3,
+    "stability": 6,
     "handling": -3
   },
   "model": {
@@ -20,46 +20,46 @@
       {
         "type": "slab",
         "pos": [0, -0.003, 0],
-        "size": [0.018, 0.006, 0.036],
         "color": "#1d1f21",
-        "corners": [0.0015, 0.0015, 0.0015, 0.0015],
-        "segments": 1,
         "name": "rail clamp",
-        "group": "clamp"
+        "group": "clamp",
+        "size": [0.018, 0.006, 0.036],
+        "corners": [0.0015, 0.0015, 0.0015, 0.0015],
+        "segments": 1
       },
       {
         "type": "box",
         "pos": [0.0094, -0.00375, 0],
-        "size": [0.002, 0.0035, 0.01],
         "color": "#8d8f91",
         "name": "clamp screw",
-        "group": "clamp"
+        "group": "clamp",
+        "size": [0.002, 0.0035, 0.01]
       },
       {
         "type": "cylinder",
         "pos": [0, -0.0353, -0.0062],
+        "yaw": 22.5,
+        "pitch": 12,
+        "color": "#b49a6c",
+        "name": "grip",
+        "group": "grip",
         "radius": 0.0105,
         "radiusTop": 0.0118,
         "height": 0.06,
-        "color": "#b49a6c",
-        "sides": 8,
-        "yaw": 22.5,
-        "name": "grip",
-        "group": "grip",
-        "pitch": 12
+        "sides": 8
       },
       {
         "type": "cylinder",
         "pos": [0, -0.0676, -0.0131],
+        "yaw": 22.5,
+        "pitch": 12,
+        "color": "#a08c64",
+        "name": "bulb",
+        "group": "grip",
         "radius": 0.0135,
         "radiusTop": 0.0135,
         "height": 0.01,
-        "color": "#a08c64",
-        "sides": 8,
-        "yaw": 22.5,
-        "name": "bulb",
-        "group": "grip",
-        "pitch": 12
+        "sides": 8
       }
     ],
     "support": [0, -0.035, -0.006]

@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "m250",
   "name": "M250",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 141900,
   "weight": 6.2,
   "rarity": "common",
-  "ammo": "ammo-68x51-fmj",
+  "caliber": "6.8x51",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 550,

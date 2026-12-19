@@ -7,7 +7,8 @@
     "tables": {
       "medical-loot": 1,
       "medical": 0.5,
-      "household": 0.4
+      "household": 0.4,
+      "mythic-medical": 0.01
     },
     "each": true
   }

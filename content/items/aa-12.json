@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "aa-12",
   "name": "AA-12",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 128500,
   "weight": 5.1,
   "rarity": "common",
-  "ammo": "buckshot",
+  "caliber": "12g",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 330,

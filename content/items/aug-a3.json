@@ -1,5 +1,5 @@
 {
-  "formatVersion": 14,
+  "formatVersion": 17,
   "id": "aug-a3",
   "name": "AUG A3",
   "type": "weapon",
@@ -8,7 +8,7 @@
   "value": 60900,
   "weight": 3.35,
   "rarity": "common",
-  "ammo": "ammo-556x45",
+  "caliber": "5.56x45",
   "hold": "rifle",
   "fireMode": "auto",
   "rpm": 715,

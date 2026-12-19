@@ -164,12 +164,10 @@ function roundFor(
   def: WeaponDef,
   reloads: number,
 ): GunPick | null {
-  const round = roundOf(items, def.ammo);
-  if (!round || round.type !== 'ammo') return null;
   const caliber = caliberOf(items, def);
   const mag = weaponStats(items, gun, stats).magazine;
   const need = mag * (1 + reloads);
-  const loaded = loadedAmmo(items, gun);
+  const loaded = loadedAmmo(gun);
   let top: AmmoDef | null = null;
   const seen = new Set<string>();
   const consider = (id: string): void => {
@@ -181,7 +179,7 @@ function roundFor(
     if (have < need) return;
     if (!top || better([a.level, a.damage], a.name, [top.level, top.damage], top.name)) top = a;
   };
-  consider(loaded);
+  if (loaded !== null) consider(loaded);
   for (const it of poolItems(p)) consider(it.item);
   return top ? { gun, round: top, need } : null;
 }
@@ -221,14 +219,12 @@ function equipGun(
   carry: Item[],
 ) {
   const gun = takeOut(p, pick.gun) as WeaponState;
-  const def = itemDef(items, gun.item) as WeaponDef;
   const reloads = reloadsFor(slot);
-  const old = loadedAmmo(items, gun);
+  const old = loadedAmmo(gun);
   if (old !== pick.round.id) {
-    if (gun.mag > 0) p.loose.push({ item: old, count: gun.mag });
+    if (old !== null && gun.mag > 0) p.loose.push({ item: old, count: gun.mag });
     gun.mag = 0;
-    if (pick.round.id === def.ammo) delete gun.loaded;
-    else gun.loaded = pick.round.id;
+    gun.loaded = pick.round.id;
   }
   const mag = weaponStats(items, gun, stats).magazine;
   for (const r of takeRounds(p, pick.round.id, mag - gun.mag)) gun.mag += r.count;

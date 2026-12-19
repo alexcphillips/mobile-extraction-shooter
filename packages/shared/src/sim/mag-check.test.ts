@@ -36,7 +36,7 @@ function setup(left = 5) {
   const state = createState(1);
   const c = spawnCharacter(state, world, 0, 0);
   equip(c, items, 'rig', createItem(items, 'rig'));
-  const gun = createWeapon(items, 'smg');
+  const gun = createWeapon(items, 'smg', [], 'round');
   gun.mag = left;
   equip(c, items, 'primary1', gun);
   c.gear.hand = 'primary1';
