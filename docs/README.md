@@ -74,7 +74,8 @@ Each feature doc gets written in its own session: read the code for that feature
 - ☐ **editors**: map, item, loot, quest, sound editors, layout board
 - ☐ **content-pipeline**: formats, schemas, compile, bundling
 - ☐ **maps/<map>**: one per playable map, covering its layout intent and areas
-  - ◐ [maps/port](features/maps/port.md): the six-party harbor map, built from the user's reference image
+  - ◐ [maps/port](features/maps/port.md): the six-party harbor map, built from the user's reference image (frozen)
+  - ☑ [maps/port-lessons](features/maps/port-lessons.md): what Port taught, good and bad, as rules for the maps after it
   - ◐ [maps/calder](features/maps/calder.md): the five-party city map beside Port, an abandoned evacuation point in a business district (planned, not built)
 
 ## Other docs (older format, to be trimmed)

@@ -190,6 +190,7 @@ export { oneOfPicks, rollEnemySpawns } from './sim/spawn-roll';
 export { mapItemRates, markerRolls, tablePicks, type MarkerRolls } from './loot-rates';
 export {
   SCAV_WAVES,
+  spawnRequested,
   startEnemies,
   updateWaves,
   type EnemyContent,
@@ -767,7 +768,9 @@ export {
   type PrefabLookup,
   type Shape,
   type ModelShape,
+  type TerrainPaint,
   shapeExtent,
+  terrainPaint,
 } from './content/compile';
 export { convexHull, loftPieces, loftRing, type P3 } from './content/hull';
 export { wallPieces, type WallOpening, type WallPiece } from './content/walls';
@@ -796,6 +799,7 @@ export {
   PROFILE,
   PROFILE_FORMAT,
   PROFILE_FORMAT_VERSION,
+  nameOwnRounds,
   unfitOwnMagazines,
   checkGear,
   checkProfile,
@@ -1018,6 +1022,7 @@ export {
   GRACE_TICKS,
   type RaidCheckpoint,
   type RaidContent,
+  type RaidCheats,
   type RaidJoiner,
   type RaidWelcome,
   type RaidTick,
@@ -1197,6 +1202,7 @@ export {
   mailWaiting,
   readMail,
   sendMail,
+  mailSpill,
   takeMail,
   type MailTaken,
   type MailTakeResponse,

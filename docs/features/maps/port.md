@@ -1,5 +1,7 @@
 # Port Sterling
 
+**Frozen** *(the user's call)*: no more edits, no map gates or map tests. It stays playable until the next port map is done, then it's deleted. What it taught, good and bad, is in [port-lessons.md](port-lessons.md); this doc stays as the record of its rules until then.
+
 A working harbor that's emptied out, and the big extraction map: room for six parties without fights at the spawns. The layout is the user's reference image, an aerial of a port, built as it is: its places, buildings, roads, concrete lots, grass and coast.
 
 ## Rules
@@ -369,7 +371,7 @@ A working harbor that's emptied out, and the big extraction map: room for six pa
   - **Workshop:** three bays opening into each other, each with a big door north. The lean-to's rooms open into one another with their doors staggered, so no line runs its length, and there are outside doors at both ends and in the middle: a covered back route. The control room sits on the lean-to's roof, up a stair against the heavy bay's south wall that the AI follows. It's glazed into the bays and has doors onto the roof both ways. The roof is a long perch over the Back Lane and the ring road, seen from both. Roof plant breaks up its length, and its windows look into the bays. The dispatch annex stands out into the yard at the north-west corner: two storeys, with doors to the yard and into the machine bay, and windows over the yard and the avenue upstairs. It has an inside stair and an outside one. The fabrication bay has a breach in its east wall, onto the alley by the car park.
   - **The forecourt is a works apron** (`scripts/port-works-grounds.mjs`). Each bay door keeps a truck's lane clear to the avenue, and the annex keeps its door and outside stair clear; the dressing stands between the lanes: the scrap skip, cable drums, a car on stands. A flatbed of plate is dropped at the kerb in the avenue's south lane, the north lane left open, so the apron has eye-height cover off the road and a counter-position on the avenue's line.
   - **Every raised floor and roof is under 3.3 m**, so any edge is a drop you can take without a leg injury.
-  - **Dressing serves the play.** Each big door has cover just inside it, every store has an island of shelving to circle, and the mezzanine's shelf rows alternate sides so no line runs its length. Doorways, stair feet and the pallet gate stay clear for the AI. The only loot containers are the furniture that was there before (filing cabinets, tool chests). The planned loot and quest spots wait for the loot pass (roadmap PT-13).
+  - **Dressing serves the play.** Each big door has cover just inside it, every store has an island of shelving to circle, and the mezzanine's shelf rows alternate sides so no line runs its length. Doorways, stair feet and the pallet gate stay clear for the AI. The only loot containers are the furniture that was there before (filing cabinets, tool chests).
   - **Each workshop bay has its own fight** *(the user's call: the bays read empty, with no tactical depth)*. In the machine shop, rows of machines make aisles with staggered gaps, each aisle broken partway down. A steel-bar tool crib in its corner joins the stores room to the bay. In the heavy bay, a storage platform over the north entrance is walked under, with a pocket of stock beneath and cover on top. A stair along the wall leads up (the AI follows), and a drop gap leads down. The truck sits in the middle, with engines and a bench island round it. Fabrication has welding benches on the east wall (no welding screens: the user's call). Stock racks you see between divide it into lanes, with plate stacks and tables as waist cover. Solid stacks inside the heavy bay face the openings from both side bays, so no line runs the building's length. Machines and fittings are real props (props.md → Workshop kit), never plain boxes.
   - **Oil store:** a working oil store, not a plain box *(the user's call)*. It has a gabled red roof, with the storeman's office in its east end. The office has an issue hatch onto the garage's alley and a hatch window into the store, so both are peeks. The store holds the lube tank bank, drum racks, spill pallets and totes. A locked steel-bar flammables cage stands in one corner: you see through it but can't walk in. A goods door opens south onto a canopied drum bay, and its lane to the door stays clear. The bay, the waste-oil tank's bund, a forklift and a skip give cover in the open strip toward the rail yard.
   - **The Storage Sheds are their own place, not more rack halls** (`scripts/port-sheds.mjs`; *the user's call: the port already has rack halls*). Their loot leans to trade goods: valuables in bond, and a ship's supplies.
@@ -475,7 +477,7 @@ A working harbor that's emptied out, and the big extraction map: room for six pa
 | Middle | Dorms | workers' belongings: `household`, `fridge-food`, `medical`, `craftwork` | low to mid; a medium spread, heavy only by the number of spots across a big place *(the user's call)* |
 | Middle | Truck Yard | tally sheds and weighbridge: the clerks' things, `depot-mechanic`, now and then `documents`; canteen `till`, `fridge-food` | low, medium |
 | Middle | Lockup court | the smugglers' stash: `contraband`, `weapons`, `high-value`; the other lockups a rummage | high, light |
-| Middle | Maintenance Facility | vehicle parts, `electrical`; spots as roadmap PT-13 | mid, medium; the foreman's office high |
+| Middle | Maintenance Facility | vehicle parts, `electrical` | mid, medium; the foreman's office high |
 | Middle | Back Lane | welding shop `industrial`, tire shop `depot-mechanic`, Smokehouse `ships-provisions` | low, light |
 | South | Ferry Terminal | passengers' things: luggage, `documents`, `computer-parts-highend`; harbor master and board room `intel` | mid to high, heavy |
 | South | Dockers' Club | the bars' bottles `bar`, `ships-provisions` in the cellar, `household` | mid, medium |
@@ -502,8 +504,3 @@ A working harbor that's emptied out, and the big extraction map: room for six pa
 - Code: `scripts/gen-port.mjs` builds the whole map from its traced tables: the land's outline, the places' buildings and lots, the roads, the woods, the spawns and the extractions.
 - Content: `content/maps/port.json`, `content/raids/port.json` (dev only, tagged test).
 - Tools: `node scripts/map-report.mjs port`, `node scripts/map-overlaps.mjs port` (the generator runs the overlap, voids and fake-cover checks itself).
-
-## Open questions
-
-- **Spawns are out while the layout is being edited** *(the user's call)*. They come back once it settles: placed by the six-party and hard-cover rules above, with sight-line checks between neighbors and clear of the places, the substation included. The PMCs then move to the unused ones (Enemies, above).
-- The map's real name (it's "Port" for now).

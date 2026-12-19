@@ -43,18 +43,28 @@ const nonNegativeNumber = finite.refine((n) => n >= 0, 'must be 0 or more');
  * What a loot container is filled from (2026-11-02): loot tables by weight, and a weight
  * for nothing at all. Picked once for the whole container (so a fridge is all food or all
  * parts), or with `each`, once for every item (a mix in one fridge); the number of items is
- * the rolls of a table picked by weight. The weights needn't add up to anything.
+ * the rolls of a table picked by weight, or the mix's own `rolls`. The weights needn't add up
+ * to anything.
  */
 export const lootMixSchema = z
   .strictObject({
     tables: z.record(idSchema, positive),
     empty: positive.optional(),
     each: z.literal(true).optional(),
+    /** With `each`: how many picks, [min, max], in place of the picked table's rolls. */
+    rolls: z
+      .tuple([z.int().min(0), z.int().min(0)])
+      .refine(([min, max]) => min <= max, 'min must not be above max')
+      .optional(),
   })
   .refine(
     (m) => Object.keys(m.tables).length > 0 || m.empty !== undefined,
     'a loot mix needs a table or an empty weight',
-  );
+  )
+  .refine((m) => m.rolls === undefined || m.each, {
+    message: "a mix's rolls go with each",
+    path: ['rolls'],
+  });
 export type LootMix = z.infer<typeof lootMixSchema>;
 
 /**
@@ -544,6 +554,11 @@ const lootSpawnSchema = z
      * than one, and a placed prefab's `lootGroup` puts all its spots in a group as one.
      */
     oneOf: idSchema.optional(),
+    /**
+     * A prefab's spot that every copy keeps as the prefab has it: a placement's `spotLoot`
+     * doesn't re-theme it and its `lootGroup` doesn't take it in (a reception desk's key).
+     */
+    keep: z.literal(true).optional(),
   })
   .refine((m) => (m.lootTable === undefined) !== (m.mix === undefined), {
     message: 'a loot spawn has a lootTable or a mix, not both',
@@ -831,6 +846,24 @@ const terrainSchema = z
     color: hexColorSchema,
     /** The ground too steep to walk (over `MOVEMENT.maxSlope`); DEFAULT_CLIFF_COLOR if unset. */
     cliffColor: hexColorSchema.optional(),
+    /**
+     * The ground painted cell by cell (HB-1): grass, rough grass, worn dirt, gravel, sand, so
+     * flat-colored terrain shows its shape. `cells` is a row of characters per row of cells
+     * (along +z), one per cell (along +x), each a base-36 digit indexing `colors`. Cells too
+     * steep to walk stay `cliffColor`. Left out, every cell is `color`. Optional, so still
+     * format 4.
+     */
+    ground: z
+      .strictObject({
+        colors: z.array(hexColorSchema).min(1).max(36),
+        cells: z.array(z.string()),
+      })
+      .optional(),
+    /**
+     * How strongly slopes shade, 1 (as everything else) to 4: a face's tilt is multiplied by
+     * it for its light only, so a walkable bank reads at eye level (HB-1). Optional, format 4.
+     */
+    relief: finite.refine((n) => n >= 1 && n <= 4, 'must be in [1, 4]').optional(),
   })
   .refine((t) => t.heights.every((row) => row.length === t.heights[0]!.length), {
     message: 'every row of heights must be the same length',
@@ -842,6 +875,23 @@ const terrainSchema = z
         ([i, j]) => i >= 0 && j >= 0 && i < t.heights[0]!.length - 1 && j < t.heights.length - 1,
       ),
     { message: 'every hole must be a cell of the terrain', path: ['holes'] },
+  )
+  .refine(
+    (t) =>
+      !t.ground ||
+      (t.ground.cells.length === t.heights.length - 1 &&
+        t.ground.cells.every(
+          (row) =>
+            row.length === t.heights[0]!.length - 1 &&
+            [...row].every((c) => {
+              const k = parseInt(c, 36);
+              return k >= 0 && k < t.ground!.colors.length;
+            }),
+        )),
+    {
+      message: 'ground.cells must be a row per row of cells, a color index per cell',
+      path: ['ground'],
+    },
   );
 
 export const MAP_FORMAT_VERSION = 4;

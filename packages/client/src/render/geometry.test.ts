@@ -1,4 +1,4 @@
-import { modelShapes, partSchema } from '@mes/shared';
+import { modelShapes, partSchema, terrainPaint } from '@mes/shared';
 import { describe, expect, it } from 'vitest';
 import { mirrorPart } from '../item-editor/model-edit';
 import { TriangleBuilder } from './geometry';
@@ -79,5 +79,49 @@ describe('terrain cliffs (2026-11-14)', () => {
     }
     expect([...seen.gentle]).toEqual(['0,1,0']);
     expect([...seen.steep]).toEqual(['1,0,0']);
+  });
+});
+
+describe('painted ground and relief (HB-1)', () => {
+  /** Each triangle's color (rounded to 0–255) by the x of its middle. */
+  const colors = (b: TriangleBuilder) => {
+    const g = b.build();
+    const pos = g.getAttribute('position');
+    const col = g.getAttribute('color');
+    const out: { x: number; rgb: number[] }[] = [];
+    for (let v = 0; v < pos.count; v += 3)
+      out.push({
+        x: (pos.getX(v) + pos.getX(v + 1) + pos.getX(v + 2)) / 3,
+        rgb: [col.getX(v), col.getY(v), col.getZ(v)].map((n) => Math.round(n * 255)),
+      });
+    return out;
+  };
+
+  it('draws each cell in its paint, and merges flat cells only with their own paint', () => {
+    // Three flat cells along x painted grass, grass, sand.
+    const row = [0, 0, 0, 0];
+    const t = { minX: 0, minZ: 0, cellSize: 2, cols: 3, rows: 1, heights: [...row, ...row] };
+    const paint = terrainPaint({ colors: ['#00ff00', '#ffff00'], cells: ['001'] });
+    const b = new TriangleBuilder(false);
+    b.terrain(t, 0, 3, 0, 1, 0x0000ff, 0xff0000, { paint });
+    const seen = colors(b);
+    expect(seen.filter((c) => c.x < 4).every((c) => c.rgb.join() === '0,255,0')).toBe(true);
+    expect(seen.filter((c) => c.x > 4).every((c) => c.rgb.join() === '255,255,0')).toBe(true);
+  });
+
+  it('shades a gentle slope further from flat with more relief', () => {
+    // A cell rising 0.6 m over 2 m along x, beside a flat one, lit by a low sun along −x.
+    const row = [0, 0, 0.6];
+    const t = { minX: 0, minZ: 0, cellSize: 2, cols: 2, rows: 1, heights: [...row, ...row] };
+    const light = { dir: [-0.8, 0.6, 0] as [number, number, number], sun: [0.6, 0.6, 0.6] as [number, number, number], sky: [0.4, 0.4, 0.4] as [number, number, number] };
+    const gap = (relief: number) => {
+      const b = new TriangleBuilder(true, undefined, light);
+      b.terrain(t, 0, 2, 0, 1, 0xffffff, 0xffffff, { relief });
+      const seen = colors(b);
+      const flat = seen.find((c) => c.x < 2)!.rgb[0]!;
+      const slope = seen.find((c) => c.x > 2)!.rgb[0]!;
+      return Math.abs(flat - slope);
+    };
+    expect(gap(3)).toBeGreaterThan(gap(1) * 1.5);
   });
 });

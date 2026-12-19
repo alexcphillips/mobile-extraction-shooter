@@ -44,7 +44,7 @@ import {
 } from './content';
 
 const RUN = !!import.meta.env.RAID_RUN;
-const MAPS = ((import.meta.env.RAID_MAPS as string | undefined) ?? 'port').split(',');
+const MAPS = ((import.meta.env.RAID_MAPS as string | undefined) ?? 'calder').split(',');
 const SEEDS = +((import.meta.env.RAID_SEEDS as string | undefined) ?? 3);
 const MINUTES = import.meta.env.RAID_MINUTES ? +import.meta.env.RAID_MINUTES : null;
 if (import.meta.env.VS_AI !== undefined)

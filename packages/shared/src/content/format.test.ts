@@ -92,4 +92,17 @@ describe('map schema', () => {
     const fog = flatMap({ environment: { sky: '#000000', fogNear: 100, fogFar: 50 } });
     expect(() => load(fog)).toThrow(/fogNear/);
   });
+
+  it('checks the painted ground: a color index per cell, in range (HB-1)', () => {
+    const painted = (ground: unknown, relief?: number): unknown => {
+      const m = flatMap();
+      Object.assign(m.terrain as object, { ground, ...(relief !== undefined && { relief }) });
+      return m;
+    };
+    expect(() => load(painted({ colors: ['#6b8f4e', '#8a7a5a'], cells: ['1'] }, 2))).not.toThrow();
+    expect(() => load(painted({ colors: ['#6b8f4e'], cells: ['1'] }))).toThrow(/ground/);
+    expect(() => load(painted({ colors: ['#6b8f4e'], cells: ['00'] }))).toThrow(/ground/);
+    expect(() => load(painted({ colors: ['#6b8f4e'], cells: [] }))).toThrow(/ground/);
+    expect(() => load(painted({ colors: ['#6b8f4e'], cells: ['0'] }, 5))).toThrow(/relief/);
+  });
 });

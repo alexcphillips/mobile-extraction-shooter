@@ -9,6 +9,7 @@ import {
   roadEnds,
   roadLifts,
   roadStrip,
+  terrainPaint,
   type CompiledBuilding,
   type CompiledMap,
   type HeightGridDef,
@@ -18,6 +19,7 @@ import {
   type MapRoad,
   type PrefabFile,
   type PrefabLookup,
+  type TerrainPaint,
 } from '@mes/shared';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -161,6 +163,7 @@ export class EditorView {
   private readonly roadMeshes = new THREE.Group();
   private terrainColor = 0;
   private cliffColor = 0;
+  private groundPaint: { paint?: TerrainPaint | undefined; relief?: number } = {};
   private chunks: THREE.Mesh[] = [];
   private chunkCells = 1;
   /** What the ground was built from, to rebuild it only when it changes. */
@@ -586,6 +589,7 @@ export class EditorView {
     this.regrade();
     this.terrainColor = hex(map.terrain.color);
     this.cliffColor = hex(map.terrain.cliffColor ?? DEFAULT_CLIFF_COLOR);
+    this.groundPaint = { paint: terrainPaint(map.terrain.ground), relief: map.terrain.relief ?? 1 };
     this.chunkCells = Math.max(1, Math.round(CHUNK / t.cellSize));
     const nx = Math.ceil(t.cols / this.chunkCells);
     const nz = Math.ceil(t.rows / this.chunkCells);
@@ -774,6 +778,7 @@ export class EditorView {
       Math.min(t.rows, j0 + n),
       this.terrainColor,
       this.cliffColor,
+      this.groundPaint,
     );
     const mesh = this.chunks[k]!;
     mesh.geometry.dispose();

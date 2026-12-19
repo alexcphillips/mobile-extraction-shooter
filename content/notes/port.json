@@ -1,5 +1,406 @@
 {
   "formatVersion": 1,
   "map": "port",
-  "notes": []
+  "notes": [
+    {
+      "id": "note-825af48f",
+      "pos": [585.6, 2.9, 153.28],
+      "from": [586.03, 4.6, 151.16],
+      "text": "weird red thing blocking stairs",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-77ef99ff",
+      "pos": [589, 0.75, 161.65],
+      "from": [589.77, 1.3, 162.25],
+      "text": "weird part",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-1b89918f",
+      "pos": [596, 2.65, 154.65],
+      "from": [596.33, 1.93, 155.63],
+      "text": "another red thing",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-9c2fd992",
+      "pos": [589.82, 0.04, 146.66],
+      "from": [590.83, 1.3, 148.65],
+      "text": "messed up, not connecting",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-a4e26975",
+      "pos": [590.33, -0.3, 146.71],
+      "from": [590.51, 1.3, 147.94],
+      "text": "jagged floor leaving gaps",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-439bc594",
+      "pos": [553.64, 4.25, 151.52],
+      "from": [552.93, 4.8, 151.32],
+      "text": "backwards bed",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-ecf266e3",
+      "pos": [549.47, 3.2, 144.98],
+      "from": [550.6, 4.8, 147.26],
+      "text": "too empty",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-9b2d8b4c",
+      "pos": [487.5, 6, 64.39],
+      "from": [485.54, 7.6, 64.32],
+      "text": "too empty",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-26166f4c",
+      "pos": [473.2, 4.11, 60.6],
+      "from": [472, 4.2, 60.85],
+      "text": "you probably didnt mean to have this giant head-level slab blocking everything",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-55b878a4",
+      "pos": [456.69, 3.63, 49.16],
+      "from": [461.09, 4.2, 48.2],
+      "text": "plain old cubes are not allowed. we need detail in this game.",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-00dd9102",
+      "pos": [468.85, 7.18, 34.85],
+      "from": [471.46, 7.6, 37.52],
+      "text": "remove this building covering",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-51c49951",
+      "pos": [483.22, 3.82, 40.77],
+      "from": [485.22, 4.2, 43.84],
+      "text": "unacceptable lack of detail, what is this",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-68d127cf",
+      "pos": [507.67, 3.71, 50.86],
+      "from": [509.17, 4.2, 50.26],
+      "text": "what is this thing",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-c4103d0c",
+      "pos": [521.58, 3.85, 56],
+      "from": [522.52, 4.2, 58.37],
+      "text": "??",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-7338f01b",
+      "pos": [532.21, 2.6, 61.69],
+      "from": [531.72, 4.2, 59.87],
+      "text": "really long hall with nothing and randomly separated by doors",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-61b3a645",
+      "pos": [266.94, 1.07, 206.1],
+      "from": [270.64, 1.6, 212.76],
+      "text": "unacceptable level of quality, doesn't meet the bar even close, never want to see something this plain again unless its a placeholder for like 1 second",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-f7e23141",
+      "pos": [172.51, 0.75, 187.03],
+      "from": [174.23, 1.6, 187.71],
+      "text": "small room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-e7dae386",
+      "pos": [173.06, 0.04, 190.87],
+      "from": [171.39, 1.6, 190.74],
+      "text": "small room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-f7bc6011",
+      "pos": [184.12, 0.04, 190.78],
+      "from": [185.7, 1.6, 189.55],
+      "text": "small room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-add17127",
+      "pos": [207.79, 3.6, 77.61],
+      "from": [207.64, 5.2, 75.91],
+      "text": "most halls in this floor feel like there are so many mystery doors, maze-like",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-7058cc31",
+      "pos": [229.02, 0.04, 165.86],
+      "from": [230.29, 1.6, 164.74],
+      "text": "bad room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-7ae2089a",
+      "pos": [258.33, 0.04, 160.51],
+      "from": [258.52, 1.6, 162.6],
+      "text": "small room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-d65c19a3",
+      "pos": [265.24, 3.21, 132.88],
+      "from": [268.6, 4.81, 132.11],
+      "text": "weird room pretty empty",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-94115564",
+      "pos": [292.28, 0.05, 290.38],
+      "from": [294.67, 1.6, 291.91],
+      "text": "random feeling cover clutter mess",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-389ca0ee",
+      "pos": [298.45, 3.6, 251.22],
+      "from": [297.52, 5.2, 253.1],
+      "text": "low quality room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-78f23936",
+      "pos": [308.47, 3.6, 253.79],
+      "from": [305.45, 5.2, 253.69],
+      "text": "this entire 2nd floor feels like a maze, bad layout, random doors and room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-d552f306",
+      "pos": [288.68, 6.78, 242.75],
+      "from": [294.87, 1.6, 222.49],
+      "text": "wonderful exterior",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-7ab25c90",
+      "pos": [317.41, 8, 199.03],
+      "from": [299.98, 1.6, 223.04],
+      "text": "beautiful exterior",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-3d588538",
+      "pos": [315.72, 0.04, 175.49],
+      "from": [320.25, 1.6, 179.6],
+      "text": "room feels like a mess",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-24e67975",
+      "pos": [400.12, 5.78, 195.99],
+      "from": [382.42, 1.6, 205.55],
+      "text": "beautiful building",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-0c0dee9f",
+      "pos": [406.81, 3.99, 254.57],
+      "from": [403.64, 1.6, 236.16],
+      "text": "wonderful storage shed exteriors",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-c968a256",
+      "pos": [459.95, 2, 339.42],
+      "from": [461.91, 3.6, 341.05],
+      "text": "too empty and weird example",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-796d998d",
+      "pos": [464.51, 2, 343.46],
+      "from": [465.76, 3.6, 341.95],
+      "text": "weird hallway example",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-f203432a",
+      "pos": [462.88, 5.2, 345.07],
+      "from": [464.26, 6.8, 347.56],
+      "text": "too many doors everywhere",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-2b7abca2",
+      "pos": [464.85, 5.2, 339.45],
+      "from": [465.06, 6.8, 342.32],
+      "text": "claustrophobia",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-23402cf2",
+      "pos": [441.09, 3.2, 263.25],
+      "from": [443.24, 4.8, 262.2],
+      "text": "weird feeling room, emptiness",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-20a63e65",
+      "pos": [322.15, 2.99, 123.51],
+      "from": [309.84, 1.6, 131.29],
+      "text": "nice exterior design ideas in this row of buildings",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-58a77ab2",
+      "pos": [206.51, 5.07, 188.99],
+      "from": [218.5, 1.6, 179.43],
+      "text": "love the exterior of dorms",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-e6da4075",
+      "pos": [197.85, 2.97, 216.1],
+      "from": [218.8, 1.6, 214],
+      "text": "love this wall as a routing idea",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-efb526c8",
+      "pos": [230.69, 3.46, 305.7],
+      "from": [239.78, 1.6, 304.39],
+      "text": "10/10 exterior design",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-27daa9a2",
+      "pos": [187.91, 2.39, 291.13],
+      "from": [189.16, 1.6, 300.66],
+      "text": "10/10 exterior design for all of these buildings here",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-7faa89e8",
+      "pos": [132.5, 3.65, 313.1],
+      "from": [136.97, 1.6, 300.99],
+      "text": "great exterior design!",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-544bed20",
+      "pos": [117.47, 3.14, 261.67],
+      "from": [109.7, 1.6, 279.23],
+      "text": "great exteriors",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-1f20ebd9",
+      "pos": [50.52, 0.21, 33.71],
+      "from": [47.03, 1.8, 34.95],
+      "text": "the best part about this substation building is that its open, simple, and easy to digest. the other building interiors are maze-like, hard to understand, and less open than this one floor 1 and 2.",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-dc0f7a7d",
+      "pos": [264.24, 2.27, 30.65],
+      "from": [265.41, 1.6, 25.52],
+      "text": "very nice exterior, simpler than the others.",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-047348e9",
+      "pos": [341.14, 1.08, 75.29],
+      "from": [340.08, 1.6, 74.15],
+      "text": "building is claustrophobia incarnate",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-c414e80a",
+      "pos": [377.61, 0.04, 43.73],
+      "from": [379.17, 1.6, 44.32],
+      "text": "pretty exterior but too small, claustrophobia",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-91bddfd7",
+      "pos": [455.83, 3.95, 100.22],
+      "from": [457.1, 4.8, 101.31],
+      "text": "claustrophobia",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-87093879",
+      "pos": [450.23, 0.04, 174.4],
+      "from": [442.75, 1.6, 172.19],
+      "text": "kind of a mess in this main room",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    },
+    {
+      "id": "note-7ed70d00",
+      "pos": [459.49, 0.58, 208.8],
+      "from": [462.99, 1.6, 210.97],
+      "text": "hard to walk around with all this clutter",
+      "author": "Alexander Phillips",
+      "date": "2026-12-18"
+    }
+  ]
 }

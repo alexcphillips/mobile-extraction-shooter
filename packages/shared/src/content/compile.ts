@@ -273,6 +273,25 @@ export interface CompiledRoad {
   strip: number[];
 }
 
+/** A terrain's ground colors by cell: `cells[j * cols + i]` indexes `colors`. */
+export interface TerrainPaint {
+  colors: number[];
+  cells: Uint8Array;
+}
+
+/** A map file's `terrain.ground` as the renderer reads it; undefined if it has none. */
+export function terrainPaint(
+  ground: { colors: readonly string[]; cells: readonly string[] } | undefined,
+): TerrainPaint | undefined {
+  if (!ground) return undefined;
+  const cols = ground.cells[0]?.length ?? 0;
+  const cells = new Uint8Array(ground.cells.length * cols);
+  ground.cells.forEach((row, j) => {
+    for (let i = 0; i < cols; i++) cells[j * cols + i] = parseInt(row[i]!, 36);
+  });
+  return { colors: ground.colors.map(hex), cells };
+}
+
 export interface CompiledMap {
   id: string;
   name: string;
@@ -281,6 +300,10 @@ export interface CompiledMap {
   terrainColor: number;
   /** The ground too steep to walk. */
   cliffColor: number;
+  /** The ground painted by cell (terrainPaint), if the map paints it. */
+  terrainPaint?: TerrainPaint | undefined;
+  /** How strongly the terrain's slopes shade (the map's `terrain.relief`, 1 if unset). */
+  terrainRelief: number;
   /** Bodies of water, the map's own (MapFile.water) first; the same as world.water. */
   water: CompiledWater[];
   world: WorldDef;
@@ -557,6 +580,8 @@ export function compileMap(map: MapFile, prefabs: PrefabLookup): CompiledMap {
     environment: { ...map.environment, sky: hex(map.environment.sky) },
     terrainColor: hex(map.terrain.color),
     cliffColor: hex(map.terrain.cliffColor ?? DEFAULT_CLIFF_COLOR),
+    terrainPaint: terrainPaint(map.terrain.ground),
+    terrainRelief: map.terrain.relief ?? 1,
     water: out.water!,
     world: {
       terrain,
@@ -779,13 +804,16 @@ class Compiler {
         if (look) this.searchedLook(look, g, scope, id, stack, shapes, out);
       }
       // A placed prefab given spotLoot: its own loose spots roll that instead (a key's,
-      // with a oneOf of its own, keep theirs; a grouped copy's spots have its unit).
+      // with a oneOf of its own, and a kept one keep theirs; a grouped copy's spots have its
+      // unit).
       if (node.type === 'prefab' && node.spotLoot !== undefined && out.markers) {
         const spots = out.markers
           .slice(markers)
           .filter(
             (m): m is Extract<CompiledMarker, { type: 'lootSpawn' }> =>
-              m.type === 'lootSpawn' && (m.oneOf === undefined || m.unit !== undefined),
+              m.type === 'lootSpawn' &&
+              !m.keep &&
+              (m.oneOf === undefined || m.unit !== undefined),
           );
         if (!spots.length)
           this.fail(id, `spotLoot, but ${node.prefab} has no loose spot to take it`);
@@ -1401,11 +1429,12 @@ class Compiler {
   ): void {
     const firstMarker = out.markers?.length ?? 0;
     this.placePrefab(node, f, parentScope, path, stack, out);
-    // A copy in a loot group: its spots join the group as one (the outermost copy's wins).
+    // A copy in a loot group: its spots join the group as one (the outermost copy's wins),
+    // but for the ones the prefab keeps.
     if (node.lootGroup !== undefined && out.markers) {
       for (let k = firstMarker; k < out.markers.length; k++) {
         const m = out.markers[k]!;
-        if (m.type !== 'lootSpawn') continue;
+        if (m.type !== 'lootSpawn' || m.keep) continue;
         m.oneOf = node.lootGroup;
         m.unit = path;
       }

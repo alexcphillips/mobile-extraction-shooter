@@ -1,4 +1,12 @@
-import { MOVEMENT, convexHull, loftRing, type HeightGridDef, type ModelShape } from '@mes/shared';
+import {
+  MOVEMENT,
+  convexHull,
+  hypot3,
+  loftRing,
+  type HeightGridDef,
+  type ModelShape,
+  type TerrainPaint,
+} from '@mes/shared';
 import * as THREE from 'three';
 import type { FaceCull } from './face-cull';
 import { STUDIO_LIGHT, shadeRgb, type Light } from './shade';
@@ -21,6 +29,8 @@ export class TriangleBuilder {
   private readonly col: number[] = [];
   private readonly nor: number[] = [];
   private readonly color = new THREE.Color();
+  /** How much a face's tilt counts for its light: the terrain's relief while it's built. */
+  private relief = 1;
 
   /**
    * With cull, faces it finds hidden are left out (static map geometry only). `light` is
@@ -44,8 +54,14 @@ export class TriangleBuilder {
     if (len < 1e-9) return;
     e1.divideScalar(len);
     this.color.setHex(color);
-    if (this.baked) shadeRgb(this.light, e1.x, e1.y, e1.z, lit);
-    else lit[0] = lit[1] = lit[2] = 1;
+    if (this.baked) {
+      // terrain's relief: its tilt multiplied for its light alone, so gentle slopes read
+      if (this.relief !== 1) {
+        const [x, z] = [e1.x * this.relief, e1.z * this.relief];
+        const n = hypot3(x, e1.y, z);
+        shadeRgb(this.light, x / n, e1.y / n, z / n, lit);
+      } else shadeRgb(this.light, e1.x, e1.y, e1.z, lit);
+    } else lit[0] = lit[1] = lit[2] = 1;
     for (const p of [a, b, c]) {
       this.pos.push(p.x, p.y, p.z);
       this.col.push(this.color.r * lit[0], this.color.g * lit[1], this.color.b * lit[2]);
@@ -250,7 +266,13 @@ export class TriangleBuilder {
     j1: number,
     color: number,
     cliff = color,
+    ground: { paint?: TerrainPaint | undefined; relief?: number } = {},
   ) {
+    const { paint, relief = 1 } = ground;
+    // a cell's own color: its paint's, or the terrain's
+    const colorOf = (i: number, j: number): number =>
+      paint ? paint.colors[paint.cells[j * t.cols + i]!]! : color;
+    this.relief = relief;
     const corner = (i: number, j: number, out: THREE.Vector3): THREE.Vector3 =>
       out.set(t.minX + i * t.cellSize, t.heights[j * (t.cols + 1) + i]!, t.minZ + j * t.cellSize);
     const w = i1 - i0;
@@ -265,26 +287,31 @@ export class TriangleBuilder {
         const level = c00.y === c10.y && c00.y === c01.y && c00.y === c11.y;
         const a = !this.groundHidden(c00, c01, c10);
         const b = !this.groundHidden(c10, c01, c11);
+        // flat cells keep their paint's index (+1), so a merged rectangle is one color
         if (level && a && b) {
-          flat[(j - j0) * w + (i - i0)] = 1;
+          flat[(j - j0) * w + (i - i0)] = paint ? paint.cells[j * t.cols + i]! + 1 : 1;
           continue;
         }
-        if (a) this.tri(c00, c01, c10, steep(c00, c01, c10) ? cliff : color);
-        if (b) this.tri(c10, c01, c11, steep(c10, c01, c11) ? cliff : color);
+        const own = colorOf(i, j);
+        if (a) this.tri(c00, c01, c10, steep(c00, c01, c10) ? cliff : own);
+        if (b) this.tri(c10, c01, c11, steep(c10, c01, c11) ? cliff : own);
       }
     }
     // Greedy: as wide as it goes along x, then as deep along z as every row is that wide.
+    // Cells merge only with cells of the same paint.
     for (let r = 0; r < j1 - j0; r++) {
       for (let q = 0; q < w; q++) {
-        if (!flat[r * w + q]) continue;
+        const f = flat[r * w + q]!;
+        if (!f) continue;
         let q1 = q + 1;
-        while (q1 < w && flat[r * w + q1]) q1++;
+        while (q1 < w && flat[r * w + q1] === f) q1++;
         let r1 = r + 1;
-        while (r1 < j1 - j0 && flat.subarray(r1 * w + q, r1 * w + q1).every(Boolean)) r1++;
+        while (r1 < j1 - j0 && flat.subarray(r1 * w + q, r1 * w + q1).every((v) => v === f)) r1++;
         for (let k = r; k < r1; k++) flat.fill(0, k * w + q, k * w + q1);
-        this.flatRect(t, i0 + q, i0 + q1, j0 + r, j0 + r1, color);
+        this.flatRect(t, i0 + q, i0 + q1, j0 + r, j0 + r1, paint ? paint.colors[f - 1]! : color);
       }
     }
+    this.relief = 1;
   }
 
   /**

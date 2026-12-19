@@ -7,6 +7,7 @@ import type {
   HeightGridDef,
   InstancedGroup,
   Shape,
+  TerrainPaint,
 } from '@mes/shared';
 import { openingProgress, shapeExtent } from '@mes/shared';
 import * as THREE from 'three';
@@ -150,6 +151,7 @@ export function buildMap(map: CompiledMap, opts: { bake?: boolean; free?: boolea
       [...map.roads, ...map.marks],
       map.cliffColor,
       light,
+      { paint: map.terrainPaint, relief: map.terrainRelief },
     );
     for (const c of group.children) {
       const mesh = c as THREE.Mesh;
@@ -546,6 +548,7 @@ export function buildChunks(
   roads: readonly CompiledRoad[] = [],
   cliffColor = terrainColor,
   light: Light = STUDIO_LIGHT,
+  ground: { paint?: TerrainPaint | undefined; relief?: number } = {},
 ): THREE.Group {
   const cells = Math.max(1, Math.round(CHUNK / terrain.cellSize));
   const size = cells * terrain.cellSize;
@@ -595,6 +598,7 @@ export function buildChunks(
         Math.min(terrain.rows, j0 + cells),
         terrainColor,
         cliffColor,
+        ground,
       );
       // Small detail last, so a far chunk can be drawn without it (showDetail).
       const own = byChunk[cz * nx + cx]!;
