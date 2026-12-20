@@ -334,11 +334,13 @@ export interface CompiledRoad {
 export interface TerrainPaint {
   colors: number[];
   cells: Uint8Array;
+  /** Fade paint into paint across cells (the map's `terrain.ground.blend`). */
+  blend?: boolean;
 }
 
 /** A map file's `terrain.ground` as the renderer reads it; undefined if it has none. */
 export function terrainPaint(
-  ground: { colors: readonly string[]; cells: readonly string[] } | undefined,
+  ground: { colors: readonly string[]; cells: readonly string[]; blend?: boolean | undefined } | undefined,
 ): TerrainPaint | undefined {
   if (!ground) return undefined;
   const cols = ground.cells[0]?.length ?? 0;
@@ -346,7 +348,7 @@ export function terrainPaint(
   ground.cells.forEach((row, j) => {
     for (let i = 0; i < cols; i++) cells[j * cols + i] = parseInt(row[i]!, 36);
   });
-  return { colors: ground.colors.map(hex), cells };
+  return { colors: ground.colors.map(hex), cells, ...(ground.blend && { blend: true }) };
 }
 
 export interface CompiledMap {

@@ -885,12 +885,15 @@ const terrainSchema = z
      * flat-colored terrain shows its shape. `cells` is a row of characters per row of cells
      * (along +z), one per cell (along +x), each a base-36 digit indexing `colors`. Cells too
      * steep to walk stay `cliffColor`. Left out, every cell is `color`. Optional, so still
-     * format 4.
+     * format 4. With `blend` (EN-2), each corner of the ground takes the mean of the cells
+     * round it, so one paint fades into the next across a cell instead of stepping at its
+     * edge; cells inside one paint stay flat and merged.
      */
     ground: z
       .strictObject({
         colors: z.array(hexColorSchema).min(1).max(36),
         cells: z.array(z.string()),
+        blend: z.boolean().optional(),
       })
       .optional(),
     /**

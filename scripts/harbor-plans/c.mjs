@@ -193,6 +193,20 @@ export default terrainPlan({
     { prefab: 'rock-boulder-1', x: 316, z: 150, yaw: 140, scale: 1.4 },
     { prefab: 'rock-boulder-1', x: 302, z: 138, yaw: 40, scale: 0.7 },
   ],
+  // ground painted by hand under the woods (EN-2): irregular patches, never a box; the
+  // generator blends their edges into the grass round them
+  groundPatches: [
+    // pine needles under the pine and spruce clumps
+    { kind: 'needles', pts: [[152, 140], [160, 134], [171, 137], [178, 150], [191, 152], [194, 164], [186, 169], [172, 166], [160, 168], [151, 158]] },
+    // leaf litter under the birch stand and the meadow oak, forest earth round the deadfall
+    { kind: 'litter', pts: [[155, 168], [170, 167], [176, 179], [189, 182], [188, 195], [176, 196], [168, 182], [156, 182]] },
+    { kind: 'forest', pts: [[156, 183], [167, 182], [172, 192], [165, 197], [155, 193]] },
+    // needles under the small grove by the showcase
+    { kind: 'needles', pts: [[293, 116], [306, 113], [323, 118], [325, 134], [320, 150], [306, 154], [295, 146], [291, 130]] },
+  ],
+  // footpaths: worn earth, no road built. One from the shelf road through the clumps, over the
+  // shelf's edge and down the hillside to the gully.
+  trails: [{ id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
   spawn: { id: 'shelf-west', x: 230, z: 296, yaw: 90 },
   extract: { id: 'north-gate', name: 'North gate', points: [[300, 2], [314, 2], [314, 14], [300, 14]] },
   labels: [],

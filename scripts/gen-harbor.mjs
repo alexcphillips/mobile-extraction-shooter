@@ -85,11 +85,47 @@ const GROUND = {
   sand: '#b3a685',
   heath: '#6f6f4f',
   woods: '#46512f',
+  // forest ground (EN-2): under the woods (shaded olive, so it reads as forest, not mud),
+  // along trails (worn earth), at the foot of rock
+  needles: '#4c5734',
+  litter: '#5b6237',
+  moss: '#4e6334',
+  forest: '#4e5133',
+  trail: '#857359',
+  scree: '#8a857b',
 };
 const GROUND_KEYS = Object.keys(GROUND);
+/** Whether (x, z) is inside a polygon of [x, z] points. */
+function inside(pts, x, z) {
+  let hit = false;
+  for (let k = 0, m = pts.length - 1; k < pts.length; m = k++) {
+    const [ax, az] = pts[k];
+    const [bx, bz] = pts[m];
+    if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) hit = !hit;
+  }
+  return hit;
+}
+/** A cell too steep to walk (as the renderer draws it in the cliff color): over 45° across it. */
+const STEEP_RISE = cell * 0.95;
 function groundPaint() {
+  for (const g of P.groundPatches ?? []) if (!(g.kind in GROUND)) throw new Error(`ground patch: no paint "${g.kind}" (${GROUND_KEYS.join(', ')})`);
   const at = (k) => GROUND_KEYS.indexOf(k).toString(36);
   const cells = [];
+  const riseAt = (i, j) => {
+    const hs = [heights[j][i], heights[j][i + 1], heights[j + 1][i], heights[j + 1][i + 1]];
+    return Math.max(...hs) - Math.min(...hs);
+  };
+  // scree: the foot of a rock face, cells within two of a steep one and below its top
+  const scree = (i, j, top) => {
+    for (let dj = -2; dj <= 2; dj++)
+      for (let di = -2; di <= 2; di++) {
+        const [ci, cj] = [i + di, j + dj];
+        if (ci < 0 || cj < 0 || ci >= cols || cj >= rows || (!di && !dj)) continue;
+        if (riseAt(ci, cj) > STEEP_RISE && Math.max(heights[cj][ci], heights[cj + 1][ci + 1]) > top + 0.5) return true;
+      }
+    return false;
+  };
+  const gully = P.grades.find((g) => g.id === 'gully');
   for (let j = 0; j < rows; j++) {
     let row = '';
     for (let i = 0; i < cols; i++) {
@@ -105,7 +141,15 @@ function groundPaint() {
       // a road's verge: dirt in the country, gravel on the quays
       else if (ROADS.some((r) => nearLine(r.points, x, z, r.width / 2 + 1.6)))
         k = Math.abs(top - P.levels.quay) < 0.05 && P.paved(x, z) ? 'gravel' : 'dirt';
-      else if (rise > 0.3) k = 'rough';
+      // footpaths the plan draws: worn earth, no road built
+      else if ((P.trails ?? []).some((t) => nearLine(t.pts, x, z, (t.w ?? 2) / 2))) k = 'trail';
+      else if (rise <= STEEP_RISE && scree(i, j, top)) k = 'scree';
+      // the gully's floor stays damp
+      else if (gully && nearLine(gully.pts, x, z, 2.5)) k = 'moss';
+      // ground the plan paints by hand under its woods: needles, leaf litter, forest earth, moss
+      else if ((P.groundPatches ?? []).some((g) => inside(g.pts, x, z) && ((k = g.kind), true))) {
+        /* k set by the patch */
+      } else if (rise > 0.3) k = 'rough';
       else if (top > P.top - 0.5 && P.top > P.levels.quay) k = 'heath';
       else if (Math.abs(top - P.levels.quay) < 0.05 && P.paved(x, z)) k = 'gravel';
       // broad, gentle patches in the grass: its distance and its rises read at eye level
@@ -114,7 +158,7 @@ function groundPaint() {
     }
     cells.push(row);
   }
-  return { colors: GROUND_KEYS.map((k) => GROUND[k]), cells };
+  return { colors: GROUND_KEYS.map((k) => GROUND[k]), cells, blend: true };
 }
 /** Up to this height a natural shore is sand. */
 const LEVEL_SHORE = 1.2;

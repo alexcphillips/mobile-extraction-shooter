@@ -47,13 +47,27 @@ export class TriangleBuilder {
   }
 
   tri(a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, color: number): void {
+    this.triBlend(a, b, c, color, color, color);
+  }
+
+  /**
+   * A triangle with a color per corner (the ground's paint fading from cell to cell, EN-2),
+   * lit as one face: the colors blend across it, its light stays flat.
+   */
+  triBlend(
+    a: THREE.Vector3,
+    b: THREE.Vector3,
+    c: THREE.Vector3,
+    ca: number,
+    cb: number,
+    cc: number,
+  ): void {
     e1.subVectors(b, a);
     e2.subVectors(c, a);
     e1.cross(e2);
     const len = e1.length();
     if (len < 1e-9) return;
     e1.divideScalar(len);
-    this.color.setHex(color);
     if (this.baked) {
       // terrain's relief: its tilt multiplied for its light alone, so gentle slopes read
       if (this.relief !== 1) {
@@ -62,11 +76,16 @@ export class TriangleBuilder {
         shadeRgb(this.light, x / n, e1.y / n, z / n, lit);
       } else shadeRgb(this.light, e1.x, e1.y, e1.z, lit);
     } else lit[0] = lit[1] = lit[2] = 1;
-    for (const p of [a, b, c]) {
-      this.pos.push(p.x, p.y, p.z);
-      this.col.push(this.color.r * lit[0], this.color.g * lit[1], this.color.b * lit[2]);
-      if (!this.baked) this.nor.push(e1.x, e1.y, e1.z);
-    }
+    this.corner(a, ca);
+    this.corner(b, cb);
+    this.corner(c, cc);
+  }
+
+  private corner(p: THREE.Vector3, color: number): void {
+    this.color.setHex(color);
+    this.pos.push(p.x, p.y, p.z);
+    this.col.push(this.color.r * lit[0], this.color.g * lit[1], this.color.b * lit[2]);
+    if (!this.baked) this.nor.push(e1.x, e1.y, e1.z);
   }
 
   /**
@@ -272,6 +291,16 @@ export class TriangleBuilder {
     // a cell's own color: its paint's, or the terrain's
     const colorOf = (i: number, j: number): number =>
       paint ? paint.colors[paint.cells[j * t.cols + i]!]! : color;
+    // blended paint (EN-2): each corner the mean of the cells round it, worked out once for
+    // the chunk's corners; a cell is uniform when all four corners are its own color
+    const blend = paint?.blend ? cornerColors(t, paint, i0, i1, j0, j1) : null;
+    const cw = i1 - i0 + 1;
+    const at = (i: number, j: number): number => blend![(j - j0) * cw + (i - i0)]!;
+    const uniform = (i: number, j: number): boolean => {
+      if (!blend) return true;
+      const own = colorOf(i, j);
+      return at(i, j) === own && at(i + 1, j) === own && at(i, j + 1) === own && at(i + 1, j + 1) === own;
+    };
     this.relief = relief;
     const corner = (i: number, j: number, out: THREE.Vector3): THREE.Vector3 =>
       out.set(t.minX + i * t.cellSize, t.heights[j * (t.cols + 1) + i]!, t.minZ + j * t.cellSize);
@@ -288,11 +317,21 @@ export class TriangleBuilder {
         const a = !this.groundHidden(c00, c01, c10);
         const b = !this.groundHidden(c10, c01, c11);
         // flat cells keep their paint's index (+1), so a merged rectangle is one color
-        if (level && a && b) {
+        if (level && a && b && uniform(i, j)) {
           flat[(j - j0) * w + (i - i0)] = paint ? paint.cells[j * t.cols + i]! + 1 : 1;
           continue;
         }
         const own = colorOf(i, j);
+        if (blend) {
+          const [k00, k10, k01, k11] = [at(i, j), at(i + 1, j), at(i, j + 1), at(i + 1, j + 1)];
+          if (a)
+            if (steep(c00, c01, c10)) this.tri(c00, c01, c10, cliff);
+            else this.triBlend(c00, c01, c10, k00, k01, k10);
+          if (b)
+            if (steep(c10, c01, c11)) this.tri(c10, c01, c11, cliff);
+            else this.triBlend(c10, c01, c11, k10, k01, k11);
+          continue;
+        }
         if (a) this.tri(c00, c01, c10, steep(c00, c01, c10) ? cliff : own);
         if (b) this.tri(c10, c01, c11, steep(c10, c01, c11) ? cliff : own);
       }
@@ -367,6 +406,45 @@ export class TriangleBuilder {
     g.computeBoundingSphere();
     return g;
   }
+}
+
+/**
+ * Blended ground paint (EN-2): the color at each corner of cells [i0, i1) × [j0, j1), the mean
+ * of the (up to four) cells round it, holes left out. Indexed [(j − j0) · (i1 − i0 + 1) + i − i0].
+ * The mean is taken per channel in the stored colors and rounded, so a corner among cells of
+ * one paint is that paint exactly (and the cell can merge as flat).
+ */
+export function cornerColors(
+  t: HeightGridDef,
+  paint: TerrainPaint,
+  i0: number,
+  i1: number,
+  j0: number,
+  j1: number,
+): Uint32Array {
+  const cw = i1 - i0 + 1;
+  const out = new Uint32Array(cw * (j1 - j0 + 1));
+  for (let j = j0; j <= j1; j++)
+    for (let i = i0; i <= i1; i++) {
+      let [r, g, b, n] = [0, 0, 0, 0];
+      for (const [ci, cj] of [
+        [i - 1, j - 1],
+        [i, j - 1],
+        [i - 1, j],
+        [i, j],
+      ] as const) {
+        if (ci < 0 || cj < 0 || ci >= t.cols || cj >= t.rows || t.holes?.[cj * t.cols + ci]) continue;
+        const c = paint.colors[paint.cells[cj * t.cols + ci]!]!;
+        r += c >> 16;
+        g += (c >> 8) & 255;
+        b += c & 255;
+        n++;
+      }
+      out[(j - j0) * cw + (i - i0)] = n
+        ? (Math.round(r / n) << 16) | (Math.round(g / n) << 8) | Math.round(b / n)
+        : 0;
+    }
+  return out;
 }
 
 /**

@@ -109,6 +109,40 @@ describe('painted ground and relief (HB-1)', () => {
     expect(seen.filter((c) => c.x > 4).every((c) => c.rgb.join() === '255,255,0')).toBe(true);
   });
 
+  it('blends paint across the cells where it changes, and keeps one-paint cells flat (EN-2)', () => {
+    // Four flat cells along x: grass, grass, sand, sand. Blended, the corners on the line
+    // between grass and sand take their mean; the cells inside one paint stay as they were.
+    const row = [0, 0, 0, 0, 0];
+    const t = { minX: 0, minZ: 0, cellSize: 2, cols: 4, rows: 1, heights: [...row, ...row] };
+    const paint = terrainPaint({ colors: ['#00ff00', '#ffff00'], cells: ['0011'], blend: true });
+    const b = new TriangleBuilder(false);
+    b.terrain(t, 0, 4, 0, 1, 0x0000ff, 0xff0000, { paint });
+    const g = b.build();
+    const pos = g.getAttribute('position');
+    const col = g.getAttribute('color');
+    const reds = (x: number) => {
+      const out: number[] = [];
+      for (let v = 0; v < pos.count; v++)
+        if (Math.abs(pos.getX(v) - x) < 1e-6) out.push(Math.round(col.getX(v) * 255));
+      return [...new Set(out)];
+    };
+    expect(reds(0)).toEqual([0]);
+    expect(reds(8)).toEqual([255]);
+    // the line between the paints: neither paint's red, the same at every vertex on it
+    const mid = reds(4);
+    expect(mid).toHaveLength(1);
+    expect(mid[0]).toBeGreaterThan(0);
+    expect(mid[0]).toBeLessThan(255);
+    // the cells beside the line fade: their far corners keep their own paint
+    expect(reds(2)).toEqual([0]);
+    expect(reds(6)).toEqual([255]);
+    // without blend, nothing on the line is in between
+    const plain = new TriangleBuilder(false);
+    plain.terrain(t, 0, 4, 0, 1, 0x0000ff, 0xff0000, { paint: { ...paint!, blend: false } });
+    const pc = plain.build().getAttribute('color');
+    for (let v = 0; v < pc.count; v++) expect([0, 255]).toContain(Math.round(pc.getX(v) * 255));
+  });
+
   it('shades a gentle slope further from flat with more relief', () => {
     // A cell rising 0.6 m over 2 m along x, beside a flat one, lit by a low sun along −x.
     const row = [0, 0, 0.6];
