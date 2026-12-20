@@ -173,10 +173,21 @@ Port is frozen: no more edits, no map gates in check.mjs, no map tests. It stays
 ## The next port map (planned 2026-12-18 with the user)
 A new port map built on what Port taught (port-lessons.md): smaller than Port, larger than Calder, six parties and eight PMC squads, not square, terraced ground, every building's job and rooms planned and sized before any geometry. It takes over Port's quests and Port-only loot when it ships.
 
-- [ ] **HB-2. Place plan.** The places are picked (features/maps/harbor.md → Places) and stand as placeholder blocks on draft C (`scripts/harbor-plans/c.mjs`, map `harbor`). Next, one building at a time: its job, its hot spot and the reason for it, its room program and sizes against the room rules, as a furnished plan sheet for the user before geometry. Then the PMC spawn pool (the shelf-west spawn sits too close to the container depot).
-  - **Read:** maps/harbor.md; port-lessons.md; level-design.md.
-- [ ] **HB-3. Woods test.** One stand of trees on draft C's shelf with clearings, rocks and fallen trees, to measure draw calls and the frame budget before woods fill the ground between places.
-- [ ] **HB-4. The roaming boss squad.** After the woods: its circuit, how it comes to fights and its rules (features/maps/harbor.md), with its own doc under bosses/ and tests, like the Captain's.
+- [ ] **HB-2. Place plan.** The places are picked (features/maps/harbor.md → Places) and stand as placeholder blocks on draft C (`scripts/harbor-plans/c.mjs`, map `harbor`). First settle the room-size numbers with the user (port-lessons.md → Open questions). Then one building at a time, Customs first (the top spot sets the bar): its job, its hot spot and the reason for it, its rooms and sizes, as a furnished plan sheet at scale for the user before any geometry, built the way Calder's hunting store was (`scripts/calder-south-plan.mjs`, the plan the user approved, then its own builder script). Read the current loot tables before naming any: mythic drops and several tables changed after the places were picked. Then the PMC spawn pool (port-lessons.md → Spawns; the shelf-west spawn sits too close to the container depot).
+  - **Read:** maps/harbor.md; port-lessons.md; level-design.md; exteriors.md for each building's outside.
+- [ ] **HB-4. The roaming boss squad.** After the woods (EN-6): its circuit, how it comes to fights and its rules (features/maps/harbor.md), with its own doc under bosses/ and tests, like the Captain's.
+- [ ] **HB-5. Taking over from Port.** Before the map ships: Port's quests and its Port-only loot (tables, keys, quest items) get homes here, the Captain's ground (his zone, patrol and spawn, now in `scripts/port-ship.mjs` and `scripts/gen-port.mjs`) is rebuilt for the new ship, and the raid stops being a draft. Then Port is deleted with its scripts, and the unchosen drafts' maps (`harbor-valley`) go too.
+
+## Environment: woods, ground and rocks (planned 2026-12-19 with the user)
+The natural ground between places, made with care: a new kit, authored woods, blended ground. Rules in [features/environment.md](features/environment.md). First used on the next port map (draft C).
+
+- [ ] **EN-1. The faceted shape.** A prefab node made from a handful of points and drawn flat-shaded, collision left to simple shapes under it; schema, compile, render, editor, a test. Prove it with one rock, one canopy and one bush for the user's review of the new look.
+  - **Read:** features/environment.md; props.md (Style, Frame and shape rules).
+- [ ] **EN-2. Ground blending and forest ground types.** Ground paint blended between cells, plus needles, leaf litter, moss, forest dirt, trail dirt and scree. Before and after on draft C's roads, banks and gully.
+- [ ] **EN-3. The woods kit.** The trees, undergrowth, rocks and fallen wood in features/environment.md, and designed clumps from them; the user reviews them before any wood is placed.
+- [ ] **EN-4. Wind.** Foliage sways on the graphics card; no per-frame CPU work.
+- [ ] **EN-5. Rock faces.** Faceted cliff and bank pieces for the bluff, the shelf edges and the gully.
+- [ ] **EN-6. Woods on draft C.** Stands drawn on the plan with jobs and densities, every tree and clump placed, the named landmarks, clutter patches filled by rule; a check for trees on roads, in buildings, on steep ground or overlapping; draw calls and frame cost measured on a test area first.
 
 ## Painkillers and injectors (planned 2026-11-12 with the user)
 Consumables that give **timed effects**: painkillers hide pain, injectors boost (or cost) something for a while. They go in the sim (`packages/shared`), so the raid server runs them. The Hangar's rule holds: only items change your character, and only in a raid (hangar.md). Each session puts its new stats in the item editor. Sessions after PK-1 are a first cut; PK-1 may reshape them.

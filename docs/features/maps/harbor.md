@@ -5,6 +5,9 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
 ## Rules
 
 - **Port-lessons' rules hold here first**: job first, footprint last; open, simple rooms; ground first, places after; draws apart with one place inside the ring; a map leans on a few kinds of loot.
+- **The plan is the source; the map is built from it.** Change `scripts/harbor-plans/c.mjs` (or the generator), rebuild with `node scripts/gen-harbor.mjs c`, then rebake the light (`node scripts/light-bake.mjs harbor`). The generator runs the overlap check; don't show the user a build that fails it. Hand back a change as before and after shots.
+- **The user marks spots with plain boxes in the editor**: a box with no id is a request about that spot (fix this ground, put something here). Find it in `content/maps/harbor.json` (unkeyed nodes, in any group), act on it, and remove it when done. If none is there, the editor save didn't reach the file: ask the user to save again before rebuilding, or the rebuild and the save clash.
+- **Every site sits on its ground** (the sheet's site-fit line): a pad that cuts or fills more than a little names its earthworks and why, or the ground or the site moves.
 
 ## Decisions
 
@@ -13,6 +16,7 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
 - **The dock basin (draft C)** goes forward: the basin cuts only partway in, leaving land deep enough for places in several rows.
 - **The canal strip (draft A)** is tabled *(the user's call)*: at this size each bank holds one row of buildings, walked left to right. A different kind of map, built around that linear progression, could use it. Its plan stays in `scripts/harbor-plans/a.mjs` and rebuilds with `node scripts/gen-harbor.mjs a`.
 - **The L round a bay** was dropped; see Room to vary the route in [port-lessons.md](port-lessons.md).
+- **The valley and the terraces** were drawn as site sheets (`valley.mjs`, `terraces.mjs`) and the valley built in 3D (map `harbor-valley`); the user went back to C. They stay as plans for later maps.
 
 ### Places
 
@@ -32,3 +36,8 @@ The port map that replaces Port, built on what Port taught ([port-lessons.md](po
 - Tools: `scripts/gen-harbor.mjs <plan>` builds a draft from a plan in `scripts/harbor-plans/` (draft C is `c.mjs`, map `harbor`); `scripts/harbor-plan-sheet.mjs <plan>` draws its sheet, with the spacing and site-fit lines; the plan engine is `scripts/mapkit/terrain-plan.mjs`.
 - Content: `content/maps/harbor.json`, `content/raids/harbor.json` (a draft raid, dev builds only).
 - Docs: [port-lessons.md](port-lessons.md), the roadmap's next port map sessions.
+
+## Open questions
+
+- **Where the woods go and what their landmarks are**, settled with the user in EN-6. A starting proposal: a birch grove in a hollow of the west hillside, a dark spruce wood along the north edge, a burned stand on the shelf, a split rock at the shelf's rim, a fallen tree across the gully, old field walls through the trees, a lone dead pine on the bluff's edge. Stands also screen the shelf-west spawn from the container depot and break the view from the bluff ramps.
+- **The ship's size** follows the Captain's ground (his halls, the hold, the citadel), settled when the ship is planned.

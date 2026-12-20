@@ -1,0 +1,26 @@
+# Environment: woods, ground and rocks
+
+The natural ground between places: woods, undergrowth, rocks, the ground's own colors and the clutter on it. It's where moving between places becomes part of the game (stalking, ambushes, risky crossings), and it should feel cared for: a wood you learn by its landmarks, not a field of identical trees. It supports a map's places; it doesn't replace them (a port map has wooded hills, it isn't a forest map).
+
+## Rules
+
+- **Woods are authored, never generated** *(the user's call)*. Each stand is drawn on the map's plan with a job (screen a spawn, cover a route, break a long view) and a density (dense, medium, sparse). Every tree, bush that hides you, rock and log is placed on purpose, singly or as a designed clump.
+- **Ground clutter is the one thing filled by rule** *(the user's call)*: grass tufts, ferns, twigs, needles and the like, generated inside patches drawn by hand. It never gives cover, never collides and has no effect on play, and its fill comes out the same on every build (its own seed, so it never reshuffles the rest of the map).
+- **Each wood mixes its density.** Dense stands, sparse ones, irregular clearings and gradual edges into open ground, so each crossing has a covered way and an exposed one. No stretch is uniform, and no wood is so dense that you can't tell an enemy from a bush.
+- **Foliage hides; trunks, rocks and logs are cover.** Leaves and bushes are foliage (the AI can't see through them; sound and blasts pass), and what looks solid collides (no fake cover).
+- **Woods have landmarks you can name**: places a player learns and calls out (a birch grove, a split rock, a fallen tree across a gully, a burned stand, a lone dead tree on a ridge, old field walls). A landmark is a feature of the ground, not a building: a small structure in the woods counts as a minor place and follows the rules for places.
+- **No repeated look.** Enough kinds of tree, clump and rock, turned and mixed with single trees and undergrowth, that no two stretches read alike.
+- **The house style, with care**: chunky faceted shapes, angular foliage, muted natural colors, nothing photographic and nothing cartoon-bright. The new kit replaces the old tree, bush and rock prefabs; it's reviewed by the user like any new prop.
+
+## Decisions
+
+- **New kinds of tree, each with a job in play**: pine (thin crown up high, easy to see past), spruce (dense, blocks sight), birch (pale and recognizable), oak (wide and round), dead snags and saplings; undergrowth (juniper, ferns, a bramble thicket that stops sight, low shrubs); boulders and outcrop pieces that fit together, scree; fallen trunks, upturned root plates, stumps.
+- **A faceted shape for prefabs** (a solid from a handful of points, flat-shaded) so rocks, canopies and bushes can look the part; collision stays simple shapes under it, so the sim is unchanged.
+- **Ground paint blends between cells** and gains forest ground types (needles, leaf litter, moss, forest dirt, trail dirt, scree), so woods fade into meadow and meadow into paving without stepped edges.
+- **Foliage moves a little in the wind**, on the graphics card, never per-frame work on the CPU.
+- **Cliffs and banks get rock faces** from the faceted pieces, in place of the terrain grid's stepped rock.
+
+## Where it lives
+
+- Docs: [maps/harbor.md](maps/harbor.md) (where the next port map's woods go), [props.md](../props.md) (prefab style), [lighting.md](lighting.md) (ground paint and relief), the roadmap's environment sessions.
+- Code: ground paint in the terrain build (`packages/shared/src/content/compile.ts`, `packages/client/src/render/geometry.ts`); foliage sight in `packages/shared/src/sim/ai.ts`; instanced props in `packages/client/src/render/prop-cull.ts`.
