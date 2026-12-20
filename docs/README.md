@@ -76,6 +76,7 @@ Each feature doc gets written in its own session: read the code for that feature
 - ☐ **maps/<map>**: one per playable map, covering its layout intent and areas
   - ◐ [maps/port](features/maps/port.md): the six-party harbor map, built from the user's reference image (frozen)
   - ☑ [maps/port-lessons](features/maps/port-lessons.md): what Port taught, good and bad, as rules for the maps after it
+  - ◐ [maps/harbor](features/maps/harbor.md): the next port map, a dock basin with a few places each worth the trip (draft)
   - ◐ [maps/calder](features/maps/calder.md): the five-party city map beside Port, an abandoned evacuation point in a business district (planned, not built)
 
 ## Other docs (older format, to be trimmed)

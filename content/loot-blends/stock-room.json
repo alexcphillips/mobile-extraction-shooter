@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "id": "stock-room",
+  "name": "Stock room",
+  "about": "A shop’s stock room or receiving: deliveries waiting to be shelved, household goods, electronics and a few industrial parts, now and then a shuttle robot. Loose spots only: the robot never goes in a container.",
+  "mix": {
+    "tables": {
+      "household": 1,
+      "electronics": 0.5,
+      "industrial": 0.5,
+      "building-materials": 0.2,
+      "warehouse-robotics": 0.03,
+      "mythic-industrial": 0.006,
+      "mythic-household": 0.003
+    },
+    "each": true
+  }
+}

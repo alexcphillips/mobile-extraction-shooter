@@ -1,0 +1,21 @@
+{
+  "formatVersion": 1,
+  "id": "mythic-military",
+  "name": "Mythic military",
+  "looseOnly": true,
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "combat-systems-terminal",
+      "weight": 1
+    },
+    {
+      "item": "armored-vehicle-battery",
+      "weight": 0.6
+    },
+    {
+      "item": "microreactor",
+      "weight": 0.55
+    }
+  ]
+}

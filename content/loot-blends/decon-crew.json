@@ -8,7 +8,8 @@
       "ammo": 1,
       "personal-kit": 0.6,
       "rigs": 0.4,
-      "military-tech": 0.25
+      "military-tech": 0.25,
+      "mythic-military": 0.02
     },
     "each": true
   }

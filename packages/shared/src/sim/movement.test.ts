@@ -703,6 +703,23 @@ describe('terrain slopes', () => {
     top.run(TICK_RATE * 2, input({ moveY: 1, yaw: Math.PI / 2 }));
     expect(top.c.y).toBe(0);
   });
+
+  it("can't jump up a steep one either", () => {
+    const { c, run } = setup(slopeWorld(2), -2);
+    for (let k = 0; k < 20; k++) {
+      run(TICK_RATE / 2, input({ moveY: 1, yaw: -Math.PI / 2, jump: true }));
+      run(2, EAST);
+    }
+    run(TICK_RATE, EAST);
+    expect(c.y).toBeLessThan(1.1);
+  });
+
+  it('slides back down a steep one it lands on', () => {
+    const { c, run } = setup(slopeWorld(2), 3);
+    expect(c.y).toBeGreaterThan(5);
+    run(TICK_RATE * 3);
+    expect(c.y).toBeLessThan(0.5);
+  });
 });
 
 describe('state', () => {

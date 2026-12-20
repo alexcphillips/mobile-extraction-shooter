@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "harbor-valley",
+  "name": "Harbor valley (draft)",
+  "map": "harbor-valley",
+  "duration": 1500,
+  "order": 3,
+  "tags": ["test", "draft"],
+  "dev": true
+}

@@ -62,6 +62,8 @@ export const MOVEMENT = {
   airAccel: 8,
   /** Steepest terrain you can walk up, as rise over run (1 = 45°). */
   maxSlope: 1,
+  /** How fast you slide down terrain steeper than maxSlope, in meters per second. */
+  steepSlide: 5,
   pitchLimit: 1.4,
   /** How far in front of a ladder (beyond the capsule) you can grab it. */
   ladderReach: 0.4,
@@ -397,7 +399,8 @@ function walk(
     c.slide = null;
 
   if (c.mode === 'ground') {
-    if (jump && !crouched) {
+    // No jumping off terrain too steep to stand on: jumps would climb any face.
+    if (jump && !crouched && !onSteep(c, world)) {
       c.vy = JUMP_SPEED;
       c.mode = 'air';
       spendStamina(c, STAMINA.jump);
@@ -553,18 +556,37 @@ function steerInAir(c: Character, wishX: number, wishZ: number, speed: number): 
   c.vz += dirZ * add;
 }
 
-/** On terrain steeper than maxSlope, drops the uphill part of the velocity. */
-function limitSlope(c: Character, world: CollisionWorld): void {
-  if (c.vx === 0 && c.vz === 0) return;
+/**
+ * Whether c stands on terrain steeper than maxSlope (not on a solid, not over a hole), leaving
+ * its gradient in `grad` and the gradient's square length as the result (0 when not steep).
+ */
+function steepness(c: Character, world: CollisionWorld): number {
   world.groundAt(c.x, c.z, MOVEMENT.radius, c.y + 1e-3, groundHit);
-  if (groundHit.solid >= 0 || world.terrain.holeAt(c.x, c.z)) return;
+  if (groundHit.solid >= 0 || world.terrain.holeAt(c.x, c.z)) return 0;
   world.terrain.gradientAt(c.x, c.z, grad);
   const g2 = grad.x * grad.x + grad.z * grad.z;
-  if (g2 <= MOVEMENT.maxSlope * MOVEMENT.maxSlope) return;
+  return g2 > MOVEMENT.maxSlope * MOVEMENT.maxSlope ? g2 : 0;
+}
+
+function onSteep(c: Character, world: CollisionWorld): boolean {
+  return steepness(c, world) > 0;
+}
+
+/**
+ * On terrain steeper than maxSlope, drops the uphill part of the velocity and slides c
+ * downhill, so a jump that lands on a face comes back down it.
+ */
+function limitSlope(c: Character, world: CollisionWorld): void {
+  const g2 = steepness(c, world);
+  if (g2 === 0) return;
   const up = (c.vx * grad.x + c.vz * grad.z) / g2;
-  if (up <= 0) return;
-  c.vx -= up * grad.x;
-  c.vz -= up * grad.z;
+  if (up > 0) {
+    c.vx -= up * grad.x;
+    c.vz -= up * grad.z;
+  }
+  const g = Math.sqrt(g2);
+  c.vx -= (grad.x / g) * MOVEMENT.steepSlide;
+  c.vz -= (grad.z / g) * MOVEMENT.steepSlide;
 }
 
 /**

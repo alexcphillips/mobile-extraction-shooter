@@ -100,7 +100,8 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 | Liquor store | `bar`, a till; the dear bottles (`fine-wine`) on the top shelf |
 | Gas station | fuel and vehicle parts |
 | Garage | open car trunks |
-| Motor pool | the crews' kit, vehicle parts; now and then a warehouse robot on the tent's floor *(user's call)* |
+| Motor pool | the crews' kit, vehicle parts |
+| Docks and stock rooms | freight where goods come in *(user's call)*: the supermarket's and hotel's loading docks (`freight-floor`), and the shops' stock rooms (`stock-room`), the map's warehouse robot and industrial mythics |
 | Pawn shop | `craftwork`, now and then jewelry or tools |
 | Phone repair | `electronics` |
 | Hunting store | outdoor kit (`personal-kit`, `rigs`, camping food), optics and `ammo` at the counter, a gunsmith's bench; no guns, the army emptied its racks, so the checkpoint stays the weapons place |

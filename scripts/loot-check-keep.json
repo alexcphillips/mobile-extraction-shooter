@@ -2,22 +2,24 @@
   "_about": "Intent for scripts/loot-check.mjs that the numbers can't know. Every entry is a reason. Keys are the check's codes: no-table, never-rolled, unrolled-table, few-items and median take an item or table id; pricier-likelier a table, then an item; kind-share a container kind, then an item; one-spot an item; off-map a map, then an item that map must never roll; category-bands a map, then each loot category's share of that map's loot as [low, high].",
   "category-bands": {
     "port": {
-      "reason": "Port is industrial: household is the bulk but industrial and electronics are close behind; medical items are scarce and craftwork rare.",
+      "reason": "Port is industrial: household is the bulk but industrial and electronics are close behind; medical items are scarce and craftwork rare. Military is only the mythic military finds: a trace.",
       "Household": [0.25, 0.45],
       "Industrial": [0.18, 0.35],
       "Electronics": [0.12, 0.28],
       "Intel": [0.06, 0.18],
       "Medical item": [0.015, 0.06],
-      "Craftwork": [0.01, 0.06]
+      "Craftwork": [0.01, 0.06],
+      "Military": [0, 0.01]
     },
     "calder": {
-      "reason": "Calder is a town, not an industrial site: household is the clear bulk; medical items are scarce. Craftwork runs a little higher than Port for its size because evacuees carried their keepsakes and the pawn shop sells them.",
+      "reason": "Calder is a town, not an industrial site: household is the clear bulk; medical items are scarce. Craftwork runs a little higher than Port for its size because evacuees carried their keepsakes and the pawn shop sells them. Military is only the mythic military finds: a trace.",
       "Household": [0.35, 0.55],
       "Industrial": [0.08, 0.25],
       "Electronics": [0.1, 0.25],
       "Intel": [0.03, 0.12],
       "Medical item": [0.02, 0.08],
-      "Craftwork": [0.02, 0.09]
+      "Craftwork": [0.02, 0.09],
+      "Military": [0, 0.01]
     }
   },
   "rarity-targets": {
@@ -34,10 +36,7 @@
       "storage-shuttle-robot": [0.03, 0.08]
     }
   },
-  "unrolled-table": {
-    "mythic-paintings": "The red-painting jackpot (usually nothing, the user's call): waits for the spots the user picks for it.",
-    "gold-bar": "Loose gold-bar spots: the hotel's was taken out; waits for the places the user picks."
-  },
+  "unrolled-table": {},
   "never-rolled": {},
   "no-table": {},
   "few-items": {

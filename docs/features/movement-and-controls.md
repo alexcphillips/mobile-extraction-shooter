@@ -11,6 +11,9 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 - Lying down where the lying body won't fit, even after that short slide, leaves you crouched, with a "No room to lie down" message.
 - The same rules hold for everyone, the AI too, since they live in the sim.
 
+### Steep ground
+- Terrain steeper than `MOVEMENT.maxSlope` can't be walked or jumped up: there's no jumping off it, and anyone standing on it slides down. Otherwise repeated jumps climb any face, so a cliff only stops people because of this rule. Maps open a cliff top with ramps or paths, not by leaving the face climbable.
+
 ### Fire button that aims
 - A touch setting (`fireAim`, off by default) makes the fire button aim as well, so one thumb aims, looks and shoots. Pads keep L2.
 - The trigger waits until the gun is fully aimed (*user's call*): no hip-spread first shots, at the cost of the gun's aim time on the first press. Aim stays up a moment after the button lifts, so follow-up taps fire at once and the view doesn't zoom in and out.

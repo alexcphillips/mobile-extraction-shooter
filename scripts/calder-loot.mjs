@@ -161,9 +161,6 @@ const PIECES = [
  * for a spot to lie on): [id, table, floor's piece, x, z, chance].
  */
 const GROUND_SPOTS = [
-  // the motor pool's tent: a warehouse robot off a convoy, at the back clear of the crews' kit
-  // (the user's call; looting.md)
-  ['motorpool-tent-robot', 'warehouse-robotics', 'motorpool-15-army-tent', 204.6, 211.1, 0.05],
   // Voltex's server room: kit dropped in the aisle between its rows (the user's note); its
   // blend carries the mythic electronics
   [
@@ -924,6 +921,31 @@ export function calderLoot(nodes, lib, prefabs) {
   // the other cabinets: the staff's own papers; the records are in the archive's one
   L.fill('museum-f70-filing-cabinet', blend('office-desk'));
   L.spot('museum-f102-conference-table', 'museum-board-spot', 'documents', { chance: 0.5 });
+
+  // Freight where goods come in (the user's call): the loading docks' pallets roll
+  // `freight-floor`, a shop's stock room or receiving `stock-room`. They carry the shuttle
+  // robot and the industrial mythics, which lie only at freight spots (looting.md).
+  L.spots(
+    [
+      'market-f51-crate-pallet',
+      'market-f53-wood-pallet-boxes',
+      'hotel-f42-wood-pallet-boxes',
+      'hotel-f45-crate-pallet',
+    ],
+    blend('freight-floor'),
+    { chance: 0.5 },
+  );
+  L.spots(
+    [
+      'pharmacy-f26-crate-pallet',
+      'liquor-f11-crate-pallet',
+      'grocery-u38-crate-pallet',
+      'phone-repair-f22-stock-cartons',
+      'hunting-f31-stock-crate',
+    ],
+    blend('stock-room'),
+    { chance: 0.5 },
+  );
 
   L.done('calder');
 }

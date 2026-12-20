@@ -90,7 +90,7 @@ The design is [hangar.md](hangar.md). The material items and loot tables are the
 
 - 9 finished sessions.
 
-- [ ] **Re-evaluate where high-tier Hangar inputs come from** (the user's ask): check every upgrade input against hangar.md → Where required items come from (3+ tables, 2 maps, or sold), then place or swap. Known gaps: `microreactor` (`mythic-industrial`, carried by freight blends, which Calder has no loose spots of; and frozen Port's `reactor-freight` spot), `the-tempest` (one painting spot a map, rare), `pool-pump-impeller-assembly`, `wide-angle-lens` (1 table each), `industrial-air-duct-fan` (2 tables). `scripts/loot-report.mjs <map> --items <rarity>` shows what rolls where. **Read:** hangar.md → Where required items come from.
+- [ ] **Re-evaluate where high-tier Hangar inputs come from** (the user's ask): check every upgrade input against hangar.md → Where required items come from (3+ tables, 2 maps, or sold), then place or swap. Known gaps: `microreactor` (only `mythic-military`, a long shot at the army's loose spots, and frozen Port's `reactor-freight` spot), `the-tempest` (one painting spot a map, rare), `pool-pump-impeller-assembly`, `wide-angle-lens` (1 table each), `industrial-air-duct-fan` (2 tables). `scripts/loot-report.mjs <map> --items <rarity>` shows what rolls where. **Read:** hangar.md → Where required items come from.
 
 - [ ] **Migrate old stashes before H4 ships**: stored pages and vaults are reshaped on load, but a full old stash could fail its check. Prod is no longer wiped (the user's call), so H4 ships with a migration and a test on a full old-format stash.
 
@@ -173,9 +173,10 @@ Port is frozen: no more edits, no map gates in check.mjs, no map tests. It stays
 ## The next port map (planned 2026-12-18 with the user)
 A new port map built on what Port taught (port-lessons.md): smaller than Port, larger than Calder, six parties and eight PMC squads, not square, terraced ground, every building's job and rooms planned and sized before any geometry. It takes over Port's quests and Port-only loot when it ships.
 
-- [ ] **HB-1. The terrain plane.** A draft map of terrain alone: the outline, the terraces and their ramps and stairs, the dock basin, the crossings (a jammed bridge with evacuated cars in the middle), and plain boxes showing where places could stand. Screenshots for the user. If the tools can't make it look good, stop and plan terrain tools with the user instead.
-  - **Read:** port-lessons.md; level-design.md.
-- [ ] **HB-2. Place plan.** Each building's job, its hot spot and the reason for it, its room program and sizes against port-lessons.md's room rules, the PMC spawn pool. A plan sheet for the user before geometry.
+- [ ] **HB-2. Place plan.** The places are picked (features/maps/harbor.md → Places) and stand as placeholder blocks on draft C (`scripts/harbor-plans/c.mjs`, map `harbor`). Next, one building at a time: its job, its hot spot and the reason for it, its room program and sizes against the room rules, as a furnished plan sheet for the user before geometry. Then the PMC spawn pool (the shelf-west spawn sits too close to the container depot).
+  - **Read:** maps/harbor.md; port-lessons.md; level-design.md.
+- [ ] **HB-3. Woods test.** One stand of trees on draft C's shelf with clearings, rocks and fallen trees, to measure draw calls and the frame budget before woods fill the ground between places.
+- [ ] **HB-4. The roaming boss squad.** After the woods: its circuit, how it comes to fights and its rules (features/maps/harbor.md), with its own doc under bosses/ and tests, like the Captain's.
 
 ## Painkillers and injectors (planned 2026-11-12 with the user)
 Consumables that give **timed effects**: painkillers hide pain, injectors boost (or cost) something for a while. They go in the sim (`packages/shared`), so the raid server runs them. The Hangar's rule holds: only items change your character, and only in a raid (hangar.md). Each session puts its new stats in the item editor. Sessions after PK-1 are a first cut; PK-1 may reshape them.

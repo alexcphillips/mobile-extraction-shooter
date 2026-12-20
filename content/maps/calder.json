@@ -2144,12 +2144,36 @@
               "type": "patrol",
               "id": "pt-hotel",
               "points": [
-                { "pos": [187, 0.15, 98], "wait": 4, "radius": 1.5 },
-                { "pos": [168, 0.15, 98], "wait": 4, "radius": 1.5 },
-                { "pos": [168, 0.15, 112], "wait": 4, "radius": 1.5 },
-                { "pos": [202, 0.15, 109], "wait": 4, "radius": 1.5 },
-                { "pos": [186, 3.75, 94.5], "wait": 4, "radius": 1.5 },
-                { "pos": [178, 3.75, 98], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [187, 0.15, 98],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [168, 0.15, 98],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [168, 0.15, 112],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [202, 0.15, 109],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [186, 3.75, 94.5],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [178, 3.75, 98],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2179,12 +2203,36 @@
               "type": "patrol",
               "id": "pt-office",
               "points": [
-                { "pos": [157, 0.15, 205], "wait": 4, "radius": 1.5 },
-                { "pos": [161, 0.15, 224.5], "wait": 4, "radius": 1.5 },
-                { "pos": [153, 0.15, 218], "wait": 4, "radius": 1.5 },
-                { "pos": [157.8, 7.35, 203], "wait": 4, "radius": 1.5 },
-                { "pos": [169, 7.35, 215], "wait": 4, "radius": 1.5 },
-                { "pos": [158, 7.35, 224], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [157, 0.15, 205],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [161, 0.15, 224.5],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [153, 0.15, 218],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [157.8, 7.35, 203],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [169, 7.35, 215],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [158, 7.35, 224],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2214,11 +2262,31 @@
               "type": "patrol",
               "id": "pt-bank",
               "points": [
-                { "pos": [109, 0.15, 158], "wait": 4, "radius": 1.5 },
-                { "pos": [122, 0.15, 158], "wait": 4, "radius": 1.5 },
-                { "pos": [110, 0.15, 166], "wait": 4, "radius": 1.5 },
-                { "pos": [112, -3.85, 149.5], "wait": 4, "radius": 1.5 },
-                { "pos": [123, -3.85, 150], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [109, 0.15, 158],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [122, 0.15, 158],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [110, 0.15, 166],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [112, -3.85, 149.5],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [123, -3.85, 150],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2246,11 +2314,31 @@
               "type": "patrol",
               "id": "pt-market",
               "points": [
-                { "pos": [250, 0.15, 102], "wait": 4, "radius": 1.5 },
-                { "pos": [254, 0.15, 118], "wait": 4, "radius": 1.5 },
-                { "pos": [243, 0.15, 124], "wait": 4, "radius": 1.5 },
-                { "pos": [237, 0.15, 109], "wait": 4, "radius": 1.5 },
-                { "pos": [238, 0.15, 92], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [250, 0.15, 102],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [254, 0.15, 118],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [243, 0.15, 124],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [237, 0.15, 109],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [238, 0.15, 92],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2278,10 +2366,26 @@
               "type": "patrol",
               "id": "pt-checkpoint",
               "points": [
-                { "pos": [133, 0.15, 116], "wait": 4, "radius": 1.5 },
-                { "pos": [139, 0.15, 117], "wait": 4, "radius": 1.5 },
-                { "pos": [146, 0.15, 128], "wait": 4, "radius": 1.5 },
-                { "pos": [139, 0.15, 126], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [133, 0.15, 116],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [139, 0.15, 117],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [146, 0.15, 128],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [139, 0.15, 126],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2311,10 +2415,26 @@
               "type": "patrol",
               "id": "pt-garage",
               "points": [
-                { "pos": [114, 0.15, 228], "wait": 4, "radius": 1.5 },
-                { "pos": [122, 0.15, 216], "wait": 4, "radius": 1.5 },
-                { "pos": [122, 3.75, 244], "wait": 4, "radius": 1.5 },
-                { "pos": [114, 3.75, 222], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [114, 0.15, 228],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [122, 0.15, 216],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [122, 3.75, 244],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [114, 3.75, 222],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2344,10 +2464,26 @@
               "type": "patrol",
               "id": "pt-pharmacy",
               "points": [
-                { "pos": [63.5, 0.15, 111], "wait": 4, "radius": 1.5 },
-                { "pos": [54, 0.15, 106], "wait": 4, "radius": 1.5 },
-                { "pos": [62, 0.15, 127], "wait": 4, "radius": 1.5 },
-                { "pos": [53, 0.15, 126.5], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [63.5, 0.15, 111],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [54, 0.15, 106],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [62, 0.15, 127],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [53, 0.15, 126.5],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2377,9 +2513,21 @@
               "type": "patrol",
               "id": "pt-gas",
               "points": [
-                { "pos": [307, 0.15, 57], "wait": 4, "radius": 1.5 },
-                { "pos": [307, 0.15, 40], "wait": 4, "radius": 1.5 },
-                { "pos": [318, 0.15, 60.5], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [307, 0.15, 57],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [307, 0.15, 40],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [318, 0.15, 60.5],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2409,12 +2557,36 @@
               "type": "patrol",
               "id": "pt-grocery",
               "points": [
-                { "pos": [179, 0.15, 55], "wait": 4, "radius": 1.5 },
-                { "pos": [176, 0.15, 45], "wait": 4, "radius": 1.5 },
-                { "pos": [185, 0.15, 44], "wait": 4, "radius": 1.5 },
-                { "pos": [184, 0.15, 57], "wait": 4, "radius": 1.5 },
-                { "pos": [175, 3.75, 54], "wait": 4, "radius": 1.5 },
-                { "pos": [182, 3.75, 45], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [179, 0.15, 55],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [176, 0.15, 45],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [185, 0.15, 44],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [184, 0.15, 57],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [175, 3.75, 54],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [182, 3.75, 45],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2433,11 +2605,31 @@
               "type": "patrol",
               "id": "pt-liquor",
               "points": [
-                { "pos": [213, 0.15, 57], "wait": 4, "radius": 1.5 },
-                { "pos": [210, 0.15, 47], "wait": 4, "radius": 1.5 },
-                { "pos": [224, 0.15, 48], "wait": 4, "radius": 1.5 },
-                { "pos": [224, 0.15, 62], "wait": 4, "radius": 1.5 },
-                { "pos": [210, 0.15, 63], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [213, 0.15, 57],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [210, 0.15, 47],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [224, 0.15, 48],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [224, 0.15, 62],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [210, 0.15, 63],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2456,14 +2648,46 @@
               "type": "patrol",
               "id": "pt-laundromat",
               "points": [
-                { "pos": [138.5, 0.15, 62], "wait": 4, "radius": 1.5 },
-                { "pos": [144, 0.15, 59], "wait": 4, "radius": 1.5 },
-                { "pos": [133.5, 0.15, 47], "wait": 4, "radius": 1.5 },
-                { "pos": [133.5, 0.15, 37], "wait": 4, "radius": 1.5 },
-                { "pos": [145, 0.15, 36], "wait": 4, "radius": 1.5 },
-                { "pos": [140, 0.15, 42], "wait": 4, "radius": 1.5 },
-                { "pos": [140.5, 0.15, 49], "wait": 4, "radius": 1.5 },
-                { "pos": [145, 0.15, 49.5], "wait": 4, "radius": 1.5 }
+                {
+                  "pos": [138.5, 0.15, 62],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [144, 0.15, 59],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [133.5, 0.15, 47],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [133.5, 0.15, 37],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [145, 0.15, 36],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [140, 0.15, 42],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [140.5, 0.15, 49],
+                  "wait": 4,
+                  "radius": 1.5
+                },
+                {
+                  "pos": [145, 0.15, 49.5],
+                  "wait": 4,
+                  "radius": 1.5
+                }
               ],
               "loop": true
             },
@@ -2490,12 +2714,36 @@
               "type": "patrol",
               "id": "pt-avenue-1",
               "points": [
-                { "pos": [90, 0, 105], "wait": 2, "radius": 3 },
-                { "pos": [90, 0, 150], "wait": 2, "radius": 3 },
-                { "pos": [90, 0, 190], "wait": 2, "radius": 3 },
-                { "pos": [90, 0, 245], "wait": 2, "radius": 3 },
-                { "pos": [90, 0, 190], "wait": 2, "radius": 3 },
-                { "pos": [90, 0, 150], "wait": 2, "radius": 3 }
+                {
+                  "pos": [90, 0, 105],
+                  "wait": 2,
+                  "radius": 3
+                },
+                {
+                  "pos": [90, 0, 150],
+                  "wait": 2,
+                  "radius": 3
+                },
+                {
+                  "pos": [90, 0, 190],
+                  "wait": 2,
+                  "radius": 3
+                },
+                {
+                  "pos": [90, 0, 245],
+                  "wait": 2,
+                  "radius": 3
+                },
+                {
+                  "pos": [90, 0, 190],
+                  "wait": 2,
+                  "radius": 3
+                },
+                {
+                  "pos": [90, 0, 150],
+                  "wait": 2,
+                  "radius": 3
+                }
               ],
               "loop": true
             },
@@ -2513,12 +2761,36 @@
               "type": "patrol",
               "id": "pt-avenue-2",
               "points": [
-                { "pos": [270, 0, 60], "wait": 2, "radius": 3 },
-                { "pos": [270, 0, 100], "wait": 2, "radius": 3 },
-                { "pos": [270, 0, 145], "wait": 2, "radius": 3 },
-                { "pos": [270, 0, 185], "wait": 2, "radius": 3 },
-                { "pos": [270, 0, 145], "wait": 2, "radius": 3 },
-                { "pos": [270, 0, 100], "wait": 2, "radius": 3 }
+                {
+                  "pos": [270, 0, 60],
+                  "wait": 2,
+                  "radius": 3
+                },
+                {
+                  "pos": [270, 0, 100],
+                  "wait": 2,
+                  "radius": 3
+                },
+                {
+                  "pos": [270, 0, 145],
+                  "wait": 2,
+                  "radius": 3
+                },
+                {
+                  "pos": [270, 0, 185],
+                  "wait": 2,
+                  "radius": 3
+                },
+                {
+                  "pos": [270, 0, 145],
+                  "wait": 2,
+                  "radius": 3
+                },
+                {
+                  "pos": [270, 0, 100],
+                  "wait": 2,
+                  "radius": 3
+                }
               ],
               "loop": true
             },
@@ -12854,11 +13126,40 @@
                   "size": [52.2, 3.3, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": 15, "width": 4.2, "bottom": 0, "top": 3 },
-                    { "along": -22, "width": 1.8, "bottom": 1.2, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": -14, "width": 1.8, "bottom": 1.2, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": -5, "width": 2.4, "bottom": 1.2, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": 5, "width": 2.4, "bottom": 1.2, "top": 2.7, "glass": "#9fd0d8" }
+                    {
+                      "along": 15,
+                      "width": 4.2,
+                      "bottom": 0,
+                      "top": 3
+                    },
+                    {
+                      "along": -22,
+                      "width": 1.8,
+                      "bottom": 1.2,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -14,
+                      "width": 1.8,
+                      "bottom": 1.2,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -5,
+                      "width": 2.4,
+                      "bottom": 1.2,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 5,
+                      "width": 2.4,
+                      "bottom": 1.2,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -12867,7 +13168,14 @@
                   "pos": [168, 0.15, 96],
                   "size": [15.8, 3.3, 0.2],
                   "color": "#e0d8c8",
-                  "openings": [{ "along": -2, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -2,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "hotel-wall-3",
@@ -12875,7 +13183,14 @@
                   "pos": [204, 0.15, 96],
                   "size": [15.8, 3.3, 0.2],
                   "color": "#e0d8c8",
-                  "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "hotel-wall-4",
@@ -12884,10 +13199,32 @@
                   "size": [35.8, 3.3, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -8, "width": 4, "bottom": 0, "top": 2.8 },
-                    { "along": 6, "width": 3.4, "bottom": 0, "top": 2.8 },
-                    { "along": -14.5, "width": 3, "bottom": 1.2, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": -1.5, "width": 3, "bottom": 1.2, "top": 2.7, "glass": "#9fd0d8" }
+                    {
+                      "along": -8,
+                      "width": 4,
+                      "bottom": 0,
+                      "top": 2.8
+                    },
+                    {
+                      "along": 6,
+                      "width": 3.4,
+                      "bottom": 0,
+                      "top": 2.8
+                    },
+                    {
+                      "along": -14.5,
+                      "width": 3,
+                      "bottom": 1.2,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -1.5,
+                      "width": 3,
+                      "bottom": 1.2,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -12896,7 +13233,14 @@
                   "pos": [204, 0.15, 113],
                   "size": [15.8, 3.3, 0.2],
                   "color": "#e0d8c8",
-                  "openings": [{ "along": 3.5, "width": 2.2, "bottom": 0, "top": 2.6 }]
+                  "openings": [
+                    {
+                      "along": 3.5,
+                      "width": 2.2,
+                      "bottom": 0,
+                      "top": 2.6
+                    }
+                  ]
                 },
                 {
                   "id": "hotel-wall-6",
@@ -12905,8 +13249,20 @@
                   "size": [16.2, 3.3, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -3.5, "width": 2.6, "bottom": 1.2, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": 3.5, "width": 2.6, "bottom": 1.2, "top": 2.7, "glass": "#9fd0d8" }
+                    {
+                      "along": -3.5,
+                      "width": 2.6,
+                      "bottom": 1.2,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 3.5,
+                      "width": 2.6,
+                      "bottom": 1.2,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -12916,12 +13272,48 @@
                   "size": [52.2, 3.4, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -23, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": -17, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": -9, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": 0, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": 9, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": 15, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" }
+                    {
+                      "along": -23,
+                      "width": 1.8,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -17,
+                      "width": 1.8,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -9,
+                      "width": 1.8,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 0,
+                      "width": 1.8,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 9,
+                      "width": 1.8,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 15,
+                      "width": 1.8,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -12931,9 +13323,24 @@
                   "size": [51.8, 3.4, 0.2],
                   "color": "#e0d8c8",
                   "openings": [
-                    { "along": -4, "width": 9, "bottom": 0, "top": 2.8 },
-                    { "along": 8.2, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 21.5, "width": 1.6, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": -4,
+                      "width": 9,
+                      "bottom": 0,
+                      "top": 2.8
+                    },
+                    {
+                      "along": 8.2,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 21.5,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -12943,10 +13350,34 @@
                   "size": [36, 3.4, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -15.1, "width": 2, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": -11.1, "width": 2, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": -5.1, "width": 2, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": -1.1, "width": 2, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" }
+                    {
+                      "along": -15.1,
+                      "width": 2,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -11.1,
+                      "width": 2,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -5.1,
+                      "width": 2,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -1.1,
+                      "width": 2,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -12956,9 +13387,24 @@
                   "size": [15.8, 7, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -4.5, "width": 2, "bottom": 0, "top": 2.6 },
-                    { "along": 4.5, "width": 2, "bottom": 0, "top": 2.6 },
-                    { "along": 0, "width": 4, "bottom": 3.6, "top": 6 }
+                    {
+                      "along": -4.5,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": 4.5,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": 0,
+                      "width": 4,
+                      "bottom": 3.6,
+                      "top": 6
+                    }
                   ]
                 },
                 {
@@ -12968,9 +13414,26 @@
                   "size": [16.2, 7, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": 0, "width": 2.4, "bottom": 0, "top": 2.6 },
-                    { "along": -4, "width": 2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" },
-                    { "along": 4, "width": 2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" }
+                    {
+                      "along": 0,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": -4,
+                      "width": 2,
+                      "bottom": 1.2,
+                      "top": 5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 4,
+                      "width": 2,
+                      "bottom": 1.2,
+                      "top": 5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -12981,7 +13444,13 @@
                   "size": [15.9, 3.3, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -5.95, "width": 1.8, "bottom": 1.2, "top": 2.7, "glass": "#9fd0d8" }
+                    {
+                      "along": -5.95,
+                      "width": 1.8,
+                      "bottom": 1.2,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -12992,8 +13461,18 @@
                   "size": [15.9, 3.3, 0.2],
                   "color": "#e0d8c8",
                   "openings": [
-                    { "along": -5.05, "width": 1.8, "bottom": 0, "top": 2.6 },
-                    { "along": 3.55, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": -5.05,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": 3.55,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -13004,8 +13483,18 @@
                   "size": [37.8, 3.3, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -15, "width": 2.2, "bottom": 0, "top": 2.6 },
-                    { "along": 4.1, "width": 1.8, "bottom": 0, "top": 2.6 }
+                    {
+                      "along": -15,
+                      "width": 2.2,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": 4.1,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.6
+                    }
                   ]
                 },
                 {
@@ -13016,8 +13505,19 @@
                   "size": [37.8, 3.3, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -7.6, "width": 2.2, "bottom": 0, "top": 2.4 },
-                    { "along": -15, "width": 1.8, "bottom": 1.2, "top": 2.7, "glass": "#9fd0d8" }
+                    {
+                      "along": -7.6,
+                      "width": 2.2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -15,
+                      "width": 1.8,
+                      "bottom": 1.2,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -13028,9 +13528,27 @@
                   "size": [15.9, 3.4, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": 5.05, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": 0.05, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": -5.95, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" }
+                    {
+                      "along": 5.05,
+                      "width": 1.8,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 0.05,
+                      "width": 1.8,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -5.95,
+                      "width": 1.8,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -13040,7 +13558,14 @@
                   "yaw": 90,
                   "size": [11.8, 3.4, 0.2],
                   "color": "#e0d8c8",
-                  "openings": [{ "along": -3.5, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -3.5,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "hotel-wall-18",
@@ -13058,7 +13583,14 @@
                   "yaw": 90,
                   "size": [11.8, 3.4, 0.2],
                   "color": "#e0d8c8",
-                  "openings": [{ "along": -3.5, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -3.5,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "hotel-wall-20",
@@ -13068,7 +13600,13 @@
                   "size": [15.8, 3.4, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -6, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" }
+                    {
+                      "along": -6,
+                      "width": 1.8,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -13078,7 +13616,14 @@
                   "yaw": 90,
                   "size": [3.9, 3.4, 0.2],
                   "color": "#e0d8c8",
-                  "openings": [{ "along": 0.05, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 0.05,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "hotel-wall-22",
@@ -13087,7 +13632,14 @@
                   "yaw": 90,
                   "size": [3.8, 3.4, 0.2],
                   "color": "#e0d8c8",
-                  "openings": [{ "along": 0, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "hotel-wall-23",
@@ -13097,9 +13649,27 @@
                   "size": [21.9, 7, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": 4.75, "width": 2.2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" },
-                    { "along": -0.25, "width": 2.2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" },
-                    { "along": -5.25, "width": 2.2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" }
+                    {
+                      "along": 4.75,
+                      "width": 2.2,
+                      "bottom": 1.2,
+                      "top": 5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -0.25,
+                      "width": 2.2,
+                      "bottom": 1.2,
+                      "top": 5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -5.25,
+                      "width": 2.2,
+                      "bottom": 1.2,
+                      "top": 5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -13110,9 +13680,26 @@
                   "size": [21.9, 7, 0.2],
                   "color": "#ddd6c8",
                   "openings": [
-                    { "along": -1.05, "width": 2.2, "bottom": 0, "top": 2.6 },
-                    { "along": 5.45, "width": 2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" },
-                    { "along": -7.05, "width": 2, "bottom": 1.2, "top": 5, "glass": "#9fd0d8" }
+                    {
+                      "along": -1.05,
+                      "width": 2.2,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": 5.45,
+                      "width": 2,
+                      "bottom": 1.2,
+                      "top": 5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -7.05,
+                      "width": 2,
+                      "bottom": 1.2,
+                      "top": 5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -13163,7 +13750,14 @@
                   "yaw": 90,
                   "size": [7.3, 3.3, 0.2],
                   "color": "#e0d8c8",
-                  "openings": [{ "along": -2.25, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -2.25,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "hotel-luggage-3",
@@ -16536,7 +17130,9 @@
                   "type": "lootSpawn",
                   "id": "hotel-command-intel",
                   "pos": [160.51, 4.51, 90.18],
-                  "mix": { "blend": "intel-files" },
+                  "mix": {
+                    "blend": "intel-files"
+                  },
                   "chance": 0.5
                 },
                 {
@@ -16561,6 +17157,24 @@
                   "id": "hotel-upstairs-bar-loot",
                   "pos": [181, 4.87, 86.9],
                   "lootTable": "bar",
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f42-wood-pallet-boxes-loot",
+                  "pos": [203.6, 1.21, 91],
+                  "mix": {
+                    "blend": "freight-floor"
+                  },
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hotel-f45-crate-pallet-loot",
+                  "pos": [206.6, 2.02, 92.2],
+                  "mix": {
+                    "blend": "freight-floor"
+                  },
                   "chance": 0.5
                 }
               ]
@@ -22831,12 +23445,47 @@
                   "size": [40.2, 3.3, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": 1, "width": 4, "bottom": 0, "top": 2.8 },
-                    { "along": -17, "width": 3, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" },
-                    { "along": -12, "width": 3, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" },
-                    { "along": -5, "width": 4, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" },
-                    { "along": 7, "width": 4, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" },
-                    { "along": 15.5, "width": 4, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" }
+                    {
+                      "along": 1,
+                      "width": 4,
+                      "bottom": 0,
+                      "top": 2.8
+                    },
+                    {
+                      "along": -17,
+                      "width": 3,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -12,
+                      "width": 3,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -5,
+                      "width": 4,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 7,
+                      "width": 4,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 15.5,
+                      "width": 4,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -22846,9 +23495,24 @@
                   "size": [30.8, 3.3, 0.2],
                   "color": "#cfd2d0",
                   "openings": [
-                    { "along": -2.5, "width": 2.4, "bottom": 0, "top": 2.4 },
-                    { "along": 13.5, "width": 2.4, "bottom": 0, "top": 2.4 },
-                    { "along": -10.5, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": -2.5,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 13.5,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -10.5,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -22857,7 +23521,14 @@
                   "pos": [175.5, 0.15, 212],
                   "size": [8.8, 3.3, 0.2],
                   "color": "#cfd2d0",
-                  "openings": [{ "along": 0.5, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0.5,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "office-wall-4",
@@ -22865,7 +23536,14 @@
                   "pos": [145.5, 0.15, 214],
                   "size": [10.8, 3.3, 0.2],
                   "color": "#cfd2d0",
-                  "openings": [{ "along": -3, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -3,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "office-wall-5",
@@ -22874,8 +23552,18 @@
                   "size": [30.8, 3.3, 0.2],
                   "color": "#cfd2d0",
                   "openings": [
-                    { "along": -13, "width": 2.4, "bottom": 0, "top": 2.4 },
-                    { "along": 5.5, "width": 4, "bottom": 0, "top": 2.6 }
+                    {
+                      "along": -13,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 5.5,
+                      "width": 4,
+                      "bottom": 0,
+                      "top": 2.6
+                    }
                   ]
                 },
                 {
@@ -22885,10 +23573,32 @@
                   "size": [40.2, 3.3, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": 1, "width": 3, "bottom": 0, "top": 2.6 },
-                    { "along": -16, "width": 4, "bottom": 0, "top": 2.9 },
-                    { "along": -4, "width": 2.4, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" },
-                    { "along": 6, "width": 2.4, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" }
+                    {
+                      "along": 1,
+                      "width": 3,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": -16,
+                      "width": 4,
+                      "bottom": 0,
+                      "top": 2.9
+                    },
+                    {
+                      "along": -4,
+                      "width": 2.4,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 6,
+                      "width": 2.4,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -22922,8 +23632,18 @@
                   "size": [10.8, 3.4, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": -2.9, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 3.1, "width": 1.6, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": -2.9,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 3.1,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -22932,7 +23652,14 @@
                   "pos": [145.5, 7.35, 214],
                   "size": [10.8, 3.4, 0.2],
                   "color": "#cfd2d0",
-                  "openings": [{ "along": -3, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -3,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "office-wall-12",
@@ -22941,17 +23668,83 @@
                   "size": [40.2, 3.4, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": -18.4, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -16.1, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -12.6, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -10.4, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -6.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -3, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 0.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 4, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 7.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 11, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 16.5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" }
+                    {
+                      "along": -18.4,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -16.1,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -12.6,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -10.4,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -6.5,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -3,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 0.5,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 4,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 7.5,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 11,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 16.5,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -22961,9 +23754,24 @@
                   "size": [28.8, 3.4, 0.2],
                   "color": "#cfd2d0",
                   "openings": [
-                    { "along": -12.5, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 3.5, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 6.5, "width": 1.2, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": -12.5,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 3.5,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 6.5,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -22973,9 +23781,24 @@
                   "size": [30.8, 3.4, 0.2],
                   "color": "#cfd2d0",
                   "openings": [
-                    { "along": 5.5, "width": 11.8, "bottom": 0, "top": 3.4 },
-                    { "along": -2.5, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 13.5, "width": 2, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": 5.5,
+                      "width": 11.8,
+                      "bottom": 0,
+                      "top": 3.4
+                    },
+                    {
+                      "along": -2.5,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 13.5,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -22985,12 +23808,48 @@
                   "size": [40.2, 3.4, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": -17, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -12, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -5, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -1, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 3, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 7, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" }
+                    {
+                      "along": -17,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -12,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -5,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -1,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 3,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 7,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -23017,7 +23876,13 @@
                   "size": [31.8, 3.3, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": 10, "width": 3, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" }
+                    {
+                      "along": 10,
+                      "width": 3,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -23028,10 +23893,30 @@
                   "size": [31.8, 3.3, 0.2],
                   "color": "#cfd2d0",
                   "openings": [
-                    { "along": 10, "width": 2.2, "bottom": 0, "top": 2.4 },
-                    { "along": 1, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": -3.4, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -13, "width": 1.8, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": 10,
+                      "width": 2.2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 1,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -3.4,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -13,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -23042,9 +23927,24 @@
                   "size": [31.8, 3.3, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": 8, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -3.2, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -9.2, "width": 1.4, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": 8,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -3.2,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -9.2,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -23055,9 +23955,26 @@
                   "size": [31.8, 3.3, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": -9.5, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 12, "width": 3, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" },
-                    { "along": 5, "width": 3, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" }
+                    {
+                      "along": -9.5,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 12,
+                      "width": 3,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 5,
+                      "width": 3,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -23076,7 +23993,14 @@
                   "yaw": 90,
                   "size": [13.8, 3.3, 0.2],
                   "color": "#cfd2d0",
-                  "openings": [{ "along": -5, "width": 3, "bottom": 0, "top": 2.6 }]
+                  "openings": [
+                    {
+                      "along": -5,
+                      "width": 3,
+                      "bottom": 0,
+                      "top": 2.6
+                    }
+                  ]
                 },
                 {
                   "id": "office-wall-24",
@@ -23085,7 +24009,14 @@
                   "yaw": 90,
                   "size": [13.8, 3.3, 0.2],
                   "color": "#cfd2d0",
-                  "openings": [{ "along": -5, "width": 3, "bottom": 0, "top": 2.6 }]
+                  "openings": [
+                    {
+                      "along": -5,
+                      "width": 3,
+                      "bottom": 0,
+                      "top": 2.6
+                    }
+                  ]
                 },
                 {
                   "id": "office-wall-25",
@@ -23094,7 +24025,14 @@
                   "yaw": 90,
                   "size": [7.8, 3.3, 0.2],
                   "color": "#cfd2d0",
-                  "openings": [{ "along": 2.5, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 2.5,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "office-wall-26",
@@ -23104,11 +24042,41 @@
                   "size": [31.8, 3.4, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": 13, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 8, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 3, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -6, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -13, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" }
+                    {
+                      "along": 13,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 8,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 3,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -6,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -13,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -23119,10 +24087,30 @@
                   "size": [31.8, 3.4, 0.2],
                   "color": "#cfd2d0",
                   "openings": [
-                    { "along": 7, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": -13, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": -3.4, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 0.6, "width": 1.6, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": 7,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -13,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -3.4,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 0.6,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -23132,7 +24120,14 @@
                   "yaw": 90,
                   "size": [10.8, 3.4, 0.2],
                   "color": "#cfd2d0",
-                  "openings": [{ "along": 1.5, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 1.5,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "office-wall-29",
@@ -23141,7 +24136,14 @@
                   "yaw": 90,
                   "size": [11.8, 3.4, 0.2],
                   "color": "#cfd2d0",
-                  "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "office-wall-30",
@@ -23151,9 +24153,27 @@
                   "size": [31.8, 3.4, 0.2],
                   "color": "#5a6066",
                   "openings": [
-                    { "along": 10, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": 1, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" },
-                    { "along": -3, "width": 0.6, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" }
+                    {
+                      "along": 10,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 1,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -3,
+                      "width": 0.6,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -23172,7 +24192,14 @@
                   "yaw": 90,
                   "size": [13.8, 3.4, 0.2],
                   "color": "#cfd2d0",
-                  "openings": [{ "along": -5, "width": 3, "bottom": 0, "top": 2.6 }]
+                  "openings": [
+                    {
+                      "along": -5,
+                      "width": 3,
+                      "bottom": 0,
+                      "top": 2.6
+                    }
+                  ]
                 },
                 {
                   "id": "office-wall-33",
@@ -23181,7 +24208,14 @@
                   "yaw": 90,
                   "size": [13.8, 3.4, 0.2],
                   "color": "#cfd2d0",
-                  "openings": [{ "along": -5, "width": 3, "bottom": 0, "top": 2.6 }]
+                  "openings": [
+                    {
+                      "along": -5,
+                      "width": 3,
+                      "bottom": 0,
+                      "top": 2.6
+                    }
+                  ]
                 },
                 {
                   "id": "office-wall-34",
@@ -23191,8 +24225,18 @@
                   "size": [19.8, 3.4, 0.2],
                   "color": "#cfd2d0",
                   "openings": [
-                    { "along": 6, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -3.2, "width": 1.4, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": 6,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -3.2,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -27307,8 +28351,19 @@
                   "size": [28.2, 3.6, 0.2],
                   "color": "#a3a09a",
                   "openings": [
-                    { "along": 11, "width": 4.2, "bottom": 0, "top": 3.1 },
-                    { "along": -10, "width": 2.2, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" }
+                    {
+                      "along": 11,
+                      "width": 4.2,
+                      "bottom": 0,
+                      "top": 3.1
+                    },
+                    {
+                      "along": -10,
+                      "width": 2.2,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -27334,8 +28389,20 @@
                   "size": [28.2, 3.6, 0.2],
                   "color": "#a3a09a",
                   "openings": [
-                    { "along": -10, "width": 2.2, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" },
-                    { "along": 0, "width": 2.2, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" }
+                    {
+                      "along": -10,
+                      "width": 2.2,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 0,
+                      "width": 2.2,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -27344,7 +28411,14 @@
                   "pos": [122, 0.15, 153],
                   "size": [3.8, 3.6, 0.2],
                   "color": "#d3cbb9",
-                  "openings": [{ "along": -0.8, "width": 1.4, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -0.8,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "bank-wall-6",
@@ -27352,7 +28426,14 @@
                   "pos": [125, 0.15, 164],
                   "size": [9.8, 3.6, 0.2],
                   "color": "#d3cbb9",
-                  "openings": [{ "along": -2.2, "width": 1.4, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -2.2,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "bank-wall-7",
@@ -27369,8 +28450,18 @@
                   "size": [14, 8, 0.2],
                   "color": "#a3a09a",
                   "openings": [
-                    { "along": -4.9, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": 1.9, "width": 5, "bottom": 0, "top": 2.9 }
+                    {
+                      "along": -4.9,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": 1.9,
+                      "width": 5,
+                      "bottom": 0,
+                      "top": 2.9
+                    }
                   ]
                 },
                 {
@@ -27380,8 +28471,18 @@
                   "size": [14, 8, 0.2],
                   "color": "#a3a09a",
                   "openings": [
-                    { "along": -3.9, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 3.1, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": -3.9,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 3.1,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -27392,7 +28493,13 @@
                   "size": [5.8, 3.6, 0.2],
                   "color": "#a3a09a",
                   "openings": [
-                    { "along": 0, "width": 2.2, "bottom": 0.9, "top": 2.6, "glass": "#9fd0d8" }
+                    {
+                      "along": 0,
+                      "width": 2.2,
+                      "bottom": 0.9,
+                      "top": 2.6,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -27403,7 +28510,13 @@
                   "size": [5.8, 3.6, 0.2],
                   "color": "#a3a09a",
                   "openings": [
-                    { "along": 0, "width": 2.2, "bottom": 1.2, "top": 2.8, "glass": "#9fd0d8" }
+                    {
+                      "along": 0,
+                      "width": 2.2,
+                      "bottom": 1.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -27431,7 +28544,14 @@
                   "yaw": 90,
                   "size": [5.9, 3.6, 0.2],
                   "color": "#d3cbb9",
-                  "openings": [{ "along": -0.05, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -0.05,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "bank-wall-15",
@@ -27450,9 +28570,24 @@
                   "size": [31.8, 3.6, 0.2],
                   "color": "#d3cbb9",
                   "openings": [
-                    { "along": 7.5, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -4.4, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -10.5, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": 7.5,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -4.4,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -10.5,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -27462,7 +28597,14 @@
                   "yaw": 90,
                   "size": [31.8, 3.6, 0.2],
                   "color": "#a3a09a",
-                  "openings": [{ "along": -12, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -12,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "bank-wall-18",
@@ -27472,9 +28614,26 @@
                   "size": [19.8, 8, 0.2],
                   "color": "#a3a09a",
                   "openings": [
-                    { "along": 0, "width": 2.6, "bottom": 0, "top": 3 },
-                    { "along": 4, "width": 2.2, "bottom": 4.2, "top": 7, "glass": "#9fd0d8" },
-                    { "along": -4, "width": 2.2, "bottom": 4.2, "top": 7, "glass": "#9fd0d8" }
+                    {
+                      "along": 0,
+                      "width": 2.6,
+                      "bottom": 0,
+                      "top": 3
+                    },
+                    {
+                      "along": 4,
+                      "width": 2.2,
+                      "bottom": 4.2,
+                      "top": 7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -4,
+                      "width": 2.2,
+                      "bottom": 4.2,
+                      "top": 7,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -27485,8 +28644,18 @@
                   "size": [20, 8, 0.2],
                   "color": "#a3a09a",
                   "openings": [
-                    { "along": -8, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 8, "width": 1.6, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": -8,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 8,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -29489,8 +30658,18 @@
                   "size": [13.8, 3.85, 0.2],
                   "color": "#8b9094",
                   "openings": [
-                    { "along": -3, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 4, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": -3,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 4,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -29533,7 +30712,14 @@
                   "yaw": 90,
                   "size": [21.8, 3.85, 0.2],
                   "color": "#8b9094",
-                  "openings": [{ "along": 3, "width": 2, "bottom": 0, "top": 2.3 }]
+                  "openings": [
+                    {
+                      "along": 3,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.3
+                    }
+                  ]
                 },
                 {
                   "id": "bank-vault-wall-8",
@@ -31399,8 +32585,18 @@
                   "size": [30.2, 4.6, 0.2],
                   "color": "#4f6f5f",
                   "openings": [
-                    { "along": -10, "width": 4.2, "bottom": 0, "top": 3.4 },
-                    { "along": -2, "width": 4.2, "bottom": 0, "top": 3.4 }
+                    {
+                      "along": -10,
+                      "width": 4.2,
+                      "bottom": 0,
+                      "top": 3.4
+                    },
+                    {
+                      "along": -2,
+                      "width": 4.2,
+                      "bottom": 0,
+                      "top": 3.4
+                    }
                   ]
                 },
                 {
@@ -31410,9 +32606,24 @@
                   "size": [29.8, 4.6, 0.2],
                   "color": "#a8aaa2",
                   "openings": [
-                    { "along": -4, "width": 3, "bottom": 0, "top": 3 },
-                    { "along": 9.4, "width": 2, "bottom": 0, "top": 2.6 },
-                    { "along": -12, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": -4,
+                      "width": 3,
+                      "bottom": 0,
+                      "top": 3
+                    },
+                    {
+                      "along": 9.4,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": -12,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -31421,7 +32632,14 @@
                   "pos": [231, 0.15, 104],
                   "size": [5.8, 4.6, 0.2],
                   "color": "#a8aaa2",
-                  "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "market-wall-4",
@@ -31429,7 +32647,14 @@
                   "pos": [231, 0.15, 117],
                   "size": [5.8, 4.6, 0.2],
                   "color": "#a8aaa2",
-                  "openings": [{ "along": 0, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "market-wall-5",
@@ -31438,8 +32663,19 @@
                   "size": [30.2, 4.6, 0.2],
                   "color": "#4f6f5f",
                   "openings": [
-                    { "along": 0, "width": 1.8, "bottom": 0, "top": 2.4 },
-                    { "along": 9, "width": 4, "bottom": 1.2, "top": 3.1, "glass": "#9fd0d8" }
+                    {
+                      "along": 0,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 9,
+                      "width": 4,
+                      "bottom": 1.2,
+                      "top": 3.1,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -31449,7 +32685,14 @@
                   "yaw": 90,
                   "size": [45.8, 4.6, 0.2],
                   "color": "#4f6f5f",
-                  "openings": [{ "along": -4, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -4,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "market-wall-7",
@@ -31458,7 +32701,14 @@
                   "yaw": 90,
                   "size": [9.8, 4.6, 0.2],
                   "color": "#a8aaa2",
-                  "openings": [{ "along": -1, "width": 2, "bottom": 0, "top": 2.6 }]
+                  "openings": [
+                    {
+                      "along": -1,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.6
+                    }
+                  ]
                 },
                 {
                   "id": "market-wall-8",
@@ -31468,11 +32718,39 @@
                   "size": [45.8, 4.6, 0.2],
                   "color": "#4f6f5f",
                   "openings": [
-                    { "along": -12, "width": 4, "bottom": 0, "top": 2.8 },
-                    { "along": 6, "width": 2, "bottom": 0, "top": 2.6 },
-                    { "along": 1, "width": 3.6, "bottom": 1.2, "top": 3.1, "glass": "#9fd0d8" },
-                    { "along": -4.4, "width": 3.6, "bottom": 1.2, "top": 3.1, "glass": "#9fd0d8" },
-                    { "along": -17.6, "width": 3.6, "bottom": 1.2, "top": 3.1, "glass": "#9fd0d8" }
+                    {
+                      "along": -12,
+                      "width": 4,
+                      "bottom": 0,
+                      "top": 2.8
+                    },
+                    {
+                      "along": 6,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": 1,
+                      "width": 3.6,
+                      "bottom": 1.2,
+                      "top": 3.1,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -4.4,
+                      "width": 3.6,
+                      "bottom": 1.2,
+                      "top": 3.1,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -17.6,
+                      "width": 3.6,
+                      "bottom": 1.2,
+                      "top": 3.1,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -31483,8 +32761,18 @@
                   "size": [35.8, 4.6, 0.2],
                   "color": "#a8aaa2",
                   "openings": [
-                    { "along": 3, "width": 2, "bottom": 0, "top": 2.6 },
-                    { "along": -12.6, "width": 3, "bottom": 0, "top": 2.6 }
+                    {
+                      "along": 3,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": -12.6,
+                      "width": 3,
+                      "bottom": 0,
+                      "top": 2.6
+                    }
                   ]
                 },
                 {
@@ -32458,6 +33746,24 @@
                   "pos": [239.8, 1.21, 123.86],
                   "lootTable": "household",
                   "chance": 0.4
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f51-crate-pallet-loot",
+                  "pos": [229.2, 2.02, 87],
+                  "mix": {
+                    "blend": "freight-floor"
+                  },
+                  "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "market-f53-wood-pallet-boxes-loot",
+                  "pos": [236.6, 1.21, 86],
+                  "mix": {
+                    "blend": "freight-floor"
+                  },
+                  "chance": 0.5
                 }
               ]
             },
@@ -37240,9 +38546,24 @@
                   "size": [32.2, 3.3, 0.2],
                   "color": "#a29f96",
                   "openings": [
-                    { "along": 8, "width": 2.4, "bottom": 0, "top": 2.4 },
-                    { "along": -11, "width": 7, "bottom": 2.1, "top": 2.9 },
-                    { "along": -1, "width": 7, "bottom": 2.1, "top": 2.9 }
+                    {
+                      "along": 8,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -11,
+                      "width": 7,
+                      "bottom": 2.1,
+                      "top": 2.9
+                    },
+                    {
+                      "along": -1,
+                      "width": 7,
+                      "bottom": 2.1,
+                      "top": 2.9
+                    }
                   ]
                 },
                 {
@@ -37268,9 +38589,24 @@
                   "size": [32.2, 3.2, 0.2],
                   "color": "#a29f96",
                   "openings": [
-                    { "along": -10, "width": 6, "bottom": 1.1, "top": 1.7 },
-                    { "along": 0, "width": 6, "bottom": 1.1, "top": 1.7 },
-                    { "along": 10, "width": 6, "bottom": 1.1, "top": 1.7 }
+                    {
+                      "along": -10,
+                      "width": 6,
+                      "bottom": 1.1,
+                      "top": 1.7
+                    },
+                    {
+                      "along": 0,
+                      "width": 6,
+                      "bottom": 1.1,
+                      "top": 1.7
+                    },
+                    {
+                      "along": 10,
+                      "width": 6,
+                      "bottom": 1.1,
+                      "top": 1.7
+                    }
                   ]
                 },
                 {
@@ -37281,11 +38617,36 @@
                   "size": [51.8, 3.3, 0.2],
                   "color": "#a29f96",
                   "openings": [
-                    { "along": -10, "width": 6, "bottom": 0, "top": 3 },
-                    { "along": 20, "width": 7, "bottom": 2.1, "top": 2.9 },
-                    { "along": 10, "width": 7, "bottom": 2.1, "top": 2.9 },
-                    { "along": 0, "width": 7, "bottom": 2.1, "top": 2.9 },
-                    { "along": -20, "width": 7, "bottom": 2.1, "top": 2.9 }
+                    {
+                      "along": -10,
+                      "width": 6,
+                      "bottom": 0,
+                      "top": 3
+                    },
+                    {
+                      "along": 20,
+                      "width": 7,
+                      "bottom": 2.1,
+                      "top": 2.9
+                    },
+                    {
+                      "along": 10,
+                      "width": 7,
+                      "bottom": 2.1,
+                      "top": 2.9
+                    },
+                    {
+                      "along": 0,
+                      "width": 7,
+                      "bottom": 2.1,
+                      "top": 2.9
+                    },
+                    {
+                      "along": -20,
+                      "width": 7,
+                      "bottom": 2.1,
+                      "top": 2.9
+                    }
                   ]
                 },
                 {
@@ -37296,11 +38657,36 @@
                   "size": [51.8, 3.3, 0.2],
                   "color": "#a29f96",
                   "openings": [
-                    { "along": 20.5, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 12, "width": 7, "bottom": 2.1, "top": 2.9 },
-                    { "along": 2, "width": 7, "bottom": 2.1, "top": 2.9 },
-                    { "along": -8, "width": 7, "bottom": 2.1, "top": 2.9 },
-                    { "along": -18, "width": 7, "bottom": 2.1, "top": 2.9 }
+                    {
+                      "along": 20.5,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 12,
+                      "width": 7,
+                      "bottom": 2.1,
+                      "top": 2.9
+                    },
+                    {
+                      "along": 2,
+                      "width": 7,
+                      "bottom": 2.1,
+                      "top": 2.9
+                    },
+                    {
+                      "along": -8,
+                      "width": 7,
+                      "bottom": 2.1,
+                      "top": 2.9
+                    },
+                    {
+                      "along": -18,
+                      "width": 7,
+                      "bottom": 2.1,
+                      "top": 2.9
+                    }
                   ]
                 },
                 {
@@ -37310,7 +38696,14 @@
                   "yaw": 90,
                   "size": [7.8, 3.3, 0.2],
                   "color": "#b3b0a8",
-                  "openings": [{ "along": -1, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -1,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "garage-wall-9",
@@ -37320,10 +38713,30 @@
                   "size": [51.8, 3.2, 0.2],
                   "color": "#a29f96",
                   "openings": [
-                    { "along": 19, "width": 7, "bottom": 1.1, "top": 1.7 },
-                    { "along": 7, "width": 7, "bottom": 1.1, "top": 1.7 },
-                    { "along": -5, "width": 7, "bottom": 1.1, "top": 1.7 },
-                    { "along": -17, "width": 7, "bottom": 1.1, "top": 1.7 }
+                    {
+                      "along": 19,
+                      "width": 7,
+                      "bottom": 1.1,
+                      "top": 1.7
+                    },
+                    {
+                      "along": 7,
+                      "width": 7,
+                      "bottom": 1.1,
+                      "top": 1.7
+                    },
+                    {
+                      "along": -5,
+                      "width": 7,
+                      "bottom": 1.1,
+                      "top": 1.7
+                    },
+                    {
+                      "along": -17,
+                      "width": 7,
+                      "bottom": 1.1,
+                      "top": 1.7
+                    }
                   ]
                 },
                 {
@@ -37334,9 +38747,24 @@
                   "size": [51.8, 3.2, 0.2],
                   "color": "#a29f96",
                   "openings": [
-                    { "along": 16.65, "width": 2.2, "bottom": 0, "top": 2.4 },
-                    { "along": 6, "width": 5, "bottom": 1.1, "top": 1.7 },
-                    { "along": -8, "width": 5, "bottom": 1.1, "top": 1.7 }
+                    {
+                      "along": 16.65,
+                      "width": 2.2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 6,
+                      "width": 5,
+                      "bottom": 1.1,
+                      "top": 1.7
+                    },
+                    {
+                      "along": -8,
+                      "width": 5,
+                      "bottom": 1.1,
+                      "top": 1.7
+                    }
                   ]
                 },
                 {
@@ -38865,7 +40293,14 @@
                   "pos": [59, 0.15, 98],
                   "size": [22.2, 3.8, 0.2],
                   "color": "#dfe3dd",
-                  "openings": [{ "along": 3, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 3,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "pharmacy-wall-2",
@@ -38873,7 +40308,14 @@
                   "pos": [63, 0.15, 121],
                   "size": [13.8, 3.8, 0.2],
                   "color": "#e2e5e0",
-                  "openings": [{ "along": 0, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "pharmacy-wall-3",
@@ -38881,7 +40323,14 @@
                   "pos": [52, 0.15, 110],
                   "size": [7.8, 3.8, 0.2],
                   "color": "#e2e5e0",
-                  "openings": [{ "along": 1.6, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 1.6,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "pharmacy-wall-4",
@@ -38889,7 +40338,14 @@
                   "pos": [52, 0.15, 120],
                   "size": [7.8, 3.8, 0.2],
                   "color": "#e2e5e0",
-                  "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "pharmacy-wall-5",
@@ -38897,7 +40353,14 @@
                   "pos": [59, 0.15, 130],
                   "size": [22.2, 3.8, 0.2],
                   "color": "#dfe3dd",
-                  "openings": [{ "along": 5, "width": 2.4, "bottom": 0, "top": 2.8 }]
+                  "openings": [
+                    {
+                      "along": 5,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.8
+                    }
+                  ]
                 },
                 {
                   "id": "pharmacy-wall-6",
@@ -38907,9 +40370,24 @@
                   "size": [31.8, 3.8, 0.2],
                   "color": "#e2e5e0",
                   "openings": [
-                    { "along": 8.6, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -1, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": -13, "width": 1.6, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": 8.6,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -1,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -13,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -38920,9 +40398,26 @@
                   "size": [31.8, 3.8, 0.2],
                   "color": "#dfe3dd",
                   "openings": [
-                    { "along": 2, "width": 2.4, "bottom": 0, "top": 2.4 },
-                    { "along": 11, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" },
-                    { "along": -3.4, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": 2,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 11,
+                      "width": 4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -3.4,
+                      "width": 4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -40519,6 +42014,15 @@
                     "blend": "pharmacist"
                   },
                   "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-f26-crate-pallet-loot",
+                  "pos": [67.4, 2.02, 125.6],
+                  "mix": {
+                    "blend": "stock-room"
+                  },
+                  "chance": 0.5
                 }
               ]
             }
@@ -40542,7 +42046,14 @@
                   "pos": [213, 0.15, 50],
                   "size": [13.8, 3.8, 0.2],
                   "color": "#b8ab98",
-                  "openings": [{ "along": 0, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "liquor-wall-2",
@@ -40551,7 +42062,12 @@
                   "size": [22.2, 3.8, 0.2],
                   "color": "#4a3f4d",
                   "openings": [
-                    { "along": -3, "width": 2, "bottom": 0, "top": 2.4 },
+                    {
+                      "along": -3,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
                     {
                       "along": -7.6,
                       "width": 2.6,
@@ -40559,7 +42075,13 @@
                       "top": 2.55,
                       "glass": "#9fd0d8"
                     },
-                    { "along": 1, "width": 2.2, "bottom": 1.05, "top": 2.55, "glass": "#9fd0d8" }
+                    {
+                      "along": 1,
+                      "width": 2.2,
+                      "bottom": 1.05,
+                      "top": 2.55,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -40576,7 +42098,14 @@
                   "pos": [224, 0.15, 57],
                   "size": [7.8, 3.8, 0.2],
                   "color": "#b8ab98",
-                  "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "liquor-wall-5",
@@ -40586,9 +42115,26 @@
                   "size": [21.8, 3.8, 0.2],
                   "color": "#4a3f4d",
                   "openings": [
-                    { "along": -3, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 1.4, "width": 2.6, "bottom": 1.05, "top": 2.55, "glass": "#9fd0d8" },
-                    { "along": -7.6, "width": 2.6, "bottom": 1.05, "top": 2.55, "glass": "#9fd0d8" }
+                    {
+                      "along": -3,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 1.4,
+                      "width": 2.6,
+                      "bottom": 1.05,
+                      "top": 2.55,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -7.6,
+                      "width": 2.6,
+                      "bottom": 1.05,
+                      "top": 2.55,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -40599,8 +42145,18 @@
                   "size": [21.8, 3.8, 0.2],
                   "color": "#b8ab98",
                   "openings": [
-                    { "along": 8, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -6, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": 8,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -6,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -40610,7 +42166,14 @@
                   "yaw": 90,
                   "size": [21.8, 3.8, 0.2],
                   "color": "#4a3f4d",
-                  "openings": [{ "along": 5, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 5,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "liquor-wall-8",
@@ -41739,6 +43302,15 @@
                     "blend": "bar-back"
                   },
                   "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "liquor-f11-crate-pallet-loot",
+                  "pos": [207, 2.02, 48.9],
+                  "mix": {
+                    "blend": "stock-room"
+                  },
+                  "chance": 0.5
                 }
               ]
             }
@@ -41763,10 +43335,32 @@
                   "size": [26.2, 3.8, 0.2],
                   "color": "#e4dfd2",
                   "openings": [
-                    { "along": -6, "width": 2.4, "bottom": 0, "top": 2.4 },
-                    { "along": 7.5, "width": 4.2, "bottom": 0, "top": 3.2 },
-                    { "along": -10, "width": 3, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" },
-                    { "along": -1.6, "width": 3.6, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": -6,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 7.5,
+                      "width": 4.2,
+                      "bottom": 0,
+                      "top": 3.2
+                    },
+                    {
+                      "along": -10,
+                      "width": 3,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -1.6,
+                      "width": 3.6,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -41784,7 +43378,14 @@
                   "yaw": 90,
                   "size": [15.8, 3.8, 0.2],
                   "color": "#e4dfd2",
-                  "openings": [{ "along": 2, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 2,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "gas-wall-4",
@@ -41793,7 +43394,14 @@
                   "yaw": 90,
                   "size": [15.8, 3.8, 0.2],
                   "color": "#d8d8d0",
-                  "openings": [{ "along": -3, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -3,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "gas-wall-5",
@@ -41802,7 +43410,14 @@
                   "yaw": 90,
                   "size": [15.8, 3.8, 0.2],
                   "color": "#e4dfd2",
-                  "openings": [{ "along": -3, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -3,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "type": "box",
@@ -42386,9 +44001,26 @@
                   "size": [30.2, 3.8, 0.2],
                   "color": "#7d3f34",
                   "openings": [
-                    { "along": 9, "width": 1.8, "bottom": 0, "top": 2.4 },
-                    { "along": -9, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" },
-                    { "along": -2, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": 9,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -9,
+                      "width": 4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -2,
+                      "width": 4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -42397,7 +44029,14 @@
                   "pos": [231, 0.15, 302],
                   "size": [30.2, 3.8, 0.2],
                   "color": "#7d3f34",
-                  "openings": [{ "along": -6, "width": 2, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -6,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "restaurant-wall-3",
@@ -42405,7 +44044,14 @@
                   "pos": [240, 0.15, 291],
                   "size": [11.8, 3.8, 0.2],
                   "color": "#cdb894",
-                  "openings": [{ "along": 2, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 2,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "restaurant-wall-4",
@@ -42415,9 +44061,26 @@
                   "size": [23.8, 3.8, 0.2],
                   "color": "#7d3f34",
                   "openings": [
-                    { "along": -4, "width": 2.2, "bottom": 0, "top": 2.4 },
-                    { "along": 7, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" },
-                    { "along": 1, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": -4,
+                      "width": 2.2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 7,
+                      "width": 4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 1,
+                      "width": 4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -42428,8 +44091,18 @@
                   "size": [23.8, 3.8, 0.2],
                   "color": "#cdb894",
                   "openings": [
-                    { "along": 6, "width": 1.8, "bottom": 0, "top": 2.4 },
-                    { "along": -7, "width": 1.6, "bottom": 0, "top": 2.4 }
+                    {
+                      "along": 6,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -7,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
                   ]
                 },
                 {
@@ -43847,9 +45520,24 @@
                   "size": [17.8, 3.8, 0.2],
                   "color": "#d9dedf",
                   "openings": [
-                    { "along": -5.5, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": 1, "width": 1.2, "bottom": 0, "top": 2.2 },
-                    { "along": 6.8, "width": 1.2, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": -5.5,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 1,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": 6.8,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -43859,10 +45547,33 @@
                   "size": [18.2, 3.8, 0.2],
                   "color": "#86a0b0",
                   "openings": [
-                    { "along": -3, "width": 2.4, "bottom": 0, "top": 2.6 },
-                    { "along": -6.6, "width": 2.6, "bottom": 0.6, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": 0.2, "width": 2, "bottom": 0.6, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": 5.6, "width": 2.4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": -3,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": -6.6,
+                      "width": 2.6,
+                      "bottom": 0.6,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 0.2,
+                      "width": 2,
+                      "bottom": 0.6,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 5.6,
+                      "width": 2.4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -43871,7 +45582,14 @@
                   "pos": [133.5, 0.15, 44],
                   "size": [6.8, 3.8, 0.2],
                   "color": "#d9dedf",
-                  "openings": [{ "along": 2.1, "width": 1.4, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 2.1,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "laundromat-wall-4",
@@ -43880,9 +45598,26 @@
                   "size": [18.2, 3.8, 0.2],
                   "color": "#86a0b0",
                   "openings": [
-                    { "along": 5, "width": 1.6, "bottom": 0, "top": 2.2 },
-                    { "along": -6.5, "width": 1.6, "bottom": 2.2, "top": 2.8, "glass": "#9fd0d8" },
-                    { "along": 1.5, "width": 1.6, "bottom": 2.2, "top": 2.8, "glass": "#9fd0d8" }
+                    {
+                      "along": 5,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -6.5,
+                      "width": 1.6,
+                      "bottom": 2.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 1.5,
+                      "width": 1.6,
+                      "bottom": 2.2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -43891,7 +45626,14 @@
                   "pos": [142.5, 0.15, 38],
                   "size": [10.8, 3.8, 0.2],
                   "color": "#d9dedf",
-                  "openings": [{ "along": 4.1, "width": 1.4, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 4.1,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "laundromat-wall-6",
@@ -43900,8 +45642,18 @@
                   "size": [10.8, 3.8, 0.2],
                   "color": "#d9dedf",
                   "openings": [
-                    { "along": -4.1, "width": 1.2, "bottom": 0, "top": 2.2 },
-                    { "along": 1.8, "width": 1.2, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": -4.1,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": 1.8,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -43920,7 +45672,14 @@
                   "yaw": 90,
                   "size": [13.8, 3.8, 0.2],
                   "color": "#d9dedf",
-                  "openings": [{ "along": 1, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 1,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "laundromat-wall-9",
@@ -43929,7 +45688,14 @@
                   "yaw": 90,
                   "size": [31.8, 3.8, 0.2],
                   "color": "#86a0b0",
-                  "openings": [{ "along": -10, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -10,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "laundromat-wall-10",
@@ -43938,7 +45704,14 @@
                   "yaw": 90,
                   "size": [17.8, 3.8, 0.2],
                   "color": "#d9dedf",
-                  "openings": [{ "along": 7.5, "width": 1.4, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 7.5,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "laundromat-wall-11",
@@ -43998,7 +45771,14 @@
                   "pos": [142, 0.15, 43],
                   "size": [3, 3.8, 0.2],
                   "color": "#b8975e",
-                  "openings": [{ "along": 0, "width": 1, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "laundromat-booth-c-2",
@@ -44043,7 +45823,14 @@
                   "yaw": 90,
                   "size": [3.4, 3.8, 0.2],
                   "color": "#b8975e",
-                  "openings": [{ "along": 0, "width": 1, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "laundromat-booth-d-3",
@@ -47475,7 +49262,14 @@
                   "pos": [46, 0.15, 200],
                   "size": [20.2, 3.8, 0.2],
                   "color": "#6f6040",
-                  "openings": [{ "along": -6, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -6,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "pawn-wall-3",
@@ -47483,7 +49277,14 @@
                   "pos": [40, 0.15, 188],
                   "size": [7.8, 3.8, 0.2],
                   "color": "#b5a88a",
-                  "openings": [{ "along": 1.6, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 1.6,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "pawn-wall-4",
@@ -47493,8 +49294,18 @@
                   "size": [23.8, 3.8, 0.2],
                   "color": "#6f6040",
                   "openings": [
-                    { "along": 6, "width": 1.4, "bottom": 0, "top": 2.4 },
-                    { "along": -6, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": 6,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -6,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -47505,9 +49316,26 @@
                   "size": [23.8, 3.8, 0.2],
                   "color": "#6f6040",
                   "openings": [
-                    { "along": 0, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 6.6, "width": 3, "bottom": 1.05, "top": 2.55, "glass": "#9fd0d8" },
-                    { "along": -6.6, "width": 3, "bottom": 1.05, "top": 2.55, "glass": "#9fd0d8" }
+                    {
+                      "along": 0,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 6.6,
+                      "width": 3,
+                      "bottom": 1.05,
+                      "top": 2.55,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -6.6,
+                      "width": 3,
+                      "bottom": 1.05,
+                      "top": 2.55,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -48969,8 +50797,19 @@
                   "size": [20.2, 3.8, 0.2],
                   "color": "#55665a",
                   "openings": [
-                    { "along": 5, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -5, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": 5,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -5,
+                      "width": 4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -48979,7 +50818,14 @@
                   "pos": [297, 0.15, 184],
                   "size": [9.8, 3.8, 0.2],
                   "color": "#d3d8d4",
-                  "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "phone-repair-wall-4",
@@ -48989,9 +50835,26 @@
                   "size": [19.8, 3.8, 0.2],
                   "color": "#55665a",
                   "openings": [
-                    { "along": 2, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 6.6, "width": 3.6, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" },
-                    { "along": -4, "width": 4.4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": 2,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 6.6,
+                      "width": 3.6,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -4,
+                      "width": 4.4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -49002,8 +50865,18 @@
                   "size": [19.8, 3.8, 0.2],
                   "color": "#55665a",
                   "openings": [
-                    { "along": 6, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -6, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": 6,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -6,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -49835,6 +51708,15 @@
                     "blend": "repair-bench"
                   },
                   "chance": 0.5
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "phone-repair-f22-stock-cartons-loot",
+                  "pos": [301.2, 1.51, 191.8],
+                  "mix": {
+                    "blend": "stock-room"
+                  },
+                  "chance": 0.5
                 }
               ]
             }
@@ -49925,7 +51807,12 @@
                   "size": [18.2, 3.3, 0.2],
                   "color": "#8a7a4a",
                   "openings": [
-                    { "along": -1, "width": 2, "bottom": 0, "top": 2.4 },
+                    {
+                      "along": -1,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
                     {
                       "along": -5.6,
                       "width": 3.6,
@@ -49933,7 +51820,13 @@
                       "top": 2.75,
                       "glass": "#9fd0d8"
                     },
-                    { "along": 4.4, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": 4.4,
+                      "width": 4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -49950,7 +51843,14 @@
                   "pos": [179, 3.75, 51],
                   "size": [17.8, 3.2, 0.2],
                   "color": "#8a7a4a",
-                  "openings": [{ "along": -6, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -6,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "grocery-wall-5",
@@ -49959,10 +51859,30 @@
                   "size": [17.8, 3.2, 0.2],
                   "color": "#8a7a4a",
                   "openings": [
-                    { "along": -6.8, "width": 2.2, "bottom": 0, "top": 2.4 },
-                    { "along": -2.2, "width": 1.8, "bottom": 0, "top": 2.4 },
-                    { "along": 1.8, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": 6.2, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": -6.8,
+                      "width": 2.2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": -2.2,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 1.8,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": 6.2,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -49979,8 +51899,20 @@
                       "top": 2.75,
                       "glass": "#9fd0d8"
                     },
-                    { "along": 1.5, "width": 1.4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" },
-                    { "along": 5.5, "width": 2, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": 1.5,
+                      "width": 1.4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 5.5,
+                      "width": 2,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -49990,8 +51922,18 @@
                   "size": [8.8, 3.2, 0.2],
                   "color": "#d6cdb8",
                   "openings": [
-                    { "along": -3, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": 1.5, "width": 1.4, "bottom": 0, "top": 2.2 }
+                    {
+                      "along": -3,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": 1.5,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
                   ]
                 },
                 {
@@ -50011,9 +51953,26 @@
                   "size": [21.8, 3.3, 0.2],
                   "color": "#8a7a4a",
                   "openings": [
-                    { "along": -5, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 5, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" },
-                    { "along": -0.4, "width": 3, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": -5,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 5,
+                      "width": 4,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -0.4,
+                      "width": 3,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -50032,7 +51991,14 @@
                   "yaw": 90,
                   "size": [10.8, 3.2, 0.2],
                   "color": "#d6cdb8",
-                  "openings": [{ "along": -3.1, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -3.1,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "grocery-wall-12",
@@ -50042,7 +52008,13 @@
                   "size": [21.8, 3.2, 0.2],
                   "color": "#8a7a4a",
                   "openings": [
-                    { "along": 7.4, "width": 2, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" },
+                    {
+                      "along": 7.4,
+                      "width": 2,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    },
                     {
                       "along": -2.2,
                       "width": 1.8,
@@ -50050,7 +52022,13 @@
                       "top": 2.75,
                       "glass": "#9fd0d8"
                     },
-                    { "along": -8, "width": 2, "bottom": 1.05, "top": 2.75, "glass": "#9fd0d8" }
+                    {
+                      "along": -8,
+                      "width": 2,
+                      "bottom": 1.05,
+                      "top": 2.75,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -50069,7 +52047,14 @@
                   "yaw": 90,
                   "size": [10.8, 3.2, 0.2],
                   "color": "#d6cdb8",
-                  "openings": [{ "along": 0.4, "width": 1.3, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 0.4,
+                      "width": 1.3,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "grocery-wall-15",
@@ -52085,6 +54070,15 @@
                   "pos": [187.3, 5.62, 41.2],
                   "lootTable": "groceries",
                   "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "grocery-u38-crate-pallet-loot",
+                  "pos": [180.2, 5.62, 50.2],
+                  "mix": {
+                    "blend": "stock-room"
+                  },
+                  "chance": 0.5
                 }
               ]
             }
@@ -52109,9 +54103,24 @@
                   "size": [24.8, 3.9, 0.2],
                   "color": "#d9d2c2",
                   "openings": [
-                    { "along": -4.5, "width": 2.4, "bottom": 0, "top": 2.6 },
-                    { "along": 5, "width": 0.9, "bottom": 0, "top": 2.2 },
-                    { "along": 10, "width": 4.6, "bottom": 0, "top": 2.9 }
+                    {
+                      "along": -4.5,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": 5,
+                      "width": 0.9,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": 10,
+                      "width": 4.6,
+                      "bottom": 0,
+                      "top": 2.9
+                    }
                   ]
                 },
                 {
@@ -52120,7 +54129,14 @@
                   "pos": [43, 0.15, 309],
                   "size": [9.8, 3.9, 0.2],
                   "color": "#d9d2c2",
-                  "openings": [{ "along": 2.5, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 2.5,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "hunting-wall-3",
@@ -52129,7 +54145,13 @@
                   "size": [25.2, 3.9, 0.2],
                   "color": "#6b4f36",
                   "openings": [
-                    { "along": 8.5, "width": 1.2, "bottom": 1.9, "top": 2.5, "glass": "#9fd0d8" }
+                    {
+                      "along": 8.5,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -52146,7 +54168,14 @@
                   "pos": [42, 4.35, 308],
                   "size": [11.8, 3.4, 0.2],
                   "color": "#d9d2c2",
-                  "openings": [{ "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "hunting-wall-6",
@@ -52155,9 +54184,26 @@
                   "size": [25.2, 7.6, 0.2],
                   "color": "#6b4f36",
                   "openings": [
-                    { "along": -2.5, "width": 3, "bottom": 0, "top": 2.6 },
-                    { "along": -8.3, "width": 5.6, "bottom": 0.4, "top": 3, "glass": "#9fd0d8" },
-                    { "along": 5.8, "width": 8, "bottom": 0.4, "top": 3, "glass": "#9fd0d8" }
+                    {
+                      "along": -2.5,
+                      "width": 3,
+                      "bottom": 0,
+                      "top": 2.6
+                    },
+                    {
+                      "along": -8.3,
+                      "width": 5.6,
+                      "bottom": 0.4,
+                      "top": 3,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 5.8,
+                      "width": 8,
+                      "bottom": 0.4,
+                      "top": 3,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -52167,10 +54213,30 @@
                   "size": [24.8, 7.6, 0.2],
                   "color": "#d9d2c2",
                   "openings": [
-                    { "along": -8.5, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 9.5, "width": 1.2, "bottom": 0, "top": 2.2 },
-                    { "along": -4.5, "width": 1.2, "bottom": 4.2, "top": 6.4 },
-                    { "along": 5, "width": 1.2, "bottom": 4.2, "top": 6.4 }
+                    {
+                      "along": -8.5,
+                      "width": 2,
+                      "bottom": 0,
+                      "top": 2.4
+                    },
+                    {
+                      "along": 9.5,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -4.5,
+                      "width": 1.2,
+                      "bottom": 4.2,
+                      "top": 6.4
+                    },
+                    {
+                      "along": 5,
+                      "width": 1.2,
+                      "bottom": 4.2,
+                      "top": 6.4
+                    }
                   ]
                 },
                 {
@@ -52180,7 +54246,14 @@
                   "yaw": 90,
                   "size": [16.9, 3.9, 0.2],
                   "color": "#6b4f36",
-                  "openings": [{ "along": -2.55, "width": 3, "bottom": 0, "top": 3 }]
+                  "openings": [
+                    {
+                      "along": -2.55,
+                      "width": 3,
+                      "bottom": 0,
+                      "top": 3
+                    }
+                  ]
                 },
                 {
                   "id": "hunting-wall-9",
@@ -52190,8 +54263,19 @@
                   "size": [16.9, 3.9, 0.2],
                   "color": "#6b4f36",
                   "openings": [
-                    { "along": 1.95, "width": 1.2, "bottom": 0, "top": 2.2 },
-                    { "along": -6.55, "width": 1.2, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" }
+                    {
+                      "along": 1.95,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -6.55,
+                      "width": 1.2,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -52210,7 +54294,14 @@
                   "yaw": 90,
                   "size": [12.8, 3.9, 0.2],
                   "color": "#d9d2c2",
-                  "openings": [{ "along": -5.4, "width": 1, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -5.4,
+                      "width": 1,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "hunting-wall-12",
@@ -52220,7 +54311,13 @@
                   "size": [16.9, 3.4, 0.2],
                   "color": "#6b4f36",
                   "openings": [
-                    { "along": 4.95, "width": 1.6, "bottom": 1, "top": 2.3, "glass": "#9fd0d8" }
+                    {
+                      "along": 4.95,
+                      "width": 1.6,
+                      "bottom": 1,
+                      "top": 2.3,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -52230,7 +54327,14 @@
                   "yaw": 90,
                   "size": [16.8, 3.4, 0.2],
                   "color": "#d9d2c2",
-                  "openings": [{ "along": -7.5, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -7.5,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "hunting-wall-14",
@@ -52240,8 +54344,20 @@
                   "size": [16.9, 3.4, 0.2],
                   "color": "#6b4f36",
                   "openings": [
-                    { "along": 4.95, "width": 1.6, "bottom": 1, "top": 2.3, "glass": "#9fd0d8" },
-                    { "along": -3.05, "width": 1.6, "bottom": 1, "top": 2.3, "glass": "#9fd0d8" }
+                    {
+                      "along": 4.95,
+                      "width": 1.6,
+                      "bottom": 1,
+                      "top": 2.3,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -3.05,
+                      "width": 1.6,
+                      "bottom": 1,
+                      "top": 2.3,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -52252,8 +54368,20 @@
                   "size": [23.9, 7.6, 0.2],
                   "color": "#6b4f36",
                   "openings": [
-                    { "along": 8.05, "width": 1.6, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": -3.95, "width": 1.6, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" }
+                    {
+                      "along": 8.05,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -3.95,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -52264,8 +54392,20 @@
                   "size": [23.9, 7.6, 0.2],
                   "color": "#6b4f36",
                   "openings": [
-                    { "along": 6.05, "width": 1.6, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" },
-                    { "along": -5.95, "width": 1.6, "bottom": 0.9, "top": 2.5, "glass": "#9fd0d8" }
+                    {
+                      "along": 6.05,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -5.95,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.5,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -54766,6 +56906,15 @@
                   "pos": [45.3, 5.27, 308.35],
                   "lootTable": "groceries",
                   "chance": 0.4
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hunting-f31-stock-crate-loot",
+                  "pos": [30.8, 1.33, 309.6],
+                  "mix": {
+                    "blend": "stock-room"
+                  },
+                  "chance": 0.5
                 }
               ]
             },
@@ -55525,10 +57674,33 @@
                   "size": [30.2, 4, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": 3, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": -11, "width": 1.6, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": -4, "width": 1.6, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": 9, "width": 1.6, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" }
+                    {
+                      "along": 3,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -11,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -4,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 9,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55537,7 +57709,14 @@
                   "pos": [287.1, 0.15, 224],
                   "size": [10, 4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": -0.1, "width": 2.4, "bottom": 0, "top": 2.8 }]
+                  "openings": [
+                    {
+                      "along": -0.1,
+                      "width": 2.4,
+                      "bottom": 0,
+                      "top": 2.8
+                    }
+                  ]
                 },
                 {
                   "id": "museum-wall-3",
@@ -55553,7 +57732,14 @@
                   "pos": [287.1, 0.15, 246],
                   "size": [10, 4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": -0.1, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": -0.1,
+                      "width": 1.6,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "museum-wall-5",
@@ -55586,10 +57772,33 @@
                   "size": [30.2, 4, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": -8, "width": 1.8, "bottom": 0, "top": 2.2 },
-                    { "along": -13, "width": 2, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": -4, "width": 1.6, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": 9, "width": 1.6, "bottom": 2, "top": 2.8, "glass": "#9fd0d8" }
+                    {
+                      "along": -8,
+                      "width": 1.8,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -13,
+                      "width": 2,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -4,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 9,
+                      "width": 1.6,
+                      "bottom": 2,
+                      "top": 2.8,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55599,8 +57808,20 @@
                   "size": [30.2, 4, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": -7.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": 12.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" }
+                    {
+                      "along": -7.5,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 12.5,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55609,7 +57830,14 @@
                   "pos": [287.1, 4.45, 224],
                   "size": [10, 4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": 2.4, "width": 1.4, "bottom": 0, "top": 2.4 }]
+                  "openings": [
+                    {
+                      "along": 2.4,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.4
+                    }
+                  ]
                 },
                 {
                   "id": "museum-wall-11",
@@ -55625,7 +57853,14 @@
                   "pos": [287, 4.45, 236],
                   "size": [9.8, 4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "museum-wall-13",
@@ -55658,8 +57893,20 @@
                   "size": [30.2, 4, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": -10, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": 12, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" }
+                    {
+                      "along": -10,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 12,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55669,9 +57916,27 @@
                   "size": [30.2, 3.8, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": -13.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": -0.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": 5.8, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" }
+                    {
+                      "along": -13.5,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -0.5,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 5.8,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55680,7 +57945,14 @@
                   "pos": [287.1, 8.75, 224],
                   "size": [10, 3.8, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": -3.1, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -3.1,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "museum-wall-19",
@@ -55696,7 +57968,14 @@
                   "pos": [287, 8.75, 236],
                   "size": [9.8, 3.8, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": -2, "width": 1, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": -2,
+                      "width": 1,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "museum-wall-21",
@@ -55729,9 +58008,24 @@
                   "size": [14.2, 12.4, 0.2],
                   "color": "#e7e2d6",
                   "openings": [
-                    { "along": -2.5, "width": 3, "bottom": 0, "top": 3 },
-                    { "along": 2.5, "width": 3, "bottom": 4.3, "top": 7.1 },
-                    { "along": -5.5, "width": 2, "bottom": 8.6, "top": 11.2 }
+                    {
+                      "along": -2.5,
+                      "width": 3,
+                      "bottom": 0,
+                      "top": 3
+                    },
+                    {
+                      "along": 2.5,
+                      "width": 3,
+                      "bottom": 4.3,
+                      "top": 7.1
+                    },
+                    {
+                      "along": -5.5,
+                      "width": 2,
+                      "bottom": 8.6,
+                      "top": 11.2
+                    }
                   ]
                 },
                 {
@@ -55741,9 +58035,24 @@
                   "size": [14.2, 12.4, 0.2],
                   "color": "#e7e2d6",
                   "openings": [
-                    { "along": 4, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": -5.8, "width": 1.2, "bottom": 4.3, "top": 6.5 },
-                    { "along": 1, "width": 1.2, "bottom": 4.3, "top": 6.5 }
+                    {
+                      "along": 4,
+                      "width": 1.4,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -5.8,
+                      "width": 1.2,
+                      "bottom": 4.3,
+                      "top": 6.5
+                    },
+                    {
+                      "along": 1,
+                      "width": 1.2,
+                      "bottom": 4.3,
+                      "top": 6.5
+                    }
                   ]
                 },
                 {
@@ -55754,13 +58063,54 @@
                   "size": [45.8, 4, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": 0, "width": 3.5, "bottom": 0, "top": 3 },
-                    { "along": 19, "width": 1.6, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": 15, "width": 1.6, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": 7, "width": 1.6, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": -7, "width": 1.6, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": -15, "width": 1.6, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" },
-                    { "along": -19.5, "width": 1.6, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" }
+                    {
+                      "along": 0,
+                      "width": 3.5,
+                      "bottom": 0,
+                      "top": 3
+                    },
+                    {
+                      "along": 19,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 15,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 7,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -7,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -15,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -19.5,
+                      "width": 1.6,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55771,8 +58121,19 @@
                   "size": [45.8, 4, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": -17, "width": 3.5, "bottom": 0, "top": 3.2 },
-                    { "along": 10, "width": 1.2, "bottom": 0.9, "top": 2.7, "glass": "#9fd0d8" }
+                    {
+                      "along": -17,
+                      "width": 3.5,
+                      "bottom": 0,
+                      "top": 3.2
+                    },
+                    {
+                      "along": 10,
+                      "width": 1.2,
+                      "bottom": 0.9,
+                      "top": 2.7,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55782,7 +58143,14 @@
                   "yaw": 90,
                   "size": [11.8, 4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 0,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "museum-wall-29",
@@ -55792,13 +58160,55 @@
                   "size": [45.8, 4, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": 21.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": 17, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": 12.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": 3.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": -4, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": -12, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": -22, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" }
+                    {
+                      "along": 21.5,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 17,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 12.5,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": 3.5,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -4,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -12,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -22,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55809,8 +58219,19 @@
                   "size": [45.8, 4, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": -7.2, "width": 1, "bottom": 0, "top": 2.2 },
-                    { "along": 3, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" }
+                    {
+                      "along": -7.2,
+                      "width": 1,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": 3,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55820,7 +58241,14 @@
                   "yaw": 90,
                   "size": [11.8, 4, 0.2],
                   "color": "#e7e2d6",
-                  "openings": [{ "along": 3, "width": 1.2, "bottom": 0, "top": 2.2 }]
+                  "openings": [
+                    {
+                      "along": 3,
+                      "width": 1.2,
+                      "bottom": 0,
+                      "top": 2.2
+                    }
+                  ]
                 },
                 {
                   "id": "museum-wall-32",
@@ -55830,8 +58258,20 @@
                   "size": [33.8, 3.8, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": 3.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" },
-                    { "along": -15.5, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" }
+                    {
+                      "along": 3.5,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    },
+                    {
+                      "along": -15.5,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55842,8 +58282,19 @@
                   "size": [33.8, 3.8, 0.2],
                   "color": "#c9c2b0",
                   "openings": [
-                    { "along": 1.2, "width": 1, "bottom": 0, "top": 2.2 },
-                    { "along": -7, "width": 1.2, "bottom": 1.9, "top": 2.9, "glass": "#9fd0d8" }
+                    {
+                      "along": 1.2,
+                      "width": 1,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -7,
+                      "width": 1.2,
+                      "bottom": 1.9,
+                      "top": 2.9,
+                      "glass": "#9fd0d8"
+                    }
                   ]
                 },
                 {
@@ -55854,11 +58305,36 @@
                   "size": [21.8, 12.4, 0.2],
                   "color": "#e7e2d6",
                   "openings": [
-                    { "along": 0, "width": 4, "bottom": 0, "top": 3 },
-                    { "along": 5, "width": 1.6, "bottom": 4.3, "top": 6.7 },
-                    { "along": -6, "width": 1.6, "bottom": 4.3, "top": 6.7 },
-                    { "along": 7.5, "width": 1.2, "bottom": 8.6, "top": 10.8 },
-                    { "along": -8.5, "width": 1.2, "bottom": 8.6, "top": 10.8 }
+                    {
+                      "along": 0,
+                      "width": 4,
+                      "bottom": 0,
+                      "top": 3
+                    },
+                    {
+                      "along": 5,
+                      "width": 1.6,
+                      "bottom": 4.3,
+                      "top": 6.7
+                    },
+                    {
+                      "along": -6,
+                      "width": 1.6,
+                      "bottom": 4.3,
+                      "top": 6.7
+                    },
+                    {
+                      "along": 7.5,
+                      "width": 1.2,
+                      "bottom": 8.6,
+                      "top": 10.8
+                    },
+                    {
+                      "along": -8.5,
+                      "width": 1.2,
+                      "bottom": 8.6,
+                      "top": 10.8
+                    }
                   ]
                 },
                 {
@@ -55869,13 +58345,48 @@
                   "size": [21.8, 12.4, 0.2],
                   "color": "#e7e2d6",
                   "openings": [
-                    { "along": 6, "width": 1, "bottom": 0, "top": 2.2 },
-                    { "along": -2, "width": 0.9, "bottom": 0, "top": 2.2 },
-                    { "along": -8, "width": 0.9, "bottom": 0, "top": 2.2 },
-                    { "along": 4, "width": 1, "bottom": 4.3, "top": 6.5 },
-                    { "along": -4.5, "width": 1, "bottom": 4.3, "top": 6.5 },
-                    { "along": 8.5, "width": 1.2, "bottom": 8.6, "top": 10.8 },
-                    { "along": -10, "width": 1.2, "bottom": 8.6, "top": 10.8 }
+                    {
+                      "along": 6,
+                      "width": 1,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -2,
+                      "width": 0.9,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": -8,
+                      "width": 0.9,
+                      "bottom": 0,
+                      "top": 2.2
+                    },
+                    {
+                      "along": 4,
+                      "width": 1,
+                      "bottom": 4.3,
+                      "top": 6.5
+                    },
+                    {
+                      "along": -4.5,
+                      "width": 1,
+                      "bottom": 4.3,
+                      "top": 6.5
+                    },
+                    {
+                      "along": 8.5,
+                      "width": 1.2,
+                      "bottom": 8.6,
+                      "top": 10.8
+                    },
+                    {
+                      "along": -10,
+                      "width": 1.2,
+                      "bottom": 8.6,
+                      "top": 10.8
+                    }
                   ]
                 },
                 {
@@ -105024,16 +107535,11 @@
         },
         {
           "type": "lootSpawn",
-          "id": "motorpool-tent-robot",
-          "pos": [204.6, 0.18, 211.1],
-          "lootTable": "warehouse-robotics",
-          "chance": 0.05
-        },
-        {
-          "type": "lootSpawn",
           "id": "office-voltex-mythic",
           "pos": [177.95, 7.37, 201.99],
-          "mix": { "blend": "server-highend" },
+          "mix": {
+            "blend": "server-highend"
+          },
           "chance": 0.4
         }
       ]

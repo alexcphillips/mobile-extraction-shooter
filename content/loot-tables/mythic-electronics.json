@@ -6,14 +6,6 @@
   "rolls": [1, 1],
   "items": [
     {
-      "item": "armored-vehicle-battery",
-      "weight": 0.46
-    },
-    {
-      "item": "combat-systems-terminal",
-      "weight": 1
-    },
-    {
       "item": "quantum-cryptographic-core",
       "weight": 0.87
     },

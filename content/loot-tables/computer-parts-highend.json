@@ -35,6 +35,10 @@
     {
       "item": "voltex-vr-controller",
       "weight": 0.3
+    },
+    {
+      "item": "military-circuit-board",
+      "weight": 0.6
     }
   ]
 }

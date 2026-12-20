@@ -9,6 +9,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { importTs, SHARED } from '../../scripts/mapkit/import-ts.mjs';
+import { draftMapIds } from './draft-maps.mjs';
 
 const CONTENT = resolve(dirname(fileURLToPath(import.meta.url)), '../../content');
 const ID = /^[a-z0-9-]+$/;
@@ -84,8 +85,10 @@ export function navBake() {
     async generateBundle() {
       const t = performance.now();
       const { out } = await bake();
+      // draft maps aren't in the build (draft-maps.mjs), so neither are their bakes
+      const drafts = draftMapIds();
       for (const [id, gz] of out)
-        this.emitFile({ type: 'asset', fileName: `nav/${id}.bin`, source: gz });
+        if (!drafts.has(id)) this.emitFile({ type: 'asset', fileName: `nav/${id}.bin`, source: gz });
       this.info?.(`nav bakes: ${out.size} maps in ${(performance.now() - t).toFixed(0)} ms`);
     },
   };

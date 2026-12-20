@@ -1,21 +1,25 @@
-// The next port map's rough draft (roadmap HB-1): the ground of scripts/harbor-plan.mjs built as
-// a map to walk and look at, with no places yet. The terrain and its levels, the sea and the
-// dock basin, the quay walls, the quays' paving, the roads, the jammed bridge and the lock
-// gate, one spawn and one way out. A dev raid ("harbor", tagged test).
+// The next port map's rough drafts (roadmap HB-1): a plan's ground (scripts/harbor-plans/<v>.mjs)
+// built as a map to walk and look at, with no places yet. The terrain and its levels, the sea
+// and the basins, the quay walls, the paving (the quays', or each site's pad at its own level),
+// the roads, the rails' ballast, the bridges and lock gates, the rail tunnels (holes in the
+// terrain, portals, walls, a roof level with the ground over them, rails, a stalled wagon), a
+// tall marker for each site's landmark, one spawn and one way out. A dev raid each, tagged test and draft.
 //
-//   node scripts/gen-harbor.mjs [--dry-run]
+//   node scripts/gen-harbor.mjs [c|a|valley] [--dry-run]   (default c)
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mixCars } from './mapkit/cars.mjs';
 import { writeGenerated, writeOnce } from './mapkit/generated.mjs';
 import { box, group, label, prefab, r2, r3, yawAlongX } from './mapkit/nodes.mjs';
+import { importTs, SHARED } from './mapkit/import-ts.mjs';
 import { mergeCells, shoreFaces, shoreFall, shoreHoles } from './mapkit/shore.mjs';
-import * as P from './harbor-plan.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const MAP_FILE = resolve(ROOT, 'content/maps/harbor.json');
-const RAID_FILE = resolve(ROOT, 'content/raids/harbor.json');
 const argv = process.argv.slice(2);
+const variant = argv.find((a) => !a.startsWith('-')) ?? 'c';
+const P = (await import(`./harbor-plans/${variant}.mjs`)).default;
+const MAP_FILE = resolve(ROOT, `content/maps/${P.id}.json`);
+const RAID_FILE = resolve(ROOT, `content/raids/${P.id}.json`);
 
 const C = {
   grass: '#66704a',
@@ -31,7 +35,7 @@ const C = {
  * The paving's top over the quays, and the quay walls' coping: a curb's height over the
  * ground, so neither lies level with it; the roads run between the paving, a little lower.
  */
-const PAVE_TOP = P.LEVEL.quay + 0.12;
+const PAVE_TOP = P.levels.quay + 0.12;
 const DECK_TOP = PAVE_TOP;
 /**
  * The running surface: thin, lying just over the quay at each end (the ground and the shore's
@@ -40,13 +44,11 @@ const DECK_TOP = PAVE_TOP;
 const DECK = 0.1;
 /** How far the decks reach past the basin's line, over the quay. */
 const BEARING = 2.5;
-/** How far the girders stop short of the basin's line, clear of the shore's faces. */
-const GIRDER_INSET = 2.5;
 
 const grid = P.heightGrid(2);
 const { cell, cols, rows, heights } = grid;
 /** Cells where the land drops sheer to the bed: holes, filled by the shore's faces. */
-const FALL = shoreFall({ heights, origin: [0, 0], cell, bed: P.LEVEL.sea });
+const FALL = shoreFall({ heights, origin: [0, 0], cell, bed: P.levels.sea });
 
 const segDist = (x, z, [ax, az], [bx, bz]) => {
   const dx = bx - ax;
@@ -58,13 +60,13 @@ const nearLine = (pts, x, z, d) => pts.some((p, k) => k > 0 && segDist(x, z, pts
 
 /** The shore's faces: concrete along the quays, rock along the rest. */
 function shore() {
-  const quay = (x0, z0, x1, z1) => P.QUAYS.some((q) => nearLine(q, (x0 + x1) / 2, (z0 + z1) / 2, 4));
+  const quay = (x0, z0, x1, z1) => P.quays.some((q) => nearLine(q, (x0 + x1) / 2, (z0 + z1) / 2, 4));
   return shoreFaces({
     fall: FALL,
     heights,
     origin: [0, 0],
     cell,
-    bed: P.LEVEL.sea,
+    bed: P.levels.sea,
     color: (...r) => (quay(...r) ? C.quayWall : C.rock),
   });
 }
@@ -97,10 +99,14 @@ function groundPaint() {
       let k = 'grass';
       if (!P.inLand(x, z) && !P.isWater(x, z)) k = 'woods';
       else if (top <= LEVEL_SHORE && !FALL[j][i]) k = 'sand';
-      else if (ROADS.some((r) => nearLine(r.points, x, z, r.width / 2 + 1.6))) k = 'dirt';
+      // the rails' ballast
+      else if (P.rails.some((r) => nearLine(r.pts, x, z, 2))) k = 'gravel';
+      // a road's verge: dirt in the country, gravel on the quays
+      else if (ROADS.some((r) => nearLine(r.points, x, z, r.width / 2 + 1.6)))
+        k = Math.abs(top - P.levels.quay) < 0.05 && P.paved(x, z) ? 'gravel' : 'dirt';
       else if (rise > 0.3) k = 'rough';
-      else if (top > P.LEVEL.bluff - 0.5) k = 'heath';
-      else if (Math.abs(top - P.LEVEL.quay) < 0.05 && x > 160) k = 'gravel';
+      else if (top > P.top - 0.5 && P.top > P.levels.quay) k = 'heath';
+      else if (Math.abs(top - P.levels.quay) < 0.05 && P.paved(x, z)) k = 'gravel';
       // broad, gentle patches in the grass: its distance and its rises read at eye level
       else if (Math.sin(x / 37 + Math.sin(z / 23)) * Math.sin(z / 29 - x / 61) > 0.25) k = 'meadow';
       row += at(k);
@@ -112,24 +118,36 @@ function groundPaint() {
 /** Up to this height a natural shore is sand. */
 const LEVEL_SHORE = 1.2;
 
-/** The quays' paving: level quay cells east of the knoll, merged into rectangles. */
+/**
+ * The paving, merged into rectangles: on a plan with sites, each site's pad at its own level;
+ * otherwise the level quay cells inside the plan's paveArea.
+ */
 function paving() {
+  if (P.sites.length) return P.sites.filter((s) => s.level != null).flatMap((s, k) => pave(s.level, (x, z) => P.siteAt(x, z) === s, `site-${k + 1}`));
+  return pave(P.levels.quay, P.paved, '');
+}
+function pave(target, inside, tag) {
+  // the ground as the game will have it, with the roads graded in (their shoulders lift it)
+  const flat = heights.flat();
+  lib.gradeRoads({ minX: 0, minZ: 0, cellSize: cell, cols, rows, heights: flat }, flat, ROADS);
+  const g = (i, j) => flat[j * (cols + 1) + i];
   const paved = [];
   for (let j = 0; j < rows; j++) {
     const row = [];
     for (let i = 0; i < cols; i++) {
       const [x, z] = [(i + 0.5) * cell, (j + 0.5) * cell];
-      const hs = [heights[j][i], heights[j][i + 1], heights[j + 1][i], heights[j + 1][i + 1]];
-      const level = hs.every((h) => Math.abs(h - P.LEVEL.quay) < 0.02);
-      const clear = !FALL[j][i] && !ROADS.some((r) => nearLine(r.points, x, z, r.width / 2 + 8));
-      row.push(level && clear && x > 160 && !P.isWater(x, z));
+      const hs = [g(i, j), g(i + 1, j), g(i, j + 1), g(i + 1, j + 1)];
+      const level = hs.every((h) => Math.abs(h - target) < 0.02);
+      const clear =
+        !FALL[j][i] && !nearRoad(x, z, P.paveGap ?? 8) && !inBuilding(x, z) && !onCrossing(x, z) && !nearTrack(x, z, 3.2);
+      row.push(level && clear && inside(x, z) && !P.isWater(x, z));
     }
     paved.push(row);
   }
   // kept three cells back from any slope's foot, so the ground never rises through its edge
   const level = (i, j) =>
     i >= 0 && j >= 0 && i < cols && j < rows &&
-    [heights[j][i], heights[j][i + 1], heights[j + 1][i], heights[j + 1][i + 1]].every((h) => Math.abs(h - P.LEVEL.quay) < 0.02);
+    [g(i, j), g(i + 1, j), g(i, j + 1), g(i + 1, j + 1)].every((h) => Math.abs(h - target) < 0.02);
   for (let j = 0; j < rows; j++)
     for (let i = 0; i < cols; i++) {
       if (!paved[j][i]) continue;
@@ -137,22 +155,181 @@ function paving() {
         for (let di = -3; di <= 3; di++) {
           const [ii, jj] = [i + di, j + dj];
           if (ii < 0 || jj < 0 || ii >= cols || jj >= rows) continue;
-          if (!level(ii, jj) && !P.isWater((ii + 0.5) * cell, (jj + 0.5) * cell)) {
+          // the shore's faces (FALL) are a wall, not a slope: paving runs up to them
+          if (!level(ii, jj) && !FALL[jj][ii] && !P.isWater((ii + 0.5) * cell, (jj + 0.5) * cell)) {
             paved[j][i] = false;
             break;
           }
         }
     }
   return mergeCells(paved).map(([i0, i1, j0, j1], k) =>
-    box(i0 * cell, j0 * cell, i1 * cell, j1 * cell, PAVE_TOP - 0.12, PAVE_TOP, C.concrete, { id: `paving-${k + 1}` }),
+    box(i0 * cell, j0 * cell, i1 * cell, j1 * cell, target, target + 0.12, C.concrete, { id: `paving-${tag ? tag + '-' : ''}${k + 1}` }),
   );
 }
 
-/** Where a line from a to b crosses the basin's edge: the two points, by distance from a. */
+/**
+ * A rail tunnel under the ground between two square-ended cuttings, along x on the terrain's
+ * cells: its cells are holes, and what's built in them is the tunnel. Portals (a lintel over
+ * the opening, wing walls across the cutting), side walls, a floor, a roof slab just over the
+ * ground above, rails, a service room off the north wall, and a stalled wagon in the middle.
+ */
+const TUNNEL = { half: 4, wall: 1.2, clear: 4.48, lid: 0.6, portal: 2, wing: 14 };
+function tunnelCells(t) {
+  const cells = [];
+  const span = (a, b) => Array.from({ length: Math.round((b - a) / cell) }, (_, k) => Math.round(a / cell) + k);
+  const hole = TUNNEL.half + 2;
+  for (const j of span(t.z - hole, t.z + hole)) for (const i of span(t.x0, t.x1)) cells.push([i, j]);
+  if (t.room) {
+    const { x0, x1, depth } = t.room;
+    for (const j of span(t.z + hole, t.z + TUNNEL.half + depth + 2)) for (const i of span(x0 - 2, x1 + 2)) cells.push([i, j]);
+  }
+  return cells;
+}
+function tunnel(t) {
+  const { id, x0, x1, z, floor } = t;
+  const { half, wall, clear, lid, portal, wing } = TUNNEL;
+  // the floor lies flush with the cuttings' floors, so the track runs level through the portals
+  const top = floor;
+  const roof = top + clear;
+  const lidTop = roof + lid;
+  const n = [];
+  const add = (name, ...a) => n.push(box(...a.slice(0, 6), C[a[6]] ?? a[6], { id: `${id}-${name}` }));
+  const room = t.room;
+  const back = room ? z + half + room.depth : z + half;
+  // floor (the tunnel's, then the room's); the railway (P.tracks) runs through it, the wagon
+  // standing on its track
+  // the floor is two walks either side of the track's own ballast bed (3.2 m wide)
+  const bed = t.track ? 1.6 : 0;
+  if (bed) {
+    add('floor-s', x0, z - half, x1, z - bed, floor - 0.2, top, 'concrete');
+    add('floor-n', x0, z + bed, x1, z + half, floor - 0.2, top, 'concrete');
+  } else add('floor', x0, z - half, x1, z + half, floor - 0.2, top, 'concrete');
+  if (room) add('room-floor', room.x0, z + half, room.x1, back, floor - 0.2, top, 'concrete');
+  const wagon = t.wagon;
+  // side walls between the portals; the north one opens into the room
+  const [w0, w1] = [x0 + portal, x1 - portal];
+  add('wall-s', w0, z - half - wall, w1, z - half, floor - 0.2, roof, 'concrete');
+  if (room) {
+    add('wall-n-1', w0, z + half, room.x0, z + half + wall, floor - 0.2, roof, 'concrete');
+    add('wall-n-2', room.x1, z + half, w1, z + half + wall, floor - 0.2, roof, 'concrete');
+    add('room-wall-w', room.x0 - wall, z + half + wall, room.x0, back, floor - 0.2, roof, 'concrete');
+    add('room-wall-e', room.x1, z + half + wall, room.x1 + wall, back, floor - 0.2, roof, 'concrete');
+    add('room-wall-back', room.x0 - wall, back, room.x1 + wall, back + wall, floor - 0.2, roof, 'concrete');
+  } else add('wall-n', w0, z + half, w1, z + half + wall, floor - 0.2, roof, 'concrete');
+  // the roof: a slab just over the ground above, out past the holes
+  add('roof', w0, z - half - 3.5, w1, z + half + 3.5, roof, lidTop, 'concrete');
+  if (room) add('room-roof', room.x0 - wall - 1, z + half + 3.5, room.x1 + wall + 1, back + wall + 1.3, roof, lidTop, 'concrete');
+  // the portals: a lintel over the opening, wing walls across the cutting's banks
+  for (const [end, px0] of [['w', x0], ['e', x1 - portal]]) {
+    add(`portal-${end}-lintel`, px0, z - half, px0 + portal, z + half, roof - 0.3, lidTop + 0.2, 'concrete');
+    add(`portal-${end}-wing-s`, px0, z - wing, px0 + portal, z - half, floor - 0.5, lidTop + 0.2, 'concrete');
+    add(`portal-${end}-wing-n`, px0, z + half, px0 + portal, z + wing, floor - 0.5, lidTop + 0.2, 'concrete');
+  }
+  if (wagon) n.push(prefab(wagon.prefab, wagon.x, z, { id: `${id}-wagon` }, top));
+  return n;
+}
+
+/**
+ * The railways: from `at`, heading `heading` degrees (0 is +x, 90 is +z), a run of 6 m
+ * `track` pieces ('s') and 15-degree `track-curve` bends ('c', turning toward +heading), with
+ * a buffer stop at each end. Its points every meter, for keeping paving off its bed.
+ */
+const BEND = { radius: 30, angle: 15 };
+const TRACK_LINE = [];
+function tracks() {
+  const n = [];
+  for (const t of P.tracks) {
+    let [x, z] = t.at;
+    let h = t.heading;
+    const dir = () => [Math.cos((h * Math.PI) / 180), Math.sin((h * Math.PI) / 180)];
+    const mark = (x0, z0, x1, z1) => {
+      for (let k = 0; k <= 6; k++) TRACK_LINE.push([x0 + ((x1 - x0) * k) / 6, z0 + ((z1 - z0) * k) / 6]);
+    };
+    const start = [x, z, h];
+    let k = 0;
+    for (const [kind, count] of t.run)
+      for (let c = 0; c < count; c++, k++) {
+        const [dx, dz] = dir();
+        if (kind === 's') {
+          n.push(prefab('track', x + dx * 3, z + dz * 3, { id: `${t.id}-track-${k + 1}`, yaw: r2(-h) }, t.y));
+          mark(x, z, x + dx * 6, z + dz * 6);
+          [x, z] = [x + dx * 6, z + dz * 6];
+        } else {
+          n.push(prefab('track-curve', x, z, { id: `${t.id}-bend-${k + 1}`, yaw: r2(-h) }, t.y));
+          // round the bend's center, a radius to the +heading side
+          const [cx, cz] = [x - dz * BEND.radius, z + dx * BEND.radius];
+          const a0 = Math.atan2(z - cz, x - cx);
+          const a1 = a0 + (BEND.angle * Math.PI) / 180;
+          const [ex, ez] = [cx + Math.cos(a1) * BEND.radius, cz + Math.sin(a1) * BEND.radius];
+          mark(x, z, ex, ez);
+          [x, z, h] = [ex, ez, h + BEND.angle];
+        }
+      }
+    if (t.buffers) {
+      // as Port's rail: the stop half a meter past the track's end, facing along it
+      const [sx, sz, sh] = start;
+      const [sdx, sdz] = [Math.cos((sh * Math.PI) / 180), Math.sin((sh * Math.PI) / 180)];
+      n.push(prefab('buffer-stop', sx - sdx * 0.55, sz - sdz * 0.55, { id: `${t.id}-buffer-start`, yaw: r2(-(sh + 180)) }, t.y));
+      const [dx, dz] = dir();
+      n.push(prefab('buffer-stop', x + dx * 0.55, z + dz * 0.55, { id: `${t.id}-buffer-end`, yaw: r2(-h) }, t.y));
+    }
+  }
+  return n;
+}
+const nearTrack = (x, z, d) => TRACK_LINE.some(([tx, tz]) => Math.hypot(x - tx, z - tz) < d);
+
+/** Each site's landmark as a tall marker (a stand-in for the stack, mast or crane to come). */
+function landmarks() {
+  return P.sites
+    .map((s, k) => ({ ...s, k }))
+    .filter((s) => s.landmark)
+    .map(({ k, rect: [x0, z0, x1, z1], level, landmark: { x = (x0 + x1) / 2, z = (z0 + z1) / 2, h = 25 } }) => {
+      // on its pad it stands on the paving; off it (out on the water) it goes down into the ground
+      const onPad = level != null && x >= x0 && x <= x1 && z >= z0 && z <= z1;
+      const y = onPad ? level + 0.12 : Math.max(P.levels.sea, groundAt(x, z)) - 0.3;
+      return box(x - 1.5, z - 1.5, x + 1.5, z + 1.5, r2(y), r2(y + h), '#a8483d', { id: `landmark-site-${k + 1}` });
+    });
+}
+
+/** The roads' center lines as drawn (corners rounded), sampled about every meter. */
+const lib = await importTs([SHARED]);
+const ROAD_LINES = () => ROADS.map((r) => {
+  const { x, z } = lib.centerline(r.points, r.radius ?? lib.ROAD.radius);
+  return { half: r.width / 2, pts: x.map((v, k) => [v, z[k]]) };
+});
+let roadLines;
+/** Whether (x, z) is within `gap` m of a road's edge (or on it). */
+function nearRoad(x, z, gap) {
+  roadLines ??= ROAD_LINES();
+  return roadLines.some((r) => nearLine(r.pts, x, z, r.half + gap));
+}
+const inBuilding = (x, z) =>
+  (P.buildings ?? []).some(({ rect: [x0, z0, x1, z1] }) => x > x0 && x < x1 && z > z0 && z < z1);
+/** Under a bridge's or lock gate's line, road to road: their ends rest on the quay there. */
+const onCrossing = (x, z) =>
+  [...P.bridges, ...P.locks].some(({ a, b, w }) => nearLine([a, b], x, z, w / 2 + 1.5));
+
+/**
+ * Placeholder blocks where the plan's buildings go: solid, from just under the lowest ground
+ * they cover to `h` over the highest (or up to `top`, for one standing in the water). Each keeps
+ * the plan's own id, `placeholder-<id>`, so a later pass can find and replace it.
+ */
+function buildings() {
+  const KIND = { draw: '#a9655b', mid: '#b59a68', small: '#7f95ad' };
+  return (P.buildings ?? []).map(({ id, rect: [x0, z0, x1, z1], h, top, kind }, k) => {
+    let lo = Infinity, hi = -Infinity;
+    for (let x = x0; x <= x1; x += 1) for (let z = z0; z <= z1; z += 1) {
+      const g = Math.max(P.levels.sea, groundAt(x, z));
+      lo = Math.min(lo, g); hi = Math.max(hi, g);
+    }
+    return box(x0, z0, x1, z1, r2(lo - 0.3), r2(top ?? hi + h), KIND[kind], { id: `placeholder-${id ?? k + 1}` });
+  });
+}
+
+/** Where a line from a to b crosses the basins' edges: the first and last points from a. */
 function basinCrossings(a, b) {
   const hits = [];
-  const poly = P.BASIN;
-  for (let k = 0; k < poly.length; k++) {
+  for (const poly of P.basins) for (let k = 0; k < poly.length; k++) {
     const [p, q] = [poly[k], poly[(k + 1) % poly.length]];
     const d = (b[0] - a[0]) * (q[1] - p[1]) - (b[1] - a[1]) * (q[0] - p[0]);
     if (Math.abs(d) < 1e-9) continue;
@@ -163,6 +340,30 @@ function basinCrossings(a, b) {
   hits.sort((x, y) => x - y);
   const at = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   return [at(hits[0]), at(hits[hits.length - 1])];
+}
+
+/** Whether a terrain cell is open water: its ground all at the bed, and no shore face in it. */
+const openCell = (i, j) =>
+  i >= 0 && j >= 0 && i < cols && j < rows && !FALL[j][i] &&
+  [heights[j][i], heights[j][i + 1], heights[j + 1][i], heights[j + 1][i + 1]].every((h) => h <= P.levels.sea + 0.01);
+/**
+ * From c along ±u, how far a part `half` m wide runs over open water before it would meet the
+ * shore (with half a meter to spare): [back, forward], back negative.
+ */
+function openRun(c, u, half) {
+  const clear = (t) => {
+    const [x, z] = [c[0] + u[0] * t, c[1] + u[1] * t];
+    const r = half + 0.5;
+    for (let dx = -r; dx <= r + 1e-9; dx += r)
+      for (let dz = -r; dz <= r + 1e-9; dz += r)
+        if (!openCell(Math.floor((x + dx) / cell), Math.floor((z + dz) / cell))) return false;
+    return true;
+  };
+  let t0 = 0;
+  let t1 = 0;
+  while (clear(t0 - 0.25)) t0 -= 0.25;
+  while (clear(t1 + 0.25)) t1 += 0.25;
+  return [t0, t1];
 }
 
 /** A box along a line from a to b ([x, z]), w wide, from bottom to top. */
@@ -179,32 +380,61 @@ function strip(id, a, b, w, bottom, top, color, extra = {}) {
 }
 const offset = ([x, z], [ux, uz], d) => [x - uz * d, z + ux * d];
 
-/** The bridge over the basin, quay wall to quay wall, jammed with the evacuation's cars. */
-function bridge() {
-  const { a, b, w } = P.BRIDGE;
+/**
+ * A crossing's line over the water, fitted to the banks it meets at an angle: its direction u,
+ * its start s0 (where its center line meets the bank), and how far along u (from s0) the line
+ * offset `side` m to its right meets the water and leaves it.
+ */
+function crossing({ a, b }) {
   const [w0, w1] = basinCrossings(a, b);
   const L = Math.hypot(w1[0] - w0[0], w1[1] - w0[1]);
   const u = [(w1[0] - w0[0]) / L, (w1[1] - w0[1]) / L];
-  // over the water, resting on the quay's faces at each end
-  const [s0, s1] = [w0, w1];
-  const d0 = [s0[0] - u[0] * BEARING, s0[1] - u[1] * BEARING];
-  const d1 = [s1[0] + u[0] * BEARING, s1[1] + u[1] * BEARING];
-  const nodes = [strip('bridge-deck', d0, d1, w, DECK_TOP - DECK, DECK_TOP, C.deck)];
+  const ext = (p, d) => [p[0] + u[0] * d, p[1] + u[1] * d];
+  const along = (side) => {
+    const [c0, c1] = basinCrossings(offset(ext(a, -20), u, side), offset(ext(b, 20), u, side));
+    const t = (c) => (c[0] - w0[0]) * u[0] + (c[1] - w0[1]) * u[1];
+    return [t(c0), t(c1)];
+  };
+  return { u, s0: w0, L, along };
+}
+
+/** Where a crossing's deck starts and ends along its center line: over the bank at both edges. */
+function deckSpan(br) {
+  const { u, s0, along } = crossing(br);
+  const [l, r] = [along(-br.w / 2), along(br.w / 2)];
+  const t0 = Math.min(l[0], r[0], 0) - BEARING;
+  const t1 = Math.max(l[1], r[1]) + BEARING;
+  const at = (t) => [s0[0] + u[0] * t, s0[1] + u[1] * t];
+  return { u, s0, d0: at(t0), d1: at(t1), at, along };
+}
+
+/** A bridge over a basin, bank to bank; `jam`: jammed with the evacuation's cars. */
+function bridge(br) {
+  const { id, w, jam } = br;
+  const { u, s0, d0, d1, at, along } = deckSpan(br);
+  const s1 = at(along(0)[1]);
+  const nodes = [strip(`${id}-deck`, d0, d1, w, DECK_TOP - DECK, DECK_TOP, C.deck)];
   for (const side of [-1, 1]) {
-    const e0 = offset(s0, u, side * (w / 2 - 0.25));
-    const e1 = offset(s1, u, side * (w / 2 - 0.25));
-    nodes.push(strip(`bridge-parapet-${side < 0 ? 'n' : 's'}`, e0, e1, 0.4, DECK_TOP, DECK_TOP + 1.05, C.parapet));
+    const e0 = offset(d0, u, side * (w / 2 - 0.25));
+    const e1 = offset(d1, u, side * (w / 2 - 0.25));
+    nodes.push(strip(`${id}-parapet-${side < 0 ? 'n' : 's'}`, e0, e1, 0.4, DECK_TOP, DECK_TOP + 1.05, C.parapet));
   }
-  // girders under the deck over the water, on piers a third and two thirds across
-  const g0 = [s0[0] + u[0] * GIRDER_INSET, s0[1] + u[1] * GIRDER_INSET];
-  const g1 = [s1[0] - u[0] * GIRDER_INSET, s1[1] - u[1] * GIRDER_INSET];
+  // girders under the deck over the water, each running only over open water (clear of the
+  // shore's faces, which follow the terrain's cells), on piers a third and two thirds across
   const GIRDER_BOTTOM = DECK_TOP - DECK - 1.1;
-  for (const side of [-1, 0, 1])
-    nodes.push(strip(`bridge-girder-${side + 2}`, offset(g0, u, side * (w / 2 - 1)), offset(g1, u, side * (w / 2 - 1)), 0.8, GIRDER_BOTTOM, DECK_TOP - DECK, C.steel));
+  const mid = at(along(0)[1] / 2);
+  for (const side of w > 6 ? [-1, 0, 1] : [-1, 1]) {
+    const o = side * (w / 2 - 1);
+    const c = offset(mid, u, o);
+    const [t0, t1] = openRun(c, u, 0.4);
+    const p = (t) => [c[0] + u[0] * t, c[1] + u[1] * t];
+    nodes.push(strip(`${id}-girder-${side + 2}`, p(t0), p(t1), 0.8, GIRDER_BOTTOM, DECK_TOP - DECK, C.steel));
+  }
   for (const t of [1 / 3, 2 / 3]) {
     const c = [s0[0] + (s1[0] - s0[0]) * t, s0[1] + (s1[1] - s0[1]) * t];
-    nodes.push(strip(`bridge-pier-${Math.round(t * 3)}`, offset(c, u, -w / 2 + 0.5), offset(c, u, w / 2 - 0.5), 2, P.LEVEL.sea, GIRDER_BOTTOM, C.parapet));
+    nodes.push(strip(`${id}-pier-${Math.round(t * 3)}`, offset(c, u, -w / 2 + 0.5), offset(c, u, w / 2 - 0.5), 2, P.levels.sea, GIRDER_BOTTOM, C.parapet));
   }
+  if (!jam) return nodes;
   // the jam: cars staggered in both lanes, some slewed, gaps to squeeze through
   const span = Math.hypot(s1[0] - s0[0], s1[1] - s0[1]);
   const cars = [
@@ -215,52 +445,57 @@ function bridge() {
     const [x, z] = offset([s0[0] + u[0] * span * t, s0[1] + u[1] * span * t], u, side);
     // a car's local +z is its length (as yawTo): turned to run along the deck, then slewed
     const yaw = r2(((Math.atan2(-u[0], -u[1]) * 180) / Math.PI + (k % 2 ? 180 : 0) + slew));
-    nodes.push(prefab('car', x, z, { id: `bridge-car-${k + 1}`, yaw }, DECK_TOP));
+    nodes.push(prefab('car', x, z, { id: `${id}-car-${k + 1}`, yaw }, DECK_TOP));
   });
   return nodes;
 }
 
-/** The lock gate at the basin's mouth: a narrow walkway over the two gate leaves. */
-function lockGate() {
-  const { a, b, w } = P.LOCK;
-  const [w0, w1] = basinCrossings([a[0] - 6, a[1]], [b[0] + 6, b[1]]);
+/** A lock gate across a basin: a narrow walkway over the two gate leaves. */
+function lockGate({ id, a, b, w }) {
+  const L0 = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const v = [(b[0] - a[0]) / L0, (b[1] - a[1]) / L0];
+  const [w0, w1] = basinCrossings([a[0] - v[0] * 6, a[1] - v[1] * 6], [b[0] + v[0] * 6, b[1] + v[1] * 6]);
   const L = Math.hypot(w1[0] - w0[0], w1[1] - w0[1]);
   const u = [(w1[0] - w0[0]) / L, (w1[1] - w0[1]) / L];
   const [s0, s1] = [w0, w1];
   const mid = [(s0[0] + s1[0]) / 2, (s0[1] + s1[1]) / 2];
-  // the leaves stop short of the basin's line, clear of the shore's faces
-  const g = (p, dir) => [p[0] + u[0] * GIRDER_INSET * dir, p[1] + u[1] * GIRDER_INSET * dir];
+  // the leaves run only over open water, clear of the shore's faces (on an angled bank these
+  // reach further out than the basin's line)
+  const [t0, t1] = openRun(mid, u, 0.6);
+  const leafEnd = (t) => [mid[0] + u[0] * t, mid[1] + u[1] * t];
   const d0 = [s0[0] - u[0] * BEARING, s0[1] - u[1] * BEARING];
   const d1 = [s1[0] + u[0] * BEARING, s1[1] + u[1] * BEARING];
   return [
-    strip('lock-walk', d0, d1, w, DECK_TOP - DECK, DECK_TOP, C.steel),
-    strip('lock-leaf-w', g(s0, 1), mid, 1.2, P.LEVEL.sea, DECK_TOP - DECK, C.gate),
-    strip('lock-leaf-e', mid, g(s1, -1), 1.2, P.LEVEL.sea, DECK_TOP - DECK, C.gate),
+    strip(`${id}-walk`, d0, d1, w, DECK_TOP - DECK, DECK_TOP, C.steel),
+    strip(`${id}-leaf-w`, leafEnd(t0), mid, 1.2, P.levels.sea, DECK_TOP - DECK, C.gate),
+    strip(`${id}-leaf-e`, mid, leafEnd(t1), 1.2, P.levels.sea, DECK_TOP - DECK, C.gate),
   ];
 }
 
 const groundAt = (x, z) => P.heightAt(x, z);
 
-/** The plan's roads and the bridge's approaches, from the quay roads to its ends. */
+/** The plan's roads and each road bridge's approaches, from the roads it joins to its ends. */
 const ROADS = (() => {
-  const { a, b } = P.BRIDGE;
-  const [w0, w1] = basinCrossings(a, b);
-  // where the deck starts: BEARING back from the basin's line, toward the road's other end
-  const end = (w, from) => {
-    const L = Math.hypot(from[0] - w[0], from[1] - w[1]);
-    return [r2(w[0] + ((from[0] - w[0]) / L) * BEARING), r2(w[1] + ((from[1] - w[1]) / L) * BEARING)];
-  };
   return [
-    ...P.ROADS.map((r) => ({ id: r.id, points: r.pts, width: r.w })),
-    { id: 'bridge-west', points: [a, end(w0, a)], width: P.BRIDGE.w },
-    { id: 'bridge-east', points: [end(w1, b), b], width: P.BRIDGE.w },
+    ...P.roads.map((r) => ({ id: r.id, points: r.pts, width: r.w, ...(r.r != null && { radius: r.r }) })),
+    ...P.bridges.filter((br) => br.w > 6).flatMap((br) => {
+      const { d0, d1 } = deckSpan(br);
+      const r = (p) => [r2(p[0]), r2(p[1])];
+      return [
+        { id: `${br.id}-a`, points: [br.a, r(d0)], width: br.w },
+        { id: `${br.id}-b`, points: [r(d1), br.b], width: br.w },
+      ];
+    }),
   ];
 })();
 
+// laid first: the paving keeps off its line
+const RAILWAY = tracks();
+
 const map = {
   formatVersion: 4,
-  id: 'harbor',
-  name: 'Harbor (draft)',
+  id: P.id,
+  name: P.name,
   environment: {
     sky: '#9fb0b8',
     fogNear: 60,
@@ -271,36 +506,43 @@ const map = {
     origin: [0, 0],
     cellSize: cell,
     heights,
-    holes: shoreHoles(FALL),
+    holes: [...shoreHoles(FALL), ...P.tunnels.flatMap(tunnelCells)].sort((a, b) => a[1] - b[1] || a[0] - b[0]),
     color: C.grass,
     cliffColor: C.rock,
     ground: groundPaint(),
-    relief: 2.5,
+    relief: 1.6,
   },
   water: { level: 0, color: '#2f5566', opacity: 0.85 },
   roads: ROADS,
   zones: [
     {
-      id: 'north-gate',
-      name: 'North gate',
-      points: [[300, 2], [314, 2], [314, 14], [300, 14]],
-      extraction: { y: r2(groundAt(307, 8)), height: 4 },
+      id: P.extract.id,
+      name: P.extract.name,
+      points: P.extract.points,
+      extraction: {
+        y: r2(groundAt(...[0, 1].map((k) => P.extract.points.reduce((s, p) => s + p[k], 0) / P.extract.points.length))),
+        height: 4,
+      },
     },
   ],
   nodes: [
     group('Spawns', [
-      { type: 'playerSpawn', id: 'west-shelf', pos: [200, r2(groundAt(200, 240)), 240], yaw: -90, noExtracts: [] },
+      { type: 'playerSpawn', id: P.spawn.id, pos: [P.spawn.x, r2(groundAt(P.spawn.x, P.spawn.z)), P.spawn.z], yaw: P.spawn.yaw, noExtracts: [] },
     ]),
     group('Shore', shore()),
     group('Paving', paving()),
-    group('Bridge', bridge()),
-    group('Lock gate', lockGate()),
+    group('Buildings', buildings()),
+    group('Landmarks', landmarks()),
+    group('Railways', RAILWAY),
+    group('Tunnels', P.tunnels.flatMap(tunnel)),
+    group('Bridges', P.bridges.flatMap(bridge)),
+    group('Lock gates', P.locks.flatMap(lockGate)),
     group('Map labels', [
-      label('Bluff', 110, 80, 'area', P.LEVEL.bluff),
-      label('Shelf', 360, 70, 'area', P.LEVEL.shelf),
-      label('Basin', 386, 330),
-      label('Knoll', 124, 372),
-      label('Hillside', 60, 230),
+      ...P.labels.map(([text, x, z, y]) => (y == null ? label(text, x, z) : label(text, x, z, 'area', y))),
+      ...P.sites.map(({ n, name, rect: [x0, z0, x1, z1] }) => label(`${n} ${name}`, (x0 + x1) / 2, (z0 + z1) / 2)),
+      ...(P.buildings ?? [])
+        .filter((b) => b.tag ?? b.name)
+        .map(({ tag, name, rect: [x0, z0, x1, z1] }) => label(tag ?? name, (x0 + x1) / 2, (z0 + z1) / 2)),
     ]),
   ],
 };
@@ -308,12 +550,12 @@ mixCars(map.nodes);
 
 const raid = {
   formatVersion: 1,
-  id: 'harbor',
-  name: 'Harbor (draft)',
-  map: 'harbor',
+  id: P.id,
+  name: P.name,
+  map: P.id,
   duration: 1500,
   order: 3,
-  tags: ['test'],
+  tags: ['test', 'draft'],
   dev: true,
 };
 

@@ -73,11 +73,13 @@ import {
 import { GAME_SOUNDS } from './audio/sound-ids';
 import { CONTROLS } from './hud/layout';
 
-// Every content file is bundled, and in dev, Vite reloads the page when one changes.
-const mapFiles = import.meta.glob<unknown>('../../../content/maps/*.json', {
-  eager: true,
-  import: 'default',
-});
+// Every content file is bundled, and in dev, Vite reloads the page when one changes. Draft
+// maps come through a production build as null (draft-maps.mjs) and are left out.
+const mapFiles = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<unknown>('../../../content/maps/*.json', { eager: true, import: 'default' }),
+  ).filter(([, map]) => map != null),
+);
 const prefabFiles = import.meta.glob<unknown>('../../../content/prefabs/*.json', {
   eager: true,
   import: 'default',
@@ -646,8 +648,9 @@ function countLootTable(value: unknown, id: string): number {
  */
 export function raidIds(): string[] {
   raids ??= loadById(RAID_FORMAT, raidFiles);
+  const have = mapIds();
   return [...raids.values()]
-    .filter((r) => !r.offline)
+    .filter((r) => !r.offline && have.includes(r.map))
     .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.id.localeCompare(b.id))
     .map((r) => r.id);
 }

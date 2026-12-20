@@ -38,7 +38,7 @@ export const lootTableSchema = z.strictObject({
   items: z.array(entrySchema).min(1),
   /**
    * A weight for nothing, picked beside the items each time the table rolls: a jackpot
-   * table (`mythic-paintings`) is usually empty, whichever spot or container rolls it.
+   * table is usually empty, whichever spot or container rolls it.
    */
   empty: positive.optional(),
   /**

@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import { draftMaps } from './draft-maps.mjs';
 import { editorSave } from './editor-save.mjs';
 import { navBake } from './nav-bake.mjs';
 
@@ -6,7 +7,7 @@ import { navBake } from './nav-bake.mjs';
 declare const process: { env: Record<string, string | undefined> };
 
 export default defineConfig({
-  plugins: [editorSave(), navBake()],
+  plugins: [editorSave(), navBake(), draftMaps()],
   server: {
     // Listen on the LAN so the iPhone can open the dev server.
     host: true,

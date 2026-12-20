@@ -21,9 +21,16 @@ What Port taught, good and bad, as rules for every map after it, the next port m
 
 - **Not square, not flat, not a grid** *(the user's call)*. The outline follows a coast or a basin, and the ground has terraces joined by ramps, stairs and cut roads. Terrain should change how you cross the ground without leaving dead ground. Port's square, flat outline with traced roads reads as a grid.
 - **Never force routes** *(the user's call)*: water or terrain never splits the map so that a trip is either the long way round or through one choke point. That's why a horseshoe round an open bay was turned down.
-- **Draws toward the edges, a crossing in the middle.** The top places sit apart toward the edges. The middle is a crossing with cover and modest loot (on the next port map, a bridge jammed with evacuated cars). Both Port (the Dorms) and Calder (its stores and big places) pull everyone to the middle.
+- **Room to vary the route** *(the user's call)*: the land must be wide enough that places can sit in more than one row, so a raid can take different paths through them. Too much water leaves only a thin strip of land, and the places line up in a single file that every raid walks the same way. That's why an L wrapped round a bay was turned down: the bay took so much of the map that what was left was one L-shaped row of buildings.
+- **Ground first, places after** *(the user's call)*: shape the land as real geography (a shelf, a bluff, a hillside cut by a stream) and then put each place where the ground already suits it. Never raise a hill or a plinth under a place to give it a setting: terrain bent round places reads as fake. A place moves the ground only for earthworks the real thing would have (a yard dug into a shelf, a rail bed), and the plan names them; the plan sheet's site-fit line lists any pad that doesn't.
+- **Draws apart, not a ring round an empty middle** *(the user's call)*. The top places sit apart, toward the edges, so no single spot pulls everyone in (Port's Dorms and Calder's stores and big places both did). But places that only circle the middle leave it empty: one mid-tier place goes inside the ring, reached from several covered sides, so it's a stop on the way and not the opening fight.
+- **The ground between places is designed space** (from the genre's woods maps): stands of trees and clearings, rock outcrops, gullies and fallen trees, so each crossing has a covered way and an exposed one and moving between places is part of the game. Open grass between places is dead ground.
 - **Fewer places, each worth the trip.** A place is a draw with loot that justifies the walk, or it's route and cover. Nothing in between. Port's dozens of places cost more upkeep than they added.
 - **Sized to be looted in one raid** *(the user's call)*. A party should be able to reach the places it picked, search them, sort its bag and get out within the raid timer. Port is too big to loot and sort through comfortably even in a long raid.
+
+### Loot across maps
+
+- **A map leans; it doesn't cover every category** *(the user's call)*. Which map you pick should depend on what you're after, so each map is strong in a few kinds of loot and thin in others on purpose. A place goes on a map because it belongs in that setting, and its loot comes with it; a place added only to fill a loot gap reads as forced (a military bunker or a big clinic at a port). The everyday supply a raid needs (bandages, painkillers, ammunition) still turns up anywhere, on AI and in cabinets and bags.
 
 ### Hot spots
 
@@ -56,7 +63,7 @@ What Port taught, good and bad, as rules for every map after it, the next port m
 ## Where it lives
 
 - Notes: the user's notes on Port, by place and room, are in `content/notes/port.json`.
-- Docs: [port.md](port.md) (Port's own rules, frozen with the map), [level-design.md](../../level-design.md), [exteriors.md](../../exteriors.md).
+- Docs: [harbor.md](harbor.md) (the next port map: its shape and places), [port.md](port.md) (Port's own rules, frozen with the map), [level-design.md](../../level-design.md), [exteriors.md](../../exteriors.md).
 
 ## Open questions
 
