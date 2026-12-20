@@ -181,10 +181,9 @@ A new port map built on what Port taught (port-lessons.md): smaller than Port, l
 ## Environment: woods, ground and rocks (planned 2026-12-19 with the user)
 The natural ground between places, made with care: a new kit, authored woods, blended ground. Rules in [features/environment.md](features/environment.md). First used on the next port map (draft C).
 
-- [ ] **EN-1. The faceted shape.** A prefab node made from a handful of points and drawn flat-shaded, collision left to simple shapes under it; schema, compile, render, editor, a test. Prove it with one rock, one canopy and one bush for the user's review of the new look.
-  - **Read:** features/environment.md; props.md (Style, Frame and shape rules).
 - [ ] **EN-2. Ground blending and forest ground types.** Ground paint blended between cells, plus needles, leaf litter, moss, forest dirt, trail dirt and scree. Before and after on draft C's roads, banks and gully.
-- [ ] **EN-3. The woods kit.** The trees, undergrowth, rocks and fallen wood in features/environment.md, and designed clumps from them; the user reviews them before any wood is placed.
+- [ ] **EN-3. The woods kit.** The trees are built (`scripts/env-kit.mjs`; a showcase and a small mixed-size grove stand on draft C's shelf in the plan's `props`). The kit's pieces are built too: undergrowth, rocks and fallen wood, shown in rows on the same shelf. Designed clumps are built too (`clump-*`, one of each on the shelf west of the shelf road). Still to do: the user's verdict on the pieces and clumps; this session closes when they're approved; the user reviews them before any wood is placed.
+  - **Read:** features/environment.md; props.md (Hulls).
 - [ ] **EN-4. Wind.** Foliage sways on the graphics card; no per-frame CPU work.
 - [ ] **EN-5. Rock faces.** Faceted cliff and bank pieces for the bluff, the shelf edges and the gully.
 - [ ] **EN-6. Woods on draft C.** Stands drawn on the plan with jobs and densities, every tree and clump placed, the named landmarks, clutter patches filled by rule; a check for trees on roads, in buildings, on steep ground or overlapping; draw calls and frame cost measured on a test area first.

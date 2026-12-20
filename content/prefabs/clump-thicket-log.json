@@ -1,0 +1,40 @@
+{
+  "formatVersion": 3,
+  "id": "clump-thicket-log",
+  "name": "Thicket and log",
+  "tags": ["nature"],
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "log-fallen-1",
+      "pos": [0, -0.12, 0],
+      "yaw": 10
+    },
+    {
+      "type": "prefab",
+      "prefab": "bramble-thicket-1",
+      "pos": [-1, -0.12, 2],
+      "yaw": 0
+    },
+    {
+      "type": "prefab",
+      "prefab": "bramble-thicket-1",
+      "pos": [2.6, -0.12, -1.8],
+      "yaw": 160,
+      "scale": 0.8
+    },
+    {
+      "type": "prefab",
+      "prefab": "shrub-low-1",
+      "pos": [4.4, -0.12, 1.2],
+      "yaw": 40
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-sapling-broadleaf",
+      "pos": [-4.6, -0.12, -1.4],
+      "yaw": 0,
+      "scale": 1.2
+    }
+  ]
+}

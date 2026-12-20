@@ -1,0 +1,54 @@
+{
+  "formatVersion": 3,
+  "id": "clump-birch-ferns",
+  "name": "Birch stand",
+  "tags": ["nature"],
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "tree-birch-1",
+      "pos": [0, -0.12, 0],
+      "yaw": 0,
+      "scale": 1.05
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-birch-2",
+      "pos": [2.2, -0.12, 1.6],
+      "yaw": 80
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-birch-1",
+      "pos": [-1.9, -0.12, 2.4],
+      "yaw": 190,
+      "scale": 0.85
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-birch-2",
+      "pos": [1, -0.12, -2.6],
+      "yaw": 250,
+      "scale": 0.95
+    },
+    {
+      "type": "prefab",
+      "prefab": "fern-bed-1",
+      "pos": [-1.2, -0.12, -0.9],
+      "yaw": 30
+    },
+    {
+      "type": "prefab",
+      "prefab": "fern-bed-1",
+      "pos": [2.8, -0.12, -1],
+      "yaw": 200,
+      "scale": 0.9
+    },
+    {
+      "type": "prefab",
+      "prefab": "rock-boulder-small",
+      "pos": [-3, -0.12, 0.4],
+      "yaw": 60
+    }
+  ]
+}

@@ -628,8 +628,11 @@ function buildInstanced(group: InstancedGroup, material: THREE.Material): THREE.
     3,
   );
   const m = new THREE.Matrix4();
+  const k = new THREE.Matrix4();
   group.placements.forEach((p, i) => {
-    mesh.setMatrixAt(i, m.makeRotationY(p.yaw).setPosition(p.x, p.y, p.z));
+    m.makeRotationY(p.yaw);
+    if (p.scale !== undefined) m.multiply(k.makeScale(p.scale, p.scale, p.scale));
+    mesh.setMatrixAt(i, m.setPosition(p.x, p.y, p.z));
   });
   mesh.computeBoundingSphere();
   mesh.matrixAutoUpdate = false;

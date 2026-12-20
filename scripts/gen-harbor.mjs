@@ -6,6 +6,7 @@
 // tall marker for each site's landmark, one spawn and one way out. A dev raid each, tagged test and draft.
 //
 //   node scripts/gen-harbor.mjs [c|a|valley] [--dry-run]   (default c)
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mixCars } from './mapkit/cars.mjs';
@@ -314,6 +315,27 @@ const onCrossing = (x, z) =>
  * they cover to `h` over the highest (or up to `top`, for one standing in the water). Each keeps
  * the plan's own id, `placeholder-<id>`, so a later pass can find and replace it.
  */
+/**
+ * A clump (a prefab of woods-kit pieces) stands at its origin's ground height, so on rolling
+ * ground a piece out at its edge can hang or sink. Warn when any piece stands more than
+ * CLUMP_FIT off the ground under it: move the clump, or pick flatter ground.
+ */
+const CLUMP_FIT = 0.4;
+function clumpFit(name, x, z, yaw, scale) {
+  const file = resolve(ROOT, 'content/prefabs', `${name}.json`);
+  if (!existsSync(file)) return;
+  const parts = JSON.parse(readFileSync(file, 'utf8')).nodes.filter((n) => n.type === 'prefab');
+  const base = groundAt(x, z);
+  const [c, sn] = [Math.cos((yaw * Math.PI) / 180), Math.sin((yaw * Math.PI) / 180)];
+  for (const n of parts) {
+    const [lx, ly, lz] = n.pos.map((v) => v * scale);
+    const [px, pz] = [x + lx * c + lz * sn, z - lx * sn + lz * c];
+    const off = base + ly - groundAt(px, pz);
+    if (Math.abs(off) > CLUMP_FIT)
+      console.warn(`clump ${name} at (${x}, ${z}): ${n.prefab} ${off > 0 ? 'hangs' : 'sinks'} ${Math.abs(off).toFixed(2)} m at (${r2(px)}, ${r2(pz)})`);
+  }
+}
+
 function buildings() {
   const KIND = { draw: '#a9655b', mid: '#b59a68', small: '#7f95ad' };
   return (P.buildings ?? []).map(({ id, rect: [x0, z0, x1, z1], h, top, kind }, k) => {
@@ -532,6 +554,12 @@ const map = {
     group('Shore', shore()),
     group('Paving', paving()),
     group('Buildings', buildings()),
+    // prefabs the plan places by hand (the woods kit's pieces, for now a showcase), each
+    // standing on the ground where it is
+    group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
+      clumpFit(name, x, z, yaw, scale ?? 1);
+      return prefab(name, x, z, { id: `prop-${k + 1}-${name}`, yaw, ...(scale && scale !== 1 && { scale }) }, r2(groundAt(x, z)));
+    })),
     group('Landmarks', landmarks()),
     group('Railways', RAILWAY),
     group('Tunnels', P.tunnels.flatMap(tunnel)),

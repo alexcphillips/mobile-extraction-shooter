@@ -1,0 +1,64 @@
+{
+  "formatVersion": 3,
+  "id": "tree-dead-2",
+  "name": "Dead tree",
+  "tags": ["nature"],
+  "instanced": true,
+  "colors": {
+    "wood": "#7b7368",
+    "wood-dark": "#5f5951"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.4,
+      "radiusTop": 0.24,
+      "height": 4.1000000000000005,
+      "sides": 7,
+      "color": "wood"
+    },
+    {
+      "type": "hull",
+      "pos": [0, 0, 0],
+      "color": "wood-dark",
+      "points": [
+        [0.262, 4.088, -0.024],
+        [0.153, 4.101, 0.154],
+        [-0.05, 4.093, 0.258],
+        [-0.196, 4.086, 0.122],
+        [-0.236, 4.099, -0.067],
+        [-0.012, 4.104, -0.256],
+        [0.149, 4.115, -0.191],
+        [0.155, 4.683, 0.091],
+        [-0.014, 4.757, 0.179],
+        [-0.1, 4.615, -0.149],
+        [0.077, 4.757, -0.163]
+      ]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.251, 1.885, -0.391],
+      "radius": 0.12,
+      "radiusTop": 0.05,
+      "height": 1,
+      "sides": 5,
+      "color": "wood-dark",
+      "yaw": 57.296,
+      "roll": -68.25922172004357,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.195, 2.935, 0.184],
+      "radius": 0.12,
+      "radiusTop": 0.05,
+      "height": 0.6,
+      "sides": 5,
+      "color": "wood-dark",
+      "yaw": 223.454,
+      "roll": -63.28277903422713,
+      "collide": false
+    }
+  ]
+}

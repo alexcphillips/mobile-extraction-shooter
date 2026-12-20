@@ -11,7 +11,8 @@
 //   cylinder  both caps and every side facet (three's layout: x = r sin θ, z = r cos θ)
 //   slab      top and bottom, as the plain rectangle
 //   panel     its face (item models)
-// Lofts and hulls aren't met.
+//   hull      every triangle of its hull (facing out from the hull's own middle)
+// Lofts aren't met.
 //
 //   node scripts/coplanar-faces.mjs [--map <id>]… [--prefab <id>]… [--item <id>]…
 //                                   [--maps] [--prefabs] [--items] [--all-colors] [--small]
@@ -235,6 +236,8 @@ function localFaces(s) {
     ]);
   } else if (s.kind === 'panel') {
     F.push(s.points.map(([x, z]) => [x, 0, z]));
+  } else if (s.kind === 'hull') {
+    for (const [a, b, c] of lib.convexHull(s.points) ?? []) F.push([s.points[a], s.points[b], s.points[c]]);
   }
   return F;
 }
@@ -244,6 +247,11 @@ function worldFaces(shapes, owner, ground, lowBottom = 0.02) {
   const out = [];
   shapes.forEach((s, k) => {
     const m = rot(s);
+    // a hull's points are about pos, which may sit outside it: face out from its own middle
+    const middle =
+      s.kind === 'hull'
+        ? apply(m, s, [0, 1, 2].map((i) => s.points.reduce((a, p) => a + p[i], 0) / s.points.length))
+        : [s.x, s.y, s.z];
     for (const local of localFaces(s)) {
       const pts = local.map((p) => apply(m, s, p));
       // the face's own axis, for --fix: a box face, or a cylinder's cap
@@ -266,7 +274,7 @@ function worldFaces(shapes, owner, ground, lowBottom = 0.02) {
         (a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length, a[2] + p[2] / pts.length],
         [0, 0, 0],
       );
-      const outward = s.kind === 'panel' ? [m[0][1], m[1][1], m[2][1]] : sub(mid, [s.x, s.y, s.z]);
+      const outward = s.kind === 'panel' ? [m[0][1], m[1][1], m[2][1]] : sub(mid, middle);
       if (dot(n, outward) < 0) n = n.map((v) => -v);
       const d = dot(n, pts[0]);
       if (n[1] < -0.999 && -d <= ground(mid[0], mid[2]) + lowBottom) continue;

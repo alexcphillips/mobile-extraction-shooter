@@ -1,0 +1,35 @@
+{
+  "formatVersion": 3,
+  "id": "stump-sawn-1",
+  "name": "Sawn stump",
+  "tags": ["nature"],
+  "instanced": true,
+  "colors": {
+    "bark": "#5d4532",
+    "bark-old": "#6a5d4f",
+    "wood": "#8f7a5e",
+    "earth": "#4e4033",
+    "root": "#5a4a3a"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.42,
+      "radiusTop": 0.36,
+      "height": 0.55,
+      "sides": 8,
+      "color": "bark"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.55, 0],
+      "radius": 0.33,
+      "radiusTop": 0.33,
+      "height": 0.02,
+      "sides": 8,
+      "color": "wood",
+      "collide": false
+    }
+  ]
+}

@@ -769,6 +769,8 @@ export {
   type Shape,
   type ModelShape,
   type TerrainPaint,
+  boundsShape,
+  scaledShape,
   shapeExtent,
   terrainPaint,
 } from './content/compile';

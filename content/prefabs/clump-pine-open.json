@@ -1,0 +1,47 @@
+{
+  "formatVersion": 3,
+  "id": "clump-pine-open",
+  "name": "Open pines",
+  "tags": ["nature"],
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "tree-pine-2",
+      "pos": [0, -0.12, 0],
+      "yaw": 30,
+      "scale": 1.1
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-pine-1",
+      "pos": [3.8, -0.12, 1.8],
+      "yaw": 200
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-pine-3",
+      "pos": [-2.6, -0.12, 3.4],
+      "yaw": 110,
+      "scale": 0.95
+    },
+    {
+      "type": "prefab",
+      "prefab": "fern-bed-1",
+      "pos": [1.6, -0.12, -1.8],
+      "yaw": 0
+    },
+    {
+      "type": "prefab",
+      "prefab": "fern-bed-1",
+      "pos": [-3, -0.12, -0.4],
+      "yaw": 140,
+      "scale": 0.8
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-sapling-pine",
+      "pos": [4.4, -0.12, -2.2],
+      "yaw": 50
+    }
+  ]
+}

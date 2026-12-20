@@ -403,6 +403,9 @@ function solidsOf(
   if (n.type === 'prefab') {
     const prefab = prefabs.get(n.prefab);
     if (!prefab) return null;
+    // A scaled copy (trees, rocks) is compiled at its own size, not from the shared cache.
+    if (n.scale !== undefined && n.scale !== 1)
+      return tryCompile({ type: 'prefab', prefab: n.prefab, pos: [0, 0, 0], scale: n.scale }, prefabs, {});
     let solids = prefabSolids.get(prefab) ?? null;
     if (!solids) {
       // Its own colors, so overrides naming the map's slots don't matter here.

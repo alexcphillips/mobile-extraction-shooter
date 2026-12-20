@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { ContentFormat } from './format';
+import { convexHull } from './hull';
 
 /*
  * Map and prefab files (content/maps, content/prefabs). Units are meters; angles are
@@ -213,6 +214,30 @@ const cylinderSchema = z.strictObject({
 });
 
 /**
+ * A faceted solid (EN-1, 2026-12-19): the convex hull of 4 to 32 points, drawn flat-shaded,
+ * for rocks, outcrops, canopies and bushes. Points are in its own frame about pos (not the
+ * middle of a base). It's drawn only: it never collides, so whatever must stop you or a
+ * shot is a plain box or cylinder inside it. As foliage it hides by the box round its
+ * points, shrunk to 0.8, as a canopy should. Points inside the hull do nothing.
+ */
+const hullSchema = z
+  .strictObject({
+    type: z.literal('hull'),
+    id: idSchema.optional(),
+    pos: vec3,
+    yaw: angle,
+    pitch: angle,
+    roll: angle,
+    color: colorRefSchema,
+    foliage: z.boolean().optional(),
+    points: z.array(vec3).min(4).max(32),
+  })
+  .refine((n) => convexHull(n.points) !== null, {
+    message: 'its points must span a solid, not lie in one plane or line',
+    path: ['points'],
+  });
+
+/**
  * A straight wall with openings (2026-11-02): pos is the middle of its base, its length
  * runs along local x. Each opening is a gap from `bottom` to `top`, `width` wide, centered
  * `along` meters from the wall's middle, optionally glazed with glass of that tint.
@@ -291,6 +316,13 @@ const prefabRefSchema = z
     roll: angle,
     /** Overrides the prefab's color slots. Values can name slots of the enclosing scope. */
     colors: z.record(idSchema, colorRefSchema).optional(),
+    /**
+     * Its size, as a share of the prefab's own (EN-3, 2026-12-19, for trees and rocks of
+     * one piece at several sizes): 0.5 to 2, everything scaled about its pos, collision
+     * too. Only for prefabs of plain shapes (boxes, cylinders, hulls, groups and prefabs of
+     * the same), with no loot, doors or markers. Defaults to 1.
+     */
+    scale: finite.refine((n) => n >= 0.5 && n <= 2, 'must be 0.5 to 2').optional(),
     landmark: landmarkSchema,
     loot: lootSchema,
     switch: switchSchema,
@@ -693,6 +725,7 @@ export const nodeSchema: z.ZodDiscriminatedUnion<
   [
     typeof boxSchema,
     typeof cylinderSchema,
+    typeof hullSchema,
     typeof wallSchema,
     typeof rampSchema,
     typeof stairsSchema,
@@ -717,6 +750,7 @@ export const nodeSchema: z.ZodDiscriminatedUnion<
 > = z.discriminatedUnion('type', [
   boxSchema,
   cylinderSchema,
+  hullSchema,
   wallSchema,
   rampSchema,
   stairsSchema,

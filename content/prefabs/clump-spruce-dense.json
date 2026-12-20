@@ -1,0 +1,48 @@
+{
+  "formatVersion": 3,
+  "id": "clump-spruce-dense",
+  "name": "Spruce knot",
+  "tags": ["nature"],
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "tree-spruce-1",
+      "pos": [0, -0.12, 0],
+      "yaw": 0,
+      "scale": 1.1
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-spruce-2",
+      "pos": [2.3, -0.12, 1.1],
+      "yaw": 90
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-spruce-1",
+      "pos": [-1.8, -0.12, 1.9],
+      "yaw": 200,
+      "scale": 0.85
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-spruce-2",
+      "pos": [0.6, -0.12, -2.4],
+      "yaw": 300,
+      "scale": 1.15
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-sapling-pine",
+      "pos": [-2.9, -0.12, -1.4],
+      "yaw": 20,
+      "scale": 1.2
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-sapling-pine",
+      "pos": [3.1, -0.12, -1.6],
+      "yaw": 170
+    }
+  ]
+}

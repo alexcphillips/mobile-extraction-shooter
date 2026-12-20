@@ -39,4 +39,27 @@ describe('the coplanar face check', () => {
     expect(found([body, wheel, onWheel(at - 0.2, 0.4)])).toBe(1);
     expect(found([body, wheel, onWheel(1, 1.5)])).toBe(0);
   });
+
+  it('meets hull faces: two rocks sharing a flat face fight, a hull alone never does', () => {
+    // a wedge-shaped rock: its flat back is the plane x = 0
+    const rock = (dx, color, flip) => ({
+      type: 'hull',
+      pos: [0, 0, 0],
+      color,
+      points: [
+        [0, 0, -1],
+        [0, 0, 1],
+        [0, 1.5, -1],
+        [0, 1.5, 1],
+        [flip * (1 + dx), 0.6, 0],
+        [flip * (0.8 + dx), 0.2, 0.4],
+      ],
+    });
+    expect(found([rock(0, '#8a877f', 1)])).toBe(0);
+    // a second rock with its back in the same plane, facing the same way, overlapping
+    const twin = { ...rock(0.3, '#6f6c66', 1), pos: [0, 0, 0.2] };
+    expect(found([rock(0, '#8a877f', 1), twin])).toBe(1);
+    // back to back (facing each other) is inside the solid: not a fight
+    expect(found([rock(0, '#8a877f', 1), rock(0, '#6f6c66', -1)])).toBe(0);
+  });
 });

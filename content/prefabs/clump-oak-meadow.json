@@ -1,0 +1,34 @@
+{
+  "formatVersion": 3,
+  "id": "clump-oak-meadow",
+  "name": "Meadow oak",
+  "tags": ["nature"],
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "tree-oak-1",
+      "pos": [0, -0.12, 0],
+      "yaw": 0,
+      "scale": 1.1
+    },
+    {
+      "type": "prefab",
+      "prefab": "shrub-low-1",
+      "pos": [2.6, -0.12, 1.4],
+      "yaw": 30
+    },
+    {
+      "type": "prefab",
+      "prefab": "rock-boulder-small",
+      "pos": [-2, -0.12, -1.8],
+      "yaw": 0
+    },
+    {
+      "type": "prefab",
+      "prefab": "fern-bed-1",
+      "pos": [-1.6, -0.12, 2.2],
+      "yaw": 90,
+      "scale": 0.8
+    }
+  ]
+}

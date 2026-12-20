@@ -90,6 +90,102 @@ describe('compileMap', () => {
     );
   });
 
+  it('draws a hull (EN-1) and never collides with it; as foliage it hides by its bounds', () => {
+    const rock: MapNode = {
+      type: 'hull',
+      pos: [4, 0, 2],
+      yaw: 90,
+      color: '#777777',
+      points: [
+        [-1, 0, -0.5],
+        [1, 0, -0.5],
+        [1, 0, 0.5],
+        [-1, 0, 0.5],
+        [0, 1.2, 0],
+      ],
+    };
+    const canopy: MapNode = {
+      type: 'hull',
+      pos: [0, 0, 0],
+      color: '#2f5d3a',
+      foliage: true,
+      points: [
+        [-1, 2, -1],
+        [1, 2, -1],
+        [1, 2, 1],
+        [-1, 2, 1],
+        [0, 4, 0],
+      ],
+    };
+    const m = compileMap(map([rock, canopy]), prefabs());
+    expect(m.world.boxes).toHaveLength(0);
+    const hulls = m.shapes.filter((s) => s.kind === 'hull');
+    expect(hulls).toHaveLength(2);
+    expect(hulls[0]).toMatchObject({ x: 4, y: 0, z: 2 });
+    expect(hulls[0]!.yaw).toBeCloseTo(Math.PI / 2);
+    // The box round the canopy's points, shrunk to 0.8: 2 × 2 × 2 m, its middle at y 3.
+    const [hide] = m.world.foliage!;
+    expect(hide).toMatchObject({ x: 0, y: 3, z: 0, yaw: 0 });
+    expect(hide!.hx).toBeCloseTo(0.8);
+    expect(hide!.hy).toBeCloseTo(0.8);
+    const w = new CollisionWorld(m.world);
+    expect(w.overlaps(4, 0, 2, 0.5, 1.5)).toBe(false);
+    expect(w.foliageWithin(-5, 3, 0, 1, 0, 0, 20)).toBe(true);
+  });
+
+  it('scales a placed prefab (EN-3): drawn once, each copy at its size, collision too', () => {
+    const tree: PrefabFile = {
+      formatVersion: 3,
+      id: 'tree',
+      instanced: true,
+      colors: { bark: '#5d4532' },
+      nodes: [{ type: 'cylinder', pos: [1, 0, 0], radius: 0.2, height: 4, color: 'bark' }],
+    };
+    const m = compileMap(
+      map([
+        { type: 'prefab', prefab: 'tree', pos: [0, 0, 0] },
+        { type: 'prefab', prefab: 'tree', pos: [10, 0, 0], scale: 1.5 },
+      ]),
+      prefabs(tree),
+    );
+    const [group] = m.instanced;
+    expect(group!.placements).toEqual([
+      { x: 0, y: 0, z: 0, yaw: 0 },
+      { x: 10, y: 0, z: 0, yaw: 0, scale: 1.5 },
+    ]);
+    // the trunk's solid: moved out and up by the scale, and 1.5 times the size
+    const big = m.world.boxes.find((b) => b.x > 5)!;
+    expect(big.x).toBeCloseTo(11.5);
+    expect(big.y).toBeCloseTo(3);
+    expect(big.hy).toBeCloseTo(3);
+    expect(big.hx).toBeCloseTo(0.3);
+    const door: PrefabFile = {
+      formatVersion: 3,
+      id: 'hut',
+      nodes: [{ type: 'door', pos: [0, 0, 0], size: [1, 2], color: '#555555' }],
+    };
+    expect(() =>
+      compileMap(map([{ type: 'prefab', prefab: 'hut', pos: [0, 0, 0], scale: 2 }]), prefabs(door)),
+    ).toThrow("a scaled prefab can't hold a door");
+  });
+
+  it('refuses a hull whose points lie flat', () => {
+    const flat = map([
+      {
+        type: 'hull',
+        pos: [0, 0, 0],
+        color: '#777777',
+        points: [
+          [0, 0, 0],
+          [1, 0, 0],
+          [1, 0, 1],
+          [0, 0, 1],
+        ],
+      },
+    ]);
+    expect(() => loadContent(MAP_FORMAT, flat, 'flat.json')).toThrow('must span a solid');
+  });
+
   it('makes an invisible box a blocker: not drawn, solid to movement, not to rays', () => {
     const edge: MapNode = {
       type: 'box',

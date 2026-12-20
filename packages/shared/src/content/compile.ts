@@ -51,6 +51,8 @@ export type Shape =
       lean?: readonly [number, number];
     })
   | (ShapeBase & { kind: 'cylinder'; radius: number; radiusTop: number; hy: number; sides: number })
+  /** The convex hull of points about (x, y, z), turned: maps' hull nodes and item models' hulls. */
+  | (ShapeBase & { kind: 'hull'; points: readonly (readonly [number, number, number])[] })
   /** Rises from y − hy at local −z to y + hy at local +z. */
   | (ShapeBase & { kind: 'wedge'; hx: number; hy: number; hz: number })
   /** Item models only: a box with rounded upright edges (see models.ts → slab). */
@@ -66,13 +68,11 @@ export type Shape =
 
 /**
  * What item models are drawn from (CH-3a, 2026-11-13): map shapes, plus lofts (rings up
- * the part's y, [y, w, d, dx?, dz?]; models.ts → loft) and hulls (the convex hull of
- * points; models.ts → hull), which maps never have.
+ * the part's y, [y, w, d, dx?, dz?]; models.ts → loft) and panels, which maps never have.
  */
 export type ModelShape =
   | Shape
   | (ShapeBase & { kind: 'loft'; rings: readonly (readonly number[])[]; sides: number })
-  | (ShapeBase & { kind: 'hull'; points: readonly (readonly [number, number, number])[] })
   /** A flat face up its own +y through [x, z] corners in order (models.ts → panel). */
   | (ShapeBase & { kind: 'panel'; points: readonly (readonly [number, number])[] });
 
@@ -103,13 +103,70 @@ export function shapeExtent(s: ModelShape): [number, number, number] {
   return [s.hx, s.hy, s.hz];
 }
 
+/**
+ * A hull as the box round its points, turned as it is (other shapes as they are): for what
+ * only needs a shape's bounds, such as outlines, footprints and silhouettes. The box's
+ * middle moves with yaw; a tilted hull's middle is taken as untilted, near enough for bounds.
+ */
+export function boundsShape(s: Shape): Exclude<Shape, { kind: 'hull' }> {
+  if (s.kind !== 'hull') return s;
+  const lo = [Infinity, Infinity, Infinity];
+  const hi = [-Infinity, -Infinity, -Infinity];
+  for (const p of s.points)
+    for (let k = 0; k < 3; k++) {
+      lo[k] = Math.min(lo[k]!, p[k]!);
+      hi[k] = Math.max(hi[k]!, p[k]!);
+    }
+  const [mx, my, mz] = [0, 1, 2].map((k) => (hi[k]! + lo[k]!) / 2) as [number, number, number];
+  const c = Math.cos(s.yaw);
+  const sn = Math.sin(s.yaw);
+  return {
+    kind: 'box',
+    x: s.x + mx * c + mz * sn,
+    y: s.y + my,
+    z: s.z - mx * sn + mz * c,
+    yaw: s.yaw,
+    pitch: s.pitch,
+    roll: s.roll,
+    color: s.color,
+    hx: (hi[0]! - lo[0]!) / 2,
+    hy: (hi[1]! - lo[1]!) / 2,
+    hz: (hi[2]! - lo[2]!) / 2,
+  };
+}
+
+/** A shape in a frame scaled by k about its origin (an instanced copy's scale). */
+export function scaledShape(s: Shape, k: number): Shape {
+  if (k === 1) return s;
+  const at = { x: s.x * k, y: s.y * k, z: s.z * k };
+  switch (s.kind) {
+    case 'cylinder':
+      return { ...s, ...at, radius: s.radius * k, radiusTop: s.radiusTop * k, hy: s.hy * k };
+    case 'hull':
+      return { ...s, ...at, points: s.points.map(([x, y, z]) => [x * k, y * k, z * k] as const) };
+    case 'box':
+      return {
+        ...s,
+        ...at,
+        hx: s.hx * k,
+        hy: s.hy * k,
+        hz: s.hz * k,
+        ...(s.bulge && { bulge: s.bulge.map((b) => b * k) as unknown as typeof s.bulge }),
+        ...(s.top && { top: [s.top[0] * k, s.top[1] * k] as const }),
+        ...(s.lean && { lean: [s.lean[0] * k, s.lean[1] * k] as const }),
+      };
+    default:
+      return { ...s, ...at, hx: s.hx * k, hy: s.hy * k, hz: s.hz * k };
+  }
+}
+
 /** Copies of one instanced prefab with one set of colors, drawn as one instanced mesh. */
 export interface InstancedGroup {
   prefab: string;
   /** In the prefab's own frame. */
   shapes: Shape[];
-  /** Where each copy stands; yaw in radians. */
-  placements: { x: number; y: number; z: number; yaw: number }[];
+  /** Where each copy stands; yaw in radians; scale, when not 1, its size as a share of its own. */
+  placements: { x: number; y: number; z: number; yaw: number; scale?: number }[];
 }
 
 /** A door, in the same order as world.doors (the sim's door indices). */
@@ -393,6 +450,8 @@ interface Frame {
   sin: number;
   /** Inside a tilted prefab or group: the whole turn, yaw included. Otherwise null. */
   tilt: Mat3 | null;
+  /** Inside a scaled prefab: its size as a share of its own (1 otherwise). */
+  scale: number;
 }
 
 /** A mover before doors are numbered. */
@@ -1040,6 +1099,14 @@ class Compiler {
     }
     const [x, y, z] = place(f, node.pos);
     const yaw = f.yaw + ('yaw' in node ? (node.yaw ?? 0) * DEG : 0);
+    // A scaled prefab holds plain shapes only (schema.ts → scale): nothing else scales.
+    if (
+      f.scale !== 1 &&
+      (!['box', 'cylinder', 'hull', 'prefab'].includes(node.type) ||
+        ('loot' in node && node.loot) ||
+        ('switch' in node && node.switch))
+    )
+      this.fail(path, `a scaled prefab can't hold a ${node.type}${'loot' in node && node.loot ? ' with loot' : ''}`);
 
     // Not drawn: a solid only to movement (a map's edge), or to everything with stopsShots.
     if (node.type === 'box' && node.stopsShots && !node.invisible)
@@ -1049,7 +1116,8 @@ class Compiler {
       if (node.loot || node.switch)
         this.fail(path, "an invisible box can't be a loot container or a switch");
       if (f.tilt || node.pitch || node.roll) this.fail(path, "an invisible box can't tilt");
-      const [hx, hy, hz] = [node.size[0] / 2, node.size[1] / 2, node.size[2] / 2];
+      const k = f.scale;
+      const [hx, hy, hz] = [(k * node.size[0]) / 2, (k * node.size[1]) / 2, (k * node.size[2]) / 2];
       const solid = plainBox([x, y + hy, z], hx, hy, hz, yaw);
       if (node.stopsShots) {
         out.boxes?.push(solid);
@@ -1073,18 +1141,23 @@ class Compiler {
         let hy: number;
         let hz: number;
         let shape: Shape;
+        // sizes in the world, scaled with a scaled prefab; place() scales positions itself
+        const k = f.scale;
+        let localHy: number;
         if (node.type === 'box') {
-          [hx, hy, hz] = [node.size[0] / 2, node.size[1] / 2, node.size[2] / 2];
+          [hx, hy, hz] = [(k * node.size[0]) / 2, (k * node.size[1]) / 2, (k * node.size[2]) / 2];
+          localHy = node.size[1] / 2;
           shape = { kind: 'box', x, y, z, yaw, pitch, roll, color, hx, hy, hz };
           if (node.bulge?.some((b) => b > 0)) shape.bulge = node.bulge;
           if (node.top) shape.top = [node.top[0] / 2, node.top[1] / 2];
           if (node.lean?.some((d) => d !== 0)) shape.lean = node.lean;
         } else {
-          const radiusTop = node.radiusTop ?? node.radius;
-          hx = hz = Math.max(node.radius, radiusTop);
-          hy = node.height / 2;
+          const radiusTop = k * (node.radiusTop ?? node.radius);
+          const radius = k * node.radius;
+          hx = hz = Math.max(radius, radiusTop);
+          hy = (k * node.height) / 2;
+          localHy = node.height / 2;
           const sides = node.sides ?? CYLINDER_SIDES;
-          const radius = node.radius;
           shape = {
             kind: 'cylinder',
             x,
@@ -1101,7 +1174,7 @@ class Compiler {
           };
         }
         // pos is the middle of the base before tilting; tilting turns it about its center.
-        [shape.x, shape.y, shape.z] = place(f, [node.pos[0], node.pos[1] + hy, node.pos[2]]);
+        [shape.x, shape.y, shape.z] = place(f, [node.pos[0], node.pos[1] + localHy, node.pos[2]]);
         if (f.tilt) [shape.yaw, shape.pitch, shape.roll] = eulerOf(turn!);
         out.shapes?.push(shape);
         if (node.foliage) {
@@ -1135,6 +1208,49 @@ class Compiler {
           const at: Vec3 = [shape.x, shape.y, shape.z];
           if (turn) out.boxes.push(...tiltedSolid(at, turn, shape.yaw, hx, hy, hz));
           else out.boxes.push(plainBox(at, hx, hy, hz, yaw));
+        }
+        return;
+      }
+
+      case 'hull': {
+        // Drawn only (schema.ts → hullSchema): no collision, and as foliage it hides by the
+        // box round its points, shrunk to 0.8.
+        const color = this.color(node.color, scope, path);
+        const pitch = (node.pitch ?? 0) * DEG;
+        const roll = (node.roll ?? 0) * DEG;
+        const turn = f.tilt
+          ? multiply(f.tilt, euler((node.yaw ?? 0) * DEG, pitch, roll))
+          : pitch || roll
+            ? euler(yaw, pitch, roll)
+            : null;
+        const k = f.scale;
+        const points = node.points.map(([px, py, pz]) => [k * px, k * py, k * pz] as const);
+        const shape: Shape = { kind: 'hull', x, y, z, yaw, pitch, roll, color, points };
+        if (f.tilt) [shape.yaw, shape.pitch, shape.roll] = eulerOf(turn!);
+        out.shapes?.push(shape);
+        if (node.foliage && out.foliage) {
+          const lo = [Infinity, Infinity, Infinity];
+          const hi = [-Infinity, -Infinity, -Infinity];
+          for (const p of points)
+            for (let k = 0; k < 3; k++) {
+              lo[k] = Math.min(lo[k]!, p[k]!);
+              hi[k] = Math.max(hi[k]!, p[k]!);
+            }
+          const half = [0, 1, 2].map((k) => (0.8 * (hi[k]! - lo[k]!)) / 2) as Vec3;
+          const mid = [0, 1, 2].map((k) => (hi[k]! + lo[k]!) / 2) as Vec3;
+          if (turn) {
+            const c: Vec3 = [
+              x + turn[0]! * mid[0] + turn[1]! * mid[1] + turn[2]! * mid[2],
+              y + turn[3]! * mid[0] + turn[4]! * mid[1] + turn[5]! * mid[2],
+              z + turn[6]! * mid[0] + turn[7]! * mid[1] + turn[8]! * mid[2],
+            ];
+            out.foliage.push(tiltedBox(c, turn, shape.yaw, half[0], half[1], half[2]));
+          } else {
+            const cs = Math.cos(yaw);
+            const sn = Math.sin(yaw);
+            const c: Vec3 = [x + mid[0] * cs + mid[2] * sn, y + mid[1], z - mid[0] * sn + mid[2] * cs];
+            out.foliage.push(plainBox(c, half[0], half[1], half[2], yaw));
+          }
         }
         return;
       }
@@ -1519,7 +1635,11 @@ class Compiler {
       group = { prefab: prefab.id, shapes, placements: [] };
       out.groups.set(key, group);
     }
-    group.placements.push({ x: f.x, y: f.y, z: f.z, yaw: f.yaw });
+    group.placements.push(
+      f.scale === 1
+        ? { x: f.x, y: f.y, z: f.z, yaw: f.yaw }
+        : { x: f.x, y: f.y, z: f.z, yaw: f.yaw, scale: f.scale },
+    );
   }
 }
 
@@ -1553,8 +1673,8 @@ function holdsSearchedLook(
   });
 }
 
-function frame(x: number, y: number, z: number, yaw: number): Frame {
-  return { x, y, z, yaw, cos: Math.cos(yaw), sin: Math.sin(yaw), tilt: null };
+function frame(x: number, y: number, z: number, yaw: number, scale = 1): Frame {
+  return { x, y, z, yaw, cos: Math.cos(yaw), sin: Math.sin(yaw), tilt: null, scale };
 }
 
 /** The frame of a node at (x, y, z) in f, turned by its yaw, pitch and roll in degrees. */
@@ -1563,18 +1683,25 @@ function inner(
   x: number,
   y: number,
   z: number,
-  node: { yaw?: number | undefined; pitch?: number | undefined; roll?: number | undefined },
+  node: {
+    yaw?: number | undefined;
+    pitch?: number | undefined;
+    roll?: number | undefined;
+    scale?: number | undefined;
+  },
 ): Frame {
   const yaw = (node.yaw ?? 0) * DEG;
   const pitch = (node.pitch ?? 0) * DEG;
   const roll = (node.roll ?? 0) * DEG;
-  if (!f.tilt && !pitch && !roll) return frame(x, y, z, f.yaw + yaw);
+  const scale = f.scale * (node.scale ?? 1);
+  if (!f.tilt && !pitch && !roll) return frame(x, y, z, f.yaw + yaw, scale);
   const tilt = f.tilt ? multiply(f.tilt, euler(yaw, pitch, roll)) : euler(f.yaw + yaw, pitch, roll);
-  return { ...frame(x, y, z, eulerOf(tilt)[0]), tilt };
+  return { ...frame(x, y, z, eulerOf(tilt)[0], scale), tilt };
 }
 
 /** A position in a frame, in the frame's parent's space. */
-function place(f: Frame, [lx, ly, lz]: readonly [number, number, number]): Vec3 {
+function place(f: Frame, [sx, sy, sz]: readonly [number, number, number]): Vec3 {
+  const [lx, ly, lz] = [sx * f.scale, sy * f.scale, sz * f.scale];
   if (f.tilt) {
     const [wx, wy, wz] = turned(f.tilt, [lx, ly, lz]);
     return [f.x + wx, f.y + wy, f.z + wz];

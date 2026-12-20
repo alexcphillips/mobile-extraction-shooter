@@ -20,6 +20,7 @@
 //              the overlap check itself changes
 //   fake-cover per map touched, as overlaps: a report, never a failure (CLAUDE.md)
 //   flicker    the changed prefabs (content/prefabs/<id>.json)
+//   coplanar   the changed prefabs built from hulls (prefab-flicker cannot see hull faces)
 //   detached   the changed prefabs: parts hanging in the air, joined to nothing
 //              (prefab-detached.mjs; kept ones in mapkit/detached-keep.json)
 //   draws      per map touched, as overlaps, and every map when the renderer's map code or
@@ -281,6 +282,16 @@ if (prefabs.size)
   gate('flicker', [...prefabs].sort().join(' '), node, [
     'scripts/prefab-flicker.mjs',
     ...[...prefabs].sort(),
+  ]);
+// prefab-flicker meets only boxes and cylinders; a prefab built from hulls (the woods kit)
+// gets the coplanar check, which meets every hull face
+const hulled = [...prefabs]
+  .filter((id) => /"type"\s*:\s*"hull"/.test(readFileSync(resolve(ROOT, 'content/prefabs', `${id}.json`), 'utf8')))
+  .sort();
+if (hulled.length)
+  gate('coplanar', hulled.join(' '), node, [
+    'scripts/coplanar-faces.mjs',
+    ...hulled.flatMap((id) => ['--prefab', id]),
   ]);
 if (prefabs.size)
   gate('detached', [...prefabs].sort().join(' '), node, [

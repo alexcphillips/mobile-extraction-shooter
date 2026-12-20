@@ -1,5 +1,7 @@
 import {
   HeightGrid,
+  boundsShape,
+  scaledShape,
   extractionsOf,
   waterLevelAt,
   type Character,
@@ -93,7 +95,8 @@ function css(color: number): string {
 }
 
 /** A shape's footprint, placed at (px, pz) turned by pyaw (for instanced copies). */
-function footprint(s: Shape, px: number, py: number, pz: number, pyaw: number): Footprint | null {
+function footprint(shape: Shape, px: number, py: number, pz: number, pyaw: number): Footprint | null {
+  const s = boundsShape(shape);
   const c = Math.cos(pyaw);
   const sn = Math.sin(pyaw);
   const cx = px + s.x * c + s.z * sn;
@@ -168,7 +171,7 @@ function buildBase(map: CompiledMap): MapBase {
   for (const s of map.shapes) add(footprint(s, 0, 0, 0, 0));
   for (const group of map.instanced) {
     for (const p of group.placements) {
-      for (const s of group.shapes) add(footprint(s, p.x, p.y, p.z, p.yaw));
+      for (const s of group.shapes) add(footprint(scaledShape(s, p.scale ?? 1), p.x, p.y, p.z, p.yaw));
     }
   }
   footprints.sort((a, b) => a.top - b.top);

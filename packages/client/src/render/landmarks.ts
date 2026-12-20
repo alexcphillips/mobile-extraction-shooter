@@ -1,7 +1,7 @@
 import type { CompiledMap, Shape } from '@mes/shared';
 import * as THREE from 'three';
 import { TriangleBuilder } from './geometry';
-import { hypot } from '@mes/shared';
+import { boundsShape, hypot } from '@mes/shared';
 
 /** A silhouette is the sky's color times this: a hazy shape, darker than the fog. */
 export const SILHOUETTE_SHADE = 0.72;
@@ -69,7 +69,8 @@ export function buildSilhouettes(map: CompiledMap): THREE.Mesh | null {
   return mesh;
 }
 
-function largestSize(s: Shape): number {
+function largestSize(shape: Shape): number {
+  const s = boundsShape(shape);
   if (s.kind === 'cylinder') return 2 * Math.max(s.radius, s.radiusTop, s.hy);
   return 2 * Math.max(s.hx, s.hy, s.hz);
 }

@@ -1,0 +1,80 @@
+{
+  "formatVersion": 3,
+  "id": "log-fallen-1",
+  "name": "Fallen trunk",
+  "tags": ["nature"],
+  "instanced": true,
+  "colors": {
+    "bark": "#5d4532",
+    "bark-old": "#6a5d4f",
+    "wood": "#8f7a5e",
+    "earth": "#4e4033",
+    "root": "#5a4a3a"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, -4.16, 0],
+      "radius": 0.36,
+      "radiusTop": 0.2,
+      "height": 9,
+      "sides": 7,
+      "color": "bark-old",
+      "roll": 90,
+      "yaw": 0
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.104, 0.471, -0.248],
+      "radius": 0.07,
+      "radiusTop": 0.03,
+      "height": 0.969,
+      "sides": 5,
+      "color": "bark-old",
+      "yaw": 68.755,
+      "roll": -33.23670269455761,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.352, 0.369, 0.426],
+      "radius": 0.07,
+      "radiusTop": 0.03,
+      "height": 1.194,
+      "sides": 5,
+      "color": "bark-old",
+      "yaw": 263.561,
+      "roll": -45.85568484617397,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.537, 0.488, -0.27],
+      "radius": 0.07,
+      "radiusTop": 0.03,
+      "height": 1.31,
+      "sides": 5,
+      "color": "bark-old",
+      "yaw": 103.132,
+      "roll": -25.061137322336435,
+      "collide": false
+    },
+    {
+      "type": "hull",
+      "pos": [0, 0, 0],
+      "color": "wood",
+      "points": [
+        [-4.501, 0.144, -0.043],
+        [-4.525, 0.479, 0.236],
+        [-4.563, 0.107, 0.275],
+        [-4.6, 0.577, -0.055],
+        [-4.578, 0.128, -0.24],
+        [-4.531, 0.355, -0.305],
+        [-4.872, 0.423, -0.031],
+        [-4.941, 0.388, 0.162],
+        [-5.132, 0.322, 0.012],
+        [-4.957, 0.428, -0.197]
+      ]
+    }
+  ]
+}

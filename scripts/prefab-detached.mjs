@@ -5,7 +5,8 @@
 //   node scripts/prefab-detached.mjs [prefab ids…] [--all]
 //
 // Each part of a prefab (a shape, or a nested prefab as one piece; groups are opened) is
-// compiled as the game draws it and taken as a turned box (a cylinder as its square box).
+// compiled as the game draws it and taken as a turned box (a cylinder as its square box, a
+// hull as the box round its points).
 // Parts within TOUCH of each other are joined. A cluster of joined parts is held if it
 // reaches the ground (its bottom within GROUND of y 0) or is the prefab's biggest cluster
 // (a wall-mounted or hung prefab stands on nothing by design). Any other cluster is
@@ -21,7 +22,8 @@ const TOUCH = 0.05;
 const GROUND = 0.02;
 
 /** A compiled shape as a turned box: center, three unit axes, half sizes. */
-function obb(s) {
+function obb(shape) {
+  const s = lib.boundsShape(shape);
   const [cy, sy] = [Math.cos(s.yaw), Math.sin(s.yaw)];
   const [cp, sp] = [Math.cos(s.pitch), Math.sin(s.pitch)];
   const [cr, sr] = [Math.cos(s.roll), Math.sin(s.roll)];
@@ -73,7 +75,7 @@ function gap(a, b) {
 }
 const touches = (a, b) => gap(a, b) <= TOUCH;
 
-const DRAWN = new Set(['box', 'cylinder', 'wedge', 'slab']);
+const DRAWN = new Set(['box', 'cylinder', 'wedge', 'slab', 'hull']);
 
 /** A group's frame and color slots only, not what it does (loot, a switch). */
 const frameOf = (n) =>

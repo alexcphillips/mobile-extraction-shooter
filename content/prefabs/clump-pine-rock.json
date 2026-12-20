@@ -1,0 +1,47 @@
+{
+  "formatVersion": 3,
+  "id": "clump-pine-rock",
+  "name": "Pines on a rock",
+  "tags": ["nature"],
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "rock-boulder-large",
+      "pos": [0, -0.12, 0],
+      "yaw": 20
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-pine-2",
+      "pos": [-3.2, -0.12, 1.6],
+      "yaw": 0,
+      "scale": 1.05
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-pine-1",
+      "pos": [2.6, -0.12, 2.4],
+      "yaw": 140,
+      "scale": 0.9
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-pine-3",
+      "pos": [1.2, -0.12, -3.1],
+      "yaw": 260,
+      "scale": 0.85
+    },
+    {
+      "type": "prefab",
+      "prefab": "bush-juniper-1",
+      "pos": [-2.4, -0.12, -1.9],
+      "yaw": 70
+    },
+    {
+      "type": "prefab",
+      "prefab": "rock-boulder-small",
+      "pos": [3.4, -0.12, -0.6],
+      "yaw": 10
+    }
+  ]
+}

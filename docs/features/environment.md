@@ -15,12 +15,15 @@ The natural ground between places: woods, undergrowth, rocks, the ground's own c
 ## Decisions
 
 - **New kinds of tree, each with a job in play**: pine (thin crown up high, easy to see past), spruce (dense, blocks sight), birch (pale and recognizable), oak (wide and round), dead snags and saplings; undergrowth (juniper, ferns, a bramble thicket that stops sight, low shrubs); boulders and outcrop pieces that fit together, scree; fallen trunks, upturned root plates, stumps.
-- **A faceted shape for prefabs** (a solid from a handful of points, flat-shaded) so rocks, canopies and bushes can look the part; collision stays simple shapes under it, so the sim is unchanged.
+- **A faceted shape for prefabs** (`hull`: a solid from a handful of points, flat-shaded) so rocks, canopies and bushes can look the part. It's drawn only; what must stop you or a shot is a plain shape inside it, so the sim's collision is unchanged.
+- **Designed clumps** (`clump-*`, written by `scripts/env-kit.mjs`) are small set groups of the kit's pieces, each with a job in play (blocks sight, a rock to hold, a grove you name, a wood's edge). A wood is built from clumps plus single pieces between them, every copy turned and sized where it stands, so no stretch repeats. A clump is **not instanced itself**: its pieces join their own instanced meshes, so many clumps still cost one draw per kind of piece. It fits in about 6 m round its origin and stands at its origin's ground height, its pieces sunk a little; on rolling ground the generator warns when a piece stands more than 0.4 m off the ground under it, and the clump moves.
+- **Placed copies can be scaled** (`scale` on a prefab placement) so a few authored pieces read as many: a wood mixes sizes and turns of the same tree rather than needing a model per size.
 - **Ground paint blends between cells** and gains forest ground types (needles, leaf litter, moss, forest dirt, trail dirt, scree), so woods fade into meadow and meadow into paving without stepped edges.
 - **Foliage moves a little in the wind**, on the graphics card, never per-frame work on the CPU.
 - **Cliffs and banks get rock faces** from the faceted pieces, in place of the terrain grid's stepped rock.
 
 ## Where it lives
 
+- Tools: `scripts/env-kit.mjs` writes the kit's prefabs.
 - Docs: [maps/harbor.md](maps/harbor.md) (where the next port map's woods go), [props.md](../props.md) (prefab style), [lighting.md](lighting.md) (ground paint and relief), the roadmap's environment sessions.
-- Code: ground paint in the terrain build (`packages/shared/src/content/compile.ts`, `packages/client/src/render/geometry.ts`); foliage sight in `packages/shared/src/sim/ai.ts`; instanced props in `packages/client/src/render/prop-cull.ts`.
+- Code: the hull node in `packages/shared/src/content/schema.ts` and `compile.ts` (drawn by `packages/client/src/render/geometry.ts`); ground paint in the terrain build (`packages/shared/src/content/compile.ts`, `packages/client/src/render/geometry.ts`); foliage sight in `packages/shared/src/sim/ai.ts`; instanced props in `packages/client/src/render/prop-cull.ts`.

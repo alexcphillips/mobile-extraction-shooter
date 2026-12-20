@@ -1,0 +1,145 @@
+{
+  "formatVersion": 3,
+  "id": "branch-pile-1",
+  "name": "Branch pile",
+  "tags": ["nature"],
+  "instanced": true,
+  "colors": {
+    "bark": "#5d4532",
+    "bark-old": "#6a5d4f",
+    "wood": "#8f7a5e",
+    "earth": "#4e4033",
+    "root": "#5a4a3a",
+    "litter": "#6b5a40"
+  },
+  "nodes": [
+    {
+      "type": "hull",
+      "pos": [0, 0, 0],
+      "color": "litter",
+      "points": [
+        [1.362, 0.016, -0.056],
+        [1.12, -0.009, 0.723],
+        [-0.516, -0.008, 0.885],
+        [-1.272, 0.014, 0.272],
+        [-1.268, -0.018, -0.355],
+        [-0.753, -0.008, -0.988],
+        [1.389, -0.009, -0.675],
+        [1.107, 0.311, 0.33],
+        [-0.351, 0.361, 0.537],
+        [-0.949, 0.349, 0.128],
+        [-0.149, 0.372, -0.663],
+        [1.048, 0.331, -0.304]
+      ],
+      "foliage": true
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.113, -0.765, -0.186],
+      "radius": 0.08492385687306524,
+      "radiusTop": 0.03,
+      "height": 1.919,
+      "sides": 5,
+      "color": "bark-old",
+      "roll": 90,
+      "yaw": 10.37,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.245, -1.15, 0.333],
+      "radius": 0.07013668350875378,
+      "radiusTop": 0.03,
+      "height": 2.916,
+      "sides": 5,
+      "color": "bark",
+      "roll": 90,
+      "yaw": 101.521,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.114, -0.655, 0.175],
+      "radius": 0.056648426037281756,
+      "radiusTop": 0.03,
+      "height": 2.152,
+      "sides": 5,
+      "color": "bark-old",
+      "roll": 90,
+      "yaw": 3.566,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.197, -1.297, -0.193],
+      "radius": 0.06553182858973741,
+      "radiusTop": 0.03,
+      "height": 2.946,
+      "sides": 5,
+      "color": "bark",
+      "roll": 90,
+      "yaw": 28.917,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.229, -0.8, -0.374],
+      "radius": 0.08360332006588578,
+      "radiusTop": 0.03,
+      "height": 2.172,
+      "sides": 5,
+      "color": "bark-old",
+      "roll": 90,
+      "yaw": 70.989,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.309, -0.822, 0.119],
+      "radius": 0.059211206883192063,
+      "radiusTop": 0.03,
+      "height": 2.465,
+      "sides": 5,
+      "color": "bark",
+      "roll": 90,
+      "yaw": 61.11,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.176, -1.182, -0.241],
+      "radius": 0.0623872690461576,
+      "radiusTop": 0.03,
+      "height": 2.763,
+      "sides": 5,
+      "color": "bark-old",
+      "roll": 90,
+      "yaw": 38.033,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.143, -0.746, -0.158],
+      "radius": 0.07004047047346831,
+      "radiusTop": 0.03,
+      "height": 2.13,
+      "sides": 5,
+      "color": "bark",
+      "roll": 90,
+      "yaw": 151.009,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.271, -0.689, -0.245],
+      "radius": 0.0792543070204556,
+      "radiusTop": 0.03,
+      "height": 2.212,
+      "sides": 5,
+      "color": "bark-old",
+      "roll": 90,
+      "yaw": 66.762,
+      "collide": false
+    }
+  ]
+}

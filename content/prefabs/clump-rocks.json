@@ -1,0 +1,39 @@
+{
+  "formatVersion": 3,
+  "id": "clump-rocks",
+  "name": "Rock strip",
+  "tags": ["nature"],
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "rock-outcrop-slab",
+      "pos": [0, -0.12, 0],
+      "yaw": 0
+    },
+    {
+      "type": "prefab",
+      "prefab": "rock-boulder-1",
+      "pos": [3.6, -0.12, 2],
+      "yaw": 70
+    },
+    {
+      "type": "prefab",
+      "prefab": "rock-boulder-small",
+      "pos": [-3.6, -0.12, 1.6],
+      "yaw": 0
+    },
+    {
+      "type": "prefab",
+      "prefab": "bush-juniper-1",
+      "pos": [2.4, -0.12, -2.4],
+      "yaw": 160
+    },
+    {
+      "type": "prefab",
+      "prefab": "rock-boulder-1",
+      "pos": [-3.2, -0.12, -2],
+      "yaw": 220,
+      "scale": 0.8
+    }
+  ]
+}

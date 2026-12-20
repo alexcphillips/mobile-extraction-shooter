@@ -18,6 +18,7 @@ import {
   type LootContainer,
   type SearchedLook,
   type SimState,
+  boundsShape,
   hypot,
   hypot3,
 } from '@mes/shared';
@@ -221,7 +222,8 @@ function aimBox(c: LootContainer, look: SearchedLook): AimBox {
     z0: Infinity,
     z1: -Infinity,
   };
-  for (const s of shapes) {
+  for (const shape of shapes) {
+    const s = boundsShape(shape);
     const px = s.x - c.x;
     const pz = s.z - c.z;
     const lx = cos * px - sin * pz;

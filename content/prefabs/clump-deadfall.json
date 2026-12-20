@@ -1,0 +1,38 @@
+{
+  "formatVersion": 3,
+  "id": "clump-deadfall",
+  "name": "Deadfall",
+  "tags": ["nature"],
+  "nodes": [
+    {
+      "type": "prefab",
+      "prefab": "root-plate-1",
+      "pos": [0, -0.12, 0],
+      "yaw": 0
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-dead-1",
+      "pos": [1.6, -0.12, 4.4],
+      "yaw": 40
+    },
+    {
+      "type": "prefab",
+      "prefab": "stump-broken-1",
+      "pos": [5.2, -0.12, 2.6],
+      "yaw": 0
+    },
+    {
+      "type": "prefab",
+      "prefab": "branch-pile-1",
+      "pos": [-2.8, -0.12, -3],
+      "yaw": 70
+    },
+    {
+      "type": "prefab",
+      "prefab": "tree-dead-2",
+      "pos": [5, -0.12, -3],
+      "yaw": 200
+    }
+  ]
+}
