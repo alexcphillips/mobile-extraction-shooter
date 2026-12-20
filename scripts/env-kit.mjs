@@ -145,15 +145,25 @@ function pines() {
   });
 }
 
-/** Spruces: dense cones with branches nearly to the ground; they block sight. */
+/**
+ * Spruces: dense dark cones held up on a bare trunk. Forest-grown spruces shed their low limbs, and
+ * foliage that doesn't collide must not reach the ground (it would be a hiding spot nobody can see
+ * into or shoot through), so the lowest needles start above head height and the bare trunk carries
+ * a few gray dead stubs. They block sight in the crown, not at eye level.
+ */
 function spruces() {
   const recipes = [
-    { id: 'tree-spruce-1', seed: 71, h: 8.5, base: 2.4, from: 0.5, count: 6 },
-    { id: 'tree-spruce-2', seed: 83, h: 6.2, base: 1.9, from: 0.35, count: 5 },
+    { id: 'tree-spruce-1', seed: 71, h: 12.5, base: 2.6, from: 3.1, count: 7 },
+    { id: 'tree-spruce-2', seed: 83, h: 10, base: 2.2, from: 3.1, count: 6 },
   ];
   return recipes.map(({ id, seed, h, base, from, count }) => {
     const rnd = seq(seed);
-    const nodes = [{ type: 'cylinder', pos: [0, 0, 0], radius: 0.2, radiusTop: 0.08, height: h - 0.5, sides: 6, color: 'bark' }];
+    const nodes = [{ type: 'cylinder', pos: [0, 0, 0], radius: 0.26, radiusTop: 0.08, height: h - 0.5, sides: 6, color: 'bark' }];
+    // dead stubs on the bare trunk, drooping a little
+    for (let k = 0; k < 5; k++) {
+      const y = 1.3 + (k / 5) * (from - 1.4) + rnd() * 0.2;
+      nodes.push(limb({ x: 0, z: 0, y, a: k * 2.4 + rnd(), t: 95 + rnd() * 15, len: 0.5 + rnd() * 0.5, r: 0.04, rTop: 0.02, color: 'dead' }).node);
+    }
     for (let k = 0; k < count; k++) {
       const t = k / count;
       const y = from + t * (h - from - 1.2);
@@ -161,7 +171,7 @@ function spruces() {
       const top = y + (h - from) / count + 0.9;
       nodes.push(hull(tier(rnd, { y, r, top: Math.min(top, h), n: 8, droop: 0.4 }), k % 2 ? 'needles' : 'needles-dark', { foliage: true }));
     }
-    return tree(id, 'Spruce', { bark: '#4f3c2c', needles: '#2c4a33', 'needles-dark': '#233d2b' }, nodes);
+    return tree(id, 'Spruce', { bark: '#4f3c2c', dead: '#6e6a62', needles: '#2c4a33', 'needles-dark': '#233d2b' }, nodes);
   });
 }
 
@@ -208,7 +218,7 @@ function oak() {
   ]);
 }
 
-/** Dead snags: grey bare trunks snapped off in a splintered break, stubs of old limbs. */
+/** Dead snags: gray bare trunks snapped off in a splintered break, stubs of old limbs. */
 function snags() {
   const recipes = [
     { id: 'tree-dead-1', seed: 139, h: 7.5, r: 0.3, stubs: [[3.0, 0.4, 1.4], [4.3, 2.6, 1.1], [5.4, 4.4, 1.0], [6.3, 1.4, 0.7]] },
@@ -235,11 +245,23 @@ function snags() {
 function saplings() {
   const a = seq(163);
   const b = seq(173);
+  const c = seq(181);
+  const d = seq(191);
   return [
     tree('tree-sapling-pine', 'Young pine', PINE, [
       { type: 'cylinder', pos: [0, 0, 0], radius: 0.06, radiusTop: 0.03, height: 2.2, sides: 5, color: 'bark', collide: false },
       hull(tier(a, { y: 0.7, r: 0.75, top: 1.8, n: 6, droop: 0.25 }), 'needles', { foliage: true }),
       hull(tier(a, { y: 1.4, r: 0.45, top: 2.4, n: 6, droop: 0.2 }), 'needles-light', { foliage: true }),
+    ]),
+    // seedlings: what the forest's rule lays (kept under a meter, so they never hide a crouched body);
+    // the saplings above are for hand placing
+    tree('tree-seedling-pine', 'Pine seedling', PINE, [
+      hull(tier(c, { y: 0.25, r: 0.4, top: 0.55, n: 6, droop: 0.12 }), 'needles', { foliage: true }),
+      hull(tier(c, { y: 0.45, r: 0.22, top: 0.75, n: 5, droop: 0.08 }), 'needles-light', { foliage: true }),
+    ]),
+    tree('tree-seedling-broadleaf', 'Broadleaf seedling', { leaves: '#6d8344', 'leaves-dark': '#5b7139' }, [
+      hull(blob(d, 0.05, 0.42, 0, 0.38, 0.26, 0.34), 'leaves', { foliage: true }),
+      hull(blob(d, -0.2, 0.28, 0.15, 0.26, 0.2, 0.24), 'leaves-dark', { foliage: true }),
     ]),
     tree('tree-sapling-broadleaf', 'Young broadleaf', { bark: '#6a5a46', leaves: '#6d8344' }, [
       { type: 'cylinder', pos: [0, 0, 0], radius: 0.05, radiusTop: 0.03, height: 1.9, sides: 5, color: 'bark', collide: false },
@@ -263,21 +285,25 @@ function lump(rnd, cx, cz, rx, rz, h, { y = 0, lean = [0, 0], n = 7 } = {}) {
 // ---- undergrowth: foliage, never solid ----
 const BUSH = { leaves: '#4c5c34', 'leaves-dark': '#3f4d2c', 'leaves-shade': '#323f24' };
 
-/** Junipers: a low spreading one with a shaded skirt, and an upright column. */
+/**
+ * Junipers, soft and rounded, never pointed: a low spreading mound of overlapping cushions over
+ * a shaded skirt, and a taller rounded clump of three stacked cushions, its top a dome.
+ */
 function junipers() {
   const a = seq(37);
   const b = seq(43);
   return [
     piece('bush-juniper-1', 'Juniper', ['nature'], BUSH, [
-      hull(lump(a, -0.3, 0, 0.95, 0.8, 0.95), 'leaves', { foliage: true }),
-      hull(lump(a, 0.55, 0.25, 0.7, 0.6, 0.75, { lean: [0.15, 0] }), 'leaves-dark', { foliage: true }),
-      hull(lump(a, 0.1, -0.55, 0.6, 0.5, 0.6), 'leaves-dark', { foliage: true }),
-      hull(lump(a, 0.05, 0.05, 1.35, 1.05, 0.3), 'leaves-shade', { foliage: true }),
+      hull(blob(a, -0.3, 0.5, 0.05, 0.95, 0.5, 0.85), 'leaves', { foliage: true }),
+      hull(blob(a, 0.6, 0.4, 0.3, 0.7, 0.42, 0.65), 'leaves-dark', { foliage: true }),
+      hull(blob(a, 0.15, 0.36, -0.6, 0.65, 0.38, 0.55), 'leaves-dark', { foliage: true }),
+      hull(blob(a, 0.05, 0.17, 0.05, 1.4, 0.2, 1.1), 'leaves-shade', { foliage: true }),
     ]),
-    piece('bush-juniper-2', 'Upright juniper', ['nature'], BUSH, [
-      hull(lump(b, 0, 0, 0.55, 0.5, 2.1, { lean: [0.1, 0.05] }), 'leaves-dark', { foliage: true }),
-      hull(lump(b, 0.35, 0.2, 0.42, 0.4, 1.5, { lean: [0.12, 0] }), 'leaves', { foliage: true }),
-      hull(lump(b, -0.3, 0.15, 0.36, 0.34, 1.1), 'leaves', { foliage: true }),
+    piece('bush-juniper-2', 'Tall juniper', ['nature'], BUSH, [
+      // one tall rounded body, a smaller one leaning off its side, a shaded skirt: an egg, not a stack
+      hull([...ring(b, 7, 0, 0.05, 0, 0.62, 0.58, 0.15, 0.05), ...ring(b, 7, 0.03, 0.75, 0.02, 0.72, 0.66, 0.15, 0.08, 0.45), ...ring(b, 6, 0.06, 1.45, 0.04, 0.5, 0.46, 0.18, 0.08, 0.9), ...ring(b, 3, 0.08, 1.95, 0.05, 0.22, 0.2, 0.25, 0.06, 1.3)], 'leaves-dark', { foliage: true }),
+      hull(blob(b, 0.42, 0.85, 0.22, 0.42, 0.5, 0.4), 'leaves', { foliage: true }),
+      hull(blob(b, 0.02, 0.16, 0.02, 0.85, 0.18, 0.78), 'leaves-shade', { foliage: true }),
     ]),
   ];
 }
@@ -310,6 +336,60 @@ function ferns() {
       nodes.push(hull([P(bend * 1.05, peak - 0.05, w * 0.8), P(bend * 1.05, peak - 0.05, -w * 0.8), P(len * 0.78, (peak + tipY) / 2 - 0.02, w * 0.5), P(len * 0.78, (peak + tipY) / 2 - 0.02, -w * 0.5), P(len * 0.95, tipY - 0.02, 0), P(len * 0.6, peak - 0.12, 0)], 'frond-dark', { foliage: true }));
     }
   return piece('fern-bed-1', 'Fern bed', ['nature'], { frond: '#5b7036', 'frond-light': '#687d3e', 'frond-dark': '#43552a' }, nodes);
+}
+
+/**
+ * A fern clump: one crown of six fronds, each a single arching blade, knee high: the light
+ * fern the forest floor is filled with by rule (fern-bed-1, many times its parts, is for
+ * places set by hand).
+ */
+function fernClump() {
+  const rnd = seq(223);
+  const nodes = [];
+  for (let k = 0; k < 6; k++) {
+    const a = (k / 6) * Math.PI * 2 + rnd() * 0.6;
+    const len = 0.55 + rnd() * 0.3;
+    const [dx, dz] = [Math.cos(a), Math.sin(a)];
+    const [px, pz] = [-dz, dx];
+    const peak = 0.42 + rnd() * 0.15, w = 0.11;
+    const P = (d, y, side) => [r3(dx * d + px * side), r3(y), r3(dz * d + pz * side)];
+    nodes.push(hull([P(0, 0, 0), P(len * 0.5, peak, w), P(len * 0.5, peak, -w), P(len * 0.55, peak + 0.04, 0), P(len, 0.12 + rnd() * 0.08, 0)], ['frond', 'frond-light', 'frond-dark'][k % 3], { foliage: true }));
+  }
+  return piece('fern-clump-1', 'Fern clump', ['nature'], { frond: '#5b7036', 'frond-light': '#687d3e', 'frond-dark': '#43552a' }, nodes);
+}
+
+/**
+ * Ground clutter, filled by rule in patches (docs/features/environment.md): grass tufts and
+ * fallen twigs, a few triangles each, ankle high. Drawn only: never cover, never foliage, no
+ * effect on play.
+ */
+function clutter() {
+  const tuft = (id, seed, n, colors) => {
+    const rnd = seq(seed);
+    const nodes = [];
+    for (let k = 0; k < n; k++) {
+      const a = rnd() * Math.PI * 2, r = 0.05 + rnd() * 0.12, h = 0.22 + rnd() * 0.2;
+      const [x, z] = [Math.cos(a) * r, Math.sin(a) * r];
+      const [lx, lz] = [Math.cos(a) * h * 0.35, Math.sin(a) * h * 0.35];
+      nodes.push(hull([[r3(x - 0.03), 0, r3(z)], [r3(x + 0.03), 0, r3(z)], [r3(x), 0, r3(z + 0.035)], [r3(x + lx), r3(h), r3(z + lz)]], Object.keys(colors)[k % 2]));
+    }
+    return piece(id, 'Grass tuft', ['nature'], colors, nodes);
+  };
+  const twigs = (id, seed) => {
+    const rnd = seq(seed);
+    const nodes = [];
+    for (let k = 0; k < 3; k++) {
+      const a = rnd() * Math.PI, len = 0.35 + rnd() * 0.35, [ox, oz] = [(rnd() - 0.5) * 0.4, (rnd() - 0.5) * 0.4];
+      const [dx, dz] = [Math.cos(a) * len / 2, Math.sin(a) * len / 2];
+      nodes.push(hull([[r3(ox - dx), -0.03, r3(oz - dz)], [r3(ox + dx), -0.03, r3(oz + dz)], [r3(ox), -0.03, r3(oz + 0.04)], [r3(ox + dx * 0.2), 0.05, r3(oz + dz * 0.2)]], k % 2 ? 'twig' : 'twig-dark'));
+    }
+    return piece(id, 'Fallen twigs', ['nature'], { twig: '#6b5a44', 'twig-dark': '#54463a' }, nodes);
+  };
+  return [
+    tuft('clutter-grass-1', 229, 5, { blade: '#6b7a3c', 'blade-light': '#7c8a45' }),
+    tuft('clutter-grass-2', 233, 4, { blade: '#5f6f36', 'blade-dry': '#8a8650' }),
+    twigs('clutter-twigs-1', 239),
+  ];
 }
 
 /**
@@ -501,6 +581,93 @@ function branchPile() {
   return piece('branch-pile-1', 'Branch pile', ['nature'], { ...WOOD, litter: '#6b5a40' }, nodes);
 }
 
+// ---- rock faces (EN-5): dressing for the terrain's own cliffs ----
+//
+// A rock face stands against a cliff the terrain already has, its face toward local +z and
+// its foot at y 0, to hide the terrain's 2 m steps. It's drawn only: the terrain behind it is
+// what stops you (too steep to climb), so nothing is solid here and it reaches out of the
+// cliff at most about half a meter at its foot. Each is a few beds of rock stacked up the
+// face, each bed's front uneven and set back a little from the one below, so the face leans.
+// Three heights (the gully's and banks' low faces, the shelf edges, the bluff) in two
+// variants each; the generator turns each to face downhill and sizes it to the cliff.
+/**
+ * An old dry stone field wall, 4 m long and waist high: two courses of rough stones laid
+ * offset, a row of capstones on edge along the top, a tumbled stone at its foot. Cover, so a
+ * solid runs inside it, not drawn. Segments laid end to end follow a line the plan draws.
+ */
+function wallDrystone() {
+  const rnd = seq(251);
+  const nodes = [];
+  const stone = (x, y, len, h, w, color) => {
+    const [x0, x1] = [x - len / 2, x + len / 2];
+    const j = () => (rnd() - 0.5) * 0.06;
+    nodes.push(hull([
+      [r3(x0 + j()), r3(y), r3(-w + j())], [r3(x1 + j()), r3(y), r3(-w + j())], [r3(x0 + j()), r3(y), r3(w + j())], [r3(x1 + j()), r3(y), r3(w + j())],
+      [r3(x0 + 0.05 + j()), r3(y + h + j()), r3(-w * 0.85 + j())], [r3(x1 - 0.05 + j()), r3(y + h + j()), r3(-w * 0.85 + j())],
+      [r3(x0 + 0.05 + j()), r3(y + h + j()), r3(w * 0.85 + j())], [r3(x1 - 0.05 + j()), r3(y + h + j()), r3(w * 0.85 + j())],
+    ], color));
+  };
+  const shades = ['stone', 'stone-dark', 'stone-light'];
+  // the bottom course, a little wider, sunk into the ground
+  let x = -2;
+  for (let k = 0; x < 2; k++) { const len = Math.min(0.7 + rnd() * 0.3, 2 - x); stone(x + len / 2, -0.12, len - 0.03, 0.5 + rnd() * 0.06, 0.3, shades[k % 3]); x += len; }
+  // the second course, offset by half a stone, a little narrower and lower each
+  x = -2;
+  for (let k = 0; x < 2; k++) { const len = Math.min(k === 0 ? 0.35 : 0.6 + rnd() * 0.3, 2 - x); stone(x + len / 2, 0.4, len - 0.03, 0.3 + rnd() * 0.05, 0.25, shades[(k + 1) % 3]); x += len; }
+  // capstones on edge along the top
+  x = -1.95;
+  for (let k = 0; x < 1.95; k++) { const len = Math.min(0.3 + rnd() * 0.12, 1.95 - x); stone(x + len / 2, 0.71, len - 0.02, 0.2 + rnd() * 0.05, 0.16, shades[(k + 2) % 3]); x += len; }
+  // a stone tumbled off at its foot
+  nodes.push(hull([...ring(rnd, 5, 1.2, -0.08, 0.55, 0.28, 0.22, 0.2, 0.03), ...ring(rnd, 3, 1.22, 0.22, 0.55, 0.16, 0.12, 0.2, 0.04, 0.6)], 'stone-dark'));
+  nodes.push({ type: 'box', pos: [0, 0, 0], size: [4, 0.88, 0.58], color: 'stone', invisible: true, stopsShots: true });
+  return piece('wall-drystone-1', 'Dry stone wall', ['nature'], STONE, nodes);
+}
+
+const ROCK = { stone: '#86827a', 'stone-dark': '#7a766f', 'stone-light': '#8f8a80' };
+function rockFace(id, seed, height, beds, width = 2.5) {
+  const rnd = seq(seed);
+  const W = width; // half its width
+  const nodes = [];
+  // the face leans back with the slope it dresses (less than the bank itself, so the rock stands proud of it),
+  // each bed a little behind the one below, so it reads as layered rock laid up the bank rather
+  // than boulders stacked on end
+  const LEAN = 0.3;
+  let y0 = -0.4;
+  let off = 0; // how far back this bed's foot is
+  beds.forEach((share, k) => {
+    const y1 = k === beds.length - 1 ? height + 0.15 : y0 + share * height;
+    const top = off + (y1 - y0) * LEAN;
+    const bedW = W * (0.95 + rnd() * 0.2);
+    const shift = (rnd() - 0.5) * 0.5;
+    const pts = [];
+    // the front: six points along the foot of the bed and six along its top, bowed a little in
+    // the middle and curving back at the ends; the top dips a little toward its ends
+    for (const [y, back, edgeDrop] of [[y0, off, 0], [y1, top, (y1 - y0) * 0.15]])
+      for (let q = 0; q < 6; q++) {
+        const u = -1 + (q / 5) * 2 + (rnd() - 0.5) * 0.18;
+        const bow = 0.35 * (1 - u * u);
+        pts.push([r3(shift + u * bedW), r3(y - edgeDrop * u * u + (rnd() - 0.5) * 0.25), r3(bow - 0.2 * u * u - back - rnd() * 0.25)]);
+      }
+    // the ends, tucked back halfway up
+    for (const side of [-1, 1]) pts.push([r3(shift + side * bedW * 1.04), r3((y0 + y1) / 2), r3(-0.7 - (off + top) / 2)]);
+    // the back, deep in the bank; each bed a little deeper, so no two share a plane
+    for (const [x, y, d] of [[-W, y0, off], [W, y0, off], [-W, y1, top], [W, y1, top]])
+      pts.push([r3(x * (0.95 - k * 0.03)), r3(y), r3(-2.4 - d - k * 0.11)]);
+    nodes.push(hull(pts, ['stone', 'stone-dark', 'stone-light'][(k + seed) % 3]));
+    off = top + 0.12 + rnd() * 0.2;
+    y0 = y1 - 0.12 - rnd() * 0.2;
+  });
+  return piece(id, 'Rock face', ['nature'], ROCK, nodes);
+}
+const rockFaces = () => [
+  rockFace('rock-face-low-1', 271, 2.6, [0.55, 0.45], 2.2),
+  rockFace('rock-face-low-2', 277, 2.6, [0.4, 0.6], 2.8),
+  rockFace('rock-face-mid-1', 281, 5, [0.35, 0.3, 0.35], 2.4),
+  rockFace('rock-face-mid-2', 283, 5, [0.3, 0.4, 0.3], 2.9),
+  rockFace('rock-face-tall-1', 293, 8, [0.25, 0.2, 0.3, 0.25], 2.6),
+  rockFace('rock-face-tall-2', 307, 8, [0.3, 0.25, 0.2, 0.25], 3.1),
+];
+
 // ---- designed clumps: small set groups of the pieces above, each with a job in play ----
 //
 // A clump is not instanced itself: each piece in it joins its own instanced mesh, so a wood
@@ -532,7 +699,7 @@ const clumps = () => [
     at('fern-bed-1', -3.0, -0.4, 140, 0.8),
     at('tree-sapling-pine', 4.4, -2.2, 50),
   ]),
-  clump('clump-spruce-dense', 'Spruce knot', 'Spruces packed close: blocks sight both ways, a place to break contact.', [
+  clump('clump-spruce-dense', 'Spruce knot', 'Spruces packed close: a dark roof of crowns and a knot of trunks to break contact behind.', [
     at('tree-spruce-1', 0, 0, 0, 1.1),
     at('tree-spruce-2', 2.3, 1.1, 90),
     at('tree-spruce-1', -1.8, 1.9, 200, 0.85),
@@ -594,8 +761,9 @@ const clumps = () => [
 const prefabs = [
   boulder(), ...boulders(), ...outcrops(),
   ...pines(), ...spruces(), ...birches(), oak(), ...snags(), ...saplings(),
-  ...junipers(), ferns(), brambles(), shrub(),
-  fallenTrunk(), rootPlate(), ...stumps(), branchPile(),
+  ...junipers(), ferns(), fernClump(), brambles(), shrub(), ...clutter(),
+  fallenTrunk(), rootPlate(), ...stumps(), branchPile(), wallDrystone(),
+  ...rockFaces(),
   ...clumps(),
 ];
 await writePrefabs(prefabs, { by: 'scripts/env-kit.mjs', dryRun: process.argv.includes('--dry') });

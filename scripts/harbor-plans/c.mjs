@@ -138,75 +138,62 @@ export default terrainPlan({
     { id: 'depot-stacks-3', tag: 'Containers', n: 'M7', kind: 'small', rect: [226, 242, 252, 250], h: 5.2, name: 'Container stack, two high' },
     { id: 'depot-stacks-4', tag: 'Containers', n: 'M7', kind: 'small', rect: [222, 258, 244, 266], h: 2.6, name: 'Container stack, one high' },
   ],
-  // the woods kit's showcase (EN-1, EN-3): each piece once in rows, then a small grove, on the shelf for review
-  props: [
-    { prefab: 'tree-pine-1', x: 240, z: 122 },
-    { prefab: 'tree-pine-2', x: 252, z: 122 },
-    { prefab: 'tree-pine-3', x: 264, z: 122 },
-    { prefab: 'tree-spruce-1', x: 276, z: 122 },
-    { prefab: 'tree-spruce-2', x: 288, z: 122 },
-    { prefab: 'tree-birch-1', x: 240, z: 138 },
-    { prefab: 'tree-birch-2', x: 252, z: 138 },
-    { prefab: 'tree-oak-1', x: 264, z: 138 },
-    { prefab: 'tree-dead-1', x: 276, z: 138 },
-    { prefab: 'tree-dead-2', x: 288, z: 138 },
-    { prefab: 'tree-sapling-pine', x: 240, z: 154 },
-    { prefab: 'tree-sapling-broadleaf', x: 252, z: 154 },
-    { prefab: 'rock-boulder-1', x: 264, z: 154 },
-    { prefab: 'bush-juniper-1', x: 276, z: 154 },
-    { prefab: 'bush-juniper-2', x: 288, z: 154 },
-    // batch 2: undergrowth, rocks, fallen wood
-    { prefab: 'fern-bed-1', x: 240, z: 168 },
-    { prefab: 'bramble-thicket-1', x: 252, z: 168 },
-    { prefab: 'shrub-low-1', x: 264, z: 168 },
-    { prefab: 'rock-boulder-small', x: 272, z: 168 },
-    { prefab: 'rock-boulder-large', x: 282, z: 168 },
-    { prefab: 'rock-outcrop-slab', x: 242, z: 178 },
-    { prefab: 'rock-outcrop-block', x: 256, z: 178 },
-    { prefab: 'log-fallen-1', x: 272, z: 178 },
-    { prefab: 'root-plate-1', x: 286, z: 178 },
-    { prefab: 'stump-sawn-1', x: 226, z: 168 },
-    { prefab: 'stump-broken-1', x: 232, z: 168 },
-    { prefab: 'branch-pile-1', x: 228, z: 178 },
-    // designed clumps, one of each (EN-3), on the flat shelf west of the shelf road
-    { prefab: 'clump-pine-rock', x: 164, z: 160, yaw: 0 },
-    { prefab: 'clump-pine-open', x: 180, z: 160, yaw: 40 },
-    { prefab: 'clump-spruce-dense', x: 164, z: 146, yaw: 0 },
-    { prefab: 'clump-birch-ferns', x: 164, z: 174, yaw: 90 },
-    { prefab: 'clump-thicket-log', x: 180, z: 174, yaw: 0 },
-    { prefab: 'clump-edge', x: 196, z: 174, yaw: 200 },
-    { prefab: 'clump-deadfall', x: 164, z: 188, yaw: 30 },
-    { prefab: 'clump-oak-meadow', x: 180, z: 188, yaw: 0 },
-    { prefab: 'clump-rocks', x: 196, z: 188, yaw: 150 },
-    // a small grove: the same pieces at mixed sizes and turns
-    { prefab: 'tree-pine-1', x: 305, z: 120, yaw: 0, scale: 1.15 },
-    { prefab: 'tree-pine-2', x: 313, z: 128, yaw: 120, scale: 0.85 },
-    { prefab: 'tree-pine-3', x: 300, z: 131, yaw: 240, scale: 1.0 },
-    { prefab: 'tree-pine-1', x: 310, z: 139, yaw: 60, scale: 0.8 },
-    { prefab: 'tree-spruce-1', x: 318, z: 117, yaw: 30, scale: 0.9 },
-    { prefab: 'tree-spruce-2', x: 296, z: 142, yaw: 200, scale: 1.2 },
-    { prefab: 'tree-birch-1', x: 320, z: 135, yaw: 90, scale: 1.1 },
-    { prefab: 'tree-dead-1', x: 304, z: 148, yaw: 10, scale: 0.9 },
-    { prefab: 'tree-sapling-pine', x: 314, z: 146, yaw: 0, scale: 1.3 },
-    { prefab: 'tree-sapling-pine', x: 299, z: 123, yaw: 80, scale: 0.8 },
-    { prefab: 'bush-juniper-1', x: 308, z: 133, yaw: 0, scale: 1.2 },
-    { prefab: 'rock-boulder-1', x: 316, z: 150, yaw: 140, scale: 1.4 },
-    { prefab: 'rock-boulder-1', x: 302, z: 138, yaw: 40, scale: 0.7 },
-  ],
-  // ground painted by hand under the woods (EN-2): irregular patches, never a box; the
-  // generator blends their edges into the grass round them
-  groundPatches: [
-    // pine needles under the pine and spruce clumps
-    { kind: 'needles', pts: [[152, 140], [160, 134], [171, 137], [178, 150], [191, 152], [194, 164], [186, 169], [172, 166], [160, 168], [151, 158]] },
-    // leaf litter under the birch stand and the meadow oak, forest earth round the deadfall
-    { kind: 'litter', pts: [[155, 168], [170, 167], [176, 179], [189, 182], [188, 195], [176, 196], [168, 182], [156, 182]] },
-    { kind: 'forest', pts: [[156, 183], [167, 182], [172, 192], [165, 197], [155, 193]] },
-    // needles under the small grove by the showcase
-    { kind: 'needles', pts: [[293, 116], [306, 113], [323, 118], [325, 134], [320, 150], [306, 154], [295, 146], [291, 130]] },
-  ],
   // footpaths: worn earth, no road built. One from the shelf road through the clumps, over the
   // shelf's edge and down the hillside to the gully.
   trails: [{ id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
+  // the woods (EN-6): one forest across the north and the west, its trees laid by a fixed rule
+  // (scripts/mapkit/tree-layout.mjs) inside the outline and the zones drawn here; roads, ramps,
+  // trails, rails, places, the spawn and cliffs are cleared by rule, and the clearings below by
+  // hand. Landmarks, edges and cover that matters are placed by hand on top. Measured whole
+  // (EN-6): about 260k triangles and 64 draws at the worst heading inside it, in budget
+  forest: {
+    seed: 6121,
+    // the test area (EN-6): only its trees are built until the forest's cost is measured
+    density: 'medium',
+    mix: 'mixed',
+    poly: [
+      [0, 0], [536, 0], [536, 92], [480, 106], [420, 102], [384, 92], [350, 104], [328, 150],
+      [302, 180], [252, 192], [238, 206], [262, 250], [260, 292], [234, 306], [200, 312],
+      [176, 330], [156, 352], [112, 366], [60, 368], [0, 366],
+    ],
+    zones: [
+      { id: 'hillside-edge', density: 'sparse', mix: 'mixed', job: 'The forest thinning out down the lower hillside toward the coast and the Dorms', poly: [[0, 300], [70, 290], [160, 300], [176, 330], [156, 352], [112, 366], [0, 366]] },
+      { id: 'bluff-top', density: 'sparse', mix: 'pine', job: 'Wind-bent pines on the bluff: the cliff top is not a bare sniper\'s table', poly: [[18, 52], [70, 24], [150, 14], [200, 30], [212, 70], [192, 108], [150, 134], [100, 140], [60, 122], [30, 92]] },
+      { id: 'dark-spruce', density: 'dense', mix: 'spruce', job: 'The dark wood along the north edge: short sight lines, quiet; hides the way from the bluff to the Substation', poly: [[150, 0], [300, 0], [298, 34], [262, 54], [222, 50], [204, 22]] },
+      { id: 'north-spruce-east', density: 'dense', mix: 'spruce', job: 'Behind the Substation along the north edge', poly: [[380, 0], [536, 0], [536, 24], [470, 28], [400, 22]] },
+      { id: 'burned-stand', density: 'sparse', mix: 'burned', job: 'The dangerous crossing between the Substation and the rail depot: black snags, thin cover, long views', poly: [[388, 30], [450, 24], [494, 40], [504, 82], [466, 100], [412, 96], [384, 64]] },
+      { id: 'shelf-pines', density: 'medium', mix: 'pine', job: 'Open pines across the shelf: cover for the crossing between the depot and the Substation, open under the crowns so fights are mid range', poly: [[222, 86], [332, 90], [328, 150], [302, 180], [252, 192], [220, 150]] },
+      { id: 'bluff-foot', density: 'dense', mix: 'spruce', job: 'A covered west flank under the bluff, from the bluff path down toward the gully', poly: [[10, 132], [50, 128], [60, 150], [56, 186], [44, 210], [18, 214], [6, 180]] },
+      { id: 'birch-hollow', density: 'medium', mix: 'birch', job: 'The birch hollow on the gully: pale, known at a glance; covers the gully route to the coast', poly: [[74, 192], [112, 194], [120, 224], [108, 254], [84, 264], [66, 240], [68, 212]] },
+      { id: 'meadow-oaks', density: 'sparse', mix: 'oak', job: 'Old oaks among the field walls on the Dorms\' north approach: broken cover that doesn\'t hide the Dorms', poly: [[66, 296], [132, 292], [152, 318], [140, 350], [98, 358], [68, 338]] },
+    ],
+  },
+  clearings: [
+    { id: 'hillside-meadow', name: 'Hillside meadow', job: 'An open slope in the west wood: the exposed way across, with the trees on both sides', poly: [[12, 224], [54, 218], [62, 244], [52, 272], [22, 278], [8, 254]] },
+    { id: 'spruce-glade', name: 'Spruce glade', job: 'A small opening in the dark wood: the one place there you can see', poly: [[238, 18], [256, 14], [266, 26], [258, 38], [242, 38]] },
+    { id: 'oak-glade', name: 'Oak glade', job: 'An open glade round one big oak: a crossing in the pines you name', poly: [[262, 120], [280, 116], [290, 128], [284, 142], [266, 146], [256, 134]] },
+  ],
+  // landmarks a player learns and calls out, each placed by hand: its pieces stand where the
+  // plan puts them (y: a height of its own, else the ground's), and the trees keep clear (clear, m)
+  woodMarks: [
+    { id: 'split-rock', name: 'Split rock', x: 150, z: 290, clear: 7, what: 'A cleft boulder at the shelf\'s rim above the hillside', pieces: [
+      { prefab: 'rock-outcrop-block', x: 150, z: 290, yaw: 25, scale: 1.3 },
+      { prefab: 'rock-boulder-small', x: 145.5, z: 293, yaw: 80 },
+      { prefab: 'rock-boulder-1', x: 155, z: 286.5, yaw: 200, scale: 0.7 },
+      { prefab: 'bush-juniper-1', x: 146, z: 286, yaw: 140, scale: 0.9 },
+    ] },
+    { id: 'fallen-giant', name: 'Fallen giant', x: 80, z: 254, clear: 9, what: 'A huge fallen pine, its roots torn up on one bank, its trunk across the gully\'s stream', giant: true },
+    { id: 'lone-dead-pine', name: 'Lone dead pine', x: 198, z: 88, clear: 8, what: 'A dead pine on the bluff\'s east edge, against the sky from most of the west', pieces: [
+      { prefab: 'tree-dead-1', x: 198, z: 88, yaw: 40, scale: 1.7 },
+      { prefab: 'rock-boulder-small', x: 200, z: 90.5, yaw: 10 },
+    ] },
+    { id: 'oak-glade', name: 'The oak', x: 273, z: 131, clear: 3, what: 'One big oak in the middle of the oak glade', pieces: [
+      { prefab: 'tree-oak-1', x: 273, z: 131, yaw: 70, scale: 1.6 },
+      { prefab: 'shrub-low-1', x: 277, z: 134, yaw: 0 },
+      { prefab: 'fern-clump-1', x: 269.5, z: 133, yaw: 90 },
+    ] },
+    { id: 'field-walls', name: 'Old field walls', line: [[64, 312], [100, 306], [138, 318]], line2: [[100, 306], [104, 352]], what: 'Dry stone walls from before the woods grew back: low lines of cover across the lower hillside, with gaps where they\'ve fallen' },
+  ],
   spawn: { id: 'shelf-west', x: 230, z: 296, yaw: 90 },
   extract: { id: 'north-gate', name: 'North gate', points: [[300, 2], [314, 2], [314, 14], [300, 14]] },
   labels: [],

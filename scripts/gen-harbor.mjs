@@ -14,6 +14,7 @@ import { writeGenerated, writeOnce } from './mapkit/generated.mjs';
 import { box, group, label, prefab, r2, r3, yawAlongX } from './mapkit/nodes.mjs';
 import { importTs, SHARED } from './mapkit/import-ts.mjs';
 import { mergeCells, shoreFaces, shoreFall, shoreHoles } from './mapkit/shore.mjs';
+import { floorAt, layClutter, layEdge, layTrees, layUnder } from './mapkit/tree-layout.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -25,6 +26,7 @@ const RAID_FILE = resolve(ROOT, `content/raids/${P.id}.json`);
 const C = {
   grass: '#66704a',
   rock: '#6a6155',
+  cliff: '#706c65', // terrain too steep to walk: the rock faces' own gray, so gaps between them read as rock
   concrete: '#9a978d',
   quayWall: '#7d7a72',
   deck: '#5f6266',
@@ -91,6 +93,7 @@ const GROUND = {
   litter: '#5b6237',
   moss: '#4e6334',
   forest: '#4e5133',
+  ash: '#4d4a42', // a burned stand's floor: dark, ashen, nothing growing
   trail: '#857359',
   scree: '#8a857b',
 };
@@ -134,6 +137,7 @@ function groundPaint() {
       const top = Math.max(...hs);
       const rise = top - Math.min(...hs);
       let k = 'grass';
+      let f;
       if (!P.inLand(x, z) && !P.isWater(x, z)) k = 'woods';
       else if (top <= LEVEL_SHORE && !FALL[j][i]) k = 'sand';
       // the rails' ballast
@@ -146,6 +150,8 @@ function groundPaint() {
       else if (rise <= STEEP_RISE && scree(i, j, top)) k = 'scree';
       // the gully's floor stays damp
       else if (gully && nearLine(gully.pts, x, z, 2.5)) k = 'moss';
+      // the forest floor, by each zone's mix: needles, leaf litter, forest earth
+      else if ((f = floorAt(P, x, z))) k = f;
       // ground the plan paints by hand under its woods: needles, leaf litter, forest earth, moss
       else if ((P.groundPatches ?? []).some((g) => inside(g.pts, x, z) && ((k = g.kind), true))) {
         /* k set by the patch */
@@ -359,6 +365,154 @@ const onCrossing = (x, z) =>
  * they cover to `h` over the highest (or up to `top`, for one standing in the water). Each keeps
  * the plan's own id, `placeholder-<id>`, so a later pass can find and replace it.
  */
+/**
+ * Rock faces (EN-5) along the terrain's own cliffs, to hide its 2 m steps: dressing placed by
+ * rule, as the ground's paint is (docs/features/environment.md), never cover: drawn only, the
+ * terrain behind each is what stops you. Every cell too steep to walk (not a shore's fall,
+ * which has its own walls) gets a face within FACE_GAP of it, turned downhill and sized to
+ * the drop round it; a drop under FACE_MIN is left to the scree.
+ */
+const FACE_GAP = 3.4;
+const FACE_MIN = 1.4;
+const FACES = [
+  [2.6, 'rock-face-low'],
+  [5, 'rock-face-mid'],
+  [8, 'rock-face-tall'],
+];
+/** Where a rock face would block the way: a tunnel's mouth, a rail's track, a road, a crossing. */
+const PORTAL_CLEAR = 8;
+function faceInWay(x, z) {
+  if (P.tunnels.some((t) => x > t.x0 - PORTAL_CLEAR && x < t.x1 + PORTAL_CLEAR && Math.abs(z - t.z) < 14)) return true;
+  if (P.rails.some((r) => nearLine(r.pts, x, z, 3))) return true;
+  return nearRoad(x, z, 1) || onCrossing(x, z);
+}
+function rockFaces() {
+  const h = (i, j) => heights[Math.max(0, Math.min(rows, j))][Math.max(0, Math.min(cols, i))];
+  const cornersOf = (i, j) => [h(i, j), h(i + 1, j), h(i, j + 1), h(i + 1, j + 1)];
+  const steep = (i, j) => {
+    if (i < 0 || j < 0 || i >= cols || j >= rows || FALL[j][i]) return false;
+    const c = cornersOf(i, j);
+    return Math.max(...c) - Math.min(...c) > STEEP_RISE;
+  };
+  const cellAt = (x, z) => [Math.floor(x / cell), Math.floor(z / cell)];
+  const placed = [];
+  const out = [];
+  for (let j = 0; j < rows; j++)
+    for (let i = 0; i < cols; i++) {
+      if (!steep(i, j)) continue;
+      const c = cornersOf(i, j);
+      // downhill, from the cell's corners
+      const gx = (c[1] + c[3] - c[0] - c[2]) / (2 * cell);
+      const gz = (c[2] + c[3] - c[0] - c[1]) / (2 * cell);
+      const g = Math.hypot(gx, gz);
+      if (!g) continue;
+      const [dx, dz] = [-gx / g, -gz / g];
+      const [cx, cz] = [(i + 0.5) * cell, (j + 0.5) * cell];
+      // only the foot of a face: the cell a step downhill is walkable ground
+      if (steep(...cellAt(cx + dx * cell, cz + dz * cell))) continue;
+      // a gap that varies a little from face to face, so they don't fall in a row
+      const gap = FACE_GAP * (0.8 + ((i * 31 + j * 17) % 9) / 20);
+      if (placed.some(([px, pz]) => Math.hypot(px - cx, pz - cz) < gap)) continue;
+      // the drop: from the foot's lowest corner up the slope to where it's walkable again
+      const bottom = Math.min(...c);
+      let top = Math.max(...c);
+      for (let step = 1; step <= 8; step++) {
+        const [ui, uj] = cellAt(cx - dx * cell * step, cz - dz * cell * step);
+        top = Math.max(top, ...cornersOf(ui, uj));
+        if (!steep(ui, uj)) break;
+      }
+      const drop = top - bottom;
+      if (drop < FACE_MIN) continue;
+      // never in a way: not across a tunnel's portal, onto a rail's track, a road or a crossing
+      const [fx, fz] = [cx + dx * cell * 0.7, cz + dz * cell * 0.7];
+      if (faceInWay(fx, fz)) continue;
+      const [size, kind] = FACES.find(([sz]) => drop < sz * 1.3) ?? FACES[FACES.length - 1];
+      const scale = r2(Math.max(0.5, Math.min(2, drop / size)));
+      placed.push([cx, cz]);
+      // its foot a little past the foot cell's downhill edge, so it stands proud of the slope
+      const [x, z] = [r2(cx + dx * cell * 0.7), r2(cz + dz * cell * 0.7)];
+      const turn = ((i * 73 + j * 37) % 17) - 8; // a few degrees either way, so faces don't line up
+      const yaw = r2((Math.atan2(dx, dz) * 180) / Math.PI + turn);
+      const n = out.length + 1;
+      out.push(prefab(`${kind}-${((i + j) % 2) + 1}`, x, z, { id: `rock-face-${n}`, yaw, ...(scale !== 1 && { scale }) }, r2(bottom)));
+    }
+  return out;
+}
+
+/**
+ * The forest, laid by rule inside the plan's outline and zones (scripts/mapkit/
+ * tree-layout.mjs): its trees, each a little sunk into the ground under its trunk, the low
+ * undergrowth between them, and ground clutter across it and its clearings.
+ */
+function woods() {
+  const trees = layTrees(P);
+  const sit = (kind, sink) => ({ prefab: name, x, z, yaw, scale }, k) =>
+    prefab(name, x, z, { id: `${kind}-${k + 1}`, yaw, ...(scale !== 1 && { scale }) }, r2(groundAt(x, z) - sink));
+  return [
+    group('Trees', trees.map(sit('tree', 0.1))),
+    group('Undergrowth', layUnder(P, trees).map(sit('under', 0.06))),
+    group('Forest edges', layEdge(P).map(sit('edge', 0.06))),
+    group('Woods landmarks', woodMarks()),
+    group('Ground clutter', layClutter(P, trees).map(sit('clutter', 0.02))),
+  ];
+}
+
+/**
+ * The woods' landmarks, placed by hand in the plan (woodMarks): each one's pieces where the
+ * plan puts them; the fallen giant, roots up, its trunk across the gully's stream; the old field
+ * walls laid in 4 m segments along the lines the plan draws, a segment here and there fallen to
+ * a heap of stones.
+ */
+function woodMarks() {
+  const out = [];
+  const yawAlong = (dx, dz) => r2((Math.atan2(-dz, dx) * 180) / Math.PI);
+  for (const m of P.woodMarks ?? []) {
+    (m.pieces ?? []).forEach(({ prefab: name, x, z, yaw = 0, scale, y }, k) =>
+      out.push(prefab(name, x, z, { id: `${m.id}-${k + 1}`, yaw, ...(scale && scale !== 1 && { scale }) }, r2(y ?? groundAt(x, z) - 0.08))));
+    if (m.giant) {
+      // across the gully where it passes the mark: square to its line there
+      const g = P.grades.find((gr) => gr.id === 'gully');
+      let best = null;
+      for (let k = 1; k < g.pts.length; k++) {
+        const [a, b] = [g.pts[k - 1], g.pts[k]];
+        const d = segDist(m.x, m.z, a, b);
+        if (!best || d < best.d) best = { d, a, b };
+      }
+      const [dx, dz] = [best.b[0] - best.a[0], best.b[1] - best.a[1]];
+      const L = Math.hypot(dx, dz);
+      const [nx, nz] = [dz / L, -dx / L];
+      // an upturned root plate on one side, its trunk (local +x, 1 to 7.6 m out) lying across
+      // the stream to the far side, a heap of broken crown at its end
+      const scale = 1.7;
+      const [px, pz] = [m.x - nx * 4.2 * scale, m.z - nz * 4.2 * scale];
+      out.push(prefab('root-plate-1', r2(px), r2(pz), { id: `${m.id}-roots`, yaw: yawAlong(nx, nz), scale }, r2(groundAt(px, pz) - 0.1)));
+      const [cx, cz] = [m.x + nx * 4.6 * scale, m.z + nz * 4.6 * scale];
+      out.push(prefab('branch-pile-1', r2(cx), r2(cz), { id: `${m.id}-crown`, yaw: yawAlong(nx, nz) + 20, scale: 1.3 }, r2(groundAt(cx, cz) - 0.05)));
+    }
+    let n = 0;
+    for (const line of [m.line, m.line2].filter(Boolean))
+      for (let k = 1; k < line.length; k++) {
+        const [a, b] = [line[k - 1], line[k]];
+        const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
+        const L = Math.hypot(dx, dz), count = Math.floor(L / 4);
+        for (let q = 0; q < count; q++) {
+          n++;
+          const t = (q + 0.5 + (L / 4 - count) / 2) / (L / 4);
+          const [x, z] = [a[0] + dx * t, a[1] + dz * t];
+          // every sixth or so has fallen: a heap of its stones in the gap
+          if ((n * 7 + k * 3) % 6 === 0) {
+            out.push(prefab('rock-boulder-small', r2(x), r2(z), { id: `${m.id}-fallen-${n}`, yaw: (n * 47) % 360 }, r2(groundAt(x, z) - 0.05)));
+            continue;
+          }
+          const ends = [[x - dx / L * 2, z - dz / L * 2], [x + dx / L * 2, z + dz / L * 2]];
+          const y = Math.min(...ends.map(([ex, ez]) => groundAt(ex, ez)));
+          out.push(prefab('wall-drystone-1', r2(x), r2(z), { id: `${m.id}-${n}`, yaw: r2(yawAlong(dx, dz) + ((n * 13) % 7) - 3) }, r2(y)));
+        }
+      }
+  }
+  return out;
+}
+
 /**
  * A clump (a prefab of woods-kit pieces) stands at its origin's ground height, so on rolling
  * ground a piece out at its edge can hang or sink. Warn when any piece stands more than
@@ -574,7 +728,7 @@ const map = {
     heights,
     holes: [...shoreHoles(FALL), ...P.tunnels.flatMap(tunnelCells)].sort((a, b) => a[1] - b[1] || a[0] - b[0]),
     color: C.grass,
-    cliffColor: C.rock,
+    cliffColor: C.cliff,
     ground: groundPaint(),
     relief: 1.6,
   },
@@ -598,12 +752,13 @@ const map = {
     group('Shore', shore()),
     group('Paving', paving()),
     group('Buildings', buildings()),
-    // prefabs the plan places by hand (the woods kit's pieces, for now a showcase), each
-    // standing on the ground where it is
+    // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
       clumpFit(name, x, z, yaw, scale ?? 1);
       return prefab(name, x, z, { id: `prop-${k + 1}-${name}`, yaw, ...(scale && scale !== 1 && { scale }) }, r2(groundAt(x, z)));
     })),
+    group('Woods', woods()),
+    group('Rock faces', rockFaces()),
     group('Landmarks', landmarks()),
     group('Railways', RAILWAY),
     group('Tunnels', P.tunnels.flatMap(tunnel)),

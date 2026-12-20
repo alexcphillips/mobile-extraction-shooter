@@ -14,6 +14,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { siteFit, siteSpacing } from './mapkit/terrain-plan.mjs';
+import { layTrees } from './mapkit/tree-layout.mjs';
 
 const args = process.argv.slice(2);
 const variant = args.find((a) => !a.endsWith('.png')) ?? 'c';
@@ -75,7 +76,15 @@ if (spacing) {
   stats.push(['Sites', `${majors} major, ${P.sites.length - majors} minor`]);
 }
 const plain = Object.fromEntries(Object.entries(P).filter(([, v]) => typeof v !== 'function'));
-const data = { P: plain, grid, woods, S, MARGIN, stats, spacing };
+// the woods: the trees the plan's forest lays (scripts/mapkit/tree-layout.mjs), drawn one by one
+const polyArea = (pts) => Math.abs(pts.reduce((a, p, k) => { const q = pts[(k + 1) % pts.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+const trees = P.forest ? layTrees(P) : [];
+if (P.forest) {
+  const byKind = {};
+  for (const t of trees) { const k = t.prefab.replace(/-\d$/, ''); byKind[k] = (byKind[k] ?? 0) + 1; }
+  stats.push(['Woods', `forest outline ${Math.round(polyArea(P.forest.poly) / 1000)}k m², ${trees.length} trees: ${Object.entries(byKind).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k.replace('tree-', '')} ${n}`).join(', ')}`]);
+}
+const data = { P: plain, grid, woods, S, MARGIN, stats, spacing, trees };
 
 const html = `<!doctype html><html><head><style>
 body{margin:0;background:#f4f1ea;font:13px/1.35 -apple-system,Helvetica,Arial,sans-serif;color:#222}
@@ -118,6 +127,12 @@ const svg=document.getElementById('s');const NS='http://www.w3.org/2000/svg';
 const el=(t,a,parent=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);parent.appendChild(e);return e;};
 const path=(pts,closed)=>'M'+pts.map(p=>X(p[0])+','+Z(p[1])).join('L')+(closed?'Z':'');
 for(const e of P.woodsEdges)el('path',{d:path(e,false),fill:'none',stroke:'#3d4f33','stroke-width':3,'stroke-dasharray':'2 5'});
+// woods: the forest's outline and zones, then every tree the rule lays, sized by its crown
+const TC={'tree-spruce':['#1f3a22',2.0],'tree-pine':['#3e5a2a',2.3],'tree-birch':['#b5c46e',1.8],'tree-oak':['#5d7030',3.2],'tree-dead':['#2a2422',1.0],'tree-sapling-pine':['#5d7f45',0.9],'tree-sapling-broadleaf':['#93a85a',0.9]};
+if(P.forest){el('path',{d:path(P.forest.poly,true),fill:'#4a5f36','fill-opacity':.18,stroke:'#2f3f24','stroke-width':2,'stroke-dasharray':'8 4'});
+ for(const zn of (P.forest.zones||[]))el('path',{d:path(zn.poly,true),fill:'none',stroke:'#2f3f24','stroke-opacity':.55,'stroke-width':1.2,'stroke-dasharray':'3 3'});}
+for(const c of (P.clearings||[]))el('path',{d:path(c.poly,true),fill:'#dfe6b8','fill-opacity':.55,stroke:'#6d7d3c','stroke-width':1.5,'stroke-dasharray':'4 3'});
+for(const t of D.trees){const k=t.prefab.replace(/-\d$/,'');const [col,r]=TC[k]||['#444',1.5];el('circle',{cx:X(t.x),cy:Z(t.z),r:Math.max(1.2,r*t.scale*S*0.75),fill:col,'fill-opacity':.92,stroke:'#0d140b','stroke-opacity':.35,'stroke-width':.6});}
 // quay walls and retaining walls
 for(const q of P.quays)el('path',{d:path(q,false),fill:'none',stroke:'#4b4b4b','stroke-width':3.5,'stroke-linejoin':'round'});
 // roads
@@ -171,6 +186,13 @@ if(D.spacing){const [mx,mz]=D.spacing.middle;
  el('circle',{cx:X(mx),cy:Z(mz),r:9,fill:'none',stroke:'#1f1f1f','stroke-width':2});
  el('path',{d:'M'+(X(mx)-14)+','+Z(mz)+'h28M'+X(mx)+','+(Z(mz)-14)+'v28',stroke:'#1f1f1f','stroke-width':2});
  const t=el('text',{x:X(mx)+12,y:Z(mz)-10,'font-size':11,'font-weight':700,fill:'#1f1f1f',stroke:'#f4f1ea','stroke-width':3,'paint-order':'stroke'});t.textContent='middle';}
+// woods: stand ids, clearings, and the landmarks a player calls out
+const label=(x,z,txt,size,color)=>{const t=el('text',{x:X(x),y:Z(z),'text-anchor':'middle','font-size':size,'font-weight':800,fill:color,stroke:'#f4f1ea','stroke-width':3,'paint-order':'stroke'});t.textContent=txt;};
+((P.forest&&P.forest.zones)||[]).forEach((zn,k)=>{const cx=zn.poly.reduce((a,p)=>a+p[0],0)/zn.poly.length,cz=zn.poly.reduce((a,p)=>a+p[1],0)/zn.poly.length;label(cx,cz+2,'Z'+(k+1),12,'#ffffff');});
+for(const c of (P.clearings||[])){const cx=c.poly.reduce((a,p)=>a+p[0],0)/c.poly.length,cz=c.poly.reduce((a,p)=>a+p[1],0)/c.poly.length;label(cx,cz+2,c.name,10,'#3d4a1c');}
+for(const m of (P.woodMarks||[])){
+ if(m.line){for(const ln of [m.line,m.line2].filter(Boolean))el('path',{d:path(ln,false),fill:'none',stroke:'#7a7366','stroke-width':3.5,'stroke-linecap':'round'});const [x,z]=m.line[1];label(x,z-6,m.name,11,'#3a3025');continue;}
+ el('path',{d:'M'+X(m.x)+','+(Z(m.z)-8)+'l8,8 -8,8 -8,-8z',fill:'#e9e3d3',stroke:'#1f1f1f','stroke-width':1.5});label(m.x,m.z-11,m.name,11,'#3a3025');}
 // level tags
 const tag=(x,z,s)=>{const t=el('text',{x:X(x),y:Z(z),'font-size':12,'font-weight':700,fill:'#1d2a14',stroke:'#f4f1ea','stroke-width':3,'paint-order':'stroke'});t.textContent=s;};
 for(const [x,z,s] of P.tags)tag(x,z,s);
@@ -189,6 +211,9 @@ if(P.sites.length){const lv=st=>st.level==null?'':' · '+(st.level>=0?'+':'')+st
  h+=sp.fails.length?'<div style="color:#b0281c"><b>Too close:</b> '+sp.fails.map(f=>f.a+'–'+f.b+' '+f.gap+' m (rule '+f.rule+')').join(', ')+'</div>':'<div style="color:#2d6a2d"><b>All pairs clear.</b></div>';
  h+='<div>Nearest major to the middle: '+sp.fromMiddle+' m.</div>';}
 if((P.buildings||[]).length||P.boxes.length)h+='<h2>Rough boxes</h2>'+Object.entries(names).map(([n,v])=>{const k=all.find(b=>b.n==n).kind;return '<div class="row"><span class="n" style="background:'+KC[k]+'">'+n+'</span><span>'+v.join(', ')+'</span></div>';}).join('');
+if(P.forest){h+='<h2>Woods</h2><div>One forest (dashed outline), '+P.forest.density+' '+P.forest.mix+' where no zone says otherwise. Trees laid by rule; roads, ramps, trails, rails, places, the spawn and cliffs cleared by rule.</div>'+(P.forest.zones||[]).map((zn,k)=>'<div class="row"><span class="n" style="background:#2f3f24;width:26px">Z'+(k+1)+'</span><span><b>'+zn.id+'</b> · '+zn.density+' '+zn.mix+'<br>'+zn.job+'</span></div>').join('');
+ h+=(P.clearings||[]).map(c=>'<div class="row"><span class="n" style="background:#dfe6b8;color:#333;width:26px">○</span><span><b>'+c.name+'</b> · '+c.job+'</span></div>').join('');
+ h+=(P.woodMarks||[]).map(m=>'<div class="row"><span class="n" style="background:#e9e3d3;color:#333;width:26px">◆</span><span><b>'+m.name+'</b> · '+m.what+'</span></div>').join('');}
 h+='<h2>Key</h2>'+(P.sites.length?[['#c8463b','Major site (dashed: its '+HALO+' m halo; halos touching means too close)'],['#4f7aa8','Minor site'],['#ffd84a','★ Landmark'],['#3b3026','Rail']]:[]).concat([['#c8463b','Top spot on an edge'],['#e8a23a','Mid place'],['#4f7aa8','Small place or route'],['#55585c','Road'],['#4b4b4b','Quay wall (sheer to water)'],['#7a604e','Rock or bank too steep to walk'],['#f2d36b','Ramp (chevrons point downhill)'],['#c9a14a','Lock gate (walkway)'],['#5d7350','Out of bounds: woods']]).map(([c,s])=>'<div class="row"><span class="sw" style="background:'+c+'"></span>'+s+'</div>').join('')+'<div>Contours every 2 m.</div>';
 document.getElementById('panel').innerHTML=h;
 </script></body></html>`;

@@ -182,7 +182,6 @@ A new port map built on what Port taught (port-lessons.md): smaller than Port, l
 The natural ground between places, made with care: a new kit, authored woods, blended ground. Rules in [features/environment.md](features/environment.md). First used on the next port map (draft C).
 
 - [ ] **EN-4. Wind.** Foliage sways on the graphics card; no per-frame CPU work.
-- [ ] **EN-5. Rock faces.** Faceted cliff and bank pieces for the bluff, the shelf edges and the gully.
 - [ ] **EN-6. Woods on draft C.** Stands drawn on the plan with jobs and densities, every tree and clump placed, the named landmarks, clutter patches filled by rule; a check for trees on roads, in buildings, on steep ground or overlapping; draw calls and frame cost measured on a test area first.
 
 ## Painkillers and injectors (planned 2026-11-12 with the user)
