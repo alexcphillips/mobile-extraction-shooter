@@ -15,6 +15,7 @@ import { box, group, label, prefab, r2, r3, yawAlongX } from './mapkit/nodes.mjs
 import { importTs, SHARED } from './mapkit/import-ts.mjs';
 import { mergeCells, shoreFaces, shoreFall, shoreHoles } from './mapkit/shore.mjs';
 import { floorAt, layClutter, layEdge, layTrees, layUnder } from './mapkit/tree-layout.mjs';
+import { DORM_BLOCKS, dormBlock } from './harbor-dorms.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -536,7 +537,7 @@ function clumpFit(name, x, z, yaw, scale) {
 
 function buildings() {
   const KIND = { draw: '#a9655b', mid: '#b59a68', small: '#7f95ad' };
-  return (P.buildings ?? []).map(({ id, rect: [x0, z0, x1, z1], h, top, kind }, k) => {
+  return (P.buildings ?? []).filter((b) => !b.built).map(({ id, rect: [x0, z0, x1, z1], h, top, kind }, k) => {
     let lo = Infinity, hi = -Infinity;
     for (let x = x0; x <= x1; x += 1) for (let z = z0; z <= z1; z += 1) {
       const g = Math.max(P.levels.sea, groundAt(x, z));
@@ -752,6 +753,9 @@ const map = {
     group('Shore', shore()),
     group('Paving', paving()),
     group('Buildings', buildings()),
+    // the Dorms' blocks, each standing on the ground at its plan corner, turned as the plan says
+    ...P.dorms.map(({ block, at: [x, z], yaw = 0 }) =>
+      group(`Dorms block ${block}`, dormBlock(DORM_BLOCKS.find((b) => b.id === block), { pave: 0.12 }), { pos: [x, r2(groundAt(x, z)), z], ...(yaw && { yaw }) })),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
       clumpFit(name, x, z, yaw, scale ?? 1);
@@ -768,7 +772,7 @@ const map = {
       ...P.labels.map(([text, x, z, y]) => (y == null ? label(text, x, z) : label(text, x, z, 'area', y))),
       ...P.sites.map(({ n, name, rect: [x0, z0, x1, z1] }) => label(`${n} ${name}`, (x0 + x1) / 2, (z0 + z1) / 2)),
       ...(P.buildings ?? [])
-        .filter((b) => b.tag ?? b.name)
+        .filter((b) => !b.built && (b.tag ?? b.name))
         .map(({ tag, name, rect: [x0, z0, x1, z1] }) => label(tag ?? name, (x0 + x1) / 2, (z0 + z1) / 2)),
     ]),
   ],

@@ -103,7 +103,7 @@ const ROOMS = {
     ...Array.from({ length: Math.floor((W - 1.4) / 3.4) }, (_, k) => P('long table + benches', 1.9 + k * 3.4, 1.2, 1.4, 2.6)),
     P('serving counter', 0.05, 0.4, 0.6, 2.0),
   ],
-  rec: (W, D) => [P('pool table', 1.2, 1.4, 1.4, 2.5), P('couch', W - 0.95, 1.2, 0.9, 2.0), P('couch', W - 3.1, D - 0.95, 2.0, 0.9), P('TV', W - 0.45, D - 2.2, 0.4, 1.0)],
+  rec: (W, D) => [P('pool table', 1.2, 1.4, 1.4, 2.5), ...(D >= 6 ? [P('couch', W - 0.95, 1.2, 0.9, 2.0), P('couch', W - 3.1, D - 0.95, 2.0, 0.9)] : [P('bench', W - 0.6, 1.0, 0.45, 1.6)]), P('TV', W - 0.45, D - 2.2, 0.4, 1.0)],
   tv: (W, D) => [P('couch', 0.3, D - 0.95, 2.0, 0.9), P('armchair', W - 1.0, D - 2.2, 0.8, 0.8), P('TV', 1.0, 1.4, 1.0, 0.4), P('coffee table', 1.0, D - 2.0, 1.0, 0.6)],
   utility: (W, D) => [P('boiler', 0.1, D - 1.3, 1.2, 1.2, true), P('water heater', 1.5, D - 0.8, 0.7, 0.7, true), P('pipework (wall)', 0.05, 0.9, 0.2, 2.0), P('workbench', W - 0.75, D - 2.0, 0.7, 1.6), P('tool rack (wall)', W - 0.15, 0.9, 0.1, 1.0)],
   linen: (W, D) => [P('shelving', 0.05, 0.9, 0.5, D - 1.0, true), P('shelving', W - 0.55, 0.9, 0.5, D - 1.0, true), P('linen cart', 1.6, D - 1.4, 0.7, 1.1)],
@@ -111,7 +111,7 @@ const ROOMS = {
   flat: (W, D) => [
     P('double bed', 0.05, D - 2.05, 1.4, 2.0), P('nightstand', 1.5, D - 0.5, 0.45, 0.45), P('wardrobe', 0.05, 0.9, 0.6, 1.2, true),
     P('kitchenette', W - 2.45, D - 0.65, 2.4, 0.6), P('fridge', W - 0.7, D - 1.35, 0.65, 0.65, true),
-    ...(W >= 8 ? [P('table + 2 chairs', W - 2.4, 1.2, 1.0, 1.2)] : []), P('couch', W / 2 - 0.2, 0.9, 0.9, 1.9),
+    ...(W >= 8 ? [P('table + 2 chairs', W - 2.4, 1.2, 1.0, 1.2)] : []), ...(W * D >= 30 ? [P('couch', W / 2 - 0.2, 0.9, 0.9, 1.9)] : []),
   ],
   supervisor: (W, D) => [
     P('bed', 0.05, D - 2.05, 1.4, 2.0), P('wardrobe', 0.05, 0.9, 0.6, 1.2, true),
@@ -175,16 +175,16 @@ const B2 = {
         ...alongX('s', B2D, 4.8, [
           ['', 'Bathroom', 'unisex, one person', 0, 2.4, 'bath', 0.75],
           ['2-105', 'double', 'worker-locker ×2', 2.4, 7.2, 'bed:double', 0.4],
-          ['', 'Laundry', 'coat-pockets in the baskets', 7.2, 12, 'laundry', 3.4],
-          ['', 'Stair', '', 12, 14.6, 'stairwell', 0.1, { ...OPEN(2.4), stair: [12.1, 7.8, 14.5, 11.8] }],
-          ['2-106', 'single', 'bedside', 14.6, 19.4, 'bed:single', 0.4],
+          ['', 'Laundry', 'coat-pockets in the baskets', 7.2, 11.4, 'laundry', 2.9],
+          ['', 'Stair', '', 11.4, 15.2, 'stairwell', 0.1, { ...OPEN(3.6), stair: [11.5, 7.8, 15.1, 11.8] }],
+          ['2-106', 'single', 'bedside', 15.2, 19.4, 'bed:single', 0.4],
           ['2-107', 'double', 'worker-locker ×2', 19.4, 24.2, 'bed:double', 3.4],
           ['2-108', '', '', 24.2, 29, 'closed', 0.4],
         ]),
       ],
     },
     {
-      name: 'floor 2 (+3.3 m)',
+      name: 'floor 2 (+3.6 m)',
       halls: [[0, 4.8, 29, 7.2]],
       rooms: [
         ...alongX('n', B2D, 4.8, [
@@ -199,9 +199,9 @@ const B2 = {
         ...alongX('s', B2D, 4.8, [
           ['', "Women's washroom", '', 0, 4, 'washroom', 0.4],
           ['2-207', 'single', 'bedside', 4, 8, 'bed:single', 2.7],
-          ['2-208', '', '', 8, 12, 'closed', 0.4],
-          ['', 'Stair', '', 12, 14.6, 'stairwell', 0.1, { ...OPEN(2.4), stair: [12.1, 7.8, 14.5, 11.8] }],
-          ['2-209', 'single, desk', 'bedside', 14.6, 19.4, 'bed:desk', 3.4],
+          ['2-208', '', '', 8, 11.4, 'closed', 0.4],
+          ['', 'Stair', '', 11.4, 15.2, 'stairwell', 0.1, { ...OPEN(3.6), stair: [11.5, 7.8, 15.1, 11.8] }],
+          ['2-209', 'single, desk', 'bedside', 15.2, 19.4, 'bed:desk', 2.9],
           ['2-210', 'LOCKED flat (2-210 key)', 'locked-flat', 19.4, 29, 'flat', 0.4, { key: true }],
         ]),
       ],
@@ -217,13 +217,18 @@ const B2 = {
 const B3D = 5;
 const wingW = (north, south) => [...alongX('n', B3D, 5, north), ...alongX('s', B3D, 5, south)];
 const wingS = (west, east) => [...alongZ('w', B3D, 18.2, west), ...alongZ('e', B3D, 18.2, east)];
-const B3HALLS = [[0, 5, 20.6, 7.4], [18.2, 7.4, 20.6, 21.2]];
+// the west wing's hall runs through to the corner's outer wall, where the steel stair stands
+const B3HALLS = [[0, 5, 25.6, 7.4], [18.2, 7.4, 20.6, 21.2]];
 const B3 = {
   id: '3', title: 'Block 3 (three floors): the mess and the flats, an L', size: 'an L, 25.6 m by 21.2 m, wings 12.4 m deep; rooms 4.4 x 5 m',
   bbox: [0, 0, 25.6, 21.2],
   shape: [[0, 0], [25.6, 0], [25.6, 21.2], [13.2, 21.2], [13.2, 12.4], [0, 12.4]],
-  outside: [[-1.6, 2.4, -0.2, 10], [15.6, 21.4, 23.2, 22.8]],
-  endDoors: [[-0.1, 5.8, 0.1, 6.6], [19.0, 21.1, 19.8, 21.3]],
+  outside: [[-1.6, 2.4, -0.2, 10], [25.8, 0.8, 27.2, 7.4]],
+  endDoors: [[-0.1, 5.8, 0.1, 6.6], [25.5, 5.8, 25.7, 6.6]],
+  // the corner's steel stair runs north along its wall, away from the south wing
+  endToward: [undefined, -1],
+  // the south wing's end: a door on the ground floor only, no stair
+  groundDoors: [[19.0, 21.1, 19.8, 21.3]],
   fire: [],
   floors: [
     {
@@ -233,7 +238,7 @@ const B3 = {
         ...wingW(
           [
             ['', 'Kitchen', 'kitchen, fridges', 0, 4.4, 'kitchen', 3.1],
-            ['', 'Mess hall', 'galley leftovers; the open fight', 4.4, 15.6, 'mess', 5.6, OPEN(2.4)],
+            ['', 'Mess hall', 'galley leftovers; the open fight', 4.4, 14.4, 'mess', 5.6, OPEN(2.4)],
           ],
           [
             ['', 'Pantry', 'groceries on the shelves', 0, 4.4, 'pantry', 3.3],
@@ -241,10 +246,10 @@ const B3 = {
         ),
         // the front door faces the yard inside the L; the lobby sits across the hall from the stair, offset west
         R('', 'Lobby, front desk, TV', 'the key board (keys), living-room', [4.4, 7.4, 13.2, 12.4], 'receptionTv', { wall: 'n', at: 0.4, w: 2.4, open: true }, { front: 7.6 }),
-        R('', 'Stair', '', [15.6, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 2.4, open: true }, { stair: [15.7, 0.2, 18.1, 4.4] }),
+        R('', 'Stair', '', [14.4, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 3.6, open: true }, { stair: [14.5, 0.2, 18.1, 4.4] }),
         R('', "Men's washroom", '', [18.2, 0, 21.9, 5], 'washroom', { wall: 's', at: 0.3 }),
         R('', "Women's washroom", '', [21.9, 0, 25.6, 5], 'washroom', { wall: 's', at: 2.6 }),
-        R('', 'Rec room', 'living-room', [20.6, 5, 25.6, 12.4], 'rec', { wall: 'w', at: 0.6, w: 1.6, open: true }),
+        R('', 'Rec room', 'living-room', [20.6, 7.4, 25.6, 12.4], 'rec', { wall: 'w', at: 0.6, w: 1.6, open: true }),
         R('3-101', "caretaker's room", 'bedside, toolbox', [13.2, 7.4, 18.2, 12.4], 'bed:desk', { wall: 'n', at: 3.6 }),
         ...wingS(
           [
@@ -259,23 +264,23 @@ const B3 = {
       ],
     },
     {
-      name: 'floor 2 (+3.3 m)',
+      name: 'floor 2 (+3.6 m)',
       halls: B3HALLS,
       rooms: [
         ...wingW(
           [
             ['', "Men's washroom", '', 0, 4.4, 'washroom', 3.0],
             ['3-201', 'single', 'bedside', 4.4, 10, 'bed:single', 0.4],
-            ['3-202', 'double', 'worker-locker ×2', 10, 15.6, 'bed:double', 4.2],
+            ['3-202', 'double', 'worker-locker ×2', 10, 14.4, 'bed:double', 3.1],
           ],
           [
             ['', "Women's washroom", '', 0, 4.4, 'washroom', 0.4],
             ['3-203', 'LOCKED flat (3-203 key)', 'locked-flat', 4.4, 13.2, 'flat', 0.4, { key: true }],
           ],
         ),
-        R('', 'Stair', '', [15.6, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 2.4, open: true }, { stair: [15.7, 0.2, 18.1, 4.4] }),
+        R('', 'Stair', '', [14.4, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 3.6, open: true }, { stair: [14.5, 0.2, 18.1, 4.4] }),
         R('3-205', 'flat', 'home, kitchen', [18.2, 0, 25.6, 5], 'flat', { wall: 's', at: 0.4 }),
-        R('', 'Lounge (open to the hall)', 'living-room; seats and low cover', [20.6, 5, 25.6, 12.4], 'lounge', { wall: 'w', at: 0.3, w: 6.8, open: true }),
+        R('', 'Lounge (open to the hall)', 'living-room; seats and low cover', [20.6, 7.4, 25.6, 12.4], 'lounge', { wall: 'w', at: 0.3, w: 4.4, open: true }),
         CLOSED('3-204', [13.2, 7.4, 18.2, 12.4], { wall: 'n', at: 0.4 }),
         ...wingS(
           [
@@ -290,14 +295,14 @@ const B3 = {
       ],
     },
     {
-      name: 'floor 3 (+6.6 m)',
+      name: 'floor 3 (+7.2 m)',
       halls: B3HALLS,
       rooms: [
         ...wingW(
           [
             ['', 'Washroom', '', 0, 4.4, 'washroom', 3.0],
             ['3-301', 'double', 'worker-locker ×2', 4.4, 10, 'bed:double', 0.4],
-            ['3-302', 'single', 'bedside', 10, 15.6, 'bed:single', 4.2],
+            ['3-302', 'single', 'bedside', 10, 14.4, 'bed:single', 3.1],
           ],
           [
             ['', 'Linen store', 'household on the shelves', 0, 4.4, 'linen', 3.0],
@@ -305,9 +310,9 @@ const B3 = {
             ['3-304', 'single, desk', 'bedside', 8.8, 13.2, 'bed:desk', 3.1],
           ],
         ),
-        R('', 'Stair', '', [15.6, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 2.4, open: true }, { stair: [15.7, 0.2, 18.1, 4.4] }),
+        R('', 'Stair', '', [14.4, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 3.6, open: true }, { stair: [14.5, 0.2, 18.1, 4.4] }),
         R('3-306', "Supervisor's flat", 'private-safe, the dorm ledger', [18.2, 0, 25.6, 5], 'supervisor', { wall: 's', at: 0.4 }),
-        R('3-307', 'LOCKED flat (3-307 key)', 'locked-flat', [20.6, 5, 25.6, 12.4], 'flat', { wall: 'w', at: 1.4 }, { key: true }),
+        R('3-307', 'LOCKED flat (3-307 key)', 'locked-flat', [20.6, 7.4, 25.6, 12.4], 'flat', { wall: 'w', at: 1.4 }, { key: true }),
         // its door is gone, and its east wall has fallen in onto the south wing's hall
         R('3-305', 'squatted, broken through', 'personal-bag', [13.2, 7.4, 18.2, 12.4], 'bed:messy', { wall: 'n', at: 0.4, style: 'missing' }, { links: [[18.1, 9.2, 18.3, 10.8, 17.6, 10.0]] }),
         ...wingS(
@@ -443,7 +448,7 @@ function panel(b, f, ox, oy) {
       : `<rect x="${px(x0) + 1.5}" y="${py(z0) - k}" width="${(x1 - x0) * S - 3}" height="${2 * k}" fill="${FILL.hall}"/>`;
   }
   // hall-end doors, the outside stairs, fire doors across the hall
-  for (const d of b.endDoors) s += R(d, 'fill="#e8842c"');
+  for (const d of [...b.endDoors, ...(b.groundDoors ?? [])]) s += R(d, 'fill="#e8842c"');
   for (const o of b.outside) {
     s += R(o, 'fill="#fff" stroke="#3572b0" stroke-width="2" stroke-dasharray="4 3"');
     const [a, c, d, e] = o, vert = e - c > d - a, cx = px((a + d) / 2), cy = py((c + e) / 2);

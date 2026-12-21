@@ -103,7 +103,7 @@ export default terrainPlan({
     { n: 'M3', name: 'Rail depot', kind: 'major', rect: [496, 104, 566, 164], level: 3, earthworks: 'a rail yard dug into the shelf to meet the line out of the tunnel', ground: 'Cut 5 m into the shelf: walls on three sides, looked down on', landmark: { what: 'Gantry crane over the yard', x: 510, z: 138, h: 24 } },
     { n: 'M4', name: 'Ship and berth', kind: 'major', rect: [506, 290, 568, 404], level: 2, ground: 'A long quay on the open sea, the ship moored off it', landmark: { what: 'Berth crane', x: 560, z: 300, h: 30 } },
     { n: 'M5', name: 'Customs', kind: 'major', rect: [258, 376, 344, 440], level: 2, ground: 'Quay against the dock wall and the coast', landmark: { what: 'Clock tower', x: 276, z: 422, h: 28 } },
-    { n: 'M6', name: 'Dorms', kind: 'major', rect: [70, 374, 148, 424], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', landmark: { what: 'Water tower', x: 130, z: 384, h: 22 } },
+    { n: 'M6', name: 'Dorms', kind: 'major', rect: [64, 372, 148, 434], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', landmark: { what: 'Water tower', x: 130, z: 384, h: 22 } },
     { n: 'M7', name: 'Container depot', kind: 'major', rect: [146, 200, 256, 274], level: 8, ground: 'Level shelf inside the ring of places, the shelf road through its gate; the west\'s industrial stop', landmark: { what: 'Reach stacker or yard gantry', x: 212, z: 268, h: 18 } },
     { n: 'm1', name: 'Rail end', kind: 'minor', rect: [356, 210, 400, 242], level: 3, earthworks: 'the railway\'s bed, a meter over the quay', ground: 'The railway\'s end, its buffer stop, on a bed a meter over the quay' },
     { n: 'm2', name: 'Cable landing station', kind: 'minor', rect: [34, 292, 50, 306], ground: 'On the hillside above the gully\'s cove, where the sea cable comes ashore' },
@@ -113,6 +113,9 @@ export default terrainPlan({
   // placeholder blocks for the places' buildings, rough sizes (a story about 3.5 m): ids
   // become placeholder-<id> in the map, named so a later pass finds and replaces each one;
   // `tag` is the map label (40 characters at most), `name` the sheet's line
+  // The Dorms' two blocks (scripts/harbor-dorms-plan.mjs): where each plan's corner (0, 0) stands, and its turn.
+  // Placed by the user in the editor: both turned 180°, the fronts facing each other across the yard between
+  dorms: [{ block: '3', at: [97.5, 428.5], yaw: 180 }, { block: '2', at: [100.5, 391], yaw: 180 }],
   buildings: [
     { id: 'coast-guard-ops', tag: 'CG operations 28x16, 2 fl', n: 'M1', kind: 'draw', rect: [72, 52, 100, 68], h: 7.5, name: 'Coast guard operations: 28x16, 2 floors (radar and radio room, watch office)' },
     { id: 'coast-guard-crew', tag: 'CG crew block 26x12, 2 fl', n: 'M1', kind: 'draw', rect: [110, 52, 136, 64], h: 7, name: 'Coast guard crew block: 26x12, 2 floors (mess, bunks, first aid)' },
@@ -127,8 +130,11 @@ export default terrainPlan({
     { id: 'berth-office', tag: 'Berth office 10x8', n: 'M4', kind: 'small', rect: [540, 392, 550, 400], h: 4, name: 'Berth office: 10x8' },
     { id: 'customs-house', tag: 'Customs house 36x20, 3 fl', n: 'M5', kind: 'draw', rect: [264, 382, 300, 402], h: 10.5, name: 'Customs house: 36x20, 3 floors (director\'s office)' },
     { id: 'customs-shed', tag: 'Inspection shed 34x22 (cage)', n: 'M5', kind: 'draw', rect: [304, 410, 338, 432], h: 8, name: 'Inspection and bonded shed: 34x22 (seizure cage), bridge to the house' },
-    { id: 'dorm-a', tag: 'Dorm A 34x14, 3 fl', n: 'M6', kind: 'mid', rect: [76, 380, 110, 394], h: 10.5, name: 'Dorm A: 34x14, 3 floors' },
-    { id: 'dorm-b', tag: 'Dorm B 28x14, 2 fl', n: 'M6', kind: 'mid', rect: [116, 402, 144, 416], h: 7, name: 'Dorm B: 28x14, 2 floors' },
+    // the Dorms are built (scripts/harbor-dorms.mjs, from `dorms` above); their outlines keep the
+    // paving and the woods off them (the steel stairs outside stand on the paving)
+    { id: 'dorm-3-west', built: true, n: 'M6', rect: [71.9, 416.1, 97.5, 428.5] },
+    { id: 'dorm-3-south', built: true, n: 'M6', rect: [71.9, 407.3, 84.3, 416.1] },
+    { id: 'dorm-2', built: true, n: 'M6', rect: [71.5, 379, 100.5, 391] },
     { id: 'cable-station', tag: 'Cable station 12x10', n: 'm2', kind: 'small', rect: [36, 294, 48, 304], h: 4, name: 'Cable landing station: 12x10 (server racks)' },
     { id: 'lock-keeper', tag: 'Lock keeper 8x6', n: 'm3', kind: 'small', rect: [442, 416, 450, 422], h: 4, name: 'Lock keeper hut: 8x6' },
     { id: 'depot-warehouse', tag: 'Cross-dock warehouse 26x60', n: 'M7', kind: 'mid', rect: [150, 206, 176, 266], h: 9, name: 'Cross-dock warehouse: 26x60, one hall, loading docks both sides, mezzanine office' },

@@ -1,0 +1,293 @@
+// The next port map's Dorms (HB-2), built from their plan: the bones only (the user's call:
+// layout and frame first, the outsides and the rooms' contents after). Used by gen-harbor.mjs.
+//
+// Every room, hall, doorway and stair comes from scripts/harbor-dorms-plan.mjs (BLOCKS and
+// layoutFloor), so the sheet the user reviews and the building can't drift apart. Each block is
+// built in the plan's frame (x along, z across, origin at its north-west corner on the ground)
+// and placed by the map. What it builds:
+// - Walls (scripts/mapkit/rooms.mjs), floor to ceiling per storey, with every doorway the plan
+//   draws: doors with leaves, open doorways, wide openings, broken walls (no leaf, lower).
+//   Closed rooms and boarded doors are sealed for now (their boards come with the dressing).
+//   Windows in each room's outside walls, one per side; washrooms get a small high light.
+// - The slabs between storeys, holed over the stair, and the roof.
+// - The one stair inside: a U of two flights a storey (up away from the hall, a landing at the
+//   back, back down to the hall), stacked for each storey, in a bay that fits it.
+// - The steel stairs outside, at the halls' ends: a switchback of two lanes against the end
+//   wall, a landing at each upper floor's door and a half landing between.
+// Not yet: rails, furniture, the outside dressing, loot, the locked flats' locks.
+import { BLOCKS, layoutFloor } from './harbor-dorms-plan.mjs';
+import { box, r2, r3 } from './mapkit/nodes.mjs';
+import { roomWalls, union } from './mapkit/rooms.mjs';
+
+export const STOREY = 3.6; // floor to floor
+const CEIL = 3.4; // a storey's ceiling over its floor; the slab above to STOREY
+const LOOK = {
+  inside: '#b7b2a6',
+  outside: '#c2b69c', // Port's Dorms render
+  floor: '#8a8478',
+  roof: '#a3977f',
+  steel: '#5a5d60',
+  wood: '#7a6048',
+  glass: '#3a5566',
+};
+// The locked flats' keys (2-210, 3-203; 3-307's is still to make). Locked only once the loot pass
+// places their keys: a locked door's key must be findable on its map (loot-rules.test.mjs).
+const KEYS = { '2-210': 'dorms-room-210-key', '3-203': 'dorms-room-203-key' };
+const LOCKED = false;
+const T = 0.1; // half a wall
+const FLIGHT = { rise: STOREY / 2, run: 2.8, landing: 1.15, slab: 0.25 };
+
+const ided = (id, node) => ({ id, ...node });
+
+/** A plan's door strip as an opening on its wall line. */
+function lineOf([x0, z0, x1, z1]) {
+  return x1 - x0 >= z1 - z0
+    ? { axis: 'x', c: r2((z0 + z1) / 2), at: r2((x0 + x1) / 2), w: r2(x1 - x0) }
+    : { axis: 'z', c: r2((x0 + x1) / 2), at: r2((z0 + z1) / 2), w: r2(z1 - z0) };
+}
+
+/** Where on a wall line a point sits: inside any of the floor's spaces? */
+const inside = (spaces, x, z) => spaces.some(([a, b, c, d]) => x > a && x < c && z > b && z < d);
+
+/**
+ * The stair bay's U, stacked for `storeys`, in the bay's frame: origin at the middle of its
+ * front (the hall side) on the ground floor, climbing +z. `hw` the bay's inner half width,
+ * `depth` its inner depth. Returns nodes and the stair's footprint (holed in every slab above
+ * the ground) in that frame.
+ */
+function stairU(id, hw, depth, storeys) {
+  const n = [];
+  const fw = hw - 0.075; // a flight beside the divider
+  const [ax, bx] = [-(0.075 + fw / 2), 0.075 + fw / 2];
+  const zf = depth - FLIGHT.run - FLIGHT.landing; // the flights' foot, toward the hall
+  if (zf < 0) throw new Error(`${id}: the bay is ${depth} m deep, the stair needs ${FLIGHT.run + FLIGHT.landing}`);
+  const zm = zf + FLIGHT.run / 2;
+  for (let f = 0; f < storeys - 1; f++) {
+    const y = f * STOREY;
+    n.push({ type: 'stairs', id: `${id}-${f + 1}-up`, color: LOOK.inside, pos: [r2(ax), r2(y), r2(zm)], size: [r2(fw), FLIGHT.rise, FLIGHT.run], thickness: FLIGHT.slab });
+    n.push(ided(`${id}-${f + 1}-landing`, box(-hw, zf + FLIGHT.run, hw, depth, y + FLIGHT.rise - 0.22, y + FLIGHT.rise, LOOK.floor)));
+    n.push({ type: 'stairs', id: `${id}-${f + 1}-back`, color: LOOK.inside, pos: [r2(bx), r2(y + FLIGHT.rise), r2(zm)], yaw: 180, size: [r2(fw), FLIGHT.rise, FLIGHT.run], thickness: FLIGHT.slab });
+    // the divider between the flights; on the top storey it stands a rail higher, over the well
+    const top = f === storeys - 2 ? y + STOREY + 1.0 : y + STOREY;
+    n.push(ided(`${id}-${f + 1}-divider`, box(-0.075, zf, 0.075, zf + FLIGHT.run, y, top, LOOK.inside)));
+  }
+  // closed under the first flight back (nothing to walk into under the stair)
+  n.push(ided(`${id}-under`, box(0.075, zf - 0.1, hw, zf, 0, FLIGHT.rise, LOOK.inside)));
+  // the top floor's guard: the first flight's well, at the bay's front
+  const yt = (storeys - 1) * STOREY;
+  n.push(ided(`${id}-guard`, box(-hw, zf - 0.1, -0.075, zf, yt, yt + CEIL, LOOK.inside)));
+  return { nodes: n, hole: [-hw, zf, hw, depth] };
+}
+
+/**
+ * The steel stair outside, against an end wall, in its frame: origin on the wall's outside face
+ * at the door's middle, +x out from the wall, +z along it. Two lanes (the wall's, the outer),
+ * the door's landing at z −0.8..0.8, the flights beyond it and a half landing past them.
+ */
+function stairOut(id, storeys, pave) {
+  const n = [];
+  const [b0, b1, a1] = [0, 1.2, 2.4]; // lane B (against the wall), lane A (outer)
+  const [d0, d1] = [-0.8, 0.8]; // the door's landing
+  const run = 3;
+  const [h0, h1] = [d1 + run, d1 + run + 1.4]; // the half landing
+  const zm = (d1 + h0) / 2;
+  for (let f = 0; f < storeys - 1; f++) {
+    const y = f * STOREY;
+    // the first flight stands on the paving, solid; the others are slabs over the flights below
+    const y0 = f ? y : pave;
+    n.push({ type: 'stairs', id: `${id}-${f + 1}-a`, color: LOOK.steel, pos: [r2((b1 + a1) / 2), r2(y0), r2(zm)], size: [r2(a1 - b1), r2(y + FLIGHT.rise - y0), run], ...(f && { thickness: FLIGHT.slab }) });
+    n.push(ided(`${id}-${f + 1}-half`, box(b0, h0, a1, h1, y + FLIGHT.rise - 0.2, y + FLIGHT.rise, LOOK.steel)));
+    n.push({ type: 'stairs', id: `${id}-${f + 1}-b`, color: LOOK.steel, pos: [r2((b0 + b1) / 2), r2(y + FLIGHT.rise), r2(zm)], yaw: 180, size: [r2(b1 - b0), FLIGHT.rise, run], thickness: FLIGHT.slab });
+    // the landing at the next floor's door: both lanes where the stair goes on, the wall's at the top
+    const last = f === storeys - 2;
+    n.push(ided(`${id}-${f + 2}-landing`, box(b0, d0, last ? b1 : a1, d1, y + STOREY - 0.2, y + STOREY, LOOK.steel)));
+  }
+  return n;
+}
+
+/** A node reflected across its frame's x axis: z → −z, and a facing θ → 180° − θ (a stair then rises the other way). */
+function mirrorZ(n) {
+  const [x, y, z] = n.pos;
+  const yaw = (180 - (n.yaw ?? 0) + 360) % 360;
+  const out = { ...n, pos: [x, y, r2(-z)] };
+  if (yaw) out.yaw = yaw > 180 ? yaw - 360 : yaw;
+  else delete out.yaw;
+  return out;
+}
+
+/** A node's position (and a stairs node's facing) turned by `yaw` about the origin and moved. */
+function place(nodes, [ox, oz], yaw) {
+  const [s, c] = [Math.sin((yaw * Math.PI) / 180), Math.cos((yaw * Math.PI) / 180)];
+  // local +z maps to world (sin, cos), local +x to (cos, −sin): yawAlongZ's convention
+  return nodes.map((n) => {
+    const [x, y, z] = n.pos;
+    const out = { ...n, pos: [r2(ox + x * c + z * s), r2(y), r2(oz - x * s + z * c)] };
+    const turned = ((n.yaw ?? 0) + yaw + 360) % 360;
+    if (turned) out.yaw = turned > 180 ? turned - 360 : turned;
+    else delete out.yaw;
+    return out;
+  });
+}
+
+/** A footprint rect in a frame, moved to the block's plan coordinates. */
+function placeRect([x0, z0, x1, z1], o, yaw) {
+  const pts = [[x0, z0], [x1, z1]].map(([x, z]) => place([{ pos: [x, 0, z] }], o, yaw)[0].pos);
+  return [Math.min(pts[0][0], pts[1][0]), Math.min(pts[0][2], pts[1][2]), Math.max(pts[0][0], pts[1][0]), Math.max(pts[0][2], pts[1][2])];
+}
+
+/** The outline as rects (the bar's one, the L's two), from its polygon's corners. */
+function outlineRects(b) {
+  const [x0, z0, x1, z1] = b.bbox;
+  if (!b.shape || b.shape.length === 4) return [[x0, z0, x1, z1]];
+  // the L: the full-width wing along the north, the other wing down from it
+  const halls = b.floors[0].halls;
+  const zWing = Math.max(...halls.filter((h) => h[2] - h[0] > h[3] - h[1]).map((h) => h[3])) + 5;
+  const xWing = Math.min(...b.shape.filter(([, z]) => z === z1).map(([x]) => x));
+  return [[x0, z0, x1, zWing], [xWing, zWing, x1, z1]];
+}
+
+/** One block's bones, in its plan frame. */
+export function dormBlock(b, { pave = 0 } = {}) {
+  const id = `dorms-${b.id}`;
+  const n = [];
+  const rooms = [];
+  const openings = [];
+  const storeys = b.floors.length;
+  const out = outlineRects(b);
+  let stair; // the bay, from the ground floor
+  // the steel stairs outside: their frames at the halls' end doors, turned to face out
+  const ends = b.endDoors.map((r, i) => {
+    const o = lineOf(r);
+    const [cx, cz] = o.axis === 'z' ? [o.c, o.at] : [o.at, o.c];
+    const [x0, z0, x1, z1] = b.bbox;
+    // facing out of the wall it's on; flights run along it toward the block's middle
+    const out = o.axis === 'z' ? (Math.abs(cx - x0) < 0.2 ? [-1, 0] : [1, 0]) : Math.abs(cz - z1) < 0.2 ? [0, 1] : [0, -1];
+    const toward = b.endToward?.[i] ?? (o.axis === 'z' ? ((z0 + z1) / 2 > cz ? 1 : -1) : (x0 + x1) / 2 > cx ? 1 : -1);
+    const along = o.axis === 'z' ? [0, toward] : [toward, 0];
+    // the frame's +x is `out`, its +z is `along`: yaw from where +z points, and if that leaves
+    // +x pointing in, flip +z (the stair then runs the other way along the wall)
+    let yaw = (Math.atan2(along[0], along[1]) * 180) / Math.PI;
+    const xw = [Math.cos((yaw * Math.PI) / 180), -Math.sin((yaw * Math.PI) / 180)];
+    if (Math.round(xw[0]) !== out[0] || Math.round(xw[1]) !== out[1]) yaw += 180;
+    const origin = [cx + out[0] * T, cz + out[1] * T];
+    // a run the plan asks for that the flip turned round: the stair is built mirrored along the wall
+    const zw = [Math.sin((yaw * Math.PI) / 180), Math.cos((yaw * Math.PI) / 180)];
+    const mirror = b.endToward?.[i] !== undefined && Math.round(zw[0] * along[0] + zw[1] * along[1]) < 0;
+    return { o, origin, yaw: r2(yaw), mirror };
+  });
+
+  b.floors.forEach((f, k) => {
+    const yb = k * STOREY;
+    const yt = yb + CEIL;
+    // rounded: the plan adds its sizes up (4.8 + 2.4 = 7.1999…), and the wall kit keeps lines apart by exact value
+    const laid = layoutFloor(b, f).map((r) => ({ ...r, rect: r.rect.map(r3), doors: r.doors.map((d) => ({ ...d, rect: d.rect.map(r3) })) }));
+    const halls = f.halls.map((h) => h.map(r3));
+    const spaces = [...laid.map((r) => r.rect), ...halls];
+    for (const r of spaces) rooms.push({ r, yb, yt });
+    const ops = [];
+    const add = (o) => {
+      // a broken wall is listed by both its rooms: once is enough
+      if (ops.some((p) => p.axis === o.axis && Math.abs(p.c - o.c) < 1e-6 && Math.abs(p.at - o.at) < 1e-6 && p.y === o.y)) return;
+      ops.push(o);
+      openings.push(o);
+    };
+    for (const r of laid) {
+      for (const d of r.doors) {
+        if (d.closed) continue; // a closed room's door, a boarded one: sealed for now
+        const o = lineOf(d.rect);
+        if (d.outside) add({ ...o, w: 1.4, y: yb, h: 2.3, door: { color: LOOK.steel, name: `Dorms ${b.id} front door` } });
+        else if (r.kind === 'stairwell') add({ ...o, w: r2(o.w - 0.02), y: yb, h: CEIL }); // the bay's whole front
+        else if (d.style === 'broken') add({ ...o, w: r2(Math.max(o.w, 1.2)), y: yb, h: 2.0 });
+        else if (d.open || d.style === 'missing') add({ ...o, w: r2(Math.max(o.w, 1.0)), y: yb, h: d.open ? 2.4 : 2.1 });
+        else
+          add({
+            ...o,
+            w: r2(Math.max(o.w, 0.9)),
+            y: yb,
+            h: 2.1,
+            door: { color: LOOK.wood, name: `Dorms ${r.num || r.name}`, ...(LOCKED && KEYS[r.num] && { key: KEYS[r.num] }) },
+          });
+      }
+      if (r.kind === 'stairwell' && k === 0) stair = r;
+    }
+    // where two halls meet (the L's corner) they are one hall: no wall between them
+    for (const [i, h] of halls.entries())
+      for (const g of halls.slice(i + 1)) {
+        const [x0, z0, x1, z1] = [Math.max(h[0], g[0]), Math.max(h[1], g[1]), Math.min(h[2], g[2]), Math.min(h[3], g[3])];
+        if (x1 - x0 > 0.5 && Math.abs(z1 - z0) < 1e-6) add({ axis: 'x', c: z0, at: r2((x0 + x1) / 2), w: r2(x1 - x0 - 0.24), y: yb, h: CEIL });
+        if (z1 - z0 > 0.5 && Math.abs(x1 - x0) < 1e-6) add({ axis: 'z', c: x0, at: r2((z0 + z1) / 2), w: r2(z1 - z0 - 0.24), y: yb, h: CEIL });
+      }
+    // the halls' end doors, onto the steel stairs (on the ground, out under their landings)
+    for (const e of ends) add({ ...e.o, w: 1.2, y: yb, h: 2.2, door: { color: LOOK.steel, name: `Dorms ${b.id} hall end` } });
+    // a hall end with no stair: a door on the ground floor only
+    if (k === 0) for (const r of b.groundDoors ?? []) add({ ...lineOf(r), w: 1.2, y: yb, h: 2.2, door: { color: LOOK.steel, name: `Dorms ${b.id} side door` } });
+
+    // Windows: each room's outside walls, one in the widest stretch its openings leave
+    for (const r of laid) {
+      if (r.kind === 'stairwell') continue;
+      const [x0, z0, x1, z1] = r.rect;
+      const sides = [
+        ['x', z0, x0, x1, (x0 + x1) / 2, z0 - 0.3],
+        ['x', z1, x0, x1, (x0 + x1) / 2, z1 + 0.3],
+        ['z', x0, z0, z1, x0 - 0.3, (z0 + z1) / 2],
+        ['z', x1, z0, z1, x1 + 0.3, (z0 + z1) / 2],
+      ];
+      for (const [axis, c, a, bb, px, pz] of sides) {
+        if (inside(spaces, px, pz)) continue;
+        let free = [[a + 0.5, bb - 0.5]];
+        const cut = ([s0, s1]) =>
+          (free = free.flatMap(([u, v]) => [[u, Math.min(v, s0)], [Math.max(u, s1), v]].filter(([p, q]) => q - p > 0)));
+        for (const p of ops) if (p.axis === axis && Math.abs(p.c - c) < 1e-6) cut([p.at - p.w / 2 - 0.4, p.at + p.w / 2 + 0.4]);
+        // not behind a steel stair
+        for (const e of ends) {
+          const fp = placeRect(e.mirror ? [0, -5.4, 2.4, 1.2] : [0, -1.2, 2.4, 5.4], e.origin, e.yaw);
+          if (axis === 'x' && fp[1] <= c + 0.2 && fp[3] >= c - 0.2) cut([fp[0], fp[2]]);
+          if (axis === 'z' && fp[0] <= c + 0.2 && fp[2] >= c - 0.2) cut([fp[1], fp[3]]);
+        }
+        const [u, v] = free.sort((p, q) => q[1] - q[0] - (p[1] - p[0]))[0] ?? [0, 0];
+        if (v - u < 1.2) continue;
+        const bath = r.kind === 'bath' || r.kind === 'washroom';
+        const at = r2((u + v) / 2);
+        const w = r2(Math.min(r.closed ? 1.2 : 1.6, v - u - 0.2));
+        openings.push(
+          bath
+            ? { axis, c, at, w: Math.min(w, 0.8), y: yb + 1.8, h: 0.5, glass: LOOK.glass }
+            : { axis, c, at, w, y: yb + 0.9, h: 1.3, glass: LOOK.glass },
+        );
+      }
+    }
+  });
+
+  n.push(...roomWalls({ rooms, openings, inside: LOOK.inside, outside: LOOK.outside, floor: LOOK.floor }));
+
+  // The inside stair, in its bay: the bay's front is the side on the hall
+  const [sx0, sz0, sx1, sz1] = stair.rect;
+  const hallSouth = b.floors[0].halls.some((h) => h[1] >= sz1 - 1e-6 && h[0] < sx1 && h[2] > sx0);
+  const [front, yaw, depth, hw] = hallSouth
+    ? [[(sx0 + sx1) / 2, sz1 - T], 180, sz1 - sz0 - 2 * T, (sx1 - sx0) / 2 - T]
+    : [[(sx0 + sx1) / 2, sz0 + T], 0, sz1 - sz0 - 2 * T, (sx1 - sx0) / 2 - T];
+  const u = stairU(`${id}-stair`, hw, depth, storeys);
+  n.push(...place(u.nodes, front, yaw));
+  const hole = placeRect(u.hole, front, yaw);
+
+  // The slabs between storeys (out to the walls' outside faces), holed over the stair; the roof
+  const grown = out.map(([x0, z0, x1, z1]) => [x0 - T, z0 - T, x1 + T, z1 + T]);
+  for (let k = 1; k < storeys; k++)
+    n.push(...union(grown, [hole], k * STOREY - (STOREY - CEIL), k * STOREY, LOOK.floor).map((s, j) => ided(`${id}-floor-${k + 1}-${j + 1}`, s)));
+  const top = (storeys - 1) * STOREY + CEIL;
+  n.push(...union(out.map(([x0, z0, x1, z1]) => [x0 - 0.3, z0 - 0.3, x1 + 0.3, z1 + 0.3]), [], top, top + 0.3, LOOK.roof).map((s, j) => ided(`${id}-roof-${j + 1}`, s)));
+
+  // The steel stairs outside
+  ends.forEach((e, k) => {
+    const parts = stairOut(`${id}-steel-${k + 1}`, storeys, pave);
+    n.push(...place(e.mirror ? parts.map(mirrorZ) : parts, e.origin, e.yaw));
+  });
+  return n;
+}
+
+/** Both blocks' footprints, stairs outside included, in each block's plan frame. */
+export function dormFootprints(b) {
+  return outlineRects(b);
+}
+
+export const DORM_BLOCKS = BLOCKS;

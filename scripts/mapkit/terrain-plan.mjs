@@ -251,6 +251,7 @@ export function terrainPlan(spec) {
     grades,
     sites,
     rails: spec.rails ?? [],
+    dorms: spec.dorms ?? [],
     tunnels: spec.tunnels ?? [],
     tracks: spec.tracks ?? [],
     boxes: spec.boxes ?? [],
