@@ -80,6 +80,35 @@ describe('what the board records', () => {
     ]);
   });
 
+  it('keeps a raid’s NetMarks that are well-formed, for raid-lag.mjs', async () => {
+    const { env, ana } = await setUp();
+    const started = await ana.ok('POST', '/raids', { raid: 'port' });
+    await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
+      how: 'killed',
+      gear: started.profile.gear,
+      seconds: 60,
+      kills: 0,
+      net: {
+        dropped: 5,
+        held: 60,
+        merged: 0,
+        marks: [
+          { at: 900, kind: 'stall', ticks: 40, amount: 12 },
+          { at: 950, kind: 'pull', ticks: 9, amount: 1.23456 },
+          { at: 960, kind: 'warp', ticks: 1, amount: 1 },
+          { at: -1, kind: 'jump', ticks: 1, amount: 3 },
+          'nonsense',
+        ],
+      },
+    });
+    const row = await env.DB.prepare("SELECT json_extract(result, '$.net.marks') AS m FROM raids")
+      .first<{ m: string }>();
+    expect(JSON.parse(row!.m)).toEqual([
+      { at: 900, kind: 'stall', ticks: 40, amount: 12 },
+      { at: 950, kind: 'pull', ticks: 9, amount: 1.23 },
+    ]);
+  });
+
   it('drops a raid’s perf that is out of bounds, and keeps the raid', async () => {
     const { ana, get } = await setUp();
     const started = await ana.ok('POST', '/raids', { raid: 'port' });

@@ -14,6 +14,9 @@ import {
   type PlayerInput,
   type RaidPerf,
   type RaidNetDevice,
+  type NetMark,
+  type NetMarkKind,
+  NET_MARKS_KEPT,
   type RaidWelcome,
   type ToPlayer,
   type SimEvent,
@@ -70,6 +73,12 @@ const EASE_WITHIN = 2;
 const EASE = 0.8;
 /** A correction smaller than this (meters) isn't counted (RaidNet): no one feels it. */
 const FELT = 0.05;
+/** Frames with no tick from the raid server, in a row, that are marked (NetMark quiet): 200 ms. */
+const QUIET_MARKED = 6;
+/** A gap between this phone's own ticks longer than this is marked (NetMark freeze), in ms. */
+const FREEZE_MS = 200;
+/** Corrections or trims this few ticks apart are one run (one NetMark). */
+const RUN_GAP = 5;
 
 export class CoopGuest {
   private readonly ticks: Extract<ToGuest, { t: 'tick' }>[] = [];
@@ -87,7 +96,22 @@ export class CoopGuest {
   /** How far you're drawn from where you are, easing a correction in. */
   readonly ease = { x: 0, y: 0, z: 0 };
   /** Rubber-banding so far, for the admin board (RaidNet): sent with the raid's perf. */
-  readonly net: RaidNetDevice = { corrections: 0, pulled: 0, snaps: 0 };
+  readonly net: RaidNetDevice & { marks: NetMark[] } = {
+    corrections: 0,
+    pulled: 0,
+    snaps: 0,
+    marks: [],
+  };
+  /** Counts NetMarks made or grown, so the raid's perf goes sooner when there's news. */
+  marksChanged = 0;
+  /** Ticks heard from the raid server, and as of the last of your ticks. */
+  private heard = 0;
+  private heardBefore = 0;
+  /** Your ticks in a row with none heard, and the tick that began on. */
+  private quietFor = 0;
+  private quietAt = 0;
+  /** When your last tick ran (performance.now), for freezes. */
+  private lastTickMs = 0;
   /** Why the connection went, once it has. */
   private gone: string | null = null;
   /** A whole new view from the raid server, back after a loss (C15), not taken in yet. */
@@ -135,7 +159,10 @@ export class CoopGuest {
           m.state.events = [];
           m.state.noises ??= [];
           resolve(m);
-        } else if (m.t === 'tick') this.ticks.push(m);
+        } else if (m.t === 'tick') {
+          this.ticks.push(m);
+          this.heard++;
+        }
         else if (m.t === 'over') this.gone = m.why;
       });
       link.onClose = (why) => {
@@ -169,8 +196,12 @@ export class CoopGuest {
     const z = me.z;
     if (this.own) restoreOwn(me, this.own);
     this.takeTicks(sim, me.id);
+    if (this.own) this.markGaps(sim.tick);
     while (this.ahead.length && this.ahead[0]!.seed! <= this.used) this.ahead.shift();
-    if (this.ahead.length > AHEAD_TICKS) this.ahead.splice(0, this.ahead.length - AHEAD_TICKS);
+    if (this.ahead.length > AHEAD_TICKS) {
+      this.markRun('trim', sim.tick, this.ahead.length - AHEAD_TICKS);
+      this.ahead.splice(0, this.ahead.length - AHEAD_TICKS);
+    }
 
     if (me.health.dead || !sim.entities.includes(me)) {
       // Dead, you're out of the raid: a lost connection ends it here, with no dialing back in.
@@ -189,7 +220,10 @@ export class CoopGuest {
     if (off > FELT) {
       this.net.corrections++;
       this.net.pulled += off;
-      if (off > EASE_WITHIN) this.net.snaps++;
+      if (off > EASE_WITHIN) {
+        this.net.snaps++;
+        this.mark({ at: sim.tick, kind: 'jump', ticks: 1, amount: off });
+      } else this.markRun('pull', sim.tick, off);
     }
     ease.x += x - me.x;
     ease.y += y - me.y;
@@ -205,6 +239,45 @@ export class CoopGuest {
       this.shown.add(input.seed);
       sim.events.push(...shots);
     }
+  }
+
+  /** Marks a freeze of this phone's own ticks, and a quiet spell with no tick heard. */
+  private markGaps(tick: number): void {
+    const ms = performance.now();
+    if (this.lastTickMs && ms - this.lastTickMs > FREEZE_MS)
+      this.mark({ at: tick, kind: 'freeze', ticks: 1, amount: ms - this.lastTickMs });
+    this.lastTickMs = ms;
+    const heard = this.heard - this.heardBefore;
+    this.heardBefore = this.heard;
+    if (heard === 0) {
+      if (this.quietFor++ === 0) this.quietAt = tick;
+      return;
+    }
+    if (this.quietFor >= QUIET_MARKED)
+      this.mark({ at: this.quietAt, kind: 'quiet', ticks: this.quietFor, amount: heard });
+    this.quietFor = 0;
+  }
+
+  /** Grows the latest mark of this kind if it ended within RUN_GAP ticks, or starts one. */
+  private markRun(kind: NetMarkKind, tick: number, amount: number): void {
+    const { marks } = this.net;
+    for (let i = marks.length - 1; i >= 0 && i >= marks.length - 4; i--) {
+      const m = marks[i]!;
+      if (m.kind !== kind) continue;
+      if (m.at + m.ticks + RUN_GAP < tick) break;
+      m.ticks = tick - m.at + 1;
+      m.amount += amount;
+      this.marksChanged++;
+      return;
+    }
+    this.mark({ at: tick, kind, ticks: 1, amount });
+  }
+
+  private mark(m: NetMark): void {
+    const { marks } = this.net;
+    marks.push(m);
+    if (marks.length > NET_MARKS_KEPT) marks.shift();
+    this.marksChanged++;
   }
 
   /** Applies the host's ticks due now, in order; the state's events are all of theirs. */
@@ -238,14 +311,19 @@ export class CoopGuest {
     this.ahead.length = 0;
     this.own = null;
     this.used = 0;
+    // Away is the loss itself, not a freeze or a quiet spell.
+    this.lastTickMs = 0;
+    this.quietFor = 0;
   }
 
   /** Starts listening for ticks: call once the copy is set up. */
   start(): void {
     this.link.listen((data) => {
       const m = JSON.parse(data) as ToGuest;
-      if (m.t === 'tick') this.ticks.push(m);
-      else if (m.t === 'over') this.gone ??= m.why;
+      if (m.t === 'tick') {
+        this.ticks.push(m);
+        this.heard++;
+      } else if (m.t === 'over') this.gone ??= m.why;
       else if (m.t === 'welcome') {
         // Back after a loss: what came before it is from a view that's gone.
         this.ticks.length = 0;

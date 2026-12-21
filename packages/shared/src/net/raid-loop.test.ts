@@ -477,6 +477,46 @@ describe('what the raid server takes from a player (C16)', () => {
     expect(seat.net.dropped).toBe(27);
   });
 
+  it('marks when a stall began and how long it ran, kept in the result even mid-stall', () => {
+    const { r } = begun();
+    let seed = 0;
+    const send = () => {
+      seed++;
+      const i = [];
+      for (let k = Math.max(1, seed - 3); k <= seed; k++) i.push(input(k, { moveY: 1 }));
+      r.receive('a', { t: 'input', i });
+    };
+    for (let t = 0; t < 30; t++) {
+      send();
+      r.tick();
+    }
+    // Everyday jitter (a tick with no input) isn't marked.
+    r.tick();
+    send();
+    r.tick();
+    // A stall of 20 ticks: its 20 inputs never come, and the next message carries 3 of them.
+    const began = r.sim.tick;
+    for (let t = 0; t < 20; t++) r.tick();
+    seed += 20;
+    for (let t = 0; t < 10; t++) {
+      send();
+      r.tick();
+    }
+    // Then another stall, and dying in it.
+    const second = r.sim.tick;
+    for (let t = 0; t < 8; t++) r.tick();
+    r.receive('a', { t: 'giveUp' });
+    r.tick();
+    const [result] = r.takeResults();
+    const [first, last, ...more] = result!.end.net!.marks!;
+    expect(first).toEqual({ at: began, kind: 'stall', ticks: 20, amount: 17 });
+    // From when the inputs it had waiting ran out, to the death.
+    expect(last).toMatchObject({ kind: 'stall', amount: 0 });
+    expect(last!.at).toBeGreaterThanOrEqual(second);
+    expect(last!.at + last!.ticks).toBe(r.sim.tick);
+    expect(more).toEqual([]);
+  });
+
   it("judges a shot no further back than the player's usual delay", () => {
     const { r, you } = begun();
     for (let n = 1; n <= 40; n++) {

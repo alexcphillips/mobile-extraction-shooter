@@ -1,8 +1,8 @@
 {
   "formatVersion": 14,
   "id": "elite-headset",
-  "name": "Overwatch headset",
-  "shortName": "Overwatch",
+  "name": "Vigil headset",
+  "shortName": "Vigil",
   "type": "headset",
   "size": [2, 1],
   "value": 26000,

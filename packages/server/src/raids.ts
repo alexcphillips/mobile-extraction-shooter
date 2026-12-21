@@ -23,6 +23,10 @@ import {
   type EndRaidRequest,
   type RaidPerf,
   type RaidNet,
+  type NetMark,
+  type NetMarkKind,
+  NET_MARKS_KEPT,
+  NET_MARK_KINDS,
   type ProfileResponse,
   type RaidKillXp,
   type ApiErrorCode,
@@ -150,7 +154,31 @@ function parseNet(raw: unknown): RaidNet | undefined {
     net.snaps = snaps;
     net.pulled = Math.round(pulled * 10) / 10;
   }
+  const marks = parseMarks(raw.marks);
+  if (marks.length) net.marks = marks;
   return net;
+}
+
+/** A result's NetMarks: those well-formed, both sides' worth at most; never refused. */
+function parseMarks(raw: unknown): NetMark[] {
+  if (!Array.isArray(raw)) return [];
+  const kinds = new Set<string>(NET_MARK_KINDS);
+  const out: NetMark[] = [];
+  for (const m of raw.slice(-2 * NET_MARKS_KEPT)) {
+    if (!isObject(m)) continue;
+    const { at, kind, ticks, amount } = m;
+    const ok = (n: unknown): n is number =>
+      typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1e7;
+    if (!ok(at) || !ok(ticks) || !ok(amount) || typeof kind !== 'string' || !kinds.has(kind))
+      continue;
+    out.push({
+      at: Math.round(at),
+      kind: kind as NetMarkKind,
+      ticks: Math.round(ticks),
+      amount: Math.round(amount * 100) / 100,
+    });
+  }
+  return out;
 }
 
 function parseEnd(raw: unknown): EndRaidRequest | string {

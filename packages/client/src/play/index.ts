@@ -293,6 +293,11 @@ const DEG = Math.PI / 180;
 /** How often a raid on the raid server is sent how it runs here (RaidPerf), for the admin board. */
 const PERF_EVERY_MS = 30_000;
 /**
+ * Sooner than that when there are new NetMarks, no more often than this: the raid server makes
+ * the result the tick you die, so what reached it by then is what's kept.
+ */
+const PERF_MARKS_MS = 2_000;
+/**
  * The view's jump per shot at a middling stability (jumpAt's 1×), in degrees: up, and the
  * most either way sideways. Display only, like the gun's kick: the reticle stays where shots go.
  */
@@ -375,14 +380,24 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     status('');
     // Its result is the raid server's (C16), with how the raid ran here, sent now and then.
     const server = guest;
+    let sentAt = performance.now();
+    let marksSent = 0;
     const sendPerf = setInterval(() => {
       if (server.lost) return clearInterval(sendPerf);
+      const news = server.marksChanged !== marksSent;
+      if (!news && performance.now() - sentAt < PERF_EVERY_MS) return;
       const perf = frames.result();
-      if (perf) {
-        const net = { ...server.net, pulled: Math.round(server.net.pulled * 10) / 10 };
-        server.perf({ ...perf, device: deviceKind(), graphics: settings.current.graphics, net });
-      }
-    }, PERF_EVERY_MS);
+      if (!perf) return;
+      sentAt = performance.now();
+      marksSent = server.marksChanged;
+      const round = (n: number): number => Math.round(n * 100) / 100;
+      const net = {
+        ...server.net,
+        pulled: round(server.net.pulled),
+        marks: server.net.marks.map((m) => ({ ...m, amount: round(m.amount) })),
+      };
+      server.perf({ ...perf, device: deviceKind(), graphics: settings.current.graphics, net });
+    }, PERF_MARKS_MS);
   }
   const tutorialMode = options.tutorial ?? null;
   const raid = options.test?.raid ?? loadRaid(options.raid);

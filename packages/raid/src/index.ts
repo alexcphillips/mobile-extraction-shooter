@@ -66,6 +66,8 @@ export default {
 const TICK_MS = 1000 / 30;
 /** The most ticks one timer callback runs, catching up. */
 const MOST_PER_CALLBACK = 4;
+/** Ticks behind real time, at a callback, that are marked (NetMark late): 4 is 133 ms. */
+const LATE_MARKED = 4;
 /** How long the raid waits for those expected to join, from the first (ms). */
 const JOIN_MS = 15_000;
 /** How long it holds the start for players to load the map (ms). */
@@ -371,6 +373,8 @@ export class RaidRoom extends DurableObject<Env> {
   private due(): void {
     const owed = Math.floor((Date.now() - this.started) / TICK_MS) - this.ticks;
     const n = Math.min(owed, MOST_PER_CALLBACK);
+    // Behind enough to feel (a stall that's the raid server's own): marked for raid-lag.mjs.
+    if (owed >= LATE_MARKED) this.loop?.late(owed, Math.max(0, owed - MOST_PER_CALLBACK));
     for (let i = 0; i < n && this.loop; i++) this.tick();
     if (owed > MOST_PER_CALLBACK) this.ticks += owed - MOST_PER_CALLBACK;
   }

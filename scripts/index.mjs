@@ -111,7 +111,7 @@ const GROUPS = [
       /^(raid-bench|raid-spike)\//.test(f) ||
       /^(raid-assets|deploy|dev-server|bundle-content)\.mjs$/.test(f),
   ],
-  ['Admin', (f) => /^(admin|wipe-accounts)\.mjs$/.test(f)],
+  ['Admin', (f) => /^(admin|wipe-accounts|raid-lag)\.mjs$/.test(f)],
   ['Map kit (modules the generators share)', (f) => f.startsWith('mapkit/')],
   ['UI kit', (f) => f.startsWith('uikit/')],
   ['Prefab and building helpers', (f) => /^(guard-booth)\.mjs$/.test(f)],

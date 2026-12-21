@@ -223,7 +223,37 @@ export interface RaidNet extends Partial<RaidNetDevice> {
   held: number;
   /** Inputs merged into others, more coming in one tick than it moves a player for. */
   merged: number;
+  /**
+   * When it happened (scripts/raid-lag.mjs --raid): the raid server's marks and the phone's
+   * (RaidNetDevice's), together in order of tick. Missing means none were kept.
+   */
+  marks?: NetMark[];
 }
+
+/** The most NetMarks each side keeps for a raid: the latest, so a death's are there. */
+export const NET_MARKS_KEPT = 60;
+
+/**
+ * A moment the connection faltered, on the raid's own clock, so it can be set beside a death.
+ * - stall (raid server): no input came from the phone for `ticks`; `amount` inputs never came.
+ * - late (raid server): its own ticks ran `ticks` behind real time; `amount` it never ran.
+ * - reset (raid server): it came back from a checkpoint; `ticks` were lost since it.
+ * - quiet (phone): no tick came from the raid server for `ticks` frames; then `amount` at once.
+ * - pull (phone): put right on `ticks` ticks in a row (each under 2 m), `amount` meters in all.
+ * - jump (phone): put right too far to ease in, `amount` meters.
+ * - trim (phone): so far ahead of the raid server it cut `amount` inputs it had shown.
+ * - freeze (phone): its own ticks stopped for `amount` ms (a hitch, or the app put away).
+ */
+export interface NetMark {
+  /** The raid's tick it began on (seconds = at / TICK_RATE, as RaidResult's seconds). */
+  at: number;
+  kind: NetMarkKind;
+  ticks: number;
+  amount: number;
+}
+
+export const NET_MARK_KINDS = ['stall', 'late', 'reset', 'quiet', 'pull', 'jump', 'trim', 'freeze'] as const;
+export type NetMarkKind = (typeof NET_MARK_KINDS)[number];
 
 /** The phone's half of RaidNet (play/coop.ts), sent with RaidPerf. */
 export interface RaidNetDevice {
@@ -232,6 +262,8 @@ export interface RaidNetDevice {
   pulled: number;
   /** Of those, the ones too far to ease in, which jumped. */
   snaps: number;
+  /** The phone's NetMarks (quiet, pull, jump, trim, freeze), the latest NET_MARKS_KEPT. */
+  marks?: NetMark[];
 }
 
 /** POST /api/errors: an error caught on the player's device. */

@@ -40,7 +40,7 @@ import { moveOnce, step } from '../sim/step';
 import { spawnRequested, startEnemies } from '../sim/waves';
 import { TICK_RATE } from '../tick';
 import { Cushion } from './cushion';
-import type { EndRaidRequest, RaidPerf } from '../protocol';
+import { NET_MARKS_KEPT, type EndRaidRequest, type NetMark, type RaidPerf } from '../protocol';
 import { cleanInput, limitTurn } from './clean-input';
 import { mergeInputs } from './inputs';
 import { newTally, raidResult, type Tally } from './raid-result';
@@ -164,6 +164,15 @@ const MOST_WAITING = 90;
  */
 const SILENT_TICKS = 15;
 
+/** A gap in a player's inputs this many ticks or longer is marked (NetMark stall): 100 ms. */
+const STALL_MARKED = 3;
+
+/** Adds a NetMark, keeping the latest NET_MARKS_KEPT. */
+function mark(marks: NetMark[], m: NetMark): void {
+  marks.push(m);
+  if (marks.length > NET_MARKS_KEPT) marks.shift();
+}
+
 /**
  * The most movement steps a player takes in one tick: one per input taken, so bunched
  * inputs move them as far as their phone showed (step's moveOnce). The cushion takes two
@@ -246,6 +255,11 @@ interface Seat {
   fresh: boolean;
   /** Rubber-banding: the raid server's half of RaidNet (inputs dropped, ticks held, merged). */
   net: { dropped: number; held: number; merged: number };
+  /** When the connection faltered (NetMark), the latest NET_MARKS_KEPT; not checkpointed. */
+  marks: NetMark[];
+  /** The tick their inputs stopped coming on, and how many had been dropped by then. */
+  stallFrom: number | null;
+  stallDropped: number;
   /** Their recent delays, round and round, and how many of each (for the median). */
   lags: Uint8Array;
   lagAt: number;
@@ -365,6 +379,8 @@ export class RaidLoop {
         done: s.done ?? false,
       });
       seat.goneAt = sim.tick;
+      // What was lost: from the checkpoint to now isn't known here, so 0 (raid-lag.mjs).
+      seat.marks.push({ at: sim.tick, kind: 'reset', ticks: 0, amount: 0 });
       loop.seats.set(s.joiner.account, seat);
       if (character) loop.byId.set(character.id, seat);
     }
@@ -394,6 +410,9 @@ export class RaidLoop {
       tokens: INPUT_BURST,
       fresh: true,
       net: { dropped: 0, held: 0, merged: 0 },
+      marks: [],
+      stallFrom: null,
+      stallDropped: 0,
       lags: new Uint8Array(LAG_WINDOW),
       lagAt: 0,
       lagCount: new Uint16Array(REWIND_TICKS + 1),
@@ -646,6 +665,7 @@ export class RaidLoop {
       const now = s.queue.splice(0, s.cushion.take(s.queue.length));
       let merged = mergeInputs(now, s.last);
       if (now.length) {
+        if (s.stallFrom !== null) this.endStall(s);
         s.silent = 0;
         s.used = now[now.length - 1]!.seed ?? s.used;
         s.net.merged += Math.max(0, now.length - STEPS_PER_TICK);
@@ -655,14 +675,20 @@ export class RaidLoop {
           const i = now[k]!;
           moveOnce(sim, c, { ...i, yaw: limitTurn(c.yaw, i.yaw) }, this.world);
         }
-      } else if (merged && ++s.silent > SILENT_TICKS) {
-        merged = { ...merged, moveX: 0, moveY: 0, sprint: false, fire: false, aim: false };
-        merged.investigate = false;
-        merged.looting = null;
-        merged.switch = null;
       } else if (merged) {
-        held.add(c.id);
-        s.net.held++;
+        if (s.stallFrom === null) {
+          s.stallFrom = sim.tick;
+          s.stallDropped = s.net.dropped;
+        }
+        if (++s.silent > SILENT_TICKS) {
+          merged = { ...merged, moveX: 0, moveY: 0, sprint: false, fire: false, aim: false };
+          merged.investigate = false;
+          merged.looting = null;
+          merged.switch = null;
+        } else {
+          held.add(c.id);
+          s.net.held++;
+        }
       }
       if (merged) {
         // Turned no faster than a flick allows, from where they face now.
@@ -791,8 +817,29 @@ export class RaidLoop {
     if (s.perf) end.perf = perf as RaidPerf;
     // The API honors it only on the dev server (raids.ts).
     if (s.joiner.cheats?.keepGear) end.keepGear = true;
-    end.net = { ...s.net, ...(device ?? {}) };
+    // Dying mid-stall is the case the marks are for: kept as far as it got.
+    if (s.stallFrom !== null) this.endStall(s);
+    const { marks: phone, ...counts } = device ?? {};
+    const marks = [...s.marks, ...(Array.isArray(phone) ? phone : [])].sort((a, b) => a.at - b.at);
+    end.net = { ...s.net, ...counts, ...(marks.length ? { marks } : {}) };
     this.results.push({ account: s.joiner.account, raid: s.joiner.raid, end });
+  }
+
+  /** Their inputs are back (or their raid is over): the stall is marked if it was long enough. */
+  private endStall(s: Seat): void {
+    const ticks = this.sim.tick - s.stallFrom!;
+    if (ticks >= STALL_MARKED)
+      mark(s.marks, { at: s.stallFrom!, kind: 'stall', ticks, amount: s.net.dropped - s.stallDropped });
+    s.stallFrom = null;
+  }
+
+  /**
+   * The raid server's own ticks ran `behind` real time, and `skipped` of them were never run:
+   * marked for everyone in it, as everyone felt it.
+   */
+  late(behind: number, skipped: number): void {
+    for (const s of this.seats.values())
+      if (!s.done) mark(s.marks, { at: this.sim.tick, kind: 'late', ticks: behind, amount: skipped });
   }
 
   /**
