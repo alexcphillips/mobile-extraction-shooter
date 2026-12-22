@@ -131,14 +131,14 @@ describe('item editor', () => {
   });
 
   it('finds what an edit breaks elsewhere in content/', () => {
-    // An attachment lists the gun it fits; a loadout puts a suppressor on the PMCs' rifle.
+    // An attachment lists the gun it fits; a loadout puts a suppressor on a PMC style's rifle.
     const noMags = edited('akm', (d) => {
       setSlots(d, ['optic', 'muzzle', 'grip', 'stock']);
       delete d.feed; // loaded round by round: no magazine of its own (ID-10)
     });
     expect(itemContentProblem(noMags)).toMatch(/mag-762x39/);
     const noMuzzle = edited('akm', (d) => setSlots(d, ['optic', 'magazine', 'grip', 'stock']));
-    expect(itemContentProblem(noMuzzle)).toMatch(/loadouts\/pmc-kit.*suppressor/);
+    expect(itemContentProblem(noMuzzle)).toMatch(/loadouts\/pmc-standard-kit.*suppressor/);
     // The tutorial's front door needs a key item.
     const notAKey = edited('front-door-key', (d) => {
       d.type = 'loot';
@@ -164,7 +164,7 @@ describe('item editor', () => {
       ]),
     );
     expect(itemUses('akm', items)).toEqual(
-      expect.arrayContaining(['scope-4x fits it', 'loadout pmc-kit']),
+      expect.arrayContaining(['scope-4x fits it', 'loadout pmc-standard-kit']),
     );
     expect(itemUses('m416', items)).toEqual(
       expect.arrayContaining(['scope-4x fits it', 'starting kit new-player']),

@@ -12,7 +12,10 @@ export const stop = (pos, wait = 4, radius = 1.5) => ({ pos, wait, radius });
 /** The yaw that faces from [x, y, z] to [x, z]. */
 export const yawTo = ([x, , z], [tx, tz]) => r2((Math.atan2(-(tx - x), -(tz - z)) * 180) / Math.PI);
 
-/** A point of interest at each of a sector's spawns: loot, searched within `radius` m. */
+/**
+ * A point of interest at each of a sector's spawns: loot, searched within `radius` m; a
+ * sector with `major` makes major stops (routes push to them later in the raid).
+ */
 export const sectorPois = (sectors, radius = 10) =>
   sectors.flatMap((s) =>
     s.spawns.map((pos, k) => ({
@@ -22,6 +25,7 @@ export const sectorPois = (sectors, radius = 10) =>
       kind: 'loot',
       radius,
       area: s.area,
+      ...(s.major && { major: true }),
     })),
   );
 

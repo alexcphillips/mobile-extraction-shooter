@@ -39,12 +39,14 @@ import {
   type EntityId,
   type Gear,
   type InventoryAction,
+  type Item,
   type ItemDb,
   type LootContainer,
   type PlayerInput,
   type RaidContent,
   type SimState,
 } from '@mes/shared';
+import { playerKit } from './player-kit';
 
 type Spawn = Extract<CompiledMarker, { type: 'playerSpawn' }>;
 
@@ -61,6 +63,14 @@ export const BOT = {
   aimStart: 0.06,
   aimFloor: 0.008,
   aimSettle: 2.5,
+  /**
+   * How much of its own recoil it pulls down and against, as a decent player does (the
+   * sim's AI pulls all of it: AI.recoilControl). Without it every burst climbed off its
+   * target, and bots hit 6% of their shots to scavs' 17%.
+   */
+  recoilControl: 0.8,
+  /** Holds fire until its sights are this far up (Character.aim), not firing from the hip. */
+  aimedFrom: 0.9,
   /** Fires in bursts: held this many ticks of every `burstOf`. */
   burstOn: 6,
   burstOf: 12,
@@ -71,8 +81,8 @@ export const BOT = {
   /** Treats itself out of a fight below this share of HP, or bleeding. */
   healBelow: 0.7,
   /** Stops looting at a raid time in this range (s), or once it carries this value. */
-  lootFor: [300, 720] as const,
-  lootValue: [40000, 120000] as const,
+  lootFor: [600, 1080] as const,
+  lootValue: [100000, 300000] as const,
   /** Containers counted toward the goal: detour weight of the way on to the extraction. */
   onTheWay: 0.6,
   /**
@@ -82,10 +92,32 @@ export const BOT = {
   searchFor: 25,
   reachFor: 12,
   reachPace: 2.5,
-  /** Moves refused in a row that mean its bag is full. */
+  /**
+   * Its bag is full after this many moves refused in a row with its rig and backpack this
+   * full: a move is refused for more than room (a long gun, a slot it can't use), so the
+   * refusals alone left bots walking out with empty bags.
+   */
   full: 6,
-  /** One inventory move every this many ticks (a player drags one item at a time). */
-  moveEvery: 12,
+  fullShare: 0.8,
+  /** Containers it tries to find a way to before it gives up looting for the raid. */
+  lootTries: 24,
+  /**
+   * One inventory move every this many ticks: a player looks an item over and drags one at
+   * a time, so a bag fills over minutes, not seconds.
+   */
+  moveEvery: 45,
+  /** Seconds at a container before the first move: opening it and looking it over. */
+  lookFor: 2,
+  /**
+   * With its bag full, drops what it carries that's worth least a cell for a find worth at
+   * least this many times as much a cell, as a player makes room, rather than leaving.
+   */
+  swapFor: 1.3,
+  /**
+   * Doesn't head out before this raid time (s), whatever it carries: leaving sooner is a
+   * run-through (XP.runThrough), which takes found-in-raid from what it brings out.
+   */
+  notBefore: 270,
   /** Sprints toward a goal more than this far (m), out of a fight. */
   sprintOver: 25,
 } as const;
@@ -103,6 +135,20 @@ export interface RaidReport {
   pvpSight: Record<string, number>;
   /** Where players fought: [x, z] of each end of every hit a player gave or took. */
   fights: [number, number][];
+  /**
+   * Every death in the raid, AI against AI too: [raid time (s), x, z, killer, victim], each
+   * 'player' or an AI type ('none' for no killer), for when and where fights happen.
+   */
+  deaths: [number, number, number, string, string][];
+  /**
+   * Every 10 s, each living AI PMC: [raid time (s), x, z, squad id], for where squads go
+   * over a raid and when they come together.
+   */
+  pmcTrack: [number, number, number, number][];
+  /** Shots fired and hits landed (damage events), by 'player' or AI type. */
+  accuracy: Record<string, { shots: number; hits: number }>;
+  /** Each player's death, in more detail, for how they die (killed by whom, from how far, seen or not). */
+  playerDeaths: PlayerDeath[];
   /** By AI type: how many were in the raid, killed players, died (and to players). */
   ai: Record<string, { in: number; kills: number; deaths: number; byPlayers: number }>;
   /**
@@ -110,6 +156,29 @@ export interface RaidReport {
    * came in and when it died or the raid ended, how many ended over 90% full, and of how many.
    */
   bags: Record<string, { n: number; start: number; end: number; full: number }>;
+}
+
+export interface PlayerDeath {
+  t: number;
+  spawn: string;
+  x: number;
+  y: number;
+  z: number;
+  /** 'player', an AI type, or 'none'. */
+  killer: string;
+  /** Meters from its killer when it died; null if no killer. */
+  dist: number | null;
+  /** Whether it had its killer in sight (as its target) at any time before dying. */
+  saw: boolean;
+  /** Seconds from the first hit it took in this fight to its death. */
+  fightSecs: number;
+  /** Hits taken in this fight, and hits it landed on its killer. */
+  hitsTaken: number;
+  /** How many shot it in this fight. */
+  attackers: number;
+  hitsGiven: number;
+  /** What it was doing: 'loot' (at or going to a container), 'extract', 'fight', 'heal'. */
+  doing: string;
 }
 
 export interface PlayerRow {
@@ -123,6 +192,8 @@ export interface PlayerRow {
   cause: string | null;
   kills: number;
   pvpKills: number;
+  /** Why it stopped looting: its time or value was up, its bag full, or no container it could reach near enough. */
+  why: 'time' | 'value' | 'full' | 'nothing' | null;
 }
 
 export interface RaidOptions {
@@ -189,6 +260,8 @@ class Bot {
   readonly path: number[] = [];
   at = 0;
   goal: Goal | null = null;
+  /** Why it stopped looting, once it has (PlayerRow.why). */
+  why: PlayerRow['why'] = null;
   /** The tick it set its goal, and how many ticks it gives itself to reach a container. */
   since = 0;
   reachBy = 0;
@@ -196,6 +269,21 @@ class Bot {
   readonly done = new Set<string>();
   /** Items it tried to take (taken or refused). */
   readonly tried = new WeakSet<object>();
+  /** The last item it tried to take, and its worth a cell, for making room if refused. */
+  lastTry: { item: object; perCell: number } | null = null;
+  /** The container it's at, and the tick it got there. */
+  lookingAt: string | null = null;
+  lookFrom = 0;
+  /** Everyone it has had as a target this raid, by id. */
+  readonly seen = new Set<number>();
+  /** The fight it's in: the tick of the first hit it took, hits taken, hits given by target id. */
+  hitFirst = -1e9;
+  hitLast = -1e9;
+  hitsTaken = 0;
+  readonly attackers = new Set<number>();
+  readonly hitsGiven = new Map<number, number>();
+  /** A refused find it would make room for. */
+  wantRoom: { item: object; perCell: number } | null = null;
   /** Moves refused in a row: its bag is full. */
   refused = 0;
   lootUntil: number;
@@ -252,14 +340,16 @@ export function botRaid(
     m = { ...map, markers: [...map.markers, extra] };
   }
   const spawns = m.markers.filter((x): x is Spawn => x.type === 'playerSpawn');
-  const count = opts.players ?? spawns.length;
+  // --players 0: one idle observer, as the raid starts its AI only with someone in it; it
+  // stands at its spawn and never shoots, and the raid runs its full time.
+  const watch = opts.players === 0;
+  const count = watch ? 1 : (opts.players ?? spawns.length);
   const loop = new RaidLoop(content, m, navBytes, opts.seconds, opts.seed);
   const { sim, world, nav } = loop;
   const items = content.items;
   const rng = { v: opts.seed * 2654435761 };
-  // Each bot's kit: the PMC kit, as raid-bench's players carry.
-  const kit = content.loadouts.get('pmc-kit');
-  if (!kit) throw new Error('no pmc-kit loadout');
+  // Each bot's kit: the fixed player kit, the same on both sides of a --compare.
+  const kit = playerKit(items);
   const scratch = createState(opts.seed);
   const kitWorld = new CollisionWorld(m.world);
   for (let i = 0; i < count; i++) {
@@ -289,7 +379,7 @@ export function botRaid(
   const bots: Bot[] = [];
   for (const [account, w] of welcomes) {
     const c = sim.entities.find((e) => e.id === w.you)!;
-    bots.push(new Bot(c, account, w.spawn, { v: (rng.v ^ c.id * 7919) >>> 0 }));
+    bots.push(new Bot(c, account, w.spawn, { v: (rng.v ^ (c.id * 7919)) >>> 0 }));
   }
   const botOf = new Map<EntityId, Bot>(bots.map((b) => [b.c.id, b]));
 
@@ -301,6 +391,10 @@ export function botRaid(
     firstHit: null,
     pvpSight: {},
     fights: [],
+    deaths: [],
+    playerDeaths: [],
+    accuracy: {},
+    pmcTrack: [],
     ai: {},
     bags: {},
   };
@@ -325,7 +419,11 @@ export function botRaid(
   };
 
   const end = opts.seconds * TICK_RATE + 2 * TICK_RATE;
-  while (sim.tick < end && loop.anyoneIn) {
+  while (sim.tick < end && (loop.anyoneIn || watch)) {
+    if (sim.tick % (10 * TICK_RATE) === 0)
+      for (const e of sim.entities)
+        if (e.ai && !e.health.dead && e.look?.type === 'pmc' && e.ai.squad !== undefined)
+          report.pmcTrack.push([sim.tick / TICK_RATE, e.x, e.z, e.ai.squad]);
     for (const e of sim.entities)
       if (e.ai && !aiSeen.has(e.id)) {
         aiSeen.add(e.id);
@@ -334,13 +432,26 @@ export function botRaid(
       }
     for (const b of bots) {
       if (b.c.health.dead || !sim.entities.includes(b.c)) continue;
-      const input = think(b, sim, world, nav, items, bots, report);
+      const input = watch ? idle() : think(b, sim, world, nav, items, bots, report);
       input.seed = b.seed++;
       input.seen = sim.tick;
       loop.receive(b.account, { t: 'input', i: [input] });
     }
     loop.tick();
+    const kindOf = (id: EntityId): string | null => {
+      if (botOf.has(id)) return 'player';
+      const ch = sim.entities.find((x) => x.id === id);
+      return ch?.ai ? (ch.look?.type ?? 'ai') : null;
+    };
     for (const e of sim.events) {
+      if (e.type === 'shot') {
+        const k = kindOf(e.by);
+        if (k) (report.accuracy[k] ??= { shots: 0, hits: 0 }).shots++;
+      }
+      if (e.type === 'damage' && e.by && e.by !== e.target && e.cause === 'shot') {
+        const k = kindOf(e.by);
+        if (k) (report.accuracy[k] ??= { shots: 0, hits: 0 }).hits++;
+      }
       if (e.type === 'damage') {
         lastCause.set(e.target, e.cause);
         const victim = botOf.get(e.target);
@@ -352,19 +463,70 @@ export function botRaid(
           if (t) report.fights.push([t.x, t.z]);
           if (s && s !== t) report.fights.push([s.x, s.z]);
         }
+        if (victim) {
+          // a new fight after 10 s without a hit
+          if (sim.tick - victim.hitLast > 10 * TICK_RATE) {
+            victim.hitFirst = sim.tick;
+            victim.hitsTaken = 0;
+            victim.attackers.clear();
+          }
+          if (e.by && e.by !== e.target) victim.attackers.add(e.by);
+          victim.hitLast = sim.tick;
+          victim.hitsTaken++;
+        }
+        if (shooter && e.target !== e.by)
+          shooter.hitsGiven.set(e.target, (shooter.hitsGiven.get(e.target) ?? 0) + 1);
         if (victim && !shooter && e.by) {
           const s = sim.entities.find((x) => x.id === e.by);
           if (s) victim.hitFrom = { x: s.x, z: s.z, until: sim.tick + 2 * TICK_RATE };
         }
       } else if (e.type === 'inventory') {
         const b = botOf.get(e.by);
-        if (b) b.refused = e.ok ? 0 : b.refused + 1;
+        if (b) {
+          b.refused = e.ok ? 0 : b.refused + 1;
+          if (!e.ok && b.lastTry) b.wantRoom = b.lastTry;
+          b.lastTry = null;
+        }
       } else if (e.type === 'death') {
         const victim = botOf.get(e.target);
         const killer = botOf.get(e.by);
         const killerChar = sim.entities.find((x) => x.id === e.by);
         const victimChar = sim.entities.find((x) => x.id === e.target);
         const killerType = killerChar?.ai ? (killerChar.look?.type ?? 'ai') : null;
+        const who = (bot: unknown, ch: typeof killerChar) =>
+          bot ? 'player' : ch?.ai ? (ch.look?.type ?? 'ai') : 'none';
+        if (victim && victimChar) {
+          const kc = e.by !== e.target ? killerChar : undefined;
+          report.playerDeaths.push({
+            t: sim.tick / TICK_RATE,
+            spawn: victim.spawn,
+            x: victimChar.x,
+            y: victimChar.y,
+            z: victimChar.z,
+            killer: kc ? who(killer, kc) : 'none',
+            dist: kc
+              ? Math.hypot(kc.x - victimChar.x, kc.y - victimChar.y, kc.z - victimChar.z)
+              : null,
+            saw: kc ? victim.seen.has(kc.id) : false,
+            fightSecs: (sim.tick - victim.hitFirst) / TICK_RATE,
+            hitsTaken: victim.hitsTaken,
+            attackers: victim.attackers.size,
+            hitsGiven: kc ? (victim.hitsGiven.get(kc.id) ?? 0) : 0,
+            doing: victimChar.using
+              ? 'heal'
+              : victim.target && sim.tick - victim.lastSeen < 3 * TICK_RATE
+                ? 'fight'
+                : (victim.goal?.kind ?? 'none'),
+          });
+        }
+        if (victimChar)
+          report.deaths.push([
+            sim.tick / TICK_RATE,
+            victimChar.x,
+            victimChar.z,
+            e.by !== e.target ? who(killer, killerChar) : 'none',
+            who(victim, victimChar),
+          ]);
         if (killer && e.by !== e.target) {
           const t = tallies.get(killer.account)!;
           t.kills++;
@@ -407,6 +569,7 @@ export function botRaid(
       cause: r?.end.how === 'killed' ? t.cause : null,
       kills: t.kills,
       pvpKills: t.pvpKills,
+      why: b.why,
     });
   }
   return report;
@@ -475,13 +638,17 @@ function think(
   // Loot, or go.
   if (!b.goal || b.goal.kind === 'loot') {
     const value = carried(items, c.gear);
-    const stop =
-      sim.tick >= b.lootUntil || value >= b.lootValue || b.refused >= BOT.full;
-    if (stop) setExtract(b, sim, nav);
-    else if (!b.goal) setLoot(b, sim, world, nav);
+    const full = b.refused >= BOT.full && bagFill(items, c.gear) >= BOT.fullShare;
+    const early = sim.tick < BOT.notBefore * TICK_RATE;
+    const stop = sim.tick >= b.lootUntil || (!early && (value >= b.lootValue || full));
+    if (stop) {
+      b.why ??= full ? 'full' : value >= b.lootValue ? 'value' : 'time';
+      setExtract(b, sim, nav);
+    } else if (!b.goal) setLoot(b, sim, world, nav);
   }
   if (!b.goal) {
     // Nothing left to loot on the way: go.
+    b.why ??= 'nothing';
     setExtract(b, sim, nav);
     if (!b.goal) return inp;
   }
@@ -554,6 +721,7 @@ function look(
   report.firstSight ??= sim.tick / TICK_RATE;
   if (best !== b.target) {
     b.target = best;
+    b.seen.add(best.id);
     b.seenAt = sim.tick;
     b.shotAt = sim.tick + between(b.rng, BOT.reaction) * TICK_RATE;
     b.aimX = (rand(b.rng) * 2 - 1) * BOT.aimStart;
@@ -576,12 +744,15 @@ function fight(b: Bot, sim: SimState, inp: PlayerInput): void {
   const d = Math.hypot(tx - c.x, tz - c.z);
   const tracked = (sim.tick - b.seenAt) / TICK_RATE;
   const err = Math.max(BOT.aimFloor / BOT.aimStart, Math.exp(-BOT.aimSettle * tracked));
-  inp.yaw = yawTo(c, tx, tz) + b.aimX * err;
-  inp.pitch = Math.atan2(ty - eyeHeight(c), Math.max(d, 0.5)) + b.aimY * err;
+  inp.yaw = yawTo(c, tx, tz) + b.aimX * err - c.recoilYaw * BOT.recoilControl;
+  inp.pitch =
+    Math.atan2(ty - eyeHeight(c), Math.max(d, 0.5)) +
+    b.aimY * err -
+    c.recoilPitch * BOT.recoilControl;
   inp.aim = true;
   // A little side to side, as a player strafes while shooting.
   inp.moveX = Math.sin((sim.tick + c.id * 31) / 18) * 0.6;
-  if (visible && !t.health.dead && sim.tick >= b.shotAt)
+  if (visible && !t.health.dead && sim.tick >= b.shotAt && c.aim >= BOT.aimedFrom)
     inp.fire = (sim.tick + c.id) % BOT.burstOf < BOT.burstOn;
   if (t.health.dead) b.target = null;
 }
@@ -602,7 +773,7 @@ function setLoot(b: Bot, sim: SimState, world: CollisionWorld, nav: NavGrid): vo
     ranked.push([near + BOT.onTheWay * on, l]);
   }
   ranked.sort((a, z) => a[0] - z[0]);
-  for (const [, l] of ranked.slice(0, 6)) {
+  for (const [, l] of ranked.slice(0, BOT.lootTries)) {
     const spot = lootSpot(c, l, world, nav);
     if (!spot) {
       b.done.add(l.id);
@@ -752,7 +923,13 @@ function walk(b: Bot, sim: SimState, world: CollisionWorld, nav: NavGrid, inp: P
 }
 
 /** A closed door the line from c to (x, z) crosses, within a player's reach; −1 if none. */
-function doorAhead(sim: SimState, world: CollisionWorld, c: Character, x: number, z: number): number {
+function doorAhead(
+  sim: SimState,
+  world: CollisionWorld,
+  c: Character,
+  x: number,
+  z: number,
+): number {
   for (let i = 0; i < sim.doors.length; i++) {
     const s = sim.doors[i]!;
     if (s.open || s.locked) continue;
@@ -783,6 +960,29 @@ function loot(b: Bot, sim: SimState, items: ItemDb, l: LootContainer, inp: Playe
   inp.yaw = yawTo(c, l.x, l.z);
   inp.looting = `c:${l.id}`;
   const owner = { kind: 'container' as const, id: l.id };
+  if (b.lookingAt !== l.id) {
+    b.lookingAt = l.id;
+    b.lookFrom = sim.tick;
+  }
+  if (sim.tick - b.lookFrom < BOT.lookFor * TICK_RATE) return;
+  // Refused for room: make some if what it carries is worth enough less, else let it lie.
+  if (b.wantRoom && (sim.tick + c.id) % BOT.moveEvery === 0) {
+    const want = b.wantRoom;
+    b.wantRoom = null;
+    const worst = cheapestCarried(c, items);
+    if (worst && want.perCell >= worst.perCell * BOT.swapFor) {
+      inp.inventory = [
+        {
+          type: 'move',
+          from: { owner: { kind: 'self' }, grid: worst.grid, index: worst.index, item: worst.id },
+          to: { owner: { kind: 'ground' } },
+        },
+      ];
+      b.tried.delete(want.item);
+      b.refused = 0;
+      return;
+    }
+  }
   let pick = -1;
   let pv = -1;
   let hidden = 0;
@@ -801,6 +1001,7 @@ function loot(b: Bot, sim: SimState, items: ItemDb, l: LootContainer, inp: Playe
   if (pick >= 0 && (sim.tick + c.id) % BOT.moveEvery === 0) {
     const g = l.grid.items[pick]!;
     b.tried.add(g.item);
+    b.lastTry = { item: g.item, perCell: pv / cells(items, g.item) };
     const action: InventoryAction = {
       type: 'quick',
       from: { owner, grid: 'loot', index: pick, item: g.item.item },
@@ -808,7 +1009,7 @@ function loot(b: Bot, sim: SimState, items: ItemDb, l: LootContainer, inp: Playe
     };
     inp.inventory = [action];
   }
-  if ((pick < 0 && hidden === 0) || sim.tick - b.since > BOT.searchFor * TICK_RATE) {
+  if ((pick < 0 && hidden === 0) || sim.tick - b.lookFrom > BOT.searchFor * TICK_RATE) {
     b.done.add(l.id);
     b.goal = null;
   }
@@ -816,6 +1017,25 @@ function loot(b: Bot, sim: SimState, items: ItemDb, l: LootContainer, inp: Playe
 
 const itemValue = (items: ItemDb, item: { item: string; count: number }): number =>
   (items.get(item.item)?.value ?? 0) * item.count;
+
+const cells = (items: ItemDb, item: Item): number =>
+  Math.max(1, itemWidth(items, item, false) * itemHeight(items, item, false));
+
+/** What it found in this raid and carries in its rig or backpack that's worth least a cell. */
+function cheapestCarried(
+  c: Character,
+  items: ItemDb,
+): { grid: 'rig' | 'backpack'; index: number; id: string; perCell: number } | null {
+  let best: { grid: 'rig' | 'backpack'; index: number; id: string; perCell: number } | null = null;
+  for (const grid of ['rig', 'backpack'] as const) {
+    c.gear[grid]?.grid?.items.forEach((g, index) => {
+      if (g.item.brought) return;
+      const perCell = itemValue(items, g.item) / cells(items, g.item);
+      if (!best || perCell < best.perCell) best = { grid, index, id: g.item.item, perCell };
+    });
+  }
+  return best;
+}
 
 /** What it picked up in this raid is worth: everything on it it didn't bring in. */
 /** The share of a character's rig and backpack cells that items take up. */
@@ -825,7 +1045,8 @@ function bagFill(items: ItemDb, gear: Gear): number {
   for (const g of [gear.rig?.grid, gear.backpack?.grid]) {
     if (!g) continue;
     cells += g.w * g.h;
-    for (const i of g.items) used += itemWidth(items, i.item, false) * itemHeight(items, i.item, false);
+    for (const i of g.items)
+      used += itemWidth(items, i.item, false) * itemHeight(items, i.item, false);
   }
   return cells ? used / cells : 0;
 }

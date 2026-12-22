@@ -322,9 +322,13 @@ export const PLACES = [
  * the street's line: no wall in a new player's face (the user's call).
  */
 export const GATES = [
-  { id: 'north-gate', at: [197, 0], spawn: [178, 11] },
+  // east at North Street's end, and north farther along the band from its gate (between
+  // West Avenue and Mill Street, so its party and the west's don't share West Avenue), so no
+  // spawn has a head start on a major place and the southeast reaches the museum first
+  // (loot-spread.mjs's spawn checks; bot raids for the north and west)
+  { id: 'north-gate', at: [197, 0], spawn: [150, 11] },
   { id: 'west-gate', at: [0, 167], spawn: [11, 148] },
-  { id: 'east-gate', at: [W, 203], spawn: [W - 11, 184] },
+  { id: 'east-gate', at: [W, 75], spawn: [W - 11, 94] },
   { id: 'southwest-gate', at: [44, D], spawn: [62, D - 11] },
   { id: 'southeast-gate', at: [300, D], spawn: [296, D - 11] },
 ];
@@ -358,7 +362,7 @@ export const BREAKERS = [
   [270, 11, 'z'],
   [11, 70, 'x'],
   [11, 250, 'x'],
-  [W - 11, 80, 'x'],
+  [W - 11, 180, 'x'], // the east band, where the east spawn's cover was
   [W - 11, 280, 'x'],
   [130, D - 11, 'z'],
   [220, D - 11, 'z'],

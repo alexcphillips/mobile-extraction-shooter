@@ -1,0 +1,124 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-shower",
+  "name": "Dorm shower stall",
+  "tags": ["home"],
+  "colors": {
+    "porcelain": "#d6d3ca",
+    "porcelain-dark": "#b9b6ad",
+    "chrome": "#9aa0a0",
+    "dark": "#2b2d2d",
+    "tile": "#a3b3ae",
+    "grout": "#7d8b87",
+    "curtain": "#8d9a8f"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.95, 0.06, 0.95],
+      "color": "porcelain"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, -0.465],
+      "size": [0.91, 2, 0.02],
+      "color": "tile"
+    },
+    {
+      "type": "box",
+      "pos": [-0.465, 0.06, 0],
+      "size": [0.02, 2, 0.95],
+      "color": "tile"
+    },
+    {
+      "type": "box",
+      "pos": [0.465, 0.06, 0],
+      "size": [0.02, 2, 0.95],
+      "color": "tile"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.06, 0],
+      "radius": 0.04,
+      "height": 0.003,
+      "sides": 8,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.495, 0.44],
+      "radius": 0.012,
+      "height": 0.91,
+      "sides": 8,
+      "color": "chrome",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0.3, 0.44],
+      "size": [0.44, 1.64, 0.04],
+      "color": "curtain",
+      "collide": false,
+      "bulge": [0, 0, 0, 0, 0.03, 0.03]
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.2, 1.2, -0.443],
+      "radius": 0.012,
+      "height": 0.8,
+      "sides": 8,
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 1.98, -0.415],
+      "size": [0.025, 0.025, 0.06],
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 1.95, -0.37],
+      "size": [0.1, 0.03, 0.08],
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.2, 1.19, -0.445],
+      "radius": 0.04,
+      "height": 0.02,
+      "sides": 8,
+      "color": "chrome",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.56, -0.455],
+      "size": [0.91, 0.006, 0.004],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.06, -0.455],
+      "size": [0.91, 0.006, 0.004],
+      "color": "grout",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.56, -0.455],
+      "size": [0.91, 0.006, 0.004],
+      "color": "grout",
+      "collide": false
+    }
+  ]
+}

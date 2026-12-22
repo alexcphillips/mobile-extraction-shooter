@@ -13,11 +13,15 @@ const U = 3.75;
 const U3 = 7.35;
 const V = -3.85;
 
-/** The places' scav sectors: spawns (the sector's spots) and the patrol through them. */
+/**
+ * The places' scav sectors: spawns (the sector's spots) and the patrol through them. The
+ * major places (calder.md → Major places) make major stops: PMC routes push to them late.
+ */
 export const SECTORS = [
   {
     id: 'hotel',
     area: 'center',
+    major: true,
     chance: 1,
     spawns: [
       [187, F, 98],
@@ -35,6 +39,7 @@ export const SECTORS = [
   {
     id: 'office',
     area: 'south',
+    major: true,
     chance: 1,
     spawns: [
       [157, F, 205],
@@ -52,6 +57,7 @@ export const SECTORS = [
   {
     id: 'bank',
     area: 'west',
+    major: true,
     chance: 1,
     spawns: [
       [109, F, 158],
@@ -68,6 +74,7 @@ export const SECTORS = [
   {
     id: 'market',
     area: 'east',
+    major: true,
     chance: 1,
     spawns: [
       [250, F, 102],
@@ -84,6 +91,7 @@ export const SECTORS = [
   {
     id: 'checkpoint', // the guarded lane: a group
     area: 'center',
+    major: true,
     chance: 1,
     spawns: [
       [133, F, 116],
@@ -217,11 +225,10 @@ const ROAMS = [
   ],
 ];
 
-/** PMC squads: one to each unused player spawn, and a couple late in the raid. */
+/** PMC squads: one to each unused player spawn, all in from the start. */
 export const CALDER_PMCS = {
   count: [4, 6],
   squads: 4,
-  late: { squads: 3, from: 300, every: 180, floor: 2 },
 };
 /** Each scav slot fills at most this many times a raid. */
 export const CALDER_SCAV_PER_SLOT = 3;

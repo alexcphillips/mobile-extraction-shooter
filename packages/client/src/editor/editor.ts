@@ -138,7 +138,6 @@ export const QUICK: readonly Placeable[] = ['floor', 'slab', 'water'];
 /** What the marker tool places (session 17): the gameplay nodes. */
 export type MarkerKind =
   | 'playerSpawn'
-  | 'pmcSpawn'
   | 'enemySpawn'
   | 'patrol'
   | 'lootContainer'
@@ -149,7 +148,6 @@ export type MarkerKind =
   | 'door';
 export const MARKERS: Readonly<Record<MarkerKind, string>> = {
   playerSpawn: 'player spawn',
-  pmcSpawn: 'PMC spawn',
   enemySpawn: 'enemy spawn',
   patrol: 'patrol',
   lootContainer: 'loot container',
@@ -162,7 +160,6 @@ export const MARKERS: Readonly<Record<MarkerKind, string>> = {
 /** The markers the marker tool offers, in its list's order. */
 export const MARKER_LIST: readonly MarkerKind[] = [
   'playerSpawn',
-  'pmcSpawn',
   'enemySpawn',
   'patrol',
   'lootContainer',
@@ -2675,8 +2672,6 @@ function newMarker(kind: MarkerKind, pos: Vec3, taken: Set<string>, color: strin
   switch (kind) {
     case 'playerSpawn':
       return { type: 'playerSpawn', id: uniqueId('spawn', taken), pos };
-    case 'pmcSpawn':
-      return { type: 'pmcSpawn', id: uniqueId('pmc-spawn', taken), pos };
     case 'enemySpawn':
       return {
         type: 'enemySpawn',

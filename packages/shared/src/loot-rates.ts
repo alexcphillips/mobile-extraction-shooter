@@ -24,12 +24,33 @@ export function tablePicks(t: LootTableDef, items: ItemDb): [string, number, num
   ]);
 }
 
-/** One loot container or loose spot and the tables it rolls, as [table, rolls per raid]. */
+/**
+ * One loot container or loose spot and the tables it rolls, as [table, rolls per raid].
+ * `present` is the chance it's in the raid at all (a container's `oneOf` copy, a spot's
+ * chance and one-of group); `empty`, a container's only, the chance it opens with nothing in
+ * it when it is there. Counting containers by `present` gives the ones a raid holds, not every
+ * copy that could be picked.
+ */
 export interface MarkerRolls {
   marker: CompiledMarker;
   where: 'cont' | 'loose';
   rolls: [string, number][];
+  present: number;
+  empty?: number;
 }
+
+/** The mean of x^n over the whole numbers n in [lo, hi], each as likely. */
+const meanPow = (x: number, [lo, hi]: readonly [number, number]): number => {
+  let s = 0;
+  for (let n = lo; n <= hi; n++) s += x ** n;
+  return s / (hi - lo + 1);
+};
+
+/** The chance one pick from a table comes up empty (its own empty weight). */
+const tableEmpty = (t: LootTableDef): number => {
+  const tot = t.items.reduce((s, e) => s + e.weight, t.empty ?? 0);
+  return tot > 0 ? (t.empty ?? 0) / tot : 1;
+};
 
 /** Every loot container and loose spot on a map with the tables it rolls per raid, on average. */
 export function markerRolls(
@@ -62,23 +83,34 @@ export function markerRolls(
     if (m.type === 'lootContainer') {
       const mix = containerMix(m, kinds, blends, tables);
       const rolls: [string, number][] = [];
+      const there = oneOfShare(m);
+      let empty = 1;
       if (mix) {
         const opts = Object.entries(mix.tables);
         const sum = opts.reduce((s, [, w]) => s + w, 0);
-        const there = oneOfShare(m);
         const all = sum + (mix.empty ?? 0);
-        if (!mix.each)
+        if (!mix.each) {
           for (const [t, w] of opts) rolls.push([t, ((there * w) / all) * mean(table(t).rolls)]);
-        else {
+          // one pick for the whole container (a table or nothing), then that table's rolls
+          empty = all > 0 ? (mix.empty ?? 0) / all : 1;
+          for (const [t, w] of opts)
+            empty += (w / all) * meanPow(tableEmpty(table(t)), table(t).rolls);
+        } else if (opts.length) {
           // with `each`: the mix's rolls, or those of a table picked without the empty weight,
           // then a pick per item
           const n = mix.rolls
             ? mean(mix.rolls)
             : opts.reduce((s, [t, w]) => s + (w / sum) * mean(table(t).rolls), 0);
           for (const [t, w] of opts) rolls.push([t, (there * n * w) / all]);
+          // a pick per item: nothing, or a table whose own pick comes up empty
+          let nothing = (mix.empty ?? 0) / all;
+          for (const [t, w] of opts) nothing += (w / all) * tableEmpty(table(t));
+          empty = mix.rolls
+            ? meanPow(nothing, mix.rolls)
+            : opts.reduce((s, [t, w]) => s + (w / sum) * meanPow(nothing, table(t).rolls), 0);
         }
       }
-      out.push({ marker: m, where: 'cont', rolls });
+      out.push({ marker: m, where: 'cont', rolls, present: there, empty });
     } else if (m.type === 'lootSpawn') {
       let p = m.chance ?? 1;
       if (m.oneOf !== undefined) {
@@ -88,7 +120,12 @@ export function markerRolls(
       const mix = spotMix(m, blends);
       const opts = Object.entries(mix.tables);
       const all = opts.reduce((s, [, w]) => s + w, 0) + (mix.empty ?? 0);
-      out.push({ marker: m, where: 'loose', rolls: opts.map(([t, w]) => [t, (p * w) / all]) });
+      out.push({
+        marker: m,
+        where: 'loose',
+        rolls: opts.map(([t, w]) => [t, (p * w) / all]),
+        present: p,
+      });
     }
   }
   return out;

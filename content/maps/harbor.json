@@ -6391,6 +6391,502 @@
       "yaw": 180,
       "nodes": [
         {
+          "id": "dorms-2-1-2-104-sealed-1",
+          "type": "box",
+          "pos": [20.485, 0, 17.16],
+          "size": [0.03, 2.14, 0.08],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-2",
+          "type": "box",
+          "pos": [20.485, 0, 18.14],
+          "size": [0.03, 2.14, 0.08],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-3",
+          "type": "box",
+          "pos": [20.485, 2.1, 17.65],
+          "size": [0.03, 0.06, 1.06],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-4",
+          "type": "box",
+          "pos": [20.49, 0.01, 17.65],
+          "size": [0.02, 2.08, 0.9],
+          "color": "#6e5844",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-5",
+          "type": "box",
+          "pos": [20.465, 0.02, 17.65],
+          "size": [0.011, 2.12, 1.02],
+          "color": "#5f5a52",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-6",
+          "type": "box",
+          "pos": [20.455, 0.12, 17.2],
+          "size": [0.008, 0.04, 0.04],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-7",
+          "type": "box",
+          "pos": [20.455, 1.08, 17.2],
+          "size": [0.008, 0.04, 0.04],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-8",
+          "type": "box",
+          "pos": [20.455, 2.04, 17.2],
+          "size": [0.008, 0.04, 0.04],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-9",
+          "type": "box",
+          "pos": [20.455, 0.12, 17.65],
+          "size": [0.008, 0.04, 0.04],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-10",
+          "type": "box",
+          "pos": [20.455, 1.08, 17.65],
+          "size": [0.008, 0.04, 0.04],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-11",
+          "type": "box",
+          "pos": [20.455, 2.04, 17.65],
+          "size": [0.008, 0.04, 0.04],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-12",
+          "type": "box",
+          "pos": [20.455, 0.12, 18.1],
+          "size": [0.008, 0.04, 0.04],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-13",
+          "type": "box",
+          "pos": [20.455, 1.08, 18.1],
+          "size": [0.008, 0.04, 0.04],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-sealed-14",
+          "type": "box",
+          "pos": [20.455, 2.04, 18.1],
+          "size": [0.008, 0.04, 0.04],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-x212-1",
+          "type": "box",
+          "pos": [23.1, 0.9, 21.31],
+          "size": [1.2, 1.3, 0.02],
+          "color": "#2b2a27",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-x212-2",
+          "type": "box",
+          "pos": [22.46, 0.86, 21.32],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-x212-3",
+          "type": "box",
+          "pos": [23.74, 0.86, 21.32],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-x212-4",
+          "type": "box",
+          "pos": [23.1, 2.18, 21.32],
+          "size": [1.36, 0.06, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-x212-5",
+          "type": "box",
+          "pos": [23.1, 0.82, 21.35],
+          "size": [1.4, 0.078, 0.1],
+          "color": "#4b4741",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-x212-6",
+          "type": "box",
+          "pos": [23.14, 1.02, 21.35],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 6
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-x212-7",
+          "type": "box",
+          "pos": [23.07, 1.52, 21.35],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": -4
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-x212-8",
+          "type": "box",
+          "pos": [23.14, 2.02, 21.35],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 8
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-z256-1",
+          "type": "box",
+          "pos": [25.71, 0.9, 19],
+          "size": [0.02, 1.3, 1.2],
+          "color": "#2b2a27",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-z256-2",
+          "type": "box",
+          "pos": [25.72, 0.86, 18.36],
+          "size": [0.04, 1.38, 0.08],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-z256-3",
+          "type": "box",
+          "pos": [25.72, 0.86, 19.64],
+          "size": [0.04, 1.38, 0.08],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-z256-4",
+          "type": "box",
+          "pos": [25.72, 2.18, 19],
+          "size": [0.04, 0.06, 1.36],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-z256-5",
+          "type": "box",
+          "pos": [25.75, 0.82, 19],
+          "size": [0.1, 0.078, 1.4],
+          "color": "#4b4741",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-z256-6",
+          "type": "box",
+          "pos": [25.75, 1.02, 19.04],
+          "size": [0.025, 0.14, 1.44],
+          "color": "#8a7458",
+          "collide": false,
+          "pitch": 6
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-z256-7",
+          "type": "box",
+          "pos": [25.75, 1.52, 18.97],
+          "size": [0.025, 0.14, 1.44],
+          "color": "#8a7458",
+          "collide": false,
+          "pitch": -4
+        },
+        {
+          "id": "dorms-2-1-2-104-boarded-z256-8",
+          "type": "box",
+          "pos": [25.75, 2.02, 19.04],
+          "size": [0.025, 0.14, 1.44],
+          "color": "#8a7458",
+          "collide": false,
+          "pitch": 8
+        },
+        {
+          "id": "dorms-2-2-2-204-sealed-1",
+          "type": "box",
+          "pos": [13.56, 3.6, 7.285],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-2-2-204-sealed-2",
+          "type": "box",
+          "pos": [14.54, 3.6, 7.285],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-2-2-204-sealed-3",
+          "type": "box",
+          "pos": [14.05, 5.7, 7.285],
+          "size": [1.06, 0.06, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-2-2-204-sealed-4",
+          "type": "box",
+          "pos": [14.05, 3.61, 7.29],
+          "size": [0.9, 2.08, 0.02],
+          "color": "#6e5844",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-2-2-204-sealed-5",
+          "type": "box",
+          "pos": [14.05, 4.05, 7.268],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 7
+        },
+        {
+          "id": "dorms-2-2-2-204-sealed-6",
+          "type": "box",
+          "pos": [14.05, 4.65, 7.268],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": -5
+        },
+        {
+          "id": "dorms-2-2-2-204-sealed-7",
+          "type": "box",
+          "pos": [14.05, 5.25, 7.268],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 9
+        },
+        {
+          "id": "dorms-2-3-2-309-sealed-1",
+          "type": "box",
+          "pos": [18.315, 7.2, 19.86],
+          "size": [0.03, 2.14, 0.08],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-sealed-2",
+          "type": "box",
+          "pos": [18.315, 7.2, 20.84],
+          "size": [0.03, 2.14, 0.08],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-sealed-3",
+          "type": "box",
+          "pos": [18.315, 9.3, 20.35],
+          "size": [0.03, 0.06, 1.06],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-sealed-4",
+          "type": "box",
+          "pos": [18.31, 7.21, 20.35],
+          "size": [0.02, 2.08, 0.9],
+          "color": "#6e5844",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-sealed-5",
+          "type": "box",
+          "pos": [18.335, 8.2, 20.72],
+          "size": [0.02, 0.025, 0.24],
+          "color": "#3c3d3c",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-sealed-6",
+          "type": "box",
+          "pos": [18.335, 8.1, 20.74],
+          "size": [0.02, 0.025, 0.2],
+          "color": "#3c3d3c",
+          "collide": false,
+          "pitch": 14
+        },
+        {
+          "id": "dorms-2-3-2-309-sealed-7",
+          "type": "box",
+          "pos": [18.345, 8.06, 20.78],
+          "size": [0.03, 0.08, 0.06],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-x212-1",
+          "type": "box",
+          "pos": [15.7, 8.1, 21.31],
+          "size": [1.2, 1.3, 0.02],
+          "color": "#2b2a27",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-x212-2",
+          "type": "box",
+          "pos": [15.06, 8.06, 21.32],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-x212-3",
+          "type": "box",
+          "pos": [16.34, 8.06, 21.32],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-x212-4",
+          "type": "box",
+          "pos": [15.7, 9.38, 21.32],
+          "size": [1.36, 0.06, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-x212-5",
+          "type": "box",
+          "pos": [15.7, 8.02, 21.35],
+          "size": [1.4, 0.08, 0.1],
+          "color": "#4b4741",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-x212-6",
+          "type": "box",
+          "pos": [15.74, 8.22, 21.35],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 6
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-x212-7",
+          "type": "box",
+          "pos": [15.67, 8.72, 21.35],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": -4
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-x212-8",
+          "type": "box",
+          "pos": [15.74, 9.22, 21.35],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 8
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-z132-1",
+          "type": "box",
+          "pos": [13.09, 8.1, 19],
+          "size": [0.02, 1.3, 1.2],
+          "color": "#2b2a27",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-z132-2",
+          "type": "box",
+          "pos": [13.08, 8.06, 18.36],
+          "size": [0.04, 1.38, 0.08],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-z132-3",
+          "type": "box",
+          "pos": [13.08, 8.06, 19.64],
+          "size": [0.04, 1.38, 0.08],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-z132-4",
+          "type": "box",
+          "pos": [13.08, 9.38, 19],
+          "size": [0.04, 0.06, 1.36],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-z132-5",
+          "type": "box",
+          "pos": [13.05, 8.02, 19],
+          "size": [0.1, 0.08, 1.4],
+          "color": "#4b4741",
+          "collide": false
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-z132-6",
+          "type": "box",
+          "pos": [13.05, 8.22, 19.04],
+          "size": [0.025, 0.14, 1.44],
+          "color": "#8a7458",
+          "collide": false,
+          "pitch": 6
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-z132-7",
+          "type": "box",
+          "pos": [13.05, 8.72, 18.97],
+          "size": [0.025, 0.14, 1.44],
+          "color": "#8a7458",
+          "collide": false,
+          "pitch": -4
+        },
+        {
+          "id": "dorms-2-3-2-309-boarded-z132-8",
+          "type": "box",
+          "pos": [13.05, 9.22, 19.04],
+          "size": [0.025, 0.14, 1.44],
+          "color": "#8a7458",
+          "collide": false,
+          "pitch": 8
+        },
+        {
           "type": "wall",
           "pos": [12.8, 0, 0],
           "size": [25.8, 3.4, 0.2],
@@ -6466,8 +6962,7 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": -3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 3.7, "width": 1.2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
           ]
         },
         {
@@ -6623,7 +7118,6 @@
           "size": [12.6, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -3.7, "width": 1.2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
             { "along": 3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
           ]
         },
@@ -6709,8 +7203,7 @@
           "openings": [
             { "along": 4.4, "width": 1.2, "bottom": 0, "top": 2.2 },
             { "along": 0.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -8.4, "width": 1.2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
           ]
         },
         {
@@ -6880,8 +7373,7 @@
           "size": [13.6, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -0.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -4.7, "width": 1.2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -0.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
           ]
         },
         {
@@ -9209,29 +9701,13 @@
         {
           "id": "dorms-2-ext-24",
           "type": "box",
-          "pos": [23.1, 0.82, 21.35],
-          "size": [1.4, 0.078, 0.1],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-2-ext-25",
-          "type": "box",
-          "pos": [23.1, 2.2, 21.33],
-          "size": [1.3, 0.1, 0.05],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-2-ext-26",
-          "type": "box",
           "pos": [12.8, 6.65, -0.11],
           "size": [25.796, 0.35, 0.03],
           "color": "#a3977f",
           "collide": false
         },
         {
-          "id": "dorms-2-ext-27",
+          "id": "dorms-2-ext-25",
           "type": "box",
           "pos": [2.2, 5.32, -0.15],
           "size": [1, 0.08, 0.1],
@@ -9239,7 +9715,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-28",
+          "id": "dorms-2-ext-26",
           "type": "box",
           "pos": [2.2, 5.902, -0.12],
           "size": [0.9, 0.098, 0.05],
@@ -9247,7 +9723,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-29",
+          "id": "dorms-2-ext-27",
           "type": "box",
           "pos": [7.2, 4.42, -0.15],
           "size": [1.8, 0.08, 0.1],
@@ -9255,7 +9731,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-30",
+          "id": "dorms-2-ext-28",
           "type": "box",
           "pos": [7.2, 5.802, -0.12],
           "size": [1.7, 0.098, 0.05],
@@ -9263,7 +9739,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-31",
+          "id": "dorms-2-ext-29",
           "type": "box",
           "pos": [12.2, 4.42, -0.15],
           "size": [1.8, 0.08, 0.1],
@@ -9271,7 +9747,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-32",
+          "id": "dorms-2-ext-30",
           "type": "box",
           "pos": [12.2, 5.802, -0.12],
           "size": [1.7, 0.098, 0.05],
@@ -9279,7 +9755,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-33",
+          "id": "dorms-2-ext-31",
           "type": "box",
           "pos": [21.9, 4.42, -0.15],
           "size": [1.8, 0.08, 0.1],
@@ -9287,7 +9763,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-34",
+          "id": "dorms-2-ext-32",
           "type": "box",
           "pos": [21.9, 5.802, -0.12],
           "size": [1.7, 0.098, 0.05],
@@ -9295,7 +9771,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-35",
+          "id": "dorms-2-ext-33",
           "type": "box",
           "pos": [9, 6.65, 12.52],
           "size": [18.2, 0.35, 0.03],
@@ -9303,7 +9779,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-36",
+          "id": "dorms-2-ext-34",
           "type": "box",
           "pos": [2.2, 5.32, 12.55],
           "size": [1, 0.08, 0.1],
@@ -9311,7 +9787,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-37",
+          "id": "dorms-2-ext-35",
           "type": "box",
           "pos": [2.2, 5.9, 12.53],
           "size": [0.9, 0.1, 0.05],
@@ -9319,7 +9795,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-38",
+          "id": "dorms-2-ext-36",
           "type": "box",
           "pos": [8.8, 4.42, 12.55],
           "size": [1.8, 0.08, 0.1],
@@ -9327,7 +9803,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-39",
+          "id": "dorms-2-ext-37",
           "type": "box",
           "pos": [8.8, 5.8, 12.53],
           "size": [1.7, 0.1, 0.05],
@@ -9335,7 +9811,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-40",
+          "id": "dorms-2-ext-38",
           "type": "box",
           "pos": [19.4, 6.65, 21.32],
           "size": [12.6, 0.35, 0.03],
@@ -9343,7 +9819,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-41",
+          "id": "dorms-2-ext-39",
           "type": "box",
           "pos": [15.7, 4.42, 21.35],
           "size": [1.8, 0.08, 0.1],
@@ -9351,7 +9827,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-42",
+          "id": "dorms-2-ext-40",
           "type": "box",
           "pos": [15.7, 5.8, 21.33],
           "size": [1.7, 0.1, 0.05],
@@ -9359,7 +9835,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-43",
+          "id": "dorms-2-ext-41",
           "type": "box",
           "pos": [23.1, 4.42, 21.35],
           "size": [1.8, 0.08, 0.1],
@@ -9367,7 +9843,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-44",
+          "id": "dorms-2-ext-42",
           "type": "box",
           "pos": [23.1, 5.8, 21.33],
           "size": [1.7, 0.1, 0.05],
@@ -9375,7 +9851,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-45",
+          "id": "dorms-2-ext-43",
           "type": "box",
           "pos": [12.8, 10.25, -0.11],
           "size": [25.796, 0.35, 0.03],
@@ -9383,7 +9859,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-46",
+          "id": "dorms-2-ext-44",
           "type": "box",
           "pos": [2.2, 8.92, -0.15],
           "size": [1, 0.08, 0.1],
@@ -9391,7 +9867,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-47",
+          "id": "dorms-2-ext-45",
           "type": "box",
           "pos": [2.2, 9.502, -0.12],
           "size": [0.9, 0.098, 0.05],
@@ -9399,7 +9875,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-48",
+          "id": "dorms-2-ext-46",
           "type": "box",
           "pos": [7.2, 8.02, -0.15],
           "size": [1.8, 0.08, 0.1],
@@ -9407,7 +9883,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-49",
+          "id": "dorms-2-ext-47",
           "type": "box",
           "pos": [7.2, 9.402, -0.12],
           "size": [1.7, 0.098, 0.05],
@@ -9415,7 +9891,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-50",
+          "id": "dorms-2-ext-48",
           "type": "box",
           "pos": [12.2, 8.02, -0.15],
           "size": [1.8, 0.08, 0.1],
@@ -9423,7 +9899,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-51",
+          "id": "dorms-2-ext-49",
           "type": "box",
           "pos": [12.2, 9.402, -0.12],
           "size": [1.7, 0.098, 0.05],
@@ -9431,7 +9907,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-52",
+          "id": "dorms-2-ext-50",
           "type": "box",
           "pos": [21.9, 8.02, -0.15],
           "size": [1.8, 0.08, 0.1],
@@ -9439,7 +9915,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-53",
+          "id": "dorms-2-ext-51",
           "type": "box",
           "pos": [21.9, 9.402, -0.12],
           "size": [1.7, 0.098, 0.05],
@@ -9447,7 +9923,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-54",
+          "id": "dorms-2-ext-52",
           "type": "box",
           "pos": [9, 10.25, 12.52],
           "size": [18.2, 0.35, 0.03],
@@ -9455,7 +9931,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-55",
+          "id": "dorms-2-ext-53",
           "type": "box",
           "pos": [2.2, 8.02, 12.55],
           "size": [1.8, 0.08, 0.1],
@@ -9463,7 +9939,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-56",
+          "id": "dorms-2-ext-54",
           "type": "box",
           "pos": [2.2, 9.4, 12.53],
           "size": [1.7, 0.1, 0.05],
@@ -9471,7 +9947,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-57",
+          "id": "dorms-2-ext-55",
           "type": "box",
           "pos": [6.6, 8.02, 12.55],
           "size": [1.8, 0.08, 0.1],
@@ -9479,7 +9955,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-58",
+          "id": "dorms-2-ext-56",
           "type": "box",
           "pos": [6.6, 9.4, 12.53],
           "size": [1.7, 0.1, 0.05],
@@ -9487,7 +9963,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-59",
+          "id": "dorms-2-ext-57",
           "type": "box",
           "pos": [11, 8.02, 12.55],
           "size": [1.8, 0.08, 0.1],
@@ -9495,7 +9971,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-60",
+          "id": "dorms-2-ext-58",
           "type": "box",
           "pos": [11, 9.4, 12.53],
           "size": [1.7, 0.1, 0.05],
@@ -9503,7 +9979,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-61",
+          "id": "dorms-2-ext-59",
           "type": "box",
           "pos": [19.4, 10.25, 21.32],
           "size": [12.6, 0.35, 0.03],
@@ -9511,23 +9987,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-62",
-          "type": "box",
-          "pos": [15.7, 8.02, 21.35],
-          "size": [1.4, 0.08, 0.1],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-2-ext-63",
-          "type": "box",
-          "pos": [15.7, 9.4, 21.33],
-          "size": [1.3, 0.1, 0.05],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-2-ext-64",
+          "id": "dorms-2-ext-60",
           "type": "box",
           "pos": [23.1, 8.02, 21.35],
           "size": [1.8, 0.08, 0.1],
@@ -9535,7 +9995,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-65",
+          "id": "dorms-2-ext-61",
           "type": "box",
           "pos": [23.1, 9.4, 21.33],
           "size": [1.7, 0.1, 0.05],
@@ -9543,7 +10003,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-66",
+          "id": "dorms-2-ext-62",
           "type": "box",
           "pos": [-0.11, 0.12, 2.83],
           "size": [0.03, 0.78, 5.45],
@@ -9551,7 +10011,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-67",
+          "id": "dorms-2-ext-63",
           "type": "box",
           "pos": [-0.11, 0.12, 9.57],
           "size": [0.03, 0.778, 5.45],
@@ -9559,7 +10019,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-68",
+          "id": "dorms-2-ext-64",
           "type": "box",
           "pos": [-0.11, 3.15, 6.2],
           "size": [0.03, 0.25, 12.2],
@@ -9567,7 +10027,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-69",
+          "id": "dorms-2-ext-65",
           "type": "box",
           "pos": [-0.15, 0.82, 9.9],
           "size": [0.1, 0.08, 1.8],
@@ -9575,7 +10035,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-70",
+          "id": "dorms-2-ext-66",
           "type": "box",
           "pos": [-0.12, 2.202, 9.9],
           "size": [0.05, 0.098, 1.7],
@@ -9583,7 +10043,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-71",
+          "id": "dorms-2-ext-67",
           "type": "box",
           "pos": [13.09, 0.12, 14.3],
           "size": [0.03, 0.778, 13.6],
@@ -9591,7 +10051,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-72",
+          "id": "dorms-2-ext-68",
           "type": "box",
           "pos": [13.09, 3.15, 14.3],
           "size": [0.03, 0.25, 13.6],
@@ -9599,7 +10059,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-73",
+          "id": "dorms-2-ext-69",
           "type": "box",
           "pos": [13.05, 0.82, 14.6],
           "size": [0.1, 0.076, 1.8],
@@ -9607,7 +10067,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-74",
+          "id": "dorms-2-ext-70",
           "type": "box",
           "pos": [13.08, 2.202, 14.6],
           "size": [0.05, 0.098, 1.7],
@@ -9615,7 +10075,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-75",
+          "id": "dorms-2-ext-71",
           "type": "box",
           "pos": [13.05, 0.82, 19],
           "size": [0.1, 0.076, 1.8],
@@ -9623,7 +10083,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-76",
+          "id": "dorms-2-ext-72",
           "type": "box",
           "pos": [13.08, 2.202, 19],
           "size": [0.05, 0.098, 1.7],
@@ -9631,7 +10091,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-77",
+          "id": "dorms-2-ext-73",
           "type": "box",
           "pos": [25.72, 0.12, 2.83],
           "size": [0.03, 0.78, 5.45],
@@ -9639,7 +10099,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-78",
+          "id": "dorms-2-ext-74",
           "type": "box",
           "pos": [25.72, 0.12, 13.98],
           "size": [0.03, 0.78, 14.25],
@@ -9647,7 +10107,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-79",
+          "id": "dorms-2-ext-75",
           "type": "box",
           "pos": [25.72, 3.15, 10.6],
           "size": [0.03, 0.25, 21],
@@ -9655,7 +10115,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-80",
+          "id": "dorms-2-ext-76",
           "type": "box",
           "pos": [25.75, 0.82, 9.9],
           "size": [0.1, 0.078, 1.8],
@@ -9663,7 +10123,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-81",
+          "id": "dorms-2-ext-77",
           "type": "box",
           "pos": [25.73, 2.2, 9.9],
           "size": [0.05, 0.1, 1.7],
@@ -9671,7 +10131,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-82",
+          "id": "dorms-2-ext-78",
           "type": "box",
           "pos": [25.75, 0.82, 14.6],
           "size": [0.1, 0.078, 1.8],
@@ -9679,7 +10139,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-83",
+          "id": "dorms-2-ext-79",
           "type": "box",
           "pos": [25.73, 2.2, 14.6],
           "size": [0.05, 0.1, 1.7],
@@ -9687,23 +10147,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-84",
-          "type": "box",
-          "pos": [25.75, 0.82, 19],
-          "size": [0.1, 0.078, 1.4],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-2-ext-85",
-          "type": "box",
-          "pos": [25.73, 2.2, 19],
-          "size": [0.05, 0.1, 1.3],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-2-ext-86",
+          "id": "dorms-2-ext-80",
           "type": "box",
           "pos": [-0.11, 6.65, 6.2],
           "size": [0.03, 0.35, 12.2],
@@ -9711,7 +10155,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-87",
+          "id": "dorms-2-ext-81",
           "type": "box",
           "pos": [-0.15, 5.32, 9.9],
           "size": [0.1, 0.08, 1],
@@ -9719,7 +10163,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-88",
+          "id": "dorms-2-ext-82",
           "type": "box",
           "pos": [-0.12, 5.902, 9.9],
           "size": [0.05, 0.098, 0.9],
@@ -9727,7 +10171,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-89",
+          "id": "dorms-2-ext-83",
           "type": "box",
           "pos": [13.09, 6.65, 14.3],
           "size": [0.03, 0.35, 13.6],
@@ -9735,7 +10179,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-90",
+          "id": "dorms-2-ext-84",
           "type": "box",
           "pos": [13.05, 4.42, 14.6],
           "size": [0.1, 0.08, 1.8],
@@ -9743,7 +10187,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-91",
+          "id": "dorms-2-ext-85",
           "type": "box",
           "pos": [13.08, 5.802, 14.6],
           "size": [0.05, 0.098, 1.7],
@@ -9751,7 +10195,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-92",
+          "id": "dorms-2-ext-86",
           "type": "box",
           "pos": [13.05, 4.42, 19],
           "size": [0.1, 0.08, 1.8],
@@ -9759,7 +10203,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-93",
+          "id": "dorms-2-ext-87",
           "type": "box",
           "pos": [13.08, 5.802, 19],
           "size": [0.05, 0.098, 1.7],
@@ -9767,7 +10211,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-94",
+          "id": "dorms-2-ext-88",
           "type": "box",
           "pos": [25.72, 6.65, 10.6],
           "size": [0.03, 0.35, 21],
@@ -9775,7 +10219,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-95",
+          "id": "dorms-2-ext-89",
           "type": "box",
           "pos": [25.75, 4.42, 9.9],
           "size": [0.1, 0.08, 1.8],
@@ -9783,7 +10227,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-96",
+          "id": "dorms-2-ext-90",
           "type": "box",
           "pos": [25.73, 5.8, 9.9],
           "size": [0.05, 0.1, 1.7],
@@ -9791,7 +10235,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-97",
+          "id": "dorms-2-ext-91",
           "type": "box",
           "pos": [25.75, 4.42, 14.6],
           "size": [0.1, 0.08, 1.8],
@@ -9799,7 +10243,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-98",
+          "id": "dorms-2-ext-92",
           "type": "box",
           "pos": [25.73, 5.8, 14.6],
           "size": [0.05, 0.1, 1.7],
@@ -9807,7 +10251,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-99",
+          "id": "dorms-2-ext-93",
           "type": "box",
           "pos": [25.75, 4.42, 19],
           "size": [0.1, 0.08, 1.8],
@@ -9815,7 +10259,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-100",
+          "id": "dorms-2-ext-94",
           "type": "box",
           "pos": [25.73, 5.8, 19],
           "size": [0.05, 0.1, 1.7],
@@ -9823,7 +10267,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-101",
+          "id": "dorms-2-ext-95",
           "type": "box",
           "pos": [-0.11, 10.25, 6.2],
           "size": [0.03, 0.35, 12.2],
@@ -9831,7 +10275,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-102",
+          "id": "dorms-2-ext-96",
           "type": "box",
           "pos": [-0.15, 8.02, 9.9],
           "size": [0.1, 0.08, 1.8],
@@ -9839,7 +10283,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-103",
+          "id": "dorms-2-ext-97",
           "type": "box",
           "pos": [-0.12, 9.402, 9.9],
           "size": [0.05, 0.098, 1.7],
@@ -9847,7 +10291,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-104",
+          "id": "dorms-2-ext-98",
           "type": "box",
           "pos": [13.09, 10.25, 14.3],
           "size": [0.03, 0.35, 13.6],
@@ -9855,7 +10299,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-105",
+          "id": "dorms-2-ext-99",
           "type": "box",
           "pos": [13.05, 8.02, 14.6],
           "size": [0.1, 0.08, 1.8],
@@ -9863,7 +10307,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-106",
+          "id": "dorms-2-ext-100",
           "type": "box",
           "pos": [13.08, 9.402, 14.6],
           "size": [0.05, 0.098, 1.7],
@@ -9871,23 +10315,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-107",
-          "type": "box",
-          "pos": [13.05, 8.02, 19],
-          "size": [0.1, 0.08, 1.4],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-2-ext-108",
-          "type": "box",
-          "pos": [13.08, 9.402, 19],
-          "size": [0.05, 0.098, 1.3],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-2-ext-109",
+          "id": "dorms-2-ext-101",
           "type": "box",
           "pos": [25.72, 10.25, 10.6],
           "size": [0.03, 0.35, 21],
@@ -9895,7 +10323,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-110",
+          "id": "dorms-2-ext-102",
           "type": "box",
           "pos": [25.75, 8.02, 9.9],
           "size": [0.1, 0.08, 1.8],
@@ -9903,7 +10331,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-111",
+          "id": "dorms-2-ext-103",
           "type": "box",
           "pos": [25.73, 9.4, 9.9],
           "size": [0.05, 0.1, 1.7],
@@ -9911,7 +10339,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-112",
+          "id": "dorms-2-ext-104",
           "type": "box",
           "pos": [25.75, 8.02, 14.6],
           "size": [0.1, 0.08, 1.8],
@@ -9919,7 +10347,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-113",
+          "id": "dorms-2-ext-105",
           "type": "box",
           "pos": [25.73, 9.4, 14.6],
           "size": [0.05, 0.1, 1.7],
@@ -9927,7 +10355,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-114",
+          "id": "dorms-2-ext-106",
           "type": "box",
           "pos": [25.75, 8.02, 19],
           "size": [0.1, 0.08, 1.8],
@@ -9935,7 +10363,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-115",
+          "id": "dorms-2-ext-107",
           "type": "box",
           "pos": [25.73, 9.4, 19],
           "size": [0.05, 0.1, 1.7],
@@ -9943,7 +10371,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-116",
+          "id": "dorms-2-ext-108",
           "type": "box",
           "pos": [-0.2, 0.12, 12.6],
           "size": [0.14, 10.78, 0.14],
@@ -9951,7 +10379,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-117",
+          "id": "dorms-2-ext-109",
           "type": "box",
           "pos": [13, 0.12, 12.6],
           "size": [0.14, 10.78, 0.14],
@@ -9959,7 +10387,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-118",
+          "id": "dorms-2-ext-110",
           "type": "box",
           "pos": [13, 0.12, 21.4],
           "size": [0.14, 10.78, 0.14],
@@ -9967,7 +10395,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-119",
+          "id": "dorms-2-ext-111",
           "type": "box",
           "pos": [25.8, 0.12, 21.4],
           "size": [0.14, 10.78, 0.14],
@@ -10004,7 +10432,7 @@
           "top": [26.18, 0]
         },
         {
-          "id": "dorms-2-ext-120",
+          "id": "dorms-2-ext-112",
           "type": "box",
           "pos": [12.8, 10.9, 6.2],
           "size": [26.18, 0.17, 13],
@@ -10012,7 +10440,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-121",
+          "id": "dorms-2-ext-113",
           "type": "box",
           "pos": [12.8, 14.02, 6.2],
           "size": [26.796, 0.14, 0.24],
@@ -10056,7 +10484,7 @@
           ]
         },
         {
-          "id": "dorms-2-ext-122",
+          "id": "dorms-2-ext-114",
           "type": "box",
           "pos": [19.4, 10.9, 17.1],
           "size": [13, 0.17, 8.79],
@@ -10064,7 +10492,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-123",
+          "id": "dorms-2-ext-115",
           "type": "box",
           "pos": [19.4, 14.02, 13.999],
           "size": [0.24, 0.14, 15.598],
@@ -10072,7 +10500,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-124",
+          "id": "dorms-2-ext-116",
           "type": "box",
           "pos": [-0.31, 11.36, 6.2],
           "size": [0.02, 1.95, 1.5],
@@ -10080,7 +10508,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-125",
+          "id": "dorms-2-ext-117",
           "type": "box",
           "pos": [-0.35, 12.76, 6.2],
           "size": [0.02, 0.3, 0.9],
@@ -10088,7 +10516,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-126",
+          "id": "dorms-2-ext-118",
           "type": "box",
           "pos": [-0.35, 12.46, 6.5],
           "size": [0.02, 0.3, 0.3],
@@ -10096,7 +10524,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-127",
+          "id": "dorms-2-ext-119",
           "type": "box",
           "pos": [-0.35, 12.16, 6.2],
           "size": [0.02, 0.3, 0.9],
@@ -10104,7 +10532,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-128",
+          "id": "dorms-2-ext-120",
           "type": "box",
           "pos": [-0.35, 11.86, 5.9],
           "size": [0.02, 0.3, 0.3],
@@ -10112,7 +10540,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-129",
+          "id": "dorms-2-ext-121",
           "type": "box",
           "pos": [-0.35, 11.56, 6.2],
           "size": [0.02, 0.3, 0.9],
@@ -10120,7 +10548,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-130",
+          "id": "dorms-2-ext-122",
           "type": "box",
           "pos": [25.91, 11.36, 6.2],
           "size": [0.02, 1.95, 1.5],
@@ -10128,7 +10556,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-131",
+          "id": "dorms-2-ext-123",
           "type": "box",
           "pos": [25.95, 12.76, 6.2],
           "size": [0.02, 0.3, 0.9],
@@ -10136,7 +10564,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-132",
+          "id": "dorms-2-ext-124",
           "type": "box",
           "pos": [25.95, 12.46, 5.9],
           "size": [0.02, 0.3, 0.3],
@@ -10144,7 +10572,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-133",
+          "id": "dorms-2-ext-125",
           "type": "box",
           "pos": [25.95, 12.16, 6.2],
           "size": [0.02, 0.3, 0.9],
@@ -10152,7 +10580,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-134",
+          "id": "dorms-2-ext-126",
           "type": "box",
           "pos": [25.95, 11.86, 6.5],
           "size": [0.02, 0.3, 0.3],
@@ -10160,7 +10588,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-135",
+          "id": "dorms-2-ext-127",
           "type": "box",
           "pos": [25.95, 11.56, 6.2],
           "size": [0.02, 0.3, 0.9],
@@ -10168,7 +10596,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-136",
+          "id": "dorms-2-ext-128",
           "type": "box",
           "pos": [19.4, 11.36, 21.51],
           "size": [1.5, 1.95, 0.02],
@@ -10176,7 +10604,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-137",
+          "id": "dorms-2-ext-129",
           "type": "box",
           "pos": [19.4, 12.76, 21.55],
           "size": [0.9, 0.3, 0.02],
@@ -10184,7 +10612,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-138",
+          "id": "dorms-2-ext-130",
           "type": "box",
           "pos": [19.7, 12.46, 21.55],
           "size": [0.3, 0.3, 0.02],
@@ -10192,7 +10620,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-139",
+          "id": "dorms-2-ext-131",
           "type": "box",
           "pos": [19.4, 12.16, 21.55],
           "size": [0.9, 0.3, 0.02],
@@ -10200,7 +10628,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-140",
+          "id": "dorms-2-ext-132",
           "type": "box",
           "pos": [19.1, 11.86, 21.55],
           "size": [0.3, 0.3, 0.02],
@@ -10208,7 +10636,7 @@
           "collide": false
         },
         {
-          "id": "dorms-2-ext-141",
+          "id": "dorms-2-ext-133",
           "type": "box",
           "pos": [19.4, 11.56, 21.55],
           "size": [0.9, 0.3, 0.02],
@@ -10224,6 +10652,620 @@
       "pos": [100.5, 2, 391],
       "yaw": 180,
       "nodes": [
+        {
+          "id": "dorms-1-1-1-108-sealed-1",
+          "type": "box",
+          "pos": [24.56, 0, 7.085],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-1-1-108-sealed-2",
+          "type": "box",
+          "pos": [25.54, 0, 7.085],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-1-1-108-sealed-3",
+          "type": "box",
+          "pos": [25.05, 2.1, 7.085],
+          "size": [1.06, 0.06, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-1-1-108-sealed-4",
+          "type": "box",
+          "pos": [25.05, 0.01, 7.09],
+          "size": [0.9, 2.08, 0.02],
+          "color": "#6e5844",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-1-1-108-sealed-5",
+          "type": "box",
+          "pos": [25.05, 0.45, 7.068],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 7
+        },
+        {
+          "id": "dorms-1-1-1-108-sealed-6",
+          "type": "box",
+          "pos": [25.05, 1.05, 7.068],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": -5
+        },
+        {
+          "id": "dorms-1-1-1-108-sealed-7",
+          "type": "box",
+          "pos": [25.05, 1.65, 7.068],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 9
+        },
+        {
+          "id": "dorms-1-1-1-108-boarded-x120-1",
+          "type": "box",
+          "pos": [26.6, 0.9, 12.11],
+          "size": [1.2, 1.3, 0.02],
+          "color": "#2b2a27",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-1-1-108-boarded-x120-2",
+          "type": "box",
+          "pos": [25.96, 0.86, 12.12],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-1-1-108-boarded-x120-3",
+          "type": "box",
+          "pos": [27.24, 0.86, 12.12],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-1-1-108-boarded-x120-4",
+          "type": "box",
+          "pos": [26.6, 2.18, 12.12],
+          "size": [1.36, 0.06, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-1-1-108-boarded-x120-5",
+          "type": "box",
+          "pos": [26.6, 0.82, 12.15],
+          "size": [1.4, 0.078, 0.1],
+          "color": "#4b4741",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-1-1-108-boarded-x120-6",
+          "type": "box",
+          "pos": [26.64, 1.02, 12.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 6
+        },
+        {
+          "id": "dorms-1-1-1-108-boarded-x120-7",
+          "type": "box",
+          "pos": [26.57, 1.52, 12.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": -4
+        },
+        {
+          "id": "dorms-1-1-1-108-boarded-x120-8",
+          "type": "box",
+          "pos": [26.64, 2.02, 12.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 8
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-1",
+          "type": "box",
+          "pos": [10.66, 3.6, 4.915],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-2",
+          "type": "box",
+          "pos": [11.64, 3.6, 4.915],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-3",
+          "type": "box",
+          "pos": [11.15, 5.7, 4.915],
+          "size": [1.06, 0.06, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-4",
+          "type": "box",
+          "pos": [11.15, 3.61, 4.91],
+          "size": [0.9, 2.08, 0.02],
+          "color": "#6e5844",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-5",
+          "type": "box",
+          "pos": [11.15, 3.62, 4.936],
+          "size": [1.02, 2.12, 0.011],
+          "color": "#5f5a52",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-6",
+          "type": "box",
+          "pos": [10.7, 3.72, 4.945],
+          "size": [0.04, 0.04, 0.008],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-7",
+          "type": "box",
+          "pos": [10.7, 4.68, 4.945],
+          "size": [0.04, 0.04, 0.008],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-8",
+          "type": "box",
+          "pos": [10.7, 5.64, 4.945],
+          "size": [0.04, 0.04, 0.008],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-9",
+          "type": "box",
+          "pos": [11.15, 3.72, 4.945],
+          "size": [0.04, 0.04, 0.008],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-10",
+          "type": "box",
+          "pos": [11.15, 4.68, 4.945],
+          "size": [0.04, 0.04, 0.008],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-11",
+          "type": "box",
+          "pos": [11.15, 5.64, 4.945],
+          "size": [0.04, 0.04, 0.008],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-12",
+          "type": "box",
+          "pos": [11.6, 3.72, 4.945],
+          "size": [0.04, 0.04, 0.008],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-13",
+          "type": "box",
+          "pos": [11.6, 4.68, 4.945],
+          "size": [0.04, 0.04, 0.008],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-sealed-14",
+          "type": "box",
+          "pos": [11.6, 5.64, 4.945],
+          "size": [0.04, 0.04, 0.008],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-203-sealed-1",
+          "type": "box",
+          "pos": [12.36, 3.6, 4.915],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-203-sealed-2",
+          "type": "box",
+          "pos": [13.34, 3.6, 4.915],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-203-sealed-3",
+          "type": "box",
+          "pos": [12.85, 5.7, 4.915],
+          "size": [1.06, 0.06, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-203-sealed-4",
+          "type": "box",
+          "pos": [12.85, 3.61, 4.91],
+          "size": [0.9, 2.08, 0.02],
+          "color": "#6e5844",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-203-sealed-5",
+          "type": "box",
+          "pos": [12.85, 4.05, 4.933],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 7
+        },
+        {
+          "id": "dorms-1-2-1-203-sealed-6",
+          "type": "box",
+          "pos": [12.85, 4.65, 4.933],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": -5
+        },
+        {
+          "id": "dorms-1-2-1-203-sealed-7",
+          "type": "box",
+          "pos": [12.85, 5.25, 4.933],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 9
+        },
+        {
+          "id": "dorms-1-2-1-205-sealed-1",
+          "type": "box",
+          "pos": [20.36, 3.6, 4.915],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-205-sealed-2",
+          "type": "box",
+          "pos": [21.34, 3.6, 4.915],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-205-sealed-3",
+          "type": "box",
+          "pos": [20.85, 5.7, 4.915],
+          "size": [1.06, 0.06, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-205-sealed-4",
+          "type": "box",
+          "pos": [20.85, 3.61, 4.91],
+          "size": [0.9, 2.08, 0.02],
+          "color": "#6e5844",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-205-sealed-5",
+          "type": "box",
+          "pos": [21.22, 4.6, 4.935],
+          "size": [0.24, 0.025, 0.02],
+          "color": "#3c3d3c",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-205-sealed-6",
+          "type": "box",
+          "pos": [21.24, 4.5, 4.935],
+          "size": [0.2, 0.025, 0.02],
+          "color": "#3c3d3c",
+          "collide": false,
+          "roll": 14
+        },
+        {
+          "id": "dorms-1-2-1-205-sealed-7",
+          "type": "box",
+          "pos": [21.28, 4.46, 4.945],
+          "size": [0.06, 0.08, 0.03],
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-208-sealed-1",
+          "type": "box",
+          "pos": [8.36, 3.6, 7.085],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-208-sealed-2",
+          "type": "box",
+          "pos": [9.34, 3.6, 7.085],
+          "size": [0.08, 2.14, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-208-sealed-3",
+          "type": "box",
+          "pos": [8.85, 5.7, 7.085],
+          "size": [1.06, 0.06, 0.03],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-208-sealed-4",
+          "type": "box",
+          "pos": [8.85, 3.61, 7.09],
+          "size": [0.9, 2.08, 0.02],
+          "color": "#6e5844",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-208-sealed-5",
+          "type": "box",
+          "pos": [8.85, 4.05, 7.068],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 7
+        },
+        {
+          "id": "dorms-1-2-1-208-sealed-6",
+          "type": "box",
+          "pos": [8.85, 4.65, 7.068],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": -5
+        },
+        {
+          "id": "dorms-1-2-1-208-sealed-7",
+          "type": "box",
+          "pos": [8.85, 5.25, 7.068],
+          "size": [1.2, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 9
+        },
+        {
+          "id": "dorms-1-2-1-202-boarded-x0-1",
+          "type": "box",
+          "pos": [10, 4.5, -0.11],
+          "size": [1.2, 1.3, 0.02],
+          "color": "#2b2a27",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-boarded-x0-2",
+          "type": "box",
+          "pos": [9.36, 4.46, -0.12],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-boarded-x0-3",
+          "type": "box",
+          "pos": [10.64, 4.46, -0.12],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-boarded-x0-4",
+          "type": "box",
+          "pos": [10, 5.78, -0.12],
+          "size": [1.36, 0.06, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-boarded-x0-5",
+          "type": "box",
+          "pos": [10, 4.42, -0.15],
+          "size": [1.4, 0.08, 0.1],
+          "color": "#4b4741",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-202-boarded-x0-6",
+          "type": "box",
+          "pos": [10.04, 4.62, -0.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 6
+        },
+        {
+          "id": "dorms-1-2-1-202-boarded-x0-7",
+          "type": "box",
+          "pos": [9.97, 5.12, -0.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": -4
+        },
+        {
+          "id": "dorms-1-2-1-202-boarded-x0-8",
+          "type": "box",
+          "pos": [10.04, 5.62, -0.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 8
+        },
+        {
+          "id": "dorms-1-2-1-205-boarded-x0-1",
+          "type": "box",
+          "pos": [22.25, 4.5, -0.11],
+          "size": [1.2, 1.3, 0.02],
+          "color": "#2b2a27",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-205-boarded-x0-2",
+          "type": "box",
+          "pos": [21.61, 4.46, -0.12],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-205-boarded-x0-3",
+          "type": "box",
+          "pos": [22.89, 4.46, -0.12],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-205-boarded-x0-4",
+          "type": "box",
+          "pos": [22.25, 5.78, -0.12],
+          "size": [1.36, 0.06, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-205-boarded-x0-5",
+          "type": "box",
+          "pos": [22.25, 4.42, -0.15],
+          "size": [1.4, 0.08, 0.1],
+          "color": "#4b4741",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-205-boarded-x0-6",
+          "type": "box",
+          "pos": [22.29, 4.62, -0.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 6
+        },
+        {
+          "id": "dorms-1-2-1-205-boarded-x0-7",
+          "type": "box",
+          "pos": [22.22, 5.12, -0.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": -4
+        },
+        {
+          "id": "dorms-1-2-1-205-boarded-x0-8",
+          "type": "box",
+          "pos": [22.29, 5.62, -0.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 8
+        },
+        {
+          "id": "dorms-1-2-1-208-boarded-x120-1",
+          "type": "box",
+          "pos": [9.7, 4.5, 12.11],
+          "size": [1.2, 1.3, 0.02],
+          "color": "#2b2a27",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-208-boarded-x120-2",
+          "type": "box",
+          "pos": [9.06, 4.46, 12.12],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-208-boarded-x120-3",
+          "type": "box",
+          "pos": [10.34, 4.46, 12.12],
+          "size": [0.08, 1.38, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-208-boarded-x120-4",
+          "type": "box",
+          "pos": [9.7, 5.78, 12.12],
+          "size": [1.36, 0.06, 0.04],
+          "color": "#7a6048",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-208-boarded-x120-5",
+          "type": "box",
+          "pos": [9.7, 4.42, 12.15],
+          "size": [1.4, 0.08, 0.1],
+          "color": "#4b4741",
+          "collide": false
+        },
+        {
+          "id": "dorms-1-2-1-208-boarded-x120-6",
+          "type": "box",
+          "pos": [9.74, 4.62, 12.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 6
+        },
+        {
+          "id": "dorms-1-2-1-208-boarded-x120-7",
+          "type": "box",
+          "pos": [9.67, 5.12, 12.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": -4
+        },
+        {
+          "id": "dorms-1-2-1-208-boarded-x120-8",
+          "type": "box",
+          "pos": [9.74, 5.62, 12.15],
+          "size": [1.44, 0.14, 0.025],
+          "color": "#8a7458",
+          "collide": false,
+          "roll": 8
+        },
         {
           "type": "wall",
           "pos": [14.5, 0, 0],
@@ -10276,8 +11318,7 @@
             { "along": -9.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
             { "along": -5.2, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
             { "along": 2.8, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 7.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 12.1, "width": 1.2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": 7.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
           ]
         },
         {
@@ -10288,10 +11329,8 @@
           "openings": [
             { "along": -12.5, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" },
             { "along": -8.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -4.5, "width": 1.2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
             { "along": -0.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
             { "along": 3.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 7.75, "width": 1.2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
             { "along": 12.25, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
           ]
         },
@@ -10328,7 +11367,6 @@
           "openings": [
             { "along": -12.5, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" },
             { "along": -8.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -4.8, "width": 1.2, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
             { "along": 2.8, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
             { "along": 9.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
           ]
@@ -11847,29 +12885,13 @@
         {
           "id": "dorms-1-ext-27",
           "type": "box",
-          "pos": [26.6, 0.82, 12.15],
-          "size": [1.4, 0.078, 0.1],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-1-ext-28",
-          "type": "box",
-          "pos": [26.6, 2.2, 12.13],
-          "size": [1.3, 0.1, 0.05],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-1-ext-29",
-          "type": "box",
           "pos": [14.5, 6.65, -0.11],
           "size": [29.196, 0.35, 0.03],
           "color": "#a3977f",
           "collide": false
         },
         {
-          "id": "dorms-1-ext-30",
+          "id": "dorms-1-ext-28",
           "type": "box",
           "pos": [2, 5.32, -0.15],
           "size": [1, 0.08, 0.1],
@@ -11877,7 +12899,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-31",
+          "id": "dorms-1-ext-29",
           "type": "box",
           "pos": [2, 5.902, -0.12],
           "size": [0.9, 0.098, 0.05],
@@ -11885,7 +12907,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-32",
+          "id": "dorms-1-ext-30",
           "type": "box",
           "pos": [6, 4.42, -0.15],
           "size": [1.8, 0.08, 0.1],
@@ -11893,7 +12915,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-33",
+          "id": "dorms-1-ext-31",
           "type": "box",
           "pos": [6, 5.802, -0.12],
           "size": [1.7, 0.098, 0.05],
@@ -11901,23 +12923,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-34",
-          "type": "box",
-          "pos": [10, 4.42, -0.15],
-          "size": [1.4, 0.08, 0.1],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-1-ext-35",
-          "type": "box",
-          "pos": [10, 5.802, -0.12],
-          "size": [1.3, 0.098, 0.05],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-1-ext-36",
+          "id": "dorms-1-ext-32",
           "type": "box",
           "pos": [14, 4.42, -0.15],
           "size": [1.8, 0.08, 0.1],
@@ -11925,7 +12931,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-37",
+          "id": "dorms-1-ext-33",
           "type": "box",
           "pos": [14, 5.802, -0.12],
           "size": [1.7, 0.098, 0.05],
@@ -11933,7 +12939,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-38",
+          "id": "dorms-1-ext-34",
           "type": "box",
           "pos": [18, 4.42, -0.15],
           "size": [1.8, 0.08, 0.1],
@@ -11941,7 +12947,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-39",
+          "id": "dorms-1-ext-35",
           "type": "box",
           "pos": [18, 5.802, -0.12],
           "size": [1.7, 0.098, 0.05],
@@ -11949,23 +12955,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-40",
-          "type": "box",
-          "pos": [22.25, 4.42, -0.15],
-          "size": [1.4, 0.08, 0.1],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-1-ext-41",
-          "type": "box",
-          "pos": [22.25, 5.802, -0.12],
-          "size": [1.3, 0.098, 0.05],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-1-ext-42",
+          "id": "dorms-1-ext-36",
           "type": "box",
           "pos": [26.75, 4.42, -0.15],
           "size": [1.8, 0.08, 0.1],
@@ -11973,7 +12963,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-43",
+          "id": "dorms-1-ext-37",
           "type": "box",
           "pos": [26.75, 5.802, -0.12],
           "size": [1.7, 0.098, 0.05],
@@ -11981,7 +12971,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-44",
+          "id": "dorms-1-ext-38",
           "type": "box",
           "pos": [14.5, 6.65, 12.12],
           "size": [29.2, 0.35, 0.03],
@@ -11989,7 +12979,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-45",
+          "id": "dorms-1-ext-39",
           "type": "box",
           "pos": [2, 5.32, 12.15],
           "size": [1, 0.08, 0.1],
@@ -11997,7 +12987,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-46",
+          "id": "dorms-1-ext-40",
           "type": "box",
           "pos": [2, 5.9, 12.13],
           "size": [0.9, 0.1, 0.05],
@@ -12005,7 +12995,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-47",
+          "id": "dorms-1-ext-41",
           "type": "box",
           "pos": [6, 4.42, 12.15],
           "size": [1.8, 0.08, 0.1],
@@ -12013,7 +13003,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-48",
+          "id": "dorms-1-ext-42",
           "type": "box",
           "pos": [6, 5.8, 12.13],
           "size": [1.7, 0.1, 0.05],
@@ -12021,23 +13011,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-49",
-          "type": "box",
-          "pos": [9.7, 4.42, 12.15],
-          "size": [1.4, 0.08, 0.1],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-1-ext-50",
-          "type": "box",
-          "pos": [9.7, 5.8, 12.13],
-          "size": [1.3, 0.1, 0.05],
-          "color": "#4b4741",
-          "collide": false
-        },
-        {
-          "id": "dorms-1-ext-51",
+          "id": "dorms-1-ext-43",
           "type": "box",
           "pos": [17.3, 4.42, 12.15],
           "size": [1.8, 0.08, 0.1],
@@ -12045,7 +13019,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-52",
+          "id": "dorms-1-ext-44",
           "type": "box",
           "pos": [17.3, 5.8, 12.13],
           "size": [1.7, 0.1, 0.05],
@@ -12053,7 +13027,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-53",
+          "id": "dorms-1-ext-45",
           "type": "box",
           "pos": [24.2, 4.42, 12.15],
           "size": [1.8, 0.08, 0.1],
@@ -12061,7 +13035,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-54",
+          "id": "dorms-1-ext-46",
           "type": "box",
           "pos": [24.2, 5.8, 12.13],
           "size": [1.7, 0.1, 0.05],
@@ -12069,7 +13043,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-55",
+          "id": "dorms-1-ext-47",
           "type": "box",
           "pos": [-0.11, 0.12, 2.73],
           "size": [0.03, 0.78, 5.25],
@@ -12077,7 +13051,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-56",
+          "id": "dorms-1-ext-48",
           "type": "box",
           "pos": [-0.11, 0.12, 9.28],
           "size": [0.03, 0.78, 5.25],
@@ -12085,7 +13059,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-57",
+          "id": "dorms-1-ext-49",
           "type": "box",
           "pos": [-0.11, 3.15, 6],
           "size": [0.03, 0.25, 11.8],
@@ -12093,7 +13067,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-58",
+          "id": "dorms-1-ext-50",
           "type": "box",
           "pos": [-0.15, 1.72, 9.6],
           "size": [0.1, 0.08, 1],
@@ -12101,7 +13075,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-59",
+          "id": "dorms-1-ext-51",
           "type": "box",
           "pos": [-0.12, 2.302, 9.6],
           "size": [0.05, 0.098, 0.9],
@@ -12109,7 +13083,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-60",
+          "id": "dorms-1-ext-52",
           "type": "box",
           "pos": [29.12, 0.12, 2.73],
           "size": [0.03, 0.778, 5.25],
@@ -12117,7 +13091,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-61",
+          "id": "dorms-1-ext-53",
           "type": "box",
           "pos": [29.12, 0.12, 9.28],
           "size": [0.03, 0.78, 5.25],
@@ -12125,7 +13099,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-62",
+          "id": "dorms-1-ext-54",
           "type": "box",
           "pos": [29.12, 3.15, 6],
           "size": [0.03, 0.25, 11.8],
@@ -12133,7 +13107,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-63",
+          "id": "dorms-1-ext-55",
           "type": "box",
           "pos": [29.15, 0.82, 2.4],
           "size": [0.1, 0.08, 1.8],
@@ -12141,7 +13115,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-64",
+          "id": "dorms-1-ext-56",
           "type": "box",
           "pos": [29.13, 2.2, 2.4],
           "size": [0.05, 0.1, 1.7],
@@ -12149,7 +13123,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-65",
+          "id": "dorms-1-ext-57",
           "type": "box",
           "pos": [-0.11, 6.65, 6],
           "size": [0.03, 0.35, 11.8],
@@ -12157,7 +13131,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-66",
+          "id": "dorms-1-ext-58",
           "type": "box",
           "pos": [-0.15, 5.32, 9.6],
           "size": [0.1, 0.08, 1],
@@ -12165,7 +13139,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-67",
+          "id": "dorms-1-ext-59",
           "type": "box",
           "pos": [-0.12, 5.902, 9.6],
           "size": [0.05, 0.098, 0.9],
@@ -12173,7 +13147,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-68",
+          "id": "dorms-1-ext-60",
           "type": "box",
           "pos": [29.12, 6.65, 6],
           "size": [0.03, 0.35, 11.8],
@@ -12181,7 +13155,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-69",
+          "id": "dorms-1-ext-61",
           "type": "box",
           "pos": [29.15, 4.42, 2.4],
           "size": [0.1, 0.08, 1.8],
@@ -12189,7 +13163,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-70",
+          "id": "dorms-1-ext-62",
           "type": "box",
           "pos": [29.13, 5.8, 2.4],
           "size": [0.05, 0.1, 1.7],
@@ -12197,7 +13171,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-71",
+          "id": "dorms-1-ext-63",
           "type": "box",
           "pos": [29.2, 0.12, -0.2],
           "size": [0.14, 7.18, 0.14],
@@ -12205,7 +13179,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-72",
+          "id": "dorms-1-ext-64",
           "type": "box",
           "pos": [-0.2, 0.12, 12.2],
           "size": [0.14, 7.18, 0.14],
@@ -12242,7 +13216,7 @@
           "top": [29.58, 0]
         },
         {
-          "id": "dorms-1-ext-73",
+          "id": "dorms-1-ext-65",
           "type": "box",
           "pos": [14.5, 7.3, 6],
           "size": [29.58, 0.17, 12.6],
@@ -12250,7 +13224,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-74",
+          "id": "dorms-1-ext-66",
           "type": "box",
           "pos": [14.5, 10.88, 6],
           "size": [30.196, 0.14, 0.24],
@@ -12258,7 +13232,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-75",
+          "id": "dorms-1-ext-67",
           "type": "box",
           "pos": [-0.31, 7.82, 6],
           "size": [0.02, 1.95, 1.5],
@@ -12266,7 +13240,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-76",
+          "id": "dorms-1-ext-68",
           "type": "box",
           "pos": [-0.35, 9.22, 6],
           "size": [0.02, 0.3, 0.3],
@@ -12274,7 +13248,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-77",
+          "id": "dorms-1-ext-69",
           "type": "box",
           "pos": [-0.35, 8.92, 5.85],
           "size": [0.02, 0.3, 0.6],
@@ -12282,7 +13256,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-78",
+          "id": "dorms-1-ext-70",
           "type": "box",
           "pos": [-0.35, 8.32, 6],
           "size": [0.02, 0.6, 0.3],
@@ -12290,7 +13264,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-79",
+          "id": "dorms-1-ext-71",
           "type": "box",
           "pos": [-0.35, 8.02, 6],
           "size": [0.02, 0.3, 0.9],
@@ -12298,7 +13272,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-80",
+          "id": "dorms-1-ext-72",
           "type": "box",
           "pos": [29.31, 7.82, 6],
           "size": [0.02, 1.95, 1.5],
@@ -12306,7 +13280,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-81",
+          "id": "dorms-1-ext-73",
           "type": "box",
           "pos": [29.35, 9.22, 6],
           "size": [0.02, 0.3, 0.3],
@@ -12314,7 +13288,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-82",
+          "id": "dorms-1-ext-74",
           "type": "box",
           "pos": [29.35, 8.92, 6.15],
           "size": [0.02, 0.3, 0.6],
@@ -12322,7 +13296,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-83",
+          "id": "dorms-1-ext-75",
           "type": "box",
           "pos": [29.35, 8.32, 6],
           "size": [0.02, 0.6, 0.3],
@@ -12330,7 +13304,7 @@
           "collide": false
         },
         {
-          "id": "dorms-1-ext-84",
+          "id": "dorms-1-ext-76",
           "type": "box",
           "pos": [29.35, 8.02, 6],
           "size": [0.02, 0.3, 0.9],
@@ -12539,6 +13513,111 @@
           "prefab": "dorm-mattress-floor",
           "pos": [120.8, 2.12, 417],
           "id": "prop-28-dorm-mattress-floor",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-toilet",
+          "pos": [107.5, 2.12, 422],
+          "id": "prop-29-dorm-toilet",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-sink",
+          "pos": [108.5, 2.12, 422],
+          "id": "prop-30-dorm-sink",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-shower",
+          "pos": [110, 2.12, 422],
+          "id": "prop-31-dorm-shower",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-toilet-stall",
+          "pos": [111.8, 2.12, 422],
+          "id": "prop-32-dorm-toilet-stall",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-sinks",
+          "pos": [114, 2.12, 422],
+          "id": "prop-33-dorm-sinks",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-washer",
+          "pos": [116, 2.12, 422],
+          "id": "prop-34-dorm-washer",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-dryer",
+          "pos": [116.8, 2.12, 422],
+          "id": "prop-35-dorm-dryer",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-boiler",
+          "pos": [118.6, 2.12, 422],
+          "id": "prop-36-dorm-boiler",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-water-heater",
+          "pos": [120.2, 2.12, 422],
+          "id": "prop-37-dorm-water-heater",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "workbench",
+          "pos": [122.4, 2.12, 422],
+          "id": "prop-38-workbench",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-pipes-wall",
+          "pos": [108.2, 2.12, 427],
+          "id": "prop-39-dorm-pipes-wall",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-key-board",
+          "pos": [110.5, 2.12, 427],
+          "id": "prop-40-dorm-key-board",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-pigeonholes",
+          "pos": [112.3, 2.12, 427],
+          "id": "prop-41-dorm-pigeonholes",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-notice-board",
+          "pos": [114.4, 2.12, 427],
+          "id": "prop-42-dorm-notice-board",
+          "yaw": 0
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-locker",
+          "pos": [116.2, 2.12, 427],
+          "id": "prop-43-dorm-locker",
           "yaw": 0
         }
       ]
@@ -120729,9 +121808,9 @@
       "shore": "3f883aad9ed4",
       "paving": "c1bd9e1b1a9f",
       "buildings": "d6e3abc792f0",
-      "dorms-block-2": "a95da1f64178",
-      "dorms-block-1": "686ea8240643",
-      "props": "79d66c16079b",
+      "dorms-block-2": "e6c0ab4a069b",
+      "dorms-block-1": "082814458dfc",
+      "props": "0463d75cf596",
       "woods/trees": "482d579607f3",
       "woods/undergrowth": "ecaa2afa914d",
       "woods/forest-edges": "d3f7dc7e3b3d",

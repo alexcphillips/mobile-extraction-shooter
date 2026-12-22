@@ -35,7 +35,7 @@ function makeWorld(half = 150, boxes: BoxDef[] = []): CollisionWorld {
 }
 
 const pmcType: EnemyDef = {
-  formatVersion: 2,
+  formatVersion: 3,
   id: 'pmc',
   name: 'PMC',
   faction: 'pmc',
@@ -172,6 +172,47 @@ describe('PMC squads', () => {
     }
   });
 
+  it('arms each PMC from its own pick of a weighted list of loadouts (PMC styles)', () => {
+    const shotgunKit: LoadoutDef = {
+      ...kit,
+      id: 'shotgun-kit',
+      weapons: [{ weight: 1, item: 'shotgun', ammo: [{ weight: 1, item: 'shell' }] }],
+    };
+    const styled: EnemyContent = {
+      ...content,
+      types: new Map([
+        [
+          'pmc',
+          {
+            ...pmcType,
+            loadout: [
+              { weight: 1, loadout: 'kit' },
+              { weight: 1, loadout: 'shotgun-kit' },
+            ],
+          },
+        ],
+      ]),
+      loadouts: new Map([
+        ['kit', kit],
+        ['shotgun-kit', shotgunKit],
+      ]),
+    };
+    const guns = new Set<string>();
+    let mixed = false;
+    for (let seed = 1; seed <= 20; seed++) {
+      const state = createState(seed);
+      const world = makeWorld();
+      startRaid(state, mapOf(ring, { count: [6, 6] }), 1200);
+      startEnemies(state, world, mapOf(ring, { count: [6, 6] }), items, styled);
+      const held = new Set(pmcs(state).map((c) => heldWeapon(c)!.item));
+      for (const g of held) guns.add(g);
+      if (held.size > 1) mixed = true;
+    }
+    expect([...guns].sort()).toEqual(['rifle', 'shotgun']);
+    // picked per PMC, not once for the raid
+    expect(mixed).toBe(true);
+  });
+
   it("keeps squads off spawns by a boss's ground, unless there's nowhere else", () => {
     // A boss patrolling past p0 (100, 0) and p1: no squad starts at either.
     for (let seed = 1; seed <= 10; seed++) {
@@ -252,52 +293,6 @@ describe('PMC squads', () => {
     expect(nearest / all).toBeLessThan(0.95);
   });
 
-  it("starts squads at the map's PMC spawns as well as the player spawns", () => {
-    const state = createState(1);
-    const world = makeWorld();
-    spawnCharacter(state, world, 0, 0, 0, 1);
-    // Your spawn, and two PMC-only spawns.
-    const pmcSpawn = (id: string, x: number, z: number) => ({
-      ...playerSpawn(id, x, z),
-      type: 'pmcSpawn',
-    });
-    const map = mapOf([playerSpawn('a', 0, 0), pmcSpawn('p1', 100, 0), pmcSpawn('p2', -100, 0)], {
-      count: [2, 2],
-    });
-    startRaid(state, map, 1200);
-    startEnemies(state, world, map, items, content);
-    const leaders = pmcs(state).filter((c) => (c.ai!.squadSlot ?? 0) === 0);
-    expect(leaders.length).toBeGreaterThan(0);
-    for (const c of leaders) expect(Math.abs(Math.abs(c.x) - 100)).toBeLessThan(0.1);
-  });
-
-  it('with pmcSpawnsOnly (MT-9), never at an unused player spawn', () => {
-    const pmcSpawn = (id: string, x: number, z: number) => ({
-      ...playerSpawn(id, x, z),
-      type: 'pmcSpawn',
-    });
-    for (let seed = 1; seed <= 20; seed++) {
-      const state = createState(seed);
-      const world = makeWorld();
-      spawnCharacter(state, world, 0, 0, 0, 1);
-      // Free player spawns far from you, and one PMC spawn.
-      const map = mapOf(
-        [
-          playerSpawn('a', 0, 0),
-          playerSpawn('b', 100, 0),
-          playerSpawn('c', 0, 100),
-          pmcSpawn('p1', -100, 0),
-        ],
-        { count: [4, 4], pmcSpawnsOnly: true },
-      );
-      startRaid(state, map, 1200);
-      startEnemies(state, world, map, items, content);
-      const leaders = pmcs(state).filter((c) => (c.ai!.squadSlot ?? 0) === 0);
-      expect(leaders).toHaveLength(1);
-      expect(leaders[0]!.x).toBeCloseTo(-100, 1);
-    }
-  });
-
   it('puts in fewer squads when there are too few clear spawns, and none without pmcs', () => {
     const state = createState(1);
     const world = makeWorld();
@@ -316,45 +311,6 @@ describe('PMC squads', () => {
     const quiet = createState(1);
     startEnemies(quiet, world, mapOf(ring), items, content);
     expect(pmcs(quiet)).toHaveLength(0);
-  });
-
-  it("brings late squads in when too few PMCs are alive, spaced out, none near the raid's end", () => {
-    const late = { squads: 2, from: 60, every: 30, floor: 2 };
-    const state = createState(4);
-    const world = makeWorld();
-    const map = mapOf(ring, { count: [2, 2], squads: 1, late });
-    spawnCharacter(state, world, 0, 0, 0, 1);
-    startRaid(state, map, 1200);
-    startEnemies(state, world, map, items, content);
-    const killAll = () => {
-      for (const c of pmcs(state)) c.health.dead = true;
-    };
-    killAll();
-    run(state, world, 58);
-    expect(pmcs(state)).toHaveLength(0);
-    run(state, world, 3);
-    const first = pmcs(state);
-    expect(first.length).toBeGreaterThan(0);
-    // at a spawn well away from you, as one squad
-    for (const c of first) expect(Math.hypot(c.x, c.z)).toBeGreaterThan(PMC_SQUADS.preferDistance);
-    expect(new Set(first.map((c) => c.ai!.squad)).size).toBe(1);
-    killAll();
-    run(state, world, 20);
-    expect(pmcs(state)).toHaveLength(0);
-    run(state, world, 12);
-    expect(pmcs(state).length).toBeGreaterThan(0);
-    killAll();
-    run(state, world, 120);
-    expect(pmcs(state)).toHaveLength(0);
-
-    // none in the raid's last minutes
-    const end = createState(4);
-    spawnCharacter(end, world, 0, 0, 0, 1);
-    startRaid(end, map, PMC_SQUADS.lateCutoff + 30);
-    startEnemies(end, world, map, items, content);
-    for (const c of pmcs(end)) c.health.dead = true;
-    run(end, world, 90);
-    expect(pmcs(end)).toHaveLength(0);
   });
 
   it('follows its leader in formation, spread out, and stands its own side when it stops', () => {

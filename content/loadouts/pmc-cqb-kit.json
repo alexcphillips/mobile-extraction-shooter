@@ -1,0 +1,553 @@
+{
+  "formatVersion": 2,
+  "id": "pmc-cqb-kit",
+  "weapons": [
+    {
+      "weight": 2,
+      "item": "saiga-12",
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.3
+        },
+        {
+          "item": "quietbore-suppressor",
+          "chance": 0.25
+        },
+        {
+          "item": "breach-brake",
+          "chance": 0.35
+        },
+        {
+          "item": "longbore-barrel",
+          "chance": 0.45
+        },
+        {
+          "item": "quickdraw-hand-stop",
+          "chance": 0.45
+        },
+        {
+          "item": "ribbed-tactical-grip",
+          "chance": 0.45
+        },
+        {
+          "item": "ak-lightweight-skeleton-stock",
+          "chance": 0.45
+        },
+        {
+          "item": "mag-saiga12-10",
+          "chance": 0.5
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "flechette"
+        },
+        {
+          "weight": 4,
+          "item": "slug"
+        }
+      ]
+    },
+    {
+      "weight": 1.5,
+      "item": "mpx",
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.25
+        },
+        {
+          "item": "tri-port-brake",
+          "chance": 0.35
+        },
+        {
+          "item": "quickdraw-hand-stop",
+          "chance": 0.45
+        },
+        {
+          "item": "reinforced-battle-grip",
+          "chance": 0.45
+        },
+        {
+          "item": "reinforced-rail-stock",
+          "chance": 0.45
+        },
+        {
+          "item": "mag-mpx-41",
+          "chance": 0.5
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "ammo-9mm-ap"
+        },
+        {
+          "weight": 3,
+          "item": "ammo-9mm-pbp"
+        },
+        {
+          "weight": 1,
+          "item": "ammo-9mm"
+        }
+      ]
+    },
+    {
+      "weight": 1.5,
+      "item": "p90",
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.25
+        },
+        {
+          "item": "tri-port-brake",
+          "chance": 0.35
+        },
+        {
+          "item": "p90-recoil-pad",
+          "chance": 0.45
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "ammo-57x28-sb193"
+        },
+        {
+          "weight": 1,
+          "item": "ammo-57x28-ss197sr"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-57x28"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "item": "mp7",
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.25
+        },
+        {
+          "item": "tri-port-brake",
+          "chance": 0.35
+        },
+        {
+          "item": "mp7-chromeline-extended-barrel",
+          "chance": 0.45
+        },
+        {
+          "item": "quickdraw-hand-stop",
+          "chance": 0.45
+        },
+        {
+          "item": "reinforced-stability-grip",
+          "chance": 0.45
+        },
+        {
+          "item": "compact-end-plate",
+          "chance": 0.45
+        },
+        {
+          "item": "mag-mp7-40",
+          "chance": 0.5
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 0.7,
+          "item": "ammo-46x30-ap"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-46x30-jsp"
+        },
+        {
+          "weight": 1,
+          "item": "ammo-46x30-subsonic"
+        },
+        {
+          "weight": 3,
+          "item": "ammo-46x30"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "item": "uzi-pro",
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.25
+        },
+        {
+          "item": "tri-port-brake",
+          "chance": 0.35
+        },
+        {
+          "item": "reinforced-end-pad",
+          "chance": 0.45
+        },
+        {
+          "item": "mag-uzi-pro-32",
+          "chance": 0.5
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "ammo-9mm-ap"
+        },
+        {
+          "weight": 3,
+          "item": "ammo-9mm-pbp"
+        },
+        {
+          "weight": 1,
+          "item": "ammo-9mm"
+        }
+      ]
+    },
+    {
+      "weight": 0.5,
+      "item": "k10",
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.25
+        },
+        {
+          "item": "tri-port-brake",
+          "chance": 0.35
+        },
+        {
+          "item": "quickdraw-hand-stop",
+          "chance": 0.45
+        },
+        {
+          "item": "reinforced-rail-stock",
+          "chance": 0.45
+        },
+        {
+          "item": "mag-45acp-30",
+          "chance": 0.5
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "ammo-45acp-ap"
+        },
+        {
+          "weight": 1,
+          "item": "ammo-45acp"
+        }
+      ]
+    },
+    {
+      "weight": 0.7,
+      "item": "mp5",
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.25
+        },
+        {
+          "item": "tri-port-brake",
+          "chance": 0.35
+        },
+        {
+          "item": "mp5-cqb-lightweight-barrel",
+          "chance": 0.45
+        },
+        {
+          "item": "quickdraw-hand-stop",
+          "chance": 0.45
+        },
+        {
+          "item": "reinforced-end-pad",
+          "chance": 0.45
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "ammo-9mm-ap"
+        },
+        {
+          "weight": 3,
+          "item": "ammo-9mm-pbp"
+        },
+        {
+          "weight": 1,
+          "item": "ammo-9mm"
+        }
+      ]
+    },
+    {
+      "weight": 0.25,
+      "item": "aa-12",
+      "attachments": [
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "red-dot",
+          "chance": 0.3
+        },
+        {
+          "item": "quietbore-suppressor",
+          "chance": 0.25
+        },
+        {
+          "item": "breach-brake",
+          "chance": 0.35
+        },
+        {
+          "item": "longbore-barrel",
+          "chance": 0.45
+        },
+        {
+          "item": "mag-aa12-20",
+          "chance": 0.5
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "flechette"
+        },
+        {
+          "weight": 4,
+          "item": "slug"
+        }
+      ]
+    }
+  ],
+  "spares": {
+    "auto": [30, 60],
+    "sniper": [10, 20],
+    "semi": [12, 24],
+    "autoPistol": [20, 40],
+    "byLevel": [1, 1, 0.8, 0.6, 0.4, 0.25]
+  },
+  "helmets": [
+    {
+      "weight": 3,
+      "item": "combat-helmet",
+      "fitted": [
+        {
+          "weight": 1,
+          "item": null
+        },
+        {
+          "weight": 2,
+          "item": "face-shield"
+        }
+      ],
+      "condition": [0.7, 1]
+    },
+    {
+      "weight": 3,
+      "item": "sentry-sealed",
+      "fitted": [
+        {
+          "weight": 1,
+          "item": null
+        },
+        {
+          "weight": 2,
+          "item": "face-shield"
+        }
+      ],
+      "condition": [0.7, 1]
+    },
+    {
+      "weight": 0.5,
+      "item": "heavy-helmet",
+      "fitted": [
+        {
+          "weight": 1,
+          "item": null
+        },
+        {
+          "weight": 1,
+          "item": "heavy-visor"
+        }
+      ],
+      "condition": [0.7, 1]
+    }
+  ],
+  "headsets": [
+    {
+      "weight": 2,
+      "item": null
+    },
+    {
+      "weight": 2,
+      "item": "basic-headset"
+    },
+    {
+      "weight": 2,
+      "item": "tactical-headset"
+    }
+  ],
+  "bodyArmor": [
+    {
+      "weight": 3,
+      "item": "plate-carrier",
+      "condition": [0.7, 1]
+    },
+    {
+      "weight": 2,
+      "item": "bastion-soft-armor",
+      "condition": [0.7, 1]
+    },
+    {
+      "weight": 1,
+      "item": "kite-lv-carrier",
+      "condition": [0.7, 1]
+    }
+  ],
+  "rigs": [
+    {
+      "weight": 2,
+      "item": "talon-plate-rig"
+    },
+    {
+      "weight": 1,
+      "item": "reaper-assault-rig"
+    },
+    {
+      "weight": 1,
+      "item": "specter-modular-rig"
+    },
+    {
+      "weight": 1,
+      "item": "viper-12-chest-rig"
+    },
+    {
+      "weight": 1,
+      "item": "m24-combat-rig"
+    }
+  ],
+  "backpacks": [
+    {
+      "weight": 4,
+      "item": null
+    },
+    {
+      "weight": 2,
+      "item": "small-backpack"
+    }
+  ],
+  "grenades": [
+    {
+      "weight": 1,
+      "item": null
+    },
+    {
+      "weight": 3,
+      "item": "frag-grenade",
+      "count": [1, 2]
+    },
+    {
+      "weight": 1,
+      "item": "smoke-grenade",
+      "count": [1, 1]
+    }
+  ],
+  "meds": [
+    [
+      {
+        "weight": 6,
+        "item": "field-first-aid-kit",
+        "count": [1, 1]
+      },
+      {
+        "weight": 2,
+        "item": "field-first-aid-kit",
+        "count": [2, 2]
+      },
+      {
+        "weight": 2,
+        "item": null
+      }
+    ],
+    [
+      {
+        "weight": 5,
+        "item": "bandage",
+        "count": [1, 1]
+      },
+      {
+        "weight": 3,
+        "item": "bandage",
+        "count": [2, 2]
+      },
+      {
+        "weight": 2,
+        "item": null
+      }
+    ]
+  ]
+}

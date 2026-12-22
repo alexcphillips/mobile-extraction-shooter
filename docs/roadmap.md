@@ -122,7 +122,7 @@ Loot buys something that happens in your next raid. The rules, and Manhunt's des
   | Call out Jug | Port | Sound a horn at a fixed spot; Jug comes to guard a cache there | He stays at that spot, so others can avoid him |
   | Ship's safe | Port | Start a timed safe on the cargo ship, which alerts the Captain's crew | The crew never leaves the ship, so only people aboard are affected |
 
-- [ ] **OP-2. Manhunt: the squad and the hunt.** In the sim: who they fight (a faction of their own in `factions.ts`, with other players left alone until they shoot), coming in at an edge, the rough fix on where you are, leaving when you're dead or out. Start from the late squads (`squads.ts`) and the Captain's fix (`skill.aboard`). Tests for each rule.
+- [ ] **OP-2. Manhunt: the squad and the hunt.** In the sim: who they fight (a faction of their own in `factions.ts`, with other players left alone until they shoot), coming in at an edge, the rough fix on where you are, leaving when you're dead or out. Start from how squads are spawned (`startSquads` in `squads.ts`) and the Captain's fix (`skill.aboard`). Tests for each rule.
 - [ ] **OP-3. Manhunt: roles and clearing rooms.** The pusher, flanker and watcher, and the assault on a room. Today's grenade AI (`considerThrow` in `ai.ts`) can't do it: it won't throw within 10 m, while pushing, or without having just lost sight of you, and aims only straight at you. The pusher needs his own:
   - stop beside the doorway while the others get in place, opening the door if it's shut;
   - try random spots in the room, direct and off walls, and throw only if the simulated grenade (`predictThrow`) ends up in the room and he has cover from it;

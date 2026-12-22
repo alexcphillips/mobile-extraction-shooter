@@ -382,26 +382,30 @@ function frontDesk() {
 
 const FABRIC = { fabric: '#7b5a47', 'fabric-dark': '#5e4537', leg: '#2f302d' };
 
-/** An upholstered seat W wide, D deep: a base, padded arms, a back leaning back, `n` seat cushions (the second one sagging). Faces +z. */
-function upholstered(W, D, n) {
-  const half = W / 2, armW = 0.18, inner = half - armW;
+/**
+ * An upholstered seat W wide, D deep, faces +z: a base, padded arms `armW` wide, an upright back
+ * frame with a loose cushion leaning on it per seat, and `n` seat cushions (the second one sagging).
+ */
+function upholstered(W, D, n, armW) {
+  const half = W / 2, inner = half - armW;
   const parts = [box(0, 0.1, 0, W, 0.28, D, 'fabric-dark')]; // base: collides
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push(box(sx * (half - 0.08), 0, sz * (D / 2 - 0.06), 0.05, 0.1, 0.05, 'leg', drawn)); // legs
   for (const sx of [-1, 1]) parts.push(box(sx * (half - armW / 2), 0.38, 0, armW, 0.24, D, 'fabric', { bulge: [0, 0, 0, 0.03, 0, 0] })); // arms
-  parts.push(box(0, 0.38, -(D / 2 - 0.12), 2 * inner, 0.5, 0.24, 'fabric', { pitch: -8, bulge: [0, 0, 0, 0.02, 0, 0.04] })); // back
+  parts.push(box(0, 0.38, -(D / 2 - 0.09), 2 * inner, 0.52, 0.18, 'fabric-dark', { bulge: [0, 0, 0, 0.03, 0, 0] })); // back frame: collides
   const cw = (2 * inner - 0.01 * (n - 1)) / n;
   for (let k = 0; k < n; k++) {
     const x = -inner + cw / 2 + k * (cw + 0.01);
     const sag = k === 1;
-    parts.push(box(x, 0.38, 0.1, cw, sag ? 0.11 : 0.14, D - 0.24, 'fabric', { ...drawn, bulge: [0, 0, 0, sag ? 0.005 : 0.03, 0, 0.02] }));
+    parts.push(box(x, 0.5, -(D / 2 - 0.25), cw, 0.4, 0.14, 'fabric', { ...drawn, pitch: -10, bulge: [0.01, 0.01, 0, 0.03, 0, 0.05] })); // back cushion, leaning on the frame
+    parts.push(box(x, 0.38, 0.16, cw, sag ? 0.11 : 0.14, D - 0.32, 'fabric', { ...drawn, bulge: [0, 0, 0, sag ? 0.005 : 0.03, 0, 0.02] })); // seat cushion
   }
   return parts;
 }
 function couch() {
-  return prefab('dorm-couch', 'Dorm couch', FABRIC, upholstered(2.0, 0.88, 2), { instanced: true });
+  return prefab('dorm-couch', 'Dorm couch', FABRIC, upholstered(2.0, 0.9, 2, 0.18), { instanced: true });
 }
 function armchair() {
-  return prefab('dorm-armchair', 'Dorm armchair', FABRIC, upholstered(0.82, 0.82, 1), { instanced: true });
+  return prefab('dorm-armchair', 'Dorm armchair', FABRIC, upholstered(0.86, 0.86, 1, 0.13), { instanced: true });
 }
 
 /** A low smoked-laminate coffee table on chrome legs, with an empty shelf under it. */
@@ -430,22 +434,46 @@ function tv() {
   return prefab('dorm-tv', 'Dorm TV on a cart', { cart: '#5c6362', tv: '#4a4541', 'tv-dark': '#2b2a28', screen: '#262c2e', knob: '#9aa0a0' }, n, { instanced: true });
 }
 
-/** A mess table 2.6 m long (along x) on steel trestles, with a fixed bench down each side. */
+/** A straight steel member from (y0, z0) to (y1, z1) at x, `w` wide and `t` thick: a tilted box. */
+function strut(x, y0, z0, y1, z1, w, t, color, extra = {}) {
+  const [dy, dz] = [y1 - y0, z1 - z0];
+  const L = Math.hypot(dy, dz);
+  const pitch = r3((Math.atan2(dz, dy) * 180) / Math.PI);
+  return box(x, r3((y0 + y1) / 2 - L / 2), r3((z0 + z1) / 2), w, r3(L), t, color, { ...extra, pitch });
+}
+
+/**
+ * A mess-hall table and its two benches on one welded frame, 2.6 m long along x: a pale laminate
+ * top with aluminum edging, A-frame legs of painted tube at each end, crossbars carrying both
+ * benches on their own posts, stretchers between the ends. The seats are a darker laminate.
+ */
 function messTable() {
-  const L = 2.6;
-  const n = [box(0, 0.72, 0, L, 0.03, 0.8, 'top')];
-  for (const sz of [-1, 1]) n.push(box(0, 0.705, sz * 0.404, L, 0.03, 0.008, 'edge', drawn)); // edge bands
-  for (const x of [-1.0, 1.0]) {
-    n.push(box(x, 0.06, 0, 0.06, 0.6, 0.06, 'steel', drawn)); // upright
-    n.push(box(x, 0, 0, 0.06, 0.06, 0.7, 'steel', drawn)); // foot
-    n.push(box(x, 0.66, 0, 0.06, 0.06, 0.7, 'steel', drawn)); // head under the top
+  const L = 2.6, X = 1.05;
+  const n = [
+    box(0, 0.71, 0, L, 0.04, 0.8, 'top'), // top: collides
+    box(0, 0.705, 0.405, L, 0.05, 0.01, 'edge', drawn), // aluminum edging
+    box(0, 0.705, -0.405, L, 0.05, 0.01, 'edge', drawn),
+    box(L / 2 + 0.005, 0.705, 0, 0.01, 0.05, 0.82, 'edge', drawn),
+    box(-(L / 2 + 0.005), 0.705, 0, 0.01, 0.05, 0.82, 'edge', drawn),
+    box(0, 0.66, 0.3, 2.3, 0.05, 0.04, 'frame', drawn), // rails under the top
+    box(0, 0.66, -0.3, 2.3, 0.05, 0.04, 'frame', drawn),
+  ];
+  for (const x of [-X, X]) {
+    n.push(box(x, 0.36, 0, 0.05, 0.05, 1.6, 'frame', drawn)); // crossbar under both benches
+    for (const s of [-1, 1]) {
+      n.push(strut(x, 0.0, s * 0.42, 0.68, s * 0.12, 0.05, 0.05, 'frame', drawn)); // A-frame leg up to the top
+      n.push(box(x, 0, s * 0.45, 0.08, 0.015, 0.08, 'foot', drawn)); // its foot
+      n.push(box(x, 0, s * 0.72, 0.05, 0.36, 0.05, 'frame', drawn)); // bench post
+      n.push(box(x, 0, s * 0.72, 0.08, 0.015, 0.08, 'foot', drawn));
+    }
   }
-  n.push(box(0, 0.3, 0, 2.0, 0.05, 0.04, 'steel', drawn)); // stretcher
-  for (const sz of [-1, 1]) {
-    n.push(box(0, 0.42, sz * 0.62, L, 0.04, 0.3, 'seat')); // bench seat: collides
-    for (const x of [-1.0, 1.0]) n.push(box(x, 0, sz * 0.62, 0.05, 0.42, 0.24, 'steel', drawn)); // its legs
+  for (const s of [-1, 1]) {
+    n.push(box(0, 0.18, s * 0.335, 2.05, 0.04, 0.04, 'frame', drawn)); // stretchers between the A-frames
+    n.push(box(0, 0.41, s * 0.62, L, 0.04, 0.32, 'seat')); // bench seat: collides
+    n.push(box(0, 0.405, s * 0.785, L, 0.05, 0.01, 'edge', drawn)); // its edging
+    n.push(box(0, 0.405, s * 0.455, L, 0.05, 0.01, 'edge', drawn));
   }
-  return prefab('dorm-mess-table', 'Dorm mess table and benches', { top: '#b1aa98', edge: '#4f4c45', steel: '#5b6866', seat: '#8a6e52' }, n, { instanced: true });
+  return prefab('dorm-mess-table', 'Dorm mess table and benches', { top: '#c2bba8', edge: '#a4a9a8', frame: '#3f5f6b', foot: '#2b2d2d', seat: '#4f6d6a' }, n, { instanced: true });
 }
 
 /** The mess hall's serving counter, 2 m long: steel panels, a tray slide along the diners' side (+z). */
@@ -546,7 +574,254 @@ function floorMattress() {
   return prefab('dorm-mattress-floor', 'Dorm mattress on the floor', slots('mattress', 'sheet', 'blanket', 'pillow'), n, { instanced: true });
 }
 
+// ---- batch 3: the washrooms, the laundry, the boiler room, the lobby's walls and the lockers ----
+
+const PORCELAIN = { porcelain: '#d6d3ca', 'porcelain-dark': '#b9b6ad', chrome: '#9aa0a0', dark: '#2b2d2d' };
+
+/** A close-coupled toilet, its tank against the wall (-z), the seat lid up. */
+function toilet() {
+  const n = [
+    box(0, 0, 0.02, 0.22, 0.36, 0.36, 'porcelain', { top: [0.3, 0.44] }), // pedestal: collides
+    box(0, 0.3, 0.08, 0.38, 0.1, 0.5, 'porcelain', { ...drawn, bulge: [0.02, 0.02, 0, 0, 0.02, 0.06] }), // bowl
+    box(0, 0.4, 0.08, 0.38, 0.03, 0.48, 'porcelain-dark', drawn), // seat
+    box(0, 0.43, -0.155, 0.36, 0.44, 0.025, 'porcelain-dark', drawn), // lid, up
+    box(0, 0.4, -0.26, 0.42, 0.38, 0.18, 'porcelain'), // tank: collides
+    box(0, 0.78, -0.26, 0.44, 0.03, 0.2, 'porcelain-dark', drawn), // tank lid
+    box(-0.15, 0.7, -0.168, 0.06, 0.015, 0.02, 'chrome', drawn), // flush lever
+  ];
+  return prefab('dorm-toilet', 'Dorm toilet', PORCELAIN, n, { instanced: true });
+}
+
+/** A pedestal basin, its back to the wall (-z), one mixer tap. */
+function sink() {
+  const n = [
+    box(0, 0, -0.05, 0.18, 0.72, 0.16, 'porcelain', { top: [0.22, 0.2] }), // pedestal: collides
+    box(0, 0.72, 0, 0.52, 0.14, 0.42, 'porcelain', { bulge: [0.02, 0.02, 0.04, 0, 0.0, 0.03] }), // basin
+    box(0, 0.86, 0.02, 0.4, 0.004, 0.3, 'porcelain-dark', drawn), // its bowl
+    cyl(0, 0.86, -0.17, 0.018, 0.07, 'chrome', drawn), // tap
+    box(0, 0.9, -0.12, 0.03, 0.03, 0.1, 'chrome', drawn), // spout
+  ];
+  return prefab('dorm-sink', 'Dorm basin', PORCELAIN, n, { instanced: true });
+}
+
+/** A tiled shower stall 0.95 m square, open at +z: a tray, three tiled walls, a curtain half drawn, a head on a riser. */
+function shower() {
+  const n = [
+    box(0, 0, 0, 0.95, 0.06, 0.95, 'porcelain'), // tray
+    box(0, 0.06, -0.465, 0.91, 2.0, 0.02, 'tile'), // back
+    box(-0.465, 0.06, 0, 0.02, 2.0, 0.95, 'tile'), // sides
+    box(0.465, 0.06, 0, 0.02, 2.0, 0.95, 'tile'),
+    cyl(0, 0.06, 0, 0.04, 0.003, 'dark', drawn), // drain
+    cyl(0, r3(1.95 - 0.455), 0.44, 0.012, 0.91, 'chrome', { ...drawn, roll: 90 }), // curtain rail
+    box(-0.24, 0.3, 0.44, 0.44, 1.64, 0.04, 'curtain', { ...drawn, bulge: [0, 0, 0, 0, 0.03, 0.03] }), // curtain, pushed aside
+    cyl(0.2, 1.2, -0.443, 0.012, 0.8, 'chrome', drawn), // riser
+    box(0.2, 1.98, -0.415, 0.025, 0.025, 0.06, 'chrome', drawn), // arm
+    box(0.2, 1.95, -0.37, 0.1, 0.03, 0.08, 'chrome', drawn), // head
+    cyl(0.2, 1.19, -0.445, 0.04, 0.02, 'chrome', { ...drawn, pitch: 90 }), // valve
+  ];
+  for (const y of [0.56, 1.06, 1.56]) n.push(box(0, y, -0.455, 0.91, 0.006, 0.004, 'grout', drawn)); // tile courses
+  return prefab('dorm-shower', 'Dorm shower stall', { ...PORCELAIN, tile: '#a3b3ae', grout: '#7d8b87', curtain: '#8d9a8f' }, n, { instanced: true });
+}
+
+/** A walled toilet stall 0.95 x 1.5 m: partitions on chrome feet, a door with a vacancy lock at +z, a toilet against the back wall. */
+function toiletStall() {
+  const n = [];
+  for (const sx of [-1, 1]) {
+    n.push(box(sx * 0.465, 0.15, -0.015, 0.03, 1.75, 1.47, 'partition')); // side partitions
+    for (const z of [-0.6, 0.55]) n.push(box(sx * 0.465, 0, z, 0.04, 0.15, 0.04, 'chrome', drawn)); // feet
+    n.push(box(sx * 0.395, 0.15, 0.735, 0.17, 1.75, 0.03, 'partition')); // front panels beside the door
+    n.push(box(sx * 0.395, 0, 0.735, 0.04, 0.15, 0.04, 'chrome', drawn));
+  }
+  n.push(box(0, 1.9, 0.735, 0.96, 0.04, 0.04, 'chrome', drawn)); // head rail
+  n.push({ type: 'door', pos: [0, 0.15, 0.735], size: [0.6, 1.73], thickness: 0.03, color: 'partition', hinge: 'left', vacancy: true });
+  n.push({ type: 'prefab', prefab: 'dorm-toilet', pos: [0, 0, -0.4], yaw: 0 });
+  return prefab('dorm-toilet-stall', 'Dorm toilet stall', { partition: '#6f8582', chrome: '#9aa0a0' }, n);
+}
+
+/** A run of three basins in a stone counter, 1.6 m along x, its back to the wall: a skirt, a splashback, a mirror over it. */
+function sinkRun() {
+  const n = [
+    box(0, 0.78, 0, 1.6, 0.06, 0.5, 'counter'), // collides
+    box(0, 0.62, 0.235, 1.6, 0.16, 0.03, 'counter', drawn), // skirt
+    box(0, 0.84, -0.24, 1.6, 0.2, 0.02, 'tile', drawn), // splashback
+    box(0, 1.04, -0.24, 1.5, 0.66, 0.012, 'mirror', drawn), // mirror
+    box(-0.78, 0, 0.0, 0.04, 0.78, 0.46, 'chrome', drawn), // end brackets
+    box(0.78, 0, 0.0, 0.04, 0.78, 0.46, 'chrome', drawn),
+  ];
+  for (const x of [-0.52, 0, 0.52]) {
+    n.push(box(x, 0.84, 0.03, 0.38, 0.004, 0.3, 'porcelain-dark', drawn)); // bowl
+    n.push(cyl(x, 0.84, -0.19, 0.016, 0.1, 'chrome', drawn)); // tap
+    n.push(box(x, 0.91, -0.14, 0.025, 0.025, 0.1, 'chrome', drawn)); // spout
+  }
+  return prefab('dorm-sinks', 'Dorm basin run', { counter: '#9a9a92', tile: '#a3b3ae', mirror: '#b7c2c3', 'porcelain-dark': '#b9b6ad', chrome: '#9aa0a0' }, n, { instanced: true });
+}
+
+const LAUNDRY = { enamel: '#cfccc2', 'enamel-dark': '#aeaba1', panel: '#7d8382', dark: '#262829' };
+
+/** A top-loading washer with its lid propped open on an empty drum; controls on a backsplash (-z). */
+function washer() {
+  const n = [
+    box(0, 0.02, 0, 0.64, 0.86, 0.64, 'enamel'), // collides
+    box(0, 0.88, 0.04, 0.64, 0.02, 0.56, 'enamel-dark', drawn), // top
+    cyl(0, 0.9, 0.06, 0.2, 0.004, 'dark', { ...drawn, sides: 12 }), // the empty drum
+    box(0, 0.88, -0.29, 0.64, 0.18, 0.06, 'enamel', drawn), // backsplash
+    box(0, 0.9, -0.22, 0.5, 0.46, 0.02, 'enamel', { ...drawn, pitch: -12 }), // lid, open
+  ];
+  for (const x of [-0.2, 0.15]) n.push(cyl(x, 0.97, -0.25, 0.035, 0.02, 'panel', { ...drawn, pitch: 90 })); // dials
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) n.push(box(sx * 0.27, 0, sz * 0.27, 0.05, 0.02, 0.05, 'dark', drawn)); // feet
+  return prefab('dorm-washer', 'Dorm washer', LAUNDRY, n, { instanced: true });
+}
+
+/** A front-loading dryer, its round door hanging open on an empty drum. */
+function dryer() {
+  const n = [
+    box(0, 0.02, 0, 0.64, 0.86, 0.64, 'enamel'), // collides
+    box(0, 0.88, 0, 0.66, 0.02, 0.66, 'enamel-dark', drawn), // top
+    box(0, 0.72, 0.322, 0.6, 0.12, 0.006, 'panel', drawn), // control strip
+    cyl(0, 0.41, 0.32, 0.22, 0.01, 'dark', { ...drawn, sides: 12, pitch: 90 }), // the empty drum
+  ];
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) n.push(box(sx * 0.27, 0, sz * 0.27, 0.05, 0.02, 0.05, 'dark', drawn));
+  // the door, hinged at the drum's left edge, swung a little past square
+  const [hx, hz] = [-0.22, 0.32];
+  const [dx, dz] = [-0.17, 0.985];
+  const yaw = r3((Math.atan2(-dz, dx) * 180) / Math.PI);
+  const c = 0.21;
+  const [cx, cz] = [hx + dx * c, hz + dz * c];
+  const [nx, nz] = [Math.sin((yaw * Math.PI) / 180), Math.cos((yaw * Math.PI) / 180)];
+  n.push(box(cx, 0.195, cz, 0.44, 0.44, 0.06, 'enamel-dark', { ...drawn, yaw }));
+  n.push(box(cx + nx * 0.031, 0.265, cz + nz * 0.031, 0.3, 0.3, 0.004, 'dark', { ...drawn, yaw })); // its glass
+  return prefab('dorm-dryer', 'Dorm dryer', LAUNDRY, n, { instanced: true });
+}
+
+/** A cast-iron boiler painted green: a burner hatch, a pressure gauge, a flue and two pipes up to the ceiling. */
+function boiler() {
+  const n = [
+    box(0, 0, 0, 1.14, 0.1, 0.94, 'dark', drawn), // plinth
+    box(0, 0.1, 0, 1.1, 1.3, 0.9, 'green'), // body: collides
+    box(0, 1.4, 0, 1.14, 0.05, 0.94, 'green-dark', drawn), // cap
+    box(0, 0.35, 0.455, 0.4, 0.3, 0.02, 'green-dark', drawn), // burner hatch
+    box(0.15, 0.48, 0.47, 0.06, 0.02, 0.03, 'steel', drawn), // its handle
+    cyl(0.3, 1.14, 0.46, 0.06, 0.02, 'steel', { ...drawn, pitch: 90 }), // gauge
+    cyl(0.3, 1.147, 0.473, 0.05, 0.006, 'gauge', { ...drawn, pitch: 90 }),
+    cyl(0, 1.45, -0.2, 0.12, 1.0, 'flue', drawn), // flue
+  ];
+  for (const x of [-0.3, 0.3]) n.push(box(x, 0.12, 0.452, 0.01, 1.26, 0.006, 'green-dark', drawn)); // section seams
+  for (const x of [-0.35, 0.35]) n.push(cyl(x, 1.45, -0.3, 0.04, 0.9, 'pipe', drawn)); // flow and return
+  return prefab('dorm-boiler', 'Dorm boiler', { green: '#5d6e5a', 'green-dark': '#465444', dark: '#2b2d2d', steel: '#9aa0a0', gauge: '#d8d2c0', flue: '#5a5d5c', pipe: '#7a6a58' }, n, { instanced: true });
+}
+
+/** A tall hot-water cylinder on a base ring, two pipes up from its cap and a relief valve. */
+function waterHeater() {
+  const n = [
+    cyl(0, 0, 0, 0.32, 0.05, 'dark', { ...drawn, sides: 12 }),
+    cyl(0, 0.05, 0, 0.3, 1.45, 'tank', { sides: 12 }), // collides
+    cyl(0, 1.5, 0, 0.26, 0.05, 'tank-dark', { ...drawn, sides: 12 }),
+    box(0.3, 1.2, 0, 0.06, 0.04, 0.04, 'steel', drawn), // relief valve
+  ];
+  for (const x of [-0.1, 0.1]) n.push(cyl(x, 1.55, 0, 0.025, 0.6, 'pipe', drawn));
+  return prefab('dorm-water-heater', 'Dorm water heater', { tank: '#c9c6bc', 'tank-dark': '#a9a69c', dark: '#2b2d2d', steel: '#9aa0a0', pipe: '#7a6a58' }, n, { instanced: true });
+}
+
+/** Pipework up a wall: two risers from the floor, two runs along x, a valve wheel on each riser. Its back is to the wall (-z). */
+function pipesWall() {
+  const n = [
+    cyl(-0.8, 0, 0, 0.04, 2.6, 'pipe'),
+    cyl(-0.65, 0, 0, 0.04, 2.3, 'pipe'),
+    cyl(0.05, r3(2.2 - 0.9), 0, 0.04, 1.8, 'pipe', { roll: 90 }), // top run, its middle at 2.2 m
+    cyl(0.125, r3(0.4 - 0.775), 0, 0.04, 1.55, 'pipe', { roll: 90 }), // low run, its middle at 0.4 m
+  ];
+  for (const x of [-0.8, -0.65]) n.push(cyl(x, 1.19, 0.045, 0.08, 0.02, 'valve', { ...drawn, pitch: 90 }));
+  return prefab('dorm-pipes-wall', 'Dorm wall pipework', { pipe: '#7a6a58', valve: '#7d3a32' }, n, { instanced: true });
+}
+
+/** The lobby's key board, hung on the wall behind the front desk: an open frame of brass hooks, numbered, every hook empty. Hangs 1.2 to 1.9 m up. */
+function keyBoard() {
+  const n = [
+    box(0, 1.2, 0, 0.6, 0.7, 0.02, 'board'),
+    box(-0.29, 1.2, 0.03, 0.02, 0.7, 0.04, 'frame'),
+    box(0.29, 1.2, 0.03, 0.02, 0.7, 0.04, 'frame'),
+    box(0, 1.2, 0.03, 0.56, 0.02, 0.04, 'frame'),
+    box(0, 1.88, 0.03, 0.56, 0.02, 0.04, 'frame'),
+  ];
+  for (const y of [1.34, 1.5, 1.66, 1.82]) for (const x of [-0.2, -0.1, 0, 0.1, 0.2]) {
+    n.push(box(x, y, 0.03, 0.008, 0.008, 0.04, 'brass', drawn)); // hook
+    n.push(box(x, y - 0.045, 0.0105, 0.05, 0.025, 0.002, 'label', drawn)); // its number tag
+  }
+  return prefab('dorm-key-board', 'Dorm key board (wall)', { board: '#6e5a46', frame: '#4f4033', brass: '#8d8471', label: '#d8d2c2' }, n, { instanced: true });
+}
+
+/** A wall of open pigeonholes for the residents' mail, 1.2 m wide, every cubby empty. */
+function pigeonholes() {
+  const n = [
+    box(-0.585, 0, 0, 0.03, 1.6, 0.32, 'wood'),
+    box(0.585, 0, 0, 0.03, 1.6, 0.32, 'wood'),
+    box(0, 1.57, 0, 1.14, 0.03, 0.32, 'wood'),
+    box(0, 0, 0, 1.14, 0.1, 0.32, 'wood-dark'),
+    box(0, 0.1, -0.152, 1.14, 1.47, 0.016, 'wood-dark'), // back
+  ];
+  for (const x of [-0.285, 0, 0.285]) n.push(box(x, 0.1, 0.005, 0.012, 1.47, 0.3, 'wood', drawn));
+  for (const y of [0.39, 0.68, 0.97, 1.26]) n.push(box(0, y, 0.0075, 1.14, 0.012, 0.305, 'wood', drawn));
+  return prefab('dorm-pigeonholes', 'Dorm pigeonholes', { wood: '#9b8063', 'wood-dark': '#80684f' }, n, { instanced: true });
+}
+
+/** A cork notice board in a wooden frame, hung 1.0 to 1.9 m up, with a few faded notices pinned crooked. */
+function noticeBoard() {
+  const n = [
+    box(0, 1.0, 0, 1.2, 0.9, 0.02, 'cork'),
+    box(-0.61, 0.99, 0.005, 0.03, 0.92, 0.035, 'frame'),
+    box(0.61, 0.99, 0.005, 0.03, 0.92, 0.035, 'frame'),
+    box(0, 0.98, 0.005, 1.25, 0.03, 0.035, 'frame'),
+    box(0, 1.9, 0.005, 1.25, 0.03, 0.035, 'frame'),
+  ];
+  for (const [x, y, roll, c] of [[-0.35, 1.35, 4, 'paper'], [-0.05, 1.5, -3, 'paper-2'], [0.3, 1.25, 6, 'paper'], [0.05, 1.1, -2, 'paper-2']]) n.push(box(x, y, 0.0105, 0.21, 0.3, 0.002, c, { ...drawn, roll }));
+  return prefab('dorm-notice-board', 'Dorm notice board (wall)', { cork: '#a8875f', frame: '#5f4c3b', paper: '#d8d2c2', 'paper-2': '#c9cfc9' }, n, { instanced: true });
+}
+
+// ---- the double room's locker: a container, with its open look ----
+const LK = { W: 0.5, D: 0.5, H: 1.8 };
+const LOCKER_COLORS = { steel: '#6b7a7c', door: '#768587', dark: '#2a2d2e', chrome: '#9aa0a0', inside: '#2e2f2d', cloth: '#6d6a5e' };
+/** A tall steel locker, two narrow doors with vents and a pull; it stands on a dark plinth. Searchable. */
+function locker() {
+  const { W, D } = LK;
+  const z = D / 2;
+  const parts = [box(0, 0.1, 0, W, 1.7, D, 'steel'), box(0, 0, 0, W - 0.04, 0.1, D - 0.04, 'dark', drawn)];
+  for (const sx of [-1, 1]) {
+    const cx = sx * 0.1225;
+    parts.push(box(cx, 0.12, z + 0.006, 0.235, 1.66, 0.012, 'door', drawn));
+    for (const y of [1.55, 1.6, 1.65, 0.25, 0.3]) parts.push(box(cx, y, z + 0.0125, 0.14, 0.012, 0.004, 'dark', drawn)); // vents
+    parts.push(box(sx * 0.03, 0.9, z + 0.015, 0.02, 0.12, 0.02, 'chrome', drawn)); // pull
+  }
+  return prefab('dorm-locker', 'Dorm locker', LOCKER_COLORS, [
+    { type: 'group', name: 'Locker', pos: [0, 0, 0], loot: { container: 'locker', searched: 'dorm-locker-open' }, nodes: parts },
+  ]);
+}
+/** The locker searched: its doors swung wide, a dark inside, a shelf, a coat on the hook. */
+function lockerOpen() {
+  const { W, D } = LK;
+  const z = D / 2;
+  const n = [
+    box(-(W / 2 - 0.01), 0.1, 0, 0.02, 1.7, D, 'steel', drawn),
+    box(W / 2 - 0.01, 0.1, 0, 0.02, 1.7, D, 'steel', drawn),
+    box(0, 0.1, -(z - 0.01), W - 0.04, 1.7, 0.02, 'inside', drawn), // back
+    box(0, 0.1, 0.01, W - 0.04, 0.02, D - 0.02, 'inside', drawn), // floor
+    box(0, 1.78, 0.01, W - 0.04, 0.02, D - 0.02, 'steel', drawn), // roof
+    box(0, 1.5, 0.01, W - 0.04, 0.02, D - 0.06, 'steel', drawn), // shelf
+    box(0, 0, 0, W - 0.04, 0.1, D - 0.04, 'dark', drawn),
+    box(0, 0.62, -0.16, 0.36, 0.86, 0.12, 'cloth', { ...drawn, bulge: [0.02, 0.02, 0, 0, 0.02, 0.03] }), // a coat on the hook
+    box(0, 1.46, -0.21, 0.04, 0.04, 0.06, 'chrome', drawn), // the hook
+  ];
+  for (const sx of [-1, 1]) {
+    const [hx, hz] = [sx * (W / 2), z];
+    const [dx, dz] = [sx * 0.34, 0.94];
+    const yaw = r3((Math.atan2(-dz, dx) * 180) / Math.PI);
+    const c = 0.1175 - 0.01;
+    n.push(box(hx + dx * c, 0.12, hz + dz * c, 0.235, 1.66, 0.012, 'door', { ...drawn, yaw }));
+  }
+  return prefab('dorm-locker-open', 'Dorm locker (searched)', LOCKER_COLORS, n);
+}
+
 const prefabs = [bedSingle(), bedSingle2(), bedDouble(), wardrobe(), wardrobeOpen(), bookcaseDusty(), bookcaseBare(), table(), chair(), desk(), nightstand(), counter(), counterSink(), frontDesk(),
-  couch(), armchair(), coffeeTable(), tv(), messTable(), servingCounter(), stool(), bench(), poolTable(), range(), prepTable(), shelving(), floorMattress()];
+  couch(), armchair(), coffeeTable(), tv(), messTable(), servingCounter(), stool(), bench(), poolTable(), range(), prepTable(), shelving(), floorMattress(),
+  toilet(), sink(), shower(), toiletStall(), sinkRun(), washer(), dryer(), boiler(), waterHeater(), pipesWall(), keyBoard(), pigeonholes(), noticeBoard(), locker(), lockerOpen()];
 await writePrefabs(prefabs, { by: 'scripts/dorm-kit.mjs', dryRun: process.argv.includes('--dry') });
 console.log(`dorm-kit: ${prefabs.map((p) => p.id).join(', ')}`);

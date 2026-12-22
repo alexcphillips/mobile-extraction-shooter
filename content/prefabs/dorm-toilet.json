@@ -1,0 +1,65 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-toilet",
+  "name": "Dorm toilet",
+  "tags": ["home"],
+  "colors": {
+    "porcelain": "#d6d3ca",
+    "porcelain-dark": "#b9b6ad",
+    "chrome": "#9aa0a0",
+    "dark": "#2b2d2d"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0.02],
+      "size": [0.22, 0.36, 0.36],
+      "color": "porcelain",
+      "top": [0.3, 0.44]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0.08],
+      "size": [0.38, 0.1, 0.5],
+      "color": "porcelain",
+      "collide": false,
+      "bulge": [0.02, 0.02, 0, 0, 0.02, 0.06]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4, 0.08],
+      "size": [0.38, 0.03, 0.48],
+      "color": "porcelain-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.43, -0.155],
+      "size": [0.36, 0.44, 0.025],
+      "color": "porcelain-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.4, -0.26],
+      "size": [0.42, 0.38, 0.18],
+      "color": "porcelain"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.78, -0.26],
+      "size": [0.44, 0.03, 0.2],
+      "color": "porcelain-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.15, 0.7, -0.168],
+      "size": [0.06, 0.015, 0.02],
+      "color": "chrome",
+      "collide": false
+    }
+  ]
+}

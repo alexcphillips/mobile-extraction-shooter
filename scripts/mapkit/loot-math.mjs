@@ -45,7 +45,10 @@ export async function loadLoot() {
 /**
  * What a compiled map's containers and loose spots roll per raid, on average.
  * byItem / byTable: id -> { cont, loose } (items picked, rolls made);
- * byKind: container kind -> Map(item -> items picked); byMarker: [id, place, items, leg+myth, value];
+ * byKind: container kind -> Map(item -> items picked); byMarker: [id, place, items, leg+myth,
+ * value, chance it's there, chance it opens empty (containers only)]. containers, spots and
+ * byPlace's containers / spots are counted by the chance each is there (a `oneOf` car's copies
+ * add up to one car), byPlace's empty by the containers there that open empty.
  * markersOf: item -> how many containers and spots can roll it.
  */
 export function mapLoot(ctx, map) {
@@ -66,17 +69,25 @@ export function mapLoot(ctx, map) {
   };
   const placeOf = (id) => (id.startsWith('#') ? '(unnamed)' : id.split('-')[0]);
   // what each container and spot rolls: the game's own math (shared/loot-rates.ts)
-  for (const { marker: m, where, rolls } of lib.markerRolls(map, kinds, blends, tables)) {
-    if (where === 'cont') containers++;
-    else spots++;
+  // counted by the chance each is in the raid, so a car's `oneOf` copies count as one car
+  for (const { marker: m, where, rolls, present, empty } of lib.markerRolls(
+    map,
+    kinds,
+    blends,
+    tables,
+  )) {
+    if (where === 'cont') containers += present;
+    else spots += present;
     const place = placeOf(m.id);
     if (!byPlace.has(place))
-      byPlace.set(place, { containers: 0, spots: 0, n: 0, value: 0, top: 0 });
+      byPlace.set(place, { containers: 0, spots: 0, empty: 0, n: 0, value: 0, top: 0 });
     const P = byPlace.get(place);
-    P[where === 'cont' ? 'containers' : 'spots']++;
+    P[where === 'cont' ? 'containers' : 'spots'] += present;
+    if (where === 'cont') P.empty += present * empty;
     const kind = where === 'cont' ? m.container : null;
     if (kind && !byKind.has(kind)) byKind.set(kind, new Map());
-    const M = [m.id, place, 0, 0, 0];
+    // [id, place, items, legendary+mythic, value, chance it's there, chance it opens empty]
+    const M = [m.id, place, 0, 0, 0, present, empty];
     const seen = new Set();
     for (const [t, r] of rolls) {
       add(byTable, t, where, r);

@@ -1,0 +1,139 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-locker",
+  "name": "Dorm locker",
+  "tags": ["home"],
+  "colors": {
+    "steel": "#6b7a7c",
+    "door": "#768587",
+    "dark": "#2a2d2e",
+    "chrome": "#9aa0a0",
+    "inside": "#2e2f2d",
+    "cloth": "#6d6a5e"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "group",
+      "name": "Locker",
+      "pos": [0, 0, 0],
+      "loot": {
+        "container": "locker",
+        "searched": "dorm-locker-open"
+      },
+      "nodes": [
+        {
+          "type": "box",
+          "pos": [0, 0.1, 0],
+          "size": [0.5, 1.7, 0.5],
+          "color": "steel"
+        },
+        {
+          "type": "box",
+          "pos": [0, 0, 0],
+          "size": [0.46, 0.1, 0.46],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.122, 0.12, 0.256],
+          "size": [0.235, 1.66, 0.012],
+          "color": "door",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.122, 1.55, 0.263],
+          "size": [0.14, 0.012, 0.004],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.122, 1.6, 0.263],
+          "size": [0.14, 0.012, 0.004],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.122, 1.65, 0.263],
+          "size": [0.14, 0.012, 0.004],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.122, 0.25, 0.263],
+          "size": [0.14, 0.012, 0.004],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.122, 0.3, 0.263],
+          "size": [0.14, 0.012, 0.004],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [-0.03, 0.9, 0.265],
+          "size": [0.02, 0.12, 0.02],
+          "color": "chrome",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.123, 0.12, 0.256],
+          "size": [0.235, 1.66, 0.012],
+          "color": "door",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.123, 1.55, 0.263],
+          "size": [0.14, 0.012, 0.004],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.123, 1.6, 0.263],
+          "size": [0.14, 0.012, 0.004],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.123, 1.65, 0.263],
+          "size": [0.14, 0.012, 0.004],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.123, 0.25, 0.263],
+          "size": [0.14, 0.012, 0.004],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.123, 0.3, 0.263],
+          "size": [0.14, 0.012, 0.004],
+          "color": "dark",
+          "collide": false
+        },
+        {
+          "type": "box",
+          "pos": [0.03, 0.9, 0.265],
+          "size": [0.02, 0.12, 0.02],
+          "color": "chrome",
+          "collide": false
+        }
+      ]
+    }
+  ]
+}

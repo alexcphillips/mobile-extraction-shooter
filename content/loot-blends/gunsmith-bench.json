@@ -5,6 +5,7 @@
   "about": "A gunsmith's bench: scopes and mounts being fitted, the tools to do it.",
   "mix": {
     "tables": {
+      "optics": 1,
       "attachments": 1,
       "hand-tools": 0.4
     },

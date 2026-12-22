@@ -424,6 +424,80 @@ describe('PMC routes', () => {
     expect(east(ROUTES.areaFor + 10)).toBeLessThan(0.65);
   });
 
+  it('works the minor places first and pushes to the major ones later in the raid', () => {
+    // A minor spot and a major one, each 50 m from the squad, in a 1200 s raid.
+    const world = makeWorld();
+    const nav = new NavGrid(world);
+    const state = createState(3);
+    startPois(
+      state,
+      mapOf([poi('minor', 'loot', -40, 0), { ...poi('major', 'loot', 40, 0), major: true }]),
+    );
+    expect(state.pois![1]!.major).toBe(true);
+    startRaid(state, mapOf([]), 1200);
+    const b = squadAt(state, world, 1, 0, -30);
+    const sb = newSquad(state, world, b[0]!.ai!.squad!);
+    sb.majorAt = 0.5;
+    state.squads = [sb];
+    const major = (share: number): number => {
+      state.waves = { start: state.tick - Math.round(share * 1200 * TICK_RATE) } as WavesState;
+      state.raid!.endTick = state.waves.start + 1200 * TICK_RATE;
+      let n = 0;
+      for (let i = 0; i < 400; i++) if (pickStop(state, sb, b[0]!, nav) === 1) n++;
+      return n / 400;
+    };
+    expect(major(0.05)).toBeLessThan(0.35);
+    expect(major(0.5 + ROUTES.majorRamp + 0.05)).toBeGreaterThan(0.7);
+  });
+
+  it('late in the raid, crosses the map to a major place rather than the minor one by it', () => {
+    // A minor spot 20 m away and a major one 140 m away.
+    const world = makeWorld(160);
+    const nav = new NavGrid(world);
+    const state = createState(5);
+    startPois(
+      state,
+      mapOf([poi('near', 'loot', 0, -20), { ...poi('far', 'loot', 0, 140), major: true }]),
+    );
+    startRaid(state, mapOf([]), 1200);
+    const b = squadAt(state, world, 1, 0, 0);
+    const sb = newSquad(state, world, b[0]!.ai!.squad!);
+    sb.majorAt = 0.4;
+    state.squads = [sb];
+    state.waves = { start: state.tick - Math.round(0.7 * 1200 * TICK_RATE) } as WavesState;
+    state.raid!.endTick = state.waves.start + 1200 * TICK_RATE;
+    let n = 0;
+    for (let i = 0; i < 400; i++) if (pickStop(state, sb, b[0]!, nav) === 1) n++;
+    expect(n / 400).toBeGreaterThan(0.5);
+  });
+
+  it('pushes for a major place another squad is not already heading for', () => {
+    // Two major spots, each 50 m away; a rival squad is heading for the east one.
+    const world = makeWorld();
+    const nav = new NavGrid(world);
+    const state = createState(4);
+    startPois(
+      state,
+      mapOf([
+        { ...poi('west', 'loot', -40, 0), major: true },
+        { ...poi('east', 'loot', 40, 0), major: true },
+      ]),
+    );
+    startRaid(state, mapOf([]), 1200);
+    const a = squadAt(state, world, 1, 60, 60);
+    const b = squadAt(state, world, 1, 0, -30);
+    const sa = newSquad(state, world, a[0]!.ai!.squad!);
+    const sb = newSquad(state, world, b[0]!.ai!.squad!);
+    sb.majorAt = 0.4;
+    state.squads = [sa, sb];
+    sa.stop = 1;
+    state.waves = { start: state.tick - Math.round(0.8 * 1200 * TICK_RATE) } as WavesState;
+    state.raid!.endTick = state.waves.start + 1200 * TICK_RATE;
+    let n = 0;
+    for (let i = 0; i < 400; i++) if (pickStop(state, sb, b[0]!, nav) === 1) n++;
+    expect(n / 400).toBeLessThan(0.35);
+  });
+
   it("keeps off a boss's ground early in the raid, not later", () => {
     // Two loot spots 80 m apart, a boss guarding the east one; the squad 50 m from each.
     const world = makeWorld();

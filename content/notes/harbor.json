@@ -1,5 +1,22 @@
 {
   "formatVersion": 1,
   "map": "harbor",
-  "notes": []
+  "notes": [
+    {
+      "id": "note-2d50cb17",
+      "pos": [77, 6.97, 420.97],
+      "from": [78.78, 7.2, 419.53],
+      "text": "lets break these walls down",
+      "author": "Alexander Phillips",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "note-ca319a72",
+      "pos": [84.43, 2.63, 416.93],
+      "from": [88.99, 3.6, 419.53],
+      "text": "red stripe runs through the interior wall?",
+      "author": "Alexander Phillips",
+      "date": "2026-12-22"
+    }
+  ]
 }

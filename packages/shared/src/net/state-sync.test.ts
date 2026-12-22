@@ -128,8 +128,8 @@ describe('the raid server sync', () => {
 
   it('never sends what only the server needs', () => {
     const { state, tick } = setup(1);
-    (state as unknown as { pmcLate: unknown }).pmcLate = { due: 5 };
+    (state as unknown as { waves: unknown }).waves = { due: 5 };
     const p = tick();
-    expect(JSON.stringify(p ?? {})).not.toContain('pmcLate');
+    expect(JSON.stringify(p ?? {})).not.toContain('"waves"');
   });
 });

@@ -1,0 +1,53 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-sink",
+  "name": "Dorm basin",
+  "tags": ["home"],
+  "colors": {
+    "porcelain": "#d6d3ca",
+    "porcelain-dark": "#b9b6ad",
+    "chrome": "#9aa0a0",
+    "dark": "#2b2d2d"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, -0.05],
+      "size": [0.18, 0.72, 0.16],
+      "color": "porcelain",
+      "top": [0.22, 0.2]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0],
+      "size": [0.52, 0.14, 0.42],
+      "color": "porcelain",
+      "bulge": [0.02, 0.02, 0.04, 0, 0, 0.03]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0.02],
+      "size": [0.4, 0.004, 0.3],
+      "color": "porcelain-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.86, -0.17],
+      "radius": 0.018,
+      "height": 0.07,
+      "sides": 8,
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.12],
+      "size": [0.03, 0.03, 0.1],
+      "color": "chrome",
+      "collide": false
+    }
+  ]
+}

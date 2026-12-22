@@ -21,6 +21,7 @@ import {
   createRng,
   createState,
   equipLoadout,
+  pickLoadout,
   gunRecoil,
   MOVEMENT,
   eyeHeight,
@@ -653,7 +654,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     startEnemies(sim, world, map, items, { types, loadouts, tables: lootTables, patrols });
   /** Arming for ?respawn: its type's loadout and loot (not a spawn's own). */
   const armOf = (c: Character, type: EnemyDef) => (): void => {
-    equipLoadout(c, items, loadouts.get(type.loadout)!, sim.rng);
+    equipLoadout(c, items, loadouts.get(pickLoadout(type.loadout, sim.rng))!, sim.rng);
     rollEnemyLoot(c, items, lootTables, type.loot, undefined, sim.rng);
   };
   /**

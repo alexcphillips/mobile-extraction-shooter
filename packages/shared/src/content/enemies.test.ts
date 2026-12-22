@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { mirrorShape, outfitSchema, platingShapes } from './enemies';
+import { loadContent } from './format';
+import {
+  ENEMY_FORMAT,
+  loadoutIds,
+  mirrorShape,
+  outfitSchema,
+  pickLoadout,
+  platingShapes,
+} from './enemies';
+import { createRng } from '../rng';
 
 const colors = {
   skin: '#000000',
@@ -80,5 +89,40 @@ describe('plating (Jug, 2026-11-08)', () => {
       ],
     };
     expect(outfitSchema.safeParse(bad).success).toBe(false);
+  });
+
+  it('reads a format 2 enemy as it was: one loadout id still names its one kit', () => {
+    const doc = {
+      formatVersion: 2,
+      id: 'old',
+      name: 'Old',
+      faction: 'scav',
+      loadout: 'scav-kit',
+      skill: {
+        reaction: 0.7,
+        aimError: 6,
+        aimSettled: 0.55,
+        aimSettle: 1.6,
+        holdChance: 0.4,
+        fov: 100,
+      },
+    };
+    const raw = loadContent(ENEMY_FORMAT, doc, 'old.json');
+    expect(raw.loadout).toBe('scav-kit');
+    expect(loadoutIds(raw.loadout)).toEqual(['scav-kit']);
+  });
+
+  it('picks a loadout from a weighted list by weight', () => {
+    const list = [
+      { weight: 3, loadout: 'a' },
+      { weight: 1, loadout: 'b' },
+    ];
+    expect(loadoutIds(list)).toEqual(['a', 'b']);
+    const rng = createRng(7);
+    let a = 0;
+    for (let i = 0; i < 4000; i++) if (pickLoadout(list, rng) === 'a') a++;
+    expect(a / 4000).toBeGreaterThan(0.7);
+    expect(a / 4000).toBeLessThan(0.8);
+    expect(pickLoadout('only', rng)).toBe('only');
   });
 });

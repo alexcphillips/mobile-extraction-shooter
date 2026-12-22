@@ -8,7 +8,7 @@
 //
 //   node scripts/bot-raids/run.mjs [--maps port,calder] [--raids 8] [--seed 1] [--jobs 3]
 //        [--players n] [--compare <git ref>] [--add-spawn x,z[,yaw]] [--early 30]
-//        [--out <dir>] [--json]
+//        [--out <dir>] [--json] [--raw <file>]
 //
 // --compare <ref>  runs the same seeds on that ref's sim and content too (the bot is this
 //                  tree's), and shows each figure as before → now
@@ -16,6 +16,9 @@
 //                  what an unfair one does to the numbers; the map file isn't touched
 // --early          seconds within which two spawns seeing each other counts as early
 // --out            where the heat maps go (default node_modules/.cache/bot-raids)
+// --players 0 runs the raid its full time with the AI alone, to watch it.
+// --raw            writes every raid's own report (deaths with time and place, players'
+//                  leave times) to a JSON file, for questions the table doesn't answer
 // --jobs           raids at once, each in its own process (default 3: memory is shared)
 //
 // Takes a heavy-work slot first (scripts/heavy-slot.mjs), so it may wait for one.
@@ -52,6 +55,7 @@ async function main() {
       early: { type: 'string', default: '30' },
       out: { type: 'string', default: CACHE },
       json: { type: 'boolean', default: false },
+      raw: { type: 'string' },
     },
   });
   await (await import('../heavy-slot.mjs')).heavySlot('bot-raids');
@@ -83,10 +87,11 @@ async function main() {
           dir: side.dir,
           map,
           seed: seed0 + k,
-          ...(o.players ? { players: Number(o.players) } : {}),
+          ...(o.players !== undefined ? { players: Number(o.players) } : {}),
           ...(addSpawn ? { addSpawn } : {}),
         });
   const reports = await pool(jobs, Number(o.jobs));
+  if (o.raw) writeFileSync(o.raw, JSON.stringify(reports.map((r) => ({ ...r.job, ...r.report }))));
   const out = {};
   for (const map of maps) {
     out[map] = {};
@@ -274,7 +279,7 @@ function worker() {
       const report = L.botRaid(content, map, nav, {
         seed: job.seed,
         seconds,
-        ...(job.players ? { players: job.players } : {}),
+        ...(job.players !== undefined ? { players: job.players } : {}),
         ...(job.addSpawn ? { addSpawn: job.addSpawn } : {}),
       });
       process.send({ report });

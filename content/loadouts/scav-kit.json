@@ -90,7 +90,15 @@
   "helmets": [
     { "weight": 6, "item": null },
     { "weight": 2, "item": "bump-helmet", "condition": [0.3, 0.8] },
-    { "weight": 0.5, "item": "riot-helmet", "condition": [0.3, 0.7] },
+    {
+      "weight": 0.5,
+      "item": "riot-helmet",
+      "condition": [0.3, 0.7],
+      "fitted": [
+        { "weight": 3, "item": null },
+        { "weight": 1, "item": "clearguard-riot-visor" }
+      ]
+    },
     { "weight": 0.3, "item": "scout-high-cut", "condition": [0.3, 0.7] }
   ],
   "bodyArmor": [
@@ -100,7 +108,10 @@
   ],
   "rigs": [
     { "weight": 4, "item": null },
-    { "weight": 1, "item": "m12-patrol-rig" }
+    { "weight": 0.8, "item": "trail-4-chest-rig" },
+    { "weight": 0.6, "item": "scout-utility-rig" },
+    { "weight": 0.4, "item": "m12-patrol-rig" },
+    { "weight": 0.2, "item": "pathfinder-chest-rig" }
   ],
   "backpacks": [
     { "weight": 6, "item": null },

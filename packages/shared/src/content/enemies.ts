@@ -11,6 +11,7 @@ import {
 } from './items';
 import type { ModelShape } from './compile';
 import { modelShapes, partSchema } from './models';
+import { byWeight, type Rng } from '../rng';
 import { hexColorSchema, idSchema } from './schema';
 
 /*
@@ -26,7 +27,7 @@ const positive = finite.refine((n) => n > 0, 'must be greater than 0');
 const nonNegative = finite.refine((n) => n >= 0, 'must be 0 or more');
 const fraction = finite.refine((n) => n >= 0 && n <= 1, 'must be from 0 to 1');
 
-export const ENEMY_FORMAT_VERSION = 2;
+export const ENEMY_FORMAT_VERSION = 3;
 export const LOADOUT_FORMAT_VERSION = 2;
 
 /** How well it fights. Bosses are better at all of it. */
@@ -314,13 +315,34 @@ export function platingShapes(
 export const FACTIONS = ['scav', 'pmc', 'boss'] as const;
 export const factionSchema = z.enum(FACTIONS);
 
+/**
+ * The loadout an enemy type rolls (format 3): one loadout's id, or a weighted list that
+ * each enemy of the type picks from on its own (PMC styles: kits the way players build
+ * them, each consistent inside itself, not gear mixed at random).
+ */
+export const loadoutChoiceSchema = z.union([
+  idSchema,
+  z.array(z.strictObject({ weight: z.number().positive(), loadout: idSchema })).min(1),
+]);
+export type LoadoutChoice = z.infer<typeof loadoutChoiceSchema>;
+
+/** Every loadout id a choice can roll. */
+export function loadoutIds(choice: LoadoutChoice): string[] {
+  return typeof choice === 'string' ? [choice] : choice.map((c) => c.loadout);
+}
+
+/** A loadout id from a choice: the one, or one of the list by weight. */
+export function pickLoadout(choice: LoadoutChoice, rng: Rng): string {
+  return typeof choice === 'string' ? choice : byWeight(rng, choice).loadout;
+}
+
 export const enemySchema = z.strictObject({
   formatVersion: z.literal(ENEMY_FORMAT_VERSION),
   id: idSchema,
   name: z.string().min(1),
   faction: factionSchema,
-  /** The loadout it rolls, unless its spawn names another. */
-  loadout: idSchema,
+  /** The loadout it rolls, unless its spawn names another: one, or a weighted list. */
+  loadout: loadoutChoiceSchema,
   skill: skillSchema,
   /**
    * The looks it can have; each spawn picks one at random (format 2). A plain default
@@ -535,6 +557,8 @@ export const ENEMY_FORMAT: ContentFormat<EnemyDef> = {
         ...(outfit === undefined ? {} : { outfits: [outfit] }),
       };
     },
+    // Format 3 (PMC styles): a loadout may be a weighted list. One id stays as it was.
+    2: (doc) => doc,
   },
 };
 
@@ -582,8 +606,9 @@ export function checkEnemies(
   items: ItemDb,
 ): void {
   for (const e of enemies.values()) {
-    if (!loadouts.has(e.loadout)) {
-      throw new ContentError(`content/enemies/${e.id}.json`, `no loadout "${e.loadout}"`);
+    for (const id of loadoutIds(e.loadout)) {
+      if (!loadouts.has(id))
+        throw new ContentError(`content/enemies/${e.id}.json`, `no loadout "${id}"`);
     }
     const g = e.guards?.enemy;
     if (g !== undefined && (!enemies.has(g) || enemies.get(g)!.guards)) {

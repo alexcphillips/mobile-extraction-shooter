@@ -113,7 +113,7 @@ function flanks(seed: number, moveTo?: number): Map<number, number> {
 describe('the foreman’s crew (MT-12)', () => {
   it('spawns with his guards round him as his squad, each on his patrol', () => {
     const type = (id: string, extra: Partial<EnemyDef> = {}): EnemyDef => ({
-      formatVersion: 2,
+      formatVersion: 3,
       id,
       name: id,
       faction: 'boss',
@@ -184,7 +184,7 @@ describe('the foreman’s crew (MT-12)', () => {
 
   it('a guard with a post of his own starts on it and walks it, out of the squad (2026-11-17)', () => {
     const type = (id: string, extra: Partial<EnemyDef> = {}): EnemyDef => ({
-      formatVersion: 2,
+      formatVersion: 3,
       id,
       name: id,
       faction: 'boss',

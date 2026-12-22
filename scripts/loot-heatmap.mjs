@@ -1,12 +1,12 @@
 // Where a map's loot is, as a heat map, and warnings on how it's spread: the value a raid
 // rolls in each 10 m cell over the map's plan from above (the exact per-raid math the game
 // and loot-report use), with the ground too far from any loot in purple. A report, not
-// a gate: weigh the warnings, measured against Port, the quality bar.
+// a gate: weigh the warnings, measured against Calder, the quality bar.
 //
 //   node scripts/loot-heatmap.mjs <map> [--compare <map>] [--radius <m>] [--out <png>]
 //
 // The warnings and their limits: mapkit/loot-spread.mjs (the generators print them too).
-// --compare defaults to port (none when the map is port). The PNG goes to
+// --compare defaults to calder (none when the map is calder). The PNG goes to
 // node_modules/.cache/loot-heatmap/<map>.png unless --out names one.
 import { resolve } from 'node:path';
 import { heavySlot } from './heavy-slot.mjs';
@@ -17,6 +17,7 @@ import {
   kilo as k,
   measureSpread,
   pct,
+  placeClaims,
   spreadWarnings,
   TOP_CELLS,
 } from './mapkit/loot-spread.mjs';
@@ -86,11 +87,23 @@ console.log(`| ${'Measure'.padEnd(w0)} | ${maps.map((m) => m.id.padEnd(8)).join(
 console.log(`|${'-'.repeat(w0 + 2)}|${maps.map(() => '-'.repeat(10)).join('|')}|`);
 for (const [name, f] of rows)
   console.log(`| ${name.padEnd(w0)} | ${maps.map((m) => f(m).padEnd(8)).join(' | ')} |`);
-console.log(`\n| Spawn | First loot | Value within ${here.radius} m |`);
-console.log('|-------|------------|------------------|');
+// each spawn's places: the ones it reaches first, and its lead on the next spawn there
+const claims = placeClaims(here.spawns, here.places);
+const firstTo = (s) =>
+  claims
+    .filter((c) => c.first.includes(s))
+    .map((c) => {
+      const next = c.order.find((o) => !c.first.includes(o));
+      return `${c.id}${c.first.length > 1 ? ' (shared)' : next ? ` +${Math.round(next.to[c.id] - s.to[c.id])} m` : ''}`;
+    })
+    .join(', ') || 'none';
+console.log(
+  `\n| Spawn | First loot | Value within ${here.radius} m | First to (lead on the next spawn) |`,
+);
+console.log('|-------|------------|------------------|-----------------------------------|');
 for (const s of here.spawns)
   console.log(
-    `| ${s.id} | ${s.first === Infinity ? 'none' : `${Math.round(s.first)} m`} | ${k(s.near)} |`,
+    `| ${s.id} | ${s.first === Infinity ? 'none' : `${Math.round(s.first)} m`} | ${k(s.near)} | ${firstTo(s)} |`,
   );
 
 // the warnings

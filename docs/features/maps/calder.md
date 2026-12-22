@@ -32,7 +32,8 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 ### Edge band and spawns
 
 - **A clear band round the edge holds only streets, cars, street furniture and the spawn barriers** *(user's call: spawns not right by the big places)*. The nearest place to any spawn is a minor one.
-- **Five spawns, each beside a cordon gate and out of the street's line** *(user's call: no barrier wall in a new player's face)*. A trailer across the band on the gate's side and a bus across the other way close its long lines, with a way out past each end and no sight of a neighbor, checked by raycast.
+- **Five spawns, each along the band from a cordon gate and out of the street's line** *(user's call: no barrier wall in a new player's face)*. A spawn may sit well along the band from its gate when that keeps it fair to its neighbors *(user's call)*. A trailer across the band on the gate's side and a bus across the other way close its long lines, with a way out past each end and no sight of a neighbor, checked by raycast.
+- **No spawn owns a co-main landmark, and every spawn has a place it reaches first** *(user's call)*: a spawn's walk to a major place is never far ahead of the next spawn's, and each spawn reaches at least one place before the others. `loot-spread.mjs` warns of both (the generator prints them); after moving a spawn, run the bot raids too, since two spawns can share a route into the center without either check seeing it.
 - **Gates are spawn barriers only.** The checkpoint that matters is the inner one.
 
 ### Places
@@ -104,7 +105,7 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 | Docks and stock rooms | freight where goods come in *(user's call)*: the supermarket's and hotel's loading docks (`freight-floor`), and the shops' stock rooms (`stock-room`), the map's warehouse robot and industrial mythics |
 | Pawn shop | `craftwork`, now and then jewelry or tools |
 | Phone repair | `electronics` |
-| Hunting store | outdoor kit (`personal-kit`, `rigs`, camping food), optics and `ammo` at the counter, a gunsmith's bench; no guns, the army emptied its racks, so the checkpoint stays the weapons place |
+| Hunting store | outdoor kit (`personal-kit`, `rigs`, camping food), scopes (`optics`) and `ammo` at the counter and in the stockroom, a gunsmith's bench; no guns, the army emptied its racks, so the checkpoint stays the weapons place. Its scopes are the draw: as the southwest spawn's own place it holds about what the southeast's museum does *(user's call)* |
 | City museum | paintings leaning on the free walls and in the packing crates, the city's silver and coins in the cases (`museum-case`), `documents` in the archive and the library; its worth spread over its floors, no one hot room *(user's call)*, and no safe |
 | Restaurant, grocery | the `diner` table (its own kitchen food, not the shops' `groceries`); food and the flat's things |
 | Laundromat (the decon point) | what evacuees handed over: tagged bags (`confiscated-bag`), the better bags in the locked booths (`confiscated-valuables`), a long shot at `high-value` in quarantine; coats (`coat-pockets`); the crew's kit (`decon-crew`); `decon-samples`. No medical |
@@ -115,7 +116,7 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 
 - **Scavs a bit under Port's for its size** *(user's call: Calder is only a bit worse than Port, never far worse)*: no boss; a pair at each co-main landmark (hotel and offices) and at the checkpoint, one at the other big places. The inner ring of smaller places round them (the garage, grocery, liquor store and laundromat) each has a scav most raids that keeps to its own place, patrolling its rooms, so the center's second places are never dead for long *(user's call)*; the pharmacy and gas station one some raids, the other edge places none. Two roam the avenues, some raids. Measure against Port per area, slots and refills both, before changing it.
 - **No more squads than Port's for its size** *(Claude's call)*: per area they already match, and Calder's short sightlines put a sixth or seventh party on top of the five player parties.
-- **Four PMC squads, one at each spawn players don't use**, each with its own area, and a few late ones.
+- **AI PMC squads at the spawns players don't use**, each with its own area at first. The major places (hotel, offices, bank, supermarket, checkpoint) are the routes' major stops, so squads push to them later in the raid.
 - A change to a place's rooms needs its scavs' stops checked: `scripts/mapkit/calder-ai.test.mjs` fails on one the AI can't reach.
 
 ### Extracts

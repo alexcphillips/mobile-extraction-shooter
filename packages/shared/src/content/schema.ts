@@ -476,16 +476,6 @@ const playerSpawnSchema = z.strictObject({
   noExtracts: z.array(idSchema).optional(),
 });
 
-/**
- * Where a PMC squad may start (2026-11-08, the user's call): besides the player spawns, so
- * squads can start away from a boss's ground and each other. Players never start here.
- */
-const pmcSpawnSchema = z.strictObject({
-  type: z.literal('pmcSpawn'),
-  ...marker,
-  yaw: angle,
-});
-
 const enemySpawnSchema = z.strictObject({
   type: z.literal('enemySpawn'),
   ...marker,
@@ -619,6 +609,12 @@ const poiSchema = z.strictObject({
    */
   area: idSchema.optional(),
   /**
+   * One of the map's major places (the user's call: squads work the minor places first and
+   * push to the major ones later, so they meet there late in the raid): routes favor it
+   * less early on and more as the raid goes (ROUTES.major*). Left out, a minor place.
+   */
+  major: z.boolean().optional(),
+  /**
    * Meters: a loot spot's containers within this are searched; a choke is watched from a
    * spot within it. Defaults to 8 for loot, 2 for a choke.
    */
@@ -737,7 +733,6 @@ export const nodeSchema: z.ZodDiscriminatedUnion<
     typeof wireSchema,
     typeof waterSchema,
     typeof playerSpawnSchema,
-    typeof pmcSpawnSchema,
     typeof enemySpawnSchema,
     typeof patrolSchema,
     typeof lootContainerSchema,
@@ -762,7 +757,6 @@ export const nodeSchema: z.ZodDiscriminatedUnion<
   wireSchema,
   waterSchema,
   playerSpawnSchema,
-  pmcSpawnSchema,
   enemySpawnSchema,
   patrolSchema,
   lootContainerSchema,
@@ -1031,22 +1025,15 @@ export const mapSchema = z
           .tuple([z.int().min(0), z.int().min(0)])
           .refine(([min, max]) => min <= max, 'min must not be above max'),
         /**
-         * Squads start only at the map's `pmcSpawn` markers, never at unused player spawns
-         * (MT-9, 2026-11-10): on Silver Creek a squad at the far spawn of a starter's own
-         * end would meet them in their first seconds. Left out, both are used.
-         */
-        pmcSpawnsOnly: z.boolean().optional(),
-        /**
          * Exactly this many squads (2026-11-11, the user's call for Silver Creek: three
          * groups in at the start), the PMCs dealt out among them, each of PMC_SQUADS.size.
          * Left out, squads are rolled one by one by PMC_SQUADS.sizeWeights.
          */
         squads: z.int().min(1).optional(),
         /**
-         * Late squads (the user's call: the raid shouldn't go dead once the first PMCs are
-         * dead or gone): from `from` seconds, whenever fewer than `floor` PMCs are alive, a
-         * squad comes in at a clear player spawn, at most one every `every` seconds and
-         * `squads` in all, none in a raid's last minutes (sim/squads.ts). None if left out.
+         * Read by nothing: late squads were taken out (the user's call: in an extraction
+         * shooter the raid you enter is the raid you get, and spawning PMCs in later hid
+         * dead raids and poor routes). Still accepted for Port's frozen file; drop it with Port.
          */
         late: z
           .strictObject({

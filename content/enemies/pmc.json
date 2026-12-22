@@ -1,10 +1,16 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "id": "pmc",
   "name": "PMC",
   "faction": "pmc",
   "xp": 100,
-  "loadout": "pmc-kit",
+  "loadout": [
+    { "weight": 30, "loadout": "pmc-budget-kit" },
+    { "weight": 35, "loadout": "pmc-standard-kit" },
+    { "weight": 15, "loadout": "pmc-cqb-kit" },
+    { "weight": 12, "loadout": "pmc-quiet-kit" },
+    { "weight": 8, "loadout": "pmc-geared-kit" }
+  ],
   "skill": {
     "reaction": 0.45,
     "aimError": 4,

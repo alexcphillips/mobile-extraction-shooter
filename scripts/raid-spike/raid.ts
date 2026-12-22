@@ -23,6 +23,7 @@ import {
   type PlayerInput,
   type SimState,
 } from '../../packages/shared/src/index';
+import { playerKit } from '../bot-raids/player-kit';
 
 const OMIT: ReadonlySet<string> = new Set(['rng', 'events', 'ai', 'waves']);
 
@@ -65,7 +66,7 @@ export function setupRaid(content: Content, map: any, navBytes: Uint8Array, play
   for (let i = 0; i < players; i++) {
     const s = spawns[(i * 3) % spawns.length];
     const c = spawnCharacter(sim, world, s.x, s.z, s.yaw, s.y + 0.5);
-    equipLoadout(c, items as any, loadouts.get('pmc-kit') as any, sim.rng);
+    equipLoadout(c, items as any, playerKit(items as any) as any, sim.rng);
     markBrought(c);
     // Can't die and never runs dry, so the fighting goes on for the whole raid.
     c.admin = {

@@ -168,7 +168,7 @@ describe('the Captain and his crew stay aboard', () => {
 describe('the Captain (PT-16)', () => {
   it('spawns with two or three crew, all knowing their ground', () => {
     const type = (id: string, extra: Partial<EnemyDef> = {}): EnemyDef => ({
-      formatVersion: 2,
+      formatVersion: 3,
       id,
       name: id,
       faction: 'boss',

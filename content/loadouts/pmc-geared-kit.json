@@ -1,0 +1,514 @@
+{
+  "formatVersion": 2,
+  "id": "pmc-geared-kit",
+  "weapons": [
+    {
+      "weight": 2,
+      "item": "scar-h",
+      "attachments": [
+        {
+          "item": "tandem-combo-sight",
+          "chance": 0.15
+        },
+        {
+          "item": "talus-combat-optic",
+          "chance": 0.1
+        },
+        {
+          "item": "rally-combat-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "helix-compensator",
+          "chance": 0.3
+        },
+        {
+          "item": "vector-mk2-foregrip",
+          "chance": 0.6
+        },
+        {
+          "item": "ergonomic-precision-grip",
+          "chance": 0.6
+        },
+        {
+          "item": "heavy-integrated-stock",
+          "chance": 0.6
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 2,
+          "item": "ammo-762-bcp"
+        },
+        {
+          "weight": 0.7,
+          "item": "ammo-762-m61"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-762-m62"
+        },
+        {
+          "weight": 2.5,
+          "item": "ammo-762-m80a1"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-762"
+        }
+      ]
+    },
+    {
+      "weight": 1.5,
+      "item": "m416",
+      "attachments": [
+        {
+          "item": "tandem-combo-sight",
+          "chance": 0.15
+        },
+        {
+          "item": "talus-combat-optic",
+          "chance": 0.1
+        },
+        {
+          "item": "rally-combat-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "helix-compensator",
+          "chance": 0.3
+        },
+        {
+          "item": "m416-heavy-long-barrel",
+          "chance": 0.6
+        },
+        {
+          "item": "vector-mk2-foregrip",
+          "chance": 0.6
+        },
+        {
+          "item": "ergonomic-precision-grip",
+          "chance": 0.6
+        },
+        {
+          "item": "heavy-integrated-stock",
+          "chance": 0.6
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "ammo-556x45-m855a1"
+        },
+        {
+          "weight": 2.5,
+          "item": "ammo-556x45-m995"
+        },
+        {
+          "weight": 2,
+          "item": "ammo-556x45"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "item": "mcx-spear",
+      "attachments": [
+        {
+          "item": "tandem-combo-sight",
+          "chance": 0.15
+        },
+        {
+          "item": "talus-combat-optic",
+          "chance": 0.1
+        },
+        {
+          "item": "rally-combat-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "helix-compensator",
+          "chance": 0.3
+        },
+        {
+          "item": "vector-mk2-foregrip",
+          "chance": 0.6
+        },
+        {
+          "item": "ergonomic-precision-grip",
+          "chance": 0.6
+        },
+        {
+          "item": "heavy-integrated-stock",
+          "chance": 0.6
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 2,
+          "item": "ammo-68x51-fmj"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-68x51-hybrid"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "item": "as-val",
+      "attachments": [
+        {
+          "item": "tandem-combo-sight",
+          "chance": 0.15
+        },
+        {
+          "item": "talus-combat-optic",
+          "chance": 0.1
+        },
+        {
+          "item": "rally-combat-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 2.5,
+          "item": "ammo-9x39-bp"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-9x39-pab9"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-9x39-sp6"
+        },
+        {
+          "weight": 2,
+          "item": "ammo-9x39-spp"
+        }
+      ]
+    },
+    {
+      "weight": 0.8,
+      "item": "aug-a3",
+      "attachments": [
+        {
+          "item": "tandem-combo-sight",
+          "chance": 0.15
+        },
+        {
+          "item": "talus-combat-optic",
+          "chance": 0.1
+        },
+        {
+          "item": "rally-combat-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "helix-compensator",
+          "chance": 0.3
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "ammo-556x45-m855a1"
+        },
+        {
+          "weight": 2.5,
+          "item": "ammo-556x45-m995"
+        },
+        {
+          "weight": 2,
+          "item": "ammo-556x45"
+        }
+      ]
+    },
+    {
+      "weight": 0.6,
+      "item": "g3",
+      "attachments": [
+        {
+          "item": "tandem-combo-sight",
+          "chance": 0.15
+        },
+        {
+          "item": "talus-combat-optic",
+          "chance": 0.1
+        },
+        {
+          "item": "rally-combat-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.3
+        },
+        {
+          "item": "specter-suppressor",
+          "chance": 0.8
+        },
+        {
+          "item": "helix-compensator",
+          "chance": 0.3
+        },
+        {
+          "item": "vector-mk2-foregrip",
+          "chance": 0.6
+        },
+        {
+          "item": "ergonomic-precision-grip",
+          "chance": 0.6
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 2,
+          "item": "ammo-762-bcp"
+        },
+        {
+          "weight": 0.7,
+          "item": "ammo-762-m61"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-762-m62"
+        },
+        {
+          "weight": 2.5,
+          "item": "ammo-762-m80a1"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-762"
+        }
+      ]
+    }
+  ],
+  "spares": {
+    "auto": [45, 90],
+    "sniper": [15, 30],
+    "semi": [18, 36],
+    "autoPistol": [30, 60],
+    "byLevel": [1, 1, 0.8, 0.6, 0.4, 0.25]
+  },
+  "helmets": [
+    {
+      "weight": 2,
+      "item": "heavy-helmet",
+      "fitted": [
+        {
+          "weight": 1,
+          "item": null
+        },
+        {
+          "weight": 2,
+          "item": "heavy-visor"
+        }
+      ],
+      "condition": [0.8, 1]
+    },
+    {
+      "weight": 1,
+      "item": "basalt-mk2-helmet",
+      "fitted": [
+        {
+          "weight": 1,
+          "item": null
+        },
+        {
+          "weight": 1.5,
+          "item": "heavy-visor"
+        },
+        {
+          "weight": 0.5,
+          "item": "anvil-faceplate"
+        }
+      ],
+      "condition": [0.8, 1]
+    },
+    {
+      "weight": 2,
+      "item": "combat-helmet",
+      "fitted": [
+        {
+          "weight": 4,
+          "item": "face-shield"
+        },
+        {
+          "weight": 1,
+          "item": "nvg-monocular"
+        },
+        {
+          "weight": 0.5,
+          "item": "nvg-binocular"
+        }
+      ],
+      "condition": [0.8, 1]
+    }
+  ],
+  "headsets": [
+    {
+      "weight": 1,
+      "item": "tactical-headset"
+    },
+    {
+      "weight": 3,
+      "item": "elite-headset"
+    },
+    {
+      "weight": 1,
+      "item": "phantom-headset"
+    }
+  ],
+  "bodyArmor": [
+    {
+      "weight": 3,
+      "item": "heavy-plate-carrier",
+      "condition": [0.8, 1]
+    },
+    {
+      "weight": 1.5,
+      "item": "vanguard-carrier",
+      "condition": [0.8, 1]
+    },
+    {
+      "weight": 1,
+      "item": "plate-carrier",
+      "condition": [0.8, 1]
+    }
+  ],
+  "rigs": [
+    {
+      "weight": 2,
+      "item": "reaper-assault-rig"
+    },
+    {
+      "weight": 1,
+      "item": "dragoon-chest-rig"
+    },
+    {
+      "weight": 1,
+      "item": "r-45b-chest-harness"
+    },
+    {
+      "weight": 1,
+      "item": "specter-modular-rig"
+    },
+    {
+      "weight": 0.3,
+      "item": "warlord-heavy-rig"
+    }
+  ],
+  "backpacks": [
+    {
+      "weight": 1,
+      "item": null
+    },
+    {
+      "weight": 1,
+      "item": "large-backpack"
+    },
+    {
+      "weight": 1,
+      "item": "granite-ruck"
+    },
+    {
+      "weight": 0.5,
+      "item": "mule-expedition-pack"
+    },
+    {
+      "weight": 1,
+      "item": "sapper-assault-pack"
+    }
+  ],
+  "grenades": [
+    {
+      "weight": 1,
+      "item": null
+    },
+    {
+      "weight": 3,
+      "item": "frag-grenade",
+      "count": [1, 2]
+    },
+    {
+      "weight": 1,
+      "item": "smoke-grenade",
+      "count": [1, 1]
+    }
+  ],
+  "meds": [
+    [
+      {
+        "weight": 6,
+        "item": "field-first-aid-kit",
+        "count": [1, 2]
+      },
+      {
+        "weight": 1,
+        "item": null
+      }
+    ],
+    [
+      {
+        "weight": 3,
+        "item": "surgery-kit",
+        "count": [1, 1]
+      },
+      {
+        "weight": 2,
+        "item": null
+      }
+    ],
+    [
+      {
+        "weight": 5,
+        "item": "bandage",
+        "count": [1, 2]
+      },
+      {
+        "weight": 1,
+        "item": null
+      }
+    ]
+  ]
+}

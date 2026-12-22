@@ -238,7 +238,6 @@ type MarkerNode = Extract<
   {
     type:
       | 'playerSpawn'
-      | 'pmcSpawn'
       | 'enemySpawn'
       | 'lootContainer'
       | 'lootSpawn'
@@ -249,7 +248,6 @@ type MarkerNode = Extract<
 >;
 const MARKER_TYPES = new Set<string>([
   'playerSpawn',
-  'pmcSpawn',
   'enemySpawn',
   'lootContainer',
   'lootSpawn',
@@ -406,9 +404,7 @@ export interface CompiledMap {
     | {
         enemy?: string | undefined;
         count: [number, number];
-        pmcSpawnsOnly?: boolean | undefined;
         squads?: number | undefined;
-        late?: { squads: number; from: number; every: number; floor: number } | undefined;
       }
     | undefined;
 }

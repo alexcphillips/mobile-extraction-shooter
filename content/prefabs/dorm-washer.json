@@ -1,0 +1,101 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-washer",
+  "name": "Dorm washer",
+  "tags": ["home"],
+  "colors": {
+    "enamel": "#cfccc2",
+    "enamel-dark": "#aeaba1",
+    "panel": "#7d8382",
+    "dark": "#262829"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.02, 0],
+      "size": [0.64, 0.86, 0.64],
+      "color": "enamel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, 0.04],
+      "size": [0.64, 0.02, 0.56],
+      "color": "enamel-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.9, 0.06],
+      "radius": 0.2,
+      "height": 0.004,
+      "sides": 12,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, -0.29],
+      "size": [0.64, 0.18, 0.06],
+      "color": "enamel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.22],
+      "size": [0.5, 0.46, 0.02],
+      "color": "enamel",
+      "collide": false,
+      "pitch": -12
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.2, 0.97, -0.25],
+      "radius": 0.035,
+      "height": 0.02,
+      "sides": 8,
+      "color": "panel",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.15, 0.97, -0.25],
+      "radius": 0.035,
+      "height": 0.02,
+      "sides": 8,
+      "color": "panel",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.27, 0, -0.27],
+      "size": [0.05, 0.02, 0.05],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.27, 0, 0.27],
+      "size": [0.05, 0.02, 0.05],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.27, 0, -0.27],
+      "size": [0.05, 0.02, 0.05],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.27, 0, 0.27],
+      "size": [0.05, 0.02, 0.05],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

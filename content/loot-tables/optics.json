@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "id": "optics",
+  "name": "Optics",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "scope-4x",
+      "weight": 0.3
+    },
+    {
+      "item": "aug-optic",
+      "weight": 0.3
+    },
+    {
+      "item": "red-dot",
+      "weight": 0.6
+    },
+    {
+      "item": "holographic-sight",
+      "weight": 0.6
+    },
+    {
+      "item": "brightline-prism",
+      "weight": 0.4
+    },
+    {
+      "item": "harrow-6x-scope",
+      "weight": 0.25
+    },
+    {
+      "item": "longwatch-10x-scope",
+      "weight": 0.12
+    },
+    {
+      "item": "rally-combat-sight",
+      "weight": 0.3
+    },
+    {
+      "item": "talus-combat-optic",
+      "weight": 0.25
+    },
+    {
+      "item": "skylight-reflex-sight",
+      "weight": 0.6
+    },
+    {
+      "item": "asp-reflex-sight",
+      "weight": 0.6
+    },
+    {
+      "item": "tandem-combo-sight",
+      "weight": 0.06
+    }
+  ]
+}

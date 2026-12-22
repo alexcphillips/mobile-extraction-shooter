@@ -1,0 +1,97 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-locker-open",
+  "name": "Dorm locker (searched)",
+  "tags": ["home"],
+  "colors": {
+    "steel": "#6b7a7c",
+    "door": "#768587",
+    "dark": "#2a2d2e",
+    "chrome": "#9aa0a0",
+    "inside": "#2e2f2d",
+    "cloth": "#6d6a5e"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.24, 0.1, 0],
+      "size": [0.02, 1.7, 0.5],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 0.1, 0],
+      "size": [0.02, 1.7, 0.5],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.24],
+      "size": [0.46, 1.7, 0.02],
+      "color": "inside",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0.01],
+      "size": [0.46, 0.02, 0.48],
+      "color": "inside",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.78, 0.01],
+      "size": [0.46, 0.02, 0.48],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.5, 0.01],
+      "size": [0.46, 0.02, 0.44],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.46, 0.1, 0.46],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.62, -0.16],
+      "size": [0.36, 0.86, 0.12],
+      "color": "cloth",
+      "collide": false,
+      "bulge": [0.02, 0.02, 0, 0, 0.02, 0.03]
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.46, -0.21],
+      "size": [0.04, 0.04, 0.06],
+      "color": "chrome",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.287, 0.12, 0.351],
+      "size": [0.235, 1.66, 0.012],
+      "color": "door",
+      "collide": false,
+      "yaw": -109.885
+    },
+    {
+      "type": "box",
+      "pos": [0.287, 0.12, 0.351],
+      "size": [0.235, 1.66, 0.012],
+      "color": "door",
+      "collide": false,
+      "yaw": -70.115
+    }
+  ]
+}

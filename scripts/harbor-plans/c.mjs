@@ -133,6 +133,12 @@ export default terrainPlan({
     { prefab: 'dorm-bench', x: 112.2, z: 417 }, { prefab: 'dorm-range', x: 114.0, z: 417 },
     { prefab: 'dorm-prep-table', x: 116.1, z: 417 }, { prefab: 'dorm-shelving', x: 118.5, z: 417 },
     { prefab: 'dorm-mattress-floor', x: 120.8, z: 417 },
+    { prefab: 'dorm-toilet', x: 107.5, z: 422 }, { prefab: 'dorm-sink', x: 108.5, z: 422 },
+    { prefab: 'dorm-shower', x: 110, z: 422 }, { prefab: 'dorm-toilet-stall', x: 111.8, z: 422 },
+    { prefab: 'dorm-sinks', x: 114, z: 422 }, { prefab: 'dorm-washer', x: 116, z: 422 }, { prefab: 'dorm-dryer', x: 116.8, z: 422 },
+    { prefab: 'dorm-boiler', x: 118.6, z: 422 }, { prefab: 'dorm-water-heater', x: 120.2, z: 422 }, { prefab: 'workbench', x: 122.4, z: 422 },
+    { prefab: 'dorm-pipes-wall', x: 108.2, z: 427 }, { prefab: 'dorm-key-board', x: 110.5, z: 427 },
+    { prefab: 'dorm-pigeonholes', x: 112.3, z: 427 }, { prefab: 'dorm-notice-board', x: 114.4, z: 427 }, { prefab: 'dorm-locker', x: 116.2, z: 427 },
   ],
   buildings: [
     { id: 'coast-guard-ops', tag: 'CG operations 28x16, 2 fl', n: 'M1', kind: 'draw', rect: [72, 52, 100, 68], h: 7.5, name: 'Coast guard operations: 28x16, 2 floors (radar and radio room, watch office)' },

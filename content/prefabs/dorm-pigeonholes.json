@@ -1,0 +1,93 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-pigeonholes",
+  "name": "Dorm pigeonholes",
+  "tags": ["home"],
+  "colors": {
+    "wood": "#9b8063",
+    "wood-dark": "#80684f"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.585, 0, 0],
+      "size": [0.03, 1.6, 0.32],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.585, 0, 0],
+      "size": [0.03, 1.6, 0.32],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.57, 0],
+      "size": [1.14, 0.03, 0.32],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.14, 0.1, 0.32],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, -0.152],
+      "size": [1.14, 1.47, 0.016],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.285, 0.1, 0.005],
+      "size": [0.012, 1.47, 0.3],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0.005],
+      "size": [0.012, 1.47, 0.3],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.285, 0.1, 0.005],
+      "size": [0.012, 1.47, 0.3],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.39, 0.008],
+      "size": [1.14, 0.012, 0.305],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.68, 0.008],
+      "size": [1.14, 0.012, 0.305],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.97, 0.008],
+      "size": [1.14, 0.012, 0.305],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.26, 0.008],
+      "size": [1.14, 0.012, 0.305],
+      "color": "wood",
+      "collide": false
+    }
+  ]
+}

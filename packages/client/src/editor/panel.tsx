@@ -3,6 +3,7 @@ import {
   RAID,
   ROAD,
   idSchema,
+  loadoutIds,
   nodeSchema,
   type MapFile,
   type MapNode,
@@ -2474,7 +2475,7 @@ function MarkerFields(props: { editor: MapEditor; node: MapNode; num: NumField; 
             label="loadout"
             value={n.loadout}
             options={[...loadouts.keys()].sort()}
-            unset={`its type's${type ? ` (${type.loadout})` : ''}`}
+            unset={`its type's${type ? ` (${loadoutIds(type.loadout).join(', ')})` : ''}`}
             onChange={(v) => set('loadout', v)}
           />
           <Pick

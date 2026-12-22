@@ -18,6 +18,7 @@ import {
   PROFILE,
   STASH_MODULE,
   equipLoadout,
+  pickLoadout,
   exposedSpawns,
   SCAV_WAVES,
   heldWeapon,
@@ -89,7 +90,7 @@ describe('content', () => {
     const state = createState(1);
     const world = new CollisionWorld(loadTestMap().world);
     const c = spawnCharacter(state, world, 0, 0);
-    equipLoadout(c, items, loadouts.get(jug.loadout)!, createRng(1));
+    equipLoadout(c, items, loadouts.get(pickLoadout(jug.loadout, createRng(1)))!, createRng(1));
     const w = heldWeapon(c)!;
     expect(w.item).toBe('rpk-16');
     expect(weaponStats(items, w, createWeaponStats()).magazine).toBe(100);

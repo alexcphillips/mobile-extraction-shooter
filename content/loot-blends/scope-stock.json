@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "scope-stock",
+  "name": "Scope stock",
+  "about": "A hunting store's stockroom cabinet of counter stock: boxed scopes and sights, three or four, and rounds.",
+  "mix": {
+    "tables": {
+      "optics": 1,
+      "ammo": 0.4
+    },
+    "rolls": [3, 4],
+    "each": true
+  }
+}

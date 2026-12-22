@@ -1,0 +1,68 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-water-heater",
+  "name": "Dorm water heater",
+  "tags": ["home"],
+  "colors": {
+    "tank": "#c9c6bc",
+    "tank-dark": "#a9a69c",
+    "dark": "#2b2d2d",
+    "steel": "#9aa0a0",
+    "pipe": "#7a6a58"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0, 0],
+      "radius": 0.32,
+      "height": 0.05,
+      "sides": 12,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.05, 0],
+      "radius": 0.3,
+      "height": 1.45,
+      "sides": 12,
+      "color": "tank"
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.5, 0],
+      "radius": 0.26,
+      "height": 0.05,
+      "sides": 12,
+      "color": "tank-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 1.2, 0],
+      "size": [0.06, 0.04, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.1, 1.55, 0],
+      "radius": 0.025,
+      "height": 0.6,
+      "sides": 8,
+      "color": "pipe",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.1, 1.55, 0],
+      "radius": 0.025,
+      "height": 0.6,
+      "sides": 8,
+      "color": "pipe",
+      "collide": false
+    }
+  ]
+}

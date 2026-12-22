@@ -7,8 +7,9 @@
 // and placed by the map. What it builds:
 // - Walls (scripts/mapkit/rooms.mjs), floor to ceiling per storey, with every doorway the plan
 //   draws: doors with leaves, open doorways, wide openings, broken walls (no leaf, lower).
-//   Closed rooms and boarded doors are sealed for now (their boards come with the dressing).
-//   Windows in each room's outside walls, one per side; washrooms get a small high light.
+//   Closed rooms' doors are sealed: a door on the hall face of a solid wall, boarded, plated or chained.
+//   Windows in each room's outside walls, one per side; washrooms get a small high light. A closed
+//   room's windows are solid wall boarded over outside, so there is no glass to break in through.
 // - The slabs between storeys, holed over the stair, and the roof.
 // - The one stair inside: a U of two flights a storey (up away from the hall, a landing at the
 //   back, back down to the hall), stacked for each storey, in a bay that fits it.
@@ -33,6 +34,12 @@ const LOOK = {
   timberPost: '#55473a', // posts, beams, the canopy
   footing: '#8f8b84',
   glass: '#3a5566',
+  doorShut: '#6e5844', // a sealed room's door leaf
+  plank: '#8a7458', // boards nailed over a door
+  plate: '#5f5a52', // a steel sheet bolted over a door
+  chain: '#3c3d3c',
+  boardedBack: '#2b2a27',
+  trimSill: '#4b4741',
 };
 // The locked flats' keys (1-210, 2-203; 2-307's is still to make). Locked only once the loot pass
 // places their keys: a locked door's key must be findable on its map (loot-rules.test.mjs).
@@ -217,6 +224,71 @@ function outlineRects(b) {
   return [[x0, z0, x1, zWing], [xWing, zWing, x1, z1]];
 }
 
+/**
+ * A closed room's door, seen from the hall: a door in its frame on the hall face of a solid wall,
+ * then boarded over, covered by a bolted steel plate (barricaded) or chained shut, per the plan's
+ * style. All drawn: the wall behind is what stops you, and there is no door to use, so it reads
+ * as sealed rather than as one more door to try.
+ */
+function sealedDoor(tag, r, d, yb) {
+  const o = lineOf(d.rect);
+  const w = r2(Math.max(o.w, 0.9));
+  const rc = o.axis === 'x' ? (r.rect[1] + r.rect[3]) / 2 : (r.rect[0] + r.rect[2]) / 2;
+  const s = Math.sign(o.c - rc); // the hall is beyond the wall, away from the room
+  const parts = [];
+  // a part u along the wall from the door's middle, v out from the wall's hall face (its middle)
+  const part = (u, y, v, du, h, dv, color, spin = 0) => {
+    const k = parts.length + 1;
+    const wall = o.c + s * (T + v);
+    const node = o.axis === 'x'
+      ? { type: 'box', pos: [r3(o.at + u), r3(y), r3(wall)], size: [r3(du), r3(h), r3(dv)], color, collide: false, ...(spin && { roll: spin }) }
+      : { type: 'box', pos: [r3(wall), r3(y), r3(o.at + u)], size: [r3(dv), r3(h), r3(du)], color, collide: false, ...(spin && { pitch: spin }) };
+    parts.push(ided(`${tag}-${k}`, node));
+  };
+  for (const u of [-(w / 2 + 0.04), w / 2 + 0.04]) part(u, yb, 0.015, 0.08, 2.14, 0.03, LOOK.wood); // jambs
+  part(0, yb + 2.1, 0.015, w + 0.16, 0.06, 0.03, LOOK.wood); // head
+  part(0, yb + 0.01, 0.01, w, 2.08, 0.02, LOOK.doorShut); // the leaf
+  if (d.style === 'barricaded') {
+    part(0, yb + 0.02, 0.0355, w + 0.12, 2.12, 0.011, LOOK.plate); // a steel sheet bolted over it
+    for (const u of [-(w / 2), 0, w / 2]) for (const y of [0.12, 1.08, 2.04]) part(u, yb + y, 0.045, 0.04, 0.04, 0.008, LOOK.steel); // bolts
+  } else if (d.style === 'chained') {
+    part(w / 2 - 0.08, yb + 1.0, 0.035, 0.24, 0.025, 0.02, LOOK.chain); // chain across to the jamb
+    part(w / 2 - 0.06, yb + 0.9, 0.035, 0.2, 0.025, 0.02, LOOK.chain, 14); // its loose loop
+    part(w / 2 - 0.02, yb + 0.86, 0.045, 0.06, 0.08, 0.03, LOOK.steel); // padlock
+  } else {
+    // boarded: planks nailed across, crooked
+    for (const [y, spin] of [[0.45, 7], [1.05, -5], [1.65, 9]]) part(0, yb + y, 0.0325, w + 0.3, 0.14, 0.025, LOOK.plank, spin);
+  }
+  return parts;
+}
+
+/**
+ * A closed room's window, from outside: no opening in the wall (so no glass to break in through),
+ * just a dark frame with planks nailed across it and a sill, on the wall's outside face. Drawn
+ * only: the solid wall behind is what stops you.
+ */
+function boardedWindow(tag, axis, c, out, at, w, y, h) {
+  const parts = [];
+  const part = (u, py, v, du, dh, dv, color, spin = 0) => {
+    const k = parts.length + 1;
+    const wall = c + out * (T + v);
+    const node = axis === 'x'
+      ? { type: 'box', pos: [r3(at + u), r3(py), r3(wall)], size: [r3(du), r3(dh), r3(dv)], color, collide: false, ...(spin && { roll: spin }) }
+      : { type: 'box', pos: [r3(wall), r3(py), r3(at + u)], size: [r3(dv), r3(dh), r3(du)], color, collide: false, ...(spin && { pitch: spin }) };
+    parts.push(ided(`${tag}-${k}`, node));
+  };
+  part(0, y, 0.01, w, h, 0.02, LOOK.boardedBack); // the dark empty frame behind the boards
+  for (const u of [-(w / 2 + 0.04), w / 2 + 0.04]) part(u, y - 0.04, 0.02, 0.08, h + 0.08, 0.04, LOOK.wood); // jambs
+  part(0, y + h - 0.02, 0.02, w + 0.16, 0.06, 0.04, LOOK.wood); // head
+  part(0, y - 0.08, 0.05, w + 0.2, 0.08, 0.1, LOOK.trimSill); // sill
+  const n = Math.max(2, Math.round(h / 0.4));
+  for (let i = 0; i < n; i++) {
+    const py = y + 0.12 + (i * (h - 0.3)) / Math.max(1, n - 1);
+    part((i % 2 ? -0.03 : 0.04), py, 0.05, w + 0.24, 0.14, 0.025, LOOK.plank, [6, -4, 8, -7][i % 4]);
+  }
+  return parts;
+}
+
 /** One block's bones, in its plan frame. */
 export function dormBlock(b, { pave = 0 } = {}) {
   const id = `dorms-${b.id}`;
@@ -264,7 +336,11 @@ export function dormBlock(b, { pave = 0 } = {}) {
     };
     for (const r of laid) {
       for (const d of r.doors) {
-        if (d.closed) continue; // a closed room's door, a boarded one: sealed for now
+        if (d.closed) {
+          // a closed room's door, or one boarded at the hall: sealed, its look on the hall side
+          n.push(...sealedDoor(`${id}-${k + 1}-${r.num || 'room'}-sealed`, r, d, yb));
+          continue;
+        }
         const o = lineOf(d.rect);
         if (d.outside) add({ ...o, w: 1.4, y: yb, h: 2.3, door: { color: LOOK.steel, name: `Dorms ${b.id} front door` } });
         else if (r.kind === 'stairwell') add({ ...o, w: r2(o.w - 0.02), y: yb, h: CEIL }); // the bay's whole front
@@ -320,6 +396,12 @@ export function dormBlock(b, { pave = 0 } = {}) {
         const bath = r.kind === 'bath' || r.kind === 'washroom';
         const at = r2((u + v) / 2);
         const w = r2(Math.min(r.closed ? 1.2 : 1.6, v - u - 0.2));
+        if (r.closed) {
+          // no glass to break in through: solid wall, boarded over outside
+          const outSign = Math.sign(axis === 'x' ? pz - c : px - c);
+          n.push(...boardedWindow(`${id}-${k + 1}-${r.num || 'room'}-boarded-${axis}${Math.round(c * 10)}`, axis, c, outSign, at, bath ? Math.min(w, 0.8) : w, bath ? yb + 1.8 : yb + 0.9, bath ? 0.5 : 1.3));
+          continue;
+        }
         openings.push(
           bath
             ? { axis, c, at, w: Math.min(w, 0.8), y: yb + 1.8, h: 0.5, glass: LOOK.glass }

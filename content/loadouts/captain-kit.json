@@ -77,10 +77,14 @@
     }
   ],
   "rigs": [
-    {
-      "weight": 1,
-      "item": "m12-patrol-rig"
-    }
+    { "weight": 1, "item": "m24-combat-rig" },
+    { "weight": 1, "item": "specter-modular-rig" },
+    { "weight": 0.3, "item": "dragoon-chest-rig" },
+    { "weight": 0.2, "item": "warlord-heavy-rig" }
+  ],
+  "backpacks": [
+    { "weight": 1, "item": null },
+    { "weight": 1, "item": "tamarack-frame-pack" }
   ],
   "grenades": [
     {

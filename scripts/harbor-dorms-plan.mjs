@@ -179,7 +179,7 @@ const B1 = {
           ['', 'Stair', '', 11.4, 15.2, 'stairwell', 0.1, { ...OPEN(3.6), stair: [11.5, 7.8, 15.1, 11.8] }],
           ['1-106', 'single', 'bedside', 15.2, 19.4, 'bed:single', 0.4],
           ['1-107', 'double', 'worker-locker ×2', 19.4, 24.2, 'bed:double', 3.4],
-          ['1-108', '', '', 24.2, 29, 'closed', 0.4],
+          ['1-108', '', '', 24.2, 29, 'closed', 0.4, { door: { style: 'boarded' } }],
         ]),
       ],
     },
@@ -190,16 +190,16 @@ const B1 = {
         ...alongX('n', B1D, 4.8, [
           ['', "Men's washroom", '', 0, 4, 'washroom', 2.7],
           ['1-201', 'double', 'worker-locker ×2', 4, 8, 'bed:double', 0.4],
-          ['1-202', '', '', 8, 12, 'closed', 2.7],
+          ['1-202', '', '', 8, 12, 'closed', 2.7, { door: { style: 'barricaded' } }],
           ['1-203', 'squatted, broken through', 'personal-bag; in only through the wall', 12, 16, 'bed:messy', 0.4, { door: { style: 'boarded' }, links: [[15.9, 1.0, 16.1, 2.4, 15.5, 1.7]] }],
           ['', 'Sitting area (open)', 'living-room', 16, 20, 'lounge', 0.2, { ...OPEN(3.6), links: [[15.9, 1.0, 16.1, 2.4, 16.5, 1.7]] }],
-          ['1-205', '', '', 20, 24.5, 'closed', 0.4],
+          ['1-205', '', '', 20, 24.5, 'closed', 0.4, { door: { style: 'chained' } }],
           ['1-206', 'single', 'bedside', 24.5, 29, 'bed:single', 2.7],
         ]),
         ...alongX('s', B1D, 4.8, [
           ['', "Women's washroom", '', 0, 4, 'washroom', 0.4],
           ['1-207', 'single', 'bedside', 4, 8, 'bed:single', 2.7],
-          ['1-208', '', '', 8, 11.4, 'closed', 0.4],
+          ['1-208', '', '', 8, 11.4, 'closed', 0.4, { door: { style: 'boarded' } }],
           ['', 'Stair', '', 11.4, 15.2, 'stairwell', 0.1, { ...OPEN(3.6), stair: [11.5, 7.8, 15.1, 11.8] }],
           ['1-209', 'single, desk', 'bedside', 15.2, 19.4, 'bed:desk', 2.9],
           ['1-210', 'LOCKED flat (1-210 key)', 'locked-flat', 19.4, 29, 'flat', 0.4, { key: true }],
@@ -258,7 +258,7 @@ const B2 = {
           ],
           [
             ['2-103', 'single', 'bedside', 12.4, 16.8, 'bed:single', 3.1],
-            ['2-104', '', '', 16.8, 21.2, 'closed', 0.4],
+            ['2-104', '', '', 16.8, 21.2, 'closed', 0.4, { door: { style: 'barricaded' } }],
           ],
         ),
       ],
@@ -281,7 +281,7 @@ const B2 = {
         R('', 'Stair', '', [14.4, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 3.6, open: true }, { stair: [14.5, 0.2, 18.1, 4.4] }),
         R('2-205', 'flat', 'home, kitchen', [18.2, 0, 25.6, 5], 'flat', { wall: 's', at: 0.4 }),
         R('', 'Lounge (open to the hall)', 'living-room; seats and low cover', [20.6, 7.4, 25.6, 12.4], 'lounge', { wall: 'w', at: 0.3, w: 4.4, open: true }),
-        CLOSED('2-204', [13.2, 7.4, 18.2, 12.4], { wall: 'n', at: 0.4 }),
+        CLOSED('2-204', [13.2, 7.4, 18.2, 12.4], { wall: 'n', at: 0.4, style: 'boarded' }),
         ...wingS(
           [
             ['2-207', 'single, desk', 'bedside', 12.4, 16.8, 'bed:desk', 0.4],
@@ -318,7 +318,7 @@ const B2 = {
         ...wingS(
           [
             ['2-308', 'double', 'worker-locker ×2', 12.4, 16.8, 'bed:double', 0.4],
-            ['2-309', '', '', 16.8, 21.2, 'closed', 3.1],
+            ['2-309', '', '', 16.8, 21.2, 'closed', 3.1, { door: { style: 'chained' } }],
           ],
           [
             ['2-310', 'single, desk', 'bedside', 12.4, 16.8, 'bed:desk', 3.1],
@@ -351,7 +351,7 @@ export function layoutFloor(b, f) {
     const make = r.kind.startsWith('bed:') ? BED[r.kind.slice(4)] : ROOMS[r.kind];
     const mirror = at + dw / 2 > W / 2 && r.kind !== 'bath';
     const things = r.closed ? [] : (make ? make(W, D) : []).map((p) => ({ name: p.name, rect: rect(mirror ? W - p.u - p.w : p.u, p.v, p.w, p.d), tall: p.tall }));
-    // a door's look: closed rooms are boarded, barricaded or chained (varied by number); squatted
+    // a door's look: each closed room names its own (boarded, barricaded or chained; this pick by number is a fallback); squatted
     // rooms have lost their door; a room may be boarded from the hall and entered another way
     const LOOKS = ['boarded', 'barricaded', 'chained'];
     const digits = [...(r.num ?? '')].reduce((a, c) => a + (Number(c) || 0), 0);

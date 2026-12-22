@@ -94,9 +94,8 @@
     }
   ],
   "rigs": [
-    {
-      "weight": 1,
-      "item": "m12-patrol-rig"
-    }
+    { "weight": 1, "item": "m12-patrol-rig" },
+    { "weight": 1, "item": "mako-12-tactical-rig" },
+    { "weight": 0.5, "item": "m24-combat-rig" }
   ]
 }

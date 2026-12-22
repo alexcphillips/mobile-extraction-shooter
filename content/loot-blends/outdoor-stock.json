@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "outdoor-stock",
+  "name": "Outdoor stock",
+  "about": "A hunting store's stockroom cabinet of outdoor stock: vests and packs, camping kit.",
+  "mix": {
+    "tables": {
+      "rigs": 1,
+      "personal-kit": 1
+    },
+    "rolls": [2, 3],
+    "each": true
+  }
+}

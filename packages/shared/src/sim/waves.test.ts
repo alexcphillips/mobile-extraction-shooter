@@ -32,7 +32,7 @@ function makeWorld(half = 150, boxes: BoxDef[] = []): CollisionWorld {
 }
 
 const enemyType = (id: string, faction: EnemyDef['faction']): EnemyDef => ({
-  formatVersion: 2,
+  formatVersion: 3,
   id,
   name: id,
   faction,

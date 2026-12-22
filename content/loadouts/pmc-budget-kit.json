@@ -1,0 +1,477 @@
+{
+  "formatVersion": 2,
+  "id": "pmc-budget-kit",
+  "weapons": [
+    {
+      "weight": 2,
+      "item": "uzi",
+      "attachments": [
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.15
+        },
+        {
+          "item": "reinforced-end-pad",
+          "chance": 0.1
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 1.5,
+          "item": "ammo-9mm-ap"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-9mm-pso"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-9mm"
+        }
+      ]
+    },
+    {
+      "weight": 1.5,
+      "item": "mp-133",
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.2
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "tightbore-choke",
+          "chance": 0.15
+        },
+        {
+          "item": "mp133-extended-heavy-barrel",
+          "chance": 0.1
+        },
+        {
+          "item": "mag-mp133-8",
+          "chance": 0.1
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "buckshot"
+        },
+        {
+          "weight": 1.5,
+          "item": "flechette"
+        },
+        {
+          "weight": 1.5,
+          "item": "slug"
+        }
+      ]
+    },
+    {
+      "weight": 1.5,
+      "item": "aks-74u",
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.2
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.15
+        },
+        {
+          "item": "compact-hand-stop",
+          "chance": 0.1
+        },
+        {
+          "item": "ak-standard-grip",
+          "chance": 0.1
+        },
+        {
+          "item": "standard-core-stock",
+          "chance": 0.1
+        },
+        {
+          "item": "mag-545x39-45",
+          "chance": 0.1
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "ammo-545x39-hp"
+        },
+        {
+          "weight": 1.5,
+          "item": "ammo-545x39-pp"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-545x39"
+        }
+      ]
+    },
+    {
+      "weight": 1.5,
+      "item": "adar",
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.2
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.15
+        },
+        {
+          "item": "compact-hand-stop",
+          "chance": 0.1
+        },
+        {
+          "item": "modular-tactical-grip",
+          "chance": 0.1
+        },
+        {
+          "item": "standard-tactical-stock",
+          "chance": 0.1
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "ammo-556x45-fmj"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-556x45-hp"
+        },
+        {
+          "weight": 1.5,
+          "item": "ammo-556x45"
+        }
+      ]
+    },
+    {
+      "weight": 1,
+      "item": "sks",
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.2
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.15
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "ammo-762x39-lp"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-762x39-t45m"
+        },
+        {
+          "weight": 1.5,
+          "item": "ammo-762x39"
+        }
+      ]
+    },
+    {
+      "weight": 1.2,
+      "item": "mp5",
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.2
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.15
+        },
+        {
+          "item": "mp5-tactical-balanced-barrel",
+          "chance": 0.1
+        },
+        {
+          "item": "compact-hand-stop",
+          "chance": 0.1
+        },
+        {
+          "item": "reinforced-end-pad",
+          "chance": 0.1
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 1.5,
+          "item": "ammo-9mm-ap"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-9mm-pso"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-9mm"
+        }
+      ]
+    },
+    {
+      "weight": 1.2,
+      "item": "ump45",
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.2
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "cyclone-flash-hider",
+          "chance": 0.15
+        },
+        {
+          "item": "compact-hand-stop",
+          "chance": 0.1
+        },
+        {
+          "item": "reinforced-end-pad",
+          "chance": 0.1
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 1.5,
+          "item": "ammo-45acp-ap"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-45acp-jhp"
+        },
+        {
+          "weight": 4,
+          "item": "ammo-45acp"
+        }
+      ]
+    },
+    {
+      "weight": 0.4,
+      "item": "saiga-12",
+      "attachments": [
+        {
+          "item": "red-dot",
+          "chance": 0.2
+        },
+        {
+          "item": "holographic-sight",
+          "chance": 0.1
+        },
+        {
+          "item": "tightbore-choke",
+          "chance": 0.15
+        },
+        {
+          "item": "competition-short-barrel",
+          "chance": 0.1
+        },
+        {
+          "item": "compact-hand-stop",
+          "chance": 0.1
+        },
+        {
+          "item": "ak-standard-grip",
+          "chance": 0.1
+        },
+        {
+          "item": "standard-core-stock",
+          "chance": 0.1
+        },
+        {
+          "item": "mag-saiga12-10",
+          "chance": 0.1
+        }
+      ],
+      "ammo": [
+        {
+          "weight": 4,
+          "item": "buckshot"
+        },
+        {
+          "weight": 1.5,
+          "item": "flechette"
+        },
+        {
+          "weight": 1.5,
+          "item": "slug"
+        }
+      ]
+    }
+  ],
+  "spares": {
+    "auto": [30, 60],
+    "sniper": [10, 20],
+    "semi": [12, 24],
+    "autoPistol": [20, 40],
+    "byLevel": [1, 1, 0.8, 0.6, 0.4, 0.25]
+  },
+  "helmets": [
+    {
+      "weight": 3,
+      "item": null
+    },
+    {
+      "weight": 2,
+      "item": "bump-helmet",
+      "condition": [0.4, 0.8]
+    },
+    {
+      "weight": 2,
+      "item": "riot-helmet",
+      "fitted": [
+        {
+          "weight": 2,
+          "item": null
+        },
+        {
+          "weight": 1,
+          "item": "clearguard-riot-visor"
+        }
+      ],
+      "condition": [0.4, 0.8]
+    },
+    {
+      "weight": 1.5,
+      "item": "scout-high-cut",
+      "condition": [0.4, 0.8]
+    }
+  ],
+  "headsets": [
+    {
+      "weight": 3,
+      "item": null
+    },
+    {
+      "weight": 2,
+      "item": "echo-headset"
+    },
+    {
+      "weight": 1,
+      "item": "basic-headset"
+    }
+  ],
+  "bodyArmor": [
+    {
+      "weight": 1,
+      "item": null
+    },
+    {
+      "weight": 2,
+      "item": "soft-vest",
+      "condition": [0.4, 0.8]
+    },
+    {
+      "weight": 3,
+      "item": "police-vest",
+      "condition": [0.4, 0.8]
+    }
+  ],
+  "rigs": [
+    {
+      "weight": 1,
+      "item": "trail-4-chest-rig"
+    },
+    {
+      "weight": 1,
+      "item": "scout-utility-rig"
+    },
+    {
+      "weight": 1.5,
+      "item": "m12-patrol-rig"
+    },
+    {
+      "weight": 1,
+      "item": "pathfinder-chest-rig"
+    },
+    {
+      "weight": 1,
+      "item": "sentinel-protective-vest"
+    }
+  ],
+  "backpacks": [
+    {
+      "weight": 2,
+      "item": "wayfarer-pack"
+    },
+    {
+      "weight": 2,
+      "item": "medium-backpack"
+    },
+    {
+      "weight": 1,
+      "item": "hauler-pack"
+    },
+    {
+      "weight": 0.5,
+      "item": "large-backpack"
+    }
+  ],
+  "grenades": [
+    {
+      "weight": 2,
+      "item": null
+    },
+    {
+      "weight": 1,
+      "item": "frag-grenade",
+      "count": [1, 1]
+    }
+  ],
+  "meds": [
+    [
+      {
+        "weight": 4,
+        "item": "bandage",
+        "count": [1, 2]
+      },
+      {
+        "weight": 1,
+        "item": null
+      }
+    ],
+    [
+      {
+        "weight": 2,
+        "item": "basic-surgery-kit",
+        "count": [1, 1]
+      },
+      {
+        "weight": 3,
+        "item": null
+      }
+    ]
+  ]
+}

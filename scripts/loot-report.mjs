@@ -9,6 +9,8 @@
 // top tables take, and the loot items and tables the map can never roll. --places lists
 // places (marker ids' first word) by value; --tables every table rolled; --items lists one
 // rarity's items by how often they roll; --place one place's containers and spots, richest first;
+// containers and spots are counted by the chance each is in the raid (a `oneOf` car's copies
+// add up to one car), with the share of containers there that open empty;
 // --gaps the ground too far to walk from anything to find, under a roof and in the open.
 import { writeFileSync } from 'node:fs';
 import { FAR, lootGaps } from './mapkit/loot-gaps.mjs';
@@ -35,8 +37,9 @@ const { containers, spots, byItem, byTable, byPlace, byMarker } = mapLoot(ctx, m
 const f1 = (v) => v.toFixed(1);
 const k = (v) => `${Math.round(v / 1000)}k`;
 const pad = (s, n) => String(s).padEnd(n);
+const pct = (part, of) => (of > 0 ? `${Math.round((100 * part) / of)}%` : '-');
 console.log(
-  `${mapId}: ${containers} containers, ${spots} loose spots (per raid, on average; bodies not counted)`,
+  `${mapId}: ${Math.round(containers)} containers, ${Math.round(spots)} loose spots in play (per raid, on average; bodies not counted)`,
 );
 const ORDER = ['mythic', 'legendary', 'epic', 'rare', 'uncommon', 'common'];
 const tiers = new Map();
@@ -97,11 +100,11 @@ console.log(`tables not rolled here: ${unused.join(', ') || 'none'}`);
 
 if (flag('--places')) {
   console.log(
-    `\n${pad('place', 12)}${pad('cont', 6)}${pad('spots', 7)}${pad('items', 7)}${pad('leg+myth', 10)}value`,
+    `\n${pad('place', 12)}${pad('cont', 6)}${pad('empty', 7)}${pad('spots', 7)}${pad('items', 7)}${pad('leg+myth', 10)}value`,
   );
   for (const [p, v] of [...byPlace].sort((a, b) => b[1].value - a[1].value))
     console.log(
-      `${pad(p, 12)}${pad(v.containers, 6)}${pad(v.spots, 7)}${pad(f1(v.n), 7)}${pad(v.top.toFixed(2), 10)}${k(v.value)}`,
+      `${pad(p, 12)}${pad(f1(v.containers), 6)}${pad(pct(v.empty, v.containers), 7)}${pad(f1(v.spots), 7)}${pad(f1(v.n), 7)}${pad(v.top.toFixed(2), 10)}${k(v.value)}`,
     );
 }
 if (flag('--tables')) {
@@ -111,11 +114,15 @@ if (flag('--tables')) {
 }
 const place = opt('--place');
 if (place) {
-  console.log(`\n${pad(place, 40)}${pad('items', 7)}${pad('leg+myth', 10)}value`);
-  for (const [id, , n, top, v] of byMarker
+  console.log(
+    `\n${pad(place, 40)}${pad('there', 7)}${pad('empty', 7)}${pad('items', 7)}${pad('leg+myth', 10)}value`,
+  );
+  for (const [id, , n, top, v, there, empty] of byMarker
     .filter((m) => m[1] === place)
     .sort((a, b) => b[3] - a[3] || b[4] - a[4]))
-    console.log(`${pad(id, 40)}${pad(f1(n), 7)}${pad(top.toFixed(2), 10)}${k(v)}`);
+    console.log(
+      `${pad(id, 40)} ${pad(pct(there, 1), 7)}${pad(empty === undefined ? '-' : pct(empty, 1), 7)}${pad(f1(n), 7)}${pad(top.toFixed(2), 10)}${k(v)}`,
+    );
 }
 const which = opt('--items');
 if (which) {

@@ -15,6 +15,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - **Common loot pays its way:** a full bag of common loot (the tier 1 kit's pockets, rig and pack) sells for 30–40% of that kit, so ordinary searching goes a real way to the next kit and income doesn't come only from kills and rare finds.
 - **A scav is worth 8–10 average containers.** It can't be less while any gun sells for several containers on its own.
 - **Scavs carry level I guns.** Level II guns, barter-only at vendors, are rare on scavs, so killing scavs isn't the way round the barter gate.
+- **A PMC is worth about two tier 1 kits, on average over its styles** (AI → PMC kits). The cheap styles pay less and the geared ones far more, as players' kits do. Value is trimmed only where the fight doesn't change (bags, headsets, spare rounds, optics): guns, armor, suppressors, grenades and meds are what make a PMC dangerous, and the AI isn't softened to cut its loot.
 
 **Stock and levels**
 - Stock is unlimited: money (or barter items) is the only limit.

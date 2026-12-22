@@ -34,6 +34,7 @@ import {
   type SimState,
   type TickInputs,
 } from '../../packages/shared/src/index';
+import { playerKit } from '../bot-raids/player-kit';
 
 export { prepMap } from '../../packages/shared/src/index';
 
@@ -98,7 +99,7 @@ export function setupRaid(
   for (let i = 0; i < players; i++) {
     const s = at(i);
     const c = spawnCharacter(sim, world, s.x, s.z, s.yaw, s.y + 0.5);
-    equipLoadout(c, items, loadouts.get('pmc-kit')!, sim.rng);
+    equipLoadout(c, items, playerKit(items), sim.rng);
     markBrought(c);
     // Can't die and never runs dry, so the fighting goes on for the whole run.
     c.admin = {

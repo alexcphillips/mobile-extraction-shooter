@@ -20,11 +20,18 @@ Enemies that move and fight through the same simulation as players, on any map, 
 
 ### PMCs over a raid
 
-- **A raid's PMCs needn't all start at the start** *(the user's call)*. A map's `pmcs.late` brings squads in during the raid whenever too few PMCs are alive, at a player spawn out of every player's sight and well away, apart from the living squads. None come in a raid's last minutes, where they'd only arrive to leave. Each gets its leave time from the time left, like the first squads.
-- **PMC squads keep apart for most of a raid and may meet late** *(the user's call: they're to fight the AI, not each other, for most of it)*. Each keeps to its own area, and a stop near a rival squad hardly draws it, for a share of the raid (`ROUTES.areaShare`, `apartShare`), not just its first minutes. A late squad gets an area no living squad holds.
+- **Every AI PMC is in from the raid's start; none spawn in later** *(the user's call)*. In an extraction shooter the raid you enter is the raid you get: squads arriving mid-raid only hid raids going dead and routes that never brought anyone together. A raid that goes quiet is fixed at its cause (how many start, where their routes take them, how they meet), not by sending more in. Scav waves stay: scavs are the map's own, coming and going, not other PMCs.
+- **PMC squads spread out early and meet at the major places gradually, later in the raid** *(the user's call: dead late raids came from squads told to avoid each other for most of the raid, and fights should come one at a time, spread out, not every squad at once)*. For the first minutes a stop near a rival squad hardly draws it (`ROUTES.apartFor`). Each squad keeps to its own area, working its minor places, until its own push time, picked per squad so they go one after another (`ROUTES.majorFrom`); then its route pushes to the major places (a map's stops marked `major`, `ROUTES.major*`), crossing the map for them, and a major place another squad is heading for draws it less (`ROUTES.claimedRate`), so squads spread over them.
 - **Who holds where, and for how long, varies by raid** *(the user's call)*. A squad's area is a free one picked at random, the nearer to its spawn the likelier (`PMC_SQUADS.areaSpread`), not always the nearest; and each squad keeps to it for its own share of the raid, so they don't all leave at one moment and fill the map at once. Always the nearest made the same places held every raid, and some never. After that they go where they like, and PMC meets PMC.
 - **A PMC takes only a few things in a raid** *(the user's call: they ended raids with full bags)*. It still searches containers and the bodies it kills, but takes at most one item from each, and a handful in the whole raid (`ROUTES.lootTake`, rolled per PMC); any rarity, mythics included. A container it searched is still the poorer for it, so someone having been there still shows.
 - **What they're made from is copied into the state**, as for scav waves, so a saved raid and the raid server need no content to bring one in.
+
+### PMC kits
+
+- **A PMC rolls one of a few styles, not gear mixed at random** *(the user's call: AI PMCs should look like the players they stand in for)*. The `pmc` enemy names a weighted list of loadouts, one per style, and each PMC picks its own. A style is a kit a player would build: armor, helmet, gun, rounds, rig and pack of a level that fit together. The cheap styles are weaker by design, as a cheap player is; none is weakened to cut its loot.
+- **Round levels vary inside a style**: each style has a spread of round levels for every caliber, not only its best.
+- **Night vision is rare, and only on a helmet that takes it**: it rides as a fitted part of a helmet with a night vision mount, so it's worn, not carried. The content check refuses a fitted part its helmet can't take.
+- **No marksman style** while the AI fights the same with every gun: a bolt-action rifle on an AI that pushes like an assault PMC would play wrong.
 
 ### Fights between AI
 

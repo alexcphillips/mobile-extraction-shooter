@@ -3,13 +3,14 @@
 // equipLoadout, priced with its sellPrice), and what each barter really costs in the sale
 // its inputs give up. Each line is checked against TARGETS (the user's call, 2026-12-22:
 // a full tier 1 bag of common loot pays 30–40% of a tier 1 kit; a scav body is worth 8–10
-// average containers: no less while any gun sells for 3–6 containers on its own). A report, not a gate.
+// average containers; a PMC body 1.9–2.3 tier 1 kits: no less while any gun sells for 3–6 containers on its own). A report, not a gate.
 //
 //   node scripts/economy-report.mjs [--barters] [--rolls <n>] [--overlay <file>] [--json <file>]
 //
 // --overlay tries a change before it's written: a JSON file of
 // { items: { id: { field: value } }, loadouts: { id: { field: value } }, enemies: { ... } },
-// each field replacing the content's own (shallow), in memory only.
+// each field replacing the content's own (shallow), in memory only. An entry with a
+// formatVersion and no file of its id is added whole (a drafted kit).
 //
 // Kit: the cheapest cash offer for each part of KIT, at any vendor level.
 // Common loot: loot items of rarity common, weighted by how often the map rolls them
@@ -31,6 +32,8 @@ const TARGETS = {
   bag: [0.3, 0.4],
   /** One scav body, in average containers. */
   scav: [8, 10],
+  /** One PMC body, in tier 1 kits (about 60,000–70,000 while guns sell as new). */
+  pmc: [1.9, 2.3],
 };
 /** A barter's inputs' full value, as a share of its price: content.test.ts's BARTER_VALUE. */
 const BARTER_VALUE = [0.6, 1.05];
@@ -58,6 +61,10 @@ const enemies = new Map([...ctx.enemies].map(([id, e]) => [id, patched('enemies'
 const load = (format, dir) => {
   const files = {};
   for (const x of contentDir(dir)) files[`content/${dir}/${x.id}.json`] = patched(dir, x);
+  // an overlay entry with a formatVersion and no file is a whole new one (a drafted kit)
+  for (const [id, x] of Object.entries(overlay[dir] ?? {}))
+    if (!files[`content/${dir}/${id}.json`] && x.formatVersion)
+      files[`content/${dir}/${id}.json`] = { ...x, id };
   return lib.loadById(format, files);
 };
 const items = load(lib.ITEM_FORMAT, 'items');
@@ -177,7 +184,8 @@ table(['map', 'rarity', 'share', 'sell/slot'], rarityRows);
 
 // --- bodies -----------------------------------------------------------------------------
 const usedBy = new Map();
-for (const e of enemies.values()) if (e.loadout) usedBy.set(e.loadout, e);
+for (const e of enemies.values())
+  for (const id of e.loadout ? lib.loadoutIds(e.loadout) : []) usedBy.set(id, e);
 /** The mean sell value of one roll of an enemy's body loot tables. */
 const bodyTables = (e) => {
   if (!e?.loot) return 0;
@@ -237,13 +245,39 @@ for (const L of loadouts.values()) {
     fmt(tablesV),
     fmt(total),
     inCont.toFixed(1),
+    (total / kitCost).toFixed(1),
     L.id === 'scav-kit' ? mark(inCont, TARGETS.scav) : '',
   ]);
   out.bodies[L.id] = { usedBy: userOf(L.id), ...sum, tables: tablesV, total, containers: inCont };
 }
+// An enemy that picks from a weighted list of loadouts (the PMC styles): its mean body.
+for (const e of enemies.values()) {
+  if (!Array.isArray(e.loadout)) continue;
+  const w = e.loadout.reduce((t, c) => t + c.weight, 0);
+  const mean = { guns: 0, armor: 0, bags: 0, stowed: 0, tables: 0, total: 0, containers: 0 };
+  for (const c of e.loadout) {
+    const b = out.bodies[c.loadout];
+    if (!b) continue;
+    for (const k of Object.keys(mean)) mean[k] += (b[k] * c.weight) / w;
+  }
+  bodyRows.push([
+    `${e.id} (mix)`,
+    e.id,
+    fmt(mean.guns),
+    fmt(mean.armor),
+    fmt(mean.bags),
+    fmt(mean.stowed),
+    fmt(mean.tables),
+    fmt(mean.total),
+    mean.containers.toFixed(1),
+    (mean.total / kitCost).toFixed(1),
+    e.id === 'pmc' ? mark(mean.total / kitCost, TARGETS.pmc) : '',
+  ]);
+  out.bodies[`${e.id} (mix)`] = { usedBy: e.id, ...mean };
+}
 bodyRows.sort((a, b) => Number(a[8]) - Number(b[8]));
 console.log(
-  `Bodies: mean sell value of ${ROLLS} rolled loadouts; in average containers (${fmt(contUnit)}, the lower live map's); scav target ${TARGETS.scav[0]}–${TARGETS.scav[1]}`,
+  `Bodies: mean sell value of ${ROLLS} rolled loadouts; in average containers (${fmt(contUnit)}, the lower live map's); scav target ${TARGETS.scav[0]}–${TARGETS.scav[1]} containers, PMC ${TARGETS.pmc[0]}–${TARGETS.pmc[1]} kits`,
 );
 table(
   [
@@ -256,6 +290,7 @@ table(
     'body loot',
     'total',
     'containers',
+    'kits',
     'target',
   ],
   bodyRows,

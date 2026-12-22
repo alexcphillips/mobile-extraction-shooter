@@ -19,7 +19,6 @@ export const NEVER_SENT: ReadonlySet<string> = new Set([
   'events',
   'ai',
   'waves',
-  'pmcLate',
   'shotSalt',
 ]);
 

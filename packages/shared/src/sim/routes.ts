@@ -80,13 +80,7 @@ export const ROUTES = {
    * within apartRadius of another living squad's members, or of the stop it's heading for,
    * counts apartRate as much. They can still meet; PMC against PMC is fine.
    */
-  apartFor: 360,
-  /**
-   * ...and for at least this share of the raid (the user's call: PMCs dying to each other
-   * more than to scavs; they're to fight the AI most of the raid and meet late, if at all).
-   * Measured by the raid runner (who kills whom).
-   */
-  apartShare: 0.7,
+  apartFor: 540,
   apartRadius: 35,
   apartRate: 0.03,
   /**
@@ -110,11 +104,20 @@ export const ROUTES = {
    */
   areaFor: 300,
   /**
-   * ...and for at least this share of the raid, as apartShare: each squad its own, picked
-   * between these (2026-12-11, the user's call: at one share for all, every squad left its
-   * area at the same moment and the whole map filled at once, minute 13 of Calder's 20).
+   * Minor places first, major ones later (the user's call): a major stop's weight is times
+   * majorEarly until the squad's own push time, rising to majorLate over majorRamp of the
+   * raid; and from then a major stop's walk falls off only beyond majorFar m, so squads
+   * cross the map to it. Each squad's push time is picked in majorFrom, and it keeps to its
+   * own area until then (the user's call: PMC fights gradual and spread out, not every squad
+   * meeting at once; free roaming between leaving its area and the push met mid-raid).
    */
-  areaShare: [0.35, 0.7] as const,
+  majorEarly: 0.3,
+  majorLate: 4,
+  majorFrom: [0.4, 0.7] as const,
+  majorRamp: 0.15,
+  majorFar: 160,
+  /** A major stop another squad is heading for or at counts this much: squads spread over them. */
+  claimedRate: 0.25,
   bossPathRadius: 20,
   bossPathCost: 3,
   /**
@@ -154,6 +157,8 @@ export interface Poi {
   radius: number;
   /** The part of the map it's in (MapFile poi `area`), or none. */
   area?: string;
+  /** One of the map's major places (MapFile poi `major`). */
+  major?: boolean;
 }
 
 /** A PMC squad's route and what it's done, kept by the squad, whoever leads it. */
@@ -182,8 +187,10 @@ export interface SquadState {
    * areas count apartRate as much meanwhile. Missing or null with none.
    */
   area?: string | null;
-  /** Its share of the raid in its own area (ROUTES.areaShare); missing, the middle. */
+  /** Its share of the raid in its own area: its push time (ROUTES.majorFrom); missing, the middle. */
   areaShare?: number;
+  /** The share of the raid it starts pushing to the major places (ROUTES.majorFrom); missing, the middle. */
+  majorAt?: number;
 }
 
 /** Copies the map's points of interest into the state, for routes. */
@@ -200,6 +207,7 @@ export function startPois(state: SimState, map: CompiledMap): void {
       weight: m.weight ?? 1,
       radius: m.radius ?? (m.kind === 'loot' ? ROUTES.lootRadius : ROUTES.chokeRadius),
       ...(m.area !== undefined && { area: m.area }),
+      ...(m.major && { major: true }),
     });
   }
   state.pois = pois;
@@ -227,8 +235,10 @@ export function newSquad(state: SimState, world: CollisionWorld, id: number): Sq
     leaving: false,
     looted: [],
     kills: [],
-    areaShare: nextRange(state.rng, ROUTES.areaShare[0], ROUTES.areaShare[1]),
   };
+  const push = nextRange(state.rng, ROUTES.majorFrom[0], ROUTES.majorFrom[1]);
+  sq.areaShare = push;
+  sq.majorAt = push;
   if (ex) {
     const spot = spotInside(world, ex.points, ex.x, ex.y, ex.z);
     sq.exX = spot[0];
@@ -367,8 +377,15 @@ export function pickStop(state: SimState, sq: SquadState, c: Character, nav: Nav
   const start = state.waves?.start;
   const early =
     start !== undefined &&
-    state.tick - start < raidShare(state, ROUTES.apartFor, ROUTES.apartShare) &&
+    state.tick - start < ROUTES.apartFor * TICK_RATE &&
     (state.squads?.length ?? 0) > 1;
+  const done = raidDone(state);
+  const at = sq.majorAt ?? (ROUTES.majorFrom[0] + ROUTES.majorFrom[1]) / 2;
+  const ramp = Math.min(1, Math.max(0, (done - at) / ROUTES.majorRamp));
+  const majorRate = ROUTES.majorEarly + (ROUTES.majorLate - ROUTES.majorEarly) * ramp;
+  const majorFar = ramp >= 1 ? ROUTES.majorFar : 0;
+  const claimed = new Set<number>();
+  for (const o of state.squads ?? []) if (o.id !== sq.id && o.stop >= 0) claimed.add(o.stop);
   const bossEarly = start !== undefined && state.tick - start < ROUTES.bossFor * TICK_RATE;
   const areaEarly = inAreaTime(state, sq);
   const far =
@@ -380,6 +397,7 @@ export function pickStop(state: SimState, sq: SquadState, c: Character, nav: Nav
   for (let i = 0; i < pois.length; i++) {
     const p = pois[i]!;
     let s = p.weight;
+    if (p.major) s *= majorRate * (claimed.has(i) ? ROUTES.claimedRate : 1);
     if (sq.visited.includes(i)) s *= ROUTES.revisit;
     if (sq.visited[sq.visited.length - 1] === i) s = 0;
     if (s > 0 && early && nearRival(state, sq, p.x, p.z)) s *= ROUTES.apartRate;
@@ -389,7 +407,10 @@ export function pickStop(state: SimState, sq: SquadState, c: Character, nav: Nav
       const d = hypot(p.x - c.x, p.z - c.z);
       if (d < ROUTES.hopNear)
         s *= ROUTES.hopNearRate + (1 - ROUTES.hopNearRate) * (d / ROUTES.hopNear);
-      else if (d > far) s *= (far / d) ** 2;
+      else {
+        const f = p.major ? Math.max(far, majorFar) : far;
+        if (d > f) s *= (f / d) ** 2;
+      }
       if (!reachable(nav, c, p.x, p.y, p.z)) s = 0;
     }
     scores.push(s);
@@ -441,8 +462,7 @@ export function nearBoss(state: SimState, x: number, z: number, r: number): bool
       if (hypot(x - ai.homeX, z - ai.homeZ) <= r) return true;
       continue;
     }
-    for (let i = 0; i < p.length; i += 3)
-      if (hypot(x - p[i]!, z - p[i + 2]!) <= r) return true;
+    for (let i = 0; i < p.length; i += 3) if (hypot(x - p[i]!, z - p[i + 2]!) <= r) return true;
   }
   return false;
 }
@@ -464,7 +484,7 @@ function nearRival(state: SimState, sq: SquadState, x: number, z: number): boole
   return false;
 }
 
-/** Whether a squad keeps to its own area yet (ROUTES.areaFor, or its areaShare, after the squads start). */
+/** Whether a squad keeps to its own area yet (ROUTES.areaFor, or till its push, after the squads start). */
 function inAreaTime(state: SimState, sq: SquadState): boolean {
   const start = state.waves?.start;
   return (
@@ -474,9 +494,16 @@ function inAreaTime(state: SimState, sq: SquadState): boolean {
       raidShare(
         state,
         ROUTES.areaFor,
-        sq.areaShare ?? (ROUTES.areaShare[0] + ROUTES.areaShare[1]) / 2,
+        sq.areaShare ?? (ROUTES.majorFrom[0] + ROUTES.majorFrom[1]) / 2,
       )
   );
+}
+
+/** The share of the raid gone since the squads started, 0 to 1; 0 with no raid timer. */
+function raidDone(state: SimState): number {
+  const start = state.waves?.start ?? 0;
+  const length = state.raid ? state.raid.endTick - start : 0;
+  return length > 0 ? Math.min(1, Math.max(0, (state.tick - start) / length)) : 0;
 }
 
 /** Ticks from the squads' start: `seconds`, or `share` of the raid if that's longer. */

@@ -21,8 +21,11 @@
   },
   "helmets": [{ "weight": 1, "item": "jug-mask" }],
   "bodyArmor": [{ "weight": 1, "item": "jug-armor" }],
-  "rigs": [{ "weight": 1, "item": "m12-patrol-rig" }],
-  "backpacks": [{ "weight": 1, "item": null }],
+  "rigs": [{ "weight": 1, "item": "r-45b-chest-harness" }],
+  "backpacks": [
+    { "weight": 1, "item": null },
+    { "weight": 1, "item": "packhorse-cargo-pack" }
+  ],
   "grenades": [{ "weight": 1, "item": "smoke-grenade", "count": [2, 2] }],
   "meds": [[{ "weight": 1, "item": "bandage", "count": [2, 3] }]]
 }

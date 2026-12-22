@@ -1,8 +1,15 @@
 import type { CompiledMap, CompiledMarker } from '../content/compile';
-import type { EnemyDef, EnemyLoot, EnemySkill, Faction, LoadoutDef } from '../content/enemies';
+import {
+  pickLoadout,
+  type EnemyDef,
+  type EnemyLoot,
+  type EnemySkill,
+  type Faction,
+  type LoadoutDef,
+} from '../content/enemies';
 import type { ItemDb } from '../content/items';
 import type { LootTableDef } from '../content/loot-tables';
-import { chance, nextFloat, nextIntIn } from '../rng';
+import { chance, nextFloat, nextIntIn, type Rng } from '../rng';
 import { TICK_RATE } from '../tick';
 import type { CollisionWorld } from '../world/collision-world';
 import { MOVEMENT } from './movement';
@@ -205,7 +212,7 @@ export function startEnemies(
     if (!chance(rng, m.chance ?? 1)) continue;
     const type = content.types.get(m.enemy);
     if (!type) throw new Error(`enemy spawn "${m.id}": no enemy type "${m.enemy}"`);
-    const spot = waveSpot(world, m, type, content);
+    const spot = waveSpot(world, m, type, content, rng);
     // A spawn put in once (TU-2) is no wave slot, whatever its faction.
     if (type.faction !== 'scav' || m.once) {
       if (playerDistance(state, world, spot.x, spot.eye, spot.z) < clearance) continue;
@@ -226,7 +233,8 @@ export function startEnemies(
     const spots: WaveSpot[] = [];
     for (const g of members) {
       const t = content.types.get(g.enemy);
-      if (t && t.faction === 'scav') spots.push(g === m ? spot : waveSpot(world, g, t, content));
+      if (t && t.faction === 'scav')
+        spots.push(g === m ? spot : waveSpot(world, g, t, content, rng));
     }
     rolled.push(spots.indexOf(spot));
     const g = m.group ?? 1;
@@ -301,6 +309,7 @@ function waveSpot(
   m: EnemySpawn,
   type: EnemyDef,
   content: EnemyContent,
+  rng: Rng,
 ): WaveSpot {
   const patrol = m.patrol === undefined ? undefined : content.patrols.get(m.patrol);
   return {
@@ -316,7 +325,7 @@ function waveSpot(
       MOVEMENT.eyeBelowTop,
     patrol: patrol ? copy(patrol) : null,
     type: m.enemy,
-    loadout: m.loadout ?? type.loadout,
+    loadout: m.loadout ?? pickLoadout(type.loadout, rng),
     lootWeights: m.lootWeights ? { ...m.lootWeights } : null,
     ...(m.deaf && { deaf: true }),
     ...(m.passive && { passive: true }),
@@ -365,7 +374,7 @@ export function spawnRequested(
   e: { enemy: string; x: number; y: number; z: number; yaw: number },
 ): Character | null {
   const type = content.types.get(e.enemy);
-  const loadout = type && content.loadouts.get(type.loadout);
+  const loadout = type && content.loadouts.get(pickLoadout(type.loadout, state.rng));
   if (!type || !loadout) return null;
   const c = spawnEnemy(state, world, e.x, e.y, e.z, e.yaw, {
     skill: type.skill,
@@ -418,7 +427,7 @@ function spawnGuards(
       radius,
       patrol: post ? copy(post) : spot.patrol ? copy(spot.patrol) : null,
       type: guards.enemy,
-      loadout: type.loadout,
+      loadout: pickLoadout(type.loadout, state.rng),
       lootWeights: null,
     });
     // A guard on a post of his own holds it: not in the squad (a squad member follows its

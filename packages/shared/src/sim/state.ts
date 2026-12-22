@@ -16,7 +16,6 @@ import { MOVEMENT } from './movement';
 import type { InvestigateEvent, LeaveEvent, LeftRaid, RaidState } from './raid';
 import type { RecoilState } from './recoil';
 import type { WavesState } from './waves';
-import type { PmcLateState } from './squads';
 import type { WireEvent } from './wire';
 import type { Poi, SquadState } from './routes';
 import type { ShotEvent } from './weapons';
@@ -320,8 +319,6 @@ export interface SimState {
    */
   pois?: Poi[] | null;
   squads?: SquadState[] | null;
-  /** Late PMC squads still to come (sim/squads.ts); missing on maps without them. */
-  pmcLate?: PmcLateState | null;
   /** What happened during the last tick; cleared at the start of each. */
   events: SimEvent[];
 }

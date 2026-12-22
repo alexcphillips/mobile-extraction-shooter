@@ -968,7 +968,7 @@ export class NavDistances {
 export function mainComponent(map: CompiledMap, nav: NavGrid): number {
   const votes = new Map<number, number>();
   for (const m of map.markers) {
-    if (m.type !== 'playerSpawn' && m.type !== 'pmcSpawn' && m.type !== 'enemySpawn') continue;
+    if (m.type !== 'playerSpawn' && m.type !== 'enemySpawn') continue;
     const n = nav.nearest(m.x, m.y + 0.2, m.z, 2);
     if (n >= 0) votes.set(nav.component[n]!, (votes.get(nav.component[n]!) ?? 0) + 1);
   }
