@@ -166,7 +166,7 @@ describe('item editor', () => {
     expect(itemUses('akm', items)).toEqual(
       expect.arrayContaining(['scope-4x fits it', 'loadout pmc-standard-kit']),
     );
-    expect(itemUses('m416', items)).toEqual(
+    expect(itemUses('ak-74m', items)).toEqual(
       expect.arrayContaining(['scope-4x fits it', 'starting kit new-player']),
     );
     expect(itemUses('smartphone', items)).toContain('quest shiny-stock');

@@ -1,47 +1,28 @@
 {
   "formatVersion": 1,
   "id": "new-player",
-  "money": 0,
+  "money": 25000,
   "gear": {
-    "primary1": "m416",
+    "primary1": "ak-74m",
     "sidearm": "m9a3",
     "helmet": "steel-helmet",
     "bodyArmor": "tactical-vest",
     "rig": "expedition-chest-rig",
-    "backpack": "cascade-assault-pack"
+    "backpack": "medium-backpack"
   },
   "carried": [
+    { "item": "ammo-545x39-pp", "count": 120 },
     { "item": "ammo-9mm", "count": 34 },
     { "item": "bandage" },
     { "item": "bandage" },
-    { "item": "ammo-556x45", "count": 90 },
     { "item": "field-first-aid-kit" },
     { "item": "surgery-kit" }
   ],
   "stash": [
-    { "item": "m416" },
-    { "item": "m416" },
-    { "item": "m9a3" },
-    { "item": "m9a3" },
-    { "item": "tactical-vest" },
-    { "item": "tactical-vest" },
-    { "item": "steel-helmet" },
-    { "item": "steel-helmet" },
-    { "item": "cascade-assault-pack" },
-    { "item": "cascade-assault-pack" },
-    { "item": "expedition-chest-rig" },
-    { "item": "expedition-chest-rig" },
-    { "item": "ammo-556x45", "count": 360 },
-    { "item": "ammo-9mm", "count": 136 },
-    { "item": "surgery-kit" },
-    { "item": "surgery-kit" },
-    { "item": "field-first-aid-kit" },
-    { "item": "field-first-aid-kit" },
-    { "item": "bandage" },
-    { "item": "bandage" },
+    { "item": "ammo-545x39-pp", "count": 120 },
     { "item": "bandage" },
     { "item": "bandage" }
   ],
-  "loaded": { "m416": "ammo-556x45", "m9a3": "ammo-9mm" },
-  "fitted": { "m416": ["red-dot"] }
+  "loaded": { "ak-74m": "ammo-545x39-pp", "m9a3": "ammo-9mm" },
+  "fitted": { "ak-74m": ["red-dot"] }
 }
