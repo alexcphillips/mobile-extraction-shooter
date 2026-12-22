@@ -4,7 +4,7 @@
   "name": "Premix concrete bag",
   "type": "loot",
   "size": [2, 3],
-  "value": 1400,
+  "value": 3300,
   "weight": 5,
   "rarity": "common",
   "model": {

@@ -4,7 +4,7 @@
   "name": "ThermoBrew",
   "type": "loot",
   "size": [1, 2],
-  "value": 1900,
+  "value": 4000,
   "weight": 0.5,
   "rarity": "uncommon",
   "model": {

@@ -4,7 +4,7 @@
   "name": "Stethoscope",
   "type": "loot",
   "size": [1, 2],
-  "value": 3150,
+  "value": 5500,
   "weight": 0.2,
   "rarity": "uncommon",
   "model": {

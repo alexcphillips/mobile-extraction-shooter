@@ -4,7 +4,7 @@
   "name": "Wireless earbuds",
   "type": "loot",
   "size": [1, 1],
-  "value": 200,
+  "value": 800,
   "weight": 0.05,
   "rarity": "common",
   "model": {

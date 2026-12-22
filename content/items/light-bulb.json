@@ -4,7 +4,7 @@
   "name": "Light bulb",
   "type": "loot",
   "size": [1, 1],
-  "value": 1500,
+  "value": 3500,
   "weight": 0.05,
   "rarity": "common",
   "model": {

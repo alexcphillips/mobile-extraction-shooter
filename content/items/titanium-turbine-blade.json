@@ -4,7 +4,7 @@
   "name": "Titanium turbine blade",
   "type": "loot",
   "size": [3, 1],
-  "value": 4000,
+  "value": 6500,
   "weight": 1.5,
   "rarity": "rare",
   "model": {

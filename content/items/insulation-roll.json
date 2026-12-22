@@ -4,7 +4,7 @@
   "name": "Insulation roll",
   "type": "loot",
   "size": [2, 2],
-  "value": 2500,
+  "value": 4700,
   "weight": 2,
   "rarity": "uncommon",
   "model": {

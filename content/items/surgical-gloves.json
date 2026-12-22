@@ -4,7 +4,7 @@
   "name": "Surgical gloves",
   "type": "loot",
   "size": [1, 1],
-  "value": 400,
+  "value": 1200,
   "weight": 0.05,
   "rarity": "common",
   "model": {

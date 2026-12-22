@@ -5,7 +5,7 @@
   "shortName": "Oil",
   "type": "loot",
   "size": [1, 2],
-  "value": 900,
+  "value": 2300,
   "weight": 1.1,
   "rarity": "common",
   "category": "Industrial",

@@ -4,7 +4,7 @@
   "name": "Valve handwheel",
   "type": "loot",
   "size": [1, 1],
-  "value": 1750,
+  "value": 3800,
   "weight": 1,
   "rarity": "uncommon",
   "model": {

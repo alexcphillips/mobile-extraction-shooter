@@ -4,7 +4,7 @@
   "name": "Jug of cooking oil",
   "shortName": "Oil",
   "size": [1, 2],
-  "value": 850,
+  "value": 2200,
   "weight": 1,
   "rarity": "common",
   "type": "loot",

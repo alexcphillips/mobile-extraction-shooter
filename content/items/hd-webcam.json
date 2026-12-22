@@ -4,7 +4,7 @@
   "name": "HD webcam",
   "type": "loot",
   "size": [1, 1],
-  "value": 5000,
+  "value": 7200,
   "weight": 0.15,
   "rarity": "rare",
   "model": {

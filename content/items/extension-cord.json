@@ -4,7 +4,7 @@
   "name": "Extension cord",
   "type": "loot",
   "size": [2, 1],
-  "value": 350,
+  "value": 1100,
   "weight": 1,
   "rarity": "common",
   "model": {

@@ -104,7 +104,7 @@
       "barter": [
         {
           "item": "compressed-air-tank",
-          "count": 3
+          "count": 2
         },
         {
           "item": "cordless-drill",
@@ -118,7 +118,7 @@
       "barter": [
         {
           "item": "steel-framing",
-          "count": 3
+          "count": 2
         },
         {
           "item": "angle-grinder",
@@ -132,7 +132,7 @@
       "barter": [
         {
           "item": "smartphone",
-          "count": 4
+          "count": 2
         },
         {
           "item": "steel-angle-bar",
@@ -156,7 +156,7 @@
       "barter": [
         {
           "item": "power-supply-unit",
-          "count": 5
+          "count": 4
         }
       ]
     },
@@ -228,7 +228,7 @@
       "barter": [
         {
           "item": "waterjet-cutting-head",
-          "count": 2
+          "count": 1
         },
         {
           "item": "smartphone",
@@ -412,7 +412,7 @@
     },
     {
       "item": "ammo-338-ucw",
-      "count": 10,
+      "count": 20,
       "level": 3,
       "barter": [
         {
@@ -441,7 +441,7 @@
     },
     {
       "item": "ammo-45acp-ap",
-      "count": 25,
+      "count": 50,
       "level": 3,
       "barter": [
         {
@@ -461,7 +461,7 @@
     },
     {
       "item": "ammo-46x30-jsp",
-      "count": 30,
+      "count": 60,
       "level": 3,
       "barter": [
         {
@@ -482,7 +482,7 @@
     },
     {
       "item": "ammo-545x39-pp",
-      "count": 30,
+      "count": 60,
       "level": 3,
       "barter": [
         {
@@ -498,16 +498,16 @@
     },
     {
       "item": "ammo-556x45",
-      "count": 30,
+      "count": 35,
       "level": 3,
       "barter": [
         {
           "item": "steel-latch-set",
-          "count": 3
+          "count": 1
         },
         {
           "item": "box-of-screws",
-          "count": 3
+          "count": 1
         }
       ]
     },
@@ -518,7 +518,7 @@
     },
     {
       "item": "ammo-68x51-fmj",
-      "count": 20,
+      "count": 40,
       "level": 3,
       "barter": [
         {
@@ -527,7 +527,7 @@
         },
         {
           "item": "box-of-nails",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -538,7 +538,7 @@
     },
     {
       "item": "ammo-762-bcp",
-      "count": 20,
+      "count": 40,
       "level": 3,
       "barter": [
         {
@@ -554,16 +554,16 @@
     },
     {
       "item": "ammo-762x39",
-      "count": 30,
+      "count": 35,
       "level": 3,
       "barter": [
         {
           "item": "box-of-nails",
-          "count": 3
+          "count": 1
         },
         {
           "item": "gear-set",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -574,16 +574,16 @@
     },
     {
       "item": "ammo-9mm-ap",
-      "count": 30,
+      "count": 45,
       "level": 3,
       "barter": [
         {
           "item": "box-of-screws",
-          "count": 2
+          "count": 1
         },
         {
           "item": "steel-latch-set",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -594,7 +594,7 @@
     },
     {
       "item": "ammo-9x39-spp",
-      "count": 25,
+      "count": 45,
       "level": 3,
       "barter": [
         {
@@ -610,14 +610,9 @@
     },
     {
       "item": "flechette",
-      "count": 20,
+      "count": 30,
       "level": 3,
-      "barter": [
-        {
-          "item": "steel-angle-bar",
-          "count": 1
-        }
-      ]
+      "barter": [{ "item": "anchoring-epoxy", "count": 1 }]
     },
     {
       "item": "slug",
@@ -631,7 +626,7 @@
       "barter": [
         {
           "item": "corrugated-tubing",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -643,10 +638,6 @@
       "item": "frag-grenade",
       "level": 3,
       "barter": [
-        {
-          "item": "bolt-cutters",
-          "count": 1
-        },
         {
           "item": "refrigerant-canister",
           "count": 2
@@ -743,7 +734,7 @@
       "barter": [
         {
           "item": "steel-angle-bar",
-          "count": 3
+          "count": 1
         }
       ]
     },
@@ -754,7 +745,7 @@
     },
     {
       "item": "ammo-46x30",
-      "count": 30,
+      "count": 45,
       "level": 4,
       "barter": [
         {
@@ -775,7 +766,7 @@
     },
     {
       "item": "ammo-545x39-bp",
-      "count": 30,
+      "count": 50,
       "level": 4,
       "barter": [
         {
@@ -796,7 +787,7 @@
       "barter": [
         {
           "item": "steel-angle-bar",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -807,7 +798,7 @@
     },
     {
       "item": "ammo-762",
-      "count": 20,
+      "count": 35,
       "level": 4,
       "barter": [
         {
@@ -823,7 +814,7 @@
     },
     {
       "item": "ammo-68x51-hybrid",
-      "count": 20,
+      "count": 40,
       "level": 4,
       "barter": [
         {
@@ -832,7 +823,7 @@
         },
         {
           "item": "gear-set",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -843,7 +834,7 @@
     },
     {
       "item": "ammo-762-m62",
-      "count": 20,
+      "count": 40,
       "level": 4,
       "barter": [
         {
@@ -859,7 +850,7 @@
     },
     {
       "item": "ammo-762x39-bp",
-      "count": 30,
+      "count": 50,
       "level": 4,
       "barter": [
         {
@@ -875,7 +866,7 @@
     },
     {
       "item": "ammo-762x54r",
-      "count": 20,
+      "count": 35,
       "level": 4,
       "barter": [
         {
@@ -895,10 +886,6 @@
       "level": 4,
       "barter": [
         {
-          "item": "steel-angle-bar",
-          "count": 1
-        },
-        {
           "item": "anchoring-epoxy",
           "count": 1
         }
@@ -911,7 +898,7 @@
     },
     {
       "item": "ammo-9mm-pbp",
-      "count": 30,
+      "count": 55,
       "level": 4,
       "barter": [
         {
@@ -931,12 +918,12 @@
     },
     {
       "item": "ammo-9x39-pab9",
-      "count": 25,
+      "count": 30,
       "level": 4,
       "barter": [
         {
           "item": "corrugated-tubing",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -952,7 +939,7 @@
       "barter": [
         {
           "item": "angle-grinder",
-          "count": 2
+          "count": 1
         }
       ]
     }

@@ -4,7 +4,7 @@
   "name": "Military MRE",
   "shortName": "MRE",
   "size": [2, 1],
-  "value": 2000,
+  "value": 4100,
   "weight": 0.7,
   "rarity": "uncommon",
   "type": "loot",

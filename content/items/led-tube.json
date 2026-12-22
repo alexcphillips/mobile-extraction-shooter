@@ -4,7 +4,7 @@
   "name": "LED tube",
   "type": "loot",
   "size": [3, 1],
-  "value": 6500,
+  "value": 8200,
   "weight": 0.3,
   "rarity": "rare",
   "model": {

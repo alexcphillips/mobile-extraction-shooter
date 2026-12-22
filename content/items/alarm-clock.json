@@ -4,7 +4,7 @@
   "name": "Alarm clock",
   "type": "loot",
   "size": [1, 1],
-  "value": 550,
+  "value": 1500,
   "weight": 0.3,
   "rarity": "common",
   "model": {

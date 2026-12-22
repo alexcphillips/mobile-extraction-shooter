@@ -4,7 +4,7 @@
   "name": "DVD drive",
   "type": "loot",
   "size": [1, 1],
-  "value": 1800,
+  "value": 3900,
   "weight": 0.5,
   "rarity": "uncommon",
   "model": {

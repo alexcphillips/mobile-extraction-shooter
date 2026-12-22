@@ -39,7 +39,7 @@
       "barter": [
         {
           "item": "electrical-tape",
-          "count": 3
+          "count": 1
         }
       ]
     },
@@ -51,10 +51,6 @@
       "item": "surgery-kit",
       "level": 2,
       "barter": [
-        {
-          "item": "laboratory-notebook",
-          "count": 2
-        },
         {
           "item": "thermobrew",
           "count": 1
@@ -72,10 +68,6 @@
         {
           "item": "bottle-of-water",
           "count": 2
-        },
-        {
-          "item": "laboratory-notebook",
-          "count": 1
         }
       ]
     },
@@ -89,7 +81,7 @@
       "barter": [
         {
           "item": "smartphone",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -107,7 +99,7 @@
         },
         {
           "item": "laboratory-notebook",
-          "count": 2
+          "count": 1
         }
       ]
     }

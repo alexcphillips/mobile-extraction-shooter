@@ -4,7 +4,7 @@
   "name": "Steel angle bar",
   "type": "loot",
   "size": [3, 1],
-  "value": 2200,
+  "value": 4300,
   "weight": 5,
   "rarity": "uncommon",
   "model": {

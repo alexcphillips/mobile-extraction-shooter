@@ -53,10 +53,6 @@
       "level": 2,
       "barter": [
         {
-          "item": "steel-angle-bar",
-          "count": 1
-        },
-        {
           "item": "anchoring-epoxy",
           "count": 2
         }
@@ -80,11 +76,11 @@
       "barter": [
         {
           "item": "fiberglass-roll",
-          "count": 3
+          "count": 2
         },
         {
           "item": "steel-angle-bar",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -98,7 +94,7 @@
       "barter": [
         {
           "item": "duct-tape",
-          "count": 2
+          "count": 1
         },
         {
           "item": "bolt-cutters",
@@ -116,11 +112,11 @@
       "barter": [
         {
           "item": "duct-tape",
-          "count": 2
+          "count": 1
         },
         {
           "item": "corrugated-tubing",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -138,7 +134,7 @@
         },
         {
           "item": "fiberglass-roll",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -152,11 +148,11 @@
       "barter": [
         {
           "item": "insulation-roll",
-          "count": 2
+          "count": 1
         },
         {
           "item": "duct-tape",
-          "count": 3
+          "count": 2
         }
       ]
     },
@@ -177,12 +173,8 @@
       "level": 2,
       "barter": [
         {
-          "item": "steel-framing",
-          "count": 1
-        },
-        {
           "item": "fiberglass-roll",
-          "count": 2
+          "count": 1
         },
         {
           "item": "anchoring-epoxy",
@@ -204,7 +196,7 @@
         },
         {
           "item": "steel-angle-bar",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -230,7 +222,7 @@
         },
         {
           "item": "fiberglass-roll",
-          "count": 3
+          "count": 1
         }
       ]
     },
@@ -256,11 +248,11 @@
         },
         {
           "item": "fiberglass-roll",
-          "count": 2
+          "count": 1
         },
         {
           "item": "anchoring-epoxy",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -274,7 +266,7 @@
       "barter": [
         {
           "item": "smartphone",
-          "count": 2
+          "count": 1
         },
         {
           "item": "avr-control-board",
@@ -305,16 +297,12 @@
       "level": 3,
       "barter": [
         {
-          "item": "bolt-cutters",
+          "item": "corrugated-tubing",
           "count": 1
         },
         {
-          "item": "corrugated-tubing",
-          "count": 2
-        },
-        {
           "item": "duct-tape",
-          "count": 3
+          "count": 2
         }
       ]
     },
@@ -328,7 +316,7 @@
       "barter": [
         {
           "item": "insulation-roll",
-          "count": 2
+          "count": 1
         },
         {
           "item": "bolt-cutters",
@@ -370,7 +358,7 @@
         },
         {
           "item": "steel-angle-bar",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -400,7 +388,7 @@
         },
         {
           "item": "fiberglass-roll",
-          "count": 2
+          "count": 1
         }
       ]
     },
@@ -486,7 +474,7 @@
         },
         {
           "item": "insulation-roll",
-          "count": 2
+          "count": 1
         },
         {
           "item": "duct-tape",
@@ -512,7 +500,7 @@
         },
         {
           "item": "bolt-cutters",
-          "count": 2
+          "count": 1
         },
         {
           "item": "duct-tape",
@@ -534,7 +522,7 @@
         },
         {
           "item": "insulation-roll",
-          "count": 2
+          "count": 1
         },
         {
           "item": "corrugated-tubing",
@@ -556,7 +544,7 @@
         },
         {
           "item": "insulation-roll",
-          "count": 2
+          "count": 1
         },
         {
           "item": "duct-tape",

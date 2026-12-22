@@ -4,7 +4,7 @@
   "name": "Refrigerant canister",
   "type": "loot",
   "size": [1, 2],
-  "value": 400,
+  "value": 1200,
   "weight": 2,
   "rarity": "common",
   "model": {

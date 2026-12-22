@@ -4,7 +4,7 @@
   "name": "SSD",
   "type": "loot",
   "size": [1, 1],
-  "value": 4300,
+  "value": 6700,
   "weight": 0.05,
   "rarity": "rare",
   "model": {

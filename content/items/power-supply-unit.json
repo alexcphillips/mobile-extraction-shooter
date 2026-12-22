@@ -4,7 +4,7 @@
   "name": "Power supply unit",
   "type": "loot",
   "size": [2, 2],
-  "value": 7500,
+  "value": 8900,
   "weight": 1.5,
   "rarity": "rare",
   "model": {

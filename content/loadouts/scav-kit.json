@@ -27,22 +27,6 @@
       ]
     },
     {
-      "weight": 0.3,
-      "item": "python",
-      "ammo": [
-        { "weight": 3, "item": "ammo-357-jhp" },
-        { "weight": 1, "item": "ammo-357" }
-      ]
-    },
-    {
-      "weight": 0.6,
-      "item": "akm",
-      "ammo": [
-        { "weight": 3, "item": "ammo-762x39-lp" },
-        { "weight": 1, "item": "ammo-762x39-t45m" }
-      ]
-    },
-    {
       "weight": 2,
       "item": "mp-133",
       "ammo": [{ "weight": 1, "item": "buckshot" }]
@@ -64,15 +48,7 @@
       ]
     },
     {
-      "weight": 0.8,
-      "item": "ak-74m",
-      "ammo": [
-        { "weight": 3, "item": "ammo-545x39-hp" },
-        { "weight": 1, "item": "ammo-545x39" }
-      ]
-    },
-    {
-      "weight": 2,
+      "weight": 0.25,
       "item": "mp5",
       "ammo": [
         { "weight": 3, "item": "ammo-9mm-pso" },
@@ -80,7 +56,7 @@
       ]
     },
     {
-      "weight": 1.6,
+      "weight": 0.25,
       "item": "ump45",
       "ammo": [
         { "weight": 3, "item": "ammo-45acp-jhp" },
@@ -102,11 +78,6 @@
         { "weight": 3, "item": "ammo-556x45-hp" },
         { "weight": 1, "item": "ammo-556x45-fmj" }
       ]
-    },
-    {
-      "weight": 0.5,
-      "item": "svt-40",
-      "ammo": [{ "weight": 1, "item": "ammo-762x54r-hpbt" }]
     }
   ],
   "spares": {
@@ -117,24 +88,24 @@
     "byLevel": [1, 1, 0.8, 0.6, 0.4, 0.25]
   },
   "helmets": [
-    { "weight": 4, "item": null },
+    { "weight": 6, "item": null },
     { "weight": 2, "item": "bump-helmet", "condition": [0.3, 0.8] },
     { "weight": 0.5, "item": "riot-helmet", "condition": [0.3, 0.7] },
     { "weight": 0.3, "item": "scout-high-cut", "condition": [0.3, 0.7] }
   ],
   "bodyArmor": [
-    { "weight": 4, "item": null },
+    { "weight": 6, "item": null },
     { "weight": 2, "item": "soft-vest", "condition": [0.3, 0.8] },
     { "weight": 0.5, "item": "police-vest", "condition": [0.3, 0.7] }
   ],
   "rigs": [
-    { "weight": 2, "item": null },
+    { "weight": 4, "item": null },
     { "weight": 1, "item": "m12-patrol-rig" }
   ],
   "backpacks": [
-    { "weight": 3, "item": null },
+    { "weight": 6, "item": null },
     { "weight": 1, "item": "small-backpack" },
-    { "weight": 0.5, "item": "wayfarer-pack" }
+    { "weight": 0.2, "item": "wayfarer-pack" }
   ],
   "headsets": [
     { "weight": 6, "item": null },

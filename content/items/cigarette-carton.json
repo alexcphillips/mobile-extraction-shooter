@@ -4,7 +4,7 @@
   "name": "Cigarette pack",
   "shortName": "Cigs",
   "size": [1, 1],
-  "value": 3000,
+  "value": 5300,
   "weight": 0.3,
   "rarity": "uncommon",
   "type": "loot",

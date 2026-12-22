@@ -3,6 +3,7 @@ import { ContentError, loadContent } from './format';
 import {
   ITEM_FORMAT,
   ITEM_FORMAT_VERSION,
+  LOOT_VALUE_BANDS,
   checkItems,
   defaultSounds,
   fits,
@@ -142,10 +143,14 @@ describe('items', () => {
     };
     const item = (rarity: string, value: number, extra = {}) =>
       db({ ...m({ ...loot, value, ...extra }), rarity });
-    expect(() => checkItems(item('rare', 4000))).not.toThrow();
-    expect(() => checkItems(item('rare', 12000))).not.toThrow();
-    expect(() => checkItems(item('rare', 3999))).toThrow(/rare loot item is worth 4000–12000/);
-    expect(() => checkItems(item('common', 2000))).toThrow(/not 2000/);
+    const [lo, hi] = LOOT_VALUE_BANDS.rare;
+    expect(() => checkItems(item('rare', lo))).not.toThrow();
+    expect(() => checkItems(item('rare', hi))).not.toThrow();
+    expect(() => checkItems(item('rare', lo - 1))).toThrow(
+      new RegExp(`rare loot item is worth ${lo}–${hi}`),
+    );
+    const over = LOOT_VALUE_BANDS.common[1] + 500;
+    expect(() => checkItems(item('common', over))).toThrow(new RegExp(`not ${over}`));
     expect(() => checkItems(item('common', 1, { stack: 500, money: true }))).not.toThrow();
   });
 

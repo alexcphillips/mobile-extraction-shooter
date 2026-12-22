@@ -4,7 +4,7 @@
   "name": "High amp circuit breaker",
   "type": "loot",
   "size": [1, 2],
-  "value": 2100,
+  "value": 4200,
   "weight": 0.5,
   "rarity": "uncommon",
   "model": {

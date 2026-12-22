@@ -4,7 +4,7 @@
   "name": "Portable dehumidifier",
   "type": "loot",
   "size": [2, 2],
-  "value": 2500,
+  "value": 4700,
   "weight": 0.5,
   "rarity": "uncommon",
   "model": {

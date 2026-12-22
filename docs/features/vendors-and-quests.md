@@ -10,6 +10,12 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 - Selling is done from the stash, at one price whichever vendor buys. The knife can't be sold, nor a rig or backpack with anything in it that isn't being sold too.
 - Cash from a raid goes straight into the balance at full value.
 
+**Income** *(user's call)*
+- **Income is measured, not guessed.** `scripts/economy-report.mjs` sets what a tier 1 kit costs against what the live maps and the AI pay, and checks its targets. Run it after changing item values, loot tables or AI loadouts; `--overlay` measures a change before it's written.
+- **Common loot pays its way:** a full bag of common loot (the tier 1 kit's pockets, rig and pack) sells for 30–40% of that kit, so ordinary searching goes a real way to the next kit and income doesn't come only from kills and rare finds.
+- **A scav is worth 8–10 average containers.** It can't be less while any gun sells for several containers on its own.
+- **Scavs carry level I guns.** Level II guns, barter-only at vendors, are rare on scavs, so killing scavs isn't the way round the barter gate.
+
 **Stock and levels**
 - Stock is unlimited: money (or barter items) is the only limit.
 - Each vendor has levels I to IV per account, everyone starting at I. Each level needs both **reputation** with that vendor (from its quests) and **money spent** with it, plus the levels before. A barter counts toward spending as if bought at its price.
@@ -106,6 +112,7 @@ Between raids, vendors are where loot turns into gear: you sell what you brought
 
 - Code: `packages/shared/src/vendors.ts` (prices, levels, stock, barters, selling), `packages/shared/src/quests.ts` (quest status, steps, hand-overs, rewards, the raid judge), `packages/shared/src/sim/quest-record.ts` (the sim's quest record and hold-to-use spots), `packages/shared/src/sim/quest-pouch.ts` (the quest pouch), `packages/shared/src/xp.ts` (PMC level), `packages/shared/src/content/vendors.ts` and `packages/shared/src/content/quests.ts` (formats and content checks), `packages/server/src/vendors.ts`, `packages/server/src/quests.ts`.
 - UI: `packages/client/src/ui/vendors-page.tsx`, `packages/client/src/ui/quests-page.tsx`, `packages/client/src/ui/raid-quests.tsx`.
-- Content: `content/vendors/`, `content/quests/`. Item values and rarities are in `content/items/`.
+- Content: `content/vendors/`, `content/quests/`. Item values and rarities are in `content/items/`; the scav's kit is `content/loadouts/scav-kit.json`.
+- Tools: `scripts/economy-report.mjs` (income against kit cost, bodies, barters).
 - Tests: `packages/shared/src/vendors.test.ts`, `packages/shared/src/quests.test.ts`, `packages/shared/src/quest-objectives.test.ts`, `packages/client/src/content.test.ts` (barter inputs, kinds, filler and value, level I is cash).
 - Tools: the quest editor (`packages/client/src/quest-editor/`; each objective's form is `objective-card.tsx`).

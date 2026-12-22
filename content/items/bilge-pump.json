@@ -5,7 +5,7 @@
   "shortName": "Pump",
   "type": "loot",
   "size": [2, 2],
-  "value": 3200,
+  "value": 5500,
   "weight": 2.5,
   "rarity": "uncommon",
   "category": "Industrial",

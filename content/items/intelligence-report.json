@@ -3,7 +3,7 @@
   "id": "intelligence-report",
   "name": "Intelligence report",
   "size": [1, 2],
-  "value": 2000,
+  "value": 4100,
   "weight": 0.1,
   "rarity": "uncommon",
   "view": "top",

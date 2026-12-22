@@ -5,7 +5,7 @@
   "shortName": "Fish",
   "type": "loot",
   "size": [1, 1],
-  "value": 700,
+  "value": 1800,
   "weight": 0.4,
   "rarity": "common",
   "view": "top",

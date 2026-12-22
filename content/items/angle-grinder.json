@@ -4,7 +4,7 @@
   "name": "Angle grinder",
   "type": "loot",
   "size": [2, 1],
-  "value": 2000,
+  "value": 4100,
   "weight": 2.5,
   "rarity": "uncommon",
   "model": {

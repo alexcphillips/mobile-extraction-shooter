@@ -3,7 +3,7 @@
   "id": "fire-extinguisher",
   "name": "Fire extinguisher",
   "size": [1, 2],
-  "value": 5000,
+  "value": 7200,
   "weight": 0.5,
   "rarity": "rare",
   "type": "loot",

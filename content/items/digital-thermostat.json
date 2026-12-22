@@ -4,7 +4,7 @@
   "name": "Digital thermostat",
   "type": "loot",
   "size": [1, 1],
-  "value": 4400,
+  "value": 6800,
   "weight": 0.2,
   "rarity": "rare",
   "model": {

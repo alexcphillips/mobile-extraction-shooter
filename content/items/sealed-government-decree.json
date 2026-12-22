@@ -4,7 +4,7 @@
   "name": "Sealed government decree",
   "type": "loot",
   "size": [1, 2],
-  "value": 5500,
+  "value": 7500,
   "weight": 0.1,
   "rarity": "rare",
   "model": {

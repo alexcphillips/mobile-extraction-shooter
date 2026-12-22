@@ -4,7 +4,7 @@
   "name": "Surgical forceps",
   "type": "loot",
   "size": [1, 1],
-  "value": 2550,
+  "value": 4800,
   "weight": 0.05,
   "rarity": "uncommon",
   "model": {

@@ -274,12 +274,14 @@ export const COMMON_TYPES: ReadonlySet<string> = new Set(['weapon', 'attachment'
 /**
  * The value a loot item's rarity allows, inclusive (the user's call, 2026-11-17: loot
  * prices follow rarity; design/quests-and-vendors.md). Money (cash) is left out.
- * checkItems holds content to this.
+ * checkItems holds content to this. The low bands were raised together (the user's call,
+ * 2026-12-22) so a full bag of common loot pays its share of a kit
+ * (features/vendors-and-quests.md → Income; scripts/economy-report.mjs).
  */
 export const LOOT_VALUE_BANDS: Readonly<Record<Rarity, readonly [number, number]>> = {
-  common: [200, 1500],
-  uncommon: [1500, 4000],
-  rare: [4000, 12000],
+  common: [800, 3500],
+  uncommon: [3500, 6500],
+  rare: [6500, 12000],
   epic: [12000, 30000],
   legendary: [30000, 75000],
   mythic: [75000, 250000],

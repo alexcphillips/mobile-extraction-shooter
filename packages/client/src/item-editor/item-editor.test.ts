@@ -142,7 +142,7 @@ describe('item editor', () => {
     // The tutorial's front door needs a key item.
     const notAKey = edited('front-door-key', (d) => {
       d.type = 'loot';
-      d.value = 500; // a common loot item's worth, so only the door check fails
+      d.value = 1000; // a common loot item's worth, so only the door check fails
       delete d.uses;
     });
     expect(itemContentProblem(notAKey)).toMatch(/door .* not a key item/);
@@ -164,7 +164,7 @@ describe('item editor', () => {
       ]),
     );
     expect(itemUses('akm', items)).toEqual(
-      expect.arrayContaining(['scope-4x fits it', 'loadout scav-kit']),
+      expect.arrayContaining(['scope-4x fits it', 'loadout pmc-kit']),
     );
     expect(itemUses('m416', items)).toEqual(
       expect.arrayContaining(['scope-4x fits it', 'starting kit new-player']),

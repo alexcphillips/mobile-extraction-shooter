@@ -4,7 +4,7 @@
   "name": "Anchoring epoxy",
   "type": "loot",
   "size": [1, 1],
-  "value": 1200,
+  "value": 2900,
   "weight": 0.4,
   "rarity": "common",
   "model": {

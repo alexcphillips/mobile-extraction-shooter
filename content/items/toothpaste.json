@@ -4,7 +4,7 @@
   "name": "Toothpaste",
   "type": "loot",
   "size": [1, 1],
-  "value": 500,
+  "value": 1400,
   "weight": 0.15,
   "rarity": "common",
   "model": {

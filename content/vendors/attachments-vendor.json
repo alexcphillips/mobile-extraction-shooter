@@ -23,79 +23,64 @@
     {
       "item": "tri-port-brake",
       "level": 2,
-      "barter": [
-        { "item": "steel-angle-bar", "count": 1 },
-        { "item": "box-of-screws", "count": 3 }
-      ]
+      "barter": [{ "item": "box-of-screws", "count": 3 }]
     },
     { "item": "aug-optic", "level": 2 },
-    { "item": "aug-optic", "level": 2, "barter": [{ "item": "digital-thermostat", "count": 2 }] },
+    { "item": "aug-optic", "level": 2, "barter": [{ "item": "digital-thermostat", "count": 1 }] },
     { "item": "brightline-prism", "level": 2 },
     { "item": "mag-9mm-24", "level": 2 },
     {
       "item": "mag-9mm-24",
       "level": 2,
       "barter": [
-        { "item": "steel-latch-set", "count": 3 },
-        { "item": "box-of-screws", "count": 3 }
+        { "item": "steel-latch-set", "count": 1 },
+        { "item": "box-of-screws", "count": 1 }
       ]
     },
     { "item": "mag-mp133-8", "level": 2 },
     {
       "item": "mag-mp133-8",
       "level": 2,
-      "barter": [
-        { "item": "corrugated-tubing", "count": 1 },
-        { "item": "steel-latch-set", "count": 3 }
-      ]
+      "barter": [{ "item": "steel-latch-set", "count": 3 }]
     },
     { "item": "mag-p226-20", "level": 2 },
     {
       "item": "mag-p226-20",
       "level": 2,
-      "barter": [
-        { "item": "valve-handwheel", "count": 1 },
-        { "item": "steel-latch-set", "count": 2 }
-      ]
+      "barter": [{ "item": "steel-latch-set", "count": 2 }]
     },
     { "item": "mag-glock-33", "level": 2 },
     {
       "item": "mag-glock-33",
       "level": 2,
-      "barter": [
-        { "item": "pressure-gauge", "count": 1 },
-        { "item": "steel-latch-set", "count": 4 }
-      ]
+      "barter": [{ "item": "steel-latch-set", "count": 4 }]
     },
     { "item": "mag-saiga12-10", "level": 2 },
     {
       "item": "mag-saiga12-10",
       "level": 2,
-      "barter": [
-        { "item": "solenoid-valve", "count": 1 },
-        { "item": "steel-latch-set", "count": 4 }
-      ]
+      "barter": [{ "item": "steel-latch-set", "count": 4 }]
     },
     { "item": "mag-mpx-41", "level": 2 },
     {
       "item": "mag-mpx-41",
       "level": 2,
       "barter": [
-        { "item": "valve-handwheel", "count": 2 },
-        { "item": "gear-set", "count": 3 }
+        { "item": "valve-handwheel", "count": 1 },
+        { "item": "gear-set", "count": 1 }
       ]
     },
     { "item": "mag-545x39-45", "level": 2 },
-    { "item": "mag-545x39-45", "level": 2, "barter": [{ "item": "steel-angle-bar", "count": 2 }] },
+    { "item": "mag-545x39-45", "level": 2, "barter": [{ "item": "steel-angle-bar", "count": 1 }] },
     { "item": "mag-762x39-45", "level": 2 },
-    { "item": "mag-762x39-45", "level": 2, "barter": [{ "item": "steel-angle-bar", "count": 2 }] },
+    { "item": "mag-762x39-45", "level": 2, "barter": [{ "item": "steel-angle-bar", "count": 1 }] },
     { "item": "mag-545x39-95", "level": 2 },
     {
       "item": "mag-545x39-95",
       "level": 2,
       "barter": [
         { "item": "compressed-air-tank", "count": 1 },
-        { "item": "steel-angle-bar", "count": 2 }
+        { "item": "steel-angle-bar", "count": 1 }
       ]
     },
     { "item": "field-suppressor", "level": 3 },
@@ -104,7 +89,7 @@
       "level": 3,
       "barter": [
         { "item": "titanium-turbine-blade", "count": 1 },
-        { "item": "insulation-roll", "count": 2 },
+        { "item": "insulation-roll", "count": 1 },
         { "item": "steel-angle-bar", "count": 1 }
       ]
     },
@@ -113,8 +98,8 @@
       "item": "mag-mp7-40",
       "level": 3,
       "barter": [
-        { "item": "cordless-drill", "count": 2 },
-        { "item": "gear-set", "count": 3 }
+        { "item": "cordless-drill", "count": 1 },
+        { "item": "gear-set", "count": 1 }
       ]
     },
     { "item": "mag-uzi-pro-32", "level": 3 },
@@ -136,8 +121,8 @@
       "item": "mag-45acp-30",
       "level": 4,
       "barter": [
-        { "item": "steel-angle-bar", "count": 2 },
-        { "item": "gear-set", "count": 4 }
+        { "item": "steel-angle-bar", "count": 1 },
+        { "item": "gear-set", "count": 2 }
       ]
     },
     { "item": "mag-aa12-20", "level": 4 },
@@ -146,14 +131,14 @@
       "level": 4,
       "barter": [
         { "item": "steel-framing", "count": 1 },
-        { "item": "pressure-gauge", "count": 3 }
+        { "item": "pressure-gauge", "count": 1 }
       ]
     },
     { "item": "tandem-combo-sight", "level": 4 },
     {
       "item": "tandem-combo-sight",
       "level": 4,
-      "barter": [{ "item": "military-circuit-board", "count": 5 }]
+      "barter": [{ "item": "military-circuit-board", "count": 3 }]
     },
     { "item": "cyclone-flash-hider" },
     { "item": "ridgeback-compensator" },
@@ -163,93 +148,93 @@
     {
       "item": "conceal-flash-hider",
       "level": 2,
-      "barter": [{ "item": "titanium-turbine-blade", "count": 1 }]
+      "barter": [{ "item": "steel-angle-bar", "count": 1 }]
     },
     { "item": "breach-brake", "level": 2 },
-    { "item": "breach-brake", "level": 2, "barter": [{ "item": "insulation-roll", "count": 2 }] },
+    { "item": "breach-brake", "level": 2, "barter": [{ "item": "insulation-roll", "count": 1 }] },
     { "item": "full-bore-choke", "level": 2 },
     {
       "item": "full-bore-choke",
       "level": 2,
-      "barter": [{ "item": "fiberglass-roll", "count": 3 }]
+      "barter": [{ "item": "titanium-turbine-blade", "count": 1 }]
     },
     { "item": "heavy-duty-brake", "level": 2 },
     {
       "item": "heavy-duty-brake",
       "level": 2,
-      "barter": [{ "item": "compressed-air-tank", "count": 1 }]
+      "barter": [{ "item": "digital-thermostat", "count": 1 }]
     },
     { "item": "helix-compensator", "level": 3 },
     {
       "item": "helix-compensator",
       "level": 3,
-      "barter": [{ "item": "steel-angle-bar", "count": 4 }]
+      "barter": [{ "item": "steel-angle-bar", "count": 2 }]
     },
     { "item": "echo-compact-suppressor", "level": 3 },
     {
       "item": "echo-compact-suppressor",
       "level": 3,
-      "barter": [{ "item": "titanium-turbine-blade", "count": 3 }]
+      "barter": [{ "item": "titanium-turbine-blade", "count": 2 }]
     },
     { "item": "quietbore-suppressor", "level": 3 },
     {
       "item": "quietbore-suppressor",
       "level": 3,
-      "barter": [{ "item": "insulation-roll", "count": 5 }]
+      "barter": [{ "item": "insulation-roll", "count": 2 }]
     },
     { "item": "specter-suppressor", "level": 4 },
     {
       "item": "specter-suppressor",
       "level": 4,
-      "barter": [{ "item": "titanium-turbine-blade", "count": 5 }]
+      "barter": [{ "item": "titanium-turbine-blade", "count": 3 }]
     },
     { "item": "mp5-tactical-balanced-barrel", "level": 2 },
     {
       "item": "mp5-tactical-balanced-barrel",
       "level": 2,
-      "barter": [{ "item": "steel-angle-bar", "count": 2 }]
+      "barter": [{ "item": "steel-angle-bar", "count": 1 }]
     },
     { "item": "m416-heavy-profile-barrel", "level": 3 },
     {
       "item": "m416-heavy-profile-barrel",
       "level": 3,
-      "barter": [{ "item": "circular-saw", "count": 2 }]
+      "barter": [{ "item": "circular-saw", "count": 1 }]
     },
     { "item": "mp7-standard-reinforced-barrel", "level": 3 },
     {
       "item": "mp7-standard-reinforced-barrel",
       "level": 3,
-      "barter": [{ "item": "circular-saw", "count": 2 }]
+      "barter": [{ "item": "circular-saw", "count": 1 }]
     },
     { "item": "m416-cqb-assault-barrel", "level": 3 },
     {
       "item": "m416-cqb-assault-barrel",
       "level": 3,
-      "barter": [{ "item": "cordless-drill", "count": 3 }]
+      "barter": [{ "item": "anchoring-epoxy", "count": 2 }]
     },
     { "item": "ak-rapid-assault-barrel", "level": 2 },
     {
       "item": "ak-rapid-assault-barrel",
       "level": 2,
-      "barter": [{ "item": "circular-saw", "count": 3 }]
+      "barter": [{ "item": "circular-saw", "count": 1 }]
     },
     { "item": "m416-compact-assault-barrel", "level": 3 },
     {
       "item": "m416-compact-assault-barrel",
       "level": 3,
-      "barter": [{ "item": "pressure-gauge", "count": 3 }]
+      "barter": [{ "item": "titanium-turbine-blade", "count": 1 }]
     },
     { "item": "mp133-extended-heavy-barrel", "level": 2 },
     {
       "item": "mp133-extended-heavy-barrel",
       "level": 2,
-      "barter": [{ "item": "valve-handwheel", "count": 4 }]
+      "barter": [{ "item": "valve-handwheel", "count": 2 }]
     },
     { "item": "mp5-cqb-lightweight-barrel", "level": 2 },
     {
       "item": "mp5-cqb-lightweight-barrel",
       "level": 2,
-      "barter": [{ "item": "valve-handwheel", "count": 4 }]
+      "barter": [{ "item": "valve-handwheel", "count": 2 }]
     },
     { "item": "mp7-featherweight-barrel", "level": 3 },
     {
@@ -275,49 +260,49 @@
     {
       "item": "mp5-recon-extended-barrel",
       "level": 2,
-      "barter": [{ "item": "angle-grinder", "count": 4 }]
+      "barter": [{ "item": "angle-grinder", "count": 2 }]
     },
     { "item": "cqb-breacher-barrel", "level": 3 },
     {
       "item": "cqb-breacher-barrel",
       "level": 3,
-      "barter": [{ "item": "bolt-cutters", "count": 4 }]
+      "barter": [{ "item": "bolt-cutters", "count": 2 }]
     },
     { "item": "m416-lightweight-carbon-barrel", "level": 3 },
     {
       "item": "m416-lightweight-carbon-barrel",
       "level": 3,
-      "barter": [{ "item": "angle-grinder", "count": 4 }]
+      "barter": [{ "item": "angle-grinder", "count": 2 }]
     },
     { "item": "m416-precision-long-barrel", "level": 3 },
     {
       "item": "m416-precision-long-barrel",
       "level": 3,
-      "barter": [{ "item": "cordless-drill", "count": 5 }]
+      "barter": [{ "item": "cordless-drill", "count": 2 }]
     },
     { "item": "mp7-chromeline-extended-barrel", "level": 3 },
     {
       "item": "mp7-chromeline-extended-barrel",
       "level": 3,
-      "barter": [{ "item": "circular-saw", "count": 4 }]
+      "barter": [{ "item": "circular-saw", "count": 2 }]
     },
     { "item": "ak-heavy-precision-barrel", "level": 3 },
     {
       "item": "ak-heavy-precision-barrel",
       "level": 3,
-      "barter": [{ "item": "pressure-gauge", "count": 5 }]
+      "barter": [{ "item": "pressure-gauge", "count": 3 }]
     },
     { "item": "m416-heavy-long-barrel", "level": 3 },
     {
       "item": "m416-heavy-long-barrel",
       "level": 3,
-      "barter": [{ "item": "titanium-turbine-blade", "count": 3 }]
+      "barter": [{ "item": "titanium-turbine-blade", "count": 2 }]
     },
     { "item": "mp7-longstrike-barrel", "level": 3 },
     {
       "item": "mp7-longstrike-barrel",
       "level": 3,
-      "barter": [{ "item": "titanium-turbine-blade", "count": 3 }]
+      "barter": [{ "item": "titanium-turbine-blade", "count": 2 }]
     },
     { "item": "compact-hand-stop" },
     { "item": "talon-angled-grip" },
@@ -331,31 +316,31 @@
     {
       "item": "vector-mk3-foregrip",
       "level": 2,
-      "barter": [{ "item": "circular-saw", "count": 2 }]
+      "barter": [{ "item": "circular-saw", "count": 1 }]
     },
     { "item": "canted-support-grip", "level": 2 },
     {
       "item": "canted-support-grip",
       "level": 2,
-      "barter": [{ "item": "bolt-cutters", "count": 3 }]
+      "barter": [{ "item": "bolt-cutters", "count": 1 }]
     },
     { "item": "vertical-precision-grip", "level": 2 },
     {
       "item": "vertical-precision-grip",
       "level": 2,
-      "barter": [{ "item": "angle-grinder", "count": 4 }]
+      "barter": [{ "item": "angle-grinder", "count": 2 }]
     },
     { "item": "stabilock-combat-grip", "level": 2 },
     {
       "item": "stabilock-combat-grip",
       "level": 2,
-      "barter": [{ "item": "cordless-drill", "count": 4 }]
+      "barter": [{ "item": "cordless-drill", "count": 2 }]
     },
     { "item": "vector-mk2-foregrip", "level": 3 },
     {
       "item": "vector-mk2-foregrip",
       "level": 3,
-      "barter": [{ "item": "circular-saw", "count": 3 }]
+      "barter": [{ "item": "circular-saw", "count": 2 }]
     },
     { "item": "ak-standard-grip" },
     { "item": "modular-tactical-grip" },
@@ -368,45 +353,49 @@
     {
       "item": "ribbed-tactical-grip",
       "level": 2,
-      "barter": [{ "item": "steel-angle-bar", "count": 2 }]
+      "barter": [{ "item": "steel-angle-bar", "count": 1 }]
     },
     { "item": "reinforced-battle-grip", "level": 2 },
     {
       "item": "reinforced-battle-grip",
       "level": 2,
-      "barter": [{ "item": "circular-saw", "count": 2 }]
+      "barter": [{ "item": "circular-saw", "count": 1 }]
     },
     { "item": "reinforced-stability-grip", "level": 2 },
     {
       "item": "reinforced-stability-grip",
       "level": 2,
-      "barter": [{ "item": "angle-grinder", "count": 3 }]
+      "barter": [{ "item": "angle-grinder", "count": 1 }]
     },
     { "item": "heavy-duty-combat-grip", "level": 2 },
     {
       "item": "heavy-duty-combat-grip",
       "level": 2,
-      "barter": [{ "item": "cordless-drill", "count": 3 }]
+      "barter": [{ "item": "refrigerator-control-board", "count": 1 }]
     },
     { "item": "heavy-recoil-grip", "level": 2 },
-    { "item": "heavy-recoil-grip", "level": 2, "barter": [{ "item": "circular-saw", "count": 3 }] },
+    {
+      "item": "heavy-recoil-grip",
+      "level": 2,
+      "barter": [{ "item": "digital-thermostat", "count": 1 }]
+    },
     { "item": "ak-lightweight-grip", "level": 2 },
     {
       "item": "ak-lightweight-grip",
       "level": 2,
-      "barter": [{ "item": "solenoid-valve", "count": 4 }]
+      "barter": [{ "item": "solenoid-valve", "count": 2 }]
     },
     { "item": "lightweight-combat-grip", "level": 2 },
     {
       "item": "lightweight-combat-grip",
       "level": 2,
-      "barter": [{ "item": "solenoid-valve", "count": 4 }]
+      "barter": [{ "item": "solenoid-valve", "count": 2 }]
     },
     { "item": "ergonomic-precision-grip", "level": 2 },
     {
       "item": "ergonomic-precision-grip",
       "level": 2,
-      "barter": [{ "item": "valve-handwheel", "count": 5 }]
+      "barter": [{ "item": "valve-handwheel", "count": 2 }]
     },
     { "item": "m416-buffer-tube", "level": 3 },
     { "item": "reinforced-end-pad" },
@@ -420,67 +409,67 @@
     {
       "item": "enhanced-combat-stock",
       "level": 2,
-      "barter": [{ "item": "steel-angle-bar", "count": 2 }]
+      "barter": [{ "item": "steel-angle-bar", "count": 1 }]
     },
     { "item": "precision-support-stock", "level": 2 },
     {
       "item": "precision-support-stock",
       "level": 2,
-      "barter": [{ "item": "circular-saw", "count": 2 }]
+      "barter": [{ "item": "circular-saw", "count": 1 }]
     },
     { "item": "reinforced-core-stock", "level": 2 },
     {
       "item": "reinforced-core-stock",
       "level": 2,
-      "barter": [{ "item": "circular-saw", "count": 2 }]
+      "barter": [{ "item": "circular-saw", "count": 1 }]
     },
     { "item": "ak-lightweight-skeleton-stock", "level": 2 },
     {
       "item": "ak-lightweight-skeleton-stock",
       "level": 2,
-      "barter": [{ "item": "circular-saw", "count": 2 }]
+      "barter": [{ "item": "circular-saw", "count": 1 }]
     },
     { "item": "lightweight-buffer-stock", "level": 2 },
     {
       "item": "lightweight-buffer-stock",
       "level": 2,
-      "barter": [{ "item": "circular-saw", "count": 2 }]
+      "barter": [{ "item": "circular-saw", "count": 1 }]
     },
     { "item": "rapid-adjust-stock", "level": 2 },
     {
       "item": "rapid-adjust-stock",
       "level": 2,
-      "barter": [{ "item": "pressure-gauge", "count": 3 }]
+      "barter": [{ "item": "pressure-gauge", "count": 1 }]
     },
     { "item": "reinforced-rail-stock", "level": 2 },
     {
       "item": "reinforced-rail-stock",
       "level": 2,
-      "barter": [{ "item": "solenoid-valve", "count": 3 }]
+      "barter": [{ "item": "solenoid-valve", "count": 1 }]
     },
     { "item": "heavy-duty-tactical-stock", "level": 2 },
     {
       "item": "heavy-duty-tactical-stock",
       "level": 2,
-      "barter": [{ "item": "compressed-air-tank", "count": 1 }]
+      "barter": [{ "item": "anchoring-epoxy", "count": 2 }]
     },
     { "item": "skeleton-precision-stock", "level": 2 },
     {
       "item": "skeleton-precision-stock",
       "level": 2,
-      "barter": [{ "item": "compressed-air-tank", "count": 1 }]
+      "barter": [{ "item": "titanium-turbine-blade", "count": 1 }]
     },
     { "item": "rapid-response-stock", "level": 2 },
     {
       "item": "rapid-response-stock",
       "level": 2,
-      "barter": [{ "item": "condenser-coil", "count": 1 }]
+      "barter": [{ "item": "military-circuit-board", "count": 1 }]
     },
     { "item": "stability-core-stock", "level": 2 },
     {
       "item": "stability-core-stock",
       "level": 2,
-      "barter": [{ "item": "condenser-coil", "count": 1 }]
+      "barter": [{ "item": "corrugated-tubing", "count": 2 }]
     },
     { "item": "lightweight-skeleton-stock", "level": 2 },
     {
@@ -492,19 +481,19 @@
     {
       "item": "integrated-precision-stock",
       "level": 3,
-      "barter": [{ "item": "steel-angle-bar", "count": 5 }]
+      "barter": [{ "item": "steel-angle-bar", "count": 3 }]
     },
     { "item": "heavy-integrated-stock", "level": 3 },
     {
       "item": "heavy-integrated-stock",
       "level": 3,
-      "barter": [{ "item": "circular-saw", "count": 5 }]
+      "barter": [{ "item": "circular-saw", "count": 3 }]
     },
     { "item": "mag-545x39-100-jug", "level": 4 },
     {
       "item": "mag-545x39-100-jug",
       "level": 4,
-      "barter": [{ "item": "steel-framing", "count": 5 }]
+      "barter": [{ "item": "steel-framing", "count": 4 }]
     }
   ]
 }

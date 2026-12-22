@@ -4,7 +4,7 @@
   "name": "Mouse",
   "type": "loot",
   "size": [1, 1],
-  "value": 600,
+  "value": 1600,
   "weight": 0.5,
   "rarity": "common",
   "model": {

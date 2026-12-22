@@ -4,7 +4,7 @@
   "name": "Coffee grinder",
   "type": "loot",
   "size": [2, 2],
-  "value": 3000,
+  "value": 5300,
   "weight": 0.5,
   "rarity": "uncommon",
   "model": {

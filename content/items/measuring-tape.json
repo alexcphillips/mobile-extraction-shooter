@@ -4,7 +4,7 @@
   "name": "Measuring tape",
   "type": "loot",
   "size": [1, 1],
-  "value": 250,
+  "value": 900,
   "weight": 0.2,
   "rarity": "common",
   "model": {
