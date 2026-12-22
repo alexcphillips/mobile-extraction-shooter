@@ -28,8 +28,8 @@ export const CATEGORIES = [
   { id: 'all', label: 'All', types: [] },
   { id: 'guns', label: 'Guns', types: ['weapon', 'melee', 'attachment'] },
   { id: 'ammo', label: 'Ammo', types: ['ammo', 'grenade'] },
-  { id: 'gear', label: 'Gear', types: ['armor', 'container'] },
-  { id: 'meds', label: 'Meds', types: ['med', 'repair'] },
+  { id: 'gear', label: 'Gear', types: ['armor', 'container', 'repair'] },
+  { id: 'meds', label: 'Meds', types: ['med'] },
   { id: 'loot', label: 'Loot', types: ['loot', 'key', 'quest'] },
 ] as const satisfies readonly { id: string; label: string; types: readonly ItemDef['type'][] }[];
 export type Category = (typeof CATEGORIES)[number]['id'];

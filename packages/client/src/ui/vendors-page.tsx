@@ -507,7 +507,16 @@ function TraderShop({
   const [locked, setLocked] = useState(true);
   // Each offer as the item it buys, to draw and search (made once per vendor).
   const goods = useMemo(() => vendor.sells.map((o) => newStashItem(items, o)), [vendor, items]);
-  const hit = searcher(items, query, category);
+  // Only the kinds this vendor sells (locked offers too, so chips don't come and go with
+  // level), and none at all when there's only one kind to pick.
+  const kinds = useMemo(() => {
+    const types = new Set<string>(vendor.sells.map((o) => itemDef(items, o.item).type));
+    const sold = CATEGORIES.filter(
+      (c) => !c.types.length || c.types.some((t: string) => types.has(t)),
+    );
+    return sold.length > 2 ? sold : null;
+  }, [vendor, items]);
+  const hit = searcher(items, query, kinds ? category : 'all');
   const name = (i: number): string => itemDef(items, vendor.sells[i]!.item).name;
   const offers = vendorStock(vendor, now)
     .filter((i) => (locked || offerLevel(vendor.sells[i]!) <= level) && (!hit || hit(goods[i]!)))
@@ -527,12 +536,14 @@ function TraderShop({
        */}
       <Tools
         search={{ value: query, onChange: setQuery, label: `Search ${vendor.name}'s goods` }}
-        chips={{
-          chips: CATEGORIES,
-          on: category,
-          onPick: (id) => setCategory(id as Category),
-          label: 'Show',
-        }}
+        {...(kinds && {
+          chips: {
+            chips: kinds,
+            on: category,
+            onPick: (id: string) => setCategory(id as Category),
+            label: 'Show',
+          },
+        })}
         sort={{ options: SORTS, value: sort, onChange: setSort }}
         toggle={{
           on: locked,
