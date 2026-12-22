@@ -1,0 +1,166 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-bed-single",
+  "name": "Dorm bed (single, unmade)",
+  "tags": ["home"],
+  "colors": {
+    "frame": "#5b6866",
+    "frame-dark": "#434d4c",
+    "mattress": "#8e8b7d",
+    "sheet": "#b4ae9f",
+    "blanket": "#5c6656",
+    "pillow": "#bdb7a8"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [-0.43, 0, -0.98],
+      "radius": 0.022,
+      "height": 0.9,
+      "sides": 8,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.43, 0, 0.98],
+      "radius": 0.022,
+      "height": 0.62,
+      "sides": 8,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.43, 0.27, 0],
+      "size": [0.04, 0.06, 1.92],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.43, 0, -0.98],
+      "radius": 0.022,
+      "height": 0.9,
+      "sides": 8,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.43, 0, 0.98],
+      "radius": 0.022,
+      "height": 0.62,
+      "sides": 8,
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.43, 0.27, 0],
+      "size": [0.04, 0.06, 1.92],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, -0.98],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.56, -0.98],
+      "size": [0.84, 0.03, 0.03],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.54, 0.98],
+      "size": [0.84, 0.04, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [0.82, 0.03, 1.9],
+      "color": "frame-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.33, -0.01],
+      "size": [0.82, 0.14, 1.88],
+      "color": "mattress",
+      "bulge": [0, 0, 0, 0.015, 0, 0]
+    },
+    {
+      "type": "hull",
+      "pos": [0, 0, 0],
+      "color": "sheet",
+      "points": [
+        [-0.4, 0.47, -0.9],
+        [0.36, 0.47, -0.86],
+        [-0.38, 0.47, 0.55],
+        [0.3, 0.47, 0.62],
+        [-0.2, 0.53, -0.3],
+        [0.15, 0.51, 0.1],
+        [-0.05, 0.54, 0.35],
+        [0.25, 0.5, -0.5]
+      ]
+    },
+    {
+      "type": "hull",
+      "pos": [0, 0, 0],
+      "color": "blanket",
+      "points": [
+        [0.415, 0.48, 0.608],
+        [0.15, 0.48, 0.9],
+        [-0.124, 0.48, 0.914],
+        [-0.263, 0.48, 0.838],
+        [-0.387, 0.48, 0.541],
+        [-0.114, 0.48, 0.358],
+        [0.288, 0.48, 0.43],
+        [0.285, 0.699, 0.727],
+        [0.004, 0.584, 0.884],
+        [-0.223, 0.687, 0.807],
+        [-0.323, 0.628, 0.714],
+        [-0.133, 0.661, 0.531],
+        [0.038, 0.629, 0.452],
+        [0.229, 0.617, 0.605],
+        [-0.012, 0.702, 0.735],
+        [0.088, 0.71, 0.603],
+        [0.017, 0.712, 0.684]
+      ]
+    },
+    {
+      "type": "hull",
+      "pos": [0, 0, 0],
+      "color": "blanket",
+      "points": [
+        [0.3, 0.6, 0.45],
+        [0.3, 0.6, 0.9],
+        [0.42, 0.5, 0.4],
+        [0.42, 0.5, 0.92],
+        [0.5, 0.2, 0.42],
+        [0.48, 0.18, 0.88],
+        [0.56, 0.02, 0.5],
+        [0.52, 0.02, 0.86]
+      ]
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0.5, -0.74],
+      "size": [0.56, 0.09, 0.34],
+      "color": "pillow",
+      "collide": false,
+      "yaw": 17,
+      "bulge": [0.02, 0.02, 0, 0.035, 0.02, 0.02]
+    }
+  ]
+}

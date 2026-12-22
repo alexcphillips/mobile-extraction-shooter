@@ -1,0 +1,76 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-table",
+  "name": "Dorm table",
+  "tags": ["home"],
+  "colors": {
+    "wood": "#9b8063",
+    "edge": "#5f4c3b"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0],
+      "size": [0.8, 0.03, 0.6],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0, -0.25],
+      "size": [0.04, 0.72, 0.04],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0, 0.25],
+      "size": [0.04, 0.72, 0.04],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0, -0.25],
+      "size": [0.04, 0.72, 0.04],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0, 0.25],
+      "size": [0.04, 0.72, 0.04],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.64, -0.25],
+      "size": [0.66, 0.08, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.64, 0.25],
+      "size": [0.66, 0.08, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.35, 0.64, 0],
+      "size": [0.02, 0.08, 0.46],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.35, 0.64, 0],
+      "size": [0.02, 0.08, 0.46],
+      "color": "edge",
+      "collide": false
+    }
+  ]
+}

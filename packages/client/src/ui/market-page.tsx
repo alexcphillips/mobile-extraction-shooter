@@ -38,6 +38,7 @@ import {
   ListRow,
   RowOpen,
   Money,
+  NumberField,
   Panel,
   TabBar,
   Tag,
@@ -767,16 +768,11 @@ function ListingRow({
                   >
                     −
                   </button>
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    aria-label="How many"
-                    min={1}
-                    max={max}
+                  <NumberField
+                    label="How many"
                     value={count}
-                    onChange={(e) =>
-                      setCount(Math.min(max, Math.max(1, Number(e.target.value) || 1)))
-                    }
+                    max={max}
+                    onChange={(n) => setCount(Math.max(1, n))}
                   />
                   <button
                     type="button"

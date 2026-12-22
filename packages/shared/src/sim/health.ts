@@ -199,6 +199,11 @@ export interface DamageEvent {
   amount: number;
   /** What armor stopped. */
   absorbed: number;
+  /**
+   * Durability the armor hit lost (0 with none hit, or none left): what it lost, never what it
+   * has left, which only its wearer may know (net/view.ts sends it to the two in the hit).
+   */
+  wear: number;
   cause: DamageCause;
   /** A head hit to the face (GZ-3): from the front, under the brow. */
   face?: true;
@@ -377,6 +382,7 @@ export function woundZone(
       zone,
       amount: 0,
       absorbed: 0,
+      wear: 0,
       cause,
       ...(face && { face: true as const }),
     });
@@ -384,6 +390,7 @@ export function woundZone(
     return;
   }
   let absorbed = 0;
+  let worn = 0;
   let stopped = false;
   const armor = armorHit(items, c, zone, face);
   if (armor && armor.durability > 0) {
@@ -391,7 +398,8 @@ export function woundZone(
     stopped = wound.level < level;
     absorbed = damage * (1 - throughArmor(wound.level, level));
     const wear = wound.armorDamage * armorWear(wound.level, level);
-    armor.durability = Math.max(0, armor.durability - wear);
+    worn = Math.min(armor.durability, wear);
+    armor.durability -= worn;
     damage -= absorbed;
   }
   const amount = dealDamage(state, c, zone, damage, by);
@@ -405,6 +413,7 @@ export function woundZone(
     zone,
     amount,
     absorbed,
+    wear: worn,
     cause,
     ...(face && { face: true as const }),
   });
@@ -448,6 +457,7 @@ function fallOn(state: SimState, c: Character, zone: Zone, damage: number): void
     zone,
     amount,
     absorbed: 0,
+    wear: 0,
     cause: 'fall',
   });
 }

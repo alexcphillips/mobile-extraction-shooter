@@ -162,6 +162,19 @@ describe('armor', () => {
     expect(c.health.bleeding[CHEST]).toBe(false);
   });
 
+  it("tells the hit what durability it cost, never more than the armor had left", () => {
+    const { state, c } = setup();
+    wearArmor(c, TEST_ITEMS, 'vest');
+    shootCharacter(state, TEST_ITEMS, c, CHEST, round, 0);
+    expect(state.events).toContainEqual(expect.objectContaining({ wear: 10 * ARMOR.wear[1]! }));
+    // Nearly broken: it loses what it had, and says so, not the full wear.
+    c.gear.bodyArmor!.durability = 1.5;
+    state.events.length = 0;
+    shootCharacter(state, TEST_ITEMS, c, CHEST, round, 0);
+    expect(state.events).toContainEqual(expect.objectContaining({ wear: 1.5 }));
+    expect(c.gear.bodyArmor?.durability).toBe(0);
+  });
+
   it('lets 75% of a round one level above through, and still wears', () => {
     const { state, c } = setup();
     wearArmor(c, TEST_ITEMS, 'vest');

@@ -15,7 +15,8 @@ import { box, group, label, prefab, r2, r3, yawAlongX } from './mapkit/nodes.mjs
 import { importTs, SHARED } from './mapkit/import-ts.mjs';
 import { mergeCells, shoreFaces, shoreFall, shoreHoles } from './mapkit/shore.mjs';
 import { floorAt, layClutter, layEdge, layTrees, layUnder } from './mapkit/tree-layout.mjs';
-import { DORM_BLOCKS, dormBlock } from './harbor-dorms.mjs';
+import { DORM_BLOCKS, dormBlock, dormFootprints, dormRoofTop } from './harbor-dorms.mjs';
+import { dormsExterior } from './harbor-dorms-exterior.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -754,12 +755,18 @@ const map = {
     group('Paving', paving()),
     group('Buildings', buildings()),
     // the Dorms' blocks, each standing on the ground at its plan corner, turned as the plan says
-    ...P.dorms.map(({ block, at: [x, z], yaw = 0 }) =>
-      group(`Dorms block ${block}`, dormBlock(DORM_BLOCKS.find((b) => b.id === block), { pave: 0.12 }), { pos: [x, r2(groundAt(x, z)), z], ...(yaw && { yaw }) })),
+    ...P.dorms.map(({ block, at: [x, z], yaw = 0 }) => {
+      const b = DORM_BLOCKS.find((d) => d.id === block);
+      const bones = dormBlock(b, { pave: 0.12 });
+      const outside = dormsExterior(b, bones, { rects: dormFootprints(b), top: dormRoofTop(b), pave: 0.12 });
+      return group(`Dorms block ${block}`, [...bones, ...outside], { pos: [x, r2(groundAt(x, z)), z], ...(yaw && { yaw }) });
+    }),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
-      clumpFit(name, x, z, yaw, scale ?? 1);
-      return prefab(name, x, z, { id: `prop-${k + 1}-${name}`, yaw, ...(scale && scale !== 1 && { scale }) }, r2(groundAt(x, z)));
+      // on a site's paved pad a prop stands on the paving, otherwise on the ground
+      const pad = P.sites.find((st) => st.level != null && x >= st.rect[0] && x <= st.rect[2] && z >= st.rect[1] && z <= st.rect[3]);
+      if (!pad) clumpFit(name, x, z, yaw, scale ?? 1);
+      return prefab(name, x, z, { id: `prop-${k + 1}-${name}`, yaw, ...(scale && scale !== 1 && { scale }) }, r2(pad ? pad.level + 0.12 : groundAt(x, z)));
     })),
     group('Woods', woods()),
     group('Rock faces', rockFaces()),

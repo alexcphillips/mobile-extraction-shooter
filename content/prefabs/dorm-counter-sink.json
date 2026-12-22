@@ -1,0 +1,140 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-counter-sink",
+  "name": "Dorm counter (sink)",
+  "tags": ["home"],
+  "colors": {
+    "top": "#b3aa96",
+    "edge": "#5f4c3b",
+    "frame": "#5b6866",
+    "frame-dark": "#434d4c",
+    "steel": "#9aa0a0",
+    "dark": "#3a3a38"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0],
+      "size": [1.2, 0.04, 0.6],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.83, 0.294],
+      "size": [1.2, 0.03, 0.012],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.29],
+      "size": [1.2, 0.1, 0.02],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [1.16, 0.02, 0.56],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.57, 0, -0.27],
+      "size": [0.04, 0.86, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.57, 0, 0.27],
+      "size": [0.04, 0.86, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.57, 0, -0.27],
+      "size": [0.04, 0.86, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.57, 0, 0.27],
+      "size": [0.04, 0.86, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.02],
+      "size": [0.5, 0.012, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.19],
+      "size": [0.5, 0.012, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.15],
+      "size": [0.5, 0.012, 0.06],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 0.9, 0.02],
+      "size": [0.06, 0.012, 0.28],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 0.9, 0.02],
+      "size": [0.06, 0.012, 0.28],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.02],
+      "size": [0.38, 0.004, 0.28],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.9, -0.22],
+      "radius": 0.018,
+      "height": 0.24,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.12, -0.15],
+      "size": [0.03, 0.03, 0.16],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.25, 0.16, 0],
+      "radius": 0.18,
+      "height": 0.12,
+      "sides": 8,
+      "color": "frame-dark",
+      "collide": false
+    }
+  ]
+}

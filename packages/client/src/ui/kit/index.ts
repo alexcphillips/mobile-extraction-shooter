@@ -11,6 +11,7 @@ export { InventoryTile } from './item-tile';
 export { ListRow, RowOpen } from './list-row';
 export { Menu, MenuItem } from './menu';
 export { Modal } from './modal';
+export { NumberField } from './number-field';
 export { Money } from './money';
 export { Panel } from './panel';
 export { QuantitySlider } from './quantity-slider';

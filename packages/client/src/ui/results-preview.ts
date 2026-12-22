@@ -68,7 +68,7 @@ export function previewDefeat(container: HTMLElement): void {
     dealt: boolean,
     zones: string[],
     damage: number,
-    absorbed: number,
+    wear: number,
     distance: number,
     more: object = {},
   ) => ({
@@ -80,21 +80,22 @@ export function previewDefeat(container: HTMLElement): void {
     zones,
     hits: 1,
     damage,
-    absorbed,
+    absorbed: wear * 8,
+    wear,
     distance,
     ...more,
   });
   const combat = [
-    hit(611, 'PMC', false, ['head'], 74, 12, 38, {
+    hit(611, 'PMC', false, ['head'], 74, 2.4, 38, {
       killing: true,
       weapon: 'm416',
       ammo: 'ammo-556x45',
     }),
-    hit(610, 'PMC', false, ['chest'], 18, 23, 38),
+    hit(610, 'PMC', false, ['chest'], 18, 4.8, 38),
     hit(609, 'PMC', true, ['left arm'], 31, 0, 38),
     hit(606, 'Scav', true, ['chest', 'right leg'], 64, 0, 12, { hits: 3 }),
     hit(604, 'Scav', false, ['left leg'], 22, 0, 12),
-    hit(603, 'Scav', true, ['head'], 40, 18, 12),
+    hit(603, 'Scav', true, ['head'], 40, 12.6, 12),
   ];
   showResults(
     container,

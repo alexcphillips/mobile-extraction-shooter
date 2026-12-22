@@ -1,0 +1,116 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-counter",
+  "name": "Dorm counter",
+  "tags": ["home"],
+  "colors": {
+    "top": "#b3aa96",
+    "edge": "#5f4c3b",
+    "frame": "#5b6866",
+    "frame-dark": "#434d4c",
+    "cloth": "#6d6a5e",
+    "steel": "#9aa0a0",
+    "dark": "#3a3a38"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0],
+      "size": [1.2, 0.04, 0.6],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.83, 0.294],
+      "size": [1.2, 0.03, 0.012],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.29],
+      "size": [1.2, 0.1, 0.02],
+      "color": "top",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.14, 0],
+      "size": [1.16, 0.02, 0.56],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.57, 0, -0.27],
+      "size": [0.04, 0.86, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.57, 0, 0.27],
+      "size": [0.04, 0.86, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.57, 0, -0.27],
+      "size": [0.04, 0.86, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.57, 0, 0.27],
+      "size": [0.04, 0.86, 0.04],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.29, 0.16, 0.276],
+      "size": [0.58, 0.64, 0.012],
+      "color": "cloth",
+      "collide": false,
+      "bulge": [0, 0, 0, 0, 0, 0.015]
+    },
+    {
+      "type": "box",
+      "pos": [-0.29, 0.8, 0.276],
+      "size": [0.6, 0.015, 0.015],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.3, 0.16, -0.02],
+      "radius": 0.14,
+      "height": 0.16,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.3, 0.32, -0.02],
+      "radius": 0.145,
+      "height": 0.015,
+      "sides": 8,
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.3, 0.16, -0.05],
+      "radius": 0.13,
+      "height": 0.26,
+      "sides": 8,
+      "color": "frame-dark",
+      "collide": false
+    }
+  ]
+}

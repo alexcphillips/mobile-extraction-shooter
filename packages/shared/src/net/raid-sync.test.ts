@@ -92,6 +92,26 @@ function setup() {
 }
 
 describe("a player's view of the raid", () => {
+  it("tells a hit's HP and armor wear only to the two in it, never to those watching", () => {
+    const { state, me, hidden, open, sync, tick } = setup();
+    tick();
+    step(state, world, items, {});
+    const hit = (by: number) => ({
+      type: 'damage' as const,
+      target: open.id,
+      by,
+      zone: 1 as const,
+      amount: 0,
+      absorbed: 50,
+      wear: 2.4,
+      cause: 'shot' as const,
+    });
+    // I hit the one in the open; so does the one behind the wall, whose hit I only watch.
+    state.events.push(hit(me.id), hit(hidden.id));
+    const seen = sync.next(state).get(me.id)!.e.filter((e) => e.type === 'damage');
+    expect(seen).toEqual([hit(me.id), { ...hit(hidden.id), absorbed: 0, wear: 0 }]);
+  });
+
   it('sends a grenade only to those who see it, and its thrower (C21)', () => {
     const { state, hidden, open, tick, mine, exact } = setup();
     const lying = (id: number, by: number, x: number, z: number) => ({

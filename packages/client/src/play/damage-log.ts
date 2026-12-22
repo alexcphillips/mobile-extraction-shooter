@@ -78,6 +78,11 @@ export interface FightHit {
   hits: number;
   damage: number;
   absorbed: number;
+  /**
+   * Durability the armor hit lost (theirs, or yours): what it lost, never what it has left.
+   * Missing in a fight saved before it was kept.
+   */
+  wear?: number;
   /** Their hit that killed you. */
   killing?: true;
   /** Meters between shooter and target, when it landed (2026-11-11). */
@@ -124,6 +129,7 @@ export function logFight(
     if (e.cause !== 'explosion') last.hits++;
     last.damage += e.amount;
     last.absorbed += e.absorbed;
+    last.wear = (last.wear ?? 0) + e.wear;
     if (!last.zones.includes(zone)) last.zones.push(zone);
     return;
   }
@@ -136,6 +142,7 @@ export function logFight(
     hits: 1,
     damage: e.amount,
     absorbed: e.absorbed,
+    wear: e.wear,
     ...info,
   });
   if (log.length > FIGHT_CAP) log.shift();

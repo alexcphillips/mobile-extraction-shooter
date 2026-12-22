@@ -1,0 +1,82 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-chair",
+  "name": "Dorm chair",
+  "tags": ["home"],
+  "colors": {
+    "wood": "#9b8063",
+    "edge": "#5f4c3b"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.45, 0],
+      "size": [0.42, 0.025, 0.4],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 0, 0.165],
+      "size": [0.032, 0.45, 0.032],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 0, -0.165],
+      "size": [0.032, 0.92, 0.032],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 0, 0.165],
+      "size": [0.032, 0.45, 0.032],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 0, -0.165],
+      "size": [0.032, 0.92, 0.032],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.62, -0.165],
+      "size": [0.33, 0.05, 0.018],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, -0.165],
+      "size": [0.39, 0.1, 0.022],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.15, 0],
+      "size": [0.35, 0.02, 0.02],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 0.15, 0],
+      "size": [0.02, 0.025, 0.3],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 0.15, 0],
+      "size": [0.02, 0.025, 0.3],
+      "color": "edge",
+      "collide": false
+    }
+  ]
+}

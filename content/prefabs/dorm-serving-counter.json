@@ -1,0 +1,76 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-serving-counter",
+  "name": "Dorm serving counter",
+  "tags": ["home"],
+  "colors": {
+    "steel": "#8f9595",
+    "steel-light": "#aeb3b2",
+    "dark": "#3a3d3d"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0],
+      "size": [2, 0.82, 0.6],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [1.96, 0.1, 0.56],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, 0],
+      "size": [2.04, 0.03, 0.64],
+      "color": "steel-light"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.82, 0.4],
+      "size": [2, 0.02, 0.2],
+      "color": "steel-light",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0.74, 0.36],
+      "size": [0.03, 0.08, 0.16],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 0.74, 0.36],
+      "size": [0.03, 0.08, 0.16],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0.12, 0.302],
+      "size": [0.008, 0.68, 0.006],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0.302],
+      "size": [0.008, 0.68, 0.006],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0.12, 0.302],
+      "size": [0.008, 0.68, 0.006],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

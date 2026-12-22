@@ -1,0 +1,107 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-shelving",
+  "name": "Dorm steel shelving",
+  "tags": ["home"],
+  "colors": {
+    "shelf": "#6d7679",
+    "shelf-dark": "#535b5d"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.58, 0, -0.23],
+      "size": [0.035, 1.8, 0.035],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.58, 0, 0.23],
+      "size": [0.035, 1.8, 0.035],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.58, 0, -0.23],
+      "size": [0.035, 1.8, 0.035],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.58, 0, 0.23],
+      "size": [0.035, 1.8, 0.035],
+      "color": "shelf",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.15, 0],
+      "size": [1.2, 0.02, 0.48],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0.245],
+      "size": [1.2, 0.03, 0.01],
+      "color": "shelf-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.55, 0],
+      "size": [1.2, 0.02, 0.48],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.52, 0.245],
+      "size": [1.2, 0.03, 0.01],
+      "color": "shelf-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.95, 0],
+      "size": [1.2, 0.02, 0.48],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, 0.245],
+      "size": [1.2, 0.03, 0.01],
+      "color": "shelf-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.35, 0],
+      "size": [1.2, 0.02, 0.48],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.32, 0.245],
+      "size": [1.2, 0.03, 0.01],
+      "color": "shelf-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.75, 0],
+      "size": [1.2, 0.02, 0.48],
+      "color": "shelf"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.72, 0.245],
+      "size": [1.2, 0.03, 0.01],
+      "color": "shelf-dark",
+      "collide": false
+    }
+  ]
+}

@@ -533,6 +533,7 @@ describe('the quest record in the sim', () => {
         zone: HEAD,
         amount: 50,
         absorbed: 0,
+        wear: 0,
         cause: 'shot',
       },
     );

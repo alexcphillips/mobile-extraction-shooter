@@ -1,0 +1,70 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-prep-table",
+  "name": "Dorm prep table",
+  "tags": ["home"],
+  "colors": {
+    "steel": "#a6abab",
+    "steel-dark": "#868b8b"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0],
+      "size": [1.8, 0.04, 0.65],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, -0.315],
+      "size": [1.8, 0.12, 0.02],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.18, 0],
+      "size": [1.74, 0.02, 0.6],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.87, 0, -0.29],
+      "radius": 0.02,
+      "height": 0.86,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.87, 0, 0.29],
+      "radius": 0.02,
+      "height": 0.86,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.87, 0, -0.29],
+      "radius": 0.02,
+      "height": 0.86,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.87, 0, 0.29],
+      "radius": 0.02,
+      "height": 0.86,
+      "sides": 8,
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

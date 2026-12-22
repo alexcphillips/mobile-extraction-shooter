@@ -1,0 +1,220 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-wardrobe-open",
+  "name": "Dorm wardrobe (searched)",
+  "tags": ["home"],
+  "colors": {
+    "paint": "#a49d87",
+    "door": "#948d78",
+    "trim": "#5c5a52",
+    "leg": "#3e3f3b",
+    "mirror": "#b7c2c3",
+    "knob": "#8d8471",
+    "inside": "#2e2a25",
+    "steel": "#9aa0a0",
+    "cloth": "#6d6a5e",
+    "blanket": "#5c6656",
+    "pillow": "#bdb7a8"
+  },
+  "front": 0,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.54, 0.12, 0],
+      "size": [0.02, 1.78, 0.58],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.54, 0.12, 0],
+      "size": [0.02, 1.78, 0.58],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, -0.28],
+      "size": [1.06, 1.78, 0.02],
+      "color": "inside",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, 0.01],
+      "size": [1.06, 0.02, 0.56],
+      "color": "inside",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0.01],
+      "size": [1.06, 0.02, 0.56],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.88, 0.01],
+      "size": [1.06, 0.02, 0.56],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.62, 0.01],
+      "size": [1.06, 0.02, 0.52],
+      "color": "paint",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.9, 0.005],
+      "size": [1.12, 0.03, 0.6],
+      "color": "trim",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.97, 0],
+      "radius": 0.012,
+      "height": 1.06,
+      "sides": 8,
+      "color": "steel",
+      "collide": false,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.2, 0.72, 0],
+      "size": [0.42, 0.78, 0.12],
+      "color": "cloth",
+      "collide": false,
+      "bulge": [0.02, 0.02, 0, 0, 0.03, 0.03]
+    },
+    {
+      "type": "box",
+      "pos": [0.19, 0.92, 0.02],
+      "size": [0.36, 0.58, 0.1],
+      "color": "blanket",
+      "collide": false,
+      "bulge": [0.02, 0.02, 0, 0, 0.02, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 1.64, 0.02],
+      "size": [0.34, 0.12, 0.3],
+      "color": "blanket",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.25, 1.76, 0.02],
+      "size": [0.3, 0.06, 0.26],
+      "color": "pillow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0.23],
+      "size": [1, 0.22, 0.4],
+      "color": "inside",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0.439],
+      "size": [1.06, 0.24, 0.018],
+      "color": "door",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.27, 0.265, 0.46],
+      "radius": 0.016,
+      "height": 0.03,
+      "sides": 8,
+      "color": "knob",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.27, 0.265, 0.46],
+      "radius": 0.016,
+      "height": 0.03,
+      "sides": 8,
+      "color": "knob",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0, 0.23],
+      "size": [0.05, 0.12, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0, 0.23],
+      "size": [0.05, 0.12, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 0, -0.23],
+      "size": [0.05, 0.12, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 0, -0.23],
+      "size": [0.05, 0.12, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.638, 0.44, 0.532],
+      "size": [0.535, 1.42, 0.018],
+      "color": "door",
+      "collide": false,
+      "yaw": -109.885
+    },
+    {
+      "type": "box",
+      "pos": [-0.648, 0.68, 0.528],
+      "size": [0.4, 1.04, 0.006],
+      "color": "trim",
+      "collide": false,
+      "yaw": -109.885
+    },
+    {
+      "type": "box",
+      "pos": [-0.651, 0.7, 0.527],
+      "size": [0.36, 1, 0.004],
+      "color": "mirror",
+      "collide": false,
+      "yaw": -109.885
+    },
+    {
+      "type": "box",
+      "pos": [0.638, 0.44, 0.532],
+      "size": [0.535, 1.42, 0.018],
+      "color": "door",
+      "collide": false,
+      "yaw": -70.115
+    },
+    {
+      "type": "box",
+      "pos": [0.626, 0.6, 0.536],
+      "size": [0.4, 1.16, 0.006],
+      "color": "paint",
+      "collide": false,
+      "yaw": -70.115
+    }
+  ]
+}

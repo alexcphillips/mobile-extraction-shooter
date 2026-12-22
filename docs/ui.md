@@ -148,6 +148,9 @@ Secondary: strong line border, uppercase 12px tracked. Main action: accent fill 
 ### Quantity slider
 How many of something: a range slider in the accent color with minus and plus buttons at its ends (`QuantitySlider`). Every count a player picks (split, sell, list, buy) uses it, so they all work the same.
 
+### Number field
+A typed whole number, a price or how many (`NumberField`). Every one uses it, never a bare `type="number"` input, which on a phone left a 0 in front of what was typed after emptying it. **It holds what's typed while it has focus**, empty included, and only takes the page's minimum once left; tapping in selects it, so typing replaces it. The number keypad comes up on a phone.
+
 ### Badge
 Two kinds. Count: a small pill in the new color with dark text (`--well`), no glow. Tag: a small rectangle, uppercase 9–10px: NEW in the new color, a lock tag (LV II) in muted on a dark fill.
 

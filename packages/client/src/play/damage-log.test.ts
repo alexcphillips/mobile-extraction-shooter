@@ -11,13 +11,20 @@ import {
   type FightLog,
 } from './damage-log';
 
-const hit = (by: number, zone: DamageEvent['zone'], amount: number, absorbed = 0): DamageEvent => ({
+const hit = (
+  by: number,
+  zone: DamageEvent['zone'],
+  amount: number,
+  absorbed = 0,
+  wear = 0,
+): DamageEvent => ({
   type: 'damage',
   target: 1,
   by,
   zone,
   amount,
   absorbed,
+  wear,
   cause: 'shot',
 });
 
@@ -62,6 +69,19 @@ describe('the fight log', () => {
       [true, ['chest'], 1, 30],
     ]);
     expect(rows.map((h) => !!h.killing)).toEqual([true, false, false]);
+  });
+
+  it("adds up what the armor lost, a fully stopped round's too, kept from before it was", () => {
+    const log: FightLog = [];
+    // White rounds into a better vest: no HP through, all stopped, a little durability lost.
+    const stopped = { ...hit(1, CHEST, 0, 50, 2.4), target: 5 };
+    logFight(log, stopped, 1, 10);
+    logFight(log, stopped, 1, 10);
+    logFight(log, stopped, 1, 14);
+    expect(log.map((h) => [h.hits, h.damage, h.wear])).toEqual([
+      [2, 0, 4.8],
+      [1, 0, 2.4],
+    ]);
   });
 
   it('keeps the latest fight with everyone in it, and how far and with what', () => {

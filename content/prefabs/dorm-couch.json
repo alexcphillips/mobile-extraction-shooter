@@ -1,0 +1,87 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-couch",
+  "name": "Dorm couch",
+  "tags": ["home"],
+  "colors": {
+    "fabric": "#7b5a47",
+    "fabric-dark": "#5e4537",
+    "leg": "#2f302d"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0],
+      "size": [2, 0.28, 0.88],
+      "color": "fabric-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.92, 0, -0.38],
+      "size": [0.05, 0.1, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.92, 0, 0.38],
+      "size": [0.05, 0.1, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.92, 0, -0.38],
+      "size": [0.05, 0.1, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.92, 0, 0.38],
+      "size": [0.05, 0.1, 0.05],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.91, 0.38, 0],
+      "size": [0.18, 0.24, 0.88],
+      "color": "fabric",
+      "bulge": [0, 0, 0, 0.03, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0.91, 0.38, 0],
+      "size": [0.18, 0.24, 0.88],
+      "color": "fabric",
+      "bulge": [0, 0, 0, 0.03, 0, 0]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.38, -0.32],
+      "size": [1.64, 0.5, 0.24],
+      "color": "fabric",
+      "pitch": -8,
+      "bulge": [0, 0, 0, 0.02, 0, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [-0.413, 0.38, 0.1],
+      "size": [0.815, 0.14, 0.64],
+      "color": "fabric",
+      "collide": false,
+      "bulge": [0, 0, 0, 0.03, 0, 0.02]
+    },
+    {
+      "type": "box",
+      "pos": [0.413, 0.38, 0.1],
+      "size": [0.815, 0.11, 0.64],
+      "color": "fabric",
+      "collide": false,
+      "bulge": [0, 0, 0, 0.005, 0, 0.02]
+    }
+  ]
+}

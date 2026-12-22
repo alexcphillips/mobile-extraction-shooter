@@ -17,6 +17,7 @@ import {
   MenuItem,
   Modal,
   Money,
+  NumberField,
   Panel,
   RowOpen,
   TabBar,
@@ -82,6 +83,7 @@ function Proof(): ReactNode {
   const [showLocked, setShowLocked] = useState(true);
   const [opened, setOpened] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [price, setPrice] = useState(125);
   const [modal, setModal] = useState<null | 'plain' | 'destructive'>(
     new URLSearchParams(location.search).has('modal') ? 'plain' : null,
   );
@@ -179,6 +181,17 @@ function Proof(): ReactNode {
                 Show locked
               </MenuItem>
             </Menu>
+          </div>
+          <div className="proof-line">
+            <label>
+              Price{' '}
+              <NumberField
+                className="listing-price proof-number"
+                value={price}
+                onChange={(n) => setPrice(n)}
+              />
+            </label>
+            <span className="proof-number-value">{price}</span>
           </div>
           <div className="proof-line">
             <Tag kind="new">New</Tag>

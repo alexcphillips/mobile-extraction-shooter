@@ -615,7 +615,7 @@ export function eventsFor(
         continue;
       case 'damage':
         if (e.target === v || e.by === v) out.push(e);
-        else if (sees(e.target)) out.push({ ...e, amount: 0, absorbed: 0 });
+        else if (sees(e.target)) out.push({ ...e, amount: 0, absorbed: 0, wear: 0 });
         continue;
       case 'death':
         if (e.target === v || e.by === v || sees(e.target)) out.push(e);

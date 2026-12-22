@@ -4,6 +4,7 @@ How the forklift, pallets, office chair, clipboard and hanging jacket were made 
 
 ## Style
 - **Silhouette first, then two or three telling details.** Get the outline right in a few big parts, then add only the details that say what it is: a pallet's fork gaps, a chair's five casters, a clipboard's clip lever. Drop any detail that costs parts without changing how it reads.
+- **Nothing small left on furniture that isn't loot** (the user's rule): a clock, mug, ledger, phone or carton on a nightstand, desk, counter or shelf reads as an item to pick up. Furniture is dressed by its own form and wear (an unmade bed, a pulled-out drawer); the only small things on shelves are a few books, and only on bookcases.
 - **Low-poly, always.** A small prop is about 10–25 parts (a part is ~12 triangles); a vehicle-sized one up to ~30. No curves beyond 6–12-sided cylinders. Bulge and taper change outlines; they never add smoothness.
 - **Real sizes** for furniture, vehicles and anything that fits with the player or other props (a pallet 1.2 × 1.0 × 0.144 m, a seat top at 0.5 m). Buildings are about 1.25× real (see design.md → Art direction).
 - **Size big props from what they handle:** the gantry crane is measured from the shipping container (8 × 2.8 × 3 m), and it hangs the real container prefab, so the scale can't drift. A prop this big can pass the part budget: the crane is 57.

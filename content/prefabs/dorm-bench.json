@@ -1,0 +1,95 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-bench",
+  "name": "Dorm bench",
+  "tags": ["home"],
+  "colors": {
+    "wood": "#8a6e52",
+    "steel": "#4a5251"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.42, -0.13],
+      "size": [1.4, 0.03, 0.11],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, 0],
+      "size": [1.4, 0.03, 0.11],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.42, 0.13],
+      "size": [1.4, 0.03, 0.11],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0, -0.15],
+      "size": [0.04, 0.42, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0, 0.15],
+      "size": [0.04, 0.42, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.38, 0],
+      "size": [0.04, 0.04, 0.34],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.08, 0],
+      "size": [0.04, 0.03, 0.34],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0, -0.15],
+      "size": [0.04, 0.42, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0, 0.15],
+      "size": [0.04, 0.42, 0.04],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.38, 0],
+      "size": [0.04, 0.04, 0.34],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.6, 0.08, 0],
+      "size": [0.04, 0.03, 0.34],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.085, 0],
+      "size": [1.2, 0.02, 0.03],
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

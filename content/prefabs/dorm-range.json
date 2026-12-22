@@ -1,0 +1,154 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-range",
+  "name": "Dorm cooker",
+  "tags": ["home"],
+  "colors": {
+    "enamel": "#c4c0b2",
+    "enamel-dark": "#a9a596",
+    "iron": "#2c2c2a",
+    "dark": "#1f2122",
+    "steel": "#9aa0a0"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.08, 0],
+      "size": [0.76, 0.82, 0.64],
+      "color": "enamel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, -0.02],
+      "size": [0.72, 0.08, 0.58],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0],
+      "size": [0.76, 0.02, 0.64],
+      "color": "enamel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, -0.3],
+      "size": [0.76, 0.18, 0.04],
+      "color": "enamel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0.329],
+      "size": [0.68, 0.5, 0.018],
+      "color": "enamel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.34, 0.34],
+      "size": [0.4, 0.2, 0.004],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.64, 0.36],
+      "size": [0.5, 0.025, 0.025],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0.329],
+      "size": [0.68, 0.08, 0.018],
+      "color": "enamel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 0.64, 0.345],
+      "size": [0.02, 0.025, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 0.64, 0.345],
+      "size": [0.02, 0.025, 0.03],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 0.92, -0.15],
+      "size": [0.26, 0.02, 0.24],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.18, 0.92, 0.13],
+      "size": [0.26, 0.02, 0.24],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 0.92, -0.15],
+      "size": [0.26, 0.02, 0.24],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 0.92, 0.13],
+      "size": [0.26, 0.02, 0.24],
+      "color": "iron",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.27, 0.99, -0.27],
+      "radius": 0.018,
+      "height": 0.02,
+      "sides": 8,
+      "color": "iron",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.09, 0.99, -0.27],
+      "radius": 0.018,
+      "height": 0.02,
+      "sides": 8,
+      "color": "iron",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.09, 0.99, -0.27],
+      "radius": 0.018,
+      "height": 0.02,
+      "sides": 8,
+      "color": "iron",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.27, 0.99, -0.27],
+      "radius": 0.018,
+      "height": 0.02,
+      "sides": 8,
+      "color": "iron",
+      "collide": false,
+      "pitch": 90
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-stool",
+  "name": "Dorm stool",
+  "tags": ["home"],
+  "colors": {
+    "seat": "#3f3d39",
+    "steel": "#8b908f"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, 0.62, 0],
+      "radius": 0.18,
+      "height": 0.04,
+      "sides": 8,
+      "color": "seat"
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0, -0.14],
+      "size": [0.025, 0.62, 0.025],
+      "color": "steel",
+      "collide": false,
+      "lean": [0.04, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [-0.14, 0, 0.14],
+      "size": [0.025, 0.62, 0.025],
+      "color": "steel",
+      "collide": false,
+      "lean": [0.04, -0.04]
+    },
+    {
+      "type": "box",
+      "pos": [0.14, 0, -0.14],
+      "size": [0.025, 0.62, 0.025],
+      "color": "steel",
+      "collide": false,
+      "lean": [-0.04, 0.04]
+    },
+    {
+      "type": "box",
+      "pos": [0.14, 0, 0.14],
+      "size": [0.025, 0.62, 0.025],
+      "color": "steel",
+      "collide": false,
+      "lean": [-0.04, -0.04]
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.25, -0.125],
+      "size": [0.26, 0.02, 0.02],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.25, 0.125],
+      "size": [0.26, 0.02, 0.02],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.125, 0.27, 0],
+      "size": [0.02, 0.02, 0.26],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.125, 0.27, 0],
+      "size": [0.02, 0.02, 0.26],
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import {
 } from '@mes/shared';
 import { useEffect, useState, type ReactNode } from 'react';
 import { call } from '../account';
-import { Button, Money, Panel, QuantitySlider } from './kit';
+import { Button, Money, NumberField, Panel, QuantitySlider } from './kit';
 import { formatMoney } from './money';
 
 /*
@@ -109,14 +109,7 @@ export function ListingForm({
       )}
       <label className="listing-row">
         <span className="listing-label">Price{n > 1 ? ' each' : ''}</span>
-        <input
-          className="listing-price"
-          type="number"
-          inputMode="numeric"
-          min={floor}
-          value={price}
-          onChange={(e) => setPrice(Math.floor(Number(e.target.value) || 0))}
-        />
+        <NumberField className="listing-price" value={price} onChange={setPrice} />
         <span className="listing-ref">
           {cheapest?.[0] ? (
             <>

@@ -1,0 +1,54 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-nightstand",
+  "name": "Dorm nightstand",
+  "tags": ["home"],
+  "colors": {
+    "wood": "#9b8063",
+    "wood-dark": "#80684f",
+    "edge": "#5f4c3b"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.21, 0, 0],
+      "size": [0.03, 0.52, 0.38],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.21, 0, 0],
+      "size": [0.03, 0.52, 0.38],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.52, 0],
+      "size": [0.45, 0.03, 0.4],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.005],
+      "size": [0.39, 0.05, 0.36],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, -0.18],
+      "size": [0.39, 0.47, 0.02],
+      "color": "wood-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.26, 0.005],
+      "size": [0.39, 0.02, 0.35],
+      "color": "wood",
+      "collide": false
+    }
+  ]
+}

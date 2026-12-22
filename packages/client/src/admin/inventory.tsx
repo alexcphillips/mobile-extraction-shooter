@@ -17,6 +17,7 @@ import {
 import { useMemo, useState, type ReactNode } from 'react';
 import type { Edit, ItemPath } from '../../../server/src/board-types';
 import { itemPortrait } from '../render/item-portrait';
+import { NumberField } from '../ui/kit/number-field';
 import { colorOf, tileName } from '../ui/levels';
 import { cash, useBoard } from './api';
 
@@ -374,13 +375,11 @@ export function PickedItem({
       {canEdit && at.in !== 'knife' && (
         <div className="row side-act">
           {item.count > 1 && at.in !== 'quest' && (
-            <input
-              type="number"
-              aria-label="How many to take"
-              min={1}
-              max={item.count}
+            <NumberField
+              label="How many to take"
               value={count}
-              onChange={(e) => setCount(Number(e.target.value))}
+              max={item.count}
+              onChange={(n) => setCount(Math.max(1, n))}
             />
           )}
           <button
@@ -497,12 +496,10 @@ function GiveRow({ def, onGive }: { def: ItemDef; onGive: (n: number) => void })
         {def.name}
         <small>{cash(def.value)}</small>
       </span>
-      <input
-        type="number"
-        min={1}
-        aria-label={`How many ${def.name}`}
+      <NumberField
+        label={`How many ${def.name}`}
         value={count}
-        onChange={(e) => setCount(Number(e.target.value))}
+        onChange={(n) => setCount(Math.max(1, n))}
       />
       <button onClick={() => onGive(count)}>Give</button>
     </li>

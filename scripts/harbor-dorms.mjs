@@ -12,11 +12,11 @@
 // - The slabs between storeys, holed over the stair, and the roof.
 // - The one stair inside: a U of two flights a storey (up away from the hall, a landing at the
 //   back, back down to the hall), stacked for each storey, in a bay that fits it.
-// - The steel stairs outside, at the halls' ends: a switchback of two lanes against the end
+// - The timber stairs outside, at the halls' ends: a switchback of two lanes against the end
 //   wall, a landing at each upper floor's door and a half landing between.
 // Not yet: rails, furniture, the outside dressing, loot, the locked flats' locks.
 import { BLOCKS, layoutFloor } from './harbor-dorms-plan.mjs';
-import { box, r2, r3 } from './mapkit/nodes.mjs';
+import { along, box, r2, r3 } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
 export const STOREY = 3.6; // floor to floor
@@ -28,11 +28,16 @@ const LOOK = {
   roof: '#a3977f',
   steel: '#5a5d60',
   wood: '#7a6048',
+  timber: '#7d6c58', // the outside stairs' treads and decks: weathered timber
+  timberRail: '#6a5846', // their railings
+  timberPost: '#55473a', // posts, beams, the canopy
+  footing: '#8f8b84',
   glass: '#3a5566',
 };
-// The locked flats' keys (2-210, 3-203; 3-307's is still to make). Locked only once the loot pass
+// The locked flats' keys (1-210, 2-203; 2-307's is still to make). Locked only once the loot pass
 // places their keys: a locked door's key must be findable on its map (loot-rules.test.mjs).
-const KEYS = { '2-210': 'dorms-room-210-key', '3-203': 'dorms-room-203-key' };
+// the locked flats' keys: Harbor's own items, made with the loot pass (Port's dorm keys stay Port's)
+const KEYS = { '1-210': 'harbor-dorms-1-210-key', '2-203': 'harbor-dorms-2-203-key', '2-307': 'harbor-dorms-2-307-key' };
 const LOCKED = false;
 const T = 0.1; // half a wall
 const FLIGHT = { rise: STOREY / 2, run: 2.8, landing: 1.15, slab: 0.25 };
@@ -80,28 +85,94 @@ function stairU(id, hw, depth, storeys) {
 }
 
 /**
- * The steel stair outside, against an end wall, in its frame: origin on the wall's outside face
- * at the door's middle, +x out from the wall, +z along it. Two lanes (the wall's, the outer),
- * the door's landing at z −0.8..0.8, the flights beyond it and a half landing past them.
+ * The timber stair outside, against an end wall, in its frame: origin on the wall's outside face
+ * at the door's middle, +x out from the wall, +z along it. Built to the house's stair rules
+ * (props.md → Open stairs; the Dorms are worn wood): two lanes (the wall's, the outer), flights
+ * open underneath with 0.18 m risers, the door's landing at z −0.8..0.8 and a half landing past
+ * the flights, both on heavy posts with beams under their edges and concrete footings. Railings
+ * are timber posts and a rail that collide (a drawn mid rail), laid as runs whose posts meet
+ * at the landings; a rail on each flight's inner side, in the gap between the lanes, so nobody
+ * steps off one flight onto the one below. A small pent roof over the top door.
  */
 function stairOut(id, storeys, pave) {
   const n = [];
-  const [b0, b1, a1] = [0, 1.2, 2.4]; // lane B (against the wall), lane A (outer)
+  const T_ = LOOK.timber;
+  const [b0, b1, a0, a1] = [0, 1.1, 1.3, 2.4]; // lane B (against the wall), the gap, lane A (outer)
+  const E = 2.46; // the landings' outer edge: the outer railing stands on it, past the flight
   const [d0, d1] = [-0.8, 0.8]; // the door's landing
   const run = 3;
   const [h0, h1] = [d1 + run, d1 + run + 1.4]; // the half landing
   const zm = (d1 + h0) / 2;
+  const STEPS = Math.round(FLIGHT.rise / 0.18);
+  const DECK = 0.15;
+  const part = (name, x0, z0, x1, z1, y0, y1, color = T_, extra = {}) => n.push(ided(`${id}-${name}`, box(x0, z0, x1, z1, y0, y1, color, extra)));
+  const drawnPart = (name, x0, z0, x1, z1, y0, y1, color) => part(name, x0, z0, x1, z1, y0, y1, color, { collide: false });
+
+  // a railing along a run of [x, z, y] points (y the floor or the line of the steps under it):
+  // a post at each point and at most 1.1 m apart between, a top rail that collides, a drawn mid rail
+  let rails = 0;
+  const railRun = (pts) => {
+    const r = `${id}-rail-${++rails}`;
+    let k = 0;
+    const post = ([x, z, y]) => n.push({ id: `${r}-post-${++k}`, ...box(x - 0.035, z - 0.035, x + 0.035, z + 0.035, y, y + 1.0, LOOK.timberRail) });
+    post(pts[0]);
+    for (let i = 1; i < pts.length; i++) {
+      const [p, q] = [pts[i - 1], pts[i]];
+      const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      const m = Math.max(1, Math.ceil(len / 1.1));
+      for (let j = 1; j <= m; j++) {
+        const t = j / m;
+        post([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t]);
+      }
+      n.push({ id: `${r}-top-${i}`, ...along([p[0], p[2] + 1.03, p[1]], [q[0], q[2] + 1.03, q[1]], 0.1, 0.06, LOOK.timberRail, { collide: true }) });
+      n.push({ id: `${r}-mid-${i}`, ...along([p[0], p[2] + 0.52, p[1]], [q[0], q[2] + 0.52, q[1]], 0.05, 0.05, LOOK.timberRail) });
+    }
+  };
+  const [ra, ri, rb] = [E - 0.035, a0 - 0.035, b1 + 0.035]; // the outer, the outer flight's inner, the wall flight's inner rail lines
+  const wallEnd = 0.04;
+
   for (let f = 0; f < storeys - 1; f++) {
     const y = f * STOREY;
-    // the first flight stands on the paving, solid; the others are slabs over the flights below
-    const y0 = f ? y : pave;
-    n.push({ type: 'stairs', id: `${id}-${f + 1}-a`, color: LOOK.steel, pos: [r2((b1 + a1) / 2), r2(y0), r2(zm)], size: [r2(a1 - b1), r2(y + FLIGHT.rise - y0), run], ...(f && { thickness: FLIGHT.slab }) });
-    n.push(ided(`${id}-${f + 1}-half`, box(b0, h0, a1, h1, y + FLIGHT.rise - 0.2, y + FLIGHT.rise, LOOK.steel)));
-    n.push({ type: 'stairs', id: `${id}-${f + 1}-b`, color: LOOK.steel, pos: [r2((b0 + b1) / 2), r2(y + FLIGHT.rise), r2(zm)], yaw: 180, size: [r2(b1 - b0), FLIGHT.rise, run], thickness: FLIGHT.slab });
-    // the landing at the next floor's door: both lanes where the stair goes on, the wall's at the top
     const last = f === storeys - 2;
-    n.push(ided(`${id}-${f + 2}-landing`, box(b0, d0, last ? b1 : a1, d1, y + STOREY - 0.2, y + STOREY, LOOK.steel)));
+    const p = `${f + 1}`;
+    const y0 = f ? y : pave;
+    const yh = y + FLIGHT.rise;
+    const yl = y + STOREY;
+    // the flights, open underneath (solid to the floor only near the foot)
+    n.push({ type: 'stairs', id: `${id}-${p}-a`, color: T_, pos: [r2((a0 + a1) / 2), r2(y0), r2(zm)], size: [r2(a1 - a0), r2(yh - y0), run], steps: STEPS, thickness: 0.2 });
+    n.push({ type: 'stairs', id: `${id}-${p}-b`, color: T_, pos: [r2((b0 + b1) / 2), r2(yh), r2(zm)], yaw: 180, size: [r2(b1 - b0), FLIGHT.rise, run], steps: STEPS, thickness: 0.2 });
+    // the half landing, and its beams under the outer edge and the end
+    part(`${p}-half`, b0, h0, E, h1, yh - DECK, yh);
+    drawnPart(`${p}-half-beam-out`, E - 0.14, h0, E, h1, yh - DECK - 0.2, yh - DECK, LOOK.timberPost);
+    drawnPart(`${p}-half-beam-end`, b0, h1 - 0.14, E, h1, yh - DECK - 0.2, yh - DECK, LOOK.timberPost);
+    // the next floor's door landing: both lanes where the stair goes on, the wall's at the top
+    part(`${f + 2}-landing`, b0, d0, last ? b1 + 0.08 : E, d1, yl - DECK, yl);
+    drawnPart(`${f + 2}-landing-beam`, b0, d0, last ? b1 + 0.08 : E, d0 + 0.14, yl - DECK - 0.2, yl - DECK, LOOK.timberPost);
+    // railings: the outer flight and round the half landing, as one run; the flights' inner sides
+    railRun([[ra, d1, y0], [ra, h0, yh], [ra, h1 - 0.035, yh], [wallEnd, h1 - 0.035, yh]]);
+    railRun([[ri, d1 + 0.05, y0], [ri, h0, yh]]);
+    if (last) railRun([[rb, h0, yh], [rb, d1, yl], [rb, d0 + 0.035, yl], [wallEnd, d0 + 0.035, yl]]);
+    else {
+      railRun([[rb, h0, yh], [rb, d1 + 0.05, yl]]);
+      // round the landing to where the next flight starts
+      railRun([[wallEnd, d0 + 0.035, yl], [ra, d0 + 0.035, yl], [ra, d1 - 0.05, yl]]);
+    }
   }
+  // heavy posts down to footings: the landings' outer corners and the half landings' wall corner
+  const yTop = (storeys - 1) * STOREY;
+  const yHalf = (storeys - 2) * STOREY + FLIGHT.rise;
+  const column = (name, x, z, yt) => {
+    drawnPart(`footing-${name}`, x - 0.2, z - 0.2, x + 0.2, z + 0.2, pave, pave + 0.1, LOOK.footing);
+    part(`post-${name}`, x - 0.08, z - 0.08, x + 0.08, z + 0.08, pave + 0.1, yt, LOOK.timberPost);
+  };
+  column('door', E + 0.08, d0 + 0.08, storeys > 2 ? yTop - DECK : yTop - DECK);
+  column('half-out', E + 0.08, h1 - 0.08, yHalf - DECK);
+  column('half-wall', 0.12, h1 + 0.08, yHalf - DECK);
+  // a pent roof over the top door, on two brackets
+  const yc = yTop + 2.35; // its low edge, a hand over the door's head
+  n.push({ id: `${id}-canopy`, ...along([0, yc + 0.3, 0], [1.4, yc, 0], 2.0, 0.08, LOOK.timberPost) });
+  for (const z of [d0 - 0.15, d1 + 0.15])
+    n.push({ id: `${id}-canopy-bracket-${z > 0 ? 'n' : 's'}`, ...along([0, yc - 0.3, z], [1.1, yc + 0.02, z], 0.06, 0.08, LOOK.timberPost) });
   return n;
 }
 
@@ -155,7 +226,7 @@ export function dormBlock(b, { pave = 0 } = {}) {
   const storeys = b.floors.length;
   const out = outlineRects(b);
   let stair; // the bay, from the ground floor
-  // the steel stairs outside: their frames at the halls' end doors, turned to face out
+  // the timber stairs outside: their frames at the halls' end doors, turned to face out
   const ends = b.endDoors.map((r, i) => {
     const o = lineOf(r);
     const [cx, cz] = o.axis === 'z' ? [o.c, o.at] : [o.at, o.c];
@@ -217,7 +288,7 @@ export function dormBlock(b, { pave = 0 } = {}) {
         if (x1 - x0 > 0.5 && Math.abs(z1 - z0) < 1e-6) add({ axis: 'x', c: z0, at: r2((x0 + x1) / 2), w: r2(x1 - x0 - 0.24), y: yb, h: CEIL });
         if (z1 - z0 > 0.5 && Math.abs(x1 - x0) < 1e-6) add({ axis: 'z', c: x0, at: r2((z0 + z1) / 2), w: r2(z1 - z0 - 0.24), y: yb, h: CEIL });
       }
-    // the halls' end doors, onto the steel stairs (on the ground, out under their landings)
+    // the halls' end doors, onto the timber stairs (on the ground, out under their landings)
     for (const e of ends) add({ ...e.o, w: 1.2, y: yb, h: 2.2, door: { color: LOOK.steel, name: `Dorms ${b.id} hall end` } });
     // a hall end with no stair: a door on the ground floor only
     if (k === 0) for (const r of b.groundDoors ?? []) add({ ...lineOf(r), w: 1.2, y: yb, h: 2.2, door: { color: LOOK.steel, name: `Dorms ${b.id} side door` } });
@@ -238,7 +309,7 @@ export function dormBlock(b, { pave = 0 } = {}) {
         const cut = ([s0, s1]) =>
           (free = free.flatMap(([u, v]) => [[u, Math.min(v, s0)], [Math.max(u, s1), v]].filter(([p, q]) => q - p > 0)));
         for (const p of ops) if (p.axis === axis && Math.abs(p.c - c) < 1e-6) cut([p.at - p.w / 2 - 0.4, p.at + p.w / 2 + 0.4]);
-        // not behind a steel stair
+        // not behind an outside stair
         for (const e of ends) {
           const fp = placeRect(e.mirror ? [0, -5.4, 2.4, 1.2] : [0, -1.2, 2.4, 5.4], e.origin, e.yaw);
           if (axis === 'x' && fp[1] <= c + 0.2 && fp[3] >= c - 0.2) cut([fp[0], fp[2]]);
@@ -277,15 +348,18 @@ export function dormBlock(b, { pave = 0 } = {}) {
   const top = (storeys - 1) * STOREY + CEIL;
   n.push(...union(out.map(([x0, z0, x1, z1]) => [x0 - 0.3, z0 - 0.3, x1 + 0.3, z1 + 0.3]), [], top, top + 0.3, LOOK.roof).map((s, j) => ided(`${id}-roof-${j + 1}`, s)));
 
-  // The steel stairs outside
+  // The timber stairs outside
   ends.forEach((e, k) => {
-    const parts = stairOut(`${id}-steel-${k + 1}`, storeys, pave);
+    const parts = stairOut(`${id}-outstair-${k + 1}`, storeys, pave);
     n.push(...place(e.mirror ? parts.map(mirrorZ) : parts, e.origin, e.yaw));
   });
   return n;
 }
 
 /** Both blocks' footprints, stairs outside included, in each block's plan frame. */
+/** The top of a block's flat roof slab, in its frame. */
+export const dormRoofTop = (b) => (b.floors.length - 1) * STOREY + CEIL + 0.3;
+
 export function dormFootprints(b) {
   return outlineRects(b);
 }

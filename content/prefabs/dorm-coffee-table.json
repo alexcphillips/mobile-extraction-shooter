@@ -1,0 +1,56 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-coffee-table",
+  "name": "Dorm coffee table",
+  "tags": ["home"],
+  "colors": {
+    "top": "#4e4a44",
+    "top-dark": "#3d3a36",
+    "leg": "#7e8382"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.39, 0],
+      "size": [1, 0.03, 0.6],
+      "color": "top"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.1, 0],
+      "size": [0.92, 0.02, 0.52],
+      "color": "top-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.46, 0, -0.26],
+      "size": [0.03, 0.39, 0.03],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.46, 0, 0.26],
+      "size": [0.03, 0.39, 0.03],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.46, 0, -0.26],
+      "size": [0.03, 0.39, 0.03],
+      "color": "leg",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.46, 0, 0.26],
+      "size": [0.03, 0.39, 0.03],
+      "color": "leg",
+      "collide": false
+    }
+  ]
+}

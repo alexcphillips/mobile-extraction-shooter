@@ -497,7 +497,7 @@ function Ghost({ zones }: { zones: readonly string[] }) {
 
 /**
  * One hit of the last fight (2026-11-11). Taken (red): the body you were hit on, the HP and
- * what armor took on the left; who, from how far (and, the fatal one, with what) on the
+ * the armor's durability lost on the left; who, from how far (and, the fatal one, with what) on the
  * right. Dealt (gray): mirrored, with who you hit and from how far on the left.
  */
 function CombatRow({ hit, items }: { hit: FightHit & { name: string }; items: ItemDb }) {
@@ -507,6 +507,9 @@ function CombatRow({ hit, items }: { hit: FightHit & { name: string }; items: It
     hit.zones.length > 0 && hit.zones.every((z) => z === ZONE_NAMES[HEAD] || z === 'face');
   const name = (id: string | undefined): string | null =>
     id && items.has(id) ? itemDef(items, id).name : null;
+  // The armor's durability lost, not the HP it stopped (2026-12-22, the user's call): read as
+  // wear anyway, and only what it lost, never what it has left (party members tell).
+  const wear = hit.wear ?? 0;
   const gun = hit.killing ? name(hit.weapon) : null;
   const round = hit.killing ? name(hit.ammo) : null;
   return (
@@ -518,12 +521,15 @@ function CombatRow({ hit, items }: { hit: FightHit & { name: string }; items: It
             −{Math.round(hit.damage)}
             {hit.hits > 1 && <small> ×{hit.hits}</small>}
           </b>
-          {hit.absorbed >= 1 && (
-            <span className="combat-armor" title={helmet ? 'Helmet' : 'Armor'}>
+          {wear >= 0.1 && (
+            <span
+              className="combat-armor"
+              title={`${helmet ? 'Helmet' : 'Armor'} durability lost`}
+            >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d={helmet ? HELMET_PATH : VEST_PATH} />
               </svg>
-              −{Math.round(hit.absorbed)}
+              −{wear < 10 ? wear.toFixed(1) : Math.round(wear)}
             </span>
           )}
         </div>

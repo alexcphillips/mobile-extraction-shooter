@@ -1,0 +1,160 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-tv",
+  "name": "Dorm TV on a cart",
+  "tags": ["home"],
+  "colors": {
+    "cart": "#5c6362",
+    "tv": "#4a4541",
+    "tv-dark": "#2b2a28",
+    "screen": "#262c2e",
+    "knob": "#9aa0a0"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.57, 0],
+      "size": [0.8, 0.03, 0.45],
+      "color": "cart"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.12, 0],
+      "size": [0.76, 0.02, 0.41],
+      "color": "cart",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.6, -0.02],
+      "size": [0.62, 0.5, 0.46],
+      "color": "tv",
+      "bulge": [0, 0, 0, 0, 0.12, 0]
+    },
+    {
+      "type": "box",
+      "pos": [-0.06, 0.66, 0.212],
+      "size": [0.44, 0.36, 0.006],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.24, 0.66, 0.212],
+      "size": [0.08, 0.36, 0.006],
+      "color": "tv-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 1.1, -0.05],
+      "radius": 0.04,
+      "height": 0.03,
+      "sides": 8,
+      "color": "tv-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 0.03, -0.2],
+      "size": [0.03, 0.54, 0.03],
+      "color": "cart",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.38, 0, -0.2],
+      "radius": 0.03,
+      "height": 0.03,
+      "sides": 8,
+      "color": "tv-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 0.03, -0.2],
+      "size": [0.03, 0.54, 0.03],
+      "color": "cart",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.38, 0, -0.2],
+      "radius": 0.03,
+      "height": 0.03,
+      "sides": 8,
+      "color": "tv-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 0.03, 0.2],
+      "size": [0.03, 0.54, 0.03],
+      "color": "cart",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-0.38, 0, 0.2],
+      "radius": 0.03,
+      "height": 0.03,
+      "sides": 8,
+      "color": "tv-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 0.03, 0.2],
+      "size": [0.03, 0.54, 0.03],
+      "color": "cart",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.38, 0, 0.2],
+      "radius": 0.03,
+      "height": 0.03,
+      "sides": 8,
+      "color": "tv-dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.24, 0.73, 0.215],
+      "radius": 0.015,
+      "height": 0.02,
+      "sides": 8,
+      "color": "knob",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.24, 0.81, 0.215],
+      "radius": 0.015,
+      "height": 0.02,
+      "sides": 8,
+      "color": "knob",
+      "collide": false,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-0.074, 1.11, -0.05],
+      "size": [0.008, 0.35, 0.008],
+      "color": "knob",
+      "collide": false,
+      "roll": 25
+    },
+    {
+      "type": "box",
+      "pos": [0.074, 1.11, -0.05],
+      "size": [0.008, 0.35, 0.008],
+      "color": "knob",
+      "collide": false,
+      "roll": -25
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// The next port map's Dorms (HB-2): two blocks, block 2 of two floors and block 3 of three, as
+// The next port map's Dorms (HB-2): two blocks, block 1 of two floors and block 2 of three, as
 // data in each block's own meters (x along the block, east; z across it, south; north up on the
 // sheet), every piece of furniture at its real size, drawn as a sheet for the user's review before
 // anything is built. Each room's numbers (area, narrowest, doors, walkable floor) are worked out
@@ -151,10 +151,10 @@ function alongZ(side, D, xHall, list) {
 
 const OPEN = (w) => ({ door: { w, open: true } });
 
-/** Block 2: two floors, the singles; a straight bar 29 x 12 m. One room size: 4 x 4.8. */
-const B2D = 4.8;
-const B2 = {
-  id: '2', title: 'Block 2 (two floors): the singles', size: '29 x 12 m; rooms 4 x 4.8 m',
+/** Block 1: two floors, the singles; a straight bar 29 x 12 m. One room size: 4 x 4.8. */
+const B1D = 4.8;
+const B1 = {
+  id: '1', title: 'Block 1 (two floors): the singles', size: '29 x 12 m; rooms 4 x 4.8 m',
   bbox: [0, 0, 29, 12],
   outside: [[-1.6, 2.2, -0.2, 9.8], [29.2, 2.2, 30.6, 9.8]],
   endDoors: [[-0.1, 5.6, 0.1, 6.4], [28.9, 5.6, 29.1, 6.4]],
@@ -164,22 +164,22 @@ const B2 = {
       name: 'ground floor',
       halls: [[0, 4.8, 29, 7.2]],
       rooms: [
-        ...alongX('n', B2D, 4.8, [
-          ['2-101', 'single', 'bedside, wardrobe', 0, 4, 'bed:single', 2.7],
-          ['2-102', 'double', 'worker-locker ×2', 4, 8, 'bed:double', 0.4],
-          ['2-103', 'single, desk', 'bedside', 8, 12, 'bed:desk', 2.7],
-          ['2-104', 'squatted', 'personal-bag', 12, 16, 'bed:messy', 0.4],
+        ...alongX('n', B1D, 4.8, [
+          ['1-101', 'single', 'bedside, wardrobe', 0, 4, 'bed:single', 2.7],
+          ['1-102', 'double', 'worker-locker ×2', 4, 8, 'bed:double', 0.4],
+          ['1-103', 'single, desk', 'bedside', 8, 12, 'bed:desk', 2.7],
+          ['1-104', 'squatted', 'personal-bag', 12, 16, 'bed:messy', 0.4],
           ['', 'Lobby, front desk', 'the key board (keys), office-desk', 16, 20, 'reception', 0.3, { ...OPEN(2.0), front: 17.4 }],
           ['', 'Common kitchen', 'kitchen, fridge', 20, 29, 'common', 1.2],
         ]),
-        ...alongX('s', B2D, 4.8, [
+        ...alongX('s', B1D, 4.8, [
           ['', 'Bathroom', 'unisex, one person', 0, 2.4, 'bath', 0.75],
-          ['2-105', 'double', 'worker-locker ×2', 2.4, 7.2, 'bed:double', 0.4],
+          ['1-105', 'double', 'worker-locker ×2', 2.4, 7.2, 'bed:double', 0.4],
           ['', 'Laundry', 'coat-pockets in the baskets', 7.2, 11.4, 'laundry', 2.9],
           ['', 'Stair', '', 11.4, 15.2, 'stairwell', 0.1, { ...OPEN(3.6), stair: [11.5, 7.8, 15.1, 11.8] }],
-          ['2-106', 'single', 'bedside', 15.2, 19.4, 'bed:single', 0.4],
-          ['2-107', 'double', 'worker-locker ×2', 19.4, 24.2, 'bed:double', 3.4],
-          ['2-108', '', '', 24.2, 29, 'closed', 0.4],
+          ['1-106', 'single', 'bedside', 15.2, 19.4, 'bed:single', 0.4],
+          ['1-107', 'double', 'worker-locker ×2', 19.4, 24.2, 'bed:double', 3.4],
+          ['1-108', '', '', 24.2, 29, 'closed', 0.4],
         ]),
       ],
     },
@@ -187,22 +187,22 @@ const B2 = {
       name: 'floor 2 (+3.6 m)',
       halls: [[0, 4.8, 29, 7.2]],
       rooms: [
-        ...alongX('n', B2D, 4.8, [
+        ...alongX('n', B1D, 4.8, [
           ['', "Men's washroom", '', 0, 4, 'washroom', 2.7],
-          ['2-201', 'double', 'worker-locker ×2', 4, 8, 'bed:double', 0.4],
-          ['2-202', '', '', 8, 12, 'closed', 2.7],
-          ['2-203', 'squatted, broken through', 'personal-bag; in only through the wall', 12, 16, 'bed:messy', 0.4, { door: { style: 'boarded' }, links: [[15.9, 1.0, 16.1, 2.4, 15.5, 1.7]] }],
+          ['1-201', 'double', 'worker-locker ×2', 4, 8, 'bed:double', 0.4],
+          ['1-202', '', '', 8, 12, 'closed', 2.7],
+          ['1-203', 'squatted, broken through', 'personal-bag; in only through the wall', 12, 16, 'bed:messy', 0.4, { door: { style: 'boarded' }, links: [[15.9, 1.0, 16.1, 2.4, 15.5, 1.7]] }],
           ['', 'Sitting area (open)', 'living-room', 16, 20, 'lounge', 0.2, { ...OPEN(3.6), links: [[15.9, 1.0, 16.1, 2.4, 16.5, 1.7]] }],
-          ['2-205', '', '', 20, 24.5, 'closed', 0.4],
-          ['2-206', 'single', 'bedside', 24.5, 29, 'bed:single', 2.7],
+          ['1-205', '', '', 20, 24.5, 'closed', 0.4],
+          ['1-206', 'single', 'bedside', 24.5, 29, 'bed:single', 2.7],
         ]),
-        ...alongX('s', B2D, 4.8, [
+        ...alongX('s', B1D, 4.8, [
           ['', "Women's washroom", '', 0, 4, 'washroom', 0.4],
-          ['2-207', 'single', 'bedside', 4, 8, 'bed:single', 2.7],
-          ['2-208', '', '', 8, 11.4, 'closed', 0.4],
+          ['1-207', 'single', 'bedside', 4, 8, 'bed:single', 2.7],
+          ['1-208', '', '', 8, 11.4, 'closed', 0.4],
           ['', 'Stair', '', 11.4, 15.2, 'stairwell', 0.1, { ...OPEN(3.6), stair: [11.5, 7.8, 15.1, 11.8] }],
-          ['2-209', 'single, desk', 'bedside', 15.2, 19.4, 'bed:desk', 2.9],
-          ['2-210', 'LOCKED flat (2-210 key)', 'locked-flat', 19.4, 29, 'flat', 0.4, { key: true }],
+          ['1-209', 'single, desk', 'bedside', 15.2, 19.4, 'bed:desk', 2.9],
+          ['1-210', 'LOCKED flat (1-210 key)', 'locked-flat', 19.4, 29, 'flat', 0.4, { key: true }],
         ]),
       ],
     },
@@ -210,7 +210,7 @@ const B2 = {
 };
 
 /**
- * Block 3: three floors, the mess and the flats; an L of two wings, 25.6 m each way, 12.4 deep.
+ * Block 2: three floors, the mess and the flats; an L of two wings, 25.6 m each way, 12.4 deep.
  * The one stair stands at the elbow, so each floor's hall is two short wings meeting at a corner.
  * One room size in the wings: 4.4 x 5.
  */
@@ -218,9 +218,9 @@ const B3D = 5;
 const wingW = (north, south) => [...alongX('n', B3D, 5, north), ...alongX('s', B3D, 5, south)];
 const wingS = (west, east) => [...alongZ('w', B3D, 18.2, west), ...alongZ('e', B3D, 18.2, east)];
 // the west wing's hall runs through to the corner's outer wall, where the steel stair stands
-const B3HALLS = [[0, 5, 25.6, 7.4], [18.2, 7.4, 20.6, 21.2]];
-const B3 = {
-  id: '3', title: 'Block 3 (three floors): the mess and the flats, an L', size: 'an L, 25.6 m by 21.2 m, wings 12.4 m deep; rooms 4.4 x 5 m',
+const B2HALLS = [[0, 5, 25.6, 7.4], [18.2, 7.4, 20.6, 21.2]];
+const B2 = {
+  id: '2', title: 'Block 2 (three floors): the mess and the flats, an L', size: 'an L, 25.6 m by 21.2 m, wings 12.4 m deep; rooms 4.4 x 5 m',
   bbox: [0, 0, 25.6, 21.2],
   shape: [[0, 0], [25.6, 0], [25.6, 21.2], [13.2, 21.2], [13.2, 12.4], [0, 12.4]],
   outside: [[-1.6, 2.4, -0.2, 10], [25.8, 0.8, 27.2, 7.4]],
@@ -233,7 +233,7 @@ const B3 = {
   floors: [
     {
       name: 'ground floor',
-      halls: B3HALLS,
+      halls: B2HALLS,
       rooms: [
         ...wingW(
           [
@@ -250,79 +250,79 @@ const B3 = {
         R('', "Men's washroom", '', [18.2, 0, 21.9, 5], 'washroom', { wall: 's', at: 0.3 }),
         R('', "Women's washroom", '', [21.9, 0, 25.6, 5], 'washroom', { wall: 's', at: 2.6 }),
         R('', 'Rec room', 'living-room', [20.6, 7.4, 25.6, 12.4], 'rec', { wall: 'w', at: 0.6, w: 1.6, open: true }),
-        R('3-101', "caretaker's room", 'bedside, toolbox', [13.2, 7.4, 18.2, 12.4], 'bed:desk', { wall: 'n', at: 3.6 }),
+        R('2-101', "caretaker's room", 'bedside, toolbox', [13.2, 7.4, 18.2, 12.4], 'bed:desk', { wall: 'n', at: 3.6 }),
         ...wingS(
           [
-            ['3-102', 'double', 'worker-locker ×2', 12.4, 16.8, 'bed:double', 0.4],
+            ['2-102', 'double', 'worker-locker ×2', 12.4, 16.8, 'bed:double', 0.4],
             ['', 'Boiler room', 'toolbox, hand tools', 16.8, 21.2, 'utility', 3.1],
           ],
           [
-            ['3-103', 'single', 'bedside', 12.4, 16.8, 'bed:single', 3.1],
-            ['3-104', '', '', 16.8, 21.2, 'closed', 0.4],
+            ['2-103', 'single', 'bedside', 12.4, 16.8, 'bed:single', 3.1],
+            ['2-104', '', '', 16.8, 21.2, 'closed', 0.4],
           ],
         ),
       ],
     },
     {
       name: 'floor 2 (+3.6 m)',
-      halls: B3HALLS,
+      halls: B2HALLS,
       rooms: [
         ...wingW(
           [
             ['', "Men's washroom", '', 0, 4.4, 'washroom', 3.0],
-            ['3-201', 'single', 'bedside', 4.4, 10, 'bed:single', 0.4],
-            ['3-202', 'double', 'worker-locker ×2', 10, 14.4, 'bed:double', 3.1],
+            ['2-201', 'single', 'bedside', 4.4, 10, 'bed:single', 0.4],
+            ['2-202', 'double', 'worker-locker ×2', 10, 14.4, 'bed:double', 3.1],
           ],
           [
             ['', "Women's washroom", '', 0, 4.4, 'washroom', 0.4],
-            ['3-203', 'LOCKED flat (3-203 key)', 'locked-flat', 4.4, 13.2, 'flat', 0.4, { key: true }],
+            ['2-203', 'LOCKED flat (2-203 key)', 'locked-flat', 4.4, 13.2, 'flat', 0.4, { key: true }],
           ],
         ),
         R('', 'Stair', '', [14.4, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 3.6, open: true }, { stair: [14.5, 0.2, 18.1, 4.4] }),
-        R('3-205', 'flat', 'home, kitchen', [18.2, 0, 25.6, 5], 'flat', { wall: 's', at: 0.4 }),
+        R('2-205', 'flat', 'home, kitchen', [18.2, 0, 25.6, 5], 'flat', { wall: 's', at: 0.4 }),
         R('', 'Lounge (open to the hall)', 'living-room; seats and low cover', [20.6, 7.4, 25.6, 12.4], 'lounge', { wall: 'w', at: 0.3, w: 4.4, open: true }),
-        CLOSED('3-204', [13.2, 7.4, 18.2, 12.4], { wall: 'n', at: 0.4 }),
+        CLOSED('2-204', [13.2, 7.4, 18.2, 12.4], { wall: 'n', at: 0.4 }),
         ...wingS(
           [
-            ['3-207', 'single, desk', 'bedside', 12.4, 16.8, 'bed:desk', 0.4],
-            ['3-208', 'squatted', 'personal-bag', 16.8, 21.2, 'bed:messy', 3.1],
+            ['2-207', 'single, desk', 'bedside', 12.4, 16.8, 'bed:desk', 0.4],
+            ['2-208', 'squatted', 'personal-bag', 16.8, 21.2, 'bed:messy', 3.1],
           ],
           [
-            ['3-209', 'double', 'worker-locker ×2', 12.4, 16.8, 'bed:double', 3.1],
-            ['3-210', 'squatted', 'personal-bag', 16.8, 21.2, 'bed:messy', 0.4],
+            ['2-209', 'double', 'worker-locker ×2', 12.4, 16.8, 'bed:double', 3.1],
+            ['2-210', 'squatted', 'personal-bag', 16.8, 21.2, 'bed:messy', 0.4],
           ],
         ),
       ],
     },
     {
       name: 'floor 3 (+7.2 m)',
-      halls: B3HALLS,
+      halls: B2HALLS,
       rooms: [
         ...wingW(
           [
             ['', 'Washroom', '', 0, 4.4, 'washroom', 3.0],
-            ['3-301', 'double', 'worker-locker ×2', 4.4, 10, 'bed:double', 0.4],
-            ['3-302', 'single', 'bedside', 10, 14.4, 'bed:single', 3.1],
+            ['2-301', 'double', 'worker-locker ×2', 4.4, 10, 'bed:double', 0.4],
+            ['2-302', 'single', 'bedside', 10, 14.4, 'bed:single', 3.1],
           ],
           [
             ['', 'Linen store', 'household on the shelves', 0, 4.4, 'linen', 3.0],
-            ['3-303', 'single', 'bedside', 4.4, 8.8, 'bed:single', 0.4],
-            ['3-304', 'single, desk', 'bedside', 8.8, 13.2, 'bed:desk', 3.1],
+            ['2-303', 'single', 'bedside', 4.4, 8.8, 'bed:single', 0.4],
+            ['2-304', 'single, desk', 'bedside', 8.8, 13.2, 'bed:desk', 3.1],
           ],
         ),
         R('', 'Stair', '', [14.4, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 3.6, open: true }, { stair: [14.5, 0.2, 18.1, 4.4] }),
-        R('3-306', "Supervisor's flat", 'private-safe, the dorm ledger', [18.2, 0, 25.6, 5], 'supervisor', { wall: 's', at: 0.4 }),
-        R('3-307', 'LOCKED flat (3-307 key)', 'locked-flat', [20.6, 7.4, 25.6, 12.4], 'flat', { wall: 'w', at: 1.4 }, { key: true }),
+        R('2-306', "Supervisor's flat", 'private-safe, the dorm ledger', [18.2, 0, 25.6, 5], 'supervisor', { wall: 's', at: 0.4 }),
+        R('2-307', 'LOCKED flat (2-307 key)', 'locked-flat', [20.6, 7.4, 25.6, 12.4], 'flat', { wall: 'w', at: 1.4 }, { key: true }),
         // its door is gone, and its east wall has fallen in onto the south wing's hall
-        R('3-305', 'squatted, broken through', 'personal-bag', [13.2, 7.4, 18.2, 12.4], 'bed:messy', { wall: 'n', at: 0.4, style: 'missing' }, { links: [[18.1, 9.2, 18.3, 10.8, 17.6, 10.0]] }),
+        R('2-305', 'squatted, broken through', 'personal-bag', [13.2, 7.4, 18.2, 12.4], 'bed:messy', { wall: 'n', at: 0.4, style: 'missing' }, { links: [[18.1, 9.2, 18.3, 10.8, 17.6, 10.0]] }),
         ...wingS(
           [
-            ['3-308', 'double', 'worker-locker ×2', 12.4, 16.8, 'bed:double', 0.4],
-            ['3-309', '', '', 16.8, 21.2, 'closed', 3.1],
+            ['2-308', 'double', 'worker-locker ×2', 12.4, 16.8, 'bed:double', 0.4],
+            ['2-309', '', '', 16.8, 21.2, 'closed', 3.1],
           ],
           [
-            ['3-310', 'single, desk', 'bedside', 12.4, 16.8, 'bed:desk', 3.1],
-            ['3-311', 'double', 'worker-locker ×2', 16.8, 21.2, 'bed:double', 0.4],
+            ['2-310', 'single, desk', 'bedside', 12.4, 16.8, 'bed:desk', 3.1],
+            ['2-311', 'double', 'worker-locker ×2', 16.8, 21.2, 'bed:double', 0.4],
           ],
         ),
       ],
@@ -330,7 +330,7 @@ const B3 = {
   ],
 };
 
-export const BLOCKS = [B2, B3];
+export const BLOCKS = [B1, B2];
 
 // ---- a room's frame: u along its door wall, v in from it ----
 

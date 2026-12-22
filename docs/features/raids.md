@@ -35,6 +35,10 @@ A raid is one trip into a map: you go in with what you carry, and what you keep 
 - **The API still checks a result as if it could be wrong**: its shape and sanity limits, a death bringing nothing new out found-in-raid, the quest pouch growing by no more than the raid put out, a paid exit needing the balance.
 - **A raid the player left mid-way** (a reload, iOS unloading the page) is gone back to while the raid server still holds it (its grace); one it has let go, with no result, counts as missing in action.
 
+### The last fight
+- **A hit's armor figure is the durability it cost, not the HP the armor stopped** *(user's call)*: the HP figure read as wear anyway. It's what the hit took off, never what the armor has left: a party member could pass an enemy's armor state on, and that stays hidden.
+- **Only the two in a hit get its numbers** (HP lost, HP stopped, wear); anyone else who sees it gets the hit with the numbers zeroed (`eventsFor` in `net/view.ts`).
+
 ## Where it lives
 
 - Code: `packages/shared/src/sim/raid.ts` (extraction points, `extractBlocked`, leaving and paying), `packages/server/src/raids.ts` (the result: charging and refusing), `scripts/bundle-content.mjs` (the map exits the server gets), `packages/client/src/ui/deploy-loot.tsx` and `map-loot.ts` (the deploy screen's loot panel).

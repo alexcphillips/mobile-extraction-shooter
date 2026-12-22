@@ -1,0 +1,122 @@
+{
+  "formatVersion": 3,
+  "id": "dorm-bookcase",
+  "name": "Dorm bookcase (a few books)",
+  "tags": ["home"],
+  "colors": {
+    "wood": "#9b8063",
+    "wood-dark": "#80684f",
+    "edge": "#5f4c3b",
+    "book1": "#8a725b",
+    "book2": "#6d7d81",
+    "book3": "#9c8c6a"
+  },
+  "front": 0,
+  "instanced": true,
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.435, 0, 0],
+      "size": [0.03, 1.8, 0.32],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.435, 0, 0],
+      "size": [0.03, 1.8, 0.32],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.77, 0],
+      "size": [0.84, 0.03, 0.32],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0.005],
+      "size": [0.84, 0.08, 0.31],
+      "color": "edge",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.08, -0.152],
+      "size": [0.84, 1.69, 0.016],
+      "color": "wood-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.483, 0.004],
+      "size": [0.84, 0.02, 0.296],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.885, 0.004],
+      "size": [0.84, 0.02, 0.296],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.288, 0.004],
+      "size": [0.84, 0.02, 0.296],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.37, 0.905, 0.03],
+      "size": [0.035, 0.24, 0.2],
+      "color": "book1",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.33, 0.905, 0.03],
+      "size": [0.045, 0.26, 0.2],
+      "color": "book2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.285, 0.905, 0.03],
+      "size": [0.03, 0.22, 0.2],
+      "color": "book3",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 0.904, 0.03],
+      "size": [0.035, 0.24, 0.2],
+      "color": "book1",
+      "collide": false,
+      "roll": -18
+    },
+    {
+      "type": "box",
+      "pos": [0.18, 1.308, 0.03],
+      "size": [0.2, 0.035, 0.26],
+      "color": "book3",
+      "collide": false,
+      "yaw": 8
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 0.08, 0.03],
+      "size": [0.24, 0.04, 0.18],
+      "color": "book2",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.21, 0.12, 0.03],
+      "size": [0.22, 0.035, 0.17],
+      "color": "book1",
+      "collide": false,
+      "yaw": -6
+    }
+  ]
+}
