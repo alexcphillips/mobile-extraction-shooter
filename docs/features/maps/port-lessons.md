@@ -15,7 +15,7 @@ What Port taught, good and bad, as rules for every map after it, the next port m
 - **Open and simple, like the Substation's control house** *(the user's call)*: few rooms, each big enough to walk round what's in it, readable at a glance on both floors.
 - **Every room has a reason** for the building's job. If a building can't fill its floor with rooms that have reasons, shrink or split the building. Never pad it with rooms.
 - **Fewer walls and doors.** A door goes where the room behind it needs one. A hallway goes only where the real place has one, and it never runs as a plain corridor lined with blank doors. Port's maze floors (Customs upstairs, the Ferry Terminal's second floor, the supply ship's decks) came from too many small rooms off narrow halls.
-- **No room smaller than the Harbor Dorms' smallest bedroom** *(the user's call)*: at least 4 m wide and 19 m², and at least 55% of its floor walkable round its furniture; no tiny bathrooms. A plan sheet measures every room against it (`scripts/harbor-customs-plan.mjs` → `RULE`, measured as `scripts/harbor-dorms-plan.mjs` does).
+- **No room smaller than the room rule**, and the rest of how a building's floors are planned: [level-design.md](../../level-design.md) → Planning a building.
 - **Furniture fits the room's job, in both directions.** No small room crammed so you can't walk through it (the Dorms' rooms), and no big room holding one desk (the Tug station, the berth shed, Storage Shed 2). Cover inside comes from the room's own furniture, never from pieces scattered to break sight lines (the Ferry Terminal's hall).
 
 ### Map shape and scope
@@ -66,4 +66,3 @@ What Port taught, good and bad, as rules for every map after it, the next port m
 - Notes: the user's notes on Port, by place and room, are in `content/notes/port.json`.
 - Docs: [harbor.md](harbor.md) (the next port map: its shape and places), [port.md](port.md) (Port's own rules, frozen with the map), [level-design.md](../../level-design.md), [exteriors.md](../../exteriors.md).
 
-## Open questions

@@ -181,7 +181,8 @@ if (all) {
     const name = f.split('/').pop();
     let m;
     if ((m = f.match(/^content\/maps\/([^/]+)\.json$/))) {
-      if (!FROZEN.has(m[1])) maps.add(m[1]);
+      // a deleted map has nothing left to check (its gates would fail loading it)
+      if (!FROZEN.has(m[1]) && exists(f)) maps.add(m[1]);
     }
     else if ((m = f.match(/^content\/prefabs\/([^/]+)\.json$/)) && exists(f)) prefabs.add(m[1]);
     if (OVERLAP_CHECK.includes(f)) MAPS.forEach((x) => maps.add(x));

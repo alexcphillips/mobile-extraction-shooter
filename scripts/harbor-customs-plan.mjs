@@ -418,8 +418,6 @@ function floorPanel(floor, ox, oy) {
       const dash = what === 'glass' ? '' : 'stroke-dasharray="6 4"';
       s += `<line x1="${px(seg[0])}" y1="${py(seg[1])}" x2="${px(seg[2])}" y2="${py(seg[3])}" stroke="${EDGE[what]}" stroke-width="5" ${dash}/>`;
     }
-    // wide windows set in a wall, each its own segment
-    for (const [a, c, d, e] of r.windows ?? []) s += `<line x1="${px(a)}" y1="${py(c)}" x2="${px(d)}" y2="${py(e)}" stroke="#3d8fd1" stroke-width="5"/>`;
     for (const t of r.things) s += R(t.rect, `fill="${t.tall ? '#8a8f96' : '#b9bec4'}" stroke="#555" stroke-width="1"`);
     for (const [a, c, d, e, what] of r.ramps ?? []) {
       s += R([a, c, d, e], 'fill="#b9a58a" stroke="#6b5a45" stroke-width="2"');
@@ -457,6 +455,10 @@ function floorPanel(floor, ox, oy) {
     if (r.breaks.length) notes.push(`${r.name}: ${r.breaks.join(', ')}`);
   }
   for (const b of [HOUSE, floor === FLOORS[0] ? SHED : SHED_UPPER]) s += R(b, 'fill="none" stroke="#2b2d31" stroke-width="3"');
+  // wide windows set in a wall, drawn over every room's outline: a wall two rooms share (the
+  // atrium's and Records') is one wall, and its window shows from both sides
+  for (const r of list)
+    for (const [a, c, d, e] of r.windows ?? []) s += `<line x1="${px(a)}" y1="${py(c)}" x2="${px(d)}" y2="${py(e)}" stroke="#3d8fd1" stroke-width="5"/>`;
   for (const d of floor.doors) {
     const rect = d.axis === 'x' ? [d.x - d.w / 2, d.z - 0.22, d.x + d.w / 2, d.z + 0.22] : [d.x - 0.22, d.z - d.w / 2, d.x + 0.22, d.z + d.w / 2];
     s += R(rect, `fill="${DOOR[d.style]}"`);

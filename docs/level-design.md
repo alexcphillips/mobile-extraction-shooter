@@ -24,6 +24,47 @@ How to design and review map layouts and environments for tactical play. Read th
 11. **Uneven spacing, long crossings at the rich places (the user's call, 2026-11-12).** Space buildings unevenly: some close, some far, never a regular grid or an even ring round a center. Between high-value places, or around a very high-value one (the boss's ground, the richest loot), put a deliberately long or dangerous crossing on the fast route, with a slower covered way round. These are the named exceptions to an open-ground cap such as 40 m; elsewhere the cap holds.
 12. **A cluster shares one grid (the user's call, 2026-11-12).** Buildings and yards that stand together line up: the same rotation, or square to it (90°). A building at a different angle needs open space around it so it reads as its own cluster; Check it as no two buildings or yards within 30 m of each other off-grid. Odd angles side by side read as messy. Angled pieces inside an area (container stacks, wrecks, cover rows) are detail, not buildings, and are fine.
 
+## Planning a building
+
+How to lay out a building's floors before any geometry is built. The rules are the user's calls, gathered while planning Harbor's Dorms and Customs. A map's own choices (which room goes where) stay in its doc.
+
+### The plan sheet
+
+- **A furnished sheet at scale comes first** *(the user's rule)*: every room, door, stair, window and piece of furniture at its true size, each room measured, shown to the user and reshaped with them before a wall is built. Reference sheets: `scripts/harbor-dorms-plan.mjs`, `scripts/harbor-customs-plan.mjs` (the header lists what the sheet can draw).
+- **Borrowing from a proven classic level is fine:** take its ideas (how its buildings sit, how its floors flow), never its plan as drawn.
+
+### Rooms
+
+- **No room smaller than the room rule** *(the user's call)*: at least 4 m wide and 19 m², and at least 55% of its floor walkable round its furniture; no tiny bathrooms. The numbers live in the plan script (`RULE`), and the sheet marks any room that breaks them.
+- **Every room has a reason** for the building's job; a floor that can't be filled with reasons is shrunk or split, never padded. Each one's loot follows its job, and its value follows its exposure: a room by a side door stays plain.
+
+### Halls and doors
+
+- **Halls are open floor:** no door inside a hall or where two halls meet. A hall that reaches an outside wall ends in an outside door.
+- **Halls loop.** A hall can snake round a room rather than dead-end, and a through room (a records hall, a briefing room) can close the loop on a floor.
+- **A door goes where a route needs it,** never to fill a wall. Too many doors and small rooms is what made Port's floors a maze (features/maps/port-lessons.md).
+
+### Stairs
+
+- **Inside stairs stand in walled stairwells** *(the user's call)*, open at the foot and at the head. **Never a door in front of a stair** *(the user's rule)*.
+- **A stair goes where people arrive:** off the hall or lobby behind the front door or a bridge, rising the way the building reads. Never out in the open mid-floor, and never in a room of its own with nothing else in it.
+- **One open feature stair** in a hall is allowed per building, as its centerpiece.
+
+### Windows
+
+- **A few wide windows, each placed where a view earns it** *(the user's call)*: over a counter, onto an arrival point, into an atrium. Never a wall filled with small panes.
+- **An atrium is walled round** with those windows, not an open balcony, unless the map says otherwise.
+
+### Loot rooms
+
+- **The busy main room is unlocked with two ways in** *(the user's call)*: a high-traffic room is worth more to a map than another key room.
+- **A key room sits one locked door deep, behind an ordinary room,** with no window on its outside walls *(the user's calls)*, so it can't be watched from outside. Its one way in is principle 3's exception.
+- **A container meant to roll richer** (a key room's jewelry case) gets a low `empty` share where it's placed, not a new loot table.
+
+### Wrecked rooms
+
+- **A collapse is a route on purpose:** a fallen floor is a walkable way between floors and a second way into the room below, built from walkable collapse prefabs (`scripts/harbor-collapse-kit.mjs`) and proved with a walk test (`scripts/mapkit/collapse-kit.test.mjs`). It changes who reaches the room below, so weigh that room's loot again. The outside walls stay whole.
+
 ## Numbers that decide what's reachable
 
 From `MOVEMENT` in `packages/shared/src/sim/movement.ts` and design.md. Check the code if these look stale.
