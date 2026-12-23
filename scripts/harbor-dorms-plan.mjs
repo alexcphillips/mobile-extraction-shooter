@@ -50,11 +50,21 @@ const ROOMS = {
   /** Two single all-gender bathrooms side by side: toilet, sink, shower stall each. */
   bath: (W, D) => [P('toilet', W - 0.55, D - 0.75, 0.45, 0.7), P('sink', 0.05, D - 0.5, 0.5, 0.45), P('shower stall', W - 0.95, 0.9, 0.9, 0.9, true)],
   /** A washroom: walled stalls along the outside wall, showers in their own stalls, sinks on a wall. */
-  washroom: (W, D) => [
-    P('stall', 0.1, D - 1.5, 0.95, 1.5, true), P('stall', 1.1, D - 1.5, 0.95, 1.5, true), P('stall', 2.1, D - 1.5, 0.95, 1.5, true),
-    P('shower', W - 1.0, D - 1.0, 0.95, 0.95, true), P('shower', W - 1.0, D - 2.0, 0.95, 0.95, true),
-    P('sinks', W - 0.55, 0.6, 0.5, 1.6),
-  ],
+  // the back wall one row: stalls from the near corner, then single basins in what's left, so no slot is
+  // left over; the showers down the far side wall by the door, facing the open floor; nothing stands in
+  // front of a stall's or a shower's door (a stall run into a shower, a shower across a stall's door, or a
+  // slot too narrow to use reads as a mistake)
+  washroom: (W, D) => {
+    const free = W - 0.2;
+    const stalls = free >= 3 * 0.98 + 0.55 ? 3 : 2;
+    const basins = Math.max(1, Math.floor((free - stalls * 0.98) / 0.55));
+    const spare = (free - stalls * 0.98 - basins * 0.55) / (basins + 1);
+    return [
+      ...Array.from({ length: stalls }, (_, k) => P('stall', 0.1 + k * 0.98, D - 1.5, 0.98, 1.5, true)),
+      ...Array.from({ length: basins }, (_, k) => P('sink', 0.1 + stalls * 0.98 + spare * (k + 1) + k * 0.55, D - 0.45, 0.55, 0.45)),
+      P('shower', W - 1.07, 0.35, 0.97, 0.97, true), P('shower', W - 1.07, 1.37, 0.97, 0.97, true),
+    ];
+  },
   warden: (W, D) => [
     P('desk', W / 2 - 0.7, D - 1.6, 1.4, 0.7), P('chair', W / 2 - 0.22, D - 0.85, 0.45, 0.45),
     P('key board (wall)', W - 0.15, 1.0, 0.1, 1.2), P('filing cabinet', 0.05, D - 0.6, 0.5, 0.55, true), P('filing cabinet', 0.05, D - 1.2, 0.5, 0.55, true),
@@ -280,7 +290,7 @@ const B2 = {
         ),
         R('', 'Stair', '', [14.4, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 3.6, open: true }, { stair: [14.5, 0.2, 18.1, 4.4] }),
         R('2-205', 'flat', 'home, kitchen', [18.2, 0, 25.6, 5], 'flat', { wall: 's', at: 0.4 }),
-        R('', 'Lounge (open to the hall)', 'living-room; seats and low cover', [20.6, 7.4, 25.6, 12.4], 'lounge', { wall: 'w', at: 0.3, w: 4.4, open: true }),
+        R('', 'Lounge (open to the hall)', 'living-room; seats and low cover', [20.6, 7.4, 25.6, 12.4], 'lounge', { wall: 'w', at: 0.1, w: 4.6, open: true }, { opens: [[20.7, 7.3, 25.3, 7.5, 23, 8.2]] }),
         CLOSED('2-204', [13.2, 7.4, 18.2, 12.4], { wall: 'n', at: 0.4, style: 'boarded' }),
         ...wingS(
           [
@@ -361,6 +371,8 @@ export function layoutFloor(b, f) {
     const seeds = entry ? (dw >= 2 ? Array.from({ length: Math.floor(dw / 0.5) + 1 }, (_, k) => pt(at + Math.min(dw, k * 0.5), 0.5)) : [pt(at + dw / 2, 0.5)]) : [];
     const doors = [{ rect: rect(at, -0.1, dw, 0.2), open: r.door.open, style, closed: !entry, inward: seeds[0], seeds }];
     for (const [a, c, d, e, ix, iz] of r.links ?? []) doors.push({ rect: [a, c, d, e], style: 'broken', inward: [ix, iz] });
+    // a second wall opened onto a hall (the corner lounge, open on both its hall sides)
+    for (const [a, c, d, e, ix, iz] of r.opens ?? []) doors.push({ rect: [a, c, d, e], open: true, style: 'open', inward: [ix, iz] });
     // the mess hall's serving door from the kitchen, on its wall toward x0
     if (r.kind === 'mess') doors.push({ rect: [x0 - 0.1, z0 + 1.2, x0 + 0.1, z0 + 2.1], inward: [x0 + 0.5, z0 + 1.65] });
     // the entrance halls' outside door, on the block's face

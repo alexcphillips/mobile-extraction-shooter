@@ -3,18 +3,26 @@
   "map": "harbor",
   "notes": [
     {
-      "id": "note-2d50cb17",
-      "pos": [77, 6.97, 420.97],
-      "from": [78.78, 7.2, 419.53],
-      "text": "lets break these walls down",
+      "id": "note-4c2cbe1e",
+      "pos": [76.8, 2.54, 414.67],
+      "from": [74.06, 3.6, 413.56],
+      "text": "put this room's desk over here instead",
       "author": "Alexander Phillips",
       "date": "2026-12-22"
     },
     {
-      "id": "note-ca319a72",
-      "pos": [84.43, 2.63, 416.93],
-      "from": [88.99, 3.6, 419.53],
-      "text": "red stripe runs through the interior wall?",
+      "id": "note-5336c2cc",
+      "pos": [82.58, 2.04, 407.68],
+      "from": [80.81, 3.6, 409.13],
+      "text": "toolbox hee",
+      "author": "Alexander Phillips",
+      "date": "2026-12-22"
+    },
+    {
+      "id": "note-e5b69db7",
+      "pos": [79.91, 3.11, 412.06],
+      "from": [81.62, 3.6, 412.59],
+      "text": "backwards",
       "author": "Alexander Phillips",
       "date": "2026-12-22"
     }

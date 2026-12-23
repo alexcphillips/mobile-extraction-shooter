@@ -17,6 +17,7 @@ import { mergeCells, shoreFaces, shoreFall, shoreHoles } from './mapkit/shore.mj
 import { floorAt, layClutter, layEdge, layTrees, layUnder } from './mapkit/tree-layout.mjs';
 import { DORM_BLOCKS, dormBlock, dormFootprints, dormRoofTop } from './harbor-dorms.mjs';
 import { dormsExterior } from './harbor-dorms-exterior.mjs';
+import { dormsInterior } from './harbor-dorms-interior.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -215,10 +216,30 @@ function pave(target, inside, tag) {
           }
         }
     }
-  return mergeCells(paved).map(([i0, i1, j0, j1], k) =>
-    box(i0 * cell, j0 * cell, i1 * cell, j1 * cell, target, target + 0.12, C.concrete, { id: `paving-${tag ? tag + '-' : ''}${k + 1}` }),
-  );
+  // cut back to the Dorms' outside walls: the 2 m cells otherwise run up to a meter into their ground floors
+  const pieces = mergeCells(paved).flatMap(([i0, i1, j0, j1]) => DORM_RECTS.reduce((left, cut) => left.flatMap((r) => less(r, cut)), [[i0 * cell, j0 * cell, i1 * cell, j1 * cell]]));
+  return pieces.map(([x0, z0, x1, z1], k) => box(x0, z0, x1, z1, target, target + 0.12, C.concrete, { id: `paving-${tag ? tag + '-' : ''}${k + 1}` }));
 }
+/** `r` less the rect `c`: up to four rects (all [x0, z0, x1, z1]). */
+function less(r, c) {
+  const [x0, z0, x1, z1] = r;
+  if (c[0] >= x1 || c[2] <= x0 || c[1] >= z1 || c[3] <= z0) return [r];
+  const out = [];
+  if (c[1] > z0) out.push([x0, z0, x1, c[1]]);
+  if (c[3] < z1) out.push([x0, c[3], x1, z1]);
+  const [m0, m1] = [Math.max(z0, c[1]), Math.min(z1, c[3])];
+  if (c[0] > x0) out.push([x0, m0, c[0], m1]);
+  if (c[2] < x1) out.push([c[2], m0, x1, m1]);
+  return out.filter(([a, b, d, e]) => d - a > 0.01 && e - b > 0.01);
+}
+/** The Dorms' outlines in the world, out to their walls' outside faces. */
+const DORM_RECTS = (P.dorms ?? []).flatMap(({ block, at: [ax, az], yaw = 0 }) =>
+  dormFootprints(DORM_BLOCKS.find((d) => d.id === block)).map(([x0, z0, x1, z1]) => {
+    const a = (yaw * Math.PI) / 180;
+    const pts = [[x0, z0], [x1, z1]].map(([x, z]) => [ax + x * Math.cos(a) + z * Math.sin(a), az - x * Math.sin(a) + z * Math.cos(a)]);
+    return [Math.min(pts[0][0], pts[1][0]) - 0.1, Math.min(pts[0][1], pts[1][1]) - 0.1, Math.max(pts[0][0], pts[1][0]) + 0.1, Math.max(pts[0][1], pts[1][1]) + 0.1].map(r2);
+  }),
+);
 
 /**
  * A rail tunnel under the ground between two square-ended cuttings, along x on the terrain's
@@ -759,7 +780,7 @@ const map = {
       const b = DORM_BLOCKS.find((d) => d.id === block);
       const bones = dormBlock(b, { pave: 0.12 });
       const outside = dormsExterior(b, bones, { rects: dormFootprints(b), top: dormRoofTop(b), pave: 0.12 });
-      return group(`Dorms block ${block}`, [...bones, ...outside], { pos: [x, r2(groundAt(x, z)), z], ...(yaw && { yaw }) });
+      return group(`Dorms block ${block}`, [...bones, ...outside, ...dormsInterior(b)], { pos: [x, r2(groundAt(x, z)), z], ...(yaw && { yaw }) });
     }),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {

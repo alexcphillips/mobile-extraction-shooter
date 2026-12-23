@@ -1,0 +1,71 @@
+// The Harbor Dorms' plan (scripts/harbor-dorms-plan.mjs): what each room holds has to fit. The interior
+// builder eases small touches apart, so a plan that runs two pieces into each other (a toilet stall into
+// a shower) would otherwise come out as odd slots and nooks instead of failing anywhere.
+import { describe, expect, it } from 'vitest';
+import { BLOCKS, layoutFloor } from '../harbor-dorms-plan.mjs';
+
+const T = 0.1; // half a wall
+const rooms = BLOCKS.flatMap((b) => b.floors.flatMap((f) => layoutFloor(b, f).map((r) => ({ ...r, where: `${b.id} ${f.name} ${r.num || r.name}` }))));
+const wallPiece = (t) => /\(wall\)/.test(t.name);
+
+describe('Harbor Dorms plan', () => {
+  it('no two pieces in a room overlap', () => {
+    const bad = [];
+    for (const r of rooms) {
+      const t = (r.things ?? []).filter((x) => !wallPiece(x));
+      for (let i = 0; i < t.length; i++)
+        for (let j = i + 1; j < t.length; j++) {
+          const [a, c] = [t[i].rect, t[j].rect];
+          const ox = Math.min(a[2], c[2]) - Math.max(a[0], c[0]);
+          const oz = Math.min(a[3], c[3]) - Math.max(a[1], c[1]);
+          if (ox > 0.02 && oz > 0.02) bad.push(`${r.where}: ${t[i].name} × ${t[j].name}`);
+        }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('every piece stands inside its room, off the walls', () => {
+    const bad = [];
+    for (const r of rooms) {
+      const [x0, z0, x1, z1] = r.rect;
+      for (const t of r.things ?? []) {
+        if (wallPiece(t)) continue;
+        const [a, b, c, d] = t.rect;
+        // the plan's rects start at the walls' middle line; more than a wall's half into it is a mistake
+        if (a < x0 - 0.01 || b < z0 - 0.01 || c > x1 + 0.01 || d > z1 + 0.01) bad.push(`${r.where}: ${t.name} outside the room`);
+        else if (a < x0 + T - 0.06 && b < z0 + T - 0.06) bad.push(`${r.where}: ${t.name} in the corner's walls`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});
+
+describe('Harbor Dorms washrooms', () => {
+  // a stall's or shower's door opens onto the floor in front of it: nothing may stand there
+  it("nothing stands across a stall's or a shower's door", () => {
+    const bad = [];
+    for (const r of rooms.filter((x) => x.kind === 'washroom' || x.kind === 'bath')) {
+      const t = r.things ?? [];
+      const [x0, z0, x1, z1] = r.rect;
+      for (const a of t.filter((x) => x.name === 'stall' || x.name === 'shower' || x.name === 'shower stall')) {
+        const [ax0, az0, ax1, az1] = a.rect;
+        // its open side: the side away from the nearest wall
+        const gaps = [ax0 - x0, az0 - z0, x1 - ax1, z1 - az1];
+        const back = gaps.indexOf(Math.min(...gaps));
+        const front = [
+          [ax1, az0, ax1 + 0.6, az1],
+          [ax0, az1, ax1, az1 + 0.6],
+          [ax0 - 0.6, az0, ax0, az1],
+          [ax0, az0 - 0.6, ax1, az0],
+        ][back];
+        for (const b of t) {
+          if (b === a) continue;
+          const [bx0, bz0, bx1, bz1] = b.rect;
+          if (Math.min(front[2], bx1) - Math.max(front[0], bx0) > 0.05 && Math.min(front[3], bz1) - Math.max(front[1], bz0) > 0.05)
+            bad.push(`${r.where}: ${b.name} across a ${a.name}'s door`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});

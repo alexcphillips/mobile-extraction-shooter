@@ -116,30 +116,7 @@ export default terrainPlan({
   // The Dorms' two blocks (scripts/harbor-dorms-plan.mjs): where each plan's corner (0, 0) stands, and its turn.
   // Placed by the user in the editor: both turned 180°, the fronts facing each other across the yard between
   dorms: [{ block: '2', at: [97.5, 428.5], yaw: 180 }, { block: '1', at: [100.5, 391], yaw: 180 }],
-  // the Dorms' furniture kit (scripts/dorm-kit.mjs), one of each on the pad east of block 1 for review
-  props: [
-    { prefab: 'dorm-bed-single', x: 110, z: 398 }, { prefab: 'dorm-bed-double', x: 112.6, z: 398 },
-    { prefab: 'dorm-wardrobe', x: 115.6, z: 397.5 }, { prefab: 'dorm-bookcase', x: 117.4, z: 397.4 },
-    { prefab: 'dorm-bookcase-bare', x: 118.6, z: 397.4 }, { prefab: 'dorm-nightstand', x: 119.9, z: 397.6 },
-    { prefab: 'dorm-bed-single-2', x: 107.4, z: 398 },
-    { prefab: 'dorm-table', x: 110.5, z: 404 }, { prefab: 'dorm-chair', x: 110.4, z: 403.45 }, { prefab: 'dorm-chair', x: 110.65, z: 404.6, yaw: 168 },
-    { prefab: 'dorm-desk', x: 113.2, z: 404 }, { prefab: 'dorm-chair', x: 113.0, z: 404.65, yaw: 180 },
-    { prefab: 'dorm-counter', x: 116.0, z: 404 }, { prefab: 'dorm-counter-sink', x: 117.2, z: 404 },
-    { prefab: 'dorm-front-desk', x: 120.0, z: 404 },
-    { prefab: 'dorm-couch', x: 108.5, z: 411.4 }, { prefab: 'dorm-coffee-table', x: 108.5, z: 412.7 },
-    { prefab: 'dorm-armchair', x: 110.8, z: 411.6, yaw: -20 }, { prefab: 'dorm-tv', x: 112.6, z: 411.6 },
-    { prefab: 'dorm-pool-table', x: 115.4, z: 412 }, { prefab: 'dorm-mess-table', x: 119.6, z: 412 },
-    { prefab: 'dorm-serving-counter', x: 108.6, z: 417 }, { prefab: 'dorm-stool', x: 110.4, z: 417 },
-    { prefab: 'dorm-bench', x: 112.2, z: 417 }, { prefab: 'dorm-range', x: 114.0, z: 417 },
-    { prefab: 'dorm-prep-table', x: 116.1, z: 417 }, { prefab: 'dorm-shelving', x: 118.5, z: 417 },
-    { prefab: 'dorm-mattress-floor', x: 120.8, z: 417 },
-    { prefab: 'dorm-toilet', x: 107.5, z: 422 }, { prefab: 'dorm-sink', x: 108.5, z: 422 },
-    { prefab: 'dorm-shower', x: 110, z: 422 }, { prefab: 'dorm-toilet-stall', x: 111.8, z: 422 },
-    { prefab: 'dorm-sinks', x: 114, z: 422 }, { prefab: 'dorm-washer', x: 116, z: 422 }, { prefab: 'dorm-dryer', x: 116.8, z: 422 },
-    { prefab: 'dorm-boiler', x: 118.6, z: 422 }, { prefab: 'dorm-water-heater', x: 120.2, z: 422 }, { prefab: 'workbench', x: 122.4, z: 422 },
-    { prefab: 'dorm-pipes-wall', x: 108.2, z: 427 }, { prefab: 'dorm-key-board', x: 110.5, z: 427 },
-    { prefab: 'dorm-pigeonholes', x: 112.3, z: 427 }, { prefab: 'dorm-notice-board', x: 114.4, z: 427 }, { prefab: 'dorm-locker', x: 116.2, z: 427 },
-  ],
+  props: [],
   buildings: [
     { id: 'coast-guard-ops', tag: 'CG operations 28x16, 2 fl', n: 'M1', kind: 'draw', rect: [72, 52, 100, 68], h: 7.5, name: 'Coast guard operations: 28x16, 2 floors (radar and radio room, watch office)' },
     { id: 'coast-guard-crew', tag: 'CG crew block 26x12, 2 fl', n: 'M1', kind: 'draw', rect: [110, 52, 136, 64], h: 7, name: 'Coast guard crew block: 26x12, 2 floors (mess, bunks, first aid)' },

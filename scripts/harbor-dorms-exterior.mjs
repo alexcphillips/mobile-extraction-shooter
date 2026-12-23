@@ -90,12 +90,29 @@ export function dormsExterior(b, nodes, { rects, top, pave = 0 }) {
     return i0 && !i1 ? 1 : i1 && !i0 ? -1 : 0;
   };
   // a skin on a wall's outer face over [a, b] and [y0, y1], `p` deep
+  // split where the outside changes along the wall: a wall line can run on past the outline's corner
+  // as an inside wall (the L's inner corner), and only its outer stretch gets a skin
   const skin = (w, a, b, y0, y1, p, col) => {
-    const s = side(w, (a + b) / 2);
-    if (!s) return;
-    const f = w.c + s * (w.t / 2);
-    const [n0, n1] = s > 0 ? [f, f + p] : [f - p, f];
-    put(w.alongZ ? drawn(n0, a, n1, b, y0, y1, col) : drawn(a, n0, b, n1, y0, y1, col));
+    const STEP = 0.05;
+    const runs = [];
+    for (let x = a; x < b - 1e-6; x += STEP) {
+      const e = Math.min(b, x + STEP);
+      const s = side(w, (x + e) / 2);
+      const last = runs[runs.length - 1];
+      if (last && last.s === s) last.b = e;
+      else runs.push({ a: x, b: e, s });
+    }
+    // a short blank run (the probe lands past the outline right at a corner) joins its neighbor
+    runs.forEach((r, i) => {
+      if (r.s || r.b - r.a > 0.3) return;
+      r.s = (runs[i - 1] ?? runs[i + 1])?.s ?? 0;
+    });
+    for (const r of runs) {
+      if (!r.s || r.b - r.a < 0.05) continue;
+      const f = w.c + r.s * (w.t / 2);
+      const [n0, n1] = r.s > 0 ? [f, f + p] : [f - p, f];
+      put(w.alongZ ? drawn(n0, r.a, n1, r.b, y0, y1, col) : drawn(r.a, n0, r.b, n1, y0, y1, col));
+    }
   };
 
   for (const w of walls) {
