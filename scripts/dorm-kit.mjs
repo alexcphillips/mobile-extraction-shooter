@@ -168,7 +168,7 @@ function wardrobe() {
   ]);
 }
 
-/** The wardrobe searched: both doors swung wide (the mirror with them), the drawer pulled out, its dark inside, a rail with two coats, a shelf with a folded stack. */
+/** The wardrobe searched: both doors left ajar (the mirror with them), the drawer pulled out, its dark inside, a rail with two coats, a shelf with a folded stack. */
 function wardrobeOpen() {
   const { W, D } = WD;
   const z = D / 2;
@@ -197,7 +197,7 @@ function wardrobeOpen() {
   // the doors, swung about their hinges at the outer front edges, past square
   for (const sx of [-1, 1]) {
     const hx = sx * (W / 2), hz = z;
-    const dx = sx * 0.34, dz = 0.94; // open direction, outward and a little back
+    const dx = sx * 0.906, dz = 0.423; // ajar, about 25° open: searched, not in the way of a look across the room
     const yaw = r3((Math.atan2(-dz, dx) * 180) / Math.PI); // the door's local x along the open direction
     const c = 0.2675 - 0.01; // its hinge edge a centimeter into the side
     const [cx, cz] = [hx + dx * c, hz + dz * c];
@@ -388,7 +388,8 @@ const FABRIC = { fabric: '#7b5a47', 'fabric-dark': '#5e4537', leg: '#2f302d' };
  */
 function upholstered(W, D, n, armW) {
   const half = W / 2, inner = half - armW;
-  const parts = [box(0, 0.1, 0, W, 0.28, D, 'fabric-dark')]; // base: collides
+  // base: collides up to the seat, past a step up (0.45 m), so nobody walks up seat, arm and back like stairs
+  const parts = [box(0, 0.1, 0, W - 0.02, 0.38, D - 0.02, 'fabric-dark')]; // a centimeter in from the arms' faces
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push(box(sx * (half - 0.08), 0, sz * (D / 2 - 0.06), 0.05, 0.1, 0.05, 'leg', drawn)); // legs
   for (const sx of [-1, 1]) parts.push(box(sx * (half - armW / 2), 0.38, 0, armW, 0.24, D, 'fabric', { bulge: [0, 0, 0, 0.03, 0, 0] })); // arms
   parts.push(box(0, 0.38, -(D / 2 - 0.09), 2 * inner, 0.52, 0.18, 'fabric-dark', { bulge: [0, 0, 0, 0.03, 0, 0] })); // back frame: collides
@@ -812,7 +813,7 @@ function lockerOpen() {
   ];
   for (const sx of [-1, 1]) {
     const [hx, hz] = [sx * (W / 2), z];
-    const [dx, dz] = [sx * 0.34, 0.94];
+    const [dx, dz] = [sx * 0.906, 0.423]; // ajar, about 25°
     const yaw = r3((Math.atan2(-dz, dx) * 180) / Math.PI);
     const c = 0.1175 - 0.01;
     n.push(box(hx + dx * c, 0.12, hz + dz * c, 0.235, 1.66, 0.012, 'door', { ...drawn, yaw }));

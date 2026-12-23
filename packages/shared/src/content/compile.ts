@@ -1344,7 +1344,7 @@ class Compiler {
         if (node.type === 'ramp') out.shapes.push(wedgeOf(ramp, color));
         else {
           out.shapes.push(...stairSteps(ramp, n, color, open));
-          if (open) out.shapes.push(stairSoffit(ramp, open, color));
+          if (open) out.shapes.push(stairSoffit(ramp, open, color, n));
           if (node.sides) out.shapes.push(...stairSides(ramp, node.sides, color));
         }
         return;
@@ -1901,7 +1901,9 @@ function wedgeOf(ramp: RampDef, color: number): Shape {
 /**
  * Steps drawn over a ramp: each step's top is at the ramp's height halfway along it. Open
  * underneath (`open`, the slab's thickness), each reaches down only to the soffit under its
- * back edge, where the soffit (stairSoffit) takes over.
+ * back edge, where the soffit (stairSoffit) takes over, but never short of the step below's
+ * top: a thin slab would otherwise leave a strip of each riser open, the soffit's top showing
+ * through it (and baked bright, being buried everywhere else).
  */
 function stairSteps(ramp: RampDef, n: number, color: number, open = 0): Shape[] {
   const depth = (2 * ramp.hz) / n;
@@ -1911,8 +1913,9 @@ function stairSteps(ramp: RampDef, n: number, color: number, open = 0): Shape[] 
   return Array.from({ length: n }, (_, i) => {
     const lz = -ramp.hz + (i + 0.5) * depth;
     const top = ramp.low + ((i + 0.5) / n) * rise;
+    const below = i ? ramp.low + ((i - 0.5) / n) * rise : ramp.bottom; // the step below's top
     const bottom = open
-      ? Math.max(ramp.bottom, ramp.low + ((i + 1) / n) * rise - open)
+      ? Math.max(ramp.bottom, Math.min(below, ramp.low + ((i + 1) / n) * rise - open))
       : ramp.bottom;
     return {
       kind: 'box',
@@ -1960,13 +1963,16 @@ function stairSlab(ramp: RampDef, open: number): BoxDef {
 
 /**
  * Open stairs' soffit: a slab tilted along the flight, its underside on the plane `open`
- * below the steps' line, from where that plane leaves the floor to the top. Its ends are
+ * below the steps' line and its top half a riser below it, under every tread, from where that plane leaves the floor to the top. Its ends are
  * square to the slope; the top end is drawn short so it doesn't poke out past the landing.
  */
-function stairSoffit(ramp: RampDef, open: number, color: number): Shape {
+function stairSoffit(ramp: RampDef, open: number, color: number, n: number): Shape {
   const { from, k } = soffitStart(ramp, open);
   const angle = Math.atan(k);
-  const thick = open * Math.cos(angle);
+  // its top half a riser under the steps' line, the lowest any tread comes to: on the line
+  // itself it would rise through the back half of every tread, a sliver at each riser's foot
+  const half = (ramp.high - ramp.low) / n / 2;
+  const thick = (open - half) * Math.cos(angle);
   const to = ramp.hz - thick * Math.sin(angle);
   const mid = (from + to) / 2;
   const line = ramp.low + (mid + ramp.hz) * k; // the steps' line over the middle
@@ -1975,7 +1981,7 @@ function stairSoffit(ramp: RampDef, open: number, color: number): Shape {
   return {
     kind: 'box',
     x: ramp.x + mid * s,
-    y: line - open / 2,
+    y: line - (open + half) / 2,
     z: ramp.z + mid * c,
     yaw: ramp.yaw,
     pitch: -angle,

@@ -33,7 +33,7 @@ const BED = {
   ],
   messy: (W, D) => [
     P('mattress (floor)', 0.3, D - 2.2, 0.9, 2.0),
-    P('boxes', W - 0.9, D - 0.8, 0.8, 0.7),
+    P('table', W - 0.9, D - 0.7, 0.8, 0.6), // the squatter's table, the camp chair by it
     P('camp chair', W - 1.6, D - 1.9, 0.55, 0.55),
     P('wardrobe', W - 0.65, 0.9, 0.6, 1.1, true),
   ],
@@ -48,7 +48,7 @@ const BED = {
 
 const ROOMS = {
   /** Two single all-gender bathrooms side by side: toilet, sink, shower stall each. */
-  bath: (W, D) => [P('toilet', W - 0.55, D - 0.75, 0.45, 0.7), P('sink', 0.05, D - 0.5, 0.5, 0.45), P('shower stall', W - 0.95, 0.9, 0.9, 0.9, true)],
+  bath: (W, D) => [P('toilet', W - 0.55, D - 0.75, 0.45, 0.7), P('sink', 0.05, D - 0.5, 0.5, 0.45), P('shower stall', W - 0.95, 1.5, 0.9, 0.9, true)],
   /** A washroom: walled stalls along the outside wall, showers in their own stalls, sinks on a wall. */
   // the back wall one row: stalls from the near corner, then single basins in what's left, so no slot is
   // left over; the showers down the far side wall by the door, facing the open floor; nothing stands in
@@ -57,11 +57,22 @@ const ROOMS = {
   washroom: (W, D) => {
     const free = W - 0.2;
     const stalls = free >= 3 * 0.98 + 0.55 ? 3 : 2;
-    const basins = Math.max(1, Math.floor((free - stalls * 0.98) / 0.55));
-    const spare = (free - stalls * 0.98 - basins * 0.55) / (basins + 1);
+    // basins share the back wall only with room round each; else they line the side wall across
+    // from the showers, between the door's swing and the stalls' doors (never squeezed in a corner)
+    const left = free - stalls * 0.98;
+    const back = Math.floor((left - 0.3) / 0.85);
+    const spare = (left - back * 0.55) / (back + 1);
+    const basins = back > 0
+      ? Array.from({ length: back }, (_, k) => P('sink', 0.1 + stalls * 0.98 + spare * (k + 1) + k * 0.55, D - 0.45, 0.55, 0.45))
+      : (() => {
+          // between the door's swing (to 1.5 m in) and the floor kept in front of the stalls (0.6 m)
+          const span = D - 1.5 - 0.6 - 1.5;
+          const n = Math.max(1, Math.min(2, Math.floor((span + 0.07) / 0.62)));
+          return Array.from({ length: n }, (_, k) => P('sink', 0.05, 1.5 + (n > 1 ? (k * (span - 0.55)) / (n - 1) : 0), 0.45, 0.55));
+        })();
     return [
       ...Array.from({ length: stalls }, (_, k) => P('stall', 0.1 + k * 0.98, D - 1.5, 0.98, 1.5, true)),
-      ...Array.from({ length: basins }, (_, k) => P('sink', 0.1 + stalls * 0.98 + spare * (k + 1) + k * 0.55, D - 0.45, 0.55, 0.45)),
+      ...basins,
       P('shower', W - 1.07, 0.35, 0.97, 0.97, true), P('shower', W - 1.07, 1.37, 0.97, 0.97, true),
     ];
   },
@@ -96,7 +107,7 @@ const ROOMS = {
   ],
   /** A bay that fits the stair like a glove: open to the hall, nothing else in it. */
   stairwell: () => [],
-  landing: (W, D) => [P('couch', W - 0.95, D - 2.3, 0.9, 1.9), P('boxes', W - 0.85, 0.8, 0.75, 0.6)],
+  landing: (W, D) => [P('couch', W - 0.95, D - 2.3, 0.9, 1.9)],
   common: (W, D) => [
     P('prep table (steel)', 0.05, D - 0.7, 1.8, 0.65), P('range', 1.95, D - 0.7, 0.8, 0.65), P('prep table (steel)', 2.85, D - 0.7, 1.4, 0.65),
     P('fridge', 0.05, D - 2.0, 0.7, 0.7, true), P('fridge', 0.05, D - 2.75, 0.7, 0.7, true),
@@ -107,7 +118,8 @@ const ROOMS = {
     P('prep table (steel)', 0.05, D - 0.7, 1.8, 0.65), P('range', 1.95, D - 0.7, 1.0, 0.65), P('prep table (steel)', 3.05, D - 0.7, 1.3, 0.65),
     P('fridge', W - 0.75, 0.9, 0.7, 0.7, true), P('fridge', W - 0.75, 1.65, 0.7, 0.7, true),
   ],
-  pantry: (W, D) => [P('shelving', 0.05, 0.9, 0.5, D - 1.0, true), P('shelving', W - 0.55, 0.9, 0.5, D - 1.0, true), P('sacks', 1.4, D - 0.7, 1.4, 0.6)],
+  // shelving clear of the door's swing, so the door open still leaves the way in
+  pantry: (W, D) => [P('shelving', 0.05, 1.9, 0.5, D - 2.0, true), P('shelving', W - 0.55, 1.9, 0.5, D - 2.0, true), P('shelving', 1.2, D - 0.55, W - 2.4, 0.5, true)],
   mess: (W, D) => [
     // long tables with benches, across the room, as many as fit with 1.8 m between
     ...Array.from({ length: Math.floor((W - 1.4) / 3.4) }, (_, k) => P('long table + benches', 1.9 + k * 3.4, 1.2, 1.4, 2.6)),
@@ -116,15 +128,16 @@ const ROOMS = {
   rec: (W, D) => [P('pool table', 1.2, 1.4, 1.4, 2.5), ...(D >= 6 ? [P('couch', W - 0.95, 1.2, 0.9, 2.0), P('couch', W - 3.1, D - 0.95, 2.0, 0.9)] : [P('bench', W - 0.6, 1.0, 0.45, 1.6)]), P('TV', W - 0.45, D - 2.2, 0.4, 1.0)],
   tv: (W, D) => [P('couch', 0.3, D - 0.95, 2.0, 0.9), P('armchair', W - 1.0, D - 2.2, 0.8, 0.8), P('TV', 1.0, 1.4, 1.0, 0.4), P('coffee table', 1.0, D - 2.0, 1.0, 0.6)],
   utility: (W, D) => [P('boiler', 0.1, D - 1.3, 1.2, 1.2, true), P('water heater', 1.5, D - 0.8, 0.7, 0.7, true), P('pipework (wall)', 0.05, 0.9, 0.2, 2.0), P('workbench', W - 0.75, D - 2.0, 0.7, 1.6), P('tool rack (wall)', W - 0.15, 0.9, 0.1, 1.0)],
-  linen: (W, D) => [P('shelving', 0.05, 0.9, 0.5, D - 1.0, true), P('shelving', W - 0.55, 0.9, 0.5, D - 1.0, true), P('linen cart', 1.6, D - 1.4, 0.7, 1.1)],
+  linen: (W, D) => [P('shelving', 0.05, 1.9, 0.5, D - 2.0, true), P('shelving', W - 0.55, 1.9, 0.5, D - 2.0, true), P('shelving', 1.2, D - 0.55, W - 2.4, 0.5, true)],
   /** A flat of two bays, open inside: sleeping at one end, living and a kitchenette at the other. */
   flat: (W, D) => [
-    P('double bed', 0.05, D - 2.05, 1.4, 2.0), P('nightstand', 1.5, D - 0.5, 0.45, 0.45), P('wardrobe', 0.05, 0.9, 0.6, 1.2, true),
+    P('double bed', 0.05, D - 2.05, 1.4, 2.0), P('nightstand', 1.5, D - 0.5, 0.45, 0.45), // the wardrobe out of the door's swing: on the back wall, or in a small flat on the far side wall
+    W >= 5.7 ? P('wardrobe', 2.0, D - 0.65, 1.2, 0.6, true) : P('wardrobe', W - 0.65, 1.5, 0.6, 1.2, true),
     P('kitchenette', W - 2.45, D - 0.65, 2.4, 0.6), P('fridge', W - 0.7, D - 1.35, 0.65, 0.65, true),
     ...(W >= 8 ? [P('table + 2 chairs', W - 2.4, 1.2, 1.0, 1.2)] : []), ...(W * D >= 30 ? [P('couch', W / 2 - 0.2, 0.9, 0.9, 1.9)] : []),
   ],
   supervisor: (W, D) => [
-    P('bed', 0.05, D - 2.05, 1.4, 2.0), P('wardrobe', 0.05, 0.9, 0.6, 1.2, true),
+    P('bed', 0.05, D - 2.05, 1.4, 2.0), P('wardrobe', 1.55, D - 0.65, 1.2, 0.6, true),
     P('desk', W - 2.2, D - 0.75, 1.6, 0.7), P('chair', W - 1.6, D - 1.3, 0.45, 0.45),
     P('safe', W - 0.6, 0.9, 0.55, 0.55, true), P('bookcase', W - 0.45, 1.6, 0.4, 1.2, true),
     P('armchair', W / 2 - 0.4, 1.0, 0.8, 0.8), P('side table', W / 2 + 0.5, 1.15, 0.5, 0.5),
@@ -264,10 +277,10 @@ const B2 = {
         ...wingS(
           [
             ['2-102', 'double', 'worker-locker ×2', 12.4, 16.8, 'bed:double', 0.4],
-            ['', 'Boiler room', 'toolbox, hand tools', 16.8, 21.2, 'utility', 3.1],
+            ['', 'Boiler room', 'toolbox, hand tools', 16.8, 21.2, 'utility', 3.1, { add: [['toolbox', [14.64, 20.82, 15.2, 21.08]]] }],
           ],
           [
-            ['2-103', 'single', 'bedside', 12.4, 16.8, 'bed:single', 3.1],
+            ['2-103', 'single', 'bedside', 12.4, 16.8, 'bed:single', 3.1, { place: { desk: [20.7, 13.2, 21.3, 14.4], chair: [21.36, 13.58, 21.81, 14.03] } }],
             ['2-104', '', '', 16.8, 21.2, 'closed', 0.4, { door: { style: 'barricaded' } }],
           ],
         ),
@@ -280,7 +293,7 @@ const B2 = {
         ...wingW(
           [
             ['', "Men's washroom", '', 0, 4.4, 'washroom', 3.0],
-            ['2-201', 'single', 'bedside', 4.4, 10, 'bed:single', 0.4],
+            ['2-201', 'single', 'bedside', 4.4, 10, 'bed:single', 0.4, { place: { desk: [9.35, 3.2, 9.95, 4.4], chair: [8.8, 3.58, 9.25, 4.03] } }],
             ['2-202', 'double', 'worker-locker ×2', 10, 14.4, 'bed:double', 3.1],
           ],
           [
@@ -361,6 +374,14 @@ export function layoutFloor(b, f) {
     const make = r.kind.startsWith('bed:') ? BED[r.kind.slice(4)] : ROOMS[r.kind];
     const mirror = at + dw / 2 > W / 2 && r.kind !== 'bath';
     const things = r.closed ? [] : (make ? make(W, D) : []).map((p) => ({ name: p.name, rect: rect(mirror ? W - p.u - p.w : p.u, p.v, p.w, p.d), tall: p.tall }));
+    // a room's own changes to its template, in block meters (the user's notes): `place` moves the first
+    // piece of a name, `add` adds pieces
+    for (const [name, at] of Object.entries(r.place ?? {})) {
+      const t = things.find((x) => x.name === name);
+      if (!t) throw new Error(`${r.num || r.name}: no ${name} to move`);
+      t.rect = at;
+    }
+    for (const [name, at, tall = false] of r.add ?? []) things.push({ name, rect: at, tall });
     // a door's look: each closed room names its own (boarded, barricaded or chained; this pick by number is a fallback); squatted
     // rooms have lost their door; a room may be boarded from the hall and entered another way
     const LOOKS = ['boarded', 'barricaded', 'chained'];

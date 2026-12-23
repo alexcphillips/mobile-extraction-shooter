@@ -40,6 +40,35 @@ describe('Harbor Dorms plan', () => {
   });
 });
 
+describe('Harbor Dorms doors', () => {
+  // a room's door swings in over a square its own width, and the way in runs past the open leaf:
+  // nothing may stand there (the user's note: the pantry's shelving left no way past its open door)
+  it("nothing stands in a door's swing or the way past it", () => {
+    const bad = [];
+    for (const r of rooms) {
+      for (const d of r.doors ?? []) {
+        if (d.style !== 'door' || !d.inward) continue;
+        const [dx0, dz0, dx1, dz1] = d.rect;
+        const alongX = dx1 - dx0 > dz1 - dz0;
+        const w = alongX ? dx1 - dx0 : dz1 - dz0;
+        const reach = w + 0.5;
+        const [mx, mz] = [(dx0 + dx1) / 2, (dz0 + dz1) / 2];
+        const zone = alongX
+          ? [dx0 - 0.1, d.inward[1] > mz ? mz : mz - reach, dx1 + 0.1, d.inward[1] > mz ? mz + reach : mz]
+          : [d.inward[0] > mx ? mx : mx - reach, dz0 - 0.1, d.inward[0] > mx ? mx + reach : mx, dz1 + 0.1];
+        for (const t of r.things ?? []) {
+          if (wallPiece(t)) continue;
+          const c = t.rect;
+          const ox = Math.min(zone[2], c[2]) - Math.max(zone[0], c[0]);
+          const oz = Math.min(zone[3], c[3]) - Math.max(zone[1], c[1]);
+          if (ox > 0.02 && oz > 0.02) bad.push(`${r.where}: ${t.name} in its door's way`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});
+
 describe('Harbor Dorms washrooms', () => {
   // a stall's or shower's door opens onto the floor in front of it: nothing may stand there
   it("nothing stands across a stall's or a shower's door", () => {

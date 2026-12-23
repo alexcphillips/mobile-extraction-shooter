@@ -667,6 +667,28 @@ describe('compileMap', () => {
     expect(m.shapes).toHaveLength(13);
   });
 
+  it("leaves no strip of an open stair's risers open, however thin its slab", () => {
+    // 8 steps of 0.375 m: a 0.3 m slab is under 1.5 risers, where the gap used to show
+    const m = compileMap(
+      map([{ type: 'stairs', pos: [0, 0, 0], size: [2, 3, 6], color: '#ffffff', thickness: 0.3, steps: 8 }]),
+      prefabs(),
+    );
+    type Box = { y: number; z: number; hy: number; hz: number };
+    const steps = m.shapes.slice(0, 8) as unknown as Box[];
+    for (let i = 1; i < steps.length; i++) {
+      const [a, b] = [steps[i - 1]!, steps[i]!];
+      expect(b.y - b.hy).toBeLessThanOrEqual(a.y + a.hy + 1e-9);
+    }
+    // the soffit's top stays under every tread, so no sliver of it shows at a riser's foot
+    const soffit = m.shapes[8] as unknown as Box;
+    const k = 3 / 6;
+    const topAt = (z: number) => soffit.y + soffit.hy / Math.cos(Math.atan(k)) + k * (z - soffit.z);
+    steps.forEach((s, i) => {
+      const back = s.z + s.hz;
+      if (back > soffit.z - soffit.hz && back <= 3) expect(topAt(back - 1e-6)).toBeLessThanOrEqual(s.y + s.hy + 1e-9);
+    });
+  });
+
   it('produces a world the simulation can stand on', () => {
     const m = compileMap(
       map([{ type: 'prefab', prefab: 'crate', pos: [-1, 0, 0] }]),

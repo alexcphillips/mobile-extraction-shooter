@@ -191,14 +191,22 @@ function lay(thing, r, v) {
     }
     case 'table':
       return [piece('dorm-table', rect, room)];
-    case 'locker':
-      return [piece('dorm-locker', rect, room)];
+    case 'locker': {
+      // lockers side by side face the same way: their backs to the wall they stand along together
+      const mate = r.things.find((t) => t !== thing && t.name === 'locker' && Math.hypot(...mid(t.rect).map((q, i) => q - mid(rect)[i])) < 0.8);
+      if (!mate) return [piece('dorm-locker', rect, room)];
+      const alongZ = Math.abs(mid(mate.rect)[1] - mid(rect)[1]) > Math.abs(mid(mate.rect)[0] - mid(rect)[0]);
+      const sides = TURNS.filter((t) => (alongZ ? t.back[0] !== 0 : t.back[1] !== 0));
+      const yaw = sides.sort((p, q) => gapTo(rect, room, p.back) - gapTo(rect, room, q.back))[0].yaw;
+      return [piece('dorm-locker', rect, room, { yaw })];
+    }
+    case 'toolbox':
+      // searchable like every toolbox (the user's rule: lootable all or nothing); the plan names hand tools
+      return [{ ...piece('toolbox', rect, room), loot: { container: 'toolbox', mix: { tables: { 'hand-tools': 1 }, empty: 0.25 } } }];
     case 'bookcase':
       return [piece(v % 2 ? 'dorm-bookcase-bare' : 'dorm-bookcase', rect, room)];
     case 'mattress (floor)':
       return [piece('dorm-mattress-floor', rect, room)];
-    case 'boxes':
-      return [piece('cardboard-bale', rect, room)];
     case 'front desk':
       return [piece('dorm-front-desk', rect, room)];
     case 'key board (wall)':
@@ -288,6 +296,9 @@ function lay(thing, r, v) {
  * off its neighbors: a piece poking into a wall slides back out; two touching or overlapping a
  * little (a pair of lockers side by side) are eased apart.
  */
+// pieces built to stand in a row touching (toilet stalls share their side panels): never eased apart
+const ROWS = new Set(['dorm-toilet-stall']);
+
 function settle(laid, room) {
   const lo = [room[0] + T + 0.01, room[1] + T + 0.01], hi = [room[2] - T - 0.01, room[3] - T - 0.01];
   const clamp = (p) => {
@@ -306,6 +317,7 @@ function settle(laid, room) {
         const ox = Math.min(P[2], Q[2]) - Math.max(P[0], Q[0]);
         const oz = Math.min(P[3], Q[3]) - Math.max(P[1], Q[1]);
         if (ox < -0.01 || oz < -0.01 || Math.min(ox, oz) > 0.3) continue; // apart, or one meant to stand by the other
+        if (p.id === q.id && ROWS.has(p.id) && Math.min(ox, oz) < 0.005) continue; // a row that shares its partitions: no gap between
         const gap = Math.min(ox, oz) + 0.015;
         const along = ox < oz ? 0 : 1;
         const s = Math.sign((along ? q.z - p.z : q.x - p.x) || 1);

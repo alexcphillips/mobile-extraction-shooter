@@ -17,7 +17,8 @@
 //   wall, a landing at each upper floor's door and a half landing between.
 // Not yet: rails, furniture, the outside dressing, loot, the locked flats' locks.
 import { BLOCKS, layoutFloor } from './harbor-dorms-plan.mjs';
-import { along, box, r2, r3 } from './mapkit/nodes.mjs';
+import { paint } from './mapkit/lettering.mjs';
+import { along, box, drawn, r2, r3 } from './mapkit/nodes.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 
 export const STOREY = 3.6; // floor to floor
@@ -38,6 +39,8 @@ const LOOK = {
   plank: '#8a7458', // boards nailed over a door
   plate: '#5f5a52', // a steel sheet bolted over a door
   chain: '#3c3d3c',
+  plate: '#3f6b6a', // the room numbers' plate, the canopies' teal
+  plateNumber: '#e8e2d2',
   boardedBack: '#2b2a27',
   trimSill: '#4b4741',
 };
@@ -83,8 +86,8 @@ function stairU(id, hw, depth, storeys) {
     const top = f === storeys - 2 ? y + STOREY + 1.0 : y + STOREY;
     n.push(ided(`${id}-${f + 1}-divider`, box(-0.075, zf, 0.075, zf + FLIGHT.run, y, top, LOOK.inside)));
   }
-  // closed under the first flight back (nothing to walk into under the stair)
-  n.push(ided(`${id}-under`, box(0.075, zf - 0.1, hw, zf, 0, FLIGHT.rise, LOOK.inside)));
+  // closed under the first flight back, up to the slab: nothing to walk into or see into under the stair
+  n.push(ided(`${id}-under`, box(0.075, zf - 0.1, hw, zf, 0, CEIL, LOOK.inside)));
   // the top floor's guard: the first flight's well, at the bay's front
   const yt = (storeys - 1) * STOREY;
   n.push(ided(`${id}-guard`, box(-hw, zf - 0.1, -0.075, zf, yt, yt + CEIL, LOOK.inside)));
@@ -281,12 +284,41 @@ function boardedWindow(tag, axis, c, out, at, w, y, h) {
   for (const u of [-(w / 2 + 0.04), w / 2 + 0.04]) part(u, y - 0.04, 0.02, 0.08, h + 0.08, 0.04, LOOK.wood); // jambs
   part(0, y + h - 0.02, 0.02, w + 0.16, 0.06, 0.04, LOOK.wood); // head
   part(0, y - 0.08, 0.05, w + 0.2, 0.08, 0.1, LOOK.trimSill); // sill
-  const n = Math.max(2, Math.round(h / 0.4));
+  // planks nailed close, with thin dark gaps; each sits a little proud of the last so none share a face
+  const n = Math.max(4, Math.round(h / 0.19));
   for (let i = 0; i < n; i++) {
-    const py = y + 0.12 + (i * (h - 0.3)) / Math.max(1, n - 1);
-    part((i % 2 ? -0.03 : 0.04), py, 0.05, w + 0.24, 0.14, 0.025, LOOK.plank, [6, -4, 8, -7][i % 4]);
+    const py = y + 0.02 + (i * (h - 0.18)) / (n - 1);
+    part([0.04, -0.03, 0.02, -0.05, 0.05][i % 5], py, 0.05 + (i % 2) * 0.012, w + [0.24, 0.3, 0.2, 0.28][i % 4], 0.15, 0.022, LOOK.plank, [3, -2, 4, -3, 2][i % 5]);
   }
+  // a brace nailed corner to corner across them
+  const spin = (Math.atan2(h - 0.2, w) * 180) / Math.PI;
+  part(0, y + h / 2 - 0.07, 0.095, Math.hypot(w, h - 0.2) + 0.1, 0.14, 0.024, LOOK.plank, spin);
   return parts;
+}
+
+/**
+ * A room's number on a plate on the hall face of its door's wall, as Port's dorms had: beside the
+ * door at eye height on the side the wall leaves room, or over the door where it doesn't. Drawn.
+ */
+function numberPlate(tag, num, o, side, at, y) {
+  const f = o.c + side * (T + 0.002);
+  const face = [f, f + side * 0.02].sort((p, q) => p - q);
+  const h = 0.2;
+  const out = paint(num, {
+    at: o.axis === 'x' ? [at, y + 0.04, face[side > 0 ? 1 : 0]] : [face[side > 0 ? 1 : 0], y + 0.04, at],
+    out: o.axis === 'x' ? [0, side] : [side, 0],
+    cell: 0.024,
+    color: LOOK.plateNumber,
+    depth: 0.008,
+    off: 0.002, // on the plate's face, not floating off it
+    fine: true,
+  });
+  // the plate as wide as its number, and a margin each side
+  const k = o.axis === 'x' ? 0 : 2;
+  const lo = Math.min(...out.map((n) => n.pos[k] - n.size[k] / 2)), hi = Math.max(...out.map((n) => n.pos[k] + n.size[k] / 2));
+  const w = (hi - lo) / 2 + 0.07, mid = (lo + hi) / 2;
+  const rect = o.axis === 'x' ? [mid - w, face[0], mid + w, face[1]] : [face[0], mid - w, face[1], mid + w];
+  return [{ id: tag, ...drawn(...rect, y, y + h, LOOK.plate) }, ...out.map((n, i) => ({ id: `${tag}-${i + 1}`, ...n }))];
 }
 
 /** One block's bones, in its plan frame. */
@@ -368,6 +400,23 @@ export function dormBlock(b, { pave = 0 } = {}) {
     for (const e of ends) add({ ...e.o, w: 1.2, y: yb, h: 2.2, door: { color: LOOK.steel, name: `Dorms ${b.id} hall end` } });
     // a hall end with no stair: a door on the ground floor only
     if (k === 0) for (const r of b.groundDoors ?? []) add({ ...lineOf(r), w: 1.2, y: yb, h: 2.2, door: { color: LOOK.steel, name: `Dorms ${b.id} side door` } });
+    // each numbered room's plate by its door, on the hall side
+    for (const r of laid) {
+      if (!r.num || r.kind === 'stairwell') continue;
+      const d = r.doors[0];
+      if (d.outside) continue;
+      const o = lineOf(d.rect);
+      const rc = o.axis === 'x' ? (r.rect[1] + r.rect[3]) / 2 : (r.rect[0] + r.rect[2]) / 2;
+      const side = Math.sign(o.c - rc);
+      const [lo, hi] = o.axis === 'x' ? [r.rect[0], r.rect[2]] : [r.rect[1], r.rect[3]];
+      const half = Math.max(o.w, d.closed ? 0.9 : o.w) / 2;
+      const clear = (at) =>
+        at - 0.36 > lo + T &&
+        at + 0.36 < hi - T &&
+        openings.every((p) => p.axis !== o.axis || Math.abs(p.c - o.c) > 1e-6 || p.y < yb || p.y >= yt || Math.abs(p.at - at) > p.w / 2 + 0.38);
+      const at = [o.at + half + 0.45, o.at - half - 0.45].find(clear);
+      n.push(...numberPlate(`${id}-${k + 1}-${r.num}-plate`, r.num, o, side, at ?? o.at, at === undefined ? yb + 2.3 : yb + 1.5));
+    }
 
     // Windows: each room's outside walls, one in the widest stretch its openings leave
     for (const r of laid) {
