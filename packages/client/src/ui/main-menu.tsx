@@ -574,7 +574,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
                 reopen(
                   r,
                   startPage,
-                  `Listed ${name}${count > 1 ? ` ×${count}` : ''} for ${formatMoney(price)} each.`,
+                  `Listed ${name}${count > 1 ? ` ×${count}` : ''} for ${formatMoney(price)}${count > 1 ? ' each' : ''}.`,
                 ),
               refused(`${name} wasn't listed`),
             );
@@ -775,7 +775,7 @@ function Menu({ opts, onRaid }: { opts: MenuOptions; onRaid: (c: MenuChoice) => 
                 reopen(
                   r,
                   on,
-                  `Listed ${name}${count > 1 ? ` ×${count}` : ''} for ${formatMoney(price)} each.`,
+                  `Listed ${name}${count > 1 ? ` ×${count}` : ''} for ${formatMoney(price)}${count > 1 ? ' each' : ''}.`,
                 ),
               refused(`${name} wasn't listed`),
             );
