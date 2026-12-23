@@ -1,12 +1,12 @@
 # Calder
 
-A smaller map beside Port, not below it: a few blocks of a city's business district that the army fenced off as an evacuation point, then left with its supplies still inside. It must be quick to learn (its streets known after a few raids), hold five parties, and give each place its own kind of loot, so where you go depends on what you're after.
+A small map that sets the bar on its own: a few blocks of a city's business district that the army fenced off as an evacuation point, then left with its supplies still inside. It must be quick to learn (its streets known after a few raids), hold five parties, and give each place its own kind of loot, so where you go depends on what you're after.
 
 ## Rules
 
 ### Role and tier
 
-- **No beginner map, no tier below Port** *(user's call)*. Calder is smaller and simpler to learn, so it rolls less loot in all than Port, but only a bit less for its size, never far worse: a Hangar level or quest item should be a fair chase on either map. What sets it apart is different loot (offices, a hotel, shops and an aid depot against Port's industry), so the map you pick depends on what you're after. Its rates sit near Port's for its size (`rarity-targets` in the loot-check keep file); check Hangar items with `node scripts/hangar-difficulty.mjs`. High-value rooms reward learning the map. Higher-tier settings (hospital, airport, casino resort, a Voltex campus) stay off it.
+- **No beginner map, and Calder sets the bar on its own** *(user's call)*: it isn't tuned against Port, which is going away. Calder is small and quick to learn, but a Hangar level or quest item must be a fair chase on it. What sets it apart is its loot (offices, a hotel, shops and an aid depot), so the map you pick depends on what you're after. Its rates are set (`rarity-targets` in the loot-check keep file); check Hangar items with `node scripts/hangar-difficulty.mjs`. High-value rooms reward learning the map. Higher-tier settings (hospital, airport, casino resort, a Voltex campus) stay off it.
 - **Our own district** *(user's call)*. It fills the role a small city map plays in the genre, but its streets, buildings, landmarks and story are ours. No single corporation's tower at its heart.
 - **Built-up, little terrain** *(user's call)*: streets, plazas, buildings. No woods, no mall.
 
@@ -114,8 +114,17 @@ A smaller map beside Port, not below it: a few blocks of a city's business distr
 
 ### Enemies
 
-- **Scavs a bit under Port's for its size** *(user's call: Calder is only a bit worse than Port, never far worse)*: no boss; a pair at each co-main landmark (hotel and offices) and at the checkpoint, one at the other big places. The inner ring of smaller places round them (the garage, grocery, liquor store and laundromat) each has a scav most raids that keeps to its own place, patrolling its rooms, so the center's second places are never dead for long *(user's call)*; the pharmacy and gas station one some raids, the other edge places none. Two roam the avenues, some raids. Measure against Port per area, slots and refills both, before changing it.
-- **No more squads than Port's for its size** *(Claude's call)*: per area they already match, and Calder's short sightlines put a sixth or seventh party on top of the five player parties.
+- **Scavs judged on Calder's own merits** *(user's call)*: a pair at each co-main landmark (hotel and offices) and at the checkpoint, one at the other big places. The inner ring of smaller places round them (the garage, grocery, liquor store and laundromat) each has a scav most raids that keeps to its own place, patrolling its rooms, so the center's second places are never dead for long *(user's call)*; the pharmacy and gas station one some raids, the other edge places none. Two roam the avenues, some raids. Check with bot raids, slots and refills both, before changing it.
+- **The boss is a slow military patrol** *(user's call)*: the garrison that stayed. A new, heavily armored boss, unrelated to Jug *(user's call)*, with his own model, armor and kit, leading guards in formation at a slow walk on a fixed loop round the center, past the fronts of the major places. Not every raid. Rules agreed with it:
+  - **Fixed, not reactive** *(user's call)*: he keeps to his loop and fights what crosses it; he never walks toward gunfire. Harbor's roaming squad is the reactive one.
+  - **He barely hears** *(user's call)*: no hearing at all while he patrols; only once he's aggressive does he hear, and then only close: near enough to hear a heal or a reload by him, never a fight across the map *(user's call)*. Sight and hits are what turn him: a hit on him or any guard makes the whole patrol aggressive *(user's call)*; gunfire nearby that touches none of them doesn't.
+  - **His guards hear only close** *(user's call)*, at all times, at the same reach: a heal or a reload nearby, nothing from far off.
+  - **No long hunts** *(user's call)*: what they hear or chase pulls them only a short way off the loop before they go back to it.
+  - **Heard before seen**: heavy steps and gear noise carry, so the loop can be learned and a crossing timed.
+  - **Never traps a place** *(Claude's call)*: the loop runs on the street and plaza side of the fronts, not through doors; every major place keeps an exit the loop never covers; it starts away from the player spawns.
+  - **Beatable without top ammo** *(Claude's call)*: some of him stays unarmored on purpose.
+  - The center's scavs are checked with bot raids once he's in, and thinned when he's there if the center grinds.
+- **Few AI squads** *(Claude's call)*: Calder's short sightlines put a sixth or seventh party on top of the five player parties.
 - **AI PMC squads at the spawns players don't use**, each with its own area at first. The major places (hotel, offices, bank, supermarket, checkpoint) are the routes' major stops, so squads push to them later in the raid.
 - A change to a place's rooms needs its scavs' stops checked: `scripts/mapkit/calder-ai.test.mjs` fails on one the AI can't reach.
 
