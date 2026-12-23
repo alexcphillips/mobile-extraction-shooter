@@ -27,6 +27,7 @@ describe('vendors', () => {
     const client = await signedIn();
     const medic = vendorDef('medic')!;
     const bandage = medic.sells.findIndex((o) => o.item === 'bandage');
+    await client.setMoney(0);
     const me = await client.ok('GET', '/profile');
     const broke = await client.fails('POST', '/vendors/medic/buy', {
       version: me.version,
@@ -97,7 +98,7 @@ describe('vendors', () => {
       from: [{ owner: { kind: 'self' }, slot: 'helmet', item: helmet.item }],
     });
     expect(sold.profile.gear.helmet).toBeNull();
-    expect(sold.profile.money).toBe(sellPrice(items, helmet));
+    expect(sold.profile.money).toBe(me.profile.money + sellPrice(items, helmet));
     const knife = await client.fails('POST', '/vendors/sell', {
       version: sold.version,
       from: [{ owner: { kind: 'self' }, slot: 'knife', item: 'knife' }],
@@ -198,7 +199,9 @@ describe('vendors', () => {
     expect(sold.profile.gear.helmet).toBeNull();
     expect(sold.profile.gear.bodyArmor).toBeNull();
     expect(sold.profile.money).toBe(
-      sellPrice(items, me.profile.gear.helmet!) + sellPrice(items, me.profile.gear.bodyArmor!),
+      me.profile.money +
+        sellPrice(items, me.profile.gear.helmet!) +
+        sellPrice(items, me.profile.gear.bodyArmor!),
     );
   });
 
@@ -249,7 +252,7 @@ describe('cash from a raid', () => {
         `/raids/${raid!.id}/end`,
         end(withCash(profile.gear), how),
       );
-      expect(after.profile.money).toBe(money);
+      expect(after.profile.money).toBe(profile.money + money); // on top of what the player came in with
       expect(countOf(after.profile.gear.vault!, 'cash')).toBe(0);
       expect(countOf(after.profile.gear.backpack?.grid ?? after.profile.gear.pockets, 'cash')).toBe(
         0,

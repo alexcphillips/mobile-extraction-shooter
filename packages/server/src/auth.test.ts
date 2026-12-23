@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  countItems,
-  createGear,
-  defaultSettings,
-  quickEquip,
-} from '@mes/shared';
+import { countItems, createGear, defaultSettings, quickEquip } from '@mes/shared';
 import { AUTH, hashPassword, verifyPassword } from './auth';
 import { loadItems } from './content';
 import { testEnv } from './test/d1';
@@ -39,55 +34,53 @@ describe('register', () => {
     expect(me.version).toBe(1);
     expect(me.raid).toBeNull();
     expect(me.profile.gear.knife?.item).toBe('knife');
-    expect(me.profile.gear.primary1?.item).toBe('m416');
+    expect(me.profile.gear.primary1?.item).toBe('ak-74m');
   });
 
-  it('starts a new player with three full kits, one of them on', async () => {
+  it('starts a new player with one kit on, a second in the stash, and money', async () => {
     const client = new TestClient(testEnv());
     const { profile } = await client.register();
     const counts = countItems(loadItems(), profile);
     for (const id of [
-      'm416',
+      'ak-74m',
+      'red-dot',
       'm9a3',
       'tactical-vest',
       'steel-helmet',
       'expedition-chest-rig',
-      'cascade-assault-pack',
+      'medium-backpack',
       'field-first-aid-kit',
       'surgery-kit',
     ]) {
-      expect(counts.get(id), id).toBe(3);
+      expect(counts.get(id), id).toBe(2);
     }
     expect(counts.get('bandage')).toBe(6);
-    // Magazines are no items (ID-10): each gun's own is part of it, and a kit's rounds for
-    // quick equip's reloads (QUICK_EQUIP_RELOADS, a sidearm's QUICK_EQUIP_SIDEARM_RELOADS)
-    // are loose, so every stash kit can be quick-equipped after losing the one worn.
-    expect(counts.get('m416-mag')).toBeUndefined();
-    expect(counts.get('m9a3-mag')).toBeUndefined();
-    // A kit's rounds: a full gun and its reloads, loose (the worn kit's in its rig and
-    // pockets); the stash's two kits also have rounds for three more loads.
-    expect(counts.get('ammo-556x45')).toBe(3 * (30 + 3 * 30) + 2 * 90);
-    expect(counts.get('ammo-9mm')).toBe(3 * (17 + 2 * 17) + 2 * 34);
+    // Magazines are no items (ID-10): each gun's own is part of it, loaded; the rest of the
+    // kit's rounds are loose, carried and in the stash.
+    expect(counts.get('ak-74m-mag')).toBeUndefined();
+    expect(counts.get('ammo-545x39-pp')).toBe(2 * 30 + 120 + 240);
+    expect(counts.get('ammo-9mm')).toBe(2 * 17 + 2 * 34);
     expect(profile.gear.primary1?.mag).toBe(30);
-    expect(profile.gear.primary1?.loaded).toBe('ammo-556x45'); // the kit's round, the blue M855
+    expect(profile.gear.primary1?.loaded).toBe('ammo-545x39-pp'); // the kit's round, the blue one
+    expect(profile.gear.primary1?.attachments.optic).toBe('red-dot');
     expect(profile.gear.sidearm?.mag).toBe(17);
+    expect(profile.money).toBe(25000);
   });
 
-  it('quick equips a full kit after each of the two stash kits is needed', async () => {
+  it('puts the spare kit on with quick equip after the one worn is lost', async () => {
     const client = new TestClient(testEnv());
     const { profile } = await client.register();
-    const items = loadItems();
-    for (let death = 1; death <= 2; death++) {
-      // Everything worn and carried is lost; the knife stays.
-      const knife = profile.gear.knife;
-      profile.gear = createGear(true);
-      profile.gear.knife = knife;
-      expect(quickEquip(profile, items), `death ${death}`).toBe('equipped');
-      expect(profile.gear.primary1?.item).toBe('m416');
-      expect(profile.gear.sidearm?.item).toBe('m9a3');
-      expect(profile.gear.rig?.item).toBe('expedition-chest-rig');
-      expect(profile.gear.backpack?.item).toBe('cascade-assault-pack');
-    }
+    // Everything worn and carried is lost; the knife stays.
+    const knife = profile.gear.knife;
+    profile.gear = createGear(true);
+    profile.gear.knife = knife;
+    expect(quickEquip(profile, loadItems())).toBe('equipped');
+    expect(profile.gear.knife?.item).toBe('knife');
+    expect(profile.gear.primary1?.item).toBe('ak-74m');
+    expect(profile.gear.primary1?.attachments.optic).toBe('red-dot');
+    expect(profile.gear.sidearm?.item).toBe('m9a3');
+    expect(profile.gear.helmet?.item).toBe('steel-helmet');
+    expect(profile.gear.backpack?.item).toBe('medium-backpack');
   });
 
   it('sets a Secure cookie over HTTPS', async () => {

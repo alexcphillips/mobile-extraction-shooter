@@ -11,18 +11,78 @@
     "backpack": "medium-backpack"
   },
   "carried": [
-    { "item": "ammo-545x39-pp", "count": 120 },
-    { "item": "ammo-9mm", "count": 34 },
-    { "item": "bandage" },
-    { "item": "bandage" },
-    { "item": "field-first-aid-kit" },
-    { "item": "surgery-kit" }
+    {
+      "item": "ammo-545x39-pp",
+      "count": 120
+    },
+    {
+      "item": "ammo-9mm",
+      "count": 34
+    },
+    {
+      "item": "bandage"
+    },
+    {
+      "item": "bandage"
+    },
+    {
+      "item": "field-first-aid-kit"
+    },
+    {
+      "item": "surgery-kit"
+    }
   ],
   "stash": [
-    { "item": "ammo-545x39-pp", "count": 120 },
-    { "item": "bandage" },
-    { "item": "bandage" }
+    {
+      "item": "ak-74m"
+    },
+    {
+      "item": "m9a3"
+    },
+    {
+      "item": "steel-helmet"
+    },
+    {
+      "item": "tactical-vest"
+    },
+    {
+      "item": "expedition-chest-rig"
+    },
+    {
+      "item": "medium-backpack"
+    },
+    {
+      "item": "ammo-545x39-pp",
+      "count": 240
+    },
+    {
+      "item": "ammo-9mm",
+      "count": 34
+    },
+    {
+      "item": "field-first-aid-kit"
+    },
+    {
+      "item": "surgery-kit"
+    },
+    {
+      "item": "bandage"
+    },
+    {
+      "item": "bandage"
+    },
+    {
+      "item": "bandage"
+    },
+    {
+      "item": "bandage"
+    }
   ],
-  "loaded": { "ak-74m": "ammo-545x39-pp", "m9a3": "ammo-9mm" },
-  "fitted": { "ak-74m": ["red-dot"] }
+  "loaded": {
+    "ak-74m": "ammo-545x39-pp",
+    "m9a3": "ammo-9mm"
+  },
+  "fitted": {
+    "ak-74m": ["red-dot"]
+  }
 }

@@ -115,15 +115,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 ### Enemies
 
 - **Scavs judged on Calder's own merits** *(user's call)*: a pair at each co-main landmark (hotel and offices) and at the checkpoint, one at the other big places. The inner ring of smaller places round them (the garage, grocery, liquor store and laundromat) each has a scav most raids that keeps to its own place, patrolling its rooms, so the center's second places are never dead for long *(user's call)*; the pharmacy and gas station one some raids, the other edge places none. Two roam the avenues, some raids. Check with bot raids, slots and refills both, before changing it.
-- **The boss is a slow military patrol** *(user's call)*: the garrison that stayed. A new, heavily armored boss, unrelated to Jug *(user's call)*, with his own model, armor and kit, leading guards in formation at a slow walk on a fixed loop round the center, past the fronts of the major places. Not every raid. Rules agreed with it:
-  - **Fixed, not reactive** *(user's call)*: he keeps to his loop and fights what crosses it; he never walks toward gunfire. Harbor's roaming squad is the reactive one.
-  - **He barely hears** *(user's call)*: no hearing at all while he patrols; only once he's aggressive does he hear, and then only close: near enough to hear a heal or a reload by him, never a fight across the map *(user's call)*. Sight and hits are what turn him: a hit on him or any guard makes the whole patrol aggressive *(user's call)*; gunfire nearby that touches none of them doesn't.
-  - **His guards hear only close** *(user's call)*, at all times, at the same reach: a heal or a reload nearby, nothing from far off.
-  - **No long hunts** *(user's call)*: what they hear or chase pulls them only a short way off the loop before they go back to it.
-  - **Heard before seen**: heavy steps and gear noise carry, so the loop can be learned and a crossing timed.
-  - **Never traps a place** *(Claude's call)*: the loop runs on the street and plaza side of the fronts, not through doors; every major place keeps an exit the loop never covers; it starts away from the player spawns.
-  - **Beatable without top ammo** *(Claude's call)*: some of him stays unarmored on purpose.
-  - The center's scavs are checked with bot raids once he's in, and thinned when he's there if the center grinds.
+- **No boss** *(user's call)*: part of what Calder is, a city map quick to learn where the threat is PMCs and scavs, so new players learn the main mechanics before they meet a boss. It isn't a reason to go easier on its scavs, AI or loot; those keep the full standard.
 - **Few AI squads** *(Claude's call)*: Calder's short sightlines put a sixth or seventh party on top of the five player parties.
 - **AI PMC squads at the spawns players don't use**, each with its own area at first. The major places (hotel, offices, bank, supermarket, checkpoint) are the routes' major stops, so squads push to them later in the raid.
 - A change to a place's rooms needs its scavs' stops checked: `scripts/mapkit/calder-ai.test.mjs` fails on one the AI can't reach.
