@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "command-safe",
+  "name": "Command post safe",
+  "about": "A military command post's safe: a vault with the post's own plans and crypto gear in it, two picks in three the post's.",
+  "mix": {
+    "tables": {
+      "command-safe": 2,
+      "vault": 1
+    },
+    "each": true,
+    "rolls": [1, 2]
+  }
+}

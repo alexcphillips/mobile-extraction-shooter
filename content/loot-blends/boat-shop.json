@@ -6,8 +6,7 @@
   "mix": {
     "tables": {
       "marine-kit": 1,
-      "machine-parts": 0.6,
-      "hydraulics": 0.6
+      "machine-parts": 0.6
     },
     "each": true
   }

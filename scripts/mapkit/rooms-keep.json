@@ -1,0 +1,14 @@
+{
+  "calder": [
+    {
+      "at": [143.1, 44.2],
+      "y": 0.15,
+      "why": "The decon point's belongings booth: a locked plywood booth inside the bag room, not a room of the building (the user's call, docs/features/maps/calder.md → Minor places)"
+    },
+    {
+      "at": [146.3, 44.5],
+      "y": 0.15,
+      "why": "The decon point's quarantine booth: a locked plywood booth inside the bag room, not a room of the building (the user's call, docs/features/maps/calder.md → Minor places)"
+    }
+  ]
+}

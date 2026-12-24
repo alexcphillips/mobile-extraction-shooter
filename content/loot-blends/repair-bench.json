@@ -7,7 +7,8 @@
     "tables": {
       "electronics": 1,
       "hand-tools": 0.7,
-      "pc-parts": 0.3
+      "computer-parts-basic": 0.15,
+      "computer-parts-highend": 0.15
     },
     "each": true
   }

@@ -256,7 +256,10 @@ export class LootPass {
   lean(anchor, id, loot, { side = 1, along = 0, gap = 0.08, chance, oneOf } = {}) {
     const { node, list } = this.find(anchor);
     if (node.type !== 'prefab') throw new Error(`loot: '${anchor}' isn't a prefab`);
-    const boxes = this.compiled(node.prefab).boxes;
+    // a piece that's only drawn (an empty wall rack) is measured by what's drawn
+    const solid = this.compiled(node.prefab).boxes;
+    const boxes = solid.length ? solid : this.drawnOf(node.prefab);
+    if (!boxes.length) throw new Error(`loot: '${anchor}' has nothing to lean on`);
     // its face on that side, then a hair off it, where the picture's back meets it
     const face = Math.max(...boxes.map((b) => side * b.z + b.hz));
     const z = side * (face + gap);

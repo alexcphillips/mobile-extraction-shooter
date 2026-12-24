@@ -90,7 +90,7 @@ const GROUPS = [
   [
     'Map gates and reports',
     (f) =>
-      /^(map-(overlaps|fake-cover|floating|voids|facings|report)|coplanar-faces|prefab-flicker|prefabs|spawn-fairness|poi-review|loot-report|ground-drops|layout-sketch)\.mjs$/.test(
+      /^(map-(overlaps|fake-cover|floating|voids|facings|report|rooms)|coplanar-faces|prefab-flicker|prefabs|spawn-fairness|poi-review|loot-report|ground-drops|layout-sketch)\.mjs$/.test(
         f,
       ) || f.startsWith('bot-raids/'),
   ],

@@ -136,15 +136,14 @@ export function streetTraffic() {
       t += inner ? 10 : 2;
     }
   });
-  // a few near each spawn have their trunk open to search
+  // one near each spawn has its trunk open to search: the nearest past the spawn's own ground
   for (const g of GATES)
     nodes
       .filter((n) => n.prefab === 'car')
       .map((n) => ({ n, d: Math.hypot(n.pos[0] - g.spawn[0], n.pos[2] - g.spawn[1]) }))
       .filter(({ d }) => d > 24)
       .sort((a, b) => a.d - b.d)
-      .filter((_, k) => k % 2 === 0)
-      .slice(0, 3)
+      .slice(0, 1)
       .forEach(({ n }) => {
         n.prefab = 'car-trunk-open';
       });

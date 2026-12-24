@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "id": "bank-records",
+  "name": "Bank records",
+  "about": "A bank office's filing drawer: account and loan paperwork, petty cash, and now and then a bond or a file someone hid.",
+  "mix": {
+    "tables": {
+      "bank-records": 1
+    },
+    "each": true
+  }
+}

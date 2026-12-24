@@ -15,7 +15,7 @@ What Port taught, good and bad, as rules for every map after it, the next port m
 - **Open and simple, like the Substation's control house** *(the user's call)*: few rooms, each big enough to walk round what's in it, readable at a glance on both floors.
 - **Every room has a reason** for the building's job. If a building can't fill its floor with rooms that have reasons, shrink or split the building. Never pad it with rooms.
 - **Fewer walls and doors.** A door goes where the room behind it needs one. A hallway goes only where the real place has one, and it never runs as a plain corridor lined with blank doors. Port's maze floors (Customs upstairs, the Ferry Terminal's second floor, the supply ship's decks) came from too many small rooms off narrow halls.
-- **No room smaller than the room rule**, and the rest of how a building's floors are planned: [level-design.md](../../level-design.md) → Planning a building.
+- **No room smaller than the room rule**, and the rest of how a building's floors are planned: [planning-a-building.md](../../level-design/planning-a-building.md).
 - **Furniture fits the room's job, in both directions.** No small room crammed so you can't walk through it (the Dorms' rooms), and no big room holding one desk (the Tug station, the berth shed, Storage Shed 2). Cover inside comes from the room's own furniture, never from pieces scattered to break sight lines (the Ferry Terminal's hall).
 
 ### Map shape and scope

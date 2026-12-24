@@ -11,14 +11,19 @@
  * @property {Map<string, Map<string, number>>} kindItems  container kind -> item -> picked
  * @property {Map<string, number>} itemMarkers  item -> containers and spots that can roll it
  * @property {Set<string>} bodyItems  items the map's bodies can carry as loot
+ * @property {{ kind: string, grid: number[], tables: string[], placed: number, example: string, share: number }[]} [overflows]
+ *   container kinds and mixes whose rolls don't always fit, with the share of openings that lose an item
  * @property {string[]} [ownMixes]  containers and spots that write out a mix of several
  *   tables instead of naming a blend
  *
  * @typedef {object} Limits
  * @property {number} oftenRolls   a table rolled this often a raid on one map ...
  * @property {number} fewItems     ... needs at least this many items
- * @property {number} medianHigh   warn when an item rolls this many times its rarity's median
+ * @property {number} medianHigh   warn when an item rolls this many times the median of its
+ *   rarity and category on one map
  * @property {number} medianLow    or this share of it
+ * @property {number} medianGroup  only among this many items or more: a median of a few says little
+ * @property {number} overflowShare  warn when a container loses an item to a full grid this often
  * @property {number} kindShare    warn when one item is this share of a container kind's picks
  * @property {number} kindMin      only for kinds picking at least this many items a raid
  */
@@ -141,25 +146,42 @@ export function checkLoot(world, keep, limits) {
       `${kind} (${grid.join('×')}, ${[...on].join(', ')}): can't hold ${[...big].map(([i, s]) => `${i} ${s.join('×')}`).join(', ')}`,
     );
 
-  // Warnings. Far from its rarity's median, all live maps together.
-  const total = new Map();
+  // Warnings. A container whose rolls come to more than its grid holds: every item fits alone
+  // (the `fit` error), but not together, and the game leaves out what doesn't fit without a
+  // word. Give the kind a bigger grid, its mix fewer picks, or its tables smaller items.
   for (const m of maps.filter((x) => x.volume))
-    for (const [i, n] of m.itemRolls) total.set(i, (total.get(i) ?? 0) + n);
-  const byRarity = new Map();
-  for (const i of loot) {
-    const n = total.get(i.id) ?? 0;
-    if (n <= 0) continue;
-    if (!byRarity.has(i.rarity)) byRarity.set(i.rarity, []);
-    byRarity.get(i.rarity).push([i.id, n]);
-  }
-  for (const [rarity, list] of byRarity) {
-    if (list.length < 3) continue;
-    const sorted = list.map(([, n]) => n).sort((a, b) => a - b);
-    const median = sorted[Math.floor(sorted.length / 2)];
-    for (const [id, n] of list) {
-      const x = n / median;
-      if ((x >= limits.medianHigh || x <= limits.medianLow) && !reasonOf(keep, 'median', id))
-        warn('median', `${id}: ${x.toFixed(2)}× the ${rarity} median (${r2(n)} a raid)`);
+    for (const o of m.overflows ?? [])
+      if (o.share >= limits.overflowShare && !reasonOf(keep, 'overflow', m.id, o.kind))
+        warn(
+          'overflow',
+          `${m.id} ${o.kind} (${o.grid.join('×')}) rolling ${o.tables.join(', ')}: ${(100 * o.share).toFixed(1)}% of openings lose an item that didn't fit (${o.placed} placed, ${o.example})`,
+        );
+
+  // Far from the median of its own kind, map by map: an item is judged against the
+  // items of its rarity and category that the map rolls, so a town isn't marked down for
+  // having few factory parts (how much of each category a map holds is the bands' job). A
+  // kept reason is the map's own, so an item excused on one map is still judged on the next.
+  for (const m of maps.filter((x) => x.volume)) {
+    const byKind = new Map();
+    for (const i of loot) {
+      const n = m.itemRolls.get(i.id) ?? 0;
+      if (n <= 0) continue;
+      const kind = `${i.rarity} ${i.category ?? 'uncategorized'}`;
+      if (!byKind.has(kind)) byKind.set(kind, []);
+      byKind.get(kind).push([i.id, n]);
+    }
+    for (const [kind, list] of byKind) {
+      if (list.length < limits.medianGroup) continue;
+      const sorted = list.map(([, n]) => n).sort((x, y) => x - y);
+      const median = sorted[Math.floor(sorted.length / 2)];
+      for (const [id, n] of list) {
+        const x = n / median;
+        if (
+          (x >= limits.medianHigh || x <= limits.medianLow) &&
+          !reasonOf(keep, 'median', m.id, id)
+        )
+          warn('median', `${m.id}: ${id}: ${x.toFixed(2)}× the ${kind} median (${r2(n)} a raid)`);
+      }
     }
   }
 

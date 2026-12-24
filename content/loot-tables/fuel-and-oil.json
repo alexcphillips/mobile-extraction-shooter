@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "id": "fuel-and-oil",
+  "name": "Fuel and oil",
+  "rolls": [1, 2],
+  "items": [
+    {
+      "item": "fuel-filter",
+      "weight": 3.2
+    },
+    {
+      "item": "engine-oil",
+      "weight": 3
+    },
+    {
+      "item": "hydraulic-fluid",
+      "weight": 1.8
+    },
+    {
+      "item": "fuel-jerrycan",
+      "weight": 1.5
+    },
+    {
+      "item": "ev-battery",
+      "weight": 0.32
+    },
+    {
+      "item": "duct-tape",
+      "weight": 3.1
+    },
+    {
+      "item": "corrugated-tubing",
+      "weight": 3
+    },
+    {
+      "item": "pressure-gauge",
+      "weight": 1.8
+    }
+  ]
+}

@@ -8,7 +8,7 @@
       "contraband": 1,
       "high-value": 0.6,
       "documents": 0.4,
-      "safe-jewelry": 0.15
+      "seized-valuables": 0.15
     },
     "each": true
   }

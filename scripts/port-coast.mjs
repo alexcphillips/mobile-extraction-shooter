@@ -482,19 +482,7 @@ export function cashVanCrash() {
   const SHELF = FLOOR + 1.2;
   return [
     prefab('armored-van', 0, 0, { id: 'cash-van' }),
-    // the safe (the game's one), bolted down with its back to the bulkhead, its door to the
-    // rear doors; it rolls a safe's own loot
-    prefab(
-      'office-safe',
-      0,
-      0.38,
-      {
-        id: 'cash-van-safe',
-        yaw: 180,
-        loot: { container: 'office-safe', searched: 'office-safe-open' },
-      },
-      FLOOR,
-    ),
+    // no safe: Port has none (the user's call)
     // the case's shelf at chest height, so you see into the case's open front (ground loot
     // is taken only in sight), on two drawn brackets
     { id: 'cash-van-shelf', ...box(-1.04, -1.75, -0.55, -0.85, SHELF - 0.04, SHELF, '#6b6f73') },

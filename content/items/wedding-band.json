@@ -1,0 +1,279 @@
+{
+  "formatVersion": 14,
+  "id": "wedding-band",
+  "name": "Wedding band",
+  "shortName": "Band",
+  "type": "loot",
+  "size": [1, 1],
+  "value": 4000,
+  "weight": 0.01,
+  "rarity": "uncommon",
+  "category": "Craftwork",
+  "view": "top",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 0",
+        "group": "band",
+        "pos": [-0.00181, 0.00904, -0.00231],
+        "pitch": -18,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 1",
+        "group": "band",
+        "pos": [-0.00531, 0.00782, 0.00092],
+        "pitch": -18,
+        "roll": 30,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 2",
+        "group": "band",
+        "pos": [-0.00739, 0.00452, 0.00391],
+        "pitch": -18,
+        "roll": 60,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 3",
+        "group": "band",
+        "pos": [-0.00749, 0, 0.00585],
+        "pitch": -18,
+        "roll": 90,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 4",
+        "group": "band",
+        "pos": [-0.00558, -0.00452, 0.00622],
+        "pitch": -18,
+        "roll": 120,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 5",
+        "group": "band",
+        "pos": [-0.00218, -0.00782, 0.00493],
+        "pitch": -18,
+        "roll": 150,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 6",
+        "group": "band",
+        "pos": [0.00181, -0.00904, 0.00231],
+        "pitch": -18,
+        "roll": 180,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 7",
+        "group": "band",
+        "pos": [0.00531, -0.00782, -0.00092],
+        "pitch": -18,
+        "roll": 210,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 8",
+        "group": "band",
+        "pos": [0.00739, -0.00452, -0.00391],
+        "pitch": -18,
+        "roll": 240,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 9",
+        "group": "band",
+        "pos": [0.00749, 0, -0.00585],
+        "pitch": -18,
+        "roll": 270,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 10",
+        "group": "band",
+        "pos": [0.00558, 0.00452, -0.00622],
+        "pitch": -18,
+        "roll": 300,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.00563, 0.0022, 0.0064],
+        "color": "#b9bec4",
+        "name": "band 11",
+        "group": "band",
+        "pos": [0.00218, 0.00782, -0.00493],
+        "pitch": -18,
+        "roll": 330,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#eef1f3",
+        "name": "inlay bar 0",
+        "group": "inlay",
+        "pos": [-0.00181, 0.00904, -0.00231],
+        "pitch": -18,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#3a3f45",
+        "name": "inlay 1",
+        "group": "inlay",
+        "pos": [-0.00531, 0.00782, 0.00092],
+        "pitch": -18,
+        "roll": 30,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#3a3f45",
+        "name": "inlay 2",
+        "group": "inlay",
+        "pos": [-0.00739, 0.00452, 0.00391],
+        "pitch": -18,
+        "roll": 60,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#eef1f3",
+        "name": "inlay bar 3",
+        "group": "inlay",
+        "pos": [-0.00749, 0, 0.00585],
+        "pitch": -18,
+        "roll": 90,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#3a3f45",
+        "name": "inlay 4",
+        "group": "inlay",
+        "pos": [-0.00558, -0.00452, 0.00622],
+        "pitch": -18,
+        "roll": 120,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#3a3f45",
+        "name": "inlay 5",
+        "group": "inlay",
+        "pos": [-0.00218, -0.00782, 0.00493],
+        "pitch": -18,
+        "roll": 150,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#eef1f3",
+        "name": "inlay bar 6",
+        "group": "inlay",
+        "pos": [0.00181, -0.00904, 0.00231],
+        "pitch": -18,
+        "roll": 180,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#3a3f45",
+        "name": "inlay 7",
+        "group": "inlay",
+        "pos": [0.00531, -0.00782, -0.00092],
+        "pitch": -18,
+        "roll": 210,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#3a3f45",
+        "name": "inlay 8",
+        "group": "inlay",
+        "pos": [0.00739, -0.00452, -0.00391],
+        "pitch": -18,
+        "roll": 240,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#eef1f3",
+        "name": "inlay bar 9",
+        "group": "inlay",
+        "pos": [0.00749, 0, -0.00585],
+        "pitch": -18,
+        "roll": 270,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#3a3f45",
+        "name": "inlay 10",
+        "group": "inlay",
+        "pos": [0.00558, 0.00452, -0.00622],
+        "pitch": -18,
+        "roll": 300,
+        "yaw": 38
+      },
+      {
+        "type": "box",
+        "size": [0.0059299999999999995, 0.0028, 0.0022],
+        "color": "#3a3f45",
+        "name": "inlay 11",
+        "group": "inlay",
+        "pos": [0.00218, 0.00782, -0.00493],
+        "pitch": -18,
+        "roll": 330,
+        "yaw": 38
+      }
+    ]
+  }
+}

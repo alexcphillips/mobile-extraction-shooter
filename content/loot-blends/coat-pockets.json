@@ -6,8 +6,9 @@
   "mix": {
     "tables": {
       "personal-kit": 1,
-      "household": 0.35,
       "valuables": 0.03
-    }
+    },
+    "rolls": [1, 2],
+    "each": true
   }
 }

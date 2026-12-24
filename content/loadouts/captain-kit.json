@@ -112,12 +112,5 @@
         "count": [1, 2]
       }
     ]
-  ],
-  "carried": [
-    {
-      "item": "citadel-key",
-      "chance": 1,
-      "left": 3
-    }
   ]
 }

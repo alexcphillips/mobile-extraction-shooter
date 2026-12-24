@@ -6,7 +6,7 @@
   "mix": {
     "tables": {
       "household": 1,
-      "medical": 0.5,
+      "meds": 0.5,
       "documents": 0.25,
       "personal-kit": 0.3
     },

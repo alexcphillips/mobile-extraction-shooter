@@ -2,11 +2,16 @@
   "formatVersion": 1,
   "id": "backpack",
   "name": "Backpack",
-  "grid": [4, 3],
+  "grid": [
+    4,
+    3
+  ],
   "loot": {
     "tables": {
-      "household": 1
-    }
+      "personal-kit": 0.6,
+      "household": 0.4
+    },
+    "each": true
   },
   "maxEmpty": 0.1
 }

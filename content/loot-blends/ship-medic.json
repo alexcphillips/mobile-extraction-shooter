@@ -5,7 +5,7 @@
   "about": "A first-aid locker aboard or on the quay.",
   "mix": {
     "tables": {
-      "medical": 1,
+      "meds": 1,
       "marine-kit": 0.5,
       "mythic-medical": 0.01
     },

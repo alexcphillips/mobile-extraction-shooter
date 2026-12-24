@@ -5,7 +5,7 @@
   "about": "A hospital or sick bay's crash cart: emergency kit and medicine.",
   "mix": {
     "tables": {
-      "medical": 0.6,
+      "meds": 0.6,
       "crash-cart": 0.5,
       "mythic-medical": 0.01
     },

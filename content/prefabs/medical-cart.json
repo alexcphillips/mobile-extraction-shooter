@@ -42,7 +42,7 @@
       "pos": [0, 0.98, 0],
       "mix": {
         "tables": {
-          "medical": 1
+          "meds": 1
         }
       },
       "chance": 0.5

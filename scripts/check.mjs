@@ -18,7 +18,9 @@
 //   overlaps   per map touched: content/maps/<map>.json, a <map>-*.mjs or gen-<map>.mjs
 //              script, or a prefab the map places (nested prefabs followed); every map when
 //              the overlap check itself changes
-//   fake-cover per map touched, as overlaps: a report, never a failure (CLAUDE.md)
+//   fake-cover per map touched, as overlaps: a report, never a failure (docs/map-work.md)
+//   rooms      per map touched, as fake-cover: built rooms against the room rule
+//              (map-rooms.mjs), a report, never a failure
 //   flicker    the changed prefabs (content/prefabs/<id>.json)
 //   coplanar   the changed prefabs built from hulls (prefab-flicker cannot see hull faces)
 //   detached   the changed prefabs: parts hanging in the air, joined to nothing
@@ -173,6 +175,7 @@ const OVERLAP_CHECK = [
   'packages/client/src/editor/overlap.ts',
 ];
 const FAKE_CHECK = ['scripts/map-fake-cover.mjs', 'scripts/mapkit/fake-cover-keep.json'];
+const ROOMS_CHECK = ['scripts/map-rooms.mjs', 'scripts/mapkit/rooms-keep.json'];
 
 if (all) {
   MAPS.forEach((m) => (maps.add(m), fakeMaps.add(m)));
@@ -190,7 +193,7 @@ if (all) {
     }
     else if ((m = f.match(/^content\/prefabs\/([^/]+)\.json$/)) && exists(f)) prefabs.add(m[1]);
     if (OVERLAP_CHECK.includes(f)) MAPS.forEach((x) => maps.add(x));
-    if (FAKE_CHECK.includes(f)) MAPS.forEach((x) => fakeMaps.add(x));
+    if (FAKE_CHECK.includes(f) || ROOMS_CHECK.includes(f)) MAPS.forEach((x) => fakeMaps.add(x));
     if (DRAW_CHECK.includes(f)) MAPS.forEach((x) => drawMaps.add(x));
     if (DOWNLOAD.test(f)) download = true;
     if (f.startsWith('scripts/') && !f.includes('/', 'scripts/'.length)) {
@@ -258,6 +261,13 @@ for (const m of [...fakeMaps].sort())
     judge: (code, out) => {
       const sum = lines(out).find((l) => l.startsWith(`${m}:`)) ?? lines(out).at(-1) ?? '';
       return { ok: code === 0, note: !/no fake cover/.test(sum), detail: [sum] };
+    },
+  });
+for (const m of [...fakeMaps].sort())
+  gate('rooms', m, node, ['scripts/map-rooms.mjs', m], {
+    judge: (code, out) => {
+      const sum = lines(out).find((l) => l.startsWith(`${m}:`)) ?? lines(out).at(-1) ?? '';
+      return { ok: code === 0, note: !/no room breaks/.test(sum), detail: [sum] };
     },
   });
 for (const m of [...drawMaps].sort())

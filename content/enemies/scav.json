@@ -1369,8 +1369,8 @@
       "household": 4,
       "electronics": 2,
       "computer-parts-basic": 1.5,
-      "medical": 0.4,
-      "military": 0.15,
+      "meds": 0.4,
+      "military-gear": 0.15,
       "industrial": 1
     }
   }

@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "id": "bank-cash",
+  "name": "Bank cash",
+  "about": "A bank's cash room or vault: bundled cash, and what the staff left behind.",
+  "mix": {
+    "tables": {
+      "bank-cash": 1,
+      "personal-kit": 0.3
+    },
+    "each": true
+  }
+}

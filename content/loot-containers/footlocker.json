@@ -7,7 +7,7 @@
     "tables": {
       "personal-kit": 0.6,
       "household": 0.25,
-      "medical": 0.15,
+      "meds": 0.15,
       "rigs": 0.12
     },
     "empty": 0.3,

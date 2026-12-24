@@ -8,7 +8,7 @@
       "bar": 1,
       "contraband": 0.6,
       "high-value": 0.15,
-      "fine-wine": 0.08
+      "top-shelf": 0.08
     },
     "each": true
   }

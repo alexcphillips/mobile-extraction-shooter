@@ -89,3 +89,13 @@ A gun can have more than one sight, and the player switches between them while a
 - **Changing the optic resets the choice** to the first sight, so a gun never stays on a sight it no longer has.
 - **On a two-sight optic, the second sight's top may show above the scope's rim while looking through it.** That can be its rim mark. Parts in the line of sight are still `scopedHidden`.
 - **Check every sight aimed:** `item-shot.mjs --aimed --alt` looks through the second one, and the editor's aimed view has a sight button that steps through them.
+
+## Value and odds
+An optic's worth and how often it turns up follow its zoom first, and how good it is to look through second *(user's call)*.
+- **Zoom sets the tier, and scales harder than the zoom does.** Value climbs faster than the magnification, so the longest scope is worth many times an unmagnified sight, not a few. Odds in the loot tables (`optics`, `attachments`) fall faster still: unmagnified sights are most of what turns up, and each step of zoom is several times scarcer than the one under it.
+- **Within one zoom, the clearer or cooler sight is worth more and rarer:** a bigger, cleaner picture (`lens`, `fill`), a better reticle, or a second sight on top (`optic.alt`).
+- **A pricier optic is never the likelier one,** and one optic's weight is the same in every table that rolls it.
+- **Optics stay common in color:** rarity colors don't mark guns or attachments (`COMMON_TYPES`). An optic's rarity is its odds and its value.
+- **A place that stocks optics stocks a few.** Its cases and cabinets hold mostly something else (rounds, tools), so a scope is a find, not a bagful.
+
+Give a new optic its value and weights by these rules, next to the optics already at its zoom, then run `node scripts/loot-check.mjs`.

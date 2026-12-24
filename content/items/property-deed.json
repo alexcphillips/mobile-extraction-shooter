@@ -1,0 +1,209 @@
+{
+  "formatVersion": 14,
+  "id": "property-deed",
+  "name": "Property deed",
+  "shortName": "Deed",
+  "type": "loot",
+  "size": [1, 2],
+  "value": 8300,
+  "weight": 0.05,
+  "rarity": "rare",
+  "view": "top",
+  "category": "Intel",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0.004, 0.001, 0.006],
+        "size": [0.215, 0.002, 0.345],
+        "color": "#3d5a80",
+        "name": "backing",
+        "group": "sheets",
+        "yaw": -6
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.003, 0],
+        "size": [0.2, 0.002, 0.33],
+        "color": "#efe6cf",
+        "name": "sheet",
+        "group": "sheets"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0045, -0.155],
+        "size": [0.18, 0.001, 0.003],
+        "color": "#4a3f2a",
+        "name": "border",
+        "group": "print"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0045, 0.155],
+        "size": [0.18, 0.001, 0.003],
+        "color": "#4a3f2a",
+        "name": "border",
+        "group": "print"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0885, 0.0045, 0],
+        "size": [0.003, 0.001, 0.307],
+        "color": "#4a3f2a",
+        "name": "border",
+        "group": "print"
+      },
+      {
+        "type": "box",
+        "pos": [0.0885, 0.0045, 0],
+        "size": [0.003, 0.001, 0.307],
+        "color": "#4a3f2a",
+        "name": "border",
+        "group": "print"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0045, -0.08],
+        "size": [0.112, 0.001, 0.015],
+        "color": "#4a3f2a",
+        "name": "title",
+        "group": "print"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0045, -0.056],
+        "size": [0.15, 0.001, 0.005],
+        "color": "#8a8474",
+        "name": "text line",
+        "group": "print"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0045, -0.043],
+        "size": [0.15, 0.001, 0.005],
+        "color": "#8a8474",
+        "name": "text line",
+        "group": "print"
+      },
+      {
+        "type": "box",
+        "pos": [-0.02, 0.0045, -0.03],
+        "size": [0.11, 0.001, 0.005],
+        "color": "#8a8474",
+        "name": "text line",
+        "group": "print"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0045, -0.011],
+        "size": [0.124, 0.001, 0.003],
+        "color": "#4a3f2a",
+        "name": "plan frame",
+        "group": "plan"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0045, 0.081],
+        "size": [0.124, 0.001, 0.003],
+        "color": "#4a3f2a",
+        "name": "plan frame",
+        "group": "plan"
+      },
+      {
+        "type": "box",
+        "pos": [-0.0605, 0.0045, 0.035],
+        "size": [0.003, 0.001, 0.089],
+        "color": "#4a3f2a",
+        "name": "plan frame",
+        "group": "plan"
+      },
+      {
+        "type": "box",
+        "pos": [0.0605, 0.0045, 0.035],
+        "size": [0.003, 0.001, 0.089],
+        "color": "#4a3f2a",
+        "name": "plan frame",
+        "group": "plan"
+      },
+      {
+        "type": "box",
+        "pos": [-0.008, 0.0043, 0.024],
+        "size": [0.074, 0.0006, 0.05],
+        "color": "#b5c79a",
+        "name": "parcel",
+        "group": "plan"
+      },
+      {
+        "type": "box",
+        "pos": [-0.018, 0.0049, 0.02],
+        "size": [0.028, 0.0006, 0.022],
+        "color": "#6e6a48",
+        "name": "house",
+        "group": "plan"
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0043, 0.066],
+        "size": [0.116, 0.0006, 0.013],
+        "color": "#a9a393",
+        "name": "road",
+        "group": "plan"
+      },
+      {
+        "type": "box",
+        "pos": [-0.035, 0.0045, 0.128],
+        "size": [0.075, 0.001, 0.002],
+        "color": "#4a3f2a",
+        "name": "signature line",
+        "group": "signing"
+      },
+      {
+        "type": "box",
+        "pos": [-0.04, 0.0045, 0.119],
+        "size": [0.05, 0.001, 0.005],
+        "color": "#2f4f8f",
+        "name": "signature",
+        "group": "signing",
+        "yaw": 9
+      },
+      {
+        "type": "box",
+        "pos": [0.047, 0.0044, 0.148],
+        "size": [0.012, 0.0008, 0.044],
+        "color": "#a3262b",
+        "name": "ribbon",
+        "group": "seal",
+        "yaw": 18
+      },
+      {
+        "type": "box",
+        "pos": [0.064, 0.0046, 0.148],
+        "size": [0.012, 0.0008, 0.044],
+        "color": "#8a1f24",
+        "name": "ribbon",
+        "group": "seal",
+        "yaw": -16
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.055, 0.0065, 0.12],
+        "radius": 0.021,
+        "height": 0.003,
+        "color": "#a3262b",
+        "name": "seal",
+        "group": "seal",
+        "sides": 8
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.055, 0.0084, 0.12],
+        "radius": 0.012,
+        "height": 0.001,
+        "color": "#c4444a",
+        "name": "seal stamp",
+        "group": "seal",
+        "sides": 8
+      }
+    ]
+  }
+}

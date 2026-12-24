@@ -40,7 +40,7 @@
       "type": "lootSpawn",
       "id": "deck-1",
       "pos": [-1.6, 0.15, -1.8],
-      "lootTable": "military",
+      "lootTable": "military-gear",
       "chance": 0.7
     },
     {
@@ -68,7 +68,7 @@
       "type": "lootSpawn",
       "id": "deck-5",
       "pos": [0, 0.15, -0.6],
-      "lootTable": "military",
+      "lootTable": "military-gear",
       "chance": 0.7
     }
   ]

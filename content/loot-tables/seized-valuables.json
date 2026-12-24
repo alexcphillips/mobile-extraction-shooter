@@ -1,0 +1,87 @@
+{
+  "formatVersion": 1,
+  "id": "seized-valuables",
+  "name": "Seized valuables (containers: no mythic pieces)",
+  "rolls": [
+    1,
+    2
+  ],
+  "items": [
+    {
+      "item": "gold-watch",
+      "weight": 1.2
+    },
+    {
+      "item": "royal-heirloom-tiara",
+      "weight": 0.8
+    },
+    {
+      "item": "ruby-ring",
+      "weight": 0.5
+    },
+    {
+      "item": "diamond-necklace",
+      "weight": 0.5
+    },
+    {
+      "item": "marble-toad-sculpture",
+      "weight": 0.8
+    },
+    {
+      "item": "bearer-bonds",
+      "weight": 0.7
+    },
+    {
+      "item": "malachite-money-frog",
+      "weight": 0.5
+    },
+    {
+      "item": "antique-chess-set",
+      "weight": 1.6
+    },
+    {
+      "item": "porcelain-koi-fish",
+      "weight": 1.5
+    },
+    {
+      "item": "gold-coin",
+      "weight": 1.6,
+      "count": [
+        2,
+        5
+      ]
+    },
+    {
+      "item": "cash",
+      "weight": 1.2,
+      "count": [
+        1000,
+        4000
+      ]
+    },
+    {
+      "item": "encrypted-usb-drive",
+      "weight": 0.6
+    },
+    {
+      "item": "passport",
+      "weight": 1.6
+    },
+    {
+      "item": "property-deed",
+      "weight": 1.2
+    },
+    {
+      "item": "midnight-onyx-fountain-pen",
+      "weight": 0.8
+    },
+    {
+      "item": "marine-compass",
+      "weight": 0.6
+    },
+    {
+      "item": "executive-blackmail-file",
+      "weight": 1
+    }
+  ]
+}

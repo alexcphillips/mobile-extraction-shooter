@@ -5,8 +5,8 @@
   "about": "A pharmacy's back room: stock not yet on the shelves and the gear to dispense it.",
   "mix": {
     "tables": {
-      "medical-loot": 1,
-      "medical": 0.5,
+      "medical-supplies": 1,
+      "meds": 0.5,
       "household": 0.4,
       "mythic-medical": 0.01
     },

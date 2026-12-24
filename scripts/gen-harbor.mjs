@@ -30,6 +30,8 @@ import { depotGrounds } from './harbor-depot-grounds.mjs';
 import { depotGateLoot, depotLoot, depotYardLoot } from './harbor-depot-loot.mjs';
 import { DOCK } from './harbor-depot-plan.mjs';
 import { GROUND as RAIL_GROUND, RAIL_HOLES, RAIL_RECTS, railBones, signalBox } from './harbor-rail.mjs';
+import { railExterior, signalExterior } from './harbor-rail-exterior.mjs';
+import { railGrounds } from './harbor-rail-grounds.mjs';
 import { railInterior, signalInterior } from './harbor-rail-interior.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -190,7 +192,7 @@ const LEVEL_SHORE = 1.2;
  * otherwise the level quay cells inside the plan's paveArea.
  */
 function paving() {
-  if (P.sites.length) return P.sites.filter((s) => s.level != null).flatMap((s, k) => pave(s.level, (x, z) => P.siteAt(x, z) === s, `site-${k + 1}`));
+  if (P.sites.length) return P.sites.filter((s) => s.level != null && s.paved !== false).flatMap((s, k) => pave(s.level, (x, z) => P.siteAt(x, z) === s, `site-${k + 1}`));
   return pave(P.levels.quay, P.paved, '');
 }
 function pave(target, inside, tag) {
@@ -377,7 +379,7 @@ const nearTrack = (x, z, d) => TRACK_LINE.some(([tx, tz]) => Math.hypot(x - tx, 
 function landmarks() {
   return P.sites
     .map((s, k) => ({ ...s, k }))
-    .filter((s) => s.landmark)
+    .filter((s) => s.landmark && !s.landmark.built)
     .map(({ k, rect: [x0, z0, x1, z1], level, landmark: { x = (x0 + x1) / 2, z = (z0 + z1) / 2, h = 25 } }) => {
       // on its pad it stands on the paving; off it (out on the water) it goes down into the ground
       const onPad = level != null && x >= x0 && x <= x1 && z >= z0 && z <= z1;
@@ -810,7 +812,7 @@ const map = {
     // the container depot, in the map's own coordinates too: the warehouse's y 0 is its floor, a dock over the ground
     ...(P.depot ? [group('Depot warehouse', depotLoot([...depotBones(), ...depotInterior(), ...depotExterior()], lib, PREFABS()), { pos: [0, r2(groundAt(...P.depot.at) + DOCK), 0] }), group('Depot gate', depotGateLoot([...depotGate(), ...depotGateInterior(), ...depotGateExterior()], lib, PREFABS()), { pos: [0, r2(groundAt(...P.depot.at)), 0] }), group('Depot grounds', depotYardLoot(depotGrounds(), lib, PREFABS()), { pos: [0, r2(groundAt(...P.depot.at)), 0] })] : []),
     // the rail depot, the same way: y 0 is its buildings' floor
-    ...(P.railDepot ? [group('Rail depot', [...railBones(), ...railInterior()], { pos: [0, r2(groundAt(...P.railDepot.at) + RAIL_GROUND), 0] }), group('Rail signal box', [...signalBox(), ...signalInterior()], { pos: [0, r2(groundAt(...P.railDepot.at) + RAIL_GROUND), 0] })] : []),
+    ...(P.railDepot ? [group('Rail depot', [...railBones(), ...railInterior(), ...railExterior()], { pos: [0, r2(groundAt(...P.railDepot.at) + RAIL_GROUND), 0] }), group('Rail signal box', [...signalBox(), ...signalInterior(), ...signalExterior()], { pos: [0, r2(groundAt(...P.railDepot.at) + RAIL_GROUND), 0] }), group('Rail yard', railGrounds(), { pos: [0, r2(groundAt(...P.railDepot.at)), 0] })] : []),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
       // on a site's paved pad a prop stands on the paving, otherwise on the ground

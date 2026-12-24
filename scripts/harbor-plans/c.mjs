@@ -75,8 +75,8 @@ export default terrainPlan({
   // dark middle and a service room off its north wall (the loot hook: the wagon's cargo and
   // the room, reached only through the tunnel)
   // the railway: from a buffer stop in the dock head yard north, round the bend (six 15-degree
-  // track-curve pieces), east through the tunnel and into the sunk yard, to the engine shed's own rails
-  tracks: [{ id: 'railway', at: [362, 234], heading: -90, y: 3, run: [['s', 9], ['c', 6], ['s', 21]], buffers: 'start' }],
+  // track-curve pieces), east through the tunnel and into the sunk yard, to the switches (scripts/harbor-rail-grounds.mjs)
+  tracks: [{ id: 'railway', at: [362, 234], heading: -90, y: 3, run: [['s', 9], ['c', 6], ['s', 15]], buffers: 'start' }],
   tunnels: [{ id: 'rail-tunnel', x0: 392, x1: 456, z: 150, floor: 3, track: true, room: { x0: 432, x1: 440, depth: 6 }, wagon: { prefab: 'boxcar-ajar', x: 424 } }],
   ramps: [
     { id: 'bluff-road', a: [172, 112], b: [205.9, 169.5], w: 8 },
@@ -92,7 +92,8 @@ export default terrainPlan({
     { id: 'dock-loop', w: 8, r: 6, pts: [[346, 430], [346, 258], [434, 258], [434, 430]] },
     { id: 'west-quay', w: 8, pts: [[182, 359], [200, 368], [346, 368]] },
     { id: 'north-east', w: 7, pts: [[332, 112], [380, 96], [440, 120], [500, 130]] },
-    { id: 'east-quay', w: 8, pts: [[434, 300], [480, 290], [520, 262], [528, 215], [525.5, 163.5]] },
+    { id: 'east-quay', w: 8, pts: [[434, 300], [480, 290], [520, 262], [528, 215], [525.5, 162]] },
+    { id: 'rail-yard-road', w: 5, r: 4, pts: [[500, 130], [500, 162], [525.5, 162]] },
     { id: 'cross-road', w: 7, pts: [[222, 170], [270, 200], [320, 232], [346, 270]] },
   ],
   bridges: [{ id: 'jammed-bridge', a: [346, 384], b: [434, 384], w: 12, jam: true }],
@@ -100,7 +101,7 @@ export default terrainPlan({
   sites: [
     { n: 'M1', name: 'Coast guard station', kind: 'major', rect: [66, 46, 146, 100], level: 16, ground: 'Cliff top, four ramps up, rock faces between', landmark: { what: 'Radar mast', x: 124, z: 72, h: 34 } },
     { n: 'M2', name: 'Substation', kind: 'major', rect: [292, 38, 372, 92], level: 8, ground: 'Level shelf the harbor road crosses, the north woods behind', landmark: { what: 'Pylon', x: 296, z: 80, h: 26 } },
-    { n: 'M3', name: 'Rail depot', kind: 'major', rect: [496, 104, 566, 164], level: 3, earthworks: 'a rail yard dug into the shelf to meet the line out of the tunnel', ground: 'Cut 5 m into the shelf: walls on three sides, looked down on', landmark: { what: 'Coaling tower over the line', x: 506, z: 141, h: 22 } },
+    { n: 'M3', name: 'Rail depot', kind: 'major', rect: [496, 104, 566, 164], level: 3, earthworks: 'a rail yard dug into the shelf to meet the line out of the tunnel', ground: 'Cut 5 m into the shelf: walls on three sides, looked down on', paved: false, landmark: { what: 'Coaling tower over the line', x: 500, z: 150, h: 22, built: true } },
     { n: 'M4', name: 'Ship and berth', kind: 'major', rect: [506, 290, 568, 404], level: 2, ground: 'A long quay on the open sea, the ship moored off it', landmark: { what: 'Berth crane', x: 560, z: 300, h: 30 } },
     { n: 'M5', name: 'Customs', kind: 'major', rect: [258, 376, 344, 440], level: 2, ground: 'Quay against the dock wall and the coast' },
     { n: 'M6', name: 'Dorms', kind: 'major', rect: [64, 372, 148, 434], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', landmark: { what: 'Water tower', x: 130, z: 384, h: 22 } },
@@ -154,6 +155,8 @@ export default terrainPlan({
   // footpaths: worn earth, no road built. One from the shelf road through the clumps, over the
   // shelf's edge and down the hillside to the gully.
   trails: [{ id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
+  // the rail yard's floor, bank to bank: gravel and cinders, no paving
+  groundPatches: [{ kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],
   // the woods (EN-6): one forest across the north and the west, its trees laid by a fixed rule
   // (scripts/mapkit/tree-layout.mjs) inside the outline and the zones drawn here; roads, ramps,
   // trails, rails, places, the spawn and cliffs are cleared by rule, and the clearings below by

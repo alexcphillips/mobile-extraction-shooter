@@ -2,23 +2,14 @@
   "formatVersion": 1,
   "id": "power-tools",
   "name": "Power tools",
-  "rolls": [1, 1],
+  "rolls": [
+    1,
+    1
+  ],
   "items": [
     {
       "item": "angle-grinder",
       "weight": 3
-    },
-    {
-      "item": "screwdriver",
-      "weight": 2.7
-    },
-    {
-      "item": "measuring-tape",
-      "weight": 2.7
-    },
-    {
-      "item": "gear-set",
-      "weight": 2.7
     },
     {
       "item": "cordless-drill",
@@ -26,7 +17,7 @@
     },
     {
       "item": "circular-saw",
-      "weight": 1
+      "weight": 1.6
     },
     {
       "item": "bolt-cutters",
@@ -39,6 +30,14 @@
     {
       "item": "plasma-cutter",
       "weight": 0.11
+    },
+    {
+      "item": "compressed-air-tank",
+      "weight": 0.8
+    },
+    {
+      "item": "heavy-duty-chain-hoist",
+      "weight": 0.3
     }
   ]
 }

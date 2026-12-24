@@ -5,7 +5,7 @@
 // stair off the sales floor and the stockroom's back stair. Three ways in: the front on
 // Delmar Street, the delivery roller on the west sidewalk and the side door into the gap.
 // The south wall, toward the south-west spawn, has no door and no window you can see out of.
-// The gun racks are empty: the army took the guns, so the checkpoint stays the weapons place.
+// The gun racks are empty: the army took the guns, though the loot pass can leave one it missed.
 // No loot here (scripts/calder-loot.mjs). Map meters.
 import { paint } from './mapkit/lettering.mjs';
 import { buildingKit } from './mapkit/building.mjs';

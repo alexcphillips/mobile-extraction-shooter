@@ -218,13 +218,14 @@ describe('loot rules', () => {
   // A safe is always a loot container (the user's rule): no safe placed as a prop. There is
   // one safe, `office-safe` (the user's call): no second look for a richer one. It holds no
   // container itself, so their searched look can swap in, so each
-  // placement must make it one.
-  it('every safe is a loot container', () => {
+  // placement must make it one. It has no loot of its own either (the user's call): every
+  // safe names the table or blend its room calls for.
+  it('every safe is a loot container that names its own loot', () => {
     const SAFES = new Set(['office-safe']);
     const bad = [];
     const walk = (where, nodes) => {
       for (const n of nodes ?? []) {
-        if (n.type === 'prefab' && SAFES.has(n.prefab) && !n.loot)
+        if (n.type === 'prefab' && SAFES.has(n.prefab) && !n.loot?.mix)
           bad.push(`${where}: ${n.id ?? n.prefab}`);
         if (n.nodes) walk(where, n.nodes);
       }
@@ -232,6 +233,9 @@ describe('loot rules', () => {
     for (const m of json('maps')) walk(m.id, m.nodes);
     for (const p of json('prefabs')) walk(`prefab ${p.id}`, p.nodes);
     expect(bad).toEqual([]);
+    // and a safe never opens empty (the user's call): no place may give it an empty share
+    for (const k of json('loot-containers'))
+      if (SAFES.has(k.id)) expect([k.loot, k.maxEmpty]).toEqual([undefined, 0]);
   });
 
   // "Prefabs shouldn't cover their spawns" (the user, 2026-12-10). Port has older ones.

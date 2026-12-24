@@ -6,7 +6,7 @@
 // (a heat map PNG over the map's plan). How a session judges an AI or map change it can't
 // play (level-design.md → Checking a layout's fairness).
 //
-//   node scripts/bot-raids/run.mjs [--maps port,calder] [--raids 8] [--seed 1] [--jobs 3]
+//   node scripts/bot-raids/run.mjs [--maps calder] [--raids 8] [--seed 1] [--jobs 3]
 //        [--players n] [--compare <git ref>] [--add-spawn x,z[,yaw]] [--early 30]
 //        [--out <dir>] [--json] [--raw <file>]
 //
@@ -44,7 +44,7 @@ const BOT = resolve(import.meta.dirname, 'bot.ts');
 async function main() {
   const { values: o } = parseArgs({
     options: {
-      maps: { type: 'string', default: 'port,calder' },
+      maps: { type: 'string', default: 'calder' },
       raids: { type: 'string', default: '8' },
       seed: { type: 'string', default: '1' },
       // Three: a heavy-work slot is one of two the whole Mac shares (scripts/heavy-slot.mjs).

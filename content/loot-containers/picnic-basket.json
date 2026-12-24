@@ -5,8 +5,7 @@
   "grid": [3, 2],
   "loot": {
     "tables": {
-      "groceries": 1,
-      "household": 0.4
+      "groceries": 1
     },
     "empty": 0.15
   },

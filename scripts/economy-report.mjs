@@ -46,7 +46,7 @@ const KIT = [
   ['trail-4-chest-rig', 1],
   ['small-backpack', 1],
 ];
-const LIVE = ['port', 'calder'];
+const LIVE = ['calder'];
 
 const args = process.argv.slice(2);
 const opt = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);

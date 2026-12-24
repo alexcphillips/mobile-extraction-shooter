@@ -1,0 +1,139 @@
+{
+  "formatVersion": 14,
+  "id": "passport",
+  "name": "Passport",
+  "type": "loot",
+  "size": [1, 1],
+  "value": 7300,
+  "weight": 0.05,
+  "rarity": "rare",
+  "view": "top",
+  "category": "Intel",
+  "model": {
+    "parts": [
+      {
+        "type": "box",
+        "pos": [0, 0.0005, 0],
+        "size": [0.088, 0.001, 0.125],
+        "color": "#58222a",
+        "name": "back cover",
+        "group": "booklet",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [0.00098, 0.003, -0.00021],
+        "size": [0.084, 0.004, 0.121],
+        "color": "#e6e0d3",
+        "name": "pages",
+        "group": "booklet",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0055, 0],
+        "size": [0.088, 0.001, 0.125],
+        "color": "#6f2a33",
+        "name": "front cover",
+        "group": "booklet",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [-0.04157, 0.003, 0.00884],
+        "size": [0.006, 0.0075, 0.126],
+        "color": "#4a1c23",
+        "name": "spine",
+        "group": "booklet",
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00279, 0.0064, 0.0035],
+        "radius": 0.019,
+        "height": 0.0008,
+        "color": "#c9a043",
+        "name": "crest ring",
+        "group": "crest",
+        "sides": 10,
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00279, 0.0068, 0.0035],
+        "radius": 0.0145,
+        "height": 0.0008,
+        "color": "#6f2a33",
+        "name": "crest field",
+        "group": "crest",
+        "sides": 10,
+        "yaw": 12
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.00279, 0.0072, 0.0035],
+        "radius": 0.008,
+        "height": 0.0008,
+        "color": "#c9a043",
+        "name": "crest globe",
+        "group": "crest",
+        "sides": 6,
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [-0.00636, 0.0064, -0.03954],
+        "size": [0.054, 0.0008, 0.008],
+        "color": "#c9a043",
+        "name": "title",
+        "group": "print",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [-0.00366, 0.0064, -0.02683],
+        "size": [0.036, 0.0008, 0.004],
+        "color": "#c9a043",
+        "name": "title line",
+        "group": "print",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [0.00986, 0.0064, 0.03675],
+        "size": [0.046, 0.0008, 0.007],
+        "color": "#c9a043",
+        "name": "word",
+        "group": "print",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [0.01256, 0.0064, 0.04947],
+        "size": [0.012, 0.0008, 0.006],
+        "color": "#c9a043",
+        "name": "chip mark",
+        "group": "print",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [-0.0056, 0.0035, -0.07446],
+        "size": [0.056, 0.0006, 0.05],
+        "color": "#f1ede2",
+        "name": "slip",
+        "group": "slip",
+        "yaw": 12
+      },
+      {
+        "type": "box",
+        "pos": [-0.00893, 0.004, -0.09011],
+        "size": [0.056, 0.0006, 0.007],
+        "color": "#4677b3",
+        "name": "slip stripe",
+        "group": "slip",
+        "yaw": 12
+      }
+    ]
+  }
+}

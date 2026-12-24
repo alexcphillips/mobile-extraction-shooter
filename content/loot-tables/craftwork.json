@@ -25,6 +25,10 @@
       "weight": 2
     },
     {
+      "item": "wedding-band",
+      "weight": 1.8
+    },
+    {
       "item": "antique-telescope",
       "weight": 1.5
     },
@@ -35,6 +39,11 @@
     {
       "item": "crystal-swan-ornament",
       "weight": 1.5
+    },
+    {
+      "item": "gold-coin",
+      "weight": 1,
+      "count": [1, 2]
     },
     {
       "item": "porcelain-koi-fish",

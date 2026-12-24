@@ -250,7 +250,7 @@ export const FLOORS = [
         ],
       },
       {
-        name: 'Seized cash', why: 'counting tables, strapped cash on pallets and shelves', loot: 'cash-room',
+        name: 'Seized cash', why: 'counting tables, strapped cash on pallets and shelves', loot: 'cash, its blend not yet made',
         rect: [262, 405, 272, 412], kind: 'room',
         things: [
           T('counting table', 264, 407.5, 265.9, 408.4), T('counting table', 267.5, 407.5, 269.4, 408.4),

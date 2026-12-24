@@ -4,7 +4,7 @@
 // Places whose builders set their own loot (the Substation, the cargo ship, the rail yard, the
 // Ferry Terminal's keys, the Customs director's key) aren't repeated here.
 
-import { SAFE, blend, each, lootPass, mix } from './mapkit/loot-pass.mjs';
+import { blend, each, lootPass, mix } from './mapkit/loot-pass.mjs';
 import { CARGO_MIX } from './port-ship.mjs';
 
 /** Port's loot, place by place (the order of the doc's table). */
@@ -30,7 +30,6 @@ export function portLoot(nodes, lib, prefabs) {
 
   // ---- West
   // Customs Office: seized goods, the firearms locker; high, heavy; the vault top.
-  L.fill('customs-director-safe', mix({ vault: 1 }));
   L.spotLoot('customs-armory-counter', blend('armory'));
   spots(
     ['customs-armory-cases', 'customs-cage-a-cases', 'customs-g-56-rifle-case-stack'],
@@ -61,12 +60,9 @@ export function portLoot(nodes, lib, prefabs) {
   spots(['customs-g-5-lab-bench', 'customs-g-7-lab-bench'], spotId, blend('seized-goods'), {
     chance: 0.6,
   });
-  spots(
-    ['customs-u-15-cash-counting-table', 'customs-u-17-cash-counting-table'],
-    spotId,
-    'cash-room-safe',
-    { chance: 0.5 },
-  );
+  spots(['customs-u-15-cash-counting-table', 'customs-u-17-cash-counting-table'], spotId, 'till', {
+    chance: 0.5,
+  });
   spots(['customs-u-23-cash-shelf', 'customs-u-25-cash-shelf'], spotId, 'till', {
     chance: 0.5,
     under: 1.3,
@@ -237,8 +233,7 @@ export function portLoot(nodes, lib, prefabs) {
   });
 
   // ---- South
-  // Ferry Terminal: passengers' things, the cash room and ticket office safes, servers.
-  L.fill('ferry-u-24-office-safe', undefined, SAFE); // harbor master
+  // Ferry Terminal: passengers' things, the cash room, servers.
   L.fill(['ferry-g-41-deposit-boxes', 'ferry-g-66-deposit-boxes'], blend('records-cabinet', 0.14), {
     kind: 'cabinet',
   });
@@ -424,12 +419,12 @@ export function portLoot(nodes, lib, prefabs) {
   });
   L.fill(['customs-prop-bag', 'customs-prop-case'], blend('smuggler-bag', 0.13));
   L.fill('customs-duty-case', blend('smuggler-bag', 0.13));
-  L.spot('customs-duty-cash-desk', 'customs-duty-desk-loot', 'cash-room-safe', { chance: 0.5 });
+  L.spot('customs-duty-cash-desk', 'customs-duty-desk-loot', 'till', { chance: 0.5 });
   L.fill('customs-shed-tools', blend('mechanic', 0.12));
   L.fill('customs-dock-s-crate', blend('sailor-kit', 0.13));
   L.fill('customs-dock-n-cabinet', blend('toolbox', 0.17));
   L.fill('customs-scan-suitcase', blend('smuggler-bag', 0.12));
-  L.spot('customs-u-20-metal-desk', 'customs-cash-desk-loot', 'cash-room-safe', {
+  L.spot('customs-u-20-metal-desk', 'customs-cash-desk-loot', 'till', {
     at: [0.1, 0.2],
     chance: 0.5,
   });

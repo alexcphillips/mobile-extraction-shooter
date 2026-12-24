@@ -139,7 +139,7 @@ const ROOMS = {
   supervisor: (W, D) => [
     P('bed', 0.05, D - 2.05, 1.4, 2.0), P('wardrobe', 1.55, D - 0.65, 1.2, 0.6, true),
     P('desk', W - 2.2, D - 0.75, 1.6, 0.7), P('chair', W - 1.6, D - 1.3, 0.45, 0.45),
-    P('safe', W - 0.6, 0.9, 0.55, 0.55, true), P('bookcase', W - 0.45, 1.6, 0.4, 1.2, true),
+    P('bookcase', W - 0.45, 1.6, 0.4, 1.2, true), // no safe: the user took it out
     P('armchair', W / 2 - 0.4, 1.0, 0.8, 0.8), P('side table', W / 2 + 0.5, 1.15, 0.5, 0.5),
   ],
   bathPair: null,
@@ -334,7 +334,7 @@ const B2 = {
           ],
         ),
         R('', 'Stair', '', [14.4, 0, 18.2, 5], 'stairwell', { wall: 's', at: 0.1, w: 3.6, open: true }, { stair: [14.5, 0.2, 18.1, 4.4] }),
-        R('2-306', "Supervisor's flat", 'private-safe, the dorm ledger', [18.2, 0, 25.6, 5], 'supervisor', { wall: 's', at: 0.4 }),
+        R('2-306', "Supervisor's flat", 'the dorm ledger', [18.2, 0, 25.6, 5], 'supervisor', { wall: 's', at: 0.4 }),
         R('2-307', 'LOCKED flat (2-307 key)', 'locked-flat', [20.6, 7.4, 25.6, 12.4], 'flat', { wall: 'w', at: 1.4 }, { key: true }),
         // its door is gone, and its east wall has fallen in onto the south wing's hall
         R('2-305', 'squatted, broken through', 'personal-bag', [13.2, 7.4, 18.2, 12.4], 'bed:messy', { wall: 'n', at: 0.4, style: 'missing' }, { links: [[18.1, 9.2, 18.3, 10.8, 17.6, 10.0]] }),

@@ -2,39 +2,42 @@
   "formatVersion": 1,
   "id": "bar",
   "name": "Bar",
-  "rolls": [1, 2],
+  "rolls": [
+    1,
+    2
+  ],
   "items": [
     {
       "item": "bottle-of-vodka",
-      "weight": 5
+      "weight": 3
     },
     {
       "item": "dark-rum",
-      "weight": 3
+      "weight": 4.5
     },
     {
       "item": "aged-bourbon",
-      "weight": 1.4
+      "weight": 2.2
     },
     {
       "item": "vintage-champagne",
-      "weight": 0.4
+      "weight": 0.6
     },
     {
       "item": "cigarette-carton",
-      "weight": 3
+      "weight": 3.5
     },
     {
       "item": "cigar-box",
-      "weight": 1.4
+      "weight": 1.5
     },
     {
       "item": "flip-lighter",
-      "weight": 5
+      "weight": 3
     },
     {
       "item": "matches",
-      "weight": 5
+      "weight": 3
     }
   ]
 }

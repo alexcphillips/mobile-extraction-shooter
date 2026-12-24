@@ -13,15 +13,19 @@
 // off a map that the map rolls; a container or spot that writes out a mix of several tables
 // instead of naming a blend from content/loot-blends (LB-4); a Hangar cost item no live map
 // rolls and no vendor sells.
-// Warnings: an item rolled MEDIAN_HIGH times its rarity's median or more, or MEDIAN_LOW of
-// it or less (live maps added up); one item at least KIND_SHARE of what a container kind
+// Warnings: a container whose rolls can come to more than its grid holds, so the game drops
+// what doesn't fit; on one map, an item rolled MEDIAN_HIGH times the median of its rarity and
+// category or more, or MEDIAN_LOW of it or less; one item at least KIND_SHARE of what a container kind
 // holds (kinds picking at least KIND_MIN items a raid); a category's share of a map's loot
 // outside its band; a loot item only one container or spot rolls; a Hangar cost item one
 // live map can't roll (and no vendor sells). --errors hides warnings.
 //
 // Limits:
 //   OFTEN_ROLLS 3 and FEW_ITEMS 8: three rolls a raid is a table a player meets most raids.
-//   MEDIAN_HIGH 2.5, MEDIAN_LOW 0.25: rolls per raid against the item's rarity's median.
+//   MEDIAN_HIGH 2.5, MEDIAN_LOW 0.25: rolls per raid against the median of the map's items
+//     of the same rarity and category. MEDIAN_GROUP 6: only among that many items or more.
+//   OVERFLOW_SHARE 0.01: a container kind and mix that loses an item to a full grid in one
+//     opening in a hundred or more (rolled OVERFLOW_ROLLS times with the game's own code).
 //   KIND_SHARE 0.4, KIND_MIN 1: an item in two of five picks reads as "this box is X".
 // The tutorial counts for "can it roll" only; its loot isn't in the shares.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -34,17 +38,65 @@ const LIMITS = {
   fewItems: 8,
   medianHigh: 2.5,
   medianLow: 0.25,
+  medianGroup: 6,
+  overflowShare: 0.01,
   kindShare: 0.4,
   kindMin: 1,
 };
-const LIVE = ['port', 'calder'];
-const PRESENCE_ONLY = ['tutorial'];
+// Port is frozen until it is retired: it still counts for what can roll (it is playable),
+// but its shares, medians and targets are not judged.
+const LIVE = ['calder'];
+const PRESENCE_ONLY = ['port', 'tutorial'];
 
 const args = process.argv.slice(2);
 const opt = (f) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
 const keep = JSON.parse(readFileSync(resolve(import.meta.dirname, 'loot-check-keep.json'), 'utf8'));
 
 const ctx = await loadLoot();
+
+/** How many times each kind and mix is rolled to find what its grid can't hold. */
+const OVERFLOW_ROLLS = 2000;
+/**
+ * Each container kind and mix on a map, rolled and packed with the game's own code (rollMix,
+ * addItem) from one fixed seed: the share of openings in which something didn't fit and was
+ * left out. A single item too big for the grid is the `fit` error's; this is several items
+ * that fit alone but not together.
+ */
+function overflows(map) {
+  const { lib, kinds, blends, tables, items } = ctx;
+  const groups = new Map();
+  for (const m of map.markers) {
+    if (m.type !== 'lootContainer') continue;
+    const mix = lib.containerMix(m, kinds, blends, tables);
+    const grid = kinds.get(m.container)?.grid;
+    if (!mix || !grid) continue;
+    const key = `${m.container} ${JSON.stringify(mix)}`;
+    if (!groups.has(key)) groups.set(key, { kind: m.container, grid, mix, ids: [] });
+    groups.get(key).ids.push(m.id);
+  }
+  const out = [];
+  for (const g of groups.values()) {
+    const rng = lib.createRng(7);
+    let lost = 0;
+    for (let k = 0; k < OVERFLOW_ROLLS; k++) {
+      const box = lib.createGrid(g.grid[0], g.grid[1], true);
+      let left = 0;
+      for (const item of lib.rollMix(items, tables, g.mix, rng))
+        left += lib.addItem(items, box, item);
+      if (left > 0) lost++;
+    }
+    if (lost)
+      out.push({
+        kind: g.kind,
+        grid: g.grid,
+        tables: Object.keys(g.mix.tables),
+        placed: g.ids.length,
+        example: g.ids[0],
+        share: lost / OVERFLOW_ROLLS,
+      });
+  }
+  return out;
+}
 const maps = [];
 for (const id of [...LIVE, ...PRESENCE_ONLY]) {
   const map = ctx.compile(id);
@@ -72,6 +124,7 @@ for (const id of [...LIVE, ...PRESENCE_ONLY]) {
     .map((m) => m.id);
   maps.push({
     id,
+    overflows: overflows(map),
     volume: LIVE.includes(id),
     ownMixes,
     itemRolls,

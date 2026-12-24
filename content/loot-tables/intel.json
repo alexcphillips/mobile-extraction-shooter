@@ -5,10 +5,6 @@
   "rolls": [1, 2],
   "items": [
     {
-      "item": "personnel-records",
-      "weight": 4
-    },
-    {
       "item": "encrypted-usb-drive",
       "weight": 2
     },

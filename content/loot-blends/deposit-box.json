@@ -2,12 +2,10 @@
   "formatVersion": 1,
   "id": "deposit-box",
   "name": "Deposit box",
-  "about": "A safe-deposit box: one or two things put away for good, keepsakes and now and then a fine piece or jewelry.",
+  "about": "A safe-deposit box: one or two things put away for good, jewelry, papers, cash and the odd keepsake.",
   "mix": {
     "tables": {
-      "keepsakes": 1,
-      "safe-jewelry": 0.15,
-      "craftwork-fine": 0.06
+      "deposit-box": 1
     },
     "each": true,
     "rolls": [1, 2]

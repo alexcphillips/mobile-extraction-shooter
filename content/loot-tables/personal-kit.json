@@ -6,11 +6,11 @@
   "items": [
     {
       "item": "matches",
-      "weight": 4
+      "weight": 3
     },
     {
       "item": "flip-lighter",
-      "weight": 4
+      "weight": 3
     },
     {
       "item": "bottle-of-water",
@@ -25,12 +25,8 @@
       "weight": 4
     },
     {
-      "item": "incident-report",
-      "weight": 4
-    },
-    {
       "item": "shattered-pocketwatch",
-      "weight": 4
+      "weight": 3
     },
     {
       "item": "bandage",
@@ -44,10 +40,6 @@
     {
       "item": "thermobrew",
       "weight": 2
-    },
-    {
-      "item": "survey-map-collection",
-      "weight": 1.5
     },
     {
       "item": "antique-telescope",
@@ -71,6 +63,14 @@
       "item": "ammo-357-jhp",
       "weight": 0.8,
       "count": [6, 18]
+    },
+    {
+      "item": "passport",
+      "weight": 0.1
+    },
+    {
+      "item": "cigarette-carton",
+      "weight": 0.8
     }
   ]
 }

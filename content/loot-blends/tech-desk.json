@@ -6,7 +6,8 @@
   "mix": {
     "tables": {
       "electronics": 1,
-      "pc-parts": 0.5,
+      "computer-parts-basic": 0.25,
+      "computer-parts-highend": 0.25,
       "documents": 0.2,
       "mythic-electronics": 0.009
     },

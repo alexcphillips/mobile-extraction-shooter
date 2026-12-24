@@ -6,7 +6,7 @@
   "mix": {
     "tables": {
       "medicine-cabinet": 1,
-      "medical": 0.67,
+      "meds": 0.67,
       "mythic-medical": 0.01
     },
     "each": true

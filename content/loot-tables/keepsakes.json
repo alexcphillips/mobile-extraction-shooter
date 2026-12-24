@@ -5,6 +5,7 @@
   "rolls": [1, 1],
   "items": [
     { "item": "handcrafted-music-box", "weight": 18 },
+    { "item": "wedding-band", "weight": 14 },
     { "item": "antique-telescope", "weight": 14 },
     { "item": "ornate-teacup", "weight": 12 },
     { "item": "crystal-swan-ornament", "weight": 11 },

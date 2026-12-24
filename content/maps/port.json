@@ -7949,7 +7949,6 @@
               "type": "door",
               "pos": [239, 3.6, 92],
               "size": [0.96, 2.08],
-              "key": "customs-director-key",
               "thickness": 0.12,
               "name": "Director's office",
               "color": "#5a5d60"
@@ -11111,46 +11110,6 @@
               "pos": [228.6, 3.6, 90.5],
               "id": "customs-brief-chair-4-4",
               "yaw": 90
-            },
-            {
-              "type": "prefab",
-              "prefab": "office-safe",
-              "pos": [235.53, 3.6, 87],
-              "id": "customs-director-safe",
-              "yaw": 90,
-              "loot": {
-                "container": "office-safe",
-                "searched": "office-safe-open",
-                "mix": {
-                  "tables": {
-                    "vault": 1
-                  }
-                }
-              }
-            },
-            {
-              "type": "lootSpawn",
-              "id": "customs-key-custody",
-              "pos": [223, 1.2, 107.5],
-              "lootTable": "customs-director-key",
-              "oneOf": "customs-director-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "customs-key-duty",
-              "pos": [247.5, 0.8, 106.6],
-              "lootTable": "customs-director-key",
-              "oneOf": "customs-director-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "customs-key-security",
-              "pos": [223.5, 1, 120],
-              "lootTable": "customs-director-key",
-              "oneOf": "customs-director-key",
-              "chance": 0.5
             },
             {
               "id": "customs-house-face-1",
@@ -14861,14 +14820,14 @@
               "type": "lootSpawn",
               "id": "customs-u-15-cash-counting-table-loot",
               "pos": [221.6, 4.38, 99.2],
-              "lootTable": "cash-room-safe",
+              "lootTable": "till",
               "chance": 0.5
             },
             {
               "type": "lootSpawn",
               "id": "customs-u-17-cash-counting-table-loot",
               "pos": [223.5, 4.38, 103.05],
-              "lootTable": "cash-room-safe",
+              "lootTable": "till",
               "chance": 0.5
             },
             {
@@ -14889,14 +14848,14 @@
               "type": "lootSpawn",
               "id": "customs-duty-desk-loot",
               "pos": [252.2, 0.78, 111.3],
-              "lootTable": "cash-room-safe",
+              "lootTable": "till",
               "chance": 0.5
             },
             {
               "type": "lootSpawn",
               "id": "customs-cash-desk-loot",
               "pos": [227.5, 4.38, 96.5],
-              "lootTable": "cash-room-safe",
+              "lootTable": "till",
               "chance": 0.5
             },
             {
@@ -80652,14 +80611,14 @@
               "type": "lootSpawn",
               "id": "court-parts-shelf-1-loot",
               "pos": [58.55, 0.97, 34.6],
-              "lootTable": "depot-mechanic",
+              "lootTable": "mechanic-parts",
               "chance": 0.6
             },
             {
               "type": "lootSpawn",
               "id": "court-parts-batteries-loot",
               "pos": [60.8, 1.16, 37.4],
-              "lootTable": "depot-mechanic",
+              "lootTable": "mechanic-parts",
               "chance": 0.6
             }
           ]
@@ -91213,7 +91172,7 @@
               "type": "lootSpawn",
               "id": "tires-shelf-1-loot",
               "pos": [-5.4, 0.97, -2.5],
-              "lootTable": "depot-mechanic",
+              "lootTable": "mechanic-parts",
               "chance": 0.6
             }
           ]
@@ -98621,7 +98580,6 @@
                       "type": "door",
                       "pos": [-41.75, 3.6, -2.8],
                       "size": [1, 2.18],
-                      "key": "substation-keycard",
                       "thickness": 0.12,
                       "name": "Substation key room",
                       "color": "#6b4a3a"
@@ -98960,11 +98918,7 @@
                       "pos": [-28.75, 0.21, -2],
                       "yaw": -90,
                       "loot": {
-                        "container": "metal-cabinet",
-                        "mix": {
-                          "blend": "switch-room",
-                          "empty": 0.5
-                        }
+                        "container": "metal-cabinet"
                       }
                     },
                     {
@@ -98972,11 +98926,7 @@
                       "prefab": "metal-cabinet",
                       "pos": [-30.65, 3.61, -16.95],
                       "loot": {
-                        "container": "metal-cabinet",
-                        "mix": {
-                          "blend": "switch-room",
-                          "empty": 0.5
-                        }
+                        "container": "metal-cabinet"
                       }
                     },
                     {
@@ -100877,11 +100827,7 @@
                   "pos": [12.45, 1.2, 10.1],
                   "yaw": 90,
                   "loot": {
-                    "container": "electrical-cabinet",
-                    "mix": {
-                      "blend": "switch-room",
-                      "empty": 0.35
-                    }
+                    "container": "electrical-cabinet"
                   }
                 },
                 {
@@ -101319,11 +101265,7 @@
                   "pos": [38.97, 0.2, 22.2],
                   "yaw": 90,
                   "loot": {
-                    "container": "electrical-cabinet",
-                    "mix": {
-                      "blend": "switch-room",
-                      "empty": 0.35
-                    }
+                    "container": "electrical-cabinet"
                   }
                 },
                 {
@@ -101510,11 +101452,7 @@
                   "pos": [-3, 0.2, 28.6],
                   "yaw": 180,
                   "loot": {
-                    "container": "metal-cabinet",
-                    "mix": {
-                      "blend": "switch-room",
-                      "empty": 0.46
-                    }
+                    "container": "metal-cabinet"
                   }
                 },
                 {
@@ -101523,11 +101461,7 @@
                   "pos": [-4.8, 0.2, 25.4],
                   "yaw": 90,
                   "loot": {
-                    "container": "freight-crate",
-                    "mix": {
-                      "blend": "switch-room",
-                      "empty": 0.38
-                    }
+                    "container": "freight-crate"
                   }
                 },
                 {
@@ -103064,11 +102998,7 @@
                   "pos": [-21.3, -3, 16.8],
                   "yaw": -90,
                   "loot": {
-                    "container": "metal-cabinet",
-                    "mix": {
-                      "blend": "switch-room",
-                      "empty": 0.31
-                    }
+                    "container": "metal-cabinet"
                   }
                 },
                 {
@@ -103258,32 +103188,7 @@
               "name": "keycard spots",
               "gen": "substation/substation/keycard-spots",
               "pos": [0, 0, 0],
-              "nodes": [
-                {
-                  "type": "lootSpawn",
-                  "id": "substation-keycard-desk-floor",
-                  "pos": [-35.3, 4.37, -14.6],
-                  "lootTable": "substation-keycard",
-                  "oneOf": "substation-keycard",
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "substation-keycard-desks-room",
-                  "pos": [-42.5, 0.96, -11.5],
-                  "lootTable": "substation-keycard",
-                  "oneOf": "substation-keycard",
-                  "chance": 0.5
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "substation-keycard-spares",
-                  "pos": [-9.25, 1.13, 23.4],
-                  "lootTable": "substation-keycard",
-                  "oneOf": "substation-keycard",
-                  "chance": 0.5
-                }
-              ]
+              "nodes": []
             },
             {
               "type": "group",
@@ -105208,9 +105113,7 @@
           "loot": {
             "container": "electrical-cabinet",
             "mix": {
-              "tables": {
-                "substation": 1
-              },
+              "tables": {},
               "empty": 0.6,
               "each": true
             }
@@ -105229,15 +105132,6 @@
               "empty": 0.25
             }
           }
-        },
-        {
-          "type": "lootSpawn",
-          "id": "ss-dig-loot",
-          "pos": [22.71, -2.98, 99.98],
-          "mix": {
-            "blend": "switch-room"
-          },
-          "chance": 0.8
         }
       ]
     },
@@ -105259,17 +105153,6 @@
               "prefab": "armored-van",
               "pos": [0, 0, 0],
               "id": "cash-van"
-            },
-            {
-              "type": "prefab",
-              "prefab": "office-safe",
-              "pos": [0, 0.8, 0.38],
-              "id": "cash-van-safe",
-              "yaw": 180,
-              "loot": {
-                "container": "office-safe",
-                "searched": "office-safe-open"
-              }
             },
             {
               "id": "cash-van-shelf",
@@ -105299,8 +105182,7 @@
               "prefab": "jewelry-case",
               "pos": [-0.8, 2, -1.3],
               "id": "cash-van-jewelry",
-              "yaw": 90,
-              "spotLoot": "jewelry-mixed"
+              "yaw": 90
             },
             {
               "type": "prefab",
@@ -127877,10 +127759,7 @@
           "id": "cm-ecr-cabinet",
           "yaw": -90,
           "loot": {
-            "container": "electrical-cabinet",
-            "mix": {
-              "blend": "switch-room"
-            }
+            "container": "electrical-cabinet"
           }
         },
         {
@@ -128081,7 +127960,6 @@
           "type": "door",
           "pos": [485, -1, 178],
           "size": [1.16, 2.08],
-          "key": "citadel-key",
           "thickness": 0.12,
           "name": "Citadel",
           "color": "#3d4245"
@@ -128159,17 +128037,6 @@
             "mix": {
               "blend": "military-server"
             }
-          }
-        },
-        {
-          "type": "prefab",
-          "prefab": "office-safe",
-          "pos": [491.3, -1, 184],
-          "id": "cm-citadel-safe",
-          "yaw": -90,
-          "loot": {
-            "container": "office-safe",
-            "searched": "office-safe-open"
           }
         },
         {
@@ -128669,7 +128536,6 @@
           "pos": [483, 12.4, 147],
           "yaw": 90,
           "size": [1.16, 2.08],
-          "key": "captains-cabin-key",
           "thickness": 0.12,
           "name": "Captain's cabin",
           "color": "#5a4a3a"
@@ -131985,14 +131851,6 @@
           "yaw": -90
         },
         {
-          "type": "lootSpawn",
-          "id": "cm-key-office",
-          "pos": [493.6, 6.76, 142.4],
-          "lootTable": "captains-cabin-key",
-          "oneOf": "cm-captain-key",
-          "chance": 0.55
-        },
-        {
           "type": "prefab",
           "prefab": "kitchen-run",
           "pos": [478, 6, 160.6],
@@ -132185,13 +132043,6 @@
           "id": "cm-captain-chair"
         },
         {
-          "type": "lootSpawn",
-          "id": "cm-captain-key",
-          "pos": [478.5, 13.16, 144.2],
-          "lootTable": "citadel-key",
-          "chance": 0.25
-        },
-        {
           "type": "prefab",
           "prefab": "bed-double",
           "pos": [480.6, 12.4, 148.2],
@@ -132215,7 +132066,7 @@
           "type": "lootSpawn",
           "id": "cm-captain-bottle",
           "pos": [477.6, 13.16, 144.2],
-          "lootTable": "fine-wine",
+          "lootTable": "top-shelf",
           "chance": 0.3
         },
         {
@@ -132256,13 +132107,6 @@
           "id": "cm-cheng-laptop"
         },
         {
-          "type": "lootSpawn",
-          "id": "cm-key-cheng",
-          "pos": [488.2, 13.16, 148.9],
-          "lootTable": "citadel-key",
-          "chance": 0.08
-        },
-        {
           "type": "prefab",
           "prefab": "bunk-bed",
           "pos": [475, 12.4, 159.9],
@@ -132283,14 +132127,6 @@
           "spotLoot": {
             "blend": "officers-cabin"
           }
-        },
-        {
-          "type": "lootSpawn",
-          "id": "cm-key-choff",
-          "pos": [480.6, 13.16, 158.2],
-          "lootTable": "captains-cabin-key",
-          "oneOf": "cm-captain-key",
-          "chance": 0.55
         },
         {
           "type": "prefab",
@@ -132337,14 +132173,6 @@
           "pos": [478.2, 15.6, 146.3],
           "size": [2.4, 0.95, 1.6],
           "color": "#4c5256"
-        },
-        {
-          "type": "lootSpawn",
-          "id": "cm-key-bridge",
-          "pos": [478.2, 16.55, 146.3],
-          "lootTable": "captains-cabin-key",
-          "oneOf": "cm-captain-key",
-          "chance": 0.55
         },
         {
           "type": "lootSpawn",
@@ -138074,7 +137902,7 @@
               "type": "lootSpawn",
               "id": "osv-office-desk-2-loot",
               "pos": [23, 2.78, -6.8],
-              "lootTable": "medical",
+              "lootTable": "meds",
               "chance": 0.7
             },
             {
@@ -142064,13 +141892,6 @@
         },
         {
           "type": "lootSpawn",
-          "id": "plot-cafe-coffee",
-          "pos": [11.08, 0.97, -2.05],
-          "lootTable": "coffee-shop",
-          "chance": 0.5
-        },
-        {
-          "type": "lootSpawn",
           "id": "plot-lockup-shelf-loot",
           "pos": [-3.6, 0.97, -1],
           "lootTable": "industrial",
@@ -143760,13 +143581,6 @@
           "id": "rail-gang-chest"
         },
         {
-          "type": "lootSpawn",
-          "id": "rail-drum-hydraulics",
-          "pos": [73.4, 0, 289.7],
-          "lootTable": "hydraulics",
-          "chance": 0.35
-        },
-        {
           "type": "prefab",
           "prefab": "freight-crate",
           "pos": [76.4, 1.3, 286.5],
@@ -143839,11 +143653,7 @@
           "pos": [4.3, 0, 281.3],
           "id": "rail-relay-cabinet",
           "loot": {
-            "container": "electrical-cabinet",
-            "mix": {
-              "blend": "switch-room",
-              "empty": 0.13
-            }
+            "container": "electrical-cabinet"
           }
         },
         {
@@ -157224,7 +157034,7 @@
               "type": "lootSpawn",
               "id": "yc-voltex-floor",
               "pos": [-3.2, 0.22, 4.55],
-              "lootTable": "pc-parts",
+              "lootTable": "computer-parts-basic",
               "chance": 0.8
             },
             {
@@ -182841,7 +182651,6 @@
               "type": "door",
               "pos": [1.4, 3.6, -1.2],
               "size": [0.96, 2.08],
-              "key": "dorms-room-210-key",
               "thickness": 0.12,
               "name": "Dorms bn upper cd-fl",
               "color": "#7a6048"
@@ -183048,30 +182857,6 @@
               "prefab": "floor-collapse-narrow",
               "pos": [26.2, 0, -4.5],
               "id": "bn-collapse-1"
-            },
-            {
-              "type": "lootSpawn",
-              "id": "dorms-room-210-key-lodge",
-              "pos": [-7.4, 0.8, 5.5],
-              "lootTable": "dorms-room-210-key",
-              "oneOf": "dorms-room-210-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "dorms-room-210-key-nurse",
-              "pos": [8, 0.8, -7.3],
-              "lootTable": "dorms-room-210-key",
-              "oneOf": "dorms-room-210-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "dorms-room-210-key-cards",
-              "pos": [8, 4.48, 4.1],
-              "lootTable": "dorms-room-210-key",
-              "oneOf": "dorms-room-210-key",
-              "chance": 0.5
             },
             {
               "id": "bn-ext-1",
@@ -190615,7 +190400,6 @@
               "type": "door",
               "pos": [15, 3.6, 0],
               "size": [0.96, 2.08],
-              "key": "dorms-room-203-key",
               "thickness": 0.12,
               "name": "Dorms bs upper ch-a3l",
               "color": "#7a6048"
@@ -190841,30 +190625,6 @@
               "pos": [4.5, 0, -3.8],
               "id": "bs-collapse-1",
               "yaw": 90
-            },
-            {
-              "type": "lootSpawn",
-              "id": "dorms-room-203-key-office",
-              "pos": [-0.2, 0.8, 7.3],
-              "lootTable": "dorms-room-203-key",
-              "oneOf": "dorms-room-203-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "dorms-room-203-key-laundromat",
-              "pos": [-26.5, 0.77, 4.6],
-              "lootTable": "dorms-room-203-key",
-              "oneOf": "dorms-room-203-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "dorms-room-203-key-cards",
-              "pos": [-21.7, 4.48, 1.9],
-              "lootTable": "dorms-room-203-key",
-              "oneOf": "dorms-room-203-key",
-              "chance": 0.5
             },
             {
               "type": "stairs",
@@ -197692,13 +197452,6 @@
               "prefab": "roll-cage",
               "pos": [-19.4, 6.4, -5.4],
               "id": "wh-pt-cage2-3"
-            },
-            {
-              "type": "lootSpawn",
-              "id": "wh-pt-reactor",
-              "pos": [-26, 6.4, -2],
-              "lootTable": "reactor-freight",
-              "chance": 0.03
             },
             {
               "type": "prefab",
@@ -233718,24 +233471,6 @@
             },
             {
               "type": "lootSpawn",
-              "id": "ws-stores-shelf-1-loot",
-              "pos": [30.4, 0.97, 17.4],
-              "mix": {
-                "blend": "hydraulics-bay"
-              },
-              "chance": 0.7
-            },
-            {
-              "type": "lootSpawn",
-              "id": "ws-stores-shelf-2-loot",
-              "pos": [31.7, 0.97, 17.4],
-              "mix": {
-                "blend": "hydraulics-bay"
-              },
-              "chance": 0.7
-            },
-            {
-              "type": "lootSpawn",
               "id": "ws-foreman-desk-loot",
               "pos": [18, 5.18, 25.6],
               "mix": {
@@ -233794,15 +233529,6 @@
               "pos": [20.4, 5.37, 21],
               "mix": {
                 "blend": "office-desk"
-              },
-              "chance": 0.6
-            },
-            {
-              "type": "lootSpawn",
-              "id": "ws-stores-desk-loot",
-              "pos": [33.4, 0.78, 22.8],
-              "mix": {
-                "blend": "hydraulics-bay"
               },
               "chance": 0.6
             }
@@ -235634,11 +235360,7 @@
               "id": "ss-switchgear",
               "yaw": 0,
               "loot": {
-                "container": "electrical-cabinet",
-                "mix": {
-                  "blend": "switch-room",
-                  "empty": 0.1
-                }
+                "container": "electrical-cabinet"
               }
             },
             {
@@ -235885,10 +235607,7 @@
               "id": "ss-yard-chest",
               "yaw": 180,
               "loot": {
-                "container": "tool-cabinet",
-                "mix": {
-                  "blend": "hydraulics-bay"
-                }
+                "container": "tool-cabinet"
               }
             }
           ]
@@ -238605,10 +238324,7 @@
               "type": "prefab",
               "prefab": "fab-table",
               "pos": [534, 3.7, 211],
-              "id": "sw-tween-table",
-              "spotLoot": {
-                "blend": "hydraulics-bay"
-              }
+              "id": "sw-tween-table"
             },
             {
               "type": "prefab",
@@ -240083,13 +239799,6 @@
               "pos": [541, 0, 200],
               "id": "sw-north-container",
               "yaw": 90
-            },
-            {
-              "type": "lootSpawn",
-              "id": "sw-tween-drums-loot",
-              "pos": [554, 4.8, 217.6],
-              "lootTable": "hydraulics",
-              "chance": 0.5
             },
             {
               "type": "lootSpawn",
@@ -241746,28 +241455,28 @@
               "type": "lootSpawn",
               "id": "mg-parts-shelf-1-loot",
               "pos": [-15.87, 0.97, -16.4],
-              "lootTable": "depot-mechanic",
+              "lootTable": "mechanic-parts",
               "chance": 0.6
             },
             {
               "type": "lootSpawn",
               "id": "mg-parts-island-2-loot",
               "pos": [-12, 0.97, -11.15],
-              "lootTable": "depot-mechanic",
+              "lootTable": "mechanic-parts",
               "chance": 0.6
             },
             {
               "type": "lootSpawn",
               "id": "mg-parts-island-4-loot",
               "pos": [-12, 0.97, -10.6],
-              "lootTable": "depot-mechanic",
+              "lootTable": "mechanic-parts",
               "chance": 0.6
             },
             {
               "type": "lootSpawn",
               "id": "mg-parts-batteries-loot",
               "pos": [-14.6, 1.16, -6.4],
-              "lootTable": "depot-mechanic",
+              "lootTable": "mechanic-parts",
               "chance": 0.6
             },
             {
@@ -244962,20 +244671,20 @@
               "type": "lootSpawn",
               "id": "os-shelf-2-loot",
               "pos": [-6.3, 0.97, -4.87],
-              "lootTable": "port-fuel",
+              "lootTable": "fuel-and-oil",
               "chance": 0.6
             },
             {
               "type": "lootSpawn",
               "id": "os-cage-shelf-loot",
               "pos": [-8.8, 0.97, 3.1],
-              "lootTable": "port-fuel"
+              "lootTable": "fuel-and-oil"
             },
             {
               "type": "lootSpawn",
               "id": "os-shelf-1-loot",
               "pos": [-7.6, 0.97, -4.87],
-              "lootTable": "port-fuel"
+              "lootTable": "fuel-and-oil"
             }
           ]
         },
@@ -245686,7 +245395,6 @@
               "type": "door",
               "pos": [16, 0, 21],
               "size": [0.96, 2.08],
-              "key": "ferry-lost-property-key",
               "thickness": 0.12,
               "name": "Ferry Terminal ground bo-lp",
               "color": "#5a5d60"
@@ -245932,7 +245640,6 @@
               "type": "door",
               "pos": [52, 3.6, 26],
               "size": [0.96, 2.08],
-              "key": "ferry-server-room-key",
               "thickness": 0.12,
               "name": "Ferry Terminal upper sv-uc",
               "color": "#5a5d60"
@@ -246612,7 +246319,7 @@
                 "container": "metal-cabinet",
                 "mix": {
                   "tables": {
-                    "medical": 1
+                    "meds": 1
                   },
                   "empty": 0.3,
                   "each": true
@@ -247690,7 +247397,7 @@
                 "container": "ems-bag",
                 "mix": {
                   "tables": {
-                    "medical": 1
+                    "meds": 1
                   },
                   "empty": 0.3,
                   "each": true
@@ -247861,17 +247568,6 @@
               "pos": [42, 3.6, 33],
               "id": "ferry-u-23-executive-desk",
               "yaw": 180
-            },
-            {
-              "type": "prefab",
-              "prefab": "office-safe",
-              "pos": [47.47, 3.6, 31],
-              "id": "ferry-u-24-office-safe",
-              "yaw": -90,
-              "loot": {
-                "container": "office-safe",
-                "searched": "office-safe-open"
-              }
             },
             {
               "type": "prefab",
@@ -251408,78 +251104,6 @@
               "pos": [140.87, 0, 66],
               "id": "annex-dive-sink",
               "yaw": -90
-            },
-            {
-              "type": "lootSpawn",
-              "id": "ferry-lost-property-key-baggage-office",
-              "pos": [16, 0.77, 13.4],
-              "lootTable": "ferry-lost-property-key",
-              "oneOf": "ferry-lost-property-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "ferry-lost-property-key-ticket-office",
-              "pos": [24.5, 0.77, 12],
-              "lootTable": "ferry-lost-property-key",
-              "oneOf": "ferry-lost-property-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "ferry-lost-property-key-cash-room",
-              "pos": [24.5, 0.77, 22],
-              "lootTable": "ferry-lost-property-key",
-              "oneOf": "ferry-lost-property-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "ferry-server-room-key-harbor-master",
-              "pos": [42.6, 4.44, 33.2],
-              "lootTable": "ferry-server-room-key",
-              "oneOf": "ferry-server-room-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "ferry-server-room-key-secretary",
-              "pos": [31.7, 4.37, 32.9],
-              "lootTable": "ferry-server-room-key",
-              "oneOf": "ferry-server-room-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "ferry-server-room-key-radar-room",
-              "pos": [70, 4.59, 34],
-              "lootTable": "ferry-server-room-key",
-              "oneOf": "ferry-server-room-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "harbor-spares-key-annex-office",
-              "pos": [113, 0.77, 65.1],
-              "lootTable": "harbor-spares-key",
-              "oneOf": "harbor-spares-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "harbor-spares-key-stores-office",
-              "pos": [135.5, 3.97, 20.9],
-              "lootTable": "harbor-spares-key",
-              "oneOf": "harbor-spares-key",
-              "chance": 0.5
-            },
-            {
-              "type": "lootSpawn",
-              "id": "harbor-spares-key-garage-bench",
-              "pos": [107.87, 0.93, 36],
-              "lootTable": "harbor-spares-key",
-              "oneOf": "harbor-spares-key",
-              "chance": 0.5
             },
             {
               "id": "ferry-ext-base-1",

@@ -6,7 +6,7 @@
   "mix": {
     "tables": {
       "bar": 1,
-      "fine-wine": 0.25
+      "top-shelf": 0.25
     },
     "each": true
   }

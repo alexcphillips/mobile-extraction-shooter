@@ -259,21 +259,30 @@ export function calderLoot(nodes, lib, prefabs) {
   L.swap(['hotel-f91-server-rack', 'hotel-f67-server-rack'], 'loot-server');
   L.fill('hotel-f91-server-rack', blend('military-server'));
   tables(['hotel-f90-folding-table-set'], blend('camp-table'));
-  L.fill('hotel-loot-command-safe', mix({ 'command-safe': 1 }), SAFE);
-  // record drawers: the command post's, the law firm's, the bank's, the shopkeeper's
+  L.fill('hotel-loot-command-safe', blend('command-safe'), SAFE);
+  // the command post's files are the one cabinet of secrets on the map
+  L.fill('hotel-loot-command-files', blend('intel-files'));
+  // plain record drawers: the law firm's, the shopkeeper's
   L.fill(
     [
-      'hotel-loot-command-files',
+      'office-f94-filing-cabinet',
+      'office-f113-filing-cabinet',
       'office-loot-archive-files',
       'office-loot-archive-files-2',
       'office-loot-associates-files',
+      'grocery-loot-office-files',
+    ],
+    blend('records-cabinet'),
+  );
+  // the bank's own paperwork, not the command post's or the law firm's
+  L.fill(
+    [
       'bank-loot-manager-files',
       'bank-loot-accounts-files-1',
       'bank-loot-accounts-files-2',
       'bank-loot-loans-files',
-      'grocery-loot-office-files',
     ],
-    blend('records-cabinet'),
+    blend('bank-records'),
   );
   L.spot('hotel-f66-ops-table', 'hotel-f70-loot', 'intel');
   tables(['hotel-f69-folding-table-set'], blend('office-intel'));
@@ -348,7 +357,7 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('office-loot-voltex-rack', blend('server-highend')); // a third (the user's call)
   // the locked room's safe holds what the room is for (calder.md): the company's backups,
   // encryption kit and prototype parts
-  L.fill('office-loot-voltex-safe', mix({ 'voltex-safe': 1 }), SAFE);
+  L.fill('office-loot-voltex-safe', blend('voltex-safe'), SAFE);
 
   // ---- Bank: customers' things and a little cash; the safe deposit room (key) the map's best
   // single room, sometimes a legendary, but the bank as a whole under the hotel and offices.
@@ -359,10 +368,10 @@ export function calderLoot(nodes, lib, prefabs) {
   );
   L.spots(
     ['bank-f26-cash-counting-table'],
-    blend('cash-room'),
+    blend('bank-cash'),
     { at: [-0.06, 0.32], chance: 0.6, under: 0.9 }, // its front edge, clear of the machines
   );
-  L.spots(['bank-f27-cash-shelf'], blend('cash-room'), {
+  L.spots(['bank-f27-cash-shelf'], blend('bank-cash'), {
     chance: 0.6,
     under: 1.3,
   });
@@ -371,22 +380,22 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('bank-loot-bay-toolbox', mix({ 'hand-tools': 1 }, { empty: 0.25 }));
   L.spotLoot('bank-loot-manager-desk', clerk);
   L.spot('bank-f18-metal-shelving', 'bank-f18-loot', clerk, { chance: 0.4, under: 1.3 });
-  L.spot('bank-f25-cash-pallet', 'bank-f25-loot', blend('cash-room'), {
+  L.spot('bank-f25-cash-pallet', 'bank-f25-loot', blend('bank-cash'), {
     at: [0.3, -0.25],
     chance: 0.5,
   });
   onDesk('bank-f16-metal-desk', clerk);
   L.fill('bank-loot-manager-safe', blend('private-safe'), SAFE);
-  L.spots(['bank-f48-cash-shelf', 'bank-f50-cash-shelf'], blend('cash-room'), {
+  L.spots(['bank-f48-cash-shelf', 'bank-f50-cash-shelf'], blend('bank-cash'), {
     chance: 0.6,
     under: 1.3,
   });
-  L.spot('bank-f53-cash-counting-table', 'bank-f53-cash-loot', blend('cash-room'), {
+  L.spot('bank-f53-cash-counting-table', 'bank-f53-cash-loot', blend('bank-cash'), {
     at: [-0.06, 0.32],
     chance: 0.6,
     under: 0.9,
   });
-  L.fill('bank-loot-vault-bag', blend('cash-room', 0.06));
+  L.fill('bank-loot-vault-bag', blend('bank-cash', 0.06));
   L.fill(
     [
       'bank-f36-deposit-boxes',
@@ -478,7 +487,7 @@ export function calderLoot(nodes, lib, prefabs) {
   L.spots(['liquor-f22-liquor-shelf'], 'bar', { at: [0, 0.2], chance: 0.6, under: 1.3 });
   // the dear bottles on the top shelf, out of reach of the counter (the same table as the
   // bottle in Port's captain's cabin), so the Hangar's secure locker is a chase on either map
-  L.spot('liquor-f22-liquor-shelf', 'liquor-f22-fine-wine', 'fine-wine', {
+  L.spot('liquor-f22-liquor-shelf', 'liquor-f22-fine-wine', 'top-shelf', {
     at: [-0.8, 0.1],
     chance: 0.3,
   });
@@ -653,16 +662,18 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('grocery-u11-fridge-v2', mix({ 'fridge-food': 1 }, { empty: 0.4 }));
   L.fill('grocery-loot-flat-case', blend('personal-bag', 0.12));
 
-  // ---- Garage and gas station forecourt: trunks left open.
+  // ---- Garage and gas station forecourt: trunks left open. Few on purpose (the user's call):
+  // open trunks were a ninth of the map's containers and its least interesting loot.
+  const GARAGE_TRUNKS = [1, 7, 9, 17, 20, 26];
   L.swap(
     [
-      ...[1, 4, 7, 9, 12, 17, 20, 22, 26].map((n) => `garage-v${n}-car`),
-      ...['gas-car-1', 'gas-f12-car', 'yard-5-car', 'yard-9-car', 'yard-18-car'],
+      ...GARAGE_TRUNKS.map((n) => `garage-v${n}-car`),
+      ...['gas-car-1', 'yard-5-car', 'yard-18-car'],
     ],
     'car-trunk-open',
   );
   // parked nose in, their trunks to the aisle
-  for (const n of [1, 4, 7, 9, 12, 17, 20, 22, 26]) L.turn(`garage-v${n}-car`, 180);
+  for (const n of GARAGE_TRUNKS) L.turn(`garage-v${n}-car`, 180);
   onDesk('garage-v30-metal-desk', blend('mechanic-desk'));
 
   // ---- The motor pool: the crews' kit, what the trucks run on.
@@ -739,7 +750,8 @@ export function calderLoot(nodes, lib, prefabs) {
       'hunting-f7-pawn-case',
     ],
     blend('gun-counter'),
-    // the store's draw: the cases are its scopes, so each holds one
+    // the store's draw: every case holds something, mostly rounds, a scope in some
+    // (docs/optics.md → Value and odds: a place stocks a few)
     { chance: 1, ...IN_CASE },
   );
   L.spots(
@@ -762,6 +774,11 @@ export function calderLoot(nodes, lib, prefabs) {
     gap: 0.4,
   });
   L.spots(['hunting-f15-camp-display'], blend('outdoor-shelf'), { chance: 0.5 });
+  // the emptied gun racks: now and then a gun the army missed, cheap ones likeliest
+  // (hunting-guns: civilian guns, odds falling with value), out in the aisle behind the
+  // counter so a rifle lying flat clears the wall (loot-spots-clear.test.mjs)
+  for (const r of ['hunting-f8-gun-rack-empty', 'hunting-f9-gun-rack-empty'])
+    L.lean(r, `${r}-gun`, 'hunting-guns', { chance: 0.3, gap: 0.8 });
   // the decoys' stand is all ducks: nothing to set loot among
   // the clothing racks: a vest or a rig among the jackets
   for (const r of [
@@ -807,7 +824,7 @@ export function calderLoot(nodes, lib, prefabs) {
   L.fill('hunting-f47-tool-chest', blend('tool-chest'));
   L.fill('hunting-f51-filing-cabinet', blend('records-cabinet'));
   // the stockroom's cabinets: the counter's stock (scopes, boxed rounds) in one, outdoor stock in the other
-  // the counter's stock: boxed scopes and rounds (the southwest spawn's own
+  // the counter's stock: boxed rounds and the odd scope (the southwest spawn's own
   // place holds as much as the southeast's museum: calder.md → Edge band and spawns)
   L.fill('hunting-f55-metal-cabinet', blend('scope-stock'));
   // and the outdoor stock: vests and packs, camping kit
@@ -861,11 +878,14 @@ export function calderLoot(nodes, lib, prefabs) {
     // inside, on the felt under the glass, not on the lid
     { chance: 0.3, under: 1 },
   );
-  // the history hall's bench: a visitor's papers left behind, so the hall isn't empty half
-  // the time (the press has no clear surface)
-  L.spot('museum-f12-mall-bench', 'museum-hall-bench-spot', 'documents', { chance: 0.4 });
+  // the history hall's bench: a visitor's things left behind, so the hall isn't empty half
+  // the time (the press has no clear surface). Not papers: the museum's are in its archive,
+  // library and offices
+  L.spot('museum-f12-mall-bench', 'museum-hall-bench-spot', blend('personal-bag'), { chance: 0.4 });
   // the paintings gallery's bench too: the user found the gallery bare
-  L.spot('museum-f59-mall-bench', 'museum-gallery-bench-spot', 'documents', { chance: 0.4 });
+  L.spot('museum-f59-mall-bench', 'museum-gallery-bench-spot', blend('personal-bag'), {
+    chance: 0.4,
+  });
   // the galleries' side tables, the visitors' bags and an appraiser's case
   L.spots(L.ids(/^museum-f\d+-console-table$/), 'gallery-papers', { at: [0.3, 0], chance: 0.5 });
   L.fill(['museum-loot-gallery-pack', 'museum-loot-masters-pack'], blend('personal-bag', 0.11));
@@ -910,9 +930,12 @@ export function calderLoot(nodes, lib, prefabs) {
     under: 1.3,
   });
   L.spotLoot('museum-f13-reception-desk', blend('service-counter'));
-  L.spotLoot('museum-f34-till-counter', blend('shop-counter'));
+  // the shop's till: a register and the clerk's things, no groceries
+  L.spotLoot('museum-f34-till-counter', blend('service-counter'));
   L.spotLoot('museum-f26-monitor-desk', blend('office-desk'));
-  L.fill(['museum-f29-metal-cabinet', 'museum-f80-metal-cabinet'], blend('office-desk', 0.2));
+  L.fill('museum-f29-metal-cabinet', blend('office-desk', 0.2));
+  // the collection store's cabinet: lesser pieces, like the shelves beside it
+  L.fill('museum-f80-metal-cabinet', blend('museum-crate', 0.2));
   L.fill('museum-f43-freight-crate', blend('museum-crate', 0.3));
   L.spotLoot('museum-f67-desk', blend('office-desk'));
   // the archive: the city's records on the plan chest, papers on the reading table's free end
@@ -922,8 +945,8 @@ export function calderLoot(nodes, lib, prefabs) {
     chance: 0.5,
   });
   L.spotLoot('museum-f111-executive-desk', blend('executive-desk'));
-  // the other cabinets: the staff's own papers; the records are in the archive's one
-  L.fill('museum-f70-filing-cabinet', blend('office-desk'));
+  // the office's filing cabinet holds files, like any other
+  L.fill('museum-f70-filing-cabinet', blend('records-cabinet'));
   L.spot('museum-f102-conference-table', 'museum-board-spot', 'documents', { chance: 0.5 });
 
   // Freight where goods come in (the user's call): the loading docks' pallets roll

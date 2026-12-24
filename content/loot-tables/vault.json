@@ -2,7 +2,10 @@
   "formatVersion": 1,
   "id": "vault",
   "name": "Vault",
-  "rolls": [2, 3],
+  "rolls": [
+    2,
+    3
+  ],
   "items": [
     {
       "item": "ornate-teacup",
@@ -102,23 +105,51 @@
     },
     {
       "item": "gold-bar",
-      "weight": 0.165
+      "weight": 0.222
     },
     {
       "item": "jade-dragon",
-      "weight": 0.14
+      "weight": 0.188
     },
     {
       "item": "project-nightfall-archive",
-      "weight": 0.1
+      "weight": 0.134
     },
     {
       "item": "global-surveillance-database",
-      "weight": 0.1
+      "weight": 0.134
     },
     {
       "item": "nuclear-launch-protocols",
-      "weight": 0.095
+      "weight": 0.128
+    },
+    {
+      "item": "passport",
+      "weight": 1.95
+    },
+    {
+      "item": "cigar-box",
+      "weight": 1.5
+    },
+    {
+      "item": "vintage-champagne",
+      "weight": 7.4
+    },
+    {
+      "item": "encrypted-router",
+      "weight": 6.7
+    },
+    {
+      "item": "flight-data-recorder",
+      "weight": 4.75
+    },
+    {
+      "item": "satellite-crypto-terminal",
+      "weight": 4
+    },
+    {
+      "item": "cryptographic-processor",
+      "weight": 3.7
     }
   ]
 }

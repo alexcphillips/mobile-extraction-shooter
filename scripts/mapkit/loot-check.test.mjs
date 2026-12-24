@@ -8,6 +8,8 @@ const LIMITS = {
   fewItems: 8,
   medianHigh: 2.5,
   medianLow: 0.25,
+  medianGroup: 6,
+  overflowShare: 0.01,
   kindShare: 0.4,
   kindMin: 1,
 };
@@ -147,6 +149,51 @@ describe('loot-check', () => {
   it('errs when a map rolls an item kept off it', () => {
     const keep = { 'off-map': { m: { i0: 'not in a town' } } };
     expect(codes(checkLoot(world(), keep, LIMITS))).toEqual(['off-map']);
+  });
+
+  it('judges an item against its own rarity and category, on its own map', () => {
+    const w = world();
+    // six scarce factory parts beside ten common household items: fine among themselves
+    for (const id of ids(6, 'f')) {
+      w.items.set(id, loot(id, 'common', 500, 'Industrial'));
+      w.tables.get('big').items.push({ item: id, weight: 0 });
+      w.maps[0].itemRolls.set(id, 0.1);
+      w.maps[0].itemMarkers.set(id, 5);
+    }
+    // a second map where one of them is common: only that map warns, and names itself
+    w.maps.push({
+      ...w.maps[0],
+      id: 'n',
+      itemRolls: new Map([...w.maps[0].itemRolls, ['f0', 1]]),
+    });
+    const med = checkLoot(w, {}, LIMITS).warnings.filter((x) => x.code === 'median');
+    expect(med.map((x) => x.msg.split(':')[0])).toEqual(['n']);
+    expect(med[0].msg).toContain('f0');
+    // a reason kept for one map excuses the item there only
+    const kept = (map) => checkLoot(w, { median: { [map]: { f0: 'wanted' } } }, LIMITS).warnings;
+    expect(kept('n').filter((x) => x.code === 'median')).toEqual([]);
+    expect(kept('m').filter((x) => x.code === 'median')).toHaveLength(1);
+    // and a group of fewer than medianGroup items isn't judged at all
+    for (const id of ids(3, 'f')) (w.maps[1].itemRolls.delete(id), w.maps[0].itemRolls.delete(id));
+    w.maps[1].itemRolls.set('f3', 1);
+    expect(checkLoot(w, {}, LIMITS).warnings.filter((x) => x.code === 'median')).toEqual([]);
+  });
+
+  it('warns on a container that loses items to a full grid, on a judged map only', () => {
+    const w = world();
+    const over = (share) => ({
+      kind: 'safe',
+      grid: [3, 3],
+      tables: ['big'],
+      placed: 2,
+      example: 's1',
+      share,
+    });
+    w.maps[0].overflows = [over(0.3), { ...over(0.001), kind: 'bag' }];
+    w.maps.push({ ...w.maps[0], id: 'tut', volume: false, overflows: [over(0.9)] });
+    const got = (keep) => checkLoot(w, keep, LIMITS).warnings.filter((x) => x.code === 'overflow');
+    expect(got({}).map((x) => x.msg.split(' (')[0])).toEqual(['m safe']);
+    expect(got({ overflow: { m: { safe: 'small on purpose' } } })).toEqual([]);
   });
 
   it('warns on an item far from its rarity median, a box with one item, a category off its band, one spot', () => {

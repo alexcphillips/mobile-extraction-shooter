@@ -203,6 +203,14 @@
     {
       "item": "plasma-cutter",
       "weight": 0.4
+    },
+    {
+      "item": "avr-control-board",
+      "weight": 1.9
+    },
+    {
+      "item": "high-voltage-inverter-board",
+      "weight": 2
     }
   ]
 }

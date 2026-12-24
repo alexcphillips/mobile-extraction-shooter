@@ -620,7 +620,7 @@ export const PLAN = {
         ['filing-cabinet', '@w', 'sec', 31],
         ['couch', '@s', 'sec', 30.5],
         ['executive-desk', 42, 33, 180],
-        ['office-safe', '@e', 'hm', 31],
+        null, // the harbor master's safe, taken out (the user: no safes on Port)
         ['bookcase-tall', '@e', 'hm', 35],
         ['bookcase-tall', '@n', 'hm', 40],
         ['metal-cabinet', '@w', 'hm', 30.5],

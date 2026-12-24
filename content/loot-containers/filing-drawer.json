@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "id": "filing-drawer",
   "name": "Filing drawer",
-  "grid": [3, 2],
+  "grid": [4, 2],
   "loot": {
     "tables": {
       "documents": 0.85,

@@ -5,7 +5,6 @@
   "about": "A machine shop's tool cabinets: machine parts and hydraulics.",
   "mix": {
     "tables": {
-      "hydraulics": 0.4,
       "machine-parts": 0.4,
       "industrial": 1,
       "mythic-industrial": 0.006

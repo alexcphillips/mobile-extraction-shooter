@@ -25876,7 +25876,13 @@
                   "type": "prefab",
                   "prefab": "filing-cabinet",
                   "pos": [150.4, 7.35, 222.52],
-                  "id": "office-f94-filing-cabinet"
+                  "id": "office-f94-filing-cabinet",
+                  "loot": {
+                    "container": "filing-drawer",
+                    "mix": {
+                      "blend": "records-cabinet"
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -26063,7 +26069,13 @@
                   "prefab": "filing-cabinet",
                   "pos": [146.1, 7.35, 206.5],
                   "id": "office-f113-filing-cabinet",
-                  "yaw": 90
+                  "yaw": 90,
+                  "loot": {
+                    "container": "filing-drawer",
+                    "mix": {
+                      "blend": "records-cabinet"
+                    }
+                  }
                 },
                 {
                   "type": "prefab",
@@ -29450,7 +29462,7 @@
                   "id": "bank-f26-cash-counting-table-loot",
                   "pos": [125.72, 0.93, 156.66],
                   "mix": {
-                    "blend": "cash-room"
+                    "blend": "bank-cash"
                   },
                   "chance": 0.6
                 },
@@ -29459,7 +29471,7 @@
                   "id": "bank-f27-cash-shelf-loot",
                   "pos": [124.5, 1.22, 159.2],
                   "mix": {
-                    "blend": "cash-room"
+                    "blend": "bank-cash"
                   },
                   "chance": 0.6
                 },
@@ -29477,7 +29489,7 @@
                   "id": "bank-f25-loot",
                   "pos": [128.95, 1.17, 152.9],
                   "mix": {
-                    "blend": "cash-room"
+                    "blend": "bank-cash"
                   },
                   "chance": 0.5
                 },
@@ -30532,7 +30544,7 @@
                   "id": "bank-f48-cash-shelf-loot",
                   "pos": [120.5, -2.78, 157],
                   "mix": {
-                    "blend": "cash-room"
+                    "blend": "bank-cash"
                   },
                   "chance": 0.6
                 },
@@ -30541,7 +30553,7 @@
                   "id": "bank-f50-cash-shelf-loot",
                   "pos": [126.4, -2.78, 149],
                   "mix": {
-                    "blend": "cash-room"
+                    "blend": "bank-cash"
                   },
                   "chance": 0.6
                 },
@@ -30550,7 +30562,7 @@
                   "id": "bank-f53-cash-loot",
                   "pos": [125.94, -3.07, 162.92],
                   "mix": {
-                    "blend": "cash-room"
+                    "blend": "bank-cash"
                   },
                   "chance": 0.6
                 }
@@ -38351,10 +38363,10 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "car-trunk-open",
+                  "prefab": "car",
                   "pos": [104.6, 0.15, 228.5],
                   "id": "garage-v4-car",
-                  "yaw": -90,
+                  "yaw": 90,
                   "colors": {
                     "paint": "#4c5a4a"
                   }
@@ -38431,10 +38443,10 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "car-trunk-open",
+                  "prefab": "car",
                   "pos": [111.4, 0.15, 238],
                   "id": "garage-v12-car",
-                  "yaw": -168,
+                  "yaw": 12,
                   "colors": {
                     "paint": "#7f8c8d"
                   }
@@ -38519,10 +38531,10 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "car-trunk-open",
+                  "prefab": "car",
                   "pos": [131.4, 3.75, 222.5],
                   "id": "garage-v22-car",
-                  "yaw": -90,
+                  "yaw": 90,
                   "colors": {
                     "paint": "#4c5a4a"
                   }
@@ -41779,7 +41791,7 @@
                   "type": "lootSpawn",
                   "id": "liquor-f22-fine-wine",
                   "pos": [223.6, 1.63, 50.5],
-                  "lootTable": "fine-wine",
+                  "lootTable": "top-shelf",
                   "chance": 0.3
                 },
                 {
@@ -42333,7 +42345,7 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "car-trunk-open",
+                  "prefab": "car",
                   "pos": [320.4, 0.15, 57.6],
                   "id": "gas-f12-car",
                   "colors": {
@@ -54813,6 +54825,22 @@
                 },
                 {
                   "type": "lootSpawn",
+                  "id": "hunting-f8-gun-rack-empty-gun",
+                  "pos": [46.94, 0.17, 286.5],
+                  "yaw": -90,
+                  "lootTable": "hunting-guns",
+                  "chance": 0.3
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "hunting-f9-gun-rack-empty-gun",
+                  "pos": [46.94, 0.17, 290.6],
+                  "yaw": -90,
+                  "lootTable": "hunting-guns",
+                  "chance": 0.3
+                },
+                {
+                  "type": "lootSpawn",
                   "id": "hunting-f58-monitor-desk-loot",
                   "pos": [36.45, 5.14, 304],
                   "mix": {
@@ -59306,7 +59334,7 @@
                   "id": "museum-f34-till-counter",
                   "yaw": 180,
                   "spotLoot": {
-                    "blend": "shop-counter"
+                    "blend": "service-counter"
                   }
                 },
                 {
@@ -59572,7 +59600,7 @@
                   "loot": {
                     "container": "filing-drawer",
                     "mix": {
-                      "blend": "office-desk"
+                      "blend": "records-cabinet"
                     }
                   }
                 },
@@ -59632,7 +59660,7 @@
                   "loot": {
                     "container": "metal-cabinet",
                     "mix": {
-                      "blend": "office-desk",
+                      "blend": "museum-crate",
                       "empty": 0.2
                     }
                   }
@@ -60204,14 +60232,18 @@
                   "type": "lootSpawn",
                   "id": "museum-hall-bench-spot",
                   "pos": [291.5, 0.66, 219.5],
-                  "lootTable": "documents",
+                  "mix": {
+                    "blend": "personal-bag"
+                  },
                   "chance": 0.4
                 },
                 {
                   "type": "lootSpawn",
                   "id": "museum-gallery-bench-spot",
                   "pos": [297.5, 4.96, 218],
-                  "lootTable": "documents",
+                  "mix": {
+                    "blend": "personal-bag"
+                  },
                   "chance": 0.4
                 },
                 {
@@ -96236,7 +96268,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [249, 0.15, 240.6],
           "id": "yard-9-car",
           "yaw": 90,
@@ -96663,7 +96695,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [183, 0, 14.1],
           "id": "street-queue-band-n-183",
           "yaw": -93,
@@ -96804,7 +96836,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [176.5, 0, 17.9],
           "id": "street-parked-band-n-176",
           "yaw": -90,
@@ -96922,7 +96954,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [114, 0, 325.6],
           "id": "street-queue-band-s-114",
           "yaw": 87,
@@ -97114,7 +97146,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [325.4, 0, 322.1],
           "id": "street-parked-band-s-325",
           "yaw": 90,
@@ -97124,7 +97156,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [330.9, 0, 322.1],
           "id": "street-parked-band-s-331",
           "yaw": 90,
@@ -97181,7 +97213,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [14.7, 0, 117],
           "id": "street-queue-band-w-117",
           "yaw": 178,
@@ -97323,7 +97355,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [17.9, 0, 182],
           "id": "street-parked-band-w-182",
           "yaw": 180,
@@ -97582,7 +97614,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [342.1, 0, 134.5],
           "id": "street-parked-band-e-134",
           "yaw": 0,
@@ -97787,7 +97819,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [86.3, 0, 286],
           "id": "street-queue-west-ave-286",
           "yaw": -2,
@@ -98637,7 +98669,7 @@
         },
         {
           "type": "prefab",
-          "prefab": "car-trunk-open",
+          "prefab": "car",
           "pos": [322.2, 0, 71.1],
           "id": "street-parked-north-st-322",
           "yaw": 90,
@@ -103881,9 +103913,7 @@
           "loot": {
             "container": "office-safe",
             "mix": {
-              "tables": {
-                "command-safe": 1
-              }
+              "blend": "command-safe"
             },
             "searched": "office-safe-open"
           }
@@ -103897,7 +103927,7 @@
           "loot": {
             "container": "filing-drawer",
             "mix": {
-              "blend": "records-cabinet"
+              "blend": "intel-files"
             }
           }
         },
@@ -104116,9 +104146,7 @@
           "loot": {
             "container": "office-safe",
             "mix": {
-              "tables": {
-                "voltex-safe": 1
-              }
+              "blend": "voltex-safe"
             },
             "searched": "office-safe-open"
           }
@@ -104297,7 +104325,7 @@
           "loot": {
             "container": "duffle-bag",
             "mix": {
-              "blend": "cash-room",
+              "blend": "bank-cash",
               "empty": 0.06
             }
           }
@@ -104321,7 +104349,7 @@
           "loot": {
             "container": "filing-drawer",
             "mix": {
-              "blend": "records-cabinet"
+              "blend": "bank-records"
             }
           }
         },
@@ -104333,7 +104361,7 @@
           "loot": {
             "container": "filing-drawer",
             "mix": {
-              "blend": "records-cabinet"
+              "blend": "bank-records"
             }
           }
         },
@@ -104345,7 +104373,7 @@
           "loot": {
             "container": "filing-drawer",
             "mix": {
-              "blend": "records-cabinet"
+              "blend": "bank-records"
             }
           }
         },
@@ -104358,7 +104386,7 @@
           "loot": {
             "container": "filing-drawer",
             "mix": {
-              "blend": "records-cabinet"
+              "blend": "bank-records"
             }
           }
         },
@@ -104652,7 +104680,7 @@
             "container": "medical-crate",
             "mix": {
               "tables": {
-                "medical": 1
+                "meds": 1
               },
               "empty": 0.2,
               "each": true
@@ -104804,7 +104832,7 @@
             "container": "medical-crate",
             "mix": {
               "tables": {
-                "medical": 1
+                "meds": 1
               },
               "empty": 0.2,
               "each": true

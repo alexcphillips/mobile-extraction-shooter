@@ -5,8 +5,8 @@
   "about": "A fuel store or gas station's back room.",
   "mix": {
     "tables": {
-      "port-fuel": 1,
-      "depot-mechanic": 0.4,
+      "fuel-and-oil": 1,
+      "mechanic-parts": 0.4,
       "hand-tools": 0.4,
       "documents": 0.2
     },

@@ -5,19 +5,11 @@
   "rolls": [1, 1],
   "items": [
     { "item": "harbor-spares-key", "weight": 4 },
-    { "item": "dorms-room-203-key", "weight": 2 },
-    { "item": "dorms-room-210-key", "weight": 2 },
-    { "item": "ferry-lost-property-key", "weight": 2 },
-    { "item": "substation-keycard", "weight": 2 },
-    { "item": "captains-cabin-key", "weight": 1.67 },
-    { "item": "decon-booth-key", "weight": 1.56 },
-    { "item": "ferry-server-room-key", "weight": 1.43 },
-    { "item": "customs-director-key", "weight": 1.11 },
-    { "item": "harbor-antiquities-key", "weight": 1.11 },
-    { "item": "citadel-key", "weight": 1 },
-    { "item": "bank-deposit-key", "weight": 0.92 },
-    { "item": "harbor-strongroom-key", "weight": 0.88 },
-    { "item": "voltex-server-key", "weight": 0.86 },
-    { "item": "hotel-command-key", "weight": 0.85 }
+    { "item": "decon-booth-key", "weight": 2 },
+    { "item": "harbor-antiquities-key", "weight": 1.42 },
+    { "item": "bank-deposit-key", "weight": 1 },
+    { "item": "harbor-strongroom-key", "weight": 0.95 },
+    { "item": "voltex-server-key", "weight": 0.94 },
+    { "item": "hotel-command-key", "weight": 0.93 }
   ]
 }

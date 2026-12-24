@@ -1,0 +1,7 @@
+{
+  "formatVersion": 1,
+  "id": "bank-cash",
+  "name": "Bank cash",
+  "rolls": [1, 1],
+  "items": [{ "item": "cash", "weight": 1, "count": [4000, 10000] }]
+}

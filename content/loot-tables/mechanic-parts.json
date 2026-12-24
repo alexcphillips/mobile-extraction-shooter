@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "id": "mechanic-parts",
+  "name": "Mechanic's parts",
+  "rolls": [1, 1],
+  "items": [
+    {
+      "item": "gear-set",
+      "weight": 3
+    },
+    {
+      "item": "duct-tape",
+      "weight": 2
+    },
+    {
+      "item": "corrugated-tubing",
+      "weight": 1.5
+    },
+    {
+      "item": "electrical-tape",
+      "weight": 2.5
+    },
+    {
+      "item": "pressure-gauge",
+      "weight": 1
+    },
+    {
+      "item": "box-of-screws",
+      "weight": 2.5
+    },
+    {
+      "item": "rechargeable-battery",
+      "weight": 3
+    },
+    {
+      "item": "cordless-drill",
+      "weight": 1.5
+    },
+    {
+      "item": "angle-grinder",
+      "weight": 1.5
+    },
+    {
+      "item": "bolt-cutters",
+      "weight": 1
+    },
+    {
+      "item": "compressed-air-tank",
+      "weight": 0.4
+    },
+    {
+      "item": "ev-battery",
+      "weight": 0.15
+    },
+    {
+      "item": "condenser-coil",
+      "weight": 0.24
+    },
+    {
+      "item": "refrigerant-canister",
+      "weight": 2
+    },
+    {
+      "item": "hydraulic-fluid",
+      "weight": 1
+    },
+    {
+      "item": "hydraulic-press-head",
+      "weight": 0.14
+    },
+    {
+      "item": "waterjet-cutting-head",
+      "weight": 0.2
+    }
+  ]
+}

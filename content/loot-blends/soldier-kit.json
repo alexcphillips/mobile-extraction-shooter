@@ -6,9 +6,9 @@
   "mix": {
     "tables": {
       "personal-kit": 1,
-      "rigs": 0.6,
+      "rigs": 0.3,
       "ammo": 0.4,
-      "medical": 0.3
+      "meds": 0.3
     },
     "each": true
   }

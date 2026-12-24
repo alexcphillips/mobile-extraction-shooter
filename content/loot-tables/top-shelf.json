@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "id": "top-shelf",
+  "name": "Top-shelf drinks",
+  "rolls": [
+    1,
+    1
+  ],
+  "items": [
+    {
+      "item": "dark-rum",
+      "weight": 1.5
+    },
+    {
+      "item": "aged-bourbon",
+      "weight": 4
+    },
+    {
+      "item": "vintage-champagne",
+      "weight": 2.5
+    },
+    {
+      "item": "cigar-box",
+      "weight": 2
+    }
+  ]
+}

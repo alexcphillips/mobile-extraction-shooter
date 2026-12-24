@@ -111,7 +111,7 @@
       "item": "scope-4x",
       "level": 4,
       "barter": [
-        { "item": "condenser-coil", "count": 1 },
+        { "item": "condenser-coil", "count": 2 },
         { "item": "smartphone", "count": 1 }
       ]
     },
@@ -138,7 +138,7 @@
     {
       "item": "tandem-combo-sight",
       "level": 4,
-      "barter": [{ "item": "military-circuit-board", "count": 3 }]
+      "barter": [{ "item": "military-circuit-board", "count": 4 }]
     },
     { "item": "cyclone-flash-hider" },
     { "item": "ridgeback-compensator" },

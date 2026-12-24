@@ -64,7 +64,7 @@
       "id": "room-crate",
       "pos": [-12, 0, -12],
       "container": "weapon-crate",
-      "lootTable": "military"
+      "lootTable": "military-gear"
     },
     { "type": "questMarker", "id": "room-marker", "pos": [-8, 0, -12] },
     { "type": "enemySpawn", "id": "room-scav", "pos": [-10, 0, -10], "yaw": 180, "enemy": "scav" }

@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "id": "gun-counter",
   "name": "Gun counter",
-  "about": "A hunting store's glass counter once the army took its guns: scopes, mounts and the ammo left on the shelves under it.",
+  "about": "A hunting store's glass counter once the army took its guns: mostly the ammo left on the shelves under it, a scope or sight in some.",
   "mix": {
     "tables": {
       "optics": 1,
-      "ammo": 0.5
+      "ammo": 1.5
     },
     "each": true
   }

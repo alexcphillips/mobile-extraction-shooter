@@ -2,15 +2,82 @@
   "formatVersion": 1,
   "id": "private-safe",
   "name": "Private safe",
-  "rolls": [1, 2],
+  "rolls": [
+    1,
+    2
+  ],
   "items": [
-    { "item": "midnight-onyx-fountain-pen", "weight": 2 },
-    { "item": "malachite-money-frog", "weight": 1.6 },
-    { "item": "ruby-ring", "weight": 1.1 },
-    { "item": "gold-watch", "weight": 1.35 },
-    { "item": "royal-heirloom-tiara", "weight": 1.1 },
-    { "item": "marble-toad-sculpture", "weight": 0.8 },
-    { "item": "bearer-bonds", "weight": 0.77 },
-    { "item": "diamond-necklace", "weight": 0.68 }
+    {
+      "item": "midnight-onyx-fountain-pen",
+      "weight": 2
+    },
+    {
+      "item": "malachite-money-frog",
+      "weight": 1.6
+    },
+    {
+      "item": "ruby-ring",
+      "weight": 1.1
+    },
+    {
+      "item": "gold-watch",
+      "weight": 1.35
+    },
+    {
+      "item": "royal-heirloom-tiara",
+      "weight": 1.1
+    },
+    {
+      "item": "marble-toad-sculpture",
+      "weight": 0.8
+    },
+    {
+      "item": "bearer-bonds",
+      "weight": 0.77
+    },
+    {
+      "item": "diamond-necklace",
+      "weight": 0.68
+    },
+    {
+      "item": "gold-coin",
+      "weight": 0.6,
+      "count": [
+        2,
+        5
+      ]
+    },
+    {
+      "item": "property-deed",
+      "weight": 0.5
+    },
+    {
+      "item": "cash",
+      "weight": 0.9,
+      "count": [
+        2000,
+        6000
+      ]
+    },
+    {
+      "item": "encrypted-usb-drive",
+      "weight": 0.5
+    },
+    {
+      "item": "passport",
+      "weight": 0.55
+    },
+    {
+      "item": "cigar-box",
+      "weight": 0.45
+    },
+    {
+      "item": "vintage-champagne",
+      "weight": 1.8
+    },
+    {
+      "item": "executive-blackmail-file",
+      "weight": 1.2
+    }
   ]
 }

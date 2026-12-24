@@ -36,7 +36,7 @@
 // - the Long Room's stair to the gallery, set back from the front doors.
 // - the fire escape to the terrace on the house's east face.
 //
-// Loot is the user's but for the director's vault safe and his key's three loose spots.
+// Loot is the user's but for the director's key's three loose spots.
 import { readFileSync } from 'node:fs';
 import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';
@@ -1257,15 +1257,11 @@ export function customsOffice({ C }) {
     for (const [c, z] of [86.5, 87.4, 89.6, 90.5].entries())
       put('folding-chair', x, z, `customs-brief-chair-${r + 1}-${c + 1}`, 90, U);
 
-  // ---------------------------------------------------------------- the director's safe
-  // The prize: a safe in the director's office, which has one door, locked, off the Long
-  // Room's gallery between the bridge's way in and the east links, in sight of the stair,
-  // both links and the Long Room below (level-design principle 8: the rich room is the
-  // watched one). No outside wall, so no window to leave by. The one safe the game has,
-  // its back on the wall; port-loot.mjs gives it the director's high-tier loot.
-  put('office-safe', 235.53, 87, 'customs-director-safe', 90, U, {
-    loot: { container: 'office-safe', searched: 'office-safe-open' },
-  });
+  // ---------------------------------------------------------------- the director's office
+  // The director's office has one door, locked, off the Long Room's gallery between the
+  // bridge's way in and the east links, in sight of the stair, both links and the Long Room
+  // below. No outside wall, so no window to leave by. Its safe was taken out with every
+  // other safe on Port (the user's call).
   // His key, loose, in one of three places, now and then (as the captain's on the ship).
   for (const [k, x, y, z] of [
     ['custody', 223, 1.2, 107.5],

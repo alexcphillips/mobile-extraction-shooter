@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "id": "deposit-box",
+  "name": "Deposit box",
+  "rolls": [1, 1],
+  "items": [
+    { "item": "cash", "weight": 3, "count": [1000, 4000] },
+    { "item": "handcrafted-music-box", "weight": 1.5 },
+    { "item": "wedding-band", "weight": 1.4 },
+    { "item": "gold-coin", "weight": 1.3, "count": [1, 3] },
+    { "item": "passport", "weight": 1.2 },
+    { "item": "property-deed", "weight": 1.2 },
+    { "item": "antique-chess-set", "weight": 1.2 },
+    { "item": "cigar-box", "weight": 1.2 },
+    { "item": "midnight-onyx-fountain-pen", "weight": 1.2 },
+    { "item": "marine-compass", "weight": 1 },
+    { "item": "malachite-money-frog", "weight": 1 },
+    { "item": "ruby-ring", "weight": 0.9 },
+    { "item": "gold-watch", "weight": 0.9 },
+    { "item": "royal-heirloom-tiara", "weight": 0.6 },
+    { "item": "bearer-bonds", "weight": 0.6 },
+    { "item": "diamond-necklace", "weight": 0.5 }
+  ]
+}

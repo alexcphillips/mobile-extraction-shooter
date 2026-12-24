@@ -5,7 +5,7 @@
   "about": "A quay's counter or kiosk: the register and boat supplies.",
   "mix": {
     "tables": {
-      "register": 1,
+      "till": 1,
       "marine-kit": 0.6,
       "ships-provisions": 0.4
     },

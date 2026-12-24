@@ -2,13 +2,11 @@
   "formatVersion": 1,
   "id": "records-cabinet",
   "name": "Records cabinet",
-  "about": "A records cabinet: files and ledgers, the odd sensitive document, and now and then a valuable locked in a drawer.",
+  "about": "An ordinary records cabinet: files and ledgers, and what else an office keeps in a drawer: supplies, a drive, a working report. Secret files belong to intel-files, a place's own paperwork to its own blend.",
   "mix": {
     "tables": {
       "documents": 1,
-      "intel": 0.15,
-      "household": 0.3,
-      "safe-jewelry": 0.4
+      "office-supplies": 0.35
     },
     "each": true
   }

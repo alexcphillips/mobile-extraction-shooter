@@ -1,0 +1,146 @@
+{
+  "formatVersion": 14,
+  "id": "gold-coin",
+  "name": "Gold coin",
+  "type": "loot",
+  "size": [1, 1],
+  "value": 6900,
+  "weight": 0.03,
+  "rarity": "rare",
+  "stack": 5,
+  "view": "top",
+  "category": "Craftwork",
+  "model": {
+    "parts": [
+      {
+        "type": "cylinder",
+        "pos": [0.011, 0.0013, 0.009],
+        "radius": 0.016,
+        "height": 0.0026,
+        "color": "#d9ae3f",
+        "name": "coin",
+        "group": "lower coin",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.011, 0.0027, 0.009],
+        "radius": 0.0136,
+        "height": 0.0004,
+        "color": "#c2952f",
+        "name": "field",
+        "group": "lower coin",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0039, 0],
+        "radius": 0.016,
+        "height": 0.0026,
+        "color": "#d9ae3f",
+        "name": "coin",
+        "group": "upper coin",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "pos": [0, 0.0053, 0],
+        "radius": 0.0136,
+        "height": 0.0004,
+        "color": "#c2952f",
+        "name": "field",
+        "group": "upper coin",
+        "sides": 12
+      },
+      {
+        "type": "cylinder",
+        "pos": [0.0005, 0.0057, -0.002],
+        "radius": 0.0042,
+        "height": 0.0004,
+        "color": "#f2d477",
+        "name": "head",
+        "group": "portrait",
+        "sides": 6
+      },
+      {
+        "type": "box",
+        "pos": [0.0005, 0.0057, 0.003],
+        "size": [0.003, 0.0004, 0.004],
+        "color": "#f2d477",
+        "name": "neck",
+        "group": "portrait"
+      },
+      {
+        "type": "box",
+        "pos": [0.0005, 0.0057, 0.0062],
+        "size": [0.011, 0.0004, 0.0035],
+        "color": "#f2d477",
+        "name": "shoulders",
+        "group": "portrait"
+      },
+      {
+        "type": "box",
+        "pos": [-0.00987, 0.0057, -0.00439],
+        "size": [0.0024, 0.0004, 0.0013],
+        "color": "#f2d477",
+        "name": "letter",
+        "group": "legend",
+        "yaw": 66
+      },
+      {
+        "type": "box",
+        "pos": [-0.0075, 0.0057, -0.00777],
+        "size": [0.0024, 0.0004, 0.0013],
+        "color": "#f2d477",
+        "name": "letter",
+        "group": "legend",
+        "yaw": 44
+      },
+      {
+        "type": "box",
+        "pos": [-0.00405, 0.0057, -0.01001],
+        "size": [0.0024, 0.0004, 0.0013],
+        "color": "#f2d477",
+        "name": "letter",
+        "group": "legend",
+        "yaw": 22
+      },
+      {
+        "type": "box",
+        "pos": [0, 0.0057, -0.0108],
+        "size": [0.0024, 0.0004, 0.0013],
+        "color": "#f2d477",
+        "name": "letter",
+        "group": "legend",
+        "yaw": 0
+      },
+      {
+        "type": "box",
+        "pos": [0.00405, 0.0057, -0.01001],
+        "size": [0.0024, 0.0004, 0.0013],
+        "color": "#f2d477",
+        "name": "letter",
+        "group": "legend",
+        "yaw": -22
+      },
+      {
+        "type": "box",
+        "pos": [0.0075, 0.0057, -0.00777],
+        "size": [0.0024, 0.0004, 0.0013],
+        "color": "#f2d477",
+        "name": "letter",
+        "group": "legend",
+        "yaw": -44
+      },
+      {
+        "type": "box",
+        "pos": [0.00987, 0.0057, -0.00439],
+        "size": [0.0024, 0.0004, 0.0013],
+        "color": "#f2d477",
+        "name": "letter",
+        "group": "legend",
+        "yaw": -66
+      }
+    ]
+  }
+}

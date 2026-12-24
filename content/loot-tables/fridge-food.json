@@ -2,7 +2,10 @@
   "formatVersion": 1,
   "id": "fridge-food",
   "name": "Fridge food",
-  "rolls": [1, 2],
+  "rolls": [
+    1,
+    2
+  ],
   "items": [
     {
       "item": "bottle-of-water",
@@ -17,16 +20,8 @@
       "weight": 2.4
     },
     {
-      "item": "a5-kuroge-prime-ribeye",
-      "weight": 0.061
-    },
-    {
       "item": "black-truffles",
-      "weight": 0.51
-    },
-    {
-      "item": "caviar-tin",
-      "weight": 0.2
+      "weight": 0.12
     },
     {
       "item": "jar-of-raw-honey",
@@ -39,6 +34,10 @@
     {
       "item": "bottle-of-vodka",
       "weight": 1.5
+    },
+    {
+      "item": "thermobrew",
+      "weight": 1
     }
   ]
 }

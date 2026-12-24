@@ -69,8 +69,6 @@ export function customsLoot(nodes, lib, prefabs) {
 
   // ---- the customs house, upper floor
   spots(ids('2-archive', 'file-shelf', [0, 2]), 'documents', { ...SHELF, chance: 0.35 });
-  spots(ids('2-seized-cash', 'cash-counting-table'), blend('cash-room'), { chance: 0.6 });
-  spots([...ids('2-seized-cash', 'cash-shelf'), ...ids('2-seized-cash', 'cash-pallet', [0])], blend('cash-room'), { under: 1.4, chance: 0.6 });
   spots(ids('2-drug-lab', 'lab-bench', [0, 3, 4]), blend('lab-kit'), { chance: 0.5 });
   spots(ids('2-drug-lab', 'metal-shelving', [0]), blend('lab-kit'), { ...SHELF, chance: 0.4 });
   spots(ids('2-cold-store', 'cold-shelf', [0, 1, 3]), blend('pharmacy'), { ...SHELF, chance: 0.5 });

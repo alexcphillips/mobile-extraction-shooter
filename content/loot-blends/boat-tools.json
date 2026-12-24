@@ -6,8 +6,7 @@
   "mix": {
     "tables": {
       "hand-tools": 1,
-      "marine-kit": 0.5,
-      "hydraulics": 0.4
+      "marine-kit": 0.5
     },
     "each": true
   }

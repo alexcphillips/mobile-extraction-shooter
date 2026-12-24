@@ -47,6 +47,10 @@
     {
       "item": "plasma-cutter",
       "weight": 0.04
+    },
+    {
+      "item": "high-amp-circuit-breaker",
+      "weight": 1
     }
   ]
 }

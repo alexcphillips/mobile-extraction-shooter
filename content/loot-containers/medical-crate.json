@@ -5,8 +5,8 @@
   "grid": [4, 3],
   "loot": {
     "tables": {
-      "medical": 0.75,
-      "medical-loot": 0.25
+      "meds": 0.75,
+      "medical-supplies": 0.25
     },
     "each": true
   },

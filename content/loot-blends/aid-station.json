@@ -5,7 +5,7 @@
   "about": "A first-aid post set up in a hurry: dressings and drugs, and the medics' own things.",
   "mix": {
     "tables": {
-      "medical": 1,
+      "meds": 1,
       "personal-kit": 0.5,
       "electronics": 0.3,
       "mythic-medical": 0.01

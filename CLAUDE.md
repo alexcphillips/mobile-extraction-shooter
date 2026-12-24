@@ -4,34 +4,17 @@ A small Tarkov-style PvE extraction shooter that runs as a mobile web game (Add 
 
 ## Read before working
 Read only what the task needs. **Code and `content/` are the source of truth;** docs hold only purpose, rules and the reasons for decisions. Start at [docs/README.md](docs/README.md), which sets what gets written, lists the feature docs, and explains the `docs-archive` tag where the old docs live.
-- [docs/features/](docs/features/): one doc per app feature, from the template. If a feature's doc isn't written yet, read the code and search the archive for that topic.
-- [docs/roadmap.md](docs/roadmap.md): the open work, session by session. Find your session, read its **Read:** line, do it, then delete it from the roadmap and record any changed rules or decisions in the feature doc.
-- [docs/props.md](docs/props.md): how to build props and prefabs in the house style (shapes, colors, collision, frame rules), and item models (frames, triangle budgets, the screenshot script).
-- [docs/optics.md](docs/optics.md): how to build optics (sights and scopes) to the bar they need, from the reference build `asp-reflex-sight`. Read it before making or changing an optic.
-- [docs/guns.md](docs/guns.md): how to build gun models and their iron sights to the bar they need, from the reference build `m416` and its script `scripts/gun-m416.mjs`: mounts, factory parts, iron sights, the gun kit, and checking every fit at the hip and aimed (`scripts/gun-shot.mjs`). Read it before making or changing a gun model.
-- [docs/exteriors.md](docs/exteriors.md): how to make a building's outside read as a building (roofline first, trims from its own walls, its own look), without changing how it plays; the screenshot script `scripts/map-shot.mjs` and the checks. Read it before dressing or restyling a building's outside or the grounds round it (reference: `scripts/port-dorms-grounds.mjs`).
-- [docs/level-design.md](docs/level-design.md): what we look for in tactical layouts (exposure, lanes, sightlines, what the AI can reach), a review checklist, and how to check movement in the sim. Read it before laying out or reviewing an area, or planning a building's floors (its **Planning a building** section); for one place, follow its **Reviewing a POI** steps (`scripts/poi-review.mjs`). It applies to extraction maps only, not zombies or other modes.
-- [docs/ui.md](docs/ui.md): the house style for every screen outside the raid: color roles, type scale, spacing, breakpoints, money format, page anatomy and the shared pieces. Read it before building or changing a screen.
-- [docs/hangar.md](docs/hangar.md): the Hangar, the base between raids (modules and upgrades; crafting was removed for vendor barters).
-- [docs/coop.md](docs/coop.md): the multiplayer to-do (friends, party, the raid server on Cloudflare, matchmaking), in the same session format; also what Cloudflare's limits decide for us.
-- [docs/platforms.md](docs/platforms.md): the plan for installed apps (iOS, Android, Steam) from the same client, in the same session format; the notes and open questions behind it.
-- [docs/customization.md](docs/customization.md): the plan for choosing your character's look (face, hair, skin, outfit), in the same session format; examples for the user come first (LK-0), and the fairness rules a look must keep.
-
-## Designing maps and buildings
-For any work on a map, a building, a yard or its grounds. Read the doc for the step you're on **before** drawing or placing anything; the map rules under Standing rules below apply too.
-
-1. **Before a plan:** [docs/level-design.md](docs/level-design.md) → Principles and Planning a building; the map's own doc in [docs/features/maps/](docs/features/maps/) for its places and the user's calls; [port-lessons.md](docs/features/maps/port-lessons.md) → Rules for what went wrong before.
-2. **Plan first:** a furnished sheet at scale goes to the user, and nothing is built until they approve it. References: `scripts/harbor-customs-plan.mjs` (rooms), `scripts/harbor-depot-plan.mjs` (halls and yards).
-3. **Building it:** [docs/props.md](docs/props.md) for props and prefabs, [docs/exteriors.md](docs/exteriors.md) for outsides and grounds, [docs/features/environment.md](docs/features/environment.md) for woods and ground cover.
-4. **Its loot:** [docs/features/looting.md](docs/features/looting.md), and level-design.md → Loot rooms.
-5. **Checking it:** level-design.md → Review checklist, How to check, and Reviewing a POI.
-
-The rules most often broken:
-- **No random scatter** (the user's rule: "unacceptable"). Every piece stands where the real place's work would put it, in rows, lines and shared spacings. Never place pieces one by one to break a view or fill a gap. level-design.md → Laid out as the real place works.
-- **Every room has a job** and is told apart at a glance; one that can't be filled with reasons is shrunk or cut, never padded.
-- **Never a door in front of a stair,** and no door inside a hall.
-- **Close a route with something that belongs there** (a fence, a container), never a lone box.
-- **Never** a church, a school or a portacabin, on any map.
+- [docs/features/](docs/features/): one doc per app feature. If a feature's doc isn't written yet, read the code and search the archive for that topic.
+- [docs/roadmap.md](docs/roadmap.md): the open work. Find your session, read its **Read:** line, do it, then delete it and record any changed rules in the feature doc.
+- [docs/map-work.md](docs/map-work.md): **any work on a map, a building, a yard or its grounds starts here.** The steps, the rules most often broken, and the map-only standing rules.
+- [docs/props.md](docs/props.md): props, prefabs and item models in the house style.
+- [docs/optics.md](docs/optics.md): read before making or changing an optic.
+- [docs/guns.md](docs/guns.md): read before making or changing a gun model or its iron sights.
+- [docs/ui.md](docs/ui.md): read before building or changing a screen outside the raid.
+- [docs/hangar.md](docs/hangar.md): the Hangar, the base between raids.
+- [docs/coop.md](docs/coop.md): the multiplayer to-do, and what Cloudflare's limits decide for us.
+- [docs/platforms.md](docs/platforms.md): the plan for installed apps (iOS, Android, Steam).
+- [docs/customization.md](docs/customization.md): the plan for choosing your character's look.
 
 ## Standing rules
 - **Run `node scripts/check.mjs` before handing work back.** It works out from the changed files which gates apply (overlap and fake-cover for a touched map, flicker for a touched prefab, docs-check, spelling, typecheck, quiet vitest), runs them and prints one table; fix what fails. When the tree holds other uncommitted work than the session's own, name the session's files with `--files`. `--plan` lists the gates without running them.
@@ -48,13 +31,9 @@ The rules most often broken:
 - **Saved state names what it holds** (the user's call, 2026-12-18). Profiles, raid checkpoints, market listings and Mail never leave a field out to mean "whatever the content says" (a gun's round, a default part): store the value, even if it repeats the content. A missing field means "none". Otherwise changing a content value changes what every saved copy means, and needs a migration and stopgap fixes wherever saved data lives (as removing guns' own round did).
 - **Phone performance is a requirement.** Keep draw calls low (merge static geometry by chunk), and don't allocate per frame in hot loops. The user tests on a real iPhone; don't suggest or remind about it.
 - `/Users/acp/code/node/geo-game` is an unrelated project. Don't copy from it or use it as a reference.
-- **The live maps are Port, the tutorial and Calder** (Calder being built; the user's call, 2026-12-09). **Port is frozen** (the user's call, 2026-12-18): no edits, kept playable until the next port map ships ([docs/features/maps/port-lessons.md](docs/features/maps/port-lessons.md)). Silver Creek, the test maps and the archived maps (Northpoint, d2, District) were deleted; don't cite or measure against them, or bring one back from git history, unless the user asks.
+- **The live maps are Port, the tutorial and Calder** (Calder being built; the user's call, 2026-12-09). **Port is frozen** (the user's call, 2026-12-18): no edits, and closed since 2026-12-23 (switched off on the admin board, skipped by the light bake unless named) until the next port map ships ([docs/features/maps/port-lessons.md](docs/features/maps/port-lessons.md)). Silver Creek, the test maps and the archived maps (Northpoint, d2, District) were deleted; don't cite or measure against them, or bring one back from git history, unless the user asks.
+- **A touched map must pass its overlap check before the user sees it**, changes go back as before-and-after shots, and nothing structural is drawn-only: these and the other map-only rules are in [docs/map-work.md](docs/map-work.md).
 - **American spelling** everywhere: code, content, UI text and docs (color, armor, center, meter, caliber, favorite, gray). Moved from British on 2026-11-11 with `scripts/american-spelling.mjs`, which can be re-run to catch strays.
-- **A map isn't ready for the user's eyes until the overlap check passes** (the user's rule, 2026-11-14). After making or changing any map, run `node scripts/map-overlaps.mjs <map>` (generators run it themselves) and fix everything it lists: furniture, walls or anything cutting into each other, into a floor, or ground showing through a floor. Don't ask the user to walk, review or approve a map (a bones review, a screenshot, "try it in the editor") while it exits non-zero; fix it first, even if the overlaps are in parts the session didn't touch. If a fix is out of the session's reach, say the map isn't ready and why, rather than handing it over.
-- **Show a map change as before and after.** Hand back a changed building or area as paired shots: `node scripts/poi-review.mjs <map> --box x0,z0,x1,z1 --shots <dir> --before HEAD` (or `map-shot.mjs ... --before <ref>` for chosen cameras), not separate sets of shots. Needs the dev server.
-- **Judge a change you can't play with bot raids.** After changing the AI, or a map's spawns, extracts or cover, run `node scripts/bot-raids/run.mjs --maps <map> --compare HEAD` (several minutes; run it in the background) and hand back its table with the change. What it measures and how to read it: [docs/level-design.md](docs/level-design.md) → How to check, not guess → Bot raids.
-- **No fake cover** (the user's rule, 2026-11-17): anything that looks structural collides. `node scripts/map-fake-cover.mjs <map>` lists drawn-only shapes that look like cover (generators print its summary); make them solid or list them, with the reason, in `scripts/mapkit/fake-cover-keep.json`. A report, not a gate like the overlap check.
 - **Docs record purpose, rules and decisions, never values or history** (the user's call, 2026-11-17). Follow [docs/README.md](docs/README.md): no stats, prices, levels or weights copied from content; content is named by id, not display name; no dates or "was X". Update a feature doc when its purpose or rules change, not when values change. Run `node scripts/docs-check.mjs` after editing docs and fix its errors.
 - **Open issues never go under a finished session** (the user's call, 2026-12-14). In docs/roadmap.md and docs/coop.md, a ticked session holds only what it did and decided. Fix a follow-up you find, or put it in the open session that owns it, where the next person doing that work will see it.
-- **Keep sessions lean on tokens.** Don't read whole docs or big content files (map JSON) to get your bearings: search, or query with a script. Use quiet test output. Keep roadmap notes short and put the detail in the topic docs.
-  - **Maps and prefabs:** never read a map or prefab file whole. Query them with the tools (`scripts/map-report.mjs`, `scripts/prefabs.mjs`) or a `node -e` over the JSON. Read a map's summary at the top of its design file, then search the rest. Report a check as one short table, not logs.
+- **Keep sessions lean on tokens.** Don't read whole docs or big content files (map JSON, prefabs) to get your bearings: search, or query with a script. Use quiet test output. Keep roadmap notes short and put the detail in the topic docs.

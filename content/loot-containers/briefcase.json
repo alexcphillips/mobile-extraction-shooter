@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "id": "briefcase",
   "name": "Briefcase",
-  "grid": [3, 2],
+  "grid": [4, 2],
   "loot": {
     "tables": {
       "documents": 0.75,

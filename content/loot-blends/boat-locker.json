@@ -7,7 +7,7 @@
     "tables": {
       "marine-kit": 1,
       "documents": 0.4,
-      "medical": 0.3
+      "meds": 0.3
     },
     "each": true
   }

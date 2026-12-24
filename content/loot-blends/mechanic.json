@@ -5,7 +5,7 @@
   "about": "A garage's or depot's tools and spares.",
   "mix": {
     "tables": {
-      "depot-mechanic": 1,
+      "mechanic-parts": 1,
       "hand-tools": 0.6,
       "power-tools": 0.3
     },

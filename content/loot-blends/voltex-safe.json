@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "id": "voltex-safe",
+  "name": "Voltex safe",
+  "about": "Voltex's server room safe: a vault with the company's own hardware in it, two picks in three Voltex's.",
+  "mix": {
+    "tables": {
+      "voltex-safe": 2,
+      "vault": 1
+    },
+    "each": true,
+    "rolls": [1, 2]
+  }
+}

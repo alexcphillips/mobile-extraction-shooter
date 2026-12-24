@@ -1,0 +1,18 @@
+{
+  "formatVersion": 1,
+  "id": "bank-records",
+  "name": "Bank records",
+  "rolls": [1, 2],
+  "items": [
+    { "item": "cash", "weight": 4.5, "count": [40, 800] },
+    { "item": "trade-documents", "weight": 3.5 },
+    { "item": "sales-records", "weight": 3.5 },
+    { "item": "personnel-records", "weight": 3 },
+    { "item": "account-ledger", "weight": 1.4 },
+    { "item": "label-maker", "weight": 0.3 },
+    { "item": "property-deed", "weight": 0.3 },
+    { "item": "midnight-onyx-fountain-pen", "weight": 0.15 },
+    { "item": "executive-blackmail-file", "weight": 0.1 },
+    { "item": "bearer-bonds", "weight": 0.08 }
+  ]
+}

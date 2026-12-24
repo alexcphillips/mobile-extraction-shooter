@@ -9,7 +9,7 @@
       "industrial": 0.3,
       "warehouse-robotics": 0.015,
       "legendary-industrial": 0.03,
-      "port-fuel": 0.25,
+      "fuel-and-oil": 0.25,
       "mythic-industrial": 0.006
     },
     "each": true

@@ -6,51 +6,51 @@
   "items": [
     {
       "item": "scope-4x",
-      "weight": 0.3
+      "weight": 0.08
     },
     {
       "item": "aug-optic",
-      "weight": 0.3
+      "weight": 0.45
     },
     {
       "item": "red-dot",
-      "weight": 0.6
+      "weight": 1
     },
     {
       "item": "holographic-sight",
-      "weight": 0.6
+      "weight": 0.9
     },
     {
       "item": "brightline-prism",
-      "weight": 0.4
+      "weight": 0.16
     },
     {
       "item": "harrow-6x-scope",
-      "weight": 0.25
+      "weight": 0.05
     },
     {
       "item": "longwatch-10x-scope",
-      "weight": 0.12
+      "weight": 0.02
     },
     {
       "item": "rally-combat-sight",
-      "weight": 0.3
+      "weight": 0.11
     },
     {
       "item": "talus-combat-optic",
-      "weight": 0.25
+      "weight": 0.09
     },
     {
       "item": "skylight-reflex-sight",
-      "weight": 0.6
+      "weight": 0.7
     },
     {
       "item": "asp-reflex-sight",
-      "weight": 0.6
+      "weight": 0.8
     },
     {
       "item": "tandem-combo-sight",
-      "weight": 0.06
+      "weight": 0.05
     }
   ]
 }

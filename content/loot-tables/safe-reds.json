@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "id": "safe-reds",
-  "name": "Safe reds (the only mythics a safe may hold)",
+  "name": "Safe reds (the only mythics a private safe may hold)",
   "rolls": [1, 1],
   "items": [
     {

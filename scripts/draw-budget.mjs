@@ -20,7 +20,7 @@ import { importTs, readContent, SHARED } from './mapkit/import-ts.mjs';
 const ROOT = resolve(import.meta.dirname, '..');
 const args = process.argv.slice(2);
 const jsonAt = args.includes('--json') ? args[args.indexOf('--json') + 1] : null;
-const LIVE = ['port', 'calder', 'tutorial'];
+const LIVE = ['calder', 'tutorial'];
 const maps = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--json');
 const budgets = JSON.parse(readFileSync(resolve(ROOT, 'scripts/perf-budgets.json'), 'utf8'));
 /** The report's camera: perf-report.mjs opens a 1280×720 page, a desktop's field of view. */

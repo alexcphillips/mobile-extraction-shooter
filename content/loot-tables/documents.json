@@ -37,8 +37,16 @@
       "weight": 2
     },
     {
+      "item": "account-ledger",
+      "weight": 1.6
+    },
+    {
       "item": "historical-manuscript",
       "weight": 0.17
+    },
+    {
+      "item": "property-deed",
+      "weight": 0.15
     }
   ]
 }

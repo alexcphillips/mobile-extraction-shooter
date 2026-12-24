@@ -5,7 +5,7 @@
   "grid": [3, 3],
   "loot": {
     "tables": {
-      "medical": 0.4,
+      "meds": 0.4,
       "medicine-cabinet": 0.6
     },
     "empty": 0.3,

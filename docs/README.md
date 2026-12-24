@@ -54,7 +54,12 @@ Each feature doc gets written in its own session: read the code for that feature
     - ◐ [item-details/meds](features/item-details/meds.md): the med panel: HP or uses, activation time, what it does
     - ◐ [item-details/repair-kits](features/item-details/repair-kits.md): the repair kit panel, vest and helmet kits, and how repairs start
   - ☑ [mail](features/mail.md): messages, and what migrations and the market give back
-- ◐ [looting](features/looting.md): loot tables, containers, rolls, item sources (started: only the rules settled so far)
+- ◐ [looting](features/looting.md): how loot is rolled and checked: rarity, tables, blends, the loot check
+  - ◐ [looting/containers](features/looting/containers.md): what can be searched, how full, what each kind holds
+  - ◐ [looting/safes-and-records](features/looting/safes-and-records.md): safes and what they roll, filing cabinets and records
+  - ◐ [looting/top-finds](features/looting/top-finds.md): mythics, paintings, the shuttle robot, each map's targets
+  - ◐ [looting/map-loot](features/looting/map-loot.md): giving a map its loot, how its spread is judged, keys and key rooms
+  - ◐ [looting/in-raid](features/looting/in-raid.md): searching, reach and sight, items on the ground
 - ◐ [raids](features/raids.md): raid flow, spawns, waves, zones, extraction, switches, doors (started: extraction only)
 - ☑ [vendors-and-quests](features/vendors-and-quests.md): vendors, barters, rep and levels, quests, XP
 - ☑ [market](features/market.md): the player market: listing, buying, escrow and collecting, and its transactions
@@ -84,9 +89,10 @@ Each feature doc gets written in its own session: read the code for that feature
 
 These come from before this system. They are kept because no code holds what's in them, but they still carry values and history. Trim them to the rules above when a session touches one.
 - [roadmap.md](roadmap.md): open work.
+- [map-work.md](map-work.md): where any map session starts: the steps, the rules most often broken, the map-only standing rules.
 - [props.md](props.md): the house style for props and item models.
 - [optics.md](optics.md): how to build optics to the bar they need (the reference build, anatomy, budget, aimed checks, reticles).
-- [level-design.md](level-design.md): what we look for in tactical layouts.
+- [level-design.md](level-design.md): what we look for in tactical layouts: the principles, and a table of its parts in `docs/level-design/` (planning a building, reach numbers, the review checklist, checking, the map report, reviewing a POI).
 - [ui.md](ui.md): the house style for screens outside the raid (color roles, type, spacing, page anatomy, shared pieces).
 - [exteriors.md](exteriors.md): how to dress a building's outside to the bar, without changing how it plays.
 - [coop.md](coop.md): the multiplayer plan (PvP raids on Cloudflare).

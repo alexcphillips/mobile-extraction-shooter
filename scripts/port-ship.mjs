@@ -1329,12 +1329,6 @@ export function shipNodes({ C, BED, rand }) {
         mix: { blend: 'military-server' },
       },
     });
-    put('office-safe', cx1 - 0.7, cz1 - 1.0, 'citadel-safe', -90, f, {
-      loot: {
-        container: 'office-safe',
-        searched: 'office-safe-open',
-      },
-    });
     put('bunk-bed', cx1 - 3.2, cz1 - 1.2, 'citadel-bunk', 90, f);
     loose('citadel-intel', cx0 + 1.4, f + 0.8, cz1 - 2.5, {
       lootTable: 'mythic-intel',
