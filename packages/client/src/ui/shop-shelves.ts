@@ -62,8 +62,6 @@ export function shelfOf(def: ItemDef): Shelf {
       return shelf('ammo', 'Ammo');
     case 'grenade':
       return shelf('grenade', 'Grenades');
-    case 'melee':
-      return shelf('melee', 'Melee');
     case 'armor':
       return def.slot === 'helmet'
         ? shelf('helmet', 'Helmets', 'armor')
