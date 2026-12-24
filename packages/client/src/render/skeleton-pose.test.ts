@@ -33,6 +33,7 @@ import {
 } from '@mes/shared';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
+import { wristOnKnife } from './knife-hold';
 import { loadBody, loadClips, loadItems, loadSkeleton } from '../content';
 import { headTable } from './head-table';
 import { stanceZones } from './stance-zones';
@@ -445,11 +446,15 @@ describe('IK and the gun', () => {
     holdKnife(pose, grip);
     close(at(pose, index.handR), [0.2, 1.1, -0.3], 3);
     close(at(pose, index.handL), [-0.05, 1.3, -0.3], 3);
-    // The knife's grip is in the right hand, where a hand holds a grip.
-    const inHand = new THREE.Vector3(grip[0] + 0.02, grip[1] + 0.03, grip[2] + 0.07).applyMatrix4(
-      new THREE.Matrix4().fromArray(pose.weapon),
-    );
-    close(inHand.toArray(), at(pose, index.handR), 3);
+    // The knife's grip is in the right fist: the wrist where the fist's model has it, the
+    // blade forward and up, its edge down.
+    const weapon = new THREE.Matrix4().fromArray(pose.weapon);
+    const wrist = wristOnKnife(grip, new THREE.Vector3()).applyMatrix4(weapon);
+    close(wrist.toArray(), at(pose, index.handR), 3);
+    const blade = new THREE.Vector3(0, 0, -1).transformDirection(weapon);
+    expect(blade.z).toBeLessThan(-0.7);
+    expect(blade.y).toBeGreaterThan(0.2);
+    expect(new THREE.Vector3(0, -1, 0).transformDirection(weapon).y).toBeLessThan(-0.7);
     // The slash: from by the right shoulder, through the middle at 0.5, to low on the left;
     // every point in reach, and the guard stays up.
     const path = [0, 0.5, 1].map((p) => {
@@ -461,5 +466,20 @@ describe('IK and the gun', () => {
     close(path[0]!, [0.3, 1.45, -0.15], 3);
     close(path[1]!, [0, 1.35, -0.48], 3);
     close(path[2]!, [-0.15, 1.2, -0.32], 3);
+    // The blade goes from right to left, its edge leading.
+    const axes = [0, 1].map((p) => {
+      const slash = new Pose(skeleton);
+      holdKnife(slash, grip, p);
+      const m = new THREE.Matrix4().fromArray(slash.weapon);
+      return new THREE.Vector3(0, 0, -1).transformDirection(m).x;
+    });
+    expect(axes[0]).toBeGreaterThan(0.4);
+    expect(axes[1]).toBeLessThan(-0.4);
+    const mid = new Pose(skeleton);
+    holdKnife(mid, grip, 0.5);
+    const edge = new THREE.Vector3(0, -1, 0).transformDirection(
+      new THREE.Matrix4().fromArray(mid.weapon),
+    );
+    expect(edge.x).toBeLessThan(-0.5);
   });
 });

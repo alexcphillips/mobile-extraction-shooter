@@ -24,6 +24,7 @@ Our own body, skeleton and animations, drawn the same in the raid, the lobby and
 - The neck turns back as far as the body bends, so the eyes stay on the look.
 - Every gun, at every look, aim and torso layer, keeps both arms within a few centimeters of the torso and gear, closer within the everyday looks, and the gun ahead of the grip out of the torso (`hold-check.test.ts`).
 - The sim's head follows the drawn head: a table of where each hold carries the head at each look and aim (`HEAD_LOOK`, from `node scripts/anim-check.mjs --zones`), held to it by a test. A knife, empty hands, a med, a sprint or a draw leave the head where it stands, as the drawn body does.
+- A knife is held in a closed fist, drawn in place of the body's open right hand, and the same fist is drawn in first person (`packages/client/src/render/knife-hold.ts`). The handle lies slantwise across the palm, so the point goes forward with the wrist nearly straight; a slash leads with the edge.
 - After any change to the hold keys: regenerate the zones, then re-measure shots to kill.
 
 ### Carried gear

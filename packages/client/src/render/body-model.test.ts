@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { loadBody, loadItems, loadSkeleton } from '../content';
 import { NO_WORN, bodyGeometry } from './body-model';
+import { TriangleBuilder } from './geometry';
+import { fistInRest } from './knife-hold';
 import { compileSkeleton } from './skeleton-pose';
 
 const skeleton = compileSkeleton(loadSkeleton());
@@ -154,5 +156,25 @@ describe('our body (CH-2)', () => {
     expect(on(clavicleR, db) - on(clavicleR, items)).toBeGreaterThan(0);
     expect(on(clavicleL, db) - on(clavicleL, items)).toBe(on(clavicleR, db) - on(clavicleR, items));
     expect(on(chest, db)).toBe(on(chest, items));
+  });
+
+  it('draws the fist round a knife in place of the open right hand', () => {
+    const { rest, index } = skeleton;
+    const fist = fistInRest([0, 0, 0], outfit.hands, rest, index.handR);
+    const count = (f: typeof fist | null, bone: number): number => {
+      const g = bodyGeometry(body, skeleton, outfit, NO_WORN, items, null, null, [], false, f);
+      const at = g.getAttribute('skinIndex');
+      let n = 0;
+      for (let i = 0; i < at.count; i++) if (at.getX(i) === bone) n++;
+      return n;
+    };
+    const b = new TriangleBuilder(false);
+    for (const s of fist.shapes) b.shape(s);
+    const drawn = b.build().getAttribute('position').count;
+    expect(count(fist, index.handR)).toBe(drawn);
+    expect(count(null, index.handR)).not.toBe(drawn);
+    expect(count(fist, index.handL)).toBe(count(null, index.handL));
+    // Every fist is in every knife holder's draw, so it stays cheap.
+    expect(drawn / 3).toBeLessThanOrEqual(320);
   });
 });

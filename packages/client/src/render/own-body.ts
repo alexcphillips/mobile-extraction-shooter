@@ -22,6 +22,7 @@ import { characterMaterial } from './character';
 import type { LightUniforms } from './material';
 import type { GameBody } from './game-body';
 import { gunKey, gunModel, knifeModel, type GunModel } from './gun-model';
+import { fistInRest, knifeInHand } from './knife-hold';
 import { Shading, type StandingLight } from './light-bake';
 import {
   ClipLayer,
@@ -342,7 +343,8 @@ export class OwnBody implements GameBody {
     this.gun = w ? gunModel(w, items) : null;
     const k = knife ? knifeModel(items, knife) : null;
     this.knife = k ? k.grip : null;
-    gunInHand(this.gun?.grip ?? k?.grip ?? [0, 0, 0], this.carried);
+    if (k) knifeInHand(k.grip, this.carried);
+    else gunInHand(this.gun?.grip ?? [0, 0, 0], this.carried);
     const { looks, body, skeleton } = this.parts;
     let byKey = looks.get(this.outfit);
     if (!byKey) looks.set(this.outfit, (byKey = new Map()));
@@ -359,6 +361,7 @@ export class OwnBody implements GameBody {
         this.gun?.mag,
         carriedPieces(g, worn, items),
         this.detail,
+        k ? fistInRest(k.grip, this.outfit.hands, skeleton.rest, skeleton.index.handR) : null,
       );
       byKey.set(key, geometry);
     }

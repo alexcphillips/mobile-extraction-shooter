@@ -14,7 +14,8 @@ import {
 import { TriangleBuilder } from '../render/geometry';
 import { gunModel, knifeModel } from '../render/gun-model';
 import { itemMaterial } from '../render/material';
-import { Pose, compileSkeleton } from '../render/skeleton-pose';
+import { fistInRest } from '../render/knife-hold';
+import { Pose, compileSkeleton, type Skeleton } from '../render/skeleton-pose';
 
 /**
  * /bodies?body=own (CH-3): our own body in the fit check's test poses (render/fit-check.ts,
@@ -62,7 +63,11 @@ export function startOwnBodies(
     const pose = new Pose(skeleton);
     fp.set(pose, items, kitLayer(kit));
     pose.update();
-    const mesh = new BodyMesh(geometry, skeleton);
+    const fist = heldFist(items, fp.holds, outfit, skeleton);
+    const look = fist
+      ? bodyGeometry(body, skeleton, outfit, worn, items, null, null, [], false, fist)
+      : geometry;
+    const mesh = new BodyMesh(look, skeleton);
     mesh.pose(pose);
     mesh.mesh.position.x = (i - (FIT_POSES.length - 1) / 2) * spacing;
     if (fp.holds) {
@@ -122,6 +127,18 @@ export function outfitOf(name: string | null): Outfit {
   if (!name) return DEFAULT_OUTFIT;
   const [enemy, n] = name.split(/-(?=\d+$)/);
   return loadEnemies().types.get(enemy!)?.outfits?.[Number(n ?? 1) - 1] ?? DEFAULT_OUTFIT;
+}
+
+/** The fist round what a pose holds, if it's a knife. */
+export function heldFist(
+  items: ItemDb,
+  id: string | undefined,
+  outfit: Outfit,
+  skeleton: Skeleton,
+): ReturnType<typeof fistInRest> | null {
+  if (!id || items.get(id)!.type !== 'melee') return null;
+  const { rest, index } = skeleton;
+  return fistInRest(knifeModel(items, id).grip, outfit.hands, rest, index.handR);
 }
 
 /** A gun (with what it comes with) or knife in the gun's frame, as a body holds it. */

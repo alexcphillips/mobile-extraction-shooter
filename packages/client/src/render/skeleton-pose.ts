@@ -11,6 +11,7 @@ import {
 import * as THREE from 'three';
 import { PLACES, placePoint, type ActionFrame, type ActionGun } from './gun-actions';
 import { CARRY, ITEM_IN_HAND, MED_PLACE_POSE, type MedFrame } from './med-actions';
+import { HAND_ON_KNIFE, knifeInHand } from './knife-hold';
 import { createHoldShape, sampleHold } from './hold-keys';
 
 const holdShape = createHoldShape();
@@ -740,8 +741,9 @@ export function carryGun(pose: Pose, gunInHand: THREE.Matrix4): void {
 }
 
 /**
- * The gun or knife relative to the right hand when the hand carries it: the inverse of the
- * hand on its grip (HANDS), so a carried gun sits in the hand as a held one does.
+ * The gun relative to the right hand when the hand carries it: the inverse of the hand on its
+ * grip (HANDS), so a carried gun sits in the hand as a held one does. A knife's is its own
+ * (knife-hold.ts → knifeInHand).
  */
 export function gunInHand(
   grip: readonly [number, number, number],
@@ -759,9 +761,10 @@ export function gunInHand(
  * hanging, a little bent, elbows back. The sim's arm zones for each are fitted to these.
  */
 export const KNIFE = {
-  /** The right wrist, ready, and the knife tipped up from level (radians). */
+  /** The right wrist, ready, and the blade turned in (left) and tipped up (radians). */
   ready: [0.2, 1.1, -0.3],
-  readyTip: 0.35,
+  readyYaw: 0.25,
+  readyTip: 0.5,
   /** The left wrist, guarding. */
   guard: [-0.05, 1.3, -0.3],
   /** The slash's right-wrist path: start, middle (at p = 0.5) and end. */
@@ -771,20 +774,27 @@ export const KNIFE = {
     [-0.15, 1.2, -0.32],
   ],
   /** The blade turns from this far right of forward at the start to left at the end. */
-  slashYaw: [0.7, -0.9],
+  slashYaw: [-0.7, 0.9],
+  /** The edge leads the slash, left and down, the palm turned up. */
+  slashRoll: -1.1,
 } as const;
 /** Empty hands: each wrist (the right's; the left mirrors it). */
 export const ARMS_DOWN = [0.21, 0.93, -0.06] as const;
 
+const rollAxis = new THREE.Vector3(0, 0, 1);
 const knifeQ = new THREE.Quaternion();
 const wristQ = new THREE.Quaternion();
 const knifeHand = new THREE.Matrix4();
 
-/** Bends the right arm to `to` with the knife hand turned `yaw` and tipped `tip`. */
-function knifeArm(pose: Pose, to: THREE.Vector3, yaw: number, tip: number): void {
+/**
+ * Bends the right arm to `to`, the fist holding the knife turned `yaw`, tipped `tip` and
+ * rolled `roll` about the blade (negative: the edge to the left, the palm up).
+ */
+function knifeArm(pose: Pose, to: THREE.Vector3, yaw: number, tip: number, roll: number): void {
   const { index } = pose.skeleton;
   knifeQ.setFromAxisAngle(upAxis, yaw).multiply(qd.setFromAxisAngle(pitchAxis, tip));
-  handGoal.copy(knifeQ).multiply(HANDS.rightQ);
+  knifeQ.multiply(qd.setFromAxisAngle(rollAxis, roll));
+  handGoal.copy(knifeQ).multiply(HAND_ON_KNIFE);
   pose.reach(index.upperArmR, index.forearmR, index.handR, to, pole.set(0.3, -1, 0.3), handGoal);
 }
 
@@ -817,7 +827,7 @@ export function holdKnife(
   );
   straightWrist(pose, index.forearmL, index.handL);
   if (slash < 0) {
-    knifeArm(pose, target.fromArray(KNIFE.ready), 0, KNIFE.readyTip);
+    knifeArm(pose, target.fromArray(KNIFE.ready), KNIFE.readyYaw, KNIFE.readyTip, 0);
   } else {
     // A curve through start, middle and end (a quadratic Bézier through the middle at 0.5).
     const [s0, s1, s2] = KNIFE.slash;
@@ -828,9 +838,9 @@ export function holdKnife(
       v1.setComponent(k, u * u * s0[k]! + 2 * u * p * c + p * p * s2[k]!);
     }
     const yaw = KNIFE.slashYaw[0] + (KNIFE.slashYaw[1] - KNIFE.slashYaw[0]) * p;
-    knifeArm(pose, target.copy(v1), yaw, 0);
+    knifeArm(pose, target.copy(v1), yaw, 0, KNIFE.slashRoll);
   }
-  knifeHand.fromArray(pose.world, index.handR * 16).multiply(gunInHand(grip, gunMatrix));
+  knifeHand.fromArray(pose.world, index.handR * 16).multiply(knifeInHand(grip, gunMatrix));
   knifeHand.toArray(pose.weapon);
   clearArms(pose, layer, false);
 }

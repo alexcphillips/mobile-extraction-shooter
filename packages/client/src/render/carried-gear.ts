@@ -11,6 +11,7 @@ import {
 import * as THREE from 'three';
 import { TriangleBuilder } from './geometry';
 import { gunKey, gunModel, knifeModel } from './gun-model';
+import { placeShapes } from './knife-hold';
 import type { WornGear } from './body-model';
 
 /*
@@ -45,27 +46,12 @@ const BARE_BACK = 0.115;
 const SLING_GAP = 0.045;
 /** The holster's middle on the right thigh, and the sheath's on the left hip. */
 const HOLSTER = new THREE.Vector3(0.203, 0.69, -0.012);
+/** A knife's blade starts this far in front of its grip, past the hand and the guard (m). */
+const BLADE_FROM = 0.067;
 const SHEATH = new THREE.Vector3(-0.17, 0.93, 0.035);
 const HOLSTER_COLOR = 0x34352f;
 const SHEATH_COLOR = 0x2b2620;
 
-const m = new THREE.Matrix4();
-const s = new THREE.Matrix4();
-const q = new THREE.Quaternion();
-const p = new THREE.Vector3();
-const sc = new THREE.Vector3();
-const e = new THREE.Euler();
-
-/** The shapes moved by a matrix (rotation and translation only). */
-function place(shapes: readonly ModelShape[], at: THREE.Matrix4): ModelShape[] {
-  return shapes.map((shape) => {
-    e.set(shape.pitch, shape.yaw, shape.roll, 'YXZ');
-    s.makeRotationFromEuler(e).setPosition(shape.x, shape.y, shape.z);
-    m.multiplyMatrices(at, s).decompose(p, q, sc);
-    e.setFromQuaternion(q, 'YXZ');
-    return { ...shape, x: p.x, y: p.y, z: p.z, pitch: e.x, yaw: e.y, roll: e.z };
-  });
-}
 
 /** Triangles a shape draws. */
 function triangles(shape: ModelShape): number {
@@ -210,7 +196,7 @@ export function carriedPieces(g: Gear, worn: WornGear, items: ItemDb): CarriedPi
     const top = new THREE.Vector3(-side * Math.cos(SLING_TILT), Math.sin(SLING_TILT), 0);
     const to = new THREE.Vector3(0, SLING_Y, back + half + 0.005);
     out.push({
-      shapes: place(shapes, frame(barrel, top, box.getCenter(new THREE.Vector3()), to)),
+      shapes: placeShapes(shapes, frame(barrel, top, box.getCenter(new THREE.Vector3()), to)),
       bone: 'chest',
     });
     back += SLING_GAP;
@@ -230,16 +216,25 @@ export function carriedPieces(g: Gear, worn: WornGear, items: ItemDb): CarriedPi
       cover.getCenter(new THREE.Vector3()),
       HOLSTER,
     );
-    out.push({ shapes: place([...shapes, sleeve(cover, HOLSTER_COLOR)], at), bone: 'thighR' });
+    out.push({
+      shapes: placeShapes([...shapes, sleeve(cover, HOLSTER_COLOR)], at),
+      bone: 'thighR',
+    });
   }
   // The knife: blade down in a sheath on the left hip, its handle out the top.
   if (g.knife && held !== 'knife') {
     const k = knifeModel(items, g.knife.item);
-    const shapes = largest(k.shapes, CARRIED_TRIANGLES.knife);
-    const box = bounds(shapes);
+    // The blade is hidden in the sheath, so only the sheath is drawn round it.
+    const throat = k.grip[2] - BLADE_FROM;
+    const inSheath = (shape: ModelShape): boolean => bounds([shape]).max.z <= throat;
+    const blade = bounds(k.shapes.filter(inSheath));
+    const shapes = largest(
+      k.shapes.filter((shape) => !inSheath(shape)),
+      CARRIED_TRIANGLES.knife,
+    );
     const cover = new THREE.Box3(
-      new THREE.Vector3(box.min.x - 0.008, box.min.y - 0.006, box.min.z - 0.006),
-      new THREE.Vector3(box.max.x + 0.008, box.max.y + 0.006, k.grip[2] - 0.02),
+      new THREE.Vector3(blade.min.x - 0.007, blade.min.y - 0.007, blade.min.z - 0.008),
+      new THREE.Vector3(blade.max.x + 0.007, blade.max.y + 0.007, blade.max.z - 0.002),
     );
     const at = frame(
       new THREE.Vector3(0, -1, 0),
@@ -247,7 +242,7 @@ export function carriedPieces(g: Gear, worn: WornGear, items: ItemDb): CarriedPi
       cover.getCenter(new THREE.Vector3()),
       SHEATH,
     );
-    out.push({ shapes: place([...shapes, sleeve(cover, SHEATH_COLOR)], at), bone: 'hips' });
+    out.push({ shapes: placeShapes([...shapes, sleeve(cover, SHEATH_COLOR)], at), bone: 'hips' });
   }
   return out;
 }

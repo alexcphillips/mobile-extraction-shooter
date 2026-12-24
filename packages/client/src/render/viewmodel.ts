@@ -11,6 +11,7 @@ import { DEFAULT_OUTFIT } from './character';
 import { TriangleBuilder } from './geometry';
 import { scopeEyeDistance } from '../hud/optic';
 import { gunKey, gunModel, knifeModel } from './gun-model';
+import { fistShapes, sleeveShapes, wristOnKnife } from './knife-hold';
 import { itemMaterial } from './material';
 
 /** A box from one point to another (in the gun's frame), as thick as given: a limb. */
@@ -103,10 +104,35 @@ const BUTT_BEHIND_EYE = 0.12;
 const PISTOL_HIP = new THREE.Vector3(0.12, -0.13, -0.38);
 /** Aimed, nearer than arm's length, so the notch and post read on a phone. */
 const PISTOL_AIMED_Z = -0.26;
-/** The knife is held low to the right, and never aimed. */
-const KNIFE_HIP = new THREE.Vector3(0.16, -0.12, -0.46);
-/** How long a swing's slash takes on screen, at most (it's shorter if the knife is faster). */
-const SLASH_MS = 320;
+/** Where the knife is and how it's turned, relative to the camera. */
+interface KnifeKey {
+  at: THREE.Vector3;
+  turn: THREE.Quaternion;
+}
+const knifeKey = (at: Point, yaw: number, pitch: number, roll: number): KnifeKey => ({
+  at: new THREE.Vector3(...at),
+  turn: new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, roll, 'YXZ')),
+});
+/**
+ * The knife is never aimed. Held, it's low on the right, the point up and in and the blade's
+ * side to the eye. A swing draws it back over the right shoulder, cuts down across the view
+ * with the edge leading and the palm turned up, and comes back.
+ */
+const KNIFE = {
+  rest: knifeKey([0.135, -0.105, -0.44], 0.75, 0.6, 0.1),
+  back: knifeKey([0.2, 0, -0.4], -0.35, 0.95, -0.5),
+  through: knifeKey([0.03, -0.02, -0.5], 0.35, 0.2, -1),
+  end: knifeKey([-0.15, -0.12, -0.42], 1.25, -0.15, -1.1),
+} as const;
+/** The shares of a swing at which the knife is drawn back, and at the end of its cut. */
+const SWING_BACK = 0.16;
+const SWING_CUT = 0.55;
+/** The elbow, relative to the camera: the sleeve runs from the wrist toward it, out of view. */
+const KNIFE_ELBOW = new THREE.Vector3(0.27, -0.36, -0.04);
+const SLEEVE_LENGTH = 0.55;
+const SLEEVE_AXIS = new THREE.Vector3(0, 0, 1);
+/** How long a swing takes on screen, at most (it's shorter if the knife is faster). */
+const SLASH_MS = 400;
 
 /**
  * The first-person gun or knife. It's drawn in its own pass after the world with the depth
@@ -161,6 +187,13 @@ export class Viewmodel {
   /** When the last knife swing started, and how long its slash lasts (ms). */
   private slashAt = -Infinity;
   private slashMs = SLASH_MS;
+  /** A knife is shown, not a gun or a tool. */
+  private knife = false;
+  private readonly knifeTurn = new THREE.Quaternion();
+  /** The knife arm's sleeve, its own piece so the wrist bends through a swing. */
+  private readonly sleeve: THREE.Mesh;
+  private readonly wrist = new THREE.Vector3();
+  private readonly toElbow = new THREE.Vector3();
 
   constructor(private readonly outfit: Outfit = DEFAULT_OUTFIT) {
     this.model = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
@@ -177,6 +210,8 @@ export class Viewmodel {
     this.checkModel.visible = false;
     this.magHand.visible = false;
     this.magHand.add(this.magModel);
+    this.sleeve = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
+    this.sleeve.visible = false;
     this.flash = new THREE.Mesh(
       new THREE.BoxGeometry(0.06, 0.06, 0.08),
       new THREE.MeshBasicMaterial({ color: 0xffd36b }),
@@ -185,7 +220,7 @@ export class Viewmodel {
     this.gun.add(this.model, this.scopedModel, this.lens, this.flash, this.muzzle);
     this.gun.add(this.checkModel, this.magHand);
     this.pointing.rotation.order = 'YXZ';
-    this.pointing.add(this.gun);
+    this.pointing.add(this.gun, this.sleeve);
     this.holder.add(this.pointing);
     this.scene.add(this.holder);
   }
@@ -200,6 +235,7 @@ export class Viewmodel {
     (this.scopedModel.material as THREE.MeshBasicMaterial).color.setScalar(v);
     (this.checkModel.material as THREE.MeshBasicMaterial).color.setScalar(v);
     (this.magModel.material as THREE.MeshBasicMaterial).color.setScalar(v);
+    (this.sleeve.material as THREE.MeshBasicMaterial).color.setScalar(v);
   }
 
   /** Whether a shot now is through a suppressor (a dimmer flash, LT-4). */
@@ -212,6 +248,7 @@ export class Viewmodel {
     const key = gunKey(w);
     if (key === this.built) return;
     this.built = key;
+    this.knife = false;
     const gun = gunModel(w, items);
     this.suppressed = gun.suppressed;
     const hands = arms(gun.grip, gun.support, this.outfit);
@@ -279,12 +316,16 @@ export class Viewmodel {
     this.suppressed = true;
     for (const l of this.lasers) this.gun.remove(l);
     this.lasers.length = 0;
-    const knife = knifeModel(items, id);
-    this.build([...knife.shapes, ...arms(knife.grip, null, this.outfit)]);
+    this.knife = true;
+    const { shapes, grip } = knifeModel(items, id);
+    this.build([...shapes, ...fistShapes(grip, this.outfit.hands)]);
+    this.build(sleeveShapes(SLEEVE_LENGTH, this.outfit.top), this.sleeve);
+    wristOnKnife(grip, this.wrist);
     this.scopeAim = null;
     this.magAt = null;
-    this.hip.copy(KNIFE_HIP);
-    this.aimed.copy(KNIFE_HIP);
+    this.hip.copy(KNIFE.rest.at);
+    this.aimed.copy(KNIFE.rest.at);
+    this.aimRoll = 0;
   }
 
   /** Shows a tool in the right hand that's no item (the dev note gun), held as a pistol. */
@@ -292,6 +333,7 @@ export class Viewmodel {
     const key = `tool ${name}`;
     if (this.built === key) return;
     this.built = key;
+    this.knife = false;
     this.suppressed = true;
     for (const l of this.lasers) this.gun.remove(l);
     this.lasers.length = 0;
@@ -323,7 +365,7 @@ export class Viewmodel {
     if (!this.suppressed) this.flashUntil = now + 40;
   }
 
-  /** A knife swing: a slash across the view, within the swing time (seconds). */
+  /** A knife swing: a cut across the view, within the swing time (seconds). */
   swung(now: number, swingTime: number): void {
     this.slashAt = now;
     this.slashMs = Math.min(SLASH_MS, swingTime * 1000 * 0.8);
@@ -361,10 +403,6 @@ export class Viewmodel {
     const dip = this.reloadTotal ? Math.sin(Math.PI * (1 - reloading / this.reloadTotal)) : 0;
     // Drawing brings it up from below, pointing down; easing out, so it arrives gently.
     const down = (1 - drawn) ** 2;
-    const p = (now - this.slashAt) / this.slashMs;
-    // A slash: out to the right, then across and forward to the left.
-    const slash = p >= 0 && p < 1 ? Math.sin(Math.PI * p) : 0;
-    const across = p >= 0 && p < 1 ? (1 - Math.cos(Math.PI * p)) / 2 : 0;
     // Looking through a scope the eyepiece is at the eye; otherwise between hip and sights.
     const through = scoped && !!this.scopeAim;
     // A magazine check (MC-1): cp runs 0 to 1 over it. The gun rolls and dips (look); the
@@ -389,6 +427,7 @@ export class Viewmodel {
       this.magHand.rotation.set(show * 0.75, show * 0.4, show * 0.55);
     }
     if (through) this.gun.position.copy(this.scopeAim!);
+    else if (this.knife) this.poseKnife((now - this.slashAt) / this.slashMs);
     else this.gun.position.lerpVectors(this.hip, this.aimed, aim);
     // A canted sight: the gun rolls as it comes up, about the sight point, so the sight stays
     // on the line ahead of the eye.
@@ -400,15 +439,52 @@ export class Viewmodel {
       this.gun.position.x += aim * (sx - (c * sx - s * sy));
       this.gun.position.y += aim * (sy - (s * sx + c * sy));
     }
-    this.gun.position.x += swayX - across * 0.26 + slash * 0.04;
-    this.gun.position.y +=
-      swayY - dip * 0.08 - down * 0.3 - lowered * 0.14 + slash * 0.05 - look * 0.03;
-    this.gun.position.z += this.kick * 0.03 - slash * 0.16 + lowered * 0.04;
+    this.gun.position.x += swayX;
+    this.gun.position.y += swayY - dip * 0.08 - down * 0.3 - lowered * 0.14 - look * 0.03;
+    this.gun.position.z += this.kick * 0.03 + lowered * 0.04;
     this.gun.rotation.x =
       this.kick * 0.04 * (1 - aim) - dip * 0.35 - down * 1.1 - lowered * 0.7 - look * 0.12;
-    this.gun.rotation.y = slash * 0.9 + look * 0.15;
-    this.gun.rotation.z = dip * 0.5 - slash * 1.2 + roll - look * 0.45;
+    this.gun.rotation.y = look * 0.15;
+    this.gun.rotation.z = dip * 0.5 + roll - look * 0.45;
+    this.sleeve.visible = this.knife;
+    if (this.knife) {
+      this.gun.quaternion.multiply(this.knifeTurn);
+      const at = this.sleeve.position.copy(this.wrist).applyQuaternion(this.gun.quaternion);
+      at.add(this.gun.position);
+      this.toElbow.copy(KNIFE_ELBOW).sub(at);
+      this.toElbow.y -= down * 0.3 + lowered * 0.14;
+      this.sleeve.quaternion.setFromUnitVectors(SLEEVE_AXIS, this.toElbow.normalize());
+    }
     this.flash.visible = now < this.flashUntil;
+  }
+
+  /** Places the knife `p` through a swing (0 to 1), or at rest outside one. */
+  private poseKnife(p: number): void {
+    const { rest, back, through, end } = KNIFE;
+    const { position } = this.gun;
+    const turn = this.knifeTurn;
+    if (!(p >= 0 && p < 1)) {
+      position.copy(rest.at);
+      turn.copy(rest.turn);
+    } else if (p < SWING_BACK) {
+      const t = ease(0, SWING_BACK, p);
+      position.lerpVectors(rest.at, back.at, t);
+      turn.slerpQuaternions(rest.turn, back.turn, t);
+    } else if (p < SWING_CUT) {
+      // An arc through the middle key, slowing at its end.
+      const u = 1 - (p - SWING_BACK) / (SWING_CUT - SWING_BACK);
+      const t = 1 - u * u;
+      position.lerpVectors(back.at, end.at, t);
+      position.addScaledVector(through.at, 4 * t * (1 - t));
+      position.addScaledVector(back.at, -2 * t * (1 - t));
+      position.addScaledVector(end.at, -2 * t * (1 - t));
+      if (t < 0.5) turn.slerpQuaternions(back.turn, through.turn, t * 2);
+      else turn.slerpQuaternions(through.turn, end.turn, t * 2 - 1);
+    } else {
+      const t = ease(SWING_CUT, 1, p);
+      position.lerpVectors(end.at, rest.at, t);
+      turn.slerpQuaternions(end.turn, rest.turn, t);
+    }
   }
 
   /** How many lasers the gun has. */

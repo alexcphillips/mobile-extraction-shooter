@@ -152,6 +152,8 @@ export function bodyGeometry(
   carried: readonly { shapes: readonly ModelShape[]; bone: SkeletonBone }[] = [],
   /** Draw the body's surface detail too (CS-7): the lobby only, never a raid. */
   detail = false,
+  /** A right hand closed round a knife (knife-hold.ts), drawn instead of the open one. */
+  fist: { shapes: readonly ModelShape[]; bone: SkeletonBone } | null = null,
 ): THREE.BufferGeometry {
   const helmet = gear.helmet ? itemDef(items, gear.helmet) : null;
   const hidesHead = helmet?.type === 'armor' && !!helmet.hidesHead;
@@ -168,6 +170,7 @@ export function bodyGeometry(
   for (const part of bodyParts) {
     const bone = part.group as SkeletonBone;
     if (hidesHead && bone === 'head') continue;
+    if (fist && bone === fist.bone) continue;
     pieces.push({
       shapes: modelShapes({ parts: [part] }),
       bone: skeleton.index[bone],
@@ -186,6 +189,7 @@ export function bodyGeometry(
           hard: HARD.has(slot),
         });
   }
+  if (fist) pieces.push({ shapes: [...fist.shapes], bone: skeleton.index[fist.bone] });
   for (const c of carried) pieces.push({ shapes: [...c.shapes], bone: skeleton.index[c.bone] });
   // A gun or knife in the hands rides the weapon bone, after the skeleton's (BodyMesh), so
   // the body and what it holds are one draw.

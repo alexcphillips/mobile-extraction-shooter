@@ -145,8 +145,10 @@ describe('gun models', () => {
   });
 
   it('draws the knife from its item', () => {
+    const def = items.get('knife')!;
+    const model = def.type === 'melee' ? def.model : null;
     const k = knifeModel(items, 'knife');
-    expect(k.shapes).toHaveLength(4);
-    expect(k.grip).toEqual([0, -0.055, 0.005]);
+    expect(k.shapes).toHaveLength(model!.parts.length);
+    expect(k.grip).toEqual(model!.grip);
   });
 });

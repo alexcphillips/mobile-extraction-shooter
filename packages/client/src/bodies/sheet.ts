@@ -7,7 +7,7 @@ import { LOBBY_LIGHT } from '../render/lobby-character';
 import { FOV } from '../hud/optic';
 import { Pose, compileSkeleton } from '../render/skeleton-pose';
 import { clipPose, hasClip } from './clip-pose';
-import { heldGeometry, outfitOf } from './own';
+import { heldFist, heldGeometry, outfitOf } from './own';
 
 /**
  * /bodies?body=sheet (CH-3e): the body sheet. Kits down the side, the fit poses across;
@@ -109,12 +109,15 @@ export function startBodySheet(
   const guns = new Map<string, THREE.BufferGeometry>();
   const meshes = kits.map(({ kit }) => {
     const worn: WornGear = { ...NO_WORN, ...kit };
-    const geometry = bodyGeometry(body, skeleton, outfit, worn, items, null, null, [], detail);
+    const look = (fist: ReturnType<typeof heldFist>): THREE.BufferGeometry =>
+      bodyGeometry(body, skeleton, outfit, worn, items, null, null, [], detail, fist);
+    const geometry = look(null);
     return poses.map((fp) => {
       const pose = new Pose(skeleton);
       fp.set(pose, items, kitLayer(kit));
       pose.update();
-      const mesh = new BodyMesh(geometry, skeleton);
+      const fist = heldFist(items, fp.holds, outfit, skeleton);
+      const mesh = new BodyMesh(fist ? look(fist) : geometry, skeleton);
       mesh.pose(pose);
       if (fp.holds) {
         let g = guns.get(fp.holds);
