@@ -39,8 +39,12 @@ export function branch(z) {
   const pts = [...[0, 1, 2, 3, 4, 5, 6].map((k) => arc(k)).map(([x, d]) => [FORK + x, LINE + s * d]), ...[6, 5, 4, 3, 2, 1, 0].map((k) => arc(k)).map(([x, d]) => [end - x, z - s * d])];
   return { pts, end };
 }
-/** Inspection pits between the rails, 1.4 m deep, steps at both ends: [road, x from, x to]. */
-export const PITS = [[0, 525, 556], [1, 526, 545.6]];
+/**
+ * Inspection pits between the rails, steps at both ends clear of the engine over them: [road, x
+ * from, x to]. Deep enough to walk upright under an engine, or the AI couldn't follow you in.
+ */
+export const PITS = [[0, 525, 556], [1, 524.4, 548.8]];
+export const PIT_DEPTH = 1.74;
 
 /** The siding's wagons at one pitch: 'w' shut, 'o' open to walk through. */
 const PITCH = 13.6, FIRST = 523.4;
@@ -70,7 +74,7 @@ export const FLOORS = [
       D(560, 146.5, 1.4, 'z', 'outside'), // the back door
       D(528.5, 136, 6, 'x', 'open'), D(526, 127, 3, 'x', 'outside'), // the machine shop: open to the hall, a shutter to the track yard
       D(538.5, 136, 1.2, 'x'), // the mess
-      D(544.5, 136, 4.6, 'x', 'open'), // the stair's foot
+      D(545.7, 136, 2.2, 'x', 'open'), // the stair's foot, under its way up
       D(550, 136, 1.4, 'x'), D(549.5, 127, 1.4, 'x', 'outside'), // the oil store, through to the yard
       D(556.5, 136, 1.4, 'x'), D(554.6, 127, 1.4, 'x', 'outside'), // the stores: from the hall, from the yard
       D(562, 127, 1.2, 'x', 'locked'), // the parts store
@@ -79,8 +83,8 @@ export const FLOORS = [
       {
         name: 'Engine hall', label: [532, 146.1], why: 'two roads, engines in for repair over their pits', loot: 'machine-shop; tool-chest', rect: SHED, kind: 'room',
         things: [
-          engine(1, 524, 19.1), engine(0, 541, 13.5),
-          ...[546, 549, 552, 555].map((x) => T('wheels', x, ROADS[1] - 1.1, x + 1, ROADS[1] + 1.1)), // the big engine's, in a row behind it
+          engine(1, 526.9, 19.1), engine(0, 540, 13.5),
+          ...[549.6, 552, 554.4, 556.8].map((x) => T('wheels', x, ROADS[1] - 1.1, x + 1, ROADS[1] + 1.1)), // the big engine's, in a row behind it
           ...[549.6, 554.6].flatMap((x) => [T('workbench', x, 154.1, x + 2.4, 154.9), T('chest', x + 2.7, 154.1, x + 3.5, 154.6)]),
           T('(stair)', 539, 152.9, 547, 154.9, true),
           T('hoist rack', 539.4, 145.95, 542.4, 147.05, true), T('fab table', 547, 145.9, 549.4, 147.1), // down the aisle between the roads
@@ -89,11 +93,11 @@ export const FLOORS = [
       },
       {
         name: 'Machine shop', label: [532, 133.2], why: 'parts turned and pressed', loot: 'machine-shop; workbench', rect: [522, 127, 535, 136], kind: 'room',
-        things: [T('lathe', 528.2, 127.1, 531.1, 128, true), T('lathe', 531.7, 127.1, 534.6, 128, true), T('mill', 524.4, 130.6, 525.8, 131.9, true), T('mill', 527.2, 130.6, 528.6, 131.9, true), T('press', 530.6, 130.8, 533.1, 131.7, true)],
+        things: [T('lathe', 528.2, 127.1, 531.1, 128, true), T('lathe', 531.7, 127.1, 534.6, 128, true), T('mill', 524.4, 130.6, 525.8, 131.9, true), T('mill', 527.2, 130.6, 528.6, 131.9, true), T('press', 530, 130.8, 532.5, 131.7, true), ...[129.2, 131.9].map((z) => T('workbench', 534.1, z, 534.9, z + 2.4, true))],
       },
       {
         name: "Fitters' mess", label: [538.5, 133], why: 'the shift eats here', loot: 'personal-bag; vending', rect: [535, 127, 542, 136], kind: 'room', windows: [[537, 127, 540, 127]],
-        things: [T('table', 536, 129, 537.4, 130.9), T('table', 539.4, 129, 540.8, 130.9), T('vending', 541.1, 133.6, 541.9, 134.6, true), T('bench', 535.15, 132, 535.65, 134.2)],
+        things: [T('table', 537, 129, 538.4, 130.9), T('table', 539.8, 129, 541.2, 130.9), T('kitchen', 535.15, 127.6, 535.75, 130), T('fridge', 535.15, 130.3, 535.95, 131.2, true), T('vending', 541.1, 133.6, 541.9, 134.6, true), T('bench', 535.15, 132, 535.65, 134.2)],
       },
       { name: '', why: '', loot: '', rect: [542, 127, 547, 136], kind: 'stairwell', things: [], stairs: [[542.2, 127.2, 546.8, 134.4, 'U north']] },
       {
@@ -102,11 +106,11 @@ export const FLOORS = [
       },
       {
         name: 'Stores', label: [556.2, 131.6], why: 'parts drawn over the counter', loot: 'hand tools; machine-shop', rect: [553, 127, 566, 136], kind: 'room',
-        things: [T('counter', 554.6, 133.9, 557.7, 134.7), T('shelves', 559.6, 129.6, 564.6, 130.1, true), T('shelves', 559.6, 131.8, 564.6, 132.3, true), T('shelves', 559.6, 134, 564.6, 134.5, true)],
+        things: [T('counter', 554.6, 133.9, 557.7, 134.7), T('shelves', 556.2, 127.15, 559.95, 127.65, true), T('shelves', 559.6, 129.6, 564.6, 130.1, true), T('shelves', 559.6, 131.8, 564.6, 132.3, true), T('shelves', 559.6, 134, 564.6, 134.5, true)],
       },
       {
-        name: 'Parts store', label: [561, 122.6], why: 'LOCKED: the works\' costly spares', loot: 'the industrial jackpot', rect: WING, kind: 'room', hot: true,
-        things: [T('shelves', 557.6, 120.2, 562.6, 120.7, true), T('shelves', 557.6, 124.6, 560.1, 125.1, true), T('crate', 564.8, 119, 565.8, 120.5), T('crate', 564.8, 121.3, 565.8, 122.8), T('safe', 556.2, 118.2, 557, 119)],
+        name: 'Parts store', label: [562.6, 123.9], why: 'LOCKED: the works\' costly spares', loot: 'the industrial jackpot', rect: WING, kind: 'room', hot: true,
+        things: [T('shelves', 557.6, 120.2, 562.6, 120.7, true), T('shelves', 557.6, 122.4, 562.6, 122.9, true), T('shelves', 557.6, 124.6, 560.1, 125.1, true), T('crate', 564.8, 119, 565.8, 120.5), T('crate', 564.8, 121.3, 565.8, 122.8), T('safe', 556.2, 118.2, 557, 119)],
       },
     ],
   },
@@ -123,12 +127,12 @@ export const FLOORS = [
       { name: '', why: '', loot: '', rect: [539, 152.9, 547, 154.9], kind: 'stairwell', things: [], stairs: [[539, 152.9, 547, 154.9, 'east']] },
       {
         name: "Foreman's office", label: [539.2, 128.6], why: 'watches the engine hall', loot: 'mechanic-desk; records', rect: [535, 127, 542, 136], kind: 'room', windows: [[535.8, 136, 539.8, 136]],
-        things: [T('desk', 537.6, 131.8, 539.1, 132.6), T('filing', 535.1, 127.2, 535.7, 127.7), T('table', 535.2, 129.6, 536, 131.4)],
+        things: [T('desk', 537.2, 133.4, 538.7, 134.2), T('chart table', 537.4, 130.2, 539.8, 131.4), T('key board', 535.1, 133, 535.2, 133.6), T('cooler', 541.5, 127.2, 541.9, 127.6), T('filing', 535.1, 127.2, 535.7, 127.7), T('table', 535.2, 129.6, 536, 131.4)],
       },
       { name: '', why: '', loot: '', rect: [542, 127, 547, 136], kind: 'stairwell', things: [], stairs: [[542.2, 127.2, 546.8, 134.4, 'U north']] },
       {
         name: 'Drawing office', label: [550, 133.2], why: 'engine drawings; looks over the track yard', loot: 'documents; office-pc', rect: [547, 127, 553, 136], kind: 'room', windows: [[548, 127, 552, 127]],
-        things: [T('chart table', 549, 130.6, 551.4, 131.8), T('chart table', 549, 128.2, 551.4, 129.4), T('desk', 547.15, 130.6, 547.95, 132.1)],
+        things: [T('chart table', 549, 130.6, 551.4, 131.8), T('chart table', 549, 128.2, 551.4, 129.4), T('desk', 547.15, 130.6, 547.95, 132.1), ...[129.6, 131.1, 132.6].map((z) => T('plan chest', 552, z, 552.9, z + 1.3))],
       },
     ],
   },
@@ -143,9 +147,10 @@ export const YARD = [
   { ...T('flatbed truck', 527.6, 119.4, 540.6, 121.9), high: 1.4 }, // loading in the lane, from the road
 ];
 /** Inside the signal box, both floors: relays below, the lever frame above, at the window over the switches. */
+export const SIGNAL_FLOOR = 3.6;
 export const SIGNAL = [
-  { name: 'Relay room', rect: [509.5, 133.6, 517.5, 138.6], stair: [511.4, 133.8, 516.6, 135.1], door: [515.4, 138.6, 516.6, 138.6], things: [T('relay racks', 510.2, 137.8, 514.2, 138.4, true)] },
-  { name: 'Lever room, a lookout', rect: [509.5, 133.6, 517.5, 138.6], stair: [511.4, 133.8, 516.6, 135.1], windows: [[510, 138.6, 517, 138.6], [509.5, 134.4, 509.5, 138]], things: [T('lever frame', 511, 137.2, 515, 137.9), T('desk', 509.8, 135.4, 510.6, 137)] },
+  { name: 'Relay room', rect: [509.5, 133.6, 517.5, 138.6], stair: [510.7, 133.8, 516.3, 135.1], door: [515.4, 138.6, 516.6, 138.6], things: [T('relay racks', 510.2, 137.8, 514.2, 138.4, true)] },
+  { name: 'Lever room, a lookout', rect: [509.5, 133.6, 517.5, 138.6], stair: [510.7, 133.8, 516.3, 135.1], windows: [[510, 138.6, 517, 138.6], [509.5, 134.4, 509.5, 138]], things: [T('lever frame', 511, 137.2, 515, 137.9), T('desk', 509.7, 135.6, 510.5, 137.1)] },
 ];
 const TOWER = [496.6, 143.6, 503.4, 156.4];
 /** Where roads and paths come in. */
@@ -172,7 +177,7 @@ function overlooked(points, blocks) {
 // ---- the sheet ----
 const FILL = { stairwell: '#ffffff', room: '#e3d6b4', hall: '#f4f2ec', hot: '#eec9a0' };
 const DOOR = { door: '#e8842c', open: '#f4f2ec', outside: '#c0392b', shut: '#4a4d52', locked: '#8e2fb0' };
-const pitMarks = (R, Tx) => PITS.map(([r, a, b]) => R([a, ROADS[r] - 0.65, b, ROADS[r] + 0.65], 'fill="#5b6d7d" fill-opacity="0.55" stroke="#35485a" stroke-dasharray="4 3"')).join('') + Tx(530.2, ROADS[0] + 0.2, 'open pit, 1.4 m down', 9.5, 'fill="#fff"');
+const pitMarks = (R, Tx) => PITS.map(([r, a, b]) => R([a, ROADS[r] - 0.65, b, ROADS[r] + 0.65], 'fill="#5b6d7d" fill-opacity="0.55" stroke="#35485a" stroke-dasharray="4 3"')).join('') + Tx(530.2, ROADS[0] + 0.2, 'open pit, 1.7 m down', 9.5, 'fill="#fff"');
 const rails = (L, z, a, b) => [-0.72, 0.72].map((o) => L(a, z + o, b, z + o, 'stroke="#6b625a" stroke-width="1.6"')).join('');
 
 function floorPanel(floor, ox, oy, V, k) {
@@ -197,7 +202,7 @@ function floorPanel(floor, ox, oy, V, k) {
       if (up === 'east') for (let q = x0 + 0.3; q < x1; q += 0.3) s += R([q, z0, q + 0.03, z1], 'fill="#3572b0"');
       else {
         for (let q = z0 + 0.3; q < z1; q += 0.3) s += R([x0, q, x1, q + 0.03], 'fill="#3572b0"');
-        s += R([x0, z0, x1, z0 + 1.4], 'fill="#dbe8f5" stroke="#3572b0"') + R([(x0 + x1) / 2 - 0.05, z0 + 1.4, (x0 + x1) / 2 + 0.05, z1], 'fill="#3572b0"');
+        s += R([x0, z0, x1, z0 + 1.4], 'fill="#dbe8f5" stroke="#3572b0"') + R([(x0 + x1) / 2 - 0.05, z0 + 1.4, (x0 + x1) / 2 + 0.05, z1], 'fill="#3572b0"') + Tx((x0 + x1) / 2, z0 + 0.9, 'landing', 8.5, 'fill="#3572b0"') + L((x0 + 3 * x1) / 4, z1 - 0.4, (x0 + 3 * x1) / 4, z0 + 2, 'stroke="#1f6fb2" stroke-width="3" marker-end="url(#arrow)"') + L((3 * x0 + x1) / 4, z0 + 2, (3 * x0 + x1) / 4, z1 - 0.4, 'stroke="#1f6fb2" stroke-width="3" marker-end="url(#arrow)"');
       }
     }
     for (const w of r.windows ?? []) s += L(...w, 'stroke="#3d8fd1" stroke-width="6"');
@@ -245,7 +250,7 @@ function sitePanel(ox, oy, V, k) {
 }
 
 function signalPanel(ox, oy, k) {
-  let s = `<text x="${ox}" y="${oy - 14}" font-size="19" font-weight="700">Signal box, 8 × 5 m (ground, then +4 m)</text>`;
+  let s = `<text x="${ox}" y="${oy - 14}" font-size="19" font-weight="700">Signal box, 8 × 5 m (ground, then +${SIGNAL_FLOOR} m)</text>`;
   SIGNAL.forEach((f, i) => {
     const { R, Tx, L } = pen([508.5, 132.6, 518.5, 139.6], k, ox + i * 10 * k, oy);
     s += R(f.rect, 'fill="#e3d6b4" stroke="#2b2d31" stroke-width="3"') + R(f.stair, 'fill="#fff" stroke="#3572b0" stroke-width="2"');

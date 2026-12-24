@@ -69,14 +69,14 @@ export default terrainPlan({
     { id: 'yard-cut', pts: [[525, 150, 3], [530, 200, 2.5], [520, 245, 2]], w: 12, mode: 'cut', bank: 0.5 },
   ],
   rails: [
-    { id: 'railway', pts: [[542, 150], [392.0, 150.0], [384.24, 151.02], [377.0, 154.02], [370.79, 158.79], [366.02, 165.0], [363.02, 172.24], [362.0, 180.0], [362, 238]] },
+    { id: 'railway', pts: [[518, 150], [392.0, 150.0], [384.24, 151.02], [377.0, 154.02], [370.79, 158.79], [366.02, 165.0], [363.02, 172.24], [362.0, 180.0], [362, 238]] },
   ],
   // the rail tunnel under the shelf, between the two cuttings: a stalled freight wagon in its
   // dark middle and a service room off its north wall (the loot hook: the wagon's cargo and
   // the room, reached only through the tunnel)
   // the railway: from a buffer stop in the dock head yard north, round the bend (six 15-degree
-  // track-curve pieces), east through the tunnel and into the sunk yard to a buffer stop there
-  tracks: [{ id: 'railway', at: [362, 234], heading: -90, y: 3, run: [['s', 9], ['c', 6], ['s', 24]], buffers: true }],
+  // track-curve pieces), east through the tunnel and into the sunk yard, to the engine shed's own rails
+  tracks: [{ id: 'railway', at: [362, 234], heading: -90, y: 3, run: [['s', 9], ['c', 6], ['s', 21]], buffers: 'start' }],
   tunnels: [{ id: 'rail-tunnel', x0: 392, x1: 456, z: 150, floor: 3, track: true, room: { x0: 432, x1: 440, depth: 6 }, wagon: { prefab: 'boxcar-ajar', x: 424 } }],
   ramps: [
     { id: 'bluff-road', a: [172, 112], b: [205.9, 169.5], w: 8 },
@@ -92,7 +92,7 @@ export default terrainPlan({
     { id: 'dock-loop', w: 8, r: 6, pts: [[346, 430], [346, 258], [434, 258], [434, 430]] },
     { id: 'west-quay', w: 8, pts: [[182, 359], [200, 368], [346, 368]] },
     { id: 'north-east', w: 7, pts: [[332, 112], [380, 96], [440, 120], [500, 130]] },
-    { id: 'east-quay', w: 8, pts: [[434, 300], [480, 290], [520, 262], [528, 215], [525, 160]] },
+    { id: 'east-quay', w: 8, pts: [[434, 300], [480, 290], [520, 262], [528, 215], [525.5, 163.5]] },
     { id: 'cross-road', w: 7, pts: [[222, 170], [270, 200], [320, 232], [346, 270]] },
   ],
   bridges: [{ id: 'jammed-bridge', a: [346, 384], b: [434, 384], w: 12, jam: true }],
@@ -100,7 +100,7 @@ export default terrainPlan({
   sites: [
     { n: 'M1', name: 'Coast guard station', kind: 'major', rect: [66, 46, 146, 100], level: 16, ground: 'Cliff top, four ramps up, rock faces between', landmark: { what: 'Radar mast', x: 124, z: 72, h: 34 } },
     { n: 'M2', name: 'Substation', kind: 'major', rect: [292, 38, 372, 92], level: 8, ground: 'Level shelf the harbor road crosses, the north woods behind', landmark: { what: 'Pylon', x: 296, z: 80, h: 26 } },
-    { n: 'M3', name: 'Rail depot', kind: 'major', rect: [496, 104, 566, 164], level: 3, earthworks: 'a rail yard dug into the shelf to meet the line out of the tunnel', ground: 'Cut 5 m into the shelf: walls on three sides, looked down on', landmark: { what: 'Gantry crane over the yard', x: 510, z: 138, h: 24 } },
+    { n: 'M3', name: 'Rail depot', kind: 'major', rect: [496, 104, 566, 164], level: 3, earthworks: 'a rail yard dug into the shelf to meet the line out of the tunnel', ground: 'Cut 5 m into the shelf: walls on three sides, looked down on', landmark: { what: 'Coaling tower over the line', x: 506, z: 141, h: 22 } },
     { n: 'M4', name: 'Ship and berth', kind: 'major', rect: [506, 290, 568, 404], level: 2, ground: 'A long quay on the open sea, the ship moored off it', landmark: { what: 'Berth crane', x: 560, z: 300, h: 30 } },
     { n: 'M5', name: 'Customs', kind: 'major', rect: [258, 376, 344, 440], level: 2, ground: 'Quay against the dock wall and the coast' },
     { n: 'M6', name: 'Dorms', kind: 'major', rect: [64, 372, 148, 434], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', landmark: { what: 'Water tower', x: 130, z: 384, h: 22 } },
@@ -120,6 +120,8 @@ export default terrainPlan({
   customs: { at: [280, 400] },
   // The container depot (scripts/harbor-depot-plan.mjs), the same way.
   depot: { at: [163, 240] },
+  // The rail depot (scripts/harbor-rail-plan.mjs), the same way.
+  railDepot: { at: [545, 145] },
   props: [],
   buildings: [
     { id: 'coast-guard-ops', tag: 'CG operations 28x16, 2 fl', n: 'M1', kind: 'draw', rect: [72, 52, 100, 68], h: 7.5, name: 'Coast guard operations: 28x16, 2 floors (radar and radio room, watch office)' },
@@ -127,8 +129,10 @@ export default terrainPlan({
     { id: 'coast-guard-garage', tag: 'CG boat store + armory 22x16', n: 'M1', kind: 'draw', rect: [74, 76, 96, 92], h: 6, name: 'Coast guard boat and vehicle store: 22x16 (armory cage)' },
     { id: 'substation-hall', tag: 'Substation hall 30x18', n: 'M2', kind: 'mid', rect: [338, 42, 368, 60], h: 8, name: 'Substation hall: 30x18, open (electrical)' },
     { id: 'substation-yard', tag: 'Transformer yard 28x22', n: 'M2', kind: 'mid', rect: [340, 66, 368, 88], h: 2.5, name: 'Transformer yard: 28x22, fenced (industrial)' },
-    { id: 'depot-engine-shed', tag: 'Engine shed 42x20', n: 'M3', kind: 'draw', rect: [506, 108, 548, 128], h: 11, name: 'Engine shed: 42x20, one tall hall, inspection pit' },
-    { id: 'depot-parts-store', tag: 'Parts store 12x14 (cage)', n: 'M3', kind: 'draw', rect: [550, 108, 562, 122], h: 5, name: 'Parts store: 12x14, locked cage (industrial jackpot)' },
+    // the rail depot's buildings are built (scripts/harbor-rail.mjs, from its plan)
+    { id: 'rail-shed', built: true, n: 'M3', rect: [518, 127, 566, 155] },
+    { id: 'rail-parts-store', built: true, n: 'M3', rect: [556, 118, 566, 127] },
+    { id: 'rail-signal-box', built: true, n: 'M3', rect: [509.5, 133.6, 517.5, 138.6] },
     { id: 'ship', tag: 'Ship 18x88 (key door, boss)', n: 'M4', kind: 'mid', rect: [578, 320, 596, 408], top: 14, name: 'Ship: 18x88, walkable (best key door, boss)' },
     { id: 'berth-containers-a', tag: 'Containers', n: 'M4', kind: 'small', rect: [512, 296, 536, 304], h: 5.2, name: 'Container stack' },
     { id: 'berth-containers-b', tag: 'Containers', n: 'M4', kind: 'small', rect: [512, 322, 530, 330], h: 2.6, name: 'Container stack' },

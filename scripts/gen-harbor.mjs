@@ -29,6 +29,8 @@ import { depotExterior, depotGateExterior } from './harbor-depot-exterior.mjs';
 import { depotGrounds } from './harbor-depot-grounds.mjs';
 import { depotGateLoot, depotLoot, depotYardLoot } from './harbor-depot-loot.mjs';
 import { DOCK } from './harbor-depot-plan.mjs';
+import { GROUND as RAIL_GROUND, RAIL_HOLES, RAIL_RECTS, railBones, signalBox } from './harbor-rail.mjs';
+import { railInterior, signalInterior } from './harbor-rail-interior.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -252,7 +254,13 @@ const DORM_RECTS = (P.dorms ?? []).flatMap(({ block, at: [ax, az], yaw = 0 }) =>
   }),
 );
 /** Every finished building's outline: the paving stops at them. */
-const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : [])];
+const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : []), ...(P.railDepot ? RAIL_RECTS : [])];
+/** The terrain's cells opened for the engine shed's pits. */
+const PIT_CELLS = (P.railDepot ? RAIL_HOLES : []).flatMap(([x0, z0, x1, z1]) => {
+  const cells = [];
+  for (let j = z0 / cell; j < z1 / cell; j++) for (let i = x0 / cell; i < x1 / cell; i++) cells.push([i, j]);
+  return cells;
+});
 
 /**
  * A rail tunnel under the ground between two square-ended cuttings, along x on the terrain's
@@ -358,7 +366,7 @@ function tracks() {
       const [sdx, sdz] = [Math.cos((sh * Math.PI) / 180), Math.sin((sh * Math.PI) / 180)];
       n.push(prefab('buffer-stop', sx - sdx * 0.55, sz - sdz * 0.55, { id: `${t.id}-buffer-start`, yaw: r2(-(sh + 180)) }, t.y));
       const [dx, dz] = dir();
-      n.push(prefab('buffer-stop', x + dx * 0.55, z + dz * 0.55, { id: `${t.id}-buffer-end`, yaw: r2(-h) }, t.y));
+      if (t.buffers !== 'start') n.push(prefab('buffer-stop', x + dx * 0.55, z + dz * 0.55, { id: `${t.id}-buffer-end`, yaw: r2(-h) }, t.y));
     }
   }
   return n;
@@ -764,7 +772,7 @@ const map = {
     origin: [0, 0],
     cellSize: cell,
     heights,
-    holes: [...shoreHoles(FALL), ...P.tunnels.flatMap(tunnelCells)].sort((a, b) => a[1] - b[1] || a[0] - b[0]),
+    holes: [...shoreHoles(FALL), ...P.tunnels.flatMap(tunnelCells), ...PIT_CELLS].sort((a, b) => a[1] - b[1] || a[0] - b[0]),
     color: C.grass,
     cliffColor: C.cliff,
     ground: groundPaint(),
@@ -801,6 +809,8 @@ const map = {
     ...(P.customs ? [group('Customs', customsLoot([...customsBones(), ...customsInterior(), ...customsExterior()], lib, PREFABS()), { pos: [0, r2(groundAt(...P.customs.at)), 0] }), group('Customs grounds', customsGrounds(), { pos: [0, r2(groundAt(...P.customs.at)), 0] })] : []),
     // the container depot, in the map's own coordinates too: the warehouse's y 0 is its floor, a dock over the ground
     ...(P.depot ? [group('Depot warehouse', depotLoot([...depotBones(), ...depotInterior(), ...depotExterior()], lib, PREFABS()), { pos: [0, r2(groundAt(...P.depot.at) + DOCK), 0] }), group('Depot gate', depotGateLoot([...depotGate(), ...depotGateInterior(), ...depotGateExterior()], lib, PREFABS()), { pos: [0, r2(groundAt(...P.depot.at)), 0] }), group('Depot grounds', depotYardLoot(depotGrounds(), lib, PREFABS()), { pos: [0, r2(groundAt(...P.depot.at)), 0] })] : []),
+    // the rail depot, the same way: y 0 is its buildings' floor
+    ...(P.railDepot ? [group('Rail depot', [...railBones(), ...railInterior()], { pos: [0, r2(groundAt(...P.railDepot.at) + RAIL_GROUND), 0] }), group('Rail signal box', [...signalBox(), ...signalInterior()], { pos: [0, r2(groundAt(...P.railDepot.at) + RAIL_GROUND), 0] })] : []),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
       // on a site's paved pad a prop stands on the paving, otherwise on the ground

@@ -49,7 +49,8 @@
 //   bare      a building with no floor under part of it: footprint cells (as `inside` finds
 //             them) with no flat surface (a floor slab, deck, paving, a raised base; drawn or
 //             solid) at the height its walls stand on. A flight of stairs coming up to that
-//             height covers its own footprint: a stairwell down through the floor isn't bare. Over a square meter is flagged: the
+//             height covers its own footprint: a stairwell down through the floor isn't bare, nor a pit with
+//             its own floor where the terrain is cut away. Over a square meter is flagged: the
 //             grass showing through (the user's report, 2026-12-02).
 //   flicker   surfaces drawn level, which flicker through each other on screen: overlapping
 //             roads at the same height, flat drawn-only boxes (paving, painted lines) level
@@ -828,13 +829,18 @@ function insideBuildings(map, placed) {
     }
   };
   walk(map.nodes, 0, 0, 0, 0);
+  // a pit's own floor counts only where the terrain is cut away over it: there's no grass to show
+  const PIT = 3;
+  const { origin: [tx, tz] = [0, 0], cellSize = 1, holes = [] } = map.terrain ?? {};
+  const cut = new Set(holes.map(([i, j]) => `${i},${j}`));
+  const isHole = (x, z) => cut.has(`${Math.floor((x - tx) / cellSize)},${Math.floor((z - tz) / cellSize)}`);
   for (const [b, cells] of cellsOf) {
     const [base] = heights.get(b) ?? [0];
     // a floor at the walls' foot, or raised on a plinth up to half a meter
     const under = flats.filter((f) => f.top > base - 0.1 && f.top < base + 0.5);
     const bare = cells.filter(([i, k]) => {
       const [x, z] = [(i + 0.5) * CELL, (k + 0.5) * CELL];
-      return !under.some((f) => inside(f, x, z));
+      return !under.some((f) => inside(f, x, z)) && !(isHole(x, z) && flats.some((f) => f.top > base - PIT && f.top < base && inside(f, x, z)));
     });
     if (bare.length * CELL * CELL <= 1) continue;
     const [i, k] = bare[Math.floor(bare.length / 2)];

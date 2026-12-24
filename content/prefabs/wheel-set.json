@@ -1,0 +1,101 @@
+{
+  "formatVersion": 3,
+  "id": "wheel-set",
+  "name": "Wheel set",
+  "tags": ["industrial", "rail"],
+  "colors": {
+    "wheel": "#3f4245",
+    "tread": "#8b8f92",
+    "axle": "#5c6165",
+    "hub": "#7a4a2c"
+  },
+  "nodes": [
+    {
+      "type": "cylinder",
+      "pos": [0, -0.15000000000000002, 0],
+      "radius": 0.09,
+      "height": 1.3,
+      "color": "axle",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.44, -0.72],
+      "radius": 0.5,
+      "height": 0.12,
+      "color": "wheel",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.485, -0.65],
+      "radius": 0.54,
+      "height": 0.03,
+      "color": "tread",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.46, -0.8],
+      "radius": 0.17,
+      "height": 0.08,
+      "color": "hub",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.4, -0.93],
+      "radius": 0.08,
+      "height": 0.2,
+      "color": "axle",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.44, 0.72],
+      "radius": 0.5,
+      "height": 0.12,
+      "color": "wheel",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.485, 0.65],
+      "radius": 0.54,
+      "height": 0.03,
+      "color": "tread",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.46, 0.8],
+      "radius": 0.17,
+      "height": 0.08,
+      "color": "hub",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [0, 0.4, 0.93],
+      "radius": 0.08,
+      "height": 0.2,
+      "color": "axle",
+      "sides": 14,
+      "pitch": 90,
+      "collide": false
+    }
+  ]
+}

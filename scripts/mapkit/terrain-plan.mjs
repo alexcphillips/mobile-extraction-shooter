@@ -31,7 +31,7 @@
 //   there, so a plateau's top isn't a table; a site's pad still flattens its own rect.
 // - spacing: { major, minor }: the site rules siteSpacing() checks (default 120 and 40).
 // - rails: [{ id, pts }]: a ballast bed in the generator, a track on the sheet.
-// - tracks: [{ id, at, heading, y, run, buffers }]: laid track (generator only), see gen-harbor.
+// - tracks: [{ id, at, heading, y, run, buffers }]: laid track, a buffer stop at each end (or 'start' only) (generator only), see gen-harbor.
 // - roads [{ id, w, pts }], bridges [{ id, a, b, w, jam }], locks [{ id, a, b, w }], boxes,
 //   spawn, extract, labels, paveArea, and the sheet's tags and notes: used by the generator and
 //   the sheet, not here.

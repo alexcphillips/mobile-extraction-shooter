@@ -1,0 +1,61 @@
+// The rail depot's furniture (HB-2), laid from the plan's own list (harbor-rail-plan.mjs), so
+// moving a piece means moving it on the plan. Used by gen-harbor.mjs; y 0 the buildings' floor.
+// The engines and the spare wheels stand on their rails. What anything rolls comes with the loot pass.
+import { FLOOR, FLOORS, ROADS, SIGNAL, SIGNAL_FLOOR } from './harbor-rail-plan.mjs';
+import { desk } from './harbor-customs-interior.mjs';
+import { onWall, piece, row, settle } from './harbor-dorms-interior.mjs';
+import { prefab, r2 } from './mapkit/nodes.mjs';
+import { GROUND, RAIL_TOP } from './harbor-rail.mjs';
+
+/** Plan names that are one prefab. */
+const ONE = {
+  lathe: 'lathe', mill: 'milling-machine', press: 'hydraulic-press', 'hoist rack': 'hoist-rack', 'fab table': 'fab-table', workbench: 'workbench', chest: 'tool-chest',
+  table: 'table-and-chairs', vending: 'vending-machine', bench: 'mall-bench', counter: 'issue-counter', crate: 'freight-crate', filing: 'filing-cabinet', 'chart table': 'chart-table', 'plan chest': 'plan-chest', cooler: 'water-cooler', fridge: 'fridge-v2',
+};
+/** Plan names that are a row of one prefab along the rectangle: [prefab, its length]. */
+const ROW = { shelves: ['metal-shelving', 1.24], drums: ['drum-rack', 1.42], oil: ['lube-tank-bank', 2.7], 'relay racks': ['server-rack', 0.7] };
+
+function lay({ name, rect }, r) {
+  const [x0, z0, x1, z1] = rect;
+  const room = r.rect;
+  if (name === '(stair)') return []; // the bones'
+  if (name === 'safe') return []; // built with the loot pass: a safe never stands without its loot (loot-rules.test.mjs)
+  if (name === 'table' && r.name === "Foreman's office") return [piece('plan-chest', rect, room)];
+  if (ONE[name]) return [piece(ONE[name], rect, room)];
+  if (ROW[name]) return row(ROW[name][0], rect, room, Math.max(1, Math.floor(Math.max(x1 - x0, z1 - z0) / ROW[name][1] + 0.05)));
+  const mid = { x: (x0 + x1) / 2, z: (z0 + z1) / 2 };
+  switch (name) {
+    case 'main-line engine': // nose to the doors
+      return [{ id: 'diesel-loco', ...mid, z: ROADS[1], yaw: 180, y: -GROUND }];
+    case 'shunter':
+      return [{ id: 'switcher-loco', ...mid, z: ROADS[0], yaw: 180, y: -GROUND }];
+    case 'wheels':
+      return [{ id: 'wheel-set', ...mid, yaw: 0, y: RAIL_TOP }];
+    case 'kitchen': // a sink and a counter, side by side
+      return ['dorm-counter-sink', 'dorm-counter'].map((id, i) => piece(id, [x0, z0 + ((z1 - z0) * i) / 2, x1, z0 + ((z1 - z0) * (i + 1)) / 2], room));
+    case 'key board':
+      return [{ ...onWall('dorm-key-board', rect, room), wall: true }];
+    case 'desk':
+      if (r.name === "Foreman's office") return desk('metal-desk', rect, room, 180); // to the window over the hall
+      return desk(r.name === 'Drawing office' ? 'desk' : 'metal-desk', rect, room);
+    default:
+      throw new Error(`harbor-rail-interior: no piece for plan item "${name}"`);
+  }
+}
+
+export function railInterior() {
+  return FLOORS.flatMap((f, k) => f.rooms.flatMap((r, i) => {
+    const laid = r.things.flatMap((t) => lay(t, r));
+    if (r.name !== 'Engine hall') settle(laid, r.rect); // the hall's stand on their rails and lines
+    const tag = (r.name || r.why || r.kind).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    return laid.map((p, j) => prefab(p.id, r2(p.x), r2(p.z), { id: `rail-${k + 1}-${tag}-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }) }, p.y ?? k * FLOOR));
+  }));
+}
+
+export function signalInterior() {
+  return SIGNAL.flatMap((f, k) => {
+    const laid = f.things.flatMap((t) => (t.name === 'lever frame' ? [piece('signal-lever-frame', t.rect, f.rect)] : lay(t, f)));
+    settle(laid, f.rect);
+    return laid.map((p, j) => prefab(p.id, r2(p.x), r2(p.z), { id: `signal-${k + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }) }, k * SIGNAL_FLOOR));
+  });
+}

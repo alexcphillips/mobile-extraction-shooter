@@ -113,6 +113,27 @@ describe('the overlap check', () => {
     expect(kinds([stairwell(false)])).toContain('bare');
   });
 
+  // An inspection pit in an engine shed (Harbor's rail depot): its own floor below the shed's.
+  const pit = (holes) => {
+    const map = mapOf([
+      group('A', [
+        ...shed('A', 0, 0, 10, 8, 3, false).nodes,
+        ...union([[0, 0, 10, 8]], [[4, 2, 8, 6]], 0, 0.04, '#888888', { collide: false }),
+        box(4, 2, 8, 6, -1.8, -1.6, '#777777'),
+      ]),
+    ]);
+    map.terrain.holes = holes;
+    return checkMap(map, 'test').rows.map((r) => r.kind);
+  };
+
+  it('passes a pit with its own floor where the ground is cut away', () => {
+    expect(pit([[11, 10], [11, 11]])).not.toContain('bare');
+  });
+
+  it('flags the same pit with the ground still over it', () => {
+    expect(pit([])).toContain('bare');
+  });
+
   it("flags a building set into another's open bay (a roof on columns, no walls)", () => {
     // a store 0..10 with its bay 10..20 open, roofed; the neighbor's wall stands in the bay
     const store = group('Store', [
