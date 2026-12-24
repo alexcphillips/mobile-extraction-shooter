@@ -149,16 +149,19 @@ export const FLOORS = [
  * 2 high, 'o' one open at both ends to walk through, '.' the gap.
  */
 const ROWS = [['22.2', '21.2'], ['2.o2', '2.12'], ['22o.', '122.'], ['1.22', '2.21'], ['2o.2', '22.1']];
-const LANE = 6, YX = 219, YZ = 208;
+const LANE = 6, YX = 219, YZ = 208, SHIFT = [0, 1, 2, 1, 0];
+/** The middle of each row, and the lanes' ends. */
+export const ROW_Z = ROWS.map((_, r) => r2(YZ + r * (6.2 + LANE) + 3.1));
 export const STACKS = ROWS.flatMap((pair, r) =>
   pair.flatMap((row, j) => [...row].flatMap((c, i) => {
     if (c === '.') return [];
-    const [a, b] = [YX + i * 8.2, YZ + r * (6.2 + LANE) + j * 3.2];
-    return [{ rect: [a, b, a + 8, b + 3], along: 'x', high: c === '2' ? 2 : 1, open: c === 'o' }];
+    // each row a meter or two along from the last, so the slits between containers never line up across the yard
+    const [a, b] = [YX + SHIFT[r] + i * 8.2, YZ + r * (6.2 + LANE) + j * 3.2];
+    return [{ rect: [a, b, a + 8, b + 3], row: r, along: 'x', high: c === '2' ? 2 : 1, open: c === 'o' }];
   })),
 );
 /** The middle of the lane after row `r`. */
-const laneZ = (r) => YZ + r * (6.2 + LANE) + 6.2 + LANE / 2;
+export const laneZ = (r) => YZ + r * (6.2 + LANE) + 6.2 + LANE / 2;
 
 /** The gate office's one room: drivers at the counter, the gatekeeper behind it at the road window. */
 export const GATE_ROOM = {
@@ -166,14 +169,19 @@ export const GATE_ROOM = {
   things: [T('gate counter', 198.4, 209.4, 199.2, 212.5), T('gate desk', 201.3, 209.8, 202.1, 212.2), T('desk', 197.2, 207.2, 198.7, 208), T('filing', 202.3, 207.2, 202.9, 207.7), T('filing', 202.3, 207.8, 202.9, 208.3), T('bench', 193.15, 207.4, 193.85, 210)],
 };
 
+/** The yard gantry, the site's landmark: over the middle row's gap, a leg line in the lane on either side. */
+export const GANTRY = [249, r2(YZ + 2 * (6.2 + LANE) + 3.1)];
+/** The container yard's fence: north, east and south, open to the road along the west. */
+export const FENCE = [218.4, 204.5, 254.4, 270.5];
+
 /** What stands in the yard besides: the trailers at the docks, the ramp, the gate office, plant. */
 export const YARD = [
   ...DOCKS.filter(([, , what]) => ['trailer', 'load'].includes(what)).map(([x, z, what]) =>
     T(what === 'load' ? 'trailer, open to the hall: searched from inside' : 'trailer, shut', x < 160 ? x - 13.8 : x + 0.2, z - 1.25, x < 160 ? x - 0.2 : x + 13.8, z + 1.25, true)),
   T('gate office', ...GATE, true),
   // one working vehicle in each lane, so no lane is a clear run end to end
-  T('empty trailer', 229, laneZ(0) - 1.25, 242, laneZ(0) + 1.25, true), T('container truck, loading', 236.5, laneZ(1) - 1.5, 248.8, laneZ(1) + 1.5, true),
-  T('reach stacker', 226, laneZ(2) - 2, 235, laneZ(2) + 2, true), T('container truck, waiting', 234, laneZ(3) - 1.5, 246.3, laneZ(3) + 1.5, true),
+  T('empty trailer', 229, laneZ(0) - 1.25, 242, laneZ(0) + 1.25, true), T('container truck', 229.5, laneZ(1) - 1.5, 241.8, laneZ(1) + 1.5, true),
+  T('container truck, next', 230, laneZ(2) - 1.5, 242.3, laneZ(2) + 1.5, true), T('container truck, waiting', 234, laneZ(3) - 1.5, 246.3, laneZ(3) + 1.5, true),
   // a parked trailer in the docks' own line, the generator on the cage's blank wall
   T('parked trailer', 136.2, 253.6, 149.8, 256.1, true),
   T('generator', 176.4, 257, 178.9, 263.2, true),

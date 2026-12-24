@@ -164,5 +164,6 @@
   "van-stripped": "scripts/harbor-customs-kit.mjs",
   "wall-drystone-1": "scripts/env-kit.mjs",
   "wall-screen": "scripts/harbor-customs-kit.mjs",
-  "water-heater": "scripts/calder-decon-props.mjs"
+  "water-heater": "scripts/calder-decon-props.mjs",
+  "yard-gantry": "scripts/harbor-depot-kit.mjs"
 }

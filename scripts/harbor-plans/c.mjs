@@ -104,7 +104,7 @@ export default terrainPlan({
     { n: 'M4', name: 'Ship and berth', kind: 'major', rect: [506, 290, 568, 404], level: 2, ground: 'A long quay on the open sea, the ship moored off it', landmark: { what: 'Berth crane', x: 560, z: 300, h: 30 } },
     { n: 'M5', name: 'Customs', kind: 'major', rect: [258, 376, 344, 440], level: 2, ground: 'Quay against the dock wall and the coast' },
     { n: 'M6', name: 'Dorms', kind: 'major', rect: [64, 372, 148, 434], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', landmark: { what: 'Water tower', x: 130, z: 384, h: 22 } },
-    { n: 'M7', name: 'Container depot', kind: 'major', rect: [146, 200, 256, 274], level: 8, ground: 'Level shelf inside the ring of places, the shelf road through its gate; the west\'s industrial stop', landmark: { what: 'Reach stacker or yard gantry', x: 212, z: 268, h: 18 } },
+    { n: 'M7', name: 'Container depot', kind: 'major', rect: [132, 200, 256, 274], level: 8, ground: 'Level shelf inside the ring of places, the shelf road through its gate; the west\'s industrial stop' },
     { n: 'm1', name: 'Rail end', kind: 'minor', rect: [356, 210, 400, 242], level: 3, earthworks: 'the railway\'s bed, a meter over the quay', ground: 'The railway\'s end, its buffer stop, on a bed a meter over the quay' },
     { n: 'm2', name: 'Cable landing station', kind: 'minor', rect: [34, 292, 50, 306], ground: 'On the hillside above the gully\'s cove, where the sea cable comes ashore' },
     { n: 'm3', name: 'Lock keeper', kind: 'minor', rect: [438, 414, 458, 434], level: 2, ground: 'At the lock gate' },
@@ -143,13 +143,9 @@ export default terrainPlan({
     { id: 'dorm-1', built: true, n: 'M6', rect: [71.5, 379, 100.5, 391] },
     { id: 'cable-station', tag: 'Cable station 12x10', n: 'm2', kind: 'small', rect: [36, 294, 48, 304], h: 4, name: 'Cable landing station: 12x10 (server racks)' },
     { id: 'lock-keeper', tag: 'Lock keeper 8x6', n: 'm3', kind: 'small', rect: [442, 416, 450, 422], h: 4, name: 'Lock keeper hut: 8x6' },
-    // the depot's warehouse and gate office are built (scripts/harbor-depot.mjs); its container yard isn't yet
+    // the depot's warehouse and gate office are built (scripts/harbor-depot.mjs); so is its yard (harbor-depot-grounds.mjs)
     { id: 'depot-warehouse', built: true, n: 'M7', rect: [150, 206, 176, 266] },
     { id: 'depot-office', built: true, n: 'M7', rect: [193, 207, 203, 215] },
-    { id: 'depot-stacks-1', tag: 'Containers', n: 'M7', kind: 'small', rect: [222, 210, 250, 218], h: 5.2, name: 'Container stack, two high' },
-    { id: 'depot-stacks-2', tag: 'Containers', n: 'M7', kind: 'small', rect: [222, 226, 246, 234], h: 2.6, name: 'Container stack, one high' },
-    { id: 'depot-stacks-3', tag: 'Containers', n: 'M7', kind: 'small', rect: [226, 242, 252, 250], h: 5.2, name: 'Container stack, two high' },
-    { id: 'depot-stacks-4', tag: 'Containers', n: 'M7', kind: 'small', rect: [222, 258, 244, 266], h: 2.6, name: 'Container stack, one high' },
   ],
   // footpaths: worn earth, no road built. One from the shelf road through the clumps, over the
   // shelf's edge and down the hillside to the gully.

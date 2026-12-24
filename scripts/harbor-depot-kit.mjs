@@ -8,6 +8,9 @@
 //   1.08 m up, a dock's height over the paving, and a lip runs 0.25 m past the body to the wall.
 // - cage-panel: 1 m of a store's mesh wall, 2.9 m tall, long along x, origin the floor under its
 //   middle; copies butt every meter. Its uprights collide 0.25 m apart, so you see and shoot through.
+// - yard-gantry: the container yard's crane, the site's landmark: it straddles one double row, legs
+//   in the lanes either side, a container on its spreader. Origin the ground under its middle, its
+//   beams along z, 18 m tall.
 // Writes through mapkit/prefab-writer.mjs.
 import { writePrefabs } from './mapkit/prefab-writer.mjs';
 
@@ -50,4 +53,33 @@ const panel = () => make('cage-panel', 'Store cage panel', ['industrial'], { fra
   ...[0.36, 0.62, 0.88, 1.14, 1.74, 2.0, 2.26, 2.52].map((y) => d(-0.44, y, -0.005, 0.44, y + 0.012, 0.005, 'mesh')),
 ]);
 
-await writePrefabs([trailer(), panel()], { by: 'scripts/harbor-depot-kit.mjs', dryRun: process.argv.includes('--dry') });
+function gantry() {
+  const [L, W, H] = [7.2, 3.9, 14.6]; // leg lines (z), legs along the line (x), the beams' underside
+  return make('yard-gantry', 'Yard gantry', ['industrial'], {
+    paint: '#46708f', dark: '#33536b', steel: '#5a6167', wheel: '#222427', cab: '#c9ccca', glass: '#3f5560', cable: '#26282a', load: '#7d5b34', 'load-dark': '#5f4527', warn: '#c49a3a',
+  }, [
+    ...[-1, 1].flatMap((s) => [
+      b(-4.6, 0.75, s * L - 0.4, 4.6, 1.45, s * L + 0.4, 'dark'), // the sill beam on its wheels
+      ...[-3.7, -2.3, 2.3, 3.7].map((x) => ({ type: 'cylinder', pos: [x, 0.35, s * L], radius: 0.55, height: 0.5, color: 'wheel', sides: 10, pitch: 90 })),
+      ...[-1, 1].map((k) => b(k * W - 0.35, 1.45, s * L - 0.35, k * W + 0.35, H, s * L + 0.35, 'paint')),
+      b(-W + 0.35, H - 1, s * L - 0.3, W - 0.35, H, s * L + 0.3, 'paint'),
+      ...[-1, 1].map((k) => d(k * W - 0.36, 1.5, s * L - 0.36, k * W + 0.36, 2.5, s * L + 0.36, 'warn')),
+    ]),
+    // the two beams across, their walkway rails, the trolley on them
+    ...[-1, 1].flatMap((k) => [
+      b(k * 2.2 - 0.45, H, -8.6, k * 2.2 + 0.45, H + 1.5, 8.6, 'paint'),
+      d(k * 2.6 - 0.03, H + 2.45, -8.5, k * 2.6 + 0.03, H + 2.51, 8.5, 'steel'),
+      ...[-8.4, -5.6, -2.8, 0, 2.8, 5.6, 8.4].map((z) => d(k * 2.6 - 0.03, H + 1.5, z - 0.03, k * 2.6 + 0.03, H + 2.45, z + 0.03, 'steel')),
+    ]),
+    ...[-8.2, 8.2].map((z) => b(-1.75, H + 0.3, z - 0.3, 1.75, H + 1.2, z + 0.3, 'dark')),
+    b(-2.5, H + 1.5, -1.5, 2.5, H + 2.9, 1.5, 'steel'), d(-1.6, H + 2.9, -1, 1.6, H + 3.4, 1, 'dark'),
+    // the cab under the beams, the ropes, the spreader and its load
+    b(-2.5, H - 2.2, 2.6, -0.7, H, 4.4, 'cab'), d(-2.56, H - 1.7, 2.56, -0.64, H - 0.7, 4.2, 'glass'),
+    ...[-1.3, 1.3].flatMap((x) => [-0.8, 0.8].map((z) => d(x - 0.03, 10.2, z - 0.03, x + 0.03, H + 1.5, z + 0.03, 'cable'))),
+    b(-3.9, 9.9, -1.2, 3.9, 10.2, 1.2, 'warn'),
+    b(-4, 7.1, -1.45, 4, 9.9, 1.45, 'load'),
+    ...Array.from({ length: 13 }, (_, i) => -3.6 + i * 0.6).flatMap((x) => [-1, 1].map((s) => d(x - 0.12, 7.3, s > 0 ? 1.45 : -1.5, x + 0.12, 9.7, s > 0 ? 1.5 : -1.45, 'load-dark'))),
+  ]);
+}
+
+await writePrefabs([trailer(), panel(), gantry()], { by: 'scripts/harbor-depot-kit.mjs', dryRun: process.argv.includes('--dry') });
