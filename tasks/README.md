@@ -17,6 +17,7 @@ node scripts/tasks.mjs run --once  # work one task and stop
 node scripts/tasks-board.mjs --open # the board: write tasks, run, answer, watch (localhost:5191)
 ```
 
+- **Names:** a title is optional, and a file name may hold spaces or symbols. Two tasks never share a name: a new file with one already taken is renamed with a number.
 - **Blocked:** write your answers under the questions and move the file back to `todo/`. The same agent session carries on.
 - **Done:** the agent's work is on a `task/<name>` branch, never on main. Review with `git diff main...task/<name>`, take it with `git merge task/<name>`. To ask for more, add a note to the file and move it back to `todo/`.
 - **Order:** triage writes `order` and `after` at the top of each file. Edit them to overrule it.
