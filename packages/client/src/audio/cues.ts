@@ -61,6 +61,9 @@ const CHEST = 1.3;
 
 interface Track {
   stride: number;
+  /** Footfalls so far, with the share of the next; it never goes back. */
+  steps: number;
+  footfalls: number;
   climbed: number;
   reloading: boolean;
   using: string | null;
@@ -270,11 +273,16 @@ export class SoundCues {
     }
   }
 
+  /** A character's footfalls so far, with the share of the next: what its hands run to. */
+  steps(id: EntityId): number {
+    return this.tracks.get(id)?.steps ?? 0;
+  }
+
   /** What changed on a character that the sim has no event for. */
   private watch(c: Character, own: boolean): void {
     let t = this.tracks.get(c.id);
     if (!t) {
-      t = { stride: 0, climbed: 0, reloading: false, using: null, draw: 0 };
+      t = { stride: 0, steps: 0, footfalls: 0, climbed: 0, reloading: false, using: null, draw: 0 };
       this.tracks.set(c.id, t);
     }
     const speed = hypot(c.vx, c.vz);
@@ -283,6 +291,7 @@ export class SoundCues {
       const length = STEP.base + STEP.perSpeed * speed;
       if (t.stride >= length) {
         t.stride -= length;
+        t.footfalls++;
         const crouched = c.height < MOVEMENT.standHeight - 0.1;
         const kind = crouched ? STEP.crouch : speed > STEP.sprinting ? STEP.sprint : STEP.walk;
         // An enemy type's own steps (AI-8: Jug's clanking plates) carry further.
@@ -294,8 +303,10 @@ export class SoundCues {
         else if (steps) this.at(steps, c.x, y, c.z, kind.range * STEP.heavy, 1, false, true);
         else this.at(id, c.x, y, c.z, kind.range, kind.gain, false, true);
       }
+      t.steps = Math.max(t.steps, t.footfalls + t.stride / length);
     } else if (c.mode !== 'ladder') {
-      // The first step after standing still comes soon.
+      // The first step after standing still comes soon. Cut short past that, the step counts.
+      if (t.stride > STEP.base / 2) t.footfalls++;
       t.stride = STEP.base / 2;
     }
     if (c.landingSpeed > STEP.land) {

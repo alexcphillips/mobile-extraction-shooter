@@ -20,6 +20,11 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 - The trigger waits until the gun is fully aimed (*user's call*): no hip-spread first shots, at the cost of the gun's aim time on the first press. Aim stays up a moment after the button lifts, so follow-up taps fire at once and the view doesn't zoom in and out.
 - Anything that drops aim (a magazine check, a weapon switch, packing) drops this aim too, until fire is pressed again.
 
+### Hands at a sprint
+- In first person a sprint shows in the hands: a long gun carried across the chest, a pistol drawn in close, a knife in a pumping fist with the empty left one swinging opposite. The hands move with the footfalls you hear, not on a clock.
+- The carry stays low enough to see where you're running, on a phone too.
+- It's only drawn. When the gun can fire again is the sim's (weapon-stats.md), and the carry lasts until then. Your own laser is off while the gun is across the chest.
+
 ## Decisions
 
 - **Slide, then stop** *(user's call)*: the body's facing stays the view's (one yaw), as in Tarkov. A short slide first keeps walls from feeling sticky; past it, the view stops rather than the body turning on its own.
@@ -29,4 +34,5 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 ## Where it lives
 
 - Code: `packages/shared/src/sim/body-fit.ts` (the body's circles and the fit), `packages/shared/src/sim/movement.ts` (`roomToLie`, `fitMovedBody`), `packages/shared/src/sim/head-offset.ts` (where the head sits), `packages/client/src/play/index.ts` (the view following a refused turn, the message)
+- Hands at a sprint: `packages/client/src/render/run-pose.ts` (the poses), `packages/client/src/render/viewmodel.ts`, `packages/client/src/audio/cues.ts` (`steps`)
 - Tests: `packages/shared/src/sim/body-fit.test.ts` (every prone hit zone and the crouched head stay inside the circles, with any hold, aim and pitch), `packages/shared/src/sim/movement.test.ts`

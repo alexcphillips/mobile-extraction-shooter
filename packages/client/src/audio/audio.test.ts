@@ -193,6 +193,23 @@ describe('sound cues', () => {
     expect(steps.every((s) => !s.at)).toBe(true);
   });
 
+  it('counts footfalls with the steps you hear, never going back when a step is cut short', () => {
+    const { sim, player, played, cues } = setup();
+    let last = 0;
+    for (let i = 0; i < 200; i++) {
+      // Stopping now and then, part way through a step.
+      player.vz = i % 47 < 40 ? -MOVEMENT.sprintSpeed : 0;
+      const heard = played.length;
+      cues.tick(sim, player, 0);
+      const now = cues.steps(player.id);
+      expect(now).toBeGreaterThanOrEqual(last);
+      expect(now - last).toBeLessThan(1);
+      if (played.length > heard) expect(now % 1).toBeLessThan(0.15);
+      last = now;
+    }
+    expect(last).toBeGreaterThan(10);
+  });
+
   it('tells an enemy running from one walking, muffled as a step behind a wall', () => {
     const { sim, player, enemy, played, cues } = setup();
     const heard = (speed: number) => {

@@ -13,6 +13,7 @@ import { scopeEyeDistance } from '../hud/optic';
 import { gunKey, gunModel, knifeModel } from './gun-model';
 import { fistShapes, sleeveShapes, wristOnKnife } from './knife-hold';
 import { itemMaterial } from './material';
+import { handPose, runCarry, runPump, type RunHold } from './run-pose';
 
 /** A box from one point to another (in the gun's frame), as thick as given: a limb. */
 function limb(
@@ -129,6 +130,8 @@ const SWING_BACK = 0.16;
 const SWING_CUT = 0.55;
 /** The elbow, relative to the camera: the sleeve runs from the wrist toward it, out of view. */
 const KNIFE_ELBOW = new THREE.Vector3(0.27, -0.36, -0.04);
+/** How far under its pump the left arm waits, out of view (m). */
+const LEFT_ARM_UNDER = 0.3;
 const SLEEVE_LENGTH = 0.55;
 const SLEEVE_AXIS = new THREE.Vector3(0, 0, 1);
 /** How long a swing takes on screen, at most (it's shorter if the knife is faster). */
@@ -138,7 +141,8 @@ const SLASH_MS = 400;
  * The first-person gun or knife. It's drawn in its own pass after the world with the depth
  * buffer cleared, so it never pokes into walls. It follows the camera, slides between the
  * hip and the sight as the character aims, kicks back on each shot and shows a muzzle
- * flash; it comes up from below when drawn, dips while using a med, and the knife slashes.
+ * flash; it comes up from below when drawn, dips while using a med, is carried across the
+ * chest at a sprint (run-pose.ts), and the knife slashes.
  */
 export class Viewmodel {
   /** Its own scene, drawn after the world. */
@@ -184,6 +188,19 @@ export class Viewmodel {
   private readonly magHand = new THREE.Group();
   private readonly magModel: THREE.Mesh;
   private magAt: THREE.Vector3 | null = null;
+  /**
+   * Sprinting, set by the game each frame: 0 (the hands as they were) to 1 (the running
+   * carry), and the footfalls so far, which the carry moves with.
+   */
+  running = 0;
+  steps = 0;
+  private runHold: RunHold = 'rifle';
+  private readonly run = handPose();
+  /** The grip in the gun's frame: the running carry places the hand, not the gun's origin. */
+  private readonly grip = new THREE.Vector3();
+  private readonly gripAt = new THREE.Vector3();
+  private readonly elbow = new THREE.Vector3();
+  private readonly runElbow = new THREE.Vector3();
   /** When the last knife swing started, and how long its slash lasts (ms). */
   private slashAt = -Infinity;
   private slashMs = SLASH_MS;
@@ -192,6 +209,10 @@ export class Viewmodel {
   private readonly knifeTurn = new THREE.Quaternion();
   /** The knife arm's sleeve, its own piece so the wrist bends through a swing. */
   private readonly sleeve: THREE.Mesh;
+  /** Running with a knife, the left fist and sleeve pump too: the right's, mirrored. */
+  private readonly leftArm = new THREE.Group();
+  private readonly leftFist: THREE.Mesh;
+  private readonly leftSleeve: THREE.Mesh;
   private readonly wrist = new THREE.Vector3();
   private readonly toElbow = new THREE.Vector3();
 
@@ -212,6 +233,12 @@ export class Viewmodel {
     this.magHand.add(this.magModel);
     this.sleeve = new THREE.Mesh(new THREE.BufferGeometry(), itemMaterial());
     this.sleeve.visible = false;
+    // The right's materials, so they're shaded with it.
+    this.leftFist = new THREE.Mesh(new THREE.BufferGeometry(), this.model.material);
+    this.leftSleeve = new THREE.Mesh(new THREE.BufferGeometry(), this.sleeve.material);
+    this.leftArm.add(this.leftFist, this.leftSleeve);
+    this.leftArm.scale.x = -1;
+    this.leftArm.visible = false;
     this.flash = new THREE.Mesh(
       new THREE.BoxGeometry(0.06, 0.06, 0.08),
       new THREE.MeshBasicMaterial({ color: 0xffd36b }),
@@ -220,7 +247,7 @@ export class Viewmodel {
     this.gun.add(this.model, this.scopedModel, this.lens, this.flash, this.muzzle);
     this.gun.add(this.checkModel, this.magHand);
     this.pointing.rotation.order = 'YXZ';
-    this.pointing.add(this.gun, this.sleeve);
+    this.pointing.add(this.gun, this.sleeve, this.leftArm);
     this.holder.add(this.pointing);
     this.scene.add(this.holder);
   }
@@ -282,6 +309,8 @@ export class Viewmodel {
     }
     const pistol = gun.hold === 'pistol';
     this.hip.copy(pistol ? PISTOL_HIP : HIP);
+    this.runHold = gun.hold;
+    this.grip.set(...gun.grip);
     // Aimed, the sight is on the line straight ahead of the eye.
     // A sight that sets its window's size aimed (optic.fill) is held that close; else the
     // gun sits as for iron sights.
@@ -318,11 +347,26 @@ export class Viewmodel {
     this.lasers.length = 0;
     this.knife = true;
     const { shapes, grip } = knifeModel(items, id);
-    this.build([...shapes, ...fistShapes(grip, this.outfit.hands)]);
-    this.build(sleeveShapes(SLEEVE_LENGTH, this.outfit.top), this.sleeve);
+    const fist = fistShapes(grip, this.outfit.hands);
+    const sleeve = sleeveShapes(SLEEVE_LENGTH, this.outfit.top);
+    this.build([...shapes, ...fist]);
+    this.build(sleeve, this.sleeve);
+    // Nothing in the left fist: the palm fills it.
+    const [gx, gy, gz] = grip;
+    const palm = limb(
+      [gx, gy, gz + 0.04],
+      [gx, gy, gz - 0.045],
+      0.02,
+      0.02,
+      hex(this.outfit.hands),
+    );
+    this.build([...fist, palm], this.leftFist);
+    this.build(sleeve, this.leftSleeve);
     wristOnKnife(grip, this.wrist);
     this.scopeAim = null;
     this.magAt = null;
+    this.runHold = 'knife';
+    this.grip.set(...grip);
     this.hip.copy(KNIFE.rest.at);
     this.aimed.copy(KNIFE.rest.at);
     this.aimRoll = 0;
@@ -340,6 +384,8 @@ export class Viewmodel {
     this.build([...shapes, ...arms(grip, null, this.outfit)]);
     this.scopeAim = null;
     this.magAt = null;
+    this.runHold = 'pistol';
+    this.grip.set(...grip);
     this.hip.copy(PISTOL_HIP);
     this.aimed.copy(PISTOL_HIP);
     this.aimRoll = 0;
@@ -447,15 +493,53 @@ export class Viewmodel {
     this.gun.rotation.y = look * 0.15;
     this.gun.rotation.z = dip * 0.5 + roll - look * 0.45;
     this.sleeve.visible = this.knife;
+    if (this.knife) this.gun.quaternion.multiply(this.knifeTurn);
+    this.elbow.copy(KNIFE_ELBOW);
+    // A swing or a reload takes the hands back from the run while it lasts.
+    const slash = this.knife ? (now - this.slashAt) / this.slashMs : 1;
+    const busy = Math.max(dip, slash >= 0 && slash < 1 ? Math.sin(Math.PI * slash) : 0);
+    const run = this.running * (1 - busy);
+    if (run > 0) this.poseRun(run);
+    this.leftArm.visible = this.knife && run > 0;
+    if (this.leftArm.visible) this.poseLeftArm(run);
     if (this.knife) {
-      this.gun.quaternion.multiply(this.knifeTurn);
-      const at = this.sleeve.position.copy(this.wrist).applyQuaternion(this.gun.quaternion);
-      at.add(this.gun.position);
-      this.toElbow.copy(KNIFE_ELBOW).sub(at);
-      this.toElbow.y -= down * 0.3 + lowered * 0.14;
-      this.sleeve.quaternion.setFromUnitVectors(SLEEVE_AXIS, this.toElbow.normalize());
+      this.elbow.y -= down * 0.3 + lowered * 0.14;
+      this.poseSleeve(this.sleeve, this.gun, this.elbow);
     }
     this.flash.visible = now < this.flashUntil;
+  }
+
+  /** Carries the gun or knife from where it's posed toward the run, `run` of the way. */
+  private poseRun(run: number): void {
+    const { position, quaternion } = this.gun;
+    const { at, turn } = this.run;
+    if (this.runHold === 'knife') {
+      runPump(this.steps, this.run, this.runElbow);
+      this.elbow.lerp(this.runElbow, run);
+    } else runCarry(this.runHold, this.steps, this.run);
+    // The hand goes there and the gun turns about it.
+    this.gripAt.copy(this.grip).applyQuaternion(quaternion).add(position).lerp(at, run);
+    quaternion.slerp(turn, run);
+    position.copy(this.grip).applyQuaternion(quaternion).negate().add(this.gripAt);
+  }
+
+  /** The left arm, a step behind the right, up from out of view as the run starts. */
+  private poseLeftArm(run: number): void {
+    const { at, turn } = runPump(this.steps + 1, this.run, this.runElbow);
+    const under = (1 - run) * LEFT_ARM_UNDER;
+    at.y -= under;
+    this.runElbow.y -= under;
+    this.leftFist.quaternion.copy(turn);
+    this.leftFist.position.copy(this.grip).applyQuaternion(turn).negate().add(at);
+    this.poseSleeve(this.leftSleeve, this.leftFist, this.runElbow);
+  }
+
+  /** Runs a sleeve from the wrist of the fist drawn with `hand` toward the elbow. */
+  private poseSleeve(sleeve: THREE.Mesh, hand: THREE.Object3D, elbow: THREE.Vector3): void {
+    const at = sleeve.position.copy(this.wrist).applyQuaternion(hand.quaternion);
+    at.add(hand.position);
+    this.toElbow.copy(elbow).sub(at).normalize();
+    sleeve.quaternion.setFromUnitVectors(SLEEVE_AXIS, this.toElbow);
   }
 
   /** Places the knife `p` through a swing (0 to 1), or at rest outside one. */

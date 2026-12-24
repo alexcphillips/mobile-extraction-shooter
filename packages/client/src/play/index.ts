@@ -781,6 +781,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     sp: 0,
     sy: 0,
     drawn: 1,
+    steps: 0,
     yaw: 0,
     pitch: 0,
   };
@@ -1113,7 +1114,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   }
 
   const sameOwner = (a: Owner | null, b: Owner | null): boolean =>
-    a?.kind === b?.kind && (a as { id?: unknown } | null)?.id === (b as { id?: unknown } | null)?.id;
+    a?.kind === b?.kind &&
+    (a as { id?: unknown } | null)?.id === (b as { id?: unknown } | null)?.id;
   /**
    * Watching (Phase 7): the screens the watched player has open are opened here too, from
    * their word of them (net/raid-ui.ts); what the screens show is in their view already.
@@ -1589,6 +1591,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const viewer = player;
 
     cues.tick(sim, viewer, controls.yaw);
+    prev.steps = cur.steps;
+    cur.steps = cues.steps(viewer.id);
     grenades.tick(sim.grenades);
     grenades.tickSmokes(sim.smokes);
     let hitLost = 0;
@@ -1952,6 +1956,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   }
   /** How far the gun is lowered for using a med, eased each frame. */
   let lowered = 0;
+  /** How far the hands are into the sprint's carry, and the footfalls it moves with, eased. */
+  let running = 0;
+  let runSteps = 0;
   const frustum = new THREE.Frustum();
   const tmpSmoke = new THREE.Vector3();
   const viewProjection = new THREE.Matrix4();
@@ -2072,9 +2079,18 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     else if (w) viewmodel.setGun(w, items);
     else if (knife) viewmodel.setKnife(v.gear.knife!.item, items);
     viewmodel.checking = tool ? 0 : (w?.checking ?? 0);
-    // Lowered for a med, and while sprinting until the gun is back up (WS-4).
-    const down = v.using ? 1 : 1 - (v.raised ?? 1);
-    lowered += (down - lowered) * (1 - Math.exp(-dtMs / 90));
+    // Lowered for a med; in the running carry while sprinting until the gun is back up (WS-4).
+    const settle = 1 - Math.exp(-dtMs / 90);
+    lowered += ((v.using ? 1 : 0) - lowered) * settle;
+    running += ((v.using ? 0 : 1 - (v.raised ?? 1)) - running) * settle;
+    if (running < 1e-3) running = 0;
+    // The hands follow the feet a little late, which also smooths a step cut short by a jump.
+    const stepsNow = lerp(prev.steps, cur.steps);
+    if (Math.abs(stepsNow - runSteps) > 2)
+      runSteps = stepsNow; // watching someone else now
+    else runSteps += (stepsNow - runSteps) * (1 - Math.exp(-dtMs / 45));
+    viewmodel.running = running;
+    viewmodel.steps = runSteps;
     flashes.update(performance.now(), camera.position);
     if (standing.on) {
       const { x, y, z } = camera.position;
@@ -2100,7 +2116,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     // through a scope, where the zoom puts the gun's lens off its place), and only with the
     // gun up; everyone else's runs along their gun.
     lasers.begin(camera);
-    const ready = alive && !!w && !w.laserOff && !w.reloading && !v.using && cur.drawn >= 1;
+    const ready =
+      alive && !!w && !w.laserOff && !w.reloading && !v.using && cur.drawn >= 1 && running < 0.2;
     if (ready && viewmodel.laserCount) {
       const { x: ox, y: oy, z: oz } = camera.position;
       const dx = -Math.sin(aimYaw) * aimCos;
