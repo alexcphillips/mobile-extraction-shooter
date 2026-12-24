@@ -10,7 +10,6 @@ import { nightVisionSection, visorSection } from './helmet-parts';
 import { keySection } from './key';
 import { materialSection } from './material';
 import { medSection } from './med';
-import { meleeSection } from './melee';
 import { moneySection } from './money';
 import { plainSection } from './plain';
 import { questSection } from './quest';
@@ -48,8 +47,6 @@ export function sectionFor(ctx: PanelContext): Section {
       return bagSection(ctx);
     case 'grenade':
       return grenadeSection(ctx);
-    case 'melee':
-      return meleeSection(ctx);
     case 'key':
       return keySection(ctx);
     case 'headset':

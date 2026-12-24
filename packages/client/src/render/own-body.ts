@@ -304,14 +304,13 @@ export class OwnBody implements GameBody {
     changed = this.see(4, g.rig?.item) || changed;
     changed = this.see(5, g.backpack?.item) || changed;
     changed = this.see(6, g.hand) || changed;
-    changed = this.see(7, g.knife?.item) || changed;
-    changed = this.see(8, w?.item) || changed;
-    changed = this.see(9, w?.folded) || changed;
-    changed = this.see(10, w?.sight) || changed;
+    changed = this.see(7, w?.item) || changed;
+    changed = this.see(8, w?.folded) || changed;
+    changed = this.see(9, w?.sight) || changed;
     for (let k = 0; k < ATTACHMENT_SLOTS.length; k++)
-      changed = this.see(11 + k, w?.attachments[ATTACHMENT_SLOTS[k]!]) || changed;
+      changed = this.see(10 + k, w?.attachments[ATTACHMENT_SLOTS[k]!]) || changed;
     // The guns carried but not held (carried-gear.ts), each as closely.
-    let i = 11 + ATTACHMENT_SLOTS.length;
+    let i = 10 + ATTACHMENT_SLOTS.length;
     for (const slot of CARRIED_SLOTS) {
       const c = g[slot];
       changed = this.see(i++, c?.item) || changed;
@@ -327,7 +326,9 @@ export class OwnBody implements GameBody {
     if (!this.lookChanged(ch)) return;
     const w = heldWeapon(ch);
     const g = ch.gear;
-    const knife = !w && g.hand === 'knife' && g.knife ? g.knife.item : null;
+    const knife = g.hand === 'knife';
+    // Every player has a knife, enemies none (they're the ones with a look).
+    const sheath = !ch.look;
     const worn: WornGear = {
       helmet: g.helmet?.item ?? null,
       visor: g.helmet?.fitted?.item ?? null,
@@ -336,12 +337,12 @@ export class OwnBody implements GameBody {
       rig: g.rig?.item ?? null,
       backpack: g.backpack?.item ?? null,
     };
-    const held = w ? gunKey(w) : (knife ?? '');
-    const key = `${Object.values(worn).join(' ')} ${held} ${carriedKey(g, worn)}${this.detail ? ' detail' : ''}`;
+    const held = w ? gunKey(w) : knife ? 'knife' : '';
+    const key = `${Object.values(worn).join(' ')} ${held} ${carriedKey(g, worn, sheath)}${this.detail ? ' detail' : ''}`;
     if (key === this.look) return;
     this.look = key;
     this.gun = w ? gunModel(w, items) : null;
-    const k = knife ? knifeModel(items, knife) : null;
+    const k = knife ? knifeModel() : null;
     this.knife = k ? k.grip : null;
     if (k) knifeInHand(k.grip, this.carried);
     else gunInHand(this.gun?.grip ?? [0, 0, 0], this.carried);
@@ -359,7 +360,7 @@ export class OwnBody implements GameBody {
         items,
         shapes,
         this.gun?.mag,
-        carriedPieces(g, worn, items),
+        carriedPieces(g, worn, items, sheath),
         this.detail,
         k ? fistInRest(k.grip, this.outfit.hands, skeleton.rest, skeleton.index.handR) : null,
       );

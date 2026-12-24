@@ -1,6 +1,7 @@
 import {
   HEAD,
   isMoney,
+  KNIFE_ID,
   itemDef,
   levelProgress,
   raidGains,
@@ -341,10 +342,7 @@ function Results({
   // took in, found in an earlier raid or not (the user's call, 2026-12-23).
   const earned = result.kept.filter((i) => !i.brought && !i.refound);
   // Cash you found goes into your money when the server has the result (session 13b).
-  const cash = earned.reduce(
-    (n, i) => n + (isMoney(items, i.item) ? sellPrice(items, i) : 0),
-    0,
-  );
+  const cash = earned.reduce((n, i) => n + (isMoney(items, i.item) ? sellPrice(items, i) : 0), 0);
   const lostWorth = result.lost.reduce((n, i) => n + sellPrice(items, i), 0);
   const count = (list: readonly Item[]): number => tallied(list, () => 0).length;
   const valueLabel = survived ? 'Extracted value' : 'Kept value';
@@ -519,7 +517,7 @@ function CombatRow({ hit, items }: { hit: FightHit & { name: string }; items: It
   const helmet =
     hit.zones.length > 0 && hit.zones.every((z) => z === ZONE_NAMES[HEAD] || z === 'face');
   const name = (id: string | undefined): string | null =>
-    id && items.has(id) ? itemDef(items, id).name : null;
+    id === KNIFE_ID ? 'Knife' : id && items.has(id) ? itemDef(items, id).name : null;
   // The armor's durability lost, not the HP it stopped (2026-12-22, the user's call): read as
   // wear anyway, and only what it lost, never what it has left (party members tell).
   const wear = hit.wear ?? 0;

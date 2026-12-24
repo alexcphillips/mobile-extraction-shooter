@@ -196,7 +196,7 @@ export function itemHeight(items: ItemDb, item: Item, rotated: boolean): number 
  * of item each holds: the same kinds as the stash's category chips.
  */
 export const PAGE_CATEGORIES = {
-  guns: ['weapon', 'melee', 'attachment'],
+  guns: ['weapon', 'attachment'],
   ammo: ['ammo', 'grenade'],
   meds: ['med', 'repair'],
 } as const satisfies Record<string, readonly string[]>;
@@ -216,8 +216,6 @@ export function canHold(items: ItemDb, grid: Grid, item: Item): boolean {
   if (grid.only && !inCategory(items, grid.only, item)) return false;
   const def = itemDef(items, item.item);
   if (def.type !== 'container') return true;
-  // The vault is never an item anywhere (see VAULT_ITEM), even if content gives one out.
-  if (def.slot === 'vault') return false;
   // A bag in a grid is rolled up and empty (ID-8; bags-and-rigs.md → Storage): any grid
   // takes an empty one, none a full one. A full one is emptied first (looting.ts, bagIn).
   return !item.grid?.items.length && !holdsGrid(item, grid);

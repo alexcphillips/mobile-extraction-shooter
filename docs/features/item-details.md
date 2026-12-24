@@ -28,14 +28,12 @@ The panel that opens on an item anywhere: stash, gear, raid loot, vendors and th
 ### Small types
 Types too small for a child doc. Each has Source (market and vendors; hotspot maps only for keys) except money and quest items, and Drop in a raid.
 - **Grenades**: Sell, Source, Split when it stacks. A frag's damage with its penetration tip, armor damage, blast radius, bleeding; a smoke's cloud as an effect row. Then fuse and how far it's heard.
-- **Melee**: Sell, Source. Damage with its penetration tip, armor damage, bleeding, swing time, reach.
 - **Keys**: Sell, Source with hotspot maps, as a material's: finding a key is the point of looking it up. Uses left over the bar, or that it never wears out. No Usage: a key isn't a material.
 - **Headsets**: Sell, Source. Hearing as a gain effect row.
 - **Visors and night vision carried loose**: Sell, Source, Repair on a visor. A visor's durability, protection with its tip, what it covers, what it fits and what it does to the view; goggles' fit, brightness and tubes. Fitted to a helmet they show in its mount ([armor.md](item-details/armor.md)).
 - **Quest items**: no Sell or Source. One line a quest that wants it, with what it asks.
 - **Money**: Split only. What the stack is worth, with a tip that it's paid in full on the way out.
 - **Loot without a category**: as a material item but without Usage.
-- **The vault** uses the bags section (its slots and layout).
 
 ### Sell
 - Sell shows only out of raid.

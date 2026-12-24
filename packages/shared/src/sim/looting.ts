@@ -1071,7 +1071,7 @@ function addToStash(ctx: Ctx, item: Item): void {
 function gunToBag(ctx: Ctx, from: Found, ch: Character, slot: GearSlot): boolean {
   const { c, items } = ctx;
   const old = slotOf(ch.gear, slot);
-  if (ctx.stash || ch !== c || from.at !== 'grid' || slot === 'knife' || !old) return false;
+  if (ctx.stash || ch !== c || from.at !== 'grid' || !old) return false;
   if (itemDef(items, old.item).type !== 'weapon') return false;
   if (!fitsSlot(items, slot, from.item)) return false;
   // Out first, so a gun from the backpack leaves its room for yours.
@@ -1144,14 +1144,7 @@ function swapSlot(ctx: Ctx, from: Found, ch: Character, slot: GearSlot): boolean
 /** Gun slots in the order a double-tapped gun fills them: a pistol has only the sidearm. */
 const PISTOL_SLOTS: readonly GearSlot[] = ['sidearm'];
 const GUN_SLOTS: readonly GearSlot[] = ['primary1', 'primary2'];
-const OTHER_SLOTS: readonly GearSlot[] = [
-  'knife',
-  'helmet',
-  'headset',
-  'bodyArmor',
-  'rig',
-  'backpack',
-];
+const OTHER_SLOTS: readonly GearSlot[] = ['helmet', 'headset', 'bodyArmor', 'rig', 'backpack'];
 
 /** Whether n of a stack of `of` is a whole number from 1 to all of it. */
 function validCount(n: number, of: number): boolean {
@@ -1467,7 +1460,13 @@ function attachPart(ctx: Ctx, gunRef: ItemRef, fromRef: ItemRef, toSlot?: Attach
   const { grid, index, g } = from;
   removeAt(grid, index);
   // A magazine into the gun in your hands in a raid: out of action for as long as a reload.
-  if (slot === 'magazine' && !ctx.stash && at.at === 'slot' && at.ch === c && at.slot === c.gear.hand)
+  if (
+    slot === 'magazine' &&
+    !ctx.stash &&
+    at.at === 'slot' &&
+    at.ch === c &&
+    at.slot === c.gear.hand
+  )
     c.draw = Math.max(c.draw, weaponStats(items, gun, loadStats).reloadTime);
   // A stock kit takes the foregrip's slot: that foregrip comes off (keepWith).
   clearTaken(ctx, gun, def, gunRef);
@@ -1629,7 +1628,8 @@ export function stowRoundsFor(
  * doesn't fit is dropped at c's feet.
  */
 function stowRounds(ctx: Ctx, ammo: string | null, n: number, from?: ItemRef): void {
-  if (n > 0 && ammo !== null) keepWith(ctx, cameOffGun(ctx.c, createItem(ctx.items, ammo, n)), from);
+  if (n > 0 && ammo !== null)
+    keepWith(ctx, cameOffGun(ctx.c, createItem(ctx.items, ammo, n)), from);
 }
 
 /**

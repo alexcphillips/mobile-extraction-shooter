@@ -13,7 +13,6 @@ export type SortKey = 'type' | 'rarity' | 'value';
 /** Kinds of item in the order a sort by type puts them. */
 const TYPE_ORDER: readonly ItemDef['type'][] = [
   'weapon',
-  'melee',
   'attachment',
   'ammo',
   'grenade',

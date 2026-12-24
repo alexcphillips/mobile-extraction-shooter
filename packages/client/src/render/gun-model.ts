@@ -7,7 +7,6 @@ import {
   fittedLook,
   foldParts,
   magazineFed,
-  meleeDef,
   modelShapes,
   SCOPE_LENS,
   weaponDef,
@@ -20,6 +19,7 @@ import {
   type WeaponState,
 } from '@mes/shared';
 import { TriangleBuilder } from './geometry';
+import { KNIFE_MODEL } from './player-models';
 
 export interface GunModel {
   hold: 'rifle' | 'pistol';
@@ -235,12 +235,11 @@ export function shiftForBarrel(at: Vec3 | undefined, was: Vec3, end: Vec3 | unde
 }
 
 /**
- * A knife in the same frame as a gun: the blade along −z. Drawn in first person and in a
+ * The knife in the same frame as a gun: the blade along −z. Drawn in first person and in a
  * body's right hand.
  */
-export function knifeModel(items: ItemDb, id: string): { shapes: ModelShape[]; grip: Vec3 } {
-  const model = meleeDef(items, id).model;
-  return { shapes: modelShapes(model), grip: model.grip };
+export function knifeModel(): { shapes: ModelShape[]; grip: Vec3 } {
+  return { shapes: modelShapes(KNIFE_MODEL), grip: KNIFE_MODEL.grip };
 }
 
 /** A key that changes whenever the gun's model would. */

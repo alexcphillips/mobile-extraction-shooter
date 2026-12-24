@@ -131,7 +131,7 @@ function carriedAcross(items: ItemDb): { cells: number; px: number } {
   };
   holder(GEAR.vault[0]);
   for (const def of items.values()) {
-    if (def.type !== 'container' || def.admin || def.slot === 'vault') continue;
+    if (def.type !== 'container' || def.admin) continue;
     holder(def.grid[0], sectionsOf(def));
   }
   return { cells, px };

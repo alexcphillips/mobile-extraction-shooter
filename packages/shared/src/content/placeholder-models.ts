@@ -112,16 +112,6 @@ const BRAKE: ItemModel = {
 /** A rifle's long magazine, from the magazine mount. */
 const LONG_MAG: ItemModel = { parts: [box([0, -0.075, 0], [0.044, 0.17, 0.06], DARK)] };
 
-/** The handle in the fist at a pistol's grip, the blade along −z. */
-const KNIFE: ItemModel = {
-  parts: [
-    box([0, -0.05, 0], [0.022, 0.028, 0.09], BLACK),
-    box([0, -0.05, -0.05], [0.012, 0.052, 0.01], DARK),
-    box([0, -0.048, -0.135], [0.006, 0.028, 0.16], '#b9c0c6'),
-  ],
-  grip: [0, -0.055, 0.005],
-};
-
 const HELMET: ItemModel = {
   parts: [
     {
@@ -176,7 +166,6 @@ const COLORS: Record<string, string> = {
   attachment: '#5a4870',
   med: '#b04848',
   container: '#4c5a36',
-  melee: '#5e5e5e',
   grenade: '#4a5a32',
   key: '#c29a30',
   quest: '#8b4a8b',
@@ -213,8 +202,6 @@ export function placeholderModel(doc: Readonly<Record<string, unknown>>): ItemMo
       }
       return m;
     }
-    case 'melee':
-      return copy(KNIFE);
     case 'attachment': {
       const optic = doc.optic as { zoom?: number } | undefined;
       const mods = doc.mods as { loudness?: number } | undefined;

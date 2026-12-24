@@ -17,16 +17,11 @@ import { addItem, stackOf, type Grid, type Item } from './inventory/grid';
 import type { Profile } from './profile';
 import { carriedGrid, CARRIED_GRIDS, fitsSlot, type Gear, type GearSlot } from './sim/gear';
 import { maxDurability } from './sim/repair';
-import {
-  createWeaponStats,
-  loadedAmmo,
-  weaponStats,
-  type WeaponState,
-} from './sim/weapons';
+import { createWeaponStats, loadedAmmo, weaponStats, type WeaponState } from './sim/weapons';
 
 /*
  * Quick equip (2026-11-09, the user's call), from the stash's equipment panel. Everything
- * worn and carried goes into the stash (not the knife or the vault), then the best kit
+ * worn and carried goes into the stash (not the vault), then the best kit
  * from the stash is put on: see docs/design.md → Quick equip. All or none: if what's left
  * over doesn't fit back in the stash, nothing changes.
  *
@@ -53,7 +48,7 @@ export type QuickEquipResult = 'equipped' | 'unchanged' | 'full';
 
 const stats = createWeaponStats();
 
-/** The slots emptied into the stash first; the knife stays. */
+/** The slots emptied into the stash first. */
 const STRIPPED: readonly GearSlot[] = [
   'primary1',
   'primary2',

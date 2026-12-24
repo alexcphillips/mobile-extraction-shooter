@@ -10,6 +10,12 @@ The profile is a player's stash, gear, money and progress, kept on the server. B
 - **Trusts:** where things are, how they're arranged and loaded, and settings on an item that change nothing it's worth: a folded stock, lasers off, the sight in use, a visor's cracks.
 - **Writes:** only the gear and the stash from what the phone sent; every other field is the stored profile's. The checks refuse a save that tried to change more, so the phone hears of it; the write is what makes sure it can't, whatever a check misses. A new profile field is the server's until `WRITTEN_BY` names it the stash's, and the typecheck fails until it's given a side.
 
+### The knife and the vault aren't items
+Every player always has both, so neither is content or saved as an item *(user's call)*: a list of items (the stash, market, admin board, a raid's results) can't show one, and no screen has to hide one.
+- **The knife is only a hand** (`packages/shared/src/sim/knife.ts`): what `Gear.hand` says while it's out. Enemies never take it out. A kill with it names `KNIFE_ID`, where a gun's names its item.
+- **The vault is only its grid** (`Gear.vault`), sized by the `secure-locker`.
+- The gear screen draws a picture for each, from `packages/client/src/render/player-models.ts`: nothing to select, move or sell.
+
 ### Sign-in by default
 Every API route needs a session unless it's named public (`PUBLIC` in `packages/server/src/index.ts`): a new route is signed-in without being told to be. A path no route serves answers not found, signed in or not. Admin routes answer not found off the dev server before the session is looked at.
 

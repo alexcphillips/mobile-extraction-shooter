@@ -71,7 +71,7 @@ import { createWeapon, createWeaponStats, weaponStats, type WeaponState } from '
 
 /*
  * A player's profile (session 12): the account balance, the stash's pages, and the gear they'll
- * take into the next raid (the vault and knife included). The server stores it as JSON
+ * take into the next raid (the vault included). The server stores it as JSON
  * and is the truth; the client trusts it. The server applies sanity limits to whatever
  * the client sends (design.md → Trust model): checkProfile for well-formed items in
  * grids that fit, and itemGained for edits outside a raid that make items from nothing.
@@ -141,7 +141,7 @@ export interface VendorStanding {
 }
 
 export interface Profile {
-  formatVersion: 30;
+  formatVersion: 31;
   money: number;
   /** PMC XP in all (2026-11-11); the level is worked out from it (xp.ts). Only the server changes it. */
   xp: number;
@@ -245,7 +245,6 @@ export const gearShape = z.strictObject({
   primary1: slotShape,
   primary2: slotShape,
   sidearm: slotShape,
-  knife: slotShape,
   hand: z.enum(['primary1', 'primary2', 'sidearm', 'knife']),
   helmet: slotShape,
   headset: slotShape,
@@ -273,7 +272,7 @@ const questStateShape = z.discriminatedUnion('status', [
 ]);
 
 const profileShape = z.strictObject({
-  formatVersion: z.literal(30),
+  formatVersion: z.literal(31),
   money: count,
   xp: count,
   stash: z.array(gridShape).min(1),
@@ -300,7 +299,7 @@ const profileShape = z.strictObject({
     .optional(),
 });
 
-export const PROFILE_FORMAT_VERSION = 30;
+export const PROFILE_FORMAT_VERSION = 31;
 
 export const PROFILE_FORMAT: ContentFormat<Profile> = {
   kind: 'profile',
@@ -421,8 +420,35 @@ export const PROFILE_FORMAT: ContentFormat<Profile> = {
     28: (doc, at) => retireMagazines(doc, at, false),
     // A gun has no round of its own: one holding the round it had names it.
     29: (doc) => nameOwnRounds(doc),
+    // The knife and the vault aren't items (sim/knife.ts): out of the gear, and out of
+    // wherever the admin board could have put a loose one.
+    30: (doc) => retireKnife(doc),
   },
 };
+
+/** The items the knife and the vault were until they stopped being items (format 30 → 31). */
+const RETIRED_KNIFE: ReadonlySet<unknown> = new Set(['knife', 'small-vault']);
+
+/**
+ * Takes the knife and the vault's item out of anything holding gear or items at any depth:
+ * a profile, a raid's checkpoint, gear from a raid that started before they stopped being
+ * items. The knife slot goes from every gear, and a loose one from any list (a grid, the
+ * ground, Mail). The vault's grid stays. Returns the same object.
+ */
+export function retireKnife<T>(o: T): T {
+  const gone = (e: unknown): boolean => {
+    if (typeof e !== 'object' || e === null) return false;
+    const { item } = e as { item?: unknown };
+    const id = typeof item === 'object' && item !== null ? (item as { item?: unknown }).item : item;
+    return RETIRED_KNIFE.has(id);
+  };
+  eachObject(o, (x) => {
+    if ('knife' in x && 'pockets' in x) delete x.knife;
+    for (const [k, v] of Object.entries(x))
+      if (Array.isArray(v) && v.some(gone)) x[k] = v.filter((e) => !gone(e));
+  });
+  return o;
+}
 
 /**
  * Names the round in each gun that holds rounds and names none, in anything holding guns
@@ -822,7 +848,8 @@ function renameItems(doc: Record<string, unknown>, ids: Readonly<Record<string, 
 
 /** Checks the shape of gear sent by a client, before checkGear. Null if it's malformed. */
 export function parseGear(raw: unknown): Gear | null {
-  const parsed = gearShape.safeParse(raw);
+  // Gear a raid server on older code sends still has the knife's slot.
+  const parsed = gearShape.safeParse(retireKnife(raw));
   return parsed.success ? (parsed.data as unknown as Gear) : null;
 }
 
@@ -837,7 +864,7 @@ function kitItem(items: ItemDb, kit: StartingKitDef, id: string, count = 1): Ite
 }
 
 /**
- * A new profile from a starting kit, with the knife. Throws if the kit doesn't fit, loads
+ * A new profile from a starting kit. Throws if the kit doesn't fit, loads
  * a gun with a round it can't fire, or fits a gun with an attachment it can't take.
  */
 export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
@@ -846,7 +873,6 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
       throw new Error(`kit ${kit.id}: ${gun} can't be loaded with "${round}"`);
   }
   const gear = createGear(true);
-  gear.knife = createItem(items, 'knife');
   const slots = gear as unknown as Record<GearSlot, Item | null>;
   for (const [slot, id] of Object.entries(kit.gear) as [GearSlot, string][]) {
     const item = kitItem(items, kit, id);
@@ -871,7 +897,7 @@ export function newProfile(items: ItemDb, kit: StartingKitDef): Profile {
       throw new Error(`kit ${kit.id}: no room in the stash for "${s.item}"`);
   }
   return {
-    formatVersion: 30,
+    formatVersion: 31,
     money: kit.money,
     xp: 0,
     stash: [stash],

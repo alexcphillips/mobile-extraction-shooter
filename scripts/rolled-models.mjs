@@ -40,18 +40,27 @@ function colorsOf(def) {
   }
   const ranked = [...by.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
   const main = ranked[0];
-  const strap = ranked.find((c) => c !== main && Math.abs(lum(c) - lum(main)) > 12) ?? shade(main, 0.72);
+  const strap =
+    ranked.find((c) => c !== main && Math.abs(lum(c) - lum(main)) > 12) ?? shade(main, 0.72);
   const dark = [...ranked].sort((a, b) => lum(a) - lum(b))[0];
   return { main, strap, dark: lum(dark) < lum(main) - 25 ? dark : shade(main, 0.45) };
 }
 
 /** How many cells it holds: its sections', or its whole grid. */
 const cellsOf = (def) =>
-  def.sections ? def.sections.reduce((n, s) => n + s.size[0] * s.size[1], 0) : def.grid[0] * def.grid[1];
+  def.sections
+    ? def.sections.reduce((n, s) => n + s.size[0] * s.size[1], 0)
+    : def.grid[0] * def.grid[1];
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const r3 = (v) => Math.round(v * 1000) / 1000;
-const box = (pos, size, color, name) => ({ type: 'box', pos: pos.map(r3), size: size.map(r3), color, name });
+const box = (pos, size, color, name) => ({
+  type: 'box',
+  pos: pos.map(r3),
+  size: size.map(r3),
+  color,
+  name,
+});
 /** A cylinder lying along x (roll 90), as a bedroll lies. */
 const along = (x, y, radius, height, color, name) => ({
   type: 'cylinder',
@@ -112,7 +121,7 @@ for (const f of readdirSync(DIR).sort()) {
   const path = join(DIR, f);
   const text = readFileSync(path, 'utf8');
   const def = JSON.parse(text);
-  if (def.type !== 'container' || def.slot === 'vault') continue;
+  if (def.type !== 'container') continue;
   def.rolledModel = def.slot === 'rig' ? rig(def) : backpack(def);
   const config = (await prettier.resolveConfig(path)) ?? {};
   const out = await prettier.format(JSON.stringify(def), { ...config, filepath: path });

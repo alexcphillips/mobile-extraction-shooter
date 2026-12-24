@@ -5,7 +5,7 @@ import { idSchema } from './schema';
 /*
  * Starting kits (content/starting-kits/<id>.json), from session 12: what a new account
  * starts with. "new-player" is the one every account gets. Session 13 may add more (for
- * a player who has gone broke). The knife isn't listed: every player always has one.
+ * a player who has gone broke). The knife isn't an item: every player always has one.
  */
 
 export const STARTING_KIT_FORMAT_VERSION = 1;

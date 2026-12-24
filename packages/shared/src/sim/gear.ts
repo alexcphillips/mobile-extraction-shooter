@@ -16,6 +16,7 @@ import {
   type Section,
 } from '../inventory/grid';
 import type { ArmorState } from './health';
+import { KNIFE } from './knife';
 import type { QuestStack } from './quest-pouch';
 import type { Character } from './state';
 import type { WeaponState } from './weapons';
@@ -46,13 +47,6 @@ export function createPockets(): Grid {
   return createGrid(GEAR.pockets[0], GEAR.pockets[1], false, POCKET_SECTIONS);
 }
 
-/**
- * The item every player's vault is shown as, equipped beside its grid (the user's call,
- * 2026-11-06). Only shown: the vault is still Gear.vault, a grid, so there's nothing to
- * move, drop or sell.
- */
-export const VAULT_ITEM = 'small-vault';
-
 /** A rig or backpack being worn. */
 export interface ContainerState extends Item {
   grid: Grid;
@@ -63,7 +57,6 @@ export const GEAR_SLOTS = [
   'primary1',
   'primary2',
   'sidearm',
-  'knife',
   'helmet',
   'headset',
   'bodyArmor',
@@ -72,19 +65,19 @@ export const GEAR_SLOTS = [
 ] as const;
 export type GearSlot = (typeof GEAR_SLOTS)[number];
 
-/** What can be in a character's hands: a gun slot, or the knife. */
+/** What can be in a character's hands: a gun slot, or the knife (knife.ts), which has no slot. */
 export type Hand = 'primary1' | 'primary2' | 'sidearm' | 'knife';
 
 /**
  * What a character carries. Plain JSON-safe data. Two primary guns (any gun), a sidearm
- * (pistols only), the knife, armor, a rig and a backpack, each holding one item or null;
- * pockets always; and, for players, the vault.
+ * (pistols only), armor, a rig and a backpack, each holding one item or null; pockets
+ * always; and, for players, the vault. Neither the vault nor the knife (knife.ts) is an
+ * item: the vault is only its grid, the knife only a hand.
  */
 export interface Gear {
   primary1: WeaponState | null;
   primary2: WeaponState | null;
   sidearm: WeaponState | null;
-  knife: Item | null;
   /** What's in its hands. A gun slot that's empty means empty hands. */
   hand: Hand;
   helmet: ArmorState | null;
@@ -105,7 +98,6 @@ export function createGear(vault: boolean): Gear {
     primary1: null,
     primary2: null,
     sidearm: null,
-    knife: null,
     hand: 'primary1',
     helmet: null,
     headset: null,
@@ -129,7 +121,6 @@ export function wornGear(g: Gear): Gear {
     primary1: g.primary1,
     primary2: g.primary2,
     sidearm: g.sidearm,
-    knife: g.knife,
     hand: g.hand,
     helmet: g.helmet,
     headset: g.headset,
@@ -157,8 +148,6 @@ export function fitsSlot(items: ItemDb, slot: GearSlot, item: Item): boolean {
       return def.type === 'weapon' && def.hold !== 'pistol';
     case 'sidearm':
       return def.type === 'weapon' && def.hold === 'pistol';
-    case 'knife':
-      return def.type === 'melee';
     case 'helmet':
       return def.type === 'armor' && def.slot === 'helmet';
     case 'headset':
@@ -320,12 +309,10 @@ export function switchHand(c: Character, items: ItemDb, hand: Hand): void {
 
 /** How long taking out what's in a hand slot takes; 0 for an empty one. */
 export function drawTime(items: ItemDb, gear: Gear, hand: Hand): number {
-  const it = gear[hand];
-  if (!it) return 0;
-  const def = itemDef(items, it.item);
+  if (hand === 'knife') return KNIFE.drawTime;
+  const gun = gear[hand];
   // A gun's comes from its handling, attachments' points included (HANDLING).
-  if (def.type === 'weapon') return drawTimeAt(pointsOf(items, it as WeaponState, 'handling'));
-  return def.type === 'melee' ? def.drawTime : 0;
+  return gun ? drawTimeAt(pointsOf(items, gun, 'handling')) : 0;
 }
 
 function holster(w: WeaponState): void {

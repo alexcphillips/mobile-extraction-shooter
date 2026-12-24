@@ -76,10 +76,6 @@ describe('item editor', () => {
     const picked: D = { ...bag(), rarity: 'epic' };
     fillRarity(bag(), picked);
     expect(picked.rarity).toBe('epic');
-    // The vault keeps its own.
-    const vault: D = { ...bag(), slot: 'vault', grid: [9, 9] };
-    fillRarity(null, vault);
-    expect(vault.rarity).toBe('common');
   });
 
   it('gives backpacks their own scale: a 30-cell pack is epic, not mythic as a rig would be', () => {

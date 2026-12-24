@@ -97,8 +97,6 @@ function pointKeys(def: ItemDef): string[] {
           stock: def.model.foregrip ? ['foregrip.support'] : [],
         }[def.slot as string] ?? []
       );
-    case 'melee':
-      return ['grip'];
     default:
       return [];
   }
@@ -361,9 +359,7 @@ export function ModelTab(props: {
             db,
             optic: null,
           }
-        : def.type === 'melee'
-          ? { kind: 'knife', id: def.id, db }
-          : null;
+        : null;
   // Aimed, it looks through the sight the preview gun is set to (sightsOf), as the game does.
   const sights = fp?.kind === 'gun' && db ? sightsOf(fp.gun, db) : [];
   if (fp?.kind === 'gun') fp.optic = (sights[sight] ?? sights[0])?.look ?? null;
@@ -372,14 +368,7 @@ export function ModelTab(props: {
     view.current?.show(scene, picked);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sceneKey, picked]);
-  const fpKey = fp
-    ? JSON.stringify([
-        fp.kind === 'gun' ? fp.gun : fp.id,
-        db?.get(def.id),
-        fp.kind === 'gun' && fp.gun.attachments,
-        mode,
-      ])
-    : mode;
+  const fpKey = fp ? JSON.stringify([fp.gun, db?.get(def.id), mode]) : mode;
   useEffect(() => {
     view.current?.setMode(fp ? mode : 'build', fp);
     // db changes with every edit; the key says when the gun drawn would.
@@ -655,9 +644,7 @@ export function ModelTab(props: {
         <div className="ed-row ie-tools ie-viewbar">
           {(def.type === 'weapon' || def.type === 'attachment'
             ? (['build', 'hip', 'aimed'] as const)
-            : def.type === 'melee'
-              ? (['build', 'hip'] as const)
-              : (['build'] as const)
+            : (['build'] as const)
           ).map((m) => (
             <Toggle
               key={m}
@@ -802,7 +789,6 @@ const HEAD_WIRE = [
 const FRAME_NOTES: Record<string, string> = {
   weapon: 'Meters; the barrel along −z, y up. The origin sits on the body’s weapon bone.',
   attachment: 'Meters; its origin goes on the gun’s mount for its slot.',
-  melee: 'Meters; the blade along −z, held at the grip.',
   body: 'Meters; the rest pose (a T-pose), feet at y = 0, facing −z. Each part’s group is the bone it moves with (hips, spine, chest, neck, head, clavicleL, upperArmL…footR); the wire is the sim’s head zone, fitted to the skull (the ears and nose stick out of it).',
   armor: 'Meters, on the body as it stands (feet at 0, facing −z).',
   container: 'Meters, on the body as it stands (feet at 0, facing −z).',

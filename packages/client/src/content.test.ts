@@ -1,8 +1,6 @@
 import {
   CollisionWorld,
-  GEAR,
   LOOT_GUN_MAX_LEVEL,
-  VAULT_ITEM,
   VENDOR,
   spawnProblems,
   ammoDef,
@@ -124,14 +122,14 @@ describe('content', () => {
 
   it('every rig and backpack has a rolled model (ID-8: scripts/rolled-models.mjs writes them)', () => {
     const missing = [...loadItems().values()]
-      .filter((d) => d.type === 'container' && d.slot !== 'vault' && !d.rolledModel)
+      .filter((d) => d.type === 'container' && !d.rolledModel)
       .map((d) => d.id);
     expect(missing).toEqual([]);
   });
 
-  it("the vault's item is a vault the size of the starting vault's grid", () => {
-    const def = loadItems().get(VAULT_ITEM);
-    expect(def).toMatchObject({ type: 'container', slot: 'vault', grid: [...GEAR.vault] });
+  it("the knife and the vault aren't items, so no list of items can show them", () => {
+    for (const id of ['knife', 'small-vault']) expect(loadItems().has(id)).toBe(false);
+    expect([...loadItems().values()].filter((d) => /knife|vault$/i.test(d.name))).toEqual([]);
   });
 
   it('loot tables load and their items are sound', () => {

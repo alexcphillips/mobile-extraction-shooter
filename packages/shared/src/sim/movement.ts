@@ -350,7 +350,7 @@ function walk(
     slideVelocity(c, wishX, wishZ, world);
     limitSlope(c, world);
   } else if (c.mode === 'ground') {
-    const knife = !crouched && c.gear.hand === 'knife' && c.gear.knife ? M.knifeSpeed : 1;
+    const knife = !crouched && c.gear.hand === 'knife' ? M.knifeSpeed : 1;
     const crouchSpeed = isProne(c) ? M.proneSpeed : M.crouchSpeed;
     let speed =
       (crouched ? crouchSpeed : sprint ? sprintSpeedOf(c) : M.walkSpeed) *

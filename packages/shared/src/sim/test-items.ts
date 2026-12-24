@@ -414,7 +414,6 @@ const defs = [
     grid: [1, 1],
     rolled: [2, 1],
   },
-  { ...common('vault', [2, 2]), type: 'container', slot: 'vault', grid: [2, 2] },
   {
     // An armored rig (2026-11-11): the vest's level, chest armor as a rig.
     ...common('plate-rig', [2, 3]),
@@ -431,17 +430,6 @@ const defs = [
     grid: [3, 2],
     rolled: [2, 1],
     sections: [0, 1, 2].map((x) => ({ at: [x, 0], size: [1, 2] })),
-  },
-  {
-    ...common('knife', [1, 2]),
-    type: 'melee',
-    damage: 40,
-    level: 1,
-    armorDamage: 5,
-    bleedChance: 0,
-    swingTime: 0.5,
-    reach: 1.5,
-    drawTime: 0.2,
   },
   {
     ...common('grenade', [1, 1]),
@@ -504,11 +492,9 @@ const defs = [
   },
 ];
 
-/** A rig's or backpack's grid; null for anything else (a vault has no rarity rule). */
+/** A rig's or backpack's grid; null for anything else. */
 function bagOf(d: Record<string, unknown>): Parameters<typeof bagRarity>[0] | null {
-  return d.type === 'container' && d.slot !== 'vault'
-    ? (d as unknown as Parameters<typeof bagRarity>[0])
-    : null;
+  return d.type === 'container' ? (d as unknown as Parameters<typeof bagRarity>[0]) : null;
 }
 
 /** The folding stock folds by itself, about a hinge on its left, as the folder's own does. */

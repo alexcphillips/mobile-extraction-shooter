@@ -4,6 +4,7 @@ import { removeAt, type Grid, type Item } from './inventory/grid';
 import { PROFILE, type Profile, type VendorStanding } from './profile';
 import { createRng, nextInt } from './rng';
 import { type Gear, type GearSlot } from './sim/gear';
+import { settleHand } from './sim/knife';
 import { loadedAmmo } from './sim/weapons';
 import type { ItemRef } from './sim/looting';
 import { addToStash, newStashItem, stashCount, stashGridOf, takeFromStash } from './stash';
@@ -299,7 +300,6 @@ export function findToSell(profile: Profile, ref: ItemRef): ToSell | string {
   if ('ground' in ref) return 'that is on the ground';
   if ('slot' in ref) {
     if (ref.owner.kind !== 'self') return 'that is not yours';
-    if (ref.slot === 'knife') return 'your knife stays with you';
     const item = gear[ref.slot];
     if (!item || item.item !== ref.item) return 'that item has moved';
     return { item, take: () => (gear[ref.slot] = null) };
@@ -344,8 +344,8 @@ function sellPart(
 
 /**
  * Sells items from the gear or the stash (refs as the stash screen sees them), all or
- * none: they're gone, and their sellPrice goes into the money. The knife can't be sold,
- * nor a rig or backpack with anything in it that isn't being sold too. If the slot in
+ * none: they're gone, and their sellPrice goes into the money. A rig or
+ * backpack with anything in it that isn't being sold too can't be. If the slot in
  * hand was sold, the knife is in hand. Returns why they can't be, or null once sold.
  */
 export function sellItems(
@@ -376,7 +376,7 @@ export function sellItems(
   if (profile.money + price > PROFILE.maxMoney) return 'you have as much money as there can be';
   for (const f of found) f.take();
   profile.money += price;
-  if (!profile.gear[profile.gear.hand]) profile.gear.hand = 'knife';
+  settleHand(profile.gear);
   return null;
 }
 

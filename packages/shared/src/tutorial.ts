@@ -110,16 +110,7 @@ function triggered(
 /** Whether c has the item: in a gun slot, worn, or in pockets, rig or backpack. */
 function carries(c: Character, item: string): boolean {
   const g = c.gear;
-  for (const s of [
-    g.primary1,
-    g.primary2,
-    g.sidearm,
-    g.knife,
-    g.helmet,
-    g.bodyArmor,
-    g.rig,
-    g.backpack,
-  ])
+  for (const s of [g.primary1, g.primary2, g.sidearm, g.helmet, g.bodyArmor, g.rig, g.backpack])
     if (s?.item === item) return true;
   for (let i = 0; i < CARRIED_GRIDS; i++) {
     const grid = carriedGrid(g, i);

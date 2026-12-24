@@ -4,7 +4,6 @@ import {
   PROFILE,
   PROFILE_FORMAT_VERSION,
   SOCIAL,
-  VAULT_ITEM,
   addToStash,
   checkProfile,
   createItem,
@@ -291,8 +290,7 @@ export function applyEdit(p: Profile, edit: Edit, raidOpen: boolean): string {
     case 'give': {
       const def = items.get(edit.item);
       if (!def) throw new Refused(`no item "${edit.item}"`);
-      if (def.id === VAULT_ITEM || isQuestItem(items, def.id))
-        throw new Refused(`${def.name} can't go in a stash`);
+      if (isQuestItem(items, def.id)) throw new Refused(`${def.name} can't go in a stash`);
       if (isMoney(items, def.id)) throw new Refused('give money instead of cash');
       if (!whole(edit.count) || edit.count < 1) throw new Refused('give at least 1');
       const stack = stackSize(def);
@@ -319,7 +317,6 @@ export function applyEdit(p: Profile, edit: Edit, raidOpen: boolean): string {
         return `Took ${name}`;
       }
       if (!edit.at.in.startsWith('stash:')) notInRaid();
-      if (edit.at.in === 'knife') throw new Refused('everyone keeps their knife');
       const found = locate(p, edit.at);
       if (found?.item.item !== edit.item) throw new Refused(`${name} isn't there any more`);
       const n = edit.count ?? found.item.count;

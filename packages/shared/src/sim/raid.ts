@@ -551,25 +551,23 @@ export function limitFoundTo(kept: Gear, before: Gear): void {
 
 /**
  * What a player keeps from the raid: everything if they extracted; if they died or went
- * missing, only the knife and what's in the vault.
+ * missing, only what's in the vault.
  */
 export function keptItems(gear: Gear, survived: boolean): Item[] {
   if (survived) return gearItems(gear);
   const out: Item[] = [];
-  if (gear.knife) out.push(gear.knife);
   for (const g of gear.vault?.items ?? []) out.push(g.item);
   return out;
 }
 
 /**
  * The gear a player comes out of the raid with: all of it if they extracted; if they
- * died or went missing, a fresh set with only the knife and the vault. As keptItems, but
- * keeping where things are. knife stands in if the gear has none.
+ * died or went missing, a fresh set with only the vault. As keptItems, but keeping where
+ * things are.
  */
-export function keptGear(gear: Gear, survived: boolean, knife: Item | null = null): Gear {
+export function keptGear(gear: Gear, survived: boolean): Gear {
   if (survived) return gear;
   const out = createGear(true);
-  out.knife = gear.knife ?? knife;
   out.vault = gear.vault ?? out.vault;
   // Banked quest items survive a death; new ones are lost (quest-pouch.ts).
   const banked = bankedOnly(gear);

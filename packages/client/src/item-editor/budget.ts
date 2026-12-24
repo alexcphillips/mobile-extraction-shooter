@@ -34,8 +34,6 @@ export function budgetOf(def: ItemDef): Budget {
         : def.slot === 'offsetOptic'
           ? { triangles: 600, kind: 'offset optic' }
           : { triangles: 300, kind: `${def.slot} attachment` };
-    case 'melee':
-      return { triangles: 400, kind: 'knife' };
     case 'armor':
     case 'container':
       // Worn on every body.

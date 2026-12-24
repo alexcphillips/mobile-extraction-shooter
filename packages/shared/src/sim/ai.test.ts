@@ -13,7 +13,7 @@ import {
   type SimState,
 } from './state';
 import { step } from './step';
-import { carriedAmmo, equip, heldWeapon, stow } from './gear';
+import { carriedAmmo, heldWeapon, stow } from './gear';
 import { createItem } from './create-item';
 import { CHEST, HEAD, LEFT_LEG, PAIN, RIGHT_LEG, STOMACH } from './health';
 import { giveWeapon } from './weapons';
@@ -748,7 +748,6 @@ describe('enemy combat', () => {
   it('is alarmed and flinches when knifed from behind, as when shot', () => {
     const s = setup(0, 1);
     arm(s);
-    equip(s.player, TEST_ITEMS, 'knife', createItem(TEST_ITEMS, 'knife'));
     s.run(0.5, input({ draw: 'knife' }));
     expect(s.enemy.ai!.awareness).toBe('unaware');
     const aimError = s.enemy.ai!.aimError;
@@ -927,7 +926,6 @@ describe("the tutorial's flags (TU-2)", () => {
     expect(s.enemy.ai!.notice).toBe(0);
     // Knifed: from then on it fights like any other.
     const k = setup(0, 1, { flags: { passive: true } });
-    equip(k.player, TEST_ITEMS, 'knife', createItem(TEST_ITEMS, 'knife'));
     k.run(0.5, input({ draw: 'knife' }));
     k.run(1 / TICK_RATE, input({ draw: 'knife', fire: true, pitch: -0.3 }));
     expect(k.enemy.ai!.awareness).toBe('alert');

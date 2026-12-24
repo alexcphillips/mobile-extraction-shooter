@@ -7,7 +7,7 @@ import { NavGrid } from '../nav/nav-grid';
 import { readNavBake } from '../nav/bake';
 import { createRng, pick, type Rng } from '../rng';
 import { createGear, type Gear } from '../sim/gear';
-import { nameOwnRounds } from '../profile';
+import { nameOwnRounds, retireKnife } from '../profile';
 import { killCharacter } from '../sim/health';
 import { placeLootContainers } from '../sim/looting';
 import {
@@ -297,12 +297,14 @@ export interface RaidCheckpoint {
  * kept (checkpoint-fixtures.ts, written by scripts/checkpoint-fixture.mjs) and the test
  * resumes every one of them: a version without its fixture fails it.
  */
-export const CHECKPOINT_VERSION = 2;
+export const CHECKPOINT_VERSION = 3;
 
 /** Each version's step to the next, changing the checkpoint in place. */
 const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
   // Saved before guns lost their own round: a gun holding it names it, or it can't fire.
   1: (c) => void nameOwnRounds(c.sim),
+  // Saved while the knife was an item in the gear: it's only a hand now (sim/knife.ts).
+  2: (c) => void retireKnife(c),
 };
 
 /**

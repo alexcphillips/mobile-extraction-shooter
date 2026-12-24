@@ -196,21 +196,19 @@ describe('raid', () => {
     expect(JSON.stringify(copy)).toBe(JSON.stringify(state));
   });
 
-  it('keeps everything on extraction, and only the knife and the vault otherwise', () => {
+  it('keeps everything on extraction, and only the vault otherwise', () => {
     const { c } = setup();
-    const knife = createItem(items, 'knife');
     const rifle = createItem(items, 'rifle');
     const backpack = createItem(items, 'backpack');
     const watch = createItem(items, 'watch');
     const cash = createItem(items, 'cash', 500);
-    equip(c, items, 'knife', knife);
     equip(c, items, 'primary1', rifle);
     equip(c, items, 'backpack', backpack);
     addItem(items, c.gear.backpack!.grid, watch);
     addItem(items, c.gear.vault!, cash);
-    expect(gearItems(c.gear)).toEqual([rifle, knife, backpack, watch, cash]);
-    expect(keptItems(c.gear, true)).toEqual([rifle, knife, backpack, watch, cash]);
-    expect(keptItems(c.gear, false)).toEqual([knife, cash]);
+    expect(gearItems(c.gear)).toEqual([rifle, backpack, watch, cash]);
+    expect(keptItems(c.gear, true)).toEqual([rifle, backpack, watch, cash]);
+    expect(keptItems(c.gear, false)).toEqual([cash]);
   });
 
   it('sets up quest markers to investigate and quest items at one of their spots', () => {

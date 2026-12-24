@@ -112,16 +112,15 @@ describe('the body past the column (CH-5d)', () => {
       ['prone', MOVEMENT.proneHeight],
     ] as const)
       for (const [hand, gun] of [
+        ['primary1', null],
         ['knife', null],
-        ['knife', 'knife'],
         ...Object.keys(ARM_GUNS).flatMap((g): [Hand, string][] => [
           ['primary1', g],
           ['sidearm', g],
         ]),
       ] as [Hand, string | null][]) {
-        // Empty hands are the knife's hand with no knife.
-        c.gear.knife = hand === 'knife' && gun ? ({ item: gun } as never) : null;
-        if (hand !== 'knife') c.gear[hand] = { item: gun } as never;
+        // Empty hands are a gun slot with nothing in it.
+        if (hand !== 'knife') c.gear[hand] = gun ? ({ item: gun } as never) : null;
         c.gear.hand = hand;
         c.height = height;
         for (const speed of [0, 0.8, 1.8])

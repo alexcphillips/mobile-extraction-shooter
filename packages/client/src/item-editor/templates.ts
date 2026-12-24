@@ -11,11 +11,9 @@ export type ItemType = ItemDef['type'];
 
 /**
  * What the editor lists, picks and makes items as (2026-11-11, the user's call): the item
- * types, with containers split into rigs, armored rigs and backpacks (a container is then
- * only a vault). A kind is the editor's alone: the file still says `container` and its slot.
+ * types, with containers split into rigs, armored rigs and backpacks. A kind is the editor's alone: the file still says `container` and its slot.
  */
-export type ItemKind =
-  Exclude<ItemType, 'container'> | 'rig' | 'armored rig' | 'backpack' | 'container';
+export type ItemKind = Exclude<ItemType, 'container'> | 'rig' | 'armored rig' | 'backpack';
 
 /** The kinds in the order the editor lists them. */
 export const ITEM_KINDS: readonly ItemKind[] = [
@@ -26,9 +24,7 @@ export const ITEM_KINDS: readonly ItemKind[] = [
   'rig',
   'armored rig',
   'backpack',
-  'container',
   'med',
-  'melee',
   'grenade',
   'key',
   'quest',
@@ -43,7 +39,7 @@ export const ITEM_KINDS: readonly ItemKind[] = [
 export function kindOf(def: { type: string; slot?: unknown; armor?: unknown }): ItemKind {
   if (def.type !== 'container') return def.type as ItemKind;
   if (def.slot === 'rig') return def.armor ? 'armored rig' : 'rig';
-  return def.slot === 'backpack' ? 'backpack' : 'container';
+  return 'backpack';
 }
 
 /**
@@ -541,24 +537,8 @@ function blankStats(kind: ItemKind, id: string, name: string, caliber: string) {
         slot: 'backpack',
         grid: [4, 4],
       };
-    case 'container':
-      return { ...common, type, size: [2, 2], value: 5_000, slot: 'vault', grid: [3, 3] };
     case 'med':
       return { ...common, type, size: [1, 1], value: 1_000, effect: 'bandage', useTime: 2 };
-    case 'melee':
-      return {
-        ...common,
-        type,
-        size: [1, 2],
-        value: 500,
-        damage: 40,
-        level: 1,
-        armorDamage: 5,
-        bleedChance: 0.3,
-        swingTime: 0.5,
-        reach: 1.5,
-        drawTime: 0.3,
-      };
     case 'grenade':
       return {
         ...common,
@@ -581,7 +561,16 @@ function blankStats(kind: ItemKind, id: string, name: string, caliber: string) {
     case 'loot':
       return { ...common, type, size: [1, 1], value: 1_000 };
     case 'repair':
-      return { ...common, type, size: [2, 1], value: 10_000, repairs: 'body', efficiency: 0.9, points: 50, useTime: 8 };
+      return {
+        ...common,
+        type,
+        size: [2, 1],
+        value: 10_000,
+        repairs: 'body',
+        efficiency: 0.9,
+        points: 50,
+        useTime: 8,
+      };
     case 'headset':
       return { ...common, type, size: [2, 1], value: 8_000, hearing: 0.15 };
     case 'visor':
@@ -630,9 +619,8 @@ export function retype(def: ItemDef, kind: ItemKind, caliber = ''): ItemDef {
     const out = { ...was, slot: kindSlot(kind) } as Record<string, unknown>;
     if (kind === 'armored rig') out.armor ??= { level: 3, durability: 55 };
     else delete out.armor;
-    // Every rig and backpack rolls up for storage (ID-8); the vault never does.
-    if (kind === 'container') delete out.rolled;
-    else out.rolled ??= [2, 1];
+    // Every rig and backpack rolls up for storage (ID-8).
+    out.rolled ??= [2, 1];
     return out as unknown as ItemDef;
   }
   const out = blankItem(kind, def.id, def.name, caliber) as unknown as Record<string, unknown>;
@@ -640,12 +628,8 @@ export function retype(def: ItemDef, kind: ItemKind, caliber = ''): ItemDef {
   return out as unknown as ItemDef;
 }
 
-const CONTAINER_KINDS: readonly ItemKind[] = ['rig', 'armored rig', 'backpack', 'container'];
+const CONTAINER_KINDS: readonly ItemKind[] = ['rig', 'armored rig', 'backpack'];
 
 function kindSlot(kind: ItemKind): string {
-  return kind === 'rig' || kind === 'armored rig'
-    ? 'rig'
-    : kind === 'backpack'
-      ? 'backpack'
-      : 'vault';
+  return kind === 'backpack' ? 'backpack' : 'rig';
 }

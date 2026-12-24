@@ -116,7 +116,7 @@ export function startBodySheet(
       const pose = new Pose(skeleton);
       fp.set(pose, items, kitLayer(kit));
       pose.update();
-      const fist = heldFist(items, fp.holds, outfit, skeleton);
+      const fist = heldFist(fp.holds, outfit, skeleton);
       const mesh = new BodyMesh(fist ? look(fist) : geometry, skeleton);
       mesh.pose(pose);
       if (fp.holds) {

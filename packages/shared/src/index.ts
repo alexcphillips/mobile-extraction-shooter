@@ -240,7 +240,6 @@ export {
   GEAR,
   GEAR_SLOTS,
   POCKET_SECTIONS,
-  VAULT_ITEM,
   carriedAmmo,
   carriedGrid,
   createGear,
@@ -385,6 +384,7 @@ export {
   type MedRef,
   type MedUse,
 } from './sim/meds';
+export { KNIFE, KNIFE_ID, settleHand } from './sim/knife';
 export { MELEE, updateMelee, type SwingEvent } from './sim/melee';
 export {
   GRENADE,
@@ -645,7 +645,6 @@ export {
   type VisionShape,
   type HeadsetDef,
   medDef,
-  meleeDef,
   grenadeDef,
   grenadeEffect,
   GRENADE_EFFECTS,
@@ -682,7 +681,6 @@ export {
   type ItemView,
   type WeaponClass,
   type Rarity,
-  type MeleeDef,
   type GrenadeDef,
   type GrenadeEffect,
   type OpticDef,
@@ -723,7 +721,7 @@ export {
   type AttachmentModel,
   type Fold,
   type ItemModel,
-  type MeleeModel,
+  type KnifeModel,
   type ModelPart,
   type PlainModel,
   type Vec3,
@@ -811,6 +809,7 @@ export {
   PROFILE_FORMAT,
   PROFILE_FORMAT_VERSION,
   nameOwnRounds,
+  retireKnife,
   unfitOwnMagazines,
   checkGear,
   checkProfile,

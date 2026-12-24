@@ -204,7 +204,7 @@ export class QuestEditor {
         return {
           id,
           type,
-          item: first((t, v) => t !== 'quest' && t !== 'melee' && v > 0),
+          item: first((t, v) => t !== 'quest' && v > 0),
           count: 1,
         };
       case 'pay':

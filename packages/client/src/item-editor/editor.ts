@@ -16,7 +16,7 @@ import { blankItem, firstCaliber, kindOf, retype, type ItemKind } from './templa
 
 /** A rig's or backpack's cells (bagCells), or null for anything else or one not valid yet. */
 function cellsOf(doc: Doc): number | null {
-  if (doc.type !== 'container' || doc.slot === 'vault') return null;
+  if (doc.type !== 'container') return null;
   const grid = doc.grid;
   const sections = doc.sections;
   if (!Array.isArray(grid) || !grid.every((n) => typeof n === 'number')) return null;

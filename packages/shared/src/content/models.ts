@@ -331,17 +331,16 @@ export function fittedLook(
   return model;
 }
 
-export const meleeModelSchema = z.strictObject({
-  parts,
-  /** Where the right hand holds it. */
-  grip: vec3Schema,
-});
-
 export type PlainModel = z.infer<typeof plainModelSchema>;
 export type WeaponModel = z.infer<typeof weaponModelSchema>;
 export type AttachmentModel = z.infer<typeof attachmentModelSchema>;
-export type MeleeModel = z.infer<typeof meleeModelSchema>;
-export type ItemModel = PlainModel | WeaponModel | AttachmentModel | MeleeModel;
+/** The knife's model (the client's: it isn't an item). */
+export interface KnifeModel {
+  parts: ModelPart[];
+  /** Where the right hand holds it. */
+  grip: Vec3;
+}
+export type ItemModel = PlainModel | WeaponModel | AttachmentModel;
 export type Vec3 = readonly [number, number, number];
 
 const DEG = Math.PI / 180;

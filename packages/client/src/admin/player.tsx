@@ -554,7 +554,7 @@ function Account({ p, onEdit }: { p: PlayerDetail; onEdit: (e: Edit) => void }):
           <div className="action">
             <p>
               <b>Close their raid.</b> Counts it as missing in action: they lose what they took in,
-              but for the knife and vault. For a raid that got stuck.
+              but for the vault. For a raid that got stuck.
             </p>
             <button className="danger" onClick={() => onEdit({ type: 'closeRaid' })}>
               Close raid

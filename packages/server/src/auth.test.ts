@@ -33,7 +33,6 @@ describe('register', () => {
     expect(me.username).toBe('Ana');
     expect(me.version).toBe(1);
     expect(me.raid).toBeNull();
-    expect(me.profile.gear.knife?.item).toBe('knife');
     expect(me.profile.gear.primary1?.item).toBe('ak-74m');
   });
 
@@ -70,12 +69,9 @@ describe('register', () => {
   it('puts the spare kit on with quick equip after the one worn is lost', async () => {
     const client = new TestClient(testEnv());
     const { profile } = await client.register();
-    // Everything worn and carried is lost; the knife stays.
-    const knife = profile.gear.knife;
+    // Everything worn and carried is lost.
     profile.gear = createGear(true);
-    profile.gear.knife = knife;
     expect(quickEquip(profile, loadItems())).toBe('equipped');
-    expect(profile.gear.knife?.item).toBe('knife');
     expect(profile.gear.primary1?.item).toBe('ak-74m');
     expect(profile.gear.primary1?.attachments.optic).toBe('red-dot');
     expect(profile.gear.sidearm?.item).toBe('m9a3');

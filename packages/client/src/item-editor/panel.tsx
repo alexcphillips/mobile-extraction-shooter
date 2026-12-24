@@ -911,7 +911,7 @@ function TypeFields(props: Bound & { def: ItemDef; items: ReadonlyMap<string, It
               {...b}
               path={['slot']}
               label="Worn as"
-              options={['rig', 'backpack', 'vault']}
+              options={['rig', 'backpack']}
               // Only a rig has armor.
               then={(d, v) => v !== 'rig' && put(d, ['armor'], undefined)}
             />
@@ -926,32 +926,11 @@ function TypeFields(props: Bound & { def: ItemDef; items: ReadonlyMap<string, It
               />
             )}
             {def.armor && <ArmorStats {...b} at={['armor']} />}
-            {def.slot !== 'vault' && <BurdenFields {...b} />}
+            <BurdenFields {...b} />
           </Group>
           {def.armor && <BodyFields {...b} at={['armor']} />}
           <SectionFields {...b} def={def} />
         </>
-      );
-    case 'melee':
-      return (
-        <Group title="Knife">
-          <div className="ie-grid">
-            <N {...b} path={['damage']} label="Damage" min={0} />
-            <N {...b} path={['level']} label="Level (1–6)" min={1} />
-          </div>
-          <div className="ie-grid">
-            <N {...b} path={['armorDamage']} label="Armor damage" min={0} />
-            <N {...b} path={['bleedChance']} label="Bleed chance" min={0} />
-          </div>
-          <div className="ie-grid">
-            <N {...b} path={['swingTime']} label="Swing (s)" min={0} />
-            <N {...b} path={['reach']} label="Reach (m)" min={0} />
-            <N {...b} path={['drawTime']} label="Draw (s)" min={0} />
-          </div>
-          {def.id !== 'knife' && (
-            <p className="ed-note">Players always carry the item called knife; this one is loot.</p>
-          )}
-        </Group>
       );
     case 'grenade':
       return (
@@ -1873,12 +1852,10 @@ function SectionFields(props: Bound & { def: ContainerDef }) {
         <N {...props} path={['grid', 1]} label="Height" min={1} />
       </div>
       {/* Stored in a grid it's rolled up to this size (ID-8), smaller than its own. */}
-      {def.slot !== 'vault' && (
-        <div className="ie-grid">
-          <N {...props} path={['rolled', 0]} label="Rolled width" min={1} />
-          <N {...props} path={['rolled', 1]} label="Rolled height" min={1} />
-        </div>
-      )}
+      <div className="ie-grid">
+        <N {...props} path={['rolled', 0]} label="Rolled width" min={1} />
+        <N {...props} path={['rolled', 1]} label="Rolled height" min={1} />
+      </div>
       <Labeled label="Layout">
         <Segmented
           value={layout}

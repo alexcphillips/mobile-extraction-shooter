@@ -87,10 +87,9 @@ describe('newProfile', () => {
     expect(() => newProfile(items, { ...kit, loaded: { rifle: 'bandage' } })).toThrow(/rifle/);
   });
 
-  it('wears the kit, carries its items, fills the stash and adds the knife', () => {
+  it('wears the kit, carries its items, and fills the stash', () => {
     const p = profile();
     expect(p.money).toBe(500);
-    expect(p.gear.knife?.item).toBe('knife');
     expect(p.gear.primary1?.item).toBe('rifle');
     expect(p.gear.hand).toBe('primary1');
     expect(p.gear.vault?.items).toEqual([]);
@@ -687,7 +686,7 @@ describe('stateGained (T1)', () => {
 });
 
 describe('restGear and keptGear', () => {
-  it('puts guns down and keeps only the knife and vault after a death', () => {
+  it('puts guns down and keeps only the vault after a death', () => {
     const p = profile();
     const gun = p.gear.primary1 as WeaponState;
     gun.reloading = 1.2;
@@ -702,7 +701,6 @@ describe('restGear and keptGear', () => {
     expect(kept.primary1).toBeNull();
     expect(kept.rig).toBeNull();
     expect(kept.pockets.items).toEqual([]);
-    expect(kept.knife?.item).toBe('knife');
     expect(kept.vault?.items.map((g) => g.item.item)).toEqual(['watch']);
     expect(kept.hand).toBe('knife');
     expect(checkProfile(items, { ...p, gear: kept })).toBeNull();
@@ -953,5 +951,49 @@ describe('settleFits', () => {
     expect(spill).toEqual([rifle]);
     expect(page.items.some((g) => g.item === rifle)).toBe(false);
     expect(checkProfile(items, p)).toBeNull();
+  });
+});
+
+describe('retireKnife (format 30 → 31)', () => {
+  /** A profile as format 30 stored it: the knife in its slot, and loose ones an admin gave. */
+  function old() {
+    const p = profile();
+    p.gear.hand = 'knife';
+    const knife = { item: 'knife', count: 1 };
+    const at = { x: 0, y: 0, rotated: false };
+    addItem(items, p.gear.vault!, createItem(items, 'watch'));
+    const watches = p.stash[0]!.items.length;
+    p.stash[0]!.items.push({ ...at, x: 9, y: 9, item: { ...knife } });
+    p.stash[0]!.items.push({ ...at, x: 7, y: 9, item: { item: 'small-vault', count: 1 } });
+    p.mail = [
+      {
+        id: 'm-1',
+        at: 1,
+        title: 'T',
+        text: '',
+        money: 0,
+        items: [knife, createItem(items, 'watch')],
+      },
+    ];
+    return { raw: { ...p, formatVersion: 30, gear: { ...p.gear, knife } }, watches };
+  }
+
+  it('takes the knife out of the gear and loose ones out of the stash and Mail', () => {
+    const { raw, watches } = old();
+    const p = loadContent(PROFILE_FORMAT, JSON.parse(JSON.stringify(raw)), 'profile');
+    expect(p.gear).not.toHaveProperty('knife');
+    expect(p.gear.hand).toBe('knife');
+    expect(p.stash[0]!.items).toHaveLength(watches);
+    expect(p.mail![0]!.items.map((i) => i.item)).toEqual(['watch']);
+    // The vault is its grid, as it was.
+    expect(p.gear.vault!.items.map((g) => g.item.item)).toEqual(['watch']);
+    expect(JSON.stringify(p)).not.toMatch(/"item":"(knife|small-vault)"/);
+    expect(checkProfile(items, p)).toBeNull();
+  });
+
+  it('reads gear a raid server on older code sends', () => {
+    const gear = parseGear(old().raw.gear);
+    expect(gear).not.toBeNull();
+    expect(gear).not.toHaveProperty('knife');
   });
 });

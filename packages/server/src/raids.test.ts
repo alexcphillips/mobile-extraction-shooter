@@ -51,7 +51,7 @@ describe('raids', () => {
     expect(after.profile.gear.vault?.items.map((g) => g.item.item)).toEqual(['gold-watch']);
   });
 
-  it('keeps only the knife and the vault after dying or going missing', async () => {
+  it('keeps only the vault after dying or going missing', async () => {
     for (const how of ['killed', 'mia'] as const) {
       const client = await signedIn();
       const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
@@ -64,7 +64,6 @@ describe('raids', () => {
       expect(gear.primary1).toBeNull();
       expect(gear.backpack).toBeNull();
       expect(gear.pockets.items).toEqual([]);
-      expect(gear.knife?.item).toBe('knife');
       expect(gear.vault?.items.map((g) => g.item.item)).toEqual(['gold-watch']);
     }
   });
@@ -194,7 +193,6 @@ describe('raids', () => {
     const second = await client.ok('POST', '/raids', { raid: 'port' });
     expect(second.raid?.id).not.toBe(first.raid?.id);
     expect(second.profile.gear.primary1).toBeNull();
-    expect(second.profile.gear.knife?.item).toBe('knife');
     // The first raid's result turning up late (say, from another phone) is refused.
     const late = await client.fails(
       'POST',
@@ -210,7 +208,6 @@ describe('raids', () => {
     const after = await client.ok('POST', `/raids/${raid!.id}/abandon`);
     expect(after.raid).toBeNull();
     expect(after.profile.gear.primary1).toBeNull();
-    expect(after.profile.gear.knife?.item).toBe('knife');
     // Asking again changes nothing; the stash can be edited; the late result is refused.
     expect((await client.ok('POST', `/raids/${raid!.id}/abandon`)).version).toBe(after.version);
     await client.ok('PUT', '/profile', { version: after.version, profile: after.profile });

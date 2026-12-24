@@ -54,7 +54,6 @@ import {
 } from './state';
 import { step } from './step';
 import { TEST_ITEMS } from './test-items';
-import { createItem } from './create-item';
 import { carriedAmmo, heldWeapon, stow } from './gear';
 import {
   BREATH,
@@ -176,10 +175,8 @@ describe('hit zones', () => {
   function target(yaw = 0, held?: string): { state: SimState; t: Character } {
     const state = createState(1);
     const t = spawnCharacter(state, world, 0, 0, yaw);
-    if (held === 'knife') {
-      t.gear.knife = createItem(TEST_ITEMS, 'knife');
-      t.gear.hand = 'knife';
-    } else if (held) giveWeapon(t, TEST_ITEMS, held, [], roundFor(held));
+    if (held === 'knife') t.gear.hand = 'knife';
+    else if (held) giveWeapon(t, TEST_ITEMS, held, [], roundFor(held));
     return { state, t };
   }
 
@@ -213,7 +210,7 @@ describe('hit zones', () => {
     expect(holdOf(target(0, 'knife').t)).toBe('knife');
     const { t } = target(0);
     expect(holdOf(t)).toBe('none');
-    t.gear.hand = 'knife';
+    t.gear.hand = 'sidearm';
     expect(holdOf(t)).toBe('none');
 
     // Facing the shots (−x), so its right is −z. Each spot is an arm in one hold only.

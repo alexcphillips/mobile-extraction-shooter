@@ -770,9 +770,9 @@ export class InventoryController implements DragHost {
     return !!this.selling?.some((r) => refKey(r) === key);
   }
 
-  /** Whether an item can be picked to sell: yours, not on the ground, not the knife, worth something. */
+  /** Whether an item can be picked to sell: yours, not on the ground, worth something. */
   canPick(ref: ItemRef): boolean {
-    if ('ground' in ref || ('slot' in ref && ref.slot === 'knife')) return false;
+    if ('ground' in ref) return false;
     const found = this.find(ref);
     return !!found && sellPrice(this.ctx.items, found.item) > 0;
   }

@@ -6,6 +6,8 @@
 export const GAME_SOUNDS = {
   /** A bullet or a knife hitting the map. */
   impactWorld: 'impact-world',
+  /** A swing of the knife. */
+  knifeSwing: 'knife-swing',
   /** Hitting a body. */
   impactFlesh: 'impact-flesh',
   /** Armor taking some of a hit. */

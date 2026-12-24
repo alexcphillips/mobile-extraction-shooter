@@ -77,7 +77,7 @@ describe('raidGains', () => {
   it('leaves out what was found in an earlier raid and taken back in (2026-11-11)', () => {
     const vault = createGrid(2, 2);
     addItem(items, vault, { ...createItem(items, 'watch'), found: true });
-    const c = { gear: { vault, knife: null } } as unknown as Character;
+    const c = { gear: { vault } } as unknown as Character;
     markBrought(c);
     addItem(items, vault, stack('round', 15)); // looted in this raid
     const kept = keptItems(c.gear, false);
@@ -231,7 +231,7 @@ describe('vendors', () => {
       ).toThrow(/doesn't fit/);
   });
 
-  it('sells from a gear slot, a carried grid or the stash; not the knife or a full backpack', () => {
+  it('sells from a gear slot, a carried grid or the stash; not a full backpack', () => {
     const p = profile();
     const watch = p.stash[0]!.items.findIndex((g) => g.item.item === 'watch');
     expect(sellItems(p, items, [{ ...page0, index: watch, item: 'watch' }])).toBeNull();
@@ -247,7 +247,6 @@ describe('vendors', () => {
     expect(p.gear.primary1).toBeNull();
     expect(p.gear.hand).toBe('knife');
 
-    expect(sellItems(p, items, [{ owner: self, slot: 'knife', item: 'knife' }])).toMatch(/knife/);
     addItem(items, p.gear.backpack!.grid!, createItem(items, 'watch'));
     expect(sellItems(p, items, [{ owner: self, slot: 'backpack', item: 'backpack' }])).toMatch(
       /empty/,
@@ -271,9 +270,6 @@ describe('vendors', () => {
     expect(sellItems(p, items, [backpack, watch(0)])).toMatch(/empty the backpack/);
     expect(p).toEqual(before);
     expect(sellItems(p, items, [watch(0), watch(0)])).toMatch(/twice/);
-    expect(sellItems(p, items, [watch(0), { owner: self, slot: 'knife', item: 'knife' }])).toMatch(
-      /knife/,
-    );
     // Both watches and the backpack, the first watch's index going stale as it's removed.
     expect(sellItems(p, items, [watch(0), watch(1), backpack])).toBeNull();
     expect(p.gear.backpack).toBeNull();

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { loadItems } from '../content';
 import { scopeEyeDistance } from '../hud/optic';
 import { gunKey, gunModel, knifeModel } from './gun-model';
+import { KNIFE_MODEL } from './player-models';
 
 const items = loadItems();
 const rifle = (attachments: Partial<Record<'optic' | 'muzzle' | 'magazine' | 'stock', string>>) =>
@@ -144,11 +145,9 @@ describe('gun models', () => {
     expect(gunModel({ ...rifle({}), item: 'as-val' }, items).suppressed).toBe(true);
   });
 
-  it('draws the knife from its item', () => {
-    const def = items.get('knife')!;
-    const model = def.type === 'melee' ? def.model : null;
-    const k = knifeModel(items, 'knife');
-    expect(k.shapes).toHaveLength(model!.parts.length);
-    expect(k.grip).toEqual(model!.grip);
+  it('draws the knife from its model', () => {
+    const k = knifeModel();
+    expect(k.shapes).toHaveLength(KNIFE_MODEL.parts.length);
+    expect(k.grip).toEqual(KNIFE_MODEL.grip);
   });
 });

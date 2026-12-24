@@ -46,6 +46,7 @@ describe('raid checkpoints', () => {
     // nothing in the state has gone to NaN (JSON writes that as null).
     expect(Math.hypot(at('a').x - was.x, at('a').z - was.z)).toBeGreaterThan(1);
     for (const p of SCENARIO_PLAYERS) {
+      expect(at(p).gear).not.toHaveProperty('knife');
       const gun = at(p).gear.primary1!;
       expect(gun.item).toBe('rifle');
       if ((gun.mag ?? 0) > 0) expect(gun.loaded).toBe('round');

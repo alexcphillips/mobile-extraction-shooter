@@ -81,13 +81,13 @@ export function groundById(state: SimState, id: number): GroundItem | undefined 
 }
 
 /**
- * How an item lies on the ground: guns, knives and magazines on their side (turned about
+ * How an item lies on the ground: guns and magazines on their side (turned about
  * z), body armor, rigs and backpacks on their back (turned about x), the rest as modeled.
  * The renderer lays them down the same way.
  */
 export function layDown(def: ItemDef): 'side' | 'back' | null {
   const long = def.type === 'attachment' && def.slot === 'magazine';
-  if (def.type === 'weapon' || def.type === 'melee' || long) return 'side';
+  if (def.type === 'weapon' || long) return 'side';
   if ((def.type === 'armor' && def.slot === 'body') || def.type === 'container') return 'back';
   return null;
 }

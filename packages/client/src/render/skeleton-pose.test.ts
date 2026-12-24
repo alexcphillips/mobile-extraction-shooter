@@ -34,6 +34,7 @@ import {
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { wristOnKnife } from './knife-hold';
+import { KNIFE_MODEL } from './player-models';
 import { loadBody, loadClips, loadItems, loadSkeleton } from '../content';
 import { headTable } from './head-table';
 import { stanceZones } from './stance-zones';
@@ -200,11 +201,10 @@ describe('skeleton', () => {
 
     // Arms with a knife or empty hands, for each layer worn (CH-3c): shoulder, elbow and
     // wrist of its pose. FIT_ZONES=1 prints the table for sim/hit-zones.ts.
-    const knifeGrip = (loadItems().get('knife')!.model as { grip: [number, number, number] }).grip;
     const posesFor: Record<'knife' | 'none', (layer: Layer) => Pose> = {
       knife: (layer) => {
         const pose = new Pose(skeleton);
-        holdKnife(pose, knifeGrip, -1, layer);
+        holdKnife(pose, KNIFE_MODEL.grip, -1, layer);
         return pose;
       },
       none: (layer) => {

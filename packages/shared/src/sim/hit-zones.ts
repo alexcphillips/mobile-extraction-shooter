@@ -30,6 +30,7 @@ import {
   VISOR_SHELLS,
 } from './zone-table';
 import { MOVEMENT } from './movement';
+import { heldWeapon } from './gear';
 import type { WeaponState } from './weapons';
 import type { MedUse } from './meds';
 import type { Character, EntityId, SimState } from './state';
@@ -218,12 +219,11 @@ export const HIT_CAPSULES: readonly HitCapsule[] = BY_HOLD.none.bare;
 
 /**
  * How a character holds its hands, from its hand slot alone: the sidearm slot only takes
- * pistols and the primaries never do; an empty slot, or the knife slot with no knife, is
- * empty hands.
+ * pistols and the primaries never do; an empty slot is empty hands.
  */
 export function holdOf(c: Character): Hold {
   const g = c.gear;
-  if (g.hand === 'knife') return g.knife ? 'knife' : 'none';
+  if (g.hand === 'knife') return 'knife';
   if (!g[g.hand]) return 'none';
   return g.hand === 'sidearm' ? 'pistol' : 'rifle';
 }
@@ -264,7 +264,7 @@ export function characterCapsules(c: Character): readonly HitCapsule[] {
     }
   } else {
     // In a reload or a magazine check, the arms are where the gun action puts them (CH-6a).
-    const w = c.gear[c.gear.hand] as WeaponState | null;
+    const w = heldWeapon(c);
     const item = w?.item ?? '';
     const kind = w ? gunAction(w) : null;
     if (!kind || !actionArms(item, hold, layer, kind, actionShare, c.pitch, JOINTS))
@@ -610,7 +610,13 @@ export function raycastCharacters(
  * side, where a shot would reach them before it reached the wall. Such a point is cut off
  * from the column's middle at its own height by something solid (glass and doors too).
  */
-function throughWall(world: CollisionWorld, c: Character, x: number, y: number, z: number): boolean {
+function throughWall(
+  world: CollisionWorld,
+  c: Character,
+  x: number,
+  y: number,
+  z: number,
+): boolean {
   const M = MOVEMENT;
   const sx = x - c.x;
   const sz = z - c.z;

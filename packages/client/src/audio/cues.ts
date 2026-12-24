@@ -9,7 +9,6 @@ import {
   heldWeapon,
   itemDef,
   itemSounds,
-  meleeDef,
   statAt,
   weaponDef,
   type Character,
@@ -156,12 +155,8 @@ export class SoundCues {
       }
       case 'swing': {
         const swinger = entityById(sim, e.by);
-        const knife = swinger?.gear.knife;
-        if (knife) {
-          const id = meleeDef(this.items, knife.item).sounds.swing;
-          if (own) this.sound.play(id);
-          else if (swinger) this.at(id, swinger.x, swinger.y + CHEST, swinger.z);
-        }
+        if (own) this.sound.play(S.knifeSwing);
+        else if (swinger) this.at(S.knifeSwing, swinger.x, swinger.y + CHEST, swinger.z);
         if (e.hit === 'world') this.at(S.impactWorld, e.x, e.y, e.z, undefined, 0.6);
         else if (e.hit === 'character' && e.target !== player.id)
           this.at(S.impactFlesh, e.x, e.y, e.z);
