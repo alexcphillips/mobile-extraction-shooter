@@ -89,6 +89,14 @@ Every page except the main menu and the raid: back icon button on the left; the 
 ### Body
 Panels side by side on PC; on touch the same panels, narrower, with heads no taller than 30px so the content gets the height.
 
+### Vendor shop
+What you can buy now comes first; everything else is one tap away. The page is a narrow rail of vendors and one panel, so the goods get the width.
+- **The rail switches vendors** and does nothing else: marks with names on a PC, marks alone on a phone, a dot for quests ready or new.
+- **One line over the panel**: the Shop and Quests tabs, then the vendor's level and what the next one still needs. Tapping the level opens who the vendor is and the progress bars; the shop itself carries neither.
+- **One card per item, not per offer.** An item sold for cash and by barter is one card, its price with the barter mark beside it; the details ask which way to pay. A card's barter stays on one line, and the details list what it takes in full.
+- **Goods sit on shelves by kind**, the same kinds as the chips; small shelves share a row. Sorting by price or name drops the shelves for one list.
+- **Later levels are folded**, a line a level saying how many items it opens. Unfolded, they show as locked cards that still open; a search unfolds what it finds.
+
 ### Raid results
 The one screen with no top bar: a bar with how the raid ended (in gain or danger), the map, where or why, and how long. Under it, the totals on the left and the items panel on the right, Continue under them; it fits a phone held sideways without the page scrolling.
 - **One big number**, the found-in-raid value you came out with, at `--fs-display`; kills and XP beside each other at `--fs-hero`. Each opens its list in a Modal; a list with nothing in it has its button disabled.
@@ -114,7 +122,7 @@ Each piece is a component in [ui/kit/](../packages/client/src/ui/kit/) with its 
 Panel fill, hairline border. A head (section label left, meta right in muted with values in text), a body that scrolls, an optional foot holding its actions, the main one on the right.
 
 ### Tab bar
-Uppercase labels; the active tab in text color with an accent underline, the rest muted. A count of new things rides on a tab as a new badge.
+Uppercase labels; the active tab in text color with an accent underline, the rest muted. A count of new things rides on a tab as a new badge; a page with more to say there (quests ready to hand in) gives the tab its own.
 
 ### Chip row
 Filters in sentence case. Active chip: accent border and text on a faint accent fill. A row that overflows scrolls sideways and shows a fade at the edge it scrolls toward.

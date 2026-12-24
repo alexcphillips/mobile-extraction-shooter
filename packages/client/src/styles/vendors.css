@@ -169,13 +169,22 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* A barter's items in place of a price, in the barter color; dimmed when short. */
+/* A card's foot: the price, or on one line what a barter takes, in the barter color. */
+.vendors-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
 .vendors-barter-price {
+  min-width: 0;
+  overflow: hidden;
   color: var(--barter);
-  font-size: var(--fs-tag);
+  font-size: var(--fs-meta);
   font-weight: 600;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .vendors-barter-price.is-short {
@@ -189,6 +198,15 @@
   margin: 0 0 8px;
   padding: 0;
   list-style: none;
+}
+
+/* Roomier cards on a PC's shop. */
+.trader-body {
+  --card-min: 150px;
+}
+
+.trader-body .vendors-grid {
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
 }
 
 .vendors-grid .ui-card {
@@ -266,8 +284,10 @@
 .vendors-barter {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  flex-basis: 100%;
+  gap: 4px 12px;
+  flex: 1 1 0;
+  min-width: 160px;
+  align-self: center;
 }
 
 .vendors-offer-ll {
@@ -296,6 +316,11 @@
 .vendors-qty b {
   min-width: 34px;
   text-align: center;
+}
+
+/* Cash or barter, on the left of the details' foot. */
+.vendors-ways {
+  margin-right: auto;
 }
 
 .vendors-locked-note {
@@ -468,7 +493,7 @@
   gap: 4px 8px;
 }
 
-.trader-tile-blurb {
+.trader-tile-sells {
   display: -webkit-box;
   overflow: hidden;
   color: var(--muted);
@@ -477,7 +502,7 @@
   -webkit-line-clamp: 3;
 }
 
-/* What it waits on: shown on phones too, where blurbs are hidden. */
+/* What it waits on: the quests to finish first. */
 .trader-tile-wait {
   color: var(--muted);
   font-size: var(--fs-meta);
@@ -511,7 +536,7 @@
   font-size: var(--fs-meta);
 }
 
-/* A trader's page: its standing and tabs down the side, the tab beside them. */
+/* A trader's page: the traders down a narrow rail, the open one's panel beside it. */
 .trader-layout {
   display: flex;
   flex: 1;
@@ -519,54 +544,179 @@
   min-height: 0;
 }
 
-.trader-side {
+.trader-rail {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 76px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.raid .trader-rail button {
   position: relative;
   display: flex;
   flex: none;
   flex-direction: column;
-  gap: 10px;
-  width: clamp(190px, 21vw, 280px);
-  box-sizing: border-box;
-  padding: 12px;
-  overflow-y: auto;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--vendor);
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--vendor) 14%, var(--panel)),
-    var(--panel) 40%
-  );
-  scrollbar-width: thin;
-}
-
-.trader-id {
-  display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 4px 2px;
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
 }
 
-.trader-id-text {
+.raid .trader-rail button.on {
+  background: color-mix(in srgb, var(--vendor) 18%, var(--panel));
+  box-shadow: inset 3px 0 0 var(--vendor);
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .raid .trader-rail button:not(:disabled, .on):hover {
+    background: var(--raised);
+    color: var(--text);
+  }
+}
+
+.trader-rail-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Over the shop and the quests: their tabs, and the level in a line at the far end. */
+.trader-strip {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
+  flex: none;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
 }
 
-.trader-ll {
+.trader-strip .ui-tabs {
+  border-bottom: 0;
+}
+
+.trader-strip .trader-pill {
+  margin-left: 6px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.raid button.trader-level {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
   color: var(--muted);
   font-size: var(--fs-meta);
 }
 
-.trader-ll b {
+.trader-level b {
+  flex: none;
   color: var(--text);
-  letter-spacing: 0.08em;
 }
 
-.trader-blurb {
+.trader-level svg {
+  flex: none;
+}
+
+.trader-level-next {
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The level's modal: who the trader is, then the bars. */
+.trader-about {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trader-about p {
   margin: 0;
   color: var(--text-soft);
+}
+
+.trader-about .trader-about-how {
+  color: var(--muted);
   font-size: var(--fs-meta);
-  font-style: italic;
+}
+
+/* The shop: shelves as wide as their goods (--n cards of --card), so small ones share a row. */
+.trader-shelves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+
+.trader-shelves > section {
+  width: calc(var(--n) * var(--card) + (var(--n) - 1) * 6px);
+  max-width: 100%;
+}
+
+.trader-body .trader-shelves .vendors-grid {
+  grid-template-columns: repeat(auto-fill, var(--card));
+}
+
+/* A heading a shelf, and a line for each level still to open. */
+.trader-shelf {
+  margin: 4px 0 6px;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.trader-terms {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.raid button.trader-later {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  margin-bottom: 6px;
+  padding: 0 12px;
+  border-color: var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  opacity: 1;
+}
+
+.trader-later b {
+  color: var(--text-soft);
+}
+
+.trader-later svg:last-child {
+  margin-left: auto;
+}
+
+.trader-later[aria-expanded='true'] svg:last-child {
+  transform: rotate(90deg);
 }
 
 .trader-standing {
@@ -598,86 +748,10 @@
   font-size: var(--fs-label);
 }
 
-.trader-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-/* Shop and Quests: big tabs, the one open lit in the trader's color. */
-.trader-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.raid .trader-tabs button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 0 12px;
-  font-size: var(--fs-body);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-align: left;
-  text-transform: uppercase;
-}
-
-.raid .trader-tabs button.on {
-  border-color: var(--vendor);
-  background: color-mix(in srgb, var(--vendor) 22%, var(--raised));
-  box-shadow: inset 3px 0 0 var(--vendor);
-}
-
-.trader-tab-icon {
-  color: color-mix(in srgb, var(--vendor) 70%, #fff);
-  font-size: var(--fs-meta);
-}
-
-.trader-tabs .trader-pill:first-of-type {
-  margin-left: auto;
-}
-
-/* The other traders, to switch to without going back. */
-.trader-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-}
-
-.raid .trader-switch button {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 36px;
-  padding: 0;
-  border-color: transparent;
-  background: none;
-  opacity: 0.6;
-}
-
-.raid .trader-switch button.on {
-  border-color: var(--vendor);
-  background: color-mix(in srgb, var(--vendor) 22%, transparent);
-  opacity: 1;
-}
-
-@media (hover: hover) {
-  .raid .trader-switch button:not(:disabled):hover {
-    background: color-mix(in srgb, var(--vendor) 18%, transparent);
-    opacity: 1;
-  }
-}
-
 .trader-dot {
   position: absolute;
-  top: 1px;
-  right: 1px;
+  top: 5px;
+  right: calc(50% - 18px);
   width: 8px;
   height: 8px;
   border: 1px solid var(--well);
@@ -698,11 +772,16 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--vendor);
+  background: var(--panel);
+}
+
+.trader-body {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 0 10px 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--panel);
   scrollbar-width: thin;
   animation: trader-tab-in 0.2s ease-out;
 }
@@ -712,14 +791,6 @@
     opacity: 0;
     transform: translateX(8px);
   }
-}
-
-.trader-empty {
-  margin: auto;
-}
-
-.raid .traders .ui-tools button.active .quests-tab-count {
-  color: var(--accent-ink);
 }
 
 /* A phone held sideways: the cards in one row that scrolls, the side panel tighter. */
@@ -746,55 +817,31 @@
     letter-spacing: 0.03em;
   }
 
-  .trader-side {
-    gap: 8px;
-    width: 180px;
-    padding: 8px;
+  .trader-layout {
+    gap: 6px;
   }
 
-  .trader-side .trader-emblem {
-    --size: 40px;
+  /* The marks alone: the open one's name is in the top bar. */
+  .trader-rail {
+    width: 48px;
   }
 
-  .trader-side .trader-emblem.small {
-    --size: 24px;
+  .raid .trader-rail button {
+    min-height: 44px;
   }
 
-  .trader-standing .vendors-bar {
-    grid-template-columns: 38px 1fr auto;
-    gap: 4px;
-  }
-
-  .trader-blurb,
-  .trader-tags {
+  .trader-rail-name {
     display: none;
   }
 
-  .raid .trader-tabs button {
-    min-height: 38px;
-    padding: 0 8px;
-    font-size: var(--fs-body);
-  }
-
-  .trader-tabs .trader-pill {
-    padding: 0 5px;
-    font-size: var(--fs-tag);
-  }
-
-  .raid .trader-switch button {
-    width: 28px;
-    height: 30px;
-  }
-
-  .trader-switch {
-    gap: 3px;
-    padding-top: 6px;
+  .trader-body {
+    --card-min: 118px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .trader-hub > li,
-  .trader-main {
+  .trader-body {
     animation: none;
   }
 

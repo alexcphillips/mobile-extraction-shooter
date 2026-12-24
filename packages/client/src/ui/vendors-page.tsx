@@ -7,7 +7,6 @@ import {
   itemSize,
   newStashItem,
   nextRestock,
-  offerLevel,
   standingOf,
   vendorKnown,
   vendorLevel,
@@ -17,37 +16,59 @@ import {
   type ProfileResponse,
   type QuestDef,
   type VendorDef,
-  type VendorOffer,
   type VendorStanding,
 } from '@mes/shared';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { itemPortrait } from '../render/item-portrait';
 import { ItemDetails, type PlayerView } from './item-details';
 import { ROMAN } from './kit/parts';
-import { Button, Empty, ItemCard, Money, Tools, TopBar, type PageBar } from './kit';
+import {
+  Button,
+  ChipRow,
+  Empty,
+  Icon,
+  ItemCard,
+  Modal,
+  Money,
+  TabBar,
+  Tools,
+  TopBar,
+  type PageBar,
+} from './kit';
 import { formatMoney } from './money';
 import { TraderQuests, vendorQuestCounts } from './quests-page';
 import { colorOf } from './raid-screen';
-import { CATEGORIES, searcher, type Category } from './stash-search';
+import {
+  clusterOf,
+  goodsOf,
+  mainOffer,
+  sellsLine,
+  shelfOf,
+  shelve,
+  type Good,
+} from './shop-shelves';
+import { searcher } from './stash-search';
 
 /*
- * The vendors page between raids (session 13b; reworked 2026-11-06 after Tarkov's traders;
- * reworked again 2026-11-10, the user's call, as Tarkov's unified trader screen). It opens
- * on the hub: a card for each vendor, in its color, with its level, the progress to the
- * next and its quests ready to hand in or new. A vendor opens on its own page, with its
- * standing down the side, a Shop and a Quests tab, and the other vendors to switch to.
- * Shop: its offers as cards, with category chips, a search and a sort; offers above its
- * level show locked, and a tap opens the item's details with how many to buy. Stock is
- * unlimited; selling is done from the stash page.
+ * The vendors page between raids. It opens on the hub: a card for each vendor, in its color,
+ * with its level, the progress to the next and its quests ready to hand in or new. A vendor
+ * opens on its own page (docs/ui.md, Vendor shop): the vendors down a narrow rail, then one
+ * panel with its Shop and Quests tabs and, in a line, what its next level takes. The shop
+ * shows what can be bought now, on shelves by kind, a card per item whichever ways it's paid
+ * for; what later levels open is folded under it, a line a level. A tap opens the item's
+ * details, with how to pay and how many. Stock is unlimited; selling is done from the stash.
  */
 
-type Sort = 'level' | 'cheap' | 'dear' | 'name';
+type Sort = 'kind' | 'cheap' | 'dear' | 'name';
 const SORTS: readonly [Sort, string][] = [
-  ['level', 'Level'],
+  ['kind', 'Kind'],
   ['cheap', 'Price ↑'],
   ['dear', 'Price ↓'],
   ['name', 'Name'],
 ];
+
+/** The gap between cards, as .vendors-grid has it, in px. */
+const CARD_GAP = 6;
 
 type Tab = 'shop' | 'quests';
 
@@ -96,6 +117,8 @@ export function VendorsPage({
   const [opening, setOpening] = useState(start ?? null);
   const [within, setWithin] = useState(filter ?? null);
   const [tab, setTab] = useState<Tab>('shop');
+  // The open vendor's About: who they are and the next level in full.
+  const [about, setAbout] = useState(false);
   // The time, for a rotating vendor's stock and its countdown.
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -104,13 +127,14 @@ export function VendorsPage({
   }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.code !== 'Escape') return;
+      // About closes itself.
+      if (e.code !== 'Escape' || about) return;
       if (open) setOpen(null);
       else onBack();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onBack, open]);
+  }, [onBack, open, about]);
   const profile = me.profile;
   const counts = (v: VendorDef) => vendorQuestCounts(quests, profile, v.id);
   // A vendor opens on its quests when one is ready to hand in, else on its shop.
@@ -139,24 +163,25 @@ export function VendorsPage({
               <section key={v.id} className="vendors-within-vendor">
                 <h3>{v.name}</h3>
                 <ul className="vendors-grid">
-                  {v.sells.map((o, i) =>
-                    ids.has(o.item) ? (
-                      <OfferCard
-                        key={i}
-                        items={items}
-                        vendor={v}
-                        offer={o}
-                        item={newStashItem(items, o)}
-                        level={lvl}
-                        profile={profile}
-                        onClick={() => {
-                          setOpening({ vendor: v.id, offer: i });
-                          setTab('shop');
-                          setOpen(v.id);
-                        }}
-                      />
-                    ) : null,
-                  )}
+                  {goodsOf(
+                    v,
+                    v.sells.flatMap((o, i) => (ids.has(o.item) ? [i] : [])),
+                  ).map((g) => (
+                    <GoodCard
+                      key={mainOffer(g)}
+                      items={items}
+                      vendor={v}
+                      good={g}
+                      item={newStashItem(items, v.sells[mainOffer(g)]!)}
+                      level={lvl}
+                      profile={profile}
+                      onClick={() => {
+                        setOpening({ vendor: v.id, offer: mainOffer(g) });
+                        setTab('shop');
+                        setOpen(v.id);
+                      }}
+                    />
+                  ))}
                 </ul>
               </section>
             );
@@ -179,6 +204,7 @@ export function VendorsPage({
               <TraderTile
                 key={v.id}
                 vendor={v}
+                sells={sellsLine(items, v)}
                 index={i}
                 standing={standingOf(profile, v.id)}
                 counts={counts(v)}
@@ -194,8 +220,7 @@ export function VendorsPage({
   }
 
   const level = vendorLevel(vendor, standingOf(profile, vendor.id));
-  const mine = counts(vendor);
-  const restock = nextRestock(vendor, now);
+  const standing = standingOf(profile, vendor.id);
   return (
     <div className="raid stash vendors traders" role="dialog" aria-label={vendor.name}>
       <TopBar
@@ -207,118 +232,124 @@ export function VendorsPage({
       />
       {notice && <p className="menu-notice">{notice}</p>}
       <div className="trader-layout" style={{ ['--vendor' as string]: colorOf2(vendor) }}>
-        <aside className="trader-side">
-          <div className="trader-id">
-            <Emblem vendor={vendor} />
-            <div className="trader-id-text">
-              <span className="trader-ll">
-                Level <b>{ROMAN[level]}</b>
-              </span>
-            </div>
-          </div>
-          {vendor.blurb && <p className="trader-blurb">{vendor.blurb}</p>}
-          <Standing vendor={vendor} standing={standingOf(profile, vendor.id)} level={level} />
-          {((vendor.markup && vendor.markup > 1) || restock !== null) && (
-            <div className="trader-tags">
-              {vendor.markup && vendor.markup > 1 && (
-                <span className="vendors-tag">Prices ×{vendor.markup}</span>
-              )}
-              {restock !== null && (
-                <span className="vendors-tag">New stock in {duration(restock - now)}</span>
-              )}
-            </div>
-          )}
-          <div className="trader-tabs" role="tablist" aria-label={vendor.name}>
-            <button
-              role="tab"
-              aria-selected={tab === 'shop'}
-              className={tab === 'shop' ? 'on' : undefined}
-              onClick={() => setTab('shop')}
-            >
-              <span className="trader-tab-icon" aria-hidden>
-                ◆
-              </span>
-              Shop
-            </button>
-            <button
-              role="tab"
-              aria-selected={tab === 'quests'}
-              className={tab === 'quests' ? 'on' : undefined}
-              onClick={() => setTab('quests')}
-            >
-              <span className="trader-tab-icon" aria-hidden>
-                ✦
-              </span>
-              Quests
-              <QuestPills counts={mine} />
-            </button>
-          </div>
-          <nav className="trader-switch" aria-label="Other vendors">
-            {vendors.map((v) => {
-              if (!known(v))
-                return (
-                  <button
-                    key={v.id}
-                    disabled
-                    style={{ ['--vendor' as string]: 'var(--dim)' }}
-                    aria-label="Unknown vendor"
-                    title="Unknown vendor"
-                  >
-                    <span className="trader-emblem small unknown" aria-hidden>
-                      <span>?</span>
-                    </span>
-                  </button>
-                );
-              const c = counts(v);
+        <nav className="trader-rail" aria-label="Vendors">
+          {vendors.map((v) => {
+            if (!known(v))
               return (
                 <button
                   key={v.id}
-                  className={v.id === vendor.id ? 'on' : undefined}
-                  style={{ ['--vendor' as string]: colorOf2(v) }}
-                  aria-current={v.id === vendor.id}
-                  aria-label={v.name}
-                  title={v.name}
-                  onClick={() => show(v)}
+                  disabled
+                  style={{ ['--vendor' as string]: 'var(--dim)' }}
+                  aria-label="Unknown vendor"
+                  title="Unknown vendor"
                 >
-                  <Emblem vendor={v} small />
-                  {c.ready ? (
-                    <span className="trader-dot ready" />
-                  ) : c.fresh ? (
-                    <span className="trader-dot new" />
-                  ) : null}
+                  <span className="trader-emblem small unknown" aria-hidden>
+                    <span>?</span>
+                  </span>
+                  <span className="trader-rail-name">Unknown</span>
                 </button>
               );
-            })}
-          </nav>
-        </aside>
-        <section className="trader-main" key={`${vendor.id}:${tab}`}>
-          {tab === 'shop' ? (
-            <TraderShop
-              vendor={vendor}
-              items={items}
-              quests={quests}
-              profile={profile}
-              level={level}
-              now={now}
-              start={opening?.vendor === vendor.id ? opening.offer : undefined}
-              player={player}
-              onBuy={(offer, times) => onBuy(vendor, offer, times)}
+            const c = counts(v);
+            return (
+              <button
+                key={v.id}
+                className={v.id === vendor.id ? 'on' : undefined}
+                style={{ ['--vendor' as string]: colorOf2(v) }}
+                aria-current={v.id === vendor.id}
+                aria-label={`${v.name}${c.ready ? `, ${c.ready} quests ready` : ''}${c.fresh ? `, ${c.fresh} new quests` : ''}`}
+                title={v.name}
+                onClick={() => show(v)}
+              >
+                <Emblem vendor={v} small />
+                <span className="trader-rail-name">{v.name}</span>
+                {c.ready ? (
+                  <span className="trader-dot ready" />
+                ) : c.fresh ? (
+                  <span className="trader-dot new" />
+                ) : null}
+              </button>
+            );
+          })}
+        </nav>
+        <section className="trader-main">
+          <div className="trader-strip">
+            <TabBar
+              tabs={[
+                { id: 'shop', label: 'Shop' },
+                { id: 'quests', label: 'Quests', badge: <QuestPills counts={counts(vendor)} /> },
+              ]}
+              value={tab}
+              onChange={(id) => setTab(id as Tab)}
             />
-          ) : (
-            <TraderQuests
-              vendor={vendor}
-              quests={quests}
-              items={items}
-              me={me}
-              onAccept={onAccept}
-              onHandOver={onHandOver}
-              onComplete={onComplete}
-            />
-          )}
+            <button
+              className="trader-level"
+              aria-label={`${vendor.name}, level ${level}: about`}
+              onClick={() => setAbout(true)}
+            >
+              <b>Level {ROMAN[level]}</b>
+              <span className="trader-level-next">{nextLevelLine(vendor, standing, level)}</span>
+              <Icon name="chevron" size={14} />
+            </button>
+          </div>
+          <div className="trader-body" key={`${vendor.id}:${tab}`}>
+            {tab === 'shop' ? (
+              <TraderShop
+                vendor={vendor}
+                items={items}
+                quests={quests}
+                profile={profile}
+                level={level}
+                now={now}
+                start={opening?.vendor === vendor.id ? opening.offer : undefined}
+                player={player}
+                onBuy={(offer, times) => onBuy(vendor, offer, times)}
+              />
+            ) : (
+              <TraderQuests
+                vendor={vendor}
+                quests={quests}
+                items={items}
+                me={me}
+                onAccept={onAccept}
+                onHandOver={onHandOver}
+                onComplete={onComplete}
+              />
+            )}
+          </div>
         </section>
       </div>
+      {about && (
+        <Modal
+          title={`${vendor.name} · Level ${ROMAN[level]}`}
+          onCancel={() => setAbout(false)}
+          actions={<Button onClick={() => setAbout(false)}>Close</Button>}
+        >
+          <div className="trader-about" style={{ ['--vendor' as string]: colorOf2(vendor) }}>
+            {vendor.blurb && <p>{vendor.blurb}</p>}
+            <Standing vendor={vendor} standing={standing} level={level} />
+            {level < VENDOR_LEVELS && (
+              <p className="trader-about-how">
+                Rep comes from their quests, spending from what you buy here.
+              </p>
+            )}
+          </div>
+        </Modal>
+      )}
     </div>
   );
+}
+
+/** What the next level still takes, in a line: "Level II needs 0.10 rep and $12.5K spent". */
+function nextLevelLine(vendor: VendorDef, standing: VendorStanding, level: number): string {
+  const next = level < VENDOR_LEVELS ? vendor.levels[level - 1]! : null;
+  if (!next) return 'Top level';
+  const rep = next.rep - standing.rep;
+  const spend = next.spent - standing.spent;
+  const left = [
+    rep > 0.004 && `${rep.toFixed(2)} rep`,
+    spend > 0 && `${formatMoney(spend, { compact: true })} spent`,
+  ].filter(Boolean);
+  return `Level ${ROMAN[level + 1]} needs ${left.join(' and ')}`;
 }
 
 /** A vendor's color, or the amber the screens use. */
@@ -399,16 +430,19 @@ function UnknownTile({ index, hint }: { index: number; hint: string }): ReactNod
 
 /**
  * A vendor on the hub, progress first (UI-6): its mark and name, its level and quest
- * pills, then what the next level still needs as the two bars the side panel shows.
+ * pills, what it sells, then what the next level still needs as the two bars About shows.
  */
 function TraderTile({
   vendor,
+  sells,
   index,
   standing,
   counts,
   onClick,
 }: {
   vendor: VendorDef;
+  /** What it sells, in a few words. */
+  sells: string;
   index: number;
   standing: VendorStanding;
   counts: { ready: number; fresh: number; active: number };
@@ -433,7 +467,7 @@ function TraderTile({
           </span>
           <QuestPills counts={counts} />
         </span>
-        {vendor.blurb && <span className="trader-tile-blurb">{vendor.blurb}</span>}
+        <span className="trader-tile-sells">{sells}</span>
         <Standing vendor={vendor} standing={standing} level={level} />
         {counts.active > 0 && (
           <span className="trader-tile-sub">
@@ -477,7 +511,7 @@ function Standing({
   );
 }
 
-/** A vendor's Shop tab: search, kinds, sort and locked over its offers as cards. */
+/** A vendor's Shop tab: what it sells you now on shelves, then each later level, folded. */
 function TraderShop({
   vendor,
   items,
@@ -500,90 +534,185 @@ function TraderShop({
   player?: PlayerView | undefined;
   onBuy: (offer: number, times: number) => Promise<void>;
 }): ReactNode {
+  // The offer whose details are open.
   const [inspecting, setInspecting] = useState<number | null>(start ?? null);
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<Category>('all');
-  const [sort, setSort] = useState<Sort>('level');
-  const [locked, setLocked] = useState(true);
+  const [kind, setKind] = useState('all');
+  const [sort, setSort] = useState<Sort>('kind');
+  // The later levels unfolded.
+  const [unfolded, setUnfolded] = useState<ReadonlySet<number>>(new Set());
   // Each offer as the item it buys, to draw and search (made once per vendor).
-  const goods = useMemo(() => vendor.sells.map((o) => newStashItem(items, o)), [vendor, items]);
-  // Only the kinds this vendor sells (locked offers too, so chips don't come and go with
-  // level), and none at all when there's only one kind to pick.
-  const kinds = useMemo(() => {
-    const types = new Set<string>(vendor.sells.map((o) => itemDef(items, o.item).type));
-    const sold = CATEGORIES.filter(
-      (c) => !c.types.length || c.types.some((t: string) => types.has(t)),
-    );
-    return sold.length > 2 ? sold : null;
-  }, [vendor, items]);
-  const hit = searcher(items, query, kinds ? category : 'all');
-  const name = (i: number): string => itemDef(items, vendor.sells[i]!.item).name;
-  const offers = vendorStock(vendor, now)
-    .filter((i) => (locked || offerLevel(vendor.sells[i]!) <= level) && (!hit || hit(goods[i]!)))
+  const wares = useMemo(() => vendor.sells.map((o) => newStashItem(items, o)), [vendor, items]);
+  // Every kind it sells, from locked and rotated-out offers too, so chips don't come and go.
+  const kinds = useMemo(
+    () => shelve(items, goodsOf(vendor, [...vendor.sells.keys()])).map((s) => s.shelf),
+    [vendor, items],
+  );
+  const hit = searcher(items, query);
+  const def = (g: Good) => itemDef(items, g.item);
+  const price = (g: Good): number => buyPrice(items, vendor.sells[mainOffer(g)]!, vendor);
+  const cluster = (g: Good): string => clusterOf(def(g));
+  const goods = goodsOf(vendor, vendorStock(vendor, now))
+    .filter(
+      (g) => (kind === 'all' || shelfOf(def(g)).id === kind) && (!hit || hit(wares[mainOffer(g)]!)),
+    )
     .sort((a, b) => {
-      const [oa, ob] = [vendor.sells[a]!, vendor.sells[b]!];
-      if (sort === 'name') return name(a).localeCompare(name(b));
-      if (sort === 'level') return offerLevel(oa) - offerLevel(ob) || a - b;
-      const d = buyPrice(items, oa, vendor) - buyPrice(items, ob, vendor);
-      return sort === 'cheap' ? d : -d;
+      if (sort === 'name') return def(a).name.localeCompare(def(b).name);
+      // On a shelf, a class of guns or a caliber's rounds stay together, lowest level first.
+      if (sort === 'kind') return cluster(a).localeCompare(cluster(b)) || a.level - b.level;
+      return sort === 'cheap' ? price(a) - price(b) : price(b) - price(a);
     });
+  // The shelves in the vendor's own order, whatever the sort left first.
+  const order = new Map(kinds.map((k, i) => [k.id, i]));
+  const open = goods.filter((g) => g.level <= level);
+  const shelves = shelve(items, open).sort(
+    (a, b) => order.get(a.shelf.id)! - order.get(b.shelf.id)!,
+  );
+  const later = Array.from({ length: VENDOR_LEVELS - level }, (_, i) => level + 1 + i)
+    .map((lvl) => ({
+      lvl,
+      goods: shelve(
+        items,
+        goods.filter((g) => g.level === lvl),
+      )
+        .sort((a, b) => order.get(a.shelf.id)! - order.get(b.shelf.id)!)
+        .flatMap((s) => s.goods),
+    }))
+    .filter((l) => l.goods.length);
+  const grid = (list: readonly Good[]): ReactNode => (
+    <ul className="vendors-grid">
+      {list.map((g) => (
+        <GoodCard
+          key={mainOffer(g)}
+          items={items}
+          vendor={vendor}
+          good={g}
+          item={wares[mainOffer(g)]!}
+          level={level}
+          profile={profile}
+          onClick={() => setInspecting(mainOffer(g))}
+        />
+      ))}
+    </ul>
+  );
+  const restock = nextRestock(vendor, now);
+  const terms = [
+    restock !== null && `New stock in ${duration(restock - now)}`,
+    vendor.markup && vendor.markup > 1 && `Prices ×${vendor.markup}`,
+  ].filter(Boolean);
+  // The good whose details are open, from every offer: `start` may be out of stock by now.
+  const inspected =
+    inspecting === null
+      ? undefined
+      : goodsOf(vendor, vendorStock(vendor, now)).find(
+          (g) => g.cash === inspecting || g.barter === inspecting,
+        );
   return (
     <>
-      {/*
-       * Search, kinds, sort and locked. On touch (UI-6) search folds into an icon that opens
-       * the field across the row, and Show locked moves into the sort menu, so the chips
-       * get the row.
-       */}
       <Tools
         search={{ value: query, onChange: setQuery, label: `Search ${vendor.name}'s goods` }}
-        {...(kinds && {
+        {...(kinds.length > 1 && {
           chips: {
-            chips: kinds,
-            on: category,
-            onPick: (id: string) => setCategory(id as Category),
+            chips: [{ id: 'all', label: 'All' }, ...kinds],
+            on: kind,
+            onPick: setKind,
             label: 'Show',
           },
         })}
         sort={{ options: SORTS, value: sort, onChange: setSort }}
-        toggle={{
-          on: locked,
-          onChange: setLocked,
-          label: 'Show locked',
-          button: locked ? 'Hide locked' : 'Show locked',
-          title: "Hide what this vendor won't sell you yet",
-        }}
       />
-      <ul className="vendors-grid">
-        {offers.map((i) => (
-          <OfferCard
-            key={i}
-            items={items}
-            vendor={vendor}
-            offer={vendor.sells[i]!}
-            item={goods[i]!}
-            level={level}
-            profile={profile}
-            onClick={() => setInspecting(i)}
-          />
-        ))}
-      </ul>
-      {!offers.length && <Empty>Nothing here matches.</Empty>}
+      {terms.length > 0 && <p className="trader-terms">{terms.join(' · ')}</p>}
+      {sort === 'kind' && shelves.length > 1 ? (
+        <Shelves>
+          {shelves.map((s) => (
+            <section
+              key={s.shelf.id}
+              aria-label={s.shelf.label}
+              style={{ ['--n' as string]: s.goods.length }}
+            >
+              <h3 className="trader-shelf">{s.shelf.label}</h3>
+              {grid(s.goods)}
+            </section>
+          ))}
+        </Shelves>
+      ) : (
+        open.length > 0 && grid(sort === 'kind' ? shelves.flatMap((s) => s.goods) : open)
+      )}
+      {!goods.length ? (
+        <Empty>Nothing here matches.</Empty>
+      ) : (
+        !open.length && <Empty>Nothing for level {ROMAN[level]} right now.</Empty>
+      )}
+      {later.map(({ lvl, goods: list }) => {
+        // A search looks through every level, so what it finds shows.
+        const unfold = !!hit || unfolded.has(lvl);
+        return (
+          <section key={lvl} aria-label={`Level ${lvl}`}>
+            <button
+              className="trader-later"
+              aria-expanded={unfold}
+              disabled={!!hit}
+              onClick={() => {
+                const next = new Set(unfolded);
+                if (!next.delete(lvl)) next.add(lvl);
+                setUnfolded(next);
+              }}
+            >
+              <Icon name="lock" size={14} />
+              <b>Level {ROMAN[lvl]}</b>
+              <span>
+                {list.length} {list.length === 1 ? 'item' : 'items'}
+              </span>
+              <Icon name="chevron" size={14} />
+            </button>
+            {unfold && grid(sort === 'kind' ? list : goods.filter((g) => g.level === lvl))}
+          </section>
+        );
+      })}
       {inspecting !== null && vendor.sells[inspecting] && (
         <OfferDetails
           key={`${vendor.id}:${inspecting}`}
           items={items}
           quests={quests}
           vendor={vendor}
-          offer={vendor.sells[inspecting]}
-          item={goods[inspecting]!}
+          good={inspected ?? goodsOf(vendor, [inspecting])[0]!}
+          start={inspecting === start ? start : undefined}
           level={level}
           profile={profile}
           player={player}
-          onBuy={(times) => onBuy(inspecting, times)}
+          onBuy={onBuy}
           onClose={() => setInspecting(null)}
         />
       )}
     </>
+  );
+}
+
+/**
+ * The shelves, as wide as their goods, so small ones share a row. The cards are the size
+ * one full-width grid would give them (--card, from the row's width), so they line up.
+ */
+function Shelves({ children }: { children: ReactNode }): ReactNode {
+  const row = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const fit = (): void => {
+      const least = parseFloat(getComputedStyle(el).getPropertyValue('--card-min'));
+      const cards = Math.max(1, Math.floor((el.clientWidth + CARD_GAP) / (least + CARD_GAP)));
+      const each = (el.clientWidth - CARD_GAP * (cards - 1)) / cards;
+      // A hair under, so rounding never wraps the last card.
+      el.style.setProperty('--card', `${Math.floor(each * 100) / 100}px`);
+    };
+    fit();
+    const seen = new ResizeObserver(fit);
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, []);
+  return (
+    <div className="trader-shelves" ref={row}>
+      {children}
+    </div>
   );
 }
 
@@ -617,14 +746,15 @@ function duration(ms: number): string {
 }
 
 /**
- * An offer as the kit's item card: its picture, name and price, or a barter's items in
- * the barter color. One the player can't afford is dimmed with "short", never in danger
- * red; one above the vendor's level is locked but still opens.
+ * A good as the kit's item card: its picture, name and price. One that's only bartered
+ * shows what it takes in the price's place, on one line; one sold both ways shows the price
+ * and the barter mark. A way the player can't pay is dimmed, never in danger red; one above
+ * the vendor's level is locked but still opens.
  */
-function OfferCard({
+function GoodCard({
   items,
   vendor,
-  offer,
+  good,
   item,
   level,
   profile,
@@ -632,21 +762,25 @@ function OfferCard({
 }: {
   items: ItemDb;
   vendor: VendorDef;
-  offer: VendorOffer;
+  good: Good;
   item: Item;
   level: number;
   profile: ProfileResponse['profile'];
   onClick: () => void;
 }): ReactNode {
-  const def = itemDef(items, offer.item);
-  const need = offerLevel(offer);
-  const lock = need > level;
-  const price = buyPrice(items, offer, vendor);
-  const n = offer.count ?? 1;
-  const cost = barterCost(profile, offer);
-  const barter = cost.length > 0;
-  const barterItems = cost.map((c) => barterText(items, c.item, c.need)).join(' + ');
-  const short = barter ? cost.some((c) => c.have < c.need) : profile.money < price;
+  const def = itemDef(items, good.item);
+  const lock = good.level > level;
+  const n = vendor.sells[mainOffer(good)]!.count ?? 1;
+  const price = good.cash === null ? null : buyPrice(items, vendor.sells[good.cash]!, vendor);
+  const short = price !== null && profile.money < price;
+  const cost = good.barter === null ? [] : barterCost(profile, vendor.sells[good.barter]!);
+  const barter = cost.map((c) => barterText(items, c.item, c.need)).join(' + ');
+  const lacking = cost.some((c) => c.have < c.need);
+  const said = [
+    price !== null && `${formatMoney(price)}${short ? ', short' : ''}`,
+    barter && `barter: ${barter}${lacking ? ', short' : ''}`,
+    lock && `from level ${good.level}`,
+  ].filter(Boolean);
   return (
     <li>
       <ItemCard
@@ -654,16 +788,20 @@ function OfferCard({
         amount={n}
         rarity={colorOf(def)}
         art={itemPortrait(items, item, itemSize(items, item))}
-        locked={lock ? `Lv ${ROMAN[need]}` : undefined}
-        label={`${def.name}${n > 1 ? ` ×${n}` : ''}, ${barter ? `barter: ${barterItems}` : formatMoney(price)}${short ? ', short' : ''}${lock ? `, from level ${need}` : ''}`}
+        locked={lock ? `Lv ${ROMAN[good.level]}` : undefined}
+        label={`${def.name}${n > 1 ? ` ×${n}` : ''}, ${said.join(', ')}`}
         price={
-          barter ? (
-            <span className={`vendors-barter-price${short ? ' is-short' : ''}`}>
-              ⇄ {barterItems}
-            </span>
-          ) : (
-            <Money amount={price} short={short && !lock} />
-          )
+          <span className="vendors-price">
+            {price !== null && <Money amount={price} short={short && !lock} />}
+            {barter && (
+              <span
+                className={`vendors-barter-price${lacking ? ' is-short' : ''}`}
+                title={`Barter: ${barter}`}
+              >
+                ⇄{price === null && ` ${barter}`}
+              </span>
+            )}
+          </span>
         }
         onClick={onClick}
       />
@@ -672,15 +810,16 @@ function OfferCard({
 }
 
 /**
- * An offer's item details, as a new one of it, with how many to buy, what that costs, and
- * Buy, which asks for a second tap. Locked, it says what level is needed.
+ * A good's item details, as a new one of it, with how to pay when there are two ways, how
+ * many to buy, what that costs, and Buy, which asks for a second tap. Locked, it says what
+ * level is needed.
  */
 function OfferDetails({
   items,
   quests,
   vendor,
-  offer,
-  item,
+  good,
+  start,
   level,
   profile,
   player,
@@ -690,14 +829,25 @@ function OfferDetails({
   items: ItemDb;
   quests: readonly QuestDef[];
   vendor: VendorDef;
-  offer: VendorOffer;
-  item: Item;
+  good: Good;
+  /** The offer asked for by an item's link, picked whatever the player can pay. */
+  start?: number | undefined;
   level: number;
   profile: ProfileResponse['profile'];
   player?: PlayerView | undefined;
-  onBuy: (times: number) => Promise<void>;
+  onBuy: (offer: number, times: number) => Promise<void>;
   onClose: () => void;
 }): ReactNode {
+  // Opens on cash, unless only the barter can be paid.
+  const [index, setIndex] = useState(() => {
+    if (start !== undefined) return start;
+    if (good.cash === null || good.barter === null) return mainOffer(good);
+    const cash = profile.money >= buyPrice(items, vendor.sells[good.cash]!, vendor);
+    const goods = barterCost(profile, vendor.sells[good.barter]!).every((c) => c.have >= c.need);
+    return !cash && goods ? good.barter : good.cash;
+  });
+  const offer = vendor.sells[index]!;
+  const item = useMemo(() => newStashItem(items, offer), [items, offer]);
   const [times, setTimes] = useState(1);
   const [confirming, setConfirming] = useState(false);
   const [buying, setBuying] = useState(false);
@@ -712,7 +862,7 @@ function OfferDetails({
   const total = each * times;
   const cost = barterCost(profile, offer, times);
   const short = barter ? cost.some((c) => c.have < c.need) : money < total;
-  const need = offerLevel(offer);
+  const need = good.level;
   const set = (n: number): void => {
     setConfirming(false);
     setTimes(Math.max(1, Math.min(most, n)));
@@ -722,7 +872,7 @@ function OfferDetails({
     if (!confirming) return setConfirming(true);
     setConfirming(false);
     setBuying(true);
-    void onBuy(times).finally(() => setBuying(false));
+    void onBuy(index, times).finally(() => setBuying(false));
   };
   // What a barter takes, have / need: shown locked too, so you know what to look for.
   const barterList = barter && (
@@ -738,6 +888,29 @@ function OfferDetails({
       ))}
     </span>
   );
+  // Which way to pay, when there are two. Amounts can differ, so each says its own.
+  const amount = (i: number): string => {
+    const n = vendor.sells[i]!.count ?? 1;
+    return n > 1 ? ` ×${n}` : '';
+  };
+  const ways = good.cash !== null && good.barter !== null && (
+    <span className="vendors-ways">
+      <ChipRow
+        label="Pay with"
+        chips={[
+          { id: String(good.cash), label: `Cash${amount(good.cash)}` },
+          { id: String(good.barter), label: `Barter${amount(good.barter)}` },
+        ]}
+        on={String(index)}
+        onPick={(id) => {
+          if (buying) return;
+          setConfirming(false);
+          setTimes(1);
+          setIndex(Number(id));
+        }}
+      />
+    </span>
+  );
   return (
     <ItemDetails
       items={items}
@@ -749,6 +922,7 @@ function OfferDetails({
       actions={
         need > level ? (
           <>
+            {ways}
             {barterList}
             <span className="vendors-locked-note">
               {vendor.name} {barter ? 'trades' : 'sells'} this from level {ROMAN[need]}.
@@ -756,6 +930,7 @@ function OfferDetails({
           </>
         ) : (
           <>
+            {ways}
             {barterList}
             <span className="vendors-qty" aria-label="How many">
               <button aria-label="One fewer" disabled={times <= 1} onClick={() => set(times - 1)}>
