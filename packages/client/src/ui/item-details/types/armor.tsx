@@ -66,7 +66,7 @@ function worst(items: ItemDb): Record<Penalty, number> {
   if (w) return w;
   w = { moveSpeed: 0, aimTime: 0, hearing: 0, noise: 0, edge: 0, vignette: 0 };
   for (const d of items.values())
-    if (d.type === 'armor' || (d.type === 'container' && d.slot !== 'vault'))
+    if (d.type === 'armor' || d.type === 'container')
       for (const k of Object.keys(PENALTIES) as Penalty[])
         w[k] = Math.max(w[k], PENALTIES[k](d.type === 'armor' ? d : asArmor(d)));
   worstCache.set(items, w);

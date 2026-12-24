@@ -87,7 +87,7 @@ export interface FightHit {
   killing?: true;
   /** Meters between shooter and target, when it landed (2026-11-11). */
   distance?: number;
-  /** The shooter's gun (or knife) and the round, item ids, when known (2026-11-11). */
+  /** The shooter's gun (or KNIFE_ID) and the round, item ids, when known (2026-11-11). */
   weapon?: string;
   ammo?: string;
 }

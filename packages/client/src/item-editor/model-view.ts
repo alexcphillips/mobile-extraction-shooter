@@ -57,10 +57,13 @@ export interface ModelScene {
   wires?: readonly { a: Vec3; b: Vec3; radius: number }[];
 }
 
-/** What first person shows: a gun with attachments, or a knife. */
-export type FirstPerson =
-  | { kind: 'gun'; gun: WeaponState; db: ItemDb; optic: SightDef | null }
-  | { kind: 'knife'; id: string; db: ItemDb };
+/** What first person shows: a gun with attachments. */
+export type FirstPerson = {
+  kind: 'gun';
+  gun: WeaponState;
+  db: ItemDb;
+  optic: SightDef | null;
+};
 
 export type ViewMode = 'build' | 'hip' | 'aimed';
 
@@ -421,10 +424,9 @@ export class ModelView {
       return;
     }
     const vm = new Viewmodel();
-    if (fp.kind === 'gun') vm.setGun(fp.gun, fp.db);
-    else vm.setKnife(fp.id, fp.db);
+    vm.setGun(fp.gun, fp.db);
     this.viewmodel = vm;
-    const optic = fp.kind === 'gun' && mode === 'aimed' ? fp.optic : null;
+    const optic = mode === 'aimed' ? fp.optic : null;
     // As in the game: a scope's reticle is fitted to its lens, the scope its own model.
     this.overlay.innerHTML = optic ? reticleMarkup(optic, true) : '';
   }

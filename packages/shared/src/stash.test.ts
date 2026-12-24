@@ -142,7 +142,7 @@ describe('the stash', () => {
     expect(itemGained(items, before, p)).toBeNull();
   });
 
-  it('never drops on the ground, and keeps the knife', () => {
+  it('never drops on the ground', () => {
     const p = profile();
     const s = openStash(p);
     const drop: InventoryAction = {
@@ -158,17 +158,8 @@ describe('the stash', () => {
         to: { owner: { kind: 'ground' } },
       }),
     ).toBe(false);
-    expect(
-      applyStash(s, items, {
-        type: 'quick',
-        from: { owner: self, slot: 'knife', item: 'knife' },
-        to: stashOwner(0),
-      }),
-    ).toBe(false);
-    expect(p.gear.knife?.item).toBe('knife');
     expect(p.gear.primary1?.item).toBe('rifle');
     expect(p.gear.helmet?.item).toBe('helmet');
-    expect(countOf(p.stash[0]!, 'knife')).toBe(0);
   });
 
   it("puts what the inventory would drop into the stash, or refuses if there's no room", () => {

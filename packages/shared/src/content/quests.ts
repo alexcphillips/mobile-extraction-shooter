@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { FACTIONS, type EnemyDef } from './enemies';
 import { ContentError, type ContentFormat } from './format';
+import { KNIFE_ID } from '../sim/knife';
 import { GUN_STATS, stackSize, type ItemDb } from './items';
 import { idSchema } from './schema';
 import type { VendorDef } from './vendors';
@@ -60,7 +61,7 @@ const conditionsSchema = z.strictObject({
   map: idSchema.optional(),
   /** Where you stood for the kill (on `map`, which it needs). */
   zone: zoneRefSchema.optional(),
-  /** Killed with one of these (a gun or the knife). */
+  /** Killed with one of these: a gun's item id, or KNIFE_ID for the knife. */
   weapons: z.array(idSchema).min(1).optional(),
   /** Every one of these fitted to the gun. */
   attachments: z.array(idSchema).min(1).optional(),
@@ -408,8 +409,7 @@ export function checkQuests(
         const c = o.conditions;
         if (c?.zone && !c.map) bad(`objective "${o.id}": a zone condition needs a map`);
         for (const w of c?.weapons ?? []) {
-          const t = item(w).type;
-          if (t !== 'weapon' && t !== 'melee') bad(`"${w}" isn't a weapon`);
+          if (w !== KNIFE_ID && item(w).type !== 'weapon') bad(`"${w}" isn't a weapon`);
         }
         for (const a of c?.attachments ?? [])
           if (item(a).type !== 'attachment') bad(`"${a}" isn't an attachment`);
@@ -425,7 +425,7 @@ export function checkQuests(
           break;
         case 'handOver': {
           const t = item(o.item).type;
-          if (t === 'quest' || t === 'melee') bad(`"${o.item}" can't be handed over`);
+          if (t === 'quest') bad(`"${o.item}" can't be handed over`);
           break;
         }
         case 'eliminate':

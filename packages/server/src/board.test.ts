@@ -111,14 +111,14 @@ describe('the admin board', () => {
     // Only once: the profile has moved on.
     expect((await post(`/undo/${taken.entry!.id}`)).ok).toBe(false);
 
-    const slot = GEAR_SLOTS.find((s) => s !== 'knife' && before.gear[s])!;
+    const slot = GEAR_SLOTS.find((s) => before.gear[s])!;
     const worn = { in: slot, path: [] };
     expect((await edit({ type: 'take', at: worn, item: 'wrong' })).message).toMatch(/any more/);
     expect((await edit({ type: 'take', at: worn, item: before.gear[slot]!.item })).ok).toBe(true);
     expect((await ana.ok('GET', '/profile')).profile.gear[slot]).toBeNull();
-    expect((await edit({ type: 'take', at: { in: 'knife', path: [] }, item: 'knife' })).ok).toBe(
-      false,
-    );
+    // The knife and the vault aren't items: nothing to give.
+    for (const item of ['knife', 'small-vault'])
+      expect((await edit({ type: 'give', item, count: 1 })).ok).toBe(false);
   });
 
   it('refuses a change to a profile that has changed since', async () => {
@@ -132,7 +132,7 @@ describe('the admin board', () => {
     const given = await edit({ type: 'money', add: 100 });
     const started = await ana.ok('POST', '/raids', { raid: 'port' });
     const gear = started.profile.gear;
-    const slot = GEAR_SLOTS.find((s) => s !== 'knife' && gear[s])!;
+    const slot = GEAR_SLOTS.find((s) => gear[s])!;
     const take: Edit = { type: 'take', at: { in: slot, path: [] }, item: gear[slot]!.item };
     expect((await edit(take)).message).toMatch(/in a raid/);
     expect((await edit({ type: 'money', add: -1 })).message).toMatch(/in a raid/);

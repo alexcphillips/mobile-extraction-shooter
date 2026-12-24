@@ -101,8 +101,9 @@ describe('what the board records', () => {
         ],
       },
     });
-    const row = await env.DB.prepare("SELECT json_extract(result, '$.net.marks') AS m FROM raids")
-      .first<{ m: string }>();
+    const row = await env.DB.prepare(
+      "SELECT json_extract(result, '$.net.marks') AS m FROM raids",
+    ).first<{ m: string }>();
     expect(JSON.parse(row!.m)).toEqual([
       { at: 900, kind: 'stall', ticks: 40, amount: 12 },
       { at: 950, kind: 'pull', ticks: 9, amount: 1.23 },
@@ -200,7 +201,7 @@ describe('the Content and Economy pages', () => {
       found_out: number;
     }>();
     expect(row!.worth_in).toBeGreaterThan(0);
-    // Killed: the knife and the vault come out, nothing found.
+    // Killed: only the vault comes out, nothing found.
     expect(row!.worth_out).toBeLessThan(row!.worth_in);
     expect(row!.found_out).toBe(0);
     const m = (await get<ContentStats>('/content-stats')).maps[0]!;
@@ -237,7 +238,16 @@ describe('the Content and Economy pages', () => {
     ]);
     const m = (await get<ContentStats>('/content-stats')).maps[0]!;
     expect(m.points.filter((p) => p.from)).toEqual([
-      { x: 10, y: 0, z: 20, outcome: 'killed', seconds: 40, by: 'scav', from: [13, 24], shot: true },
+      {
+        x: 10,
+        y: 0,
+        z: 20,
+        outcome: 'killed',
+        seconds: 40,
+        by: 'scav',
+        from: [13, 24],
+        shot: true,
+      },
     ]);
   });
 

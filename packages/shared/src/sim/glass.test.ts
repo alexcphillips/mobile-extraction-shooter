@@ -4,8 +4,7 @@ import { TICK_RATE } from '../tick';
 import { CollisionWorld, type GlassDef } from '../world/collision-world';
 import type { GrenadeDef } from '../content/items';
 import { spawnEnemy } from './ai';
-import { createItem } from './create-item';
-import { equip, heldWeapon } from './gear';
+import { heldWeapon } from './gear';
 import { breakGlassNear } from './glass';
 import { blastShare } from './grenades';
 import { STOMACH } from './health';
@@ -127,8 +126,7 @@ describe('glass', () => {
       // Facing −z, away from the pane and the player.
       const enemy = spawnEnemy(state, world, 0, 0, 0, 0);
       const player = spawnCharacter(state, world, 0, paneZ + 0.6);
-      equip(player, items, 'knife', createItem(items, 'knife'));
-      run(state, world, nav, player, 0.25, input({ draw: 'knife' }));
+      run(state, world, nav, player, 0.35, input({ draw: 'knife' }));
       expect(enemy.ai!.awareness).toBe('unaware');
       run(state, world, nav, player, 0.1, input({ fire: true, ...lookAt(player, 0, 1.3, paneZ) }));
       expect(state.glass).toEqual([true]);

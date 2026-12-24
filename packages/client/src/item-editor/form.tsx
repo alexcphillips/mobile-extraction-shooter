@@ -139,7 +139,7 @@ export function T(props: Bound & { path: Path; label: string; title?: string }) 
 export function autoRarity(def: ItemDef): { rarity: Rarity; why: string } | null {
   const armor = armorOf(def);
   if (armor) return { rarity: levelRarity(armor.level), why: `level ${armor.level} armor` };
-  if (def.type === 'container' && def.slot !== 'vault') {
+  if (def.type === 'container') {
     const cells = bagCells(def);
     return { rarity: bagRarity(def), why: `${cells} cell${cells === 1 ? '' : 's'}` };
   }

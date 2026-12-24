@@ -2,6 +2,7 @@ import { itemDef, stackSize, type ItemDb } from './content/items';
 import { addItem, removeAt, type Grid, type Item } from './inventory/grid';
 import type { Profile } from './profile';
 import type { GearSlot } from './sim/gear';
+import { settleHand } from './sim/knife';
 import {
   applyInventory,
   loadGun,
@@ -236,8 +237,7 @@ function apply(s: StashState, items: ItemDb, action: InventoryAction): boolean {
  * Applies an inventory action to the stash and gear. A double-tap into the stash goes to
  * the page it names, then the others. Anything the action would drop on the ground (no
  * room for it) goes into the stash instead, from `page` on; if the stash has no room
- * either, or the knife would leave its slot (it's always carried), nothing changes. If
- * the slot in hand was emptied, the knife is in hand instead; otherwise what's in hand is
+ * either, nothing changes. If the slot in hand was emptied, the knife is in hand instead; otherwise what's in hand is
  * the player's choice, kept as it is. A repair, and loading the gun in hand, are done at
  * once (in a raid they take time).
  * Returns whether anything changed.
@@ -254,9 +254,8 @@ export function applyStash(
   const { profile, sim } = s;
   const pages = profile.stash;
   const before = JSON.stringify({ gear: profile.gear, stash: pages.map((g) => g.items) });
-  const hadKnife = !!profile.gear.knife;
   if (!apply(s, items, action)) return false;
-  let ok = !hadKnife || !!profile.gear.knife;
+  let ok = true;
   for (const g of sim.ground.splice(0)) {
     let left = g.item.count;
     for (const p of pageOrder(s, page)) if (left > 0) left = addItem(items, pages[p]!, g.item);
@@ -271,7 +270,7 @@ export function applyStash(
     pages.forEach((grid, i) => (grid.items = was.stash[i]!));
     return false;
   }
-  if (!profile.gear[profile.gear.hand]) profile.gear.hand = 'knife';
+  settleHand(profile.gear);
   return true;
 }
 

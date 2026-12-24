@@ -503,7 +503,8 @@ export class CharacterBody {
     if (++this.frame % every !== 0) return;
     // Dead before it was first drawn (it fell out of your view, which the raid server drops
     // it from: net/view.ts, so it comes back as a new body): the fall is over, not replayed.
-    const step = this.fresh && ch.health.dead ? TUNE.deadFreeze + 1 : Math.min(this.pending, TUNE.catchUp);
+    const step =
+      this.fresh && ch.health.dead ? TUNE.deadFreeze + 1 : Math.min(this.pending, TUNE.catchUp);
     this.fresh = false;
     this.pending = 0;
     if (this.deadFor > TUNE.deadFreeze && ch.health.dead) return;
@@ -530,12 +531,11 @@ export class CharacterBody {
     changed = this.see(2, g.rig?.item) || changed;
     changed = this.see(3, g.backpack?.item) || changed;
     changed = this.see(4, g.hand) || changed;
-    changed = this.see(5, g.knife?.item) || changed;
-    changed = this.see(6, w?.item) || changed;
-    changed = this.see(7, w?.folded) || changed;
-    changed = this.see(8, w?.sight) || changed;
+    changed = this.see(5, w?.item) || changed;
+    changed = this.see(6, w?.folded) || changed;
+    changed = this.see(7, w?.sight) || changed;
     for (let k = 0; k < ATTACHMENT_SLOTS.length; k++)
-      changed = this.see(9 + k, w?.attachments[ATTACHMENT_SLOTS[k]!]) || changed;
+      changed = this.see(8 + k, w?.attachments[ATTACHMENT_SLOTS[k]!]) || changed;
     return changed;
   }
 
@@ -544,8 +544,8 @@ export class CharacterBody {
     if (!this.lookChanged(ch)) return;
     const w = heldWeapon(ch);
     const g = ch.gear;
-    const knife = !w && g.hand === 'knife' && g.knife ? g.knife.item : null;
-    const held = w ? gunKey(w) : (knife ?? '');
+    const knife = g.hand === 'knife';
+    const held = w ? gunKey(w) : knife ? 'knife' : '';
     const gear: Gear = {
       helmet: g.helmet?.item ?? null,
       armor: g.bodyArmor?.item ?? null,
@@ -557,9 +557,9 @@ export class CharacterBody {
     if (key === this.look) return;
     this.look = key;
     this.gun = w ? gunModel(w, items) : null;
-    this.knife = !!knife;
+    this.knife = knife;
     this.hold = this.gun?.hold ?? 'rifle';
-    gear.gun = this.gun?.shapes ?? (knife ? knifeModel(items, knife).shapes : null);
+    gear.gun = this.gun?.shapes ?? (knife ? knifeModel().shapes : null);
     this.mesh.geometry = characterGeometry(this.rig.template, this.outfit, gear, items);
   }
 

@@ -66,7 +66,8 @@ import {
   type RaidTab,
   type RaidUi,
   drawTime,
-  meleeDef,
+  KNIFE,
+  KNIFE_ID,
   type MedRef,
   TICK_RATE,
   TICK_SECONDS,
@@ -836,7 +837,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
   const aimHit = createCharacterHit();
   const aimWorld = createRayHit();
   /** The knife, if it's in hand. */
-  const knifeOut = (): boolean => player.gear.hand === 'knife' && !!player.gear.knife;
+  const knifeOut = (): boolean => player.gear.hand === 'knife';
 
   /**
    * Whether the crosshair (with recoil) is on someone living in range (the knife's reach
@@ -845,10 +846,9 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
    */
   function onTarget(): boolean {
     const w = heldWeapon(player);
-    const knife = player.gear.knife;
     let range: number;
     if (w) range = statAt('range', weaponDef(items, w.item).stats.range);
-    else if (knife && knifeOut()) range = meleeDef(items, knife.item).reach;
+    else if (knifeOut()) range = KNIFE.reach;
     else return false;
     const yaw = controls.yaw + player.recoilYaw + (player.swayYaw ?? 0);
     const pitch = controls.pitch + player.recoilPitch + (player.swayPitch ?? 0);
@@ -1182,7 +1182,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     const to = sim.entities.find((c) => c.id === e.target);
     const info: FightInfo = {};
     if (from && to) info.distance = hypot3(from.x - to.x, from.y - to.y, from.z - to.z);
-    if (from && e.cause === 'melee' && from.gear.knife) info.weapon = from.gear.knife.item;
+    if (from && e.cause === 'melee') info.weapon = KNIFE_ID;
     const gun = from && e.cause === 'shot' ? heldWeapon(from) : null;
     if (gun) {
       info.weapon = gun.item;
@@ -1250,8 +1250,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       killList: [...killList].reverse(),
       map: raid.name,
       ...(place ? { place } : {}),
-      // The knife is always yours: not listed as kept or brought out (the user's call).
-      kept: kept.filter((i) => !isQuestItem(i) && i !== player.gear.knife),
+      kept: kept.filter((i) => !isQuestItem(i)),
       lost: gearItems(player.gear).filter((i) => !kept.includes(i)),
       quests: [
         ...done.map((d) => ({ quest: d.quest.name, text: objectiveText(items, d.objective) })),
@@ -1288,9 +1287,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       seconds: sim.tick / TICK_RATE,
       kills: 0,
       map: raid.name,
-      kept: gearItems(went).filter(
-        (i) => itemDef(items, i.item).type !== 'quest' && i !== went.knife,
-      ),
+      kept: gearItems(went).filter((i) => itemDef(items, i.item).type !== 'quest'),
       lost: [],
       quests: [],
       keptAll: true,
@@ -1653,9 +1650,8 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
           placeMarker(m, e.toX, e.toY, e.toZ, 0.006);
         }
       } else if (e.type === 'swing') {
-        if (e.by === viewer.id && viewer.gear.knife) {
-          viewmodel.swung(now, meleeDef(items, viewer.gear.knife.item).swingTime);
-        } else bodyOf.get(e.by)?.swung();
+        if (e.by === viewer.id) viewmodel.swung(now, KNIFE.swingTime);
+        else bodyOf.get(e.by)?.swung();
         if (e.hit !== 'none') effects.impact(now, e.x, e.y, e.z, e.hit === 'character');
       } else if (e.type === 'glass') {
         const g = map.glass[e.glass];
@@ -2072,12 +2068,12 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       const d = Math.min(200, world.raycast(ex, ey, ez, dx, dy, dz, 200, markerHit));
       placeMarker(aimMarker, ex + dx * d, ey + dy * d, ez + dz * d, 0.01);
     }
-    const knife = !w && v.gear.hand === 'knife' && !!v.gear.knife;
+    const knife = v.gear.hand === 'knife';
     const tool = noteGun?.out ? noteGunModel : null;
     viewmodel.visible = alive && (!!w || knife || !!tool);
     if (tool) viewmodel.setTool('note gun', tool.shapes, tool.grip);
     else if (w) viewmodel.setGun(w, items);
-    else if (knife) viewmodel.setKnife(v.gear.knife!.item, items);
+    else if (knife) viewmodel.setKnife();
     viewmodel.checking = tool ? 0 : (w?.checking ?? 0);
     // Lowered for a med; in the running carry while sprinting until the gun is back up (WS-4).
     const settle = 1 - Math.exp(-dtMs / 90);

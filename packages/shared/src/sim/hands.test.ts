@@ -54,7 +54,7 @@ function input(parts: Partial<PlayerInput> = {}): PlayerInput {
 }
 
 /**
- * A player at the origin facing −z with a rifle, a pistol (in hand), the knife, and a
+ * A player at the origin facing −z with a rifle, a pistol (in hand) and a
  * backpack; and a target standing at (tx, tz) with its back to it.
  */
 function setup(tx = 0, tz = -1, boxes: BoxDef[] = []) {
@@ -64,7 +64,6 @@ function setup(tx = 0, tz = -1, boxes: BoxDef[] = []) {
   const target = spawnCharacter(state, world, tx, tz);
   giveWeapon(player, items, 'rifle', [], 'round');
   giveWeapon(player, items, 'pistol', [], 'round');
-  equip(player, items, 'knife', createItem(items, 'knife'));
   equip(player, items, 'backpack', createItem(items, 'backpack'));
   stow(player, items, { item: 'round', count: 100 });
   const events: SimEvent[] = [];
@@ -120,9 +119,9 @@ describe('the knife', () => {
     const s = setup();
     s.target.gear.bodyArmor = createArmor(items, 'vest');
     const chest = lookAt(s.player, 0, 1.3, -1);
-    s.run(0.25, input({ draw: 'knife', ...chest }));
+    s.run(0.35, input({ draw: 'knife', ...chest }));
     expect(s.player.gear.hand).toBe('knife');
-    // Drawn in 0.2 s; then 1 s of swinging is 2 swings at 0.5 s each (the first at once).
+    // Drawn in 0.3 s; then 1 s of swinging is 2 swings at 0.5 s each (the first at once).
     s.run(1, input({ fire: true, ...chest }));
     expect(count(s.events, 'swing')).toBe(2);
     const hits = s.events.filter((e) => e.type === 'damage');
@@ -136,13 +135,13 @@ describe('the knife', () => {
 
   it("misses beyond its reach and through walls, but forgives an aim that's a little off", () => {
     const far = setup(0, -2.4);
-    far.run(0.25, input({ draw: 'knife' }));
+    far.run(0.35, input({ draw: 'knife' }));
     far.run(0.1, input({ fire: true, ...lookAt(far.player, 0, 1.3, -2.4) }));
     expect(far.events.find((e) => e.type === 'swing')).toMatchObject({ hit: 'none' });
     expect(count(far.events, 'damage')).toBe(0);
 
     const wall = setup(0, -1.3, [{ x: 0, y: 0, z: -0.75, hx: 1, hy: 2, hz: 0.05, yaw: 0 }]);
-    wall.run(0.25, input({ draw: 'knife' }));
+    wall.run(0.35, input({ draw: 'knife' }));
     wall.run(0.1, input({ fire: true, ...lookAt(wall.player, 0, 1.3, -1.3) }));
     expect(wall.events.find((e) => e.type === 'swing')).toMatchObject({ hit: 'world' });
     expect(count(wall.events, 'damage')).toBe(0);
@@ -150,7 +149,7 @@ describe('the knife', () => {
     // Aimed 16° beside the target 1.4 m away, which a single ray would miss by 0.4 m, but
     // within the fan.
     const off = setup(0, -1.4);
-    off.run(0.25, input({ draw: 'knife' }));
+    off.run(0.35, input({ draw: 'knife' }));
     const look = lookAt(off.player, 0, 1.3, -1.4);
     off.run(0.1, input({ fire: true, ...look, yaw: look.yaw! + 16 * (Math.PI / 180) }));
     expect(off.events.find((e) => e.type === 'swing')).toMatchObject({ hit: 'character' });

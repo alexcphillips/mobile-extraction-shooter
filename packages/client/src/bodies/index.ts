@@ -36,10 +36,7 @@ interface Pose {
 
 const rifle = (c: Character, items: ItemDb): void => void giveWeapon(c, items, 'akm', ['red-dot']);
 const pistol = (c: Character, items: ItemDb): void => void giveWeapon(c, items, 'm9a3');
-const knife = (c: Character, items: ItemDb): void => {
-  equip(c, items, 'knife', createItem(items, 'knife'));
-  c.gear.hand = 'knife';
-};
+const knife = (c: Character): void => void (c.gear.hand = 'knife');
 const moving = (fwd: number, right: number) => (c: Character) => {
   // Facing −z: forward is −z and right is +x.
   c.vx = right;

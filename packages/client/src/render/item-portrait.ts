@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { TriangleBuilder } from './geometry';
 import { gunKey, gunModel } from './gun-model';
 import { itemMaterial } from './material';
+import { KNIFE_MODEL, VAULT_MODEL } from './player-models';
 
 /*
  * Item pictures for the item details (2026-10-30) and inventory tiles (2026-11-02): the
@@ -41,10 +42,7 @@ const cache = new Map<string, string>();
 /** An item's view: its own, or by its kind. */
 export function viewOf(def: ItemDef): ItemView {
   if (def.view) return def.view;
-  const long =
-    def.type === 'weapon' ||
-    def.type === 'melee' ||
-    (def.type === 'attachment' && def.slot === 'magazine');
+  const long = def.type === 'weapon' || (def.type === 'attachment' && def.slot === 'magazine');
   return long ? 'side' : 'angled';
 }
 
@@ -163,6 +161,20 @@ function extent(box: THREE.Box3): [number, number] {
     hy = Math.max(hy, Math.abs(corner.y));
   }
   return [hx, hy];
+}
+
+/** The knife's or the vault's picture on its tile (2 × 2 cells), kept: neither is an item. */
+export function ownPortrait(what: 'knife' | 'vault'): string | null {
+  const key = `own ${what}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  // Side on and three-quarter, as a weapon and a box are drawn (viewOf).
+  const url =
+    what === 'knife'
+      ? drawPortrait(modelShapes(KNIFE_MODEL), 'side', [1, 2])
+      : drawPortrait(modelShapes(VAULT_MODEL), 'angled', [2, 2]);
+  if (url) cache.set(key, url);
+  return url;
 }
 
 /**

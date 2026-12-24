@@ -89,7 +89,7 @@ describe('vendors', () => {
     expect(edit.message).toMatch(/standing/);
   });
 
-  it('sell from the gear or the stash for money, and refuse the knife or a bad ref', async () => {
+  it('sell from the gear or the stash for money, and refuse a bad ref', async () => {
     const client = await signedIn();
     const me = await client.ok('GET', '/profile');
     const helmet = me.profile.gear.helmet!;
@@ -99,11 +99,6 @@ describe('vendors', () => {
     });
     expect(sold.profile.gear.helmet).toBeNull();
     expect(sold.profile.money).toBe(me.profile.money + sellPrice(items, helmet));
-    const knife = await client.fails('POST', '/vendors/sell', {
-      version: sold.version,
-      from: [{ owner: { kind: 'self' }, slot: 'knife', item: 'knife' }],
-    });
-    expect(knife.message).toMatch(/knife/);
     const empty = await client.fails('POST', '/vendors/sell', {
       version: sold.version,
       from: [{ ...page0, index: 0, item: 'gold-watch' }],
@@ -186,12 +181,12 @@ describe('vendors', () => {
       slot: 'bodyArmor',
       item: me.profile.gear.bodyArmor!.item,
     } as const;
-    const knife = { owner: self, slot: 'knife', item: 'knife' } as const;
+    const gone = { ...page0, index: 0, item: 'gold-watch' } as const;
     const refused = await client.fails('POST', '/vendors/sell', {
       version: me.version,
-      from: [helmet, armor, knife],
+      from: [helmet, armor, gone],
     });
-    expect(refused.message).toMatch(/knife/);
+    expect(refused.message).toMatch(/moved/);
     const sold = await client.ok('POST', '/vendors/sell', {
       version: me.version,
       from: [helmet, armor],

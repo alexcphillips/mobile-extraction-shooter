@@ -6,6 +6,7 @@ import {
   OBJECTIVE_KINDS,
   STATUSES,
   USE_ACTIONS,
+  KNIFE_ID,
   objectiveText,
   type ItemDb,
   type ObjectiveKind,
@@ -65,24 +66,15 @@ export function itemsOf(items: ItemDb, key: string, keep: (t: string, v: number)
   if (!out) m.set(key, (out = new Map([...items].filter(([, d]) => keep(d.type, d.value)))));
   return out;
 }
-const handable = (items: ItemDb) => itemsOf(items, 'hand', (t) => t !== 'quest' && t !== 'melee');
+const handable = (items: ItemDb) => itemsOf(items, 'hand', (t) => t !== 'quest');
 export const questItems = (items: ItemDb) => itemsOf(items, 'quest', (t) => t === 'quest');
 const guns = (items: ItemDb) => itemsOf(items, 'gun', (t) => t === 'weapon');
-const weapons = (items: ItemDb) =>
-  itemsOf(items, 'weapons', (t) => t === 'weapon' || t === 'melee');
+/** The knife, which kills but isn't an item (shared sim/knife.ts). */
+const KNIFE_CHOICE = { id: KNIFE_ID, name: 'Knife' };
 const parts = (items: ItemDb) => itemsOf(items, 'parts', (t) => t === 'attachment');
 const wearable = (items: ItemDb) =>
   itemsOf(items, 'wear', (t) =>
-    [
-      'armor',
-      'container',
-      'headset',
-      'nightVision',
-      'visor',
-      'attachment',
-      'weapon',
-      'melee',
-    ].includes(t),
+    ['armor', 'container', 'headset', 'nightVision', 'visor', 'attachment', 'weapon'].includes(t),
   );
 
 /** An objective's line, or what's wrong with it (a missing item). */
@@ -98,10 +90,13 @@ export function safeText(editor: QuestEditor, o: Objective): string {
 export function ItemList(props: {
   label: string;
   items: ItemDb;
+  /** Something to pick that isn't an item, with a button of its own. */
+  also?: { id: string; name: string };
   value: readonly string[] | undefined;
   onChange: (ids: string[] | undefined) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const { also } = props;
   const value = props.value ?? [];
   const set = (ids: string[]) => props.onChange(ids.length ? ids : undefined);
   return (
@@ -110,7 +105,7 @@ export function ItemList(props: {
       <div className="qe-chips">
         {value.map((id) => (
           <button key={id} onClick={() => set(value.filter((x) => x !== id))} title="Remove">
-            {props.items.get(id)?.name ?? `${id} ⚠`} ×
+            {id === also?.id ? also.name : (props.items.get(id)?.name ?? `${id} ⚠`)} ×
           </button>
         ))}
         <span className="le-chip-wrap">
@@ -126,6 +121,11 @@ export function ItemList(props: {
             />
           )}
         </span>
+        {also && !value.includes(also.id) && (
+          <button className="qe-add" onClick={() => set([...value, also.id])}>
+            + {also.name.toLowerCase()}
+          </button>
+        )}
       </div>
     </div>
   );
@@ -363,7 +363,8 @@ function Conditions(props: {
       {has('weapons') && (
         <ItemList
           label="With any of these weapons"
-          items={weapons(items)}
+          items={guns(items)}
+          also={KNIFE_CHOICE}
           value={c.weapons}
           onChange={(v) => change('weapons', v)}
         />

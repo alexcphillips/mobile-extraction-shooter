@@ -28,8 +28,6 @@ export function kindOf(def: ItemDef): string {
       return 'Medical';
     case 'container':
       return def.slot === 'rig' ? (def.armor ? 'Armored rig' : 'Rig') : 'Backpack';
-    case 'melee':
-      return 'Melee';
     case 'grenade':
       return 'Grenade';
     case 'key':

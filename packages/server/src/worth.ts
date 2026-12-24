@@ -30,22 +30,18 @@ export function itemsWorth(
 
 export const inGrid = (g: Grid | null | undefined): Item[] => g?.items.map((i) => i.item) ?? [];
 
-/** What's worn and carried, the knife aside (it's never lost). */
+/** What's worn and carried. */
 export function gearWorth(items: ItemDb, g: Gear, found = false): number {
   return itemsWorth(
     items,
-    [
-      ...GEAR_SLOTS.filter((s) => s !== 'knife').map((s) => g[s]),
-      ...inGrid(g.pockets),
-      ...inGrid(g.vault),
-    ],
+    [...GEAR_SLOTS.map((s) => g[s]), ...inGrid(g.pockets), ...inGrid(g.vault)],
     found,
   );
 }
 
 /**
  * What a profile is worth now, for the money board: the balance, plus everything it owns
- * (stash, gear, the knife and quest pouch too) at what a vendor pays. Not what's listed on
+ * (stash, gear and quest pouch too) at what a vendor pays. Not what's listed on
  * the market: that's escrowed until it sells or comes back.
  */
 export function profileWorth(items: ItemDb, p: Profile): number {
@@ -93,13 +89,9 @@ function allItems(list: readonly (Item | null | undefined)[], out: Item[] = []):
   return out;
 }
 
-/** Every item worn and carried, the knife aside, and what's inside them. */
+/** Every item worn and carried, and what's inside them. */
 const gearAll = (g: Gear): Item[] =>
-  allItems([
-    ...GEAR_SLOTS.filter((s) => s !== 'knife').map((s) => g[s]),
-    ...inGrid(g.pockets),
-    ...inGrid(g.vault),
-  ]);
+  allItems([...GEAR_SLOTS.map((s) => g[s]), ...inGrid(g.pockets), ...inGrid(g.vault)]);
 
 /**
  * What a raid brought out new and found in raid (raids.gained, the profile page's value),

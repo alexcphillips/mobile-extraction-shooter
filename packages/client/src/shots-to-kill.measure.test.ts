@@ -89,10 +89,8 @@ function trial(
     player.gear.rig = createItem(items, armor) as typeof player.gear.rig;
   else if (armor) player.gear.bodyArmor = createArmor(items, armor);
   // What the player holds places its arm zones (HOLD=rifle|pistol|knife; default empty).
-  if (HOLD === 'knife') {
-    player.gear.knife = createItem(items, 'knife');
-    player.gear.hand = 'knife';
-  } else if (HOLD === 'pistol') giveWeapon(player, items, 'm9a3', [], 'ammo-9mm');
+  if (HOLD === 'knife') player.gear.hand = 'knife';
+  else if (HOLD === 'pistol') giveWeapon(player, items, 'm9a3', [], 'ammo-9mm');
   else if (HOLD) giveWeapon(player, items, 'akm', [], 'ammo-762x39');
   let hits = 0;
   let last = -1;

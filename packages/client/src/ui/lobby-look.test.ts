@@ -10,7 +10,6 @@ function gear(g: Partial<Character['gear']>): Character['gear'] {
     primary1: null,
     primary2: null,
     sidearm: null,
-    knife: { item: 'knife' },
     hand: 'knife',
     ...g,
   } as unknown as Character['gear'];

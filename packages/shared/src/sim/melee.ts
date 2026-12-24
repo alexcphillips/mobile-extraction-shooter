@@ -1,9 +1,10 @@
-import { meleeDef, type ItemDb } from '../content/items';
+import type { ItemDb } from '../content/items';
 import { TICK_SECONDS } from '../tick';
 import { createRayHit, type CollisionWorld } from '../world/collision-world';
 import { shootCharacter } from './health';
 import { breakGlass, glassHit } from './glass';
 import { createCharacterHit, raycastCharacters } from './hit-zones';
+import { KNIFE } from './knife';
 import {
   entityById,
   eyeHeight,
@@ -17,7 +18,7 @@ import {
 
 const DEG = Math.PI / 180;
 
-/** Knife tuning; its damage, reach and pace are in its item file. */
+/** How a swing finds what it hits; the knife's damage, reach and pace are KNIFE's. */
 export const MELEE = {
   /**
    * A swing hits anything within this angle of the crosshair, up, down, left or right, so
@@ -66,9 +67,8 @@ export function updateMelee(
   items: ItemDb,
 ): void {
   if (c.swing > 0) c.swing = Math.max(0, c.swing - TICK_SECONDS);
-  const knife = c.gear.hand === 'knife' ? c.gear.knife : null;
   if (
-    !knife ||
+    c.gear.hand !== 'knife' ||
     !input?.fire ||
     c.draw > 0 ||
     c.swing > 0 ||
@@ -76,8 +76,7 @@ export function updateMelee(
     c.mode === 'vault'
   )
     return;
-  const def = meleeDef(items, knife.item);
-  c.swing = def.swingTime;
+  c.swing = KNIFE.swingTime;
 
   const ox = eyeX(c);
   const oy = eyeHeight(c);
@@ -85,7 +84,7 @@ export function updateMelee(
   const yaw0 = c.yaw + c.recoilYaw;
   const pitch0 = c.pitch + c.recoilPitch;
   let hit: SwingEvent['hit'] = 'none';
-  let d = def.reach;
+  let d: number = KNIFE.reach;
   let dx = 0;
   let dy = 0;
   let dz = 0;
@@ -97,8 +96,8 @@ export function updateMelee(
     const rx = -Math.sin(yaw) * cp;
     const ry = Math.sin(pitch);
     const rz = -Math.cos(yaw) * cp;
-    const wall = world.raycast(ox, oy, oz, rx, ry, rz, def.reach, worldHit);
-    const reach = Math.min(wall, def.reach);
+    const wall = world.raycast(ox, oy, oz, rx, ry, rz, KNIFE.reach, worldHit);
+    const reach = Math.min(wall, KNIFE.reach);
     const body = raycastCharacters(state, ox, oy, oz, rx, ry, rz, reach, c.id, charHit, world);
     if (i === 0 || body < Infinity) {
       dx = rx;
@@ -113,7 +112,7 @@ export function updateMelee(
   if (hit === 'character') {
     const target = entityById(state, charHit.id);
     if (target)
-      shootCharacter(state, items, target, charHit.zone, def, c.id, 'melee', charHit.face);
+      shootCharacter(state, items, target, charHit.zone, KNIFE, c.id, 'melee', charHit.face);
   } else if (hit === 'world') breakGlass(state, world, pane, c.id);
   state.events.push({
     type: 'swing',

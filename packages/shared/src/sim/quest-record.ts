@@ -3,6 +3,7 @@ import { removeAt, type Grid } from '../inventory/grid';
 import { TICK_SECONDS } from '../tick';
 import { CARRIED_GRIDS, GEAR_SLOTS, carriedGrid, heldWeapon, type Gear } from './gear';
 import { CHEST, HEAD, STOMACH, type DamageEvent, type Zone } from './health';
+import { KNIFE_ID } from './knife';
 import { pouchCount, pouchTake } from './quest-pouch';
 import { insidePolygon, investigateInReach, type InvestigateSpot } from './raid';
 import type { Character, EntityId, SimState } from './state';
@@ -35,7 +36,7 @@ export interface Snapshot {
 export interface KillFact extends Snapshot {
   /** The enemy's type id; missing for a character without one (a player). */
   enemy?: string;
-  /** The gun or knife it was done with; missing for a grenade. */
+  /** The gun's item it was done with, or KNIFE_ID; missing for a grenade. */
   weapon?: string;
   /** Fitted to that gun. */
   attachments: string[];
@@ -136,11 +137,7 @@ export function recordQuests(state: SimState): void {
       );
       const gun = hit?.cause === 'shot' ? heldWeapon(killer) : null;
       const weapon =
-        hit?.cause === 'melee'
-          ? killer.gear.knife?.item
-          : hit?.cause === 'shot'
-            ? gun?.item
-            : undefined;
+        hit?.cause === 'melee' ? KNIFE_ID : hit?.cause === 'shot' ? gun?.item : undefined;
       const watch = raid.watch?.[killer.id] ?? [];
       rec.kills.push({
         ...(dead.look ? { enemy: dead.look.type } : {}),

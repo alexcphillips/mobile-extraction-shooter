@@ -79,7 +79,6 @@ describe('gear', () => {
     expect(fitsSlot(items, 'primary2', pistol)).toBe(false);
     expect(fitsSlot(items, 'sidearm', pistol)).toBe(true);
     expect(fitsSlot(items, 'sidearm', rifle)).toBe(false);
-    expect(fitsSlot(items, 'knife', one('knife'))).toBe(true);
     expect(fitsSlot(items, 'helmet', createItem(items, 'vest'))).toBe(false);
     expect(fitsSlot(items, 'bodyArmor', createItem(items, 'vest'))).toBe(true);
     expect(fitsSlot(items, 'rig', createItem(items, 'backpack'))).toBe(false);

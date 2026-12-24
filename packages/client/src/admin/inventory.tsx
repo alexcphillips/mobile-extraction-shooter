@@ -1,5 +1,4 @@
 import {
-  VAULT_ITEM,
   createItem,
   isMoney,
   isQuestItem,
@@ -166,7 +165,6 @@ const SLOTS: readonly { slot: GearSlot; name: string; w: number; h: number }[] =
   { slot: 'helmet', name: 'Helmet', w: 2, h: 2 },
   { slot: 'headset', name: 'Headset', w: 2, h: 2 },
   { slot: 'sidearm', name: 'Sidearm', w: 3, h: 2 },
-  { slot: 'knife', name: 'Knife', w: 2, h: 2 },
   { slot: 'bodyArmor', name: 'Armor', w: 3, h: 3 },
   { slot: 'rig', name: 'Rig', w: 3, h: 3 },
   { slot: 'backpack', name: 'Backpack', w: 3, h: 3 },
@@ -372,7 +370,7 @@ export function PickedItem({
           )}
         </>
       )}
-      {canEdit && at.in !== 'knife' && (
+      {canEdit && (
         <div className="row side-act">
           {item.count > 1 && at.in !== 'quest' && (
             <NumberField
@@ -396,7 +394,7 @@ export function PickedItem({
 
 const KINDS: readonly { name: string; has: (d: ItemDef) => boolean }[] = [
   { name: 'All', has: () => true },
-  { name: 'Guns', has: (d) => ['weapon', 'melee', 'grenade'].includes(d.type) },
+  { name: 'Guns', has: (d) => ['weapon', 'grenade'].includes(d.type) },
   { name: 'Ammo', has: (d) => d.type === 'ammo' },
   { name: 'Parts', has: (d) => d.type === 'attachment' },
   {
@@ -433,7 +431,6 @@ export function GiveItems({
       .filter(
         (d) =>
           kind.has(d) &&
-          d.id !== VAULT_ITEM &&
           !isQuestItem(items, d.id) &&
           !isMoney(items, d.id) &&
           words.every((w) => d.name.toLowerCase().includes(w) || d.id.includes(w)),

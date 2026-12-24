@@ -3,7 +3,6 @@ import { ContentError, type ContentFormat } from './format';
 import {
   ATTACHMENT_SLOTS,
   attachmentModelSchema,
-  meleeModelSchema,
   plainModelSchema,
   slotSchema,
   kindSchema,
@@ -1097,25 +1096,23 @@ const sectionSchema = z.strictObject({
 });
 
 /**
- * Rigs and backpacks: worn in their slot, with a grid of their own. And the vault
- * (slot "vault", 2026-11-06): only ever shown equipped beside the player's vault grid
- * (VAULT_ITEM), never an item in the gear, a grid or anywhere else, so it can't be
- * moved, dropped or sold. Its grid is the vault's size (GEAR.vault).
+ * Rigs and backpacks: worn in their slot, with a grid of their own. The vault isn't one:
+ * it's only a grid of the player's (Gear.vault).
  */
 const containerSchema = z
   .strictObject({
     ...common,
     type: z.literal('container'),
-    slot: z.enum(['rig', 'backpack', 'vault']),
+    slot: z.enum(['rig', 'backpack']),
     ...burden,
     /** The grid inside, [width, height] in cells: with sections, the box around them. */
     grid: sizeSchema,
     /**
      * Its size rolled up (ID-8; bags-and-rigs.md → Storage). A bag or rig in a grid always
      * is, so this is its size in every grid; `size` is only what it would be unrolled.
-     * Every rig and backpack has one, smaller than `size`; the vault, never in a grid, none.
+     * Smaller than `size`.
      */
-    rolled: sizeSchema.optional(),
+    rolled: sizeSchema,
     /**
      * What it looks like rolled up (ID-8): drawn wherever it lies in a grid; `model` is
      * worn and on the ground. Written by scripts/rolled-models.mjs from its own colors.
@@ -1143,19 +1140,11 @@ const containerSchema = z
     message: 'sections must be inside the grid and not overlap',
     path: ['sections'],
   })
-  .refine((c) => c.slot !== 'vault' || (!c.aimTime && !c.moveSpeed), {
-    message: 'the vault is never worn, so it has no aim time or move speed',
-    path: ['aimTime'],
-  })
   .refine((c) => !c.armor || c.slot === 'rig', {
     message: 'only a rig can have armor',
     path: ['armor'],
   })
-  .refine((c) => (c.slot === 'vault') === !c.rolled, {
-    message: 'every rig and backpack has a rolled size, and the vault none',
-    path: ['rolled'],
-  })
-  .refine((c) => !c.rolled || c.rolled[0] * c.rolled[1] < c.size[0] * c.size[1], {
+  .refine((c) => c.rolled[0] * c.rolled[1] < c.size[0] * c.size[1], {
     message: 'rolled up, it must take fewer cells than its size',
     path: ['rolled'],
   });
@@ -1188,31 +1177,6 @@ export function sectionsOf(
 ): { x: number; y: number; w: number; h: number }[] | undefined {
   return def.sections?.map(({ at: [x, y], size: [w, h] }) => ({ x, y, w, h }));
 }
-
-/**
- * The knife. A swing hits the first body part in reach under the crosshair (or close to
- * it), like a shot: zone multipliers, then armor absorbs its share.
- */
-const meleeSchema = z.strictObject({
-  ...common,
-  type: z.literal('melee'),
-  /** Damage to the chest; other zones multiply it, as for ammo. */
-  damage: positive,
-  /** Its penetration level, as for ammo. */
-  level: levelSchema,
-  /** Armor durability lost per hit, as for ammo. */
-  armorDamage: nonNegative,
-  /** Chance that a hit which gets through starts bleeding. */
-  bleedChance: fraction,
-  /** Seconds from one swing to the next. */
-  swingTime: positive,
-  /** How far it reaches from the eye. */
-  reach: positive,
-  /** Taking it out: from switching to it until it can swing. */
-  drawTime: positive,
-  sounds: z.strictObject({ swing: soundId }),
-  model: meleeModelSchema,
-});
 
 /**
  * What a grenade does when it goes off (2026-10-31): frag hurts everyone in its radius;
@@ -1332,7 +1296,6 @@ export const itemSchema = z.discriminatedUnion('type', [
   attachmentSchema,
   medSchema,
   containerSchema,
-  meleeSchema,
   grenadeSchema,
   keySchema,
   questSchema,
@@ -1349,7 +1312,6 @@ export type AmmoDef = z.infer<typeof ammoSchema>;
 export type ArmorDef = z.infer<typeof armorSchema>;
 export type AttachmentDef = z.infer<typeof attachmentSchema>;
 export type MedDef = z.infer<typeof medSchema>;
-export type MeleeDef = z.infer<typeof meleeSchema>;
 export type GrenadeDef = z.infer<typeof grenadeSchema>;
 export type ContainerDef = z.infer<typeof containerSchema>;
 export type RepairDef = z.infer<typeof repairSchema>;
@@ -1416,12 +1378,9 @@ export const ITEM_FORMAT: ContentFormat<ItemDef> = {
           return { ...doc, size: [1, 1] };
       }
     },
-    // Draw times, guessed from the hold, and the knife's stats as first designed.
+    // Draw times, guessed from the hold.
     3: (doc) => {
       if (doc.type === 'weapon') return { ...doc, drawTime: doc.hold === 'pistol' ? 0.4 : 0.8 };
-      if (doc.type === 'melee') {
-        return { ...doc, damage: 40, bleedChance: 0.3, swingTime: 0.5, reach: 1.5, drawTime: 0.3 };
-      }
       return doc;
     },
     // Values, guessed from the type (the content files set their own), and repair times.
@@ -1450,8 +1409,6 @@ export const ITEM_FORMAT: ContentFormat<ItemDef> = {
             level: 1,
             armorDamage: 10 * Number(doc.armorDamage ?? 1),
           };
-        case 'melee':
-          return { ...doc, level: 1, armorDamage: 5 };
         case 'armor': {
           const { absorb, ...rest } = doc;
           return {
@@ -1668,8 +1625,6 @@ export function defaultSounds(doc: {
   switch (doc.type) {
     case 'weapon':
       return { shot: `${gun}-shot`, suppressed: `${gun}-shot-suppressed`, reload: `${gun}-reload` };
-    case 'melee':
-      return { swing: 'knife-swing' };
     case 'med':
       return {
         use: doc.effect === 'bandage' ? 'bandage-use' : 'med-use',
@@ -1697,7 +1652,6 @@ const WEIGHT_GUESSES: Record<string, number> = {
   attachment: 0.2,
   med: 0.2,
   container: 1,
-  melee: 0.3,
   grenade: 0.4,
   key: 0.02,
   loot: 0.5,
@@ -1711,7 +1665,6 @@ const VALUE_GUESSES: Record<string, number> = {
   attachment: 5_000,
   med: 1_000,
   container: 5_000,
-  melee: 500,
   grenade: 3_000,
   key: 2_000,
   loot: 1_000,
@@ -1848,7 +1801,6 @@ export function currentSight(
   const all = sightsOf(gun, items);
   return all[gun.sight ?? 0] ?? all[0]!;
 }
-export const meleeDef = (items: ItemDb, id: string): MeleeDef => itemOf(items, id, 'melee');
 export const grenadeDef = (items: ItemDb, id: string): GrenadeDef => itemOf(items, id, 'grenade');
 /** What a grenade does: its effect, a frag if it doesn't say. */
 export const grenadeEffect = (def: GrenadeDef): GrenadeEffect => def.effect ?? 'frag';

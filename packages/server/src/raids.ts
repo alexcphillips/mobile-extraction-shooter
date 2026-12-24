@@ -270,9 +270,9 @@ function parseDeath(raw: unknown): RaidDeath | undefined {
 }
 
 /**
- * Counts a profile's open raid as missing in action: its gear becomes the knife and the
- * vault as they went in, and money in the vault goes into the balance (changed in place,
- * for the caller to write in the same batch).
+ * Counts a profile's open raid as missing in action: its gear becomes the
+ * vault as it went in, and money in the vault goes into the balance (changed in place, for
+ * the caller to write in the same batch).
  */
 export function endAsMissing(
   db: D1Database,
@@ -298,7 +298,7 @@ export const raids = new Hono<AppEnv>();
 /**
  * Starts a raid with the profile's gear. A raid still open that no raid server runs (its
  * result never came) is counted as missing in action first: the gear it took in is lost but
- * for the knife and the vault as they went in. One a raid server runs is not this route's
+ * for the vault as it went in. One a raid server runs is not this route's
  * to end (openRaidState): refused while it may still be on, settled as our fault once lost.
  */
 raids.post('/', async (c) => {
@@ -568,7 +568,7 @@ const REFUSED_KEPT = 60_000;
 
 /**
  * Ends a raid with the raid server's result: the profile's gear becomes what the player kept (everything if they
- * extracted; otherwise the knife and the vault), and the money (cash) in it goes into
+ * extracted; otherwise the vault), and the money (cash) in it goes into
  * the balance (session 13b). Quests (session 14b): markers investigated on the raid's map
  * count whatever the outcome, and quest items in the kept gear are taken, counting for an
  * active quest that wanted them. PMC XP from the kills and searches reported. Sanity limits: the kept gear is
@@ -626,7 +626,7 @@ async function endRaid(
   if (exit?.pay) profile.money -= exit.pay;
   // Keeping your gear after a death is an admin cheat: only on the dev server (see admin.ts).
   const keepAll = end.how === 'extracted' || (end.keepGear === true && env.ADMIN === '1');
-  const gear = keptGear(end.gear, keepAll, profile.gear.knife);
+  const gear = keptGear(end.gear, keepAll);
   // A lost raid brings nothing new out found in raid, the vault included: no more found
   // items of a kind than went in (profile.gear is the gear as it went in).
   if (end.how !== 'extracted') limitFoundTo(gear, profile.gear);

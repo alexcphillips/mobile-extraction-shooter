@@ -26,7 +26,7 @@ function namesOf(items: ItemDb, item: Item): string {
  */
 export const CATEGORIES = [
   { id: 'all', label: 'All', types: [] },
-  { id: 'guns', label: 'Guns', types: ['weapon', 'melee', 'attachment'] },
+  { id: 'guns', label: 'Guns', types: ['weapon', 'attachment'] },
   { id: 'ammo', label: 'Ammo', types: ['ammo', 'grenade'] },
   { id: 'gear', label: 'Gear', types: ['armor', 'container', 'repair'] },
   { id: 'meds', label: 'Meds', types: ['med'] },

@@ -337,16 +337,16 @@ export class Viewmodel {
     this.aimRoll = gun.roll;
   }
 
-  /** Shows a knife in the right hand. */
-  setKnife(id: string, items: ItemDb): void {
-    const key = `knife ${id}`;
+  /** Shows the knife in the right hand. */
+  setKnife(): void {
+    const key = 'knife';
     if (this.built === key) return;
     this.built = key;
     this.suppressed = true;
     for (const l of this.lasers) this.gun.remove(l);
     this.lasers.length = 0;
     this.knife = true;
-    const { shapes, grip } = knifeModel(items, id);
+    const { shapes, grip } = knifeModel();
     const fist = fistShapes(grip, this.outfit.hands);
     const sleeve = sleeveShapes(SLEEVE_LENGTH, this.outfit.top);
     this.build([...shapes, ...fist]);

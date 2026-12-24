@@ -205,12 +205,6 @@ describe('items', () => {
     expect(v2({ ...helmet, slot: 'body' }, []).size).toEqual([3, 3]);
   });
 
-  it('upgrades format 3 knives with their stats', () => {
-    const v3 = (raw: object) => loadContent(ITEM_FORMAT, { ...raw, formatVersion: 3 }, 'x.json');
-    const knife = { id: 'k', name: 'K', type: 'melee', size: [1, 2] };
-    expect(v3(knife)).toMatchObject({ damage: 40, reach: 1.5, swingTime: 0.5 });
-  });
-
   it("upgrades format 11 guns to ergonomics, and attachments' ergonomics to recovery", () => {
     const { ergonomics: _, ...rest } = gunV12;
     const old = { ...rest, formatVersion: 11, aimTime: 0.25, drawTime: 0.8 };
@@ -329,17 +323,6 @@ describe('items', () => {
       { ...base, type: 'med', effect: 'surgery', useTime: 2, uses: 3 },
       { ...base, type: 'med', effect: 'heal', useTime: 3, hp: 200 },
       { ...base, size: [2, 2], rolled: [2, 1], type: 'container', slot: 'backpack', grid: [4, 5] },
-      {
-        ...base,
-        type: 'melee',
-        damage: 40,
-        level: 1,
-        armorDamage: 5,
-        bleedChance: 0.3,
-        swingTime: 0.5,
-        reach: 1.5,
-        drawTime: 0.3,
-      },
       { ...base, type: 'key' },
       { ...base, type: 'quest' },
       { ...base, type: 'loot', stack: 500 },

@@ -1,4 +1,4 @@
-import { createWeapon, modelShapes, type ItemDb, type Outfit } from '@mes/shared';
+import { KNIFE_ID, createWeapon, modelShapes, type ItemDb, type Outfit } from '@mes/shared';
 import * as THREE from 'three';
 import { loadBody, loadEnemies, loadItems, loadSkeleton } from '../content';
 import { BodyMesh, NO_WORN, bodyGeometry, type WornGear } from '../render/body-model';
@@ -63,7 +63,7 @@ export function startOwnBodies(
     const pose = new Pose(skeleton);
     fp.set(pose, items, kitLayer(kit));
     pose.update();
-    const fist = heldFist(items, fp.holds, outfit, skeleton);
+    const fist = heldFist(fp.holds, outfit, skeleton);
     const look = fist
       ? bodyGeometry(body, skeleton, outfit, worn, items, null, null, [], false, fist)
       : geometry;
@@ -131,25 +131,24 @@ export function outfitOf(name: string | null): Outfit {
 
 /** The fist round what a pose holds, if it's a knife. */
 export function heldFist(
-  items: ItemDb,
   id: string | undefined,
   outfit: Outfit,
   skeleton: Skeleton,
 ): ReturnType<typeof fistInRest> | null {
-  if (!id || items.get(id)!.type !== 'melee') return null;
+  if (id !== KNIFE_ID) return null;
   const { rest, index } = skeleton;
-  return fistInRest(knifeModel(items, id).grip, outfit.hands, rest, index.handR);
+  return fistInRest(knifeModel().grip, outfit.hands, rest, index.handR);
 }
 
-/** A gun (with what it comes with) or knife in the gun's frame, as a body holds it. */
+/** A gun (with what it comes with) or the knife (KNIFE_ID) in the gun's frame, as a body holds it. */
 export function heldGeometry(items: ItemDb, id: string): THREE.BufferGeometry {
-  const def = items.get(id)!;
+  const def = items.get(id);
   const shapes =
-    def.type === 'weapon'
-      ? gunModel(createWeapon(items, id), items).shapes
-      : def.type === 'melee'
-        ? knifeModel(items, id).shapes
-        : modelShapes(def.model);
+    id === KNIFE_ID
+      ? knifeModel().shapes
+      : def?.type === 'weapon'
+        ? gunModel(createWeapon(items, id), items).shapes
+        : modelShapes(def!.model);
   const b = new TriangleBuilder(false);
   for (const s of shapes) b.shape(s);
   return b.build();

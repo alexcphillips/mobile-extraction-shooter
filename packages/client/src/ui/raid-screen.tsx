@@ -39,7 +39,6 @@ import {
   type Owner,
   type Rarity,
   type WeaponState,
-  VAULT_ITEM,
   maxDurability,
   CHEST,
   HEAD,
@@ -68,7 +67,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
-import { itemPortrait } from '../render/item-portrait';
+import { itemPortrait, ownPortrait } from '../render/item-portrait';
 import { refKey, type InventoryController, type OpenBag } from './inventory-controller';
 import { ItemDetails, type ArmorActions, type GunActions } from './item-details';
 import { RepairChooser } from './item-details/pieces/repair-chooser';
@@ -283,9 +282,11 @@ function HealthStrip({ c }: { c: Character }): ReactNode {
 
 const SELF: Owner = { kind: 'self' };
 const subscribeSettings = (onChange: () => void): (() => void) => settings.subscribe(onChange);
+/** What the gear shows a slot for: the knife too, which has no slot (it isn't an item). */
+type ShownSlot = GearSlot | 'knife';
 // Head, chest, then the guns: each primary with the sidearm or the knife beside it
 // (2026-11-09, the user's call; they were under both primaries before).
-const MY_SLOTS: readonly GearSlot[] = [
+const MY_SLOTS: readonly ShownSlot[] = [
   'helmet',
   'headset',
   'bodyArmor',
@@ -306,7 +307,7 @@ const BODY_SLOTS: readonly GearSlot[] = [
  * Not on a PC, where the loadout and what you carry are one column (2026-11-09, the user's
  * call): the guns first, then the helmet and armor side by side, then the rig and the rest.
  */
-const PHONE_SLOTS: readonly GearSlot[] = [
+const PHONE_SLOTS: readonly ShownSlot[] = [
   'primary1',
   'sidearm',
   'primary2',
@@ -319,7 +320,6 @@ const SLOT_NAMES: Record<GearSlot, string> = {
   primary1: 'Primary 1',
   primary2: 'Primary 2',
   sidearm: 'Sidearm',
-  knife: 'Knife',
   helmet: 'Helmet',
   headset: 'Headset',
   bodyArmor: 'Armor',
@@ -335,7 +335,6 @@ const SLOT_GHOSTS: Partial<Record<GearSlot, string>> = {
   primary1: 'm416',
   primary2: 'm416',
   sidearm: 'm9a3',
-  knife: 'knife',
   helmet: 'combat-helmet',
   headset: 'tactical-headset',
   bodyArmor: 'plate-carrier',
@@ -479,10 +478,6 @@ export function Inventory({ inv, version }: Props): ReactNode {
                 sell:
                   ctx.sell && !('ground' in selected)
                     ? {
-                        why:
-                          'slot' in selected && selected.slot === 'knife'
-                            ? 'Always kept'
-                            : undefined,
                         run: (n) => ctx.sell!([selected], n),
                       }
                     : null,
@@ -494,8 +489,7 @@ export function Inventory({ inv, version }: Props): ReactNode {
                   : null,
                 gun: sel.def.type === 'weapon' ? gunActions(inv, selected, sel.item) : undefined,
                 armor:
-                  sel.def.type === 'armor' ||
-                  (sel.def.type === 'container' && sel.def.slot !== 'vault')
+                  sel.def.type === 'armor' || sel.def.type === 'container'
                     ? armorActions(inv, selected, sel.item, sel.def)
                     : undefined,
                 list:
@@ -687,7 +681,6 @@ const RARITY_NAMES: Record<Rarity, string> = {
 
 const KIND_NAMES: Record<ItemDef['type'], string> = {
   weapon: 'gun',
-  melee: 'knife',
   attachment: 'attachment',
   ammo: 'ammo',
   grenade: 'grenade',
@@ -762,7 +755,7 @@ function armorActions(
   const { ctx } = inv;
   // Armor, or a bag or rig (ID-9), in the slot it's worn in.
   const slot: GearSlot =
-    def.type === 'container' && def.slot !== 'vault'
+    def.type === 'container'
       ? def.slot
       : def.type === 'armor' && def.slot === 'helmet'
         ? 'helmet'
@@ -1308,7 +1301,14 @@ function CharacterGrids({
           {/* Not in the stash (2026-11-09, the user's call); still in a raid. */}
           {!inv.ctx.stash && <h3>Kept if you die</h3>}
           <div className="inv-holder">
-            <VaultSlot items={inv.ctx.items} cell={inv.cell} />
+            <div className="inv-slots">
+              <OwnSlot
+                what="vault"
+                title="Your vault: always equipped"
+                rarity="legendary"
+                cell={inv.cell}
+              />
+            </div>
             <GridView inv={inv} gref={{ owner, grid: 'vault' }} grid={g.vault} />
           </div>
         </div>
@@ -1366,23 +1366,37 @@ function QuestPouch({
 }
 
 /**
- * The vault, shown as VAULT_ITEM equipped beside its grid (the user's call, 2026-11-06).
- * Only shown: it has no ref, so it can't be dragged, selected, sold or taken off.
+ * The vault beside its grid (the user's call, 2026-11-06) and the knife beside the guns,
+ * drawn as equipped. Neither is an item, only a picture here: nothing to drag, select,
+ * sell or take off.
  */
-function VaultSlot({ items, cell }: { items: ItemDb; cell: number }): ReactNode {
-  const item: Item = { item: VAULT_ITEM, count: 1 };
-  const def = itemDef(items, VAULT_ITEM);
+function OwnSlot({
+  what,
+  title,
+  rarity,
+  cell,
+  inHand = false,
+}: {
+  what: 'knife' | 'vault';
+  title: string;
+  rarity: Rarity;
+  cell: number;
+  inHand?: boolean;
+}): ReactNode {
+  const url = ownPortrait(what);
   return (
-    <div className="inv-slots">
-      <div className="inv-slot">
-        <InventoryTile
-          {...tileProps(items, item, def, SLOT_CELLS, SLOT_CELLS, cell)}
-          className="inv-item"
-          title="Your vault: always equipped"
-        >
-          <ItemArt items={items} item={item} def={def} />
-        </InventoryTile>
-      </div>
+    <div className="inv-slot">
+      <InventoryTile
+        name={what === 'knife' ? 'Knife' : 'Vault'}
+        w={SLOT_CELLS}
+        h={SLOT_CELLS}
+        cell={cell}
+        rarity={RARITY_COLORS[rarity]}
+        className={`inv-item${inHand ? ' in-hand' : ''}`}
+        title={title}
+      >
+        {url && <img className="inv-art inv-art-fit" src={url} alt="" draggable={false} />}
+      </InventoryTile>
     </div>
   );
 }
@@ -1397,7 +1411,7 @@ function Slots({
 }: {
   inv: InventoryController;
   owner: Owner;
-  slots: readonly GearSlot[];
+  slots: readonly ShownSlot[];
   ch: Character;
   /** A body being searched: what's been found in its grids (favorite stars count only those). */
   shown?: ReadonlySet<Item> | undefined;
@@ -1408,6 +1422,17 @@ function Slots({
   return (
     <div className={`inv-slots${centered ? '' : ' halves'}`}>
       {slots.map((slot) => {
+        if (slot === 'knife')
+          return (
+            <OwnSlot
+              key={slot}
+              what="knife"
+              title="Your knife: always with you"
+              rarity="common"
+              cell={inv.cell}
+              inHand={ch.gear.hand === 'knife'}
+            />
+          );
         const item = (ch.gear as unknown as Record<GearSlot, Item | null>)[slot];
         const def = item && itemDef(inv.ctx.items, item.item);
         const inHand = owner.kind === 'self' && ch.gear.hand === slot && !!item;
@@ -1723,11 +1748,11 @@ function badge(item: Item, def: ItemDef): string {
       // Uses left out of its total, like 1/3 (2026-11-09), not ×1.
       return def.uses === undefined ? '' : `${item.left ?? def.uses}/${def.uses}`;
     case 'container':
-      // How many cells it holds; the vault is never a tile.
+      // How many cells it holds.
       // An armored rig shows its durability, as armor does (2026-11-11).
       if (def.armor)
         return `${tenths(item.durability ?? 0)}/${tenths(item.max ?? def.armor.durability)}`;
-      return def.slot === 'vault' ? '' : `${cellsInside(def)}`;
+      return `${cellsInside(def)}`;
     default:
       return stackSize(def) > 1 || item.count > 1 ? `${item.count}` : '';
   }

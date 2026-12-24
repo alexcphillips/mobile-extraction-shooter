@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import { loadItems } from '../content';
 import { handPose, runCarry, runPump } from './run-pose';
 import { Viewmodel } from './viewmodel';
 
@@ -28,10 +27,8 @@ describe('the running carry', () => {
   });
 
   it('leaves the knife where it is until the run starts, then pumps it and the left arm', () => {
-    const items = loadItems();
-    const id = [...items.values()].find((d) => d.type === 'melee')!.id;
     const vm = new Viewmodel();
-    vm.setKnife(id, items);
+    vm.setKnife();
     const camera = new THREE.PerspectiveCamera();
     const at = (running: number, steps: number) => {
       vm.running = running;

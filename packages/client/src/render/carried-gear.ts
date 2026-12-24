@@ -165,22 +165,30 @@ function sleeve(box: THREE.Box3, color: number): ModelShape {
   } as ModelShape;
 }
 
-/** A key that changes whenever what's carried (or where it goes) would. */
-export function carriedKey(g: Gear, worn: WornGear): string {
+/**
+ * A key that changes whenever what's carried (or where it goes) would. `knife`: it has one
+ * (a player), shown in its sheath while it isn't out.
+ */
+export function carriedKey(g: Gear, worn: WornGear, knife: boolean): string {
   const held = g.hand;
   const parts: string[] = [];
   for (const slot of ['primary1', 'primary2', 'sidearm'] as const) {
     const w = g[slot];
     if (w && slot !== held) parts.push(`${slot}:${gunKey(w)}`);
   }
-  if (g.knife && held !== 'knife') parts.push(`knife:${g.knife.item}`);
+  if (knife && held !== 'knife') parts.push('knife');
   if (parts.length && (worn.armor || worn.rig || worn.backpack))
     parts.push(`over:${worn.armor} ${worn.rig} ${worn.backpack}`);
   return parts.join('|');
 }
 
 /** What the character carries and isn't holding, placed on the body. */
-export function carriedPieces(g: Gear, worn: WornGear, items: ItemDb): CarriedPiece[] {
+export function carriedPieces(
+  g: Gear,
+  worn: WornGear,
+  items: ItemDb,
+  knife: boolean,
+): CarriedPiece[] {
   const out: CarriedPiece[] = [];
   const held = g.hand;
   // Primaries not in hand: across the back, over whatever is worn there.
@@ -221,8 +229,8 @@ export function carriedPieces(g: Gear, worn: WornGear, items: ItemDb): CarriedPi
     });
   }
   // The knife: blade down in a sheath on the left hip, its handle out the top.
-  if (g.knife && held !== 'knife') {
-    const k = knifeModel(items, g.knife.item);
+  if (knife && held !== 'knife') {
+    const k = knifeModel();
     // The blade is hidden in the sheath, so only the sheath is drawn round it.
     const throat = k.grip[2] - BLADE_FROM;
     const inSheath = (shape: ModelShape): boolean => bounds([shape]).max.z <= throat;

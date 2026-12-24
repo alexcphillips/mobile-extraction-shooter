@@ -148,22 +148,24 @@ export class HandsHud {
   update(c: Character, items: ItemDb): void {
     const g = c.gear;
     HANDS.forEach((hand, i) => {
-      const it = g[hand];
+      const it = hand === 'knife' ? null : g[hand];
+      const has = hand === 'knife' || !!it;
       const key = `${it?.item ?? ''} ${g.hand === hand}`;
       if (key === this.slotKeys[i]) return;
       this.slotKeys[i] = key;
       const b = this.hud.button(hand);
       const def = it ? itemDef(items, it.item) : null;
-      const icon = !def
-        ? ''
-        : def.type === 'melee'
+      const icon =
+        hand === 'knife'
           ? KNIFE
-          : def.type === 'weapon' && def.hold === 'pistol'
-            ? PISTOL
-            : RIFLE;
+          : !def
+            ? ''
+            : def.type === 'weapon' && def.hold === 'pistol'
+              ? PISTOL
+              : RIFLE;
       b.innerHTML = `<span class="slot-num" data-pad="${PAD_HANDS[i]}">${i + 1}</span>${icon}`;
-      b.classList.toggle('idle', !it);
-      b.classList.toggle('in-hand', !!it && g.hand === hand);
+      b.classList.toggle('idle', !has);
+      b.classList.toggle('in-hand', has && g.hand === hand);
     });
 
     if (this.ticks++ % 3 === 0 || c.using) {
@@ -246,7 +248,7 @@ export class HandsHud {
     }
 
     const gun = !!heldWeapon(c);
-    const knife = g.hand === 'knife' && !!g.knife;
+    const knife = g.hand === 'knife';
     const fireKey = `${gun} ${knife}`;
     if (fireKey !== this.fireKey) {
       this.fireKey = fireKey;

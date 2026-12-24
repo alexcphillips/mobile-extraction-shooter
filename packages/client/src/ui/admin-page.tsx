@@ -23,17 +23,14 @@ const isAdminItem = (d: ItemDef): boolean =>
 const TABS: readonly { label: string; shows: (d: ItemDef) => boolean }[] = [
   {
     label: 'Weapons',
-    shows: (d) =>
-      (d.type === 'weapon' || d.type === 'melee' || d.type === 'grenade') && !isAdminItem(d),
+    shows: (d) => (d.type === 'weapon' || d.type === 'grenade') && !isAdminItem(d),
   },
   { label: 'Ammo', shows: (d) => d.type === 'ammo' },
   { label: 'Attachments', shows: (d) => d.type === 'attachment' },
   { label: 'Meds', shows: (d) => d.type === 'med' || d.type === 'repair' },
   {
     label: 'Gear',
-    // Not the vault, which is never an item to give (VAULT_ITEM).
-    shows: (d) =>
-      (d.type === 'armor' || (d.type === 'container' && d.slot !== 'vault')) && !isAdminItem(d),
+    shows: (d) => (d.type === 'armor' || d.type === 'container') && !isAdminItem(d),
   },
   { label: 'Other', shows: (d) => d.type === 'key' || d.type === 'quest' || d.type === 'loot' },
   { label: 'Admin', shows: isAdminItem },

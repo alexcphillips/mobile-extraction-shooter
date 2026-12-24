@@ -1,7 +1,6 @@
 import {
   itemDef,
   loftPieces,
-  meleeDef,
   modelShapes,
   platingShapes,
   weaponDef,
@@ -12,9 +11,11 @@ import {
   type SkeletonBone,
   type Layer,
   hypot3,
+  KNIFE_ID,
 } from '@mes/shared';
 import * as THREE from 'three';
 import { TriangleBuilder } from './geometry';
+import { KNIFE_MODEL } from './player-models';
 import { MOUNT_OF, PLATING_TO_SKELETON, wornPieces } from './body-model';
 import {
   ARM_CLEAR,
@@ -88,7 +89,7 @@ const PROBE_GEAR = 0.02;
 /** A pose to check: its name, what it holds and how it's set, for what's worn. */
 export interface FitPose {
   name: string;
-  /** Held in the right hand (weapon matrix): a gun or knife item id. */
+  /** Held in the right hand (weapon matrix): a gun's item id, or KNIFE_ID. */
   holds?: string;
   set: (pose: Pose, items: ItemDb, layer: Layer) => void;
 }
@@ -110,8 +111,8 @@ const rifle =
     );
 const knife =
   (slash = -1) =>
-  (pose: Pose, items: ItemDb, layer: Layer): void =>
-    holdKnife(pose, meleeDef(items, 'knife').model.grip, slash, layer);
+  (pose: Pose, _: ItemDb, layer: Layer): void =>
+    holdKnife(pose, KNIFE_MODEL.grip, slash, layer);
 
 /**
  * The test poses until CH-5 brings clips: the code poses (the holds, empty hands), a
@@ -143,8 +144,8 @@ export const FIT_POSES: readonly FitPose[] = [
         layer,
       ),
   },
-  { name: 'knife', holds: 'knife', set: knife() },
-  { name: 'slash', holds: 'knife', set: knife(0.5) },
+  { name: 'knife', holds: KNIFE_ID, set: knife() },
+  { name: 'slash', holds: KNIFE_ID, set: knife(0.5) },
   {
     // A deep crouch (2026-11-13, the user's call: lower): knees well forward, shins back,
     // the body leaning in, the hips dropped until the boots are on the ground; aiming.
@@ -465,9 +466,9 @@ export function fitCheck(
   const held = new Map<string, Samples>();
   for (const p of poses)
     if (p.holds && !held.has(p.holds)) {
-      const def = itemDef(items, p.holds);
+      const model = p.holds === KNIFE_ID ? KNIFE_MODEL : itemDef(items, p.holds).model;
       const s: Samples = { p: [], n: [], area: [], reach: [], mat: [], what: [], labels: [] };
-      sample(s, modelShapes(def.model as { parts: [] }), WEAPON, 'gun');
+      sample(s, modelShapes(model as { parts: [] }), WEAPON, 'gun');
       held.set(p.holds, s);
     }
 

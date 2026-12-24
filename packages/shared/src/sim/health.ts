@@ -295,7 +295,7 @@ export function killCharacter(state: SimState, c: Character, by: EntityId): void
   state.events.push({ type: 'death', target: c.id, by });
 }
 
-/** What a hit does: a round's (AmmoDef) or the knife's (MeleeDef). */
+/** What a hit does: a round's (AmmoDef) or the knife's (KNIFE). */
 export type Wound = Pick<AmmoDef, 'damage' | 'level' | 'armorDamage' | 'bleedChance'>;
 
 /**

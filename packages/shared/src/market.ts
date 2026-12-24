@@ -2,6 +2,7 @@ import { itemDef, stackSize, type ItemDb, type ItemDef } from './content/items';
 import { type Item } from './inventory/grid';
 import { PROFILE, nameOwnRounds, unfitOwnMagazines, type Profile } from './profile';
 import type { ProfileResponse } from './protocol';
+import { settleHand } from './sim/knife';
 import type { ItemRef } from './sim/looting';
 import { addToStash } from './stash';
 import { findToSell, isMoney, sellPrice } from './vendors';
@@ -47,7 +48,7 @@ export const MARKET = {
 /** The market's category filters, Tarkov's broad groups: each picks out kinds of item. */
 export const MARKET_CATEGORIES = [
   { id: 'all', label: 'All', types: [] },
-  { id: 'guns', label: 'Guns', types: ['weapon', 'melee'] },
+  { id: 'guns', label: 'Guns', types: ['weapon'] },
   { id: 'parts', label: 'Parts', types: ['attachment'] },
   { id: 'ammo', label: 'Ammo', types: ['ammo', 'grenade'] },
   {
@@ -149,7 +150,7 @@ export function listItem(
   // Part of a stack: the rest stays where it is.
   if (n < item.count) item.count -= n;
   else found.take();
-  if (!profile.gear[profile.gear.hand]) profile.gear.hand = 'knife';
+  settleHand(profile.gear);
   profile.money -= fee;
   return { item: listed, def: itemDef(items, item.item), fee };
 }
