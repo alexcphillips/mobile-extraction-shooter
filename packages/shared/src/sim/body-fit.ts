@@ -115,7 +115,6 @@ export function fitBody(
   world: CollisionWorld,
   height = c.height,
 ): boolean {
-  const M = MOVEMENT;
   const was = c.height;
   c.height = height;
   layOut(c);

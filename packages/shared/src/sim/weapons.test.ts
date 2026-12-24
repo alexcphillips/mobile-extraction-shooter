@@ -813,22 +813,26 @@ describe('firing', () => {
   });
 
   it("rolls a player's spread with the raid server's secret, and the kick without (C21)", () => {
-    const fireOnce = (salt: number) => {
+    const fireOnce = (key?: [number, number], seed = 41) => {
       const { world, state, shooter } = range();
-      state.shotSalt = salt;
+      if (key) state.shotKey = key;
       giveWeapon(shooter, TEST_ITEMS, 'shotgun', [], 'shell');
       step(state, world, TEST_ITEMS, {
-        [shooter.id]: input({ pitch: 0.2, fire: true, seed: 41 }),
+        [shooter.id]: input({ pitch: 0.2, fire: true, seed }),
       });
       const ends = state.events.flatMap((e) => (e.type === 'shot' ? [[e.toX, e.toY, e.toZ]] : []));
       return { ends, kick: [shooter.recoil?.kickPitch, shooter.recoil?.kickYaw] };
     };
-    const phone = fireOnce(0);
-    const server = fireOnce(123_456_789);
+    const phone = fireOnce();
+    const server = fireOnce([123_456_789, 987_654_321]);
     expect(server.ends).not.toEqual(phone.ends);
     expect(server.kick).toEqual(phone.kick);
     // Without the secret, the same input rolls the same spread: the phone's guess.
-    expect(fireOnce(0).ends).toEqual(phone.ends);
+    expect(fireOnce().ends).toEqual(phone.ends);
+    // With it the seed rolls none of the spread, so no seed a phone sends picks it; and
+    // another raid's secret rolls another.
+    expect(fireOnce([123_456_789, 987_654_321], 42).ends).toEqual(server.ends);
+    expect(fireOnce([123_456_789, 987_654_322]).ends).not.toEqual(server.ends);
   });
 
   it('spreads pellets apart', () => {

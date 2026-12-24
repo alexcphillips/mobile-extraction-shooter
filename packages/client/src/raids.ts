@@ -21,7 +21,11 @@ export async function startServerRaid(raid: string): Promise<ProfileResponse> {
   }
 }
 
-/** Counts a raid that can't be gone back to as missing in action now, so the stash can be edited. */
+/**
+ * Asks the API to end a raid that can't be gone back to. It refuses (in-raid) while a raid
+ * server still runs it, settles it with the gear as it went in if the raid server lost it,
+ * and counts one no raid server ran as missing in action (docs/coop.md C26).
+ */
 export async function abandonRaid(id: string): Promise<ProfileResponse> {
   return (await (
     await call('POST', `/raids/${encodeURIComponent(id)}/abandon`)

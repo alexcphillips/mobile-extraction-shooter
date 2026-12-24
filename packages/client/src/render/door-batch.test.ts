@@ -81,6 +81,7 @@ describe('doors at rest, merged (2026-11-07)', () => {
     expect(view.batched).toEqual([true, true]);
     expect(view.doors.map((d) => d.mesh.visible)).toEqual([false, false]);
     const all = [...batch.geometry.getAttribute('position').array];
+    const whole = batch.geometry;
     const own = view.doors.flatMap((d) => ownPoints(d.mesh));
     all.forEach((x, i) => expect(x).toBeCloseTo(own[i]!, 5));
 
@@ -89,9 +90,13 @@ describe('doors at rest, merged (2026-11-07)', () => {
     updateDoors(view, open, 1 / 60);
     expect(view.batched).toEqual([false, true]);
     expect(view.doors[0]!.mesh.visible).toBe(true);
-    expect(batch.geometry.getAttribute('position').count).toBe(
-      view.doors[1]!.mesh.geometry.getAttribute('position').count,
-    );
+    // Its own run of the batch is flattened to nothing, the other's left as it was, in the
+    // same geometry: a door moving rewrites only its own vertices.
+    const n = view.doors[0]!.mesh.geometry.getAttribute('position').count * 3;
+    const during = [...batch.geometry.getAttribute('position').array];
+    expect(during.slice(0, n).every((x) => x === 0)).toBe(true);
+    expect(during.slice(n)).toEqual(all.slice(n));
+    expect(batch.geometry).toBe(whole);
 
     // Swung open and still: back in the batch, open.
     for (let i = 0; i < 30; i++) updateDoors(view, open, 1 / 60);

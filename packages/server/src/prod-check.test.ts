@@ -81,6 +81,30 @@ describe('prod-check (T3)', () => {
     expect(cmd.out).toMatch(/raid\/package.json deploys with ADMIN/);
   });
 
+  it('refuses a client built from other shared code than the raid server deployed (C30)', () => {
+    const note = (d: string, build: string) =>
+      writeFileSync(join(d, 'packages/raid/.deployed-build'), build);
+    const client = (d: string, build: string) =>
+      writeFileSync(join(d, 'packages/client/dist/assets/index.js'), `const b="${build}"`);
+    // No raid deploy noted yet: nothing to hold it to.
+    expect(check(repo((d) => client(d, 'aaaaaaaaaaaa'))).ok).toBe(true);
+    const same = check(
+      repo((d) => {
+        note(d, 'aaaaaaaaaaaa');
+        client(d, 'aaaaaaaaaaaa');
+      }),
+    );
+    expect(same.ok).toBe(true);
+    const other = check(
+      repo((d) => {
+        note(d, 'aaaaaaaaaaaa');
+        client(d, 'bbbbbbbbbbbb');
+      }),
+    );
+    expect(other.ok).toBe(false);
+    expect(other.out).toMatch(/deploy:all/);
+  });
+
   it('refuses a build with the cheats or an editor in it', () => {
     const dev = check(
       repo((d) =>

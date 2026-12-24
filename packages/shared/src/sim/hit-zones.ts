@@ -33,7 +33,8 @@ import { MOVEMENT } from './movement';
 import type { WeaponState } from './weapons';
 import type { MedUse } from './meds';
 import type { Character, EntityId, SimState } from './state';
-import { hypot } from '../math';
+import type { CollisionWorld } from '../world/collision-world';
+import { hypot3 } from '../math';
 
 /**
  * Hit zones are capsules in a fixed layout around the character's position, turned by its
@@ -528,7 +529,8 @@ const LINE = [0, 0, 0];
  * The nearest living character's hit zone along a ray (d normalized), closer than
  * maxDist, skipping one entity (the shooter). Returns the distance, or Infinity.
  * Characters are few, so it checks each one's bounding sphere rather than keeping a
- * spatial hash of moving things.
+ * spatial hash of moving things. With the world, a zone struck where it's through a wall
+ * from its own body doesn't count (throughWall): what hits and cuts pass.
  */
 export function raycastCharacters(
   state: SimState,
@@ -541,6 +543,7 @@ export function raycastCharacters(
   maxDist: number,
   skip: EntityId,
   hit?: CharacterHit,
+  world?: CollisionWorld,
 ): number {
   let best = maxDist;
   let bestId = 0;
@@ -556,6 +559,7 @@ export function raycastCharacters(
       capsuleEnds(c, cap, A, B);
       const t = rayCapsule(ox, oy, oz, dx, dy, dz, A, B, cap.radius);
       if (t < best) {
+        if (world && throughWall(world, c, ox + dx * t, oy + dy * t, oz + dz * t)) continue;
         best = t;
         bestId = c.id;
         bestZone = cap.zone;
@@ -598,6 +602,27 @@ export function raycastCharacters(
   }
   return distance;
 }
+
+/**
+ * Whether a point on c's hit zones is through a wall from its own body. The sim moves
+ * everyone as one upright column and holds only some of the body out of walls (body-fit.ts):
+ * a gun's arms reach past the column, and pressed to a thin wall they come out of its far
+ * side, where a shot would reach them before it reached the wall. Such a point is cut off
+ * from the column's middle at its own height by something solid (glass and doors too).
+ */
+function throughWall(world: CollisionWorld, c: Character, x: number, y: number, z: number): boolean {
+  const M = MOVEMENT;
+  const sx = x - c.x;
+  const sz = z - c.z;
+  // In the column, which movement keeps clear from the step up.
+  if (sx * sx + sz * sz <= M.radius * M.radius) return false;
+  const from = Math.max(c.y + Math.min(M.stepUp, c.height), Math.min(c.y + c.height, y));
+  const sy = y - from;
+  const d = hypot3(sx, sy, sz);
+  return world.raycast(c.x, from, c.z, sx / d, sy / d, sz / d, d - THROUGH_SLACK) !== Infinity;
+}
+/** A zone touching a wall's own side isn't through it. */
+const THROUGH_SLACK = 0.01;
 
 // Scratch: a ray in a character's own frame (rayShell).
 const LO = [0, 0, 0];

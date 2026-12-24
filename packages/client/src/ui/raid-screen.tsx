@@ -135,7 +135,13 @@ function rotateHint(): string {
 /** The in-raid screen: inventory (with looting), map and quests tabs. */
 
 export function RaidScreen({ inv, version, ctx }: Props & { ctx: RaidContext }): ReactNode {
-  const [tab, setTab] = useState<Tab>('inventory');
+  const [own, setOwn] = useState<Tab>('inventory');
+  // Watching someone (Phase 7), the tab is theirs; playing, yours, and said for those watching.
+  const tab = ctx.tab ?? own;
+  const setTab = (t: Tab): void => {
+    setOwn(t);
+    ctx.onTab?.(t);
+  };
   // Not Esc (2026-10-30): browsers won't capture the mouse again from it. Tab or Close.
   const close = inv.ctx.close;
   return (
@@ -165,6 +171,9 @@ export function RaidScreen({ inv, version, ctx }: Props & { ctx: RaidContext }):
         <Inventory inv={inv} version={version} />
       ) : tab === 'map' ? (
         <MapTab map={ctx.map} sim={ctx.sim} player={ctx.player} version={version} />
+      ) : ctx.tab ? (
+        // Their quests are in their profile, which a watcher isn't sent.
+        <p className="raid-note">They're reading their quests.</p>
       ) : (
         <RaidQuests
           items={ctx.items}

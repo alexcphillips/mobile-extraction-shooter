@@ -26,7 +26,8 @@ import { readParams } from './perf/params';
 import { mountPresets } from './perf/presets';
 import { AccountError, fetchProfile, syncSettings } from './account';
 import type { CoopOptions } from './play/coop';
-import { joinCodeIn } from './social';
+import { PartyWatch, joinCodeIn } from './social';
+import { watchTarget } from './net/watch-link';
 import { startPlay, type PlayElements, type PlayOptions } from './play';
 import { abandonRaid, cancelRaid, forgetBrowserRaids, startServerRaid } from './raids';
 import { joinQueue } from './net/raid-queue';
@@ -304,6 +305,60 @@ function debugOptions(
   };
 }
 
+/** Why watching ended, or never began, as the raid server names it (net/watch.ts, RaidRoom). */
+const WATCH_OVER: Record<string, string> = {
+  dead: 'They were killed.',
+  left: 'They left the raid.',
+  ended: "There's no one left to watch in that raid.",
+  'raid over': 'That raid is over.',
+  'in-raid': "You're still in that raid.",
+  'other-side':
+    "You can't watch that raid: you or someone in your party fought in it on another side.",
+  'not-started': "Their raid hasn't started yet. Try again in a moment.",
+  full: 'Too many people are watching them already.',
+  moved: 'You started watching from somewhere else.',
+};
+
+/**
+ * Watching a raid (docs/coop.md, Phase 7), from a page address (watchUrl): a friend's from
+ * the menu, or what's left of your party from the raid you're out of. Their view and HUD,
+ * with no controls; when there's no one left to watch it says why and goes to the menu.
+ */
+async function watchRaid(q: URLSearchParams): Promise<void> {
+  let leaving = false;
+  const leave = async (why: string): Promise<void> => {
+    if (leaving) return;
+    leaving = true;
+    if (why !== 'left')
+      await (
+        await accountUi()
+      ).showMessage(byId('account'), {
+        title: 'Watching ended',
+        text: [WATCH_OVER[why] ?? "Couldn't watch that raid. They may have left it."],
+        button: 'Back to the menu',
+      });
+    location.replace('/');
+  };
+  try {
+    const me = await fetchProfile();
+    if (!me) return void location.replace('/');
+    // Still on the menu to friends and the party while watching.
+    new PartyWatch(() => {});
+    await startPlay(playElements(), {
+      ...debugOptions(q),
+      raid: loadRaid(q.get('on') ?? '').id,
+      test: null,
+      serverRaid: '',
+      profile: me.profile,
+      coop: { role: 'watch', target: watchTarget(q.get('watch')!), over: (why) => void leave(why) },
+      status: (text) => (status.textContent = text),
+    });
+  } catch (err) {
+    console.warn('watching failed', err);
+    await leave(message(err));
+  }
+}
+
 /**
  * The game: sign in, the main menu (stash and loadout), then a raid on the raid server
  * with the gear the API hands back; or straight back into a raid still on. The
@@ -317,6 +372,10 @@ async function runGame(
 ): Promise<void> {
   if (await firstLaunch()) {
     await playTutorial(q);
+    return;
+  }
+  if (q.has('watch')) {
+    await watchRaid(q);
     return;
   }
   const prepared = await prepareMenu(signup);
@@ -356,10 +415,23 @@ async function runGame(
       return;
     } catch (err) {
       console.error('rejoining failed', err);
-      // The raid server let it go (its grace ran out, or it ended): its result is in, or
-      // it never got there and counts as missing in action.
-      const now = await fetchProfile();
-      if (now?.raid?.id === open.id) await abandonRaid(open.id);
+      // Couldn't get back in: a dropped connection, a slow raid server, or the raid is over
+      // for this player and its result is on its way. None of that is the player going
+      // missing (C26): the raid server says how the raid ends, and the API refuses to end
+      // one it still runs. So ask: if its result is in, or the raid server lost it and the
+      // API settles it, the reload opens the menu; if it's still on, say so and try again.
+      if (await raidStillOn(open.id)) {
+        await (
+          await accountUi()
+        ).showMessage(byId('account'), {
+          title: "Couldn't get back into your raid",
+          text: [
+            'The raid is still on, or its result is on its way. Nothing is lost by waiting: the raid server decides how it ends.',
+            'Check your connection and try again.',
+          ],
+          button: 'Try again',
+        });
+      }
       location.reload();
       return;
     }
@@ -438,6 +510,24 @@ async function findRaid(raidName: string): Promise<string | null> {
   const room = await queue.room;
   screen.close();
   return room;
+}
+
+/**
+ * Whether a raid that couldn't be gone back into is still the raid server's (C26). Asks the
+ * API to end it, which it does only for a raid no raid server will report on; one still on
+ * is refused as in-raid. Unreachable counts as still on: nothing is given up offline.
+ */
+async function raidStillOn(id: string): Promise<boolean> {
+  try {
+    const now = await fetchProfile();
+    if (now?.raid?.id !== id) return false;
+    await abandonRaid(id);
+    return false;
+  } catch (err) {
+    if (err instanceof AccountError && ['in-raid', 'offline', 'stale'].includes(err.code))
+      return true;
+    throw err;
+  }
 }
 
 /** Says there's no connection, and resolves when its button is pressed. */

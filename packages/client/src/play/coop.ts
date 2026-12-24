@@ -17,13 +17,17 @@ import {
   type NetMark,
   type NetMarkKind,
   NET_MARKS_KEPT,
+  type RaidUi,
+  type RaidWatching,
   type RaidWelcome,
-  type ToPlayer,
+  type FromWatcher,
+  type ToWatcher,
   type SimEvent,
   type SimState,
   hypot3,
 } from '@mes/shared';
 import { RaidLink } from '../net/raid-link';
+import { WatchLink, type WatchTarget } from '../net/watch-link';
 
 /*
  * Playing a raid on the raid server (docs/coop.md, C14, C17): every raid that brings loot
@@ -37,7 +41,13 @@ import { RaidLink } from '../net/raid-link';
  */
 
 /** A raid on the raid server: a party's room (party:<session>) or your own (solo:<raid id>). */
-export type CoopOptions = { role: 'server'; room: string; name: string };
+export type CoopOptions =
+  | { role: 'server'; room: string; name: string }
+  /**
+   * Watching someone's raid (Phase 7): the raid server sends their view, and nothing goes
+   * back but whom to watch. `over` is called once there's no one left to watch, with why.
+   */
+  | { role: 'watch'; target: WatchTarget; over: (why: string) => void };
 
 /** What a guest needs of its link: the raid server's sockets (net/raid-link.ts). */
 interface GuestLink {
@@ -56,10 +66,17 @@ const OMIT = NEVER_SENT;
 export type Welcome = RaidWelcome;
 
 type ToHost =
-  { t: 'ready' } | { t: 'input'; i: PlayerInput } | { t: 'giveUp' } | { t: 'perf'; perf: RaidPerf };
+  | { t: 'ready' }
+  | { t: 'input'; i: PlayerInput }
+  | { t: 'giveUp' }
+  | { t: 'perf'; perf: RaidPerf }
+  | { t: 'ui'; ui: RaidUi };
 
-/** What the raid server sends (ToPlayer): welcomes, ticks, and `over` when it closes your sockets. */
-type ToGuest = ToPlayer;
+/**
+ * What the raid server sends (ToPlayer): welcomes, ticks, and `over` when it closes your
+ * sockets; and to a watcher, whose view it is (`watching`).
+ */
+type ToGuest = ToWatcher;
 
 /** How long a guest waits for its welcome: the raid server's join window and loading (ms). */
 const WELCOME_MS = 90_000;
@@ -116,8 +133,53 @@ export class CoopGuest {
   private gone: string | null = null;
   /** A whole new view from the raid server, back after a loss (C15), not taken in yet. */
   private again: Welcome | null = null;
+  /**
+   * Watching (Phase 7): whose view this is and whom it could change to, as the raid server
+   * last said; null when playing. A watcher sends no inputs and runs nothing ahead.
+   */
+  watching: RaidWatching | null = null;
+  /** Called as a whole new view is taken in: a watcher's may be another player's. */
+  onView: (w: Welcome) => void = () => {};
+  /** Watching: the screens the watched player has open, as last heard (net/raid-ui.ts). */
+  theirUi: RaidUi | null = null;
+  /** Playing: your screens as last told to the raid server, to tell it only of a change. */
+  private toldUi = '';
 
   private constructor(private readonly link: GuestLink) {}
+
+  /**
+   * Starts watching a raid (Phase 7): resolves with the watched player's view as it stands.
+   * Refused, the room says why on the socket and the error's message is that reason.
+   */
+  static async watch(
+    target: WatchTarget,
+    status: (text: string) => void,
+  ): Promise<{ guest: CoopGuest; welcome: Welcome }> {
+    status('Connecting to the raid…');
+    const link = await WatchLink.connect(target);
+    const guest = new CoopGuest(link);
+    // Until the room says whose view it is: none yet is still a watcher.
+    guest.watching = { t: 'watching', who: -1, can: [] };
+    const welcome = await guest.welcomed(link);
+    return { guest, welcome };
+  }
+
+  /**
+   * Says which screens you have open, when that's changed, for whoever may be watching. The
+   * raid server never says whether anyone is, so it's always said.
+   */
+  ui(ui: RaidUi): void {
+    if (this.watching) return;
+    const text = JSON.stringify({ t: 'ui', ui } satisfies ToHost);
+    if (text === this.toldUi) return;
+    this.toldUi = text;
+    this.link.send(text);
+  }
+
+  /** Asks to watch another of those the room offered (`watching.can`). */
+  swap(who: EntityId): void {
+    this.link.send(JSON.stringify({ t: 'watch', who } satisfies FromWatcher));
+  }
 
   /**
    * The host's connection went: nothing more will come. Not until the ticks that came before
@@ -162,13 +224,14 @@ export class CoopGuest {
         } else if (m.t === 'tick') {
           this.ticks.push(m);
           this.heard++;
-        }
+        } else if (m.t === 'watching') this.watching = m;
         else if (m.t === 'over') this.gone = m.why;
       });
       link.onClose = (why) => {
         this.gone ??= why;
         clearTimeout(timer);
-        reject(new Error(`the connection closed (${why})`));
+        // A watcher refused: the room's own reason, said before it closed.
+        reject(new Error(this.watching ? (this.gone ?? why) : `the connection closed (${why})`));
       };
     });
   }
@@ -185,6 +248,11 @@ export class CoopGuest {
     world: CollisionWorld,
     items: ItemDb,
   ): void {
+    if (this.watching) {
+      // Their raid, not yours: nothing is sent, and their character is as the server has it.
+      this.takeTicks(sim, me.id);
+      return;
+    }
     input.seed = ++this.seq;
     input.seen = sim.tick;
     this.link.send(JSON.stringify({ t: 'input', i: input } satisfies ToHost));
@@ -314,6 +382,9 @@ export class CoopGuest {
     // Away is the loss itself, not a freeze or a quiet spell.
     this.lastTickMs = 0;
     this.quietFor = 0;
+    // The raid server may be a new one (a reset): it's told your screens again.
+    this.toldUi = '';
+    this.onView(w);
   }
 
   /** Starts listening for ticks: call once the copy is set up. */
@@ -324,6 +395,8 @@ export class CoopGuest {
         this.ticks.push(m);
         this.heard++;
       } else if (m.t === 'over') this.gone ??= m.why;
+      else if (m.t === 'watching') this.watching = m;
+      else if (m.t === 'ui') this.theirUi = m.ui;
       else if (m.t === 'welcome') {
         // Back after a loss: what came before it is from a view that's gone.
         this.ticks.length = 0;
@@ -331,15 +404,17 @@ export class CoopGuest {
       }
     });
     this.link.onClose = (why) => (this.gone ??= why);
-    this.link.send(JSON.stringify({ t: 'ready' } satisfies ToHost));
+    if (!this.watching) this.link.send(JSON.stringify({ t: 'ready' } satisfies ToHost));
   }
 
   giveUp(): void {
+    if (this.watching) return;
     this.link.send(JSON.stringify({ t: 'giveUp' } satisfies ToHost));
   }
 
   /** How the raid runs here, for the admin board: the raid server sends it with your result. */
   perf(perf: RaidPerf): void {
+    if (this.watching) return;
     this.link.send(JSON.stringify({ t: 'perf', perf } satisfies ToHost));
   }
 

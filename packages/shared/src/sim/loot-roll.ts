@@ -82,7 +82,7 @@ export function rollItem(items: ItemDb, t: LootTableDef, rng: Rng): Item | undef
   if (!e) return undefined;
   if (itemDef(items, e.item).type === 'weapon') return createLootGun(items, e.item, rng);
   const count = e.count ? nextIntIn(rng, e.count[0], e.count[1]) : 1;
-  return createItem(items, e.item, Math.max(1, count));
+  return createItem(items, e.item, Math.max(1, count), rng);
 }
 
 /** A table's items for one container: `rolls` of them. */

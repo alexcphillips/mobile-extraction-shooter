@@ -8,6 +8,11 @@
 //          [--give-up <s>]: the first bot gives up (dies) then, for a 'killed' result
 //          [--parties 2,3]: the first bots in parties of these sizes, the rest alone; all go
 //          through the queue (C18), and each line says which room it was matched to
+//          [--watch]: with --give-up and a party, the first bot, once dead, watches what's
+//          left of its party (docs/coop.md Phase 7) and its line reports `watch`: whose view
+//          it got, how many of its ticks were the very text that player got, and whether the
+//          two copies ended equal. The last bot, if it's outside that party, asks to watch
+//          the same room and reports how it was refused (`refused`).
 // Bots keep their accounts and sessions between runs (in .bots.json here, by --base), as
 // sign-ups are limited per IP (T2); new ones wait out the limit. Each is marked a tester
 // (scripts/mark-tester.mjs), so it stays off the rankings and the admin board.
@@ -27,6 +32,7 @@ const { values: o } = parseArgs({
     drop: { type: 'string' },
     away: { type: 'string', default: '5' },
     'give-up': { type: 'string' },
+    watch: { type: 'boolean', default: false },
     parties: { type: 'string', default: '' },
   },
 });
@@ -113,6 +119,65 @@ async function party(members) {
   await api(lead.cookie, 'POST', '/party/start');
 }
 
+/** Each bot's latest ticks as text by tick number, its character and its copy, for --watch. */
+const seen = new Map();
+
+/**
+ * A watcher's socket (Phase 7) to a room: what it was told, the ticks it got, and how they
+ * compare with what the watched bot itself got.
+ */
+function watch(room, cookie, untilMs) {
+  return new Promise((resolve) => {
+    const w = { who: [], can: null, ticks: 0, same: 0, differ: 0, over: null, copiesEqual: null };
+    let copy = null;
+    let you = 0;
+    const ws = new WebSocket(`${base.replace(/^http/, 'ws')}/api/raid-room/${room}/watch`, {
+      headers: { cookie },
+    });
+    // Its whole copy every 150th tick, to set beside the watched bot's at the same tick.
+    const snaps = new Map();
+    const end = () => {
+      const them = [...seen.values()].find((b) => b.you === you);
+      for (const [tick, mine] of snaps) {
+        const theirs = them?.snaps.get(tick);
+        if (theirs !== undefined) w.copiesEqual = (w.copiesEqual ?? true) && theirs === mine;
+      }
+      resolve(w);
+    };
+    ws.addEventListener('error', () => {});
+    ws.addEventListener('close', (ev) => {
+      w.closed = ev.code;
+      end();
+    });
+    ws.addEventListener('message', (ev) => {
+      const text = String(ev.data);
+      const m = JSON.parse(text);
+      if (m.t === 'watching') {
+        w.who.push(m.who);
+        w.can = m.can;
+      } else if (m.t === 'welcome') {
+        copy = m.state;
+        you = m.you;
+      } else if (m.t === 'tick') {
+        w.ticks++;
+        if (m.p) copy = lib.apply(copy, m.p);
+        if (m.n % 150 === 0) snaps.set(m.n, JSON.stringify(copy));
+        const theirs = [...seen.values()].find((b) => b.you === you)?.texts.get(m.n);
+        // The watched bot may not have taken this tick yet: checked a little later.
+        if (theirs === undefined)
+          setTimeout(() => {
+            const late = [...seen.values()].find((b) => b.you === you)?.texts.get(m.n);
+            if (late === text) w.same++;
+            else w.differ++;
+          }, 500);
+        else if (theirs === text) w.same++;
+        else w.differ++;
+      } else if (m.t === 'over') w.over = m.why;
+    });
+    setTimeout(() => ws.close(1000, 'done'), Math.max(0, untilMs - Date.now() - 1500));
+  });
+}
+
 async function bot(i, { name, cookie }) {
   await api(cookie, 'POST', '/raids', { raid: o.raid });
   const q0 = Date.now();
@@ -184,6 +249,7 @@ async function bot(i, { name, cookie }) {
           if (copy && m.state.tick < last) r.rolledBack += last - m.state.tick;
           copy = m.state;
           you = m.you;
+          seen.set(name, { you, texts: new Map(), snaps: new Map() });
           r.spawn = m.spawn;
           last = 0;
           lastAt = 0;
@@ -204,11 +270,27 @@ async function bot(i, { name, cookie }) {
           } catch {
             r.applyErrors++;
           }
-        } else if (m.t === 'over') r.over = m.why;
+          const mine = seen.get(name);
+          if (m.n % 150 === 0) mine.snaps.set(m.n, JSON.stringify(copy));
+          mine.texts.set(m.n, text);
+          mine.texts.delete(m.n - 600);
+        } else if (m.t === 'over') {
+          r.over = m.why;
+          // Dead, with --watch: on to what's left of the party, until the run ends.
+          if (o.watch && i === 0 && !watching) watching = watch(room, cookie, t0 + secs * 1000);
+        }
       });
     }
   };
+  let watching = null;
   dial();
+  // --watch: the last bot, still playing, asks to watch the first bot's room and is refused.
+  let refused = null;
+  if (o.watch && i === n - 1 && i > 0)
+    setTimeout(
+      () => (refused = watch(room, cookie, t0 + (Number(o['give-up'] ?? 0) + 4) * 1000)),
+      (Number(o['give-up'] ?? 0) + 2) * 1000,
+    );
   if (o['give-up'] && i === 0)
     setTimeout(
       () => sockets[0]?.send(JSON.stringify({ t: 'giveUp' })),
@@ -258,6 +340,12 @@ async function bot(i, { name, cookie }) {
   };
   await done;
   const me = copy?.entities?.find((e) => e.id === you);
+  // A watcher outlives its own raid: it runs until the others are done.
+  if (watching) r.watch = await watching;
+  if (refused) {
+    const w = await refused;
+    r.refused = w.over ?? `closed ${w.closed}`;
+  }
   return {
     ...r,
     kB: +(r.bytes / Math.max(1, r.ticks) / 1000).toFixed(2),

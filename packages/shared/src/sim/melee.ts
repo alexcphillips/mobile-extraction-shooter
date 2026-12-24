@@ -99,7 +99,7 @@ export function updateMelee(
     const rz = -Math.cos(yaw) * cp;
     const wall = world.raycast(ox, oy, oz, rx, ry, rz, def.reach, worldHit);
     const reach = Math.min(wall, def.reach);
-    const body = raycastCharacters(state, ox, oy, oz, rx, ry, rz, reach, c.id, charHit);
+    const body = raycastCharacters(state, ox, oy, oz, rx, ry, rz, reach, c.id, charHit, world);
     if (i === 0 || body < Infinity) {
       dx = rx;
       dy = ry;

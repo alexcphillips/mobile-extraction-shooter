@@ -6,6 +6,7 @@
     "assets": "node ../../scripts/raid-assets.mjs",
     "predeploy": "npm run assets",
     "deploy": "node ../../scripts/prod-check.mjs --configs && wrangler deploy",
+    "postdeploy": "node ../../scripts/shared-build.mjs --deployed",
     "typecheck": "tsc -p ."
   },
   "dependencies": {

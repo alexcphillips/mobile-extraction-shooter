@@ -961,7 +961,10 @@ function armDepth(
   let worst = 0;
   for (let i = 0; i < 2; i++) {
     // The upper arm from under the armpit: at the shoulder it rests on the ribs, as arms do.
-    const [a, b, r, from] = i === 0 ? [s, e, UPPER_R, SHOULDER_CAP] : [e, w, FORE_R, 0];
+    const a = i === 0 ? s : e;
+    const b = i === 0 ? e : w;
+    const r = i === 0 ? UPPER_R : FORE_R;
+    const from = i === 0 ? SHOULDER_CAP : 0;
     for (let k = 0; k <= 6; k++) {
       const t = from + ((1 - from) * k) / 6;
       cp.lerpVectors(a, b, t).applyMatrix4(chestInv);

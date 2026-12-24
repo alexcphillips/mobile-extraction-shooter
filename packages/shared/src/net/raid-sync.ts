@@ -80,6 +80,17 @@ export class RaidSync {
     return { ...(strip(this.shared.mirror) as Json), ...(strip(p.mirror) as Json) };
   }
 
+  /**
+   * A player's whole copy as it stands, what they hold once they've applied every patch
+   * sent: a watcher starts from it (Phase 7). Null if they aren't being sent to. It leaves
+   * their own sync as it is.
+   */
+  copy(id: EntityId): Json | null {
+    const p = this.players.get(id);
+    if (!p) return null;
+    return { ...(strip(this.shared.mirror) as Json), ...(strip(p.mirror) as Json) };
+  }
+
   /** What a player's copy should be now (after next()): for tests and checks. */
   expected(state: SimState, id: EntityId): Json {
     const p = this.players.get(id)!;

@@ -200,7 +200,7 @@ describe('the body past the column (CH-5d)', () => {
 
   it('crouched, the head pushes back off a wall but never stops a turn', () => {
     const w = world([box(-3, -3, 3, -0.4)]);
-    const { c, go } = run(w, 0, { crouch: true }, 30);
+    const { c } = run(w, 0, { crouch: true }, 30);
     expect(c.height).toBeCloseTo(MOVEMENT.crouchHeight);
     expect(c.z).toBeGreaterThan(0.05);
     // Into a corner with a wall on the right too, every turn goes through.

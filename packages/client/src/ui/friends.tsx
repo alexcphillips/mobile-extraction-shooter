@@ -1,6 +1,8 @@
 import { SOCIAL, type Activity, type Friend, type FriendsResponse, type Party } from '@mes/shared';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AccountError } from '../account';
+import { loadRaid } from '../content';
+import { watchUrl } from '../net/watch-link';
 import { fetchFriends } from '../social';
 
 /*
@@ -14,8 +16,24 @@ const ACTIVITY: Record<Friend['activity'], string> = {
   raid: 'In a raid',
 };
 
+/** A raid's name, or nothing for one this build doesn't have (a newer server's). */
+function raidName(id: string): string | null {
+  try {
+    return loadRaid(id).name;
+  } catch {
+    return null;
+  }
+}
+
+/** Where to go to watch a friend's raid, or null when they're in none that has started. */
+export function watchFriendUrl(f: Friend): string | null {
+  return f.raid?.started && raidName(f.raid.raid) ? watchUrl({ friend: f.id }, f.raid.raid) : null;
+}
+
 export function friendLine(f: Friend, party: Party | null): string {
-  const parts = [ACTIVITY[f.activity]];
+  const parts = [f.raid && !f.raid.started ? 'Finding a raid' : ACTIVITY[f.activity]];
+  const map = f.raid && raidName(f.raid.raid);
+  if (map) parts.push(map);
   if (f.device && f.activity !== 'offline') parts.push(f.device === 'pc' ? 'PC' : 'phone');
   if (party?.members.some((m) => m.id === f.id)) parts.push('in your party');
   else if (f.inParty) parts.push('in a party');

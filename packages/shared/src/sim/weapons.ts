@@ -29,7 +29,7 @@ import {
   type WeaponDef,
 } from '../content/items';
 import type { Item } from '../inventory/grid';
-import { createRng, nextFloat, type Rng } from '../rng';
+import { createRng, keyedHash, nextFloat, type Rng } from '../rng';
 import { TICK_SECONDS } from '../tick';
 import { createRayHit, type CollisionWorld } from '../world/collision-world';
 import { HEALTH, badlyHurt, brokenArms, shootCharacter, type Wound } from './health';
@@ -229,7 +229,10 @@ export function weaponStats(items: ItemDb, w: WeaponState, out: WeaponStats): We
     ? capacityOf(items, w.attachments.magazine) || def.magazine
     : def.magazine;
   const p = out.points;
-  for (const stat of GUN_STATS) p[stat] = pointsOf(items, w, stat);
+  for (let i = 0; i < GUN_STATS.length; i++) {
+    const stat = GUN_STATS[i]!;
+    p[stat] = pointsOf(items, w, stat);
+  }
   // Handling points from its attachments speed its reload from the gun's own (HANDLING).
   const handier = p.handling - def.stats.handling;
   out.reloadTime = def.reloadTime * Math.max(0.1, 1 - handier * HANDLING.reloadPerPoint);
@@ -247,7 +250,8 @@ export function weaponStats(items: ItemDb, w: WeaponState, out: WeaponStats): We
   out.range = statAt('range', p.range);
   out.rangeScale = ((def.barrelRange ?? 1) * out.range) / statAt('range', def.stats.range);
   // The exceptions to handling a part names (aimTime, reloadTime), and magazines.
-  for (const slot of ATTACHMENT_SLOTS) {
+  for (let i = 0; i < ATTACHMENT_SLOTS.length; i++) {
+    const slot = ATTACHMENT_SLOTS[i]!;
     const id = w.attachments[slot];
     // A folded stock counts as not there (WF-1), and a laser switched off.
     if (slot === 'stock' && w.folded) continue;
@@ -793,8 +797,12 @@ export function updateWeapon(
       startReload(state, c, items, w, s);
     } else if (def.fireMode === 'auto' || pulled) {
       const seed = input?.seed;
-      const rolls = seed === undefined ? state : { rng: shotRng(seed, state.shotSalt ?? 0) };
-      const kicks = seed === undefined ? state : { rng: shotRng(seed, 0) };
+      const key = state.shotKey;
+      const rolls =
+        seed === undefined
+          ? state
+          : { rng: key ? createRng(keyedHash(key[0], key[1], state.tick, c.id)) : shotRng(seed) };
+      const kicks = seed === undefined ? state : { rng: shotRng(seed) };
       // The epsilon stops rounding from delaying a shot by a tick.
       while (w.cooldown <= 1e-9 && w.mag > 0) {
         fire(state, c, def, s, w, world, items, rolls, kicks, seed, predict);
@@ -847,11 +855,13 @@ function updateMagCheck(
 
 /**
  * The rolls for a player's shots from one input (PlayerInput.seed). The kick's are the same
- * on the phone and the raid server, so the sights move as predicted. The spread's mix in the
- * raid server's secret (SimState.shotSalt, C21), so a modified phone can't choose or foresee
- * where its shots go: the phone's tracers are its guess, the server's the hit.
+ * on the phone and the raid server, so the sights move as predicted (the raid loop keeps a
+ * phone from picking its seeds: SEED_AHEAD). The spread's are these only on the phone, as
+ * its guess for the tracers: the raid server rolls its own from its secret, the tick and
+ * the shooter (SimState.shotKey, C21), so a modified phone can't choose or foresee where
+ * its shots go, whatever it sends and however many of its shots it has watched land.
  */
-const shotRng = (seed: number, salt: number): Rng => createRng(Math.imul(seed ^ salt, 0x9e3779b1));
+const shotRng = (seed: number): Rng => createRng(Math.imul(seed, 0x9e3779b1));
 
 /**
  * Firing and reloading take no rounds: the infinite ammo cheat or an admin spawner gun.
@@ -912,7 +922,11 @@ function finishReload(
     return;
   }
   const out = old === null ? 0 : w.mag;
-  if (!endless && out > 0 && !fitsBack(c, items, grids, round, s.magazine, { item: old!, count: out }))
+  if (
+    !endless &&
+    out > 0 &&
+    !fitsBack(c, items, grids, round, s.magazine, { item: old!, count: out })
+  )
     return;
   const taken = endless ? s.magazine : takeAmmo(c, round, s.magazine, grids);
   if (taken === 0) return;
@@ -1021,13 +1035,26 @@ function castShot(
   for (let n = 0; n < GLASS.maxPerShot; n++) {
     const pane = glassHit(world, worldHit);
     if (pane < 0 || world.glass[pane]!.bulletproof) break;
-    if (raycastCharacters(state, ox, oy, oz, dx, dy, dz, wd, c.id, charHit) < Infinity) break;
+    if (raycastCharacters(state, ox, oy, oz, dx, dy, dz, wd, c.id, charHit, world) < Infinity)
+      break;
     // Only the host breaks it: until then the shot is drawn stopping there.
     if (predict) break;
     breakGlass(state, world, pane, c.id);
     wd = world.raycast(ox, oy, oz, dx, dy, dz, s.range, worldHit);
   }
-  const cd = raycastCharacters(state, ox, oy, oz, dx, dy, dz, Math.min(wd, s.range), c.id, charHit);
+  const cd = raycastCharacters(
+    state,
+    ox,
+    oy,
+    oz,
+    dx,
+    dy,
+    dz,
+    Math.min(wd, s.range),
+    c.id,
+    charHit,
+    world,
+  );
   const d = Math.min(wd, cd, s.range);
   let hit: ShotEvent['hit'] = 'none';
   if (cd < Infinity) {

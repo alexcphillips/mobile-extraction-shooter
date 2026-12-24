@@ -5,6 +5,9 @@
 // Usage: node scripts/prod-check.mjs [--configs] [--dist packages/client/dist] [--root <dir>]
 //   --configs: the configs and deploy commands only (no build needed).
 //   --root: another copy of the repo to check (its tests use one).
+// It also holds the client's build to the raid server's (docs/coop.md C30): a client built
+// from other shared code than the raid server last deployed from here would be told to
+// reload by every raid, for ever, so that deploy is refused: deploy both (deploy:all).
 // Exits 1 with what's wrong. scripts/deploy.mjs runs it before every deploy.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -74,6 +77,40 @@ export function checkBundle(dir) {
   return out;
 }
 
+/** Where the raid package's postdeploy notes the shared code it deployed (shared-build.mjs). */
+export const DEPLOYED_BUILD = 'packages/raid/.deployed-build';
+
+/**
+ * What's wrong between the client build in dir and the raid server last deployed from this
+ * copy of the repo: nothing if they're built from the same shared code, or if no raid
+ * deploy has been noted yet (then it only says so).
+ */
+export function checkBuilds(root, dir) {
+  const file = join(root, DEPLOYED_BUILD);
+  if (!existsSync(file)) {
+    console.log(
+      'prod-check: no raid server deploy noted yet, so the client build is not held to one',
+    );
+    return [];
+  }
+  const deployed = readFileSync(file, 'utf8').trim();
+  if (!deployed || !existsSync(dir)) return [];
+  let found = false;
+  const walk = (d) => {
+    for (const name of readdirSync(d)) {
+      const path = join(d, name);
+      if (statSync(path).isDirectory()) walk(path);
+      else if (name.endsWith('.js') && readFileSync(path, 'utf8').includes(deployed)) found = true;
+    }
+  };
+  walk(dir);
+  return found
+    ? []
+    : [
+        `the client is built from other shared code than the raid server last deployed (${deployed}): every raid would tell it to reload. Deploy both: npm run deploy:all`,
+      ];
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { values: o } = parseArgs({
     options: { configs: { type: 'boolean' }, dist: { type: 'string' }, root: { type: 'string' } },
@@ -82,6 +119,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const problems = [
     ...checkConfigs(root),
     ...(o.configs ? [] : checkBundle(resolve(root, o.dist ?? 'packages/client/dist'))),
+    ...(o.configs ? [] : checkBuilds(root, resolve(root, o.dist ?? 'packages/client/dist'))),
   ];
   for (const p of problems) console.error(`prod-check: ${p}`);
   if (problems.length) process.exit(1);

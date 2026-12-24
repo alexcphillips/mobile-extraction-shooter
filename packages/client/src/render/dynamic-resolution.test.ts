@@ -10,8 +10,49 @@ function run(d: DynamicResolution, from: number, ms: number, dt: number, cpu: nu
 describe('dynamic resolution', () => {
   it('steps down while the GPU is behind, to its floor and no further', () => {
     const d = new DynamicResolution();
-    expect(run(d, 0, 1500, 33, 6)).toBeLessThan(1);
-    expect(run(d, 1500, 20_000, 33, 6)).toBe(DYNAMIC.min);
+    expect(run(d, 0, 1500, 40, 6)).toBeLessThan(1);
+    expect(run(d, 1500, 20_000, 40, 6)).toBe(DYNAMIC.min);
+  });
+
+  it('takes 30 frames a second that fewer pixels do not help as a cap: full resolution', () => {
+    // iOS Low Power Mode: every frame 33 ms whatever is drawn.
+    const d = new DynamicResolution();
+    expect(run(d, 0, 20_000, 33.3, 6)).toBe(1);
+    // and it stays there, not walking down again
+    expect(run(d, 20_000, 20_000, 33.3, 6)).toBe(1);
+    // the cap lifted, then a GPU really behind: it steps down as ever
+    run(d, 40_000, 3000, 16.7, 6);
+    expect(run(d, 43_000, 3000, 40, 6)).toBeLessThan(1);
+  });
+
+  it('goes back down when full resolution under a supposed cap runs slower than the cap', () => {
+    const d = new DynamicResolution();
+    let t = 0;
+    // A GPU that just makes 30 at the floor, and is slower at anything more.
+    for (let i = 0; i < 2000; i++) {
+      const dt = d.scale <= DYNAMIC.min ? 33.3 : 50;
+      d.frame(t, dt, 6);
+      t += dt;
+    }
+    expect(d.scale).toBe(DYNAMIC.min);
+  });
+
+  it('steps down twice as far when far behind, and one step when just behind', () => {
+    const far = new DynamicResolution();
+    run(far, 0, 1100, 40, 6);
+    expect(far.scale).toBe(1 - DYNAMIC.step * 2);
+    const near = new DynamicResolution();
+    run(near, 0, 1100, 24, 6);
+    expect(near.scale).toBe(1 - DYNAMIC.step);
+  });
+
+  it('starts where the last raid settled, if that is a share it could have reached', () => {
+    expect(new DynamicResolution(0.7).scale).toBe(0.7);
+    expect(new DynamicResolution(0.2).scale).toBe(1);
+    expect(new DynamicResolution(Number.NaN).scale).toBe(1);
+    // and comes back up from there once frames are smooth
+    const d = new DynamicResolution(0.7);
+    expect(run(d, 0, DYNAMIC.raiseAfterMs + 2500, 16.7, 6)).toBeGreaterThan(0.7);
   });
 
   it('leaves it alone when our own work is what is slow', () => {

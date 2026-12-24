@@ -28,7 +28,8 @@
 //           more, sampled each frame) and allocation per frame (the heap's rises).
 //   alloc   with --alloc, where the minute's allocation came from (a sampled heap profile),
 //           by the game's own function and its callers: start there when a map's allocation
-//           is over budget.
+//           is over budget. With --build the build isn't minified then, so the names read;
+//           its download sizes aren't a player's.
 //   kit     the heaviest-drawn enemy in the raid: its triangles and meshes (draw calls).
 //   load    page open to the raid's first frame (median of the loads), the map's nav bake.
 // Then the client build's files (raw and gzipped; --no-build reuses packages/client/dist) and
@@ -78,7 +79,7 @@ function allocSites(profile) {
     totalMB: total / 1048576,
     top: [...sites]
       .sort((a, b) => b[1] - a[1])
-      .slice(0, 12)
+      .slice(0, 30)
       .map(([site, b]) => ({ site, mb: b / 1048576 })),
   };
 }
@@ -143,7 +144,10 @@ async function servePerfBuild() {
   const { extname } = await import('node:path');
   const out = resolve(ROOT, 'node_modules/.cache/perf-build');
   process.stderr.write('building the perf build…\n');
-  execFileSync('npx', ['vite', 'build', '--mode', 'perf', '--outDir', out, '--emptyOutDir'], {
+  // With --alloc the names stay readable, so the profile names the game's own functions.
+  const readable = ALLOC ? ['--minify', 'false'] : [];
+  const build = ['vite', 'build', '--mode', 'perf', '--outDir', out, '--emptyOutDir'];
+  execFileSync('npx', [...build, ...readable], {
     cwd: resolve(ROOT, 'packages/client'),
     stdio: 'ignore',
   });
@@ -335,6 +339,8 @@ async function minute(secs) {
       new Promise((res) => {
         const R = globalThis.__raid;
         const times = [];
+        /** Each frame over 50 ms: which frame of the minute, and how long. */
+        const long = [];
         let gcs = 0;
         let alloc = 0;
         let lastHeap = performance.memory.usedJSHeapSize;
@@ -346,6 +352,7 @@ async function minute(secs) {
         R.step.go = true;
         const f = (now) => {
           times.push(now - last);
+          if (now - last > 50) long.push({ frame: times.length, ms: Math.round(now - last) });
           last = now;
           R.controls.yaw += 0.012; // a slow look round while walking
           const heap = performance.memory.usedJSHeapSize;
@@ -361,6 +368,7 @@ async function minute(secs) {
               median: times[Math.floor(times.length / 2)],
               p95: times[Math.floor(times.length * 0.95)],
               over50: times.filter((t) => t > 50).length,
+              long,
               gcs,
               allocMBs: alloc / 1048576 / ((now - t0) / 1000),
               allocKB: alloc / 1024 / times.length,
@@ -543,6 +551,8 @@ for (const [id, m] of Object.entries(report.maps)) {
   console.log(
     `  ${MINUTE} s walking at the widest: frame ${w.median.toFixed(1)} median / ${w.p95.toFixed(1)} p95 ms, ${w.over50} over 50 ms; ${w.frames} frames, ${w.gcs} GCs, ${w.allocKB.toFixed(0)} KB allocated a frame`,
   );
+  if (w.long.length)
+    console.log(`  long frames: ${w.long.map((l) => `frame ${l.frame} ${l.ms} ms`).join(', ')}`);
   console.log(`  heaviest enemy drawn: ${k(m.kit.triangles)} tris, ${m.kit.meshes} meshes`);
   if (m.memory)
     console.log(

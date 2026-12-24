@@ -43,6 +43,7 @@ import { loadItems } from './content';
 import { body, fail, isObject } from './errors';
 import { AT_VERSION, profileResponse, writeProfile, type Why } from './profiles';
 import { parseRef } from './vendors';
+import { profileWorth } from './worth';
 
 /*
  * The player market (features/market.md; the rules are shared market.ts). Every change is
@@ -88,12 +89,23 @@ function writeProfileIf(
   cond: string,
   ...binds: (string | number)[]
 ) {
-  return db
-    .prepare(
-      `UPDATE profiles SET version = version + 1, data = ?, updated_at = ?, why = ?
+  return (
+    db
+      .prepare(
+        `UPDATE profiles SET version = version + 1, data = ?, updated_at = ?, why = ?, worth = ?
        WHERE account_id = ? AND version = ? AND ${cond}`,
-    )
-    .bind(JSON.stringify(p), Date.now(), why, account, version, ...binds);
+      )
+      // Its worth with it, as writeProfile does, or the money board lags a market trade.
+      .bind(
+        JSON.stringify(p),
+        Date.now(),
+        why,
+        profileWorth(loadItems(), p),
+        account,
+        version,
+        ...binds,
+      )
+  );
 }
 
 /** A total as an error message writes it: "$1,250". */
@@ -281,7 +293,7 @@ market.get('/mine', async (c) => {
            AND ((${OPEN}) OR (l.returned_at IS NULL AND l.remaining > 0) OR l.created_at > ?)
          ORDER BY l.created_at DESC LIMIT 100`,
       )
-      .bind(account, now, now - 2 * MARKET.durationMs)
+      .bind(account, now, now - MARKET.historyMs)
       .all<ListingRow>(),
     db
       .prepare(

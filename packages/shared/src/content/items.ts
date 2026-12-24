@@ -276,15 +276,16 @@ export const COMMON_TYPES: ReadonlySet<string> = new Set(['weapon', 'attachment'
  * prices follow rarity; design/quests-and-vendors.md). Money (cash) is left out.
  * checkItems holds content to this. The low bands were raised together (the user's call,
  * 2026-12-22) so a full bag of common loot pays its share of a kit
- * (features/vendors-and-quests.md → Income; scripts/economy-report.mjs).
+ * (features/vendors-and-quests.md → Income; scripts/economy-report.mjs). Legendary overlaps
+ * mythic at the top so a many-cell legendary can out-price a one-cell mythic (the user's call).
  */
 export const LOOT_VALUE_BANDS: Readonly<Record<Rarity, readonly [number, number]>> = {
   common: [800, 3500],
   uncommon: [3500, 6500],
   rare: [6500, 12000],
   epic: [12000, 30000],
-  legendary: [30000, 75000],
-  mythic: [75000, 250000],
+  legendary: [30000, 90000],
+  mythic: [75000, 300000],
 };
 
 /**

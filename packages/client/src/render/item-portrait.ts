@@ -5,9 +5,7 @@ import {
   type ItemDb,
   type ItemDef,
   type ItemView,
-  type AttachmentSlot,
   type ModelShape,
-  type WeaponDef,
   type WeaponState,
   noAttachments,
 } from '@mes/shared';

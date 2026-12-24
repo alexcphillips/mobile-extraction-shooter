@@ -1342,3 +1342,52 @@ body:has(#mag-check.on) #ammo {
   font-weight: 700;
   font-size: var(--fs-body);
 }
+
+/* Watching someone's raid (Phase 7): whose view it is, the next of your party, and the way
+   out. Below the health figure. The move stick goes: nothing here is the watcher's to move. */
+#watch-bar {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 84px);
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 6px;
+  background: var(--panel-glass);
+  color: var(--text);
+  font: var(--fs-body) / 1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Over their inventory it drops to the foot, clear of the gear and the tabs. */
+body:has(#raid:not([hidden])) #watch-bar {
+  top: auto;
+  bottom: calc(env(safe-area-inset-bottom) + 8px);
+}
+
+#watch-bar button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+}
+
+#watch-bar button[hidden] {
+  display: none;
+}
+
+body.watching #stick,
+body.watching #sprint-lock {
+  display: none !important;
+}
+
+/* Their hotbar and screens show as theirs, but nothing on them can be pressed. */
+body.watching :is(#controls, #raid) {
+  pointer-events: none;
+}

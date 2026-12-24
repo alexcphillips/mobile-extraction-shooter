@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { matchedRoutes } from 'hono/route';
 import { PROTOCOL_VERSION, TICK_RATE, type HelloResponse } from '@mes/shared';
 import { admin, adminOnly } from './admin';
 import { auth, signedIn, type AppEnv } from './auth';
@@ -26,47 +27,44 @@ app.get('/hello', (c) =>
   }),
 );
 
+/**
+ * The routes anyone may call signed out. Every other route needs a session: a new route is
+ * signed-in without being told to be, and one meant for everyone is named here on purpose
+ * (index.test.ts walks every route signed out).
+ */
+export const PUBLIC = new Set([
+  'GET /api/hello',
+  'POST /api/register',
+  'POST /api/login',
+  'POST /api/logout',
+]);
+
+// Admin routes answer not-found off the dev server; first, so nothing tells they're there.
+app.use('/admin/*', adminOnly);
+app.use('*', async (c, next) => {
+  if (PUBLIC.has(`${c.req.method} ${c.req.path}`)) return next();
+  // A path no route serves is not-found, signed in or not (middleware is every method's).
+  if (!matchedRoutes(c).some((r) => r.method !== 'ALL')) return next();
+  return signedIn(c, next);
+});
+
 app.route('/', auth);
-app.use('/profile', signedIn);
 app.route('/profile', profiles);
-app.use('/stash/*', signedIn);
-app.use('/settings', signedIn);
 app.route('/settings', settingsRoute);
-app.use('/raids', signedIn);
-app.use('/raids/*', signedIn);
 app.route('/raids', raids);
-app.use('/vendors/*', signedIn);
 app.route('/vendors', vendors);
-app.use('/hangar/*', signedIn);
 app.route('/hangar', hangar);
-app.use('/market', signedIn);
-app.use('/market/*', signedIn);
 app.route('/market', market);
-app.use('/mail/*', signedIn);
 app.route('/mail', mail);
-app.use('/quests/*', signedIn);
 app.route('/quests', quests);
-app.use('/friends', signedIn);
-app.use('/friends/*', signedIn);
 app.route('/friends', friends);
-app.use('/leaderboards', signedIn);
-app.use('/leaderboards/*', signedIn);
 app.route('/leaderboards', leaderboards);
-app.use('/record', signedIn);
-app.use('/record/*', signedIn);
 app.route('/record', record);
-app.use('/party', signedIn);
-app.use('/party/*', signedIn);
 app.route('/party', party);
-app.use('/presence', signedIn);
 app.route('/presence', presence);
-app.use('/raid-room/*', signedIn);
 app.route('/raid-room', raidRooms);
-app.use('/raid-queue', signedIn);
 app.route('/raid-queue', raidQueue);
-app.use('/errors', signedIn);
 app.route('/errors', clientErrors);
-app.use('/admin/*', adminOnly, signedIn);
 app.route('/admin', admin);
 
 app.notFound((c) => fail(c, 'not-found'));

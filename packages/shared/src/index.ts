@@ -29,6 +29,7 @@ export {
   type BuyRequest,
   type EndRaidRequest,
   type RaidPerf,
+  type RaidDeath,
   type RaidNet,
   type RaidNetDevice,
   type NetMark,
@@ -1031,16 +1032,32 @@ export {
   INPUTS_PER_MESSAGE,
   GRACE_TICKS,
   type RaidCheckpoint,
+  CHECKPOINT_VERSION,
+  loadCheckpoint,
+  faultResult,
   type RaidContent,
   type RaidCheats,
   type RaidJoiner,
   type RaidWelcome,
   type RaidTick,
   type RaidOver,
+  type RaidWatching,
+  type RaidUiNews,
   type ToPlayer,
+  type ToWatcher,
+  type FromWatcher,
   type ToRaid,
   type RaidResultOut,
 } from './net/raid-loop';
+export { NO_UI, RAID_TABS, cleanUi, type RaidTab, type RaidUi } from './net/raid-ui';
+export {
+  maySwap,
+  watchSeat,
+  watchable,
+  type WatchAsk,
+  type WatchRefusal,
+  type WatchSeat,
+} from './net/watch';
 export { cleanInput, limitTurn, MOST_ACTIONS, TURN_PER_TICK } from './net/clean-input';
 export { newTally, raidResult, type Tally } from './net/raid-result';
 export {

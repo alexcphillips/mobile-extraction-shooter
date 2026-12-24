@@ -145,6 +145,40 @@ export function playedToday(db: D1Database, account: string, now = Date.now()) {
 /** A SQL condition, true while the account's profile is still at a version (2 binds). */
 export const AT_VERSION = '(SELECT version FROM profiles WHERE account_id = ?) = ?';
 
+/**
+ * Who writes each field of a profile. The stash save takes `stash` fields from the phone
+ * and every other from the stored profile, so a field is the server's unless it's named
+ * the stash's here: a new one fails the typecheck until it's given a side.
+ */
+const WRITTEN_BY: Record<keyof Profile, 'stash' | 'server'> = {
+  formatVersion: 'server',
+  money: 'server',
+  xp: 'server',
+  stash: 'stash',
+  gear: 'stash',
+  quests: 'server',
+  vendors: 'server',
+  hangar: 'server',
+  turnedIn: 'server',
+  mail: 'server',
+};
+
+/**
+ * The profile a stash save writes: the stored one, with only the stash's fields taken from
+ * what the phone sent. The checks before it refuse a save that tried to change more, so
+ * the phone hears of it; this is what makes sure it can't, whatever they miss.
+ */
+export function stashSaved(stored: Profile, sent: Profile): Profile {
+  const out = { ...stored } as Record<string, unknown>;
+  for (const [k, by] of Object.entries(WRITTEN_BY)) {
+    if (by !== 'stash') continue;
+    const v = (sent as unknown as Record<string, unknown>)[k];
+    if (v === undefined) delete out[k];
+    else out[k] = v;
+  }
+  return out as unknown as Profile;
+}
+
 export const profiles = new Hono<AppEnv>();
 
 profiles.get('/', async (c) =>
@@ -202,7 +236,8 @@ profiles.put('/', async (c) => {
     return fail(c, 'invalid', 'armor mended by more than repair kits spent');
 
   restGear(next.gear);
-  const res = await writeProfile(db, account, raw.version, next, 'stash').run();
+  const saved = stashSaved(current.profile, next);
+  const res = await writeProfile(db, account, raw.version, saved, 'stash').run();
   if (!res.meta.changes) return fail(c, 'stale');
   return c.json(await profileResponse(db, account));
 });

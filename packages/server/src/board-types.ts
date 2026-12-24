@@ -381,6 +381,11 @@ export interface MapPoint {
   outcome: 'extracted' | 'killed' | 'mia';
   /** Seconds into the raid. */
   seconds: number;
+  /** A death someone dealt (RaidDeath): who, and where the blow came from, x and z. */
+  by?: string;
+  from?: [number, number];
+  /** Whether a shot did it: `from` is then where it left from, else where the killer was. */
+  shot?: boolean;
 }
 
 export interface MapStat {

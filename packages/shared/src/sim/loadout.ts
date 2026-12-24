@@ -70,7 +70,7 @@ export function equipLoadout(c: Character, items: ItemDb, loadout: LoadoutDef, r
   for (const k of loadout.carried ?? []) {
     if (k.chance !== undefined && nextFloat(rng) >= k.chance) continue;
     for (let i = 0; i < (k.count ?? 1); i++) {
-      const item = createItem(items, k.item);
+      const item = createItem(items, k.item, 1, rng);
       if (k.left !== undefined && item.left !== undefined) item.left = Math.min(item.left, k.left);
       stow(c, items, item);
     }
@@ -98,7 +98,7 @@ function rollArmor(
       armor.fitted =
         itemDef(items, f.item).type === 'visor'
           ? createArmor(items, f.item, condition)
-          : createItem(items, f.item);
+          : createItem(items, f.item, 1, rng);
   }
   return armor;
 }
@@ -112,7 +112,7 @@ function rollContainer(
 ): void {
   if (!options?.length) return;
   const o = byWeight(rng, options);
-  if (o.item !== null) equip(c, items, slot, createItem(items, o.item));
+  if (o.item !== null) equip(c, items, slot, createItem(items, o.item, 1, rng));
 }
 
 /** One of options by weight, stowed: grenades, or a group of meds (the same shape). */
@@ -127,5 +127,5 @@ function rollGrenades(
   if (o.item === null) return;
   const [min, max] = o.count ?? [1, 1];
   const n = min + Math.floor(nextFloat(rng) * (max - min + 1));
-  for (let i = 0; i < n; i++) stow(c, items, createItem(items, o.item));
+  for (let i = 0; i < n; i++) stow(c, items, createItem(items, o.item, 1, rng));
 }

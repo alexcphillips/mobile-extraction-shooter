@@ -4,6 +4,7 @@
  * once per sound as it starts, rather than by Web Audio's PannerNode, whose HRTF mode is
  * too dear for the phone and whose equal-power mode does no more than this.
  */
+import { hypot, hypot3 } from '@mes/shared';
 
 export const SPATIAL = {
   /** The highest a filter goes: as good as none. */
@@ -56,12 +57,12 @@ export function place(
   const dx = x - l.x;
   const dy = y - l.y;
   const dz = z - l.z;
-  const d = Math.hypot(dx, dy, dz);
+  const d = hypot3(dx, dy, dz);
   if (d >= range) return false;
   const left = 1 - d / range;
   out.gain = left * left * (SPATIAL.near / (SPATIAL.near + d));
   out.cutoff = SPATIAL.open * Math.pow(SPATIAL.far / SPATIAL.open, d / range);
-  const flat = Math.hypot(dx, dz);
+  const flat = hypot(dx, dz);
   if (flat > 1e-3) {
     const sy = Math.sin(l.yaw);
     const cy = Math.cos(l.yaw);
@@ -115,7 +116,7 @@ export function placeShot(
 ): boolean {
   const D = DISTANT_SHOT;
   const reach = range * D.reach;
-  const d = Math.hypot(x - l.x, y - l.y, z - l.z);
+  const d = hypot3(x - l.x, y - l.y, z - l.z);
   if (d >= reach) return false;
   const near = place(out, l, x, y, z, Math.max(range, d + 1e-3), occluded);
   const nearGain = d < range && near ? out.gain : 0;

@@ -19,7 +19,7 @@ export const NEVER_SENT: ReadonlySet<string> = new Set([
   'events',
   'ai',
   'waves',
-  'shotSalt',
+  'shotKey',
 ]);
 
 /** Ticks over which every element of a tracked list is rechecked once. */

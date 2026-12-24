@@ -1,3 +1,4 @@
+import { SHARED_BUILD, reloadForUpdate } from './build';
 import { GRACE_TICKS, INPUTS_PER_MESSAGE, TICK_RATE } from '@mes/shared';
 
 /*
@@ -47,7 +48,7 @@ export class RaidLink {
   static connect(room: string, query = ''): Promise<RaidLink> {
     const scheme = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const link = new RaidLink(
-      `${scheme}//${location.host}/api/raid-room/${encodeURIComponent(room)}${query}`,
+      `${scheme}//${location.host}/api/raid-room/${encodeURIComponent(room)}${query}${query ? '&' : '?'}build=${SHARED_BUILD}`,
     );
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -117,6 +118,12 @@ export class RaidLink {
     } else if (data.startsWith('{"t":"welcome"')) {
       // A whole new view (back after a loss): a reset raid's ticks may count from earlier.
       this.newest = 0;
+    } else if (data.startsWith('{"t":"over","why":"reload"')) {
+      // Not this client's raid server any more (C30): the page reloads for the new client
+      // and comes back into the raid. Nothing hears of it, so nothing ends the raid here.
+      this.closed = true;
+      reloadForUpdate();
+      return;
     } else if (data.startsWith('{"t":"over"')) {
       // The server is done with you: no dialing again.
       this.closed = true;

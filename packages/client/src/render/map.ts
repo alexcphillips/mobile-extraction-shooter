@@ -91,10 +91,16 @@ export interface MapView {
   glassBroken: boolean[];
   /** Containers with a searched look, by container id. */
   looks: Map<string, LookView>;
-  /** Every door at rest, merged: one draw call. Rebuilt as doors start and stop moving. */
+  /**
+   * Every door at rest, merged: one draw call. Each door keeps its own run of vertices
+   * (doorStarts), written where it rests and flattened to nothing while it moves, so a door
+   * starting or stopping rewrites only its own.
+   */
   doorBatch: THREE.Mesh;
   /** Which doors are in doorBatch, by door index. */
   batched: boolean[];
+  /** Where each door's vertices start in doorBatch, and one past the last door's. */
+  doorStarts: number[];
   /** Every doorknob, moved with its door; null with none. */
   knobs: THREE.InstancedMesh | null;
   /**
@@ -270,6 +276,7 @@ export function buildMap(map: CompiledMap, opts: { bake?: boolean; free?: boolea
     looks,
     doorBatch,
     batched: doors.map(() => false),
+    doorStarts: [],
     knobs,
     restoreChunks: () => undefined,
   };
@@ -283,6 +290,7 @@ export function buildMap(map: CompiledMap, opts: { bake?: boolean; free?: boolea
         // The doors at rest again, from their darkened meshes; those swinging stay out.
         const moving = view.batched.map((b) => !b);
         view.batched.fill(false);
+        view.doorStarts.length = 0;
         batchDoors(view, moving);
         return ok;
       })
@@ -422,16 +430,22 @@ export function updateSearchedLooks(
   containers: readonly { id: string; searched?: boolean }[],
 ): void {
   if (!view.looks.size) return;
-  for (const c of containers) {
+  for (let i = 0; i < containers.length; i++) {
+    const c = containers[i]!;
     const look = view.looks.get(c.id);
     const searched = !!c.searched;
     if (!look || (look.here && look.shown === searched)) continue;
     look.here = true;
     look.shown = searched;
+    if (!look.chunk.stale) staleLooks.push(look.chunk);
     look.chunk.stale = true;
   }
-  for (const look of view.looks.values()) if (look.chunk.stale) mergeLooks(look.chunk);
+  for (let i = 0; i < staleLooks.length; i++) mergeLooks(staleLooks[i]!);
+  staleLooks.length = 0;
 }
+
+/** The chunks updateSearchedLooks found changed, until it has merged them. */
+const staleLooks: LookChunk[] = [];
 
 function mergeLooks(chunk: LookChunk): void {
   chunk.stale = false;
@@ -449,30 +463,84 @@ function mergeLooks(chunk: LookChunk): void {
  * draws the others by themselves. Rebuilds the batch only when that changes.
  */
 function batchDoors(view: MapView, moving?: readonly boolean[]): void {
+  // The first time, and again once the bake has darkened the doors' own meshes: every
+  // door's run laid out, with what doesn't move with the door (its colors) copied in.
+  const fresh = view.doorStarts.length === 0 && view.doors.length > 0;
+  if (fresh) layDoors(view);
   let changed = false;
   for (let i = 0; i < view.doors.length; i++) {
     const d = view.doors[i]!;
     const rest = d.pivot.visible && !moving?.[i];
     d.mesh.visible = !rest;
-    if (view.batched[i] === rest) continue;
+    if (view.batched[i] === rest && !fresh) continue;
     view.batched[i] = rest;
-    changed = true;
+    if (!changed) {
+      changed = true;
+      view.root.updateMatrixWorld();
+      rootInverse.copy(view.root.matrixWorld).invert();
+    }
+    placeDoor(view, i, rest);
   }
-  if (!changed) return;
-  view.root.updateMatrixWorld();
-  rootInverse.copy(view.root.matrixWorld).invert();
-  const parts: THREE.BufferGeometry[] = [];
-  const matrices: THREE.Matrix4[] = [];
-  view.doors.forEach((d, i) => {
-    if (!view.batched[i]) return;
-    parts.push(d.mesh.geometry);
-    matrices.push(new THREE.Matrix4().multiplyMatrices(rootInverse, d.mesh.matrixWorld));
-  });
-  view.doorBatch.geometry.dispose();
-  view.doorBatch.geometry = mergeGeometry(parts, matrices);
-  view.doorBatch.visible = parts.length > 0;
 }
 
+/** A fresh geometry for doorBatch: a run of vertices per door, nothing placed yet. */
+function layDoors(view: MapView): void {
+  const starts = view.doorStarts;
+  starts.length = 0;
+  starts.push(0);
+  for (const d of view.doors)
+    starts.push(starts.at(-1)! + d.mesh.geometry.getAttribute('position').count);
+  const count = starts.at(-1)!;
+  const out = new THREE.BufferGeometry();
+  const first = view.doors[0]!.mesh.geometry;
+  for (const name of Object.keys(first.attributes)) {
+    const size = first.getAttribute(name).itemSize;
+    const data = new Float32Array(count * size);
+    if (name !== 'position' && name !== 'normal')
+      view.doors.forEach((d, i) =>
+        data.set(d.mesh.geometry.getAttribute(name).array as Float32Array, starts[i]! * size),
+      );
+    out.setAttribute(name, new THREE.BufferAttribute(data, size));
+  }
+  view.doorBatch.geometry.dispose();
+  view.doorBatch.geometry = out;
+  // Doors all over the map in one mesh: its bounds would take in the map anyway.
+  view.doorBatch.frustumCulled = false;
+  view.doorBatch.visible = count > 0;
+}
+
+/** Writes one door's run in doorBatch: where it rests, or nothing while it moves. */
+function placeDoor(view: MapView, i: number, rest: boolean): void {
+  const from = view.doorStarts[i]!;
+  const to = view.doorStarts[i + 1]!;
+  const own = view.doors[i]!.mesh;
+  const position = view.doorBatch.geometry.getAttribute('position') as THREE.BufferAttribute;
+  const normal = view.doorBatch.geometry.getAttribute('normal') as THREE.BufferAttribute;
+  if (rest) {
+    doorMatrix.multiplyMatrices(rootInverse, own.matrixWorld);
+    doorTurn.setFromMatrix4(doorMatrix);
+    const pos = own.geometry.getAttribute('position');
+    const nor = own.geometry.getAttribute('normal');
+    for (let k = 0; k < to - from; k++) {
+      doorPoint
+        .fromBufferAttribute(pos, k)
+        .applyMatrix4(doorMatrix)
+        .toArray(position.array, (from + k) * 3);
+      doorPoint
+        .fromBufferAttribute(nor, k)
+        .applyMatrix3(doorTurn)
+        .toArray(normal.array, (from + k) * 3);
+    }
+    normal.addUpdateRange(from * 3, (to - from) * 3);
+    normal.needsUpdate = true;
+  } else (position.array as Float32Array).fill(0, from * 3, to * 3);
+  position.addUpdateRange(from * 3, (to - from) * 3);
+  position.needsUpdate = true;
+}
+
+const doorMatrix = new THREE.Matrix4();
+const doorTurn = new THREE.Matrix3();
+const doorPoint = new THREE.Vector3();
 const rootInverse = new THREE.Matrix4();
 
 /**

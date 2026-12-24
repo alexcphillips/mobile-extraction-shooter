@@ -332,7 +332,7 @@ export function startQuests(
   for (const { item, spots } of objectives.extract) {
     const { x, y, z } = at(spots[nextInt(state.rng, spots.length)]!);
     const yaw = nextFloat(state.rng) * Math.PI * 2;
-    addGround(state, { item: createItem(items, item, 1), x, y, z, yaw });
+    addGround(state, { item: createItem(items, item, 1, state.rng), x, y, z, yaw });
   }
 }
 
@@ -417,7 +417,8 @@ export function updateRaid(state: SimState): void {
   if (!raid) return;
   const timeUp = state.tick >= raid.endTick;
   let gone = false;
-  for (const c of state.entities) {
+  for (let i = 0; i < state.entities.length; i++) {
+    const c = state.entities[i]!;
     if (c.ai || c.health.dead) continue;
     const p = extractionAt(state, c);
     // Standing in one whose needs aren't met doesn't count down (extractBlocked).

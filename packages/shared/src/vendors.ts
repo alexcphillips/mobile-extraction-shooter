@@ -155,7 +155,7 @@ export function cantSell(items: ItemDb, item: Item): string | null {
 export function buyPrice(items: ItemDb, offer: VendorOffer, vendor?: VendorDef): number {
   const def = itemDef(items, offer.item);
   const listed = offer.attachments ?? [];
-  let parts = listed.reduce((n, a) => n + itemDef(items, a).value, 0);
+  const parts = listed.reduce((n, a) => n + itemDef(items, a).value, 0);
   const base = def.value * (offer.count ?? 1) + parts;
   return Math.round(base * (vendor?.markup ?? 1));
 }

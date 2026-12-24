@@ -28,9 +28,9 @@ export function DeployLoot({
 }): ReactNode {
   // maps comes new each render; the rates themselves are cached per map in map-loot.ts
   const key = maps.map((m) => m.id).join();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const all = useMemo(
     () => maps.map((m) => ({ id: m.id, name: m.name, rates: mapRates(m.map, items) })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [key, items],
   );
   const here = all.find((m) => m.id === mapId)?.rates ?? null;

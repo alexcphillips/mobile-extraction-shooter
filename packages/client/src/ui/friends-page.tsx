@@ -8,7 +8,7 @@ import {
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { AccountError } from '../account';
 import { acceptFriend, askFriend, declineFriend, inviteFriend, unfriend } from '../social';
-import { Avatar, friendLine, useFriends } from './friends';
+import { Avatar, friendLine, useFriends, watchFriendUrl } from './friends';
 import { Button, Empty, ListRow, Panel, RowOpen, TopBar, type PageBar } from './kit';
 
 /*
@@ -228,6 +228,11 @@ export function FriendsPage({
                           <Button disabled={busy} onClick={() => remove(f)}>
                             Remove
                           </Button>
+                          {watchFriendUrl(f) && (
+                            <Button onClick={() => location.assign(watchFriendUrl(f)!)}>
+                              Watch
+                            </Button>
+                          )}
                           {!inMyParty(f.id) && (
                             <Button
                               kind="main"

@@ -496,7 +496,7 @@ export function painNoise(state: SimState, c: Character): void {
 export function bleed(state: SimState, c: Character): void {
   const h = c.health;
   let zones = 0;
-  for (const b of h.bleeding) if (b) zones++;
+  for (let zone = 0; zone < ZONE_COUNT; zone++) if (h.bleeding[zone]) zones++;
   if (zones === 0) return;
   const each = (HEALTH.bleedRate * TICK_SECONDS) / zones;
   for (let zone = 0; zone < ZONE_COUNT; zone++) {

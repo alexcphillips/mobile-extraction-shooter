@@ -92,6 +92,29 @@ describe('PropCuller', () => {
     expect(drawn(mesh)).toEqual([[0, 20, 2]]);
   });
 
+  it('packs nothing while the view narrows to aim and widens back, and once for a scope', () => {
+    const mesh = props(at);
+    const cull = new PropCuller([mesh], 100);
+    const cam = camera();
+    cull.update(cam);
+    const packed = (): boolean => {
+      mesh.count = 99;
+      cull.update(cam);
+      return mesh.count !== 99;
+    };
+    for (const fov of [55, 45, 50, 60]) {
+      cam.fov = fov;
+      expect(packed()).toBe(false);
+    }
+    // A scope's zoom: its own pack, then one back out to the widest, not one a frame.
+    cam.fov = 10;
+    expect(packed()).toBe(true);
+    cam.fov = 45;
+    expect(packed()).toBe(true);
+    cam.fov = 60;
+    expect(packed()).toBe(false);
+  });
+
   it('keeps a copy just off the edge of the view, for the turn before the next pack', () => {
     // 2° outside a 60° view's right edge, 40 m out.
     const a = ((30 + 2) * Math.PI) / 180;

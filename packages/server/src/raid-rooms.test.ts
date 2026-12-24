@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PartyResponse, RaidJoiner } from '@mes/shared';
+import type { FriendsResponse, PartyResponse, RaidJoiner } from '@mes/shared';
 import { app } from './index';
 import { endFromServer } from './raids';
 import { testEnv } from './test/d1';
@@ -8,7 +8,9 @@ import { TestClient } from './test/client';
 /** A raid namespace that records what it was asked, and lets in whoever's in `matched`. */
 function fakeRaids(matched: Set<string>) {
   const admitted: { room: string; joiner: RaidJoiner; raid: string }[] = [];
-  const forwarded: { room: string; account: string | null }[] = [];
+  const forwarded: { room: string; account: string | null; watch: string | null }[] = [];
+  /** The build each forwarded socket named (X-Mes-Build), in the same order. */
+  const builds: (string | null)[] = [];
   const ns = {
     idFromName: (name: string) => name,
     get: (room: string) => ({
@@ -18,12 +20,17 @@ function fakeRaids(matched: Set<string>) {
         return null;
       },
       fetch: async (req: Request) => {
-        forwarded.push({ room, account: req.headers.get('X-Mes-Account') });
+        forwarded.push({
+          room,
+          account: req.headers.get('X-Mes-Account'),
+          watch: req.headers.get('X-Mes-Watch'),
+        });
+        builds.push(req.headers.get('X-Mes-Build'));
         return new Response('socket', { status: 200 });
       },
     }),
   } as unknown as DurableObjectNamespace;
-  return { ns, admitted, forwarded };
+  return { ns, admitted, forwarded, builds };
 }
 
 /** A queue namespace that records who was sent to which queue, and with what. */
@@ -52,8 +59,9 @@ function fakeQueues() {
 
 async function socket(client: TestClient, path: string, account?: string) {
   const headers: Record<string, string> = { Upgrade: 'websocket', cookie: client.cookie };
-  // A client can't say who it is: the API sets the account itself.
+  // A client can't say who it is, or that it's watching: the API sets every X-Mes header.
   if (account) headers['X-Mes-Account'] = account;
+  if (account) headers['X-Mes-Watch'] = JSON.stringify({ target: account, party: [] });
   return app.request(`http://localhost/api/${path}`, { headers }, client.env);
 }
 
@@ -167,11 +175,30 @@ describe('raid rooms', () => {
     expect(a!.joiner.gear).toEqual(profile.gear);
     expect(a!.joiner.objectives?.balance).toBe(profile.money);
     expect(raids.forwarded[0]!.account).toBe(a!.joiner.account);
+    expect(raids.forwarded[0]!.watch).toBeNull();
     // Recorded: a reload goes back there, and nowhere else; it can't be called off now.
     expect((await client.ok('GET', '/profile')).raid?.room).toBe('match:x');
     expect((await socket(client, 'raid-room/match:y')).status).toBe(404);
     expect((await client.fails('POST', `/raids/${raid!.id}/cancel`)).error).toBe('invalid');
     expect((await client.request('GET', '/raid-room/match:x')).status).toBe(400);
+  });
+
+  it("tells the room the client's build, always when deployed and never on the dev server (C30)", async () => {
+    for (const admin of [false, true]) {
+      const matched = new Set<string>();
+      const raids = fakeRaids(matched);
+      const client = new TestClient({ ...testEnv(raids.ns), ...(admin ? { ADMIN: '1' } : {}) });
+      await client.register();
+      await client.ok('POST', '/raids', { raid: 'port' });
+      matched.add(await onlyAccount(client));
+      // A client can't set the header itself; one that names no build is sent on as none.
+      const headers = { Upgrade: 'websocket', cookie: client.cookie, 'X-Mes-Build': 'forged' };
+      const at = (q: string) =>
+        app.request(`http://localhost/api/raid-room/match:x${q}`, { headers }, client.env);
+      expect((await at('?build=abc123')).status).toBe(200);
+      expect((await at('')).status).toBe(200);
+      expect(raids.builds).toEqual(admin ? [null, null] : ['abc123', '']);
+    }
   });
 
   it("takes a raid's result from the raid server only, once", async () => {
@@ -203,5 +230,70 @@ describe('raid rooms', () => {
       'raid-over',
     );
     expect((await client.ok('GET', '/profile')).raid).toBeFalsy();
+  });
+});
+
+describe('watching a raid (Phase 7)', () => {
+  /** Two accounts on one server, with a raid namespace that lets both into a room. */
+  async function two() {
+    const matched = new Set<string>();
+    const raids = fakeRaids(matched);
+    const env = testEnv(raids.ns);
+    const ana = new TestClient(env);
+    const bob = new TestClient(env);
+    await ana.register('ana');
+    await bob.register('bob');
+    const id = async (name: string) =>
+      (await env.DB.prepare('SELECT id FROM accounts WHERE username = ?')
+        .bind(name)
+        .first<{ id: string }>())!.id;
+    const [anaId, bobId] = [await id('ana'), await id('bob')];
+    matched.add(anaId).add(bobId);
+    return { raids, ana, bob, anaId, bobId };
+  }
+
+  it("forwards a friend to the room of the friend's raid, naming who asks, their party and whom", async () => {
+    const { raids, ana, bob, anaId, bobId } = await two();
+    const path = `raid-room/friend/${bobId}/watch`;
+    // Not friends: as if there were no such account.
+    expect((await socket(ana, path)).status).toBe(404);
+    await ana.ok('POST', '/friends/requests', { username: 'bob' });
+    expect((await socket(ana, path)).status).toBe(404);
+    const { incoming } = (await bob.ok('GET', '/friends')) as unknown as FriendsResponse;
+    await bob.ok('POST', `/friends/requests/${incoming[0]!.id}/accept`);
+    // Friends, but bob is on the menu; then in the queue, with no room yet.
+    expect((await socket(ana, path)).status).toBe(422);
+    await bob.ok('POST', '/raids', { raid: 'port' });
+    expect((await socket(ana, path)).status).toBe(422);
+    await socket(bob, 'raid-room/match:x');
+    expect((await ana.request('GET', `/${path}`)).status).toBe(400);
+    // A forged account and watch are dropped for the API's own.
+    expect((await socket(ana, path, 'forged')).status).toBe(200);
+    expect(raids.forwarded.at(-1)).toEqual({
+      room: 'match:x',
+      account: anaId,
+      watch: JSON.stringify({ target: bobId, party: [] }),
+    });
+    // In a party: the room hears of every member, to refuse a view of another side.
+    await ana.ok('POST', '/party/invites', { friend: bobId });
+    const mine = (await bob.ok('GET', '/party')) as unknown as PartyResponse;
+    await bob.ok('POST', `/party/invites/${mine.invites[0]!.id}/accept`);
+    await socket(ana, path);
+    const { party } = JSON.parse(raids.forwarded.at(-1)!.watch!) as { party: string[] };
+    expect(party.sort()).toEqual([anaId, bobId].sort());
+  });
+
+  it('forwards one who was let into a room back to it to watch their own party, and no one else', async () => {
+    const { raids, ana, bob, bobId } = await two();
+    await bob.ok('POST', '/raids', { raid: 'port' });
+    await socket(bob, 'raid-room/match:x');
+    expect((await socket(ana, 'raid-room/match:x/watch')).status).toBe(404);
+    expect((await socket(bob, 'raid-room/match:y/watch')).status).toBe(404);
+    expect((await socket(bob, 'raid-room/match:x/watch', 'forged')).status).toBe(200);
+    expect(raids.forwarded.at(-1)).toEqual({
+      room: 'match:x',
+      account: bobId,
+      watch: JSON.stringify({ target: null, party: [] }),
+    });
   });
 });

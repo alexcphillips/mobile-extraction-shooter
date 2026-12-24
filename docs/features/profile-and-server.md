@@ -6,8 +6,12 @@ The profile is a player's stash, gear, money and progress, kept on the server. B
 
 ### Stash saves
 `PUT /profile` takes the whole profile, edited on the phone, so it checks the edit against the stored one and refuses it whole if any check fails.
-- **Checks:** well-formed and within the stash pages the Stash level gives. Money, XP, quests, quest items, vendor standing and the Hangar are unchanged. No item there's more of, counting stacks, attachments and loaded rounds. No item found in raid that wasn't. No item with more uses left than one before it had, matched best to best, so meds, repair kits and keys can't be refilled or poured into each other. No armor mended by more than repair kits spent, and no max durability gained. Refused while the gear is in a raid, or from an old version.
+- **Checks:** well-formed and within the stash pages the Stash level gives. Money, XP, quests, quest items, vendor standing and the Hangar are unchanged. No item there's more of, counting stacks, attachments and loaded rounds. No item found in raid that wasn't. No item with more uses left than one before it had, matched best to best, so meds, repair kits and keys can't be refilled or poured into each other. No armor mended by more than repair kits spent, and no max durability gained: both counted piece by piece, so neither can be poured from one piece of armor into another. Refused while the gear is in a raid, or from an old version.
 - **Trusts:** where things are, how they're arranged and loaded, and settings on an item that change nothing it's worth: a folded stock, lasers off, the sight in use, a visor's cracks.
+- **Writes:** only the gear and the stash from what the phone sent; every other field is the stored profile's. The checks refuse a save that tried to change more, so the phone hears of it; the write is what makes sure it can't, whatever a check misses. A new profile field is the server's until `WRITTEN_BY` names it the stash's, and the typecheck fails until it's given a side.
+
+### Sign-in by default
+Every API route needs a session unless it's named public (`PUBLIC` in `packages/server/src/index.ts`): a new route is signed-in without being told to be. A path no route serves answers not found, signed in or not. Admin routes answer not found off the dev server before the session is looked at.
 
 ### Limits on abuse
 Nothing one client sends may fill D1 or spend a daily quota. Three layers:
@@ -23,12 +27,13 @@ The admin routes, free repairs, keeping gear after a death and maps still being 
 
 ## Decisions
 
+- **Sign-in is the default, not a line per route:** pairing each route with its own sign-in by hand leaves a forgotten one open to everyone, and nothing says so.
 - **The whole-profile save stays, with checks** rather than moves the server applies one by one: every state an item carries is either counted, held to what it was, or harmless to set. A new state on items needs a check here before it ships.
 
 ## Where it lives
 
 - Code: `packages/server/src/profiles.ts`; the limits in `packages/server/src/limits.ts` and `packages/server/wrangler.jsonc`; the checks in `packages/shared/src/profile.ts` (`itemGained`, `stateGained`, `overRepaired`, `checkProfile`).
-- Tests: `packages/server/src/raids.test.ts` (PUT /profile), `packages/shared/src/profile.test.ts`, `packages/server/src/limits.test.ts`, `packages/server/src/admin.test.ts` and `packages/server/src/prod-check.test.ts` (dev powers).
+- Tests: `packages/server/src/raids.test.ts` and `packages/server/src/profiles.test.ts` (PUT /profile), `packages/shared/src/vendors.test.ts` (repairs), `packages/server/src/index.test.ts` (every route signed out), `packages/shared/src/profile.test.ts`, `packages/server/src/limits.test.ts`, `packages/server/src/admin.test.ts` and `packages/server/src/prod-check.test.ts` (dev powers).
 - Tools: `scripts/prod-check.mjs`, run by every deploy. `scripts/raid-bench/server-bots.mjs` keeps its bot accounts between runs, as sign-ups are limited.
 
 ## Open questions

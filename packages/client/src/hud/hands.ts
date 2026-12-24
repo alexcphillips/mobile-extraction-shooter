@@ -123,6 +123,17 @@ export class HandsHud {
     return !this.picker.hidden || this.body.open;
   }
 
+  /** Which picker is open, for those watching (net/raid-ui.ts): the body's, or the grenades'. */
+  get pickerKind(): 'heal' | 'grenade' | null {
+    return this.body.open ? 'heal' : this.picker.hidden ? null : 'grenade';
+  }
+
+  /** Shuts whichever picker is open. */
+  closePickers(): void {
+    this.hidePicker();
+    this.body.hide();
+  }
+
   /** The med a tap on the heal button uses, or null when nothing would help. */
   get choice(): MedRef | null {
     return this.best;

@@ -366,7 +366,8 @@ export function botRaid(
     loop.connection(`bot${i}`, true);
     loop.receive(`bot${i}`, { t: 'ready' });
   }
-  const welcomes = loop.begin();
+  // The spread's secret from the seed, so a raid runs the same twice.
+  const welcomes = loop.begin([opts.seed >>> 0, (opts.seed ^ 0x9e3779b1) >>> 0]);
   // No one reads the players' views (the bots read the state), and finding each tick's
   // changes for each of them is a quarter of the tick: left out.
   const none = new Map();

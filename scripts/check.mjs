@@ -30,6 +30,10 @@
 //              download, largest script and map JSON against the budgets (download-budget.mjs)
 //   typecheck  per package touched; packages/shared touches them all; scripts/ typechecks
 //              shared, whose TypeScript the scripts run
+//   lint       the changed TypeScript under packages/ (every package when eslint.config.js
+//              changes): eslint, which alone keeps rendering and UI out of packages/shared,
+//              randomness and the clock out of the sim, and unawaited promises out of the
+//              server and the raid server. scripts/ isn't linted yet (its errors aren't cleared)
 //   vitest     quiet run of the touched test projects (packages with tests, scripts/mapkit,
 //              scripts/uikit); packages/shared touches every package's tests
 //   rules      anything in content/ or scripts/: the user's standing rules as tests (RULES:
@@ -304,6 +308,18 @@ for (const p of PACKAGES.filter((x) => typecheck.has(x)))
   gate('typecheck', p, TSC, ['-p', `packages/${p}`, '--pretty', 'false'], {
     show: pick(/error TS/),
   });
+{
+  const linted = changed.filter((f) => /^packages\/.+\.tsx?$/.test(f) && exists(f));
+  const every = all || changed.includes('eslint.config.js');
+  if (every || linted.length)
+    gate(
+      'lint',
+      every ? 'packages' : `${linted.length} files`,
+      resolve(ROOT, 'node_modules/.bin/eslint'),
+      ['--no-warn-ignored', ...(every ? ['packages'] : linted)],
+      { show: pick(/ error /) },
+    );
+}
 if (tests.size) {
   const projects = [...tests].sort();
   gate(
@@ -345,7 +361,7 @@ if (planOnly) {
 }
 
 // ---- Run them, the slow ones first, a few at a time.
-const SLOW = { typecheck: 3, vitest: 3, overlaps: 2, draws: 2 };
+const SLOW = { typecheck: 3, vitest: 3, overlaps: 2, draws: 2, lint: 1 };
 const queue = [...gates].sort((a, b) => (SLOW[b.name] ?? 0) - (SLOW[a.name] ?? 0));
 // Two at a time: several sessions run checks at once on an 8 GB Mac, and more filled memory.
 const width = Math.min(2, availableParallelism());

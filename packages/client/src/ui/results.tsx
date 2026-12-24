@@ -27,7 +27,8 @@ export interface RaidKill {
 
 /** How the raid ended for you, and what you came out with. */
 export interface RaidResult {
-  how: LeaveReason | 'killed';
+  /** `fault`: the raid server couldn't go on (docs/coop.md C27); your gear is as it went in. */
+  how: LeaveReason | 'killed' | 'fault';
   /** Where you extracted ("at North gate"), what killed you, or why you went missing. */
   detail: string;
   /** Time in the raid. */
@@ -37,6 +38,11 @@ export interface RaidResult {
   killList?: RaidKill[];
   /** The raid's name, for the victory screen. */
   map?: string;
+  /**
+   * Where to go to watch what's left of your party in the raid you just left (watchUrl);
+   * missing when you went in alone or it didn't run on the raid server.
+   */
+  spectate?: string;
   /** The extraction point you left by, if you did. */
   place?: string;
   /** Without quest items, which the server takes (session 14b). */
@@ -62,6 +68,7 @@ const TITLES: Record<RaidResult['how'], string> = {
   extracted: 'Extracted',
   killed: 'Extraction failed',
   mia: 'Missing in action',
+  fault: 'Raid ended: server error',
 };
 
 /** Items as tiles, a tile per kind with its count, dearest first; or a line if there are none. */
@@ -309,7 +316,7 @@ type TabId = 'fight' | 'out' | 'lost';
 /**
  * The results when a raid ends for you (UI-9): a bar with how it ended, where and how long;
  * on the left what you came out with that's new (the one big number), kills and XP, each
- * with its list behind a button; on the right what you brought out and what you lost, and
+ * with its list behind a button; on the right the loot you brought out (not what you took in) and what you lost, and
  * after a death the last fight first, as tabs, so it all fits a phone held sideways.
  */
 function Results({
@@ -330,8 +337,11 @@ function Results({
   const total = gains.reduce((n, g) => n + g.price, 0);
   const kills = result.killList ?? [];
   const close = (): void => setSheet(null);
-  // Cash you kept goes into your money when the server has the result (session 13b).
-  const cash = result.kept.reduce(
+  // Only what the raid gave you is shown, as the value counts it (raidGains): not what you
+  // took in, found in an earlier raid or not (the user's call, 2026-12-23).
+  const earned = result.kept.filter((i) => !i.brought && !i.refound);
+  // Cash you found goes into your money when the server has the result (session 13b).
+  const cash = earned.reduce(
     (n, i) => n + (isMoney(items, i.item) ? sellPrice(items, i) : 0),
     0,
   );
@@ -342,7 +352,7 @@ function Results({
     ...(combat ? [{ id: 'fight', label: 'Last fight' }] : []),
     {
       id: 'out',
-      label: `${survived ? 'Brought out' : 'Kept'} · ${count(result.kept)}`,
+      label: `${survived ? 'Loot brought out' : 'Loot kept'} · ${count(earned)}`,
     },
     ...(result.keptAll ? [] : [{ id: 'lost', label: `Lost · ${count(result.lost)}` }]),
   ];
@@ -415,13 +425,13 @@ function Results({
                   <p className="results-note">
                     {result.keptAll
                       ? 'You kept everything (admin cheat).'
-                      : 'What a death leaves you: your vault.'}
+                      : 'What a death leaves you: your vault. New loot in it is listed here.'}
                   </p>
                 )}
-                <Tiles items={items} list={result.kept} empty="Nothing" />
+                <Tiles items={items} list={earned} empty="Nothing new" />
                 {cash > 0 && (
                   <p className="results-note">
-                    <Money amount={cash} /> in cash goes into your money.
+                    <Money amount={cash} /> in found cash goes into your money.
                   </p>
                 )}
               </>
@@ -443,6 +453,9 @@ function Results({
         </section>
       </div>
       <footer className="results-foot">
+        {result.spectate && (
+          <Button onClick={() => location.assign(result.spectate!)}>Spectate party</Button>
+        )}
         <Button kind="main" onClick={onNext}>
           Continue
         </Button>
@@ -522,10 +535,7 @@ function CombatRow({ hit, items }: { hit: FightHit & { name: string }; items: It
             {hit.hits > 1 && <small> ×{hit.hits}</small>}
           </b>
           {wear >= 0.1 && (
-            <span
-              className="combat-armor"
-              title={`${helmet ? 'Helmet' : 'Armor'} durability lost`}
-            >
+            <span className="combat-armor" title={`${helmet ? 'Helmet' : 'Armor'} durability lost`}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d={helmet ? HELMET_PATH : VEST_PATH} />
               </svg>

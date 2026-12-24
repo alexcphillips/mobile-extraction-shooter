@@ -15,6 +15,8 @@ import type { PlayerInput } from '../sim/state';
 
 /** The most inventory actions one input may carry. */
 export const MOST_ACTIONS = 8;
+/** The highest seed an input may carry: over two years of ticks, and exact in 32 bits. */
+export const MOST_SEED = 0x7fffffff;
 /** The longest id an input may name (items, containers, quest markers). */
 const ID = 100;
 
@@ -121,7 +123,7 @@ const whole = (v: unknown): number | null =>
 export function cleanInput(raw: unknown): PlayerInput | null {
   if (!isObj(raw)) return null;
   const seed = raw.seed;
-  if (!Number.isInteger(seed) || (seed as number) < 1) return null;
+  if (!Number.isInteger(seed) || (seed as number) < 1 || (seed as number) > MOST_SEED) return null;
   const out: PlayerInput = {
     moveX: num(raw.moveX, -1, 1),
     moveY: num(raw.moveY, -1, 1),

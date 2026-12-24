@@ -211,6 +211,36 @@ describe('the Content and Economy pages', () => {
     expect(m.value.died).toBe(row!.worth_out - row!.worth_in);
   });
 
+  it('keeps a death’s killing blow that is well-formed, and shows where it came from', async () => {
+    const { env, ana, get } = await setUp();
+    const end = async (death: unknown) => {
+      const started = await ana.ok('POST', '/raids', { raid: 'port' });
+      await ana.ok('POST', `/raids/${started.raid!.id}/end`, {
+        how: 'killed',
+        gear: started.profile.gear,
+        seconds: 40,
+        kills: 0,
+        at: [10, 0, 20],
+        death,
+      });
+    };
+    await end({ by: 'scav', from: [13.004, 1.5, 24], to: [10.126, 1.2, 20.3], extra: 1 });
+    await end({ by: 'scav', from: [1, 2] });
+    await end('nonsense');
+    const rows = await env.DB.prepare(
+      "SELECT json_extract(result, '$.death') AS d FROM raids ORDER BY started_at, rowid",
+    ).all<{ d: string | null }>();
+    expect(rows.results.map((r) => (r.d ? JSON.parse(r.d) : null))).toEqual([
+      { by: 'scav', from: [13, 1.5, 24], to: [10.13, 1.2, 20.3] },
+      null,
+      null,
+    ]);
+    const m = (await get<ContentStats>('/content-stats')).maps[0]!;
+    expect(m.points.filter((p) => p.from)).toEqual([
+      { x: 10, y: 0, z: 20, outcome: 'killed', seconds: 40, by: 'scav', from: [13, 24], shot: true },
+    ]);
+  });
+
   it('counts vendor offers bought and items sold, only when they go through', async () => {
     const { ana, get } = await setUp();
     const medic = vendorDef('medic')!;

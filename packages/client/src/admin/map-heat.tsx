@@ -6,6 +6,7 @@ import { floorAt, groundFloor, MapGround, mapLayers } from '../ui/map-tab';
 /*
  * A map from above with where its raids ended: deaths, ways out and players gone missing,
  * and its spawns with how many died early from each. The drawing is the game's own map tab.
+ * A death someone dealt shows, under the pointer, a line back to where the blow came from.
  */
 
 const KINDS = [
@@ -13,6 +14,14 @@ const KINDS = [
   { id: 'extracted', name: 'Got out', color: '#35b987' },
   { id: 'mia', name: 'Missing', color: '#9085e9' },
 ] as const;
+
+/** A point's hover text: how it ended and when, and for a death someone dealt, who from how far. */
+function pointTitle(p: MapPoint): string {
+  const base = `${KINDS.find((k) => k.id === p.outcome)!.name}, ${Math.round(p.seconds / 60)} min in`;
+  if (!p.from) return base;
+  const m = Math.round(Math.hypot(p.from[0] - p.x, p.from[1] - p.z));
+  return `${base}: ${p.shot ? 'shot' : 'killed'} by ${p.by ?? 'unknown'} from ${m} m`;
+}
 
 /** A death this soon counts as early: near a spawn, or walked into straight away. */
 export const EARLY_SECONDS = 120;
@@ -74,16 +83,27 @@ export function MapHeat({ m }: { m: MapStat }): ReactNode {
       >
         <MapGround layers={layers} />
         {shown.map((p, i) => (
-          <circle
-            key={i}
-            cx={p.x}
-            cy={p.z}
-            r={dot}
-            fill={KINDS.find((k) => k.id === p.outcome)!.color}
-            fillOpacity={0.55}
-          >
-            <title>{`${KINDS.find((k) => k.id === p.outcome)!.name}, ${Math.round(p.seconds / 60)} min in`}</title>
-          </circle>
+          <g key={i} className="map-heat-point">
+            {p.from && (
+              <line
+                x1={p.x}
+                y1={p.z}
+                x2={p.from[0]}
+                y2={p.from[1]}
+                stroke="#f2efe6"
+                strokeWidth={dot / 3}
+              />
+            )}
+            <circle
+              cx={p.x}
+              cy={p.z}
+              r={dot}
+              fill={KINDS.find((k) => k.id === p.outcome)!.color}
+              fillOpacity={0.55}
+            >
+              <title>{pointTitle(p)}</title>
+            </circle>
+          </g>
         ))}
         {spawns.map((s) => {
           const st = bySpawn.get(s.id);
@@ -120,7 +140,8 @@ export function MapHeat({ m }: { m: MapStat }): ReactNode {
       </svg>
       <p className="muted market-line">
         Squares are spawns; red numbers are deaths in a raid’s first {EARLY_SECONDS / 60} minutes
-        from that spawn. Raids from before this was recorded aren’t on the map.
+        from that spawn. Point at a death for a line back to where the killing blow came from.
+        Raids from before this was recorded aren’t on the map.
       </p>
     </div>
   );

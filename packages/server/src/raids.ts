@@ -21,6 +21,7 @@ import {
   settleGuns,
   settlePockets,
   type EndRaidRequest,
+  type RaidDeath,
   type RaidPerf,
   type RaidNet,
   type NetMark,
@@ -28,9 +29,11 @@ import {
   NET_MARKS_KEPT,
   NET_MARK_KINDS,
   type ProfileResponse,
+  SOCIAL,
   type RaidKillXp,
   type ApiErrorCode,
   nameOwnRounds,
+  faultResult,
   unfitOwnMagazines,
 } from '@mes/shared';
 import type { AppEnv } from './auth';
@@ -104,7 +107,7 @@ function parseKilled(raw: unknown, kills: number): RaidKillXp[] | string {
   return out;
 }
 
-const OUTCOMES = new Set<string>(['extracted', 'killed', 'mia']);
+const OUTCOMES = new Set<string>(['extracted', 'killed', 'mia', 'fault']);
 
 /** A result's `perf`, kept only if it's all there and in bounds: it's only for the board. */
 function parsePerf(raw: unknown): RaidPerf | undefined {
@@ -184,7 +187,8 @@ function parseMarks(raw: unknown): NetMark[] {
 function parseEnd(raw: unknown): EndRaidRequest | string {
   if (!isObject(raw)) return 'a result is required';
   const { how, seconds, kills, detail, investigated, searched } = raw;
-  if (typeof how !== 'string' || !OUTCOMES.has(how)) return 'how is extracted, killed or mia';
+  if (typeof how !== 'string' || !OUTCOMES.has(how))
+    return 'how is extracted, killed, mia or fault';
   if (typeof seconds !== 'number' || !(seconds >= 0)) return 'seconds must be 0 or more';
   if (!Number.isInteger(kills) || (kills as number) < 0) return 'kills must be a whole number';
   if (detail !== undefined && typeof detail !== 'string') return 'detail must be a string';
@@ -228,6 +232,7 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     raw.at.every((n) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 100_000)
       ? (raw.at.map((n: number) => Math.round(n * 10) / 10) as [number, number, number])
       : undefined;
+  const death = parseDeath(raw.death);
   return {
     how: how as EndRaidRequest['how'],
     gear,
@@ -244,7 +249,24 @@ function parseEnd(raw: unknown): EndRaidRequest | string {
     ...(net ? { net } : {}),
     ...(spawn ? { spawn } : {}),
     ...(at ? { at } : {}),
+    ...(death ? { death } : {}),
   };
+}
+
+/** A death's killing blow, for the board: kept only if well-formed, never refused. */
+function parseDeath(raw: unknown): RaidDeath | undefined {
+  if (typeof raw !== 'object' || raw === null) return undefined;
+  const d = raw as Record<string, unknown>;
+  const point = (p: unknown): [number, number, number] | undefined =>
+    Array.isArray(p) &&
+    p.length === 3 &&
+    p.every((n) => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 100_000)
+      ? (p.map((n: number) => Math.round(n * 100) / 100) as [number, number, number])
+      : undefined;
+  const from = point(d.from);
+  if (typeof d.by !== 'string' || d.by.length > 64 || !from) return undefined;
+  const to = point(d.to);
+  return { by: d.by, from, ...(to ? { to } : {}) };
 }
 
 /**
@@ -274,9 +296,10 @@ export function endAsMissing(
 export const raids = new Hono<AppEnv>();
 
 /**
- * Starts a raid with the profile's gear. A raid still open (its result never came) is
- * counted as missing in action first: the gear it took in is lost but for the knife and
- * the vault as they went in.
+ * Starts a raid with the profile's gear. A raid still open that no raid server runs (its
+ * result never came) is counted as missing in action first: the gear it took in is lost but
+ * for the knife and the vault as they went in. One a raid server runs is not this route's
+ * to end (openRaidState): refused while it may still be on, settled as our fault once lost.
  */
 raids.post('/', async (c) => {
   const raw = await body(c);
@@ -294,7 +317,11 @@ raids.post('/', async (c) => {
   const now = Date.now();
 
   const stmts: D1PreparedStatement[] = [];
-  if (current.raid) stmts.push(endAsMissing(db, account, current, now));
+  const open = current.raid ? openRaidState(current.raid, now) : null;
+  // A raid the raid server still runs is not ended by starting another (C26).
+  if (open === 'on') return fail(c, 'in-raid', 'your raid is still on');
+  if (open === 'lost') stmts.push(endAsLost(db, account, current, now));
+  if (open === 'phone') stmts.push(endAsMissing(db, account, current, now));
   stmts.push(
     playedToday(db, account, now),
     db
@@ -338,7 +365,9 @@ raids.post('/:id/cancel', async (c) => {
 /**
  * Counts a raid that never reported as missing in action now, rather than when the next
  * raid starts, so the stash can be edited (session 13: the game opens on the main menu).
- * The client asks after telling the player. A raid already ended gets the profile as it is.
+ * A raid already ended gets the profile as it is. Never a raid the raid server runs (C26,
+ * openRaidState): that is refused as `in-raid` while it may still be on, and settled as our
+ * fault, gear as it went in, once the raid server has lost it.
  */
 raids.post('/:id/abandon', async (c) => {
   const db = c.env.DB;
@@ -351,8 +380,15 @@ raids.post('/:id/abandon', async (c) => {
       .first();
     return row ? c.json(current) : fail(c, 'not-found');
   }
+  const now = Date.now();
+  const open = openRaidState(current.raid, now);
+  // The raid server runs it and says how it ends (C26): a page that couldn't get back in
+  // doesn't. The client says the raid is still on and tries again.
+  if (open === 'on') return fail(c, 'in-raid', 'your raid is still on');
   const results = await db.batch([
-    endAsMissing(db, account, current, Date.now()),
+    open === 'lost'
+      ? endAsLost(db, account, current, now)
+      : endAsMissing(db, account, current, now),
     writeProfile(db, account, current.version, current.profile, 'raid-abandon'),
   ]);
   if (!results.at(-1)?.meta.changes) return fail(c, 'stale');
@@ -364,7 +400,9 @@ type Refusal = [ApiErrorCode, string?];
 
 /**
  * A result from the raid server (docs/coop.md C16): worked out from its own sim, so it's
- * trusted for what happened, and still checked as a phone's is. Called over the raid
+ * trusted for what happened, and still checked as a phone's is. One that fails a check is
+ * kept for the board and the raid settled as our fault, so a bug here or in the sim never
+ * costs a player their gear. Called over the raid
  * Worker's service binding (index.ts RaidResults), never from outside. Null once saved
  * (or already saved, for a retry), or why not.
  */
@@ -375,9 +413,158 @@ export async function endFromServer(
   raw: unknown,
 ): Promise<Refusal | null> {
   const end = parseEnd(raw);
+  const refused = await endChecked(env, account, id, raw);
+  // Taken, or a clash with another write: the raid server sends it again.
+  if (!refused || refused[0] === 'stale') return refused;
+  await recordRefused(env.DB, account, id, refused, raw);
+  // A result found wrong is a bug of ours, not the player's doing: their raid ends as our
+  // fault, gear as it went in (the user's call). One for a raid that's over or isn't there
+  // has nothing left to settle.
+  if (refused[0] !== 'invalid' && refused[0] !== 'bad-request') return refused;
+  console.error(
+    `raid ${id}: result refused (${refused[0]} ${refused[1] ?? ''}); settled as our fault`,
+  );
+  const seconds = typeof end === 'string' ? 0 : end.seconds;
+  const fault = faultResult(account, id, seconds, `Result refused: ${refused[0]}`).end;
+  return endRaid(env, account, id, fault);
+}
+
+/**
+ * Ends a raid for a fault of ours (docs/coop.md C27: the raid server couldn't go on, or
+ * sent a result this API found wrong). The gear stays as it went in (the profile's own,
+ * untouched since the raid started) and the raid gives nothing: no finds, XP or quest
+ * progress. The result's own gear is never read. Its outcome is none of those the stats
+ * count, so it's no one's loss or survival.
+ */
+async function endAsFault(
+  db: D1Database,
+  account: string,
+  id: string,
+  raid: string,
+  end: EndRaidRequest,
+  result: string,
+): Promise<Refusal | null> {
+  console.error(`raid ${id} (${raid}) ended as our fault: ${end.detail ?? ''}`);
+  const current = await profileResponse(db, account);
+  const results = await db.batch([
+    faultStatement(db, account, id, current, result, Date.now()),
+    writeProfile(db, account, current.version, current.profile, 'raid-end'),
+  ]);
+  if (!results.at(-1)?.meta.changes) return ['stale'];
+  return null;
+}
+
+/** The statement that ends an open raid as our fault, the profile's gear left as it is. */
+function faultStatement(
+  db: D1Database,
+  account: string,
+  id: string,
+  current: Pick<ProfileResponse, 'version' | 'profile'>,
+  result: string,
+  now: number,
+) {
+  const items = loadItems();
+  return db
+    .prepare(
+      `UPDATE raids SET ended_at = ?, outcome = 'fault', result = ?, worth_out = ?, found_out = ?, gained = 0
+       WHERE id = ? AND ended_at IS NULL AND ${AT_VERSION}`,
+    )
+    .bind(
+      now,
+      result,
+      gearWorth(items, current.profile.gear),
+      gearWorth(items, current.profile.gear, true),
+      id,
+      account,
+      current.version,
+    );
+}
+
+/**
+ * How long after it started a raid in a room may still be on (ms): its length, and this
+ * much for the queue before it, the wait to start, the grace at its end and the result's
+ * way here. Past that the raid server has lost it.
+ */
+const LOST_SLACK_MS = 10 * 60_000;
+
+/**
+ * Where an open raid stands (docs/coop.md C26). `on`: the raid server runs it and says how
+ * it ends, so nothing here may end it: not an abandon, not the next raid's start. A player
+ * alive in their grace, or one whose extraction is on its way, must not go missing in
+ * action because a page couldn't get back in. `lost`: in a room, and long past when it
+ * could still be on, with no result: our fault, settled as one. `phone`: never let into a
+ * room, so no raid server will report on it.
+ */
+function openRaidState(
+  raid: NonNullable<ProfileResponse['raid']>,
+  now: number,
+): 'on' | 'lost' | 'phone' {
+  if (!raid.room) return 'phone';
+  const length = (raidDef(raid.raid)?.duration ?? SOCIAL.longestRaidMs / 1000) * 1000;
+  return now - raid.startedAt < length + LOST_SLACK_MS ? 'on' : 'lost';
+}
+
+/** The statement that settles a lost raid (openRaidState) as our fault. */
+function endAsLost(db: D1Database, account: string, current: ProfileResponse, now: number) {
+  const id = current.raid!.id;
+  console.error(
+    `raid ${id} (${current.raid!.raid}): no result from the raid server; ended as our fault`,
+  );
+  const result = JSON.stringify(faultResult(account, id, 0, 'Raid server never reported').end);
+  return faultStatement(db, account, id, current, result, now);
+}
+
+/**
+ * Keeps a result this API refused, for the admin board's errors (with the devices' own, as
+ * `raid-server`): what was wrong, and the result as it came. Once a raid, however often it's
+ * sent. Never throws: recording must not stand in the way of settling.
+ */
+async function recordRefused(
+  db: D1Database,
+  account: string,
+  id: string,
+  refused: Refusal,
+  raw: unknown,
+): Promise<void> {
+  const why = refused[1] ?? '';
+  try {
+    await db
+      .prepare(
+        `INSERT OR IGNORE INTO client_errors (id, account_id, at, key, message, stack, screen)
+         VALUES (?, (SELECT id FROM accounts WHERE id = ?), ?, ?, ?, ?, 'raid-server')`,
+      )
+      .bind(
+        `refused:${id}`,
+        account,
+        Date.now(),
+        `raid result refused: ${refused[0]} ${why.replace(/\d+/g, '#').slice(0, 200)}`,
+        `Raid result refused (${refused[0]}): ${why}`.slice(0, 500),
+        `raid ${id}\n${JSON.stringify(raw)}`.slice(0, REFUSED_KEPT),
+      )
+      .run();
+  } catch (err) {
+    console.error(`couldn't record the refused result of raid ${id}: ${String(err)}`);
+  }
+}
+
+/**
+ * A result held to the checks, and saved if it passes: null, or why it was refused, with
+ * nothing settled or recorded. endFromServer is this and then what a refusal leads to; the
+ * tests of the checks themselves call this.
+ */
+export async function endChecked(
+  env: Env,
+  account: string,
+  id: string,
+  raw: unknown,
+): Promise<Refusal | null> {
+  const end = parseEnd(raw);
   if (typeof end === 'string') return ['bad-request', end];
   return endRaid(env, account, id, end);
 }
+
+/** The most of a refused result that's kept (characters): the gear of a full kit and bag. */
+const REFUSED_KEPT = 60_000;
 
 /**
  * Ends a raid with the raid server's result: the profile's gear becomes what the player kept (everything if they
@@ -413,6 +600,8 @@ async function endRaid(
     if (row.result === result) return null;
     return ['raid-over', `that raid already ended (${row.outcome})`];
   }
+  // Before the checks below: a fault is never refused for what else its result says.
+  if (end.how === 'fault') return endAsFault(db, account, id, row.raid, end, result);
 
   const duration = raidDef(row.raid)?.duration;
   if (duration !== undefined && end.seconds > duration + RAIDS.slackSeconds)

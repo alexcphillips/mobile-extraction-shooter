@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { importTs, SHARED } from './mapkit/import-ts.mjs';
+import { sharedBuild } from './shared-build.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = resolve(ROOT, 'packages/raid/assets');
@@ -81,4 +82,6 @@ if (!existsSync(contentStamp) || readFileSync(contentStamp, 'utf8') !== hash(tex
   done.push(write('content.dat', text));
   writeFileSync(contentStamp, hash(text));
 }
+// The shared code this Worker is built from, for telling an older client to reload (C30).
+writeFileSync(resolve(OUT, 'build.txt'), sharedBuild());
 console.log(`[raid assets] ${done.length ? done.join(', ') : 'up to date'}`);

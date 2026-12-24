@@ -6,6 +6,8 @@ import {
   type PartyLooksResponse,
   type PartyResponse,
 } from '@mes/shared';
+import { raidDef } from './content';
+import { LATE_MS } from './social';
 import { testEnv } from './test/d1';
 import { TestClient } from './test/client';
 
@@ -109,10 +111,37 @@ describe('friends', () => {
     const [ana, bob] = await players('ana', 'bob');
     await befriend(ana!, bob!, 'bob');
     await json(bob!, 'POST', '/presence', { device: 'pc' });
-    expect((await friendsOf(ana!)).friends[0]).toMatchObject({ activity: 'menu', device: 'pc' });
+    expect((await friendsOf(ana!)).friends[0]).toMatchObject({
+      activity: 'menu',
+      device: 'pc',
+      raid: null,
+    });
+    // The raid is open but bob is still in the queue: no room yet.
     await bob!.ok('POST', '/raids', { raid: 'port' });
-    expect((await friendsOf(ana!)).friends[0]!.activity).toBe('raid');
+    expect((await friendsOf(ana!)).friends[0]).toMatchObject({
+      activity: 'raid',
+      raid: { raid: 'port', started: false },
+    });
     expect((await bob!.fails('POST', '/presence', { device: 'fridge' })).error).toBe('bad-request');
+  });
+
+  it("keeps a friend in a raid for the raid's own length, as the admin board does", async () => {
+    const [ana, bob] = await players('ana', 'bob');
+    await befriend(ana!, bob!, 'bob');
+    await bob!.ok('POST', '/raids', { raid: 'port' });
+    const length = raidDef('port')!.duration * 1000;
+    const startedAgo = (ms: number) =>
+      bob!.env.DB.prepare('UPDATE raids SET started_at = ?')
+        .bind(Date.now() - ms)
+        .run();
+    // The last minute of the raid, and the wait for its result.
+    await startedAgo(length - 60_000);
+    expect((await friendsOf(ana!)).friends[0]).toMatchObject({ activity: 'raid' });
+    await startedAgo(length + LATE_MS - 30_000);
+    expect((await friendsOf(ana!)).friends[0]).toMatchObject({ activity: 'raid' });
+    // Past that the raid never ended: offline, not in a raid, and nothing to watch.
+    await startedAgo(length + LATE_MS + 30_000);
+    expect((await friendsOf(ana!)).friends[0]).toMatchObject({ activity: 'offline', raid: null });
   });
 
   it("counts friends online and requests to you in the menu's heartbeat (UX-5)", async () => {
@@ -218,6 +247,20 @@ describe('the party', () => {
     expect((await all[4]!.fails('POST', '/party/join', { code: 'nope' })).error).toBe(
       'bad-request',
     );
+  });
+
+  it('never goes over the party size when two join at once', async () => {
+    const all = await players('ana', 'bob', 'cat', 'dan', 'eve', 'fay');
+    const code = (await json<PartyResponse>(all[0]!, 'POST', '/party')).party!.code;
+    // One short of full, then three at once for the last place. The test database answers
+    // one request at a time, so this doesn't make them overlap as D1 can: the guard on the
+    // insert (joinParty) is what holds then, and this only checks the count comes out right.
+    for (const c of all.slice(1, SOCIAL.maxParty - 1))
+      await json(c, 'POST', '/party/join', { code });
+    const late = all.slice(SOCIAL.maxParty - 1);
+    const got = await Promise.all(late.map((c) => c.request('POST', '/party/join', { code })));
+    expect(got.filter((r) => r.status === 200)).toHaveLength(1);
+    expect((await partyOf(all[0]!)).party!.members).toHaveLength(SOCIAL.maxParty);
   });
 
   it('passes the lead on when the leader leaves, and breaks up when empty', async () => {

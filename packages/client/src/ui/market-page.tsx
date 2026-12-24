@@ -80,6 +80,7 @@ const plural = (n: number, one: string): string =>
 function timeLeft(ms: number): string {
   if (ms <= 0) return 'ended';
   const h = Math.floor(ms / 3_600_000);
+  if (h >= 24) return `${Math.floor(h / 24)}d ${h % 24}h left`;
   if (h >= 1) return `${h}h left`;
   return `${Math.max(1, Math.floor(ms / 60_000))}m left`;
 }
@@ -926,7 +927,7 @@ function Sell({
       </Panel>
       <p className="market-line">
         Only items found in raid, empty and unloaded. A listing costs a{' '}
-        {Math.round(MARKET.feeRate * 100)}% fee and runs {MARKET.durationMs / 3_600_000} hours.
+        {Math.round(MARKET.feeRate * 100)}% fee and runs {MARKET.durationMs / 86_400_000} days.
       </p>
     </>
   );

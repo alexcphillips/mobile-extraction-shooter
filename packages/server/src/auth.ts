@@ -26,6 +26,11 @@ export const AUTH = {
   /** Wrong passwords in a row before the account locks for lockMinutes. */
   maxFailures: 10,
   lockMinutes: 5,
+  /**
+   * Sessions kept for one account: a new login past this ends the oldest. Without it every
+   * login added a row for 180 days, so one account logging in over and over filled the table.
+   */
+  maxSessions: 10,
   cookie: 'mes_session',
 };
 
@@ -189,14 +194,21 @@ auth.post('/login', async (c) => {
   const now = Date.now();
   if (account.locked_until > now) return fail(c, 'locked');
 
-  if (!(await verifyPassword(raw.password, account.password))) {
-    const failures = account.failed_logins + 1;
-    const locked = failures >= AUTH.maxFailures;
-    await db
-      .prepare('UPDATE accounts SET failed_logins = ?, locked_until = ? WHERE id = ?')
-      .bind(locked ? 0 : failures, locked ? now + AUTH.lockMinutes * 60_000 : 0, account.id)
-      .run();
-    return fail(c, locked ? 'locked' : 'wrong-login');
+  // No password is longer than sign-up allows: not worth the hashing.
+  const tooLong = raw.password.length > ACCOUNT.maxPassword;
+  if (tooLong || !(await verifyPassword(raw.password, account.password))) {
+    // Counted in the database, not from the row read above: wrong guesses sent at once
+    // each count, so the lock can't be outrun by sending them together.
+    const row = await db
+      .prepare(
+        `UPDATE accounts SET
+           locked_until = CASE WHEN failed_logins + 1 >= ? THEN ? ELSE 0 END,
+           failed_logins = CASE WHEN failed_logins + 1 >= ? THEN 0 ELSE failed_logins + 1 END
+         WHERE id = ? RETURNING locked_until`,
+      )
+      .bind(AUTH.maxFailures, now + AUTH.lockMinutes * 60_000, AUTH.maxFailures, account.id)
+      .first<{ locked_until: number }>();
+    return fail(c, (row?.locked_until ?? 0) > now ? 'locked' : 'wrong-login');
   }
   await db.batch([
     db.prepare('UPDATE accounts SET failed_logins = 0 WHERE id = ?').bind(account.id),
@@ -204,6 +216,13 @@ auth.post('/login', async (c) => {
       .prepare('DELETE FROM sessions WHERE account_id = ? AND expires_at <= ?')
       .bind(account.id, now),
     await startSession(c, account.id),
+    // The newest few stay (the one just made has the latest expiry of all).
+    db
+      .prepare(
+        `DELETE FROM sessions WHERE account_id = ? AND token_hash NOT IN (
+           SELECT token_hash FROM sessions WHERE account_id = ? ORDER BY expires_at DESC, rowid DESC LIMIT ?)`,
+      )
+      .bind(account.id, account.id, AUTH.maxSessions),
   ]);
   return c.json(withAdmin(c.env, await profileResponse(db, account.id)));
 });

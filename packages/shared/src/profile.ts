@@ -67,13 +67,7 @@ import {
   type Gear,
   type GearSlot,
 } from './sim/gear';
-import {
-  createWeapon,
-  createWeaponStats,
-  loadedAmmo,
-  weaponStats,
-  type WeaponState,
-} from './sim/weapons';
+import { createWeapon, createWeaponStats, weaponStats, type WeaponState } from './sim/weapons';
 
 /*
  * A player's profile (session 12): the account balance, the stash's pages, and the gear they'll
@@ -193,33 +187,46 @@ const amount = z.number().refine((n) => Number.isFinite(n) && n >= 0, 'must be 0
 // it fits where it is, needs the item database: that's checkProfile's job.
 // A field an item has that isn't here (a mark or state of the sim's) is dropped, not
 // refused: refusing would lose everything in a raid's result, the vault included.
-const itemShape: z.ZodType = z.lazy(() =>
-  z.object({
-    item: idSchema,
-    count: z.int().min(1),
-    durability: amount.optional(),
-    max: amount.optional(),
-    left: amount.optional(),
-    mag: count.optional(),
-    loaded: idSchema.optional(),
-    attachments: z.record(z.enum(ATTACHMENT_SLOTS), idSchema.nullable()).optional(),
-    folded: z.literal(true).optional(),
-    laserOff: z.literal(true).optional(),
-    sight: z.int().min(1).optional(),
-    fitted: itemShape.optional(),
-    seed: z.int().optional(),
-    grid: gridShape.optional(),
-    found: z.literal(true).optional(),
-    // A gun's state in the sim; restGear resets it before it's stored.
-    cooldown: z.number().optional(),
-    reloading: z.number().optional(),
-    reloadWith: idSchema.optional(),
-    reloadByHand: z.literal(true).optional(),
-    checking: z.number().optional(),
-    checks: z.int().optional(),
-    triggerHeld: z.boolean().optional(),
-  }),
-);
+/**
+ * Item fields that mean something only in a raid and never reach a save: the marks for what
+ * was taken in, and how long the gun action in progress is.
+ */
+type RaidOnlyField = 'brought' | 'refound' | 'actionFull';
+
+/**
+ * Every field an item or gun can have, but those: a field added to Item or WeaponState
+ * fails the typecheck here until it's given a shape, or named above as left out on purpose.
+ * Without this the save drops it and nothing says so.
+ */
+type SavedItemField = Exclude<keyof Item | keyof WeaponState, RaidOnlyField>;
+
+const itemShape: z.ZodType = z.lazy(() => z.object(itemFields()));
+
+const itemFields = (): Record<SavedItemField, z.ZodType> => ({
+  item: idSchema,
+  count: z.int().min(1),
+  durability: amount.optional(),
+  max: amount.optional(),
+  left: amount.optional(),
+  mag: count.optional(),
+  loaded: idSchema.optional(),
+  attachments: z.record(z.enum(ATTACHMENT_SLOTS), idSchema.nullable()).optional(),
+  folded: z.literal(true).optional(),
+  laserOff: z.literal(true).optional(),
+  sight: z.int().min(1).optional(),
+  fitted: itemShape.optional(),
+  seed: z.int().optional(),
+  grid: gridShape.optional(),
+  found: z.literal(true).optional(),
+  // A gun's state in the sim; restGear resets it before it's stored.
+  cooldown: z.number().optional(),
+  reloading: z.number().optional(),
+  reloadWith: idSchema.optional(),
+  reloadByHand: z.literal(true).optional(),
+  checking: z.number().optional(),
+  checks: z.int().optional(),
+  triggerHeld: z.boolean().optional(),
+});
 
 const gridShape = z.strictObject({
   w: count,
@@ -1307,42 +1314,56 @@ export function stateGained(items: ItemDb, before: Profile, after: Profile): str
 }
 
 /**
- * By the kind of kit that mends them (ID-13): the durability of all the armor, its max
- * durability (sim/repair.ts), and the points left in all the repair kits of that kind.
- * Visors on helmets count too, so taking one off (or putting it on) changes nothing.
+ * What repairs can change (ID-13): the points left in the repair kits of each kind, and
+ * for each armor item (armored rigs too, and visors on helmets, so taking one off or
+ * putting it on changes nothing) the durability and max durability (sim/repair.ts) of
+ * every piece of it, highest first.
  */
-function repairTotals(items: ItemDb, p: Profile) {
-  const out = Object.fromEntries(
-    REPAIR_KINDS.map((k) => [k, { durability: 0, max: 0, points: 0 }]),
-  ) as Record<RepairKind, { durability: number; max: number; points: number }>;
+function repairState(items: ItemDb, p: Profile) {
+  const points = Object.fromEntries(REPAIR_KINDS.map((k) => [k, 0])) as Record<RepairKind, number>;
+  const armor = new Map<string, { kind: RepairKind; durability: number[]; max: number[] }>();
   const add = (item: Item) => {
     const def = items.get(item.item);
-    // Armor, and armored rigs (2026-11-11).
-    const armor = def && armorOf(def);
+    const of = def && armorOf(def);
     const kind = def && repairKindOf(def);
-    if (armor && kind) {
-      out[kind].durability += item.durability ?? 0;
-      out[kind].max += item.max ?? armor.durability;
-    } else if (def?.type === 'repair') out[def.repairs].points += item.left ?? 0;
+    if (of && kind) {
+      let a = armor.get(item.item);
+      if (!a) armor.set(item.item, (a = { kind, durability: [], max: [] }));
+      a.durability.push(item.durability ?? 0);
+      a.max.push(item.max ?? of.durability);
+    } else if (def?.type === 'repair') points[def.repairs] += item.left ?? 0;
     if (item.fitted) add(item.fitted);
   };
   forEachItem(p.gear, p.stash, add);
-  return out;
+  for (const a of armor.values()) {
+    a.durability.sort((x, y) => y - x);
+    a.max.sort((x, y) => y - x);
+  }
+  return { points, armor };
 }
 
 /**
  * Whether armor gained more durability between two profiles than repair kits of its kind
  * lost points (session 13b, ID-13): between raids, only repairs mend armor, and a vest kit
  * never mends a helmet. Or gained max durability, which nothing gives back (2026-11-06).
+ *
+ * Counted piece by piece, not as a total (T1): the pieces of one item are matched highest
+ * to highest, which is the least mending that explains the change, so durability can't be
+ * poured from a cheap vest into a dear one, nor between two of the same. An honest save is
+ * never refused by it: every piece only wore, or was mended by points a kit lost.
  */
 export function overRepaired(items: ItemDb, before: Profile, after: Profile): boolean {
-  const a = repairTotals(items, before);
-  const b = repairTotals(items, after);
-  return REPAIR_KINDS.some(
-    (k) =>
-      b[k].durability - a[k].durability > a[k].points - b[k].points + 1e-6 ||
-      b[k].max > a[k].max + 1e-6,
-  );
+  const a = repairState(items, before);
+  const b = repairState(items, after);
+  const mended = Object.fromEntries(REPAIR_KINDS.map((k) => [k, 0])) as Record<RepairKind, number>;
+  for (const [id, now] of b.armor) {
+    const was = a.armor.get(id);
+    for (let i = 0; i < now.durability.length; i++) {
+      mended[now.kind] += Math.max(0, now.durability[i]! - (was?.durability[i] ?? 0));
+      if (now.max[i]! > (was?.max[i] ?? 0) + 1e-6) return true;
+    }
+  }
+  return REPAIR_KINDS.some((k) => mended[k] > a.points[k] - b.points[k] + 1e-6);
 }
 
 /**

@@ -1,13 +1,23 @@
 import { DurableObject } from 'cloudflare:workers';
 import {
+  NO_UI,
   RaidLoop,
-  nameOwnRounds,
+  cleanUi,
+  maySwap,
+  faultResult,
+  loadCheckpoint,
+  watchSeat,
+  watchable,
+  type FromWatcher,
   type RaidCheckpoint,
   type RaidContent,
   type RaidJoiner,
   type RaidResultOut,
   type ToPlayer,
   type ToRaid,
+  type ToWatcher,
+  type WatchAsk,
+  type WatchSeat,
 } from '@mes/shared';
 
 /*
@@ -16,6 +26,10 @@ import {
  * quests from the database, admits them here (admit, over RPC), then forwards their
  * sockets with their account in X-Mes-Account. Each player opens two sockets: every tick
  * goes out on both, and their inputs come in on either.
+ *
+ * A watcher (Phase 7) comes the same way with X-Mes-Watch beside the account: one socket,
+ * sent the messages of the player they watch as that player gets them, and nothing of
+ * their own but which player that is. Who may watch whom is shared net/watch.ts.
  */
 
 /** The API's way in for results (packages/server worker.ts RaidResults). */
@@ -74,6 +88,25 @@ const JOIN_MS = 15_000;
 const READY_MS = 60_000;
 /** The biggest message a player may send (bytes): a few inputs, with inventory actions. */
 const MOST_IN = 16_384;
+/** The biggest message a watcher may send (bytes): only whom to watch. */
+const MOST_IN_WATCHING = 64;
+/**
+ * The most watchers from outside a player's group on that player at once: each is another
+ * send a tick. Their own group's dead aren't counted; a party is small.
+ */
+const MOST_WATCHING = 2;
+
+/** The most a player's word of their screens may be (bytes), and how many are taken a tick. */
+const MOST_IN_UI = 256;
+const UI_PER_TICK = 4;
+
+/** One watcher's socket: who they are, and whose view they're sent. */
+interface Watcher extends WatchSeat {
+  ws: WebSocket;
+  account: string;
+  /** The last `watching` sent, to send it again only when it changes. */
+  told: string;
+}
 
 /**
  * How often the raid is saved to the object's storage (ticks), to come back from a reset (a
@@ -87,6 +120,12 @@ const CHECKPOINT_TICKS = 150;
  * players' grace to run out and the raid to end.
  */
 const WAKE_MS = 30_000;
+/**
+ * Ticks that throw in a row before the raid is ended as our fault (C27): about a third of
+ * a second. One that throws is a sim bug that most likely throws again every tick; without
+ * this the raid froze for everyone with no results, and its alarm kept it awake for good.
+ */
+const MOST_FAILED = 10;
 /** How soon a result the API didn't take (unreachable, or a clash) is sent again (ms). */
 const RETRY_MS = 2_000;
 
@@ -109,6 +148,12 @@ export class RaidRoom extends DurableObject<Env> {
   private readonly waiting: RaidJoiner[] = [];
   /** Each player's open sockets. */
   private readonly sockets = new Map<string, WebSocket[]>();
+  /** Those watching a player here (Phase 7). */
+  private readonly watchers = new Set<Watcher>();
+  /** Each player's screens as they last said (net/raid-ui.ts), as sent on to watchers. */
+  private readonly ui = new Map<string, string>();
+  /** How many of those each has sent this tick. */
+  private readonly uiTaken = new Map<string, number>();
   private joinTimer: ReturnType<typeof setTimeout> | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
   /** The raid has run and stopped: no one comes in again. */
@@ -120,6 +165,14 @@ export class RaidRoom extends DurableObject<Env> {
   private saving = false;
   private results: Results = {};
   private delivering = false;
+  /** Ticks that threw, in a row. */
+  private failed = 0;
+  /**
+   * The fingerprint of the shared game code this Worker was built from (assets/build.txt,
+   * scripts/shared-build.mjs), or '' if it has none. A client built from other code is told
+   * to reload (C30).
+   */
+  private build = '';
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -174,6 +227,11 @@ export class RaidRoom extends DurableObject<Env> {
 
   private async load(setup: RaidSetup, resume = false): Promise<void> {
     const get = (name: string) => this.env.ASSETS.fetch(`https://assets/${name}`).then(unzip);
+    this.build = await this.env.ASSETS.fetch('https://assets/build.txt')
+      .then((r) => (r.ok ? r.text() : ''))
+      .then((t) => t.trim())
+      .catch(() => '');
+    if (!this.build) console.warn('no build.txt among the assets: clients are not checked');
     const [c, m, nav] = await Promise.all([
       get('content.dat'),
       get(`${setup.map}-map.dat`),
@@ -188,11 +246,18 @@ export class RaidRoom extends DurableObject<Env> {
     if (resume) {
       const saved = await this.ctx.storage.get<Uint8Array>('raid');
       if (saved) {
-        const unzipped = await unzip(new Response(saved));
-        const checkpoint = JSON.parse(text.decode(unzipped)) as RaidCheckpoint;
-        // Saved before guns lost their own round: a gun holding it names it, or it can't fire.
-        nameOwnRounds(checkpoint.sim);
-        this.loop = RaidLoop.restore(content, map, nav, checkpoint);
+        // A checkpoint this code can't carry on from (C29: no step from its version, from
+        // newer code, or broken) ends the raid as our fault. Never run wrong, never left
+        // hanging. A failure to fetch the assets above is another matter: thrown, and tried
+        // again by the next call or the alarm.
+        try {
+          const unzipped = await unzip(new Response(saved));
+          const checkpoint: RaidCheckpoint = loadCheckpoint(JSON.parse(text.decode(unzipped)));
+          this.loop = RaidLoop.restore(content, map, nav, checkpoint);
+        } catch (err) {
+          await this.resumeFailed(setup, err);
+          return;
+        }
         // Results made after that checkpoint stand: those players stay out.
         for (const account of Object.keys(this.results)) this.loop.settled(account);
         // At once: the players' grace runs whether or not they come back.
@@ -210,6 +275,28 @@ export class RaidRoom extends DurableObject<Env> {
     for (const j of this.waiting.splice(0)) this.loop.join(j);
   }
 
+  /**
+   * The raid can't be carried on from its checkpoint: ended as our fault (C27's rule), a
+   * result for each player whose raid hadn't ended, from the list kept apart from the
+   * checkpoint (`raids`), and nothing kept but those results until the API has them.
+   */
+  private async resumeFailed(setup: RaidSetup, err: unknown): Promise<void> {
+    console.error(
+      `raid ${setup.raid} (${this.ctx.id.toString()}) can't resume; ended as a raid server fault: ${err instanceof Error ? (err.stack ?? err.message) : String(err)}`,
+    );
+    const raids = (await this.ctx.storage.get<Record<string, string>>('raids')) ?? {};
+    for (const [account, raid] of Object.entries(raids))
+      if (!this.results[account])
+        this.results[account] = faultResult(account, raid, 0, "Raid server couldn't resume");
+    this.over = true;
+    this.loop = null;
+    await this.ctx.storage.put('results', this.results);
+    await this.ctx.storage.delete(['raid', 'setup', 'raids']);
+    await this.ctx.storage.put('over', true);
+    await this.ctx.storage.setAlarm(Date.now() + RETRY_MS);
+    void this.deliver();
+  }
+
   /** A player's socket, forwarded by the API once it admitted them. */
   override async fetch(req: Request): Promise<Response> {
     const account = req.headers.get('X-Mes-Account');
@@ -221,13 +308,30 @@ export class RaidRoom extends DurableObject<Env> {
     const [client, server] = [pair[0], pair[1]];
     // Not the hibernation API: a raid ticks the whole time anyone is in it.
     server.accept();
+    // Built from other shared code than this Worker (C30): told to reload, which brings
+    // the new client back into this room as after any dropped connection. The API leaves
+    // the header out on the dev server, where the two are rebuilt as they change.
+    const theirs = req.headers.get('X-Mes-Build');
+    if (theirs !== null && this.build && theirs !== this.build) {
+      server.send(JSON.stringify({ t: 'over', why: 'reload' } satisfies ToPlayer));
+      server.close(1000, 'reload');
+      return new Response(null, { status: 101, webSocket: client });
+    }
+    const watch = req.headers.get('X-Mes-Watch');
+    if (watch !== null) {
+      this.seatWatcher(server, account, watch);
+      return new Response(null, { status: 101, webSocket: client });
+    }
     const mine = this.sockets.get(account) ?? [];
     mine.push(server);
     this.sockets.set(account, mine);
     // Their first socket: a whole view if the raid is running (they came late, or back).
     const welcome = this.loop.connection(account, true);
-    if (welcome) server.send(JSON.stringify(welcome));
-    else if (this.loop.phase === 'running' && this.loop.out(account)) {
+    if (welcome) {
+      server.send(JSON.stringify(welcome));
+      // Back after a drop: those watching them start again from where the player does.
+      this.restartWatchers(account);
+    } else if (this.loop.phase === 'running' && this.loop.out(account)) {
       // Back after they'd left (dead, missing in action while away, or the raid ended for them).
       this.close(account, 'out');
       return new Response(null, { status: 101, webSocket: client });
@@ -244,7 +348,9 @@ export class RaidRoom extends DurableObject<Env> {
       } catch {
         return;
       }
-      if (m && typeof m === 'object') this.loop?.receive(account, m);
+      if (!m || typeof m !== 'object') return;
+      if (m.t === 'ui') this.takeUi(account, m.ui, data.length);
+      else this.loop?.receive(account, m);
     });
     const gone = (ev: Event): void => {
       if (ev.type === 'close') console.log(`socket closed ${(ev as CloseEvent).code}`);
@@ -259,6 +365,155 @@ export class RaidRoom extends DurableObject<Env> {
     server.addEventListener('close', gone);
     server.addEventListener('error', gone);
     return new Response(null, { status: 101, webSocket: client });
+  }
+
+  /**
+   * A watcher's socket (Phase 7), already accepted so a refusal can say why: seated on one
+   * player's view, or told why not and closed. It never touches the raid: nothing it sends
+   * reaches the loop.
+   */
+  private seatWatcher(ws: WebSocket, account: string, raw: string): void {
+    const refuse = (why: string): void => {
+      ws.send(JSON.stringify({ t: 'over', why } satisfies ToWatcher));
+      ws.close(1000, why);
+    };
+    const loop = this.loop!;
+    const members = this.setup!.members;
+    let ask: WatchAsk;
+    try {
+      const a = JSON.parse(raw) as { target?: unknown; party?: unknown };
+      const party = Array.isArray(a.party) ? a.party.filter((x) => typeof x === 'string') : [];
+      ask = { watcher: account, party, target: typeof a.target === 'string' ? a.target : null };
+    } catch {
+      return refuse('not-there');
+    }
+    if (loop.phase !== 'running') return refuse('not-started');
+    const out = (a: string): boolean => loop.out(a);
+    const seat = watchSeat(members, out, ask);
+    if (typeof seat === 'string') return refuse(seat);
+    if (!seat.mate) {
+      let n = 0;
+      for (const w of this.watchers) if (!w.mate && w.target === seat.target) n++;
+      if (n >= MOST_WATCHING) return refuse('full');
+    }
+    // One seat an account: a second socket takes the place of the first.
+    for (const w of [...this.watchers]) if (w.account === account) this.dropWatcher(w, 'moved');
+    const w: Watcher = { ...seat, ws, account, told: '' };
+    this.watchers.add(w);
+    this.point(w, seat.target);
+    ws.addEventListener('message', (ev) => {
+      const data = ev.data;
+      if (typeof data !== 'string' || data.length > MOST_IN_WATCHING || !this.loop) return;
+      let m: FromWatcher;
+      try {
+        m = JSON.parse(data) as FromWatcher;
+      } catch {
+        return;
+      }
+      if (!m || m.t !== 'watch' || typeof m.who !== 'number') return;
+      const to = this.loop.accountOf(m.who);
+      if (to && to !== w.target && maySwap(members, (a) => !!this.loop?.out(a), w, to))
+        this.point(w, to);
+    });
+    const gone = (): void => void this.watchers.delete(w);
+    ws.addEventListener('close', gone);
+    ws.addEventListener('error', gone);
+  }
+
+  /**
+   * A player's word of which screens they have open: checked, kept, and passed to those
+   * watching them. It goes nowhere else, and they're never told whether anyone watches.
+   */
+  private takeUi(account: string, raw: unknown, size: number): void {
+    const n = this.uiTaken.get(account) ?? 0;
+    if (size > MOST_IN_UI || n >= UI_PER_TICK) return;
+    this.uiTaken.set(account, n + 1);
+    const ui = cleanUi(raw);
+    if (!ui) return;
+    const text = JSON.stringify({ t: 'ui', ui } satisfies ToWatcher);
+    if (this.ui.get(account) === text) return;
+    this.ui.set(account, text);
+    for (const w of this.watchers) if (w.target === account) this.sendText(w, text);
+  }
+
+  private sendText(w: Watcher, text: string): void {
+    try {
+      w.ws.send(text);
+    } catch {
+      // Closing: its close event tidies up.
+    }
+  }
+
+  private toWatcher(w: Watcher, m: ToWatcher): void {
+    try {
+      w.ws.send(JSON.stringify(m));
+    } catch {
+      // Closing: its close event tidies up.
+    }
+  }
+
+  /** Tells a watcher whose view they get and whom they may change to, if that's news. */
+  private tell(w: Watcher): void {
+    const loop = this.loop!;
+    const who = loop.characterOf(w.target);
+    if (who === null) return;
+    const group = this.setup!.members[w.target]!;
+    const can = w.mate
+      ? watchable(this.setup!.members, (a) => loop.out(a), group)
+          .map((a) => loop.characterOf(a))
+          .filter((id) => id !== null)
+      : [];
+    const told = `${who}:${can.join(',')}`;
+    if (told === w.told) return;
+    w.told = told;
+    this.toWatcher(w, { t: 'watching', who, can });
+  }
+
+  /** Puts a watcher on a player's view: who it is, then that player's copy as it stands. */
+  private point(w: Watcher, target: string): void {
+    w.target = target;
+    this.tell(w);
+    // None while the player's own sockets are gone: it comes when they're back.
+    const welcome = this.loop!.watch(target);
+    if (welcome) this.toWatcher(w, welcome);
+    // Their screens as they stand; none said yet is none open.
+    this.sendText(
+      w,
+      this.ui.get(target) ?? JSON.stringify({ t: 'ui', ui: NO_UI } satisfies ToWatcher),
+    );
+  }
+
+  /** A player got a whole new view (back after a drop): so do those watching them. */
+  private restartWatchers(account: string): void {
+    for (const w of this.watchers) if (w.target === account) this.point(w, account);
+  }
+
+  private dropWatcher(w: Watcher, why: string): void {
+    this.watchers.delete(w);
+    this.toWatcher(w, { t: 'over', why });
+    try {
+      w.ws.close(1000, why);
+    } catch {
+      // Closed already.
+    }
+  }
+
+  /**
+   * After a tick: a watcher whose player is out moves to the next of their own group still
+   * in, or is told how it ended and dropped; the rest hear if whom they may watch changed.
+   */
+  private afterTick(loop: RaidLoop): void {
+    const members = this.setup!.members;
+    const out = (a: string): boolean => loop.out(a);
+    for (const w of [...this.watchers]) {
+      if (!loop.out(w.target)) {
+        if (w.mate) this.tell(w);
+        continue;
+      }
+      const next = w.mate ? watchable(members, out, members[w.target]!)[0] : undefined;
+      if (next === undefined) this.dropWatcher(w, loop.ending(w.target));
+      else this.point(w, next);
+    }
   }
 
   /** Starts the raid with whoever joined: welcomes, then ticks once they've loaded. */
@@ -282,6 +537,8 @@ export class RaidRoom extends DurableObject<Env> {
     if (this.stopIfEmpty()) return;
     // Saved from now on: a reset before this was only the waiting room.
     await this.ctx.storage.put('setup', this.setup);
+    // Whose raid is whose, apart from the checkpoint: to end it for them if that can't resume.
+    await this.ctx.storage.put('raids', loop.raidIds);
     this.tickOn();
   }
 
@@ -309,16 +566,22 @@ export class RaidRoom extends DurableObject<Env> {
 
   /**
    * Sends the API each result it doesn't have. A refusal other than a clash (stale) is a
-   * bug or a raid ended another way (abandoned): logged and dropped. Unreachable, or a
+   * raid ended another way (abandoned), or a result the API found wrong, which it settles
+   * as our fault and keeps for the board itself (raids.ts): logged and done with here. Unreachable, or a
    * clash, it's sent again soon, and by the alarm after a reset.
    */
   private async deliver(): Promise<void> {
     if (this.delivering) return;
     this.delivering = true;
     let again = false;
+    /** Sent this run: a result made while one was being sent is sent in the same run. */
+    const tried = new Set<string>();
     try {
-      for (const [account, r] of Object.entries(this.results)) {
-        if (r === true) continue;
+      for (;;) {
+        const next = Object.entries(this.results).find(([a, r]) => r !== true && !tried.has(a));
+        if (!next) break;
+        const [account, r] = next as [string, RaidResultOut];
+        tried.add(account);
         try {
           const refused = await this.env.API.end(account, r.raid, r.end);
           if (refused?.error === 'stale') {
@@ -375,26 +638,72 @@ export class RaidRoom extends DurableObject<Env> {
     const n = Math.min(owed, MOST_PER_CALLBACK);
     // Behind enough to feel (a stall that's the raid server's own): marked for raid-lag.mjs.
     if (owed >= LATE_MARKED) this.loop?.late(owed, Math.max(0, owed - MOST_PER_CALLBACK));
-    for (let i = 0; i < n && this.loop; i++) this.tick();
+    for (let i = 0; i < n && this.loop; i++) {
+      try {
+        this.tick();
+        this.failed = 0;
+      } catch (err) {
+        // The tick is counted as run (tick() counts first), so the raid's clock keeps time.
+        this.tickFailed(err);
+        break;
+      }
+    }
     if (owed > MOST_PER_CALLBACK) this.ticks += owed - MOST_PER_CALLBACK;
+  }
+
+  /**
+   * A tick threw (C27). The first of a run is reported with the raid and where it was; if
+   * they keep coming the raid is ended on purpose: everyone still in gets their gear as it
+   * went in (RaidLoop.fail), is told why, and the raid stops as any other does.
+   */
+  private tickFailed(err: unknown): void {
+    const loop = this.loop;
+    if (!loop) return;
+    const where = `raid ${this.setup?.raid} (${this.ctx.id.toString()}) tick ${loop.sim.tick}`;
+    if (++this.failed === 1)
+      console.error(
+        `${where}: a tick threw: ${err instanceof Error ? (err.stack ?? err.message) : String(err)}`,
+      );
+    if (this.failed < MOST_FAILED) return;
+    console.error(`${where}: ${this.failed} ticks threw in a row; ended as a raid server fault`);
+    loop.fail('Raid server fault');
+    this.keep(loop.takeResults());
+    for (const account of [...this.sockets.keys()]) this.close(account, 'fault');
+    this.stopIfEmpty();
   }
 
   private tick(): void {
     const loop = this.loop;
     if (!loop) return;
     this.ticks++;
-    for (const [account, t] of loop.tick()) this.send(account, t);
+    this.uiTaken.clear();
+    for (const [account, t] of loop.tick()) {
+      const text = this.send(account, t);
+      // The very message the player got, to those watching them.
+      for (const w of this.watchers)
+        if (w.target === account)
+          try {
+            w.ws.send(text);
+          } catch {
+            // Closing: its close event tidies up.
+          }
+    }
     const made = loop.takeResults();
     if (made.length) this.keep(made);
     if (loop.sim.tick % CHECKPOINT_TICKS === 0) void this.save();
     for (const account of this.sockets.keys())
       // Out of the raid (dead, extracted, or out of time): after the tick that showed it,
       // nothing more to see.
-      if (loop.out(account)) this.close(account, 'out');
+      if (loop.out(account)) {
+        this.ui.delete(account);
+        this.close(account, 'out');
+      }
+    if (this.watchers.size) this.afterTick(loop);
     this.stopIfEmpty();
   }
 
-  private send(account: string, m: ToPlayer): void {
+  /** Sends a player a message on each of their sockets; returns it as sent. */
+  private send(account: string, m: ToPlayer): string {
     const text = JSON.stringify(m);
     for (const ws of this.sockets.get(account) ?? [])
       try {
@@ -402,6 +711,7 @@ export class RaidRoom extends DurableObject<Env> {
       } catch {
         // Closing: its close event tidies up.
       }
+    return text;
   }
 
   private close(account: string, why: string): void {
@@ -418,6 +728,7 @@ export class RaidRoom extends DurableObject<Env> {
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
     for (const account of [...this.sockets.keys()]) this.close(account, 'raid over');
+    for (const w of [...this.watchers]) this.dropWatcher(w, 'raid over');
     if (loop.missed.length) console.warn(`missed touches: ${loop.missed.join(', ')}`);
     console.log(`raid ${this.setup?.raid} stopped at tick ${loop.sim.tick}`);
     this.over = true;

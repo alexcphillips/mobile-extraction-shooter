@@ -25,7 +25,9 @@ export const MARKET = {
   /** The listing fee: this share of the asking total, rounded up, paid when listed. */
   feeRate: 0.05,
   /** How long a listing stays up. */
-  durationMs: 24 * 60 * 60 * 1000,
+  durationMs: 3 * 24 * 60 * 60 * 1000,
+  /** How long My listings keeps showing a closed listing. */
+  historyMs: 2 * 24 * 60 * 60 * 1000,
   /** Listings a player can have up at once. */
   maxListings: 10,
   /** Listings a search returns per page. */

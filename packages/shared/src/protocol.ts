@@ -158,7 +158,11 @@ export interface StartRaidRequest {
 /** PUT /api/settings: saved if newer than what the server has (replies 204 either way). */
 export type SaveSettingsRequest = SavedSettings;
 
-export type RaidOutcome = LeaveReason | 'killed';
+/**
+ * How a raid ended for a player. `fault` is ours (docs/coop.md C27): the raid server
+ * couldn't go on, and the player's gear stays as it went in, with nothing the raid gave.
+ */
+export type RaidOutcome = LeaveReason | 'killed' | 'fault';
 
 /**
  * POST /api/raids/:id/end. Sending the same result again is harmless. Money (cash) in
@@ -194,6 +198,24 @@ export interface EndRaidRequest {
   /** The spawn it started from, by id, and where the player was when it ended (x, y, z): for the admin board's maps. */
   spawn?: string;
   at?: [number, number, number];
+  /** Killed by someone: the killing blow (RaidDeath). Set by the raid server. */
+  death?: RaidDeath;
+}
+
+/**
+ * What killed a player and from where, kept with the raid's result for the admin board: a
+ * report of being shot through a wall is settled from it. Positions are x, y, z in meters.
+ */
+export interface RaidDeath {
+  /** The killer: an enemy's type by id, or 'player'. */
+  by: string;
+  /**
+   * Where the killing shot left from (the shooter's eye). When no shot of that tick did it
+   * (a knife, a blast, a wound of theirs bleeding out), the killer's eye as the player died.
+   */
+  from: [number, number, number];
+  /** Where the killing shot struck them. Left out when no shot did it. */
+  to?: [number, number, number];
 }
 
 /** How a raid ran on the player's device: kept with its result, for the admin board. */
@@ -252,7 +274,16 @@ export interface NetMark {
   amount: number;
 }
 
-export const NET_MARK_KINDS = ['stall', 'late', 'reset', 'quiet', 'pull', 'jump', 'trim', 'freeze'] as const;
+export const NET_MARK_KINDS = [
+  'stall',
+  'late',
+  'reset',
+  'quiet',
+  'pull',
+  'jump',
+  'trim',
+  'freeze',
+] as const;
 export type NetMarkKind = (typeof NET_MARK_KINDS)[number];
 
 /** The phone's half of RaidNet (play/coop.ts), sent with RaidPerf. */
@@ -321,14 +352,15 @@ export const SOCIAL = {
   maxParty: 4,
   /** A party invite not answered in this long lapses (ms). */
   inviteMs: 5 * 60_000,
-  /** An open raid started within this long shows its player as in a raid (ms). */
-  raidMs: 20 * 60_000,
   /**
    * Away this long (not on the menu, not in a raid) and you drop out of your party, so a party
    * from last night isn't still waiting on ready when you come back (ms).
    */
   awayMs: 30 * 60_000,
-  /** The longest raid (the tutorial's 30 minutes): an open raid this recent isn't away (ms). */
+  /**
+   * The longest raid (the tutorial's 30 minutes): an open raid this recent shows its player as
+   * in a raid, and isn't away (ms).
+   */
   longestRaidMs: 30 * 60_000,
   /** How long a started raid stays on offer to the members (ms). */
   startMs: 60_000,
@@ -342,11 +374,21 @@ export type Device = 'phone' | 'pc';
 /** What a friend is doing now. */
 export type Activity = 'offline' | 'menu' | 'raid';
 
+/** The raid a friend is in. It never names the room: the server finds that itself. */
+export interface FriendRaid {
+  /** The raid's id in content/raids. */
+  raid: string;
+  /** Whether they've been let into its room; false while they wait in the queue. */
+  started: boolean;
+}
+
 export interface Friend {
   /** The friend's account id. */
   id: string;
   username: string;
   activity: Activity;
+  /** Their raid while `activity` is `raid`, otherwise null. */
+  raid: FriendRaid | null;
   /** The device they were last seen on, or null if never. */
   device: Device | null;
   /** Whether they're in a party with anyone (yours or another). */

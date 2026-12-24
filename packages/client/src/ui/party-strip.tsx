@@ -13,7 +13,7 @@ import {
   leaveParty,
   makeParty,
 } from '../social';
-import { Avatar, friendLine, useFriends } from './friends';
+import { Avatar, friendLine, useFriends, watchFriendUrl } from './friends';
 import { Button, Empty, ListRow, RowOpen } from './kit';
 
 /*
@@ -327,6 +327,8 @@ export function PartyStrip({
                       >
                         Invite
                       </Button>
+                    ) : watchFriendUrl(f) ? (
+                      <Button onClick={() => location.assign(watchFriendUrl(f)!)}>Watch</Button>
                     ) : undefined
                   }
                 />

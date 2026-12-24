@@ -388,6 +388,45 @@ describe('repairs in the stash', () => {
     expect(countOf(p.stash[0]!, 'repair-kit')).toBe(0);
     expect(overRepaired(items, before, p)).toBe(false);
   });
+  it("durability can't be poured from one piece of armor into another (T1)", () => {
+    const p = profile();
+    const worn = createItem(items, 'vest');
+    worn.durability = 10;
+    const spare = createItem(items, 'vest');
+    spare.durability = 40;
+    p.gear.bodyArmor = worn as typeof p.gear.bodyArmor & object;
+    addItem(items, p.stash[0]!, spare);
+    const before = clone(p);
+    const at = p.stash[0]!.items.findIndex((g) => g.item.item === 'vest');
+    expect(at).toBeGreaterThanOrEqual(0);
+    // Two of the same: the totals are as they were, but one piece was mended for free.
+    const poured = clone(before);
+    poured.gear.bodyArmor!.durability = 30;
+    poured.stash[0]!.items[at]!.item.durability = 20;
+    expect(overRepaired(items, before, poured)).toBe(true);
+    // Swapping which is worn changes nothing, and neither does wear.
+    const swapped = clone(before);
+    swapped.gear.bodyArmor!.durability = 40;
+    swapped.stash[0]!.items[at]!.item.durability = 10;
+    expect(overRepaired(items, before, swapped)).toBe(false);
+    const wore = clone(before);
+    wore.gear.bodyArmor!.durability = 5;
+    expect(overRepaired(items, before, wore)).toBe(false);
+    // Nor from a piece that's gone into the one that's left.
+    const one = clone(before);
+    one.stash[0]!.items.splice(at, 1);
+    one.gear.bodyArmor!.durability = 45;
+    expect(overRepaired(items, before, one)).toBe(true);
+    // Max durability can't be poured either.
+    const low = clone(before);
+    low.gear.bodyArmor!.max = 30;
+    const back = clone(low);
+    // The same in all, but the worn piece has more than either had it to give.
+    back.gear.bodyArmor!.max = 40;
+    back.stash[0]!.items[at]!.item.max = 40;
+    expect(overRepaired(items, low, back)).toBe(true);
+  });
+
   it('taking a visor off, or putting it on, mends nothing', () => {
     const p = profile();
     const heavy = createItem(items, 'full-helmet');

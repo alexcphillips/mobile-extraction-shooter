@@ -1,4 +1,4 @@
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { SOCIAL, raidObjectives, type RaidCheats, type RaidJoiner } from '@mes/shared';
 import type { AppEnv } from './auth';
 import { loadQuests, mapSpawns, raidDef } from './content';
@@ -75,8 +75,22 @@ export function readCheats(
   return Object.values(cheats).some(Boolean) ? cheats : null;
 }
 
+/**
+ * The request as the raid Worker gets it. Every X-Mes header is the API's own: any the
+ * client sent is dropped first, so no one can name their own account, group or watch.
+ */
+/**
+ * The client's fingerprint of the shared code, for the room to hold against its own (C30).
+ * Always sent on a deployed Worker, empty if the client named none, so an old client that
+ * sends nothing is refused too. Left out on the dev server, where client and raid server
+ * are rebuilt as the code changes and would rarely agree.
+ */
+const buildOf = (c: Context<AppEnv>): Record<string, string> =>
+  c.env.ADMIN === '1' ? {} : { 'X-Mes-Build': (c.req.query('build') ?? '').slice(0, 40) };
+
 const forward = (req: Request, headers: Record<string, string>): Request => {
   const h = new Headers(req.headers);
+  for (const k of [...h.keys()]) if (k.toLowerCase().startsWith('x-mes-')) h.delete(k);
   for (const [k, v] of Object.entries(headers)) h.set(k, v);
   return new Request(req, { headers: h });
 };
@@ -150,6 +164,66 @@ raidQueue.get('/', async (c) => {
 
 export const raidRooms = new Hono<AppEnv>();
 
+/**
+ * A watcher's socket to a room (docs/coop.md, Phase 7). The API says who is asking, their
+ * party now and whom they asked for; the room, which knows who was matched to it on which
+ * side, decides (shared net/watch.ts) and tells the socket why not.
+ */
+async function watch(c: Context<AppEnv>, room: string, target: string | null): Promise<Response> {
+  const account = c.var.account;
+  const { results } = await c.env.DB.prepare(
+    `SELECT account_id FROM party_members WHERE party_id =
+       (SELECT party_id FROM party_members WHERE account_id = ?)`,
+  )
+    .bind(account)
+    .all<{ account_id: string }>();
+  const ns = c.env.RAIDS;
+  const stub = ns.get(ns.idFromName(room)) as unknown as RaidRoomStub;
+  return stub.fetch(
+    forward(c.req.raw, {
+      'X-Mes-Account': account,
+      'X-Mes-Watch': JSON.stringify({ target, party: results.map((r) => r.account_id) }),
+      ...buildOf(c),
+    }),
+  );
+}
+
+/** Watch a friend from the menu: an accepted friend, in a raid that has a room. */
+raidRooms.get('/friend/:friend/watch', async (c) => {
+  if (c.req.header('Upgrade') !== 'websocket') return fail(c, 'bad-request', 'websocket only');
+  const db = c.env.DB;
+  const me = c.var.account;
+  const friend = c.req.param('friend');
+  const friends = await db
+    .prepare(
+      `SELECT 1 FROM friends WHERE accepted_at IS NOT NULL
+         AND ((from_account = ? AND to_account = ?) OR (from_account = ? AND to_account = ?))`,
+    )
+    .bind(me, friend, friend, me)
+    .first();
+  if (!friends) return fail(c, 'not-found');
+  const raid = await db
+    .prepare(
+      `SELECT room FROM raids WHERE account_id = ? AND ended_at IS NULL AND room IS NOT NULL
+         AND started_at > ?`,
+    )
+    .bind(friend, Date.now() - SOCIAL.longestRaidMs)
+    .first<{ room: string }>();
+  if (!raid) return fail(c, 'invalid', "they aren't in a raid");
+  return watch(c, raid.room, friend);
+});
+
+/** Watch what's left of your own party, from the raid you're out of: only a room you were let into. */
+raidRooms.get('/:room/watch', async (c) => {
+  if (c.req.header('Upgrade') !== 'websocket') return fail(c, 'bad-request', 'websocket only');
+  const room = c.req.param('room');
+  const mine = await c.env.DB.prepare('SELECT 1 FROM raids WHERE account_id = ? AND room = ?')
+    .bind(c.var.account, room)
+    .first();
+  if (!mine) return fail(c, 'not-found');
+  return watch(c, room, null);
+});
+
 raidRooms.get('/:room', async (c) => {
   if (c.req.header('Upgrade') !== 'websocket') return fail(c, 'bad-request', 'websocket only');
   const db = c.env.DB;
@@ -190,5 +264,5 @@ raidRooms.get('/:room', async (c) => {
     )
     .bind(room, current.raid.id, account)
     .run();
-  return stub.fetch(forward(c.req.raw, { 'X-Mes-Account': account }));
+  return stub.fetch(forward(c.req.raw, { 'X-Mes-Account': account, ...buildOf(c) }));
 });

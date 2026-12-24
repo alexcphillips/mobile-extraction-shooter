@@ -5,8 +5,9 @@ import type { ItemDb } from '../content/items';
 import { CollisionWorld } from '../world/collision-world';
 import { NavGrid } from '../nav/nav-grid';
 import { readNavBake } from '../nav/bake';
-import { createRng, nextInt, pick, type Rng } from '../rng';
-import type { Gear } from '../sim/gear';
+import { createRng, pick, type Rng } from '../rng';
+import { createGear, type Gear } from '../sim/gear';
+import { nameOwnRounds } from '../profile';
 import { killCharacter } from '../sim/health';
 import { placeLootContainers } from '../sim/looting';
 import {
@@ -29,6 +30,10 @@ import type { PatrolDef } from '../sim/ai';
 import {
   type AdminCheats,
   createState,
+  eyeHeight,
+  eyeX,
+  eyeZ,
+  fillCharacterShape,
   spawnCharacter,
   type Character,
   type EntityId,
@@ -40,12 +45,19 @@ import { moveOnce, step } from '../sim/step';
 import { spawnRequested, startEnemies } from '../sim/waves';
 import { TICK_RATE } from '../tick';
 import { Cushion } from './cushion';
-import { NET_MARKS_KEPT, type EndRaidRequest, type NetMark, type RaidPerf } from '../protocol';
-import { cleanInput, limitTurn } from './clean-input';
+import {
+  NET_MARKS_KEPT,
+  type EndRaidRequest,
+  type NetMark,
+  type RaidDeath,
+  type RaidPerf,
+} from '../protocol';
+import { cleanInput, limitTurn, MOST_SEED } from './clean-input';
 import { mergeInputs } from './inputs';
 import { newTally, raidResult, type Tally } from './raid-result';
 import { RaidSync } from './raid-sync';
 import type { Patch } from './sync';
+import type { RaidUi } from './raid-ui';
 import { hypot } from '../math';
 
 /*
@@ -137,6 +149,32 @@ export interface RaidOver {
 export type ToPlayer = RaidWelcome | RaidTick | RaidOver;
 
 /**
+ * Sent to a watcher only (Phase 7), before the welcome of the player they watch and when
+ * either part changes: whose view they're getting, and the characters they may change to
+ * (the living players of their own group; empty for a friend watching from the menu).
+ * Everything else a watcher gets is the watched player's own messages, unchanged.
+ */
+export interface RaidWatching {
+  t: 'watching';
+  who: EntityId;
+  can: EntityId[];
+}
+
+/** Sent to a watcher only: which screens the player they watch has open (net/raid-ui.ts). */
+export interface RaidUiNews {
+  t: 'ui';
+  ui: RaidUi;
+}
+
+export type ToWatcher = ToPlayer | RaidWatching | RaidUiNews;
+
+/** All a watcher may send: change to another player they may watch. Nothing reaches the sim. */
+export interface FromWatcher {
+  t: 'watch';
+  who: EntityId;
+}
+
+/**
  * What a player sends: ready once its map is loaded; its latest inputs, each message carrying
  * the last few (on two sockets in turn, so a stall on one costs nothing); giving up.
  */
@@ -144,7 +182,9 @@ export type ToRaid =
   | { t: 'ready' }
   | { t: 'input'; i: PlayerInput[] }
   | { t: 'giveUp' }
-  | { t: 'perf'; perf: RaidPerf };
+  | { t: 'perf'; perf: RaidPerf }
+  /** Which screens they have open, for those watching: the room's to pass on, never the loop's. */
+  | { t: 'ui'; ui: RaidUi };
 
 /** A player's result, for the API (RaidLoop.takeResults). */
 export interface RaidResultOut {
@@ -163,6 +203,13 @@ const MOST_WAITING = 90;
  * would (falling, if in the air), and their phone is put right when it's back.
  */
 const SILENT_TICKS = 15;
+
+/**
+ * The most of those ticks a player is held in the air each time they leave the ground:
+ * enough for everyday jitter in a jump. Longer, a phone that stops sending would hang at
+ * the top of a jump, seeing and shooting over cover; they fall, and the trigger is let go.
+ */
+const AIR_HELD_TICKS = 5;
 
 /** A gap in a player's inputs this many ticks or longer is marked (NetMark stall): 100 ms. */
 const STALL_MARKED = 3;
@@ -192,6 +239,22 @@ const INPUT_CUSHION = { most: Infinity, burst: STEPS_PER_TICK };
  */
 const INPUT_BURST = TICK_RATE;
 /**
+ * How far a player's seeds may run ahead of the raid's ticks: this much to start, one more
+ * each tick, and each input costs what its seed is past the last (1, following on). A
+ * phone counts one seed a tick, so only a modified one runs out; and a seed times the sway
+ * and rolls the kick (weapons.ts), which it could otherwise pick by skipping ahead. The
+ * start covers a first input that came slower than the rest; what's saved up, a stall with
+ * the phone still counting.
+ */
+const SEED_AHEAD = TICK_RATE;
+const SEED_AHEAD_MOST = 60 * TICK_RATE;
+/**
+ * A seed too far ahead is refused, until the player has had no input used for this many
+ * ticks: then it's taken as a new start. So a count the two ends no longer agree on (a
+ * fault of ours) costs a second standing still, not the raid; as does picking one seed.
+ */
+const SEED_RESTART = TICK_RATE;
+/**
  * How far behind the last seed taken a reconnecting player's first may be and still be a
  * resend from the same page (a few messages of INPUTS_PER_MESSAGE): further, the page was
  * reloaded and counts from 1 again. A second of ticks.
@@ -211,7 +274,7 @@ export const GRACE_TICKS = 60 * TICK_RATE;
 
 /** What a raid saves to come back from a reset (the raid server's checkpoints, C15). */
 export interface RaidCheckpoint {
-  v: 1;
+  v: typeof CHECKPOINT_VERSION;
   seconds: number;
   sim: SimState;
   seats: {
@@ -225,6 +288,64 @@ export interface RaidCheckpoint {
     /** Their result was made. */
     done: boolean;
   }[];
+}
+
+/**
+ * The checkpoint's format (C29). A deploy carries every running raid on from its checkpoint
+ * on the new code, so a change to what the sim or an item holds that an older checkpoint
+ * lacks raises this, with a step below from the old shape. A fixture of each version is
+ * kept (checkpoint-fixtures.ts, written by scripts/checkpoint-fixture.mjs) and the test
+ * resumes every one of them: a version without its fixture fails it.
+ */
+export const CHECKPOINT_VERSION = 2;
+
+/** Each version's step to the next, changing the checkpoint in place. */
+const CHECKPOINT_STEPS: Record<number, (c: Record<string, unknown>) => void> = {
+  // Saved before guns lost their own round: a gun holding it names it, or it can't fire.
+  1: (c) => void nameOwnRounds(c.sim),
+};
+
+/**
+ * A checkpoint parsed back from JSON, brought up to this code's version. Throws for one
+ * that isn't a checkpoint, is from newer code (a deploy rolled back) or has no step from
+ * its version: the raid server then ends the raid as its own fault, never runs it wrong.
+ */
+export function loadCheckpoint(raw: unknown): RaidCheckpoint {
+  if (typeof raw !== 'object' || raw === null) throw new Error('a checkpoint must be an object');
+  const c = raw as Record<string, unknown>;
+  const from = c.v;
+  if (typeof from !== 'number' || !Number.isInteger(from) || from < 1)
+    throw new Error('a checkpoint needs its version');
+  if (from > CHECKPOINT_VERSION)
+    throw new Error(`checkpoint version ${from} is newer than this code's ${CHECKPOINT_VERSION}`);
+  if (typeof c.sim !== 'object' || c.sim === null || !Array.isArray(c.seats))
+    throw new Error('a checkpoint needs its sim and seats');
+  for (let v = from; v < CHECKPOINT_VERSION; v++) {
+    const step = CHECKPOINT_STEPS[v];
+    if (!step) throw new Error(`no step from checkpoint version ${v}`);
+    step(c);
+    c.v = v + 1;
+  }
+  return c as unknown as RaidCheckpoint;
+}
+
+/**
+ * A player's result for a raid ended by a fault of ours (C27). The gear in it is never
+ * read (the API keeps the profile's own, as it went in), so an empty one will do where
+ * the raid itself is gone.
+ */
+export function faultResult(
+  account: string,
+  raid: string,
+  seconds: number,
+  detail: string,
+  gear: Gear = createGear(false),
+): RaidResultOut {
+  return {
+    account,
+    raid,
+    end: { how: 'fault', gear, seconds, kills: 0, detail: detail.slice(0, 100) },
+  };
 }
 
 interface Seat {
@@ -251,6 +372,10 @@ interface Seat {
   perf: RaidPerf | null;
   /** Inputs they may still send (INPUT_BURST). */
   tokens: number;
+  /** How far past the last their next seed may be (SEED_AHEAD). */
+  ahead: number;
+  /** Ticks held in the air since they last weren't in it (AIR_HELD_TICKS). */
+  airHeld: number;
   /** The next input is the first since a welcome: its seed is taken as it comes. */
   fresh: boolean;
   /** Rubber-banding: the raid server's half of RaidNet (inputs dropped, ticks held, merged). */
@@ -304,6 +429,18 @@ export function nameDeaths(
   });
 }
 
+/**
+ * A raid's secret for players' spread (SimState.shotKey), from the platform's own random
+ * source: the sim's RNG won't do, as players watch its rolls land all raid.
+ */
+function drawShotKey(): [number, number] {
+  const random = (globalThis as { crypto?: { getRandomValues(a: Uint32Array): Uint32Array } })
+    .crypto;
+  if (!random) throw new Error('no random source for the spread secret');
+  const k = random.getRandomValues(new Uint32Array(2));
+  return [k[0]!, k[1]!];
+}
+
 export class RaidLoop {
   readonly sim: SimState;
   readonly world: CollisionWorld;
@@ -317,6 +454,8 @@ export class RaidLoop {
   private readonly held = new Set<EntityId>();
   /** joining: players are let in; running: the raid has started (no one new comes in). */
   phase: 'joining' | 'running' = 'joining';
+  /** Ended for a fault of ours (fail): everyone is out, and it never ticks again. */
+  private failed = false;
 
   constructor(
     private readonly content: RaidContent,
@@ -337,7 +476,7 @@ export class RaidLoop {
   /** What to save to come back from a reset: the state and who's who. */
   checkpoint(): RaidCheckpoint {
     return {
-      v: 1,
+      v: CHECKPOINT_VERSION,
       seconds: this.seconds,
       sim: this.sim,
       seats: [...this.seats.values()].map((s) => ({
@@ -366,6 +505,11 @@ export class RaidLoop {
     const loop = new RaidLoop(content, map, navBytes, saved.seconds, 0, saved.sim);
     const { sim } = loop;
     sim.events = [];
+    // JSON dropped the fields set to undefined: back, so characters share a shape again.
+    for (const c of sim.entities) fillCharacterShape(c);
+    // Saved before the spread's secret was a key: the raid gets one now.
+    if (!sim.shotKey) sim.shotKey = drawShotKey();
+    delete (sim as { shotSalt?: number }).shotSalt;
     for (const s of saved.seats) {
       const character = sim.entities.find((e) => e.id === s.id) ?? null;
       const seat = loop.seat(s.joiner);
@@ -408,6 +552,8 @@ export class RaidLoop {
       done: false,
       perf: null,
       tokens: INPUT_BURST,
+      ahead: SEED_AHEAD,
+      airHeld: 0,
       fresh: true,
       net: { dropped: 0, held: 0, merged: 0 },
       marks: [],
@@ -444,9 +590,10 @@ export class RaidLoop {
   /**
    * Starts the raid with those who joined: each group at its own spawn (spreadSpawn), its
    * players side by side; the loot rolled; the AI put in clear of them. Returns each
-   * player's welcome.
+   * player's welcome. `shotKey` is the secret for players' spread, drawn here unless given
+   * (bot raids give one from their seed, to run the same twice).
    */
-  begin(): Map<string, RaidWelcome> {
+  begin(shotKey: [number, number] = drawShotKey()): Map<string, RaidWelcome> {
     const { sim, world, map, content } = this;
     const rng = createRng(sim.rng.s ^ 0x5bd1e995);
     const spawns = map.markers.filter((m): m is Spawn => m.type === 'playerSpawn');
@@ -488,8 +635,8 @@ export class RaidLoop {
         this.byId.set(c.id, s);
       });
     }
-    // Players' spread mixes this in, which no phone knows (weapons.ts shotRng).
-    sim.shotSalt = nextInt(sim.rng, 0x7fffffff);
+    // Players' spread is rolled from this, which no phone knows (weapons.ts).
+    sim.shotKey = shotKey;
     placeLootContainers(sim, map, content.lootContainers);
     fillLootContainers(
       sim,
@@ -553,8 +700,10 @@ export class RaidLoop {
     else if (m.t === 'input' && Array.isArray(m.i))
       for (const raw of m.i.slice(-INPUTS_PER_MESSAGE)) {
         // Each input comes on both sockets, and in the next few messages too: take it once.
+        // Checked before anything is counted from it (cleanInput refuses the same).
         const seed = (raw as { seed?: unknown } | null)?.seed;
-        if (typeof seed !== 'number') continue;
+        if (typeof seed !== 'number' || !Number.isInteger(seed) || seed < 1 || seed > MOST_SEED)
+          continue;
         // Back on a new socket from a reloaded page, which counts its seeds from 1 again:
         // further behind than any resend of recent inputs, so it starts their count over.
         // Without this every input is dropped until the new count passes the old one.
@@ -566,17 +715,26 @@ export class RaidLoop {
         if (s.fresh) {
           s.fresh = false;
           s.newest = seed - 1;
+          s.ahead = SEED_AHEAD;
         }
         // No faster than the ticks (INPUT_BURST): refused, it's offered again in the next
         // few messages, or skipped over.
         if (s.tokens < 1) continue;
+        // Nor further ahead than the ticks since (SEED_AHEAD), or a phone could pick its seeds.
+        const past = seed - s.newest;
+        if (past > s.ahead) {
+          if (s.silent < SEED_RESTART) continue;
+          s.ahead = SEED_AHEAD + past;
+        }
         const i = cleanInput(raw);
         if (!i) continue;
         // Inputs before it that never came (a stall longer than the few each message
         // carries) are gone: skipped over, or the player would be refused from here on.
-        // Skipping picks no roll: the spread mixes in the raid's secret (C21).
-        s.net.dropped += seed - s.newest - 1;
+        // Skipping picks no roll: it's paid for in ticks (SEED_AHEAD), and the spread is
+        // the raid's own (C21).
+        s.net.dropped += past - 1;
         s.tokens--;
+        s.ahead -= past;
         s.newest = seed;
         s.queue.push(i);
         if (s.queue.length > MOST_WAITING) {
@@ -610,7 +768,36 @@ export class RaidLoop {
     return this.welcome(s);
   }
 
-  private welcome(s: Seat): RaidWelcome {
+  /**
+   * A watcher's start on a player's view (Phase 7): that player's welcome, with their copy as
+   * it stands, so the ticks they're sent from here fit it. Their own sync is untouched. Null
+   * while there's no view to give: not running, they're out, or their sockets are gone (a
+   * new welcome comes when they're back).
+   */
+  watch(account: string): RaidWelcome | null {
+    const s = this.seats.get(account);
+    const c = s?.character;
+    if (!s || !c || !this.sync || !s.connected || this.out(account)) return null;
+    const state = this.sync.copy(c.id);
+    return state && this.welcome(s, state as unknown as SimState);
+  }
+
+  /** A player's character, or null before the raid begins. */
+  characterOf(account: string): EntityId | null {
+    return this.seats.get(account)?.character?.id ?? null;
+  }
+
+  /** The account playing a character, if a player is. */
+  accountOf(id: EntityId): string | null {
+    return this.byId.get(id)?.joiner.account ?? null;
+  }
+
+  /** How a player who is out left the raid, for those watching: dead, or gone from it. */
+  ending(account: string): 'dead' | 'left' {
+    return this.seats.get(account)?.character?.health.dead ? 'dead' : 'left';
+  }
+
+  private welcome(s: Seat, copy?: SimState): RaidWelcome {
     const c = s.character!;
     const players: Record<EntityId, string> = {};
     const mates: EntityId[] = [];
@@ -619,7 +806,7 @@ export class RaidLoop {
       players[o.character.id] = o.joiner.name;
       if (o !== s) mates.push(o.character.id);
     }
-    const state = this.sync!.join(this.sim, c.id) as unknown as SimState;
+    const state = copy ?? (this.sync!.join(this.sim, c.id) as unknown as SimState);
     return { t: 'welcome', you: c.id, state, spawn: s.spawn, players, mates };
   }
 
@@ -628,6 +815,7 @@ export class RaidLoop {
    * back. Once no one is, the raid stops: it never runs on for the AI alone.
    */
   get anyoneIn(): boolean {
+    if (this.failed) return false;
     if (this.phase === 'joining') return [...this.seats.values()].some((s) => s.connected);
     for (const s of this.seats.values()) {
       const c = s.character;
@@ -641,6 +829,7 @@ export class RaidLoop {
    * more to watch), left it (extracted, or out of time), or never got in.
    */
   out(account: string): boolean {
+    if (this.failed) return true;
     const c = this.seats.get(account)?.character;
     return !c || c.health.dead || !this.sim.entities.includes(c);
   }
@@ -652,8 +841,10 @@ export class RaidLoop {
     held.clear();
     for (const s of this.seats.values()) {
       s.tokens = Math.min(INPUT_BURST, s.tokens + 1);
+      s.ahead = Math.min(SEED_AHEAD_MOST, s.ahead + 1);
       const c = s.character;
       if (!c) continue;
+      if (c.mode !== 'air') s.airHeld = 0;
       // Gone longer than the grace: missing in action.
       if (s.goneAt !== null && sim.tick - s.goneAt >= GRACE_TICKS && sim.entities.includes(c)) {
         // Before the step, which clears the tick's events: finished here, not counted.
@@ -661,7 +852,11 @@ export class RaidLoop {
         leaveAsMissing(sim, c);
         if (!dead) this.finish(s, 'mia', 'Lost connection');
       }
-      if (!sim.entities.includes(c)) continue;
+      // Dead, nothing they send does anything more: a body isn't walked off on late inputs.
+      if (!sim.entities.includes(c) || c.health.dead) {
+        s.queue.length = 0;
+        continue;
+      }
       const now = s.queue.splice(0, s.cushion.take(s.queue.length));
       let merged = mergeInputs(now, s.last);
       if (now.length) {
@@ -680,7 +875,8 @@ export class RaidLoop {
           s.stallFrom = sim.tick;
           s.stallDropped = s.net.dropped;
         }
-        if (++s.silent > SILENT_TICKS) {
+        const hung = c.mode === 'air' && ++s.airHeld > AIR_HELD_TICKS;
+        if (++s.silent > SILENT_TICKS || hung) {
           merged = { ...merged, moveX: 0, moveY: 0, sprint: false, fire: false, aim: false };
           merged.investigate = false;
           merged.looting = null;
@@ -778,7 +974,7 @@ export class RaidLoop {
             if (e.head) killer.tally.playerHeads++;
           }
         }
-        if (victim) this.finish(victim, 'killed', this.nameOf(e.by));
+        if (victim) this.finish(victim, 'killed', this.nameOf(e.by), this.blowBy(e.by, e.target));
       } else if (e.type === 'search') {
         const s = this.byId.get(e.by);
         if (s) s.tally.searched++;
@@ -800,7 +996,26 @@ export class RaidLoop {
     return (type && this.content.enemies.get(type)?.name) || 'Unknown';
   }
 
-  private finish(s: Seat, how: EndRaidRequest['how'], detail: string): void {
+  /**
+   * The blow that killed target this tick, for its result (RaidDeath): the killer's shot that
+   * struck them, if one of this tick's did, else where the killer is. Nothing without a
+   * killer still in the raid.
+   */
+  private blowBy(by: EntityId, target: EntityId): RaidDeath | undefined {
+    if (by === 0 || by === target) return undefined;
+    const { sim } = this;
+    const killer = sim.entities.find((x) => x.id === by);
+    if (!killer) return undefined;
+    const who = this.byId.has(by) ? 'player' : (killer.look?.type ?? 'unknown');
+    for (let i = sim.events.length - 1; i >= 0; i--) {
+      const e = sim.events[i]!;
+      if (e.type === 'shot' && e.by === by && e.hit === 'character' && e.target === target)
+        return { by: who, from: [e.fromX, e.fromY, e.fromZ], to: [e.toX, e.toY, e.toZ] };
+    }
+    return { by: who, from: [eyeX(killer), eyeHeight(killer), eyeZ(killer)] };
+  }
+
+  private finish(s: Seat, how: EndRaidRequest['how'], detail: string, death?: RaidDeath): void {
     if (s.done || !s.character) return;
     s.done = true;
     const end = raidResult(
@@ -815,6 +1030,7 @@ export class RaidLoop {
     // The phone's half of the rubber-banding comes with its perf; the rest is counted here.
     const { net: device, ...perf } = s.perf ?? {};
     if (s.perf) end.perf = perf as RaidPerf;
+    if (death) end.death = death;
     // The API honors it only on the dev server (raids.ts).
     if (s.joiner.cheats?.keepGear) end.keepGear = true;
     // Dying mid-stall is the case the marks are for: kept as far as it got.
@@ -829,7 +1045,12 @@ export class RaidLoop {
   private endStall(s: Seat): void {
     const ticks = this.sim.tick - s.stallFrom!;
     if (ticks >= STALL_MARKED)
-      mark(s.marks, { at: s.stallFrom!, kind: 'stall', ticks, amount: s.net.dropped - s.stallDropped });
+      mark(s.marks, {
+        at: s.stallFrom!,
+        kind: 'stall',
+        ticks,
+        amount: s.net.dropped - s.stallDropped,
+      });
     s.stallFrom = null;
   }
 
@@ -838,8 +1059,12 @@ export class RaidLoop {
    * marked for everyone in it, as everyone felt it.
    */
   late(behind: number, skipped: number): void {
-    for (const s of this.seats.values())
-      if (!s.done) mark(s.marks, { at: this.sim.tick, kind: 'late', ticks: behind, amount: skipped });
+    for (const s of this.seats.values()) {
+      // Their phones counted the ticks never run here.
+      s.ahead = Math.min(SEED_AHEAD_MOST, s.ahead + skipped);
+      if (!s.done)
+        mark(s.marks, { at: this.sim.tick, kind: 'late', ticks: behind, amount: skipped });
+    }
   }
 
   /**
@@ -853,6 +1078,39 @@ export class RaidLoop {
     const c = s.character;
     if (c && !c.health.dead && this.sim.entities.includes(c))
       this.sim.entities.splice(this.sim.entities.indexOf(c), 1);
+  }
+
+  /**
+   * Ends the raid for a fault of ours (C27: its ticks keep throwing, or it can't go on).
+   * Everyone whose raid hadn't ended gets a `fault` result: their gear as it went in and
+   * nothing the raid gave (the user's call), so a bug of ours never costs anyone and can't
+   * be farmed. Those already dead or out keep the result they had. The sim may be broken,
+   * so nothing here reads it but the tick.
+   */
+  fail(detail: string): void {
+    if (this.failed) return;
+    this.failed = true;
+    for (const s of this.seats.values()) {
+      if (s.done) continue;
+      s.done = true;
+      this.results.push(
+        faultResult(
+          s.joiner.account,
+          s.joiner.raid,
+          this.sim.tick / TICK_RATE,
+          detail,
+          s.joiner.gear,
+        ),
+      );
+    }
+  }
+
+  /** Each player's raid (the API's id for it), by account: kept by the raid server apart
+   * from the checkpoint, to end the raid for them if the checkpoint can't be resumed. */
+  get raidIds(): Record<string, string> {
+    const out: Record<string, string> = {};
+    for (const s of this.seats.values()) out[s.joiner.account] = s.joiner.raid;
+    return out;
   }
 
   /** Results made since last asked, for the API: each player's once, as they leave or die. */

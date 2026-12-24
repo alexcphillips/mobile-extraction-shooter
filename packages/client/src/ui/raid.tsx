@@ -11,6 +11,7 @@ import type {
   QuestDef,
   SimState,
 } from '@mes/shared';
+import type { RaidTab } from '@mes/shared';
 import { createRoot, type Root } from 'react-dom/client';
 import { InventoryController } from './inventory-controller';
 import { RaidScreen } from './raid-screen';
@@ -54,6 +55,13 @@ export interface RaidContext extends InventoryContext {
   /** For the quests tab: the profile as the raid started, and every quest. */
   profile: Profile;
   quests: readonly QuestDef[];
+  /**
+   * Watching someone's raid (docs/coop.md, Phase 7): the tab they're on, set by the raid as
+   * it hears of it. Left out, the tab is the screen's own.
+   */
+  tab?: RaidTab;
+  /** Playing: told of each tab change, for those watching. */
+  onTab?: (tab: RaidTab) => void;
 }
 
 export interface RaidScreenHandle {

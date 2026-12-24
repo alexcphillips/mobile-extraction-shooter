@@ -1,2 +1,4 @@
 # Built by scripts/raid-assets.mjs.
 assets/
+# The shared code the raid server was last deployed from (scripts/shared-build.mjs).
+.deployed-build

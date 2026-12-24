@@ -1608,6 +1608,16 @@ progress::-webkit-progress-value {
   border-radius: 6px;
 }
 
+/* A death's line back to its killer: only for the one under the pointer. */
+.map-heat-point line {
+  display: none;
+  pointer-events: none;
+}
+
+.map-heat-point:hover line {
+  display: inline;
+}
+
 .dot {
   display: inline-block;
   width: 8px;

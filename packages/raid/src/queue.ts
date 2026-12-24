@@ -34,6 +34,9 @@ interface Seat {
   since: number;
 }
 
+/** How soon a run that failed is tried again (ms). */
+const RETRY_MS = 5_000;
+
 export class RaidQueue extends DurableObject<Env> {
   /** One match at a time: a run in progress, which a new one waits for. */
   private running: Promise<void> = Promise.resolve();
@@ -84,8 +87,11 @@ export class RaidQueue extends DurableObject<Env> {
   private run(): Promise<void> {
     this.running = this.running
       .then(() => this.match())
-      .catch((err: unknown) => {
+      .catch(async (err: unknown) => {
         console.error('queue run failed', err);
+        // A match that couldn't be made (its room wouldn't load) left no alarm set, and
+        // those waiting waited for the next player to come: tried again shortly instead.
+        await this.ctx.storage.setAlarm(Date.now() + RETRY_MS).catch(() => {});
       });
     return this.running;
   }

@@ -104,7 +104,8 @@ export function step(
     const e = state.entities[ei]!;
     if (e.health.dead) continue;
     const input = inputs[e.id] ?? e.ai?.input;
-    const seen = rewind && inputs[e.id]?.seen;
+    // Only a shot or a swing is judged by what they saw, and both need the trigger.
+    const seen = rewind && input?.fire ? inputs[e.id]?.seen : undefined;
     if (seen !== undefined) rewind!.to(state, e.id, seen);
     updateWeapon(state, e, input, world, items);
     updateMelee(state, e, input, world, items);

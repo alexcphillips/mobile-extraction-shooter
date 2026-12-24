@@ -1,5 +1,7 @@
 import { itemDef, sectionsOf, type ItemDb } from '../content/items';
 import { createGrid, type Item } from '../inventory/grid';
+import { looksSeed } from '../looks-seed';
+import { nextInt, type Rng } from '../rng';
 import { createArmor } from './health';
 import { createWeapon } from './weapons';
 
@@ -7,8 +9,12 @@ import { createWeapon } from './weapons';
  * A new item with the fields its type needs: a gun with a full magazine and no
  * attachments, armor at full durability, an empty rig or backpack, a med, repair kit
  * or key unused. count is for items that stack (it isn't checked against the stack size).
+ *
+ * Inside a raid, pass the raid's rng: what the item needs at random (a visor's cracks) is
+ * then taken from it, so the same seed and inputs make the same raid. Outside one (a vendor,
+ * the stash, the board) leave it out.
  */
-export function createItem(items: ItemDb, id: string, count = 1): Item {
+export function createItem(items: ItemDb, id: string, count = 1, rng?: Rng): Item {
   const def = itemDef(items, id);
   switch (def.type) {
     case 'weapon':
@@ -16,8 +22,8 @@ export function createItem(items: ItemDb, id: string, count = 1): Item {
     case 'armor':
       return createArmor(items, id);
     case 'visor':
-      // A seed for where its cracks run (GZ-5, the client's): looks only, so not the sim's RNG.
-      return { ...createArmor(items, id), seed: Math.floor(Math.random() * 1e9) };
+      // A seed for where its cracks run (GZ-5, the client's).
+      return { ...createArmor(items, id), seed: rng ? nextInt(rng, 1e9) : looksSeed() };
     case 'container': {
       const grid = createGrid(def.grid[0], def.grid[1], false, sectionsOf(def));
       // A backpack takes empty rigs and backpacks (see Grid.bags).

@@ -683,7 +683,7 @@ describe('compileMap', () => {
     const soffit = m.shapes[8] as unknown as Box;
     const k = 3 / 6;
     const topAt = (z: number) => soffit.y + soffit.hy / Math.cos(Math.atan(k)) + k * (z - soffit.z);
-    steps.forEach((s, i) => {
+    steps.forEach((s) => {
       const back = s.z + s.hz;
       if (back > soffit.z - soffit.hz && back <= 3) expect(topAt(back - 1e-6)).toBeLessThanOrEqual(s.y + s.hy + 1e-9);
     });

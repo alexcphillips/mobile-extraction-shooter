@@ -1,5 +1,28 @@
 import { describe, expect, it } from 'vitest';
-import { createRng, nextFloat, nextInt, pick } from './rng';
+import { createRng, keyedHash, nextFloat, nextInt, pick } from './rng';
+
+describe('keyedHash', () => {
+  it('gives the same for the same, and another for any other key or number', () => {
+    const h = keyedHash(1, 2, 3, 4);
+    expect(keyedHash(1, 2, 3, 4)).toBe(h);
+    expect(Number.isInteger(h) && h >= 0 && h <= 0xffffffff).toBe(true);
+    const others = [
+      keyedHash(0, 2, 3, 4),
+      keyedHash(1, 3, 3, 4),
+      keyedHash(1, 2, 2, 4),
+      keyedHash(1, 2, 3, 5),
+      keyedHash(2, 1, 4, 3),
+    ];
+    expect(new Set([h, ...others]).size).toBe(6);
+  });
+
+  it('spreads its results evenly enough to roll with', () => {
+    let sum = 0;
+    for (let n = 0; n < 4000; n++) sum += keyedHash(77, 99, n, 5) / 4294967296;
+    expect(sum / 4000).toBeGreaterThan(0.47);
+    expect(sum / 4000).toBeLessThan(0.53);
+  });
+});
 
 describe('rng', () => {
   it('repeats for the same seed and differs for another', () => {

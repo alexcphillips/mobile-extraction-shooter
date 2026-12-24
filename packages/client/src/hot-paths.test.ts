@@ -6,7 +6,13 @@ import { describe, expect, it } from 'vitest';
  * raid's garbage once, in the sim and in the raid's drawing.
  */
 const files = import.meta.glob<string>(
-  ['../../shared/src/**/*.ts', './render/**/*.ts', './play/**/*.ts', '!**/*.test.ts'],
+  [
+    '../../shared/src/**/*.ts',
+    './render/**/*.ts',
+    './play/**/*.ts',
+    './audio/**/*.ts',
+    '!**/*.test.ts',
+  ],
   { eager: true, query: '?raw', import: 'default' },
 );
 const sources = Object.entries(files);

@@ -148,6 +148,44 @@ describe('login and sessions', () => {
     ).toBe('locked');
   });
 
+  it('counts wrong passwords sent together, and never hashes one too long to be right', async () => {
+    const env = testEnv();
+    await new TestClient(env).register('ana', 'hunter22');
+    // The test database answers one at a time, so these don't overlap as they can on D1:
+    // counting in the UPDATE itself (auth.ts) is what holds then.
+    const tries = Array.from({ length: AUTH.maxFailures }, () =>
+      new TestClient(env).fails('POST', '/login', { username: 'ana', password: 'wrong-pass' }),
+    );
+    const errors = (await Promise.all(tries)).map((r) => r.error);
+    expect(errors).toContain('locked');
+    expect(
+      (await new TestClient(env).fails('POST', '/login', { username: 'ana', password: 'hunter22' }))
+        .error,
+    ).toBe('locked');
+
+    const other = testEnv();
+    await new TestClient(other).register('bob', 'hunter22');
+    const long = { username: 'bob', password: 'x'.repeat(100_000) };
+    expect((await new TestClient(other).fails('POST', '/login', long)).error).toBe('wrong-login');
+  });
+
+  it('keeps only the newest few sessions of an account', async () => {
+    const env = testEnv();
+    const first = new TestClient(env);
+    await first.register('ana', 'hunter22');
+    const later: TestClient[] = [];
+    for (let i = 0; i < AUTH.maxSessions; i++) {
+      const c = new TestClient(env);
+      await c.ok('POST', '/login', { username: 'ana', password: 'hunter22' });
+      later.push(c);
+    }
+    const n = await env.DB.prepare('SELECT count(*) AS n FROM sessions').first<{ n: number }>();
+    expect(n?.n).toBe(AUTH.maxSessions);
+    // The oldest (the sign-up's) was ended; the newest still works.
+    expect((await first.fails('GET', '/profile')).error).toBe('signed-out');
+    expect((await later.at(-1)!.ok('GET', '/profile')).username).toBe('ana');
+  });
+
   it('refuses a session past its expiry', async () => {
     const env = testEnv();
     const client = new TestClient(env);

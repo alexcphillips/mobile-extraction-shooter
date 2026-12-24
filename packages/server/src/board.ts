@@ -54,6 +54,7 @@ import {
 import { body, isObject } from './errors';
 import { AT_VERSION, parseProfile, profileResponse, writeProfile } from './profiles';
 import { closedRaids, raidSwitches } from './raid-switches';
+import { LATE_MS, raidRunning } from './social';
 import { TESTERS } from './testers';
 import { insightRoutes } from './board-insights';
 import { gearWorth as gearWorthOf, inGrid, itemsWorth } from './worth';
@@ -91,8 +92,6 @@ const FEED = 60;
 const HISTORY = 200;
 /** D1 takes at most 100 bound values in a statement. */
 const CHUNK = 90;
-/** A raid's result can come this long after its timer ends before it counts as lost. */
-const LATE_MS = 2 * 60_000;
 
 class Refused extends Error {}
 
@@ -166,10 +165,7 @@ const raidRow = (r: RaidDbRow): RaidRow => ({
 });
 
 function doing(r: BaseRow, now: number): PlayerRow['doing'] {
-  if (r.started_at !== null) {
-    const ends = r.started_at + (raidDef(r.raid!)?.duration ?? 0) * 1000 + LATE_MS;
-    if (now < ends) return 'raid';
-  }
+  if (r.started_at !== null && raidRunning(r.raid!, r.started_at, now)) return 'raid';
   if (now - r.seen_at <= SOCIAL.onlineMs) return 'menu';
   return r.started_at !== null ? 'lost' : 'offline';
 }

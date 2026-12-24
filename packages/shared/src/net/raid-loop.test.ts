@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import type { CompiledMap } from '../content/compile';
 import { createGear } from '../sim/gear';
 import { predictOwn } from '../sim/predict';
-import type { PlayerInput, SimState } from '../sim/state';
+import { eyeHeight, eyeX, eyeZ, type PlayerInput, type SimState } from '../sim/state';
 import { TEST_ITEMS as items } from '../sim/test-items';
 import { createRng } from '../rng';
 import {
   GRACE_TICKS,
+  NO_KILLER,
   RaidLoop,
   nameDeaths,
   spreadSpawn,
@@ -259,6 +260,43 @@ describe('RaidLoop', () => {
     }
   });
 
+  it("starts a watcher on a player's own copy, which the player's ticks keep exact (Phase 7)", () => {
+    const r = raid();
+    enter(r, 'a', 'p');
+    enter(r, 'b', 'p');
+    const w = r.begin().get('a')!;
+    let mine = JSON.parse(JSON.stringify(w.state)) as SimState;
+    const play = (from: number, n: number, watcher?: { copy: SimState }) => {
+      for (let i = 0; i < n; i++) {
+        r.receive('a', { t: 'input', i: [input(from + i, { moveY: 1, yaw: 0.02 * i })] });
+        // The same message goes to the player and to whoever watches them.
+        const t = JSON.stringify(r.tick().get('a')!);
+        const p = (JSON.parse(t) as { p: never }).p;
+        if (p) mine = apply(mine, p) as SimState;
+        if (watcher && p) watcher.copy = apply(watcher.copy, p) as SimState;
+      }
+    };
+    play(1, 20);
+    // Joining part-way: the player's welcome as it would be now, and their sync left alone.
+    const seen = r.watch('a')!;
+    expect(seen).toMatchObject({ t: 'welcome', you: w.you, players: w.players, mates: w.mates });
+    const watcher = { copy: JSON.parse(JSON.stringify(seen.state)) as SimState };
+    expect(watcher.copy).toEqual(mine);
+    play(21, 40, watcher);
+    expect(watcher.copy).toEqual(mine);
+    expect(r.accountOf(w.you)).toBe('a');
+    expect(r.characterOf('b')).toBe(w.mates[0]);
+    // No view while their sockets are gone, or once they're out.
+    r.connection('a', false);
+    expect(r.watch('a')).toBeNull();
+    expect(r.connection('a', true)).not.toBeNull();
+    expect(r.watch('a')).not.toBeNull();
+    r.receive('a', { t: 'giveUp' });
+    r.tick();
+    expect(r.watch('a')).toBeNull();
+    expect(r.ending('a')).toBe('dead');
+  });
+
   it('holds a dropped player for the grace, then counts them missing in action', () => {
     const r = raid();
     enter(r, 'a');
@@ -273,6 +311,32 @@ describe('RaidLoop', () => {
     expect(r.anyoneIn).toBe(false);
     // Back too late: nothing to see.
     expect(r.connection('a', true)).toBeNull();
+  });
+
+  it('ended for a fault of ours, gives everyone still in their gear as it went in', () => {
+    const r = raid();
+    const gear = createGear(false);
+    r.join({ ...joiner('a', 'a'), gear });
+    r.connection('a', true);
+    enter(r, 'b');
+    enter(r, 'c');
+    r.begin();
+    // b gives up: dead, with a result of their own before the fault.
+    r.receive('b', { t: 'giveUp' });
+    r.tick();
+    expect(r.takeResults().map((x) => [x.account, x.end.how])).toEqual([['b', 'killed']]);
+    r.fail('Raid server fault');
+    const made = r.takeResults();
+    expect(made.map((x) => [x.account, x.end.how]).sort()).toEqual([
+      ['a', 'fault'],
+      ['c', 'fault'],
+    ]);
+    expect(made.find((x) => x.account === 'a')!.end.gear).toEqual(gear);
+    // Everyone is out, the raid stops, and failing again makes nothing more.
+    expect(r.out('a')).toBe(true);
+    expect(r.anyoneIn).toBe(false);
+    r.fail('again');
+    expect(r.takeResults()).toEqual([]);
   });
 
   it('carries on from a checkpoint after a reset, each player sent a whole new view', () => {
@@ -309,6 +373,19 @@ describe('RaidLoop', () => {
     const mine = (copy.entities as { id: number; z: number }[]).find((e) => e.id === a)!;
     expect(mine.z).toBeCloseTo(me.z);
     expect(back.missed).toEqual([]);
+  });
+
+  it('gives characters carried on from a checkpoint the shape new ones have', () => {
+    const r = raid();
+    enter(r, 'a');
+    r.begin();
+    r.tick();
+    const saved = JSON.parse(JSON.stringify(r.checkpoint())) as RaidCheckpoint;
+    const back = RaidLoop.restore(content, map, new Uint8Array(0), saved);
+    const fresh = new Set(Object.keys(r.sim.entities[0]!));
+    expect(new Set(Object.keys(back.sim.entities[0]!))).toEqual(fresh);
+    // And its spread keeps the secret it had.
+    expect(back.sim.shotKey).toEqual(r.sim.shotKey);
   });
 
   it('takes inputs from a reloaded page, whose seeds count from 1 again', () => {
@@ -362,6 +439,42 @@ describe('what the raid server takes from a player (C16)', () => {
     (r as unknown as { count(): void }).count();
     const seat = (r as unknown as { seats: Map<string, { tally: Tally }> }).seats.get('a')!;
     expect([seat.tally.kills, seat.tally.players]).toEqual([2, 1]);
+  });
+
+  it("keeps a killed player's killing blow with their result: the shot, else where the killer was", () => {
+    const r = raid();
+    enter(r, 'a');
+    enter(r, 'b');
+    enter(r, 'c');
+    const w = r.begin();
+    const [a, b, c] = ['a', 'b', 'c'].map((n) => w.get(n)!.you);
+    const shot = { fromX: 1, fromY: 2, fromZ: 3, toX: 4, toY: 5, toZ: 6, loudness: 0, pellet: 0 };
+    r.sim.events = [
+      // A miss first: the blow is the shot that struck them.
+      { type: 'shot', by: a!, ...shot, toX: 9, hit: 'world', target: 0 },
+      { type: 'shot', by: a!, ...shot, hit: 'character', target: b! },
+      { type: 'death', target: b!, by: a! },
+      { type: 'death', target: c!, by: a! },
+    ] as typeof r.sim.events;
+    (r as unknown as { count(): void }).count();
+    const ends = new Map(r.takeResults().map((x) => [x.account, x.end]));
+    expect(ends.get('b')!.death).toEqual({ by: 'player', from: [1, 2, 3], to: [4, 5, 6] });
+    const killer = r.sim.entities.find((x) => x.id === a)!;
+    expect(ends.get('c')!.death).toEqual({
+      by: 'player',
+      from: [eyeX(killer), eyeHeight(killer), eyeZ(killer)],
+    });
+  });
+
+  it('gives a death no one dealt no killing blow', () => {
+    const r = raid();
+    enter(r, 'a');
+    const w = r.begin();
+    r.sim.events = [{ type: 'death', target: w.get('a')!.you, by: 0 }] as typeof r.sim.events;
+    (r as unknown as { count(): void }).count();
+    const [end] = r.takeResults();
+    expect(end!.end.detail).toBe(NO_KILLER);
+    expect(end!.end.death).toBeUndefined();
   });
 
   it('makes each result once, from its own sim, as players die, run out of time or are gone too long', () => {
@@ -475,6 +588,87 @@ describe('what the raid server takes from a player (C16)', () => {
     expect(seat.newest).toBe(seed);
     expect(Math.abs(me.z - z)).toBeGreaterThan(3);
     expect(seat.net.dropped).toBe(27);
+  });
+
+  it("takes a seed no further ahead than the ticks since, so a phone can't pick its rolls", () => {
+    const { r } = begun();
+    const seat = inside(r).seats.get('a')! as unknown as { newest: number; used: number };
+    for (let n = 1; n <= 10; n++) {
+      r.receive('a', { t: 'input', i: [input(n)] });
+      r.tick();
+    }
+    // Far ahead: refused, and the one that follows on is still taken.
+    r.receive('a', { t: 'input', i: [input(5000)] });
+    expect(seat.newest).toBe(10);
+    r.receive('a', { t: 'input', i: [input(11)] });
+    expect(seat.newest).toBe(11);
+    r.tick();
+    // What a stall saves up is spent by skipping: a second ahead once, not twice.
+    r.receive('a', { t: 'input', i: [input(41)] });
+    expect(seat.newest).toBe(41);
+    r.tick();
+    r.receive('a', { t: 'input', i: [input(71)] });
+    expect(seat.newest).toBe(41);
+    // Not a seed at all: nothing is counted from it.
+    r.receive('a', { t: 'input', i: [input(42.5), input(2 ** 40)] });
+    expect(seat.newest).toBe(41);
+    // Refused for a second with nothing used, the count starts again from what comes.
+    for (let t = 0; t < 31; t++) r.tick();
+    r.receive('a', { t: 'input', i: [input(9000)] });
+    expect(seat.newest).toBe(9000);
+    r.tick();
+    expect(seat.used).toBe(9000);
+  });
+
+  it('holds a player in the air only briefly: then they fall, with the trigger let go', () => {
+    const { r, me, you } = begun();
+    let seed = 0;
+    const send = (over: Partial<PlayerInput> = {}) =>
+      r.receive('a', { t: 'input', i: [input(++seed, over)] });
+    for (let t = 0; t < 5; t++) {
+      send();
+      r.tick();
+    }
+    const ground = me.y;
+    send({ jump: true, fire: true });
+    r.tick();
+    for (let t = 0; t < 3 && me.mode === 'air' && me.vy > 0; t++) {
+      send({ fire: true });
+      r.tick();
+    }
+    expect(me.mode).toBe('air');
+    // Their inputs stop: held where they are for a few ticks, still on the trigger.
+    const y = me.y;
+    for (let t = 0; t < 5; t++) r.tick();
+    expect(me.y).toBe(y);
+    expect(inside(r).inputs[you]!.fire).toBe(true);
+    // Then moving again and not firing, well before the hold on the ground would end.
+    r.tick();
+    expect(inside(r).inputs[you]!.fire).toBe(false);
+    expect(me.y).not.toBe(y);
+    for (let t = 0; t < 60 && me.mode === 'air'; t++) r.tick();
+    expect(me.mode).toBe('ground');
+    expect(me.y).toBeCloseTo(ground, 3);
+  });
+
+  it("doesn't walk a dead player's body off on inputs that come after", () => {
+    const { r, me } = begun();
+    for (let n = 1; n <= 5; n++) {
+      r.receive('a', { t: 'input', i: [input(n)] });
+      r.tick();
+    }
+    r.receive('a', { t: 'giveUp' });
+    r.tick();
+    expect(me.health.dead).toBe(true);
+    const { x, z, yaw } = me;
+    // Bunched, as after a stall: each but the last would move them before the step.
+    for (let t = 0; t < 10; t++) {
+      const n = 6 + t * 3;
+      const i = [n, n + 1, n + 2].map((k) => input(k, { moveY: 1, yaw: 1 }));
+      r.receive('a', { t: 'input', i });
+      r.tick();
+    }
+    expect([me.x, me.z, me.yaw]).toEqual([x, z, yaw]);
   });
 
   it('marks when a stall began and how long it ran, kept in the result even mid-stall', () => {

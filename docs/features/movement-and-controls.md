@@ -9,6 +9,7 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 - Crouched, the head only pushes the character back off what it would go into. It never stops a turn or a move.
 - Prone, the lying body slides along a wall as the column does, but only a short way. A turn that won't fit is refused, and the view stops with the body; so is a crawl into a gap too short for the body. Turning back the other way always works.
 - Lying down where the lying body won't fit, even after that short slide, leaves you crouched, with a "No room to lie down" message.
+- Standing or crouched, a gun's arms reach past the column too and aren't held out of walls. A part of anyone that is through a wall from its own body can't be shot or cut there: the hit doesn't count and the shot goes on to the wall.
 - The same rules hold for everyone, the AI too, since they live in the sim.
 
 ### Steep ground
@@ -23,7 +24,7 @@ How a character moves through the world: walking, sprinting, crouching, lying do
 
 - **Slide, then stop** *(user's call)*: the body's facing stays the view's (one yaw), as in Tarkov. A short slide first keeps walls from feeling sticky; past it, the view stops rather than the body turning on its own.
 - **Low things are lain over**: the lying body ignores solids lower than a curb, so you can lie across a curb or a door sill. Steps rising ahead of the head count, so lying facing up a stair can be refused.
-- **The arms reaching out with an aimed gun aren't held out of walls**, standing or crouched: they're a gun's reach, and the gun itself goes through walls the same way.
+- **The arms reaching out with an aimed gun aren't held out of walls**, standing or crouched: they're a gun's reach, and the gun itself goes through walls the same way. Holding them out by pushing the body was tried and dropped *(user's call)*: it kept everyone further off every wall, and an AI facing its target across a wall's end stuck rounding the corner. Hits through a wall are refused instead; pulling the gun in at a wall is the roadmap's CH-8.
 
 ## Where it lives
 

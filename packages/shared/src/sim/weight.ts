@@ -1,9 +1,8 @@
-import { itemDef, weaponDef, type ItemDb } from '../content/items';
+import { itemDef, type ItemDb } from '../content/items';
 import type { Grid, Item } from '../inventory/grid';
 import { GEAR_SLOTS, gearBurden, type Gear } from './gear';
 import type { Character, SimState } from './state';
 import { TICK_RATE } from '../tick';
-import type { WeaponState } from './weapons';
 
 /**
  * Weight and encumbrance (BW-3, 2026-11-12; design/movement.md → Weight). Every item has a

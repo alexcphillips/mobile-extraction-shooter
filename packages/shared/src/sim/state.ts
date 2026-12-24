@@ -279,10 +279,11 @@ export interface SimState {
   /** Grenades thrown and not yet gone off. */
   grenades: Grenade[];
   /**
-   * The raid server's secret for players' spread (weapons.ts shotRng, C21), never sent;
-   * missing (0) in a browser raid and in a phone's copy, which then guesses its spread.
+   * The raid server's secret for players' spread (weapons.ts, C21): two 32-bit words, never
+   * sent, and never drawn from `rng`, whose rolls players can watch. Missing in a browser
+   * raid and in a phone's copy, which then guesses its spread.
    */
-  shotSalt?: number;
+  shotKey?: [number, number];
   /** Smoke grenades' clouds, until they clear (2026-10-31). */
   smokes: Smoke[];
   /** Each of the world's doors, by index; filled in by the first step (see syncDoors). */
@@ -537,7 +538,7 @@ const characterOptionalListed: [MissingCharacterOptional] extends [never]
   : MissingCharacterOptional = true;
 void characterOptionalListed;
 
-function fillCharacterShape(c: Character): void {
+export function fillCharacterShape(c: Character): void {
   const o = c as unknown as Record<string, unknown>;
   for (const k of CHARACTER_OPTIONAL) if (!(k in o)) o[k] = undefined;
 }

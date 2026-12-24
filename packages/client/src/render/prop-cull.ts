@@ -14,7 +14,13 @@ import * as THREE from 'three';
 /** How far the camera moves, in meters, before the props are packed again. */
 const MOVE = 2;
 /** How far it turns, in radians, before they're packed again. */
-const TURN = (6 * Math.PI) / 180;
+const TURN = (12 * Math.PI) / 180;
+/**
+ * A view this much narrower than the one packed for (a scope's zoom) is packed for by
+ * itself; anything between draws from the wider pack, so aiming in and out, where the field
+ * of view changes every frame, packs nothing.
+ */
+const NARROW = 0.5;
 
 interface Culled {
   mesh: THREE.InstancedMesh;
@@ -55,7 +61,9 @@ export class PropCuller {
   private readonly list: Culled[] = [];
   private readonly at = new THREE.Vector3(Infinity, 0, 0);
   private readonly facing = new THREE.Vector3();
+  /** The field of view packed for, and the widest any camera has had. */
   private fov = 0;
+  private widest = 0;
   private aspect = 0;
   /** Copies drawn after the last pack, of how many: for the perf page and tests. */
   drawn = 0;
@@ -103,13 +111,17 @@ export class PropCuller {
       !dirty &&
       eye.distanceToSquared(this.at) < MOVE * MOVE &&
       forward.dot(this.facing) > Math.cos(TURN) &&
-      camera.fov === this.fov &&
+      camera.fov <= this.fov &&
+      camera.fov >= this.fov * NARROW &&
       camera.aspect === this.aspect
     )
       return;
     this.at.copy(eye);
     this.facing.copy(forward);
-    this.fov = camera.fov;
+    // Widening (aiming out, a scope let go) packs for the widest view at once, not for each
+    // frame's on the way there.
+    this.widest = Math.max(this.widest, camera.fov);
+    this.fov = camera.fov < this.fov * NARROW ? camera.fov : this.widest;
     this.aspect = camera.aspect;
     this.pack(camera);
   }
@@ -117,7 +129,7 @@ export class PropCuller {
   private pack(camera: THREE.PerspectiveCamera): void {
     // A frustum wider than the camera's by TURN all round, and MOVE further back, so what's
     // kept covers any view until the next pack.
-    const halfV = THREE.MathUtils.degToRad(camera.fov / 2);
+    const halfV = THREE.MathUtils.degToRad(this.fov / 2);
     const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
     const wideV = Math.min(halfV + TURN, Math.PI / 2 - 0.05);
     const wideH = Math.min(halfH + TURN, Math.PI / 2 - 0.05);

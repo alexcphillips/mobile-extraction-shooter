@@ -108,6 +108,72 @@ describe('raids', () => {
     }
   });
 
+  it('gives the gear back as it went in after a raid server fault, and nothing the raid gave', async () => {
+    const client = await signedIn();
+    const before = await client.ok('GET', '/profile');
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    // Whatever gear the result holds is never read: here, loot and nothing else.
+    const stripped = { ...looted(profile.gear), primary1: null };
+    const result = { ...end(stripped, 'fault'), kills: 0, detail: 'Raid server fault' };
+    const after = await client.ok('POST', `/raids/${raid!.id}/end`, result);
+    expect(after.raid).toBeNull();
+    expect(after.profile.gear).toEqual(profile.gear);
+    expect(after.profile.xp).toBe(before.profile.xp);
+    expect(after.profile.money).toBe(before.profile.money);
+    expect(after.profile.quests).toEqual(before.profile.quests);
+    // Sent again (the raid server retries), it's taken once.
+    const again = await client.ok('POST', `/raids/${raid!.id}/end`, result);
+    expect(again.version).toBe(after.version);
+    // No one's loss or survival: the record counts no raid.
+    const row = await client.env.DB.prepare('SELECT outcome, gained FROM raids WHERE id = ?')
+      .bind(raid!.id)
+      .first<{ outcome: string; gained: number }>();
+    expect(row).toEqual({ outcome: 'fault', gained: 0 });
+  });
+
+  it('settles a result it finds wrong as our fault, and keeps it for the board', async () => {
+    const client = await signedIn();
+    const before = await client.ok('GET', '/profile');
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const account = (await client.env.DB.prepare('SELECT id FROM accounts').first<{
+      id: string;
+    }>())!.id;
+    // An extraction with more kills than a raid can have: refused by the checks.
+    const wrong = { ...end(looted(profile.gear)), kills: 100_000 };
+    expect((await client.fails('POST', `/raids/${raid!.id}/end`, wrong)).error).toBe('invalid');
+    // As the raid server sends it: taken, the raid over, the gear as it went in.
+    expect(await endFromServer(client.env, account, raid!.id, wrong)).toBeNull();
+    const after = await client.ok('GET', '/profile');
+    expect(after.raid).toBeNull();
+    expect(after.profile.gear).toEqual(profile.gear);
+    expect(after.profile.xp).toBe(before.profile.xp);
+    const row = await client.env.DB.prepare('SELECT outcome FROM raids WHERE id = ?')
+      .bind(raid!.id)
+      .first<{ outcome: string }>();
+    expect(row?.outcome).toBe('fault');
+    // Sent again (the reply was lost): nothing more to settle, and still one record.
+    expect((await endFromServer(client.env, account, raid!.id, wrong))?.[0]).toBe('raid-over');
+    const kept = await client.env.DB.prepare(
+      "SELECT account_id, message, stack FROM client_errors WHERE screen = 'raid-server'",
+    ).all<{ account_id: string; message: string; stack: string }>();
+    expect(kept.results).toHaveLength(1);
+    expect(kept.results[0]!.account_id).toBe(account);
+    expect(kept.results[0]!.message).toMatch(/^Raid result refused \(invalid\)/);
+    expect(kept.results[0]!.stack).toContain('"kills":100000');
+  });
+
+  it("settles a result that isn't one at all the same way", async () => {
+    const client = await signedIn();
+    const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+    const account = (await client.env.DB.prepare('SELECT id FROM accounts').first<{
+      id: string;
+    }>())!.id;
+    expect(await endFromServer(client.env, account, raid!.id, { how: 'won' })).toBeNull();
+    const after = await client.ok('GET', '/profile');
+    expect(after.raid).toBeNull();
+    expect(after.profile.gear).toEqual(profile.gear);
+  });
+
   it('takes the same result twice, but not a different one', async () => {
     const client = await signedIn();
     const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
@@ -151,6 +217,66 @@ describe('raids', () => {
     const late = await client.fails('POST', `/raids/${raid!.id}/end`, end(after.profile.gear));
     expect(late.error).toBe('raid-over');
     expect((await client.fails('POST', '/raids/nope/abandon')).error).toBe('not-found');
+  });
+
+  describe('a raid the raid server runs (C26)', () => {
+    /** A raid let into a room, as the room route records it; started `ago` ms back. */
+    async function inRoom(ago = 0) {
+      const client = await signedIn();
+      const before = await client.ok('GET', '/profile');
+      const { raid, profile } = await client.ok('POST', '/raids', { raid: 'port' });
+      await client.env.DB.prepare(
+        'UPDATE raids SET on_server = 1, room = ?, started_at = started_at - ? WHERE id = ?',
+      )
+        .bind('match:x', ago, raid!.id)
+        .run();
+      return { client, raid: raid!, profile, before };
+    }
+
+    it("can't be abandoned while it's on: alive in the grace, the player is back in later", async () => {
+      const { client, raid, profile } = await inRoom();
+      const refused = await client.fails('POST', `/raids/${raid.id}/abandon`);
+      expect(refused.error).toBe('in-raid');
+      // Nothing changed: still open, in its room, the gear as it went in.
+      const now = await client.ok('GET', '/profile');
+      expect(now.raid?.room).toBe('match:x');
+      expect(now.profile.gear).toEqual(profile.gear);
+    });
+
+    it('keeps an extraction whose result comes after an abandon was tried', async () => {
+      const { client, raid, profile } = await inRoom();
+      // The page reloaded and couldn't get back in; the raid server is still sending.
+      expect((await client.fails('POST', `/raids/${raid.id}/abandon`)).error).toBe('in-raid');
+      const after = await client.ok('POST', `/raids/${raid.id}/end`, end(looted(profile.gear)));
+      expect(after.raid).toBeNull();
+      expect(after.profile.gear.primary1?.item).toBe(profile.gear.primary1!.item);
+      expect(after.profile.gear.vault?.items.map((g) => g.item.item)).toEqual(['gold-watch']);
+    });
+
+    it("isn't ended by starting another raid", async () => {
+      const { client, raid } = await inRoom();
+      expect((await client.fails('POST', '/raids', { raid: 'port' })).error).toBe('in-raid');
+      expect((await client.ok('GET', '/profile')).raid?.id).toBe(raid.id);
+    });
+
+    it('is settled as our fault once the raid server has lost it, gear as it went in', async () => {
+      for (const by of ['abandon', 'start'] as const) {
+        // Long past when it could still be on, and no result.
+        const { client, raid, profile, before } = await inRoom(3 * 3_600_000);
+        const after =
+          by === 'abandon'
+            ? await client.ok('POST', `/raids/${raid.id}/abandon`)
+            : await client.ok('POST', '/raids', { raid: 'port' });
+        expect(after.profile.gear).toEqual(profile.gear);
+        expect(after.profile.xp).toBe(before.profile.xp);
+        expect(after.raid?.id ?? null).toBe(by === 'abandon' ? null : after.raid!.id);
+        expect(after.raid?.id).not.toBe(raid.id);
+        const row = await client.env.DB.prepare('SELECT outcome FROM raids WHERE id = ?')
+          .bind(raid.id)
+          .first<{ outcome: string }>();
+        expect(row?.outcome).toBe('fault');
+      }
+    });
   });
 
   it('applies sanity limits to results', async () => {

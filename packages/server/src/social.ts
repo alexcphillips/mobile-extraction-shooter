@@ -57,7 +57,21 @@ interface FriendRow {
   seen_at: number;
   device: string | null;
   in_party: number | null;
-  in_raid: number | null;
+  /** Their open raid: its raid id, and its room once they're let into one. */
+  raid: string | null;
+  room: string | null;
+  started_at: number | null;
+}
+
+/** A raid's result can come this long after its timer ends before it counts as lost. */
+export const LATE_MS = 2 * 60_000;
+
+/**
+ * Whether an open raid is still being played: its own length, and LATE_MS for the result.
+ * The friends list and the admin board both ask here, so they can't disagree.
+ */
+export function raidRunning(raid: string, startedAt: number, now: number): boolean {
+  return now < startedAt + (raidDef(raid)?.duration ?? 0) * 1000 + LATE_MS;
 }
 
 export async function friendsResponse(db: Db, me: string): Promise<FriendsResponse> {
@@ -67,15 +81,15 @@ export async function friendsResponse(db: Db, me: string): Promise<FriendsRespon
       `SELECT f.id, f.from_account, f.created_at, f.accepted_at, a.id AS other, a.username,
          a.seen_at, a.device,
          (SELECT 1 FROM party_members p WHERE p.account_id = a.id) AS in_party,
-         (SELECT 1 FROM raids r WHERE r.account_id = a.id AND r.ended_at IS NULL
-           AND r.started_at > ?) AS in_raid
+         r.raid, r.room, r.started_at
        FROM friends f
        JOIN accounts a ON a.id = CASE WHEN f.from_account = ? THEN f.to_account
          ELSE f.from_account END
+       LEFT JOIN raids r ON r.account_id = a.id AND r.ended_at IS NULL AND r.started_at > ?
        WHERE f.from_account = ? OR f.to_account = ?
        ORDER BY a.username COLLATE NOCASE`,
     )
-    .bind(now - SOCIAL.raidMs, me, me, me)
+    .bind(me, now - SOCIAL.longestRaidMs - LATE_MS, me, me)
     .all<FriendRow>();
   const out: FriendsResponse = { friends: [], incoming: [], outgoing: [] };
   for (const r of results) {
@@ -89,7 +103,8 @@ export async function friendsResponse(db: Db, me: string): Promise<FriendsRespon
       (r.from_account === me ? out.outgoing : out.incoming).push(req);
       continue;
     }
-    const activity: Activity = r.in_raid
+    const raid = r.raid !== null && raidRunning(r.raid, r.started_at!, now) ? r.raid : null;
+    const activity: Activity = raid
       ? 'raid'
       : now - r.seen_at <= SOCIAL.onlineMs
         ? 'menu'
@@ -98,6 +113,8 @@ export async function friendsResponse(db: Db, me: string): Promise<FriendsRespon
       id: r.other,
       username: r.username,
       activity,
+      // The room's id stays here: watching goes through the server, which looks it up.
+      raid: raid ? { raid, started: r.room !== null } : null,
       device: device(r.device),
       inParty: !!r.in_party,
     };
@@ -377,9 +394,9 @@ export async function partyResponse(
     )
     .bind(
       now - SOCIAL.onlineMs,
-      now - SOCIAL.raidMs,
+      now - SOCIAL.longestRaidMs,
       now - SOCIAL.onlineMs,
-      now - SOCIAL.raidMs,
+      now - SOCIAL.longestRaidMs,
       row?.id ?? null,
       me,
       me,
@@ -470,12 +487,18 @@ async function joinParty(db: Db, me: string, party: string): Promise<string | nu
   if ((await memberCount(db, party)) >= SOCIAL.maxParty)
     return `that party is full (${SOCIAL.maxParty})`;
   await leaveParty(db, me);
-  await db.batch([
+  // Only while it still has room: two joining at once both read a party one short of full,
+  // and a party over its size is an unfair side in a raid.
+  const [joined] = await db.batch([
     db
-      .prepare('INSERT INTO party_members (account_id, party_id, joined_at) VALUES (?, ?, ?)')
-      .bind(me, party, Date.now()),
+      .prepare(
+        `INSERT INTO party_members (account_id, party_id, joined_at)
+         SELECT ?, ?, ? WHERE (SELECT count(*) FROM party_members WHERE party_id = ?) < ?`,
+      )
+      .bind(me, party, Date.now(), party, SOCIAL.maxParty),
     db.prepare('DELETE FROM party_invites WHERE party_id = ? AND to_account = ?').bind(party, me),
   ]);
+  if (!joined?.meta.changes) return `that party is full (${SOCIAL.maxParty})`;
   return null;
 }
 

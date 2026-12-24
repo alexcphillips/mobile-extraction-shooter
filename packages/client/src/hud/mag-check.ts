@@ -1,7 +1,6 @@
 import {
   createWeaponStats,
   heldWeapon,
-  loadedAmmo,
   magLevel,
   roundOf,
   weaponStats,

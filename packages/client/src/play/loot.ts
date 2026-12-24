@@ -124,7 +124,8 @@ export function lootableInReach(
       } else best = -Infinity;
     }
   }
-  for (const l of sim.loot) {
+  for (let i = 0; i < sim.loot.length; i++) {
+    const l = sim.loot[i]!;
     if (l.shape) continue;
     const s = containerScore(player, ex, ey, ez, lx, ly, lz, l);
     if (s > best && inSight(world, player, l.x, l.y, l.z)) {
@@ -133,7 +134,8 @@ export function lootableInReach(
       found = scratch.container as Lootable;
     }
   }
-  for (const e of sim.entities) {
+  for (let i = 0; i < sim.entities.length; i++) {
+    const e = sim.entities[i]!;
     if (e === player || !e.health.dead) continue;
     const s = bodyScore(player, ex, ey, ez, lx, ly, lz, e, world);
     if (s > best && inSight(world, player, e.x, e.y, e.z)) {
@@ -259,25 +261,25 @@ function rayIntoBox(
   const loz = b.sin * px + b.cos * pz;
   const ldx = b.cos * dx - b.sin * dz;
   const ldz = b.sin * dx + b.cos * dz;
-  rayNear = 0;
-  rayFar = Infinity;
+  span[0] = 0;
+  span[1] = Infinity;
   if (!raySlab(lox, ldx, b.x0, b.x1)) return Infinity;
   if (!raySlab(oy, dy, b.y0, b.y1)) return Infinity;
   if (!raySlab(loz, ldz, b.z0, b.z1)) return Infinity;
-  return rayNear;
+  return span[0]!;
 }
 
-let rayNear = 0;
-let rayFar = Infinity;
+/** Where the ray is inside the box so far, near and far: a typed array, so no write boxes. */
+const span = new Float64Array(2);
 
 /** Narrows the ray to where it's between lo and hi on one axis; false if it never is. */
 function raySlab(o: number, d: number, lo: number, hi: number): boolean {
   if (Math.abs(d) < 1e-9) return o >= lo && o <= hi;
   const t0 = (lo - o) / d;
   const t1 = (hi - o) / d;
-  rayNear = Math.max(rayNear, Math.min(t0, t1));
-  rayFar = Math.min(rayFar, Math.max(t0, t1));
-  return rayNear <= rayFar;
+  span[0] = Math.max(span[0]!, Math.min(t0, t1));
+  span[1] = Math.min(span[1]!, Math.max(t0, t1));
+  return span[0]! <= span[1]!;
 }
 
 /** The nearest searched container whose searched look a ray enters within maxDist, or null. */
@@ -305,7 +307,8 @@ function searchedAimedAt(
   }
   let nearest: LootContainer | null = null;
   let best = maxDist;
-  for (const b of aimBoxes) {
+  for (let i = 0; i < aimBoxes.length; i++) {
+    const b = aimBoxes[i]!;
     if (!b.always && !b.c.searched) continue;
     const t = rayIntoBox(b, ox, oy, oz, dx, dy, dz);
     if (t < best) {

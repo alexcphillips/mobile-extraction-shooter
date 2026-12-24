@@ -3,7 +3,7 @@ import type { Env } from '../env';
 import { STATUS } from '../errors';
 import { app } from '../index';
 import { profileResponse } from '../profiles';
-import { endFromServer } from '../raids';
+import { endChecked } from '../raids';
 
 let nextIp = 1;
 
@@ -46,13 +46,18 @@ export class TestClient {
     return res.json<ProfileResponse>();
   }
 
-  /** A raid's result as the raid server sends it (endFromServer), answered as a route would. */
+  /**
+   * A raid's result as the raid server sends it, held to the checks and answered as a route
+   * would (endChecked): a refusal comes back as one, for the tests of the checks. What a
+   * refusal then leads to (endFromServer: kept for the board, the raid settled as our
+   * fault) is tested by calling that.
+   */
   private async endFromServer(raid: string, json: unknown): Promise<Response> {
     const row = await this.env.DB.prepare('SELECT account_id FROM raids WHERE id = ?')
       .bind(raid)
       .first<{ account_id: string }>();
     if (!row) return Response.json({ error: 'not-found' }, { status: STATUS['not-found'] });
-    const refused = await endFromServer(this.env, row.account_id, raid, json);
+    const refused = await endChecked(this.env, row.account_id, raid, json);
     if (refused)
       return Response.json(
         refused[1] ? { error: refused[0], message: refused[1] } : { error: refused[0] },

@@ -13,6 +13,7 @@ import {
   powerNeeded,
   type Item,
   type Profile,
+  type RaidDeath,
 } from '@mes/shared';
 import type {
   ContentStats,
@@ -411,6 +412,7 @@ export function insightRoutes(app: Hono, all: All): void {
       detail: string | null;
       spawn: string | null;
       at: string | null;
+      death: string | null;
       worth_in: number | null;
       worth_out: number | null;
       found_out: number | null;
@@ -418,7 +420,7 @@ export function insightRoutes(app: Hono, all: All): void {
       `SELECT raid, account_id, outcome, json_extract(result, '$.seconds') AS seconds,
          json_extract(result, '$.kills') AS kills, json_extract(result, '$.record.exit.at') AS exit,
          json_extract(result, '$.detail') AS detail, json_extract(result, '$.spawn') AS spawn,
-         json_extract(result, '$.at') AS at, ${(await has(all, 'raids', 'worth_in')) ? 'worth_in, worth_out, found_out' : 'NULL AS worth_in, NULL AS worth_out, NULL AS found_out'}
+         json_extract(result, '$.at') AS at, json_extract(result, '$.death') AS death, ${(await has(all, 'raids', 'worth_in')) ? 'worth_in, worth_out, found_out' : 'NULL AS worth_in, NULL AS worth_out, NULL AS found_out'}
        FROM raids WHERE started_at >= ? AND outcome IN ('extracted', 'killed', 'mia')
          AND account_id NOT IN ${TESTERS}`,
       now - INSIGHT_DAYS.chart * DAY,
@@ -448,6 +450,7 @@ export function insightRoutes(app: Hono, all: All): void {
       const points: MapStat['points'] = [];
       for (const r of rs.slice(0, 3000)) {
         const at = r.at ? (JSON.parse(r.at) as [number, number, number]) : null;
+        const death = r.death ? (JSON.parse(r.death) as RaidDeath) : null;
         if (at)
           points.push({
             x: at[0],
@@ -455,6 +458,9 @@ export function insightRoutes(app: Hono, all: All): void {
             z: at[2],
             outcome: r.outcome,
             seconds: r.seconds ?? 0,
+            ...(death
+              ? { by: death.by, from: [death.from[0], death.from[2]], shot: !!death.to }
+              : {}),
           });
       }
       return {

@@ -1,4 +1,5 @@
 import type { Character, EntityId, SimState } from './state';
+import { unset } from './unset';
 
 /*
  * Judging a player's shots by what they saw (docs/coop.md, C16). A player draws everyone
@@ -13,25 +14,48 @@ import type { Character, EntityId, SimState } from './state';
  */
 export const REWIND_TICKS = 15;
 
-type Place = Pick<Character, 'x' | 'y' | 'z' | 'yaw' | 'pitch' | 'height' | 'lean'>;
+/** Where a character stood: what a shot at it is judged by. */
+interface Place {
+  x: number;
+  y: number;
+  z: number;
+  yaw: number;
+  pitch: number;
+  height: number;
+  /** Always set, if to undefined, so every Place has one shape. */
+  lean: number | undefined;
+}
 
-function place(c: Character, out: Place): void {
+function save(c: Character, out: Place): void {
   out.x = c.x;
   out.y = c.y;
   out.z = c.z;
   out.yaw = c.yaw;
   out.pitch = c.pitch;
   out.height = c.height;
-  if (c.lean === undefined) delete out.lean;
-  else out.lean = c.lean;
+  out.lean = c.lean;
 }
 
-const nowhere = (): Place => ({ x: 0, y: 0, z: 0, yaw: 0, pitch: 0, height: 0 });
+/** Stands c at p. Its lean is cleared, never deleted: a character keeps its shape (unset.ts). */
+function stand(c: Character, p: Place): void {
+  c.x = p.x;
+  c.y = p.y;
+  c.z = p.z;
+  c.yaw = p.yaw;
+  c.pitch = p.pitch;
+  c.height = p.height;
+  if (p.lean === undefined) unset(c, 'lean');
+  else c.lean = p.lean;
+}
+
+const nowhere = (): Place => ({ x: 0, y: 0, z: 0, yaw: 0, pitch: 0, height: 0, lean: undefined });
 
 export class Rewind {
   /** By tick, round and round: where everyone was when it ended. */
   private readonly past: { tick: number; at: Map<EntityId, Place> }[] = [];
-  private readonly held = new Map<Character, Place>();
+  /** Those moved by `to` and where each really is, until `back`; the places are reused. */
+  private readonly moved: Character[] = [];
+  private readonly real: Place[] = [];
 
   /** After each tick. */
   record(state: SimState): void {
@@ -41,7 +65,7 @@ export class Rewind {
     for (const c of state.entities) {
       let p = slot.at.get(c.id);
       if (!p) slot.at.set(c.id, (p = nowhere()));
-      place(c, p);
+      save(c, p);
     }
     if (slot.at.size > state.entities.length) {
       for (const id of slot.at.keys())
@@ -58,16 +82,16 @@ export class Rewind {
       if (c.id === shooter || c.health.dead) continue;
       const p = slot.at.get(c.id);
       if (!p) continue;
-      const now = nowhere();
-      place(c, now);
-      this.held.set(c, now);
-      place(p as Character, c);
+      const k = this.moved.length;
+      save(c, (this.real[k] ??= nowhere()));
+      this.moved.push(c);
+      stand(c, p);
     }
   }
 
   /** Everyone where they are now again. */
   back(): void {
-    for (const [c, p] of this.held) place(p as Character, c);
-    this.held.clear();
+    for (let k = 0; k < this.moved.length; k++) stand(this.moved[k]!, this.real[k]!);
+    this.moved.length = 0;
   }
 }

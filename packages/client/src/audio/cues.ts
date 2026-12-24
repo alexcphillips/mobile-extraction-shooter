@@ -19,6 +19,8 @@ import {
   type ItemDb,
   type SimEvent,
   type SimState,
+  hypot,
+  hypot3,
 } from '@mes/shared';
 import { GAME_SOUNDS as S } from './sound-ids';
 import type { PlaceOptions, SoundPlayer } from './sounds';
@@ -102,9 +104,12 @@ export class SoundCues {
     l.y = eyeHeight(player);
     l.z = player.z;
     l.yaw = yaw;
-    for (const e of sim.events) this.event(sim, player, e);
+    for (let i = 0; i < sim.events.length; i++) this.event(sim, player, sim.events[i]!);
     this.noises(sim, player);
-    for (const c of sim.entities) if (!c.health.dead) this.watch(c, c === player);
+    for (let i = 0; i < sim.entities.length; i++) {
+      const c = sim.entities[i]!;
+      if (!c.health.dead) this.watch(c, c === player);
+    }
     this.raid(sim, player);
   }
 
@@ -114,9 +119,10 @@ export class SoundCues {
    */
   private noises(sim: SimState, player: Character): void {
     const now = sim.tick * TICK_SECONDS;
-    for (const n of sim.noises) {
+    for (let i = 0; i < sim.noises.length; i++) {
+      const n = sim.noises[i]!;
       if (now < (this.noiseAt.get(n.id) ?? 0)) continue;
-      const near = 1 - Math.min(1, Math.hypot(n.x - player.x, n.z - player.z) / NOISE_FAR);
+      const near = 1 - Math.min(1, hypot(n.x - player.x, n.z - player.z) / NOISE_FAR);
       this.sound.play(n.sound, NOISE_FLOOR + (1 - NOISE_FLOOR) * near);
       this.noiseAt.set(n.id, now + this.sound.duration(n.sound));
     }
@@ -271,7 +277,7 @@ export class SoundCues {
       t = { stride: 0, climbed: 0, reloading: false, using: null, draw: 0 };
       this.tracks.set(c.id, t);
     }
-    const speed = Math.hypot(c.vx, c.vz);
+    const speed = hypot(c.vx, c.vz);
     if (c.mode === 'ground' && speed > STEP.minSpeed) {
       t.stride += speed * TICK_SECONDS;
       const length = STEP.base + STEP.perSpeed * speed;
@@ -367,7 +373,7 @@ export class SoundCues {
     const px = ax + dx * u;
     const py = ay + dy * u;
     const pz = az + dz * u;
-    const d = Math.hypot(px - l.x, py - l.y, pz - l.z);
+    const d = hypot3(px - l.x, py - l.y, pz - l.z);
     // Not one stopping short of the player, or passing beyond.
     if (d < WHIZZ && u > 0 && u < 1) this.sound.playAt(S.whizz, px, py, pz, { range: WHIZZ * 2 });
   }
@@ -390,7 +396,7 @@ export class SoundCues {
     o.step = step || undefined;
     // A shot out past its range is heard over the roofs: no long ray for it.
     const l = this.sound.listener;
-    const far = carry && range !== undefined && Math.hypot(x - l.x, y - l.y, z - l.z) >= range;
+    const far = carry && range !== undefined && hypot3(x - l.x, y - l.y, z - l.z) >= range;
     o.occluded = !far && this.occluded(x, y, z);
     this.sound.playAt(id, x, y, z, o);
   }
@@ -400,7 +406,7 @@ export class SoundCues {
     const dx = x - l.x;
     const dy = y - l.y;
     const dz = z - l.z;
-    const d = Math.hypot(dx, dy, dz);
+    const d = hypot3(dx, dy, dz);
     // Stopping short, so the wall a bullet hit doesn't hide its own impact.
     const reach = d - 0.3;
     if (reach <= 0) return false;

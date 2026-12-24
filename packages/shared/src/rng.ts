@@ -10,6 +10,39 @@ export function createRng(seed: number): Rng {
   return { s: seed >>> 0 };
 }
 
+/**
+ * A keyed hash of two numbers (32 bits each of k0, k1, a and b), in the pattern of
+ * HalfSipHash-2-4: for rolls nobody without the key may foresee (weapons.ts, a player's
+ * spread). Unlike the RNG above, seeing any number of its results doesn't give the next:
+ * finding the key means trying all 2^64 of them.
+ */
+export function keyedHash(k0: number, k1: number, a: number, b: number): number {
+  let v0 = k0 | 0;
+  let v1 = k1 | 0;
+  let v2 = v0 ^ 0x6c796765;
+  let v3 = v1 ^ 0x74656462;
+  // a, b and the length word in, two rounds each; then four rounds to finish.
+  for (let i = 0; i < 4; i++) {
+    const m = i === 0 ? a | 0 : i === 1 ? b | 0 : 8 << 24;
+    if (i < 3) v3 ^= m;
+    else v2 ^= 0xff;
+    for (let r = i < 3 ? 2 : 4; r > 0; r--) {
+      v0 = (v0 + v1) | 0;
+      v1 = ((v1 << 5) | (v1 >>> 27)) ^ v0;
+      v0 = (v0 << 16) | (v0 >>> 16);
+      v2 = (v2 + v3) | 0;
+      v3 = ((v3 << 8) | (v3 >>> 24)) ^ v2;
+      v0 = (v0 + v3) | 0;
+      v3 = ((v3 << 7) | (v3 >>> 25)) ^ v0;
+      v2 = (v2 + v1) | 0;
+      v1 = ((v1 << 13) | (v1 >>> 19)) ^ v2;
+      v2 = (v2 << 16) | (v2 >>> 16);
+    }
+    if (i < 3) v0 ^= m;
+  }
+  return (v1 ^ v3) >>> 0;
+}
+
 /** A float in [0, 1). */
 export function nextFloat(rng: Rng): number {
   rng.s = (rng.s + 0x6d2b79f5) >>> 0;
