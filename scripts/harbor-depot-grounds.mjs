@@ -25,8 +25,9 @@ function stacks() {
     const id = `depot-stack-${k + 1}`;
     if (open) return [prefab('shipping-container-open-no-doors', x, z, { id, yaw: 90, colors: { 'shipping-container-red-dark': main, 'shipping-container-red-shade': shade } }, PAVE)];
     const yaw = k % 2 ? 90 : -90;
+    // sealed, not -closed-doors, whose doors open onto a find of its own: only the plan's open ones are searched
     return [
-      prefab('shipping-container-closed-doors', x, z, { id, yaw, colors: { 'shipping-container-orange-dark': main, 'shipping-container-orange-shade': shade } }, PAVE),
+      prefab('shipping-container-sealed', x, z, { id, yaw, colors: { 'shipping-container-red-dark': main, 'shipping-container-red-shade': shade } }, PAVE),
       ...(high > 1 ? [prefab('shipping-container-stacked', x, z, { id: `${id}-up`, yaw, colors: { paint: main, 'paint-dark': shade } }, r2(PAVE + TIER))] : []),
     ];
   });

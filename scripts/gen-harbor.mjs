@@ -27,6 +27,7 @@ import { DEPOT_RECTS, depotBones, depotGate } from './harbor-depot.mjs';
 import { depotGateInterior, depotInterior } from './harbor-depot-interior.mjs';
 import { depotExterior, depotGateExterior } from './harbor-depot-exterior.mjs';
 import { depotGrounds } from './harbor-depot-grounds.mjs';
+import { depotGateLoot, depotLoot, depotYardLoot } from './harbor-depot-loot.mjs';
 import { DOCK } from './harbor-depot-plan.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -799,7 +800,7 @@ const map = {
     // Customs, drawn in the map's own coordinates: only its height is the ground's
     ...(P.customs ? [group('Customs', customsLoot([...customsBones(), ...customsInterior(), ...customsExterior()], lib, PREFABS()), { pos: [0, r2(groundAt(...P.customs.at)), 0] }), group('Customs grounds', customsGrounds(), { pos: [0, r2(groundAt(...P.customs.at)), 0] })] : []),
     // the container depot, in the map's own coordinates too: the warehouse's y 0 is its floor, a dock over the ground
-    ...(P.depot ? [group('Depot warehouse', [...depotBones(), ...depotInterior(), ...depotExterior()], { pos: [0, r2(groundAt(...P.depot.at) + DOCK), 0] }), group('Depot gate', [...depotGate(), ...depotGateInterior(), ...depotGateExterior()], { pos: [0, r2(groundAt(...P.depot.at)), 0] }), group('Depot grounds', depotGrounds(), { pos: [0, r2(groundAt(...P.depot.at)), 0] })] : []),
+    ...(P.depot ? [group('Depot warehouse', depotLoot([...depotBones(), ...depotInterior(), ...depotExterior()], lib, PREFABS()), { pos: [0, r2(groundAt(...P.depot.at) + DOCK), 0] }), group('Depot gate', depotGateLoot([...depotGate(), ...depotGateInterior(), ...depotGateExterior()], lib, PREFABS()), { pos: [0, r2(groundAt(...P.depot.at)), 0] }), group('Depot grounds', depotYardLoot(depotGrounds(), lib, PREFABS()), { pos: [0, r2(groundAt(...P.depot.at)), 0] })] : []),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
       // on a site's paved pad a prop stands on the paving, otherwise on the ground

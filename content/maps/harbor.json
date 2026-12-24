@@ -35677,14 +35677,26 @@
           "prefab": "filing-cabinet",
           "pos": [169.58, 0.04, 207.25],
           "id": "depot-1-dispatch-4-in-6",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "filing-cabinet",
           "pos": [169.58, 0.04, 207.85],
           "id": "depot-1-dispatch-4-in-7",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -35717,14 +35729,23 @@
           "prefab": "tool-chest",
           "pos": [175.65, 0.04, 210.38],
           "id": "depot-1-charging-bay-5-in-4",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "tool-cabinet",
+            "mix": {
+              "blend": "tool-chest"
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "workbench",
           "pos": [175.4, 0.04, 212.6],
           "id": "depot-1-charging-bay-5-in-5",
-          "yaw": 270
+          "yaw": 270,
+          "spotLoot": {
+            "blend": "electrician"
+          }
         },
         {
           "type": "prefab",
@@ -36228,14 +36249,26 @@
           "prefab": "filing-cabinet",
           "pos": [155.42, 4.2, 206.85],
           "id": "depot-2-transport-office-4-in-7",
-          "yaw": 90
+          "yaw": 90,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "filing-cabinet",
           "pos": [155.42, 4.2, 207.45],
           "id": "depot-2-transport-office-4-in-8",
-          "yaw": 90
+          "yaw": 90,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -36249,7 +36282,10 @@
           "prefab": "monitor-desk",
           "pos": [169.1, 4.2, 212.16],
           "id": "depot-2-sort-control-5-in-1",
-          "yaw": 180
+          "yaw": 180,
+          "spotLoot": {
+            "blend": "tech-desk"
+          }
         },
         {
           "type": "prefab",
@@ -36277,9 +36313,15 @@
         },
         {
           "type": "prefab",
-          "prefab": "server-rack",
+          "prefab": "loot-server",
           "pos": [174.1, 4.2, 206.51],
-          "id": "depot-2-sort-control-5-in-6"
+          "id": "depot-2-sort-control-5-in-6",
+          "loot": {
+            "container": "server",
+            "mix": {
+              "blend": "office-pc"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -41677,6 +41719,501 @@
           "pitch": 8.14,
           "color": "#4b5553",
           "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "duffle-bag",
+          "pos": [158.5, 0.04, 207.15],
+          "id": "depot-loot-waiting-bag",
+          "loot": {
+            "container": "duffle-bag",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "loot-backpack",
+          "pos": [155.5, 0.04, 212],
+          "id": "depot-loot-waiting-backpack",
+          "yaw": 90,
+          "loot": {
+            "container": "backpack",
+            "mix": {
+              "blend": "personal-bag"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "toolbox",
+          "pos": [158.75, 0.04, 262.5],
+          "id": "depot-loot-returns-toolbox",
+          "yaw": 90,
+          "loot": {
+            "container": "toolbox",
+            "mix": {
+              "blend": "toolbox"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [175.3, 0.04, 261.4],
+          "id": "depot-loot-cage-crate",
+          "yaw": 90,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "high-value-cage"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-computer",
+          "pos": [164, 0.8, 209.35],
+          "id": "depot-loot-1-dispatch-pc-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-computer",
+          "pos": [164, 0.8, 211.75],
+          "id": "depot-loot-1-dispatch-pc-2",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-computer",
+          "pos": [158.9, 4.96, 208],
+          "id": "depot-loot-2-transport-office-pc-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-computer",
+          "pos": [162.75, 4.96, 208.8],
+          "id": "depot-loot-2-transport-office-pc-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-computer",
+          "pos": [167.75, 4.96, 208],
+          "id": "depot-loot-2-sort-control-pc-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [137.4, 0, 243.86],
+          "id": "depot-loot-trailer-west-1",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "tech-shop"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [139.4, 0, 243.86],
+          "id": "depot-loot-trailer-west-2",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "tech-shop"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [141.4, 0, 243.86],
+          "id": "depot-loot-trailer-west-3",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "tech-shop"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [188.6, 0, 220.66],
+          "id": "depot-loot-trailer-east-1",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "warehouse-goods"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [186.6, 0, 220.66],
+          "id": "depot-loot-trailer-east-2",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "warehouse-goods"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [184.6, 0, 220.66],
+          "id": "depot-loot-trailer-east-3",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "warehouse-goods"
+            }
+          }
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-dispatch-4-in-5-loot",
+          "pos": [167.9, 0.98, 210.5],
+          "mix": {
+            "blend": "harbor-office"
+          },
+          "chance": 0.6
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-sorting-hall-6-in-2-loot",
+          "pos": [156.5, 0.98, 226],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-sorting-hall-6-in-4-loot",
+          "pos": [164.5, 0.98, 226],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-sorting-hall-6-in-6-loot",
+          "pos": [170.5, 0.98, 226],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-sorting-hall-6-in-8-loot",
+          "pos": [156.5, 0.98, 227.95],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-sorting-hall-6-in-14-loot",
+          "pos": [159.5, 0.98, 227.95],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-sorting-hall-6-in-20-loot",
+          "pos": [164.5, 0.98, 227.95],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-sorting-hall-6-in-25-loot",
+          "pos": [167.5, 0.98, 224.05],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-sorting-hall-6-in-31-loot",
+          "pos": [170.5, 0.98, 224.05],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-1-n-1-loot",
+          "pos": [153.92, 1.18, 239.75],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-1-n-5-loot",
+          "pos": [165.12, 1.18, 239.75],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-1-s-3-loot",
+          "pos": [159.98, 1.26, 241.05],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-1-s-6-loot",
+          "pos": [169.28, 1.18, 241.05],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-2-n-2-loot",
+          "pos": [156.72, 1.18, 245.35],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-2-n-4-loot",
+          "pos": [162.32, 1.18, 245.35],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-2-s-3-loot",
+          "pos": [159.98, 1.26, 246.65],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-2-s-7-loot",
+          "pos": [172.08, 1.18, 246.65],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-3-n-2-loot",
+          "pos": [156.72, 1.18, 250.95],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-3-n-6-loot",
+          "pos": [167.92, 1.18, 250.95],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-3-s-1-loot",
+          "pos": [154.38, 1.26, 252.25],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-rack-3-s-5-loot",
+          "pos": [166.48, 1.18, 252.25],
+          "mix": {
+            "blend": "freight-floor"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-returns-8-in-1-loot",
+          "pos": [152, 0.96, 262.45],
+          "mix": {
+            "blend": "tech-shop"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-returns-8-in-2-loot",
+          "pos": [154.6, 0.96, 262.45],
+          "mix": {
+            "blend": "tech-shop"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-returns-8-in-3-loot",
+          "pos": [157.2, 0.96, 262.45],
+          "mix": {
+            "blend": "tech-shop"
+          },
+          "chance": 0.5
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-returns-8-in-4-loot",
+          "pos": [151.23, 1.01, 265.5],
+          "mix": {
+            "blend": "warehouse-goods"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-returns-8-in-6-loot",
+          "pos": [153.74, 1.01, 265.5],
+          "mix": {
+            "blend": "warehouse-goods"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-returns-8-in-8-loot",
+          "pos": [156.26, 1.01, 265.5],
+          "mix": {
+            "blend": "warehouse-goods"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-returns-8-in-10-loot",
+          "pos": [158.77, 1.01, 265.5],
+          "mix": {
+            "blend": "warehouse-goods"
+          },
+          "chance": 0.4
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-high-value-cage-10-in-1-loot",
+          "pos": [168.12, 1.01, 259.15],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "chance": 0.3
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-high-value-cage-10-in-4-loot",
+          "pos": [172.44, 1.01, 259.15],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "chance": 0.3
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-high-value-cage-10-in-7-loot",
+          "pos": [169.56, 1.01, 259.85],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "chance": 0.3
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-high-value-cage-10-in-10-loot",
+          "pos": [173.88, 1.01, 259.85],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "chance": 0.3
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-high-value-cage-10-in-12-loot",
+          "pos": [169.56, 1.01, 262.95],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "chance": 0.3
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-high-value-cage-10-in-15-loot",
+          "pos": [173.88, 1.01, 262.95],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "chance": 0.3
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-high-value-cage-10-in-16-loot",
+          "pos": [168.12, 1.01, 263.65],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "chance": 0.3
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-1-high-value-cage-10-in-19-loot",
+          "pos": [172.44, 1.01, 263.65],
+          "mix": {
+            "blend": "high-value-cage"
+          },
+          "chance": 0.3
+        },
+        {
+          "type": "lootSpawn",
+          "id": "depot-2-transport-office-4-in-9-loot",
+          "pos": [163.5, 5.14, 211.5],
+          "mix": {
+            "blend": "harbor-office"
+          },
+          "chance": 0.5
         }
       ]
     },
@@ -41753,14 +42290,20 @@
           "prefab": "clearance-counter",
           "pos": [198.8, 0.14, 210.95],
           "id": "depot-gate-in-1",
-          "yaw": 270
+          "yaw": 270,
+          "spotLoot": {
+            "blend": "harbor-office"
+          }
         },
         {
           "type": "prefab",
           "prefab": "monitor-desk",
           "pos": [201.71, 0.14, 211],
           "id": "depot-gate-in-2",
-          "yaw": 270
+          "yaw": 270,
+          "spotLoot": {
+            "blend": "harbor-office"
+          }
         },
         {
           "type": "prefab",
@@ -41787,14 +42330,26 @@
           "prefab": "filing-cabinet",
           "pos": [202.58, 0.14, 207.45],
           "id": "depot-gate-in-6",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
         },
         {
           "type": "prefab",
           "prefab": "filing-cabinet",
           "pos": [202.58, 0.14, 208.05],
           "id": "depot-gate-in-7",
-          "yaw": 270
+          "yaw": 270,
+          "loot": {
+            "container": "filing-drawer",
+            "mix": {
+              "blend": "records-cabinet"
+            }
+          }
         },
         {
           "type": "prefab",
@@ -42404,13 +42959,13 @@
       "nodes": [
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [223, 0.12, 209.5],
           "id": "depot-stack-1",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#7a4034",
-            "shipping-container-orange-shade": "#5c3027"
+            "shipping-container-red-dark": "#7a4034",
+            "shipping-container-red-shade": "#5c3027"
           }
         },
         {
@@ -42426,13 +42981,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [231.2, 0.12, 209.5],
           "id": "depot-stack-2",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#7a4034",
-            "shipping-container-orange-shade": "#5c3027"
+            "shipping-container-red-dark": "#7a4034",
+            "shipping-container-red-shade": "#5c3027"
           }
         },
         {
@@ -42448,13 +43003,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [247.6, 0.12, 209.5],
           "id": "depot-stack-3",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#7a4034",
-            "shipping-container-orange-shade": "#5c3027"
+            "shipping-container-red-dark": "#7a4034",
+            "shipping-container-red-shade": "#5c3027"
           }
         },
         {
@@ -42470,13 +43025,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [223, 0.12, 212.7],
           "id": "depot-stack-4",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#7a4034",
-            "shipping-container-orange-shade": "#5c3027"
+            "shipping-container-red-dark": "#7a4034",
+            "shipping-container-red-shade": "#5c3027"
           }
         },
         {
@@ -42492,24 +43047,24 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [231.2, 0.12, 212.7],
           "id": "depot-stack-5",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#7a4034",
-            "shipping-container-orange-shade": "#5c3027"
+            "shipping-container-red-dark": "#7a4034",
+            "shipping-container-red-shade": "#5c3027"
           }
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [247.6, 0.12, 212.7],
           "id": "depot-stack-6",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#7a4034",
-            "shipping-container-orange-shade": "#5c3027"
+            "shipping-container-red-dark": "#7a4034",
+            "shipping-container-red-shade": "#5c3027"
           }
         },
         {
@@ -42525,13 +43080,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [224, 0.12, 221.7],
           "id": "depot-stack-7",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#40596b",
-            "shipping-container-orange-shade": "#304350"
+            "shipping-container-red-dark": "#40596b",
+            "shipping-container-red-shade": "#304350"
           }
         },
         {
@@ -42558,13 +43113,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [248.6, 0.12, 221.7],
           "id": "depot-stack-9",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#40596b",
-            "shipping-container-orange-shade": "#304350"
+            "shipping-container-red-dark": "#40596b",
+            "shipping-container-red-shade": "#304350"
           }
         },
         {
@@ -42580,13 +43135,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [224, 0.12, 224.9],
           "id": "depot-stack-10",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#40596b",
-            "shipping-container-orange-shade": "#304350"
+            "shipping-container-red-dark": "#40596b",
+            "shipping-container-red-shade": "#304350"
           }
         },
         {
@@ -42602,24 +43157,24 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [240.4, 0.12, 224.9],
           "id": "depot-stack-11",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#40596b",
-            "shipping-container-orange-shade": "#304350"
+            "shipping-container-red-dark": "#40596b",
+            "shipping-container-red-shade": "#304350"
           }
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [248.6, 0.12, 224.9],
           "id": "depot-stack-12",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#40596b",
-            "shipping-container-orange-shade": "#304350"
+            "shipping-container-red-dark": "#40596b",
+            "shipping-container-red-shade": "#304350"
           }
         },
         {
@@ -42635,13 +43190,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [225, 0.12, 233.9],
           "id": "depot-stack-13",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#7d6a43",
-            "shipping-container-orange-shade": "#5e5032"
+            "shipping-container-red-dark": "#7d6a43",
+            "shipping-container-red-shade": "#5e5032"
           }
         },
         {
@@ -42657,13 +43212,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [233.2, 0.12, 233.9],
           "id": "depot-stack-14",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#7d6a43",
-            "shipping-container-orange-shade": "#5e5032"
+            "shipping-container-red-dark": "#7d6a43",
+            "shipping-container-red-shade": "#5e5032"
           }
         },
         {
@@ -42690,24 +43245,24 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [225, 0.12, 237.1],
           "id": "depot-stack-16",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#7d6a43",
-            "shipping-container-orange-shade": "#5e5032"
+            "shipping-container-red-dark": "#7d6a43",
+            "shipping-container-red-shade": "#5e5032"
           }
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [233.2, 0.12, 237.1],
           "id": "depot-stack-17",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#7d6a43",
-            "shipping-container-orange-shade": "#5e5032"
+            "shipping-container-red-dark": "#7d6a43",
+            "shipping-container-red-shade": "#5e5032"
           }
         },
         {
@@ -42723,13 +43278,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [241.4, 0.12, 237.1],
           "id": "depot-stack-18",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#7d6a43",
-            "shipping-container-orange-shade": "#5e5032"
+            "shipping-container-red-dark": "#7d6a43",
+            "shipping-container-red-shade": "#5e5032"
           }
         },
         {
@@ -42745,24 +43300,24 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [224, 0.12, 246.1],
           "id": "depot-stack-19",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#4f6353",
-            "shipping-container-orange-shade": "#3b4a3e"
+            "shipping-container-red-dark": "#4f6353",
+            "shipping-container-red-shade": "#3b4a3e"
           }
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [240.4, 0.12, 246.1],
           "id": "depot-stack-20",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#4f6353",
-            "shipping-container-orange-shade": "#3b4a3e"
+            "shipping-container-red-dark": "#4f6353",
+            "shipping-container-red-shade": "#3b4a3e"
           }
         },
         {
@@ -42778,13 +43333,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [248.6, 0.12, 246.1],
           "id": "depot-stack-21",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#4f6353",
-            "shipping-container-orange-shade": "#3b4a3e"
+            "shipping-container-red-dark": "#4f6353",
+            "shipping-container-red-shade": "#3b4a3e"
           }
         },
         {
@@ -42800,13 +43355,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [224, 0.12, 249.3],
           "id": "depot-stack-22",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#4f6353",
-            "shipping-container-orange-shade": "#3b4a3e"
+            "shipping-container-red-dark": "#4f6353",
+            "shipping-container-red-shade": "#3b4a3e"
           }
         },
         {
@@ -42822,13 +43377,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [240.4, 0.12, 249.3],
           "id": "depot-stack-23",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#4f6353",
-            "shipping-container-orange-shade": "#3b4a3e"
+            "shipping-container-red-dark": "#4f6353",
+            "shipping-container-red-shade": "#3b4a3e"
           }
         },
         {
@@ -42844,24 +43399,24 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [248.6, 0.12, 249.3],
           "id": "depot-stack-24",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#4f6353",
-            "shipping-container-orange-shade": "#3b4a3e"
+            "shipping-container-red-dark": "#4f6353",
+            "shipping-container-red-shade": "#3b4a3e"
           }
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [223, 0.12, 258.3],
           "id": "depot-stack-25",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#6f7275",
-            "shipping-container-orange-shade": "#535658"
+            "shipping-container-red-dark": "#6f7275",
+            "shipping-container-red-shade": "#535658"
           }
         },
         {
@@ -42888,13 +43443,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [247.6, 0.12, 258.3],
           "id": "depot-stack-27",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#6f7275",
-            "shipping-container-orange-shade": "#535658"
+            "shipping-container-red-dark": "#6f7275",
+            "shipping-container-red-shade": "#535658"
           }
         },
         {
@@ -42910,13 +43465,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [223, 0.12, 261.5],
           "id": "depot-stack-28",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#6f7275",
-            "shipping-container-orange-shade": "#535658"
+            "shipping-container-red-dark": "#6f7275",
+            "shipping-container-red-shade": "#535658"
           }
         },
         {
@@ -42932,13 +43487,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [231.2, 0.12, 261.5],
           "id": "depot-stack-29",
           "yaw": -90,
           "colors": {
-            "shipping-container-orange-dark": "#6f7275",
-            "shipping-container-orange-shade": "#535658"
+            "shipping-container-red-dark": "#6f7275",
+            "shipping-container-red-shade": "#535658"
           }
         },
         {
@@ -42954,13 +43509,13 @@
         },
         {
           "type": "prefab",
-          "prefab": "shipping-container-closed-doors",
+          "prefab": "shipping-container-sealed",
           "pos": [247.6, 0.12, 261.5],
           "id": "depot-stack-30",
           "yaw": 90,
           "colors": {
-            "shipping-container-orange-dark": "#6f7275",
-            "shipping-container-orange-shade": "#535658"
+            "shipping-container-red-dark": "#6f7275",
+            "shipping-container-red-shade": "#535658"
           }
         },
         {
@@ -43790,6 +44345,45 @@
           "pos": [207.6, 0.12, 219.4],
           "id": "depot-grounds-9-barrier-arm",
           "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [240.4, 0.32, 222.42],
+          "id": "depot-loot-container-1",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [241.4, 0.32, 234.62],
+          "id": "depot-loot-container-2",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [231.2, 0.32, 259.02],
+          "id": "depot-loot-container-3",
+          "yaw": 180,
+          "loot": {
+            "container": "freight-crate",
+            "mix": {
+              "blend": "ship-cargo"
+            }
+          }
         }
       ]
     },
@@ -150969,9 +151563,9 @@
       "dorms-block-1": "2a40d1fc097d",
       "customs": "7b528de426d6",
       "customs-grounds": "16148c340d00",
-      "depot-warehouse": "167210a55037",
-      "depot-gate": "2602f1eedf49",
-      "depot-grounds": "c76a3a054e68",
+      "depot-warehouse": "9b6967fcedcd",
+      "depot-gate": "a732a627b0ff",
+      "depot-grounds": "88a5c82836ac",
       "props": "a1b30788409a",
       "woods/trees": "2e143c4e9d5a",
       "woods/undergrowth": "18392cf7dcfe",

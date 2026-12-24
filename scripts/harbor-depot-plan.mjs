@@ -112,7 +112,7 @@ export const FLOORS = [
       },
       { name: '', why: 'way to the ramp', loot: '', rect: [160, 256, 165, 266], kind: 'hall', things: [] },
       {
-        name: 'High-value cage', label: [170.5, 261.0], why: 'meshed on two sides: seen from the hall, two gates', loot: 'high-value-cage, one server', rect: [165, 256, 176, 266], kind: 'room', walls: { n: 'mesh', w: 'mesh' }, hot: true,
+        name: 'High-value cage', label: [170.5, 261.0], why: 'meshed on two sides: seen from the hall, two gates', loot: 'high-value-cage', rect: [165, 256, 176, 266], kind: 'room', walls: { n: 'mesh', w: 'mesh' }, hot: true,
         things: [T('racks', 167.4, 258.9, 174.6, 260.1, true), T('racks', 167.4, 262.7, 174.6, 263.9, true), T('desk', 166, 256.7, 167.5, 257.5)],
       },
     ],
@@ -191,7 +191,7 @@ const ROAD = [[212, 128], [222, 170], [204, 232], [186, 290], [192, 344]];
 const SPAWN = { was: [230, 296], now: [262, 322] };
 
 /** Clear distances at a standing eye over an area (and `past` m beyond it), 8 ways from open spots: the median, the share over 25 m, the longest. */
-function sight(area, blocks, { step = 1.5, past = 0 } = {}) {
+export function sight(area, blocks, { step = 1.5, past = 0 } = {}) {
   const reach = [area[0] - past, area[1] - past, area[2] + past, area[3] + past];
   const inside = ([a, c, d, e], x, z) => x > a && x < d && z > c && z < e;
   const out = [];
@@ -219,7 +219,7 @@ const FILL = { stairwell: '#ffffff', room: '#e3d6b4', hall: '#f4f2ec', hot: '#ee
 const DOOR = { door: '#e8842c', open: '#f4f2ec', outside: '#c0392b', hatch: '#b07cc6', gate: '#555' };
 
 /** A panel's drawing helpers: `V` the map rectangle it shows, `k` pixels a meter. */
-function pen(V, k, ox, oy) {
+export function pen(V, k, ox, oy) {
   const px = (x) => ox + (x - V[0]) * k, py = (z) => oy + (z - V[1]) * k;
   return {
     px, py,
