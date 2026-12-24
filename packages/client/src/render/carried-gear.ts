@@ -52,7 +52,6 @@ const SHEATH = new THREE.Vector3(-0.17, 0.93, 0.035);
 const HOLSTER_COLOR = 0x34352f;
 const SHEATH_COLOR = 0x2b2620;
 
-
 /** Triangles a shape draws. */
 function triangles(shape: ModelShape): number {
   const b = new TriangleBuilder(false);
