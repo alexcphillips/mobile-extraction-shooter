@@ -1,0 +1,98 @@
+{
+  "formatVersion": 3,
+  "id": "chart-table",
+  "name": "Chart table",
+  "tags": ["office", "port"],
+  "colors": {
+    "dark": "#2f3234",
+    "wood": "#7b6248",
+    "wood-pale": "#a48c69",
+    "paper": "#cfc9b8",
+    "red": "#8a4038",
+    "blue": "#53677a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.84, 0],
+      "size": [2.4, 0.08, 1.2],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.92, 0],
+      "size": [2.04, 0.006, 0.96],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.926, 0.15],
+      "size": [1.8, 0.005, 0.5],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.125, 0.931, 0.15],
+      "size": [0.35, 0.005, 0.3],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.42, 0.926, -0.26],
+      "size": [0.04, 0.006, 0.32],
+      "color": "red",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.3, 0],
+      "size": [2.1, 0.54, 0.96],
+      "color": "wood-pale"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.48, 0.483],
+      "size": [2.1, 0.015, 0.006],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.66, 0.483],
+      "size": [2.1, 0.015, 0.006],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.97, 0, -0.4],
+      "size": [0.08, 0.3, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.97, 0, 0.4],
+      "size": [0.08, 0.3, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.97, 0, -0.4],
+      "size": [0.08, 0.3, 0.08],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.97, 0, 0.4],
+      "size": [0.08, 0.3, 0.08],
+      "color": "dark",
+      "collide": false
+    }
+  ]
+}

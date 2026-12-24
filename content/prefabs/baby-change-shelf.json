@@ -1,0 +1,49 @@
+{
+  "formatVersion": 3,
+  "id": "baby-change-shelf",
+  "name": "Baby-change shelf",
+  "tags": ["home", "wall"],
+  "colors": {
+    "steel": "#8d9296",
+    "white": "#c9cdca",
+    "blue": "#53677a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.82, 0.25],
+      "size": [0.9, 0.08, 0.5],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.045],
+      "size": [0.9, 0.45, 0.09],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.28],
+      "size": [0.72, 0.03, 0.32],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 0.6, 0.15],
+      "size": [0.04, 0.22, 0.3],
+      "color": "steel",
+      "collide": false,
+      "top": [0.04, 0.3]
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 0.6, 0.15],
+      "size": [0.04, 0.22, 0.3],
+      "color": "steel",
+      "collide": false,
+      "top": [0.04, 0.3]
+    }
+  ]
+}

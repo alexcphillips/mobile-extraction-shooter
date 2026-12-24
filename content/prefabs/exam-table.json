@@ -1,0 +1,66 @@
+{
+  "formatVersion": 3,
+  "id": "exam-table",
+  "name": "Inspection table, steel",
+  "tags": ["office", "industrial"],
+  "colors": {
+    "steel": "#8d9296",
+    "steel-dark": "#55595c",
+    "carton": "#9c8566"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.84, 0],
+      "size": [2.4, 0.06, 1.2],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.2, 0],
+      "size": [2.16, 0.04, 0.96],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0, -0.5],
+      "size": [0.05, 0.84, 0.05],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.1, 0, 0.5],
+      "size": [0.05, 0.84, 0.05],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0, -0.5],
+      "size": [0.05, 0.84, 0.05],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.1, 0, 0.5],
+      "size": [0.05, 0.84, 0.05],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.78, 0],
+      "size": [2.24, 0.06, 1.04],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.6, 0.24, 0],
+      "size": [0.8, 0.38, 0.7],
+      "color": "carton"
+    }
+  ]
+}

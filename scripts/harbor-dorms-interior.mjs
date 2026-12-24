@@ -54,7 +54,7 @@ function whole(id) {
 }
 
 // the four turns: where the piece's back (−z) points in the plan frame
-const TURNS = [
+export const TURNS = [
   { yaw: 0, back: [0, -1] },
   { yaw: 90, back: [-1, 0] },
   { yaw: 180, back: [0, 1] },
@@ -78,7 +78,7 @@ function gapTo(rect, room, [dx, dz]) {
  * One piece centered on `rect`: turned so its footprint fits the rect's shape and its back is to
  * the nearest wall (or, given `face`, its front toward that point).
  */
-function piece(id, rect, room, { face, yaw: fixed } = {}) {
+export function piece(id, rect, room, { face, yaw: fixed } = {}) {
   const [fx0, fz0, fx1, fz1] = footprint(id);
   const W = fx1 - fx0, D = fz1 - fz0;
   const w = rect[2] - rect[0], d = rect[3] - rect[1];
@@ -106,7 +106,7 @@ const body = (p) => placed(p, true);
 const dot = ([bx, bz], [px, pz], cx, cz) => -(bx * (px - cx) + bz * (pz - cz));
 
 /** A wall piece flush on the inside face of the wall nearest its rect. */
-function onWall(id, rect, room) {
+export function onWall(id, rect, room) {
   const [, fz0] = footprint(id);
   const t = TURNS.slice().sort((p, q) => gapTo(rect, room, p.back) - gapTo(rect, room, q.back))[0];
   const cx = (rect[0] + rect[2]) / 2, cz = (rect[1] + rect[3]) / 2;
@@ -118,7 +118,7 @@ function onWall(id, rect, room) {
 }
 
 /** `n` copies along a rect's long side, each in its share. */
-function row(id, rect, room, n) {
+export function row(id, rect, room, n) {
   const w = rect[2] - rect[0], d = rect[3] - rect[1];
   return Array.from({ length: n }, (_, i) =>
     piece(
@@ -299,7 +299,7 @@ function lay(thing, r, v) {
 // pieces built to stand in a row touching (toilet stalls share their side panels): never eased apart
 const ROWS = new Set(['dorm-toilet-stall']);
 
-function settle(laid, room) {
+export function settle(laid, room) {
   const lo = [room[0] + T + 0.01, room[1] + T + 0.01], hi = [room[2] - T - 0.01, room[3] - T - 0.01];
   const clamp = (p) => {
     if (p.wall) return;
@@ -321,9 +321,11 @@ function settle(laid, room) {
         const gap = Math.min(ox, oz) + 0.015;
         const along = ox < oz ? 0 : 1;
         const s = Math.sign((along ? q.z - p.z : q.x - p.x) || 1);
-        if (along) (p.z -= (s * gap) / 2), (q.z += (s * gap) / 2);
-        else (p.x -= (s * gap) / 2), (q.x += (s * gap) / 2);
-        clamp(p), clamp(q);
+        const k = along ? 'z' : 'x';
+        p[k] -= (s * gap) / 2;
+        q[k] += (s * gap) / 2;
+        clamp(p);
+        clamp(q);
       }
 }
 

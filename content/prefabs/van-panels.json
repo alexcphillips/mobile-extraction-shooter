@@ -1,0 +1,35 @@
+{
+  "formatVersion": 3,
+  "id": "van-panels",
+  "name": "Van panels off, leaning",
+  "tags": ["vehicle", "debris"],
+  "colors": {
+    "screen": "#2c3a40",
+    "paint": "#a9aaa4",
+    "paint-dark": "#7f827e"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.275, 0, -0.075],
+      "size": [1.55, 1.15, 0.05],
+      "color": "paint",
+      "pitch": -8
+    },
+    {
+      "type": "box",
+      "pos": [0.3, 0, 0.055],
+      "size": [1.5, 0.95, 0.05],
+      "color": "paint-dark",
+      "pitch": -10
+    },
+    {
+      "type": "box",
+      "pos": [0.125, 0.5, 0.09],
+      "size": [0.65, 0.3, 0.01],
+      "color": "screen",
+      "collide": false,
+      "pitch": -10
+    }
+  ]
+}

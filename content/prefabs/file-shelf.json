@@ -1,0 +1,232 @@
+{
+  "formatVersion": 3,
+  "id": "file-shelf",
+  "name": "File shelf, box files",
+  "tags": ["office"],
+  "colors": {
+    "steel-dark": "#55595c",
+    "paper": "#cfc9b8",
+    "green": "#4d6353",
+    "blue": "#53677a",
+    "carton": "#9c8566"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.585, 0, 0],
+      "size": [0.03, 1.95, 0.46],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.585, 0, 0],
+      "size": [0.03, 1.95, 0.46],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.06, 0],
+      "size": [1.14, 0.03, 0.46],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.52, 0],
+      "size": [1.14, 0.03, 0.46],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.98, 0],
+      "size": [1.14, 0.03, 0.46],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.44, 0],
+      "size": [1.14, 0.03, 0.46],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.92, 0],
+      "size": [1.14, 0.03, 0.46],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.125, 0.09, -0.005],
+      "size": [0.85, 0.33, 0.35],
+      "color": "carton"
+    },
+    {
+      "type": "box",
+      "pos": [-0.444, 0.21, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.231, 0.21, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.019, 0.21, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.194, 0.21, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.44, 0.09, -0.005],
+      "size": [0.22, 0.33, 0.35],
+      "color": "green"
+    },
+    {
+      "type": "box",
+      "pos": [0.44, 0.21, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.335, 0.55, -0.005],
+      "size": [0.43, 0.33, 0.35],
+      "color": "blue"
+    },
+    {
+      "type": "box",
+      "pos": [-0.442, 0.67, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.228, 0.67, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.225, 0.55, -0.005],
+      "size": [0.65, 0.33, 0.35],
+      "color": "carton"
+    },
+    {
+      "type": "box",
+      "pos": [0.008, 0.67, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.225, 0.67, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.442, 0.67, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 1.01, -0.005],
+      "size": [0.6, 0.33, 0.35],
+      "color": "carton"
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 1.13, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.25, 1.13, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 1.13, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.375, 1.01, -0.005],
+      "size": [0.35, 0.33, 0.35],
+      "color": "blue"
+    },
+    {
+      "type": "box",
+      "pos": [0.288, 1.13, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.463, 1.13, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.075, 1.47, -0.005],
+      "size": [0.95, 0.33, 0.35],
+      "color": "green"
+    },
+    {
+      "type": "box",
+      "pos": [-0.281, 1.59, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.044, 1.59, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.194, 1.59, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.431, 1.59, 0.173],
+      "size": [0.08, 0.12, 0.006],
+      "color": "paper",
+      "collide": false
+    }
+  ]
+}

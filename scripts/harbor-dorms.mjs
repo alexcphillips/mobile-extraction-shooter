@@ -34,12 +34,11 @@ const LOOK = {
   timberRail: '#6a5846', // their railings
   timberPost: '#55473a', // posts, beams, the canopy
   footing: '#8f8b84',
-  glass: '#3a5566',
+  glass: '#c2cdc8',
   doorShut: '#6e5844', // a sealed room's door leaf
   plank: '#8a7458', // boards nailed over a door
-  plate: '#5f5a52', // a steel sheet bolted over a door
   chain: '#3c3d3c',
-  plate: '#3f6b6a', // the room numbers' plate, the canopies' teal
+  plate: '#3f6b6a', // the room numbers' plate, the sheet bolted over a barricaded door, the canopies' teal
   plateNumber: '#e8e2d2',
   boardedBack: '#2b2a27',
   trimSill: '#4b4741',

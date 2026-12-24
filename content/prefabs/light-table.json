@@ -1,0 +1,90 @@
+{
+  "formatVersion": 3,
+  "id": "light-table",
+  "name": "Light table",
+  "tags": ["office"],
+  "colors": {
+    "steel-dark": "#55595c",
+    "screen": "#2c3a40",
+    "paint-dark": "#7f827e",
+    "glow": "#dfe6df"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.72, 0],
+      "size": [2, 0.16, 0.8],
+      "color": "paint-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, 0],
+      "size": [1.84, 0.01, 0.64],
+      "color": "glow",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 0.89, 0],
+      "size": [0.7, 0.005, 0.48],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.39, 0.89, 0.01],
+      "size": [0.62, 0.005, 0.42],
+      "color": "screen",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0, -0.31],
+      "size": [0.05, 0.72, 0.05],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0, 0.31],
+      "size": [0.05, 0.72, 0.05],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 0, -0.31],
+      "size": [0.05, 0.72, 0.05],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 0, 0.31],
+      "size": [0.05, 0.72, 0.05],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.16, 0],
+      "size": [1.8, 0.04, 0.06],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.9, 0.15, 0],
+      "size": [0.04, 0.06, 0.72],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.9, 0.15, 0],
+      "size": [0.04, 0.06, 0.72],
+      "color": "steel-dark",
+      "collide": false
+    }
+  ]
+}

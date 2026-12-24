@@ -5738,66 +5738,101 @@
         },
         {
           "type": "box",
-          "pos": [295, 2, 381],
-          "size": [74, 0.12, 2],
+          "pos": [295, 2, 383.95],
+          "size": [74, 0.12, 7.9],
           "color": "#9a978d",
           "id": "paving-site-5-1"
         },
         {
           "type": "box",
-          "pos": [316, 2, 386],
-          "size": [32, 0.12, 8],
+          "pos": [259.95, 2, 387.95],
+          "size": [3.9, 0.12, 0.1],
           "color": "#9a978d",
           "id": "paving-site-5-2"
         },
         {
           "type": "box",
-          "pos": [261, 2, 392],
-          "size": [6, 0.12, 20],
+          "pos": [315.05, 2, 387.95],
+          "size": [33.9, 0.12, 0.1],
           "color": "#9a978d",
           "id": "paving-site-5-3"
         },
         {
           "type": "box",
-          "pos": [317, 2, 396],
-          "size": [34, 0.12, 12],
+          "pos": [315.05, 2, 389],
+          "size": [33.9, 0.12, 2],
           "color": "#9a978d",
           "id": "paving-site-5-4"
         },
         {
           "type": "box",
-          "pos": [296, 2, 406],
-          "size": [76, 0.12, 8],
+          "pos": [259.95, 2, 400],
+          "size": [3.9, 0.12, 24],
           "color": "#9a978d",
           "id": "paving-site-5-5"
         },
         {
           "type": "box",
-          "pos": [281, 2, 421],
-          "size": [46, 0.12, 22],
+          "pos": [305.05, 2, 390.35],
+          "size": [13.9, 0.12, 0.7],
           "color": "#9a978d",
           "id": "paving-site-5-6"
         },
         {
           "type": "box",
-          "pos": [296, 2, 433],
-          "size": [76, 0.12, 2],
+          "pos": [305, 2, 401.35],
+          "size": [13.8, 0.12, 21.3],
           "color": "#9a978d",
           "id": "paving-site-5-7"
+        },
+        {
+          "type": "box",
+          "pos": [285, 2, 417.95],
+          "size": [54, 0.12, 0.1],
+          "color": "#9a978d",
+          "id": "paving-site-5-8"
+        },
+        {
+          "type": "box",
+          "pos": [284.95, 2, 415],
+          "size": [53.9, 0.12, 5.8],
+          "color": "#9a978d",
+          "id": "paving-site-5-9"
+        },
+        {
+          "type": "box",
+          "pos": [259.95, 2, 412.05],
+          "size": [3.9, 0.12, 0.1],
+          "color": "#9a978d",
+          "id": "paving-site-5-10"
+        },
+        {
+          "type": "box",
+          "pos": [305, 2, 412.05],
+          "size": [13.8, 0.12, 0.1],
+          "color": "#9a978d",
+          "id": "paving-site-5-11"
+        },
+        {
+          "type": "box",
+          "pos": [296, 2, 426],
+          "size": [76, 0.12, 16],
+          "color": "#9a978d",
+          "id": "paving-site-5-12"
         },
         {
           "type": "box",
           "pos": [297, 2, 436],
           "size": [78, 0.12, 4],
           "color": "#9a978d",
-          "id": "paving-site-5-8"
+          "id": "paving-site-5-13"
         },
         {
           "type": "box",
           "pos": [298, 2, 439],
           "size": [80, 0.12, 2],
           "color": "#9a978d",
-          "id": "paving-site-5-9"
+          "id": "paving-site-5-14"
         },
         {
           "type": "box",
@@ -6373,20 +6408,6 @@
           "size": [10, 4.3, 8],
           "color": "#7f95ad",
           "id": "placeholder-berth-office"
-        },
-        {
-          "type": "box",
-          "pos": [282, 1.7, 392],
-          "size": [36, 10.8, 20],
-          "color": "#a9655b",
-          "id": "placeholder-customs-house"
-        },
-        {
-          "type": "box",
-          "pos": [321, 1.7, 421],
-          "size": [34, 8.3, 22],
-          "color": "#a9655b",
-          "id": "placeholder-customs-shed"
         },
         {
           "type": "box",
@@ -11087,10 +11108,10 @@
           "size": [25.8, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -10.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -3.4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 7.25, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" },
-            { "along": 10.95, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" }
+            { "along": -10.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -3.4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 7.25, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" },
+            { "along": 10.95, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11125,8 +11146,8 @@
           "color": "#c2b69c",
           "openings": [
             { "along": -1.4, "width": 1.4, "bottom": 0, "top": 2.3 },
-            { "along": -6.8, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 1.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -6.8, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 1.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11157,7 +11178,7 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": -3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11166,10 +11187,10 @@
           "size": [25.8, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -10.6, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" },
-            { "along": -5.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -0.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 9.1, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -10.6, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" },
+            { "along": -5.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -0.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 9.1, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11203,8 +11224,8 @@
           "size": [18.2, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -6.8, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" },
-            { "along": -0.2, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -6.8, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" },
+            { "along": -0.2, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11234,8 +11255,8 @@
           "size": [12.6, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11244,10 +11265,10 @@
           "size": [25.8, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -10.6, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" },
-            { "along": -5.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -0.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 9.1, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -10.6, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" },
+            { "along": -5.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -0.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 9.1, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11282,9 +11303,9 @@
           "size": [18.2, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -6.8, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -2.4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 2, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -6.8, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -2.4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 2, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11314,7 +11335,7 @@
           "size": [12.6, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": 3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": 3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11325,7 +11346,7 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": -3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11359,8 +11380,8 @@
           "size": [13.6, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -0.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -4.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -0.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -4.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11398,8 +11419,8 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 4.4, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": 0.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": 0.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11421,7 +11442,7 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": -3.7, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" }
+            { "along": -3.7, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11463,8 +11484,8 @@
           "size": [13.6, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -0.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -4.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -0.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -4.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11494,9 +11515,9 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 4.4, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": 0.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -8.4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": 0.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -8.4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11519,7 +11540,7 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": -3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -3.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11569,7 +11590,7 @@
           "size": [13.6, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -0.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -0.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -11599,9 +11620,9 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 4.4, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": 0.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -8.4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": 0.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -8.4, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -19662,11 +19683,11 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 2.9, "width": 1.4, "bottom": 0, "top": 2.3 },
-            { "along": -12.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -8.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -4.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -0.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 10, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -12.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -8.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -4.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -0.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 10, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -19703,11 +19724,11 @@
           "size": [29.2, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -13.3, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" },
-            { "along": -9.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -5.2, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 2.8, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 7.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -13.3, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" },
+            { "along": -9.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -5.2, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 2.8, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 7.3, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -19716,11 +19737,11 @@
           "size": [29.2, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -12.5, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" },
-            { "along": -8.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": -0.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 3.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 12.25, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -12.5, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" },
+            { "along": -8.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": -0.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 3.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 12.25, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -19754,10 +19775,10 @@
           "size": [29.2, 3.4, 0.2],
           "color": "#c2b69c",
           "openings": [
-            { "along": -12.5, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" },
-            { "along": -8.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 2.8, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" },
-            { "along": 9.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": -12.5, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" },
+            { "along": -8.5, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 2.8, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" },
+            { "along": 9.7, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -19768,7 +19789,7 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": -3.6, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" }
+            { "along": -3.6, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -19819,7 +19840,7 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": 3.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": 3.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -19878,7 +19899,7 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": -3.6, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#3a5566" }
+            { "along": -3.6, "width": 0.8, "bottom": 1.8, "top": 2.3, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -19953,7 +19974,7 @@
           "color": "#c2b69c",
           "openings": [
             { "along": 0, "width": 1.2, "bottom": 0, "top": 2.2 },
-            { "along": 3.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#3a5566" }
+            { "along": 3.6, "width": 1.6, "bottom": 0.9, "top": 2.2, "glass": "#c2cdc8" }
           ]
         },
         {
@@ -22548,6 +22569,3059 @@
           "pos": [24.45, 3.6, 9.05],
           "id": "dorms-1-2-1-210-13-in-9",
           "yaw": 270
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Customs",
+      "gen": "customs",
+      "pos": [0, 2, 0],
+      "nodes": [
+        {
+          "type": "wall",
+          "pos": [280, 0, 388],
+          "size": [36.2, 3.95, 0.2],
+          "color": "#b3a28a",
+          "openings": [
+            { "along": -6, "width": 3, "bottom": 0, "top": 2.3 },
+            { "along": 10.5, "width": 1, "bottom": 0, "top": 2.3 },
+            { "along": -14.4, "width": 2.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
+            { "along": 2.5, "width": 5, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [266.1, 0, 392],
+          "size": [8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 0.5, "width": 3.6, "bottom": 0, "top": 2.9 }]
+        },
+        {
+          "type": "wall",
+          "pos": [292.5, 0, 393],
+          "size": [10.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            { "along": 4.2, "width": 2.2, "bottom": 0, "top": 3.95 },
+            { "along": -2.5, "width": 2.6, "bottom": 0, "top": 2.9 }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [282.5, 0, 395],
+          "size": [9.2, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 0, "width": 4.6, "bottom": 0, "top": 2.9 }]
+        },
+        {
+          "type": "wall",
+          "pos": [293.4, 0, 401.5],
+          "size": [9, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 0, "width": 3, "bottom": 0, "top": 2.9 }]
+        },
+        {
+          "type": "wall",
+          "pos": [276, 0, 404],
+          "size": [14.2, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 0, "width": 5, "bottom": 0, "top": 2.9 }]
+        },
+        {
+          "type": "wall",
+          "pos": [280, 0, 412],
+          "size": [36.2, 3.95, 0.2],
+          "color": "#b3a28a",
+          "openings": [
+            { "along": 6, "width": 1.2, "bottom": 0, "top": 2.3 },
+            { "along": -14.4, "width": 3, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [280, 4.2, 388],
+          "size": [36.2, 3.95, 0.2],
+          "color": "#b3a28a",
+          "openings": [
+            { "along": -5.7, "width": 5, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
+            { "along": 1, "width": 3, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
+            { "along": 8, "width": 4, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [285.5, 4.2, 390.4],
+          "size": [5.2, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -0.3, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [270.1, 4.2, 392],
+          "size": [16, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            { "along": -5.6, "width": 1, "bottom": 0, "top": 2.1 },
+            { "along": 4.9, "width": 1, "bottom": 0, "top": 2.1 }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [294.9, 4.2, 393],
+          "size": [6, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -0.6, "width": 2.2, "bottom": 0, "top": 3.95 }]
+        },
+        {
+          "type": "wall",
+          "pos": [277.4, 4.2, 394.4],
+          "size": [21, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            { "along": 4, "width": 1, "bottom": 0, "top": 2.1 },
+            { "along": -2.4, "width": 6, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [283.9, 4.2, 398.4],
+          "size": [8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [294.9, 4.2, 398.4],
+          "size": [6, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            { "along": -1.8, "width": 1.6, "bottom": 0, "top": 2.5 },
+            { "along": 1.05, "width": 3.3, "bottom": 1, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [277.4, 4.2, 402],
+          "size": [21, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 1.6, "width": 6, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }]
+        },
+        {
+          "type": "wall",
+          "pos": [267, 4.2, 405],
+          "size": [9.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -2, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [293, 4.2, 405],
+          "size": [9.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -2, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [284.9, 4.2, 407],
+          "size": [6, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [280, 4.2, 412],
+          "size": [36.2, 3.95, 0.2],
+          "color": "#b3a28a",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [262, 0, 400],
+          "yaw": 90,
+          "size": [23.8, 3.95, 0.2],
+          "color": "#b3a28a",
+          "openings": [
+            { "along": -9.5, "width": 1, "bottom": 0, "top": 2.3 },
+            { "along": -4.4, "width": 2.6, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [269, 0, 408],
+          "yaw": 90,
+          "size": [7.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 0, "width": 5, "bottom": 0, "top": 2.9 }]
+        },
+        {
+          "type": "wall",
+          "pos": [270, 0, 390],
+          "yaw": 90,
+          "size": [3.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [278, 0, 391.5],
+          "yaw": 90,
+          "size": [6.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [283, 0, 408],
+          "yaw": 90,
+          "size": [7.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            {
+              "along": 0,
+              "width": 5,
+              "bottom": 0,
+              "top": 2.9,
+              "glass": "#c2cdc8",
+              "bulletproof": true
+            }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [287, 0, 391.5],
+          "yaw": 90,
+          "size": [6.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [289, 0, 406.75],
+          "yaw": 90,
+          "size": [10.3, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -2.85, "width": 1.6, "bottom": 0, "top": 2.5 }]
+        },
+        {
+          "type": "wall",
+          "pos": [293, 0, 390.5],
+          "yaw": 90,
+          "size": [4.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [298, 0, 400],
+          "yaw": 90,
+          "size": [23.8, 3.95, 0.2],
+          "color": "#b3a28a",
+          "openings": [
+            { "along": 2, "width": 1.2, "bottom": 0, "top": 2.3 },
+            { "along": -7.6, "width": 2.6, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [262, 4.2, 400],
+          "yaw": 90,
+          "size": [23.8, 3.95, 0.2],
+          "color": "#b3a28a",
+          "openings": [
+            { "along": -3.3, "width": 1.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [267, 4.2, 390],
+          "yaw": 90,
+          "size": [3.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -1.2, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [267, 4.2, 398.2],
+          "yaw": 90,
+          "size": [7.4, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [272, 4.2, 407],
+          "yaw": 90,
+          "size": [9.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            { "along": -1.5, "width": 1, "bottom": 0, "top": 2.1 },
+            { "along": 3.5, "width": 1, "bottom": 0, "top": 2.1 }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [278, 4.2, 390],
+          "yaw": 90,
+          "size": [3.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [280, 4.2, 396.4],
+          "yaw": 90,
+          "size": [3.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [282, 4.2, 409.5],
+          "yaw": 90,
+          "size": [4.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 0, "width": 1.1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [283, 4.2, 392.4],
+          "yaw": 90,
+          "size": [3.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [285, 4.2, 396.4],
+          "yaw": 90,
+          "size": [3.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [288, 4.2, 401.2],
+          "yaw": 90,
+          "size": [21.4, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            { "along": -2.3, "width": 1, "bottom": 0, "top": 2.1 },
+            { "along": 1, "width": 2.8, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [292, 4.2, 395.7],
+          "yaw": 90,
+          "size": [5.2, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            { "along": 1.4, "width": 1.6, "bottom": 0, "top": 2.5 },
+            { "along": -1.1, "width": 2.4, "bottom": 1, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [293, 4.2, 390.5],
+          "yaw": 90,
+          "size": [4.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [294, 4.2, 408.5],
+          "yaw": 90,
+          "size": [6.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -2, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [298, 4.2, 400],
+          "yaw": 90,
+          "size": [23.8, 3.95, 0.2],
+          "color": "#b3a28a",
+          "openings": [{ "along": -2.5, "width": 1.6, "bottom": 0, "top": 2.5 }]
+        },
+        {
+          "type": "box",
+          "pos": [280, 0, 400],
+          "size": [36.192, 0.04, 24.192],
+          "color": "#8d897f",
+          "collide": false
+        },
+        {
+          "type": "door",
+          "pos": [273.25, 0, 388],
+          "size": [1.47, 2.28],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [274.75, 0, 388],
+          "size": [1.47, 2.28],
+          "hinge": "right",
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [290.5, 0, 388],
+          "size": [0.96, 2.28],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [262, 0, 409.5],
+          "yaw": 90,
+          "size": [0.96, 2.28],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [298, 0, 398],
+          "yaw": 90,
+          "size": [1.16, 2.28],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [286, 0, 412],
+          "size": [1.16, 2.28],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [264.5, 4.2, 392],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [275, 4.2, 392],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [281.4, 4.2, 394.4],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [285.2, 4.2, 390.4],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [267, 4.2, 391.2],
+          "yaw": 90,
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [265, 4.2, 405],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [272, 4.2, 408.5],
+          "yaw": 90,
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [282, 4.2, 409.5],
+          "yaw": 90,
+          "size": [1.06, 2.08],
+          "color": "#bfc4c2"
+        },
+        {
+          "type": "door",
+          "pos": [272, 4.2, 403.5],
+          "yaw": 90,
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [288, 4.2, 403.5],
+          "yaw": 90,
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [291, 4.2, 405],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [294, 4.2, 410.5],
+          "yaw": 90,
+          "size": [0.96, 2.08],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "wall",
+          "pos": [325, 0, 390.8],
+          "size": [26.2, 3.95, 0.2],
+          "color": "#9a9c98",
+          "openings": [
+            { "along": 1.2, "width": 1.2, "bottom": 0, "top": 2.3 },
+            { "along": 8, "width": 4, "bottom": 2.4, "top": 3.2, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [318.6, 0, 399.4],
+          "size": [13, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [332.6, 0, 399.4],
+          "size": [10.6, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [316.1, 0, 401.8],
+          "size": [8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [330.1, 0, 401.8],
+          "size": [15.6, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            { "along": -5.1, "width": 1, "bottom": 0, "top": 2.1 },
+            { "along": 0.2, "width": 1, "bottom": 0, "top": 2.1 },
+            { "along": 5.4, "width": 1, "bottom": 0, "top": 2.1 }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [327.7, 0, 406.4],
+          "size": [10.4, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [335.5, 0, 406.4],
+          "size": [4.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [325, 0, 412.8],
+          "size": [25.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            { "along": -7.4, "width": 1, "bottom": 0, "top": 2.1 },
+            { "along": 2.5, "width": 1.2, "bottom": 0, "top": 2.1 },
+            { "along": -3.8, "width": 2.2, "bottom": 0, "top": 3.95 },
+            { "along": 10.5, "width": 4.8, "bottom": 0, "top": 3.95 }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [325, 0, 417.8],
+          "size": [26.2, 3.95, 0.2],
+          "color": "#9a9c98",
+          "openings": [
+            { "along": -3, "width": 1.6, "bottom": 0, "top": 2.3 },
+            { "along": -8.4, "width": 4, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
+            { "along": 2, "width": 4.4, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
+            { "along": 9, "width": 3.4, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [325, 4.2, 390.8],
+          "size": [26.2, 3.95, 0.2],
+          "color": "#9a9c98",
+          "openings": [
+            { "along": -6.2, "width": 5, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
+            { "along": 6, "width": 5, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [319.1, 4.2, 393.2],
+          "size": [9.6, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [319, 4.2, 397.2],
+          "size": [9.4, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -3, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [331, 4.2, 398.6],
+          "size": [9.4, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [319.15, 4.2, 404],
+          "size": [9.5, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -0.15, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [330.9, 4.2, 404],
+          "size": [9.6, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -0.4, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [326.1, 4.2, 406.4],
+          "size": [23.6, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [
+            { "along": 9.4, "width": 4.8, "bottom": 0, "top": 3.95 },
+            { "along": -10.1, "width": 1, "bottom": 0, "top": 2.1 },
+            { "along": -0.1, "width": 1, "bottom": 0, "top": 2.1 }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [325, 4.2, 412.8],
+          "size": [26.2, 3.95, 0.2],
+          "color": "#9a9c98",
+          "openings": [
+            { "along": -11.8, "width": 1.2, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
+            { "along": -8.8, "width": 2, "bottom": 0.55, "top": 2.3, "glass": "#c2cdc8" },
+            { "along": -3.2, "width": 2, "bottom": 0.55, "top": 2.3, "glass": "#c2cdc8" },
+            { "along": 0.6, "width": 2, "bottom": 0.55, "top": 2.3, "glass": "#c2cdc8" },
+            { "along": 5.6, "width": 2, "bottom": 0.55, "top": 2.3, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [312, 0, 404.3],
+          "yaw": 90,
+          "size": [26.8, 3.95, 0.2],
+          "color": "#9a9c98",
+          "openings": [
+            { "along": -11, "width": 1.2, "bottom": 0, "top": 2.3 },
+            { "along": 3.7, "width": 1.6, "bottom": 0, "top": 2.3 },
+            { "along": -3.3, "width": 3.6, "bottom": 0, "top": 3.2 }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [318, 0, 395.1],
+          "yaw": 90,
+          "size": [8.4, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 0, "width": 1.2, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [320, 0, 407.3],
+          "yaw": 90,
+          "size": [10.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 2.9, "width": 1.2, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [322.4, 0, 407.3],
+          "yaw": 90,
+          "size": [10.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -1.1, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [325, 0, 395.1],
+          "yaw": 90,
+          "size": [8.4, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 0.3, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [327.4, 0, 395.1],
+          "yaw": 90,
+          "size": [8.4, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 0.3, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [327.7, 0, 404.1],
+          "yaw": 90,
+          "size": [4.4, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [333, 0, 407.3],
+          "yaw": 90,
+          "size": [10.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [338, 0, 404.3],
+          "yaw": 90,
+          "size": [26.8, 3.95, 0.2],
+          "color": "#9a9c98",
+          "openings": [{ "along": 3.7, "width": 1.6, "bottom": 0, "top": 2.3 }]
+        },
+        {
+          "type": "wall",
+          "pos": [312, 4.2, 401.8],
+          "yaw": 90,
+          "size": [21.8, 3.95, 0.2],
+          "color": "#9a9c98",
+          "openings": [
+            { "along": -0.7, "width": 1.6, "bottom": 0, "top": 2.5 },
+            { "along": 6.8, "width": 5, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" },
+            { "along": -6.8, "width": 5, "bottom": 0.9, "top": 2.5, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [314.4, 4.2, 395.2],
+          "yaw": 90,
+          "size": [3.8, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [314.4, 4.2, 409.6],
+          "yaw": 90,
+          "size": [6.2, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [323.8, 4.2, 398.6],
+          "yaw": 90,
+          "size": [10.6, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": -0.4, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [323.8, 4.2, 409.6],
+          "yaw": 90,
+          "size": [6.2, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [326.2, 4.2, 398.55],
+          "yaw": 90,
+          "size": [10.7, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": [{ "along": 2.65, "width": 1, "bottom": 0, "top": 2.1 }]
+        },
+        {
+          "type": "wall",
+          "pos": [333, 4.2, 409.6],
+          "yaw": 90,
+          "size": [6.2, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [335.6, 4.2, 401.3],
+          "yaw": 90,
+          "size": [5.2, 3.95, 0.2],
+          "color": "#b7b2a6",
+          "openings": []
+        },
+        {
+          "type": "wall",
+          "pos": [338, 4.2, 401.8],
+          "yaw": 90,
+          "size": [21.8, 3.95, 0.2],
+          "color": "#9a9c98",
+          "openings": []
+        },
+        {
+          "type": "box",
+          "pos": [325, 0, 404.3],
+          "size": [26.192, 0.04, 27.192],
+          "color": "#8d897f",
+          "collide": false
+        },
+        {
+          "type": "door",
+          "pos": [321.6, 0, 417.8],
+          "size": [0.77, 2.28],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [322.4, 0, 417.8],
+          "size": [0.77, 2.28],
+          "hinge": "right",
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [312, 0, 415.3],
+          "yaw": 90,
+          "size": [1.16, 2.28],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [326.2, 0, 390.8],
+          "size": [1.16, 2.28],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [338, 0, 401],
+          "yaw": 90,
+          "size": [0.77, 2.28],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [338, 0, 400.2],
+          "yaw": 90,
+          "size": [0.77, 2.28],
+          "hinge": "right",
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [312, 0, 401],
+          "yaw": 90,
+          "size": [0.77, 2.28],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [312, 0, 400.2],
+          "yaw": 90,
+          "size": [0.77, 2.28],
+          "hinge": "right",
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [325, 0, 401.8],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [330.3, 0, 401.8],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [335.5, 0, 401.8],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [317.6, 0, 412.8],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [320, 0, 404.4],
+          "yaw": 90,
+          "size": [1.16, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [327.5, 0, 412.8],
+          "size": [1.16, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [322.4, 0, 408.4],
+          "yaw": 90,
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [325, 0, 394.8],
+          "yaw": 90,
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [318, 0, 395.1],
+          "yaw": 90,
+          "size": [1.16, 2.08],
+          "color": "#5a5d60"
+        },
+        {
+          "type": "door",
+          "pos": [327.4, 0, 394.8],
+          "yaw": 90,
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [323.8, 4.2, 399],
+          "yaw": 90,
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [319, 4.2, 404],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [316, 4.2, 397.2],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [326.2, 4.2, 395.9],
+          "yaw": 90,
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [330.5, 4.2, 404],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [316, 4.2, 406.4],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "door",
+          "pos": [326, 4.2, 406.4],
+          "size": [0.96, 2.08],
+          "color": "#7a6048"
+        },
+        {
+          "type": "wall",
+          "pos": [305, 4.2, 401],
+          "size": [13.8, 3, 0.2],
+          "color": "#9a9c98",
+          "openings": [
+            { "along": -4.533, "width": 4.333, "bottom": 0.9, "top": 2.6, "glass": "#c2cdc8" },
+            { "along": 0, "width": 4.333, "bottom": 0.9, "top": 2.6, "glass": "#c2cdc8" },
+            { "along": 4.533, "width": 4.333, "bottom": 0.9, "top": 2.6, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "type": "wall",
+          "pos": [305, 4.2, 404],
+          "size": [13.8, 3, 0.2],
+          "color": "#9a9c98",
+          "openings": [
+            { "along": -4.533, "width": 4.333, "bottom": 0.9, "top": 2.6, "glass": "#c2cdc8" },
+            { "along": 0, "width": 4.333, "bottom": 0.9, "top": 2.6, "glass": "#c2cdc8" },
+            { "along": 4.533, "width": 4.333, "bottom": 0.9, "top": 2.6, "glass": "#c2cdc8" }
+          ]
+        },
+        {
+          "id": "customs-bridge-floor",
+          "type": "box",
+          "pos": [305, 3.95, 402.5],
+          "size": [13.8, 0.25, 3.2],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-bridge-roof",
+          "type": "box",
+          "pos": [305, 7.2, 402.5],
+          "size": [13.8, 0.2, 3.2],
+          "color": "#77756e"
+        },
+        {
+          "type": "prefab",
+          "prefab": "broken-wall-end",
+          "pos": [314.4, 4.2, 397.9],
+          "id": "customs-broken-conference-n",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "broken-wall-end",
+          "pos": [314.4, 4.2, 403.3],
+          "id": "customs-broken-conference-s",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "broken-wall-end",
+          "pos": [326.9, 4.2, 393.2],
+          "id": "customs-broken-scanner-n"
+        },
+        {
+          "type": "prefab",
+          "prefab": "broken-wall-end",
+          "pos": [335.6, 4.2, 397.9],
+          "id": "customs-broken-scanner-e",
+          "yaw": 90
+        },
+        {
+          "id": "customs-broken-corner-x-1",
+          "type": "box",
+          "pos": [335.25, 4.2, 393.2],
+          "size": [0.9, 0.7, 0.2],
+          "color": "#b7b2a6"
+        },
+        {
+          "id": "customs-broken-corner-z-1",
+          "type": "box",
+          "pos": [335.6, 4.2, 393.614],
+          "size": [0.2, 0.7, 0.628],
+          "color": "#b7b2a6"
+        },
+        {
+          "id": "customs-broken-corner-x-2",
+          "type": "box",
+          "pos": [335.36, 4.9, 393.2],
+          "size": [0.68, 0.8, 0.2],
+          "color": "#b7b2a6"
+        },
+        {
+          "id": "customs-broken-corner-z-2",
+          "type": "box",
+          "pos": [335.6, 4.9, 393.513],
+          "size": [0.2, 0.8, 0.426],
+          "color": "#b7b2a6"
+        },
+        {
+          "id": "customs-broken-corner-x-3",
+          "type": "box",
+          "pos": [335.49, 5.7, 393.2],
+          "size": [0.42, 1.1, 0.2],
+          "color": "#b7b2a6"
+        },
+        {
+          "id": "customs-broken-corner-z-3",
+          "type": "box",
+          "pos": [335.6, 5.7, 393.393],
+          "size": [0.2, 1.1, 0.186],
+          "color": "#b7b2a6"
+        },
+        {
+          "id": "customs-broken-corner-x-4",
+          "type": "box",
+          "pos": [335.58, 6.8, 393.2],
+          "size": [0.24, 1.35, 0.2],
+          "color": "#b7b2a6"
+        },
+        {
+          "type": "prefab",
+          "prefab": "fallen-slab",
+          "pos": [331.5, 0, 397.25],
+          "id": "customs-fallen-slab",
+          "yaw": -90
+        },
+        {
+          "type": "stairs",
+          "id": "customs-stair-west",
+          "color": "#b7b2a6",
+          "pos": [263.45, 0, 397.5],
+          "size": [2.7, 4.2, 7],
+          "thickness": 0.25
+        },
+        {
+          "id": "customs-stair-west-rail-post-1",
+          "type": "box",
+          "pos": [264.74, 0.06, 394.1],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-rail-post-2",
+          "type": "box",
+          "pos": [264.74, 0.74, 395.233],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-rail-post-3",
+          "type": "box",
+          "pos": [264.74, 1.42, 396.367],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-rail-post-4",
+          "type": "box",
+          "pos": [264.74, 2.1, 397.5],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-rail-post-5",
+          "type": "box",
+          "pos": [264.74, 2.78, 398.633],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-rail-post-6",
+          "type": "box",
+          "pos": [264.74, 3.46, 399.767],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-rail-post-7",
+          "type": "box",
+          "pos": [264.74, 4.14, 400.9],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-rail-top",
+          "type": "box",
+          "pos": [264.74, 3.1, 397.5],
+          "size": [0.06, 0.05, 7.93],
+          "yaw": 0,
+          "pitch": -30.96,
+          "color": "#5a5d60",
+          "collide": true
+        },
+        {
+          "id": "customs-stair-west-rail-mid",
+          "type": "box",
+          "pos": [264.74, 2.58, 397.5],
+          "size": [0.04, 0.04, 7.93],
+          "yaw": 0,
+          "pitch": -30.96,
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "customs-stair-west-guard-post-1",
+          "type": "box",
+          "pos": [264.86, 4.2, 400.94],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-guard-post-2",
+          "type": "box",
+          "pos": [264.86, 4.2, 399.773],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-guard-post-3",
+          "type": "box",
+          "pos": [264.86, 4.2, 398.607],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-guard-post-4",
+          "type": "box",
+          "pos": [264.86, 4.2, 397.44],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-guard-post-5",
+          "type": "box",
+          "pos": [264.86, 4.2, 396.273],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-guard-post-6",
+          "type": "box",
+          "pos": [264.86, 4.2, 395.107],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-guard-post-7",
+          "type": "box",
+          "pos": [264.86, 4.2, 393.94],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-guard-top",
+          "type": "box",
+          "pos": [264.86, 5.2, 397.44],
+          "size": [0.06, 0.05, 7],
+          "yaw": 180,
+          "pitch": 0,
+          "color": "#5a5d60",
+          "collide": true
+        },
+        {
+          "id": "customs-stair-west-guard-mid",
+          "type": "box",
+          "pos": [264.86, 4.68, 397.44],
+          "size": [0.04, 0.04, 7],
+          "yaw": 180,
+          "pitch": 0,
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "id": "customs-stair-west-end-post-1",
+          "type": "box",
+          "pos": [264.7, 4.2, 393.94],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-end-post-2",
+          "type": "box",
+          "pos": [263.85, 4.2, 393.94],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-end-post-3",
+          "type": "box",
+          "pos": [263, 4.2, 393.94],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-end-post-4",
+          "type": "box",
+          "pos": [262.15, 4.2, 393.94],
+          "size": [0.06, 1, 0.06],
+          "color": "#5a5d60"
+        },
+        {
+          "id": "customs-stair-west-end-top",
+          "type": "box",
+          "pos": [263.43, 5.2, 393.94],
+          "size": [0.06, 0.05, 2.55],
+          "yaw": -90,
+          "pitch": 0,
+          "color": "#5a5d60",
+          "collide": true
+        },
+        {
+          "id": "customs-stair-west-end-mid",
+          "type": "box",
+          "pos": [263.43, 4.68, 393.94],
+          "size": [0.04, 0.04, 2.55],
+          "yaw": -90,
+          "pitch": 0,
+          "color": "#5a5d60",
+          "collide": false
+        },
+        {
+          "type": "stairs",
+          "id": "customs-stair-u-up",
+          "color": "#b7b2a6",
+          "pos": [296.75, 0, 391.2],
+          "yaw": 180,
+          "size": [2.3, 2.1, 3.4]
+        },
+        {
+          "type": "stairs",
+          "id": "customs-stair-u-back",
+          "color": "#b7b2a6",
+          "pos": [294.25, 2.1, 391.2],
+          "size": [2.3, 2.1, 3.4]
+        },
+        {
+          "id": "customs-stair-u-landing",
+          "type": "box",
+          "pos": [295.5, 0, 388.8],
+          "size": [4.8, 2.1, 1.4],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-stair-u-under",
+          "type": "box",
+          "pos": [294.25, 0, 391.2],
+          "size": [2.3, 2.1, 3.4],
+          "color": "#b7b2a6"
+        },
+        {
+          "id": "customs-stair-u-divider",
+          "type": "box",
+          "pos": [295.5, 0, 391.2],
+          "size": [0.2, 5.25, 3.4],
+          "color": "#b7b2a6"
+        },
+        {
+          "id": "customs-house-floor-1",
+          "type": "box",
+          "pos": [280, 3.95, 388],
+          "size": [36.2, 0.25, 0.2],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-2",
+          "type": "box",
+          "pos": [277.5, 3.95, 390.5],
+          "size": [31.2, 0.25, 4.8],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-3",
+          "type": "box",
+          "pos": [298, 3.95, 390.5],
+          "size": [0.2, 0.25, 4.8],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-4",
+          "type": "box",
+          "pos": [280, 3.95, 393.45],
+          "size": [36.2, 0.25, 1.1],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-5",
+          "type": "box",
+          "pos": [262, 3.95, 394.25],
+          "size": [0.2, 0.25, 0.5],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-6",
+          "type": "box",
+          "pos": [281.45, 3.95, 394.25],
+          "size": [33.3, 0.25, 0.5],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-7",
+          "type": "box",
+          "pos": [262, 3.95, 396.5],
+          "size": [0.2, 0.25, 4],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-8",
+          "type": "box",
+          "pos": [265.95, 3.95, 396.5],
+          "size": [2.3, 0.25, 4],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-9",
+          "type": "box",
+          "pos": [289, 3.95, 396.5],
+          "size": [18.2, 0.25, 4],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-10",
+          "type": "box",
+          "pos": [262, 3.95, 399.75],
+          "size": [0.2, 0.25, 2.5],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-11",
+          "type": "box",
+          "pos": [265.95, 3.95, 399.75],
+          "size": [2.3, 0.25, 2.5],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-12",
+          "type": "box",
+          "pos": [293, 3.95, 399.75],
+          "size": [10.2, 0.25, 2.5],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-13",
+          "type": "box",
+          "pos": [264.5, 3.95, 401.45],
+          "size": [5.2, 0.25, 0.9],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-14",
+          "type": "box",
+          "pos": [293, 3.95, 401.45],
+          "size": [10.2, 0.25, 0.9],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-floor-15",
+          "type": "box",
+          "pos": [280, 3.95, 407],
+          "size": [36.2, 0.25, 10.2],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-house-roof-1",
+          "type": "box",
+          "pos": [280, 8.15, 400],
+          "size": [36.6, 0.3, 24.6],
+          "color": "#77756e"
+        },
+        {
+          "id": "customs-column-1",
+          "type": "box",
+          "pos": [267, 0, 394.4],
+          "size": [0.5, 3.95, 0.5],
+          "color": "#a9a59a"
+        },
+        {
+          "id": "customs-column-2",
+          "type": "box",
+          "pos": [272.5, 0, 394.4],
+          "size": [0.5, 3.95, 0.5],
+          "color": "#a9a59a"
+        },
+        {
+          "id": "customs-column-3",
+          "type": "box",
+          "pos": [267, 0, 402],
+          "size": [0.5, 3.95, 0.5],
+          "color": "#a9a59a"
+        },
+        {
+          "id": "customs-column-4",
+          "type": "box",
+          "pos": [272.5, 0, 402],
+          "size": [0.5, 3.95, 0.5],
+          "color": "#a9a59a"
+        },
+        {
+          "id": "customs-column-5",
+          "type": "box",
+          "pos": [277.75, 0, 402],
+          "size": [0.5, 3.95, 0.5],
+          "color": "#a9a59a"
+        },
+        {
+          "id": "customs-column-6",
+          "type": "box",
+          "pos": [283, 0, 402],
+          "size": [0.5, 3.95, 0.5],
+          "color": "#a9a59a"
+        },
+        {
+          "id": "customs-column-7",
+          "type": "box",
+          "pos": [280, 0, 398.4],
+          "size": [0.5, 3.95, 0.5],
+          "color": "#a9a59a"
+        },
+        {
+          "id": "customs-column-8",
+          "type": "box",
+          "pos": [288, 0, 398.4],
+          "size": [0.5, 3.95, 0.5],
+          "color": "#a9a59a"
+        },
+        {
+          "id": "customs-column-9",
+          "type": "box",
+          "pos": [292, 0, 398.4],
+          "size": [0.5, 3.95, 0.5],
+          "color": "#a9a59a"
+        },
+        {
+          "type": "stairs",
+          "id": "customs-stair-wide",
+          "color": "#b7b2a6",
+          "pos": [335.5, 0, 409.6],
+          "yaw": 180,
+          "size": [4.8, 4.2, 6.2]
+        },
+        {
+          "id": "customs-seizures-floor-1",
+          "type": "box",
+          "pos": [325, 3.95, 393.375],
+          "size": [26.2, 0.25, 5.35],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-seizures-floor-2",
+          "type": "box",
+          "pos": [319.85, 3.95, 397.25],
+          "size": [15.9, 0.25, 2.4],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-seizures-floor-3",
+          "type": "box",
+          "pos": [336.65, 3.95, 397.25],
+          "size": [2.9, 0.25, 2.4],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-seizures-floor-4",
+          "type": "box",
+          "pos": [325, 3.95, 402.475],
+          "size": [26.2, 0.25, 8.05],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-seizures-floor-5",
+          "type": "box",
+          "pos": [322.5, 3.95, 409.6],
+          "size": [21.2, 0.25, 6.2],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-seizures-floor-6",
+          "type": "box",
+          "pos": [338, 3.95, 409.6],
+          "size": [0.2, 0.25, 6.2],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-seizures-floor-7",
+          "type": "box",
+          "pos": [325, 3.95, 412.8],
+          "size": [26.2, 0.25, 0.2],
+          "color": "#8d897f"
+        },
+        {
+          "id": "customs-lobby-roof-1",
+          "type": "box",
+          "pos": [325, 3.95, 415.4],
+          "size": [26.2, 0.25, 5],
+          "color": "#77756e"
+        },
+        {
+          "id": "customs-parapet-1",
+          "type": "box",
+          "pos": [312, 4.2, 415.3],
+          "size": [0.2, 1, 4.8],
+          "color": "#9a9c98"
+        },
+        {
+          "id": "customs-parapet-2",
+          "type": "box",
+          "pos": [338, 4.2, 415.3],
+          "size": [0.2, 1, 4.8],
+          "color": "#9a9c98"
+        },
+        {
+          "id": "customs-parapet-3",
+          "type": "box",
+          "pos": [325, 4.2, 417.8],
+          "size": [26.2, 1, 0.2],
+          "color": "#9a9c98"
+        },
+        {
+          "id": "customs-seizures-roof-1",
+          "type": "box",
+          "pos": [325, 8.15, 401.8],
+          "size": [26.6, 0.3, 22.6],
+          "color": "#77756e"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-detector-arch",
+          "pos": [272.9, 0.04, 389.95],
+          "id": "customs-1-long-room-1-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-detector-arch",
+          "pos": [275.1, 0.04, 389.95],
+          "id": "customs-1-long-room-1-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "mall-bench",
+          "pos": [262.45, 0.04, 390],
+          "id": "customs-1-waiting-room-2-in-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "mall-bench",
+          "pos": [265.6, 0.04, 388.45],
+          "id": "customs-1-waiting-room-2-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "vending-machine",
+          "pos": [269.39, 0.04, 388.58],
+          "id": "customs-1-waiting-room-2-in-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [280, 0.04, 390.05],
+          "id": "customs-1-declarations-3-in-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [280, 0.04, 389.32],
+          "id": "customs-1-declarations-3-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [282.5, 0.04, 390.05],
+          "id": "customs-1-declarations-3-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [282.5, 0.04, 389.32],
+          "id": "customs-1-declarations-3-in-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [285, 0.04, 390.05],
+          "id": "customs-1-declarations-3-in-5",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [285, 0.04, 389.32],
+          "id": "customs-1-declarations-3-in-6"
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [278.34, 0.04, 393],
+          "id": "customs-1-declarations-3-in-7",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [286.58, 0.04, 393.85],
+          "id": "customs-1-declarations-3-in-8",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [288.25, 0.04, 390.1],
+          "id": "customs-1-duty-office-4-in-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [288.98, 0.04, 390.1],
+          "id": "customs-1-duty-office-4-in-2",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-locker",
+          "pos": [292.64, 0.04, 389.08],
+          "id": "customs-1-duty-office-4-in-3",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-locker",
+          "pos": [292.64, 0.04, 389.63],
+          "id": "customs-1-duty-office-4-in-4",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-locker",
+          "pos": [292.64, 0.04, 390.17],
+          "id": "customs-1-duty-office-4-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-locker",
+          "pos": [292.64, 0.04, 390.73],
+          "id": "customs-1-duty-office-4-in-6",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "bunker-generator",
+          "pos": [276, 0.04, 408.05],
+          "id": "customs-1-room-5-in-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "battery-rack",
+          "pos": [272.8, 0.04, 411.49],
+          "id": "customs-1-room-5-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "battery-rack",
+          "pos": [276, 0.04, 411.49],
+          "id": "customs-1-room-5-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "battery-rack",
+          "pos": [279.2, 0.04, 411.49],
+          "id": "customs-1-room-5-in-4",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "cable-drum",
+          "pos": [270.52, 0.04, 405.01],
+          "id": "customs-1-room-5-in-5"
+        },
+        {
+          "type": "prefab",
+          "prefab": "baggage-xray",
+          "pos": [297.15, 0.04, 403.2],
+          "id": "customs-1-inspection-6-in-1",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "exam-table",
+          "pos": [292, 0.04, 407.2],
+          "id": "customs-1-inspection-6-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "exam-table",
+          "pos": [295.6, 0.04, 407.2],
+          "id": "customs-1-inspection-6-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [296.09, 0.04, 411.3],
+          "id": "customs-1-inspection-6-in-4",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [297.29, 0.04, 411.3],
+          "id": "customs-1-inspection-6-in-5",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [291.17, 0.04, 411.64],
+          "id": "customs-1-inspection-6-in-6",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [292.5, 0.04, 411.64],
+          "id": "customs-1-inspection-6-in-7",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [293.83, 0.04, 411.64],
+          "id": "customs-1-inspection-6-in-8",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "reception-desk",
+          "pos": [322, 0.04, 415.16],
+          "id": "customs-1-lobby-9-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "mall-bench",
+          "pos": [314.65, 0.04, 417.35],
+          "id": "customs-1-lobby-9-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "mall-bench",
+          "pos": [330.65, 0.04, 417.35],
+          "id": "customs-1-lobby-9-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "water-cooler",
+          "pos": [329.57, 0.04, 413.27],
+          "id": "customs-1-lobby-9-in-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "bond-shelf",
+          "pos": [320.05, 0.04, 391.54],
+          "id": "customs-1-bonded-store-10-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "bond-shelf",
+          "pos": [323.35, 0.04, 391.54],
+          "id": "customs-1-bonded-store-10-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "crate-pallet",
+          "pos": [320.99, 0.04, 395.8],
+          "id": "customs-1-bonded-store-10-in-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "stock-cartons",
+          "pos": [322.01, 0.04, 395.8],
+          "id": "customs-1-bonded-store-10-in-4",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [323.35, 0.04, 398.15],
+          "id": "customs-1-bonded-store-10-in-5",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "painting-rack",
+          "pos": [313.75, 0.04, 391.3],
+          "id": "customs-1-antiquities-11-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "painting-rack",
+          "pos": [316.25, 0.04, 391.3],
+          "id": "customs-1-antiquities-11-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "museum-vitrine",
+          "pos": [313.6, 0.04, 394.55],
+          "id": "customs-1-antiquities-11-in-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "museum-vitrine",
+          "pos": [313.6, 0.04, 395.65],
+          "id": "customs-1-antiquities-11-in-4",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "museum-bust",
+          "pos": [316.2, 0.04, 394.6],
+          "id": "customs-1-antiquities-11-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [329.74, 0.04, 392.38],
+          "id": "customs-1-evidence-store-12-in-1",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [329.74, 0.04, 393.6],
+          "id": "customs-1-evidence-store-12-in-2",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [329.74, 0.04, 394.82],
+          "id": "customs-1-evidence-store-12-in-3",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [330.26, 0.04, 392.39],
+          "id": "customs-1-evidence-store-12-in-4",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [330.26, 0.04, 393.6],
+          "id": "customs-1-evidence-store-12-in-5",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [330.26, 0.04, 394.81],
+          "id": "customs-1-evidence-store-12-in-6",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [332.74, 0.04, 392.38],
+          "id": "customs-1-evidence-store-12-in-7",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [332.74, 0.04, 393.6],
+          "id": "customs-1-evidence-store-12-in-8",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [332.74, 0.04, 394.82],
+          "id": "customs-1-evidence-store-12-in-9",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [333.26, 0.04, 392.39],
+          "id": "customs-1-evidence-store-12-in-10",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [333.26, 0.04, 393.6],
+          "id": "customs-1-evidence-store-12-in-11",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [333.26, 0.04, 394.81],
+          "id": "customs-1-evidence-store-12-in-12",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "cataloging-table",
+          "pos": [336.2, 0.04, 392.7],
+          "id": "customs-1-evidence-store-12-in-13",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "rubble-heap",
+          "pos": [336.71, 0.04, 397.69],
+          "id": "customs-1-evidence-store-12-in-14",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "van-stripped",
+          "pos": [316.15, 0.04, 407.65],
+          "id": "customs-1-vehicle-search-bay-15-in-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "contraband-pallet",
+          "pos": [314.9, 0.04, 410.5],
+          "id": "customs-1-vehicle-search-bay-15-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "workbench",
+          "pos": [313.7, 0.04, 402.4],
+          "id": "customs-1-vehicle-search-bay-15-in-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "tool-chest",
+          "pos": [315.53, 0.04, 402.3],
+          "id": "customs-1-vehicle-search-bay-15-in-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "van-panels",
+          "pos": [319.7, 0.04, 410.5],
+          "id": "customs-1-vehicle-search-bay-15-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [323.77, 0.04, 406.76],
+          "id": "customs-1-seizure-room-16-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [325.33, 0.04, 406.76],
+          "id": "customs-1-seizure-room-16-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [327.78, 0.04, 406.76],
+          "id": "customs-1-seizure-room-16-in-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [329.33, 0.04, 406.76],
+          "id": "customs-1-seizure-room-16-in-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [332.64, 0.04, 408.08],
+          "id": "customs-1-seizure-room-16-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "evidence-shelf",
+          "pos": [332.64, 0.04, 409.63],
+          "id": "customs-1-seizure-room-16-in-6",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "freight-crate",
+          "pos": [323.85, 0.04, 410.85],
+          "id": "customs-1-seizure-room-16-in-7",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "contraband-pallet",
+          "pos": [329.89, 0.04, 411.1],
+          "id": "customs-1-seizure-room-16-in-8",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "contraband-pallet",
+          "pos": [331.11, 0.04, 411.1],
+          "id": "customs-1-seizure-room-16-in-9",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "folding-table",
+          "pos": [326.9, 0.04, 409.45],
+          "id": "customs-1-seizure-room-16-in-10"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [324, 0.04, 405.05],
+          "id": "customs-1-case-officer-19-in-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [324, 0.04, 404.32],
+          "id": "customs-1-case-officer-19-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [327.28, 0.04, 405.85],
+          "id": "customs-1-case-officer-19-in-3",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [326.7, 0.04, 405.86],
+          "id": "customs-1-case-officer-19-in-4",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [331.6, 0.04, 405.05],
+          "id": "customs-1-seizure-clerk-20-in-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [331.6, 0.04, 404.32],
+          "id": "customs-1-seizure-clerk-20-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-cabinet",
+          "pos": [328.85, 0.04, 405.98],
+          "id": "customs-1-seizure-clerk-20-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-toilet",
+          "pos": [337.53, 0.04, 405.7],
+          "id": "customs-1-restroom-21-in-1",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-sink",
+          "pos": [337.67, 0.04, 403],
+          "id": "customs-1-restroom-21-in-2",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "baby-change-shelf",
+          "pos": [333.11, 0.04, 405.2],
+          "id": "customs-1-restroom-21-in-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "monitor-desk",
+          "pos": [295.75, 4.2, 397.06],
+          "id": "customs-2-security-post-8-in-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [295.75, 4.2, 396.31],
+          "id": "customs-2-security-post-8-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "monitor-wall",
+          "pos": [297.9, 4.2, 395.2],
+          "id": "customs-2-security-post-8-in-3",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "locker-bench",
+          "pos": [296.94, 4.2, 393.35],
+          "id": "customs-2-security-post-8-in-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [297.58, 4.2, 398.05],
+          "id": "customs-2-security-post-8-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [280.34, 4.2, 396.29],
+          "id": "customs-2-archive-12-in-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [280.34, 4.2, 397.66],
+          "id": "customs-2-archive-12-in-2",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [282, 4.2, 398.06],
+          "id": "customs-2-archive-12-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [283.6, 4.2, 398.06],
+          "id": "customs-2-archive-12-in-4",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [284.58, 4.2, 395.05],
+          "id": "customs-2-archive-12-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [284.58, 4.2, 395.65],
+          "id": "customs-2-archive-12-in-6",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "cash-counting-table",
+          "pos": [264.94, 4.2, 407.95],
+          "id": "customs-2-seized-cash-13-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "cash-counting-table",
+          "pos": [268.44, 4.2, 407.95],
+          "id": "customs-2-seized-cash-13-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "cash-pallet",
+          "pos": [264.6, 4.2, 411],
+          "id": "customs-2-seized-cash-13-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "cash-pallet",
+          "pos": [266.6, 4.2, 411],
+          "id": "customs-2-seized-cash-13-in-4",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "cash-shelf",
+          "pos": [271.64, 4.2, 410.1],
+          "id": "customs-2-seized-cash-13-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "cash-bag-cage",
+          "pos": [269.95, 4.2, 411.5],
+          "id": "customs-2-seized-cash-13-in-6",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "lab-bench",
+          "pos": [275.25, 4.2, 406.86],
+          "id": "customs-2-drug-lab-14-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "lab-bench",
+          "pos": [277.75, 4.2, 406.86],
+          "id": "customs-2-drug-lab-14-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "lab-bench",
+          "pos": [275.25, 4.2, 409.44],
+          "id": "customs-2-drug-lab-14-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "lab-bench",
+          "pos": [277.75, 4.2, 409.44],
+          "id": "customs-2-drug-lab-14-in-4",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "lab-bench",
+          "pos": [284.02, 4.2, 406.48],
+          "id": "customs-2-drug-lab-14-in-5"
+        },
+        {
+          "type": "prefab",
+          "prefab": "lab-bench",
+          "pos": [286.48, 4.2, 406.48],
+          "id": "customs-2-drug-lab-14-in-6"
+        },
+        {
+          "type": "prefab",
+          "prefab": "fume-hood",
+          "pos": [274.8, 4.2, 411.46],
+          "id": "customs-2-drug-lab-14-in-7",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "fume-hood",
+          "pos": [277, 4.2, 411.46],
+          "id": "customs-2-drug-lab-14-in-8",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-shelving",
+          "pos": [279.15, 4.2, 411.64],
+          "id": "customs-2-drug-lab-14-in-9",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-shelving",
+          "pos": [280.65, 4.2, 411.64],
+          "id": "customs-2-drug-lab-14-in-10",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "cold-shelf",
+          "pos": [284.4, 4.2, 407.37],
+          "id": "customs-2-cold-store-15-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "cold-shelf",
+          "pos": [286.4, 4.2, 407.37],
+          "id": "customs-2-cold-store-15-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "cold-shelf",
+          "pos": [284.4, 4.2, 411.63],
+          "id": "customs-2-cold-store-15-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "cold-shelf",
+          "pos": [286.4, 4.2, 411.63],
+          "id": "customs-2-cold-store-15-in-4",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "sample-cooler",
+          "pos": [287.3, 4.2, 409.17],
+          "id": "customs-2-cold-store-15-in-5"
+        },
+        {
+          "type": "prefab",
+          "prefab": "sample-cooler",
+          "pos": [287.3, 4.2, 409.84],
+          "id": "customs-2-cold-store-15-in-6",
+          "yaw": 180
+        },
+        {
+          "id": "customs-cold-panel-1",
+          "type": "box",
+          "pos": [282.7, 4.2, 407.12],
+          "size": [1.136, 3.3, 0.03],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-2",
+          "type": "box",
+          "pos": [282.7, 4.2, 411.89],
+          "size": [1.136, 3.3, 0.03],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-3",
+          "type": "box",
+          "pos": [283.85, 4.2, 407.12],
+          "size": [1.136, 3.3, 0.03],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-4",
+          "type": "box",
+          "pos": [283.85, 4.2, 411.89],
+          "size": [1.136, 3.3, 0.03],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-5",
+          "type": "box",
+          "pos": [285, 4.2, 407.12],
+          "size": [1.136, 3.3, 0.03],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-6",
+          "type": "box",
+          "pos": [285, 4.2, 411.89],
+          "size": [1.136, 3.3, 0.03],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-7",
+          "type": "box",
+          "pos": [286.15, 4.2, 407.12],
+          "size": [1.136, 3.3, 0.03],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-8",
+          "type": "box",
+          "pos": [286.15, 4.2, 411.89],
+          "size": [1.136, 3.3, 0.03],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-9",
+          "type": "box",
+          "pos": [287.3, 4.2, 407.12],
+          "size": [1.136, 3.3, 0.03],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-10",
+          "type": "box",
+          "pos": [287.3, 4.2, 411.89],
+          "size": [1.136, 3.3, 0.03],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-11",
+          "type": "box",
+          "pos": [287.89, 4.2, 407.7],
+          "size": [0.03, 3.3, 1.188],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-12",
+          "type": "box",
+          "pos": [287.89, 4.2, 408.9],
+          "size": [0.03, 3.3, 1.188],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-13",
+          "type": "box",
+          "pos": [287.89, 4.2, 410.1],
+          "size": [0.03, 3.3, 1.188],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-14",
+          "type": "box",
+          "pos": [287.89, 4.2, 411.3],
+          "size": [0.03, 3.3, 1.188],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-15",
+          "type": "box",
+          "pos": [282.12, 4.2, 407.56],
+          "size": [0.03, 3.3, 0.903],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-16",
+          "type": "box",
+          "pos": [282.12, 4.2, 408.47],
+          "size": [0.03, 3.3, 0.903],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-17",
+          "type": "box",
+          "pos": [282.12, 4.2, 410.53],
+          "size": [0.03, 3.3, 0.903],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-18",
+          "type": "box",
+          "pos": [282.12, 4.2, 411.44],
+          "size": [0.03, 3.3, 0.903],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "id": "customs-cold-panel-19",
+          "type": "box",
+          "pos": [282.12, 6.32, 409.5],
+          "size": [0.03, 1.18, 1.14],
+          "color": "#c3c9c7",
+          "collide": false
+        },
+        {
+          "type": "prefab",
+          "prefab": "cooling-unit",
+          "pos": [287.87, 4.2, 409.5],
+          "id": "customs-cooling-unit",
+          "yaw": -90
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-shelving",
+          "pos": [263.38, 4.2, 388.36],
+          "id": "customs-2-maintenance-store-16-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-shelving",
+          "pos": [264.92, 4.2, 388.36],
+          "id": "customs-2-maintenance-store-16-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "tool-chest",
+          "pos": [262.45, 4.2, 391.12],
+          "id": "customs-2-maintenance-store-16-in-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "workbench",
+          "pos": [266.4, 4.2, 389.34],
+          "id": "customs-2-maintenance-store-16-in-4",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "chart-table",
+          "pos": [270.2, 4.2, 390.2],
+          "id": "customs-2-radio-room-17-in-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "field-radio-desk",
+          "pos": [273.3, 4.2, 388.8],
+          "id": "customs-2-radio-room-17-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "field-radio-desk",
+          "pos": [275.3, 4.2, 388.8],
+          "id": "customs-2-radio-room-17-in-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "radio-rack",
+          "pos": [277.6, 4.2, 388.9],
+          "id": "customs-2-radio-room-17-in-4",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "radio-rack",
+          "pos": [277.6, 4.2, 390],
+          "id": "customs-2-radio-room-17-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "case-board",
+          "pos": [283.11, 4.2, 392.4],
+          "id": "customs-2-case-room-18-in-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [285.7, 4.2, 393.75],
+          "id": "customs-2-case-room-18-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [285.7, 4.2, 393.02],
+          "id": "customs-2-case-room-18-in-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [287.58, 4.2, 390.95],
+          "id": "customs-2-case-room-18-in-4",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [287.58, 4.2, 391.55],
+          "id": "customs-2-case-room-18-in-5",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "executive-desk",
+          "pos": [290.9, 4.2, 409.76],
+          "id": "customs-2-director-19-in-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "armchair",
+          "pos": [290.85, 4.2, 411.27],
+          "id": "customs-2-director-19-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "bookcase-tall",
+          "pos": [288.35, 4.2, 407.45],
+          "id": "customs-2-director-19-in-3",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "archive-reading-table",
+          "pos": [292.9, 4.2, 406.95],
+          "id": "customs-2-director-19-in-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [292.9, 4.2, 406.16],
+          "id": "customs-2-director-19-in-5"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [292.9, 4.2, 407.74],
+          "id": "customs-2-director-19-in-6",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-shelving",
+          "pos": [297.64, 4.2, 406.08],
+          "id": "customs-2-strongroom-20-in-1",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "dorm-shelving",
+          "pos": [297.64, 4.2, 407.63],
+          "id": "customs-2-strongroom-20-in-2",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [300.85, 4.2, 401.65],
+          "id": "customs-2-bridge-21-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "stock-crate",
+          "pos": [304.6, 4.2, 403.3],
+          "id": "customs-2-bridge-21-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "corridor-barricade",
+          "pos": [309.22, 4.2, 401.96],
+          "id": "customs-2-bridge-21-in-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "conference-table-long",
+          "pos": [319.6, 4.2, 400.59],
+          "id": "customs-2-conference-room-28-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [317.5, 4.2, 399.64],
+          "id": "customs-2-conference-room-28-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [318.9, 4.2, 399.65],
+          "id": "customs-2-conference-room-28-in-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [320.3, 4.2, 399.66],
+          "id": "customs-2-conference-room-28-in-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [321.7, 4.2, 399.66],
+          "id": "customs-2-conference-room-28-in-5"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [317.5, 4.2, 401.56],
+          "id": "customs-2-conference-room-28-in-6",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [318.9, 4.2, 401.55],
+          "id": "customs-2-conference-room-28-in-7",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [320.3, 4.2, 401.55],
+          "id": "customs-2-conference-room-28-in-8",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [321.7, 4.2, 401.54],
+          "id": "customs-2-conference-room-28-in-9",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "wall-screen",
+          "pos": [323.7, 4.2, 402],
+          "id": "customs-2-conference-room-28-in-10",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "rubble-heap",
+          "pos": [315.54, 4.2, 402.12],
+          "id": "customs-2-conference-room-28-in-11",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [316.28, 4.2, 393.54],
+          "id": "customs-2-file-room-29-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [317.63, 4.2, 393.54],
+          "id": "customs-2-file-room-29-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [318.98, 4.2, 393.54],
+          "id": "customs-2-file-room-29-in-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [320.33, 4.2, 393.54],
+          "id": "customs-2-file-room-29-in-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [318.63, 4.2, 395.35],
+          "id": "customs-2-file-room-29-in-5",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [319.9, 4.2, 395.35],
+          "id": "customs-2-file-room-29-in-6",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "file-shelf",
+          "pos": [321.17, 4.2, 395.35],
+          "id": "customs-2-file-room-29-in-7",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [323.38, 4.2, 394.25],
+          "id": "customs-2-file-room-29-in-8",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [323.38, 4.2, 394.85],
+          "id": "customs-2-file-room-29-in-9",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "scanner-console",
+          "pos": [328.8, 4.2, 394.15],
+          "id": "customs-2-scanner-control-30-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "rubble-heap",
+          "pos": [334.43, 4.2, 394.15],
+          "id": "customs-2-scanner-control-30-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [328.8, 4.2, 400.65],
+          "id": "customs-2-scan-review-31-in-1"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [328.8, 4.2, 401.38],
+          "id": "customs-2-scan-review-31-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [332.3, 4.2, 400.65],
+          "id": "customs-2-scan-review-31-in-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [332.3, 4.2, 401.38],
+          "id": "customs-2-scan-review-31-in-4",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "light-table",
+          "pos": [333.6, 4.2, 403],
+          "id": "customs-2-scan-review-31-in-5",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [335.18, 4.2, 399.35],
+          "id": "customs-2-scan-review-31-in-6",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "case-board",
+          "pos": [314.51, 4.2, 409.3],
+          "id": "customs-2-intelligence-32-in-1",
+          "yaw": 90
+        },
+        {
+          "type": "prefab",
+          "prefab": "ops-table",
+          "pos": [317.35, 4.2, 409.8],
+          "id": "customs-2-intelligence-32-in-2",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [320.84, 4.2, 407.82],
+          "id": "customs-2-intelligence-32-in-3",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [320.84, 4.2, 407.1],
+          "id": "customs-2-intelligence-32-in-4"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [320.84, 4.2, 408.58],
+          "id": "customs-2-intelligence-32-in-5"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [320.84, 4.2, 409.3],
+          "id": "customs-2-intelligence-32-in-6",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [322.36, 4.2, 407.82],
+          "id": "customs-2-intelligence-32-in-7",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [322.36, 4.2, 407.1],
+          "id": "customs-2-intelligence-32-in-8"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [322.36, 4.2, 408.58],
+          "id": "customs-2-intelligence-32-in-9"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [322.36, 4.2, 409.3],
+          "id": "customs-2-intelligence-32-in-10",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [321.6, 4.2, 410.25],
+          "id": "customs-2-intelligence-32-in-11",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [321.6, 4.2, 409.52],
+          "id": "customs-2-intelligence-32-in-12"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [325.84, 4.2, 409.32],
+          "id": "customs-2-analysts-33-in-1",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [325.84, 4.2, 408.6],
+          "id": "customs-2-analysts-33-in-2"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [325.84, 4.2, 410.08],
+          "id": "customs-2-analysts-33-in-3"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [325.84, 4.2, 410.8],
+          "id": "customs-2-analysts-33-in-4",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [327.36, 4.2, 409.32],
+          "id": "customs-2-analysts-33-in-5",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [327.36, 4.2, 408.6],
+          "id": "customs-2-analysts-33-in-6"
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [327.36, 4.2, 410.08],
+          "id": "customs-2-analysts-33-in-7"
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [327.36, 4.2, 410.8],
+          "id": "customs-2-analysts-33-in-8",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "metal-desk",
+          "pos": [330.3, 4.2, 409.75],
+          "id": "customs-2-analysts-33-in-9",
+          "yaw": 180
+        },
+        {
+          "type": "prefab",
+          "prefab": "office-chair",
+          "pos": [330.3, 4.2, 409.02],
+          "id": "customs-2-analysts-33-in-10"
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [332.58, 4.2, 407.05],
+          "id": "customs-2-analysts-33-in-11",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "filing-cabinet",
+          "pos": [332.58, 4.2, 407.65],
+          "id": "customs-2-analysts-33-in-12",
+          "yaw": 270
+        },
+        {
+          "type": "prefab",
+          "prefab": "roller-door-stuck",
+          "pos": [312, 0, 407.6],
+          "id": "customs-roller-door",
+          "yaw": 90
         }
       ]
     },
@@ -130678,16 +133752,6 @@
         },
         {
           "type": "mapLabel",
-          "pos": [282, 0, 392],
-          "text": "Customs house 36x20, 3 fl"
-        },
-        {
-          "type": "mapLabel",
-          "pos": [321, 0, 421],
-          "text": "Inspection shed 34x22 (cage)"
-        },
-        {
-          "type": "mapLabel",
           "pos": [42, 0, 299],
           "text": "Cable station 12x10"
         },
@@ -130742,10 +133806,11 @@
     "groups": {
       "spawns": "3a5aa9adff2c",
       "shore": "3f883aad9ed4",
-      "paving": "f6c462abbcec",
-      "buildings": "d6e3abc792f0",
-      "dorms-block-2": "9707bfacb63a",
-      "dorms-block-1": "e928695b8150",
+      "paving": "7cc36587bbd4",
+      "buildings": "339fce4c97a4",
+      "dorms-block-2": "ea8da9f43d32",
+      "dorms-block-1": "2a40d1fc097d",
+      "customs": "e2d63c209370",
       "props": "a1b30788409a",
       "woods/trees": "482d579607f3",
       "woods/undergrowth": "ecaa2afa914d",
@@ -130759,7 +133824,7 @@
       "tunnels": "9000df887bc7",
       "bridges": "aada0a09e310",
       "lock-gates": "ae0ad41c553f",
-      "map-labels": "d61bd93705a0"
+      "map-labels": "6476c7449686"
     }
   }
 }

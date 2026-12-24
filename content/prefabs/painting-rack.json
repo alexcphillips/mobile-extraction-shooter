@@ -1,0 +1,116 @@
+{
+  "formatVersion": 3,
+  "id": "painting-rack",
+  "name": "Painting rack, standing",
+  "tags": ["office", "store"],
+  "colors": {
+    "steel-dark": "#55595c",
+    "wood": "#7b6248",
+    "wood-pale": "#a48c69",
+    "paper": "#cfc9b8"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [2.46, 0.12, 0.6],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2, 0],
+      "size": [2.46, 0.06, 0.6],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-1.2, 0.12, 0],
+      "size": [0.06, 1.88, 0.6],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-0.4, 0.12, 0],
+      "size": [0.06, 1.88, 0.6],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [0.4, 0.12, 0],
+      "size": [0.06, 1.88, 0.6],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 0.12, 0],
+      "size": [0.06, 1.88, 0.6],
+      "color": "steel-dark"
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0.12, -0.015],
+      "size": [0.07, 1.5, 0.51],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.88, 0.12, -0.015],
+      "size": [0.07, 1.2, 0.51],
+      "color": "wood-pale"
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 0.12, -0.015],
+      "size": [0.07, 1.65, 0.51],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [-0.55, 0.12, -0.015],
+      "size": [0.07, 1.35, 0.51],
+      "color": "paper"
+    },
+    {
+      "type": "box",
+      "pos": [-0.24, 0.12, -0.015],
+      "size": [0.07, 1.7, 0.51],
+      "color": "wood-pale"
+    },
+    {
+      "type": "box",
+      "pos": [-0.02, 0.12, -0.015],
+      "size": [0.07, 1.25, 0.51],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.2, 0.12, -0.015],
+      "size": [0.07, 1.5, 0.51],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 0.12, -0.015],
+      "size": [0.07, 1.1, 0.51],
+      "color": "paper"
+    },
+    {
+      "type": "box",
+      "pos": [0.74, 0.12, -0.015],
+      "size": [0.07, 1.62, 0.51],
+      "color": "wood"
+    },
+    {
+      "type": "box",
+      "pos": [0.92, 0.12, -0.015],
+      "size": [0.07, 1.4, 0.51],
+      "color": "wood-pale"
+    },
+    {
+      "type": "box",
+      "pos": [1.08, 0.12, -0.015],
+      "size": [0.07, 1.7, 0.51],
+      "color": "wood"
+    }
+  ]
+}

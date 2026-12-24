@@ -1,0 +1,77 @@
+{
+  "formatVersion": 3,
+  "id": "cooling-unit",
+  "name": "Cold store cooling unit",
+  "tags": ["industrial", "wall"],
+  "colors": {
+    "steel": "#8d9296",
+    "steel-dark": "#55595c",
+    "dark": "#2f3234",
+    "white": "#c9cdca"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 2.55, 0.21],
+      "size": [1.5, 0.5, 0.42],
+      "color": "white",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 2.58, 0.428],
+      "size": [0.54, 0.44, 0.015],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 2.79, 0.44],
+      "size": [0.54, 0.02, 0.01],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.38, 2.58, 0.44],
+      "size": [0.02, 0.44, 0.009],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 2.58, 0.428],
+      "size": [0.54, 0.44, 0.015],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 2.79, 0.44],
+      "size": [0.54, 0.02, 0.01],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.38, 2.58, 0.44],
+      "size": [0.02, 0.44, 0.009],
+      "color": "steel",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.63, 2.3, 0.09],
+      "size": [0.06, 0.25, 0.06],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.5, 0.225],
+      "size": [1.4, 0.05, 0.35],
+      "color": "steel",
+      "collide": false
+    }
+  ]
+}

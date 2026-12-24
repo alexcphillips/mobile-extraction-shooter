@@ -1,0 +1,138 @@
+{
+  "formatVersion": 3,
+  "id": "case-board",
+  "name": "Case board",
+  "tags": ["office", "wall"],
+  "colors": {
+    "wood": "#7b6248",
+    "paper": "#cfc9b8",
+    "cork": "#97805f",
+    "red": "#8a4038",
+    "blue": "#53677a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.9, 0.015],
+      "size": [2.4, 1.2, 0.03],
+      "color": "cork",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.86, 0.023],
+      "size": [2.48, 0.04, 0.045],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.1, 0.023],
+      "size": [2.48, 0.04, 0.045],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.22, 0.9, 0.023],
+      "size": [0.04, 1.2, 0.045],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.22, 0.9, 0.023],
+      "size": [0.04, 1.2, 0.045],
+      "color": "wood",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 1.6, 0.034],
+      "size": [0.3, 0.34, 0.007],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.5, 1.68, 0.034],
+      "size": [0.24, 0.3, 0.007],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.02, 1.42, 0.034],
+      "size": [0.5, 0.52, 0.007],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.55, 1.7, 0.034],
+      "size": [0.26, 0.28, 0.007],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 1.55, 0.034],
+      "size": [0.26, 0.4, 0.007],
+      "color": "blue",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 1.04, 0.034],
+      "size": [0.28, 0.36, 0.007],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.5, 1.02, 0.034],
+      "size": [0.34, 0.26, 0.007],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.96, 1.04, 0.034],
+      "size": [0.22, 0.3, 0.007],
+      "color": "paper",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.72, 1.72, 0.041],
+      "size": [0.52, 0.012, 0.006],
+      "color": "red",
+      "collide": false,
+      "roll": 8
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 1.72, 0.041],
+      "size": [0.6, 0.012, 0.006],
+      "color": "red",
+      "collide": false,
+      "roll": 18
+    },
+    {
+      "type": "box",
+      "pos": [-0.45, 1.36, 0.041],
+      "size": [0.7, 0.012, 0.006],
+      "color": "red",
+      "collide": false,
+      "roll": 32
+    },
+    {
+      "type": "box",
+      "pos": [0.28, 1.3, 0.041],
+      "size": [0.55, 0.012, 0.006],
+      "color": "red",
+      "collide": false,
+      "roll": -34
+    }
+  ]
+}

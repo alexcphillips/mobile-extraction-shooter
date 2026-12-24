@@ -1,0 +1,107 @@
+{
+  "formatVersion": 3,
+  "id": "cold-shelf",
+  "name": "Cold store shelf, wire",
+  "tags": ["medical", "industrial"],
+  "colors": {
+    "steel": "#8d9296",
+    "steel-dark": "#55595c",
+    "white": "#c9cdca",
+    "blue": "#53677a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.95, 0, -0.24],
+      "size": [0.04, 1.95, 0.04],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.95, 0, 0.24],
+      "size": [0.04, 1.95, 0.04],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0, -0.24],
+      "size": [0.04, 1.95, 0.04],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0.95, 0, 0.24],
+      "size": [0.04, 1.95, 0.04],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.25, 0],
+      "size": [1.94, 0.03, 0.52],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.8, 0],
+      "size": [1.94, 0.03, 0.52],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.35, 0],
+      "size": [1.94, 0.03, 0.52],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.9, 0],
+      "size": [1.94, 0.03, 0.52],
+      "color": "steel"
+    },
+    {
+      "type": "box",
+      "pos": [-0.49, 0.28, -0.01],
+      "size": [0.78, 0.38, 0.42],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [0.43, 0.28, -0.01],
+      "size": [0.86, 0.34, 0.42],
+      "color": "blue"
+    },
+    {
+      "type": "box",
+      "pos": [-0.33, 0.83, -0.01],
+      "size": [1.06, 0.37, 0.42],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [0.17, 1.38, -0.01],
+      "size": [1.34, 0.36, 0.42],
+      "color": "white"
+    },
+    {
+      "type": "box",
+      "pos": [-0.49, 0.62, 0.205],
+      "size": [0.66, 0.02, 0.01],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.33, 1.14, 0.205],
+      "size": [0.94, 0.02, 0.01],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.17, 1.68, 0.205],
+      "size": [1.22, 0.02, 0.01],
+      "color": "steel-dark",
+      "collide": false
+    }
+  ]
+}

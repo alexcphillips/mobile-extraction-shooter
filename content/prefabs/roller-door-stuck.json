@@ -1,0 +1,82 @@
+{
+  "formatVersion": 3,
+  "id": "roller-door-stuck",
+  "name": "Roller door, stuck part open",
+  "tags": ["industrial", "structure"],
+  "colors": {
+    "steel-dark": "#55595c",
+    "paint": "#a9aaa4",
+    "paint-dark": "#7f827e"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 2.1, 0],
+      "size": [3.58, 1.08, 0.08],
+      "color": "paint"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.24, 0],
+      "size": [3.52, 0.04, 0.11],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.41, 0],
+      "size": [3.52, 0.04, 0.11],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.58, 0],
+      "size": [3.52, 0.04, 0.11],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.75, 0],
+      "size": [3.52, 0.04, 0.11],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.92, 0],
+      "size": [3.52, 0.04, 0.11],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 3.09, 0],
+      "size": [3.52, 0.04, 0.11],
+      "color": "paint-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.06, 0],
+      "size": [3.58, 0.1, 0.12],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.75, 0, 0],
+      "size": [0.09, 3.2, 0.14],
+      "color": "steel-dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.75, 0, 0],
+      "size": [0.09, 3.2, 0.14],
+      "color": "steel-dark",
+      "collide": false
+    }
+  ]
+}

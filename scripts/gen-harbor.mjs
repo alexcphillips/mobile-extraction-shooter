@@ -18,6 +18,8 @@ import { floorAt, layClutter, layEdge, layTrees, layUnder } from './mapkit/tree-
 import { DORM_BLOCKS, dormBlock, dormFootprints, dormRoofTop } from './harbor-dorms.mjs';
 import { dormsExterior } from './harbor-dorms-exterior.mjs';
 import { dormsInterior } from './harbor-dorms-interior.mjs';
+import { CUSTOMS_RECTS, customsBones } from './harbor-customs.mjs';
+import { customsInterior } from './harbor-customs-interior.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -216,8 +218,8 @@ function pave(target, inside, tag) {
           }
         }
     }
-  // cut back to the Dorms' outside walls: the 2 m cells otherwise run up to a meter into their ground floors
-  const pieces = mergeCells(paved).flatMap(([i0, i1, j0, j1]) => DORM_RECTS.reduce((left, cut) => left.flatMap((r) => less(r, cut)), [[i0 * cell, j0 * cell, i1 * cell, j1 * cell]]));
+  // cut back to the buildings' outside walls: the 2 m cells otherwise run up to a meter into their ground floors
+  const pieces = mergeCells(paved).flatMap(([i0, i1, j0, j1]) => BUILT_RECTS.reduce((left, cut) => left.flatMap((r) => less(r, cut)), [[i0 * cell, j0 * cell, i1 * cell, j1 * cell]]));
   return pieces.map(([x0, z0, x1, z1], k) => box(x0, z0, x1, z1, target, target + 0.12, C.concrete, { id: `paving-${tag ? tag + '-' : ''}${k + 1}` }));
 }
 /** `r` less the rect `c`: up to four rects (all [x0, z0, x1, z1]). */
@@ -240,6 +242,8 @@ const DORM_RECTS = (P.dorms ?? []).flatMap(({ block, at: [ax, az], yaw = 0 }) =>
     return [Math.min(pts[0][0], pts[1][0]) - 0.1, Math.min(pts[0][1], pts[1][1]) - 0.1, Math.max(pts[0][0], pts[1][0]) + 0.1, Math.max(pts[0][1], pts[1][1]) + 0.1].map(r2);
   }),
 );
+/** Every finished building's outline: the paving stops at them. */
+const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : [])];
 
 /**
  * A rail tunnel under the ground between two square-ended cuttings, along x on the terrain's
@@ -782,6 +786,8 @@ const map = {
       const outside = dormsExterior(b, bones, { rects: dormFootprints(b), top: dormRoofTop(b), pave: 0.12 });
       return group(`Dorms block ${block}`, [...bones, ...outside, ...dormsInterior(b)], { pos: [x, r2(groundAt(x, z)), z], ...(yaw && { yaw }) });
     }),
+    // Customs, drawn in the map's own coordinates: only its height is the ground's
+    ...(P.customs ? [group('Customs', [...customsBones(), ...customsInterior()], { pos: [0, r2(groundAt(...P.customs.at)), 0] })] : []),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
       // on a site's paved pad a prop stands on the paving, otherwise on the ground

@@ -116,6 +116,8 @@ export default terrainPlan({
   // The Dorms' two blocks (scripts/harbor-dorms-plan.mjs): where each plan's corner (0, 0) stands, and its turn.
   // Placed by the user in the editor: both turned 180°, the fronts facing each other across the yard between
   dorms: [{ block: '2', at: [97.5, 428.5], yaw: 180 }, { block: '1', at: [100.5, 391], yaw: 180 }],
+  // Customs (scripts/harbor-customs-plan.mjs) is drawn in map coordinates: `at` is where its ground height is read.
+  customs: { at: [280, 400] },
   props: [],
   buildings: [
     { id: 'coast-guard-ops', tag: 'CG operations 28x16, 2 fl', n: 'M1', kind: 'draw', rect: [72, 52, 100, 68], h: 7.5, name: 'Coast guard operations: 28x16, 2 floors (radar and radio room, watch office)' },
@@ -129,8 +131,9 @@ export default terrainPlan({
     { id: 'berth-containers-a', tag: 'Containers', n: 'M4', kind: 'small', rect: [512, 296, 536, 304], h: 5.2, name: 'Container stack' },
     { id: 'berth-containers-b', tag: 'Containers', n: 'M4', kind: 'small', rect: [512, 322, 530, 330], h: 2.6, name: 'Container stack' },
     { id: 'berth-office', tag: 'Berth office 10x8', n: 'M4', kind: 'small', rect: [540, 392, 550, 400], h: 4, name: 'Berth office: 10x8' },
-    { id: 'customs-house', tag: 'Customs house 36x20, 3 fl', n: 'M5', kind: 'draw', rect: [264, 382, 300, 402], h: 10.5, name: 'Customs house: 36x20, 3 floors (director\'s office)' },
-    { id: 'customs-shed', tag: 'Inspection shed 34x22 (cage)', n: 'M5', kind: 'draw', rect: [304, 410, 338, 432], h: 8, name: 'Inspection and bonded shed: 34x22 (seizure cage), bridge to the house' },
+    // Customs is built (scripts/harbor-customs.mjs, from its plan); its outlines keep the woods off it
+    { id: 'customs-house', built: true, n: 'M5', rect: [262, 388, 298, 412] },
+    { id: 'customs-seizures', built: true, n: 'M5', rect: [312, 390.8, 338, 417.8] },
     // the Dorms are built (scripts/harbor-dorms.mjs, from `dorms` above); their outlines keep the
     // paving and the woods off them (the steel stairs outside stand on the paving)
     { id: 'dorm-2-west', built: true, n: 'M6', rect: [71.9, 416.1, 97.5, 428.5] },

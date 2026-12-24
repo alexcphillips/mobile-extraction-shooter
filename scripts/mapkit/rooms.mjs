@@ -3,6 +3,7 @@
 // out come wall nodes, one per straight run of edge, fitted so no two cut into each other.
 //
 //   roomWalls({ rooms, openings, inside, outside })  → wall, door and extra nodes
+//   planSegments({ xs, zs, spaceAt, yb, yt })       → walls worked out from a plan's spaces, for roomWalls' `segs`
 //   union(rects, holes, bottom, top, color)          → boxes covering rects less holes
 //
 // Rooms: { r: [x0, z0, x1, z1], yb, yt } (yb the floor its walls stand on, yt the ceiling
@@ -44,6 +45,34 @@ const minus = (spans, [a, b]) =>
   );
 
 const overlapsY = (p, q) => Math.min(p.yt, q.yt) - Math.max(p.yb, q.yb) > EPS;
+
+/**
+ * Wall segments for one floor of a plan whose halls are open floor (Harbor's Customs): every
+ * edge where `spaceAt(x, z)` changes, so halls sharing a space have no wall between them. `xs`
+ * and `zs` are the plan's grid lines. Pass the result to `roomWalls` as `segs`. A wall along x
+ * is split where one along z crosses it, so the two never cut into each other.
+ */
+export function planSegments({ xs, zs, spaceAt, yb, yt }) {
+  const sort = (v) => [...new Set(v.map(r3))].sort((a, b) => a - b);
+  const [gx, gz] = [sort(xs), sort(zs)];
+  const mid = (g, k) => (k < 0 ? g[0] - 1 : k >= g.length - 1 ? g.at(-1) + 1 : (g[k] + g[k + 1]) / 2);
+  const run = (axis, lines, along, at) =>
+    lines.flatMap((c, k) => {
+      const spans = [];
+      for (let i = 0; i < along.length - 1; i++) {
+        const t = mid(along, i);
+        if (at(mid(lines, k - 1), t) !== at(mid(lines, k), t)) spans.push([along[i], along[i + 1]]);
+      }
+      return merge(spans).map(([a, b]) => ({ axis, c, a, b, yb, yt }));
+    });
+  const alongZ = run('z', gx, gz, (x, z) => spaceAt(x, z));
+  const alongX = run('x', gz, gx, (z, x) => spaceAt(x, z)).flatMap((s) => {
+    const cuts = alongZ.filter((w) => w.c > s.a + EPS && w.c < s.b - EPS && w.a < s.c - EPS && w.b > s.c + EPS).map((w) => w.c);
+    const ends = [s.a, ...cuts, s.b];
+    return ends.slice(1).map((b, i) => ({ ...s, a: ends[i], b }));
+  });
+  return [...alongX, ...alongZ];
+}
 
 /** Wall segments {axis, c, a, b, yb, yt}: room edges merged per line and height. */
 function segments(rooms) {
@@ -126,8 +155,8 @@ export function roomWalls({
   thick = 0.2,
   floor,
   floorTop = FLOOR_TOP,
+  segs = segments(rooms),
 }) {
-  const segs = segments(rooms);
   const xs = segs.filter((s) => s.axis === 'x');
   const zs = segs.filter((s) => s.axis === 'z');
   const nodes = [];
@@ -189,6 +218,7 @@ export function roomWalls({
         bottom: r2(o.y - s.yb),
         top: r2(o.y - s.yb + o.h),
         ...(o.glass ? { glass: o.glass } : {}),
+        ...(o.bulletproof ? { bulletproof: true } : {}),
       })),
     };
   }

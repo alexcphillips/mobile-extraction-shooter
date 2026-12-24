@@ -99,7 +99,7 @@ export const FLOORS = [
       },
       {
         name: 'Inspection', why: 'goods brought in by the south and yard doors, opened on the tables', loot: 'smuggler-bag', rect: [289, 401.5, 298, 412], kind: 'room', label: [293.5, 404.4],
-        things: [T('x-ray', 296.4, 402.2, 297.9, 404.2, true), T('exam table', 290.8, 406.6, 293.2, 407.8), T('exam table', 294.4, 406.6, 296.8, 407.8), T('crates', 296.2, 410.2, 297.9, 411.9, true), T('evidence shelves', 290.5, 411.45, 294.5, 411.95, true)],
+        things: [T('x-ray', 296.4, 402.2, 297.9, 404.2, true), T('exam table', 290.8, 406.6, 293.2, 407.8), T('exam table', 294.4, 406.6, 296.8, 407.8), T('crates', 295.7, 410.7, 297.9, 411.9, true), T('evidence shelves', 290.5, 411.45, 294.5, 411.95, true)],
       },
       { name: 'Stairwell', why: '', loot: '', rect: [293, 388, 298, 393], kind: 'stairwell', things: [], stairs: [[293.2, 388.2, 297.8, 392.8, 'U north']] },
       // the yard's north end is closed off from the road by a solid impound fence (sheeted, above eye
@@ -146,7 +146,7 @@ export const FLOORS = [
           T('cataloging table', 335.6, 391.8, 336.8, 393.6), T('rubble', 336, 397, 337.4, 398.4),
         ],
         // the collapsed slab from scanner control comes down here: its high end at the west, its foot at the east
-        ramps: [[327.8, 396.2, 335.2, 398.6, 'collapsed floor, up west']],
+        ramps: [[327.8, 396.05, 335.2, 398.45, 'collapsed floor, up west']],
       },
       H('hall to the north door', [325, 390.8, 327.4, 399.4]),
       H('cross hall to the east door', [312, 399.4, 338, 401.8]),
@@ -259,7 +259,7 @@ export const FLOORS = [
         name: 'Drug lab', why: 'the testing lab for seized narcotics: bench rows, fume hoods, the cold store in its corner; a wide window into the atrium; the way round the atrium\'s south side', loot: 'lab-kit',
         rect: [272, 402, 288, 412], kind: 'room', label: [280, 403.6], minus: [[282, 407, 288, 412]],
         things: [
-          T('lab bench', 274, 406.4, 279, 407.3), T('lab bench', 274, 409, 279, 409.9), T('lab bench', 282.6, 406.1, 287, 406.95),
+          T('lab bench', 274, 406.4, 279, 407.3), T('lab bench', 274, 409, 279, 409.9), T('lab bench', 282.8, 406.05, 287.7, 406.9),
           T('fume hood', 274, 411.2, 275.6, 411.95, true), T('fume hood', 276.2, 411.2, 277.8, 411.95, true),
           T('chemical shelving', 278.4, 411.45, 281.4, 411.95, true),
         ],
@@ -275,7 +275,7 @@ export const FLOORS = [
         rect: [262, 388, 267, 392], kind: 'room',
         things: [
           T('shelving', 262.6, 388.1, 265.7, 388.6, true),
-          T('tool chest', 262.1, 390.6, 262.8, 391.6), T('workbench', 266.2, 388.7, 266.9, 390.5),
+          T('tool chest', 262.1, 390.6, 262.8, 391.6), T('workbench', 266, 388.1, 266.9, 390.5),
         ],
       },
       {
@@ -292,8 +292,8 @@ export const FLOORS = [
         name: 'Director', why: 'the corner office, no windows: desk, meeting table; the strongroom door behind it', loot: 'executive-desk',
         rect: [288, 405, 294, 412], kind: 'room', walls: { s: 'no window' },
         things: [
-          T('desk', 290.2, 409.6, 292.6, 410.7), T('armchair', 291, 410.9, 291.8, 411.7), T('bookcase', 288.1, 409, 288.5, 411.5, true),
-          T('meeting table', 289.4, 406.3, 291.2, 407.5),
+          T('desk', 289.3, 409.1, 292.5, 410.4), T('armchair', 290.4, 410.9, 291.3, 411.7), T('bookcase', 288.1, 405.9, 288.6, 409, true),
+          T('meeting table', 292, 406.4, 293.8, 407.5),
         ],
       },
       {
@@ -305,7 +305,7 @@ export const FLOORS = [
         ],
       },
       { name: 'Bridge', why: 'enclosed, glazed both sides; cover staggered', loot: '', rect: BRIDGE, kind: 'bridge', walls: { n: 'glass', s: 'glass' },
-        things: [T('crates', 300, 401.1, 301.7, 402.2), T('fallen shelving', 304, 403.4, 305.8, 403.9), T('barricade', 308.5, 401.1, 310.1, 402)] },
+        things: [T('crates', 300, 401.1, 301.7, 402.2), T('crates', 304, 402.8, 305.2, 403.8), T('barricade', 308.5, 401.1, 310.1, 402)] },
       {
         name: 'Lobby roof', why: 'flat, walkable, a parapet round it; out through intelligence\'s and the analysts\' windows (players only)', loot: '',
         rect: [312, 412.8, 338, 417.8], kind: 'roof', things: [],
@@ -342,7 +342,7 @@ export const FLOORS = [
           T('console', 327.5, 393.7, 330.1, 394.6),
           T('rubble', 333.8, 393.7, 335.1, 394.6),
         ],
-        ramps: [[327.8, 396.2, 335.2, 398.6, 'collapsed floor, down east']],
+        ramps: [[327.8, 396.05, 335.2, 398.45, 'collapsed floor, down east']],
       },
       {
         name: 'Scan review', why: 'desks where the scans are read, the light table', loot: 'office-desk',

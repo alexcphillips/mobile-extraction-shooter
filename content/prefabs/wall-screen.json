@@ -1,0 +1,26 @@
+{
+  "formatVersion": 3,
+  "id": "wall-screen",
+  "name": "Wall screen, wide",
+  "tags": ["office", "electronics", "wall"],
+  "colors": {
+    "dark": "#2f3234",
+    "screen": "#2c3a40"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.95, 0.035],
+      "size": [2.6, 1.45, 0.07],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1, 0.074],
+      "size": [2.5, 1.35, 0.008],
+      "color": "screen",
+      "collide": false
+    }
+  ]
+}
