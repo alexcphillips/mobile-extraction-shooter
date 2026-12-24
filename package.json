@@ -18,6 +18,7 @@
     "deploy": "npm run build && npm run deploy -w @mes/server",
     "deploy:raid": "npm run deploy -w @mes/raid",
     "deploy:all": "npm run deploy:raid && npm run deploy",
+    "deploy:tasks": "npm run deploy -w @mes/tasks",
     "wipe": "node scripts/wipe-accounts.mjs",
     "typecheck": "npm run typecheck --workspaces",
     "lint": "eslint .",

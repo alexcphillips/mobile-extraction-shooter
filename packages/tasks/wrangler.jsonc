@@ -1,0 +1,23 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // The task board away from the Mac (scripts/tasks-board.mjs is the same page at home):
+  // it holds what the phone asks for until the Mac next syncs, and the Mac's last picture
+  // of the queue. It is not part of the game: no shared code, no game accounts, and it is
+  // deployed on its own (`npm run deploy:tasks`), never with deploy:all.
+  //
+  // It signs its callers in itself (src/auth.ts): the owner by a passkey added with a
+  // one-time setup code from the Mac, the Mac by the SYNC_KEY secret. Until both exist it
+  // lets nobody in. `node scripts/tasks-board.mjs --cloud-setup` deploys it and sets the key.
+  "name": "mes-tasks",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "durable_objects": {
+    "bindings": [{ "name": "QUEUE", "class_name": "TaskQueue" }],
+  },
+  // SQLite-backed: the only kind the free plan has.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TaskQueue"] }],
+  "observability": { "enabled": true },
+}

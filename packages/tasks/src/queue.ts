@@ -1,0 +1,162 @@
+// What the phone may ask for, and how the board looks before the Mac has done it. The Mac
+// owns the task files: the Worker only holds the Mac's last picture of them (a snapshot)
+// and the requests made since (ops), and shows the picture with those requests laid over
+// it, marked as waiting.
+
+export const STATES = ['backlog', 'todo', 'wip', 'blocked', 'done'] as const;
+
+export interface Card {
+  file: string;
+  slug: string;
+  state: string;
+  body: string;
+  /** Asked for from the phone, not yet done on the Mac. */
+  pending?: boolean;
+  [key: string]: unknown;
+}
+
+export interface Snapshot {
+  states: Record<string, Card[]>;
+  events: unknown[];
+  runner: { running: boolean; here: boolean; log: string[]; held: boolean; requested?: string | null };
+  usage: unknown;
+}
+
+export type OpType = 'create' | 'move' | 'save' | 'answer' | 'run' | 'stop';
+
+export interface Op {
+  id: string;
+  at: number;
+  type: OpType;
+  args: Record<string, unknown>;
+}
+
+export const EMPTY: Snapshot = {
+  states: { backlog: [], todo: [], wip: [], blocked: [], done: [] },
+  events: [],
+  runner: { running: false, here: false, log: [], held: false },
+  usage: null,
+};
+
+const FILE = /^[^/\\]{1,120}\.(md|txt)$/;
+const str = (v: unknown, max: number): v is string => typeof v === 'string' && v.length <= max;
+
+/**
+ * A request's arguments cut down to the fields its kind takes, or why it is refused. The
+ * Mac's board checks each again when it applies it (scripts/tasks-board.mjs): this keeps
+ * junk out of the queue.
+ */
+export function cleanOp(type: string, a: Record<string, unknown>): { args: Record<string, unknown> } | { error: string } {
+  switch (type) {
+    case 'create':
+      if (!str(a.text, 50_000) || !a.text.trim()) return { error: 'the task is empty or too long' };
+      if (a.state !== 'todo' && a.state !== 'backlog') return { error: 'a new task goes to todo or backlog' };
+      return { args: { text: a.text, title: str(a.title, 120) ? a.title : '', state: a.state } };
+    case 'move':
+      if (!str(a.file, 130) || !FILE.test(a.file)) return { error: 'no such task' };
+      if (!['backlog', 'todo', 'blocked', 'done'].includes(a.from as string)) return { error: 'a task being worked moves when its run ends' };
+      if (!['backlog', 'todo', 'done'].includes(a.to as string)) return { error: 'a task cannot be moved there by hand' };
+      return { args: { file: a.file, from: a.from, to: a.to } };
+    case 'save':
+      if (!str(a.file, 130) || !FILE.test(a.file)) return { error: 'no such task' };
+      if (!['backlog', 'todo', 'blocked', 'done'].includes(a.state as string)) return { error: 'a task being worked cannot be edited' };
+      if (!str(a.body, 100_000)) return { error: 'the text is too long' };
+      return { args: { file: a.file, state: a.state, body: a.body } };
+    case 'answer': {
+      if (!str(a.file, 130) || !FILE.test(a.file)) return { error: 'no such task' };
+      const answers = Array.isArray(a.answers) ? a.answers : [];
+      if (answers.length > 30 || !answers.every((x) => str(x, 10_000))) return { error: 'the answers are too long' };
+      return { args: { file: a.file, answers } };
+    }
+    case 'run':
+      return { args: { once: a.once === true, force: a.force === true } };
+    case 'stop':
+      return { args: {} };
+    default:
+      return { error: 'not found' };
+  }
+}
+
+// The two below repeat scripts/tasks.mjs and scripts/tasks-board.mjs, for the preview only:
+// the Mac names the file and writes the answers itself when it applies the request.
+const slugOf = (name: string): string =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+function withAnswers(body: string, answers: string[]): string {
+  const at = body.lastIndexOf('## Blocked');
+  if (at < 0) return body;
+  let i = 0;
+  return (
+    body.slice(0, at) +
+    body.slice(at).replace(/^( {2}- Answer:).*$/gm, (line: string, head: string) => {
+      const a = (answers[i++] ?? '').replace(/\s*\n\s*/g, ' ').trim();
+      return a ? `${head} ${a}` : line;
+    })
+  );
+}
+
+/** A short line for the "waiting for the Mac" list. */
+export function labelOf(op: Op): string {
+  const name = String(op.args.file ?? '').replace(/\.(md|txt)$/, '');
+  switch (op.type) {
+    case 'create':
+      return `new task in ${String(op.args.state)}`;
+    case 'move':
+      return `${name} to ${String(op.args.to)}`;
+    case 'save':
+      return `edit ${name}`;
+    case 'answer':
+      return `answers for ${name}`;
+    case 'run':
+      return op.args.force ? 'run (past the usage line)' : op.args.once ? 'run one task' : 'run the queue';
+    case 'stop':
+      return 'stop the run';
+  }
+}
+
+/** The snapshot with the waiting requests laid over it. */
+export function withOps(snapshot: Snapshot, ops: Op[]): Snapshot {
+  const states: Record<string, Card[]> = {};
+  for (const s of STATES) states[s] = (snapshot.states[s] ?? []).map((c) => ({ ...c }));
+  const runner = { ...snapshot.runner, requested: null as string | null };
+  const take = (state: unknown, file: unknown): Card | undefined => {
+    const list = states[state as string];
+    const i = list?.findIndex((c) => c.file === file) ?? -1;
+    return i < 0 ? undefined : list!.splice(i, 1)[0];
+  };
+  for (const op of ops) {
+    const a = op.args;
+    if (op.type === 'create') {
+      const title = String(a.title ?? '').trim();
+      const text = String(a.text).trim();
+      const slug = slugOf(title || text.split(/\s+/).slice(0, 7).join(' ')).slice(0, 60) || 'task';
+      states[a.state as string]!.push({
+        file: `${slug}.md`,
+        slug,
+        state: a.state as string,
+        body: `${title ? `# ${title}\n\n` : ''}${text}\n`,
+        order: null,
+        branch: null,
+        changed: op.at,
+        trail: [],
+        waits: [],
+        pending: true,
+      });
+    } else if (op.type === 'move' || op.type === 'answer') {
+      const from = op.type === 'answer' ? 'blocked' : a.from;
+      const to = op.type === 'answer' ? 'todo' : (a.to as string);
+      const card = take(from, a.file);
+      if (!card) continue;
+      if (op.type === 'answer') card.body = withAnswers(card.body, a.answers as string[]);
+      states[to]!.push({ ...card, state: to, questions: [], waits: [], review: undefined, pending: true });
+    } else if (op.type === 'save') {
+      const card = states[a.state as string]?.find((c) => c.file === a.file);
+      if (card) Object.assign(card, { body: a.body, pending: true });
+    } else if (op.type === 'run') runner.requested = labelOf(op);
+    else if (op.type === 'stop') runner.requested = runner.running ? labelOf(op) : null;
+  }
+  return { ...snapshot, states, runner };
+}

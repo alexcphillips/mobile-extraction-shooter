@@ -169,3 +169,7 @@ packages/client/public/light/
 
 # macOS folder metadata
 .DS_Store
+
+# The task queue (scripts/tasks.mjs): task files, logs and the runner lock are personal
+tasks/*
+!tasks/README.md

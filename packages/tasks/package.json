@@ -1,0 +1,14 @@
+{
+  "name": "@mes/tasks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8799 --var SYNC_KEY:dev-key-for-this-machine-only-0123456789",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261026.1",
+    "wrangler": "^4.152.0"
+  }
+}
