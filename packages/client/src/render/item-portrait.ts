@@ -168,11 +168,11 @@ export function ownPortrait(what: 'knife' | 'vault'): string | null {
   const key = `own ${what}`;
   const hit = cache.get(key);
   if (hit) return hit;
-  // Side on and three-quarter, as a weapon and a box are drawn (viewOf).
+  // The knife side on, as a gun is; the vault from its door's side (+z).
   const url =
     what === 'knife'
       ? drawPortrait(modelShapes(KNIFE_MODEL), 'side', [1, 2])
-      : drawPortrait(modelShapes(VAULT_MODEL), 'angled', [2, 2]);
+      : drawPortrait(modelShapes(VAULT_MODEL), 'backLeft', [2, 2]);
   if (url) cache.set(key, url);
   return url;
 }
