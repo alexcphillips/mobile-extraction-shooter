@@ -188,7 +188,7 @@ describe('sealed faces (PF-6)', () => {
       gs.reduce((n, g) => n + g.getAttribute('position').count / 3, 0);
     const b = new Baker(new CollisionWorld(map.world), map.environment.light);
     const seal = new Sealer(new CollisionWorld(map.world));
-    const chunks = parts.chunks.map((g) => b.chunk(g, new Map(), seal));
+    const chunks = parts.chunks.map((g) => b.chunk(g, seal));
     const file = encodeBake(bakeKey(map, parts), chunks, bakeThings(b, parts));
     const sealedFaces = chunks.reduce(
       (n, c) =>

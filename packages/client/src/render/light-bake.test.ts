@@ -1,4 +1,4 @@
-import { CollisionWorld, type BoxDef } from '@mes/shared';
+import { CollisionWorld, type BoxDef, type GlassDef } from '@mes/shared';
 import type * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { loadMap } from '../content';
@@ -21,7 +21,7 @@ import { buildMap } from './map';
 import { DEFAULT_LIGHT } from './shade';
 
 /** A flat 40 m square of ground with the given boxes on it. */
-function world(boxes: BoxDef[]): CollisionWorld {
+function world(boxes: BoxDef[], glass: GlassDef[] = []): CollisionWorld {
   const cols = 20;
   return new CollisionWorld({
     terrain: {
@@ -35,6 +35,7 @@ function world(boxes: BoxDef[]): CollisionWorld {
     boxes,
     ramps: [],
     ladders: [],
+    glass,
   });
 }
 
@@ -70,12 +71,101 @@ describe('baked light (LT-2)', () => {
     expect(wallBase).toBeGreaterThan(roofed);
   });
 
+  it('a window lights the room behind it, most beside it, and not the street', () => {
+    // a roofed room 8 m square, a hole in its −z wall (away from the sun) 2 m wide
+    const room = [
+      box(0, 3.1, 0, 4.2, 0.1, 4.2),
+      box(0, 1.5, 4.1, 4.2, 1.5, 0.1),
+      box(4.1, 1.5, 0, 0.1, 1.5, 4.2),
+      box(-4.1, 1.5, 0, 0.1, 1.5, 4.2),
+      box(-2.6, 1.5, -4.1, 1.6, 1.5, 0.1),
+      box(2.6, 1.5, -4.1, 1.6, 1.5, 0.1),
+      box(0, 0.5, -4.1, 1, 0.5, 0.1),
+      box(0, 2.6, -4.1, 1, 0.4, 0.1),
+    ];
+    const pane = { x: 0, y: 1, z: -4.1, yaw: Math.PI, width: 2, height: 1.2, thickness: 0.05 };
+    const bare = new Baker(world(room), DEFAULT_LIGHT);
+    const glazed = new Baker(world(room, [pane]), DEFAULT_LIGHT);
+    const near = glazed.at(0, 0.03, -2.5, 0, 1, 0);
+    const far = glazed.at(0, 0.03, 3, 0, 1, 0);
+    expect(near).toBeGreaterThan(bare.at(0, 0.03, -2.5, 0, 1, 0) + 0.05);
+    expect(near).toBeGreaterThan(far + 0.05);
+    expect(far).toBeGreaterThanOrEqual(bare.at(0, 0.03, 3, 0, 1, 0));
+    expect(glazed.at(0, 0.03, -6, 0, 1, 0)).toBeCloseTo(bare.at(0, 0.03, -6, 0, 1, 0), 5);
+  });
+
+  it('a corner takes the light round it, the same for every face that shares it', () => {
+    // a roof over x < 1, and a 2 m square of floor half under it, as two triangles
+    const b = new Baker(world([box(-3, 3, 1, 4, 0.1, 6)]), DEFAULT_LIGHT);
+    const array = [0, 0, 0, 0, 0, 2, 2, 0, 2, 0, 0, 0, 2, 0, 2, 2, 0, 0];
+    const g = { getAttribute: () => ({ array }) } as unknown as THREE.BufferGeometry;
+    const { values, splits } = b.chunk(g);
+    expect(splits).toEqual([]);
+    // (0, 0) and (2, 2) are in both triangles
+    expect(values[0]).toBe(values[3]);
+    expect(values[2]).toBe(values[4]);
+    // under the roof is darker than out from under it, the shared corners between
+    expect(values[1]!).toBeLessThan(values[5]!);
+    expect(values[0]!).toBeGreaterThanOrEqual(values[1]!);
+    expect(values[0]!).toBeLessThanOrEqual(values[5]!);
+  });
+
+  it('a split face is cut from coarse cells down, and a cell left whole covers the same ground', () => {
+    const tri = [1, 0, 1, 1, 0, 19, 19, 0, 1];
+    const size = (pos: number[]): number => {
+      let sum = 0;
+      for (let t = 0; t < pos.length; t += 9)
+        sum +=
+          Math.abs(
+            (pos[t + 3]! - pos[t]!) * (pos[t + 8]! - pos[t + 2]!) -
+              (pos[t + 5]! - pos[t + 2]!) * (pos[t + 6]! - pos[t]!),
+          ) / 2;
+      return sum;
+    };
+    const cutBy = (cut?: () => boolean): number[] => {
+      const out: number[] = [];
+      gridPieces(tri, 0, (x, y, z) => out.push(x, y, z), cut);
+      return out;
+    };
+    const fine = cutBy();
+    expect(cutBy(() => true)).toEqual(fine);
+    const coarse = cutBy(() => false);
+    expect(coarse.length).toBeLessThan(fine.length / 4);
+    expect(size(coarse)).toBeCloseTo(162, 3);
+    expect(size(fine)).toBeCloseTo(162, 3);
+    // every other cell cut: the game cuts as the bake did, from the same bits
+    let i = 0;
+    const mixed = cutBy(() => i++ % 2 === 0);
+    expect(mixed.length).toBeGreaterThan(coarse.length);
+    expect(mixed.length).toBeLessThan(fine.length);
+    expect(size(mixed)).toBeCloseTo(162, 3);
+  });
+
+  it('evenly lit cells of a split face are joined back, and the cuts say which', () => {
+    // a floor 36 m across with a roof over one corner of it: uneven there, even elsewhere
+    const b = new Baker(world([box(-14, 3, -14, 4, 0.1, 4)]), DEFAULT_LIGHT);
+    const array = [-18, 0, -18, -18, 0, 18, 18, 0, -18];
+    const g = { getAttribute: () => ({ array }) } as unknown as THREE.BufferGeometry;
+    const bake = b.chunk(g);
+    expect(bake.splits[0]).toBe(0);
+    const fine = gridPieces(array, 0, null);
+    expect(bake.splits[1]!).toBeLessThan(fine * 0.75);
+    // the game's cut, from the file's cuts, is the bake's
+    const cut = splitFaces(array, null, bake.splits, 3, bake.cuts);
+    expect(cut!.pos.length / 3).toBe(bake.values.length);
+    // and without them the count is off, so the file is dropped
+    expect(splitFaces(array, null, bake.splits)).toBeNull();
+    // out in the open is lit, under the roof is not
+    expect(Math.max(...bake.values)).toBeGreaterThan(250);
+    expect(Math.min(...bake.values)).toBeLessThan(200);
+  });
+
   it('a bake applies to the map it was made from, and a changed map ignores it', () => {
     const map = loadMap('tutorial');
     const view = buildMap(map);
     const parts = bakeParts(view);
     const b = new Baker(new CollisionWorld(map.world), map.environment.light);
-    const chunks = parts.chunks.map((g) => b.chunk(g, new Map()));
+    const chunks = parts.chunks.map((g) => b.chunk(g));
     const file = encodeBake(bakeKey(map, parts), chunks, bakeThings(b, parts));
     expect(bakeFileKey(file)).toBe(bakeKey(map, parts));
 

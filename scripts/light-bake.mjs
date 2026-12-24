@@ -67,11 +67,10 @@ if (!isMainThread) {
   const baker = new lib.Baker(new lib.CollisionWorld(map.world), map.environment.light);
   // The sealed faces' test (PF-6): every door open.
   const seal = new lib.Sealer(new lib.CollisionWorld(map.world));
-  const seen = new Map();
   const out = [];
   for (let i = part; i < todo.length; i += of) {
     const k = todo[i];
-    out.push([k, baker.chunk(parts.chunks[k], seen, seal)]);
+    out.push([k, baker.chunk(parts.chunks[k], seal)]);
   }
   const things = part === 0 ? lib.bakeThings(baker, parts) : null;
   parentPort.postMessage({ chunks: out, things });

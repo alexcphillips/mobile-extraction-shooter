@@ -30,7 +30,7 @@ import { propColors, propColorsChanged } from './prop-cull';
  */
 
 /** Bumped when the bake's rules change, so every old file reads as stale. */
-export const BAKE_VERSION = 20;
+export const BAKE_VERSION = 23;
 const MAGIC = 0x3142544c; // 'LTB1'
 const HEAD = 20;
 
@@ -50,15 +50,31 @@ const DOOR_OFF = 0.2;
 const STEP_OUT = 0.1;
 const STEP_OUT_TRIES = 5;
 /**
- * And this share of the way in from its corner toward the face's middle, at most PULL_MAX
- * meters, so a corner sample tells about the face and not the wall it meets.
+ * A face's light is sampled over its inside, a point about every SAMPLE_STEP meters along its
+ * longest edge, at most SAMPLE_ROWS rows; each corner takes the mean of the points round it.
  */
-const PULL_SHARE = 0.3;
-const PULL_MAX = 1;
-/** A corner still buried is tried again this share of the way in (the first is PULL_SHARE). */
-const PULL_RETRY = [0, 0.6, 0.9];
-/** A face's three corner values while they're worked out. */
-const corner = [0, 0, 0];
+const SAMPLE_STEP = 1;
+const SAMPLE_ROWS = 4;
+/** A face with every point buried is tried again with this many rows. */
+const SAMPLE_RETRY = 3;
+/**
+ * Windows as lights: a pane lights what's within WINDOW_REACH meters of it on one side by the
+ * sky its other side sees, cut into cells about WINDOW_CELL meters across (at most
+ * WINDOW_COLS by WINDOW_ROWS), each lighting by the angle it fills. WINDOW_GAIN stands for
+ * the light a room's own walls bounce on; WINDOW_WRAP lets a pane light faces turned a
+ * little away from it, as that bounce would. A sky ray stopped further than WINDOW_FACING
+ * meters out met a front across the street, itself in daylight: it counts WINDOW_FACING_LIT.
+ */
+const WINDOW_REACH = 12;
+const WINDOW_CELL = 1;
+const WINDOW_COLS = 4;
+const WINDOW_ROWS = 3;
+const WINDOW_GAIN = 12;
+const WINDOW_WRAP = 0.3;
+const WINDOW_FACING = 10;
+const WINDOW_FACING_LIT = 0.5;
+/** A pane's numbers: its middle, its normal and width axis (flat), size, and light each way. */
+const PANE = 11;
 /**
  * A face with an edge longer than this (meters) is sampled over its inside: a grid of about
  * one every BIG_STEP meters along its longest edge, at most BIG_ROWS rows. Its corners are
@@ -78,11 +94,21 @@ const SPLIT_CELL = 2;
 const SPLIT_CELLS = 64;
 const SPLIT_CELL_MAX = 8;
 /**
+ * A split face's cells are joined back where one big piece draws the same: the grid is cut
+ * from MERGE_LEVELS doublings up, and a cell at any level is left whole when its own corners
+ * blended give the light at every corner under it within MERGE_SPAN (evenly lit, or an even
+ * ramp). A face lit unevenly anywhere was cut finely everywhere, and most of its pieces
+ * showed nothing a bigger one wouldn't.
+ */
+const MERGE_LEVELS = 2;
+const MERGE_SPAN = 3 / 255;
+
+/**
  * The most triangles a map's splits may add, all chunks together: a fixed count, not a share,
  * so a light map can spend it on its big streets and fronts. scripts/light-bake.mjs fails a
- * map over it. 600k (the user's call): Port's shading takes about 511k.
+ * map over it. 700k (the user's call): Calder's shading, windows and all, takes about 600k.
  */
-export const SPLIT_BUDGET = 600_000;
+export const SPLIT_BUDGET = 700_000;
 
 /**
  * Directions to the sky: a fixed spread over the upper half, even over it rather than dense
@@ -145,6 +171,11 @@ export interface ChunkBake {
   values: Uint8Array;
   /** Its sealed faces (PF-6), by the space they're shut in: none without a seal world. */
   sealed: SealedGroup[];
+  /**
+   * Which of the split faces' cells are cut further, a bit a cell in the order gridPieces
+   * meets them (low bit first); none: every cell, all the way down.
+   */
+  cuts?: Uint8Array;
 }
 
 // ---- sealed faces (PF-6) -------------------------------------------------------------
@@ -702,11 +733,45 @@ function splitCell(areaM2: number): number {
   return cell;
 }
 
+/** The two axes a face's grid runs across (x and z for a floor, a wall's own two) and its cell. */
+function gridOf(pos: ArrayLike<number>, t: number): [number, number, number] {
+  const [nx, ny, nz] = normal(pos, t);
+  const ax = Math.abs(nx),
+    ay = Math.abs(ny),
+    az = Math.abs(nz);
+  const u = ay >= ax && ay >= az ? 0 : ax >= az ? 2 : 0;
+  const v = ay >= ax && ay >= az ? 2 : 1;
+  return [u, v, splitCell(area(pos, t))];
+}
+
+const corners = (pos: ArrayLike<number>, t: number): number[][] => [
+  [pos[t]!, pos[t + 1]!, pos[t + 2]!],
+  [pos[t + 3]!, pos[t + 4]!, pos[t + 5]!],
+  [pos[t + 6]!, pos[t + 7]!, pos[t + 8]!],
+];
+
+/** A cell's size at a level: the grid's own at 0, doubled each level up. */
+const levelCell = (cell: number, level: number): number => cell * 2 ** level;
+
+/** Reads a chunk's cuts a bit at a time; past their end, or with none, every cell is cut. */
+export class Cuts {
+  private at = 0;
+  constructor(private readonly bits: Uint8Array | undefined) {}
+  next = (): boolean => {
+    const b = this.bits;
+    if (!b) return true;
+    const i = this.at++;
+    return i >> 3 >= b.length || ((b[i >> 3]! >> (i & 7)) & 1) === 1;
+  };
+}
+
 /**
  * The face at t cut along a grid fixed in the world (its lines at whole multiples of a cell,
  * across the two axes the face lies most along), each piece wound as the face was. Fixed in
  * the world, not in the face, so faces that meet share the grid's points and their values:
  * a face cut into smaller copies of itself kept a sliver's fan of rays (the street fans).
+ * Cut from the coarsest level down: `cut` says, for each cell above the finest as it's met,
+ * whether it's cut further or left whole (none: all cut).
  * Only + - * / and floor, so the bake and every browser cut alike. Calls put per corner;
  * returns the triangles.
  */
@@ -714,41 +779,121 @@ export function gridPieces(
   pos: ArrayLike<number>,
   t: number,
   put: ((x: number, y: number, z: number) => void) | null,
+  cut?: () => boolean,
 ): number {
-  const [nx, ny, nz] = normal(pos, t);
-  const ax = Math.abs(nx),
-    ay = Math.abs(ny),
-    az = Math.abs(nz);
-  // the two axes across the face: x and z for a floor, the wall's own two for a wall
-  const u = ay >= ax && ay >= az ? 0 : ax >= az ? 2 : 0;
-  const v = ay >= ax && ay >= az ? 2 : 1;
-  const cell = splitCell(area(pos, t));
-  const tri = [
-    [pos[t]!, pos[t + 1]!, pos[t + 2]!],
-    [pos[t + 3]!, pos[t + 4]!, pos[t + 5]!],
-    [pos[t + 6]!, pos[t + 7]!, pos[t + 8]!],
-  ];
+  const [u, v, cell] = gridOf(pos, t);
   let n = 0;
-  const cells = (piece: number[][]) => {
-    forStrips(piece, v, cell, (c) => {
-      // fan from the first corner; drop pieces with no area across the grid's axes
-      for (let k = 1; k + 1 < c.length; k++) {
-        const a = c[0]!,
-          b = c[k]!,
-          d = c[k + 1]!;
-        const cross = (b[u]! - a[u]!) * (d[v]! - a[v]!) - (b[v]! - a[v]!) * (d[u]! - a[u]!);
-        if (Math.abs(cross) < 1e-6) continue;
-        n++;
-        if (put) {
-          put(a[0]!, a[1]!, a[2]!);
-          put(b[0]!, b[1]!, b[2]!);
-          put(d[0]!, d[1]!, d[2]!);
-        }
+  const whole = (c: number[][]) => {
+    // fan from the first corner; drop pieces with no area across the grid's axes
+    for (let k = 1; k + 1 < c.length; k++) {
+      const a = c[0]!,
+        b = c[k]!,
+        d = c[k + 1]!;
+      const cross = (b[u]! - a[u]!) * (d[v]! - a[v]!) - (b[v]! - a[v]!) * (d[u]! - a[u]!);
+      if (Math.abs(cross) < 1e-6) continue;
+      n++;
+      if (put) {
+        put(a[0]!, a[1]!, a[2]!);
+        put(b[0]!, b[1]!, b[2]!);
+        put(d[0]!, d[1]!, d[2]!);
       }
-    });
+    }
   };
-  forStrips(tri, u, cell, cells);
+  const node = (c: number[][], level: number) => {
+    if (level === 0 || (cut && !cut())) return whole(c);
+    const size = levelCell(cell, level - 1);
+    forStrips(c, u, size, (s) => forStrips(s, v, size, (k) => node(k, level - 1)));
+  };
+  const top = levelCell(cell, MERGE_LEVELS);
+  forStrips(corners(pos, t), u, top, (s) => forStrips(s, v, top, (k) => node(k, MERGE_LEVELS)));
   return n;
+}
+
+/**
+ * Which cells of the face at t to cut further, added to bits as gridPieces will ask for them.
+ * A cell is left whole when its own corners, blended across it as it would be drawn whole,
+ * give the light at every corner under it (valueOf; NaN where unknown) within MERGE_SPAN:
+ * evenly lit, or an even ramp, so joining it changes nothing that shows.
+ */
+function planCuts(
+  pos: ArrayLike<number>,
+  t: number,
+  valueOf: (q: number[]) => number,
+  bits: number[],
+): void {
+  const [u, v, cell] = gridOf(pos, t);
+  /** A cell's cut bits, and the corners under it: u, v and light, three numbers each. */
+  const node = (c: number[][], level: number): { bits: number[]; under: number[] } => {
+    const under: number[] = [];
+    if (level === 0) {
+      for (const q of c) {
+        const x = valueOf(q);
+        if (x === x) under.push(q[u]!, q[v]!, x);
+      }
+      return { bits: [], under };
+    }
+    const cut: number[] = [1];
+    const size = levelCell(cell, level - 1);
+    forStrips(c, u, size, (s) =>
+      forStrips(s, v, size, (k) => {
+        const r = node(k, level - 1);
+        for (const b of r.bits) cut.push(b);
+        for (const x of r.under) under.push(x);
+      }),
+    );
+    return { bits: under.length && drawsAs(c, u, v, valueOf, under) ? [0] : cut, under };
+  };
+  const top = levelCell(cell, MERGE_LEVELS);
+  forStrips(corners(pos, t), u, top, (s) =>
+    forStrips(s, v, top, (k) => {
+      for (const b of node(k, MERGE_LEVELS).bits) bits.push(b);
+    }),
+  );
+}
+
+/**
+ * Whether the cell c, drawn whole (a fan from its first corner, as gridPieces makes it),
+ * shows the light at each of the points under it within MERGE_SPAN.
+ */
+function drawsAs(
+  c: number[][],
+  u: number,
+  v: number,
+  valueOf: (q: number[]) => number,
+  under: number[],
+): boolean {
+  const light = c.map(valueOf);
+  if (light.some((x) => x !== x)) {
+    // a corner under a wall has no light of its own and takes the others': evenly lit only
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (let i = 2; i < under.length; i += 3) {
+      lo = Math.min(lo, under[i]!);
+      hi = Math.max(hi, under[i]!);
+    }
+    return hi - lo <= MERGE_SPAN;
+  }
+  const a = c[0]!;
+  for (let i = 0; i < under.length; i += 3) {
+    const pu = under[i]! - a[u]!;
+    const pv = under[i + 1]! - a[v]!;
+    let found = false;
+    for (let k = 1; k + 1 < c.length && !found; k++) {
+      const bu = c[k]![u]! - a[u]!,
+        bv = c[k]![v]! - a[v]!;
+      const du = c[k + 1]![u]! - a[u]!,
+        dv = c[k + 1]![v]! - a[v]!;
+      const det = bu * dv - bv * du;
+      if (Math.abs(det) < 1e-6) continue;
+      const wb = (pu * dv - pv * du) / det;
+      const wd = (bu * pv - bv * pu) / det;
+      if (wb < -1e-4 || wd < -1e-4 || wb + wd > 1 + 1e-4) continue;
+      found = true;
+      const drawn = light[0]! * (1 - wb - wd) + light[k]! * wb + light[k + 1]! * wd;
+      if (Math.abs(drawn - under[i + 2]!) > MERGE_SPAN) return false;
+    }
+  }
+  return true;
 }
 
 /** The polygon cut into strips between whole multiples of cell along axis, low to high. */
@@ -801,6 +946,8 @@ export function splitFaces(
   splits: readonly number[],
   /** Color values a vertex: 3 floats, or a chunk's 4 bytes (map.ts → packColors). */
   colSize = 3,
+  /** The chunk's cuts (ChunkBake.cuts). */
+  cuts?: Uint8Array,
 ): { pos: Float32Array; col: Float32Array | Uint8Array | null } | null {
   let extra = 0;
   for (let s = 1; s < splits.length; s += 2) extra += splits[s]! - 1;
@@ -816,6 +963,7 @@ export function splitFaces(
   let next = 0;
   const faces = pos.length / 9;
   let tc = 0;
+  const cut = cuts ? new Cuts(cuts).next : undefined;
   const put = (x: number, y: number, z: number) => {
     if (o + 3 > n) {
       o += 3; // over: counted, not written, and caught below
@@ -837,7 +985,7 @@ export function splitFaces(
       const want = splits[next + 1]!;
       next += 2;
       const before = o;
-      if (gridPieces(pos, t, put) !== want || o - before !== want * 9) return null;
+      if (gridPieces(pos, t, put, cut) !== want || o - before !== want * 9) return null;
     } else {
       for (let k = 0; k < 9; k++) outP[o + k] = pos[t + k]!;
       if (outC && col) {
@@ -857,6 +1005,8 @@ export class Baker {
   private readonly sunDir: [number, number, number];
   private readonly sky: number;
   private readonly sun: number;
+  /** Every pane of glass, PANE numbers each. */
+  private readonly panes: Float64Array;
 
   constructor(
     private readonly world: CollisionWorld,
@@ -866,6 +1016,101 @@ export class Baker {
     this.sunDir = l.dir;
     this.sky = (l.sky[0] + l.sky[1] + l.sky[2]) / 3;
     this.sun = (l.sun[0] + l.sun[1] + l.sun[2]) / 3;
+    const glass = world.glass;
+    this.panes = new Float64Array(glass.length * PANE);
+    for (let i = 0; i < glass.length; i++) {
+      const g = glass[i]!;
+      const nx = Math.sin(g.yaw);
+      const nz = Math.cos(g.yaw);
+      const cy = g.y + g.height / 2;
+      // Light goes from the side that sees more sky to the one that sees less, by the
+      // difference: a pane in an outside wall lights its room and not the street, and one
+      // between two rooms next to nothing.
+      const front = this.paneSky(g.x, cy, g.z, nx, nz);
+      const back = this.paneSky(g.x, cy, g.z, -nx, -nz);
+      this.panes.set(
+        [
+          g.x,
+          cy,
+          g.z,
+          nx,
+          nz,
+          nz,
+          -nx,
+          g.width,
+          g.height,
+          Math.max(0, back - front),
+          Math.max(0, front - back),
+        ],
+        i * PANE,
+      );
+    }
+  }
+
+  /** The share of the sky a pane sees on the side its (flat) normal n points to. */
+  private paneSky(x: number, y: number, z: number, nx: number, nz: number): number {
+    let all = 0;
+    let open = 0;
+    for (let i = 0; i < SKY.length; i++) {
+      const sx = SKY[i]![0],
+        sy = SKY[i]![1],
+        sz = SKY[i]![2];
+      const c = sx * nx + sz * nz;
+      if (c <= 0) continue;
+      all += c;
+      const d = this.world.raycast(x + nx * 0.3, y, z + nz * 0.3, sx, sy, sz, SKY_REACH, undefined, true);
+      if (d === Infinity) open += c;
+      else if (d > WINDOW_FACING) open += c * WINDOW_FACING_LIT;
+    }
+    return all > 0 ? open / all : 0;
+  }
+
+  /**
+   * The light the panes near a point send it, as a share of the open sky's: each pane's
+   * cells by the angle they fill, where nothing stands between. No allocation.
+   */
+  private windows(ox: number, oy: number, oz: number, nx: number, ny: number, nz: number): number {
+    const P = this.panes;
+    let lit = 0;
+    for (let o = 0; o < P.length; o += PANE) {
+      const dx = P[o]! - ox;
+      const dz = P[o + 2]! - oz;
+      if (dx * dx + dz * dz > WINDOW_REACH * WINDOW_REACH) continue;
+      const pnx = P[o + 3]!;
+      const pnz = P[o + 4]!;
+      // which side of the pane the point is on: that side's light
+      const side = -(dx * pnx + dz * pnz);
+      const emit = side > 0 ? P[o + 9]! : P[o + 10]!;
+      if (emit < 0.02) continue;
+      const w = P[o + 7]!;
+      const h = P[o + 8]!;
+      const cols = Math.min(WINDOW_COLS, Math.max(1, Math.ceil(w / WINDOW_CELL)));
+      const rows = Math.min(WINDOW_ROWS, Math.max(1, Math.ceil(h / WINDOW_CELL)));
+      const cell = (w / cols) * (h / rows);
+      for (let i = 0; i < cols; i++)
+        for (let j = 0; j < rows; j++) {
+          const a = ((i + 0.5) / cols - 0.5) * w;
+          const vx = dx + P[o + 5]! * a;
+          const vy = P[o + 1]! + ((j + 0.5) / rows - 0.5) * h - oy;
+          const vz = dz + P[o + 6]! * a;
+          const d2 = vx * vx + vy * vy + vz * vz;
+          if (d2 > WINDOW_REACH * WINDOW_REACH) continue;
+          const d = Math.sqrt(d2);
+          if (d < 0.05) continue;
+          const facing = ((vx * nx + vy * ny + vz * nz) / d + WINDOW_WRAP) / (1 + WINDOW_WRAP);
+          if (facing <= 0) continue;
+          const through = Math.abs(vx * pnx + vz * pnz) / d;
+          const f = (facing * through * cell) / (Math.PI * Math.max(d2, 0.25));
+          if (f < 1e-4) continue;
+          if (
+            this.world.raycast(ox, oy, oz, vx / d, vy / d, vz / d, d - 0.05, undefined, true) !==
+            Infinity
+          )
+            continue;
+          lit += emit * f;
+        }
+    }
+    return lit * WINDOW_GAIN;
   }
 
   /**
@@ -913,7 +1158,9 @@ export class Baker {
       if (!blocks(this.world.raycast(ox, oy, oz, sx, sy, sz, SKY_REACH, undefined, true)))
         open += w;
     }
-    const skySeen = all > 0 ? open / all : 1;
+    let skySeen = all > 0 ? open / all : 1;
+    // eased toward the open sky's light, never past it: no flat patch where panes add up
+    if (skySeen < 1) skySeen = 1 - (1 - skySeen) * Math.exp(-this.windows(ox, oy, oz, nx, ny, nz));
     const skyTerm = this.sky * (1 + UP * ny);
     const sunTerm = (this.sun * Math.max(0, d + WRAP)) / (1 + WRAP);
     const lit = skyTerm + sunTerm;
@@ -926,22 +1173,23 @@ export class Baker {
   }
 
   /**
-   * A chunk's bake. Big faces are sampled over their inside: one value if it agrees, split
-   * if not; every other face (and every face of a split) gets a value per corner. Corners
-   * shared by faces of one plane are worked out once (`seen`).
+   * A chunk's bake. Every face is sampled over its inside, and each corner takes the mean of
+   * the samples round it, from every face of its plane that shares it: what the corners
+   * blend to across a face is then the light there, softened, and not one point's. A big
+   * face whose samples disagree is split first. It depends on the chunk and the world alone,
+   * so a chunk baked again alone comes out as it did with the rest.
    */
   /** seal: finds the sealed faces, on a world of its own (its doors are taken out). */
-  chunk(g: THREE.BufferGeometry, seen: Map<number, number>, seal?: Sealer): ChunkBake {
+  chunk(g: THREE.BufferGeometry, seal?: Sealer): ChunkBake {
     const p0 = g.getAttribute('position').array as ArrayLike<number>;
     const splits: number[] = [];
-    // Faces whose inside agrees: their corners, held to what the inside found. A value per
-    // corner, not one for the face, so the two halves of a wall meet without a seam.
+    // Faces whose inside agrees: their corners, held to what the inside found.
     const flat = new Map<number, [number, number]>();
     for (let t = 0; t < p0.length; t += 9) {
       const edge = longestEdge(p0, t);
       if (edge <= BIG_EDGE) continue;
       const s = this.spread(p0, t, edge);
-      if (s.mean !== s.mean) continue; // every sample inside something: corners, as a small face
+      if (s.mean !== s.mean) continue; // every sample inside something: as a small face
       if (s.hi - s.lo <= BIG_AGREE) {
         flat.set(t / 9, [s.lo, s.hi]);
         continue;
@@ -949,20 +1197,92 @@ export class Baker {
       const pieces = gridPieces(p0, t, null);
       if (pieces >= 2 && pieces <= 0xffff) splits.push(t / 9, pieces);
     }
+    // Every listed face cut all the way down first: the light is sampled on those pieces.
+    const fine = splits.length ? splitFaces(p0, null, splits)!.pos : p0;
+    // Each corner's samples so far (their weighted sum and weight), by its place and plane.
+    const slots = new Map<number, number>();
+    const sums: number[] = [];
+    const slotOf = new Int32Array(fine.length / 3);
+    const faceMean = new Float32Array(fine.length / 9);
+    for (let t = 0; t < fine.length; t += 9)
+      faceMean[t / 9] = this.gather(fine, t, slots, sums, slotOf);
+    const known = (slot: number | undefined): number =>
+      slot !== undefined && sums[slot * 2 + 1]! > 0 ? sums[slot * 2]! / sums[slot * 2 + 1]! : NaN;
+    // Then the evenly lit cells joined back: which cells stay cut, and the pieces that leaves.
+    const fineCount: number[] = [];
+    const bits: number[] = [];
+    for (let s = 0; s < splits.length; s += 2) {
+      const t = splits[s]! * 9;
+      const [nx, ny, nz] = normal(p0, t);
+      planCuts(p0, t, (q) => known(slots.get(cornerKey(q[0]!, q[1]!, q[2]!, nx, ny, nz))), bits);
+    }
+    const cuts = new Uint8Array(Math.ceil(bits.length / 8));
+    for (let i = 0; i < bits.length; i++) if (bits[i]) cuts[i >> 3]! |= 1 << (i & 7);
+    const cut = new Cuts(cuts).next;
+    for (let s = 0; s < splits.length; s += 2) {
+      fineCount.push(splits[s + 1]!);
+      splits[s + 1] = gridPieces(p0, splits[s]! * 9, null, cut);
+    }
     // The faces as the game will have them: each unsplit face in turn, a split one's pieces
     // where it stood.
-    const p = splits.length ? splitFaces(p0, null, splits)!.pos : p0;
+    const p = splits.length ? splitFaces(p0, null, splits, 3, cuts)!.pos : p0;
     const values = new Uint8Array(p.length / 3);
+    const middle = (t: number, nx: number, ny: number, nz: number): number =>
+      // nothing clear of a solid on the face or round its corners: its middle, lit if buried
+      this.at(
+        (p[t]! + p[t + 3]! + p[t + 6]!) / 3 + nx * LIFT,
+        (p[t + 1]! + p[t + 4]! + p[t + 7]!) / 3 + ny * LIFT,
+        (p[t + 2]! + p[t + 5]! + p[t + 8]!) / 3 + nz * LIFT,
+        nx,
+        ny,
+        nz,
+      );
+    /** An unsplit face: its corners' means, or where one has none, its own samples' mean. */
+    const put = (t: number, fineFace: number): void => {
+      let fill = faceMean[fineFace]!;
+      for (let k = 0; k < 3; k++) {
+        let v = known(slotOf[fineFace * 3 + k]);
+        if (v !== v) {
+          if (fill !== fill) {
+            const [nx, ny, nz] = normal(p, t);
+            fill = middle(t, nx, ny, nz);
+          }
+          v = fill;
+        }
+        values[t / 3 + k] = Math.round(v * 255);
+      }
+    };
+    /** A split face's piece: its corners' means, found by where they are. */
+    const putPiece = (t: number, nx: number, ny: number, nz: number): void => {
+      let sum = 0;
+      let n = 0;
+      for (let k = 0; k < 3; k++) {
+        const o = t + k * 3;
+        const v = known(slots.get(cornerKey(p[o]!, p[o + 1]!, p[o + 2]!, nx, ny, nz)));
+        piece[k] = v;
+        if (v === v) {
+          sum += v;
+          n++;
+        }
+      }
+      const fill = n ? sum / n : middle(t, nx, ny, nz);
+      for (let k = 0; k < 3; k++)
+        values[t / 3 + k] = Math.round((piece[k] === piece[k] ? piece[k]! : fill) * 255);
+    };
+    const piece = [0, 0, 0];
     let o = 0; // the next face of p, in floats
+    let fineFace = 0; // and of the faces cut all the way down
     let next = 0;
     for (let f = 0; f < p0.length / 9; f++) {
       if (next < splits.length && splits[next] === f) {
         const r = splits[next + 1]!;
+        const [nx, ny, nz] = normal(p0, f * 9);
+        for (let s = 0; s < r; s++, o += 9) putPiece(o, nx, ny, nz);
+        fineFace += fineCount[next / 2]!;
         next += 2;
-        for (let s = 0; s < r; s++, o += 9) this.corners(p, o, values, seen);
         continue;
       }
-      this.corners(p, o, values, seen);
+      put(o, fineFace++);
       const range = flat.get(f);
       if (range)
         for (let k = o / 3; k < o / 3 + 3; k++)
@@ -972,7 +1292,77 @@ export class Baker {
           );
       o += 9;
     }
-    return { splits, values, sealed: seal ? seal.groups(p0) : [] };
+    return { splits, values, sealed: seal ? seal.groups(p0) : [], cuts };
+  }
+
+  /**
+   * Samples the face at t over its inside and adds each to its three corners' sums, weighted
+   * by how near the corner it is and by the area it stands for. Samples buried in a solid (a
+   * floor under the wall it meets) are left out: never lit for want of knowing, which drew
+   * bright strips along wall bases. Returns the samples' mean, NaN if all were buried.
+   */
+  private gather(
+    p: ArrayLike<number>,
+    t: number,
+    slots: Map<number, number>,
+    sums: number[],
+    slotOf: Int32Array,
+  ): number {
+    const [nx, ny, nz] = normal(p, t);
+    for (let k = 0; k < 3; k++) {
+      const key = cornerKey(p[t + k * 3]!, p[t + k * 3 + 1]!, p[t + k * 3 + 2]!, nx, ny, nz);
+      let slot = slots.get(key);
+      if (slot === undefined) {
+        slot = sums.length / 2;
+        slots.set(key, slot);
+        sums.push(0, 0);
+      }
+      slotOf[t / 3 + k] = slot;
+    }
+    const ax = p[t]!,
+      ay = p[t + 1]!,
+      az = p[t + 2]!;
+    const bx = p[t + 3]! - ax,
+      by = p[t + 4]! - ay,
+      bz = p[t + 5]! - az;
+    const cx = p[t + 6]! - ax,
+      cy = p[t + 7]! - ay,
+      cz = p[t + 8]! - az;
+    const sa = slotOf[t / 3]! * 2;
+    const sb = slotOf[t / 3 + 1]! * 2;
+    const sc = slotOf[t / 3 + 2]! * 2;
+    const first = Math.min(SAMPLE_ROWS, Math.max(1, Math.ceil(longestEdge(p, t) / SAMPLE_STEP)));
+    let sum = 0;
+    let n = 0;
+    for (let rows = first; n === 0; rows = SAMPLE_RETRY) {
+      // points (i + 1/3, j + 1/3) / rows of a triangular grid: all strictly inside
+      const share = area(p, t) / ((rows * (rows + 1)) / 2) + 1e-9;
+      for (let i = 0; i < rows; i++)
+        for (let j = 0; i + j < rows; j++) {
+          const wb = (i + 1 / 3) / rows;
+          const wc = (j + 1 / 3) / rows;
+          const v = this.sample(
+            ax + bx * wb + cx * wc + nx * LIFT,
+            ay + by * wb + cy * wc + ny * LIFT,
+            az + bz * wb + cz * wc + nz * LIFT,
+            nx,
+            ny,
+            nz,
+          );
+          if (v !== v) continue;
+          sum += v;
+          n++;
+          const wa = 1 - wb - wc;
+          sums[sa] = sums[sa]! + v * wa * share;
+          sums[sa + 1] = sums[sa + 1]! + wa * share;
+          sums[sb] = sums[sb]! + v * wb * share;
+          sums[sb + 1] = sums[sb + 1]! + wb * share;
+          sums[sc] = sums[sc]! + v * wc * share;
+          sums[sc + 1] = sums[sc + 1]! + wc * share;
+        }
+      if (rows >= SAMPLE_RETRY) break;
+    }
+    return n ? sum / n : NaN;
   }
 
   /** Samples over a face's inside: their mean, least and most. */
@@ -1015,60 +1405,6 @@ export class Baker {
   }
 
   /**
-   * A value per corner of the face at t, each a little in toward the face's middle. A corner
-   * buried in a solid (a floor's corner under the wall it meets) is tried further in; if
-   * it's still buried it takes the mean of the face's other corners, or the face's middle.
-   * Never lit for want of knowing: that drew bright strips along wall bases.
-   */
-  private corners(p: ArrayLike<number>, t: number, out: Uint8Array, seen: Map<number, number>) {
-    const [nx, ny, nz] = normal(p, t);
-    const mx = (p[t]! + p[t + 3]! + p[t + 6]!) / 3;
-    const my = (p[t + 1]! + p[t + 4]! + p[t + 7]!) / 3;
-    const mz = (p[t + 2]! + p[t + 5]! + p[t + 8]!) / 3;
-    let sum = 0;
-    let n = 0;
-    for (let k = 0; k < 9; k += 3) {
-      const x = p[t + k]!,
-        y = p[t + k + 1]!,
-        z = p[t + k + 2]!;
-      const key = cornerKey(x, y, z, nx, ny, nz);
-      let v = seen.get(key);
-      if (v === undefined) {
-        const tx = mx - x,
-          ty = my - y,
-          tz = mz - z;
-        const tl = hypot3(tx, ty, tz);
-        v = NaN;
-        for (let i = 0; i < PULL_RETRY.length && v !== v; i++) {
-          const d = i === 0 ? Math.min(PULL_MAX, tl * PULL_SHARE) : tl * PULL_RETRY[i]!;
-          const pull = tl > 0 ? d / tl : 0;
-          v = this.sample(
-            x + nx * LIFT + tx * pull,
-            y + ny * LIFT + ty * pull,
-            z + nz * LIFT + tz * pull,
-            nx,
-            ny,
-            nz,
-          );
-        }
-        seen.set(key, v);
-      }
-      corner[k / 3] = v;
-      if (v === v) {
-        sum += v;
-        n++;
-      }
-    }
-    let fill = n ? sum / n : NaN;
-    if (n < 3 && fill !== fill)
-      fill = this.at(mx + nx * LIFT, my + ny * LIFT, mz + nz * LIFT, nx, ny, nz);
-    for (let k = 0; k < 3; k++) {
-      const v = corner[k]!;
-      out[t / 3 + k] = Math.round((v === v ? v : fill) * 255);
-    }
-  }
-
-  /**
    * One byte for a door panel as a whole: the mean of its two faces, sampled a little off
    * each at its middle. A door between a dark room and the street is half and half.
    */
@@ -1090,11 +1426,33 @@ export class Baker {
     return Math.round(((a + b) / 2) * 255);
   }
 
-  /** One byte for a thing as a whole, from just over the top middle of its bounds. */
+  /**
+   * One byte for a thing as a whole: the light on its top and its four sides, each sampled
+   * at its middle, a little off it, and weighed by its size. A fence panel is mostly its two
+   * faces and a table mostly its top; from over the top alone, a tall thing under a ceiling
+   * was darker than the room round it and blind to its windows. A side buried in a wall or
+   * the next panel is left out; with every one buried, it's lit.
+   */
   top(box: THREE.Box3): number {
     const x = (box.min.x + box.max.x) / 2;
+    const y = (box.min.y + box.max.y) / 2;
     const z = (box.min.z + box.max.z) / 2;
-    return Math.round(this.at(x, box.max.y + LIFT, z, 0, 1, 0) * 255);
+    const w = box.max.x - box.min.x;
+    const h = box.max.y - box.min.y;
+    const d = box.max.z - box.min.z;
+    let sum = 0;
+    let all = 0;
+    const add = (v: number, size: number): void => {
+      if (v !== v) return;
+      sum += v * size;
+      all += size;
+    };
+    add(this.sample(x, box.max.y + LIFT, z, 0, 1, 0), w * d);
+    add(this.sample(box.max.x + LIFT, y, z, 1, 0, 0), h * d);
+    add(this.sample(box.min.x - LIFT, y, z, -1, 0, 0), h * d);
+    add(this.sample(x, y, box.max.z + LIFT, 0, 0, 1), h * w);
+    add(this.sample(x, y, box.min.z - LIFT, 0, 0, -1), h * w);
+    return Math.round((all > 0 ? sum / all : 1) * 255);
   }
 }
 
@@ -1176,7 +1534,8 @@ export function bakeThings(b: Baker, parts: BakeParts): Uint8Array {
 /**
  * The file's bytes, before it's gzipped: the head (magic, version, key, chunk count, thing
  * count; u32 little-endian), then per chunk, in varints (7 bits a byte, low first): its split
- * count and splits (face as the step from the last split's, pieces), its vertex count and a
+ * count and splits (face as the step from the last split's, pieces), its cuts (a byte count
+ * and the bytes), its vertex count and a
  * byte per vertex, its sealed group count and each group's box (6 f32), run count and runs
  * (first face as the step from the last run's end, count); then a byte per thing.
  *
@@ -1196,6 +1555,9 @@ export function encodeBake(key: number, chunks: readonly ChunkBake[], things: Ui
       w.uint(c.splits[s + 1]!);
       last = c.splits[s]!;
     }
+    const cuts = c.cuts ?? new Uint8Array(0);
+    w.uint(cuts.length);
+    w.take(cuts.length).set(cuts);
     const n = c.values.length;
     w.uint(n);
     const q = Uint8Array.from(c.values, toStep);
@@ -1334,6 +1696,8 @@ export function decodeBake(
       last += r.uint();
       splits.push(last, r.uint());
     }
+    // copied: the file isn't kept
+    const cuts = r.bytes(r.uint()).slice();
     const n = r.uint();
     const coded = r.bytes(n);
     if (!r.ok) return null;
@@ -1355,7 +1719,7 @@ export function decodeBake(
       sealed.push({ box, runs });
     }
     if (!r.ok) return null;
-    chunks.push({ splits, values, sealed });
+    chunks.push({ splits, values, sealed, cuts });
   }
   const things = r.bytes(thingTotal);
   return r.ok && r.at === file.length ? { chunks, things } : null;
@@ -1378,7 +1742,7 @@ export function applyBake(map: CompiledMap, view: MapView, file: Uint8Array): bo
     const pos = g.getAttribute('position').array;
     if (!c.splits.length) return null;
     const col = g.getAttribute('color') as THREE.BufferAttribute;
-    return splitFaces(pos, col.array, c.splits, col.itemSize) ?? false;
+    return splitFaces(pos, col.array, c.splits, col.itemSize, c.cuts) ?? false;
   });
   if (split.includes(false)) return false;
   for (const [k, g] of parts.chunks.entries()) {

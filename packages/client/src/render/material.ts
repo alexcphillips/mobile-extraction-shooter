@@ -26,6 +26,8 @@ export function bakedMaterial(
 
 // ---- flashes (LT-4) ------------------------------------------------------------------
 
+/** The most a flash lifts a face to, as a share of its color in open daylight. */
+const FLASH_OVER = 1.15;
 /** How many flashes light the world at once: fixed, so shaders never recompile. */
 export const FLASH_SLOTS = 4;
 /**
@@ -167,7 +169,10 @@ export function addFlash(shader: THREE.WebGLProgramParametersWithUniforms, studi
           float facing = 0.25 + 0.75 * max( 0.0, dot( flashN, d * inversesqrt( r2 + 1e-4 ) ) );
           flashLit += uFlashColor[ i ] * fall * fall * facing;
         }
-        outgoingLight += diffuseColor.rgb * vUndark / max( diffuse.r, 0.1 ) * flashLit;
+        // Lifted toward the face's own color in daylight (the bake and darkness undone), and
+        // only a little past it: a shot shows a dark room, it doesn't white it out.
+        vec3 flashDay = diffuseColor.rgb * vUndark / max( diffuse.r, 0.1 );
+        outgoingLight = max( outgoingLight, min( outgoingLight + flashDay * flashLit, flashDay * ${FLASH_OVER.toFixed(2)} ) );
       }
       #include <opaque_fragment>`,
     );

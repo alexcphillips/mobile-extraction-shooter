@@ -1886,15 +1886,28 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
     gunCamera.aspect = w / h;
     gunCamera.updateProjectionMatrix();
   }
-  window.addEventListener('resize', resize);
+  // Resizing the drawing buffer clears it, so it's only ever done just before a frame is
+  // drawn: done after one, the phone shows the emptied canvas until the next (a pale flash
+  // each time the dynamic resolution stepped).
+  let sizeStale = false;
+  const sizeNow = new THREE.Vector2();
+  window.addEventListener('resize', () => {
+    sizeStale = true;
+  });
   resize();
   settings.subscribe(() => {
-    if (renderer.getPixelRatio() === pixelRatio()) return;
-    renderer.setPixelRatio(pixelRatio());
-    resize();
+    sizeStale = true;
   });
 
   function render(): void {
+    if (sizeStale) {
+      sizeStale = false;
+      // setPixelRatio sizes the buffer itself: sizing it again when the canvas hasn't
+      // changed would allocate it twice
+      if (renderer.getPixelRatio() !== pixelRatio()) renderer.setPixelRatio(pixelRatio());
+      renderer.getSize(sizeNow);
+      if (sizeNow.x !== el.canvas.clientWidth || sizeNow.y !== el.canvas.clientHeight) resize();
+    }
     renderer.info.reset();
     renderer.clear();
     if (landmarks.render(renderer, camera)) renderer.clearDepth();
@@ -2150,8 +2163,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       showNightVision(nvEl, goggles);
       renderer.domElement.style.filter = goggles ? `brightness(${goggles.gain})` : '';
       nvScale = goggles ? 1 - 0.6 * goggles.softness : 1;
-      renderer.setPixelRatio(pixelRatio());
-      resize();
+      sizeStale = true;
     }
     const headset = alive && !ended ? (v.gear.headset?.item ?? null) : null;
     const hearing = alive && !ended;
@@ -2184,8 +2196,7 @@ export async function startPlay(el: PlayElements, options: PlayOptions): Promise
       } catch {
         // private browsing, or storage full: the next raid starts at full resolution
       }
-      renderer.setPixelRatio(pixelRatio());
-      resize();
+      sizeStale = true; // sized as the next frame starts: this one is still to be shown
     }
   });
 }
