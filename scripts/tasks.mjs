@@ -90,11 +90,24 @@ const DENY = [
 ].join(',');
 
 const today = () => new Date().toISOString().slice(0, 10);
-export const slugOf = (file) =>
-  basename(file, extname(file))
+/** Free text (a title) as a task name. Never empty: a name of symbols alone is "task". */
+export const slugify = (text, max = Infinity) =>
+  text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+    .replace(/^-/, '')
+    .slice(0, max)
+    .replace(/-$/, '') || 'task';
+/** A task file's name, which its branch and worktree take. */
+export const slugOf = (file) => slugify(basename(file, extname(file)));
+
+/** A name no task has yet, in any state: the wanted one, or it with a number. */
+export function freeSlug(name, max, taken = new Set(STATES.flatMap((s) => list(s).map((t) => t.slug)))) {
+  const base = slugify(name, max);
+  let slug = base;
+  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+  return slug;
+}
 
 // ---- task files ----
 
@@ -143,12 +156,41 @@ export function logEvent(event) {
   appendFileSync(resolve(TASKS, '.events.jsonl'), `${JSON.stringify({ at: new Date().toISOString(), ...event })}\n`);
 }
 
+/** Never onto another file: the board is told no, and the runner, which cannot stop to ask, sets that file aside. */
 export function move(task, state, by = 'runner') {
   const to = resolve(TASKS, state, task.file);
+  if (to !== task.path && existsSync(to)) {
+    if (by === 'you') throw new Error(`${state}/ already holds a ${task.file}: rename one of them`);
+    renameSync(to, resolve(TASKS, state, `${freeSlug(task.slug)}${extname(task.file)}`));
+  }
   renameSync(task.path, to);
   logEvent({ slug: task.slug, from: task.state, to: state, by });
   task.path = to;
   task.state = state;
+}
+
+/**
+ * Files put in backlog/ or todo/ by hand may share a name with another task ("Fix it.md" and
+ * "fix-it.md", or one finished earlier), and with it a branch and a worktree. Such a file is
+ * renamed to a free name. A task that has been worked keeps its name.
+ */
+export function separateNames() {
+  const tasks = STATES.flatMap((s) => list(s));
+  const fresh = (t) => ['backlog', 'todo'].includes(t.state) && !t.meta.branch && !t.meta.session;
+  const taken = new Set(tasks.filter((t) => !fresh(t)).map((t) => t.slug));
+  // A task already triaged keeps its name over a newcomer: others may be set to follow it.
+  const newcomers = tasks.filter(fresh).sort((a, b) => !!b.meta.order - !!a.meta.order);
+  const all = new Set(tasks.map((t) => t.slug));
+  for (const t of newcomers) {
+    if (taken.has(t.slug)) {
+      const slug = freeSlug(t.slug, Infinity, all);
+      renameSync(t.path, resolve(TASKS, t.state, `${slug}${extname(t.file)}`));
+      console.log(`renamed: ${t.state}/${t.file} to ${slug}${extname(t.file)} (another task has its name)`);
+      t.slug = slug;
+      all.add(slug);
+    }
+    taken.add(t.slug);
+  }
 }
 
 /** Todos in working order, and for each whether everything it comes after is done. */
@@ -468,10 +510,7 @@ ${task.body.trim()}
 
 /** A new task file in todo/ written by the runner: a piece of a split task, or a follow-up. */
 function addTask(name, text, meta) {
-  const taken = new Set(STATES.flatMap((s) => list(s).map((t) => t.slug)));
-  const base = slugOf(name).slice(0, 70);
-  let slug = base;
-  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+  const slug = freeSlug(name, 70);
   const task = { state: 'todo', file: `${slug}.md`, path: resolve(TASKS, 'todo', `${slug}.md`), slug, meta, body: `${text.trim()}\n` };
   save(task);
   logEvent({ slug, from: null, to: 'todo', by: 'runner' });
@@ -479,6 +518,7 @@ function addTask(name, text, meta) {
 }
 
 async function triage() {
+  separateNames();
   const todos = list('todo');
   if (!todos.some((t) => !t.meta.order)) return;
   console.log(`triage: reading ${todos.length} todo${todos.length > 1 ? 's' : ''}…`);
