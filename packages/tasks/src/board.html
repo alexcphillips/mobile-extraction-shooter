@@ -55,7 +55,31 @@
   .card.blocked { border-left-color: var(--need); background: var(--need-bg); }
   .card.wip { border-left-color: var(--wip); background: var(--wip-bg); }
   .card.review { border-left-color: var(--review); background: var(--review-bg); }
-  .card .title { font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+  .card { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .card:hover, .card:focus-visible { border-color: var(--dim); outline: none; }
+  .card .title { font-weight: 600; overflow-wrap: anywhere; }
+  .card .outcome { font-size: 13px; margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  #sheet { position: fixed; inset: 0; z-index: 4; background: rgba(0,0,0,.6); overflow-y: auto; padding: 4vh 16px; overscroll-behavior: contain; }
+  #sheet[hidden] { display: none; }
+  #sheetBody { max-width: 720px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 22px; display: grid; gap: 12px; }
+  @media (max-width: 700px) { #sheet { padding: 0; } #sheetBody { min-height: 100%; border: 0; border-radius: 0; padding: calc(14px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom)); align-content: start; } }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--panel); padding: 4px 0; }
+  .sheet-head .state { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  #sheetBody h2 { margin: 0; font-size: 19px; overflow-wrap: anywhere; }
+  #sheetBody h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+  #sheetBody section { overflow-wrap: anywhere; }
+  #sheetBody p { margin: 0 0 8px; } #sheetBody ul { margin: 0 0 8px; padding-left: 20px; }
+  #sheetBody section.result { border: 1px solid var(--line); border-left-width: 3px; border-radius: 8px; padding: 12px 14px; background: var(--card); display: grid; gap: 4px; }
+  section.result.blocked { border-color: var(--need); background: var(--need-bg); } section.result.blocked h3 { color: var(--need); }
+  section.result.done h3 { color: var(--review); }
+  section.result.review { border-color: var(--review); background: var(--review-bg); } section.result.review h3 { color: var(--review); }
+  section.result.wip { border-color: var(--wip); background: var(--wip-bg); } section.result.wip h3 { color: var(--wip); }
+  .cmds { display: grid; gap: 6px; margin-top: 4px; font-size: 13px; }
+  #sheetBody details { border-top: 1px solid var(--line); padding: 8px 0; } #sheetBody summary { cursor: pointer; color: var(--dim); margin-bottom: 6px; }
+  .moves { list-style: none; padding: 0 !important; font-size: 13px; } .moves time { color: var(--dim); font-size: 11px; margin-right: 6px; }
+  #sheetBody textarea.edit { min-height: 50vh; font: 12.5px/1.5 ui-monospace, Menlo, monospace; }
+  #sheetBody .q { margin-top: 6px; } #sheetBody .q textarea { min-height: 70px; font: inherit; }
+  .actions { border-top: 1px solid var(--line); padding-top: 12px; }
   .card .preview { color: var(--dim); font-size: 13px; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
   .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
   .tag { font-size: 11px; padding: 1px 7px; border-radius: 99px; background: rgba(255,255,255,.07); color: var(--dim); }
@@ -65,9 +89,6 @@
   .tag.review { background: var(--review); color: #08240f; font-weight: 600; }
   .trail { font-size: 11px; color: var(--dim); margin-top: 6px; overflow-wrap: anywhere; }
   .trail b { color: var(--text); font-weight: 500; }
-  .open { margin-top: 9px; display: grid; gap: 8px; }
-  pre.body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.5 ui-monospace, Menlo, monospace; background: var(--bg); border-radius: 6px; padding: 9px; max-height: 420px; overflow: auto; }
-  .open textarea { min-height: 200px; font: 12.5px/1.5 ui-monospace, Menlo, monospace; }
   .q { display: grid; gap: 4px; } .q label { font-weight: 600; } .q textarea { min-height: 54px; font: inherit; }
   code { font: 12px ui-monospace, Menlo, monospace; background: var(--bg); padding: 2px 6px; border-radius: 4px; user-select: all; overflow-wrap: anywhere; }
   .lower { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
@@ -91,6 +112,7 @@
   <button id="unlock" class="primary">Unlock</button>
   <span id="lockError" class="error"></span>
 </div>
+<div id="sheet" hidden><div id="sheetBody"></div></div>
 <header>
   <h1>Task board</h1>
   <span id="pill" class="pill">idle</span>
@@ -126,7 +148,6 @@
 const STATES = ['backlog', 'todo', 'wip', 'blocked', 'done'];
 const LABEL = { backlog: 'Backlog', todo: 'Todo', wip: 'In progress', blocked: 'Blocked', done: 'Done' };
 const $ = (id) => document.getElementById(id);
-const open = new Set();      // cards shown in full
 const editing = new Set();   // cards whose text is being edited
 const drafts = new Map();    // typed but unsent text, by card and field
 let state = null;
@@ -168,11 +189,50 @@ function draft(key, el) {
   return el;
 }
 
-function card(t) {
+/** A task file's text apart from what the runner wrote under it: each block, done or split, in turn. */
+function sections(body) {
+  const parts = body.split(/^## (?=Blocked|Done|Split at triage)/m);
+  return {
+    task: parts[0].replace(/^# .+\n+/, '').trim(),
+    steps: parts.slice(1).map((part) => {
+      const nl = part.indexOf('\n');
+      return { head: (nl < 0 ? part : part.slice(0, nl)).trim(), text: nl < 0 ? '' : part.slice(nl + 1).trim() };
+    }),
+  };
+}
+
+/** Plain text as paragraphs, "- " lists and `code`. */
+function rich(text) {
+  const inline = (line) => line.split('`').map((x, i) => (i % 2 ? h('code', {}, x) : x));
+  const out = [];
+  let list = null;
+  for (const line of text.split('\n')) {
+    const item = /^\s*- (.*)$/.exec(line);
+    if (item) {
+      if (!list) out.push((list = h('ul', {})));
+      list.append(h('li', {}, inline(item[1])));
+    } else {
+      list = null;
+      if (line.trim()) out.push(h('p', {}, inline(line.replace(/^#+ /, ''))));
+    }
+  }
+  return out;
+}
+
+/** What a blocked step says apart from its questions, which the form shows. */
+const reasonOf = (text) => text.split('\n').filter((l) => !/^- |^ {2}- Answer:|^Answer above/.test(l)).join('\n').trim();
+
+/** One line on how a task stands, for its card. */
+function outcomeOf(t) {
+  const last = sections(t.body).steps.at(-1);
+  if (t.state === 'blocked') return t.questions[0]?.q ?? (last ? reasonOf(last.text).split('\n')[0] : '');
+  if (t.state === 'done' && last) return last.text.split('\n')[0];
+  return '';
+}
+
+function tagsOf(t) {
   const review = t.review === 'to review';
-  const waiting = t.pending ? [h('span', { class: 'tag wait' }, 'waiting for the Mac')] : [];
-  const id = `${t.state}/${t.file}`;
-  const tags = [...waiting];
+  const tags = t.pending ? [h('span', { class: 'tag wait' }, 'waiting for the Mac')] : [];
   if (t.state === 'todo') {
     tags.push(h('span', { class: 'tag' }, t.order ? `order ${t.order}` : 'not triaged yet'));
     if (t.waits?.length) tags.push(h('span', { class: 'tag' }, `waits on ${t.waits.join(', ')}`));
@@ -186,50 +246,109 @@ function card(t) {
   if (t.review === 'merged') tags.push(h('span', { class: 'tag' }, 'merged'));
   if (t.state === 'done' && !t.branch) tags.push(h('span', { class: 'tag' }, t.split ? 'split into smaller tasks' : 'no code changes'));
   if (t.parent) tags.push(h('span', { class: 'tag' }, `part of ${t.parent}`));
+  return tags;
+}
 
-  const el = h('div', { class: `card ${t.state}${review ? ' review' : ''}${t.pending ? ' pending' : ''}`, id: `card-${t.slug}` },
-    h('div', { class: 'title', onclick: () => { open.has(id) ? open.delete(id) : open.add(id); draw(true); } }, titleOf(t)),
-    !open.has(id) && h('div', { class: 'preview' }, previewOf(t)),
-    h('div', { class: 'tags' }, tags),
+/** A task on the board: the whole card opens its sheet. */
+function card(t) {
+  const review = t.review === 'to review';
+  const outcome = outcomeOf(t);
+  return h('div', { class: `card ${t.state}${review ? ' review' : ''}${t.pending ? ' pending' : ''}`, id: `card-${t.slug}`, role: 'button', tabindex: '0',
+      onclick: () => openSheet(t.slug), onkeydown: (e) => { if (e.key === 'Enter') openSheet(t.slug); } },
+    h('div', { class: 'title' }, titleOf(t)),
+    h('div', { class: 'preview' }, previewOf(t)),
+    outcome && h('div', { class: `outcome s-${t.state}` }, outcome),
+    h('div', { class: 'tags' }, tagsOf(t)),
     t.state === 'wip' && t.progress?.last && h('div', { class: 'trail' }, 'last commit: ', h('b', {}, t.progress.last)),
-    t.trail.length > 1 && h('div', { class: 'trail' }, t.trail.map((e, i) => [i ? ' → ' : '', h('span', { class: `s-${e.to}`, title: `${clock(e.at)} by ${e.by}` }, e.to)])),
+    t.trail.length > 1 && h('div', { class: 'trail' }, t.trail.map((e, i) => [i ? ' → ' : '', h('span', { class: `s-${e.to}` }, e.to)])),
   );
-  if (!open.has(id)) return el;
+}
 
+// ---- the sheet: one task in full, with how it was resolved first ----
+
+let sheetSlug = null;
+const taskBySlug = (slug) => STATES.flatMap((s) => state.states[s]).find((t) => t.slug === slug);
+
+function openSheet(slug) {
+  sheetSlug = slug;
+  getSelection()?.removeAllRanges();
+  editing.clear();
+  drawSheet();
+  $('sheet').scrollTop = 0;
+}
+function closeSheet() {
+  sheetSlug = null;
+  $('sheet').hidden = true;
+  document.body.style.overflow = '';
+}
+
+function drawSheet() {
+  const t = sheetSlug && taskBySlug(sheetSlug);
+  if (!t) return closeSheet();
+  const id = `${t.state}/${t.file}`;
+  const review = t.review === 'to review';
+  const { task, steps } = sections(t.body);
+  const last = steps.at(-1);
   const error = h('span', { class: 'error' });
-  const box = h('div', { class: 'open' });
+  const kids = [
+    h('div', { class: 'sheet-head' },
+      h('span', { class: `state s-${t.state}` }, LABEL[t.state]),
+      h('button', { class: 'small', onclick: closeSheet, 'aria-label': 'Close' }, 'Close')),
+    h('h2', {}, titleOf(t)),
+    h('div', { class: 'tags' }, tagsOf(t)),
+  ];
+
   if (editing.has(id)) {
-    const ta = draft(`${id}#edit`, h('textarea', {}));
+    const ta = draft(`${id}#edit`, h('textarea', { class: 'edit' }));
     if (!drafts.has(`${id}#edit`)) ta.value = t.body;
-    box.append(ta, h('div', { class: 'row' },
-      h('button', { class: 'primary small', onclick: async () => { if (await post('save', { file: t.file, state: t.state, body: ta.value }, error)) { editing.delete(id); drafts.delete(`${id}#edit`); draw(true); } } }, 'Save'),
-      h('button', { class: 'small', onclick: () => { editing.delete(id); drafts.delete(`${id}#edit`); draw(true); } }, 'Cancel'), error));
-    el.append(box);
-    return el;
+    const stop = () => { editing.delete(id); drafts.delete(`${id}#edit`); drawSheet(); };
+    kids.push(ta, h('div', { class: 'row' },
+      h('button', { class: 'primary', onclick: async () => { if (await post('save', { file: t.file, state: t.state, body: ta.value }, error)) stop(); } }, 'Save'),
+      h('button', { onclick: stop }, 'Cancel'), error));
+  } else {
+    // How it stands, first: the answer for a done task, the questions for a blocked one.
+    if (t.state === 'done' && last) {
+      kids.push(h('section', { class: `result ${review ? 'review' : 'done'}` }, h('h3', {}, last.head), rich(last.text),
+        review && h('div', { class: 'cmds' }, h('div', {}, 'Review: ', h('code', {}, `git diff main...${t.branch}`)), h('div', {}, 'Take it: ', h('code', {}, `git merge ${t.branch}`)))));
+    } else if (t.state === 'blocked') {
+      const reason = last ? reasonOf(last.text) : '';
+      const inputs = t.questions.map((q, i) => {
+        const ta = draft(`${id}#q${i}`, h('textarea', { placeholder: 'Your answer' }));
+        if (!drafts.has(`${id}#q${i}`)) ta.value = q.a;
+        return ta;
+      });
+      kids.push(h('section', { class: 'result blocked' }, h('h3', {}, last?.head ?? 'Blocked'), rich(reason),
+        t.questions.map((q, i) => h('div', { class: 'q' }, h('label', {}, q.q), inputs[i])),
+        t.questions.length ? h('button', { class: 'primary', onclick: async () => {
+          if (await post('answer', { file: t.file, answers: inputs.map((x) => x.value) }, error)) t.questions.forEach((_, i) => drafts.delete(`${id}#q${i}`));
+        } }, 'Answer and send back to todo') : h('p', { class: 'hint' }, 'No questions were listed. Edit the task to add what is missing, then move it to todo.')));
+    } else if (t.state === 'wip') {
+      kids.push(h('section', { class: 'result wip' }, h('h3', {}, `Being worked for ${ago(t.changed)}`),
+        t.progress ? h('p', {}, `${t.progress.commits} commits on ${t.branch}, ${t.progress.uncommitted} files in hand.`, t.progress.last ? ` Last commit: ${t.progress.last}` : '') : h('p', {}, 'Starting.')));
+    } else if (t.state === 'todo') {
+      kids.push(h('section', { class: 'result' }, h('h3', {}, 'Queued'),
+        h('p', {}, !t.order ? 'Not triaged yet: the next run reads it, orders it and may split or block it.' : t.waits?.length ? `Order ${t.order}. Waits on ${t.waits.join(', ')}.` : `Order ${t.order}. Ready for the next run.`)));
+    }
+
+    kids.push(h('section', {}, h('h3', {}, 'Task'), rich(task)));
+    const earlier = (t.state === 'done' || t.state === 'blocked') ? steps.slice(0, -1) : steps;
+    if (earlier.length) kids.push(h('section', {}, h('h3', {}, 'Earlier'),
+      earlier.map((step) => h('details', {}, h('summary', {}, step.head), rich(step.text)))));
+    if (t.trail.length) kids.push(h('section', {}, h('h3', {}, 'Moves'),
+      h('ul', { class: 'moves' }, t.trail.map((e) => h('li', {}, h('time', {}, clock(e.at)), e.from ? `${e.from} → ` : 'new in ', h('span', { class: `s-${e.to}` }, e.to), ` (${e.by})`)))));
+
+    if (t.state !== 'wip') {
+      const to = { backlog: ['todo'], todo: ['backlog'], blocked: ['todo', 'backlog', 'done'], done: ['todo'] }[t.state];
+      const label = { todo: t.state === 'done' ? 'Reopen in todo' : 'Move to todo', backlog: 'Park in backlog', done: 'Mark done' };
+      kids.push(h('div', { class: 'row actions' },
+        h('button', { onclick: () => { editing.add(id); drawSheet(); } }, 'Edit the file'),
+        to.map((s) => h('button', { onclick: () => post('move', { file: t.file, from: t.state, to: s }, error) }, label[s])),
+        error));
+    }
   }
-  box.append(h('pre', { class: 'body' }, t.body.trim()));
-  if (t.state === 'blocked' && t.questions.length) {
-    const inputs = t.questions.map((q, i) => {
-      const ta = draft(`${id}#q${i}`, h('textarea', { placeholder: 'Your answer' }));
-      if (!drafts.has(`${id}#q${i}`)) ta.value = q.a;
-      return ta;
-    });
-    box.append(...t.questions.map((q, i) => h('div', { class: 'q' }, h('label', {}, q.q), inputs[i])),
-      h('div', { class: 'row' }, h('button', { class: 'primary', onclick: async () => {
-        if (await post('answer', { file: t.file, answers: inputs.map((x) => x.value) }, error)) t.questions.forEach((_, i) => drafts.delete(`${id}#q${i}`));
-      } }, 'Answer and send back to todo')));
-  }
-  if (review) box.append(h('div', { class: 'hint' }, 'Review: ', h('code', {}, `git diff main...${t.branch}`), '  Take it: ', h('code', {}, `git merge ${t.branch}`)));
-  if (t.state !== 'wip') {
-    const to = { backlog: ['todo'], todo: ['backlog'], blocked: ['todo', 'backlog', 'done'], done: ['todo'] }[t.state];
-    const label = { todo: t.state === 'done' ? 'Reopen in todo' : 'Move to todo', backlog: 'Park in backlog', done: 'Mark done' };
-    box.append(h('div', { class: 'row' },
-      h('button', { class: 'small', onclick: () => { editing.add(id); draw(true); } }, 'Edit'),
-      to.map((s) => h('button', { class: 'small', onclick: () => post('move', { file: t.file, from: t.state, to: s }, error) }, label[s])),
-      error));
-  }
-  el.append(box);
-  return el;
+  $('sheetBody').replaceChildren(...kids.flat(Infinity).filter(Boolean));
+  $('sheet').hidden = false;
+  document.body.style.overflow = 'hidden';
 }
 
 function draw(force) {
@@ -263,9 +382,10 @@ function draw(force) {
 
   // The board is redrawn only when something changed, and never under the user's cursor.
   const key = JSON.stringify([state.states, state.events[0], mac?.waiting, mac?.notices]);
-  const typing = document.activeElement?.closest?.('#board');
+  const typing = document.activeElement?.closest?.('#sheet textarea, #sheet input') || document.activeElement?.matches?.('#sheet textarea');
   if (!force && (key === drawn || typing)) return;
   drawn = key;
+  if (sheetSlug) drawSheet();
 
   const blocked = state.states.blocked.length;
   const reviews = state.states.done.filter((t) => t.review === 'to review').length;
@@ -338,6 +458,8 @@ async function unlock() {
       : e.name === 'TypeError' ? 'Could not reach the board. Check the connection and try again.' : String(e.message ?? e);
   }
 }
+$('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) closeSheet(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheetSlug) closeSheet(); });
 $('unlock').onclick = unlock;
 $('signOut').onclick = async () => { await fetch('/auth/logout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }); lock(); };
 
