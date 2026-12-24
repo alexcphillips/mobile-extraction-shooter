@@ -47,7 +47,7 @@
 // while extra usage is turned on for the account, or if the limits cannot be read, and stops
 // an agent that reports an API key in use or a move onto paid extra usage.
 //
-// Env: TASKS_MODEL (default claude-opus-5-6), TASKS_TIMEOUT_MIN (per task, default 120),
+// Env: TASKS_MODEL (for tasks that name no model of their own; default claude-opus-5-6), TASKS_TIMEOUT_MIN (per task, default 120),
 // TASKS_BUDGET_USD (a spending cap per agent call: unset means none),
 // TASKS_WORKTREES (the worktree folder), CLAUDE_BIN (the claude CLI).
 import {
@@ -73,6 +73,9 @@ const ROOT = resolve(import.meta.dirname, '..');
 export const TASKS = process.env.TASKS_DIR ?? resolve(ROOT, 'tasks');
 export const WORKTREES = process.env.TASKS_WORKTREES ?? `${ROOT}-tasks`;
 const MODEL = process.env.TASKS_MODEL ?? 'claude-opus-5-6';
+/** The models a task may name in its `model` line; a task that names none takes MODEL. */
+export const MODELS = ['claude-opus-5-6', 'claude-fable-5-2'];
+const modelOf = (task) => (MODELS.includes(task.meta.model) ? task.meta.model : MODEL);
 const TIMEOUT_MIN = Number(process.env.TASKS_TIMEOUT_MIN) || 120;
 const BUDGET = Number(process.env.TASKS_BUDGET_USD) || 0;
 const USAGE_LIMIT = Number(process.env.TASKS_USAGE_LIMIT) || 0.9;
@@ -509,7 +512,7 @@ async function triage() {
       // The pieces take the parent's place: each follows the one before, the first follows
       // what the parent followed, and whatever followed the parent now follows the last.
       const made = v.split.map((p, i) =>
-        addTask(`${t.slug}-${i + 1}-${p.name}`, p.text, { order: `${v.order}.${String(i + 1).padStart(2, '0')}`, parent: t.slug }),
+        addTask(`${t.slug}-${i + 1}-${p.name}`, p.text, { order: `${v.order}.${String(i + 1).padStart(2, '0')}`, parent: t.slug, model: t.meta.model }),
       );
       made.forEach((m, i) => {
         m.meta.after = i ? made[i - 1].slug : t.meta.after;
@@ -534,7 +537,7 @@ async function triage() {
         save(t);
       }
     }
-  if (r.cost) console.log(`  triage used $${r.cost.toFixed(2)} at API rates (not billed)`);
+  if (r.cost) console.log(`  triage effort: about $${r.cost.toFixed(2)} worth of usage at API prices (nothing charged)`);
 }
 
 function block(task, questions, when, summary = '') {
@@ -555,12 +558,12 @@ async function work(task) {
   task.meta.session ??= randomUUID();
   save(task);
   if (task.state !== 'wip') move(task, 'wip');
-  console.log(`work: ${task.slug} on ${branch}${resume ? ' (resuming)' : ''}`);
+  console.log(`work: ${task.slug} on ${branch} with ${modelOf(task)}${resume ? ' (resuming)' : ''}`);
 
   const wt = ensureWorktree(task.slug, branch, afterOf(task.meta));
   if (wt.error) return block(task, [wt.error], 'by the runner');
 
-  const base = ['--model', MODEL, '--permission-mode', 'auto', '--permission-prompts', 'none', '--disallowedTools', DENY];
+  const base = ['--model', modelOf(task), '--permission-mode', 'auto', '--permission-prompts', 'none', '--disallowedTools', DENY];
   const call = (session, prompt) =>
     claude({ args: [...base, ...session], cwd: wt.dir, prompt, schema: WORK_SCHEMA, timeoutMin: TIMEOUT_MIN, log: task.slug });
   let r;
@@ -583,7 +586,7 @@ async function work(task) {
     git(['commit', '-m', `Task ${task.slug}: work the agent left uncommitted`], wt.dir);
   }
   const commits = Number(git(['rev-list', '--count', `HEAD..${branch}`]).out) || 0;
-  const cost = r.cost ? ` Used $${r.cost.toFixed(2)} at API rates (on the subscription: not billed).` : '';
+  const cost = r.cost ? ` Effort: about $${r.cost.toFixed(2)} worth of usage at API prices. Nothing was charged; it came out of your subscription's limits.` : '';
   const where = `Worktree ${wt.dir}; to read the session: cd there and \`claude --resume ${task.meta.session}\`.`;
 
   if (r.error) return block(task, [r.error], 'by the runner', `${where}${cost}`);
@@ -593,7 +596,7 @@ async function work(task) {
   }
 
   // Follow-ups are queued after this task and left without an order, so triage places them.
-  const more = (r.verdict.followups ?? []).map((p) => addTask(`${task.slug}-then-${p.name}`, p.text, { after: task.slug, parent: task.slug }));
+  const more = (r.verdict.followups ?? []).map((p) => addTask(`${task.slug}-then-${p.name}`, p.text, { after: task.slug, parent: task.slug, model: task.meta.model }));
 
   git(['worktree', 'remove', '--force', wt.dir]);
   let review;

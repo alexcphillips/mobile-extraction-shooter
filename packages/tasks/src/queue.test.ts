@@ -15,7 +15,7 @@ const snapshot: Snapshot = {
 describe('cleanOp', () => {
   it('keeps only the fields a request takes', () => {
     expect(cleanOp('create', { text: 'Fix it', state: 'todo', extra: 1 })).toEqual({
-      args: { text: 'Fix it', title: '', state: 'todo' },
+      args: { text: 'Fix it', title: '', state: 'todo', model: 'claude-opus-5-6' },
     });
     expect(cleanOp('run', { once: 'yes', force: true })).toEqual({ args: { once: false, force: true } });
   });

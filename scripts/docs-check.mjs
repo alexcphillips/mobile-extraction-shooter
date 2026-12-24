@@ -3,6 +3,7 @@
 // Usage: node scripts/docs-check.mjs [--quiet]   (exits 1 on errors; --quiet hides warnings)
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const quiet = process.argv.includes('--quiet');
@@ -59,6 +60,9 @@ const report = (level, file, line, msg) => {
     rows.push(`${level === 'error' ? 'ERR ' : 'warn'}  ${rel(file)}:${line}  ${msg}`);
 };
 
+const gitIgnored = (abs) =>
+  spawnSync('git', ['check-ignore', '-q', abs], { cwd: root }).status === 0;
+
 const exists = (file, target) => {
   const t = target.replace(/[#?].*$/, '');
   if (!t) return true;
@@ -68,7 +72,9 @@ const exists = (file, target) => {
     path.join(root, 'packages'),
     ...['client', 'shared', 'server'].map((p) => path.join(root, 'packages', p, 'src')),
   ];
-  return bases.some((b) => fs.existsSync(path.resolve(b, t)));
+  if (bases.some((b) => fs.existsSync(path.resolve(b, t)))) return true;
+  // A git-ignored path (a build output, a bake) is absent from a fresh worktree; that's not a dead reference.
+  return bases.some((b) => gitIgnored(path.resolve(b, t) + (t.endsWith('/') ? '/' : '')));
 };
 
 for (const file of docs) {

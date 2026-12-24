@@ -37,6 +37,7 @@ import { homedir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import {
   LOCK,
+  MODELS,
   STATES,
   TASKS,
   WORKTREES,
@@ -303,6 +304,7 @@ function view() {
           branch: t.meta.branch ?? null,
           split: !!t.meta.split,
           parent: t.meta.parent ?? null,
+          model: MODELS.includes(t.meta.model) ? t.meta.model : null,
           changed: statSync(t.path).mtimeMs,
           trail: (trails.get(t.slug) ?? []).slice(-10),
         };
@@ -335,7 +337,7 @@ function view() {
 const find = (state, file) => list(state).find((t) => t.file === file);
 
 const actions = {
-  create({ text, title, state }) {
+  create({ text, title, state, model }) {
     if (!text?.trim()) return 'the task is empty';
     if (!['todo', 'backlog'].includes(state)) return 'a new task goes to todo or backlog';
     const taken = new Set(STATES.flatMap((s) => list(s).map((t) => t.slug)));
@@ -343,7 +345,7 @@ const actions = {
     let slug = base;
     for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
     const body = `${title?.trim() ? `# ${title.trim()}\n\n` : ''}${text.trim()}\n`;
-    writeFileSync(resolve(TASKS, state, `${slug}.md`), body);
+    writeFileSync(resolve(TASKS, state, `${slug}.md`), formatTask({ model: MODELS.includes(model) && model !== MODELS[0] ? model : undefined }, body));
     logEvent({ slug, from: null, to: state, by: 'you' });
   },
   move({ file, from, to }) {
@@ -358,6 +360,14 @@ const actions = {
     if (!t) return 'that task has moved: the board will catch up';
     if (state === 'wip') return 'a task being worked cannot be edited';
     t.body = body.endsWith('\n') ? body : `${body}\n`;
+    save(t);
+  },
+  model({ file, state, model }) {
+    const t = find(state, file);
+    if (!t) return 'that task has moved: the board will catch up';
+    if (state === 'wip') return 'a task being worked keeps its model';
+    if (!MODELS.includes(model)) return 'no such model';
+    t.meta.model = model === MODELS[0] ? undefined : model;
     save(t);
   },
   answer({ file, answers }) {

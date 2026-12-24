@@ -23,6 +23,7 @@ node scripts/tasks-board.mjs --open # the board: write tasks, run, answer, watch
 - **Large tasks:** triage splits a task too big for one session into pieces, each its own file, and files the parent under `done/` as split. A worker may also queue follow-up tasks after its own.
 - **Usage:** a run is never billed: agents use the Claude subscription only, and the runner refuses to run while extra usage is turned on for the account. It will not start a task when a usage window is at 90% or more (`TASKS_USAGE_LIMIT=0.9`); `run --force`, or "Run anyway" on the board, overrules that. `TASKS_BUDGET_USD=5` also caps each agent call at that much usage, counted at API rates.
 - An agent works from the last commit: it cannot see uncommitted work in the main tree.
+- **Model:** each task is worked by Opus 5.6 unless you pick Fable 5.2 for it, when writing it or later in its sheet. The choice is a `model:` line at the top of the file, and pieces split from a task keep it.
 
 ## From the phone
 

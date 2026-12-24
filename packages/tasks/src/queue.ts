@@ -22,7 +22,9 @@ export interface Snapshot {
   usage: unknown;
 }
 
-export type OpType = 'create' | 'move' | 'save' | 'answer' | 'run' | 'stop';
+export type OpType = 'create' | 'move' | 'save' | 'model' | 'answer' | 'run' | 'stop';
+/** The models a task may be given, the default first: scripts/tasks.mjs holds the same list. */
+export const MODELS = ['claude-opus-5-6', 'claude-fable-5-2'];
 
 export interface Op {
   id: string;
@@ -51,7 +53,7 @@ export function cleanOp(type: string, a: Record<string, unknown>): { args: Recor
     case 'create':
       if (!str(a.text, 50_000) || !a.text.trim()) return { error: 'the task is empty or too long' };
       if (a.state !== 'todo' && a.state !== 'backlog') return { error: 'a new task goes to todo or backlog' };
-      return { args: { text: a.text, title: str(a.title, 120) ? a.title : '', state: a.state } };
+      return { args: { text: a.text, title: str(a.title, 120) ? a.title : '', state: a.state, model: MODELS.includes(a.model as string) ? a.model : MODELS[0] } };
     case 'move':
       if (!str(a.file, 130) || !FILE.test(a.file)) return { error: 'no such task' };
       if (!['backlog', 'todo', 'blocked', 'done'].includes(a.from as string)) return { error: 'a task being worked moves when its run ends' };
@@ -62,6 +64,11 @@ export function cleanOp(type: string, a: Record<string, unknown>): { args: Recor
       if (!['backlog', 'todo', 'blocked', 'done'].includes(a.state as string)) return { error: 'a task being worked cannot be edited' };
       if (!str(a.body, 100_000)) return { error: 'the text is too long' };
       return { args: { file: a.file, state: a.state, body: a.body } };
+    case 'model':
+      if (!str(a.file, 130) || !FILE.test(a.file)) return { error: 'no such task' };
+      if (!['backlog', 'todo', 'blocked', 'done'].includes(a.state as string)) return { error: 'a task being worked keeps its model' };
+      if (!MODELS.includes(a.model as string)) return { error: 'no such model' };
+      return { args: { file: a.file, state: a.state, model: a.model } };
     case 'answer': {
       if (!str(a.file, 130) || !FILE.test(a.file)) return { error: 'no such task' };
       const answers = Array.isArray(a.answers) ? a.answers : [];
@@ -108,6 +115,8 @@ export function labelOf(op: Op): string {
       return `${name} to ${String(op.args.to)}`;
     case 'save':
       return `edit ${name}`;
+    case 'model':
+      return `${name} on ${String(op.args.model) === MODELS[1] ? 'Fable 5.2' : 'Opus 5.6'}`;
     case 'answer':
       return `answers for ${name}`;
     case 'run':
@@ -140,6 +149,7 @@ export function withOps(snapshot: Snapshot, ops: Op[]): Snapshot {
         body: `${title ? `# ${title}\n\n` : ''}${text}\n`,
         order: null,
         branch: null,
+        model: a.model === MODELS[0] ? null : (a.model as string),
         changed: op.at,
         trail: [],
         waits: [],
@@ -155,6 +165,9 @@ export function withOps(snapshot: Snapshot, ops: Op[]): Snapshot {
     } else if (op.type === 'save') {
       const card = states[a.state as string]?.find((c) => c.file === a.file);
       if (card) Object.assign(card, { body: a.body, pending: true });
+    } else if (op.type === 'model') {
+      const card = states[a.state as string]?.find((c) => c.file === a.file);
+      if (card) Object.assign(card, { model: a.model === MODELS[0] ? null : a.model, pending: true });
     } else if (op.type === 'run') runner.requested = labelOf(op);
     else if (op.type === 'stop') runner.requested = runner.running ? labelOf(op) : null;
   }
