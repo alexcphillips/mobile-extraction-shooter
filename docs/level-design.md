@@ -54,6 +54,7 @@ How to lay out a building's floors before any geometry is built. The rules are t
 
 - **A few wide windows, each placed where a view earns it** *(the user's call)*: over a counter, onto an arrival point, into an atrium. Never a wall filled with small panes.
 - **An atrium is walled round** with those windows, not an open balcony, unless the map says otherwise.
+- **Bulletproof glass is rare and always wears its wire grid** (`bulletproof` on a pane or a wall opening): both sides see each other and neither can shoot, so it belongs where that standoff sends people round by another way in. Players trust that plain glass breaks, so never use one for the other's job.
 
 ### Loot rooms
 

@@ -47,7 +47,7 @@ export const WALL_DEFAULTS: WallSettings = {
   count: 1,
   gap: 0,
   glass: true,
-  glassColor: '#a8d4e0',
+  glassColor: '#c2cdc8',
 };
 
 export const RAILING_THICKNESS = 0.1;

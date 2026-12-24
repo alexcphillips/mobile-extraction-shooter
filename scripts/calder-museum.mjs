@@ -27,7 +27,7 @@ const C = {
   slab: '#b8b1a3',
   trim: '#6b5a44',
   dark: '#3a3d40',
-  glass: '#9fd0d8',
+  glass: '#c2cdc8',
   stair: '#a39c8e',
   rail: '#4a4d50',
   banner: '#7a2e2a',

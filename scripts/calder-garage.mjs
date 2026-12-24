@@ -22,7 +22,7 @@ const C = {
   ramp: '#8b8a85',
   column: '#c9a53a',
   steel: '#5d6166',
-  glass: '#9fd0d8',
+  glass: '#c2cdc8',
   blue: '#2f5f9a',
 };
 const out = ([x0, z0, x1, z1], d) => [x0 - d, z0 - d, x1 + d, z1 + d];

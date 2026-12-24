@@ -23,7 +23,7 @@ const C = {
   floor: '#b4bcc0', // the laundry's tiles
   wet: '#8f989c', // the decon side's sealed concrete
   sign: '#f0ece0',
-  glass: '#9fd0d8',
+  glass: '#c2cdc8',
   army: '#565f48',
   stencil: '#2f3a2a',
   plywood: '#b8975e',

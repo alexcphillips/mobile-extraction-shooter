@@ -244,6 +244,8 @@ export function buildMap(map: CompiledMap, opts: { bake?: boolean; free?: boolea
 
   const glass = map.glass.length ? buildGlass(map.glass) : null;
   if (glass) root.add(glass);
+  const tough = map.glass.filter((g) => g.bulletproof);
+  if (tough.length) root.add(buildBulletproof(tough));
 
   const water = buildWater(map.water);
   if (water) root.add(water);
@@ -746,13 +748,92 @@ function glassMatrix(g: CompiledGlass, m: THREE.Matrix4): THREE.Matrix4 {
 
 const UNIT_PANE = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
 
-/** All the panes as one instanced mesh, each its own tint: one draw call. */
+/** The size of a square of the wire grid in bulletproof glass, and how thick its wire is, in meters. */
+const WIRE_GRID = 0.16;
+const WIRE = 0.012;
+
+/** One square of the grid: thin tinted glass, with nearly solid wire along two edges. */
+function wireTexture(): THREE.DataTexture {
+  const n = 64;
+  const wire = Math.round((WIRE / WIRE_GRID) * n);
+  const data = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const on = x < wire || y < wire;
+      const shade = on ? 95 : 255;
+      data.set([shade, shade, shade, on ? 225 : 105], (y * n + x) * 4);
+    }
+  const t = new THREE.DataTexture(data, n, n, THREE.RGBAFormat, THREE.UnsignedByteType);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.magFilter = THREE.LinearFilter;
+  // Averaged with distance, so far panes read as evenly darker instead of shimmering.
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.generateMipmaps = true;
+  t.anisotropy = 4;
+  t.needsUpdate = true;
+  return t;
+}
+
+/** A bulletproof pane in its own frame, the grid in meters so every pane's squares match. */
+function wiredPane(g: CompiledGlass): THREE.BufferGeometry {
+  const geometry = new THREE.BoxGeometry(g.width, g.height, g.thickness).translate(
+    0,
+    g.height / 2,
+    0,
+  );
+  const p = geometry.getAttribute('position');
+  const normal = geometry.getAttribute('normal');
+  const uv = geometry.getAttribute('uv');
+  const color = new Float32Array(p.count * 3);
+  const tint = new THREE.Color(g.color);
+  for (let i = 0; i < p.count; i++) {
+    const side = Math.abs(normal.getX(i)) > 0.5;
+    const flat = Math.abs(normal.getY(i)) > 0.5;
+    uv.setXY(
+      i,
+      (side ? p.getZ(i) : p.getX(i)) / WIRE_GRID,
+      (flat ? p.getZ(i) : p.getY(i)) / WIRE_GRID,
+    );
+    tint.toArray(color, i * 3);
+  }
+  geometry.setAttribute('color', new THREE.BufferAttribute(color, 3));
+  return geometry;
+}
+
+function wiredMaterial(): THREE.MeshBasicMaterial {
+  const material = glassMaterial();
+  material.opacity = 1;
+  material.map = wireTexture();
+  material.vertexColors = true;
+  return material;
+}
+
+/**
+ * The bulletproof panes, with their wire grid so nobody takes them for glass that breaks:
+ * one draw call for them all, and none on a map without any.
+ */
+function buildBulletproof(panes: readonly CompiledGlass[]): THREE.Mesh {
+  const geometry = mergeGeometry(
+    panes.map((g) => wiredPane(g).toNonIndexed()),
+    panes.map((g) => new THREE.Matrix4().makeRotationY(g.yaw).setPosition(g.x, g.y, g.z)),
+  );
+  const mesh = new THREE.Mesh(geometry, wiredMaterial());
+  mesh.matrixAutoUpdate = false;
+  mesh.renderOrder = 1;
+  mesh.name = 'bulletproof-glass';
+  return mesh;
+}
+
+/**
+ * All the panes as one instanced mesh, each its own tint: one draw call. A bulletproof one
+ * keeps its place in it, so the indices are the sim's, at no size (buildBulletproof draws it).
+ */
 function buildGlass(glass: readonly CompiledGlass[]): THREE.InstancedMesh {
   const mesh = new THREE.InstancedMesh(UNIT_PANE, glassMaterial(), glass.length);
   const m = new THREE.Matrix4();
   const c = new THREE.Color();
   glass.forEach((g, i) => {
-    mesh.setMatrixAt(i, glassMatrix(g, m));
+    mesh.setMatrixAt(i, g.bulletproof ? glassMatrix(g, m).scale(NO_SIZE) : glassMatrix(g, m));
     mesh.setColorAt(i, c.setHex(g.color));
   });
   mesh.computeBoundingSphere();
@@ -767,6 +848,14 @@ function buildGlass(glass: readonly CompiledGlass[]): THREE.InstancedMesh {
  * geometry too, as the editor disposes what it drew.
  */
 export function buildGlassPane(g: CompiledGlass): THREE.Mesh {
+  if (g.bulletproof) {
+    const pane = new THREE.Mesh(wiredPane(g), wiredMaterial());
+    pane.position.set(g.x, g.y, g.z);
+    pane.rotation.y = g.yaw;
+    pane.renderOrder = 1;
+    pane.name = g.id;
+    return pane;
+  }
   const material = glassMaterial();
   material.color.setHex(g.color);
   const mesh = new THREE.Mesh(UNIT_PANE.clone(), material);
@@ -790,6 +879,7 @@ export function updateGlass(view: MapView, broken: readonly boolean[]): void {
 }
 
 const ZERO_MATRIX = new THREE.Matrix4().makeScale(0, 0, 0);
+const NO_SIZE = new THREE.Vector3(0, 0, 0);
 
 /** How far a door is drawn into its frame, past the sides and top. */
 const DOOR_LAP = 0.025;

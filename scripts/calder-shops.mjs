@@ -13,7 +13,7 @@ import { roomWalls, union } from './mapkit/rooms.mjs';
 import { wallTrims } from './mapkit/trims.mjs';
 import { tower } from './calder-blocks.mjs';
 
-const GLASS = '#9fd0d8';
+const GLASS = '#c2cdc8';
 const CEILING = 3.8;
 const ROOF = 0.35;
 const out = ([x0, z0, x1, z1], d) => [x0 - d, z0 - d, x1 + d, z1 + d];

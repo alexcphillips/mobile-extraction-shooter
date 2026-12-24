@@ -254,6 +254,8 @@ const wallSchema = z.strictObject({
       bottom: finite.refine((n) => n >= 0, 'must be 0 or more'),
       top: positive,
       glass: colorRefSchema.optional(),
+      /** Its glass never breaks (see glassSchema). */
+      bulletproof: z.boolean().optional(),
     }),
   ),
 });
@@ -683,6 +685,8 @@ const glassSchema = z.strictObject({
   thickness: positive.optional(),
   /** Its tint; drawn see-through. */
   color: colorRefSchema,
+  /** Never breaks and stops every shot, seen through the same; drawn with a wire grid. */
+  bulletproof: z.boolean().optional(),
 });
 
 /**

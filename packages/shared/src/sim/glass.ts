@@ -7,6 +7,9 @@ import { hypot3 } from '../math';
  * seen through, and broken for the rest of the raid by a shot (which goes on through), a
  * knife or a blast in reach. Breaking
  * is heard: enemies within GLASS.loudness go to look, less through walls.
+ *
+ * A bulletproof pane is seen through the same and never breaks: it stops shots, knives and
+ * blasts, and the AI goes round it rather than firing into it.
  */
 
 /** Glass tuning, in meters. */
@@ -42,9 +45,9 @@ export function glassHit(world: CollisionWorld, hit: RayHit): number {
   return hit.kind === 'solid' ? world.glassOf(hit.index) : -1;
 }
 
-/** Breaks pane i, if it's whole, with its event. */
+/** Breaks pane i, if it's whole and not bulletproof, with its event. */
 export function breakGlass(state: SimState, world: CollisionWorld, i: number, by: EntityId): void {
-  if (i < 0 || state.glass[i]) return;
+  if (i < 0 || state.glass[i] || world.glass[i]!.bulletproof) return;
   state.glass[i] = true;
   world.setGlassBroken(i, true);
   const g = world.glass[i]!;

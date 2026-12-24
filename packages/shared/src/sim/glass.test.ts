@@ -2,9 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { NavGrid } from '../nav/nav-grid';
 import { TICK_RATE } from '../tick';
 import { CollisionWorld, type GlassDef } from '../world/collision-world';
+import type { GrenadeDef } from '../content/items';
 import { spawnEnemy } from './ai';
 import { createItem } from './create-item';
 import { equip, heldWeapon } from './gear';
+import { breakGlassNear } from './glass';
+import { blastShare } from './grenades';
 import { STOMACH } from './health';
 import {
   createState,
@@ -19,8 +22,17 @@ import { TEST_ITEMS as items } from './test-items';
 import { giveWeapon } from './weapons';
 
 /** A pane 2 m wide and 2.5 m tall across z = paneZ, facing along z. */
-function makeWorld(paneZ: number): CollisionWorld {
-  const pane: GlassDef = { x: 0, y: 0, z: paneZ, yaw: 0, width: 2, height: 2.5, thickness: 0.02 };
+function makeWorld(paneZ: number, bulletproof = false, width = 2): CollisionWorld {
+  const pane: GlassDef = {
+    x: 0,
+    y: 0,
+    z: paneZ,
+    yaw: 0,
+    width,
+    height: 2.5,
+    thickness: 0.02,
+    bulletproof,
+  };
   return new CollisionWorld({
     terrain: {
       minX: -40,
@@ -122,6 +134,62 @@ describe('glass', () => {
       expect(state.glass).toEqual([true]);
       expect(enemy.ai!.awareness).toBe(heard ? 'suspicious' : 'unaware');
     }
+  });
+
+  it('bulletproof, stops shots and stays whole, still seen through', () => {
+    const world = makeWorld(5, true);
+    const state = createState(1);
+    const shooter = spawnCharacter(state, world, 0, 10);
+    const target = spawnCharacter(state, world, 0, 0, Math.PI);
+    const whole = [...target.health.hp];
+    giveWeapon(shooter, items, 'rifle', [], 'round');
+    const fire = { [shooter.id]: input({ ...lookAt(shooter, 0, 1, 0), fire: true }) };
+    step(state, world, items, fire);
+    expect(state.events.find((e) => e.type === 'shot')).toMatchObject({ hit: 'world' });
+    for (let k = 0; k < TICK_RATE; k++) step(state, world, items, fire);
+    expect(state.glass).toEqual([false]);
+    expect([...target.health.hp]).toEqual(whole);
+    expect(world.raycast(0, 1, 10, 0, 0, -1, 20, undefined, true)).toBe(Infinity);
+    expect(world.bulletproofWithin(0, 1, 10, 0, 0, -1, 20)).toBe(true);
+    // A state that says it's broken doesn't open it.
+    world.setGlassBroken(0, true);
+    expect(world.raycast(0, 1, 10, 0, 0, -1, 20)).toBeCloseTo(4.99);
+  });
+
+  it('bulletproof, stops a blast', () => {
+    for (const [bulletproof, reached] of [
+      [true, false],
+      [false, true],
+    ] as const) {
+      const world = makeWorld(5, bulletproof, 12);
+      const state = createState(1);
+      const near = spawnCharacter(state, world, 0, 4);
+      breakGlassNear(state, world, 0, 1, 6, 6, near.id);
+      const def = { radius: 6 } as GrenadeDef;
+      expect(blastShare(world, def, 0, 1, 6, near) > 0).toBe(reached);
+    }
+  });
+
+  it('bulletproof, is gone round by the AI, which fires only once clear of it', () => {
+    const world = makeWorld(5, true, 8);
+    const nav = new NavGrid(world);
+    const state = createState(1);
+    const player = spawnCharacter(state, world, 0, 10);
+    const enemy = spawnEnemy(state, world, 0, 0, 0, Math.PI);
+    giveWeapon(enemy, items, 'rifle', [], 'round');
+    let shots = 0;
+    let intoPane = 0;
+    for (let k = 0; k < 20 * TICK_RATE && !player.health.dead; k++) {
+      step(state, world, items, { [player.id]: input() }, nav);
+      for (const e of state.events)
+        if (e.type === 'shot' && e.by === enemy.id) {
+          shots++;
+          if (Math.abs(e.toZ - 5) < 0.1 && Math.abs(e.toX) < 4) intoPane++;
+        }
+    }
+    expect(shots).toBeGreaterThan(0);
+    expect(intoPane / shots).toBeLessThan(0.1);
+    expect(Math.hypot(enemy.x, enemy.z)).toBeGreaterThan(2);
   });
 
   it('fills in a state saved before glass, all whole', () => {

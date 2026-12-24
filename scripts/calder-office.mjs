@@ -22,7 +22,7 @@ const C = {
   carpet: '#5f6f7c',
   concrete: '#8d8f8c',
   dark: '#2b3138',
-  glass: '#9fd0d8',
+  glass: '#c2cdc8',
   slab: '#6f8ea0',
   slabLow: '#62808f',
   line: '#43596a',

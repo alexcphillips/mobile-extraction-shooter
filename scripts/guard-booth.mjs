@@ -231,7 +231,7 @@ const booth = {
     body: '#d9d4c7',
     trim: '#3d5a73',
     roof: '#4a4f54',
-    glass: '#9fc8d0',
+    glass: '#c2cdc8',
     counter: '#8a8f93',
     screen: '#3f8fa6',
     sign: '#f2f2f2',

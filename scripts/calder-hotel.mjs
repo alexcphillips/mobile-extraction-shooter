@@ -21,7 +21,7 @@ const C = {
   bronze: '#3a332d', // window bays
   trim: '#a98f5c', // champagne gold: cornices and bands
   window: '#2c3a48',
-  glass: '#9fd0d8',
+  glass: '#c2cdc8',
   inside: '#e0d8c8',
   floor: '#cfc7b8', // marble
   upper: '#34425a', // carpet

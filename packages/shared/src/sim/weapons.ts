@@ -1020,7 +1020,7 @@ function castShot(
   // Glass in the way breaks and the shot goes on, unless it hits someone before it.
   for (let n = 0; n < GLASS.maxPerShot; n++) {
     const pane = glassHit(world, worldHit);
-    if (pane < 0) break;
+    if (pane < 0 || world.glass[pane]!.bulletproof) break;
     if (raycastCharacters(state, ox, oy, oz, dx, dy, dz, wd, c.id, charHit) < Infinity) break;
     // Only the host breaks it: until then the shot is drawn stopping there.
     if (predict) break;

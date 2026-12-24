@@ -2207,6 +2207,19 @@ function Inspector(props: {
         <div className="ed-row">
           {vec('size', ['w', 'h'])}
           {num('thickness', 'thick', 0.02)}
+          <label title="Never breaks and stops every shot; drawn with a wire grid">
+            <input
+              type="checkbox"
+              checked={n.bulletproof === true}
+              onChange={(e) =>
+                edit((m) => {
+                  if (e.target.checked) (m as typeof n).bulletproof = true;
+                  else delete (m as typeof n).bulletproof;
+                })
+              }
+            />
+            bulletproof
+          </label>
         </div>
       )}
       {n.type === 'patrol' && <PatrolFields editor={editor} node={n} point={props.point} />}
@@ -2678,7 +2691,10 @@ function WallFields(props: {
               onChange={(e) =>
                 change(k, (g) => {
                   if (e.target.checked) g.glass = props.tint;
-                  else delete g.glass;
+                  else {
+                    delete g.glass;
+                    delete g.bulletproof;
+                  }
                 })
               }
             />
@@ -2690,6 +2706,21 @@ function WallFields(props: {
               value={o.glass}
               onChange={(e) => change(k, (g) => (g.glass = e.target.value))}
             />
+          )}
+          {o.glass !== undefined && (
+            <label title="Its glass never breaks and stops every shot; drawn with a wire grid">
+              <input
+                type="checkbox"
+                checked={o.bulletproof === true}
+                onChange={(e) =>
+                  change(k, (g) => {
+                    if (e.target.checked) g.bulletproof = true;
+                    else delete g.bulletproof;
+                  })
+                }
+              />
+              bulletproof
+            </label>
           )}
           <button
             title="Fill this window in"

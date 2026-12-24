@@ -1830,6 +1830,22 @@ export function clearLine(
   return throughLeaves || !world.foliageWithin(ox, oy, oz, dx / d, dy / d, dz / d, d);
 }
 
+/** Whether bulletproof glass stops a shot from c's eye at (x, y, z) that it can see through. */
+function shotStopped(
+  world: CollisionWorld,
+  c: Character,
+  x: number,
+  y: number,
+  z: number,
+): boolean {
+  const oy = eyeHeight(c);
+  const dx = x - c.x;
+  const dy = y - oy;
+  const dz = z - c.z;
+  const d = hypot3(dx, dy, dz);
+  return d > 1e-6 && world.bulletproofWithin(c.x, oy, c.z, dx / d, dy / d, dz / d, d);
+}
+
 /**
  * How far the nearest living player is from an eye at (x, eye, z); 0 if one can see it
  * (within sight range). Infinity with none. For spawning enemies out of players' way.
@@ -3708,6 +3724,7 @@ function raging(
           w.mag > 0 &&
           w.reloading === 0 &&
           Math.abs(angleDiff(c.yaw, aimYaw)) < AI.fireCone * DEG &&
+          !shotStopped(world, c, r.x, ty, r.z) &&
           clearOfAllies(state, c, by, r.x, ty, r.z);
       }
       return true;
@@ -4611,6 +4628,7 @@ function landsFrom(
   const dz = z - oz;
   const d = hypot3(dx, dy, dz);
   if (d < 1e-6) return true;
+  if (world.bulletproofWithin(ox, oy, oz, dx / d, dy / d, dz / d, d)) return false;
   const hit = world.raycast(ox, oy, oz, dx / d, dy / d, dz / d, d, undefined, true);
   return hit >= d - TACTICS.coverSlack;
 }
@@ -5380,6 +5398,8 @@ function fight(
     tz = p.z;
   }
   const across = hypot(tx - c.x, tz - c.z);
+  // Seen through bulletproof glass: it holds its fire and goes round to them.
+  const stopped = sees && shotStopped(world, c, tx, ty, tz);
 
   let moving = hold;
   if (hold) {
@@ -5405,7 +5425,8 @@ function fight(
   } else if (
     // Jug walks right at you, firing (AI-7), and on round cover that shows only your head
     // rather than shooting into its edge (2026-11-08).
-    ((ai.skill.charge && headOnly) ||
+    (stopped ||
+      (ai.skill.charge && headOnly) ||
       across >
         (ai.skill.charge
           ? JUG.chargeClose
@@ -5441,6 +5462,7 @@ function fight(
 
   const ready =
     sees &&
+    !stopped &&
     ai.reaction <= 0 &&
     w.mag > 0 &&
     w.reloading === 0 &&

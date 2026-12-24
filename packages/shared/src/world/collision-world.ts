@@ -134,6 +134,8 @@ export interface GlassDef {
   width: number;
   height: number;
   thickness: number;
+  /** Never breaks: seen through like the rest, but it stops every shot, knife and blast. */
+  bulletproof?: boolean;
 }
 
 /** Everything the simulation collides with, as plain data. The map loader produces it. */
@@ -291,6 +293,8 @@ export class CollisionWorld {
   /** Taken out for good (a door that vanishes): its solid is moved far away. */
   private readonly doorGone: Uint8Array;
   private readonly glassBroken: Uint8Array;
+  /** Solid indices of the bulletproof panes; empty on most maps. */
+  private readonly bulletproof: readonly number[];
   private readonly grid: StaticGrid;
   /** Each solid's bounding rectangle (min x, min z, max x, max z), over all a door's poses. */
   private readonly bounds: Float64Array;
@@ -389,6 +393,7 @@ export class CollisionWorld {
       this.setSolid(i++, b.x, b.z, b.hx, b.hz, b.yaw, b.y - b.hy, b.y + b.hy, b.y + b.hy);
     }
     this.glassBroken = new Uint8Array(this.glass.length);
+    this.bulletproof = this.glass.flatMap((g, k) => (g.bulletproof ? [this.firstGlass + k] : []));
 
     // A door's cell rectangle covers all its poses.
     const rects = new Float64Array(this.solidCount * 4);
@@ -462,10 +467,11 @@ export class CollisionWorld {
 
   /**
    * Breaks a pane (or mends it, for a state loaded over this world): broken, its solid is
-   * moved far away, so every query misses it with no check of its own.
+   * moved far away, so every query misses it with no check of its own. A bulletproof one
+   * stays whole whatever the state says.
    */
   setGlassBroken(pane: number, broken: boolean): void {
-    if (this.isGlassBroken(pane) === broken) return;
+    if (this.glass[pane]!.bulletproof || this.isGlassBroken(pane) === broken) return;
     this.glassBroken[pane] = broken ? 1 : 0;
     const g = this.glass[pane]!;
     const o = (this.firstGlass + pane) * STRIDE;
@@ -842,6 +848,25 @@ export class CollisionWorld {
       this.faceNormal(bestSolid, bestFace, dx, dy, dz, best, hit);
     }
     return best;
+  }
+
+  /**
+   * Whether bulletproof glass is within maxDist along a unit direction: what a line of sight
+   * passes and a shot doesn't.
+   */
+  bulletproofWithin(
+    ox: number,
+    oy: number,
+    oz: number,
+    dx: number,
+    dy: number,
+    dz: number,
+    maxDist: number,
+  ): boolean {
+    for (let k = 0; k < this.bulletproof.length; k++)
+      if (this.raySolid(this.bulletproof[k]!, ox, oy, oz, dx, dy, dz, maxDist) < maxDist)
+        return true;
+    return false;
   }
 
   /**

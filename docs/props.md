@@ -278,7 +278,7 @@ The user loved a mall atrium's main stairs in this look (the map is gone) and wa
 | Treads, landings, pale stone | `#e6e0d3` |
 | Balustrades, plinths, columns, planters | `#3d4148` |
 | Brass rail caps and trim | `#c8a24b` |
-| Glass (drawn see-through) | `#9fd0d8` |
+| Glass (drawn see-through; nearly neutral, never blue) | `#c2cdc8` |
 | Atrium floor field / arcade floor and tile lines | `#cfc8b9` / `#b7b0a2` |
 | Tree trunk / soil | `#6b4f35` / `#5a4632` |
 | Tree crown, dark to light | `#3f7d4a`, `#4f9558`, `#63ad69` |

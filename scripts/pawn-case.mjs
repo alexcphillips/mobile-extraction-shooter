@@ -51,7 +51,7 @@ const pawnCase = {
   colors: {
     base: '#5a4636',
     frame: '#8a7c62',
-    glass: '#a9c4cc',
+    glass: '#c2cdc8',
     goods: '#b08d45',
     goods2: '#8d9296',
     panel: '#4a3a2d',

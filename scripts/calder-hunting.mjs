@@ -25,7 +25,7 @@ const C = {
   roof: '#3c4a3e',
   gable: '#5d4430',
   steel: '#3d4448',
-  glass: '#9fd0d8',
+  glass: '#c2cdc8',
   sign: '#e8dcc0',
   stair: '#6f6a60',
   dado: '#4a3a2c',

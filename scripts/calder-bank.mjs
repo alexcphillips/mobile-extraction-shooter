@@ -26,7 +26,7 @@ const C = {
   bronze: '#6b5638',
   brass: '#b08d45',
   dark: '#2f353a',
-  glass: '#9fd0d8',
+  glass: '#c2cdc8',
   stair: '#8f8b82',
   walnut: '#553a2a',
   carpet: '#5b3f3c',

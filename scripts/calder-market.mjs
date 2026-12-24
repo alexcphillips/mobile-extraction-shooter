@@ -21,7 +21,7 @@ const C = {
   awning: '#a8443a',
   sign: '#e9e3d0',
   iron: '#33383b',
-  glass: '#9fd0d8',
+  glass: '#c2cdc8',
 };
 const FOOT = [228, 84, 258, 130];
 const FLATS = [230, 86, 254, 116];

@@ -66,6 +66,10 @@ Enemies that move and fight through the same simulation as players, on any map, 
 
 - **Each boss with behavior of his own has his own doc** under [bosses/](bosses/): [the Captain](bosses/captain.md).
 
+### Bulletproof glass
+
+- It sees and is seen through it like any glass, but holds its fire and walks round to a clear shot: rounds spent on a pane that never breaks look broken.
+
 ## Decisions
 
 - **The nav grid and its coarse graph are baked at build time and shipped with the game** *(Claude's call, when the user left it to Claude)*: the columns, links, wading and the regions, which cost seconds on Port, are made by the build (`packages/client/nav-bake.mjs`) into a gzipped file per map, fetched while the map compiles. Only doors' and ladders' links and the components are built at load. A bigger download was traded for the load time. A bake carries a fingerprint of the collision world it was made for (`worldFingerprint` in `packages/shared/src/nav/bake.ts`); a bake that doesn't match, or none, means a live build, so a stale bake only costs time. Not committed: the build makes them from the code it ships with, and in dev the server bakes on request, again whenever the map, prefabs or shared code change. The editor always builds live.

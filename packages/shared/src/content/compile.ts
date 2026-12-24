@@ -338,7 +338,9 @@ export interface TerrainPaint {
 
 /** A map file's `terrain.ground` as the renderer reads it; undefined if it has none. */
 export function terrainPaint(
-  ground: { colors: readonly string[]; cells: readonly string[]; blend?: boolean | undefined } | undefined,
+  ground:
+    | { colors: readonly string[]; cells: readonly string[]; blend?: boolean | undefined }
+    | undefined,
 ): TerrainPaint | undefined {
   if (!ground) return undefined;
   const cols = ground.cells[0]?.length ?? 0;
@@ -868,9 +870,7 @@ class Compiler {
           .slice(markers)
           .filter(
             (m): m is Extract<CompiledMarker, { type: 'lootSpawn' }> =>
-              m.type === 'lootSpawn' &&
-              !m.keep &&
-              (m.oneOf === undefined || m.unit !== undefined),
+              m.type === 'lootSpawn' && !m.keep && (m.oneOf === undefined || m.unit !== undefined),
           );
         if (!spots.length)
           this.fail(id, `spotLoot, but ${node.prefab} has no loose spot to take it`);
@@ -1104,7 +1104,10 @@ class Compiler {
         ('loot' in node && node.loot) ||
         ('switch' in node && node.switch))
     )
-      this.fail(path, `a scaled prefab can't hold a ${node.type}${'loot' in node && node.loot ? ' with loot' : ''}`);
+      this.fail(
+        path,
+        `a scaled prefab can't hold a ${node.type}${'loot' in node && node.loot ? ' with loot' : ''}`,
+      );
 
     // Not drawn: a solid only to movement (a map's edge), or to everything with stopsShots.
     if (node.type === 'box' && node.stopsShots && !node.invisible)
@@ -1246,7 +1249,11 @@ class Compiler {
           } else {
             const cs = Math.cos(yaw);
             const sn = Math.sin(yaw);
-            const c: Vec3 = [x + mid[0] * cs + mid[2] * sn, y + mid[1], z - mid[0] * sn + mid[2] * cs];
+            const c: Vec3 = [
+              x + mid[0] * cs + mid[2] * sn,
+              y + mid[1],
+              z - mid[0] * sn + mid[2] * cs,
+            ];
             out.foliage.push(plainBox(c, half[0], half[1], half[2], yaw));
           }
         }
@@ -1281,6 +1288,7 @@ class Compiler {
             height: o.top - o.bottom,
             thickness: GLASS_THICKNESS,
             color: this.color(o.glass, scope, path),
+            ...(o.bulletproof ? { bulletproof: true } : {}),
           });
         });
         return;
@@ -1434,6 +1442,7 @@ class Compiler {
           height: node.size[1],
           thickness: node.thickness ?? GLASS_THICKNESS,
           color: this.color(node.color, scope, path),
+          ...(node.bulletproof ? { bulletproof: true } : {}),
         });
         return;
 
