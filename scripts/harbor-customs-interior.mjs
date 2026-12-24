@@ -5,15 +5,15 @@
 // - A piece stands centered on its plan rectangle, its back to the nearest wall; chairs go to the
 //   desks and tables by themselves (the plan doesn't draw them).
 // - Pieces come from the shared props and Customs' own kit (harbor-customs-kit.mjs).
-// - Left for the loot pass (LATER): the pieces that are nothing but loot. The cabinets, lockers
-//   and chests laid here are containers with their prefab's own roll until then.
+// - What the containers and the loose spots roll: harbor-customs-loot.mjs.
 // - Also here: the roller door's stuck curtain, and the cold store's panel lining and cooling unit.
 import { FLOOR, FLOORS } from './harbor-customs-plan.mjs';
 import { onWall, piece, row, settle, TURNS } from './harbor-dorms-interior.mjs';
 import { drawn, prefab, r2 } from './mapkit/nodes.mjs';
 import { FLOOR_TOP } from './mapkit/rooms.mjs';
 
-const LATER = new Set(['seized goods case', 'relic crate', 'vault', 'jewelry case']);
+/** Left out: the Long Room holds nothing for now (the user's call). */
+const EMPTY = (name, r) => name === 'seized goods case' && r.name === 'Long Room';
 /** The rest the bones or the grounds build. */
 const ELSEWHERE = new Set(['(column)', 'wall stub']);
 const long = ([x0, z0, x1, z1]) => Math.max(x1 - x0, z1 - z0);
@@ -25,7 +25,7 @@ const ONE = {
   arch: 'metal-detector-arch', vending: 'vending-machine', filing: 'filing-cabinet', 'bunker-generator': 'bunker-generator',
   'battery-rack': 'battery-rack', 'cable-drum': 'cable-drum', 'x-ray': 'baggage-xray', 'exam table': 'exam-table',
   'reception desk': 'reception-desk', 'water cooler': 'water-cooler', rack: 'bond-shelf', crate: 'freight-crate',
-  'statue plinth': 'museum-bust', 'cataloging table': 'cataloging-table', rubble: 'rubble-heap', 'cargo pallet': 'contraband-pallet',
+  'statue plinth': 'museum-bust', 'relic crate': 'freight-crate', 'seized goods case': 'museum-vitrine', 'cataloging table': 'cataloging-table', rubble: 'rubble-heap', 'cargo pallet': 'contraband-pallet',
   workbench: 'workbench', 'tool chest': 'tool-chest', 'van panels': 'van-panels', 'haul table': 'folding-table', cabinet: 'metal-cabinet',
   toilet: 'dorm-toilet', basin: 'dorm-sink', 'counting table': 'cash-counting-table', 'cash pallet': 'cash-pallet', 'cash shelf': 'cash-shelf',
   'bag cage': 'cash-bag-cage', 'fume hood': 'fume-hood', 'map table': 'chart-table', 'equipment rack': 'radio-rack', bookcase: 'bookcase-tall',
@@ -39,7 +39,7 @@ const ROW = {
 const WALL = { 'baby-change shelf': 'baby-change-shelf', 'monitor wall': 'monitor-wall', 'case board': 'case-board', screen: 'wall-screen' };
 
 /** A desk and the chair pulled up to its front, or (`back`) turned so the sitter faces that way. */
-function desk(id, rect, room, yaw) {
+export function desk(id, rect, room, yaw) {
   const d = piece(id, rect, room, yaw == null ? {} : { yaw });
   const [bx, bz] = TURNS.find((t) => t.yaw === d.yaw).back;
   const [cx, cz] = mid(rect);
@@ -60,11 +60,15 @@ function lay({ name, rect }, r) {
   const room = r.rect;
   const [x0, z0, x1, z1] = rect;
   const [cx, cz] = mid(rect);
-  if (LATER.has(name) || ELSEWHERE.has(name)) return [];
+  if (EMPTY(name, r) || ELSEWHERE.has(name)) return [];
   if (ONE[name]) return [piece(ONE[name], rect, room)];
   if (ROW[name]) return row(ROW[name][0], rect, room, Math.max(1, Math.floor(long(rect) / ROW[name][1] + 0.05)));
   if (WALL[name]) return [{ ...onWall(WALL[name], rect, room), wall: true }];
   switch (name) {
+    case 'vault': // a safe is always a container, with its searched look (looting.md)
+      return [{ ...piece('office-safe', rect, room, { yaw: 180 }), loot: { container: 'office-safe', searched: 'office-safe-open' } }];
+    case 'jewelry case': // on a desk of its own
+      return [piece('metal-desk', rect, room), { ...piece('jewelry-case', rect, room), up: 0.76 }];
     case 'bench':
       return [piece(r.name === 'Security post' ? 'locker-bench' : 'mall-bench', rect, room)];
     case 'desk':
@@ -96,7 +100,6 @@ function lay({ name, rect }, r) {
         [0, 1, 2].map((k) => piece('evidence-shelf', [a, b + ((d - b) * k) / 3, c, b + ((d - b) * (k + 1)) / 3], room, { yaw: back === 90 ? 270 : 90 })),
       );
     case 'shelving':
-      // the strongroom's stand bare until the loot pass
       return row({ Archive: 'file-shelf', 'Seizure room': 'evidence-shelf', Strongroom: 'dorm-shelving' }[r.name] ?? 'metal-shelving', rect, room, Math.floor(long(rect) / 1.25));
     case 'van, half stripped': // driven in from the yard, nose east, its stripped side to the cargo
       return [piece('van-stripped', rect, room, { yaw: 90 })];
@@ -136,7 +139,7 @@ export function customsInterior() {
       const laid = r.things.flatMap((t) => lay(t, r));
       settle(laid, r.rect);
       const tag = (r.name || r.kind).toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      laid.forEach((p, j) => out.push(prefab(p.id, p.x, p.z, { id: `customs-${k + 1}-${tag}-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }) }, y)));
+      laid.forEach((p, j) => out.push(prefab(p.id, p.x, p.z, { id: `customs-${k + 1}-${tag}-${i + 1}-in-${j + 1}`, ...(p.yaw && { yaw: p.yaw }), ...(p.loot && { loot: p.loot }) }, y + (p.up ?? 0))));
       if (r.name === 'Cold store') out.push(...coldStore(r));
     });
   });

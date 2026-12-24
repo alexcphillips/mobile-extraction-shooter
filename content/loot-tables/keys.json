@@ -13,8 +13,10 @@
     { "item": "decon-booth-key", "weight": 1.56 },
     { "item": "ferry-server-room-key", "weight": 1.43 },
     { "item": "customs-director-key", "weight": 1.11 },
+    { "item": "harbor-antiquities-key", "weight": 1.11 },
     { "item": "citadel-key", "weight": 1 },
     { "item": "bank-deposit-key", "weight": 0.92 },
+    { "item": "harbor-strongroom-key", "weight": 0.88 },
     { "item": "voltex-server-key", "weight": 0.86 },
     { "item": "hotel-command-key", "weight": 0.85 }
   ]

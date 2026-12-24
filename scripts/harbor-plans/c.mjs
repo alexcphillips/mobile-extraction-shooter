@@ -118,6 +118,8 @@ export default terrainPlan({
   dorms: [{ block: '2', at: [97.5, 428.5], yaw: 180 }, { block: '1', at: [100.5, 391], yaw: 180 }],
   // Customs (scripts/harbor-customs-plan.mjs) is drawn in map coordinates: `at` is where its ground height is read.
   customs: { at: [280, 400] },
+  // The container depot (scripts/harbor-depot-plan.mjs), the same way.
+  depot: { at: [163, 240] },
   props: [],
   buildings: [
     { id: 'coast-guard-ops', tag: 'CG operations 28x16, 2 fl', n: 'M1', kind: 'draw', rect: [72, 52, 100, 68], h: 7.5, name: 'Coast guard operations: 28x16, 2 floors (radar and radio room, watch office)' },
@@ -141,8 +143,9 @@ export default terrainPlan({
     { id: 'dorm-1', built: true, n: 'M6', rect: [71.5, 379, 100.5, 391] },
     { id: 'cable-station', tag: 'Cable station 12x10', n: 'm2', kind: 'small', rect: [36, 294, 48, 304], h: 4, name: 'Cable landing station: 12x10 (server racks)' },
     { id: 'lock-keeper', tag: 'Lock keeper 8x6', n: 'm3', kind: 'small', rect: [442, 416, 450, 422], h: 4, name: 'Lock keeper hut: 8x6' },
-    { id: 'depot-warehouse', tag: 'Cross-dock warehouse 26x60', n: 'M7', kind: 'mid', rect: [150, 206, 176, 266], h: 9, name: 'Cross-dock warehouse: 26x60, one hall, loading docks both sides, mezzanine office' },
-    { id: 'depot-office', tag: 'Depot office 12x8', n: 'M7', kind: 'small', rect: [180, 206, 192, 214], h: 4, name: 'Depot office and gate: 12x8' },
+    // the depot's warehouse and gate office are built (scripts/harbor-depot.mjs); its container yard isn't yet
+    { id: 'depot-warehouse', built: true, n: 'M7', rect: [150, 206, 176, 266] },
+    { id: 'depot-office', built: true, n: 'M7', rect: [193, 207, 203, 215] },
     { id: 'depot-stacks-1', tag: 'Containers', n: 'M7', kind: 'small', rect: [222, 210, 250, 218], h: 5.2, name: 'Container stack, two high' },
     { id: 'depot-stacks-2', tag: 'Containers', n: 'M7', kind: 'small', rect: [222, 226, 246, 234], h: 2.6, name: 'Container stack, one high' },
     { id: 'depot-stacks-3', tag: 'Containers', n: 'M7', kind: 'small', rect: [226, 242, 252, 250], h: 5.2, name: 'Container stack, two high' },
@@ -204,7 +207,7 @@ export default terrainPlan({
     ] },
     { id: 'field-walls', name: 'Old field walls', line: [[64, 312], [100, 306], [138, 318]], line2: [[100, 306], [104, 352]], what: 'Dry stone walls from before the woods grew back: low lines of cover across the lower hillside, with gaps where they\'ve fallen' },
   ],
-  spawn: { id: 'shelf-west', x: 230, z: 296, yaw: 90 },
+  spawn: { id: 'shelf-west', x: 262, z: 322, yaw: 90 },
   extract: { id: 'north-gate', name: 'North gate', points: [[300, 2], [314, 2], [314, 14], [300, 14]] },
   labels: [],
   tags: [[60, 140, 'BLUFF +16'], [400, 60, 'SHELF +8'], [150, 160, 'SHELF +8'], [440, 360, 'QUAY +2'], [230, 365, 'QUAY +2'], [40, 330, 'HILLSIDE'], [470, 462, 'SEA'], [366, 320, 'BASIN']],

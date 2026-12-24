@@ -33,6 +33,14 @@ How to lay out a building's floors before any geometry is built. The rules are t
 - **A furnished sheet at scale comes first** *(the user's rule)*: every room, door, stair, window and piece of furniture at its true size, each room measured, shown to the user and reshaped with them before a wall is built. Reference sheets: `scripts/harbor-dorms-plan.mjs`, `scripts/harbor-customs-plan.mjs` (the header lists what the sheet can draw).
 - **Borrowing from a proven classic level is fine:** take its ideas (how its buildings sit, how its floors flow), never its plan as drawn.
 
+### Laid out as the real place works
+
+- **No random scatter** *(the user's rule)*: every piece on a plan, indoors or in a yard, stands where the place's work would put it. Placing pieces one by one to break up views reads as scatter, however good the sightlines measure, and is rejected.
+- **Find the place's order first, then furnish it:** what comes in, where it goes, what stands in rows. Racks and containers stand in parallel rows with one aisle width, docks line up with the aisles, desks and benches share a line. Repeated pieces keep one spacing.
+- **Break long views with that order, not against it:** a wall between two halls, a gap in each row staggered from the next row's, a tunnel through a rack, a vehicle at work in a lane.
+- **A big floor is split into halls you can tell apart,** each with its own job, not one hall filled with cover.
+- Reference: `scripts/harbor-depot-plan.mjs`, where rows, docks and chutes come from shared spacings rather than coordinates typed one at a time.
+
 ### Rooms
 
 - **No room smaller than the room rule** *(the user's call)*: at least 4 m wide and 19 m², and at least 55% of its floor walkable round its furniture; no tiny bathrooms. The numbers live in the plan script (`RULE`), and the sheet marks any room that breaks them.

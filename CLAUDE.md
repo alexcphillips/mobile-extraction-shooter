@@ -17,6 +17,22 @@ Read only what the task needs. **Code and `content/` are the source of truth;** 
 - [docs/platforms.md](docs/platforms.md): the plan for installed apps (iOS, Android, Steam) from the same client, in the same session format; the notes and open questions behind it.
 - [docs/customization.md](docs/customization.md): the plan for choosing your character's look (face, hair, skin, outfit), in the same session format; examples for the user come first (LK-0), and the fairness rules a look must keep.
 
+## Designing maps and buildings
+For any work on a map, a building, a yard or its grounds. Read the doc for the step you're on **before** drawing or placing anything; the map rules under Standing rules below apply too.
+
+1. **Before a plan:** [docs/level-design.md](docs/level-design.md) → Principles and Planning a building; the map's own doc in [docs/features/maps/](docs/features/maps/) for its places and the user's calls; [port-lessons.md](docs/features/maps/port-lessons.md) → Rules for what went wrong before.
+2. **Plan first:** a furnished sheet at scale goes to the user, and nothing is built until they approve it. References: `scripts/harbor-customs-plan.mjs` (rooms), `scripts/harbor-depot-plan.mjs` (halls and yards).
+3. **Building it:** [docs/props.md](docs/props.md) for props and prefabs, [docs/exteriors.md](docs/exteriors.md) for outsides and grounds, [docs/features/environment.md](docs/features/environment.md) for woods and ground cover.
+4. **Its loot:** [docs/features/looting.md](docs/features/looting.md), and level-design.md → Loot rooms.
+5. **Checking it:** level-design.md → Review checklist, How to check, and Reviewing a POI.
+
+The rules most often broken:
+- **No random scatter** (the user's rule: "unacceptable"). Every piece stands where the real place's work would put it, in rows, lines and shared spacings. Never place pieces one by one to break a view or fill a gap. level-design.md → Laid out as the real place works.
+- **Every room has a job** and is told apart at a glance; one that can't be filled with reasons is shrunk or cut, never padded.
+- **Never a door in front of a stair,** and no door inside a hall.
+- **Close a route with something that belongs there** (a fence, a container), never a lone box.
+- **Never** a church, a school or a portacabin, on any map.
+
 ## Standing rules
 - **Run `node scripts/check.mjs` before handing work back.** It works out from the changed files which gates apply (overlap and fake-cover for a touched map, flicker for a touched prefab, docs-check, spelling, typecheck, quiet vitest), runs them and prints one table; fix what fails. When the tree holds other uncommitted work than the session's own, name the session's files with `--files`. `--plan` lists the gates without running them.
 - **Heavy work takes a shared slot.** Two heavy jobs at once across every session on the Mac (8 GB): browser screenshots, bot raids, check.mjs and map generators wait for one via `scripts/heavy-slot.mjs`. A new script that launches a browser or many workers calls `heavySlot()` first; `node scripts/heavy-slot.mjs` shows who holds the slots and the machine's load.

@@ -1,0 +1,134 @@
+{
+  "formatVersion": 3,
+  "id": "cage-panel",
+  "name": "Store cage panel",
+  "tags": ["industrial"],
+  "colors": {
+    "frame": "#4a5058",
+    "mesh": "#8a9094"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.47, 0, 0],
+      "size": [0.06, 2.9, 0.06],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.47, 0, 0],
+      "size": [0.06, 2.9, 0.06],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.05, 0],
+      "size": [0.88, 0.06, 0.05],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.84, 0],
+      "size": [0.88, 0.06, 0.05],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.42, 0],
+      "size": [0.88, 0.05, 0.05],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 0.11, 0],
+      "size": [0.016, 1.31, 0.016],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [-0.22, 1.47, 0],
+      "size": [0.016, 1.37, 0.016],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.11, 0],
+      "size": [0.016, 1.31, 0.016],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.47, 0],
+      "size": [0.016, 1.37, 0.016],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 0.11, 0],
+      "size": [0.016, 1.31, 0.016],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [0.22, 1.47, 0],
+      "size": [0.016, 1.37, 0.016],
+      "color": "mesh"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.36, 0],
+      "size": [0.88, 0.012, 0.01],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.62, 0],
+      "size": [0.88, 0.012, 0.01],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.88, 0],
+      "size": [0.88, 0.012, 0.01],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.14, 0],
+      "size": [0.88, 0.012, 0.01],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 1.74, 0],
+      "size": [0.88, 0.012, 0.01],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2, 0],
+      "size": [0.88, 0.012, 0.01],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.26, 0],
+      "size": [0.88, 0.012, 0.01],
+      "color": "mesh",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0, 2.52, 0],
+      "size": [0.88, 0.012, 0.01],
+      "color": "mesh",
+      "collide": false
+    }
+  ]
+}

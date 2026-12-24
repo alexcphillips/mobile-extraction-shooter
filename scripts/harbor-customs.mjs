@@ -12,8 +12,8 @@
 // - The house's open stair and U stair, the seizure building's wide stair, the Long Room's columns.
 // - The collapse (harbor-collapse-kit.mjs): the fallen slab, and the walls broken down round it.
 // The furniture is harbor-customs-interior.mjs. The outsides are
-// harbor-customs-exterior.mjs, the yard harbor-customs-grounds.mjs. Not yet: loot, the two locks.
-import { BRIDGE, FLOOR, FLOORS, HOUSE, SHED, SHED_UPPER } from './harbor-customs-plan.mjs';
+// harbor-customs-exterior.mjs, the yard harbor-customs-grounds.mjs. The loot: harbor-customs-loot.mjs.
+import { ANTIQUITIES_KEY, BRIDGE, FLOOR, FLOORS, HOUSE, SHED, SHED_UPPER, STRONGROOM_KEY } from './harbor-customs-plan.mjs';
 import { box, prefab, r2, r3 } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';
 import { planSegments, roomWalls, union } from './mapkit/rooms.mjs';
@@ -36,8 +36,8 @@ export const LOOK = {
   cold: '#bfc4c2', // the cold store's insulated door
   glass: '#c2cdc8',
 };
-// The two key rooms' locks go in with the loot pass, which places their keys: a locked door's key
-// must be findable on its map (loot-rules.test.mjs). Until then both are plain doors.
+/** The key rooms' locks, by their door's wall line: [line along z, room, key]. */
+const LOCKS = [[318, 'Antiquities', ANTIQUITIES_KEY], [294, 'Strongroom', STRONGROOM_KEY]];
 
 /**
  * Windows in the outside walls, which the plan leaves to the building: [axis, line, middle, width,
@@ -154,6 +154,8 @@ function floorOpenings(k, segs) {
 
 /** A door's leaf, or two meeting in the middle where the opening is over 1.5 m. */
 function leaves({ axis, c, at, w, y, h, outside, locked, cold }) {
+  const lock = locked && LOCKS.find(([line]) => line === c);
+  if (locked && !lock) throw new Error(`customs: no lock for the door at ${c}, ${at}`);
   const pair = w > 1.5;
   const lw = pair ? r2(w / 2 - 0.03) : r2(w - 0.04);
   // local +x is map +x on a wall along x, map −z on one along z
@@ -164,6 +166,7 @@ function leaves({ axis, c, at, w, y, h, outside, locked, cold }) {
       pos: axis === 'x' ? [r2(u), r2(y), r2(c)] : [r2(c), r2(y), r2(u)],
       ...(axis === 'z' && { yaw: 90 }),
       size: [lw, r2(h - 0.02)],
+      ...(lock && { name: lock[1], key: lock[2], thickness: 0.12 }),
       ...(side > 0 && { hinge: 'right' }),
       color: cold ? LOOK.cold : outside || locked ? LOOK.steel : LOOK.wood,
     };

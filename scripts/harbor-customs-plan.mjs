@@ -15,6 +15,9 @@ export const SHED = [312, 390.8, 338, 417.8];
 export const BRIDGE = [298, 401, 312, 404]; // upper floor only, over the yard between the buildings
 export const SHED_UPPER = [312, 390.8, 338, 412.8]; // the seizure building's upper floor: the lobby below has a flat roof
 export const FLOOR = 4.2; // the upper floor's height, both buildings, so the bridge runs level
+/** The two key rooms' keys (content/items): for the doors in harbor-customs.mjs. */
+export const STRONGROOM_KEY = 'harbor-strongroom-key';
+export const ANTIQUITIES_KEY = 'harbor-antiquities-key';
 
 // stairwells are walled all round, a door at the stair's foot and one at its head
 // a piece: [label, x0, z0, x1, z1, tall]; tall is eye-height cover; a name in brackets is solid but unlabeled

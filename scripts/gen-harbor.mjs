@@ -6,13 +6,13 @@
 // tall marker for each site's landmark, one spawn and one way out. A dev raid each, tagged test and draft.
 //
 //   node scripts/gen-harbor.mjs [c|a|valley] [--dry-run]   (default c)
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mixCars } from './mapkit/cars.mjs';
 import { writeGenerated, writeOnce } from './mapkit/generated.mjs';
 import { box, group, label, prefab, r2, r3, yawAlongX } from './mapkit/nodes.mjs';
-import { importTs, SHARED } from './mapkit/import-ts.mjs';
+import { importTs, readContent, SHARED } from './mapkit/import-ts.mjs';
 import { mergeCells, shoreFaces, shoreFall, shoreHoles } from './mapkit/shore.mjs';
 import { floorAt, layClutter, layEdge, layTrees, layUnder } from './mapkit/tree-layout.mjs';
 import { DORM_BLOCKS, dormBlock, dormFootprints, dormRoofTop } from './harbor-dorms.mjs';
@@ -22,6 +22,10 @@ import { CUSTOMS_RECTS, customsBones } from './harbor-customs.mjs';
 import { customsInterior } from './harbor-customs-interior.mjs';
 import { customsExterior } from './harbor-customs-exterior.mjs';
 import { customsGrounds } from './harbor-customs-grounds.mjs';
+import { customsLoot } from './harbor-customs-loot.mjs';
+import { DEPOT_RECTS, depotBones, depotGate } from './harbor-depot.mjs';
+import { depotGateInterior, depotInterior } from './harbor-depot-interior.mjs';
+import { DOCK } from './harbor-depot-plan.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -245,7 +249,7 @@ const DORM_RECTS = (P.dorms ?? []).flatMap(({ block, at: [ax, az], yaw = 0 }) =>
   }),
 );
 /** Every finished building's outline: the paving stops at them. */
-const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : [])];
+const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : [])];
 
 /**
  * A rail tunnel under the ground between two square-ended cuttings, along x on the terrain's
@@ -373,6 +377,8 @@ function landmarks() {
 
 /** The roads' center lines as drawn (corners rounded), sampled about every meter. */
 const lib = await importTs([SHARED]);
+/** Every prefab, for the loot pass: it lays loose loot on the furniture's own surfaces. */
+const PREFABS = () => lib.loadById(lib.PREFAB_FORMAT, Object.fromEntries(readdirSync(resolve(ROOT, 'content/prefabs')).filter((f) => f.endsWith('.json')).map((f) => [`content/prefabs/${f}`, readContent(`prefabs/${f}`)])));
 const ROAD_LINES = () => ROADS.map((r) => {
   const { x, z } = lib.centerline(r.points, r.radius ?? lib.ROAD.radius);
   return { half: r.width / 2, pts: x.map((v, k) => [v, z[k]]) };
@@ -789,7 +795,9 @@ const map = {
       return group(`Dorms block ${block}`, [...bones, ...outside, ...dormsInterior(b)], { pos: [x, r2(groundAt(x, z)), z], ...(yaw && { yaw }) });
     }),
     // Customs, drawn in the map's own coordinates: only its height is the ground's
-    ...(P.customs ? [group('Customs', [...customsBones(), ...customsInterior(), ...customsExterior()], { pos: [0, r2(groundAt(...P.customs.at)), 0] }), group('Customs grounds', customsGrounds(), { pos: [0, r2(groundAt(...P.customs.at)), 0] })] : []),
+    ...(P.customs ? [group('Customs', customsLoot([...customsBones(), ...customsInterior(), ...customsExterior()], lib, PREFABS()), { pos: [0, r2(groundAt(...P.customs.at)), 0] }), group('Customs grounds', customsGrounds(), { pos: [0, r2(groundAt(...P.customs.at)), 0] })] : []),
+    // the container depot, in the map's own coordinates too: the warehouse's y 0 is its floor, a dock over the ground
+    ...(P.depot ? [group('Depot warehouse', [...depotBones(), ...depotInterior()], { pos: [0, r2(groundAt(...P.depot.at) + DOCK), 0] }), group('Depot gate', [...depotGate(), ...depotGateInterior()], { pos: [0, r2(groundAt(...P.depot.at)), 0] })] : []),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
       // on a site's paved pad a prop stands on the paving, otherwise on the ground
