@@ -55,7 +55,7 @@ export function cleanOp(type: string, a: Record<string, unknown>): { args: Recor
     case 'create':
       if (!str(a.text, 50_000) || !a.text.trim()) return { error: 'the task is empty or too long' };
       if (a.state !== 'todo' && a.state !== 'backlog') return { error: 'a new task goes to todo or backlog' };
-      return { args: { text: a.text, title: str(a.title, 120) ? a.title : '', state: a.state, model: MODELS.includes(a.model as string) ? a.model : MODELS[0] } };
+      return { args: { text: a.text, title: typeof a.title === 'string' ? a.title.slice(0, 120) : '', state: a.state, model: MODELS.includes(a.model as string) ? a.model : MODELS[0] } };
     case 'move':
       if (!str(a.file, 130) || !FILE.test(a.file)) return { error: 'no such task' };
       if (!['backlog', 'todo', 'blocked', 'done'].includes(a.from as string)) return { error: 'a task being worked moves when its run ends' };
@@ -91,11 +91,18 @@ export function cleanOp(type: string, a: Record<string, unknown>): { args: Recor
 
 // The two below repeat scripts/tasks.mjs and scripts/tasks-board.mjs, for the preview only:
 // the Mac names the file and writes the answers itself when it applies the request.
-const slugOf = (name: string): string =>
-  name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+function freeSlug(name: string, max: number, taken: Set<string>): string {
+  const base =
+    name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-/, '')
+      .slice(0, max)
+      .replace(/-$/, '') || 'task';
+  let slug = base;
+  for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+  return slug;
+}
 
 function withAnswers(body: string, answers: string[]): string {
   const at = body.lastIndexOf('## Blocked');
@@ -144,12 +151,14 @@ export function withOps(snapshot: Snapshot, ops: Op[]): Snapshot {
     const i = list?.findIndex((c) => c.file === file) ?? -1;
     return i < 0 ? undefined : list!.splice(i, 1)[0];
   };
+  const taken = new Set(Object.values(states).flatMap((cards) => cards.map((c) => c.slug)));
   for (const op of ops) {
     const a = op.args;
     if (op.type === 'create') {
       const title = String(a.title ?? '').trim();
       const text = String(a.text).trim();
-      const slug = slugOf(title || text.split(/\s+/).slice(0, 7).join(' ')).slice(0, 60) || 'task';
+      const slug = freeSlug(title || text.split(/\s+/).slice(0, 7).join(' '), 60, taken);
+      taken.add(slug);
       states[a.state as string]!.push({
         file: `${slug}.md`,
         slug,

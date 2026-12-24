@@ -47,13 +47,14 @@ import {
   WORKTREES,
   branchExists,
   formatTask,
+  freeSlug,
   git,
   list,
   logEvent,
   move,
   queue,
   save,
-  slugOf,
+  separateNames,
 } from './tasks.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -314,6 +315,8 @@ function progressOf(task) {
 }
 
 function view() {
+  // While a run is going the names are its own to sort out: it holds the files' paths.
+  if (!child && !runnerPid()) separateNames();
   const events = readEvents();
   const last = new Map(events.map((e) => [e.slug, e.to]));
   const tasks = STATES.flatMap((s) => list(s));
@@ -377,12 +380,9 @@ const actions = {
   create({ text, title, state, model }) {
     if (!text?.trim()) return 'the task is empty';
     if (!['todo', 'backlog'].includes(state)) return 'a new task goes to todo or backlog';
-    const taken = new Set(STATES.flatMap((s) => list(s).map((t) => t.slug)));
-    const base = slugOf(title?.trim() || text.trim().split(/\s+/).slice(0, 7).join(' ')).slice(0, 60) || 'task';
-    let slug = base;
-    for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+    const slug = freeSlug(title?.trim() || text.trim().split(/\s+/).slice(0, 7).join(' '), 60);
     const body = `${title?.trim() ? `# ${title.trim()}\n\n` : ''}${text.trim()}\n`;
-    writeFileSync(resolve(TASKS, state, `${slug}.md`), formatTask({ model: MODELS.includes(model) && model !== MODELS[0] ? model : undefined }, body));
+    writeFileSync(resolve(TASKS, state, `${slug}.md`), formatTask({ model: MODELS.includes(model) && model !== MODELS[0] ? model : undefined }, body), { flag: 'wx' });
     logEvent({ slug, from: null, to: state, by: 'you' });
   },
   move({ file, from, to }) {

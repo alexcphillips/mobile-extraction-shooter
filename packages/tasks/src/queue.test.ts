@@ -44,6 +44,11 @@ describe('withOps', () => {
     expect(states.todo![1]).toMatchObject({ slug: 'fix-the-fee-rounding', pending: true, body: 'Fix the fee rounding\n' });
   });
 
+  it('names new tasks apart from the ones there, so a move of one cannot reach another', () => {
+    const add = op('create', { text: 'x', title: ' A ', state: 'todo' });
+    expect(withOps(snapshot, [add, add]).states.todo!.map((c) => c.file)).toEqual(['a.md', 'a-2.md', 'a-3.md']);
+  });
+
   it('shows an answered task back in todo with its answers written in', () => {
     const { states } = withOps(snapshot, [op('answer', { file: 'timer.md', answers: ['Server', 'Yes\nfine'] })]);
     expect(states.blocked).toHaveLength(0);

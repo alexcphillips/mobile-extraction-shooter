@@ -212,6 +212,7 @@ if (all) {
     if (LOOT.test(f)) loot = true;
     if (f.startsWith('scripts/mapkit/')) tests.add('mapkit');
     if (f.startsWith('scripts/uikit/')) tests.add('uikit');
+    if (/^scripts\/tasks(-board)?\.mjs$/.test(f)) tests.add('tasks');
   }
   if (prefabs.size) mapsPlacing([...prefabs]).forEach((m) => maps.add(m));
   maps.forEach((m) => fakeMaps.add(m));
