@@ -20,6 +20,8 @@ import { dormsExterior } from './harbor-dorms-exterior.mjs';
 import { dormsInterior } from './harbor-dorms-interior.mjs';
 import { CUSTOMS_RECTS, customsBones } from './harbor-customs.mjs';
 import { customsInterior } from './harbor-customs-interior.mjs';
+import { customsExterior } from './harbor-customs-exterior.mjs';
+import { customsGrounds } from './harbor-customs-grounds.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -787,7 +789,7 @@ const map = {
       return group(`Dorms block ${block}`, [...bones, ...outside, ...dormsInterior(b)], { pos: [x, r2(groundAt(x, z)), z], ...(yaw && { yaw }) });
     }),
     // Customs, drawn in the map's own coordinates: only its height is the ground's
-    ...(P.customs ? [group('Customs', [...customsBones(), ...customsInterior()], { pos: [0, r2(groundAt(...P.customs.at)), 0] })] : []),
+    ...(P.customs ? [group('Customs', [...customsBones(), ...customsInterior(), ...customsExterior()], { pos: [0, r2(groundAt(...P.customs.at)), 0] }), group('Customs grounds', customsGrounds(), { pos: [0, r2(groundAt(...P.customs.at)), 0] })] : []),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
       // on a site's paved pad a prop stands on the paving, otherwise on the ground

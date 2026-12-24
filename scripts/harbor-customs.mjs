@@ -11,19 +11,20 @@
 //   lobby's roof with its parapet; the bridge.
 // - The house's open stair and U stair, the seizure building's wide stair, the Long Room's columns.
 // - The collapse (harbor-collapse-kit.mjs): the fallen slab, and the walls broken down round it.
-// The furniture is harbor-customs-interior.mjs. Not yet: the outside dressing, the yard's fence, loot, the two locks.
+// The furniture is harbor-customs-interior.mjs. The outsides are
+// harbor-customs-exterior.mjs, the yard harbor-customs-grounds.mjs. Not yet: loot, the two locks.
 import { BRIDGE, FLOOR, FLOORS, HOUSE, SHED, SHED_UPPER } from './harbor-customs-plan.mjs';
 import { box, prefab, r2, r3 } from './mapkit/nodes.mjs';
 import { railing } from './mapkit/railing.mjs';
 import { planSegments, roomWalls, union } from './mapkit/rooms.mjs';
 
-const CEIL = 3.95; // a storey's ceiling over its floor: the collapse kit's walls are this tall
-const TOP = FLOOR + CEIL; // the upper floor's ceiling
+export const CEIL = 3.95; // a storey's ceiling over its floor: the collapse kit's walls are this tall
+export const TOP = FLOOR + CEIL; // the upper floor's ceiling
 const BRIDGE_TOP = FLOOR + 3;
 const T = 0.1; // half a wall
 // A door's least width: at 0.9 m the AI's path has exactly one cell to pass, and rounding shuts it out of some rooms
 const NARROWEST = 1;
-const LOOK = {
+export const LOOK = {
   inside: '#b7b2a6', // the collapse kit's plaster
   house: '#b3a28a',
   seizures: '#9a9c98',
