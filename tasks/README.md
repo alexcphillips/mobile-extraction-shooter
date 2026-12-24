@@ -38,6 +38,6 @@ node scripts/tasks-board.mjs --phone-setup   # a one-time link: open it on the p
 - A session lasts a day; "Lock" on the page ends it.
 - The Mac's address and sync key are in `tasks/.sync.json`. Deleting it stops the sync.
 
-Sleep: a run keeps the Mac awake until it ends, but a closed lid still sleeps it. Leave the lid open and the power in for a long queue. Asleep, nothing is lost: tasks and requests wait on the Worker.
+Sleep: a run keeps the Mac awake until it ends. "Keep Mac awake" on the board does the same with no run going, until it is switched off, so requests from the phone are picked up at once; switched on from the phone, it takes hold the next time the Mac is awake. The screen still turns off, and a closed lid still sleeps the Mac. Leave the lid open and the power in for a long queue. Asleep, nothing is lost: tasks and requests wait on the Worker.
 
 How it works, and the settings, are in the header of [scripts/tasks.mjs](../scripts/tasks.mjs).

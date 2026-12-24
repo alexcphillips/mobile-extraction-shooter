@@ -26,6 +26,10 @@
 // actions as a click on this page. Only this side ever calls out: nothing can reach the Mac.
 // A sleeping Mac syncs when it wakes, and the requests wait until then.
 //
+// The "Keep Mac awake" switch holds one `caffeinate -i` while it is on: a sleeping process that
+// holds a power assertion, so it costs no CPU, and the display may still turn off. It is told to
+// end with this server, and the choice is kept in tasks/.awake so a restarted server takes it up again.
+//
 // A task moved by hand in the file system is noticed on the next poll and logged as moved
 // by you, so the trails stay whole.
 import { createServer } from 'node:http';
@@ -60,6 +64,7 @@ const SYNC_SECONDS = 20;
 const AGENT = 'com.mes.tasks-board';
 const PLIST = resolve(homedir(), 'Library/LaunchAgents', `${AGENT}.plist`);
 const EVENTS = resolve(TASKS, '.events.jsonl');
+const AWAKE = resolve(TASKS, '.awake'); // there while the switch is on
 const MOVE_TO = ['backlog', 'todo', 'done'];
 
 for (const s of STATES) mkdirSync(resolve(TASKS, s), { recursive: true });
@@ -217,9 +222,40 @@ function startRun(once, force) {
   return null;
 }
 
+// ---- keeping the Mac awake ----
+
+let awake = null; // the caffeinate process while the switch is on
+
+/** Idle sleep only (-i): the screen still turns off, and a closed lid still sleeps the Mac. */
+function holdAwake() {
+  const c = spawn('caffeinate', ['-i', '-w', String(process.pid)], { stdio: 'ignore' });
+  awake = c;
+  // Ended by something else: the switch must not go on saying the Mac is held awake.
+  const gone = () => {
+    if (awake === c) awake = null;
+  };
+  c.on('error', (e) => {
+    console.log(`keep awake: ${e.message}`);
+    gone();
+  });
+  c.on('exit', gone);
+}
+
+function setAwake(on) {
+  if (!on) {
+    rmSync(AWAKE, { force: true });
+    awake?.kill();
+    awake = null;
+    return;
+  }
+  writeFileSync(AWAKE, '');
+  if (!awake) holdAwake();
+}
+
 for (const sig of ['SIGINT', 'SIGTERM'])
   process.on(sig, () => {
     child?.kill('SIGINT');
+    awake?.kill();
     process.exit(0);
   });
 
@@ -326,6 +362,7 @@ function view() {
     events: events.slice(-40).reverse(),
     runner: { running: !!pid || !!child, here: !!child, startedAt: child ? startedAt : null, log, held },
     usage: readUsage(),
+    awake: { on: !!awake },
     sync: syncNote,
   };
 }
@@ -372,6 +409,7 @@ const actions = {
     if (!child) return 'no run was started from this page';
     child.kill('SIGINT');
   },
+  awake: ({ on }) => setAwake(on === true),
 };
 
 // ---- sync with the board's Worker ----
@@ -471,6 +509,7 @@ const server = createServer((req, res) => {
 server.listen(PORT, '127.0.0.1', () => {
   const url = `http://localhost:${PORT}`;
   console.log(`task board: ${url}`);
+  if (existsSync(AWAKE)) holdAwake();
   if (argv.includes('--open')) spawn('open', [url], { stdio: 'ignore' });
   syncLoop();
 });

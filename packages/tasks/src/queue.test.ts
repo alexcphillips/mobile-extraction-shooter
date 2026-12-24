@@ -20,6 +20,11 @@ describe('cleanOp', () => {
     expect(cleanOp('run', { once: 'yes', force: true })).toEqual({ args: { once: false, force: true } });
   });
 
+  it('takes the awake switch only as on or off', () => {
+    expect(cleanOp('awake', { on: false, extra: 1 })).toEqual({ args: { on: false } });
+    expect(cleanOp('awake', {})).toHaveProperty('error');
+  });
+
   it('refuses what the board itself would never send', () => {
     expect(cleanOp('create', { text: '  ', state: 'todo' })).toHaveProperty('error');
     expect(cleanOp('create', { text: 'x', state: 'wip' })).toHaveProperty('error');
@@ -56,6 +61,12 @@ describe('withOps', () => {
     ]);
     expect(states.todo).toHaveLength(0);
     expect(states.backlog).toEqual([expect.objectContaining({ file: 'a.md', state: 'backlog', body: 'A2\n', pending: true })]);
+  });
+
+  it('shows the awake switch as asked for, and as the Mac has it otherwise', () => {
+    const held = { ...snapshot, awake: { on: true } };
+    expect(withOps(held, []).awake).toEqual({ on: true });
+    expect(withOps(held, [op('awake', { on: false })]).awake).toEqual({ on: false, pending: true });
   });
 
   it('shows a run as asked for, and leaves the snapshot itself alone', () => {

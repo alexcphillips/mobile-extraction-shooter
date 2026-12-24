@@ -20,9 +20,11 @@ export interface Snapshot {
   events: unknown[];
   runner: { running: boolean; here: boolean; log: string[]; held: boolean; requested?: string | null };
   usage: unknown;
+  /** The Mac's "keep awake" switch. Missing from a board too old to have one. */
+  awake?: { on: boolean; pending?: boolean };
 }
 
-export type OpType = 'create' | 'move' | 'save' | 'answer' | 'run' | 'stop';
+export type OpType = 'create' | 'move' | 'save' | 'answer' | 'run' | 'stop' | 'awake';
 
 export interface Op {
   id: string;
@@ -72,6 +74,9 @@ export function cleanOp(type: string, a: Record<string, unknown>): { args: Recor
       return { args: { once: a.once === true, force: a.force === true } };
     case 'stop':
       return { args: {} };
+    case 'awake':
+      if (typeof a.on !== 'boolean') return { error: 'on or off?' };
+      return { args: { on: a.on } };
     default:
       return { error: 'not found' };
   }
@@ -114,6 +119,8 @@ export function labelOf(op: Op): string {
       return op.args.force ? 'run (past the usage line)' : op.args.once ? 'run one task' : 'run the queue';
     case 'stop':
       return 'stop the run';
+    case 'awake':
+      return op.args.on ? 'keep the Mac awake' : 'let the Mac sleep';
   }
 }
 
@@ -122,6 +129,7 @@ export function withOps(snapshot: Snapshot, ops: Op[]): Snapshot {
   const states: Record<string, Card[]> = {};
   for (const s of STATES) states[s] = (snapshot.states[s] ?? []).map((c) => ({ ...c }));
   const runner = { ...snapshot.runner, requested: null as string | null };
+  let awake = snapshot.awake;
   const take = (state: unknown, file: unknown): Card | undefined => {
     const list = states[state as string];
     const i = list?.findIndex((c) => c.file === file) ?? -1;
@@ -157,6 +165,7 @@ export function withOps(snapshot: Snapshot, ops: Op[]): Snapshot {
       if (card) Object.assign(card, { body: a.body, pending: true });
     } else if (op.type === 'run') runner.requested = labelOf(op);
     else if (op.type === 'stop') runner.requested = runner.running ? labelOf(op) : null;
+    else if (op.type === 'awake') awake = { on: a.on === true, pending: true };
   }
-  return { ...snapshot, states, runner };
+  return { ...snapshot, states, runner, ...(awake ? { awake } : {}) };
 }
