@@ -105,6 +105,14 @@
   #lock { position: fixed; inset: 0; background: var(--bg); display: grid; place-content: center; gap: 14px; text-align: center; padding: 24px; z-index: 5; }
   #lock[hidden] { display: none; }
   #lock button { padding: 14px 22px; font-size: 16px; }
+  .switch { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; color: var(--dim); }
+  .switch[hidden] { display: none; }
+  .switch input { appearance: none; -webkit-appearance: none; width: 34px; height: 20px; margin: 0; border-radius: 99px; background: var(--card); border: 1px solid var(--dim); position: relative; cursor: pointer; }
+  .switch input::before { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--dim); transition: transform .15s; }
+  .switch input:checked { background: var(--accent); border-color: var(--accent); }
+  .switch input:checked::before { transform: translateX(14px); background: #0d1522; }
+  .switch input:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .switch.pending input { border-style: dashed; opacity: .6; }
   .empty { color: var(--dim); font-size: 12px; padding: 6px 2px; }
 </style>
 </head>
@@ -122,6 +130,7 @@
   <span id="usage" class="row"></span>
   <span class="spacer"></span>
   <span id="runError" class="error"></span>
+  <label id="awakeSwitch" class="switch" hidden title="Stops the Mac sleeping when idle, on battery too. The screen still turns off, and closing the lid still sleeps it."><input id="awake" type="checkbox" role="switch">Keep Mac awake</label>
   <button id="force" class="warn" hidden>Run anyway</button>
   <button id="run" class="primary">Run queue</button>
   <button id="runOnce">Run one task</button>
@@ -378,6 +387,9 @@ function draw(force) {
   $('mac').textContent = !mac ? (state.sync === 'on' ? 'phone sync on' : `phone sync: ${state.sync}`)
     : !mac.seen ? 'the Mac has never synced'
     : away ? `Mac asleep or offline, last seen ${ago(Date.now() - (mac.now - mac.seen))} ago` : 'Mac online';
+  $('awakeSwitch').hidden = !state.awake;
+  $('awakeSwitch').classList.toggle('pending', !!state.awake?.pending);
+  $('awake').checked = !!state.awake?.on;
   const line = 'Stopped at the usage line.';
   if (r.held && !r.running && !asked) $('runError').textContent = line;
   else if ($('runError').textContent === line) $('runError').textContent = '';
@@ -497,6 +509,7 @@ $('text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaK
 $('run').onclick = () => post('run', {}, $('runError'));
 $('runOnce').onclick = () => post('run', { once: true }, $('runError'));
 $('force').onclick = () => post('run', { force: true }, $('runError'));
+$('awake').onchange = async (e) => { if (!(await post('awake', { on: e.target.checked }, $('runError')))) draw(false); };
 $('stop').onclick = () => post('stop', {}, $('runError'));
 poll();
 setInterval(poll, 3000);

@@ -147,8 +147,9 @@ export class TaskQueue extends DurableObject<Env> {
     const clean = cleanOp(type, body);
     if ('error' in clean) return json({ error: clean.error }, clean.error === 'not found' ? 404 : 400);
     if (ops.length >= MAX_OPS) return json({ error: 'too much is waiting for the Mac already' }, 429);
-    // One run request at a time: a second press replaces the first.
-    const kept = type === 'run' || type === 'stop' ? ops.filter((op) => op.type !== 'run' && op.type !== 'stop') : ops;
+    // One run request at a time, and one of the awake switch: a second press replaces the first.
+    const replaces = type === 'run' || type === 'stop' ? ['run', 'stop'] : type === 'awake' ? ['awake'] : [];
+    const kept = ops.filter((op) => !replaces.includes(op.type));
     kept.push({ id: crypto.randomUUID(), at: Date.now(), type: type as Op['type'], args: clean.args });
     await this.ctx.storage.put('ops', kept);
     return json(await this.view());
