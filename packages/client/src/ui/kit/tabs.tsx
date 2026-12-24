@@ -6,6 +6,8 @@ export interface Tab {
   label: string;
   /** New things behind the tab, as a count badge. */
   count?: number;
+  /** A badge of the page's own in the count's place, for more than new things. */
+  badge?: ReactNode;
 }
 
 /** A tab bar (ui.md, Tab bar): uppercase labels, the open tab in text with an accent underline. */
@@ -30,7 +32,7 @@ export function TabBar({
           onClick={() => onChange(t.id)}
         >
           {t.label}
-          <CountBadge n={t.count ?? 0} />
+          {t.badge ?? <CountBadge n={t.count ?? 0} />}
         </button>
       ))}
     </div>
