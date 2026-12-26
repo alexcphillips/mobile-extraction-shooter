@@ -42,6 +42,8 @@ import { berth } from './harbor-berth.mjs';
 import { berthExterior, shipExterior } from './harbor-ship-exterior.mjs';
 import { captain, shipBones, shipZone } from './harbor-ship.mjs';
 import { shipInterior } from './harbor-ship-interior.mjs';
+import { portalCells, railEnd, westPortal } from './harbor-railend.mjs';
+import { LINE as RAIL_LINE, PORTAL } from './harbor-railend-plan.mjs';
 import { FRAME as SUB, SUB_RECT, substation, substationLine } from './harbor-substation.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -339,7 +341,7 @@ function tunnel(t) {
 /**
  * The railways: from `at`, heading `heading` degrees (0 is +x, 90 is +z), a run of 6 m
  * `track` pieces ('s') and 15-degree `track-curve` bends ('c', turning toward +heading), with
- * a buffer stop at each end. Its points every meter, for keeping paving off its bed.
+ * a buffer stop at each end; `skip` lists pieces (from 1) that something else lays. Its points every meter, for keeping paving off its bed.
  */
 const BEND = { radius: 30, angle: 15 };
 const TRACK_LINE = [];
@@ -358,11 +360,11 @@ function tracks() {
       for (let c = 0; c < count; c++, k++) {
         const [dx, dz] = dir();
         if (kind === 's') {
-          n.push(prefab('track', x + dx * 3, z + dz * 3, { id: `${t.id}-track-${k + 1}`, yaw: r2(-h) }, t.y));
+          if (!t.skip?.includes(k + 1)) n.push(prefab('track', x + dx * 3, z + dz * 3, { id: `${t.id}-track-${k + 1}`, yaw: r2(-h) }, t.y));
           mark(x, z, x + dx * 6, z + dz * 6);
           [x, z] = [x + dx * 6, z + dz * 6];
         } else {
-          n.push(prefab('track-curve', x, z, { id: `${t.id}-bend-${k + 1}`, yaw: r2(-h) }, t.y));
+          if (!t.skip?.includes(k + 1)) n.push(prefab('track-curve', x, z, { id: `${t.id}-bend-${k + 1}`, yaw: r2(-h) }, t.y));
           // round the bend's center, a radius to the +heading side
           const [cx, cz] = [x - dz * BEND.radius, z + dx * BEND.radius];
           const a0 = Math.atan2(z - cz, x - cx);
@@ -441,6 +443,7 @@ const FACES = [
 const PORTAL_CLEAR = 8;
 function faceInWay(x, z) {
   if (P.tunnels.some((t) => x > t.x0 - PORTAL_CLEAR && x < t.x1 + PORTAL_CLEAR && Math.abs(z - t.z) < 14)) return true;
+  if (P.railEnd && x > PORTAL.back - PORTAL_CLEAR && x < PORTAL.mouth + PORTAL_CLEAR && Math.abs(z - RAIL_LINE) < 18) return true;
   if (P.rails.some((r) => nearLine(r.pts, x, z, 3))) return true;
   return nearRoad(x, z, 1) || onCrossing(x, z);
 }
@@ -784,7 +787,7 @@ const map = {
     origin: [0, 0],
     cellSize: cell,
     heights,
-    holes: [...shoreHoles(FALL), ...P.tunnels.flatMap(tunnelCells), ...PIT_CELLS].sort((a, b) => a[1] - b[1] || a[0] - b[0]),
+    holes: [...shoreHoles(FALL), ...P.tunnels.flatMap(tunnelCells), ...(P.railEnd ? portalCells(cell) : []), ...PIT_CELLS].sort((a, b) => a[1] - b[1] || a[0] - b[0]),
     color: C.grass,
     cliffColor: C.cliff,
     ground: groundPaint(),
@@ -847,6 +850,8 @@ const map = {
     // the Dorms' grounds, in the map's own coordinates: y 0 is the ground the blocks stand on.
     // After every other group with cars in it, so mixCars turns none of theirs into another
     ...(P.dorms.length ? [group('Dorms grounds', dormsGrounds(P, (x, z) => groundAt(x, z) - groundAt(...P.dorms[0].at)), { pos: [0, r2(groundAt(...P.dorms[0].at)), 0] })] : []),
+    // the rail end and the west portal, in the map's own coordinates: y 0 is the rails' bed
+    ...(P.railEnd ? [group('West portal', westPortal(), { pos: [0, r2(groundAt(...P.railEnd.at)), 0] }), group('Rail end', railEnd(), { pos: [0, r2(groundAt(...P.railEnd.at)), 0] })] : []),
     group('Map labels', [
       ...P.labels.map(([text, x, z, y]) => (y == null ? label(text, x, z) : label(text, x, z, 'area', y))),
       ...P.sites.map(({ n, name, rect: [x0, z0, x1, z1] }) => label(`${n} ${name}`, (x0 + x1) / 2, (z0 + z1) / 2)),

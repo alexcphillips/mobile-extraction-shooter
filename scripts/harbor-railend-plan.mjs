@@ -21,7 +21,7 @@ const T = (name, x0, z0, x1, z1, tall = false, kind = '') => ({ name, rect: [x0,
 /** The main line's center, the rails' height, and the branch down to the buffer stop. */
 export const LINE = 150, RAIL = 3, BRANCH = 362, BUFFER = 234.6;
 /** The portal: its mouth (facing east), the gate, and how far the bore runs behind it; half its width inside. */
-export const PORTAL = { mouth: 356, gate: 354.5, back: 346, half: 4, lid: 8.1 };
+export const PORTAL = { mouth: 356, gate: 353.6, back: 344, half: 4, lid: 8.1 };
 /** The room off the bore's north side, behind the gate, and the ground the way out covers. */
 export const ROOM = [346.5, 140.5, 352, 146], EXTRACT = [346.5, 140.5, 352, 153.5];
 /** The straight cut through the bank from the bend to the portal, at the rails' height. */
@@ -32,6 +32,8 @@ export const TUNNEL = 392;
 export const BED = [364, 169.5, 370, 190];
 /** The loading platform, level with a wagon's floor; its ramp and steps; the roof over its middle. */
 export const PLATFORM = [364, 204, 369, 234], TOP = 1.3, RAMP = [364.5, 198.5, 368.5, 204], STEPS = [364.5, 234, 368.5, 236.2], ROOF = [363.9, 205.4, 369.6, 221.6];
+/** Where a truck backs up to the platform. */
+export const BAYS = [212.8, 226];
 /** The trucks' yard and its lane down to the basin road. */
 export const YARD = [[369, 205, 384, 236], [374, 236, 381, 254.6]];
 const goods = (x0, x1) => (z) => T('goods', x0, z, x1, z + 1.7, true, 'goods');
@@ -42,10 +44,10 @@ export const PIECES = [
   // north: goods on the truck side, with a gap at the open wagon's doors. South: goods on the wagon side, by the shut wagon
   ...[205.6, 207.6, 209.6, 214.9, 216.9, 218.9].map(goods(366.9, 368.5)), ...[222.8, 224.8, 226.8, 228.8].map(goods(364.2, 367.1)),
   stock('sleepers', 171, 175.2), stock('track panels', 177, 182.8), stock('sleepers', 184.6, 188.8),
-  T('truck, open', 369.2, 211.75, 376.3, 213.85, true, 'open'),
+  T('truck, open', 369.6, 211.75, 376.7, 213.85, true, 'open'),
 ];
 /** Where there is something to search: [x, z, what]. Containers go in with the map's loot pass. */
-export const SEARCH = [[BRANCH, 218.2, 'Open wagon: 2 freight crates'], [365.65, 229.65, 'Platform: 1 freight crate at the end of the south row'], [376.3, 211.75, 'Truck: 1 toolbox or crate']];
+export const SEARCH = [[BRANCH, 218.2, 'Open wagon: 2 freight crates'], [365.65, 229.65, 'Platform: 1 freight crate at the end of the south row'], [373.9, 212.8, 'Truck: 1 toolbox or crate']];
 const DOORS = [[BRANCH - 1.7, 212.8], [BRANCH + 1.7, 212.8]];
 
 /** The map's ground as built, meters. */
@@ -117,11 +119,11 @@ if (import.meta.filename === process.argv[1]) {
   const mouths = [[TUNNEL, LINE - 4, TUNNEL + 6, LINE + 4], EXTRACT], walk = [[364, 204, 369, 207], [364, 231, 369, 234]], shelf = [374, 165, 392, 195], road = [342, 165, 350, 195], cross = [[343, 188, 349, 236], [370, 188, 384, 236]];
   const m = [open(...cross, [], 2), open(...cross, tall, 2), open(...walk, tall, 0.5)];
   // the bore's own walls: what the way out hides behind
-  const bore = [[PORTAL.back, 139, PORTAL.mouth, ROOM[1]], [ROOM[2], ROOM[1], PORTAL.mouth, LINE - 4], [PORTAL.back, LINE + 4, PORTAL.mouth, LINE + 6]], room = open(mouths[0], ROOM, [...tall, ...bore]), wait = open(...mouths, [...tall, ...bore]);
+  const bore = [[PORTAL.back, 139, PORTAL.mouth, ROOM[1]], [PORTAL.back, ROOM[1], ROOM[0], LINE - 4], [ROOM[2], ROOM[1], PORTAL.mouth, LINE - 4], [PORTAL.back, LINE + 4, PORTAL.mouth, LINE + 6]], room = open(mouths[0], ROOM, [...tall, ...bore]), wait = open(...mouths, [...tall, ...bore]);
   const rails = PIECES.filter((t) => t.kind === 'stock').map((t) => t.rect), b = [openOver(shelf, 365.3, []), openOver(shelf, 365.3, rails), openOver(road, 369.1, []), openOver(road, 369.1, rails)];
   const M = 40, K = 8.4, V = [324, 134, 410, 262], top = 100, w = (V[2] - V[0]) * K, h = (V[3] - V[1]) * K, hx = M + w + 40, width = hx + 720, height = top + h + 60;
-  const cuts = section(hx, top + 20, 9, [326, 404], LINE, 'Cut along the main line, looking north', (r, t) => r(TUNNEL, 3, 404, 7.48, 'fill="#3a3f43"') + r(TUNNEL, 7.48, 404, 8.1, 'fill="#8d9296"') + r(PORTAL.mouth, 3, TUNNEL, 8.1, 'fill="#eef3f8" fill-opacity=".88" stroke="#1f6fd6" stroke-dasharray="6 4"') + r(PORTAL.back, 3, PORTAL.mouth, 7.48, 'fill="#3a3f43"') + r(PORTAL.back, 7.48, PORTAL.mouth, 8.1, 'fill="#8d9296"') + r(PORTAL.gate - 0.2, 3, PORTAL.gate + 0.2, 7.4, 'fill="#e08a1e"') + r(332.6, 7.9, 342.6, 8.1, 'fill="#55585c"') + r(361.4, 4.05, 374.6, 7.2, 'fill="#7a4a3c"') + r(346, 2.8, 404, 3, 'fill="#4f4033"') + t(337.6, 8.7, 'harbor road') + t(349.5, 8.7, 'way out') + t(356, 9.6, 'gate') + t(368, 5.3, 'wagon') + t(398, 8.7, 'tunnel'))
-    + section(hx, top + 180, 9, [334, 412], 212.8, 'Cut across the platform, looking north', (r, t) => r(339, 2, 348, 2.12, 'fill="#55585c"') + r(360.3, 4.05, 363.7, 7.2, 'fill="#fff" stroke="#7a4a3c" stroke-width="3"') + r(364, 3, 369, 4.3, 'fill="#d8cdb4" stroke="#2b2d31"') + r(369.2, 3.9, 376.3, 6, 'fill="#fff" stroke="#7a4a3c" stroke-width="2"') + r(363.9, 7.5, 369.6, 7.7, 'fill="#3572b0"') + r(368.9, 4.3, 369, 7.5, 'fill="#3572b0"') + t(343.5, 3, 'road') + t(362, 8.2, 'wagon') + t(373, 6.6, 'truck') + t(394, 7.6, 'shelf'));
+  const cuts = section(hx, top + 20, 9, [326, 404], LINE, 'Cut along the main line, looking north', (r, t) => r(TUNNEL, 3, 404, 7.48, 'fill="#3a3f43"') + r(TUNNEL, 7.48, 404, 8.1, 'fill="#8d9296"') + r(PORTAL.mouth, 3, TUNNEL, 8.1, 'fill="#eef3f8" fill-opacity=".88" stroke="#1f6fd6" stroke-dasharray="6 4"') + r(PORTAL.back, 3, PORTAL.mouth, 7.48, 'fill="#3a3f43"') + r(PORTAL.back, 7.48, PORTAL.mouth, 8.1, 'fill="#8d9296"') + r(PORTAL.gate - 0.2, 3, PORTAL.gate + 0.2, 7.4, 'fill="#e08a1e"') + r(332.6, 7.9, 342.6, 8.1, 'fill="#55585c"') + r(361.4, 4.05, 374.6, 7.2, 'fill="#7a4a3c"') + r(PORTAL.back, 2.8, 404, 3, 'fill="#4f4033"') + t(337.6, 8.7, 'harbor road') + t(349.5, 8.7, 'way out') + t(356, 9.6, 'gate') + t(368, 5.3, 'wagon') + t(398, 8.7, 'tunnel'))
+    + section(hx, top + 180, 9, [334, 412], 212.8, 'Cut across the platform, looking north', (r, t) => r(339, 2, 348, 2.12, 'fill="#55585c"') + r(360.3, 4.05, 363.7, 7.2, 'fill="#fff" stroke="#7a4a3c" stroke-width="3"') + r(364, 3, 369, 4.3, 'fill="#d8cdb4" stroke="#2b2d31"') + r(369.6, 3.9, 376.7, 6, 'fill="#fff" stroke="#7a4a3c" stroke-width="2"') + r(363.9, 7.5, 369.6, 7.7, 'fill="#3572b0"') + r(368.9, 4.3, 369, 7.5, 'fill="#3572b0"') + t(343.5, 3, 'road') + t(362, 8.2, 'wagon') + t(373, 6.6, 'truck') + t(394, 7.6, 'shelf'));
   const notes = [
     ['Why the railway is here', 'Trains come in from inland by the west portal. Engines carry straight on through the tunnel to the depot; wagons are shunted back down the branch to the dock and unloaded.'],
     ['The gate and the way out', `A lever in the rail depot's signal box opens the gate for a short while, and a siren tells the map. The way out (green) is behind the gate, so it stays shut to everyone until then. From the tunnel ${wait}% of it can be seen, and ${room}% of the room at its side. The lever needs new game code; until then the gate stays shut.`],

@@ -61,7 +61,12 @@ export default terrainPlan({
     // the railway's bed, level at +3: cut through the shelf and built up over the quay, from
     // the dock head yard round the bend to the tunnel's west portal, and from its east portal
     // into the sunk yard; square-ended, so each stops dead at its portal
+    // the west portal and the line in from inland (scripts/harbor-railend-plan.mjs): earth over the
+    // bore's south side, then the cut through the bank; the bed beside the bend for the rail stock
+    { id: 'portal-cover', pts: [[348, 152, 8], [354, 152, 8]], w: 12, mode: 'fill', bank: 0.5 },
     { id: 'rail-bed-west', pts: [[362, 238, 3], [362.0, 180.0, 3], [363.02, 172.24, 3], [366.02, 165.0, 3], [370.79, 158.79, 3], [377.0, 154.02, 3], [384.24, 151.02, 3], [390, 150, 3], [392, 150, 3]], w: 8, mode: 'both', bank: 0.5, square: true },
+    { id: 'rail-bed-inland', pts: [[356, 150, 3], [392, 150, 3]], w: 8, mode: 'cut', bank: 0.5, square: true },
+    { id: 'rail-stock-bed', pts: [[367, 171, 3], [367, 206, 3]], w: 8, mode: 'both', bank: 0.5 },
     { id: 'rail-bed-east', pts: [[456, 150, 3], [542, 150, 3]], w: 8, mode: 'both', bank: 0.5, square: true },
     // a stream gully down the hillside, from under the bluff to a cove on the west coast
     { id: 'gully', pts: [[104, 168, 8.5], [92, 196, 7], [96, 226, 5.5], [76, 258, 4], [70, 290, 2.5], [46, 318, 1], [20, 344, -2]], w: 8, mode: 'cut', bank: 0.18 },
@@ -70,13 +75,16 @@ export default terrainPlan({
   ],
   rails: [
     { id: 'railway', pts: [[518, 150], [392.0, 150.0], [384.24, 151.02], [377.0, 154.02], [370.79, 158.79], [366.02, 165.0], [363.02, 172.24], [362.0, 180.0], [362, 238]] },
+    { id: 'railway-inland', pts: [[392, 150], [344, 150]] },
   ],
   // the rail tunnel under the shelf, between the two cuttings: a stalled freight wagon in its
   // dark middle and a service room off its north wall (the loot hook: the wagon's cargo and
   // the room, reached only through the tunnel)
   // the railway: from a buffer stop in the dock head yard north, round the bend (six 15-degree
   // track-curve pieces), east through the tunnel and into the sunk yard, to the switches (scripts/harbor-rail-grounds.mjs)
-  tracks: [{ id: 'railway', at: [362, 234], heading: -90, y: 3, run: [['s', 9], ['c', 6], ['s', 15]], buffers: 'start' }],
+  tracks: [{ id: 'railway', at: [362, 234], heading: -90, y: 3, run: [['s', 9], ['c', 6], ['s', 15]], buffers: 'start', skip: [14, 15] },
+    // the main line in from the west portal; the two meet at the junction (scripts/harbor-railend.mjs), which lays the pieces skipped above
+    { id: 'inland', at: [344, 150], heading: 0, y: 3, run: [['s', 5]] }],
   tunnels: [{ id: 'rail-tunnel', x0: 392, x1: 456, z: 150, floor: 3, track: true, room: { x0: 432, x1: 440, depth: 6 }, wagon: { prefab: 'boxcar-ajar', x: 424 } }],
   ramps: [
     { id: 'bluff-road', a: [172, 112], b: [205.9, 169.5], w: 8 },
@@ -97,6 +105,8 @@ export default terrainPlan({
     { id: 'rail-yard-road', w: 5, r: 4, pts: [[500, 130], [500, 162], [525.5, 162]] },
     // the Dorms' drive, from the shelf road to their lot (scripts/harbor-dorms-grounds-plan.mjs)
     { id: 'dorms-drive', w: 6, pts: [[163.7, 397], [128, 397]] },
+    // the rail end's lane, from the basin road to the trucks' yard (scripts/harbor-railend-plan.mjs)
+    { id: 'rail-end-lane', w: 7, pts: [[377.5, 258], [377.5, 236]] },
     { id: 'cross-road', w: 7, pts: [[222, 170], [270, 200], [320, 232], [346, 270]] },
   ],
   bridges: [{ id: 'jammed-bridge', a: [346, 384], b: [434, 384], w: 12, jam: true }],
@@ -109,7 +119,7 @@ export default terrainPlan({
     { n: 'M5', name: 'Customs', kind: 'major', rect: [258, 376, 344, 440], level: 2, ground: 'Quay against the dock wall and the coast' },
     { n: 'M6', name: 'Dorms', kind: 'major', rect: [64, 372, 148, 434], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', paved: false, landmark: { what: 'Water tower', x: 132.5, z: 376.5, h: 22, built: true } },
     { n: 'M7', name: 'Container depot', kind: 'major', rect: [132, 200, 256, 274], level: 8, ground: 'Level shelf inside the ring of places, the shelf road through its gate; the west\'s industrial stop' },
-    { n: 'm1', name: 'Rail end', kind: 'minor', rect: [356, 210, 400, 242], level: 3, earthworks: 'the railway\'s bed, a meter over the quay', ground: 'The railway\'s end, its buffer stop, on a bed a meter over the quay' },
+    { n: 'm1', name: 'Rail end', kind: 'minor', rect: [356, 210, 400, 242], level: 3, earthworks: 'the railway\'s bed, a meter over the quay', ground: 'The railway\'s end, its buffer stop, on a bed a meter over the quay', paved: false },
     { n: 'm2', name: 'Cable landing station', kind: 'minor', rect: [34, 292, 50, 306], ground: 'On the hillside above the gully\'s cove, where the sea cable comes ashore' },
     { n: 'm3', name: 'Lock keeper', kind: 'minor', rect: [438, 414, 458, 434], level: 2, ground: 'At the lock gate' },
     { n: 'm5', name: 'Rail tunnel', kind: 'minor', rect: [392, 136, 456, 164], ground: 'Under the shelf: a stalled freight wagon and a service room off the tunnel, in the dark; reached only along the rail' },
@@ -132,6 +142,8 @@ export default terrainPlan({
   coastguard: { at: [112, 76] },
   // The ship and her berth (scripts/harbor-ship-plan.mjs), the same way.
   ship: { at: [540, 340] },
+  // The rail end and the west portal (scripts/harbor-railend-plan.mjs), the same way.
+  railEnd: { at: [362, 200] },
   props: [],
   buildings: [
     // the coast guard station is built (scripts/harbor-coastguard.mjs, from its plan)
@@ -168,7 +180,8 @@ export default terrainPlan({
   trails: [{ id: 'bluff-west-path', w: 1.8, pts: [[66, 112], [60, 102], [57, 88], [58, 74], [61, 69], [63.7, 69]] }, { id: 'bluff-south-path', w: 1.8, pts: [[124, 130], [118, 116], [108, 106], [106, 96.4]] }, { id: 'bluff-east-path', w: 1.8, pts: [[200, 72], [180, 68], [160, 62], [147.6, 61.5]] }, { id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
   // the rail yard's floor, bank to bank: gravel and cinders, no paving
   // and grass round the Dorms, the woods' floor east of the Dorms' lot (WOODS on their grounds' plan)
-  groundPatches: [{ kind: 'litter', pts: [[107, 406.2], [129.2, 406.2], [129.2, 401.6], [155, 401.6], [152.5, 413], [148.5, 424], [145, 437], [107, 437]] }, { kind: 'grass', pts: [[62, 370], [150, 370], [150, 436], [62, 436]] }, { kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],
+  // and gravel along the branch, the platform and the cut to the west portal
+  groundPatches: [{ kind: 'gravel', pts: [[356, 145], [392, 145], [392, 155], [376, 158], [370, 168], [372, 192], [386, 203], [386, 238], [356, 240], [356, 178], [364, 158], [356, 155]] }, { kind: 'litter', pts: [[107, 406.2], [129.2, 406.2], [129.2, 401.6], [155, 401.6], [152.5, 413], [148.5, 424], [145, 437], [107, 437]] }, { kind: 'grass', pts: [[62, 370], [150, 370], [150, 436], [62, 436]] }, { kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],
   // the woods (EN-6): one forest across the north and the west, its trees laid by a fixed rule
   // (scripts/mapkit/tree-layout.mjs) inside the outline and the zones drawn here; roads, ramps,
   // trails, rails, places, the spawn and cliffs are cleared by rule, and the clearings below by
