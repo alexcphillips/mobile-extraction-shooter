@@ -97,8 +97,8 @@ const PIECES = [
   ['pharmacy', 'wall-cabinet-2', 'medicine-cabinet', 'pharmacy-f17-metal-desk', 51, 109.88, 180],
   ['pharmacy', 'cart', 'crash-cart', 'pharmacy-f17-metal-desk', 55.3, 111.6, -90],
   // Liquor store, gas station, pawn shop
-  ['liquor', 'stock', 'freight-crate', 'liquor-f16-metal-desk', 222.6, 45.6, 0],
-  ['liquor', 'bag', 'duffle-bag', 'liquor-f16-metal-desk', 226.8, 62.4, 30],
+  ['liquor', 'stock', 'freight-crate', 'liquor-stock-metal-desk-1', 223.8, 58.4, 0],
+  ['liquor', 'bag', 'duffle-bag', 'liquor-stock-metal-desk-1', 222.4, 63.8, 30],
   ['gas', 'tool-chest', 'tool-chest', 'gas-f15-workbench', 322.4, 65.5, 180],
   ['gas', 'toolbox', 'toolbox', 'gas-f15-workbench', 316.4, 51.2, 0],
   ['pawn', 'tools', 'tool-chest', 'pawn-f1-pawn-case', 43.3, 176.5, 0],
@@ -479,23 +479,22 @@ export function calderLoot(nodes, lib, prefabs) {
   onDesk('pharmacy-f19-metal-desk', blend('pharmacist'), 0.6);
 
   // ---- The small shops, each its own trade.
+  // the liquor store: bottles on the sales floor's shelves and the stockroom's, and in its crates
+  L.spots(L.ids(/^liquor-sales-liquor-shelf-\d+$/), 'bar', { at: [0, 0.2], chance: 0.4, under: 1.3 });
   L.spots(
-    ['liquor-f9-stock-crate', 'liquor-f15-metal-shelving', 'liquor-f18-metal-shelving'],
+    ['liquor-stock-liquor-shelf-1', ...L.ids(/^liquor-stock-stock-crate-\d+$/), 'liquor-stock-metal-shelving-1'],
     'bar',
-    { chance: 0.6, under: 1.3 },
+    { chance: 0.4, under: 1.3 },
   );
-  L.spot('liquor-f5-bar-counter', 'liquor-f8-loot', blend('bar-back'), { chance: 0.6 });
+  L.spot('liquor-sales-bar-counter-1', 'liquor-counter-loot', blend('bar-back'), { chance: 0.6 });
   L.fill('liquor-loot-stock', each({ bar: 1 }, 0.1));
-  L.spots(['liquor-f22-liquor-shelf'], 'bar', { at: [0, 0.2], chance: 0.6, under: 1.3 });
-  // the dear bottles on the top shelf, out of reach of the counter (the same table as the
-  // bottle in Port's captain's cabin), so the Hangar's secure locker is a chase on either map
-  L.spot('liquor-f22-liquor-shelf', 'liquor-f22-fine-wine', 'top-shelf', {
-    at: [-0.8, 0.1],
-    chance: 0.3,
-  });
+  // the dear bottles on the top shelf behind the counter, in view of the front door (the same
+  // table as the bottle in Port's captain's cabin), so the Hangar's secure locker is a chase
+  // on either map
+  L.spot('liquor-sales-back-bar-1', 'liquor-fine-wine', 'top-shelf', { at: [-0.8, 0], chance: 0.3 });
   L.fill('liquor-loot-bag', blend('personal-bag', 0.12));
-  onDesk('liquor-f16-metal-desk', blend('bar-back'));
-  L.fill('liquor-f21-office-computer', pc);
+  onDesk('liquor-stock-metal-desk-1', blend('bar-back'));
+  L.fill('liquor-stock-office-computer-1', pc);
 
   L.spotLoot('gas-f5-till-counter', blend('shop-counter'));
   L.fill('gas-f6-fridge-v2', mix({ groceries: 1 }, { empty: 0.35 }));
@@ -914,7 +913,7 @@ export function calderLoot(nodes, lib, prefabs) {
   L.spots(
     [
       'pharmacy-f26-crate-pallet',
-      'liquor-f11-crate-pallet',
+      'liquor-stock-crate-pallet-1',
       'grocery-u38-crate-pallet',
       'phone-repair-f22-stock-cartons',
       'hunting-f31-stock-crate',

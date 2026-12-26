@@ -2465,8 +2465,8 @@
               "id": "pt-liquor",
               "points": [
                 { "pos": [213, 0.15, 57], "wait": 4, "radius": 1.5 },
-                { "pos": [210, 0.15, 47], "wait": 4, "radius": 1.5 },
-                { "pos": [224, 0.15, 48], "wait": 4, "radius": 1.5 },
+                { "pos": [209, 0.15, 55.5], "wait": 4, "radius": 1.5 },
+                { "pos": [224, 0.15, 55], "wait": 4, "radius": 1.5 },
                 { "pos": [224, 0.15, 62], "wait": 4, "radius": 1.5 },
                 { "pos": [210, 0.15, 63], "wait": 4, "radius": 1.5 }
               ],
@@ -40804,10 +40804,10 @@
                 {
                   "id": "liquor-wall-1",
                   "type": "wall",
-                  "pos": [213, 0.15, 50],
-                  "size": [13.8, 3.8, 0.2],
-                  "color": "#b8ab98",
-                  "openings": [{ "along": 0, "width": 1.6, "bottom": 0, "top": 2.4 }]
+                  "pos": [217, 0.15, 52],
+                  "size": [22.2, 3.8, 0.2],
+                  "color": "#4a3f4d",
+                  "openings": []
                 },
                 {
                   "id": "liquor-wall-2",
@@ -40830,55 +40830,35 @@
                 {
                   "id": "liquor-wall-3",
                   "type": "wall",
-                  "pos": [217, 0.15, 44],
-                  "size": [22.2, 3.8, 0.2],
+                  "pos": [206, 0.15, 59],
+                  "yaw": 90,
+                  "size": [13.8, 3.8, 0.2],
                   "color": "#4a3f4d",
-                  "openings": []
+                  "openings": [
+                    { "along": 1, "width": 2, "bottom": 0, "top": 2.4 },
+                    { "along": -3.6, "width": 2.6, "bottom": 1.05, "top": 2.55, "glass": "#c2cdc8" }
+                  ]
                 },
                 {
                   "id": "liquor-wall-4",
                   "type": "wall",
-                  "pos": [224, 0.15, 57],
-                  "size": [7.8, 3.8, 0.2],
+                  "pos": [220, 0.15, 59],
+                  "yaw": 90,
+                  "size": [13.8, 3.8, 0.2],
                   "color": "#b8ab98",
-                  "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
+                  "openings": [{ "along": -2, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
                   "id": "liquor-wall-5",
                   "type": "wall",
-                  "pos": [206, 0.15, 55],
+                  "pos": [228, 0.15, 59],
                   "yaw": 90,
-                  "size": [21.8, 3.8, 0.2],
+                  "size": [13.8, 3.8, 0.2],
                   "color": "#4a3f4d",
-                  "openings": [
-                    { "along": -3, "width": 2, "bottom": 0, "top": 2.4 },
-                    { "along": 1.4, "width": 2.6, "bottom": 1.05, "top": 2.55, "glass": "#c2cdc8" },
-                    { "along": -7.6, "width": 2.6, "bottom": 1.05, "top": 2.55, "glass": "#c2cdc8" }
-                  ]
+                  "openings": [{ "along": 4, "width": 1.8, "bottom": 0, "top": 2.4 }]
                 },
                 {
                   "id": "liquor-wall-6",
-                  "type": "wall",
-                  "pos": [220, 0.15, 55],
-                  "yaw": 90,
-                  "size": [21.8, 3.8, 0.2],
-                  "color": "#b8ab98",
-                  "openings": [
-                    { "along": 8, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -6, "width": 1.4, "bottom": 0, "top": 2.2 }
-                  ]
-                },
-                {
-                  "id": "liquor-wall-7",
-                  "type": "wall",
-                  "pos": [228, 0.15, 55],
-                  "yaw": 90,
-                  "size": [21.8, 3.8, 0.2],
-                  "color": "#4a3f4d",
-                  "openings": [{ "along": 5, "width": 1.8, "bottom": 0, "top": 2.4 }]
-                },
-                {
-                  "id": "liquor-wall-8",
                   "type": "door",
                   "pos": [220, 0.15, 61],
                   "yaw": 90,
@@ -40886,205 +40866,156 @@
                   "color": "#2f2933"
                 },
                 {
-                  "id": "liquor-wall-9",
-                  "type": "door",
-                  "pos": [224, 0.15, 57],
-                  "size": [1.36, 2.18],
-                  "color": "#2f2933"
-                },
-                {
                   "type": "box",
-                  "pos": [205.95, 1.2, 52.5],
+                  "pos": [205.95, 1.2, 61.5],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-0-0"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 52.85],
+                  "pos": [205.95, 1.2, 61.85],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-0-1"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 53.2],
+                  "pos": [205.95, 1.2, 62.2],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-0-2"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 53.55],
+                  "pos": [205.95, 1.2, 62.55],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-0-3"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 53.9],
+                  "pos": [205.95, 1.2, 62.9],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-0-4"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 54.25],
+                  "pos": [205.95, 1.2, 63.25],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-0-5"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 54.6],
+                  "pos": [205.95, 1.2, 63.6],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-0-6"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 61.5],
+                  "pos": [208.3, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-1-0"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 61.85],
+                  "pos": [208.65, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-1-1"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 62.2],
+                  "pos": [209, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-1-2"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 62.55],
+                  "pos": [209.35, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-1-3"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 62.9],
+                  "pos": [209.7, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-1-4"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 63.25],
+                  "pos": [210.05, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-1-5"
                 },
                 {
                   "type": "box",
-                  "pos": [205.95, 1.2, 63.6],
+                  "pos": [210.4, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-1-6"
                 },
                 {
                   "type": "box",
-                  "pos": [208.3, 1.2, 66.05],
+                  "pos": [217.1, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-2-0"
                 },
                 {
                   "type": "box",
-                  "pos": [208.65, 1.2, 66.05],
+                  "pos": [217.45, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-2-1"
                 },
                 {
                   "type": "box",
-                  "pos": [209, 1.2, 66.05],
+                  "pos": [217.8, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-2-2"
                 },
                 {
                   "type": "box",
-                  "pos": [209.35, 1.2, 66.05],
+                  "pos": [218.15, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-2-3"
                 },
                 {
                   "type": "box",
-                  "pos": [209.7, 1.2, 66.05],
+                  "pos": [218.5, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-2-4"
                 },
                 {
                   "type": "box",
-                  "pos": [210.05, 1.2, 66.05],
+                  "pos": [218.85, 1.2, 66.05],
                   "size": [0.06, 1.5, 0.06],
                   "color": "#26292b",
                   "id": "liquor-bar-2-5"
                 },
                 {
+                  "id": "liquor-sealed-1",
                   "type": "box",
-                  "pos": [210.4, 1.2, 66.05],
-                  "size": [0.06, 1.5, 0.06],
-                  "color": "#26292b",
-                  "id": "liquor-bar-2-6"
+                  "pos": [217, 0.15, 47.9],
+                  "size": [22.2, 3.8, 8],
+                  "color": "#4a3f4d"
                 },
                 {
                   "type": "box",
-                  "pos": [217.1, 1.2, 66.05],
-                  "size": [0.06, 1.5, 0.06],
-                  "color": "#26292b",
-                  "id": "liquor-bar-3-0"
-                },
-                {
-                  "type": "box",
-                  "pos": [217.45, 1.2, 66.05],
-                  "size": [0.06, 1.5, 0.06],
-                  "color": "#26292b",
-                  "id": "liquor-bar-3-1"
-                },
-                {
-                  "type": "box",
-                  "pos": [217.8, 1.2, 66.05],
-                  "size": [0.06, 1.5, 0.06],
-                  "color": "#26292b",
-                  "id": "liquor-bar-3-2"
-                },
-                {
-                  "type": "box",
-                  "pos": [218.15, 1.2, 66.05],
-                  "size": [0.06, 1.5, 0.06],
-                  "color": "#26292b",
-                  "id": "liquor-bar-3-3"
-                },
-                {
-                  "type": "box",
-                  "pos": [218.5, 1.2, 66.05],
-                  "size": [0.06, 1.5, 0.06],
-                  "color": "#26292b",
-                  "id": "liquor-bar-3-4"
-                },
-                {
-                  "type": "box",
-                  "pos": [218.85, 1.2, 66.05],
-                  "size": [0.06, 1.5, 0.06],
-                  "color": "#26292b",
-                  "id": "liquor-bar-3-5"
-                },
-                {
-                  "type": "box",
-                  "pos": [217, 0.15, 55],
-                  "size": [22.196, 0.038, 22.2],
+                  "pos": [217, 0.15, 59],
+                  "size": [22.196, 0.038, 14.2],
                   "color": "#7a6a58",
                   "collide": false,
                   "id": "liquor-floor"
@@ -41098,8 +41029,8 @@
                 },
                 {
                   "type": "box",
-                  "pos": [217, 3.91, 55],
-                  "size": [21.8, 0.04, 21.8],
+                  "pos": [217, 3.91, 59],
+                  "size": [21.8, 0.04, 13.8],
                   "color": "#d5d2c8",
                   "collide": false,
                   "id": "liquor-ceiling"
@@ -41110,7 +41041,7 @@
                   "size": [7, 0.7, 0.08],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-1"
+                  "id": "liquor-trim-3"
                 },
                 {
                   "type": "box",
@@ -41118,7 +41049,7 @@
                   "size": [5, 0.7, 0.08],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-2"
+                  "id": "liquor-trim-4"
                 },
                 {
                   "type": "box",
@@ -41126,7 +41057,7 @@
                   "size": [8, 0.7, 0.08],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-3"
+                  "id": "liquor-trim-5"
                 },
                 {
                   "type": "box",
@@ -41134,7 +41065,7 @@
                   "size": [3, 0.18, 0.1],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-4"
+                  "id": "liquor-trim-6"
                 },
                 {
                   "type": "box",
@@ -41142,7 +41073,7 @@
                   "size": [3, 0.22, 0.1],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-5"
+                  "id": "liquor-trim-7"
                 },
                 {
                   "type": "box",
@@ -41150,7 +41081,7 @@
                   "size": [2.6, 0.18, 0.1],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-6"
+                  "id": "liquor-trim-8"
                 },
                 {
                   "type": "box",
@@ -41158,39 +41089,15 @@
                   "size": [2.6, 0.22, 0.1],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-7"
-                },
-                {
-                  "type": "box",
-                  "pos": [213, 0.15, 43.86],
-                  "size": [14, 0.7, 0.08],
-                  "color": "#2f2933",
-                  "collide": false,
-                  "id": "liquor-trim-8"
-                },
-                {
-                  "type": "box",
-                  "pos": [224, 0.15, 43.86],
-                  "size": [8, 0.7, 0.08],
-                  "color": "#2f2933",
-                  "collide": false,
                   "id": "liquor-trim-9"
                 },
                 {
                   "type": "box",
-                  "pos": [205.86, 0.15, 47.05],
-                  "size": [0.08, 0.7, 5.9],
+                  "pos": [205.86, 0.15, 54.55],
+                  "size": [0.08, 0.7, 4.9],
                   "color": "#2f2933",
                   "collide": false,
                   "id": "liquor-trim-10"
-                },
-                {
-                  "type": "box",
-                  "pos": [205.86, 0.15, 53.5],
-                  "size": [0.08, 0.7, 7],
-                  "color": "#2f2933",
-                  "collide": false,
-                  "id": "liquor-trim-11"
                 },
                 {
                   "type": "box",
@@ -41198,23 +41105,7 @@
                   "size": [0.08, 0.7, 6.9],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-12"
-                },
-                {
-                  "type": "box",
-                  "pos": [205.85, 1.02, 53.6],
-                  "size": [0.1, 0.18, 3],
-                  "color": "#2f2933",
-                  "collide": false,
-                  "id": "liquor-trim-13"
-                },
-                {
-                  "type": "box",
-                  "pos": [205.85, 2.7, 53.6],
-                  "size": [0.1, 0.22, 3],
-                  "color": "#2f2933",
-                  "collide": false,
-                  "id": "liquor-trim-14"
+                  "id": "liquor-trim-11"
                 },
                 {
                   "type": "box",
@@ -41222,7 +41113,7 @@
                   "size": [0.1, 0.18, 3],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-15"
+                  "id": "liquor-trim-12"
                 },
                 {
                   "type": "box",
@@ -41230,31 +41121,23 @@
                   "size": [0.1, 0.22, 3],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-16"
+                  "id": "liquor-trim-13"
                 },
                 {
                   "type": "box",
-                  "pos": [228.14, 0.15, 46.6],
-                  "size": [0.08, 0.7, 5],
+                  "pos": [228.14, 0.15, 53.1],
+                  "size": [0.08, 0.7, 2],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-17"
+                  "id": "liquor-trim-14"
                 },
                 {
                   "type": "box",
-                  "pos": [228.14, 0.15, 53.95],
-                  "size": [0.08, 0.7, 6.1],
+                  "pos": [228.14, 0.15, 60.9],
+                  "size": [0.08, 0.7, 10],
                   "color": "#2f2933",
                   "collide": false,
-                  "id": "liquor-trim-18"
-                },
-                {
-                  "type": "box",
-                  "pos": [228.14, 0.15, 61.45],
-                  "size": [0.08, 0.7, 8.9],
-                  "color": "#2f2933",
-                  "collide": false,
-                  "id": "liquor-trim-19"
+                  "id": "liquor-trim-15"
                 },
                 {
                   "type": "box",
@@ -41755,142 +41638,170 @@
               "nodes": [
                 {
                   "type": "prefab",
-                  "prefab": "liquor-shelf",
-                  "pos": [211.4, 0.15, 53.8],
-                  "id": "liquor-f1-liquor-shelf",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "liquor-shelf",
-                  "pos": [211.4, 0.15, 60.2],
-                  "id": "liquor-f2-liquor-shelf",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "liquor-shelf",
-                  "pos": [211.4, 0.15, 62.7],
-                  "id": "liquor-f3-liquor-shelf",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "liquor-shelf",
-                  "pos": [217.6, 0.15, 62.4],
-                  "id": "liquor-f4-liquor-shelf"
+                  "prefab": "back-bar",
+                  "pos": [211, 0.15, 52.35],
+                  "id": "liquor-sales-back-bar-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "bar-counter",
-                  "pos": [217.7, 0.15, 57.2],
-                  "id": "liquor-f5-bar-counter",
+                  "pos": [211, 0.15, 54.3],
+                  "id": "liquor-sales-bar-counter-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fridge-v2",
+                  "pos": [215.2, 0.15, 52.8],
+                  "id": "liquor-sales-fridge-v2-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fridge-v2",
+                  "pos": [216.1, 0.15, 52.8],
+                  "id": "liquor-sales-fridge-v2-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "fridge-v2",
+                  "pos": [217, 0.15, 52.8],
+                  "id": "liquor-sales-fridge-v2-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "liquor-shelf",
+                  "pos": [211.5, 0.15, 58.63],
+                  "id": "liquor-sales-liquor-shelf-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "liquor-shelf",
+                  "pos": [211.5, 0.15, 61.09],
+                  "id": "liquor-sales-liquor-shelf-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "liquor-shelf",
+                  "pos": [216.5, 0.15, 58.63],
+                  "id": "liquor-sales-liquor-shelf-3",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "liquor-shelf",
+                  "pos": [216.5, 0.15, 61.09],
+                  "id": "liquor-sales-liquor-shelf-4",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wine-rack",
+                  "pos": [219.67, 0.15, 54],
+                  "id": "liquor-sales-wine-rack-1",
                   "yaw": -90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "fridge-v2",
-                  "pos": [208, 0.15, 44.8],
-                  "id": "liquor-f6-fridge-v2"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fridge-v2",
-                  "pos": [209, 0.15, 44.8],
-                  "id": "liquor-f7-fridge-v2"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "fridge-v2",
-                  "pos": [210, 0.15, 44.8],
-                  "id": "liquor-f8-fridge-v2"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "stock-crate",
-                  "pos": [217.6, 0.15, 45.2],
-                  "id": "liquor-f9-stock-crate"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "stock-crate",
-                  "pos": [216.2, 0.15, 45.2],
-                  "id": "liquor-f10-stock-crate"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "crate-pallet",
-                  "pos": [207, 0.15, 48.9],
-                  "id": "liquor-f11-crate-pallet",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "crate-pallet",
-                  "pos": [226.6, 0.15, 46.2],
-                  "id": "liquor-f12-crate-pallet",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "stock-cartons",
-                  "pos": [222, 0.15, 53],
-                  "id": "liquor-f13-stock-cartons",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "stock-cartons",
-                  "pos": [222, 0.15, 54.3],
-                  "id": "liquor-f14-stock-cartons",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [227.5, 0.15, 54.6],
-                  "id": "liquor-f15-metal-shelving",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-desk",
-                  "pos": [225.6, 0.15, 64.6],
-                  "id": "liquor-f16-metal-desk",
-                  "yaw": 180
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [227.2, 0.15, 60.4],
-                  "id": "liquor-f17-couch",
+                  "prefab": "wine-rack",
+                  "pos": [219.67, 0.15, 56],
+                  "id": "liquor-sales-wine-rack-2",
                   "yaw": -90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wine-barrel",
+                  "pos": [207, 0.15, 55.6],
+                  "id": "liquor-sales-wine-barrel-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "wine-barrel",
+                  "pos": [207, 0.15, 60.6],
+                  "id": "liquor-sales-wine-barrel-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "liquor-crate",
+                  "pos": [214.2, 0.15, 54.6],
+                  "id": "liquor-sales-liquor-crate-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "keg-stack",
+                  "pos": [221, 0.15, 52.7],
+                  "id": "liquor-stock-keg-stack-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "keg-stack",
+                  "pos": [222.4, 0.15, 52.7],
+                  "id": "liquor-stock-keg-stack-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "liquor-shelf",
+                  "pos": [225.6, 0.15, 52.5],
+                  "id": "liquor-stock-liquor-shelf-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stock-crate",
+                  "pos": [220.7, 0.15, 56.2],
+                  "id": "liquor-stock-stock-crate-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stock-crate",
+                  "pos": [220.7, 0.15, 57.6],
+                  "id": "liquor-stock-stock-crate-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "crate-pallet",
+                  "pos": [226.9, 0.15, 58.5],
+                  "id": "liquor-stock-crate-pallet-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stock-cartons",
+                  "pos": [227.3, 0.15, 60.4],
+                  "id": "liquor-stock-stock-cartons-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stock-cartons",
+                  "pos": [227.3, 0.15, 61.6],
+                  "id": "liquor-stock-stock-cartons-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
                   "pos": [221, 0.15, 65.5],
-                  "id": "liquor-f18-metal-shelving",
+                  "id": "liquor-stock-metal-shelving-1",
                   "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "back-bar",
-                  "pos": [219.64, 0.15, 57.1],
-                  "id": "liquor-f19-back-bar",
-                  "yaw": -90
+                  "prefab": "metal-desk",
+                  "pos": [225.6, 0.15, 64.6],
+                  "id": "liquor-stock-metal-desk-1",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
                   "prefab": "office-chair",
-                  "pos": [225.4, 0.15, 63.6],
-                  "id": "liquor-f20-office-chair"
+                  "pos": [225.5, 0.15, 63.7],
+                  "id": "liquor-stock-office-chair-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "office-computer",
                   "pos": [225.5, 0.91, 64.6],
-                  "id": "liquor-f21-office-computer",
+                  "id": "liquor-stock-office-computer-1",
                   "yaw": 180,
                   "loot": {
                     "container": "office-computer",
@@ -41901,82 +41812,65 @@
                   }
                 },
                 {
-                  "type": "prefab",
-                  "prefab": "liquor-shelf",
-                  "pos": [224.4, 0.15, 50.4],
-                  "id": "liquor-f22-liquor-shelf"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "keg-stack",
-                  "pos": [220.8, 0.15, 50.6],
-                  "id": "liquor-f23-keg-stack",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "keg-stack",
-                  "pos": [227.3, 0.15, 52.2],
-                  "id": "liquor-f24-keg-stack",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "liquor-crate",
-                  "pos": [208.8, 0.15, 49.2],
-                  "id": "liquor-f25-liquor-crate",
-                  "yaw": 60
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wine-barrel",
-                  "pos": [207, 0.15, 52],
-                  "id": "liquor-f26-wine-barrel"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wine-rack",
-                  "pos": [206.35, 0.15, 57.6],
-                  "id": "liquor-f27-wine-rack",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wine-barrel",
-                  "pos": [218.9, 0.15, 51.4],
-                  "id": "liquor-f28-wine-barrel"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "wine-rack",
-                  "pos": [217.4, 0.15, 50.4],
-                  "id": "liquor-f29-wine-rack"
-                },
-                {
                   "type": "lootSpawn",
-                  "id": "liquor-f9-stock-crate-loot",
-                  "pos": [217.6, 1.33, 45.2],
+                  "id": "liquor-sales-liquor-shelf-1-loot",
+                  "pos": [211.7, 1.21, 58.63],
                   "lootTable": "bar",
-                  "chance": 0.6
+                  "chance": 0.4
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "liquor-f15-metal-shelving-loot",
-                  "pos": [227.5, 1.12, 54.6],
+                  "id": "liquor-sales-liquor-shelf-2-loot",
+                  "pos": [211.7, 1.21, 61.09],
                   "lootTable": "bar",
-                  "chance": 0.6
+                  "chance": 0.4
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "liquor-f18-metal-shelving-loot",
+                  "id": "liquor-sales-liquor-shelf-3-loot",
+                  "pos": [216.7, 1.21, 58.63],
+                  "lootTable": "bar",
+                  "chance": 0.4
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "liquor-sales-liquor-shelf-4-loot",
+                  "pos": [216.7, 1.21, 61.09],
+                  "lootTable": "bar",
+                  "chance": 0.4
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "liquor-stock-liquor-shelf-1-loot",
+                  "pos": [225.6, 1.21, 52.6],
+                  "lootTable": "bar",
+                  "chance": 0.4
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "liquor-stock-stock-crate-1-loot",
+                  "pos": [220.7, 1.33, 56.2],
+                  "lootTable": "bar",
+                  "chance": 0.4
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "liquor-stock-stock-crate-2-loot",
+                  "pos": [220.7, 1.33, 57.6],
+                  "lootTable": "bar",
+                  "chance": 0.4
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "liquor-stock-metal-shelving-1-loot",
                   "pos": [221, 1.12, 65.5],
                   "lootTable": "bar",
-                  "chance": 0.6
+                  "chance": 0.4
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "liquor-f8-loot",
-                  "pos": [217.7, 1.27, 57.2],
+                  "id": "liquor-counter-loot",
+                  "pos": [211, 1.27, 54.3],
                   "mix": {
                     "blend": "bar-back"
                   },
@@ -41984,21 +41878,14 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "liquor-f22-liquor-shelf-loot",
-                  "pos": [224.4, 1.21, 50.6],
-                  "lootTable": "bar",
-                  "chance": 0.6
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "liquor-f22-fine-wine",
-                  "pos": [223.6, 1.63, 50.5],
+                  "id": "liquor-fine-wine",
+                  "pos": [210.2, 2.55, 52.35],
                   "lootTable": "top-shelf",
                   "chance": 0.3
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "liquor-f16-metal-desk-loot",
+                  "id": "liquor-stock-metal-desk-1-loot",
                   "pos": [226.15, 0.93, 64.5],
                   "mix": {
                     "blend": "bar-back"
@@ -42007,8 +41894,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "liquor-f11-crate-pallet-loot",
-                  "pos": [207, 2.02, 48.9],
+                  "id": "liquor-stock-crate-pallet-1-loot",
+                  "pos": [226.9, 2.02, 58.5],
                   "mix": {
                     "blend": "stock-room"
                   },
@@ -103511,7 +103398,7 @@
         {
           "type": "prefab",
           "prefab": "freight-crate",
-          "pos": [222.6, 0.15, 45.6],
+          "pos": [223.8, 0.15, 58.4],
           "id": "liquor-loot-stock",
           "loot": {
             "container": "freight-crate",
@@ -103527,7 +103414,7 @@
         {
           "type": "prefab",
           "prefab": "duffle-bag",
-          "pos": [226.8, 0.15, 62.4],
+          "pos": [222.4, 0.15, 63.8],
           "id": "liquor-loot-bag",
           "yaw": 30,
           "loot": {
@@ -104111,7 +103998,7 @@
     "groups": {
       "spawns": "9c45b02ba3e7",
       "quests": "bc15771b9400",
-      "ai/scavs-at-the-places": "d48b5c1b756b",
+      "ai/scavs-at-the-places": "353c137de1e4",
       "ai/roaming-scavs": "88c9fd9c36cd",
       "ai/points-of-interest": "9b9a4f74d15a",
       "ai": "b9ae3b4b3576",
@@ -104144,8 +104031,8 @@
       "places/pharmacy/pharmacy-building": "bd50f08107ed",
       "places/pharmacy/pharmacy-furniture": "e55805b999c7",
       "places/pharmacy": "768a621f2793",
-      "places/liquor/liquor-building": "07a36f870e9b",
-      "places/liquor/liquor-furniture": "7e39ce125cd4",
+      "places/liquor/liquor-building": "dfdbbfe9c094",
+      "places/liquor/liquor-furniture": "20dc7ebf7ed6",
       "places/liquor": "602149caadae",
       "places/gas/gas-building": "9042162eaec5",
       "places/gas/gas-furniture": "d20d942fbad0",
@@ -104215,7 +104102,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "c27228112f87"
+      "loot-furniture": "da99343f47a7"
     }
   }
 }

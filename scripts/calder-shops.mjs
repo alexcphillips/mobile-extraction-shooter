@@ -12,6 +12,7 @@ import { railing } from './mapkit/railing.mjs';
 import { roomWalls, union } from './mapkit/rooms.mjs';
 import { wallTrims } from './mapkit/trims.mjs';
 import { tower } from './calder-blocks.mjs';
+import { SHOPS as PLANS } from './calder-shop-plans.mjs';
 
 const GLASS = '#c2cdc8';
 const CEILING = 3.8;
@@ -98,58 +99,11 @@ const SHOPS = {
       floor: '#7a6a58',
       sign: '#e05a8a',
     },
-    rooms: [
-      [206, 50, 220, 66],
-      [206, 44, 220, 50],
-      [220, 44, 228, 57],
-      [220, 57, 228, 66],
-    ],
-    open: [
-      ['z', 206, 58, 2, 'way'],
-      ['x', 66, 214, 2, 'way'],
-      ['z', 228, 50, 1.8, 'way'],
-      ['x', 50, 213, 1.6, 'way'],
-      ['z', 220, 47, 1.6, 'way'],
-      ['z', 220, 61, 1.4, 'door'],
-      ['x', 57, 224, 1.4, 'door'],
-      ['z', 206, 53.6, 2.6, 'bars'],
-      ['z', 206, 62.6, 2.6, 'bars'],
-      ['x', 66, 209.4, 2.6, 'bars'],
-      ['x', 66, 218, 2.2, 'bars'],
-    ],
+    // its rooms, ways through and furniture are the plan's (scripts/calder-shop-plans.mjs)
+    plan: 'liquor',
     sign: ['LIQUOR', 'w', 55, 0.28],
-    furn: [
-      ['liquor-shelf', 211.4, 53.8, 90],
-      ['liquor-shelf', 211.4, 60.2, 90],
-      ['liquor-shelf', 211.4, 62.7, 90],
-      ['liquor-shelf', 217.6, 62.4],
-      ['bar-counter', 217.7, 57.2, -90],
-      ['fridge-v2', 208, 44.8],
-      ['fridge-v2', 209, 44.8],
-      ['fridge-v2', 210, 44.8],
-      ['stock-crate', 217.6, 45.2],
-      ['stock-crate', 216.2, 45.2],
-      ['crate-pallet', 207, 48.9, 90],
-      ['crate-pallet', 226.6, 46.2, 90],
-      ['stock-cartons', 222, 53, 90],
-      ['stock-cartons', 222, 54.3, 90],
-      ['metal-shelving', 227.5, 54.6, 90],
-      ['metal-desk', 225.6, 64.6, 180],
-      ['couch', 227.2, 60.4, -90],
-      ['metal-shelving', 221, 65.5, 180],
-      ['back-bar', 219.64, 57.1, -90],
-      ['office-chair', 225.4, 63.6],
-      ['office-computer', 225.5, 64.6, 180, 0.76],
-      // the stock room: kegs and what's still in its crates
-      ['liquor-shelf', 224.4, 50.4],
-      ['keg-stack', 220.8, 50.6, 90],
-      ['keg-stack', 227.3, 52.2, 90],
-      ['liquor-crate', 208.8, 49.2, 60],
-      ['wine-barrel', 207, 52],
-      ['wine-rack', 206.35, 57.6, 90],
-      ['wine-barrel', 218.9, 51.4],
-      ['wine-rack', 217.4, 50.4, 0],
-    ],
+    // the manager's computer, on the desk
+    more: [['office-computer', 225.5, 64.6, 180, 0.76, 'stock-office-computer-1']],
   },
   gas: {
     look: {
@@ -505,8 +459,40 @@ const SHOPS = {
 const FACE = { n: [0, -1], s: [0, 1], w: [-1, 0], e: [1, 0] };
 
 /** A shop's group: `p` its place in the plan, `street` the block slab's top. */
+/**
+ * A shop whose layout is a plan sheet's (scripts/calder-shop-plans.mjs), in this table's
+ * terms: its open rooms, its ways through and windows, and every piece named by its room
+ * (<shop>-<room>-<prefab>-<n>). What the plan closes off is left out of `rooms`, so it's
+ * built as the sealed rest of the footprint.
+ */
+function fromPlan(s) {
+  if (!s.plan) return s;
+  const plan = PLANS[s.plan];
+  const line = (d) => (d.axis === 'x' ? [d.z, d.x] : [d.x, d.z]);
+  const kind = (d) => (d.style === 'door' ? 'door' : d.w >= 3 ? 'wide' : 'way');
+  const count = new Map();
+  const furn = plan.rooms.flatMap((r) =>
+    r.things
+      .filter((t) => t.prefab)
+      .map((t) => {
+        const k = `${r.key}-${t.prefab}`;
+        count.set(k, (count.get(k) ?? 0) + 1);
+        return [t.prefab, t.at[0], t.at[1], t.yaw, 0, `${k}-${count.get(k)}`];
+      }),
+  );
+  return {
+    ...s,
+    rooms: plan.rooms.filter((r) => r.kind !== 'sealed').map((r) => r.rect),
+    open: [
+      ...plan.doors.map((d) => [d.axis, ...line(d), d.w, kind(d)]),
+      ...plan.windows.map((w) => [w.axis, ...line(w), w.w, plan.barred ? 'bars' : 'win']),
+    ],
+    furn: [...furn, ...(s.more ?? [])],
+  };
+}
+
 export function shop(p, street) {
-  const s = SHOPS[p.id];
+  const s = fromPlan(SHOPS[p.id]);
   const F = street;
   const id = (t) => `${p.id}-${t}`;
   const look = s.look;
@@ -591,7 +577,7 @@ export function shop(p, street) {
   // furniture (no loot: CA-7)
   const furniture = [];
   const put = (list, y, tag) =>
-    list.forEach(([name, x, z, yaw, up = 0], k) => {
+    list.forEach(([name, x, z, yaw, up = 0, own], k) => {
       if (!name) return; // taken out: its number stays its own, so the loot pass's ids hold
       furniture.push(
         prefab(
@@ -599,7 +585,7 @@ export function shop(p, street) {
           x,
           z,
           {
-            id: id(`${tag}${k + 1}-${name}`),
+            id: id(own ?? `${tag}${k + 1}-${name}`),
             ...(yaw ? { yaw } : {}),
             ...(look.goods && /^(retail|supermarket)-/.test(name)
               ? {
