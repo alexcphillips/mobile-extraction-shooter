@@ -10,6 +10,8 @@
 // - The compound: a front yard along the south behind the main gate, then side by side the house, the
 //   hub with its platform and the transformer yard, concrete between them. Each opens onto the next,
 //   and each has its own way in from outside. One solid piece stands before each way into the hub.
+//   The court before the house's two doors opens onto the hub too, and a container across its south
+//   end keeps both doors out of sight of the main gate.
 //
 //   node scripts/harbor-substation-plan.mjs [out.png]   (default node_modules/.cache/harbor-substation-plan.png)
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -85,12 +87,14 @@ const VOID = rect(-34.07, -2.8, -28.35, 2.4);
     house, the front yard's north side, and between the hub and the transformer yard. */
 export const YARD = [330, 31, 393.5, 88];
 export const HUB_E = 365, HUB_W = 347, FRONT_N = 65.5;
+/** The panel left out between the hub and the court before the house: the middle of it. */
+export const HUB_GAP = 52;
 export const WALLS = [
-  [HUB_E, 41.5, HUB_E, FRONT_N], [353, FRONT_N, HUB_E, FRONT_N], [HUB_W, 41.5, HUB_W, FRONT_N], [338, FRONT_N, HUB_W, FRONT_N],
+  [HUB_E, 41.5, HUB_E, HUB_GAP - 1.5], [HUB_E, HUB_GAP + 1.5, HUB_E, FRONT_N], [353, FRONT_N, HUB_E, FRONT_N], [HUB_W, 41.5, HUB_W, FRONT_N], [338, FRONT_N, HUB_W, FRONT_N],
 ].map(([a, c, d, e]) => T('concrete wall', a - 0.1, c - 0.1, d + 0.1, e + 0.1, true));
 /** Ways through the outer wall: [side, middle, width, what]. The main gate is the build's own: a booth between two booms. */
 export const GAPS = [['s', 364.5, 15, 'main gate: booth and booms'], ['w', 58, 6, 'breach, a crashed car in it'], ['e', 38.5, 3, 'pedestrian gate'], ['n', 355.5, 1.4, 'holed panel']];
-/** What stands in each part, at the build's own sizes; `from` is the piece in it (its group, and its place there). */
+/** What stands in each part, at the build's own sizes; `from` is the piece in it (its group, and its place there), or a prefab's id for what the build hasn't got. */
 const S = (from, ...t) => ({ ...T(...t), from });
 export const PLANT = [
   // the front yard: deliveries, and spares for the transformers. Storage, never a shop
@@ -98,6 +102,10 @@ export const PLANT = [
   S(['low-loader'], 'low-loader, a transformer on it', 343, 77.2, 352, 80.8, true), S(['yard oil store'], 'oil shelter', 330.4, 78.7, 339.5, 87.5, true),
   S(['yard works', 2], 'container', 354.5, 66.7, 362.5, 69.7, true), S(['yard works', 5], 'crane mats', 349.5, 84.8, 354.5, 87.4, true), S(['yard works', 6], 'steel rack', 340.6, 66.1, 343.4, 67.4, true),
   S(['yard works', 1], 'barrier', 367.5, 76.3, 370.5, 76.9),
+  // the court before the house: its south end screened from the main gate, the house's own transformer between its two doors, so no one spot holds both
+  S('shipping-container-sealed', 'sealed container', 365.3, 67.8, 373.3, 70.8, true), S('transformer-enclosure', 'house transformer', 366.75, 46.95, 369.75, 49.95, true),
+  // the strip behind the house, from the pedestrian gate to the front yard: one piece each side
+  S(['yard works', 5], 'crane mats', 389.55, 45.2, 392.15, 50.3, true), S('container-genset', 'standby genset', 390.7, 66, 393.2, 72.2, true),
   // the hub: the platform, and one solid piece before each way in
   S(['yard hub', 0], 'van', 349.4, 57, 351.6, 64.1, true), S(['yard hub', 3], 'crane mats', 350.2, 33, 352.8, 38, true), S(['yard hub', 1], 'oil tank', 359.6, 31.6, 361.2, 36.4, true), S(['yard hub', 4], 'cable drum', 362.6, 60, 363.7, 61.8, true), S(['yard hub', 5], 'cable drum', 362.4, 62.4, 364, 64.4, true),
   // the transformer yard: line gantry, breaker, transformer, each in its bund, and the relay building

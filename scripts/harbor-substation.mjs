@@ -9,7 +9,7 @@
 // - substation(): everything in the build's own frame, turned half round by the group it goes in
 //   (FRAME). substationLine(): the pylon and wires, in map coordinates. y 0 is the ground.
 import { readFileSync } from 'node:fs';
-import { BUNDS, PLANT, PLATFORM, PYLON } from './harbor-substation-plan.mjs';
+import { BUNDS, HUB_GAP, PLANT, PLATFORM, PYLON } from './harbor-substation-plan.mjs';
 import { PYLON_TIPS } from './harbor-substation-kit.mjs';
 import { along, box, drawn, group, prefab } from './mapkit/nodes.mjs';
 import { lib, loadPrefabs } from './mapkit/sim.mjs';
@@ -61,12 +61,15 @@ function house() {
   return withHouseOutside([h]);
 }
 
-/** The compound's pieces: whole groups, or one piece of a group; a transformer brings its bund. */
+/** The compound's pieces: whole groups, one piece of a group, or a prefab the build hasn't got; a transformer brings its bund. */
 function plant() {
-  return [...PLANT, { name: 'platform', rect: PLATFORM, from: ['yard platform'] }].map(({ name, rect, from: [g, i] }, k) => {
+  return [...PLANT, { name: 'platform', rect: PLATFORM, from: ['yard platform'] }].map(({ name, rect, from }, k) => {
+    const lie = (n) => { const r = bounds([n]), long = r[2] - r[0] > r[3] - r[1]; return long === rect[2] - rect[0] > rect[3] - rect[1] ? n : { ...n, yaw: ((n.yaw ?? 0) + 90) % 360 }; };
+    if (typeof from === 'string') { const n = lie(prefab(from, 0, 0, {}, GROUND)); return group(`substation ${name} ${k + 1}`, [shift(n, move([n], rect))]); }
+    const [g, i] = from;
     const whole = part(g);
     if (i === undefined) return { ...shift(whole, move([whole], rect)), name: `substation ${name}` };
-    const src = raw.find((q) => q.name === g).nodes[i], [n] = bare(src), by = move([n], rect);
+    const src = raw.find((q) => q.name === g).nodes[i], n = lie(bare(src)[0]), by = move([n], rect);
     const bund = name === 'transformer' ? raw.find((q) => q.name === g).nodes.slice(i + 1, i + 5) : [];
     return group(`substation ${name} ${k + 1}`, [n, ...bund].map((q) => shift(q, by)));
   });
@@ -100,8 +103,8 @@ function fence() {
   const post = (x, z) => box(x - 0.12, z - 0.12, x + 0.12, z + 0.12, 0, 2.6, C.post);
   const sign = (x, z, yaw) => prefab('high-voltage-sign', x, z, { yaw }, 1.6);
   return [
-    ...run(-7.5, 8).flatMap((z) => [panel(-20, z, 90), panel(-2, z, 90)]), ...run(-20, 4).map((x) => panel(x, -7.5)), ...run(-2, 3).map((x) => panel(x, -7.5)),
-    post(-8, -7.5), post(7, -7.5), post(-2, 16.5),
+    ...run(-7.5, 8).flatMap((z) => [...(z === FRAME.z - HUB_GAP ? [] : [panel(-20, z, 90)]), panel(-2, z, 90)]), ...run(-20, 4).map((x) => panel(x, -7.5)), ...run(-2, 3).map((x) => panel(x, -7.5)),
+    post(-8, -7.5), post(7, -7.5), post(-2, 16.5), ...[-1.5, 1.5].map((o) => post(-20, FRAME.z - HUB_GAP + o)), // and either side of the way from the hub to the house
     sign(-20.17, -2, -90), sign(-10, -7.67, 180), sign(-1.83, 7.5, 90), sign(4, -7.67, 180),
     prefab('cctv-column', -19.4, 15.6, { yaw: -135 }, GROUND), prefab('cctv-column', -2.6, -6.9, { yaw: 45 }, GROUND),
   ];

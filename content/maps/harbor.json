@@ -58145,8 +58145,8 @@
             {
               "type": "prefab",
               "prefab": "steel-stock-rack",
-              "pos": [3.025, 0.05, -8.75],
-              "yaw": 90
+              "pos": [3, 0.05, -8.775],
+              "yaw": 180
             }
           ]
         },
@@ -58166,8 +58166,63 @@
         },
         {
           "type": "group",
-          "name": "substation van 10",
-          "gen": "substation/substation-van-10",
+          "name": "substation sealed container 10",
+          "gen": "substation/substation-sealed-container-10",
+          "pos": [0, 0, 0],
+          "nodes": [
+            {
+              "type": "prefab",
+              "prefab": "shipping-container-sealed",
+              "pos": [-24.3, 0.05, -11.3],
+              "yaw": 90
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "name": "substation house transformer 11",
+          "gen": "substation/substation-house-transformer-11",
+          "pos": [0, 0, 0],
+          "nodes": [
+            {
+              "type": "prefab",
+              "prefab": "transformer-enclosure",
+              "pos": [-23.25, 0.05, 9.55]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "name": "substation crane mats 12",
+          "gen": "substation/substation-crane-mats-12",
+          "pos": [0, 0, 0],
+          "nodes": [
+            {
+              "type": "prefab",
+              "prefab": "crane-mat-stack",
+              "pos": [-45.85, 0.05, 10.245],
+              "yaw": 270
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "name": "substation standby genset 13",
+          "gen": "substation/substation-standby-genset-13",
+          "pos": [0, 0, 0],
+          "nodes": [
+            {
+              "type": "prefab",
+              "prefab": "container-genset",
+              "pos": [-46.95, 0.05, -11.1],
+              "yaw": 90
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "name": "substation van 14",
+          "gen": "substation/substation-van-14",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -58183,8 +58238,8 @@
         },
         {
           "type": "group",
-          "name": "substation crane mats 11",
-          "gen": "substation/substation-crane-mats-11",
+          "name": "substation crane mats 15",
+          "gen": "substation/substation-crane-mats-15",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -58197,8 +58252,8 @@
         },
         {
           "type": "group",
-          "name": "substation oil tank 12",
-          "gen": "substation/substation-oil-tank-12",
+          "name": "substation oil tank 16",
+          "gen": "substation/substation-oil-tank-16",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -58211,8 +58266,8 @@
         },
         {
           "type": "group",
-          "name": "substation cable drum 13",
-          "gen": "substation/substation-cable-drum-13",
+          "name": "substation cable drum 17",
+          "gen": "substation/substation-cable-drum-17",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -58225,8 +58280,8 @@
         },
         {
           "type": "group",
-          "name": "substation cable drum 14",
-          "gen": "substation/substation-cable-drum-14",
+          "name": "substation cable drum 18",
+          "gen": "substation/substation-cable-drum-18",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -58239,8 +58294,8 @@
         },
         {
           "type": "group",
-          "name": "substation breaker 15",
-          "gen": "substation/substation-breaker-15",
+          "name": "substation breaker 19",
+          "gen": "substation/substation-breaker-19",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -58253,8 +58308,8 @@
         },
         {
           "type": "group",
-          "name": "substation transformer 16",
-          "gen": "substation/substation-transformer-16",
+          "name": "substation transformer 20",
+          "gen": "substation/substation-transformer-20",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -58295,8 +58350,8 @@
         },
         {
           "type": "group",
-          "name": "substation breaker 17",
-          "gen": "substation/substation-breaker-17",
+          "name": "substation breaker 21",
+          "gen": "substation/substation-breaker-21",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -58309,8 +58364,8 @@
         },
         {
           "type": "group",
-          "name": "substation transformer 18",
-          "gen": "substation/substation-transformer-18",
+          "name": "substation transformer 22",
+          "gen": "substation/substation-transformer-22",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -58351,8 +58406,8 @@
         },
         {
           "type": "group",
-          "name": "substation genset 19",
-          "gen": "substation/substation-genset-19",
+          "name": "substation genset 23",
+          "gen": "substation/substation-genset-23",
           "pos": [0, 0, 0],
           "nodes": [
             {
@@ -59589,12 +59644,6 @@
             {
               "type": "prefab",
               "prefab": "concrete-panel-fence",
-              "pos": [-20, 0, 6],
-              "yaw": 90
-            },
-            {
-              "type": "prefab",
-              "prefab": "concrete-panel-fence",
               "pos": [-2, 0, 6],
               "yaw": 90
             },
@@ -59684,6 +59733,18 @@
             {
               "type": "box",
               "pos": [-2, 0, 16.5],
+              "size": [0.24, 2.6, 0.24],
+              "color": "#9d998f"
+            },
+            {
+              "type": "box",
+              "pos": [-20, 0, 4.5],
+              "size": [0.24, 2.6, 0.24],
+              "color": "#9d998f"
+            },
+            {
+              "type": "box",
+              "pos": [-20, 0, 7.5],
               "size": [0.24, 2.6, 0.24],
               "color": "#9d998f"
             },
@@ -186028,25 +186089,29 @@
       "substation/substation-oil-shelter": "f72fb23e84a4",
       "substation/substation-container-6": "75ef7f09aa62",
       "substation/substation-crane-mats-7": "f814560fb664",
-      "substation/substation-steel-rack-8": "f80e28cbe6dd",
+      "substation/substation-steel-rack-8": "e6f23acc2b66",
       "substation/substation-barrier-9": "08c09c7e1910",
-      "substation/substation-van-10": "3dc4c0a2397c",
-      "substation/substation-crane-mats-11": "e7fcf260ff2f",
-      "substation/substation-oil-tank-12": "465660bf0a2a",
-      "substation/substation-cable-drum-13": "e1fdf240e817",
-      "substation/substation-cable-drum-14": "5934983d6a3f",
-      "substation/substation-breaker-15": "45024f2f15fc",
-      "substation/substation-transformer-16": "ab9e89e71ff8",
-      "substation/substation-breaker-17": "1c146cfb4428",
-      "substation/substation-transformer-18": "cfa9812c8b1c",
-      "substation/substation-genset-19": "e69cbaeec88d",
+      "substation/substation-sealed-container-10": "e0624d25d830",
+      "substation/substation-house-transformer-11": "e27979d258a8",
+      "substation/substation-crane-mats-12": "0d7a1147dcfe",
+      "substation/substation-standby-genset-13": "7bea939291cb",
+      "substation/substation-van-14": "3d5042f42ac6",
+      "substation/substation-crane-mats-15": "89b0629b2e0d",
+      "substation/substation-oil-tank-16": "d947a065e521",
+      "substation/substation-cable-drum-17": "e961430f21dc",
+      "substation/substation-cable-drum-18": "822e2799d1cb",
+      "substation/substation-breaker-19": "e132877c24f4",
+      "substation/substation-transformer-20": "2639f43e92d3",
+      "substation/substation-breaker-21": "f8be5f90d238",
+      "substation/substation-transformer-22": "e6dbadd25619",
+      "substation/substation-genset-23": "6ce3227acbb2",
       "substation/substation-relay-building": "63bcd48dd77a",
       "substation/substation-platform": "cddf0e433b11",
       "substation/substation-gate": "de4a767eff7f",
       "substation/substation-wall": "7eaf28a5d928",
-      "substation/substation-fence": "7e4778fe00b0",
+      "substation/substation-fence": "fc8f7697b233",
       "substation/substation-ground": "a272c22d166e",
-      "substation": "cdfeba6e7cdd",
+      "substation": "73427b707681",
       "substation-line/substation-wires": "8eee3fc7a417",
       "substation-line": "8110548ffa34",
       "coast-guard-station": "d1847f98cb24",
