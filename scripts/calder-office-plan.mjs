@@ -28,14 +28,14 @@ export const EAST_STAIR = [171, 220, 177, 228];
 const LANDING = 2.5;
 
 // a piece: its name, west and north edges, then its size along x and z; tall blocks a standing eye
-const P = (name, x, z, w, d, tall = false) => ({ name, rect: [x, z, x + w, z + d].map((v) => Math.round(v * 100) / 100), tall });
-const row = (n, step, at) => Array.from({ length: n }, (_, i) => at(i * step));
+export const P = (name, x, z, w, d, tall = false) => ({ name, rect: [x, z, x + w, z + d].map((v) => Math.round(v * 100) / 100), tall });
+export const row = (n, step, at) => Array.from({ length: n }, (_, i) => at(i * step));
 // a way through a wall: its middle, width, the axis its wall runs along, and its style
 // (open: no door; door; locked; outside)
-const D = (x, z, w, axis, style = 'door') => ({ x, z, w, axis, style });
-const W = (x, z, w, axis) => ({ x, z, w, axis });
-const space = (name, kind, rect, extra = {}) => ({ name, why: '', loot: '', rect, kind, things: [], ...extra });
-const chair = (x, z) => P('', x, z, 0.6, 0.65);
+export const D = (x, z, w, axis, style = 'door') => ({ x, z, w, axis, style });
+export const W = (x, z, w, axis) => ({ x, z, w, axis });
+export const space = (name, kind, rect, extra = {}) => ({ name, why: '', loot: '', rect, kind, things: [], ...extra });
+export const chair = (x, z) => P('', x, z, 0.6, 0.65);
 
 /** The screening line across the lobby, west to east. */
 const LINE = 205.1;
@@ -252,14 +252,14 @@ export const FLOORS = [
   },
 ];
 
-/** A floor's walls as rectangles: every room's edges and the outline, less the ways through. */
-export function walls(floor) {
+/** A floor's walls as rectangles: every room's edges and the outline (`foot`), less the ways through. */
+export function walls(floor, foot = FOOT) {
   const lines = new Map(); // 'x|c' → spans along it
   const add = (axis, c, a, b) => {
     const k = `${axis}|${c}`;
     lines.set(k, [...(lines.get(k) ?? []), [a, b]]);
   };
-  for (const { rect: [x0, z0, x1, z1] } of [...floor.rooms.filter((r) => r.kind !== 'hall'), { rect: FOOT }]) {
+  for (const { rect: [x0, z0, x1, z1] } of [...floor.rooms.filter((r) => r.kind !== 'hall'), { rect: foot }]) {
     add('x', z0, x0, x1);
     add('x', z1, x0, x1);
     add('z', x0, z0, z1);
