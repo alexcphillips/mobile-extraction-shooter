@@ -2376,9 +2376,9 @@
               "id": "pt-pharmacy",
               "points": [
                 { "pos": [63.5, 0.15, 111], "wait": 4, "radius": 1.5 },
-                { "pos": [54, 0.15, 106], "wait": 4, "radius": 1.5 },
-                { "pos": [62, 0.15, 127], "wait": 4, "radius": 1.5 },
-                { "pos": [53, 0.15, 126.5], "wait": 4, "radius": 1.5 }
+                { "pos": [54.8, 0.15, 107], "wait": 4, "radius": 1.5 },
+                { "pos": [52, 0.15, 116], "wait": 4, "radius": 1.5 },
+                { "pos": [62, 0.15, 127], "wait": 4, "radius": 1.5 }
               ],
               "loop": true
             },
@@ -39127,34 +39127,34 @@
                 {
                   "id": "pharmacy-wall-2",
                   "type": "wall",
-                  "pos": [63, 0.15, 121],
+                  "pos": [63, 0.15, 118],
                   "size": [13.8, 3.8, 0.2],
                   "color": "#e2e5e0",
-                  "openings": [{ "along": 0, "width": 1.8, "bottom": 0, "top": 2.4 }]
+                  "openings": [{ "along": -3, "width": 1.8, "bottom": 0, "top": 2.4 }]
                 },
                 {
                   "id": "pharmacy-wall-3",
                   "type": "wall",
-                  "pos": [52, 0.15, 110],
-                  "size": [7.8, 3.8, 0.2],
-                  "color": "#e2e5e0",
-                  "openings": [{ "along": 1.6, "width": 1.4, "bottom": 0, "top": 2.2 }]
-                },
-                {
-                  "id": "pharmacy-wall-4",
-                  "type": "wall",
-                  "pos": [52, 0.15, 120],
+                  "pos": [52, 0.15, 112],
                   "size": [7.8, 3.8, 0.2],
                   "color": "#e2e5e0",
                   "openings": [{ "along": 0, "width": 1.4, "bottom": 0, "top": 2.2 }]
                 },
                 {
+                  "id": "pharmacy-wall-4",
+                  "type": "wall",
+                  "pos": [51.9, 0.15, 120],
+                  "size": [8, 3.8, 0.2],
+                  "color": "#dfe3dd",
+                  "openings": []
+                },
+                {
                   "id": "pharmacy-wall-5",
                   "type": "wall",
-                  "pos": [59, 0.15, 130],
-                  "size": [22.2, 3.8, 0.2],
+                  "pos": [63, 0.15, 130],
+                  "size": [14.2, 3.8, 0.2],
                   "color": "#dfe3dd",
-                  "openings": [{ "along": 5, "width": 2.4, "bottom": 0, "top": 2.8 }]
+                  "openings": [{ "along": 1, "width": 3, "bottom": 0, "top": 2.8 }]
                 },
                 {
                   "id": "pharmacy-wall-6",
@@ -39162,11 +39162,10 @@
                   "pos": [56, 0.15, 114],
                   "yaw": 90,
                   "size": [31.8, 3.8, 0.2],
-                  "color": "#e2e5e0",
+                  "color": "#dfe3dd",
                   "openings": [
-                    { "along": 8.6, "width": 1.6, "bottom": 0, "top": 2.4 },
-                    { "along": -1, "width": 1.4, "bottom": 0, "top": 2.2 },
-                    { "along": -13, "width": 1.6, "bottom": 0, "top": 2.4 }
+                    { "along": 5.4, "width": 1.4, "bottom": 0, "top": 2.2 },
+                    { "along": -1, "width": 1.4, "bottom": 0, "top": 2.2 }
                   ]
                 },
                 {
@@ -39179,22 +39178,22 @@
                   "openings": [
                     { "along": 2, "width": 2.4, "bottom": 0, "top": 2.4 },
                     { "along": 11, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" },
-                    { "along": -3.4, "width": 4, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
+                    { "along": -2, "width": 3, "bottom": 1.05, "top": 2.75, "glass": "#c2cdc8" }
                   ]
                 },
                 {
                   "id": "pharmacy-wall-8",
                   "type": "wall",
-                  "pos": [48, 0.15, 114],
+                  "pos": [48, 0.15, 109],
                   "yaw": 90,
-                  "size": [31.8, 3.8, 0.2],
+                  "size": [21.8, 3.8, 0.2],
                   "color": "#dfe3dd",
                   "openings": []
                 },
                 {
                   "id": "pharmacy-wall-9",
                   "type": "door",
-                  "pos": [56, 0.15, 115],
+                  "pos": [56, 0.15, 108.6],
                   "yaw": 90,
                   "size": [1.36, 2.18],
                   "color": "#4f7f6a"
@@ -39202,14 +39201,15 @@
                 {
                   "id": "pharmacy-wall-10",
                   "type": "door",
-                  "pos": [53.6, 0.15, 110],
+                  "pos": [52, 0.15, 112],
                   "size": [1.36, 2.18],
                   "color": "#4f7f6a"
                 },
                 {
                   "id": "pharmacy-wall-11",
                   "type": "door",
-                  "pos": [52, 0.15, 120],
+                  "pos": [56, 0.15, 115],
+                  "yaw": 90,
                   "size": [1.36, 2.18],
                   "color": "#4f7f6a"
                 },
@@ -39269,64 +39269,48 @@
                 },
                 {
                   "type": "box",
-                  "pos": [52, 0.15, 130.14],
-                  "size": [8, 0.7, 0.08],
-                  "color": "#4f7f6a",
-                  "collide": false,
-                  "id": "pharmacy-trim-4"
-                },
-                {
-                  "type": "box",
-                  "pos": [59.4, 0.15, 130.14],
-                  "size": [6.8, 0.7, 0.08],
+                  "pos": [59.25, 0.15, 130.14],
+                  "size": [6.5, 0.7, 0.08],
                   "color": "#4f7f6a",
                   "collide": false,
                   "id": "pharmacy-trim-5"
                 },
                 {
                   "type": "box",
-                  "pos": [67.6, 0.15, 130.14],
-                  "size": [4.8, 0.7, 0.08],
+                  "pos": [67.75, 0.15, 130.14],
+                  "size": [4.5, 0.7, 0.08],
                   "color": "#4f7f6a",
                   "collide": false,
                   "id": "pharmacy-trim-6"
                 },
                 {
                   "type": "box",
-                  "pos": [70.14, 0.15, 104.05],
-                  "size": [0.08, 0.7, 11.9],
-                  "color": "#4f7f6a",
-                  "collide": false,
-                  "id": "pharmacy-trim-7"
-                },
-                {
-                  "type": "box",
-                  "pos": [70.14, 0.15, 110.4],
-                  "size": [0.08, 0.7, 0.8],
+                  "pos": [70.14, 0.15, 104.45],
+                  "size": [0.08, 0.7, 12.7],
                   "color": "#4f7f6a",
                   "collide": false,
                   "id": "pharmacy-trim-8"
                 },
                 {
                   "type": "box",
-                  "pos": [70.14, 0.15, 116.6],
-                  "size": [0.08, 0.7, 6.8],
+                  "pos": [70.14, 0.15, 115.6],
+                  "size": [0.08, 0.7, 4.8],
                   "color": "#4f7f6a",
                   "collide": false,
                   "id": "pharmacy-trim-9"
                 },
                 {
                   "type": "box",
-                  "pos": [70.14, 0.15, 120.5],
-                  "size": [0.08, 0.7, 1],
+                  "pos": [70.14, 0.15, 119],
+                  "size": [0.08, 0.7, 2],
                   "color": "#4f7f6a",
                   "collide": false,
                   "id": "pharmacy-trim-10"
                 },
                 {
                   "type": "box",
-                  "pos": [70.14, 0.15, 125.45],
-                  "size": [0.08, 0.7, 8.9],
+                  "pos": [70.14, 0.15, 124.95],
+                  "size": [0.08, 0.7, 9.9],
                   "color": "#4f7f6a",
                   "collide": false,
                   "id": "pharmacy-trim-11"
@@ -39349,16 +39333,16 @@
                 },
                 {
                   "type": "box",
-                  "pos": [70.15, 1.02, 117.4],
-                  "size": [0.1, 0.18, 4.4],
+                  "pos": [70.15, 1.02, 116],
+                  "size": [0.1, 0.18, 3.4],
                   "color": "#4f7f6a",
                   "collide": false,
                   "id": "pharmacy-trim-14"
                 },
                 {
                   "type": "box",
-                  "pos": [70.15, 2.9, 117.4],
-                  "size": [0.1, 0.22, 4.4],
+                  "pos": [70.15, 2.9, 116],
+                  "size": [0.1, 0.22, 3.4],
                   "color": "#4f7f6a",
                   "collide": false,
                   "id": "pharmacy-trim-15"
@@ -40515,35 +40499,57 @@
                 {
                   "type": "prefab",
                   "prefab": "pharmacy-gondola",
-                  "pos": [65.4, 0.15, 102.4],
-                  "id": "pharmacy-f1-pharmacy-gondola",
+                  "pos": [60.5, 0.15, 101.6],
+                  "id": "pharmacy-sales-pharmacy-gondola-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "pharmacy-gondola",
-                  "pos": [61.6, 0.15, 104],
-                  "id": "pharmacy-f2-pharmacy-gondola",
+                  "pos": [60.5, 0.15, 104.6],
+                  "id": "pharmacy-sales-pharmacy-gondola-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "pharmacy-gondola",
-                  "pos": [65.4, 0.15, 108],
-                  "id": "pharmacy-f3-pharmacy-gondola",
+                  "pos": [60.5, 0.15, 107.6],
+                  "id": "pharmacy-sales-pharmacy-gondola-3",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "pharmacy-gondola",
-                  "pos": [62.6, 0.15, 112.4],
-                  "id": "pharmacy-f4-pharmacy-gondola"
+                  "pos": [64.5, 0.15, 101.6],
+                  "id": "pharmacy-sales-pharmacy-gondola-4",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "pharmacy-gondola",
+                  "pos": [64.5, 0.15, 104.6],
+                  "id": "pharmacy-sales-pharmacy-gondola-5",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "pharmacy-gondola",
+                  "pos": [64.5, 0.15, 107.6],
+                  "id": "pharmacy-sales-pharmacy-gondola-6",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "pharmacy-gondola",
+                  "pos": [65.5, 0.15, 112],
+                  "id": "pharmacy-sales-pharmacy-gondola-7",
+                  "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "retail-gondola",
-                  "pos": [66, 0.15, 115.6],
-                  "id": "pharmacy-f5-retail-gondola",
+                  "pos": [62, 0.15, 114.2],
+                  "id": "pharmacy-sales-retail-gondola-1",
                   "colors": {
                     "goods-a": "#8fb8c9",
                     "goods-b": "#6aa58a",
@@ -40552,16 +40558,9 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "pharmacy-gondola",
-                  "pos": [61.2, 0.15, 117.6],
-                  "id": "pharmacy-f6-pharmacy-gondola",
-                  "yaw": 90
-                },
-                {
-                  "type": "prefab",
                   "prefab": "retail-wall-shelf",
-                  "pos": [67, 0.15, 120.6],
-                  "id": "pharmacy-f7-retail-wall-shelf",
+                  "pos": [66, 0.15, 117.65],
+                  "id": "pharmacy-sales-retail-wall-shelf-1",
                   "yaw": 180,
                   "colors": {
                     "goods-a": "#8fb8c9",
@@ -40571,9 +40570,20 @@
                 },
                 {
                   "type": "prefab",
+                  "prefab": "retail-wall-shelf",
+                  "pos": [67, 0.15, 98.35],
+                  "id": "pharmacy-sales-retail-wall-shelf-2",
+                  "colors": {
+                    "goods-a": "#8fb8c9",
+                    "goods-b": "#6aa58a",
+                    "goods-c": "#e6e9e6"
+                  }
+                },
+                {
+                  "type": "prefab",
                   "prefab": "till-counter",
-                  "pos": [58.6, 0.15, 100.8],
-                  "id": "pharmacy-f8-till-counter",
+                  "pos": [58.2, 0.15, 100.6],
+                  "id": "pharmacy-sales-till-counter-1",
                   "yaw": 90,
                   "spotLoot": {
                     "blend": "pharmacy"
@@ -40581,170 +40591,241 @@
                 },
                 {
                   "type": "prefab",
-                  "prefab": "couch",
-                  "pos": [57, 0.15, 112],
-                  "id": "pharmacy-f9-couch",
+                  "prefab": "waiting-seats",
+                  "pos": [56.65, 0.15, 104.6],
+                  "id": "pharmacy-sales-waiting-seats-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "waiting-seats",
+                  "pos": [56.65, 0.15, 111.9],
+                  "id": "pharmacy-sales-waiting-seats-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "potted-plant",
-                  "pos": [69, 0.15, 99],
-                  "id": "pharmacy-f10-potted-plant"
+                  "pos": [69.3, 0.15, 108.6],
+                  "id": "pharmacy-sales-potted-plant-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [49.4, 0.15, 101.4],
-                  "id": "pharmacy-f11-metal-shelving"
+                  "pos": [50, 0.15, 100.4],
+                  "id": "pharmacy-dispensary-metal-shelving-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [50.6, 0.15, 101.4],
-                  "id": "pharmacy-f12-metal-shelving"
+                  "pos": [51.2, 0.15, 100.4],
+                  "id": "pharmacy-dispensary-metal-shelving-2"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [51.8, 0.15, 101.4],
-                  "id": "pharmacy-f13-metal-shelving"
+                  "pos": [52.4, 0.15, 100.4],
+                  "id": "pharmacy-dispensary-metal-shelving-3"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [50.2, 0.15, 104.6],
-                  "id": "pharmacy-f14-metal-shelving"
+                  "pos": [53.6, 0.15, 100.4],
+                  "id": "pharmacy-dispensary-metal-shelving-4"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [51.4, 0.15, 104.6],
-                  "id": "pharmacy-f15-metal-shelving"
+                  "pos": [50, 0.15, 102.9],
+                  "id": "pharmacy-dispensary-metal-shelving-5"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [48.5, 0.15, 107.6],
-                  "id": "pharmacy-f16-metal-shelving",
-                  "yaw": 90
+                  "pos": [51.2, 0.15, 102.9],
+                  "id": "pharmacy-dispensary-metal-shelving-6"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [52.4, 0.15, 102.9],
+                  "id": "pharmacy-dispensary-metal-shelving-7"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [53.6, 0.15, 102.9],
+                  "id": "pharmacy-dispensary-metal-shelving-8"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [50, 0.15, 105.4],
+                  "id": "pharmacy-dispensary-metal-shelving-9"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [51.2, 0.15, 105.4],
+                  "id": "pharmacy-dispensary-metal-shelving-10"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [52.4, 0.15, 105.4],
+                  "id": "pharmacy-dispensary-metal-shelving-11"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [53.6, 0.15, 105.4],
+                  "id": "pharmacy-dispensary-metal-shelving-12"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-desk",
-                  "pos": [54.6, 0.15, 99],
-                  "id": "pharmacy-f17-metal-desk",
-                  "yaw": 180
+                  "pos": [48.6, 0.15, 109.6],
+                  "id": "pharmacy-dispensary-metal-desk-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "office-chair",
+                  "pos": [49.5, 0.15, 109.6],
+                  "id": "pharmacy-dispensary-office-chair-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "exam-bed",
-                  "pos": [49, 0.15, 113.4],
-                  "id": "pharmacy-f18-exam-bed"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-desk",
-                  "pos": [51.4, 0.15, 117.4],
-                  "id": "pharmacy-f19-metal-desk",
-                  "yaw": 180
+                  "pos": [49, 0.15, 115.6],
+                  "id": "pharmacy-consulting-exam-bed-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "frosted-screen",
-                  "pos": [52.2, 0.15, 114],
-                  "id": "pharmacy-f20-frosted-screen",
+                  "pos": [50.4, 0.15, 115.6],
+                  "id": "pharmacy-consulting-frosted-screen-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
-                  "prefab": "stock-cartons",
-                  "pos": [49.2, 0.15, 129.2],
-                  "id": "pharmacy-f21-stock-cartons"
+                  "prefab": "metal-desk",
+                  "pos": [54, 0.15, 119.5],
+                  "id": "pharmacy-consulting-metal-desk-1",
+                  "yaw": 180
                 },
                 {
                   "type": "prefab",
-                  "prefab": "stock-cartons",
-                  "pos": [49.2, 0.15, 127.9],
-                  "id": "pharmacy-f22-stock-cartons"
-                },
-                {
-                  "type": "prefab",
-                  "prefab": "metal-shelving",
-                  "pos": [54, 0.15, 122.4],
-                  "id": "pharmacy-f23-metal-shelving"
+                  "prefab": "office-chair",
+                  "pos": [54, 0.15, 118.6],
+                  "id": "pharmacy-consulting-office-chair-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [50, 0.15, 124.8],
-                  "id": "pharmacy-f24-metal-shelving"
+                  "pos": [57.6, 0.15, 121.4],
+                  "id": "pharmacy-receiving-metal-shelving-1"
                 },
                 {
                   "type": "prefab",
                   "prefab": "metal-shelving",
-                  "pos": [51.2, 0.15, 124.8],
-                  "id": "pharmacy-f25-metal-shelving"
+                  "pos": [58.8, 0.15, 121.4],
+                  "id": "pharmacy-receiving-metal-shelving-2"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [60, 0.15, 121.4],
+                  "id": "pharmacy-receiving-metal-shelving-3"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [61.2, 0.15, 121.4],
+                  "id": "pharmacy-receiving-metal-shelving-4"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [57.6, 0.15, 123.8],
+                  "id": "pharmacy-receiving-metal-shelving-5"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [58.8, 0.15, 123.8],
+                  "id": "pharmacy-receiving-metal-shelving-6"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [60, 0.15, 123.8],
+                  "id": "pharmacy-receiving-metal-shelving-7"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "metal-shelving",
+                  "pos": [61.2, 0.15, 123.8],
+                  "id": "pharmacy-receiving-metal-shelving-8"
                 },
                 {
                   "type": "prefab",
                   "prefab": "crate-pallet",
-                  "pos": [67.4, 0.15, 125.6],
-                  "id": "pharmacy-f26-crate-pallet",
+                  "pos": [67.6, 0.15, 120.6],
+                  "id": "pharmacy-receiving-crate-pallet-1",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "crate-pallet",
+                  "pos": [67.6, 0.15, 122.6],
+                  "id": "pharmacy-receiving-crate-pallet-2",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "stock-cartons",
-                  "pos": [60, 0.15, 124.6],
-                  "id": "pharmacy-f27-stock-cartons",
+                  "pos": [69.3, 0.15, 125.4],
+                  "id": "pharmacy-receiving-stock-cartons-1",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "stock-cartons",
-                  "pos": [60, 0.15, 123.4],
-                  "id": "pharmacy-f28-stock-cartons",
+                  "pos": [69.3, 0.15, 126.7],
+                  "id": "pharmacy-receiving-stock-cartons-2",
+                  "yaw": 90
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "stock-cartons",
+                  "pos": [69.3, 0.15, 128],
+                  "id": "pharmacy-receiving-stock-cartons-3",
                   "yaw": 90
                 },
                 {
                   "type": "prefab",
                   "prefab": "steel-sink",
-                  "pos": [59, 0.15, 129.55],
-                  "id": "pharmacy-f29-steel-sink",
+                  "pos": [58.4, 0.15, 129.55],
+                  "id": "pharmacy-receiving-steel-sink-1",
                   "yaw": 180
                 },
                 {
-                  "type": "lootSpawn",
-                  "id": "pharmacy-f11-metal-shelving-loot",
-                  "pos": [49.4, 1.12, 101.4],
-                  "mix": {
-                    "blend": "pharmacy"
-                  },
-                  "chance": 0.7
+                  "type": "prefab",
+                  "prefab": "roll-cage",
+                  "pos": [67, 0.15, 129.4],
+                  "id": "pharmacy-receiving-roll-cage-1"
+                },
+                {
+                  "type": "prefab",
+                  "prefab": "roll-cage",
+                  "pos": [68, 0.15, 129.4],
+                  "id": "pharmacy-receiving-roll-cage-2"
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pharmacy-f13-metal-shelving-loot",
-                  "pos": [51.8, 1.12, 101.4],
-                  "mix": {
-                    "blend": "pharmacy"
-                  },
-                  "chance": 0.7
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "pharmacy-f14-metal-shelving-loot",
-                  "pos": [50.2, 1.12, 104.6],
-                  "mix": {
-                    "blend": "pharmacy"
-                  },
-                  "chance": 0.7
-                },
-                {
-                  "type": "lootSpawn",
-                  "id": "pharmacy-f24-metal-shelving-loot",
-                  "pos": [50, 1.12, 124.8],
+                  "id": "pharmacy-dispensary-metal-shelving-2-loot",
+                  "pos": [51.2, 1.12, 100.4],
                   "mix": {
                     "blend": "pharmacist"
                   },
@@ -40752,8 +40833,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pharmacy-f25-metal-shelving-loot",
-                  "pos": [51.2, 1.12, 124.8],
+                  "id": "pharmacy-dispensary-metal-shelving-6-loot",
+                  "pos": [51.2, 1.12, 102.9],
                   "mix": {
                     "blend": "pharmacist"
                   },
@@ -40761,8 +40842,44 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pharmacy-f5-retail-gondola-loot",
-                  "pos": [66.4, 1.56, 115.6],
+                  "id": "pharmacy-dispensary-metal-shelving-11-loot",
+                  "pos": [52.4, 1.12, 105.4],
+                  "mix": {
+                    "blend": "pharmacist"
+                  },
+                  "chance": 0.6
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-dispensary-metal-shelving-8-loot",
+                  "pos": [53.6, 1.12, 102.9],
+                  "mix": {
+                    "blend": "pharmacy"
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-receiving-metal-shelving-2-loot",
+                  "pos": [58.8, 1.12, 121.4],
+                  "mix": {
+                    "blend": "pharmacy"
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-receiving-metal-shelving-7-loot",
+                  "pos": [60, 1.12, 123.8],
+                  "mix": {
+                    "blend": "pharmacy"
+                  },
+                  "chance": 0.7
+                },
+                {
+                  "type": "lootSpawn",
+                  "id": "pharmacy-sales-retail-gondola-1-loot",
+                  "pos": [62.4, 1.56, 114.2],
                   "mix": {
                     "blend": "pharmacy"
                   },
@@ -40770,8 +40887,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pharmacy-f19-metal-desk-loot",
-                  "pos": [51.95, 0.93, 117.3],
+                  "id": "pharmacy-consulting-metal-desk-1-loot",
+                  "pos": [54.55, 0.93, 119.4],
                   "mix": {
                     "blend": "pharmacist"
                   },
@@ -40779,8 +40896,8 @@
                 },
                 {
                   "type": "lootSpawn",
-                  "id": "pharmacy-f26-crate-pallet-loot",
-                  "pos": [67.4, 2.02, 125.6],
+                  "id": "pharmacy-receiving-crate-pallet-1-loot",
+                  "pos": [67.6, 2.02, 120.6],
                   "mix": {
                     "blend": "stock-room"
                   },
@@ -103271,7 +103388,7 @@
         {
           "type": "prefab",
           "prefab": "medical-crate",
-          "pos": [53, 0.15, 128.6],
+          "pos": [54.6, 0.15, 99],
           "id": "pharmacy-loot-stock-kit",
           "loot": {
             "container": "medical-crate",
@@ -103284,7 +103401,7 @@
         {
           "type": "prefab",
           "prefab": "medical-crate",
-          "pos": [58.2, 0.15, 122.4],
+          "pos": [61.5, 0.15, 129.3],
           "id": "pharmacy-loot-receiving-kit",
           "yaw": 180,
           "loot": {
@@ -103298,22 +103415,21 @@
         {
           "type": "prefab",
           "prefab": "medicine-cabinet",
-          "pos": [50.4, 0.15, 110.12],
+          "pos": [49.5, 0.15, 112.12],
           "id": "pharmacy-loot-wall-cabinet-1"
         },
         {
           "type": "prefab",
           "prefab": "medicine-cabinet",
-          "pos": [51, 0.15, 109.88],
+          "pos": [54.5, 0.15, 111.88],
           "id": "pharmacy-loot-wall-cabinet-2",
           "yaw": 180
         },
         {
           "type": "prefab",
           "prefab": "crash-cart",
-          "pos": [55.3, 0.15, 111.6],
-          "id": "pharmacy-loot-cart",
-          "yaw": -90
+          "pos": [49, 0.15, 118.8],
+          "id": "pharmacy-loot-cart"
         },
         {
           "type": "prefab",
@@ -103916,7 +104032,7 @@
     "groups": {
       "spawns": "9c45b02ba3e7",
       "quests": "bc15771b9400",
-      "ai/scavs-at-the-places": "4085c16e70ee",
+      "ai/scavs-at-the-places": "c06f5215b049",
       "ai/roaming-scavs": "88c9fd9c36cd",
       "ai/points-of-interest": "d2a87f25ba78",
       "ai": "b9ae3b4b3576",
@@ -103946,8 +104062,8 @@
       "places/garage/garage-bridge": "e37eb8dad530",
       "places/garage/garage-outside": "05fcc6944913",
       "places/garage": "3899b7128ce6",
-      "places/pharmacy/pharmacy-building": "bd50f08107ed",
-      "places/pharmacy/pharmacy-furniture": "e55805b999c7",
+      "places/pharmacy/pharmacy-building": "1715ca04d4b9",
+      "places/pharmacy/pharmacy-furniture": "1b4222002b51",
       "places/pharmacy": "768a621f2793",
       "places/liquor/liquor-building": "dfdbbfe9c094",
       "places/liquor/liquor-furniture": "20dc7ebf7ed6",
@@ -104020,7 +104136,7 @@
       "skyline": "930c3260fbc4",
       "edges": "422b8496c87e",
       "map-labels": "5916f99519cb",
-      "loot-furniture": "52e5506f9ff8"
+      "loot-furniture": "60e9c7c11d12"
     }
   }
 }

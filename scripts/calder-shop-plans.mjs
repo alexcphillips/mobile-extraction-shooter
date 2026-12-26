@@ -20,6 +20,7 @@ const T = placer({
   'supermarket-shelf': [3, 0.89, true], 'produce-stand': [2.4, 1.22], 'chest-freezer': [1.52, 0.77], 'till-counter': [3.09, 0.85], 'market-bin': [1.2, 1.21], 'sack-pallet': [1.22, 1.04], 'roll-cage': [0.86, 0.76, true],
   'bed-double': [1.76, 2.16], wardrobe: [1.9, 0.66, true], nightstand: [0.5, 0.42], 'kitchen-run': [2.44, 0.64, true], bathtub: [0.8, 1.71], toilet: [0.44, 0.61], 'wash-basin': [0.55, 0.42],
   'tv-unit': [1.9, 0.47], couch: [1.5, 0.81], 'coffee-table': [1.1, 0.59], 'table-and-chairs': [1.4, 1.85], 'bookcase-tall': [3.08, 0.46, true], desk: [1.6, 0.75], 'coat-rack': [1.46, 0.52, true],
+  'pharmacy-gondola': [3, 0.79, true], 'retail-gondola': [3, 0.91], 'retail-wall-shelf': [3, 0.5, true], 'exam-bed': [0.8, 1.9], 'frosted-screen': [2.4, 0.3, true], 'steel-sink': [1.9, 0.62], 'waiting-seats': [2.7, 1.06],
   'floor-lamp': [0.48, 0.48], 'potted-plant': [0.95, 0.97], 'mirror-stand': [0.76, 0.34, true], armchair: [0.86, 0.76],
 });
 
@@ -191,6 +192,83 @@ export const SHOPS = {
           space('', 'sealed', [180.5, 47.5, 188, 52], {}),
         ],
       },
+    ],
+  },
+  // The pharmacy, the map's one medical place: the east end of a block whose west is shut.
+  // The dispensary is the deep room, behind doors, with no hatch through its wall to see in by.
+  pharmacy: {
+    name: 'Pharmacy',
+    foot: [48, 98, 70, 130],
+    was: 704,
+    doors: [
+      D(70, 112, 2.4, 'z', 'outside'), // the front, on the avenue
+      D(62, 98, 1.8, 'x', 'outside'), // the side door
+      D(64, 130, 3, 'x', 'outside'), // receiving's roller door
+      D(56, 108.6, 1.4, 'z'), // sales floor to the dispensary
+      D(52, 112, 1.4, 'x'), // dispensary to the consulting room
+      D(56, 115, 1.4, 'z'), // sales floor to the consulting room
+      D(60, 118, 1.8, 'x', 'open'), // the staff's way to receiving
+    ],
+    windows: [W(70, 103, 4, 'z'), W(70, 116, 3, 'z')],
+    rooms: [
+      space('Sales floor', 'room', [56, 98, 70, 118], {
+        key: 'sales',
+        why: 'two rows of shelves down the floor and one across the front door\'s view; the till and the seats for the wait along the dispensary\'s wall',
+        loot: 'over-the-counter medicine on the shelves; the till',
+        label: [63, 110],
+        things: [
+          ...row(3, 3, (o) => T('pharmacy-gondola', 60.5, 101.6 + o, 90, 'shelf')),
+          ...row(3, 3, (o) => T('pharmacy-gondola', 64.5, 101.6 + o, 90, 'shelf')),
+          T('pharmacy-gondola', 65.5, 112, 90, 'shelf'),
+          T('retail-gondola', 62, 114.2, 0, 'low shelf'),
+          T('retail-wall-shelf', 66, 117.65, 180, 'wall shelf'),
+          T('retail-wall-shelf', 67, 98.35, 0, 'wall shelf'),
+          T('till-counter', 58.2, 100.6, 90, 'till'),
+          T('waiting-seats', 56.65, 104.6, 90, 'seats'),
+          T('waiting-seats', 56.65, 111.9, 90, 'seats'),
+          T('potted-plant', 69.3, 108.6),
+        ],
+      }),
+      space('Dispensary', 'room', [48, 98, 56, 112], {
+        key: 'dispensary',
+        why: 'prescription stock floor to ceiling in three rows, the pharmacist\'s desk; a door from the shop and one from the consulting room',
+        loot: 'the draw: prescription medicine on the shelves',
+        hot: true,
+        label: [52, 107.6],
+        things: [
+          ...[100.4, 102.9, 105.4].flatMap((z) => row(4, 1.2, (o) => T('metal-shelving', 50 + o, z))),
+          T('metal-desk', 48.6, 109.6, 90, 'desk'),
+          T('office-chair', 49.5, 109.6),
+        ],
+      }),
+      space('Consulting room', 'room', [48, 112, 56, 120], {
+        key: 'consulting',
+        why: 'the couch behind its screen, the desk; patients come in from the shop, the pharmacist from the dispensary',
+        loot: 'the crash cart, the wall cabinets',
+        label: [53, 116.6],
+        things: [
+          T('exam-bed', 49, 115.6, 0, 'couch'),
+          T('frosted-screen', 50.4, 115.6, 90),
+          T('metal-desk', 54, 119.5, 180, 'desk'),
+          T('office-chair', 54, 118.6),
+        ],
+      }),
+      space('Receiving', 'room', [56, 118, 70, 130], {
+        key: 'receiving',
+        why: 'what came off the truck through the roller door: two rows of stock shelving, pallets, the sink',
+        loot: 'the medical crates; stock on the shelves',
+        label: [63.5, 126.4],
+        things: [
+          ...row(4, 1.2, (o) => T('metal-shelving', 57.6 + o, 121.4)),
+          ...row(4, 1.2, (o) => T('metal-shelving', 57.6 + o, 123.8)),
+          ...row(2, 2, (o) => T('crate-pallet', 67.6, 120.6 + o, 90, 'pallet')),
+          ...row(3, 1.3, (o) => T('stock-cartons', 69.3, 125.4 + o, 90)),
+          T('steel-sink', 58.4, 129.55, 180, 'sink'),
+          T('roll-cage', 67, 129.4),
+          T('roll-cage', 68, 129.4),
+        ],
+      }),
+      space('Closed off', 'sealed', [48, 120, 56, 130], { label: [52, 125] }),
     ],
   },
 };

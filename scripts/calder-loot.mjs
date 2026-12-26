@@ -91,11 +91,12 @@ const PIECES = [
   ['market', 'queue-case', 'suitcase', 'market-f65-metal-desk', 254.5, 101, 25],
   ['market', 'queue-bag', 'duffle-bag', 'market-f65-metal-desk', 247, 101, 70],
   // Pharmacy
-  ['pharmacy', 'stock-kit', 'medical-crate', 'pharmacy-f17-metal-desk', 53, 128.6, 0],
-  ['pharmacy', 'receiving-kit', 'medical-crate', 'pharmacy-f17-metal-desk', 58.2, 122.4, 180],
-  ['pharmacy', 'wall-cabinet-1', 'medicine-cabinet', 'pharmacy-f17-metal-desk', 50.4, 110.12, 0],
-  ['pharmacy', 'wall-cabinet-2', 'medicine-cabinet', 'pharmacy-f17-metal-desk', 51, 109.88, 180],
-  ['pharmacy', 'cart', 'crash-cart', 'pharmacy-f17-metal-desk', 55.3, 111.6, -90],
+  // (a kit in the dispensary and one in receiving; a cabinet either side of the consulting room's wall)
+  ['pharmacy', 'stock-kit', 'medical-crate', 'pharmacy-dispensary-metal-desk-1', 54.6, 99, 0],
+  ['pharmacy', 'receiving-kit', 'medical-crate', 'pharmacy-dispensary-metal-desk-1', 61.5, 129.3, 180],
+  ['pharmacy', 'wall-cabinet-1', 'medicine-cabinet', 'pharmacy-dispensary-metal-desk-1', 49.5, 112.12, 0],
+  ['pharmacy', 'wall-cabinet-2', 'medicine-cabinet', 'pharmacy-dispensary-metal-desk-1', 54.5, 111.88, 180],
+  ['pharmacy', 'cart', 'crash-cart', 'pharmacy-dispensary-metal-desk-1', 49, 118.8, 0],
   // Liquor store, gas station, pawn shop
   ['liquor', 'stock', 'freight-crate', 'liquor-stock-metal-desk-1', 223.8, 58.4, 0],
   ['liquor', 'bag', 'duffle-bag', 'liquor-stock-metal-desk-1', 222.4, 63.8, 30],
@@ -461,22 +462,24 @@ export function calderLoot(nodes, lib, prefabs) {
     });
 
   // ---- Pharmacy: the map's medical place.
-  L.spots(
-    ['pharmacy-f11-metal-shelving', 'pharmacy-f13-metal-shelving', 'pharmacy-f14-metal-shelving'],
-    blend('pharmacy'),
-    { chance: 0.7, under: 1.3 },
-  );
-  L.spots(['pharmacy-f24-metal-shelving', 'pharmacy-f25-metal-shelving'], blend('pharmacist'), {
+  // The dispensary is the draw: the prescription stock is on its shelves, the shop's own
+  // lines on receiving's.
+  L.spots(L.ids(/^pharmacy-dispensary-metal-shelving-(2|6|11)$/), blend('pharmacist'), {
     chance: 0.6,
     under: 1.3,
   });
-  L.spots(['pharmacy-f5-retail-gondola'], blend('pharmacy'), {
+  L.spots(
+    ['pharmacy-dispensary-metal-shelving-8', ...L.ids(/^pharmacy-receiving-metal-shelving-(2|7)$/)],
+    blend('pharmacy'),
+    { chance: 0.7, under: 1.3 },
+  );
+  L.spots(['pharmacy-sales-retail-gondola-1'], blend('pharmacy'), {
     at: [0.4, 0],
     chance: 0.5,
   });
-  L.spotLoot('pharmacy-f8-till-counter', blend('pharmacy'));
+  L.spotLoot('pharmacy-sales-till-counter-1', blend('pharmacy'));
   L.fill(['pharmacy-loot-stock-kit', 'pharmacy-loot-receiving-kit'], blend('pharmacist', 0.09));
-  onDesk('pharmacy-f19-metal-desk', blend('pharmacist'), 0.6);
+  onDesk('pharmacy-consulting-metal-desk-1', blend('pharmacist'), 0.6);
 
   // ---- The small shops, each its own trade.
   // the liquor store: bottles on the sales floor's shelves and the stockroom's, and in its crates
@@ -908,7 +911,7 @@ export function calderLoot(nodes, lib, prefabs) {
   );
   L.spots(
     [
-      'pharmacy-f26-crate-pallet',
+      'pharmacy-receiving-crate-pallet-1',
       'liquor-stock-crate-pallet-1',
       'grocery-sales-crate-pallet-1',
       'phone-repair-f22-stock-cartons',

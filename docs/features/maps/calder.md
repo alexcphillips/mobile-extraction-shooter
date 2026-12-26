@@ -97,7 +97,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 | Supermarket | `groceries`, `household`; the aid depot `meds` |
 | Checkpoint | entry-level `weapons`, `ammo`, `rigs` |
 | Plaza | the army's aid, the stalls' food |
-| Pharmacy | medical, the map's one medical place |
+| Pharmacy | medical, the map's one medical place; the prescription stock is in the dispensary, the deep room behind doors with no window or hatch to see in by, and it loops with the shop through the consulting room so it's no one-door trap |
 | Liquor store | `bar`, a till; the dear bottles (`top-shelf`) on the top shelf behind the counter, in view of both street doors, with no window beside it: taking them means standing where the ways in can catch you, and nobody covers them from the sidewalk |
 | Gas station | fuel and vehicle parts |
 | Garage | open car trunks |
@@ -149,7 +149,7 @@ A small map that sets the bar on its own: a few blocks of a city's business dist
 - Offices and garage: `scripts/calder-office.mjs` and `scripts/calder-garage.mjs` (the bridge is the garage's; both read its `DECK` and `BRIDGE`).
 - Bank, supermarket, checkpoint: `scripts/calder-bank.mjs` (its vault cuts the terrain and the street slab), `scripts/calder-market.mjs`, `scripts/calder-checkpoint.mjs`.
 - Every other building's height and style: `scripts/calder-blocks.mjs` (one table, `BLOCKS`), with the shut buildings' street fronts.
-- Minor places: `scripts/calder-shops.mjs` (each shop's rooms, openings and furniture as data) and `scripts/calder-alley.mjs`. A shop re-planned from the review reads its rooms, ways through and pieces from `scripts/calder-shop-plans.mjs` (the liquor store and the grocery so far), with the floor its job doesn't need closed off: change the plan, not the builder. The hunting store and the museum have their own modules, `scripts/calder-hunting.mjs` and `scripts/calder-museum.mjs`, their props in `scripts/calder-south-props.mjs`, and their floorplans in `scripts/calder-south-plan.mjs`. The museum is built from its own plan, `scripts/calder-museum-plan.mjs` (rooms, ways through and every piece): change the plan, not the builder.
+- Minor places: `scripts/calder-shops.mjs` (each shop's rooms, openings and furniture as data) and `scripts/calder-alley.mjs`. A shop re-planned from the review reads its rooms, ways through and pieces from `scripts/calder-shop-plans.mjs` (the liquor store, the grocery and the pharmacy so far), with the floor its job doesn't need closed off: change the plan, not the builder. The hunting store and the museum have their own modules, `scripts/calder-hunting.mjs` and `scripts/calder-museum.mjs`, their props in `scripts/calder-south-props.mjs`, and their floorplans in `scripts/calder-south-plan.mjs`. The museum is built from its own plan, `scripts/calder-museum-plan.mjs` (rooms, ways through and every piece): change the plan, not the builder.
 - Plaza, and the pocket square north of the bank: `scripts/calder-plaza.mjs`. Street traffic, motor pool and gaps: `scripts/calder-streets.mjs`.
 - Ball court: `scripts/calder-court.mjs`.
 - Scaffolding: `scripts/calder-scaffolds.mjs` (one table of jobs).
