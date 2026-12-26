@@ -88,7 +88,7 @@ export default terrainPlan({
   roads: [
     { id: 'harbor-road', w: 9, pts: [[306, 0], [310, 58], [332, 112], [340, 172], [344, 226], [352, 252], [370, 258]] },
     { id: 'shelf-road', w: 8, pts: [[310, 58], [262, 64], [222, 84], [212, 128], [222, 170], [204, 232], [186, 290], [192, 344], [172, 374], [154, 424]] },
-    { id: 'bluff-road', w: 7, pts: [[215, 185], [205.9, 169.5], [172, 112], [158, 92], [120, 84]] },
+    { id: 'bluff-road', w: 7, pts: [[215, 185], [205.9, 169.5], [172, 112], [158, 93], [150, 90], [146.5, 90]] },
     { id: 'dock-loop', w: 8, r: 6, pts: [[346, 430], [346, 258], [434, 258], [434, 430]] },
     { id: 'west-quay', w: 8, pts: [[182, 359], [200, 368], [346, 368]] },
     { id: 'north-east', w: 7, pts: [[332, 112], [380, 96], [440, 120], [500, 130]] },
@@ -99,7 +99,7 @@ export default terrainPlan({
   bridges: [{ id: 'jammed-bridge', a: [346, 384], b: [434, 384], w: 12, jam: true }],
   locks: [{ id: 'lock-gate', a: [346, 430], b: [434, 430], w: 3 }],
   sites: [
-    { n: 'M1', name: 'Coast guard station', kind: 'major', rect: [66, 46, 146, 100], level: 16, ground: 'Cliff top, four ramps up, rock faces between', landmark: { what: 'Radar mast', x: 124, z: 72, h: 34 } },
+    { n: 'M1', name: 'Coast guard station', kind: 'major', rect: [62, 46, 150, 98], level: 16, ground: 'Cliff top, four ramps up, rock faces between', paved: false, landmark: { what: 'Radar mast', x: 104, z: 53, h: 23, built: true } },
     { n: 'M2', name: 'Substation', kind: 'major', rect: [292, 28, 396, 92], level: 8, ground: 'Level shelf the harbor road crosses, the north woods behind', paved: false, landmark: { what: 'Pylon', x: 296, z: 46, h: 26, built: true } },
     { n: 'M3', name: 'Rail depot', kind: 'major', rect: [496, 104, 566, 164], level: 3, earthworks: 'a rail yard dug into the shelf to meet the line out of the tunnel', ground: 'Cut 5 m into the shelf: walls on three sides, looked down on', paved: false, landmark: { what: 'Coaling tower over the line', x: 500, z: 150, h: 22, built: true } },
     { n: 'M4', name: 'Ship and berth', kind: 'major', rect: [506, 290, 568, 404], level: 2, ground: 'A long quay on the open sea, the ship moored off it', landmark: { what: 'Berth crane', x: 560, z: 300, h: 30 } },
@@ -125,11 +125,14 @@ export default terrainPlan({
   railDepot: { at: [545, 145] },
   // The substation (scripts/harbor-substation-plan.mjs), the same way.
   substation: { at: [360, 60] },
+  // The coast guard station (scripts/harbor-coastguard-plan.mjs), the same way.
+  coastguard: { at: [112, 76] },
   props: [],
   buildings: [
-    { id: 'coast-guard-ops', tag: 'CG operations 28x16, 2 fl', n: 'M1', kind: 'draw', rect: [72, 52, 100, 68], h: 7.5, name: 'Coast guard operations: 28x16, 2 floors (radar and radio room, watch office)' },
-    { id: 'coast-guard-crew', tag: 'CG crew block 26x12, 2 fl', n: 'M1', kind: 'draw', rect: [110, 52, 136, 64], h: 7, name: 'Coast guard crew block: 26x12, 2 floors (mess, bunks, first aid)' },
-    { id: 'coast-guard-garage', tag: 'CG boat store + armory 22x16', n: 'M1', kind: 'draw', rect: [74, 76, 96, 92], h: 6, name: 'Coast guard boat and vehicle store: 22x16 (armory cage)' },
+    // the coast guard station is built (scripts/harbor-coastguard.mjs, from its plan)
+    { id: 'coast-guard-ops', built: true, n: 'M1', rect: [68, 48, 98, 62] },
+    { id: 'coast-guard-crew', built: true, n: 'M1', rect: [133, 48, 146, 76] },
+    { id: 'coast-guard-hangar', built: true, n: 'M1', rect: [64, 76, 92, 96] },
     // the substation's compound is built (scripts/harbor-substation.mjs)
     { id: 'substation-compound', built: true, n: 'M2', rect: [329.8, 30.8, 394, 88.2] },
     // the rail depot's buildings are built (scripts/harbor-rail.mjs, from its plan)
@@ -156,7 +159,8 @@ export default terrainPlan({
   ],
   // footpaths: worn earth, no road built. One from the shelf road through the clumps, over the
   // shelf's edge and down the hillside to the gully.
-  trails: [{ id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
+  // Three more on the bluff top, from the ramps' heads to the coast guard's foot gates and the crew's own door.
+  trails: [{ id: 'bluff-west-path', w: 1.8, pts: [[66, 112], [60, 102], [57, 88], [58, 74], [61, 69], [63.7, 69]] }, { id: 'bluff-south-path', w: 1.8, pts: [[124, 130], [118, 116], [108, 106], [106, 96.4]] }, { id: 'bluff-east-path', w: 1.8, pts: [[200, 72], [180, 68], [160, 62], [147.6, 61.5]] }, { id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
   // the rail yard's floor, bank to bank: gravel and cinders, no paving
   groundPatches: [{ kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],
   // the woods (EN-6): one forest across the north and the west, its trees laid by a fixed rule

@@ -1,0 +1,74 @@
+{
+  "formatVersion": 3,
+  "id": "rotor-blade-rack",
+  "name": "Rotor blade rack",
+  "tags": ["industrial", "workshop"],
+  "colors": {
+    "blade": "#3a3f43",
+    "tip": "#c7a53a",
+    "frame": "#6a7074",
+    "pad": "#8a4a3a"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-2.8, 0, 0],
+      "size": [0.12, 0.62, 0.7],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-2.8, 0.62, 0],
+      "size": [0.2, 0.08, 0.7],
+      "color": "pad"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0, 0],
+      "size": [0.12, 0.62, 0.7],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0, 0.62, 0],
+      "size": [0.2, 0.08, 0.7],
+      "color": "pad"
+    },
+    {
+      "type": "box",
+      "pos": [2.8, 0, 0],
+      "size": [0.12, 0.62, 0.7],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [2.8, 0.62, 0],
+      "size": [0.2, 0.08, 0.7],
+      "color": "pad"
+    },
+    {
+      "type": "box",
+      "pos": [-0.15, 0.7, -0.17],
+      "size": [7.5, 0.08, 0.28],
+      "color": "blade"
+    },
+    {
+      "type": "box",
+      "pos": [3.75, 0.7, -0.17],
+      "size": [0.3, 0.08, 0.28],
+      "color": "tip"
+    },
+    {
+      "type": "box",
+      "pos": [-0.05, 0.7, 0.17],
+      "size": [7.5, 0.08, 0.28],
+      "color": "blade"
+    },
+    {
+      "type": "box",
+      "pos": [3.85, 0.7, 0.17],
+      "size": [0.3, 0.08, 0.28],
+      "color": "tip"
+    }
+  ]
+}

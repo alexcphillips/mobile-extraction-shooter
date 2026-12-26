@@ -33,6 +33,9 @@ import { GROUND as RAIL_GROUND, RAIL_HOLES, RAIL_RECTS, railBones, signalBox } f
 import { railExterior, signalExterior } from './harbor-rail-exterior.mjs';
 import { railGrounds } from './harbor-rail-grounds.mjs';
 import { railInterior, signalInterior } from './harbor-rail-interior.mjs';
+import { CG_RECTS, coastguardBones, GROUND as CG_GROUND } from './harbor-coastguard.mjs';
+import { coastguardGrounds } from './harbor-coastguard-grounds.mjs';
+import { coastguardInterior } from './harbor-coastguard-interior.mjs';
 import { FRAME as SUB, SUB_RECT, substation, substationLine } from './harbor-substation.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -257,7 +260,7 @@ const DORM_RECTS = (P.dorms ?? []).flatMap(({ block, at: [ax, az], yaw = 0 }) =>
   }),
 );
 /** Every finished building's outline: the paving stops at them. */
-const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : []), ...(P.railDepot ? RAIL_RECTS : []), ...(P.substation ? [SUB_RECT] : [])];
+const BUILT_RECTS = [...DORM_RECTS, ...(P.customs ? CUSTOMS_RECTS : []), ...(P.depot ? DEPOT_RECTS : []), ...(P.railDepot ? RAIL_RECTS : []), ...(P.substation ? [SUB_RECT] : []), ...(P.coastguard ? CG_RECTS : [])];
 /** The terrain's cells opened for the engine shed's pits. */
 const PIT_CELLS = (P.railDepot ? RAIL_HOLES : []).flatMap(([x0, z0, x1, z1]) => {
   const cells = [];
@@ -816,6 +819,8 @@ const map = {
     ...(P.railDepot ? [group('Rail depot', [...railBones(), ...railInterior(), ...railExterior()], { pos: [0, r2(groundAt(...P.railDepot.at) + RAIL_GROUND), 0] }), group('Rail signal box', [...signalBox(), ...signalInterior(), ...signalExterior()], { pos: [0, r2(groundAt(...P.railDepot.at) + RAIL_GROUND), 0] }), group('Rail yard', railGrounds(), { pos: [0, r2(groundAt(...P.railDepot.at)), 0] })] : []),
     // the substation: the user's build in its own frame, turned half round; its pylon and wires in the map's
     ...(P.substation ? [group('Substation', substation(), { pos: [SUB.x, r2(groundAt(...P.substation.at)), SUB.z], yaw: SUB.yaw }), group('Substation line', substationLine(), { pos: [0, r2(groundAt(...P.substation.at)), 0] })] : []),
+    // the coast guard station, in the map's own coordinates: y 0 is its buildings' floor
+    ...(P.coastguard ? [group('Coast guard station', [...coastguardBones(), ...coastguardInterior()], { pos: [0, r2(groundAt(...P.coastguard.at) + CG_GROUND), 0] }), group('Coast guard grounds', coastguardGrounds(), { pos: [0, r2(groundAt(...P.coastguard.at) + CG_GROUND), 0] })] : []),
     // prefabs the plan places by hand, each standing on the ground where it is
     group('Props', (P.props ?? []).map(({ prefab: name, x, z, yaw = 0, scale }, k) => {
       // on a site's paved pad a prop stands on the paving, otherwise on the ground

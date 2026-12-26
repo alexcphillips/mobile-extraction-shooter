@@ -42,11 +42,11 @@ export const FLOORS = {
       D(98, 58.5, 1.6, 'z', 'outside'), D(94.4, 55, 1.2, 'x', 'locked'), // the ready room's way to the pad; the armory
     ],
     rooms: [
-      { name: 'Lobby', label: [84, 59.4], rect: [80, 48, 88, 62], kind: 'room', stair: STAIR, stairs: [STAIR], minus: [[80, 48, 85, 55.5]], things: [T('front desk', 81, 56.6, 83.8, 57.4)] },
+      { name: 'Lobby', label: [84.6, 57.2], rect: [80, 48, 88, 62], kind: 'room', stair: STAIR, stairs: [STAIR], minus: [[80, 48, 85, 55.5]], things: [T('front desk', 82.2, 59.5, 82.8, 61.8)] },
       { name: 'Briefing room', label: [74, 61.1], rect: [68, 55, 80, 62], kind: 'room', windows: [[71, 62, 77, 62]], things: [T('map board', 68.1, 57, 68.4, 60, true), T('lectern', 69.6, 58.1, 70.2, 58.9), ...[72.2, 74, 75.8].flatMap((x) => row('chairs', 2, x, 56, 0.6, 1.7, 2.5, 'z'))] },
       { name: 'Radar plant', label: [74, 53.9], rect: [68, 48, 80, 55], kind: 'room', things: [...row('racks', 3, 70.4, 49.6, 2.2, 0.9, 2.2, 'x', true), ...row('racks', 3, 70.4, 52, 2.2, 0.9, 2.2, 'x', true), T('ups', 78.9, 49.6, 79.8, 52.2, true)] },
       { name: 'Ready room', label: [93, 60.6], rect: [88, 55, 98, 62], kind: 'room', windows: [[90, 62, 96, 62]], things: [T('lockers', 88.6, 55.1, 93.4, 55.6, true), ...row('bench', 2, 90, 57.3, 2.2, 0.5, 3), ...row('bench', 2, 90, 58.8, 2.2, 0.5, 3), T('flight suits', 95.4, 55.1, 97.6, 55.6, true)] },
-      { name: 'Armory', label: [93, 53.6], rect: [88, 48, 98, 55], kind: 'room', key: true, things: [...row('rifle rack', 3, 89, 48.1, 2.4, 0.5, 2.8, 'x', true), T('gun bench', 91.4, 50.8, 94.6, 51.8), T('ammo', 88.1, 50.2, 88.8, 53.2, true), T('weapon crates', 96.9, 50.4, 97.9, 53)] },
+      { name: 'Armory', label: [93, 53.6], rect: [88, 48, 98, 55], kind: 'room', key: true, things: [...row('rifle rack', 3, 89, 48.1, 2.4, 0.5, 2.8, 'x', true), T('gun bench', 91.8, 50.7, 94.2, 51.9), T('ammo', 88.1, 50.2, 88.8, 53.2, true), T('weapon crates', 96.9, 50.4, 97.9, 53)] },
     ],
   },
   upper: {
@@ -56,7 +56,7 @@ export const FLOORS = {
       { name: 'Landing', label: [84.4, 59.2], rect: [80, 48, 88, 62], kind: 'room', stair: STAIR, stairs: [STAIR], minus: [[80, 48, 85, 55.5]], windows: [[82, 62, 86, 62]], things: [T('bench', 87.4, 60, 87.9, 61.8)] },
       { name: 'Watch room', label: [77.2, 60.4], rect: [68, 48, 80, 62], kind: 'room', windows: [[68, 53, 68, 61]], things: [...row('watch desk', 3, 69.4, 52.4, 0.9, 2.4, 3, 'z'), ...row('watch desk', 3, 72.4, 52.4, 0.9, 2.4, 3, 'z'), T('plot table', 75.4, 53.6, 77.2, 57.2), T('status board', 74.6, 48.1, 78.6, 48.4, true)] },
       { name: 'Radio room', label: [93, 60.8], rect: [88, 55, 98, 62], kind: 'room', things: [...row('radio desk', 3, 89.4, 55.2, 2.2, 0.9, 2.7), T('radio racks', 90.6, 58.4, 95.4, 59.3, true)] },
-      { name: 'Commander', label: [93.6, 54], rect: [88, 48, 98, 55], kind: 'room', windows: [[91, 48, 96, 48]], things: [T('desk', 94.4, 50, 95.3, 52), T('table', 90.2, 50.2, 91.6, 52.4), T('cabinets', 97.3, 49.4, 97.9, 52.6, true)] },
+      { name: 'Commander', label: [93.6, 54], rect: [88, 48, 98, 55], kind: 'room', windows: [[91, 48, 96, 48]], things: [T('desk', 94.4, 50, 95.3, 52), T('table', 90.2, 50.2, 91.4, 52.6), T('cabinets', 97.3, 49.4, 97.9, 52.6, true)] },
     ],
   },
   crew: {
@@ -66,10 +66,10 @@ export const FLOORS = {
       D(142.5, 60, 1.4, 'x'), D(139, 51, 1.2, 'z'), D(136, 60, 1.2, 'x'), D(133, 57, 1.4, 'z', 'outside'), // bunks, washroom, sick bay and its own door
     ],
     rooms: [
-      { name: 'Mess', label: [135, 64.4], rect: [133, 63, 146, 76], kind: 'room', windows: [[133, 66, 133, 70.5]], things: [T('kitchen range', 137, 75.2, 144.6, 75.9), T('serving counter', 137, 72.2, 144.6, 73), ...[65.6, 67.6, 69.6].flatMap((z) => row('table', 2, 137, z, 3, 0.9, 4.2)), T('vending', 133.1, 74.6, 135.6, 75.5, true)] },
+      { name: 'Mess', label: [135, 64.4], rect: [133, 63, 146, 76], kind: 'room', windows: [[133, 66, 133, 70.5]], things: [T('kitchen range', 137, 75.2, 144.6, 75.9), T('serving counter', 138, 72.3, 144, 72.9), ...[65.4, 68.6].flatMap((z) => row('table', 3, 136.2, z, 2.6, 1.6, 3.2)), T('vending', 133.1, 74.6, 135.6, 75.5, true)] },
       { name: 'Hall', label: [139.5, 61.8], rect: [133, 60, 146, 63], kind: 'hall', things: [] },
       { name: 'Bunk room', label: [142.5, 58.4], rect: [139, 48, 146, 60], kind: 'room', things: [...row('bunk', 4, 143.9, 48.3, 2, 1, 2.3, 'z', true), ...row('bunk', 2, 139.1, 52.9, 2, 1, 2.3, 'z', true), T('lockers', 140.4, 48.1, 143, 48.6, true)] },
-      { name: 'Washroom', label: [136, 51.4], rect: [133, 48, 139, 54], kind: 'restroom', things: [...row('shower', 3, 133.2, 48.1, 1.3, 1.3, 1.4, 'x', true), ...row('stall', 3, 133.2, 52.4, 1.3, 1.5, 1.4, 'x', true), T('basins', 137.6, 53.4, 138.9, 53.9)] },
+      { name: 'Washroom', label: [136, 51.4], rect: [133, 48, 139, 54], kind: 'restroom', things: [...row('shower', 3, 133.1, 48.1, 1, 0.9, 1, 'x', true), ...row('stall', 3, 133.1, 52.4, 1, 1.5, 1, 'x', true), T('basins', 137, 53.4, 138.6, 53.9)] },
       { name: 'Sick bay', label: [135.1, 57.6], rect: [133, 54, 139, 60], kind: 'room', things: [...row('bed', 2, 136.9, 54.9, 2, 0.9, 2.2, 'z'), T('medical shelf', 133.4, 54.1, 135.8, 54.6, true)] },
     ],
   },
@@ -80,11 +80,11 @@ export const FLOORS = {
       {
         name: 'Hangar hall', label: [76.4, 94.4], rect: [SHOPS, 76, 92, 96], kind: 'room', windows: [[73, 76, 79, 76]],
         things: [
-          T('helicopter, blades off', 73.4, 84.9, 86.4, 87.3, true), ...[83.4, 88.1].map((z) => T('work stand', 76.6, z, 80, z + 0.7)), T('engine on its stand', 82.6, 79.6, 84.6, 80.8),
-          T('rotor blades', 74, 92.2, 82, 92.9), T('parts racks', 81.4, 76.15, 89.4, 76.95, true), T('tow tractor', 87.6, 90.6, 90.4, 92.2),
+          T('helicopter, blades off', 73, 84.9, 87.3, 87.3, true), ...[83.4, 88.1].map((z) => T('work stand', 76.6, z, 80, z + 0.7)), T('engine on its stand', 83.2, 79.8, 84.1, 80.5),
+          T('rotor blades', 74, 92.4, 82, 93.1), T('parts racks', 81.4, 76.15, 89.4, 76.95, true), T('forklift', 86.8, 92.4, 90.5, 93.9),
         ],
       },
-      { name: 'Workshop', label: [67.3, 81], rect: [64, 76, SHOPS, 86], kind: 'room', things: [T('workbench', 64.1, 78, 64.9, 80.6), T('workbench', 64.1, 81.2, 64.9, 83.8), T('lathe', 68.8, 76.9, 69.8, 79), T('tool chests', 68.2, 85.1, 69.8, 85.8)] },
+      { name: 'Workshop', label: [67.3, 81], rect: [64, 76, SHOPS, 86], kind: 'room', things: [T('workbench', 64.1, 78, 64.9, 80.6), T('workbench', 64.1, 81.2, 64.9, 83.8), T('lathe', 69, 76.4, 69.9, 79.3), T('tool chests', 68.2, 85.1, 69.8, 85.8)] },
       { name: 'Rescue gear', label: [67.2, 90.4], rect: [64, 86, SHOPS, 96], kind: 'room', things: [...row('rescue shelves', 2, 64.1, 87.6, 0.6, 3.4, 4, 'z', true), T('winch bench', 67, 95, 69.6, 95.8), T('litters', 68.4, 92.4, 69.8, 94.4)] },
     ],
   },
@@ -98,14 +98,14 @@ export const PAD = [112, 76, 10];
 /** The radar mast beside Operations: the landmark. */
 export const MAST = [101.4, 50.4, 106.6, 55.6];
 export const PLANT = [
-  T('helicopter', 110.8, 69, 113.2, 83, true), // nose north, tail to the gate's side
+  T('helicopter', 110.8, 68.8, 113.2, 83.1, true), // nose north, tail to the gate's side
   // the fuel yard between Operations and the hangar: two tanks side by side, a firewall between them and the pad
-  T('firewall', 84, 62, 84.4, 71.4, true), T('fuel tank', 77, 63.6, 79.6, 69, true), T('fuel tank', 80.8, 63.6, 83.4, 69, true), T('pump', 81.5, 70, 82.7, 71.2, true),
+  T('firewall', 84, 62, 84.4, 71.4, true), T('fuel tank', 77, 63.6, 79.6, 69, true), T('fuel tank', 80.8, 63.6, 83.4, 69, true), T('pump', 81, 70, 83.4, 70.9),
   T('fuel truck', 118.4, 82.4, 125.8, 85, true),
   // the vehicle line under the north wall: one bay every 4.5 m, noses to the pad
-  ...[[111, 'rescue truck', 7.4], [115.5, 'pickup', 5.4], [120, 'rescue truck', 7.4], [124.5, 'boat on its trailer', 7.2]].map(([x, name, long]) => T(name, x, 49.4, x + 2.4, 49.4 + long, true)),
-  T('generator', 97, 92.6, 101.6, 95.4, true), T('stores container', 120, 93.2, 132, 95.7, true), T('rescue truck, leaving', 107, 88.4, 114.4, 90.8, true),
-  T('guard booth', 142.6, 83.6, 144.6, 86, true), T('sandbags', 67.6, 67.4, 68.4, 70.6), T('sandbags', 104.4, 93.2, 107.6, 94),
+  ...[[111, 'rescue truck', 7.4], [115.5, 'pickup', 4.2], [120, 'rescue truck', 7.4], [124.5, 'boat on its trailer', 8]].map(([x, name, long]) => T(name, x, 49.4, x + 2.4, 49.4 + long, true)),
+  T('generator', 97, 93.7, 100.7, 95.4, true), T('stores container', 120, 92.7, 128, 95.7, true), T('rescue truck, leaving', 107, 88.4, 114.4, 90.8, true),
+  T('guard booth', 143.2, 83.4, 145.2, 85.8, true), T('sandbags', 67.6, 67.4, 68.4, 70.6), T('sandbags', 104.4, 93.2, 107.6, 94),
 ];
 /** Where the bluff road comes in, for its last points on the map's plan. */
 export const ROAD = [[172, 112], [158, 93], [146, 90], [138, 90]];

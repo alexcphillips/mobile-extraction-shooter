@@ -1,0 +1,81 @@
+// The coast guard station's grounds (HB-2), from its plan (harbor-coastguard-plan.mjs), used by
+// gen-harbor.mjs. y 0 is the buildings' floor, as in harbor-coastguard.mjs. It builds:
+// - The court, the asphalt lane from the main gate, the vehicle stand, the helipad and its markings.
+// - The wall where no building is the wall, its piers at the main gate, the gates standing open.
+// - The fuel yard with its curb and firewall, the radar mast, and everything parked or stored
+//   (PLANT on the plan). Nothing here is placed that isn't on the plan.
+import { BOTTOM, CG_RECTS, COURT } from './harbor-coastguard.mjs';
+import { CREW, GAPS, HANGAR, MAST, OPS, PAD, PLANT, YARD } from './harbor-coastguard-plan.mjs';
+import { piece } from './harbor-dorms-interior.mjs';
+import { box, drawn, prefab, r2 } from './mapkit/nodes.mjs';
+import { union } from './mapkit/rooms.mjs';
+
+const C = { court: '#a19e94', stand: '#8f8e88', lane: '#4d4f51', pad: '#777a79', white: '#e2e2da', wall: '#b9b6aa', cap: '#8e8c83', steel: '#59626a', bund: '#96938a' };
+const HALF = 0.15, HIGH = 2.6; // the wall
+const ided = (id, nodes) => nodes.map((n, k) => ({ id: `${id}-${k + 1}`, ...n }));
+const [X0, Z0, X1, Z1] = YARD;
+const gap = (side) => { const [, at, w] = GAPS.find((g) => g[0] === side); return [at - w / 2, at + w / 2]; };
+const [MAIN, SOUTH, WEST] = [gap('e'), gap('s'), gap('w')];
+
+function court() {
+  const inner = [X0 + HALF, Z0 + HALF, X1 - HALF, Z1 - HALF];
+  const stand = [108.5, Z0 + HALF, 129, 60], lane = [[122.5, 87, X1 - HALF, 93], [122.5, 60, 128.5, 87], [X1 - HALF, MAIN[0], X1 + HALF, MAIN[1]]];
+  const sills = [[SOUTH[0], Z1 - HALF, SOUTH[1], Z1 + HALF], [X0 - HALF, WEST[0], X0 + HALF, WEST[1]]];
+  const slab = (rects, holes, color) => union(rects, holes, BOTTOM, COURT, color);
+  const [px, pz, pr] = PAD, disc = (r, top, color, extra) => ({ type: 'cylinder', pos: [px, COURT, pz], radius: r, height: r2(top - COURT), color, sides: 32, collide: false, ...extra });
+  const mark = (x0, z0, x1, z1) => drawn(x0, z0, x1, z1, 0.0, 0.03, C.white);
+  return [
+    ...ided('cg-court', slab([inner, ...sills], [...CG_RECTS, stand, ...lane], C.court)), ...ided('cg-stand', slab([stand], [], C.stand)), ...ided('cg-lane', slab(lane, [], C.lane)),
+    { id: 'cg-pad-ring', ...disc(pr, -0.015, C.white) }, { id: 'cg-pad', ...disc(pr - 0.5, 0.01, C.pad) },
+    ...ided('cg-pad-h', [mark(px - 2.6, pz - 3, px - 1.8, pz + 3), mark(px + 1.8, pz - 3, px + 2.6, pz + 3), mark(px - 1.8, pz - 0.4, px + 1.8, pz + 0.4)]),
+    // the bays' lines
+    ...ided('cg-bay', [109.9, 114.45, 118.95, 123.45, 127.95].map((x) => drawn(x - 0.06, 49, x + 0.06, 57.6, COURT, COURT + 0.02, C.white))),
+    // a step outside each door that opens over the bluff
+    ...ided('cg-step', [box(85.4, OPS[1] - 1.3, 87.4, OPS[1] - 0.1, BOTTOM, COURT, C.court), box(CREW[2] + 0.1, 60.4, CREW[2] + 1.4, 62.6, BOTTOM, COURT, C.court)]),
+  ];
+}
+
+/** The wall and its coping, run by run: [axis, line, from, to]. */
+function wall() {
+  const T = 0.1, P = 0.6;
+  const runs = [
+    ['x', Z0, X0 - HALF, OPS[0] - T], ['x', Z0, OPS[2] + T, CREW[0] - T],
+    ['z', X0, Z0 + HALF, WEST[0]], ['z', X0, WEST[1], HANGAR[1] - T],
+    ['x', Z1, HANGAR[2] + T, SOUTH[0]], ['x', Z1, SOUTH[1], X1 + HALF],
+    ['z', X1, CREW[3] + T, MAIN[0] - P], ['z', X1, MAIN[1] + P, Z1 - HALF],
+  ];
+  const at = (axis, c, a, b, h, y0, y1, color, make = box) => (axis === 'x' ? make(a, c - h, b, c + h, y0, y1, color) : make(c - h, a, c + h, b, y0, y1, color));
+  const pier = (z) => [box(X1 - 0.3, z, X1 + 0.3, z + P, BOTTOM, 3.1, C.wall), box(X1 - 0.38, z - 0.08, X1 + 0.38, z + P + 0.08, 3.1, 3.25, C.cap)];
+  /** A gate's leaf: a steel frame filled with bars, along z at x. */
+  const leaf = (axis, c, a, b, h) => [at(axis, c, a, b, 0.04, 0.05, h, C.steel), ...[0.5, h - 0.5].map((y) => at(axis, c, a, b, 0.07, y, y + 0.12, C.cap, drawn))];
+  return [
+    ...ided('cg-wall', runs.map(([axis, c, a, b]) => at(axis, c, a, b, HALF, BOTTOM, HIGH, C.wall))), ...ided('cg-coping', runs.map(([axis, c, a, b]) => at(axis, c, a, b, HALF + 0.06, HIGH, HIGH + 0.12, C.cap))),
+    ...ided('cg-pier', [...pier(MAIN[0] - P), ...pier(MAIN[1])]),
+    // the gates, open: the main one slid along the wall inside, the foot gates folded against it outside
+    ...ided('cg-gate', [...leaf('z', X1 - 0.42, MAIN[0] - P - 7.1, MAIN[0] - P, 2.4), ...leaf('x', Z1 + 0.25, SOUTH[1] + 0.05, SOUTH[1] + 2, 2.2), ...leaf('z', X0 - 0.25, WEST[0] - 2, WEST[0] - 0.05, 2.2)]),
+  ];
+}
+
+const VAN = { paint: '#c4512f', stripe: '#dcdedb', box: '#dcdedb' };
+/** Plan names to prefabs: [id, yaw, extra]. */
+const PIECES = {
+  helicopter: ['rescue-helicopter', 90], 'fuel tank': ['oil-tank-horizontal'], pump: ['pump-set', 180], 'fuel truck': ['fuel-truck', 0], 'rescue truck': ['box-van', 0, { colors: VAN }], pickup: ['car-pickup', 0], 'boat on its trailer': ['boat-on-trailer', 0],
+  generator: ['bunker-generator', 180], 'stores container': ['shipping-container-sealed', 90], 'rescue truck, leaving': ['box-van', 90, { colors: VAN }], 'guard booth': ['guard-booth', 0], sandbags: ['sandbag-wall'],
+};
+function plant() {
+  return PLANT.flatMap(({ name, rect }, k) => {
+    if (name === 'firewall') return [{ id: 'cg-firewall', ...box(rect[0], OPS[3] + 0.1, rect[2], rect[3], COURT, HIGH, C.wall) }];
+    const [id, yaw, extra] = PIECES[name], p = piece(id, rect, YARD, yaw == null ? {} : { yaw });
+    return [prefab(p.id, p.x, p.z, { id: `cg-yard-${k + 1}-${id}`, ...(p.yaw && { yaw: p.yaw }), ...extra }, id === 'rescue-helicopter' ? 0.01 : COURT)];
+  });
+}
+
+export function coastguardGrounds() {
+  const [a, b, c, d] = [76.3, 62.9, 83.9, 69.6], w = 0.2, top = 0.3; // the curb round the tanks
+  return [
+    ...court(), ...wall(), ...plant(),
+    ...ided('cg-bund', [box(a, b, c, b + w, COURT, top, C.bund), box(a, d - w, c, d, COURT, top, C.bund), box(a, b + w, a + w, d - w, COURT, top, C.bund), box(c - w, b + w, c, d - w, COURT, top, C.bund)]),
+    prefab('radar-mast', (MAST[0] + MAST[2]) / 2, (MAST[1] + MAST[3]) / 2, { id: 'cg-radar-mast' }, COURT),
+    ...[[65.2, 74.8, 135], [99.2, 63.2, 45], [131.6, 49.4, -45], [144.8, 94.8, -135]].map(([x, z, yaw], k) => prefab('flood-light', x, z, { id: `cg-flood-${k + 1}`, yaw }, COURT)),
+  ];
+}

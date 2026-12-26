@@ -1,0 +1,128 @@
+{
+  "formatVersion": 3,
+  "id": "maintenance-stand",
+  "name": "Maintenance stand",
+  "tags": ["industrial", "workshop"],
+  "colors": {
+    "deck": "#6a7074",
+    "frame": "#c7a53a",
+    "tire": "#27292b"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [-0.5, 0.95, 0],
+      "size": [2.4, 0.1, 0.8],
+      "color": "deck"
+    },
+    {
+      "type": "box",
+      "pos": [-1.62, 0.12, -0.33],
+      "size": [0.06, 0.83, 0.06],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [-1.62, 0.12, 0.33],
+      "size": [0.06, 0.83, 0.06],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.63, 0.12, -0.33],
+      "size": [0.06, 0.83, 0.06],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.63, 0.12, 0.33],
+      "size": [0.06, 0.83, 0.06],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [0.865, 0, 0],
+      "size": [0.33, 0.72, 0.8],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [1.195, 0, 0],
+      "size": [0.33, 0.48, 0.8],
+      "color": "frame"
+    },
+    {
+      "type": "box",
+      "pos": [1.53, 0, 0],
+      "size": [0.34, 0.24, 0.8],
+      "color": "frame"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.62, 0, -0.33],
+      "radius": 0.08,
+      "height": 0.12,
+      "color": "tire",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.62, 0, 0.33],
+      "radius": 0.08,
+      "height": 0.12,
+      "color": "tire",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.63, 0, -0.33],
+      "radius": 0.08,
+      "height": 0.12,
+      "color": "tire",
+      "sides": 8
+    },
+    {
+      "type": "cylinder",
+      "pos": [0.63, 0, 0.33],
+      "radius": 0.08,
+      "height": 0.12,
+      "color": "tire",
+      "sides": 8
+    },
+    {
+      "type": "box",
+      "pos": [-1.635, 1.05, -0.375],
+      "size": [0.05, 0.95, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.475, 1.05, -0.375],
+      "size": [0.05, 0.95, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.665, 1.05, -0.375],
+      "size": [0.05, 0.95, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.485, 1.95, -0.375],
+      "size": [2.35, 0.07, 0.05],
+      "color": "frame",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-0.485, 1.5, -0.375],
+      "size": [2.35, 0.05, 0.05],
+      "color": "frame",
+      "collide": false
+    }
+  ]
+}

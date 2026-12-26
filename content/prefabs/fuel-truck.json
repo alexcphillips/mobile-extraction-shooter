@@ -1,0 +1,166 @@
+{
+  "formatVersion": 3,
+  "id": "fuel-truck",
+  "name": "Fuel truck",
+  "tags": ["vehicle", "industrial"],
+  "colors": {
+    "cab": "#c7a53a",
+    "tank": "#c9cdca",
+    "dark": "#33373a",
+    "glass": "#2f3f48",
+    "tire": "#27292b",
+    "metal": "#8b9195",
+    "warn": "#b23a2c"
+  },
+  "nodes": [
+    {
+      "type": "box",
+      "pos": [0, 0.55, 0],
+      "size": [7.4, 0.3, 1.8],
+      "color": "dark"
+    },
+    {
+      "type": "box",
+      "pos": [2.7, 0.85, 0],
+      "size": [2, 1.65, 2.3],
+      "color": "cab"
+    },
+    {
+      "type": "box",
+      "pos": [3.715, 1.6, 0],
+      "size": [0.03, 0.7, 2],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.85, 1.6, -1.165],
+      "size": [1.1, 0.7, 0.03],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [2.85, 1.6, 1.165],
+      "size": [1.1, 0.7, 0.03],
+      "color": "glass",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [3.72, 0.9, 0],
+      "size": [0.04, 0.4, 1.8],
+      "color": "dark",
+      "collide": false
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.05, -0.55, 0],
+      "radius": 1.1,
+      "height": 5,
+      "color": "tank",
+      "sides": 12,
+      "roll": 90
+    },
+    {
+      "type": "box",
+      "pos": [-3.3, 0.85, 0],
+      "size": [0.12, 0.1, 2.26],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 0.85, 0],
+      "size": [0.12, 0.1, 2.26],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [1.2, 0.85, 0],
+      "size": [0.12, 0.1, 2.26],
+      "color": "metal",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [-1.05, 2.98, 0],
+      "size": [3.1, 0.12, 0.6],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 0.6, -1],
+      "size": [1.5, 0.6, 0.3],
+      "color": "metal"
+    },
+    {
+      "type": "box",
+      "pos": [-0.85, 0.6, 1],
+      "size": [1.5, 0.6, 0.3],
+      "color": "metal"
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.8, 0.31000000000000005, -0.95],
+      "radius": 0.46,
+      "height": 0.3,
+      "color": "tire",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-2.8, 0.31000000000000005, 0.95],
+      "radius": 0.46,
+      "height": 0.3,
+      "color": "tire",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.9, 0.31000000000000005, -0.95],
+      "radius": 0.46,
+      "height": 0.3,
+      "color": "tire",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [-1.9, 0.31000000000000005, 0.95],
+      "radius": 0.46,
+      "height": 0.3,
+      "color": "tire",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.7, 0.31000000000000005, -0.95],
+      "radius": 0.46,
+      "height": 0.3,
+      "color": "tire",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "cylinder",
+      "pos": [2.7, 0.31000000000000005, 0.95],
+      "radius": 0.46,
+      "height": 0.3,
+      "color": "tire",
+      "sides": 14,
+      "pitch": 90
+    },
+    {
+      "type": "box",
+      "pos": [-3.72, 0.6, 0],
+      "size": [0.04, 0.2, 1.8],
+      "color": "warn",
+      "collide": false
+    }
+  ]
+}
