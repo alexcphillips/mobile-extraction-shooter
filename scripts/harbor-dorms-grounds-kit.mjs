@@ -47,7 +47,7 @@ function tower() {
   return make('hostel-water-tower', 'Hostel water tower', ['industrial', 'structure'], { steel: '#6a6f70', 'steel-dark': '#4d5354', concrete: '#97948a', riser: '#83898a', tank: '#b8b3a3', 'tank-dark': '#8b887c', band: '#8a4a40', roof: '#7a6f66' }, n);
 }
 
-const van = make('moving-van', 'Moving van, open', ['vehicle'], { paint: '#c9c4b3', box: '#d0ccbe', dark: '#2f3337', glass: '#3a5566', trim: '#4a5058', lamp: '#d9d4bf', light: '#93302b', inside: '#8f8c86', floor: '#7a6a52', stripe: '#3f6b5c', hub: '#9aa0a4', tire: '#232425', blanket: '#5f6b74', carton: '#9b7d58', wood: '#6f5640', strap: '#b08a3a' }, [
+const van = make('moving-van', 'Moving van, open', ['vehicle'], { paint: '#c9c4b3', box: '#d0ccbe', dark: '#2f3337', glass: '#3a5566', trim: '#4a5058', lamp: '#d9d4bf', light: '#93302b', inside: '#8f8c86', floor: '#7a6a52', stripe: '#3f6b5c', hub: '#9aa0a4', tire: '#232425', blanket: '#5f6b74', sofa: '#6b5a4c', cushion: '#7d6b5a', wood: '#6f5640', strap: '#b08a3a' }, [
   // the cab: hood-less, its glass raked
   b(-1.03, 0.45, 2, 1.03, 1.55, 3.3, 'paint'), b(-1.02, 1.55, 2, 1.02, 2.4, 3.26, 'glass', { top: [1.86, 0.92], lean: [0, -0.17] }), d(-0.94, 2.4, 1.99, 0.94, 2.48, 2.92, 'paint'),
   ...mirror((s) => [sd(s, 0.97, 1.5, 1.98, 1.045, 2.42, 2.12, 'paint'), sd(s, 1.03, 0.6, 2.75, 1.045, 1.5, 2.77, 'trim'), sd(s, 1.04, 1.65, 2.86, 1.26, 2.05, 3, 'trim'), sd(s, 0.6, 0.72, 3.28, 0.95, 0.92, 3.33, 'lamp')]),
@@ -58,9 +58,10 @@ const van = make('moving-van', 'Moving van, open', ['vehicle'], { paint: '#c9c4b
   b(-0.98, 0.95, 1.82, 0.98, 2.95, 1.9, 'box'), b(-1.05, 2.95, -3.24, 1.05, 3.03, 1.9, 'box'), d(-0.96, 2.62, -3.2, 0.96, 2.95, -2.75, 'trim'),
   // the ramp down to the ground
   solidAlong([0, 0.94, -3.2], [0, 0.03, -5.42], 1.5, 0.07, 'trim'), ...mirror((s) => [along([s * 0.72, 1.0, -3.24], [s * 0.72, 0.09, -5.42], 0.06, 0.07, 'dark')]),
-  // what was loaded first: a wardrobe in blankets, cartons to the roof, a table on its side, strapped
+  // what was loaded first: a wardrobe in blankets, strapped, and a table on its side
   b(-0.94, 0.95, 1.05, 0.12, 2.75, 1.78, 'blanket'), d(-0.96, 1.5, 1.035, 0.14, 1.56, 1.79, 'strap'), d(-0.96, 2.2, 1.035, 0.14, 2.26, 1.79, 'strap'),
-  b(0.18, 0.95, 1.1, 0.9, 1.6, 1.76, 'carton'), b(0.22, 1.6, 1.14, 0.88, 2.15, 1.76, 'carton'), d(0.18, 1.25, 1.09, 0.9, 1.31, 1.1, 'strap'),
+  // a sofa stood on its end beside it
+  b(0.2, 0.95, 1.42, 0.92, 2.7, 1.78, 'sofa'), b(0.2, 0.95, 1.08, 0.92, 1.13, 1.42, 'sofa'), b(0.2, 2.52, 1.08, 0.92, 2.7, 1.42, 'sofa'), d(0.24, 1.15, 1.3, 0.88, 1.82, 1.42, 'cushion'), d(0.24, 1.84, 1.3, 0.88, 2.5, 1.42, 'cushion'),
   b(0.83, 0.95, -0.5, 0.93, 1.72, 0.85, 'wood'), d(0.75, 1.02, -0.4, 0.83, 1.1, 0.75, 'wood'), d(0.75, 1.55, -0.4, 0.83, 1.63, 0.75, 'wood'),
   ...mirror((s) => [2.55, -1.9].flatMap((z) => [cx(s * 0.92, 0.42, z, 0.42, 0.26, 'tire', { sides: 14 }), cx(s * 1.05, 0.42, z, 0.23, 0.04, 'hub', { sides: 8 })])),
 ]);
@@ -102,12 +103,11 @@ function shed() {
   n.push(d(-1.02, 0.08, D, -0.95, 2.14, D + 0.03, 'trim'), d(0.15, 0.08, D, 0.22, 2.14, D + 0.03, 'trim'), d(-0.95, 2.08, D, 0.15, 2.14, D + 0.03, 'trim'), d(0.26, 0.12, D + 0.02, 1.34, 2.05, D + 0.07, 'door'), ...[0.4, 1.6].map((y) => d(0.3, y, D + 0.07, 1.3, y + 0.12, D + 0.09, 'lap')));
   // one roof falling to the back
   n.push(b(-W, H, D - 0.09, W, H + 0.42, D, 'board'), ...mirror((s) => [b(s < 0 ? -W : W - 0.09, H, -D + 0.09, s < 0 ? -W + 0.09 : W, H + 0.38, D - 0.09, 'board', { top: [0.09, 0.06], lean: [0, D - 0.12] })]), solidAlong([0, H + 0.52, D + 0.3], [0, H + 0.02, -D - 0.25], 3.76, 0.08, 'roof'), along([0, H + 0.53, D + 0.32], [0, H + 0.41, D + 0.31], 3.8, 0.05, 'trim'));
-  // the potting bench across the back, sacks stacked beside it, tools hung on the left wall
+  // the potting bench across the back, tools hung on the left wall
   n.push(b(-1.55, 0.84, -1.28, 0.7, 0.92, -0.72, 'wood'), ...[-1.5, 0.58].map((x) => b(x, 0.08, -1.24, x + 0.08, 0.84, -0.76, 'wood')), d(-1.45, 0.3, -1.2, 0.58, 0.35, -0.8, 'wood'), d(-1.55, 0.92, -1.31, 0.7, 1.12, -1.28, 'wood'));
-  n.push(b(0.85, 0.08, -1.25, 1.55, 0.26, -0.45, 'sack'), b(0.88, 0.26, -1.22, 1.53, 0.43, -0.5, 'sack2'), b(0.85, 0.43, -1.24, 1.5, 0.6, -0.46, 'sack'));
   for (const [z, h, kind] of [[-0.3, 0.32, 'spade'], [0.05, 0.3, 'fork'], [0.4, 0.12, 'rake']]) n.push(d(-1.6, 0.75, z - 0.018, -1.565, 1.85, z + 0.018, 'wood'), d(-1.6, 0.75 - h, z - (kind === 'rake' ? 0.2 : 0.1), -1.575, 0.76, z + (kind === 'rake' ? 0.2 : 0.1), 'steel'));
   n.push(d(-1.61, 1.62, -0.45, -1.56, 1.68, 0.55, 'trim'));
-  return make('garden-shed', 'Garden shed', ['home', 'structure'], { board: '#6f7a63', lap: '#5e6853', trim: '#b9b39f', roof: '#4b4d4b', door: '#5c6652', floor: '#857a68', wood: '#7a6048', glass: '#3a4048', steel: '#54595b', sack: '#a39a82', sack2: '#8b8470' }, n);
+  return make('garden-shed', 'Garden shed', ['home', 'structure'], { board: '#6f7a63', lap: '#5e6853', trim: '#b9b39f', roof: '#4b4d4b', door: '#5c6652', floor: '#857a68', wood: '#7a6048', glass: '#3a4048', steel: '#54595b' }, n);
 }
 
 /** A raised bed: boards on posts, soil, and what grows in it. */

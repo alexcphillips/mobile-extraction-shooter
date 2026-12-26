@@ -18,6 +18,7 @@ import { floorAt, layClutter, layEdge, layTrees, layUnder } from './mapkit/tree-
 import { DORM_BLOCKS, dormBlock, dormFootprints, dormRoofTop } from './harbor-dorms.mjs';
 import { dormsExterior } from './harbor-dorms-exterior.mjs';
 import { dormsInterior } from './harbor-dorms-interior.mjs';
+import { dormsGrounds } from './harbor-dorms-grounds.mjs';
 import { CUSTOMS_RECTS, customsBones } from './harbor-customs.mjs';
 import { customsInterior } from './harbor-customs-interior.mjs';
 import { customsExterior } from './harbor-customs-exterior.mjs';
@@ -843,6 +844,9 @@ const map = {
     group('Tunnels', P.tunnels.flatMap(tunnel)),
     group('Bridges', P.bridges.flatMap(bridge)),
     group('Lock gates', P.locks.flatMap(lockGate)),
+    // the Dorms' grounds, in the map's own coordinates: y 0 is the ground the blocks stand on.
+    // After every other group with cars in it, so mixCars turns none of theirs into another
+    ...(P.dorms.length ? [group('Dorms grounds', dormsGrounds(P, (x, z) => groundAt(x, z) - groundAt(...P.dorms[0].at)), { pos: [0, r2(groundAt(...P.dorms[0].at)), 0] })] : []),
     group('Map labels', [
       ...P.labels.map(([text, x, z, y]) => (y == null ? label(text, x, z) : label(text, x, z, 'area', y))),
       ...P.sites.map(({ n, name, rect: [x0, z0, x1, z1] }) => label(`${n} ${name}`, (x0 + x1) / 2, (z0 + z1) / 2)),

@@ -18,7 +18,8 @@
     "hub": "#9aa0a4",
     "tire": "#232425",
     "blanket": "#5f6b74",
-    "carton": "#9b7d58",
+    "sofa": "#6b5a4c",
+    "cushion": "#7d6b5a",
     "wood": "#6f5640",
     "strap": "#b08a3a"
   },
@@ -248,21 +249,34 @@
     },
     {
       "type": "box",
-      "pos": [0.54, 0.95, 1.43],
-      "size": [0.72, 0.65, 0.66],
-      "color": "carton"
+      "pos": [0.56, 0.95, 1.6],
+      "size": [0.72, 1.75, 0.36],
+      "color": "sofa"
     },
     {
       "type": "box",
-      "pos": [0.55, 1.6, 1.45],
-      "size": [0.66, 0.55, 0.62],
-      "color": "carton"
+      "pos": [0.56, 0.95, 1.25],
+      "size": [0.72, 0.18, 0.34],
+      "color": "sofa"
     },
     {
       "type": "box",
-      "pos": [0.54, 1.25, 1.095],
-      "size": [0.72, 0.06, 0.01],
-      "color": "strap",
+      "pos": [0.56, 2.52, 1.25],
+      "size": [0.72, 0.18, 0.34],
+      "color": "sofa"
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 1.15, 1.36],
+      "size": [0.64, 0.67, 0.12],
+      "color": "cushion",
+      "collide": false
+    },
+    {
+      "type": "box",
+      "pos": [0.56, 1.84, 1.36],
+      "size": [0.64, 0.66, 0.12],
+      "color": "cushion",
       "collide": false
     },
     {

@@ -95,6 +95,8 @@ export default terrainPlan({
     { id: 'east-quay', w: 8, pts: [[434, 300], [480, 290], [520, 262], [528, 215], [525.5, 162]] },
     { id: 'berth-road', w: 8, pts: [[493, 281], [499.5, 291], [507, 294.6], [512, 294.6]] },
     { id: 'rail-yard-road', w: 5, r: 4, pts: [[500, 130], [500, 162], [525.5, 162]] },
+    // the Dorms' drive, from the shelf road to their lot (scripts/harbor-dorms-grounds-plan.mjs)
+    { id: 'dorms-drive', w: 6, pts: [[163.7, 397], [128, 397]] },
     { id: 'cross-road', w: 7, pts: [[222, 170], [270, 200], [320, 232], [346, 270]] },
   ],
   bridges: [{ id: 'jammed-bridge', a: [346, 384], b: [434, 384], w: 12, jam: true }],
@@ -105,7 +107,7 @@ export default terrainPlan({
     { n: 'M3', name: 'Rail depot', kind: 'major', rect: [496, 104, 566, 164], level: 3, earthworks: 'a rail yard dug into the shelf to meet the line out of the tunnel', ground: 'Cut 5 m into the shelf: walls on three sides, looked down on', paved: false, landmark: { what: 'Coaling tower over the line', x: 500, z: 150, h: 22, built: true } },
     { n: 'M4', name: 'Ship and berth', kind: 'major', rect: [506, 290, 568, 404], level: 2, ground: 'A long quay on the open sea, the ship moored off it', paved: false, landmark: { what: 'Berth crane', x: 563, z: 344, h: 31, built: true } },
     { n: 'M5', name: 'Customs', kind: 'major', rect: [258, 376, 344, 440], level: 2, ground: 'Quay against the dock wall and the coast' },
-    { n: 'M6', name: 'Dorms', kind: 'major', rect: [64, 372, 148, 434], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', landmark: { what: 'Water tower', x: 130, z: 384, h: 22 } },
+    { n: 'M6', name: 'Dorms', kind: 'major', rect: [64, 372, 148, 434], level: 2, ground: 'Level ground at the hillside\'s foot, the beach and the gully\'s cove beside it', paved: false, landmark: { what: 'Water tower', x: 132.5, z: 376.5, h: 22, built: true } },
     { n: 'M7', name: 'Container depot', kind: 'major', rect: [132, 200, 256, 274], level: 8, ground: 'Level shelf inside the ring of places, the shelf road through its gate; the west\'s industrial stop' },
     { n: 'm1', name: 'Rail end', kind: 'minor', rect: [356, 210, 400, 242], level: 3, earthworks: 'the railway\'s bed, a meter over the quay', ground: 'The railway\'s end, its buffer stop, on a bed a meter over the quay' },
     { n: 'm2', name: 'Cable landing station', kind: 'minor', rect: [34, 292, 50, 306], ground: 'On the hillside above the gully\'s cove, where the sea cable comes ashore' },
@@ -165,7 +167,8 @@ export default terrainPlan({
   // Three more on the bluff top, from the ramps' heads to the coast guard's foot gates and the crew's own door.
   trails: [{ id: 'bluff-west-path', w: 1.8, pts: [[66, 112], [60, 102], [57, 88], [58, 74], [61, 69], [63.7, 69]] }, { id: 'bluff-south-path', w: 1.8, pts: [[124, 130], [118, 116], [108, 106], [106, 96.4]] }, { id: 'bluff-east-path', w: 1.8, pts: [[200, 72], [180, 68], [160, 62], [147.6, 61.5]] }, { id: 'gully-path', w: 1.8, pts: [[214, 184], [198, 181], [186, 176], [172, 178], [158, 186], [140, 198], [122, 212], [104, 228]] }],
   // the rail yard's floor, bank to bank: gravel and cinders, no paving
-  groundPatches: [{ kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],
+  // and grass round the Dorms, the woods' floor east of the Dorms' lot (WOODS on their grounds' plan)
+  groundPatches: [{ kind: 'litter', pts: [[107, 406.2], [129.2, 406.2], [129.2, 401.6], [155, 401.6], [152.5, 413], [148.5, 424], [145, 437], [107, 437]] }, { kind: 'grass', pts: [[62, 370], [150, 370], [150, 436], [62, 436]] }, { kind: 'gravel', pts: [[496, 104], [566, 104], [566, 164], [496, 164]] }],
   // the woods (EN-6): one forest across the north and the west, its trees laid by a fixed rule
   // (scripts/mapkit/tree-layout.mjs) inside the outline and the zones drawn here; roads, ramps,
   // trails, rails, places, the spawn and cliffs are cleared by rule, and the clearings below by
